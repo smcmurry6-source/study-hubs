@@ -308,7 +308,7 @@ module.exports = async function open(o) {
   const cv = o.canvas, root = o.root, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const V = { s: 3, ax: 160, ay: 160, x: 10, y: 0, ts: 3, tax: 160, tay: 160, tx: 10, ty: 0, dpr: 1, snap: true };
   const w = { E: null, V, calm, area: null, pace: 1, stopT: 0, shakeK: 0, flash: 0, flashC: [1, .97, .85], ab: 0, punch: 0, time: 0 };
-  let mode = 'fight', last = 0, tweens = [], raf = 0, closed = false, W = 1, H = 1;
+  let mode = 'fight', last = 0, seen = 0, cost = 0, drew = false, tweens = [], raf = 0, closed = false, W = 1, H = 1;
   const ticks = [], timers = new Set(), art = {};
 
   w.wait = ms => new Promise(r => { tweens.push({ t: 0, d: ms, f: null, r }); });
@@ -340,7 +340,11 @@ module.exports = async function open(o) {
   function frame(now) {
     if (closed || w.E.dead) return;
     raf = requestAnimationFrame(frame);
-    const real = Math.min(.05, (now - last) / 1000 || .016); last = now;
+    // slow to draw (no graphics chip, an old phone): the gap after a drawn frame says how slow. Past 30 ms the scene
+    // waits as long again before the next one, so taps, sheets and text always get half the time
+    const gap = now - seen; seen = now; if (drew) cost = lerp(cost, Math.min(gap, 500), .2); drew = false;
+    if (cost > 30 && now - last < cost * 2) return; drew = true;
+    const real = Math.min(.12, (now - last) / 1000 || .016); last = now;
     let dt = real * w.pace; if (w.stopT > 0) { w.stopT -= real * 1000 * w.pace; dt *= .04; } w.time += dt;
     for (let i = 0; i < tweens.length; i++) { const t = tweens[i]; t.t += dt * 1000; const k = t.d ? Math.min(1, t.t / t.d) : 1; if (t.f) t.f(k); if (k >= 1) { t.done = true; t.r(); } }
     tweens = tweens.filter(t => !t.done); w.moveBits(dt);
@@ -382,7 +386,7 @@ module.exports = async function open(o) {
   // the stage's own size, not the window's: opened from inside the hub, it isn't full height yet when this runs
   const sized = new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H || V.dpr !== Math.min(3, devicePixelRatio || 1)) resize(); });
   resize(); B.reset(); sized.observe(root);
-  raf = requestAnimationFrame(t => { last = t; frame(t); });
+  raf = requestAnimationFrame(t => { last = seen = t; frame(t); });
   return api;
 };
 });
@@ -1076,13 +1080,13 @@ module.exports = function open(root, engine, url) {
     engine.record(q.id, q.lec, ok, 'game', pick, null, { conf: sure ? 'sure' : 'unsure' });      // the hub's one answer path, once
     if (window.shDrill) window.shDrill.mark(q.id, ok);
     queue.answered(night, cur, ok); if (!ok && !missed.includes(q)) missed.push(q);
-    const ev = rules.answer(S, ok, sure, { comeback, rushed }); settle();
+    const ev = rules.answer(S, ok, sure, { comeback, rushed }), over = !!S.over; settle();
     const big = S.relic === 'loupes' ? '2.5 times' : 'double';
     const [head, sub] = ok ? [comeback ? 'Got it this time!' : S.streak > 2 ? `Right! ${S.streak} in a row` : 'Right!', `${S.energy} energy${S.charged ? `, and your next hit does ${big} damage` : ''}${S.hp > before ? `. Healed ${S.hp - before}` : ''}.${rushed && sure ? ' That was too quick to charge.' : ''}`]
       : ['Not this time', sure ? '1 energy, and you’re exposed: its next attack does double.' : '1 energy.'];
     $('intent').hidden = true; sheet.tell(page, engine, { q, pick, shown, ok, sure, head, sub, onDone: turn }); page.hud(show, S);
     if (ok) { sound.play('right', S.streak); W.cheer(S.streak); show.hp = S.hp; if (S.hp > before) page.popup(W.timPos(2.2), `+${S.hp - before}`, 'heal'); } else { sound.play('wrong'); W.flinch(); W.roarSmall(); }
-    page.hud(show, S); chain = act(ev.filter(e => e.k === 'beam' || e.k === 'rage')); await chain; if (S.over) finish();
+    page.hud(show, S); chain = act(ev.filter(e => e.k === 'beam' || e.k === 'rage')); await chain; if (over) finish();      // over by this answer: one ended by a quick instrument since is that one's to finish
   }
 
   /* ---------- acting out what the rules say happened ---------- */
@@ -1122,8 +1126,8 @@ module.exports = function open(root, engine, url) {
   }
   function playCard(i) {
     if (phase !== 'play' || S.over || !rules.canPlay(S, i)) return; sound.play('card'); $('hint').textContent = ''; coached = true; hand.played(S);
-    const ev = rules.play(S, i); settle(); hand.draw(S); if (S.over) { setPhase('act'); $('play').hidden = true; }
-    chain = chain.then(() => act(ev)).then(() => { if (S.over) finish(); });
+    const ev = rules.play(S, i), over = !!S.over; settle(); hand.draw(S); if (S.over) { setPhase('act'); $('play').hidden = true; }
+    chain = chain.then(() => act(ev)).then(() => { if (over) finish(); });
   }
   function endTurn() {
     if (phase !== 'play' || S.over) return; setPhase('act'); sound.play('tap'); $('play').hidden = true; page.layout();

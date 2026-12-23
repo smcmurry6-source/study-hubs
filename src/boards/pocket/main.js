@@ -43,13 +43,13 @@ module.exports = function open(root, engine, url) {
     engine.record(q.id, q.lec, ok, 'game', pick, null, { conf: sure ? 'sure' : 'unsure' });      // the hub's one answer path, once
     if (window.shDrill) window.shDrill.mark(q.id, ok);
     queue.answered(night, cur, ok); if (!ok && !missed.includes(q)) missed.push(q);
-    const ev = rules.answer(S, ok, sure, { comeback, rushed }); settle();
+    const ev = rules.answer(S, ok, sure, { comeback, rushed }), over = !!S.over; settle();
     const big = S.relic === 'loupes' ? '2.5 times' : 'double';
     const [head, sub] = ok ? [comeback ? 'Got it this time!' : S.streak > 2 ? `Right! ${S.streak} in a row` : 'Right!', `${S.energy} energy${S.charged ? `, and your next hit does ${big} damage` : ''}${S.hp > before ? `. Healed ${S.hp - before}` : ''}.${rushed && sure ? ' That was too quick to charge.' : ''}`]
       : ['Not this time', sure ? '1 energy, and you’re exposed: its next attack does double.' : '1 energy.'];
     $('intent').hidden = true; sheet.tell(page, engine, { q, pick, shown, ok, sure, head, sub, onDone: turn }); page.hud(show, S);
     if (ok) { sound.play('right', S.streak); W.cheer(S.streak); show.hp = S.hp; if (S.hp > before) page.popup(W.timPos(2.2), `+${S.hp - before}`, 'heal'); } else { sound.play('wrong'); W.flinch(); W.roarSmall(); }
-    page.hud(show, S); chain = act(ev.filter(e => e.k === 'beam' || e.k === 'rage')); await chain; if (S.over) finish();
+    page.hud(show, S); chain = act(ev.filter(e => e.k === 'beam' || e.k === 'rage')); await chain; if (over) finish();      // over by this answer: one ended by a quick instrument since is that one's to finish
   }
 
   /* ---------- acting out what the rules say happened ---------- */
@@ -89,8 +89,8 @@ module.exports = function open(root, engine, url) {
   }
   function playCard(i) {
     if (phase !== 'play' || S.over || !rules.canPlay(S, i)) return; sound.play('card'); $('hint').textContent = ''; coached = true; hand.played(S);
-    const ev = rules.play(S, i); settle(); hand.draw(S); if (S.over) { setPhase('act'); $('play').hidden = true; }
-    chain = chain.then(() => act(ev)).then(() => { if (S.over) finish(); });
+    const ev = rules.play(S, i), over = !!S.over; settle(); hand.draw(S); if (S.over) { setPhase('act'); $('play').hidden = true; }
+    chain = chain.then(() => act(ev)).then(() => { if (over) finish(); });
   }
   function endTurn() {
     if (phase !== 'play' || S.over) return; setPhase('act'); sound.play('tap'); $('play').hidden = true; page.layout();

@@ -35,8 +35,8 @@ async function open(browser, { width, height, still, dark, before }) {
 }
 const phase = (p, ...want) => p.waitForFunction(w => window.game && w.includes(window.game.phase), want);
 
-/* what slides in has slid in */
-const settled = p => p.evaluate(() => Promise.race([new Promise(r => setTimeout(r, 1500)), Promise.all(document.getAnimations().filter(a => a.effect && a.effect.getComputedTiming().endTime !== Infinity).map(a => a.finished.catch(() => 0)))]).then(() => 0));
+/* what slides in has slid in, however slow the machine (two animation frames, so one just added has started) */
+const settled = p => p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))).then(() => Promise.race([new Promise(r => setTimeout(r, 15000)), Promise.all(document.getAnimations().filter(a => a.effect && a.effect.getComputedTiming().endTime !== Infinity).map(a => a.finished.catch(() => 0)))])).then(() => 0));
 
 async function walk(browser, { width, height, still, dark }) {
   const { ctx, p, errors, events } = await open(browser, { width, height, still, dark }), at = `${width}px`;
@@ -142,16 +142,30 @@ async function longest(browser) {
   } finally { await ctx.close(); }
 }
 
+/* two instruments tapped faster than they're acted out, the second one the winner: the fight ends after the last hit lands */
+async function quick(browser) {
+  const { ctx, p, errors } = await open(browser, { width: 390, height: 844 });
+  try {
+    await p.goto(GAME); await phase(p, 'title'); await p.evaluate(() => window.game.world.setSpeed(8)); await p.click('[data-charm]'); await phase(p, 'question');
+    const q = bank.get(await p.evaluate(() => window.game.question.id)); await p.click(`#dp-panel [data-i="${q.answer}"]`); await p.click('#dp-unsure'); await phase(p, 'verdict'); await p.waitForSelector('#dp-fight');
+    await p.evaluate(() => { const f = window.game.fight; Object.assign(f, { hand: ['scaler', 'scaler'], energy: 9 }); Object.assign(f.foe, { hp: 8, tartar: 0, raged: true }); });
+    await p.click('#dp-fight'); await phase(p, 'play'); await p.evaluate(() => { const w = window.game.world, falls = w.foeDies; window.falls = []; w.foeDies = () => { window.falls.push(document.querySelector('#dp-foeHp').textContent); return falls(); }; for (let i = 0; i < 2; i++) document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true })); });
+    assert.equal(await p.evaluate(() => window.game.fight.over), 'win'); await phase(p, 'end'); assert.deepEqual((await p.evaluate(() => window.falls)).map(t => t.split(' ')[0]), ['0'], 'the last hit lands, then the germ falls, once');
+    await p.locator('#dp-panel .dp-go').click(); await phase(p, 'practice', 'title'); await p.waitForTimeout(1500); assert.ok(await p.evaluate(() => window.game.phase !== 'end'), 'the pay comes up once'); assert.deepEqual(errors, []); console.log('two quick instruments: the fight ends once, after the last hit');
+  } finally { await ctx.close(); }
+}
+
 /* no WebGL: it says so, and the way back works */
 async function noWebGL(browser) {
   const { ctx, p } = await open(browser, { width: 390, height: 844, before: () => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : get.call(this, k, ...a); }; } });
   try { await p.goto(GAME); await phase(p, 'stuck'); if (shots) await p.screenshot({ path: path.join(shots, 'no-webgl.png') }); await p.click('.dp-game #dp-load [data-back]'); await p.waitForSelector('[data-game="deep-pocket"]'); console.log('no WebGL: it says so and goes back to the arcade'); } finally { await ctx.close(); }
 }
 
+const only = process.argv.includes('--only') && { quick, longest, noWebGL }[process.argv[process.argv.indexOf('--only') + 1]];      // one part, while working on it
 (async () => {
   const browser = await guard.launch(chromium, { executablePath: process.env.CHROMIUM_PATH, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {
-    const done = await Promise.allSettled([walk(browser, { width: 1366, height: 768 }), walk(browser, { width: 390, height: 844 }), walk(browser, { width: 320, height: 568, still: true, dark: true }), longest(browser).then(() => noWebGL(browser))]);
+    const done = await Promise.allSettled(only ? [only(browser)] : [walk(browser, { width: 1366, height: 768 }), walk(browser, { width: 390, height: 844 }), walk(browser, { width: 320, height: 568, still: true, dark: true }), longest(browser).then(() => noWebGL(browser)).then(() => quick(browser))]);
     const bad = done.filter(d => d.status === 'rejected'); bad.forEach(d => console.error(d.reason)); if (bad.length) process.exitCode = 1;
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });
