@@ -64,3 +64,11 @@ exports.raft=seq(4,k=>[k*TAU]);
 
 /* Marlo's faces, in this order: at rest, talking, worried, worried and talking, counting, glad, laughing, looking away */
 exports.marlo=[[0,.2,0,-.3,0,0,0],[.8,.4,0,-.3,0,.03,0],[0,-1,0,.3,-.7,-.04,0],[.5,-1,0,-.3,-.2,-.03,0],[.3,.5,0,-.9,.5,.06,1],[0,1,0,-.3,.1,.05,0],[1,1,1,0,0,-.07,0],[0,-.6,0,1,-.4,-.05,0]];
+
+/* whoever comes in by day, by the name src/boards/pocket/data/people.js has for them. Each pulls the same faces, in this order: sore, sore and talking, at ease, glad, glad and talking */
+const PEOPLE=['pigtails','mop','long','curls','bob','bun','perm','short','fade','beard','balding'];
+exports.patients=Object.fromEntries(PEOPLE.map((k,i)=>[k,[[0,-1,0,.35,-.4,-.05,i,1],[.55,-1,0,-.2,-.1,-.03,i,1],[0,.2,0,-.2,.1,0,i,0],[0,1,0,-.25,.1,.05,i,0],[.9,1,1,0,0,-.06,i,0]]]));
+/* what they leave: a letter, a child's drawing, a plant */
+exports.thanks={letter:[[0]],drawing:[[1]],plant:[[2]]};
+/* a child in the waiting room, a boy's hair and a girl's */
+exports.kid0=folk(0);exports.kid1=folk(1);

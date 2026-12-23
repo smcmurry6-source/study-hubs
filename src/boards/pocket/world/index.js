@@ -71,9 +71,9 @@ module.exports = async function open(o) {
   const B = burrow(w), K = clinic(w);
   const api = {
     art, ...B.api,
-    showRooms: K.showRooms, build: K.build, wait: w.wait, later: w.later, onresize: null, onsound: null,
+    showRooms: K.showRooms, build: K.build, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
     project: p => view(p), settle: p => view(p, true), free(r) { w.area = r; },
-    scene(m) { if (m === mode) return; mode = m; w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
+    scene(m) { if (m === mode) return; mode = m; w.E.use(m === 'fight' ? 'gumwood' : 'people'); w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
     tick(f) { ticks.push(f); }, setSpeed(s) { w.pace = s; },
     close() {
       if (closed) return; closed = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers.clear(); tweens = []; sized.disconnect();
@@ -93,7 +93,10 @@ module.exports = async function open(o) {
   /* one frame of anything, as a picture for the page */
   api.still = (n, f, o) => { const k = 'still:' + n + f + (o && o.tag ? o.tag : ''); return art[k] || (w.E.SPR[n] ? art[k] = w.E.still(n, f, o) : ''); };
   /* the region's own sheet comes in behind the title: the first night needs none of it */
-  let coming = null; api.region = () => coming || (coming = w.E.load('gumwood').catch(e => { coming = null; throw e; })); api.region().catch(() => { /* asked for again when a night begins */ });
+  const later = n => { let coming = null; return () => coming || (coming = w.E.load(n).catch(e => { coming = null; throw e; })); };
+  api.region = later('gumwood'); api.region().catch(() => { /* asked for again when a night begins */ });
+  /* and the practice's: its patients' faces, and what they leave. Asked for when it's first by day; without it they come without a picture */
+  api.people = later('people'); api.here = n => w.E.has(n);
   for (const [k, n, c] of [['steri', 'steri', [38, 26, 82, 70]], ['xray', 'xray', [34, 24, 82, 70]], ['pharmacy', 'pharm', [16, 6, 82, 70]]]) art[k] = w.E.still(n, 0, { crop: c, amb: .2, key: .72 });
   // the stage's own size, not the window's: opened from inside the hub, it isn't full height yet when this runs
   const sized = new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H || V.dpr !== Math.min(3, devicePixelRatio || 1)) resize(); });

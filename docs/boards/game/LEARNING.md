@@ -26,7 +26,8 @@ tools/build-boards.js`). Once that is merged, the game has them the next time so
    where it does today, with the hub's answers.
 4. **Changed while you're playing.** If a question in tonight's queue was edited, you get the new version. If it was retired,
    another takes its place. If you've already answered it, your answer stands.
-5. **A case that loses a question** goes on with the rest. With one left, that one is asked alone with its box.
+5. **A case that loses a question** goes on with the rest, even with the patient in the chair. With one left, that one is asked alone with its box. One edited since you
+   answered it in the chair is asked again before the visit ends (`learn/cases.js`).
 6. **Formats.** The game serves multiple choice with 3 to 5 choices, drawn by the hub's own question card, so pictures,
    patient boxes, source chips and Report all work. Anything else is left to the bank and skipped, never half-drawn.
 7. **Length.** The sheet is tested with the longest question in the bank and one half again as long, on a small phone.

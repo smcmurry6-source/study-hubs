@@ -60,6 +60,17 @@ test('what only grows is never lost: instruments found, friends, the story, what
   eq(a.solace, false); a.setSolace(true); b.take(clone(a.data)); eq(b.solace, true); b.setSolace(false); a.take(clone(b.data)); eq(a.solace, false);
 });
 
+test('a visit by day is kept as it goes, and paid once, with all of it or none', () => {
+  const st = store(), a = box(st), b = box(), v = { v: 1, case: 'c-1', ask: ['b-1', 'b-2'], who: { seed: 'c-1:x', name: 'Ruth' }, picks: { 'b-1': { p: 1, s: 1, w: 5, f: null } }, end: null }, d = { day: '2026-12-23', ids: ['c-1', 'c-2'], seen: [] };
+  eq([a.day, a.chair], [null, null]); a.setDay(d); a.setChair(v); v.picks.x = 1; eq(Object.keys(a.chair.picks), ['b-1'], 'a copy, not the visit itself'); eq([box(st).day, box(st).chair], [a.day, a.chair], 'there after the page closes'); b.take(clone(a.data)); eq(b.chair, a.chair, 'and on another device');
+  const end = { ...v, end: { right: 2, of: 2, well: true, pay: 110, gift: 'letter', at: 0 } }, seen = { ...d, seen: ['c-1'] }; a.visited({ chair: end, day: seen, pay: 110, gift: 'letter' }); eq([a.money, a.far('thanks:letter'), a.day.seen, a.chair.end.pay, a.cases, a.good], [110, 1, ['c-1'], 110, 1, 1]);
+  for (let i = 0; i < 3; i++) { b.take(clone(a.data)); a.take(clone(b.data)); } eq([a.money, b.money, b.chair.end.right, b.far('thanks:letter'), b.cases, b.good], [110, 110, 2, 1, 1, 1], 'once, however often they talk'); b.setChair(null); a.take(clone(b.data)); eq([a.chair, a.money], [null, 110]);
+  a.visited({ chair: { ...end, end: { ...end.end, well: false } }, day: seen, pay: 25, gift: null }); eq([a.money, a.far('thanks:letter'), a.cases, a.good], [135, 1, 2, 1]);
+  b.visited({ chair: end, day: seen, pay: 0, gift: null }); a.take(clone(b.data)); eq([a.cases, a.good], [3, 2], 'two devices’ cases add up'); a.visited({ chair: { ...end, case: null }, day: seen, pay: 0, gift: null }); eq(a.cases, 3, 'the tutorial’s one question isn’t a case'); const was = a.rev; a.setChair(null); const now = a.rev; a.setChair(null); ok(now > was); eq(a.rev, now, 'an empty chair emptied again is nothing new');
+  // the other tab finished it: this one sees that when it looks again
+  const tab = box(st); tab.setChair({ ...v, picks: {} }); a.reread(); eq(a.chair, tab.chair); a.erase(); eq([a.day, a.chair, a.far('thanks:letter')], [null, null, 0]);
+});
+
 /* ---------- a night picked up ---------- */
 const held = (night, q = queue.start(), asked = null, given = 0) => tonight.pack({ night, q, asked, given, missed: ['b-x'] });
 const first = (seed = 4, more) => N.go(N.create({ seed, teach: 1, ...more }), 0);

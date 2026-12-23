@@ -10,6 +10,8 @@ here into pixel sprites that keep their depth, surface direction, material and g
 | Gumwood's own germs | `trep.glsl`, `fuso.glsl`, `tanny.glsl`, `calculus.glsl`, and The Red Complex in `germ.glsl` (`KING`); their eyes in `eyes.glsl`, smaller ones through `size.glsl` | the same, with `gumwood` |
 | The raft, the other people to meet, Marlo, the flags and the map picture | `raft.glsl`, `props.glsl`, `cast.glsl`, `village.glsl` | the same, with `gumwood` |
 | Gumwood's layers, the clinic | `env.glsl`, `clinic.glsl` | the same, with `burrow` or `clinic` |
+| The patients' faces | `patients.glsl` (hair, glasses and beards by build; five faces each) | the same, with `people` |
+| The two children, what patients leave | `clinic.glsl` (`KID`, `THANKS`) | the same, with `people` |
 | Only colors | `mats.js` | `python3 pack.py` |
 | A small picture of an instrument, a charm or a stop | `icons.glsl`, a new one's name comes from `data/` | `node icons.js [icons3,...]`, `python3 icons.py --sheet out.png` to look at them |
 

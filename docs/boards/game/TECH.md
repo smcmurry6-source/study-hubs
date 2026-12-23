@@ -5,13 +5,14 @@
 ```
 src/boards/pocket/
   rules/     fights, path, instruments, charms, kits, moods, Depths, money. Pure functions, no page, seeded
-  data/      instruments.js charms.js germs.js regions.js encounters.js scenes.js story.js rooms.js decor.js  (words and numbers)
-  learn/     which question next, comebacks, "I'm sure" record. Pure functions over the engine's plan
+  data/      instruments.js charms.js germs.js regions.js encounters.js scenes.js story.js people.js rooms.js decor.js  (words and numbers)
+  learn/     which question next, which patient, comebacks, "I'm sure" record. Pure functions over the engine's plan
   world/     the renderer (engine.js), scenes, camera, animation
   ui/        sheets, hand, path, clinic panels, almanac. Real HTML over the canvas
   sound/     player.js (songs in layers, effects, the mix) and files.js (what there is; written by tools/pocket/music/render.py)
   save.js    one save, on the device and the server
   act.js     acts out what the rules say happened
+  day.js     a patient by day, from the sofa to the goodbye
   main.js    ties them together, the hub's side of it
 tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, player.js (made-up student), look.js (pictures of every move and screen)
 ```
@@ -19,6 +20,8 @@ tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, player.js (m
 - **Rules never touch the page.** Every action is a function from state to new state and a list of events; the page acts
   the events out. The prototype's `logic.js` already works this way. It is what makes the simulator, resuming, and the
   weekly challenge being the same for everyone possible.
+- **The hub's own messages** (`widget/toast.js`) let taps through while the game is open, and its streak cheer stays out (`ui/pocket.css`): on a phone they cover the health bars. On a wide screen they stay behind the game.
+- **Whatever follows the scene is kept clear of a sheet or the hand by its own place, not by the camera** (`follow()` in `ui/page.js`): the camera glides, and a slow phone draws that late. `game-play.js --only stops` checks it the moment each one comes.
 - **Data is data.** A new instrument, germ, charm, encounter or room is an entry in `data/`, checked by a schema test, and only
   something truly new needs code. Every entry names its picture and sound; the test fails on a missing one.
 - **Everything playable is HTML** (buttons, cards, text), with the canvas behind it as scenery. Keyboard and screen readers get

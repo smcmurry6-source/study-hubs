@@ -52,6 +52,13 @@ test('five people to meet in a region, each with trades of their own words, true
       line(s.bye.no, s.id, 48);
     } }
 });
+test('whoever a patient box describes has a name, a face and something kind to say, and none of them is anyone else in the game', () => {
+  const { person, reads, NAMES, BUILDS, GIFTS, SAYS } = data('people.js'), all = Object.values(NAMES).flat(2), core = require(path.join(root, 'hubs/boards/content/core.json')), S = require(path.join(root, 'src/boards/pocket/world/atlas.js')).sheets.people.s;
+  eq(new Set(all).size, all.length, 'every name once'); const cast = new Set(['Timmy', ...Object.values(STORY).map(s => s.name), ...Object.values({ ...GERMS, ...PARTS }).flatMap(g => g.name.split(' ')), ...Object.values(SCENES).flat().flatMap(s => s.name.split(' '))]); eq(all.filter(n => cast.has(n)), []);
+  for (const g in GIFTS) { ok(S.thanks.a[g], g); name(GIFTS[g][0], g); } for (const s of Object.values(SAYS)) for (const k in s) s[k].forEach(t => line(t, k, 100)); for (const s in BUILDS) for (let age = 0; age < 100; age++) ok(BUILDS[s].filter(([, a, z]) => age >= a && age <= z).length, `${s} ${age}`); for (const [b] of Object.values(BUILDS).flat()) eq(S.patients.a[b][1], 5, `${b}: five faces`); ok(S.kid0 && S.kid1);
+  const looks = new Set(); for (const c of core.cases) { const b = reads(c.box); ok(b.sex && b.age > 0 && b.age < 110, `${c.id}: ${c.box[0][1]}`); const p = person(c.box, { seed: c.id + ':a' }), q = person(c.box, { seed: c.id + ':b' }, [p.name]); eq(person(c.box, { seed: c.id + ':a' }), p, 'the same visit has the same face'); ok(q.name !== p.name, c.id); eq(person(c.box, { seed: c.id + ':b', name: q.name }).name, q.name); eq(p.child, b.age < 13); looks.add(JSON.stringify([p.build, p.map])); }
+  ok(looks.size > core.cases.length * .9, `${looks.size} faces for ${core.cases.length} cases`);
+});
 test('the story is told in two to six lines at a time, and nobody is more than 45 seconds from a question', () => {
   for (const r in STORY) {
     const s = STORY[r]; name(s.name, r); line(s.what, r); eq(s.nights.length, 3, r); const frames = DRAWN[s.who].f.length;

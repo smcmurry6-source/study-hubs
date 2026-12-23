@@ -7,6 +7,7 @@ for(const [i,k] of[[7,'gumA'],[8,'gumB']])J[k]={name:k,src:['props.glsl'],def:'#
 J.garland={name:'garland',src:['village.glsl'],def:'#define WHAT 0',w:190,h:40,ox:95,oy:4,yaw:0,pitch:.1,neps:.5,aos:.3,frames:[[0],[Math.PI/2],[Math.PI],[Math.PI*1.5]]};
 J.mappic={name:'mappic',src:['village.glsl'],def:'#define WHAT 1',w:240,h:300,ox:120,oy:14,yaw:0,pitch:.06,near:120,step:.7,frames:[[0]]};
 J.marlo={name:'marlo',src:['cast.glsl'],def:'#define WHO 0',w:84,h:84,ox:42,oy:46,yaw:-.28,pitch:.08,frames:F.marlo};
+J.patients={name:'patients',src:['patients.glsl'],w:84,h:92,ox:42,oy:52,yaw:-.28,pitch:.08,...flat(F.patients)};
 J.baby={name:'baby',src:['eyes.glsl','germ.glsl'],def:'#define BABY',w:56,h:42,ox:28,oy:36,yaw:-.5,pitch:.2,neps:.5,aos:.25,frames:F.baby};
 J.tools={name:'tools',def:'#define TOOLONLY',src:['timmy.glsl'],w:60,h:60,ox:20,oy:40,yaw:.3,pitch:.1,frames:F.tools};
 J.plates={name:'plates',src:['plates.glsl'],w:44,h:36,ox:22,oy:18,yaw:.3,pitch:.2,frames:F.plates};
@@ -21,5 +22,5 @@ J.ground=e('ground','GROUND',{w:760,h:200,ox:380,oy:76});J.far=e('far','FAR',{w:
 for(let i=0;i<4;i++)J['village'+i]=e('village'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
 for(const k of['op','wait','steri','xray','pharm','yard'])J[k]=t3[k];
 const f=(name,def,o)=>({name,def:'#define '+def,src:['clinic.glsl'],yaw:Math.PI/4,pitch:Math.PI/6,near:100,step:.8,neps:.6,aos:.55,...o});
-for(const k of['folk0','folk1','folk2'])J[k]=f(k,'FOLK',{w:42,h:44,ox:21,oy:36,...flat(F[k])});J.cat=f('cat','CAT',{w:30,h:24,ox:15,oy:14,frames:F.cat});J.tims={...f('tims','SMALL .5',{w:52,h:48,ox:26,oy:40,...flat(F.tims)}),src:['timmy.glsl']};
+for(const k of['folk0','folk1','folk2'])J[k]=f(k,'FOLK',{w:42,h:44,ox:21,oy:36,...flat(F[k])});for(const k of['kid0','kid1'])J[k]=f(k,'FOLK\n#define KID',{w:36,h:38,ox:18,oy:30,...flat(F[k])});J.thanks=f('thanks','THANKS',{w:30,h:30,ox:15,oy:22,...flat(F.thanks)});J.cat=f('cat','CAT',{w:30,h:24,ox:15,oy:14,frames:F.cat});J.tims={...f('tims','SMALL .5',{w:52,h:48,ox:26,oy:40,...flat(F.tims)}),src:['timmy.glsl']};
 module.exports=J;if(require.main===module)require('./bake.js')(process.argv[2].split(',').map(k=>J[k]));

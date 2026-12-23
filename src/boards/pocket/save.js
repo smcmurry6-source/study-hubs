@@ -1,16 +1,18 @@
 /* What the game keeps: one save, on this device after every action and on the server now and then (docs/boards/game/TECH.md,
-   "Saves"). It holds no question but the ones in the night you're in the middle of.
+   "Saves"). It holds no question: only the ids of the ones in the night, or the visit, you're in the middle of.
 
    Two devices can each have played on without the other, so a save is made of parts that can always be put together, in any
    order and any number of times, with the same result:
-     purse   { device: { n, earned, fights, wins } }   each device writes only its own line; the line with the higher n is the newer
+     purse   { device: { n, earned, fights, wins,       each device writes only its own line; the line with the higher n is the newer.
+                         cases, good } }           cases: patients finished by day; good: those with 60% or more right
      bought  { 'steri:1': 200 }                        each thing you own and what it cost. Money is what was earned less this,
                                                        so a room bought on two devices is paid for once
      best    { level: 4, 'tool:hoe': 1 }               only grows: the higher one. tool: an instrument found; friend: nights a germ made
                                                        friends; story: how far a region's story is; seen: a thing that has been
-                                                       explained (data/lessons.js)
+                                                       explained (data/lessons.js); thanks: what patients have left, how many of each
      last    { night: { at, v }, sound: { at, v } }    the newest one. sound: on or off, once it's been asked; music, effects: how loud, 0 to 1; night: the night in progress (rules/tonight.js); solace: the last
-                                                       night was lost, and the next starts with a charm
+                                                       night was lost, and the next starts with a charm; day: who has come in today, by
+                                                       their cases' ids; chair: the patient in the chair, and what's been picked (learn/cases.js)
      born    { id: 0 }                                 which save this is, and how many times it was started over; linked devices
                                                        have both ids. A save from before a start-over loses to the one after it
                                                        (whole, so there the order can matter when three have been apart)
@@ -44,7 +46,7 @@ function parse(raw) {
   for (; v < V; v++) s = STEPS[v](s);
   const to = blank(); to.v = Math.max(V, v);
   for (const [k, n] of Object.entries(isObj(s.born) ? s.born : {})) to.born[k] = count(n);
-  for (const [k, p] of Object.entries(isObj(s.purse) ? s.purse : {})) if (isObj(p)) to.purse[k] = { n: count(p.n), earned: Math.round(num(p.earned)), fights: count(p.fights), wins: count(p.wins) };
+  for (const [k, p] of Object.entries(isObj(s.purse) ? s.purse : {})) if (isObj(p)) to.purse[k] = { n: count(p.n), earned: Math.round(num(p.earned)), fights: count(p.fights), wins: count(p.wins), cases: count(p.cases), good: count(p.good) };
   for (const [k, n] of Object.entries(isObj(s.bought) ? s.bought : {})) to.bought[k] = count(n);
   for (const [k, n] of Object.entries(isObj(s.best) ? s.best : {})) to.best[k] = Math.max(num(n), to.best[k] || 0);
   for (const [k, l] of Object.entries(isObj(s.last) ? s.last : {})) if (isObj(l) && l.at > 0 && 'v' in l) to.last[k] = { at: num(l.at), v: l.v };
@@ -82,17 +84,20 @@ function open(store, now = Date.now) {
   const at = k => { try { return JSON.parse(store.getItem(k)); } catch (e) { return null; } }, put = (k, v) => { try { store.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
   let s = read(at(KEY)), dev = at(KEY + ':me'), rev = 0; if (typeof dev !== 'string' || !dev) put(KEY + ':me', dev = code()); put(KEY, s);
   function change(f) { const was = parse(at(KEY)); if (was) s = merge(s, was); if (f) f(s); look(s); rev++; put(KEY, s); return s; }
-  const mine = f => change(s => { const p = s.purse[dev] || (s.purse[dev] = { n: 0, earned: 0, fights: 0, wins: 0 }); p.n++; f(p, s); });
+  const mine = f => change(s => { const p = s.purse[dev] || (s.purse[dev] = { n: 0, earned: 0, fights: 0, wins: 0, cases: 0, good: 0 }); p.n++; f(p, s); });
   const last = (k, v) => change(s => { s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v }; });
   const get = (k, d) => s.last[k] && s.last[k].v !== null ? s.last[k].v : d;
   return {
     get data() { return s; }, get rev() { return rev; }, take(other) { s = merge(s, other); return change(); },
-    get money() { return money(s); }, get level() { return s.best.level; }, get fights() { return total(s, 'fights'); }, get wins() { return total(s, 'wins'); },
+    get money() { return money(s); }, get level() { return s.best.level; }, get fights() { return total(s, 'fights'); }, get wins() { return total(s, 'wins'); }, get cases() { return total(s, 'cases'); }, get good() { return total(s, 'good'); },
     get rooms() { return Object.keys(s.clinic.rooms).filter(r => Object.hasOwn(ROOMS, r)); }, get sound() { return get('sound', true) !== false; }, get asked() { return get('sound', null) !== null && s.last.sound.at > SOUND; }, volume(k) { const v = get(k, 1); return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; }, get tonight() { return get('night', null); },
     earn(n) { if (n) mine(p => { p.earned += n; }); }, began() { mine(p => { p.fights++; }); }, won() { mine((p, s) => { p.wins++; s.best.level++; }); },
     buy(room) { const k = room + ':1', c = ROOMS[room].cost; change(); if (s.bought[k] !== undefined || money(s) < c) return false; change(s => { s.bought[k] = c; }); return true; },
     /* what only grows: is it there, how far it is, and more of it */
     has(k) { return !!s.best[k]; }, far(k) { return s.best[k] || 0; }, mark(k, n = 1) { if (!(s.best[k] >= n)) change(s => { s.best[k] = Math.max(s.best[k] || 0, n); }); },
+    /* by day. A visit that's over is one change: how it came out, its pay and what they left, so none of it is ever there without the rest */
+    get day() { return get('day', null); }, setDay(v) { last('day', v); }, get chair() { return get('chair', null); }, setChair(v) { if (v || get('chair', null)) last('chair', v ? JSON.parse(JSON.stringify(v)) : null); }, reread() { change(); },
+    visited({ chair, day, pay, gift }) { mine((p, s) => { p.earned += pay; if (chair.case) { p.cases++; if (chair.end.well) p.good++; } for (const [k, v] of [['chair', chair], ['day', day]]) s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v: JSON.parse(JSON.stringify(v)) }; if (gift) s.best['thanks:' + gift] = (s.best['thanks:' + gift] || 0) + 1; }); },
     get solace() { return get('solace', false) === true; }, setSolace(on) { if (on !== (get('solace', false) === true)) last('solace', !!on); },
     setSound(on) { last('sound', !!on); }, setVolume(k, v) { last(k, v); }, night(v) { if (v || get('night', null)) last('night', v ? JSON.parse(JSON.stringify(v)) : null); },
     erase() { change(s => { const born = {}; for (const k in s.born) born[k] = s.born[k] + 1; Object.assign(s, blank(), { born }, { last: Object.fromEntries(['sound', 'music', 'effects'].filter(k => s.last[k]).map(k => [k, s.last[k]])) }); }); },

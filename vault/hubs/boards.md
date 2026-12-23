@@ -156,13 +156,18 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   | `data/` | 60 instruments, 40 charms, 40 germs, kits, moods, Depths, rooms; what each of the first ten nights teaches and the order instruments are found in (`lessons.js`); `balance.js`, the tuned numbers; and `regions.js`, the only list that ties units to the game |
   | `rules/` | a fight (`fight.js`, with `verbs.js` for instruments and `habits.js` for germs) and a night (`night.js`, `path.js`), as plain data with their own seeded chance; no page, so Node tests them. `tonight.js` packs and checks the one in the save |
   | `save.js`, `server.js` | the one save, on the device and the server; the calls |
-  | `learn/` | which questions the sheet can ask, and which comes next |
+  | `learn/` | which questions the sheet can ask, which comes next, and which patients come in by day (`cases.js`) |
   | `world/`, `ui/`, `sound/` | the drawn scenes, the panels, the sound |
+  | `day.js` | a patient by day: called in, their questions, Rounds, the goodbye |
   | `main.js`, `act.js`, `arcade.js` | the night, stop by stop; acting out what the rules say happened; the hub's side, which opens and closes it |
 
   **Gumwood is finished** (DP-05, 2026-12-23) and is the pattern for the other seven regions: [the recipe](../../docs/boards/game/ART_AND_SOUND.md). Who you meet is
   `data/scenes.js`, the story `data/story.js`, how each germ looks and moves `world/looks.js`, the place and its healing `world/gumwood.js`.
   The art is baked by `tools/pocket/bake/` (its README says how). `node tools/pocket/look.js` takes pictures of every move and screen.
+
+  **By day** (DP-07, 2026-12-23) the hub's cases are the patients: two a day in the waiting room, nothing said until the last question, then Rounds with the box beside it. All of a
+  visit's answers are recorded and paid after its last question, in one change to the save, and the hub's own Cases set shows it as done.
+  A case needs a first box line with the sex and age ("Female, 58 years old"): the patient is drawn from it, and `game-data.test.js` fails without one.
 
   **Its sound** (DP-06, 2026-12-23): six songs and 68 effects, made from code in [`tools/pocket/music/`](../../tools/pocket/music/README.md) and played by `sound/player.js`. The rendered
   files are never committed: they are on the audio site, sent with `node tools/pocket/push.mjs` (`up` in `sound/files.js` says they're there; while it's false the game is silent, with no sound button).
@@ -179,7 +184,7 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   Checks: `node --test --test-concurrency=1 tools/ci/game-data.test.js tools/ci/game-rules.test.js tools/ci/game-bank.test.js tools/ci/game-save.test.js` (about a minute; it plays the balance targets),
   `node tools/release/game.js` (its server on a throwaway database, 10 seconds), after a number changes
   `node tools/pocket/sim.js` (every core, about a minute; the made-up student is `player.js`), and
-  `node tools/ci/game-play.js --shots <dir>` (a script plays whole nights at three sizes and opens every kind of stop at four, a few minutes; `--only walk`, `stops`, `quick`, `longest`, `noWebGL` or `sound`, and `--size 390`, run one part. To see what CI
+  `node tools/ci/game-play.js --shots <dir>` (a script plays whole nights at three sizes, and opens every kind of stop and sees patients by day at four, a few minutes; `--only walk`, `stops`, `visits`, `quick`, `longest`, `noWebGL` or `sound`, and `--size 390`, run one part. To see what CI
   sees, run it on Playwright's headless shell, which piles up frames where full Chrome waits, on two cores:
   `CHROMIUM_PATH=/opt/pw-browsers/chromium_headless_shell taskset -c 0,1 node tools/ci/game-play.js`).
 - **T-12 in the shared engine** (2026-12-14, #649, [engine task](../tasks/2026-11-22-boards-onto-the-engine.md)).

@@ -36,7 +36,9 @@ def fight():return pack('pocket',[('timA','timA',{}),('timB','timB',{}),('timC',
 def bg():return pack('burrow',[('ground','ground',{'gap':14}),('village',['village0','village1','village2','village3'],{'gap':14}),('far','far',{'gap':30}),('ceil','ceil',{'gap':14}),('fore','fore',{'gap':20})],760,bq=16)
 def gumwood():return pack('gumwood',[(k,k,{}) for k in('trep','fuso','calculus','king','tanny')]+[(k,k,{}) for k in('trepling','fusling','pebble','kinglet','tanling')]+[(k,k,{}) for k in('raft','pool','fairy','hopeful','box','debate','gumA','gumB','garland','marlo')]+[('mappic','mappic',{'gap':14})],1536,bq=14,Q=68)
 def cl():return pack('clinic',[(k,k,{'gap':3}) for k in('yard','op','wait','steri','xray','pharm')]+[(k,k,{'gap':3}) for k in('folk0','folk1','folk2','tims','cat')],720,bq=18)
-P={'pocket':fight,'burrow':bg,'clinic':cl,'gumwood':gumwood}
+def people():return pack('people',[('patients','patients',{})]+[(k,k,{'gap':3}) for k in('kid0','kid1','thanks')],1024,bq=16,Q=72)
+# the first three are always loaded, in this order; the rest take turns in the renderer's fourth place (world/engine.js use)
+P={'pocket':fight,'burrow':bg,'clinic':cl,'gumwood':gumwood,'people':people}
 if __name__=='__main__':
     if len(sys.argv)>1:json.dump(P[sys.argv[1]](),open(f'{D}/out/{sys.argv[1]}.meta','w'))
     else:
