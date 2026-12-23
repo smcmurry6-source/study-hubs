@@ -11,7 +11,8 @@ You always land in the clinic. Three things are possible, and the first is one t
 2. **See a patient**: someone is in the waiting room, with a case.
 3. **Build**: spend, place, move, talk.
 
-A new player goes straight into the first fight, then sees the clinic for the first time afterwards, empty and theirs.
+A new game begins with the opening: Timmy graduates, comes to Crown Harbor and unlocks the door of his own practice. The tutorial is played
+there, and the first night comes after it, never before (Sam, 2026-12-23: [OPENING.md](OPENING.md)).
 
 ## Daytime patients are INBDE cases
 
@@ -51,6 +52,27 @@ Every room changes the night in one way you can feel.
 Level 2 costs twice the first price and level 3 three and a half times. All twelve come to about $100,000: something new
 nearly every night at first, and about 130 days of steady play to finish. Rooms make a night richer; all of them at the first level add about 8 points
 to the win rate at the same accuracy (DP-02 cut the numbers to get there; at the third level they add about 13, more than planned: [RULES.md](RULES.md)), so a new player isn't far behind.
+
+## The seasons are the real ones
+
+Sam, 2026-12-23: "I also want the seasons to reflect the real world, so when its spring, it will be spring time at the practice."
+Today's date decides, for everyone, always. There is no season to pick or unlock, and playing more never moves it on.
+
+| Season | Days | Outside | Inside |
+|---|---|---|---|
+| **Winter** | December 1 to March 19 | Snow on the roofs and falling, bare trees, a frozen edge to the harbor, dark by late afternoon | Coats on the hooks, boots by the door, the heater glowing |
+| **Spring** | March 20 to May 31 | The snow is gone. Blossom, puddles, rain showers, birds, the first boats out | Windows open, cut flowers, umbrellas in the stand |
+| **Summer** | June 1 to September 21 | Deep green, long bright evenings, sails, fireflies after dark | Fans turning, sun hats, Floss flat on the cool tiles |
+| **Fall** | September 22 to November 30 | Orange trees, leaves that drift and pile up, fog on the water | Scarves, a pumpkin on the desk, warmer lamps |
+
+- The days are the site's own (`seasonOn()` in `widget/place.js`, by the Central day), so Timmy's place and the practice always agree.
+- **It turns gradually:** the first week of a season is a mix (snow melting in patches, the first leaves turning), and the first visit of
+  each season opens with one short look at the street, never blocking.
+- It reaches the street, yard, trees, sky, light, weather, clothes, what people talk about, and the sounds outside. The days get longer and
+  shorter with it. Holidays (WORLD.md, "Real time") go on top.
+- **Built as layers:** ground, trees, roofs and weather are separate from the buildings, so nothing has snow baked into it, and only the
+  season it is gets downloaded.
+- What you placed stays where you put it, in every season. The night regions keep their own weather.
 
 ## Decorating
 

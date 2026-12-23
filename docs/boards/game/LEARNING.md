@@ -83,7 +83,7 @@ audit. Totals only ([learner-data-privacy](../../../vault/rules/learner-data-pri
 
 | Question | Good | If not |
 |---|---|---|
-| Do people try it? | 40% of hub visitors finish a night | Make it the first thing on Home, shorten the opening |
+| Do people try it? | 40% of hub visitors finish a night | Make it the first thing on Home; see where in the opening or tutorial people stop, and shorten that |
 | Do they return? | 35% play on a second day within 14 days, 20% in a fourth week | Look at where nights are left, and fix that stop |
 | Is it study? | 75% of game time is on questions and explanations | Shorten animations and menus |
 | Does it teach? | Later accuracy on questions first met in the game is within 3 points of the bank's | Look at the sheet and the pace |

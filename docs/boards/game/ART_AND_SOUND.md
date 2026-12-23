@@ -93,6 +93,7 @@ pick its place file by region, where it now asks for `gumwood.js`; have `sound/p
 | Each region (8) | Ground, houses, far and near layers, ceiling, weather, 12 props, healed version, 5 germs, map backdrop | 700 KB |
 | Clinic | 14 rooms at 3 levels, yard, street, four seasons | 500 KB |
 | People | 9 regulars, 6 staff, 16 patients from parts, Floss: walk, sit, lie, talk | 200 KB |
+| The opening | Graduation hall, ferry and harbor, the dark practice; Timmy in cap and gown ([OPENING.md](OPENING.md)) | 400 KB, only if watched |
 | Decorations | 120 pieces, 4 turns each | 300 KB, by set |
 | Icons | 60 instruments, 40 charms, 16 moods, 12 rooms | 150 KB |
 
@@ -110,7 +111,7 @@ Written for the game, note by note, as code, then rendered ahead of time through
 - **Layers.** Each region has a calm track and a fight layer, the same length, tempo and key, playing together. The fight
   layer fades in with the first question, and a third touch of color comes with four right in a row. A question on screen
   turns everything down and takes out the melody, so you can think.
-- **Twenty tracks at launch,** about 30 minutes: title; clinic by morning, evening and night; eight regions (two layers each);
+- **Twenty-one tracks at launch,** about 30 minutes: title; the opening (the main theme, arranged to its five scenes); clinic by morning, evening and night; eight regions (two layers each);
   four boss themes (one for each act and the Ringmaster); the fair at 3 am; the finale; the pay and "Pocket cleared" stings.
   The ten radio tunes from decoration sets are short.
 - **Not wearing out:** loops of 70 to 90 seconds, two different middles chosen as it plays, and quiet gaps with only the place's

@@ -26,7 +26,7 @@ tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, player.js (m
 
 ## In the hub
 
-- It is the boards hub's game: More, Arcade, and a card on Home. `SH_HUB.arcade` lists it; the skin file (`pocket/arcade.js`)
+- It is the boards hub's game: More, Arcade, and a large moving picture on Home ([OPENING.md](OPENING.md)). `SH_HUB.arcade` lists it; the skin file (`pocket/arcade.js`)
   loads the game on first use, so the hub itself gets no slower.
 - **Questions** are drawn by the engine's own question card inside the game's panel, and recorded through the engine's one answer
   path (`HX.recordAnswer` with `ctx: "game"`): `src/boards/pocket/main.js`'s `lock()`.
