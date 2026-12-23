@@ -237,7 +237,7 @@ One kind, earned only by answering.
 | Moods, Depths and rooms | up to about half again |
 
 A usual night brings home $450 to $600, and two daytime cases about $250. What it buys is in [CLINIC.md](CLINIC.md). Game money
-is separate from the site's XP and Shiny Gold Crowns, and neither buys the other. Answers in the game pay the site's usual
+is separate from the site's XP and Shiny Gold Crowns, and neither buys the other. Progress, not money, earns pieces for Timmy's place ([REWARDS.md](REWARDS.md)). Answers in the game pay the site's usual
 XP, and a finished night pays the usual once-a-day arcade bonus, so a night in the game is never worth less than the bank.
 
 ## The first ten nights

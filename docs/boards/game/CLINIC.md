@@ -114,6 +114,7 @@ Fixed choices only.
   limit. Swap one a day.
 - **Sixty milestones** with a keepsake or a new instrument. Always a fixed number, never "all of them", so new content can't
   take one back.
-- **Site trophies:** two in the site's own case: *Night Shift* (finish the story) and *Lights On* (heal all eight regions).
+- **Site trophies:** two in the site's own case: *Night Shift* (finish the story) and *Lights On* (heal all eight regions). Fifteen more
+  on the boards hub's own shelf, and a collection for Timmy and Timmy's place that only boards progress earns: [REWARDS.md](REWARDS.md).
 - **Coming back after a break:** everyone is pleased to see you, the paths are swept, and the first night is a gentle one on
   what you're most likely to have forgotten.
