@@ -1,0 +1,36 @@
+# Deep Pocket's music and effects
+
+What the game plays, made from code: [ART_AND_SOUND.md](../../../docs/boards/game/ART_AND_SOUND.md) is the brief,
+[player.js](../../../src/boards/pocket/sound/player.js) plays it. **Nothing rendered is ever committed**
+([no-narration-in-the-repo](../../../vault/rules/no-narration-in-the-repo.md)): `out/` is ignored, and `python3 render.py` makes all of
+it again, the same to the byte with the same versions of the tools (the seeds are fixed).
+
+```bash
+apt-get update && apt-get install -y fluidsynth fluid-soundfont-gm musescore-general-soundfont lame
+pip install numpy scipy pyloudnorm
+python3 render.py                    # everything, about a minute; or name songs, or `fx` for the effects and the air
+python3 check.py gumwood             # what can be measured of a song: loudness, peaks, spectrum, the tune over the bed, joins, rubs
+node ../../build-boards.js           # render.py rewrote src/boards/pocket/sound/files.js, which the game is built with
+node ../push.mjs                     # puts it on the audio site and turns it on (its pull request there has to have merged)
+```
+
+| File | |
+|---|---|
+| `band.py` | The notation, the players (recordings of real instruments, through FluidSynth), their timing and touch, the rooms, the mix |
+| `songs.py` | The score. A song is four sections of eight bars (a, b, and c or d), each played by the parts in its `mix` |
+| `fx.py` | The effects, each made three times (`EFFECTS`: how loud, which file, how much echo), and the air of a place |
+| `render.py` | Plays it all, masters it (bed and tune at -16 LUFS), writes `out/*.mp3` and `sound/files.js` |
+| `check.py` | The measurements |
+
+- **Layers.** `bed` always; `tune`, which steps back while a question is up; `fight`; `spark` at four right in a row. In the boss's song
+  the fight layer waits until it's grumpy.
+- **A new region** (from DP-13): a song in `songs.py` with those four layers and a different band, under 1.6 MB for bed, tune and fight; its
+  germs' voices, each with a roar, in a pack of their own in `fx.py` (`fx-<region>`), named by `voice` in `world/looks.js`; its air. The player
+  loads `fx-gumwood` by name today (`start()`), so that becomes the region's.
+- **Timmy's five notes** are C F G C A over F. Every region has them somewhere.
+- **A new effect** is played as `sound.play('name')`, or `w.sfx('name', x)` from the scene. `tools/ci/game-data.test.js` fails on one that
+  is played and not made, and on one that is made and never played.
+- **What nobody has checked** is how it sounds: an agent can measure, not hear. Sam's ears decide.
+
+**Credits** (both fonts are under the MIT license; the About page names them when the game goes live, DP-22): FluidR3 GM by Frank Wen;
+MuseScore General by S. Christian Collins. The music is written for the game.

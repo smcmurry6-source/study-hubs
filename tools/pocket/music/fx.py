@@ -62,7 +62,7 @@ def right(r, i):
     n = F5[i]; low = F5[i - 2] if i > 1 else (72, 74)[i]; x = fit(play('marimba', [(0, n - 12, .3, .75), (.075, n, .4, .8)], 1.1), .8 * play('celesta', [(0, n, .3, .6), (.075, n + 12, .5, .62)], 1.3), .3 * play('glock', [(.075, n + 12, .5, .4 + i * .04)], 1.2), .35 * play('harp', [(0, low - 12, .6, .6)], 1.1))
     if i > 2: x = fit(x, at(.14, .22 * play('glock', [(0, n + 19, .4, .4)], 1)))
     return x
-def wrong(r, i): return fit(play('marimba', [(0, 53, .3, .5), (.13, 51 - i % 2, .4, .45)], .8, 1800), .5 * play('bassoon', [(0, 53, .13, .4), (.13, 51 - i % 2, .24, .35)], .7, 1500))
+def wrong(r, i): x = fit(play('marimba', [(0, 53, .3, .5), (.13, 51 - i % 2, .4, .45)], .8, 1800), .5 * play('bassoon', [(0, 53, .13, .4), (.13, 51 - i % 2, .24, .35)], .7, 1500)); return (x * np.minimum(1, np.exp(-(np.arange(len(x)) / SR - .32) / .09)))[:int(.75 * SR)]
 def tap(r, i): return fit(ring(r, .09, 880 * (1 + .06 * i), WOOD, .014), .25 * air(r, .02, 1500, 7000) * env(.02, .0008, .005))
 def pick(r, i): return fit(ring(r, .12, 1180 * (1 + .05 * i), WOOD, .017), at(.028, .6 * ring(r, .12, 1570 * (1 + .05 * i), WOOD, .02)))
 def lock(r, i): return fit(ring(r, .16, 520 * (1 + .04 * i), WOOD, .03), at(.05, .5 * ring(r, .2, 2100, METAL, .035)), .5 * thud(r, 200, 90, .12, .03, .2))

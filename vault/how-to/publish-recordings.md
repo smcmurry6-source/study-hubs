@@ -70,6 +70,12 @@ after it stops (archiving takes `video` out: [archived-hubs-drop-their-audio](..
 `"audio": "off"` takes only a hub's audio folder. The video's Study guide isn't on the audio site: it's the hub's own
 `content/cram.json`, drawn as a page (`tools/cram-video/sheet.mjs`).
 
+## A hub's game
+
+Deep Pocket's sound (the boards hub, on `claude/boards-hub`) goes under `hubs/boards/game/`, named by `content/game.json`: `node tools/pocket/push.mjs`, after
+`python3 tools/pocket/music/render.py` ([its README](../../tools/pocket/music/README.md)). It works once the audio site takes game files
+([study-hubs-audio #3](https://github.com/smcmurry6-source/study-hubs-audio/pull/3), waiting for Sam's "merge").
+
 ## When something goes wrong
 
 - **Publish failed:** the audio repo's Actions, Publish, the run's first step names the upload and why (one that
