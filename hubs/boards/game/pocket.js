@@ -1011,12 +1011,14 @@ module.exports = function page(root, icons) {
   const quiet = () => { $('intent').hidden = true; $('tags').hidden = true; };
   function follow() {
     const right = wide() && !$('panel').hidden ? el.clientWidth - $('panel').offsetWidth - 20 : el.clientWidth, min = $('hud').offsetTop + $('hud').offsetHeight + 2, e = $('intent');
-    if (!e.hidden) { const p = W.project(W.foePos(4.15, lone)), w = e.offsetWidth / 2 + 8; e.style.transform = `translate(${Math.round(Math.max(w, Math.min(right - w, p.x)) - w + 8)}px,${Math.round(Math.max(min, p.y - e.offsetHeight))}px)`; }
+    // on a phone, over a sheet from the moment it opens: the scene glides up out of its way, and a slow phone draws that late
+    const low = wide() || $('panel').hidden ? Infinity : $('panel').offsetTop, over = (y, tall) => Math.round(Math.max(min, Math.min(low, y) - tall));
+    if (!e.hidden) { const p = W.project(W.foePos(4.15, lone)), w = e.offsetWidth / 2 + 8; e.style.transform = `translate(${Math.round(Math.max(w, Math.min(right - w, p.x)) - w + 8)}px,${over(p.y, e.offsetHeight)}px)`; }
     if (voice) { const b = $('bubble'), p = W.project(voice()), w = b.offsetWidth / 2 + 8; b.style.transform = `translate(${Math.round(Math.max(w, Math.min(el.clientWidth - w, p.x)) - w + 8)}px,${Math.round(Math.max(8, p.y - b.offsetHeight))}px)`; }
     if ($('tags').hidden) return;
     // side by side over their germs, never on top of each other
     const at = tags.filter(t => !t.el.hidden).map(t => { const p = W.project(W.foePos(4.3, t.i)); return { t, x: p.x, y: p.y, w: t.el.offsetWidth }; }).sort((a, b) => a.x - b.x); let edge = right - 5;
-    for (const a of at.reverse()) { a.x = Math.min(a.x, edge - a.w / 2); edge = a.x - a.w / 2 - 6; } edge = 5; for (const a of at.reverse()) { a.x = Math.max(a.x, edge + a.w / 2); edge = a.x + a.w / 2 + 6; a.t.el.style.transform = `translate(${Math.round(a.x - a.w / 2)}px,${Math.round(Math.max(min, a.y - a.t.el.offsetHeight))}px)`; }
+    for (const a of at.reverse()) { a.x = Math.min(a.x, edge - a.w / 2); edge = a.x - a.w / 2 - 6; } edge = 5; for (const a of at.reverse()) { a.x = Math.max(a.x, edge + a.w / 2); edge = a.x + a.w / 2 + 6; a.t.el.style.transform = `translate(${Math.round(a.x - a.w / 2)}px,${over(a.y, a.t.el.offsetHeight)}px)`; }
   }
   function popup(at, text, cls = '') {
     const p = W.settle(at), b = document.createElement('b'); b.className = cls && 'dp-' + cls; b.textContent = text;

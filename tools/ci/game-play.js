@@ -178,7 +178,9 @@ function nights() {
 }
 /* every stop, picked up from the save: it fits, nothing covers a button, and leaving it there again changes nothing */
 async function stops(browser, { width, height, still, dark }) {
-  const { ctx, p, errors } = await open(browser, { width, height, still, dark }), at = `${width}px`, all = nights(), bad = [];
+  // a question that's open is one of the bank's longest, so its sheet is as tall as it gets
+  const before = () => { window.onlyThese = all => { const len = q => q.stem.length + q.choices.join('').length; return all.filter(q => q.type === 'mcq' && !q.case).sort((a, b) => len(b) - len(a)).slice(0, 80); }; };
+  const { ctx, p, errors } = await open(browser, { width, height, still, dark, before }), at = `${width}px`, all = nights(), bad = [];
   try {
     await p.goto(base + '#more/arcade'); await p.waitForSelector('[data-game="deep-pocket"]');
     for (const [name, night] of Object.entries(all)) {
@@ -188,8 +190,8 @@ async function stops(browser, { width, height, still, dark }) {
       const carry = async () => { await phase(p, 'title'); await p.evaluate(() => window.game.world.setSpeed(8)); await p.waitForSelector('#dp-carry'); await p.waitForTimeout(400);
         // the germs' tags are in their places as they appear, not once the scene is next drawn, which a slow machine puts off
         await p.evaluate(() => { window.piled = 0; new MutationObserver(() => { const t = [...document.querySelectorAll('.dp-tag')].map(b => b.getBoundingClientRect()).filter(r => r.width); if (t.some((r, i) => t.some((q, k) => k > i && Math.abs(r.left - q.left) < r.width / 2))) window.piled++; }).observe(document.querySelector('#dp-tags'), { childList: true });
-          // and out from under a sheet that opens beside them, as it opens
-          window.under = 0; const panel = document.querySelector('#dp-panel'); new MutationObserver(() => { const q = panel.getBoundingClientRect(); if (q.width && q.left > innerWidth / 4 && [...document.querySelectorAll('.dp-tag')].some(b => { const r = b.getBoundingClientRect(); return r.width && r.right > q.left; })) window.under++; }).observe(panel, { attributes: true, attributeFilter: ['hidden'] }); });
+          // and out from under a sheet that opens beside them, or below them on a phone, as it opens (on the smallest, with the tallest sheet, only a tag's foot is behind it)
+          window.under = 0; const panel = document.querySelector('#dp-panel'); new MutationObserver(() => { const q = panel.getBoundingClientRect(), beside = q.left > innerWidth / 4; if (q.width && [...document.querySelectorAll('.dp-tag')].some(b => { const r = b.getBoundingClientRect(); return r.width && (beside ? r.right > q.left : r.top + r.height / 2 > panel.offsetTop - 4); })) window.under++; }).observe(panel, { attributes: true, attributeFilter: ['hidden'] }); });
         await p.click('#dp-carry'); await p.waitForFunction(() => !['act', 'title', 'load'].includes(window.game.phase)); return state(p); };
       const one = await carry(); await settled(p); await p.waitForTimeout(60); if (shots) await p.screenshot({ path: path.join(shots, `stop-${name}-${width}.png`) });
       bad.push(...(await wrong(p)).map(w => `${name}: ${w}`)); assert.deepEqual({ ...one.night, fight: null }, { ...v.night, fight: null }, `${name}: the same stop`);
