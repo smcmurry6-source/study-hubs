@@ -14,10 +14,12 @@ def("world/engine.js", function(module, require){
   uniform vec2 uV;out vec2 vC;flat out vec4 vR,vE,vS,vT;flat out vec3 vZ;flat out vec2 vF;
   void main(){vec2 c=vec2(gl_VertexID&1,gl_VertexID>>1);vC=c*aR.zw;vec2 l=vC-aO;vec2 p=aP.xy+vec2(aM.x*l.x+aM.y*l.y,aM.z*l.x+aM.w*l.y);vR=aR;vE=aE;vS=aS;vT=aT;vZ=vec3(aP.z,aZ);vF=vec2(sign(aM.x+.0001),1.);gl_Position=vec4(p.x/uV.x*2.-1.,1.-p.y/uV.y*2.,0,1);}`;
   const FS_SPR = `#version 300 es
-  precision highp float;precision highp int;uniform highp sampler2D uA,uB,uC;uniform vec3 uH;in vec2 vC;flat in vec4 vR,vE,vS,vT;flat in vec3 vZ;flat in vec2 vF;layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;
-  vec3 tx(ivec2 p){return vE.x<.5?texelFetch(uA,p,0).rgb:vE.x<1.5?texelFetch(uB,p,0).rgb:texelFetch(uC,p,0).rgb;}
+  precision highp float;precision highp int;uniform highp sampler2D uA,uB,uC,uD;uniform sampler2D uE,uF,uG,uH;uniform vec4 uSw,uSh;in vec2 vC;flat in vec4 vR,vE,vS,vT;flat in vec3 vZ;flat in vec2 vF;layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;
+  vec3 tx(ivec2 p){return vE.x<.5?texelFetch(uA,p,0).rgb:vE.x<1.5?texelFetch(uB,p,0).rgb:vE.x<2.5?texelFetch(uC,p,0).rgb:texelFetch(uD,p,0).rgb;}
+  float s1(vec2 q){return vE.x<.5?texture(uE,q).r:vE.x<1.5?texture(uF,q).r:vE.x<2.5?texture(uG,q).r:texture(uH,q).r;}
+  vec3 shape(ivec2 p){int i=int(vE.x+.5);vec2 q=(vec2(p)+.5)/vec2(uSw[i]*3.,uSh[i]);return vec3(s1(q),s1(q+vec2(1./3.,0)),s1(q+vec2(2./3.,0)));}
   void main(){ivec2 c=ivec2(clamp(floor(vC),vec2(0),vR.zw-1.));ivec2 p=ivec2(vR.xy)+c;vec3 a=tx(p);if(a.r<.004)discard;if(vE.w<1.&&float(c.y)<vR.w*(1.-vE.w)+2.*sin(float(c.x)*.7))discard;
-   float h=vE.x<.5?uH.x:vE.x<1.5?uH.y:uH.z;vec3 b=tx(p+ivec2(0,int(h)));float m=floor(a.r*255./4.+.5);for(int i=0;i<4;i++)if(vS[i]>0.&&abs(m-vS[i])<.5){m=vT[i];break;}
+   vec3 b=shape(p);float m=floor(a.r*255./4.+.5);for(int i=0;i<4;i++)if(vS[i]>0.&&abs(m-vS[i])<.5){m=vT[i];break;}
    float z=vZ.x+mix(vZ.y,vZ.z,b.b);float e=clamp((z+1024.)/2048.,0.,1.);gl_FragDepth=1.-e;float q=floor(e*65535.);o0=vec4(m/255.,a.g<.004?0.:clamp(a.g+vE.z*.5,.01,1.),a.b,vE.y);o1=vec4((b.r*2.-1.)*vF.x*.5+.5,b.g,floor(q/256.)/255.,mod(q,256.)/255.);}`;
   const VS_FULL = `#version 300 es
   void main(){vec2 p=vec2(gl_VertexID%2,gl_VertexID/2)*4.-1.;gl_Position=vec4(p,0,1);}`;
@@ -30,7 +32,7 @@ def("world/engine.js", function(module, require){
     float md=max(0.,dot(n,uMoon.xyz)*.8+.2)*uMoon.w;L+=md;T+=md*(uMoonC.rgb-1.)*uMoonC.a;
     for(int i=0;i<uN;i++){vec3 d=uL[i].xyz-P;float l=length(d);if(l>uL[i].w)continue;float at=pow(1.-l/uL[i].w,1.3)*uD[i].w*max(0.,dot(n,d)/(l+.001)*.8+.2);K+=at;T+=at*(uD[i].rgb-1.);}L+=K/(1.+.62*K);
     for(int i=0;i<uK;i++){vec3 r=P-uS[i].xyz;float h=dot(r,uUp);r-=h*uUp;float k=length(r)/uS[i].w;if(k<1.&&h<7.&&h>-26.)L-=(1.-k*k)*.34*smoothstep(7.,1.,h);}
-    float lf=a.g<.002?0.:clamp(L*8.+by*.05,0.,7.);int lv=int(floor(lf));c=texelFetch(uP,ivec2(lv,m),0).rgb;if((m==32||m==25||m==2||m==24)&&lv<7)c=mix(c,texelFetch(uP,ivec2(lv+1,m),0).rgb,floor(fract(lf)*4.)/4.);c*=1.+clamp(T,-.6,.85)*.6;float em=a.b;c+=em*c*.85;glow=em;c=mix(c,vec3(1.,.97,.86)*(.72+.28*float(lv)/7.),a.a*.72);glow=max(glow,a.a*.12);
+    float lf=a.g<.002?0.:clamp(L*8.+by*.05,0.,7.);int lv=int(floor(lf));c=texelFetch(uP,ivec2(lv,m),0).rgb;if((m==32||m==25||m==2||m==24||m==75||m==76)&&lv<7)c=mix(c,texelFetch(uP,ivec2(lv+1,m),0).rgb,floor(fract(lf)*4.)/4.);c*=1.+clamp(T,-.6,.85)*.6;float em=a.b;c+=em*c*.85;glow=em;c=mix(c,vec3(1.,.97,.86)*(.72+.28*float(lv)/7.),a.a*.72);glow=max(glow,a.a*.12);
     float fg=clamp((uFog.x-z)/uFog.y,0.,1.)*uFog.z*(1.-em*.75);fg=floor(fg*48.+by*.5+.5)/48.;c=mix(c,uFogC.rgb,clamp(fg,0.,1.));}
    vec3 ha=vec3(0);for(int i=0;i<uN;i++)if(uHa[i]>0.){float r=uL[i].w*.72;float d=length(gl_FragCoord.xy-uL[i].xy)/r;if(d<1.)ha+=uD[i].rgb*uHa[i]*(1.-d)*(1.-d);}
    if(uRay.x>0.){float u=gl_FragCoord.x+(uV.y-gl_FragCoord.y)*.55-uRay.y;float s=.5+.5*sin(u*.05+uT*.13)+.35*sin(u*.121-uT*.09);ha+=uRay.x*max(0.,s-.45)*vec3(.62,.9,1.)*smoothstep(uRay.z,uRay.w,gl_FragCoord.y)*(z<uRay.y*0.-30.||m==0?1.:.45);}
@@ -70,13 +72,19 @@ def("world/engine.js", function(module, require){
     const g = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' }); if (!g) throw new Error('This browser has no WebGL 2');
     const prog = (v, f) => { const p = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, v], [g.FRAGMENT_SHADER, f]]) { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(o)); g.attachShader(p, o); } g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(p)); const u = {}, n = g.getProgramParameter(p, g.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const k = g.getActiveUniform(p, i).name.replace('[0]', ''); u[k] = g.getUniformLocation(p, k); } return { p, u }; };
     const P = { spr: prog(VS_SPR, FS_SPR), lit: prog(VS_FULL, FS_LIT), fx: prog(VS_FX, FS_FX), down: prog(VS_FULL, FS_DOWN), up: prog(VS_FULL, FS_UP), out: prog(VS_FULL, FS_OUT) };
-    const names = Object.keys(ART.sheets), imgs = await Promise.all(names.map(n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Could not load ' + n)); i.src = url(n + '.webp'); })));
-    g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.pixelStorei(g.UNPACK_ALIGNMENT, 1);
     const tex = (f, w, h) => { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, f], [g.TEXTURE_MAG_FILTER, f], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v); if (w) g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, null); return t; };
-    const sheets = imgs.map(i => { const t = tex(g.NEAREST); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, g.RGBA, g.UNSIGNED_BYTE, i); return t; });
-    const ramp = new Uint8Array(8 * 64 * 4); ART.ramps.forEach((r, i) => { for (let j = 0; j < r.length / 6; j++) { const v = parseInt(r.substr(j * 6, 6), 16); ramp.set([v >> 16, v >> 8 & 255, v & 255, 255], (i * 8 + j) * 4); } });
-    const pal = tex(g.NEAREST); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, 8, 64, 0, g.RGBA, g.UNSIGNED_BYTE, ramp);
-    const SPR = {}; names.forEach((n, i) => { const s = ART.sheets[n].s; for (const k in s) SPR[k] = { sheet: i, ...s[k] }; });
+    /* the sheets, two pictures each: what every pixel is made of, exact, and its shape (which way it faces and how near), in gray at half the
+       size. The first three are always here; the fourth place is the region's own, and a sprite of a sheet that isn't in yet isn't drawn */
+    const names = Object.keys(ART.sheets), sheets = names.map(() => null), SPR = {}, picture = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Could not load ' + n)); i.src = url(n + '.webp'); });
+    const none = [tex(g.NEAREST, 1, 1), tex(g.LINEAR, 1, 1)];
+    async function load(n) {
+      const at = names.indexOf(n), [a, b] = await Promise.all([picture(n), picture(n + '-shape')]); if (sheets[at] || E.dead) return;
+      const t = tex(g.NEAREST); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, g.RGBA, g.UNSIGNED_BYTE, a); const u = tex(g.LINEAR); g.texImage2D(g.TEXTURE_2D, 0, g.R8, g.RED, g.UNSIGNED_BYTE, b);
+      sheets[at] = { a, b, t, u }; const s = ART.sheets[n].s; for (const k in s) SPR[k] = { sheet: at, ...s[k] };
+    }
+    const RAMPS = 128, ramp = new Uint8Array(8 * RAMPS * 4); ART.ramps.forEach((r, i) => { for (let j = 0; j < r.length / 6; j++) { const v = parseInt(r.substr(j * 6, 6), 16); ramp.set([v >> 16, v >> 8 & 255, v & 255, 255], (i * 8 + j) * 4); } });
+    const pal = tex(g.NEAREST); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, 8, RAMPS, 0, g.RGBA, g.UNSIGNED_BYTE, ramp);
     const NI = 27, NF = 13, ib = new Float32Array(400 * NI), fb = new Float32Array(1400 * NF); let ni = 0, nf = 0;
     const inst = (n, spec) => { const v = g.createVertexArray(), b = g.createBuffer(); g.bindVertexArray(v); g.bindBuffer(g.ARRAY_BUFFER, b); let o = 0; spec.forEach((s, i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, s, g.FLOAT, false, n * 4, o * 4); g.vertexAttribDivisor(i, 1); o += s; }); return { v, b }; };
     const vs = inst(NI, [3, 4, 2, 4, 2, 4, 4, 4]), vf = inst(NF, [4, 4, 4, 1]), v0 = g.createVertexArray();
@@ -85,16 +93,16 @@ def("world/engine.js", function(module, require){
     const bind = (i, t) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, t); };
     const li = new Float32Array(120), ld = new Float32Array(120), lh = new Float32Array(30), sh = new Float32Array(64); let nl = 0, ns = 0, VH = 0;
     const E = {
-      SPR, imgs, names,
+      SPR, load,
       begin(vw, vh) { ni = nf = nl = ns = 0; VH = vh; if (vw > W || vh > H) alloc(Math.max(vw, W), Math.max(vh, H)); E.vw = vw; E.vh = vh; },
-      spr(n, f, x, y, z, o) { const s = SPR[n], r = s.f[f]; if (!r || ni >= 400) return; const sx = o && o.sx || 1, sy = o && o.sy || 1, a = o && o.rot || 0, c = Math.cos(a), q = Math.sin(a), i = ni++ * NI, m = o && o.map; if (!a && !(o && o.free)) { x = Math.round(x); y = Math.round(y); } ib.set([x, y, z, r[0], r[1], r[2], r[3], r[4], r[5], c * sx, -q * sy, q * sx, c * sy, s.z[0], s.z[1], s.sheet, o && o.flash || 0, o && o.bias || 0, o && o.show != null ? o.show : 1], i); for (let k = 0; k < 4; k++) { ib[i + 19 + k] = m && m[k] ? m[k][0] : 0; ib[i + 23 + k] = m && m[k] ? m[k][1] : 0; } },
+      spr(n, f, x, y, z, o) { const s = SPR[n], r = s && s.f[f]; if (!r || ni >= 400) return; const sx = o && o.sx || 1, sy = o && o.sy || 1, a = o && o.rot || 0, c = Math.cos(a), q = Math.sin(a), i = ni++ * NI, m = o && o.map; if (!a && !(o && o.free)) { x = Math.round(x); y = Math.round(y); } ib.set([x, y, z, r[0], r[1], r[2], r[3], r[4], r[5], c * sx, -q * sy, q * sx, c * sy, s.z[0], s.z[1], s.sheet, o && o.flash || 0, o && o.bias || 0, o && o.show != null ? o.show : 1], i); for (let k = 0; k < 4; k++) { ib[i + 19 + k] = m && m[k] ? m[k][0] : 0; ib[i + 23 + k] = m && m[k] ? m[k][1] : 0; } },
       light(x, y, z, r, k, c, halo) { if (nl >= 30 || k <= 0) return; li.set([x, VH - y, z, r], nl * 4); ld.set([c[0], c[1], c[2], k], nl * 4); lh[nl++] = halo || 0; },
       shadow(x, y, z, r) { if (ns < 16) sh.set([x, VH - y, z, r], ns++ * 4); },
       fx(k, x, y, z, hx, hy, rot, t, c, a, add) { if (nf >= 1400) return; fb.set([x, y, z, hx, hy, rot, k, t, c[0], c[1], c[2], a, add ? 1 : 0], nf++ * NF); },
       end(e) {
         const vw = E.vw, vh = E.vh, cw = canvas.width, ch = canvas.height; g.disable(g.BLEND); g.enable(g.DEPTH_TEST); g.depthMask(true); g.depthFunc(g.LEQUAL);
         g.bindFramebuffer(g.FRAMEBUFFER, R.gf); g.viewport(0, 0, vw, vh); g.clearColor(0, 0, 0, 0); g.clearDepth(1); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
-        g.useProgram(P.spr.p); let u = P.spr.u; sheets.forEach((t, i) => bind(i, t)); g.uniform1i(u.uA, 0); g.uniform1i(u.uB, 1); g.uniform1i(u.uC, 2); g.uniform3f(u.uH, ...names.map(n => ART.sheets[n].h)); g.uniform2f(u.uV, vw, vh); g.bindVertexArray(vs.v); g.bindBuffer(g.ARRAY_BUFFER, vs.b); g.bufferData(g.ARRAY_BUFFER, ib.subarray(0, ni * NI), g.STREAM_DRAW); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, ni);
+        g.useProgram(P.spr.p); let u = P.spr.u; for (let i = 0; i < 4; i++) { const s = sheets[i]; bind(i, s ? s.t : none[0]); bind(4 + i, s ? s.u : none[1]); g.uniform1i(u['u' + 'ABCD'[i]], i); g.uniform1i(u['u' + 'EFGH'[i]], 4 + i); } g.uniform4f(u.uSw, ...names.map(n => ART.sheets[n].w)); g.uniform4f(u.uSh, ...names.map(n => ART.sheets[n].h)); g.uniform2f(u.uV, vw, vh); g.bindVertexArray(vs.v); g.bindBuffer(g.ARRAY_BUFFER, vs.b); g.bufferData(g.ARRAY_BUFFER, ib.subarray(0, ni * NI), g.STREAM_DRAW); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, ni);
         g.bindFramebuffer(g.FRAMEBUFFER, R.lf); g.disable(g.DEPTH_TEST); g.useProgram(P.lit.p); u = P.lit.u; bind(0, R.a); bind(1, R.b); bind(2, pal); g.uniform1i(u.uG0, 0); g.uniform1i(u.uG1, 1); g.uniform1i(u.uP, 2); g.uniform2f(u.uV, vw, vh); g.uniform1i(u.uN, nl); g.uniform1i(u.uK, ns); g.uniform4fv(u.uL, li); g.uniform4fv(u.uD, ld); g.uniform1fv(u.uHa, lh); g.uniform4fv(u.uS, sh); g.uniform3fv(u.uUp, e.up); g.uniform4fv(u.uAmb, e.amb); g.uniform4fv(u.uMoon, e.moon); g.uniform4fv(u.uMoonC, e.moonC); g.uniform4fv(u.uFog, e.fog); g.uniform4fv(u.uFogC, e.fogC); g.uniform4fv(u.uEdge, e.edge || [0, 0, 1, 0]); g.uniform4fv(u.uRay, e.ray || [0, 0, 0, 1]); g.uniform3fv(u.uBg0, e.bg0); g.uniform3fv(u.uBg1, e.bg1); g.uniform3fv(u.uWarm, e.warm || [1, 1, 1]); g.uniform1f(u.uT, e.t); g.bindVertexArray(v0); g.drawArrays(g.TRIANGLES, 0, 3);
         if (nf) { g.enable(g.DEPTH_TEST); g.depthMask(false); g.enable(g.BLEND); g.blendFuncSeparate(g.ONE, g.ONE_MINUS_SRC_ALPHA, g.ZERO, g.ONE); g.useProgram(P.fx.p); g.uniform2f(P.fx.u.uV, vw, vh); g.bindVertexArray(vf.v); g.bindBuffer(g.ARRAY_BUFFER, vf.b); g.bufferData(g.ARRAY_BUFFER, fb.subarray(0, nf * NF), g.STREAM_DRAW); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, nf); g.disable(g.DEPTH_TEST); g.disable(g.BLEND); g.depthMask(true); g.bindVertexArray(v0); }
         g.useProgram(P.down.p); u = P.down.u; g.uniform1i(u.uX, 0); let src = R.l, w = W, h = H, aw = vw, ah = vh; for (let k = 0; k < 4; k++) { g.bindFramebuffer(g.FRAMEBUFFER, R.mf[k]); g.viewport(0, 0, Math.ceil(aw / 2), Math.ceil(ah / 2)); bind(0, src); g.uniform2f(u.uD, 1 / w, 1 / h); g.uniform2f(u.uM, (aw - .5) / w, (ah - .5) / h); g.uniform1f(u.uFirst, k ? 0 : 1); g.drawArrays(g.TRIANGLES, 0, 3); src = R.m[k]; w = W >> k + 1; h = H >> k + 1; aw = Math.ceil(aw / 2); ah = Math.ceil(ah / 2); }
@@ -102,12 +110,13 @@ def("world/engine.js", function(module, require){
         g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, cw, ch); g.useProgram(P.out.p); u = P.out.u; bind(0, R.l); bind(1, R.m[0]); g.uniform1i(u.uX, 0); g.uniform1i(u.uY, 1); g.uniform2f(u.uC, cw, ch); g.uniform2f(u.uO, e.ox, vh - ch / e.scale - e.oy); g.uniform2f(u.uTs, 1 / W, 1 / H); g.uniform2f(u.uYs, 1 / (W >> 1), 1 / (H >> 1)); g.uniform2f(u.uZc, e.zx, ch - e.zy); g.uniform1f(u.uSc, e.scale); g.uniform1f(u.uZ, e.zoom); g.uniform1f(u.uAb, e.ab || 0); g.uniform1f(u.uFl, e.flash || 0); g.uniform3fv(u.uFc, e.flashC || [1, .97, .85]); g.uniform1f(u.uVg, e.vig); g.uniform1f(u.uBl, e.bloom); g.drawArrays(g.TRIANGLES, 0, 3);
       },
       still(n, f, o = {}) { // one frame, lit once on the page's side: card art and portraits
-        const s = SPR[n], r = s.f[f], h = ART.sheets[names[s.sheet]].h, c = document.createElement('canvas'), pad = o.pad || 0, q = o.crop || [0, 0, r[2], r[3]]; c.width = q[2] + pad * 2; c.height = q[3] + pad * 2; const t = document.createElement('canvas'); t.width = r[2]; t.height = r[3] * 2; const tg = t.getContext('2d', { willReadFrequently: true }); tg.drawImage(imgs[s.sheet], r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]); tg.drawImage(imgs[s.sheet], r[0], r[1] + h, r[2], r[3], 0, r[3], r[2], r[3]); const d = tg.getImageData(0, 0, r[2], r[3] * 2).data, cx = c.getContext('2d'), out = cx.createImageData(q[2], q[3]);
-        for (let y = 0; y < q[3]; y++) for (let x = 0; x < q[2]; x++) { const X = x + q[0], Y = y + q[1], i = (Y * r[2] + X) * 4, j = i + r[2] * r[3] * 4, m0 = Math.round(d[i] / 4), m = o.map ? (o.map.find(p => p[0] === m0) || [0, m0])[1] : m0; if (!m || X >= r[2] || Y >= r[3]) continue; const nx = d[j] / 127.5 - 1, ny = d[j + 1] / 127.5 - 1, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)), L = (o.amb || .3) + .16 * ny + (d[i + 1] / 127.5 - 1) * .95 + .62 * (o.key || 1) * Math.max(0, (-nx * .5 + ny * .62 + nz * .6) * .8 + .2), lv = d[i + 1] < 2 ? 0 : Math.max(0, Math.min(7, Math.floor(L * 8))), k = (m * 8 + lv) * 4, e = 1 + d[i + 2] / 400, p = (y * q[2] + x) * 4; out.data[p] = Math.min(255, ramp[k] * e); out.data[p + 1] = Math.min(255, ramp[k + 1] * e); out.data[p + 2] = Math.min(255, ramp[k + 2] * e); out.data[p + 3] = 255; }
+        const s = SPR[n], r = s.f[f], S = sheets[s.sheet], hw = ART.sheets[names[s.sheet]].w / 2, c = document.createElement('canvas'), pad = o.pad || 0, q = o.crop || [0, 0, r[2], r[3]]; c.width = q[2] + pad * 2; c.height = q[3] + pad * 2; const t = document.createElement('canvas'); t.width = r[2]; t.height = r[3] * 4; const tg = t.getContext('2d', { willReadFrequently: true }); tg.drawImage(S.a, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]); for (let k = 0; k < 3; k++) tg.drawImage(S.b, hw * k + r[0] / 2, r[1] / 2, r[2] / 2, r[3] / 2, 0, r[3] * (k + 1), r[2], r[3]); const d = tg.getImageData(0, 0, r[2], r[3] * 4).data, cx = c.getContext('2d'), out = cx.createImageData(q[2], q[3]);
+        for (let y = 0; y < q[3]; y++) for (let x = 0; x < q[2]; x++) { const X = x + q[0], Y = y + q[1], i = (Y * r[2] + X) * 4, j = i + r[2] * r[3] * 4, j2 = j + r[2] * r[3] * 4, m0 = Math.round(d[i] / 4), m = o.map ? (o.map.find(p => p[0] === m0) || [0, m0])[1] : m0; if (!m || X < 0 || Y < 0 || X >= r[2] || Y >= r[3]) continue; const nx = d[j] / 127.5 - 1, ny = d[j2] / 127.5 - 1, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)), L = (o.amb || .3) + .16 * ny + (d[i + 1] / 127.5 - 1) * .95 + .62 * (o.key || 1) * Math.max(0, (-nx * .5 + ny * .62 + nz * .6) * .8 + .2), lv = d[i + 1] < 2 ? 0 : Math.max(0, Math.min(7, Math.floor(L * 8))), k = (m * 8 + lv) * 4, e = 1 + d[i + 2] / 400, p = (y * q[2] + x) * 4; out.data[p] = Math.min(255, ramp[k] * e); out.data[p + 1] = Math.min(255, ramp[k + 1] * e); out.data[p + 2] = Math.min(255, ramp[k + 2] * e); out.data[p + 3] = 255; }
         cx.putImageData(out, pad, pad); return c.toDataURL(); }
     };
     /* frames handed over but not drawn yet, and how long one really takes: the page's own clock can't tell, since a slow
        machine lets it run ahead while frames pile up. waiting(now) is how many are left; E.cost is in ms */
+    await Promise.all(names.slice(0, 3).map(load));
     const due = []; let freeAt = 0; E.cost = 0;
     E.sent = now => { const s = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0); g.flush(); if (s) due.push({ s, at: now }); };
     E.waiting = now => {
@@ -121,8 +130,8 @@ def("world/engine.js", function(module, require){
 });
 /* ---- world/atlas.js ---- */
 def("world/atlas.js", function(module, require){
-/* Built by the sprite baker (tools/pocket/bake/pack.py): where every frame sits in the three sheets, and the color ramps. */
-module.exports = {"sheets":{"pocket":{"w":1536,"h":783,"s":{"timA":{"f":[[413,617,94,56,50,53],[507,617,94,56,50,53],[1077,555,94,57,50,53],[1171,555,94,57,50,53],[601,617,94,56,50,53],[1265,555,94,57,50,54],[1359,555,94,57,50,54],[0,617,94,57,50,54],[695,617,94,56,50,53],[82,674,95,55,49,56],[177,674,94,55,50,54],[271,674,94,55,50,54],[365,674,96,55,50,56],[461,674,98,55,49,54],[559,674,98,55,49,54],[1102,325,71,72,51,65],[1309,421,69,66,51,54],[657,674,111,55,49,54],[522,421,102,67,48,53],[0,490,102,65,49,52]],"z":[-100,100],"a":{"idle":[0,8],"blink":[8,1],"run":[9,6],"scaler":[15,5]}},"timB":{"f":[[1272,490,92,62,51,53],[789,617,111,56,49,53],[900,617,111,56,49,53],[1011,617,92,56,50,53],[768,674,96,55,50,52],[496,555,93,59,51,52],[0,421,69,69,51,57],[1378,421,69,66,51,54],[1103,617,92,56,49,53],[864,674,87,55,50,53],[649,490,86,64,50,61],[1022,325,80,74,50,72],[310,555,98,60,51,53],[951,674,112,55,50,53]],"z":[-100,100],"a":{"drill":[0,3],"dam":[3,3],"throwL":[6,1],"throwA":[7,1],"toss":[8,2],"mirror":[10,2],"beam":[12,2]}},"timC":{"f":[[1063,674,94,55,50,52],[938,325,84,76,50,81],[1173,325,86,71,50,74],[1259,325,94,71,52,63],[589,555,96,59,51,53],[102,490,99,65,51,53],[1239,674,79,54,50,51],[1399,674,79,53,50,50],[0,730,79,53,50,50],[237,730,79,52,50,49],[79,730,79,53,50,50],[158,730,79,53,50,50],[1195,617,107,56,50,53],[1302,617,80,56,50,53],[94,617,80,57,50,53],[1382,617,80,56,50,53],[174,617,80,57,50,54]],"z":[-100,100],"a":{"cheer":[0,3],"hurt":[3,2],"fall":[5,3],"nap":[8,4],"floss":[12,1],"bye":[13,4]}},"gerA":{"f":[[1008,114,123,104,70,94],[124,222,125,102,71,92],[374,222,125,101,71,91],[499,222,125,101,71,91],[249,222,125,102,71,92],[762,114,123,105,70,95],[120,114,122,107,69,97],[940,0,120,108,68,98],[1060,0,120,108,68,98],[640,114,122,106,69,96],[1131,114,123,104,70,94],[1254,114,123,104,70,94],[624,222,125,101,71,91],[749,222,125,101,71,91],[885,114,123,105,70,95],[1180,0,121,108,69,98],[1301,0,121,108,69,98]],"z":[-100,100],"a":{"idle":[0,10],"blink":[10,1],"numb":[11,6]}},"gerB":{"f":[[1405,222,128,96,72,86],[391,325,135,92,76,81],[128,325,132,94,73,83],[135,0,137,112,86,102],[242,114,146,107,93,97],[1133,222,145,99,89,88],[874,222,133,101,78,91],[388,114,127,107,72,97],[544,0,133,110,75,99],[1007,222,126,101,72,91],[1377,114,125,104,71,94]],"z":[-100,100],"a":{"wind":[0,3],"bite":[3,4],"puff":[7,2],"spit":[9,2]}},"gerC":{"f":[[515,114,125,107,71,97],[0,325,128,96,72,86],[0,222,124,103,70,93],[260,325,131,93,74,83],[526,325,134,89,76,78],[815,0,125,109,73,99],[272,0,136,112,83,102],[677,0,138,110,84,100],[408,0,136,112,83,102],[0,0,135,114,83,104],[0,114,120,108,67,98],[1278,222,127,98,72,88],[660,325,134,89,76,78],[794,325,144,79,81,67]],"z":[-100,100],"a":{"hurt":[0,3],"hard":[3,3],"roar":[6,4],"die":[10,4]}},"baby":{"f":[[733,730,36,29,16,25],[505,730,33,32,15,29],[538,730,34,32,15,28],[669,730,35,30,16,26]],"z":[-100,100]},"tools":{"f":[[635,730,34,31,7,23],[572,730,30,32,7,24],[434,730,36,40,15,29],[403,730,31,41,12,26],[781,730,23,25,7,19],[470,730,35,40,7,32],[602,730,33,32,7,23],[876,730,39,19,16,19],[704,730,29,30,11,25]],"z":[-100,100]},"plates":{"f":[[852,730,24,20,12,10],[915,730,20,18,9,9],[804,730,27,23,15,10],[935,730,17,18,7,8],[831,730,21,22,12,9]],"z":[-100,100]},"lamp":{"f":[[769,730,12,26,6,3]],"z":[-200,120]},"gerS":{"f":[[974,490,75,63,42,57],[157,555,76,61,43,55],[1364,490,76,62,43,55],[735,490,75,64,42,57],[201,490,74,65,42,59],[275,490,74,65,42,59],[1049,490,74,63,42,57],[1123,490,74,63,42,57],[1440,490,76,62,43,55],[349,490,74,65,42,59],[685,555,78,59,44,52],[0,674,82,56,46,49],[254,617,80,57,44,50],[624,421,83,67,52,61],[810,490,88,64,56,58],[408,555,88,60,54,53],[0,555,80,62,47,55],[423,490,77,65,43,58],[707,421,80,67,45,60],[80,555,77,62,44,55],[898,490,76,64,43,57],[334,617,79,57,45,50],[1318,674,81,54,46,47],[1447,421,75,66,44,60],[787,421,82,67,50,61],[69,421,82,69,50,62],[500,490,73,65,41,59],[233,555,77,61,43,54],[1157,674,82,55,46,48],[316,730,87,48,49,41],[573,490,76,65,43,59],[763,555,78,59,44,52],[1197,490,75,63,42,56]],"z":[-100,100],"a":{"gidle":[0,6],"gblink":[6,1],"numb":[7,3],"wind":[10,3],"bite":[13,4],"puff":[17,2],"spit":[19,2],"hard":[21,3],"roar":[24,2],"die":[26,4],"ghurt":[30,3]}},"camp":{"f":[[151,421,124,69,63,62],[1353,325,125,70,64,63],[275,421,124,69,63,62],[399,421,123,68,62,61]],"z":[-100,100]},"snail":{"f":[[869,421,109,67,53,63],[978,421,111,67,55,63],[1089,421,111,67,55,63],[1200,421,109,67,53,63]],"z":[-100,100]},"picker":{"f":[[841,555,59,59,31,56],[900,555,59,59,31,56],[959,555,59,59,31,56],[1018,555,59,58,31,55]],"z":[-100,100]}}},"burrow":{"w":760,"h":851,"s":{"ground":{"f":[[0,581,760,160,380,36]],"z":[-200,120]},"village":{"f":[[0,220,720,190,360,170]],"z":[-200,120]},"far":{"f":[[0,0,640,220,320,200]],"z":[-260,80]},"ceil":{"f":[[0,410,700,171,350,90]],"z":[-200,120]},"fore":{"f":[[0,741,760,110,380,70]],"z":[-200,120]}}},"clinic":{"w":720,"h":665,"s":{"yard":{"f":[[0,0,720,450,290,160]],"z":[-300,340]},"op":{"f":[[0,450,128,118,62,50]],"z":[-300,340]},"wait":{"f":[[384,450,125,116,62,48]],"z":[-300,340]},"steri":{"f":[[128,450,128,118,62,50]],"z":[-300,340]},"xray":{"f":[[256,450,128,118,62,50]],"z":[-300,340]},"pharm":{"f":[[509,450,125,90,62,22]],"z":[-300,340]},"folk0":{"f":[[628,568,15,32,7,29],[651,603,16,30,8,28],[667,603,16,30,8,28],[643,568,15,32,7,29],[211,603,18,31,9,28],[229,603,18,31,9,28],[269,568,15,33,8,30],[247,603,16,31,8,29],[263,603,16,31,8,29],[284,568,15,33,8,30],[299,568,18,33,9,29],[317,568,18,33,9,29],[279,603,18,31,9,28],[297,603,15,31,7,28],[658,568,15,32,8,29],[26,568,19,34,11,28],[312,603,18,31,10,28],[330,603,18,31,10,28],[673,568,18,32,8,29],[691,568,18,32,8,29],[348,603,35,31,19,31]],"z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"folk1":{"f":[[45,568,15,34,7,31],[0,603,16,32,8,30],[16,603,16,32,8,30],[60,568,15,34,7,31],[335,568,18,33,9,30],[353,568,18,33,9,30],[32,603,15,32,8,29],[383,603,16,31,8,29],[399,603,16,31,8,29],[47,603,15,32,8,29],[371,568,18,33,9,29],[389,568,18,33,9,29],[407,568,18,33,9,30],[425,568,15,33,7,30],[62,603,15,32,8,29],[634,450,19,36,11,30],[440,568,18,33,10,30],[458,568,18,33,10,30],[415,603,18,31,8,28],[433,603,18,31,8,28],[451,603,35,31,19,31]],"z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"folk2":{"f":[[476,568,16,33,8,30],[77,603,16,32,8,30],[93,603,16,32,8,30],[492,568,16,33,8,30],[508,568,18,33,9,30],[526,568,18,33,9,30],[544,568,16,33,8,30],[109,603,16,32,8,30],[125,603,16,32,8,30],[560,568,16,33,8,30],[75,568,18,34,9,30],[93,568,18,34,9,30],[141,603,18,32,9,29],[576,568,16,33,8,30],[159,603,16,32,8,29],[653,450,19,35,11,29],[592,568,18,33,10,30],[610,568,18,33,10,30],[175,603,18,32,8,29],[193,603,18,32,8,29],[486,603,35,31,19,31]],"z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"tims":{"f":[[521,603,26,31,14,28],[683,603,26,30,14,27],[0,635,26,30,14,27],[547,603,26,31,14,28],[52,635,27,29,15,27],[79,635,27,29,15,27],[672,450,26,35,12,27],[111,568,26,34,12,26],[137,568,26,34,12,26],[0,568,26,35,12,27],[163,568,27,34,12,26],[190,568,27,34,12,26],[573,603,26,31,14,27],[599,603,26,31,14,27],[625,603,26,31,14,27],[26,635,26,30,14,27],[217,568,26,34,12,26],[243,568,26,34,12,26]],"z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"wave":[14,2],"workB":[16,2]}},"cat":{"f":[[106,635,26,17,13,11],[132,635,26,17,13,11],[158,635,26,17,13,11],[184,635,26,17,13,11]],"z":[-100,100]}}}},"ramps":["","443a6e6d5f979b8bb6c5b6cde5daddf8f0e8fffcf4ffffff","3c2f585c4a7484708fa894a5c9b7b6e2d3c6f2e7d6fff8ea","0d2a3a12424d17616021847436a7895fc7a096e2bdd2f7dc","5b3a4e8a5c62b98a7adcb797f1d8b2fbebccfff7e2ffffff","2a152848243a6d3a4593564fb8775bd79d6dedc48bfbe4b2","1d0f22331a304d28396b3b4488524fa56e5dc39073dfb48f","3d1c306d3338a0553acd8240eaae4dfbd36bffec9cfffbdb","1d2340343f635264887a90ada5bbcdcbdde5eaf6f6ffffff","120a1e1a10292317353021434430565e467080668fa88fb3","b9aec9d3c9dce8e1ecf6f2f6ffffffffffffffffffffffff","7b3350a94e63d06f77ec918bf9ada0ffc7b5ffdccbfff0e2","2b0d2345153066203d8c304ab34657d36467ea8a80fab4a2","1b2b522a4a7c3f73a861a0cb8fc9e4bfe6f3e4f8fbffffff","2b14264c243375393b9d5641c17a4cdea162f2c988ffe9bd","0d2b3612474a1c6a5535905a5fb45e93d469c7ec85f2fcb8","1b3f422a64544a8b6177b06ca7d07bd0e793ecf6b8fdffe2","0a22300f3a4216574c2675514394566db25d9dcd70cfe694","102a2c1b47382f66404e864577a44ca5c259d0dc77f1f2a8","0f3035175043257549449a4c76bd54acdb69d9f08ff7ffcc","33263f5441587a616aa08578c2a98addcaa3f1e6c4fffbe8","40133374203fa83547d5534ff07a62ffa381ffc9a6ffecd2","6b55789a8296c7b1b0e8d8c6fbf0d9fffaeaffffffffffff","6c4f5e987474c49f8ae4c7a3f7e4bdfff4d6fffcebffffff","2e1032521c427c2d53a84664cd6777e88e8ff9b6a9ffdcc8","220b2a3a1438571f47762f55964565b46077cf818ce6a7a5","4216386f244b9f3a5ccb5a6ce9827efbac96ffd0b2fff0d6","3e1031701b3ba62c42d64a48f27557ffa06dffca92fff0c8","1225481b40692663873c8ba161b3b592d5c7c5efdaf0fff0","2f1a2e51303c7a4e4aa37458c89d6be4c485f6e2abfffad8","8a3b2ec2632fee9238ffbb4dffd977ffeeaafffbd9ffffff","38243f5b4058836471aa8a88cbafa0e4d0b8f5e9d2fffbee","3c47845d6fad8398cfabc0e6cfdef5e8f1fcf8fcffffffff","4a23387a3f45a96350d08b60eab37af8d49bffebc2fff9e4","1f2450303c74455997617cb686a3d0afc8e5d6e7f4f4fcff","16364023554f377a63569f7982c093b0dab0d8efcff6ffee","431a3b702b4ba04559c96867e59079f7b893ffdcb7fff5de","311a3054303f7d4b4aa46a54c78f64e2b57cf4d79dfff3cc","45446e6a6c929296b2b6bccdd5dbe2ebf0f0fafdf8ffffff","28305c3f4d7e5d709f8296bba9bbd3cedbe7ebf3f7ffffff","0d2440143c521f585c3177634f966a79b476a9d08ddbeab4","1f123038203e573349784c5498695fb68b70d2b089ebd6ad","1c1d402b2f5b3f477658638f7682a797a4bebcc7d5e3eaee","33142f58233f81384aa75353c6735edf9870f1c08cffe6b8","142a581f4a882f74b84fa3dc7fcaf0b3e6fae0f8ffffffff","40133374203fa83547d5534ff07a62ffa381ffc9a6ffecd2","5a2a3e8b4a4cb9705cde9b74f4c093ffdcb3fff0d3fffaec","1a0f222e1a30472a3d643f49845954a47862c49e7ae2c89e","5d4a668b7682b8a59bdacbb4f0e6cdfbf5e2fffdf3ffffff","45202f7a3b35af5e3ada8745f5b05cffd282ffebb4fffbe4","3a163864234a93365abf5167df7676f3a18cffcba9ffeed0","5b23508d3a6bbd5a83e18198f7abadffcfc4ffeaddffffff","2d235848397c68559f8c78bdb19fd5d2c5e8ece5f6ffffff","2a124043205c61357583508ca873a3cd9dbbeccbd4ffeef0","3c1c346235408d5548b47a57d49f6fecc491fbe3bbfff8e2","25122a40212f613638845142a77052c6946ce1bb92f5e0c0","161f4a243a7238599a567fbd80a6d8adcbecd8eaf8f8ffff","4b3a5a77627ca5909accb9b3e9dbcaf9f0dffffbf0ffffff","260a2e4a12387c1d3fb03343dd5a48f58c58ffc07cffeebb","3d18386e2b48a5484fd2705aefa06cfdc98cffe6b4fffbe2","1c0726380c305e15388a2440b83e46dc684ef39a62ffcf90","141a4822356f335a984b86ba72b2d3a3d7e5d2f0f0f8ffff","26346a3d5a925c86b583afd0acd1e4d0e9f0ecfaf8ffffff","1014401a2a602848823a6ca25895c085bcd8b6dde8e6f8f4"],"mat":{"ENAMEL":1,"ENAMEL2":2,"TEAL":3,"CREAM":4,"WOOD":5,"WOODD":6,"BRASS":7,"STEEL":8,"INK":9,"WHITE":10,"PINK":11,"MOUTH":12,"GLASS":13,"LEATHER":14,"SLIME":15,"BELLY":16,"SPOT":17,"MOSS":18,"LEAF":19,"STONE":20,"CORAL":21,"EYEW":22,"TOOTHY":23,"GUM":24,"GUMD":25,"TUFT":26,"CAPR":27,"CAPT":28,"ROPE":29,"AMBERG":30,"PATH":31,"SNOW":32,"WALLW":33,"WALLB":34,"WALLG":35,"WALLR":36,"FLOORW":37,"TILE":38,"TILEB":39,"PINE":40,"BARK":41,"ASPH":42,"BRICK":43,"BLUEG":44,"CLOTH1":45,"SKIN1":46,"HAIR":47,"PAPER":48,"CATF":49,"RUG":50,"FLOW":51,"LILAC":52,"WATER":53,"SKIN2":54,"SKIN3":55,"CLOTH2":56,"BONE":57}};
+/* Built by the sprite baker (tools/pocket/bake/pack.py): where every frame sits in the sheets, and the color ramps. */
+module.exports = {"sheets":{"pocket":{"w":1536,"h":810,"s":{"timA":{"f":[[712,634,94,56,50,53],[808,634,94,56,50,53],[1362,570,94,57,50,53],[0,634,94,57,50,53],[904,634,94,56,50,53],[96,634,94,57,50,54],[192,634,94,57,50,54],[288,634,94,57,50,54],[1000,634,94,56,50,53],[358,694,95,55,49,56],[456,694,94,55,50,54],[552,694,94,55,50,54],[648,694,96,55,50,56],[746,694,98,55,49,54],[846,694,98,55,49,54],[1252,332,71,72,51,65],[0,502,69,66,51,54],[946,694,111,55,49,54],[662,430,102,67,48,53],[222,502,102,65,49,52]],"z":[-100,100],"a":{"idle":[0,8],"blink":[8,1],"run":[9,6],"scaler":[15,5]}},"timB":{"f":[[0,570,92,62,51,53],[1096,634,111,56,49,53],[1210,634,111,56,49,53],[1324,634,92,56,50,53],[1060,694,96,55,50,52],[760,570,93,59,51,52],[128,430,69,69,51,57],[72,502,69,66,51,54],[1418,634,92,56,49,53],[1158,694,87,55,50,53],[890,502,86,64,50,61],[1170,332,80,74,50,72],[570,570,98,60,51,53],[1248,694,112,55,50,53]],"z":[-100,100],"a":{"drill":[0,3],"dam":[3,3],"throwL":[6,1],"throwA":[7,1],"toss":[8,2],"mirror":[10,2],"beam":[12,2]}},"timC":{"f":[[1362,694,94,55,50,52],[1084,332,84,76,50,81],[1326,332,86,71,50,74],[1414,332,94,71,52,63],[856,570,96,59,51,53],[326,502,99,65,51,53],[84,752,79,54,50,51],[250,752,79,53,50,50],[332,752,79,53,50,50],[578,752,79,52,50,49],[414,752,79,53,50,50],[496,752,79,53,50,50],[0,694,107,56,50,53],[110,694,80,56,50,53],[384,634,80,57,50,53],[192,694,80,56,50,53],[466,634,80,57,50,54]],"z":[-100,100],"a":{"cheer":[0,3],"hurt":[3,2],"fall":[5,3],"nap":[8,4],"floss":[12,1],"bye":[13,4]}},"gerA":{"f":[[1028,116,123,104,70,94],[126,226,125,102,71,92],[382,226,125,101,71,91],[510,226,125,101,71,91],[254,226,125,102,71,92],[776,116,123,105,70,95],[122,116,122,107,69,97],[958,0,120,108,68,98],[1080,0,120,108,68,98],[652,116,122,106,69,96],[1154,116,123,104,70,94],[1280,116,123,104,70,94],[638,226,125,101,71,91],[766,226,125,101,71,91],[902,116,123,105,70,95],[1202,0,121,108,69,98],[1326,0,121,108,69,98]],"z":[-100,100],"a":{"idle":[0,10],"blink":[10,1],"numb":[11,6]}},"gerB":{"f":[[0,332,128,96,72,86],[528,332,135,92,76,81],[260,332,132,94,73,83],[138,0,137,112,86,102],[246,116,146,107,93,97],[1158,226,145,99,89,88],[894,226,133,101,78,91],[394,116,127,107,72,97],[554,0,133,110,75,99],[1030,226,126,101,72,91],[1406,116,125,104,71,94]],"z":[-100,100],"a":{"wind":[0,3],"bite":[3,4],"puff":[7,2],"spit":[9,2]}},"gerC":{"f":[[524,116,125,107,71,97],[130,332,128,96,72,86],[0,226,124,103,70,93],[394,332,131,93,74,83],[666,332,134,89,76,78],[830,0,125,109,73,99],[278,0,136,112,83,102],[690,0,138,110,84,100],[416,0,136,112,83,102],[0,0,135,114,83,104],[0,116,120,108,67,98],[1306,226,127,98,72,88],[802,332,134,89,76,78],[938,332,144,79,81,67]],"z":[-100,100],"a":{"hurt":[0,3],"hard":[3,3],"roar":[6,4],"die":[10,4]}},"baby":{"f":[[1106,752,36,29,16,25],[860,752,33,32,15,29],[896,752,34,32,15,28],[1036,752,35,30,16,26]],"z":[-100,100]},"tools":{"f":[[1000,752,34,31,7,23],[932,752,30,32,7,24],[784,752,36,40,15,29],[750,752,31,41,12,26],[1158,752,23,25,7,19],[822,752,35,40,7,32],[964,752,33,32,7,23],[1264,752,39,19,16,19],[1074,752,29,30,11,25]],"z":[-100,100]},"plates":{"f":[[1238,752,24,20,12,10],[1306,752,20,18,9,9],[1184,752,27,23,15,10],[1328,752,17,18,7,8],[1214,752,21,22,12,9]],"z":[-100,100]},"lamp":{"f":[[1144,752,12,26,6,3]],"z":[-200,120]},"gerS":{"f":[[1224,502,75,63,42,57],[412,570,76,61,43,55],[94,570,76,62,43,55],[978,502,75,64,42,57],[428,502,74,65,42,59],[504,502,74,65,42,59],[1302,502,74,63,42,57],[1378,502,74,63,42,57],[172,570,76,62,43,55],[580,502,74,65,42,59],[954,570,78,59,44,52],[274,694,82,56,46,49],[548,634,80,57,44,50],[766,430,83,67,52,61],[1056,502,88,64,56,58],[670,570,88,60,54,53],[250,570,80,62,47,55],[656,502,77,65,43,58],[852,430,80,67,45,60],[332,570,77,62,44,55],[1146,502,76,64,43,57],[630,634,79,57,45,50],[166,752,81,54,46,47],[144,502,75,66,44,60],[934,430,82,67,50,61],[200,430,82,69,50,62],[736,502,73,65,41,59],[490,570,77,61,43,54],[0,752,82,55,46,48],[660,752,87,48,49,41],[812,502,76,65,43,59],[1034,570,78,59,44,52],[1454,502,75,63,42,56]],"z":[-100,100],"a":{"gidle":[0,6],"gblink":[6,1],"numb":[7,3],"wind":[10,3],"bite":[13,4],"puff":[17,2],"spit":[19,2],"hard":[21,3],"roar":[24,2],"die":[26,4],"ghurt":[30,3]}},"camp":{"f":[[284,430,124,69,63,62],[0,430,125,70,64,63],[410,430,124,69,63,62],[536,430,123,68,62,61]],"z":[-100,100]},"snail":{"f":[[1018,430,109,67,53,63],[1130,430,111,67,55,63],[1244,430,111,67,55,63],[1358,430,109,67,53,63]],"z":[-100,100]},"picker":{"f":[[1114,570,59,59,31,56],[1176,570,59,59,31,56],[1238,570,59,59,31,56],[1300,570,59,58,31,55]],"z":[-100,100]}}},"burrow":{"w":760,"h":862,"s":{"ground":{"f":[[0,588,760,160,380,36]],"z":[-200,120]},"village":{"f":[[0,222,720,190,360,170]],"z":[-200,120]},"far":{"f":[[0,0,640,220,320,200]],"z":[-260,80]},"ceil":{"f":[[0,414,700,171,350,90]],"z":[-200,120]},"fore":{"f":[[0,750,760,110,380,70]],"z":[-200,120]}}},"clinic":{"w":720,"h":678,"s":{"yard":{"f":[[0,0,720,450,290,160]],"z":[-300,340]},"op":{"f":[[0,452,128,118,62,50]],"z":[-300,340]},"wait":{"f":[[390,452,125,116,62,48]],"z":[-300,340]},"steri":{"f":[[130,452,128,118,62,50]],"z":[-300,340]},"xray":{"f":[[260,452,128,118,62,50]],"z":[-300,340]},"pharm":{"f":[[518,452,125,90,62,22]],"z":[-300,340]},"folk0":{"f":[[702,572,15,32,7,29],[84,644,16,30,8,28],[102,644,16,30,8,28],[0,610,15,32,7,29],[316,610,18,31,9,28],[336,610,18,31,9,28],[298,572,15,33,8,30],[356,610,16,31,8,29],[374,610,16,31,8,29],[316,572,15,33,8,30],[334,572,18,33,9,29],[354,572,18,33,9,29],[392,610,18,31,9,28],[412,610,15,31,7,28],[18,610,15,32,8,29],[28,572,19,34,11,28],[430,610,18,31,10,28],[450,610,18,31,10,28],[36,610,18,32,8,29],[56,610,18,32,8,29],[470,610,35,31,19,31]],"z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"folk1":{"f":[[50,572,15,34,7,31],[76,610,16,32,8,30],[94,610,16,32,8,30],[68,572,15,34,7,31],[374,572,18,33,9,30],[394,572,18,33,9,30],[112,610,15,32,8,29],[508,610,16,31,8,29],[526,610,16,31,8,29],[130,610,15,32,8,29],[414,572,18,33,9,29],[434,572,18,33,9,29],[454,572,18,33,9,30],[474,572,15,33,7,30],[148,610,15,32,8,29],[646,452,19,36,11,30],[492,572,18,33,10,30],[512,572,18,33,10,30],[544,610,18,31,8,28],[564,610,18,31,8,28],[584,610,35,31,19,31]],"z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"folk2":{"f":[[532,572,16,33,8,30],[166,610,16,32,8,30],[184,610,16,32,8,30],[550,572,16,33,8,30],[568,572,18,33,9,30],[588,572,18,33,9,30],[608,572,16,33,8,30],[202,610,16,32,8,30],[220,610,16,32,8,30],[626,572,16,33,8,30],[86,572,18,34,9,30],[106,572,18,34,9,30],[238,610,18,32,9,29],[644,572,16,33,8,30],[258,610,16,32,8,29],[668,452,19,35,11,29],[662,572,18,33,10,30],[682,572,18,33,10,30],[276,610,18,32,8,29],[296,610,18,32,8,29],[622,610,35,31,19,31]],"z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"tims":{"f":[[660,610,26,31,14,28],[120,644,26,30,14,27],[148,644,26,30,14,27],[688,610,26,31,14,28],[204,644,27,29,15,27],[234,644,27,29,15,27],[690,452,26,35,12,27],[126,572,26,34,12,26],[154,572,26,34,12,26],[0,572,26,35,12,27],[182,572,27,34,12,26],[212,572,27,34,12,26],[0,644,26,31,14,27],[28,644,26,31,14,27],[56,644,26,31,14,27],[176,644,26,30,14,27],[242,572,26,34,12,26],[270,572,26,34,12,26]],"z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"wave":[14,2],"workB":[16,2]}},"cat":{"f":[[264,644,26,17,13,11],[292,644,26,17,13,11],[320,644,26,17,13,11],[348,644,26,17,13,11]],"z":[-100,100]}}},"gumwood":{"w":1536,"h":1676,"s":{"trep":{"f":[[0,1228,66,87,40,85],[1064,1228,66,84,39,82],[1132,1228,66,84,39,82],[68,1228,66,87,40,85],[496,1136,66,89,40,87],[564,1136,66,89,40,87],[352,1228,66,86,40,84],[136,1228,66,87,40,85],[1200,1228,66,84,39,82],[632,1136,66,89,41,87],[1162,1318,66,79,38,77],[1462,1318,69,73,37,71],[144,1404,70,71,37,69],[1118,1030,87,91,64,89],[0,1136,85,90,62,89],[1208,1030,85,91,62,89],[692,1030,86,92,63,90],[512,1030,84,95,67,94],[780,1030,86,92,69,91],[746,1228,76,85,56,84],[1268,1228,71,84,47,83],[1230,1318,72,79,29,77],[560,1318,78,82,25,81],[420,1228,71,86,35,84],[876,1318,66,81,37,79],[494,1228,66,86,39,84],[88,1136,76,90,50,88],[868,1030,76,92,50,90],[204,1228,65,87,34,85],[640,1318,67,82,38,80],[1304,1318,67,77,42,75],[216,1404,66,71,41,69],[944,1318,63,81,37,79],[1096,1318,63,80,37,78]],"z":[-100,100],"a":{"gidle":[0,6],"gblink":[6,1],"numb":[7,3],"wind":[10,3],"spin":[13,4],"bite":[17,4],"dodge":[21,2],"ghurt":[23,3],"roar":[26,2],"die":[28,4],"sulk":[32,2]}},"fuso":{"f":[[942,1136,76,88,45,84],[824,1228,78,85,46,81],[904,1228,78,85,46,81],[1020,1136,76,88,45,84],[1296,1030,74,91,44,87],[1372,1030,75,91,44,87],[1098,1136,76,88,45,84],[1176,1136,77,88,45,84],[984,1228,78,85,46,81],[1450,1030,74,91,43,87],[1342,1228,76,84,38,80],[1010,1318,83,81,34,76],[272,1030,93,101,68,91],[1356,916,96,105,72,93],[562,1228,96,86,66,82],[660,1228,84,86,53,82],[1256,1136,87,88,49,84],[700,1136,43,89,24,83],[1346,1136,43,88,24,84],[946,1030,71,92,40,85],[1392,1136,99,88,59,84],[166,1136,105,90,63,86],[746,1136,105,89,63,85],[854,1136,86,89,45,85],[710,1318,81,82,46,78],[272,1228,77,87,46,83],[1020,1030,95,92,54,88],[598,1030,91,94,53,90],[274,1136,73,90,43,86],[794,1318,80,82,45,79],[1374,1318,85,76,53,72],[716,1404,92,69,52,65]],"z":[-100,100],"a":{"gidle":[0,6],"gblink":[6,1],"numb":[7,3],"wind":[10,2],"bite":[12,4],"swing":[16,4],"link":[20,3],"ghurt":[23,3],"roar":[26,2],"die":[28,4]}},"calculus":{"f":[[1280,432,127,120,70,113],[252,678,128,117,71,110],[382,678,128,117,71,110],[0,556,127,120,70,113],[1358,302,125,122,69,115],[0,432,125,122,69,115],[130,556,127,120,70,113],[260,556,128,120,71,113],[512,678,130,117,72,110],[128,432,125,122,69,115],[1158,678,138,116,77,109],[644,678,129,117,64,110],[390,556,129,119,61,112],[568,302,157,125,102,118],[522,798,150,113,93,106],[1298,678,137,116,80,109],[1182,556,138,118,80,111],[522,556,150,119,94,111],[1322,556,138,118,81,111],[776,678,126,117,67,110],[674,798,128,113,70,106],[256,432,113,122,57,115],[728,302,111,125,56,118],[1206,798,132,111,74,104],[1340,798,132,111,73,104],[538,916,135,108,75,101],[970,302,133,123,76,116],[372,432,138,122,74,115],[804,798,134,113,73,106],[674,556,128,119,71,112],[278,302,147,126,87,119],[1358,0,149,127,90,120],[1106,302,127,123,67,116],[384,798,135,115,74,108],[1076,916,139,106,77,99],[368,1030,142,96,78,89]],"z":[-100,100],"a":{"gidle":[0,6],"gblink":[6,1],"numb":[7,3],"wind":[10,3],"slam":[13,3],"grind":[16,4],"heave":[20,4],"hard":[24,3],"ghurt":[27,3],"roar":[30,2],"die":[32,4]}},"king":{"f":[[804,556,123,119,70,109],[904,678,125,117,71,107],[0,798,125,116,71,106],[128,798,125,116,71,106],[0,678,123,118,70,108],[884,432,122,121,69,111],[512,432,120,122,68,112],[1008,432,122,121,69,111],[930,556,123,119,70,109],[1056,556,123,119,70,109],[256,798,125,116,71,106],[126,678,123,118,70,108],[634,432,120,122,68,112],[278,916,128,110,72,100],[1218,916,135,106,76,95],[676,916,132,108,73,97],[0,302,137,127,86,117],[1132,432,146,121,93,111],[0,916,145,111,89,100],[940,798,133,113,78,103],[810,916,131,108,74,98],[0,1030,134,103,76,92],[842,302,125,125,73,115],[756,432,125,122,71,112],[148,916,128,111,72,101],[1032,678,124,117,70,107],[242,0,136,128,83,118],[428,302,138,126,84,116],[140,302,136,127,83,117],[380,0,135,128,83,118],[1236,302,120,123,67,113],[1076,798,127,113,72,103],[136,1030,134,102,76,91],[350,1136,144,90,81,78],[408,916,127,110,71,100],[944,916,129,108,72,97]],"z":[-100,100],"a":{"gidle":[0,8],"gblink":[8,1],"numb":[9,4],"wind":[13,3],"bite":[16,4],"hard":[20,3],"ghurt":[23,3],"roar":[26,4],"die":[30,4],"sulk":[34,2]}},"tanny":{"f":[[1300,1404,65,67,33,61],[204,1480,66,65,33,59],[272,1480,66,65,33,59],[1368,1404,65,67,33,61],[354,1404,64,70,32,64],[420,1404,64,70,32,64],[1436,1404,65,67,33,61],[0,1480,65,67,33,61],[340,1480,66,65,33,59],[486,1404,64,70,32,64],[632,1480,68,63,34,57],[976,1480,69,61,34,55],[1010,1404,82,68,50,62],[552,1404,92,70,61,64],[408,1480,75,65,42,59],[646,1404,68,70,34,64],[0,1404,71,73,35,66],[486,1480,71,65,38,59],[1094,1404,68,68,36,62],[810,1404,64,69,32,63],[702,1480,68,63,34,57],[68,1480,66,67,33,61],[284,1404,67,71,36,65],[74,1404,67,73,36,67],[876,1404,64,69,32,63],[772,1480,68,63,34,57],[1234,1480,72,58,36,51],[172,1550,76,52,38,45],[842,1480,70,63,36,57],[560,1480,69,64,36,58]],"z":[-100,100],"a":{"gidle":[0,6],"gblink":[6,1],"numb":[7,3],"wind":[10,2],"poke":[12,3],"puff":[15,2],"spit":[17,2],"ghurt":[19,3],"roar":[22,2],"die":[24,4],"sulk":[28,2]}},"trepling":{"f":[[806,1550,25,35,10,34],[646,1550,29,38,13,37],[714,1550,28,37,13,36],[744,1550,26,36,11,35]],"z":[-100,100]},"fusling":{"f":[[834,1550,31,35,13,33],[610,1550,34,39,15,37],[678,1550,34,38,15,36],[772,1550,31,36,13,34]],"z":[-100,100]},"pebble":{"f":[[1438,1606,36,31,16,29],[868,1550,39,35,18,33],[1284,1606,38,34,17,32],[1362,1606,36,32,16,30]],"z":[-100,100]},"kinglet":{"f":[[1400,1606,36,32,16,28],[910,1550,33,35,15,32],[946,1550,34,35,15,31],[1324,1606,35,33,16,29]],"z":[-100,100]},"tanling":{"f":[[134,1644,28,27,14,24],[1476,1606,29,31,13,28],[0,1644,28,30,13,27],[104,1644,28,28,14,25]],"z":[-100,100]},"raft":{"f":[[518,0,208,128,95,106],[728,0,208,128,95,106],[938,0,208,128,95,106],[1148,0,208,128,95,106]],"z":[-100,100]},"pool":{"f":[[982,1550,263,35,135,10],[1248,1550,263,35,135,10],[0,1606,263,35,135,10],[266,1606,263,35,135,10]],"z":[-100,100]},"fairy":{"f":[[1164,1404,65,68,26,62],[942,1404,66,69,27,63],[1232,1404,65,68,26,62],[136,1480,66,67,27,61]],"z":[-100,100]},"hopeful":{"f":[[1048,1480,59,61,35,57],[914,1480,59,62,35,58],[1110,1480,59,61,35,57],[1172,1480,59,61,35,57]],"z":[-100,100]},"box":{"f":[[250,1550,87,51,45,43],[520,1550,87,50,45,42],[340,1550,87,51,45,43],[430,1550,87,51,45,43]],"z":[-100,100]},"debate":{"f":[[1394,1480,84,54,43,50],[1308,1480,84,55,43,51],[0,1550,84,54,43,50],[86,1550,84,53,43,49]],"z":[-100,100]},"gumA":{"f":[[30,1644,22,30,11,28],[1508,1606,22,31,11,27],[54,1644,22,30,11,28],[78,1644,23,30,11,27]],"z":[-100,100]},"gumB":{"f":[[164,1644,24,27,11,25],[216,1644,22,25,11,24],[190,1644,24,27,11,25],[240,1644,26,25,11,24]],"z":[-100,100]},"garland":{"f":[[532,1606,186,35,93,2],[720,1606,186,35,93,2],[908,1606,186,35,93,2],[1096,1606,186,35,93,2]],"z":[-100,100]},"marlo":{"f":[[1420,1228,78,84,39,46],[0,1318,78,84,39,46],[80,1318,78,84,39,46],[160,1318,78,84,39,46],[240,1318,78,84,39,46],[320,1318,78,84,39,46],[400,1318,78,84,39,46],[480,1318,78,84,39,46]],"z":[-100,100]},"mappic":{"f":[[0,0,240,300,120,14]],"z":[-100,100]}}}},"ramps":["","443a6e6d5f979b8bb6c5b6cde5daddf8f0e8fffcf4ffffff","3c2f585c4a7484708fa894a5c9b7b6e2d3c6f2e7d6fff8ea","0d2a3a12424d17616021847436a7895fc7a096e2bdd2f7dc","5b3a4e8a5c62b98a7adcb797f1d8b2fbebccfff7e2ffffff","2a152848243a6d3a4593564fb8775bd79d6dedc48bfbe4b2","1d0f22331a304d28396b3b4488524fa56e5dc39073dfb48f","3d1c306d3338a0553acd8240eaae4dfbd36bffec9cfffbdb","1d2340343f635264887a90ada5bbcdcbdde5eaf6f6ffffff","120a1e1a10292317353021434430565e467080668fa88fb3","b9aec9d3c9dce8e1ecf6f2f6ffffffffffffffffffffffff","7b3350a94e63d06f77ec918bf9ada0ffc7b5ffdccbfff0e2","2b0d2345153066203d8c304ab34657d36467ea8a80fab4a2","1b2b522a4a7c3f73a861a0cb8fc9e4bfe6f3e4f8fbffffff","2b14264c243375393b9d5641c17a4cdea162f2c988ffe9bd","0d2b3612474a1c6a5535905a5fb45e93d469c7ec85f2fcb8","1b3f422a64544a8b6177b06ca7d07bd0e793ecf6b8fdffe2","0a22300f3a4216574c2675514394566db25d9dcd70cfe694","102a2c1b47382f66404e864577a44ca5c259d0dc77f1f2a8","0f3035175043257549449a4c76bd54acdb69d9f08ff7ffcc","33263f5441587a616aa08578c2a98addcaa3f1e6c4fffbe8","40133374203fa83547d5534ff07a62ffa381ffc9a6ffecd2","6b55789a8296c7b1b0e8d8c6fbf0d9fffaeaffffffffffff","6c4f5e987474c49f8ae4c7a3f7e4bdfff4d6fffcebffffff","2e1032521c427c2d53a84664cd6777e88e8ff9b6a9ffdcc8","220b2a3a1438571f47762f55964565b46077cf818ce6a7a5","4216386f244b9f3a5ccb5a6ce9827efbac96ffd0b2fff0d6","3e1031701b3ba62c42d64a48f27557ffa06dffca92fff0c8","1225481b40692663873c8ba161b3b592d5c7c5efdaf0fff0","2f1a2e51303c7a4e4aa37458c89d6be4c485f6e2abfffad8","8a3b2ec2632fee9238ffbb4dffd977ffeeaafffbd9ffffff","38243f5b4058836471aa8a88cbafa0e4d0b8f5e9d2fffbee","3c47845d6fad8398cfabc0e6cfdef5e8f1fcf8fcffffffff","4a23387a3f45a96350d08b60eab37af8d49bffebc2fff9e4","1f2450303c74455997617cb686a3d0afc8e5d6e7f4f4fcff","16364023554f377a63569f7982c093b0dab0d8efcff6ffee","431a3b702b4ba04559c96867e59079f7b893ffdcb7fff5de","311a3054303f7d4b4aa46a54c78f64e2b57cf4d79dfff3cc","45446e6a6c929296b2b6bccdd5dbe2ebf0f0fafdf8ffffff","28305c3f4d7e5d709f8296bba9bbd3cedbe7ebf3f7ffffff","0d2440143c521f585c3177634f966a79b476a9d08ddbeab4","1f123038203e573349784c5498695fb68b70d2b089ebd6ad","1c1d402b2f5b3f477658638f7682a797a4bebcc7d5e3eaee","33142f58233f81384aa75353c6735edf9870f1c08cffe6b8","142a581f4a882f74b84fa3dc7fcaf0b3e6fae0f8ffffffff","40133374203fa83547d5534ff07a62ffa381ffc9a6ffecd2","5a2a3e8b4a4cb9705cde9b74f4c093ffdcb3fff0d3fffaec","1a0f222e1a30472a3d643f49845954a47862c49e7ae2c89e","5d4a668b7682b8a59bdacbb4f0e6cdfbf5e2fffdf3ffffff","45202f7a3b35af5e3ada8745f5b05cffd282ffebb4fffbe4","3a163864234a93365abf5167df7676f3a18cffcba9ffeed0","5b23508d3a6bbd5a83e18198f7abadffcfc4ffeaddffffff","2d235848397c68559f8c78bdb19fd5d2c5e8ece5f6ffffff","2a124043205c61357583508ca873a3cd9dbbeccbd4ffeef0","3c1c346235408d5548b47a57d49f6fecc491fbe3bbfff8e2","25122a40212f613638845142a77052c6946ce1bb92f5e0c0","161f4a243a7238599a567fbd80a6d8adcbecd8eaf8f8ffff","4b3a5a77627ca5909accb9b3e9dbcaf9f0dffffbf0ffffff","260a2e4a12387c1d3fb03343dd5a48f58c58ffc07cffeebb","3d18386e2b48a5484fd2705aefa06cfdc98cffe6b4fffbe2","1c0726380c305e15388a2440b83e46dc684ef39a62ffcf90","141a4822356f335a984b86ba72b2d3a3d7e5d2f0f0f8ffff","26346a3d5a925c86b583afd0acd1e4d0e9f0ecfaf8ffffff","1014401a2a602848823a6ca25895c085bcd8b6dde8e6f8f4","1c124033226b54399a7a5cc4a384e0c8aef2e6d6fbfff8ff","4a2a5c7c4a80b073a0d99dbbf3c5d0fde3e2fff4f0ffffff","2c0e3e541a5e832a78b44490dc6aa6f598bdffc8d6ffeef0","3a16286b2a31a24a32d2752ff0a03cfdc961ffe79cfffbdc","2a0620560c348c1640c02a45e4514cf98a64ffc091fff0cc","4a1a347e3446b75d55e08f6cf7bd88ffe0aefff3d4fffdf2","1e042040082e6c0f3a9a1d40c73c46e86a55fca076ffd6a8","2c0a305a144694215acc3b68ee6878ff9c92ffcdb8fff2e4","2a12384c2050783866a85a78d0838aeeb0a2fdd8c2fff6ea","2e203854404a85684fb5965cd8be78eedd9ffaf2cbfffdee","2e0f2c5e223496443ac86f43eb9f58fbcb80ffeab5fffbe6","4a1a3a7e3450b85a6ce08688f6afa6ffd0c2ffe8dcfff8f2","32143a562448823c58ac5a68d0807eecaa9cfcd2c0fff0e4","143a381f5c4835875a5cb26c90d482c2ec9fe6f9c6fbffe8","",""],"mat":{"ENAMEL":1,"ENAMEL2":2,"TEAL":3,"CREAM":4,"WOOD":5,"WOODD":6,"BRASS":7,"STEEL":8,"INK":9,"WHITE":10,"PINK":11,"MOUTH":12,"GLASS":13,"LEATHER":14,"SLIME":15,"BELLY":16,"SPOT":17,"MOSS":18,"LEAF":19,"STONE":20,"CORAL":21,"EYEW":22,"TOOTHY":23,"GUM":24,"GUMD":25,"TUFT":26,"CAPR":27,"CAPT":28,"ROPE":29,"AMBERG":30,"PATH":31,"SNOW":32,"WALLW":33,"WALLB":34,"WALLG":35,"WALLR":36,"FLOORW":37,"TILE":38,"TILEB":39,"PINE":40,"BARK":41,"ASPH":42,"BRICK":43,"BLUEG":44,"CLOTH1":45,"SKIN1":46,"HAIR":47,"PAPER":48,"CATF":49,"RUG":50,"FLOW":51,"LILAC":52,"WATER":53,"SKIN2":54,"SKIN3":55,"CLOTH2":56,"BONE":57}};
 });
 /* ---- world/kit.js ---- */
 def("world/kit.js", function(module, require){
@@ -162,35 +171,113 @@ module.exports = function sparks(w) {
   return { bit, burst, ring, glow, slash, puffs, moveBits, drawBits, clearBits() { bits.length = 0; } };
 };
 });
+/* ---- world/looks.js ---- */
+def("world/looks.js", function(module, require){
+/* What each germ looks like in the burrow, by id: a new region adds its five here (docs/boards/game/ART_AND_SOUND.md has the recipe).
+
+     sheet    its sprites, and small: the one it turns into when it's beaten or makes friends
+     k        how tall it is beside Gingi, w how wide: where hits, plates and numbers land, and how close Timmy stands
+     map      the ramps it wears, [baked in, drawn in]; rage and numb are what it wears angry and numb (Gingi's, if it doesn't say)
+     goo      what flies off it, glow the light it gives
+     face     its portrait: how far from its feet the middle is, and how wide a piece to cut
+     moves    how it does each of its moves, by the move's id: one of the ways in burrow.js. One that isn't here goes by the move's numbers
+     reach    how near Timmy it comes for a hit; plates: how wide and high its tartar sits on it
+   Gingi has none of this: its three sheets are the first ones, and it comes in two sizes. */
+'use strict';
+const { hex, C } = require("world/kit.js");
+const swap = (slime, belly, spot) => [[15, slime], [16, belly], [17, spot]], colors = a => a.map(hex);
+const RAGE = swap(58, 59, 60), NUMB = swap(61, 62, 63);
+const TREP = { sheet: 'trep', small: 'trepling', k: .8, w: .62, map: swap(64, 65, 66), goo: colors(['#a384e0', '#7a5cc4', '#c8aef2', '#54399a']), glow: [1, .8, 1.4], face: [-6, 60, 56], reach: 42, plates: [.62, .92], moves: { drill: 'spin', twist: 'spin', dart: 'dart' } };
+const TANNY = { sheet: 'tanny', small: 'tanling', k: .66, w: .62, map: swap(72, 65, 70), goo: colors(['#d0838a', '#a85a78', '#eeb0a2', '#783866']), glow: [1.3, .8, .9], face: [-8, 40, 56], reach: 48, plates: [.62, .85], moves: { poke: 'poke', spit: 'spit' }, tears: 1 };
+const LOOKS = {
+  gingi: { k: 1, w: 1, goo: C.goo, glow: [.8, 1.3, .7], face: [-3, 50, 82], reach: 66 },
+  trep: TREP,
+  redtrep: { ...TREP, map: swap(71, 65, 70), goo: C.hot, glow: [1.4, .7, .7] },
+  fuso: { sheet: 'fuso', small: 'fusling', k: .8, w: .66, map: swap(67, 4, 14), goo: colors(['#f0a03c', '#d2752f', '#fdc961', '#a24a32']), glow: [1.4, 1, .6], face: [-4, 56, 60], reach: 62, plates: [.62, .95], moves: { link: 'link', spear: 'dart', swing: 'swing' } },
+  calculus: { sheet: 'calculus', small: 'pebble', k: 1.05, w: 1.08, map: [[20, 73]], rage: [[20, 74]], numb: [[20, 62]], goo: C.rock, glow: [1.2, 1.1, .7], face: [-24, 62, 74], reach: 78, plates: [1.05, .9], moves: { slab: 'slam', grind: 'grind', fall: 'rocks' } },
+  redcomplex: { sheet: 'king', small: 'kinglet', k: 1, w: 1, map: swap(68, 69, 70), goo: C.hot, glow: [1.4, .7, .6], face: [-3, 58, 92], reach: 66, moves: { bite: 'bite', harden: 'harden', chomp: 'chomp', raft: 'rock' } },
+  redtan: TANNY,
+};
+/* a region's own three ramps, [sore, healed]: ground, moss and what grows on it. gumwood.js and the map swap them */
+const HEALED = [[24, 75], [25, 76], [26, 77]];
+module.exports = { HEALED, of: id => LOOKS[id] || LOOKS.gingi, RAGE, NUMB, LOOKS };
+});
+/* ---- world/gumwood.js ---- */
+def("world/gumwood.js", function(module, require){
+/* Gumwood: the village under the gums, how well it is, and the raft at the bottom of it. burrow.js draws whoever is in it.
+   It heals from the front to the back, a layer for each story night, and stays that way: well(level 0 to 3, how many bleeding
+   places have ever been cleared). While a pocket is being cleared the rest of it brightens too, for as long as Timmy is there. */
+'use strict';
+const { TAU, clamp, lerp, rand, pick, hex, C } = require("world/kit.js");
+const { HEALED } = require("world/looks.js"), SORE = [1.6, .3, .35], COLORS = ['#f7abad', '#ffecd2', '#ffd977', '#d2c5e8', '#ff9c86'].map(hex);
+module.exports = function gumwood(w) {
+  const FLOWERS = Array.from({ length: 96 }, (_, i) => ({ x: -290 + (i * 37 % 96) * 6 + rand(-5, 5), y: i % 3 ? rand(9, 26) : rand(-9, -2), z: i % 3 ? -8 : 66, s: rand(3.4, 5.6), c: pick(COLORS), d: rand(0, .55), r: rand(0, 6) }));
+  const SPOTS = [[-26, -5], [22, -9], [66, -6], [104, -10], [140, -5]], LINES = [[-118, 128, 2], [70, 136, 2], [236, 126, 3], [-268, 122, 3]];
+  const FOLK = [[-150, 1, 0], [96, -1, 1], [196, -1, 0], [-10, 1, 1]].map(([x, dir, kind]) => ({ x, dir, kind, wait: 0, f: rand(0, 4) })), SEEN = [0, 1, 2, 4];
+  let level = 0, grown = 0, sore = 0, open = 0, lean = 0;
+  const rise = x => 3 * Math.sin(x * .021 + 1) + 1.6 * Math.sin(x * .06 - 1.6);
+  /* the water moves it, all the time, and rock() a lot */
+  const ride = x => Math.sin(w.time * 1.35) * 1.4 - (x - 60) * Math.sin(lean + Math.sin(w.time * .9) * .006);
+  function draw({ X, Y, dt, heal, fl }) {
+    const E = w.E, V = w.V, well = Math.max(heal, level * .24);
+    const layer = (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, o); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); };
+    { const r = E.SPR.far.f[0], yy = Math.round(Y(34, .5)); layer('far', 3, X(0, .35), yy, -560); if (yy - r[5] > 0) E.spr('far', 0, X(0, .35), yy - r[5] * 2 + 1, -561, { sy: -1, map: level > 2 ? HEALED : null }); }
+    layer('village', 2, X(0, .8), Y(0, .95), 0); layer('ground', 1, X(0), Y(0), 0); layer('ceil', 3, X(0, .62), Y(Math.max(176, V.top - 34), .8), -90); layer('fore', 1, X(0, 1.35), Y(-74, 1.3), 330, { bias: -.16 });
+    // flags and lamps, once there's something to hang them out for
+    LINES.forEach(([x, y, at], i) => { if (level < at) return; E.spr('garland', w.calm ? 0 : (w.time * 2.2 + i | 0) % 4, X(x, .86), Y(y, .9), -22); E.light(X(x, .86), Y(y - 20, .9), 30, 120, .34 * fl(i + 20), C.warm, .1); });
+    // people out for a walk
+    for (const p of FOLK.slice(0, SEEN[level])) {
+      if (!w.calm) { if (p.wait > 0) p.wait -= dt; else { p.x += p.dir * dt * 9; p.f += dt * 6; if (Math.random() < dt * .12) p.wait = rand(1.5, 5); if (p.x > 270) p.dir = -1; if (p.x < -270) p.dir = 1; } }
+      E.spr(p.kind ? 'gumB' : 'gumA', p.wait > 0 ? 0 : (p.f | 0) % 4, X(p.x, .97), Y(rise(p.x) + 5), -34, { sx: p.dir }); E.shadow(X(p.x, .97), Y(rise(p.x) + 3), -34, 9); if (!p.kind) E.light(X(p.x - p.dir * 8, .97), Y(rise(p.x) + 9), -16, 60, .3 * fl(p.x | 0), C.warm, .07);
+    }
+    // where it bleeds: sore places on the path that glow until the stop is clear, and then flower
+    open = lerp(open, sore === 2 ? 1 : 0, 1 - Math.exp(-2.4 * dt));
+    if (sore) SPOTS.forEach(([x, y], i) => {
+      if (sore === 1) { const k = .6 + .4 * Math.sin(w.time * 2.6 + i * 1.9); E.fx(1, X(x), Y(y), 74, 15 + 4 * k, 9 + 2 * k, 0, 0, [.95, .16, .22], .55 + .3 * k, true); E.fx(5, X(x), Y(y), 75, 5.5, 3, 0, .1, [.72, .1, .2], 1, false); E.fx(0, X(x - 1.5), Y(y + 1), 76, .5, .5, 0, 0, [1, .75, .7], 1, false); if (i % 2) E.light(X(x), Y(y + 6), 96, 62, .34 * k, SORE, .06); }
+      else for (let j = 0; j < 4; j++) { const k = clamp(open * 1.6 - j * .15, 0, 1); if (k > .05) E.fx(9, X(x + [0, -7, 7, 2][j]), Y(y + [3, 0, 1, -4][j]), 76 + j, (j ? 4.4 : 7) * k, (j ? 4.4 : 7) * k, 0, i + j + Math.sin(w.time + i) * .1, COLORS[(i + j) % 5], 1, false); }
+    });
+    const kept = Math.min(FLOWERS.length, level * 22 + grown * 4);
+    FLOWERS.forEach((f, i) => { const k = i < kept ? 1 : clamp((heal - f.d) * 3, 0, 1); if (k > 0) E.fx(9, X(f.x), Y(f.y - 4), f.z, f.s * k, f.s * k, 0, f.r + (w.calm ? 0 : Math.sin(w.time + f.r) * .1), f.c, 1, false); });
+    if (w.raft) { const R = w.raft, f = w.calm ? 0 : (w.time * 3 | 0) % 4, x = R.x + R.dx; E.spr('pool', f, X(R.x + 6), Y(-14), 0); E.spr('raft', f, X(x), Y(-13 + ride(60)), 2, { rot: lean + (w.calm ? 0 : Math.sin(w.time * .9) * .006), free: true }); E.light(X(x + 50), Y(72), 60, 130, .5 * fl(31), C.warm, .13); }
+    return well;
+  }
+  return { draw, ride, tilt(a) { lean = a; }, reset() { sore = open = lean = 0; }, cleared() { if (sore) sore = 2; },
+    /* how well it is for good; and whether this stop bleeds */
+    well(l, n) { level = clamp(l | 0, 0, 3); grown = n || 0; }, bleed(on) { sore = on ? 1 : 0; open = 0; } };
+};
+});
 /* ---- world/burrow.js ---- */
 def("world/burrow.js", function(module, require){
 /* The burrow in the gums: Timmy, one to three germs (G, in the fight's own order), and everything they do to each other; and the
    quiet stops, where there's someone to meet instead. What a germ does here takes its place in the fight, i. */
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require("world/kit.js");
+const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require("world/kit.js"), LOOK = require("world/looks.js"), gumwood = require("world/gumwood.js");
 module.exports = function burrow(w) {
   const { V, calm, bit, burst, ring, glow, slash, puffs, drawBits, tween, wait, stop, shake, later } = w;
-  let heal = 0, healTo = 0;
+  let heal = 0, healTo = 0; const place = gumwood(w);
   /* ---------- the two fighters ---------- */
-  const M = { SLIME: 15, BELLY: 16, SPOT: 17, MOSS: 18, C1: 45, C2: 56, HAIR: 47, SKIN: 46 }, RAGE = [[15, 58], [16, 59], [17, 60]], NUMB = [[15, 61], [16, 62], [17, 63]], AN = {};
+  const AN = {};
   const T = { home: -60, x: -60, y: 0, z: 16, set: 'idle', f: 0, fps: 8, loop: true, sx: 1, sy: 1, rot: 0, flash: 0, trail: [], shield: 0, shieldTo: 0, blink: 2 }, G = [], AS = {};
-  /* where they stand, by how many: k how big, z how near, d how far down the ground that puts them */
+  /* where they stand, by how many: k how big Gingi is there (the others come in one size), z how near, d how far down the ground that puts them */
   const BIG = { k: 1, z: 16, d: 0 }, NEAR = { k: .6, z: 74, d: 9 }, FAR = { k: .6, z: 6, d: 0 };
-  const SPOTS = { one: [{ x: 56, ...BIG }], two: [{ x: 22, ...NEAR }, { x: 86, ...FAR }], three: [{ x: 8, ...NEAR }, { x: 58, ...FAR }, { x: 108, ...NEAR }], pair: [{ x: 44, ...BIG }, { x: 110, ...NEAR }], raft: [{ x: 62, ...BIG }, { x: 6, ...NEAR }, { x: 118, ...NEAR }], four: [{ x: 2, ...NEAR }, { x: 42, ...FAR }, { x: 82, ...NEAR }, { x: 122, ...FAR }] };
-  /* the colors each comes in until it has a drawing of its own (DP-05): slime, belly and spots */
-  const SKIN = { trep: [52, 48, 53], redtrep: [52, 48, 53], fuso: [49, 4, 14], calculus: [20, 57, 41], redcomplex: [50, 36, 12], redtan: [14, 4, 6] };
-  const germ = (id, at) => ({ id, home: at.x, x: at.x, y: 0, z: at.z, d: at.d, k: at.k, map: SKIN[id] ? SKIN[id].map((to, i) => [15 + i, to]) : null, set: 'idle', f: 0, fps: 8, loop: true, sx: 1, sy: 1, rot: 0, flash: 0, rage: false, numb: 0, dose: 0, plates: 0, kick: [], on: true, baby: false, blink: rand(1, 4) });
+  const SPOTS = { one: [{ x: 56, ...BIG }], two: [{ x: 22, ...NEAR }, { x: 86, ...FAR }], three: [{ x: 8, ...NEAR }, { x: 58, ...FAR }, { x: 108, ...NEAR }], pair: [{ x: 44, ...BIG }, { x: 110, ...NEAR }], raft: [{ x: 60, ...BIG, d: -6 }, { x: 8, ...NEAR, d: 2 }, { x: 112, ...NEAR, d: 2 }], four: [{ x: 2, ...NEAR }, { x: 42, ...FAR }, { x: 82, ...NEAR }, { x: 122, ...FAR }] };
+  const germ = (id, at) => { const L = LOOK.of(id), k = L.sheet ? L.k : at.k; return { id, L, home: at.x, x: at.x, y: 0, z: at.z, d: at.d, floor: at.d, k, w: L.sheet ? L.w : k, map: L.map || null, set: 'idle', f: 0, fps: 8, loop: true, sx: 1, sy: 1, rot: 0, flash: 0, rage: false, numb: 0, dose: 0, plates: 0, kick: [], on: true, baby: false, sulky: false, blink: rand(1, 4) }; };
   const on = () => G.filter(g => g.on && !g.baby);
   const ROCKS = [[46, 46, 30, 1], [-34, 72, 10, 3], [38, 14, 42, 2], [30, 66, 26, 4], [-50, 12, 36, 0], [54, 28, 24, 3], [-14, 8, 48, 1], [14, 10, 48, 4]];
-  const setA = (o, n, fps = 8, loop = true) => { if (o.set === n && o.loop && loop) return; o.set = n; o.f = 0; o.fps = fps; o.loop = loop; }, len = (o, n) => o === T ? AN[n][2] : look(o, n)[2]; const rest = o => { if (o === T) setA(T, T.shieldTo ? 'dam' : 'idle', T.shieldTo ? 14 : 8, !T.shieldTo); else setA(o, o.numb ? 'numb' : 'idle', o.numb ? 5 : o.rage ? 13 : 9); };
-  const look = (g, n) => { const set = g.baby ? AN : g.k < 1 ? AS : AN; return set[n === 'idle' ? 'gidle' : n]; };
+  const setA = (o, n, fps = 8, loop = true) => { if (o.set === n && o.loop && loop) return; o.set = n; o.f = 0; o.fps = fps; o.loop = loop; }, len = (o, n) => o === T ? AN[n][2] : look(o, n)[2]; const rest = o => { if (o === T) setA(T, T.shieldTo ? 'dam' : 'idle', T.shieldTo ? 14 : 8, !T.shieldTo); else setA(o, o.numb ? 'numb' : o.sulky ? 'sulk' : 'idle', o.numb ? 5 : o.sulky ? 3 : o.rage ? 13 : 9); };
+  /* a pose, as [sheet, first frame, how many]. One it wasn't drawn in is the nearest it has */
+  const NEXT = { hard: 'roar', puff: 'wind', spit: 'bite', bite: 'roar', sulk: 'gidle', dodge: 'ghurt' };
+  function look(g, n) { if (g.baby) return AN.baby; if (n === 'idle') n = 'gidle'; if (!g.L.sheet) { const set = g.k < 1 ? AS : AN; return set[n] || set[NEXT[n]] || set.gidle; } const a = w.E.SPR[g.L.sheet].a; while (!a[n]) n = NEXT[n] || 'gidle'; return [g.L.sheet, ...a[n]]; }
+  const goo = g => g.rage ? C.hot : g.L.goo;
   const pose = (o, n, i = 0) => { o.set = n; o.f = i; o.fps = 0; o.loop = false; }, foePos = (h, i = 0) => { const g = G[i] || G[0] || { x: 56, k: 1, d: 0 }; return { x: g.x, y: h * 25 * g.k - g.d }; }, timPos = h => ({ x: T.x, y: h * 24 });
   function step(o, dt) { if (o.fps) { o.f += dt * o.fps; const n = len(o, o.set); if (o.f >= n) o.f = o.loop ? o.f % n : n - .01; } o.flash = Math.max(0, o.flash - dt * 7); o.sx = lerp(o.sx, 1, 1 - Math.exp(-14 * dt)); o.sy = lerp(o.sy, 1, 1 - Math.exp(-14 * dt)); if ((o.set === 'idle') && (o.blink -= dt) < -.13) o.blink = rand(1.8, 4.6); }
   function hurtFoe(h, crit, F = G[0]) {
-    const q = F.k, x = F.x - 24 * q, y = rand(38, 62) * q - F.d, goo = F.rage ? C.hot : C.goo; F.flash = 1; F.sx = crit ? .82 : .9; F.sy = crit ? 1.16 : 1.08; if (h.dmg) pose(F, 'ghurt', 0); shake(crit ? 7 : 3); w.punch = Math.max(w.punch, crit ? .09 : .035); if (crit) { w.ab = 2.2; w.flash = .16; w.flashC = [1, .92, .6]; ring(x, y, C.gold, 62, .42); glow(x, y, C.gold, 44, .22); }
-    burst(x, y, crit ? 18 : 8, { k: 2, c: C.spark, v: crit ? 190 : 120, g: 60, s: crit ? 5 : 3.4, s1: .6, life: .42, add: true, floor: null, z: 90 }); if (h.dmg) burst(x, y, crit ? 26 : 11, { k: 7, c: goo, v: crit ? 170 : 110, up: 60, s: crit ? 3 : 2.3, dir: PI * .8, arc: 1.4, life: .9, z: 90 }); if (h.tar) { burst(x, y + 14 * q, 14, { c: C.rock, v: 150, up: 60, s: 2.4, spin: true, life: .9, z: 90 }); puffs(x, y + 10 * q, 5); }
+    const q = F.k, x = F.x - 24 * F.w, y = rand(38, 62) * q - F.d; if (!h.dmg && !h.tar) return dodge(F); F.flash = 1; F.sx = crit ? .82 : .9; F.sy = crit ? 1.16 : 1.08; if (h.dmg) pose(F, 'ghurt', 0); shake(crit ? 7 : 3); w.punch = Math.max(w.punch, crit ? .09 : .035); if (crit) { w.ab = 2.2; w.flash = .16; w.flashC = [1, .92, .6]; ring(x, y, C.gold, 62, .42); glow(x, y, C.gold, 44, .22); }
+    burst(x, y, crit ? 18 : 8, { k: 2, c: C.spark, v: crit ? 190 : 120, g: 60, s: crit ? 5 : 3.4, s1: .6, life: .42, add: true, floor: null, z: 90 }); if (h.dmg) burst(x, y, crit ? 26 : 11, { k: 7, c: goo(F), v: crit ? 170 : 110, up: 60, s: crit ? 3 : 2.3, dir: PI * .8, arc: 1.4, life: .9, z: 90 }); if (h.tar) { burst(x, y + 14 * q, 14, { c: C.rock, v: 150, up: 60, s: 2.4, spin: true, life: .9, z: 90 }); puffs(x, y + 10 * q, 5); }
     const a = F.home; tween(260, k => { F.x = a + Math.sin(k * PI) * (crit ? 16 : 8) * q; }).then(() => { if (F.set === 'ghurt') rest(F); }); later(() => { if (F.set === 'ghurt') F.f = 1; }, 90 / w.pace); stop(crit ? 130 : 55);
   }
+  /* it wasn't there when the hit arrived */
+  function dodge(F) { const a = F.home; pose(F, 'dodge', 0); later(() => { if (F.set === 'dodge') F.f = 1; }, 90 / w.pace); puffs(a, 3 - F.d, 5); tween(420, k => { F.x = a + Math.sin(k * PI) * 26; F.y = Math.sin(k * PI) * 8; }).then(() => { F.y = 0; if (F.set === 'dodge') rest(F); }); stop(30); }
   function hurtTim(h, big) { if (h.dmg) { T.flash = 1; pose(T, 'hurt', 0); shake(big ? 8 : 4); w.ab = 1.4; w.flash = big ? .3 : .16; w.flashC = [.95, .3, .3]; burst(T.x + 14, 34, 12, { k: 2, c: C.spark, v: 130, g: 80, s: 4, s1: .6, life: .4, add: true, floor: null }); burst(T.x, 40, 6, { k: 7, c: ['#ffffff', '#cbdde5'].map(hex), v: 90, up: 70, s: 1.8, life: .7 }); tween(330, k => { T.x = T.home - Math.sin(k * PI) * (big ? 20 : 11); }).then(() => { if (T.set === 'hurt') rest(T); }); later(() => { if (T.set === 'hurt') T.f = 1; }, 120 / w.pace); } if (h.blocked) { pose(T, 'dam', 2); ring(T.x + 24, 34, C.mint[0], 40, .35); burst(T.x + 26, 34, 14, { k: 2, c: C.mint, v: 150, g: 40, s: 4, s1: .5, life: .4, add: true, dir: 0, arc: 1.1, floor: null }); shake(3); } stop(h.dmg ? 80 : 45); }
   async function hop(o, to, ms, h) { const a = o.x; await tween(ms, k => { o.x = lerp(a, to, k); o.y = Math.sin(k * PI) * h; }, 'lin'); o.y = 0; o.sx = 1.12; o.sy = .88; puffs(o.x, 2, 3, { s: 2.6, s1: 4.5 }); }
   /* how an instrument looks in use: its own way where it has one, else its family's */
@@ -198,18 +285,18 @@ module.exports = function burrow(w) {
   /* hits: in order, each on its own germ. An instrument that hits them all lands on every one at once */
   async function attack(card, hits, crit, onHit, family) {
     const rounds = []; for (const h of hits) { const r = rounds.at(-1); if (r && !r.some(o => o.foe === h.foe)) r.push(h); else rounds.push([h]); } if (!rounds.length) return;
-    const land = r => r.forEach(h => { onHit(h); hurtFoe(h, crit, G[h.foe]); }), way = WAY[card] || WAY[family] || 'scaler', F = G[hits[0].foe], stand = F.home - 78 * F.k - (F.k < 1 ? 6 : 0); T.z = 80;
+    const land = r => r.forEach(h => { onHit(h); hurtFoe(h, crit, G[h.foe]); }), way = WAY[card] || WAY[family] || 'scaler', F = G[hits[0].foe], stand = F.home - 78 * F.w - (F.w < 1 ? 6 : 0); T.z = 80;
     if (way === 'beam') { await shine(F, () => land(rounds[0]), crit); T.z = 16; return; }
     if (way === 'floss') { for (const r of rounds) { pose(T, 'floss', 0); r.forEach(h => { const g = G[h.foe]; slash(g.x - 26 * g.k, 46 * g.k - g.d, 0, C.white, 48 * g.k, .3); }); land(r); await wait(200); } T.z = 16; rest(T); return; }
     if (way === 'throw') { await throwTool('lido', F, () => land(rounds[0]), true); T.z = 16; return; }
     if (way === 'drill') {
       pose(T, 'drill', 0); burst(T.x + 30, 30, 6, { k: 2, c: C.spark, v: 60, g: 0, s: 3, s1: .5, life: .3, add: true, floor: null }); await wait(crit ? 240 : 150); T.ghost = 1; puffs(T.x - 14, 3, 5); await tween(120, k => { T.x = lerp(T.home, stand, k); }, 'in'); T.ghost = 0; T.set = 'drill'; T.f = 1; T.fps = 24; T.loop = true; T.drill = true; const many = rounds.length > 5;
-      for (const r of rounds) { const g = G[r[0].foe]; for (let i = 0; i < (many ? 2 : 4); i++) { burst(g.x - 30 * g.k, 34 * g.k - g.d, 5, { k: 2, c: C.spark, v: 170, dir: PI * .85, arc: .7, g: 220, s: 3, s1: .5, life: .4, add: true, z: 90 }); g.sx = 1 + rand(-.05, .05); g.flash = .35; shake(1.6); await wait(36); } land(r); await wait(crit ? 210 : many ? 90 : 120); } T.drill = false;
+      for (const r of rounds) { const g = G[r[0].foe]; for (let i = 0; i < (many ? 2 : 4); i++) { burst(g.x - 30 * g.w, 34 * g.k - g.d, 5, { k: 2, c: C.spark, v: 170, dir: PI * .85, arc: .7, g: 220, s: 3, s1: .5, life: .4, add: true, z: 90 }); g.sx = 1 + rand(-.05, .05); g.flash = .35; shake(1.6); await wait(36); } land(r); await wait(crit ? 210 : many ? 90 : 120); } T.drill = false;
     } else if (way === 'bash') {
       pose(T, 'dam', 1); await wait(crit ? 220 : 120); T.ghost = 1; puffs(T.x - 14, 3, 5); await tween(120, k => { T.x = lerp(T.home, stand + 8, k); }, 'in'); T.ghost = 0; pose(T, 'dam', 2); ring(T.x + 24, 34, C.mint[0], 50, .35); land(rounds[0]); await wait(170);
     } else {
       pose(T, 'scaler', 0); T.f = 0; await wait(70); T.f = 1; if (crit) { glow(T.x - 4, 58, C.gold, 34, .3); burst(T.x - 4, 58, 8, { k: 2, c: C.spark, v: 50, g: 0, s: 4, s1: .5, life: .35, add: true, floor: null }); } await wait(crit ? 210 : 90); T.ghost = 1; puffs(T.x - 14, 3, 4); await tween(95, k => { T.x = lerp(T.home, stand + 4, k); T.y = Math.sin(k * PI) * 9; }, 'in'); T.y = 0; T.ghost = 0;
-      for (let i = 0; i < rounds.length; i++) { const r = rounds[i], up = i % 2; if (i) { T.f = 1; await wait(60); } T.f = 2; r.forEach(h => { const g = G[h.foe]; slash(g.x - 40 * g.k, 42 * g.k - g.d, up ? .5 : -.35, crit ? C.gold : C.mint[1], (crit ? 46 : 36) * (g.k < 1 ? .8 : 1), .28, up ? -1 : 1); }); await wait(24); T.f = 3; land(r); await wait(crit ? 170 : 90); }
+      for (let i = 0; i < rounds.length; i++) { const r = rounds[i], up = i % 2; if (i) { T.f = 1; await wait(60); } T.f = 2; r.forEach(h => { const g = G[h.foe]; slash(g.x - 40 * g.w, 42 * g.k - g.d, up ? .5 : -.35, crit ? C.gold : C.mint[1], (crit ? 46 : 36) * (g.k < 1 ? .8 : 1), .28, up ? -1 : 1); }); await wait(24); T.f = 3; land(r); await wait(crit ? 170 : 90); }
     }
     pose(T, 'toss', 1); const a = T.x; await tween(200, k => { T.x = lerp(a, T.home, k); T.y = Math.sin(k * PI) * 14; }, 'out'); T.y = 0; T.z = 16; T.sx = 1.1; T.sy = .9; rest(T); await wait(60);
   }
@@ -228,14 +315,75 @@ module.exports = function burrow(w) {
   const beam = (i, onHit) => shine(G[i], () => { onHit(); hurtFoe({ dmg: 1, tar: 0 }, true, G[i]); }, true);
   function cut(n) { const F = G[n]; pose(T, 'floss', 0); slash(F.x - 26 * F.k, 46 * F.k - F.d, 0, C.white, 48 * F.k, .3); for (let i = -4; i < 5; i++) bit({ k: 0, x: F.x + i * 13 * F.k, y: 44 * F.k - F.d + i * 2, s: 1.4, life: .26, c: C.white, z: 90 }); hurtFoe({ dmg: 1 }, false, F); later(() => rest(T), 260 / w.pace); }
   async function poison(n, onHit) { const F = G[n]; for (let i = 0; i < 16; i++) bit({ k: 7, x: F.x + rand(-34, 34) * F.k, y: rand(20, 70) * F.k - F.d, vy: rand(20, 60), s: rand(1.4, 3), life: rand(.5, 1), c: pick([C.coral, hex('#ffc7b5'), hex('#ec918b')]), z: 90 }); F.flash = .5; F.sx = 1.06; F.sy = .94; onHit(); await wait(320); }
-  let glob = null;
+  let glob = null; const falling = [];
+  /* a way of attacking: what leads up to it, what it looks like, and how it lands. In every one, land(h, i, big) is the moment of the hit.
+     near: goes over to Timmy for it, a hop or a heavy step at a time, and back once it's done */
+  const near = (F, k, from, to, up) => { F.x = lerp(from, to, k); F.y = Math.sin(k * PI) * up; F.d = lerp(F.floor, Math.max(0, F.floor), clamp((F.home - F.x) / 30, 0, 1)); };
+  async function back(F, ms = 240) { const a = F.x, d = F.d; await tween(ms, k => { F.x = lerp(a, F.home, k); F.d = lerp(d, F.floor, k); F.y = Math.sin(k * PI) * 10; }); F.y = 0; F.sx = 1.08; F.sy = .92; }
+  /* a few frames of a pose, one after the other */
+  async function frames(F, n, list, ms) { pose(F, n, list[0]); for (const f of list) { F.f = f; await wait(ms); } }
+  const WAYS = {
+    async sleep(F) { for (let i = 0; i < 3; i++) { bit({ k: 0, x: F.x + 20 * F.w, y: 80 * F.k, vx: 6, vy: 16, s: 1.8, life: 1, c: C.snow[1], z: 90 }); await wait(150); } },
+    async spit(F, hits, land) {
+      const q = F.k, wet = F.L.tears ? [C.blue, C.white] : goo(F);
+      for (let i = 0; i < hits.length; i++) { pose(F, 'puff', 0); await wait(70); F.f = 1; await wait(90); pose(F, 'spit', 0); F.sx = 1.08; F.sy = .94; const s = { x: F.x - 44 * F.w, y: 32 * q, c: wet[0], hot: F.rage }; glob = s; await tween(250, k => { s.x = lerp(F.home - 44 * F.w, T.home + 16, k); s.y = lerp(30 * q - F.d, 34, k) + Math.sin(k * PI) * 26; if (!calm) bit({ k: 7, x: s.x + 4, y: s.y, s: 1.8, life: .3, c: pick(wet), g: 80, z: 40 }); }, 'lin'); glob = null; burst(s.x, s.y, 14, { k: 7, c: wet, v: 110, up: 40, s: 2.4, life: .7 }); ring(s.x, s.y, wet[wet.length > 2 ? 2 : 0], 26, .28); land(hits[i], i); F.f = 1; await wait(120); }
+    },
+    async harden(F, hits, land, m, tartar, n) {
+      const q = F.k; pose(F, 'hard', 0); await wait(130); F.f = 1; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; bit({ k: 0, x: F.x + Math.cos(a) * 66 * F.w, y: 42 * q - F.d + Math.sin(a) * 44 * q, vx: -Math.cos(a) * 130 * q, vy: -Math.sin(a) * 90 * q, s: 2, life: .34, c: pick(C.rock), g: 0 }); }
+      await wait(260); setPlates(n, tartar, true); F.f = 2; shake(4); ring(F.x, 42 * q - F.d, C.rock[2], 74 * q, .45); puffs(F.x, 4 - F.d, 9, { w: 40 * q }); await wait(200); for (let i = 0; i < hits.length; i++) { ring(T.x + 30, 26, C.rock[0], 44, .26); land(hits[i], i); await wait(170); }
+    },
+    async bite(F, hits, land, m, tartar, n, big = false) {
+      const q = F.w, r = F.k < 1 ? .75 : 1, to = T.home + (F.L.sheet ? F.L.reach - (big ? 8 : 0) : F.k < 1 ? big ? 34 : 40 : big ? 58 : 66);
+      for (let i = 0; i < hits.length; i++) { pose(F, 'wind', 0); await wait(i ? 50 : 90); F.f = 1; if (big) { shake(2); await wait(150); } F.f = 2; await wait(big ? 260 : i ? 80 : 130); F.ghost = 1; puffs(F.x + 26 * q, 3 - F.d, 6, { w: 16 }); pose(F, 'bite', 0); await tween(big ? 130 : 110, k => near(F, k, F.home, to, big ? 26 : 12), 'in'); F.y = 0; F.f = 2; F.ghost = 0; F.sx = 1.12; F.sy = .88; slash(T.x + 18, 44, PI * .6, [1, 1, 1], (big ? 46 : 34) * r, .22); slash(T.x + 18, 26, -PI * .6, [1, 1, 1], (big ? 46 : 34) * r, .22, -1); if (big) { shake(9); puffs(T.x + 20, 2, 10, { w: 30 }); } land(hits[i], i, big); await wait(big ? 200 : 110); F.f = 3; await back(F, i < hits.length - 1 ? 170 : 240); }
+    },
+    chomp(F, hits, land, m, tartar, n) { return WAYS.bite(F, hits, land, m, tartar, n, true); },
+    /* one arm out, all its length, and home again */
+    async dart(F, hits, land) {
+      for (let i = 0; i < hits.length; i++) { await frames(F, 'wind', [0, 1, 1], 70); F.ghost = 1; puffs(F.x + 20 * F.w, 3 - F.d, 5); pose(F, 'bite', 0); await tween(105, k => { near(F, k, F.home, T.home + F.L.reach, 5); if (k > .5) F.f = 1; }, 'in'); F.ghost = 0; F.f = 2; slash(T.x + 24, 40, PI, C.white, 40, .22); burst(T.x + 20, 38, 7, { k: 2, c: C.spark, v: 130, dir: PI, arc: .7, s: 3.4, s1: .5, life: .35, add: true, floor: null }); land(hits[i], i); await wait(150); F.f = 3; await back(F, 220); }
+    },
+    /* Trep winds up like a spring and bores in, turning all the while */
+    async spin(F, hits, land) {
+      await frames(F, 'wind', [0, 1, 2], 90); F.sx = .9; F.sy = 1.12; await wait(90); setA(F, 'spin', 22); F.ghost = 1; puffs(F.x + 14, 3 - F.d, 6); await tween(230, k => near(F, k, F.home, T.home + F.L.reach, 4), 'in'); F.y = 0; F.ghost = 0;
+      for (let i = 0; i < hits.length; i++) { for (let j = 0; j < 3; j++) { burst(T.x + 22, rand(22, 44), 4, { k: 2, c: C.spark, v: 150, dir: rand(1.6, 4.2), arc: .5, g: 200, s: 3, s1: .5, life: .35, add: true }); F.x = T.home + F.L.reach + rand(-2, 2); shake(1.4); await wait(38); } land(hits[i], i); await wait(130); }
+      pose(F, 'bite', 3); await back(F, 260);
+    },
+    /* Fuso stretches out both arms, and whoever is beside it takes hold: the tartar runs from hand to hand */
+    async link(F, hits, land, m, tartar, n) {
+      pose(F, 'link', 0); await wait(120); F.f = 1; await wait(130); F.f = 2; const all = on(), y = g => 36 * g.k - g.d; sparkle(F.x, y(F));
+      for (const g of all) if (g !== F) { for (let i = 0; i <= 10; i++) bit({ k: 0, x: lerp(F.x, g.x, i / 10), y: lerp(y(F), y(g), i / 10) + Math.sin(i / 10 * PI) * 12, s: 1.8, life: .3 + i * .05, c: C.gold, z: 95, add: true }); sparkle(g.x, y(g)); g.sx = 1.08; g.sy = .94; }
+      await wait(200); setPlates(n, tartar, true); shake(3); for (const g of all) ring(g.x, y(g), C.rock[2], 48 * g.k, .4); await wait(180);
+      if (hits.length) await WAYS.dart(F, hits, land);
+    },
+    /* one fist after the other, round and round */
+    async swing(F, hits, land) {
+      await frames(F, 'wind', [0, 1], 90); F.ghost = 1; await tween(150, k => near(F, k, F.home, T.home + F.L.reach - 8, 8), 'in'); F.ghost = 0;
+      for (let i = 0; i < hits.length; i++) { const up = i % 2; await frames(F, 'swing', up ? [2] : [0], 95); F.f = up ? 3 : 1; slash(T.x + 22, up ? 28 : 46, up ? -2.4 : 2.5, C.gold, 36, .24, up ? -1 : 1); land(hits[i], i); await wait(140); } await back(F);
+    },
+    async poke(F, hits, land) { for (let i = 0; i < hits.length; i++) { await frames(F, 'wind', [0, 1], 110); await tween(190, k => near(F, k, F.home, T.home + F.L.reach + 14, 7)); pose(F, 'poke', 0); await wait(80); F.f = 1; slash(T.x + 26, 26, PI, C.white, 24, .18); land(hits[i], i); await wait(140); F.f = 2; await wait(60); await back(F, 260); } },
+    /* Old Calculus walks: two steps the whole burrow feels, and a fist like a paving stone */
+    async stomp(F, to) { const a = F.x, d = F.d; for (let i = 1; i < 3; i++) { await tween(210, k => { F.x = lerp(a, to, (i - 1 + k) / 2); F.y = Math.sin(k * PI) * 5; }); F.y = 0; shake(4); puffs(F.x, 2 - d, 6, { w: 44 }); F.sx = 1.05; F.sy = .95; await wait(50); } },
+    async slam(F, hits, land) {
+      for (let i = 0; i < hits.length; i++) { await WAYS.stomp(F, T.home + F.L.reach); await frames(F, 'wind', [0, 1, 2], 80); await wait(90); pose(F, 'slam', 0); await wait(50); F.f = 1; shake(9); w.punch = Math.max(w.punch, .05); puffs(T.x + 20, 2, 12, { w: 34 }); burst(T.x + 20, 6, 10, { c: C.rock, v: 140, up: 90, s: 2.2, spin: true, life: .8 }); land(hits[i], i, true); await wait(230); F.f = 2; await back(F, 420); shake(2); }
+    },
+    async grind(F, hits, land) {
+      await WAYS.stomp(F, T.home + F.L.reach - 6); for (let i = 0; i < hits.length; i++) { pose(F, 'grind', i % 2 * 2); await wait(110); F.f = i % 2 * 2 + 1; for (let j = 0; j < 3; j++) { burst(T.x + 22, 26, 4, { c: C.rock, v: 110, up: 40, s: 1.8, spin: true, life: .6 }); shake(2.4); await wait(40); } land(hits[i], i); await wait(130); } await back(F, 420);
+    },
+    /* both fists over his head, then the ground: what was loose in the roof comes down on Timmy */
+    async rocks(F, hits, land) {
+      await frames(F, 'heave', [0, 1, 1], 130); await wait(160); F.f = 2; shake(10); w.punch = Math.max(w.punch, .06); puffs(F.x, 3 - F.d, 16, { w: 60 }); ring(F.x, 8 - F.d, C.rock[2], 90, .5); await wait(130); F.f = 3;
+      for (let j = 0; j < 7; j++) falling.push({ x: T.home + (j - 3) * 11 + rand(-3, 3), y: 190 + rand(0, 90), v: 0, r: rand(0, 6), vr: rand(-6, 6), f: j % 5, s: j === 3 ? 1.5 : rand(.7, 1.1) });
+      await wait(430); for (let i = 0; i < hits.length; i++) { shake(8); puffs(T.x, 2, 14, { w: 40 }); land(hits[i], i, true); await wait(260); }
+    },
+    /* the whole raft goes over on one side, and the water comes in */
+    async rock(F, hits, land) {
+      on().forEach(g => setA(g, 'roar', 14)); await tween(620, k => { place.tilt(Math.sin(k * PI * 2) * .07 * (1 - k * .3)); }, 'lin'); place.tilt(0); shake(6); for (let i = 0; i < 26; i++) bit({ k: 7, x: -30 + rand(-10, 20), y: rand(4, 30), vx: rand(-150, -50), vy: rand(40, 130), g: 260, s: rand(1.6, 3.2), life: rand(.5, .9), c: pick([hex('#cd9dbb'), hex('#eccbd4'), C.white]), z: 90 }); await wait(200); hits.forEach((h, i) => land(h, i, true)); await wait(260); on().forEach(rest);
+    },
+  };
+  const sparkle = (x, y) => burst(x, y, 8, { k: 2, c: C.spark, v: 60, g: 0, s: 4, s1: .5, life: .5, add: true, floor: null, z: 95 });
   async function foeMove(n, m, hits, onHit, tartar) {
-    const F = G[n], q = F.k, small = q < 1, way = !m.dmg && !hits.length ? 'sleep' : m.id === 'spit' ? 'spit' : m.tartar ? 'harden' : m.big || m.id === 'chomp' ? 'chomp' : 'bite', z = F.z; if (F.numb) F.numb = 0; F.z = Math.max(z, 40);
-    if (way === 'sleep') { for (let i = 0; i < 3; i++) { bit({ k: 0, x: F.x + 20 * q, y: 80 * q, vx: 6, vy: 16, s: 1.8, life: 1, c: C.snow[1], z: 90 }); await wait(150); } }
-    else if (way === 'spit') { for (let i = 0; i < hits.length; i++) { pose(F, 'puff', 0); await wait(70); F.f = 1; await wait(90); pose(F, 'spit', 0); F.sx = 1.08; F.sy = .94; const s = { x: F.x - 44 * q, y: 32 * q, F }; glob = s; await tween(250, k => { s.x = lerp(F.home - 44 * q, T.home + 16, k); s.y = lerp(30 * q - F.d, 34, k) + Math.sin(k * PI) * 26; if (!calm) bit({ k: 7, x: s.x + 4, y: s.y, s: 1.8, life: .3, c: pick(F.rage ? C.hot : C.goo), g: 80, z: 40 }); }, 'lin'); glob = null; burst(s.x, s.y, 14, { k: 7, c: F.rage ? C.hot : C.goo, v: 110, up: 40, s: 2.4, life: .7 }); ring(s.x, s.y, (F.rage ? C.hot : C.goo)[2], 26, .28); onHit(hits[i], i); hurtTim(hits[i]); F.f = 1; await wait(120); } }
-    else if (way === 'harden') { pose(F, 'hard', 0); await wait(130); F.f = 1; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; bit({ k: 0, x: F.x + Math.cos(a) * 66 * q, y: 42 * q - F.d + Math.sin(a) * 44 * q, vx: -Math.cos(a) * 130 * q, vy: -Math.sin(a) * 90 * q, s: 2, life: .34, c: pick(C.rock), g: 0 }); } await wait(260); setPlates(n, tartar, true); F.f = 2; shake(4); ring(F.x, 42 * q - F.d, C.rock[2], 74 * q, .45); puffs(F.x, 4 - F.d, 9, { w: 40 * q }); await wait(200); for (let i = 0; i < hits.length; i++) { ring(T.x + 30, 26, C.rock[0], 44, .26); onHit(hits[i], i); hurtTim(hits[i]); await wait(170); } }
-    else { const big = way === 'chomp'; for (let i = 0; i < hits.length; i++) { pose(F, 'wind', 0); await wait(i ? 50 : 90); F.f = 1; if (big) { shake(2); await wait(150); } F.f = 2; await wait(big ? 260 : i ? 80 : 130); F.ghost = 1; puffs(F.x + 26 * q, 3, 6, { w: 16 }); const to = T.home + (small ? big ? 34 : 40 : big ? 58 : 66); pose(F, 'bite', 0); await tween(big ? 130 : 110, k => { F.x = lerp(F.home, to, k); F.y = Math.sin(k * PI) * (big ? 26 : 12); }, 'in'); F.y = 0; F.f = 2; F.ghost = 0; F.sx = 1.12; F.sy = .88; const r = small ? .75 : 1; slash(T.x + 18, 44, PI * .6, [1, 1, 1], (big ? 46 : 34) * r, .22); slash(T.x + 18, 26, -PI * .6, [1, 1, 1], (big ? 46 : 34) * r, .22, -1); if (big) { shake(9); puffs(T.x + 20, 2, 10, { w: 30 }); } onHit(hits[i], i); hurtTim(hits[i], big); await wait(big ? 200 : 110); F.f = 3; const a = F.x; await tween(i < hits.length - 1 ? 170 : 240, k => { F.x = lerp(a, F.home, k); F.y = Math.sin(k * PI) * 10; }); F.y = 0; F.sx = 1.08; F.sy = .92; } }
-    F.x = F.home; F.z = z; rest(F); setPlates(n, tartar); await wait(on().length > 1 ? 80 : 140);
+    const F = G[n], z = F.z, own = (F.L.moves || {})[m.id], way = !m.dmg && !hits.length ? 'sleep' : own || (m.id === 'spit' ? 'spit' : m.tartar ? 'harden' : m.big || m.id === 'chomp' ? 'chomp' : 'bite');
+    if (F.numb) F.numb = 0; F.z = Math.max(z, 40); await WAYS[way](F, hits, (h, i, big) => { onHit(h, i); hurtTim(h, big); }, m, tartar, n);
+    F.x = F.home; F.d = F.floor; F.z = z; rest(F); setPlates(n, tartar); await wait(on().length > 1 ? 80 : 140);
   }
   async function rage(i, n) { const F = G[i]; setA(F, 'roar', 16); for (let j = 0; j < 6; j++) { shake(5); ring(F.x, 44 * F.k, C.hot[0], 90 * F.k, .4); for (const s of [-1, 1]) burst(F.x + s * 34 * F.k, 78 * F.k, 5, { k: 5, c: C.snow, v: 60, dir: PI / 2 + s * .6 * -1, arc: .4, g: -30, dr: 1.6, s: 3, s1: 7, life: .7, floor: null }); if (j === 2) { F.rage = true; F.flash = 1; w.flash = .35; w.flashC = [1, .45, .3]; w.punch = .08; setPlates(i, n, true); } await wait(120); } rest(F); }
   const hearts = (F, n = 3) => burst(F.x, 24 - F.d, n, { k: 8, c: [C.coral, hex('#ffc7b5')], v: 22, up: 34, g: -8, s: 3.4, life: 1.2, floor: null, z: 95 });
@@ -243,13 +391,15 @@ module.exports = function burrow(w) {
   async function foeDies(i, last) {
     const F = G[i], q = F.k; F.numb = F.dose = 0; F.plates = 0; pose(F, 'die', 0); w.punch = .06; const n = last ? 12 : 7;
     for (let j = 0; j < n; j++) { F.f = Math.min(3, j * 4 / n | 0); F.flash = j % 2 ? .8 : 0; F.sx = 1 + j * .016 + (j % 2) * .05; F.sy = 1 + j * .012; shake(2 + j * .3); burst(F.x + rand(-36, 36) * q, rand(16, 76) * q - F.d, 3, { k: 1, c: C.white, v: 10, g: 0, s: 6 * q, s1: 14 * q, life: .3, add: true, floor: null, z: 90 }); await wait(last ? 78 : 56); }
-    F.baby = true; F.rage = false; F.sx = F.sy = 1; F.flash = 0; w.flash = last ? .85 : .3; w.flashC = [1, .98, .86]; shake(last ? 10 : 6); w.ab = last ? 3 : 1.6; ring(F.x, 44 * q, C.white, last ? 130 : 70, last ? .7 : .45); ring(F.x, 44 * q, C.goo[2], last ? 90 : 50, .5); burst(F.x, 44 * q, last ? 70 : 30, { k: 7, c: C.goo, v: last ? 260 : 180, up: 90, s: 3.2 * q, life: last ? 1.3 : .9 }); burst(F.x, 44 * q, last ? 24 : 10, { k: 2, c: C.spark, v: 220, g: 60, s: 6, s1: .6, life: .8, add: true, floor: null }); setA(F, 'baby', 4);
-    if (!last) { hop(F, F.x + 30, 300, 14).then(() => hop(F, F.x + 50, 340, 16)).then(() => hop(F, F.x + 70, 380, 16)).then(() => { F.on = false; }); return wait(260); }
-    healTo = 1; await wait(500); setA(T, 'bye', 8); await wait(260); for (let j = 0; j < 2; j++) { hearts(F); cheer(2); await hop(F, F.x, 320, 12); } for (const d of [30, 34, 40]) await hop(F, F.x + d, 330, 16); hop(F, F.x + 60, 420, 18).then(() => { if (F.baby) F.on = false; }); await wait(320);
+    F.baby = true; F.rage = false; F.sx = F.sy = 1; F.flash = 0; w.flash = last ? .85 : .3; w.flashC = [1, .98, .86]; shake(last ? 10 : 6); w.ab = last ? 3 : 1.6; ring(F.x, 44 * q, C.white, last ? 130 : 70, last ? .7 : .45); ring(F.x, 44 * q, F.L.goo[2], last ? 90 : 50, .5); burst(F.x, 44 * q, last ? 70 : 30, { k: 7, c: F.L.goo, v: last ? 260 : 180, up: 90, s: 3.2 * q, life: last ? 1.3 : .9 }); burst(F.x, 44 * q, last ? 24 : 10, { k: 2, c: C.spark, v: 220, g: 60, s: 6, s1: .6, life: .8, add: true, floor: null }); setA(F, 'baby', 4);
+    if (!last) { sulk(F); hop(F, F.x + 30, 300, 14).then(() => hop(F, F.x + 50, 340, 16)).then(() => hop(F, F.x + 70, 380, 16)).then(() => { F.on = false; }); return wait(260); }
+    healTo = 1; place.cleared(); await wait(500); setA(T, 'bye', 8); await wait(260); for (let j = 0; j < 2; j++) { hearts(F); cheer(2); await hop(F, F.x, 320, 12); } for (const d of [30, 34, 40]) await hop(F, F.x + d, 330, 16); hop(F, F.x + 60, 420, 18).then(() => { if (F.baby) F.on = false; }); await wait(320);
   }
+  /* the ones that came with it take it badly */
+  function sulk(F) { if (!w.raft) return; on().forEach(g => { if (g === F) return; g.sulky = true; g.flash = .6; g.sx = 1.1; g.sy = .9; burst(g.x, 88 * g.k - g.d, 4, { k: 5, c: C.snow, v: 40, up: 20, g: -30, dr: 1.6, s: 2.4, s1: 5, life: .8, floor: null, z: 90 }); rest(g); }); }
   /* one makes friends: it shrinks to what it was, comes over, and goes home happy */
   async function befriend(i, last) {
-    const F = G[i]; F.numb = F.dose = F.plates = 0; F.flash = 1; ring(F.x, 30, C.coral, 60, .5); w.flash = .25; w.flashC = [1, .85, .8]; await wait(160); F.baby = true; F.rage = false; F.sx = F.sy = 1; setA(F, 'baby', 4); hearts(F, 6); await wait(260); setA(T, 'bye', 8); for (const to of [lerp(F.home, T.home + 34, .5), T.home + 34]) await hop(F, to, 320, 16); hearts(F, 8); cheer(3); await hop(F, F.x, 340, 14); if (last) healTo = 1;
+    const F = G[i]; F.numb = F.dose = F.plates = 0; F.flash = 1; ring(F.x, 30, C.coral, 60, .5); w.flash = .25; w.flashC = [1, .85, .8]; await wait(160); F.baby = true; F.rage = false; F.sx = F.sy = 1; setA(F, 'baby', 4); hearts(F, 6); await wait(260); setA(T, 'bye', 8); for (const to of [lerp(F.home, T.home + 34, .5), T.home + 34]) await hop(F, to, 320, 16); hearts(F, 8); cheer(3); await hop(F, F.x, 340, 14); if (last) { healTo = 1; place.cleared(); } else sulk(F);
     (async () => { while (F.baby && F.x < 190) await hop(F, F.x + 42, 320, 16); F.on = false; })(); await wait(last ? 700 : 300); rest(T);
   }
   /* one leaves by itself, with what it took */
@@ -258,12 +408,13 @@ module.exports = function burrow(w) {
   function cheer(n = 1) { if (T.set === 'idle' || T.set === 'bye' || T.set === 'dam') { if (T.set !== 'bye') { pose(T, 'cheer', 0); later(() => { if (T.set === 'cheer') T.f = 1; }, 90 / w.pace); tween(430, k => { T.y = Math.sin(clamp(k * 1.3 - .3, 0, 1) * PI) * 15; }, 'lin').then(() => { T.y = 0; T.sx = 1.1; T.sy = .9; if (T.set === 'cheer') { T.f = 2; later(() => { if (T.set === 'cheer') rest(T); }, 260 / w.pace); } }); } } burst(T.x, 60, 5 + Math.min(10, n * 2), { k: 2, c: C.spark, v: 90, up: 50, g: 90, s: 5, s1: .6, life: .9, add: true, floor: null }); if (n > 1) ring(T.x, 34, C.gold, 40, .4); }
   function flinch() { pose(T, 'hurt', 1); tween(340, k => { T.x = T.home + Math.sin(k * 30) * 2 * (1 - k); }).then(() => { T.x = T.home; if (T.set === 'hurt') rest(T); }); }
   function roarSmall() { on().forEach(F => { setA(F, 'roar', 16); later(() => { if (F.set === 'roar') rest(F); }, 520 / w.pace); }); shake(2); }
-  function setPlates(at, n, pop) { const F = G[at]; if (!F) return; const was = F.plates; F.plates = n <= 0 ? 0 : clamp(Math.ceil(n / 3), 1, 8); for (let i = was; i < F.plates; i++) F.kick[i] = 1; if (pop && F.plates < was) for (let i = F.plates; i < was; i++) burst(F.x + ROCKS[i][0] * F.k, ROCKS[i][1] * F.k - F.d, 9, { c: C.rock, v: 120, up: 60, s: 2.6, spin: true, life: .9 }); }
+  const wide = g => g.L.plates || [g.k, g.k];      // how far apart its plates of tartar sit
+  function setPlates(at, n, pop) { const F = G[at]; if (!F) return; const was = F.plates; F.plates = n <= 0 ? 0 : clamp(Math.ceil(n / 3), 1, 8); for (let i = was; i < F.plates; i++) F.kick[i] = 1; if (pop && F.plates < was) for (let i = F.plates; i < was; i++) burst(F.x + ROCKS[i][0] * wide(F)[0], ROCKS[i][1] * wide(F)[1] - F.d, 9, { c: C.rock, v: 120, up: 60, s: 2.6, spin: true, life: .9 }); }
   /* an empty burrow, with Timmy in it */
-  function reset() { G.length = 0; prop = null; w.span = null; Object.assign(T, { x: T.home, y: 0, z: 16, sx: 1, sy: 1, shieldTo: 0, shield: 0, flash: 0, ghost: 0, drill: false }); shots.length = 0; glob = null; beamK = 0; aimed = -1; heal = healTo = 0; T.set = ''; rest(T); }
+  function reset() { G.length = 0; prop = null; w.span = null; Object.assign(T, { x: T.home, y: 0, z: 16, sx: 1, sy: 1, shieldTo: 0, shield: 0, flash: 0, ghost: 0, drill: false }); shots.length = falling.length = 0; glob = null; w.raft = null; beamK = 0; aimed = -1; heal = healTo = 0; place.reset(); T.set = ''; rest(T); }
   /* who's here: [{ id, big }] in the fight's order. Seen a little from further away when there are three */
   function cast(list) {
-    const n = list.length, big = list.some(f => f.big), at = SPOTS[n === 1 ? 'one' : big ? n === 2 ? 'pair' : 'raft' : n === 2 ? 'two' : n === 3 ? 'three' : 'four']; G.length = 0; list.forEach((f, i) => { const g = germ(f.id, at[i % at.length]); if (f.down) g.on = false; G.push(g); rest(g); });
+    const n = list.length, big = list.some(f => f.big), at = SPOTS[n === 1 ? 'one' : big ? n === 2 ? 'pair' : 'raft' : n === 2 ? 'two' : n === 3 ? 'three' : 'four']; G.length = 0; list.forEach((f, i) => { const g = germ(f.id, at[i % at.length]); if (f.down) g.on = false; G.push(g); rest(g); }); w.raft = list.some(f => f.id === 'redcomplex') ? { x: 60, dx: 0, a: 0 } : null;
     w.span = n === 1 ? null : n === 2 ? { more: 6, x: 14 } : n === 3 ? { more: 36, x: 27 } : { more: 44, x: 30 }; w.home();
   }
   /* a germ that wasn't there when the fight began */
@@ -272,13 +423,19 @@ module.exports = function burrow(w) {
   function carry(i, rage, numb) { const F = G[i]; F.rage = rage; F.numb = numb ? 1 : 0; rest(F); }
   async function runIn() { T.x = -210; setA(T, 'run', 13); V.tx = -30; await tween(880, k => { T.x = lerp(-210, T.home, k); if (Math.random() < .3) puffs(T.x - 8, 2, 1, { s: 2.4, s1: 4.5 }); }, 'lin'); rest(T); }
   async function enter(list) {
-    reset(); cast(list); const come = G.filter(g => g.on); come.forEach(g => { g.y = 210; }); await runIn(); await wait(80); w.home();
-    for (const F of come) { const q = F.k; pose(F, 'bite', 0); await tween(q < 1 ? 230 : 300, k => { F.y = 210 * (1 - k); }, 'in'); F.y = 0; F.f = 2; F.sx = 1.28; F.sy = .7; shake(11 * q); w.punch = .07 * q; w.flash = .12 * q; puffs(F.x, 3 - F.d, 22 * q, { w: 54 * q, v: 70, s: 5, s1: 10 }); burst(F.x, 3 - F.d, 16 * q, { c: C.rock, v: 130, up: 90, s: 2, spin: true }); if (F === come[0]) hop(T, T.home, 240, 10); await wait(q < 1 ? 110 : 240); setA(F, 'roar', 16); ring(F.x, 46 * q, C.goo[2], 100 * q, .5); shake(3); if (F === come.at(-1)) await wait(520); }
+    reset(); cast(list); const come = G.filter(g => g.on); if (w.raft) return aboard(come); come.forEach(g => { g.y = 210; }); await runIn(); await wait(80); w.home();
+    for (const F of come) { const q = F.k; pose(F, 'bite', 0); await tween(q < 1 ? 230 : 300, k => { F.y = 210 * (1 - k); }, 'in'); F.y = 0; F.f = 2; F.sx = 1.28; F.sy = .7; shake(11 * q); w.punch = .07 * q; w.flash = .12 * q; puffs(F.x, 3 - F.d, 22 * q, { w: 54 * q, v: 70, s: 5, s1: 10 }); burst(F.x, 3 - F.d, 16 * q, { c: C.rock, v: 130, up: 90, s: 2, spin: true }); if (F === come[0]) hop(T, T.home, 240, 10); await wait(q < 1 ? 110 : 240); setA(F, 'roar', 16); ring(F.x, 46 * q, F.L.goo[2], 100 * q, .5); shake(3); if (F === come.at(-1)) await wait(520); }
     come.forEach(rest);
+  }
+  /* the Red Complex comes in by water, all of it at once */
+  async function aboard(come) {
+    const R = w.raft, off = d => { R.dx = d; come.forEach(g => { g.x = g.home + d; }); }; off(270); await runIn(); w.home();
+    await tween(1500, k => { off(270 * (1 - k)); if (Math.random() < .3) puffs(R.x + R.dx - 100, -8, 1, { c: [hex('#cd9dbb'), hex('#eccbd4')], s: 2 }); }, 'out'); off(0); shake(5); w.punch = .05; for (let i = 0; i < 18; i++) bit({ k: 7, x: -34 + rand(-14, 10), y: rand(-4, 6), vx: rand(-110, -20), vy: rand(50, 120), g: 260, s: rand(1.4, 2.8), life: rand(.5, .8), c: pick([hex('#cd9dbb'), hex('#eccbd4'), C.white]), z: 90 }); hop(T, T.home, 240, 10); await wait(200);
+    for (const g of [...come].reverse()) { setA(g, 'roar', 14); ring(g.x, 46 * g.k - g.d, g.L.goo[2], 90 * g.k, .45); shake(g.k < 1 ? 2 : 5); await wait(g.k < 1 ? 220 : 520); } come.forEach(rest);
   }
 
   /* ---------- the quiet stops ---------- */
-  let prop = null, aimed = -1; const PROPS = { camp: { x: 48, light: [-22, 14] }, snail: { x: 54, light: [12, 26] }, picker: { x: 34, light: [18, 10] } };
+  let prop = null, aimed = -1; const PROPS = { camp: { x: 48, light: [-22, 14], w: 58, k: .75, r: 170 }, snail: { x: 54, light: [12, 26], w: 58 }, picker: { x: 34, light: [18, 10] }, fairy: { x: 40, light: [27, 38], w: 34 }, hopeful: { x: 38, light: [0, 50], w: 30 }, box: { x: 44, light: [-4, 22], w: 46 }, debate: { x: 46, light: [-7, 32], w: 50 } };
   /* Timmy comes to a stop with someone at it, or to a fork with nobody */
   async function arrive(who, fast) { reset(); prop = who ? { who, ...PROPS[who], t: rand(0, 4), hop: 0 } : null; w.home(); if (fast) return; await runIn(); w.home(); if (prop) { tween(300, k => { prop && (prop.hop = Math.sin(k * PI) * 5); }); cheer(1); } await wait(120); }
   /* a sleep by the fire */
@@ -288,15 +445,15 @@ module.exports = function burrow(w) {
   async function goOn() { T.shieldTo = 0; const a = T.x; setA(T, 'run', 14); await tween(620, k => { T.x = lerp(a, 190, k * k); if (Math.random() < .35) puffs(T.x - 8, 2, 1, { s: 2.4, s1: 4.5 }); }, 'lin'); w.flash = .7; w.flashC = [.08, .04, .1]; }
 
   /* ---------- the burrow ---------- */
-  const LAMPS = [[-128, 98], [-24, 112], [104, 104], [206, 96], [-236, 92], [306, 104]], FLOWERS = Array.from({ length: 96 }, (_, i) => ({ x: -290 + i * 6 + rand(-5, 5), y: i % 3 ? rand(9, 26) : rand(-9, -2), z: i % 3 ? -8 : 66, s: rand(3.4, 5.6), c: pick(['#f7abad', '#ffecd2', '#ffd977', '#d2c5e8', '#ff9c86'].map(hex)), d: rand(0, .55), r: rand(0, 6) })), MOTES = Array.from({ length: 54 }, () => ({ x: rand(-300, 300), y: rand(4, 170), z: rand(.6, 1.3), p: rand(0, TAU), v: rand(3, 9), w: Math.random() < .28 }));
+  const LAMPS = [[-128, 98], [-24, 112], [104, 104], [206, 96], [-236, 92], [306, 104]], MOTES = Array.from({ length: 54 }, () => ({ x: rand(-300, 300), y: rand(4, 170), z: rand(.6, 1.3), p: rand(0, TAU), v: rand(3, 9), w: Math.random() < .28 }));
   function drawFight(dt) {
     const X = (x, p = 1) => V.ax + (x - V.x * p) + V.jx, Y = (y, p = 1) => V.ay - (y - V.y * p) + V.jy, fl = i => 1 + .07 * Math.sin(w.time * 9 + i * 7) * Math.sin(w.time * 5.3 + i * 3);
     heal = lerp(heal, healTo, 1 - Math.exp(-1.3 * dt)); T.shield = lerp(T.shield, T.shieldTo, 1 - Math.exp(-12 * dt)); step(T, dt); G.forEach(g => step(g, dt)); const mad = G.some(g => g.on && g.rage && !g.baby);
-    { const r = w.E.SPR.far.f[0], yy = Math.round(Y(34, .5)); w.E.spr('far', 0, X(0, .35), yy, -560); if (yy - r[5] > 0) w.E.spr('far', 0, X(0, .35), yy - r[5] * 2 + 1, -561, { sy: -1 }); } w.E.spr('village', 0, X(0, .8), Y(0, .95), 0); w.E.spr('ground', 0, X(0), Y(0), 0); w.E.spr('ceil', 0, X(0, .62), Y(Math.max(176, V.top - 34), .8), -90); w.E.spr('fore', 0, X(0, 1.35), Y(-74, 1.3), 330, { bias: -.16 });
-    LAMPS.forEach(([x, y], i) => { const a = Math.sin(w.time * .9 + i * 1.7) * .05, L = Math.max(y + 60, V.top + 10) - y, px = X(x, .96) + Math.sin(a) * L, py = Y(y, .96); for (let k = 0; k < L + 14; k += 8) w.E.fx(0, Math.floor(X(x, .96) + Math.sin(a) * (L - k)) + .5, Math.floor(py - k) - 3.5, -12, .5, 4, 0, 0, k % 16 ? [.24, .12, .18] : [.3, .16, .2], 1, false); w.E.spr('lamp', 0, px, py, -10, { rot: a }); w.E.light(px, py + 13, 44, 172, .62 * fl(i) * (1 - heal * .12), C.warm, .17); });
+    const well = place.draw({ X, Y, dt, heal, fl });
+    LAMPS.forEach(([x, y], i) => { const a = Math.sin(w.time * .9 + i * 1.7) * .05, L = Math.max(y + 60, V.top + 10) - y, px = X(x, .96) + Math.sin(a) * L, py = Y(y, .96); for (let k = 0; k < L + 14; k += 8) w.E.fx(0, Math.floor(X(x, .96) + Math.sin(a) * (L - k)) + .5, Math.floor(py - k) - 3.5, -12, .5, 4, 0, 0, k % 16 ? [.24, .12, .18] : [.3, .16, .2], 1, false); w.E.spr('lamp', 0, px, py, -10, { rot: a }); w.E.light(px, py + 13, 44, 172, .62 * fl(i) * (1 - well * .12), C.warm, .17); });
     // the headlamp, a cool rim from the crack in the roof, and mushrooms that glow
     w.E.light(X(T.x + 16), Y(T.y + 46), 96, 135, T.set === 'nap' ? .1 : .26, [1.25, 1.1, .85], T.set === 'nap' ? 0 : .04); w.E.light(X(134), Y(16), 74, 78, .5, C.teal, .11); w.E.light(X(-108), Y(14), 74, 70, .42, C.fire, .08); w.E.light(X(-2), Y(-44), 120, 170, .3, [1.2, .7, .8], 0);
-    for (const F of on()) w.E.light(X(F.x), Y(30 * F.k), 90, 110 * F.k, F.rage ? .35 : .14, F.rage ? C.fire : [.8, 1.3, .7], F.rage ? .1 : .04);
+    for (const F of on()) w.E.light(X(F.x), Y(30 * F.k), 90, 110 * F.k, F.rage ? .35 : .14, F.rage ? C.fire : F.L.glow, F.rage ? .1 : .04);
     if (beamK) { w.E.light(X(T.x + 60), Y(44), 80, 210, .8 * beamK, C.cool, .16); const F = beamAt, x0 = X(T.x + 40), x1 = X(F.x - 14 * F.k); w.E.fx(6, (x0 + x1) / 2, Y(45), 95, (x1 - x0) / 2, 13 * beamK * (1 + .1 * Math.sin(w.time * 60)), 0, w.time % 1, C.blue, 1, false); w.E.fx(1, x0, Y(45), 96, 26 * beamK, 26 * beamK, 0, 0, C.white, 1, true); w.E.fx(1, x1, Y(45), 96, 30 * beamK, 30 * beamK, 0, 0, C.blue, .8, true); }
     // Timmy
     const tf = T.set === 'idle' && T.blink < 0 ? ['blink', 0] : [T.set, T.f | 0], an = AN[tf[0]]; T.trail.unshift([T.x, T.y]); T.trail.length = 7;
@@ -304,23 +461,23 @@ module.exports = function burrow(w) {
     w.E.spr(an[0], an[1] + Math.min(an[2] - 1, tf[1]), X(T.x + (T.drill ? rand(-1, 1) : 0)), Y(T.y - 3), T.z, { sx: T.sx, sy: T.sy, flash: T.flash * .85, bias: .07 }); w.E.shadow(X(T.x), Y(-3) + 2, 16, Math.max(8, 25 - T.y * .2));
     if (T.shield > .05) { const k = T.shield, s = 34 + Math.sin(w.time * 4); w.E.fx(3, X(T.x + 8), Y(T.y + 31), 92, s * k, s * k * 1.08, 0, .55, C.mint[1], .8, true); w.E.fx(1, X(T.x + 8), Y(T.y + 31), 92, 42 * k, 44 * k, 0, 0, C.mint[2], .2, true); w.E.light(X(T.x + 24), Y(34), 70, 80, .25 * k, C.teal, 0); }
     if (prop) {
-      const [lx, ly] = prop.light, fire = prop.who === 'camp'; prop.t += dt; w.E.spr(prop.who, (prop.t * (fire ? 9 : 4) | 0) % 4, X(prop.x), Y(prop.hop - 3), 12, { bias: .06 }); w.E.shadow(X(prop.x), Y(-3) + 2, 10, prop.who === 'picker' ? 20 : 58);
-      w.E.light(X(prop.x + lx), Y(ly + 8), 90, fire ? 170 : 100, (fire ? .75 : .4) * fl(9), C.warm, fire ? .16 : .1); if (fire && Math.random() < dt * 9) bit({ k: 0, x: prop.x + lx + rand(-5, 5), y: 22, vx: rand(-6, 6), vy: rand(20, 42), s: 1, life: rand(.6, 1.3), c: pick([C.gold, C.hot[0]]), z: 40, add: true });
+      const [lx, ly] = prop.light, fire = prop.who === 'camp'; prop.t += dt; w.E.spr(prop.who, (prop.t * (fire ? 9 : 4) | 0) % 4, X(prop.x), Y(prop.hop - 3), 12, { bias: .06 }); w.E.shadow(X(prop.x), Y(-3) + 2, 10, prop.w || 20);
+      w.E.light(X(prop.x + lx), Y(ly + 8), 90, prop.r || 100, (prop.k || .4) * fl(9), C.warm, fire ? .16 : .1); if (fire && Math.random() < dt * 9) bit({ k: 0, x: prop.x + lx + rand(-5, 5), y: 22, vx: rand(-6, 6), vy: rand(20, 42), s: 1, life: rand(.6, 1.3), c: pick([C.gold, C.hot[0]]), z: 40, add: true });
     }
     // the germs, the far ones first
     for (const F of [...G].sort((a, b) => a.z - b.z)) { if (!F.on) continue; const q0 = F.k, i0 = G.indexOf(F);
-      if (F.baby) { const q = AN.baby; w.E.spr(q[0], F.y > 1 ? 1 : (w.time * 3 | 0) % 2 ? 0 : 3, X(F.x), Y(F.y - 3 - F.d), Math.max(18, F.z), { sx: -F.sx, sy: F.sy, bias: .08, map: F.map }); w.E.shadow(X(F.x), Y(-3 - F.d) + 2, Math.max(18, F.z), 13); continue; }
-      const ff = F.set === 'idle' && F.blink < 0 ? ['gblink', 0] : [F.set, F.f | 0], q = look(F, ff[0]), o = { sx: F.sx, sy: F.sy, flash: F.flash * .8, bias: .05, map: F.numb ? NUMB : F.rage ? RAGE : F.map }; if (F.ghost && !calm) for (let i = 1; i < 4; i++) w.E.fx(1, X(F.x + i * 13), Y(F.y + 42 * q0), 0, 40 * q0, 40 * q0, 0, 0, F.rage ? C.hot[0] : C.goo[0], .3, true);
-      if (i0 === aimed && on().length > 1) w.E.fx(3, X(F.x), Y(-3 - F.d), F.z - 8, 44 * q0 + Math.sin(w.time * 5) * 2, 11 * q0 + 2, 0, .5, C.gold, .95, true);
-      w.E.spr(q[0], q[1] + Math.min(q[2] - 1, ff[1]), X(F.x), Y(F.y - 3 - F.d), F.z, o); w.E.shadow(X(F.x), Y(-3 - F.d) + 2, F.z - 2, Math.max(20, 60 - F.y * .2) * q0);
-      const br = Math.sin(w.time * (F.rage ? 8 : 5)) * 1.2; for (let i = 0; i < F.plates; i++) { const r = ROCKS[i]; F.kick[i] = lerp(F.kick[i] || 0, 0, 1 - Math.exp(-10 * dt)); const k = (1 + F.kick[i] * .8) * (q0 < 1 ? .7 : 1); w.E.spr('plates', r[3], X(F.x + r[0] * F.sx * q0), Y(F.y - F.d + r[1] * F.sy * q0 + (r[1] > 30 ? br : 0)), F.z + r[2] * q0 + 8, { sx: k, sy: k, flash: Math.max(F.flash * .7, F.kick[i]) }); }
+      if (F.baby) { w.E.spr(F.L.small || 'baby', F.y > 1 ? 1 : (w.time * 3 | 0) % 2 ? 0 : 3, X(F.x), Y(F.y - 3 - F.d), Math.max(18, F.z), { sx: -F.sx, sy: F.sy, bias: .08, map: F.map }); w.E.shadow(X(F.x), Y(-3 - F.d) + 2, Math.max(18, F.z), 13); continue; }
+      const ride = w.raft && F.d < 6 ? place.ride(F.x) : 0, tip = 0; const ff = F.set === 'idle' && F.blink < 0 ? ['gblink', 0] : [F.set, F.f | 0], q = look(F, ff[0]), o = { sx: F.sx, sy: F.sy, flash: F.flash * .8, bias: .05, map: F.numb ? F.L.numb || LOOK.NUMB : F.rage ? F.L.rage || LOOK.RAGE : F.map, rot: tip };  if (F.ghost && !calm) for (let i = 1; i < 4; i++) w.E.fx(1, X(F.x + i * 13), Y(F.y + 42 * q0), 0, 40 * q0, 40 * q0, 0, 0, goo(F)[0], .3, true);
+      if (i0 === aimed && on().length > 1) w.E.fx(3, X(F.x), Y(-3 - F.d), F.z - 8, 44 * F.w + Math.sin(w.time * 5) * 2, 11 * F.w + 2, 0, .5, C.gold, .95, true);
+      w.E.spr(q[0], q[1] + Math.min(q[2] - 1, ff[1]), X(F.x), Y(F.y - 3 - F.d + ride), F.z, o); w.E.shadow(X(F.x), Y(-3 - F.d + ride) + 2, F.z - 2, Math.max(20, 60 - F.y * .2) * F.w);
+      const br = Math.sin(w.time * (F.rage ? 8 : 5)) * 1.2; for (let i = 0; i < F.plates; i++) { const r = ROCKS[i]; F.kick[i] = lerp(F.kick[i] || 0, 0, 1 - Math.exp(-10 * dt)); const k = (1 + F.kick[i] * .8) * (q0 < 1 ? .7 : 1), [px, py] = wide(F); w.E.spr('plates', r[3], X(F.x + r[0] * F.sx * px), Y(F.y - F.d + ride + r[1] * F.sy * py + (r[1] > 30 ? br : 0)), F.z + r[2] * q0 + 8, { sx: k, sy: k, flash: Math.max(F.flash * .7, F.kick[i]) }); }
       if (F.numb && Math.random() < dt * 5) bit({ k: 2, x: F.x + rand(-40, 40) * q0, y: rand(60, 100) * q0, vy: 9, s: 3, s1: .5, life: .9, c: C.blue, add: true, z: 90 }); if (F.dose && Math.random() < dt * (3 + F.dose)) bit({ k: 7, x: F.x + rand(-38, 38) * q0, y: rand(10, 60) * q0, vy: rand(12, 26), s: rand(1.2, 2.4), life: 1, c: C.coral, z: 90 }); if (F.rage && Math.random() < dt * 9) bit({ k: 5, x: F.x + pick([-32, 32]) * q0, y: 84 * q0, vy: 26, vx: rand(-8, 8), s: 2, s1: 5, life: .8, c: C.snow[1], z: 50, a: .7 }); }
-    for (const s of shots) w.E.spr('tools', s.id, X(s.x), Y(s.y), 95, { rot: s.rot, sx: .8, sy: .8, bias: .15 }); if (glob) { w.E.fx(7, X(glob.x), Y(glob.y), 80, 9 + Math.sin(w.time * 30), 8, 0, 0, (glob.F.rage ? C.hot : C.goo)[0], 1, false); w.E.light(X(glob.x), Y(glob.y), 60, 70, .4, glob.F.rage ? C.fire : [.7, 1.4, .6], .12); }
+    for (const s of shots) w.E.spr('tools', s.id, X(s.x), Y(s.y), 95, { rot: s.rot, sx: .8, sy: .8, bias: .15 }); if (glob) { w.E.fx(7, X(glob.x), Y(glob.y), 80, 9 + Math.sin(w.time * 30), 8, 0, 0, glob.c, 1, false); w.E.light(X(glob.x), Y(glob.y), 60, 70, .4, glob.hot ? C.fire : glob.c.map(v => .4 + v), .12); }
+    for (let i = falling.length; i--;) { const o = falling[i]; o.v += 620 * dt; o.y -= o.v * dt; o.r += o.vr * dt; if (o.y < 14) { falling.splice(i, 1); burst(o.x, 12, 7, { c: C.rock, v: 110, up: 70, s: 2, spin: true, life: .7 }); continue; } w.E.spr('plates', o.f, X(o.x), Y(o.y), 88, { rot: o.r, sx: o.s, sy: o.s }); }
     if (T.set === 'nap' && Math.random() < dt * 1.6) bit({ k: 0, x: T.x + 20, y: 34, vx: 6, vy: 14, s: 1.4, life: 1.6, c: C.snow[1], z: 90 });
-    if (heal > .02) for (const f of FLOWERS) { const k = clamp((heal - f.d) * 3, 0, 1); if (k > 0) w.E.fx(9, X(f.x), Y(f.y - 4), f.z, f.s * k, f.s * k, 0, f.r + Math.sin(w.time + f.r) * .1, f.c, 1, false); }
     for (const m of MOTES) { const a = .5 + .5 * Math.sin(w.time * 1.7 + m.p), x = ((m.x + w.time * m.v + 300) % 600) - 300, y = m.y + Math.sin(w.time * .6 + m.p) * 9; w.E.fx(0, X(x, m.z), Y(y, m.z), m.z > 1 ? 120 : -60, .5, .5, 0, 0, m.w ? C.gold : [.95, .78, .8], a * (m.w ? .95 : .5), true); if (m.w) w.E.fx(1, X(x, m.z), Y(y, m.z), m.z > 1 ? 120 : -60, 7, 7, 0, 0, C.gold, a * .5, true); }
     drawBits(b => X(b.x), b => Y(b.y));
-    return { up: [0, .98, .2], amb: [.19 + heal * .07, .12, 0, 0], moon: [.35, .72, -.6, .24 + heal * .1], moonC: [.55, .85, 1.45, 1], fog: [-60, 520, .74, 0], fogC: [...(mad ? [.36, .13, .22] : [lerp(.25, .5, heal), lerp(.17, .34, heal), lerp(.38, .46, heal)]), 1], bg0: [.13, .055, .16], bg1: [.12, .05, .15], ray: [.15 + heal * .12, X(-60, .6), w.E.vh - Y(40), w.E.vh - Y(210)], warm: [1 + heal * .06, 1 + heal * .05, 1], vig: .5 - heal * .2, bloom: .62 };
+    return { up: [0, .98, .2], amb: [.19 + well * .07, .12, 0, 0], moon: [.35, .72, -.6, .24 + well * .1], moonC: [.55, .85, 1.45, 1], fog: [-60, 520, .74, 0], fogC: [...(mad ? [.36, .13, .22] : [lerp(.25, .5, well), lerp(.17, .34, well), lerp(.38, .46, well)]), 1], bg0: [.13, .055, .16], bg1: [.12, .05, .15], ray: [.15 + well * .12, X(-60, .6), w.E.vh - Y(40), w.E.vh - Y(210)], warm: [1 + well * .06, 1 + well * .05, 1], vig: .5 - well * .2, bloom: .62 };
   }
   /* the sprite sets each pose is drawn from, once the sheets are in */
   function dress() {
@@ -330,7 +487,7 @@ module.exports = function burrow(w) {
   /* what the camera leans on: Timmy and whoever is nearest him */
   const middle = () => (T.x + (on()[0] || prop || { x: 56 }).x) / 2 + 14;
   return { dress, middle, api: { reset, enter, carry, join, attack, throwTool: (id, to, onLand) => throwTool(id, G[to[0]], onLand, false, to.map(i => G[i])), guard, gleam, beam, cut, foeMove, rage, foeDies, befriend, slipAway, timmyFalls, setPlates, foePos, timPos, poison, cheer, flinch, roarSmall, arrive, sleep, got, goOn,
-    block(on) { T.shieldTo = on ? 1 : 0; if (T.set === 'idle' || T.set === 'dam') rest(T); }, dose(i, n) { G[i].dose = n; }, aim(i) { aimed = i; }, here: () => prop && prop.who, skin: id => SKIN[id] ? SKIN[id].map((to, i) => [15 + i, to]) : null }, drawFight };
+    block(on) { T.shieldTo = on ? 1 : 0; if (T.set === 'idle' || T.set === 'dam') rest(T); }, dose(i, n) { G[i].dose = n; }, aim(i) { aimed = i; }, here: () => prop && prop.who, bloom: place.cleared, propPos: h => ({ x: prop ? prop.x : 56, y: h * 24 }), look: LOOK.of, well: place.well, bleed: place.bleed }, drawFight };
 };
 });
 /* ---- world/clinic.js ---- */
@@ -463,7 +620,16 @@ module.exports = async function open(o) {
   w.E = await Engine(cv, ART, o.url, () => { if (!closed) o.onLost(); });
   if (o.gone && o.gone()) { api.close(); return api; }
   B.dress();
-  { const r = w.E.SPR.timA.f[0]; art.timmy = w.E.still('timA', 0, { crop: [Math.max(0, r[4] - 24), 1, 46, 38] }); const q = w.E.SPR.gerA.f[0]; api.face = id => art['face:' + id] || (art['face:' + id] = w.E.still('gerA', 0, { crop: [q[4] - 44, 22, 82, 68], map: B.api.skin(id) })); }
+  { const r = w.E.SPR.timA.f[0]; art.timmy = w.E.still('timA', 0, { crop: [Math.max(0, r[4] - 24), 1, 46, 38] }); }
+  /* a germ's portrait: cut round its face, wherever that is in its first frame */
+  api.face = id => {
+    if (art['face:' + id]) return art['face:' + id]; const L = B.api.look(id), n = L.sheet || 'gerA', s = w.E.SPR[n]; if (!s) return art.timmy;
+    const r = s.f[0], [dx, dy, wide] = L.face, h = Math.round(wide * .83); return art['face:' + id] = w.E.still(n, 0, { crop: [r[4] + dx - (wide >> 1), r[5] - dy - (h >> 1), wide, h], map: L.map });
+  };
+  /* one frame of anything, as a picture for the page */
+  api.still = (n, f, o) => { const k = 'still:' + n + f + (o && o.tag ? o.tag : ''); return art[k] || (w.E.SPR[n] ? art[k] = w.E.still(n, f, o) : ''); };
+  /* the region's own sheet comes in behind the title: the first night needs none of it */
+  let coming = null; api.region = () => coming || (coming = w.E.load('gumwood').catch(e => { coming = null; throw e; })); api.region().catch(() => { /* asked for again when a night begins */ });
   for (const [k, n, c] of [['steri', 'steri', [38, 26, 82, 70]], ['xray', 'xray', [34, 24, 82, 70]], ['pharmacy', 'pharm', [16, 6, 82, 70]]]) art[k] = w.E.still(n, 0, { crop: c, amb: .2, key: .72 });
   // the stage's own size, not the window's: opened from inside the hub, it isn't full height yet when this runs
   const sized = new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H || V.dpr !== Math.min(3, devicePixelRatio || 1)) resize(); });
@@ -607,6 +773,7 @@ const SHELL = `
   <div class="dp-plate dp-foe"><button type="button" class="dp-face" id="dp-aboutBtn"><img id="dp-faceFoe" alt=""></button><b id="dp-foeName"></b><div class="dp-bar dp-bad"><i class="dp-lag"></i><i class="dp-fill"></i><span id="dp-foeHp"></span></div><div class="dp-chips" id="dp-foeChips"></div></div>
 </header>
 <div id="dp-intent" hidden></div>
+<p id="dp-bubble" aria-hidden="true" hidden></p>
 <div id="dp-tags" role="group" aria-label="Which germ your instruments go to" hidden></div>
 <div id="dp-pops" aria-hidden="true"></div>
 <div id="dp-shout" aria-hidden="true"></div>
@@ -644,12 +811,15 @@ module.exports = function page(root, icons) {
     if (!pn.hidden) { if (wide()) r.w = Math.max(260, w - pn.offsetWidth - 16); else r.h = Math.max(120, h - pn.offsetHeight - 8 - top); }
     else if (!pl.hidden) r.h = Math.max(150, h - pl.offsetHeight - top + (wide() ? 26 : 0));
     W.free(r); Object.assign($('shout').style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h * .7 + 'px' });
+    follow();   // out from under a sheet at once, not when the scene is next drawn
   }
   watch.observe($('panel')); watch.observe($('play'));
 
   let held = 0;
+  /* the sheet stays up, but it's done with: nothing on it can be tapped */
+  const hold = on => { $('panel').inert = on; el.classList.toggle('dp-held', on); };
   function sheet(html, label) {
-    const p = $('panel'); p.hidden = true; p.innerHTML = '<div class="dp-sheet">' + html + '</div>'; if (label) p.setAttribute('aria-label', label); else p.removeAttribute('aria-label');
+    const p = $('panel'); p.hidden = true; hold(false); p.innerHTML = '<div class="dp-sheet">' + html + '</div>'; if (label) p.setAttribute('aria-label', label); else p.removeAttribute('aria-label');
     // a double tap on a button would land its second tap on whatever this sheet has there
     p.style.pointerEvents = 'none'; clearTimeout(held); held = setTimeout(() => { p.style.pointerEvents = ''; }, 350);
     void p.offsetWidth; p.hidden = false; $('play').hidden = true; p.focus({ preventScroll: true }); layout(); return p;
@@ -694,10 +864,14 @@ module.exports = function page(root, icons) {
     for (const t of tags) { const { name, moves: [m, after], calm } = list[t.i]; t.el.querySelector('b').textContent = name.replace('The ', ''); t.el.querySelector('strong').innerHTML = (m ? n(m) : '?') + (m && m.tartar ? '<u></u>' : '') + (after ? `<small>${n(after)}</small>` : ''); t.el.classList.toggle('dp-safe', !!calm); t.el.setAttribute('aria-label', `${name}, ${here[t.i] ? here[t.i].hp + ' health, ' : ''}${told(m)}`); t.el.setAttribute('aria-pressed', t.i === at); left(t); }
     box.hidden = false; follow();   // in place at once: a slow machine may not draw for a while
   }
+  /* something said out loud, over whoever says it: gone by itself */
+  let voice = null, spoke = 0;
+  function bubble(at, text, ms) { const n = ++spoke, b = $('bubble'); voice = at; b.textContent = text; b.hidden = false; say(text); follow(); return W.wait(ms).then(() => { if (n === spoke) { b.hidden = true; voice = null; } }); }
   const quiet = () => { $('intent').hidden = true; $('tags').hidden = true; };
   function follow() {
     const right = wide() && !$('panel').hidden ? el.clientWidth - $('panel').offsetWidth - 20 : el.clientWidth, min = $('hud').offsetTop + $('hud').offsetHeight + 2, e = $('intent');
     if (!e.hidden) { const p = W.project(W.foePos(4.15, lone)), w = e.offsetWidth / 2 + 8; e.style.transform = `translate(${Math.round(Math.max(w, Math.min(right - w, p.x)) - w + 8)}px,${Math.round(Math.max(min, p.y - e.offsetHeight))}px)`; }
+    if (voice) { const b = $('bubble'), p = W.project(voice()), w = b.offsetWidth / 2 + 8; b.style.transform = `translate(${Math.round(Math.max(w, Math.min(el.clientWidth - w, p.x)) - w + 8)}px,${Math.round(Math.max(8, p.y - b.offsetHeight))}px)`; }
     if ($('tags').hidden) return;
     // side by side over their germs, never on top of each other
     const at = tags.filter(t => !t.el.hidden).map(t => { const p = W.project(W.foePos(4.3, t.i)); return { t, x: p.x, y: p.y, w: t.el.offsetWidth }; }).sort((a, b) => a.x - b.x); let edge = right - 5;
@@ -714,7 +888,7 @@ module.exports = function page(root, icons) {
   const say = t => { $('said').textContent = t; };
 
   return {
-    el, $, all, wide, layout, sheet, hud, jolt, intents, quiet, popup, shout, say, up, told,
+    el, $, all, wide, layout, sheet, hold, hud, jolt, intents, quiet, bubble, popup, shout, say, up, told,
     set onAim(f) { onAim = f; },
     phase(p) { el.dataset.phase = p; layout(); },
     world(world) { W = world; W.onresize = layout; W.tick(follow); layout(); },
@@ -812,20 +986,20 @@ def("data/germs.js", function(module, require){
 /* The forty germs, five a region (docs/boards/game/WORLD.md). Moves repeat in order, so a player can learn them. `habit` is what it
    does that no other germ does, in a line a player reads; the code for it is rules/habits.js, by the germ's id. `n` is the
    habit's number. A move: dmg (each hit), hits, tartar it puts on, block it takes. `extra` is the move a boss adds at Depth 5.
-   `help` is what a befriended one does on Timmy's shoulder, at each of its four sizes. `parts` are germs that come with it. */
+   `help` is what a befriended one does on Timmy's shoulder, at each of its four sizes. `parts` are germs that come with it. `hello` is what it says the first time it's met. */
 'use strict';
 const m = (id, name, dmg, hits = 1, more = {}) => ({ id, name, dmg, hits, ...more });
 const GERMS = {
   /* ---- Gumwood ---- */
-  gingi: { name: 'Gingi', latin: 'P. gingivalis', region: 'gumwood', role: 'small', hp: 46, tartar: 4, habit: 'Bites, spits and hardens.', help: { text: 'Block {n} every third turn.', n: [4, 5, 7, 9] },
+  gingi: { name: 'Gingi', latin: 'P. gingivalis', region: 'gumwood', role: 'small', hp: 46, tartar: 4, habit: 'Bites, spits and hardens.', hello: 'This pocket’s taken.', help: { text: 'Block {n} every third turn.', n: [4, 5, 7, 9] },
     moves: [m('bite', 'Bite', 7), m('spit', 'Acid spit', 3, 3), m('harden', 'Harden', 4, 1, { tartar: 7 }), m('chomp', 'Big chomp', 13)] },
-  trep: { name: 'Trep', latin: 'T. denticola', region: 'gumwood', role: 'small', hp: 42, tartar: 0, habit: 'Wriggles out of your first hit each turn.', help: { text: 'The first hit on you each fight does {n} less.', n: [6, 8, 11, 99] },
+  trep: { name: 'Trep', latin: 'T. denticola', region: 'gumwood', role: 'small', hp: 42, tartar: 0, habit: 'Wriggles out of your first hit each turn.', hello: 'Can’t hit what won’t hold still!', help: { text: 'The first hit on you each fight does {n} less.', n: [6, 8, 11, 99] },
     moves: [m('drill', 'Corkscrew', 4, 2), m('twist', 'Twist', 9), m('dart', 'Dart', 6)] },
-  fuso: { name: 'Fuso', latin: 'F. nucleatum', region: 'gumwood', role: 'small', hp: 44, tartar: 3, habit: 'Holds hands: the tartar it makes goes on every germ.', help: { text: 'Your first instruments each fight cost {n} less in all.', n: [1, 1, 2, 3] },
+  fuso: { name: 'Fuso', latin: 'F. nucleatum', region: 'gumwood', role: 'small', hp: 44, tartar: 3, habit: 'Holds hands: the tartar it makes goes on every germ.', hello: 'Everybody hold hands!', help: { text: 'Your first instruments each fight cost {n} less in all.', n: [1, 1, 2, 3] },
     moves: [m('link', 'Link up', 5, 1, { tartar: 5, share: 1 }), m('spear', 'Spear', 9), m('swing', 'Swing', 4, 2)] },
-  calculus: { name: 'Old Calculus', region: 'gumwood', role: 'tough', hp: 74, tartar: 12, n: 6, habit: 'Grows 6 tartar at the end of any turn you don’t break through.',
+  calculus: { name: 'Old Calculus', region: 'gumwood', role: 'tough', hp: 74, tartar: 12, n: 6, habit: 'Grows 6 tartar at the end of any turn you don’t break through.', hello: 'I was soft once, you know.',
     moves: [m('slab', 'Slab', 9), m('grind', 'Grind', 5, 2), m('fall', 'Rockfall', 14)] },
-  redcomplex: { name: 'The Red Complex', region: 'gumwood', role: 'boss', hp: 58, tartar: 6, n: 2, habit: 'Three on one raft. When one falls, the others hit 2 harder.', parts: ['redtrep', 'redtan'], extra: m('raft', 'Rock the raft', 10, 1, { tartar: 5, share: 1 }),
+  redcomplex: { name: 'The Red Complex', region: 'gumwood', role: 'boss', hp: 58, tartar: 6, n: 2, habit: 'Three on one raft. When one falls, the others hit 2 harder.', hello: 'Three of us, one of you. Count again.', parts: ['redtrep', 'redtan'], extra: m('raft', 'Rock the raft', 10, 1, { tartar: 5, share: 1 }),
     moves: [m('bite', 'Bite', 6), m('harden', 'Harden', 2, 1, { tartar: 6 }), m('chomp', 'Big chomp', 10)] },
   /* ---- Enamel Heights ---- */
   mutans: { name: 'Mutans', latin: 'S. mutans', region: 'enamel', role: 'small', hp: 45, tartar: 0, habit: 'Any Block you have left, it eats: 1 health for every 2.', help: { text: 'Right answers melt {n} tartar.', n: [2, 3, 4, 6] },
@@ -1502,6 +1676,8 @@ module.exports = function acting(page, W, sound) {
   }
   /* it isn't there any more: point at the next one */
   function gone(i) { show.foes[i].gone = true; if (show.at === i) { const k = show.foes.findIndex(f => !f.gone); if (k > -1) { show.at = k; W.aim(k); } } draw(); if (live && !S.over) intents(); }
+  /* the ones left on the raft take it badly */
+  function sulk() { show.foes.forEach((f, i) => { const id = S.foes[i].id; if (!f.gone && (GERM.of(id).of || id) === 'redcomplex') page.popup(at(3.4, i), `Hits ${S.foes[i].n || GERM.of(id).n} harder`, 'note'); }); }
   /* the last one is a bigger moment, and a boss the biggest */
   function finale(i) {
     if (!last(i)) return false; page.quiet(); sound.duck(boss ? 4200 : 2600); sound.play('swell'); if (boss) sound.play('boom', 0, 1.1);
@@ -1526,9 +1702,9 @@ module.exports = function acting(page, W, sound) {
       const f = show.foes[e.foe]; if ('hp' in e) f.hp = e.hp; if ('tartar' in e) { f.tartar = e.tartar; W.setPlates(e.foe, e.tartar, true); sound.play('rock'); }
       page.popup(at(3.3, e.foe), e.money ? `Took $${e.money}` : e.note[0].toUpperCase() + e.note.slice(1), 'note'); draw(); await W.wait(320);
     },
-    async down(e) { const end = finale(e.foe); if (!end) sound.play('numb'); gone(e.foe); await W.foeDies(e.foe, end); },
+    async down(e) { const end = finale(e.foe); if (!end) sound.play('numb'); gone(e.foe); if (!end) sulk(); await W.foeDies(e.foe, end); },
     async left(e) { sound.play('growl'); gone(e.foe); await W.slipAway(e.foe); },
-    async friend(e) { const end = last(e.foe); page.quiet(); sound.play('built'); page.shout('A new friend!', 'gold'); gone(e.foe); await W.befriend(e.foe, end); },
+    async friend(e) { const end = last(e.foe); page.quiet(); sound.play('built'); page.shout('A new friend!', 'gold'); gone(e.foe); if (!end) sulk(); await W.befriend(e.foe, end); },
     async blown() { sound.play('throw'); page.popup(W.timPos(2.6), 'The wind took one', 'note'); await W.wait(200); },
     async foe(e) {
       page.quiet(); sound.play(e.move.id === 'spit' ? 'spit' : 'growl', e.move.big); const f = show.foes[e.foe];
@@ -1657,7 +1833,7 @@ module.exports = {
 });
 /* ---- data/encounters.js ---- */
 def("data/encounters.js", function(module, require){
-/* What an encounter can offer, as trades. DP-05 on gives each region its five scenes; a scene is words around two or more of these.
+/* What an encounter can offer, as trades. Who offers them, and in what words, is scenes.js.
    `after`: the lesson it waits for (data/lessons.js), so the first nights offer nothing not met yet. `pic`: its picture. `cost` is taken first. `ask` needs a question: right gives `win`, wrong gives `lose`. */
 'use strict';
 module.exports = {
@@ -1669,6 +1845,36 @@ module.exports = {
   riddle: { pic: 'textbook', after: 'charm', name: 'Answer a riddle', text: 'Right: a charm. Wrong: $15 for trying.', ask: 1, win: { charm: 1 }, lose: { money: 15 } },
   drawer: { pic: 'lunchbox', name: 'Lighten your bag', text: 'Leave one instrument behind for the rest of tonight.', win: { remove: 1 } },
 };
+});
+/* ---- data/scenes.js ---- */
+def("data/scenes.js", function(module, require){
+/* Who you meet on the way down, five for each region: words and a drawing around the trades in encounters.js. A night never meets
+   the same one twice while there's another. `sprite`: the drawing (world/burrow.js PROPS). `offers`: the trades it can make, of which
+   it makes two that night (three with the Garden). `as`: what a trade is called here, and how it's put, if not as encounters.js puts it: any number in
+   it stays the same. `bye`: what they say when it's done, or when you walk on (`no`); `right` and `wrong` after a riddle. `asks`: over the question. */
+'use strict';
+const SCENES = {
+  gumwood: [
+    { id: 'picker', sprite: 'picker', name: 'A mushroom picker', says: 'A lamp, a basket, and all night to talk.', offers: ['rest', 'drawer', 'tip'],
+      as: { rest: { name: 'Share the bench' }, drawer: { name: 'Fill the basket' }, tip: { name: 'Take the envelope' } },
+      bye: { rest: 'Mind the slippery ones.', drawer: 'Ooh. That will hold a door open.', tip: 'It was under a toadstool.', no: 'More for me, then.' } },
+    { id: 'fairy', sprite: 'fairy', name: 'A tooth fairy on her break', says: '“Six more pillows,” she says, with her shoes off. “Then I’m home.”', offers: ['tip', 'bargain', 'rest'],
+      as: { tip: { name: 'Ask what a molar pays', text: 'She pays $40, up front.' }, bargain: { name: 'Borrow her wand' }, rest: { name: 'Sit on the step' } },
+      bye: { tip: 'Don’t spend it on candy.', bargain: 'It nips a little.', rest: 'Feet up. Fairy’s orders.', no: 'Floss!' } },
+    { id: 'hopeful', sprite: 'hopeful', name: 'A germ with a résumé', says: '“I’ve been in plaque since I was small,” it says. “I’d like to work with people.”', offers: ['riddle', 'polish', 'tip'], asks: 'Help it practice for the interview',
+      as: { riddle: { name: 'Practice the interview' }, polish: { name: 'Give it a trial shift' }, tip: { name: 'Read the résumé', text: 'There’s $40 tucked inside it.' } },
+      bye: { polish: 'I can start Monday!', tip: 'That was for the bus. Keep it!', right: 'It writes that down, twice.', wrong: 'It says that’s what it would have said.', no: 'You’ll keep it on file?' } },
+    { id: 'box', sprite: 'box', name: 'A locked box', says: '“Password?” says the lock. “I also take flattery.”', offers: ['riddle', 'bargain', 'tip'], asks: 'The lock has a question',
+      as: { riddle: { name: 'Guess the password' }, bargain: { name: 'Reach in anyway' }, tip: { name: 'Give it a shake', text: 'It coughs up $40.' } },
+      bye: { bargain: 'Ha! Worth it?', tip: 'Rude. Effective, but rude.', right: 'The lock sulks open.', wrong: 'The lock feels bad for you.', no: 'Nobody ever stays.' } },
+    { id: 'debate', sprite: 'debate', name: 'Two papillae, arguing', says: '“Floss, then brush!” “Brush, then floss!” They’ve been at it since Tuesday.', offers: ['polish', 'swap', 'rest'],
+      as: { polish: { name: 'Let them both show you' }, swap: { name: 'Settle it with a trade' }, rest: { name: 'Listen for a while' } },
+      bye: { polish: 'See? Both, every day.', swap: 'We agree on this one!', rest: 'You’re a good listener.', no: 'He agrees with me!' } },
+  ],
+};
+/* a region that has none of its own yet borrows Gumwood's. A night saved before there were scenes was with the mushroom picker */
+const scenes = region => SCENES[region] || SCENES.gumwood, scene = id => Object.values(SCENES).flat().find(s => s.id === id) || SCENES.gumwood[0];
+module.exports = { SCENES, scenes, scene };
 });
 /* ---- data/lessons.js ---- */
 def("data/lessons.js", function(module, require){
@@ -1771,7 +1977,7 @@ def("rules/night.js", function(module, require){
      over     pay(n) */
 'use strict';
 const { DEF, BAG } = require("data/instruments.js"), { taught } = require("data/lessons.js"), CHARMS = require("data/charms.js"), KITS = require("data/kits.js"), { GERMS, FIRST, byRegion } = require("data/germs.js");
-const MOODS = require("data/moods.js"), DEPTHS = require("data/depths.js"), ROOM = require("data/night-rooms.js"), TRADES = require("data/encounters.js"), B = require("data/balance.js");
+const MOODS = require("data/moods.js"), DEPTHS = require("data/depths.js"), ROOM = require("data/night-rooms.js"), TRADES = require("data/encounters.js"), { scenes } = require("data/scenes.js"), B = require("data/balance.js");
 const fights = require("rules/fight.js"), path = require("rules/path.js"), { next, shuffle } = require("rules/rng.js");
 const HEALTH = 60, CAMP = .3, GIFT = 25, PRICE = { instrument: 50, charm: 120, rare: 180, remove: 40 }, PAY = fights.PAY;
 
@@ -1782,7 +1988,7 @@ function create({ seed = 1, region = 'gumwood', story = 0, kit = 'student', dept
   const K = KITS[kit], n = {
     v: 1, seed: seed | 0, teach, region, story, kit, depth, mood, rooms: { ...rooms }, helper, pool: pool.slice(), charms: carried ? [carried] : [], uid: 0, bag: [], tally: {}, coin: 0,
     max: 0, hp: 0, stage: 'path', at: -1, way: 0, trail: [], path: null, fight: null, offer: null, shop: null, meeting: null, after: null, family: null,
-    asked: 0, right: 0, best: 0, streak: 0, stops: 0, earned: { tips: 0 }, spent: 0, lost: 0, won: null, friends: [], polish: room({ rooms }, 'hygiene', 'polish'), rolls: room({ rooms }, 'kids', 'reroll'), flowers: 0, swapped: false,
+    asked: 0, right: 0, best: 0, streak: 0, stops: 0, earned: { tips: 0 }, spent: 0, lost: 0, won: null, friends: [], polish: room({ rooms }, 'hygiene', 'polish'), rolls: room({ rooms }, 'kids', 'reroll'), flowers: 0, swapped: false, met: null,
   };
   n.max = Math.min(K.health, depth >= 3 ? K.health - (HEALTH - DEPTHS[2].n) : K.health) + room(n, 'break', 'health'); n.hp = n.max;
   n.bag = (teach === 1 ? BAG : K.bag).map(id => card(n, id)); n.path = teach === 1 ? { stops: [[{ kind: 'boss', to: [] }]] } : path.make(n, { depth, mood, region, garden: rooms.garden || 0, teach });
@@ -1825,8 +2031,14 @@ function go(n, k) {
   if (['germ', 'tough', 'boss'].includes(stop.kind)) { n.fight = begin(n, stop.kind); n.stage = 'fight'; }
   else if (stop.kind === 'camp') { n.stage = 'camp'; n.camps = (helperN(n, 'firsttooth') ? 1 : 0); if (n.mood === 'cleaning') n.free = 1; }
   else if (stop.kind === 'peddler') stock(n);
-  else { const ids = shuffle(n, Object.keys(TRADES).filter(id => taught(n.teach, TRADES[id].after || 'path'))); n.meeting = { from: ids.slice(0, room(n, 'garden', 'pair') ? 3 : 2), asked: null }; if (n.mood === 'lantern') n.earned.tips += MOODS.lantern.n; n.stage = 'encounter'; }
+  else { n.meeting = someone(n); if (n.mood === 'lantern') n.earned.tips += MOODS.lantern.n; n.stage = 'encounter'; }
   return n;
+}
+/* who's there, and what they offer: someone new tonight, with two things on offer that have been met by now */
+function someone(n) {
+  const can = s => s.offers.filter(id => taught(n.teach, TRADES[id].after || 'path')), all = scenes(n.region).filter(s => can(s).length > 1), fresh = all.filter(s => !(n.met || []).includes(s.id));
+  const s = shuffle(n, fresh.length ? fresh : all)[0], from = shuffle(n, can(s)).slice(0, room(n, 'garden', 'pair') ? 3 : 2); n.met = [...(n.met || []), s.id];
+  return { scene: s.id, from: s.offers.filter(id => from.includes(id)), asked: null };
 }
 function helperN(n, id) { return fights.helped({ helper: n.helper, mood: n.mood }, id); }
 /* which germs, and how strong */
@@ -1892,7 +2104,7 @@ function fair(n, id) { const c = TRADES[id].cost || {}; return !(c.health >= n.h
 function meet(n, k) {
   const id = n.stage === 'encounter' && !n.meeting.asked && !n.meeting.owes && n.meeting.from[k], t = id && TRADES[id]; if (!t || !fair(n, id)) return n;
   if (t.cost) { n.hp -= t.cost.health || 0; n.spent += t.cost.money || 0; }
-  if (t.ask) { n.meeting.asked = id; return n; } return gain(n, t.win);
+  n.meeting.took = id; if (t.ask) { n.meeting.asked = id; return n; } return gain(n, t.win);
 }
 function reply(n, right) { const id = n.stage === 'encounter' && n.meeting.asked; if (!id) return n; n.meeting.asked = null; n.asked++; if (right) { n.right++; n.streak++; n.best = Math.max(n.best, n.streak); } else n.streak = 0; return gain(n, right ? TRADES[id].win : TRADES[id].lose); }
 function gain(n, w) {
@@ -1932,7 +2144,7 @@ def("ui/screens.js", function(module, require){
    and the practice by day. Each one is drawn from the night as it is and only says what was tapped. */
 'use strict';
 const { esc, pic, count } = require("ui/kit.js"), { DEF, say } = require("data/instruments.js"), CHARMS = require("data/charms.js"), ROOMS = require("data/rooms.js"), WORDS = require("data/words.js");
-const TRADES = require("data/encounters.js"), KITS = require("data/kits.js"), MOODS = require("data/moods.js"), GERM = require("data/germs.js"), nights = require("rules/night.js");
+const TRADES = require("data/encounters.js"), KITS = require("data/kits.js"), MOODS = require("data/moods.js"), GERM = require("data/germs.js"), { scene } = require("data/scenes.js"), nights = require("rules/night.js");
 
 const def = c => DEF[c.id][c.up ? 1 : 0];
 /* one thing to tap: its picture, its name and its words. side: a price, or what it costs to play */
@@ -1955,7 +2167,7 @@ const WHERE = [null, 'The upper path tonight. Old Calculus sits at the end of it
 function tonight(page, save, t, { onGo, onPractice }) {
   let kit = 'student'; const first = t.night === 1, mood = t.mood && MOODS[t.mood];
   const p = page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-logo"><span>Deep</span> <span>Pocket</span></h1>' + lead('A patient came in with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.')
-    : `<h1 class="dp-h">Night ${t.night}</h1>` + lead(`Patient ${save.level} has a deep pocket in Gumwood. ${WHERE[t.story] || 'The Red Complex has grown back. It does that.'}`)}
+    : `<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story ? t.what : `Patient ${save.level} has a deep pocket in Gumwood.`} ${WHERE[t.story] || 'The Red Complex has grown back. It does that.'}`)}
     ${t.solace ? '<p class="dp-box">Last night was rough. Someone left Timmy a charm.</p>' : ''}
     ${mood ? `${lesson(t.lessons.mood)}<div class="dp-box"><b>Tonight: ${esc(mood.name)}</b><div>${esc(mood.text)}</div></div>` : ''}
     ${t.kits ? `${lesson(t.lessons.kit)}<h2 class="dp-stem dp-ask" id="dp-kitH">Pack your bag</h2><div class="dp-cards3" role="group" aria-labelledby="dp-kitH">${t.kits.map(k => row({ at: `data-kit="${k}"`, art: KITS[k].bag[0], name: KITS[k].name, text: KITS[k].text, more: `aria-pressed="${k === kit}"` })).join('')}</div>` : ''}
@@ -1978,13 +2190,13 @@ const STOPS = {
   peddler: ['The peddler', 'Instruments and charms, for what you’ve earned tonight.'], encounter: ['Someone to meet', 'They’ll have something to offer.'], boss: ['The end of the path', 'Clear this one and the night is won.'],
 };
 const YOUR = { germ: 'Fight the germs', tough: 'Fight the tough germ', camp: 'Go to the camp', peddler: 'Visit the peddler', encounter: 'Go and say hello', boss: 'Face it' };
-function map(page, n, { text, onGo }) {
+function map(page, n, { text, art, onGo }) {
   const stops = n.path.stops, ways = nights.ways(n), next = n.at + 1, H = stops.length, x = (i, k) => (k + .5) / stops[i].length * 100, y = i => (i + .5) / H * 100; let pickAt = null;
   const line = (i, a, b, cls) => `<line x1="${x(i, a)}" y1="${y(i)}" x2="${x(i + 1, b)}" y2="${y(i + 1)}" class="${cls}"/>`, been = i => i >= 0 && i <= n.at ? n.trail[i] : -1;
   const lines = stops.flatMap((st, i) => st.flatMap((s, a) => s.to.map(b => line(i, a, b, been(i) === a && been(i + 1) === b ? 'dp-been' : i === n.at && a === n.way ? 'dp-can' : i < n.at ? 'dp-past' : ''))));
-  const boss = GERM.GERMS[n.story === 1 || n.story === 2 ? GERM.byRegion(n.region, 'tough')[0] : GERM.byRegion(n.region, 'boss')[0]].name;
-  const stop = (s, i, k) => `<button type="button" class="dp-stop dp-${s.kind} ${i === next && ways.includes(k) ? 'dp-can' : i <= n.at ? k === been(i) ? 'dp-been' : 'dp-past' : ''}" data-stop="${i}:${k}" style="left:${x(i, k)}%;top:${y(i)}%" aria-label="${STOPS[s.kind][0]}, stop ${i + 1} of ${H}${i === next && ways.includes(k) ? ', you can go here next' : i <= n.at ? k === been(i) ? ', you were here' : ', behind you' : ''}${s.bleeding ? ', bleeding' : ''}" aria-pressed="false">${pic(s.kind)}${s.bleeding ? '<u></u>' : ''}</button>`;
-  const p = page.sheet(`<div class="dp-body dp-mapbody"><h2>${n.at < 0 ? 'The way down' : next === H - 1 ? 'The last stop' : 'Which way?'}</h2>${lesson(text)}<div class="dp-map" style="--rows:${H}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines.join('')}</svg>${stops.flatMap((st, i) => st.map((s, k) => stop(s, i, k))).join('')}</div></div>
+  const tale = n.story === 1 || n.story === 2, boss = GERM.GERMS[tale ? GERM.byRegion(n.region, 'tough')[0] : GERM.byRegion(n.region, 'boss')[0]].name;
+  const stop = (s, i, k) => `<button type="button" class="dp-stop dp-${s.kind} ${i === next && ways.includes(k) ? 'dp-can' : i <= n.at ? k === been(i) ? 'dp-been' : 'dp-past' : ''}" data-stop="${i}:${k}" style="left:${x(i, k)}%;top:${y(i)}%" aria-label="${STOPS[s.kind][0]}, stop ${i + 1} of ${H}${i === next && ways.includes(k) ? ', you can go here next' : i <= n.at ? k === been(i) ? ', you were here' : ', behind you' : ''}${s.bleeding ? ', bleeding' : ''}" aria-pressed="false">${pic(s.kind === 'boss' && tale ? 'tough' : s.kind)}${s.bleeding ? '<u></u>' : ''}</button>`;
+  const p = page.sheet(`<div class="dp-body dp-mapbody"><h2>${n.at < 0 ? 'The way down' : next === H - 1 ? 'The last stop' : 'Which way?'}</h2>${lesson(text)}<div class="dp-map" style="--rows:${H}">${art ? `<img src="${art}" alt="">` : ''}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines.join('')}</svg>${stops.flatMap((st, i) => st.map((s, k) => stop(s, i, k))).join('')}</div></div>
     <div class="dp-foot"><p class="dp-about" id="dp-stopSays" aria-live="polite"></p>${go('goThere', 'Go')}</div>`, 'The way down');
   function show(i, k) {
     const s = stops[i][k], can = i === next && ways.includes(k), [name, says] = STOPS[s.kind]; pickAt = can ? k : null; p.querySelectorAll('.dp-stop').forEach(b => b.setAttribute('aria-pressed', b.dataset.stop === `${i}:${k}`));
@@ -2030,9 +2242,21 @@ function peddler(page, n, { text, money, onBuy, onSell, onLeave }) {
     row({ at: 'data-sell', art: 'lunchbox', name: 'Take one off my hands', text: s.gone ? 'Done. The snail has it now.' : n.bag.length <= 5 ? 'You need every one you have.' : 'Leave one instrument behind, so the good ones turn up more often.', side: s.gone ? '' : price(s.remove), cls: s.gone ? 'dp-built' : s.remove > money || shut ? 'dp-poor' : '', off: shut || s.remove > money })])}</div>${foot(go('leaveShop', 'Carry on down'))}`, 'The peddler');
   each(p, 'buy', k => onBuy(+k)); p.querySelector('[data-sell]').onclick = onSell; page.$('leaveShop').onclick = onLeave;
 }
-function encounter(page, n, { text, onMeet, onLeave }) {
-  const p = page.sheet(`<div class="dp-body"><h2>A mushroom picker</h2>${lesson(text)}${lead(`A lamp, a basket, and all night to talk. ${health(n)}`)}${list(n.meeting.from.map((id, k) => { const t = TRADES[id], can = nights.fair(n, id); return row({ at: `data-meet="${k}"`, art: t.pic, name: t.name, text: can ? t.text : t.text + ' You can’t spare that right now.', cls: can ? '' : 'dp-poor', off: !can }); }))}</div>${foot(plain('walkOn', 'Wave and walk on'))}`, 'Someone to meet');
+function encounter(page, n, { onMeet, onLeave }) {
+  const s = scene(n.meeting.scene), p = page.sheet(`<div class="dp-body"><h2>${esc(s.name)}</h2>${lead(`${esc(s.says)} ${health(n)}`)}${list(n.meeting.from.map((id, k) => { const t = { ...TRADES[id], ...s.as[id] }, can = nights.fair(n, id); return row({ at: `data-meet="${k}"`, art: t.pic, name: t.name, text: can ? t.text : t.text + ' You can’t spare that right now.', cls: can ? '' : 'dp-poor', off: !can }); }))}</div>${foot(plain('walkOn', 'Wave and walk on'))}`, 'Someone to meet');
   each(p, 'meet', k => onMeet(+k)); page.$('walkOn').onclick = onLeave;
+}
+
+/* ---------- the story ---------- */
+/* one scene, a line at a time. who: the patient's name; face(kind, talking): their picture; me: Timmy's; onDone: read to the end, or skipped */
+function talk(page, { name, lines, face, still, onLine, onDone }) {
+  let at = -1, turn = 0; const p = page.sheet(`<div class="dp-body dp-talk"><b class="dp-who" id="dp-who"></b><p id="dp-says" aria-live="polite"></p></div><div class="dp-foot dp-two">${plain('skipTalk', 'Skip')}${go('more', 'Go on')}</div>`, name), pic = document.createElement('img'); pic.className = 'dp-face2'; pic.alt = ''; p.prepend(pic);
+  function next() {
+    if (++at >= lines.length) return onDone(); const [who, kind, words] = lines[at], mine = who && who !== 'you', n = ++turn; onLine(at);
+    page.$('who').textContent = mine ? name : who ? 'You' : ''; page.$('who').hidden = !who; page.$('says').textContent = words; page.$('says').classList.toggle('dp-told', !who); if (at === lines.length - 1) { page.$('more').textContent = 'Carry on'; page.$('skipTalk').hidden = true; }
+    pic.src = face(kind, false); if (mine && !still) for (let i = 1, k = Math.min(16, 4 + words.length / 9); i <= k; i++) setTimeout(() => { if (n === turn && pic.isConnected) pic.src = face(kind, i < k - 1 && i % 2 === 1); }, i * 135);
+  }
+  page.$('more').onclick = next; page.$('skipTalk').onclick = onDone; next(); page.layout();
 }
 
 /* ---------- the end of a night ---------- */
@@ -2070,7 +2294,7 @@ function practice(page, art, save, { text, onBuild, onNext, onErase }) {
     ${foot(go('next', `See patient ${save.level}`), plain('erase', 'Start over from nothing'))}`, 'Your practice');
   each(p, 'room', onBuild); page.$('next').onclick = onNext; twice(page.$('erase'), 'Tap again to erase your money, rooms and finds. Your answers stay.', onErase);
 }
-module.exports = { tonight, resume, map, pick, charm, choose, camp, peddler, encounter, pay, bag, about, practice };
+module.exports = { tonight, resume, talk, map, pick, charm, choose, camp, peddler, encounter, pay, bag, about, practice };
 });
 /* ---- learn/queue.js ---- */
 def("learn/queue.js", function(module, require){
@@ -2366,7 +2590,7 @@ def("rules/tonight.js", function(module, require){
 /* What's saved of the night in progress, and whether a saved one can still be played: the game may have changed since, and an
    instrument, a charm or a germ it holds may be gone. Then it's dropped, and what it had earned was already paid. */
 'use strict';
-const { DEF } = require("data/instruments.js"), { GERMS, PARTS } = require("data/germs.js"), CHARMS = require("data/charms.js"), TRADES = require("data/encounters.js"), KITS = require("data/kits.js"), MOODS = require("data/moods.js"), { REGIONS } = require("data/regions.js");
+const { DEF } = require("data/instruments.js"), { GERMS, PARTS } = require("data/germs.js"), CHARMS = require("data/charms.js"), TRADES = require("data/encounters.js"), KITS = require("data/kits.js"), MOODS = require("data/moods.js"), { REGIONS } = require("data/regions.js"), { scene } = require("data/scenes.js");
 const fights = require("rules/fight.js"), nights = require("rules/night.js"), queue = require("learn/queue.js");
 const V = 2, isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), own = (o, k) => typeof k === 'string' && Object.hasOwn(o, k), whole = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
 const FIGHT = fights.create(), NIGHT = nights.create(), KINDS = ['germ', 'tough', 'camp', 'peddler', 'encounter', 'boss'];
@@ -2391,7 +2615,7 @@ const STAGE = {
   charm: n => Array.isArray(n.offer) && n.offer.length > 0 && n.offer.every(c => own(CHARMS, c)),
   camp: () => true,
   peddler: n => isObj(n.shop) && Number.isFinite(n.shop.remove) && Array.isArray(n.shop.goods) && n.shop.goods.every(g => isObj(g) && Number.isFinite(g.price) && (g.what === 'charm' ? own(CHARMS, g.id) : tool(g))),
-  encounter: n => isObj(n.meeting) && Array.isArray(n.meeting.from) && n.meeting.from.length > 0 && n.meeting.from.every(id => own(TRADES, id)) && (!n.meeting.asked || own(TRADES, n.meeting.asked)) && (!n.meeting.owes || isObj(n.meeting.owes)),
+  encounter: n => isObj(n.meeting) && Array.isArray(n.meeting.from) && n.meeting.from.length > 0 && n.meeting.from.every(id => own(TRADES, id)) && [undefined, scene(n.meeting.scene).id].includes(n.meeting.scene) && (!n.meeting.asked || own(TRADES, n.meeting.asked)) && (!n.meeting.owes || isObj(n.meeting.owes)),
 };
 function nightOk(n) {
   if (!like(NIGHT, n) || !own(STAGE, n.stage) || !(n.hp > 0 && n.hp <= n.max) || !own(KITS, n.kit) || (n.mood !== null && !own(MOODS, n.mood)) || !REGIONS.some(r => r.id === n.region)) return false;
@@ -2399,7 +2623,7 @@ function nightOk(n) {
   const at = n.path && n.path.stops; if (!Array.isArray(at) || !at.length || !whole(n.at, -1, at.length - 1)) return false;
   if (!at.every((stop, i) => Array.isArray(stop) && stop.length && stop.every(s => isObj(s) && KINDS.includes(s.kind) && Array.isArray(s.to) && s.to.every(k => whole(k, 0, (at[i + 1] || []).length - 1))))) return false;
   if (n.at >= 0 && !at[n.at][n.way]) return false;
-  n.pool = n.pool.filter(id => own(DEF, id)); if (!STAGE[n.stage](n)) return false; return Number.isFinite(nights.soFar(n).total);
+  if (n.met !== undefined && n.met !== null && !Array.isArray(n.met)) return false; n.pool = n.pool.filter(id => own(DEF, id)); if (!STAGE[n.stage](n)) return false; return Number.isFinite(nights.soFar(n).total);
 }
 function unpack(raw) {
   if (!isObj(raw) || raw.v !== V || !isObj(raw.night) || /[<>]/.test(JSON.stringify(raw.night))) return null;                    // some of it is drawn as it is
@@ -2425,6 +2649,58 @@ module.exports = {
   },
 };
 });
+/* ---- data/story.js ---- */
+def("data/story.js", function(module, require){
+/* The story, told between nights: two to six lines before a region's night and after it's won, always skippable, and read once.
+   A line is [who, face, words]: who is the patient ('marlo'), 'you', or null for what happens; face is the picture they pull, and is
+   kept while someone else talks. Real disease is never the joke, and neither is trying to quit. Under 110 words a scene, so nobody is
+   ever more than 45 seconds from a question (tools/ci/game-data.test.js counts). */
+'use strict';
+const M = 'marlo', YOU = 'you';
+/* the frames of `marlo` in tools/pocket/bake/frames.js: [quiet, talking] */
+const FACES = { calm: [0, 1], worried: [2, 3], counting: [4, 1], glad: [5, 1], laughing: [6, 6], away: [7, 7] };
+const STORY = {
+  gumwood: { who: 'marlo', name: 'Marlo', what: 'Marlo keeps the lighthouse, and has a deep pocket in Gumwood.', nights: [
+    { before: [
+      [M, 'counting', 'Two hundred and eleven steps from the lighthouse to your door. I counted them twice.'],
+      [M, 'worried', 'My gums have been sore since last week. So have everyone’s. The whole town, the same week.'],
+      [M, 'away', 'Someone’s been leaving striped candy on the doorsteps. I counted nine pieces on mine. Then I counted none.'],
+      [M, 'calm', 'And yes, I smoke. I’m trying to stop. Eleven a day, down from twenty. It’s all in the logbook.'],
+      [null, 'glad', 'Timmy holds up a mitten, ready to go. Marlo shakes it.'],
+    ], after: [
+      [M, 'glad', 'It’s quieter in there. I can count my teeth without wincing. Twenty-eight.'],
+      [null, 'calm', 'Timmy says the germs weren’t marching in. They were running.'],
+      [M, 'worried', 'Running? From what?'],
+      [null, 'away', 'Timmy doesn’t know yet. He polishes his headlamp and thinks about it.'],
+    ] },
+    { before: [
+      [M, 'counting', 'Eight a day now. It’s in the logbook. Eight is less than eleven.'],
+      [M, 'worried', 'But my gums bleed more than they did. I thought I was doing it right.'],
+      [YOU, 'worried', 'You are. Smoking hides bleeding. It was sore all along, and now we can see it.'],
+      [M, 'glad', 'Good news that looks like bad news. We get a lot of that at sea.'],
+      [M, 'away', 'There was more candy, by the way. Every doorstep on the lane.'],
+    ], after: [
+      [M, 'laughing', 'A rock with a beard? In my gums? With a toothbrush stuck in him? So that’s where it went.'],
+      [YOU, 'calm', 'That’s tartar. Plaque that sat still until it turned to stone. No brush will move it after that.'],
+      [M, 'counting', 'I’ve sat still in one lighthouse for fourteen years. I’ll try not to take it personally.'],
+    ] },
+    { before: [
+      [M, 'away', 'Four days without one. Then last night, on the stairs, I had one. Step ninety.'],
+      [YOU, 'worried', 'Most people need more than one try. You still did the four days.'],
+      [M, 'calm', 'I put it in the logbook. Weather, poor. Keeper, trying.'],
+      [M, 'worried', 'It’s the very bottom that hurts now. What lives down there?'],
+      [YOU, 'worried', 'Three germs who can’t stand fresh air, all on one raft. The deeper the pocket, the better they like it.'],
+    ], after: [
+      [M, 'laughing', 'I can hear the sea in there! No, wait. That’s the sea.'],
+      [YOU, 'glad', 'The pocket is closing up. Come back every three months, and we’ll help it stay that way.'],
+      [M, 'counting', 'Four times a year. That goes in the logbook, right under day six.'],
+      [null, 'calm', 'The raft had gone with the tide. Timmy asked them where. Away from the sweet, they said.'],
+      [M, 'glad', 'I’ll keep the lamp lit, then. In case anyone small is out there.'],
+    ] },
+  ] },
+};
+module.exports = { STORY, FACES };
+});
 /* ---- main.js ---- */
 def("main.js", function(module, require){
 /* Deep Pocket, the boards hub's game (docs/boards/game/). This file ties it together: it opens the world, plays a night from the
@@ -2436,8 +2712,8 @@ def("main.js", function(module, require){
 const world = require("world/index.js"), player = require("sound/player.js"), openPage = require("ui/page.js"), acting = require("act.js");
 const sheet = require("ui/question.js"), hands = require("ui/hand.js"), screens = require("ui/screens.js"), { icon } = require("ui/kit.js");
 const rules = require("rules/fight.js"), nights = require("rules/night.js"), queue = require("learn/queue.js"), bankOf = require("learn/bank.js"), saves = require("save.js"), tonight = require("rules/tonight.js"), server = require("server.js");
-const { DEF } = require("data/instruments.js"), { LESSONS, taught, FOUND } = require("data/lessons.js"), GERM = require("data/germs.js"), MOODS = require("data/moods.js"), ROOMS = require("data/rooms.js"), { unitsOf, gaps } = require("data/regions.js");
-const ID = 'deep-pocket', REGION = 'gumwood', TALE = 'story:' + REGION;
+const { DEF } = require("data/instruments.js"), { LESSONS, taught, FOUND } = require("data/lessons.js"), GERM = require("data/germs.js"), MOODS = require("data/moods.js"), ROOMS = require("data/rooms.js"), { unitsOf, gaps } = require("data/regions.js"), { scene: sceneOf } = require("data/scenes.js"), { STORY, FACES } = require("data/story.js"), { HEALED } = require("world/looks.js");
+const ID = 'deep-pocket', REGION = 'gumwood', TALE = 'story:' + REGION, FLOWERS = 'flowers:' + REGION, PATIENT = STORY[REGION];
 
 /* root: the hub's arcade stage. url(file): a file next to this one. Returns { close, phase, and what the tests read } */
 module.exports = function open(root, engine, url) {
@@ -2462,7 +2738,7 @@ module.exports = function open(root, engine, url) {
       save.won(); if (n.story) save.mark(TALE, n.story); e.tool = FOUND.find(id => !save.has('tool:' + id)) || null; if (e.tool) save.mark('tool:' + e.tool);
       const A = engine.state.arcade; if (A && A.best) { A.best[ID] = Math.max(A.best[ID] || 0, save.wins); engine.save(); }
     } else save.setSolace(true);
-    n.friends.forEach(id => save.mark('friend:' + id, save.far('friend:' + id) + 1)); sync.soon();
+    if (n.flowers) save.mark(FLOWERS, save.far(FLOWERS) + n.flowers); n.friends.forEach(id => save.mark('friend:' + id, save.far('friend:' + id) + 1)); sync.soon();
   }
   /* a new thing is said once, on the thing itself */
   const lesson = id => { if (!taught(n ? n.teach : number, id) || save.has('seen:' + id)) return ''; save.mark('seen:' + id); return LESSONS[id].text; };
@@ -2534,32 +2810,43 @@ module.exports = function open(root, engine, url) {
   async function fight(back) {
     S = n.fight; ready = null; readPlan(); scene.begin(S, n.path.stops[n.at][n.way].kind === 'boss'); $('hud').hidden = false; setPhase('act'); page.el.focus(); sound.heat(0); sound.play('growl', true, 1.1);
     await W.enter(scene.cast()); if (closed) return;
-    S.foes.forEach((f, i) => { if (f.down) return; W.setPlates(i, f.tartar); W.dose(i, f.dose); if (f.raged || f.numb) W.carry(i, f.raged, f.numb); }); W.aim(scene.show.at); if (S.foes.some(f => f.tartar)) sound.play('rock'); if (S.foes.some(f => f.raged)) sound.heat(1); if (S.block) W.block(true); await W.wait(350);
-    if (closed) return; if (S.phase === 'play') { $('play').hidden = false; setPhase('play'); hint(); scene.turn(true); return hand.deal(S); }
+    S.foes.forEach((f, i) => { if (f.down) return; W.setPlates(i, f.tartar); W.dose(i, f.dose); if (f.raged || f.numb) W.carry(i, f.raged, f.numb); }); W.aim(scene.show.at); if (S.foes.some(f => f.tartar)) sound.play('rock'); if (S.foes.some(f => f.raged)) sound.heat(1); if (S.block) W.block(true); bleeds(); await W.wait(350);
+    if (closed) return; await hello(); if (closed) return; if (S.phase === 'play') { $('play').hidden = false; setPhase('play'); hint(); scene.turn(true); return hand.deal(S); }
     if (back && cur) return showQuestion(); nextQuestion();
   }
   async function fought() {
     if (closed) return; setPhase('act'); $('hud').hidden = $('play').hidden = $('panel').hidden = true; page.quiet(); page.layout(); sound.heat(0); W.block(false); S = null; cur = null; await W.wait(120); stop();
   }
 
+  /* a bleeding place glows until its stop is behind you */
+  const bleeds = () => W.bleed(['fight', 'camp', 'peddler', 'encounter'].includes(n.stage) && !!n.path.stops[n.at][n.way].bleeding);
+  /* the first time you meet a germ, it says something */
+  async function hello() {
+    const i = S.foes.findIndex(f => !f.down && !save.has('met:' + f.id) && GERM.of(f.id).hello); if (i < 0) return; const f = S.foes[i]; save.mark('met:' + f.id); sound.play('growl'); W.aim(i);
+    await page.bubble(() => W.foePos(4.1, i), GERM.of(f.id).hello, 1700); W.aim(scene.show.at);
+  }
+
   /* ---------- the stops ---------- */
-  const WHO = { camp: 'camp', peddler: 'snail', encounter: 'picker' };
+  const WHO = { camp: () => 'camp', peddler: () => 'snail', encounter: () => sceneOf(n.meeting.scene).sprite };
   /* whatever the night waits for now. back: it was picked up from the save; came: Timmy has just walked here */
   async function stop({ back, came } = {}) {
     if (closed) return; now = null; page.quiet(); if (n.stage === 'over') return ending(); if (n.stage === 'fight') return fight(back);
-    if (back || came) { setPhase('act'); if (WHO[n.stage]) sound.play('door'); await W.arrive(WHO[n.stage] || null); if (closed) return; }
+    if (back || came) { setPhase('act'); const who = WHO[n.stage]; if (who) sound.play('door'); const there = W.arrive(who ? who() : null); bleeds(); await there; if (closed) return; }
     const s = STAGE[n.stage]; setPhase(n.stage); s();
   }
   /* something was chosen: keep it, then go on */
-  function did(name = 'tap', i) { sound.play(name, i); settle(); }
+  function did(name = 'tap', i) { sound.play(name, i); settle(); if (n.flowers && !['fight', 'camp', 'peddler', 'encounter'].includes(n.stage)) W.bloom(); }
   /* the same stop, again: something on its sheet has changed */
   const again = () => STAGE[n.stage]();
   async function off() { setPhase('act'); $('panel').hidden = true; page.layout(); await W.goOn(); }
   const next = () => { $('panel').hidden = true; page.layout(); stop(); };
+  /* a last word from whoever it was */
+  async function bye(k) { const s = sceneOf(met); page.hold(true); setPhase('act'); if (s.bye[k]) await page.bubble(() => W.propPos(3.4), s.bye[k], 1500); }
+  let met = null;
   /* something new in the bag, or on Timmy: he holds it up */
   async function got() { setPhase('act'); $('panel').hidden = true; page.layout(); sound.play('built'); await W.got(); stop(); }
   const STAGE = {
-    path() { now = screens.map(page, n, { text: lesson('path') || (n.path.stops.flat().some(s => s.kind === 'tough') ? lesson('tough') : ''), onGo: async k => { if (phase !== 'path') return; nights.go(n, k); did(); await off(); stop({ came: true }); } }); },
+    path() { now = screens.map(page, n, { art: W.still('mappic', 0, { map: HEALED.slice(0, save.far(TALE)), tag: 'h' + Math.min(3, save.far(TALE)), amb: .42 }), text: lesson('path') || (n.path.stops.flat().some(s => s.kind === 'tough') ? lesson('tough') : ''), onGo: async k => { if (phase !== 'path') return; nights.go(n, k); did(); await off(); stop({ came: true }); } }); },
     pick() {
       screens.pick(page, n, { text: lesson('pick'), title: 'Take one with you', onTake: k => { if (phase !== 'pick') return; nights.take(n, k); did('card'); if (k === null) next(); else got(); }, onReroll: () => { nights.reroll(n); did('deal'); again(); } });
     },
@@ -2577,32 +2864,52 @@ module.exports = function open(root, engine, url) {
         onLeave: () => { if (phase !== 'peddler') return; nights.leave(n); did(); next(); } });
     },
     encounter() {
-      const m = n.meeting, met = before => { did('card'); if (n.meeting && (n.meeting.owes || n.meeting.asked)) return again(); if (n.hp > before) page.popup(W.timPos(2.2), `+${n.hp - before}`, 'heal'); got(); };
-      if (m.owes) return screens.choose(page, n, { title: m.owes.remove ? 'Leave which one?' : 'Which one?', line: m.owes.remove ? m.owes.instrument ? 'Hand one over, and pick a better one.' : 'It stays behind for the rest of tonight.' : 'It stays better for the rest of tonight.', act: m.owes.remove ? 'Hand it over' : 'Polish it', better: !m.owes.remove, back: 'Never mind', onBack: () => { nights.offer(n, null); did(); next(); }, onTake: u => { if (phase !== 'encounter') return; nights.offer(n, u); met(n.hp); } });
+      const m = n.meeting, done = async (before, k) => { did('card'); if (n.meeting && (n.meeting.owes || n.meeting.asked)) return again(); if (n.hp > before) page.popup(W.timPos(2.2), `+${n.hp - before}`, 'heal'); W.got(); await bye(k); if (!closed) stop(); }; met = m.scene;
+      const walk = async () => { did(); await bye('no'); if (!closed) stop(); };
+      if (m.owes) return screens.choose(page, n, { title: m.owes.remove ? 'Leave which one?' : 'Which one?', line: m.owes.remove ? m.owes.instrument ? 'Hand one over, and pick a better one.' : 'It stays behind for the rest of tonight.' : 'It stays better for the rest of tonight.', act: m.owes.remove ? 'Hand it over' : 'Polish it', better: !m.owes.remove, back: 'Never mind', onBack: () => { if (phase !== 'encounter') return; nights.offer(n, null); walk(); }, onTake: u => { if (phase !== 'encounter') return; nights.offer(n, u); done(n.hp, m.took); } });
       if (m.asked) return riddle();
-      screens.encounter(page, n, { text: '', onMeet: k => { if (phase !== 'encounter') return; const hp = n.hp; nights.meet(n, k); met(hp); }, onLeave: () => { if (phase !== 'encounter') return; nights.leave(n); did(); next(); } });
+      screens.encounter(page, n, { onMeet: k => { if (phase !== 'encounter') return; const hp = n.hp, id = m.from[k]; nights.meet(n, k); done(hp, id); }, onLeave: () => { if (phase !== 'encounter') return; nights.leave(n); walk(); } });
     },
   };
   /* someone on the way down asks one */
   function riddle() {
     if (!cur) { readPlan(); cur = queue.next(Q, context()); if (!cur) return none(); queue.asked(Q, cur); keep(); }
-    now = sheet.ask(page, engine, { q: cur.q, riddle: true, line: 'The mushroom picker’s riddle', onPick: () => sound.play('pick'), onLock: answered }); setPhase('question');
+    const who = sceneOf(n.meeting.scene); now = sheet.ask(page, engine, { q: cur.q, riddle: true, line: who.asks || 'A riddle', onPick: () => sound.play('pick'), onLock: answered }); setPhase('question');
     function answered(sure, pick, shown) {
       if (phase !== 'question') return; setPhase('verdict'); const { q } = cur, ok = record(false, pick), was = nights.money(n); nights.reply(n, ok); cur = null; settle(); sound.play(ok ? 'right' : 'wrong'); if (ok) W.cheer(2); else W.flinch();
-      sheet.tell(page, engine, { q, pick, shown, ok, sure: false, head: ok ? 'Right!' : 'Not this time', sub: ok ? 'A charm for you.' : `$${nights.money(n) - was} for trying.`, to: 'Carry on', onDone: next });
+      sheet.tell(page, engine, { q, pick, shown, ok, sure: false, head: ok ? 'Right!' : 'Not this time', sub: `${ok ? 'A charm for you.' : `$${nights.money(n) - was} for trying.`} ${who.bye[ok ? 'right' : 'wrong'] || ''}`, to: 'Carry on', onDone: next });
     }
   }
   /* the pay, and what the night brought */
   function ending() {
     $('hud').hidden = $('play').hidden = true; const won = e, day = save.fights > 1;
-    screens.pay(page, sound, { e, n, missed, to: day ? 'Go to your practice' : 'On to the next night', onDone: () => { if (phase !== 'end' || e !== won) return; if (day) practice(); else lobby(); } }); setPhase('end');
+    screens.pay(page, sound, { e, n, missed, to: day ? 'Go to your practice' : 'On to the next night', onDone: async () => { if (phase !== 'end' || e !== won) return; if (e.story) await tell(e.story, 'after'); if (closed) return; if (day) practice(); else lobby(); } }); setPhase('end');
+  }
+
+  /* ---------- the story ---------- */
+  const told = (k, when) => `told:${REGION}:${k}:${when}`;
+  /* a scene of it, in the practice, unless it's been read: k is which night, when is 'before' or 'after' */
+  function tell(k, when) {
+    if (!k || save.has(told(k, when)) || closed) return Promise.resolve(); setPhase('act'); page.quiet(); $('hud').hidden = $('play').hidden = true; W.scene('practice'); W.showRooms(save.rooms); sound.start(); sound.song('practice');
+    return new Promise(done => {
+      screens.talk(page, { name: PATIENT.name, lines: PATIENT.nights[k - 1][when], still: W.calm, face: (kind, on) => W.still(PATIENT.who, FACES[kind][on ? 1 : 0]), onLine: i => { if (i) sound.play('tap'); }, onDone: () => { if (phase !== 'talk') return; save.mark(told(k, when)); setPhase('act'); $('panel').hidden = true; page.layout(); done(); } });
+      setPhase('talk');
+    });
+  }
+  /* the night was won and the game closed before the end of it was told */
+  const owed = () => { const k = save.far(TALE); return k && save.has(told(k, 'before')) && !save.has(told(k, 'after')) ? k : 0; };
+  /* everything past the first night is drawn from the region's own sheet, which comes in behind the title */
+  async function arrived() {
+    let here = false; const slow = setTimeout(() => { if (!here && !closed) page.sheet('<div class="dp-body"><p class="dp-lead" role="status">Walking down to Gumwood…</p></div>', 'One moment'); }, 500);
+    try { await W.region(); } catch (e) { if (!closed) stuck('Gumwood couldn’t load. Check your connection and open the game again. Everything you’ve earned is saved.'); return false; } finally { here = true; clearTimeout(slow); }
+    return !closed;
   }
 
   /* ---------- before and after a night ---------- */
   /* what tonight will be. The same until it's begun, however often it's looked at */
   function plan() {
     const night = save.fights + 1, teach = night > 10 ? 0 : night, far = save.far(TALE), story = night > 1 && far < 3 ? far + 1 : 0, moods = Object.keys(MOODS).filter(k => k !== 'friends');      // Old friends wait for the helpers (DP-10)
-    return { night, teach, story, mood: night > 1 && !story && taught(teach, 'mood') ? moods[(night * 7 + 3) % moods.length] : null, kits: far > 2 && taught(teach, 'kit') ? ['student', 'hygienist'] : null, solace: save.solace && taught(teach, 'charm') };
+    return { night, teach, story, what: PATIENT.what, mood: night > 1 && !story && taught(teach, 'mood') ? moods[(night * 7 + 3) % moods.length] : null, kits: far > 2 && taught(teach, 'kit') ? ['student', 'hygienist'] : null, solace: save.solace && taught(teach, 'charm') };
   }
   const pool = () => Object.keys(DEF).filter(id => DEF[id][0].first || save.has('tool:' + id));
   let shown = '';
@@ -2610,7 +2917,7 @@ module.exports = function open(root, engine, url) {
   /* another device had played on: what's on screen between nights says so. A night being played stays as it is */
   function refresh() { if (closed || shown === looks()) return; if (phase === 'title') lobby(); else if (phase === 'practice') practice(true); }
   function lobby() {
-    n = S = cur = e = now = later = null; shown = looks(); $('hud').hidden = $('play').hidden = true; page.quiet(); W.scene('fight'); W.reset();
+    n = S = cur = e = now = later = null; shown = looks(); $('hud').hidden = $('play').hidden = true; page.quiet(); W.well(save.far(TALE), save.far(FLOWERS)); W.scene('fight'); W.reset();
     const was = tonight.unpack(save.tonight); if (!was && save.tonight) save.night(null);
     if (was) screens.resume(page, was.night, save.fights, was.given, { onCarry: () => carry(was), onEnd: () => { save.night(null); sync.soon(); sound.play('tap'); lobby(); } });
     else { const t = plan(); number = t.teach; t.lessons = { mood: t.mood ? lesson('mood') : '', kit: t.kits ? lesson('kit') : '' }; screens.tonight(page, save, t, { onGo: kit => begin(t, kit), onPractice: save.fights > 1 ? () => practice() : null }); }
@@ -2618,15 +2925,15 @@ module.exports = function open(root, engine, url) {
   }
   const music = () => { sound.start(); sound.play('card'); sound.song('pocket'); $('panel').hidden = true; };
   async function begin(t, kit) {
-    if (phase !== 'title') return; music(); e = null;
+    if (phase !== 'title') return; music(); e = null; setPhase('act'); page.layout(); if (t.teach !== 1) { if (!await arrived()) return; await tell(t.story, 'before'); if (closed) return; W.scene('fight'); sound.song('pocket'); }
     n = nights.create({ seed: Math.floor(Math.random() * 1e9), region: REGION, story: t.story, kit, mood: t.mood, rooms: Object.fromEntries(save.rooms.map(r => [r, 1])), pool: pool(), solace: t.solace, teach: t.teach });
     if (t.solace) save.setSolace(false); save.began(); number = save.fights; const A = engine.state.arcade; if (A && A.plays) { A.plays[ID] = (A.plays[ID] || 0) + 1; engine.save(); }
     Q = queue.start(); missed = []; given = 0; cur = null; if (t.teach === 1) nights.go(n, 0);      // the first night has no path: one germ, and that's the night
     settle(); setPhase('act'); page.layout(); if (n.stage === 'fight') return stop(); stop({ came: true });
   }
   /* a night from the save: the same stop, and in a fight the same foes, the same hand, the same question */
-  function carry(was) {
-    if (phase !== 'title') return; music(); ({ night: n, q: Q, given } = was); e = null; number = save.fights; missed = was.missed.map(i => bank.byId.get(i)).filter(Boolean); coached = true;
+  async function carry(was) {
+    if (phase !== 'title') return; music(); if (was.night.teach !== 1) { setPhase('act'); if (!await arrived()) return; } ({ night: n, q: Q, given } = was); e = null; number = save.fights; missed = was.missed.map(i => bank.byId.get(i)).filter(Boolean); coached = true;
     const q = was.asked && bank.byId.get(was.asked.id); cur = q ? { ...was.asked, q } : null; stop({ back: true });      // no question: it was between two, or that one left the bank since
   }
 
@@ -2699,7 +3006,7 @@ module.exports = function open(root, engine, url) {
     } catch (e) { if (!closed) { console.error(e); stuck('The game couldn’t start in this browser. Try another browser or device. Your questions are all in the Question Bank.'); } return; }
     page.world(W); scene = acting(page, W, sound); hand = hands(page, sound, playCard, takeOne); $('faceMe').src = W.art.timmy; readPlan();
     { const i = new Image(); i.src = url('icons.webp'); try { await i.decode(); } catch (e) { /* they come in when they come */ } if (closed) return; }
-    lobby(); sync.start();
+    if (owed()) { if (!await arrived()) return; $('load').classList.add('dp-off'); await tell(owed(), 'after'); if (closed) return; } lobby(); sync.start();
     const l = $('load'); l.classList.add('dp-off'); setTimeout(() => { if (phase !== 'stuck') l.remove(); }, 600);
   })();
   return { close, get phase() { return phase; }, get night() { return n; }, get fight() { return S; }, get ended() { return e; }, get question() { return cur && cur.q; }, get save() { return save; }, get world() { return W; } };

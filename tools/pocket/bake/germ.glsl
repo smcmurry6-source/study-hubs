@@ -1,9 +1,4 @@
-// P: 0 time phase 1 squash 2 mouth 3 lid 4 brow 5 armL reach 6 armR raise 7 lean 8 look x 9 look y 10 puff 11 plates only 12 wobble
-float eyeBall(vec3 p,vec3 c,float r,vec2 look,float lid,float side){
-  vec3 q=p-c;float d=sph(q,r);vec3 n=normalize(q);vec3 ax=normalize(vec3(look,1.));float a=acos(clamp(dot(n,ax),-1.,1.));float m=EYEW,b=.05,e=0.;
-  if(a<.62){m=BRASS;b=-.05+(a<.45?.15:-.25);}vec3 t=n-ax*dot(n,ax);if(length(vec2(t.x*1.9,t.y))<.36&&dot(n,ax)>0.){m=INK;b=-.4;}if(length(n-normalize(vec3(look+vec2(-.28,.32),1.)))<.2){m=WHITE;b=.7;e=.35;}A(d,m,b,e);
-  // the heavy lid, cut on a slant so it scowls
-  vec3 lq=q;lq.xy=rot(side*P[4])*lq.xy;float ld=max(sph(q,r+1.5),-(lq.y-r*(1.-lid*2.)));ld=smax(ld,-(lq.y-r*(1.-lid*2.)),1.);A(ld,SLIME,-.1);A(max(sph(q,r+2.1),abs(lq.y-r*(1.-lid*2.)-.8)-1.),SPOT,-.2);float bl=max(sph(q,r+1.2),q.y+r*.72);A(bl,SLIME,0.);return d;}
+// Gingi. KING: the one who leads the Red Complex, with a stolen gold crown on
 void model0(vec3 p0){
   vec3 p=p0;float t=P[0],sq=P[1];p.x-=P[7]*p.y*.3;p.y/=1.-sq*.28;p.xz/=1.+sq*.16+P[10];float w=P[12];
   vec3 q=p-vec3(0,35,0);float an=atan(q.z,q.x);
@@ -27,10 +22,19 @@ void model0(vec3 p0){
   // eyes
   vec2 lk=vec2(P[8],P[9]);eyeBall(p,vec3(-17,47,31),11.5,lk,P[3],-1.);eyeBall(p,vec3(13,48,32),12.5,lk,P[3],1.);
   vec3 st=vec3(-3.+sin(t)*1.5,81,14);A(cone(p,vec3(-2,66,10),st,5.5,3.6),SLIME,0.);eyeBall(p,st+vec3(0,3,2),7.,lk,P[3]*.8,0.);
+#ifdef KING
+  // a gold crown it found on somebody's molar, too small and worn at a tilt, over a mossy fringe; and a chin that has never been told no
+  float tu=ell(p-vec3(4,67,-3),vec3(33,7.5,26));tu+=(n3(p*vec3(.55,.16,.55))-.5)*6.;A(tu*.7,MOSS,.25*(n3(p*vec3(.9,.25,.9))-.4)-.08);
+  vec3 cr=p-vec3(13.,84.+sin(t+.5)*.8,-2);cr.xy=rot(-.2+.02*sin(t))*cr.xy;vec3 cq=cr*vec3(1.-cr.y*.006,1.,1.-cr.y*.006);float sh=rbox(cq,vec3(19.5,12.,15.5),5.);for(float i=0.;i<4.;i++){vec2 e=vec2(mod(i,2.)*2.-1.,floor(i*.5)*2.-1.);sh=smin(sh,cone(cr,vec3(e.x*12.,8.,e.y*8.6),vec3(e.x*13.4,18.5,e.y*9.6),7.6,3.2),3.);}
+  sh=smax(sh,-ell(cr-vec3(0,17.,0),vec3(11.,7.,9.)),3.);float sc=smoothstep(1.6,.0,abs(cr.x*.9+cr.y*.5+3.));A(sh*.8,BRASS,-.06+.3*sc+(cr.y<-2.&&abs(fract(cr.x*.19)-.5)<.07?-.2:0.)-(cr.y>9.?.0:.04));A(max(sh-1.5,abs(cr.y+8.)-2.4)*.8,BRASS,.2);A(max(sh-1.9,abs(cr.y+8.)-.6)*.8,WOODD,-.1);
+  for(float i=-1.;i<2.;i++)A(ell(cr-vec3(i*10.,0.5,15.6),vec3(3.,3.8,2.2)),i==0.?TEAL:CORAL,.12,.12);
+  A(max(ell(p-vec3(-31,69,8),vec3(7,5.5,7)),-(p.y-68.)),CAPR,.02);A(cone(p,vec3(-31,61,8),vec3(-31,69,8),2.4,2.),CREAM);
+#else
   // a mossy crown with a sprout and two mushrooms
   float tu=ell(p-vec3(6,69,-4),vec3(31,9,25));tu+=(n3(p*vec3(.55,.16,.55))-.5)*6.;A(tu*.7,MOSS,.25*(n3(p*vec3(.9,.25,.9))-.4));
   float sw=sin(t+.5)*3.;vec3 s0=vec3(16,74,2),s1=vec3(19.+sw*.5,86,3),s2=vec3(20.+sw,93,4);A(min(cap(p,s0,s1,1.5),cap(p,s1,s2,1.3)),LEAF,-.1);vec3 lf=p-s2;lf.xy=rot(.35+sw*.05)*lf.xy;float l1=ell(lf-vec3(-8,2.5,0),vec3(9,3.4,5.5));lf=p-s2;lf.xy=rot(-.4+sw*.05)*lf.xy;float l2=ell(lf-vec3(8.5,3,1),vec3(9.5,3.6,5.8));A(min(l1,l2),LEAF,.15-(min(abs(lf.y-3.),abs(lf.z))<.7?.25:0.));
   vec3 mu=p-vec3(31,71,6);A(cone(mu,vec3(0,-6,0),vec3(1,3,0),2.6,2.),CREAM);A(max(ell(mu-vec3(1,3,0),vec3(8,6.5,8)),-(mu.y-2.5)),CAPR,(n3(mu*.55)>.66?.0:.0));for(float i=0.;i<5.;i++){float a=i*1.3+.4;A(sph(mu-vec3(1.+cos(a)*5.2,6.6-abs(sin(i))*1.2,sin(a)*5.2+1.),1.4),CREAM,.15);}
+#endif
 }
 
 void model(vec3 p){

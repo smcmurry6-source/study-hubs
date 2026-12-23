@@ -2,7 +2,7 @@ import json,zlib,numpy as np,subprocess,os
 from PIL import Image
 D=os.path.dirname(os.path.abspath(__file__))
 RAMPS=json.loads(subprocess.check_output(['node','-e',f'console.log(JSON.stringify(require("{D}/mats.js").RAMPS))']))
-LUT=np.zeros((64,8,3));
+LUT=np.zeros((128,8,3));
 for k,v in RAMPS.items():LUT[int(k)]=[[int(c[i:i+2],16)/255 for i in(1,3,5)] for c in v]
 def load(name):
     m=json.load(open(f'{D}/out/{name}.json'));b=np.frombuffer(zlib.decompress(open(f'{D}/out/{name}.raw','rb').read()),np.uint8);n,h,w=m['n'],m['h'],m['w'];b=b.reshape(2,n,h,w,4)[:,:,::-1].copy();return m,b[0],b[1]

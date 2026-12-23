@@ -94,6 +94,7 @@ function hands(p, events, check) {
     if (at === 'question') { await check(stop === 'encounter' ? 'riddle' : 'question'); await answer(n % 3 > 0, right(n), n % 2 === 0); return true; }
     if (at === 'verdict') { await check('verdict'); await p.locator('#dp-panel .dp-go').click(); await p.waitForFunction(() => window.game.phase !== 'verdict'); return true; }
     if (at === 'play') { await check(s.night.fight.foes.filter(f => !f.down).length > 1 ? 'cards-many' : 'cards'); await cards(); return true; }
+    if (at === 'talk') { await check('talk'); await p.waitForTimeout(400); if (n % 2) await p.click('#dp-skipTalk'); else for (let i = 0; i < 8 && await p.evaluate(() => window.game.phase === 'talk'); i++) await p.keyboard.press('Enter'); await moved(); return true; }
     await check(at); const big = p.locator('#dp-panel .dp-big:not(:disabled)');
     if (at === 'path') { const ways = N.ways(s.night), kinds = ways.map(k => s.night.path.stops[s.night.at + 1][k].kind), k = Math.max(0, ['camp', 'encounter', 'peddler', 'germ'].map(x => kinds.indexOf(x)).find(i => i > -1) ?? 0); await p.locator(`[data-stop="${s.night.at + 1}:${ways[k]}"]`).click(); await p.locator('#dp-goThere').dblclick({ delay: 1 }).catch(() => {}); await moved(); }
     else if (at === 'pick' || at === 'charm') { await big.first().click(); await moved(); }
@@ -133,15 +134,18 @@ async function walk(browser, { width, height, still, dark }) {
     await p.click('#dp-exit'); await p.click('#dp-leave [data-back]'); await p.waitForSelector('[data-game="deep-pocket"]'); await p.click('[data-game="deep-pocket"]'); await p.waitForSelector('#dp-give'); await p.waitForTimeout(400); await p.click('#dp-give'); await p.click('#dp-give'); await p.waitForSelector('#dp-down'); assert.equal(await p.evaluate(() => window.game.save.money), 25);
     const had = await p.evaluate(ids => ids.map(i => JSON.parse(localStorage['boards-state-v1']).seen[i].n), events.map(e => e.qid)); assert.deepEqual(had, [1, 1]);
     // nights to the end, until Today's set is done
-    let wins = 0, played = 0; for (let g = 0; g < 5; g++) {
+    let wins = 0, played = 0, told = 0; for (let g = 0; g < 5; g++) {
       if (await p.evaluate(() => window.game.phase === 'practice')) await p.click('#dp-next'); await phase(p, 'title'); await fast();
       const was = await p.evaluate(() => ({ money: window.game.save.money, wins: window.game.save.wins })); await p.waitForTimeout(400); await p.click('#dp-down'); await night(n => n !== 2); played++; await check('pay');
       const e = await p.evaluate(() => ({ won: window.game.ended.won, total: window.game.ended.pay.total, money: window.game.save.money, wins: window.game.save.wins, left: window.game.save.tonight })); assert.equal(e.money, was.money + e.total, 'the night is paid once'); assert.equal(e.wins, was.wins + (e.won ? 1 : 0)); assert.equal(e.left, null, 'a finished night is gone from the save'); if (e.won) wins++;
-      await p.waitForTimeout(400); await p.locator('#dp-panel .dp-go').click(); await phase(p, 'practice', 'title'); if (await p.evaluate(() => window.game.phase === 'title')) continue; await check('practice');
+      await p.waitForTimeout(400); await p.locator('#dp-panel .dp-go').click(); await phase(p, 'practice', 'title', 'talk');
+      // the end of the night's story: closing the game on it tells it again, once
+      if (await p.evaluate(() => window.game.phase === 'talk')) { await check('talk-after'); if (!told++) { await p.reload(); await phase(p, 'talk'); } await p.waitForTimeout(400); await p.click('#dp-skipTalk'); await phase(p, 'practice', 'title'); await fast(); }
+      if (await p.evaluate(() => window.game.phase === 'title')) continue; await check('practice');
       const room = p.locator('.dp-game [data-room]:not(:disabled)').first(); if (await room.count()) { const n = await p.evaluate(() => window.game.save.rooms.length); await p.waitForTimeout(400); await room.click(); await p.waitForFunction(n => window.game.save.rooms.length > n && window.game.phase === 'practice', n); await check('built'); }
       if ((await set()).done && wins && looked.has('path')) break;
     }
-    assert.ok(wins, 'a night is won'); assert.ok(looked.has('path') && looked.has('pick'), 'a night with a path was played');
+    assert.ok(wins, 'a night is won'); assert.ok(looked.has('path') && looked.has('pick'), 'a night with a path was played'); assert.ok(looked.has('talk'), 'Marlo came by');
     const today = await set(); assert.equal(today.done, true, 'Today’s set is done in the game'); assert.ok(!events.some(e => e.qid === first), 'the one answered in the bank is not asked again');
     today.items.forEach(i => assert.ok(i.id === first || events.some(e => e.qid === i.id)));
     assert.equal(await p.evaluate(() => Object.values(JSON.parse(localStorage['boards-state-v1']).seen).reduce((n, a) => n + a.n, 0)), events.length + 1, 'the hub holds every answer once');
@@ -180,11 +184,14 @@ async function stops(browser, { width, height, still, dark }) {
       await p.evaluate(s => { localStorage['boards-pocket-v1'] = s; }, JSON.stringify({ v: 2, born: { t: 0 }, purse: { d: { n: 1, earned: 5000, fights: 12, wins: 8 } }, bought: { 'steri:1': 200 }, best, last: { night: { at: 1, v } }, clinic: { rooms: {} } })); await p.evaluate(url => { location.href = url; location.reload(); }, GAME).catch(() => {});
       const carry = async () => { await phase(p, 'title'); await p.evaluate(() => window.game.world.setSpeed(8)); await p.waitForSelector('#dp-carry'); await p.waitForTimeout(400);
         // the germs' tags are in their places as they appear, not once the scene is next drawn, which a slow machine puts off
-        await p.evaluate(() => { window.piled = 0; new MutationObserver(() => { const t = [...document.querySelectorAll('.dp-tag')].map(b => b.getBoundingClientRect()).filter(r => r.width); if (t.some((r, i) => t.some((q, k) => k > i && Math.abs(r.left - q.left) < r.width / 2))) window.piled++; }).observe(document.querySelector('#dp-tags'), { childList: true }); });
+        await p.evaluate(() => { window.piled = 0; new MutationObserver(() => { const t = [...document.querySelectorAll('.dp-tag')].map(b => b.getBoundingClientRect()).filter(r => r.width); if (t.some((r, i) => t.some((q, k) => k > i && Math.abs(r.left - q.left) < r.width / 2))) window.piled++; }).observe(document.querySelector('#dp-tags'), { childList: true });
+          // and out from under a sheet that opens beside them, as it opens
+          window.under = 0; const panel = document.querySelector('#dp-panel'); new MutationObserver(() => { const q = panel.getBoundingClientRect(); if (q.width && q.left > innerWidth / 4 && [...document.querySelectorAll('.dp-tag')].some(b => { const r = b.getBoundingClientRect(); return r.width && r.right > q.left; })) window.under++; }).observe(panel, { attributes: true, attributeFilter: ['hidden'] }); });
         await p.click('#dp-carry'); await p.waitForFunction(() => !['act', 'title', 'load'].includes(window.game.phase)); return state(p); };
       const one = await carry(); await settled(p); await p.waitForTimeout(60); if (shots) await p.screenshot({ path: path.join(shots, `stop-${name}-${width}.png`) });
       bad.push(...(await wrong(p)).map(w => `${name}: ${w}`)); assert.deepEqual({ ...one.night, fight: null }, { ...v.night, fight: null }, `${name}: the same stop`);
       assert.equal(await p.evaluate(() => window.piled), 0, `${name}: the germs’ tags came up on top of each other`);
+      assert.equal(await p.evaluate(() => window.under), 0, `${name}: the germs’ tags were under the sheet as it opened`);
       if (name === 'full') {
         // a tag takes the aim as the finger goes down, since it slides along with its germ, and the keyboard's way still works
         const aimed = () => p.evaluate(() => window.game.fight.target), tag = p.locator('.dp-tag'), was = await aimed(), to = [0, 1, 2].find(i => i !== was); await tag.nth(to).hover(); await p.mouse.down(); assert.equal(await aimed(), to, 'a finger down on its tag aims at it'); await p.mouse.up(); assert.equal(await aimed(), to);

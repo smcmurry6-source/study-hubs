@@ -9,8 +9,8 @@ As in `tools/pocket/bake/` ([how to run it](../../../tools/pocket/bake/README.md
 once into pixel sprites that keep their depth, surface direction, material and glow, then lit as the game runs. No image
 generators and no bought art. Lanterns, the headlamp and hits really light the scene.
 
-- **One model, many frames.** A pose is a few numbers, so extra animation is cheap to write. A germ gets idle, talk, wind-up, two
-  attacks, hurt, numb, angry, fall and befriended, about 40 frames. A boss gets about 90.
+- **One model, many frames.** A pose is a few numbers, so extra animation is cheap to write. A germ gets idle, wind-up, its
+  moves, hurt, numb, angry, fall and a small friendly self, about 35 frames, and so does a boss (the recipe below).
 - **Read it at arm's length.** Every germ has its own silhouette and one color it owns in its region. Timmy is always the
   lightest thing on screen.
 - **Palette:** 8-step ramps in `mats.js`. A region adds up to 12 ramps of its own. Kits, moods, numb and angry are ramp swaps.
@@ -19,6 +19,71 @@ generators and no bought art. Lanterns, the headlamp and hits really light the s
 - **Feel:** anticipation, contact, follow-through on every attack; a short freeze on contact; dust, sparks, squash. The number
   lands with the sound. A right answer is always the best-feeling thing in the game.
 - **Text is real text** (Jersey 10 for display, Nunito for reading), never pixels in a picture.
+
+## The recipe for a region
+
+*Written in DP-05 from Gumwood, the first one finished. Copy it for the other seven; change it here first if Sam changes it at the ▲ after DP-06.*
+
+**What a finished region has,** and where each part lives (paths are in `src/boards/pocket/` unless they start with `tools/`):
+
+| Part | Gumwood's | Where |
+|---|---|---|
+| Ground, houses, far layer, ceiling, foreground | 5 layers | `tools/pocket/bake/env.glsl` |
+| Five germs, each with its own silhouette and moves | Gingi, Trep, Fuso, Old Calculus, and The Red Complex, whose third is Tanny | a `.glsl` each, poses in `frames.js`, looks in `world/looks.js` |
+| What each turns into, beaten or befriended | 5 small ones, 4 frames each | the same model, smaller |
+| Where the boss is fought | the raft and its pool | `raft.glsl`, `world/gumwood.js` |
+| Five people to meet | picker, fairy, a hopeful germ, a locked box, two papillae | `props.glsl`, `PROPS` in `world/burrow.js`, words in `data/scenes.js` |
+| Its person and their three nights | Marlo, 8 faces | `cast.glsl`, `data/story.js` |
+| How it heals | 3 levels, front to back, with flags, lamps, people out walking and a flower where each sore place was | `world/gumwood.js`, ramps in `HEALED` |
+| Its map picture | one tall drawing behind the path | `village.glsl` (`mappic`) |
+
+**The order that worked:**
+
+1. **Words first** (WORLD.md has the outline): five germs' `hello` lines and moves in `data/germs.js`, the scenes, the story. They say what has to be drawn.
+2. **Model a germ standing still**, and look at it at game size beside Gingi and Timmy. Change the silhouette until you can tell who it is from the shadow
+   alone. Only then pose it.
+3. **Frames.** An ordinary germ has about 33: idle 6, blink 1, numb 3, wind-up 2 or 3, each move 2 to 4, hurt 3, roar 2, fall 4. A boss
+   has about 35 to 37, not the 90 first planned: turning, squashing, light and dust in `burrow.js` do the rest. A germ in another's colors (`redtrep`) is free.
+4. **Moves.** `moves` in `looks.js` ties each of a germ's moves to a way of doing it in `burrow.js` (`spin`, `dart`, `slam`, `link`, `chomp`...). Use one that's
+   there before writing another; every one has anticipation, contact and follow-through.
+5. **The place**, a file like `world/gumwood.js`: what moves, what heals at which level, where it bleeds, where the boss stands.
+6. **People, person, map picture.**
+7. **Look at all of it** (below), then the tests, then the numbers.
+
+**Healing.** A region's sheet is drawn sore. Its healed version is the same sprites with three ramps swapped (ground, moss, what grows), so it costs nothing to
+download. One level comes for each story night, and the ground heals first, then the houses, then the far layer and ceiling. `best['flowers:<region>']`
+counts every bleeding place ever cleared, and each one leaves a flower for good. Nothing ever gets sore again.
+
+**Meeting people.** Each of the five can make three of the trades in `data/encounters.js` and offers two of them that night. The trade's numbers never change with
+the person; only its name and wording do (a test compares them). Each has one parting line for every way it can end. One joke each, never about being ill.
+
+**The story.** Two to six short lines before a story night and after it's won, 110 words at most a scene, always skippable, told once. A scene missed because the game was
+closed is told the next time it opens. Real disease is never the joke.
+
+**What it may weigh.** 700 KB for everything a region downloads. Gumwood is about 685: 563 for its own sheet and 122 for its layers, which are in a sheet of
+their own (`burrow`). Every sheet is two pictures, which about halves it ([the baker's README](../../../tools/pocket/bake/README.md)). What makes a
+sheet heavy is frames of big things: check with `python3 pack.py <sheet>`, which prints both sizes, before posing a second boss-sized germ. Fine texture weighs more
+than size does.
+
+**The renderer's limits.** At most 63 ramps can be baked in (`mats.js`); 64 and up are reached only by swapping as it's drawn, at most 4 swaps a
+sprite. So bake a germ in the three slime ramps (15, 16, 17) and give it its own colors in `looks.js`: numb, angry and befriended then come free.
+
+**Look at it**, all of it, before calling it done:
+
+```bash
+node tools/build-boards.js
+node tools/pocket/look.js <dir> moves <germ> <germ>...                       # every move, a fall and a new friend, frame by frame
+node tools/pocket/look.js <dir> talk map meet hello boss --size phone,small,side,laptop --region <region>
+```
+
+What looking caught in Gumwood and no test did: the map hid its own boss on a laptop, a goodbye swung the camera about, and a big portrait pushed the button off a short phone.
+
+**Then the tests.** `game-data.test.js` checks a region as soon as it has scenes or a story: everyone in it is drawn, five people with true numbers, the story's length,
+and the weight. Add the region to its weight check.
+
+**The first new region also has to** (DP-11): give `main.js` a region chosen at the start of a night (`REGION` is Gumwood's id for now); let `world/burrow.js`
+pick its place file by region, where it now asks for `gumwood.js`; and have `region()` in `world/index.js` load that region's sheet and let the last one go
+(graphics memory, [TECH.md](TECH.md)).
 
 ## What has to be drawn
 

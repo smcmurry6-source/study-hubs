@@ -275,6 +275,18 @@ test('a camp heals 30% or polishes; the peddler sells what you can pay for, and 
   eq(rest([]), 28); let n = stop('camp'); N.camp(n, 'polish', n.bag[2].u); eq([n.bag[2].up, n.stage], [1, 'path']); n = stop('camp'); N.camp(n, 'polish', 999); eq(n.stage, 'camp');
   n = stop('peddler'); eq(n.shop.goods.map(g => g.what), ['instrument', 'instrument', 'instrument', 'charm', 'charm']); const m = N.money(n); N.buy(n, 0); N.buy(n, 0); eq([n.bag.length, N.money(n)], [11, m - n.shop.goods[0].price]); N.sell(n, n.bag[0].u); N.sell(n, n.bag[0].u); eq(n.bag.length, 10); n.earned.tips = 0; N.buy(n, 3); eq(n.charms, []); N.leave(n); eq(n.stage, 'path');
 });
+test('someone new at every encounter in a night, with two trades that have been met by then, or three with the Garden', () => {
+  const SC = require(src + 'data/scenes.js'), { taught } = require(src + 'data/lessons.js'), seen = new Set(), offers = new Set(); let twice = 0;
+  for (let seed = 1; seed <= 250; seed++) for (const [teach, garden] of [[2, 0], [3, 0], [0, 0], [0, 1]]) {
+    const n = N.create({ seed, teach, region: 'gumwood', rooms: garden ? { garden: 3 } : {} }), met = [];
+    for (let k = 0; k < 40 && n.stage !== 'over'; k++) {
+      if (n.stage === 'path') { const w = N.ways(n), st = n.path.stops[n.at + 1]; N.go(n, w.find(i => st[i].kind === 'encounter') ?? w[0]); } else if (n.stage === 'fight') { n.fight.over = 'win'; N.settle(n); } else if (n.stage === 'pick') N.take(n, null); else if (n.stage === 'charm') N.wear(n, null); else if (n.stage === 'camp') N.camp(n, 'rest');
+      else { if (n.stage === 'encounter') { const s = SC.scene(n.meeting.scene); eq(s.id, n.meeting.scene); eq(n.meeting.from.length, garden ? s.offers.filter(id => taught(teach, TRADES[id].after || 'path')).length : 2); n.meeting.from.forEach(id => { ok(s.offers.includes(id) && taught(teach, TRADES[id].after || 'path'), `${teach} ${id}`); offers.add(id); }); if (met.includes(s.id)) twice++; met.push(s.id); seen.add(s.id); } N.leave(n); }
+    }
+    if (teach !== 2) eq(new Set(met).size, met.length, 'nobody twice in a night'); eq(n.met || [], met);
+  }
+  eq([...seen].sort(), SC.SCENES.gumwood.map(s => s.id).sort()); eq([...offers].sort(), keys(TRADES).sort()); eq(SC.scenes('fair'), SC.SCENES.gumwood);
+});
 test('every encounter trade does what it says, and one you cannot pay is not taken', () => {
   for (const id of keys(TRADES)) for (const right of [true, false]) {
     const n = stop('encounter'), t = TRADES[id]; n.meeting.from = [id]; n.hp = 30; const was = clone(n); N.meet(n, 0); if (t.ask) { eq(n.meeting.asked, id); N.reply(n, right); eq(n.asked, 1); } if (n.meeting) N.offer(n, n.bag[0].u);

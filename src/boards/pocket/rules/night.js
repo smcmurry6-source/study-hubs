@@ -11,7 +11,7 @@
      over     pay(n) */
 'use strict';
 const { DEF, BAG } = require('../data/instruments.js'), { taught } = require('../data/lessons.js'), CHARMS = require('../data/charms.js'), KITS = require('../data/kits.js'), { GERMS, FIRST, byRegion } = require('../data/germs.js');
-const MOODS = require('../data/moods.js'), DEPTHS = require('../data/depths.js'), ROOM = require('../data/night-rooms.js'), TRADES = require('../data/encounters.js'), B = require('../data/balance.js');
+const MOODS = require('../data/moods.js'), DEPTHS = require('../data/depths.js'), ROOM = require('../data/night-rooms.js'), TRADES = require('../data/encounters.js'), { scenes } = require('../data/scenes.js'), B = require('../data/balance.js');
 const fights = require('./fight.js'), path = require('./path.js'), { next, shuffle } = require('./rng.js');
 const HEALTH = 60, CAMP = .3, GIFT = 25, PRICE = { instrument: 50, charm: 120, rare: 180, remove: 40 }, PAY = fights.PAY;
 
@@ -22,7 +22,7 @@ function create({ seed = 1, region = 'gumwood', story = 0, kit = 'student', dept
   const K = KITS[kit], n = {
     v: 1, seed: seed | 0, teach, region, story, kit, depth, mood, rooms: { ...rooms }, helper, pool: pool.slice(), charms: carried ? [carried] : [], uid: 0, bag: [], tally: {}, coin: 0,
     max: 0, hp: 0, stage: 'path', at: -1, way: 0, trail: [], path: null, fight: null, offer: null, shop: null, meeting: null, after: null, family: null,
-    asked: 0, right: 0, best: 0, streak: 0, stops: 0, earned: { tips: 0 }, spent: 0, lost: 0, won: null, friends: [], polish: room({ rooms }, 'hygiene', 'polish'), rolls: room({ rooms }, 'kids', 'reroll'), flowers: 0, swapped: false,
+    asked: 0, right: 0, best: 0, streak: 0, stops: 0, earned: { tips: 0 }, spent: 0, lost: 0, won: null, friends: [], polish: room({ rooms }, 'hygiene', 'polish'), rolls: room({ rooms }, 'kids', 'reroll'), flowers: 0, swapped: false, met: null,
   };
   n.max = Math.min(K.health, depth >= 3 ? K.health - (HEALTH - DEPTHS[2].n) : K.health) + room(n, 'break', 'health'); n.hp = n.max;
   n.bag = (teach === 1 ? BAG : K.bag).map(id => card(n, id)); n.path = teach === 1 ? { stops: [[{ kind: 'boss', to: [] }]] } : path.make(n, { depth, mood, region, garden: rooms.garden || 0, teach });
@@ -65,8 +65,14 @@ function go(n, k) {
   if (['germ', 'tough', 'boss'].includes(stop.kind)) { n.fight = begin(n, stop.kind); n.stage = 'fight'; }
   else if (stop.kind === 'camp') { n.stage = 'camp'; n.camps = (helperN(n, 'firsttooth') ? 1 : 0); if (n.mood === 'cleaning') n.free = 1; }
   else if (stop.kind === 'peddler') stock(n);
-  else { const ids = shuffle(n, Object.keys(TRADES).filter(id => taught(n.teach, TRADES[id].after || 'path'))); n.meeting = { from: ids.slice(0, room(n, 'garden', 'pair') ? 3 : 2), asked: null }; if (n.mood === 'lantern') n.earned.tips += MOODS.lantern.n; n.stage = 'encounter'; }
+  else { n.meeting = someone(n); if (n.mood === 'lantern') n.earned.tips += MOODS.lantern.n; n.stage = 'encounter'; }
   return n;
+}
+/* who's there, and what they offer: someone new tonight, with two things on offer that have been met by now */
+function someone(n) {
+  const can = s => s.offers.filter(id => taught(n.teach, TRADES[id].after || 'path')), all = scenes(n.region).filter(s => can(s).length > 1), fresh = all.filter(s => !(n.met || []).includes(s.id));
+  const s = shuffle(n, fresh.length ? fresh : all)[0], from = shuffle(n, can(s)).slice(0, room(n, 'garden', 'pair') ? 3 : 2); n.met = [...(n.met || []), s.id];
+  return { scene: s.id, from: s.offers.filter(id => from.includes(id)), asked: null };
 }
 function helperN(n, id) { return fights.helped({ helper: n.helper, mood: n.mood }, id); }
 /* which germs, and how strong */
@@ -132,7 +138,7 @@ function fair(n, id) { const c = TRADES[id].cost || {}; return !(c.health >= n.h
 function meet(n, k) {
   const id = n.stage === 'encounter' && !n.meeting.asked && !n.meeting.owes && n.meeting.from[k], t = id && TRADES[id]; if (!t || !fair(n, id)) return n;
   if (t.cost) { n.hp -= t.cost.health || 0; n.spent += t.cost.money || 0; }
-  if (t.ask) { n.meeting.asked = id; return n; } return gain(n, t.win);
+  n.meeting.took = id; if (t.ask) { n.meeting.asked = id; return n; } return gain(n, t.win);
 }
 function reply(n, right) { const id = n.stage === 'encounter' && n.meeting.asked; if (!id) return n; n.meeting.asked = null; n.asked++; if (right) { n.right++; n.streak++; n.best = Math.max(n.best, n.streak); } else n.streak = 0; return gain(n, right ? TRADES[id].win : TRADES[id].lose); }
 function gain(n, w) {

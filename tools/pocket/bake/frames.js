@@ -1,6 +1,6 @@
 const TAU=Math.PI*2;
 const T=(o={})=>{const d={sq:0,lean:0,l:0,r:0,hr:[21,19,12],ta:-.35,tool:0,hl:[-20,17,9],face:0,blink:0,sc:0,tilt:0,y:0,look:1.5,...o};return [d.sq,d.lean,d.l,d.r,...d.hr,d.ta,d.tool,...d.hl,d.face,d.blink,d.sc,d.tilt,d.y,d.look]};
-const G=(o={})=>{const d={t:0,sq:0,mo:.12,lid:.3,br:.38,al:0,ar:0,lean:0,lx:-.45,ly:-.12,puff:0,w:0,...o};return [d.t,d.sq,d.mo,d.lid,d.br,d.al,d.ar,d.lean,d.lx,d.ly,d.puff,0,d.w]};
+const G=(o={})=>{const d={t:0,sq:0,mo:.12,lid:.3,br:.38,al:0,ar:0,lean:0,lx:-.45,ly:-.12,puff:0,x:0,w:0,...o};return [d.t,d.sq,d.mo,d.lid,d.br,d.al,d.ar,d.lean,d.lx,d.ly,d.puff,d.x,d.w]};
 const seq=(n,f)=>[...Array(n).keys()].map(i=>f(i/n,i));
 const idle=(o,n=8)=>seq(n,k=>{const s=Math.sin(k*TAU);return T({sq:s*.13,hr:[21,19-s*1.2,12],hl:[-20,17-s*1.4,9],sc:k*TAU,...o})});
 exports.timA={ idle:idle({}), blink:[T({blink:1,sc:1})],
@@ -38,3 +38,29 @@ exports.cat=[[0],[1.57],[3.14],[4.71]];
 /* a small germ, for two or three together: every pose the big one has, in fewer frames */
 exports.gerS={ gidle:gi({},6), gblink:[G({t:.6,lid:.85})], numb:gi({lid:.62,br:-.12,mo:.32,lx:.2,ly:-.35,w:.3},3), ...exports.gerB, ...exports.gerC, roar:exports.gerC.roar.filter((_,i)=>i%2===0) }; exports.gerS.ghurt=exports.gerS.hurt; delete exports.gerS.hurt;
 exports.quiet=seq(4,k=>[k*TAU]);
+
+/* ---------- Gumwood's own. The poses every germ has (idle, blink, numb, wind, hurt, roar, die, baby), and its own attacks beside them ---------- */
+const some=(o,l)=>l.map(q=>G({...o,...q}));      // o: how this one holds its face
+const wobble=(o,n)=>seq(n,k=>G({...o,t:k*TAU,sq:(o.sq||0)+.16*Math.sin(k*TAU)}));
+const hits=o=>({ ghurt:some(o,[{t:1,sq:-.12,lean:.24,mo:.55,lid:.55,br:-.25,al:.2,ar:.6,w:.9},{t:2,sq:.3,lean:.12,mo:.3,lid:.5,br:-.1,w:.8},{t:3,sq:.05,lean:.04,mo:.2,lid:.4,br:.2,w:.4}]),
+ roar:some(o,[{t:0,sq:-.24,mo:1,br:.55,lid:.12,al:.6,ar:1,w:.6},{t:3.1,sq:-.32,mo:.95,br:.55,lid:.12,al:.7,ar:.9,w:.6}]), die:some(o,[{t:1,sq:-.15,lean:.2,mo:.6,lid:.1,br:-.4,w:1.2,ly:.3},{t:2,sq:.25,lean:.05,mo:.5,lid:.3,br:-.45,w:1.5,ly:.4},{t:3,sq:.65,mo:.35,lid:.6,br:-.4,w:1.6},{t:4,sq:1.05,mo:.15,lid:.9,br:-.3,w:1.2}]) });
+const calm=(o,n=6)=>({ gidle:wobble(o,n), gblink:[G({...o,t:.6,lid:.88})], numb:wobble({...o,lid:.66,br:-.12,mo:.3,lx:.2,ly:-.35,w:.3},3) });
+const tr={mo:.3,lid:.2,br:.3}, fu={mo:.1,lid:.28,br:.34}, ta={mo:.15,lid:.22,br:-.42,lx:-.35,ly:.05}, ca={mo:.1,lid:.2,br:.3,lx:-.4,ly:0};
+exports.trep={ ...calm(tr), wind:some(tr,[{t:1,sq:.4,lean:.12,x:-.6},{t:1.6,sq:.75,lean:.22,x:-1.4,mo:.5,ar:.6},{t:2,sq:.85,lean:.24,x:-2,mo:.6,ar:.8}]),
+ spin:seq(4,k=>G({...tr,t:k*TAU,sq:-.1,lean:-.34,x:k*TAU,mo:.8,lid:.1,al:.9,ar:-.4,w:.2})), bite:some(tr,[{t:2.6,sq:-.35,mo:1,lean:-.4,al:1,ar:.5,x:.8,lid:.15},{t:3,sq:-.1,mo:.8,lean:-.5,al:1.1,ar:.2,x:1.4,lid:.15},{t:3.4,sq:.3,mo:.1,lean:-.4,al:.6,x:1.8},{t:4,sq:.2,lean:-.1,al:.3,x:2.2}]),
+ dodge:some({...tr,lid:.05,br:-.1,mo:.7},[{t:1,sq:.15,lean:.5,w:.8,x:1},{t:2,sq:-.2,lean:.62,w:1.2,x:2.2}]), ...hits(tr), sulk:some({...tr,lid:.55,br:.5,mo:0},[{t:0,sq:.35,al:-.2,ar:.25},{t:3,sq:.42,al:-.2,ar:.2}]) };
+exports.fuso={ ...calm(fu), wind:some(fu,[{t:1,sq:.2,lean:.14,al:-.3,ar:.4},{t:1.6,sq:.4,lean:.3,al:-.5,ar:.9,mo:.5}]), bite:some({...fu,br:.5,lid:.15},[{t:2.4,sq:-.3,lean:-.5,al:1,ar:-.3,mo:.8},{t:2.8,sq:-.35,lean:-.68,al:1.15,ar:-.4,mo:.9},{t:3.2,sq:.2,lean:-.5,al:.7,mo:.2},{t:4,sq:.12,lean:-.12,al:.3}]),
+ swing:seq(4,k=>G({...fu,t:k*TAU,x:.01+k*TAU+.4,mo:.7,lid:.1,br:.45,sq:.05*Math.sin(k*TAU)})), link:some({...fu,br:-.2,lid:.15},[{t:1,al:.75,ar:.75,mo:.5},{t:2.2,al:1.05,ar:1.05,sq:-.12,mo:.9,lid:.08},{t:3,al:1,ar:1,sq:-.04,mo:.7}]), ...hits(fu) };
+exports.calculus={ ...calm(ca,6), wind:some(ca,[{t:1,sq:.18,lean:.1,ar:.4,al:.2},{t:1.6,sq:.1,lean:.2,al:-.2,ar:.9,mo:.6},{t:2.1,sq:.05,lean:.26,al:-.3,ar:1.15,mo:.8}]), slam:some({...ca,br:.5,lid:.1},[{t:2.6,sq:-.15,lean:-.24,al:.9,ar:.6,mo:1},{t:3,sq:.35,lean:-.32,al:.5,ar:0,mo:.7},{t:3.5,sq:.2,lean:-.16,al:.2,mo:.3}]),
+ grind:seq(4,k=>G({...ca,t:k*TAU,al:.25+.4*Math.sin(k*TAU),ar:.25-.4*Math.sin(k*TAU),lean:-.12+.06*Math.cos(k*TAU),sq:.12,mo:.5,br:.45})), heave:some({...ca,br:.45,lid:.1},[{t:1,sq:.3,x:.15,mo:.2},{t:2,sq:-.08,x:.8,mo:.8},{t:2.6,sq:-.2,x:1.05,mo:1},{t:3.2,sq:.4,x:0,mo:.7,lean:-.1}]),
+ hard:some(ca,[{t:1,sq:.4,mo:.02,lid:.7},{t:1.5,sq:.55,mo:.02,lid:.95,w:.5},{t:2,sq:-.14,mo:.5,lid:.1,br:.5,ar:.3,al:.2}]), ...hits(ca) };
+exports.king={ gidle:gi({br:.46,lid:.36},8), gblink:[G({t:.6,lid:.85})], numb:gi({lid:.62,br:-.12,mo:.32,lx:.2,ly:-.35,w:.3},4), wind:exports.gerB.wind, bite:exports.gerB.bite, hard:exports.gerC.hard, ghurt:exports.gerC.hurt, roar:exports.gerC.roar, die:exports.gerC.die,
+ sulk:some({mo:.03,lid:.6,br:.5,lx:.3,ly:-.2},[{t:0,sq:.3,al:-.1,ar:.2},{t:3,sq:.38,al:-.1,ar:.15}]) };
+exports.tanny={ ...calm(ta), wind:some(ta,[{t:1,sq:.25,lean:.14},{t:1.6,sq:.4,lean:.24,mo:.4}]), poke:some({...ta,br:-.2},[{t:2,al:.6,x:.6,lean:-.16,mo:.4},{t:2.6,al:1,x:1,lean:-.34,sq:-.15,mo:.7,lid:.6},{t:3.2,al:.3,x:.3,lean:-.05,sq:.15}]), puff:some(ta,[{t:1,sq:-.15,mo:.02,puff:.08,lean:.1,lid:.5},{t:1.6,sq:-.28,mo:.02,puff:.14,lean:.16,lid:.7}]), spit:some(ta,[{t:2.2,sq:.15,mo:1,lean:-.2,al:.5,ar:.8,lid:.8},{t:2.8,sq:0,mo:.9,lean:-.1,al:.4,ar:.6,lid:.7}]),
+ ...hits({...ta,br:-.45}), sulk:some({...ta,lid:.4,mo:.75,br:-.5},[{t:0,sq:.3,al:.3,ar:.5},{t:.8,sq:.2,al:.35,ar:.6}]) };
+const tiny=o=>seq(4,(k,i)=>G({...o,t:k*TAU,sq:[.35,-.25,-.12,.15][i],mo:.4,lid:.06,br:-.35,lx:.35,ly:.1,ar:[0,.8,.6,.2][i],al:[0,.6,.5,.1][i]}));
+exports.trepling=tiny({}); exports.fusling=tiny({}); exports.pebble=tiny({}); exports.kinglet=tiny({}); exports.tanling=tiny({});
+exports.raft=seq(4,k=>[k*TAU]);
+
+/* Marlo's faces, in this order: at rest, talking, worried, worried and talking, counting, glad, laughing, looking away */
+exports.marlo=[[0,.2,0,-.3,0,0,0],[.8,.4,0,-.3,0,.03,0],[0,-1,0,.3,-.7,-.04,0],[.5,-1,0,-.3,-.2,-.03,0],[.3,.5,0,-.9,.5,.06,1],[0,1,0,-.3,.1,.05,0],[1,1,1,0,0,-.07,0],[0,-.6,0,1,-.4,-.05,0]];
