@@ -68,8 +68,8 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] **Sam merges the audio site's pull request** ([study-hubs-audio #3](https://github.com/smcmurry6-source/study-hubs-audio/pull/3)), which lets it carry the game's sound (DP-06)
 - [x] After that: `node tools/pocket/push.mjs`, and what it changes committed: the sound is on in the hub (2026-12-23)
 - [ ] The picture sheets move from `hubs/boards/game/` to the audio site too, both files of each named in `content/game.json`
-- [ ] Sam heard no sound on the play link (2026-12-23). It plays in Chrome inside the artifact's own frame; not reproduced. Two likely causes answered: silent mode (now said on the title and in the help)
-      and a mute kept from the old beeps (now asked again). Tick when Sam hears it; if not, what the help's Sound line says is the clue
+- [x] Sam heard no sound on the play link at first, and does now (2026-12-23), after the update that says to turn silent mode off and asks again after an old mute. Which of the two
+      it was isn't known
 - [ ] The two instrument libraries (FluidR3 GM, MuseScore General, both MIT) credited on the About page (DP-22; the names are in `tools/pocket/music/README.md`)
 - [ ] The 22 briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
 - [ ] The boards hub live with the game
