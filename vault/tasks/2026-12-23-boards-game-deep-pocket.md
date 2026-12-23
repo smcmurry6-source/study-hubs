@@ -46,7 +46,7 @@ the germs out. Only answering boards questions earns anything.
 ## The plan
 
 **The whole design and the build order are in [docs/boards/game/](../../docs/boards/game/README.md)** (2026-12-23): the rules, the
-world and story, the clinic, how questions are used and added, art and sound, the technical plan, the opening, the rewards on the rest of the site, and 24 briefs
+world and story, the clinic, how questions are used and added, art and sound, the technical plan, the opening, the rewards on the rest of the site, the lore, and the briefs
 ([BUILD.md](../../docs/boards/game/BUILD.md)). The prototype's source is in its `prototype/` folder. The next session starts
 at the first unticked brief, on `claude/boards-hub`.
 
@@ -78,6 +78,9 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] How smoothly the practice runs on a real phone: only tried on a computer without a graphics chip, where it can't be told (Sam's play link, or DP-21)
 - [ ] The 24 briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
 - [ ] The boards hub live with the game
+- [ ] The lore, threads, callbacks and small details of [LORE.md](../../docs/boards/game/LORE.md) (DP-09b, every region, paid off in DP-18; Sam, 2026-12-23)
+- [ ] More than one song a place, cycling, and music that reacts to the game ([ART_AND_SOUND.md](../../docs/boards/game/ART_AND_SOUND.md), DP-10c, then each region; Sam, 2026-12-23)
+- [ ] The practice starts as a boarded-up wreck, repaired with Timmy's last dollar, and unbought rooms are ruins (DP-08b draws it, DP-10b plays it; Sam, 2026-12-23)
 
 ## Log
 

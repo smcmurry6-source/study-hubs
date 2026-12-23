@@ -1,6 +1,6 @@
 # Building it: the order and the briefs
 
-Twenty-four briefs. The order gets one region perfect first, then everything around it, then the other seven, so a mistake in the
+The briefs, in order. The order gets one region perfect first, then everything around it, then the other seven, so a mistake in the
 recipe is made once. **Each brief is one session and one PR into `claude/boards-hub`,** never `main`. A region may take two sessions.
 
 ## How a session runs
@@ -107,22 +107,31 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   - **Also:** the seasons' own sounds outside (rain, birds, wind; the practice has one air today), and `node tools/pocket/sim.js` again, since every room at level 3 adds
     about 13 points against 8 planned.
 - [ ] **DP-09 Decorations and people.** 120 pieces in ten sets, keepsakes, staff, regulars and their routines, Floss.
+- [ ] **DP-09b The story's bones.** [LORE.md](LORE.md): the whole story as a two-page outline, every thread with the brief that plants, repeats and pays it
+  off; the memory and `data/callbacks.js` with its first 60 lines; The Harbor Molar; Gumwood's wrapper, legend, postcard and details. It comes before
+  the opening because the opening plants half the clues. Send Sam the outline, and go on building.
+  *Done when:* a test shows every callback can come up and none speaks of what hasn't happened; two made-up players with different nights hear different things.
 - [ ] **DP-10 Long play.** Helpers and befriending, the terrarium, kits' outfits, moods and Depths on screen, the almanac, the notice
   board, milestones, "When you say you're sure". The save starts counting what [REWARDS.md](REWARDS.md) needs (its "The save has to count" line lists it;
   a brief before this one that builds a counted thing counts it then).
 - [ ] **DP-10b The opening.** Everything in [OPENING.md](OPENING.md): the full-screen title with New game and Continue, the cutscene (graduation, the
-  letter, the ferry, the door, the headlamp), the tutorial played in the practice, then the first night. It comes here because it shows
+  letter, the ferry, the door, the headlamp), the wreck and the repairs that take Timmy's last dollar, the tutorial played in the practice, then the first night. It comes here because it shows
   the practice, its people and its days, which have to exist first. Send Sam the script and a picture of each scene as soon as they exist, and go on
   building; the ▲ below is where Sam plays it.
   *Done when:* a new player goes title, cutscene, practice, tutorial, first night, and a returning one always lands in the practice; it can be
   skipped, stopped at any step and picked up, and watched again; it works with motion reduced, by keyboard, at 320 px and in
   landscape, with sound and without; the limits in OPENING.md are measured; Sam has a recording of it.
+- [ ] **DP-10c Music that listens.** "Fresh, and listening to you" in [ART_AND_SOUND.md](ART_AND_SOUND.md): the cycling, the new reactions in `sound/player.js`, a second song for
+  Gumwood, two more for each time of day in the practice, and the reacting parts of Gumwood's, the boss's and the practice's songs. It comes before Sam's week so that Sam hears it
+  before seven regions copy it. Ask Sam first what's good and bad about the six songs there are, if that hasn't been answered; don't write more in a style Sam doesn't like.
+  *Done when:* a scripted night goes through every row of the table and a log shows each change landing on a bar, none while a question or explanation is up; the memory
+  and download limits hold; Sam has a two-minute recording that walks through the reactions, each named.
 - [ ] **▲ Sam plays a week,** from New game: the opening, the clinic, days, helpers, two kits. From here the game is whole, with one region.
 
 ## Part 3: the world
 
-Each region: its look, five germs, five encounters, its own rule, its person's three nights, its healed version, its two music
-layers and its sounds. Each ends with a contact sheet and a short recording for Sam, who can say "change this" while the next one
+Each region: its look, five germs, five encounters, its own rule, its person's three nights, its healed version, its two songs
+with the parts that react ([ART_AND_SOUND.md](ART_AND_SOUND.md), "Fresh, and listening to you") and its sounds, and its share of [LORE.md](LORE.md): threads, legend, postcard, staged ending, callbacks and ten small details. Each ends with a contact sheet and a short recording for Sam, who can say "change this" while the next one
 is being built.
 
 - [ ] **DP-11 Enamel Heights**
@@ -133,7 +142,7 @@ is being built.
 - [ ] **DP-16 The Red Line**
 - [ ] **DP-17 The Night Fair** and the Ringmaster
 - [ ] **DP-18 The story whole.** The finale in Linwood's mouth, after the ending, 70 friendship scenes, letters, the
-  radio. Read start to finish by a fresh agent for sense, tone and spelling. **▲ Sam reads the script before it is built.**
+  radio. Every thread in [LORE.md](LORE.md) paid off, and 200 callbacks in all. Read start to finish by a fresh agent for sense, tone, spelling, and whether they wanted to go on. **▲ Sam reads the script before it is built.**
 
 ## Part 4: together, and out the door
 
@@ -178,5 +187,5 @@ updates. Sam chose all eight, so that is only a way out, not the plan.
 | It outgrows what one person can follow | Eight words, one kind of money, one new idea a night. A new rule has to replace one |
 | Questions run out for daily players | Second questions for single-question concepts; reviews on the hub's schedule |
 | Phones get hot or slow | Budgets tested at every brief; quality steps down by itself |
-| Music sounds cheap | Real instruments, Sam's ears on the first tracks before the other sixteen |
+| Music sounds cheap | Real instruments, Sam's ears on the first tracks before the rest |
 | Dental mistakes in jokes and card backs | Facts come from the hub's checked records, and a checker reads every line in DP-20 |

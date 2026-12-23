@@ -13,6 +13,7 @@ Planned with Sam on 2026-12-23. It replaces Chairside. The boards hub launches *
 | Fights, instruments, charms, money, difficulty | [RULES.md](RULES.md) |
 | The title, the opening cutscene, the tutorial | [OPENING.md](OPENING.md) |
 | Regions, germs, bosses, the cast, the story | [WORLD.md](WORLD.md) |
+| The town's past, clues and payoffs, callbacks, small details | [LORE.md](LORE.md) |
 | The practice, daytime cases, staff, decorating, classmates | [CLINIC.md](CLINIC.md) |
 | Which question comes next, what is recorded, **adding questions** | [LEARNING.md](LEARNING.md) |
 | What you earn for Timmy, Timmy's place and the trophy case | [REWARDS.md](REWARDS.md) |
@@ -37,12 +38,14 @@ mode `replace`.
 - **All 8 regions** are finished before launch.
 - **Music** is composed for the game and rendered ahead of time with recordings of real instruments. Sam approves tracks.
 - **Classmates:** visit each other's clinics, a weekly challenge, and a class boss. Opt-in names.
-- **A real story with a cast**, chapters and an ending, then endless play.
+- **A real story with a cast**, chapters and an ending, then endless play. "Lots of lore and interesting storytelling, and callbacks", so it's
+  "really interesting and engaging, regardless of the actual studying". See [LORE.md](LORE.md).
 - **Daytime:** INBDE cases plus building and decorating. About half the game.
 - **A night takes 10 to 15 minutes.** Stop after any question and pick up on any device.
 - **The opening:** "I want to be sure that once its built, the game will begin at the practice and have a little intro and tutorial. I want a whole
   cool thing to start it out and maybe an opening cutscene where timmy graduates dental school and goes to open his own practice. I want this to
-  feel like a whole game, not just some mini game you click into." See [OPENING.md](OPENING.md).
+  feel like a whole game, not just some mini game you click into." The practice starts "completely run down and dilapidated", and fixing it takes
+  "every last dollar he has". See [OPENING.md](OPENING.md).
 - **Seasons:** "I also want the seasons to reflect the real world, so when its spring, it will be spring time at the practice." See [CLINIC.md](CLINIC.md).
 - **Rewards on the rest of the site:** "add in cosmetics for timmys place, timmy and such. It can be a collection that is linked to boards hub
   progression and not purchasable. There should be unique achievements and stuff too." See [REWARDS.md](REWARDS.md).
@@ -64,8 +67,8 @@ Every change is checked against these. If a feature breaks one, the feature goes
 
 ## The whole game on one page
 
-**The start.** Timmy graduates, gets a letter with a key in it, and opens the door of his own practice. You learn by
-setting it up, then the headlamp lights by itself, and it is your first night.
+**The start.** Timmy graduates, gets a letter with a key in it, and opens the door of his own practice: a boarded-up wreck.
+You learn by spending his last dollar to get it working, then the headlamp lights by itself, and it is your first night.
 
 **Night (10 to 15 minutes, 14 to 18 questions).** Pick a patient. Follow a branching path of six stops down through their
 mouth: small fights, a tough one, a camp, a peddler, a strange encounter, then a boss. After each fight, pick one of three new

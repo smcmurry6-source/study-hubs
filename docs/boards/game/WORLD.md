@@ -12,8 +12,8 @@ boss, no jokes about addiction, weight, disability or who gets sick. Names and f
 ## Crown Harbor
 
 A small harbor town, where the seasons are the real ones ([CLINIC.md](CLINIC.md)). Dr. Abe Linwood kept its only dental practice for forty years. One winter he locked the door,
-left his headlamp on the hook, and stopped answering letters. Now the whole town has toothache at once, and Timmy has the
-keys. The headlamp is a little odd. Switch it on at night and you get very, very small.
+left his headlamp on the hook, and stopped answering letters. The building has been falling down ever since. Now the whole town has toothache at once,
+and Timmy has the keys. The headlamp is a little odd. Switch it on at night and you get very, very small.
 
 ## The eight regions
 
@@ -153,6 +153,8 @@ can be bought from the start; healing its person takes half off that room's next
 very little.
 
 ## The story
+
+The town's past, the clues and where each pays off, and how people remember what you did: [LORE.md](LORE.md).
 
 It begins with Timmy's graduation and the key to Linwood's old practice: [OPENING.md](OPENING.md). After that it is
 told in scenes of two to six lines, always skippable, always readable again in the almanac. Never more than 45 seconds
