@@ -140,6 +140,7 @@ sources ahead of time, never raw beeps.
 
 - The first time, the title asks: **Play with sound** or **Play quietly**. The speaker button is always on screen, and music and
   effects have separate sliders. The choice is kept.
-- iPhones: the audio session is set so the silent switch and the student's own music are respected where the browser allows.
+- iPhones: the audio session is set so the silent switch and the student's own music are respected where the browser allows. So a phone on silent hears nothing, and the game can't tell: on an iPhone or iPad the title's button says to
+  turn silent mode off, and the help says what the sound is doing (`doing` in `sound/player.js`: off, loading, held back, not downloaded, playing).
 - **With sound off, no sound is downloaded.** Everything a sound says is also shown.
 - The arcade's "No beeps" rule doesn't cover this game (Sam, 2026-12-23): [arcade-skins](../../../vault/rules/arcade-skins.md).

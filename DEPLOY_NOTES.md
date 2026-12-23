@@ -32,6 +32,8 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-23 (Boards branch only, why Deep Pocket is quiet)** — On an iPhone or iPad, "Play with sound" says to turn off silent mode, which mutes the game, and the help's Sound part
+  says what the sound is doing. A mute from before the game had real sound no longer counts as the answer to "Play with sound".
 - **2026-12-23 (Boards branch only, Deep Pocket's sound)** — Deep Pocket has music and sound effects: a main theme, Gumwood's calm and fight music, the
   clinic in the morning, evening and at night, a boss theme, and 68 effects (every instrument, every germ's voice, footsteps, the right-answer note that climbs). The title asks "Play with
   sound" or "Play quietly", the speaker button is always on screen, and the help has a slider each for music and effects. Made from code in `tools/pocket/music/` and never committed: the

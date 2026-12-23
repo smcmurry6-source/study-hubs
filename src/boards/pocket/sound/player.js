@@ -16,14 +16,15 @@ const BIG = { crit: .5, beam: .9, slam: .5, chomp: .4, grumpy: 1.7, calculusroar
 module.exports = function player({ on = true, music = 1, effects = 1 } = {}) {
   const base = window.DP_SOUND || (F.up ? F.base : ''), AC = window.AudioContext || window.webkitAudioContext, here = !!(base && AC && window.fetch);
   let ac = null, out, songs, sounds, airs, room, low = null, fix = 0, timer = 0, dead = false, wanted = on;
-  let song = null, songId = null, airId = null, air = null, heat = 0, streak = 0, asking = false, dipped = 0;
+  let song = null, songId = null, airId = null, air = null, heat = 0, streak = 0, asking = false, dipped = 0, lost = false;
   const vol = { music, effects }, packs = {}, last = {}; let voices = [];
   const live = () => ac && wanted && !dead, now = () => ac.currentTime, gain = (v, to) => { const g = ac.createGain(); g.gain.value = v; g.connect(to); return g; };
   const to = (g, v, how = .3) => { g.gain.cancelScheduledValues(now()); g.gain.setTargetAtTime(v, now(), how); };
 
   /* ---------- files ---------- */
   const decode = (c, b) => new Promise((ok, no) => { const p = c.decodeAudioData(b, ok, no); if (p && p.catch) p.catch(no); });
-  async function load(name, small) {
+  const load = async (name, small) => { try { const b = await get(name, small); lost = false; return b; } catch (e) { lost = !dead; throw e; } };
+  async function get(name, small) {
     const r = await fetch(`${base}${name}.${F.files[name][0]}.mp3`, { cache: 'force-cache' }); if (!r.ok) throw new Error(`${name}: ${r.status}`); const b = await r.arrayBuffer(); if (dead || !ac) throw new Error('closed');
     // effects are kept decoded for the whole game, so at the rate they were made in; the music at the machine's own
     if (small && low !== false) { try { low = low || new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 32000); return await decode(low, b.slice(0)); } catch (e) { low = false; } }
@@ -123,15 +124,18 @@ module.exports = function player({ on = true, music = 1, effects = 1 } = {}) {
   }
   const hush = () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else if (wanted) ac.resume().catch(() => {}); };
   /* a browser only lets sound begin from a tap or a key, and a phone call can stop it: any tap puts it right */
+  const TAPS = ['pointerup', 'touchend', 'click', 'keydown'];      // browsers don't agree on which of these counts
   const wake = () => { if (wanted && (!ac || ac.state !== 'running')) start(); };
-  if (here) { document.addEventListener('visibilitychange', hush); for (const e of ['pointerup', 'keydown']) document.addEventListener(e, wake, true); }
+  if (here) { document.addEventListener('visibilitychange', hush); for (const e of TAPS) document.addEventListener(e, wake, true); }
   return {
     here, start, play, duck, set,
     song(id) { if (id !== songId) { songId = id; heat = 0; streak = 0; asking = false; songNow(); } }, air(id) { airId = id; airNow(); },
     /* 0: nobody's here. 1: a fight. 2: it's grumpy */
     heat(h) { heat = h; if (!h) streak = 0; if (song) song.mix(); }, streak(n) { streak = n; if (song) song.mix(); }, asking(q) { asking = q; if (song) song.mix(q ? .35 : .5); },
     volume(k, v) { vol[k] = v; if (!ac) return; if (k === 'music') to(songs, LEVEL.music * v, .03); else { to(sounds, LEVEL.fx * v, .03); to(airs, LEVEL.air * v, .03); } },
-    close() { dead = true; clearInterval(timer); document.removeEventListener('visibilitychange', hush); for (const e of ['pointerup', 'keydown']) document.removeEventListener(e, wake, true); if (ac) ac.close().catch(() => {}); ac = song = air = null; for (const k in packs) delete packs[k]; },
+    close() { dead = true; clearInterval(timer); document.removeEventListener('visibilitychange', hush); for (const e of TAPS) document.removeEventListener(e, wake, true); if (ac) ac.close().catch(() => {}); ac = song = air = null; for (const k in packs) delete packs[k]; },
+    /* what it's doing, for the help to say: a silent game looks the same whatever the reason */
+    get doing() { return !wanted ? 'off' : !ac ? 'waiting' : ac.state !== 'running' ? 'held' : lost ? 'lost' : !packs.fx || !packs.fx.buf ? 'loading' : 'on'; },
     /* for the tests and the measuring */
     get state() { return { on: wanted, ctx: ac ? ac.state : null, song: songId, now: song && ac ? song.now : null, air: air && air.n ? air.id : null, heat, streak, asking, packs: Object.keys(packs).filter(p => packs[p].buf), voices: ac ? voices.filter(v => v.end > now()).map(v => v.name) : [], fix, node: out, ac }; },
   };

@@ -7,7 +7,7 @@ const src = '../../src/boards/pocket/', saves = require(src + 'save.js'), F = re
 const clone = x => JSON.parse(JSON.stringify(x)), same = (a, b, m) => assert.equal(saves.text(a), saves.text(b), m);
 const store = (was = {}) => ({ m: { ...was }, getItem(k) { return k in this.m ? this.m[k] : null; }, setItem(k, v) { this.m[k] = String(v); } });
 const DIR = path.join(__dirname, 'fixtures/game-saves'), old = f => JSON.parse(fs.readFileSync(path.join(DIR, f)));
-let clock = 1000; const box = st => saves.open(st || store(), () => ++clock);
+let clock = Date.UTC(2027, 0, 1); const box = st => saves.open(st || store(), () => ++clock);
 const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 
 test('a real save of every version loads, with everything in it', () => {
@@ -46,7 +46,7 @@ test('no money is lost or made twice, and a room bought on both is paid for once
 });
 test('two tabs on one device add up', () => { const st = store(), a = box(st), b = box(st); a.earn(100); b.earn(50); a.earn(10); b.buy('steri'); eq([a.money, b.money], [160, 160]); a.earn(100); eq(a.money, 260); ok(b.buy('steri')); eq(b.money, 60); });
 test('starting over holds on every device, and what comes after it stays', () => {
-  const a = box(), b = box(); a.earn(500); a.buy('steri'); a.setSound(false); b.take(clone(a.data)); b.earn(100); a.erase(); eq([a.money, a.rooms, a.level, a.sound], [0, [], 1, false]); eq([a.asked, box().asked, box().volume('music')], [true, false, 1]); a.setVolume('music', .4); a.erase(); eq([a.volume('music'), a.volume('effects')], [.4, 1]); a.earn(25);
+  const a = box(), b = box(); a.earn(500); a.buy('steri'); a.setSound(false); b.take(clone(a.data)); b.earn(100); a.erase(); eq([a.money, a.rooms, a.level, a.sound], [0, [], 1, false]); eq([a.asked, box().asked, box().volume('music')], [true, false, 1]); a.setVolume('music', .4); a.erase(); eq([a.volume('music'), a.volume('effects')], [.4, 1]); { const old = saves.open(store(), () => Date.UTC(2026, 11, 20)); old.setSound(false); eq([old.sound, old.asked], [false, false], 'muting the old beeps is not an answer'); } a.earn(25);
   b.take(clone(a.data)); eq([b.money, b.rooms], [25, []]); a.take(clone(b.data)); eq(a.money, 25);
 });
 test('the newest night wins, and a finished one stays finished', () => {

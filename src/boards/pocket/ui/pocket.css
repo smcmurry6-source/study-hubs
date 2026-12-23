@@ -121,7 +121,7 @@ html:has(.dp-game) :is(.ska-fab,.shpet-home,.shpet-say,.sh-egg-parade){display:n
 .dp-game .dp-go,.dp-game .dp-lock{min-height:52px;padding:9px 12px 11px;margin:0 3px;background:var(--teal);color:#fff;border-bottom:5px solid var(--teald)}
 .dp-game .dp-go:active,.dp-game .dp-lock:active,.dp-game #dp-end:active{transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}
 @media(hover:hover){.dp-game .dp-go:not(:disabled):hover,.dp-game .dp-lock:not(:disabled):hover{filter:brightness(1.08)}}
-.dp-game .dp-lock small{display:block;font:700 13px/1.2 var(--read);margin-top:3px}
+.dp-game .dp-go small,.dp-game .dp-lock small{display:block;font:700 13px/1.2 var(--read);margin-top:3px}
 .dp-game .dp-lock.dp-sure{background:var(--coral);border-color:var(--corald)}
 .dp-game .dp-lock:disabled,.dp-game .dp-go:disabled{background:#ecd3a8;color:#80604f;border-color:#d1ae7c;--c:#b58f66;cursor:default}
 .dp-game .dp-verdict{padding:11px 16px 12px;color:#fff;font:400 33px/1.05 var(--pix);background:var(--teal)}
@@ -219,7 +219,7 @@ html:has(.dp-game) :is(.ska-fab,.shpet-home,.shpet-say,.sh-egg-parade){display:n
 .dp-game .dp-latin{color:var(--soft)}.dp-game .dp-moves{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px!important;list-style:none}.dp-game .dp-moves li{padding:4px 9px 5px;background:var(--paper2);font:400 21px/1 var(--pix)}.dp-game .dp-moves .dp-next{background:var(--plum);color:#fff7e6}.dp-game .dp-moves .dp-next::before{content:"Next: ";color:var(--amber)}
 .dp-game dialog ul{padding:0;list-style:none;display:grid;gap:8px;margin:14px 0}.dp-game dialog .dp-go{width:calc(100% - 6px);margin-top:14px}.dp-game dialog .dp-keys{margin-top:16px;font-size:14px;color:var(--soft)}
 @media(hover:none){.dp-game dialog .dp-keys{display:none}}
-.dp-game .dp-vol{display:grid;grid-template-columns:78px 1fr;align-items:center;font-weight:800;min-height:44px}.dp-game .dp-vol input{width:100%;height:44px;margin:0;accent-color:var(--plum);background:none;cursor:pointer}
+.dp-game #dp-doing{margin:4px 0 0;font-size:15px;color:var(--soft)}.dp-game .dp-vol{display:grid;grid-template-columns:78px 1fr;align-items:center;font-weight:800;min-height:44px}.dp-game .dp-vol input{width:100%;height:44px;margin:0;accent-color:var(--plum);background:none;cursor:pointer}
 
 @media(max-width:820px),(max-aspect-ratio:1/1){
   .dp-game #dp-hud{left:12px;right:12px;width:auto;top:16px;gap:16px;max-width:none;padding-top:52px}

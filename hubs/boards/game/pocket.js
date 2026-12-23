@@ -678,14 +678,15 @@ const BIG = { crit: .5, beam: .9, slam: .5, chomp: .4, grumpy: 1.7, calculusroar
 module.exports = function player({ on = true, music = 1, effects = 1 } = {}) {
   const base = window.DP_SOUND || (F.up ? F.base : ''), AC = window.AudioContext || window.webkitAudioContext, here = !!(base && AC && window.fetch);
   let ac = null, out, songs, sounds, airs, room, low = null, fix = 0, timer = 0, dead = false, wanted = on;
-  let song = null, songId = null, airId = null, air = null, heat = 0, streak = 0, asking = false, dipped = 0;
+  let song = null, songId = null, airId = null, air = null, heat = 0, streak = 0, asking = false, dipped = 0, lost = false;
   const vol = { music, effects }, packs = {}, last = {}; let voices = [];
   const live = () => ac && wanted && !dead, now = () => ac.currentTime, gain = (v, to) => { const g = ac.createGain(); g.gain.value = v; g.connect(to); return g; };
   const to = (g, v, how = .3) => { g.gain.cancelScheduledValues(now()); g.gain.setTargetAtTime(v, now(), how); };
 
   /* ---------- files ---------- */
   const decode = (c, b) => new Promise((ok, no) => { const p = c.decodeAudioData(b, ok, no); if (p && p.catch) p.catch(no); });
-  async function load(name, small) {
+  const load = async (name, small) => { try { const b = await get(name, small); lost = false; return b; } catch (e) { lost = !dead; throw e; } };
+  async function get(name, small) {
     const r = await fetch(`${base}${name}.${F.files[name][0]}.mp3`, { cache: 'force-cache' }); if (!r.ok) throw new Error(`${name}: ${r.status}`); const b = await r.arrayBuffer(); if (dead || !ac) throw new Error('closed');
     // effects are kept decoded for the whole game, so at the rate they were made in; the music at the machine's own
     if (small && low !== false) { try { low = low || new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 32000); return await decode(low, b.slice(0)); } catch (e) { low = false; } }
@@ -785,15 +786,18 @@ module.exports = function player({ on = true, music = 1, effects = 1 } = {}) {
   }
   const hush = () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else if (wanted) ac.resume().catch(() => {}); };
   /* a browser only lets sound begin from a tap or a key, and a phone call can stop it: any tap puts it right */
+  const TAPS = ['pointerup', 'touchend', 'click', 'keydown'];      // browsers don't agree on which of these counts
   const wake = () => { if (wanted && (!ac || ac.state !== 'running')) start(); };
-  if (here) { document.addEventListener('visibilitychange', hush); for (const e of ['pointerup', 'keydown']) document.addEventListener(e, wake, true); }
+  if (here) { document.addEventListener('visibilitychange', hush); for (const e of TAPS) document.addEventListener(e, wake, true); }
   return {
     here, start, play, duck, set,
     song(id) { if (id !== songId) { songId = id; heat = 0; streak = 0; asking = false; songNow(); } }, air(id) { airId = id; airNow(); },
     /* 0: nobody's here. 1: a fight. 2: it's grumpy */
     heat(h) { heat = h; if (!h) streak = 0; if (song) song.mix(); }, streak(n) { streak = n; if (song) song.mix(); }, asking(q) { asking = q; if (song) song.mix(q ? .35 : .5); },
     volume(k, v) { vol[k] = v; if (!ac) return; if (k === 'music') to(songs, LEVEL.music * v, .03); else { to(sounds, LEVEL.fx * v, .03); to(airs, LEVEL.air * v, .03); } },
-    close() { dead = true; clearInterval(timer); document.removeEventListener('visibilitychange', hush); for (const e of ['pointerup', 'keydown']) document.removeEventListener(e, wake, true); if (ac) ac.close().catch(() => {}); ac = song = air = null; for (const k in packs) delete packs[k]; },
+    close() { dead = true; clearInterval(timer); document.removeEventListener('visibilitychange', hush); for (const e of TAPS) document.removeEventListener(e, wake, true); if (ac) ac.close().catch(() => {}); ac = song = air = null; for (const k in packs) delete packs[k]; },
+    /* what it's doing, for the help to say: a silent game looks the same whatever the reason */
+    get doing() { return !wanted ? 'off' : !ac ? 'waiting' : ac.state !== 'running' ? 'held' : lost ? 'lost' : !packs.fx || !packs.fx.buf ? 'loading' : 'on'; },
     /* for the tests and the measuring */
     get state() { return { on: wanted, ctx: ac ? ac.state : null, song: songId, now: song && ac ? song.now : null, air: air && air.n ? air.id : null, heat, streak, asking, packs: Object.keys(packs).filter(p => packs[p].buf), voices: ac ? voices.filter(v => v.end > now()).map(v => v.name) : [], fix, node: out, ac }; },
   };
@@ -824,7 +828,9 @@ const at = new Map(PICTURES.names.map((n, i) => [n, [i % PICTURES.cols, Math.flo
 const pic = (name, more = '') => { const [x, y] = at.get(name); return `<i class="dp-ico ${more}" style="--x:${x};--y:${y}" aria-hidden="true"></i>`; };
 /* words you can count on: 1 day, 2 days */
 const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
-module.exports = { esc, pic, count, icon: k => pix(ICONS[k]), sheet: PICTURES };
+/* an iPhone's silent mode mutes the game too, so there the words say so. A newer iPad calls itself a Mac, one you can touch */
+const nav = typeof navigator === 'undefined' ? { userAgent: '' } : navigator, apple = (/iPhone|iPod|iPad/.exec(nav.userAgent) || [/Macintosh/.test(nav.userAgent) && nav.maxTouchPoints > 1 ? 'iPad' : ''])[0];
+module.exports = { apple, esc, pic, count, icon: k => pix(ICONS[k]), sheet: PICTURES };
 });
 /* ---- data/words.js ---- */
 def("data/words.js", function(module, require){
@@ -871,7 +877,7 @@ const SHELL = `
 <dialog id="dp-help" aria-labelledby="dp-helpH"><h2 id="dp-helpH">How to play</h2>
   <ul>${HELP.map(([b, t]) => `<li><b>${b}</b>${t[0] === ',' ? '' : ' '}${t}</li>`).join('')}</ul>
   <h3>Eight words</h3><dl>${Object.entries(WORDS).map(([w, t]) => `<div><dt>${w}</dt><dd>${t}</dd></div>`).join('')}</dl>
-  <div id="dp-mix" hidden><h3>Sound</h3>${[['music', 'Music'], ['effects', 'Effects']].map(([k, t]) => `<label class="dp-vol"><span>${t}</span><input type="range" id="dp-${k}" min="0" max="100" step="5"></label>`).join('')}</div>
+  <div id="dp-mix" hidden><h3>Sound</h3>${[['music', 'Music'], ['effects', 'Effects']].map(([k, t]) => `<label class="dp-vol"><span>${t}</span><input type="range" id="dp-${k}" min="0" max="100" step="5"></label>`).join('')}<p id="dp-doing"></p></div>
   <p class="dp-keys">Keys: 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 8 play an instrument, left and right pick a germ, E end turn.</p>
   <button type="button" class="dp-go" id="dp-helpClose">Got it</button></dialog>
 <dialog id="dp-leave" aria-labelledby="dp-leaveH"><h2 id="dp-leaveH">Stop here for now?</h2>
@@ -2230,7 +2236,7 @@ def("ui/screens.js", function(module, require){
 /* The sheets of a night that aren't a question: who's at the door, the way down, what you pick up on it, the quiet stops and the pay;
    and the practice by day. Each one is drawn from the night as it is and only says what was tapped. */
 'use strict';
-const { esc, pic, count } = require("ui/kit.js"), { DEF, say } = require("data/instruments.js"), CHARMS = require("data/charms.js"), ROOMS = require("data/rooms.js"), WORDS = require("data/words.js");
+const { esc, pic, count, apple } = require("ui/kit.js"), { DEF, say } = require("data/instruments.js"), CHARMS = require("data/charms.js"), ROOMS = require("data/rooms.js"), WORDS = require("data/words.js");
 const TRADES = require("data/encounters.js"), KITS = require("data/kits.js"), MOODS = require("data/moods.js"), GERM = require("data/germs.js"), { scene } = require("data/scenes.js"), nights = require("rules/night.js");
 
 const def = c => DEF[c.id][c.up ? 1 : 0];
@@ -2244,7 +2250,7 @@ function gloss(texts) {
   const all = texts.join(' '), on = Object.keys(WORDS).filter(w => new RegExp(`\\b${w}\\b`).test(all)); return on.length ? `<div class="dp-gloss">${on.map(w => `<p><b>${w}</b> ${WORDS[w]}</p>`).join('')}</div>` : '';
 }
 /* the button that starts something. The first time, it also says whether with sound: it's a tap that lets a browser play any */
-const start = (id, t, ask) => ask ? go(id, 'Play with sound') + plain('hush', 'Play quietly') : go(id, t);
+const start = (id, t, ask) => ask ? go(id, 'Play with sound' + (apple ? `<small>Turn off silent mode on your ${apple}</small>` : '')) + plain('hush', 'Play quietly') : go(id, t);
 const health = n => `Timmy has ${n.hp} of ${n.max} health.`;
 /* a button that has to be tapped twice */
 const twice = (b, text, then) => { b.onclick = () => { if (b.dataset.sure) return then(); b.dataset.sure = 1; b.textContent = text; }; };
@@ -2591,6 +2597,8 @@ const total = (s, k) => Object.values(s.purse).reduce((n, p) => n + p[k], 0), sp
 /* never shown below nothing: two devices apart can each spend the same money, and what's earned next makes it up */
 const money = s => Math.max(0, total(s, 'earned') - spent(s));
 
+/* when the game first had sound to ask about. A mute from before that was of the prototype's beeps, so it asks */
+const SOUND = Date.UTC(2026, 11, 23, 18);
 /* the save as the game uses it. store: localStorage. Every change starts from what the device holds now, so two tabs of the
    game don't undo each other. dev: this device's line in the purse, kept beside the save */
 function open(store, now = Date.now) {
@@ -2603,7 +2611,7 @@ function open(store, now = Date.now) {
   return {
     get data() { return s; }, get rev() { return rev; }, take(other) { s = merge(s, other); return change(); },
     get money() { return money(s); }, get level() { return s.best.level; }, get fights() { return total(s, 'fights'); }, get wins() { return total(s, 'wins'); },
-    get rooms() { return Object.keys(s.clinic.rooms).filter(r => Object.hasOwn(ROOMS, r)); }, get sound() { return get('sound', true) !== false; }, get asked() { return get('sound', null) !== null; }, volume(k) { const v = get(k, 1); return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; }, get tonight() { return get('night', null); },
+    get rooms() { return Object.keys(s.clinic.rooms).filter(r => Object.hasOwn(ROOMS, r)); }, get sound() { return get('sound', true) !== false; }, get asked() { return get('sound', null) !== null && s.last.sound.at > SOUND; }, volume(k) { const v = get(k, 1); return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; }, get tonight() { return get('night', null); },
     earn(n) { if (n) mine(p => { p.earned += n; }); }, began() { mine(p => { p.fights++; }); }, won() { mine((p, s) => { p.wins++; s.best.level++; }); },
     buy(room) { const k = room + ':1', c = ROOMS[room].cost; change(); if (s.bought[k] !== undefined || money(s) < c) return false; change(s => { s.bought[k] = c; }); return true; },
     /* what only grows: is it there, how far it is, and more of it */
@@ -2799,7 +2807,7 @@ def("main.js", function(module, require){
    game (widget/hub.js needArcade): the questions, the question card and the one path an answer is recorded by. */
 'use strict';
 const world = require("world/index.js"), player = require("sound/player.js"), openPage = require("ui/page.js"), acting = require("act.js");
-const sheet = require("ui/question.js"), hands = require("ui/hand.js"), screens = require("ui/screens.js"), { icon } = require("ui/kit.js");
+const sheet = require("ui/question.js"), hands = require("ui/hand.js"), screens = require("ui/screens.js"), { icon, apple } = require("ui/kit.js");
 const rules = require("rules/fight.js"), nights = require("rules/night.js"), queue = require("learn/queue.js"), bankOf = require("learn/bank.js"), saves = require("save.js"), tonight = require("rules/tonight.js"), server = require("server.js");
 const { DEF } = require("data/instruments.js"), { LESSONS, taught, FOUND } = require("data/lessons.js"), GERM = require("data/germs.js"), MOODS = require("data/moods.js"), ROOMS = require("data/rooms.js"), { unitsOf, gaps } = require("data/regions.js"), { scene: sceneOf } = require("data/scenes.js"), { STORY, FACES } = require("data/story.js"), { HEALED } = require("world/looks.js");
 const ID = 'deep-pocket', REGION = 'gumwood', TALE = 'story:' + REGION, FLOWERS = 'flowers:' + REGION, PATIENT = STORY[REGION];
@@ -3050,7 +3058,11 @@ module.exports = function open(root, engine, url) {
   for (const k of ['music', 'effects']) { $(k).value = save.volume(k) * 100; $(k).oninput = () => sound.volume(k, $(k).value / 100); $(k).onchange = () => { save.setVolume(k, $(k).value / 100); sound.play('right', 1); }; }
   /* from its top: the button it would open on is at the end */
   const dialog = id => { $(id).showModal(); $(id).scrollTop = 0; };
-  $('helpBtn').onclick = () => dialog('help'); $('helpClose').onclick = () => $('help').close(); $('end').onclick = endTurn; page.onAim = aim;
+  /* why it's quiet, if it is: the game can't know about an iPhone's silent mode, only say so */
+  const DOING = { off: 'Sound is off. The speaker button at the top turns it on.', waiting: 'The sound starts with your next tap.', held: 'Your browser is holding the sound back. Tap anywhere to start it.', loading: 'Getting the sound…', lost: 'Some of the sound didn’t download. It keeps trying by itself.',
+    on: `Sound is playing. Hear nothing? ${apple ? `Turn off silent mode on your ${apple}, and turn` : 'Check that this tab isn’t muted, and turn'} the volume up.` };
+  const doing = () => { const t = DOING[sound.doing]; if ($('doing').textContent !== t) $('doing').textContent = t; if ($('help').open && !closed) setTimeout(doing, 500); };
+  $('helpBtn').onclick = () => { dialog('help'); if (sound.here) doing(); }; $('helpClose').onclick = () => $('help').close(); $('end').onclick = endTurn; page.onAim = aim;
   $('bagBtn').onclick = () => { $('bagIn').innerHTML = screens.bag(n, number, given); dialog('bag'); }; $('bagClose').onclick = () => $('bag').close();
   $('aboutBtn').onclick = () => { if (!S) return; $('aboutIn').innerHTML = screens.about(S.foes[scene.show.at]); dialog('about'); }; $('aboutClose').onclick = () => $('about').close();
   /* a [data-back] tap is the hub's: it closes the game and shows the arcade again */

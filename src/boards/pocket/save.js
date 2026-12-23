@@ -74,6 +74,8 @@ const total = (s, k) => Object.values(s.purse).reduce((n, p) => n + p[k], 0), sp
 /* never shown below nothing: two devices apart can each spend the same money, and what's earned next makes it up */
 const money = s => Math.max(0, total(s, 'earned') - spent(s));
 
+/* when the game first had sound to ask about. A mute from before that was of the prototype's beeps, so it asks */
+const SOUND = Date.UTC(2026, 11, 23, 18);
 /* the save as the game uses it. store: localStorage. Every change starts from what the device holds now, so two tabs of the
    game don't undo each other. dev: this device's line in the purse, kept beside the save */
 function open(store, now = Date.now) {
@@ -86,7 +88,7 @@ function open(store, now = Date.now) {
   return {
     get data() { return s; }, get rev() { return rev; }, take(other) { s = merge(s, other); return change(); },
     get money() { return money(s); }, get level() { return s.best.level; }, get fights() { return total(s, 'fights'); }, get wins() { return total(s, 'wins'); },
-    get rooms() { return Object.keys(s.clinic.rooms).filter(r => Object.hasOwn(ROOMS, r)); }, get sound() { return get('sound', true) !== false; }, get asked() { return get('sound', null) !== null; }, volume(k) { const v = get(k, 1); return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; }, get tonight() { return get('night', null); },
+    get rooms() { return Object.keys(s.clinic.rooms).filter(r => Object.hasOwn(ROOMS, r)); }, get sound() { return get('sound', true) !== false; }, get asked() { return get('sound', null) !== null && s.last.sound.at > SOUND; }, volume(k) { const v = get(k, 1); return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; }, get tonight() { return get('night', null); },
     earn(n) { if (n) mine(p => { p.earned += n; }); }, began() { mine(p => { p.fights++; }); }, won() { mine((p, s) => { p.wins++; s.best.level++; }); },
     buy(room) { const k = room + ':1', c = ROOMS[room].cost; change(); if (s.bought[k] !== undefined || money(s) < c) return false; change(s => { s.bought[k] = c; }); return true; },
     /* what only grows: is it there, how far it is, and more of it */
