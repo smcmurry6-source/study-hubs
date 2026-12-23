@@ -94,6 +94,7 @@ function hands(p, events, check) {
     if (at === 'question') { await check(stop === 'encounter' ? 'riddle' : 'question'); await answer(n % 3 > 0, right(n), n % 2 === 0); return true; }
     if (at === 'verdict') { await check('verdict'); await p.locator('#dp-panel .dp-go').click(); await p.waitForFunction(() => window.game.phase !== 'verdict'); return true; }
     if (at === 'play') { await check(s.night.fight.foes.filter(f => !f.down).length > 1 ? 'cards-many' : 'cards'); await cards(); return true; }
+    if (at === 'talk') { await check('talk'); await p.waitForTimeout(400); if (n % 2) await p.click('#dp-skipTalk'); else for (let i = 0; i < 8 && await p.evaluate(() => window.game.phase === 'talk'); i++) await p.keyboard.press('Enter'); await moved(); return true; }
     await check(at); const big = p.locator('#dp-panel .dp-big:not(:disabled)');
     if (at === 'path') { const ways = N.ways(s.night), kinds = ways.map(k => s.night.path.stops[s.night.at + 1][k].kind), k = Math.max(0, ['camp', 'encounter', 'peddler', 'germ'].map(x => kinds.indexOf(x)).find(i => i > -1) ?? 0); await p.locator(`[data-stop="${s.night.at + 1}:${ways[k]}"]`).click(); await p.locator('#dp-goThere').dblclick({ delay: 1 }).catch(() => {}); await moved(); }
     else if (at === 'pick' || at === 'charm') { await big.first().click(); await moved(); }
@@ -133,15 +134,18 @@ async function walk(browser, { width, height, still, dark }) {
     await p.click('#dp-exit'); await p.click('#dp-leave [data-back]'); await p.waitForSelector('[data-game="deep-pocket"]'); await p.click('[data-game="deep-pocket"]'); await p.waitForSelector('#dp-give'); await p.waitForTimeout(400); await p.click('#dp-give'); await p.click('#dp-give'); await p.waitForSelector('#dp-down'); assert.equal(await p.evaluate(() => window.game.save.money), 25);
     const had = await p.evaluate(ids => ids.map(i => JSON.parse(localStorage['boards-state-v1']).seen[i].n), events.map(e => e.qid)); assert.deepEqual(had, [1, 1]);
     // nights to the end, until Today's set is done
-    let wins = 0, played = 0; for (let g = 0; g < 5; g++) {
+    let wins = 0, played = 0, told = 0; for (let g = 0; g < 5; g++) {
       if (await p.evaluate(() => window.game.phase === 'practice')) await p.click('#dp-next'); await phase(p, 'title'); await fast();
       const was = await p.evaluate(() => ({ money: window.game.save.money, wins: window.game.save.wins })); await p.waitForTimeout(400); await p.click('#dp-down'); await night(n => n !== 2); played++; await check('pay');
       const e = await p.evaluate(() => ({ won: window.game.ended.won, total: window.game.ended.pay.total, money: window.game.save.money, wins: window.game.save.wins, left: window.game.save.tonight })); assert.equal(e.money, was.money + e.total, 'the night is paid once'); assert.equal(e.wins, was.wins + (e.won ? 1 : 0)); assert.equal(e.left, null, 'a finished night is gone from the save'); if (e.won) wins++;
-      await p.waitForTimeout(400); await p.locator('#dp-panel .dp-go').click(); await phase(p, 'practice', 'title'); if (await p.evaluate(() => window.game.phase === 'title')) continue; await check('practice');
+      await p.waitForTimeout(400); await p.locator('#dp-panel .dp-go').click(); await phase(p, 'practice', 'title', 'talk');
+      // the end of the night's story: closing the game on it tells it again, once
+      if (await p.evaluate(() => window.game.phase === 'talk')) { await check('talk-after'); if (!told++) { await p.reload(); await phase(p, 'talk'); } await p.waitForTimeout(400); await p.click('#dp-skipTalk'); await phase(p, 'practice', 'title'); await fast(); }
+      if (await p.evaluate(() => window.game.phase === 'title')) continue; await check('practice');
       const room = p.locator('.dp-game [data-room]:not(:disabled)').first(); if (await room.count()) { const n = await p.evaluate(() => window.game.save.rooms.length); await p.waitForTimeout(400); await room.click(); await p.waitForFunction(n => window.game.save.rooms.length > n && window.game.phase === 'practice', n); await check('built'); }
       if ((await set()).done && wins && looked.has('path')) break;
     }
-    assert.ok(wins, 'a night is won'); assert.ok(looked.has('path') && looked.has('pick'), 'a night with a path was played');
+    assert.ok(wins, 'a night is won'); assert.ok(looked.has('path') && looked.has('pick'), 'a night with a path was played'); assert.ok(looked.has('talk'), 'Marlo came by');
     const today = await set(); assert.equal(today.done, true, 'Today’s set is done in the game'); assert.ok(!events.some(e => e.qid === first), 'the one answered in the bank is not asked again');
     today.items.forEach(i => assert.ok(i.id === first || events.some(e => e.qid === i.id)));
     assert.equal(await p.evaluate(() => Object.values(JSON.parse(localStorage['boards-state-v1']).seen).reduce((n, a) => n + a.n, 0)), events.length + 1, 'the hub holds every answer once');

@@ -5,7 +5,7 @@
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const root = path.join(__dirname, '../..'), data = f => require(path.join(root, 'src/boards/pocket/data', f)), { eq, ok } = { eq: assert.deepEqual, ok: assert.ok }, keys = Object.keys;
 const { INSTRUMENTS, DEF, FAMILIES, BAG, say } = data('instruments.js'), CHARMS = data('charms.js'), KITS = data('kits.js'), MOODS = data('moods.js'), TRADES = data('encounters.js'), ROOMS = data('rooms.js'), NIGHT_ROOMS = data('night-rooms.js'), WORDS = data('words.js');
-const { GERMS, PARTS, FIRST } = data('germs.js'), { REGIONS } = data('regions.js'), { LESSONS, FOUND } = data('lessons.js'), PICTURES = data('pictures.js'), pictured = new Set(PICTURES.names);
+const { GERMS, PARTS, FIRST } = data('germs.js'), { REGIONS } = data('regions.js'), { LESSONS, FOUND } = data('lessons.js'), PICTURES = data('pictures.js'), { SCENES } = data('scenes.js'), { STORY, FACES } = data('story.js'), LOOKS = require(path.join(root, 'src/boards/pocket/world/looks.js')).LOOKS, DRAWN = Object.assign({}, ...Object.values(require(path.join(root, 'src/boards/pocket/world/atlas.js')).sheets).map(x => x.s)), pictured = new Set(PICTURES.names);
 /* a sentence a player reads: it starts with a capital, a number or a quotation, ends properly, and has nothing left to fill in */
 const line = (t, where, most = 130) => { ok(typeof t === 'string' && /^[A-Z0-9“]/.test(t) && /[.?!”]$/.test(t), `${where}: ${t}`); ok(t.length <= most, `${where} is ${t.length} letters long`); ok(!/[{}<>]|undefined|NaN|\bnull\b/.test(t), `${where}: ${t}`); ok(!/'|"/.test(t), `${where} has a straight quotation mark`); };
 const name = (t, where) => ok(typeof t === 'string' && t.length > 2 && t.length < 24, `${where}: ${t}`);
@@ -35,4 +35,32 @@ test('one new idea a night: the lessons come in order, short, and no two on the 
 test('every germ is whole, and the five in each region fill its places', () => {
   const all = { ...GERMS, ...PARTS }; for (const id in all) { const g = all[id]; name(g.name, id); if (g.habit) line(g.habit, id); else ok(all[g.of], id); ok(g.hp > 0 && Number.isFinite(g.tartar) && g.moves.length > 1, id); g.moves.forEach(m => { ok(m.id && m.dmg >= 0 && m.hits >= 0, `${id} ${m.id}`); name(m.name, `${id} ${m.id}`); }); (g.parts || []).forEach(p => ok(PARTS[p], p)); }
   for (const r of REGIONS) { const own = Object.values(GERMS).filter(g => g.region === r.id).map(g => g.role).sort(); eq(own, ['boss', 'small', 'small', 'small', 'tough'], r.id); } ok(GERMS[FIRST.id]);
+});
+/* a finished region: drawn, with its own people, and its story (docs/boards/game/ART_AND_SOUND.md, "The recipe for a region") */
+test('everyone in a region with its own scenes is drawn: the germs, the ones that come with them, and whoever you meet', () => {
+  const drawn = new Set(keys(DRAWN)); for (const r in SCENES) {
+    for (const [id, g] of Object.entries({ ...GERMS, ...PARTS })) if ((g.region || (GERMS[g.of] || {}).region) === r) { ok(LOOKS[id], `${id} has a look`); if (LOOKS[id].sheet) ok(drawn.has(LOOKS[id].sheet), `${id}: ${LOOKS[id].sheet}`); if (g.hello) line(g.hello, id, 48); if (LOOKS[id].moves) for (const m of g.moves.concat(g.extra || [])) ok(LOOKS[id].moves[m.id] || m.tartar || m.hits, `${id} ${m.id}`); }
+    ok(Object.values(GERMS).filter(g => g.region === r).every(g => g.hello), `each of the five in ${r} says hello`); SCENES[r].forEach(s => ok(drawn.has(s.sprite), s.sprite));
+  }
+});
+test('five people to meet in a region, each with trades of their own words, true to what the trade does', () => {
+  const ids = Object.values(SCENES).flat().map(s => s.id); eq(new Set(ids).size, ids.length);
+  for (const r in SCENES) { eq(SCENES[r].length, 5, r); ok(SCENES[r].some(s => s.offers.filter(id => !TRADES[id].after).length > 1), `${r}: someone to meet on the second night`); ok(keys(TRADES).every(id => SCENES[r].some(s => s.offers.includes(id))), `${r} has every trade`);
+    for (const s of SCENES[r]) {
+      ok(s.name.length < 28, s.id); line(s.says, s.id, 100); eq(s.offers.length, 3, s.id); eq(keys(s.as).sort(), s.offers.slice().sort(), s.id); ok(!!s.asks === s.offers.includes('riddle'), s.id); if (s.asks) name(s.asks.slice(0, 20), s.id);
+      for (const id of s.offers) { const t = TRADES[id]; ok(t, id); name(s.as[id].name, `${s.id} ${id}`); if (s.as[id].text) { line(s.as[id].text, `${s.id} ${id}`); eq(s.as[id].text.match(/\d+/g), t.text.match(/\d+/g), `${s.id} ${id}: the same numbers`); } (id === 'riddle' ? ['right', 'wrong'] : [id]).forEach(k => line(s.bye[k], `${s.id} ${k}`, 48)); }
+      line(s.bye.no, s.id, 48);
+    } }
+});
+test('the story is told in two to six lines at a time, and nobody is more than 45 seconds from a question', () => {
+  for (const r in STORY) {
+    const s = STORY[r]; name(s.name, r); line(s.what, r); eq(s.nights.length, 3, r); const frames = DRAWN[s.who].f.length;
+    s.nights.forEach((n, i) => { eq(keys(n), ['before', 'after']); for (const when in n) { const l = n[when], at = `${r} ${i + 1} ${when}`; ok(l.length >= 2 && l.length <= 6, at); l.forEach(([who, face, words]) => { ok([s.who, 'you', null].includes(who), at); ok(FACES[face] && FACES[face].every(f => f < frames), `${at}: ${face}`); line(words, at); });
+      ok(l.map(x => x[2]).join(' ').split(' ').length <= 110, `${at} is ${l.map(x => x[2]).join(' ').split(' ').length} words`); } });
+  }
+});
+test('each sheet is two pictures, the shape half the size and three across, and a region is under 700 KB', () => {
+  const { sheets } = require(path.join(root, 'src/boards/pocket/world/atlas.js')), at = n => `hubs/boards/game/${n}.webp`, size = n => fs.statSync(path.join(root, at(n))).size;
+  for (const n in sheets) { const { w, h } = sheets[n]; eq(webp(at(n)), [w, h], n); eq(webp(at(n + '-shape')), [w / 2 * 3, h / 2], n); }
+  const kb = ['burrow', 'gumwood'].reduce((a, n) => a + size(n) + size(n + '-shape'), 0) / 1024; ok(kb <= 700, `Gumwood is ${Math.round(kb)} KB`);
 });
