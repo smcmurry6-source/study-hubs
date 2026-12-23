@@ -39,7 +39,7 @@ module.exports = {
  // the practice's outdoors (world/yard.js). 80 and 81 the lawn in spring, 82 and 83 in summer, 84 and 85 in fall; 86 blossom and 87 the deeper of it; 88 orange, 89 red, 90 yellow and 91 brown leaves; 92 summer leaves and 93 their light; 94 the sea by day, 95 ice; 96 a wet street; 97 a window by day and 98 at dusk
  80:['#163a3c','#235c49','#3b8550','#63ab55','#93cb62','#bfe27c','#e2f3a4','#fafbd4'],81:['#15383f','#20574c','#357d54','#58a259','#86c365','#b2dc7c','#dbf0a2','#f8fad2'],
  82:['#11333b','#1a5046','#2b744b','#489550','#72b356','#a1cd67','#d0e58c','#f4f7c4'],83:['#10313c','#184c48','#286e4d','#428f52','#6aad58','#98c868','#c8e08a','#f1f5c0'],
- 84:['#2a2b3a','#47463f','#6c6a43','#949048','#b9b057','#d8cc74','#f0e6a0','#fffad4'],85:['#30283a','#524040','#7c5f44','#a58449','#c8a658','#e3c676','#f6e3a4','#fffad8'],
+ 84:['#1f2f3c','#36503f','#5c7542','#8a9a47','#b5b752','#d8d06e','#f0e79c','#fffad4'],85:['#2a2f3a','#4a4e40','#767043','#a39447','#c9b354','#e5cf74','#f7e6a2','#fffad8'],
  86:['#5a2a58','#8a4474','#bb678f','#e08fa9','#f7b7c1','#ffd6d6','#ffece6','#ffffff'],87:['#4c1c50','#7c3068','#b04a80','#d86c94','#f293ab','#ffbcc4','#ffdcd8','#fff6ee'],
  88:['#45183a','#772d3c','#ad4b39','#db7038','#f59a48','#ffc168','#ffe296','#fff7cc'],89:['#3a1236','#681e3e','#9c2f40','#cb4a42','#ea7150','#fb9f6e','#ffcb99','#ffefcc'],90:['#4a2a3a','#7e4e3c','#b27c3c','#dea944','#f7cf5c','#ffe883','#fff6b4','#fffde0'],91:['#2e1a30','#50303a','#7a4c40','#a26c4a','#c59159','#deb574','#f2d69c','#fff2cc'],
  92:['#0f2f38','#174b44','#246c49','#3b8c4c','#62aa50','#94c75c','#c7e07e','#f0f4b8'],93:['#134040','#1e6048','#32844c','#54a44e','#82c258','#b2da6c','#dcee96','#f8f9cc'],

@@ -4,12 +4,12 @@
 'use strict';
 const Engine = require('./engine.js'), ART = require('./atlas.js');
 const { clamp, lerp, rand, EASE } = require('./kit.js');
-const sparks = require('./sparks.js'), burrow = require('./burrow.js'), clinic = require('./clinic.js');
+const sparks = require('./sparks.js'), burrow = require('./burrow.js'), clinic = require('./clinic.js'), seasons = require('../data/seasons.js');
 
 /* o: { canvas, root (the box the game fills), url(file), onLost() } */
 module.exports = async function open(o) {
   const cv = o.canvas, root = o.root, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const V = { s: 3, ax: 160, ay: 160, x: 10, y: 0, ts: 3, tax: 160, tay: 160, tx: 10, ty: 0, dpr: 1, snap: true };
+  const V = { s: 3, ax: 160, ay: 160, x: 10, y: 0, ts: 3, tax: 160, tay: 160, tx: 10, ty: 0, dpr: 1, snap: true, near: 1, wide: false };
   const w = { E: null, V, calm, area: null, pace: 1, stopT: 0, shakeK: 0, flash: 0, flashC: [1, .97, .85], ab: 0, punch: 0, time: 0, span: null };
   let mode = 'fight', last = 0, drawn = 0, owed = 0, tweens = [], raf = 0, closed = false, W = 1, H = 1;
   const ticks = [], timers = new Set(), art = {};
@@ -21,15 +21,17 @@ module.exports = async function open(o) {
   w.shake = k => { w.shakeK = Math.max(w.shakeK, calm ? 0 : k); };
   /* a sound from somewhere in the scene, `late` milliseconds from now: onsound is the page's (main.js) */
   w.sfx = (name, x = V.x, late = 0) => { if (api.onsound && !closed) api.onsound(name, clamp((x - V.x) / 170, -1, 1), late / 1000 / w.pace); };
+  /* the day and the hour. o.when: another one, for the play link's switch and the tests */
+  w.when = () => ({ ...seasons.now(), ...(o.when && o.when()) }); w.ramps = ART.ramps;
   w.home = home;
   Object.assign(w, sparks(w));
 
   /* ---------- the camera ---------- */
-  function home() { if (mode === 'fight') { V.tx = w.span ? w.span.x : 10; V.ty = 0; } else { V.tx = 30; V.ty = 34; } }
+  function home() { if (mode === 'fight') { V.tx = w.span ? w.span.x : 10; V.ty = 0; } else { V.tx = 30; V.ty = 38; } V.near = 1; }
   function frameUp(hard) {
     const a = w.area || { x: 0, y: 0, w: W, h: H }, fight = mode === 'fight';
-    let s = fight ? Math.min(a.w / ((a.w < 500 ? 212 : 238) + (w.span ? w.span.more : 0)), a.h / 156) : Math.min(a.w / (a.w < 500 ? 300 : 326), a.h / 186);
-    s = clamp(s, fight ? 1.15 : .95, 3.4); if (!fight && V.close) s = Math.min(4, s * V.close); s = Math.max(s, W / 760);
+    let s = fight ? Math.min(a.w / ((a.w < 500 ? 212 : 238) + (w.span ? w.span.more : 0)), a.h / 156) : Math.min(a.w / (a.w < 500 ? 300 : 326), a.h / (V.wide ? 232 : 186));
+    s = clamp(s, fight ? 1.15 : .95, 3.4); if (!fight) s = clamp(s * V.near, .9, 5); if (!fight && V.close) s = Math.min(4, s * V.close); s = Math.max(s, W / 760);
     V.ts = s; V.tax = (a.x + a.w / 2) / s; V.tay = fight ? Math.min((a.y + a.h) / s - 17, (a.y + a.h / 2) / s + 66) : (a.y + a.h / 2) / s;
     if (hard) { V.s = V.ts; V.ax = V.tax; V.ay = V.tay; V.x = V.tx; V.y = V.ty; }
   }
@@ -61,6 +63,7 @@ module.exports = async function open(o) {
     // whole-pixel drawing, with the leftover fraction of the camera handled when it's scaled up, so scrolling stays smooth
     const fx = V.ax - V.x, fy = mode === 'fight' ? V.ay + V.y : V.ay - V.y, rx = Math.floor(fx) - fx, ry = Math.floor(fy) - fy, k0 = [V.ax, V.ay, V.y];
     V.ax += rx + 1; V.ay += ry + 1; V.top = V.ay; w.E.begin(Math.ceil(W / V.s) + 3, Math.ceil(H / V.s) + 3);
+    if (mode !== 'fight' && K.sky().s.name !== dressing) season();
     let env; if (mode === 'fight') env = B.drawFight(dt); else { const y = V.y; V.y = -y; env = K.drawPractice(dt); V.y = y; }
     [V.ax, V.ay, V.y] = k0;
     const c = mode === 'fight' ? view({ x: B.middle(), y: 40 }) : { x: V.ax * V.s, y: V.ay * V.s };
@@ -69,11 +72,19 @@ module.exports = async function open(o) {
   }
 
   const B = burrow(w), K = clinic(w);
+  /* the season's own sheet, and the yard's: only the one it is. Without them the practice is still there, on a plain lawn */
+  let dressing = null, glance = 0;
+  function season() { const n = K.sky().s.name; if (dressing !== n) { dressing = n; w.E.use(n); } return Promise.all(['yard', n].map(x => w.E.load(x))).then(() => { if (dressing === n) w.E.use(n); }, () => { dressing = null; }); }
   const api = {
-    art, ...B.api,
+    season, get sky() { return K.sky(); }, art, ...B.api,
     showRooms: K.showRooms, build: K.build, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
     project: p => view(p), settle: p => view(p, true), free(r) { w.area = r; },
-    scene(m) { if (m === mode) return; mode = m; w.E.use(m === 'fight' ? 'gumwood' : 'people'); w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
+    /* looking around the practice: by so many of the page's pixels, so much closer, and what's there. A tap or a drag ends the look at the street */
+    pan(dx, dy) { glance = 0; V.tx = clamp(V.tx - dx / V.s, -170, 270); V.ty = clamp(V.ty - dy / V.s, -60, 190); V.x = V.tx; V.y = V.ty; }, zoom(k) { glance = 0; V.near = clamp(V.near * k, .7, 2.4); }, spot: (x, y) => K.spot(x / V.s - V.ax + V.x, y / V.s - V.ay + V.y),
+    wide(on) { V.wide = on; if (!on) { glance = 0; home(); } },
+    /* the first visit of a season: one look at the street, then back */
+    glance() { if (calm) return; const g = glance = {}, [x, y] = K.street(); V.tx = x; V.ty = y; V.near = 1.25; w.wait(3400).then(() => { if (glance === g && mode !== 'fight') { glance = 0; home(); } }); },
+    scene(m) { if (m === mode) return; mode = m; w.E.use(m === 'fight' ? 'gumwood' : 'people'); if (m !== 'fight') season(); w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
     tick(f) { ticks.push(f); }, setSpeed(s) { w.pace = s; },
     close() {
       if (closed) return; closed = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers.clear(); tweens = []; sized.disconnect();

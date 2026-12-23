@@ -371,5 +371,20 @@ html:has(.dp-game) .hx-toast{pointer-events:none}html:has(.dp-game) .hx-toast :i
   .dp-game .dp-lock{min-height:44px;padding:5px 8px 6px}.dp-game .dp-go{min-height:44px;padding:6px 10px 7px}.dp-game .dp-foot{padding:7px 12px 10px}.dp-game .dp-verdict{padding:7px 14px 8px;font-size:26px}
   .dp-game .dp-sheet h1.dp-logo{font-size:52px}
   /* the sheet takes the corner the buttons are in, so they move under the scene */
-  .dp-game:is(.dp-held,:not([data-phase=play],[data-phase=act])) #dp-tools{top:auto;right:auto;left:14px;bottom:14px}
+  .dp-game:is(.dp-held,:not([data-phase=play],[data-phase=act],[data-phase=home])) #dp-tools{top:auto;right:auto;left:14px;bottom:14px}
 }
+
+/* the practice with nothing over it: the day and the money, and the three things there are to do */
+.dp-game[data-phase=home] #dp-view{cursor:grab;touch-action:none}.dp-game[data-phase=home] #dp-view:active{cursor:grabbing}
+.dp-game #dp-now{position:absolute;z-index:3;top:13px;left:16px;display:flex;align-items:center;gap:12px;min-height:44px;margin:0;padding:4px 14px 6px;background:var(--dark);color:#fff1d6;font:400 23px/1 var(--pix);pointer-events:none}.dp-game #dp-now b{font:400 30px/1 var(--pix);color:var(--amber)}
+.dp-game #dp-now[hidden],.dp-game #dp-home[hidden]{display:none}
+.dp-game #dp-home{position:absolute;z-index:3;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,320px) minmax(0,220px) minmax(0,220px);justify-content:center;align-items:end;gap:18px;padding:0 20px calc(20px + env(safe-area-inset-bottom));pointer-events:none}
+.dp-game #dp-home button{pointer-events:auto;position:relative;margin:0;min-height:66px;padding:8px 14px 10px;text-align:center;text-decoration:none;font:400 28px/1 var(--pix)}
+.dp-game #dp-home small{display:block;margin-top:5px;font:700 14px/1.2 var(--read);opacity:1}
+.dp-game #dp-home .dp-plain{--c:var(--dark);background:var(--paper);color:var(--ink);border-bottom:5px solid var(--line);box-shadow:-3px 0 0 var(--c),3px 0 0 var(--c),0 -3px 0 var(--c),0 3px 0 var(--c)}.dp-game #dp-home .dp-plain small{color:var(--soft)}
+.dp-game #dp-home .dp-plain:active{transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}
+@media(hover:hover){.dp-game #dp-home .dp-plain:hover{background:#fff}}
+.dp-game #dp-home i{position:absolute;right:-8px;top:-12px;min-width:30px;height:30px;padding:3px 6px 0;background:var(--coral);color:#fff;font:400 24px/1 var(--pix);box-shadow:-3px 0 0 var(--dark),3px 0 0 var(--dark),0 -3px 0 var(--dark),0 3px 0 var(--dark)}
+@media(max-width:680px){.dp-game #dp-home{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:0 14px calc(16px + env(safe-area-inset-bottom))}.dp-game #dp-home button:first-child{grid-column:1/-1}.dp-game #dp-home button{min-height:60px;padding:7px 8px 9px;font-size:26px}}
+@media(max-width:360px){.dp-game #dp-now{left:11px;gap:9px;padding:4px 10px 6px;font-size:20px}.dp-game #dp-now b{font-size:26px}}
+@media(max-height:500px){.dp-game #dp-home{padding-bottom:12px;gap:14px}.dp-game #dp-home button{min-height:52px;font-size:24px;padding:5px 10px 7px}.dp-game #dp-home small{margin-top:2px;font-size:13px}}

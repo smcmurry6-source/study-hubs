@@ -32,7 +32,7 @@ void model(vec3 p){vec3 q=p;
 #elif WHAT==10
   leafy(q,32.,0.);
 #elif WHAT==11
-  {vec2 g=q.xz/4.6,c=floor(g),f=(fract(g)-.5)*4.6;float h=h21(c),k=length(q.xz)/31.;vec3 v=vec3(f.x+2.*(h-.5),q.y,f.y+1.5*(h21(c+3.)-.5));if(k<1.&&h>.5+k*.35){float t=.7+h*.8;A(ell(v-vec3(.4,.2,.5),vec3(1.9,.7,1.5))*.8,LEAF,.02);A(ell(v-vec3(0,t+.4,0),vec3(1.35,.7,1.35))*.8,h>.86?CORAL:h>.74?AMBERG:WHITE,h>.86?.1:-.08);A(sph(v-vec3(0,t+.9,0),.55)*.8,AMBERG,.1);}else A(1.2,LEAF);}
+  {vec2 g=q.xz/4.6,c=floor(g),f=(fract(g)-.5)*4.6;float h=h21(c),k=length(q.xz)/31.;vec3 v=vec3(f.x+2.*(h-.5),q.y,f.y+1.5*(h21(c+3.)-.5));if(k<1.&&h>.5+k*.35){float t=.7+h*.8;A(ell(v-vec3(.4,.2,.5),vec3(1.9,.7,1.5))*.8,LEAF,.02);A(ell(v-vec3(0,t+.4,0),vec3(1.35,.7,1.35))*.8,h>.95?CORAL:h>.9?AMBERG:WHITE,h>.95?.1:.05);A(sph(v-vec3(0,t+.9,0),.55)*.8,AMBERG,.1);}else A(1.2,LEAF);}
 #elif WHAT==12
   // the coat rack: coats, raincoats, sun hats, scarves
   A(cylY(q-vec3(0,.8,0),5.,.6)-.4,WOODD);A(cap(q,vec3(0,0,0),vec3(0,31,0),1.),WOODD,.08);A(sph(q-vec3(0,32.4,0),1.7),BRASS,.2);for(float i=0.;i<4.;i++){float a=i*1.571+.4;vec3 h=vec3(cos(a)*4.6,28.6,sin(a)*4.6);A(cap(q,vec3(0,26.6,0),h,.6),WOODD,.12);vec3 v=q-h;float k=P[0];v.xz=rot(a-1.571)*v.xz;

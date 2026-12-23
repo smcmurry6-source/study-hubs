@@ -28,6 +28,8 @@ const SHELL = `
   <p id="dp-hint"></p>
   <div id="dp-row"><div id="dp-energy"></div><div id="dp-hand"></div><button id="dp-end" type="button">End turn</button></div>
 </section>
+<nav id="dp-home" aria-label="Your practice" hidden></nav>
+<p id="dp-now" hidden></p>
 <div id="dp-tools"><button id="dp-bagBtn" type="button" aria-label="Your bag" hidden>${icon('bag')}</button><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-helpBtn" type="button" aria-label="How to play">?</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('close')}</button></div>
 <dialog id="dp-help" aria-labelledby="dp-helpH"><h2 id="dp-helpH">How to play</h2>
   <ul>${HELP.map(([b, t]) => `<li><b>${b}</b>${t[0] === ',' ? '' : ' '}${t}</li>`).join('')}</ul>
@@ -56,10 +58,11 @@ module.exports = function page(root, icons) {
     const top = hd.hidden ? (wide() ? 0 : 56) : hd.getBoundingClientRect().bottom - el.getBoundingClientRect().top - (wide() ? 40 : 0), r = { x: 0, y: top, w, h: h - top };
     if (!pn.hidden) { if (wide()) r.w = Math.max(260, w - pn.offsetWidth - 16); else r.h = Math.max(120, h - pn.offsetHeight - 8 - top); }
     else if (!pl.hidden) r.h = Math.max(150, h - pl.offsetHeight - top + (wide() ? 26 : 0));
+    if (!$('home').hidden) r.h = Math.max(150, h - $('home').offsetHeight - top - (wide() ? 0 : 6));
     W.free(r); Object.assign($('shout').style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h * .7 + 'px' });
     follow();   // out from under a sheet at once, not when the scene is next drawn
   }
-  watch.observe($('panel')); watch.observe($('play'));
+  watch.observe($('panel')); watch.observe($('play')); watch.observe($('home'));
 
   let held = 0;
   /* the sheet stays up, but it's done with: nothing on it can be tapped */
@@ -68,7 +71,14 @@ module.exports = function page(root, icons) {
     const p = $('panel'); p.hidden = true; p.classList.remove('dp-turn'); hold(false); p.innerHTML = '<div class="dp-sheet">' + html + '</div>'; if (label) p.setAttribute('aria-label', label); else p.removeAttribute('aria-label');
     // a double tap on a button would land its second tap on whatever this sheet has there
     p.style.pointerEvents = 'none'; clearTimeout(held); held = setTimeout(() => { p.style.pointerEvents = ''; }, 350);
-    void p.offsetWidth; p.hidden = false; $('play').hidden = true; p.focus({ preventScroll: true }); layout(); return p;
+    void p.offsetWidth; p.hidden = false; $('play').hidden = $('home').hidden = $('now').hidden = true; p.focus({ preventScroll: true }); layout(); return p;
+  }
+
+  /* the practice with nothing over it. now: the day and the money. list: [{ id, name, more, n (how many wait), go }], the first one big */
+  function home(now, list) {
+    $('panel').hidden = $('play').hidden = true; hold(false); $('now').innerHTML = `<span>${esc(now.day)}</span><b>$${now.money}</b>`; const nav = $('home'), had = nav.contains(document.activeElement) && document.activeElement.id;
+    nav.innerHTML = list.map((b, i) => `<button type="button" id="dp-${b.id}" class="${i ? 'dp-plain' : 'dp-go'}"><span>${esc(b.name)}</span><small>${esc(b.more)}</small>${b.n ? `<i>${b.n}</i>` : ''}</button>`).join(''); list.forEach(b => { $(b.id).onclick = b.go; });
+    nav.hidden = $('now').hidden = false; if (had && $(had.slice(3))) $(had.slice(3)).focus({ preventScroll: true }); else if (!nav.contains(document.activeElement)) el.focus({ preventScroll: true }); layout();
   }
 
   /* ---------- the health bars and tags ---------- */
@@ -136,9 +146,9 @@ module.exports = function page(root, icons) {
   const say = t => { $('said').textContent = t; };
 
   return {
-    el, $, all, wide, layout, sheet, hold, hud, jolt, intents, quiet, bubble, popup, shout, say, up, told,
+    el, $, all, wide, layout, sheet, home, hold, hud, jolt, intents, quiet, bubble, popup, shout, say, up, told,
     set onAim(f) { onAim = f; },
-    phase(p) { el.dataset.phase = p; layout(); },
+    phase(p) { el.dataset.phase = p; if (p !== 'home') $('home').hidden = $('now').hidden = true; layout(); },
     world(world) { W = world; W.onresize = layout; W.tick(follow); layout(); },
     close() { watch.disconnect(); all('dialog[open]').forEach(d => d.close()); },
   };
