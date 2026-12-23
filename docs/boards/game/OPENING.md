@@ -52,8 +52,8 @@ down, and you have to use like every last penny that he has to get it back up an
 
 - **It comes to exactly $500.** The last coin pays for the last repair, whichever that is, and the jar stands empty on the desk. Nothing can be
   bought wrong, and nobody can get stuck: the prices are fixed and there is nothing else to spend on. Then the first patient walks in.
-- **It works, and that is all.** The chair is patched with tape, buckets wait in the corners, and the rest of the lawn is only plots
-  with a plus on a board ([CLINIC.md](CLINIC.md), "Rooms"): the wreck is these two rooms and nothing else (Sam, 2026-12-23). Everything good about the place later is something you earned.
+- **It works, and that is all.** The chair is patched with tape, buckets wait in the corners, and the rest is only lawn
+  with wildflowers on it ([CLINIC.md](CLINIC.md), "Rooms"): the wreck is these two rooms and nothing else (Sam, 2026-12-23). Everything good about the place later is something you earned.
 - **The jar stays** as a keepsake that can't be sold. The finale's lit street is this same view.
 - It is worn out, not frightening, and it's funny about it. Timmy is tired and hopeful, never pitied.
 - **The $500 is part of the scene, not of the save's money**, which starts at $0 as it does now. So starting over, or a second device, can't make or lose any.

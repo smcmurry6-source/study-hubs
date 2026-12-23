@@ -103,7 +103,7 @@ test('no two sheets have a sprite by the same name, or the wrong one is drawn; t
 });
 test('every room has a place of its own, a picture for each level, and a way in from the waiting room', () => {
   const { ROOM, way } = require(path.join(root, 'src/boards/pocket/world/plan.js')), frames = s => (DRAWN[s] || { f: [] }).f.length, inside = (id, x, z) => ok(x >= 0 && x <= 84 && z >= 0 && z <= 84, `${id}: ${x}, ${z}`);
-  eq(keys(ROOM).sort(), keys(ROOMS).sort()); eq(new Set(keys(ROOM).map(id => ROOM[id].cell.join())).size, 14); ok(!keys(ROOM).some(id => ROOM[id].cell.join() === '0,2'), 'the front path stays clear'); eq(frames('plot'), 2, 'a plot, with its plus dark and lit');
+  eq(keys(ROOM).sort(), keys(ROOMS).sort()); eq(new Set(keys(ROOM).map(id => ROOM[id].cell.join())).size, 14); ok(!keys(ROOM).some(id => ROOM[id].cell.join() === '0,2'), 'the front path stays clear'); eq(frames('plot'), 4, 'four kinds of nothing much, where a room could stand');
   for (const id of keys(ROOM)) {
     const r = ROOM[id], own = ROOMS[id].own; ok(r.more ? frames(r.art) >= 1 && frames(r.more) === 2 : frames(r.art) === 3, `${id} has a picture for each level`); ok(r.cell[0] < 5 && r.cell[1] < 3);
     inside(id, ...r.hub); ok(r.lamps.length > 1 && r.lamps.every(l => l.length > 6 && l[5].length === 3 && (l[7] || 1) <= 3), `${id}'s lamps`); for (const [who, x, z, set, dir] of r.staff || []) { inside(id, x, z); ok(dir >= 0 && dir < 4 && frames(who), `${id}: ${who}`); ok(['work', 'sit', 'idle', 'wave'].includes(set), `${id}: ${set}`); }

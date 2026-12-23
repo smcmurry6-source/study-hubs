@@ -169,7 +169,7 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   visit's answers are recorded and paid after its last question, in one change to the save, and the hub's own Cases set shows it as done.
   A case needs a first box line with the sex and age ("Female, 58 years old"): the patient is drawn from it, and `game-data.test.js` fails without one.
 
-  **Its rooms** (DP-08b, 2026-12-23): fourteen at three levels, plots on the lawn until they're bought (Sam: only the two starting rooms are ever a wreck); what each does is in [CLINIC.md](../../docs/boards/game/CLINIC.md), "Rooms". Words and prices `data/rooms.js`, numbers
+  **Its rooms** (DP-08b, 2026-12-23): fourteen at three levels, lawn and wildflowers until they're bought, with no markers (Sam: only the two starting rooms are ever a wreck); what each does is in [CLINIC.md](../../docs/boards/game/CLINIC.md), "Rooms". Words and prices `data/rooms.js`, numbers
   `data/night-rooms.js` and `data/day-rooms.js`, places `world/plan.js`. The Library shows the hub's own notes by section (`learn/notes.js`, `ui/library.js`), so a unit's notes are there as soon as the build has them:
   a section is a `<section>` with an `<h2>`, and `game-bank.test.js` fails if one can't be read. Pictures: `node tools/pocket/look.js <out> rooms`; its test: `game-play.js --only rooms`.
 

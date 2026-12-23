@@ -83,7 +83,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] The lore, threads, callbacks and small details of [LORE.md](../../docs/boards/game/LORE.md) (DP-09b, every region, paid off in DP-18; Sam, 2026-12-23)
 - [ ] More than one song a place, cycling, and music that reacts to the game ([ART_AND_SOUND.md](../../docs/boards/game/ART_AND_SOUND.md), DP-10c, then each region; Sam, 2026-12-23)
 - [x] Pan and zoom at the practice, in and out, with buttons to show it's there (Sam, 2026-12-23)
-- [ ] The practice starts as a boarded-up wreck, repaired with Timmy's last dollar, and only its two starting rooms are; the rest are plots on the lawn (Sam, 2026-12-23): both drawn in DP-08b, the wreck in layers; DP-10b plays it
+- [ ] The practice starts as a boarded-up wreck, repaired with Timmy's last dollar, and only its two starting rooms are; the rest is lawn, with no markers (Sam, 2026-12-23): both drawn in DP-08b, the wreck in layers; DP-10b plays it
 
 ## Log
 
@@ -121,7 +121,7 @@ at the first unticked brief, on `claude/boards-hub`.
   the boards shelf. The pieces and numbers are the agent's picks. A new brief, DP-19b; DP-10 has the save count what it needs.
 - 2026-12-23: **DP-08 part 1 done**: the game opens in the practice, in the real season and hour, for everyone. DP-08 was too big for one session: the rooms, their levels and the grid are
   DP-08b, next. Looked at in all four seasons and their first weeks at morning, evening and night, on a phone and a laptop, by script.
-- 2026-12-23: **DP-08b done**: fourteen rooms at three levels, plots on the lawn until they're bought, what each one does, and the Library. $106,500 in all. Moving things about and the seasons' sounds were split off as
+- 2026-12-23: **DP-08b done**: fourteen rooms at three levels, lawn until they're bought, what each one does, and the Library. $106,500 in all. Moving things about and the seasons' sounds were split off as
   DP-08c, next. Looked at by script at each level, by day and night, on a phone and a laptop; not on a real phone.
 
 ## Outcome

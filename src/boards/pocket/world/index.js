@@ -121,7 +121,7 @@ module.exports = async function open(o) {
   api.region = later('gumwood'); api.region().catch(() => { /* asked for again when a night begins */ });
   /* and the practice's: its patients' faces, and what they leave. Asked for when it's first by day; without it they come without a picture */
   api.people = later('people'); api.here = n => w.E.has(n);
-  /* the practice's rooms, all but the two it starts with. Until they're in, the ones that stand are the plots they were */
+  /* the practice's rooms, all but the two it starts with. Until they're in, the ones that stand are the lawn they were */
   api.rooms = later('rooms');
   /* a room at one of its levels (0: before it's bought), as a picture for the page */
   api.room = (id, l) => { const k = 'room:' + id + l; return art[k] && art[k].in === w.E.has('rooms') ? art[k].src : (art[k] = { in: w.E.has('rooms'), src: K.picture(id, l) }).src; };

@@ -143,7 +143,7 @@ void model(vec3 p){vec3 q=p;vec3 z=q.zyx;shell(q,WALLG,FLOORW,vec2(0,0),vec2(54,
     for(float i=0.;i<2.;i++){vec3 w=i<1.?q:q.zyx;A(cap(w,vec3(i<1.?78.:80.,0,3),vec3(i<1.?78.:80.,40,3),.8),WOODD,.1);if(i<1.)A(cap(w,vec3(3,0,3),vec3(3,42,3),.9),WOODD,.1);float h=clamp((w.x-3.)/76.,0.,1.),y=41.-9.*sin(h*PI);A((length(vec2(w.y-y,w.z-3.))-.4+max(0.,abs(w.x-41.)-38.))*.6,INK,.2);float k=(floor(h*9.)+.5)/9.;A(sph(w-vec3(3.+76.*k,39.4-9.*sin(k*PI),3),1.6)*.8,mod(floor(h*9.),3.)<1.?AMBERG:mod(floor(h*9.),3.)<2.?CORAL:LEAF,.45,1.);}}}
 #endif
 
-#if defined(TERR)||defined(GARD)
+#if defined(TERR)||defined(GARD)||defined(PLOT)
 void grass(vec3 q,float s){float a=n3(vec3(q.xz*.09,s)),t=h21(floor(q.xz*.6)+s);A(inBox(q,vec3(0,-3,0),vec3(C-3.,.2,C-3.)),MOSS,.04+.16*(a-.5)+(t>.95?.16:t<.05?-.13:0.));}
 void slabs(vec3 q,vec2 a,vec2 b){vec2 g=b-a;float u=clamp(dot(q.xz-a,g)/dot(g,g),0.,.999),n=floor(length(g)/9.),i=(floor(u*n)+.5)/n;vec2 c=a+g*i;A((length(vec3(q.x-c.x,(q.y-.2)*3.,q.z-c.y))-3.9)*.45,PATH,.1*h11(i*31.));}
 void flowers(vec3 q,vec3 o,float n,float s){{float f=length(q-o)-12.;if(f>2.){R.x=min(R.x,f);return;}}for(float i=0.;i<n;i++){float a=i*2.4+s,r=1.6*sqrt(i);vec3 f=q-o-vec3(cos(a)*r,3.4+2.4*h11(i+s),sin(a)*r);A(cap(q-o,vec3(cos(a)*r,0,sin(a)*r),vec3(cos(a)*r,3.4+2.4*h11(i+s),sin(a)*r),.5),LEAF,-.05);A(sph(f,1.5),TUFT,.15*h11(i));}}
@@ -235,10 +235,14 @@ void oldlow(vec3 q,float s,vec2 gap){for(float k=0.;k<2.;k++){vec3 w=k<1.?q:q.zy
 void nailed(vec3 q,float at,float k){vec3 w=k<1.?q:q.zyx;vec3 o=vec3(C+2.4,0,at);w-=o;{float f=box(w-vec3(0,9,0),vec3(4,12,20));if(f>2.){R.x=min(R.x,f);return;}}plank(w,vec3(0,3.6,-16),vec3(0,14.4,16),2.1,1.);plank(w,vec3(1.8,14.6,-15),vec3(1.8,4.6,15),2.1,4.);}
 #endif
 #ifdef PLOT
-// where a room could stand: its corners chalked on the grass, and a small board with a plus on it. P[0]: 1 when it can be afforded, and the plus lights up
-void model(vec3 p){vec3 q=p-vec3(40,0,40);vec2 a=abs(q.xz);float e=max(a.x,a.y),i=min(a.x,a.y);A(max(max(abs(q.y-.2)-.3,abs(e-34.)-1.5),23.-i)*.8,WHITE,.2+.12*(n3(q*.8)-.5));
-  vec3 b=q;b.xz=rot(-PI*.25)*b.xz;A(cap(b,vec3(0,-1,0),vec3(0,8,0),1.3),WOODD,.05);vec3 c=b-vec3(0,13,0);A(rbox(c,vec3(7.4,6.4,1.4),1.),WOOD,max(abs(c.x)-6.2,abs(c.y)-5.2)>0.?-.2:.1);A(rbox(c-vec3(0,7.2,0),vec3(8.2,1.,2.2),.8),SNOW,.12);
-  float d=min(box(c-vec3(0,0,1.6),vec3(3.9,1.2,.8)),box(c-vec3(0,0,1.6),vec3(1.2,3.9,.8)));A(d,P[0]>.5?AMBERG:WOODD,P[0]>.5?.12:-.1,P[0]>.5?.4:0.);}
+// where a room could stand, until it does: what grows there by itself, low and sparse. P[0]: which of four
+void weeds(vec3 q,vec3 o,float s){{float f=length(q-o)-11.;if(f>2.){R.x=min(R.x,f);return;}}for(float i=0.;i<5.;i++){float a=i*2.4+s,h=3.5+3.5*h11(i+s);vec3 b=o+vec3(cos(a)*1.8,0,sin(a)*1.8);A(cone(q,b,b+vec3(cos(a)*2.6,h,sin(a)*2.6),.9,.25)*.8,LEAF,.05+.2*h11(i));}}
+void daisies(vec3 q,vec3 o,float n,float s){{float f=length(q-o)-15.;if(f>2.){R.x=min(R.x,f);return;}}for(float i=0.;i<n;i++){float a=i*2.4+s,r=5.*sqrt(i),h=2.6+1.8*h11(i+s);vec3 c=q-o-vec3(cos(a)*r,0,sin(a)*r);A(cap(c,vec3(0),vec3(0,h,0),.5),LEAF,-.05);A(ell(c-vec3(0,h,0),vec3(1.9,.9,1.9))*.8,WHITE,.1);A(sph(c-vec3(0,h+.8,0),.8),TUFT,.25);}}
+void model(vec3 p){vec3 q=p;float k=P[0];
+  if(k<.5){daisies(q,vec3(26,0,34),6.,1.);weeds(q,vec3(60,0,58),2.);weeds(q,vec3(36,0,66),5.);}
+  else if(k<1.5){shrub(q,vec3(58,0,28),5.5,3.);daisies(q,vec3(28,0,60),4.,4.);weeds(q,vec3(22,0,24),1.);}
+  else if(k<2.5){A(rock(q-vec3(30,1,54),5.,2.)*.8,STONE,.05);A(rock(q-vec3(38,.4,59),3.2,6.)*.8,STONE,-.05);weeds(q,vec3(24,0,60),3.);weeds(q,vec3(60,0,30),6.);}
+  else{vec3 c=q-vec3(48,0,40);float r=length(c.xz);A(max(r-4.6-.5*sin(atan(c.z,c.x)*5.)-max(0.,2.-c.y)*.6,abs(c.y-1.8)-2.6)*.7,BARK,.05);A(max(r-3.7,abs(c.y-4.4)-.3)*.8,WOOD,mod(r,1.8)<.7?-.05:.2);weeds(q,vec3(56,0,46),4.);daisies(q,vec3(24,0,28),3.,7.);}}
 #endif
 #ifdef WRECK
 /* the two rooms you start with, before anyone has lifted a finger. P: 0 which (0 the operatory, 1 the waiting room), 1 the layer: 0 the bare room, then what comes off it one at a time,

@@ -247,7 +247,7 @@ module.exports = function open(root, engine, url) {
   /* everything is over, and Timmy is here: who's in, and which rooms stand. Coming in from the night or the door, it's all set out afresh */
   function stand() {
     const came = !inside, back = phase !== 'load', first = !W.here('people'); n = S = e = cur = now = later = ready = null; number = save.fights > 10 ? 0 : save.fights; day.look(); shown = looks(); $('hud').hidden = $('play').hidden = true; page.quiet();
-    if (came) W.scene('practice'); W.showRooms(save.levels, { ...day.floor(), can: Object.keys(ROOMS).filter(k => { const x = save.next(k); return x && save.money >= x.cost; }) }, !came); inside = true; if (came) { sound.start(); sound.air('practice'); sound.song(W.sky.part); if (back) sound.play('door', 0, .2); }
+    if (came) W.scene('practice'); W.showRooms(save.levels, day.floor(), !came); inside = true; if (came) { sound.start(); sound.air('practice'); sound.song(W.sky.part); if (back) sound.play('door', 0, .2); }
     // the faces come in behind the first look at the place. Without them the patients are there all the same
     if (first) W.people().then(() => { if (!closed && phase === 'waiting') waiting(); }).catch(() => { /* the next time by day asks again */ });
   }
@@ -276,7 +276,7 @@ module.exports = function open(root, engine, url) {
   const day = days({ engine, page, save, sync, sound, world: () => W, context: () => ({ ...context(), cases: casesOf.cases(engine.cases, bank, pictures) }), record: put, phase: () => phase, to: setPhase, lesson, home: waiting });
   async function build(k, to) {
     if (phase !== 'rooms' || !save.buy(k, to)) return; sync.soon(); setPhase('act'); sound.play('spend'); $('panel').hidden = true; page.layout();
-    if (!W.here('rooms')) await Promise.race([W.rooms().catch(() => { /* its plot until it's here */ }), W.wait(6000)]); if (closed) return;
+    if (!W.here('rooms')) await Promise.race([W.rooms().catch(() => { /* the lawn until it's here */ }), W.wait(6000)]); if (closed) return;
     await W.build(k, to, () => sound.play('hammer')); if (closed) return; sound.play('built'); page.shout(ROOMS[k].name + (to > 1 ? `, level ${to}!` : '!'), 'gold'); await W.wait(1300); if (!closed) rooms();
   }
 

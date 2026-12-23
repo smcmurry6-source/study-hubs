@@ -7,6 +7,6 @@ const J={op:room('op','OPR'),wait:room('wait','WAIT'),steri:room('steri','STERI'
  folk:c('folk_t','FOLK',{w:36,h:44,ox:18,oy:36,near:80,frames:[[1.57,0,0,0],[1.57,0,1,1],[0,1,0,2],[0,2,0,1],[0,3,0,0]]}),cat:c('cat_t','CAT',{w:28,h:20,ox:14,oy:12,near:60}),
  tims:{...c('tims_t','SMALL .5',{w:52,h:48,ox:26,oy:40,near:120}),src:['timmy.glsl'],frames:[0,1].map(b=>[0,0,b?1:0,b?-.6:0,20,14,8,0,-1,-20,14,6,0,0,0,0,0,0,b])}};
 for(const [k,d,more] of[['opL','OPR',2],['waitL','WAIT',2],['steriL','STERI',1],['xrayL','XRAY',1],['pharmL','PHARM',1],['surg','SURG'],['libr','LIBR'],['hygi','HYGI'],['opr2','OPR2'],['dlab','DLAB'],['kidr','KIDR'],['brkr','BRKR'],['terr','TERR'],['gard','GARD']])J[k]=lv(k,d,{more});
-J.plot=room('plot','PLOT',{src:['clinic.glsl','rooms.glsl'],frames:[[0],[1]]});
+J.plot=room('plot','PLOT',{src:['clinic.glsl','rooms.glsl'],frames:[[0],[1],[2],[3]]});
 J.wreck=room('wreck','WRECK',{src:['clinic.glsl','rooms.glsl'],frames:[0,1].flatMap(r=>[0,1,2,3,4].map(l=>[r,l]))});
 module.exports=J;if(require.main===module)require('./bake.js')(process.argv[2].split(',').map(k=>J[k]));
