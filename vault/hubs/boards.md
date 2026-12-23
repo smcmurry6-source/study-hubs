@@ -138,8 +138,11 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   notes, since the engine draws its own button (the box in [the task](../tasks/2026-11-22-boards-onto-the-engine.md)).
 - **T-14 in the shared engine** (2026-12-14). The next merge of `main` and rebuild picks up the converter's
   `mock.blocks` settings. The default target is 30, at 63 seconds per standalone question or 95 seconds per
-  case question. Checked both on the rebuilt branch on 2026-12-14. The full-length simulation
-  still waits for all 19 units ([launch list](../tasks/2026-12-05-boards-audit.md)).
+  case question. Checked both on the rebuilt branch on 2026-12-14. **The full-length exam is
+  built** (2026-12-23): `EXAM` in `src/boards/config.js`, the candidate guide's six sections and the three components' shares,
+  drawn by `widget/mock-exam.js`, with
+  Mini (250) and Micro (125) at the same pace and proportions (Sam, 2026-12-23). The build leaves it out unless every unit is taught. A paper uses 500 of the 1,203 questions
+  and about 109 of the 175 in Practice and Profession, so a second exam repeats some of those; more there helps most.
 - **Chairside clinic view** (2026-12-15). The game fills the viewport on entry. The expand button requests
   browser full screen if supported. Escape closes help or Practice record, returns to the clinic or exits to Arcade.
   Arrow keys move through menus. A through F select answers in display order. Confidence still locks them.

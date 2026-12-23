@@ -83,6 +83,8 @@ tags: [map]
   six questions, no feedback until the last; 2026-11-30, the boards brief T-10) is `widget/case-sets.js` +
   `widget/case-sets.css` (`window.SH_CASESETS`), fetched by `hub-bank.js` the first time the set opens; a case's box on a
   card anywhere else is `pboxHTML()` in `hub-bank.js` ([build-a-hub](../how-to/build-a-hub.md) has the format).
+  The mock's **full-length exam** (on a hub whose `core.json` has `mock.exam`; boards' INBDE, 2026-12-23) is `widget/mock-exam.js`
+  + `widget/mock-exam.css` (`window.SH_MOCKEXAM`), fetched by `hub-bank.js` when the mock's page opens on such a hub.
   A professor's study guide (`#notes/guide`, first in the notes' list) is `widget/guide.js` + `widget/guide.css`
   (`window.SH_GUIDE`), fetched by `hub.js` the first time Notes opens on a hub whose `content/study.json` has a `guide`, so
   no other hub downloads it (its search entries stay in `hub.js`; the first was Heme & Endo Exam 3's, whose page came down 2026-11-20: [the hub note](../hubs/heme-endo-exam3.md)).

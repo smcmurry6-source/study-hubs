@@ -15,6 +15,7 @@ changes" in the change log (grep `DEPLOY_NOTES*.md`, the monthly archives includ
 
 | Date | Decision | Applies to | Source |
 |---|---|---|---|
+| 2026-12-23 | **Mini and Micro INBDE beside the full-length exam**: "I think itd be good to be able to do a mini inbde that is maybe half the size and another thats about 25% the size called micro". Built as 250 questions in four sections and 125 in two, at the exam's pace, 60/40 split and component shares | boards | #683 into `claude/boards-hub` |
 | 2026-12-21 | Complete the three available Part B expansions together with independent checks and a checkpoint per unit. | [Boards](hubs/boards.md) | Sam in chat, Endodontics, Anesthesia and Professionalism |
 | 2026-12-18 | “Use a 1.5 MB gzip budget” for the combined content files. | [Boards](hubs/boards.md) | Microbiology Part B chat |
 | 2026-12-15 | Sam extended Codex authorization to orthodontics Part B, including drafting, independent checks and completion on the Boards branch. Keep the launch separate. | Boards T-21, ortho B | Sam in chat, [Boards](hubs/boards.md) |

@@ -182,7 +182,8 @@
  "mock": {
   "blueprint": {"pharm":30,"medcx":30,"perio":30,"endo":30,"anes":30,"infect":30,"prof":30,"pubh":30,"oper":30,"pros":30,"ortho":30,"peds":30,"oms":30,"anat":30,"physio":30,"micro":30,"gpath":30,"rad":30,"opath":30},
   "limit": 35910,
-  "blocks": [{"id":"standalone","label":"Standalone block","sec":63,"n":30},{"id":"cases","label":"Case block","sec":95,"n":30}]
+  "blocks": [{"id":"standalone","label":"Standalone block","sec":63,"n":30},{"id":"cases","label":"Case block","sec":95,"n":30}],
+  "exam": {"final":"The real INBDE reports pass or fail from a scaled score, so this percentage can't tell you whether you would pass.","sizes":[{"id":"full","name":"Full","label":"Full-length INBDE","sections":[{"kind":"standalone","n":100,"min":105,"day":1,"brk":15},{"kind":"standalone","n":100,"min":105,"day":1,"brk":30},{"kind":"standalone","n":100,"min":105,"day":1,"brk":15},{"kind":"cases","n":60,"min":105,"day":1},{"kind":"cases","n":70,"min":105,"day":2,"brk":15},{"kind":"cases","n":70,"min":105,"day":2}]},{"id":"mini","name":"Mini","label":"Mini INBDE","sections":[{"kind":"standalone","n":75,"min":79},{"kind":"standalone","n":75,"min":79},{"kind":"cases","n":50,"min":79},{"kind":"cases","n":50,"min":79}]},{"id":"micro","name":"Micro","label":"Micro INBDE","sections":[{"kind":"standalone","n":75,"min":79},{"kind":"cases","n":50,"min":79}]}],"mix":[{"label":"Diagnosis and Treatment Planning","share":0.362,"cc":[1,15]},{"label":"Oral Health Management","share":0.42,"cc":[16,38]},{"label":"Practice and Profession","share":0.218,"cc":[39,56]}]}
  },
  "srcLabel": {
   "ref": "Board fact"
