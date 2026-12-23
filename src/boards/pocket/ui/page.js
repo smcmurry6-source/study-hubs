@@ -116,8 +116,8 @@ module.exports = function page(root, icons) {
   const quiet = () => { $('intent').hidden = true; $('tags').hidden = true; };
   function follow() {
     const right = wide() && !$('panel').hidden ? el.clientWidth - $('panel').offsetWidth - 20 : el.clientWidth, min = $('hud').offsetTop + $('hud').offsetHeight + 2, e = $('intent');
-    // on a phone, over a sheet from the moment it opens: the scene glides up out of its way, and a slow phone draws that late
-    const low = wide() || $('panel').hidden ? Infinity : $('panel').offsetTop, over = (y, tall) => Math.round(Math.max(min, Math.min(low, y) - tall));
+    // over a sheet, or the hand, from the moment it comes: the scene glides up out of its way, and a slow phone draws that late
+    const low = !$('panel').hidden ? wide() ? Infinity : $('panel').offsetTop : $('play').hidden ? Infinity : $('play').offsetTop + (wide() ? 26 : 0), over = (y, tall) => Math.round(Math.max(min, Math.min(low, y) - tall));
     if (!e.hidden) { const p = W.project(W.foePos(4.15, lone)), w = e.offsetWidth / 2 + 8; e.style.transform = `translate(${Math.round(Math.max(w, Math.min(right - w, p.x)) - w + 8)}px,${over(p.y, e.offsetHeight)}px)`; }
     if (voice) { const b = $('bubble'), p = W.project(voice()), w = b.offsetWidth / 2 + 8; b.style.transform = `translate(${Math.round(Math.max(w, Math.min(el.clientWidth - w, p.x)) - w + 8)}px,${Math.round(Math.max(8, p.y - b.offsetHeight))}px)`; }
     if ($('tags').hidden) return;
