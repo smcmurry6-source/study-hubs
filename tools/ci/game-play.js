@@ -1,10 +1,11 @@
 // Plays Deep Pocket in the real boards hub, behind the CI guard: whole nights to the pay at three sizes at once, with reloads in
 // the middle that carry on from the same moment, the practice, and Today's set shared with the Question Bank; every kind of stop
 // opened from a save at four sizes, checked for anything off the screen or covered, and left and picked up again; two patients by
-// day at the same sizes, from the sofa to the goodbye, with nothing said or recorded until the last question; the longest
+// day at the same sizes, from the sofa to the goodbye, with nothing said or recorded until the last question; the screen it opens on,
+// the practice, looked around by hand and by key, in every season; the longest
 // question in the bank and one half as long again, both timed blocks, opening it ten times, a browser with no WebGL, and the sound: asked about once,
 // nothing downloaded without it, the right song in the right place, and files that never come.
-//   node tools/ci/game-play.js [--shots <dir>] [--only walk|stops|visits|longest|quick|noWebGL|sound] [--size 1366|844|390|320]
+//   node tools/ci/game-play.js [--shots <dir>] [--only walk|home|stops|visits|longest|quick|noWebGL|sound] [--size 1366|844|390|320]
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
@@ -53,10 +54,11 @@ const wrong = p => p.evaluate(() => {
   stage.querySelectorAll('button,#dp-panel,.dp-bar,#dp-intent,.dp-tag').forEach(b => {
     const q = b.getBoundingClientRect(), box = b.closest('.dp-body,.dp-side,dialog,.dp-lots'), name = b.id || b.getAttribute('aria-label') || b.className; if (!q.width || b.closest('dialog:not([open])')) return;
     if (!b.closest('.dp-lots') && (q.left < -1 || q.right > W + 1) || (!box && (q.top < -1 || q.bottom > H + 1))) out.push(`${name} is off the screen`);
-    if (b.tagName !== 'BUTTON') return; if (b.scrollWidth > b.clientWidth + 2 && !b.matches('.dp-stop')) out.push(`${name} is wider than its box`);
+    if (b.tagName !== 'BUTTON') return; const count = b.matches('#dp-home button') && b.querySelector('i'); if (count) count.hidden = true; const over = b.scrollWidth > b.clientWidth + 2; if (count) count.hidden = false; /* how many are waiting hangs over the corner */ if (over && !b.matches('.dp-stop')) out.push(`${name} is wider than its box`);
     if (Math.min(q.width, q.height) < 43.5 && !b.closest('.qcard') && !b.matches('.dp-face')) out.push(`${name} is ${Math.round(q.width)} by ${Math.round(q.height)}`);
     if (box || dialog || getComputedStyle(b).pointerEvents === 'none' || getComputedStyle(b).visibility === 'hidden') return; const top = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); if (!b.contains(top)) out.push(`${name} is under ${top && (top.id || top.className)}`);
   });
+  const now = stage.querySelector('#dp-now').getBoundingClientRect(); if (now.width) stage.querySelectorAll('.dp-tools button,#dp-tools button').forEach(b => { const q = b.getBoundingClientRect(); if (q.width && q.left < now.right + 3 && q.top < now.bottom && q.bottom > now.top) out.push(`the day and the money run under ${b.id}`); });
   const body = document.querySelector('.dp-game .dp-body'); if (body && body.scrollWidth > body.clientWidth + 1) out.push('the sheet scrolls sideways');
   return out;
 });
@@ -112,7 +114,7 @@ function hands(p, events, check) {
 
 async function walk(browser, { width, height, still, dark }) {
   const { ctx, p, errors, events } = await open(browser, { width, height, still, dark }), at = `${width}px`, looked = new Set();
-  const fast = async () => { await phase(p, 'title', 'practice'); await p.evaluate(() => window.game.world.setSpeed(8)); };
+  const fast = async () => { await phase(p, 'title', 'home'); await p.evaluate(() => window.game.world.setSpeed(8)); };
   async function check(name) {
     if (looked.has(name)) return; looked.add(name); await settled(p); if (shots) await p.screenshot({ path: path.join(shots, `${name}-${width}.png`) });
     assert.deepEqual(await wrong(p), [], `${name} at ${at}`); assert.deepEqual(errors, []);
@@ -138,14 +140,15 @@ async function walk(browser, { width, height, still, dark }) {
     const had = await p.evaluate(ids => ids.map(i => JSON.parse(localStorage['boards-state-v1']).seen[i].n), events.map(e => e.qid)); assert.deepEqual(had, [1, 1]);
     // nights to the end, until Today's set is done
     let wins = 0, played = 0, told = 0; for (let g = 0; g < 5; g++) {
-      if (await p.evaluate(() => window.game.phase === 'practice')) await p.click('#dp-tonight'); await phase(p, 'title'); await fast();
+      if (await p.evaluate(() => window.game.phase === 'home')) { await check('home'); await p.click('#dp-tonight'); } await phase(p, 'title'); await fast();
       const was = await p.evaluate(() => ({ money: window.game.save.money, wins: window.game.save.wins })); await p.waitForTimeout(400); await p.click('#dp-down'); await night(n => n !== 2); played++; await check('pay');
       const e = await p.evaluate(() => ({ won: window.game.ended.won, total: window.game.ended.pay.total, money: window.game.save.money, wins: window.game.save.wins, left: window.game.save.tonight })); assert.equal(e.money, was.money + e.total, 'the night is paid once'); assert.equal(e.wins, was.wins + (e.won ? 1 : 0)); assert.equal(e.left, null, 'a finished night is gone from the save'); if (e.won) wins++;
-      await p.waitForTimeout(400); await p.locator('#dp-panel .dp-go').click(); await phase(p, 'practice', 'title', 'talk');
+      await p.waitForTimeout(400); await p.locator('#dp-panel .dp-go').click(); await phase(p, 'home', 'talk');
       // the end of the night's story: closing the game on it tells it again, once
-      if (await p.evaluate(() => window.game.phase === 'talk')) { await check('talk-after'); if (!told++) { await p.reload(); await phase(p, 'talk'); } await p.waitForTimeout(400); await p.click('#dp-skipTalk'); await phase(p, 'practice', 'title'); await fast(); }
-      if (await p.evaluate(() => window.game.phase === 'title')) continue; await check('practice');
-      const room = p.locator('.dp-game [data-room]:not(:disabled)').first(); if (await room.count()) { const n = await p.evaluate(() => window.game.save.rooms.length); await p.waitForTimeout(400); await room.click(); await p.waitForFunction(n => window.game.save.rooms.length > n && window.game.phase === 'practice', n); await check('built'); }
+      if (await p.evaluate(() => window.game.phase === 'talk')) { await check('talk-after'); if (!told++) { await p.reload(); await phase(p, 'talk'); } await p.waitForTimeout(400); await p.click('#dp-skipTalk'); await phase(p, 'home'); await fast(); }
+      await check('home'); await p.click('#dp-build'); await phase(p, 'rooms'); await check('rooms');
+      const room = p.locator('.dp-game [data-room]:not(:disabled)').first(); if (await room.count()) { const n = await p.evaluate(() => window.game.save.rooms.length); await p.waitForTimeout(400); await room.click(); await p.waitForFunction(n => window.game.save.rooms.length > n && window.game.phase === 'rooms', n); await check('built'); }
+      await p.waitForTimeout(400); await p.click('#dp-toPrac'); await phase(p, 'home');
       if ((await set()).done && wins && looked.has('path')) break;
     }
     assert.ok(wins, 'a night is won'); assert.ok(looked.has('path') && looked.has('pick'), 'a night with a path was played'); assert.ok(looked.has('talk'), 'Marlo came by');
@@ -153,8 +156,8 @@ async function walk(browser, { width, height, still, dark }) {
     today.items.forEach(i => assert.ok(i.id === first || events.some(e => e.qid === i.id)));
     assert.equal(await p.evaluate(() => Object.values(JSON.parse(localStorage['boards-state-v1']).seen).reduce((n, a) => n + a.n, 0)), events.length + 1, 'the hub holds every answer once');
     // closing gives the hub back, and ten more openings leave one scene, never ten
-    for (let i = 0; i < 10; i++) { await p.click('#dp-exit'); await p.waitForSelector('[data-game="deep-pocket"]'); assert.equal(await p.locator('.dp-game,.dp-stage').count(), 0); await p.click('[data-game="deep-pocket"]'); if (i % 3) await phase(p, 'title', 'practice'); }
-    await phase(p, 'title', 'practice'); assert.equal(await p.locator('.dp-game canvas').count(), 1); assert.deepEqual(errors, []); await p.click('#dp-exit');
+    for (let i = 0; i < 10; i++) { await p.click('#dp-exit'); await p.waitForSelector('[data-game="deep-pocket"]'); assert.equal(await p.locator('.dp-game,.dp-stage').count(), 0); await p.click('[data-game="deep-pocket"]'); if (i % 3) await phase(p, 'home'); }
+    await phase(p, 'home'); assert.equal(await p.locator('.dp-game canvas').count(), 1); assert.deepEqual(errors, []); await p.click('#dp-exit');
     // and the hub knows: Home, the drill, the misses, the timed blocks
     await p.goto(base + '#home'); await p.waitForSelector('.today-plan'); assert.match(await p.locator('.today-plan').first().innerText(), /complete/);
     await p.goto(base + '#questions/missed'); await p.waitForSelector(`#qlist [data-qid="${missed}"]`);
@@ -221,7 +224,7 @@ async function visits(browser, { width, height, still, dark }) {
   const save = { v: 2, born: { t: 0 }, purse: { d: { n: 1, earned: 900, fights: 6, wins: 3 } }, bought: { 'steri:1': 200 }, best: { level: 4, 'story:gumwood': 3, 'told:gumwood:3:after': 1, 'seen:room': 1, 'thanks:letter': 2, 'thanks:plant': 1, 'thanks:drawing': 3 }, last: {}, clinic: { rooms: {} } };
   const look = async name => { if (looked.has(name)) return; looked.add(name); await settled(p); if (shots) await p.screenshot({ path: path.join(shots, `day-${name}-${width}.png`) }); bad.push(...(await wrong(p)).map(w => `${name}: ${w}`)); assert.deepEqual(errors, []); };
   const money = () => p.evaluate(() => window.game.save.money), can = () => p.waitForFunction(() => document.querySelector('#dp-panel').style.pointerEvents !== 'none' && !document.querySelector('#dp-panel').hidden), hub = () => p.evaluate(() => JSON.parse(localStorage['boards-state-v1'] || '{}'));
-  const ready = () => phase(p, 'practice').then(() => p.waitForSelector('.dp-someone img[src]')).then(() => p.evaluate(() => window.game.world.setSpeed(8))).then(can), again = async () => { await p.reload(); await ready(); };
+  const ready = () => phase(p, 'home').then(() => p.click('#dp-see')).then(() => phase(p, 'waiting')).then(() => p.waitForSelector('.dp-someone img[src]')).then(() => p.evaluate(() => window.game.world.setSpeed(8))).then(can), again = async () => { await p.reload(); await ready(); };
   /* one question by day: nothing on the page says how it went, and nothing is recorded or paid */
   async function answer(right, sure, tap) {
     await phase(p, 'chart'); await can(); const { id, answer, choices } = await p.evaluate(() => window.game.question), n = events.length, was = await money(), pick = right ? answer : (answer + 1) % choices.length, b = p.locator(`#dp-panel [data-i="${pick}"]`); assert.ok(await p.isDisabled('#dp-sure'));
@@ -230,28 +233,51 @@ async function visits(browser, { width, height, still, dark }) {
   }
   async function visit(right, { first } = {}) {
     await can(); const had = await money(), n = events.length, id = await p.locator('[data-call]').first().getAttribute('data-call'), who = await p.locator('[data-call] b').first().innerText(); await p.locator('[data-call]').first().dblclick({ delay: 1 }).catch(() => {}); await phase(p, 'meet'); await look('meet'); assert.ok(who.startsWith(await p.locator('#dp-panel h2').innerText()));
-    if (first) { assert.equal(await p.locator('.dp-new').count(), 1, 'the lesson, the first time'); await can(); await p.click('#dp-notNow'); await phase(p, 'practice'); await can(); assert.equal(await p.locator('[data-call]').count(), 2, 'they sit down again'); await p.locator('[data-call]').first().click(); await phase(p, 'meet'); } await can(); await p.click('#dp-first'); const said = [];
+    if (first) { assert.equal(await p.locator('.dp-new').count(), 1, 'the lesson, the first time'); await can(); await p.click('#dp-notNow'); await phase(p, 'waiting'); await can(); assert.equal(await p.locator('[data-call]').count(), 2, 'they sit down again'); await p.locator('[data-call]').first().click(); await phase(p, 'meet'); } await can(); await p.click('#dp-first'); const said = [];
     await phase(p, 'chart'); await look('chart'); if (await p.isVisible('#dp-boxBtn')) { await can(); assert.ok(!await p.isVisible('#dp-side')); await p.click('#dp-boxBtn'); assert.ok(await p.isVisible('#dp-side')); await look('box'); await p.keyboard.press('b'); assert.ok(!await p.isVisible('#dp-side')); } else assert.ok(await p.isVisible('#dp-side'), 'the box is beside the question');
     for (let k = 0; k < 9; k++) { const a = await answer(right(k), k % 2 === 0, k % 2 === 0); said.push(a); if (a.last) break; if (first && !k) { await again(); await look('in-the-chair'); assert.equal(events.length, n); await p.click('[data-carry]'); await phase(p, 'chart'); assert.notEqual(await p.evaluate(() => window.game.question.id), a.id, 'on to the next one'); } }
     const good = said.filter(a => a.right).length, well = good / said.length >= .6, pay = good * 25 + (well ? 60 : 0); assert.equal(await money(), had + pay, 'paid at the end'); assert.deepEqual(events.slice(n).map(e => [e.ctx, e.conf, e.qid, e.correct, e.choice]), said.map(a => ['game', a.sure ? 'sure' : 'unsure', a.id, a.right, a.pick]), 'every answer recorded once, in order');
     if (first) { await again(); await p.click('[data-carry]'); await phase(p, 'rounds'); assert.deepEqual([await money(), events.length], [had + pay, n + said.length], 'closing the page on Rounds pays and records nothing twice'); }
     for (const [k, a] of said.entries()) { await phase(p, 'rounds'); await can(); await look(a.right ? 'right' : a.sure ? 'sure-wrong' : 'wrong'); assert.equal(await p.locator('.dp-verdict.dp-no').count(), a.right ? 0 : 1); assert.ok(await p.locator('#dp-panel .is-right').count()); if (!a.right) assert.ok(await p.locator('#dp-panel .is-wrong').count()); if (k === 1) { await p.click('#dp-prev'); await p.waitForFunction(() => window.game.day.visit.end.at === 0); await can(); await p.click('#dp-round'); await p.waitForFunction(() => window.game.day.visit.end.at === 1); await can(); } if (k % 2) await p.keyboard.press('Enter'); else await p.click('#dp-round'); await p.waitForFunction(k => window.game.phase === 'bye' || window.game.day.visit.end.at > k, k); }
-    await phase(p, 'bye'); await look(well ? 'bye' : 'bye-later'); assert.equal(await p.locator('.dp-gift').count(), well ? 1 : 0); await can(); await p.click('#dp-bye'); await phase(p, 'practice'); await can(); assert.equal(await p.evaluate(() => window.game.save.chair), null); assert.ok(!await p.locator(`[data-call="${id}"]`).count(), 'and they’ve gone home');
+    await phase(p, 'bye'); await look(well ? 'bye' : 'bye-later'); assert.equal(await p.locator('.dp-gift').count(), well ? 1 : 0); await can(); await p.click('#dp-bye'); await phase(p, 'waiting'); await can(); assert.equal(await p.evaluate(() => window.game.save.chair), null); assert.ok(!await p.locator(`[data-call="${id}"]`).count(), 'and they’ve gone home');
     const S = await hub(); assert.deepEqual(S.cases[id].res, Object.fromEntries(said.map(a => [a.id, a.right ? 1 : 0])), 'the hub’s Cases set has it too'); said.forEach(a => assert.equal(S.seen[a.id].n, 1)); return said.length;
   }
   try {
     await p.goto(base + '#more/arcade'); await p.waitForSelector('[data-game="deep-pocket"]'); await p.evaluate(s => { localStorage['boards-pocket-v1'] = s; }, JSON.stringify(save)); await p.evaluate(url => { location.href = url; location.reload(); }, GAME).catch(() => {});
-    await phase(p, 'title'); await p.waitForTimeout(400); await p.click('#dp-toPrac'); await ready(); await look('practice'); assert.equal(await p.locator('[data-call]').count(), 2); let n = await visit(k => k !== 1, { first: true });
+    await ready(); await look('waiting'); assert.equal(await p.locator('[data-call]').count(), 2); let n = await visit(k => k !== 1, { first: true });
     if (width === 390) { // the same visit in two tabs: whichever finishes it, it's recorded and paid once
       await p.locator('[data-call]').first().click(); await phase(p, 'meet'); await can(); await p.click('#dp-first'); await phase(p, 'chart'); const q = await p.evaluate(() => window.game.question), day = await p.evaluate(() => { const s = JSON.parse(localStorage['boards-pocket-v1']), v = s.last.chair.v, was = { m: window.game.save.money, v: JSON.stringify(s) }; s.last.day.v.seen.push(v.case); s.last.chair = { at: s.last.chair.at + 1, v: null }; s.last.day.at++; localStorage['boards-pocket-v1'] = JSON.stringify(s); return was; }), k = events.length;
-      await can(); await p.click(`#dp-panel [data-i="${q.answer}"]`); await p.click('#dp-sure'); await phase(p, 'practice'); assert.deepEqual([events.length, await money()], [k, day.m], 'finished in the other tab, so it’s over here too'); await can();
+      await can(); await p.click(`#dp-panel [data-i="${q.answer}"]`); await p.click('#dp-sure'); await phase(p, 'waiting'); assert.deepEqual([events.length, await money()], [k, day.m], 'finished in the other tab, so it’s over here too'); await can();
       // a visit with no box and one question, the way the tutorial's first patient will come in (DP-10b)
       const id = await p.evaluate(() => { const c = document.querySelector('[data-call]'); return c ? c.dataset.call : null; }); assert.equal(id, null); const one = q.id, had = await money(), m = events.length; await p.evaluate(id => window.game.day.seat({ v: 1, case: null, ask: [id], who: { seed: 'first', name: 'Marlo' }, picks: {}, end: null }), one);
-      await phase(p, 'chart'); await look('alone'); assert.equal(await p.locator('#dp-side,#dp-boxBtn').count(), 0); assert.equal(await p.locator('#dp-panel h2').innerText(), 'Marlo'); const a = await answer(true, true, true); assert.ok(a.last); await can(); await p.click('#dp-round'); await phase(p, 'bye'); await can(); await p.click('#dp-bye'); await phase(p, 'practice'); await can(); assert.deepEqual([events.length, await money()], [m + 1, had + 85]);
+      await phase(p, 'chart'); await look('alone'); assert.equal(await p.locator('#dp-side,#dp-boxBtn').count(), 0); assert.equal(await p.locator('#dp-panel h2').innerText(), 'Marlo'); const a = await answer(true, true, true); assert.ok(a.last); await can(); await p.click('#dp-round'); await phase(p, 'bye'); await can(); await p.click('#dp-bye'); await phase(p, 'waiting'); await can(); assert.deepEqual([events.length, await money()], [m + 1, had + 85]);
     } else n += await visit(() => false);
-    await look('nobody'); await p.click('#dp-another'); await p.waitForSelector('[data-call]'); assert.equal(await p.locator('[data-call]').count(), 1, 'one more for whoever wants one'); await can(); await p.click('#dp-tonight'); await phase(p, 'title');
+    await look('nobody'); await p.click('#dp-another'); await p.waitForSelector('[data-call]'); assert.equal(await p.locator('[data-call]').count(), 1, 'one more for whoever wants one'); await can(); await p.click('#dp-toPrac'); await phase(p, 'home'); assert.match(await p.innerText('#dp-see'), /1 waiting/);
     assert.deepEqual(bad, [], `by day at ${at}`); assert.deepEqual(errors, []); console.log(`${at}: patients by day, ${n} questions, each recorded and paid once`);
   } catch (e) { if (shots) await p.screenshot({ path: path.join(shots, `failed-visits-${width}.png`) }).catch(() => {}); console.error(at, 'visits', bad, errors); throw e; } finally { await ctx.close(); }
+}
+
+/* the screen the game opens on: the practice itself, looked around by hand and by key, in each season and at each part of the day */
+async function home(browser, { width, height, still, dark }) {
+  const { ctx, p, errors } = await open(browser, { width, height, still, dark, before: () => { window.DP_WHEN = window.DP_WHEN || { day: '2027-07-15', hour: 9.5 }; } }), at = `${width}px`, bad = [];
+  const save = { v: 2, born: { t: 0 }, purse: { d: { n: 1, earned: 900, fights: 6, wins: 3 } }, bought: { 'steri:1': 200 }, best: { level: 4, 'story:gumwood': 1, 'told:gumwood:1:after': 1, 'seen:room': 1 }, last: {}, clinic: { rooms: {} } };
+  const look = async name => { await settled(p); if (shots) await p.screenshot({ path: path.join(shots, `home-${name}-${width}.png`) }); bad.push(...(await wrong(p)).map(w => `${name}: ${w}`)); assert.deepEqual(errors, [], name); }, says = t => p.waitForFunction(t => document.querySelector('#dp-now span').textContent === t, t);
+  // where a room is on the screen, clear of the buttons: null when it's out of sight
+  const find = room => p.evaluate(room => { const cv = document.querySelector('.dp-game canvas'), W = window.game.world; for (let y = 70; y < innerHeight; y += 6) for (let x = 6; x < innerWidth; x += 6) if (document.elementFromPoint(x, y) === cv && [[0, 0], [5, 0], [0, 5]].every(([a, b]) => W.spot(x + a, y + b) === room)) return { x, y }; return null; }, room), moved = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const steady = async room => { let was = await find(room); for (let k = 0; k < 40; k++) { await p.waitForTimeout(150); const is = await find(room); if (is && was && !moved(is, was)) return is; was = is; } throw new Error(`${room} is not to be found, or never still`); };
+  try {
+    await p.goto(base + '#more/arcade'); await p.waitForSelector('[data-game="deep-pocket"]'); await p.evaluate(s => { localStorage['boards-pocket-v1'] = s; }, JSON.stringify(save)); await p.evaluate(url => { location.href = url; location.reload(); }, GAME).catch(() => {});
+    await phase(p, 'home'); await says('Summer day'); await p.evaluate(() => window.game.world.setSpeed(3)); assert.equal(await p.evaluate(() => window.game.save.far('season:summer')), 2027, 'summer is said hello to, once'); assert.equal(await p.innerText('#dp-now b'), '$700'); await look('summer');
+    // its three ways on, each there and back, by tap and by Escape
+    for (const [id, to] of [['tonight', 'title'], ['see', 'waiting'], ['build', 'rooms']]) { await p.click('#dp-' + id); await phase(p, to); assert.ok(!await p.isVisible('#dp-home')); await look(to); await p.waitForTimeout(400); if (id === 'see') await p.keyboard.press('Escape'); else await p.click('#dp-toPrac'); await phase(p, 'home'); assert.ok(await p.isVisible('#dp-home')); }
+    // a tap on a room opens what's in it; a drag, the arrow keys and the wheel look around, and are never a tap
+    let a = await steady('steri'); await p.mouse.click(a.x, a.y); await phase(p, 'rooms'); await p.waitForTimeout(400); await p.click('#dp-toPrac'); await phase(p, 'home'); a = await steady('wait'); await p.mouse.click(a.x, a.y); await phase(p, 'waiting'); await p.waitForTimeout(400); await p.click('#dp-toPrac'); await phase(p, 'home');
+    a = await steady('steri'); await p.mouse.move(a.x, a.y); await p.mouse.down(); await p.mouse.move(a.x - 40, a.y - 10, { steps: 4 }); await p.mouse.up(); assert.equal(await p.evaluate(() => window.game.phase), 'home', 'a drag is not a tap'); let b = await steady('steri'); assert.ok(moved(a, b) > 12, 'a drag moves the practice');
+    await p.keyboard.press('ArrowRight'); let c = await steady('steri'); assert.ok(moved(b, c) > 12, 'so do the arrow keys'); await p.mouse.move(a.x, a.y); for (let i = 0; i < 60; i++) await p.mouse.wheel(0, 400); await p.waitForTimeout(600); for (let i = 0; i < 80; i++) await p.keyboard.press(i % 2 ? 'ArrowDown' : 'ArrowRight'); await p.waitForTimeout(600); await look('far'); await p.click('#dp-build'); await phase(p, 'rooms'); await p.waitForTimeout(400); await p.click('#dp-toPrac'); await phase(p, 'home'); a = await steady('steri'); assert.ok(a, 'and it comes back by itself');
+    // the day goes on while it's open, and the year
+    for (const [day, hour, name] of [['2027-07-15', 19.4, 'Summer evening'], ['2027-07-15', 23, 'Summer night'], ['2027-09-24', 9.5, 'Fall day'], ['2027-12-02', 17.5, 'Winter night'], ['2028-03-21', 9.5, 'Spring day']]) { await p.evaluate(w => { window.DP_WHEN = w; }, { day, hour }); await says(name); await p.waitForFunction(s => window.game.world.sprite(s), name.startsWith('Winter') ? 'baresnow' : 'pinet'); await look(name.replace(' ', '-').toLowerCase()); }
+    assert.deepEqual(bad, [], `home at ${at}`); console.log(`${at}: the practice opens the game, by hand, by key and through the year`);
+  } catch (e) { if (shots) await p.screenshot({ path: path.join(shots, `failed-home-${width}.png`) }).catch(() => {}); console.error(at, 'home', bad, errors); throw e; } finally { await ctx.close(); }
 }
 
 /* the longest question and case in the bank, and each half as long again: every choice can be reached and locked */
@@ -288,7 +314,7 @@ async function quick(browser) {
     await p.evaluate(() => { const f = window.game.fight; Object.assign(f, { hand: [1, 2].map(u => ({ u, id: 'scaler', up: 0 })), energy: 9 }); Object.assign(f.foes[0], { hp: 8, tartar: 0, raged: true }); });
     await p.click('#dp-fight'); await phase(p, 'play'); await p.evaluate(() => { const w = window.game.world, falls = w.foeDies; window.falls = []; w.foeDies = (...a) => { window.falls.push(document.querySelector('#dp-foeHp').textContent); return falls(...a); }; for (let i = 0; i < 2; i++) document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true })); });
     assert.equal(await p.evaluate(() => window.game.fight.over), 'win'); await phase(p, 'end'); assert.deepEqual((await p.evaluate(() => window.falls)).map(t => t.split(' ')[0]), ['0'], 'the last hit lands, then the germ falls, once');
-    await p.waitForTimeout(400); await p.locator('#dp-panel .dp-go').click(); await phase(p, 'practice', 'title'); await p.waitForTimeout(1500); assert.ok(await p.evaluate(() => window.game.phase !== 'end'), 'the pay comes up once'); assert.deepEqual(errors, []); console.log('two quick instruments: the fight ends once, after the last hit');
+    await p.waitForTimeout(400); await p.locator('#dp-panel .dp-go').click(); await phase(p, 'home'); await p.waitForTimeout(1500); assert.ok(await p.evaluate(() => window.game.phase !== 'end'), 'the pay comes up once'); assert.deepEqual(errors, []); console.log('two quick instruments: the fight ends once, after the last hit');
   } finally { await ctx.close(); }
 }
 
@@ -330,7 +356,7 @@ async function sound(browser) {
 const arg = k => process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : null, SIZES = [{ width: 1366, height: 768 }, { width: 844, height: 390 }, { width: 390, height: 844 }, { width: 320, height: 568, still: true, dark: true }];      // --only and --size: one part, while working on it
 (async () => {
   const browser = await guard.launch(chromium, { executablePath: process.env.CHROMIUM_PATH, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const jobs = [...SIZES.filter(s => s.width !== 844).map(s => ['walk', s.width, () => walk(browser, s)]), ...SIZES.map(s => ['stops', s.width, () => stops(browser, s)]), ...SIZES.map(s => ['visits', s.width, () => visits(browser, s)]), ['longest', 320, () => longest(browser)], ['noWebGL', 390, () => noWebGL(browser)], ['quick', 390, () => quick(browser)], ['sound', 320, () => sound(browser)]].filter(([k, w]) => (!arg('--only') || k === arg('--only')) && (!arg('--size') || w === +arg('--size')));
+  const jobs = [...SIZES.filter(s => s.width !== 844).map(s => ['walk', s.width, () => walk(browser, s)]), ...SIZES.map(s => ['stops', s.width, () => stops(browser, s)]), ...SIZES.map(s => ['visits', s.width, () => visits(browser, s)]), ...SIZES.map(s => ['home', s.width, () => home(browser, s)]), ['longest', 320, () => longest(browser)], ['noWebGL', 390, () => noWebGL(browser)], ['quick', 390, () => quick(browser)], ['sound', 320, () => sound(browser)]].filter(([k, w]) => (!arg('--only') || k === arg('--only')) && (!arg('--size') || w === +arg('--size')));
   // three or so at a time: each draws its scene without a graphics card
   let bad = 0; const line = async () => { while (jobs.length) { const [k, w, job] = jobs.shift(), t = Date.now(); try { await job(); console.log(`  ${k} ${w}: ${Math.round((Date.now() - t) / 1000)} s`); } catch (e) { bad++; console.error(`${k} ${w} failed:`, e); } } };
   try { await Promise.all([line(), line(), line(), line()]); if (bad) process.exitCode = 1; } finally { await browser.close(); }

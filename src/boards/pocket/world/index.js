@@ -80,7 +80,7 @@ module.exports = async function open(o) {
     showRooms: K.showRooms, build: K.build, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
     project: p => view(p), settle: p => view(p, true), free(r) { w.area = r; },
     /* looking around the practice: by so many of the page's pixels, so much closer, and what's there. A tap or a drag ends the look at the street */
-    pan(dx, dy) { glance = 0; V.tx = clamp(V.tx - dx / V.s, -170, 270); V.ty = clamp(V.ty - dy / V.s, -60, clamp(330 - H / V.s / 2, 60, 190)); V.x = V.tx; V.y = V.ty; }, zoom(k) { glance = 0; V.near = clamp(V.near * k, .7, 2.4); }, spot: (x, y) => K.spot(x / V.s - V.ax + V.x, y / V.s - V.ay + V.y),
+    pan(dx, dy) { glance = 0; V.tx = clamp(V.tx - dx / V.s, -170, 190); V.ty = clamp(V.ty - dy / V.s, -60, clamp(330 - H / V.s / 2, 60, 190)); V.x = V.tx; V.y = V.ty; }, zoom(k) { glance = 0; V.near = clamp(V.near * k, .7, 2.4); }, spot: (x, y) => K.spot(x / V.s - V.ax + V.x, y / V.s - V.ay + V.y),
     wide(on) { V.wide = on; if (!on) { glance = 0; home(); } },
     /* the first visit of a season: one look at the street, then back */
     glance() { if (calm) return; const g = glance = {}, [x, y] = K.street(); V.tx = x; V.ty = y; V.near = 1.25; w.wait(3400).then(() => { if (glance === g && mode !== 'fight') { glance = 0; home(); } }); },
