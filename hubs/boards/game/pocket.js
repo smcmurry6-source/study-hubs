@@ -103,7 +103,7 @@ def("world/engine.js", function(module, require){
       },
       still(n, f, o = {}) { // one frame, lit once on the page's side: card art and portraits
         const s = SPR[n], r = s.f[f], h = ART.sheets[names[s.sheet]].h, c = document.createElement('canvas'), pad = o.pad || 0, q = o.crop || [0, 0, r[2], r[3]]; c.width = q[2] + pad * 2; c.height = q[3] + pad * 2; const t = document.createElement('canvas'); t.width = r[2]; t.height = r[3] * 2; const tg = t.getContext('2d', { willReadFrequently: true }); tg.drawImage(imgs[s.sheet], r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]); tg.drawImage(imgs[s.sheet], r[0], r[1] + h, r[2], r[3], 0, r[3], r[2], r[3]); const d = tg.getImageData(0, 0, r[2], r[3] * 2).data, cx = c.getContext('2d'), out = cx.createImageData(q[2], q[3]);
-        for (let y = 0; y < q[3]; y++) for (let x = 0; x < q[2]; x++) { const X = x + q[0], Y = y + q[1], i = (Y * r[2] + X) * 4, j = i + r[2] * r[3] * 4, m = Math.round(d[i] / 4); if (!m || X >= r[2] || Y >= r[3]) continue; const nx = d[j] / 127.5 - 1, ny = d[j + 1] / 127.5 - 1, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)), L = (o.amb || .3) + .16 * ny + (d[i + 1] / 127.5 - 1) * .95 + .62 * (o.key || 1) * Math.max(0, (-nx * .5 + ny * .62 + nz * .6) * .8 + .2), lv = d[i + 1] < 2 ? 0 : Math.max(0, Math.min(7, Math.floor(L * 8))), k = (m * 8 + lv) * 4, e = 1 + d[i + 2] / 400, p = (y * q[2] + x) * 4; out.data[p] = Math.min(255, ramp[k] * e); out.data[p + 1] = Math.min(255, ramp[k + 1] * e); out.data[p + 2] = Math.min(255, ramp[k + 2] * e); out.data[p + 3] = 255; }
+        for (let y = 0; y < q[3]; y++) for (let x = 0; x < q[2]; x++) { const X = x + q[0], Y = y + q[1], i = (Y * r[2] + X) * 4, j = i + r[2] * r[3] * 4, m0 = Math.round(d[i] / 4), m = o.map ? (o.map.find(p => p[0] === m0) || [0, m0])[1] : m0; if (!m || X >= r[2] || Y >= r[3]) continue; const nx = d[j] / 127.5 - 1, ny = d[j + 1] / 127.5 - 1, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)), L = (o.amb || .3) + .16 * ny + (d[i + 1] / 127.5 - 1) * .95 + .62 * (o.key || 1) * Math.max(0, (-nx * .5 + ny * .62 + nz * .6) * .8 + .2), lv = d[i + 1] < 2 ? 0 : Math.max(0, Math.min(7, Math.floor(L * 8))), k = (m * 8 + lv) * 4, e = 1 + d[i + 2] / 400, p = (y * q[2] + x) * 4; out.data[p] = Math.min(255, ramp[k] * e); out.data[p + 1] = Math.min(255, ramp[k + 1] * e); out.data[p + 2] = Math.min(255, ramp[k + 2] * e); out.data[p + 3] = 255; }
         cx.putImageData(out, pad, pad); return c.toDataURL(); }
     };
     /* frames handed over but not drawn yet, and how long one really takes: the page's own clock can't tell, since a slow
@@ -121,8 +121,8 @@ def("world/engine.js", function(module, require){
 });
 /* ---- world/atlas.js ---- */
 def("world/atlas.js", function(module, require){
-/* Built by the sprite baker (docs/boards/game/prototype/bake/pack.py): where every frame sits in the three sheets, and the color ramps. */
-module.exports = {"sheets":{"pocket":{"w":1536,"h":598,"s":{"timA":{"f":[[1434,421,94,56,50,53],[0,487,94,56,50,53],[804,421,94,57,50,53],[898,421,94,57,50,53],[94,487,94,56,50,53],[992,421,94,57,50,54],[1086,421,94,57,50,54],[1180,421,94,57,50,54],[188,487,94,56,50,53],[955,487,95,55,49,56],[1050,487,94,55,50,54],[1144,487,94,55,50,54],[1238,487,96,55,50,56],[1334,487,98,55,49,54],[1432,487,98,55,49,54],[1102,325,71,72,51,65],[0,421,69,66,51,54],[0,543,111,55,49,54],[1422,325,102,67,48,53],[138,421,102,65,49,52]],"z":[-100,100],"a":{"idle":[0,8],"blink":[8,1],"run":[9,6],"scaler":[15,5]}},"timB":{"f":[[425,421,92,62,51,53],[282,487,111,56,49,53],[393,487,111,56,49,53],[504,487,92,56,50,53],[111,543,96,55,50,52],[615,421,93,59,51,52],[1353,325,69,69,51,57],[69,421,69,66,51,54],[596,487,92,56,49,53],[207,543,87,55,50,53],[339,421,86,64,50,61],[1022,325,80,74,50,72],[517,421,98,60,51,53],[294,543,112,55,50,53]],"z":[-100,100],"a":{"drill":[0,3],"dam":[3,3],"throwL":[6,1],"throwA":[7,1],"toss":[8,2],"mirror":[10,2],"beam":[12,2]}},"timC":{"f":[[406,543,94,55,50,52],[938,325,84,76,50,81],[1173,325,86,71,50,74],[1259,325,94,71,52,63],[708,421,96,59,51,53],[240,421,99,65,51,53],[500,543,79,54,50,51],[579,543,79,53,50,50],[658,543,79,53,50,50],[895,543,79,52,50,49],[737,543,79,53,50,50],[816,543,79,53,50,50],[688,487,107,56,50,53],[795,487,80,56,50,53],[1274,421,80,57,50,53],[875,487,80,56,50,53],[1354,421,80,57,50,54]],"z":[-100,100],"a":{"cheer":[0,3],"hurt":[3,2],"fall":[5,3],"nap":[8,4],"floss":[12,1],"bye":[13,4]}},"gerA":{"f":[[1008,114,123,104,70,94],[124,222,125,102,71,92],[374,222,125,101,71,91],[499,222,125,101,71,91],[249,222,125,102,71,92],[762,114,123,105,70,95],[120,114,122,107,69,97],[940,0,120,108,68,98],[1060,0,120,108,68,98],[640,114,122,106,69,96],[1131,114,123,104,70,94],[1254,114,123,104,70,94],[624,222,125,101,71,91],[749,222,125,101,71,91],[885,114,123,105,70,95],[1180,0,121,108,69,98],[1301,0,121,108,69,98]],"z":[-100,100],"a":{"idle":[0,10],"blink":[10,1],"numb":[11,6]}},"gerB":{"f":[[1405,222,128,96,72,86],[391,325,135,92,76,81],[128,325,132,94,73,83],[135,0,137,112,86,102],[242,114,146,107,93,97],[1133,222,145,99,89,88],[874,222,133,101,78,91],[388,114,127,107,72,97],[544,0,133,110,75,99],[1007,222,126,101,72,91],[1377,114,125,104,71,94]],"z":[-100,100],"a":{"wind":[0,3],"bite":[3,4],"puff":[7,2],"spit":[9,2]}},"gerC":{"f":[[515,114,125,107,71,97],[0,325,128,96,72,86],[0,222,124,103,70,93],[260,325,131,93,74,83],[526,325,134,89,76,78],[815,0,125,109,73,99],[272,0,136,112,83,102],[677,0,138,110,84,100],[408,0,136,112,83,102],[0,0,135,114,83,104],[0,114,120,108,67,98],[1278,222,127,98,72,88],[660,325,134,89,76,78],[794,325,144,79,81,67]],"z":[-100,100],"a":{"hurt":[0,3],"hard":[3,3],"roar":[6,4],"die":[10,4]}},"baby":{"f":[[1304,543,36,29,16,25],[1076,543,33,32,15,29],[1109,543,34,32,15,28],[1240,543,35,30,16,26]],"z":[-100,100]},"tools":{"f":[[1206,543,34,31,7,23],[1143,543,30,32,7,24],[1005,543,36,40,15,29],[974,543,31,41,12,26],[1352,543,23,25,7,19],[1041,543,35,40,7,32],[1173,543,33,32,7,23],[1447,543,39,19,16,19],[1275,543,29,30,11,25]],"z":[-100,100]},"plates":{"f":[[1423,543,24,20,12,10],[1486,543,20,18,9,9],[1375,543,27,23,15,10],[1506,543,17,18,7,8],[1402,543,21,22,12,9]],"z":[-100,100]},"lamp":{"f":[[1340,543,12,26,6,3]],"z":[-200,120]}}},"burrow":{"w":760,"h":851,"s":{"ground":{"f":[[0,581,760,160,380,36]],"z":[-200,120]},"village":{"f":[[0,220,720,190,360,170]],"z":[-200,120]},"far":{"f":[[0,0,640,220,320,200]],"z":[-260,80]},"ceil":{"f":[[0,410,700,171,350,90]],"z":[-200,120]},"fore":{"f":[[0,741,760,110,380,70]],"z":[-200,120]}}},"clinic":{"w":720,"h":665,"s":{"yard":{"f":[[0,0,720,450,290,160]],"z":[-300,340]},"op":{"f":[[0,450,128,118,62,50]],"z":[-300,340]},"wait":{"f":[[384,450,125,116,62,48]],"z":[-300,340]},"steri":{"f":[[128,450,128,118,62,50]],"z":[-300,340]},"xray":{"f":[[256,450,128,118,62,50]],"z":[-300,340]},"pharm":{"f":[[509,450,125,90,62,22]],"z":[-300,340]},"folk0":{"f":[[628,568,15,32,7,29],[651,603,16,30,8,28],[667,603,16,30,8,28],[643,568,15,32,7,29],[211,603,18,31,9,28],[229,603,18,31,9,28],[269,568,15,33,8,30],[247,603,16,31,8,29],[263,603,16,31,8,29],[284,568,15,33,8,30],[299,568,18,33,9,29],[317,568,18,33,9,29],[279,603,18,31,9,28],[297,603,15,31,7,28],[658,568,15,32,8,29],[26,568,19,34,11,28],[312,603,18,31,10,28],[330,603,18,31,10,28],[673,568,18,32,8,29],[691,568,18,32,8,29],[348,603,35,31,19,31]],"z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"folk1":{"f":[[45,568,15,34,7,31],[0,603,16,32,8,30],[16,603,16,32,8,30],[60,568,15,34,7,31],[335,568,18,33,9,30],[353,568,18,33,9,30],[32,603,15,32,8,29],[383,603,16,31,8,29],[399,603,16,31,8,29],[47,603,15,32,8,29],[371,568,18,33,9,29],[389,568,18,33,9,29],[407,568,18,33,9,30],[425,568,15,33,7,30],[62,603,15,32,8,29],[634,450,19,36,11,30],[440,568,18,33,10,30],[458,568,18,33,10,30],[415,603,18,31,8,28],[433,603,18,31,8,28],[451,603,35,31,19,31]],"z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"folk2":{"f":[[476,568,16,33,8,30],[77,603,16,32,8,30],[93,603,16,32,8,30],[492,568,16,33,8,30],[508,568,18,33,9,30],[526,568,18,33,9,30],[544,568,16,33,8,30],[109,603,16,32,8,30],[125,603,16,32,8,30],[560,568,16,33,8,30],[75,568,18,34,9,30],[93,568,18,34,9,30],[141,603,18,32,9,29],[576,568,16,33,8,30],[159,603,16,32,8,29],[653,450,19,35,11,29],[592,568,18,33,10,30],[610,568,18,33,10,30],[175,603,18,32,8,29],[193,603,18,32,8,29],[486,603,35,31,19,31]],"z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"tims":{"f":[[521,603,26,31,14,28],[683,603,26,30,14,27],[0,635,26,30,14,27],[547,603,26,31,14,28],[52,635,27,29,15,27],[79,635,27,29,15,27],[672,450,26,35,12,27],[111,568,26,34,12,26],[137,568,26,34,12,26],[0,568,26,35,12,27],[163,568,27,34,12,26],[190,568,27,34,12,26],[573,603,26,31,14,27],[599,603,26,31,14,27],[625,603,26,31,14,27],[26,635,26,30,14,27],[217,568,26,34,12,26],[243,568,26,34,12,26]],"z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"wave":[14,2],"workB":[16,2]}},"cat":{"f":[[106,635,26,17,13,11],[132,635,26,17,13,11],[158,635,26,17,13,11],[184,635,26,17,13,11]],"z":[-100,100]}}}},"ramps":["","443a6e6d5f979b8bb6c5b6cde5daddf8f0e8fffcf4ffffff","3c2f585c4a7484708fa894a5c9b7b6e2d3c6f2e7d6fff8ea","0d2a3a12424d17616021847436a7895fc7a096e2bdd2f7dc","5b3a4e8a5c62b98a7adcb797f1d8b2fbebccfff7e2ffffff","2a152848243a6d3a4593564fb8775bd79d6dedc48bfbe4b2","1d0f22331a304d28396b3b4488524fa56e5dc39073dfb48f","3d1c306d3338a0553acd8240eaae4dfbd36bffec9cfffbdb","1d2340343f635264887a90ada5bbcdcbdde5eaf6f6ffffff","120a1e1a10292317353021434430565e467080668fa88fb3","b9aec9d3c9dce8e1ecf6f2f6ffffffffffffffffffffffff","7b3350a94e63d06f77ec918bf9ada0ffc7b5ffdccbfff0e2","2b0d2345153066203d8c304ab34657d36467ea8a80fab4a2","1b2b522a4a7c3f73a861a0cb8fc9e4bfe6f3e4f8fbffffff","2b14264c243375393b9d5641c17a4cdea162f2c988ffe9bd","0d2b3612474a1c6a5535905a5fb45e93d469c7ec85f2fcb8","1b3f422a64544a8b6177b06ca7d07bd0e793ecf6b8fdffe2","0a22300f3a4216574c2675514394566db25d9dcd70cfe694","102a2c1b47382f66404e864577a44ca5c259d0dc77f1f2a8","0f3035175043257549449a4c76bd54acdb69d9f08ff7ffcc","33263f5441587a616aa08578c2a98addcaa3f1e6c4fffbe8","40133374203fa83547d5534ff07a62ffa381ffc9a6ffecd2","6b55789a8296c7b1b0e8d8c6fbf0d9fffaeaffffffffffff","6c4f5e987474c49f8ae4c7a3f7e4bdfff4d6fffcebffffff","2e1032521c427c2d53a84664cd6777e88e8ff9b6a9ffdcc8","220b2a3a1438571f47762f55964565b46077cf818ce6a7a5","4216386f244b9f3a5ccb5a6ce9827efbac96ffd0b2fff0d6","3e1031701b3ba62c42d64a48f27557ffa06dffca92fff0c8","1225481b40692663873c8ba161b3b592d5c7c5efdaf0fff0","2f1a2e51303c7a4e4aa37458c89d6be4c485f6e2abfffad8","8a3b2ec2632fee9238ffbb4dffd977ffeeaafffbd9ffffff","38243f5b4058836471aa8a88cbafa0e4d0b8f5e9d2fffbee","3c47845d6fad8398cfabc0e6cfdef5e8f1fcf8fcffffffff","4a23387a3f45a96350d08b60eab37af8d49bffebc2fff9e4","1f2450303c74455997617cb686a3d0afc8e5d6e7f4f4fcff","16364023554f377a63569f7982c093b0dab0d8efcff6ffee","431a3b702b4ba04559c96867e59079f7b893ffdcb7fff5de","311a3054303f7d4b4aa46a54c78f64e2b57cf4d79dfff3cc","45446e6a6c929296b2b6bccdd5dbe2ebf0f0fafdf8ffffff","28305c3f4d7e5d709f8296bba9bbd3cedbe7ebf3f7ffffff","0d2440143c521f585c3177634f966a79b476a9d08ddbeab4","1f123038203e573349784c5498695fb68b70d2b089ebd6ad","1c1d402b2f5b3f477658638f7682a797a4bebcc7d5e3eaee","33142f58233f81384aa75353c6735edf9870f1c08cffe6b8","142a581f4a882f74b84fa3dc7fcaf0b3e6fae0f8ffffffff","40133374203fa83547d5534ff07a62ffa381ffc9a6ffecd2","5a2a3e8b4a4cb9705cde9b74f4c093ffdcb3fff0d3fffaec","1a0f222e1a30472a3d643f49845954a47862c49e7ae2c89e","5d4a668b7682b8a59bdacbb4f0e6cdfbf5e2fffdf3ffffff","45202f7a3b35af5e3ada8745f5b05cffd282ffebb4fffbe4","3a163864234a93365abf5167df7676f3a18cffcba9ffeed0","5b23508d3a6bbd5a83e18198f7abadffcfc4ffeaddffffff","2d235848397c68559f8c78bdb19fd5d2c5e8ece5f6ffffff","2a124043205c61357583508ca873a3cd9dbbeccbd4ffeef0","3c1c346235408d5548b47a57d49f6fecc491fbe3bbfff8e2","25122a40212f613638845142a77052c6946ce1bb92f5e0c0","161f4a243a7238599a567fbd80a6d8adcbecd8eaf8f8ffff","4b3a5a77627ca5909accb9b3e9dbcaf9f0dffffbf0ffffff","260a2e4a12387c1d3fb03343dd5a48f58c58ffc07cffeebb","3d18386e2b48a5484fd2705aefa06cfdc98cffe6b4fffbe2","1c0726380c305e15388a2440b83e46dc684ef39a62ffcf90","141a4822356f335a984b86ba72b2d3a3d7e5d2f0f0f8ffff","26346a3d5a925c86b583afd0acd1e4d0e9f0ecfaf8ffffff","1014401a2a602848823a6ca25895c085bcd8b6dde8e6f8f4"],"mat":{"ENAMEL":1,"ENAMEL2":2,"TEAL":3,"CREAM":4,"WOOD":5,"WOODD":6,"BRASS":7,"STEEL":8,"INK":9,"WHITE":10,"PINK":11,"MOUTH":12,"GLASS":13,"LEATHER":14,"SLIME":15,"BELLY":16,"SPOT":17,"MOSS":18,"LEAF":19,"STONE":20,"CORAL":21,"EYEW":22,"TOOTHY":23,"GUM":24,"GUMD":25,"TUFT":26,"CAPR":27,"CAPT":28,"ROPE":29,"AMBERG":30,"PATH":31,"SNOW":32,"WALLW":33,"WALLB":34,"WALLG":35,"WALLR":36,"FLOORW":37,"TILE":38,"TILEB":39,"PINE":40,"BARK":41,"ASPH":42,"BRICK":43,"BLUEG":44,"CLOTH1":45,"SKIN1":46,"HAIR":47,"PAPER":48,"CATF":49,"RUG":50,"FLOW":51,"LILAC":52,"WATER":53,"SKIN2":54,"SKIN3":55,"CLOTH2":56,"BONE":57}};
+/* Built by the sprite baker (tools/pocket/bake/pack.py): where every frame sits in the three sheets, and the color ramps. */
+module.exports = {"sheets":{"pocket":{"w":1536,"h":783,"s":{"timA":{"f":[[413,617,94,56,50,53],[507,617,94,56,50,53],[1077,555,94,57,50,53],[1171,555,94,57,50,53],[601,617,94,56,50,53],[1265,555,94,57,50,54],[1359,555,94,57,50,54],[0,617,94,57,50,54],[695,617,94,56,50,53],[82,674,95,55,49,56],[177,674,94,55,50,54],[271,674,94,55,50,54],[365,674,96,55,50,56],[461,674,98,55,49,54],[559,674,98,55,49,54],[1102,325,71,72,51,65],[1309,421,69,66,51,54],[657,674,111,55,49,54],[522,421,102,67,48,53],[0,490,102,65,49,52]],"z":[-100,100],"a":{"idle":[0,8],"blink":[8,1],"run":[9,6],"scaler":[15,5]}},"timB":{"f":[[1272,490,92,62,51,53],[789,617,111,56,49,53],[900,617,111,56,49,53],[1011,617,92,56,50,53],[768,674,96,55,50,52],[496,555,93,59,51,52],[0,421,69,69,51,57],[1378,421,69,66,51,54],[1103,617,92,56,49,53],[864,674,87,55,50,53],[649,490,86,64,50,61],[1022,325,80,74,50,72],[310,555,98,60,51,53],[951,674,112,55,50,53]],"z":[-100,100],"a":{"drill":[0,3],"dam":[3,3],"throwL":[6,1],"throwA":[7,1],"toss":[8,2],"mirror":[10,2],"beam":[12,2]}},"timC":{"f":[[1063,674,94,55,50,52],[938,325,84,76,50,81],[1173,325,86,71,50,74],[1259,325,94,71,52,63],[589,555,96,59,51,53],[102,490,99,65,51,53],[1239,674,79,54,50,51],[1399,674,79,53,50,50],[0,730,79,53,50,50],[237,730,79,52,50,49],[79,730,79,53,50,50],[158,730,79,53,50,50],[1195,617,107,56,50,53],[1302,617,80,56,50,53],[94,617,80,57,50,53],[1382,617,80,56,50,53],[174,617,80,57,50,54]],"z":[-100,100],"a":{"cheer":[0,3],"hurt":[3,2],"fall":[5,3],"nap":[8,4],"floss":[12,1],"bye":[13,4]}},"gerA":{"f":[[1008,114,123,104,70,94],[124,222,125,102,71,92],[374,222,125,101,71,91],[499,222,125,101,71,91],[249,222,125,102,71,92],[762,114,123,105,70,95],[120,114,122,107,69,97],[940,0,120,108,68,98],[1060,0,120,108,68,98],[640,114,122,106,69,96],[1131,114,123,104,70,94],[1254,114,123,104,70,94],[624,222,125,101,71,91],[749,222,125,101,71,91],[885,114,123,105,70,95],[1180,0,121,108,69,98],[1301,0,121,108,69,98]],"z":[-100,100],"a":{"idle":[0,10],"blink":[10,1],"numb":[11,6]}},"gerB":{"f":[[1405,222,128,96,72,86],[391,325,135,92,76,81],[128,325,132,94,73,83],[135,0,137,112,86,102],[242,114,146,107,93,97],[1133,222,145,99,89,88],[874,222,133,101,78,91],[388,114,127,107,72,97],[544,0,133,110,75,99],[1007,222,126,101,72,91],[1377,114,125,104,71,94]],"z":[-100,100],"a":{"wind":[0,3],"bite":[3,4],"puff":[7,2],"spit":[9,2]}},"gerC":{"f":[[515,114,125,107,71,97],[0,325,128,96,72,86],[0,222,124,103,70,93],[260,325,131,93,74,83],[526,325,134,89,76,78],[815,0,125,109,73,99],[272,0,136,112,83,102],[677,0,138,110,84,100],[408,0,136,112,83,102],[0,0,135,114,83,104],[0,114,120,108,67,98],[1278,222,127,98,72,88],[660,325,134,89,76,78],[794,325,144,79,81,67]],"z":[-100,100],"a":{"hurt":[0,3],"hard":[3,3],"roar":[6,4],"die":[10,4]}},"baby":{"f":[[733,730,36,29,16,25],[505,730,33,32,15,29],[538,730,34,32,15,28],[669,730,35,30,16,26]],"z":[-100,100]},"tools":{"f":[[635,730,34,31,7,23],[572,730,30,32,7,24],[434,730,36,40,15,29],[403,730,31,41,12,26],[781,730,23,25,7,19],[470,730,35,40,7,32],[602,730,33,32,7,23],[876,730,39,19,16,19],[704,730,29,30,11,25]],"z":[-100,100]},"plates":{"f":[[852,730,24,20,12,10],[915,730,20,18,9,9],[804,730,27,23,15,10],[935,730,17,18,7,8],[831,730,21,22,12,9]],"z":[-100,100]},"lamp":{"f":[[769,730,12,26,6,3]],"z":[-200,120]},"gerS":{"f":[[974,490,75,63,42,57],[157,555,76,61,43,55],[1364,490,76,62,43,55],[735,490,75,64,42,57],[201,490,74,65,42,59],[275,490,74,65,42,59],[1049,490,74,63,42,57],[1123,490,74,63,42,57],[1440,490,76,62,43,55],[349,490,74,65,42,59],[685,555,78,59,44,52],[0,674,82,56,46,49],[254,617,80,57,44,50],[624,421,83,67,52,61],[810,490,88,64,56,58],[408,555,88,60,54,53],[0,555,80,62,47,55],[423,490,77,65,43,58],[707,421,80,67,45,60],[80,555,77,62,44,55],[898,490,76,64,43,57],[334,617,79,57,45,50],[1318,674,81,54,46,47],[1447,421,75,66,44,60],[787,421,82,67,50,61],[69,421,82,69,50,62],[500,490,73,65,41,59],[233,555,77,61,43,54],[1157,674,82,55,46,48],[316,730,87,48,49,41],[573,490,76,65,43,59],[763,555,78,59,44,52],[1197,490,75,63,42,56]],"z":[-100,100],"a":{"gidle":[0,6],"gblink":[6,1],"numb":[7,3],"wind":[10,3],"bite":[13,4],"puff":[17,2],"spit":[19,2],"hard":[21,3],"roar":[24,2],"die":[26,4],"ghurt":[30,3]}},"camp":{"f":[[151,421,124,69,63,62],[1353,325,125,70,64,63],[275,421,124,69,63,62],[399,421,123,68,62,61]],"z":[-100,100]},"snail":{"f":[[869,421,109,67,53,63],[978,421,111,67,55,63],[1089,421,111,67,55,63],[1200,421,109,67,53,63]],"z":[-100,100]},"picker":{"f":[[841,555,59,59,31,56],[900,555,59,59,31,56],[959,555,59,59,31,56],[1018,555,59,58,31,55]],"z":[-100,100]}}},"burrow":{"w":760,"h":851,"s":{"ground":{"f":[[0,581,760,160,380,36]],"z":[-200,120]},"village":{"f":[[0,220,720,190,360,170]],"z":[-200,120]},"far":{"f":[[0,0,640,220,320,200]],"z":[-260,80]},"ceil":{"f":[[0,410,700,171,350,90]],"z":[-200,120]},"fore":{"f":[[0,741,760,110,380,70]],"z":[-200,120]}}},"clinic":{"w":720,"h":665,"s":{"yard":{"f":[[0,0,720,450,290,160]],"z":[-300,340]},"op":{"f":[[0,450,128,118,62,50]],"z":[-300,340]},"wait":{"f":[[384,450,125,116,62,48]],"z":[-300,340]},"steri":{"f":[[128,450,128,118,62,50]],"z":[-300,340]},"xray":{"f":[[256,450,128,118,62,50]],"z":[-300,340]},"pharm":{"f":[[509,450,125,90,62,22]],"z":[-300,340]},"folk0":{"f":[[628,568,15,32,7,29],[651,603,16,30,8,28],[667,603,16,30,8,28],[643,568,15,32,7,29],[211,603,18,31,9,28],[229,603,18,31,9,28],[269,568,15,33,8,30],[247,603,16,31,8,29],[263,603,16,31,8,29],[284,568,15,33,8,30],[299,568,18,33,9,29],[317,568,18,33,9,29],[279,603,18,31,9,28],[297,603,15,31,7,28],[658,568,15,32,8,29],[26,568,19,34,11,28],[312,603,18,31,10,28],[330,603,18,31,10,28],[673,568,18,32,8,29],[691,568,18,32,8,29],[348,603,35,31,19,31]],"z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"folk1":{"f":[[45,568,15,34,7,31],[0,603,16,32,8,30],[16,603,16,32,8,30],[60,568,15,34,7,31],[335,568,18,33,9,30],[353,568,18,33,9,30],[32,603,15,32,8,29],[383,603,16,31,8,29],[399,603,16,31,8,29],[47,603,15,32,8,29],[371,568,18,33,9,29],[389,568,18,33,9,29],[407,568,18,33,9,30],[425,568,15,33,7,30],[62,603,15,32,8,29],[634,450,19,36,11,30],[440,568,18,33,10,30],[458,568,18,33,10,30],[415,603,18,31,8,28],[433,603,18,31,8,28],[451,603,35,31,19,31]],"z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"folk2":{"f":[[476,568,16,33,8,30],[77,603,16,32,8,30],[93,603,16,32,8,30],[492,568,16,33,8,30],[508,568,18,33,9,30],[526,568,18,33,9,30],[544,568,16,33,8,30],[109,603,16,32,8,30],[125,603,16,32,8,30],[560,568,16,33,8,30],[75,568,18,34,9,30],[93,568,18,34,9,30],[141,603,18,32,9,29],[576,568,16,33,8,30],[159,603,16,32,8,29],[653,450,19,35,11,29],[592,568,18,33,10,30],[610,568,18,33,10,30],[175,603,18,32,8,29],[193,603,18,32,8,29],[486,603,35,31,19,31]],"z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"tims":{"f":[[521,603,26,31,14,28],[683,603,26,30,14,27],[0,635,26,30,14,27],[547,603,26,31,14,28],[52,635,27,29,15,27],[79,635,27,29,15,27],[672,450,26,35,12,27],[111,568,26,34,12,26],[137,568,26,34,12,26],[0,568,26,35,12,27],[163,568,27,34,12,26],[190,568,27,34,12,26],[573,603,26,31,14,27],[599,603,26,31,14,27],[625,603,26,31,14,27],[26,635,26,30,14,27],[217,568,26,34,12,26],[243,568,26,34,12,26]],"z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"wave":[14,2],"workB":[16,2]}},"cat":{"f":[[106,635,26,17,13,11],[132,635,26,17,13,11],[158,635,26,17,13,11],[184,635,26,17,13,11]],"z":[-100,100]}}}},"ramps":["","443a6e6d5f979b8bb6c5b6cde5daddf8f0e8fffcf4ffffff","3c2f585c4a7484708fa894a5c9b7b6e2d3c6f2e7d6fff8ea","0d2a3a12424d17616021847436a7895fc7a096e2bdd2f7dc","5b3a4e8a5c62b98a7adcb797f1d8b2fbebccfff7e2ffffff","2a152848243a6d3a4593564fb8775bd79d6dedc48bfbe4b2","1d0f22331a304d28396b3b4488524fa56e5dc39073dfb48f","3d1c306d3338a0553acd8240eaae4dfbd36bffec9cfffbdb","1d2340343f635264887a90ada5bbcdcbdde5eaf6f6ffffff","120a1e1a10292317353021434430565e467080668fa88fb3","b9aec9d3c9dce8e1ecf6f2f6ffffffffffffffffffffffff","7b3350a94e63d06f77ec918bf9ada0ffc7b5ffdccbfff0e2","2b0d2345153066203d8c304ab34657d36467ea8a80fab4a2","1b2b522a4a7c3f73a861a0cb8fc9e4bfe6f3e4f8fbffffff","2b14264c243375393b9d5641c17a4cdea162f2c988ffe9bd","0d2b3612474a1c6a5535905a5fb45e93d469c7ec85f2fcb8","1b3f422a64544a8b6177b06ca7d07bd0e793ecf6b8fdffe2","0a22300f3a4216574c2675514394566db25d9dcd70cfe694","102a2c1b47382f66404e864577a44ca5c259d0dc77f1f2a8","0f3035175043257549449a4c76bd54acdb69d9f08ff7ffcc","33263f5441587a616aa08578c2a98addcaa3f1e6c4fffbe8","40133374203fa83547d5534ff07a62ffa381ffc9a6ffecd2","6b55789a8296c7b1b0e8d8c6fbf0d9fffaeaffffffffffff","6c4f5e987474c49f8ae4c7a3f7e4bdfff4d6fffcebffffff","2e1032521c427c2d53a84664cd6777e88e8ff9b6a9ffdcc8","220b2a3a1438571f47762f55964565b46077cf818ce6a7a5","4216386f244b9f3a5ccb5a6ce9827efbac96ffd0b2fff0d6","3e1031701b3ba62c42d64a48f27557ffa06dffca92fff0c8","1225481b40692663873c8ba161b3b592d5c7c5efdaf0fff0","2f1a2e51303c7a4e4aa37458c89d6be4c485f6e2abfffad8","8a3b2ec2632fee9238ffbb4dffd977ffeeaafffbd9ffffff","38243f5b4058836471aa8a88cbafa0e4d0b8f5e9d2fffbee","3c47845d6fad8398cfabc0e6cfdef5e8f1fcf8fcffffffff","4a23387a3f45a96350d08b60eab37af8d49bffebc2fff9e4","1f2450303c74455997617cb686a3d0afc8e5d6e7f4f4fcff","16364023554f377a63569f7982c093b0dab0d8efcff6ffee","431a3b702b4ba04559c96867e59079f7b893ffdcb7fff5de","311a3054303f7d4b4aa46a54c78f64e2b57cf4d79dfff3cc","45446e6a6c929296b2b6bccdd5dbe2ebf0f0fafdf8ffffff","28305c3f4d7e5d709f8296bba9bbd3cedbe7ebf3f7ffffff","0d2440143c521f585c3177634f966a79b476a9d08ddbeab4","1f123038203e573349784c5498695fb68b70d2b089ebd6ad","1c1d402b2f5b3f477658638f7682a797a4bebcc7d5e3eaee","33142f58233f81384aa75353c6735edf9870f1c08cffe6b8","142a581f4a882f74b84fa3dc7fcaf0b3e6fae0f8ffffffff","40133374203fa83547d5534ff07a62ffa381ffc9a6ffecd2","5a2a3e8b4a4cb9705cde9b74f4c093ffdcb3fff0d3fffaec","1a0f222e1a30472a3d643f49845954a47862c49e7ae2c89e","5d4a668b7682b8a59bdacbb4f0e6cdfbf5e2fffdf3ffffff","45202f7a3b35af5e3ada8745f5b05cffd282ffebb4fffbe4","3a163864234a93365abf5167df7676f3a18cffcba9ffeed0","5b23508d3a6bbd5a83e18198f7abadffcfc4ffeaddffffff","2d235848397c68559f8c78bdb19fd5d2c5e8ece5f6ffffff","2a124043205c61357583508ca873a3cd9dbbeccbd4ffeef0","3c1c346235408d5548b47a57d49f6fecc491fbe3bbfff8e2","25122a40212f613638845142a77052c6946ce1bb92f5e0c0","161f4a243a7238599a567fbd80a6d8adcbecd8eaf8f8ffff","4b3a5a77627ca5909accb9b3e9dbcaf9f0dffffbf0ffffff","260a2e4a12387c1d3fb03343dd5a48f58c58ffc07cffeebb","3d18386e2b48a5484fd2705aefa06cfdc98cffe6b4fffbe2","1c0726380c305e15388a2440b83e46dc684ef39a62ffcf90","141a4822356f335a984b86ba72b2d3a3d7e5d2f0f0f8ffff","26346a3d5a925c86b583afd0acd1e4d0e9f0ecfaf8ffffff","1014401a2a602848823a6ca25895c085bcd8b6dde8e6f8f4"],"mat":{"ENAMEL":1,"ENAMEL2":2,"TEAL":3,"CREAM":4,"WOOD":5,"WOODD":6,"BRASS":7,"STEEL":8,"INK":9,"WHITE":10,"PINK":11,"MOUTH":12,"GLASS":13,"LEATHER":14,"SLIME":15,"BELLY":16,"SPOT":17,"MOSS":18,"LEAF":19,"STONE":20,"CORAL":21,"EYEW":22,"TOOTHY":23,"GUM":24,"GUMD":25,"TUFT":26,"CAPR":27,"CAPT":28,"ROPE":29,"AMBERG":30,"PATH":31,"SNOW":32,"WALLW":33,"WALLB":34,"WALLG":35,"WALLR":36,"FLOORW":37,"TILE":38,"TILEB":39,"PINE":40,"BARK":41,"ASPH":42,"BRICK":43,"BLUEG":44,"CLOTH1":45,"SKIN1":46,"HAIR":47,"PAPER":48,"CATF":49,"RUG":50,"FLOW":51,"LILAC":52,"WATER":53,"SKIN2":54,"SKIN3":55,"CLOTH2":56,"BONE":57}};
 });
 /* ---- world/kit.js ---- */
 def("world/kit.js", function(module, require){
@@ -164,7 +164,8 @@ module.exports = function sparks(w) {
 });
 /* ---- world/burrow.js ---- */
 def("world/burrow.js", function(module, require){
-/* The burrow in the gums: Timmy, the germ, and everything they do to each other. */
+/* The burrow in the gums: Timmy, one to three germs (G, in the fight's own order), and everything they do to each other; and the
+   quiet stops, where there's someone to meet instead. What a germ does here takes its place in the fight, i. */
 'use strict';
 const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require("world/kit.js");
 module.exports = function burrow(w) {
@@ -172,91 +173,164 @@ module.exports = function burrow(w) {
   let heal = 0, healTo = 0;
   /* ---------- the two fighters ---------- */
   const M = { SLIME: 15, BELLY: 16, SPOT: 17, MOSS: 18, C1: 45, C2: 56, HAIR: 47, SKIN: 46 }, RAGE = [[15, 58], [16, 59], [17, 60]], NUMB = [[15, 61], [16, 62], [17, 63]], AN = {};
-  const T = { home: -60, x: -60, y: 0, set: 'idle', f: 0, fps: 8, loop: true, sx: 1, sy: 1, rot: 0, flash: 0, trail: [], shield: 0, shieldTo: 0, blink: 2 }, F = { home: 56, x: 56, y: 0, set: 'idle', f: 0, fps: 8, loop: true, sx: 1, sy: 1, rot: 0, flash: 0, rage: false, numb: 0, dose: 0, plates: 0, kick: [], on: true, baby: false, blink: 3 };
+  const T = { home: -60, x: -60, y: 0, z: 16, set: 'idle', f: 0, fps: 8, loop: true, sx: 1, sy: 1, rot: 0, flash: 0, trail: [], shield: 0, shieldTo: 0, blink: 2 }, G = [], AS = {};
+  /* where they stand, by how many: k how big, z how near, d how far down the ground that puts them */
+  const BIG = { k: 1, z: 16, d: 0 }, NEAR = { k: .6, z: 74, d: 9 }, FAR = { k: .6, z: 6, d: 0 };
+  const SPOTS = { one: [{ x: 56, ...BIG }], two: [{ x: 22, ...NEAR }, { x: 86, ...FAR }], three: [{ x: 8, ...NEAR }, { x: 58, ...FAR }, { x: 108, ...NEAR }], pair: [{ x: 44, ...BIG }, { x: 110, ...NEAR }], raft: [{ x: 62, ...BIG }, { x: 6, ...NEAR }, { x: 118, ...NEAR }], four: [{ x: 2, ...NEAR }, { x: 42, ...FAR }, { x: 82, ...NEAR }, { x: 122, ...FAR }] };
+  /* the colors each comes in until it has a drawing of its own (DP-05): slime, belly and spots */
+  const SKIN = { trep: [52, 48, 53], redtrep: [52, 48, 53], fuso: [49, 4, 14], calculus: [20, 57, 41], redcomplex: [50, 36, 12], redtan: [14, 4, 6] };
+  const germ = (id, at) => ({ id, home: at.x, x: at.x, y: 0, z: at.z, d: at.d, k: at.k, map: SKIN[id] ? SKIN[id].map((to, i) => [15 + i, to]) : null, set: 'idle', f: 0, fps: 8, loop: true, sx: 1, sy: 1, rot: 0, flash: 0, rage: false, numb: 0, dose: 0, plates: 0, kick: [], on: true, baby: false, blink: rand(1, 4) });
+  const on = () => G.filter(g => g.on && !g.baby);
   const ROCKS = [[46, 46, 30, 1], [-34, 72, 10, 3], [38, 14, 42, 2], [30, 66, 26, 4], [-50, 12, 36, 0], [54, 28, 24, 3], [-14, 8, 48, 1], [14, 10, 48, 4]];
-  const setA = (o, n, fps = 8, loop = true) => { if (o.set === n && o.loop && loop) return; o.set = n; o.f = 0; o.fps = fps; o.loop = loop; }, len = n => AN[n][2]; const rest = o => { if (o === T) setA(T, T.shieldTo ? 'dam' : 'idle', T.shieldTo ? 14 : 8, !T.shieldTo); else setA(F, F.numb ? 'numb' : 'idle', F.numb ? 5 : F.rage ? 13 : 9); };
-  const pose = (o, n, i = 0) => { o.set = n; o.f = i; o.fps = 0; o.loop = false; }, foePos = h => ({ x: F.x, y: h * 25 }), timPos = h => ({ x: T.x, y: h * 24 });
-  function step(o, dt) { if (o.fps) { o.f += dt * o.fps; const n = len(o.set); if (o.f >= n) o.f = o.loop ? o.f % n : n - .01; } o.flash = Math.max(0, o.flash - dt * 7); o.sx = lerp(o.sx, 1, 1 - Math.exp(-14 * dt)); o.sy = lerp(o.sy, 1, 1 - Math.exp(-14 * dt)); if ((o.set === 'idle') && (o.blink -= dt) < -.13) o.blink = rand(1.8, 4.6); }
-  function hurtFoe(h, crit) {
-    const x = F.x - 24, y = rand(38, 62), goo = F.rage ? C.hot : C.goo; F.flash = 1; F.sx = crit ? .82 : .9; F.sy = crit ? 1.16 : 1.08; if (h.dmg) pose(F, 'ghurt', 0); shake(crit ? 7 : 3); w.punch = Math.max(w.punch, crit ? .09 : .035); if (crit) { w.ab = 2.2; w.flash = .16; w.flashC = [1, .92, .6]; ring(x, y, C.gold, 62, .42); glow(x, y, C.gold, 44, .22); }
-    burst(x, y, crit ? 18 : 8, { k: 2, c: C.spark, v: crit ? 190 : 120, g: 60, s: crit ? 5 : 3.4, s1: .6, life: .42, add: true, floor: null }); if (h.dmg) burst(x, y, crit ? 26 : 11, { k: 7, c: goo, v: crit ? 170 : 110, up: 60, s: crit ? 3 : 2.3, dir: PI * .8, arc: 1.4, life: .9 }); if (h.tar) { burst(x, y + 14, 14, { c: C.rock, v: 150, up: 60, s: 2.4, spin: true, life: .9 }); puffs(x, y + 10, 5); }
-    const a = F.home; tween(260, k => { F.x = a + Math.sin(k * PI) * (crit ? 16 : 8); }).then(() => { if (F.set === 'ghurt') rest(F); }); later(() => { if (F.set === 'ghurt') F.f = 1; }, 90 / w.pace); stop(crit ? 130 : 55);
+  const setA = (o, n, fps = 8, loop = true) => { if (o.set === n && o.loop && loop) return; o.set = n; o.f = 0; o.fps = fps; o.loop = loop; }, len = (o, n) => o === T ? AN[n][2] : look(o, n)[2]; const rest = o => { if (o === T) setA(T, T.shieldTo ? 'dam' : 'idle', T.shieldTo ? 14 : 8, !T.shieldTo); else setA(o, o.numb ? 'numb' : 'idle', o.numb ? 5 : o.rage ? 13 : 9); };
+  const look = (g, n) => { const set = g.baby ? AN : g.k < 1 ? AS : AN; return set[n === 'idle' ? 'gidle' : n]; };
+  const pose = (o, n, i = 0) => { o.set = n; o.f = i; o.fps = 0; o.loop = false; }, foePos = (h, i = 0) => { const g = G[i] || G[0] || { x: 56, k: 1, d: 0 }; return { x: g.x, y: h * 25 * g.k - g.d }; }, timPos = h => ({ x: T.x, y: h * 24 });
+  function step(o, dt) { if (o.fps) { o.f += dt * o.fps; const n = len(o, o.set); if (o.f >= n) o.f = o.loop ? o.f % n : n - .01; } o.flash = Math.max(0, o.flash - dt * 7); o.sx = lerp(o.sx, 1, 1 - Math.exp(-14 * dt)); o.sy = lerp(o.sy, 1, 1 - Math.exp(-14 * dt)); if ((o.set === 'idle') && (o.blink -= dt) < -.13) o.blink = rand(1.8, 4.6); }
+  function hurtFoe(h, crit, F = G[0]) {
+    const q = F.k, x = F.x - 24 * q, y = rand(38, 62) * q - F.d, goo = F.rage ? C.hot : C.goo; F.flash = 1; F.sx = crit ? .82 : .9; F.sy = crit ? 1.16 : 1.08; if (h.dmg) pose(F, 'ghurt', 0); shake(crit ? 7 : 3); w.punch = Math.max(w.punch, crit ? .09 : .035); if (crit) { w.ab = 2.2; w.flash = .16; w.flashC = [1, .92, .6]; ring(x, y, C.gold, 62, .42); glow(x, y, C.gold, 44, .22); }
+    burst(x, y, crit ? 18 : 8, { k: 2, c: C.spark, v: crit ? 190 : 120, g: 60, s: crit ? 5 : 3.4, s1: .6, life: .42, add: true, floor: null, z: 90 }); if (h.dmg) burst(x, y, crit ? 26 : 11, { k: 7, c: goo, v: crit ? 170 : 110, up: 60, s: crit ? 3 : 2.3, dir: PI * .8, arc: 1.4, life: .9, z: 90 }); if (h.tar) { burst(x, y + 14 * q, 14, { c: C.rock, v: 150, up: 60, s: 2.4, spin: true, life: .9, z: 90 }); puffs(x, y + 10 * q, 5); }
+    const a = F.home; tween(260, k => { F.x = a + Math.sin(k * PI) * (crit ? 16 : 8) * q; }).then(() => { if (F.set === 'ghurt') rest(F); }); later(() => { if (F.set === 'ghurt') F.f = 1; }, 90 / w.pace); stop(crit ? 130 : 55);
   }
   function hurtTim(h, big) { if (h.dmg) { T.flash = 1; pose(T, 'hurt', 0); shake(big ? 8 : 4); w.ab = 1.4; w.flash = big ? .3 : .16; w.flashC = [.95, .3, .3]; burst(T.x + 14, 34, 12, { k: 2, c: C.spark, v: 130, g: 80, s: 4, s1: .6, life: .4, add: true, floor: null }); burst(T.x, 40, 6, { k: 7, c: ['#ffffff', '#cbdde5'].map(hex), v: 90, up: 70, s: 1.8, life: .7 }); tween(330, k => { T.x = T.home - Math.sin(k * PI) * (big ? 20 : 11); }).then(() => { if (T.set === 'hurt') rest(T); }); later(() => { if (T.set === 'hurt') T.f = 1; }, 120 / w.pace); } if (h.blocked) { pose(T, 'dam', 2); ring(T.x + 24, 34, C.mint[0], 40, .35); burst(T.x + 26, 34, 14, { k: 2, c: C.mint, v: 150, g: 40, s: 4, s1: .5, life: .4, add: true, dir: 0, arc: 1.1, floor: null }); shake(3); } stop(h.dmg ? 80 : 45); }
   async function hop(o, to, ms, h) { const a = o.x; await tween(ms, k => { o.x = lerp(a, to, k); o.y = Math.sin(k * PI) * h; }, 'lin'); o.y = 0; o.sx = 1.12; o.sy = .88; puffs(o.x, 2, 3, { s: 2.6, s1: 4.5 }); }
-  async function attack(card, hits, crit, onHit) {
-    if (card === 'drill') {
-      pose(T, 'drill', 0); burst(T.x + 30, 30, 6, { k: 2, c: C.spark, v: 60, g: 0, s: 3, s1: .5, life: .3, add: true, floor: null }); await wait(crit ? 240 : 150); T.ghost = 1; puffs(T.x - 14, 3, 5); await tween(120, k => { T.x = lerp(T.home, F.home - 78, k); }, 'in'); T.ghost = 0; T.set = 'drill'; T.f = 1; T.fps = 24; T.loop = true; T.drill = true;
-      for (const h of hits) { for (let i = 0; i < 4; i++) { burst(F.x - 30, 34, 5, { k: 2, c: C.spark, v: 170, dir: PI * .85, arc: .7, g: 220, s: 3, s1: .5, life: .4, add: true }); F.sx = 1 + rand(-.05, .05); F.flash = .35; shake(1.6); await wait(36); } onHit(h); hurtFoe(h, crit); await wait(crit ? 210 : 120); } T.drill = false;
+  /* how an instrument looks in use: its own way where it has one, else its family's */
+  const WAY = { light: 'beam', floss: 'floss', opinion: 'throw', enamel: 'bash', restoration: 'beam', handpiece: 'drill' };
+  /* hits: in order, each on its own germ. An instrument that hits them all lands on every one at once */
+  async function attack(card, hits, crit, onHit, family) {
+    const rounds = []; for (const h of hits) { const r = rounds.at(-1); if (r && !r.some(o => o.foe === h.foe)) r.push(h); else rounds.push([h]); } if (!rounds.length) return;
+    const land = r => r.forEach(h => { onHit(h); hurtFoe(h, crit, G[h.foe]); }), way = WAY[card] || WAY[family] || 'scaler', F = G[hits[0].foe], stand = F.home - 78 * F.k - (F.k < 1 ? 6 : 0); T.z = 80;
+    if (way === 'beam') { await shine(F, () => land(rounds[0]), crit); T.z = 16; return; }
+    if (way === 'floss') { for (const r of rounds) { pose(T, 'floss', 0); r.forEach(h => { const g = G[h.foe]; slash(g.x - 26 * g.k, 46 * g.k - g.d, 0, C.white, 48 * g.k, .3); }); land(r); await wait(200); } T.z = 16; rest(T); return; }
+    if (way === 'throw') { await throwTool('lido', F, () => land(rounds[0]), true); T.z = 16; return; }
+    if (way === 'drill') {
+      pose(T, 'drill', 0); burst(T.x + 30, 30, 6, { k: 2, c: C.spark, v: 60, g: 0, s: 3, s1: .5, life: .3, add: true, floor: null }); await wait(crit ? 240 : 150); T.ghost = 1; puffs(T.x - 14, 3, 5); await tween(120, k => { T.x = lerp(T.home, stand, k); }, 'in'); T.ghost = 0; T.set = 'drill'; T.f = 1; T.fps = 24; T.loop = true; T.drill = true; const many = rounds.length > 5;
+      for (const r of rounds) { const g = G[r[0].foe]; for (let i = 0; i < (many ? 2 : 4); i++) { burst(g.x - 30 * g.k, 34 * g.k - g.d, 5, { k: 2, c: C.spark, v: 170, dir: PI * .85, arc: .7, g: 220, s: 3, s1: .5, life: .4, add: true, z: 90 }); g.sx = 1 + rand(-.05, .05); g.flash = .35; shake(1.6); await wait(36); } land(r); await wait(crit ? 210 : many ? 90 : 120); } T.drill = false;
+    } else if (way === 'bash') {
+      pose(T, 'dam', 1); await wait(crit ? 220 : 120); T.ghost = 1; puffs(T.x - 14, 3, 5); await tween(120, k => { T.x = lerp(T.home, stand + 8, k); }, 'in'); T.ghost = 0; pose(T, 'dam', 2); ring(T.x + 24, 34, C.mint[0], 50, .35); land(rounds[0]); await wait(170);
     } else {
-      pose(T, 'scaler', 0); T.f = 0; await wait(70); T.f = 1; if (crit) { glow(T.x - 4, 58, C.gold, 34, .3); burst(T.x - 4, 58, 8, { k: 2, c: C.spark, v: 50, g: 0, s: 4, s1: .5, life: .35, add: true, floor: null }); } await wait(crit ? 210 : 90); T.ghost = 1; puffs(T.x - 14, 3, 4); await tween(95, k => { T.x = lerp(T.home, F.home - 74, k); T.y = Math.sin(k * PI) * 9; }, 'in'); T.y = 0; T.ghost = 0;
-      for (let i = 0; i < hits.length; i++) { const h = hits[i], up = i % 2; if (i) { T.f = 1; await wait(60); } T.f = 2; slash(F.x - 40, 42, up ? .5 : -.35, crit ? C.gold : C.mint[1], crit ? 46 : 36, .28, up ? -1 : 1); await wait(24); T.f = 3; onHit(h); hurtFoe(h, crit); await wait(crit ? 170 : 90); }
+      pose(T, 'scaler', 0); T.f = 0; await wait(70); T.f = 1; if (crit) { glow(T.x - 4, 58, C.gold, 34, .3); burst(T.x - 4, 58, 8, { k: 2, c: C.spark, v: 50, g: 0, s: 4, s1: .5, life: .35, add: true, floor: null }); } await wait(crit ? 210 : 90); T.ghost = 1; puffs(T.x - 14, 3, 4); await tween(95, k => { T.x = lerp(T.home, stand + 4, k); T.y = Math.sin(k * PI) * 9; }, 'in'); T.y = 0; T.ghost = 0;
+      for (let i = 0; i < rounds.length; i++) { const r = rounds[i], up = i % 2; if (i) { T.f = 1; await wait(60); } T.f = 2; r.forEach(h => { const g = G[h.foe]; slash(g.x - 40 * g.k, 42 * g.k - g.d, up ? .5 : -.35, crit ? C.gold : C.mint[1], (crit ? 46 : 36) * (g.k < 1 ? .8 : 1), .28, up ? -1 : 1); }); await wait(24); T.f = 3; land(r); await wait(crit ? 170 : 90); }
     }
-    pose(T, 'toss', 1); const a = T.x; await tween(200, k => { T.x = lerp(a, T.home, k); T.y = Math.sin(k * PI) * 14; }, 'out'); T.y = 0; T.sx = 1.1; T.sy = .9; rest(T); await wait(60);
+    pose(T, 'toss', 1); const a = T.x; await tween(200, k => { T.x = lerp(a, T.home, k); T.y = Math.sin(k * PI) * 14; }, 'out'); T.y = 0; T.z = 16; T.sx = 1.1; T.sy = .9; rest(T); await wait(60);
   }
   const shots = [];
-  async function throwTool(id, onLand) { pose(T, id === 'abx' ? 'throwA' : 'throwL', 0); await wait(140); pose(T, 'toss', 0); const s = { id: id === 'abx' ? 4 : 3, x: T.x + 28, y: 34, rot: 0 }; shots.push(s); const x0 = s.x; tween(380, k => { s.x = lerp(x0, F.x - 14, k); s.y = lerp(34, 48, k) + Math.sin(k * PI) * 38; s.rot = id === 'abx' ? k * 13 : 1.1 + k * 1.2; if (!calm) bit({ k: 2, x: s.x, y: s.y, z: 50, s: 3, s1: .5, life: .35, c: id === 'abx' ? C.coral : C.blue, add: true }); }, 'lin').then(() => { T.f = 1; }); await wait(385); shots.splice(shots.indexOf(s), 1); const c = id === 'abx' ? C.coral : C.blue; if (id === 'lido') { F.numb = 1; ring(F.x - 10, 46, c, 60, .5); burst(F.x - 10, 46, 26, { k: 5, c: ['#e4f8fb', '#bfe6f3', '#8fc9e4'].map(hex), v: 70, g: -10, dr: 2, s: 4, s1: 7, life: .8, floor: null }); } else { ring(F.x - 10, 46, c, 44, .4); burst(F.x - 10, 46, 20, { k: 7, c: ['#ffc7b5', '#f9ada0', '#ffffff'].map(hex), v: 90, up: 40, s: 2, life: .8 }); } glow(F.x - 10, 46, c, 50, .3); F.sx = .9; F.sy = 1.1; F.flash = .7; shake(2); setA(F, F.numb ? 'numb' : 'idle', 5); onLand(); await wait(180); rest(T); }
+  /* a medicine, thrown at F. to: every germ it lands on. plain: it does damage, and nothing else changes */
+  async function throwTool(id, F, onLand, plain, to = [F]) {
+    pose(T, id === 'abx' ? 'throwA' : 'throwL', 0); await wait(140); pose(T, 'toss', 0); const s = { id: id === 'abx' ? 4 : 3, x: T.x + 28, y: 34, rot: 0 }; shots.push(s); const x0 = s.x, ty = 48 * F.k - F.d;
+    tween(380, k => { s.x = lerp(x0, F.x - 14 * F.k, k); s.y = lerp(34, ty, k) + Math.sin(k * PI) * 38; s.rot = id === 'abx' ? k * 13 : 1.1 + k * 1.2; if (!calm) bit({ k: 2, x: s.x, y: s.y, z: 90, s: 3, s1: .5, life: .35, c: id === 'abx' ? C.coral : C.blue, add: true }); }, 'lin').then(() => { T.f = 1; }); await wait(385); shots.splice(shots.indexOf(s), 1); const c = id === 'abx' ? C.coral : C.blue;
+    for (const g of to) { const x = g.x - 10 * g.k, y = 46 * g.k - g.d; if (id === 'lido') { if (!plain) g.numb = 1; ring(x, y, c, 60 * g.k, .5); burst(x, y, 26 * g.k, { k: 5, c: ['#e4f8fb', '#bfe6f3', '#8fc9e4'].map(hex), v: 70, g: -10, dr: 2, s: 4, s1: 7, life: .8, floor: null, z: 90 }); } else { ring(x, y, c, 44 * g.k, .4); burst(x, y, 20, { k: 7, c: ['#ffc7b5', '#f9ada0', '#ffffff'].map(hex), v: 90, up: 40, s: 2, life: .8, z: 90 }); } glow(x, y, c, 50 * g.k, .3); g.sx = .9; g.sy = 1.1; g.flash = .7; if (!plain) setA(g, g.numb ? 'numb' : 'idle', 5); } shake(2);
+    onLand(); await wait(180); rest(T);
+  }
   async function guard() { T.shieldTo = 1; setA(T, 'dam', 14, false); ring(T.x + 20, 34, C.mint[1], 44, .4); burst(T.x + 20, 30, 16, { k: 2, c: C.mint, v: 70, g: -30, s: 4, s1: .5, life: .6, add: true, floor: null, w: 14, h: 18 }); await wait(230); }
   async function gleam() { pose(T, 'mirror', 0); await wait(90); T.f = 1; const x = T.x + 18, y = 66; glow(x, y, C.white, 60, .4); for (let i = 0; i < 5; i++) bit({ k: 2, x: x + rand(-16, 16), y: y + rand(-12, 14), z: 90, s: rand(4, 9), s1: 1, life: rand(.3, .7), c: C.spark[0], add: true }); await wait(330); rest(T); }
-  let beamK = 0;
-  async function beam(onHit) { pose(T, 'beam', 0); for (let i = 0; i < 12; i++) { const a = rand(0, TAU); bit({ k: 0, x: T.x + 34 + Math.cos(a) * 34, y: 44 + Math.sin(a) * 30, vx: -Math.cos(a) * 110, vy: -Math.sin(a) * 100, s: 1, life: .3, c: C.blue, add: true }); } await wait(300); T.f = 1; await tween(70, k => { beamK = k; }, 'out'); w.flash = .2; w.flashC = [.8, .95, 1]; onHit(); hurtFoe({ dmg: 1, tar: 0 }, true); for (let i = 0; i < 9; i++) { burst(F.x - 30, 44, 5, { k: 2, c: [C.blue, C.white], v: 200, g: 60, s: 4, s1: .5, life: .4, add: true, floor: null }); shake(3); await wait(36); } await tween(160, k => { beamK = 1 - k; }); beamK = 0; rest(T); await wait(80); }
-  function cut() { pose(T, 'floss', 0); slash(F.x - 26, 46, 0, C.white, 48, .3); for (let i = -4; i < 5; i++) bit({ k: 0, x: F.x + i * 13, y: 44 + i * 2, s: 1.4, life: .26, c: C.white, z: 90 }); hurtFoe({ dmg: 1 }, false); later(() => rest(T), 260 / w.pace); }
-  async function poison(onHit) { for (let i = 0; i < 16; i++) bit({ k: 7, x: F.x + rand(-34, 34), y: rand(20, 70), vy: rand(20, 60), s: rand(1.4, 3), life: rand(.5, 1), c: pick([C.coral, hex('#ffc7b5'), hex('#ec918b')]), z: 60 }); F.flash = .5; F.sx = 1.06; F.sy = .94; onHit(); await wait(320); }
+  let beamK = 0, beamAt = null;
+  async function shine(F, onHit, big) { beamAt = F; pose(T, 'beam', 0); for (let i = 0; i < 12; i++) { const a = rand(0, TAU); bit({ k: 0, x: T.x + 34 + Math.cos(a) * 34, y: 44 + Math.sin(a) * 30, vx: -Math.cos(a) * 110, vy: -Math.sin(a) * 100, s: 1, life: .3, c: C.blue, add: true }); } await wait(big ? 300 : 170); T.f = 1; await tween(70, k => { beamK = big ? k : k * .6; }, 'out'); w.flash = big ? .2 : .08; w.flashC = [.8, .95, 1]; onHit(); for (let i = 0; i < (big ? 9 : 4); i++) { burst(F.x - 30 * F.k, 44 * F.k - F.d, 5, { k: 2, c: [C.blue, C.white], v: 200, g: 60, s: 4, s1: .5, life: .4, add: true, floor: null, z: 90 }); shake(big ? 3 : 1.5); await wait(36); } const top = beamK; await tween(160, k => { beamK = top * (1 - k); }); beamK = 0; rest(T); await wait(80); }
+  const beam = (i, onHit) => shine(G[i], () => { onHit(); hurtFoe({ dmg: 1, tar: 0 }, true, G[i]); }, true);
+  function cut(n) { const F = G[n]; pose(T, 'floss', 0); slash(F.x - 26 * F.k, 46 * F.k - F.d, 0, C.white, 48 * F.k, .3); for (let i = -4; i < 5; i++) bit({ k: 0, x: F.x + i * 13 * F.k, y: 44 * F.k - F.d + i * 2, s: 1.4, life: .26, c: C.white, z: 90 }); hurtFoe({ dmg: 1 }, false, F); later(() => rest(T), 260 / w.pace); }
+  async function poison(n, onHit) { const F = G[n]; for (let i = 0; i < 16; i++) bit({ k: 7, x: F.x + rand(-34, 34) * F.k, y: rand(20, 70) * F.k - F.d, vy: rand(20, 60), s: rand(1.4, 3), life: rand(.5, 1), c: pick([C.coral, hex('#ffc7b5'), hex('#ec918b')]), z: 90 }); F.flash = .5; F.sx = 1.06; F.sy = .94; onHit(); await wait(320); }
   let glob = null;
-  async function foeMove(m, hits, onHit, tartar) {
-    if (F.numb) F.numb = 0;
-    if (m.id === 'spit') { for (let i = 0; i < hits.length; i++) { pose(F, 'puff', 0); await wait(70); F.f = 1; await wait(90); pose(F, 'spit', 0); F.sx = 1.08; F.sy = .94; const s = { x: F.x - 44, y: 32 }; glob = s; await tween(250, k => { s.x = lerp(F.home - 44, T.home + 16, k); s.y = lerp(30, 34, k) + Math.sin(k * PI) * 26; if (!calm) bit({ k: 7, x: s.x + 4, y: s.y, s: 1.8, life: .3, c: pick(F.rage ? C.hot : C.goo), g: 80, z: 40 }); }, 'lin'); glob = null; burst(s.x, s.y, 14, { k: 7, c: F.rage ? C.hot : C.goo, v: 110, up: 40, s: 2.4, life: .7 }); ring(s.x, s.y, (F.rage ? C.hot : C.goo)[2], 26, .28); onHit(hits[i], i); hurtTim(hits[i]); F.f = 1; await wait(120); } }
-    else if (m.id === 'harden') { pose(F, 'hard', 0); await wait(130); F.f = 1; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; bit({ k: 0, x: F.x + Math.cos(a) * 66, y: 42 + Math.sin(a) * 44, vx: -Math.cos(a) * 130, vy: -Math.sin(a) * 90, s: 2, life: .34, c: pick(C.rock), g: 0 }); } await wait(260); setPlates(tartar, true); F.f = 2; shake(4); ring(F.x, 42, C.rock[2], 74, .45); puffs(F.x, 4, 9, { w: 40 }); await wait(200); for (let i = 0; i < hits.length; i++) { ring(F.x - 40, 26, C.rock[0], 44, .26); onHit(hits[i], i); hurtTim(hits[i]); await wait(170); } }
-    else { const big = m.id === 'chomp'; for (let i = 0; i < hits.length; i++) { pose(F, 'wind', 0); await wait(90); F.f = 1; if (big) { shake(2); await wait(150); } F.f = 2; await wait(big ? 260 : 130); F.ghost = 1; puffs(F.x + 26, 3, 6, { w: 16 }); const to = T.home + (big ? 58 : 66); pose(F, 'bite', 0); await tween(big ? 130 : 110, k => { F.x = lerp(F.home, to, k); F.y = Math.sin(k * PI) * (big ? 26 : 12); }, 'in'); F.y = 0; F.f = 2; F.ghost = 0; F.sx = 1.12; F.sy = .88; slash(T.x + 18, 44, PI * .6, [1, 1, 1], big ? 46 : 34, .22); slash(T.x + 18, 26, -PI * .6, [1, 1, 1], big ? 46 : 34, .22, -1); if (big) { shake(9); puffs(T.x + 20, 2, 10, { w: 30 }); } onHit(hits[i], i); hurtTim(hits[i], big); await wait(big ? 200 : 130); F.f = 3; const a = F.x; await tween(240, k => { F.x = lerp(a, F.home, k); F.y = Math.sin(k * PI) * 10; }); F.y = 0; F.sx = 1.08; F.sy = .92; } }
-    F.x = F.home; rest(F); setPlates(tartar); await wait(140);
+  async function foeMove(n, m, hits, onHit, tartar) {
+    const F = G[n], q = F.k, small = q < 1, way = !m.dmg && !hits.length ? 'sleep' : m.id === 'spit' ? 'spit' : m.tartar ? 'harden' : m.big || m.id === 'chomp' ? 'chomp' : 'bite', z = F.z; if (F.numb) F.numb = 0; F.z = Math.max(z, 40);
+    if (way === 'sleep') { for (let i = 0; i < 3; i++) { bit({ k: 0, x: F.x + 20 * q, y: 80 * q, vx: 6, vy: 16, s: 1.8, life: 1, c: C.snow[1], z: 90 }); await wait(150); } }
+    else if (way === 'spit') { for (let i = 0; i < hits.length; i++) { pose(F, 'puff', 0); await wait(70); F.f = 1; await wait(90); pose(F, 'spit', 0); F.sx = 1.08; F.sy = .94; const s = { x: F.x - 44 * q, y: 32 * q, F }; glob = s; await tween(250, k => { s.x = lerp(F.home - 44 * q, T.home + 16, k); s.y = lerp(30 * q - F.d, 34, k) + Math.sin(k * PI) * 26; if (!calm) bit({ k: 7, x: s.x + 4, y: s.y, s: 1.8, life: .3, c: pick(F.rage ? C.hot : C.goo), g: 80, z: 40 }); }, 'lin'); glob = null; burst(s.x, s.y, 14, { k: 7, c: F.rage ? C.hot : C.goo, v: 110, up: 40, s: 2.4, life: .7 }); ring(s.x, s.y, (F.rage ? C.hot : C.goo)[2], 26, .28); onHit(hits[i], i); hurtTim(hits[i]); F.f = 1; await wait(120); } }
+    else if (way === 'harden') { pose(F, 'hard', 0); await wait(130); F.f = 1; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; bit({ k: 0, x: F.x + Math.cos(a) * 66 * q, y: 42 * q - F.d + Math.sin(a) * 44 * q, vx: -Math.cos(a) * 130 * q, vy: -Math.sin(a) * 90 * q, s: 2, life: .34, c: pick(C.rock), g: 0 }); } await wait(260); setPlates(n, tartar, true); F.f = 2; shake(4); ring(F.x, 42 * q - F.d, C.rock[2], 74 * q, .45); puffs(F.x, 4 - F.d, 9, { w: 40 * q }); await wait(200); for (let i = 0; i < hits.length; i++) { ring(T.x + 30, 26, C.rock[0], 44, .26); onHit(hits[i], i); hurtTim(hits[i]); await wait(170); } }
+    else { const big = way === 'chomp'; for (let i = 0; i < hits.length; i++) { pose(F, 'wind', 0); await wait(i ? 50 : 90); F.f = 1; if (big) { shake(2); await wait(150); } F.f = 2; await wait(big ? 260 : i ? 80 : 130); F.ghost = 1; puffs(F.x + 26 * q, 3, 6, { w: 16 }); const to = T.home + (small ? big ? 34 : 40 : big ? 58 : 66); pose(F, 'bite', 0); await tween(big ? 130 : 110, k => { F.x = lerp(F.home, to, k); F.y = Math.sin(k * PI) * (big ? 26 : 12); }, 'in'); F.y = 0; F.f = 2; F.ghost = 0; F.sx = 1.12; F.sy = .88; const r = small ? .75 : 1; slash(T.x + 18, 44, PI * .6, [1, 1, 1], (big ? 46 : 34) * r, .22); slash(T.x + 18, 26, -PI * .6, [1, 1, 1], (big ? 46 : 34) * r, .22, -1); if (big) { shake(9); puffs(T.x + 20, 2, 10, { w: 30 }); } onHit(hits[i], i); hurtTim(hits[i], big); await wait(big ? 200 : 110); F.f = 3; const a = F.x; await tween(i < hits.length - 1 ? 170 : 240, k => { F.x = lerp(a, F.home, k); F.y = Math.sin(k * PI) * 10; }); F.y = 0; F.sx = 1.08; F.sy = .92; } }
+    F.x = F.home; F.z = z; rest(F); setPlates(n, tartar); await wait(on().length > 1 ? 80 : 140);
   }
-  async function rage(n) { setA(F, 'roar', 16); for (let i = 0; i < 6; i++) { shake(5); ring(F.x, 44, C.hot[0], 90, .4); for (const s of [-1, 1]) burst(F.x + s * 34, 78, 5, { k: 5, c: C.snow, v: 60, dir: PI / 2 + s * .6 * -1, arc: .4, g: -30, dr: 1.6, s: 3, s1: 7, life: .7, floor: null }); if (i === 2) { F.rage = true; F.flash = 1; w.flash = .35; w.flashC = [1, .45, .3]; w.punch = .08; setPlates(n, true); } await wait(120); } rest(F); }
-  async function foeDies() { F.numb = 0; F.plates = 0; setA(F, 'die', 0, false); pose(F, 'die', 0); w.punch = .06; for (let i = 0; i < 12; i++) { F.f = Math.min(3, i >> 2); F.flash = i % 2 ? .8 : 0; F.sx = 1 + i * .016 + (i % 2) * .05; F.sy = 1 + i * .012; shake(2 + i * .3); burst(F.x + rand(-36, 36), rand(16, 76), 3, { k: 1, c: C.white, v: 10, g: 0, s: 6, s1: 14, life: .3, add: true, floor: null }); await wait(78); } F.baby = true; F.rage = false; F.sx = F.sy = 1; F.flash = 0; w.flash = .85; w.flashC = [1, .98, .86]; shake(10); w.ab = 3; ring(F.x, 44, C.white, 130, .7); ring(F.x, 44, C.goo[2], 90, .5); burst(F.x, 44, 70, { k: 7, c: C.goo, v: 260, up: 90, s: 3.2, life: 1.3 }); burst(F.x, 44, 24, { k: 2, c: C.spark, v: 220, g: 60, s: 6, s1: .6, life: .8, add: true, floor: null }); healTo = 1; setA(F, 'baby', 4); await wait(500); setA(T, 'bye', 8); await wait(260); for (let i = 0; i < 2; i++) { burst(F.x, 24, 3, { k: 8, c: [C.coral, hex('#ffc7b5')], v: 22, up: 34, g: -8, s: 3.4, life: 1.2, floor: null }); cheer(2); await hop(F, F.x, 320, 12); } for (const d of [30, 34, 40]) await hop(F, F.x + d, 330, 16); hop(F, F.x + 60, 420, 18).then(() => { if (F.baby) F.on = false; }); await wait(320); }
+  async function rage(i, n) { const F = G[i]; setA(F, 'roar', 16); for (let j = 0; j < 6; j++) { shake(5); ring(F.x, 44 * F.k, C.hot[0], 90 * F.k, .4); for (const s of [-1, 1]) burst(F.x + s * 34 * F.k, 78 * F.k, 5, { k: 5, c: C.snow, v: 60, dir: PI / 2 + s * .6 * -1, arc: .4, g: -30, dr: 1.6, s: 3, s1: 7, life: .7, floor: null }); if (j === 2) { F.rage = true; F.flash = 1; w.flash = .35; w.flashC = [1, .45, .3]; w.punch = .08; setPlates(i, n, true); } await wait(120); } rest(F); }
+  const hearts = (F, n = 3) => burst(F.x, 24 - F.d, n, { k: 8, c: [C.coral, hex('#ffc7b5')], v: 22, up: 34, g: -8, s: 3.4, life: 1.2, floor: null, z: 95 });
+  /* one is beaten: it bursts, and the small thing it was hops away. last: the pocket is clear, and the gums heal */
+  async function foeDies(i, last) {
+    const F = G[i], q = F.k; F.numb = F.dose = 0; F.plates = 0; pose(F, 'die', 0); w.punch = .06; const n = last ? 12 : 7;
+    for (let j = 0; j < n; j++) { F.f = Math.min(3, j * 4 / n | 0); F.flash = j % 2 ? .8 : 0; F.sx = 1 + j * .016 + (j % 2) * .05; F.sy = 1 + j * .012; shake(2 + j * .3); burst(F.x + rand(-36, 36) * q, rand(16, 76) * q - F.d, 3, { k: 1, c: C.white, v: 10, g: 0, s: 6 * q, s1: 14 * q, life: .3, add: true, floor: null, z: 90 }); await wait(last ? 78 : 56); }
+    F.baby = true; F.rage = false; F.sx = F.sy = 1; F.flash = 0; w.flash = last ? .85 : .3; w.flashC = [1, .98, .86]; shake(last ? 10 : 6); w.ab = last ? 3 : 1.6; ring(F.x, 44 * q, C.white, last ? 130 : 70, last ? .7 : .45); ring(F.x, 44 * q, C.goo[2], last ? 90 : 50, .5); burst(F.x, 44 * q, last ? 70 : 30, { k: 7, c: C.goo, v: last ? 260 : 180, up: 90, s: 3.2 * q, life: last ? 1.3 : .9 }); burst(F.x, 44 * q, last ? 24 : 10, { k: 2, c: C.spark, v: 220, g: 60, s: 6, s1: .6, life: .8, add: true, floor: null }); setA(F, 'baby', 4);
+    if (!last) { hop(F, F.x + 30, 300, 14).then(() => hop(F, F.x + 50, 340, 16)).then(() => hop(F, F.x + 70, 380, 16)).then(() => { F.on = false; }); return wait(260); }
+    healTo = 1; await wait(500); setA(T, 'bye', 8); await wait(260); for (let j = 0; j < 2; j++) { hearts(F); cheer(2); await hop(F, F.x, 320, 12); } for (const d of [30, 34, 40]) await hop(F, F.x + d, 330, 16); hop(F, F.x + 60, 420, 18).then(() => { if (F.baby) F.on = false; }); await wait(320);
+  }
+  /* one makes friends: it shrinks to what it was, comes over, and goes home happy */
+  async function befriend(i, last) {
+    const F = G[i]; F.numb = F.dose = F.plates = 0; F.flash = 1; ring(F.x, 30, C.coral, 60, .5); w.flash = .25; w.flashC = [1, .85, .8]; await wait(160); F.baby = true; F.rage = false; F.sx = F.sy = 1; setA(F, 'baby', 4); hearts(F, 6); await wait(260); setA(T, 'bye', 8); for (const to of [lerp(F.home, T.home + 34, .5), T.home + 34]) await hop(F, to, 320, 16); hearts(F, 8); cheer(3); await hop(F, F.x, 340, 14); if (last) healTo = 1;
+    (async () => { while (F.baby && F.x < 190) await hop(F, F.x + 42, 320, 16); F.on = false; })(); await wait(last ? 700 : 300); rest(T);
+  }
+  /* one leaves by itself, with what it took */
+  async function slipAway(i) { const F = G[i]; F.plates = 0; for (const d of [40, 50, 60]) { await hop(F, F.x + d, 230, 20); } F.on = false; }
   async function timmyFalls() { T.shieldTo = 0; pose(T, 'fall', 0); T.flash = 1; await tween(400, k => { T.y = Math.sin(k * PI) * 24; T.x = T.home - k * 14; }, 'lin'); T.y = 0; T.f = 1; shake(4); puffs(T.x, 3, 10, { w: 20 }); await wait(240); T.f = 2; await wait(260); setA(T, 'nap', 3); await wait(700); }
   function cheer(n = 1) { if (T.set === 'idle' || T.set === 'bye' || T.set === 'dam') { if (T.set !== 'bye') { pose(T, 'cheer', 0); later(() => { if (T.set === 'cheer') T.f = 1; }, 90 / w.pace); tween(430, k => { T.y = Math.sin(clamp(k * 1.3 - .3, 0, 1) * PI) * 15; }, 'lin').then(() => { T.y = 0; T.sx = 1.1; T.sy = .9; if (T.set === 'cheer') { T.f = 2; later(() => { if (T.set === 'cheer') rest(T); }, 260 / w.pace); } }); } } burst(T.x, 60, 5 + Math.min(10, n * 2), { k: 2, c: C.spark, v: 90, up: 50, g: 90, s: 5, s1: .6, life: .9, add: true, floor: null }); if (n > 1) ring(T.x, 34, C.gold, 40, .4); }
   function flinch() { pose(T, 'hurt', 1); tween(340, k => { T.x = T.home + Math.sin(k * 30) * 2 * (1 - k); }).then(() => { T.x = T.home; if (T.set === 'hurt') rest(T); }); }
-  function roarSmall() { setA(F, 'roar', 16); shake(2); later(() => { if (F.set === 'roar') rest(F); }, 520 / w.pace); }
-  function setPlates(n, pop) { const was = F.plates; F.plates = n <= 0 ? 0 : clamp(Math.ceil(n / 3), 1, 8); for (let i = was; i < F.plates; i++) F.kick[i] = 1; if (pop && F.plates < was) for (let i = F.plates; i < was; i++) burst(F.x + ROCKS[i][0], ROCKS[i][1], 9, { c: C.rock, v: 120, up: 60, s: 2.6, spin: true, life: .9 }); }
-  function reset() { Object.assign(F, { x: F.home, y: 0, sx: 1, sy: 1, rage: false, numb: 0, dose: 0, plates: 0, on: true, baby: false, flash: 0, ghost: 0, kick: [] }); Object.assign(T, { x: T.home, y: 0, sx: 1, sy: 1, shieldTo: 0, shield: 0, flash: 0, ghost: 0, drill: false }); shots.length = 0; glob = null; beamK = 0; heal = healTo = 0; F.set = T.set = ''; rest(T); rest(F); }
-  /* a fight picked up in the middle: the germ as it was left */
-  function carry(rage, numb) { F.rage = rage; F.numb = numb ? 1 : 0; rest(F); }
-  async function enter() { reset(); T.x = -210; F.y = 210; F.on = true; setA(T, 'run', 13); V.tx = -30; await tween(880, k => { T.x = lerp(-210, T.home, k); if (Math.random() < .3) puffs(T.x - 8, 2, 1, { s: 2.4, s1: 4.5 }); }, 'lin'); rest(T); await wait(80); V.tx = 10; pose(F, 'bite', 0); await tween(300, k => { F.y = 210 * (1 - k); }, 'in'); F.y = 0; F.f = 2; F.sx = 1.28; F.sy = .7; shake(11); w.punch = .07; w.flash = .12; puffs(F.x, 3, 22, { w: 54, v: 70, s: 5, s1: 10 }); burst(F.x, 3, 16, { c: C.rock, v: 130, up: 90, s: 2, spin: true }); T.y = 0; hop(T, T.home, 240, 10); await wait(240); setA(F, 'roar', 16); ring(F.x, 46, C.goo[2], 100, .5); shake(3); await wait(520); rest(F); }
+  function roarSmall() { on().forEach(F => { setA(F, 'roar', 16); later(() => { if (F.set === 'roar') rest(F); }, 520 / w.pace); }); shake(2); }
+  function setPlates(at, n, pop) { const F = G[at]; if (!F) return; const was = F.plates; F.plates = n <= 0 ? 0 : clamp(Math.ceil(n / 3), 1, 8); for (let i = was; i < F.plates; i++) F.kick[i] = 1; if (pop && F.plates < was) for (let i = F.plates; i < was; i++) burst(F.x + ROCKS[i][0] * F.k, ROCKS[i][1] * F.k - F.d, 9, { c: C.rock, v: 120, up: 60, s: 2.6, spin: true, life: .9 }); }
+  /* an empty burrow, with Timmy in it */
+  function reset() { G.length = 0; prop = null; w.span = null; Object.assign(T, { x: T.home, y: 0, z: 16, sx: 1, sy: 1, shieldTo: 0, shield: 0, flash: 0, ghost: 0, drill: false }); shots.length = 0; glob = null; beamK = 0; aimed = -1; heal = healTo = 0; T.set = ''; rest(T); }
+  /* who's here: [{ id, big }] in the fight's order. Seen a little from further away when there are three */
+  function cast(list) {
+    const n = list.length, big = list.some(f => f.big), at = SPOTS[n === 1 ? 'one' : big ? n === 2 ? 'pair' : 'raft' : n === 2 ? 'two' : n === 3 ? 'three' : 'four']; G.length = 0; list.forEach((f, i) => { const g = germ(f.id, at[i % at.length]); if (f.down) g.on = false; G.push(g); rest(g); });
+    w.span = n === 1 ? null : n === 2 ? { more: 6, x: 14 } : n === 3 ? { more: 36, x: 27 } : { more: 44, x: 30 }; w.home();
+  }
+  /* a germ that wasn't there when the fight began */
+  function join(id, by) { const g = germ(id, { ...NEAR, x: clamp(G[by].home + 44, 30, 122) }); G.push(g); rest(g); g.flash = 1; ring(g.x, 30, C.white, 50, .4); }
+  /* a fight picked up in the middle: a germ as it was left */
+  function carry(i, rage, numb) { const F = G[i]; F.rage = rage; F.numb = numb ? 1 : 0; rest(F); }
+  async function runIn() { T.x = -210; setA(T, 'run', 13); V.tx = -30; await tween(880, k => { T.x = lerp(-210, T.home, k); if (Math.random() < .3) puffs(T.x - 8, 2, 1, { s: 2.4, s1: 4.5 }); }, 'lin'); rest(T); }
+  async function enter(list) {
+    reset(); cast(list); const come = G.filter(g => g.on); come.forEach(g => { g.y = 210; }); await runIn(); await wait(80); w.home();
+    for (const F of come) { const q = F.k; pose(F, 'bite', 0); await tween(q < 1 ? 230 : 300, k => { F.y = 210 * (1 - k); }, 'in'); F.y = 0; F.f = 2; F.sx = 1.28; F.sy = .7; shake(11 * q); w.punch = .07 * q; w.flash = .12 * q; puffs(F.x, 3 - F.d, 22 * q, { w: 54 * q, v: 70, s: 5, s1: 10 }); burst(F.x, 3 - F.d, 16 * q, { c: C.rock, v: 130, up: 90, s: 2, spin: true }); if (F === come[0]) hop(T, T.home, 240, 10); await wait(q < 1 ? 110 : 240); setA(F, 'roar', 16); ring(F.x, 46 * q, C.goo[2], 100 * q, .5); shake(3); if (F === come.at(-1)) await wait(520); }
+    come.forEach(rest);
+  }
+
+  /* ---------- the quiet stops ---------- */
+  let prop = null, aimed = -1; const PROPS = { camp: { x: 48, light: [-22, 14] }, snail: { x: 54, light: [12, 26] }, picker: { x: 34, light: [18, 10] } };
+  /* Timmy comes to a stop with someone at it, or to a fork with nobody */
+  async function arrive(who, fast) { reset(); prop = who ? { who, ...PROPS[who], t: rand(0, 4), hop: 0 } : null; w.home(); if (fast) return; await runIn(); w.home(); if (prop) { tween(300, k => { prop && (prop.hop = Math.sin(k * PI) * 5); }); cheer(1); } await wait(120); }
+  /* a sleep by the fire */
+  async function sleep() { const at = T.home + 18; setA(T, 'run', 12); await tween(260, k => { T.x = lerp(T.home, at, k); }, 'lin'); setA(T, 'nap', 3); w.flash = .5; w.flashC = [.1, .06, .16]; await wait(1100); burst(T.x, 30, 14, { k: 2, c: C.mint, v: 40, up: 40, g: -30, s: 4, s1: .5, life: .9, add: true, floor: null, z: 90 }); await wait(200); const a = T.x; cheer(2); await tween(300, k => { T.x = lerp(a, T.home, k); }); await wait(200); }
+  /* something is his now: it shines over his head */
+  async function got() { cheer(3); glow(T.x, 74, C.gold, 46, .5); ring(T.x, 74, C.gold, 40, .45); await wait(420); }
+  async function goOn() { T.shieldTo = 0; const a = T.x; setA(T, 'run', 14); await tween(620, k => { T.x = lerp(a, 190, k * k); if (Math.random() < .35) puffs(T.x - 8, 2, 1, { s: 2.4, s1: 4.5 }); }, 'lin'); w.flash = .7; w.flashC = [.08, .04, .1]; }
 
   /* ---------- the burrow ---------- */
   const LAMPS = [[-128, 98], [-24, 112], [104, 104], [206, 96], [-236, 92], [306, 104]], FLOWERS = Array.from({ length: 96 }, (_, i) => ({ x: -290 + i * 6 + rand(-5, 5), y: i % 3 ? rand(9, 26) : rand(-9, -2), z: i % 3 ? -8 : 66, s: rand(3.4, 5.6), c: pick(['#f7abad', '#ffecd2', '#ffd977', '#d2c5e8', '#ff9c86'].map(hex)), d: rand(0, .55), r: rand(0, 6) })), MOTES = Array.from({ length: 54 }, () => ({ x: rand(-300, 300), y: rand(4, 170), z: rand(.6, 1.3), p: rand(0, TAU), v: rand(3, 9), w: Math.random() < .28 }));
   function drawFight(dt) {
     const X = (x, p = 1) => V.ax + (x - V.x * p) + V.jx, Y = (y, p = 1) => V.ay - (y - V.y * p) + V.jy, fl = i => 1 + .07 * Math.sin(w.time * 9 + i * 7) * Math.sin(w.time * 5.3 + i * 3);
-    heal = lerp(heal, healTo, 1 - Math.exp(-1.3 * dt)); T.shield = lerp(T.shield, T.shieldTo, 1 - Math.exp(-12 * dt)); step(T, dt); step(F, dt);
+    heal = lerp(heal, healTo, 1 - Math.exp(-1.3 * dt)); T.shield = lerp(T.shield, T.shieldTo, 1 - Math.exp(-12 * dt)); step(T, dt); G.forEach(g => step(g, dt)); const mad = G.some(g => g.on && g.rage && !g.baby);
     { const r = w.E.SPR.far.f[0], yy = Math.round(Y(34, .5)); w.E.spr('far', 0, X(0, .35), yy, -560); if (yy - r[5] > 0) w.E.spr('far', 0, X(0, .35), yy - r[5] * 2 + 1, -561, { sy: -1 }); } w.E.spr('village', 0, X(0, .8), Y(0, .95), 0); w.E.spr('ground', 0, X(0), Y(0), 0); w.E.spr('ceil', 0, X(0, .62), Y(Math.max(176, V.top - 34), .8), -90); w.E.spr('fore', 0, X(0, 1.35), Y(-74, 1.3), 330, { bias: -.16 });
     LAMPS.forEach(([x, y], i) => { const a = Math.sin(w.time * .9 + i * 1.7) * .05, L = Math.max(y + 60, V.top + 10) - y, px = X(x, .96) + Math.sin(a) * L, py = Y(y, .96); for (let k = 0; k < L + 14; k += 8) w.E.fx(0, Math.floor(X(x, .96) + Math.sin(a) * (L - k)) + .5, Math.floor(py - k) - 3.5, -12, .5, 4, 0, 0, k % 16 ? [.24, .12, .18] : [.3, .16, .2], 1, false); w.E.spr('lamp', 0, px, py, -10, { rot: a }); w.E.light(px, py + 13, 44, 172, .62 * fl(i) * (1 - heal * .12), C.warm, .17); });
     // the headlamp, a cool rim from the crack in the roof, and mushrooms that glow
     w.E.light(X(T.x + 16), Y(T.y + 46), 96, 135, T.set === 'nap' ? .1 : .26, [1.25, 1.1, .85], T.set === 'nap' ? 0 : .04); w.E.light(X(134), Y(16), 74, 78, .5, C.teal, .11); w.E.light(X(-108), Y(14), 74, 70, .42, C.fire, .08); w.E.light(X(-2), Y(-44), 120, 170, .3, [1.2, .7, .8], 0);
-    if (F.on && !F.baby) w.E.light(X(F.x), Y(30), 90, 110, F.rage ? .35 : .14, F.rage ? C.fire : [.8, 1.3, .7], F.rage ? .1 : .04);
-    if (beamK) { w.E.light(X(T.x + 60), Y(44), 80, 210, .8 * beamK, C.cool, .16); const x0 = X(T.x + 40), x1 = X(F.x - 14); w.E.fx(6, (x0 + x1) / 2, Y(45), 95, (x1 - x0) / 2, 13 * beamK * (1 + .1 * Math.sin(w.time * 60)), 0, w.time % 1, C.blue, 1, false); w.E.fx(1, x0, Y(45), 96, 26 * beamK, 26 * beamK, 0, 0, C.white, 1, true); w.E.fx(1, x1, Y(45), 96, 30 * beamK, 30 * beamK, 0, 0, C.blue, .8, true); }
+    for (const F of on()) w.E.light(X(F.x), Y(30 * F.k), 90, 110 * F.k, F.rage ? .35 : .14, F.rage ? C.fire : [.8, 1.3, .7], F.rage ? .1 : .04);
+    if (beamK) { w.E.light(X(T.x + 60), Y(44), 80, 210, .8 * beamK, C.cool, .16); const F = beamAt, x0 = X(T.x + 40), x1 = X(F.x - 14 * F.k); w.E.fx(6, (x0 + x1) / 2, Y(45), 95, (x1 - x0) / 2, 13 * beamK * (1 + .1 * Math.sin(w.time * 60)), 0, w.time % 1, C.blue, 1, false); w.E.fx(1, x0, Y(45), 96, 26 * beamK, 26 * beamK, 0, 0, C.white, 1, true); w.E.fx(1, x1, Y(45), 96, 30 * beamK, 30 * beamK, 0, 0, C.blue, .8, true); }
     // Timmy
     const tf = T.set === 'idle' && T.blink < 0 ? ['blink', 0] : [T.set, T.f | 0], an = AN[tf[0]]; T.trail.unshift([T.x, T.y]); T.trail.length = 7;
     if (T.ghost && !calm) for (const i of [2, 4, 6]) if (T.trail[i]) w.E.fx(1, X(T.trail[i][0]), Y(T.trail[i][1] + 30), 0, 26, 32, 0, 0, C.mint[1], .5 - i * .06, true);
-    w.E.spr(an[0], an[1] + Math.min(an[2] - 1, tf[1]), X(T.x + (T.drill ? rand(-1, 1) : 0)), Y(T.y - 3), 16, { sx: T.sx, sy: T.sy, flash: T.flash * .85, bias: .07 }); w.E.shadow(X(T.x), Y(-3) + 2, 16, Math.max(8, 25 - T.y * .2));
+    w.E.spr(an[0], an[1] + Math.min(an[2] - 1, tf[1]), X(T.x + (T.drill ? rand(-1, 1) : 0)), Y(T.y - 3), T.z, { sx: T.sx, sy: T.sy, flash: T.flash * .85, bias: .07 }); w.E.shadow(X(T.x), Y(-3) + 2, 16, Math.max(8, 25 - T.y * .2));
     if (T.shield > .05) { const k = T.shield, s = 34 + Math.sin(w.time * 4); w.E.fx(3, X(T.x + 8), Y(T.y + 31), 92, s * k, s * k * 1.08, 0, .55, C.mint[1], .8, true); w.E.fx(1, X(T.x + 8), Y(T.y + 31), 92, 42 * k, 44 * k, 0, 0, C.mint[2], .2, true); w.E.light(X(T.x + 24), Y(34), 70, 80, .25 * k, C.teal, 0); }
-    // the germ
-    if (F.on) { if (F.baby) { const q = AN.baby; w.E.spr(q[0], F.y > 1 ? 1 : (w.time * 3 | 0) % 2 ? 0 : 3, X(F.x), Y(F.y - 3), 18, { sx: -F.sx, sy: F.sy, bias: .08 }); w.E.shadow(X(F.x), Y(-3) + 2, 18, 13); }
-      else { const ff = F.set === 'idle' && F.blink < 0 ? ['gblink', 0] : [F.set === 'idle' ? 'gidle' : F.set, F.f | 0], q = AN[ff[0]], o = { sx: F.sx, sy: F.sy, flash: F.flash * .8, bias: .05, map: F.numb ? NUMB : F.rage ? RAGE : null }; if (F.ghost && !calm) for (let i = 1; i < 4; i++) w.E.fx(1, X(F.x + i * 13), Y(F.y + 42), 0, 40, 40, 0, 0, F.rage ? C.hot[0] : C.goo[0], .3, true); w.E.spr(q[0], q[1] + Math.min(q[2] - 1, ff[1]), X(F.x), Y(F.y - 3), 16, o); w.E.shadow(X(F.x), Y(-3) + 2, 14, Math.max(20, 60 - F.y * .2));
-        const br = Math.sin(w.time * (F.rage ? 8 : 5)) * 1.2; for (let i = 0; i < F.plates; i++) { const r = ROCKS[i]; F.kick[i] = lerp(F.kick[i] || 0, 0, 1 - Math.exp(-10 * dt)); const k = 1 + F.kick[i] * .8; w.E.spr('plates', r[3], X(F.x + r[0] * F.sx), Y(F.y + r[1] * F.sy + (r[1] > 30 ? br : 0)), 16 + r[2] + 8, { sx: k, sy: k, flash: Math.max(F.flash * .7, F.kick[i]) }); }
-        if (F.numb && Math.random() < dt * 5) bit({ k: 2, x: F.x + rand(-40, 40), y: rand(60, 100), vy: 9, s: 3, s1: .5, life: .9, c: C.blue, add: true, z: 80 }); if (F.dose && Math.random() < dt * (3 + F.dose)) bit({ k: 7, x: F.x + rand(-38, 38), y: rand(10, 60), vy: rand(12, 26), s: rand(1.2, 2.4), life: 1, c: C.coral, z: 80 }); if (F.rage && Math.random() < dt * 9) bit({ k: 5, x: F.x + pick([-32, 32]), y: 84, vy: 26, vx: rand(-8, 8), s: 2, s1: 5, life: .8, c: C.snow[1], z: 50, a: .7 }); } }
-    for (const s of shots) w.E.spr('tools', s.id, X(s.x), Y(s.y), 60, { rot: s.rot, sx: .8, sy: .8, bias: .15 }); if (glob) { w.E.fx(7, X(glob.x), Y(glob.y), 80, 9 + Math.sin(w.time * 30), 8, 0, 0, (F.rage ? C.hot : C.goo)[0], 1, false); w.E.light(X(glob.x), Y(glob.y), 60, 70, .4, F.rage ? C.fire : [.7, 1.4, .6], .12); }
+    if (prop) {
+      const [lx, ly] = prop.light, fire = prop.who === 'camp'; prop.t += dt; w.E.spr(prop.who, (prop.t * (fire ? 9 : 4) | 0) % 4, X(prop.x), Y(prop.hop - 3), 12, { bias: .06 }); w.E.shadow(X(prop.x), Y(-3) + 2, 10, prop.who === 'picker' ? 20 : 58);
+      w.E.light(X(prop.x + lx), Y(ly + 8), 90, fire ? 170 : 100, (fire ? .75 : .4) * fl(9), C.warm, fire ? .16 : .1); if (fire && Math.random() < dt * 9) bit({ k: 0, x: prop.x + lx + rand(-5, 5), y: 22, vx: rand(-6, 6), vy: rand(20, 42), s: 1, life: rand(.6, 1.3), c: pick([C.gold, C.hot[0]]), z: 40, add: true });
+    }
+    // the germs, the far ones first
+    for (const F of [...G].sort((a, b) => a.z - b.z)) { if (!F.on) continue; const q0 = F.k, i0 = G.indexOf(F);
+      if (F.baby) { const q = AN.baby; w.E.spr(q[0], F.y > 1 ? 1 : (w.time * 3 | 0) % 2 ? 0 : 3, X(F.x), Y(F.y - 3 - F.d), Math.max(18, F.z), { sx: -F.sx, sy: F.sy, bias: .08, map: F.map }); w.E.shadow(X(F.x), Y(-3 - F.d) + 2, Math.max(18, F.z), 13); continue; }
+      const ff = F.set === 'idle' && F.blink < 0 ? ['gblink', 0] : [F.set, F.f | 0], q = look(F, ff[0]), o = { sx: F.sx, sy: F.sy, flash: F.flash * .8, bias: .05, map: F.numb ? NUMB : F.rage ? RAGE : F.map }; if (F.ghost && !calm) for (let i = 1; i < 4; i++) w.E.fx(1, X(F.x + i * 13), Y(F.y + 42 * q0), 0, 40 * q0, 40 * q0, 0, 0, F.rage ? C.hot[0] : C.goo[0], .3, true);
+      if (i0 === aimed && on().length > 1) w.E.fx(3, X(F.x), Y(-3 - F.d), F.z - 8, 44 * q0 + Math.sin(w.time * 5) * 2, 11 * q0 + 2, 0, .5, C.gold, .95, true);
+      w.E.spr(q[0], q[1] + Math.min(q[2] - 1, ff[1]), X(F.x), Y(F.y - 3 - F.d), F.z, o); w.E.shadow(X(F.x), Y(-3 - F.d) + 2, F.z - 2, Math.max(20, 60 - F.y * .2) * q0);
+      const br = Math.sin(w.time * (F.rage ? 8 : 5)) * 1.2; for (let i = 0; i < F.plates; i++) { const r = ROCKS[i]; F.kick[i] = lerp(F.kick[i] || 0, 0, 1 - Math.exp(-10 * dt)); const k = (1 + F.kick[i] * .8) * (q0 < 1 ? .7 : 1); w.E.spr('plates', r[3], X(F.x + r[0] * F.sx * q0), Y(F.y - F.d + r[1] * F.sy * q0 + (r[1] > 30 ? br : 0)), F.z + r[2] * q0 + 8, { sx: k, sy: k, flash: Math.max(F.flash * .7, F.kick[i]) }); }
+      if (F.numb && Math.random() < dt * 5) bit({ k: 2, x: F.x + rand(-40, 40) * q0, y: rand(60, 100) * q0, vy: 9, s: 3, s1: .5, life: .9, c: C.blue, add: true, z: 90 }); if (F.dose && Math.random() < dt * (3 + F.dose)) bit({ k: 7, x: F.x + rand(-38, 38) * q0, y: rand(10, 60) * q0, vy: rand(12, 26), s: rand(1.2, 2.4), life: 1, c: C.coral, z: 90 }); if (F.rage && Math.random() < dt * 9) bit({ k: 5, x: F.x + pick([-32, 32]) * q0, y: 84 * q0, vy: 26, vx: rand(-8, 8), s: 2, s1: 5, life: .8, c: C.snow[1], z: 50, a: .7 }); }
+    for (const s of shots) w.E.spr('tools', s.id, X(s.x), Y(s.y), 95, { rot: s.rot, sx: .8, sy: .8, bias: .15 }); if (glob) { w.E.fx(7, X(glob.x), Y(glob.y), 80, 9 + Math.sin(w.time * 30), 8, 0, 0, (glob.F.rage ? C.hot : C.goo)[0], 1, false); w.E.light(X(glob.x), Y(glob.y), 60, 70, .4, glob.F.rage ? C.fire : [.7, 1.4, .6], .12); }
     if (T.set === 'nap' && Math.random() < dt * 1.6) bit({ k: 0, x: T.x + 20, y: 34, vx: 6, vy: 14, s: 1.4, life: 1.6, c: C.snow[1], z: 90 });
     if (heal > .02) for (const f of FLOWERS) { const k = clamp((heal - f.d) * 3, 0, 1); if (k > 0) w.E.fx(9, X(f.x), Y(f.y - 4), f.z, f.s * k, f.s * k, 0, f.r + Math.sin(w.time + f.r) * .1, f.c, 1, false); }
     for (const m of MOTES) { const a = .5 + .5 * Math.sin(w.time * 1.7 + m.p), x = ((m.x + w.time * m.v + 300) % 600) - 300, y = m.y + Math.sin(w.time * .6 + m.p) * 9; w.E.fx(0, X(x, m.z), Y(y, m.z), m.z > 1 ? 120 : -60, .5, .5, 0, 0, m.w ? C.gold : [.95, .78, .8], a * (m.w ? .95 : .5), true); if (m.w) w.E.fx(1, X(x, m.z), Y(y, m.z), m.z > 1 ? 120 : -60, 7, 7, 0, 0, C.gold, a * .5, true); }
     drawBits(b => X(b.x), b => Y(b.y));
-    return { up: [0, .98, .2], amb: [.19 + heal * .07, .12, 0, 0], moon: [.35, .72, -.6, .24 + heal * .1], moonC: [.55, .85, 1.45, 1], fog: [-60, 520, .74, 0], fogC: [...(F.rage && !F.baby ? [.36, .13, .22] : [lerp(.25, .5, heal), lerp(.17, .34, heal), lerp(.38, .46, heal)]), 1], bg0: [.13, .055, .16], bg1: [.12, .05, .15], ray: [.15 + heal * .12, X(-60, .6), w.E.vh - Y(40), w.E.vh - Y(210)], warm: [1 + heal * .06, 1 + heal * .05, 1], vig: .5 - heal * .2, bloom: .62 };
+    return { up: [0, .98, .2], amb: [.19 + heal * .07, .12, 0, 0], moon: [.35, .72, -.6, .24 + heal * .1], moonC: [.55, .85, 1.45, 1], fog: [-60, 520, .74, 0], fogC: [...(mad ? [.36, .13, .22] : [lerp(.25, .5, heal), lerp(.17, .34, heal), lerp(.38, .46, heal)]), 1], bg0: [.13, .055, .16], bg1: [.12, .05, .15], ray: [.15 + heal * .12, X(-60, .6), w.E.vh - Y(40), w.E.vh - Y(210)], warm: [1 + heal * .06, 1 + heal * .05, 1], vig: .5 - heal * .2, bloom: .62 };
   }
   /* the sprite sets each pose is drawn from, once the sheets are in */
   function dress() {
     for (const k of ['timA', 'timB', 'timC', 'gerA', 'gerB', 'gerC']) for (const n in w.E.SPR[k].a) AN[(k === 'gerA' && n !== 'numb') || (k === 'gerC' && n === 'hurt') ? 'g' + n : n] = [k, ...w.E.SPR[k].a[n]];
-    AN.idle = AN.idle || AN.gidle; AN.baby = ['baby', 0, 4]; T.set = F.set = 'idle';
+    for (const n in w.E.SPR.gerS.a) AS[n] = ['gerS', ...w.E.SPR.gerS.a[n]]; AN.baby = ['baby', 0, 4]; T.set = 'idle';
   }
-  return { T, F, dress, reset, enter, carry, attack, throwTool, guard, gleam, beam, cut, foeMove, rage, foeDies, timmyFalls, setPlates, foePos, timPos, poison, cheer, flinch, roarSmall, drawFight,
-    block(on) { T.shieldTo = on ? 1 : 0; if (T.set === 'idle' || T.set === 'dam') rest(T); }, dose(n) { F.dose = n; } };
+  /* what the camera leans on: Timmy and whoever is nearest him */
+  const middle = () => (T.x + (on()[0] || prop || { x: 56 }).x) / 2 + 14;
+  return { dress, middle, api: { reset, enter, carry, join, attack, throwTool: (id, to, onLand) => throwTool(id, G[to[0]], onLand, false, to.map(i => G[i])), guard, gleam, beam, cut, foeMove, rage, foeDies, befriend, slipAway, timmyFalls, setPlates, foePos, timPos, poison, cheer, flinch, roarSmall, arrive, sleep, got, goOn,
+    block(on) { T.shieldTo = on ? 1 : 0; if (T.set === 'idle' || T.set === 'dam') rest(T); }, dose(i, n) { G[i].dose = n; }, aim(i) { aimed = i; }, here: () => prop && prop.who, skin: id => SKIN[id] ? SKIN[id].map((to, i) => [15 + i, to]) : null }, drawFight };
 };
 });
 /* ---- world/clinic.js ---- */
@@ -317,7 +391,7 @@ const sparks = require("world/sparks.js"), burrow = require("world/burrow.js"), 
 module.exports = async function open(o) {
   const cv = o.canvas, root = o.root, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const V = { s: 3, ax: 160, ay: 160, x: 10, y: 0, ts: 3, tax: 160, tay: 160, tx: 10, ty: 0, dpr: 1, snap: true };
-  const w = { E: null, V, calm, area: null, pace: 1, stopT: 0, shakeK: 0, flash: 0, flashC: [1, .97, .85], ab: 0, punch: 0, time: 0 };
+  const w = { E: null, V, calm, area: null, pace: 1, stopT: 0, shakeK: 0, flash: 0, flashC: [1, .97, .85], ab: 0, punch: 0, time: 0, span: null };
   let mode = 'fight', last = 0, drawn = 0, owed = 0, tweens = [], raf = 0, closed = false, W = 1, H = 1;
   const ticks = [], timers = new Set(), art = {};
 
@@ -330,10 +404,10 @@ module.exports = async function open(o) {
   Object.assign(w, sparks(w));
 
   /* ---------- the camera ---------- */
-  function home() { if (mode === 'fight') { V.tx = 10; V.ty = 0; } else { V.tx = 30; V.ty = 34; } }
+  function home() { if (mode === 'fight') { V.tx = w.span ? w.span.x : 10; V.ty = 0; } else { V.tx = 30; V.ty = 34; } }
   function frameUp(hard) {
     const a = w.area || { x: 0, y: 0, w: W, h: H }, fight = mode === 'fight';
-    let s = fight ? Math.min(a.w / (a.w < 500 ? 212 : 238), a.h / 156) : Math.min(a.w / (a.w < 500 ? 300 : 326), a.h / 186);
+    let s = fight ? Math.min(a.w / ((a.w < 500 ? 212 : 238) + (w.span ? w.span.more : 0)), a.h / 156) : Math.min(a.w / (a.w < 500 ? 300 : 326), a.h / 186);
     s = clamp(s, fight ? 1.15 : .95, 3.4); if (!fight && V.close) s = Math.min(4, s * V.close); s = Math.max(s, W / 760);
     V.ts = s; V.tax = (a.x + a.w / 2) / s; V.tay = fight ? Math.min((a.y + a.h) / s - 17, (a.y + a.h / 2) / s + 66) : (a.y + a.h / 2) / s;
     if (hard) { V.s = V.ts; V.ax = V.tax; V.ay = V.tay; V.x = V.tx; V.y = V.ty; }
@@ -368,17 +442,15 @@ module.exports = async function open(o) {
     V.ax += rx + 1; V.ay += ry + 1; V.top = V.ay; w.E.begin(Math.ceil(W / V.s) + 3, Math.ceil(H / V.s) + 3);
     let env; if (mode === 'fight') env = B.drawFight(dt); else { const y = V.y; V.y = -y; env = K.drawPractice(dt); V.y = y; }
     [V.ax, V.ay, V.y] = k0;
-    const c = mode === 'fight' ? view({ x: (B.T.x + B.F.x) / 2 + 14, y: 40 }) : { x: V.ax * V.s, y: V.ay * V.s };
+    const c = mode === 'fight' ? view({ x: B.middle(), y: 40 }) : { x: V.ax * V.s, y: V.ay * V.s };
     w.E.end({ ...env, t: w.time, scale: V.s * V.dpr, ox: 1 + rx, oy: 1 + ry, zoom: 1 + w.punch, zx: c.x * V.dpr, zy: c.y * V.dpr, ab: w.ab, flash: calm ? 0 : w.flash, flashC: w.flashC });
     w.E.sent(now); for (const f of ticks) f();
   }
 
   const B = burrow(w), K = clinic(w);
   const api = {
-    art, reset: B.reset, enter: B.enter, carry: B.carry, attack: B.attack, throwTool: B.throwTool, guard: B.guard, gleam: B.gleam, beam: B.beam, cut: B.cut,
-    foeMove: B.foeMove, rage: B.rage, foeDies: B.foeDies, timmyFalls: B.timmyFalls, setPlates: B.setPlates, foePos: B.foePos, timPos: B.timPos,
-    poison: B.poison, cheer: B.cheer, flinch: B.flinch, roarSmall: B.roarSmall, block: B.block, dose: B.dose,
-    showRooms: K.showRooms, build: K.build, wait: w.wait, onresize: null,
+    art, ...B.api,
+    showRooms: K.showRooms, build: K.build, wait: w.wait, later: w.later, onresize: null,
     project: p => view(p), settle: p => view(p, true), free(r) { w.area = r; },
     scene(m) { if (m === mode) return; mode = m; w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
     tick(f) { ticks.push(f); }, setSpeed(s) { w.pace = s; },
@@ -391,12 +463,11 @@ module.exports = async function open(o) {
   w.E = await Engine(cv, ART, o.url, () => { if (!closed) o.onLost(); });
   if (o.gone && o.gone()) { api.close(); return api; }
   B.dress();
-  o.tools.forEach((k, i) => { if (k) art[k] = w.E.still('tools', i, { pad: 1 }); });
-  { const r = w.E.SPR.timA.f[0]; art.timmy = w.E.still('timA', 0, { crop: [Math.max(0, r[4] - 24), 1, 46, 38] }); const q = w.E.SPR.gerA.f[0]; art.germ = w.E.still('gerA', 0, { crop: [q[4] - 44, 22, 82, 68] }); }
+  { const r = w.E.SPR.timA.f[0]; art.timmy = w.E.still('timA', 0, { crop: [Math.max(0, r[4] - 24), 1, 46, 38] }); const q = w.E.SPR.gerA.f[0]; api.face = id => art['face:' + id] || (art['face:' + id] = w.E.still('gerA', 0, { crop: [q[4] - 44, 22, 82, 68], map: B.api.skin(id) })); }
   for (const [k, n, c] of [['steri', 'steri', [38, 26, 82, 70]], ['xray', 'xray', [34, 24, 82, 70]], ['pharmacy', 'pharm', [16, 6, 82, 70]]]) art[k] = w.E.still(n, 0, { crop: c, amb: .2, key: .72 });
   // the stage's own size, not the window's: opened from inside the hub, it isn't full height yet when this runs
   const sized = new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H || V.dpr !== Math.min(3, devicePixelRatio || 1)) resize(); });
-  resize(); B.reset(); sized.observe(root);
+  resize(); B.api.reset(); sized.observe(root);
   raf = requestAnimationFrame(t => { last = t; frame(t); });
   return api;
 };
@@ -478,10 +549,17 @@ module.exports = function player(on) {
   };
 };
 });
+/* ---- data/pictures.js ---- */
+def("data/pictures.js", function(module, require){
+/* Built by tools/pocket/bake/icons.py: where each small picture is on icons.webp, square by square. */
+'use strict';
+module.exports = {"cols": 12, "rows": 9, "names": ["scaler", "curette", "sickle", "ultrasonic", "explorer", "probe", "planing", "gracey", "polisher", "quick", "hoe", "debridement", "drill", "roundbur", "diamond", "finishing", "spray", "highspeed", "handfile", "rotary", "steady", "implant", "slow", "carbide", "lido", "abx", "rinse", "articaine", "epi", "ibuprofen", "loading", "gel", "drip", "opinion", "nitrous", "antifungal", "dam", "varnish", "sealant", "floss", "mouthguard", "biteblock", "toothbrush", "recall", "enamel", "homecare", "nightguard", "checkup", "mirror", "light", "etch", "bond", "composite", "crown", "bridge", "veneer", "matrix", "rehab", "impression", "postcore", "loupes", "razor", "bib", "sparebur", "pocketmirror", "scale", "nametag", "kazoo", "papercrown", "bentprobe", "gum", "duck", "cotton", "thermos", "molar", "sticky", "depressor", "textbook", "mittens", "appointment", "lunchbox", "stars", "change", "mints", "beam", "golden", "tray", "living", "twin", "perfect", "coin", "collector", "second", "glass", "pager", "poison", "bonemeal", "quiet", "twosided", "owl", "germ", "tough", "camp", "peddler", "encounter", "boss"]};
+});
 /* ---- ui/kit.js ---- */
 def("ui/kit.js", function(module, require){
-/* Words into safe HTML, and the little pixel pictures the buttons use. */
+/* Words into safe HTML, and the small pictures: every instrument, charm and stop from icons.webp, and the pixel ones the buttons use. */
 'use strict';
+const PICTURES = require("data/pictures.js");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const INK = { w: '#fff7e6', s: '#a2b5c8', a: '#ffc861', c: '#e4625a', t: '#57cbaf', k: '#241430' };
 const pix = rows => `<svg viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${rows.map((r, y) => [...r].map((v, x) => INK[v] ? `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${INK[v]}"/>` : '').join('')).join('')}</svg>`;
@@ -489,31 +567,47 @@ const ICONS = {
   on: ['....k......', '...kk...k..', 'kkkkk.k..k.', 'kkkkk..k.k.', 'kkkkk..k.k.', 'kkkkk.k..k.', '...kk...k..', '....k......'],
   off: ['....k......', '...kk......', 'kkkkk.k..k.', 'kkkkk..kk..', 'kkkkk..kk..', 'kkkkk.k..k.', '...kk......', '....k......'],
   close: ['kk.....kk', 'kkk...kkk', '.kkk.kkk.', '..kkkkk..', '...kkk...', '..kkkkk..', '.kkk.kkk.', 'kkk...kkk', 'kk.....kk'],
+  bag: ['...kkk...', '..k...k..', '.kkkkkkk.', 'kkkkkkkkk', 'kkkaaakkk', 'kkkaaakkk', 'kkkkkkkkk', 'kkkkkkkkk', '.kkkkkkk.'],
 };
-module.exports = { esc, icon: k => pix(ICONS[k]) };
+/* one square of icons.webp; its size is the box's --s (pocket.css). Decoration: the words beside it say what it is */
+const at = new Map(PICTURES.names.map((n, i) => [n, [i % PICTURES.cols, Math.floor(i / PICTURES.cols)]]));
+const pic = (name, more = '') => { const [x, y] = at.get(name); return `<i class="dp-ico ${more}" style="--x:${x};--y:${y}" aria-hidden="true"></i>`; };
+/* words you can count on: 1 day, 2 days */
+const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+module.exports = { esc, pic, count, icon: k => pix(ICONS[k]), sheet: PICTURES };
+});
+/* ---- data/words.js ---- */
+def("data/words.js", function(module, require){
+/* The eight words. The only special ones in the game; tapping one anywhere explains it. */
+'use strict';
+module.exports = {
+  Block: 'Stops that much damage this turn.', Tartar: 'A germ’s armor. It has to be broken first.', Charged: 'Your next instrument does double: damage, Block, Dose or healing.',
+  Exposed: 'Its next attack does double.', Numb: 'Its next attack does half.', Dose: 'Damage at the end of each turn. Fades by 2. Half through tartar.',
+  Loose: 'It takes half again as much damage this turn.', Set: 'This instrument stays on the field for the whole fight.',
+};
 });
 /* ---- ui/page.js ---- */
 def("ui/page.js", function(module, require){
-/* The page over the canvas: the health bars, the bubble over the germ's head, the sheet, the numbers that fly, and where
-   the free part of the screen is. It draws what it's told and knows no rules. */
+/* The page over the canvas: the health bars, the bubble over a germ's head or a tag over each when there are several, the
+   sheet, the numbers that fly, and where the free part of the screen is. It draws what it's told and knows no rules. */
 'use strict';
-const { esc, icon } = require("ui/kit.js");
+const { esc, icon, pic, count } = require("ui/kit.js"), WORDS = require("data/words.js");
 const HELP = [
   ['Answer a question', 'to start each turn. Right gives 3 energy. Wrong gives 1.'],
   ['Say how sure you are.', 'Sure and right heals 8 and charges your next instrument: it does double. Sure and wrong leaves you exposed: its next attack does double.'],
-  ['Spend energy on instruments', ', then end your turn. The bubble over its head shows what it does next.'],
-  ['Tartar', 'soaks up damage first. The scaler does double to it.'],
+  ['Spend energy on instruments', ', then end your turn. The bubble over a germ’s head shows what it does next. With more than one germ, tap the one you mean.'],
   ['Answer several right in a row', 'and every hit gets stronger, up to 4 more.'],
-  ['What you miss comes back', 'once it’s extra grumpy, at half health. Get it right that time for 4 energy and a charged instrument.'],
-  ['Don’t dawdle.', 'After seven turns it gets angrier every turn.'],
+  ['What you miss comes back', 'a few questions later. Get it right that time for 4 energy and a charged instrument.'],
+  ['Don’t dawdle.', 'After seven turns the germs get angrier every turn.'],
 ];
 const SHELL = `
 <canvas id="dp-view" aria-hidden="true"></canvas>
 <header id="dp-hud" hidden>
   <div class="dp-plate dp-me"><img class="dp-face" id="dp-faceMe" alt=""><b>Timmy</b><div class="dp-bar dp-hp"><i class="dp-lag"></i><i class="dp-fill"></i><span id="dp-myHp"></span></div><div class="dp-chips" id="dp-myChips"></div></div>
-  <div class="dp-plate dp-foe"><img class="dp-face" id="dp-faceFoe" alt=""><b id="dp-foeName"></b><div class="dp-bar dp-bad"><i class="dp-lag"></i><i class="dp-fill"></i><span id="dp-foeHp"></span></div><div class="dp-chips" id="dp-foeChips"></div></div>
+  <div class="dp-plate dp-foe"><button type="button" class="dp-face" id="dp-aboutBtn"><img id="dp-faceFoe" alt=""></button><b id="dp-foeName"></b><div class="dp-bar dp-bad"><i class="dp-lag"></i><i class="dp-fill"></i><span id="dp-foeHp"></span></div><div class="dp-chips" id="dp-foeChips"></div></div>
 </header>
 <div id="dp-intent" hidden></div>
+<div id="dp-tags" role="group" aria-label="Which germ your instruments go to" hidden></div>
 <div id="dp-pops" aria-hidden="true"></div>
 <div id="dp-shout" aria-hidden="true"></div>
 <p class="sr" id="dp-said" role="status"></p>
@@ -522,18 +616,21 @@ const SHELL = `
   <p id="dp-hint"></p>
   <div id="dp-row"><div id="dp-energy"></div><div id="dp-hand"></div><button id="dp-end" type="button">End turn</button></div>
 </section>
-<div id="dp-tools"><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-helpBtn" type="button" aria-label="How to play">?</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('close')}</button></div>
+<div id="dp-tools"><button id="dp-bagBtn" type="button" aria-label="Your bag" hidden>${icon('bag')}</button><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-helpBtn" type="button" aria-label="How to play">?</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('close')}</button></div>
 <dialog id="dp-help" aria-labelledby="dp-helpH"><h2 id="dp-helpH">How to play</h2>
   <ul>${HELP.map(([b, t]) => `<li><b>${b}</b>${t[0] === ',' ? '' : ' '}${t}</li>`).join('')}</ul>
-  <p class="dp-keys">Keys: 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 8 play an instrument, E end turn.</p>
+  <h3>Eight words</h3><dl>${Object.entries(WORDS).map(([w, t]) => `<div><dt>${w}</dt><dd>${t}</dd></div>`).join('')}</dl>
+  <p class="dp-keys">Keys: 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 8 play an instrument, left and right pick a germ, E end turn.</p>
   <button type="button" class="dp-go" id="dp-helpClose">Got it</button></dialog>
 <dialog id="dp-leave" aria-labelledby="dp-leaveH"><h2 id="dp-leaveH">Stop here for now?</h2>
   <p class="dp-lead">Timmy will wait right here. Open the game again and you carry on from this very moment. Every answer and every dollar is saved.</p>
   <div class="dp-foot dp-two dp-quit"><button type="button" class="dp-go" id="dp-stay">Keep playing</button><button type="button" class="dp-lock dp-sure" data-back>Leave</button></div></dialog>
+<dialog id="dp-about" aria-labelledby="dp-aboutH"><div id="dp-aboutIn"></div><button type="button" class="dp-go" id="dp-aboutClose">Got it</button></dialog>
+<dialog id="dp-bag" aria-labelledby="dp-bagH"><div id="dp-bagIn"></div><button type="button" class="dp-go" id="dp-bagClose">Close the bag</button></dialog>
 <div id="dp-load" role="status"><p>Lighting the lanterns…</p></div>`;
 
-module.exports = function page(root) {
-  const el = document.createElement('div'); el.className = 'dp-game'; el.tabIndex = -1; el.dataset.phase = 'load'; el.innerHTML = SHELL; root.replaceChildren(el);
+module.exports = function page(root, icons) {
+  const el = document.createElement('div'); el.className = 'dp-game'; el.tabIndex = -1; el.dataset.phase = 'load'; el.innerHTML = SHELL; el.style.setProperty('--icons', `url("${icons}")`); root.replaceChildren(el);
   const $ = id => el.querySelector('#dp-' + id), all = s => [...el.querySelectorAll(s)], watch = new ResizeObserver(() => layout());
   let W = null;
   /* the sheet sits beside the scene, not under it: a laptop, or a phone on its side */
@@ -550,33 +647,61 @@ module.exports = function page(root) {
   }
   watch.observe($('panel')); watch.observe($('play'));
 
+  let held = 0;
   function sheet(html, label) {
     const p = $('panel'); p.hidden = true; p.innerHTML = '<div class="dp-sheet">' + html + '</div>'; if (label) p.setAttribute('aria-label', label); else p.removeAttribute('aria-label');
+    // a double tap on a button would land its second tap on whatever this sheet has there
+    p.style.pointerEvents = 'none'; clearTimeout(held); held = setTimeout(() => { p.style.pointerEvents = ''; }, 350);
     void p.offsetWidth; p.hidden = false; $('play').hidden = true; p.focus({ preventScroll: true }); layout(); return p;
   }
 
   /* ---------- the health bars and tags ---------- */
   function bar(sel, v, max) { all(sel + ' i').forEach(i => { i.style.transform = `scaleX(${Math.max(0, v / max)})`; }); }
-  /* show: what's on screen so far, which trails the rules while a turn is acted out; S: the fight */
+  const chip = (k, t) => `<span class="dp-chip dp-${k}">${t}</span>`, set = (e, h) => { if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h; } };
+  let here = [], most = [], tags = [], onAim = () => {};
+  /* a tag's own small bar: what that germ has left */
+  function left(t) { const g = here[t.i]; if (!g) return; t.el.hidden = g.gone; t.el.style.setProperty('--hp', Math.max(0, g.hp / most[t.i])); t.hp.textContent = g.hp; t.el.classList.toggle('dp-tar', g.tartar > 0); }
+  const up = () => here.map((f, i) => f.gone ? -1 : i).filter(i => i > -1);
+  /* show: what's on screen so far, which trails the rules while a turn is acted out: { hp, block, at (the germ you mean), foes: [{ hp,
+     tartar, dose, numb, rage, loose, gone }], sets }. S: the fight */
   function hud(show, S) {
-    const foe = S.foes[0];
-    bar('.dp-hp', show.hp, S.max); bar('.dp-bad', show.foe, foe.max); $('myHp').textContent = `${show.hp} / ${S.max}`; $('foeHp').textContent = `${show.foe} / ${foe.max}`;
-    const c = (k, t) => `<span class="dp-chip dp-${k}">${t}</span>`, set = (e, h) => { if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h; } };
-    set($('myChips'), (show.block ? c('b', `Block ${show.block}`) : '') + (S.streak ? c('g', `${S.streak} in a row: +${Math.min(4, S.streak)} a hit`) : '') + (S.charged ? c('g', 'Charged') : '') + (S.exposed ? c('r', 'Exposed') : ''));
-    set($('foeChips'), (show.tartar ? c('t', `Tartar ${show.tartar}`) : '') + (show.dose ? c('d', `Dose ${show.dose}`) : '') + (show.numb ? c('n', 'Numb') : '') + (show.rage ? c('r', 'Extra grumpy') : ''));
+    here = show.foes; const f = show.foes[show.at] || show.foes[0], foe = S.foes[show.at] || S.foes[0], face = W.face(foe.id);
+    bar('.dp-hp', show.hp, S.max); bar('.dp-bad', f.hp, foe.max); $('myHp').textContent = `${show.hp} / ${S.max}`; $('foeHp').textContent = `${f.hp} / ${foe.max}`;
+    const name = foe.name.replace('The ', ''); if ($('foeName').textContent !== name) { $('foeName').textContent = name; $('aboutBtn').setAttribute('aria-label', `About ${foe.name}`); } if ($('faceFoe').src !== face) $('faceFoe').src = face;
+    set($('myChips'), (show.block ? chip('b', `Block ${show.block}`) : '') + (S.streak ? chip('g', `${S.streak} in a row: +${Math.min(show.most, S.streak)}`) : '') + (S.charged ? chip('g', 'Charged') : '') + (S.exposed ? chip('r', 'Exposed') : '')
+      + show.sets.map(c => `<span class="dp-chip dp-set" role="img" aria-label="${esc(c.name)} is set" title="${esc(c.text)}">${pic(c.id)}</span>`).join(''));
+    set($('foeChips'), (f.tartar ? chip('t', `Tartar ${f.tartar}`) : '') + (f.dose ? chip('d', `Dose ${f.dose}`) : '') + (f.numb ? chip('n', 'Numb') : '') + (f.loose ? chip('l', 'Loose') : '') + (f.rage ? chip('r', 'Extra grumpy') : ''));
+    most = S.foes.map(f => f.max); tags.forEach(t => { left(t); t.el.setAttribute('aria-pressed', t.i === show.at); });
   }
   function jolt(who) { const p = el.querySelector('.dp-plate.dp-' + who); p.classList.remove('dp-hit'); void p.offsetWidth; p.classList.add('dp-hit'); }
 
-  /* the bubble over the germ's head: what it does next, and the move after when the X-ray room is built */
-  function intent(m, after, calm) {
-    const n = x => x.hits > 1 ? `${x.dmg} × ${x.hits}` : x.dmg, e = $('intent');
-    e.innerHTML = `${esc(m.name)}<strong>${n(m)} damage</strong>` + (m.tartar ? `<small>and grows ${m.tartar} tartar</small>` : '') + (after ? `<small>Then ${esc(after.name.toLowerCase())}, ${n(after)}</small>` : '');
-    e.className = calm ? 'dp-safe' : ''; e.hidden = false;
+  /* what they do next. list: for each germ, { name, moves: [this one, the one after], calm }, or null when it's down; no moves: it can't be seen.
+     One germ has a bubble; two or more have a tag each, and tapping one is how you say which you mean */
+  const n = x => !x.hits ? 'Nothing' : x.hits > 1 ? `${x.dmg} × ${x.hits}` : String(x.dmg), told = m => !m ? 'its move is hidden' : !m.hits ? m.name : `${m.name}: ${count(m.hits, 'hit').replace('1 hit', 'one hit')} of ${m.dmg} damage${m.tartar ? `, and grows ${m.tartar} tartar` : ''}`;
+  let lone = -1;
+  /* a tag follows its germ as the scene moves, so it takes the aim as the finger goes down: by the time it's up, the tag can have slid away */
+  function intents(list, at) {
+    const on = list.map((x, i) => x ? i : -1).filter(i => i > -1), e = $('intent'), box = $('tags'); lone = on.length === 1 ? on[0] : -1;
+    if (on.length === 1) {
+      const { moves: [m, ...after], calm } = list[lone]; box.hidden = true; box.replaceChildren(); tags = [];
+      e.innerHTML = m ? `${esc(m.name)}<strong>${m.hits ? n(m) + ' damage' : 'Nothing this turn'}</strong>` + (m.tartar ? `<small>and grows ${m.tartar} tartar</small>` : '') + after.map(x => `<small>Then ${esc(x.name.toLowerCase())}, ${n(x)}</small>`).join('') : 'What’s next?<strong>Hidden</strong>';
+      e.className = calm ? 'dp-safe' : ''; e.hidden = false; follow(); return;
+    }
+    e.hidden = true; const focus = tags.find(t => t.el === document.activeElement);
+    if (tags.length !== on.length || tags.some((t, k) => t.i !== on[k])) {
+      tags = on.map(i => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dp-tag'; b.dataset.foe = i; b.innerHTML = '<b></b><strong></strong><i class="dp-tagbar"><i></i><span></span></i>'; b.onpointerdown = e => { if (!e.button) onAim(i); }; b.onclick = () => { if (b.getAttribute('aria-pressed') !== 'true') onAim(i); }; return { i, el: b, hp: b.querySelector('span') }; }); box.replaceChildren(...tags.map(t => t.el)); if (focus) (tags.find(t => t.i === at) || tags[0]).el.focus();
+    }
+    for (const t of tags) { const { name, moves: [m, after], calm } = list[t.i]; t.el.querySelector('b').textContent = name.replace('The ', ''); t.el.querySelector('strong').innerHTML = (m ? n(m) : '?') + (m && m.tartar ? '<u></u>' : '') + (after ? `<small>${n(after)}</small>` : ''); t.el.classList.toggle('dp-safe', !!calm); t.el.setAttribute('aria-label', `${name}, ${here[t.i] ? here[t.i].hp + ' health, ' : ''}${told(m)}`); t.el.setAttribute('aria-pressed', t.i === at); left(t); }
+    box.hidden = false; follow();   // in place at once: a slow machine may not draw for a while
   }
+  const quiet = () => { $('intent').hidden = true; $('tags').hidden = true; };
   function follow() {
-    const e = $('intent'); if (e.hidden) return;
-    const p = W.project(W.foePos(4.15)), w = e.offsetWidth / 2 + 8, right = wide() && !$('panel').hidden ? el.clientWidth - $('panel').offsetWidth - 20 : el.clientWidth, min = $('hud').offsetTop + $('hud').offsetHeight + 2;
-    e.style.transform = `translate(${Math.round(Math.max(w, Math.min(right - w, p.x)) - w + 8)}px,${Math.round(Math.max(min, p.y - e.offsetHeight))}px)`;
+    const right = wide() && !$('panel').hidden ? el.clientWidth - $('panel').offsetWidth - 20 : el.clientWidth, min = $('hud').offsetTop + $('hud').offsetHeight + 2, e = $('intent');
+    if (!e.hidden) { const p = W.project(W.foePos(4.15, lone)), w = e.offsetWidth / 2 + 8; e.style.transform = `translate(${Math.round(Math.max(w, Math.min(right - w, p.x)) - w + 8)}px,${Math.round(Math.max(min, p.y - e.offsetHeight))}px)`; }
+    if ($('tags').hidden) return;
+    // side by side over their germs, never on top of each other
+    const at = tags.filter(t => !t.el.hidden).map(t => { const p = W.project(W.foePos(4.3, t.i)); return { t, x: p.x, y: p.y, w: t.el.offsetWidth }; }).sort((a, b) => a.x - b.x); let edge = right - 5;
+    for (const a of at.reverse()) { a.x = Math.min(a.x, edge - a.w / 2); edge = a.x - a.w / 2 - 6; } edge = 5; for (const a of at.reverse()) { a.x = Math.max(a.x, edge + a.w / 2); edge = a.x + a.w / 2 + 6; a.t.el.style.transform = `translate(${Math.round(a.x - a.w / 2)}px,${Math.round(Math.max(min, a.y - a.t.el.offsetHeight))}px)`; }
   }
   function popup(at, text, cls = '') {
     const p = W.settle(at), b = document.createElement('b'); b.className = cls && 'dp-' + cls; b.textContent = text;
@@ -589,45 +714,13 @@ module.exports = function page(root) {
   const say = t => { $('said').textContent = t; };
 
   return {
-    el, $, all, wide, layout, sheet, hud, jolt, intent, popup, shout, say,
+    el, $, all, wide, layout, sheet, hud, jolt, intents, quiet, popup, shout, say, up, told,
+    set onAim(f) { onAim = f; },
     phase(p) { el.dataset.phase = p; layout(); },
     world(world) { W = world; W.onresize = layout; W.tick(follow); layout(); },
     close() { watch.disconnect(); all('dialog[open]').forEach(d => d.close()); },
   };
 };
-});
-/* ---- ui/question.js ---- */
-def("ui/question.js", function(module, require){
-/* The question sheet. The card on it is the hub's own (engine.card), held until the student locks an answer in, then shown
-   again with its explanation. This file only frames it: the comeback line, the two lock buttons and the verdict. */
-'use strict';
-const { esc } = require("ui/kit.js");
-
-/* onLock(sure, pick, shown): pick is the authored choice; shown puts the card back exactly as it was drawn */
-function ask(page, engine, { q, comeback, onPick, onLock }) {
-  const card = engine.card(q, { ctx: 'game', hold: true, onPick: () => { page.$('sure').disabled = page.$('unsure').disabled = false; onPick(); } });
-  const p = page.sheet(`<div class="dp-body">${comeback ? '<div class="dp-tagline">You missed this one. Get even: 4 energy and a charged instrument.</div>' : ''}</div>
-    <div class="dp-foot dp-two"><button type="button" class="dp-lock" id="dp-unsure" disabled>Not sure<small>Play it safe</small></button><button type="button" class="dp-lock dp-sure" id="dp-sure" disabled>I’m sure<small>Heal and do double, or double pain</small></button></div>`, 'Question');
-  p.querySelector('.dp-body').append(card);
-  const lock = sure => { const pick = card.__picks()[0]; if (typeof pick === 'number') onLock(sure, pick, card.__fix); };
-  page.$('sure').onclick = () => lock(true); page.$('unsure').onclick = () => lock(false);
-  const choices = () => [...card.querySelectorAll('.qc-choices [data-i]')];
-  return { lock, pick(n) { const b = choices()[n]; if (b) { b.click(); b.focus({ preventScroll: true }); } } };
-}
-/* the verdict, with the hub's explanation under it. Nothing is recorded here: that was done when it was locked in */
-function tell(page, engine, { q, pick, shown, ok, sure, head, sub, onDone }) {
-  const p = page.sheet(`<div class="dp-verdict ${ok ? '' : 'dp-no'}" role="status">${esc(head)}<small>${esc(sub)}</small></div><div class="dp-body dp-told"></div><div class="dp-foot"><button type="button" class="dp-go" id="dp-fight">Pick your instruments</button></div>`, 'Explanation');
-  const body = p.querySelector('.dp-body'), card = engine.card(q, { ctx: 'game', noAgain: true, review: { p: pick }, fix: shown });
-  body.append(card); card.__play();
-  if (!ok) { if (sure) { const w = card.querySelector('details.why'); if (w) w.open = true; } if (window.shNoteJump) window.shNoteJump(card, q.id); }
-  // a long stem or patient box would push the explanation off the sheet: open at the answers, with the question just above
-  const list = card.querySelector('.qc-choices'), at = list.getBoundingClientRect().top - body.getBoundingClientRect().top;
-  if (at > body.clientHeight * .45) body.scrollTop = at - 12;
-  page.$('fight').onclick = onDone;
-  // a double tap on a lock button would land its second tap on whatever this sheet has there
-  p.style.pointerEvents = 'none'; setTimeout(() => { p.style.pointerEvents = ''; }, 350);
-}
-module.exports = { ask, tell };
 });
 /* ---- data/instruments.js ---- */
 def("data/instruments.js", function(module, require){
@@ -707,9 +800,12 @@ const FAMILIES = { scaling: 'Scaling', handpiece: 'Handpiece', medicine: 'Medici
 /* each as it is played: DEF[id][0], or [1] upgraded */
 const DEF = {}; for (const id in I) { const { up, ...base } = I[id]; DEF[id] = [{ id, ...base }, { id, ...base, ...up, name: base.name + '+' }]; }
 const BAG = ['scaler', 'scaler', 'scaler', 'dam', 'dam', 'dam', 'drill', 'drill', 'lido', 'abx', 'mirror'];      // the first fight's
-/* the tools sheet's frames, in order: instruments, then charms */
-const TOOL_ART = ['scaler', 'drill', 'dam', 'lido', 'abx', 'mirror', 'beam', 'loupes', 'razor'];
-module.exports = { INSTRUMENTS: I, DEF, FAMILIES, BAG, TOOL_ART };
+/* its words away from a fight, with the numbers it starts from */
+function say(id, up = 0) {
+  const d = DEF[id][up ? 1 : 0], n = k => (d.fx.find(x => x[0] === k) || [])[1];
+  return d.text.replace(/Deal \{d\}: /, 'Deal ').replace(/: \{d\}\./, '.').replace(/ Now: \{m\}\./, '').replace('{d}', n('hit')).replace('{m}', n('dose'));
+}
+module.exports = { INSTRUMENTS: I, DEF, FAMILIES, BAG, say };
 });
 /* ---- data/germs.js ---- */
 def("data/germs.js", function(module, require){
@@ -1048,15 +1144,15 @@ const attacks = d => d.fx.some(x => x[0] === 'hit'), spends = d => attacks(d) ||
 const twice = (s, c, d, n, F) => s.charged && !attacks(d) ? Math.round(n * F.charge(s)) : n;
 const V = {
   hit(s, c, d, fx, ev, F) {
-    const [, , , o = {}] = fx, dmg = size(s, c, d, fx, F), k = count(s, d, fx, F), crit = s.charged, hits = [], first = F.aim(s); if (!first) return;
+    const [, , , o = {}] = fx, dmg = size(s, c, d, fx, F), k = count(s, d, fx, F), crit = s.charged, hits = [], then = [], first = F.aim(s); if (!first) return;
     let mult = crit ? F.charge(s) : 1; if (F.has(s, 'perfect') && !s.block) mult *= F.num('perfect');
     const at = o.all ? F.alive(s) : [first];
     for (let n = 0; n < k; n++) for (const f of at) {
       const to = f.down ? (o.all ? null : F.aim(s) !== first && F.has(s, 'bonemeal') ? F.aim(s) : null) : f; if (!to) continue;
-      F.wound(s, to, dmg * mult, ev, { into: hits, tar: o.tar, pierce: o.pierce, family: d.family, card: c.id, first: n === 0, spill: 1 });
+      F.wound(s, to, dmg * mult, then, { into: hits, tar: o.tar, pierce: o.pierce, family: d.family, card: c.id, first: n === 0, spill: 1 });
       if (o.grow && to.down) { s.max += o.grow; s.hp += o.grow; s.grew += o.grow; }
     }
-    ev.push({ k: 'attack', card: c.id, crit, hits });
+    ev.push({ k: 'attack', card: c.id, crit, hits, family: d.family }, ...then);      // the hits first, then what they brought about
     F.after(s, () => { for (const f of at) if (!f.down) F.hook(s, f, 'touched', ev); });
     if (crit && !o.hold && !(F.has(s, 'quiet') && d.family === 'handpiece' && !s.t.handpiece)) s.charged = 0;
     s.keep.bond = 0; if (d.family === 'handpiece') { s.keep.spray = 0; s.t.handpiece++; } s.t.attacks++;
@@ -1107,11 +1203,11 @@ const HAND = 5, HOLD = 8, RUN = 4, ENERGY = 3, HEAL = { sure: 8, unsure: 1 }, BI
 const depthN = id => DEPTHS[DEPTHS.findIndex(d => d.id === id)].n;
 
 /* foes: [{ id, scale, pow, ... }]: a germ's id, how much of its health and strength it comes with, and anything to change on it */
-function create({ seed = 1, kit = null, charms = [], rooms = {}, depth = 0, mood = null, region = null, helper = null, level = 1, hp, max = 60, bag, tally = {}, coin = 0, stay = 0, foes = [{ ...GERM.FIRST }] } = {}) {
+function create({ seed = 1, kit = null, charms = [], rooms = {}, depth = 0, mood = null, region = null, helper = null, level = 1, hp, max = 60, bag, tally = {}, coin = 0, stay = 0, shy = false, foes = [{ ...GERM.FIRST }] } = {}) {
   if (Array.isArray(rooms)) rooms = Object.fromEntries(rooms.map(r => [r, 1]));
   const s = {
     seed: seed | 0, uid: 1000, kit, charms: charms.slice(), rooms: { ...rooms }, depth, mood, region, helper, level, turn: 1, phase: 'question', over: null, choose: null,
-    max, hp: hp || max, block: 0, energy: 0, streak: 0, charged: 0, exposed: 0, right: 0, asked: 0, best: 0, biggest: 0, dealt: 0, dealing: 0, stolen: 0, tips: 0, grew: 0, coin, stay, friends: [],
+    max, hp: hp || max, block: 0, energy: 0, streak: 0, charged: 0, exposed: 0, right: 0, asked: 0, best: 0, biggest: 0, dealt: 0, dealing: 0, stolen: 0, tips: 0, grew: 0, coin, stay, shy, friends: [],
     draw: [], hand: [], used: [], pile: [], sets: [], last: null, stuck: null, foes: [], target: 0, tally: { ...tally },
     keep: { bond: 0, spray: 0, etch: 0, linger: 0, thorns: 0, guard: 0, hold: 0 }, next: { draw: 0, energy: 0 },
     f: { abx: 0, uses: {}, missed: 0, hurt: 0, slip: 0, thrown: 0, less: 0, free: 0, echo: 0, given: 0 }, t: null,
@@ -1262,6 +1358,7 @@ function answer(s, correct, sure, { comeback = false, rushed = false } = {}) {
 }
 /* a small germ under a quarter health, and an answer you were sure of */
 function befriend(s, ev) {
+  if (s.shy) return;
   const f = alive(s).find(f => GERM.of(f.id).role === 'small' && f.hp < f.max / 4); if (!f) return;
   f.down = true; if (!s.friends.includes(f.id)) s.friends.push(f.id); ev.push({ k: 'friend', foe: s.foes.indexOf(f), id: f.id }); for (const o of alive(s)) hook(s, o, 'friend', ev);
 }
@@ -1330,7 +1427,7 @@ function endTurn(s) {
   const keep = has(s, 'glass') || s.keep.linger ? s.block : s.kit === 'guardian' ? Math.floor(s.block / 2) : 0; s.block = keep;
   s.keep = { ...s.keep, bond: 0, linger: 0, thorns: 0, guard: 0, hold: 0 }; if (!has(s, 'stars')) s.charged = 0; s.energy = 0; s.exposed = Math.max(0, s.exposed - 1); s.stuck = null; s.dealt = s.dealing; s.t = fresh(); s.turn++; s.phase = 'question';
   s.hand = stay; if (s.f.back) { s.hand.push(...s.f.back); s.f.back = null; } while (s.hand.length > limit(s)) s.used.push(s.hand.pop());
-  ev.push({ k: 'turn', turn: s.turn }); begin(s, ev); check(s, ev); return ev;
+  ev.push({ k: 'turn', turn: s.turn, block: s.block }); begin(s, ev); check(s, ev); return ev;
 }
 /* the start of a turn, before its question */
 function begin(s, ev) {
@@ -1343,16 +1440,16 @@ function begin(s, ev) {
 const guard0 = (s, n, ev) => { if (n) guard(s, n, ev, 'helper'); };
 /* a germ takes its turn */
 function act(s, f, ev) {
-  const i = s.foes.indexOf(f), m = intent(s, 0, i), hits = []; if (s.region === 'redline' && s.turn % 3 === 0 && m.dmg) m.dmg += 1; let stopped = 0;
+  const i = s.foes.indexOf(f), m = intent(s, 0, i), hits = [], up = []; if (s.region === 'redline' && s.turn % 3 === 0 && m.dmg) m.dmg += 1; let stopped = 0;
   for (let n = 0; n < m.hits && s.hp > 0; n++) {
     let d = m.dmg;
     if (!s.t.struck && sets(s, 'crown').length) d = Math.ceil(d / 2); s.t.struck = 1;
     if (!s.f.hurt && has(s, 'duck')) d = Math.ceil(d * num('duck')); if (!s.f.hurt) d = Math.max(0, d - helped(s, 'trep')); s.f.hurt = 1;
     if (!s.f.slip && d && d <= helped(s, 'bats')) { s.f.slip = 1; d = 0; }
-    const b = Math.min(s.block, d); s.block -= b; stopped += b; d -= b; const took = Math.min(s.hp, d); s.hp -= took; hits.push({ blocked: b, dmg: took, hp: s.hp, block: s.block }); stand(s, ev);
+    const b = Math.min(s.block, d); s.block -= b; stopped += b; d -= b; const took = Math.min(s.hp, d); s.hp -= took; hits.push({ blocked: b, dmg: took, hp: s.hp, block: s.block }); stand(s, up);
   }
   if (m.tartar) (m.share ? alive(s) : [f]).forEach(o => { o.tartar += m.tartar; });
-  ev.push({ k: 'foe', foe: i, move: m, hits, tartar: f.tartar }); if (f === alive(s)[0] && s.exposed) s.exposed = s.depth >= 8 ? s.exposed : 0; f.last = m; f.move++; f.numb = Math.max(0, f.numb - 1);
+  ev.push({ k: 'foe', foe: i, move: m, hits, tartar: f.tartar }, ...up); if (f === alive(s)[0] && s.exposed) s.exposed = s.depth >= 8 ? s.exposed : 0; f.last = m; f.move++; f.numb = Math.max(0, f.numb - 1);
   if (s.keep.thorns && stopped) wound(s, f, Math.min(stopped, s.keep.thorns), ev, { family: 'prevention' }); const zap = helped(s, 'wisp'); if (zap && hits.some(h => h.dmg)) wound(s, f, zap, ev);
   if (stopped && !f.down) hook(s, f, 'blocked', ev, stopped); if (s.hp > 0 && !f.down) hook(s, f, 'after', ev);
 }
@@ -1377,86 +1474,603 @@ function pay(s) {
 const F = { create, answer, canPlay, play, choose, endTurn, intent, sees, cost, words, spends, pay, PAY, def, has, num, room, sets, alive, aim, run, charge, limit, start, uid, helped, hook, after, draw, guard, heal, sting, broke, wound, apply, join, count };
 module.exports = F;
 });
+/* ---- act.js ---- */
+def("act.js", function(module, require){
+/* Acts out what the rules say happened: each event becomes a movement, a sound and a number, in order. The rules are always ahead;
+   `show` is what's on the screen so far, and catches up when everything has been acted out. */
+'use strict';
+const F = require("rules/fight.js"), GERM = require("data/germs.js"), CHARMS = require("data/charms.js"), { def } = require("rules/verbs.js");
+/* the ones that say how a turn went; without any of them, drawing is the thing to show */
+const SEEN = new Set(['attack', 'block', 'numb', 'dose', 'set', 'loose', 'heal', 'hurt']);
+
+module.exports = function acting(page, W, sound) {
+  let S = null, show = null, boss = false, live = false, chain = Promise.resolve(), waiting = 0;
+  const shot = f => ({ hp: f.hp, tartar: f.tartar, dose: f.dose, numb: !!f.numb, rage: f.raged, loose: !!f.loose, gone: f.down });
+  const last = i => !!S.over && show.foes.every((f, k) => k === i || f.gone), draw = () => page.hud(show, S), at = (h, i) => W.foePos(h, i), aim = () => Math.max(0, S.foes.indexOf(F.aim(S)));
+  function sync() { show.foes = S.foes.map(shot); Object.assign(show, { hp: S.hp, block: S.block, at: aim(), sets: S.sets.map(def) }); W.aim(show.at); draw(); if (live && !S.over) intents(); }
+  function intents() {
+    page.intents(S.foes.map((f, i) => {
+      if (f.down || (show.foes[i] || {}).gone) return null; const n = F.sees(S, i);
+      return { name: f.name, calm: !!f.numb, moves: n ? Array.from({ length: n }, (_, k) => F.intent(S, k, i)) : [null] };
+    }), show.at);
+  }
+  /* one hit, as it lands */
+  function hit(h, crit, cls) {
+    const f = show.foes[h.foe]; f.hp = h.hp; if (h.tartar !== f.tartar) { f.tartar = h.tartar; W.setPlates(h.foe, h.tartar, true); sound.play('rock'); }
+    if (h.tar) page.popup(at(3.6, h.foe), h.tar, 'tar'); if (h.dmg) page.popup(at(2.9, h.foe), h.dmg, cls || (crit ? 'crit' : '')); if (!h.tar && !h.dmg) page.popup(at(3, h.foe), 'Dodged!', 'note');
+    if (h.foe === show.at) page.jolt('foe'); draw();
+  }
+  /* it isn't there any more: point at the next one */
+  function gone(i) { show.foes[i].gone = true; if (show.at === i) { const k = show.foes.findIndex(f => !f.gone); if (k > -1) { show.at = k; W.aim(k); } } draw(); if (live && !S.over) intents(); }
+  /* the last one is a bigger moment, and a boss the biggest */
+  function finale(i) {
+    if (!last(i)) return false; page.quiet(); sound.duck(boss ? 4200 : 2600); sound.play('swell'); if (boss) sound.play('boom', 0, 1.1);
+    W.later(() => { if (!boss) sound.play('built'); page.shout(boss ? 'Pocket cleared!' : 'Cleared!', 'gold'); }, boss ? 1300 : 900); return true;
+  }
+
+  const DO = {
+    async attack(e) { if (e.hits.length) await W.attack(e.card, e.hits, e.crit, h => { sound.play(e.family === 'handpiece' ? 'drill' : 'scaler', e.crit ? 1.5 : 1); if (e.crit) sound.play('crit'); hit(h, e.crit); }, e.family); },
+    async hurt(e) { sound.play('floss'); W.cut(e.foe); hit(e.hit); await W.wait(150); },
+    async floss(e) { await DO.hurt(e); },
+    async beam(e) { sound.play('beam'); page.shout('Three in a row!', 'gold'); await W.beam(e.foe, () => hit(e.hit, true)); },
+    async block(e) { sound.play('shield'); show.block = e.block; draw(); await W.guard(true); },
+    async heal(e) { show.hp = e.hp; sound.play('mirror'); page.popup(W.timPos(2.2), `+${e.n}`, 'heal'); draw(); await W.wait(180); },
+    async sting(e) { show.hp = e.hp; sound.play('hurt', e.n); W.flinch(); page.popup(W.timPos(2), e.n, 'me'); page.jolt('me'); draw(); await W.wait(260); },
+    async stand(e) { show.hp = e.hp; sound.play('built'); page.shout('Up again!', 'gold'); draw(); await W.got(); },
+    async loose(e) { show.foes[e.foe].loose = true; sound.play('mirror'); await W.gleam(); sound.play('floss'); W.cut(e.foe); page.popup(at(3.2, e.foe), 'Loose!', 'note'); draw(); await W.wait(160); },
+    async set() { show.sets = S.sets.map(def); sound.play('built'); draw(); await W.got(); },
+    async tick(e) { sound.play('dose'); await W.poison(e.foe, () => { show.foes[e.foe].dose = e.dose; W.dose(e.foe, e.dose); hit(e.hit, false, 'dose'); }); },
+    async rage(e) { const f = show.foes[e.foe]; sound.play('growl', true); sound.heat(1); page.shout('Now it’s grumpy!', 'hot'); f.rage = true; f.tartar = e.tartar; draw(); await W.rage(e.foe, e.tartar); },
+    async habit(e) {
+      while (show.foes.length < S.foes.length) { const f = S.foes[show.foes.length]; show.foes.push(shot(f)); W.join(f.id, e.foe); }
+      const f = show.foes[e.foe]; if ('hp' in e) f.hp = e.hp; if ('tartar' in e) { f.tartar = e.tartar; W.setPlates(e.foe, e.tartar, true); sound.play('rock'); }
+      page.popup(at(3.3, e.foe), e.money ? `Took $${e.money}` : e.note[0].toUpperCase() + e.note.slice(1), 'note'); draw(); await W.wait(320);
+    },
+    async down(e) { const end = finale(e.foe); if (!end) sound.play('numb'); gone(e.foe); await W.foeDies(e.foe, end); },
+    async left(e) { sound.play('growl'); gone(e.foe); await W.slipAway(e.foe); },
+    async friend(e) { const end = last(e.foe); page.quiet(); sound.play('built'); page.shout('A new friend!', 'gold'); gone(e.foe); await W.befriend(e.foe, end); },
+    async blown() { sound.play('throw'); page.popup(W.timPos(2.6), 'The wind took one', 'note'); await W.wait(200); },
+    async foe(e) {
+      page.quiet(); sound.play(e.move.id === 'spit' ? 'spit' : 'growl', e.move.big); const f = show.foes[e.foe];
+      await W.foeMove(e.foe, e.move, e.hits, (h, i) => {
+        if (e.move.id === 'spit' && i) sound.play('spit');
+        if (h.dmg) { sound.play('hurt', h.dmg); page.popup(W.timPos(2), h.dmg, 'me'); page.jolt('me'); }
+        if (h.blocked) { sound.play('clang'); page.popup(W.timPos(1.5), `Blocked ${h.blocked}`, 'blk'); }
+        show.hp = h.hp; show.block = h.block; if (!h.block) W.block(false); draw();
+      }, e.tartar);
+      f.tartar = e.tartar; f.numb = S.foes[e.foe].numb > 0;
+      if (e.move.share && e.move.tartar) show.foes.forEach((o, i) => { if (i !== e.foe && !o.gone) { o.tartar += e.move.tartar; W.setPlates(i, o.tartar, true); } });
+      draw();
+    },
+    async turn(e) { show.foes.forEach(f => { f.loose = false; }); show.block = e.block; W.block(!!e.block); draw(); },
+    async lose() { page.quiet(); sound.duck(3000); sound.play('lose'); await W.timmyFalls(); await W.wait(400); },
+  };
+  /* an instrument that reaches several germs at once is thrown once, and lands on them all */
+  async function thrown(list, again) {
+    const k = list[0].k, to = list.map(e => e.foe);
+    const land = () => { sound.play(k); list.forEach(e => { const f = show.foes[e.foe]; if (k === 'numb') f.numb = true; else { f.dose = e.dose; W.dose(e.foe, e.dose); } }); draw(); if (live && !S.over) intents(); };
+    if (again || !list[0].card || list[0].card === 'drip') { land(); to.forEach(i => page.popup(at(3, i), k === 'numb' ? 'Numb' : `Dose ${show.foes[i].dose}`, 'dose')); await W.wait(200); return; }
+    sound.play('throw'); await W.throwTool(k === 'numb' ? 'lido' : 'abx', to, land);
+  }
+  async function play(events) {
+    const plain = !events.some(e => SEEN.has(e.k)); let was = null;
+    for (let i = 0; i < events.length; i++) {
+      const e = events[i];
+      if (e.k === 'numb' || e.k === 'dose') {
+        const list = [e], more = () => events[i + 1] && events[i + 1].k === e.k && events[i + 1].card === e.card && !list.some(o => o.foe === events[i + 1].foe); while (more()) list.push(events[++i]);
+        await thrown(list, was === e.card); was = e.card;
+      } else if (e.k === 'draw') { if (plain && live && e.cards.length) { sound.play('mirror'); await W.gleam(); } } else if (DO[e.k]) await DO[e.k](e);
+    }
+    const up = show.foes.map((f, i) => f.gone ? '' : `${S.foes[i].name} has ${f.hp} health${f.tartar ? ` and ${f.tartar} tartar` : ''}. `).join('');
+    if (up && events.some(e => SEEN.has(e.k) || e.k === 'foe')) page.say(`${up}Timmy has ${show.hp}${show.block ? ` and ${show.block} Block` : ''}.`);
+  }
+  return {
+    get show() { return show; },
+    /* a fight as it stands now. end: it's the night's last */
+    begin(fight, end) { S = fight; boss = end; live = false; chain = Promise.resolve(); waiting = 0; show = { most: S.charms.includes('golden') ? CHARMS.golden.n : 4 }; sync(); },
+    act(events) { const s = S; waiting++; chain = chain.then(() => s === S && play(events)).then(() => { if (s === S && !--waiting) sync(); }); return chain; },
+    idle: () => chain, draw, intents,
+    /* it's the player's turn: what the germs mean to do is kept up to date over their heads */
+    turn(on) { live = on; if (on) intents(); },
+    aim(i) { if (!S.foes[i] || S.foes[i].down) return false; S.target = i; show.at = i; W.aim(i); draw(); intents(); return true; },
+    /* who's here, for the world: a tough germ or a boss stands bigger than the ones with it */
+    cast: () => S.foes.map(f => ({ id: f.id, big: GERM.of(f.id).role !== 'small' && !GERM.of(f.id).of, down: f.down })),
+  };
+};
+});
+/* ---- ui/question.js ---- */
+def("ui/question.js", function(module, require){
+/* The question sheet. The card on it is the hub's own (engine.card), held until the student locks an answer in, then shown
+   again with its explanation. This file only frames it: the comeback line, the lock buttons and the verdict. */
+'use strict';
+const { esc } = require("ui/kit.js");
+
+/* onLock(sure, pick, shown): pick is the authored choice; shown puts the card back exactly as it was drawn. riddle: someone on the
+   way down asks it, so there's nothing to be sure about: one button */
+function ask(page, engine, { q, line, riddle, onPick, onLock }) {
+  const locks = () => page.all('#dp-panel .dp-lock');
+  const card = engine.card(q, { ctx: 'game', hold: true, onPick: () => { locks().forEach(b => { b.disabled = false; }); onPick(); } });
+  const p = page.sheet(`<div class="dp-body">${line ? `<div class="dp-tagline">${esc(line)}</div>` : ''}</div>
+    ${riddle ? '<div class="dp-foot"><button type="button" class="dp-lock" id="dp-unsure" disabled>Lock it in</button></div>'
+    : '<div class="dp-foot dp-two"><button type="button" class="dp-lock" id="dp-unsure" disabled>Not sure<small>Play it safe</small></button><button type="button" class="dp-lock dp-sure" id="dp-sure" disabled>I’m sure<small>Heal and do double, or double pain</small></button></div>'}`, 'Question');
+  p.querySelector('.dp-body').append(card);
+  const lock = sure => { const pick = card.__picks()[0]; if (typeof pick === 'number') onLock(sure && !riddle, pick, card.__fix); };
+  page.$('unsure').onclick = () => lock(false); if (!riddle) page.$('sure').onclick = () => lock(true);
+  const choices = () => [...card.querySelectorAll('.qc-choices [data-i]')];
+  return { lock, pick(n) { const b = choices()[n]; if (b) { b.click(); b.focus({ preventScroll: true }); } } };
+}
+/* the verdict, with the hub's explanation under it. Nothing is recorded here: that was done when it was locked in */
+function tell(page, engine, { q, pick, shown, ok, sure, head, sub, to = 'Pick your instruments', onDone }) {
+  const p = page.sheet(`<div class="dp-verdict ${ok ? '' : 'dp-no'}" role="status">${esc(head)}<small>${esc(sub)}</small></div><div class="dp-body dp-told"></div><div class="dp-foot"><button type="button" class="dp-go" id="dp-fight">${esc(to)}</button></div>`, 'Explanation');
+  const body = p.querySelector('.dp-body'), card = engine.card(q, { ctx: 'game', noAgain: true, review: { p: pick }, fix: shown });
+  body.append(card); card.__play();
+  if (!ok) { if (sure) { const w = card.querySelector('details.why'); if (w) w.open = true; } if (window.shNoteJump) window.shNoteJump(card, q.id); }
+  // a long stem or patient box would push the explanation off the sheet: open at the answers, with the question just above
+  const list = card.querySelector('.qc-choices'), at = list.getBoundingClientRect().top - body.getBoundingClientRect().top;
+  if (at > body.clientHeight * .45) body.scrollTop = at - 12;
+  page.$('fight').onclick = onDone;
+}
+module.exports = { ask, tell };
+});
 /* ---- ui/hand.js ---- */
 def("ui/hand.js", function(module, require){
-/* The instruments in Timmy's hand, the energy left, and End turn. */
+/* The instruments in Timmy's hand, the energy left, and End turn; and the ones an Explorer, a Veneer or an Impression holds out. */
 'use strict';
-const { esc } = require("ui/kit.js"), rules = require("rules/fight.js");
-module.exports = function hand(page, art, sound, onPlay) {
+const { esc, pic } = require("ui/kit.js"), rules = require("rules/fight.js");
+module.exports = function hand(page, sound, onPlay, onTake) {
   let dealt = 0;
+  const face = (S, held, i, cost, can, attr, late) => {
+    const c = rules.def(held); return `<button type="button" class="dp-card dp-${c.kind} dp-${c.family} ${S.charged && rules.spends(c) ? 'dp-hot' : ''}" ${attr}="${i}" ${can ? '' : 'disabled'} style="${late >= 0 ? `animation-delay:${late * 60}ms` : 'animation:none'}" aria-label="${esc(c.name)}, ${cost ? `costs ${cost}` : 'free'}. ${esc(rules.words(S, held))}"><span class="dp-cost">${cost}</span><div class="dp-art">${pic(held.id)}</div><b>${esc(c.name)}</b><span>${rules.words(S, held, x => `<em>${x}</em>`)}</span></button>`;
+  };
+  /* the keyboard stays where it was: the next one it can take, or End turn */
+  function focus(el, at) { if (at > -1 || document.activeElement === document.body) { const b = [...el.children].slice(Math.max(0, at)).concat([...el.children]).find(b => !b.disabled) || page.$('end'); b.focus({ preventScroll: true }); } }
   function draw(S) {
-    const el = page.$('hand'), at = [...el.children].indexOf(document.activeElement);
-    el.style.setProperty('--n', S.hand.length > 6 ? 4 : 3);
-    el.innerHTML = S.hand.map((held, i) => {
-      const id = held.id, c = rules.def(held), n = rules.cost(S, held);
-      return `<button type="button" class="dp-card dp-${c.kind} ${S.charged && rules.spends(c) ? 'dp-hot' : ''}" data-i="${i}" ${rules.canPlay(S, i) ? '' : 'disabled'} style="${i >= dealt ? `animation-delay:${(i - dealt) * 60}ms` : 'animation:none'}" aria-label="${esc(c.name)}, costs ${n}. ${esc(rules.words(S, held))}"><span class="dp-cost">${n}</span><div class="dp-art"><img src="${art[id]}" alt=""></div><b>${esc(c.name)}</b><span>${rules.words(S, held, x => `<em>${x}</em>`)}</span></button>`;
-    }).join('');
+    if (S.choose) return choose(S); const el = page.$('hand'), at = [...el.children].indexOf(document.activeElement);
+    page.$('play').classList.remove('dp-choosing'); el.classList.toggle('dp-lots', S.hand.length > 6);
+    el.innerHTML = S.hand.map((held, i) => face(S, held, i, rules.cost(S, held), rules.canPlay(S, i), 'data-i', i - dealt)).join('');
     for (let i = dealt; i < S.hand.length; i++) sound.play('deal', 0, (i - dealt) * .06); dealt = S.hand.length;
     [...el.children].forEach(b => { b.onclick = () => onPlay(+b.dataset.i); });
     const e = page.$('energy'), n = String(S.energy); if (e.textContent !== n) { e.classList.remove('dp-bump'); void e.offsetWidth; e.classList.add('dp-bump'); }
     e.textContent = n; e.classList.toggle('dp-none', !S.energy); e.setAttribute('role', 'img'); e.setAttribute('aria-label', n + ' energy left');
-    const none = !S.hand.some((_, i) => rules.canPlay(S, i)); page.$('end').classList.toggle('dp-ready', none);
-    // the keyboard stays where it was: the next instrument it can play, or End turn
-    if (at > -1 || document.activeElement === document.body) { const b = [...el.children].slice(Math.max(0, at)).concat([...el.children]).find(b => !b.disabled) || page.$('end'); b.focus({ preventScroll: true }); }
-    page.layout();
+    page.$('end').classList.toggle('dp-ready', !S.hand.some((_, i) => rules.canPlay(S, i))); focus(el, at); page.layout();
+  }
+  /* one of these, for the hand. The hand itself waits behind it */
+  const WHY = { look: 'Take one of these.', copy: 'Copy one of these. The copy is free this turn.', cast: 'Take one of these for this fight. It’s free this turn.' };
+  function choose(S) {
+    const el = page.$('hand'), from = S.choose.from; page.$('play').classList.add('dp-choosing'); page.$('hint').textContent = WHY[S.choose.why];
+    el.classList.toggle('dp-lots', from.length > 6); el.innerHTML = from.map((held, i) => face(S, held, i, S.choose.why === 'look' ? rules.cost(S, held) : 0, true, 'data-take', i)).join('');
+    from.forEach((_, i) => sound.play('deal', 0, i * .06)); [...el.children].forEach(b => { b.onclick = () => onTake(+b.dataset.take); }); el.firstChild.focus({ preventScroll: true }); page.layout(); page.say(WHY[S.choose.why]);
   }
   return { draw, deal(S) { dealt = 0; draw(S); }, played(S) { dealt = Math.max(0, S.hand.length - 1); } };
 };
 });
 /* ---- data/rooms.js ---- */
 def("data/rooms.js", function(module, require){
-/* What the practice can add, and what each room does for Timmy. */
+/* What the practice can add so far, and what each room does for Timmy at its first level: night-rooms.js has the numbers. Prices are
+   docs/boards/game/CLINIC.md's. DP-08 adds the other nine rooms, and the levels. */
 'use strict';
 module.exports = {
   steri: { name: 'Sterilization room', cost: 200, text: 'Start every fight with Block 3.' },
-  xray: { name: 'X-ray room', cost: 200, text: 'See its next two moves, not just one.' },
-  pharmacy: { name: 'Pharmacy', cost: 200, text: 'The first antibiotic on a germ starts 1 stronger.' },
+  xray: { name: 'X-ray room', cost: 450, text: 'See a tough germ’s next two moves, not just one.' },
+  pharmacy: { name: 'Pharmacy', cost: 600, text: 'Your medicine starts 1 stronger on every germ.' },
 };
+});
+/* ---- data/encounters.js ---- */
+def("data/encounters.js", function(module, require){
+/* What an encounter can offer, as trades. DP-05 on gives each region its five scenes; a scene is words around two or more of these.
+   `after`: the lesson it waits for (data/lessons.js), so the first nights offer nothing not met yet. `pic`: its picture. `cost` is taken first. `ask` needs a question: right gives `win`, wrong gives `lose`. */
+'use strict';
+module.exports = {
+  rest: { pic: 'mittens', name: 'Sit a while', text: 'Heal 12.', win: { heal: 12 } },
+  tip: { pic: 'change', name: 'Take the envelope', text: 'It has $40 in it.', win: { money: 40 } },
+  swap: { pic: 'twin', after: 'camp', name: 'Trade an instrument', text: 'Hand one over, then pick 1 of 3 upgraded ones.', win: { remove: 1, instrument: 'up' } },
+  bargain: { pic: 'glass', after: 'charm', name: 'Strike a bargain', text: 'Lose 8 health. Get a charm.', cost: { health: 8 }, win: { charm: 1 } },
+  polish: { pic: 'polisher', after: 'camp', name: 'Have one polished', text: 'Pay $40. Upgrade an instrument.', cost: { money: 40 }, win: { upgrade: 1 } },
+  riddle: { pic: 'textbook', after: 'charm', name: 'Answer a riddle', text: 'Right: a charm. Wrong: $15 for trying.', ask: 1, win: { charm: 1 }, lose: { money: 15 } },
+  drawer: { pic: 'lunchbox', name: 'Lighten your bag', text: 'Leave one instrument behind for the rest of tonight.', win: { remove: 1 } },
+};
+});
+/* ---- data/lessons.js ---- */
+def("data/lessons.js", function(module, require){
+/* The first ten nights (docs/boards/game/RULES.md): each adds one idea, said in one sentence on the thing itself, the first time it
+   turns up. `from` is the first night it can. Nothing here is asked for or waited on: a night simply has less in it before. */
+'use strict';
+const LESSONS = {
+  path: { from: 2, text: 'Pick your way down. You can see every stop, and every way ends at the same germ.' },
+  pick: { from: 2, text: 'It’s yours for the rest of tonight, and turns up in your hand with the others.' },
+  camp: { from: 3, text: 'A camp. Sleep to heal, or make one instrument better. One or the other.' },
+  room: { from: 3, text: 'Your pay buys rooms, and every room helps Timmy at night.' },
+  charm: { from: 4, text: 'A charm changes one rule, all night long.' },
+  tough: { from: 5, text: 'A tough germ is harder, but it drops a charm.' },
+  friend: { from: 6, text: 'Get a small germ under a quarter of its health, then be sure and right: it makes friends.' },
+  peddler: { from: 7, text: 'The peddler takes what you’ve earned tonight. Spend it, or take it home.' },
+  staff: { from: 8, text: 'Someone new works here, and each of them helps at night.' },        // with the staff themselves (DP-09)
+  kit: { from: 9, text: 'A new way to start: other instruments, and a rule of its own.' },
+  mood: { from: 10, text: 'Every visit has a mood now. It’s on the patient’s card.' },
+};
+/* can this turn up yet? night 0 is a night with everything in it */
+const taught = (night, id) => !night || night >= LESSONS[id].from;
+/* the thirty-five instruments that aren't there from the first night, in the order they're found: one for each night cleared */
+const FOUND = ['hoe', 'finishing', 'sealant', 'gel', 'etch', 'planing', 'spray', 'checkup', 'articaine', 'matrix', 'polisher', 'slow', 'enamel', 'drip', 'crown', 'gracey', 'carbide', 'recall', 'opinion', 'veneer',
+  'quick', 'steady', 'homecare', 'loading', 'bridge', 'debridement', 'rotary', 'nightguard', 'antifungal', 'postcore', 'highspeed', 'nitrous', 'impression', 'implant', 'rehab'];
+module.exports = { LESSONS, taught, FOUND };
+});
+/* ---- data/balance.js ---- */
+def("data/balance.js", function(module, require){
+/* The numbers the simulator tunes (tools/pocket/sim.js) until the targets in docs/boards/game/RULES.md hold. Everything else about a germ is in
+   germs.js. hp and pow are on every germ of that kind; `germ` is one
+   germ's own, on top (--fit works out the bosses'). */
+'use strict';
+module.exports = {
+  small: { hp: 1, pow: 1 }, tough: { hp: 1, pow: 1 }, boss: { hp: 1, pow: 1 },
+  group: { 2: { hp: .62, pow: .62 }, 3: { hp: .45, pow: .45 } },      // each germ, when there are two or three
+  stop: .05,                                                         // more of both at each stop further down
+  story: [.92, .96, .985],                                              // a region's upper, middle and boss nights
+  teach: { 2: .9, 3: .84 },                                             // the nights before charms, with less to help you: more gently
+  guest: [{ hp: 2.4, pow: 1.75 }, { hp: 2.6, pow: 1.98 }],              // the tough germ that ends the first two, grown to a boss's size
+  rested: { usual: 9, each: .06, least: .75, most: 1.5 },               // the boss's health: more for each question under the usual that the way down took, less for each over
+  germ: {
+    redcomplex: { hp: 1.46, pow: 1.20 }, cavity: { hp: 1.56, pow: 0.67 }, lodger: { hp: 0.44, pow: 0.95 }, bruxa: { hp: 1.87, pow: 1.74 },
+    shaggy: { hp: 1.58, pow: 1.44 }, wisdom: { hp: 1.00, pow: 1.57 }, storm: { hp: 1.34, pow: 1.06 }, ringmaster: { hp: 1.28, pow: 1.20 },
+  },
+};
+});
+/* ---- rules/path.js ---- */
+def("rules/path.js", function(module, require){
+/* The path down: a list of stops, two or three ways to go at each, and the boss at the end. All of it shows before you start.
+   Whatever way you take, a night is two or three fights and two or three quiet stops: each stop is all fights or all quiet, except
+   one, which can be either. */
+'use strict';
+const { next } = require("rules/rng.js"), { taught } = require("data/lessons.js");
+const F = 'fight', Q = 'quiet', X = 'either', SHAPES = [[F, Q, F, X, Q], [F, X, Q, F, Q], [F, Q, X, F, Q]];
+
+/* { stops: [[{ kind, to: [index in the next stop] }]] }. kind: germ, tough, camp, peddler, encounter, boss */
+function make(s, { depth = 0, mood = null, region = null, garden = 0, teach = 0 } = {}) {
+  const roll = n => Math.floor(next(s) * n), shape = SHAPES[roll(SHAPES.length)].slice();
+  if (depth >= 4) shape.splice(3, 0, F);
+  if (garden) shape.splice(shape.length - 1, 0, 'extra');      // the Garden's: one more encounter on every way down
+  // the first nights hold only what's been met: a quiet stop is someone to meet until there are camps, then peddlers
+  const camps = taught(teach, 'camp'), tough = taught(teach, 'tough'), kinds = (mood === 'lowtide' ? ['camp', 'encounter'] : ['camp', 'peddler', 'encounter']).filter(k => k === 'encounter' || taught(teach, k));
+  let fights = 0; const stops = shape.map((what, i) => {
+    const n = mood === 'tangled' ? 3 : 2 + roll(2), last = i === shape.length - 1; let out;
+    if (what === 'extra') out = Array(n).fill('encounter');
+    else if (what === F) { fights++; out = Array(n).fill('germ'); if (fights === 2 || mood === 'fullmoon') { const at = roll(n); if (tough) out[at] = 'tough'; } if (fights === 2 && depth >= 11) out = out.map(() => 'tough'); else if (fights === 3 && depth >= 11) out[roll(n)] = 'tough'; }
+    else {
+      const bag = kinds.slice(); out = Array.from({ length: n }, () => bag.length ? bag.splice(roll(bag.length), 1)[0] : kinds[roll(kinds.length)]);
+      if (what === X) { out[roll(n)] = 'germ'; if (out.every(k => k === 'germ')) out[0] = kinds[0]; }
+      if (camps && (last || mood === 'lowtide') && !out.includes('camp')) out[out.findIndex(k => k !== 'germ')] = 'camp';
+    }
+    if (mood === 'fullmoon' && i) out = out.map(k => k === 'germ' ? 'tough' : k);
+    return out.map(kind => ({ kind, to: [] }));
+  });
+  stops.push([{ kind: 'boss', to: [] }]);
+  for (let i = 0; i + 1 < stops.length; i++) {
+    const a = stops[i], b = stops[i + 1];
+    a.forEach((node, x) => { const at = a.length > 1 ? x * (b.length - 1) / (a.length - 1) : (b.length - 1) / 2; b.forEach((_, y) => { if (mood === 'tangled' || Math.abs(at - y) <= 1) node.to.push(y); }); });
+  }
+  // The Canals: one stop has a side canal you can't see from above
+  if (region === 'canals') { const i = roll(stops.length - 1); stops[i][roll(stops[i].length)].side = true; }
+  // Gumwood: bleeding points, which heal into flowers for good once cleared
+  if (region === 'gumwood') stops.forEach(st => { if (st[0].kind !== 'boss' && next(s) < .5) st[roll(st.length)].bleeding = true; });
+  return { stops };
+}
+module.exports = { make };
+});
+/* ---- rules/night.js ---- */
+def("rules/night.js", function(module, require){
+/* A night: the path, what you pick up on it, and the pay. Plain data, like a fight, so it can be saved at any point and picked up.
+
+   stage says what it waits for:
+     path     go(n, k)                    k is one of ways(n)
+     fight    the fight's own actions on n.fight, then settle(n) once it's over
+     pick     take(n, k) or take(n, null); reroll(n)
+     charm    wear(n, k)                  one to choose, or null
+     camp     camp(n, 'rest' | 'polish' | 'talk', u)
+     peddler  buy(n, k), sell(n, u), then leave(n)
+     encounter  meet(n, k), then reply(n, right) if it asked, or pay it with offer(n, u) if it wants an instrument
+     over     pay(n) */
+'use strict';
+const { DEF, BAG } = require("data/instruments.js"), { taught } = require("data/lessons.js"), CHARMS = require("data/charms.js"), KITS = require("data/kits.js"), { GERMS, FIRST, byRegion } = require("data/germs.js");
+const MOODS = require("data/moods.js"), DEPTHS = require("data/depths.js"), ROOM = require("data/night-rooms.js"), TRADES = require("data/encounters.js"), B = require("data/balance.js");
+const fights = require("rules/fight.js"), path = require("rules/path.js"), { next, shuffle } = require("rules/rng.js");
+const HEALTH = 60, CAMP = .3, GIFT = 25, PRICE = { instrument: 50, charm: 120, rare: 180, remove: 40 }, PAY = fights.PAY;
+
+/* pool: the instruments found so far (all of them if it isn't said). story: 1, 2 or 3, a region's upper, middle and boss night; 0 later.
+   solace: the free charm after a lost night. carried: a charm the Surgery suite kept. teach: which of the first ten nights this is
+   (data/lessons.js), so it holds only what's been met; 0 holds everything. On the first there is no path: one germ, and that's the night */
+function create({ seed = 1, region = 'gumwood', story = 0, kit = 'student', depth = 0, mood = null, rooms = {}, helper = null, pool = Object.keys(DEF), solace = false, carried = null, teach = 0 } = {}) {
+  const K = KITS[kit], n = {
+    v: 1, seed: seed | 0, teach, region, story, kit, depth, mood, rooms: { ...rooms }, helper, pool: pool.slice(), charms: carried ? [carried] : [], uid: 0, bag: [], tally: {}, coin: 0,
+    max: 0, hp: 0, stage: 'path', at: -1, way: 0, trail: [], path: null, fight: null, offer: null, shop: null, meeting: null, after: null, family: null,
+    asked: 0, right: 0, best: 0, streak: 0, stops: 0, earned: { tips: 0 }, spent: 0, lost: 0, won: null, friends: [], polish: room({ rooms }, 'hygiene', 'polish'), rolls: room({ rooms }, 'kids', 'reroll'), flowers: 0, swapped: false,
+  };
+  n.max = Math.min(K.health, depth >= 3 ? K.health - (HEALTH - DEPTHS[2].n) : K.health) + room(n, 'break', 'health'); n.hp = n.max;
+  n.bag = (teach === 1 ? BAG : K.bag).map(id => card(n, id)); n.path = teach === 1 ? { stops: [[{ kind: 'boss', to: [] }]] } : path.make(n, { depth, mood, region, garden: rooms.garden || 0, teach });
+  if (mood === 'family') n.family = ['scaling', 'handpiece', 'medicine', 'prevention', 'restoration'][Math.floor(next(n) * 5)];
+  for (let i = room(n, 'lab', 'upgrade'); i > 0; i--) { const c = ripe(n)[0]; if (c) c.up = 1; }
+  if (room(n, 'lab', 'starts')) { n.offer = some(n, room(n, 'lab', 'starts')); n.stage = 'pick'; } else if ((solace || teach === GIFTED) && taught(teach, 'charm')) charm(n, 3, 'common');
+  return n;
+}
+const GIFTED = 4;      // the night charms are new starts with one to choose
+const room = (n, id, what) => n.rooms[id] ? ROOM[id][what][Math.min(3, n.rooms[id]) - 1] : 0;
+const card = (n, id, up = 0) => ({ u: ++n.uid, id, up });
+const ripe = n => shuffle(n, n.bag.filter(c => !c.up)).sort((a, b) => (DEF[b.id][0].cost > 0) - (DEF[a.id][0].cost > 0));
+const money = n => earned(n) - n.spent;
+const heal = (n, k) => { n.hp = Math.min(n.max, n.hp + Math.round(k)); };
+
+/* instruments to choose from: the kit's family a bit more often, and no two the same */
+function some(n, k) {
+  const out = [], pool = n.pool.filter(id => DEF[id]); const kit = KITS[n.kit].family;
+  while (out.length < k && pool.length) {
+    const w = pool.map(id => { const f = DEF[id][0].family; return (f === kit ? 1.6 : 1) * (f === n.family ? 2 : 1) * (f === 'scaling' && room(n, 'hygiene', 'more') ? 1.5 : 1); });
+    let r = next(n) * w.reduce((a, b) => a + b, 0), i = 0; while (i < w.length - 1 && (r -= w[i]) > 0) i++;
+    out.push({ id: pool.splice(i, 1)[0], up: next(n) < .06 * Math.max(0, n.at) ? 1 : 0 });
+  }
+  return out;
+}
+function charmsFor(n, k, only) {
+  const left = Object.keys(CHARMS).filter(id => !n.charms.includes(id) && (only !== 'common' || !CHARMS[id].rare)), rare = shuffle(n, left.filter(id => CHARMS[id].rare)), common = shuffle(n, left.filter(id => !CHARMS[id].rare)), out = [];
+  while (out.length < k && (rare.length || common.length)) out.push((rare.length && (next(n) < .3 || !common.length) ? rare : common).pop());
+  return out;
+}
+function charm(n, k, only) { const from = charmsFor(n, k, only); if (from.length) { n.offer = from; n.after = n.stage === 'charm' ? n.after : null; n.stage = 'charm'; } else if (n.stage !== 'path') { n.after = null; n.stage = 'path'; } }
+
+/* ---------- the path ---------- */
+/* Bridgeworks' cable cars: once a night, any stop at the next level */
+function ways(n) { if (n.stage !== 'path') return []; const to = n.path.stops[n.at + 1]; return n.at < 0 ? to.map((_, k) => k) : n.path.stops[n.at][n.way].to.slice(); }
+const cable = n => n.region === 'bridgeworks' && !n.swapped && n.stage === 'path' && n.at >= 0;
+function go(n, k) {
+  const ok = ways(n).includes(k), far = !ok && cable(n) && n.path.stops[n.at + 1][k]; if (!ok && !far) return n; if (far) n.swapped = true;
+  n.at++; n.way = k; n.trail.push(k); const stop = n.path.stops[n.at][k];
+  if (['germ', 'tough', 'boss'].includes(stop.kind)) { n.fight = begin(n, stop.kind); n.stage = 'fight'; }
+  else if (stop.kind === 'camp') { n.stage = 'camp'; n.camps = (helperN(n, 'firsttooth') ? 1 : 0); if (n.mood === 'cleaning') n.free = 1; }
+  else if (stop.kind === 'peddler') stock(n);
+  else { const ids = shuffle(n, Object.keys(TRADES).filter(id => taught(n.teach, TRADES[id].after || 'path'))); n.meeting = { from: ids.slice(0, room(n, 'garden', 'pair') ? 3 : 2), asked: null }; if (n.mood === 'lantern') n.earned.tips += MOODS.lantern.n; n.stage = 'encounter'; }
+  return n;
+}
+function helperN(n, id) { return fights.helped({ helper: n.helper, mood: n.mood }, id); }
+/* which germs, and how strong */
+function foes(n, kind) {
+  const own = id => ({ hp: 1, pow: 1, ...B.germ[id] }), R = B.rested, rested = Math.min(R.most, Math.max(R.least, 1 + (R.usual - n.asked) * R.each)), deep = 1 + B.stop * n.at, tale = (n.story ? B.story[n.story - 1] : 1) * (B.teach[n.teach] || 1), one = (id, role, g = { hp: 1, pow: 1 }) => ({ id, scale: B[role].hp * (role === 'boss' ? rested : 1) * own(id).hp * g.hp * tale * (role === 'boss' ? 1 : deep), pow: B[role].pow * own(id).pow * g.pow * tale * (role === 'boss' ? 1 : deep) });
+  const small = shuffle(n, byRegion(n.region, 'small')), [tough] = byRegion(n.region, 'tough'), [boss] = byRegion(n.region, 'boss');
+  if (n.teach === 1) return [{ ...FIRST }];
+  if (kind === 'tough') return [one(tough, 'tough')];
+  if (kind === 'boss') {
+    // a region's first two nights end with its tough germ, grown to a boss's size
+    const list = n.story === 1 || n.story === 2 ? [{ ...one(tough, 'tough'), scale: rested * tale * own(tough).hp * B.guest[n.story - 1].hp, pow: tale * own(tough).pow * B.guest[n.story - 1].pow }] : [one(boss, 'boss')];
+    if (n.depth >= 12) list.push(one(small.find(id => id !== 'raft'), 'small', B.group[2])); return list;
+  }
+  const lots = n.mood === 'visitors' ? 2 : 1 + Math.floor(next(n) * 3), group = small.filter(id => id !== 'raft');
+  if (lots === 1) return [one(small[0], 'small')];
+  return Array.from({ length: lots }, (_, i) => one(group[i % group.length], 'small', B.group[lots]));
+}
+function begin(n, kind) {
+  const s = fights.create({ seed: Math.floor(next(n) * 2 ** 31), kit: n.kit, charms: n.charms, rooms: n.rooms, depth: n.depth, mood: n.mood, region: n.region, helper: n.helper, hp: n.hp, max: n.max, bag: n.bag, tally: n.tally, coin: n.coin, shy: !taught(n.teach, 'friend'), foes: foes(n, kind) });
+  s.streak = n.streak; if (room(n, 'pharmacy', 'free') && !n.dosed) { s.f.med = 1; n.dosed = 1; }
+  if (kind === 'boss' && s.charms.includes('owl')) for (const f of s.foes) f.hp = Math.round(f.hp * CHARMS.owl.n);
+  return s;
+}
+/* the fight is over: carry health, answers and money out of it, and see what was won */
+function settle(n) {
+  const s = n.fight; if (n.stage !== 'fight' || !s.over) return n; const kind = n.path.stops[n.at][n.way].kind;
+  if (s.grew) n.max += s.grew; n.hp = Math.min(n.max, s.hp); n.asked += s.asked; n.right += s.right; n.best = Math.max(n.best, s.best); n.streak = s.streak; n.tally = s.tally; n.coin = s.coin; n.lost += s.stolen; n.earned.tips += s.tips;
+  s.friends.forEach(id => { if (!n.friends.includes(id)) n.friends.push(id); }); n.fight = null; n.offer = null;
+  if (s.over === 'lose') { n.won = false; n.stage = 'over'; return n; }
+  cleared(n); if (kind === 'boss') { n.won = true; n.stage = 'over'; n.offer = room(n, 'surgery', 'charms') ? charmsFor(n, 1 + room(n, 'surgery', 'charms')) : null; return n; }
+  if (kind === 'tough' && n.charms.includes('lunchbox')) heal(n, CHARMS.lunchbox.n);
+  n.offer = some(n, 3); n.stage = 'pick'; if (kind === 'tough') n.after = Array(n.mood === 'fullmoon' ? 2 : 1).fill('charm');
+  return n;
+}
+function cleared(n) { n.stops++; const stop = n.path.stops[n.at][n.way]; if (stop.bleeding) n.flowers++; if (stop.side) { if (next(n) < .5) n.earned.tips += 40; else n.side = 1; } }
+/* on to whatever is still owed, then the path */
+function on(n) { n.offer = null; if (n.after && n.after.length) { n.after = n.after.slice(1); const keep = n.after; charm(n, 2); n.after = keep; return n; } n.after = null; if (n.side) { n.side = 0; charm(n, 1); return n; } n.stage = 'path'; return n; }
+function take(n, k) { if (n.stage !== 'pick' || (k !== null && !n.offer[k])) return n; if (k !== null) n.bag.push(card(n, n.offer[k].id, n.offer[k].up)); return on(n); }
+function reroll(n) { if (n.stage === 'pick' && n.rolls > 0) { n.rolls--; n.offer = some(n, 3); } return n; }
+function wear(n, k) { if (n.stage !== 'charm' || (k !== null && !n.offer[k])) return n; if (k !== null) put(n, n.offer[k]); return on(n); }
+function put(n, id) { n.charms.push(id); if (id === 'glass') { n.max = Math.min(n.max, CHARMS.glass.n); n.hp = Math.min(n.hp, n.max); } }
+
+/* ---------- the quiet stops ---------- */
+function camp(n, what, u) {
+  if (n.stage !== 'camp') return n; const c = n.bag.find(c => c.u === u);
+  if (what === 'clean') { if (n.free && c && n.bag.length > 5) { n.free = 0; n.bag = n.bag.filter(x => x !== c); } return n; }
+  if (what === 'rest') { const part = n.charms.includes('mittens') ? CHARMS.mittens.n : n.depth >= 6 ? DEPTHS[5].n : CAMP; heal(n, n.max * part * (n.mood === 'dry' ? 2 / 3 : 1) + helperN(n, 'firsttooth')); }
+  else if (what === 'polish') { if (!c || c.up) return n; c.up = 1; }
+  else if (what === 'talk') { if (!n.helper) return n; n.earned.tips += GIFT; n.talked = true; heal(n, 6); }
+  else return n;
+  cleared(n); return on(n);
+}
+function stock(n) {
+  const off = (n.charms.includes('nametag') ? 1 - CHARMS.nametag.n : 1) * (n.depth >= 9 ? 1 + DEPTHS[8].n : 1), at = p => Math.round(p * off / 5) * 5;
+  n.shop = { remove: at(PRICE.remove), goods: [...some(n, 3 + helperN(n, 'ticket')).map(c => ({ ...c, what: 'instrument', price: at(PRICE.instrument * (c.up ? 1.5 : 1)) })), ...charmsFor(n, 2).map(id => ({ id, what: 'charm', price: at(CHARMS[id].rare ? PRICE.rare : PRICE.charm) }))] }; n.stage = 'peddler';
+}
+function buy(n, k) { const g = n.stage === 'peddler' && n.shop.goods[k]; if (!g || g.sold || g.price > money(n)) return n; n.spent += g.price; g.sold = true; if (g.what === 'charm') put(n, g.id); else n.bag.push(card(n, g.id, g.up)); return n; }
+/* one off your hands */
+function sell(n, u) { if (n.stage !== 'peddler' || n.shop.remove > money(n) || n.shop.gone || n.bag.length <= 5 || !n.bag.some(c => c.u === u)) return n; n.spent += n.shop.remove; n.shop.gone = true; n.bag = n.bag.filter(c => c.u !== u); return n; }
+function leave(n) { if (n.stage !== 'peddler' && n.stage !== 'encounter') return n; n.shop = n.meeting = null; cleared(n); return on(n); }
+/* can this trade be paid? */
+function fair(n, id) { const c = TRADES[id].cost || {}; return !(c.health >= n.hp) && !(c.money > money(n)); }
+function meet(n, k) {
+  const id = n.stage === 'encounter' && !n.meeting.asked && !n.meeting.owes && n.meeting.from[k], t = id && TRADES[id]; if (!t || !fair(n, id)) return n;
+  if (t.cost) { n.hp -= t.cost.health || 0; n.spent += t.cost.money || 0; }
+  if (t.ask) { n.meeting.asked = id; return n; } return gain(n, t.win);
+}
+function reply(n, right) { const id = n.stage === 'encounter' && n.meeting.asked; if (!id) return n; n.meeting.asked = null; n.asked++; if (right) { n.right++; n.streak++; n.best = Math.max(n.best, n.streak); } else n.streak = 0; return gain(n, right ? TRADES[id].win : TRADES[id].lose); }
+function gain(n, w) {
+  if (w.heal) heal(n, w.heal); if (w.money) n.earned.tips += w.money;
+  if (w.remove || w.upgrade) { n.meeting.owes = w; return n; }
+  return finish(n, w);
+}
+/* the instrument a trade wanted: to leave behind, or to make better */
+function offer(n, u) {
+  const w = n.stage === 'encounter' && n.meeting.owes, c = n.bag.find(c => c.u === u); if (!w || (u !== null && !c)) return n;
+  if (c && w.remove) n.bag = n.bag.filter(x => x !== c); if (c && w.upgrade) c.up = 1; return finish(n, u === null ? {} : w);
+}
+function finish(n, w) {
+  n.meeting = null; cleared(n); if (w.charm) { charm(n, 2); return n; }
+  if (w.instrument) { n.offer = some(n, 3).map(c => ({ ...c, up: 1 })); n.stage = 'pick'; return n; } return on(n);
+}
+/* The Night Fair's stalls: a small bet with its odds printed on it, once a stop */
+const STALLS = [{ odds: 1 / 2, stake: 20, pays: 42 }, { odds: 1 / 6, stake: 10, pays: 65 }, { odds: 3 / 4, stake: 30, pays: 38 }];
+function bet(n, k) { const b = STALLS[k]; if (n.region !== 'fair' || n.stage !== 'path' || !b || n.betAt === n.at || money(n) < b.stake) return n; n.betAt = n.at; n.spent += b.stake; n.bet = next(n) < b.odds; if (n.bet) n.earned.tips += b.pays; return n; }
+
+/* ---------- the pay ---------- */
+function earned(n) { const s = n.fight; return (n.right + (s ? s.right : 0)) * PAY.right + n.stops * PAY.stop + n.earned.tips - n.lost; }
+function pay(n) {
+  const more = (n.mood === 'payday' ? MOODS.payday.pay : 0) + .08 * n.depth + (n.charms.includes('change') ? CHARMS.change.n : 0), lines = [[`${n.right} right ${n.right === 1 ? 'answer' : 'answers'}`, n.right * PAY.right]];
+  if (n.best >= 3) lines.push([`Best run of ${n.best}`, n.best * PAY.run]);
+  if (n.stops && n.teach !== 1) lines.push([`${n.stops} ${n.stops === 1 ? 'stop' : 'stops'} cleared`, n.stops * PAY.stop]); if (n.won) lines.push(['Pocket cleared', PAY.boss]); if (n.earned.tips) lines.push(['Found on the way', n.earned.tips]);
+  const sum = lines.reduce((a, l) => a + l[1], 0); if (more) lines.push(['Tonight’s extra', Math.round(sum * more)]); if (n.lost) lines.push(['Taken by gremlins', -n.lost]); if (n.spent) lines.push(['Spent on the way', -n.spent]);
+  return { lines, total: Math.max(n.right * PAY.right - n.spent, lines.reduce((a, l) => a + l[1], 0), 0) };
+}
+/* what it would pay if it ended now, the fight in progress and all: it goes in the save as it's earned */
+function soFar(n) { const s = n.fight; return pay(s ? { ...n, right: n.right + s.right, best: Math.max(n.best, s.best), lost: n.lost + s.stolen, earned: { tips: n.earned.tips + s.tips } } : n); }
+module.exports = { soFar, some, create, ways, cable, go, settle, take, reroll, wear, camp, buy, sell, leave, fair, meet, reply, offer, bet, STALLS, money, pay, foes };
 });
 /* ---- ui/screens.js ---- */
 def("ui/screens.js", function(module, require){
-/* The sheets between fights: the patient at the door, the pay, and the practice. */
+/* The sheets of a night that aren't a question: who's at the door, the way down, what you pick up on it, the quiet stops and the pay;
+   and the practice by day. Each one is drawn from the night as it is and only says what was tapped. */
 'use strict';
-const { esc } = require("ui/kit.js"), CHARMS = require("data/charms.js"), ROOMS = require("data/rooms.js");
-const DOOR = ['loupes', 'razor', 'beam'];      // the charms with a picture so far; all forty come with the night (DP-05)
+const { esc, pic, count } = require("ui/kit.js"), { DEF, say } = require("data/instruments.js"), CHARMS = require("data/charms.js"), ROOMS = require("data/rooms.js"), WORDS = require("data/words.js");
+const TRADES = require("data/encounters.js"), KITS = require("data/kits.js"), MOODS = require("data/moods.js"), GERM = require("data/germs.js"), nights = require("rules/night.js");
 
-function door(page, art, save, { onPick, onPractice }) {
-  const first = !save.fights;
-  const p = page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-logo"><span>Deep</span> <span>Pocket</span></h1><p class="dp-lead">A patient came in with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.</p>'
-    : `<h1 class="dp-h">Patient ${save.level}</h1><p class="dp-lead">Another deep pocket${save.level > 1 ? ', and this one is tougher' : ''}.${save.rooms.length ? ` Your practice helps: ${esc(save.rooms.map(r => ROOMS[r].name.toLowerCase()).join(', '))}.` : ''}</p>`}
-    <h2 class="dp-stem dp-ask">Pick one thing to bring</h2><div class="dp-cards3">${DOOR.map(k => [k, CHARMS[k]]).map(([k, r]) => `<button type="button" class="dp-big" data-charm="${k}"><div class="dp-pic"><img src="${art[k]}" alt=""></div><div><b>${esc(r.name)}</b><span>${esc(r.text)}</span></div></button>`).join('')}</div></div>${save.wins || save.money ? '<button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button>' : ''}`, first ? 'Deep Pocket' : 'Next patient');
-  p.querySelectorAll('[data-charm]').forEach(b => { b.onclick = () => onPick(b.dataset.charm); }); if (page.$('toPrac')) page.$('toPrac').onclick = onPractice;
+const def = c => DEF[c.id][c.up ? 1 : 0];
+/* one thing to tap: its picture, its name and its words. side: a price, or what it costs to play */
+const row = ({ at, art, name, text, side = '', cls = '', off = false, more = '' }) => `<button type="button" class="dp-big ${cls}" ${at} ${off ? 'disabled' : ''} ${more}><div class="dp-pic">${pic(art)}</div><div><b>${esc(name)}</b><span>${esc(text)}</span></div>${side}</button>`;
+const energy = n => `<div class="dp-e" role="img" aria-label="costs ${n} energy">${n}</div>`, price = n => `<div class="dp-price">$${n}</div>`;
+const list = rows => `<div class="dp-cards3">${rows.join('')}</div>`, lesson = t => t ? `<p class="dp-new"><b>New</b>${esc(t)}</p>` : '', lead = t => `<p class="dp-lead">${t}</p>`;
+const foot = (...b) => `<div class="dp-foot">${b.join('')}</div>`, go = (id, t, more = '') => `<button type="button" class="dp-go" id="dp-${id}" ${more}>${t}</button>`, plain = (id, t) => `<button type="button" class="dp-plain" id="dp-${id}">${t}</button>`;
+/* the special words in these, explained once under them */
+function gloss(texts) {
+  const all = texts.join(' '), on = Object.keys(WORDS).filter(w => new RegExp(`\\b${w}\\b`).test(all)); return on.length ? `<div class="dp-gloss">${on.map(w => `<p><b>${w}</b> ${WORDS[w]}</p>`).join('')}</div>` : '';
+}
+const health = n => `Timmy has ${n.hp} of ${n.max} health.`;
+/* a button that has to be tapped twice */
+const twice = (b, text, then) => { b.onclick = () => { if (b.dataset.sure) return then(); b.dataset.sure = 1; b.textContent = text; }; };
+const each = (p, key, f) => p.querySelectorAll(`[data-${key}]`).forEach(b => { b.onclick = () => f(b.dataset[key]); });
+
+/* ---------- tonight ---------- */
+const WHERE = [null, 'The upper path tonight. Old Calculus sits at the end of it, bigger than he should be.', 'Deeper down tonight. Old Calculus grew back, and he remembers you.', 'All the way to the bottom tonight, where the Red Complex lives: three of them, on one raft.'];
+/* t: tonight as main.js planned it */
+function tonight(page, save, t, { onGo, onPractice }) {
+  let kit = 'student'; const first = t.night === 1, mood = t.mood && MOODS[t.mood];
+  const p = page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-logo"><span>Deep</span> <span>Pocket</span></h1>' + lead('A patient came in with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.')
+    : `<h1 class="dp-h">Night ${t.night}</h1>` + lead(`Patient ${save.level} has a deep pocket in Gumwood. ${WHERE[t.story] || 'The Red Complex has grown back. It does that.'}`)}
+    ${t.solace ? '<p class="dp-box">Last night was rough. Someone left Timmy a charm.</p>' : ''}
+    ${mood ? `${lesson(t.lessons.mood)}<div class="dp-box"><b>Tonight: ${esc(mood.name)}</b><div>${esc(mood.text)}</div></div>` : ''}
+    ${t.kits ? `${lesson(t.lessons.kit)}<h2 class="dp-stem dp-ask" id="dp-kitH">Pack your bag</h2><div class="dp-cards3" role="group" aria-labelledby="dp-kitH">${t.kits.map(k => row({ at: `data-kit="${k}"`, art: KITS[k].bag[0], name: KITS[k].name, text: KITS[k].text, more: `aria-pressed="${k === kit}"` })).join('')}</div>` : ''}
+    ${save.rooms.length ? `<p class="dp-helps"><b>Your practice helps</b>${save.rooms.map(r => `<span>${esc(ROOMS[r].text)}</span>`).join('')}</p>` : ''}</div>
+    ${foot(go('down', first ? 'Send Timmy down' : 'Go down'), onPractice ? plain('toPrac', 'Back to the practice') : '')}`, first ? 'Deep Pocket' : 'Tonight');
+  each(p, 'kit', k => { kit = k; p.querySelectorAll('[data-kit]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kit === k)); }); page.$('down').onclick = () => onGo(kit); if (onPractice) page.$('toPrac').onclick = onPractice;
+}
+/* a night was left in the middle */
+function resume(page, night, number, given, { onCarry, onEnd }) {
+  const s = night.fight, on = s && s.foes.filter(f => !f.down).map(f => esc(f.name)), left = night.path.stops.length - 1 - night.at;
+  const where = s ? `Turn ${s.turn} against ${on.length > 1 ? on.slice(0, -1).join(', ') + ' and ' + on.at(-1) : on[0]}.` : night.at < 0 ? 'At the top of the path.' : left ? `${count(left, 'stop')} from the end of the path.` : 'At the end of the path.';
+  page.sheet(`<div class="dp-body"><h2>Timmy is right where you left him</h2>${lead(`Night ${number}. ${where} He has ${s ? s.hp : night.hp} of ${s ? s.max : night.max} health.${given ? ` You’ve earned $${given} so far.` : ''}`)}</div>
+    ${foot(go('carry', 'Carry on'), plain('give', 'End this night'))}`, 'Welcome back');
+  page.$('carry').onclick = onCarry; twice(page.$('give'), 'Tap again to end it. You keep what you’ve earned.', onEnd);
 }
 
-/* a fight was left in the middle */
-function resume(page, { fight, given }, { onCarry, onEnd }) {
-  const foe = fight.foes[0]; page.sheet(`<div class="dp-body"><h2>Timmy is right where you left him</h2><p class="dp-lead">Turn ${fight.turn} against ${esc(foe.name)}. Timmy has ${fight.hp} of ${fight.max} health, and it has ${foe.hp} of ${foe.max}.${given ? ` You’ve earned $${given} so far.` : ''}</p></div>
-    <div class="dp-foot"><button type="button" class="dp-go" id="dp-carry">Carry on</button><button type="button" class="dp-plain" id="dp-give">End this fight</button></div>`, 'Welcome back');
-  page.$('carry').onclick = onCarry;
-  page.$('give').onclick = e => { const b = e.currentTarget; if (b.dataset.sure) return onEnd(); b.dataset.sure = 1; b.textContent = 'Tap again to end it. You keep what you’ve earned.'; };
+/* ---------- the way down ---------- */
+const STOPS = {
+  germ: ['Germs', 'One, two or three of them. Clear them out and take an instrument.'], tough: ['A tough germ', 'Harder than the others, but it drops a charm.'], camp: ['Camp', 'Sleep to heal, or make an instrument better.'],
+  peddler: ['The peddler', 'Instruments and charms, for what you’ve earned tonight.'], encounter: ['Someone to meet', 'They’ll have something to offer.'], boss: ['The end of the path', 'Clear this one and the night is won.'],
+};
+const YOUR = { germ: 'Fight the germs', tough: 'Fight the tough germ', camp: 'Go to the camp', peddler: 'Visit the peddler', encounter: 'Go and say hello', boss: 'Face it' };
+function map(page, n, { text, onGo }) {
+  const stops = n.path.stops, ways = nights.ways(n), next = n.at + 1, H = stops.length, x = (i, k) => (k + .5) / stops[i].length * 100, y = i => (i + .5) / H * 100; let pickAt = null;
+  const line = (i, a, b, cls) => `<line x1="${x(i, a)}" y1="${y(i)}" x2="${x(i + 1, b)}" y2="${y(i + 1)}" class="${cls}"/>`, been = i => i >= 0 && i <= n.at ? n.trail[i] : -1;
+  const lines = stops.flatMap((st, i) => st.flatMap((s, a) => s.to.map(b => line(i, a, b, been(i) === a && been(i + 1) === b ? 'dp-been' : i === n.at && a === n.way ? 'dp-can' : i < n.at ? 'dp-past' : ''))));
+  const boss = GERM.GERMS[n.story === 1 || n.story === 2 ? GERM.byRegion(n.region, 'tough')[0] : GERM.byRegion(n.region, 'boss')[0]].name;
+  const stop = (s, i, k) => `<button type="button" class="dp-stop dp-${s.kind} ${i === next && ways.includes(k) ? 'dp-can' : i <= n.at ? k === been(i) ? 'dp-been' : 'dp-past' : ''}" data-stop="${i}:${k}" style="left:${x(i, k)}%;top:${y(i)}%" aria-label="${STOPS[s.kind][0]}, stop ${i + 1} of ${H}${i === next && ways.includes(k) ? ', you can go here next' : i <= n.at ? k === been(i) ? ', you were here' : ', behind you' : ''}${s.bleeding ? ', bleeding' : ''}" aria-pressed="false">${pic(s.kind)}${s.bleeding ? '<u></u>' : ''}</button>`;
+  const p = page.sheet(`<div class="dp-body dp-mapbody"><h2>${n.at < 0 ? 'The way down' : next === H - 1 ? 'The last stop' : 'Which way?'}</h2>${lesson(text)}<div class="dp-map" style="--rows:${H}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines.join('')}</svg>${stops.flatMap((st, i) => st.map((s, k) => stop(s, i, k))).join('')}</div></div>
+    <div class="dp-foot"><p class="dp-about" id="dp-stopSays" aria-live="polite"></p>${go('goThere', 'Go')}</div>`, 'The way down');
+  function show(i, k) {
+    const s = stops[i][k], can = i === next && ways.includes(k), [name, says] = STOPS[s.kind]; pickAt = can ? k : null; p.querySelectorAll('.dp-stop').forEach(b => b.setAttribute('aria-pressed', b.dataset.stop === `${i}:${k}`));
+    page.$('stopSays').innerHTML = `<b>${esc(s.kind === 'boss' ? boss : name)}</b> ${esc(says)}${s.bleeding ? ' It’s bleeding here: clear it, and it heals into flowers.' : ''}`; const b = page.$('goThere'); b.disabled = !can; b.textContent = can ? YOUR[s.kind] : i <= n.at ? 'You’re past that' : 'Not from here';
+  }
+  each(p, 'stop', v => show(...v.split(':').map(Number))); page.$('goThere').onclick = () => pickAt !== null && onGo(pickAt); show(next, ways[0]);
+  return { step(d) { const at = Math.max(0, ways.indexOf(pickAt)); const k = ways[(at + d + ways.length) % ways.length]; show(next, k); p.querySelector(`[data-stop="${next}:${k}"]`).focus({ preventScroll: true }); } };
 }
 
-/* missed: the questions missed in this fight; their cues are the hub's own */
-function pay(page, sound, { S, lines, total, missed, to, onDone }) {
-  const win = S.over === 'win', cues = missed.filter(q => q.cue);
-  page.sheet(`<div class="dp-body"><h2>${win ? 'The gums feel better' : 'Timmy needs a nap'}</h2><p class="dp-lead">${win ? `Cleared in ${S.turn} ${S.turn === 1 ? 'turn' : 'turns'} with ${S.hp} health left. Biggest hit: ${S.biggest}.` : `It had ${S.foes[0].hp} health left. You keep everything your answers earned.`}</p>
-    <div class="dp-pay">${lines.map(l => `<div><span>${esc(l[0])}</span><span>$${l[1]}</span></div>`).join('')}<div class="dp-sum"><span>Earned</span><span id="dp-sum" aria-label="$${total}">$0</span></div></div>
-    ${cues.length ? `<div class="dp-miss"><b>Worth remembering</b>${cues.map(q => `<p>${esc(q.cue)}</p>`).join('')}</div>` : ''}</div><div class="dp-foot"><button type="button" class="dp-go" id="dp-on">${esc(to)}</button></div>`, win ? 'Pocket cleared' : 'The end of the fight');
+/* ---------- what you pick up ---------- */
+function pick(page, n, { text, title, onTake, onReroll }) {
+  const p = page.sheet(`<div class="dp-body"><h2>${title}</h2>${lesson(text)}${list(n.offer.map((o, k) => row({ at: `data-take="${k}"`, art: o.id, name: def(o).name, text: say(o.id, o.up), side: energy(def(o).cost), cls: 'dp-' + def(o).family })))}${gloss(n.offer.map(o => say(o.id, o.up)))}</div>
+    ${foot(n.rolls > 0 ? plain('reroll', `See three others (${n.rolls} left)`) : '', plain('skip', 'Leave them all'))}`, title);
+  each(p, 'take', k => onTake(+k)); page.$('skip').onclick = () => onTake(null); if (n.rolls > 0) page.$('reroll').onclick = onReroll;
+}
+function charm(page, n, { text, onTake }) {
+  const p = page.sheet(`<div class="dp-body"><h2>${n.offer.length > 1 ? 'Pick a charm' : 'A charm'}</h2>${lesson(text)}${list(n.offer.map((id, k) => row({ at: `data-take="${k}"`, art: id, name: CHARMS[id].name, text: CHARMS[id].text, side: CHARMS[id].rare ? '<div class="dp-rare">Rare</div>' : '' })))}${gloss(n.offer.map(id => CHARMS[id].text))}</div>${foot(plain('skip', 'Leave it'))}`, 'Pick a charm');
+  each(p, 'take', k => onTake(+k)); page.$('skip').onclick = () => onTake(null);
+}
+/* the bag, the same ones together: [{ c, n }] */
+function kinds(bag) { const m = new Map(); bag.forEach(c => { const k = c.id + (c.up ? '+' : ''); if (m.has(k)) m.get(k).n++; else m.set(k, { c, n: 1 }); }); const f = ['scaling', 'handpiece', 'medicine', 'prevention', 'restoration']; return [...m.values()].sort((a, b) => f.indexOf(def(a.c).family) - f.indexOf(def(b.c).family) || (a.c.id < b.c.id ? -1 : 1)); }
+/* one of what's in the bag. better: it's to be upgraded, so it says what it would become. back: the way out, if there is one */
+function choose(page, n, { title, line, act, better, back, onTake, onBack }) {
+  const from = kinds(n.bag.filter(c => !better || !c.up)); let at = null;
+  const p = page.sheet(`<div class="dp-body"><h2>${esc(title)}</h2>${lead(esc(line))}<div class="dp-bag" role="group" aria-label="Your instruments">${from.map(({ c, n }, i) => `<button type="button" class="dp-slot dp-${def(c).family}" data-slot="${i}" aria-pressed="false" aria-label="${esc(def(c).name)}${n > 1 ? `, ${n} of them` : ''}"><div class="dp-pic">${pic(c.id)}</div>${n > 1 ? `<u>×${n}</u>` : ''}<span>${esc(def(c).name)}</span></button>`).join('')}</div></div>
+    <div class="dp-foot"><p class="dp-about" id="dp-slotSays" aria-live="polite">Tap one to see it.</p>${go('slotGo', esc(act), 'disabled')}${back ? plain('slotBack', esc(back)) : ''}</div>`, title);
+  each(p, 'slot', i => { const c = from[i].c; at = c.u; p.querySelectorAll('.dp-slot').forEach(b => b.setAttribute('aria-pressed', b.dataset.slot === i)); const d = DEF[c.id];
+    page.$('slotSays').innerHTML = better ? `<b>${esc(d[1].name)}</b> ${esc(say(c.id, 1))}${d[1].cost !== d[0].cost ? ` Costs ${d[1].cost}, not ${d[0].cost}.` : ''}` : `<b>${esc(def(c).name)}</b> ${esc(say(c.id, c.up))}`; page.$('slotGo').disabled = false; });
+  page.$('slotGo').onclick = () => at !== null && onTake(at); if (back) page.$('slotBack').onclick = onBack;
+}
+
+/* ---------- the quiet stops ---------- */
+function camp(page, n, { text, heal, onRest, onPolish, onClean }) {
+  const able = n.bag.some(c => !c.up), p = page.sheet(`<div class="dp-body"><h2>The Lamplighter’s camp</h2>${text ? lesson(text) : lead('There’s soup, and room by the fire.')}${list([
+    row({ at: 'data-camp="rest"', art: 'mittens', name: 'Sleep', text: heal ? `Heal ${heal}. ${health(n)}` : 'Timmy is at full health already.' }),
+    row({ at: 'data-camp="polish"', art: 'polisher', name: 'Polish an instrument', text: able ? 'Make one better for the rest of tonight.' : 'Every one is as good as it gets.', off: !able }),
+    ...(n.free && n.bag.length > 5 ? [row({ at: 'data-camp="clean"', art: 'lunchbox', name: 'Spring cleaning', text: 'Leave one instrument here for free. You can still sleep or polish.' })] : [])])}</div>`, 'Camp');
+  each(p, 'camp', k => ({ rest: onRest, polish: onPolish, clean: onClean })[k]());
+}
+function peddler(page, n, { text, money, onBuy, onSell, onLeave }) {
+  const s = n.shop, shut = s.gone || n.bag.length <= 5, p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>The peddler</h2><strong aria-label="$${money} tonight">$${money}</strong></div>${text ? lesson(text) : lead(money < 30 ? 'Come back when tonight has paid a little more.' : 'Everything on the shell is for sale.')}${list([
+    ...s.goods.map((g, k) => { const d = g.what === 'charm' ? { name: CHARMS[g.id].name, text: CHARMS[g.id].text } : { name: def(g).name, text: `${say(g.id, g.up)} Costs ${def(g).cost} energy.` }; return row({ at: `data-buy="${k}"`, art: g.id, ...d, side: g.sold ? '<div class="dp-price">Yours</div>' : price(g.price), cls: g.sold ? 'dp-built' : g.price > money ? 'dp-poor' : g.what === 'charm' ? '' : 'dp-' + def(g).family, off: g.sold || g.price > money }); }),
+    row({ at: 'data-sell', art: 'lunchbox', name: 'Take one off my hands', text: s.gone ? 'Done. The snail has it now.' : n.bag.length <= 5 ? 'You need every one you have.' : 'Leave one instrument behind, so the good ones turn up more often.', side: s.gone ? '' : price(s.remove), cls: s.gone ? 'dp-built' : s.remove > money || shut ? 'dp-poor' : '', off: shut || s.remove > money })])}</div>${foot(go('leaveShop', 'Carry on down'))}`, 'The peddler');
+  each(p, 'buy', k => onBuy(+k)); p.querySelector('[data-sell]').onclick = onSell; page.$('leaveShop').onclick = onLeave;
+}
+function encounter(page, n, { text, onMeet, onLeave }) {
+  const p = page.sheet(`<div class="dp-body"><h2>A mushroom picker</h2>${lesson(text)}${lead(`A lamp, a basket, and all night to talk. ${health(n)}`)}${list(n.meeting.from.map((id, k) => { const t = TRADES[id], can = nights.fair(n, id); return row({ at: `data-meet="${k}"`, art: t.pic, name: t.name, text: can ? t.text : t.text + ' You can’t spare that right now.', cls: can ? '' : 'dp-poor', off: !can }); }))}</div>${foot(plain('walkOn', 'Wave and walk on'))}`, 'Someone to meet');
+  each(p, 'meet', k => onMeet(+k)); page.$('walkOn').onclick = onLeave;
+}
+
+/* ---------- the end of a night ---------- */
+/* e: how it ended (main.js wrap). missed: the questions missed tonight; their cues are the hub's own */
+function pay(page, sound, { e, n, missed, to, onDone }) {
+  const cues = missed.filter(q => q.cue).slice(0, 6), more = [];
+  if (e.tool) more.push(row({ at: 'data-found', art: e.tool, name: DEF[e.tool][0].name, text: `${say(e.tool)} It can turn up from tomorrow night.`, side: '<div class="dp-rare">New</div>', cls: 'dp-show', off: true }));
+  const friends = e.friends.map(id => GERM.of(id).name), story = e.story === 3 ? 'Gumwood is clear. Flowers are coming up all the way down.' : e.story ? `Gumwood: ${e.story} of 3 paths clear.` : '';
+  page.sheet(`<div class="dp-body"><h2>${e.won ? 'The gums feel better' : 'Timmy needs a nap'}</h2>${lead(e.won ? `${n.right} of ${count(n.asked, 'question')} right, and home with ${n.hp} health.${story ? ' ' + story : ''}` : `${n.right} of ${count(n.asked, 'question')} right. You keep everything your answers earned, and tomorrow night Timmy sets out again.`)}
+    <div class="dp-pay">${e.pay.lines.map(l => `<div><span>${esc(l[0])}</span><span>${l[1] < 0 ? '−' : ''}$${Math.abs(l[1])}</span></div>`).join('')}<div class="dp-sum"><span>Earned</span><span id="dp-sum" aria-label="$${e.pay.total}">$0</span></div></div>
+    ${friends.length ? `<p class="dp-box"><b>${friends.join(' and ')} made friends with Timmy tonight.</b></p>` : ''}${more.length ? list(more) : ''}
+    ${cues.length ? `<div class="dp-miss"><b>Worth remembering</b>${cues.map(q => `<p>${esc(q.cue)}</p>`).join('')}</div>` : ''}</div>${foot(go('on', esc(to)))}`, e.won ? 'Pocket cleared' : 'The end of the night');
   page.$('on').onclick = onDone;
-  const el = page.$('sum'); let n = 0;
-  (function go() { if (!el.isConnected) return; const k = Math.min(1, ++n / 16); el.textContent = '$' + Math.round(total * k); if (n % 2) sound.play('coin', n >> 1); if (k < 1) setTimeout(go, 45); })();
+  const el = page.$('sum'); let k = 0;
+  (function tick() { if (!el.isConnected) return; const f = Math.min(1, ++k / 16); el.textContent = '$' + Math.round(e.pay.total * f); if (k % 2) sound.play('coin', k >> 1); if (f < 1) setTimeout(tick, 45); })();
 }
 
-function practice(page, art, save, { onBuild, onNext, onErase }) {
+/* ---------- two things to look at, any time ---------- */
+/* what's in the bag tonight */
+const bag = (n, number, money) => `<h2 id="dp-bagH">Your bag</h2><p class="dp-lead">Night ${number}, ${esc(KITS[n.kit].name.toLowerCase())}’s kit. ${esc(KITS[n.kit].text)} You’ve earned $${money} tonight.</p>${n.mood ? `<p class="dp-lead"><b>${esc(MOODS[n.mood].name)}.</b> ${esc(MOODS[n.mood].text)}</p>` : ''}
+  ${n.charms.length ? `<h3>Charms</h3><ul class="dp-lines">${n.charms.map(id => `<li>${pic(id)}<div><b>${esc(CHARMS[id].name)}</b> ${esc(CHARMS[id].text)}</div></li>`).join('')}</ul>` : ''}
+  <h3>${count(n.bag.length, 'instrument')}</h3><ul class="dp-lines">${kinds(n.bag).map(({ c, n }) => `<li>${pic(c.id)}<div><b>${esc(def(c).name)}${n > 1 ? ` ×${n}` : ''}</b> ${esc(say(c.id, c.up))} <i>Costs ${def(c).cost}.</i></div></li>`).join('')}</ul>`;
+/* a germ: its habit and its moves, which come round in order */
+function about(f) {
+  const g = GERM.of(f.id), habit = g.habit || GERM.of(g.of).habit, moves = f.moves || g.moves;
+  return `<h2 id="dp-aboutH">${esc(f.name)}</h2>${g.latin && f.name !== 'Gingivalis' ? `<p class="dp-latin"><i>${esc(g.latin)}</i></p>` : ''}<p class="dp-lead">${esc(habit)}</p><h3>Its moves, in order</h3><ol class="dp-moves">${moves.map((m, i) => `<li class="${i === f.move % moves.length ? 'dp-next' : ''}">${esc(m.name)}</li>`).join('')}</ol>`;
+}
+
+/* ---------- the practice ---------- */
+function practice(page, art, save, { text, onBuild, onNext, onErase }) {
   const all = Object.keys(ROOMS).every(k => save.rooms.includes(k)), can = Object.keys(ROOMS).some(k => !save.rooms.includes(k) && save.money >= ROOMS[k].cost);
   const line = all ? 'Every room so far is built. More are on the way.' : save.rooms.length ? 'Word is getting around. What’s next?' : can ? 'One chair, one cat, and a lot of snow. You can afford your first room.' : 'One chair, one cat, and a lot of snow. Clear a pocket to afford your first room.';
-  const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Your practice</h2><strong>$${save.money}</strong></div><p class="dp-lead">${line}</p>
+  const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Your practice</h2><strong>$${save.money}</strong></div><p class="dp-lead">${line}</p>${lesson(text)}
     <div class="dp-cards3">${Object.entries(ROOMS).map(([k, r]) => { const b = save.rooms.includes(k), ok = save.money >= r.cost; return `<button type="button" class="dp-big ${b ? 'dp-built' : ok ? '' : 'dp-poor'}" data-room="${k}" ${b || !ok ? 'disabled' : ''}><div class="dp-pic dp-room"><img src="${art[k]}" alt=""></div><div><b>${esc(r.name)}</b><span>${esc(r.text)}</span></div><div class="dp-price">${b ? 'Built' : '$' + r.cost}</div></button>`; }).join('')}</div></div>
-    <div class="dp-foot"><button type="button" class="dp-go" id="dp-next">See patient ${save.level}</button><button type="button" class="dp-plain" id="dp-erase">Start over from nothing</button></div>`, 'Your practice');
-  p.querySelectorAll('[data-room]').forEach(b => { b.onclick = () => onBuild(b.dataset.room); }); page.$('next').onclick = onNext;
-  page.$('erase').onclick = e => { const b = e.currentTarget; if (b.dataset.sure) return onErase(); b.dataset.sure = 1; b.textContent = 'Tap again to erase your money and rooms. Your answers stay.'; };
+    ${foot(go('next', `See patient ${save.level}`), plain('erase', 'Start over from nothing'))}`, 'Your practice');
+  each(p, 'room', onBuild); page.$('next').onclick = onNext; twice(page.$('erase'), 'Tap again to erase your money, rooms and finds. Your answers stay.', onErase);
 }
-module.exports = { door, resume, pay, practice };
+module.exports = { tonight, resume, map, pick, charm, choose, camp, peddler, encounter, pay, bag, about, practice };
 });
 /* ---- learn/queue.js ---- */
 def("learn/queue.js", function(module, require){
@@ -1475,7 +2089,7 @@ def("learn/queue.js", function(module, require){
      home      the units that live in this region, with those that have no region yet
      random()  0 to 1 */
 'use strict';
-const SHARE = { review: .5, region: .4, weak: .1 }, RUN = 4, NEW_DAYS = 14, NEW_EXTRA = 2, SOON = 3;
+const SHARE = { review: .5, region: .4, weak: .1 }, RUN = 4, NEW_DAYS = 14, NEW_EXTRA = 2, SOON = 3, REST = 3;      // REST: a miss comes back three questions later at the soonest
 
 const start = ({ units = null } = {}) => ({ v: 1, units: units && units.length ? units.slice() : null, asked: [], misses: [], count: { review: 0, region: 0, weak: 0 }, extra: 0, unit: null, run: 0, concept: null });
 /* a night from a save: anything that doesn't read as one starts a new one */
@@ -1546,7 +2160,7 @@ function comeback(night, ctx) {
   const asked = new Set(night.asked), rnd = ctx.random || Math.random;
   for (const id of night.misses) {
     const was = ctx.bank.byId.get(id); if (!was) continue;            // retired since
-    if (night.asked[night.asked.length - 1] === id) continue;         // not straight after the miss
+    if (night.asked.length - night.asked.lastIndexOf(id) < REST) continue;      // time to forget it a little
     if (was.lec === night.unit && night.run >= RUN) continue;         // nor as a fifth in a row from one unit
     const twins = (ctx.bank.byConcept.get(was.concept) || []).filter(q => !asked.has(q.id)), alone = twins.filter(q => !q.case), from = alone.length ? alone : twins;
     return { q: from.length ? from[Math.floor(rnd() * from.length)] : was, why: 'comeback', comeback: true, of: id };
@@ -1596,8 +2210,11 @@ def("save.js", function(module, require){
      purse   { device: { n, earned, fights, wins } }   each device writes only its own line; the line with the higher n is the newer
      bought  { 'steri:1': 200 }                        each thing you own and what it cost. Money is what was earned less this,
                                                        so a room bought on two devices is paid for once
-     best    { level: 4 }                              only grows: the higher one
-     last    { night: { at, v }, sound: { at, v } }    the newest one
+     best    { level: 4, 'tool:hoe': 1 }               only grows: the higher one. tool: an instrument found; friend: nights a germ made
+                                                       friends; story: how far a region's story is; seen: a thing that has been
+                                                       explained (data/lessons.js)
+     last    { night: { at, v }, sound: { at, v } }    the newest one. night: the night in progress (rules/tonight.js); solace: the last
+                                                       night was lost, and the next starts with a charm
      born    { id: 0 }                                 which save this is, and how many times it was started over; linked devices
                                                        have both ids. A save from before a start-over loses to the one after it
                                                        (whole, so there the order can matter when three have been apart)
@@ -1676,6 +2293,9 @@ function open(store, now = Date.now) {
     get rooms() { return Object.keys(s.clinic.rooms).filter(r => Object.hasOwn(ROOMS, r)); }, get sound() { return get('sound', true) !== false; }, get tonight() { return get('night', null); },
     earn(n) { if (n) mine(p => { p.earned += n; }); }, began() { mine(p => { p.fights++; }); }, won() { mine((p, s) => { p.wins++; s.best.level++; }); },
     buy(room) { const k = room + ':1', c = ROOMS[room].cost; change(); if (s.bought[k] !== undefined || money(s) < c) return false; change(s => { s.bought[k] = c; }); return true; },
+    /* what only grows: is it there, how far it is, and more of it */
+    has(k) { return !!s.best[k]; }, far(k) { return s.best[k] || 0; }, mark(k, n = 1) { if (!(s.best[k] >= n)) change(s => { s.best[k] = Math.max(s.best[k] || 0, n); }); },
+    get solace() { return get('solace', false) === true; }, setSolace(on) { if (on !== (get('solace', false) === true)) last('solace', !!on); },
     setSound(on) { last('sound', !!on); }, night(v) { if (v || get('night', null)) last('night', v ? JSON.parse(JSON.stringify(v)) : null); },
     erase() { change(s => { const born = {}; for (const k in s.born) born[k] = s.born[k] + 1; Object.assign(s, blank(), { born }, s.last.sound ? { last: { sound: s.last.sound } } : {}); }); },
   };
@@ -1718,43 +2338,6 @@ function sync(box, { ask, beacon, busy, who, now = Date.now, later = setTimeout,
 }
 module.exports = { text, KEY, V, MOST, fresh, read, parse, merge, money, open, sync };
 });
-/* ---- rules/tonight.js ---- */
-def("rules/tonight.js", function(module, require){
-/* What's saved of a fight in progress, and whether a saved one can still be played: the game may have changed since, and an
-   instrument, a charm or a germ it holds may be gone. Then it's dropped, and what it had earned was already paid. */
-'use strict';
-const { DEF } = require("data/instruments.js"), { GERMS, PARTS } = require("data/germs.js"), CHARMS = require("data/charms.js"), fights = require("rules/fight.js"), queue = require("learn/queue.js");
-const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), MODEL = fights.create();
-/* asked: the question on the sheet, { id, comeback, why, of }, or null between questions. given: what's been paid so far */
-const pack = ({ fight, night, asked, given, missed }) => JSON.parse(JSON.stringify({ v: 1, fight, q: night, asked, given, missed }));
-function unpack(raw) {
-  if (!isObj(raw) || raw.v !== 1 || !isObj(raw.fight)) return null; const v = JSON.parse(JSON.stringify(raw)), f = v.fight;
-  if (/[<>]/.test(JSON.stringify(f))) return null;                    // some of it is drawn as it is
-  for (const k in MODEL) { const a = MODEL[k], b = f[k]; if (a !== null && (typeof a !== typeof b || Array.isArray(a) !== Array.isArray(b) || b === null)) return null; }
-  if (f.over || f.hp <= 0 || !['question', 'play'].includes(f.phase) || !f.foes.length || !f.foes.some(g => isObj(g) && !g.down)) return null;
-  if (!['draw', 'hand', 'used', 'pile', 'sets'].every(k => f[k].every(c => isObj(c) && Object.hasOwn(DEF, c.id)))) return null;
-  if (!f.foes.every(g => isObj(g) && (Object.hasOwn(GERMS, g.id) || Object.hasOwn(PARTS, g.id)) && ['hp', 'max', 'tartar', 'dose', 'anger', 'pow', 'move'].every(k => Number.isFinite(g[k])) && g.max > 0) || !f.charms.every(c => Object.hasOwn(CHARMS, c))) return null;
-  try { const m = fights.intent(f); if (!Number.isFinite(m.dmg) || !m.name) return null; f.hand.forEach(c => { fights.words(f, c); fights.cost(f, c); }); fights.pay(f); } catch (e) { return null; }
-  return { fight: f, night: queue.load(v.q), given: Number.isFinite(v.given) ? v.given : fights.pay(f).total, missed: Array.isArray(v.missed) ? v.missed.filter(i => typeof i === 'string') : [],
-    asked: isObj(v.asked) && typeof v.asked.id === 'string' && f.phase === 'question' ? { id: v.asked.id, comeback: !!v.asked.comeback, why: String(v.asked.why || ''), of: typeof v.asked.of === 'string' ? v.asked.of : undefined } : null };
-}
-module.exports = { pack, unpack };
-});
-/* ---- server.js ---- */
-def("server.js", function(module, require){
-/* The game's calls to the server (migration_v111), through the client the hub already has. Nothing here ever throws. */
-'use strict';
-module.exports = {
-  who() { try { return localStorage.getItem('sh_visitor_id') || ''; } catch (e) { return ''; } },
-  busy: () => !!(window.shDb && window.shDb.busy()),
-  ask: (fn, args) => window.shGame && args.p_visitor ? window.shGame.ask(fn, args) : Promise.resolve(null),
-  /* one that goes even as the page closes */
-  beacon(fn, args) {
-    const c = window.shSupabase; if (!c || !c.supabaseUrl || window.shAutomated || !args.p_visitor) return; const body = JSON.stringify(args);
-    try { fetch(c.supabaseUrl + '/rest/v1/rpc/' + fn, { method: 'POST', keepalive: body.length < 60000, headers: { apikey: c.supabaseKey, Authorization: 'Bearer ' + c.supabaseKey, 'Content-Type': 'application/json' }, body }).catch(() => {}); } catch (e) { /* the next page sends it */ }
-  },
-};
-});
 /* ---- data/regions.js ---- */
 def("data/regions.js", function(module, require){
 /* Where each unit's questions live on the map (docs/boards/game/WORLD.md). A new unit goes in one list here. Until it
@@ -1778,29 +2361,111 @@ function gaps(units) {
 }
 module.exports = { REGIONS, unitsOf, gaps };
 });
+/* ---- rules/tonight.js ---- */
+def("rules/tonight.js", function(module, require){
+/* What's saved of the night in progress, and whether a saved one can still be played: the game may have changed since, and an
+   instrument, a charm or a germ it holds may be gone. Then it's dropped, and what it had earned was already paid. */
+'use strict';
+const { DEF } = require("data/instruments.js"), { GERMS, PARTS } = require("data/germs.js"), CHARMS = require("data/charms.js"), TRADES = require("data/encounters.js"), KITS = require("data/kits.js"), MOODS = require("data/moods.js"), { REGIONS } = require("data/regions.js");
+const fights = require("rules/fight.js"), nights = require("rules/night.js"), queue = require("learn/queue.js");
+const V = 2, isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), own = (o, k) => typeof k === 'string' && Object.hasOwn(o, k), whole = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
+const FIGHT = fights.create(), NIGHT = nights.create(), KINDS = ['germ', 'tough', 'camp', 'peddler', 'encounter', 'boss'];
+/* asked: the question on the sheet, { id, comeback, why, of }, or null between questions. given: what's been paid so far */
+const pack = ({ night, q, asked, given, missed }) => JSON.parse(JSON.stringify({ v: V, night, q, asked, given, missed }));
+/* the same kind of thing in every place a new one has something */
+const like = (model, x) => { for (const k in model) { const a = model[k], b = x[k]; if (a !== null && (typeof a !== typeof b || Array.isArray(a) !== Array.isArray(b) || b === null || (typeof a === 'number' && !Number.isFinite(b)))) return false; } return true; };
+const tool = c => isObj(c) && own(DEF, c.id), held = c => tool(c) && Number.isFinite(c.u);
+
+function fightOk(f) {
+  if (!isObj(f) || !like(FIGHT, f) || f.over || f.hp <= 0 || !['question', 'play'].includes(f.phase) || !f.foes.length || !f.foes.some(g => isObj(g) && !g.down)) return false;
+  if (!['draw', 'hand', 'used', 'pile', 'sets'].every(k => f[k].every(held)) || !f.charms.every(c => own(CHARMS, c))) return false;
+  if (!f.foes.every(g => isObj(g) && (own(GERMS, g.id) || own(PARTS, g.id)) && isObj(g.x) && ['hp', 'max', 'tartar', 'dose', 'anger', 'pow', 'move'].every(k => Number.isFinite(g[k])) && g.max > 0)) return false;
+  if (f.choose !== null && !(isObj(f.choose) && Array.isArray(f.choose.from) && f.choose.from.length && f.choose.from.every(held))) return false;
+  f.foes.forEach((g, i) => { if (!g.down) { const m = fights.intent(f, 0, i); if (!Number.isFinite(m.dmg) || !m.name) throw 0; fights.sees(f, i); } }); f.hand.forEach(c => { fights.words(f, c); fights.cost(f, c); }); return true;
+}
+/* what each stage waits for is there to choose from */
+const STAGE = {
+  path: n => nights.ways(n).length > 0,
+  fight: n => fightOk(n.fight),
+  pick: n => Array.isArray(n.offer) && n.offer.length > 0 && n.offer.every(tool),
+  charm: n => Array.isArray(n.offer) && n.offer.length > 0 && n.offer.every(c => own(CHARMS, c)),
+  camp: () => true,
+  peddler: n => isObj(n.shop) && Number.isFinite(n.shop.remove) && Array.isArray(n.shop.goods) && n.shop.goods.every(g => isObj(g) && Number.isFinite(g.price) && (g.what === 'charm' ? own(CHARMS, g.id) : tool(g))),
+  encounter: n => isObj(n.meeting) && Array.isArray(n.meeting.from) && n.meeting.from.length > 0 && n.meeting.from.every(id => own(TRADES, id)) && (!n.meeting.asked || own(TRADES, n.meeting.asked)) && (!n.meeting.owes || isObj(n.meeting.owes)),
+};
+function nightOk(n) {
+  if (!like(NIGHT, n) || !own(STAGE, n.stage) || !(n.hp > 0 && n.hp <= n.max) || !own(KITS, n.kit) || (n.mood !== null && !own(MOODS, n.mood)) || !REGIONS.some(r => r.id === n.region)) return false;
+  if (!whole(n.teach, 0, 99) || !whole(n.story, 0, 3) || !whole(n.depth, 0, 12) || !n.bag.length || !n.bag.every(held) || !n.charms.every(c => own(CHARMS, c))) return false;
+  const at = n.path && n.path.stops; if (!Array.isArray(at) || !at.length || !whole(n.at, -1, at.length - 1)) return false;
+  if (!at.every((stop, i) => Array.isArray(stop) && stop.length && stop.every(s => isObj(s) && KINDS.includes(s.kind) && Array.isArray(s.to) && s.to.every(k => whole(k, 0, (at[i + 1] || []).length - 1))))) return false;
+  if (n.at >= 0 && !at[n.at][n.way]) return false;
+  n.pool = n.pool.filter(id => own(DEF, id)); if (!STAGE[n.stage](n)) return false; return Number.isFinite(nights.soFar(n).total);
+}
+function unpack(raw) {
+  if (!isObj(raw) || raw.v !== V || !isObj(raw.night) || /[<>]/.test(JSON.stringify(raw.night))) return null;                    // some of it is drawn as it is
+  const v = JSON.parse(JSON.stringify(raw)), n = v.night; try { if (!nightOk(n)) return null; } catch (e) { return null; }
+  const asks = n.stage === 'fight' ? n.fight.phase === 'question' : n.stage === 'encounter' && !!n.meeting.asked;
+  return { night: n, q: queue.load(v.q), given: Number.isFinite(v.given) ? v.given : nights.soFar(n).total, missed: Array.isArray(v.missed) ? v.missed.filter(i => typeof i === 'string') : [],
+    asked: isObj(v.asked) && typeof v.asked.id === 'string' && asks ? { id: v.asked.id, comeback: !!v.asked.comeback, why: String(v.asked.why || ''), of: typeof v.asked.of === 'string' ? v.asked.of : undefined } : null };
+}
+module.exports = { pack, unpack };
+});
+/* ---- server.js ---- */
+def("server.js", function(module, require){
+/* The game's calls to the server (migration_v111), through the client the hub already has. Nothing here ever throws. */
+'use strict';
+module.exports = {
+  who() { try { return localStorage.getItem('sh_visitor_id') || ''; } catch (e) { return ''; } },
+  busy: () => !!(window.shDb && window.shDb.busy()),
+  ask: (fn, args) => window.shGame && args.p_visitor ? window.shGame.ask(fn, args) : Promise.resolve(null),
+  /* one that goes even as the page closes */
+  beacon(fn, args) {
+    const c = window.shSupabase; if (!c || !c.supabaseUrl || window.shAutomated || !args.p_visitor) return; const body = JSON.stringify(args);
+    try { fetch(c.supabaseUrl + '/rest/v1/rpc/' + fn, { method: 'POST', keepalive: body.length < 60000, headers: { apikey: c.supabaseKey, Authorization: 'Bearer ' + c.supabaseKey, 'Content-Type': 'application/json' }, body }).catch(() => {}); } catch (e) { /* the next page sends it */ }
+  },
+};
+});
 /* ---- main.js ---- */
 def("main.js", function(module, require){
-/* Deep Pocket, the boards hub's game (docs/boards/game/). This file ties it together: it opens the world, asks the hub's
-   questions, runs the turn, and turns the rules' events into sound and motion.
+/* Deep Pocket, the boards hub's game (docs/boards/game/). This file ties it together: it opens the world, plays a night from the
+   rules, asks the hub's questions, and has each thing that happens acted out (act.js) and drawn (ui/).
 
    content/arcade.js loads it the first time the game opens and calls open(). `engine` is what the hub's arcade hands a
    game (widget/hub.js needArcade): the questions, the question card and the one path an answer is recorded by. */
 'use strict';
-const world = require("world/index.js"), player = require("sound/player.js"), openPage = require("ui/page.js");
+const world = require("world/index.js"), player = require("sound/player.js"), openPage = require("ui/page.js"), acting = require("act.js");
 const sheet = require("ui/question.js"), hands = require("ui/hand.js"), screens = require("ui/screens.js"), { icon } = require("ui/kit.js");
-const rules = require("rules/fight.js"), queue = require("learn/queue.js"), bankOf = require("learn/bank.js"), saves = require("save.js"), tonight = require("rules/tonight.js"), server = require("server.js");
-const { TOOL_ART } = require("data/instruments.js"), ROOMS = require("data/rooms.js"), { unitsOf, gaps } = require("data/regions.js");
-const ID = 'deep-pocket', REGION = 'gumwood';
+const rules = require("rules/fight.js"), nights = require("rules/night.js"), queue = require("learn/queue.js"), bankOf = require("learn/bank.js"), saves = require("save.js"), tonight = require("rules/tonight.js"), server = require("server.js");
+const { DEF } = require("data/instruments.js"), { LESSONS, taught, FOUND } = require("data/lessons.js"), GERM = require("data/germs.js"), MOODS = require("data/moods.js"), ROOMS = require("data/rooms.js"), { unitsOf, gaps } = require("data/regions.js");
+const ID = 'deep-pocket', REGION = 'gumwood', TALE = 'story:' + REGION;
 
-/* root: the hub's arcade stage. url(file): a file next to this one. Returns { close, phase } */
+/* root: the hub's arcade stage. url(file): a file next to this one. Returns { close, phase, and what the tests read } */
 module.exports = function open(root, engine, url) {
-  const page = openPage(root), $ = page.$, tried = id => (engine.state.seen || {})[id], last = id => { const a = tried(id); return a ? !!a.last : null; };      // the hub's record: { n, c, last }
+  const page = openPage(root, new URL(url('icons.webp'), document.baseURI).href), $ = page.$, tried = id => (engine.state.seen || {})[id], last = id => { const a = tried(id); return a ? !!a.last : null; };      // the hub's record: { n, c, last }
   const save = saves.open(localStorage), sync = saves.sync(save, { ...server, onTake: () => refresh() });
-  let bank = null, W = null, sound = player(save.sound), hand = null, closed = false;
-  let S = null, show = null, phase = 'load', night = null, cur = null, sheetUp = null, since = 0, missed = [], paid = null, given = 0, done = false, planned = [], chain = Promise.resolve(), coached = save.fights > 0;
-  /* the fight as it stands, in the save after every action, so it can be picked up from here */
-  const keep = () => { if (S && !S.over) save.night(tonight.pack({ fight: S, night, given, missed: missed.map(q => q.id), asked: cur && S.phase === 'question' ? { id: cur.q.id, comeback: cur.comeback, why: cur.why, of: cur.of } : null })); };
-  const setPhase = p => { phase = p; page.phase(p); };
+  let bank = null, W = null, sound = player(save.sound), hand = null, scene = null, closed = false, phase = 'load', now = null;
+  /* n: the night (rules/night.js). S: the fight in it. Q: what it has asked (learn/queue.js). cur: the question on the sheet. given: what's
+     been paid so far. e: how the night ended, once it has */
+  let n = null, S = null, Q = null, number = 0, cur = null, since = 0, missed = [], given = 0, e = null, planned = [], later = null, coached = save.fights > 0;
+  const setPhase = p => { phase = p; $('bagBtn').hidden = !n || !!e; page.phase(p); };
+
+  /* ---------- the save ---------- */
+  /* the night as it stands, after every action, so it can be picked up from here */
+  const keep = () => { if (n && !e) save.night(tonight.pack({ night: n, q: Q, given, missed: missed.map(q => q.id), asked: cur && (n.stage === 'fight' ? S.phase === 'question' : n.meeting && n.meeting.asked) ? { id: cur.q.id, comeback: cur.comeback, why: cur.why, of: cur.of } : null })); };
+  /* after every action: what it earned goes in the save as it's earned, and so does the night, so closing the page then loses
+     nothing. A fight that's over is already the next stop in the save, and a night that's over is gone from it, before either is acted out */
+  function settle() {
+    if (!n || e) return; if (n.stage === 'fight' && n.fight.over) nights.settle(n);
+    const t = nights.soFar(n).total; save.earn(t - given); given = t; if (n.stage !== 'over') return keep();
+    e = { won: n.won, pay: nights.pay(n), friends: n.friends, story: n.won ? n.story : 0, tool: null }; save.night(null);
+    if (n.won) {
+      save.won(); if (n.story) save.mark(TALE, n.story); e.tool = FOUND.find(id => !save.has('tool:' + id)) || null; if (e.tool) save.mark('tool:' + e.tool);
+      const A = engine.state.arcade; if (A && A.best) { A.best[ID] = Math.max(A.best[ID] || 0, save.wins); engine.save(); }
+    } else save.setSolace(true);
+    n.friends.forEach(id => save.mark('friend:' + id, save.far('friend:' + id) + 1)); sync.soon();
+  }
+  /* a new thing is said once, on the thing itself */
+  const lesson = id => { if (!taught(n ? n.teach : number, id) || save.has('seen:' + id)) return ''; save.mark('seen:' + id); return LESSONS[id].text; };
 
   /* ---------- which question ---------- */
   /* Today's set is the hub's (widget/drill.js); it's read again before each question, since the bank can answer it too */
@@ -1812,130 +2477,166 @@ module.exports = function open(root, engine, url) {
     const met = Object.keys(srs).filter(id => srs[id] && srs[id].t === today && tried(id) && tried(id).n === 1).length;      // new ones today
     return { bank, today, planned, srs, last, ready, newLeft: ((engine.plan || {}).newPerDay || 4) - met, home: unitsOf(REGION).concat(gaps(bank.units).homeless), random: Math.random };
   }
+  /* its own question, or one that was missed coming back: always when a boss is angry, else now and then */
   function nextQuestion() {
-    readPlan(); const ctx = context();
-    cur = (S.foes[0].raged && queue.comeback(night, ctx)) || queue.next(night, ctx);
-    if (!cur) return stuck('There are no questions to ask yet. Come back once the bank has loaded.');
-    queue.asked(night, cur); keep(); sound.play('tap'); showQuestion();
+    readPlan(); const ctx = context(), back = S.foes.some(f => !f.down && f.raged) || Math.random() < .4; cur = (back && queue.comeback(Q, ctx)) || queue.next(Q, ctx); if (!cur) return none();
+    queue.asked(Q, cur); keep(); sound.play('tap'); showQuestion();
   }
+  const none = () => stuck('There are no questions to ask yet. Come back once the bank has loaded.');
   function showQuestion() {
-    intent(); page.hud(show, S);
-    sheetUp = sheet.ask(page, engine, { q: cur.q, comeback: cur.comeback, onPick: () => sound.play('pick'), onLock: lock });
+    scene.turn(false); scene.draw(); scene.intents(); now = sheet.ask(page, engine, { q: cur.q, line: cur.comeback ? 'You missed one like this. Get even: 4 energy and a charged instrument.' : '', onPick: () => sound.play('pick'), onLock: lock });
     setPhase('question'); since = performance.now(); if (closed) return;
-    const m = rules.intent(S); page.say(`${S.foes[0].name} is about to use ${m.name}: ${m.hits > 1 ? m.hits + ' hits of ' : ''}${m.dmg} damage.`);
+    page.say(S.foes.map((f, i) => f.down ? '' : `${f.name}: ${page.told(rules.sees(S, i) ? rules.intent(S, 0, i) : null)}. `).join(''));
   }
-  async function lock(sure, pick, shown) {
+  /* one answer, recorded by the hub's one path, once */
+  function record(sure, pick) {
+    const { q } = cur, ok = pick === q.answer; engine.record(q.id, q.lec, ok, 'game', pick, null, { conf: sure ? 'sure' : 'unsure' });
+    if (window.shDrill) window.shDrill.mark(q.id, ok); queue.answered(Q, cur, ok); if (!ok && !missed.includes(q)) missed.push(q); return ok;
+  }
+  function lock(sure, pick, shown) {
     if (phase !== 'question' || !cur) return; setPhase('verdict');
-    const { q, comeback } = cur, ok = pick === q.answer, before = S.hp, rushed = bankOf.rushed(q, performance.now() - since);
-    engine.record(q.id, q.lec, ok, 'game', pick, null, { conf: sure ? 'sure' : 'unsure' });      // the hub's one answer path, once
-    if (window.shDrill) window.shDrill.mark(q.id, ok);
-    queue.answered(night, cur, ok); if (!ok && !missed.includes(q)) missed.push(q);
-    const ev = rules.answer(S, ok, sure, { comeback, rushed }), over = !!S.over; settle();
-    const big = rules.charge(S) > 2 ? `${rules.charge(S)} times as much` : 'double';
-    const [head, sub] = ok ? [comeback ? 'Got it this time!' : S.streak > 2 ? `Right! ${S.streak} in a row` : 'Right!', `${S.energy} energy${S.charged ? `, and your next instrument does ${big}` : ''}${S.hp > before ? `. Healed ${S.hp - before}` : ''}.${rushed && sure ? ' That was too quick to charge.' : ''}`]
-      : ['Not this time', sure ? '1 energy, and you’re exposed: its next attack does double.' : '1 energy.'];
-    $('intent').hidden = true; sheet.tell(page, engine, { q, pick, shown, ok, sure, head, sub, onDone: turn }); page.hud(show, S);
-    if (ok) { sound.play('right', S.streak); W.cheer(S.streak); show.hp = S.hp; if (S.hp > before) page.popup(W.timPos(2.2), `+${S.hp - before}`, 'heal'); } else { sound.play('wrong'); W.flinch(); W.roarSmall(); }
-    page.hud(show, S); chain = act(ev.filter(e => e.k === 'beam' || e.k === 'rage')); await chain; if (over) finish();      // over by this answer: one ended by a quick instrument since is that one's to finish
-  }
-
-  /* ---------- acting out what the rules say happened ---------- */
-  function intent() { page.intent(rules.intent(S), S.rooms.xray ? rules.intent(S, 1) : null, S.foes[0].numb); }
-  function foeHit(h, crit, cls) {
-    show.foe = h.hp; if (h.tartar !== show.tartar) { show.tartar = h.tartar; W.setPlates(h.tartar, true); sound.play('rock'); }
-    if (h.tar) page.popup(W.foePos(3.6), h.tar, 'tar'); if (h.dmg) page.popup(W.foePos(2.9), h.dmg, cls || (crit ? 'crit' : '')); page.jolt('foe'); page.hud(show, S);
-  }
-  async function act(events) {
-    for (const e of events) {
-      if (e.k === 'attack') await W.attack(e.card, e.hits, e.crit, h => { sound.play(e.card === 'drill' ? 'drill' : 'scaler', e.crit ? 1.5 : 1); if (e.crit) sound.play('crit'); foeHit(h, e.crit); });
-      else if (e.k === 'block') { sound.play('shield'); show.block = e.block; page.hud(show, S); await W.guard(true); }
-      else if (e.k === 'numb') { sound.play('throw'); await W.throwTool('lido', () => { sound.play('numb'); show.numb = true; page.hud(show, S); if (phase === 'play') intent(); }); }
-      else if (e.k === 'dose') { sound.play('throw'); await W.throwTool('abx', () => { sound.play('dose'); show.dose = e.dose; W.dose(e.dose); page.hud(show, S); }); }
-      else if (e.k === 'draw') { sound.play('mirror'); await W.gleam(); }
-      else if (e.k === 'floss') { sound.play('floss'); W.cut(); foeHit(e.hit); await W.wait(130); }
-      else if (e.k === 'beam') { sound.play('beam'); page.shout('Three in a row!', 'gold'); await W.beam(() => foeHit(e.hit, true)); }
-      else if (e.k === 'tick') { sound.play('dose'); await W.poison(() => { show.dose = e.dose; W.dose(e.dose); foeHit(e.hit, false, 'dose'); }); }
-      else if (e.k === 'rage') { sound.play('growl', true); sound.heat(1); page.shout('Now it’s grumpy!', 'hot'); show.rage = true; show.tartar = e.tartar; page.hud(show, S); await W.rage(e.tartar); if (!S.over && phase === 'play') intent(); }
-      else if (e.k === 'foe') {
-        $('intent').hidden = true; sound.play(e.move.id === 'spit' ? 'spit' : 'growl', e.move.id === 'chomp');
-        await W.foeMove(e.move, e.hits, (h, i) => {
-          if (e.move.id === 'spit' && i) sound.play('spit');
-          if (h.dmg) { sound.play('hurt', h.dmg); page.popup(W.timPos(2), h.dmg, 'me'); page.jolt('me'); } if (h.blocked) { sound.play('clang'); page.popup(W.timPos(1.5), `Blocked ${h.blocked}`, 'blk'); }
-          show.hp = h.hp; show.block = h.block; page.hud(show, S);
-        }, e.tartar);
-        show.tartar = e.tartar; show.numb = false; show.block = 0; W.block(false); page.hud(show, S);
-      }
-    }
-    if (events.some(e => e.hits || e.hit || e.k === 'block')) page.say(`${S.foes[0].name} has ${show.foe} health${show.tartar ? ` and ${show.tartar} tartar` : ''}. Timmy has ${show.hp}${show.block ? ` and ${show.block} block` : ''}.`);
+    const { q, comeback } = cur, rushed = bankOf.rushed(q, performance.now() - since), ok = record(sure, pick), before = S.hp, ev = rules.answer(S, ok, sure, { comeback, rushed }), over = !!S.over; settle();
+    const big = rules.charge(S) > 2 ? `${rules.charge(S)} times as much` : 'double', got = `${S.energy} energy`;
+    const [head, sub] = ok ? [comeback ? 'Got it this time!' : S.streak > 2 ? `Right! ${S.streak} in a row` : 'Right!', `${got}${S.charged ? `, and your next instrument does ${big}` : ''}${S.hp > before ? `. Healed ${S.hp - before}` : ''}.${rushed && sure ? ' That was too quick to charge.' : ''}`]
+      : ['Not this time', `${got}${sure ? ', and you’re exposed: its next attack does double' : ''}.`];
+    page.quiet(); sheet.tell(page, engine, { q, pick, shown, ok, sure, head, sub, to: over ? 'Carry on' : 'Pick your instruments', onDone: turn });
+    if (ok) { sound.play('right', S.streak); W.cheer(S.streak); scene.show.hp = ev[0].hp; if (S.hp > before) page.popup(W.timPos(2.2), `+${S.hp - before}`, 'heal'); } else { sound.play('wrong'); W.flinch(); W.roarSmall(); }
+    scene.draw(); if (ev.some(e => e.k === 'friend')) later = ev; else scene.act(ev);      // a new friend waits until the sheet is out of the way
   }
 
   /* ---------- a turn ---------- */
   function turn() {
-    if (phase !== 'verdict' || S.over) return; $('panel').hidden = true; $('play').hidden = false;
-    $('hint').textContent = coached ? '' : 'Spend your energy on instruments, then end your turn.'; setPhase('play'); intent(); hand.deal(S);
+    if (phase !== 'verdict') return; $('panel').hidden = true; const ev = later; later = null;
+    if (ev || S.over) { setPhase('act'); page.layout(); (ev ? scene.act(ev) : scene.idle()).then(() => { if (closed) return; if (S.over) fought(); else deal(); }); } else deal();
   }
+  function deal() {
+    $('play').hidden = false; setPhase('play'); hint(); scene.turn(true); hand.deal(S); if (S.choose) hand.draw(S);
+  }
+  /* the first turn of a fight says what the germ you point at does that no other does */
+  function hint() { const f = S.foes[scene.show.at], g = f && GERM.of(f.id); $('hint').textContent = !coached ? 'Spend your energy on instruments, then end your turn.' : S.turn === 1 && n.teach !== 1 && g && g.role === 'small' && lesson('friend') || (S.turn === 1 && g && n.teach !== 1 ? `${f.name}: ${g.habit || GERM.of(g.of).habit}` : ''); }
   function playCard(i) {
     if (phase !== 'play' || S.over || !rules.canPlay(S, i)) return; sound.play('card'); $('hint').textContent = ''; coached = true; hand.played(S);
-    const ev = rules.play(S, i), over = !!S.over; settle(); hand.draw(S); if (S.over) { setPhase('act'); $('play').hidden = true; }
-    chain = chain.then(() => act(ev)).then(() => { if (over) finish(); });
+    acted(rules.play(S, i));
+  }
+  function takeOne(k) { if (phase !== 'play' || S.over || !S.choose || !S.choose.from[k]) return; sound.play('card'); $('hint').textContent = ''; acted(rules.choose(S, k)); }
+  function acted(ev) {
+    const over = !!S.over; settle(); if (over) { scene.turn(false); setPhase('act'); $('play').hidden = true; page.layout(); } else hand.draw(S);
+    scene.act(ev).then(() => { if (over) fought(); });
   }
   function endTurn() {
-    if (phase !== 'play' || S.over) return; setPhase('act'); sound.play('tap'); $('play').hidden = true; page.layout();
-    chain = chain.then(async () => { if (S.over) return; const ev = rules.endTurn(S); cur = null; settle(); await act(ev); if (S.over) finish(); else { await W.wait(180); nextQuestion(); } });
+    if (phase !== 'play' || S.over || S.choose) return; setPhase('act'); scene.turn(false); sound.play('tap'); $('play').hidden = true; page.layout();
+    scene.idle().then(async () => { const ev = rules.endTurn(S), over = !!S.over; cur = null; settle(); await scene.act(ev); if (closed) return; if (over) return fought(); await W.wait(180); nextQuestion(); });
+  }
+  function aim(i) { if (!S || S.over || !['play', 'question'].includes(phase) || !scene.aim(i)) return; sound.play('pick'); keep(); if (phase === 'play' && !S.choose) { hand.draw(S); hint(); } }
+  function point(d) { const up = page.up(); if (up.length > 1) aim(up[(up.indexOf(scene.show.at) + d + up.length) % up.length]); }
+
+  /* ---------- a fight, from the way in to the way out ---------- */
+  async function fight(back) {
+    S = n.fight; ready = null; readPlan(); scene.begin(S, n.path.stops[n.at][n.way].kind === 'boss'); $('hud').hidden = false; setPhase('act'); page.el.focus(); sound.heat(0); sound.play('growl', true, 1.1);
+    await W.enter(scene.cast()); if (closed) return;
+    S.foes.forEach((f, i) => { if (f.down) return; W.setPlates(i, f.tartar); W.dose(i, f.dose); if (f.raged || f.numb) W.carry(i, f.raged, f.numb); }); W.aim(scene.show.at); if (S.foes.some(f => f.tartar)) sound.play('rock'); if (S.foes.some(f => f.raged)) sound.heat(1); if (S.block) W.block(true); await W.wait(350);
+    if (closed) return; if (S.phase === 'play') { $('play').hidden = false; setPhase('play'); hint(); scene.turn(true); return hand.deal(S); }
+    if (back && cur) return showQuestion(); nextQuestion();
+  }
+  async function fought() {
+    if (closed) return; setPhase('act'); $('hud').hidden = $('play').hidden = $('panel').hidden = true; page.quiet(); page.layout(); sound.heat(0); W.block(false); S = null; cur = null; await W.wait(120); stop();
   }
 
-  /* ---------- how a fight starts and ends ---------- */
+  /* ---------- the stops ---------- */
+  const WHO = { camp: 'camp', peddler: 'snail', encounter: 'picker' };
+  /* whatever the night waits for now. back: it was picked up from the save; came: Timmy has just walked here */
+  async function stop({ back, came } = {}) {
+    if (closed) return; now = null; page.quiet(); if (n.stage === 'over') return ending(); if (n.stage === 'fight') return fight(back);
+    if (back || came) { setPhase('act'); if (WHO[n.stage]) sound.play('door'); await W.arrive(WHO[n.stage] || null); if (closed) return; }
+    const s = STAGE[n.stage]; setPhase(n.stage); s();
+  }
+  /* something was chosen: keep it, then go on */
+  function did(name = 'tap', i) { sound.play(name, i); settle(); }
+  /* the same stop, again: something on its sheet has changed */
+  const again = () => STAGE[n.stage]();
+  async function off() { setPhase('act'); $('panel').hidden = true; page.layout(); await W.goOn(); }
+  const next = () => { $('panel').hidden = true; page.layout(); stop(); };
+  /* something new in the bag, or on Timmy: he holds it up */
+  async function got() { setPhase('act'); $('panel').hidden = true; page.layout(); sound.play('built'); await W.got(); stop(); }
+  const STAGE = {
+    path() { now = screens.map(page, n, { text: lesson('path') || (n.path.stops.flat().some(s => s.kind === 'tough') ? lesson('tough') : ''), onGo: async k => { if (phase !== 'path') return; nights.go(n, k); did(); await off(); stop({ came: true }); } }); },
+    pick() {
+      screens.pick(page, n, { text: lesson('pick'), title: 'Take one with you', onTake: k => { if (phase !== 'pick') return; nights.take(n, k); did('card'); if (k === null) next(); else got(); }, onReroll: () => { nights.reroll(n); did('deal'); again(); } });
+    },
+    charm() { screens.charm(page, n, { text: lesson('charm'), onTake: k => { if (phase !== 'charm') return; nights.wear(n, k); did('card'); if (k === null) next(); else got(); } }); },
+    camp() {
+      const trial = JSON.parse(JSON.stringify(n)), heal = nights.camp(trial, 'rest').hp - n.hp;
+      screens.camp(page, n, { text: lesson('camp'), heal,
+        onRest: async () => { if (phase !== 'camp') return; nights.camp(n, 'rest'); did(); setPhase('act'); $('panel').hidden = true; page.layout(); await W.sleep(); if (heal) page.popup(W.timPos(2.2), `+${heal}`, 'heal'); sound.play('mirror'); await W.wait(400); stop(); },
+        onPolish: () => { sound.play('tap'); screens.choose(page, n, { title: 'Polish which one?', line: 'It stays better for the rest of tonight.', act: 'Polish it', better: true, back: 'Back', onBack: again, onTake: u => { if (phase !== 'camp') return; nights.camp(n, 'polish', u); did('card'); got(); } }); },
+        onClean: () => { sound.play('tap'); screens.choose(page, n, { title: 'Leave which one?', line: 'It stays behind for the rest of tonight.', act: 'Leave it here', back: 'Back', onBack: again, onTake: u => { nights.camp(n, 'clean', u); did('card'); again(); } }); } });
+    },
+    peddler() {
+      screens.peddler(page, n, { text: lesson('peddler'), money: nights.money(n), onBuy: k => { nights.buy(n, k); did('coin', k); W.cheer(1); again(); },
+        onSell: () => { sound.play('tap'); screens.choose(page, n, { title: 'Take which one?', line: 'The snail keeps it for the rest of tonight.', act: `Hand it over for $${n.shop.remove}`, back: 'Back', onBack: again, onTake: u => { nights.sell(n, u); did('coin'); again(); } }); },
+        onLeave: () => { if (phase !== 'peddler') return; nights.leave(n); did(); next(); } });
+    },
+    encounter() {
+      const m = n.meeting, met = before => { did('card'); if (n.meeting && (n.meeting.owes || n.meeting.asked)) return again(); if (n.hp > before) page.popup(W.timPos(2.2), `+${n.hp - before}`, 'heal'); got(); };
+      if (m.owes) return screens.choose(page, n, { title: m.owes.remove ? 'Leave which one?' : 'Which one?', line: m.owes.remove ? m.owes.instrument ? 'Hand one over, and pick a better one.' : 'It stays behind for the rest of tonight.' : 'It stays better for the rest of tonight.', act: m.owes.remove ? 'Hand it over' : 'Polish it', better: !m.owes.remove, back: 'Never mind', onBack: () => { nights.offer(n, null); did(); next(); }, onTake: u => { if (phase !== 'encounter') return; nights.offer(n, u); met(n.hp); } });
+      if (m.asked) return riddle();
+      screens.encounter(page, n, { text: '', onMeet: k => { if (phase !== 'encounter') return; const hp = n.hp; nights.meet(n, k); met(hp); }, onLeave: () => { if (phase !== 'encounter') return; nights.leave(n); did(); next(); } });
+    },
+  };
+  /* someone on the way down asks one */
+  function riddle() {
+    if (!cur) { readPlan(); cur = queue.next(Q, context()); if (!cur) return none(); queue.asked(Q, cur); keep(); }
+    now = sheet.ask(page, engine, { q: cur.q, riddle: true, line: 'The mushroom picker’s riddle', onPick: () => sound.play('pick'), onLock: answered }); setPhase('question');
+    function answered(sure, pick, shown) {
+      if (phase !== 'question') return; setPhase('verdict'); const { q } = cur, ok = record(false, pick), was = nights.money(n); nights.reply(n, ok); cur = null; settle(); sound.play(ok ? 'right' : 'wrong'); if (ok) W.cheer(2); else W.flinch();
+      sheet.tell(page, engine, { q, pick, shown, ok, sure: false, head: ok ? 'Right!' : 'Not this time', sub: ok ? 'A charm for you.' : `$${nights.money(n) - was} for trying.`, to: 'Carry on', onDone: next });
+    }
+  }
+  /* the pay, and what the night brought */
+  function ending() {
+    $('hud').hidden = $('play').hidden = true; const won = e, day = save.fights > 1;
+    screens.pay(page, sound, { e, n, missed, to: day ? 'Go to your practice' : 'On to the next night', onDone: () => { if (phase !== 'end' || e !== won) return; if (day) practice(); else lobby(); } }); setPhase('end');
+  }
+
+  /* ---------- before and after a night ---------- */
+  /* what tonight will be. The same until it's begun, however often it's looked at */
+  function plan() {
+    const night = save.fights + 1, teach = night > 10 ? 0 : night, far = save.far(TALE), story = night > 1 && far < 3 ? far + 1 : 0, moods = Object.keys(MOODS).filter(k => k !== 'friends');      // Old friends wait for the helpers (DP-10)
+    return { night, teach, story, mood: night > 1 && !story && taught(teach, 'mood') ? moods[(night * 7 + 3) % moods.length] : null, kits: far > 2 && taught(teach, 'kit') ? ['student', 'hygienist'] : null, solace: save.solace && taught(teach, 'charm') };
+  }
+  const pool = () => Object.keys(DEF).filter(id => DEF[id][0].first || save.has('tool:' + id));
   let shown = '';
-  const looks = () => JSON.stringify([save.tonight, save.money, save.level, save.rooms, save.fights > 0]);
-  /* another device had played on: what's on screen between fights says so. A fight being played stays as it is */
+  const looks = () => JSON.stringify([save.tonight, save.money, save.level, save.rooms, save.fights]);
+  /* another device had played on: what's on screen between nights says so. A night being played stays as it is */
   function refresh() { if (closed || shown === looks()) return; if (phase === 'title') lobby(); else if (phase === 'practice') practice(true); }
   function lobby() {
-    S = null; cur = null; shown = looks(); $('hud').hidden = $('intent').hidden = true; W.scene('fight'); W.reset(); W.setPlates(0); W.dose(0);
+    n = S = cur = e = now = later = null; shown = looks(); $('hud').hidden = $('play').hidden = true; page.quiet(); W.scene('fight'); W.reset();
     const was = tonight.unpack(save.tonight); if (!was && save.tonight) save.night(null);
-    if (was) screens.resume(page, was, { onCarry: () => carry(was), onEnd: () => { save.night(null); sync.soon(); sound.play('tap'); lobby(); } }); else
-    screens.door(page, W.art, save, { onPick: begin, onPractice: () => practice() }); setPhase('title');
+    if (was) screens.resume(page, was.night, save.fights, was.given, { onCarry: () => carry(was), onEnd: () => { save.night(null); sync.soon(); sound.play('tap'); lobby(); } });
+    else { const t = plan(); number = t.teach; t.lessons = { mood: t.mood ? lesson('mood') : '', kit: t.kits ? lesson('kit') : '' }; screens.tonight(page, save, t, { onGo: kit => begin(t, kit), onPractice: save.fights > 1 ? () => practice() : null }); }
+    setPhase('title');
   }
-  async function begin(charm) {
-    if (phase !== 'title') return; sound.start(); sound.play('card'); sound.song('pocket'); $('panel').hidden = true;
-    S = rules.create({ seed: Math.floor(Math.random() * 1e9), charms: [charm], rooms: save.rooms, level: save.level }); save.began();
-    const A = engine.state.arcade; if (A && A.plays) { A.plays[ID] = (A.plays[ID] || 0) + 1; engine.save(); }
-    night = queue.start(); missed = []; paid = null; given = 0; done = false; cur = null; keep(); await walkIn(); nextQuestion();
+  const music = () => { sound.start(); sound.play('card'); sound.song('pocket'); $('panel').hidden = true; };
+  async function begin(t, kit) {
+    if (phase !== 'title') return; music(); e = null;
+    n = nights.create({ seed: Math.floor(Math.random() * 1e9), region: REGION, story: t.story, kit, mood: t.mood, rooms: Object.fromEntries(save.rooms.map(r => [r, 1])), pool: pool(), solace: t.solace, teach: t.teach });
+    if (t.solace) save.setSolace(false); save.began(); number = save.fights; const A = engine.state.arcade; if (A && A.plays) { A.plays[ID] = (A.plays[ID] || 0) + 1; engine.save(); }
+    Q = queue.start(); missed = []; given = 0; cur = null; if (t.teach === 1) nights.go(n, 0);      // the first night has no path: one germ, and that's the night
+    settle(); setPhase('act'); page.layout(); if (n.stage === 'fight') return stop(); stop({ came: true });
   }
-  /* a fight from the save: the same foe, the same hand, the same question */
-  async function carry(was) {
-    if (phase !== 'title') return; sound.start(); sound.play('card'); sound.song('pocket'); $('panel').hidden = true;
-    ({ fight: S, night, given } = was); done = false; paid = rules.pay(S); missed = was.missed.map(i => bank.byId.get(i)).filter(Boolean); coached = true; await walkIn();
-    if (closed) return; if (S.phase === 'play') { $('play').hidden = false; $('hint').textContent = ''; setPhase('play'); intent(); return hand.deal(S); }
-    const q = was.asked && bank.byId.get(was.asked.id); if (!q) return nextQuestion();      // between questions, or it left the bank since
-    cur = { ...was.asked, q }; showQuestion();
-  }
-  async function walkIn() {
-    const f = S.foes[0]; ready = null; readPlan(); show = { hp: S.hp, foe: f.hp, tartar: f.tartar, block: S.block, dose: f.dose, numb: !!f.numb, rage: f.raged }; W.dose(0); W.setPlates(0); $('foeName').textContent = S.foes[0].name; $('hud').hidden = false; page.hud(show, S);
-    setPhase('act'); page.el.focus(); sound.play('growl', true, 1.1); await W.enter(); W.setPlates(f.tartar); if (f.tartar) sound.play('rock'); W.dose(f.dose); W.carry(f.raged, f.numb); if (f.raged) sound.heat(1); if (S.block) W.block(true); await W.wait(350);
-  }
-  /* after every action: what the answers earned goes in the save as it's earned, and so does the fight, so closing the page then
-     loses nothing. A fight that's over is gone from the save before it's acted out */
-  function settle() {
-    if (!S || done) return; paid = rules.pay(S); save.earn(paid.total - given); given = paid.total; done = !!S.over;
-    if (!done) return keep(); save.night(null);
-    if (S.over === 'win') { save.won(); const A = engine.state.arcade; if (A && A.best) { A.best[ID] = Math.max(A.best[ID] || 0, save.wins); engine.save(); } }
-    sync.soon();
-  }
-  let ending = false;
-  async function finish() {
-    if (ending) return; ending = true; setPhase('act'); $('intent').hidden = $('play').hidden = $('panel').hidden = true; page.layout(); const win = S.over === 'win';
-    if (win) { sound.duck(4200); sound.play('swell'); sound.play('boom', 0, 1.1); setTimeout(() => page.shout('Pocket cleared!', 'gold'), 1700); await W.foeDies(); } else { sound.duck(3000); sound.play('lose'); await W.timmyFalls(); await W.wait(400); }
-    $('hud').hidden = true; const go = save.wins > 0 || save.money >= Math.min(...Object.values(ROOMS).map(r => r.cost));
-    screens.pay(page, sound, { S, lines: paid.lines, total: paid.total, missed, to: go ? 'Go to your practice' : 'Try again', onDone: () => go ? practice() : lobby() }); setPhase('end'); ending = false;
+  /* a night from the save: the same stop, and in a fight the same foes, the same hand, the same question */
+  function carry(was) {
+    if (phase !== 'title') return; music(); ({ night: n, q: Q, given } = was); e = null; number = save.fights; missed = was.missed.map(i => bank.byId.get(i)).filter(Boolean); coached = true;
+    const q = was.asked && bank.byId.get(was.asked.id); cur = q ? { ...was.asked, q } : null; stop({ back: true });      // no question: it was between two, or that one left the bank since
   }
 
   /* ---------- the practice ---------- */
   function practice(still) {
-    S = null; shown = looks(); $('hud').hidden = $('intent').hidden = true; if (!still) { W.scene('practice'); W.showRooms(save.rooms); sound.start(); sound.song('practice'); sound.play('door'); }
-    screens.practice(page, W.art, save, {
+    n = S = e = now = null; number = save.fights > 10 ? 0 : save.fights; shown = looks(); $('hud').hidden = $('play').hidden = true; page.quiet(); if (!still) { W.scene('practice'); W.showRooms(save.rooms); sound.start(); sound.song('practice'); sound.play('door'); }
+    screens.practice(page, W.art, save, { text: save.has('seen:room') ? '' : LESSONS.room.text,
       onBuild: build, onNext: () => { sound.play('tap'); sound.song(null); lobby(); },
       onErase: () => { save.erase(); sync.soon(); sound.song(null); lobby(); },
-    }); setPhase('practice');
+    }); save.mark('seen:room'); setPhase('practice');
   }
   async function build(k) {
     if (phase !== 'practice' || !save.buy(k)) return; sync.soon(); setPhase('act'); sound.play('coin', 3); $('panel').hidden = true; page.layout();
@@ -1945,27 +2646,34 @@ module.exports = function open(root, engine, url) {
   /* ---------- buttons and keys ---------- */
   const drawMute = () => { $('mute').innerHTML = icon(save.sound ? 'on' : 'off'); $('mute').setAttribute('aria-pressed', save.sound); }; drawMute();
   $('mute').onclick = () => { save.setSound(!save.sound); sound.start(); sound.mute(!save.sound); drawMute(); };
-  $('helpBtn').onclick = () => $('help').showModal(); $('helpClose').onclick = () => $('help').close(); $('end').onclick = endTurn;
+  /* from its top: the button it would open on is at the end */
+  const dialog = id => { $(id).showModal(); $(id).scrollTop = 0; };
+  $('helpBtn').onclick = () => dialog('help'); $('helpClose').onclick = () => $('help').close(); $('end').onclick = endTurn; page.onAim = aim;
+  $('bagBtn').onclick = () => { $('bagIn').innerHTML = screens.bag(n, number, given); dialog('bag'); }; $('bagClose').onclick = () => $('bag').close();
+  $('aboutBtn').onclick = () => { if (!S) return; $('aboutIn').innerHTML = screens.about(S.foes[scene.show.at]); dialog('about'); }; $('aboutClose').onclick = () => $('about').close();
   /* a [data-back] tap is the hub's: it closes the game and shows the arcade again */
   const back = () => { const b = document.createElement('button'); b.setAttribute('data-back', ''); b.hidden = true; page.el.append(b); b.click(); };
-  const leave = () => { if (!S || S.over) back(); else $('leave').showModal(); };
+  const leave = () => { if (!n || e) back(); else $('leave').showModal(); };
   $('exit').onclick = leave; $('stay').onclick = () => $('leave').close();
-  function keys(e) {
-    if (closed || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || page.el.querySelector('dialog[open]')) return;
-    const t = e.target, mine = page.el.contains(t) || t === document.body || t === document.documentElement; if (!mine || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
-    if (e.key === 'Tab') return trap(e); if (e.repeat) return;
-    const k = e.key.toLowerCase(), n = +k; let used = true;
+  function keys(ev) {
+    if (closed || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.altKey || page.el.querySelector('dialog[open]')) return;
+    const t = ev.target, mine = page.el.contains(t) || t === document.body || t === document.documentElement; if (!mine || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    if (ev.key === 'Tab') return trap(ev); if (ev.repeat) return;
+    const k = ev.key.toLowerCase(), d = +k; let used = true;
     if (k === 'escape') leave();
-    else if (phase === 'question' && n >= 1 && n <= 5) sheetUp.pick(n - 1); else if (phase === 'question' && k === 's') sheetUp.lock(true); else if (phase === 'question' && k === 'n') sheetUp.lock(false);
-    else if (phase === 'play' && n >= 1 && n <= 8) playCard(n - 1); else if (phase === 'play' && k === 'e') endTurn();
+    else if (phase === 'question' && d >= 1 && d <= 5) now.pick(d - 1); else if (phase === 'question' && k === 's') now.lock(true); else if (phase === 'question' && k === 'n') now.lock(false);
+    else if (phase === 'play' && d >= 1 && d <= 9) { if (S.choose) takeOne(d - 1); else playCard(d - 1); } else if (phase === 'play' && k === 'e') endTurn();
+    else if (['play', 'question'].includes(phase) && /^arrow(left|right)$/.test(k) && page.up().length > 1) point(k === 'arrowleft' ? -1 : 1);
+    else if (phase === 'path' && /^arrow(left|right)$/.test(k)) now.step(k === 'arrowleft' ? -1 : 1);
+    else if (d >= 1 && d <= 9 && ['pick', 'charm', 'camp', 'peddler', 'encounter'].includes(phase) && page.all('#dp-panel :is(.dp-big,.dp-slot)')[d - 1]) page.all('#dp-panel :is(.dp-big,.dp-slot)')[d - 1].click();
     else if (k === 'enter' && !(t.closest && t.closest('button,summary,a')) && !$('panel').hidden && page.el.querySelector('#dp-panel .dp-go')) page.el.querySelector('#dp-panel .dp-go').click();
     else used = false;
-    if (used) { e.preventDefault(); e.stopPropagation(); }
+    if (used) { ev.preventDefault(); ev.stopPropagation(); }
   }
   /* the hub's page is still behind the game: Tab goes round inside it */
-  function trap(e) {
+  function trap(ev) {
     const f = page.all('button:not(:disabled),summary,a[href]').filter(b => b.getClientRects().length); if (!f.length) return;
-    const at = f.indexOf(document.activeElement); if (e.shiftKey ? at <= 0 : at === f.length - 1 || !page.el.contains(document.activeElement)) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+    const at = f.indexOf(document.activeElement); if (ev.shiftKey ? at <= 0 : at === f.length - 1 || !page.el.contains(document.activeElement)) { ev.preventDefault(); f[ev.shiftKey ? f.length - 1 : 0].focus(); }
   }
   document.addEventListener('keydown', keys, true);
   const seen = () => { if (document.hidden) sync.leave(); else sync.back(); };
@@ -1976,7 +2684,7 @@ module.exports = function open(root, engine, url) {
     page.close(); sound.close(); if (W) W.close();
   }
   function stuck(text) {
-    S = null; if (W) W.close(); sound.song(null); const l = $('load') || document.createElement('div'); l.id = 'dp-load'; l.className = ''; l.innerHTML = '<div><p></p><button type="button" class="dp-go" data-back>Back to the arcade</button></div>'; l.querySelector('p').textContent = text; page.el.append(l); setPhase('stuck'); l.querySelector('button').focus();
+    n = S = null; if (W) W.close(); sound.song(null); const l = $('load') || document.createElement('div'); l.id = 'dp-load'; l.className = ''; l.innerHTML = '<div><p></p><button type="button" class="dp-go" data-back>Back to the arcade</button></div>'; l.querySelector('p').textContent = text; page.el.append(l); setPhase('stuck'); l.querySelector('button').focus();
   }
 
   (async () => {
@@ -1986,14 +2694,15 @@ module.exports = function open(root, engine, url) {
     let pictures = true; try { await engine.figures(); } catch (e) { pictures = false; }
     if (closed) return; bank = bankOf.make(engine.questions, pictures);
     try {
-      const w = await world({ canvas: $('view'), root: page.el, url, tools: TOOL_ART, gone: () => closed, onLost: () => stuck('The graphics stopped on this device. Your answers and money are saved. Open the game again to carry on.') });
+      const w = await world({ canvas: $('view'), root: page.el, url, gone: () => closed, onLost: () => stuck('The graphics stopped on this device. Your answers and money are saved. Open the game again to carry on.') });
       if (closed) { w.close(); return; } W = w;
     } catch (e) { if (!closed) { console.error(e); stuck('The game couldn’t start in this browser. Try another browser or device. Your questions are all in the Question Bank.'); } return; }
-    page.world(W); hand = hands(page, W.art, sound, playCard); $('faceMe').src = W.art.timmy; $('faceFoe').src = W.art.germ; readPlan();
+    page.world(W); scene = acting(page, W, sound); hand = hands(page, sound, playCard, takeOne); $('faceMe').src = W.art.timmy; readPlan();
+    { const i = new Image(); i.src = url('icons.webp'); try { await i.decode(); } catch (e) { /* they come in when they come */ } if (closed) return; }
     lobby(); sync.start();
     const l = $('load'); l.classList.add('dp-off'); setTimeout(() => { if (phase !== 'stuck') l.remove(); }, 600);
   })();
-  return { close, get phase() { return phase; }, get fight() { return S; }, get question() { return cur && cur.q; }, get save() { return save; }, get world() { return W; } };
+  return { close, get phase() { return phase; }, get night() { return n; }, get fight() { return S; }, get ended() { return e; }, get question() { return cur && cur.q; }, get save() { return save; }, get world() { return W; } };
 };
 });
 window.BoardsPocket = require("main.js");

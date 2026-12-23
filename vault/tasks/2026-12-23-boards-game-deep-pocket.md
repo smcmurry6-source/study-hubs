@@ -56,14 +56,14 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Sam has played it and said what to keep and change ("I like it"; "Clinic looks good"; "1mb is good")
 - [x] Sam's call on the launch: "Boards hub should launch with the game", with all 8 regions finished
 - [x] The full plan, with Sam's answers
-- [ ] Night length: 14 to 18 questions in only a bit over half of cleared nights, against a target of 90% (DP-02). Play DP-04 and see if it
-      matters; if it does, the path has to be a fixed length
+- [ ] Night length: 14 to 18 questions in only a bit over half of cleared nights, against a target of 90% (DP-02). In DP-04 the middle night is about 10 to 15
+      minutes (worked out, not timed on a person: see the log). Sam's nights at the first ▲ say whether the long ones matter; if they do, the path has to be a fixed length
+- [ ] A finished night pays XP and the arcade's crowns, now that `migration_v110.sql` is applied (since DP-04 only its answers pay, as they always did)
 - [ ] Rooms at level 3 add about 13 points, against 8 planned (DP-08 or DP-20)
 - [x] `migration_v110.sql` applied (2026-12-23)
-- [ ] `migration_v111.sql` applied. Sam OK'd it on 2026-12-23; the connector's own confirmation question timed out, and nothing of it is live. Then append it to
-      `supabase/schema.sql` and take it out of `supabase/pending-migrations.txt`. It starts a pg_cron job, `sh-game`, every 5 minutes
-- [ ] v110's lines in `supabase/schema.sql` on `main` too (they're on `claude/boards-hub` only): until then a migration written from `main`'s copy of
-      `submit_arcade_score` or `sh_session_start` would undo it
+- [x] `migration_v111.sql` applied (2026-12-23, Sam in chat: "Merge the migration"), in `supabase/schema.sql` here; its job, `sh-game`, runs every 5 minutes
+- [ ] v110's and v111's lines in `supabase/schema.sql` on `main` too (they're on `claude/boards-hub` only): until then a migration written from `main`'s copy of
+      `submit_arcade_score` or `sh_session_start` would undo v110
 - [ ] The 22 briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
 - [ ] The boards hub live with the game
 
@@ -88,5 +88,9 @@ at the first unticked brief, on `claude/boards-hub`.
 - 2026-12-23: **DP-03 done**: a fight is saved after every action and picked up at the same moment, two devices' saves are put together, and the
   server (`migration_v111.sql`) is written and tested on a copy, not applied. The calls for the weekly challenge, class boss, visits and gifts wait for DP-19's page.
   Not tried on two real devices, which needs the migration. Sam asked that each session launch the next (BUILD.md).
+- 2026-12-23: **DP-04 done**: a whole night, from the path to the pay, with the first ten nights' teaching, resuming at any stop. The scenes between fights take about
+  4 seconds a question and the stops about 25 seconds a night in all (measured by script). With 25 to 45 seconds to read, answer and read why, and 8 to choose
+  instruments, the middle night (16 questions) is about 10 to 16 minutes; nobody has timed a real one. Looking at every screen at four sizes turned up, and fixed,
+  a full hand that hid the germs on a phone. Still not heard by anyone, nor tried on a real phone since DP-01.
 
 ## Outcome

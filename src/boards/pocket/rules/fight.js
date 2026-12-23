@@ -10,11 +10,11 @@ const HAND = 5, HOLD = 8, RUN = 4, ENERGY = 3, HEAL = { sure: 8, unsure: 1 }, BI
 const depthN = id => DEPTHS[DEPTHS.findIndex(d => d.id === id)].n;
 
 /* foes: [{ id, scale, pow, ... }]: a germ's id, how much of its health and strength it comes with, and anything to change on it */
-function create({ seed = 1, kit = null, charms = [], rooms = {}, depth = 0, mood = null, region = null, helper = null, level = 1, hp, max = 60, bag, tally = {}, coin = 0, stay = 0, foes = [{ ...GERM.FIRST }] } = {}) {
+function create({ seed = 1, kit = null, charms = [], rooms = {}, depth = 0, mood = null, region = null, helper = null, level = 1, hp, max = 60, bag, tally = {}, coin = 0, stay = 0, shy = false, foes = [{ ...GERM.FIRST }] } = {}) {
   if (Array.isArray(rooms)) rooms = Object.fromEntries(rooms.map(r => [r, 1]));
   const s = {
     seed: seed | 0, uid: 1000, kit, charms: charms.slice(), rooms: { ...rooms }, depth, mood, region, helper, level, turn: 1, phase: 'question', over: null, choose: null,
-    max, hp: hp || max, block: 0, energy: 0, streak: 0, charged: 0, exposed: 0, right: 0, asked: 0, best: 0, biggest: 0, dealt: 0, dealing: 0, stolen: 0, tips: 0, grew: 0, coin, stay, friends: [],
+    max, hp: hp || max, block: 0, energy: 0, streak: 0, charged: 0, exposed: 0, right: 0, asked: 0, best: 0, biggest: 0, dealt: 0, dealing: 0, stolen: 0, tips: 0, grew: 0, coin, stay, shy, friends: [],
     draw: [], hand: [], used: [], pile: [], sets: [], last: null, stuck: null, foes: [], target: 0, tally: { ...tally },
     keep: { bond: 0, spray: 0, etch: 0, linger: 0, thorns: 0, guard: 0, hold: 0 }, next: { draw: 0, energy: 0 },
     f: { abx: 0, uses: {}, missed: 0, hurt: 0, slip: 0, thrown: 0, less: 0, free: 0, echo: 0, given: 0 }, t: null,
@@ -165,6 +165,7 @@ function answer(s, correct, sure, { comeback = false, rushed = false } = {}) {
 }
 /* a small germ under a quarter health, and an answer you were sure of */
 function befriend(s, ev) {
+  if (s.shy) return;
   const f = alive(s).find(f => GERM.of(f.id).role === 'small' && f.hp < f.max / 4); if (!f) return;
   f.down = true; if (!s.friends.includes(f.id)) s.friends.push(f.id); ev.push({ k: 'friend', foe: s.foes.indexOf(f), id: f.id }); for (const o of alive(s)) hook(s, o, 'friend', ev);
 }
@@ -233,7 +234,7 @@ function endTurn(s) {
   const keep = has(s, 'glass') || s.keep.linger ? s.block : s.kit === 'guardian' ? Math.floor(s.block / 2) : 0; s.block = keep;
   s.keep = { ...s.keep, bond: 0, linger: 0, thorns: 0, guard: 0, hold: 0 }; if (!has(s, 'stars')) s.charged = 0; s.energy = 0; s.exposed = Math.max(0, s.exposed - 1); s.stuck = null; s.dealt = s.dealing; s.t = fresh(); s.turn++; s.phase = 'question';
   s.hand = stay; if (s.f.back) { s.hand.push(...s.f.back); s.f.back = null; } while (s.hand.length > limit(s)) s.used.push(s.hand.pop());
-  ev.push({ k: 'turn', turn: s.turn }); begin(s, ev); check(s, ev); return ev;
+  ev.push({ k: 'turn', turn: s.turn, block: s.block }); begin(s, ev); check(s, ev); return ev;
 }
 /* the start of a turn, before its question */
 function begin(s, ev) {
@@ -246,16 +247,16 @@ function begin(s, ev) {
 const guard0 = (s, n, ev) => { if (n) guard(s, n, ev, 'helper'); };
 /* a germ takes its turn */
 function act(s, f, ev) {
-  const i = s.foes.indexOf(f), m = intent(s, 0, i), hits = []; if (s.region === 'redline' && s.turn % 3 === 0 && m.dmg) m.dmg += 1; let stopped = 0;
+  const i = s.foes.indexOf(f), m = intent(s, 0, i), hits = [], up = []; if (s.region === 'redline' && s.turn % 3 === 0 && m.dmg) m.dmg += 1; let stopped = 0;
   for (let n = 0; n < m.hits && s.hp > 0; n++) {
     let d = m.dmg;
     if (!s.t.struck && sets(s, 'crown').length) d = Math.ceil(d / 2); s.t.struck = 1;
     if (!s.f.hurt && has(s, 'duck')) d = Math.ceil(d * num('duck')); if (!s.f.hurt) d = Math.max(0, d - helped(s, 'trep')); s.f.hurt = 1;
     if (!s.f.slip && d && d <= helped(s, 'bats')) { s.f.slip = 1; d = 0; }
-    const b = Math.min(s.block, d); s.block -= b; stopped += b; d -= b; const took = Math.min(s.hp, d); s.hp -= took; hits.push({ blocked: b, dmg: took, hp: s.hp, block: s.block }); stand(s, ev);
+    const b = Math.min(s.block, d); s.block -= b; stopped += b; d -= b; const took = Math.min(s.hp, d); s.hp -= took; hits.push({ blocked: b, dmg: took, hp: s.hp, block: s.block }); stand(s, up);
   }
   if (m.tartar) (m.share ? alive(s) : [f]).forEach(o => { o.tartar += m.tartar; });
-  ev.push({ k: 'foe', foe: i, move: m, hits, tartar: f.tartar }); if (f === alive(s)[0] && s.exposed) s.exposed = s.depth >= 8 ? s.exposed : 0; f.last = m; f.move++; f.numb = Math.max(0, f.numb - 1);
+  ev.push({ k: 'foe', foe: i, move: m, hits, tartar: f.tartar }, ...up); if (f === alive(s)[0] && s.exposed) s.exposed = s.depth >= 8 ? s.exposed : 0; f.last = m; f.move++; f.numb = Math.max(0, f.numb - 1);
   if (s.keep.thorns && stopped) wound(s, f, Math.min(stopped, s.keep.thorns), ev, { family: 'prevention' }); const zap = helped(s, 'wisp'); if (zap && hits.some(h => h.dmg)) wound(s, f, zap, ev);
   if (stopped && !f.down) hook(s, f, 'blocked', ev, stopped); if (s.hp > 0 && !f.down) hook(s, f, 'after', ev);
 }

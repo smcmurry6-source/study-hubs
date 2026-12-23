@@ -11,6 +11,7 @@ src/boards/pocket/
   ui/        sheets, hand, path, clinic panels, almanac. Real HTML over the canvas
   sound/     player, layers, mix
   save.js    one save, on the device and the server
+  act.js     acts out what the rules say happened
   main.js    ties them together, the hub's side of it
 tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, play.js (scripted player), sheet.js (contact sheets)
 ```
@@ -59,8 +60,8 @@ and is the same origin:
 
 ## Server
 
-One migration, `migration_v111.sql` (DP-03; **pending**), tested on a throwaway copy (`tools/release/pg.js`, its own
-suite is `tools/release/game.js`, and `rls.js` checks what is closed), applied late at night after Sam's "merge".
+One migration, `migration_v111.sql` (DP-03; applied 2026-12-23), tested on a throwaway copy (`tools/release/pg.js`, its own
+suite is `tools/release/game.js`, and `rls.js` checks what is closed).
 
 | Table | Holds | Size |
 |---|---|---|

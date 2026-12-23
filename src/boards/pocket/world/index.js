@@ -10,7 +10,7 @@ const sparks = require('./sparks.js'), burrow = require('./burrow.js'), clinic =
 module.exports = async function open(o) {
   const cv = o.canvas, root = o.root, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const V = { s: 3, ax: 160, ay: 160, x: 10, y: 0, ts: 3, tax: 160, tay: 160, tx: 10, ty: 0, dpr: 1, snap: true };
-  const w = { E: null, V, calm, area: null, pace: 1, stopT: 0, shakeK: 0, flash: 0, flashC: [1, .97, .85], ab: 0, punch: 0, time: 0 };
+  const w = { E: null, V, calm, area: null, pace: 1, stopT: 0, shakeK: 0, flash: 0, flashC: [1, .97, .85], ab: 0, punch: 0, time: 0, span: null };
   let mode = 'fight', last = 0, drawn = 0, owed = 0, tweens = [], raf = 0, closed = false, W = 1, H = 1;
   const ticks = [], timers = new Set(), art = {};
 
@@ -23,10 +23,10 @@ module.exports = async function open(o) {
   Object.assign(w, sparks(w));
 
   /* ---------- the camera ---------- */
-  function home() { if (mode === 'fight') { V.tx = 10; V.ty = 0; } else { V.tx = 30; V.ty = 34; } }
+  function home() { if (mode === 'fight') { V.tx = w.span ? w.span.x : 10; V.ty = 0; } else { V.tx = 30; V.ty = 34; } }
   function frameUp(hard) {
     const a = w.area || { x: 0, y: 0, w: W, h: H }, fight = mode === 'fight';
-    let s = fight ? Math.min(a.w / (a.w < 500 ? 212 : 238), a.h / 156) : Math.min(a.w / (a.w < 500 ? 300 : 326), a.h / 186);
+    let s = fight ? Math.min(a.w / ((a.w < 500 ? 212 : 238) + (w.span ? w.span.more : 0)), a.h / 156) : Math.min(a.w / (a.w < 500 ? 300 : 326), a.h / 186);
     s = clamp(s, fight ? 1.15 : .95, 3.4); if (!fight && V.close) s = Math.min(4, s * V.close); s = Math.max(s, W / 760);
     V.ts = s; V.tax = (a.x + a.w / 2) / s; V.tay = fight ? Math.min((a.y + a.h) / s - 17, (a.y + a.h / 2) / s + 66) : (a.y + a.h / 2) / s;
     if (hard) { V.s = V.ts; V.ax = V.tax; V.ay = V.tay; V.x = V.tx; V.y = V.ty; }
@@ -61,17 +61,15 @@ module.exports = async function open(o) {
     V.ax += rx + 1; V.ay += ry + 1; V.top = V.ay; w.E.begin(Math.ceil(W / V.s) + 3, Math.ceil(H / V.s) + 3);
     let env; if (mode === 'fight') env = B.drawFight(dt); else { const y = V.y; V.y = -y; env = K.drawPractice(dt); V.y = y; }
     [V.ax, V.ay, V.y] = k0;
-    const c = mode === 'fight' ? view({ x: (B.T.x + B.F.x) / 2 + 14, y: 40 }) : { x: V.ax * V.s, y: V.ay * V.s };
+    const c = mode === 'fight' ? view({ x: B.middle(), y: 40 }) : { x: V.ax * V.s, y: V.ay * V.s };
     w.E.end({ ...env, t: w.time, scale: V.s * V.dpr, ox: 1 + rx, oy: 1 + ry, zoom: 1 + w.punch, zx: c.x * V.dpr, zy: c.y * V.dpr, ab: w.ab, flash: calm ? 0 : w.flash, flashC: w.flashC });
     w.E.sent(now); for (const f of ticks) f();
   }
 
   const B = burrow(w), K = clinic(w);
   const api = {
-    art, reset: B.reset, enter: B.enter, carry: B.carry, attack: B.attack, throwTool: B.throwTool, guard: B.guard, gleam: B.gleam, beam: B.beam, cut: B.cut,
-    foeMove: B.foeMove, rage: B.rage, foeDies: B.foeDies, timmyFalls: B.timmyFalls, setPlates: B.setPlates, foePos: B.foePos, timPos: B.timPos,
-    poison: B.poison, cheer: B.cheer, flinch: B.flinch, roarSmall: B.roarSmall, block: B.block, dose: B.dose,
-    showRooms: K.showRooms, build: K.build, wait: w.wait, onresize: null,
+    art, ...B.api,
+    showRooms: K.showRooms, build: K.build, wait: w.wait, later: w.later, onresize: null,
     project: p => view(p), settle: p => view(p, true), free(r) { w.area = r; },
     scene(m) { if (m === mode) return; mode = m; w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
     tick(f) { ticks.push(f); }, setSpeed(s) { w.pace = s; },
@@ -84,12 +82,11 @@ module.exports = async function open(o) {
   w.E = await Engine(cv, ART, o.url, () => { if (!closed) o.onLost(); });
   if (o.gone && o.gone()) { api.close(); return api; }
   B.dress();
-  o.tools.forEach((k, i) => { if (k) art[k] = w.E.still('tools', i, { pad: 1 }); });
-  { const r = w.E.SPR.timA.f[0]; art.timmy = w.E.still('timA', 0, { crop: [Math.max(0, r[4] - 24), 1, 46, 38] }); const q = w.E.SPR.gerA.f[0]; art.germ = w.E.still('gerA', 0, { crop: [q[4] - 44, 22, 82, 68] }); }
+  { const r = w.E.SPR.timA.f[0]; art.timmy = w.E.still('timA', 0, { crop: [Math.max(0, r[4] - 24), 1, 46, 38] }); const q = w.E.SPR.gerA.f[0]; api.face = id => art['face:' + id] || (art['face:' + id] = w.E.still('gerA', 0, { crop: [q[4] - 44, 22, 82, 68], map: B.api.skin(id) })); }
   for (const [k, n, c] of [['steri', 'steri', [38, 26, 82, 70]], ['xray', 'xray', [34, 24, 82, 70]], ['pharmacy', 'pharm', [16, 6, 82, 70]]]) art[k] = w.E.still(n, 0, { crop: c, amb: .2, key: .72 });
   // the stage's own size, not the window's: opened from inside the hub, it isn't full height yet when this runs
   const sized = new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H || V.dpr !== Math.min(3, devicePixelRatio || 1)) resize(); });
-  resize(); B.reset(); sized.observe(root);
+  resize(); B.api.reset(); sized.observe(root);
   raf = requestAnimationFrame(t => { last = t; frame(t); });
   return api;
 };

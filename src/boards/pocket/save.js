@@ -6,8 +6,11 @@
      purse   { device: { n, earned, fights, wins } }   each device writes only its own line; the line with the higher n is the newer
      bought  { 'steri:1': 200 }                        each thing you own and what it cost. Money is what was earned less this,
                                                        so a room bought on two devices is paid for once
-     best    { level: 4 }                              only grows: the higher one
-     last    { night: { at, v }, sound: { at, v } }    the newest one
+     best    { level: 4, 'tool:hoe': 1 }               only grows: the higher one. tool: an instrument found; friend: nights a germ made
+                                                       friends; story: how far a region's story is; seen: a thing that has been
+                                                       explained (data/lessons.js)
+     last    { night: { at, v }, sound: { at, v } }    the newest one. night: the night in progress (rules/tonight.js); solace: the last
+                                                       night was lost, and the next starts with a charm
      born    { id: 0 }                                 which save this is, and how many times it was started over; linked devices
                                                        have both ids. A save from before a start-over loses to the one after it
                                                        (whole, so there the order can matter when three have been apart)
@@ -86,6 +89,9 @@ function open(store, now = Date.now) {
     get rooms() { return Object.keys(s.clinic.rooms).filter(r => Object.hasOwn(ROOMS, r)); }, get sound() { return get('sound', true) !== false; }, get tonight() { return get('night', null); },
     earn(n) { if (n) mine(p => { p.earned += n; }); }, began() { mine(p => { p.fights++; }); }, won() { mine((p, s) => { p.wins++; s.best.level++; }); },
     buy(room) { const k = room + ':1', c = ROOMS[room].cost; change(); if (s.bought[k] !== undefined || money(s) < c) return false; change(s => { s.bought[k] = c; }); return true; },
+    /* what only grows: is it there, how far it is, and more of it */
+    has(k) { return !!s.best[k]; }, far(k) { return s.best[k] || 0; }, mark(k, n = 1) { if (!(s.best[k] >= n)) change(s => { s.best[k] = Math.max(s.best[k] || 0, n); }); },
+    get solace() { return get('solace', false) === true; }, setSolace(on) { if (on !== (get('solace', false) === true)) last('solace', !!on); },
     setSound(on) { last('sound', !!on); }, night(v) { if (v || get('night', null)) last('night', v ? JSON.parse(JSON.stringify(v)) : null); },
     erase() { change(s => { const born = {}; for (const k in s.born) born[k] = s.born[k] + 1; Object.assign(s, blank(), { born }, s.last.sound ? { last: { sound: s.last.sound } } : {}); }); },
   };

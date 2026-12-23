@@ -1,42 +1,143 @@
-/* The sheets between fights: the patient at the door, the pay, and the practice. */
+/* The sheets of a night that aren't a question: who's at the door, the way down, what you pick up on it, the quiet stops and the pay;
+   and the practice by day. Each one is drawn from the night as it is and only says what was tapped. */
 'use strict';
-const { esc } = require('./kit.js'), CHARMS = require('../data/charms.js'), ROOMS = require('../data/rooms.js');
-const DOOR = ['loupes', 'razor', 'beam'];      // the charms with a picture so far; all forty come with the night (DP-05)
+const { esc, pic, count } = require('./kit.js'), { DEF, say } = require('../data/instruments.js'), CHARMS = require('../data/charms.js'), ROOMS = require('../data/rooms.js'), WORDS = require('../data/words.js');
+const TRADES = require('../data/encounters.js'), KITS = require('../data/kits.js'), MOODS = require('../data/moods.js'), GERM = require('../data/germs.js'), nights = require('../rules/night.js');
 
-function door(page, art, save, { onPick, onPractice }) {
-  const first = !save.fights;
-  const p = page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-logo"><span>Deep</span> <span>Pocket</span></h1><p class="dp-lead">A patient came in with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.</p>'
-    : `<h1 class="dp-h">Patient ${save.level}</h1><p class="dp-lead">Another deep pocket${save.level > 1 ? ', and this one is tougher' : ''}.${save.rooms.length ? ` Your practice helps: ${esc(save.rooms.map(r => ROOMS[r].name.toLowerCase()).join(', '))}.` : ''}</p>`}
-    <h2 class="dp-stem dp-ask">Pick one thing to bring</h2><div class="dp-cards3">${DOOR.map(k => [k, CHARMS[k]]).map(([k, r]) => `<button type="button" class="dp-big" data-charm="${k}"><div class="dp-pic"><img src="${art[k]}" alt=""></div><div><b>${esc(r.name)}</b><span>${esc(r.text)}</span></div></button>`).join('')}</div></div>${save.wins || save.money ? '<button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button>' : ''}`, first ? 'Deep Pocket' : 'Next patient');
-  p.querySelectorAll('[data-charm]').forEach(b => { b.onclick = () => onPick(b.dataset.charm); }); if (page.$('toPrac')) page.$('toPrac').onclick = onPractice;
+const def = c => DEF[c.id][c.up ? 1 : 0];
+/* one thing to tap: its picture, its name and its words. side: a price, or what it costs to play */
+const row = ({ at, art, name, text, side = '', cls = '', off = false, more = '' }) => `<button type="button" class="dp-big ${cls}" ${at} ${off ? 'disabled' : ''} ${more}><div class="dp-pic">${pic(art)}</div><div><b>${esc(name)}</b><span>${esc(text)}</span></div>${side}</button>`;
+const energy = n => `<div class="dp-e" role="img" aria-label="costs ${n} energy">${n}</div>`, price = n => `<div class="dp-price">$${n}</div>`;
+const list = rows => `<div class="dp-cards3">${rows.join('')}</div>`, lesson = t => t ? `<p class="dp-new"><b>New</b>${esc(t)}</p>` : '', lead = t => `<p class="dp-lead">${t}</p>`;
+const foot = (...b) => `<div class="dp-foot">${b.join('')}</div>`, go = (id, t, more = '') => `<button type="button" class="dp-go" id="dp-${id}" ${more}>${t}</button>`, plain = (id, t) => `<button type="button" class="dp-plain" id="dp-${id}">${t}</button>`;
+/* the special words in these, explained once under them */
+function gloss(texts) {
+  const all = texts.join(' '), on = Object.keys(WORDS).filter(w => new RegExp(`\\b${w}\\b`).test(all)); return on.length ? `<div class="dp-gloss">${on.map(w => `<p><b>${w}</b> ${WORDS[w]}</p>`).join('')}</div>` : '';
+}
+const health = n => `Timmy has ${n.hp} of ${n.max} health.`;
+/* a button that has to be tapped twice */
+const twice = (b, text, then) => { b.onclick = () => { if (b.dataset.sure) return then(); b.dataset.sure = 1; b.textContent = text; }; };
+const each = (p, key, f) => p.querySelectorAll(`[data-${key}]`).forEach(b => { b.onclick = () => f(b.dataset[key]); });
+
+/* ---------- tonight ---------- */
+const WHERE = [null, 'The upper path tonight. Old Calculus sits at the end of it, bigger than he should be.', 'Deeper down tonight. Old Calculus grew back, and he remembers you.', 'All the way to the bottom tonight, where the Red Complex lives: three of them, on one raft.'];
+/* t: tonight as main.js planned it */
+function tonight(page, save, t, { onGo, onPractice }) {
+  let kit = 'student'; const first = t.night === 1, mood = t.mood && MOODS[t.mood];
+  const p = page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-logo"><span>Deep</span> <span>Pocket</span></h1>' + lead('A patient came in with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.')
+    : `<h1 class="dp-h">Night ${t.night}</h1>` + lead(`Patient ${save.level} has a deep pocket in Gumwood. ${WHERE[t.story] || 'The Red Complex has grown back. It does that.'}`)}
+    ${t.solace ? '<p class="dp-box">Last night was rough. Someone left Timmy a charm.</p>' : ''}
+    ${mood ? `${lesson(t.lessons.mood)}<div class="dp-box"><b>Tonight: ${esc(mood.name)}</b><div>${esc(mood.text)}</div></div>` : ''}
+    ${t.kits ? `${lesson(t.lessons.kit)}<h2 class="dp-stem dp-ask" id="dp-kitH">Pack your bag</h2><div class="dp-cards3" role="group" aria-labelledby="dp-kitH">${t.kits.map(k => row({ at: `data-kit="${k}"`, art: KITS[k].bag[0], name: KITS[k].name, text: KITS[k].text, more: `aria-pressed="${k === kit}"` })).join('')}</div>` : ''}
+    ${save.rooms.length ? `<p class="dp-helps"><b>Your practice helps</b>${save.rooms.map(r => `<span>${esc(ROOMS[r].text)}</span>`).join('')}</p>` : ''}</div>
+    ${foot(go('down', first ? 'Send Timmy down' : 'Go down'), onPractice ? plain('toPrac', 'Back to the practice') : '')}`, first ? 'Deep Pocket' : 'Tonight');
+  each(p, 'kit', k => { kit = k; p.querySelectorAll('[data-kit]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kit === k)); }); page.$('down').onclick = () => onGo(kit); if (onPractice) page.$('toPrac').onclick = onPractice;
+}
+/* a night was left in the middle */
+function resume(page, night, number, given, { onCarry, onEnd }) {
+  const s = night.fight, on = s && s.foes.filter(f => !f.down).map(f => esc(f.name)), left = night.path.stops.length - 1 - night.at;
+  const where = s ? `Turn ${s.turn} against ${on.length > 1 ? on.slice(0, -1).join(', ') + ' and ' + on.at(-1) : on[0]}.` : night.at < 0 ? 'At the top of the path.' : left ? `${count(left, 'stop')} from the end of the path.` : 'At the end of the path.';
+  page.sheet(`<div class="dp-body"><h2>Timmy is right where you left him</h2>${lead(`Night ${number}. ${where} He has ${s ? s.hp : night.hp} of ${s ? s.max : night.max} health.${given ? ` You’ve earned $${given} so far.` : ''}`)}</div>
+    ${foot(go('carry', 'Carry on'), plain('give', 'End this night'))}`, 'Welcome back');
+  page.$('carry').onclick = onCarry; twice(page.$('give'), 'Tap again to end it. You keep what you’ve earned.', onEnd);
 }
 
-/* a fight was left in the middle */
-function resume(page, { fight, given }, { onCarry, onEnd }) {
-  const foe = fight.foes[0]; page.sheet(`<div class="dp-body"><h2>Timmy is right where you left him</h2><p class="dp-lead">Turn ${fight.turn} against ${esc(foe.name)}. Timmy has ${fight.hp} of ${fight.max} health, and it has ${foe.hp} of ${foe.max}.${given ? ` You’ve earned $${given} so far.` : ''}</p></div>
-    <div class="dp-foot"><button type="button" class="dp-go" id="dp-carry">Carry on</button><button type="button" class="dp-plain" id="dp-give">End this fight</button></div>`, 'Welcome back');
-  page.$('carry').onclick = onCarry;
-  page.$('give').onclick = e => { const b = e.currentTarget; if (b.dataset.sure) return onEnd(); b.dataset.sure = 1; b.textContent = 'Tap again to end it. You keep what you’ve earned.'; };
+/* ---------- the way down ---------- */
+const STOPS = {
+  germ: ['Germs', 'One, two or three of them. Clear them out and take an instrument.'], tough: ['A tough germ', 'Harder than the others, but it drops a charm.'], camp: ['Camp', 'Sleep to heal, or make an instrument better.'],
+  peddler: ['The peddler', 'Instruments and charms, for what you’ve earned tonight.'], encounter: ['Someone to meet', 'They’ll have something to offer.'], boss: ['The end of the path', 'Clear this one and the night is won.'],
+};
+const YOUR = { germ: 'Fight the germs', tough: 'Fight the tough germ', camp: 'Go to the camp', peddler: 'Visit the peddler', encounter: 'Go and say hello', boss: 'Face it' };
+function map(page, n, { text, onGo }) {
+  const stops = n.path.stops, ways = nights.ways(n), next = n.at + 1, H = stops.length, x = (i, k) => (k + .5) / stops[i].length * 100, y = i => (i + .5) / H * 100; let pickAt = null;
+  const line = (i, a, b, cls) => `<line x1="${x(i, a)}" y1="${y(i)}" x2="${x(i + 1, b)}" y2="${y(i + 1)}" class="${cls}"/>`, been = i => i >= 0 && i <= n.at ? n.trail[i] : -1;
+  const lines = stops.flatMap((st, i) => st.flatMap((s, a) => s.to.map(b => line(i, a, b, been(i) === a && been(i + 1) === b ? 'dp-been' : i === n.at && a === n.way ? 'dp-can' : i < n.at ? 'dp-past' : ''))));
+  const boss = GERM.GERMS[n.story === 1 || n.story === 2 ? GERM.byRegion(n.region, 'tough')[0] : GERM.byRegion(n.region, 'boss')[0]].name;
+  const stop = (s, i, k) => `<button type="button" class="dp-stop dp-${s.kind} ${i === next && ways.includes(k) ? 'dp-can' : i <= n.at ? k === been(i) ? 'dp-been' : 'dp-past' : ''}" data-stop="${i}:${k}" style="left:${x(i, k)}%;top:${y(i)}%" aria-label="${STOPS[s.kind][0]}, stop ${i + 1} of ${H}${i === next && ways.includes(k) ? ', you can go here next' : i <= n.at ? k === been(i) ? ', you were here' : ', behind you' : ''}${s.bleeding ? ', bleeding' : ''}" aria-pressed="false">${pic(s.kind)}${s.bleeding ? '<u></u>' : ''}</button>`;
+  const p = page.sheet(`<div class="dp-body dp-mapbody"><h2>${n.at < 0 ? 'The way down' : next === H - 1 ? 'The last stop' : 'Which way?'}</h2>${lesson(text)}<div class="dp-map" style="--rows:${H}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines.join('')}</svg>${stops.flatMap((st, i) => st.map((s, k) => stop(s, i, k))).join('')}</div></div>
+    <div class="dp-foot"><p class="dp-about" id="dp-stopSays" aria-live="polite"></p>${go('goThere', 'Go')}</div>`, 'The way down');
+  function show(i, k) {
+    const s = stops[i][k], can = i === next && ways.includes(k), [name, says] = STOPS[s.kind]; pickAt = can ? k : null; p.querySelectorAll('.dp-stop').forEach(b => b.setAttribute('aria-pressed', b.dataset.stop === `${i}:${k}`));
+    page.$('stopSays').innerHTML = `<b>${esc(s.kind === 'boss' ? boss : name)}</b> ${esc(says)}${s.bleeding ? ' It’s bleeding here: clear it, and it heals into flowers.' : ''}`; const b = page.$('goThere'); b.disabled = !can; b.textContent = can ? YOUR[s.kind] : i <= n.at ? 'You’re past that' : 'Not from here';
+  }
+  each(p, 'stop', v => show(...v.split(':').map(Number))); page.$('goThere').onclick = () => pickAt !== null && onGo(pickAt); show(next, ways[0]);
+  return { step(d) { const at = Math.max(0, ways.indexOf(pickAt)); const k = ways[(at + d + ways.length) % ways.length]; show(next, k); p.querySelector(`[data-stop="${next}:${k}"]`).focus({ preventScroll: true }); } };
 }
 
-/* missed: the questions missed in this fight; their cues are the hub's own */
-function pay(page, sound, { S, lines, total, missed, to, onDone }) {
-  const win = S.over === 'win', cues = missed.filter(q => q.cue);
-  page.sheet(`<div class="dp-body"><h2>${win ? 'The gums feel better' : 'Timmy needs a nap'}</h2><p class="dp-lead">${win ? `Cleared in ${S.turn} ${S.turn === 1 ? 'turn' : 'turns'} with ${S.hp} health left. Biggest hit: ${S.biggest}.` : `It had ${S.foes[0].hp} health left. You keep everything your answers earned.`}</p>
-    <div class="dp-pay">${lines.map(l => `<div><span>${esc(l[0])}</span><span>$${l[1]}</span></div>`).join('')}<div class="dp-sum"><span>Earned</span><span id="dp-sum" aria-label="$${total}">$0</span></div></div>
-    ${cues.length ? `<div class="dp-miss"><b>Worth remembering</b>${cues.map(q => `<p>${esc(q.cue)}</p>`).join('')}</div>` : ''}</div><div class="dp-foot"><button type="button" class="dp-go" id="dp-on">${esc(to)}</button></div>`, win ? 'Pocket cleared' : 'The end of the fight');
+/* ---------- what you pick up ---------- */
+function pick(page, n, { text, title, onTake, onReroll }) {
+  const p = page.sheet(`<div class="dp-body"><h2>${title}</h2>${lesson(text)}${list(n.offer.map((o, k) => row({ at: `data-take="${k}"`, art: o.id, name: def(o).name, text: say(o.id, o.up), side: energy(def(o).cost), cls: 'dp-' + def(o).family })))}${gloss(n.offer.map(o => say(o.id, o.up)))}</div>
+    ${foot(n.rolls > 0 ? plain('reroll', `See three others (${n.rolls} left)`) : '', plain('skip', 'Leave them all'))}`, title);
+  each(p, 'take', k => onTake(+k)); page.$('skip').onclick = () => onTake(null); if (n.rolls > 0) page.$('reroll').onclick = onReroll;
+}
+function charm(page, n, { text, onTake }) {
+  const p = page.sheet(`<div class="dp-body"><h2>${n.offer.length > 1 ? 'Pick a charm' : 'A charm'}</h2>${lesson(text)}${list(n.offer.map((id, k) => row({ at: `data-take="${k}"`, art: id, name: CHARMS[id].name, text: CHARMS[id].text, side: CHARMS[id].rare ? '<div class="dp-rare">Rare</div>' : '' })))}${gloss(n.offer.map(id => CHARMS[id].text))}</div>${foot(plain('skip', 'Leave it'))}`, 'Pick a charm');
+  each(p, 'take', k => onTake(+k)); page.$('skip').onclick = () => onTake(null);
+}
+/* the bag, the same ones together: [{ c, n }] */
+function kinds(bag) { const m = new Map(); bag.forEach(c => { const k = c.id + (c.up ? '+' : ''); if (m.has(k)) m.get(k).n++; else m.set(k, { c, n: 1 }); }); const f = ['scaling', 'handpiece', 'medicine', 'prevention', 'restoration']; return [...m.values()].sort((a, b) => f.indexOf(def(a.c).family) - f.indexOf(def(b.c).family) || (a.c.id < b.c.id ? -1 : 1)); }
+/* one of what's in the bag. better: it's to be upgraded, so it says what it would become. back: the way out, if there is one */
+function choose(page, n, { title, line, act, better, back, onTake, onBack }) {
+  const from = kinds(n.bag.filter(c => !better || !c.up)); let at = null;
+  const p = page.sheet(`<div class="dp-body"><h2>${esc(title)}</h2>${lead(esc(line))}<div class="dp-bag" role="group" aria-label="Your instruments">${from.map(({ c, n }, i) => `<button type="button" class="dp-slot dp-${def(c).family}" data-slot="${i}" aria-pressed="false" aria-label="${esc(def(c).name)}${n > 1 ? `, ${n} of them` : ''}"><div class="dp-pic">${pic(c.id)}</div>${n > 1 ? `<u>×${n}</u>` : ''}<span>${esc(def(c).name)}</span></button>`).join('')}</div></div>
+    <div class="dp-foot"><p class="dp-about" id="dp-slotSays" aria-live="polite">Tap one to see it.</p>${go('slotGo', esc(act), 'disabled')}${back ? plain('slotBack', esc(back)) : ''}</div>`, title);
+  each(p, 'slot', i => { const c = from[i].c; at = c.u; p.querySelectorAll('.dp-slot').forEach(b => b.setAttribute('aria-pressed', b.dataset.slot === i)); const d = DEF[c.id];
+    page.$('slotSays').innerHTML = better ? `<b>${esc(d[1].name)}</b> ${esc(say(c.id, 1))}${d[1].cost !== d[0].cost ? ` Costs ${d[1].cost}, not ${d[0].cost}.` : ''}` : `<b>${esc(def(c).name)}</b> ${esc(say(c.id, c.up))}`; page.$('slotGo').disabled = false; });
+  page.$('slotGo').onclick = () => at !== null && onTake(at); if (back) page.$('slotBack').onclick = onBack;
+}
+
+/* ---------- the quiet stops ---------- */
+function camp(page, n, { text, heal, onRest, onPolish, onClean }) {
+  const able = n.bag.some(c => !c.up), p = page.sheet(`<div class="dp-body"><h2>The Lamplighter’s camp</h2>${text ? lesson(text) : lead('There’s soup, and room by the fire.')}${list([
+    row({ at: 'data-camp="rest"', art: 'mittens', name: 'Sleep', text: heal ? `Heal ${heal}. ${health(n)}` : 'Timmy is at full health already.' }),
+    row({ at: 'data-camp="polish"', art: 'polisher', name: 'Polish an instrument', text: able ? 'Make one better for the rest of tonight.' : 'Every one is as good as it gets.', off: !able }),
+    ...(n.free && n.bag.length > 5 ? [row({ at: 'data-camp="clean"', art: 'lunchbox', name: 'Spring cleaning', text: 'Leave one instrument here for free. You can still sleep or polish.' })] : [])])}</div>`, 'Camp');
+  each(p, 'camp', k => ({ rest: onRest, polish: onPolish, clean: onClean })[k]());
+}
+function peddler(page, n, { text, money, onBuy, onSell, onLeave }) {
+  const s = n.shop, shut = s.gone || n.bag.length <= 5, p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>The peddler</h2><strong aria-label="$${money} tonight">$${money}</strong></div>${text ? lesson(text) : lead(money < 30 ? 'Come back when tonight has paid a little more.' : 'Everything on the shell is for sale.')}${list([
+    ...s.goods.map((g, k) => { const d = g.what === 'charm' ? { name: CHARMS[g.id].name, text: CHARMS[g.id].text } : { name: def(g).name, text: `${say(g.id, g.up)} Costs ${def(g).cost} energy.` }; return row({ at: `data-buy="${k}"`, art: g.id, ...d, side: g.sold ? '<div class="dp-price">Yours</div>' : price(g.price), cls: g.sold ? 'dp-built' : g.price > money ? 'dp-poor' : g.what === 'charm' ? '' : 'dp-' + def(g).family, off: g.sold || g.price > money }); }),
+    row({ at: 'data-sell', art: 'lunchbox', name: 'Take one off my hands', text: s.gone ? 'Done. The snail has it now.' : n.bag.length <= 5 ? 'You need every one you have.' : 'Leave one instrument behind, so the good ones turn up more often.', side: s.gone ? '' : price(s.remove), cls: s.gone ? 'dp-built' : s.remove > money || shut ? 'dp-poor' : '', off: shut || s.remove > money })])}</div>${foot(go('leaveShop', 'Carry on down'))}`, 'The peddler');
+  each(p, 'buy', k => onBuy(+k)); p.querySelector('[data-sell]').onclick = onSell; page.$('leaveShop').onclick = onLeave;
+}
+function encounter(page, n, { text, onMeet, onLeave }) {
+  const p = page.sheet(`<div class="dp-body"><h2>A mushroom picker</h2>${lesson(text)}${lead(`A lamp, a basket, and all night to talk. ${health(n)}`)}${list(n.meeting.from.map((id, k) => { const t = TRADES[id], can = nights.fair(n, id); return row({ at: `data-meet="${k}"`, art: t.pic, name: t.name, text: can ? t.text : t.text + ' You can’t spare that right now.', cls: can ? '' : 'dp-poor', off: !can }); }))}</div>${foot(plain('walkOn', 'Wave and walk on'))}`, 'Someone to meet');
+  each(p, 'meet', k => onMeet(+k)); page.$('walkOn').onclick = onLeave;
+}
+
+/* ---------- the end of a night ---------- */
+/* e: how it ended (main.js wrap). missed: the questions missed tonight; their cues are the hub's own */
+function pay(page, sound, { e, n, missed, to, onDone }) {
+  const cues = missed.filter(q => q.cue).slice(0, 6), more = [];
+  if (e.tool) more.push(row({ at: 'data-found', art: e.tool, name: DEF[e.tool][0].name, text: `${say(e.tool)} It can turn up from tomorrow night.`, side: '<div class="dp-rare">New</div>', cls: 'dp-show', off: true }));
+  const friends = e.friends.map(id => GERM.of(id).name), story = e.story === 3 ? 'Gumwood is clear. Flowers are coming up all the way down.' : e.story ? `Gumwood: ${e.story} of 3 paths clear.` : '';
+  page.sheet(`<div class="dp-body"><h2>${e.won ? 'The gums feel better' : 'Timmy needs a nap'}</h2>${lead(e.won ? `${n.right} of ${count(n.asked, 'question')} right, and home with ${n.hp} health.${story ? ' ' + story : ''}` : `${n.right} of ${count(n.asked, 'question')} right. You keep everything your answers earned, and tomorrow night Timmy sets out again.`)}
+    <div class="dp-pay">${e.pay.lines.map(l => `<div><span>${esc(l[0])}</span><span>${l[1] < 0 ? '−' : ''}$${Math.abs(l[1])}</span></div>`).join('')}<div class="dp-sum"><span>Earned</span><span id="dp-sum" aria-label="$${e.pay.total}">$0</span></div></div>
+    ${friends.length ? `<p class="dp-box"><b>${friends.join(' and ')} made friends with Timmy tonight.</b></p>` : ''}${more.length ? list(more) : ''}
+    ${cues.length ? `<div class="dp-miss"><b>Worth remembering</b>${cues.map(q => `<p>${esc(q.cue)}</p>`).join('')}</div>` : ''}</div>${foot(go('on', esc(to)))}`, e.won ? 'Pocket cleared' : 'The end of the night');
   page.$('on').onclick = onDone;
-  const el = page.$('sum'); let n = 0;
-  (function go() { if (!el.isConnected) return; const k = Math.min(1, ++n / 16); el.textContent = '$' + Math.round(total * k); if (n % 2) sound.play('coin', n >> 1); if (k < 1) setTimeout(go, 45); })();
+  const el = page.$('sum'); let k = 0;
+  (function tick() { if (!el.isConnected) return; const f = Math.min(1, ++k / 16); el.textContent = '$' + Math.round(e.pay.total * f); if (k % 2) sound.play('coin', k >> 1); if (f < 1) setTimeout(tick, 45); })();
 }
 
-function practice(page, art, save, { onBuild, onNext, onErase }) {
+/* ---------- two things to look at, any time ---------- */
+/* what's in the bag tonight */
+const bag = (n, number, money) => `<h2 id="dp-bagH">Your bag</h2><p class="dp-lead">Night ${number}, ${esc(KITS[n.kit].name.toLowerCase())}’s kit. ${esc(KITS[n.kit].text)} You’ve earned $${money} tonight.</p>${n.mood ? `<p class="dp-lead"><b>${esc(MOODS[n.mood].name)}.</b> ${esc(MOODS[n.mood].text)}</p>` : ''}
+  ${n.charms.length ? `<h3>Charms</h3><ul class="dp-lines">${n.charms.map(id => `<li>${pic(id)}<div><b>${esc(CHARMS[id].name)}</b> ${esc(CHARMS[id].text)}</div></li>`).join('')}</ul>` : ''}
+  <h3>${count(n.bag.length, 'instrument')}</h3><ul class="dp-lines">${kinds(n.bag).map(({ c, n }) => `<li>${pic(c.id)}<div><b>${esc(def(c).name)}${n > 1 ? ` ×${n}` : ''}</b> ${esc(say(c.id, c.up))} <i>Costs ${def(c).cost}.</i></div></li>`).join('')}</ul>`;
+/* a germ: its habit and its moves, which come round in order */
+function about(f) {
+  const g = GERM.of(f.id), habit = g.habit || GERM.of(g.of).habit, moves = f.moves || g.moves;
+  return `<h2 id="dp-aboutH">${esc(f.name)}</h2>${g.latin && f.name !== 'Gingivalis' ? `<p class="dp-latin"><i>${esc(g.latin)}</i></p>` : ''}<p class="dp-lead">${esc(habit)}</p><h3>Its moves, in order</h3><ol class="dp-moves">${moves.map((m, i) => `<li class="${i === f.move % moves.length ? 'dp-next' : ''}">${esc(m.name)}</li>`).join('')}</ol>`;
+}
+
+/* ---------- the practice ---------- */
+function practice(page, art, save, { text, onBuild, onNext, onErase }) {
   const all = Object.keys(ROOMS).every(k => save.rooms.includes(k)), can = Object.keys(ROOMS).some(k => !save.rooms.includes(k) && save.money >= ROOMS[k].cost);
   const line = all ? 'Every room so far is built. More are on the way.' : save.rooms.length ? 'Word is getting around. What’s next?' : can ? 'One chair, one cat, and a lot of snow. You can afford your first room.' : 'One chair, one cat, and a lot of snow. Clear a pocket to afford your first room.';
-  const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Your practice</h2><strong>$${save.money}</strong></div><p class="dp-lead">${line}</p>
+  const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Your practice</h2><strong>$${save.money}</strong></div><p class="dp-lead">${line}</p>${lesson(text)}
     <div class="dp-cards3">${Object.entries(ROOMS).map(([k, r]) => { const b = save.rooms.includes(k), ok = save.money >= r.cost; return `<button type="button" class="dp-big ${b ? 'dp-built' : ok ? '' : 'dp-poor'}" data-room="${k}" ${b || !ok ? 'disabled' : ''}><div class="dp-pic dp-room"><img src="${art[k]}" alt=""></div><div><b>${esc(r.name)}</b><span>${esc(r.text)}</span></div><div class="dp-price">${b ? 'Built' : '$' + r.cost}</div></button>`; }).join('')}</div></div>
-    <div class="dp-foot"><button type="button" class="dp-go" id="dp-next">See patient ${save.level}</button><button type="button" class="dp-plain" id="dp-erase">Start over from nothing</button></div>`, 'Your practice');
-  p.querySelectorAll('[data-room]').forEach(b => { b.onclick = () => onBuild(b.dataset.room); }); page.$('next').onclick = onNext;
-  page.$('erase').onclick = e => { const b = e.currentTarget; if (b.dataset.sure) return onErase(); b.dataset.sure = 1; b.textContent = 'Tap again to erase your money and rooms. Your answers stay.'; };
+    ${foot(go('next', `See patient ${save.level}`), plain('erase', 'Start over from nothing'))}`, 'Your practice');
+  each(p, 'room', onBuild); page.$('next').onclick = onNext; twice(page.$('erase'), 'Tap again to erase your money, rooms and finds. Your answers stay.', onErase);
 }
-module.exports = { door, resume, pay, practice };
+module.exports = { tonight, resume, map, pick, charm, choose, camp, peddler, encounter, pay, bag, about, practice };

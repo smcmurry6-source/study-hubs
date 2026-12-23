@@ -1,0 +1,101 @@
+/* Acts out what the rules say happened: each event becomes a movement, a sound and a number, in order. The rules are always ahead;
+   `show` is what's on the screen so far, and catches up when everything has been acted out. */
+'use strict';
+const F = require('./rules/fight.js'), GERM = require('./data/germs.js'), CHARMS = require('./data/charms.js'), { def } = require('./rules/verbs.js');
+/* the ones that say how a turn went; without any of them, drawing is the thing to show */
+const SEEN = new Set(['attack', 'block', 'numb', 'dose', 'set', 'loose', 'heal', 'hurt']);
+
+module.exports = function acting(page, W, sound) {
+  let S = null, show = null, boss = false, live = false, chain = Promise.resolve(), waiting = 0;
+  const shot = f => ({ hp: f.hp, tartar: f.tartar, dose: f.dose, numb: !!f.numb, rage: f.raged, loose: !!f.loose, gone: f.down });
+  const last = i => !!S.over && show.foes.every((f, k) => k === i || f.gone), draw = () => page.hud(show, S), at = (h, i) => W.foePos(h, i), aim = () => Math.max(0, S.foes.indexOf(F.aim(S)));
+  function sync() { show.foes = S.foes.map(shot); Object.assign(show, { hp: S.hp, block: S.block, at: aim(), sets: S.sets.map(def) }); W.aim(show.at); draw(); if (live && !S.over) intents(); }
+  function intents() {
+    page.intents(S.foes.map((f, i) => {
+      if (f.down || (show.foes[i] || {}).gone) return null; const n = F.sees(S, i);
+      return { name: f.name, calm: !!f.numb, moves: n ? Array.from({ length: n }, (_, k) => F.intent(S, k, i)) : [null] };
+    }), show.at);
+  }
+  /* one hit, as it lands */
+  function hit(h, crit, cls) {
+    const f = show.foes[h.foe]; f.hp = h.hp; if (h.tartar !== f.tartar) { f.tartar = h.tartar; W.setPlates(h.foe, h.tartar, true); sound.play('rock'); }
+    if (h.tar) page.popup(at(3.6, h.foe), h.tar, 'tar'); if (h.dmg) page.popup(at(2.9, h.foe), h.dmg, cls || (crit ? 'crit' : '')); if (!h.tar && !h.dmg) page.popup(at(3, h.foe), 'Dodged!', 'note');
+    if (h.foe === show.at) page.jolt('foe'); draw();
+  }
+  /* it isn't there any more: point at the next one */
+  function gone(i) { show.foes[i].gone = true; if (show.at === i) { const k = show.foes.findIndex(f => !f.gone); if (k > -1) { show.at = k; W.aim(k); } } draw(); if (live && !S.over) intents(); }
+  /* the last one is a bigger moment, and a boss the biggest */
+  function finale(i) {
+    if (!last(i)) return false; page.quiet(); sound.duck(boss ? 4200 : 2600); sound.play('swell'); if (boss) sound.play('boom', 0, 1.1);
+    W.later(() => { if (!boss) sound.play('built'); page.shout(boss ? 'Pocket cleared!' : 'Cleared!', 'gold'); }, boss ? 1300 : 900); return true;
+  }
+
+  const DO = {
+    async attack(e) { if (e.hits.length) await W.attack(e.card, e.hits, e.crit, h => { sound.play(e.family === 'handpiece' ? 'drill' : 'scaler', e.crit ? 1.5 : 1); if (e.crit) sound.play('crit'); hit(h, e.crit); }, e.family); },
+    async hurt(e) { sound.play('floss'); W.cut(e.foe); hit(e.hit); await W.wait(150); },
+    async floss(e) { await DO.hurt(e); },
+    async beam(e) { sound.play('beam'); page.shout('Three in a row!', 'gold'); await W.beam(e.foe, () => hit(e.hit, true)); },
+    async block(e) { sound.play('shield'); show.block = e.block; draw(); await W.guard(true); },
+    async heal(e) { show.hp = e.hp; sound.play('mirror'); page.popup(W.timPos(2.2), `+${e.n}`, 'heal'); draw(); await W.wait(180); },
+    async sting(e) { show.hp = e.hp; sound.play('hurt', e.n); W.flinch(); page.popup(W.timPos(2), e.n, 'me'); page.jolt('me'); draw(); await W.wait(260); },
+    async stand(e) { show.hp = e.hp; sound.play('built'); page.shout('Up again!', 'gold'); draw(); await W.got(); },
+    async loose(e) { show.foes[e.foe].loose = true; sound.play('mirror'); await W.gleam(); sound.play('floss'); W.cut(e.foe); page.popup(at(3.2, e.foe), 'Loose!', 'note'); draw(); await W.wait(160); },
+    async set() { show.sets = S.sets.map(def); sound.play('built'); draw(); await W.got(); },
+    async tick(e) { sound.play('dose'); await W.poison(e.foe, () => { show.foes[e.foe].dose = e.dose; W.dose(e.foe, e.dose); hit(e.hit, false, 'dose'); }); },
+    async rage(e) { const f = show.foes[e.foe]; sound.play('growl', true); sound.heat(1); page.shout('Now it’s grumpy!', 'hot'); f.rage = true; f.tartar = e.tartar; draw(); await W.rage(e.foe, e.tartar); },
+    async habit(e) {
+      while (show.foes.length < S.foes.length) { const f = S.foes[show.foes.length]; show.foes.push(shot(f)); W.join(f.id, e.foe); }
+      const f = show.foes[e.foe]; if ('hp' in e) f.hp = e.hp; if ('tartar' in e) { f.tartar = e.tartar; W.setPlates(e.foe, e.tartar, true); sound.play('rock'); }
+      page.popup(at(3.3, e.foe), e.money ? `Took $${e.money}` : e.note[0].toUpperCase() + e.note.slice(1), 'note'); draw(); await W.wait(320);
+    },
+    async down(e) { const end = finale(e.foe); if (!end) sound.play('numb'); gone(e.foe); await W.foeDies(e.foe, end); },
+    async left(e) { sound.play('growl'); gone(e.foe); await W.slipAway(e.foe); },
+    async friend(e) { const end = last(e.foe); page.quiet(); sound.play('built'); page.shout('A new friend!', 'gold'); gone(e.foe); await W.befriend(e.foe, end); },
+    async blown() { sound.play('throw'); page.popup(W.timPos(2.6), 'The wind took one', 'note'); await W.wait(200); },
+    async foe(e) {
+      page.quiet(); sound.play(e.move.id === 'spit' ? 'spit' : 'growl', e.move.big); const f = show.foes[e.foe];
+      await W.foeMove(e.foe, e.move, e.hits, (h, i) => {
+        if (e.move.id === 'spit' && i) sound.play('spit');
+        if (h.dmg) { sound.play('hurt', h.dmg); page.popup(W.timPos(2), h.dmg, 'me'); page.jolt('me'); }
+        if (h.blocked) { sound.play('clang'); page.popup(W.timPos(1.5), `Blocked ${h.blocked}`, 'blk'); }
+        show.hp = h.hp; show.block = h.block; if (!h.block) W.block(false); draw();
+      }, e.tartar);
+      f.tartar = e.tartar; f.numb = S.foes[e.foe].numb > 0;
+      if (e.move.share && e.move.tartar) show.foes.forEach((o, i) => { if (i !== e.foe && !o.gone) { o.tartar += e.move.tartar; W.setPlates(i, o.tartar, true); } });
+      draw();
+    },
+    async turn(e) { show.foes.forEach(f => { f.loose = false; }); show.block = e.block; W.block(!!e.block); draw(); },
+    async lose() { page.quiet(); sound.duck(3000); sound.play('lose'); await W.timmyFalls(); await W.wait(400); },
+  };
+  /* an instrument that reaches several germs at once is thrown once, and lands on them all */
+  async function thrown(list, again) {
+    const k = list[0].k, to = list.map(e => e.foe);
+    const land = () => { sound.play(k); list.forEach(e => { const f = show.foes[e.foe]; if (k === 'numb') f.numb = true; else { f.dose = e.dose; W.dose(e.foe, e.dose); } }); draw(); if (live && !S.over) intents(); };
+    if (again || !list[0].card || list[0].card === 'drip') { land(); to.forEach(i => page.popup(at(3, i), k === 'numb' ? 'Numb' : `Dose ${show.foes[i].dose}`, 'dose')); await W.wait(200); return; }
+    sound.play('throw'); await W.throwTool(k === 'numb' ? 'lido' : 'abx', to, land);
+  }
+  async function play(events) {
+    const plain = !events.some(e => SEEN.has(e.k)); let was = null;
+    for (let i = 0; i < events.length; i++) {
+      const e = events[i];
+      if (e.k === 'numb' || e.k === 'dose') {
+        const list = [e], more = () => events[i + 1] && events[i + 1].k === e.k && events[i + 1].card === e.card && !list.some(o => o.foe === events[i + 1].foe); while (more()) list.push(events[++i]);
+        await thrown(list, was === e.card); was = e.card;
+      } else if (e.k === 'draw') { if (plain && live && e.cards.length) { sound.play('mirror'); await W.gleam(); } } else if (DO[e.k]) await DO[e.k](e);
+    }
+    const up = show.foes.map((f, i) => f.gone ? '' : `${S.foes[i].name} has ${f.hp} health${f.tartar ? ` and ${f.tartar} tartar` : ''}. `).join('');
+    if (up && events.some(e => SEEN.has(e.k) || e.k === 'foe')) page.say(`${up}Timmy has ${show.hp}${show.block ? ` and ${show.block} Block` : ''}.`);
+  }
+  return {
+    get show() { return show; },
+    /* a fight as it stands now. end: it's the night's last */
+    begin(fight, end) { S = fight; boss = end; live = false; chain = Promise.resolve(); waiting = 0; show = { most: S.charms.includes('golden') ? CHARMS.golden.n : 4 }; sync(); },
+    act(events) { const s = S; waiting++; chain = chain.then(() => s === S && play(events)).then(() => { if (s === S && !--waiting) sync(); }); return chain; },
+    idle: () => chain, draw, intents,
+    /* it's the player's turn: what the germs mean to do is kept up to date over their heads */
+    turn(on) { live = on; if (on) intents(); },
+    aim(i) { if (!S.foes[i] || S.foes[i].down) return false; S.target = i; show.at = i; W.aim(i); draw(); intents(); return true; },
+    /* who's here, for the world: a tough germ or a boss stands bigger than the ones with it */
+    cast: () => S.foes.map(f => ({ id: f.id, big: GERM.of(f.id).role !== 'small' && !GERM.of(f.id).of, down: f.down })),
+  };
+};

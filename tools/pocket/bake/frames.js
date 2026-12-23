@@ -35,3 +35,6 @@ const M=o=>{const a=T({tool:-1,look:0,...o});a[18]=o.b||0;return a};
 const tw=b=>seq(6,k=>{const s=Math.sin(k*TAU);return M({b,l:Math.max(0,s)*1.2,r:Math.max(0,-s)*1.2,y:Math.abs(Math.cos(k*TAU))*2.4,sc:k*TAU,hr:[20,16,8+s*6],hl:[-20,16,8-s*6]})});
 exports.tims={walkF:tw(0),walkB:tw(1),idleF:[M({sq:.1}),M({sq:-.1,sc:2})],wave:[M({face:1,hr:[22,36,8],sc:1}),M({face:1,hr:[18,39,8],sc:2,y:1})],workB:[M({b:1,hr:[14,26,15],hl:[-14,24,15]}),M({b:1,hr:[14,23,15],hl:[-14,27,15],sc:2})]};
 exports.cat=[[0],[1.57],[3.14],[4.71]];
+/* a small germ, for two or three together: every pose the big one has, in fewer frames */
+exports.gerS={ gidle:gi({},6), gblink:[G({t:.6,lid:.85})], numb:gi({lid:.62,br:-.12,mo:.32,lx:.2,ly:-.35,w:.3},3), ...exports.gerB, ...exports.gerC, roar:exports.gerC.roar.filter((_,i)=>i%2===0) }; exports.gerS.ghurt=exports.gerS.hurt; delete exports.gerS.hurt;
+exports.quiet=seq(4,k=>[k*TAU]);

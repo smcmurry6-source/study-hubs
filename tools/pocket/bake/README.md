@@ -1,0 +1,19 @@
+# The sprite baker
+
+Every character, prop and place in Deep Pocket is a 3D model written in code (signed distance fields in the `.glsl` files), rendered
+here into pixel sprites that keep their depth, surface direction, material and glow. The game lights them as it runs
+([ART_AND_SOUND.md](../../../docs/boards/game/ART_AND_SOUND.md)). Needs Playwright's Chromium, Pillow and NumPy; nothing here runs in CI.
+
+| To change | Edit | Then |
+|---|---|---|
+| Timmy, a germ, what stands at a quiet stop | `timmy.glsl`, `germ.glsl`, `props.glsl`; poses in `frames.js` | `node full.js <job>,<job>`, `python3 pack.py pocket`, `python3 pack.py` |
+| Gumwood, the clinic | `env.glsl`, `clinic.glsl` | the same, with `burrow` or `clinic` |
+| Only colors | `mats.js` | `python3 pack.py` |
+| A small picture of an instrument, a charm or a stop | `icons.glsl`, a new one's name comes from `data/` | `node icons.js [icons3,...]`, `python3 icons.py --sheet out.png` to look at them |
+
+The jobs are listed in `full.js` and `icons.js`; run slow ones side by side. `pack.py` writes `hubs/boards/game/<sheet>.webp` and, with no
+name, `src/boards/pocket/world/atlas.js`. `icons.py` writes `hubs/boards/game/icons.webp` and `src/boards/pocket/data/pictures.js`. Then
+`node tools/build-boards.js`, and `node --test tools/ci/game-data.test.js` says which pictures are missing.
+
+**Raw renders go to `out/`, which git ignores,** all but the `.meta` files that say where each frame is. `pack.py pocket` and `icons.py` read
+every job of their sheet from there, so a fresh clone has to render them all once.

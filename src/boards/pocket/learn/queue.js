@@ -13,7 +13,7 @@
      home      the units that live in this region, with those that have no region yet
      random()  0 to 1 */
 'use strict';
-const SHARE = { review: .5, region: .4, weak: .1 }, RUN = 4, NEW_DAYS = 14, NEW_EXTRA = 2, SOON = 3;
+const SHARE = { review: .5, region: .4, weak: .1 }, RUN = 4, NEW_DAYS = 14, NEW_EXTRA = 2, SOON = 3, REST = 3;      // REST: a miss comes back three questions later at the soonest
 
 const start = ({ units = null } = {}) => ({ v: 1, units: units && units.length ? units.slice() : null, asked: [], misses: [], count: { review: 0, region: 0, weak: 0 }, extra: 0, unit: null, run: 0, concept: null });
 /* a night from a save: anything that doesn't read as one starts a new one */
@@ -84,7 +84,7 @@ function comeback(night, ctx) {
   const asked = new Set(night.asked), rnd = ctx.random || Math.random;
   for (const id of night.misses) {
     const was = ctx.bank.byId.get(id); if (!was) continue;            // retired since
-    if (night.asked[night.asked.length - 1] === id) continue;         // not straight after the miss
+    if (night.asked.length - night.asked.lastIndexOf(id) < REST) continue;      // time to forget it a little
     if (was.lec === night.unit && night.run >= RUN) continue;         // nor as a fifth in a row from one unit
     const twins = (ctx.bank.byConcept.get(was.concept) || []).filter(q => !asked.has(q.id)), alone = twins.filter(q => !q.case), from = alone.length ? alone : twins;
     return { q: from.length ? from[Math.floor(rnd() * from.length)] : was, why: 'comeback', comeback: true, of: id };
