@@ -1,7 +1,7 @@
 /* The sheets of a night that aren't a question: who's at the door, the way down, what you pick up on it, the quiet stops and the pay;
    and the practice by day. Each one is drawn from the night as it is and only says what was tapped. */
 'use strict';
-const { esc, pic, count } = require('./kit.js'), { DEF, say } = require('../data/instruments.js'), CHARMS = require('../data/charms.js'), ROOMS = require('../data/rooms.js'), WORDS = require('../data/words.js');
+const { esc, pic, count, apple } = require('./kit.js'), { DEF, say } = require('../data/instruments.js'), CHARMS = require('../data/charms.js'), ROOMS = require('../data/rooms.js'), WORDS = require('../data/words.js');
 const TRADES = require('../data/encounters.js'), KITS = require('../data/kits.js'), MOODS = require('../data/moods.js'), GERM = require('../data/germs.js'), { scene } = require('../data/scenes.js'), nights = require('../rules/night.js');
 
 const def = c => DEF[c.id][c.up ? 1 : 0];
@@ -15,7 +15,7 @@ function gloss(texts) {
   const all = texts.join(' '), on = Object.keys(WORDS).filter(w => new RegExp(`\\b${w}\\b`).test(all)); return on.length ? `<div class="dp-gloss">${on.map(w => `<p><b>${w}</b> ${WORDS[w]}</p>`).join('')}</div>` : '';
 }
 /* the button that starts something. The first time, it also says whether with sound: it's a tap that lets a browser play any */
-const start = (id, t, ask) => ask ? go(id, 'Play with sound') + plain('hush', 'Play quietly') : go(id, t);
+const start = (id, t, ask) => ask ? go(id, 'Play with sound' + (apple ? `<small>Turn off silent mode on your ${apple}</small>` : '')) + plain('hush', 'Play quietly') : go(id, t);
 const health = n => `Timmy has ${n.hp} of ${n.max} health.`;
 /* a button that has to be tapped twice */
 const twice = (b, text, then) => { b.onclick = () => { if (b.dataset.sure) return then(); b.dataset.sure = 1; b.textContent = text; }; };

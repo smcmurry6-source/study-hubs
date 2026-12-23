@@ -15,4 +15,6 @@ const at = new Map(PICTURES.names.map((n, i) => [n, [i % PICTURES.cols, Math.flo
 const pic = (name, more = '') => { const [x, y] = at.get(name); return `<i class="dp-ico ${more}" style="--x:${x};--y:${y}" aria-hidden="true"></i>`; };
 /* words you can count on: 1 day, 2 days */
 const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
-module.exports = { esc, pic, count, icon: k => pix(ICONS[k]), sheet: PICTURES };
+/* an iPhone's silent mode mutes the game too, so there the words say so. A newer iPad calls itself a Mac, one you can touch */
+const nav = typeof navigator === 'undefined' ? { userAgent: '' } : navigator, apple = (/iPhone|iPod|iPad/.exec(nav.userAgent) || [/Macintosh/.test(nav.userAgent) && nav.maxTouchPoints > 1 ? 'iPad' : ''])[0];
+module.exports = { apple, esc, pic, count, icon: k => pix(ICONS[k]), sheet: PICTURES };

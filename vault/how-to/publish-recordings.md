@@ -73,8 +73,7 @@ after it stops (archiving takes `video` out: [archived-hubs-drop-their-audio](..
 ## A hub's game
 
 Deep Pocket's sound (the boards hub, on `claude/boards-hub`) goes under `hubs/boards/game/`, named by `content/game.json`: `node tools/pocket/push.mjs`, after
-`python3 tools/pocket/music/render.py` ([its README](../../tools/pocket/music/README.md)). It works once the audio site takes game files
-([study-hubs-audio #3](https://github.com/smcmurry6-source/study-hubs-audio/pull/3), waiting for Sam's "merge").
+`python3 tools/pocket/music/render.py` ([its README](../../tools/pocket/music/README.md)).
 
 ## When something goes wrong
 

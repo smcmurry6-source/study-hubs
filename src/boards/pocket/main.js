@@ -5,7 +5,7 @@
    game (widget/hub.js needArcade): the questions, the question card and the one path an answer is recorded by. */
 'use strict';
 const world = require('./world/index.js'), player = require('./sound/player.js'), openPage = require('./ui/page.js'), acting = require('./act.js');
-const sheet = require('./ui/question.js'), hands = require('./ui/hand.js'), screens = require('./ui/screens.js'), { icon } = require('./ui/kit.js');
+const sheet = require('./ui/question.js'), hands = require('./ui/hand.js'), screens = require('./ui/screens.js'), { icon, apple } = require('./ui/kit.js');
 const rules = require('./rules/fight.js'), nights = require('./rules/night.js'), queue = require('./learn/queue.js'), bankOf = require('./learn/bank.js'), saves = require('./save.js'), tonight = require('./rules/tonight.js'), server = require('./server.js');
 const { DEF } = require('./data/instruments.js'), { LESSONS, taught, FOUND } = require('./data/lessons.js'), GERM = require('./data/germs.js'), MOODS = require('./data/moods.js'), ROOMS = require('./data/rooms.js'), { unitsOf, gaps } = require('./data/regions.js'), { scene: sceneOf } = require('./data/scenes.js'), { STORY, FACES } = require('./data/story.js'), { HEALED } = require('./world/looks.js');
 const ID = 'deep-pocket', REGION = 'gumwood', TALE = 'story:' + REGION, FLOWERS = 'flowers:' + REGION, PATIENT = STORY[REGION];
@@ -256,7 +256,11 @@ module.exports = function open(root, engine, url) {
   for (const k of ['music', 'effects']) { $(k).value = save.volume(k) * 100; $(k).oninput = () => sound.volume(k, $(k).value / 100); $(k).onchange = () => { save.setVolume(k, $(k).value / 100); sound.play('right', 1); }; }
   /* from its top: the button it would open on is at the end */
   const dialog = id => { $(id).showModal(); $(id).scrollTop = 0; };
-  $('helpBtn').onclick = () => dialog('help'); $('helpClose').onclick = () => $('help').close(); $('end').onclick = endTurn; page.onAim = aim;
+  /* why it's quiet, if it is: the game can't know about an iPhone's silent mode, only say so */
+  const DOING = { off: 'Sound is off. The speaker button at the top turns it on.', waiting: 'The sound starts with your next tap.', held: 'Your browser is holding the sound back. Tap anywhere to start it.', loading: 'Getting the sound…', lost: 'Some of the sound didn’t download. It keeps trying by itself.',
+    on: `Sound is playing. Hear nothing? ${apple ? `Turn off silent mode on your ${apple}, and turn` : 'Check that this tab isn’t muted, and turn'} the volume up.` };
+  const doing = () => { const t = DOING[sound.doing]; if ($('doing').textContent !== t) $('doing').textContent = t; if ($('help').open && !closed) setTimeout(doing, 500); };
+  $('helpBtn').onclick = () => { dialog('help'); if (sound.here) doing(); }; $('helpClose').onclick = () => $('help').close(); $('end').onclick = endTurn; page.onAim = aim;
   $('bagBtn').onclick = () => { $('bagIn').innerHTML = screens.bag(n, number, given); dialog('bag'); }; $('bagClose').onclick = () => $('bag').close();
   $('aboutBtn').onclick = () => { if (!S) return; $('aboutIn').innerHTML = screens.about(S.foes[scene.show.at]); dialog('about'); }; $('aboutClose').onclick = () => $('about').close();
   /* a [data-back] tap is the hub's: it closes the game and shows the arcade again */

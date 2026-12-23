@@ -42,9 +42,9 @@ and is the same origin:
 
 - `hubs/boards/game/<name>.<hash>.<webp|mp3|json>`, named by a committed `hubs/boards/content/game.json`, which `tools/build-boards.js` writes from `sound/files.js`.
   MP3, not M4A: every browser starts it at the same moment, near enough to measure, so the layers stay together.
-- The audio repo's `tools/publish.mjs` has to take that folder and prune it by `game.json`, as its `video/` folder works: [its pull request](https://github.com/smcmurry6-source/study-hubs-audio/pull/3)
-  waits for Sam's "merge". While the hub isn't on the live site, it reads `game.json` from `claude/boards-hub`.
-- **Turning the sound on:** once that has merged, `node tools/pocket/push.mjs` (rendered files first: `tools/pocket/music/README.md`) uploads it, waits, sets `up` in `files.js` and
+- The audio repo's `tools/publish.mjs` takes that folder and prunes it by `game.json`, as its `video/` folder works ([its pull request](https://github.com/smcmurry6-source/study-hubs-audio/pull/3),
+  merged 2026-12-23). While the hub isn't on the live site, it reads `game.json` from `claude/boards-hub`.
+- **After changing a sound:** render (`tools/pocket/music/README.md`), then `node tools/pocket/push.mjs` uploads what's new, waits, sets `up` in `files.js` and
   rebuilds. While `up` is false the game asks for no sound and shows no sound button. `window.DP_SOUND` points it elsewhere (the tests, Sam's play link).
 - **Only the sound is in `game.json` so far.** The picture sheets are still in this repo; moving them means naming both files of each there and in `world/`.
 - Files are named by their content, so they're cached for good and an update downloads only what changed.
