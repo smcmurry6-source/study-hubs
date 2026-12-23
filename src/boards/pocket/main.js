@@ -256,7 +256,7 @@ module.exports = function open(root, engine, url) {
       { id: 'tonight', name: was ? 'Carry on tonight' : 'Go down tonight', more: was ? `Night ${save.fights}, right where you left it` : [t.story ? PATIENT.name : `Patient ${save.level}`, 'Gumwood', t.mood && MOODS[t.mood].name].filter(Boolean).join(' · '), go: go(lobby) },
       ...(who ? [{ id: 'see', name: who.chair ? 'In the chair' : 'See a patient', more: who.chair ? `Carry on with ${who.chair.name}` : wait ? `${wait} waiting` : 'All seen today', n: who.chair ? 0 : wait, go: go(waiting) }] : []),
       { id: 'build', name: 'Build', more: !can.length ? 'All built' : some ? `${some} you can afford` : `Next: $${Math.min(...can.map(k => ROOMS[k].cost))}`, go: go(rooms) }]);
-    setPhase('home'); if (!still) greet(s);
+    setPhase('home'); view.show(); if (!still) greet(s);
   }
   /* the first visit of each season has one short look at the street. Nothing waits for it */
   function greet(s) { const k = 'season:' + s.name; if (save.far(k) >= s.year) return; save.mark(k, s.year); page.say(`It’s ${s.name} in Crown Harbor.`); page.shout(`It’s ${s.name}!`, 'gold'); W.glance(); }
@@ -268,7 +268,7 @@ module.exports = function open(root, engine, url) {
   function rooms() {
     stand(); W.wide(false); screens.rooms(page, W.art, save, { text: save.has('seen:room') ? '' : LESSONS.room.text, onBuild: build, onErase: () => { save.erase(); sync.soon(); inside = false; home(); }, onBack: home0 }); save.mark('seen:room'); setPhase('rooms');
   }
-  const view = looking($('view'), { on: () => phase === 'home', world: () => W, onTap: (x, y) => { const at = W.spot(x, y); if (!at) return; sound.play('tap'); if ((at === 'wait' || at === 'op') && day.list()) waiting(); else if (at !== 'wait' && at !== 'op') rooms(); } });
+  const view = looking($('view'), { buttons: [...$('look').children], onButton: () => { sound.start(); sound.play('tap'); }, on: () => phase === 'home', world: () => W, onTap: (x, y) => { const at = W.spot(x, y); if (!at) return; sound.play('tap'); if ((at === 'wait' || at === 'op') && day.list()) waiting(); else if (at !== 'wait' && at !== 'op') rooms(); } });
   const day = days({ engine, page, save, sync, sound, world: () => W, context: () => ({ ...context(), cases: casesOf.cases(engine.cases, bank, pictures) }), record: put, phase: () => phase, to: setPhase, lesson, home: waiting });
   async function build(k) {
     if (phase !== 'rooms' || !save.buy(k)) return; sync.soon(); setPhase('act'); sound.play('spend'); $('panel').hidden = true; page.layout();

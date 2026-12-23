@@ -27,14 +27,17 @@ module.exports = async function open(o) {
   Object.assign(w, sparks(w));
 
   /* ---------- the camera ---------- */
+  /* how small and how big the practice can be looked at, in page pixels to one of its own: all of it to the harbor, and one patient's face. base: as it opens */
+  const FAR = () => Math.max(W / 760, .62), CLOSE = 4.5; let base = 1;
   function home() { if (mode === 'fight') { V.tx = w.span ? w.span.x : 10; V.ty = 0; } else { V.tx = 28; V.ty = 38; } V.near = 1; }
   function frameUp(hard) {
     const a = w.area || { x: 0, y: 0, w: W, h: H }, fight = mode === 'fight';
     let s = fight ? Math.min(a.w / ((a.w < 500 ? 212 : 238) + (w.span ? w.span.more : 0)), a.h / 156) : Math.min(a.w / 326, a.h / (V.wide ? 232 : 186));
-    s = clamp(s, fight ? 1.15 : .95, 3.4); if (!fight) s = clamp(s * V.near, .9, 5); if (!fight && V.close) s = Math.min(4, s * V.close); s = Math.max(s, W / 760);
+    s = clamp(s, fight ? 1.15 : .95, 3.4); if (!fight) { base = s; s = clamp(s * V.near, FAR(), 5); } if (!fight && V.close) s = Math.min(4, s * V.close); s = Math.max(s, W / 760);
     V.ts = s; V.tax = (a.x + a.w / 2) / s; V.tay = fight ? Math.min((a.y + a.h) / s - 17, (a.y + a.h / 2) / s + 66) : (a.y + a.h / 2) / s;
     if (hard) { V.s = V.ts; V.ax = V.tax; V.ay = V.tay; V.x = V.tx; V.y = V.ty; }
   }
+  const lookAt = (x, y, s) => { V.tx = clamp(x, -170, 190); V.ty = clamp(y, -60, clamp(330 - H / s / 2, 60, 190)); };
   /* a point in the burrow, in page pixels: where it is now, or (t) where the camera is heading */
   const view = (p, t) => mode === 'fight' ? { x: ((t ? V.tax : V.ax) + p.x - (t ? V.tx : V.x)) * (t ? V.ts : V.s), y: ((t ? V.tay : V.ay) - p.y + (t ? V.ty : V.y)) * (t ? V.ts : V.s) } : { x: 0, y: 0 };
   function resize() {
@@ -79,8 +82,16 @@ module.exports = async function open(o) {
     season, get sky() { return K.sky(); }, art, ...B.api,
     showRooms: K.showRooms, build: K.build, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
     project: p => view(p), settle: p => view(p, true), free(r) { w.area = r; },
-    /* looking around the practice: by so many of the page's pixels, so much closer, and what's there. A tap or a drag ends the look at the street */
-    pan(dx, dy) { glance = 0; V.tx = clamp(V.tx - dx / V.s, -170, 190); V.ty = clamp(V.ty - dy / V.s, -60, clamp(330 - H / V.s / 2, 60, 190)); V.x = V.tx; V.y = V.ty; }, zoom(k) { glance = 0; V.near = clamp(V.near * k, .7, 2.4); }, spot: (x, y) => K.spot(x / V.s - V.ax + V.x, y / V.s - V.ay + V.y),
+    /* looking around the practice: by so many of the page's pixels; so much closer, holding still what's at x, y there (two fingers, the wheel),
+       or gliding to it (a button); and what's there. A tap or a drag ends the look at the street */
+    pan(dx, dy) { glance = 0; const s = base * V.near; lookAt(V.tx - dx / s, V.ty - dy / s, s); V.x = V.tx; V.y = V.ty; },
+    zoom(k, x, y) {
+      glance = 0; const was = base * V.near, s = clamp(was * k, FAR(), Math.max(CLOSE, base)), a = w.area || { x: 0, y: 0, w: W, h: H }, held = x !== undefined, d = held ? 1 / was - 1 / s : 0; V.near = s / base;
+      lookAt(V.tx + (held ? x - a.x - a.w / 2 : 0) * d, V.ty + (held ? y - a.y - a.h / 2 : 0) * d, s); if (held || calm) V.snap = true;
+    },
+    /* back to how it opens. looked: can it come closer, go further, and has it been moved at all? */
+    rest() { glance = 0; home(); if (calm) V.snap = true; }, get looked() { const s = base * V.near; return { closer: s < Math.max(CLOSE, base) - .01, further: s > FAR() + .01, moved: V.near !== 1 || V.tx !== 28 || V.ty !== 38 }; },
+     spot: (x, y) => K.spot(x / V.s - V.ax + V.x, y / V.s - V.ay + V.y),
     wide(on) { V.wide = on; if (!on) { glance = 0; home(); } },
     /* the first visit of a season: one look at the street, then back */
     glance() { if (calm) return; const g = glance = {}, [x, y] = K.street(); V.tx = x; V.ty = y; V.near = 1.25; w.wait(3400).then(() => { if (glance === g && mode !== 'fight') { glance = 0; home(); } }); },

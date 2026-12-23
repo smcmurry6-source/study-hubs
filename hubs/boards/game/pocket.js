@@ -781,14 +781,17 @@ module.exports = async function open(o) {
   Object.assign(w, sparks(w));
 
   /* ---------- the camera ---------- */
+  /* how small and how big the practice can be looked at, in page pixels to one of its own: all of it to the harbor, and one patient's face. base: as it opens */
+  const FAR = () => Math.max(W / 760, .62), CLOSE = 4.5; let base = 1;
   function home() { if (mode === 'fight') { V.tx = w.span ? w.span.x : 10; V.ty = 0; } else { V.tx = 28; V.ty = 38; } V.near = 1; }
   function frameUp(hard) {
     const a = w.area || { x: 0, y: 0, w: W, h: H }, fight = mode === 'fight';
     let s = fight ? Math.min(a.w / ((a.w < 500 ? 212 : 238) + (w.span ? w.span.more : 0)), a.h / 156) : Math.min(a.w / 326, a.h / (V.wide ? 232 : 186));
-    s = clamp(s, fight ? 1.15 : .95, 3.4); if (!fight) s = clamp(s * V.near, .9, 5); if (!fight && V.close) s = Math.min(4, s * V.close); s = Math.max(s, W / 760);
+    s = clamp(s, fight ? 1.15 : .95, 3.4); if (!fight) { base = s; s = clamp(s * V.near, FAR(), 5); } if (!fight && V.close) s = Math.min(4, s * V.close); s = Math.max(s, W / 760);
     V.ts = s; V.tax = (a.x + a.w / 2) / s; V.tay = fight ? Math.min((a.y + a.h) / s - 17, (a.y + a.h / 2) / s + 66) : (a.y + a.h / 2) / s;
     if (hard) { V.s = V.ts; V.ax = V.tax; V.ay = V.tay; V.x = V.tx; V.y = V.ty; }
   }
+  const lookAt = (x, y, s) => { V.tx = clamp(x, -170, 190); V.ty = clamp(y, -60, clamp(330 - H / s / 2, 60, 190)); };
   /* a point in the burrow, in page pixels: where it is now, or (t) where the camera is heading */
   const view = (p, t) => mode === 'fight' ? { x: ((t ? V.tax : V.ax) + p.x - (t ? V.tx : V.x)) * (t ? V.ts : V.s), y: ((t ? V.tay : V.ay) - p.y + (t ? V.ty : V.y)) * (t ? V.ts : V.s) } : { x: 0, y: 0 };
   function resize() {
@@ -833,8 +836,16 @@ module.exports = async function open(o) {
     season, get sky() { return K.sky(); }, art, ...B.api,
     showRooms: K.showRooms, build: K.build, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
     project: p => view(p), settle: p => view(p, true), free(r) { w.area = r; },
-    /* looking around the practice: by so many of the page's pixels, so much closer, and what's there. A tap or a drag ends the look at the street */
-    pan(dx, dy) { glance = 0; V.tx = clamp(V.tx - dx / V.s, -170, 190); V.ty = clamp(V.ty - dy / V.s, -60, clamp(330 - H / V.s / 2, 60, 190)); V.x = V.tx; V.y = V.ty; }, zoom(k) { glance = 0; V.near = clamp(V.near * k, .7, 2.4); }, spot: (x, y) => K.spot(x / V.s - V.ax + V.x, y / V.s - V.ay + V.y),
+    /* looking around the practice: by so many of the page's pixels; so much closer, holding still what's at x, y there (two fingers, the wheel),
+       or gliding to it (a button); and what's there. A tap or a drag ends the look at the street */
+    pan(dx, dy) { glance = 0; const s = base * V.near; lookAt(V.tx - dx / s, V.ty - dy / s, s); V.x = V.tx; V.y = V.ty; },
+    zoom(k, x, y) {
+      glance = 0; const was = base * V.near, s = clamp(was * k, FAR(), Math.max(CLOSE, base)), a = w.area || { x: 0, y: 0, w: W, h: H }, held = x !== undefined, d = held ? 1 / was - 1 / s : 0; V.near = s / base;
+      lookAt(V.tx + (held ? x - a.x - a.w / 2 : 0) * d, V.ty + (held ? y - a.y - a.h / 2 : 0) * d, s); if (held || calm) V.snap = true;
+    },
+    /* back to how it opens. looked: can it come closer, go further, and has it been moved at all? */
+    rest() { glance = 0; home(); if (calm) V.snap = true; }, get looked() { const s = base * V.near; return { closer: s < Math.max(CLOSE, base) - .01, further: s > FAR() + .01, moved: V.near !== 1 || V.tx !== 28 || V.ty !== 38 }; },
+     spot: (x, y) => K.spot(x / V.s - V.ax + V.x, y / V.s - V.ay + V.y),
     wide(on) { V.wide = on; if (!on) { glance = 0; home(); } },
     /* the first visit of a season: one look at the street, then back */
     glance() { if (calm) return; const g = glance = {}, [x, y] = K.street(); V.tx = x; V.ty = y; V.near = 1.25; w.wait(3400).then(() => { if (glance === g && mode !== 'fight') { glance = 0; home(); } }); },
@@ -1048,6 +1059,9 @@ const ICONS = {
   on: ['....k......', '...kk...k..', 'kkkkk.k..k.', 'kkkkk..k.k.', 'kkkkk..k.k.', 'kkkkk.k..k.', '...kk...k..', '....k......'],
   off: ['....k......', '...kk......', 'kkkkk.k..k.', 'kkkkk..kk..', 'kkkkk..kk..', 'kkkkk.k..k.', '...kk......', '....k......'],
   close: ['kk.....kk', 'kkk...kkk', '.kkk.kkk.', '..kkkkk..', '...kkk...', '..kkkkk..', '.kkk.kkk.', 'kkk...kkk', 'kk.....kk'],
+  closer: ['...kkk...', '...kkk...', '...kkk...', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', '...kkk...', '...kkk...', '...kkk...'],
+  further: ['.........', '.........', '.........', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', '.........', '.........', '.........'],
+  house: ['....k....', '...kkk...', '..kkkkk..', '.kkkkkkk.', 'kkkkkkkkk', '.kkkkkkk.', '.kkk.kkk.', '.kkk.kkk.', '.kkk.kkk.'],
   bag: ['...kkk...', '..k...k..', '.kkkkkkk.', 'kkkkkkkkk', 'kkkaaakkk', 'kkkaaakkk', 'kkkkkkkkk', 'kkkkkkkkk', '.kkkkkkk.'],
 };
 /* one square of icons.webp; its size is the box's --s (pocket.css). Decoration: the words beside it say what it is */
@@ -1083,7 +1097,7 @@ const HELP = [
   ['What you miss comes back', 'a few questions later. Get it right that time for 4 energy and a charged instrument.'],
   ['Don’t dawdle.', 'After seven turns the germs get angrier every turn.'],
   ['By day, patients come in.', 'Read the box, answer all their questions, then go over them together. $25 for each one right, and $60 more when most of them are.'],
-  ['Look around your practice.', 'Drag to move, pinch or scroll to come closer, and tap a room. It has the same season and time of day as you do.'],
+  ['Look around your practice.', 'Drag to move. Pinch, scroll or tap + and − to come closer or see all the way to the harbor. Tap a room to open it. It has the same season and time of day as you do.'],
 ];
 const SHELL = `
 <canvas id="dp-view" aria-hidden="true"></canvas>
@@ -1105,11 +1119,12 @@ const SHELL = `
 <nav id="dp-home" aria-label="Your practice" hidden></nav>
 <p id="dp-now" hidden></p>
 <div id="dp-tools"><button id="dp-bagBtn" type="button" aria-label="Your bag" hidden>${icon('bag')}</button><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-helpBtn" type="button" aria-label="How to play">?</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('close')}</button></div>
+<div id="dp-look" role="group" aria-label="Look around">${[['closer', 'Closer'], ['further', 'Further away'], ['house', 'Back to how it was']].map(([k, t]) => `<button type="button" aria-label="${t}">${icon(k)}</button>`).join('')}</div>
 <dialog id="dp-help" aria-labelledby="dp-helpH"><h2 id="dp-helpH">How to play</h2>
   <ul>${HELP.map(([b, t]) => `<li><b>${b}</b>${t[0] === ',' ? '' : ' '}${t}</li>`).join('')}</ul>
   <h3>Eight words</h3><dl>${Object.entries(WORDS).map(([w, t]) => `<div><dt>${w}</dt><dd>${t}</dd></div>`).join('')}</dl>
   <div id="dp-mix" hidden><h3>Sound</h3>${[['music', 'Music'], ['effects', 'Effects']].map(([k, t]) => `<label class="dp-vol"><span>${t}</span><input type="range" id="dp-${k}" min="0" max="100" step="5"></label>`).join('')}<p id="dp-doing"></p></div>
-  <p class="dp-keys">Keys: 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 8 play an instrument, left and right pick a germ, E end turn, B the patient box, arrows look around the practice.</p>
+  <p class="dp-keys">Keys: 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 8 play an instrument, left and right pick a germ, E end turn, B the patient box, arrows look around the practice, + and − come closer and go further, 0 goes back.</p>
   <button type="button" class="dp-go" id="dp-helpClose">Got it</button></dialog>
 <dialog id="dp-leave" aria-labelledby="dp-leaveH"><h2 id="dp-leaveH">Stop here for now?</h2>
   <p class="dp-lead">Timmy will wait right here. Open the game again and you carry on from this very moment. Every answer and every dollar is saved.</p>
@@ -2900,22 +2915,26 @@ module.exports = { tonight, resume, talk, map, pick, charm, choose, camp, peddle
 });
 /* ---- ui/around.js ---- */
 def("ui/around.js", function(module, require){
-/* Looking around the practice: drag to move, pinch or the wheel to come closer, the arrow keys, and a tap on a room. Only while nothing is
-   over it. on(): is it? onTap(x, y): where, in the picture's own pixels */
+/* Looking around the practice: drag to move, pinch or the wheel to come closer to what's under it, the three buttons, the arrow keys, and a
+   tap on a room. Only while nothing is over it. on(): is it? onTap(x, y): where, in the picture's own pixels. buttons: closer, further, back */
 'use strict';
-module.exports = function around(canvas, { on, world, onTap }) {
+module.exports = function around(canvas, { on, world, onTap, buttons, onButton }) {
   const down = new Map(); let moved = 0, apart = 0;
   const gap = () => { const [a, b] = [...down.values()]; return Math.hypot(a.x - b.x, a.y - b.y); }, at = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   const start = e => { if (!on() || e.button) return; if (!down.size) moved = 0; down.set(e.pointerId, at(e)); try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* it's gone already */ } if (down.size === 2) apart = gap(); };
   const move = e => {
     const was = down.get(e.pointerId); if (!was) return; if (!on()) return down.clear(); const p = at(e), dx = p.x - was.x, dy = p.y - was.y; down.set(e.pointerId, p); moved += Math.abs(dx) + Math.abs(dy);
-    if (down.size === 2) { const g = gap(); world().zoom(g / (apart || g)); apart = g; world().pan(dx / 2, dy / 2); moved = 99; } else if (moved > 6) world().pan(dx, dy);
+    if (down.size === 2) { const g = gap(); const [a, b] = [...down.values()]; world().pan(dx / 2, dy / 2); world().zoom(g / (apart || g), (a.x + b.x) / 2, (a.y + b.y) / 2); apart = g; moved = 99; } else if (moved > 6) world().pan(dx, dy);
+    show();
   };
   const end = e => { const p = down.get(e.pointerId); if (!p) return; down.delete(e.pointerId); if (e.type === 'pointerup' && !down.size && moved <= 6 && on()) onTap(p.x, p.y); };
-  const wheel = e => { if (!on()) return; e.preventDefault(); world().zoom(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015))); };
+  const wheel = e => { if (!on()) return; e.preventDefault(); const p = at(e); world().zoom(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015)), p.x, p.y); show(); };
+  /* a button that can do no more is dim, and stays where it is; the way back is there once there's somewhere to come back from */
+  const show = () => { if (!world()) return; const l = world().looked, [closer, further, back] = buttons; closer.setAttribute('aria-disabled', !l.closer); further.setAttribute('aria-disabled', !l.further); back.style.visibility = l.moved ? '' : 'hidden'; };
+  const DO = [() => world().zoom(1.5), () => world().zoom(1 / 1.5), () => world().rest()]; buttons.forEach((b, i) => { b.onclick = () => { if (!on()) return; onButton(); DO[i](); show(); if (i === 2) buttons[0].focus({ preventScroll: true }); }; });
   canvas.addEventListener('pointerdown', start); canvas.addEventListener('pointermove', move); for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, end); canvas.addEventListener('wheel', wheel, { passive: false });
   const KEYS = { arrowleft: [60, 0], arrowright: [-60, 0], arrowup: [0, 60], arrowdown: [0, -60] };
-  return { key(k) { if (KEYS[k]) world().pan(...KEYS[k]); else if (k === '+' || k === '=') world().zoom(1.2); else if (k === '-') world().zoom(1 / 1.2); else return false; return true; } };
+  return { show, key(k) { if (KEYS[k]) world().pan(...KEYS[k]); else if (k === '+' || k === '=') world().zoom(1.2); else if (k === '-') world().zoom(1 / 1.2); else if (k === '0') world().rest(); else return false; show(); return true; } };
 };
 });
 /* ---- learn/queue.js ---- */
@@ -3590,7 +3609,7 @@ module.exports = function open(root, engine, url) {
       { id: 'tonight', name: was ? 'Carry on tonight' : 'Go down tonight', more: was ? `Night ${save.fights}, right where you left it` : [t.story ? PATIENT.name : `Patient ${save.level}`, 'Gumwood', t.mood && MOODS[t.mood].name].filter(Boolean).join(' · '), go: go(lobby) },
       ...(who ? [{ id: 'see', name: who.chair ? 'In the chair' : 'See a patient', more: who.chair ? `Carry on with ${who.chair.name}` : wait ? `${wait} waiting` : 'All seen today', n: who.chair ? 0 : wait, go: go(waiting) }] : []),
       { id: 'build', name: 'Build', more: !can.length ? 'All built' : some ? `${some} you can afford` : `Next: $${Math.min(...can.map(k => ROOMS[k].cost))}`, go: go(rooms) }]);
-    setPhase('home'); if (!still) greet(s);
+    setPhase('home'); view.show(); if (!still) greet(s);
   }
   /* the first visit of each season has one short look at the street. Nothing waits for it */
   function greet(s) { const k = 'season:' + s.name; if (save.far(k) >= s.year) return; save.mark(k, s.year); page.say(`It’s ${s.name} in Crown Harbor.`); page.shout(`It’s ${s.name}!`, 'gold'); W.glance(); }
@@ -3602,7 +3621,7 @@ module.exports = function open(root, engine, url) {
   function rooms() {
     stand(); W.wide(false); screens.rooms(page, W.art, save, { text: save.has('seen:room') ? '' : LESSONS.room.text, onBuild: build, onErase: () => { save.erase(); sync.soon(); inside = false; home(); }, onBack: home0 }); save.mark('seen:room'); setPhase('rooms');
   }
-  const view = looking($('view'), { on: () => phase === 'home', world: () => W, onTap: (x, y) => { const at = W.spot(x, y); if (!at) return; sound.play('tap'); if ((at === 'wait' || at === 'op') && day.list()) waiting(); else if (at !== 'wait' && at !== 'op') rooms(); } });
+  const view = looking($('view'), { buttons: [...$('look').children], onButton: () => { sound.start(); sound.play('tap'); }, on: () => phase === 'home', world: () => W, onTap: (x, y) => { const at = W.spot(x, y); if (!at) return; sound.play('tap'); if ((at === 'wait' || at === 'op') && day.list()) waiting(); else if (at !== 'wait' && at !== 'op') rooms(); } });
   const day = days({ engine, page, save, sync, sound, world: () => W, context: () => ({ ...context(), cases: casesOf.cases(engine.cases, bank, pictures) }), record: put, phase: () => phase, to: setPhase, lesson, home: waiting });
   async function build(k) {
     if (phase !== 'rooms' || !save.buy(k)) return; sync.soon(); setPhase('act'); sound.play('spend'); $('panel').hidden = true; page.layout();

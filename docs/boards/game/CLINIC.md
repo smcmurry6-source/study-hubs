@@ -17,7 +17,8 @@ there, and the first night comes after it, never before (Sam, 2026-12-23: [OPENI
 
 **As built** (DP-08, 2026-12-23): it opens on the practice itself with nothing over it but the day, the money and three buttons; each opens a sheet, and Escape or
 "Back to the practice" closes it. The very first time, and when a night was left in the middle, tonight's sheet is already open. Drag, pinch, the wheel and the arrow keys
-look around, and a tap on a room opens what it's for.
+look around, and a tap on a room opens what it's for. Since the same day there are + and − buttons too, and a house that goes back to how it opened (Sam: "i want to be able to
+pan and zoom in and out"): from all of it to the harbor, to one patient's face. A pinch and the wheel hold what's under them (`zoom()` in `world/index.js`).
 
 ## Daytime patients are INBDE cases
 
