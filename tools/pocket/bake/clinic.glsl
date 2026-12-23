@@ -23,11 +23,12 @@ void shelf(vec3 q,vec3 o,float w,float n,float kind,float s){ // standing agains
   if(kind<1.5){if(h<.93)A(box(b-vec3(0,2.6+h*1.,0),vec3(1.35,2.4+h*1.4,2.4))*.8,m==AMBERG?BRASS:m,abs(b.y-4.)<.6?.35:-.05);}else if(kind<2.5){A(max(cylY(b-vec3(0,2.4,0),2.,2.3),-1e3)*.8,m,b.y>1.4&&b.y<3.4?.4:.02,m==AMBERG?.25:.06);A(cylY(b-vec3(0,5.3,0),1.3,.8)*.8,WHITE,-.1);}else{A(rbox(b-vec3(0,2.2,0),vec3(2.2,2.,2.6),.6)*.8,h<.5?STEEL:CLOTH2,abs(b.y-2.2)<.5?.3:0.);}}
 void counter(vec3 r,float w,float h,float m){rb(r,vec3(0,0,0),vec3(w,h-1.6,11),.6,m,(mod(r.x,10.)<.9||abs(r.y-h+5.)<.5)?-.25:.02);for(float i=0.;i<4.;i++)if((i+.5)*10.<w)A(sph(r-vec3((i+.5)*10.,h-3.5,11.4),.8),BRASS,.2);rb(r,vec3(-.8,h-1.6,-.5),vec3(w+.8,h+.6,12.4),.5,CREAM,.14);}
 void sofa(vec3 r,float w,float m){rb(r,vec3(0,1.5,0),vec3(w,7,13),1.8,m,-.04);rb(r,vec3(1,3,0),vec3(w-1.,16,5),2.4,m,.06);rb(r,vec3(-2,2,0),vec3(3.4,11,13.6),1.8,m,.05);rb(r,vec3(w-3.4,2,0),vec3(w+2.,11,13.6),1.8,m,.05);float cw=(w-6.8)*.5,ci=clamp(floor((r.x-3.4)/cw),0.,1.),k=r.x-3.4-ci*cw;A(rbox(vec3(k-(w-6.8)*.25,r.y-7.6,r.z-8.6),vec3((w-6.8)*.25-.3,1.8,5.),1.4),m,.16);}
-void chairD(vec3 r){ // the dental chair, head toward -x, feet toward +x
-  A(cylY(r-vec3(0,1,0),9.,1.)-.4,STEEL,-.05);A(cylY(r-vec3(0,4.5,0),3.,4.5),STEEL,.02);rb(r,vec3(-9,8,-6),vec3(10,11,6),1.4,TEAL,-.1);float d=cap(vec3(r.x,r.y,r.z*.42),vec3(-7,12.5,0),vec3(8,12.5,0),2.7);d=min(d,cap(vec3(r.x,r.y,r.z*.42),vec3(-7,12.5,0),vec3(-19,20,0),2.7));d=min(d,cap(vec3(r.x,r.y,r.z*.5),vec3(8,12.5,0),vec3(20,9,0),2.4));A(d*.8,TEAL,.08+(abs(abs(r.z)-3.6)<.5?-.2:0.));A(cap(vec3(r.x,r.y,r.z*.6),vec3(-21,21.6,0),vec3(-23.5,23.,0),2.5)*.85,TEAL,.16);for(float s=-1.;s<2.;s+=2.)A(rbox(r-vec3(-3,16,s*7.4),vec3(6,1.2,1.4),1.),WHITE,-.1);
+void chairD(vec3 r,float m){ // the dental chair, head toward -x, feet toward +x
+  A(cylY(r-vec3(0,1,0),9.,1.)-.4,STEEL,-.05);A(cylY(r-vec3(0,4.5,0),3.,4.5),STEEL,.02);rb(r,vec3(-9,8,-6),vec3(10,11,6),1.4,m,-.1);float d=cap(vec3(r.x,r.y,r.z*.42),vec3(-7,12.5,0),vec3(8,12.5,0),2.7);d=min(d,cap(vec3(r.x,r.y,r.z*.42),vec3(-7,12.5,0),vec3(-19,20,0),2.7));d=min(d,cap(vec3(r.x,r.y,r.z*.5),vec3(8,12.5,0),vec3(20,9,0),2.4));A(d*.8,m,.08+(abs(abs(r.z)-3.6)<.5?-.2:0.));A(cap(vec3(r.x,r.y,r.z*.6),vec3(-21,21.6,0),vec3(-23.5,23.,0),2.5)*.85,m,.16);for(float s=-1.;s<2.;s+=2.)A(rbox(r-vec3(-3,16,s*7.4),vec3(6,1.2,1.4),1.),WHITE,-.1);
   // tray and lamp arms
   A(cap(r,vec3(6,3,-9),vec3(6,17,-10),.9),STEEL);A(cap(r,vec3(6,17,-10),vec3(9,18.5,-2),.8),STEEL,.05);rb(r,vec3(5,18.5,-5),vec3(17,20,4),.5,STEEL,.22);for(float i=0.;i<4.;i++)A(cap(r,vec3(7.+i*2.6,20.6,-3),vec3(7.6+i*2.6,20.6,2.6),.55),i<1.?CORAL:i<2.?TEAL:WHITE,.1);
   A(cap(r,vec3(-12,2,-13),vec3(-12,42,-13),1.),STEEL);A(cap(r,vec3(-12,42,-13),vec3(-13,40,0),.9),STEEL,.05);vec3 l=r-vec3(-13,38.5,1);A(rbox(l,vec3(5.6,1.7,4.2),1.4),WHITE,-.05);A(rbox(l-vec3(0,-1.5,0),vec3(4.4,.8,3.2),.5),AMBERG,.5,1.);}
+void chairD(vec3 r){chairD(r,TEAL);}
 void stool(vec3 r,float m){A(cylY(r-vec3(0,.8,0),4.,.6)-.3,STEEL);A(cylY(r-vec3(0,4,0),.9,4.),STEEL);A(cylY(r-vec3(0,8.6,0),4.4,1.)-.7,m,.12);}
 void screen(vec3 r,float m){A(cylY(r-vec3(0,.6,0),2.6,.6),INK);A(cylY(r-vec3(0,2.5,0),.8,2.),INK);rb(r,vec3(-6.5,4,-1),vec3(6.5,13,1),.6,INK,.1);vec2 u=r.xy-vec2(0,8.5);float b=.1;if(abs(abs(u.x)-2.)<1.3&&abs(u.y)<2.6)b=.6;if(abs(u.y+3.4)<.4)b=.4;A(inBox(r,vec3(-5.6,4.8,0),vec3(5.6,12.2,1.5)),m,b,.7);}
 void rug(vec3 q,vec3 c,vec2 s,float m){vec3 r=q-c;float d=max(length(r.xz/s)-1.,0.);float l=length(r.xz/s);A(max((l-1.)*min(s.x,s.y),abs(r.y-.2)-.6)*.8,m,mod(l*6.,2.)<1.?.18:-.06);}
@@ -82,7 +83,7 @@ void model(vec3 p){vec3 q=p;shell(q,LILAC,TILEB,vec2(0,1),vec2(40,54));if(q.y>50
   stool(q-vec3(60,0,22),CORAL);plant(q-vec3(8,0,72),8.);}
 #endif
 #ifdef PHARM
-void model(vec3 p){vec3 q=p;vec3 z=q.zyx;shell(q,WALLR,FLOORW,vec2(0,0),vec2(54,54));if(q.y>40.)return;rug(q,vec3(50,0,54),vec2(20,16),RUG);
+void model(vec3 p){vec3 q=p;vec3 z=q.zyx;shell(q,WALLR,FLOORW,vec2(0,0),vec2(54,54));if(q.y>40.){R.x=min(R.x,q.y-38.);return;}rug(q,vec3(50,0,54),vec2(20,16),RUG);
   shelf(q,vec3(4,0,1),32.,3.,2.,1.);shelf(z,vec3(8,0,1),18.,3.,2.,5.);
   // the counter with a mortar, scales and jars
   vec3 d=q-vec3(12,0,34);rb(d,vec3(0,0,0),vec3(34,13,9),.8,CORAL,mod(d.x,8.5)<1.?-.24:.02);rb(d,vec3(-1.4,13,-1.4),vec3(35.4,15,10.4),.6,WOOD,.2);vec2 cr=abs(d.xy-vec2(17,7));if(min(max(cr.x-1.3,cr.y-4.2),max(cr.x-4.2,cr.y-1.3))<0.)bx(d,vec3(10,1,8),vec3(24,12,9.6),LEAF,.3);

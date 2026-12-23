@@ -4,7 +4,7 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const root = path.join(__dirname, '../..'), data = f => require(path.join(root, 'src/boards/pocket/data', f)), { eq, ok } = { eq: assert.deepEqual, ok: assert.ok }, keys = Object.keys;
-const { INSTRUMENTS, DEF, FAMILIES, BAG, say } = data('instruments.js'), CHARMS = data('charms.js'), KITS = data('kits.js'), MOODS = data('moods.js'), TRADES = data('encounters.js'), ROOMS = data('rooms.js'), NIGHT_ROOMS = data('night-rooms.js'), WORDS = data('words.js');
+const { INSTRUMENTS, DEF, FAMILIES, BAG, say } = data('instruments.js'), CHARMS = data('charms.js'), KITS = data('kits.js'), MOODS = data('moods.js'), TRADES = data('encounters.js'), ROOMS = data('rooms.js'), NIGHT_ROOMS = data('night-rooms.js'), DAY_ROOMS = data('day-rooms.js').DAY, WORDS = data('words.js');
 const { GERMS, PARTS, FIRST } = data('germs.js'), { REGIONS } = data('regions.js'), { LESSONS, FOUND } = data('lessons.js'), PICTURES = data('pictures.js'), { SCENES } = data('scenes.js'), { STORY, FACES } = data('story.js'), LOOKS = require(path.join(root, 'src/boards/pocket/world/looks.js')).LOOKS, DRAWN = Object.assign({}, ...Object.values(require(path.join(root, 'src/boards/pocket/world/atlas.js')).sheets).map(x => x.s)), pictured = new Set(PICTURES.names);
 /* a sentence a player reads: it starts with a capital, a number or a quotation, ends properly, and has nothing left to fill in */
 const line = (t, where, most = 130) => { ok(typeof t === 'string' && /^[A-Z0-9“]/.test(t) && /[.?!”]$/.test(t), `${where}: ${t}`); ok(t.length <= most, `${where} is ${t.length} letters long`); ok(!/[{}<>]|undefined|NaN|\bnull\b/.test(t), `${where}: ${t}`); ok(!/'|"/.test(t), `${where} has a straight quotation mark`); };
@@ -25,9 +25,12 @@ test('the instruments there from the start and the ones found later are all of t
   eq([...keys(DEF).filter(id => DEF[id][0].first), ...FOUND].sort(), keys(DEF).sort()); [...BAG, ...Object.values(KITS).flatMap(k => k.bag)].forEach(id => ok(DEF[id], id)); BAG.concat(KITS.student.bag, KITS.hygienist.bag).forEach(id => ok(DEF[id][0].first, `${id} is there from the start`));
 });
 test('charms, moods, kits, trades, rooms and words say what they do', () => {
-  for (const [what, all] of Object.entries({ CHARMS, MOODS, TRADES, ROOMS })) for (const id in all) { name(all[id].name, `${what} ${id}`); line(all[id].text, `${what} ${id}`); }
+  for (const [what, all] of Object.entries({ CHARMS, MOODS, TRADES, ROOMS })) for (const id in all) { name(all[id].name, `${what} ${id}`); [].concat(all[id].text).forEach(t => line(t, `${what} ${id}`)); }
   for (const id in KITS) { const k = KITS[id]; name(k.name, id); line(k.text, id); eq(k.bag.length, 10, id); ok(!k.region || REGIONS.some(r => r.id === k.region), id); }
-  for (const id in TRADES) ok(!TRADES[id].after || LESSONS[TRADES[id].after], id); for (const id in ROOMS) ok(NIGHT_ROOMS[id] && ROOMS[id].cost > 0, id); for (const w in WORDS) line(WORDS[w], w);
+  for (const id in TRADES) ok(!TRADES[id].after || LESSONS[TRADES[id].after], id); 
+  for (const id in ROOMS) { const r = ROOMS[id]; ok(NIGHT_ROOMS[id] || DAY_ROOMS[id], id); eq([r.cost.length, r.text.length, new Set(r.text).size], [3, 3, 3], id); ok(r.cost.every((c, i) => Number.isInteger(c) && (i ? c > r.cost[i - 1] : r.own ? c === 0 : c > 0)), id); } for (const id of [...keys(NIGHT_ROOMS), ...keys(DAY_ROOMS)]) ok(ROOMS[id], id);
+  const all = Object.values(ROOMS).flatMap(r => r.cost).reduce((a, b) => a + b, 0); eq([keys(ROOMS).length, keys(ROOMS).filter(id => ROOMS[id].own)], [14, ['op', 'wait']]); ok(all > 95000 && all < 110000, `all of it is $${all} (CLINIC.md)`);
+  for (const w in WORDS) line(WORDS[w], w);
 });
 test('one new idea a night: the lessons come in order, short, and no two on the same night but the first three stops', () => {
   const at = Object.values(LESSONS).map(l => l.from); eq(at, at.slice().sort((a, b) => a - b)); ok(at[0] === 2 && at.at(-1) === 10); for (let n = 4; n <= 10; n++) eq(at.filter(x => x === n).length, 1, `night ${n}`); for (const id in LESSONS) line(LESSONS[id].text, id);
@@ -93,4 +96,21 @@ test('every day of four years: the practice is in the season the site says, it t
     for (let h = 0; h < 24; h += 3) { const { dir } = S.sun(day, h), w = S.weather(day, h), next = S.weather(day, h + .1); ok(Math.abs(Math.hypot(...dir) - 1) < 1e-6, day); eq(S.weather(day, h), w); for (const k in w) { ok(w[k] >= 0 && w[k] <= 1, `${day} ${h}: ${k} ${w[k]}`); ok(Math.abs(w[k] - next[k]) < .25, `${day} ${h}: ${k} jumps`); } ok(s.name === 'winter' || !w.snow, day); ok(s.name === 'spring' || !w.rain, day); }
   }
   eq(seen.size, 4); ok(Math.min(...hot) > 75, 'the sun is high in June'); eq(S.season('2027-02-01').year, 2026, 'one winter, over New Year');
+});
+test('no two sheets have a sprite by the same name, or the wrong one is drawn; the seasons may, since only one is ever out', () => {
+  const S = require(path.join(root, 'src/boards/pocket/world/atlas.js')).sheets, seasons = ['winter', 'spring', 'summer', 'fall'], where = {}; for (const k in S) for (const n in S[k].s) (where[n] = where[n] || []).push(k);
+  eq(keys(where).filter(n => where[n].length > 1 && !where[n].every(k => seasons.includes(k))), []);
+});
+test('every room has a place of its own, a picture for each level, and a way in from the waiting room', () => {
+  const { ROOM, way } = require(path.join(root, 'src/boards/pocket/world/plan.js')), frames = s => (DRAWN[s] || { f: [] }).f.length, inside = (id, x, z) => ok(x >= 0 && x <= 84 && z >= 0 && z <= 84, `${id}: ${x}, ${z}`);
+  eq(keys(ROOM).sort(), keys(ROOMS).sort()); eq(new Set(keys(ROOM).map(id => ROOM[id].cell.join())).size, 14); ok(!keys(ROOM).some(id => ROOM[id].cell.join() === '0,2'), 'the front path stays clear'); eq(frames('plot'), 4, 'four kinds of nothing much, where a room could stand');
+  for (const id of keys(ROOM)) {
+    const r = ROOM[id], own = ROOMS[id].own; ok(r.more ? frames(r.art) >= 1 && frames(r.more) === 2 : frames(r.art) === 3, `${id} has a picture for each level`); ok(r.cell[0] < 5 && r.cell[1] < 3);
+    inside(id, ...r.hub); ok(r.lamps.length > 1 && r.lamps.every(l => l.length > 6 && l[5].length === 3 && (l[7] || 1) <= 3), `${id}'s lamps`); for (const [who, x, z, set, dir] of r.staff || []) { inside(id, x, z); ok(dir >= 0 && dir < 4 && frames(who), `${id}: ${who}`); ok(['work', 'sit', 'idle', 'wave'].includes(set), `${id}: ${set}`); }
+    if (r.visit) { inside(id, r.visit.x, r.visit.z); ok(r.visit.ms[0] < r.visit.ms[1]); }
+    // whatever was built first, there's a way in or nobody goes: never a point off the map, and never one through a plot
+    for (const stands of [() => true, x => ROOMS[x].own || x === id, x => ROOMS[x].own || x === id || ROOM[x].cell[1] === 1]) { const w = id === 'wait' ? [] : way('wait', id, stands); if (!w) continue; for (const [x, z] of w) { const over = keys(ROOM).find(k => x >= ROOM[k].x && x < ROOM[k].x + 84 && z >= ROOM[k].z && z < ROOM[k].z + 84); ok(over && stands(over), `to ${id} through ${over} at ${x}, ${z}`); } if (w.length) eq(w.at(-1), [r.x + r.hub[0], r.z + r.hub[1]]); }
+    if (id !== 'wait') ok(way('wait', id, () => true), `a way to ${id}`);
+  }
+  eq(way('wait', 'garden', x => ROOMS[x].own || x === 'garden'), null);
 });

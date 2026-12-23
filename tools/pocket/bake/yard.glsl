@@ -47,10 +47,6 @@ void model(vec3 q){A(cylY(q-vec3(0,2,0),2.8,2.),INK,.1);A(cylY(q-vec3(0,20,0),1.
 // seven pickets, to be put end to end
 void model(vec3 p){vec3 k=vec3(mod(p.x,9.)-4.5,p.y,p.z);float e=max(-p.x,p.x-63.);A(max(rbox(k-vec3(0,6,0),vec3(1.8,7,1.1),.4),e),WHITE,-.12);A(max(rbox(k-vec3(0,13.6,0),vec3(2.2,1.,1.5),.8),e),SNOW,.12);A(max(box(vec3(0,p.y-7.,p.z+1.2),vec3(9,1.2,.8)),e),WHITE,-.18);}
 #endif
-#ifdef LOT
-// an empty lot, staked out with string
-void model(vec3 p){vec3 q=p-vec3(42,2,42);vec3 a=vec3(abs(q.x)-36.,q.y,abs(q.z)-36.);A(rbox(a-vec3(0,3,0),vec3(1.4,8,1.4),.4),WOOD,.1);A(rbox(a-vec3(0,11,0),vec3(2,1,2),.7),SNOW,.1);A(min(length(vec3(max(a.x,0.),a.y-7.,a.z)),length(vec3(a.x,a.y-7.,max(a.z,0.))))-.6,ROPE,.1);}
-#endif
 #ifdef SIGN
 void model(vec3 q){A(min(cap(q,vec3(-9,0,0),vec3(-9,26,0),1.3),cap(q,vec3(9,0,0),vec3(9,26,0),1.3)),WOODD);rb(q,vec3(-13,11,-1.6),vec3(13,28,1.6),.8,WOOD,max(abs(q.x)-11.4,abs(q.y-19.5)-7.)>0.?.16:-.08);vec2 u=q.xy-vec2(0,20);float t=min(length((u-vec2(0,1.6))/vec2(5.,3.6)),min(length((u-vec2(2.4,-2.6))/vec2(1.7,3.6)),length((u+vec2(2.4,2.6))/vec2(1.7,3.6))));A(max(max((t-1.)*2.,abs(q.z-1.8)-.8),-1e3)*.7,ENAMEL,.25);A(rbox(q-vec3(0,29.2,0),vec3(13.6,1.8,2.6),1.4),SNOW,.12);}
 #endif

@@ -34,7 +34,7 @@ function nightOk(n) {
   const at = n.path && n.path.stops; if (!Array.isArray(at) || !at.length || !whole(n.at, -1, at.length - 1)) return false;
   if (!at.every((stop, i) => Array.isArray(stop) && stop.length && stop.every(s => isObj(s) && KINDS.includes(s.kind) && Array.isArray(s.to) && s.to.every(k => whole(k, 0, (at[i + 1] || []).length - 1))))) return false;
   if (n.at >= 0 && !at[n.at][n.way]) return false;
-  if (n.met !== undefined && n.met !== null && !Array.isArray(n.met)) return false; n.pool = n.pool.filter(id => own(DEF, id)); if (!STAGE[n.stage](n)) return false; return Number.isFinite(nights.soFar(n).total);
+  if (n.met !== undefined && n.met !== null && !Array.isArray(n.met)) return false; if (n.read && !(Array.isArray(n.read.units) && Number.isFinite(n.read.pay) && Number.isFinite(n.read.sum))) return false; n.pool = n.pool.filter(id => own(DEF, id)); if (!STAGE[n.stage](n)) return false; return Number.isFinite(nights.soFar(n).total);
 }
 function unpack(raw) {
   if (!isObj(raw) || raw.v !== V || !isObj(raw.night) || /[<>]/.test(JSON.stringify(raw.night))) return null;                    // some of it is drawn as it is

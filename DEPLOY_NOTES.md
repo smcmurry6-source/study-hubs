@@ -32,6 +32,9 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-23 (Boards branch only, Deep Pocket's rooms)** — The practice has fourteen rooms, each at three levels. One you haven't bought is lawn with a few wildflowers, and buying it plays a short build. Every room changes the night or
+  the day: more patients, a sharper bag, a charm kept for next time, and a Library where reading a section of the hub's notes makes that unit's right answers pay more that night.
+  (`src/boards/pocket/{data/{rooms,day-rooms}.js,world/plan.js,learn/notes.js,ui/library.js}`, the `rooms` sheet; checks in `game-data`, `game-bank`, `game-rules`, `game-save` and `game-play.js --only rooms`)
 - **2026-12-23 (Boards branch only, Deep Pocket by day)** — Patients come to the practice by day: the boards hub's cases, each with a face, a name and the patient box in the exam's
   layout. Answer all their questions with nothing said until the last, then go over them one by one (Rounds). $25 for each right answer, $60 more and a small thank-you for the
   wall when 60% or more are right; otherwise they come back in a few days. Two a day, more if you want them. (`src/boards/pocket/{day.js,ui/day.js,learn/cases.js,data/people.js}`,

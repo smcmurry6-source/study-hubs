@@ -3,7 +3,7 @@ const Y=Math.PI/4,X=Math.PI/6,c=(name,def,w,h,ox,oy,o={})=>({name,def:'#define '
 const J={};
 J.ground2=c('ground2','GROUND2',1060,800,470,240,{near:1100,z0:-900,z1:900,aos:.6});
 J.pinet=c('pinet','PINET',56,72,28,60,{frames:[[0],[2.1]]});J.oak=c('oak','OAK',68,80,34,66,{step:.7,frames:[[1,0,1],[2.3,0,.86],[4.1,0,1.1]]});J.bare=c('bare','OAK',68,80,34,66,{step:.7,frames:[[1,1,1],[2.3,1,.86],[4.1,1,1.1]]});J.baresnow=c('baresnow','OAK',68,80,34,66,{step:.7,frames:[[1,2,1],[2.3,2,.86],[4.1,2,1.1]]});
-J.bush=c('bush','BUSH',34,28,17,20,{step:.7,frames:[[0],[2.2]]});J.lamp2=c('lamp2','LAMP2',20,56,10,50);J.fence=c('fence','FENCE',56,52,6,18);J.lot=c('lot','LOT',124,84,62,16,{near:260,z0:-150,z1:150});J.sign=c('sign','SIGN',34,46,17,36);J.mailbox=c('mailbox','MAILBOX',20,28,10,22);
+J.bush=c('bush','BUSH',34,28,17,20,{step:.7,frames:[[0],[2.2]]});J.lamp2=c('lamp2','LAMP2',20,56,10,50);J.fence=c('fence','FENCE',56,52,6,18);J.sign=c('sign','SIGN',34,46,17,36);J.mailbox=c('mailbox','MAILBOX',20,28,10,22);
 J.lighth=c('lighth','LIGHTH',64,112,32,90,{near:220});J.boat=c('boat','BOAT',48,64,24,46,{step:.7,frames:[0,1,2,3].flatMap(i=>[[i*1.571,0]]).concat([0,1,2,3].map(i=>[i*1.571,1])),anims:{fish:[0,4],sail:[4,4]}});
 J.snowcap=c('snowcap','SNOWCAP',136,96,64,50,{near:260,z0:-150,z1:150,frames:[[0,1],[1,0],[2,0],[3,0]]});
 /* what a season brings: seasons.glsl */

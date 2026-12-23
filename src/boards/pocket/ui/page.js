@@ -11,6 +11,7 @@ const HELP = [
   ['Don’t dawdle.', 'After seven turns the germs get angrier every turn.'],
   ['By day, patients come in.', 'Read the box, answer all their questions, then go over them together. $25 for each one right, and $60 more when most of them are.'],
   ['Look around your practice.', 'Drag to move. Pinch, scroll or tap + and − to come closer or see all the way to the harbor. Tap a room to open it. It has the same season and time of day as you do.'],
+  ['Every room can be made better,', 'twice. Tap Build to see what each one does.'],
 ];
 const SHELL = `
 <canvas id="dp-view" aria-hidden="true"></canvas>
@@ -78,7 +79,7 @@ module.exports = function page(root, icons) {
 
   /* the practice with nothing over it. now: the day and the money. list: [{ id, name, more, n (how many wait), go }], the first one big */
   function home(now, list) {
-    $('panel').hidden = $('play').hidden = true; hold(false); $('now').innerHTML = `<span>${esc(now.day)}</span><b>$${now.money}</b>`; const nav = $('home'), had = nav.contains(document.activeElement) && document.activeElement.id;
+    $('panel').hidden = $('play').hidden = true; hold(false); $('now').innerHTML = `<span>${esc(now.day)}</span><b>$${now.money.toLocaleString('en-US')}</b>`; const nav = $('home'), had = nav.contains(document.activeElement) && document.activeElement.id;
     nav.innerHTML = list.map((b, i) => `<button type="button" id="dp-${b.id}" class="${i ? 'dp-plain' : 'dp-go'}"><span>${esc(b.name)}</span><small>${esc(b.more)}</small>${b.n ? `<i>${b.n}</i>` : ''}</button>`).join(''); list.forEach(b => { $(b.id).onclick = b.go; });
     nav.hidden = $('now').hidden = false; if (had && $(had.slice(3))) $(had.slice(3)).focus({ preventScroll: true }); else if (!nav.contains(document.activeElement)) el.focus({ preventScroll: true }); layout();
   }

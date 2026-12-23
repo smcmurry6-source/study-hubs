@@ -19,7 +19,7 @@
   const VS_FULL = `#version 300 es
   void main(){vec2 p=vec2(gl_VertexID%2,gl_VertexID/2)*4.-1.;gl_Position=vec4(p,0,1);}`;
   const FS_LIT = `#version 300 es
-  precision highp float;precision highp int;uniform highp sampler2D uG0,uG1,uP;uniform vec2 uV;uniform int uN,uK;uniform vec4 uL[30],uD[30];uniform float uHa[30];uniform vec4 uS[16];uniform vec3 uUp;uniform vec4 uAmb;uniform vec4 uMoon,uMoonC,uSun,uFog,uFogC,uEdge,uRay;uniform vec3 uBg0,uBg1,uWarm;uniform float uT;out vec4 o;
+  precision highp float;precision highp int;uniform highp sampler2D uG0,uG1,uP;uniform vec2 uV;uniform int uN,uK;uniform vec4 uL[40],uD[40];uniform float uHa[40];uniform vec4 uS[24];uniform vec3 uUp;uniform vec4 uAmb;uniform vec4 uMoon,uMoonC,uSun,uFog,uFogC,uEdge,uRay;uniform vec3 uBg0,uBg1,uWarm;uniform float uT;out vec4 o;
   const float B[16]=float[16](0.,8.,2.,10.,12.,4.,14.,6.,3.,11.,1.,9.,15.,7.,13.,5.);
   void main(){ivec2 f=ivec2(gl_FragCoord.xy);vec4 a=texelFetch(uG0,f,0),b=texelFetch(uG1,f,0);float by=(B[(f.x&3)+(f.y&3)*4]+.5)/16.-.5;int m=int(a.r*255.+.5);float y=gl_FragCoord.y/uV.y;vec3 c;float glow=0.;float z=-900.;
    if(m==0){c=mix(uBg0,uBg1,floor(clamp(y+by*.05,0.,1.)*18.)/18.);}
@@ -71,9 +71,9 @@
     g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.pixelStorei(g.UNPACK_ALIGNMENT, 1);
     const tex = (f, w, h) => { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, f], [g.TEXTURE_MAG_FILTER, f], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v); if (w) g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, null); return t; };
     /* the sheets, two pictures each: what every pixel is made of, exact, and its shape (which way it faces and how near), in gray at half the
-       size. There is room for six at a time. The first three are always here; the others take turns: a region's own sheet or the practice's people, and
-       one season. use(name) says whose turn it is. A sprite of a sheet that isn't in yet, or whose turn it isn't, isn't drawn */
-    const PLACE = { pocket: 0, burrow: 1, clinic: 2, gumwood: 3, people: 3, yard: 4, winter: 5, spring: 5, summer: 5, fall: 5 }, PLACES = 6;
+       size. There is room for six at a time. The first three are always here; the others take turns: the burrow or the practice's rooms, a region's own
+       sheet or the practice's people, and one season. use(name) says whose turn it is. A sprite of a sheet that isn't in yet, or whose turn it isn't, isn't drawn */
+    const PLACE = { pocket: 0, burrow: 1, rooms: 1, clinic: 2, gumwood: 3, people: 3, yard: 4, winter: 5, spring: 5, summer: 5, fall: 5 }, PLACES = 6;
     const names = Object.keys(ART.sheets), sheets = names.map(() => null), SPR = {}, turn = [0, 1, 2, 3, names.indexOf('yard'), names.indexOf('winter')], picture = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Could not load ' + n)); i.src = url(n + '.webp'); });
     const UNITS = [0, PLACES].map(k => Array.from({ length: PLACES }, (_, i) => i + k)), none = [tex(g.NEAREST, 1, 1), tex(g.LINEAR, 1, 1)];
     async function load(n) {
@@ -91,13 +91,14 @@
     let W = 0, H = 0, R = null; const fbo = (ts, d) => { const f = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, f); ts.forEach((t, i) => g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0 + i, g.TEXTURE_2D, t, 0)); if (d) g.framebufferRenderbuffer(g.FRAMEBUFFER, g.DEPTH_ATTACHMENT, g.RENDERBUFFER, d); g.drawBuffers(ts.map((_, i) => g.COLOR_ATTACHMENT0 + i)); return f; };
     function alloc(w, h) { if (R) { R.t.forEach(t => g.deleteTexture(t)); R.f.forEach(f => g.deleteFramebuffer(f)); g.deleteRenderbuffer(R.d); } W = Math.ceil(w / 32) * 32; H = Math.ceil(h / 32) * 32; const d = g.createRenderbuffer(); g.bindRenderbuffer(g.RENDERBUFFER, d); g.renderbufferStorage(g.RENDERBUFFER, g.DEPTH_COMPONENT24, W, H); const a = tex(g.NEAREST, W, H), b = tex(g.NEAREST, W, H), l = tex(g.LINEAR, W, H), m = [1, 2, 3, 4].map(k => tex(g.LINEAR, W >> k, H >> k)); R = { t: [a, b, l, ...m], d, a, b, l, m, gf: fbo([a, b], d), lf: fbo([l], d), mf: m.map(t => fbo([t])) }; R.f = [R.gf, R.lf, ...R.mf]; }
     const bind = (i, t) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, t); };
-    const li = new Float32Array(120), ld = new Float32Array(120), lh = new Float32Array(30), sh = new Float32Array(64); let nl = 0, ns = 0, VH = 0;
+    const li = new Float32Array(160), ld = new Float32Array(160), lh = new Float32Array(40), sh = new Float32Array(96); let nl = 0, ns = 0, VH = 0;
     const E = {
       SPR, load, use(n) { const at = names.indexOf(n); turn[PLACE[n]] = at; learn(at); }, has: n => !!sheets[names.indexOf(n)], on: n => !!SPR[n] && turn[SPR[n].place] === SPR[n].sheet,
       begin(vw, vh) { ni = nf = nl = ns = 0; VH = vh; if (vw > W || vh > H) alloc(Math.max(vw, W), Math.max(vh, H)); E.vw = vw; E.vh = vh; },
       spr(n, f, x, y, z, o) { const s = SPR[n], r = s && s.f[f]; if (!r || ni >= 640 || turn[s.place] !== s.sheet) return; const sx = o && o.sx || 1, sy = o && o.sy || 1, a = o && o.rot || 0, c = Math.cos(a), q = Math.sin(a), i = ni++ * NI, m = o && o.map; if (!a && !(o && o.free)) { x = Math.round(x); y = Math.round(y); } ib.set([x, y, z, r[0], r[1], r[2], r[3], r[4], r[5], c * sx, -q * sy, q * sx, c * sy, s.z[0], s.z[1], s.place, o && o.flash || 0, o && o.bias || 0, o && o.show != null ? o.show : 1], i); for (let k = 0; k < 4; k++) { ib[i + 19 + k] = m && m[k] ? m[k][0] : 0; ib[i + 23 + k] = m && m[k] ? m[k][1] : 0; } },
-      light(x, y, z, r, k, c, halo) { if (nl >= 30 || k <= 0) return; li.set([x, VH - y, z, r], nl * 4); ld.set([c[0], c[1], c[2], k], nl * 4); lh[nl++] = halo || 0; },
-      shadow(x, y, z, r) { if (ns < 16) sh.set([x, VH - y, z, r], ns++ * 4); },
+      /* the first forty, and only what reaches the picture */
+      light(x, y, z, r, k, c, halo) { if (nl >= 40 || k <= 0 || x < -r || y < -r || x > E.vw + r || y > E.vh + r) return; li.set([x, VH - y, z, r], nl * 4); ld.set([c[0], c[1], c[2], k], nl * 4); lh[nl++] = halo || 0; },
+      shadow(x, y, z, r) { if (ns < 24 && x > -r && y > -r && x < E.vw + r && y < E.vh + r) sh.set([x, VH - y, z, r], ns++ * 4); },
       fx(k, x, y, z, hx, hy, rot, t, c, a, add) { if (nf >= 1400) return; fb.set([x, y, z, hx, hy, rot, k, t, c[0], c[1], c[2], a, add ? 1 : 0], nf++ * NF); },
       end(e) {
         const vw = E.vw, vh = E.vh, cw = canvas.width, ch = canvas.height; g.disable(g.BLEND); g.enable(g.DEPTH_TEST); g.depthMask(true); g.depthFunc(g.LEQUAL);

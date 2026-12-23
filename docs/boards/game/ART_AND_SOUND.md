@@ -91,7 +91,7 @@ pick its place file by region, where it now asks for `gumwood.js`; have `sound/p
 |---|---|---|
 | Timmy | 14 animations, 6 kit outfits, 60 instruments in hand by family, headlamp | 200 KB |
 | Each region (8) | Ground, houses, far and near layers, ceiling, weather, 12 props, healed version, 5 germs, map backdrop | 700 KB |
-| Clinic | 14 rooms at 3 levels, yard, street, four seasons. *DP-08: five rooms 52 KB, the yard 113, a season 5 to 21, of which only one is ever fetched* | 500 KB |
+| Clinic | 14 rooms at 3 levels, yard, street, four seasons. *DP-08b: the first two rooms, what grows on the lawn and everyone in them 38 KB, the other rooms and the wreck 156, the yard 112, a season 5 to 21, of which only one is ever fetched* | 500 KB |
 | People | 9 regulars, 6 staff, 16 patients from parts, Floss: walk, sit, lie, talk. *DP-07: eleven busts with five faces each, colored by `data/people.js`, two children and the thank-yous: 67 KB, fetched the first time by day* | 200 KB |
 | The opening | Graduation hall, ferry and harbor, the dark practice; Timmy in cap and gown ([OPENING.md](OPENING.md)) | 400 KB, only if watched |
 | Decorations | 120 pieces, 4 turns each | 300 KB, by set |

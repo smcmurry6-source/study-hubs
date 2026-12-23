@@ -284,5 +284,6 @@ And, checked in CI on every rules change:
   and only reached 65%. A path always the same length would be less of a choice.
 - **About even: knowledge and cleverness.** Going from 55% to 70% right adds 16 points. Playing instruments sensibly rather than at random adds
   14, and about 25 if the path and the picks were random as well. The first number is fixed by the table above.
-- **The rooms** (at 60% right) add 8 points when every one is at level 1, as planned, and 13 when every one is at level 3, which is more. DP-08b prices them;
-  look at it again there and in DP-20.
+- **The rooms** (DP-08b, 6,000 story nights at 60% right, 70.9% without any) add 8.1 points when every one is at level 1, as planned, 9.6 at level 2 and 15.7 at level 3, which is more: the
+  whole of level 3 is about $106,500 of play away. At level 3 each alone adds: dental lab 3.4, hygiene bay, break room, surgery suite and garden 2.3, sterilization 1.3, kids' corner 0.8,
+  pharmacy 0.7, x-ray room 0 (the made-up student doesn't plan ahead; a person can). The test holds the total under 16. Look at it again in DP-20.

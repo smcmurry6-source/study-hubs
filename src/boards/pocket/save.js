@@ -5,14 +5,15 @@
    order and any number of times, with the same result:
      purse   { device: { n, earned, fights, wins,       each device writes only its own line; the line with the higher n is the newer.
                          cases, good } }           cases: patients finished by day; good: those with 60% or more right
-     bought  { 'steri:1': 200 }                        each thing you own and what it cost. Money is what was earned less this,
+     bought  { 'steri:1': 200, 'steri:2': 400 }        each thing you own and what it cost; a room's levels are a thing each. Money is what was earned less this,
                                                        so a room bought on two devices is paid for once
      best    { level: 4, 'tool:hoe': 1 }               only grows: the higher one. tool: an instrument found; friend: nights a germ made
                                                        friends; story: how far a region's story is; seen: a thing that has been
                                                        explained (data/lessons.js); thanks: what patients have left, how many of each
      last    { night: { at, v }, sound: { at, v } }    the newest one. sound: on or off, once it's been asked; music, effects: how loud, 0 to 1; night: the night in progress (rules/tonight.js); solace: the last
                                                        night was lost, and the next starts with a charm; day: who has come in today, by
-                                                       their cases' ids; chair: the patient in the chair, and what's been picked (learn/cases.js)
+                                                       their cases' ids; chair: the patient in the chair, and what's been picked (learn/cases.js); read: what
+                                                       was read in the Library for the next night, { night, units, at: [sections] }; carry: the charm the Surgery suite kept for it
      born    { id: 0 }                                 which save this is, and how many times it was started over; linked devices
                                                        have both ids. A save from before a start-over loses to the one after it
                                                        (whole, so there the order can matter when three have been apart)
@@ -33,9 +34,9 @@ const fresh = () => ({ ...blank(), born: { [code()]: 0 } });
 const STEPS = {
   // 1: money, rooms, level, fights and wins on one device (DP-01)
   1(s) {
-    const rooms = [...new Set(Array.isArray(s.rooms) ? s.rooms : [])].filter(r => Object.hasOwn(ROOMS, r)), to = fresh(), spent = rooms.reduce((n, r) => n + ROOMS[r].cost, 0);
+    const rooms = [...new Set(Array.isArray(s.rooms) ? s.rooms : [])].filter(r => Object.hasOwn(ROOMS, r)), to = fresh(), spent = rooms.reduce((n, r) => n + ROOMS[r].cost[0], 0);
     to.purse[code()] = { n: 1, earned: count(s.money) + spent, fights: count(s.fights), wins: count(s.wins) };
-    rooms.forEach(r => { to.bought[r + ':1'] = ROOMS[r].cost; }); to.best.level = Math.max(1, count(s.level)); if (s.sound === false) to.last.sound = { at: 1, v: false };
+    rooms.forEach(r => { to.bought[r + ':1'] = ROOMS[r].cost[0]; }); to.best.level = Math.max(1, count(s.level)); if (s.sound === false) to.last.sound = { at: 1, v: false };
     return to;
   },
 };
@@ -90,9 +91,15 @@ function open(store, now = Date.now) {
   return {
     get data() { return s; }, get rev() { return rev; }, take(other) { s = merge(s, other); return change(); },
     get money() { return money(s); }, get level() { return s.best.level; }, get fights() { return total(s, 'fights'); }, get wins() { return total(s, 'wins'); }, get cases() { return total(s, 'cases'); }, get good() { return total(s, 'good'); },
-    get rooms() { return Object.keys(s.clinic.rooms).filter(r => Object.hasOwn(ROOMS, r)); }, get sound() { return get('sound', true) !== false; }, get asked() { return get('sound', null) !== null && s.last.sound.at > SOUND; }, volume(k) { const v = get(k, 1); return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; }, get tonight() { return get('night', null); },
+    /* levels: every room that stands and how far along it is, { op: 1, wait: 1, steri: 2 }; rooms: the ones that were bought */
+    get levels() { const at = s.clinic.rooms; return Object.fromEntries(Object.keys(ROOMS).map(r => [r, Math.min(3, Math.max(at[r] || 0, ROOMS[r].own || 0))]).filter(x => x[1])); },
+    get rooms() { return Object.keys(ROOMS).filter(r => !ROOMS[r].own && s.clinic.rooms[r]); }, get sound() { return get('sound', true) !== false; }, get asked() { return get('sound', null) !== null && s.last.sound.at > SOUND; }, volume(k) { const v = get(k, 1); return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; }, get tonight() { return get('night', null); },
     earn(n) { if (n) mine(p => { p.earned += n; }); }, began() { mine(p => { p.fights++; }); }, won() { mine((p, s) => { p.wins++; s.best.level++; }); },
-    buy(room) { const k = room + ':1', c = ROOMS[room].cost; change(); if (s.bought[k] !== undefined || money(s) < c) return false; change(s => { s.bought[k] = c; }); return true; },
+    /* what the room's next level is, and what it costs: { to, cost }, or null when it's finished */
+    next(room) { const to = (this.levels[room] || 0) + 1; return to > 3 ? null : { to, cost: ROOMS[room].cost[to - 1] }; },
+    /* to: the level that was offered. Bought in another tab since, it isn't paid for again, nor is the one after it bought by mistake */
+    buy(room, to) { change(); const n = this.next(room); if (!n || (to && n.to !== to) || money(s) < n.cost) return false; change(s => { s.bought[room + ':' + n.to] = n.cost; }); return true; },
+    get read() { return get('read', null); }, setRead(v) { if (v || get('read', null)) last('read', v); }, get carry() { return get('carry', null); }, setCarry(v) { if (v !== get('carry', null)) last('carry', v || null); },
     /* what only grows: is it there, how far it is, and more of it */
     has(k) { return !!s.best[k]; }, far(k) { return s.best[k] || 0; }, mark(k, n = 1) { if (!(s.best[k] >= n)) change(s => { s.best[k] = Math.max(s.best[k] || 0, n); }); },
     /* by day. A visit that's over is one change: how it came out, its pay and what they left, so none of it is ever there without the rest */

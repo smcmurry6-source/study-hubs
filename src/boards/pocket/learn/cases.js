@@ -11,6 +11,7 @@
      last(id)  the latest try: true, false, or null if it was never answered
      ready     { unit: 0 to 1 }, how ready each unit is */
 'use strict';
+const { day: room } = require('../data/day-rooms.js');
 const PER_DAY = 2, RIGHT = 25, WELL = 60, PASS = .6;      // two are waiting each day; $25 a right answer, $60 more when 60% of them are (CLINIC.md, "What things cost")
 const BACK = 60, AGAIN = 3, NEW_DAYS = 14;                // days: a finished case comes back with a new face, one that was referred comes back, how long a new case goes first
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -63,7 +64,7 @@ function more(d, ctx, not = []) { const [c] = some(ctx, 1, [...d.ids, ...d.seen,
      case   the case's id; null for a visit with no box, which is any list of questions (the first patient of all has one: DP-10b)
      who    says which face and name they have (data/people.js), so they keep them until they've gone
      picks  p the choice, s sure or not, w what the question said then, f how its choices were laid out
-     end    null until the last question; then { right, of, well, pay, gift, at }: at is how far through Rounds */
+     end    null until the last question; then { right, of, well, pay, each, gift, at }: each is what a right answer paid, at how far through Rounds */
 const visit = (c, who, ask = c.items.map(q => q.id)) => ({ v: 1, case: c ? c.id : null, ask, who, picks: {}, end: null });
 /* a visit from a save, or null when there's nothing of it left to ask or go over */
 function load(raw, ctx) {
@@ -71,7 +72,7 @@ function load(raw, ctx) {
   if (raw.case !== null && !ctx.cases.some(c => c.id === raw.case)) return null;
   const v = { v: 1, case: raw.case, ask: raw.ask.filter(id => typeof id === 'string'), who: { seed: raw.who.seed, name: String(raw.who.name || '') }, picks: {}, end: null }, on = asked(v, ctx); if (!on.length) return null;
   for (const id in raw.picks) { const k = raw.picks[id]; if (v.ask.includes(id) && isObj(k) && Number.isInteger(k.p)) v.picks[id] = { p: k.p, s: k.s ? 1 : 0, w: k.w, f: isObj(k.f) ? k.f : null }; }
-  const e = raw.end; if (isObj(e) && ['right', 'of', 'pay', 'at'].every(k => Number.isInteger(e[k]) && e[k] >= 0)) v.end = { right: e.right, of: e.of, well: !!e.well, pay: e.pay, gift: typeof e.gift === 'string' ? e.gift : null, at: e.at };
+  const e = raw.end; if (isObj(e) && ['right', 'of', 'pay', 'at'].every(k => Number.isInteger(e[k]) && e[k] >= 0)) v.end = { right: e.right, of: e.of, well: !!e.well, pay: e.pay, each: Number.isInteger(e.each) ? e.each : RIGHT, gift: typeof e.gift === 'string' ? e.gift : null, at: e.at };
   return v;
 }
 /* the questions of a visit that are in the bank today, in order */
@@ -83,8 +84,11 @@ function next(v, ctx) { const on = asked(v, ctx), i = on.findIndex(q => !picked(
 function answer(v, q, { pick, sure, shown }) { v.picks[q.id] = { p: pick, s: sure ? 1 : 0, w: words(q), f: shown || null }; }
 /* every question with what was picked, for Rounds and for the record. One that was edited after the visit ended is still gone over, as it is now, without the pick */
 const rows = (v, ctx) => asked(v, ctx).map(q => { const k = picked(v, q); return { q, pick: k ? k.p : null, sure: !!k && !!k.s, shown: k ? k.f : null, ok: !!k && k.p === q.answer }; });
-/* the last one is in: how it came out. gift: what they leave if it went well */
-function finish(v, ctx, gift = null) {
-  const r = rows(v, ctx), right = r.filter(x => x.ok).length, well = right / r.length >= PASS; v.end = { right, of: r.length, well, pay: right * RIGHT + (well ? WELL : 0), gift: well ? gift : null, at: 0 }; return r;
+/* the last one is in: how it came out. gift: what they leave if it went well; rates: what a visit pays in this practice (rates()) */
+function finish(v, ctx, gift = null, rates = { right: RIGHT, well: WELL }) {
+  const r = rows(v, ctx), right = r.filter(x => x.ok).length, well = right / r.length >= PASS; v.end = { right, of: r.length, well, pay: right * rates.right + (well ? rates.well : 0), each: rates.right, gift: well ? gift : null, at: 0 }; return r;
 }
-module.exports = { PER_DAY, RIGHT, WELL, PASS, BACK, AGAIN, hash, cases, stands, day, waiting, more, visit, load, asked, next, answer, rows, finish };
+/* what the rooms do by day: who comes in, and what a right answer and a visit that went well pay. levels: save.js's */
+const perDay = levels => PER_DAY + room(levels, 'wait', 'patients') + room(levels, 'op2', 'patients');
+const rates = levels => { const k = 1 + room(levels, 'op2', 'more'); return { right: Math.round((RIGHT + room(levels, 'op', 'right')) * k), well: Math.round(WELL * k) }; };
+module.exports = { perDay, rates, PER_DAY, RIGHT, WELL, PASS, BACK, AGAIN, hash, cases, stands, day, waiting, more, visit, load, asked, next, answer, rows, finish };

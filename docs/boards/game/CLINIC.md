@@ -44,31 +44,44 @@ record, so one you've started missing at night comes back sooner.
 Two to start, twelve to buy, three levels each. A room shows its level: better tools, more light, more people, more life.
 Every room changes the night in one way you can feel.
 
-**A room you haven't bought is a ruin:** planks across the door, cobwebs, a bucket under a leak. It's how Timmy found the whole building
-([OPENING.md](OPENING.md)). Buying it plays a short repair, planks off and lights on. The two you start with are patched and plain. From outside, the building
-looks as far along as it is: boarded windows clear one by one, and the sign straightens with the first room.
-DP-08b draws this, in place of the empty lot an unbuilt room is today, and gives the two starting rooms a wrecked state as well, in layers that come
-off one at a time (planks, webs, the hole in the roof, rubble), which DP-10b's repairs use.
+**A room you haven't bought is lawn,** with whatever grows there by itself: a few wildflowers, a small shrub, stones, a stump. No signs or outlines. A tap on the spot opens Build at that room,
+the Build button says how many you can afford, and buying one plays a short build. Sam, 2026-12-23, on seeing them all drawn as ruins: "Dont have the entire layout be in ruins to start with. To begin with it should
+only be the first two or so tiles. The rest where you can expand should just be indicated another way", and then, of boards with a plus and chalked corners: "The indicators are too much. Needs to be more subtle or just nature or something." So **only the two starting rooms are ever a wreck** ([OPENING.md](OPENING.md)),
+and once they're put right they are patched and plain. The sign out front straightens with the first room you add.
+The two starting rooms' wrecked state is in layers that come off one at a time (planks, webs, the hole in the roof, rubble), which DP-10b's repairs use.
 
-| Room | First level | Levels 2 and 3 | Price |
-|---|---|---|---|
-| Waiting room, Operatory | (yours) | More patients a day, a nicer clinic | |
-| Sterilization | Start every fight with Block 3 | 4, 5 | $200 |
-| Hygiene bay | Scaling does 1 more | Offered more often; one free upgrade a night | $300 |
-| X-ray room | See the next two moves of tough germs | Of all germs; of the boss | $450 |
-| Pharmacy | Dose starts 1 higher | One free Medicine a night; 2 higher | $600 |
-| Break room | Rest: start with 1 more health | 2, 3 | $800 |
-| Second operatory | A third patient each day | A fourth; cases pay 25% more | $1,000 |
-| Library | Read a section of the notes first, and its unit's right answers pay $5 more tonight | $8; two units | $1,250 |
-| Dental lab | Choose one more instrument, of three, before you go | Upgrade one too; choose of five | $1,500 |
-| Terrarium | Your helper grows faster | Bring a second helper as a spare; they meet and play | $1,800 |
-| Kids' corner | One reroll of an instrument choice each night | Two, three | $2,100 |
-| Surgery suite | Bosses drop one more charm to choose from | Two; keep one for the next night | $2,500 |
-| Garden | One more encounter on every path | Rarer ones; choose between two | $3,000 |
+| Room | First level | Second | Third | Prices |
+|---|---|---|---|---|
+| Your operatory | (yours) | Right answers in the chair pay $5 more | $10 more | $1,200, $2,450 |
+| Waiting room | (yours) Two patients a day | One more | Two more | $700, $1,400 |
+| Sterilization room | Start every fight with Block 3 | 4 | 5 | $200 |
+| Hygiene bay | Scaling does 1 more | Offered more often | Polish an instrument for free, once a night | $300 |
+| X-ray room | See a tough germ's next two moves | Every germ's | The boss's too | $450 |
+| Pharmacy | Medicine starts 1 stronger | The first one each night is free | 2 stronger | $600 |
+| Break room | Set out with 1 more health | 2 | 3 | $800 |
+| Second operatory | One more patient a day | Two more | Every visit pays 25% more | $1,000 |
+| Library | Read a section of the notes first, and its unit's right answers pay $5 more tonight | $8 | Two sections, two units | $1,250 |
+| Dental lab | Choose one more instrument, of three, before you go | One you carry sets out polished | Choose of five | $1,500 |
+| Terrarium | A home for two germs who made friends | Four, and a waterfall | Six, and a house in a tree | $1,800 |
+| Kids' corner | See other instruments to choose from, once a night | Twice | Three times | $2,100 |
+| Surgery suite | Tough germs drop three charms to choose from, not two | Four | Win, and keep one for the next night | $2,500 |
+| Garden | One more person to meet on every path | Everyone has something rare to offer | Three offers each, not two | $3,000 |
 
-Level 2 costs twice the first price and level 3 three and a half times. All twelve come to about $100,000: something new
-nearly every night at first, and about 130 days of steady play to finish. Rooms make a night richer; all of them at the first level add about 8 points
-to the win rate at the same accuracy (DP-02 cut the numbers to get there; at the third level they add about 13, more than planned: [RULES.md](RULES.md)), so a new player isn't far behind.
+One price is the first level's: the second costs twice it and the third three and a half times it. All of it comes to $106,500: something new
+nearly every night at first, and about 130 days of steady play to finish. Rooms make a night richer; what they add to the win rate is in [RULES.md](RULES.md).
+
+**As built** (DP-08b, 2026-12-23):
+
+- **The Build sheet** lists what you haven't bought, then "Make one better", then what's finished. A tap on a room or a plot opens it at that room. Buying shows it going up, or a shorter build
+  for a room made better.
+- **What changed from the plan:** the Surgery suite works on tough germs' charms, since a boss ends the night and its charm would be no use. The Garden's third level gives three offers. The
+  Terrarium only houses germs who made friends until helpers exist (DP-10). The two starting rooms' levels got prices and jobs of their own.
+- **The Library** is the hub's own notes, a section at a time, with the units tonight's region asks about first. A section counts once its last button is tapped, for that unit and the next
+  night, and that night the unit can turn up as if it were the region's own. Reading more is always possible and pays nothing. Nothing in it leads out of the game: source chips and links stay in the hub.
+- **More patients** come in with the waiting room and the second operatory: up to six a day.
+- **People** work in each room, and whoever passes through visits rooms they can walk to. A room with no way in yet is lived in all the same.
+- **The other rooms are a sheet of their own** (156 KB), fetched as the game opens and drawn when it's here.
+- Not yet: moving things (DP-08c). A house with everything at level 3 is very full, and small on a phone until you pinch in.
 
 ## The seasons are the real ones
 
@@ -100,7 +113,7 @@ Today's date decides, for everyone, always. There is no season to pick or unlock
   and evenings. With motion turned off nothing falls, drifts or flies.
 - **Clothes:** the people outside and in the waiting room are drawn again for winter, summer and fall; spring has raincoats and umbrellas.
 - **Downloads:** the yard once (about 113 KB) and only the season it is (5 to 21 KB). Without them the practice still opens, on a plain lawn.
-- Not yet: the seasons' own sounds outside, and what people say about them (DP-08b, DP-09).
+- Not yet: the seasons' own sounds outside, and what people say about them (DP-08c, DP-09).
 
 ## Decorating
 

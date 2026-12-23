@@ -251,7 +251,14 @@ test('what the practice does for a night', () => {
   const x = l => ['gingi', 'calculus', 'cavity'].map(id => F.sees(F.create({ rooms: { xray: l }, ...real(id) }))); eq([x(1), x(2), x(3)], [[1, 2, 1], [2, 2, 1], [2, 2, 2]]);
   const p = ready({ rooms: { pharmacy: 1 } }); use(p, 'abx'); eq(p.foes[0].dose, 7); const h = ready({ rooms: { hygiene: 1 } }); eq(lost(h, () => use(h, 'scaler')), 7);
   const n = rooms => N.create({ rooms }); eq(n({ break: 1 }).max, 60 + ROOM.break.health[0]); eq([1, 2, 3].map(lab => [n({ lab }).stage, n({ lab }).offer.length, n({ lab }).bag.filter(c => c.up).length]), [['pick', 3, 0], ['pick', 3, 1], ['pick', 5, 1]]); eq(n({ kids: 3 }).rolls, 3); eq(n({ garden: 1 }).path.stops.length, n({}).path.stops.length + 1);
-  const b = N.create({ rooms: { surgery: 1 } }); b.path.stops[0] = [{ kind: 'boss', to: [] }]; N.go(b, 0); b.fight.over = 'win'; N.settle(b); eq([b.won, b.offer.length], [true, 2]);
+  eq([1, 2, 3].map(surgery => { const t = won('tough', [], { rooms: { surgery } }); N.take(t, 0); return t.offer.length; }), [3, 4, 4]);
+  const last = (surgery, carried) => { const b = N.create({ carried, rooms: { surgery } }); b.path.stops[0] = [{ kind: 'boss', to: [] }]; N.go(b, 0); b.fight.over = 'win'; return N.settle(b); }; eq([last(2, 'bib').offer, last(3, 'bib').offer, last(3, null).offer], [null, ['bib'], null]);
+  const l = N.create({ rooms: { lab: 1 }, solace: true }); N.take(l, null); eq([l.stage, l.offer.length], ['charm', 3]); N.wear(l, 0); eq(l.stage, 'path'); const k = N.create({ rooms: { lab: 3, kids: 1 } }); N.reroll(k); eq([k.offer.length, k.rolls], [5, 0]);
+  const h3 = N.create({ rooms: { hygiene: 3 } }), u = h3.bag[0].u; N.polish(h3, u); N.polish(h3, h3.bag[1].u); eq([h3.polish, h3.bag.filter(c => c.up).map(c => c.u)], [0, [u]]);
+  for (let seed = 0; seed < 40; seed++) { const g = stop('encounter', { seed, rooms: { garden: 2 } }); ok(g.meeting.from.some(id => TRADES[id].win.charm || TRADES[id].win.instrument), 'something rare from everyone'); }
+});
+test('a section read in the Library pays for its unit\u2019s right answers, and only those', () => {
+  const n = N.create({}); eq(N.studied(n, 'perio').read, null); n.read = { units: ['perio'], pay: 5, sum: 0 }; n.right = 2; const was = N.pay(n).total; N.studied(n, 'perio'); N.studied(n, 'endo'); eq([n.read.sum, N.pay(n).total - was, N.money(n) - n.right * F.PAY.right], [5, 5, 5]);
 });
 
 /* ---------- a night ---------- */
@@ -339,7 +346,7 @@ test('the targets hold', async t => {
 test('honesty pays with every charm, no pair runs away, and the practice adds only so much', async () => {
   const c = keys(CHARMS), n = 480, best = [['loupes', 'coin'], ['razor', 'beam'], ['bib', 'coin'], ['textbook', 'living'], ['molar', 'beam']], rooms = l => Object.fromEntries(keys(ROOM).map(k => [k, l]));
   const got = await sim.all([...c.flatMap(id => ['honest', 'always', 'never'].map(sure => ({ n, opts: { wear: [id] }, who: { p: .6, sure } }))), ...best.map(wear => ({ n, opts: { depth: 6, wear }, who: { p: .7 } })), { n: NIGHTS, opts: {}, who: { p: .6 } }, { n: NIGHTS, opts: { rooms: rooms(1) }, who: { p: .6 } }, { n: NIGHTS, opts: { rooms: rooms(3) }, who: { p: .6 } }]), pc = i => sim.pc(got[i]);
-  c.forEach((id, i) => ok(pc(i * 3) >= Math.max(pc(i * 3 + 1), pc(i * 3 + 2)) - 5, `${id}: ${[0, 1, 2].map(k => pc(i * 3 + k).toFixed(1))}`)); best.forEach((p, i) => ok(pc(c.length * 3 + i) < 97, p.join(' and '))); const at = c.length * 3 + best.length; ok(pc(at + 1) - pc(at) < 8 + SLACK, `rooms add ${pc(at + 1) - pc(at)}`); ok(pc(at + 2) - pc(at) < 13 + SLACK, `finished rooms add ${pc(at + 2) - pc(at)} (CLINIC.md)`);
+  c.forEach((id, i) => ok(pc(i * 3) >= Math.max(pc(i * 3 + 1), pc(i * 3 + 2)) - 5, `${id}: ${[0, 1, 2].map(k => pc(i * 3 + k).toFixed(1))}`)); best.forEach((p, i) => ok(pc(c.length * 3 + i) < 97, p.join(' and '))); const at = c.length * 3 + best.length; ok(pc(at + 1) - pc(at) < 8 + SLACK, `rooms add ${pc(at + 1) - pc(at)}`); ok(pc(at + 2) - pc(at) < 16 + SLACK, `finished rooms add ${pc(at + 2) - pc(at)} (CLINIC.md)`);
 });
 test('the first night: a new student at 70% wins most of the time, and it gets harder', () => {
   const win = (p, level) => { let w = 0; for (let i = 0; i < 300; i++) w += P.fight(F.create({ seed: i + 1, level, charms: [['loupes', 'razor', 'beam'][i % 3]] }), { seed: i * 31 + 7 }, { p }).over === 'win'; return w / 3; };
