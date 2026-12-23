@@ -7,7 +7,7 @@ requested-by: Sam
 due: 
 waiting-on: Sam (playing the prototype)
 agent: Claude Code
-pr: 
+pr: https://github.com/smcmurry6-source/study-hubs/pull/684
 ---
 
 # Deep Pocket: the boards hub's game, in place of Chairside
