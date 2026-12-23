@@ -68,7 +68,7 @@ module.exports = async function open(o) {
 
   const B = burrow(w), K = clinic(w);
   const api = {
-    art, reset: B.reset, enter: B.enter, attack: B.attack, throwTool: B.throwTool, guard: B.guard, gleam: B.gleam, beam: B.beam, cut: B.cut,
+    art, reset: B.reset, enter: B.enter, carry: B.carry, attack: B.attack, throwTool: B.throwTool, guard: B.guard, gleam: B.gleam, beam: B.beam, cut: B.cut,
     foeMove: B.foeMove, rage: B.rage, foeDies: B.foeDies, timmyFalls: B.timmyFalls, setPlates: B.setPlates, foePos: B.foePos, timPos: B.timPos,
     poison: B.poison, cheer: B.cheer, flinch: B.flinch, roarSmall: B.roarSmall, block: B.block, dose: B.dose,
     showRooms: K.showRooms, build: K.build, wait: w.wait, onresize: null,

@@ -32,6 +32,10 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-23 (Boards branch only, Deep Pocket keeps your fight)** — Leave, close or reload Deep Pocket in the middle of a fight and
+  it picks up at the same question or hand, with every answer and dollar kept. Two devices' saves are put together without losing
+  money or rooms. `migration_v111.sql` (the save on the server, the weekly challenge, the class boss, visits and gifts; **not applied**), its suite
+  `tools/release/game.js`, and `tools/ci/game-save.test.js`.
 - **2026-12-23 (Boards branch only, Deep Pocket moves in)** — The boards hub's arcade now has Deep Pocket: Timmy fights a grumpy
   germ in a gum pocket, every turn starts with a question from the hub's whole bank, and the pay builds a small practice. Answers
   count toward progress and Today's set, once each. It replaces Chairside, whose code, tests and two trophies are gone (the site

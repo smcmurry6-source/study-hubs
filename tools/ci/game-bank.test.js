@@ -1,12 +1,12 @@
 // The bank can change under Deep Pocket and nothing breaks (docs/boards/game/LEARNING.md, "Adding questions"): the real bank
-// plus 500 made-up questions, 20 cases and a new unit, 30 retired and 50 edited in the middle of a night, old saves, and
+// plus 500 made-up questions, 20 cases and a new unit, 30 retired and 50 edited in the middle of a night, and
 // 1,000 nights of play over a few months. Then again with 5,000 questions, where the next one must take under 5 ms.
 //   node tools/ci/game-bank.test.js
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict');
 const real = require('../../hubs/boards/content/questions.json'), core = require('../../hubs/boards/content/core.json');
 const bankOf = require('../../src/boards/pocket/learn/bank.js'), queue = require('../../src/boards/pocket/learn/queue.js');
-const saves = require('../../src/boards/pocket/save.js'), { unitsOf, gaps, REGIONS } = require('../../src/boards/pocket/data/regions.js'), { next: roll } = require('../../src/boards/pocket/rules/rng.js');
+const { unitsOf, gaps, REGIONS } = require('../../src/boards/pocket/data/regions.js'), { next: roll } = require('../../src/boards/pocket/rules/rng.js');
 
 const units = core.lectures.map(l => l.id), day = n => new Date(Date.UTC(2026, 11, 23 + n)).toISOString().slice(0, 10);
 const made = (i, more = {}) => ({ id: 'zz-' + i, lec: units[i % units.length], type: 'mcq', stem: 'A made-up question ' + i, choices: ['One', 'Two', 'Three', 'Four'].slice(0, 3 + i % 2), answer: i % 3, concept: 'zz-c' + (i >> 1), added: day(0), ...more });
@@ -108,12 +108,7 @@ test('a bank smaller than a night goes round again instead of stopping', () => {
   const bank = bankOf.make(grow(3)), me = student(3), n = queue.start(); for (let i = 0; i < 9; i++) { const p = queue.next(n, me.ctx(bank)); assert.ok(p.q); queue.asked(n, p); me.answer(p.q.id, true); }
 });
 
-test('old and broken saves load, and hold no questions', () => {
-  for (const raw of [null, 7, 'x', [], {}, { v: 0 }, { v: 1, money: 'lots', rooms: ['steri', 'gone', 'steri', 'constructor'], level: -2 }, { money: 340, rooms: ['xray'], level: 3, seen: ['b-perio-0101'], fights: 4, wins: 2 }]) {
-    const s = saves.read(raw); assert.equal(s.v, 1); assert.ok(s.level >= 1 && s.money >= 0); assert.deepEqual(Object.keys(s).sort(), Object.keys(saves.fresh()).sort());
-  }
-  assert.deepEqual(saves.read({ v: 1, rooms: ['steri', 'gone', 'steri', 'constructor'] }).rooms, ['steri']); assert.equal(saves.read({ money: 340 }).money, 340);
-  assert.deepEqual(saves.load({ getItem: () => '{not json' }), saves.fresh());
+test('an old or broken night still finds a question', () => {
   for (const raw of [null, 3, { v: 9 }, { v: 1, asked: 'x', misses: [1, 'gone'], count: null }]) assert.ok(queue.next(queue.load(raw), student(4).ctx(bankOf.make(real))).q);
 });
 

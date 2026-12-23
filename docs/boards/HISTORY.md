@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-23 · DP-03, Deep Pocket's saves and server.** A fight is kept after every action and picked up at the same moment; one save that two
+devices can always put together; and `migration_v111.sql` (the save, the weekly challenge, the class boss, visits and gifts), tested on a copy and not
+applied. Each game session now launches the next one (`game/BUILD.md`, "How a session runs").
+
 **2026-12-23 · DP-02, Deep Pocket's rules.** A whole night, every instrument, charm and germ, and the simulator that balances them (`tools/pocket/`).
 The hub's one fight runs on them. Results and the two targets not met: `game/RULES.md`, "Where they stand".
 

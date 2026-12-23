@@ -218,6 +218,8 @@ module.exports = function burrow(w) {
   function roarSmall() { setA(F, 'roar', 16); shake(2); later(() => { if (F.set === 'roar') rest(F); }, 520 / w.pace); }
   function setPlates(n, pop) { const was = F.plates; F.plates = n <= 0 ? 0 : clamp(Math.ceil(n / 3), 1, 8); for (let i = was; i < F.plates; i++) F.kick[i] = 1; if (pop && F.plates < was) for (let i = F.plates; i < was; i++) burst(F.x + ROCKS[i][0], ROCKS[i][1], 9, { c: C.rock, v: 120, up: 60, s: 2.6, spin: true, life: .9 }); }
   function reset() { Object.assign(F, { x: F.home, y: 0, sx: 1, sy: 1, rage: false, numb: 0, dose: 0, plates: 0, on: true, baby: false, flash: 0, ghost: 0, kick: [] }); Object.assign(T, { x: T.home, y: 0, sx: 1, sy: 1, shieldTo: 0, shield: 0, flash: 0, ghost: 0, drill: false }); shots.length = 0; glob = null; beamK = 0; heal = healTo = 0; F.set = T.set = ''; rest(T); rest(F); }
+  /* a fight picked up in the middle: the germ as it was left */
+  function carry(rage, numb) { F.rage = rage; F.numb = numb ? 1 : 0; rest(F); }
   async function enter() { reset(); T.x = -210; F.y = 210; F.on = true; setA(T, 'run', 13); V.tx = -30; await tween(880, k => { T.x = lerp(-210, T.home, k); if (Math.random() < .3) puffs(T.x - 8, 2, 1, { s: 2.4, s1: 4.5 }); }, 'lin'); rest(T); await wait(80); V.tx = 10; pose(F, 'bite', 0); await tween(300, k => { F.y = 210 * (1 - k); }, 'in'); F.y = 0; F.f = 2; F.sx = 1.28; F.sy = .7; shake(11); w.punch = .07; w.flash = .12; puffs(F.x, 3, 22, { w: 54, v: 70, s: 5, s1: 10 }); burst(F.x, 3, 16, { c: C.rock, v: 130, up: 90, s: 2, spin: true }); T.y = 0; hop(T, T.home, 240, 10); await wait(240); setA(F, 'roar', 16); ring(F.x, 46, C.goo[2], 100, .5); shake(3); await wait(520); rest(F); }
 
   /* ---------- the burrow ---------- */
@@ -253,7 +255,7 @@ module.exports = function burrow(w) {
     for (const k of ['timA', 'timB', 'timC', 'gerA', 'gerB', 'gerC']) for (const n in w.E.SPR[k].a) AN[(k === 'gerA' && n !== 'numb') || (k === 'gerC' && n === 'hurt') ? 'g' + n : n] = [k, ...w.E.SPR[k].a[n]];
     AN.idle = AN.idle || AN.gidle; AN.baby = ['baby', 0, 4]; T.set = F.set = 'idle';
   }
-  return { T, F, dress, reset, enter, attack, throwTool, guard, gleam, beam, cut, foeMove, rage, foeDies, timmyFalls, setPlates, foePos, timPos, poison, cheer, flinch, roarSmall, drawFight,
+  return { T, F, dress, reset, enter, carry, attack, throwTool, guard, gleam, beam, cut, foeMove, rage, foeDies, timmyFalls, setPlates, foePos, timPos, poison, cheer, flinch, roarSmall, drawFight,
     block(on) { T.shieldTo = on ? 1 : 0; if (T.set === 'idle' || T.set === 'dam') rest(T); }, dose(n) { F.dose = n; } };
 };
 });
@@ -373,7 +375,7 @@ module.exports = async function open(o) {
 
   const B = burrow(w), K = clinic(w);
   const api = {
-    art, reset: B.reset, enter: B.enter, attack: B.attack, throwTool: B.throwTool, guard: B.guard, gleam: B.gleam, beam: B.beam, cut: B.cut,
+    art, reset: B.reset, enter: B.enter, carry: B.carry, attack: B.attack, throwTool: B.throwTool, guard: B.guard, gleam: B.gleam, beam: B.beam, cut: B.cut,
     foeMove: B.foeMove, rage: B.rage, foeDies: B.foeDies, timmyFalls: B.timmyFalls, setPlates: B.setPlates, foePos: B.foePos, timPos: B.timPos,
     poison: B.poison, cheer: B.cheer, flinch: B.flinch, roarSmall: B.roarSmall, block: B.block, dose: B.dose,
     showRooms: K.showRooms, build: K.build, wait: w.wait, onresize: null,
@@ -525,8 +527,8 @@ const SHELL = `
   <ul>${HELP.map(([b, t]) => `<li><b>${b}</b>${t[0] === ',' ? '' : ' '}${t}</li>`).join('')}</ul>
   <p class="dp-keys">Keys: 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 8 play an instrument, E end turn.</p>
   <button type="button" class="dp-go" id="dp-helpClose">Got it</button></dialog>
-<dialog id="dp-leave" aria-labelledby="dp-leaveH"><h2 id="dp-leaveH">Leave this fight?</h2>
-  <p class="dp-lead" id="dp-leaveP"></p>
+<dialog id="dp-leave" aria-labelledby="dp-leaveH"><h2 id="dp-leaveH">Stop here for now?</h2>
+  <p class="dp-lead">Timmy will wait right here. Open the game again and you carry on from this very moment. Every answer and every dollar is saved.</p>
   <div class="dp-foot dp-two dp-quit"><button type="button" class="dp-go" id="dp-stay">Keep playing</button><button type="button" class="dp-lock dp-sure" data-back>Leave</button></div></dialog>
 <div id="dp-load" role="status"><p>Lighting the lanterns…</p></div>`;
 
@@ -1426,6 +1428,14 @@ function door(page, art, save, { onPick, onPractice }) {
   p.querySelectorAll('[data-charm]').forEach(b => { b.onclick = () => onPick(b.dataset.charm); }); if (page.$('toPrac')) page.$('toPrac').onclick = onPractice;
 }
 
+/* a fight was left in the middle */
+function resume(page, { fight, given }, { onCarry, onEnd }) {
+  const foe = fight.foes[0]; page.sheet(`<div class="dp-body"><h2>Timmy is right where you left him</h2><p class="dp-lead">Turn ${fight.turn} against ${esc(foe.name)}. Timmy has ${fight.hp} of ${fight.max} health, and it has ${foe.hp} of ${foe.max}.${given ? ` You’ve earned $${given} so far.` : ''}</p></div>
+    <div class="dp-foot"><button type="button" class="dp-go" id="dp-carry">Carry on</button><button type="button" class="dp-plain" id="dp-give">End this fight</button></div>`, 'Welcome back');
+  page.$('carry').onclick = onCarry;
+  page.$('give').onclick = e => { const b = e.currentTarget; if (b.dataset.sure) return onEnd(); b.dataset.sure = 1; b.textContent = 'Tap again to end it. You keep what you’ve earned.'; };
+}
+
 /* missed: the questions missed in this fight; their cues are the hub's own */
 function pay(page, sound, { S, lines, total, missed, to, onDone }) {
   const win = S.over === 'win', cues = missed.filter(q => q.cue);
@@ -1446,7 +1456,7 @@ function practice(page, art, save, { onBuild, onNext, onErase }) {
   p.querySelectorAll('[data-room]').forEach(b => { b.onclick = () => onBuild(b.dataset.room); }); page.$('next').onclick = onNext;
   page.$('erase').onclick = e => { const b = e.currentTarget; if (b.dataset.sure) return onErase(); b.dataset.sure = 1; b.textContent = 'Tap again to erase your money and rooms. Your answers stay.'; };
 }
-module.exports = { door, pay, practice };
+module.exports = { door, resume, pay, practice };
 });
 /* ---- learn/queue.js ---- */
 def("learn/queue.js", function(module, require){
@@ -1578,22 +1588,172 @@ module.exports = { make, usable, rushed };
 });
 /* ---- save.js ---- */
 def("save.js", function(module, require){
-/* What the game keeps: money, rooms and how far you are, on this device. No question, answer or count is in here; those
-   stay with the hub. The save on the server, two devices and picking up mid-fight are DP-03. */
+/* What the game keeps: one save, on this device after every action and on the server now and then (docs/boards/game/TECH.md,
+   "Saves"). It holds no question but the ones in the night you're in the middle of.
+
+   Two devices can each have played on without the other, so a save is made of parts that can always be put together, in any
+   order and any number of times, with the same result:
+     purse   { device: { n, earned, fights, wins } }   each device writes only its own line; the line with the higher n is the newer
+     bought  { 'steri:1': 200 }                        each thing you own and what it cost. Money is what was earned less this,
+                                                       so a room bought on two devices is paid for once
+     best    { level: 4 }                              only grows: the higher one
+     last    { night: { at, v }, sound: { at, v } }    the newest one
+     born    { id: 0 }                                 which save this is, and how many times it was started over; linked devices
+                                                       have both ids. A save from before a start-over loses to the one after it
+                                                       (whole, so there the order can matter when three have been apart)
+     clinic  { rooms: { steri: 1 } }                   what a visitor sees. Worked out from what's owned
+   A new thing to keep goes in one of these. If the shape itself changes, raise V and add a step to STEPS and a real save of the
+   old version to tools/ci/fixtures/game-saves/. */
 'use strict';
-const KEY = 'boards-pocket-v1', ROOMS = require("data/rooms.js");
-const fresh = () => ({ v: 1, money: 0, rooms: [], level: 1, fights: 0, wins: 0, sound: true });
-/* a save from any earlier version, or a broken one, always loads */
-function read(raw) {
-  const s = fresh(); if (!raw || typeof raw !== 'object') return s;
-  for (const k of ['money', 'fights', 'wins']) if (Number.isFinite(raw[k]) && raw[k] > 0) s[k] = Math.floor(raw[k]);
-  if (Number.isFinite(raw.level) && raw.level >= 1) s.level = Math.floor(raw.level);
-  if (Array.isArray(raw.rooms)) s.rooms = [...new Set(raw.rooms.filter(r => Object.prototype.hasOwnProperty.call(ROOMS, r)))];
-  s.sound = raw.sound !== false; return s;
+const ROOMS = require("data/rooms.js");
+const KEY = 'boards-pocket-v1', V = 2, MOST = 24 * 1024, GAP = 20000;
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), num = x => Number.isFinite(x) ? x : 0, count = x => Math.max(0, Math.floor(num(x)));
+/* the same text for the same save: the server's jsonb hands keys back in its own order */
+const text = x => JSON.stringify(x, (k, v) => isObj(v) ? sorted(v) : v);
+const code = () => { const a = new Uint32Array(2); if (globalThis.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else a.forEach((_, i) => { a[i] = Math.random() * 2 ** 32; }); return a[0].toString(36) + a[1].toString(36); };
+const blank = () => ({ v: V, born: {}, purse: {}, bought: {}, best: { level: 1 }, last: {}, clinic: { rooms: {} } });
+const fresh = () => ({ ...blank(), born: { [code()]: 0 } });
+
+/* from each version to the next */
+const STEPS = {
+  // 1: money, rooms, level, fights and wins on one device (DP-01)
+  1(s) {
+    const rooms = [...new Set(Array.isArray(s.rooms) ? s.rooms : [])].filter(r => Object.hasOwn(ROOMS, r)), to = fresh(), spent = rooms.reduce((n, r) => n + ROOMS[r].cost, 0);
+    to.purse[code()] = { n: 1, earned: count(s.money) + spent, fights: count(s.fights), wins: count(s.wins) };
+    rooms.forEach(r => { to.bought[r + ':1'] = ROOMS[r].cost; }); to.best.level = Math.max(1, count(s.level)); if (s.sound === false) to.last.sound = { at: 1, v: false };
+    return to;
+  },
+};
+/* any save there has ever been, or a broken one, as today's; null when there's nothing in it. One from a newer version of the
+   game than this page (another device updated first) is read as far as it's understood, and its v is kept: see ahead() */
+function parse(raw) {
+  if (!isObj(raw)) return null; let s = raw, v = Number.isInteger(raw.v) && raw.v > 0 ? raw.v : 1; if (v === 1 && isObj(raw.purse)) v = V;
+  for (; v < V; v++) s = STEPS[v](s);
+  const to = blank(); to.v = Math.max(V, v);
+  for (const [k, n] of Object.entries(isObj(s.born) ? s.born : {})) to.born[k] = count(n);
+  for (const [k, p] of Object.entries(isObj(s.purse) ? s.purse : {})) if (isObj(p)) to.purse[k] = { n: count(p.n), earned: Math.round(num(p.earned)), fights: count(p.fights), wins: count(p.wins) };
+  for (const [k, n] of Object.entries(isObj(s.bought) ? s.bought : {})) to.bought[k] = count(n);
+  for (const [k, n] of Object.entries(isObj(s.best) ? s.best : {})) to.best[k] = Math.max(num(n), to.best[k] || 0);
+  for (const [k, l] of Object.entries(isObj(s.last) ? s.last : {})) if (isObj(l) && l.at > 0 && 'v' in l) to.last[k] = { at: num(l.at), v: l.v };
+  if (!Object.keys(to.born).length) to.born[code()] = 0; return look(to);
 }
-function load(store) { try { return read(JSON.parse(store.getItem(KEY))); } catch (e) { return fresh(); } }
-function keep(store, s) { try { store.setItem(KEY, JSON.stringify(s)); } catch (e) { /* private window or full: this visit still plays */ } }
-module.exports = { KEY, fresh, read, load, keep };
+const read = raw => parse(raw) || fresh();
+function look(s) {
+  const rooms = {}; for (const k in s.bought) { const [id, l] = k.split(':'); if (l) rooms[id] = Math.max(rooms[id] || 0, count(+l)); }
+  s.clinic = { rooms: sorted(rooms) }; return s;
+}
+const sorted = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
+const join = (a, b, pick) => { const o = { ...a }; for (const k in b) o[k] = Object.hasOwn(a, k) ? pick(a[k], b[k]) : b[k]; return sorted(o); };
+/* the same answer whichever comes first: ties go by what's in them */
+const newer = by => (a, b) => a[by] !== b[by] ? (a[by] > b[by] ? a : b) : text(a) >= text(b) ? a : b;
+
+/* one nobody has played or started over: it adds nothing, not even its id */
+const unused = s => ![s.purse, s.bought, s.last].some(o => Object.keys(o).length) && s.best.level === 1 && Object.keys(s.best).length === 1 && !Object.values(s.born).some(Boolean);
+/* two saves put together. Both are already read() */
+function merge(a, b) {
+  const a0 = unused(a), b0 = unused(b); if (a0 !== b0) { const s = a0 ? b : a; return look({ ...s, v: Math.max(a.v, b.v) }); }
+  const born = join(a.born, b.born, Math.max), over = (x, y) => Object.keys(x.born).some(k => k in y.born && x.born[k] > y.born[k]);
+  const v = Math.max(a.v, b.v), a1 = over(a, b), b1 = over(b, a);
+  if (a1 !== b1) { const w = a1 ? a : b; return look({ ...w, v, born }); }      // one was started over since: it is the save
+  return look({ v, born, purse: join(a.purse, b.purse, newer('n')), bought: join(a.bought, b.bought, Math.min), best: join(a.best, b.best, Math.max), last: join(a.last, b.last, newer('at')), clinic: null });
+}
+const total = (s, k) => Object.values(s.purse).reduce((n, p) => n + p[k], 0), spent = s => Object.values(s.bought).reduce((n, p) => n + p, 0);
+/* never shown below nothing: two devices apart can each spend the same money, and what's earned next makes it up */
+const money = s => Math.max(0, total(s, 'earned') - spent(s));
+
+/* the save as the game uses it. store: localStorage. Every change starts from what the device holds now, so two tabs of the
+   game don't undo each other. dev: this device's line in the purse, kept beside the save */
+function open(store, now = Date.now) {
+  const at = k => { try { return JSON.parse(store.getItem(k)); } catch (e) { return null; } }, put = (k, v) => { try { store.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+  let s = read(at(KEY)), dev = at(KEY + ':me'), rev = 0; if (typeof dev !== 'string' || !dev) put(KEY + ':me', dev = code()); put(KEY, s);
+  function change(f) { const was = parse(at(KEY)); if (was) s = merge(s, was); if (f) f(s); look(s); rev++; put(KEY, s); return s; }
+  const mine = f => change(s => { const p = s.purse[dev] || (s.purse[dev] = { n: 0, earned: 0, fights: 0, wins: 0 }); p.n++; f(p, s); });
+  const last = (k, v) => change(s => { s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v }; });
+  const get = (k, d) => s.last[k] && s.last[k].v !== null ? s.last[k].v : d;
+  return {
+    get data() { return s; }, get rev() { return rev; }, take(other) { s = merge(s, other); return change(); },
+    get money() { return money(s); }, get level() { return s.best.level; }, get fights() { return total(s, 'fights'); }, get wins() { return total(s, 'wins'); },
+    get rooms() { return Object.keys(s.clinic.rooms).filter(r => Object.hasOwn(ROOMS, r)); }, get sound() { return get('sound', true) !== false; }, get tonight() { return get('night', null); },
+    earn(n) { if (n) mine(p => { p.earned += n; }); }, began() { mine(p => { p.fights++; }); }, won() { mine((p, s) => { p.wins++; s.best.level++; }); },
+    buy(room) { const k = room + ':1', c = ROOMS[room].cost; change(); if (s.bought[k] !== undefined || money(s) < c) return false; change(s => { s.bought[k] = c; }); return true; },
+    setSound(on) { last('sound', !!on); }, night(v) { if (v || get('night', null)) last('night', v ? JSON.parse(JSON.stringify(v)) : null); },
+    erase() { change(s => { const born = {}; for (const k in s.born) born[k] = s.born[k] + 1; Object.assign(s, blank(), { born }, s.last.sound ? { last: { sound: s.last.sound } } : {}); }); },
+  };
+}
+
+/* the save on the server. ask(fn, args): a call that answers its value, or null when it didn't get through. beacon(fn, args): one
+   that outlives the page. busy(): the hub's quiet spell. Nothing here can stop the game: a call that fails is tried later. */
+function sync(box, { ask, beacon, busy, who, now = Date.now, later = setTimeout, stop = clearTimeout, onTake = () => {} }) {
+  let n = null, sent = -1, at = -Infinity, timer = null, going = null, shut = false, gap = GAP;      // gap: longer after each call that fails, up to 5 minutes
+  const ahead = () => box.data.v > V;      // saved by a newer version of the game: this page mustn't write over what it can't read
+  function took(r) { const was = text(box.data); [r.save, ...(Array.isArray(r.joined) ? r.joined : [])].forEach(x => { const o = parse(x); if (o) box.take(o); }); n = r.n; if (text(box.data) !== was) onTake(); }
+  const fits = () => JSON.stringify(box.data).length <= MOST;
+  async function go() {
+    for (let i = 0; i < 4; i++) {
+      if (n === null) { const r = await ask('get_game_save', { p_visitor: who() }); if (!r || !r.ok) return false; took(r); if (r.save && !(r.joined || []).length && text(parse(r.save)) === text(box.data)) { sent = box.rev; return true; } }
+      if (sent === box.rev || unused(box.data)) return true;      // nothing the server doesn't have
+      if (ahead() || !fits()) return false;
+      const rev = box.rev, r = await ask('put_game_save', { p_visitor: who(), p_save: box.data, p_n: n }); at = now();
+      if (!r) { n = null; return false; }                    // it may have been saved: read again before the next one
+      if (r.ok) { n = r.n; sent = rev; return true; }
+      if (r.error !== 'behind') return false; took(r);
+    }
+    return false;
+  }
+  /* ask for a save soon: now, or when 20 seconds have passed since the last */
+  function soon() {
+    if (shut || timer || sent === box.rev) return; const wait = Math.max(0, busy() ? GAP : 0, at + gap - now());
+    timer = later(() => { timer = null; if (busy()) return soon(); flush(); }, wait);
+  }
+  function flush() { if (going) return going; at = now(); return going = go().catch(() => false).then(ok => { going = null; gap = ok ? GAP : Math.min(gap * 2, 300000); if (ok && sent !== box.rev && !shut) soon(); return ok; }); }
+  /* the page came back: another device may have played meanwhile */
+  function back() { if (!shut && !going && !busy() && now() - at >= gap) { n = null; flush(); } }
+  /* the page is going away: one last save, if there's anything to say and it's clear what it goes over. It can't come twice in a
+     row: the next one waits until a save has gone through the ordinary way */
+  function leave() {
+    if (n === null || sent === box.rev || going || busy() || ahead() || !fits()) return; at = now(); sent = box.rev;
+    beacon('put_game_save', { p_visitor: who(), p_save: box.data, p_n: n }); n = null;
+  }
+  return { start: flush, soon, back, leave, close() { leave(); shut = true; if (timer) stop(timer); timer = null; } };
+}
+module.exports = { text, KEY, V, MOST, fresh, read, parse, merge, money, open, sync };
+});
+/* ---- rules/tonight.js ---- */
+def("rules/tonight.js", function(module, require){
+/* What's saved of a fight in progress, and whether a saved one can still be played: the game may have changed since, and an
+   instrument, a charm or a germ it holds may be gone. Then it's dropped, and what it had earned was already paid. */
+'use strict';
+const { DEF } = require("data/instruments.js"), { GERMS, PARTS } = require("data/germs.js"), CHARMS = require("data/charms.js"), fights = require("rules/fight.js"), queue = require("learn/queue.js");
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), MODEL = fights.create();
+/* asked: the question on the sheet, { id, comeback, why, of }, or null between questions. given: what's been paid so far */
+const pack = ({ fight, night, asked, given, missed }) => JSON.parse(JSON.stringify({ v: 1, fight, q: night, asked, given, missed }));
+function unpack(raw) {
+  if (!isObj(raw) || raw.v !== 1 || !isObj(raw.fight)) return null; const v = JSON.parse(JSON.stringify(raw)), f = v.fight;
+  if (/[<>]/.test(JSON.stringify(f))) return null;                    // some of it is drawn as it is
+  for (const k in MODEL) { const a = MODEL[k], b = f[k]; if (a !== null && (typeof a !== typeof b || Array.isArray(a) !== Array.isArray(b) || b === null)) return null; }
+  if (f.over || f.hp <= 0 || !['question', 'play'].includes(f.phase) || !f.foes.length || !f.foes.some(g => isObj(g) && !g.down)) return null;
+  if (!['draw', 'hand', 'used', 'pile', 'sets'].every(k => f[k].every(c => isObj(c) && Object.hasOwn(DEF, c.id)))) return null;
+  if (!f.foes.every(g => isObj(g) && (Object.hasOwn(GERMS, g.id) || Object.hasOwn(PARTS, g.id)) && ['hp', 'max', 'tartar', 'dose', 'anger', 'pow', 'move'].every(k => Number.isFinite(g[k])) && g.max > 0) || !f.charms.every(c => Object.hasOwn(CHARMS, c))) return null;
+  try { const m = fights.intent(f); if (!Number.isFinite(m.dmg) || !m.name) return null; f.hand.forEach(c => { fights.words(f, c); fights.cost(f, c); }); fights.pay(f); } catch (e) { return null; }
+  return { fight: f, night: queue.load(v.q), given: Number.isFinite(v.given) ? v.given : fights.pay(f).total, missed: Array.isArray(v.missed) ? v.missed.filter(i => typeof i === 'string') : [],
+    asked: isObj(v.asked) && typeof v.asked.id === 'string' && f.phase === 'question' ? { id: v.asked.id, comeback: !!v.asked.comeback, why: String(v.asked.why || ''), of: typeof v.asked.of === 'string' ? v.asked.of : undefined } : null };
+}
+module.exports = { pack, unpack };
+});
+/* ---- server.js ---- */
+def("server.js", function(module, require){
+/* The game's calls to the server (migration_v111), through the client the hub already has. Nothing here ever throws. */
+'use strict';
+module.exports = {
+  who() { try { return localStorage.getItem('sh_visitor_id') || ''; } catch (e) { return ''; } },
+  busy: () => !!(window.shDb && window.shDb.busy()),
+  ask: (fn, args) => window.shGame && args.p_visitor ? window.shGame.ask(fn, args) : Promise.resolve(null),
+  /* one that goes even as the page closes */
+  beacon(fn, args) {
+    const c = window.shSupabase; if (!c || !c.supabaseUrl || window.shAutomated || !args.p_visitor) return; const body = JSON.stringify(args);
+    try { fetch(c.supabaseUrl + '/rest/v1/rpc/' + fn, { method: 'POST', keepalive: body.length < 60000, headers: { apikey: c.supabaseKey, Authorization: 'Bearer ' + c.supabaseKey, 'Content-Type': 'application/json' }, body }).catch(() => {}); } catch (e) { /* the next page sends it */ }
+  },
+};
 });
 /* ---- data/regions.js ---- */
 def("data/regions.js", function(module, require){
@@ -1628,16 +1788,18 @@ def("main.js", function(module, require){
 'use strict';
 const world = require("world/index.js"), player = require("sound/player.js"), openPage = require("ui/page.js");
 const sheet = require("ui/question.js"), hands = require("ui/hand.js"), screens = require("ui/screens.js"), { icon } = require("ui/kit.js");
-const rules = require("rules/fight.js"), queue = require("learn/queue.js"), bankOf = require("learn/bank.js"), saves = require("save.js");
+const rules = require("rules/fight.js"), queue = require("learn/queue.js"), bankOf = require("learn/bank.js"), saves = require("save.js"), tonight = require("rules/tonight.js"), server = require("server.js");
 const { TOOL_ART } = require("data/instruments.js"), ROOMS = require("data/rooms.js"), { unitsOf, gaps } = require("data/regions.js");
 const ID = 'deep-pocket', REGION = 'gumwood';
 
 /* root: the hub's arcade stage. url(file): a file next to this one. Returns { close, phase } */
 module.exports = function open(root, engine, url) {
   const page = openPage(root), $ = page.$, tried = id => (engine.state.seen || {})[id], last = id => { const a = tried(id); return a ? !!a.last : null; };      // the hub's record: { n, c, last }
-  let bank = null, save = saves.load(localStorage), W = null, sound = player(save.sound), hand = null, closed = false;
+  const save = saves.open(localStorage), sync = saves.sync(save, { ...server, onTake: () => refresh() });
+  let bank = null, W = null, sound = player(save.sound), hand = null, closed = false;
   let S = null, show = null, phase = 'load', night = null, cur = null, sheetUp = null, since = 0, missed = [], paid = null, given = 0, done = false, planned = [], chain = Promise.resolve(), coached = save.fights > 0;
-  const keep = () => saves.keep(localStorage, save);
+  /* the fight as it stands, in the save after every action, so it can be picked up from here */
+  const keep = () => { if (S && !S.over) save.night(tonight.pack({ fight: S, night, given, missed: missed.map(q => q.id), asked: cur && S.phase === 'question' ? { id: cur.q.id, comeback: cur.comeback, why: cur.why, of: cur.of } : null })); };
   const setPhase = p => { phase = p; page.phase(p); };
 
   /* ---------- which question ---------- */
@@ -1654,7 +1816,10 @@ module.exports = function open(root, engine, url) {
     readPlan(); const ctx = context();
     cur = (S.foes[0].raged && queue.comeback(night, ctx)) || queue.next(night, ctx);
     if (!cur) return stuck('There are no questions to ask yet. Come back once the bank has loaded.');
-    queue.asked(night, cur); intent(); page.hud(show, S); sound.play('tap');
+    queue.asked(night, cur); keep(); sound.play('tap'); showQuestion();
+  }
+  function showQuestion() {
+    intent(); page.hud(show, S);
     sheetUp = sheet.ask(page, engine, { q: cur.q, comeback: cur.comeback, onPick: () => sound.play('pick'), onLock: lock });
     setPhase('question'); since = performance.now(); if (closed) return;
     const m = rules.intent(S); page.say(`${S.foes[0].name} is about to use ${m.name}: ${m.hits > 1 ? m.hits + ' hits of ' : ''}${m.dmg} damage.`);
@@ -1716,27 +1881,45 @@ module.exports = function open(root, engine, url) {
   }
   function endTurn() {
     if (phase !== 'play' || S.over) return; setPhase('act'); sound.play('tap'); $('play').hidden = true; page.layout();
-    chain = chain.then(async () => { if (S.over) return; const ev = rules.endTurn(S); settle(); await act(ev); if (S.over) finish(); else { await W.wait(180); nextQuestion(); } });
+    chain = chain.then(async () => { if (S.over) return; const ev = rules.endTurn(S); cur = null; settle(); await act(ev); if (S.over) finish(); else { await W.wait(180); nextQuestion(); } });
   }
 
   /* ---------- how a fight starts and ends ---------- */
+  let shown = '';
+  const looks = () => JSON.stringify([save.tonight, save.money, save.level, save.rooms, save.fights > 0]);
+  /* another device had played on: what's on screen between fights says so. A fight being played stays as it is */
+  function refresh() { if (closed || shown === looks()) return; if (phase === 'title') lobby(); else if (phase === 'practice') practice(true); }
   function lobby() {
-    S = null; $('hud').hidden = $('intent').hidden = true; W.scene('fight'); W.reset(); W.setPlates(0); W.dose(0);
+    S = null; cur = null; shown = looks(); $('hud').hidden = $('intent').hidden = true; W.scene('fight'); W.reset(); W.setPlates(0); W.dose(0);
+    const was = tonight.unpack(save.tonight); if (!was && save.tonight) save.night(null);
+    if (was) screens.resume(page, was, { onCarry: () => carry(was), onEnd: () => { save.night(null); sync.soon(); sound.play('tap'); lobby(); } }); else
     screens.door(page, W.art, save, { onPick: begin, onPractice: () => practice() }); setPhase('title');
   }
   async function begin(charm) {
     if (phase !== 'title') return; sound.start(); sound.play('card'); sound.song('pocket'); $('panel').hidden = true;
-    S = rules.create({ seed: Math.floor(Math.random() * 1e9), charms: [charm], rooms: save.rooms, level: save.level }); save.fights++; keep();
+    S = rules.create({ seed: Math.floor(Math.random() * 1e9), charms: [charm], rooms: save.rooms, level: save.level }); save.began();
     const A = engine.state.arcade; if (A && A.plays) { A.plays[ID] = (A.plays[ID] || 0) + 1; engine.save(); }
-    night = queue.start(); missed = []; paid = null; given = 0; done = false; ready = null; readPlan();
-    show = { hp: S.hp, foe: S.foes[0].hp, tartar: S.foes[0].tartar, block: S.block, dose: 0, numb: false, rage: false }; W.dose(0); W.setPlates(0); $('foeName').textContent = S.foes[0].name; $('hud').hidden = false; page.hud(show, S);
-    setPhase('act'); page.el.focus(); sound.play('growl', true, 1.1); await W.enter(); W.setPlates(S.foes[0].tartar); sound.play('rock'); if (S.block) W.block(true); await W.wait(350); nextQuestion();
+    night = queue.start(); missed = []; paid = null; given = 0; done = false; cur = null; keep(); await walkIn(); nextQuestion();
   }
-  /* the pay goes in the save the moment the fight is decided, before it's acted out, so closing the page then loses nothing */
-  function settle(leaving) {
-    if (!S || done || (!S.over && !leaving)) return; paid = rules.pay(S); save.money += paid.total - given; given = paid.total; done = !!S.over;
-    if (S.over === 'win') { save.wins++; save.level++; const A = engine.state.arcade; if (A && A.best) { A.best[ID] = Math.max(A.best[ID] || 0, save.wins); engine.save(); } }
-    keep();
+  /* a fight from the save: the same foe, the same hand, the same question */
+  async function carry(was) {
+    if (phase !== 'title') return; sound.start(); sound.play('card'); sound.song('pocket'); $('panel').hidden = true;
+    ({ fight: S, night, given } = was); done = false; paid = rules.pay(S); missed = was.missed.map(i => bank.byId.get(i)).filter(Boolean); coached = true; await walkIn();
+    if (closed) return; if (S.phase === 'play') { $('play').hidden = false; $('hint').textContent = ''; setPhase('play'); intent(); return hand.deal(S); }
+    const q = was.asked && bank.byId.get(was.asked.id); if (!q) return nextQuestion();      // between questions, or it left the bank since
+    cur = { ...was.asked, q }; showQuestion();
+  }
+  async function walkIn() {
+    const f = S.foes[0]; ready = null; readPlan(); show = { hp: S.hp, foe: f.hp, tartar: f.tartar, block: S.block, dose: f.dose, numb: !!f.numb, rage: f.raged }; W.dose(0); W.setPlates(0); $('foeName').textContent = S.foes[0].name; $('hud').hidden = false; page.hud(show, S);
+    setPhase('act'); page.el.focus(); sound.play('growl', true, 1.1); await W.enter(); W.setPlates(f.tartar); if (f.tartar) sound.play('rock'); W.dose(f.dose); W.carry(f.raged, f.numb); if (f.raged) sound.heat(1); if (S.block) W.block(true); await W.wait(350);
+  }
+  /* after every action: what the answers earned goes in the save as it's earned, and so does the fight, so closing the page then
+     loses nothing. A fight that's over is gone from the save before it's acted out */
+  function settle() {
+    if (!S || done) return; paid = rules.pay(S); save.earn(paid.total - given); given = paid.total; done = !!S.over;
+    if (!done) return keep(); save.night(null);
+    if (S.over === 'win') { save.won(); const A = engine.state.arcade; if (A && A.best) { A.best[ID] = Math.max(A.best[ID] || 0, save.wins); engine.save(); } }
+    sync.soon();
   }
   let ending = false;
   async function finish() {
@@ -1748,27 +1931,24 @@ module.exports = function open(root, engine, url) {
 
   /* ---------- the practice ---------- */
   function practice(still) {
-    S = null; $('hud').hidden = $('intent').hidden = true; if (!still) { W.scene('practice'); W.showRooms(save.rooms); sound.start(); sound.song('practice'); sound.play('door'); }
+    S = null; shown = looks(); $('hud').hidden = $('intent').hidden = true; if (!still) { W.scene('practice'); W.showRooms(save.rooms); sound.start(); sound.song('practice'); sound.play('door'); }
     screens.practice(page, W.art, save, {
       onBuild: build, onNext: () => { sound.play('tap'); sound.song(null); lobby(); },
-      onErase: () => { const on = save.sound; save = saves.fresh(); save.sound = on; keep(); sound.song(null); lobby(); },
+      onErase: () => { save.erase(); sync.soon(); sound.song(null); lobby(); },
     }); setPhase('practice');
   }
   async function build(k) {
-    if (phase !== 'practice' || save.rooms.includes(k) || save.money < ROOMS[k].cost) return; setPhase('act'); sound.play('coin', 3); save.money -= ROOMS[k].cost; save.rooms.push(k); keep(); $('panel').hidden = true; page.layout();
+    if (phase !== 'practice' || !save.buy(k)) return; sync.soon(); setPhase('act'); sound.play('coin', 3); $('panel').hidden = true; page.layout();
     await W.build(k, save.rooms.length, i => sound.play('slam', i)); sound.play('built'); page.shout(ROOMS[k].name + '!', 'gold'); await W.wait(1300); practice(true);
   }
 
   /* ---------- buttons and keys ---------- */
   const drawMute = () => { $('mute').innerHTML = icon(save.sound ? 'on' : 'off'); $('mute').setAttribute('aria-pressed', save.sound); }; drawMute();
-  $('mute').onclick = () => { save.sound = !save.sound; sound.start(); sound.mute(!save.sound); drawMute(); keep(); };
+  $('mute').onclick = () => { save.setSound(!save.sound); sound.start(); sound.mute(!save.sound); drawMute(); };
   $('helpBtn').onclick = () => $('help').showModal(); $('helpClose').onclick = () => $('help').close(); $('end').onclick = endTurn;
   /* a [data-back] tap is the hub's: it closes the game and shows the arcade again */
   const back = () => { const b = document.createElement('button'); b.setAttribute('data-back', ''); b.hidden = true; page.el.append(b); b.click(); };
-  function leave() {
-    if (!S || S.over) return back(); const n = rules.pay(S).total;
-    $('leaveP').textContent = n ? `This fight ends here. You keep the $${n} your answers earned, and every answer is saved.` : 'This fight ends here.'; $('leave').showModal();
-  }
+  const leave = () => { if (!S || S.over) back(); else $('leave').showModal(); };
   $('exit').onclick = leave; $('stay').onclick = () => $('leave').close();
   function keys(e) {
     if (closed || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || page.el.querySelector('dialog[open]')) return;
@@ -1788,15 +1968,15 @@ module.exports = function open(root, engine, url) {
     const at = f.indexOf(document.activeElement); if (e.shiftKey ? at <= 0 : at === f.length - 1 || !page.el.contains(document.activeElement)) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
   }
   document.addEventListener('keydown', keys, true);
-  const away = () => settle(true);      // DP-03 keeps the fight itself; until then what's kept is the pay so far
-  addEventListener('pagehide', away);
+  const seen = () => { if (document.hidden) sync.leave(); else sync.back(); };
+  addEventListener('pagehide', sync.leave); document.addEventListener('visibilitychange', seen);
 
   function close() {
-    if (closed) return; settle(true); closed = true; document.removeEventListener('keydown', keys, true); removeEventListener('pagehide', away);
+    if (closed) return; closed = true; sync.close(); document.removeEventListener('keydown', keys, true); removeEventListener('pagehide', sync.leave); document.removeEventListener('visibilitychange', seen);
     page.close(); sound.close(); if (W) W.close();
   }
   function stuck(text) {
-    settle(true); S = null; if (W) W.close(); sound.song(null); const l = $('load') || document.createElement('div'); l.id = 'dp-load'; l.className = ''; l.innerHTML = '<div><p></p><button type="button" class="dp-go" data-back>Back to the arcade</button></div>'; l.querySelector('p').textContent = text; page.el.append(l); setPhase('stuck'); l.querySelector('button').focus();
+    S = null; if (W) W.close(); sound.song(null); const l = $('load') || document.createElement('div'); l.id = 'dp-load'; l.className = ''; l.innerHTML = '<div><p></p><button type="button" class="dp-go" data-back>Back to the arcade</button></div>'; l.querySelector('p').textContent = text; page.el.append(l); setPhase('stuck'); l.querySelector('button').focus();
   }
 
   (async () => {
@@ -1810,7 +1990,7 @@ module.exports = function open(root, engine, url) {
       if (closed) { w.close(); return; } W = w;
     } catch (e) { if (!closed) { console.error(e); stuck('The game couldn’t start in this browser. Try another browser or device. Your questions are all in the Question Bank.'); } return; }
     page.world(W); hand = hands(page, W.art, sound, playCard); $('faceMe').src = W.art.timmy; $('faceFoe').src = W.art.germ; readPlan();
-    lobby();
+    lobby(); sync.start();
     const l = $('load'); l.classList.add('dp-off'); setTimeout(() => { if (phase !== 'stuck') l.remove(); }, 600);
   })();
   return { close, get phase() { return phase; }, get fight() { return S; }, get question() { return cur && cur.q; }, get save() { return save; }, get world() { return W; } };

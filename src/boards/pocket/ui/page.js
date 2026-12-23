@@ -31,8 +31,8 @@ const SHELL = `
   <ul>${HELP.map(([b, t]) => `<li><b>${b}</b>${t[0] === ',' ? '' : ' '}${t}</li>`).join('')}</ul>
   <p class="dp-keys">Keys: 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 8 play an instrument, E end turn.</p>
   <button type="button" class="dp-go" id="dp-helpClose">Got it</button></dialog>
-<dialog id="dp-leave" aria-labelledby="dp-leaveH"><h2 id="dp-leaveH">Leave this fight?</h2>
-  <p class="dp-lead" id="dp-leaveP"></p>
+<dialog id="dp-leave" aria-labelledby="dp-leaveH"><h2 id="dp-leaveH">Stop here for now?</h2>
+  <p class="dp-lead">Timmy will wait right here. Open the game again and you carry on from this very moment. Every answer and every dollar is saved.</p>
   <div class="dp-foot dp-two dp-quit"><button type="button" class="dp-go" id="dp-stay">Keep playing</button><button type="button" class="dp-lock dp-sure" data-back>Leave</button></div></dialog>
 <div id="dp-load" role="status"><p>Lighting the lanterns…</p></div>`;
 

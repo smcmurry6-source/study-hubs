@@ -14,13 +14,19 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
 4. **Update Sam's private play link** (the artifact in README.md) with what now works, and send screenshots.
 5. In the PR: tick the box here, write two or three lines under the brief on what the next session must know, and put
    anything left over on the to-do list.
+6. **Once the PR is merged, launch the next brief in a new session** (Sam, 2026-12-23: "Once this session is merged, launch dp-04 in a
+   new session"; "Have dp-04 do the same for dp-05 and so on"; "Launch all of the next sessions at high effort level"): `create_session`
+   on this repo, from `claude/boards-hub`, `effort: high`, titled with the brief, with the prompt below. **Launch nothing past a ▲:** tell Sam it is their
+   turn, and what to look at; the next brief starts when Sam says go. Nor when the PR couldn't merge.
 
 **Stop for Sam** at the briefs marked ▲. Everything else merges into `claude/boards-hub` when CI is green (Sam's standing OK of 2026-12-09).
 
 **To start any session:**
 
 > Do the next unticked brief in `docs/boards/game/BUILD.md` on `claude/boards-hub`. Read `AGENTS.md`, `docs/boards/NEXT.md` and
-> `docs/boards/game/README.md` first.
+> `docs/boards/game/README.md` first. Follow BUILD.md's "How a session runs" to the end: a PR into `claude/boards-hub`, merged when CI
+> is green, then the next brief launched in a new session at high effort, unless a ▲ comes first. Never apply a pending migration
+> without Sam's "merge".
 
 ## Part 1: one perfect region
 
@@ -39,8 +45,13 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   round-trips through JSON at any step, which is what DP-03 saves. The hub still plays one fight, on the new rules; `path`, picks, camp and the
   rest have no page until DP-04. Who clears what is on target; night length and finished rooms aren't ([RULES.md](RULES.md), "Where they stand").
   After changing a number: `node tools/pocket/sim.js`; after a new instrument or charm, `--rate` first, so the pretend student knows its worth.
-- [ ] **DP-03 Saves and the server.** The one save, two devices, resume mid-fight, and the migration in full, weekly, boss and gifts included.
+- [x] **DP-03 Saves and the server.** The one save, two devices, resume mid-fight, and the migration in full, weekly, boss and gifts included.
   *Done when:* the database suites pass on a copy. **The migration is applied only after Sam's "merge".**
+  *Done 2026-12-23. For the next session:* `save.js` holds the save (its header says which part a new thing goes in, so two devices can always be put
+  together) and the talk with the server. The fight in progress is `last.night`, packed and checked by `rules/tonight.js` after every action and
+  picked up by `carry()` in `main.js`. DP-04 puts the whole `rules/night.js` night there instead: raise `v` in `tonight.js`, check it the same way,
+  and keep `given`, which is what stops the pay being paid twice. `migration_v111.sql` is written, tested (`tools/release/game.js`) and **not applied**: until it
+  is, the page asks, gets nothing, and plays from the device. The weekly, boss, visit and gift calls have no page until DP-19.
 - [ ] **DP-04 The night, playable.** Path, picking instruments, camp, peddler, encounters, charms, upgrades, the pay, in Gumwood with
   the germ we have. The first ten nights' teaching. *Done when:* a whole night takes 10 to 15 minutes and resumes anywhere.
 - [ ] **DP-05 Gumwood, finished.** Trep, Fuso, Old Calculus and The Red Complex drawn and animated, five encounters, Marlo's three

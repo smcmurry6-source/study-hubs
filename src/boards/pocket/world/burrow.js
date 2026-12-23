@@ -52,6 +52,8 @@ module.exports = function burrow(w) {
   function roarSmall() { setA(F, 'roar', 16); shake(2); later(() => { if (F.set === 'roar') rest(F); }, 520 / w.pace); }
   function setPlates(n, pop) { const was = F.plates; F.plates = n <= 0 ? 0 : clamp(Math.ceil(n / 3), 1, 8); for (let i = was; i < F.plates; i++) F.kick[i] = 1; if (pop && F.plates < was) for (let i = F.plates; i < was; i++) burst(F.x + ROCKS[i][0], ROCKS[i][1], 9, { c: C.rock, v: 120, up: 60, s: 2.6, spin: true, life: .9 }); }
   function reset() { Object.assign(F, { x: F.home, y: 0, sx: 1, sy: 1, rage: false, numb: 0, dose: 0, plates: 0, on: true, baby: false, flash: 0, ghost: 0, kick: [] }); Object.assign(T, { x: T.home, y: 0, sx: 1, sy: 1, shieldTo: 0, shield: 0, flash: 0, ghost: 0, drill: false }); shots.length = 0; glob = null; beamK = 0; heal = healTo = 0; F.set = T.set = ''; rest(T); rest(F); }
+  /* a fight picked up in the middle: the germ as it was left */
+  function carry(rage, numb) { F.rage = rage; F.numb = numb ? 1 : 0; rest(F); }
   async function enter() { reset(); T.x = -210; F.y = 210; F.on = true; setA(T, 'run', 13); V.tx = -30; await tween(880, k => { T.x = lerp(-210, T.home, k); if (Math.random() < .3) puffs(T.x - 8, 2, 1, { s: 2.4, s1: 4.5 }); }, 'lin'); rest(T); await wait(80); V.tx = 10; pose(F, 'bite', 0); await tween(300, k => { F.y = 210 * (1 - k); }, 'in'); F.y = 0; F.f = 2; F.sx = 1.28; F.sy = .7; shake(11); w.punch = .07; w.flash = .12; puffs(F.x, 3, 22, { w: 54, v: 70, s: 5, s1: 10 }); burst(F.x, 3, 16, { c: C.rock, v: 130, up: 90, s: 2, spin: true }); T.y = 0; hop(T, T.home, 240, 10); await wait(240); setA(F, 'roar', 16); ring(F.x, 46, C.goo[2], 100, .5); shake(3); await wait(520); rest(F); }
 
   /* ---------- the burrow ---------- */
@@ -87,6 +89,6 @@ module.exports = function burrow(w) {
     for (const k of ['timA', 'timB', 'timC', 'gerA', 'gerB', 'gerC']) for (const n in w.E.SPR[k].a) AN[(k === 'gerA' && n !== 'numb') || (k === 'gerC' && n === 'hurt') ? 'g' + n : n] = [k, ...w.E.SPR[k].a[n]];
     AN.idle = AN.idle || AN.gidle; AN.baby = ['baby', 0, 4]; T.set = F.set = 'idle';
   }
-  return { T, F, dress, reset, enter, attack, throwTool, guard, gleam, beam, cut, foeMove, rage, foeDies, timmyFalls, setPlates, foePos, timPos, poison, cheer, flinch, roarSmall, drawFight,
+  return { T, F, dress, reset, enter, carry, attack, throwTool, guard, gleam, beam, cut, foeMove, rage, foeDies, timmyFalls, setPlates, foePos, timPos, poison, cheer, flinch, roarSmall, drawFight,
     block(on) { T.shieldTo = on ? 1 : 0; if (T.set === 'idle' || T.set === 'dam') rest(T); }, dose(n) { F.dose = n; } };
 };

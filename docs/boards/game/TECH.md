@@ -47,7 +47,7 @@ and is the same origin:
 
 ## Saves
 
-One save for each player, under 24 KB: progress, clinic layout, collection, friendships, settings, and the night in progress.
+*Built in DP-03: `src/boards/pocket/save.js`, whose header has the shape.* One save for each player, under 24 KB: progress, clinic layout, collection, friendships, settings, and the night in progress.
 
 - **On the device** after every action. **On the server** at the end of each stop, after buying or building, and when
   the page is hidden, at most once every 20 seconds, never during a quiet spell (`shDb.busy()`).
@@ -59,18 +59,20 @@ One save for each player, under 24 KB: progress, clinic layout, collection, frie
 
 ## Server
 
-One migration, written in DP-03 with the next free number, tested on a throwaway copy (`tools/release/pg.js`, with cases in
-`xp.js`, `rls.js` and `retention.js`), applied late at night after Sam's "merge".
+One migration, `migration_v111.sql` (DP-03; **pending**), tested on a throwaway copy (`tools/release/pg.js`, its own
+suite is `tools/release/game.js`, and `rls.js` checks what is closed), applied late at night after Sam's "merge".
 
 | Table | Holds | Size |
 |---|---|---|
 | `game_saves` | visitor, save, number, time | A class of 100: under 3 MB |
 | `game_weeks`, `game_week_scores` | the week's setup and 16 ids; one row a person a week | Tiny. A year, then a summary |
-| `game_boss` | the month's boss, its health, the total | Tiny. Counted once every few minutes from answers already stored |
+| `game_bosses` | the month's boss, its health, the total | Tiny. Counted once every few minutes from answers already stored |
 | `game_gifts` | who left which of 12 gifts where | Tiny. 90 days |
 
 - All through functions, no public table access, PL/pgSQL, each under 20 ms, and **nothing added to the answer save**.
 - Visiting returns only the clinic's look and the chosen name, through the visit keys Timmy's place uses.
+- The week's 16 questions are told only once you start. The first answer to each after that is the one that counts, so stopping and
+  starting again changes nothing.
 - Weekly scores are worked out on the server from the recorded answers, so they can't be typed in. Only the tiebreak (how
   well "I'm sure" matched) comes from the page, since the answer save doesn't keep it.
 - Game id `deep-pocket` replaces `chairside` in the arcade's lists.
