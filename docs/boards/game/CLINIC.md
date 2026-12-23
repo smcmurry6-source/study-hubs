@@ -42,6 +42,8 @@ Every room changes the night in one way you can feel.
 **A room you haven't bought is a ruin:** planks across the door, cobwebs, a bucket under a leak. It's how Timmy found the whole building
 ([OPENING.md](OPENING.md)). Buying it plays a short repair, planks off and lights on. The two you start with are patched and plain. From outside, the building
 looks as far along as it is: boarded windows clear one by one, and the sign straightens with the first room.
+DP-08b draws this, in place of the empty lot an unbuilt room is today, and gives the two starting rooms a wrecked state as well, in layers that come
+off one at a time (planks, webs, the hole in the roof, rubble), which DP-10b's repairs use.
 
 | Room | First level | Levels 2 and 3 | Price |
 |---|---|---|---|

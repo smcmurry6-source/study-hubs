@@ -87,7 +87,6 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   in `world/engine.js` is shared by the region and the patients (`people`): the one that's needed is loaded back in.
 - [ ] **DP-08 The practice.** Twelve rooms at three levels, the grid, buying, moving, day and night outside, and the four
   seasons by the real date ([CLINIC.md](CLINIC.md)). From here the game opens in the practice, for everyone, not in Gumwood.
-  Rooms not bought yet are ruins, inside and out, and the two starting rooms have a wrecked state too, in layers that come off one at a time: DP-10b's repairs use them.
   *Seasons are done when:* each one, and the first week of each, looks right at morning, evening and night in screenshots; a test walks every day
   of a year against the site's own seasons; Sam's play link can show any of them (a switch only it has), and Sam has a picture of all four.
 - [ ] **DP-09 Decorations and people.** 120 pieces in ten sets, keepsakes, staff, regulars and their routines, Floss.
