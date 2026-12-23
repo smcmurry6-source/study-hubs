@@ -58,7 +58,7 @@ jobs:
       - name: Syntax and merge markers
         run: node tools/ci/syntax.js
       - name: Deep Pocket's rules, and its questions as the bank grows and changes
-        run: node --test tools/ci/game-rules.test.js tools/ci/game-bank.test.js
+        run: node --test --test-concurrency=1 tools/ci/game-rules.test.js tools/ci/game-bank.test.js      # one at a time: the first uses every core, the second times how fast a question is picked
       - name: Boards plan logic
         if: ${{ !cancelled() }}
         run: node tools/ci/boards-plan.test.js
