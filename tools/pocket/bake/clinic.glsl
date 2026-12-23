@@ -11,8 +11,7 @@ void shell(vec3 q,float wm,float fm,vec2 full,vec2 gap){ // full.x: wall at x=0,
   A(inBox(q,vec3(-2,-2,-2),vec3(C,0,C)),m,fb);
   for(float k=0.;k<2.;k++){vec3 w=k<1.?q:q.zyx;float fl=k<1.?full.x:full.y; // w.x is the depth into the wall, w.z runs along it
     if(fl>.5){float d=inBox(w,vec3(-4,-2,-4),vec3(0,46,C));float bi=.02;float mm=wm;if(w.y<15.){mm=WALLW;bi=mod(w.z,6.)<1.?-.2:.05;}else bi=mod(floor(w.z/5.),2.)<1.?.07:-.03;vec2 dm=vec2(mod(w.z,10.)-2.5,mod(w.y+floor(w.z/10.)*5.,10.)-5.);if(w.y>17.&&length(dm)<1.2)bi+=.16;A(d,mm,bi);
-      bx(w,vec3(-4,14.5,-4),vec3(1.2,16.5,C),WOOD,.12);bx(w,vec3(-4,-2,-4),vec3(1.4,3,C),WOOD,-.05);bx(w,vec3(-5,45,-5),vec3(1.6,48,C),WOOD,.1);
-      float sn=rbox(w-vec3(-2.,48.8+1.2*sin(w.z*.16+k*2.),40),vec3(4.6,2.6,46),1.6);A(max(sn,w.z-C)*.9,SNOW,.12);}
+      bx(w,vec3(-4,14.5,-4),vec3(1.2,16.5,C),WOOD,.12);bx(w,vec3(-4,-2,-4),vec3(1.4,3,C),WOOD,-.05);bx(w,vec3(-5,45,-5),vec3(1.6,48,C),WOOD,.1);}
     if(gap[int(k)]>-1.){vec3 v=vec3(w.x-C,w.y,w.z);float d=inBox(v,vec3(-4.5,-2,-0.),vec3(0,12,C));float g=abs(w.z-gap[int(k)])-11.;d=max(d,-g);A(d,wm,w.y<3.?-.1:.02);float c=inBox(v,vec3(-5.5,11.6,-.5),vec3(1,14,C));A(max(c,-g),WOOD,.16);for(float s=-1.;s<2.;s+=2.)A(inBox(v,vec3(-6.,-1,gap[int(k)]+s*12.5-2.),vec3(1.5,17,gap[int(k)]+s*12.5+2.)),WOOD,.06);A(inBox(v,vec3(-7,-1.5,gap[int(k)]-10.),vec3(4,.7,gap[int(k)]+10.)),RUG,mod(w.z,3.)<1.?.18:0.);}}
 }
 void winn(vec3 q,float x,float y,float w,float h){ // window on the z=0 wall (pass q.zyx for the other)
@@ -45,8 +44,8 @@ void model(vec3 p){vec3 q=p;vec3 z=q.zyx;shell(q,WALLG,FLOORW,vec2(1,1),vec2(60,
 void model(vec3 p){vec3 q=p;vec3 z=q.zyx;shell(q,WALLR,FLOORW,vec2(1,0),vec2(28,54));if(q.y>50.&&q.x>16.)return;
   // the fireplace on the left wall
   vec3 f=z-vec3(44,0,0);rb(f,vec3(-13,0,0),vec3(13,25,8),.6,BRICK,(mod(f.y,4.)<.9||mod(f.x+floor(f.y/4.)*3.5,7.)<.9)?-.24:.04);A(max(max(length(vec2(f.x,max(f.y-9.,0.)))-7.6,-f.y),abs(f.z-6.)-3.)-.2,INK,-.3);rb(f,vec3(-16,25,0),vec3(16,28,10.5),.6,WOOD,.2);bx(f,vec3(-8,28,0),vec3(8,60,5.5),BRICK,(mod(f.y,4.)<.9||mod(f.x+floor(f.y/4.)*3.5,7.)<.9)?-.2:.04);rb(f,vec3(-11,-.5,5),vec3(11,1,14),.4,STONE,.1);
-  A(cap(f,vec3(-5,2.4,8),vec3(5,2.4,8.6),1.4),BARK);A(cap(f,vec3(-4,4,8.4),vec3(4,5,8),1.2),BARK,.1);for(float i=-1.;i<2.;i++)A(cone(f,vec3(i*3.,4,8.6),vec3(i*3.4+.6,10.-abs(i)*3.,8.6),2.1,.4),AMBERG,.4-abs(i)*.15,1.);
-  for(float i=-1.;i<2.;i++){vec3 s=f-vec3(i*8.,21.5,9.6);float d=min(cap(s,vec3(0,2.5,0),vec3(0,-1.6,0),1.6),cap(s,vec3(0,-1.6,0),vec3(1.8,-2.2,.4),1.5));A(d,i==0.?TEAL:CORAL,.05);A(cylY(s-vec3(0,3,0),1.8,.9),WHITE,-.05);}A(cylY(f-vec3(-11,30.5,5),1.5,2.5),CREAM);A(sph(f-vec3(-11,34.4,5),1.1),AMBERG,.6,1.);A(cylY(f-vec3(11,30,5),1.5,2.),CREAM);A(sph(f-vec3(11,33.4,5),1.1),AMBERG,.6,1.);
+  A(cap(f,vec3(-5,2.4,8),vec3(5,2.4,8.6),1.4),BARK);A(cap(f,vec3(-4,4,8.4),vec3(4,5,8),1.2),BARK,.1);
+  A(cylY(f-vec3(-11,30.5,5),1.5,2.5),CREAM);A(sph(f-vec3(-11,34.4,5),1.1),AMBERG,.6,1.);A(cylY(f-vec3(11,30,5),1.5,2.),CREAM);A(sph(f-vec3(11,33.4,5),1.1),AMBERG,.6,1.);
   rug(q,vec3(38,0,40),vec2(23,19),RUG);
   // sofa with its back to the far partition, an armchair, a low table
   sofa(q-vec3(11,0,2),30.,CORAL);A(rbox(q-vec3(16,11,7),vec3(3.2,3.2,1.8),1.2),BRASS,.1);{vec3 a=vec3(q.z,q.y,-q.x);sofa(a-vec3(49,0,-73),20.,TEAL);}
@@ -93,29 +92,11 @@ void model(vec3 p){vec3 q=p;vec3 z=q.zyx;shell(q,WALLR,FLOORW,vec2(0,0),vec2(54,
   // crates, a ladder on the shelf, dried herbs
   vec3 e=q-vec3(14,5,68);A(rbox(e,vec3(6,5,6),.5),WOOD,(max(abs(e.x),abs(e.z))>4.6||abs(e.y)>3.6)?.1:-.18);for(float i=0.;i<5.;i++)A(sph(e-vec3(-3.+i*1.6,5.6+h11(i),-2.+4.*h11(i+3.)),1.7),i<2.?LEAF:i<4.?AMBERG:CORAL,.05);vec3 g=q-vec3(27,3.5,72);A(rbox(g,vec3(5,3.5,5),.5),WOOD,(max(abs(g.x),abs(g.z))>3.8)?.1:-.18);plant(q-vec3(70,0,12),9.);stool(q-vec3(24,0,22),TEAL);}
 #endif
-#ifdef YARD
-void pine(vec3 p,float s){vec3 q=p/s;if(length(q-vec3(0,30,0))>48.){A((length(q-vec3(0,30,0))-40.)*s,PINE);return;}A(cylY(q-vec3(0,4,0),3.,6.)*s,BARK);for(float i=0.;i<4.;i++){float y=10.+i*11.,r=19.-i*4.2;vec3 k=q-vec3(0,y,0);float a=atan(k.z,k.x);float rr=length(k.xz);float sk=r+1.6*sin(a*7.+i*2.);float d=max(rr-sk*clamp(1.-k.y/17.,0.,1.),-(k.y+2.5-rr*.12+1.2*sin(a*7.+i*2.)))*.6;d=max(d,k.y-15.5);float sn=smoothstep(.45,.62,n3(vec3(k.x*.22+s*9.,k.y*.2,k.z*.22))+clamp(k.y*.03,0.,.3)-rr*.004);A(d*s,sn>.5?SNOW:PINE,sn>.5?.05:.12*sin(a*14.)-.03);}}
-float snowH(vec2 q){return -9.+2.2*n3(vec3(q*.03,1.))+.8*n3(vec3(q*.12,4.));}
-void model(vec3 p){
-  float y=snowH(p.xz);float pth=1e3; // paths: from the front door to the street
-  pth=min(pth,length(vec2(p.x-54.-3.*sin(p.z*.04-6.),max(0.,abs(p.z-183.)-13.)))-10.);float street=252.-(p.x*.0+p.z);float pv=pth<0.?1.:0.;float rd=street;
-  if(rd<0.&&rd>-54.){float d=p.y+10.5;float tr=abs(abs(rd+27.)-12.);A(d*.8,ASPH,(tr<2.6?.2:0.)+.12*(n3(vec3(p.xz*.2,2.))-.5));if(tr<4.)A((p.y+10.3+.4*n3(p*.5))*.8,SNOW,-.12);}
-  float dr=y-smoothstep(3.,-2.,pth)*2.2-smoothstep(3.,-4.,max(rd,-54.-rd))*8.;float bank=2.6*exp(-pow((abs(rd+27.)-30.)*.25,2.));dr+=bank;A((p.y-dr)*.75,SNOW,.05+.08*(fbm(vec3(p.xz*.04,3.))-.5)-(h21(floor(p.xz*.8))>.985?-.3:0.));
-  if(pth<2.){vec2 g=p.xz/vec2(8.,6.5);g.x+=mod(floor(g.y),2.)*.5;vec2 c=floor(g),f=fract(g)-.5;A(rbox(vec3(f.x*8.,p.y-y+1.2,f.y*6.5),vec3(3.4,1.4,2.7),1.)*.75,PATH,.1*(h21(c)-.5));}
-  // empty lots, staked out with string, and what the snow has covered
-  for(float i=0.;i<4.;i++){vec2 o=i<1.?vec2(84,0):i<2.?vec2(168,0):i<3.?vec2(84,84):vec2(168,84);vec3 q=p-vec3(o.x+42.,-7,o.y+42.);vec3 a=vec3(abs(q.x)-36.,q.y,abs(q.z)-36.);if(max(a.x,a.z)>9.||max(a.x,a.z)<-9.)continue;A(rbox(a-vec3(0,3,0),vec3(1.4,8,1.4),.4),WOOD,.1);A(rbox(a-vec3(0,11,0),vec3(2,1,2),.7),SNOW,.1);A(min(length(a.yz-vec2(7.,0.)),length(a.xy-vec2(0.,7.)))-.55,ROPE,.1);}
-  // trees, lamps, fence
-  for(float i=0.;i<26.;i++){float s=h11(i+3.);vec2 c=i<9.?vec2(-40.-40.*h11(i+9.),-60.+i*38.):i<19.?vec2(-50.+(i-9.)*42.,-42.-46.*h11(i+9.)):i<23.?vec2(290.+30.*s,10.+(i-19.)*52.):vec2(-20.-20.*s,214.+(i-23.)*8.);vec3 q=p-vec3(c.x,snowH(c)-1.,c.y);if(length(q.xz)<44.)pine(q,.75+.5*s);}
-  for(float i=0.;i<30.;i++){float s=h11(i+61.);vec2 c=i<16.?vec2(-70.+i*24.,-96.-34.*s-(i<3.?20.:0.)):i<22.?vec2(-104.-26.*s,-60.+(i-16.)*36.):vec2(318.+44.*s,-20.+(i-22.)*32.);vec3 q=p-vec3(c.x,snowH(c)-1.,c.y);if(length(q.xz)<30.)pine(q,.62+.5*h11(i+90.));}
-  for(float i=0.;i<4.;i++){vec2 c=i<1.?vec2(34,236):i<2.?vec2(176,236):i<3.?vec2(-22,150):vec2(276,190);vec3 q=p-vec3(c.x,-9,c.y);if(length(q.xz)<14.){A(cylY(q-vec3(0,2,0),2.8,2.),INK,.1);A(cylY(q-vec3(0,20,0),1.2,18.),INK,.12);A(cylY(q-vec3(0,42,0),3.4,4.4),AMBERG,.4,1.);for(float k=0.;k<4.;k++){vec2 g=vec2(cos(k*1.571),sin(k*1.571))*3.6;A(cap(q,vec3(g.x,37.6,g.y),vec3(g.x,46.4,g.y),.6),INK,.1);}A(cone(q,vec3(0,47,0),vec3(0,50,0),5.4,1.6)*.8,INK,.15);A(cone(q,vec3(0,49.4,0),vec3(0,51.6,0),4.8,1.6)*.8,SNOW,.1);A(cylY(q-vec3(0,37.4,0),4.,.8),INK,.15);}}
-  {vec3 q=p-vec3(0,-9,206);float g=min(abs(p.x-54.)-16.,1e3);if(g>0.&&p.x>-30.&&p.x<280.){vec3 k=vec3(mod(p.x,9.)-4.5,q.y,q.z);A(rbox(k-vec3(0,6,0),vec3(1.8,7,1.1),.4),WHITE,-.12);A(rbox(k-vec3(0,13.6,0),vec3(2.2,1.,1.5),.8),SNOW,.12);A(max(box(vec3(0,q.y-7.,q.z+1.2),vec3(9,1.2,.8)),-g),WHITE,-.18);}}
-  // snowman, mailbox, sign with a tooth on it, sled
-  {vec3 q=p-vec3(118,-8,190);if(length(q)<40.){A(sph(q-vec3(0,6,0),8.),SNOW,.12);A(sph(q-vec3(0,17,0),6.),SNOW,.14);A(sph(q-vec3(0,26,0),4.8),SNOW,.16);A(cone(q,vec3(3,26,3),vec3(6.4,25.6,6.4),1.2,.4),AMBERG,0.);A(min(sph(q-vec3(4.4,28,1.4),.95),sph(q-vec3(1.4,28,4.4),.95)),INK);A(torY(q-vec3(0,22,0),4.2,1.7),CORAL,.1*sin(atan(q.z,q.x)*9.));A(cap(q,vec3(3,21,4),vec3(4.4,14,6.4),1.5),CORAL,.1);A(cylY(q-vec3(0,30.6,0),6.,.7),INK,.15);A(cylY(q-vec3(0,34,0),4.,3.6),INK,.12);A(cylY(q-vec3(0,32,0),4.4,1.),TEAL,.1);A(cap(q,vec3(-5,18,0),vec3(-13,24,-4),.8),BARK);A(cap(q,vec3(4,18,-4),vec3(12,25,-9),.8),BARK);}}
-  {vec3 q=p-vec3(24,-9,196);if(length(q)<40.){A(min(cap(q,vec3(-9,0,0),vec3(-9,26,0),1.3),cap(q,vec3(9,0,0),vec3(9,26,0),1.3)),WOODD);rb(q,vec3(-13,11,-1.6),vec3(13,28,1.6),.8,WOOD,max(abs(q.x)-11.4,abs(q.y-19.5)-7.)>0.?.16:-.08);vec2 u=q.xy-vec2(0,20);float t=min(length((u-vec2(0,1.6))/vec2(5.,3.6)),min(length((u-vec2(2.4,-2.6))/vec2(1.7,3.6)),length((u+vec2(2.4,2.6))/vec2(1.7,3.6))));A(max(max((t-1.)*2.,abs(q.z-1.8)-.8),-1e3)*.7,ENAMEL,.25);A(rbox(q-vec3(0,29.2,0),vec3(13.6,1.8,2.6),1.4),SNOW,.12);}}
-  {vec3 q=p-vec3(76,-9,214);if(length(q)<26.){A(cap(q,vec3(0,0,0),vec3(0,10,0),1.2),WOODD);A(max(cap(vec3(q.x,q.y,q.z),vec3(0,13,-4),vec3(0,13,4),3.8),-1e3),CORAL,.08);A(rbox(q-vec3(0,17,0),vec3(2.8,1.2,6),1.),SNOW,.12);}}
-}
-#endif
 #ifdef FOLK
+#ifndef GARB
+#define GARB 0
+#endif
+// GARB, what they came in: 0 as they are indoors and in spring, 1 a coat, a scarf and a knitted cap, 3 a sun hat, 4 a scarf
 // P: 0 walk phase 1 pose (0 walk 1 idle 2 sit 3 work 4 lie) 2 facing back 3 hair kind
 #ifdef KID
 #define FS .66
@@ -131,7 +112,15 @@ void folk(vec3 p){float w=sin(P[0]),po=P[1];if(P[2]>.5)p.xz=-p.xz;float hip=9.;v
   p.y-=bob;vec3 a=vec3(-2.7,hip,0),b=vec3(2.7,hip,0),fa=vec3(-2.8,1.8-bob+max(0.,w)*2.,w*4.),fb=vec3(2.8,1.8-bob+max(0.,-w)*2.,-w*4.);
   if(po>1.5&&po<2.5){fa=vec3(-2.9,1.8,8.4);fb=vec3(2.9,1.8,8.4);A(cap(p,a,vec3(-2.9,8.6,7.),2.5),CLOTH2);A(cap(p,b,vec3(2.9,8.6,7.),2.5),CLOTH2,.04);a=vec3(-2.9,8.6,7.);b=vec3(2.9,8.6,7.);}else if(po>.5){fa=vec3(-2.8,1.8-bob,0);fb=vec3(2.8,1.8-bob,0);}
   A(cap(p,a,fa,2.4),CLOTH2,-.02);A(cap(p,b,fb,2.4),CLOTH2,.03);A(ell(p-fa-vec3(0,-.3,1.1),vec3(2.4,1.9,3.4)),WOODD,.1);A(ell(p-fb-vec3(0,-.3,1.1),vec3(2.4,1.9,3.4)),WOODD,.1);
-  float t=smin(ell(p-vec3(0,14.5,0),vec3(6.,6.8,4.9)),cap(p,vec3(-3.4,18,0),vec3(3.4,18,0),2.8),3.);A(t,CLOTH1,.03+(abs(p.x)<.5&&p.z>0.?-.22:0.));A(torY(p-vec3(0,20.4,0),3.4,1.9),P[3]>1.5?CORAL:CREAM,.08*sin(atan(p.z,p.x)*8.));if(P[3]>.5&&P[3]<1.5)A(cap(p,vec3(2,20,3.6),vec3(2.6,14,5.4),1.4),CREAM,.1);
+  float t=smin(ell(p-vec3(0,14.5,0),vec3(6.,6.8,4.9)),cap(p,vec3(-3.4,18,0),vec3(3.4,18,0),2.8),3.);A(t,CLOTH1,.03+(abs(p.x)<.5&&p.z>0.?-.22:0.));
+#if GARB==1||GARB==4
+  A(torY(p-vec3(0,20.4,0),3.4,1.9),P[3]>1.5?CORAL:P[3]>.5?AMBERG:CREAM,.08*sin(atan(p.z,p.x)*8.)-(P[3]>.5&&P[3]<1.5?.2:0.));A(cap(p,vec3(2,20,3.6),vec3(2.6,13,5.6),1.4),P[3]>1.5?CORAL:P[3]>.5?AMBERG:CREAM,mod(p.y,3.)<1.?-.2:.05);
+#else
+  A(torY(p-vec3(0,20.2,0),3.,.9),CLOTH1,.24);
+#endif
+#if GARB==1
+  A(max(cone(p,vec3(0,15,0),vec3(0,6.4,0),5.6,6.8),-p.y+6.)*.8,CLOTH1,abs(p.x)<.6&&p.z>0.?-.25:-.03);
+#endif
   vec3 ha=vec3(-6.8,11.-w*0.,-w*3.6),hb=vec3(6.8,11,w*3.6);if(po>1.5&&po<2.5){ha=vec3(-4,11.6,7);hb=vec3(4,11.6,7);}else if(po>2.5){ha=vec3(-3.4,17.+w*.8,8.6);hb=vec3(4.4,17.6-w*.8,8.);}
   A(cap(p,vec3(-5.6,17.6,0),ha,2.1),CLOTH1,-.06);A(cap(p,vec3(5.6,17.6,0),hb,2.1),CLOTH1,-.02);A(sph(p-ha,2.1),SKIN1);A(sph(p-hb,2.1),SKIN1);
   vec3 h=p-vec3(0,27.2,.3);if(po>2.5){h.yz=rot(-.25)*h.yz;}
@@ -139,8 +128,21 @@ void folk(vec3 p){float w=sin(P[0]),po=P[1];if(P[2]>.5)p.xz=-p.xz;float hip=9.;v
   h=(h-vec3(0,.6,0))/1.16;
 #endif
  float hd=rbox(h,vec3(6.6,6.2,5.9),5.2);float m=SKIN1,bi=.06;if(h.z>1.){vec2 f=vec2(abs(h.x),h.y);if(length((f-vec2(2.7,-.3))/vec2(1.,1.5))<1.){m=INK;bi=-.3;}else if(length((f-vec2(4.4,-2.6))/vec2(1.4,1.))<1.){m=PINK;bi=0.;}else if(abs(h.x)<1.3&&abs(h.y+2.9)<.6){m=MOUTH;bi=0.;}}A(hd,m,bi);
-  float k=P[3];if(k>1.5){A(max(rbox(h-vec3(0,1.2,0),vec3(7.3,6.6,6.6),5.6),-(h.y-1.9)),CAPT,.12*sin(atan(h.z,h.x)*14.));A(max(rbox(h-vec3(0,1.2,0),vec3(7.9,6.9,7.2),5.8),abs(h.y-2.6)-1.3),CREAM,.1*sin(atan(h.z,h.x)*16.));A(sph(h-vec3(0,9,0),2.4),CREAM,.12);A(max(rbox(h-vec3(0,-.4,-1.6),vec3(6.9,5.6,5.2),4.6),h.z-.5),HAIR,0.);}
-  else{float hr=rbox(h-vec3(0,1.,-.7),vec3(7.2,6.9,6.6),5.6);hr=max(hr,-max(max(-(h.z-1.4),h.y-2.6-.9*sin(h.x*.9+1.)),-(9.-abs(h.x))*.0-1e2));A(hr,HAIR,.1*sin(h.x*1.6+h.y*.4));if(k>.5){A(sph(h-vec3(0,7.6,-2.6),3.6),HAIR,.1);A(torY(h-vec3(0,5.6,-2),2.8,.9),CORAL);}else A(ell(h-vec3(1.6,6.4,1.6),vec3(5.,2.2,4.6)),HAIR,.12);}
+  float k=P[3];
+#if GARB==1
+  bool hat=true;
+#elif GARB==4
+  bool hat=k>1.5;
+#else
+  bool hat=false;
+#endif
+  if(hat){A(max(rbox(h-vec3(0,1.2,0),vec3(7.3,6.6,6.6),5.6),-(h.y-1.9)),CAPT,.12*sin(atan(h.z,h.x)*14.));A(max(rbox(h-vec3(0,1.2,0),vec3(7.9,6.9,7.2),5.8),abs(h.y-2.6)-1.3),CREAM,.1*sin(atan(h.z,h.x)*16.));A(sph(h-vec3(0,9,0),2.4),CREAM,.12);A(max(rbox(h-vec3(0,-.4,-1.6),vec3(6.9,5.6,5.2),4.6),h.z-.5),HAIR,0.);}
+  else{float hr=rbox(h-vec3(0,1.,-.7),vec3(7.2,6.9,6.6),5.6);hr=max(hr,-max(max(-(h.z-1.4),h.y-2.6-.9*sin(h.x*.9+1.)),-(9.-abs(h.x))*.0-1e2));A(hr,HAIR,.1*sin(h.x*1.6+h.y*.4));if(k>1.5){A(max(rbox(h-vec3(0,-1.4,-1.),vec3(8.,6.4,5.8),4.8),h.z-1.6),HAIR,-.03);}
+#if GARB==3
+    A(cylY(h-vec3(0,4.2,-.2),10.4,.35)-.35,CREAM,-.04+.05*sin(length(h.xz)*3.));A(max(rbox(h-vec3(0,5.4,-.2),vec3(6.6,4.8,6.2),4.4),4.2-h.y),CREAM,.08);A(max(rbox(h-vec3(0,5.4,-.2),vec3(7.,5.,6.6),4.6),abs(h.y-5.6)-1.),k>1.5?TEAL:k>.5?CORAL:BLUEG,.05);}
+  if(false){
+#endif
+    if(k>.5&&k<1.5){A(sph(h-vec3(0,7.6,-2.6),3.6),HAIR,.1);A(torY(h-vec3(0,5.6,-2),2.8,.9),CORAL);}else A(ell(h-vec3(1.6,6.4,1.6),vec3(5.,2.2,4.6)),HAIR,.12);}
 }
 #endif
 #ifdef THANKS

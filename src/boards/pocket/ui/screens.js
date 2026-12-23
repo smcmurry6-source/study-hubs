@@ -24,7 +24,7 @@ const each = (p, key, f) => p.querySelectorAll(`[data-${key}]`).forEach(b => { b
 /* ---------- tonight ---------- */
 const WHERE = [null, 'The upper path tonight. Old Calculus sits at the end of it, bigger than he should be.', 'Deeper down tonight. Old Calculus grew back, and he remembers you.', 'All the way to the bottom tonight, where the Red Complex lives: three of them, on one raft.'];
 /* t: tonight as main.js planned it */
-function tonight(page, save, t, { onGo, onPractice, ask }) {
+function tonight(page, save, t, { onGo, onBack, ask }) {
   let kit = 'student'; const first = t.night === 1, mood = t.mood && MOODS[t.mood];
   const p = page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-logo"><span>Deep</span> <span>Pocket</span></h1>' + lead('A patient came in with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.')
     : `<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story ? t.what : `Patient ${save.level} has a deep pocket in Gumwood.`} ${WHERE[t.story] || 'The Red Complex has grown back. It does that.'}`)}
@@ -32,15 +32,16 @@ function tonight(page, save, t, { onGo, onPractice, ask }) {
     ${mood ? `${lesson(t.lessons.mood)}<div class="dp-box"><b>Tonight: ${esc(mood.name)}</b><div>${esc(mood.text)}</div></div>` : ''}
     ${t.kits ? `${lesson(t.lessons.kit)}<h2 class="dp-stem dp-ask" id="dp-kitH">Pack your bag</h2><div class="dp-cards3" role="group" aria-labelledby="dp-kitH">${t.kits.map(k => row({ at: `data-kit="${k}"`, art: KITS[k].bag[0], name: KITS[k].name, text: KITS[k].text, more: `aria-pressed="${k === kit}"` })).join('')}</div>` : ''}
     ${save.rooms.length ? `<p class="dp-helps"><b>Your practice helps</b>${save.rooms.map(r => `<span>${esc(ROOMS[r].text)}</span>`).join('')}</p>` : ''}</div>
-    ${foot(start('down', first ? 'Send Timmy down' : 'Go down', ask), onPractice ? plain('toPrac', 'Back to the practice') : '')}`, first ? 'Deep Pocket' : 'Tonight');
-  each(p, 'kit', k => { kit = k; p.querySelectorAll('[data-kit]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kit === k)); }); page.$('down').onclick = () => { if (ask) ask(true); onGo(kit); }; if (ask) page.$('hush').onclick = () => { ask(false); onGo(kit); }; if (onPractice) page.$('toPrac').onclick = onPractice;
+    ${foot(start('down', first ? 'Send Timmy down' : 'Go down', ask), plain('toPrac', first ? 'Look around first' : 'Back to the practice'))}`, first ? 'Deep Pocket' : 'Tonight');
+  each(p, 'kit', k => { kit = k; p.querySelectorAll('[data-kit]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kit === k)); }); page.$('down').onclick = () => { if (ask) ask(true); onGo(kit); }; if (ask) page.$('hush').onclick = () => { ask(false); onGo(kit); }; page.$('toPrac').onclick = onBack;
 }
 /* a night was left in the middle */
-function resume(page, night, number, given, { onCarry, onEnd, ask }) {
+function resume(page, night, number, given, { onCarry, onEnd, onBack, ask }) {
   const s = night.fight, on = s && s.foes.filter(f => !f.down).map(f => esc(f.name)), left = night.path.stops.length - 1 - night.at;
   const where = s ? `Turn ${s.turn} against ${on.length > 1 ? on.slice(0, -1).join(', ') + ' and ' + on.at(-1) : on[0]}.` : night.at < 0 ? 'At the top of the path.' : left ? `${count(left, 'stop')} from the end of the path.` : 'At the end of the path.';
   page.sheet(`<div class="dp-body"><h2>Timmy is right where you left him</h2>${lead(`Night ${number}. ${where} He has ${s ? s.hp : night.hp} of ${s ? s.max : night.max} health.${given ? ` You’ve earned $${given} so far.` : ''}`)}</div>
-    ${foot(start('carry', 'Carry on', ask), plain('give', 'End this night'))}`, 'Welcome back');
+    ${foot(start('carry', 'Carry on', ask), plain('toPrac', 'Look around the practice'), plain('give', 'End this night'))}`, 'Welcome back');
+  page.$('toPrac').onclick = onBack;
   page.$('carry').onclick = () => { if (ask) ask(true); onCarry(); }; if (ask) page.$('hush').onclick = () => { ask(false); onCarry(); }; twice(page.$('give'), 'Tap again to end it. You keep what you’ve earned.', onEnd);
 }
 
@@ -146,18 +147,22 @@ function about(f) {
 }
 
 /* ---------- the practice ---------- */
-/* people: who's in today (day.js list), or null when the hub has no cases */
-function practice(page, art, save, people, { text, onBuild, onTonight, onErase, onCall, onCarry, onMore }) {
-  const all = Object.keys(ROOMS).every(k => save.rooms.includes(k)), can = Object.keys(ROOMS).some(k => !save.rooms.includes(k) && save.money >= ROOMS[k].cost);
-  const line = all ? 'Every room so far is built. More are on the way.' : save.rooms.length ? 'Word is getting around. What’s next?' : can ? 'One chair, one cat, and a lot of snow. You can afford your first room.' : 'One chair, one cat, and a lot of snow. Clear a pocket to afford your first room.';
+/* who's in today. people: day.js list */
+function waiting(page, people, { onCall, onCarry, onMore, onBack }) {
   const someone = ({ at, g, text, side = '', cls = '' }) => `<button type="button" class="dp-big dp-someone ${cls}" ${at}><div class="dp-pic dp-room">${g.face('sore') ? `<img src="${g.face('sore')}" alt="">` : ''}</div><div><b>${esc(g.name)}, ${g.age}</b><span>${esc(text)}</span></div>${side}</button>`;
-  const on = people && people.chair, wait = people ? people.waiting : [];
-  const sofa = () => wait.length ? list(wait.map(g => someone({ at: `data-call="${esc(g.id)}" ${on ? 'disabled' : ''}`, g, text: g.says, side: `<div class="dp-n"><b>${g.n}</b>${g.n > 1 ? 'questions' : 'question'}</div>` })))
+  const on = people.chair, wait = people.waiting;
+  const sofa = wait.length ? list(wait.map(g => someone({ at: `data-call="${esc(g.id)}" ${on ? 'disabled' : ''}`, g, text: g.says, side: `<div class="dp-n"><b>${g.n}</b>${g.n > 1 ? 'questions' : 'question'}</div>` })))
     : `<p class="dp-lead">You’ve seen everyone who was waiting. More come tomorrow.</p>${people.more ? `<div class="dp-foot dp-inline">${plain('another', 'See who else could come in today')}</div>` : ''}`;
-  const room = people ? `${on ? `<h3>In the chair</h3>${list([someone({ at: 'data-carry', g: on, text: on.text, cls: 'dp-built' })])}` : ''}${on && !wait.length ? '' : `<h3>In the waiting room</h3>${sofa()}`}<h3>Rooms</h3>` : '';
-  const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Your practice</h2><strong>$${save.money}</strong></div>${room}<p class="dp-lead">${line}</p>${lesson(text)}
-    <div class="dp-cards3">${Object.entries(ROOMS).map(([k, r]) => { const b = save.rooms.includes(k), ok = save.money >= r.cost; return `<button type="button" class="dp-big ${b ? 'dp-built' : ok ? '' : 'dp-poor'}" data-room="${k}" ${b || !ok ? 'disabled' : ''}><div class="dp-pic dp-room"><img src="${art[k]}" alt=""></div><div><b>${esc(r.name)}</b><span>${esc(r.text)}</span></div><div class="dp-price">${b ? 'Built' : '$' + r.cost}</div></button>`; }).join('')}</div><div class="dp-foot dp-inline">${plain('erase', 'Start over from nothing')}</div></div>
-    ${foot(go('tonight', `Go down tonight<small>Night ${save.fights + 1}</small>`))}`, 'Your practice');
-  each(p, 'room', onBuild); each(p, 'call', onCall); page.$('tonight').onclick = onTonight; if (on) p.querySelector('[data-carry]').onclick = onCarry; if (page.$('another')) page.$('another').onclick = onMore; twice(page.$('erase'), 'Tap again to erase your money, rooms and finds. Your answers stay.', onErase);
+  const p = page.sheet(`<div class="dp-body">${on ? `<h2>In the chair</h2>${list([someone({ at: 'data-carry', g: on, text: on.text, cls: 'dp-built' })])}` : ''}${on && !wait.length ? '' : `<h2>In the waiting room</h2>${sofa}`}</div>${foot(plain('toPrac', 'Back to the practice'))}`, 'The waiting room');
+  each(p, 'call', onCall); if (on) p.querySelector('[data-carry]').onclick = onCarry; if (page.$('another')) page.$('another').onclick = onMore; page.$('toPrac').onclick = onBack;
 }
-module.exports = { tonight, resume, talk, map, pick, charm, choose, camp, peddler, encounter, pay, bag, about, practice };
+/* what can be built. text: the lesson, the first time */
+function rooms(page, art, save, { text, onBuild, onErase, onBack }) {
+  const all = Object.keys(ROOMS).every(k => save.rooms.includes(k)), can = Object.keys(ROOMS).some(k => !save.rooms.includes(k) && save.money >= ROOMS[k].cost);
+  const line = all ? 'Every room so far is built. More are on the way.' : save.rooms.length ? 'Word is getting around. What’s next?' : can ? 'One chair, one cat, and room to grow. You can afford your first room.' : 'One chair, one cat, and room to grow. Clear a pocket to afford your first room.';
+  const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong>$${save.money}</strong></div><p class="dp-lead">${line}</p>${lesson(text)}
+    <div class="dp-cards3">${Object.entries(ROOMS).map(([k, r]) => { const b = save.rooms.includes(k), ok = save.money >= r.cost; return `<button type="button" class="dp-big ${b ? 'dp-built' : ok ? '' : 'dp-poor'}" data-room="${k}" ${b || !ok ? 'disabled' : ''}><div class="dp-pic dp-room"><img src="${art[k]}" alt=""></div><div><b>${esc(r.name)}</b><span>${esc(r.text)}</span></div><div class="dp-price">${b ? 'Built' : '$' + r.cost}</div></button>`; }).join('')}</div><div class="dp-foot dp-inline">${plain('erase', 'Start over from nothing')}</div></div>
+    ${foot(plain('toPrac', 'Back to the practice'))}`, 'Build');
+  each(p, 'room', onBuild); page.$('toPrac').onclick = onBack; twice(page.$('erase'), 'Tap again to erase your money, rooms and finds. Your answers stay.', onErase);
+}
+module.exports = { tonight, resume, talk, map, pick, charm, choose, camp, peddler, encounter, pay, bag, about, waiting, rooms };

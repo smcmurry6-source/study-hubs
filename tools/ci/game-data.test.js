@@ -82,3 +82,15 @@ test('every sound the game plays is in the packs, every one in them is played, a
   for (const id of all.match(/sound\.song\([^;]*/g).flatMap(t => [...t.replace(/[!=]== '\w+'/g, '').matchAll(/'(\w+)'/g)].map(m => m[1])).concat('gumwood')) ok(S.songs[id], id); ok(S.airs['air-gumwood'] && S.airs['air-practice'] && S.files.fx && S.files['fx-gumwood']);
   const region = Object.entries(S.files).filter(([n]) => /^gumwood-(bed|tune|fight)/.test(n)).reduce((a, [, f]) => a + f[1], 0); ok(region <= 1.6 * 2 ** 20, `Gumwood's music is ${Math.round(region / 1024)} KB`);
 });
+test('every day of four years: the practice is in the season the site says, it turns over a week, and the sun and weather are whole', () => {
+  const S = data('seasons.js'), place = fs.readFileSync(path.join(root, 'widget/place.js'), 'utf8'), from = place.indexOf('function seasonOn('); ok(from > 0, 'widget/place.js has seasonOn');
+  const site = new Function('day', place.slice(from, place.indexOf('\n', from)) + '\nreturn seasonOn(day);'), sheets = require(path.join(root, 'src/boards/pocket/world/atlas.js')).sheets; let was = null, seen = new Set(), hot = [];
+  for (let t = Date.UTC(2026, 0, 1); t < Date.UTC(2030, 0, 1); t += 864e5) {
+    const day = new Date(t).toISOString().slice(0, 10), s = S.season(day), noon = S.sun(day, 12.5).high; eq(S.seasonOn(day), site(day) || 'winter', day); eq(s.name, S.seasonOn(day), day); ok(sheets[s.name], s.name); seen.add(s.name);
+    eq(s.was, S.NAMES[(S.NAMES.indexOf(s.name) + 3) % 4], day); ok(s.day >= 0 && s.day < s.of && s.of > 60 && s.turned > 0 && s.turned <= 1 && (s.day < 7) === (s.turned < 1), `${day}: ${JSON.stringify(s)}`);
+    if (was) eq([s.day, s.name === was.name ? s.year : s.year >= was.year], s.name === was.name ? [was.day + 1, was.year] : [0, true], day); was = s;
+    ok(noon > 28 && noon < 82, `${day}: noon at ${noon}`); if (s.name === 'summer' && s.day === 20) hot.push(noon); ok(S.sun(day, 23.9).high < -20 && S.sun(day, 3).high < -20, day); eq([S.part(day, 9), S.part(day, 23)], ['morning', 'night'], day); ok([12.5, 15, 17, 18, 19, 20].some(h => S.part(day, h) === 'evening'), day);
+    for (let h = 0; h < 24; h += 3) { const { dir } = S.sun(day, h), w = S.weather(day, h), next = S.weather(day, h + .1); ok(Math.abs(Math.hypot(...dir) - 1) < 1e-6, day); eq(S.weather(day, h), w); for (const k in w) { ok(w[k] >= 0 && w[k] <= 1, `${day} ${h}: ${k} ${w[k]}`); ok(Math.abs(w[k] - next[k]) < .25, `${day} ${h}: ${k} jumps`); } ok(s.name === 'winter' || !w.snow, day); ok(s.name === 'spring' || !w.rain, day); }
+  }
+  eq(seen.size, 4); ok(Math.min(...hot) > 75, 'the sun is high in June'); eq(S.season('2027-02-01').year, 2026, 'one winter, over New Year');
+});

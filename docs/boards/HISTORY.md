@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-23 · DP-08 part 1, Deep Pocket's practice outdoors.** The game opens in the practice for everyone, on the real date and hour: four seasons that turn over their first week, the sun
+where it would be, weather, clothes, a harbor to look at, and three things to do. `game-data.test.js` checks every day of four years against the site's seasons, and
+`game-play.js --only home` looks around it. The rooms are part 2 (DP-08b in `game/BUILD.md`).
+
 **2026-12-23 · DP-07, Deep Pocket by day.** The hub's 124 cases come in as patients: a face and a name made from the box, the box beside every question, no verdict until the
 last, then Rounds, the pay and a thank-you for the wall. Two a day, more if wanted; referred ones are back after 3 days, the rest after 60. `game-bank.test.js`
 plays 1,000 days too, and `game-play.js --only visits` a whole visit at four sizes.

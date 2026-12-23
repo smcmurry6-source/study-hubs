@@ -1,0 +1,24 @@
+/* Only on Sam's private play link (play-link.mjs puts it there; the site never loads it): any season, hour and weather at the practice.
+   It sets window.DP_WHEN, which the game reads as its clock (src/boards/pocket/main.js, world/index.js). It's there while the practice
+   has nothing over it, and "As it is" gives the real day back. */
+(function () {
+  var DAYS = { winter: ['2026-12-03', '2027-01-20'], spring: ['2027-03-22', '2027-04-22'], summer: ['2027-06-03', '2027-07-15'], fall: ['2027-09-24', '2027-10-28'] };
+  var EVENING = { winter: 16.4, spring: 18.7, summer: 19.3, fall: 17.6 }, SKY = { clear: { snow: 0, rain: 0, fog: 0 }, snow: { snow: 1, rain: 0, fog: 0 }, rain: { snow: 0, rain: 1, fog: 0 }, fog: { snow: 0, rain: 0, fog: 1 } };
+  var LISTS = [['season', 'Season', [['', 'As it is'], ['winter', 'Winter'], ['spring', 'Spring'], ['summer', 'Summer'], ['fall', 'Fall']]], ['week', 'When in it', [['1', 'The middle'], ['0', 'Its first week']]],
+    ['hour', 'Time of day', [['', 'As it is'], ['morning', 'Morning'], ['evening', 'Evening'], ['night', 'Night']]], ['sky', 'Weather', [['', 'As it is'], ['clear', 'Clear'], ['snow', 'Snow'], ['rain', 'Rain'], ['fog', 'Fog']]]];
+  var css = '#dps{position:fixed;z-index:2147483000;left:11px;top:76px;font:700 15px/1.3 Nunito,system-ui,sans-serif;color:#2a1b30}#dps[hidden],#dps div[hidden]{display:none}#dps button{min-height:44px;padding:6px 14px;border:3px solid #2a1b30;background:#fff1d6;color:inherit;font:inherit;cursor:pointer}' +
+    '#dps div{width:210px;margin-top:6px;padding:10px 12px 12px;border:3px solid #2a1b30;background:#fff1d6}#dps label{display:block;margin-top:6px}#dps select{display:block;width:100%;min-height:44px;margin-top:2px;font:inherit;color:inherit;background:#fff;border:2px solid #b98a55}@media(max-height:500px){#dps div{position:absolute;left:100%;top:-60px;margin:0 0 0 8px;width:380px;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}';
+  function start() {
+    var el = document.createElement('div'); el.id = 'dps'; el.hidden = true;
+    el.innerHTML = '<style>' + css + '</style><button type="button" aria-expanded="false">Season</button><div hidden>' + LISTS.map(function (l) { return '<label>' + l[1] + '<select data-k="' + l[0] + '">' + l[2].map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select></label>'; }).join('') + '</div>';
+    var b = el.querySelector('button'), box = el.querySelector('div'), get = function (k) { return el.querySelector('[data-k=' + k + ']').value; };
+    b.onclick = function () { box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); };
+    box.onchange = function () {
+      var s = get('season'), h = get('hour'), w = get('sky'), at = {}, m = new Date().getMonth(), real = m > 10 || m < 2 ? 'winter' : m < 5 ? 'spring' : m < 8 ? 'summer' : 'fall';
+      if (s) at.day = DAYS[s][+get('week')]; if (h) at.hour = h === 'morning' ? 9.5 : h === 'night' ? 22 : EVENING[s || real]; if (w) at.weather = SKY[w]; window.DP_WHEN = at;
+    };
+    setInterval(function () { if (!el.isConnected) document.body.appendChild(el);      /* the hub draws the page's body itself, after this */
+      el.hidden = !document.querySelector('.dp-game[data-phase=home]'); }, 250);
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();

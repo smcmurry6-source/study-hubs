@@ -169,9 +169,13 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   visit's answers are recorded and paid after its last question, in one change to the save, and the hub's own Cases set shows it as done.
   A case needs a first box line with the sex and age ("Female, 58 years old"): the patient is drawn from it, and `game-data.test.js` fails without one.
 
+  **It opens in the practice** (DP-08, 2026-12-23), in the season and at the hour it really is ([CLINIC.md](../../docs/boards/game/CLINIC.md), "As built"): `data/seasons.js`, `world/yard.js`. To see
+  another day, set `window.DP_WHEN = { day: '2027-07-15', hour: 9.5 }` before or while it runs; `node tools/pocket/look.js <out> seasons firsts home` takes the pictures. Its test keeps the seasons on the
+  same days as `seasonOn()` in `widget/place.js`: change one and change the other.
+
   **Its sound** (DP-06, 2026-12-23): six songs and 68 effects, made from code in [`tools/pocket/music/`](../../tools/pocket/music/README.md) and played by `sound/player.js`. The rendered
   files are never committed: they are on the audio site, sent with `node tools/pocket/push.mjs` (`up` in `sound/files.js` says they're there; while it's false the game is silent, with no sound button).
-  Sam's play link carries the files itself.
+  Sam's play link carries the files itself, and a Season button of its own (`tools/boards/play-switch.js`).
 
   The question on the sheet is the hub's own card, and an answer goes through `engine.record` once, with `ctx: "game"` (the
   server's name for it is `arcade`) and the confidence. It reads Today's set again before every question and marks it, so
@@ -184,7 +188,7 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   Checks: `node --test --test-concurrency=1 tools/ci/game-data.test.js tools/ci/game-rules.test.js tools/ci/game-bank.test.js tools/ci/game-save.test.js` (about a minute; it plays the balance targets),
   `node tools/release/game.js` (its server on a throwaway database, 10 seconds), after a number changes
   `node tools/pocket/sim.js` (every core, about a minute; the made-up student is `player.js`), and
-  `node tools/ci/game-play.js --shots <dir>` (a script plays whole nights at three sizes, and opens every kind of stop and sees patients by day at four, a few minutes; `--only walk`, `stops`, `visits`, `quick`, `longest`, `noWebGL` or `sound`, and `--size 390`, run one part. To see what CI
+  `node tools/ci/game-play.js --shots <dir>` (a script plays whole nights at three sizes, and opens every kind of stop and sees patients by day at four, a few minutes; `--only walk`, `home`, `stops`, `visits`, `quick`, `longest`, `noWebGL` or `sound`, and `--size 390`, run one part. To see what CI
   sees, run it on Playwright's headless shell, which piles up frames where full Chrome waits, on two cores:
   `CHROMIUM_PATH=/opt/pw-browsers/chromium_headless_shell taskset -c 0,1 node tools/ci/game-play.js`).
 - **T-12 in the shared engine** (2026-12-14, #649, [engine task](../tasks/2026-11-22-boards-onto-the-engine.md)).

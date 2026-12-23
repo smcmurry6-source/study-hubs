@@ -22,6 +22,13 @@ tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, player.js (m
   weekly challenge being the same for everyone possible.
 - **The hub's own messages** (`widget/toast.js`) let taps through while the game is open, and its streak cheer stays out (`ui/pocket.css`): on a phone they cover the health bars. On a wide screen they stay behind the game.
 - **Whatever follows the scene is kept clear of a sheet or the hand by its own place, not by the camera** (`follow()` in `ui/page.js`): the camera glides, and a slow phone draws that late. `game-play.js --only stops` checks it the moment each one comes.
+- **The practice's clock** is `data/seasons.js` through `w.when()` (`world/index.js`), and `window.DP_WHEN = { day, hour, weather }` moves it: the tests, `look.js` and Sam's play link use
+  that. `world/yard.js` looks at it once a second, and `main.js` changes the label and the song when the part of the day or the season does.
+- **Six picture sheets at once** in `world/engine.js` (`PLACE`): `pocket`, `burrow`, `clinic`, one shared by the region and `people`, `yard`, and the season's own. `use(name)` says which of
+  those that share a place is wanted.
+- **The lawn is flat and exact** (`show: 2`): a sheet's depth has too few steps for a picture that wide, so the shader works the ground's out from its material (lawn, street, water), and it sits 9
+  units back so floors, feet and puddles are always over it. A new ground material needs a line there.
+- **The sun's shadows** are found in the picture, pixel by pixel (`uSun`): what isn't on the screen throws none.
 - **Data is data.** A new instrument, germ, charm, encounter or room is an entry in `data/`, checked by a schema test, and only
   something truly new needs code. Every entry names its picture and sound; the test fails on a missing one.
 - **Everything playable is HTML** (buttons, cards, text), with the canvas behind it as scenery. Keyboard and screen readers get
@@ -115,8 +122,8 @@ no flash over three a second · reduced motion turns off shake, zoom and weather
 | `game-rules.test.js` | Every rule, every instrument and charm, the targets in RULES.md | Every PR on the game, under a minute |
 | `game-bank.test.js` | Adding, changing and retiring questions ([LEARNING.md](LEARNING.md)) | Every PR on the game or questions |
 | `game-save.test.js` | Old saves, two devices, a save cut off halfway | Every PR on the game |
-| `game-data.test.js` | Every entry complete, its picture and sound exist, spelling, no text over its box | Every PR on the game |
-| `game-play.js` | A scripted player: a story night, a case, a purchase, reload mid-fight, on a phone and a laptop | Every PR on the game |
+| `game-data.test.js` | Every entry complete, its picture and sound exist, spelling, no text over its box; every day of four years against the site's seasons | Every PR on the game |
+| `game-play.js` | A scripted player: a story night, a case, a purchase, reload mid-fight, the practice looked around in every season, on a phone and a laptop | Every PR on the game |
 | `tools/pocket/sim.js` | 2,000 nights at each setting, for balance (`--rate`, `--fit`, `--pairs`; the student is `player.js`) | By hand, after changing numbers |
 
 The scripted player hides nothing from the site and never touches the class's data
