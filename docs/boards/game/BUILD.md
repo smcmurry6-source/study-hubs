@@ -82,7 +82,7 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
 - [ ] **DP-08 The practice.** Twelve rooms at three levels, the grid, buying, moving, day and night outside, and the four
   seasons by the real date ([CLINIC.md](CLINIC.md)). From here the game opens in the practice, for everyone, not in Gumwood.
   *Seasons are done when:* each one, and the first week of each, looks right at morning, evening and night in screenshots; a test walks every day
-  of a year against the site's own seasons; Sam's play link can show any of them (`?season=spring`), and Sam has a picture of all four.
+  of a year against the site's own seasons; Sam's play link can show any of them (a switch only it has), and Sam has a picture of all four.
 - [ ] **DP-09 Decorations and people.** 120 pieces in ten sets, keepsakes, staff, regulars and their routines, Floss.
 - [ ] **DP-10 Long play.** Helpers and befriending, the terrarium, kits' outfits, moods and Depths on screen, the almanac, the notice
   board, milestones, "When you say you're sure".
