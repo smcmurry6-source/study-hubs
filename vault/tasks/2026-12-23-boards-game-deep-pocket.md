@@ -46,7 +46,7 @@ the germs out. Only answering boards questions earns anything.
 ## The plan
 
 **The whole design and the build order are in [docs/boards/game/](../../docs/boards/game/README.md)** (2026-12-23): the rules, the
-world and story, the clinic, how questions are used and added, art and sound, the technical plan, the opening, and 23 briefs
+world and story, the clinic, how questions are used and added, art and sound, the technical plan, the opening, the rewards on the rest of the site, and 24 briefs
 ([BUILD.md](../../docs/boards/game/BUILD.md)). The prototype's source is in its `prototype/` folder. The next session starts
 at the first unticked brief, on `claude/boards-hub`.
 
@@ -73,7 +73,8 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] The two instrument libraries (FluidR3 GM, MuseScore General, both MIT) credited on the About page (DP-22; the names are in `tools/pocket/music/README.md`)
 - [ ] The game begins with the opening and at the practice, for a new player and a returning one ([OPENING.md](../../docs/boards/game/OPENING.md), DP-10b; Sam, 2026-12-23)
 - [ ] The practice is in the real world's season, all year (DP-08; Sam, 2026-12-23)
-- [ ] The 23 briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
+- [ ] The Crown Harbor collection and the boards trophies ([REWARDS.md](../../docs/boards/game/REWARDS.md), DP-19b; Sam, 2026-12-23), its migration applied only at the launch
+- [ ] The 24 briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
 - [ ] The boards hub live with the game
 
 ## Log
@@ -108,5 +109,7 @@ at the first unticked brief, on `claude/boards-hub`.
   has the sound for now. Then Sam: "Merge the audio and continue", so the sound is on in the hub, and DP-07 is next.
 - 2026-12-23: **The opening is in the plan** (Sam asked for it): a new game starts with a title, a cutscene of Timmy's graduation and a tutorial in the practice. The plan had
   sent a new player straight into a fight and left the opening to DP-18; it is DP-10b now, before Sam's week of playing.
+- 2026-12-23: **Rewards on the rest of the site are in the plan** (Sam asked for them): a 26-piece collection earned by boards progress and never sold, and 15 trophies on
+  the boards shelf. The pieces and numbers are the agent's picks. A new brief, DP-19b; DP-10 has the save count what it needs.
 
 ## Outcome

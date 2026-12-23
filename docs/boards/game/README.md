@@ -15,6 +15,7 @@ Planned with Sam on 2026-12-23. It replaces Chairside. The boards hub launches *
 | Regions, germs, bosses, the cast, the story | [WORLD.md](WORLD.md) |
 | The practice, daytime cases, staff, decorating, classmates | [CLINIC.md](CLINIC.md) |
 | Which question comes next, what is recorded, **adding questions** | [LEARNING.md](LEARNING.md) |
+| What you earn for Timmy, Timmy's place and the trophy case | [REWARDS.md](REWARDS.md) |
 | Sprites, lighting, music, sound effects | [ART_AND_SOUND.md](ART_AND_SOUND.md) |
 | Code, saves, the server, budgets, tests | [TECH.md](TECH.md) |
 
@@ -43,6 +44,8 @@ mode `replace`.
   cool thing to start it out and maybe an opening cutscene where timmy graduates dental school and goes to open his own practice. I want this to
   feel like a whole game, not just some mini game you click into." See [OPENING.md](OPENING.md).
 - **Seasons:** "I also want the seasons to reflect the real world, so when its spring, it will be spring time at the practice." See [CLINIC.md](CLINIC.md).
+- **Rewards on the rest of the site:** "add in cosmetics for timmys place, timmy and such. It can be a collection that is linked to boards hub
+  progression and not purchasable. There should be unique achievements and stuff too." See [REWARDS.md](REWARDS.md).
 - The prototype ran smoothly on Sam's phone. Sam hasn't played enough to judge difficulty, so tune it in playtests.
 
 ## The seven promises

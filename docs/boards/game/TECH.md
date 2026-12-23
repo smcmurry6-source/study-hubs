@@ -82,6 +82,7 @@ suite is `tools/release/game.js`, and `rls.js` checks what is closed).
   starting again changes nothing.
 - Weekly scores are worked out on the server from the recorded answers, so they can't be typed in. Only the tiebreak (how
   well "I'm sure" matched) comes from the page, since the answer save doesn't keep it.
+- What the game gives the rest of the site (pieces for Timmy's place, trophies) is a later migration that waits for the launch: [REWARDS.md](REWARDS.md).
 - Game id `deep-pocket` replaces `chairside` in the arcade's lists.
 
 ## Budgets

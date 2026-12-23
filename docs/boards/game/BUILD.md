@@ -1,6 +1,6 @@
 # Building it: the order and the briefs
 
-Twenty-three briefs. The order gets one region perfect first, then everything around it, then the other seven, so a mistake in the
+Twenty-four briefs. The order gets one region perfect first, then everything around it, then the other seven, so a mistake in the
 recipe is made once. **Each brief is one session and one PR into `claude/boards-hub`,** never `main`. A region may take two sessions.
 
 ## How a session runs
@@ -85,7 +85,8 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   of a year against the site's own seasons; Sam's play link can show any of them (a switch only it has), and Sam has a picture of all four.
 - [ ] **DP-09 Decorations and people.** 120 pieces in ten sets, keepsakes, staff, regulars and their routines, Floss.
 - [ ] **DP-10 Long play.** Helpers and befriending, the terrarium, kits' outfits, moods and Depths on screen, the almanac, the notice
-  board, milestones, "When you say you're sure".
+  board, milestones, "When you say you're sure". The save starts counting what [REWARDS.md](REWARDS.md) needs (its "The save has to count" line lists it;
+  a brief before this one that builds a counted thing counts it then).
 - [ ] **DP-10b The opening.** Everything in [OPENING.md](OPENING.md): the full-screen title with New game and Continue, the cutscene (graduation, the
   letter, the ferry, the door, the headlamp), the tutorial played in the practice, then the first night. It comes here because it shows
   the practice, its people and its days, which have to exist first. Send Sam the script and a picture of each scene as soon as they exist, and go on
@@ -114,11 +115,17 @@ is being built.
 ## Part 4: together, and out the door
 
 - [ ] **DP-19 Classmates.** Visiting, gifts, the weekly challenge, the class boss, on the server from DP-03.
+- [ ] **DP-19b The Crown Harbor collection.** Everything in [REWARDS.md](REWARDS.md): 26 pieces for Timmy and Timmy's place, earned by boards
+  progress and never sold, and 15 trophies on the boards shelf. It comes here because it needs all eight regions, the story and the weekly
+  challenge to exist. May take two sessions, the drawings first. Send Sam the contact sheets, light and dark, and go on building.
+  *Done when:* each piece and trophy is earned at its number in a test and can't be bought; a piece stays after progress drops, a new game
+  or a device link; Timmy wears and places all of them, on a visit too; someone who only uses the bank earns the studying ones. **Its
+  migration is not applied after the PR merges: it waits for the launch** (REWARDS.md says why).
 - [ ] **DP-20 Balance and feel.** The simulator on the finished game, 20 scripted long-term players over 200 nights, every animation and
   sound looked at again, the slowest screen made fast, dental facts on cards and germs checked by a fresh-context checker.
 - [ ] **DP-21 Everyone and every phone.** Keyboard, screen reader, reduced motion, 320 px, landscape, simple graphics, a slow phone, a lost
   connection, a full device. **▲ Sam and a few friends play it on their own phones** for a week, on a preview.
-- [ ] **DP-22 Launch with the hub.** The way in on Home, a large moving picture of the practice ([OPENING.md](OPENING.md)), the About page, the "Coming soon" card without Chairside, the two site trophies and their count, Ask
+- [ ] **DP-22 Launch with the hub.** The way in on Home, a large moving picture of the practice ([OPENING.md](OPENING.md)), the About page, the "Coming soon" card without Chairside, the two site trophies and their count, the Crown Harbor collection and the boards trophies (About page, then its migration once the drawings are live), Ask
   Timmy's help, the event list and privacy lines, `prototype/` deleted, and the rest of the
   [boards launch list](../../../vault/tasks/2026-12-05-boards-audit.md). Sam says "merge".
 
