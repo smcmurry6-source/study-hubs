@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-23 · DP-07, Deep Pocket by day.** The hub's 124 cases come in as patients: a face and a name made from the box, the box beside every question, no verdict until the
+last, then Rounds, the pay and a thank-you for the wall. Two a day, more if wanted; referred ones are back after 3 days, the rest after 60. `game-bank.test.js`
+plays 1,000 days too, and `game-play.js --only visits` a whole visit at four sizes.
+
 **2026-12-23 · DP-05, Gumwood finished.** Trep, Fuso, Tanny, Old Calculus and The Red Complex drawn with every move, five people to meet, Marlo's three nights, the
 village healing in three steps, and the map's picture. A picture sheet is two files now, about half the weight. The recipe for the other seven regions:
 `game/ART_AND_SOUND.md`. New tool: `tools/pocket/look.js`.

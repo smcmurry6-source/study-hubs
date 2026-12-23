@@ -1,5 +1,5 @@
 /* What the game keeps: one save, on this device after every action and on the server now and then (docs/boards/game/TECH.md,
-   "Saves"). It holds no question but the ones in the night you're in the middle of.
+   "Saves"). It holds no question: only the ids of the ones in the night, or the visit, you're in the middle of.
 
    Two devices can each have played on without the other, so a save is made of parts that can always be put together, in any
    order and any number of times, with the same result:
@@ -8,9 +8,10 @@
                                                        so a room bought on two devices is paid for once
      best    { level: 4, 'tool:hoe': 1 }               only grows: the higher one. tool: an instrument found; friend: nights a germ made
                                                        friends; story: how far a region's story is; seen: a thing that has been
-                                                       explained (data/lessons.js)
+                                                       explained (data/lessons.js); thanks: what patients have left, how many of each
      last    { night: { at, v }, sound: { at, v } }    the newest one. sound: on or off, once it's been asked; music, effects: how loud, 0 to 1; night: the night in progress (rules/tonight.js); solace: the last
-                                                       night was lost, and the next starts with a charm
+                                                       night was lost, and the next starts with a charm; day: who has come in today, by
+                                                       their cases' ids; chair: the patient in the chair, and what's been picked (learn/cases.js)
      born    { id: 0 }                                 which save this is, and how many times it was started over; linked devices
                                                        have both ids. A save from before a start-over loses to the one after it
                                                        (whole, so there the order can matter when three have been apart)
@@ -93,6 +94,9 @@ function open(store, now = Date.now) {
     buy(room) { const k = room + ':1', c = ROOMS[room].cost; change(); if (s.bought[k] !== undefined || money(s) < c) return false; change(s => { s.bought[k] = c; }); return true; },
     /* what only grows: is it there, how far it is, and more of it */
     has(k) { return !!s.best[k]; }, far(k) { return s.best[k] || 0; }, mark(k, n = 1) { if (!(s.best[k] >= n)) change(s => { s.best[k] = Math.max(s.best[k] || 0, n); }); },
+    /* by day. A visit that's over is one change: how it came out, its pay and what they left, so none of it is ever there without the rest */
+    get day() { return get('day', null); }, setDay(v) { last('day', v); }, get chair() { return get('chair', null); }, setChair(v) { if (v || get('chair', null)) last('chair', v ? JSON.parse(JSON.stringify(v)) : null); }, reread() { change(); },
+    visited({ chair, day, pay, gift }) { mine((p, s) => { p.earned += pay; for (const [k, v] of [['chair', chair], ['day', day]]) s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v: JSON.parse(JSON.stringify(v)) }; if (gift) s.best['thanks:' + gift] = (s.best['thanks:' + gift] || 0) + 1; }); },
     get solace() { return get('solace', false) === true; }, setSolace(on) { if (on !== (get('solace', false) === true)) last('solace', !!on); },
     setSound(on) { last('sound', !!on); }, setVolume(k, v) { last(k, v); }, night(v) { if (v || get('night', null)) last('night', v ? JSON.parse(JSON.stringify(v)) : null); },
     erase() { change(s => { const born = {}; for (const k in s.born) born[k] = s.born[k] + 1; Object.assign(s, blank(), { born }, { last: Object.fromEntries(['sound', 'music', 'effects'].filter(k => s.last[k]).map(k => [k, s.last[k]])) }); }); },

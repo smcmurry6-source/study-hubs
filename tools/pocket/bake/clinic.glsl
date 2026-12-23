@@ -117,7 +117,11 @@ void model(vec3 p){
 #endif
 #ifdef FOLK
 // P: 0 walk phase 1 pose (0 walk 1 idle 2 sit 3 work 4 lie) 2 facing back 3 hair kind
+#ifdef KID
+#define FS .66
+#else
 #define FS .84
+#endif
 void folk(vec3 p);
 void model(vec3 p){folk(p/FS);R.x*=FS;}
 void folk(vec3 p){float w=sin(P[0]),po=P[1];if(P[2]>.5)p.xz=-p.xz;float hip=9.;vec3 q=p;float bob=po<.5?abs(cos(P[0]))*1.:po<1.5?.35*w:0.;
@@ -130,9 +134,21 @@ void folk(vec3 p){float w=sin(P[0]),po=P[1];if(P[2]>.5)p.xz=-p.xz;float hip=9.;v
   float t=smin(ell(p-vec3(0,14.5,0),vec3(6.,6.8,4.9)),cap(p,vec3(-3.4,18,0),vec3(3.4,18,0),2.8),3.);A(t,CLOTH1,.03+(abs(p.x)<.5&&p.z>0.?-.22:0.));A(torY(p-vec3(0,20.4,0),3.4,1.9),P[3]>1.5?CORAL:CREAM,.08*sin(atan(p.z,p.x)*8.));if(P[3]>.5&&P[3]<1.5)A(cap(p,vec3(2,20,3.6),vec3(2.6,14,5.4),1.4),CREAM,.1);
   vec3 ha=vec3(-6.8,11.-w*0.,-w*3.6),hb=vec3(6.8,11,w*3.6);if(po>1.5&&po<2.5){ha=vec3(-4,11.6,7);hb=vec3(4,11.6,7);}else if(po>2.5){ha=vec3(-3.4,17.+w*.8,8.6);hb=vec3(4.4,17.6-w*.8,8.);}
   A(cap(p,vec3(-5.6,17.6,0),ha,2.1),CLOTH1,-.06);A(cap(p,vec3(5.6,17.6,0),hb,2.1),CLOTH1,-.02);A(sph(p-ha,2.1),SKIN1);A(sph(p-hb,2.1),SKIN1);
-  vec3 h=p-vec3(0,27.2,.3);if(po>2.5){h.yz=rot(-.25)*h.yz;}float hd=rbox(h,vec3(6.6,6.2,5.9),5.2);float m=SKIN1,bi=.06;if(h.z>1.){vec2 f=vec2(abs(h.x),h.y);if(length((f-vec2(2.7,-.3))/vec2(1.,1.5))<1.){m=INK;bi=-.3;}else if(length((f-vec2(4.4,-2.6))/vec2(1.4,1.))<1.){m=PINK;bi=0.;}else if(abs(h.x)<1.3&&abs(h.y+2.9)<.6){m=MOUTH;bi=0.;}}A(hd,m,bi);
+  vec3 h=p-vec3(0,27.2,.3);if(po>2.5){h.yz=rot(-.25)*h.yz;}
+#ifdef KID
+  h=(h-vec3(0,.6,0))/1.16;
+#endif
+ float hd=rbox(h,vec3(6.6,6.2,5.9),5.2);float m=SKIN1,bi=.06;if(h.z>1.){vec2 f=vec2(abs(h.x),h.y);if(length((f-vec2(2.7,-.3))/vec2(1.,1.5))<1.){m=INK;bi=-.3;}else if(length((f-vec2(4.4,-2.6))/vec2(1.4,1.))<1.){m=PINK;bi=0.;}else if(abs(h.x)<1.3&&abs(h.y+2.9)<.6){m=MOUTH;bi=0.;}}A(hd,m,bi);
   float k=P[3];if(k>1.5){A(max(rbox(h-vec3(0,1.2,0),vec3(7.3,6.6,6.6),5.6),-(h.y-1.9)),CAPT,.12*sin(atan(h.z,h.x)*14.));A(max(rbox(h-vec3(0,1.2,0),vec3(7.9,6.9,7.2),5.8),abs(h.y-2.6)-1.3),CREAM,.1*sin(atan(h.z,h.x)*16.));A(sph(h-vec3(0,9,0),2.4),CREAM,.12);A(max(rbox(h-vec3(0,-.4,-1.6),vec3(6.9,5.6,5.2),4.6),h.z-.5),HAIR,0.);}
   else{float hr=rbox(h-vec3(0,1.,-.7),vec3(7.2,6.9,6.6),5.6);hr=max(hr,-max(max(-(h.z-1.4),h.y-2.6-.9*sin(h.x*.9+1.)),-(9.-abs(h.x))*.0-1e2));A(hr,HAIR,.1*sin(h.x*1.6+h.y*.4));if(k>.5){A(sph(h-vec3(0,7.6,-2.6),3.6),HAIR,.1);A(torY(h-vec3(0,5.6,-2),2.8,.9),CORAL);}else A(ell(h-vec3(1.6,6.4,1.6),vec3(5.,2.2,4.6)),HAIR,.12);}
+}
+#endif
+#ifdef THANKS
+// what patients leave (P: 0 a letter, 1 a child's drawing, 2 a plant), on the waiting room's low walls and its floor: each stands at its own foot, facing +x
+void model(vec3 p){
+  if(P[0]<.5){vec3 r=p-vec3(0,6,0);r.yz=rot(.12)*r.yz;A(rbox(r,vec3(.6,3.6,5.),.3),PAPER,.16+(max(abs(abs(r.z)*.7+r.y-1.6)-.5,-r.y-1.)<0.&&r.x>0.?-.3:0.));A(sph(r-vec3(.7,.2,0),1.25),CORAL,.2);}
+  else if(P[0]<1.5){vec3 r=p-vec3(0,7,0);r.yz=rot(-.1)*r.yz;A(rbox(r,vec3(.5,5.4,5.4),.3),WHITE,-.02);vec2 u=r.zy;float m=0.;if(length(u-vec2(-3.2,3.2))<1.3)m=AMBERG;else if(u.y<-3.4)m=LEAF;else if(min(length((u-vec2(.8,.6))/vec2(2.6,2.)),min(length((u-vec2(-.4,-1.8))/vec2(.9,1.9)),length((u-vec2(2.,-1.8))/vec2(.9,1.9))))<1.)m=BLUEG;if(m>0.)A(rbox(r,vec3(.8,4.8,4.8),.1),m,.1);A(sph(r-vec3(.8,4.6,0),.9),CORAL,.2);}
+  else{vec3 q=p;A(cone(q,vec3(0,1,0),vec3(0,6.4,0),2.8,4.2)*.9,TEAL,q.y>5.4?.2:.04);A(torY(q-vec3(0,4,0),3.9,.7),AMBERG,.1);A(sph(q-vec3(3.6,4.,1.6),1.2),AMBERG,.25);for(float i=0.;i<8.;i++){float a=i*2.4+.6,k=2.4+2.6*h11(i+2.);vec3 t=vec3(cos(a)*k,10.+5.*h11(i*2.+1.),sin(a)*k);A(cap(q,vec3(0,6,0),t,.55),LEAF,-.2);if(mod(i,2.)<1.)A(sph(q-t-vec3(0,1.2,0),2.),mod(i,4.)<1.?CORAL:AMBERG,.2);else{vec3 v=q-t;v.xz=rot(a)*v.xz;A(ell(v,vec3(3.4,1.4,1.9))*.8,LEAF,.1);}}}
 }
 #endif
 #ifdef CAT

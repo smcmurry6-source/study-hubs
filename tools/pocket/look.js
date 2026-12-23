@@ -1,6 +1,6 @@
 // Pictures of the game to look at, from the built hub behind the CI guard: nothing here reaches the class's data.
 //   node tools/pocket/look.js <out dir> moves <germ id>...            every move, a fall and a new friend, frame by frame, one sheet a germ
-//   node tools/pocket/look.js <out dir> <talk|map|meet|hello|boss>...  the story, the map at three levels, everyone you meet, a first hello, the bosses
+//   node tools/pocket/look.js <out dir> <talk|map|meet|hello|boss|day>...  the story, the map at three levels, everyone you meet, a first hello, the bosses, a patient by day
 //   --size phone|small|side|laptop (more than one: phone,laptop)       --region gumwood
 // Build first (node tools/build-boards.js). A boss's parts come with it: `moves redcomplex` has all three.
 'use strict';
@@ -29,6 +29,11 @@ const JOBS = {
   map: () => [0, 1, 3].map(k => ({ save: save({ ...tale(k), ...done(3) }), async run(p, shot) { await p.click('#dp-down'); await phase(p, 'path'); await p.waitForTimeout(900); await shot(`map-${k}`); } })),
   meet: () => scenes(region).map((s, i) => ({ save: save({ ...tale(i % 4), ...done(3) }, at('encounter', 0, s.id)), async run(p, shot) { await p.click('#dp-carry'); await phase(p, 'encounter'); await p.waitForTimeout(500); await shot(`meet-${s.id}`); await p.click('#dp-walkOn'); await p.waitForTimeout(500); await shot(`meet-${s.id}-bye`); } })),
   hello: () => [{ save: save({ ...tale(2), ...done(3) }, at('germ')), async run(p, shot) { await p.click('#dp-carry'); await p.waitForFunction(() => !document.querySelector('#dp-bubble').hidden); await p.waitForTimeout(400); await shot('hello'); } }],
+  day: () => [{ save: save({ ...tale(3), ...done(3), 'thanks:letter': 3, 'thanks:plant': 2, 'thanks:drawing': 2, 'seen:patient': 0 }), async run(p, shot) {      // the practice, then a whole visit: right, wrong and sure, then right to the end
+    const q = () => p.evaluate(() => window.game.question); await p.click('#dp-toPrac'); await p.waitForSelector('.dp-someone img[src]'); await p.waitForTimeout(3500); await shot('day-1-practice'); await p.click('[data-call]'); await phase(p, 'meet'); await p.waitForTimeout(3500); await shot('day-2-meet'); await p.click('#dp-first');
+    for (let i = 0; i < 9; i++) { await phase(p, 'chart', 'rounds'); if (await p.evaluate(() => window.game.phase === 'rounds')) break; const { answer: a, choices } = await q(); if (!i) await shot('day-3-question'); if (!i && await p.isVisible('#dp-boxBtn')) { await p.click('#dp-boxBtn'); await shot('day-4-box'); await p.click('#dp-boxBtn'); } await p.click(`#dp-panel [data-i="${i === 1 ? (a + 1) % choices.length : a}"]`); if (!i) { await p.waitForTimeout(400); await shot('day-5-picked'); }; await p.click('#dp-sure'); await p.waitForTimeout(80); }
+    for (let i = 0; i < 9; i++) { await phase(p, 'rounds', 'bye'); if (await p.evaluate(() => window.game.phase === 'bye')) break; await p.waitForTimeout(400); if (i < 2) await shot(`day-6-rounds-${i + 1}`); await p.click('#dp-round'); await p.waitForTimeout(80); }
+    await p.waitForTimeout(1600); await shot('day-7-bye'); await p.click('#dp-bye'); await p.waitForTimeout(1200); await shot('day-8-out'); await p.waitForTimeout(4000); await shot('day-9-after'); } }],
   boss: () => [1, 3].map(k => ({ save: save({ ...tale(k - 1), ...done(3), ...met }, at('boss', k)), async run(p, shot) {
     await p.click('#dp-carry'); await phase(p, 'question'); await p.waitForTimeout(600); await shot(`boss-${k}-question`); await p.click(`#dp-panel [data-i="${await p.evaluate(() => window.game.question.answer)}"]`); await p.click('#dp-sure'); await p.waitForSelector('#dp-fight'); await p.waitForTimeout(500); await p.click('#dp-fight'); await phase(p, 'play'); await p.waitForTimeout(1200); await shot(`boss-${k}-cards`); } })),
 };

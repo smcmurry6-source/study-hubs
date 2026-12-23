@@ -5,13 +5,14 @@
 ```
 src/boards/pocket/
   rules/     fights, path, instruments, charms, kits, moods, Depths, money. Pure functions, no page, seeded
-  data/      instruments.js charms.js germs.js regions.js encounters.js scenes.js story.js rooms.js decor.js  (words and numbers)
-  learn/     which question next, comebacks, "I'm sure" record. Pure functions over the engine's plan
+  data/      instruments.js charms.js germs.js regions.js encounters.js scenes.js story.js people.js rooms.js decor.js  (words and numbers)
+  learn/     which question next, which patient, comebacks, "I'm sure" record. Pure functions over the engine's plan
   world/     the renderer (engine.js), scenes, camera, animation
   ui/        sheets, hand, path, clinic panels, almanac. Real HTML over the canvas
   sound/     player.js (songs in layers, effects, the mix) and files.js (what there is; written by tools/pocket/music/render.py)
   save.js    one save, on the device and the server
   act.js     acts out what the rules say happened
+  day.js     a patient by day, from the sofa to the goodbye
   main.js    ties them together, the hub's side of it
 tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, player.js (made-up student), look.js (pictures of every move and screen)
 ```

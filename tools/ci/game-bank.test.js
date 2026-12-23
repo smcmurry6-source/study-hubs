@@ -1,17 +1,18 @@
 // The bank can change under Deep Pocket and nothing breaks (docs/boards/game/LEARNING.md, "Adding questions"): the real bank
 // plus 500 made-up questions, 20 cases and a new unit, 30 retired and 50 edited in the middle of a night, and
-// 1,000 nights of play over a few months. Then again with 5,000 questions, where the next one must take under 5 ms.
+// 1,000 nights and days of play over a few months. Then again with 5,000 questions, where the next one must take under 5 ms.
 //   node tools/ci/game-bank.test.js
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict');
 const real = require('../../hubs/boards/content/questions.json'), core = require('../../hubs/boards/content/core.json');
-const bankOf = require('../../src/boards/pocket/learn/bank.js'), queue = require('../../src/boards/pocket/learn/queue.js');
+const bankOf = require('../../src/boards/pocket/learn/bank.js'), queue = require('../../src/boards/pocket/learn/queue.js'), visits = require('../../src/boards/pocket/learn/cases.js');
 const { unitsOf, gaps, REGIONS } = require('../../src/boards/pocket/data/regions.js'), { next: roll } = require('../../src/boards/pocket/rules/rng.js');
 
 const units = core.lectures.map(l => l.id), day = n => new Date(Date.UTC(2026, 11, 23 + n)).toISOString().slice(0, 10);
 const made = (i, more = {}) => ({ id: 'zz-' + i, lec: units[i % units.length], type: 'mcq', stem: 'A made-up question ' + i, choices: ['One', 'Two', 'Three', 'Four'].slice(0, 3 + i % 2), answer: i % 3, concept: 'zz-c' + (i >> 1), added: day(0), ...more });
 const grow = n => Array.from({ length: n }, (_, i) => made(i));
 const cases = Array.from({ length: 20 }, (_, c) => [0, 1, 2].map(k => made(9000 + c * 3 + k, { id: `zz-case-${c}-${k}`, case: 'zz-case-' + c, concept: `zz-case-${c}-${k}` }))).flat();
+const boxes = Array.from({ length: 20 }, (_, c) => ({ id: 'zz-case-' + c, units: [units[c % units.length]], box: [['Patient', `Female, ${20 + c} years old`], ['Chief complaint', '“It hurts.”']], items: [0, 1, 2].map(k => `zz-case-${c}-${k}`), added: day(0) }));
 const newUnit = Array.from({ length: 40 }, (_, i) => made(20000 + i, { lec: 'zz-unit' }));
 
 /* one student: what the hub would know about them, kept the way the hub keeps it */
@@ -89,6 +90,53 @@ test('1,000 nights: no repeats, new ones and a unit with no home turn up, review
   assert.ok([...met].filter(id => id.startsWith('zz-')).length > 100); assert.ok(newUnit.some(q => met.has(q.id)), 'the new unit plays with no home');
 });
 
+/* one visit, saved and loaded again before every question, as if the page were closed each time. mid(k) may swap the bank */
+function see(me, all, bank, c, right, { mid } = {}) {
+  let v = visits.visit(c, { seed: c.id + me.n, name: 'Ruth' }), here = () => ({ ...me.ctx(bank), cases: visits.cases(all, bank) }), n = 0; const said = [];
+  for (; ; n++) { assert.ok(n < 20); if (mid) bank = mid(n, bank) || bank; const ctx = here(); v = visits.load(JSON.parse(JSON.stringify(v)), ctx); if (!v) return { v, said, bank }; const x = visits.next(v, ctx); if (!x) break; assert.equal(bank.byId.get(x.q.id), x.q, 'the question as it is now'); assert.equal(v.end, null); const ok = right(n); visits.answer(v, x.q, { pick: ok ? x.q.answer : (x.q.answer + 1) % x.q.choices.length, sure: true, shown: null }); said.push([x.q.id, ok]); }
+  const rows = visits.finish(v, here(), 'letter'); rows.forEach(r => me.answer(r.q.id, r.ok)); return { v, rows, said, bank };
+}
+test('1,000 days: two patients a day, the same all day, with new cases, the ones sent on and the ones from months ago', () => {
+  const bank = bankOf.make([...real, ...cases]), all = [...core.cases, ...boxes]; let days = 0, seen = 0, back = 0, again = 0; const met = new Set();
+  for (let s = 1; s <= 5; s++) {
+    const me = student(s * 31), last = new Map(); let saved = null;
+    for (let n = 0; n < 200; n++, days++) {
+      me.setDay(n); const ctx = () => ({ ...me.ctx(bank), cases: visits.cases(all, bank) }); let d = visits.day(saved, ctx()); assert.equal(d.ids.length, 2); assert.equal(new Set(d.ids).size, 2);
+      assert.deepEqual(visits.day(null, ctx()), d, 'any device works out the same day'); if (n % 5 === 0) play(me, bank, 6);
+      for (const id of d.ids.slice()) {
+        d = visits.day(JSON.parse(JSON.stringify(d)), ctx()); if (!visits.waiting(d, ctx()).some(c => c.id === id)) continue; const c = ctx().cases.find(c => c.id === id), was = last.get(id);
+        if (was) { const gap = n - was.n; if (visits.stands(c, ctx()).right >= visits.PASS) {      // by the record, which a miss at night can change since
+          assert.ok(gap > 14, `${id} came back after ${gap} days`); again++; } else { assert.ok(gap >= visits.AGAIN, `${id}, sent on, was back after ${gap}`); back++; } }
+        const { v, rows } = see(me, all, bank, c, () => me.random() < .7); assert.equal(rows.length, c.items.length); assert.equal(v.end.pay, v.end.right * 25 + (v.end.well ? 60 : 0)); assert.equal(v.end.well, v.end.right / v.end.of >= .6); assert.equal(v.end.gift, v.end.well ? 'letter' : null);
+        d.seen.push(id); last.set(id, { n }); met.add(id); seen++; assert.ok(!visits.waiting(d, ctx()).some(c => c.id === id), 'and they go home');
+      }
+      saved = d;
+    }
+    assert.ok(boxes.filter(b => last.has(b.id)).length > 15, 'new cases come in');
+  }
+  assert.equal(days, 1000); assert.ok(seen > 1900, `${seen} visits`); assert.ok(back > 50, `${back} came back after being sent on`); assert.ok(again > 50, `${again} came back months later`); assert.equal(met.size, all.length, 'every case comes in');
+});
+test('a case comes back after 60 days, or 3 when it was sent on, and one done in the Question Bank today isn’t waiting', () => {
+  const some = boxes.slice(0, 1), old = Array.from({ length: 6 }, (_, i) => ({ ...boxes[i + 1], added: '' })), bank = bankOf.make(cases), all = [...some, ...old], me = student(8), c = some[0]; const order = () => { const ctx = { ...me.ctx(bank), cases: visits.cases(all, bank) }; return { ctx, first: visits.day(null, ctx, { perDay: 1 }).ids[0] }; };
+  me.setDay(0); see(me, all, bank, visits.cases(all, bank)[0], () => true); for (const n of [1, 30, 59]) { me.setDay(n); assert.notEqual(order().first, c.id, `day ${n}`); } me.setDay(60); assert.equal(order().first, c.id);
+  me.setDay(60); see(me, all, bank, visits.cases(all, bank)[0], () => false); me.setDay(62); assert.notEqual(order().first, c.id); me.setDay(63); assert.equal(order().first, c.id, 'back after three days');
+  const { ctx } = order(), d = visits.day(null, ctx); c.items.forEach(id => me.answer(id, true)); assert.ok(!visits.waiting(d, { ...me.ctx(bank), cases: ctx.cases }).some(x => x.id === c.id));
+  let more = d, k = d.ids.length; while ((d.next = visits.more(more, ctx))) { more = d.next; assert.equal(more.ids.length, ++k); } assert.equal(k, all.length, 'as many as you want, until there’s nobody left');
+});
+test('a case that loses, gains or changes questions in the middle of a visit goes on with what it has', () => {
+  const all = boxes.slice(0, 3), list = cases, bank = bankOf.make(list), me = () => student(4), c = visits.cases(all, bank)[0], [a, b, d] = c.items.map(q => q.id), without = (...ids) => bankOf.make(list.filter(q => !ids.includes(q.id)));
+  let r = see(me(), all, bank, c, () => true, { mid: k => k === 1 && without(b) }); assert.deepEqual(r.said.map(x => x[0]), [a, d]); assert.deepEqual([r.v.end.right, r.v.end.of, r.v.end.pay], [2, 2, 110], 'one retired is no longer asked, nor counted');
+  r = see(me(), all, bank, c, () => true, { mid: k => k === 1 && without(a) }); assert.deepEqual([r.said.length, r.v.end.of], [3, 2], 'one retired after it was answered isn’t counted either');
+  r = see(me(), all, bank, c, () => true, { mid: k => k === 2 && bankOf.make(list.map(q => q.id === a ? { ...q, choices: q.choices.slice().reverse(), answer: q.choices.length - 1 - q.answer } : q)) }); assert.deepEqual(r.said.map(x => x[0]), [a, b, a, d], 'one edited since is asked again, as it is now'); assert.equal(r.v.end.right, 3);
+  r = see(me(), all, bank, c, () => true, { mid: k => k === 1 && without(a, b, d) }); assert.equal(r.v, null, 'a case with nothing left is over, and nothing breaks');
+  const one = visits.cases(all, without(a, b))[0]; assert.equal(one.items.length, 1); r = see(me(), all, without(a, b), one, () => true); assert.equal(r.v.end.of, 1, 'the one that’s left is asked alone, with its box');
+  assert.equal(visits.cases([{ ...all[0], stim: ['x'] }], bank, false).length, 0, 'a case whose pictures can’t load isn’t asked blind'); const none = { ...me().ctx(bank), cases: [] }; assert.deepEqual(visits.day(null, none).ids, []); assert.equal(visits.more(visits.day(null, none), none), null);
+  for (const raw of [null, 4, [], {}, { v: 2 }, { v: 1, case: 'gone', ask: [a], picks: {}, who: { seed: 'x' } }, { v: 1, case: null, ask: 'x', picks: {}, who: { seed: 'x' } }, { v: 1, case: null, ask: [], picks: {}, who: { seed: 'x' } }]) assert.equal(visits.load(raw, { ...none, bank }), null);
+  for (const raw of [null, 7, { day: day(0), ids: 'x' }, { day: day(0), ids: [null, 'gone', c.id, c.id], seen: 4 }]) assert.equal(visits.day(raw, { ...me().ctx(bank), cases: visits.cases(all, bank) }).ids.length, 2);
+  // the first patient of all, before anything else: any one question, with nobody's box (DP-10b)
+  const ctx = { ...me().ctx(bank), cases: [] }, v = visits.load(JSON.parse(JSON.stringify(visits.visit(null, { seed: 'first', name: 'Marlo' }, [a]))), ctx), x = visits.next(v, ctx); assert.deepEqual([x.num, x.of], [1, 1]); visits.answer(v, x.q, { pick: x.q.answer, sure: false }); visits.finish(v, ctx); assert.deepEqual([v.end.right, v.end.pay, v.end.gift], [1, 85, null]);
+});
+
 test('a chosen unit is kept to, a miss comes back as its twin, Today’s set goes first', () => {
   const bank = bankOf.make(real), me = student(5), only = ['pharm', 'anat'];
   const r = play(me, bank, 16, { night: queue.start({ units: only }) }); r.got.forEach(g => assert.ok(only.includes(g.q.lec)));
@@ -118,4 +166,6 @@ test('5,000 questions: the next one in under 5 ms', () => {
   for (let i = 0; i < 60; i++) { const t = performance.now(), p = queue.next(n, ctx); took.push(performance.now() - t); queue.asked(n, p); }
   took.sort((a, b) => a - b); assert.ok(took[30] < 5, `took ${took[30].toFixed(2)} ms`);
   for (let i = 0; i < 50; i++) { me.setDay(i); rules(play(me, bank, 16).got); }
+  const all = Array.from({ length: 1200 }, (_, i) => ({ id: 'c' + i, units: [units[i % units.length]], box: [['Patient', 'Male, 40 years old']], items: [0, 1, 2, 3].map(k => bank.list[(i * 4 + k) % bank.list.length].id) })), c2 = { ...ctx, cases: visits.cases(all, bank) }, days = [];
+  for (let i = 0; i < 30; i++) { const t = performance.now(); visits.waiting(visits.day(null, c2), c2); days.push(performance.now() - t); } days.sort((a, b) => a - b); assert.ok(days[15] < 25, `a day with 1,200 cases took ${days[15].toFixed(1)} ms`);
 });

@@ -69,7 +69,7 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
 - [x] **DP-06 Sound.** The score tools, the main theme, Gumwood's two layers, the clinic's three, the boss theme, the first 45
   effects, the player and the mix. The audio site's change ([TECH.md](TECH.md)).
   *Done 2026-12-23. For the next session:* six songs and 68 effects, written as code in [`tools/pocket/music/`](../../../tools/pocket/music/README.md) (its README says how to
-  add a region's), played by `sound/player.js`. **Nobody has heard any of it**: it was measured, so Sam's answers at the ▲ come before more is written.
+  add a region's), played by `sound/player.js`. Sam hears it on the play link (2026-12-23); whether the music is *good* is still the ▲'s question, so ask before more is written.
   The sound is on the audio site and on in the hub since 2026-12-23 (Sam: "Merge the audio and continue"; [its pull request](https://github.com/smcmurry6-source/study-hubs-audio/pull/3)). After changing a sound, render and run
   `node tools/pocket/push.mjs`. The picture sheets still sit in `hubs/boards/game/`; they can move there now.
 - [ ] **▲ Sam plays Gumwood** on a phone, with sound, for a few nights. Is it fun on the third night? Too easy? Is the music good?
@@ -78,7 +78,13 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
 
 ## Part 2: everything around it
 
-- [ ] **DP-07 Days.** Case patients, the patient box, Rounds, thank-yous, the waiting room, cases on the review schedule.
+- [x] **DP-07 Days.** Case patients, the patient box, Rounds, thank-yous, the waiting room, cases on the review schedule.
+  *Done 2026-12-23. For the next session:* `learn/cases.js` is the rules (who's in today, a visit, how it comes out), `day.js` runs a visit, `ui/day.js` draws its
+  sheets and `data/people.js` makes up the patient. The second operatory passes `perDay: 3` to `cases.day()` in `day.js`. **DP-10b's first patient** is
+  `day.seat(cases.visit(null, { seed, name }, [one question id]))`: no box, one question, then Rounds and the goodbye; a drawn face of Marlo's own is still to add, since
+  `people.js` makes one from the seed. Thank-yous are counted in the save (`best['thanks:letter']`) and stand in fixed places (`SPOTS` in `world/clinic.js`), eleven at most:
+  the grid can take over there. The practice's own art still has the prototype's snow in it (roofs, yard, fence); nothing added here does. The fourth sheet slot
+  in `world/engine.js` is shared by the region and the patients (`people`): the one that's needed is loaded back in.
 - [ ] **DP-08 The practice.** Twelve rooms at three levels, the grid, buying, moving, day and night outside, and the four
   seasons by the real date ([CLINIC.md](CLINIC.md)). From here the game opens in the practice, for everyone, not in Gumwood.
   *Seasons are done when:* each one, and the first week of each, looks right at morning, evening and night in screenshots; a test walks every day

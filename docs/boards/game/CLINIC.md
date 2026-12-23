@@ -28,6 +28,11 @@ and it suits a chair better than a dungeon.
 - Two are waiting each day. More come if you want them. A case you've done comes back months later on the review schedule,
   with a new face and name, so you learn the medicine and not the person.
 
+**As built** (DP-07): the box is beside the question on a laptop and behind a button (or B) on a phone. A visit is kept after every question and opens again where it was. Its
+answers are recorded and paid together, after the last one, once. Who comes in, in this order: someone referred at least 3 days ago, someone last seen 60 days ago,
+a case added in the last 14 days, then the units you're least ready in. A case gone through in the Question Bank counts too, and whether it went well is read from your
+record, so one you've started missing at night comes back sooner.
+
 ## Rooms
 
 Two to start, twelve to buy, three levels each. A room shows its level: better tools, more light, more people, more life.
