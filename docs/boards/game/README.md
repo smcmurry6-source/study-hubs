@@ -1,6 +1,6 @@
 # Deep Pocket: start here
 
-The boards hub's game. By day you run a small dental practice in a snowy harbor town. By night Timmy puts on a headlamp,
+The boards hub's game. By day you run a small dental practice in a small harbor town. By night Timmy puts on a headlamp,
 shrinks, and goes down into a patient's mouth to settle the germs. Every turn of every fight is one INBDE question.
 
 Planned with Sam on 2026-12-23. It replaces Chairside. The boards hub launches **with** it.
@@ -42,6 +42,7 @@ mode `replace`.
 - **The opening:** "I want to be sure that once its built, the game will begin at the practice and have a little intro and tutorial. I want a whole
   cool thing to start it out and maybe an opening cutscene where timmy graduates dental school and goes to open his own practice. I want this to
   feel like a whole game, not just some mini game you click into." See [OPENING.md](OPENING.md).
+- **Seasons:** "I also want the seasons to reflect the real world, so when its spring, it will be spring time at the practice." See [CLINIC.md](CLINIC.md).
 - The prototype ran smoothly on Sam's phone. Sam hasn't played enough to judge difficulty, so tune it in playtests.
 
 ## The seven promises
@@ -60,7 +61,7 @@ Every change is checked against these. If a feature breaks one, the feature goes
 
 ## The whole game on one page
 
-**The start.** Timmy graduates, gets a letter with a key in it, and opens the door of his own practice in the snow. You learn by
+**The start.** Timmy graduates, gets a letter with a key in it, and opens the door of his own practice. You learn by
 setting it up, then the headlamp lights by itself, and it is your first night.
 
 **Night (10 to 15 minutes, 14 to 18 questions).** Pick a patient. Follow a branching path of six stops down through their

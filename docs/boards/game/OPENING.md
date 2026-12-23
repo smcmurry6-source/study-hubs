@@ -9,7 +9,7 @@ Built in **DP-10b** ([BUILD.md](BUILD.md)), once the practice, days and people i
 
 ## The title
 
-The whole screen, nothing of the hub showing. The practice from the street at dusk: snow falling, dark windows, the harbor
+The whole screen, nothing of the hub showing. The practice from the street at dusk, in the season it really is: dark windows, the harbor
 behind, the main theme starting on its five notes. The name, then **New game**. Someone with a save sees *their own* practice as they left it,
 lit, with **Continue** first. "Play with sound" or "Play quietly" is asked here, before the cutscene, so the music is there for it.
 
@@ -22,7 +22,7 @@ At most 110 words in all; each line waits for a tap, or moves on by itself for s
 |---|---|---|
 | 1 | **Graduation** | A warm hall, caps, a crowd. Timmy's name is called. He crosses the stage, trips on his gown, gets the diploma. Caps go up |
 | 2 | **The letter** | The hall empties. Everyone else is off to a job. In Timmy's mail is a letter from a town he has never heard of, signed by all of it, with a key taped inside: Crown Harbor's only dentist locked the door one winter, and the whole town has toothache |
-| 3 | **The way there** | Night ferry, snow, a lighthouse. Timmy at the rail with one suitcase and the diploma under his arm. The title melody grows |
+| 3 | **The way there** | Night ferry, a lighthouse, whatever the season brings: snow, rain, stars or fog. Timmy at the rail with one suitcase and the diploma under his arm. The title melody grows |
 | 4 | **The door** | The street from the title. The key sticks, then turns. Dust, sheets over the chairs, a cat who was clearly here first |
 | 5 | **The headlamp** | It hangs on its hook, an old A.L. scratched in the band. It flickers once, by itself. The camera pulls back, and the practice is yours to walk around |
 
@@ -30,6 +30,8 @@ At most 110 words in all; each line waits for a tap, or moves on by itself for s
   street, the same melody, every window lit.
 - **Skip** is always on screen, one tap, and lands at scene 5's last picture. It can be watched again from the almanac.
 - With motion reduced: five still pictures and the same words. A screen reader gets the words and a line for each picture.
+
+- **Scenes 3 to 5 are in today's real season** ([CLINIC.md](CLINIC.md)), so the town you arrive in is the one you then play in. Scenes 1 and 2 are indoors.
 
 ## The tutorial: your first day
 

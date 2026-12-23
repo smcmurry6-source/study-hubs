@@ -11,7 +11,7 @@ boss, no jokes about addiction, weight, disability or who gets sick. Names and f
 
 ## Crown Harbor
 
-A small harbor town in the snow. Dr. Abe Linwood kept its only dental practice for forty years. One winter he locked the door,
+A small harbor town, where the seasons are the real ones ([CLINIC.md](CLINIC.md)). Dr. Abe Linwood kept its only dental practice for forty years. One winter he locked the door,
 left his headlamp on the hook, and stopped answering letters. Now the whole town has toothache at once, and Timmy has the
 keys. The headlamp is a little odd. Switch it on at night and you get very, very small.
 
@@ -185,7 +185,7 @@ isn't winning. Worth saying to a class two years from boards.
   debate between two papillae. Each has a choice with a real trade and at least two outcomes.
 - **Letters.** Now and then a former patient writes. Quill's radio comments on what you did last night. These use the player's
   own milestones, so they feel noticed.
-- **Real time.** Morning, evening and night outside the clinic windows follow the clock. Seasons and holidays follow the
-  site's calendar: snow in winter, blossom in spring, Mardi Gras lights, a Tooth Fairy week. All of it returns each year.
+- **Real time.** Morning, evening and night outside the clinic windows follow the clock. Seasons and holidays are the real
+  ones, by the site's calendar: snow in winter, blossom in spring ([CLINIC.md](CLINIC.md)), Mardi Gras lights, a Tooth Fairy week. All of it returns each year.
 - **The almanac.** Every germ, instrument, charm, helper, person, letter and song, with a drawing and a true fact. Filling it
   is a goal of its own and shows what is left to find.

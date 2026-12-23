@@ -72,6 +72,7 @@ at the first unticked brief, on `claude/boards-hub`.
       it was isn't known
 - [ ] The two instrument libraries (FluidR3 GM, MuseScore General, both MIT) credited on the About page (DP-22; the names are in `tools/pocket/music/README.md`)
 - [ ] The game begins with the opening and at the practice, for a new player and a returning one ([OPENING.md](../../docs/boards/game/OPENING.md), DP-10b; Sam, 2026-12-23)
+- [ ] The practice is in the real world's season, all year (DP-08; Sam, 2026-12-23)
 - [ ] The 23 briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
 - [ ] The boards hub live with the game
 
