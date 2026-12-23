@@ -19,6 +19,8 @@ module.exports = async function open(o) {
   w.later = (f, ms) => { const t = setTimeout(() => { timers.delete(t); if (!closed) f(); }, ms); timers.add(t); };
   w.stop = ms => { w.stopT = Math.max(w.stopT, calm ? 0 : ms); };
   w.shake = k => { w.shakeK = Math.max(w.shakeK, calm ? 0 : k); };
+  /* a sound from somewhere in the scene, `late` milliseconds from now: onsound is the page's (main.js) */
+  w.sfx = (name, x = V.x, late = 0) => { if (api.onsound && !closed) api.onsound(name, clamp((x - V.x) / 170, -1, 1), late / 1000 / w.pace); };
   w.home = home;
   Object.assign(w, sparks(w));
 
@@ -69,7 +71,7 @@ module.exports = async function open(o) {
   const B = burrow(w), K = clinic(w);
   const api = {
     art, ...B.api,
-    showRooms: K.showRooms, build: K.build, wait: w.wait, later: w.later, onresize: null,
+    showRooms: K.showRooms, build: K.build, wait: w.wait, later: w.later, onresize: null, onsound: null,
     project: p => view(p), settle: p => view(p, true), free(r) { w.area = r; },
     scene(m) { if (m === mode) return; mode = m; w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
     tick(f) { ticks.push(f); }, setSpeed(s) { w.pace = s; },

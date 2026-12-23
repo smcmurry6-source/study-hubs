@@ -64,3 +64,14 @@ test('each sheet is two pictures, the shape half the size and three across, and 
   for (const n in sheets) { const { w, h } = sheets[n]; eq(webp(at(n)), [w, h], n); eq(webp(at(n + '-shape')), [w / 2 * 3, h / 2], n); }
   const kb = ['burrow', 'gumwood'].reduce((a, n) => a + size(n) + size(n + '-shape'), 0) / 1024; ok(kb <= 700, `Gumwood is ${Math.round(kb)} KB`);
 });
+test('every sound the game plays is in the packs, every one in them is played, and every song and voice is whole', () => {
+  const src = path.join(root, 'src/boards/pocket'), S = require(path.join(src, 'sound/files.js')), all = fs.readdirSync(src, { recursive: true }).filter(f => f.endsWith('.js') && !f.startsWith('sound')).map(f => fs.readFileSync(path.join(src, f), 'utf8')).join('\n');
+  const cues = Object.assign({}, ...Object.values(S.cues)), voices = new Set(Object.values(LOOKS).map(l => l.voice)), played = new Set([...voices].flatMap(v => [v, v + 'roar'])); ok(!voices.has(undefined), 'every look has a voice');
+  for (const m of all.matchAll(/\b(?:sound\.play|play|sfx|did)\(([^;]*)/g)) for (const q of m[1].split(/=>|\)[,;]? /)[0].replace(/[!=]== '\w+'/g, '').matchAll(/'([a-z]+)'/g)) played.add(q[1]);
+  Object.values(all.match(/const HIT = \{([^}]*)/)[1].matchAll(/'(\w+)'/g).toArray()).forEach(m => played.add(m[1]));
+  eq([...played].filter(n => !cues[n]), [], 'played, but not made'); eq(keys(cues).filter(n => n !== 'room' && !played.has(n)), [], 'made, but never played');
+  for (const n in cues) { ok(cues[n].length % 2 === 1 && cues[n].length >= 3, n); let end = 0; for (let i = 1; i < cues[n].length; i += 2) { ok(cues[n][i] >= end, n); end = cues[n][i] + cues[n][i + 1]; } } eq(cues.right.length, 17, 'eight steps');
+  for (const id in S.songs) { const s = S.songs[id], q = [...new Set(s.form.join(''))]; ok(s.seconds > 10 && q.length, id); for (const l in s.layers) for (const x of s.layers[l]) ok(S.files[`${id}-${l}-${x}`], `${id} ${l} ${x}`); q.forEach(x => ok(s.layers.bed.includes(x) && s.layers.tune.includes(x), `${id} ${x}`)); }
+  for (const id of all.match(/sound\.song\([^;]*/g).flatMap(t => [...t.replace(/[!=]== '\w+'/g, '').matchAll(/'(\w+)'/g)].map(m => m[1])).concat('gumwood')) ok(S.songs[id], id); ok(S.airs['air-gumwood'] && S.airs['air-practice'] && S.files.fx && S.files['fx-gumwood']);
+  const region = Object.entries(S.files).filter(([n]) => /^gumwood-(bed|tune|fight)/.test(n)).reduce((a, [, f]) => a + f[1], 0); ok(region <= 1.6 * 2 ** 20, `Gumwood's music is ${Math.round(region / 1024)} KB`);
+});

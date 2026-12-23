@@ -9,7 +9,7 @@
      best    { level: 4, 'tool:hoe': 1 }               only grows: the higher one. tool: an instrument found; friend: nights a germ made
                                                        friends; story: how far a region's story is; seen: a thing that has been
                                                        explained (data/lessons.js)
-     last    { night: { at, v }, sound: { at, v } }    the newest one. night: the night in progress (rules/tonight.js); solace: the last
+     last    { night: { at, v }, sound: { at, v } }    the newest one. sound: on or off, once it's been asked; music, effects: how loud, 0 to 1; night: the night in progress (rules/tonight.js); solace: the last
                                                        night was lost, and the next starts with a charm
      born    { id: 0 }                                 which save this is, and how many times it was started over; linked devices
                                                        have both ids. A save from before a start-over loses to the one after it
@@ -86,14 +86,14 @@ function open(store, now = Date.now) {
   return {
     get data() { return s; }, get rev() { return rev; }, take(other) { s = merge(s, other); return change(); },
     get money() { return money(s); }, get level() { return s.best.level; }, get fights() { return total(s, 'fights'); }, get wins() { return total(s, 'wins'); },
-    get rooms() { return Object.keys(s.clinic.rooms).filter(r => Object.hasOwn(ROOMS, r)); }, get sound() { return get('sound', true) !== false; }, get tonight() { return get('night', null); },
+    get rooms() { return Object.keys(s.clinic.rooms).filter(r => Object.hasOwn(ROOMS, r)); }, get sound() { return get('sound', true) !== false; }, get asked() { return get('sound', null) !== null; }, volume(k) { const v = get(k, 1); return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; }, get tonight() { return get('night', null); },
     earn(n) { if (n) mine(p => { p.earned += n; }); }, began() { mine(p => { p.fights++; }); }, won() { mine((p, s) => { p.wins++; s.best.level++; }); },
     buy(room) { const k = room + ':1', c = ROOMS[room].cost; change(); if (s.bought[k] !== undefined || money(s) < c) return false; change(s => { s.bought[k] = c; }); return true; },
     /* what only grows: is it there, how far it is, and more of it */
     has(k) { return !!s.best[k]; }, far(k) { return s.best[k] || 0; }, mark(k, n = 1) { if (!(s.best[k] >= n)) change(s => { s.best[k] = Math.max(s.best[k] || 0, n); }); },
     get solace() { return get('solace', false) === true; }, setSolace(on) { if (on !== (get('solace', false) === true)) last('solace', !!on); },
-    setSound(on) { last('sound', !!on); }, night(v) { if (v || get('night', null)) last('night', v ? JSON.parse(JSON.stringify(v)) : null); },
-    erase() { change(s => { const born = {}; for (const k in s.born) born[k] = s.born[k] + 1; Object.assign(s, blank(), { born }, s.last.sound ? { last: { sound: s.last.sound } } : {}); }); },
+    setSound(on) { last('sound', !!on); }, setVolume(k, v) { last(k, v); }, night(v) { if (v || get('night', null)) last('night', v ? JSON.parse(JSON.stringify(v)) : null); },
+    erase() { change(s => { const born = {}; for (const k in s.born) born[k] = s.born[k] + 1; Object.assign(s, blank(), { born }, { last: Object.fromEntries(['sound', 'music', 'effects'].filter(k => s.last[k]).map(k => [k, s.last[k]])) }); }); },
   };
 }
 

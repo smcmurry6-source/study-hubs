@@ -181,21 +181,22 @@ def("world/looks.js", function(module, require){
      goo      what flies off it, glow the light it gives
      face     its portrait: how far from its feet the middle is, and how wide a piece to cut
      moves    how it does each of its moves, by the move's id: one of the ways in burrow.js. One that isn't here goes by the move's numbers
+     voice    what it grumbles with (sound/files.js); with 'roar' after it, what it's like when it's cross
      reach    how near Timmy it comes for a hit; plates: how wide and high its tartar sits on it
    Gingi has none of this: its three sheets are the first ones, and it comes in two sizes. */
 'use strict';
 const { hex, C } = require("world/kit.js");
 const swap = (slime, belly, spot) => [[15, slime], [16, belly], [17, spot]], colors = a => a.map(hex);
 const RAGE = swap(58, 59, 60), NUMB = swap(61, 62, 63);
-const TREP = { sheet: 'trep', small: 'trepling', k: .8, w: .62, map: swap(64, 65, 66), goo: colors(['#a384e0', '#7a5cc4', '#c8aef2', '#54399a']), glow: [1, .8, 1.4], face: [-6, 60, 56], reach: 42, plates: [.62, .92], moves: { drill: 'spin', twist: 'spin', dart: 'dart' } };
-const TANNY = { sheet: 'tanny', small: 'tanling', k: .66, w: .62, map: swap(72, 65, 70), goo: colors(['#d0838a', '#a85a78', '#eeb0a2', '#783866']), glow: [1.3, .8, .9], face: [-8, 40, 56], reach: 48, plates: [.62, .85], moves: { poke: 'poke', spit: 'spit' }, tears: 1 };
+const TREP = { voice: 'trep', sheet: 'trep', small: 'trepling', k: .8, w: .62, map: swap(64, 65, 66), goo: colors(['#a384e0', '#7a5cc4', '#c8aef2', '#54399a']), glow: [1, .8, 1.4], face: [-6, 60, 56], reach: 42, plates: [.62, .92], moves: { drill: 'spin', twist: 'spin', dart: 'dart' } };
+const TANNY = { voice: 'tanny', sheet: 'tanny', small: 'tanling', k: .66, w: .62, map: swap(72, 65, 70), goo: colors(['#d0838a', '#a85a78', '#eeb0a2', '#783866']), glow: [1.3, .8, .9], face: [-8, 40, 56], reach: 48, plates: [.62, .85], moves: { poke: 'poke', spit: 'spit' }, tears: 1 };
 const LOOKS = {
-  gingi: { k: 1, w: 1, goo: C.goo, glow: [.8, 1.3, .7], face: [-3, 50, 82], reach: 66 },
+  gingi: { voice: 'gingi', k: 1, w: 1, goo: C.goo, glow: [.8, 1.3, .7], face: [-3, 50, 82], reach: 66 },
   trep: TREP,
   redtrep: { ...TREP, map: swap(71, 65, 70), goo: C.hot, glow: [1.4, .7, .7] },
-  fuso: { sheet: 'fuso', small: 'fusling', k: .8, w: .66, map: swap(67, 4, 14), goo: colors(['#f0a03c', '#d2752f', '#fdc961', '#a24a32']), glow: [1.4, 1, .6], face: [-4, 56, 60], reach: 62, plates: [.62, .95], moves: { link: 'link', spear: 'dart', swing: 'swing' } },
-  calculus: { sheet: 'calculus', small: 'pebble', k: 1.05, w: 1.08, map: [[20, 73]], rage: [[20, 74]], numb: [[20, 62]], goo: C.rock, glow: [1.2, 1.1, .7], face: [-24, 62, 74], reach: 78, plates: [1.05, .9], moves: { slab: 'slam', grind: 'grind', fall: 'rocks' } },
-  redcomplex: { sheet: 'king', small: 'kinglet', k: 1, w: 1, map: swap(68, 69, 70), goo: C.hot, glow: [1.4, .7, .6], face: [-3, 58, 92], reach: 66, moves: { bite: 'bite', harden: 'harden', chomp: 'chomp', raft: 'rock' } },
+  fuso: { voice: 'fuso', sheet: 'fuso', small: 'fusling', k: .8, w: .66, map: swap(67, 4, 14), goo: colors(['#f0a03c', '#d2752f', '#fdc961', '#a24a32']), glow: [1.4, 1, .6], face: [-4, 56, 60], reach: 62, plates: [.62, .95], moves: { link: 'link', spear: 'dart', swing: 'swing' } },
+  calculus: { voice: 'calculus', sheet: 'calculus', small: 'pebble', k: 1.05, w: 1.08, map: [[20, 73]], rage: [[20, 74]], numb: [[20, 62]], goo: C.rock, glow: [1.2, 1.1, .7], face: [-24, 62, 74], reach: 78, plates: [1.05, .9], moves: { slab: 'slam', grind: 'grind', fall: 'rocks' } },
+  redcomplex: { voice: 'gingi', sheet: 'king', small: 'kinglet', k: 1, w: 1, map: swap(68, 69, 70), goo: C.hot, glow: [1.4, .7, .6], face: [-3, 58, 92], reach: 66, moves: { bite: 'bite', harden: 'harden', chomp: 'chomp', raft: 'rock' } },
   redtan: TANNY,
 };
 /* a region's own three ramps, [sore, healed]: ground, moss and what grows on it. gumwood.js and the map swap them */
@@ -253,7 +254,7 @@ def("world/burrow.js", function(module, require){
 'use strict';
 const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require("world/kit.js"), LOOK = require("world/looks.js"), gumwood = require("world/gumwood.js");
 module.exports = function burrow(w) {
-  const { V, calm, bit, burst, ring, glow, slash, puffs, drawBits, tween, wait, stop, shake, later } = w;
+  const { V, calm, bit, burst, ring, glow, slash, puffs, drawBits, tween, wait, stop, shake, later, sfx } = w;
   let heal = 0, healTo = 0; const place = gumwood(w);
   /* ---------- the two fighters ---------- */
   const AN = {};
@@ -270,6 +271,8 @@ module.exports = function burrow(w) {
   function look(g, n) { if (g.baby) return AN.baby; if (n === 'idle') n = 'gidle'; if (!g.L.sheet) { const set = g.k < 1 ? AS : AN; return set[n] || set[NEXT[n]] || set.gidle; } const a = w.E.SPR[g.L.sheet].a; while (!a[n]) n = NEXT[n] || 'gidle'; return [g.L.sheet, ...a[n]]; }
   const goo = g => g.rage ? C.hot : g.L.goo;
   const pose = (o, n, i = 0) => { o.set = n; o.f = i; o.fps = 0; o.loop = false; }, foePos = (h, i = 0) => { const g = G[i] || G[0] || { x: 56, k: 1, d: 0 }; return { x: g.x, y: h * 25 * g.k - g.d }; }, timPos = h => ({ x: T.x, y: h * 24 });
+  /* its voice: a grumble, or the whole of it when it's cross. And feet on the way somewhere */
+  const says = (F, cross, late) => sfx((F.L.voice || 'gingi') + (cross ? 'roar' : ''), F.x, late), steps = (ms, n) => { for (let i = 0; i < n; i++) sfx('step', T.x, 60 + i * ms / n); };
   function step(o, dt) { if (o.fps) { o.f += dt * o.fps; const n = len(o, o.set); if (o.f >= n) o.f = o.loop ? o.f % n : n - .01; } o.flash = Math.max(0, o.flash - dt * 7); o.sx = lerp(o.sx, 1, 1 - Math.exp(-14 * dt)); o.sy = lerp(o.sy, 1, 1 - Math.exp(-14 * dt)); if ((o.set === 'idle') && (o.blink -= dt) < -.13) o.blink = rand(1.8, 4.6); }
   function hurtFoe(h, crit, F = G[0]) {
     const q = F.k, x = F.x - 24 * F.w, y = rand(38, 62) * q - F.d; if (!h.dmg && !h.tar) return dodge(F); F.flash = 1; F.sx = crit ? .82 : .9; F.sy = crit ? 1.16 : 1.08; if (h.dmg) pose(F, 'ghurt', 0); shake(crit ? 7 : 3); w.punch = Math.max(w.punch, crit ? .09 : .035); if (crit) { w.ab = 2.2; w.flash = .16; w.flashC = [1, .92, .6]; ring(x, y, C.gold, 62, .42); glow(x, y, C.gold, 44, .22); }
@@ -277,39 +280,39 @@ module.exports = function burrow(w) {
     const a = F.home; tween(260, k => { F.x = a + Math.sin(k * PI) * (crit ? 16 : 8) * q; }).then(() => { if (F.set === 'ghurt') rest(F); }); later(() => { if (F.set === 'ghurt') F.f = 1; }, 90 / w.pace); stop(crit ? 130 : 55);
   }
   /* it wasn't there when the hit arrived */
-  function dodge(F) { const a = F.home; pose(F, 'dodge', 0); later(() => { if (F.set === 'dodge') F.f = 1; }, 90 / w.pace); puffs(a, 3 - F.d, 5); tween(420, k => { F.x = a + Math.sin(k * PI) * 26; F.y = Math.sin(k * PI) * 8; }).then(() => { F.y = 0; if (F.set === 'dodge') rest(F); }); stop(30); }
+  function dodge(F) { const a = F.home; sfx('dart', F.x); pose(F, 'dodge', 0); later(() => { if (F.set === 'dodge') F.f = 1; }, 90 / w.pace); puffs(a, 3 - F.d, 5); tween(420, k => { F.x = a + Math.sin(k * PI) * 26; F.y = Math.sin(k * PI) * 8; }).then(() => { F.y = 0; if (F.set === 'dodge') rest(F); }); stop(30); }
   function hurtTim(h, big) { if (h.dmg) { T.flash = 1; pose(T, 'hurt', 0); shake(big ? 8 : 4); w.ab = 1.4; w.flash = big ? .3 : .16; w.flashC = [.95, .3, .3]; burst(T.x + 14, 34, 12, { k: 2, c: C.spark, v: 130, g: 80, s: 4, s1: .6, life: .4, add: true, floor: null }); burst(T.x, 40, 6, { k: 7, c: ['#ffffff', '#cbdde5'].map(hex), v: 90, up: 70, s: 1.8, life: .7 }); tween(330, k => { T.x = T.home - Math.sin(k * PI) * (big ? 20 : 11); }).then(() => { if (T.set === 'hurt') rest(T); }); later(() => { if (T.set === 'hurt') T.f = 1; }, 120 / w.pace); } if (h.blocked) { pose(T, 'dam', 2); ring(T.x + 24, 34, C.mint[0], 40, .35); burst(T.x + 26, 34, 14, { k: 2, c: C.mint, v: 150, g: 40, s: 4, s1: .5, life: .4, add: true, dir: 0, arc: 1.1, floor: null }); shake(3); } stop(h.dmg ? 80 : 45); }
-  async function hop(o, to, ms, h) { const a = o.x; await tween(ms, k => { o.x = lerp(a, to, k); o.y = Math.sin(k * PI) * h; }, 'lin'); o.y = 0; o.sx = 1.12; o.sy = .88; puffs(o.x, 2, 3, { s: 2.6, s1: 4.5 }); }
+  async function hop(o, to, ms, h) { const a = o.x; await tween(ms, k => { o.x = lerp(a, to, k); o.y = Math.sin(k * PI) * h; }, 'lin'); o.y = 0; o.sx = 1.12; o.sy = .88; sfx('step', o.x); puffs(o.x, 2, 3, { s: 2.6, s1: 4.5 }); }
   /* how an instrument looks in use: its own way where it has one, else its family's */
-  const WAY = { light: 'beam', floss: 'floss', opinion: 'throw', enamel: 'bash', restoration: 'beam', handpiece: 'drill' };
+  const WAY = { light: 'beam', floss: 'floss', opinion: 'throw', enamel: 'bash', restoration: 'beam', handpiece: 'drill' }, wayOf = (card, family) => WAY[card] || WAY[family] || 'scaler';
   /* hits: in order, each on its own germ. An instrument that hits them all lands on every one at once */
   async function attack(card, hits, crit, onHit, family) {
     const rounds = []; for (const h of hits) { const r = rounds.at(-1); if (r && !r.some(o => o.foe === h.foe)) r.push(h); else rounds.push([h]); } if (!rounds.length) return;
-    const land = r => r.forEach(h => { onHit(h); hurtFoe(h, crit, G[h.foe]); }), way = WAY[card] || WAY[family] || 'scaler', F = G[hits[0].foe], stand = F.home - 78 * F.w - (F.w < 1 ? 6 : 0); T.z = 80;
+    const land = r => r.forEach(h => { onHit(h); hurtFoe(h, crit, G[h.foe]); }), way = wayOf(card, family), F = G[hits[0].foe], stand = F.home - 78 * F.w - (F.w < 1 ? 6 : 0); T.z = 80;
     if (way === 'beam') { await shine(F, () => land(rounds[0]), crit); T.z = 16; return; }
     if (way === 'floss') { for (const r of rounds) { pose(T, 'floss', 0); r.forEach(h => { const g = G[h.foe]; slash(g.x - 26 * g.k, 46 * g.k - g.d, 0, C.white, 48 * g.k, .3); }); land(r); await wait(200); } T.z = 16; rest(T); return; }
     if (way === 'throw') { await throwTool('lido', F, () => land(rounds[0]), true); T.z = 16; return; }
     if (way === 'drill') {
-      pose(T, 'drill', 0); burst(T.x + 30, 30, 6, { k: 2, c: C.spark, v: 60, g: 0, s: 3, s1: .5, life: .3, add: true, floor: null }); await wait(crit ? 240 : 150); T.ghost = 1; puffs(T.x - 14, 3, 5); await tween(120, k => { T.x = lerp(T.home, stand, k); }, 'in'); T.ghost = 0; T.set = 'drill'; T.f = 1; T.fps = 24; T.loop = true; T.drill = true; const many = rounds.length > 5;
+      pose(T, 'drill', 0); burst(T.x + 30, 30, 6, { k: 2, c: C.spark, v: 60, g: 0, s: 3, s1: .5, life: .3, add: true, floor: null }); await wait(crit ? 240 : 150); T.ghost = 1; sfx('throw', T.x); puffs(T.x - 14, 3, 5); await tween(120, k => { T.x = lerp(T.home, stand, k); }, 'in'); T.ghost = 0; T.set = 'drill'; T.f = 1; T.fps = 24; T.loop = true; T.drill = true; const many = rounds.length > 5;
       for (const r of rounds) { const g = G[r[0].foe]; for (let i = 0; i < (many ? 2 : 4); i++) { burst(g.x - 30 * g.w, 34 * g.k - g.d, 5, { k: 2, c: C.spark, v: 170, dir: PI * .85, arc: .7, g: 220, s: 3, s1: .5, life: .4, add: true, z: 90 }); g.sx = 1 + rand(-.05, .05); g.flash = .35; shake(1.6); await wait(36); } land(r); await wait(crit ? 210 : many ? 90 : 120); } T.drill = false;
     } else if (way === 'bash') {
-      pose(T, 'dam', 1); await wait(crit ? 220 : 120); T.ghost = 1; puffs(T.x - 14, 3, 5); await tween(120, k => { T.x = lerp(T.home, stand + 8, k); }, 'in'); T.ghost = 0; pose(T, 'dam', 2); ring(T.x + 24, 34, C.mint[0], 50, .35); land(rounds[0]); await wait(170);
+      pose(T, 'dam', 1); await wait(crit ? 220 : 120); T.ghost = 1; sfx('throw', T.x); puffs(T.x - 14, 3, 5); await tween(120, k => { T.x = lerp(T.home, stand + 8, k); }, 'in'); T.ghost = 0; pose(T, 'dam', 2); ring(T.x + 24, 34, C.mint[0], 50, .35); land(rounds[0]); await wait(170);
     } else {
-      pose(T, 'scaler', 0); T.f = 0; await wait(70); T.f = 1; if (crit) { glow(T.x - 4, 58, C.gold, 34, .3); burst(T.x - 4, 58, 8, { k: 2, c: C.spark, v: 50, g: 0, s: 4, s1: .5, life: .35, add: true, floor: null }); } await wait(crit ? 210 : 90); T.ghost = 1; puffs(T.x - 14, 3, 4); await tween(95, k => { T.x = lerp(T.home, stand + 4, k); T.y = Math.sin(k * PI) * 9; }, 'in'); T.y = 0; T.ghost = 0;
+      pose(T, 'scaler', 0); T.f = 0; await wait(70); T.f = 1; if (crit) { glow(T.x - 4, 58, C.gold, 34, .3); burst(T.x - 4, 58, 8, { k: 2, c: C.spark, v: 50, g: 0, s: 4, s1: .5, life: .35, add: true, floor: null }); } await wait(crit ? 210 : 90); T.ghost = 1; sfx('throw', T.x); puffs(T.x - 14, 3, 4); await tween(95, k => { T.x = lerp(T.home, stand + 4, k); T.y = Math.sin(k * PI) * 9; }, 'in'); T.y = 0; T.ghost = 0;
       for (let i = 0; i < rounds.length; i++) { const r = rounds[i], up = i % 2; if (i) { T.f = 1; await wait(60); } T.f = 2; r.forEach(h => { const g = G[h.foe]; slash(g.x - 40 * g.w, 42 * g.k - g.d, up ? .5 : -.35, crit ? C.gold : C.mint[1], (crit ? 46 : 36) * (g.k < 1 ? .8 : 1), .28, up ? -1 : 1); }); await wait(24); T.f = 3; land(r); await wait(crit ? 170 : 90); }
     }
-    pose(T, 'toss', 1); const a = T.x; await tween(200, k => { T.x = lerp(a, T.home, k); T.y = Math.sin(k * PI) * 14; }, 'out'); T.y = 0; T.z = 16; T.sx = 1.1; T.sy = .9; rest(T); await wait(60);
+    pose(T, 'toss', 1); const a = T.x; await tween(200, k => { T.x = lerp(a, T.home, k); T.y = Math.sin(k * PI) * 14; }, 'out'); T.y = 0; T.z = 16; sfx('step', T.x); T.sx = 1.1; T.sy = .9; rest(T); await wait(60);
   }
   const shots = [];
   /* a medicine, thrown at F. to: every germ it lands on. plain: it does damage, and nothing else changes */
   async function throwTool(id, F, onLand, plain, to = [F]) {
-    pose(T, id === 'abx' ? 'throwA' : 'throwL', 0); await wait(140); pose(T, 'toss', 0); const s = { id: id === 'abx' ? 4 : 3, x: T.x + 28, y: 34, rot: 0 }; shots.push(s); const x0 = s.x, ty = 48 * F.k - F.d;
+    pose(T, id === 'abx' ? 'throwA' : 'throwL', 0); await wait(140); pose(T, 'toss', 0); const s = { id: id === 'abx' ? 4 : 3, x: T.x + 28, y: 34, rot: 0 }; shots.push(s); sfx('throw', T.x); const x0 = s.x, ty = 48 * F.k - F.d;
     tween(380, k => { s.x = lerp(x0, F.x - 14 * F.k, k); s.y = lerp(34, ty, k) + Math.sin(k * PI) * 38; s.rot = id === 'abx' ? k * 13 : 1.1 + k * 1.2; if (!calm) bit({ k: 2, x: s.x, y: s.y, z: 90, s: 3, s1: .5, life: .35, c: id === 'abx' ? C.coral : C.blue, add: true }); }, 'lin').then(() => { T.f = 1; }); await wait(385); shots.splice(shots.indexOf(s), 1); const c = id === 'abx' ? C.coral : C.blue;
     for (const g of to) { const x = g.x - 10 * g.k, y = 46 * g.k - g.d; if (id === 'lido') { if (!plain) g.numb = 1; ring(x, y, c, 60 * g.k, .5); burst(x, y, 26 * g.k, { k: 5, c: ['#e4f8fb', '#bfe6f3', '#8fc9e4'].map(hex), v: 70, g: -10, dr: 2, s: 4, s1: 7, life: .8, floor: null, z: 90 }); } else { ring(x, y, c, 44 * g.k, .4); burst(x, y, 20, { k: 7, c: ['#ffc7b5', '#f9ada0', '#ffffff'].map(hex), v: 90, up: 40, s: 2, life: .8, z: 90 }); } glow(x, y, c, 50 * g.k, .3); g.sx = .9; g.sy = 1.1; g.flash = .7; if (!plain) setA(g, g.numb ? 'numb' : 'idle', 5); } shake(2);
     onLand(); await wait(180); rest(T);
   }
   async function guard() { T.shieldTo = 1; setA(T, 'dam', 14, false); ring(T.x + 20, 34, C.mint[1], 44, .4); burst(T.x + 20, 30, 16, { k: 2, c: C.mint, v: 70, g: -30, s: 4, s1: .5, life: .6, add: true, floor: null, w: 14, h: 18 }); await wait(230); }
-  async function gleam() { pose(T, 'mirror', 0); await wait(90); T.f = 1; const x = T.x + 18, y = 66; glow(x, y, C.white, 60, .4); for (let i = 0; i < 5; i++) bit({ k: 2, x: x + rand(-16, 16), y: y + rand(-12, 14), z: 90, s: rand(4, 9), s1: 1, life: rand(.3, .7), c: C.spark[0], add: true }); await wait(330); rest(T); }
+  async function gleam() { pose(T, 'mirror', 0); await wait(90); sfx('mirror', T.x); T.f = 1; const x = T.x + 18, y = 66; glow(x, y, C.white, 60, .4); for (let i = 0; i < 5; i++) bit({ k: 2, x: x + rand(-16, 16), y: y + rand(-12, 14), z: 90, s: rand(4, 9), s1: 1, life: rand(.3, .7), c: C.spark[0], add: true }); await wait(330); rest(T); }
   let beamK = 0, beamAt = null;
   async function shine(F, onHit, big) { beamAt = F; pose(T, 'beam', 0); for (let i = 0; i < 12; i++) { const a = rand(0, TAU); bit({ k: 0, x: T.x + 34 + Math.cos(a) * 34, y: 44 + Math.sin(a) * 30, vx: -Math.cos(a) * 110, vy: -Math.sin(a) * 100, s: 1, life: .3, c: C.blue, add: true }); } await wait(big ? 300 : 170); T.f = 1; await tween(70, k => { beamK = big ? k : k * .6; }, 'out'); w.flash = big ? .2 : .08; w.flashC = [.8, .95, 1]; onHit(); for (let i = 0; i < (big ? 9 : 4); i++) { burst(F.x - 30 * F.k, 44 * F.k - F.d, 5, { k: 2, c: [C.blue, C.white], v: 200, g: 60, s: 4, s1: .5, life: .4, add: true, floor: null, z: 90 }); shake(big ? 3 : 1.5); await wait(36); } const top = beamK; await tween(160, k => { beamK = top * (1 - k); }); beamK = 0; rest(T); await wait(80); }
   const beam = (i, onHit) => shine(G[i], () => { onHit(); hurtFoe({ dmg: 1, tar: 0 }, true, G[i]); }, true);
@@ -323,75 +326,75 @@ module.exports = function burrow(w) {
   /* a few frames of a pose, one after the other */
   async function frames(F, n, list, ms) { pose(F, n, list[0]); for (const f of list) { F.f = f; await wait(ms); } }
   const WAYS = {
-    async sleep(F) { for (let i = 0; i < 3; i++) { bit({ k: 0, x: F.x + 20 * F.w, y: 80 * F.k, vx: 6, vy: 16, s: 1.8, life: 1, c: C.snow[1], z: 90 }); await wait(150); } },
+    async sleep(F) { sfx('snore', F.x); for (let i = 0; i < 3; i++) { bit({ k: 0, x: F.x + 20 * F.w, y: 80 * F.k, vx: 6, vy: 16, s: 1.8, life: 1, c: C.snow[1], z: 90 }); await wait(150); } },
     async spit(F, hits, land) {
       const q = F.k, wet = F.L.tears ? [C.blue, C.white] : goo(F);
-      for (let i = 0; i < hits.length; i++) { pose(F, 'puff', 0); await wait(70); F.f = 1; await wait(90); pose(F, 'spit', 0); F.sx = 1.08; F.sy = .94; const s = { x: F.x - 44 * F.w, y: 32 * q, c: wet[0], hot: F.rage }; glob = s; await tween(250, k => { s.x = lerp(F.home - 44 * F.w, T.home + 16, k); s.y = lerp(30 * q - F.d, 34, k) + Math.sin(k * PI) * 26; if (!calm) bit({ k: 7, x: s.x + 4, y: s.y, s: 1.8, life: .3, c: pick(wet), g: 80, z: 40 }); }, 'lin'); glob = null; burst(s.x, s.y, 14, { k: 7, c: wet, v: 110, up: 40, s: 2.4, life: .7 }); ring(s.x, s.y, wet[wet.length > 2 ? 2 : 0], 26, .28); land(hits[i], i); F.f = 1; await wait(120); }
+      for (let i = 0; i < hits.length; i++) { pose(F, 'puff', 0); await wait(70); F.f = 1; await wait(90); pose(F, 'spit', 0); sfx('spit', F.x); F.sx = 1.08; F.sy = .94; const s = { x: F.x - 44 * F.w, y: 32 * q, c: wet[0], hot: F.rage }; glob = s; await tween(250, k => { s.x = lerp(F.home - 44 * F.w, T.home + 16, k); s.y = lerp(30 * q - F.d, 34, k) + Math.sin(k * PI) * 26; if (!calm) bit({ k: 7, x: s.x + 4, y: s.y, s: 1.8, life: .3, c: pick(wet), g: 80, z: 40 }); }, 'lin'); glob = null; sfx('splat', s.x); burst(s.x, s.y, 14, { k: 7, c: wet, v: 110, up: 40, s: 2.4, life: .7 }); ring(s.x, s.y, wet[wet.length > 2 ? 2 : 0], 26, .28); land(hits[i], i); F.f = 1; await wait(120); }
     },
     async harden(F, hits, land, m, tartar, n) {
       const q = F.k; pose(F, 'hard', 0); await wait(130); F.f = 1; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; bit({ k: 0, x: F.x + Math.cos(a) * 66 * F.w, y: 42 * q - F.d + Math.sin(a) * 44 * q, vx: -Math.cos(a) * 130 * q, vy: -Math.sin(a) * 90 * q, s: 2, life: .34, c: pick(C.rock), g: 0 }); }
-      await wait(260); setPlates(n, tartar, true); F.f = 2; shake(4); ring(F.x, 42 * q - F.d, C.rock[2], 74 * q, .45); puffs(F.x, 4 - F.d, 9, { w: 40 * q }); await wait(200); for (let i = 0; i < hits.length; i++) { ring(T.x + 30, 26, C.rock[0], 44, .26); land(hits[i], i); await wait(170); }
+      await wait(260); setPlates(n, tartar, true); sfx('grow', F.x); F.f = 2; shake(4); ring(F.x, 42 * q - F.d, C.rock[2], 74 * q, .45); puffs(F.x, 4 - F.d, 9, { w: 40 * q }); await wait(200); for (let i = 0; i < hits.length; i++) { ring(T.x + 30, 26, C.rock[0], 44, .26); land(hits[i], i); await wait(170); }
     },
     async bite(F, hits, land, m, tartar, n, big = false) {
       const q = F.w, r = F.k < 1 ? .75 : 1, to = T.home + (F.L.sheet ? F.L.reach - (big ? 8 : 0) : F.k < 1 ? big ? 34 : 40 : big ? 58 : 66);
-      for (let i = 0; i < hits.length; i++) { pose(F, 'wind', 0); await wait(i ? 50 : 90); F.f = 1; if (big) { shake(2); await wait(150); } F.f = 2; await wait(big ? 260 : i ? 80 : 130); F.ghost = 1; puffs(F.x + 26 * q, 3 - F.d, 6, { w: 16 }); pose(F, 'bite', 0); await tween(big ? 130 : 110, k => near(F, k, F.home, to, big ? 26 : 12), 'in'); F.y = 0; F.f = 2; F.ghost = 0; F.sx = 1.12; F.sy = .88; slash(T.x + 18, 44, PI * .6, [1, 1, 1], (big ? 46 : 34) * r, .22); slash(T.x + 18, 26, -PI * .6, [1, 1, 1], (big ? 46 : 34) * r, .22, -1); if (big) { shake(9); puffs(T.x + 20, 2, 10, { w: 30 }); } land(hits[i], i, big); await wait(big ? 200 : 110); F.f = 3; await back(F, i < hits.length - 1 ? 170 : 240); }
+      for (let i = 0; i < hits.length; i++) { pose(F, 'wind', 0); await wait(i ? 50 : 90); F.f = 1; if (big) { shake(2); await wait(150); } F.f = 2; await wait(big ? 260 : i ? 80 : 130); F.ghost = 1; puffs(F.x + 26 * q, 3 - F.d, 6, { w: 16 }); pose(F, 'bite', 0); await tween(big ? 130 : 110, k => near(F, k, F.home, to, big ? 26 : 12), 'in'); F.y = 0; F.f = 2; F.ghost = 0; F.sx = 1.12; F.sy = .88; slash(T.x + 18, 44, PI * .6, [1, 1, 1], (big ? 46 : 34) * r, .22); slash(T.x + 18, 26, -PI * .6, [1, 1, 1], (big ? 46 : 34) * r, .22, -1); sfx(big ? 'chomp' : 'bite', T.x + 18); if (big) { shake(9); puffs(T.x + 20, 2, 10, { w: 30 }); } land(hits[i], i, big); await wait(big ? 200 : 110); F.f = 3; await back(F, i < hits.length - 1 ? 170 : 240); }
     },
     chomp(F, hits, land, m, tartar, n) { return WAYS.bite(F, hits, land, m, tartar, n, true); },
     /* one arm out, all its length, and home again */
     async dart(F, hits, land) {
-      for (let i = 0; i < hits.length; i++) { await frames(F, 'wind', [0, 1, 1], 70); F.ghost = 1; puffs(F.x + 20 * F.w, 3 - F.d, 5); pose(F, 'bite', 0); await tween(105, k => { near(F, k, F.home, T.home + F.L.reach, 5); if (k > .5) F.f = 1; }, 'in'); F.ghost = 0; F.f = 2; slash(T.x + 24, 40, PI, C.white, 40, .22); burst(T.x + 20, 38, 7, { k: 2, c: C.spark, v: 130, dir: PI, arc: .7, s: 3.4, s1: .5, life: .35, add: true, floor: null }); land(hits[i], i); await wait(150); F.f = 3; await back(F, 220); }
+      for (let i = 0; i < hits.length; i++) { await frames(F, 'wind', [0, 1, 1], 70); F.ghost = 1; sfx('dart', F.x); puffs(F.x + 20 * F.w, 3 - F.d, 5); pose(F, 'bite', 0); await tween(105, k => { near(F, k, F.home, T.home + F.L.reach, 5); if (k > .5) F.f = 1; }, 'in'); F.ghost = 0; F.f = 2; slash(T.x + 24, 40, PI, C.white, 40, .22); burst(T.x + 20, 38, 7, { k: 2, c: C.spark, v: 130, dir: PI, arc: .7, s: 3.4, s1: .5, life: .35, add: true, floor: null }); sfx('bite', T.x + 20); land(hits[i], i); await wait(150); F.f = 3; await back(F, 220); }
     },
     /* Trep winds up like a spring and bores in, turning all the while */
     async spin(F, hits, land) {
-      await frames(F, 'wind', [0, 1, 2], 90); F.sx = .9; F.sy = 1.12; await wait(90); setA(F, 'spin', 22); F.ghost = 1; puffs(F.x + 14, 3 - F.d, 6); await tween(230, k => near(F, k, F.home, T.home + F.L.reach, 4), 'in'); F.y = 0; F.ghost = 0;
-      for (let i = 0; i < hits.length; i++) { for (let j = 0; j < 3; j++) { burst(T.x + 22, rand(22, 44), 4, { k: 2, c: C.spark, v: 150, dir: rand(1.6, 4.2), arc: .5, g: 200, s: 3, s1: .5, life: .35, add: true }); F.x = T.home + F.L.reach + rand(-2, 2); shake(1.4); await wait(38); } land(hits[i], i); await wait(130); }
+      await frames(F, 'wind', [0, 1, 2], 90); F.sx = .9; F.sy = 1.12; await wait(90); setA(F, 'spin', 22); F.ghost = 1; sfx('spin', F.x); puffs(F.x + 14, 3 - F.d, 6); await tween(230, k => near(F, k, F.home, T.home + F.L.reach, 4), 'in'); F.y = 0; F.ghost = 0;
+      for (let i = 0; i < hits.length; i++) { for (let j = 0; j < 3; j++) { burst(T.x + 22, rand(22, 44), 4, { k: 2, c: C.spark, v: 150, dir: rand(1.6, 4.2), arc: .5, g: 200, s: 3, s1: .5, life: .35, add: true }); F.x = T.home + F.L.reach + rand(-2, 2); shake(1.4); await wait(38); } if (i) sfx('spin', F.x); land(hits[i], i); await wait(130); }
       pose(F, 'bite', 3); await back(F, 260);
     },
     /* Fuso stretches out both arms, and whoever is beside it takes hold: the tartar runs from hand to hand */
     async link(F, hits, land, m, tartar, n) {
-      pose(F, 'link', 0); await wait(120); F.f = 1; await wait(130); F.f = 2; const all = on(), y = g => 36 * g.k - g.d; sparkle(F.x, y(F));
+      pose(F, 'link', 0); await wait(120); F.f = 1; await wait(130); F.f = 2; const all = on(), y = g => 36 * g.k - g.d; sfx('link', F.x); sparkle(F.x, y(F));
       for (const g of all) if (g !== F) { for (let i = 0; i <= 10; i++) bit({ k: 0, x: lerp(F.x, g.x, i / 10), y: lerp(y(F), y(g), i / 10) + Math.sin(i / 10 * PI) * 12, s: 1.8, life: .3 + i * .05, c: C.gold, z: 95, add: true }); sparkle(g.x, y(g)); g.sx = 1.08; g.sy = .94; }
-      await wait(200); setPlates(n, tartar, true); shake(3); for (const g of all) ring(g.x, y(g), C.rock[2], 48 * g.k, .4); await wait(180);
+      await wait(200); setPlates(n, tartar, true); sfx('grow', F.x); shake(3); for (const g of all) ring(g.x, y(g), C.rock[2], 48 * g.k, .4); await wait(180);
       if (hits.length) await WAYS.dart(F, hits, land);
     },
     /* one fist after the other, round and round */
     async swing(F, hits, land) {
       await frames(F, 'wind', [0, 1], 90); F.ghost = 1; await tween(150, k => near(F, k, F.home, T.home + F.L.reach - 8, 8), 'in'); F.ghost = 0;
-      for (let i = 0; i < hits.length; i++) { const up = i % 2; await frames(F, 'swing', up ? [2] : [0], 95); F.f = up ? 3 : 1; slash(T.x + 22, up ? 28 : 46, up ? -2.4 : 2.5, C.gold, 36, .24, up ? -1 : 1); land(hits[i], i); await wait(140); } await back(F);
+      for (let i = 0; i < hits.length; i++) { const up = i % 2; await frames(F, 'swing', up ? [2] : [0], 95); F.f = up ? 3 : 1; sfx('bite', T.x + 20); slash(T.x + 22, up ? 28 : 46, up ? -2.4 : 2.5, C.gold, 36, .24, up ? -1 : 1); land(hits[i], i); await wait(140); } await back(F);
     },
-    async poke(F, hits, land) { for (let i = 0; i < hits.length; i++) { await frames(F, 'wind', [0, 1], 110); await tween(190, k => near(F, k, F.home, T.home + F.L.reach + 14, 7)); pose(F, 'poke', 0); await wait(80); F.f = 1; slash(T.x + 26, 26, PI, C.white, 24, .18); land(hits[i], i); await wait(140); F.f = 2; await wait(60); await back(F, 260); } },
+    async poke(F, hits, land) { for (let i = 0; i < hits.length; i++) { await frames(F, 'wind', [0, 1], 110); await tween(190, k => near(F, k, F.home, T.home + F.L.reach + 14, 7)); pose(F, 'poke', 0); await wait(80); F.f = 1; sfx('bite', T.x + 20); slash(T.x + 26, 26, PI, C.white, 24, .18); land(hits[i], i); await wait(140); F.f = 2; await wait(60); await back(F, 260); } },
     /* Old Calculus walks: two steps the whole burrow feels, and a fist like a paving stone */
-    async stomp(F, to) { const a = F.x, d = F.d; for (let i = 1; i < 3; i++) { await tween(210, k => { F.x = lerp(a, to, (i - 1 + k) / 2); F.y = Math.sin(k * PI) * 5; }); F.y = 0; shake(4); puffs(F.x, 2 - d, 6, { w: 44 }); F.sx = 1.05; F.sy = .95; await wait(50); } },
+    async stomp(F, to) { const a = F.x, d = F.d; for (let i = 1; i < 3; i++) { await tween(210, k => { F.x = lerp(a, to, (i - 1 + k) / 2); F.y = Math.sin(k * PI) * 5; }); F.y = 0; sfx('stomp', F.x); shake(4); puffs(F.x, 2 - d, 6, { w: 44 }); F.sx = 1.05; F.sy = .95; await wait(50); } },
     async slam(F, hits, land) {
-      for (let i = 0; i < hits.length; i++) { await WAYS.stomp(F, T.home + F.L.reach); await frames(F, 'wind', [0, 1, 2], 80); await wait(90); pose(F, 'slam', 0); await wait(50); F.f = 1; shake(9); w.punch = Math.max(w.punch, .05); puffs(T.x + 20, 2, 12, { w: 34 }); burst(T.x + 20, 6, 10, { c: C.rock, v: 140, up: 90, s: 2.2, spin: true, life: .8 }); land(hits[i], i, true); await wait(230); F.f = 2; await back(F, 420); shake(2); }
+      for (let i = 0; i < hits.length; i++) { await WAYS.stomp(F, T.home + F.L.reach); await frames(F, 'wind', [0, 1, 2], 80); await wait(90); pose(F, 'slam', 0); await wait(50); F.f = 1; sfx('slam', T.x + 20); shake(9); w.punch = Math.max(w.punch, .05); puffs(T.x + 20, 2, 12, { w: 34 }); burst(T.x + 20, 6, 10, { c: C.rock, v: 140, up: 90, s: 2.2, spin: true, life: .8 }); land(hits[i], i, true); await wait(230); F.f = 2; await back(F, 420); shake(2); }
     },
     async grind(F, hits, land) {
-      await WAYS.stomp(F, T.home + F.L.reach - 6); for (let i = 0; i < hits.length; i++) { pose(F, 'grind', i % 2 * 2); await wait(110); F.f = i % 2 * 2 + 1; for (let j = 0; j < 3; j++) { burst(T.x + 22, 26, 4, { c: C.rock, v: 110, up: 40, s: 1.8, spin: true, life: .6 }); shake(2.4); await wait(40); } land(hits[i], i); await wait(130); } await back(F, 420);
+      await WAYS.stomp(F, T.home + F.L.reach - 6); for (let i = 0; i < hits.length; i++) { pose(F, 'grind', i % 2 * 2); await wait(110); sfx('rock', T.x + 20); F.f = i % 2 * 2 + 1; for (let j = 0; j < 3; j++) { burst(T.x + 22, 26, 4, { c: C.rock, v: 110, up: 40, s: 1.8, spin: true, life: .6 }); shake(2.4); await wait(40); } land(hits[i], i); await wait(130); } await back(F, 420);
     },
     /* both fists over his head, then the ground: what was loose in the roof comes down on Timmy */
     async rocks(F, hits, land) {
-      await frames(F, 'heave', [0, 1, 1], 130); await wait(160); F.f = 2; shake(10); w.punch = Math.max(w.punch, .06); puffs(F.x, 3 - F.d, 16, { w: 60 }); ring(F.x, 8 - F.d, C.rock[2], 90, .5); await wait(130); F.f = 3;
+      await frames(F, 'heave', [0, 1, 1], 130); await wait(160); F.f = 2; sfx('slam', F.x); shake(10); w.punch = Math.max(w.punch, .06); puffs(F.x, 3 - F.d, 16, { w: 60 }); ring(F.x, 8 - F.d, C.rock[2], 90, .5); await wait(130); F.f = 3;
       for (let j = 0; j < 7; j++) falling.push({ x: T.home + (j - 3) * 11 + rand(-3, 3), y: 190 + rand(0, 90), v: 0, r: rand(0, 6), vr: rand(-6, 6), f: j % 5, s: j === 3 ? 1.5 : rand(.7, 1.1) });
-      await wait(430); for (let i = 0; i < hits.length; i++) { shake(8); puffs(T.x, 2, 14, { w: 40 }); land(hits[i], i, true); await wait(260); }
+      sfx('rocks', T.x, 250); await wait(430); for (let i = 0; i < hits.length; i++) { shake(8); puffs(T.x, 2, 14, { w: 40 }); land(hits[i], i, true); await wait(260); }
     },
     /* the whole raft goes over on one side, and the water comes in */
     async rock(F, hits, land) {
-      on().forEach(g => setA(g, 'roar', 14)); await tween(620, k => { place.tilt(Math.sin(k * PI * 2) * .07 * (1 - k * .3)); }, 'lin'); place.tilt(0); shake(6); for (let i = 0; i < 26; i++) bit({ k: 7, x: -30 + rand(-10, 20), y: rand(4, 30), vx: rand(-150, -50), vy: rand(40, 130), g: 260, s: rand(1.6, 3.2), life: rand(.5, .9), c: pick([hex('#cd9dbb'), hex('#eccbd4'), C.white]), z: 90 }); await wait(200); hits.forEach((h, i) => land(h, i, true)); await wait(260); on().forEach(rest);
+      on().forEach(g => setA(g, 'roar', 14)); await tween(620, k => { place.tilt(Math.sin(k * PI * 2) * .07 * (1 - k * .3)); }, 'lin'); place.tilt(0); sfx('splash', T.x); shake(6); for (let i = 0; i < 26; i++) bit({ k: 7, x: -30 + rand(-10, 20), y: rand(4, 30), vx: rand(-150, -50), vy: rand(40, 130), g: 260, s: rand(1.6, 3.2), life: rand(.5, .9), c: pick([hex('#cd9dbb'), hex('#eccbd4'), C.white]), z: 90 }); await wait(200); hits.forEach((h, i) => land(h, i, true)); await wait(260); on().forEach(rest);
     },
   };
   const sparkle = (x, y) => burst(x, y, 8, { k: 2, c: C.spark, v: 60, g: 0, s: 4, s1: .5, life: .5, add: true, floor: null, z: 95 });
   async function foeMove(n, m, hits, onHit, tartar) {
     const F = G[n], z = F.z, own = (F.L.moves || {})[m.id], way = !m.dmg && !hits.length ? 'sleep' : own || (m.id === 'spit' ? 'spit' : m.tartar ? 'harden' : m.big || m.id === 'chomp' ? 'chomp' : 'bite');
-    if (F.numb) F.numb = 0; F.z = Math.max(z, 40); await WAYS[way](F, hits, (h, i, big) => { onHit(h, i); hurtTim(h, big); }, m, tartar, n);
+    if (way !== 'sleep') says(F, m.big); if (F.numb) F.numb = 0; F.z = Math.max(z, 40); await WAYS[way](F, hits, (h, i, big) => { onHit(h, i); hurtTim(h, big); }, m, tartar, n);
     F.x = F.home; F.d = F.floor; F.z = z; rest(F); setPlates(n, tartar); await wait(on().length > 1 ? 80 : 140);
   }
-  async function rage(i, n) { const F = G[i]; setA(F, 'roar', 16); for (let j = 0; j < 6; j++) { shake(5); ring(F.x, 44 * F.k, C.hot[0], 90 * F.k, .4); for (const s of [-1, 1]) burst(F.x + s * 34 * F.k, 78 * F.k, 5, { k: 5, c: C.snow, v: 60, dir: PI / 2 + s * .6 * -1, arc: .4, g: -30, dr: 1.6, s: 3, s1: 7, life: .7, floor: null }); if (j === 2) { F.rage = true; F.flash = 1; w.flash = .35; w.flashC = [1, .45, .3]; w.punch = .08; setPlates(i, n, true); } await wait(120); } rest(F); }
+  async function rage(i, n) { const F = G[i]; says(F, true); setA(F, 'roar', 16); for (let j = 0; j < 6; j++) { shake(5); ring(F.x, 44 * F.k, C.hot[0], 90 * F.k, .4); for (const s of [-1, 1]) burst(F.x + s * 34 * F.k, 78 * F.k, 5, { k: 5, c: C.snow, v: 60, dir: PI / 2 + s * .6 * -1, arc: .4, g: -30, dr: 1.6, s: 3, s1: 7, life: .7, floor: null }); if (j === 2) { F.rage = true; F.flash = 1; w.flash = .35; w.flashC = [1, .45, .3]; w.punch = .08; setPlates(i, n, true); } await wait(120); } rest(F); }
   const hearts = (F, n = 3) => burst(F.x, 24 - F.d, n, { k: 8, c: [C.coral, hex('#ffc7b5')], v: 22, up: 34, g: -8, s: 3.4, life: 1.2, floor: null, z: 95 });
   /* one is beaten: it bursts, and the small thing it was hops away. last: the pocket is clear, and the gums heal */
   async function foeDies(i, last) {
     const F = G[i], q = F.k; F.numb = F.dose = 0; F.plates = 0; pose(F, 'die', 0); w.punch = .06; const n = last ? 12 : 7;
     for (let j = 0; j < n; j++) { F.f = Math.min(3, j * 4 / n | 0); F.flash = j % 2 ? .8 : 0; F.sx = 1 + j * .016 + (j % 2) * .05; F.sy = 1 + j * .012; shake(2 + j * .3); burst(F.x + rand(-36, 36) * q, rand(16, 76) * q - F.d, 3, { k: 1, c: C.white, v: 10, g: 0, s: 6 * q, s1: 14 * q, life: .3, add: true, floor: null, z: 90 }); await wait(last ? 78 : 56); }
-    F.baby = true; F.rage = false; F.sx = F.sy = 1; F.flash = 0; w.flash = last ? .85 : .3; w.flashC = [1, .98, .86]; shake(last ? 10 : 6); w.ab = last ? 3 : 1.6; ring(F.x, 44 * q, C.white, last ? 130 : 70, last ? .7 : .45); ring(F.x, 44 * q, F.L.goo[2], last ? 90 : 50, .5); burst(F.x, 44 * q, last ? 70 : 30, { k: 7, c: F.L.goo, v: last ? 260 : 180, up: 90, s: 3.2 * q, life: last ? 1.3 : .9 }); burst(F.x, 44 * q, last ? 24 : 10, { k: 2, c: C.spark, v: 220, g: 60, s: 6, s1: .6, life: .8, add: true, floor: null }); setA(F, 'baby', 4);
+    sfx('poof', F.x); F.baby = true; F.rage = false; F.sx = F.sy = 1; F.flash = 0; w.flash = last ? .85 : .3; w.flashC = [1, .98, .86]; shake(last ? 10 : 6); w.ab = last ? 3 : 1.6; ring(F.x, 44 * q, C.white, last ? 130 : 70, last ? .7 : .45); ring(F.x, 44 * q, F.L.goo[2], last ? 90 : 50, .5); burst(F.x, 44 * q, last ? 70 : 30, { k: 7, c: F.L.goo, v: last ? 260 : 180, up: 90, s: 3.2 * q, life: last ? 1.3 : .9 }); burst(F.x, 44 * q, last ? 24 : 10, { k: 2, c: C.spark, v: 220, g: 60, s: 6, s1: .6, life: .8, add: true, floor: null }); setA(F, 'baby', 4);
     if (!last) { sulk(F); hop(F, F.x + 30, 300, 14).then(() => hop(F, F.x + 50, 340, 16)).then(() => hop(F, F.x + 70, 380, 16)).then(() => { F.on = false; }); return wait(260); }
     healTo = 1; place.cleared(); await wait(500); setA(T, 'bye', 8); await wait(260); for (let j = 0; j < 2; j++) { hearts(F); cheer(2); await hop(F, F.x, 320, 12); } for (const d of [30, 34, 40]) await hop(F, F.x + d, 330, 16); hop(F, F.x + 60, 420, 18).then(() => { if (F.baby) F.on = false; }); await wait(320);
   }
@@ -399,15 +402,15 @@ module.exports = function burrow(w) {
   function sulk(F) { if (!w.raft) return; on().forEach(g => { if (g === F) return; g.sulky = true; g.flash = .6; g.sx = 1.1; g.sy = .9; burst(g.x, 88 * g.k - g.d, 4, { k: 5, c: C.snow, v: 40, up: 20, g: -30, dr: 1.6, s: 2.4, s1: 5, life: .8, floor: null, z: 90 }); rest(g); }); }
   /* one makes friends: it shrinks to what it was, comes over, and goes home happy */
   async function befriend(i, last) {
-    const F = G[i]; F.numb = F.dose = F.plates = 0; F.flash = 1; ring(F.x, 30, C.coral, 60, .5); w.flash = .25; w.flashC = [1, .85, .8]; await wait(160); F.baby = true; F.rage = false; F.sx = F.sy = 1; setA(F, 'baby', 4); hearts(F, 6); await wait(260); setA(T, 'bye', 8); for (const to of [lerp(F.home, T.home + 34, .5), T.home + 34]) await hop(F, to, 320, 16); hearts(F, 8); cheer(3); await hop(F, F.x, 340, 14); if (last) { healTo = 1; place.cleared(); } else sulk(F);
+    const F = G[i]; F.numb = F.dose = F.plates = 0; F.flash = 1; ring(F.x, 30, C.coral, 60, .5); w.flash = .25; w.flashC = [1, .85, .8]; await wait(160); sfx('poof', F.x); F.baby = true; F.rage = false; F.sx = F.sy = 1; setA(F, 'baby', 4); hearts(F, 6); await wait(260); setA(T, 'bye', 8); for (const to of [lerp(F.home, T.home + 34, .5), T.home + 34]) await hop(F, to, 320, 16); hearts(F, 8); cheer(3); await hop(F, F.x, 340, 14); if (last) { healTo = 1; place.cleared(); } else sulk(F);
     (async () => { while (F.baby && F.x < 190) await hop(F, F.x + 42, 320, 16); F.on = false; })(); await wait(last ? 700 : 300); rest(T);
   }
   /* one leaves by itself, with what it took */
-  async function slipAway(i) { const F = G[i]; F.plates = 0; for (const d of [40, 50, 60]) { await hop(F, F.x + d, 230, 20); } F.on = false; }
-  async function timmyFalls() { T.shieldTo = 0; pose(T, 'fall', 0); T.flash = 1; await tween(400, k => { T.y = Math.sin(k * PI) * 24; T.x = T.home - k * 14; }, 'lin'); T.y = 0; T.f = 1; shake(4); puffs(T.x, 3, 10, { w: 20 }); await wait(240); T.f = 2; await wait(260); setA(T, 'nap', 3); await wait(700); }
-  function cheer(n = 1) { if (T.set === 'idle' || T.set === 'bye' || T.set === 'dam') { if (T.set !== 'bye') { pose(T, 'cheer', 0); later(() => { if (T.set === 'cheer') T.f = 1; }, 90 / w.pace); tween(430, k => { T.y = Math.sin(clamp(k * 1.3 - .3, 0, 1) * PI) * 15; }, 'lin').then(() => { T.y = 0; T.sx = 1.1; T.sy = .9; if (T.set === 'cheer') { T.f = 2; later(() => { if (T.set === 'cheer') rest(T); }, 260 / w.pace); } }); } } burst(T.x, 60, 5 + Math.min(10, n * 2), { k: 2, c: C.spark, v: 90, up: 50, g: 90, s: 5, s1: .6, life: .9, add: true, floor: null }); if (n > 1) ring(T.x, 34, C.gold, 40, .4); }
+  async function slipAway(i) { const F = G[i]; says(F); F.plates = 0; for (const d of [40, 50, 60]) { await hop(F, F.x + d, 230, 20); } F.on = false; }
+  async function timmyFalls() { sfx('fall', T.x); T.shieldTo = 0; pose(T, 'fall', 0); T.flash = 1; await tween(400, k => { T.y = Math.sin(k * PI) * 24; T.x = T.home - k * 14; }, 'lin'); T.y = 0; T.f = 1; shake(4); puffs(T.x, 3, 10, { w: 20 }); await wait(240); T.f = 2; await wait(260); setA(T, 'nap', 3); await wait(700); }
+  function cheer(n = 1) { if (n > 1) sfx('cheer', T.x, 160); if (T.set === 'idle' || T.set === 'bye' || T.set === 'dam') { if (T.set !== 'bye') { pose(T, 'cheer', 0); later(() => { if (T.set === 'cheer') T.f = 1; }, 90 / w.pace); tween(430, k => { T.y = Math.sin(clamp(k * 1.3 - .3, 0, 1) * PI) * 15; }, 'lin').then(() => { T.y = 0; T.sx = 1.1; T.sy = .9; if (T.set === 'cheer') { T.f = 2; later(() => { if (T.set === 'cheer') rest(T); }, 260 / w.pace); } }); } } burst(T.x, 60, 5 + Math.min(10, n * 2), { k: 2, c: C.spark, v: 90, up: 50, g: 90, s: 5, s1: .6, life: .9, add: true, floor: null }); if (n > 1) ring(T.x, 34, C.gold, 40, .4); }
   function flinch() { pose(T, 'hurt', 1); tween(340, k => { T.x = T.home + Math.sin(k * 30) * 2 * (1 - k); }).then(() => { T.x = T.home; if (T.set === 'hurt') rest(T); }); }
-  function roarSmall() { on().forEach(F => { setA(F, 'roar', 16); later(() => { if (F.set === 'roar') rest(F); }, 520 / w.pace); }); shake(2); }
+  function roarSmall() { const g = pick(on()); if (g) says(g, false, 350); on().forEach(F => { setA(F, 'roar', 16); later(() => { if (F.set === 'roar') rest(F); }, 520 / w.pace); }); shake(2); }
   const wide = g => g.L.plates || [g.k, g.k];      // how far apart its plates of tartar sit
   function setPlates(at, n, pop) { const F = G[at]; if (!F) return; const was = F.plates; F.plates = n <= 0 ? 0 : clamp(Math.ceil(n / 3), 1, 8); for (let i = was; i < F.plates; i++) F.kick[i] = 1; if (pop && F.plates < was) for (let i = F.plates; i < was; i++) burst(F.x + ROCKS[i][0] * wide(F)[0], ROCKS[i][1] * wide(F)[1] - F.d, 9, { c: C.rock, v: 120, up: 60, s: 2.6, spin: true, life: .9 }); }
   /* an empty burrow, with Timmy in it */
@@ -418,20 +421,20 @@ module.exports = function burrow(w) {
     w.span = n === 1 ? null : n === 2 ? { more: 6, x: 14 } : n === 3 ? { more: 36, x: 27 } : { more: 44, x: 30 }; w.home();
   }
   /* a germ that wasn't there when the fight began */
-  function join(id, by) { const g = germ(id, { ...NEAR, x: clamp(G[by].home + 44, 30, 122) }); G.push(g); rest(g); g.flash = 1; ring(g.x, 30, C.white, 50, .4); }
+  function join(id, by) { const g = germ(id, { ...NEAR, x: clamp(G[by].home + 44, 30, 122) }); G.push(g); rest(g); g.flash = 1; says(g); ring(g.x, 30, C.white, 50, .4); }
   /* a fight picked up in the middle: a germ as it was left */
   function carry(i, rage, numb) { const F = G[i]; F.rage = rage; F.numb = numb ? 1 : 0; rest(F); }
-  async function runIn() { T.x = -210; setA(T, 'run', 13); V.tx = -30; await tween(880, k => { T.x = lerp(-210, T.home, k); if (Math.random() < .3) puffs(T.x - 8, 2, 1, { s: 2.4, s1: 4.5 }); }, 'lin'); rest(T); }
+  async function runIn() { T.x = -210; setA(T, 'run', 13); steps(880, 6); V.tx = -30; await tween(880, k => { T.x = lerp(-210, T.home, k); if (Math.random() < .3) puffs(T.x - 8, 2, 1, { s: 2.4, s1: 4.5 }); }, 'lin'); rest(T); }
   async function enter(list) {
     reset(); cast(list); const come = G.filter(g => g.on); if (w.raft) return aboard(come); come.forEach(g => { g.y = 210; }); await runIn(); await wait(80); w.home();
-    for (const F of come) { const q = F.k; pose(F, 'bite', 0); await tween(q < 1 ? 230 : 300, k => { F.y = 210 * (1 - k); }, 'in'); F.y = 0; F.f = 2; F.sx = 1.28; F.sy = .7; shake(11 * q); w.punch = .07 * q; w.flash = .12 * q; puffs(F.x, 3 - F.d, 22 * q, { w: 54 * q, v: 70, s: 5, s1: 10 }); burst(F.x, 3 - F.d, 16 * q, { c: C.rock, v: 130, up: 90, s: 2, spin: true }); if (F === come[0]) hop(T, T.home, 240, 10); await wait(q < 1 ? 110 : 240); setA(F, 'roar', 16); ring(F.x, 46 * q, F.L.goo[2], 100 * q, .5); shake(3); if (F === come.at(-1)) await wait(520); }
+    for (const F of come) { const q = F.k; pose(F, 'bite', 0); await tween(q < 1 ? 230 : 300, k => { F.y = 210 * (1 - k); }, 'in'); F.y = 0; F.f = 2; sfx(q < 1 ? 'land' : 'stomp', F.x); F.sx = 1.28; F.sy = .7; shake(11 * q); w.punch = .07 * q; w.flash = .12 * q; puffs(F.x, 3 - F.d, 22 * q, { w: 54 * q, v: 70, s: 5, s1: 10 }); burst(F.x, 3 - F.d, 16 * q, { c: C.rock, v: 130, up: 90, s: 2, spin: true }); if (F === come[0]) hop(T, T.home, 240, 10); await wait(q < 1 ? 110 : 240); setA(F, 'roar', 16); says(F, F === come.at(-1) && q >= 1); ring(F.x, 46 * q, F.L.goo[2], 100 * q, .5); shake(3); if (F === come.at(-1)) await wait(520); }
     come.forEach(rest);
   }
   /* the Red Complex comes in by water, all of it at once */
   async function aboard(come) {
     const R = w.raft, off = d => { R.dx = d; come.forEach(g => { g.x = g.home + d; }); }; off(270); await runIn(); w.home();
-    await tween(1500, k => { off(270 * (1 - k)); if (Math.random() < .3) puffs(R.x + R.dx - 100, -8, 1, { c: [hex('#cd9dbb'), hex('#eccbd4')], s: 2 }); }, 'out'); off(0); shake(5); w.punch = .05; for (let i = 0; i < 18; i++) bit({ k: 7, x: -34 + rand(-14, 10), y: rand(-4, 6), vx: rand(-110, -20), vy: rand(50, 120), g: 260, s: rand(1.4, 2.8), life: rand(.5, .8), c: pick([hex('#cd9dbb'), hex('#eccbd4'), C.white]), z: 90 }); hop(T, T.home, 240, 10); await wait(200);
-    for (const g of [...come].reverse()) { setA(g, 'roar', 14); ring(g.x, 46 * g.k - g.d, g.L.goo[2], 90 * g.k, .45); shake(g.k < 1 ? 2 : 5); await wait(g.k < 1 ? 220 : 520); } come.forEach(rest);
+    await tween(1500, k => { off(270 * (1 - k)); if (Math.random() < .3) puffs(R.x + R.dx - 100, -8, 1, { c: [hex('#cd9dbb'), hex('#eccbd4')], s: 2 }); }, 'out'); off(0); sfx('splash', 0); shake(5); w.punch = .05; for (let i = 0; i < 18; i++) bit({ k: 7, x: -34 + rand(-14, 10), y: rand(-4, 6), vx: rand(-110, -20), vy: rand(50, 120), g: 260, s: rand(1.4, 2.8), life: rand(.5, .8), c: pick([hex('#cd9dbb'), hex('#eccbd4'), C.white]), z: 90 }); hop(T, T.home, 240, 10); await wait(200);
+    for (const g of [...come].reverse()) { setA(g, 'roar', 14); says(g, g.k >= 1); ring(g.x, 46 * g.k - g.d, g.L.goo[2], 90 * g.k, .45); shake(g.k < 1 ? 2 : 5); await wait(g.k < 1 ? 220 : 520); } come.forEach(rest);
   }
 
   /* ---------- the quiet stops ---------- */
@@ -439,10 +442,10 @@ module.exports = function burrow(w) {
   /* Timmy comes to a stop with someone at it, or to a fork with nobody */
   async function arrive(who, fast) { reset(); prop = who ? { who, ...PROPS[who], t: rand(0, 4), hop: 0 } : null; w.home(); if (fast) return; await runIn(); w.home(); if (prop) { tween(300, k => { prop && (prop.hop = Math.sin(k * PI) * 5); }); cheer(1); } await wait(120); }
   /* a sleep by the fire */
-  async function sleep() { const at = T.home + 18; setA(T, 'run', 12); await tween(260, k => { T.x = lerp(T.home, at, k); }, 'lin'); setA(T, 'nap', 3); w.flash = .5; w.flashC = [.1, .06, .16]; await wait(1100); burst(T.x, 30, 14, { k: 2, c: C.mint, v: 40, up: 40, g: -30, s: 4, s1: .5, life: .9, add: true, floor: null, z: 90 }); await wait(200); const a = T.x; cheer(2); await tween(300, k => { T.x = lerp(a, T.home, k); }); await wait(200); }
+  async function sleep() { const at = T.home + 18; setA(T, 'run', 12); await tween(260, k => { T.x = lerp(T.home, at, k); }, 'lin'); setA(T, 'nap', 3); sfx('snore', T.x, 120); w.flash = .5; w.flashC = [.1, .06, .16]; await wait(1100); burst(T.x, 30, 14, { k: 2, c: C.mint, v: 40, up: 40, g: -30, s: 4, s1: .5, life: .9, add: true, floor: null, z: 90 }); await wait(200); const a = T.x; cheer(2); await tween(300, k => { T.x = lerp(a, T.home, k); }); await wait(200); }
   /* something is his now: it shines over his head */
   async function got() { cheer(3); glow(T.x, 74, C.gold, 46, .5); ring(T.x, 74, C.gold, 40, .45); await wait(420); }
-  async function goOn() { T.shieldTo = 0; const a = T.x; setA(T, 'run', 14); await tween(620, k => { T.x = lerp(a, 190, k * k); if (Math.random() < .35) puffs(T.x - 8, 2, 1, { s: 2.4, s1: 4.5 }); }, 'lin'); w.flash = .7; w.flashC = [.08, .04, .1]; }
+  async function goOn() { T.shieldTo = 0; steps(620, 5); const a = T.x; setA(T, 'run', 14); await tween(620, k => { T.x = lerp(a, 190, k * k); if (Math.random() < .35) puffs(T.x - 8, 2, 1, { s: 2.4, s1: 4.5 }); }, 'lin'); w.flash = .7; w.flashC = [.08, .04, .1]; }
 
   /* ---------- the burrow ---------- */
   const LAMPS = [[-128, 98], [-24, 112], [104, 104], [206, 96], [-236, 92], [306, 104]], MOTES = Array.from({ length: 54 }, () => ({ x: rand(-300, 300), y: rand(4, 170), z: rand(.6, 1.3), p: rand(0, TAU), v: rand(3, 9), w: Math.random() < .28 }));
@@ -487,7 +490,7 @@ module.exports = function burrow(w) {
   /* what the camera leans on: Timmy and whoever is nearest him */
   const middle = () => (T.x + (on()[0] || prop || { x: 56 }).x) / 2 + 14;
   return { dress, middle, api: { reset, enter, carry, join, attack, throwTool: (id, to, onLand) => throwTool(id, G[to[0]], onLand, false, to.map(i => G[i])), guard, gleam, beam, cut, foeMove, rage, foeDies, befriend, slipAway, timmyFalls, setPlates, foePos, timPos, poison, cheer, flinch, roarSmall, arrive, sleep, got, goOn,
-    block(on) { T.shieldTo = on ? 1 : 0; if (T.set === 'idle' || T.set === 'dam') rest(T); }, dose(i, n) { G[i].dose = n; }, aim(i) { aimed = i; }, here: () => prop && prop.who, bloom: place.cleared, propPos: h => ({ x: prop ? prop.x : 56, y: h * 24 }), look: LOOK.of, well: place.well, bleed: place.bleed }, drawFight };
+    block(on) { T.shieldTo = on ? 1 : 0; if (T.set === 'idle' || T.set === 'dam') rest(T); }, dose(i, n) { G[i].dose = n; }, aim(i) { aimed = i; }, here: () => prop && prop.who, bloom: place.cleared, propPos: h => ({ x: prop ? prop.x : 56, y: h * 24 }), look: LOOK.of, way: wayOf, grumble: i => says(G[i]), well: place.well, bleed: place.bleed }, drawFight };
 };
 });
 /* ---- world/clinic.js ---- */
@@ -520,7 +523,7 @@ module.exports = function clinic(w) {
     let p = P(0, 0, 0); w.E.spr('yard', 0, p[0], p[1], p[2]); for (const id of ['op', 'wait', ...built]) { const r = ROOM[id], up = rising && rising.id === id ? rising : null; p = P(r[1], up ? up.y : 0, r[2]); w.E.spr(r[0], 0, p[0], p[1], p[2], up ? { show: up.k, flash: up.flash, free: true } : null); for (const l of PLIGHT[id]) { const q = P(l[0], l[1], l[2]), k = up ? up.k * up.k : 1; w.E.light(q[0], q[1], q[2], l[3], l[4] * k * (l[7] ? fk() : 1), l[5], l[6] * k); } }
     for (const [x, z] of POSTS) { const q = P(x, 33, z); w.E.light(q[0], q[1], q[2] + 6, 92, .95, C.warm, .26); } if (zap > 0) { const q = P(192, 26, 44); w.E.light(q[0], q[1], q[2], 90, zap, C.cool, zap * .5); }
     const who = (n, f, look, k) => { const back = f.dir > 1, a = w.E.SPR[n].a[FR[f.set][back ? 1 : 0]] || w.E.SPR[n].a.idleF, fps = f.set === 'walk' ? 9 : f.set === 'work' ? 5 : f.set === 'wave' ? 6 : 1.4, q = P(f.x, f.y, f.z), fr = a[0] + Math.floor((w.time + (f.p || 0)) * fps) % a[1]; w.E.spr(n, fr, q[0], q[1], q[2] + 1.5, { sx: f.dir % 2 && f.set !== 'lie' ? -1 : 1, map: look, bias: .06, flash: k }); if (f.set !== 'lie' && f.set !== 'sit') { const s = P(f.x, 0, f.z); w.E.shadow(s[0], s[1], s[2], 8); } };
-    for (const f of folks) if (f.on && (!f.room || f.room === 'wait' || built.includes(f.room)) && !(rising && rising.id === f.room)) who(f.n, f, f.look, 0); who('tims', PT, null, 0); p = P(24, 0, 137); w.E.spr('cat', Math.floor(w.time * 1.6) % 4, p[0], p[1], p[2] + 1);
+    for (const f of folks) if (f.on && (!f.room || f.room === 'wait' || built.includes(f.room)) && !(rising && rising.id === f.room)) who(f.n, f, f.look, 0); who('tims', PT, null, 0); p = P(24, 0, 137); w.E.spr('cat', Math.floor(w.time * 1.6) % 4, p[0], p[1], p[2] + 1); if (Math.random() < dt / 24) w.sfx('cat');
     if (Math.random() < dt * 3.2) { const q = iso(3, 62, 128); bit({ k: 5, x: q[0], y: -q[1], vx: rand(3, 9), vy: 15, s: 2.2, s1: 7, life: 2.4, c: hex('#aebbe0'), z: 300, a: .55 }); }
     for (const f of FLAKES) { const x = (f[0] * w.E.vw + w.time * 7 * f[2] + Math.sin(w.time + f[3]) * 5 + V.ax) % w.E.vw, y = (f[1] * w.E.vh + w.time * 17 * f[2]) % w.E.vh; w.E.fx(0, x, y, 900, f[2] > 1.15 ? 1 : .5, f[2] > 1.15 ? 1 : .5, 0, 0, C.white, f[2] > 1 ? .75 : .45, false); }
     drawBits(b => V.ax - V.x + b.x + V.jx, b => V.ay + V.y - b.y + V.jy); const c = P(100, 0, 100);
@@ -557,6 +560,8 @@ module.exports = async function open(o) {
   w.later = (f, ms) => { const t = setTimeout(() => { timers.delete(t); if (!closed) f(); }, ms); timers.add(t); };
   w.stop = ms => { w.stopT = Math.max(w.stopT, calm ? 0 : ms); };
   w.shake = k => { w.shakeK = Math.max(w.shakeK, calm ? 0 : k); };
+  /* a sound from somewhere in the scene, `late` milliseconds from now: onsound is the page's (main.js) */
+  w.sfx = (name, x = V.x, late = 0) => { if (api.onsound && !closed) api.onsound(name, clamp((x - V.x) / 170, -1, 1), late / 1000 / w.pace); };
   w.home = home;
   Object.assign(w, sparks(w));
 
@@ -607,7 +612,7 @@ module.exports = async function open(o) {
   const B = burrow(w), K = clinic(w);
   const api = {
     art, ...B.api,
-    showRooms: K.showRooms, build: K.build, wait: w.wait, later: w.later, onresize: null,
+    showRooms: K.showRooms, build: K.build, wait: w.wait, later: w.later, onresize: null, onsound: null,
     project: p => view(p), settle: p => view(p, true), free(r) { w.area = r; },
     scene(m) { if (m === mode) return; mode = m; w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
     tick(f) { ticks.push(f); }, setSpeed(s) { w.pace = s; },
@@ -638,80 +643,159 @@ module.exports = async function open(o) {
   return api;
 };
 });
+/* ---- sound/files.js ---- */
+def("sound/files.js", function(module, require){
+/* Generated by tools/pocket/music/render.py (its README.md): every sound file, named by what's in it, and what is where in them.
+   up: they are on the audio site. Until then the game is silent, and doesn't ask about sound. tools/pocket/push.mjs sets it. */
+module.exports = {
+  up: false, base: 'https://smcmurry6-source.github.io/study-hubs-audio/hubs/boards/game/', lead: 0.16,
+  files: {"air-gumwood":["ca599d4a94",91548],"air-practice":["55f3cbca4c",85212],"boss-bed-a":["c24f9953f4",184212],"boss-bed-b":["81ae82b0e7",189108],"boss-bed-c":["41a47f89a7",161784],"boss-bed-d":["d7e3b52d12",168192],"boss-fight-a":["12e46a26e3",113400],"boss-fight-b":["aaf1d526f4",112896],"boss-fight-c":["a75deee48a",112680],"boss-fight-d":["aff0bfc161",112680],"boss-spark-a":["74c21eae6b",106092],"boss-spark-b":["f68bae27bd",113868],"boss-spark-c":["243dda8870",108972],"boss-spark-d":["be8db32410",111096],"boss-tune-a":["6eaa6c84c7",84744],"boss-tune-b":["5e83843b1e",95256],"boss-tune-c":["e306183a7f",82440],"boss-tune-d":["9134761c2f",83196],"evening-bed-a":["ec453bc241",256608],"evening-bed-b":["b925b2beab",276084],"evening-bed-c":["fdbfe48830",276912],"evening-bed-d":["333f28db2a",260136],"evening-tune-a":["b1e574dca6",112932],"evening-tune-b":["91064bc62b",112860],"evening-tune-c":["e768bcea0d",114048],"evening-tune-d":["e116a8bde2",112464],"fx-gumwood":["ea26871d30",270828],"fx":["2a71f498f4",696348],"gumwood-bed-a":["c42c072b1f",181872],"gumwood-bed-b":["ed111ea667",202032],"gumwood-bed-c":["5ff3e311e5",195228],"gumwood-bed-d":["3ca8b6a5c6",187416],"gumwood-fight-a":["e3f9d2c8ba",123264],"gumwood-fight-b":["3bb12018b1",122832],"gumwood-fight-c":["aa56a569f6",123624],"gumwood-fight-d":["bca9bec291",122508],"gumwood-spark-a":["dd7b6ea596",126288],"gumwood-spark-b":["b9353fed80",130320],"gumwood-spark-c":["9cf7866dab",131040],"gumwood-spark-d":["3e10e1e0b7",126252],"gumwood-tune-a":["e51634fb63",92232],"gumwood-tune-b":["d5a8e8dfe1",96804],"gumwood-tune-c":["d4558a5c01",106776],"gumwood-tune-d":["441afd2303",99432],"morning-bed-a":["03144e078a",257580],"morning-bed-b":["59232b81b7",253008],"morning-bed-c":["5b84337912",185220],"morning-bed-d":["2918fd60f2",255780],"morning-tune-a":["f11eddd980",102276],"morning-tune-b":["5d9567f9a4",91836],"morning-tune-c":["9df3d152a8",99432],"morning-tune-d":["dd235026ea",106200],"night-bed-a":["c0c2792a37",157968],"night-bed-b":["94e1ee49dc",183708],"night-bed-c":["d722783f6c",191484],"night-bed-d":["e641c3fa5e",192924],"night-tune-a":["42ec44bbd3",92772],"night-tune-b":["1ed83ac300",105120],"night-tune-c":["87a086b043",100296],"night-tune-d":["c20082284a",93240],"theme-bed-a":["cc9fbc3749",203472],"theme-bed-b":["7c3a5efced",236304],"theme-bed-c":["f109e27ebd",231624],"theme-bed-d":["64ffbec85f",222084],"theme-tune-a":["a93a89390a",113652],"theme-tune-b":["65854ee10a",127944],"theme-tune-c":["6c2ce22866",108144],"theme-tune-d":["572498716f",120564]},
+  songs: {"theme":{"key":0,"seconds":24.0,"form":["a","b","cd","b"],"layers":{"bed":"abcd","tune":"abcd"}},"gumwood":{"key":0,"seconds":20.0,"form":["a","b","cd","b"],"layers":{"bed":"abcd","tune":"abcd","fight":"abcd","spark":"abcd"}},"morning":{"key":2,"seconds":18.46154,"form":["a","b","cd","b"],"layers":{"bed":"abcd","tune":"abcd"}},"evening":{"key":5,"seconds":25.26316,"form":["a","b","cd","b"],"layers":{"bed":"abcd","tune":"abcd"}},"night":{"key":0,"seconds":20.0,"form":["a","b","cd","b"],"layers":{"bed":"abcd","tune":"abcd"}},"boss":{"key":0,"seconds":17.14286,"form":["a","b","cd","b"],"layers":{"bed":"abcd","tune":"abcd","fight":"abcd","spark":"abcd"}}},
+  airs: {"air-gumwood":{"at":0.3,"seconds":22},"air-practice":{"at":0.3,"seconds":20}},
+  click: 0.0502, cues: {
+    'fx': {"room":[0,0.2,1.05,1.34,1.05],"tap":[0,2.48,0.067,2.6373,0.067,2.794,0.066],"pick":[0,2.95,0.116,3.1562,0.116,3.3623,0.116],"lock":[0,3.5688,0.192,3.8512,0.192,4.1327,0.19],"page":[0,4.4124,0.127,4.6294,0.127,4.8469,0.127],"card":[0,5.0642,0.15,5.304,0.152,5.5457,0.149],"deal":[0,5.7851,0.077,5.9525,0.077,6.1198,0.076],"coin":[0,6.2862,0.499,6.8757,0.5,7.4656,0.5],"spend":[0,8.0556,0.41,8.5551,0.421,9.066,0.427],"right":[0.12,9.5834,1.099,10.7723,1.098,11.9603,1.099,13.1497,1.093,14.333,1.096,15.5194,1.098,16.707,1.099,17.8959,1.081],"wrong":[0.12,19.0666,0.798,19.9541,0.798,20.8424,0.798],"scaler":[0.1,21.7301,0.229,22.0493,0.233,22.3718,0.236],"drill":[0.1,22.6975,0.259,23.0468,0.268,23.405,0.259],"bash":[0.1,23.7544,0.295,24.1399,0.296,24.526,0.297],"crit":[0.1,24.9135,0.517,25.5208,0.541,26.1518,0.522],"beam":[0.2,26.7641,0.952,27.806,0.903,28.7992,0.946],"light":[0.1,29.8353,0.556,30.4814,0.576,31.1475,0.585],"floss":[0.1,31.8223,0.217,32.129,0.216,32.435,0.218],"throw":[0.1,32.7428,0.28,33.1132,0.283,33.4866,0.283],"numb":[0.2,33.86,0.827,34.7773,0.824,35.6909,0.826],"dose":[0.15,36.6064,0.408,37.1049,0.416,37.6104,0.474],"mirror":[0.2,38.1741,1.054,39.3182,1.054,40.4623,1.055],"heal":[0.2,41.6071,1.398,43.0951,1.399,44.5838,1.4],"shield":[0.1,46.0737,0.54,46.7035,0.512,47.3052,0.521],"clang":[0.1,47.9162,0.582,48.5883,0.612,49.2905,0.598],"set":[0.1,49.9788,0.435,50.5038,0.442,51.0358,0.442],"rock":[0.1,51.5675,0.312,51.9697,0.334,52.3937,0.399],"grow":[0.1,52.8827,0.395,53.3681,0.405,53.8627,0.409],"hurt":[0.1,54.3613,0.317,54.7686,0.317,55.176,0.317],"step":[0.1,55.583,0.077,55.7503,0.075,55.9157,0.077],"land":[0.1,56.0825,0.195,56.3678,0.197,56.6552,0.193],"cheer":[0.12,56.9382,0.292,57.3205,0.292,57.7026,0.292],"snore":[0.1,58.0847,1.296,59.4705,1.295,60.8559,1.293],"fall":[0.1,62.239,1.044,63.3734,1.044,64.5076,1.044],"poof":[0.15,65.6421,0.492,66.2244,0.498,66.8125,0.568],"friend":[0.2,67.4706,1.598,69.1587,1.6,70.8485,1.6],"door":[0.1,72.5382,1.3,73.9278,0.853,74.8708,0.824],"kettle":[0.1,75.7852,1.324,77.1987,1.333,78.6222,1.332],"cat":[0.1,80.0444,0.512,80.6466,0.512,81.2484,0.512],"hammer":[0.1,81.8506,0.16,82.1005,0.158,82.3481,0.162],"built":[0.2,82.5997,1.597,84.2865,1.598,85.9742,1.597],"bloom":[0.2,87.6615,0.952,88.7039,1.004,89.7981,0.834],"grumpy":[0.2,90.7217,1.692],"cleared":[0.2,92.5039,1.993],"bosscleared":[0.25,94.5871,3.794],"lose":[0.25,98.4711,2.588],"pay":[0.12,101.1494,1.199]},
+    'fx-gumwood': {"spit":[0.1,0.2,0.157,0.4466,0.156,0.6923,0.155],"splat":[0.1,0.9377,0.178,1.2061,0.179,1.4747,0.178],"bite":[0.1,1.7429,0.095,1.9277,0.095,2.1126,0.095],"chomp":[0.1,2.2973,0.389,2.7761,0.388,3.2542,0.379],"spin":[0.1,3.7235,0.412,4.2256,0.413,4.7284,0.412],"dart":[0.1,5.23,0.164,5.4843,0.167,5.7415,0.167],"link":[0.1,5.9985,0.336,6.4247,0.335,6.8501,0.338],"stomp":[0.1,7.2782,0.493,7.8617,0.494,8.4453,0.49],"slam":[0.1,9.0255,0.788,9.9035,0.787,10.7808,0.788],"rocks":[0.1,11.6585,0.67,12.4181,0.639,13.1468,0.646],"splash":[0.1,13.8827,0.308,14.2809,0.308,14.6791,0.308],"gingi":[0.1,15.0768,0.256,15.4233,0.256,15.7688,0.379],"gingiroar":[0.15,16.2377,0.668,16.9958,0.668,17.7535,0.667],"trep":[0.1,18.5101,0.24,18.8398,0.24,19.1697,0.24],"treproar":[0.15,19.4995,0.521,20.1106,0.521,20.7214,0.521],"fuso":[0.1,21.3324,0.368,21.7905,0.368,22.2482,0.367],"fusoroar":[0.15,22.7053,0.624,23.4198,0.626,24.1356,0.625],"tanny":[0.1,24.8502,0.325,25.2656,0.326,25.6812,0.326],"tannyroar":[0.15,26.097,0.56,26.7468,0.56,27.3965,0.56],"calculus":[0.15,28.0468,0.636,28.7727,0.631,29.4935,0.632],"calculusroar":[0.2,30.2157,1.024,31.3297,1.027,32.4465,1.028]}
+  },
+};
+});
 /* ---- sound/player.js ---- */
 def("sound/player.js", function(module, require){
-/* Every sound, synthesized as it's needed until the recorded music arrives (DP-18). start() must come from a tap; close()
-   stops the music and lets the sound card go. */
+/* Plays the game's sound: a score in layers, effects out of two packs, and the air of a place (docs/boards/game/ART_AND_SOUND.md).
+   files.js says what there is and where; tools/pocket/music/ makes it. Nothing is downloaded while sound is off, and a file that
+   doesn't come is a quiet moment, never a stop: nothing in here can throw into the game.
+
+   A song is sections of eight bars, played in the order of its `form` ('cd' is one or the other). Each section is a file for each
+   layer: the bed always, the tune except while a question is up, the fight, and a spark for four right in a row. Files begin
+   `lead` seconds before their first beat and ring on after their last, so each is started early and overlaps the next. */
 'use strict';
-module.exports = function player(on) {
-  let ac, out, music, sfx, noiseB, timer, step = 0, next = 0, song = null, heat = 0, muted = !on;
-  const hz = n => 440 * 2 ** ((n - 69) / 12);
-  function start() {
-    if (ac) { ac.resume(); return; }
-    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-    try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) {}
-    ac = new C(); const comp = ac.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 5; out = ac.createGain(); out.gain.value = muted ? 0 : .8; out.connect(comp); comp.connect(ac.destination);
-    sfx = ac.createGain(); sfx.connect(out); music = ac.createGain(); music.gain.value = .42; music.connect(out);
-    // a short, wet room
-    const len = ac.sampleRate * 1.6, ir = ac.createBuffer(2, len, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3.2; }
-    const rv = ac.createConvolver(), rg = ac.createGain(); rv.buffer = ir; rg.gain.value = .2; sfx.connect(rv); music.connect(rv); rv.connect(rg); rg.connect(out);
-    noiseB = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const n = noiseB.getChannelData(0); for (let i = 0; i < n.length; i++) n[i] = Math.random() * 2 - 1;
-    timer = setInterval(sched, 60);
+const F = require("sound/files.js");
+const LAYERS = ['bed', 'tune', 'fight', 'spark'], AHEAD = 6, REST = 18, MOST = 12, LEVEL = { music: .5, fx: .95, air: .9, room: .9 };
+/* in the key of whatever is playing */
+const TUNED = new Set(['right', 'built', 'heal', 'friend', 'bloom', 'pay', 'cleared', 'bosscleared', 'numb', 'set', 'shield']), STEPS = [0, 2, 4, 7, 9, 12, 14, 16, 19];
+/* the big ones, and how long the music stands back for them, in seconds */
+const BIG = { crit: .5, beam: .9, slam: .5, chomp: .4, grumpy: 1.7, calculusroar: 1, gingiroar: .7, fusoroar: .7, treproar: .6, built: 1.1, friend: 1.4, cleared: 2, bosscleared: 3.8, lose: 3.2, pay: 1.2 };
+
+module.exports = function player({ on = true, music = 1, effects = 1 } = {}) {
+  const base = window.DP_SOUND || (F.up ? F.base : ''), AC = window.AudioContext || window.webkitAudioContext, here = !!(base && AC && window.fetch);
+  let ac = null, out, songs, sounds, airs, room, low = null, fix = 0, timer = 0, dead = false, wanted = on;
+  let song = null, songId = null, airId = null, air = null, heat = 0, streak = 0, asking = false, dipped = 0;
+  const vol = { music, effects }, packs = {}, last = {}; let voices = [];
+  const live = () => ac && wanted && !dead, now = () => ac.currentTime, gain = (v, to) => { const g = ac.createGain(); g.gain.value = v; g.connect(to); return g; };
+  const to = (g, v, how = .3) => { g.gain.cancelScheduledValues(now()); g.gain.setTargetAtTime(v, now(), how); };
+
+  /* ---------- files ---------- */
+  const decode = (c, b) => new Promise((ok, no) => { const p = c.decodeAudioData(b, ok, no); if (p && p.catch) p.catch(no); });
+  async function load(name, small) {
+    const r = await fetch(`${base}${name}.${F.files[name][0]}.mp3`, { cache: 'force-cache' }); if (!r.ok) throw new Error(`${name}: ${r.status}`); const b = await r.arrayBuffer(); if (dead || !ac) throw new Error('closed');
+    // effects are kept decoded for the whole game, so at the rate they were made in; the music at the machine's own
+    if (small && low !== false) { try { low = low || new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 32000); return await decode(low, b.slice(0)); } catch (e) { low = false; } }
+    return decode(ac, b);
   }
-  function osc(type, f0, f1, t, d, g, to = sfx, a = .004) { const o = ac.createOscillator(), v = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + d); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + a); v.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(v); v.connect(to); o.start(t); o.stop(t + d + .02); }
-  function hiss(type, f0, f1, q, t, d, g, to = sfx, a = .003) { const s = ac.createBufferSource(), f = ac.createBiquadFilter(), v = ac.createGain(); s.buffer = noiseB; s.loop = true; f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + d); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + a); v.gain.exponentialRampToValueAtTime(.0008, t + d); s.connect(f); f.connect(v); v.connect(to); s.start(t, Math.random() * .8); s.stop(t + d + .02); }
-  const FX = {
-    tap(t) { osc('triangle', 620, 420, t, .06, .16); },
-    pick(t) { osc('triangle', 500, 760, t, .08, .2); },
-    card(t) { hiss('bandpass', 1800, 4200, 1.2, t, .1, .28); osc('sine', 240, 320, t, .08, .12); },
-    deal(t) { hiss('bandpass', 2600, 5200, 1.5, t, .06, .16); },
-    right(t, n = 1) { const k = Math.min(n - 1, 7); [0, 4, 7, 12].forEach((s, i) => { osc('triangle', hz(72 + k * 2 + s), hz(72 + k * 2 + s), t + i * .055, .5, .2); osc('sine', hz(84 + k * 2 + s), hz(84 + k * 2 + s), t + i * .055, .3, .07); }); },
-    wrong(t) { osc('sawtooth', 196, 110, t, .34, .16); osc('square', 185, 98, t + .02, .34, .08); },
-    scaler(t, p = 1) { hiss('bandpass', 3400, 900, 2.5, t, .16, .7); osc('sine', 190, 48, t, .24, .85 * p); osc('square', 1500, 500, t, .05, .12); hiss('lowpass', 900, 200, 1, t + .02, .2, .5); },
-    drill(t, p = 1) { osc('sawtooth', 980 + Math.random() * 160, 1500, t, .11, .1); hiss('bandpass', 5200, 3000, 3, t, .1, .35); osc('sine', 230, 70, t, .12, .5 * p); },
-    crit(t) { osc('sine', 140, 40, t, .35, .7); [79, 84, 91].forEach((n, i) => osc('square', hz(n), hz(n), t + i * .035, .16, .07)); },
-    rock(t) { for (let i = 0; i < 5; i++) hiss('bandpass', 700 + Math.random() * 1400, 300, 4, t + i * .035 + Math.random() * .02, .09, .5); },
-    shield(t) { osc('sine', 330, 660, t, .3, .25); osc('triangle', 660, 990, t + .05, .35, .12); hiss('bandpass', 1200, 2600, 3, t, .2, .15); },
-    clang(t) { osc('triangle', 880, 700, t, .3, .3); osc('sine', 1320, 1200, t, .4, .14); osc('sine', 150, 60, t, .16, .5); },
-    throw(t) { hiss('bandpass', 600, 2400, 1.4, t, .3, .25); },
-    numb(t) { osc('sine', 700, 180, t, .6, .3); osc('sine', 704, 178, t + .05, .7, .2); hiss('lowpass', 2000, 200, 1, t, .5, .2); },
-    dose(t) { for (let i = 0; i < 6; i++) osc('sine', 260 + Math.random() * 500, 700 + Math.random() * 500, t + i * .055, .09, .2); },
-    mirror(t) { [86, 91, 98].forEach((n, i) => osc('sine', hz(n), hz(n), t + i * .05, .6, .12)); },
-    beam(t) { osc('sawtooth', 220, 1760, t, .5, .16); osc('square', 110, 880, t, .5, .1); hiss('bandpass', 1500, 6000, 2, t, .55, .4); osc('sine', 120, 35, t + .05, .5, .8); },
-    floss(t) { hiss('highpass', 5000, 9000, 2, t, .09, .3); osc('triangle', 2400, 1200, t, .07, .1); },
-    hurt(t, d = 8) { const g = Math.min(1, .4 + d * .035); osc('sine', 150, 38, t, .3, g); hiss('lowpass', 1400, 200, 1, t, .2, .6 * g); osc('square', 330, 140, t, .14, .12); },
-    growl(t, big) { const n = big ? 5 : 2; for (let i = 0; i < n; i++) { const f = (big ? 150 : 190) - i * 12 + Math.random() * 30, a = t + i * .11; osc('square', f, f * .72, a, .1, big ? .13 : .09); osc('triangle', f * 1.5, f, a, .12, .16); } },
-    spit(t) { osc('sine', 300, 900, t, .1, .3); hiss('bandpass', 900, 2600, 2, t, .16, .35); },
-    boom(t) { osc('sine', 130, 34, t, .5, .7); for (let i = 0; i < 9; i++) osc('sine', 300 + Math.random() * 500, 900 + Math.random() * 700, t + .05 + i * .05, .1, .16); [72, 76, 79, 84, 88, 84, 88].forEach((n, i) => { osc('square', hz(n), hz(n), t + .35 + i * .1, .16, .06); osc('triangle', hz(n), hz(n), t + .35 + i * .1, .5, .18); }); },
-    swell(t) { for (let i = 0; i < 12; i++) osc('square', 180 + i * 45, 220 + i * 50, t + i * .085, .07, .05 + i * .004); },
-    lose(t) { [62, 58, 55, 50].forEach((n, i) => osc('triangle', hz(n), hz(n) * .985, t + i * .22, .7, .28)); },
-    coin(t, n = 0) { osc('square', hz(83 + n % 5), hz(83 + n % 5), t, .05, .06); osc('square', hz(88 + n % 5), hz(88 + n % 5), t + .045, .16, .06); },
-    slam(t, i = 0) { osc('sine', 170 - (i % 4) * 12, 50, t, .13, .5); hiss('lowpass', 1600, 300, 1, t, .08, .35); },
-    built(t) { [67, 71, 74, 79, 83].forEach((n, i) => osc('triangle', hz(n), hz(n), t + i * .07, .8, .18)); hiss('highpass', 6000, 9000, 1, t + .2, .6, .1); },
-    door(t) { osc('sine', hz(83), hz(83), t, .7, .16); osc('sine', hz(79), hz(79), t + .22, .9, .16); },
-  };
-  function play(n, a, delay = 0) { if (!ac || muted || !FX[n]) return; try { FX[n](ac.currentTime + delay, a); } catch (e) {} }
-  // Music: sixteen steps a bar, scheduled a little ahead.
-  const SONGS = {
-    pocket: { bpm: 92, bars: [45, 41, 48, 43], go(s, t, root) {
-      const min = root === 45, a = min ? [0, 7, 12, 15, 19, 15, 12, 7] : [0, 7, 12, 16, 19, 16, 12, 7], q = s % 16;
-      if (q === 0 || q === 6 || q === 10) osc('triangle', hz(root - 12), hz(root - 12), t, .34, .36, music, .008); if (s % 2 === 0) osc('square', hz(root + 12 + a[(s / 2) % 8]), hz(root + 12 + a[(s / 2) % 8]), t, .2, .1, lp(), .006);
-      const mel = { 0: 76, 6: 74, 8: 72, 14: 74, 16: 72, 22: 69, 24: 72, 32: 79, 38: 76, 40: 74, 46: 76, 48: 74, 54: 71, 56: 67 }[s % 64]; if (mel) osc('triangle', hz(mel), hz(mel), t, .5, .1, music, .012);
-      if (q % 8 === 4) hiss('bandpass', 2400, 1600, .8, t, .07, heat ? .16 : .07, music); if (heat) { if (q % 4 === 0) osc('sine', 110, 48, t, .13, .4, music); if (s % 2) hiss('highpass', 7500, 8500, 1, t, .025, .06, music); if (q % 4 === 2) osc('square', hz(root + 24 + a[(s >> 2) % 8]), hz(root + 24 + a[(s >> 2) % 8]), t, .1, .05, lp()); } } },
-    practice: { bpm: 82, bars: [48, 45, 41, 43], go(s, t, root) {
-      const ch = { 48: [0, 4, 7, 11, 14], 45: [0, 3, 7, 10, 14], 41: [0, 4, 7, 11, 16], 43: [0, 5, 7, 10, 14] }[root]; if (s % 16 === 0 || s % 16 === 10) ch.forEach((n, i) => { osc('triangle', hz(root + 12 + n), hz(root + 12 + n), t + i * .018, 1.5, .055, music, .02); osc('sine', hz(root + 24 + n), hz(root + 24 + n), t + i * .018, .8, .02, music); });
-      if (s % 8 === 0 || s % 16 === 7) osc('sine', hz(root - 12), hz(root - 12), t, .5, .3, music, .01); if (s % 8 === 4) hiss('bandpass', 1900, 1200, .7, t, .12, .11, music); if (s % 2 === 0) hiss('highpass', 7000, 8000, 1, t + (s % 4 ? .025 : 0), .03, .035, music);
-      const mel = { 6: 14, 12: 11, 22: 16, 28: 14, 38: 19, 44: 16, 54: 12 }[s % 64]; if (mel) osc('sine', hz(60 + mel), hz(60 + mel), t, .9, .09, music, .01); } },
-  };
-  let lpN; function lp() { if (!lpN) { lpN = ac.createBiquadFilter(); lpN.type = 'lowpass'; lpN.Q.value = .7; lpN.connect(music); } lpN.frequency.setTargetAtTime(heat ? 2100 : 1150 + 250 * Math.sin(step / 20), ac.currentTime, .1); return lpN; }
-  function sched() { if (!song || !ac || ac.state !== 'running' || muted) { if (ac) next = Math.max(next, ac.currentTime + .05); return; } const g = SONGS[song], d = 60 / g.bpm / 4; if (next < ac.currentTime) next = ac.currentTime + .05; while (next < ac.currentTime + .18) { g.go(step, next, g.bars[(step >> 4) % 4]); step++; next += d; } }
-  const hush = () => { if (ac) { if (document.hidden) ac.suspend(); else ac.resume(); } };
-  document.addEventListener('visibilitychange', hush);
+  async function pack(name) {
+    if (packs[name]) return; const p = packs[name] = { buf: null, cues: F.cues[name] };
+    try {
+      const buf = await load(name, true), d = buf.getChannelData(0); if (dead) return;
+      if (name === 'fx') { let i = 0; while (i < 9000 && Math.abs(d[i]) < .25) i++; fix = i < 9000 ? Math.max(0, i / buf.sampleRate - F.click) : 0; }      // what this browser's decoder puts in front
+      p.buf = buf; if (p.cues.room) echo(buf, p.cues.room);
+    } catch (e) { delete packs[name]; p.failed = true; if (!dead) setTimeout(() => { if (live()) pack(name); }, 20000); }
+  }
+  /* the burrow's own echo comes in the pack too, a side at a time */
+  function echo(buf, c) {
+    const n = Math.floor(c[2] * buf.sampleRate), ir = ac.createBuffer(2, Math.floor(c[2] * ac.sampleRate), ac.sampleRate), k = buf.sampleRate / ac.sampleRate, d = buf.getChannelData(0);
+    for (let s = 0; s < 2; s++) { const from = Math.floor((c[1 + s * 2] + fix) * buf.sampleRate), x = ir.getChannelData(s); for (let i = 0; i < x.length; i++) { const p = i * k, j = Math.floor(p); x[i] = j + 1 < n ? d[from + j] + (d[from + j + 1] - d[from + j]) * (p - j) : 0; } }
+    const v = ac.createConvolver(); v.buffer = ir; room.connect(v); v.connect(gain(LEVEL.room, sounds));
+  }
+
+  /* ---------- the score ---------- */
+  const level = l => l === 'bed' ? 1 : l === 'tune' ? (asking ? 0 : 1) : l === 'fight' ? (heat >= (songId === 'boss' ? 2 : 1) ? 1 : 0) : streak >= 4 && heat ? 1 : 0;
+  function Song(id) {
+    const s = F.songs[id], bus = gain(0, songs), layer = {}, names = LAYERS.filter(l => s.layers[l]); let secs = [], at = 0, next = 0, busy = false, over = false, turn = 0;
+    names.forEach(l => { layer[l] = gain(level(l), bus); }); bus.gain.setTargetAtTime(1, now(), .25);
+    const need = q => names.filter(l => s.layers[l].includes(q) && (l === 'bed' || l === 'tune' || level(l)));
+    function join(sec, l, buf) {
+      if (over || sec.src[l] !== true) return; const n = ac.createBufferSource(); n.buffer = buf; n.connect(layer[l]); const from = sec.at - F.lead, t = now() + .03;
+      if (t <= from) n.start(from, fix); else if (t - from < buf.duration - fix - .1) n.start(t, fix + t - from); else return;
+      sec.src[l] = n; n.onended = () => { n.disconnect(); n.buffer = null; };
+    }
+    const fetchAll = async (q, ls) => Promise.all(ls.map(l => load(`${id}-${l}-${q}`)));
+    async function more() {
+      const f = s.form[at % s.form.length], q = f.length > 1 ? f[turn++ % f.length] : f, ls = need(q); busy = true;
+      try {
+        const bufs = await fetchAll(q, ls); if (over || !ac) return; if (next < now() + F.lead + .05) next = now() + F.lead + .08;
+        const sec = { q, at: next, src: {} }; ls.forEach((l, i) => { sec.src[l] = true; join(sec, l, bufs[i]); }); secs.push(sec); next += s.seconds; at++;
+        if (!heat && at % (s.form.length * 2) === 0) next += REST;      // twice through is enough for a while: only the place itself
+        busy = false;
+      } catch (e) { setTimeout(() => { busy = false; }, 15000); }
+    }
+    return {
+      id, key: s.key,
+      tick() {
+        if (over) return; const t = now(); secs = secs.filter(x => x.at + s.seconds + 3 > t); if (!busy && next - t < AHEAD) more();
+        for (const sec of secs) if (sec.at + s.seconds - 1 > t) for (const l of need(sec.q)) if (!sec.src[l]) { sec.src[l] = true; load(`${id}-${l}-${sec.q}`).then(b => join(sec, l, b)).catch(() => { setTimeout(() => { if (sec.src[l] === true) sec.src[l] = null; }, 8000); }); }
+      },
+      mix(how) { names.forEach(l => to(layer[l], level(l), how || (level(l) ? .5 : .35))); if (heat && !busy && !secs.some(x => x.at + s.seconds > now())) next = 0; },
+      stop() { if (over) return; over = true; to(bus, 0, .35); setTimeout(() => { secs.forEach(x => Object.values(x.src).forEach(n => { if (n && n.stop) try { n.stop(); } catch (e) { /* it had ended */ } })); bus.disconnect(); secs = []; }, 1800); },
+      get now() { const t = now(), c = secs.find(x => x.at <= t && t < x.at + s.seconds); return c ? { q: c.q, at: t - c.at, on: Object.keys(c.src).filter(l => c.src[l] && c.src[l] !== true) } : null; },
+    };
+  }
+  function songNow() { if (!live() || (song ? song.id : null) === songId) return; if (song) song.stop(); song = songId && F.songs[songId] ? Song(songId) : null; }
+  async function airNow() {
+    if (!live() || (air ? air.id : null) === airId) return; if (air) { const a = air; to(a.g, 0, .5); setTimeout(() => { a.gone = true; if (a.n) a.n.stop(); a.g.disconnect(); }, 2500); } air = null; if (!airId || !F.airs['air-' + airId]) return;
+    const a = air = { id: airId, g: gain(0, airs) }, c = F.airs['air-' + airId];
+    try { const buf = await load('air-' + airId, true); if (a.gone || dead || !ac) return; const n = a.n = ac.createBufferSource(); n.buffer = buf; n.loop = true; n.loopStart = c.at + fix; n.loopEnd = c.at + fix + c.seconds; n.connect(a.g); n.start(0, c.at + fix); to(a.g, 1, .8); } catch (e) { if (air === a) air = null; airId = null; }
+  }
+
+  /* ---------- effects ---------- */
+  const where = {}; for (const p in F.cues) for (const k in F.cues[p]) where[k] = p;
+  /* n: which step (a right answer, a coin) or how hard (a hit on Timmy). x: -1 left to 1 right */
+  function play(name, n = 0, delay = 0, x = 0) {
+    if (!live() || ac.state !== 'running') return; const p = packs[where[name]]; if (!p || !p.buf) return;
+    try {
+      const c = p.cues[name], many = (c.length - 1) / 2, t = now() + delay; let i = many > 1 ? Math.floor(Math.random() * (many - 1)) : 0; if (many > 1 && i >= last[name]) i++; if (name === 'right') i = Math.max(0, Math.min(many, n) - 1); else last[name] = i;
+      voices = voices.filter(v => v.end > now()); if (voices.length >= MOST) { const v = voices.shift(); to(v.g, 0, .02); v.n.stop(now() + .1); }
+      const s = ac.createBufferSource(), g = ac.createGain(), rate = TUNED.has(name) ? 2 ** ((song ? song.key : 0) / 12) : name === 'coin' ? 2 ** (STEPS[n % STEPS.length] / 12) : .97 + Math.random() * .06; s.buffer = p.buf; s.playbackRate.value = rate;
+      g.gain.value = name === 'hurt' && n ? Math.min(1.15, .65 + n * .035) : 1; s.connect(g); let to2 = g; if (x && ac.createStereoPanner) { to2 = ac.createStereoPanner(); to2.pan.value = Math.max(-.7, Math.min(.7, x)); g.connect(to2); } to2.connect(sounds);
+      if (c[0]) { const e = gain(c[0], room); g.connect(e); }
+      s.start(t, c[1 + i * 2] + fix, c[2 + i * 2]); voices.push({ n: s, g, end: t + c[2 + i * 2] / rate, name }); s.onended = () => { s.disconnect(); g.disconnect(); };
+      if (BIG[name]) duck(BIG[name] * 1000, delay);
+    } catch (e) { /* the game goes on */ }
+  }
+  function duck(ms, delay = 0) {
+    if (!live()) return; const t = now() + delay, g = songs.gain, until = t + ms / 1000; if (until < dipped) return; dipped = until;
+    g.cancelScheduledValues(t); g.setTargetAtTime(LEVEL.music * vol.music * (ms > 1500 ? .15 : .4), t, .04); g.setTargetAtTime(LEVEL.music * vol.music, until, .45);
+  }
+
+  /* ---------- on and off ---------- */
+  function start() {
+    if (!here || !wanted || dead) return;
+    if (!ac) {
+      try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) { /* the browser's own way */ }      // an iPhone's silent switch, and the music they had on
+      try { ac = new AC(); } catch (e) { ac = null; return; }
+      const lid = ac.createDynamicsCompressor(); lid.threshold.value = -7; lid.knee.value = 4; lid.ratio.value = 14; lid.attack.value = .002; lid.release.value = .16; lid.connect(ac.destination);
+      out = gain(1, lid); songs = gain(LEVEL.music * vol.music, out); sounds = gain(LEVEL.fx * vol.effects, out); airs = gain(LEVEL.air * vol.effects, out); room = ac.createGain(); timer = setInterval(tick, 250);
+    }
+    if (ac.state !== 'running' && !document.hidden) ac.resume().catch(() => { /* not from a tap: the next one */ });
+    if (out.gain.value < 1) to(out, 1, .05); (async () => { await pack('fx'); if (!live()) return; songNow(); airNow(); pack('fx-gumwood'); })();
+  }
+  function tick() { if (!live() || ac.state !== 'running') return; songNow(); if (song) song.tick(); }
+  /* everything it was playing is let go; what's decoded of the effects stays */
+  function set(v) {
+    wanted = v; if (v) return start(); if (!ac) return; to(out, 0, .03); if (song) song.stop(); song = null; if (air) { const a = air; air = null; a.gone = true; setTimeout(() => { if (a.n) a.n.stop(); a.g.disconnect(); }, 200); }
+    setTimeout(() => { if (ac && !wanted) ac.suspend().catch(() => {}); }, 250);
+  }
+  const hush = () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else if (wanted) ac.resume().catch(() => {}); };
+  /* a browser only lets sound begin from a tap or a key, and a phone call can stop it: any tap puts it right */
+  const wake = () => { if (wanted && (!ac || ac.state !== 'running')) start(); };
+  if (here) { document.addEventListener('visibilitychange', hush); for (const e of ['pointerup', 'keydown']) document.addEventListener(e, wake, true); }
   return {
-    start, play, song(s) { song = s; step = 0; heat = 0; }, heat(h) { heat = h; },
-    duck(ms) { if (!ac) return; const t = ac.currentTime; music.gain.cancelScheduledValues(t); music.gain.setTargetAtTime(.06, t, .05); music.gain.setTargetAtTime(.42, t + ms / 1000, .5); },
-    mute(m) { muted = m; if (ac) out.gain.setTargetAtTime(m ? 0 : .8, ac.currentTime, .02); }, get muted() { return muted; },
-    close() { clearInterval(timer); document.removeEventListener('visibilitychange', hush); song = null; if (ac) ac.close().catch(() => {}); ac = null; muted = true; },
+    here, start, play, duck, set,
+    song(id) { if (id !== songId) { songId = id; heat = 0; streak = 0; asking = false; songNow(); } }, air(id) { airId = id; airNow(); },
+    /* 0: nobody's here. 1: a fight. 2: it's grumpy */
+    heat(h) { heat = h; if (!h) streak = 0; if (song) song.mix(); }, streak(n) { streak = n; if (song) song.mix(); }, asking(q) { asking = q; if (song) song.mix(q ? .35 : .5); },
+    volume(k, v) { vol[k] = v; if (!ac) return; if (k === 'music') to(songs, LEVEL.music * v, .03); else { to(sounds, LEVEL.fx * v, .03); to(airs, LEVEL.air * v, .03); } },
+    close() { dead = true; clearInterval(timer); document.removeEventListener('visibilitychange', hush); for (const e of ['pointerup', 'keydown']) document.removeEventListener(e, wake, true); if (ac) ac.close().catch(() => {}); ac = song = air = null; for (const k in packs) delete packs[k]; },
+    /* for the tests and the measuring */
+    get state() { return { on: wanted, ctx: ac ? ac.state : null, song: songId, now: song && ac ? song.now : null, air: air && air.n ? air.id : null, heat, streak, asking, packs: Object.keys(packs).filter(p => packs[p].buf), voices: ac ? voices.filter(v => v.end > now()).map(v => v.name) : [], fix, node: out, ac }; },
   };
 };
 });
@@ -787,6 +871,7 @@ const SHELL = `
 <dialog id="dp-help" aria-labelledby="dp-helpH"><h2 id="dp-helpH">How to play</h2>
   <ul>${HELP.map(([b, t]) => `<li><b>${b}</b>${t[0] === ',' ? '' : ' '}${t}</li>`).join('')}</ul>
   <h3>Eight words</h3><dl>${Object.entries(WORDS).map(([w, t]) => `<div><dt>${w}</dt><dd>${t}</dd></div>`).join('')}</dl>
+  <div id="dp-mix" hidden><h3>Sound</h3>${[['music', 'Music'], ['effects', 'Effects']].map(([k, t]) => `<label class="dp-vol"><span>${t}</span><input type="range" id="dp-${k}" min="0" max="100" step="5"></label>`).join('')}</div>
   <p class="dp-keys">Keys: 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 8 play an instrument, left and right pick a germ, E end turn.</p>
   <button type="button" class="dp-go" id="dp-helpClose">Got it</button></dialog>
 <dialog id="dp-leave" aria-labelledby="dp-leaveH"><h2 id="dp-leaveH">Stop here for now?</h2>
@@ -1657,10 +1742,13 @@ const F = require("rules/fight.js"), GERM = require("data/germs.js"), CHARMS = r
 /* the ones that say how a turn went; without any of them, drawing is the thing to show */
 const SEEN = new Set(['attack', 'block', 'numb', 'dose', 'set', 'loose', 'heal', 'hurt']);
 
+/* what an instrument sounds like as it lands, by how it's used (burrow.js) */
+const HIT = { scaler: 'scaler', drill: 'drill', bash: 'bash', beam: 'light', floss: 'floss', throw: 'numb' };
+
 module.exports = function acting(page, W, sound) {
   let S = null, show = null, boss = false, live = false, chain = Promise.resolve(), waiting = 0;
   const shot = f => ({ hp: f.hp, tartar: f.tartar, dose: f.dose, numb: !!f.numb, rage: f.raged, loose: !!f.loose, gone: f.down });
-  const last = i => !!S.over && show.foes.every((f, k) => k === i || f.gone), draw = () => page.hud(show, S), at = (h, i) => W.foePos(h, i), aim = () => Math.max(0, S.foes.indexOf(F.aim(S)));
+  const last = i => !!S.over && show.foes.every((f, k) => k === i || f.gone), draw = () => page.hud(show, S), at = (h, i) => W.foePos(h, i), play = (name, n, late, i) => sound.play(name, n, late, i === undefined ? 0 : Math.max(-.6, Math.min(.6, (W.foePos(1, i).x - 10) / 170))), aim = () => Math.max(0, S.foes.indexOf(F.aim(S)));
   function sync() { show.foes = S.foes.map(shot); Object.assign(show, { hp: S.hp, block: S.block, at: aim(), sets: S.sets.map(def) }); W.aim(show.at); draw(); if (live && !S.over) intents(); }
   function intents() {
     page.intents(S.foes.map((f, i) => {
@@ -1670,7 +1758,7 @@ module.exports = function acting(page, W, sound) {
   }
   /* one hit, as it lands */
   function hit(h, crit, cls) {
-    const f = show.foes[h.foe]; f.hp = h.hp; if (h.tartar !== f.tartar) { f.tartar = h.tartar; W.setPlates(h.foe, h.tartar, true); sound.play('rock'); }
+    const f = show.foes[h.foe]; f.hp = h.hp; if (h.tartar !== f.tartar) { f.tartar = h.tartar; W.setPlates(h.foe, h.tartar, true); play('rock', 0, .02, h.foe); }
     if (h.tar) page.popup(at(3.6, h.foe), h.tar, 'tar'); if (h.dmg) page.popup(at(2.9, h.foe), h.dmg, cls || (crit ? 'crit' : '')); if (!h.tar && !h.dmg) page.popup(at(3, h.foe), 'Dodged!', 'note');
     if (h.foe === show.at) page.jolt('foe'); draw();
   }
@@ -1680,38 +1768,37 @@ module.exports = function acting(page, W, sound) {
   function sulk() { show.foes.forEach((f, i) => { const id = S.foes[i].id; if (!f.gone && (GERM.of(id).of || id) === 'redcomplex') page.popup(at(3.4, i), `Hits ${S.foes[i].n || GERM.of(id).n} harder`, 'note'); }); }
   /* the last one is a bigger moment, and a boss the biggest */
   function finale(i) {
-    if (!last(i)) return false; page.quiet(); sound.duck(boss ? 4200 : 2600); sound.play('swell'); if (boss) sound.play('boom', 0, 1.1);
-    W.later(() => { if (!boss) sound.play('built'); page.shout(boss ? 'Pocket cleared!' : 'Cleared!', 'gold'); }, boss ? 1300 : 900); return true;
+    if (!last(i)) return false; page.quiet(); sound.duck(boss ? 4200 : 2600); sound.play('grow');
+    W.later(() => { sound.play(boss ? 'bosscleared' : 'cleared'); page.shout(boss ? 'Pocket cleared!' : 'Cleared!', 'gold'); }, boss ? 1300 : 900); return true;
   }
 
   const DO = {
-    async attack(e) { if (e.hits.length) await W.attack(e.card, e.hits, e.crit, h => { sound.play(e.family === 'handpiece' ? 'drill' : 'scaler', e.crit ? 1.5 : 1); if (e.crit) sound.play('crit'); hit(h, e.crit); }, e.family); },
-    async hurt(e) { sound.play('floss'); W.cut(e.foe); hit(e.hit); await W.wait(150); },
+    async attack(e) { if (e.hits.length) await W.attack(e.card, e.hits, e.crit, h => { play(HIT[W.way(e.card, e.family)], 0, 0, h.foe); if (e.crit) play('crit', 0, 0, h.foe); hit(h, e.crit); }, e.family); },
+    async hurt(e) { play('floss', 0, 0, e.foe); W.cut(e.foe); hit(e.hit); await W.wait(150); },
     async floss(e) { await DO.hurt(e); },
     async beam(e) { sound.play('beam'); page.shout('Three in a row!', 'gold'); await W.beam(e.foe, () => hit(e.hit, true)); },
     async block(e) { sound.play('shield'); show.block = e.block; draw(); await W.guard(true); },
-    async heal(e) { show.hp = e.hp; sound.play('mirror'); page.popup(W.timPos(2.2), `+${e.n}`, 'heal'); draw(); await W.wait(180); },
+    async heal(e) { show.hp = e.hp; sound.play('heal'); page.popup(W.timPos(2.2), `+${e.n}`, 'heal'); draw(); await W.wait(180); },
     async sting(e) { show.hp = e.hp; sound.play('hurt', e.n); W.flinch(); page.popup(W.timPos(2), e.n, 'me'); page.jolt('me'); draw(); await W.wait(260); },
     async stand(e) { show.hp = e.hp; sound.play('built'); page.shout('Up again!', 'gold'); draw(); await W.got(); },
-    async loose(e) { show.foes[e.foe].loose = true; sound.play('mirror'); await W.gleam(); sound.play('floss'); W.cut(e.foe); page.popup(at(3.2, e.foe), 'Loose!', 'note'); draw(); await W.wait(160); },
-    async set() { show.sets = S.sets.map(def); sound.play('built'); draw(); await W.got(); },
-    async tick(e) { sound.play('dose'); await W.poison(e.foe, () => { show.foes[e.foe].dose = e.dose; W.dose(e.foe, e.dose); hit(e.hit, false, 'dose'); }); },
-    async rage(e) { const f = show.foes[e.foe]; sound.play('growl', true); sound.heat(1); page.shout('Now it’s grumpy!', 'hot'); f.rage = true; f.tartar = e.tartar; draw(); await W.rage(e.foe, e.tartar); },
+    async loose(e) { show.foes[e.foe].loose = true; await W.gleam(); play('floss', 0, 0, e.foe); W.cut(e.foe); page.popup(at(3.2, e.foe), 'Loose!', 'note'); draw(); await W.wait(160); },
+    async set() { show.sets = S.sets.map(def); sound.play('set'); draw(); await W.got(); },
+    async tick(e) { play('dose', 0, 0, e.foe); await W.poison(e.foe, () => { show.foes[e.foe].dose = e.dose; W.dose(e.foe, e.dose); hit(e.hit, false, 'dose'); }); },
+    async rage(e) { const f = show.foes[e.foe]; sound.play('grumpy'); sound.heat(2); page.shout('Now it’s grumpy!', 'hot'); f.rage = true; f.tartar = e.tartar; draw(); await W.rage(e.foe, e.tartar); },
     async habit(e) {
       while (show.foes.length < S.foes.length) { const f = S.foes[show.foes.length]; show.foes.push(shot(f)); W.join(f.id, e.foe); }
-      const f = show.foes[e.foe]; if ('hp' in e) f.hp = e.hp; if ('tartar' in e) { f.tartar = e.tartar; W.setPlates(e.foe, e.tartar, true); sound.play('rock'); }
+      const f = show.foes[e.foe]; if ('hp' in e) f.hp = e.hp; if ('tartar' in e) { f.tartar = e.tartar; W.setPlates(e.foe, e.tartar, true); play('grow', 0, 0, e.foe); }
       page.popup(at(3.3, e.foe), e.money ? `Took $${e.money}` : e.note[0].toUpperCase() + e.note.slice(1), 'note'); draw(); await W.wait(320);
     },
-    async down(e) { const end = finale(e.foe); if (!end) sound.play('numb'); gone(e.foe); if (!end) sulk(); await W.foeDies(e.foe, end); },
-    async left(e) { sound.play('growl'); gone(e.foe); await W.slipAway(e.foe); },
-    async friend(e) { const end = last(e.foe); page.quiet(); sound.play('built'); page.shout('A new friend!', 'gold'); gone(e.foe); if (!end) sulk(); await W.befriend(e.foe, end); },
+    async down(e) { const end = finale(e.foe); gone(e.foe); if (!end) sulk(); await W.foeDies(e.foe, end); },
+    async left(e) { gone(e.foe); await W.slipAway(e.foe); },
+    async friend(e) { const end = last(e.foe); page.quiet(); sound.play('friend'); page.shout('A new friend!', 'gold'); gone(e.foe); if (!end) sulk(); await W.befriend(e.foe, end); },
     async blown() { sound.play('throw'); page.popup(W.timPos(2.6), 'The wind took one', 'note'); await W.wait(200); },
     async foe(e) {
-      page.quiet(); sound.play(e.move.id === 'spit' ? 'spit' : 'growl', e.move.big); const f = show.foes[e.foe];
-      await W.foeMove(e.foe, e.move, e.hits, (h, i) => {
-        if (e.move.id === 'spit' && i) sound.play('spit');
-        if (h.dmg) { sound.play('hurt', h.dmg); page.popup(W.timPos(2), h.dmg, 'me'); page.jolt('me'); }
-        if (h.blocked) { sound.play('clang'); page.popup(W.timPos(1.5), `Blocked ${h.blocked}`, 'blk'); }
+      page.quiet(); const f = show.foes[e.foe];
+      await W.foeMove(e.foe, e.move, e.hits, h => {
+        if (h.dmg) { sound.play('hurt', h.dmg, 0, -.3); page.popup(W.timPos(2), h.dmg, 'me'); page.jolt('me'); }
+        if (h.blocked) { sound.play('clang', 0, 0, -.2); page.popup(W.timPos(1.5), `Blocked ${h.blocked}`, 'blk'); }
         show.hp = h.hp; show.block = h.block; if (!h.block) W.block(false); draw();
       }, e.tartar);
       f.tartar = e.tartar; f.numb = S.foes[e.foe].numb > 0;
@@ -1724,18 +1811,18 @@ module.exports = function acting(page, W, sound) {
   /* an instrument that reaches several germs at once is thrown once, and lands on them all */
   async function thrown(list, again) {
     const k = list[0].k, to = list.map(e => e.foe);
-    const land = () => { sound.play(k); list.forEach(e => { const f = show.foes[e.foe]; if (k === 'numb') f.numb = true; else { f.dose = e.dose; W.dose(e.foe, e.dose); } }); draw(); if (live && !S.over) intents(); };
+    const land = () => { play(k, 0, 0, to[0]); list.forEach(e => { const f = show.foes[e.foe]; if (k === 'numb') f.numb = true; else { f.dose = e.dose; W.dose(e.foe, e.dose); } }); draw(); if (live && !S.over) intents(); };
     if (again || !list[0].card || list[0].card === 'drip') { land(); to.forEach(i => page.popup(at(3, i), k === 'numb' ? 'Numb' : `Dose ${show.foes[i].dose}`, 'dose')); await W.wait(200); return; }
-    sound.play('throw'); await W.throwTool(k === 'numb' ? 'lido' : 'abx', to, land);
+    await W.throwTool(k === 'numb' ? 'lido' : 'abx', to, land);
   }
-  async function play(events) {
+  async function run(events) {
     const plain = !events.some(e => SEEN.has(e.k)); let was = null;
     for (let i = 0; i < events.length; i++) {
       const e = events[i];
       if (e.k === 'numb' || e.k === 'dose') {
         const list = [e], more = () => events[i + 1] && events[i + 1].k === e.k && events[i + 1].card === e.card && !list.some(o => o.foe === events[i + 1].foe); while (more()) list.push(events[++i]);
         await thrown(list, was === e.card); was = e.card;
-      } else if (e.k === 'draw') { if (plain && live && e.cards.length) { sound.play('mirror'); await W.gleam(); } } else if (DO[e.k]) await DO[e.k](e);
+      } else if (e.k === 'draw') { if (plain && live && e.cards.length) await W.gleam(); } else if (DO[e.k]) await DO[e.k](e);
     }
     const up = show.foes.map((f, i) => f.gone ? '' : `${S.foes[i].name} has ${f.hp} health${f.tartar ? ` and ${f.tartar} tartar` : ''}. `).join('');
     if (up && events.some(e => SEEN.has(e.k) || e.k === 'foe')) page.say(`${up}Timmy has ${show.hp}${show.block ? ` and ${show.block} Block` : ''}.`);
@@ -1744,7 +1831,7 @@ module.exports = function acting(page, W, sound) {
     get show() { return show; },
     /* a fight as it stands now. end: it's the night's last */
     begin(fight, end) { S = fight; boss = end; live = false; chain = Promise.resolve(); waiting = 0; show = { most: S.charms.includes('golden') ? CHARMS.golden.n : 4 }; sync(); },
-    act(events) { const s = S; waiting++; chain = chain.then(() => s === S && play(events)).then(() => { if (s === S && !--waiting) sync(); }); return chain; },
+    act(events) { const s = S; waiting++; chain = chain.then(() => s === S && run(events)).then(() => { if (s === S && !--waiting) sync(); }); return chain; },
     idle: () => chain, draw, intents,
     /* it's the player's turn: what the germs mean to do is kept up to date over their heads */
     turn(on) { live = on; if (on) intents(); },
@@ -2156,6 +2243,8 @@ const foot = (...b) => `<div class="dp-foot">${b.join('')}</div>`, go = (id, t, 
 function gloss(texts) {
   const all = texts.join(' '), on = Object.keys(WORDS).filter(w => new RegExp(`\\b${w}\\b`).test(all)); return on.length ? `<div class="dp-gloss">${on.map(w => `<p><b>${w}</b> ${WORDS[w]}</p>`).join('')}</div>` : '';
 }
+/* the button that starts something. The first time, it also says whether with sound: it's a tap that lets a browser play any */
+const start = (id, t, ask) => ask ? go(id, 'Play with sound') + plain('hush', 'Play quietly') : go(id, t);
 const health = n => `Timmy has ${n.hp} of ${n.max} health.`;
 /* a button that has to be tapped twice */
 const twice = (b, text, then) => { b.onclick = () => { if (b.dataset.sure) return then(); b.dataset.sure = 1; b.textContent = text; }; };
@@ -2164,7 +2253,7 @@ const each = (p, key, f) => p.querySelectorAll(`[data-${key}]`).forEach(b => { b
 /* ---------- tonight ---------- */
 const WHERE = [null, 'The upper path tonight. Old Calculus sits at the end of it, bigger than he should be.', 'Deeper down tonight. Old Calculus grew back, and he remembers you.', 'All the way to the bottom tonight, where the Red Complex lives: three of them, on one raft.'];
 /* t: tonight as main.js planned it */
-function tonight(page, save, t, { onGo, onPractice }) {
+function tonight(page, save, t, { onGo, onPractice, ask }) {
   let kit = 'student'; const first = t.night === 1, mood = t.mood && MOODS[t.mood];
   const p = page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-logo"><span>Deep</span> <span>Pocket</span></h1>' + lead('A patient came in with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.')
     : `<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story ? t.what : `Patient ${save.level} has a deep pocket in Gumwood.`} ${WHERE[t.story] || 'The Red Complex has grown back. It does that.'}`)}
@@ -2172,16 +2261,16 @@ function tonight(page, save, t, { onGo, onPractice }) {
     ${mood ? `${lesson(t.lessons.mood)}<div class="dp-box"><b>Tonight: ${esc(mood.name)}</b><div>${esc(mood.text)}</div></div>` : ''}
     ${t.kits ? `${lesson(t.lessons.kit)}<h2 class="dp-stem dp-ask" id="dp-kitH">Pack your bag</h2><div class="dp-cards3" role="group" aria-labelledby="dp-kitH">${t.kits.map(k => row({ at: `data-kit="${k}"`, art: KITS[k].bag[0], name: KITS[k].name, text: KITS[k].text, more: `aria-pressed="${k === kit}"` })).join('')}</div>` : ''}
     ${save.rooms.length ? `<p class="dp-helps"><b>Your practice helps</b>${save.rooms.map(r => `<span>${esc(ROOMS[r].text)}</span>`).join('')}</p>` : ''}</div>
-    ${foot(go('down', first ? 'Send Timmy down' : 'Go down'), onPractice ? plain('toPrac', 'Back to the practice') : '')}`, first ? 'Deep Pocket' : 'Tonight');
-  each(p, 'kit', k => { kit = k; p.querySelectorAll('[data-kit]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kit === k)); }); page.$('down').onclick = () => onGo(kit); if (onPractice) page.$('toPrac').onclick = onPractice;
+    ${foot(start('down', first ? 'Send Timmy down' : 'Go down', ask), onPractice ? plain('toPrac', 'Back to the practice') : '')}`, first ? 'Deep Pocket' : 'Tonight');
+  each(p, 'kit', k => { kit = k; p.querySelectorAll('[data-kit]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kit === k)); }); page.$('down').onclick = () => { if (ask) ask(true); onGo(kit); }; if (ask) page.$('hush').onclick = () => { ask(false); onGo(kit); }; if (onPractice) page.$('toPrac').onclick = onPractice;
 }
 /* a night was left in the middle */
-function resume(page, night, number, given, { onCarry, onEnd }) {
+function resume(page, night, number, given, { onCarry, onEnd, ask }) {
   const s = night.fight, on = s && s.foes.filter(f => !f.down).map(f => esc(f.name)), left = night.path.stops.length - 1 - night.at;
   const where = s ? `Turn ${s.turn} against ${on.length > 1 ? on.slice(0, -1).join(', ') + ' and ' + on.at(-1) : on[0]}.` : night.at < 0 ? 'At the top of the path.' : left ? `${count(left, 'stop')} from the end of the path.` : 'At the end of the path.';
   page.sheet(`<div class="dp-body"><h2>Timmy is right where you left him</h2>${lead(`Night ${number}. ${where} He has ${s ? s.hp : night.hp} of ${s ? s.max : night.max} health.${given ? ` You’ve earned $${given} so far.` : ''}`)}</div>
-    ${foot(go('carry', 'Carry on'), plain('give', 'End this night'))}`, 'Welcome back');
-  page.$('carry').onclick = onCarry; twice(page.$('give'), 'Tap again to end it. You keep what you’ve earned.', onEnd);
+    ${foot(start('carry', 'Carry on', ask), plain('give', 'End this night'))}`, 'Welcome back');
+  page.$('carry').onclick = () => { if (ask) ask(true); onCarry(); }; if (ask) page.$('hush').onclick = () => { ask(false); onCarry(); }; twice(page.$('give'), 'Tap again to end it. You keep what you’ve earned.', onEnd);
 }
 
 /* ---------- the way down ---------- */
@@ -2270,7 +2359,7 @@ function pay(page, sound, { e, n, missed, to, onDone }) {
     ${friends.length ? `<p class="dp-box"><b>${friends.join(' and ')} made friends with Timmy tonight.</b></p>` : ''}${more.length ? list(more) : ''}
     ${cues.length ? `<div class="dp-miss"><b>Worth remembering</b>${cues.map(q => `<p>${esc(q.cue)}</p>`).join('')}</div>` : ''}</div>${foot(go('on', esc(to)))}`, e.won ? 'Pocket cleared' : 'The end of the night');
   page.$('on').onclick = onDone;
-  const el = page.$('sum'); let k = 0;
+  const el = page.$('sum'); let k = 0; sound.play('pay');
   (function tick() { if (!el.isConnected) return; const f = Math.min(1, ++k / 16); el.textContent = '$' + Math.round(e.pay.total * f); if (k % 2) sound.play('coin', k >> 1); if (f < 1) setTimeout(tick, 45); })();
 }
 
@@ -2437,7 +2526,7 @@ def("save.js", function(module, require){
      best    { level: 4, 'tool:hoe': 1 }               only grows: the higher one. tool: an instrument found; friend: nights a germ made
                                                        friends; story: how far a region's story is; seen: a thing that has been
                                                        explained (data/lessons.js)
-     last    { night: { at, v }, sound: { at, v } }    the newest one. night: the night in progress (rules/tonight.js); solace: the last
+     last    { night: { at, v }, sound: { at, v } }    the newest one. sound: on or off, once it's been asked; music, effects: how loud, 0 to 1; night: the night in progress (rules/tonight.js); solace: the last
                                                        night was lost, and the next starts with a charm
      born    { id: 0 }                                 which save this is, and how many times it was started over; linked devices
                                                        have both ids. A save from before a start-over loses to the one after it
@@ -2514,14 +2603,14 @@ function open(store, now = Date.now) {
   return {
     get data() { return s; }, get rev() { return rev; }, take(other) { s = merge(s, other); return change(); },
     get money() { return money(s); }, get level() { return s.best.level; }, get fights() { return total(s, 'fights'); }, get wins() { return total(s, 'wins'); },
-    get rooms() { return Object.keys(s.clinic.rooms).filter(r => Object.hasOwn(ROOMS, r)); }, get sound() { return get('sound', true) !== false; }, get tonight() { return get('night', null); },
+    get rooms() { return Object.keys(s.clinic.rooms).filter(r => Object.hasOwn(ROOMS, r)); }, get sound() { return get('sound', true) !== false; }, get asked() { return get('sound', null) !== null; }, volume(k) { const v = get(k, 1); return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; }, get tonight() { return get('night', null); },
     earn(n) { if (n) mine(p => { p.earned += n; }); }, began() { mine(p => { p.fights++; }); }, won() { mine((p, s) => { p.wins++; s.best.level++; }); },
     buy(room) { const k = room + ':1', c = ROOMS[room].cost; change(); if (s.bought[k] !== undefined || money(s) < c) return false; change(s => { s.bought[k] = c; }); return true; },
     /* what only grows: is it there, how far it is, and more of it */
     has(k) { return !!s.best[k]; }, far(k) { return s.best[k] || 0; }, mark(k, n = 1) { if (!(s.best[k] >= n)) change(s => { s.best[k] = Math.max(s.best[k] || 0, n); }); },
     get solace() { return get('solace', false) === true; }, setSolace(on) { if (on !== (get('solace', false) === true)) last('solace', !!on); },
-    setSound(on) { last('sound', !!on); }, night(v) { if (v || get('night', null)) last('night', v ? JSON.parse(JSON.stringify(v)) : null); },
-    erase() { change(s => { const born = {}; for (const k in s.born) born[k] = s.born[k] + 1; Object.assign(s, blank(), { born }, s.last.sound ? { last: { sound: s.last.sound } } : {}); }); },
+    setSound(on) { last('sound', !!on); }, setVolume(k, v) { last(k, v); }, night(v) { if (v || get('night', null)) last('night', v ? JSON.parse(JSON.stringify(v)) : null); },
+    erase() { change(s => { const born = {}; for (const k in s.born) born[k] = s.born[k] + 1; Object.assign(s, blank(), { born }, { last: Object.fromEntries(['sound', 'music', 'effects'].filter(k => s.last[k]).map(k => [k, s.last[k]])) }); }); },
   };
 }
 
@@ -2719,7 +2808,8 @@ const ID = 'deep-pocket', REGION = 'gumwood', TALE = 'story:' + REGION, FLOWERS 
 module.exports = function open(root, engine, url) {
   const page = openPage(root, new URL(url('icons.webp'), document.baseURI).href), $ = page.$, tried = id => (engine.state.seen || {})[id], last = id => { const a = tried(id); return a ? !!a.last : null; };      // the hub's record: { n, c, last }
   const save = saves.open(localStorage), sync = saves.sync(save, { ...server, onTake: () => refresh() });
-  let bank = null, W = null, sound = player(save.sound), hand = null, scene = null, closed = false, phase = 'load', now = null;
+  const hears = () => save.asked && save.sound;
+  let bank = null, W = null, sound = player({ on: hears(), music: save.volume('music'), effects: save.volume('effects') }), hand = null, scene = null, closed = false, phase = 'load', now = null;
   /* n: the night (rules/night.js). S: the fight in it. Q: what it has asked (learn/queue.js). cur: the question on the sheet. given: what's
      been paid so far. e: how the night ended, once it has */
   let n = null, S = null, Q = null, number = 0, cur = null, since = 0, missed = [], given = 0, e = null, planned = [], later = null, coached = save.fights > 0;
@@ -2756,12 +2846,12 @@ module.exports = function open(root, engine, url) {
   /* its own question, or one that was missed coming back: always when a boss is angry, else now and then */
   function nextQuestion() {
     readPlan(); const ctx = context(), back = S.foes.some(f => !f.down && f.raged) || Math.random() < .4; cur = (back && queue.comeback(Q, ctx)) || queue.next(Q, ctx); if (!cur) return none();
-    queue.asked(Q, cur); keep(); sound.play('tap'); showQuestion();
+    queue.asked(Q, cur); keep(); sound.play('page'); showQuestion();
   }
   const none = () => stuck('There are no questions to ask yet. Come back once the bank has loaded.');
   function showQuestion() {
     scene.turn(false); scene.draw(); scene.intents(); now = sheet.ask(page, engine, { q: cur.q, line: cur.comeback ? 'You missed one like this. Get even: 4 energy and a charged instrument.' : '', onPick: () => sound.play('pick'), onLock: lock });
-    setPhase('question'); since = performance.now(); if (closed) return;
+    setPhase('question'); sound.asking(true); since = performance.now(); if (closed) return;
     page.say(S.foes.map((f, i) => f.down ? '' : `${f.name}: ${page.told(rules.sees(S, i) ? rules.intent(S, 0, i) : null)}. `).join(''));
   }
   /* one answer, recorded by the hub's one path, once */
@@ -2776,7 +2866,8 @@ module.exports = function open(root, engine, url) {
     const [head, sub] = ok ? [comeback ? 'Got it this time!' : S.streak > 2 ? `Right! ${S.streak} in a row` : 'Right!', `${got}${S.charged ? `, and your next instrument does ${big}` : ''}${S.hp > before ? `. Healed ${S.hp - before}` : ''}.${rushed && sure ? ' That was too quick to charge.' : ''}`]
       : ['Not this time', `${got}${sure ? ', and you’re exposed: its next attack does double' : ''}.`];
     page.quiet(); sheet.tell(page, engine, { q, pick, shown, ok, sure, head, sub, to: over ? 'Carry on' : 'Pick your instruments', onDone: turn });
-    if (ok) { sound.play('right', S.streak); W.cheer(S.streak); scene.show.hp = ev[0].hp; if (S.hp > before) page.popup(W.timPos(2.2), `+${S.hp - before}`, 'heal'); } else { sound.play('wrong'); W.flinch(); W.roarSmall(); }
+    sound.play('lock'); sound.asking(false); sound.streak(S.streak);
+    if (ok) { sound.play('right', S.streak, .09); W.cheer(S.streak); scene.show.hp = ev[0].hp; if (S.hp > before) page.popup(W.timPos(2.2), `+${S.hp - before}`, 'heal'); } else { sound.play('wrong', 0, .09); W.flinch(); W.roarSmall(); }
     scene.draw(); if (ev.some(e => e.k === 'friend')) later = ev; else scene.act(ev);      // a new friend waits until the sheet is out of the way
   }
 
@@ -2808,21 +2899,21 @@ module.exports = function open(root, engine, url) {
 
   /* ---------- a fight, from the way in to the way out ---------- */
   async function fight(back) {
-    S = n.fight; ready = null; readPlan(); scene.begin(S, n.path.stops[n.at][n.way].kind === 'boss'); $('hud').hidden = false; setPhase('act'); page.el.focus(); sound.heat(0); sound.play('growl', true, 1.1);
+    S = n.fight; ready = null; readPlan(); scene.begin(S, n.path.stops[n.at][n.way].kind === 'boss'); $('hud').hidden = false; setPhase('act'); page.el.focus(); sound.song(n.teach !== 1 && n.path.stops[n.at][n.way].kind === 'boss' ? 'boss' : REGION); sound.air(REGION); sound.heat(1);
     await W.enter(scene.cast()); if (closed) return;
-    S.foes.forEach((f, i) => { if (f.down) return; W.setPlates(i, f.tartar); W.dose(i, f.dose); if (f.raged || f.numb) W.carry(i, f.raged, f.numb); }); W.aim(scene.show.at); if (S.foes.some(f => f.tartar)) sound.play('rock'); if (S.foes.some(f => f.raged)) sound.heat(1); if (S.block) W.block(true); bleeds(); await W.wait(350);
+    S.foes.forEach((f, i) => { if (f.down) return; W.setPlates(i, f.tartar); W.dose(i, f.dose); if (f.raged || f.numb) W.carry(i, f.raged, f.numb); }); W.aim(scene.show.at); if (S.foes.some(f => f.tartar)) sound.play('grow'); if (S.foes.some(f => f.raged)) sound.heat(2); if (S.block) W.block(true); bleeds(); await W.wait(350);
     if (closed) return; await hello(); if (closed) return; if (S.phase === 'play') { $('play').hidden = false; setPhase('play'); hint(); scene.turn(true); return hand.deal(S); }
     if (back && cur) return showQuestion(); nextQuestion();
   }
   async function fought() {
-    if (closed) return; setPhase('act'); $('hud').hidden = $('play').hidden = $('panel').hidden = true; page.quiet(); page.layout(); sound.heat(0); W.block(false); S = null; cur = null; await W.wait(120); stop();
+    if (closed) return; setPhase('act'); $('hud').hidden = $('play').hidden = $('panel').hidden = true; page.quiet(); page.layout(); sound.asking(false); sound.heat(0); W.block(false); S = null; cur = null; await W.wait(120); stop();
   }
 
   /* a bleeding place glows until its stop is behind you */
   const bleeds = () => W.bleed(['fight', 'camp', 'peddler', 'encounter'].includes(n.stage) && !!n.path.stops[n.at][n.way].bleeding);
   /* the first time you meet a germ, it says something */
   async function hello() {
-    const i = S.foes.findIndex(f => !f.down && !save.has('met:' + f.id) && GERM.of(f.id).hello); if (i < 0) return; const f = S.foes[i]; save.mark('met:' + f.id); sound.play('growl'); W.aim(i);
+    const i = S.foes.findIndex(f => !f.down && !save.has('met:' + f.id) && GERM.of(f.id).hello); if (i < 0) return; const f = S.foes[i]; save.mark('met:' + f.id); W.grumble(i); W.aim(i);
     await page.bubble(() => W.foePos(4.1, i), GERM.of(f.id).hello, 1700); W.aim(scene.show.at);
   }
 
@@ -2831,11 +2922,11 @@ module.exports = function open(root, engine, url) {
   /* whatever the night waits for now. back: it was picked up from the save; came: Timmy has just walked here */
   async function stop({ back, came } = {}) {
     if (closed) return; now = null; page.quiet(); if (n.stage === 'over') return ending(); if (n.stage === 'fight') return fight(back);
-    if (back || came) { setPhase('act'); const who = WHO[n.stage]; if (who) sound.play('door'); const there = W.arrive(who ? who() : null); bleeds(); await there; if (closed) return; }
+    if (back || came) { setPhase('act'); const who = WHO[n.stage]; if (who) sound.play(n.stage === 'camp' ? 'kettle' : 'door', 0, .9, .3); const there = W.arrive(who ? who() : null); bleeds(); await there; if (closed) return; }
     const s = STAGE[n.stage]; setPhase(n.stage); s();
   }
   /* something was chosen: keep it, then go on */
-  function did(name = 'tap', i) { sound.play(name, i); settle(); if (n.flowers && !['fight', 'camp', 'peddler', 'encounter'].includes(n.stage)) W.bloom(); }
+  function did(name = 'tap', i) { sound.play(name, i); settle(); if (n.flowers && !['fight', 'camp', 'peddler', 'encounter'].includes(n.stage)) { W.bloom(); sound.play('bloom', 0, .15); } }
   /* the same stop, again: something on its sheet has changed */
   const again = () => STAGE[n.stage]();
   async function off() { setPhase('act'); $('panel').hidden = true; page.layout(); await W.goOn(); }
@@ -2854,17 +2945,17 @@ module.exports = function open(root, engine, url) {
     camp() {
       const trial = JSON.parse(JSON.stringify(n)), heal = nights.camp(trial, 'rest').hp - n.hp;
       screens.camp(page, n, { text: lesson('camp'), heal,
-        onRest: async () => { if (phase !== 'camp') return; nights.camp(n, 'rest'); did(); setPhase('act'); $('panel').hidden = true; page.layout(); await W.sleep(); if (heal) page.popup(W.timPos(2.2), `+${heal}`, 'heal'); sound.play('mirror'); await W.wait(400); stop(); },
+        onRest: async () => { if (phase !== 'camp') return; nights.camp(n, 'rest'); did(); setPhase('act'); $('panel').hidden = true; page.layout(); await W.sleep(); if (heal) page.popup(W.timPos(2.2), `+${heal}`, 'heal'); sound.play('heal'); await W.wait(400); stop(); },
         onPolish: () => { sound.play('tap'); screens.choose(page, n, { title: 'Polish which one?', line: 'It stays better for the rest of tonight.', act: 'Polish it', better: true, back: 'Back', onBack: again, onTake: u => { if (phase !== 'camp') return; nights.camp(n, 'polish', u); did('card'); got(); } }); },
         onClean: () => { sound.play('tap'); screens.choose(page, n, { title: 'Leave which one?', line: 'It stays behind for the rest of tonight.', act: 'Leave it here', back: 'Back', onBack: again, onTake: u => { nights.camp(n, 'clean', u); did('card'); again(); } }); } });
     },
     peddler() {
-      screens.peddler(page, n, { text: lesson('peddler'), money: nights.money(n), onBuy: k => { nights.buy(n, k); did('coin', k); W.cheer(1); again(); },
-        onSell: () => { sound.play('tap'); screens.choose(page, n, { title: 'Take which one?', line: 'The snail keeps it for the rest of tonight.', act: `Hand it over for $${n.shop.remove}`, back: 'Back', onBack: again, onTake: u => { nights.sell(n, u); did('coin'); again(); } }); },
+      screens.peddler(page, n, { text: lesson('peddler'), money: nights.money(n), onBuy: k => { nights.buy(n, k); did('spend'); W.cheer(1); again(); },
+        onSell: () => { sound.play('tap'); screens.choose(page, n, { title: 'Take which one?', line: 'The snail keeps it for the rest of tonight.', act: `Hand it over for $${n.shop.remove}`, back: 'Back', onBack: again, onTake: u => { nights.sell(n, u); did('spend'); again(); } }); },
         onLeave: () => { if (phase !== 'peddler') return; nights.leave(n); did(); next(); } });
     },
     encounter() {
-      const m = n.meeting, done = async (before, k) => { did('card'); if (n.meeting && (n.meeting.owes || n.meeting.asked)) return again(); if (n.hp > before) page.popup(W.timPos(2.2), `+${n.hp - before}`, 'heal'); W.got(); await bye(k); if (!closed) stop(); }; met = m.scene;
+      const m = n.meeting, done = async (before, k) => { did('card'); if (n.meeting && (n.meeting.owes || n.meeting.asked)) return again(); if (n.hp > before) page.popup(W.timPos(2.2), `+${n.hp - before}`, 'heal'); sound.play(n.hp > before ? 'heal' : 'set'); W.got(); await bye(k); if (!closed) stop(); }; met = m.scene;
       const walk = async () => { did(); await bye('no'); if (!closed) stop(); };
       if (m.owes) return screens.choose(page, n, { title: m.owes.remove ? 'Leave which one?' : 'Which one?', line: m.owes.remove ? m.owes.instrument ? 'Hand one over, and pick a better one.' : 'It stays behind for the rest of tonight.' : 'It stays better for the rest of tonight.', act: m.owes.remove ? 'Hand it over' : 'Polish it', better: !m.owes.remove, back: 'Never mind', onBack: () => { if (phase !== 'encounter') return; nights.offer(n, null); walk(); }, onTake: u => { if (phase !== 'encounter') return; nights.offer(n, u); done(n.hp, m.took); } });
       if (m.asked) return riddle();
@@ -2874,15 +2965,15 @@ module.exports = function open(root, engine, url) {
   /* someone on the way down asks one */
   function riddle() {
     if (!cur) { readPlan(); cur = queue.next(Q, context()); if (!cur) return none(); queue.asked(Q, cur); keep(); }
-    const who = sceneOf(n.meeting.scene); now = sheet.ask(page, engine, { q: cur.q, riddle: true, line: who.asks || 'A riddle', onPick: () => sound.play('pick'), onLock: answered }); setPhase('question');
+    const who = sceneOf(n.meeting.scene); now = sheet.ask(page, engine, { q: cur.q, riddle: true, line: who.asks || 'A riddle', onPick: () => sound.play('pick'), onLock: answered }); setPhase('question'); sound.asking(true);
     function answered(sure, pick, shown) {
-      if (phase !== 'question') return; setPhase('verdict'); const { q } = cur, ok = record(false, pick), was = nights.money(n); nights.reply(n, ok); cur = null; settle(); sound.play(ok ? 'right' : 'wrong'); if (ok) W.cheer(2); else W.flinch();
+      if (phase !== 'question') return; setPhase('verdict'); const { q } = cur, ok = record(false, pick), was = nights.money(n); nights.reply(n, ok); cur = null; settle(); sound.asking(false); sound.play(ok ? 'right' : 'wrong', 1); if (ok) W.cheer(2); else W.flinch();
       sheet.tell(page, engine, { q, pick, shown, ok, sure: false, head: ok ? 'Right!' : 'Not this time', sub: `${ok ? 'A charm for you.' : `$${nights.money(n) - was} for trying.`} ${who.bye[ok ? 'right' : 'wrong'] || ''}`, to: 'Carry on', onDone: next });
     }
   }
   /* the pay, and what the night brought */
   function ending() {
-    $('hud').hidden = $('play').hidden = true; const won = e, day = save.fights > 1;
+    $('hud').hidden = $('play').hidden = true; sound.song(e.won ? 'theme' : 'night'); const won = e, day = save.fights > 1;
     screens.pay(page, sound, { e, n, missed, to: day ? 'Go to your practice' : 'On to the next night', onDone: async () => { if (phase !== 'end' || e !== won) return; if (e.story) await tell(e.story, 'after'); if (closed) return; if (day) practice(); else lobby(); } }); setPhase('end');
   }
 
@@ -2890,9 +2981,9 @@ module.exports = function open(root, engine, url) {
   const told = (k, when) => `told:${REGION}:${k}:${when}`;
   /* a scene of it, in the practice, unless it's been read: k is which night, when is 'before' or 'after' */
   function tell(k, when) {
-    if (!k || save.has(told(k, when)) || closed) return Promise.resolve(); setPhase('act'); page.quiet(); $('hud').hidden = $('play').hidden = true; W.scene('practice'); W.showRooms(save.rooms); sound.start(); sound.song('practice');
+    if (!k || save.has(told(k, when)) || closed) return Promise.resolve(); setPhase('act'); page.quiet(); $('hud').hidden = $('play').hidden = true; W.scene('practice'); W.showRooms(save.rooms); sound.start(); sound.air('practice'); sound.song(when === 'before' ? 'evening' : 'morning');
     return new Promise(done => {
-      screens.talk(page, { name: PATIENT.name, lines: PATIENT.nights[k - 1][when], still: W.calm, face: (kind, on) => W.still(PATIENT.who, FACES[kind][on ? 1 : 0]), onLine: i => { if (i) sound.play('tap'); }, onDone: () => { if (phase !== 'talk') return; save.mark(told(k, when)); setPhase('act'); $('panel').hidden = true; page.layout(); done(); } });
+      screens.talk(page, { name: PATIENT.name, lines: PATIENT.nights[k - 1][when], still: W.calm, face: (kind, on) => W.still(PATIENT.who, FACES[kind][on ? 1 : 0]), onLine: i => { if (i) sound.play('page'); }, onDone: () => { if (phase !== 'talk') return; save.mark(told(k, when)); setPhase('act'); $('panel').hidden = true; page.layout(); done(); } });
       setPhase('talk');
     });
   }
@@ -2917,15 +3008,16 @@ module.exports = function open(root, engine, url) {
   /* another device had played on: what's on screen between nights says so. A night being played stays as it is */
   function refresh() { if (closed || shown === looks()) return; if (phase === 'title') lobby(); else if (phase === 'practice') practice(true); }
   function lobby() {
-    n = S = cur = e = now = later = null; shown = looks(); $('hud').hidden = $('play').hidden = true; page.quiet(); W.well(save.far(TALE), save.far(FLOWERS)); W.scene('fight'); W.reset();
+    n = S = cur = e = now = later = null; shown = looks(); $('hud').hidden = $('play').hidden = true; page.quiet(); W.well(save.far(TALE), save.far(FLOWERS)); W.scene('fight'); W.reset(); sound.air(REGION); sound.song('theme');
+    const ask = sound.here && !save.asked ? hear : null;      // once, on the first button that starts something
     const was = tonight.unpack(save.tonight); if (!was && save.tonight) save.night(null);
-    if (was) screens.resume(page, was.night, save.fights, was.given, { onCarry: () => carry(was), onEnd: () => { save.night(null); sync.soon(); sound.play('tap'); lobby(); } });
-    else { const t = plan(); number = t.teach; t.lessons = { mood: t.mood ? lesson('mood') : '', kit: t.kits ? lesson('kit') : '' }; screens.tonight(page, save, t, { onGo: kit => begin(t, kit), onPractice: save.fights > 1 ? () => practice() : null }); }
+    if (was) screens.resume(page, was.night, save.fights, was.given, { onCarry: () => carry(was), onEnd: () => { save.night(null); sync.soon(); sound.play('tap'); lobby(); }, ask });
+    else { const t = plan(); number = t.teach; t.lessons = { mood: t.mood ? lesson('mood') : '', kit: t.kits ? lesson('kit') : '' }; screens.tonight(page, save, t, { onGo: kit => begin(t, kit), onPractice: save.fights > 1 ? () => practice() : null, ask }); }
     setPhase('title');
   }
-  const music = () => { sound.start(); sound.play('card'); sound.song('pocket'); $('panel').hidden = true; };
+  const music = () => { sound.start(); sound.play('lock'); sound.air(REGION); sound.song(REGION); $('panel').hidden = true; };
   async function begin(t, kit) {
-    if (phase !== 'title') return; music(); e = null; setPhase('act'); page.layout(); if (t.teach !== 1) { if (!await arrived()) return; await tell(t.story, 'before'); if (closed) return; W.scene('fight'); sound.song('pocket'); }
+    if (phase !== 'title') return; music(); e = null; setPhase('act'); page.layout(); if (t.teach !== 1) { if (!await arrived()) return; await tell(t.story, 'before'); if (closed) return; W.scene('fight'); sound.air(REGION); sound.song(REGION); }
     n = nights.create({ seed: Math.floor(Math.random() * 1e9), region: REGION, story: t.story, kit, mood: t.mood, rooms: Object.fromEntries(save.rooms.map(r => [r, 1])), pool: pool(), solace: t.solace, teach: t.teach });
     if (t.solace) save.setSolace(false); save.began(); number = save.fights; const A = engine.state.arcade; if (A && A.plays) { A.plays[ID] = (A.plays[ID] || 0) + 1; engine.save(); }
     Q = queue.start(); missed = []; given = 0; cur = null; if (t.teach === 1) nights.go(n, 0);      // the first night has no path: one germ, and that's the night
@@ -2939,20 +3031,23 @@ module.exports = function open(root, engine, url) {
 
   /* ---------- the practice ---------- */
   function practice(still) {
-    n = S = e = now = null; number = save.fights > 10 ? 0 : save.fights; shown = looks(); $('hud').hidden = $('play').hidden = true; page.quiet(); if (!still) { W.scene('practice'); W.showRooms(save.rooms); sound.start(); sound.song('practice'); sound.play('door'); }
+    const back = phase === 'title'; n = S = e = now = null; number = save.fights > 10 ? 0 : save.fights; shown = looks(); $('hud').hidden = $('play').hidden = true; page.quiet(); if (!still) { W.scene('practice'); W.showRooms(save.rooms); sound.start(); sound.air('practice'); sound.song(back ? 'night' : 'morning'); sound.play('door', 0, .2); }
     screens.practice(page, W.art, save, { text: save.has('seen:room') ? '' : LESSONS.room.text,
-      onBuild: build, onNext: () => { sound.play('tap'); sound.song(null); lobby(); },
-      onErase: () => { save.erase(); sync.soon(); sound.song(null); lobby(); },
+      onBuild: build, onNext: () => { sound.play('tap'); lobby(); },
+      onErase: () => { save.erase(); sync.soon(); lobby(); },
     }); save.mark('seen:room'); setPhase('practice');
   }
   async function build(k) {
-    if (phase !== 'practice' || !save.buy(k)) return; sync.soon(); setPhase('act'); sound.play('coin', 3); $('panel').hidden = true; page.layout();
-    await W.build(k, save.rooms.length, i => sound.play('slam', i)); sound.play('built'); page.shout(ROOMS[k].name + '!', 'gold'); await W.wait(1300); practice(true);
+    if (phase !== 'practice' || !save.buy(k)) return; sync.soon(); setPhase('act'); sound.play('spend'); $('panel').hidden = true; page.layout();
+    await W.build(k, save.rooms.length, () => sound.play('hammer')); sound.play('built'); page.shout(ROOMS[k].name + '!', 'gold'); await W.wait(1300); practice(true);
   }
 
   /* ---------- buttons and keys ---------- */
-  const drawMute = () => { $('mute').innerHTML = icon(save.sound ? 'on' : 'off'); $('mute').setAttribute('aria-pressed', save.sound); }; drawMute();
-  $('mute').onclick = () => { save.setSound(!save.sound); sound.start(); sound.mute(!save.sound); drawMute(); };
+  /* no files to play yet (sound/files.js `up`): nothing to turn on, so nothing to tap */
+  const drawMute = () => { const on = hears(); $('mute').hidden = $('mix').hidden = !sound.here; $('mute').innerHTML = icon(on ? 'on' : 'off'); $('mute').setAttribute('aria-pressed', on); }; drawMute();
+  function hear(on) { save.setSound(on); sound.set(on); drawMute(); }
+  $('mute').onclick = () => { const first = !save.asked; hear(!hears()); if (first && phase === 'title') lobby(); };
+  for (const k of ['music', 'effects']) { $(k).value = save.volume(k) * 100; $(k).oninput = () => sound.volume(k, $(k).value / 100); $(k).onchange = () => { save.setVolume(k, $(k).value / 100); sound.play('right', 1); }; }
   /* from its top: the button it would open on is at the end */
   const dialog = id => { $(id).showModal(); $(id).scrollTop = 0; };
   $('helpBtn').onclick = () => dialog('help'); $('helpClose').onclick = () => $('help').close(); $('end').onclick = endTurn; page.onAim = aim;
@@ -2991,7 +3086,7 @@ module.exports = function open(root, engine, url) {
     page.close(); sound.close(); if (W) W.close();
   }
   function stuck(text) {
-    n = S = null; if (W) W.close(); sound.song(null); const l = $('load') || document.createElement('div'); l.id = 'dp-load'; l.className = ''; l.innerHTML = '<div><p></p><button type="button" class="dp-go" data-back>Back to the arcade</button></div>'; l.querySelector('p').textContent = text; page.el.append(l); setPhase('stuck'); l.querySelector('button').focus();
+    n = S = null; if (W) W.close(); sound.song(null); sound.air(null); const l = $('load') || document.createElement('div'); l.id = 'dp-load'; l.className = ''; l.innerHTML = '<div><p></p><button type="button" class="dp-go" data-back>Back to the arcade</button></div>'; l.querySelector('p').textContent = text; page.el.append(l); setPhase('stuck'); l.querySelector('button').focus();
   }
 
   (async () => {
@@ -3004,12 +3099,12 @@ module.exports = function open(root, engine, url) {
       const w = await world({ canvas: $('view'), root: page.el, url, gone: () => closed, onLost: () => stuck('The graphics stopped on this device. Your answers and money are saved. Open the game again to carry on.') });
       if (closed) { w.close(); return; } W = w;
     } catch (e) { if (!closed) { console.error(e); stuck('The game couldn’t start in this browser. Try another browser or device. Your questions are all in the Question Bank.'); } return; }
-    page.world(W); scene = acting(page, W, sound); hand = hands(page, sound, playCard, takeOne); $('faceMe').src = W.art.timmy; readPlan();
+    page.world(W); W.onsound = (name, x, late) => sound.play(name, 0, late, x); scene = acting(page, W, sound); hand = hands(page, sound, playCard, takeOne); $('faceMe').src = W.art.timmy; readPlan();
     { const i = new Image(); i.src = url('icons.webp'); try { await i.decode(); } catch (e) { /* they come in when they come */ } if (closed) return; }
     if (owed()) { if (!await arrived()) return; $('load').classList.add('dp-off'); await tell(owed(), 'after'); if (closed) return; } lobby(); sync.start();
     const l = $('load'); l.classList.add('dp-off'); setTimeout(() => { if (phase !== 'stuck') l.remove(); }, 600);
   })();
-  return { close, get phase() { return phase; }, get night() { return n; }, get fight() { return S; }, get ended() { return e; }, get question() { return cur && cur.q; }, get save() { return save; }, get world() { return W; } };
+  return { close, get phase() { return phase; }, get night() { return n; }, get fight() { return S; }, get ended() { return e; }, get question() { return cur && cur.q; }, get save() { return save; }, get world() { return W; }, get sound() { return sound; } };
 };
 });
 window.BoardsPocket = require("main.js");

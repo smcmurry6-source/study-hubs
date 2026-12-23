@@ -46,7 +46,7 @@ test('no money is lost or made twice, and a room bought on both is paid for once
 });
 test('two tabs on one device add up', () => { const st = store(), a = box(st), b = box(st); a.earn(100); b.earn(50); a.earn(10); b.buy('steri'); eq([a.money, b.money], [160, 160]); a.earn(100); eq(a.money, 260); ok(b.buy('steri')); eq(b.money, 60); });
 test('starting over holds on every device, and what comes after it stays', () => {
-  const a = box(), b = box(); a.earn(500); a.buy('steri'); a.setSound(false); b.take(clone(a.data)); b.earn(100); a.erase(); eq([a.money, a.rooms, a.level, a.sound], [0, [], 1, false]); a.earn(25);
+  const a = box(), b = box(); a.earn(500); a.buy('steri'); a.setSound(false); b.take(clone(a.data)); b.earn(100); a.erase(); eq([a.money, a.rooms, a.level, a.sound], [0, [], 1, false]); eq([a.asked, box().asked, box().volume('music')], [true, false, 1]); a.setVolume('music', .4); a.erase(); eq([a.volume('music'), a.volume('effects')], [.4, 1]); a.earn(25);
   b.take(clone(a.data)); eq([b.money, b.rooms], [25, []]); a.take(clone(b.data)); eq(a.money, 25);
 });
 test('the newest night wins, and a finished one stays finished', () => {
