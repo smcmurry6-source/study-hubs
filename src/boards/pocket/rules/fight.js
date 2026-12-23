@@ -5,8 +5,8 @@
 'use strict';
 const { BAG } = require('../data/instruments.js'), GERM = require('../data/germs.js'), CHARMS = require('../data/charms.js'), KITS = require('../data/kits.js');
 const MOODS = require('../data/moods.js'), DEPTHS = require('../data/depths.js'), ROOM = require('../data/night-rooms.js'), HABITS = require('./habits.js');
-const { V, def, size, count } = require('./verbs.js'), { next, shuffle } = require('./rng.js');
-const HAND = 5, HOLD = 8, RUN = 4, ENERGY = 3, HEAL = 3, BIG = 14, RAGE = 2, LATE = 12;      // LATE: from here every germ gets angrier each turn, so a fight always ends
+const { V, def, size, count, attacks, spends, twice } = require('./verbs.js'), { next, shuffle } = require('./rng.js');
+const HAND = 5, HOLD = 8, RUN = 4, ENERGY = 3, HEAL = { sure: 8, unsure: 1 }, BIG = 14, RAGE = 2, LATE = 7;      // LATE: a long fight. From the end of this turn every germ is 2 angrier each turn, so it always ends
 const depthN = id => DEPTHS[DEPTHS.findIndex(d => d.id === id)].n;
 
 /* foes: [{ id, scale, pow, ... }]: a germ's id, how much of its health and strength it comes with, and anything to change on it */
@@ -48,7 +48,7 @@ const room = (s, id, what) => s.rooms[id] ? ROOM[id][what][Math.min(3, s.rooms[i
 const sets = (s, id) => s.sets.filter(c => c.id === id);
 const alive = s => s.foes.filter(f => !f.down);
 const aim = s => { const f = s.foes[s.target]; return f && !f.down ? f : alive(s)[0]; };
-const run = s => Math.min(has(s, 'golden') ? num('golden') : RUN, Math.max(0, s.streak - 1));
+const run = s => Math.min(has(s, 'golden') ? num('golden') : RUN, s.streak);
 const charge = s => Math.max(has(s, 'loupes') ? num('loupes') : 2, s.charged === 2 ? KITS.surgeon.n : 2);
 const limit = s => has(s, 'tray') ? 10 : HOLD;
 const start = s => (has(s, 'scale') ? num('scale') : 0) + room(s, 'pharmacy', 'dose') + helped(s, 'mixup');
@@ -141,7 +141,7 @@ function answer(s, correct, sure, { comeback = false, rushed = false } = {}) {
     s.right++; s.streak++; s.best = Math.max(s.best, s.streak);
     s.energy = (has(s, 'pager') ? num('pager') : ENERGY) + (comeback ? 1 + (has(s, 'textbook') ? num('textbook') : 0) : 0) + more;
     if (!rushed && (sure || comeback)) s.charged = s.kit === 'surgeon' && sure ? 2 : 1; else if (!has(s, 'stars')) s.charged = 0;
-    s.hp = Math.min(s.max, s.hp + HEAL + (has(s, 'molar') ? num('molar') : 0));
+    s.hp = Math.min(s.max, s.hp + (sure && !rushed ? HEAL.sure : HEAL.unsure) + (has(s, 'molar') ? num('molar') : 0));
     ev.push({ k: 'right', sure, comeback, streak: s.streak, energy: s.energy, charged: !!s.charged, hp: s.hp });
     if (!sure && has(s, 'twosided')) guard(s, num('twosided'), ev, 'twosided');
     const melt = helped(s, 'mutans'); if (melt) for (const f of alive(s)) f.tartar = Math.max(0, f.tartar - melt);
@@ -171,7 +171,7 @@ function befriend(s, ev) {
 function cost(s, c) {
   const d = def(c); let n = d.cost; if (c.free) return 0;
   if (d.kind === 'set') { if (s.keep.etch) return 0; n += alive(s).filter(f => f.id === 'lacework' && f.x.web).length ? 1 : 0; }
-  if (s.kit === 'hygienist' && s.t.played === 4) return 0;
+  if (s.kit === 'hygienist' && s.t.played === 2) return 0;
   if (d.family === 'handpiece' && !s.t.handpiece) n -= sets(s, 'steady').length;
   if (d.family === 'medicine' && s.f.med && !s.t.medicine) n = 0;
   return Math.max(0, n - s.f.less - (s.f.free && n < 2 ? n : 0));
@@ -203,7 +203,7 @@ function one(s, c, ev, stuck) {
   }
   check(s, ev);
 }
-function apply(s, c, ev) { const d = def(c); for (const fx of d.fx) { if (!alive(s).length) break; V[fx[0]](s, c, d, fx, ev, F); } }
+function apply(s, c, ev) { const d = def(c); for (const fx of d.fx) { if (!alive(s).length) break; V[fx[0]](s, c, d, fx, ev, F); } if (s.charged && !attacks(d) && spends(d)) s.charged = 0; }
 /* the pick an Explorer, a Veneer or an Impression asked for. k: which of s.choose.from */
 function choose(s, k) {
   const q = s.choose; if (!q || !q.from[k]) return []; const c = q.from[k], ev = []; s.choose = null;
@@ -212,11 +212,11 @@ function choose(s, k) {
   return ev;
 }
 function endTurn(s) {
-  if (s.phase !== 'play' || s.over || s.choose) return []; const ev = [];
+  if (s.phase !== 'play' || s.over) return []; const ev = []; s.choose = null;      // a pick never made is a pick passed up
   // what stays in hand: brief ones go for good, then the dearest you were allowed to keep
   let hold = s.keep.hold + (has(s, 'sticky') ? num('sticky') : 0); const stay = [], left = s.hand.splice(0).filter(c => !c.brief).map(c => c.free ? { ...c, free: 0 } : c);
   left.sort((a, b) => def(b).cost - def(a).cost).forEach(c => (hold-- > 0 ? stay : s.used).push(c)); ev.push({ k: 'discard' });
-  for (const h of sets(s, 'homecare')) guard(s, 3 + s.energy * def(h).n, ev, 'homecare');
+  for (const h of sets(s, 'homecare')) guard(s, 2 + s.energy * def(h).n, ev, 'homecare');
   s.pile.push(...s.used.splice(0));
   for (const f of alive(s)) if (f.dose > 0) {
     const n = Math.min(f.hp, f.tartar > 0 ? Math.ceil(f.dose / 2) : f.dose), hit = { foe: s.foes.indexOf(f), tar: 0, dmg: n }; f.hp -= n; s.dealing += n; hit.hp = f.hp; hit.tartar = f.tartar;
@@ -229,7 +229,7 @@ function endTurn(s) {
     check(s, ev);
   }
   if (s.over) return ev;
-  for (const f of alive(s)) { f.loose = false; if (s.turn >= LATE) f.anger++; }
+  for (const f of alive(s)) { f.loose = false; if (s.turn >= LATE) f.anger += 2; }
   const keep = has(s, 'glass') || s.keep.linger ? s.block : s.kit === 'guardian' ? Math.floor(s.block / 2) : 0; s.block = keep;
   s.keep = { ...s.keep, bond: 0, linger: 0, thorns: 0, guard: 0, hold: 0 }; if (!has(s, 'stars')) s.charged = 0; s.energy = 0; s.exposed = Math.max(0, s.exposed - 1); s.stuck = null; s.dealt = s.dealing; s.t = fresh(); s.turn++; s.phase = 'question';
   s.hand = stay; if (s.f.back) { s.hand.push(...s.f.back); s.f.back = null; } while (s.hand.length > limit(s)) s.used.push(s.hand.pop());
@@ -265,7 +265,7 @@ function act(s, f, ev) {
 function words(s, c, mark = x => x) {
   const d = def(c), hit = d.fx.find(x => x[0] === 'hit'), dose = d.fx.find(x => x[0] === 'dose'), f = aim(s); let dmg = 0;
   if (hit) { dmg = size(s, { ...c, waiting: 1 }, d, hit, F) * (s.charged ? charge(s) : 1); if (has(s, 'perfect') && !s.block) dmg *= num('perfect'); if (f && f.loose) dmg *= 1.5; }
-  return d.text.replace('{d}', mark(Math.round(dmg))).replace('{m}', dose && f ? mark(V.much(s, d, dose, f, F)) : '');
+  return d.text.replace('{d}', mark(Math.round(dmg))).replace('{m}', dose && f ? mark(twice(s, c, d, V.much(s, d, dose, f, F), F)) : '');
 }
 const PAY = { right: 25, run: 10, stop: 20, boss: 100 };
 /* what one fight on its own pays (the first night, before the path) */

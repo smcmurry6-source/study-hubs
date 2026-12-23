@@ -54,7 +54,7 @@ const strongest = n => n.bag.filter(c => !c.up).sort((a, b) => rate(b.id) + DEF[
 
 /* a whole night. who: { p, sure, wits, picks: 'random' to learn what things are worth }. log is told of every offer */
 function night(opts, who, log) {
-  const n = N.create(opts), r = { seed: (opts.seed * 7919 + 13) | 0 }, dumb = who.picks === 'random' || who.wits === 0; who = { ...who, missed: [], n: 0 };
+  const n = N.create(opts), r = { seed: (opts.seed * 7919 + 13) | 0 }, dumb = who.picks === 'random' || who.wits === 0 && who.picks !== 'sensible'; who = { ...who, missed: [], n: 0 };
   const any = list => Math.floor(next(r) * list.length); let asks = 0, guard = 0; if (opts.wear) n.charms.push(...opts.wear);
   while (n.stage !== 'over' && ++guard < 200) {
     const hurt = n.hp / n.max;

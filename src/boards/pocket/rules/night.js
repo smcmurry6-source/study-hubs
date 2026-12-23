@@ -69,12 +69,12 @@ function go(n, k) {
 function helperN(n, id) { return fights.helped({ helper: n.helper, mood: n.mood }, id); }
 /* which germs, and how strong */
 function foes(n, kind) {
-  const deep = 1 + B.stop * n.at, tale = n.story ? B.story[n.story - 1] : 1, one = (id, role, g = { hp: 1, pow: 1 }) => ({ id, scale: B[role].hp * (B.germ[id] || 1) * g.hp * tale * (role === 'boss' ? 1 : deep), pow: B[role].pow * g.pow * tale * (role === 'boss' ? 1 : deep) });
+  const own = id => ({ hp: 1, pow: 1, ...B.germ[id] }), R = B.rested, rested = Math.min(R.most, Math.max(R.least, 1 + (R.usual - n.asked) * R.each)), deep = 1 + B.stop * n.at, tale = n.story ? B.story[n.story - 1] : 1, one = (id, role, g = { hp: 1, pow: 1 }) => ({ id, scale: B[role].hp * (role === 'boss' ? rested : 1) * own(id).hp * g.hp * tale * (role === 'boss' ? 1 : deep), pow: B[role].pow * own(id).pow * g.pow * tale * (role === 'boss' ? 1 : deep) });
   const small = shuffle(n, byRegion(n.region, 'small')), [tough] = byRegion(n.region, 'tough'), [boss] = byRegion(n.region, 'boss');
   if (kind === 'tough') return [one(tough, 'tough')];
   if (kind === 'boss') {
     // a region's first two nights end with its tough germ, grown to a boss's size
-    const list = n.story === 1 || n.story === 2 ? [{ ...one(tough, 'tough'), scale: B.boss.hp * tale * (B.germ[tough] || 1) * 1.7, pow: B.boss.pow * tale * 1.1 }] : [one(boss, 'boss')];
+    const list = n.story === 1 || n.story === 2 ? [{ ...one(tough, 'tough'), scale: rested * tale * own(tough).hp * B.guest[n.story - 1].hp, pow: tale * own(tough).pow * B.guest[n.story - 1].pow }] : [one(boss, 'boss')];
     if (n.depth >= 12) list.push(one(small.find(id => id !== 'raft'), 'small', B.group[2])); return list;
   }
   const lots = n.mood === 'visitors' ? 2 : 1 + Math.floor(next(n) * 3), group = small.filter(id => id !== 'raft');

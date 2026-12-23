@@ -14,7 +14,7 @@ const GERMS = {
     moves: [m('link', 'Link up', 5, 1, { tartar: 5, share: 1 }), m('spear', 'Spear', 9), m('swing', 'Swing', 4, 2)] },
   calculus: { name: 'Old Calculus', region: 'gumwood', role: 'tough', hp: 74, tartar: 12, n: 6, habit: 'Grows 6 tartar at the end of any turn you don’t break through.',
     moves: [m('slab', 'Slab', 9), m('grind', 'Grind', 5, 2), m('fall', 'Rockfall', 14)] },
-  redcomplex: { name: 'The Red Complex', region: 'gumwood', role: 'boss', hp: 58, tartar: 6, n: 2, habit: 'Three on one raft. When one falls, the others hit 2 harder.', parts: ['redtrep', 'redtan'], extra: m('raft', 'Rock the raft', 6, 1, { tartar: 5, share: 1 }),
+  redcomplex: { name: 'The Red Complex', region: 'gumwood', role: 'boss', hp: 58, tartar: 6, n: 2, habit: 'Three on one raft. When one falls, the others hit 2 harder.', parts: ['redtrep', 'redtan'], extra: m('raft', 'Rock the raft', 10, 1, { tartar: 5, share: 1 }),
     moves: [m('bite', 'Bite', 6), m('harden', 'Harden', 2, 1, { tartar: 6 }), m('chomp', 'Big chomp', 10)] },
   /* ---- Enamel Heights ---- */
   mutans: { name: 'Mutans', latin: 'S. mutans', region: 'enamel', role: 'small', hp: 45, tartar: 0, habit: 'Any Block you have left, it eats: 1 health for every 2.', help: { text: 'Right answers melt {n} tartar.', n: [2, 3, 4, 6] },
@@ -25,18 +25,18 @@ const GERMS = {
     moves: [m('grab', 'Grab', 5), m('snatch', 'Snatch', 6), m('dash', 'Dash', 7)] },
   whitespot: { name: 'White Spot', region: 'enamel', role: 'tough', hp: 68, tartar: 0, n: .5, habit: 'Hits do half. Block you have when your turn ends turns it back to enamel.',
     moves: [m('chalk', 'Chalk', 8), m('dust', 'Dust', 4, 2), m('fade', 'Fade', 12)] },
-  cavity: { name: 'The Cavity', region: 'enamel', role: 'boss', hp: 165, tartar: 8, n: 3, habit: 'Deeper at two thirds and one third, and 3 stronger each time. A Set instrument plugs it: 10 damage, and one step weaker.', extra: m('ache', 'Deep ache', 4, 4),
+  cavity: { name: 'The Cavity', region: 'enamel', role: 'boss', hp: 165, tartar: 8, n: 3, habit: 'Deeper at two thirds and one third, and 3 stronger each time. A Set instrument plugs it: 10 damage, and one step weaker.', extra: m('ache', 'Deep ache', 6, 4),
     moves: [m('soften', 'Soften', 8), m('crumble', 'Crumble', 4, 3), m('hollow', 'Hollow', 13)] },
   /* ---- The Canals ---- */
   wisp: { name: 'Pulp wisp', region: 'canals', role: 'small', hp: 40, tartar: 0, n: 3, habit: 'Zaps you for 3 when an instrument hits it, unless it’s Numb.', help: { text: 'Whatever hits you is zapped for {n}.', n: [3, 4, 6, 8] },
     moves: [m('spark', 'Spark', 6), m('jolt', 'Jolt', 3, 2), m('shoot', 'Shooting pain', 10)] },
-  faecalis: { name: 'Faecalis', latin: 'E. faecalis', region: 'canals', role: 'small', hp: 34, tartar: 0, n: .4, habit: 'Lies down, waits, and gets up once more.', help: { text: 'Once a night, stay up at {n} health.', n: [1, 5, 10, 15] },
+  faecalis: { name: 'Faecalis', latin: 'E. faecalis', region: 'canals', role: 'small', hp: 28, tartar: 0, n: .35, habit: 'Lies down, waits, and gets up once more.', help: { text: 'Once a night, stay up at {n} health.', n: [1, 5, 10, 15] },
     moves: [m('nudge', 'Nudge', 7), m('lurk', 'Lurk', 4, 1, { tartar: 4 }), m('lunge', 'Lunge', 11)] },
-  raft: { name: 'Raft', region: 'canals', role: 'small', hp: 13, tartar: 0, habit: 'Four tiny ones in a boat.', parts: ['rafter', 'rafter', 'rafter'], help: { text: 'Damage to every germ does {n} more.', n: [1, 1, 2, 3] },
+  raft: { name: 'Raft', region: 'canals', role: 'small', hp: 11, tartar: 0, habit: 'Four tiny ones in a boat.', parts: ['rafter', 'rafter', 'rafter'], help: { text: 'Damage to every germ does {n} more.', n: [1, 1, 2, 3] },
     moves: [m('row', 'Row', 2), m('splash', 'Splash', 3)] },
-  fourthcanal: { name: 'The Fourth Canal', region: 'canals', role: 'tough', hp: 82, tartar: 0, n: .35, habit: 'Hidden: hits do a third. Play two families in a turn to find it, and it stays Loose.',
+  fourthcanal: { name: 'The Fourth Canal', region: 'canals', role: 'tough', hp: 72, tartar: 0, n: .5, habit: 'Hidden: hits do half. Play two families in a turn to find it, and it stays Loose.',
     moves: [m('seep', 'Seep', 4, 2), m('swell', 'Swell', 9), m('flare', 'Flare-up', 14)] },
-  lodger: { name: 'The Old Lodger', region: 'canals', role: 'boss', hp: 66, tartar: 6, n: .5, habit: 'Comes back twice, and each time the family that beat it does half.', extra: m('squat', 'Settle in', 6, 1, { tartar: 10 }),
+  lodger: { name: 'The Old Lodger', region: 'canals', role: 'boss', hp: 66, tartar: 6, n: .5, habit: 'Comes back twice, and each time the family that beat it does half.', extra: m('squat', 'Settle in', 10, 1, { tartar: 10 }),
     moves: [m('mutter', 'Mutter', 7), m('rattle', 'Rattle', 4, 2), m('slam', 'Slam', 13)] },
   /* ---- Bridgeworks ---- */
   screw: { name: 'Loose Screw', region: 'bridgeworks', role: 'small', hp: 46, tartar: 3, n: 1, habit: 'Knocks an instrument out of your next hand.', help: { text: 'Draw {n} more on the first turn of a fight.', n: [1, 1, 2, 2] },
@@ -47,7 +47,7 @@ const GERMS = {
     moves: [m('stretch', 'Pull back', 2), m('snap', 'Snap', 4, 2, { grow: 1 })] },
   dentures: { name: 'The Dentures', region: 'bridgeworks', role: 'tough', hp: 72, tartar: 6, habit: 'Takes the Block you have left and wears it as tartar.',
     moves: [m('chatter', 'Chatter', 3, 3), m('clack', 'Clack', 9), m('bite', 'Full set', 14)] },
-  bruxa: { name: 'Bruxa', region: 'bridgeworks', role: 'boss', hp: 168, tartar: 6, n: 1, habit: 'Grinds 1 harder every turn. Numb takes 10 off her and 2 off her grind, and what you Block calms her as much again.', extra: m('gnash', 'Gnash', 5, 3),
+  bruxa: { name: 'Bruxa', region: 'bridgeworks', role: 'boss', hp: 168, tartar: 6, n: 1, habit: 'Grinds 1 harder every turn. Numb takes 10 off her and 2 off her grind, and what you Block calms her as much again.', extra: m('gnash', 'Gnash', 8, 3),
     moves: [m('grind', 'Grind', 3, 3), m('clench', 'Clench', 9), m('gnaw', 'Gnaw', 5, 2)] },
   /* ---- Papilla Meadows ---- */
   candida: { name: 'Candida', region: 'papilla', role: 'small', hp: 40, tartar: 0, n: 4, habit: 'Its coat halves damage. Four hits wipe it off, and it grows back in three turns.', help: { text: 'Heal {n} after each fight.', n: [2, 3, 4, 6] },
@@ -58,7 +58,7 @@ const GERMS = {
     moves: [m('weave', 'Weave', 5), m('snare', 'Snare', 4, 2), m('sting', 'Sting', 10)] },
   crater: { name: 'The Crater', region: 'papilla', role: 'tough', hp: 92, tartar: 0, n: 13, habit: 'Burns itself for 13 a turn, and you for 3. Seven turns and it has healed.',
     moves: [m('ember', 'Embers', 3, 3), m('spill', 'Spill', 10), m('erupt', 'Erupt', 15)] },
-  shaggy: { name: 'Old Shaggy', region: 'papilla', role: 'boss', hp: 128, tartar: 18, n: 16, habit: 'Fur. It grows back at two thirds and one third, and every layer you scrape through makes it 1 gentler.', extra: m('shake', 'Shake it all off', 3, 4),
+  shaggy: { name: 'Old Shaggy', region: 'papilla', role: 'boss', hp: 128, tartar: 18, n: 16, habit: 'Fur. It grows back at two thirds and one third, and every layer you scrape through makes it 1 gentler.', extra: m('shake', 'Shake it all off', 5, 4),
     moves: [m('lean', 'Lean on you', 10), m('swipe', 'Swipe', 5, 2), m('flop', 'Flop over', 15)] },
   /* ---- Echo Caverns ---- */
   echo: { name: 'Echo', region: 'echo', role: 'small', hp: 44, tartar: 0, habit: 'You can’t see its move until a right answer lights it.', help: { text: 'See {n} more of its moves.', n: [1, 1, 2, 3] },
@@ -69,7 +69,7 @@ const GERMS = {
     moves: [m('flit', 'Flit', 1, 5), m('swarm', 'Swarm', 2, 5), m('swoop', 'Swoop', 2, 4)] },
   nerve: { name: 'The Nerve', region: 'echo', role: 'tough', hp: 78, tartar: 0, n: 4, habit: 'Every third turn it glows. Each instrument that touches it then shocks you for 4.',
     moves: [m('coil', 'Coil', 7), m('arc', 'Arc', 4, 2), m('surge', 'Surge', 13)] },
-  wisdom: { name: 'Old Wisdom', region: 'echo', role: 'boss', hp: 172, tartar: 6, n: 4, habit: 'Comes out in four pieces. One hit can’t go past the piece it’s on.', extra: m('riddle', 'A long riddle', 6, 2, { tartar: 5 }),
+  wisdom: { name: 'Old Wisdom', region: 'echo', role: 'boss', hp: 172, tartar: 6, n: 4, habit: 'Comes out in four pieces. One hit can’t go past the piece it’s on.', extra: m('riddle', 'A long riddle', 10, 2, { tartar: 5 }),
     moves: [m('yawn', 'Yawn', 6), m('roll', 'Roll over', 5, 2), m('press', 'Press', 14)] },
   /* ---- The Red Line ---- */
   platelets: { name: 'Platelets', region: 'redline', role: 'small', hp: 42, tartar: 4, n: 2, habit: 'Piles up a wall, 2 thicker each turn.', help: { text: 'Start each fight with Block {n}.', n: [5, 6, 8, 11] },
@@ -80,7 +80,7 @@ const GERMS = {
     moves: [m('high', 'High', 15), m('low', 'Low', 2)] },
   gauge: { name: 'The Gauge', region: 'redline', role: 'tough', hp: 78, tartar: 0, n: 16, habit: 'A hit of 16 or more pushes its needle up. At three it blows: 12 to you.',
     moves: [m('hiss', 'Hiss', 4, 2), m('pound', 'Pound', 10), m('rise', 'Rise', 13)] },
-  storm: { name: 'The Storm', region: 'redline', role: 'boss', hp: 112, tartar: 4, n: 8, habit: 'An engine and three cars. The engine takes a tenth less for each car. From the eighth turn it hits twice as hard.', parts: ['car', 'car', 'car'], extra: m('whistle', 'Whistle', 5, 2),
+  storm: { name: 'The Storm', region: 'redline', role: 'boss', hp: 112, tartar: 4, n: 8, habit: 'An engine and three cars. The engine takes a tenth less for each car. From the eighth turn it hits twice as hard.', parts: ['car', 'car', 'car'], extra: m('whistle', 'Whistle', 8, 2),
     moves: [m('steam', 'Steam', 7), m('pistons', 'Pistons', 3, 3), m('ram', 'Ram', 12)] },
   /* ---- The Night Fair ---- */
   toffee: { name: 'Toffee', region: 'fair', role: 'small', hp: 44, tartar: 0, habit: 'Sticks two of your instruments together: play both or neither.', help: { text: 'Once a fight, your {n} cheapest instruments are free.', n: [1, 2, 2, 3] },
@@ -91,14 +91,14 @@ const GERMS = {
     moves: [m('wobble', 'Wobble', 5), m('cry', 'Cry', 3, 2), m('kick', 'Kick', 10)] },
   mirrormaze: { name: 'Mirror Maze', region: 'fair', role: 'tough', hp: 76, tartar: 0, n: .2, habit: 'Gives back a fifth of the damage you did last turn.',
     moves: [m('glint', 'Glint', 6), m('double', 'Double', 3, 2), m('shatter', 'Shatter', 10)] },
-  ringmaster: { name: 'The Ringmaster', region: 'fair', role: 'boss', hp: 170, tartar: 6, n: 2, habit: 'Three acts: grinds like Bruxa, digs in like the Lodger, burns like the Crater.', extra: m('encore', 'Encore', 5, 3),
+  ringmaster: { name: 'The Ringmaster', region: 'fair', role: 'boss', hp: 170, tartar: 6, n: 2, habit: 'Three acts: grinds like Bruxa, digs in like the Lodger, burns like the Crater.', extra: m('encore', 'Encore', 8, 3),
     moves: [m('whip', 'Crack the whip', 8), m('juggle', 'Juggle', 3, 3), m('finale', 'Big finish', 14)] },
 };
 /* what comes with some of them; never met on their own */
 const PARTS = {
   redtrep: { name: 'Trep', of: 'redcomplex', hp: 44, tartar: 0, n: 2, moves: [m('drill', 'Corkscrew', 2, 2), m('twist', 'Twist', 5)] },
   redtan: { name: 'Tanny', of: 'redcomplex', hp: 46, tartar: 4, n: 2, moves: [m('poke', 'Poke', 4), m('spit', 'Spit', 2, 2)] },
-  rafter: { name: 'Rafter', of: 'raft', hp: 12, tartar: 0, moves: [m('splash', 'Splash', 3), m('row', 'Row', 2)] },
+  rafter: { name: 'Rafter', of: 'raft', hp: 10, tartar: 0, moves: [m('splash', 'Splash', 3), m('row', 'Row', 2)] },
   car: { name: 'Car', of: 'storm', hp: 22, tartar: 0, moves: [m('rattle', 'Rattle', 2), m('sway', 'Sway', 3)] },
   half: { name: 'Half a Crack', of: 'crack', hp: 20, tartar: 0, moves: [m('chip', 'Chip', 2, 2), m('snap', 'Snap', 5)] },
 };

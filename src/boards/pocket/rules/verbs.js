@@ -10,7 +10,7 @@ function size(s, c, d, [, n, , o = {}], F) {
   if (o.by === 'played') v *= s.t.played + (c.waiting ? 1 : 0);
   if (o.by === 'hand') v *= s.hand.length - (c.waiting ? 1 : 0);
   if (o.by === 'run') v *= Math.min(8, s.streak);
-  if (o.by === 'block') v = s.block + (c.waiting ? 4 : 0);
+  if (o.by === 'block') v = s.block + (c.waiting ? 3 : 0);
   if (o.plus) v += o.plus;
   if (o.broke && s.t.broke) v += o.broke;
   if (o.fight) v += o.fight * (s.f.uses[c.u] || 0);
@@ -27,6 +27,10 @@ function count(s, d, [, , k = 1], F) {
   if (d.family !== 'handpiece') return k;
   return k + s.keep.spray + (F.has(s, 'sparebur') && s.turn === 1 ? 1 : 0) + F.helped(s, 'elastic', s.turn % 3 === 0);
 }
+/* Charged doubles the next instrument that does anything with a number. One that hits spends it on the hit; the rest spend it here,
+   once for the whole instrument (rules/fight.js apply) */
+const attacks = d => d.fx.some(x => x[0] === 'hit'), spends = d => attacks(d) || d.fx.some(x => ['block', 'dose', 'heal'].includes(x[0]));
+const twice = (s, c, d, n, F) => s.charged && !attacks(d) ? Math.round(n * F.charge(s)) : n;
 const V = {
   hit(s, c, d, fx, ev, F) {
     const [, , , o = {}] = fx, dmg = size(s, c, d, fx, F), k = count(s, d, fx, F), crit = s.charged, hits = [], first = F.aim(s); if (!first) return;
@@ -42,7 +46,7 @@ const V = {
     if (crit && !o.hold && !(F.has(s, 'quiet') && d.family === 'handpiece' && !s.t.handpiece)) s.charged = 0;
     s.keep.bond = 0; if (d.family === 'handpiece') { s.keep.spray = 0; s.t.handpiece++; } s.t.attacks++;
   },
-  block(s, c, d, [, n], ev, F) { F.guard(s, n, ev, c.id); },
+  block(s, c, d, [, n], ev, F) { F.guard(s, twice(s, c, d, n, F), ev, c.id); },
   draw(s, c, d, [, n, o = {}], ev, F) { if (!o.run || s.streak >= o.run) F.draw(s, n, ev); },
   look(s, c, d, [, n]) {
     if (!s.draw.length) s.draw = shuffle(s, s.pile.splice(0)); const from = s.draw.slice(-n).reverse();
@@ -63,13 +67,13 @@ const V = {
   numb(s, c, d, [, n, o = {}], ev, F) {
     for (const f of o.all ? F.alive(s) : [F.aim(s)]) { if (!f) continue; const was = f.numb; f.numb = Math.max(f.numb, n); if (F.has(s, 'mints')) f.loose = true; ev.push({ k: 'numb', card: c.id, foe: s.foes.indexOf(f) }); if (!was) F.hook(s, f, 'numbed', ev); }
   },
-  dose(s, c, d, fx, ev, F) { for (const f of (fx[2] || {}).all ? F.alive(s) : [F.aim(s)]) if (f) { f.dose += V.much(s, d, fx, f, F); ev.push({ k: 'dose', card: c.id, foe: s.foes.indexOf(f), dose: f.dose }); } if ((fx[2] || {}).resist) s.f.abx++; },
+  dose(s, c, d, fx, ev, F) { for (const f of (fx[2] || {}).all ? F.alive(s) : [F.aim(s)]) if (f) { f.dose += twice(s, c, d, V.much(s, d, fx, f, F), F); ev.push({ k: 'dose', card: c.id, foe: s.foes.indexOf(f), dose: f.dose }); } if ((fx[2] || {}).resist) s.f.abx++; },
   much(s, d, [, n, o = {}], f, F) { return (o.resist && s.f.abx >= 2 ? o.resist : o.bare && !f.tartar ? o.bare : n) + (f.dose ? 0 : F.start(s)); },
   double(s, c, d, fx, ev, F) { const f = F.aim(s); if (f && f.dose) { f.dose = Math.min(40, f.dose * 2); ev.push({ k: 'dose', card: c.id, foe: s.foes.indexOf(f), dose: f.dose }); } },
-  heal(s, c, d, [, n], ev, F) { F.heal(s, n, ev); },
+  heal(s, c, d, [, n], ev, F) { F.heal(s, twice(s, c, d, n, F), ev); },
   calm(s) { s.exposed = 0; },
   again(s, c, d, fx, ev, F) { if (s.last) F.apply(s, s.last, ev); },
   copy(s) { const from = s.hand.filter(x => x.id !== 'veneer'); if (from.length) s.choose = { why: 'copy', from }; },
   cast(s, c, d, [, n], ev, F) { const all = Object.keys(DEF).filter(k => k !== 'impression'), from = []; while (from.length < n) { const id = all.splice(Math.floor(next(s) * all.length), 1)[0]; from.push({ u: F.uid(s), id, up: 0, free: 1 }); } s.choose = { why: 'cast', from }; },
 };
-module.exports = { V, def, size, count };
+module.exports = { V, def, size, count, attacks, spends, twice };
