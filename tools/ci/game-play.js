@@ -1,22 +1,24 @@
 // Plays Deep Pocket in the real boards hub, behind the CI guard: whole nights to the pay at three sizes at once, with reloads in
 // the middle that carry on from the same moment, the practice, and Today's set shared with the Question Bank; every kind of stop
 // opened from a save at four sizes, checked for anything off the screen or covered, and left and picked up again; the longest
-// question in the bank and one half as long again, both timed blocks, opening it ten times, and a browser with no WebGL.
-//   node tools/ci/game-play.js [--shots <dir>] [--only walk|stops|longest|quick|noWebGL] [--size 1366|844|390|320]
+// question in the bank and one half as long again, both timed blocks, opening it ten times, a browser with no WebGL, and the sound: asked about once,
+// nothing downloaded without it, the right song in the right place, and files that never come.
+//   node tools/ci/game-play.js [--shots <dir>] [--only walk|stops|longest|quick|noWebGL|sound] [--size 1366|844|390|320]
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const guard = require('./no-leaks.js');
 const root = path.resolve(__dirname, '../..'), base = 'http://127.0.0.1/hubs/boards/', GAME = base + '#more/arcade/deep-pocket';
 const shots = process.argv.includes('--shots') && process.argv[process.argv.indexOf('--shots') + 1];
-const src = '../../src/boards/pocket/', F = require(src + 'rules/fight.js'), N = require(src + 'rules/night.js'), tonight = require(src + 'rules/tonight.js'), queue = require(src + 'learn/queue.js'), player = require('../pocket/player.js'), { LESSONS } = require(src + 'data/lessons.js');
+const src = '../../src/boards/pocket/', F = require(src + 'rules/fight.js'), N = require(src + 'rules/night.js'), tonight = require(src + 'rules/tonight.js'), queue = require(src + 'learn/queue.js'), player = require('../pocket/player.js'), { LESSONS } = require(src + 'data/lessons.js'), SOUND = require(src + 'sound/files.js');
 const bank = new Map(require('../../hubs/boards/content/questions.json').map(q => [q.id, q]));
 
-async function open(browser, { width, height, still, dark, before }) {
+async function open(browser, { width, height, still, dark, before, sounds }) {
   const ctx = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', colorScheme: dark ? 'dark' : 'light', reducedMotion: still ? 'reduce' : 'no-preference' });
   await guard(ctx); if (ctx.routeWebSocket) await ctx.routeWebSocket(/.*/, ws => ws.close());
   await ctx.route('**/*', route => {
     const u = new URL(route.request().url()); if (u.hostname !== '127.0.0.1') return route.fulfill({ json: [] });
+    if (sounds && u.pathname.startsWith('/sounds/')) return sounds(route, u.pathname.slice(8));
     const file = path.join(root, u.pathname, u.pathname.endsWith('/') ? 'index.html' : '');
     return fs.existsSync(file) ? route.fulfill({ path: file }) : route.fulfill({ status: 404 });
   });
@@ -248,10 +250,39 @@ async function noWebGL(browser) {
   try { await p.goto(GAME); await phase(p, 'stuck'); if (shots) await p.screenshot({ path: path.join(shots, 'no-webgl.png') }); await p.click('.dp-game #dp-load [data-back]'); await p.waitForSelector('[data-game="deep-pocket"]'); console.log('no WebGL: it says so and goes back to the arcade'); } finally { await ctx.close(); }
 }
 
+/* a sound file of the right length with next to nothing in it: a click where the player looks for one, then a hum */
+function hum(seconds) {
+  const n = Math.round(seconds * 8000), b = Buffer.alloc(44 + n, 128); b.write('RIFF', 0); b.writeUInt32LE(36 + n, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(8000, 24); b.writeUInt32LE(8000, 28); b.writeUInt16LE(1, 32); b.writeUInt16LE(8, 34); b.write('data', 36); b.writeUInt32LE(n, 40);
+  for (let i = 0; i < n; i++) b[44 + i] = 128 + Math.round(6 * Math.sin(i / 6)); const c = 44 + Math.round(SOUND.click * 8000); b[c] = 250; b[c + 1] = 10; return b;
+}
+/* the sound, with made-up files: what's asked for, when, and what plays where. Nobody listens here; tools/pocket/music/ measures that */
+async function sound(browser) {
+  const size = { width: 320, height: 568 }, asked = [], ends = p => Math.max(...Object.values(SOUND.cues[p]).map(c => c.at(-2) + c.at(-1))) + .2, files = {}; let broken = '';
+  const sounds = (route, f) => { const name = f.split('.')[0]; assert.equal(f, `${name}.${SOUND.files[name][0]}.mp3`); asked.push(name); if (broken && name.startsWith(broken)) return route.fulfill({ status: 404 }); return route.fulfill({ body: files[name] || (files[name] = hum(SOUND.cues[name] ? ends(name) : SOUND.airs[name] ? SOUND.airs[name].seconds + .6 : SOUND.songs[name.split('-')[0]].seconds + 2)), contentType: 'audio/wav' }); };
+  const { ctx, p, errors, events } = await open(browser, { ...size, sounds, before: () => { window.DP_SOUND = '/sounds/'; } }), { answer } = hands(p, events, async () => {});
+  const now = () => p.evaluate(() => { const { node, ac, ...s } = window.game.sound.state; return s; }), until = (what, f, ...a) => p.waitForFunction(f, a, { timeout: 15000 }).catch(async () => { throw new Error(`${what}: ${JSON.stringify(await now())}`); }), start = async () => { await phase(p, 'title'); await p.evaluate(() => window.game.world.setSpeed(8)); await p.waitForTimeout(400); };
+  try {
+    // quietly: nothing is downloaded, and it isn't asked twice
+    await p.goto(GAME); await start(); await settled(p); assert.deepEqual(await wrong(p), []); if (shots) await p.screenshot({ path: path.join(shots, 'sound-title.png') });
+    await p.click('#dp-hush'); await phase(p, 'question'); assert.deepEqual(asked, [], 'nothing is downloaded with sound off'); assert.equal(await p.getAttribute('#dp-mute', 'aria-pressed'), 'false');
+    await p.reload(); await phase(p, 'title'); assert.equal(await p.locator('#dp-hush').count(), 0, 'asked once'); await start(); await p.click('#dp-carry'); await phase(p, 'question'); assert.equal((await now()).ctx, null);
+    // the speaker turns it on where you are: the region's song, with its tune out of the way of the question
+    await p.click('#dp-mute'); await until('it plays', () => { const s = window.game.sound.state; return s.ctx === 'running' && s.song === 'gumwood' && s.now && s.now.on.includes('fight') && s.air === 'gumwood' && s.packs.length === 2; }); assert.equal((await now()).asking, true); assert.equal(asked[0], 'fx', 'what a tap needs comes first'); assert.ok(!asked.some(f => /spark|theme|boss/.test(f)), 'only what is playing');
+    await answer(true, true, true); const s = await now(); assert.deepEqual([s.asking, s.streak, s.heat], [false, 1, 1]); assert.ok(s.voices.length <= 12);
+    // off again: it all stops, and stays stopped
+    await p.click('#dp-mute'); await until('it stops', () => window.game.sound.state.ctx === 'suspended' && !window.game.sound.state.now); const n = asked.length; await p.waitForTimeout(700); assert.equal(asked.length, n);
+    // how loud each is, kept
+    await p.click('#dp-mute'); await p.click('#dp-helpBtn'); await p.locator('#dp-music').scrollIntoViewIfNeeded(); await p.locator('#dp-music').fill('40'); await p.locator('#dp-effects').fill('0'); if (shots) await p.screenshot({ path: path.join(shots, 'sound-mix.png') }); await p.click('#dp-helpClose'); await p.reload(); await start(); assert.deepEqual(await p.evaluate(() => [window.game.save.volume('music'), window.game.save.volume('effects'), document.querySelector('#dp-music').value]), [.4, 0, '40']);
+    // music that never comes: the game goes on
+    broken = 'gumwood'; await p.click('#dp-carry'); await phase(p, 'verdict', 'play', 'question', 'act'); await until('the effects still play', () => window.game.sound.state.packs.length === 2); assert.equal((await now()).now, null);
+    assert.deepEqual(errors, []); await p.evaluate(() => window.game.close()); assert.equal((await now()).ctx, null); console.log('sound: asked once, silent until then, and the right song in the right place');
+  } finally { await ctx.close(); }
+}
+
 const arg = k => process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : null, SIZES = [{ width: 1366, height: 768 }, { width: 844, height: 390 }, { width: 390, height: 844 }, { width: 320, height: 568, still: true, dark: true }];      // --only and --size: one part, while working on it
 (async () => {
   const browser = await guard.launch(chromium, { executablePath: process.env.CHROMIUM_PATH, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const jobs = [...SIZES.filter(s => s.width !== 844).map(s => ['walk', s.width, () => walk(browser, s)]), ...SIZES.map(s => ['stops', s.width, () => stops(browser, s)]), ['longest', 320, () => longest(browser)], ['noWebGL', 390, () => noWebGL(browser)], ['quick', 390, () => quick(browser)]].filter(([k, w]) => (!arg('--only') || k === arg('--only')) && (!arg('--size') || w === +arg('--size')));
+  const jobs = [...SIZES.filter(s => s.width !== 844).map(s => ['walk', s.width, () => walk(browser, s)]), ...SIZES.map(s => ['stops', s.width, () => stops(browser, s)]), ['longest', 320, () => longest(browser)], ['noWebGL', 390, () => noWebGL(browser)], ['quick', 390, () => quick(browser)], ['sound', 320, () => sound(browser)]].filter(([k, w]) => (!arg('--only') || k === arg('--only')) && (!arg('--size') || w === +arg('--size')));
   // three or so at a time: each draws its scene without a graphics card
   let bad = 0; const line = async () => { while (jobs.length) { const [k, w, job] = jobs.shift(), t = Date.now(); try { await job(); console.log(`  ${k} ${w}: ${Math.round((Date.now() - t) / 1000)} s`); } catch (e) { bad++; console.error(`${k} ${w} failed:`, e); } } };
   try { await Promise.all([line(), line(), line(), line()]); if (bad) process.exitCode = 1; } finally { await browser.close(); }

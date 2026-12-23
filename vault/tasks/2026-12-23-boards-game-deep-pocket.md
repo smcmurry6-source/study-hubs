@@ -65,6 +65,10 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] v110's and v111's lines in `supabase/schema.sql` on `main` too (they're on `claude/boards-hub` only): until then a migration written from `main`'s copy of
       `submit_arcade_score` or `sh_session_start` would undo v110
 - [ ] Nights in a region other than Gumwood: `main.js`, `world/burrow.js` and `world/index.js` still name Gumwood (DP-11; the list is in ART_AND_SOUND.md)
+- [ ] **Sam merges the audio site's pull request** ([study-hubs-audio #3](https://github.com/smcmurry6-source/study-hubs-audio/pull/3)), which lets it carry the game's sound (DP-06)
+- [ ] After that: render (`tools/pocket/music/README.md`), `node tools/pocket/push.mjs`, and commit what it changes into `claude/boards-hub`. Until then the hub's game is silent; Sam's play link isn't
+- [ ] After that: the picture sheets move from `hubs/boards/game/` to the audio site too, both files of each named in `content/game.json`
+- [ ] The two instrument libraries (FluidR3 GM, MuseScore General, both MIT) credited on the About page (DP-22; the names are in `tools/pocket/music/README.md`)
 - [ ] The 22 briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
 - [ ] The boards hub live with the game
 
@@ -95,5 +99,8 @@ at the first unticked brief, on `claude/boards-hub`.
   a full hand that hid the germs on a phone. Still not heard by anyone, nor tried on a real phone since DP-01.
 - 2026-12-23: **DP-05 done**: Gumwood is finished: its five germs, five people to meet, Marlo's three nights, the village healing, and the map. It weighs about 685 KB of the 700 a region
   may. The recipe for the other seven is in ART_AND_SOUND.md. Looked at move by move and at four screen sizes by script; not on a real phone. DP-06 (sound) is next, then Sam plays.
+- 2026-12-23: **DP-06 done**: the music (the main theme, Gumwood, the clinic at three times of day, the boss) and 68 effects, "Play with sound" or "Play quietly" on the title, and
+  sliders for each in the help. Measured, not heard: loudness, peaks, clicks, joins and balance, in a real browser. The audio site's pull request waits for Sam's "merge", so only Sam's play link
+  has the sound for now. **Next: Sam plays Gumwood for a few nights (the first ▲ in BUILD.md).**
 
 ## Outcome

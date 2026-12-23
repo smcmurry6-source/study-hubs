@@ -66,8 +66,12 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   sounds: `act.js` acts out every event a fight has, `world/burrow.js` every move (contact is where the freeze and the dust are), and `ui/page.js`'s `bubble()` is where
   someone speaks; `sound/` holds only the prototype's beeps. A sheet is two files now, so the audio site's `game.json` has to name both. Old saves still load.
   How far the healing goes is `story:gumwood` (0 to 3) and `flowers:gumwood`. The almanac (DP-10) can retell the story from `data/story.js`.
-- [ ] **DP-06 Sound.** The score tools, the main theme, Gumwood's two layers, the clinic's three, the boss theme, the first 45
+- [x] **DP-06 Sound.** The score tools, the main theme, Gumwood's two layers, the clinic's three, the boss theme, the first 45
   effects, the player and the mix. The audio site's change ([TECH.md](TECH.md)).
+  *Done 2026-12-23. For the next session:* six songs and 68 effects, written as code in [`tools/pocket/music/`](../../../tools/pocket/music/README.md) (its README says how to
+  add a region's), played by `sound/player.js`. **Nobody has heard any of it**: it was measured, so Sam's answers at the ▲ come before more is written.
+  The hub is silent, with no sound button, until Sam merges [the audio site's pull request](https://github.com/smcmurry6-source/study-hubs-audio/pull/3); then `node tools/pocket/push.mjs`
+  uploads the sound and turns it on. Sam's play link has it already. The picture sheets still sit in `hubs/boards/game/`; they can move after that.
 - [ ] **▲ Sam plays Gumwood** on a phone, with sound, for a few nights. Is it fun on the third night? Too easy? Is the music good?
   Change the recipe here, before seven more regions copy it.
 

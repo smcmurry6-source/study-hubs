@@ -9,7 +9,7 @@ src/boards/pocket/
   learn/     which question next, comebacks, "I'm sure" record. Pure functions over the engine's plan
   world/     the renderer (engine.js), scenes, camera, animation
   ui/        sheets, hand, path, clinic panels, almanac. Real HTML over the canvas
-  sound/     player, layers, mix
+  sound/     player.js (songs in layers, effects, the mix) and files.js (what there is; written by tools/pocket/music/render.py)
   save.js    one save, on the device and the server
   act.js     acts out what the rules say happened
   main.js    ties them together, the hub's side of it
@@ -40,9 +40,13 @@ Sprite sheets and music would grow this repo with every redraw, and recordings m
 ([no-narration-in-the-repo](../../../vault/rules/no-narration-in-the-repo.md)). They go on **the audio site**, which keeps no history
 and is the same origin:
 
-- `hubs/boards/game/<name>.<hash>.<webp|m4a|json>`, named by a committed `hubs/boards/content/game.json`.
-- The audio repo's `tools/publish.mjs` only accepts recordings and videos today. It needs that folder and those types allowed,
-  and pruning by `game.json`, as its `video/` folder works. That is a pull request into the audio repo's `main` (Sam's "merge").
+- `hubs/boards/game/<name>.<hash>.<webp|mp3|json>`, named by a committed `hubs/boards/content/game.json`, which `tools/build-boards.js` writes from `sound/files.js`.
+  MP3, not M4A: every browser starts it at the same moment, near enough to measure, so the layers stay together.
+- The audio repo's `tools/publish.mjs` has to take that folder and prune it by `game.json`, as its `video/` folder works: [its pull request](https://github.com/smcmurry6-source/study-hubs-audio/pull/3)
+  waits for Sam's "merge". While the hub isn't on the live site, it reads `game.json` from `claude/boards-hub`.
+- **Turning the sound on:** once that has merged, `node tools/pocket/push.mjs` (rendered files first: `tools/pocket/music/README.md`) uploads it, waits, sets `up` in `files.js` and
+  rebuilds. While `up` is false the game asks for no sound and shows no sound button. `window.DP_SOUND` points it elsewhere (the tests, Sam's play link).
+- **Only the sound is in `game.json` so far.** The picture sheets are still in this repo; moving them means naming both files of each there and in `world/`.
 - Files are named by their content, so they're cached for good and an update downloads only what changed.
 - **A sheet is two pictures** (DP-05): `<name>.webp` (material, shade, glow, exact) and `<name>-shape.webp` (surface direction and depth, half size, squeezed), so
   `game.json` names both. `pocket`, `burrow` and `clinic` load when the game opens, `gumwood` behind them; a night waits for its region.

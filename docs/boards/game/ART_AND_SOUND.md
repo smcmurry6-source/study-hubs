@@ -82,7 +82,7 @@ What looking caught in Gumwood and no test did: the map hid its own boss on a la
 and the weight. Add the region to its weight check.
 
 **The first new region also has to** (DP-11): give `main.js` a region chosen at the start of a night (`REGION` is Gumwood's id for now); let `world/burrow.js`
-pick its place file by region, where it now asks for `gumwood.js`; and have `region()` in `world/index.js` load that region's sheet and let the last one go
+pick its place file by region, where it now asks for `gumwood.js`; have `sound/player.js` load that region's voices, where it now asks for `fx-gumwood`; and have `region()` in `world/index.js` load that region's sheet and let the last one go
 (graphics memory, [TECH.md](TECH.md)).
 
 ## What has to be drawn
@@ -117,6 +117,9 @@ Written for the game, note by note, as code, then rendered ahead of time through
   own sounds.
 - **Made well:** human timing and loudness, real rooms (a small hall by region), no two instruments fighting for the same
   range, mastered to -16 LUFS with peaks under -1 dB, checked on phone speakers and headphones by measurement and by Sam's ears.
+- **What there is** (DP-06, 2026-12-23): the main theme, Gumwood (calm and fight), the clinic's morning, evening and night, and the boss theme, each about a minute
+  and a half with two middles, in [`tools/pocket/music/`](../../../tools/pocket/music/README.md), which is where a region's music and voices are added. `sound/player.js` plays a song in
+  sections of eight bars, a file for each layer, so nothing loads until it's needed. One boss theme so far; the other acts' come with their regions.
 - **Sam approves** the main theme and Gumwood before the rest is written. An agent can't hear: it checks loudness, balance,
   clicks and loop points by measurement, and Sam is the judge of whether it's any good.
 
@@ -130,6 +133,8 @@ sources ahead of time, never raw beeps.
 - **The right-answer sound** climbs one note for each right answer in a row, in the key of whatever is playing.
 - **The wrong-answer sound** is soft, low and short. Never a buzzer.
 - **Mix:** the voice of the moment is loudest, at most 12 at once, music dips under big hits.
+- **68 are made** (DP-06). In the code: `sound.play('name')`, or `w.sfx('name', x)` from a scene, where x is how far left or right it comes from. `game-data.test.js` fails
+  on a name nobody made.
 
 ## Playing with sound
 

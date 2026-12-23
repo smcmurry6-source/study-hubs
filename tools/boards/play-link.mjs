@@ -1,8 +1,9 @@
 // Sam's private play link (docs/boards/game/README.md): a sealed copy of the boards hub that opens on Deep Pocket, for publishing as
 // that artifact's files. Nothing in it can reach the class's data: both database addresses are taken out of every script,
 // and the page answers any outside request itself with nothing. Answers and the practice stay in the browser it's opened in.
+// Its sound is beside its files, since the page can't reach the audio site: tools/pocket/music/render.py makes it first.
 //   node tools/boards/play-link.mjs <empty dir>
-import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import fs from 'node:fs'; import { createHash } from 'node:crypto'; import { createRequire } from 'node:module'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), out = process.argv[2] && path.resolve(process.argv[2]);
 if (!out || out.startsWith(root + path.sep) || (fs.existsSync(out) && fs.readdirSync(out).length)) { console.error('Give an empty folder outside the repo.'); process.exit(1); }
 
@@ -12,6 +13,10 @@ const copy = (from, to, keep = () => true) => { for (const e of fs.readdirSync(p
 
 for (const d of ['content', 'game', 'img']) copy('hubs/boards/' + d, d);
 copy('assets/fonts', 'assets/fonts');
+for (const [name, [hash]] of Object.entries(createRequire(import.meta.url)(path.join(root, 'src/boards/pocket/sound/files.js')).files)) {
+  const f = path.join(root, 'tools/pocket/music/out', name + '.mp3'), b = fs.existsSync(f) && fs.readFileSync(f); if (!b || createHash('sha1').update(b).digest('hex').slice(0, 10) !== hash) { console.error(`${name}.mp3 isn't rendered, or is another take: python3 tools/pocket/music/render.py`); process.exit(1); }
+  put(`sound/${name}.${hash}.mp3`, b);
+}
 // what the page's bundles already hold, and what only other pages use, stays out
 const held = new Set((fs.readFileSync(path.join(root, 'tools/bundle/bundles.json'), 'utf8').match(/"[\w./-]+\.(js|css)"/g) || []).map(f => f.slice(1, -1).replace(/^widget\//, '')).filter(f => !/\.bundle\./.test(f)));
 copy('widget', 'widget', f => !held.has(f.slice(7)) && !/\/(sfx|vid|place|outfits)\/|\/vendor\/supabase-\d|dash|\.md$|LICENSE|\/(cram-sheet|video|guide|recap|podcast|archive|hub-art\/(review|class|eveboss|board))/.test(f));
@@ -21,6 +26,7 @@ const seal = `<script>
 { const own = u => new URL(u, document.baseURI).origin === new URL(document.baseURI).origin, real = window.fetch.bind(window), none = () => new Response('[]', { headers: { 'content-type': 'application/json' } });
   window.fetch = (u, o) => own(u && u.url || u) ? real(u, o) : Promise.resolve(none());
   navigator.sendBeacon = () => true; window.WebSocket = class extends EventTarget { constructor() { super(); this.readyState = 3; } send() {} close() {} };
+  window.DP_SOUND = new URL('./sound/', document.baseURI).href;
   if (!location.hash) location.hash = '#more/arcade/deep-pocket'; }
 </script>
 `;

@@ -164,6 +164,10 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   `data/scenes.js`, the story `data/story.js`, how each germ looks and moves `world/looks.js`, the place and its healing `world/gumwood.js`.
   The art is baked by `tools/pocket/bake/` (its README says how). `node tools/pocket/look.js` takes pictures of every move and screen.
 
+  **Its sound** (DP-06, 2026-12-23): six songs and 68 effects, made from code in [`tools/pocket/music/`](../../tools/pocket/music/README.md) and played by `sound/player.js`. The rendered
+  files are never committed: they go on the audio site with `node tools/pocket/push.mjs`, once [its pull request](https://github.com/smcmurry6-source/study-hubs-audio/pull/3) has
+  Sam's "merge". Until then the hub's game is silent and has no sound button (`up` in `sound/files.js`); Sam's play link carries the files itself.
+
   The question on the sheet is the hub's own card, and an answer goes through `engine.record` once, with `ctx: "game"` (the
   server's name for it is `arcade`) and the confidence. It reads Today's set again before every question and marks it, so
   the game and the Question Bank share it. The save (`boards-pocket-v1`) is written after every action
@@ -175,7 +179,7 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   Checks: `node --test --test-concurrency=1 tools/ci/game-data.test.js tools/ci/game-rules.test.js tools/ci/game-bank.test.js tools/ci/game-save.test.js` (about a minute; it plays the balance targets),
   `node tools/release/game.js` (its server on a throwaway database, 10 seconds), after a number changes
   `node tools/pocket/sim.js` (every core, about a minute; the made-up student is `player.js`), and
-  `node tools/ci/game-play.js --shots <dir>` (a script plays whole nights at three sizes and opens every kind of stop at four, a few minutes; `--only walk`, `stops`, `quick`, `longest` or `noWebGL`, and `--size 390`, run one part. To see what CI
+  `node tools/ci/game-play.js --shots <dir>` (a script plays whole nights at three sizes and opens every kind of stop at four, a few minutes; `--only walk`, `stops`, `quick`, `longest`, `noWebGL` or `sound`, and `--size 390`, run one part. To see what CI
   sees, run it on Playwright's headless shell, which piles up frames where full Chrome waits, on two cores:
   `CHROMIUM_PATH=/opt/pw-browsers/chromium_headless_shell taskset -c 0,1 node tools/ci/game-play.js`).
 - **T-12 in the shared engine** (2026-12-14, #649, [engine task](../tasks/2026-11-22-boards-onto-the-engine.md)).

@@ -1,74 +1,138 @@
-/* Every sound, synthesized as it's needed until the recorded music arrives (DP-18). start() must come from a tap; close()
-   stops the music and lets the sound card go. */
+/* Plays the game's sound: a score in layers, effects out of two packs, and the air of a place (docs/boards/game/ART_AND_SOUND.md).
+   files.js says what there is and where; tools/pocket/music/ makes it. Nothing is downloaded while sound is off, and a file that
+   doesn't come is a quiet moment, never a stop: nothing in here can throw into the game.
+
+   A song is sections of eight bars, played in the order of its `form` ('cd' is one or the other). Each section is a file for each
+   layer: the bed always, the tune except while a question is up, the fight, and a spark for four right in a row. Files begin
+   `lead` seconds before their first beat and ring on after their last, so each is started early and overlaps the next. */
 'use strict';
-module.exports = function player(on) {
-  let ac, out, music, sfx, noiseB, timer, step = 0, next = 0, song = null, heat = 0, muted = !on;
-  const hz = n => 440 * 2 ** ((n - 69) / 12);
-  function start() {
-    if (ac) { ac.resume(); return; }
-    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-    try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) {}
-    ac = new C(); const comp = ac.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 5; out = ac.createGain(); out.gain.value = muted ? 0 : .8; out.connect(comp); comp.connect(ac.destination);
-    sfx = ac.createGain(); sfx.connect(out); music = ac.createGain(); music.gain.value = .42; music.connect(out);
-    // a short, wet room
-    const len = ac.sampleRate * 1.6, ir = ac.createBuffer(2, len, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3.2; }
-    const rv = ac.createConvolver(), rg = ac.createGain(); rv.buffer = ir; rg.gain.value = .2; sfx.connect(rv); music.connect(rv); rv.connect(rg); rg.connect(out);
-    noiseB = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const n = noiseB.getChannelData(0); for (let i = 0; i < n.length; i++) n[i] = Math.random() * 2 - 1;
-    timer = setInterval(sched, 60);
+const F = require('./files.js');
+const LAYERS = ['bed', 'tune', 'fight', 'spark'], AHEAD = 6, REST = 18, MOST = 12, LEVEL = { music: .5, fx: .95, air: .9, room: .9 };
+/* in the key of whatever is playing */
+const TUNED = new Set(['right', 'built', 'heal', 'friend', 'bloom', 'pay', 'cleared', 'bosscleared', 'numb', 'set', 'shield']), STEPS = [0, 2, 4, 7, 9, 12, 14, 16, 19];
+/* the big ones, and how long the music stands back for them, in seconds */
+const BIG = { crit: .5, beam: .9, slam: .5, chomp: .4, grumpy: 1.7, calculusroar: 1, gingiroar: .7, fusoroar: .7, treproar: .6, built: 1.1, friend: 1.4, cleared: 2, bosscleared: 3.8, lose: 3.2, pay: 1.2 };
+
+module.exports = function player({ on = true, music = 1, effects = 1 } = {}) {
+  const base = window.DP_SOUND || (F.up ? F.base : ''), AC = window.AudioContext || window.webkitAudioContext, here = !!(base && AC && window.fetch);
+  let ac = null, out, songs, sounds, airs, room, low = null, fix = 0, timer = 0, dead = false, wanted = on;
+  let song = null, songId = null, airId = null, air = null, heat = 0, streak = 0, asking = false, dipped = 0;
+  const vol = { music, effects }, packs = {}, last = {}; let voices = [];
+  const live = () => ac && wanted && !dead, now = () => ac.currentTime, gain = (v, to) => { const g = ac.createGain(); g.gain.value = v; g.connect(to); return g; };
+  const to = (g, v, how = .3) => { g.gain.cancelScheduledValues(now()); g.gain.setTargetAtTime(v, now(), how); };
+
+  /* ---------- files ---------- */
+  const decode = (c, b) => new Promise((ok, no) => { const p = c.decodeAudioData(b, ok, no); if (p && p.catch) p.catch(no); });
+  async function load(name, small) {
+    const r = await fetch(`${base}${name}.${F.files[name][0]}.mp3`, { cache: 'force-cache' }); if (!r.ok) throw new Error(`${name}: ${r.status}`); const b = await r.arrayBuffer(); if (dead || !ac) throw new Error('closed');
+    // effects are kept decoded for the whole game, so at the rate they were made in; the music at the machine's own
+    if (small && low !== false) { try { low = low || new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 32000); return await decode(low, b.slice(0)); } catch (e) { low = false; } }
+    return decode(ac, b);
   }
-  function osc(type, f0, f1, t, d, g, to = sfx, a = .004) { const o = ac.createOscillator(), v = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + d); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + a); v.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(v); v.connect(to); o.start(t); o.stop(t + d + .02); }
-  function hiss(type, f0, f1, q, t, d, g, to = sfx, a = .003) { const s = ac.createBufferSource(), f = ac.createBiquadFilter(), v = ac.createGain(); s.buffer = noiseB; s.loop = true; f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + d); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + a); v.gain.exponentialRampToValueAtTime(.0008, t + d); s.connect(f); f.connect(v); v.connect(to); s.start(t, Math.random() * .8); s.stop(t + d + .02); }
-  const FX = {
-    tap(t) { osc('triangle', 620, 420, t, .06, .16); },
-    pick(t) { osc('triangle', 500, 760, t, .08, .2); },
-    card(t) { hiss('bandpass', 1800, 4200, 1.2, t, .1, .28); osc('sine', 240, 320, t, .08, .12); },
-    deal(t) { hiss('bandpass', 2600, 5200, 1.5, t, .06, .16); },
-    right(t, n = 1) { const k = Math.min(n - 1, 7); [0, 4, 7, 12].forEach((s, i) => { osc('triangle', hz(72 + k * 2 + s), hz(72 + k * 2 + s), t + i * .055, .5, .2); osc('sine', hz(84 + k * 2 + s), hz(84 + k * 2 + s), t + i * .055, .3, .07); }); },
-    wrong(t) { osc('sawtooth', 196, 110, t, .34, .16); osc('square', 185, 98, t + .02, .34, .08); },
-    scaler(t, p = 1) { hiss('bandpass', 3400, 900, 2.5, t, .16, .7); osc('sine', 190, 48, t, .24, .85 * p); osc('square', 1500, 500, t, .05, .12); hiss('lowpass', 900, 200, 1, t + .02, .2, .5); },
-    drill(t, p = 1) { osc('sawtooth', 980 + Math.random() * 160, 1500, t, .11, .1); hiss('bandpass', 5200, 3000, 3, t, .1, .35); osc('sine', 230, 70, t, .12, .5 * p); },
-    crit(t) { osc('sine', 140, 40, t, .35, .7); [79, 84, 91].forEach((n, i) => osc('square', hz(n), hz(n), t + i * .035, .16, .07)); },
-    rock(t) { for (let i = 0; i < 5; i++) hiss('bandpass', 700 + Math.random() * 1400, 300, 4, t + i * .035 + Math.random() * .02, .09, .5); },
-    shield(t) { osc('sine', 330, 660, t, .3, .25); osc('triangle', 660, 990, t + .05, .35, .12); hiss('bandpass', 1200, 2600, 3, t, .2, .15); },
-    clang(t) { osc('triangle', 880, 700, t, .3, .3); osc('sine', 1320, 1200, t, .4, .14); osc('sine', 150, 60, t, .16, .5); },
-    throw(t) { hiss('bandpass', 600, 2400, 1.4, t, .3, .25); },
-    numb(t) { osc('sine', 700, 180, t, .6, .3); osc('sine', 704, 178, t + .05, .7, .2); hiss('lowpass', 2000, 200, 1, t, .5, .2); },
-    dose(t) { for (let i = 0; i < 6; i++) osc('sine', 260 + Math.random() * 500, 700 + Math.random() * 500, t + i * .055, .09, .2); },
-    mirror(t) { [86, 91, 98].forEach((n, i) => osc('sine', hz(n), hz(n), t + i * .05, .6, .12)); },
-    beam(t) { osc('sawtooth', 220, 1760, t, .5, .16); osc('square', 110, 880, t, .5, .1); hiss('bandpass', 1500, 6000, 2, t, .55, .4); osc('sine', 120, 35, t + .05, .5, .8); },
-    floss(t) { hiss('highpass', 5000, 9000, 2, t, .09, .3); osc('triangle', 2400, 1200, t, .07, .1); },
-    hurt(t, d = 8) { const g = Math.min(1, .4 + d * .035); osc('sine', 150, 38, t, .3, g); hiss('lowpass', 1400, 200, 1, t, .2, .6 * g); osc('square', 330, 140, t, .14, .12); },
-    growl(t, big) { const n = big ? 5 : 2; for (let i = 0; i < n; i++) { const f = (big ? 150 : 190) - i * 12 + Math.random() * 30, a = t + i * .11; osc('square', f, f * .72, a, .1, big ? .13 : .09); osc('triangle', f * 1.5, f, a, .12, .16); } },
-    spit(t) { osc('sine', 300, 900, t, .1, .3); hiss('bandpass', 900, 2600, 2, t, .16, .35); },
-    boom(t) { osc('sine', 130, 34, t, .5, .7); for (let i = 0; i < 9; i++) osc('sine', 300 + Math.random() * 500, 900 + Math.random() * 700, t + .05 + i * .05, .1, .16); [72, 76, 79, 84, 88, 84, 88].forEach((n, i) => { osc('square', hz(n), hz(n), t + .35 + i * .1, .16, .06); osc('triangle', hz(n), hz(n), t + .35 + i * .1, .5, .18); }); },
-    swell(t) { for (let i = 0; i < 12; i++) osc('square', 180 + i * 45, 220 + i * 50, t + i * .085, .07, .05 + i * .004); },
-    lose(t) { [62, 58, 55, 50].forEach((n, i) => osc('triangle', hz(n), hz(n) * .985, t + i * .22, .7, .28)); },
-    coin(t, n = 0) { osc('square', hz(83 + n % 5), hz(83 + n % 5), t, .05, .06); osc('square', hz(88 + n % 5), hz(88 + n % 5), t + .045, .16, .06); },
-    slam(t, i = 0) { osc('sine', 170 - (i % 4) * 12, 50, t, .13, .5); hiss('lowpass', 1600, 300, 1, t, .08, .35); },
-    built(t) { [67, 71, 74, 79, 83].forEach((n, i) => osc('triangle', hz(n), hz(n), t + i * .07, .8, .18)); hiss('highpass', 6000, 9000, 1, t + .2, .6, .1); },
-    door(t) { osc('sine', hz(83), hz(83), t, .7, .16); osc('sine', hz(79), hz(79), t + .22, .9, .16); },
-  };
-  function play(n, a, delay = 0) { if (!ac || muted || !FX[n]) return; try { FX[n](ac.currentTime + delay, a); } catch (e) {} }
-  // Music: sixteen steps a bar, scheduled a little ahead.
-  const SONGS = {
-    pocket: { bpm: 92, bars: [45, 41, 48, 43], go(s, t, root) {
-      const min = root === 45, a = min ? [0, 7, 12, 15, 19, 15, 12, 7] : [0, 7, 12, 16, 19, 16, 12, 7], q = s % 16;
-      if (q === 0 || q === 6 || q === 10) osc('triangle', hz(root - 12), hz(root - 12), t, .34, .36, music, .008); if (s % 2 === 0) osc('square', hz(root + 12 + a[(s / 2) % 8]), hz(root + 12 + a[(s / 2) % 8]), t, .2, .1, lp(), .006);
-      const mel = { 0: 76, 6: 74, 8: 72, 14: 74, 16: 72, 22: 69, 24: 72, 32: 79, 38: 76, 40: 74, 46: 76, 48: 74, 54: 71, 56: 67 }[s % 64]; if (mel) osc('triangle', hz(mel), hz(mel), t, .5, .1, music, .012);
-      if (q % 8 === 4) hiss('bandpass', 2400, 1600, .8, t, .07, heat ? .16 : .07, music); if (heat) { if (q % 4 === 0) osc('sine', 110, 48, t, .13, .4, music); if (s % 2) hiss('highpass', 7500, 8500, 1, t, .025, .06, music); if (q % 4 === 2) osc('square', hz(root + 24 + a[(s >> 2) % 8]), hz(root + 24 + a[(s >> 2) % 8]), t, .1, .05, lp()); } } },
-    practice: { bpm: 82, bars: [48, 45, 41, 43], go(s, t, root) {
-      const ch = { 48: [0, 4, 7, 11, 14], 45: [0, 3, 7, 10, 14], 41: [0, 4, 7, 11, 16], 43: [0, 5, 7, 10, 14] }[root]; if (s % 16 === 0 || s % 16 === 10) ch.forEach((n, i) => { osc('triangle', hz(root + 12 + n), hz(root + 12 + n), t + i * .018, 1.5, .055, music, .02); osc('sine', hz(root + 24 + n), hz(root + 24 + n), t + i * .018, .8, .02, music); });
-      if (s % 8 === 0 || s % 16 === 7) osc('sine', hz(root - 12), hz(root - 12), t, .5, .3, music, .01); if (s % 8 === 4) hiss('bandpass', 1900, 1200, .7, t, .12, .11, music); if (s % 2 === 0) hiss('highpass', 7000, 8000, 1, t + (s % 4 ? .025 : 0), .03, .035, music);
-      const mel = { 6: 14, 12: 11, 22: 16, 28: 14, 38: 19, 44: 16, 54: 12 }[s % 64]; if (mel) osc('sine', hz(60 + mel), hz(60 + mel), t, .9, .09, music, .01); } },
-  };
-  let lpN; function lp() { if (!lpN) { lpN = ac.createBiquadFilter(); lpN.type = 'lowpass'; lpN.Q.value = .7; lpN.connect(music); } lpN.frequency.setTargetAtTime(heat ? 2100 : 1150 + 250 * Math.sin(step / 20), ac.currentTime, .1); return lpN; }
-  function sched() { if (!song || !ac || ac.state !== 'running' || muted) { if (ac) next = Math.max(next, ac.currentTime + .05); return; } const g = SONGS[song], d = 60 / g.bpm / 4; if (next < ac.currentTime) next = ac.currentTime + .05; while (next < ac.currentTime + .18) { g.go(step, next, g.bars[(step >> 4) % 4]); step++; next += d; } }
-  const hush = () => { if (ac) { if (document.hidden) ac.suspend(); else ac.resume(); } };
-  document.addEventListener('visibilitychange', hush);
+  async function pack(name) {
+    if (packs[name]) return; const p = packs[name] = { buf: null, cues: F.cues[name] };
+    try {
+      const buf = await load(name, true), d = buf.getChannelData(0); if (dead) return;
+      if (name === 'fx') { let i = 0; while (i < 9000 && Math.abs(d[i]) < .25) i++; fix = i < 9000 ? Math.max(0, i / buf.sampleRate - F.click) : 0; }      // what this browser's decoder puts in front
+      p.buf = buf; if (p.cues.room) echo(buf, p.cues.room);
+    } catch (e) { delete packs[name]; p.failed = true; if (!dead) setTimeout(() => { if (live()) pack(name); }, 20000); }
+  }
+  /* the burrow's own echo comes in the pack too, a side at a time */
+  function echo(buf, c) {
+    const n = Math.floor(c[2] * buf.sampleRate), ir = ac.createBuffer(2, Math.floor(c[2] * ac.sampleRate), ac.sampleRate), k = buf.sampleRate / ac.sampleRate, d = buf.getChannelData(0);
+    for (let s = 0; s < 2; s++) { const from = Math.floor((c[1 + s * 2] + fix) * buf.sampleRate), x = ir.getChannelData(s); for (let i = 0; i < x.length; i++) { const p = i * k, j = Math.floor(p); x[i] = j + 1 < n ? d[from + j] + (d[from + j + 1] - d[from + j]) * (p - j) : 0; } }
+    const v = ac.createConvolver(); v.buffer = ir; room.connect(v); v.connect(gain(LEVEL.room, sounds));
+  }
+
+  /* ---------- the score ---------- */
+  const level = l => l === 'bed' ? 1 : l === 'tune' ? (asking ? 0 : 1) : l === 'fight' ? (heat >= (songId === 'boss' ? 2 : 1) ? 1 : 0) : streak >= 4 && heat ? 1 : 0;
+  function Song(id) {
+    const s = F.songs[id], bus = gain(0, songs), layer = {}, names = LAYERS.filter(l => s.layers[l]); let secs = [], at = 0, next = 0, busy = false, over = false, turn = 0;
+    names.forEach(l => { layer[l] = gain(level(l), bus); }); bus.gain.setTargetAtTime(1, now(), .25);
+    const need = q => names.filter(l => s.layers[l].includes(q) && (l === 'bed' || l === 'tune' || level(l)));
+    function join(sec, l, buf) {
+      if (over || sec.src[l] !== true) return; const n = ac.createBufferSource(); n.buffer = buf; n.connect(layer[l]); const from = sec.at - F.lead, t = now() + .03;
+      if (t <= from) n.start(from, fix); else if (t - from < buf.duration - fix - .1) n.start(t, fix + t - from); else return;
+      sec.src[l] = n; n.onended = () => { n.disconnect(); n.buffer = null; };
+    }
+    const fetchAll = async (q, ls) => Promise.all(ls.map(l => load(`${id}-${l}-${q}`)));
+    async function more() {
+      const f = s.form[at % s.form.length], q = f.length > 1 ? f[turn++ % f.length] : f, ls = need(q); busy = true;
+      try {
+        const bufs = await fetchAll(q, ls); if (over || !ac) return; if (next < now() + F.lead + .05) next = now() + F.lead + .08;
+        const sec = { q, at: next, src: {} }; ls.forEach((l, i) => { sec.src[l] = true; join(sec, l, bufs[i]); }); secs.push(sec); next += s.seconds; at++;
+        if (!heat && at % (s.form.length * 2) === 0) next += REST;      // twice through is enough for a while: only the place itself
+        busy = false;
+      } catch (e) { setTimeout(() => { busy = false; }, 15000); }
+    }
+    return {
+      id, key: s.key,
+      tick() {
+        if (over) return; const t = now(); secs = secs.filter(x => x.at + s.seconds + 3 > t); if (!busy && next - t < AHEAD) more();
+        for (const sec of secs) if (sec.at + s.seconds - 1 > t) for (const l of need(sec.q)) if (!sec.src[l]) { sec.src[l] = true; load(`${id}-${l}-${sec.q}`).then(b => join(sec, l, b)).catch(() => { setTimeout(() => { if (sec.src[l] === true) sec.src[l] = null; }, 8000); }); }
+      },
+      mix(how) { names.forEach(l => to(layer[l], level(l), how || (level(l) ? .5 : .35))); if (heat && !busy && !secs.some(x => x.at + s.seconds > now())) next = 0; },
+      stop() { if (over) return; over = true; to(bus, 0, .35); setTimeout(() => { secs.forEach(x => Object.values(x.src).forEach(n => { if (n && n.stop) try { n.stop(); } catch (e) { /* it had ended */ } })); bus.disconnect(); secs = []; }, 1800); },
+      get now() { const t = now(), c = secs.find(x => x.at <= t && t < x.at + s.seconds); return c ? { q: c.q, at: t - c.at, on: Object.keys(c.src).filter(l => c.src[l] && c.src[l] !== true) } : null; },
+    };
+  }
+  function songNow() { if (!live() || (song ? song.id : null) === songId) return; if (song) song.stop(); song = songId && F.songs[songId] ? Song(songId) : null; }
+  async function airNow() {
+    if (!live() || (air ? air.id : null) === airId) return; if (air) { const a = air; to(a.g, 0, .5); setTimeout(() => { a.gone = true; if (a.n) a.n.stop(); a.g.disconnect(); }, 2500); } air = null; if (!airId || !F.airs['air-' + airId]) return;
+    const a = air = { id: airId, g: gain(0, airs) }, c = F.airs['air-' + airId];
+    try { const buf = await load('air-' + airId, true); if (a.gone || dead || !ac) return; const n = a.n = ac.createBufferSource(); n.buffer = buf; n.loop = true; n.loopStart = c.at + fix; n.loopEnd = c.at + fix + c.seconds; n.connect(a.g); n.start(0, c.at + fix); to(a.g, 1, .8); } catch (e) { if (air === a) air = null; airId = null; }
+  }
+
+  /* ---------- effects ---------- */
+  const where = {}; for (const p in F.cues) for (const k in F.cues[p]) where[k] = p;
+  /* n: which step (a right answer, a coin) or how hard (a hit on Timmy). x: -1 left to 1 right */
+  function play(name, n = 0, delay = 0, x = 0) {
+    if (!live() || ac.state !== 'running') return; const p = packs[where[name]]; if (!p || !p.buf) return;
+    try {
+      const c = p.cues[name], many = (c.length - 1) / 2, t = now() + delay; let i = many > 1 ? Math.floor(Math.random() * (many - 1)) : 0; if (many > 1 && i >= last[name]) i++; if (name === 'right') i = Math.max(0, Math.min(many, n) - 1); else last[name] = i;
+      voices = voices.filter(v => v.end > now()); if (voices.length >= MOST) { const v = voices.shift(); to(v.g, 0, .02); v.n.stop(now() + .1); }
+      const s = ac.createBufferSource(), g = ac.createGain(), rate = TUNED.has(name) ? 2 ** ((song ? song.key : 0) / 12) : name === 'coin' ? 2 ** (STEPS[n % STEPS.length] / 12) : .97 + Math.random() * .06; s.buffer = p.buf; s.playbackRate.value = rate;
+      g.gain.value = name === 'hurt' && n ? Math.min(1.15, .65 + n * .035) : 1; s.connect(g); let to2 = g; if (x && ac.createStereoPanner) { to2 = ac.createStereoPanner(); to2.pan.value = Math.max(-.7, Math.min(.7, x)); g.connect(to2); } to2.connect(sounds);
+      if (c[0]) { const e = gain(c[0], room); g.connect(e); }
+      s.start(t, c[1 + i * 2] + fix, c[2 + i * 2]); voices.push({ n: s, g, end: t + c[2 + i * 2] / rate, name }); s.onended = () => { s.disconnect(); g.disconnect(); };
+      if (BIG[name]) duck(BIG[name] * 1000, delay);
+    } catch (e) { /* the game goes on */ }
+  }
+  function duck(ms, delay = 0) {
+    if (!live()) return; const t = now() + delay, g = songs.gain, until = t + ms / 1000; if (until < dipped) return; dipped = until;
+    g.cancelScheduledValues(t); g.setTargetAtTime(LEVEL.music * vol.music * (ms > 1500 ? .15 : .4), t, .04); g.setTargetAtTime(LEVEL.music * vol.music, until, .45);
+  }
+
+  /* ---------- on and off ---------- */
+  function start() {
+    if (!here || !wanted || dead) return;
+    if (!ac) {
+      try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) { /* the browser's own way */ }      // an iPhone's silent switch, and the music they had on
+      try { ac = new AC(); } catch (e) { ac = null; return; }
+      const lid = ac.createDynamicsCompressor(); lid.threshold.value = -7; lid.knee.value = 4; lid.ratio.value = 14; lid.attack.value = .002; lid.release.value = .16; lid.connect(ac.destination);
+      out = gain(1, lid); songs = gain(LEVEL.music * vol.music, out); sounds = gain(LEVEL.fx * vol.effects, out); airs = gain(LEVEL.air * vol.effects, out); room = ac.createGain(); timer = setInterval(tick, 250);
+    }
+    if (ac.state !== 'running' && !document.hidden) ac.resume().catch(() => { /* not from a tap: the next one */ });
+    if (out.gain.value < 1) to(out, 1, .05); (async () => { await pack('fx'); if (!live()) return; songNow(); airNow(); pack('fx-gumwood'); })();
+  }
+  function tick() { if (!live() || ac.state !== 'running') return; songNow(); if (song) song.tick(); }
+  /* everything it was playing is let go; what's decoded of the effects stays */
+  function set(v) {
+    wanted = v; if (v) return start(); if (!ac) return; to(out, 0, .03); if (song) song.stop(); song = null; if (air) { const a = air; air = null; a.gone = true; setTimeout(() => { if (a.n) a.n.stop(); a.g.disconnect(); }, 200); }
+    setTimeout(() => { if (ac && !wanted) ac.suspend().catch(() => {}); }, 250);
+  }
+  const hush = () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else if (wanted) ac.resume().catch(() => {}); };
+  /* a browser only lets sound begin from a tap or a key, and a phone call can stop it: any tap puts it right */
+  const wake = () => { if (wanted && (!ac || ac.state !== 'running')) start(); };
+  if (here) { document.addEventListener('visibilitychange', hush); for (const e of ['pointerup', 'keydown']) document.addEventListener(e, wake, true); }
   return {
-    start, play, song(s) { song = s; step = 0; heat = 0; }, heat(h) { heat = h; },
-    duck(ms) { if (!ac) return; const t = ac.currentTime; music.gain.cancelScheduledValues(t); music.gain.setTargetAtTime(.06, t, .05); music.gain.setTargetAtTime(.42, t + ms / 1000, .5); },
-    mute(m) { muted = m; if (ac) out.gain.setTargetAtTime(m ? 0 : .8, ac.currentTime, .02); }, get muted() { return muted; },
-    close() { clearInterval(timer); document.removeEventListener('visibilitychange', hush); song = null; if (ac) ac.close().catch(() => {}); ac = null; muted = true; },
+    here, start, play, duck, set,
+    song(id) { if (id !== songId) { songId = id; heat = 0; streak = 0; asking = false; songNow(); } }, air(id) { airId = id; airNow(); },
+    /* 0: nobody's here. 1: a fight. 2: it's grumpy */
+    heat(h) { heat = h; if (!h) streak = 0; if (song) song.mix(); }, streak(n) { streak = n; if (song) song.mix(); }, asking(q) { asking = q; if (song) song.mix(q ? .35 : .5); },
+    volume(k, v) { vol[k] = v; if (!ac) return; if (k === 'music') to(songs, LEVEL.music * v, .03); else { to(sounds, LEVEL.fx * v, .03); to(airs, LEVEL.air * v, .03); } },
+    close() { dead = true; clearInterval(timer); document.removeEventListener('visibilitychange', hush); for (const e of ['pointerup', 'keydown']) document.removeEventListener(e, wake, true); if (ac) ac.close().catch(() => {}); ac = song = air = null; for (const k in packs) delete packs[k]; },
+    /* for the tests and the measuring */
+    get state() { return { on: wanted, ctx: ac ? ac.state : null, song: songId, now: song && ac ? song.now : null, air: air && air.n ? air.id : null, heat, streak, asking, packs: Object.keys(packs).filter(p => packs[p].buf), voices: ac ? voices.filter(v => v.end > now()).map(v => v.name) : [], fix, node: out, ac }; },
   };
 };

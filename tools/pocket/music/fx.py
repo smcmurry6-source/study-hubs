@@ -1,0 +1,190 @@
+"""Deep Pocket's sound effects, each made three times so nothing repeats exactly. Struck things are modeled from how they ring (metal,
+wood, stone, a tooth), soft things are shaped noise, voices are a throat with a mouth in front of it, and the musical ones are the
+band's own instruments. EFFECTS says how loud each is and which file it goes in; the player finds one by its place in the file."""
+import os, math
+import numpy as np
+from scipy import signal
+from band import SR, BAND, sound, reverb, room, cut, bell, loud, peak, tame, pitch, rng, chord
+TAU = 2 * math.pi
+
+# ---------- what they're made of ----------
+def T(d): return np.arange(int(d * SR)) / SR
+def fit(*xs):
+    n = max(len(x) for x in xs); return sum(np.pad(x, (0, n - len(x))) for x in xs)
+def at(t, x): return np.pad(x, (int(t * SR), 0))
+def env(d, attack=.003, fall=.3, hold=0):
+    t = T(d); e = np.minimum(1, t / attack) * np.exp(-np.maximum(0, t - attack - hold) / fall); k = min(len(e), int(.012 * SR)); e[-k:] *= np.linspace(1, 0, k); return e
+def glide(f0, f1, d, how=1.): return f0 * (f1 / f0) ** (np.linspace(0, 1, int(d * SR)) ** how)
+def wave(f, parts=(1,)):
+    p = TAU * np.cumsum(f) / SR; return sum(a * np.sin(p * (i + 1)) * (f * (i + 1) < 15000) for i, a in enumerate(parts))
+def air(r, d, lo, hi, order=2): return cut(r.normal(0, 1, int(d * SR)), lo, hi, order) * math.sqrt(12000 / max(400, hi - lo)) * .3
+def sweep(r, d, f0, f1, wide=.5):
+    """Air whose color moves: two or three bands, one fading into the next."""
+    n, out = 7, np.zeros(int(d * SR)); t = np.linspace(0, n - 1, len(out)); w = r.normal(0, 1, len(out))
+    for i in range(n): f = f0 * (f1 / f0) ** (i / (n - 1)); out += signal.sosfilt(signal.butter(2, [f * (1 - wide / 2), min(15000, f * (1 + wide))], 'band', fs=SR, output='sos'), w) * np.clip(1 - np.abs(t - i), 0, 1) * math.sqrt(4000 / (f * wide * 1.5 + 200))
+    return out
+def ring(r, d, f, parts, fall, hard=1.):
+    """Something struck: each part of it rings at its own height and dies in its own time. parts: (times f, how loud, how long)."""
+    t = T(d); return sum(a * np.sin(TAU * f * k * (1 + r.normal(0, .004)) * t + r.uniform(0, .6)) * np.exp(-t / (fall * l)) for k, a, l in parts if f * k < 15000) * np.minimum(1, t / (.0012 / hard))
+METAL = ((1, 1, 1), (2.76, .7, .7), (5.4, .5, .45), (8.93, .3, .28), (11.3, .15, .2)); WOOD = ((1, 1, 1), (2.57, .45, .5), (4.95, .2, .3), (6.8, .1, .2))
+STONE = ((1, 1, 1), (1.47, .8, .8), (2.09, .7, .6), (2.9, .5, .5), (4.3, .4, .35), (6.1, .3, .25)); TOOTH = ((1, 1, 1), (2.31, .6, .6), (3.9, .4, .4), (6.4, .25, .25)); GLASS = ((1, 1, 1), (2.32, .4, .7), (4.25, .3, .4), (6.63, .15, .25))
+def crumbs(r, d, n, lo, hi, f=900, parts=STONE, fall=.018):
+    """Bits of something, more at the start than the end."""
+    out = np.zeros(int((d + .15) * SR))
+    for _ in range(n): a = int(r.beta(1, 2.6) * d * SR); x = ring(r, .14, f * 2 ** r.uniform(lo, hi), parts, fall * r.uniform(.6, 1.6)) * r.uniform(.2, 1) ** 1.6; out[a:a + len(x)] += x[:len(out) - a]
+    return out
+def thud(r, f0=140, f1=46, d=.3, fall=.09, slap=.4): return fit(wave(glide(f0, f1, d, .45), (1, .25, .08)) * env(d, .002, fall), slap * air(r, .05, 200, 2600) * env(.05, .001, .012))
+def bubble(r, f, d=.07): return wave(glide(f, f * r.uniform(1.6, 2.3), d, 1.4), (1, .12)) * env(d, .004, d * .45)
+VOWEL = {'a': (760, 1250, 2600), 'o': (480, 850, 2500), 'u': (320, 700, 2300), 'e': (500, 1850, 2550), 'i': (300, 2250, 3000), 'r': (420, 1150, 1600), 'm': (240, 900, 2100)}
+def voice(r, says, size=1., rough=.3, breath=.12, wet=0):
+    """A small creature: says is (vowel, vowel it ends on, pitch, pitch it ends on, seconds) for each thing out of its mouth, 0 as a pause.
+    size: 1 is Gingi; smaller is a smaller mouth. rough: how much of a growl. wet: how much it bubbles."""
+    out = np.zeros(1); now = 0
+    for v0, v1, p0, p1, d in says:
+        if v0 == 0: now += d; continue
+        n = int(d * SR); t = np.arange(n) / SR; f = glide(p0, p1, d) * (1 + .018 * np.sin(TAU * r.uniform(5, 7) * t + r.uniform(0, 6)) + .02 * signal.sosfilt(signal.butter(1, 18, fs=SR, output='sos'), r.normal(0, 8, n)))
+        p = TAU * np.cumsum(f) / SR; src = sum(np.sin(p * k + k * .3) / k ** 1.05 for k in range(1, 26) if p0 * k < 11000); src *= 1 - rough * (.5 + .5 * np.sin(p / 2 + .5 * np.sin(TAU * 27 * t)))
+        src += breath * r.normal(0, 1, n); mix = np.linspace(0, 1, n) ** .8; x = np.zeros(n)
+        for v, w in ((v0, 1 - mix), (v1, mix)):
+            for i, F in enumerate(VOWEL[v]): F = min(14000, F / size); x += signal.sosfilt(signal.butter(1, [F * .87, F * 1.15], 'band', fs=SR, output='sos'), src) * w * (1, .8, .4)[i]
+        x += .16 * signal.sosfilt(signal.butter(2, 500 / size, fs=SR, output='sos'), src)
+        if wet: x *= 1 - wet * (.5 + .5 * np.sin(TAU * r.uniform(17, 23) * t + 3 * np.sin(TAU * 5 * t)))
+        e = np.minimum(1, t / min(.02, d * .25)) * np.minimum(1, (d - t) / min(.06, d * .4)); out = fit(out, at(now, x * np.clip(e, 0, 1))); now += d * .94
+    return out
+def play(inst, notes, d, bright=None):
+    """The band's own players: notes are (when, 'c5' or a number, how long, how loud)."""
+    x = sound(*BAND[inst], [[t, l, pitch(n) if isinstance(n, str) else n, v] for t, n, l, v in notes], d).mean(0) * 5; return cut(x, None, bright) if bright else x
+def drum(n, v=.8, d=.6, kit='kit'): return play(kit, [(0, n, .3, v)], d)
+
+# ---------- the effects ----------
+F5 = [77, 79, 81, 84, 86, 89, 91, 93]      # F's five-note scale, the first eight steps of it a string of right answers climbs
+def right(r, i):
+    n = F5[i]; low = F5[i - 2] if i > 1 else (72, 74)[i]; x = fit(play('marimba', [(0, n - 12, .3, .75), (.075, n, .4, .8)], 1.1), .8 * play('celesta', [(0, n, .3, .6), (.075, n + 12, .5, .62)], 1.3), .3 * play('glock', [(.075, n + 12, .5, .4 + i * .04)], 1.2), .35 * play('harp', [(0, low - 12, .6, .6)], 1.1))
+    if i > 2: x = fit(x, at(.14, .22 * play('glock', [(0, n + 19, .4, .4)], 1)))
+    return x
+def wrong(r, i): x = fit(play('marimba', [(0, 53, .3, .5), (.13, 51 - i % 2, .4, .45)], .8, 1800), .5 * play('bassoon', [(0, 53, .13, .4), (.13, 51 - i % 2, .24, .35)], .7, 1500)); return (x * np.minimum(1, np.exp(-(np.arange(len(x)) / SR - .32) / .09)))[:int(.75 * SR)]
+def tap(r, i): return fit(ring(r, .09, 880 * (1 + .06 * i), WOOD, .014), .25 * air(r, .02, 1500, 7000) * env(.02, .0008, .005))
+def pick(r, i): return fit(ring(r, .12, 1180 * (1 + .05 * i), WOOD, .017), at(.028, .6 * ring(r, .12, 1570 * (1 + .05 * i), WOOD, .02)))
+def lock(r, i): return fit(ring(r, .16, 520 * (1 + .04 * i), WOOD, .03), at(.05, .5 * ring(r, .2, 2100, METAL, .035)), .5 * thud(r, 200, 90, .12, .03, .2))
+def page(r, i): return fit(sweep(r, .13, 2200, 5200, .9) * env(.13, .03, .035), at(.075, .5 * air(r, .05, 1800, 9000) * env(.05, .002, .014)))
+def card(r, i): return fit(sweep(r, .15, 1300, 4600, .8) * env(.15, .035, .03), at(.085, fit(ring(r, .1, 640 * (1 + .07 * i), WOOD, .014), .6 * air(r, .03, 1200, 8000) * env(.03, .001, .008))))
+def deal(r, i): return fit(sweep(r, .08, 2400, 6200, .8) * env(.08, .015, .02), at(.03, .45 * ring(r, .07, 900 * (1 + .08 * i), WOOD, .01)))
+def coin(r, i): return fit(*(at(t, a * ring(r, .5, f * (1 + .02 * i), GLASS, .1)) for t, f, a in ((0, 2350, 1), (.05, 3140, .9))), .5 * ring(r, .1, 5200, METAL, .02))
+def spend(r, i): return fit(*(at(.055 * k + r.uniform(0, .015), .8 ** k * ring(r, .4, r.uniform(1900, 3300), METAL, .05)) for k in range(5)), at(.02, .6 * ring(r, .12, 480, WOOD, .02)))
+def scaler(r, i):
+    scrape = sweep(r, .13, 5200, 2100, .35) * env(.13, .004, .045) * (1 + .7 * np.sign(np.sin(TAU * (92 + 14 * i) * T(.13)))); return fit(.9 * scrape, .6 * ring(r, .5, 2650 * (1 + .05 * i), METAL, .06), .8 * thud(r, 180, 62, .2, .05), .5 * crumbs(r, .16, 14, 0, 1.8, 1000))
+def drill(r, i):
+    d = .26; f = glide(820 + 60 * i, 1250 + 80 * i, d, .4); f = f * (1 + .012 * np.sin(TAU * 61 * T(d))); x = wave(f, (.6, .5, .4, .5, .25, .2)) * env(d, .012, .4, .1); x = cut(x, 500, 7000); grit = sweep(r, d, 3800, 5600, .5) * env(d, .02, .3, .08) * (.6 + .4 * np.sin(TAU * 47 * T(d))); return fit(.42 * x, .55 * grit, .7 * thud(r, 210, 80, .16, .035), .4 * crumbs(r, .24, 16, .6, 2.2, 1200))
+def bash(r, i): return fit(thud(r, 190 - 12 * i, 52, .3, .075, .9), .5 * ring(r, .2, 420 * (1 + .1 * i), TOOTH, .03), .35 * crumbs(r, .12, 7, 0, 1.5))
+def crit(r, i): return fit(1.2 * thud(r, 150, 34, .5, .14, 1), .5 * drum(36, .95), .4 * ring(r, .9, 1750 + 90 * i, METAL, .16), .6 * air(r, .16, 1800, 12000) * env(.16, .001, .04), .7 * crumbs(r, .4, 26, -.2, 1.9))
+def beam(r, i):
+    d = .85; x = wave(glide(174, 698, d, .5) * (1 + .01 * np.sin(TAU * 31 * T(d))), (.7, .5, .35, .3, .2, .15)) * env(d, .05, .28, .3); y = sweep(r, d, 1400, 7200, .6) * env(d, .08, .25, .3); return fit(.45 * x, .6 * y, .8 * play('celesta', [(k * .045, 77 + (0, 4, 7, 12, 16, 19)[k], .5, .6) for k in range(6)], 1.2), at(.09, 1.1 * thud(r, 130, 36, .6, .17, .4)))
+def light(r, i): return fit(.8 * sweep(r, .26, 1800, 6800, .5) * env(.26, .004, .07), .5 * play('celesta', [(0, 84 + (0, 2, 5)[i], .2, .6), (.04, 91, .3, .55)], .7), .7 * thud(r, 170, 70, .16, .045, .3))
+def floss(r, i): return fit(ring(r, .3, 1380 * (1 + .12 * i), ((1, 1, 1), (2, .7, .8), (3, .5, .6), (4, .4, .4), (5, .3, .3)), .05), .7 * sweep(r, .09, 3500, 9000, .5) * env(.09, .004, .025))
+def throw(r, i): return sweep(r, .3, 700 + 60 * i, 2300, .5) * np.sin(np.linspace(0, math.pi, int(.3 * SR))) ** 1.5 * (.75 + .25 * np.sin(TAU * 19 * T(.3)))
+def numb(r, i):
+    d = .75; return fit(.6 * sweep(r, d, 5200, 700, .7) * env(d, .01, .22), .5 * wave(glide(620, 210, d, .6) * (1 + .03 * np.sin(TAU * 5.5 * T(d))), (1, .2)) * env(d, .02, .24), .5 * play('vibes', [(0, 81 - i, .3, .5), (.12, 76 - i, .3, .45), (.26, 69 - i, .5, .4)], 1.1), .5 * thud(r, 120, 60, .2, .06, .2))
+def dose(r, i): return fit(*(at(k * .06 + r.uniform(0, .02), .8 * bubble(r, r.uniform(300, 780))) for k in range(6)), .22 * play('glock', [(.05, 86 + i, .2, .4), (.2, 91 + i, .3, .35)], .9), .3 * air(r, .3, 4000, 12000) * env(.3, .03, .08))
+def mirror(r, i): return fit(*(at(k * .055, .9 ** k * ring(r, 1., f, GLASS, .22)) for k, f in enumerate((1396.9, 2093, 2793.8))), .25 * sweep(r, .4, 4000, 10000, .5) * env(.4, .06, .1))
+def heal(r, i): return fit(play('harp', [(k * .05, n, .5, .6) for k, n in enumerate((65, 69, 72, 77, 81))], 1.4), .6 * play('flute', [(.06, 77, .45, .45)], .9, 5000), .3 * play('glock', [(.25, 89 + (0, 3, 7)[i], .4, .35)], 1.2))
+def shield(r, i): return fit(.8 * thud(r, 165, 92, .22, .06, .3), .6 * ring(r, .7, 523 * (1 + .03 * i), METAL, .11), .5 * sweep(r, .25, 900, 2600, .6) * env(.25, .05, .06), .4 * play('vibes', [(0, 65, .3, .5), (.05, 72, .4, .5)], .9))
+def clang(r, i): return fit(ring(r, .9, 790 * (1 + .06 * i), METAL, .15), .7 * ring(r, .5, 1270, METAL, .07), .9 * thud(r, 160, 60, .2, .05, .8))
+def setdown(r, i): return fit(ring(r, .3, 340 * (1 + .05 * i), WOOD, .045), at(.06, .7 * ring(r, .4, 1900, METAL, .05)), .7 * thud(r, 150, 70, .2, .05, .3), at(.09, .5 * play('kalimba', [(0, 77, .4, .6), (.07, 84, .5, .6)], .9)))
+def rock(r, i): return fit(.8 * ring(r, .2, 330 * (1 + .09 * i), STONE, .03, 2), .8 * air(r, .04, 900, 9000) * env(.04, .0006, .01), .9 * crumbs(r, .34, 24, -.6, 1.7), .5 * thud(r, 130, 60, .15, .04, .2))
+def grow(r, i): return fit(*(at(k * .07 + r.uniform(0, .02), (.5 + .12 * k) * ring(r, .16, 250 * 1.12 ** k * (1 + .05 * i), STONE, .026)) for k in range(5)), .45 * sweep(r, .42, 500, 1500, .7) * env(.42, .12, .1) * (.6 + .4 * np.sin(TAU * 33 * T(.42))))
+def hurt(r, i): return fit(1.1 * thud(r, 170, 48, .32, .085, .9), .6 * ring(r, .25, 690 * (1 + .05 * i), TOOTH, .035), at(.02, .55 * voice(r, [('o', 'u', 430 + 25 * i, 260, .17)], .62, .1)))
+def step(r, i): return fit(.8 * air(r, .05, 150, 1300) * env(.05, .003, .014), .6 * thud(r, 120 + 12 * i, 75, .08, .02, .1), .15 * bubble(r, 320 + 40 * i, .04))
+def land(r, i): return fit(thud(r, 135 + 8 * i, 56, .2, .05, .4), .6 * air(r, .16, 200, 1500) * env(.16, .006, .045))
+def cheer(r, i): p = 520 + 30 * i; return voice(r, [('i', 'a', p, p * 1.36, .1), ('e', 'e', p * 1.5, p * 1.42, .2)], .56, .03, .07)
+def snore(r, i): return fit(.8 * voice(r, [('r', 'o', 120, 150, .62)], .8, .75, .5), at(.75, .5 * sweep(r, .55, 1100, 600, .7) * np.sin(np.linspace(0, math.pi, int(.55 * SR)))))
+def fall(r, i): return fit(voice(r, [('o', 'u', 480, 170, .62)], .62, .08), at(.62, thud(r, 130, 44, .4, .1, .7)), at(.86, .4 * thud(r, 120, 60, .2, .05, .4)))
+def spit(r, i): return fit(sweep(r, .16, 900, 3400, .6) * env(.16, .012, .04), .8 * bubble(r, 330 + 40 * i, .09), at(.0, .4 * voice(r, [('u', 'i', 260, 420, .1)], .9, .5)))
+def splat(r, i): return fit(.9 * air(r, .13, 400, 5200) * env(.13, .001, .03), .6 * thud(r, 220, 90, .12, .035, .2), *(at(.03 + .035 * k, .35 * bubble(r, r.uniform(500, 1300), .045)) for k in range(4)))
+def bite(r, i): return fit(.9 * ring(r, .1, 760 * (1 + .07 * i), TOOTH, .014, 3), .6 * air(r, .03, 1500, 9000) * env(.03, .0005, .007), .5 * thud(r, 200, 90, .1, .03, .3))
+def chomp(r, i): return fit(1.2 * thud(r, 170, 44, .4, .1, 1), .9 * ring(r, .2, 390 * (1 + .06 * i), TOOTH, .035, 3), at(.012, .8 * ring(r, .2, 560, TOOTH, .03, 3)), .8 * air(r, .06, 900, 9000) * env(.06, .0006, .014), .5 * crumbs(r, .2, 12, 0, 1.6))
+def spin(r, i): d = .42; return sweep(r, d, 900, 2400, .45) * (.45 + .55 * np.sin(math.pi * np.cumsum(np.linspace(14, 34, int(d * SR))) / SR) ** 2) * env(d, .05, .2, .15)
+def dart(r, i): return fit(sweep(r, .17, 1300, 4300 + 300 * i, .5) * env(.17, .03, .045), .3 * wave(glide(520, 1240, .11), (1, .3)) * env(.11, .01, .04))
+def link(r, i): return fit(*(at(.09 * k, .9 ** k * fit(ring(r, .22, 640 * 1.19 ** k * (1 + .03 * i), WOOD, .035), .3 * bubble(r, 420 * 1.19 ** k, .06))) for k in range(3)))
+def stomp(r, i): return fit(1.2 * thud(r, 105 - 4 * i, 38, .5, .12, .6), .5 * crumbs(r, .3, 12, -.8, .9), .4 * air(r, .2, 100, 900) * env(.2, .004, .06))
+def slam(r, i): return fit(1.4 * thud(r, 125, 30, .8, .2, 1), .5 * drum(35, 1), .9 * ring(r, .3, 210 * (1 + .07 * i), STONE, .05, 2), .9 * crumbs(r, .55, 34, -.8, 1.5), .5 * air(r, .4, 90, 1600) * env(.4, .003, .1))
+def rocks(r, i): return fit(*(at(.09 * k + r.uniform(0, .05), r.uniform(.5, 1) * fit(ring(r, .2, r.uniform(180, 460), STONE, .032, 2), .5 * thud(r, 140, 60, .14, .035, .4))) for k in range(6)), .7 * crumbs(r, .7, 34, -.7, 1.4), .35 * air(r, .7, 70, 700) * env(.7, .05, .2))
+def splash(r, i): return fit(.8 * sweep(r, .3, 2600, 900, .9) * env(.3, .003, .07), *(at(.05 + .05 * k, .5 * bubble(r, r.uniform(380, 1000), .06)) for k in range(5)), .5 * thud(r, 170, 80, .14, .04, .2))
+def poof(r, i): return fit(.8 * sweep(r, .5, 2800, 500, 1.) * env(.5, .008, .12), .7 * thud(r, 200, 70, .2, .05, .2), *(at(.08 + .07 * k, .45 * bubble(r, 420 * 1.17 ** k * r.uniform(.95, 1.05), .07)) for k in range(5 + i)))
+def friend(r, i): return fit(play('kalimba', [(k * .09, n, .6, .65) for k, n in enumerate((72, 77, 81, 84))], 1.6), .5 * play('recorder', [(.02, 77, .16, .5), (.2, 81, .16, .5), (.38, 84, .5, .55)], 1.2, 6000), .4 * play('harp', [(.36, n, .9, .5) for n in (53, 60, 65, 69)], 1.6))
+def door(r, i): return fit(.55 * play('glock', [(0, 91, .5, .6), (.16, 87 - i % 2, .5, .5), (.27, 91, .3, .3)], 1.3), .5 * ring(r, .3, 260, WOOD, .05), .4 * voice(r, [('r', 'r', 95, 128 + 8 * i, .24)], 1.5, .9, .2))
+def kettle(r, i): d = 1.1; pour = fit(*(at(k * .033 + r.uniform(0, .03), r.uniform(.3, .9) * bubble(r, r.uniform(380, 700) * (1 + k * .022), .05)) for k in range(26))); return fit(pour, .35 * air(r, d, 1800, 9000) * env(d, .12, .3, .5), at(1.08, .5 * ring(r, .4, 2480 * (1 + .03 * i), GLASS, .06)))
+def cat(r, i): p = (600, 640, 560)[i]; return voice(r, [('m', 'i', p, p * 1.22, .1), ('i', 'a', p * 1.25, p * 1.3, .17), ('a', 'u', p * 1.28, p * .86, .26)], .74, .06, .05)
+def hammer(r, i): return fit(ring(r, .22, 300 * (1 + .11 * i), WOOD, .032, 2), .7 * ring(r, .35, 1850 * (1 + .06 * i), METAL, .035, 2), .8 * thud(r, 170, 70, .16, .04, .6))
+def bloom(r, i): return fit(*(at(.055 * k + r.uniform(0, .012), .8 * play('kalimba', [(0, F5[(k * 2 + i) % 8], .4, .45)], .9)) for k in range(6)), .4 * sweep(r, .6, 1600, 5200, .7) * env(.6, .15, .16), *(at(.05 * k, .22 * bubble(r, 700 * 1.1 ** k, .05)) for k in range(7)))
+
+# the germs of Gumwood: a grumble each, and what they do when they're cross
+def gingi(r, i): p = 150 + 12 * i; return voice(r, [('r', 'a', p, p * .84, .12), ('o', 'r', p * 1.12, p * .8, .15)][:2 if i else 3] + ([('u', 'r', p * .9, p * .7, .13)] if i == 2 else []), 1.05, .7, .14, .25)
+def gingiroar(r, i): p = 128 + 8 * i; return fit(voice(r, [('r', 'a', p, p * 1.5, .16), ('a', 'r', p * 1.55, p * .72, .52)], 1.2, .85, .3, .2), .5 * thud(r, 100, 46, .5, .15, .1))
+def trep(r, i): p = 520 + 50 * i; return voice(r, [('i', 'u', p, p * 1.5, .07), ('u', 'i', p * 1.1, p * 1.7, .07), ('i', 'e', p * 1.6, p * 1.05, .11)], .55, .2, .1)
+def treproar(r, i): p = 480 + 30 * i; return voice(r, [('i', 'e', p, p * 1.9, .14), ('e', 'i', p * 1.9, p * 1.2, .14), ('i', 'i', p * 1.3, p * 2.2, .26)], .58, .55, .2)
+def fuso(r, i): p = 235 + 16 * i; return voice(r, [('u', 'o', p, p * 1.1, .16), ('o', 'u', p * 1.18, p * .88, .22)], .86, .22, .1)
+def fusoroar(r, i): p = 210 + 10 * i; return voice(r, [('o', 'e', p, p * 1.4, .18), ('e', 'o', p * 1.42, p * .8, .46)], .92, .7, .24)
+def tanny(r, i): p = 310 + 24 * i; return voice(r, [('e', 'a', p, p * 1.2, .08), (0, 0, 0, 0, .03), ('a', 'e', p * 1.1, p * .9, .1), ('e', 'o', p * 1.25, p * .8, .13)], .72, .4, .1, .1)
+def tannyroar(r, i): p = 280 + 16 * i; return voice(r, [('e', 'a', p, p * 1.6, .14), ('a', 'e', p * 1.62, p * 1.1, .14), ('a', 'o', p * 1.4, p * .75, .3)], .78, .65, .2)
+def calculus(r, i): p = 74 + 5 * i; return fit(voice(r, [('o', 'r', p, p * .86, .3), ('u', 'o', p * 1.06, p * .74, .36)], 1.7, .8, .2), .35 * crumbs(r, .5, 9, -1.1, .6), .3 * air(r, .6, 60, 500) * env(.6, .08, .2))
+def calculusroar(r, i): p = 66 + 4 * i; return fit(voice(r, [('u', 'a', p, p * 1.45, .3), ('a', 'o', p * 1.5, p * .7, .75)], 1.8, .9, .35), .5 * crumbs(r, .9, 26, -1.1, .9), .5 * thud(r, 80, 34, .8, .25, .1))
+
+# the moments: short pieces of music, in F
+def arp(inst, ns, gap, l=.4, v=.7, t=0): return [(t + k * gap, n, l, v) for k, n in enumerate(ns)]
+def built(r, i): return fit(play('celesta', arp('', (72, 77, 81, 84, 89), .07), 1.5), .7 * play('harp', arp('', (53, 60, 65, 69), .035, 1), 1.6), .5 * play('horn', [(.14, n, .6, .55) for n in (60, 65, 69)], 1.2), .3 * play('glock', [(.35, 89 + (0, 4, 7)[i], .6, .5)], 1.4))
+def grumpy(r, i): return fit(play('timpani', [(k * .055, 38, .06, .35 + .05 * k) for k in range(10)] + [(.56, 38, .5, .95)], 1.7), .8 * play('trombone', [(.56, 38, .55, .85), (.56, 45, .55, .8), (.56, 51, .55, .75)], 1.6), .6 * play('strings', [(0, 62, .55, .5), (0, 63, .55, .5), (.56, 57, .4, .8)], 1.4))
+def cleared(r, i): t = .13; return fit(play('trumpet', [(0, 72, .12, .75), (t, 77, .12, .75), (2 * t, 81, .12, .8), (3 * t, 84, .75, .85)], 1.9, 6500), .8 * play('horn', [(0, 60, .3, .7), (3 * t, 65, .7, .75), (3 * t, 69, .7, .75), (3 * t, 72, .7, .7)], 1.9), .6 * play('glock', arp('', (84, 89, 93, 96), t, .5), 2), .7 * play('timpani', [(0, 41, .2, .6), (3 * t, 41, .6, .8)], 1.9), .5 * play('harp', arp('', (53, 57, 60, 65, 69, 72, 77), .03, 1, .7, 3 * t - .1), 2))
+def bosscleared(r, i):
+    t = .16; h = [(0, 65, .3), (2 * t, 69, .3), (4 * t, 70, .3), (6 * t, 74, .3), (8 * t, 72, 1.6), (8 * t, 77, 1.6), (8 * t, 81, 1.6)]
+    return fit(play('trumpet', [(0, 72, .14, .75), (t, 77, .14, .75), (2 * t, 79, .3, .8), (4 * t, 72, .14, .75), (5 * t, 81, .14, .8), (6 * t, 82, .28, .82), (8 * t, 84, .5, .85), (11 * t, 89, 1.2, .9)], 3.8, 7000), .85 * play('horn', [(a, n - 5 if n > 72 else n, l, .75) for a, n, l in h], 3.8), .75 * play('trombone', [(0, 53, .3, .7), (2 * t, 57, .3, .7), (4 * t, 58, .3, .7), (6 * t, 60, .3, .75), (8 * t, 53, 1.6, .8)], 3.8), .7 * play('strings', [(0, 65, .6, .7), (4 * t, 70, .6, .7), (8 * t, 69, 1.8, .8), (8 * t, 77, 1.8, .8)], 3.8),
+        .9 * play('timpani', [(0, 41, .3, .7), (4 * t, 46, .3, .7), (6 * t, 48, .3, .8)] + [(8 * t + k * .05, 41, .06, .5 + k * .02) for k in range(16)] + [(8 * t + .85, 41, .9, .95)], 3.8), .55 * play('glock', arp('', (84, 89, 93, 96, 101), .08, .6, .7, 11 * t), 3.8), .5 * play('orch', [(8 * t, 49, 1, .7), (11 * t, 57, 1, .6)], 3.8))
+def lose(r, i): return fit(play('clarinet', [(0, 69, .32, .5), (.34, 67, .32, .48), (.68, 65, .32, .46), (1.02, 60, .95, .42)], 2.6, 4000), .8 * play('slowstrings', [(0, 53, 1, .45), (0, 57, 1, .45), (1., 52, 1, .4), (1., 55, 1, .4)], 2.6, 3500), .5 * play('harp', [(1.02, 48, 1, .5), (1.1, 55, 1, .45), (1.18, 60, 1, .4)], 2.6))
+def pay(r, i): return fit(play('marimba', arp('', (65, 69, 72, 77), .09), 1.5), .8 * play('celesta', arp('', (77, 81, 84, 89), .09, .5), 1.6), at(.4, spend(r, i)), .5 * play('horn', [(.27, 65, .6, .5), (.27, 69, .6, .5)], 1.3))
+
+# name: (what makes it, how loud, which file, how much of the burrow is in it, how many)
+def E(f, lufs, pack='fx', echo=.1, n=3): return f, lufs, pack, echo, n
+EFFECTS = {
+    'tap': E(tap, -27, echo=0), 'pick': E(pick, -26, echo=0), 'lock': E(lock, -22, echo=0), 'page': E(page, -27, echo=0), 'card': E(card, -22, echo=0), 'deal': E(deal, -28, echo=0), 'coin': E(coin, -26, echo=0), 'spend': E(spend, -22, echo=0),
+    'right': E(right, -15, echo=.12, n=8), 'wrong': E(wrong, -21, echo=.12),
+    'scaler': E(scaler, -16), 'drill': E(drill, -16.5), 'bash': E(bash, -16), 'crit': E(crit, -13.5), 'beam': E(beam, -13.5, echo=.2), 'light': E(light, -18), 'floss': E(floss, -19), 'throw': E(throw, -23), 'numb': E(numb, -18, echo=.2), 'dose': E(dose, -20, echo=.15), 'mirror': E(mirror, -22, echo=.2), 'heal': E(heal, -19, echo=.2), 'shield': E(shield, -19), 'clang': E(clang, -17), 'set': E(setdown, -19),
+    'rock': E(rock, -18), 'grow': E(grow, -20), 'hurt': E(hurt, -16), 'step': E(step, -31), 'land': E(land, -24), 'cheer': E(cheer, -22, echo=.12), 'snore': E(snore, -25), 'fall': E(fall, -19), 'poof': E(poof, -19, echo=.15), 'friend': E(friend, -17, echo=.2),
+    'door': E(door, -22), 'kettle': E(kettle, -25), 'cat': E(cat, -24), 'hammer': E(hammer, -19), 'built': E(built, -16.5, echo=.2), 'bloom': E(bloom, -23, echo=.2),
+    'grumpy': E(grumpy, -14.5, echo=.2, n=1), 'cleared': E(cleared, -14.5, echo=.2, n=1), 'bosscleared': E(bosscleared, -13.5, echo=.25, n=1), 'lose': E(lose, -18, echo=.25, n=1), 'pay': E(pay, -18, echo=.12, n=1),
+    'spit': E(spit, -20, 'fx-gumwood'), 'splat': E(splat, -20, 'fx-gumwood'), 'bite': E(bite, -18, 'fx-gumwood'), 'chomp': E(chomp, -14.5, 'fx-gumwood'), 'spin': E(spin, -20, 'fx-gumwood'), 'dart': E(dart, -20, 'fx-gumwood'), 'link': E(link, -20, 'fx-gumwood'), 'stomp': E(stomp, -17, 'fx-gumwood'), 'slam': E(slam, -14, 'fx-gumwood'), 'rocks': E(rocks, -16, 'fx-gumwood'), 'splash': E(splash, -22, 'fx-gumwood'),
+    'gingi': E(gingi, -20, 'fx-gumwood'), 'gingiroar': E(gingiroar, -15, 'fx-gumwood', .15), 'trep': E(trep, -21.5, 'fx-gumwood'), 'treproar': E(treproar, -17, 'fx-gumwood', .15), 'fuso': E(fuso, -20.5, 'fx-gumwood'), 'fusoroar': E(fusoroar, -16, 'fx-gumwood', .15), 'tanny': E(tanny, -21, 'fx-gumwood'), 'tannyroar': E(tannyroar, -17, 'fx-gumwood', .15), 'calculus': E(calculus, -18, 'fx-gumwood', .15), 'calculusroar': E(calculusroar, -14, 'fx-gumwood', .2),
+}
+def effect(name, i):
+    f, lufs = EFFECTS[name][:2]; x = cut(f(rng('fx', name, i), i), 28, 15000)
+    x = x[np.argmax(np.abs(x) > np.abs(x).max() * .02):]; top = np.abs(x).max(); live = np.nonzero(np.abs(x) > top * .006)[0][-1]; x = x[:live + 1]; k = min(len(x) // 3, int(.03 * SR)); x[-k:] *= np.cos(np.linspace(0, math.pi / 2, k)) ** 2
+    x = x * 10 ** ((lufs - loud(x)) / 20); return tame(x, -1.5)[0]
+def echo_of_the_burrow():
+    """The room itself, a side at a time: the game plays its effects into it."""
+    h = room('burrow')[:, :int(1.05 * SR)].copy(); k = int(.3 * SR); h[:, -k:] *= np.cos(np.linspace(0, math.pi / 2, k)) ** 2; return h / np.abs(h).max() * .8
+
+# ---------- the air of a place: a quiet loop, its end running into its start ----------
+def loop(x, d): n = int(d * SR); out = x[:n].copy(); more = x[n:]; k = len(more); w = np.linspace(0, math.pi / 2, k); out[:k] = out[:k] * np.sin(w) + more * np.cos(w); return out
+def wander(r, n, slow): t = np.linspace(0, 1, n); return .5 + .5 * np.sin(TAU * (slow * t + .15 * np.sin(TAU * 2 * t + r.uniform(0, 6))) + r.uniform(0, 6))
+def gumwood(d=22):
+    r = rng('air', 'gumwood'); n = int((d + 2) * SR); w = r.normal(0, 1, n); x = .8 * cut(w, 45, 170) * (.6 + .4 * wander(r, n, 3)) * 3 + .3 * cut(r.normal(0, 1, n), 260, 700) * wander(r, n, 5); drips = np.zeros(n)
+    for _ in range(13): a = r.uniform(0, d - .5); b = bubble(r, r.uniform(700, 1500), .05) * r.uniform(.1, .5); k = int(a * SR); drips[k:k + len(b)] += b
+    return loop(x * .1 + drips * .5 + 1.1 * reverb(np.stack([drips] * 2), 'pit').mean(0), d)
+def practice(d=20):
+    r = rng('air', 'practice'); n = int((d + 2) * SR); x = .5 * cut(r.normal(0, 1, n), 60, 260) * 2.4 + .1 * cut(r.normal(0, 1, n), 800, 3000) * wander(r, n, 4); tick = np.zeros(n)
+    for k in range(int(d + 2)):
+        for h, f in ((0, 2100), (.5, 1750)): b = ring(r, .05, f, WOOD, .006) * .16; a = int((k + h) * SR); tick[a:a + len(b)] += b
+    return loop(x * .1 + tick * .5 + .5 * reverb(np.stack([tick] * 2), 'parlor').mean(0), d)
+AIRS = {'air-gumwood': (gumwood, 22, -37), 'air-practice': (practice, 20, -41)}
+
+GAP, CLICK = .09, .05      # silence between effects; where the first file's click is, which tells the player what the browser's decoder adds
+def pack(name):
+    """One file of effects: the samples, and where each is: {name: [how much of it the room gives back, start, seconds, start, seconds...]}."""
+    click = .8 * ring(rng('click'), .03, 3000, WOOD, .004, 3); parts, cues = [np.zeros(int(CLICK * SR)), click, np.zeros(int(.12 * SR))], {}; now = sum(map(len, parts))
+    def add(k, echo, x):
+        nonlocal now
+        cues.setdefault(k, [echo]).extend([round(now / SR, 4), round(len(x) / SR, 3)]); parts.extend([x, np.zeros(int(GAP * SR))]); now += len(x) + int(GAP * SR)
+    if name == 'fx': [add('room', 0, h) for h in echo_of_the_burrow()]
+    for k, (_, _, p, echo, n) in EFFECTS.items():
+        if p == name: [add(k, echo, effect(k, i)) for i in range(n)]
+    return np.concatenate(parts), cues, round(CLICK + float(np.argmax(np.abs(click) > .25)) / SR, 5)
+def airs(name): f, d, lufs = AIRS[name]; x = f(d); x = x * 10 ** ((lufs - loud(x)) / 20); return np.concatenate([x[-int(.3 * SR):], x, x[:int(.3 * SR)]]), {'at': .3, 'seconds': d}
+PACKS = ('fx', 'fx-gumwood')

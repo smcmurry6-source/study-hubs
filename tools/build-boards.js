@@ -310,6 +310,8 @@ function build(opt) {
   for (const [f, text] of Object.entries(game)) { outputs.set(path.join(gameOut, f), text); stamps[f] = stamp(text); }
   for (const f of fs.readdirSync(gameFiles).filter(f => f.endsWith('.webp')).sort()) stamps[f] = stamp(fs.readFileSync(path.join(gameFiles, f)));
   outputs.set(path.join(contentDir, 'arcade.js'), banner + readText(path.join(gameSrc, 'arcade.js')).replace('@files', JSON.stringify(stamps)));
+  // what the game has on the audio site, for the site to know what's still in use (its tools/publish.mjs) and for tools/audio/check.mjs
+  { const { up, files } = require(path.join(gameSrc, 'sound', 'files.js')); outputs.set(path.join(contentDir, 'game.json'), `{ "v": 1, "up": ${up}, "files": {\n${Object.entries(files).map(([n, [hash, bytes]]) => ` "${n}": { "file": "${n}.${hash}.mp3", "bytes": ${bytes} }`).join(',\n')}\n} }\n`); }
   outputs.set(path.join(contentDir, 'arcade.css'), banner + readText(path.join(gameSrc, 'arcade.css')));
   // a unit with no region still plays (its questions turn up everywhere); this is the reminder to give it a home
   const homes = require(path.join(gameSrc, 'data', 'regions.js')).gaps(config.UNITS);
