@@ -64,6 +64,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] `migration_v111.sql` applied (2026-12-23, Sam in chat: "Merge the migration"), in `supabase/schema.sql` here; its job, `sh-game`, runs every 5 minutes
 - [ ] v110's and v111's lines in `supabase/schema.sql` on `main` too (they're on `claude/boards-hub` only): until then a migration written from `main`'s copy of
       `submit_arcade_score` or `sh_session_start` would undo v110
+- [ ] Nights in a region other than Gumwood: `main.js`, `world/burrow.js` and `world/index.js` still name Gumwood (DP-11; the list is in ART_AND_SOUND.md)
 - [ ] The 22 briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
 - [ ] The boards hub live with the game
 
@@ -92,5 +93,7 @@ at the first unticked brief, on `claude/boards-hub`.
   4 seconds a question and the stops about 25 seconds a night in all (measured by script). With 25 to 45 seconds to read, answer and read why, and 8 to choose
   instruments, the middle night (16 questions) is about 10 to 16 minutes; nobody has timed a real one. Looking at every screen at four sizes turned up, and fixed,
   a full hand that hid the germs on a phone. Still not heard by anyone, nor tried on a real phone since DP-01.
+- 2026-12-23: **DP-05 done**: Gumwood is finished: its five germs, five people to meet, Marlo's three nights, the village healing, and the map. It weighs about 685 KB of the 700 a region
+  may. The recipe for the other seven is in ART_AND_SOUND.md. Looked at move by move and at four screen sizes by script; not on a real phone. DP-06 (sound) is next, then Sam plays.
 
 ## Outcome

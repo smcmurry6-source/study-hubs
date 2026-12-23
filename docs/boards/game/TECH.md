@@ -5,7 +5,7 @@
 ```
 src/boards/pocket/
   rules/     fights, path, instruments, charms, kits, moods, Depths, money. Pure functions, no page, seeded
-  data/      instruments.js charms.js germs.js regions.js encounters.js story.js rooms.js decor.js  (words and numbers)
+  data/      instruments.js charms.js germs.js regions.js encounters.js scenes.js story.js rooms.js decor.js  (words and numbers)
   learn/     which question next, comebacks, "I'm sure" record. Pure functions over the engine's plan
   world/     the renderer (engine.js), scenes, camera, animation
   ui/        sheets, hand, path, clinic panels, almanac. Real HTML over the canvas
@@ -13,7 +13,7 @@ src/boards/pocket/
   save.js    one save, on the device and the server
   act.js     acts out what the rules say happened
   main.js    ties them together, the hub's side of it
-tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, play.js (scripted player), sheet.js (contact sheets)
+tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, player.js (made-up student), look.js (pictures of every move and screen)
 ```
 
 - **Rules never touch the page.** Every action is a function from state to new state and a list of events; the page acts
@@ -31,7 +31,7 @@ tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, play.js (scr
 - **Questions** are drawn by the engine's own question card inside the game's panel, and recorded through the engine's one answer
   path (`HX.recordAnswer` with `ctx: "game"`): `src/boards/pocket/main.js`'s `lock()`.
 - **The plan** comes from `shDrill` and the hub's review schedule: `readPlan()` and `context()` in the same file.
-- **Chairside went** in DP-01 (2026-12-23), with its tests and its two trophies. `migration_v110.sql` (not applied yet) names `deep-pocket`.
+- **Chairside went** in DP-01 (2026-12-23), with its tests and its two trophies. `migration_v110.sql` (applied 2026-12-23) names `deep-pocket`.
 - Until launch the About page and the dashboard's "Coming soon" card still say Chairside. DP-22 changes both.
 
 ## Files that aren't code
@@ -44,6 +44,8 @@ and is the same origin:
 - The audio repo's `tools/publish.mjs` only accepts recordings and videos today. It needs that folder and those types allowed,
   and pruning by `game.json`, as its `video/` folder works. That is a pull request into the audio repo's `main` (Sam's "merge").
 - Files are named by their content, so they're cached for good and an update downloads only what changed.
+- **A sheet is two pictures** (DP-05): `<name>.webp` (material, shade, glow, exact) and `<name>-shape.webp` (surface direction and depth, half size, squeezed), so
+  `game.json` names both. `pocket`, `burrow` and `clinic` load when the game opens, `gumwood` behind them; a night waits for its region.
 - `prototype/` holds the first sheets (1 MB, once). It is deleted from the branch at launch.
 
 ## Saves

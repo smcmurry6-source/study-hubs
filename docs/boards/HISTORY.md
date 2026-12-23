@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-23 · DP-05, Gumwood finished.** Trep, Fuso, Tanny, Old Calculus and The Red Complex drawn with every move, five people to meet, Marlo's three nights, the
+village healing in three steps, and the map's picture. A picture sheet is two files now, about half the weight. The recipe for the other seven regions:
+`game/ART_AND_SOUND.md`. New tool: `tools/pocket/look.js`.
+
 **2026-12-23 · DP-04, Deep Pocket's night.** A whole night in the hub: the path, one to three germs a fight, instruments and charms to pick, camp, the
 peddler, someone to meet, upgrades and the pay, taught one idea a night for ten nights, and picked up from any stop. A small picture for all 100
 instruments and charms. The baker moved to `tools/pocket/bake/`. Tests: `game-data.test.js`, and `game-play.js` plays whole nights. `migration_v111.sql`

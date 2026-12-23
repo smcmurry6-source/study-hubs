@@ -60,8 +60,12 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   is the mushroom picker with the plain trades in `data/encounters.js`, and healed ground is flowers and light. The baker is in
   [`tools/pocket/bake/`](../../../tools/pocket/bake/README.md). A new instrument or charm needs its small picture: `game-data.test.js` fails without one.
   Befriended germs are counted and named on the pay sheet, and help from DP-10. The lesson about staff waits for DP-09.
-- [ ] **DP-05 Gumwood, finished.** Trep, Fuso, Old Calculus and The Red Complex drawn and animated, five encounters, Marlo's three
+- [x] **DP-05 Gumwood, finished.** Trep, Fuso, Old Calculus and The Red Complex drawn and animated, five encounters, Marlo's three
   nights, the healed village, the map. *This sets the recipe for every region: write it down in ART_AND_SOUND.md.*
+  *Done 2026-12-23. For the next session:* the recipe is in [ART_AND_SOUND.md](ART_AND_SOUND.md), with what the first new region still has to change in the code. For
+  sounds: `act.js` acts out every event a fight has, `world/burrow.js` every move (contact is where the freeze and the dust are), and `ui/page.js`'s `bubble()` is where
+  someone speaks; `sound/` holds only the prototype's beeps. A sheet is two files now, so the audio site's `game.json` has to name both. Old saves still load.
+  How far the healing goes is `story:gumwood` (0 to 3) and `flowers:gumwood`. The almanac (DP-10) can retell the story from `data/story.js`.
 - [ ] **DP-06 Sound.** The score tools, the main theme, Gumwood's two layers, the clinic's three, the boss theme, the first 45
   effects, the player and the mix. The audio site's change ([TECH.md](TECH.md)).
 - [ ] **▲ Sam plays Gumwood** on a phone, with sound, for a few nights. Is it fun on the third night? Too easy? Is the music good?

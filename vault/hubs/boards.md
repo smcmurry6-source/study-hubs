@@ -148,7 +148,7 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   and about 109 of the 175 in Practice and Profession, so a second exam repeats some of those; more there helps most.
 - **Deep Pocket is in the hub** (DP-01, 2026-12-23), in place of Chairside. More → Arcade → Deep Pocket, or
   `#more/arcade/deep-pocket`. Its source is `src/boards/pocket/`, small files that `node tools/build-boards.js` puts into one
-  script (`tools/boards/bundle.cjs`), fetched only when the game opens with its three picture sheets, the small pictures (`icons.webp`) and two fonts in
+  script (`tools/boards/bundle.cjs`), fetched only when the game opens with its picture sheets (two files each since DP-05), the small pictures (`icons.webp`) and two fonts in
   `hubs/boards/game/`:
 
   | Folder | What it holds |
@@ -160,7 +160,9 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   | `world/`, `ui/`, `sound/` | the drawn scenes, the panels, the sound |
   | `main.js`, `act.js`, `arcade.js` | the night, stop by stop; acting out what the rules say happened; the hub's side, which opens and closes it |
 
-  The art is baked by `tools/pocket/bake/` (its README says how).
+  **Gumwood is finished** (DP-05, 2026-12-23) and is the pattern for the other seven regions: [the recipe](../../docs/boards/game/ART_AND_SOUND.md). Who you meet is
+  `data/scenes.js`, the story `data/story.js`, how each germ looks and moves `world/looks.js`, the place and its healing `world/gumwood.js`.
+  The art is baked by `tools/pocket/bake/` (its README says how). `node tools/pocket/look.js` takes pictures of every move and screen.
 
   The question on the sheet is the hub's own card, and an answer goes through `engine.record` once, with `ctx: "game"` (the
   server's name for it is `arcade`) and the confidence. It reads Today's set again before every question and marks it, so

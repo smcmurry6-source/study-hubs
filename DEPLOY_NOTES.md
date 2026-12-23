@@ -32,6 +32,11 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-23 (Boards branch only, Deep Pocket's Gumwood finished)** — Every germ in Gumwood now has its own look and moves, up to Old Calculus and The Red
+  Complex on their raft. There are five people to meet on the way down, Marlo has a story over three nights, and the village heals for good as you clear it, with a
+  flower wherever it used to bleed. The map has a picture of the way down. The game's pictures are about half the size they were (a sheet is two files,
+  `<name>.webp` and `<name>-shape.webp`). `node tools/pocket/look.js` takes pictures of every move and screen; the recipe for the next seven regions is in
+  `docs/boards/game/ART_AND_SOUND.md`.
 - **2026-12-23 (Boards branch only, Deep Pocket's whole night)** — A night in Deep Pocket is now a path you choose: fights with one to three
   germs, an instrument to take after each, charms, a camp to sleep or polish at, a peddler, someone to meet, and a tough one at the end. It teaches
   one new thing a night for the first ten, finds you a new instrument for every night you clear, and picks up from any stop. All 60 instruments and 40
