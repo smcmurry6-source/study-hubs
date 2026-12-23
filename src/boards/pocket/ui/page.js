@@ -55,6 +55,7 @@ module.exports = function page(root, icons) {
     if (!pn.hidden) { if (wide()) r.w = Math.max(260, w - pn.offsetWidth - 16); else r.h = Math.max(120, h - pn.offsetHeight - 8 - top); }
     else if (!pl.hidden) r.h = Math.max(150, h - pl.offsetHeight - top + (wide() ? 26 : 0));
     W.free(r); Object.assign($('shout').style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h * .7 + 'px' });
+    follow();   // out from under a sheet at once, not when the scene is next drawn
   }
   watch.observe($('panel')); watch.observe($('play'));
 
