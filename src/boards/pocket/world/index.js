@@ -27,10 +27,10 @@ module.exports = async function open(o) {
   Object.assign(w, sparks(w));
 
   /* ---------- the camera ---------- */
-  function home() { if (mode === 'fight') { V.tx = w.span ? w.span.x : 10; V.ty = 0; } else { V.tx = 30; V.ty = 38; } V.near = 1; }
+  function home() { if (mode === 'fight') { V.tx = w.span ? w.span.x : 10; V.ty = 0; } else { V.tx = 28; V.ty = 38; } V.near = 1; }
   function frameUp(hard) {
     const a = w.area || { x: 0, y: 0, w: W, h: H }, fight = mode === 'fight';
-    let s = fight ? Math.min(a.w / ((a.w < 500 ? 212 : 238) + (w.span ? w.span.more : 0)), a.h / 156) : Math.min(a.w / (a.w < 500 ? 300 : 326), a.h / (V.wide ? 232 : 186));
+    let s = fight ? Math.min(a.w / ((a.w < 500 ? 212 : 238) + (w.span ? w.span.more : 0)), a.h / 156) : Math.min(a.w / 326, a.h / (V.wide ? 232 : 186));
     s = clamp(s, fight ? 1.15 : .95, 3.4); if (!fight) s = clamp(s * V.near, .9, 5); if (!fight && V.close) s = Math.min(4, s * V.close); s = Math.max(s, W / 760);
     V.ts = s; V.tax = (a.x + a.w / 2) / s; V.tay = fight ? Math.min((a.y + a.h) / s - 17, (a.y + a.h / 2) / s + 66) : (a.y + a.h / 2) / s;
     if (hard) { V.s = V.ts; V.ax = V.tax; V.ay = V.tay; V.x = V.tx; V.y = V.ty; }
@@ -80,7 +80,7 @@ module.exports = async function open(o) {
     showRooms: K.showRooms, build: K.build, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
     project: p => view(p), settle: p => view(p, true), free(r) { w.area = r; },
     /* looking around the practice: by so many of the page's pixels, so much closer, and what's there. A tap or a drag ends the look at the street */
-    pan(dx, dy) { glance = 0; V.tx = clamp(V.tx - dx / V.s, -170, 270); V.ty = clamp(V.ty - dy / V.s, -60, 190); V.x = V.tx; V.y = V.ty; }, zoom(k) { glance = 0; V.near = clamp(V.near * k, .7, 2.4); }, spot: (x, y) => K.spot(x / V.s - V.ax + V.x, y / V.s - V.ay + V.y),
+    pan(dx, dy) { glance = 0; V.tx = clamp(V.tx - dx / V.s, -170, 270); V.ty = clamp(V.ty - dy / V.s, -60, clamp(330 - H / V.s / 2, 60, 190)); V.x = V.tx; V.y = V.ty; }, zoom(k) { glance = 0; V.near = clamp(V.near * k, .7, 2.4); }, spot: (x, y) => K.spot(x / V.s - V.ax + V.x, y / V.s - V.ay + V.y),
     wide(on) { V.wide = on; if (!on) { glance = 0; home(); } },
     /* the first visit of a season: one look at the street, then back */
     glance() { if (calm) return; const g = glance = {}, [x, y] = K.street(); V.tx = x; V.ty = y; V.near = 1.25; w.wait(3400).then(() => { if (glance === g && mode !== 'fight') { glance = 0; home(); } }); },
