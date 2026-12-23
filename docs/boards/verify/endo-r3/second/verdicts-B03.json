@@ -1,0 +1,152 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option B (cracked tooth) is dismissed in its why line because 'no tooth is tender', but the box records only percussion and palpation; a cracked tooth is often not percussion-tender, and no bite test is reported. The why line also leans on 'hurts on biting or release', which EN-43's conditions say not to present as the typical finding. The key still stands on the lip trigger, so this is polish.",
+        "suggestion": "Add 'no pain on a bite test of any upper right tooth' to Current Findings, and reword B's why: 'A cracked tooth hurts on biting a specific cusp; her attacks are set off by touching the lip, and no tooth hurts on a bite test.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and C's why line contrast burning mouth syndrome as pain that 'goes on for months', but her own complaint has lasted 4 months, so the time contrast is muddled; the real contrast is constant burning versus seconds-long triggered attacks.",
+        "suggestion": "Say 'a constant burning of the tongue or mucosa, present most of the day, not attacks lasting seconds set off by touch.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A, C and D all say the same thing in different words (the relief proves a peripheral/dental source: 'points to a restored tooth', 'places the pain in the teeth', 'makes a neuropathic cause unlikely'). B is the only option that negates that shared idea and the only hedged non-conclusion, so a test-wise student picks the odd one out without knowing that local anesthetic relieves trigeminal neuralgia.",
+        "suggestion": "Give the distractors different wrong conclusions, e.g. A 'It points to one of the restored teeth as the source' (keep), C 'Relief lasting longer than the anesthetic suggests a psychogenic cause', D 'It shows the pain is referred from the mandibular teeth'; or reframe the key as a positive statement ('Anesthetic can relieve trigeminal neuralgia, so the relief is not diagnostic') and keep options parallel in form."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "C is a two-clause option whose first clause is true; mixing a true and a false clause is acceptable but makes it the longest option and reads as a trick.",
+        "suggestion": "Shorten C to one claim, e.g. 'It places the pain in the anesthetized teeth.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "C ('Extraction of the upper right tooth that she points to') is not plausible as a next step for clinically and radiographically normal teeth, and it relies on a fact not in the box: the box says she feels pain in her 'upper right teeth' and never says she points to one tooth. D's 'tooth nearest the trigger zone' is also undefined (the trigger zone is the lip). With C non-functional the item is effectively three options.",
+        "suggestion": "Replace C with a conservative but wrong dental option, e.g. 'Replace the two new restorations with a different material' or 'Occlusal adjustment of the upper right teeth'; if a single-tooth option is kept, add to the box which tooth she points to (e.g. 'she points to tooth 4 as the worst')."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Key A ('evaluate for a nondental cause') does not say by whom; for a general dentist the action is referral (oral medicine or neurology, where imaging can exclude a secondary cause).",
+        "suggestion": "Reword A: 'No further dental treatment; refer for evaluation of a nondental cause.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "R01, R02 and R03 all test the same idea (this pain is nondental, do not treat teeth); once R01 is answered, R03 follows directly.",
+        "suggestion": "Acceptable as a dx-to-plan sequence, but consider making R03 test a different decision (e.g. what the referral should rule out)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "EN-119's quote and claim cover first aid at the scene ('if it is dirty, rinse it gently ... and replant'); the in-office IADT 2020 step for a closed apex with dry time under 60 minutes (clean the root with a stream of saline, irrigate the socket, replant with slight digital pressure under local anesthesia) is not quoted. The key matches that office step, so the support is indirect.",
+        "suggestion": "Cite the IADT 2020 'Treatment guidelines' passage for closed apex, dry time under 60 minutes, alongside EN-119."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'gently' appears only in the key, and A and C both visibly harm the root, so the item is easy; difficulty 1 is consistent with that.",
+        "suggestion": "Optional: make A more tempting, e.g. 'Soak it in saline for 30 minutes before replanting it.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'No alveolar fracture felt or seen' is clinical only; ruling out an alveolar fracture (the deciding fact for C) normally includes radiographs.",
+        "suggestion": "Write 'no alveolar fracture clinically or on radiographs'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D calls 3 months 'the first radiographic recall', but the IADT follow-up takes radiographs at 2 weeks and 4 weeks before 3 months, so the distractor's wording teaches an inaccurate schedule.",
+        "suggestion": "Reword D: 'About 3 months after replantation, at the 3-month recall.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and B share one idea (wait for signs of disease before treating), so eliminating 'wait and see' removes both; R04's option D (filling the canal before replanting) also signals that this tooth will need root canal treatment.",
+        "suggestion": "Replace A with a different timing, e.g. 'Immediately, before the tooth is splinted.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D carries the only absolute ('no further testing is needed') and is easily dismissed.",
+        "suggestion": "Reword D: 'A normal pulp; the cold test was done too soon after the injury.'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "R07, just before, tests that a lack of response after trauma is not conclusive for necrosis. Here B and D both hinge on 'no response to cold', so a student who answered R07 eliminates both, and A is plainly a normal finding, leaving C without further knowledge. The case set tests the same concept twice and the earlier item gives this one away.",
+        "suggestion": "Rebuild at least one distractor around a different idea, e.g. 'Tenderness to percussion and a widened PDL space at the 2-week visit' (signs that may be transient) or 'Pink discoloration in the first week that faded'; keep only one 'no response' option."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "B's why line says 'Mobility unchanged since the injury comes from the injury itself'. At 3 months, mobility from a subluxation should have resolved; persistent mobility is abnormal and can accompany periapical inflammation or resorption, so the line teaches a wrong reassurance.",
+        "suggestion": "Rewrite: 'Mobility is not a listed sign of necrosis and needs its own explanation at 3 months, and a lack of response alone is not conclusive after trauma; this pair supports necrosis less than discoloration with a new radiolucency.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "EN-118's quote lists sinus tract, discoloration and tenderness but not the radiographic signs (widened PDL space, apical radiolucency), which the key relies on.",
+        "suggestion": "Add the source's sentence on radiographic signs to the quotes."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A (a normal cold response and a normal PDL space) is a non-functional distractor.",
+        "suggestion": "Replace with a tempting partial picture, e.g. 'Gray discoloration alone, with a normal PDL space.'"
+      }
+    ]
+  }
+]

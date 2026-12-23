@@ -1,0 +1,146 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The why line for A ('Symptomatic apical periodontitis makes the tooth tender to percussion; tooth 14 is not') and the explanation ('Percussion is normal, so the pain is not apical') misstate the AAE definition. The cited EN-14 quote defines SAP as 'a painful response to biting and/or percussion or palpation', so biting pain alone meets the SAP definition, and this patient does have pain on biting. A student who knows the AAE terms can argue A, and the rationale teaches a wrong rule (that SAP requires percussion tenderness).",
+        "suggestion": "Rewrite A's why: 'SAP is pain on biting or percussion from an inflamed apical periodontium, felt when the whole tooth is loaded; here percussion is normal and only one cusp hurts, on biting and on release, which points to a crack as the cause.' Change the explanation's 'so the pain is not apical' to 'so the pain is not coming from the apical tissues as a whole'. Optionally make the stem 'Which diagnosis best explains the cause of the pain?'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The later stems in this set (R02 'whether tooth 14 has a crack', R03 'a worsening crack', R04 'the crack stops short') all state the R01 key. If the case set lets a student see or go back to later items before answering R01, R01 is given away.",
+        "suggestion": "Make sure the set shows items one at a time without going back, or word R02 neutrally ('Which added examination would best confirm the suspected diagnosis?')."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Tooth 14 has a large MOD amalgam; transillumination is limited in a heavily restored tooth, and removing the old restoration to inspect the walls and floor under magnification is often what finally shows the crack. The explanation does not mention this, which slightly overstates transillumination alone.",
+        "suggestion": "Add one clause to the explanation: 'in a heavily restored tooth, removing the old amalgam often lets the crack be seen directly'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The CBCT why line rests on EN-46, a record about vertical root fracture, not coronal cracks.",
+        "suggestion": "Note in the record or explanation that the CBCT limitation is cited from the vertical-root-fracture literature, or cite a source on CBCT and coronal cracks."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A, B and C all say 'of tooth 14'; the key D alone does not, a small format difference that sets it apart.",
+        "suggestion": "Write D as 'Transillumination of tooth 14 with magnification'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C (a craze line in the buccal enamel) is not a later finding of a worsening crack at all, so it is easy to rule out and adds little.",
+        "suggestion": "Replace C with a more tempting progression finding, e.g. 'Pain on release that is now reproduced on two cusps' (still a crack, not a split)."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Recognizing a split tooth from a probing finding is diagnosis and prognosis, not treatment planning; 'phase plan' fits poorly.",
+        "suggestion": "Tag phase dx (or prognosis, if that phase exists)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK1 (molecular, cellular and systems-level structure and function) does not fit choosing a restoration for a root-filled, cracked molar; it is restorative biomechanics and materials.",
+        "suggestion": "Tag FK3 (physics and chemistry of technologies and materials)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Over the next months the pain becomes spontaneous' implies a diagnosed cracked tooth was left without cuspal protection for months, which can read as modeling the dentist's management.",
+        "suggestion": "Say why: 'She postpones treatment; over the next months the pain becomes spontaneous...'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the only hedged option ('often come with it') and its added clause repeats the box's fever and malaise, while B is absolute ('No apical diagnosis applies') and A and C give plainly weak 'because' reasons. A test-wise student can lean toward D on form.",
+        "suggestion": "Give A and C reasons that sound clinically plausible (e.g. C: 'It is symptomatic apical periodontitis, because the tooth is tender to percussion') and make D's clause neutral ('It is an acute apical abscess, from its rapid onset and swelling')."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box does not say whether tooth 19 (broken for months, carious exposure) is restorable or what the patient wants; extraction is an equally valid source-control step under the ADA 2019 guideline. No option offers extraction, so the key stands, but the plan assumes the tooth is kept.",
+        "suggestion": "Add to the findings 'tooth 19 is restorable' or 'he wants to keep the tooth'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Without those signs a drained, localized abscess would get no antibiotic' holds for a healthy patient; the cited EN-61 conditions say immunocompromised or predisposed patients are handled separately.",
+        "suggestion": "Add 'in a healthy patient' to that sentence and to C's why line."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "R07's stem presupposes an antibiotic, which rules out R06's option C if a student can see R07 before answering R06.",
+        "suggestion": "Keep R07 after R06 with no going back, or open R07 with 'An antibiotic is prescribed.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The 'as a child' detail plays no part under ADA 2019, but under current allergy guidance a remote, non-anaphylactic childhood reaction is low risk and a candidate for allergy evaluation and delabeling. The explanation does not say so, and the detail may make students second-guess the key.",
+        "suggestion": "Add one line: 'A remote childhood reaction is worth referring for allergy evaluation later; for today, the guideline's hives rule applies.' Also note cephalexin shares a side chain with amoxicillin."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A (tender submandibular nodes) and B (38.6 °C) are exactly the findings he already had on day 1, when he was treated as an outpatient, so they can be ruled out by logic, not knowledge. D is the only compound option and the only one naming difficulty breathing, the most alarming finding to anyone. A student can answer without knowing the signs of deep fascial space spread.",
+        "suggestion": "Make every option a new finding at the return visit, similar in form: e.g. A 'Temperature now 39.2 °C (102.6 °F), with chills', B 'Swelling has spread toward the angle of the jaw, still firm, opening 40 mm', C 'Swelling now soft and fluctuant over tooth 19', D 'Opening down to 15 mm, with difficulty swallowing and breathing'. Keep the key's three signs together, as EN-62 requires."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "As written, recognizing trismus, dysphagia and dyspnea as deep-space signs is recall, closer to cognitive level 2 than 3.",
+        "suggestion": "Set cognitive level 2, or keep 3 once the distractors are rewritten as new findings that must be weighed."
+      }
+    ]
+  }
+]

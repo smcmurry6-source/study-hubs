@@ -1,0 +1,50 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The item can be answered by test-wiseness alone, without knowing that A1C is the value to ask for. A ('Skip diabetes questions, since they do not change his periodontal care') is absurd and no student will pick it. C is an extreme action (withhold all periodontal care). B is plainly passive against a box line that says 'Brought no lab results; says his diabetes is \"under control\"', which points straight at 'go get the number'. D is the only option that is both active and reasonable, so the content (A1C as the measure of long-term control) is never tested.",
+        "suggestion": "Make all four options plausible health-history actions that differ only in which measure of control is asked for. For example: A. Ask for a fasting glucose reading from his home meter; B. Check a chairside fingerstick glucose and record it as his level of control; C. Ask how often he has had low blood sugar episodes; D. Ask for his most recent A1C result. Each 'why' line then explains why a single glucose reading or hypoglycemia history is not the ADA's health-history measure of long-term control."
+      },
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Option C does not answer the stem. The stem asks for a step 'at the health history', but C is a decision about when to treat. That makes it a different category from A, B and D and easy to eliminate on form alone.",
+        "suggestion": "Replace C with a health-history action (see the giveaway suggestion). If a 'delay care' distractor is kept, change the stem to ask for the most appropriate next step overall."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "C's why line, 'Nothing makes periodontal care wait for a glucose log', is overstated. It reads as if no glycemic finding could ever justify delaying periodontal treatment. But severely uncontrolled diabetes (a very high A1C, symptoms of hyperglycemia) can justify a physician consult and deferring elective periodontal surgery. What is actually true is narrower: a glucose log is not required, and a patient whose diabetes is known and managed on metformin can start nonsurgical therapy.",
+        "suggestion": "Reword it, for example: 'A home glucose log is not needed before nonsurgical periodontal therapy in a patient with managed type 2 diabetes. Ask for his A1C instead, and consult his physician if it shows poor control. Scaling and root planing itself has lowered A1C.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "In a diabetes question, 'ADA' could mean either the American Dental Association (the cited source, Oral Health Topics) or the American Diabetes Association. The key is the same either way, but the abbreviation is unclear.",
+        "suggestion": "Spell it out: 'Which step regarding his diabetes does the American Dental Association suggest when taking his health history?'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'At the health history' is awkward. The stem also hangs on what an organization suggests rather than on clinical judgment, which is unlike INBDE style.",
+        "suggestion": "Use: 'While updating his health history, which is the most appropriate question to ask about his diabetes?' The ADA citation can stay in the explanation."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item tests recall of one health-history question, so it is cognitive level 1, not 2. Nothing in the box (the probing depths, CAL, BOP or medications) is needed to answer it.",
+        "suggestion": "Retag it as cognitive level 1. To keep level 2, use the rewritten options so the student has to judge which measure reflects long-term control."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The claim that 'periodontitis is linked to higher A1C in type 2 diabetes' in the explanation and the fact record is not backed by either verbatim quote. The quotes cover only scaling and root planing lowering HbA1c, and the A1C health-history question.",
+        "suggestion": "Add the source sentence on periodontitis and higher A1C to DM-7, or limit the explanation to the bidirectional effect the quotes do show (scaling and root planing lowers A1C)."
+      }
+    ]
+  }
+]

@@ -101,7 +101,7 @@
     if (ctx === "drill" && window.shDrill && window.shDrill.mark) { try { window.shDrill.mark(qid, correct); } catch (e) {} }
     bowlRun(qid, correct, ctx);
     more = more || {};
-    document.dispatchEvent(new CustomEvent(EVT, { detail: { qid: qid, lec: lecId, correct: !!correct, ctx: ctx || "bank", choice: (typeof choice === "number" ? choice : null), picks: (Array.isArray(picks) && picks.length ? picks.slice() : null),
+    document.dispatchEvent(new CustomEvent(EVT, { detail: { ...(more.conf ? { conf: more.conf } : {}), qid: qid, lec: lecId, correct: !!correct, ctx: ctx || "bank", choice: (typeof choice === "number" ? choice : null), picks: (Array.isArray(picks) && picks.length ? picks.slice() : null),
       self: kind === "self", order: (kind === "order" && Array.isArray(more.order) ? more.order.slice() : null), session: more.session || (ctx === "arcade" ? arcSession() : null) || null } }));
     RANK.local += xp + (first ? 20 : 0);
     return { xp: xp, met: met, dayBonus: first, mult: mult };
@@ -114,7 +114,7 @@
      then (never with the page); it waits behind a rank-up or trophy card. Nothing at all with the eggs off or in Focus
      mode. No XP and nothing on the server (Sam, 2026-11-12). */
   function bowlRun(qid, correct, ctx){
-    if (ctx === "mock" || ctx === "arcade" || ls("sh_pref_eggs") === "off" || ls("sh_pref_focus") === "on") return;
+    if (ctx === "mock" || ctx === "arcade" || ctx === "game" || ls("sh_pref_eggs") === "off" || ls("sh_pref_focus") === "on") return;
     var d = day(0), key = HX.HUB + ":" + qid, t = null;
     try { t = JSON.parse(ls("sh_bowl_today") || "null"); } catch (e) {}
     if (!t || t.d !== d || !Array.isArray(t.q)) t = { d: d, q: [] };

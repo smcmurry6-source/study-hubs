@@ -1,0 +1,233 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "perio",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-perio-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The PT-4 claim supports the explanation for B, but the quotation for 4–5 mm pockets stops at “we suggest repe” before naming the procedure.",
+          "suggestion": "Complete the quotation from recommendation 3.1 through the reference to repeated subgingival instrumentation."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "PT-4's claim supports the explanation for A, but its second quotation ends at 'we suggest repe' before naming the intervention. SX-1 and PR-6 independently establish B.",
+          "suggestion": "Restore the complete recommendation for repeated subgingival instrumentation at 4–5 mm in PT-4."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B is the indicated procedure, but R03 correctly points out that today's 12% plaque score alone does not establish sustained self-care. The explanation for B leaves that prerequisite implicit.",
+          "suggestion": "Add that the dentist should confirm sustained adequate home plaque control before proceeding with surgery."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0119",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "If feedback appears after each answer, R01's explanation gives the horizontal cutoff and explicitly classifies this same furcation as Class II. That eliminates A and B before the student applies Hamp's classification, leaving only the vertical subclass to decide between C and D.",
+          "suggestion": "Hold R01 feedback until the case is complete, or ask R02 first. Its explanation can teach the classification without disclosing the treatment recommended in R01."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "If students see feedback after each item, R01's explanation identifies this 4 mm horizontal finding as Class II and eliminates A and B. Students still have to determine the vertical subclass.",
+          "suggestion": "Release the explanations after the case set so students classify the horizontal and vertical findings independently."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0162",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0163",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem explicitly directs students to the greatest percentage, and the box identifies 35% as the greatest. This weakens B and D, which depend on selecting the 18% site. A versus C still tests modifier interpretation.",
+          "suggestion": "Ask which bone loss-to-age ratio and interpretation of the risk factors support her grade. Let students select the site."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0161",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B is the best conditional justification. The shared findings already exclude Class II and III involvement, however, so the case gives little reason to expect that further classification would change management for this patient.",
+          "suggestion": "Keep B conditional and add to the explanation that the findings presented do not themselves establish a need for CBCT."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0179",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D says neither measurement addresses the structural effects of deep caries. The position of the alveolar crest relative to the caries margin can inform restorability, although it cannot establish restorability on its own. B remains the best pair.",
+          "suggestion": "For D, say that these measurements help assess periodontal support and margin placement but cannot establish restorability or determine pulpal status."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C's explanation discounts the relevance of crestal bone levels to a deep restorative margin. The margin's position relative to the crest can affect restorability, although C still omits pulp assessment and direct evaluation of remaining tooth structure.",
+          "suggestion": "Say that probing and bone levels inform periodontal support and margin planning but cannot establish the amount of sound tooth structure or the pulp's condition."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0164",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue for D mentions changes in depth and bone level but leaves out the inflammatory sign required by PI-3. The explanation correctly includes it.",
+          "suggestion": "Use “With prior records, look for bleeding or suppuration on gentle probing, increased depth and bone loss beyond remodeling.”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0166",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0167",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

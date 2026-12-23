@@ -1,0 +1,92 @@
+[
+ {
+  "id": "LA-29",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Both quotes confirmed in the full text (techniques.txt lines 89-95); context does not change them. Old conditions are stale (said abstract only). Source is a 2012 continuing-education narrative review."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source is a 2012 narrative continuing-education review (Reed, Malamed, Fonner), read in full. It lists the mesiobuccal aspect of the first molar as the exception, which the middle superior alveolar block covers when that nerve is present. Individual anatomy varies; do not key an item on a PSA block being complete for the first molar.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-30",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Quotes confirmed (lines 98 and 108). Source says soft tissue lateral to the area; claim's 'adjacent buccal tissues' is a fair paraphrase. Old conditions stale."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source is a 2012 narrative continuing-education review, read in full. It says the MSA nerve is absent in many patients; when it is, the anterior superior alveolar injection anesthetizes the premolar region (lines 108-110). Do not key an item on the MSA block always working or on the nerve always being present.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-31",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Quote confirmed (lines 113-114). Source adds that crossover innervation must be considered with inadequate anesthesia near the midline (line 117); conditions had it. Old conditions stale."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source is a 2012 narrative continuing-education review, read in full. It warns that crossover innervation must be considered when anesthesia near the midline is inadequate. Do not key an item on complete midline anesthesia from this block alone.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-37",
+  "quotes": "problem",
+  "supported": "partly",
+  "problems": [
+   "Both intravascular-dental cites are abstract-only and neither quote is in the abstract (intravascular-dental.txt): drop them.",
+   "local-anesthesia-review lines 86-87 support aspirating at the endpoint, blood in the cartridge signalling a needle tip in a vessel, and false-negative aspiration. No readable source says to abort the attempt, reposition and reaspirate, so that part of the claim is unsupported.",
+   "local-anesthesia-techniques line 74-75 also says aspiration must be performed before depositing any significant volume, but its text is split by spacing and was not used as a quote."
+  ],
+  "status": "partial",
+  "risk": "high",
+  "claim": "Aspirate before depositing anesthetic. Blood visible in the cartridge means the needle tip may be in a vessel. A negative aspiration can be a false negative, so it lowers but does not remove the risk of intravascular injection.",
+  "conditions": "Supported by one narrative review (Decloux and Ouanounou, Int Dent J 2021). Key only: aspirate at the injection site, visible blood suggests a vessel, and false negatives occur (a bevel against the vessel wall or a small-gauge needle). Do not key what to do after a positive aspiration (abort, reposition, reaspirate): no readable source states it. The case report (intravascular-dental) could be read only as an abstract and is dropped. Do not key an item on a specific response to symptoms or toxicity from this record.",
+  "add_cites": [
+   {
+    "src": "local-anesthesia-review",
+    "loc": "Complications / Intravascular injections",
+    "quote": "it is recommended that, at minimum, one aspiration manoeuvre is performed"
+   },
+   {
+    "src": "local-anesthesia-review",
+    "loc": "Complications / Intravascular injections",
+    "quote": "the negative pressure into the cartridge should in theory draw visible blood into the cartridge and alert the dentist of the needle's tip inside a blood vessel"
+   },
+   {
+    "src": "local-anesthesia-review",
+    "loc": "Complications / Intravascular injections",
+    "quote": "there is a false negative aspiration (that is, no blood is visualised in the cartridge)"
+   }
+  ],
+  "drop_cites": [
+   0,
+   1
+  ],
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-40",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Both quotes confirmed (facial-palsy-dental.txt lines 143-144 and 192-193). But the posterior-placement mechanism is only the authors' suspicion for one patient ('we suspect'), with an anatomical variant offered as an alternative (lines 193-197); the claim states it as fact.",
+   "Source says the palsy is expected to last as long as the anesthetic, though this may be prolonged if epinephrine is used (lines 143-145); claim omits that. In the case, full recovery was within 5 hours; the literature cited says usually within 7 hours (line 173-174).",
+   "Other mechanisms listed: direct needle trauma, air blast, hematoma (lines 182-186). Old conditions stale (said abstract only)."
+  ],
+  "status": "partial",
+  "risk": "medium",
+  "claim": "Facial nerve palsy is a rare complication of an inferior alveolar block. It is usually immediate and resolves quickly. When local anesthetic is the cause, it is expected to last about as long as the anesthetic does; epinephrine may prolong it. A needle placed too far posteriorly, so the solution enters the parotid gland, is one suspected mechanism.",
+  "conditions": "Source is a single case report (BMJ Case Reports 2020), read in full, with a short discussion of the literature. The posterior or parotid mechanism is the authors' suspicion for that patient, and they also name an anatomical variant, direct needle trauma, air blast and hematoma. Incidence is unknown. Do not key an item on the parotid mechanism as the proven cause. Delayed-onset palsy with prolonged recovery also occurs; a new facial deficit still needs assessment for other causes and corneal protection until the eyelid closes.",
+  "quote_fixes": []
+ }
+]

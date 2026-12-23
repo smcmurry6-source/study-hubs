@@ -1,0 +1,43 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The C explanation brings up the mandibular bridge, which has no bearing on the tumor's tissue of origin. It misses an opportunity to explain what would support a primary bone sarcoma.",
+        "suggestion": "Explain that C would require a malignancy arising in bone, whereas this biopsy traces the malignant cells to the mucosal epithelium."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "NEO-4 supports D and excludes B, but the R02 references omit the record describing the microscopic features in A and C. NEO-7 concerns metastasis, which no option tests.",
+        "suggestion": "Replace NEO-7 with NEO-10 from R01 to support the distinction between squamous differentiation and invasion."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The student only maps two confirmed deposits to TNM components. This is a straightforward staging task, with no treatment decision to justify the plan phase or clear additional reasoning to justify cognitive level 3.",
+        "suggestion": "Consider phase dx and cognitive level 2, consistent with the other direct applications of pathology definitions in this set."
+      }
+    ]
+  }
+]

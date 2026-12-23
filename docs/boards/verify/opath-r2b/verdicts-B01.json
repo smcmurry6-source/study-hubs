@@ -1,0 +1,151 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box points to 'the lower tooth with the dark filling in the photograph', but the dark lower tooth in img-opath-0002 looks stained or carious and sits by the tongue, not an intact amalgam touching the cheek (see R02).",
+        "suggestion": "Fix the shared box as suggested under R02."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The shared box does not match img-opath-0002. It says tooth 30 has a worn, stained amalgam with intact margins that extends onto the cheek surface and touches the right cheek, and identifies it as the dark-filled lower tooth in the photograph. That tooth shows irregular brown-black material that reads as caries or breakdown, sits deeper next to the tongue and does not touch the cheek. The nearer lower molar has no dark filling. A student trusting the photograph could doubt both the tooth identity and the premise that the amalgam touches the cheek.",
+        "suggestion": "Delete '(the lower tooth with the dark filling in the photograph)' and do not tie the amalgam to the picture, for example state that the restoration is not well seen in this view and describe its contact as an examination finding; or use a photograph that shows the restoration against the cheek."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box already states 'no restorations on the left side' and that the left cheek looks the same, so D restates the box almost verbatim.",
+        "suggestion": "Acceptable for a case set; optionally drop 'with no restoration next to it' from D so the student has to connect the two facts."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "With the diagnosis stated as confirmed, C (valacyclovir) and D (clindamycin for a non-infection, 'because of the penicillin allergy') are throwaways, and B is excluded by R02 and the bilateral findings. A is the only anti-inflammatory option, so the item can be answered without knowing how lichen planus is treated.",
+        "suggestion": "Use competing treatments, for example: a systemic prednisone course as the first step; a topical calcineurin inhibitor (tacrolimus) as first choice; a topical antifungal alone. Keep the topical corticosteroid key and rewrite the why lines to match."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The key bundles an antifungal although nothing in the box suggests candidiasis; routine concurrent antifungal therapy is practice that varies.",
+        "suggestion": "Consider keying 'A topical corticosteroid, watching for candidiasis' and teaching the antifungal in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The distractors carry extreme wording ('no cancer risk', 'every day for life'), which makes A easy to pick.",
+        "suggestion": "Soften, for example B 'Discharge to routine care, since she has no soreness'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "She had erosive tongue lesions, a cited risk factor, and this is not mentioned as a reason for continued surveillance.",
+        "suggestion": "Add a short clause about prior erosive tongue involvement to the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Each distractor is cancelled by its own line in the box (negative smear and nystatin for B, no fading for C, no contact for D).",
+        "suggestion": "Acceptable; optionally leave one exclusion for the student to read from the photograph or history."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A, C and D each overclaim ('shows that ... is present', 'is enough to rule out', 'the most likely finding'), while B is the only open, inclusive statement. A test-wise student picks B without knowing anything about leukoplakia.",
+        "suggestion": "Make all options equally definite, for example ask what a biopsy of this patch could show and offer: only hyperkeratosis; hyperkeratosis through early invasive carcinoma (key); at least mild dysplasia; hyperkeratosis or mild dysplasia but not carcinoma."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem refers to 'the microscopic findings in this patch' although no biopsy has been done, and B ('Its look fits extra keratin alone...') is hard to parse.",
+        "suggestion": "Stem: 'Before any biopsy, which statement about what this patch may show under the microscope is most accurate?'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C's 6-month interval is an easy elimination, and the stem's acceptance and surgeon details signal that the cytology exception does not apply.",
+        "suggestion": "Optionally change C to a 2-week recheck of a photograph if a harder distractor is wanted, and confirm it stays clearly inferior after 4 months and a failed antifungal."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Quit smoking with help' is answerable from common knowledge; A in particular is weak. This is tolerable for an item tagged difficulty 1.",
+        "suggestion": "Optionally replace A with a stronger option, such as having the patch removed by laser so that smoking matters less."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem says the patch is evenly white, and A, B and D each repeat 'even' ('still even', 'the even white', 'even white color'). C is the only option that breaks evenness, so it stands out by wording alone.",
+        "suggestion": "Remove the repeated 'even' from the distractors, for example A 'Denser, whiter color across the whole patch', B 'Less distinct edge along one side', D 'Slightly wider area with the same flat surface'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for B cites pigmented skin lesions, which is not in the cited facts and does not explain why a blurred edge matters less here.",
+        "suggestion": "Say that border blur alone is not among the recognized higher-risk features of leukoplakia."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "img-opath-0001 already shows red mucosa bordering and indenting the patch, which some students may read as a red-and-white lesion, against 'evenly white today'.",
+        "suggestion": "State in the R06 box that the surrounding red color is normal mucosa with visible vessels, if a clinician confirms that reading."
+      }
+    ]
+  }
+]

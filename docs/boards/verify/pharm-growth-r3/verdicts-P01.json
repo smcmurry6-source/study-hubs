@@ -1,0 +1,66 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The competency tag reads “CC25 (+)” with no secondary code after the plus sign.",
+        "suggestion": "Remove the empty parenthesis group or supply the intended secondary code."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "B describes the potential interaction correctly. The reference notes uncertainty with chronic tricyclic therapy, so C could describe an actual observation in this patient even though it omits the risk.",
+        "suggestion": "Ask “For which vasoconstrictors should the dentist anticipate a possible exaggerated pressor response with amitriptyline?” Use epinephrine alone, both, neither, and levonordefrin alone as the four choices."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

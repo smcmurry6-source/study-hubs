@@ -1,0 +1,23 @@
+{
+ "R01": {
+  "item": "b-ortho-0148",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": false,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-ortho-0147",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": false,
+  "changed": true
+ },
+ "R03": {
+  "item": "b-ortho-0146",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": false,
+  "changed": true
+ }
+}

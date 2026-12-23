@@ -53,8 +53,18 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      - name: Boards hub content is built from src/boards (rebuild with node tools/build-boards.js)
+        run: node tools/build-boards.js --check
       - name: Syntax and merge markers
         run: node tools/ci/syntax.js
+      - name: Chairside game core tests
+        run: node tools/ci/game-core-test.js && node tools/boards/game-art-test.js && node tools/ci/chairside.test.js
+      - name: Boards plan logic
+        if: ${{ !cancelled() }}
+        run: node tools/ci/boards-plan.test.js
+      - name: Boards tools (the checker's batches and verdicts, the item review sheets, the task helper, the image record; no model is called)
+        if: ${{ !cancelled() }}
+        run: node tools/ci/boards-checker-test.js && node tools/ci/item-sheet-fixture.js && node --test tools/boards/task.test.mjs && node tools/ci/boards-images.test.js
       - name: Public-repo check (no secrets, course material or data files)
         if: ${{ !cancelled() }}
         run: node tools/release/secrets.js
@@ -142,6 +152,9 @@ jobs:
           SMOKE_CHANGED_FROM: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
           SMOKE_PART: ${{ matrix.part }}
         run: node tools/ci/smoke.js
+      - name: Chairside shifts, reload, Rounds and shared drill
+        if: ${{ !cancelled() && matrix.part == 'desktop' }}
+        run: node tools/ci/game-smoke.js
       - name: Preview safety (no production requests, noindex, fixtures)
         if: ${{ !cancelled() && matrix.part == 'desktop' }}
         run: node tools/ci/preview.js
@@ -157,6 +170,9 @@ jobs:
       - name: Timed standalone and whole-case exam blocks on desktop and phone
         if: ${{ !cancelled() && matrix.part == 'desktop' }}
         run: node tools/ci/mock-blocks.js
+      - name: The full-length exam on the boards bank (the 500-question paper, then a short one start to results)
+        if: ${{ !cancelled() && matrix.part == 'desktop' }}
+        run: node tools/ci/mock-exam.js
 
   # The one result to read: passes when the fast checks passed and both smoke halves passed (or kept an earlier green
   # result because only notes changed).

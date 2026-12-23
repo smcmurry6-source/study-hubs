@@ -1,0 +1,50 @@
+{
+  "kind": "unit",
+  "unit": "anes",
+  "itemsFile": "src/boards/units/anes/items.js",
+  "highRisk": [
+    "b-anes-0105",
+    "b-anes-0136",
+    "b-anes-0108",
+    "b-anes-0103",
+    "b-anes-0137",
+    "b-anes-0111",
+    "b-anes-0138"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "P01",
+      "pass": 2,
+      "batch": "batch-P01.md",
+      "key": "key-P01.json",
+      "prompt": "prompt-P01.md",
+      "verdicts": "verdicts-P01.json",
+      "items": 10,
+      "targets": [
+        "b-anes-0137",
+        "b-anes-0111",
+        "b-anes-0112",
+        "b-anes-0138",
+        "b-anes-0105",
+        "b-anes-0106",
+        "b-anes-0136",
+        "b-anes-0108",
+        "b-anes-0109",
+        "b-anes-0103"
+      ]
+    }
+  ],
+  "passes": 2,
+  "batchSize": 10,
+  "prepared": "2026-12-21"
+}

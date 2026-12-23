@@ -1,0 +1,80 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "high",
+        "detail": "D accurately reproduces the under-2 warning in LA-23, but the stem asks about a gel sold for teething. The FDA advises against oral benzocaine for teething at any age. The second-birthday cue and the cutoff language in A–C could lead a parent to use it for teething at 24 months.",
+        "suggestion": "Ask for the age threshold in the AAPD summary of the FDA warning for OTC oral benzocaine used for mouth pain. Keep D and explicitly distinguish the advice to avoid benzocaine for teething at any age in the explanation and cue. Cite the FDA teething guidance for that distinction."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A is −42 mg, but its rationale calculates 132 − 90 = +42 mg, the value of D. The two explanations describe the same positive amount and leave the sign in A unexplained.",
+        "suggestion": "For A, show that 90 − 132 = −42 mg omits the proposed 54 mg. Retain 132 − 90 = +42 mg as the unused allowance in D."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "A and the rebuttal to B assume that the father described pulling to stand. His phrase 'pulled herself up' could also describe pulling to a seated or kneeling position. Those movements can occur without bearing weight on the feet, weakening the developmental discrepancy on which the key depends.",
+        "suggestion": "Have the father say, 'She pulled herself all the way to standing in the crib and hit her mouth on the rail when she fell.' Keep the documented lack of leg weight bearing and the distinction between suspicion and proof."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The box supplies a specific reason for a mouth prop and repeats the cooperation clue in B. A, C and D all describe overt restraint of other body parts. Students can select B by matching it to the child's stated needs without deciding what the AAPD requires the team to document.",
+        "suggestion": "Remove the prior cooperation and fatigue clues. Describe the child's freedom of movement in each option, for example, the child can release a bite block at will, the assistant prevents head turning, a wrap limits arm movement, or the dentist holds the jaw in place to prevent closure. Keep the focus on classifying each action."
+      }
+    ]
+  }
+]

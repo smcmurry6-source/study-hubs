@@ -1,0 +1,36 @@
+[
+ {"id":"R01","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"Option D is the only option with absolute wording ('continuous, irreversible'), which makes it easy to drop without knowing the content.","suggestion":"Soften D, e.g. 'Steady acid loss that begins once cariogenic species are acquired', so it fails on content, not on its wording."}
+ ]},
+ {"id":"R02","verdict":"pass","issues":[
+  {"check":"style","severity":"low","detail":"Case box: 'lingual cusp fractured at the gingival third under the amalgam' reads oddly (a cusp does not sit under the amalgam). This is in the shared box, not in this item.","suggestion":"Reword it, e.g. 'lingual cusp fractured to the gingival third, undermined by the MOD amalgam'."}
+ ]},
+ {"id":"R03","verdict":"pass","issues":[
+  {"check":"style","severity":"low","detail":"The stem asks for 'the more durable bond' but gives four options; the comparative only works for two.","suggestion":"Change it to 'the most durable bond'."}
+ ]},
+ {"id":"R04","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"The why line for B starts 'Zinc polycarboxylate is likewise a conventional final luting cement', but it refers to D, which comes after it. If the options are shuffled or read in order, 'likewise' makes no sense.","suggestion":"Make B's why line stand alone: 'Zinc polycarboxylate is a definitive luting cement, not a provisional one.'"},
+  {"check":"ambiguity","severity":"low","detail":"A provisional veneer on tooth 9 is often spot-etched and bonded with flowable resin rather than held with provisional cement, so the stem's assumption that one cement holds both provisionals is a bit artificial. C is still the best of the four options.","suggestion":"Ask only about the provisional crown on tooth 30, or say 'If provisional cement is used...'."},
+  {"check":"giveaway","severity":"low","detail":"Two options are labeled as provisional cements and two as definitive luting cements, so the choice narrows quickly to A or C.","suggestion":"Acceptable as written. Optionally replace one definitive cement with another provisional choice, such as a calcium hydroxide-based provisional cement."}
+ ]},
+ {"id":"R05","verdict":"pass","issues":[
+  {"check":"distractor","severity":"low","detail":"D ('It bonds to enamel without a primer or resin') is implausible for any crown, so it does not draw anyone in. C was also settled by R03's feedback earlier in this case set (zirconia cannot be etched with HF), which leaves this item with two working options.","suggestion":"Replace D with a believable alternative, such as 'It needs less occlusal reduction than a lithium disilicate crown' (only if keyed against the source carefully) or 'It wears opposing enamel less than polished glass ceramic'. Replace C with something not taught earlier in the set."}
+ ]},
+ {"id":"R06","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"Two options give the same risk level (A and D are both 'Moderate'), which hints that neither is the answer.","suggestion":"Make one of them a different level with its own wrong reason, e.g. 'Low, because her gingiva is healthy and she has all 20 teeth'."}
+ ]},
+ {"id":"R07","verdict":"fix","issues":[
+  {"check":"ambiguity","severity":"medium","detail":"Case-set giveaway: the why line for C ('treats the occlusal lesion like an approximal one') tells students that varnish alone is the approximal treatment. That is the key to R08, the next item on the same patient.","suggestion":"Reword C's why line without mentioning approximal surfaces: 'For noncavitated occlusal lesions the ADA ranks 5% NaF varnish alone below a sealant.'"},
+  {"check":"giveaway","severity":"low","detail":"The key is the only hedged option ('with or without fluoride varnish') and is slightly the most specific.","suggestion":"Shorten it to 'A pit-and-fissure sealant', or add a matching qualifier to a distractor."}
+ ]},
+ {"id":"R08","verdict":"pass","issues":[
+  {"check":"tags","severity":"low","detail":"Cognitive level 3 is high for recalling the ranked list once the lesion is classed as approximal and noncavitated.","suggestion":"Consider cognitive level 2."}
+ ]},
+ {"id":"R09","verdict":"pass","issues":[
+  {"check":"distractor","severity":"low","detail":"A ('Every 1 month') matches no AAPD tier and is easy to dismiss.","suggestion":"Replace it with 'Every 4 months' or 'Every 2 months'."}
+ ]},
+ {"id":"R10","verdict":"pass","issues":[
+  {"check":"ambiguity","severity":"low","detail":"The box describes plaque-covered lesions and inflamed facial gingiva. Isolating the teeth and infiltrating them needs plaque control and healthy gingiva first, which neither the stem nor the explanation mentions.","suggestion":"Add 'once his gingiva has healed with better brushing' to the stem, or one sentence to the explanation saying hygiene comes first."},
+  {"check":"distractor","severity":"low","detail":"Direct composite veneers can be placed with no preparation, so 'removes sound enamel' in D's why line is not strictly true. The stem's 'without drilling' already rules D out.","suggestion":"Reword D's why line: 'Composite veneers cover the lesions with a restoration and usually need some enamel reduction; infiltration masks them micro-invasively.'"}
+ ]}
+]

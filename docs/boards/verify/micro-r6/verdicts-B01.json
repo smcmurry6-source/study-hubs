@@ -1,0 +1,7 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"fix","issues":[
+    {"check":"citation","severity":"medium","detail":"A is clinically sound, but the stem asks which source accounts for most of the occlusal coating. OBF-5 establishes that saliva forms a layer on clean teeth. OBF-4 describes crevicular fluid contents and location only. Neither establishes the contribution of crevicular proteins claimed in D's rationale or the relative amounts on occlusal enamel that distinguish A from D.","suggestion":"Cite a source on the relative contributions of saliva and crevicular fluid to the acquired enamel pellicle, or ask which materials saliva deposits on clean enamel and explain D by identifying the different fluid source."}
+  ]}
+]

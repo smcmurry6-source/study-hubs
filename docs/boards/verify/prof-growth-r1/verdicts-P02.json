@@ -1,0 +1,49 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "A is the best route under ICR-18, but the stem asks what obtains valid permission for extraction today. A ends with documenting a discussion and never says the mother agrees. It also assumes a charted phone call suffices where the dentist practices. ICR-5 in R02 explains that written consent requirements vary by state.",
+        "suggestion": "Specify that the jurisdiction permits documented telephone consent for this procedure. Revise A to 'Discuss the extraction fully with her mother by phone and document her express permission.' Retain the witness recommendation in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The memory cue for D says 'one procedure, one discussion, one form.' It implies a separate form is always required for each procedure. ICR-6 recommends procedure-specific wording, and ICR-5 explicitly allows documentation of an oral discussion in some states. The cue contradicts the explanation and can confuse students applying R01.",
+        "suggestion": "Replace the cue with 'Discuss the specific procedure and document the decision. A blanket signature alone falls short.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The feedback for B opens with 'Right answer, wrong reason' even though the proposed 12-month expiration makes B incorrect.",
+        "suggestion": "Say 'The form is inadequate, but AAPD gives no 12-month expiration rule. The problem is the blanket wording.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C fits this patient, but the explanation, B feedback and memory cue generalize the parental permission requirement to all minors. Some minors, including legally emancipated adolescents, can consent to their own dental care under applicable law.",
+        "suggestion": "Anchor the explanation and cue to this case, for example, 'Seek her assent. Her mother gives legal permission here.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  }
+]

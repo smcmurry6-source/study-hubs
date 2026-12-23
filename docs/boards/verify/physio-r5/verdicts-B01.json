@@ -1,0 +1,5 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"pass","issues":[{"check":"tags","severity":"low","detail":"The link to the diagnostic phase is thin. Selecting C requires interpreting an experiment on bone formation and fracture mechanics, and the girl's findings play no role in the inference.","suggestion":"Keep FK1 and review whether the clinical tag and phase fit the site's mapping for foundational science questions. If the diagnostic link is important, ask which experimental result would support the suspected mechanism of the girl's fractures."}]}
+]

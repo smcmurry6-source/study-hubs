@@ -1,0 +1,164 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged as cognitive level 2, but the stem explicitly names 'largest proportion of the ligament and primarily resists the vertical intrusive forces,' making the question pure recall (cognitive level 1) answerable without using the patient box.",
+        "suggestion": "Either downgrade the tag to cognitive level 1 or remove 'vertical intrusive forces' from the stem so the student must infer the force direction from the heavy centric occlusal mark and biting-straight-down complaint."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "Option D ('is a primary mandibular incisor in at least 90% of cases') and the memory cue ('>=90% are true primary mandibular incisors') conflate two different statistics from ERP-7/TDV-11: the cited source states that >=90% of natal/neonatal teeth are normal primary teeth rather than supernumerary teeth, and that they are most commonly mandibular incisors (classically ~85%, not >=90%). The explanation and Why-D keep these facts distinct, so Option D and the memory cue slightly misstate the cited rate.",
+        "suggestion": "Reword Option D to 'It is a natal tooth and represents a normal primary tooth rather than a supernumerary tooth in at least 90% of cases' and revise the memory cue to '>=90% are normal primary teeth (most commonly mandibular incisors), NOT supernumerary teeth.'"
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option C (hereditary dentinogenesis imperfecta causing premature pulp obliteration) is an off-topic filler distractor with no clinical anchor in a 12-day-old with an isolated, normal-appearing natal incisor.",
+        "suggestion": "Replace Option C with a plausible pediatric management distractor, such as routine extraction of every natal tooth regardless of mobility to prevent aspiration or Riga-Fede ulceration."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem and explanation describe the location as 'cervical and middle two-thirds' / 'coronal and middle two-thirds,' which is slightly redundant wording for two of the three root thirds.",
+        "suggestion": "Tighten to 'cervical two-thirds' or 'cervical and middle thirds' in the stem, explanation, and Why-A."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why-C states that acellular afibrillar cementum lacks 'both cementoblasts and collagen fibers,' mirroring an imprecise phrase in the cited review; histologically it lacks entrapped cells (cementocytes) and collagen fibers, even though cementoblasts deposit it along the surface.",
+        "suggestion": "Revise Why-C to 'lacking both entrapped cells (cementocytes) and collagen fibers.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem asks for 'a structural or biological feature,' and keyed Option D is the only option that echoes 'biological' ('biological regeneration') and the only option describing an ongoing cellular process rather than a static histological structure (Options A, B, and C). A test-wise student can spot the added 'or biological' qualifier pointing directly to D.",
+        "suggestion": "Rewrite the stem neutrally (e.g., 'Each of the following characterizes mature human enamel EXCEPT one. Which is the EXCEPTION?') and rephrase Option D without echoing a stem keyword (e.g., 'Ongoing cellular turnover and remodeling after tooth eruption')."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged as cognitive level 2, but the stem is pure basic-science recall (cognitive level 1) that does not require any information from the patient vignette.",
+        "suggestion": "Change the tag to cognitive level 1, or tie the stem directly to why the patient's childhood fluorosis defects persist permanently and why acid conditioning behaves differently on intact surface enamel."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Option C ('Mesiobuccal to the primary mesial orifice') refers to a singular 'primary mesial orifice,' which is anatomically awkward for a mandibular first molar that normally has two mesial orifices (mesiobuccal and mesiolingual, as referenced in Option D).",
+        "suggestion": "Reword Option C to 'Mesiobuccal to the mesiobuccal canal orifice' or 'At the mesiobuccal corner of the pulp chamber floor.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The patient box has a clinical and chronological contradiction: the patient has had no routine dental visits for 3 years and presents with an untreated deep amalgam restoration, no prior root canal therapy, and an active buccal sinus tract on tooth 19, yet Current Findings simultaneously reports 'Histopathologic review after apical surgery shows an inflammatory cyst.' Apical surgery would not precede nonsurgical endodontic therapy on an untreated tooth, nor would post-surgical histopathology appear alongside an initial diagnostic exam.",
+        "suggestion": "Either add prior root canal therapy on tooth 19 to History with a persistent radiolucency subsequently managed by apical surgery (removing active initial pulp-testing findings), or keep the untreated presentation and frame the cyst histopathology hypothetically in the stem without implying premature apical surgery."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged as cognitive level 2, but the stem is pure anatomical recall (cognitive level 1) that requires no information from the patient vignette (the patient's symptomatic denture rub is in the buccal vestibule, which is not among the options).",
+        "suggestion": "Downgrade the tag to cognitive level 1, or connect the stem to the clinical denture exam (e.g., comparing the mucosa at the symptomatic buccal vestibule with other denture-bearing sites)."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks 'Compared with the peri-implant mucosa at site 30, which molecular arrangement specifically mediates healthy junctional epithelial attachment directly to enamel on tooth 29?' That comparative framing points toward the spatial contrast between natural JE and peri-implant JE (hemidesmosomes spanning apically to coronally vs. sparser apical-only hemidesmosomes), whereas keyed Option C describes the internal vs. external basal lamina molecular distinction (laminin-332 without type IV collagen, linked by Type I hemidesmosomes)—a mechanism peri-implant epithelium also shares apically—without mentioning apical-to-coronal distribution.",
+        "suggestion": "Either remove 'Compared with the peri-implant mucosa at site 30,' so the stem directly tests the internal basal lamina composition on tooth 29, or add 'spanning apically to coronally' to Option C so it directly answers the comparison with site 30."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Option A includes the absolute modifier 'strictly' ('restricted strictly to the apical third'), which is an avoidable test-wiseness cue present only in a distractor.",
+        "suggestion": "Remove 'strictly' from Option A (e.g., 'Sparse hemidesmosomes concentrated chiefly in the apical region of the tooth surface')."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged as cognitive level 2, though recalling the molecular components of healthy natural junctional epithelium internal basal lamina is largely recall (cognitive level 1).",
+        "suggestion": "Consider changing to cognitive level 1 unless the stem is revised to require comparing the clinical peri-implant mucositis site directly with the healthy tooth."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The patient box presents an unmistakably healthy, normally developing child (full-term uncomplicated delivery, normal weight/height percentiles, no medical conditions, bilateral emergence through healthy mucosa) and Current Findings literally narrates the exact sequence of keyed Option B in order: (1) central and lateral incisors fully erupted, (2) primary first molars emerging, (3) primary canines and second molars not yet emerged. With no hint of pathology, a test-wise student who does not know A-B-D-C-E can map the findings directly onto Option B.",
+        "suggestion": "Rewrite the stem and options to test parent counseling and clinical decision-making (e.g., reassuring the parent that this sequence is normal vs. ordering radiographs, monitoring for delayed canine eruption, or referring) instead of asking for the sequence already enumerated in the findings."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The third bullet of Current Findings ('Rapidly advancing deep caries destroys the underlying original odontoblasts, prompting deposition of a localized protective mineralized barrier beneath the lesion') lets a student answer correctly without knowing dentin histology: Option B ('formed by surviving original odontoblasts') is directly contradicted by 'destroys the underlying original odontoblasts,' Option A ('Uniform physiological deposition narrowing the entire chamber') contradicts 'deep caries' and 'localized,' and Option C ('anchoring a restoration') contradicts the absence of a restoration, forcing Option D ('newly differentiated pulpal cells' + echoed 'mineralized') by pure reading comprehension.",
+        "suggestion": "Remove the histological giveaway from Current Findings, ask in the stem what differentiates reparative from reactionary tertiary dentin (or ask which cell/tubule combination forms beneath deep caries without telling the student in the vignette that original odontoblasts died), and make all distractors logically compatible with the vignette."
+      },
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "Current Findings includes an unobservable microscopic event ('destroys the underlying original odontoblasts, prompting deposition of a localized protective mineralized barrier') as a clinical examination finding on a vital, unrestored tooth.",
+        "suggestion": "Restrict Current Findings to observable clinical and radiographic findings (deep occlusal caries approaching the mesiobuccal pulp horn, brief cold sensitivity, normal periapex) and move any histological framing into the stem."
+      },
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Option C ('Resin-infiltrated demineralized type I collagen anchoring a restoration') describes a resin-dentin hybrid layer, which is clinically implausible for an unrestored carious lesion on tooth 3.",
+        "suggestion": "Replace Option C with an endogenous dentin-histology distractor, such as intratubular mineral occlusion forming sclerotic dentin or unmineralized collagenous predentin lining the pulp."
+      }
+    ]
+  }
+]

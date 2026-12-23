@@ -1,0 +1,34 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Option D is the only option that spells out all three elements of the AAPD definition (informed by a provider, access through coverage, then a long delay). A student who half-remembers 'informed + access' can match it without weighing the other options.", "suggestion": "Make one distractor look as complete as D but break one element. For example: 'A mother who was told by the pediatrician about the decay and its treatment, but whose only clinic that takes her insurance has a 9-month wait.' That one is informed, but access is not adequate."},
+    {"check": "style", "severity": "low", "detail": "'Would make the months before this visit meet the AAPD definition' is awkward. The definition describes the caregiver's conduct, not a period of time.", "suggestion": "Reword to 'Which added fact would make the mother's delay meet the AAPD definition of dental neglect?'"}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The stem names both the ADA Code and the Americans with Disabilities Act, but every why line argues only from the Code. The why line for D could also note that treating him differently because of HIV (special scheduling, extra steps) is disparate treatment of a person with a disability.", "suggestion": "Add a clause to D's why line, e.g. 'and treating him differently because of HIV is the disability-based difference in service the Americans with Disabilities Act forbids.'"}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'Sometime in the next few months' sits on the line between contemplation and preparation. It works only because the box adds 'has not picked a date', and 'a few months' is not anchored to the 30-day cutoff.", "suggestion": "Optionally tighten the box line to 'thinking about quitting sometime in the next 4 or 5 months'. That keeps him clearly inside 6 months and clearly outside 30 days."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The box says the patient is HIV-positive, and the dentist's finger is cut. That is also an exposure for the dentist, which needs prompt OSHA post-exposure evaluation. The stem limits the question to the patient's exposure, but the explanation never says the dentist's own exposure is handled separately.", "suggestion": "Add one sentence to the explanation: 'The dentist's own exposure to his blood is a separate occupational exposure, handled under OSHA's post-exposure protocol.'"},
+    {"check": "giveaway", "severity": "low", "detail": "B and C are the same option except for one half, which signals that the answer is one of that pair. The more complete one wins.", "suggestion": "Acceptable as is. Optionally make A or D also include 'tell him now' so the pairing is less obvious."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The key and the why line for D rest on the authorization being written and signed (45 CFR 164.508(c)). The cited records quote only 164.508(a), which says an authorization is required, not that it must be written.", "suggestion": "Add the 164.508(c) quote (a valid authorization must contain a signature and date, among other elements) to HPA-5, or soften D's why line to 'a valid authorization must be signed and dated'."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "current", "severity": "low", "detail": "Parts of the 2024 Section 1557 rule have been litigated, and federal language-access policy changed in 2025. The language-access text of 92.201 still stands as printed, and the item rightly ties the duty to Medicaid participation.", "suggestion": "No change needed now. Recheck 45 CFR 92.201 before each release."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "key", "severity": "medium", "detail": "The stem asks which list gives 'everything the dentist must disclose', but key D leaves out the diagnosis and the purpose of the treatment. The item's own fact record (ICR-2) lists both as disclosure elements, so D is not literally 'everything', and an alert student can fault every option.", "suggestion": "Either add the diagnosis to D ('Her diagnosis, what the extraction involves, its risks and benefits, and each alternative, no treatment included, with its risks and benefits') or change the stem to 'Which list best gives the required disclosure about the treatment options?'"},
+    {"check": "citation", "severity": "low", "detail": "The cited sources are AAPD (a pediatric guideline) and the AMA Code, applied to a 68-year-old adult. The AAPD text quotes ADA guidance, but the record names no adult dental source directly.", "suggestion": "Cite the ADA guidance directly if a record exists, or note in the conditions that AAPD is quoting the ADA."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": []},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B is the only option phrased as the patient's own abilities, and it echoes the four-ability list word for word, so it stands out on wording alone.", "suggestion": "Optionally rephrase one distractor as an ability, e.g. 'Her ability to recall her medications and medical history unaided'."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "This patient reads little English, so a signed refusal form is meaningful only if it is translated (or sight-translated by a qualified interpreter). The explanation recommends a signed form without saying this.", "suggestion": "Add to the explanation: 'the refusal form should be in Spanish or read to her by the qualified interpreter, and the record should note that the interpreter was used.'"},
+    {"check": "citation", "severity": "low", "detail": "The record cites AAPD (pediatric) guidance and the phrase 'signed by the parent' for an adult patient.", "suggestion": "Cite an adult or ADA source for informed refusal if one is available, or note that the same principle applies to adults."}
+  ]}
+]

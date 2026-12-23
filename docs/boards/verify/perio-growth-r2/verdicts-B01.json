@@ -1,0 +1,96 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "The C rationale repeats the entire PR-6 sentence “Furcation involvement is no reason for extraction” verbatim without quotation marks.",
+        "suggestion": "Apply the principle to the case. For example, “This isolated furcation defect does not by itself warrant losing a stable molar.”"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "PT-4 supports B in its summary, but the quoted 4–5 mm recommendation ends midword at “we suggest repe”.",
+        "suggestion": "Restore the rest of the recommendation on repeated instrumentation."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "If feedback is shown item by item, R01 explicitly labels this same non-through 4 mm defect Class II and gives the horizontal cutoff. That eliminates A and B before the learner interprets the horizontal measurement. The vertical subclass still distinguishes C from D.",
+        "suggestion": "Ask R02 before R01 or withhold R01 feedback until both answers have been submitted."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and A–C call 5 mm the greatest interdental CAL. The box identifies only the greatest percentage of radiographic bone loss. Six other affected teeth have no CAL values reported. C still follows from the documented CAL of at least 5 mm and the 6 mm pocket.",
+        "suggestion": "Mark 5 mm as the maximum interdental CAL in the box, or state that the documented site already meets the severity threshold."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation categorically excludes every stage IV factor for D. The stable bite and lack of mobility are helpful, but chewing function is not reported and PS-5 separately lists masticatory dysfunction requiring complex rehabilitation.",
+        "suggestion": "Add normal chewing function to the box or say that no stage IV factor is reported."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C alone gives a calculated ratio and addresses both modifiers together. A and B rely on categorical claims about individual risks, and D requires old records. Recognizing that bone loss relative to age matters singles out C without calculating the ratio or interpreting the two thresholds.",
+        "suggestion": "Give parallel grade, bone-loss-to-age ratio and modifier interpretations in the options. Include a Grade C distractor using 0.7 but incorrectly treating the two Grade B modifiers as additive, and a distractor using the less affected tooth."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "B is supported by the upper bound of 8/28. The explanation and B rationale add a rule about counting teeth at stage-defining severity that the supplied PS-6 excerpt does not specify.",
+        "suggestion": "Keep the upper-bound argument without needing the extra rule. At most 8 of 28 teeth are involved, so the proportion cannot reach 30%."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "B says to defer CBCT, while its rationale treats deferral as dismissing the probing finding. A dentist can accept a shallow clinical defect and defer CBCT when it would not change care. A remains the best general principle, but the rationale assumes a stronger claim than B makes.",
+        "suggestion": "Make the incorrect inference explicit in B, for example, “Defer CBCT because a negative periapical view rules out involvement.” Explain that a two-dimensional view can miss the defect and that the need for CBCT depends on its impact on care."
+      }
+    ]
+  }
+]

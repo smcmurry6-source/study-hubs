@@ -1,0 +1,33 @@
+[
+{"id":"R01","verdict":"fix","issues":[
+{"check":"citation","severity":"medium","detail":"The why line for B says 'liners and bases of every type showed no better outcomes than none', but the cited 2025 systematic review (PRP-7) compared cavity liners only; it did not study bases. MAT-5 supports only the thermal-insulator point and says insulation is not a major selection criterion. So the line teaches a claim the sources don't carry.","suggestion":"Rewrite B's why line: 'Resin composite is a thermal insulator, so it needs no base for heat protection (bases were for metallic restorations), and liners, glass ionomer included, did no better than no liner in the trials.'"},
+{"check":"ambiguity","severity":"low","detail":"The stem ties the answer to 'a 2025 systematic review', a niche source students can't be expected to know by date. The review is also low to moderate quality with no meta-analysis, so 'supported' overstates it a little. The words 'which approach ... is supported' also hint that the evidence-based answer is the minimalist one.","suggestion":"Reword as 'Current randomized-trial evidence shows which approach before bonding gives outcomes no worse than the alternatives?' or 'Which approach is supported by current evidence?' and drop the year."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"B is the longest option and the only one that is not fluoride-only. The hedge 'alone or with' also makes it look comprehensive, so test-wise students can pick the odd one out. The stem's 'prioritized' echoes the guideline's wording for the sealant recommendation.","suggestion":"Make B just 'A resin-based pit-and-fissure sealant'. Optionally replace one fluoride option with a non-fluoride distractor, such as resin infiltration or a conservative composite restoration."},
+{"check":"ambiguity","severity":"low","detail":"The box says 'two occlusal restorations placed last year' without naming the teeth, so a reader can wonder whether tooth 30 is one of them.","suggestion":"Name the restored teeth (for example 'teeth 3 and 19')."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"B's why line says only that CPP-ACP is 'not among the treatments the ADA lists'. The ADA 2018 panel actually suggests NOT using 10% CPP-ACP when fluoride, sealants or resin infiltration are accessible (NRT-6), which is the stronger teaching point.","suggestion":"Add: 'the ADA suggests against 10% CPP-ACP paste when fluoride, sealants or resin infiltration are available.'"}
+]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"tags","severity":"low","detail":"The stem gives the risk level, so the item is a pure recall of a table value and doesn't use the case box. Cognitive level 2 is generous.","suggestion":"Tag it cognitive level 1. Or make students derive high risk from the box (sports drinks daily, snacking, mother with recent caries, active white spot lesions) by dropping 'His AAPD caries-risk assessment places him at high risk'."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"C's why line says direct composite veneers remove sound enamel. Direct composite veneers can be placed additively with little or no preparation, so the stated reason is not always true. The stem's 'without drilling' already rules C out.","suggestion":"Rewrite: 'Veneers cover the lesion with an additive, more invasive restoration that usually needs some preparation to avoid overcontour; infiltration masks it micro-invasively.'"},
+{"check":"ambiguity","severity":"low","detail":"'Most effective' rests on one 2022 systematic review that says infiltration 'seems to be' the most effective, with limited RCT evidence.","suggestion":"Consider 'Which micro-invasive treatment best masks these lesions?'"}
+]},
+{"id":"R06","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"The usual protocol for doses over 5 mg/kg also gives oral calcium (milk) while arranging admission. Option C mentions only admission, and A is the only option with milk, which could make a careful student hesitate.","suggestion":"Change C to 'Give milk by mouth and refer him for hospital admission and observation'."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"Naming 'FDA's 2020 amalgam recommendations' in the stem signals that amalgam is out. Testing that FDA advice is the point of the item, so this is acceptable, but recognizing nursing as an FDA risk group is partly handed over.","suggestion":"Optionally say 'Taking into account current FDA and ADA guidance' so students must recall that FDA's advice covers nursing women."}
+]},
+{"id":"R08","verdict":"pass","issues":[]},
+{"id":"R09","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The box spells out the isolation failure in unusual detail (cord with a hemostatic agent fails, retainer can't be seated), which reads as written for the key. It is legitimate stem information, though.","suggestion":"Trim to 'margin 1 mm subgingival; moisture and hemorrhage control are inadequate despite retraction cord; rubber dam can't be placed'."}
+]},
+{"id":"R10","verdict":"pass","issues":[
+{"check":"key","severity":"low","detail":"The key rests on one narrative review (Perdigão 2020) saying roughening sclerotic dentin improves NCCL survival. Clinical meta-analyses are mixed on how much bur roughening adds, so 'best improves survival' is a little strong. No distractor is defensible, so the key stands.","suggestion":"Consider 'which step to its dentin surface is recommended to improve bonding and retention?'"}
+]}
+]

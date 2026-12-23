@@ -1,0 +1,92 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "In an EXCEPT item the 'tempting wrong answer' is a true statement that students mistake for the false one, but the explanation words it as 'The tempting wrong answer is that post preparation weakens the root', which reads as if that statement were false. A student skimming the explanation could come away thinking B is untrue.",
+        "suggestion": "Reword: 'The tempting wrong pick is B: students taught that posts strengthen teeth may doubt that preparing a post space weakens the root, but it does.'"
+      },
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "Options B, C and D follow the source review's sentences closely ('removing tooth tissue to retain a post weakens the remaining structure', 'even adhesively luted posts do not reinforce the root', 'a post serves to retain a core'). D is the source sentence with its negation taken out. These are short factual phrases from a review rather than a prep question, so the risk is small.",
+        "suggestion": "Paraphrase slightly, e.g. D: 'Bonding a fiber post with resin cement strengthens the root'; C: 'The main role of a post is to hold the core in place.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK1 (structure and function) is defensible, but an item about luted posts and post-space preparation also fits FK3 (the science of dental materials and technologies).",
+        "suggestion": "Consider FK3, or FK1 (+FK3)."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option A builds in a reason that is plainly false ('because one year is enough time to heal'), so students can rule it out without weighing surgery as a treatment. Surgery for a lesion that is still there at one year is a real clinical temptation, but this wording weakens it.",
+        "suggestion": "A: 'Apical surgery, since a lesion remains one year after treatment and the crown should not be disturbed.' Keep the why line: healing can take up to four years, and a lesion that is shrinking is not persistent disease."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key (D) is the longest option (71 characters, against 55 to 64 for the others), and it is the only one that names both 'clinical and radiographic'.",
+        "suggestion": "Shorten D to 'Continued review, since healing is incomplete', or lengthen another option to match."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "EN-110 says that by the loose criteria a reduced radiolucency counts as radiographic success, which a student could cite in favor of B (discharge). The why line for B is still correct, because success by the loose criteria does not end follow-up, but the explanation never squares the two.",
+        "suggestion": "Add one clause to the explanation: 'Even where a smaller lesion counts as success by loose criteria, the tooth stays under review until the lesion resolves or the four years end.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "There are only two factors and the key, B, is the worst of the four options on both of them (both marginal ridges lost and heavy forces). Every other option has intact or less-damaged ridges, light forces, or both. Someone with no dental knowledge would still pick 'lost + heavy' over 'intact + light', so the item doesn't show whether a student knows that loss of the proximal walls is the strong indication. The explanation even says 'Tooth 30 has both.'",
+        "suggestion": "Build in a trade-off, so that the key depends on knowing that loss of the marginal ridges (proximal walls) is the strongest factor. Example: A: tooth 20, conservative access, ridges intact, light occlusion; B (key): tooth 13, MOD, both marginal ridges lost, light occlusion; C: tooth 3, conservative access, ridges intact, heavy occlusion; D: tooth 12, one marginal ridge lost, light occlusion. Key on the source's 'Loss of proximal walls is a strong indication', and Reeh's finding that an MOD cuts stiffness far more than an access cavity does. Or keep the current options and lower the tags to match."
+      },
+      {
+        "check": "tags",
+        "severity": "medium",
+        "detail": "Cognitive level 3 and difficulty 2 overstate an item that picks the option worst on every factor. As written it is level 1 to 2 and difficulty 1.",
+        "suggestion": "If the options are rebuilt with a trade-off, cognitive level 2 to 3 and difficulty 2 fit. If not, tag it cognitive level 2, difficulty 1."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Options D (tooth 3) and B (tooth 30) are molars, and much teaching says an endodontically treated molar gets cuspal coverage anyway. 'Strongest indication' is comparative, so the key holds, but a student may be unsure whether tooth type is meant to count.",
+        "suggestion": "Mention tooth type in the explanation (position also counts, per EN-115), or use the same tooth type across the options so that ridge loss is the variable being tested."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for A leans on normal probing and no J-shaped lesion. EN-46 notes that an early fracture may have neither, which the line half admits ('can hide'). The strongest argument against a vertical root fracture is missing: new lesions at both roots, when a vertical root fracture usually involves one root.",
+        "suggestion": "Add to the why line for A: 'and a fracture would not usually produce new lesions at both roots at once.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The box all but states the cause (temporary washed out, orifices exposed, root filling of good length), and C is ruled out word for word by 'good length'. Cognitive level 3 and difficulty 2 are a little high.",
+        "suggestion": "Tag it cognitive level 2, difficulty 1 to 2, or make C harder to rule out (e.g. 'A missed canal in the mesial root' with the box silent on the canal count)."
+      }
+    ]
+  }
+]

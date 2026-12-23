@@ -1,0 +1,92 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A is false under the linear hypothesis in RXP-13. The shorter name “linear model” can also suggest a dose-response curve that is linear above a threshold.",
+        "suggestion": "Refer to “the linear hypothesis used in radiation protection to extrapolate excess cancer risk to low doses.” Spelling out “no threshold” in the stem would disclose A."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "B is supported. The explicit statement about two or more signs comes from RXS-17, whereas the AAOMS excerpts in TMX-9 and TMX-10 identify the signs and discuss predictive value. The cue “Count the proximity signs” could suggest a formal AAOMS scoring rule.",
+        "suggestion": "Ask what the findings suggest without attributing the combination to AAOMS. Use a cue such as “Proximity signs raise concern but cannot predict an individual outcome.”"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "The stem already says lower-exposure views leave the buccolingual position unclear, directly contradicting D. A candidate can eliminate D without interpreting the border break.",
+        "suggestion": "Make D a plausible management alternative, such as “Plan from the panoramic view because it already establishes high risk.” Explain why estimating risk still leaves a planning question unresolved."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem explicitly requires the plan to address caries risk. B is the only option that mentions caries or the obscured contact. A and D address bone and C addresses gingival inflammation. Matching the stated goal to B bypasses both the imaging decision and the periodontal guidance.",
+        "suggestion": "Ask which imaging plan is most appropriate at recall, retaining the historical qualification. Give alternatives that also address the contact, for example using existing films for both assessments, taking a corrected bitewing alone, deferring the corrected bitewing until healing, or adding periodontal periapicals to a corrected bitewing."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B and C use “complete energy transfer” for photoelectric absorption. This fits the absorption convention in RXP-6, but the stem’s reference to the ejected electron could lead students to equate its kinetic energy with the entire photon energy.",
+        "suggestion": "Describe the options in terms of the fraction of incident photon energy lost. Explain that photoelectric absorption consumes the photon and that the photoelectron’s kinetic energy is reduced by the binding energy. D remains correct."
+      }
+    ]
+  }
+]

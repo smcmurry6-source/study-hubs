@@ -1,0 +1,107 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The history explicitly says the needle went in before any solution was injected. C alone names the needle. A, B and D all require exposure to the solution, so a student can select C without recognizing a vasovagal prodrome.",
+        "suggestion": "Keep the timing as clinically useful evidence. Replace D with another cause possible before injection, such as anxiety-induced hyperventilation. Add evidence and a rationale distinguishing the pallor, nausea and rapid recovery on reclining from that alternative."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "high",
+        "detail": "C and the memory cue present minimizing epinephrine and injecting slowly as sufficient precautions with nortriptyline. VC-3 advises avoiding concurrent use where possible and close monitoring if unavoidable because severe prolonged hypertension can occur. The stem establishes only that the dentist wants a vasoconstrictor.",
+        "suggestion": "Ask about the plan if a vasoconstrictor is clinically necessary after considering alternatives. Include close monitoring of blood pressure and pulse with the lowest effective epinephrine dose and slow injection. State the avoidance precaution in the explanation and cue."
+      },
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "A says to stay within the label maximum, which is compatible with the minimal dose in C. Its rationale assumes administration of about 12 cartridges, a quantity A never proposes.",
+        "suggestion": "Make A explicitly use the weight-based lidocaine ceiling as the sole dosing constraint without adjusting for the vasoconstrictor. Explain that the ceiling alone does not address the interaction. If retaining the numerical example, specify 2% lidocaine in 1.7 mL cartridges and label it as an illustration."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D matches the anatomic exception in LA-29. Asking where the bur will elicit sensitivity implies that residual pulpal innervation can be localized to a specific crown surface during preparation.",
+        "suggestion": "Ask which aspect of tooth 14 is least reliably anesthetized by the posterior superior alveolar block alone. Keep the existing options."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue generalizes D to any recent ear infection. LA-53 specifies the middle ear. The cue also loses the mild, controlled asthma context of A.",
+        "suggestion": "Use “Recent middle ear infection may argue against nitrous oxide. Mild, well-controlled asthma alone does not.”"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The later visit at which nitrous oxide is started leaves the status of the recent otitis media in R05 unspecified. This does not change C but leaves the reason for proceeding unclear.",
+        "suggestion": "Begin with “At a later visit, after the middle ear infection has resolved and the dentist has reassessed him, …”"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "R06 and R08 describe nitrous oxide at the restorative visit. “A sedative that depresses the CNS” leaves it unclear whether the case introduces another drug. D follows the general recommendation in LA-25.",
+        "suggestion": "Frame this as a separate hypothetical, for example, “If the dentist planned sedation with midazolam for the restorations, how should the maximum total dose of mepivacaine be calculated according to the AAPD?”"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The rationale for A says it uses a broader meaning of paresthesia, but A specifically requires tingling to distinguish it from numbness. The broader definition in LA-41 does not require tingling either.",
+        "suggestion": "Explain directly that A incorrectly requires tingling. Under the AAPD definition, persistent numbness beyond the expected duration qualifies on its own."
+      }
+    ]
+  }
+]

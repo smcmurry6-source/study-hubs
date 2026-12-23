@@ -1,0 +1,9 @@
+# F2 notes (opath: ULV, PGL, STM), drafted 2026-12-19 to 2026-12-22
+
+- 51 records: ULV-1..21 (ulcers, viral, vesiculobullous, EM/SJS, NSM, syphilis, TB), PGL-1..12 (pigmented and blue look-alikes), STM-1..18 (gingival reactive lesions, HPV lesions, lipoma, neural tumors, MEN2B, vascular). All `verified`; 38 open-access PMC sources, every quote exact.
+- Not duplicated, cited in `see` instead: BX-5/8/11 (biopsy, formalin, NICE 3 weeks), VRL-1..4/7 (HSV, VZV, HPV biology), AV-1, HIV-1, TOB-1, NEO-2/3, GE-1 (drug gingival enlargement), CDN-24 and PPS-10 (epulis fissuratum, inflammatory papillary hyperplasia: no new record written for them).
+- Gaps: no source found that uses the word "Tzanck cells" (ULV-12 says acantholytic rounded keratinocytes; conditions say so). MMP ophthalmology referral is not in the source (ULV-14 conditions). Allopurinol as an SJS culprit not quoted (ULV-18). HIV link of Kaposi sarcoma not quoted (PGL-10 points to HIV-1). Varix, Sturge-Weber bleeding and congenital epulis rest on case reports or narrative reviews; congenital epulis recurrence disagrees between two reports (STM-11 says don't key).
+- Weaker sources (case reports/series, used only where no review was open): ijscr-traumatic-ulcer-2023 (2-week rule), njms-eosinophilic-ulcer-2015, bmcoh-nsm-2020 (4 cases), ejhs-congenital-epulis-2014, jmcr-men2b-2011, jpbs-sws-2012, ejhs-sws-2016, cureus-tongue-lymphangioma-2023, ccd-focal-fibrous-2010.
+- Frequencies carry their study in stem_names (Baesso 2023 n=996; Huang 2020; Zhou 2021; Tamiolakis 2019; Rashid 2019; Alawi 2013 survival 15-40%).
+- Unreadable by the tool (abstract only or blocked): NCBI GeneReviews pages (MEN2, PJS, NF1), Head Neck Pathol "Colors and Textures" issue (PMC6405786), several Springer/Wiley case reports; replaced by the sources above.
+- Skipped by brief: mucocele and ranula (F4).

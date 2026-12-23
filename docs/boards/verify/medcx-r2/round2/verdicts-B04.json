@@ -1,0 +1,116 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "D ('only if needed, at the lowest dose for the shortest time') is the hedged prudent-use answer that is right for almost any drug in any patient, so a student can pick it without knowing the 20- and 30-week label thresholds. The distractors also give themselves away: A ('must be stopped') and B ('not at all') are absolutes, and C ('usual dose') sounds reckless. The content being tested (20 weeks for oligohydramnios, 30 weeks for ductus closure, ultrasound beyond 48 hours) never has to be known.",
+        "suggestion": "Write all four options in the same hedged form so that only the thresholds differ. For example: A 'Avoid it from about 20 weeks; before then, lowest dose for the shortest time'; B (key) 'If needed, lowest dose for the shortest time; avoid it from about 30 weeks'; C 'If needed, lowest dose for the shortest time; avoid it only in the last 4 weeks'; D 'If needed, lowest dose for the shortest time, stopping after 48 hours'. Another option is to ask what the label advises if use goes past 48 hours at 24 weeks."
+      },
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The key rests on the label's 'lowest effective dose and shortest duration' wording, but neither verbatim quote under PG-6 contains it. The quotes cover only the 30-week avoidance and the 48-hour oligohydramnios monitoring. Only the paraphrased claim supports the keyed option.",
+        "suggestion": "Add the label sentence as a verbatim quote: 'If NSAID treatment is necessary between about 20 weeks and 30 weeks gestation, limit NSAID use to the lowest effective dose and shortest duration possible.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "B ('Do not use it at all from about 20 weeks onward') is close to what the OTC Drug Facts label says (do not use at 20 weeks or later unless a doctor directs it). The stem's 'prescription' qualifier is the only thing that separates them, and the explanation never mentions the difference, so a student who knows the OTC label may feel misled.",
+        "suggestion": "Add one line to the explanation or to B's why line saying that the OTC label is stricter (avoid from 20 weeks unless a doctor directs it), while the prescription label allows limited use between 20 and 30 weeks."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation never says that acetaminophen is the usual first-choice analgesic in pregnancy, or that the obstetrician is consulted on pain relievers (PG-4 is cited but not used). It also leaves out definitive treatment of tooth 19 (pulpal therapy or extraction). Students may come away thinking ibuprofen is routine at 24 weeks.",
+        "suggestion": "Add one sentence: definitive treatment of the pulpitis is the priority, acetaminophen is usually the first-line analgesic, and if an NSAID is needed between 20 and 30 weeks the label limits it as described."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item tests recall of a label warning, and the box details (tooth 19, vital signs) play no part in answering it. Cognitive level 2 is generous.",
+        "suggestion": "Tag it cognitive level 1, or make the stem depend on the case (for example, the gestational age deciding the advice)."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The explanation, A's why line and the memory cue all teach 'denosumab for osteoporosis, about 0.3% after 10 years' and 'higher than oral bisphosphonates'. No verbatim quote supports either figure, and MR-3's own condition warns that the per-drug percentages come from risk tables scrambled by PDF extraction and should not be relied on. The cue also sits awkwardly beside the AAOMS headline figure students learn ('osteoporosis <0.05%'): 0.3% is six times that, which can confuse.",
+        "suggestion": "Either add a verified quote for the FREEDOM-extension figure (about 0.3% at 10 years, about 5 per 10,000 patient-years), or drop the per-drug number. In that case, teach the AAOMS contrast (cancer <5% vs osteoporosis <0.05%) and say that denosumab for osteoporosis sits at the upper end of the low-risk range."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation never says why risk differs by indication: cancer dosing is much higher and more frequent (denosumab 120 mg monthly vs 60 mg every 6 months). That is the mechanism a student can use beyond this item.",
+        "suggestion": "Add: 'The difference is mainly dose and frequency: 120 mg every 4 weeks for bone metastases vs 60 mg every 6 months for osteoporosis.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B uses the absolute 'no risk' and is eliminated at once. C ('same drug') and D ('runs for years') are naive. The key says the same thing twice ('far lower; much higher with cancer treatment'), which makes it the most emphatic and slightly the longest option.",
+        "suggestion": "Shorten the key to 'Far lower than with cancer treatment'. Make B less absolute, for example 'Lower, but only because denosumab, unlike bisphosphonates, does not cause MRONJ'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is a recall comparison, and the box (4 years of denosumab, tooth 30) is not needed to answer it. Cognitive level 2 is generous. FK8 (pharmacology) fits at least as well as FK6.",
+        "suggestion": "Tag cognitive level 1, or make the stem use the box (for example, her duration of exposure)."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The stem is anchored to the 2024 ISOO-MASCC-ASCO guideline, but that guideline was not opened: ORN-3 rests on a secondary review. The HOPON result in the explanation has no verbatim quote ('quotes not yet added'). The facts are correct (HOPON found no difference in ORN with prophylactic HBO in mandibles over 50 Gy), but the support is thin for an item that names the guideline in its stem.",
+        "suggestion": "Add a verbatim quote from the 2024 guideline itself on HBO, and one from the HOPON trial (or the review's sentence on it)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "ORN-9, which is cited for this item, says an unrestorable tooth is sometimes kept with root canal treatment (and decoronation) to avoid a high-risk extraction in the field. A well-read student could argue that B (extraction) is not the standard step. 'Cannot be saved' does not rule out root retention as clearly as it could.",
+        "suggestion": "Say 'Tooth 19 is nonrestorable and must be extracted' in the stem, or 'the extraction cannot be avoided'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "high",
+        "detail": "B ('Defer the extraction until his platelets are above 50,000/mm3') is defensible. With platelets set at 47,000, just under the classic cutoff, it is exactly what standard dental texts teach (below 50,000, defer elective surgery and arrange platelet replacement with the physician). It also matches FDA-labeled practice: avatrombopag and lusutrombopag are approved to raise platelets under 50,000 in chronic liver disease before a scheduled procedure. The cirrhosis expert consensus in LIV-3 sets 50,000 as the floor for high-risk procedures and could not agree whether extractions count as high-risk. B's why line ('not by itself a contraindication') rests on a systematic review that pooled thrombocytopenia from all causes, not cirrhosis. The extraction is also elective (no swelling, no bleeding). Students taught the traditional rule are marked wrong for a defensible plan. LIV-3's condition asks that 50,000 be stated in the stem or keyed only as the traditional level; this item instead marks it wrong.",
+        "suggestion": "Take the platelet count out of the gray zone, for example 90,000/mm3, so the item tests the INR point cleanly. Replace B with a clearly wrong option, for example 'Give vitamin K and repeat the INR before extracting' (vitamin K does not correct a cirrhotic INR). Alternatively, keep 47,000 and make the key explicitly include deciding with the physician whether the platelets need raising first."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C is the generic 'consult the physician and be prepared' answer. A and D share one premise (that the INR is a valid guide), so a test-wise student throws both out together and is left with B vs C, then picks the consult option without knowing the cirrhosis-specific content.",
+        "suggestion": "Make the options differ on content rather than on caution. For example, the key could be 'Plan with his physician using his platelet count and clinical status, not his INR, with local hemostatic measures ready', with distractors that all also mention a physician consult but use the wrong lab or the wrong correction (vitamin K, FFP to correct the INR, platelet transfusion to 100,000)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks 'How should these laboratory results guide preoperative planning?', but the key never says how the results are used; it describes a process (consult, have hemostatics ready). Options A, B and D each answer the question as asked, so the key fits the stem worst of the four.",
+        "suggestion": "Change the stem to 'Which is the most appropriate preoperative plan?', or rewrite the key so it states how the labs are read (the INR does not predict bleeding; the platelet count is reviewed with the physician)."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says that under 50,000 'is not itself a contraindication' as settled fact. Its source pooled thrombocytopenia from all causes, and LIV-3 itself says dental extraction has no agreed risk category in cirrhosis. The explanation also never names the 36.3% post-extraction bleeding rate's lesson: extraction is among the riskier procedures in decompensated cirrhosis, which is why local measures matter.",
+        "suggestion": "Soften to 'a count just under 50,000 is a reason to plan with the physician, not an automatic contraindication', and add that extractions bled more often than other procedures in cirrhosis, so local hemostasis (and tranexamic acid) is planned ahead."
+      }
+    ]
+  }
+]

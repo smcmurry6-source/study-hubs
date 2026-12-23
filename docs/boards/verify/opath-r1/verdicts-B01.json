@@ -1,0 +1,163 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The photograph does not visibly match the box. The box says the only restoration is an amalgam on the chewing and cheek surfaces of tooth 30 with intact margins. No clear amalgam of that description is visible: the lower molar in view shows a yellow-brown, defective-looking area, and the upper molars show dark areas that could be read as restorations or caries. A student using the photo could doubt the box, and R02 and R04 depend on it.",
+    "suggestion": "Check the full-resolution image. Crop or mask it to the cheek mucosa, choose a photo whose teeth agree with the history, or revise the restorative history so it matches."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box states that the changes do not rub off and do not fade on stretching, which removes B and C without reading the photograph. The tongue finding also describes 'fine white lines'.",
+    "suggestion": "Acceptable for difficulty 1. If more challenge is wanted, drop 'fine white lines' from the tongue finding or replace one distractor with white sponge nevus or lupus lesion."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option that mentions the absence of a restoration, which echoes the stem's 'contact reaction' and makes it easy to pick.",
+    "suggestion": "Trim D to 'The left cheek shows the same changes'; the box already says only tooth 30 is restored."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "R02 has already established that the amalgam is not the cause, so B is eliminated by the earlier item. Clindamycin (D) and valacyclovir (C) are weak, leaving A as the only plausible choice.",
+    "suggestion": "Replace B and D with closer alternatives, for example a systemic corticosteroid taper as first treatment, or a topical calcineurin inhibitor."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue presents an antifungal as automatic. No Candida finding is in the box, and concurrent antifungal use is commonly described as for superinfection or prevention rather than required in every case.",
+    "suggestion": "Say in the explanation that the antifungal treats or prevents Candida overgrowth during topical steroid use."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A and B carry opposing reasons ('given a small cancer risk' and 'carry no cancer risk'), which steers the student to one of the pair. C ('every day for life') is easy to discard.",
+    "suggestion": "Remove the reasons from A and B, for example 'Yearly mouth examinations without drugs' and 'Discharge to routine care, returning only if soreness recurs'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The plan does not mention that she should return sooner if soreness, erosions or a new plaque appears, although erosive disease and tongue involvement are cited risk factors.",
+    "suggestion": "Add return precautions to the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation and why B say chronic hyperplastic candidiasis is excluded by a negative smear and 2 weeks of nystatin ('it needs Candida in the patch and should clear with an antifungal'; 'infection ... ruled out'). A surface smear can miss hyphae within the keratin, and a short course of topical nystatin often fails to clear hyperplastic candidiasis. It is excluded by biopsy with a fungal stain. This teaches a false rule-out. The key remains right as the provisional clinical name.",
+    "suggestion": "Say that the smear and failed nystatin make candidiasis unlikely, so leukoplakia is the provisional clinical name and biopsy (with fungal stain) is still needed. Change 'ruled out' in why A to 'not supported'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box supplies one tailored negative for each distractor (nystatin and smear, no fading on stretching, nothing touching the area), so the key can be reached by elimination without the photograph.",
+    "suggestion": "Acceptable for a diagnosis-of-exclusion item; consider folding some negatives into less pointed wording."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem asks for the 'full range' and the key B contains both A and C entirely. A test-wise student picks the broadest believable range (B over A and C; D is extreme) without knowing what leukoplakia can show.",
+    "suggestion": "Use options that do not nest, for example: only hyperkeratosis, because it is flat and painless; always some grade of dysplasia; anything from hyperkeratosis to early invasive carcinoma; carcinoma in nearly every case. Change the stem to 'Which best describes what microscopy could show?'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem is built to remove the cytology exception ('will accept any test', surgeon in the building), and A is the only option that goes straight to tissue. C's 6-month delay is easy to discard.",
+    "suggestion": "Shorten C's interval to 3 months and trim the stem's setup if desired."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The memory cue says 'put out the cigarette before anything else', and the explanation says management 'starts with stopping the cause'. In the same case R08 keys biopsy now. A student could learn to delay biopsy until the patient quits.",
+    "suggestion": "Change the cue to something like 'What he can do: quit smoking. It never replaces or delays the biopsy', and state that cessation counseling runs alongside biopsy."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A and B are weak, and D is the only option that addresses a risk factor in the box, so the item is very easy.",
+    "suggestion": "Consider 'Stop drinking the weekend beers but keep smoking' or 'Switch to smokeless tobacco' as closer distractors."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The cited record supports stopping the cause first but does not itself state that tobacco is a leading cause of leukoplakia.",
+    "suggestion": "Add a fact record for tobacco as a risk factor."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A, B and D all describe a patch that is essentially unchanged and soft, and C is the only one that adds a warning sign. The photograph already shows a finely wrinkled white surface, so D is nearly the same as B. The answer is evident without knowing the homogeneous/non-homogeneous classification.",
+    "suggestion": "Make the distractors real changes that sound worrying but carry less risk or are non-discriminating, and remove the B/D overlap, for example: larger area but still evenly white; a thicker but smooth, uniform white surface; extension to the other side as the same thin white patch."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The photograph already has red mucosa next to and indenting the white patch, although the box says there are no other red changes. 'Speckled red areas within the white' and 'the same outline ... that the photograph shows' may be hard to separate.",
+    "suggestion": "State in the box that the patch is evenly white and the surrounding mucosa is normal."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D and the explanation call the wrinkled patch 'thin', but option D says only 'soft and evenly white'. The item also imagines a later visit without any biopsy result, although R08 keys biopsy now.",
+    "suggestion": "Add 'thin' to D if it is kept, and word the stem 'Biopsy shows no dysplasia. Which change at a later visit...'."
+   }
+  ]
+ }
+]

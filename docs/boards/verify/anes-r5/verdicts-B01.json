@@ -1,0 +1,25 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B and C are the same drug and concentration and differ only in the qualifier, so a test-wise student narrows to the B/C pair, and C's 'keeping the total epinephrine to a minimum' reads as the generic cautious choice. A content-free guess still has to beat A ('so that she receives no epinephrine' also sounds cautious), so this does not give the item away. The key itself holds: a tricyclic calls for minimal epinephrine and slow injection, levonordefrin is enhanced too, and the interaction is with the vasoconstrictor, not with lidocaine.",
+        "suggestion": "Optional: break the pair by making B a different product at the weight-based maximum (e.g., 'Articaine with epinephrine 1:200,000, up to the label maximum for her weight'). That keeps B wrong for the same reason (the weight maximum limits the anesthetic, not the epinephrine) without two near-twin options."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Case-set order: every option is an amide, and the key goes ahead with lidocaine, so R01 tells students that her reported 'Novocaine' allergy does not rule out an amide anesthetic. If another item in this case set asks what that allergy means or which anesthetic is safe given it, R01 gives that item away when shown first.",
+        "suggestion": "If the case set has an item on the reported allergy, put it before R01 (or have the case-set player show that item first)."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  }
+]

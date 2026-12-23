@@ -1,0 +1,91 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The shared findings place the swelling on the 'labial gingiva over the apex' of tooth 8. At the level of a maxillary central incisor apex, the labial surface is usually alveolar mucosa beyond the mucogingival junction. The distinction also matters for R05 option C, which specifies marginal gingiva.",
+          "suggestion": "Use 'localized fluctuant swelling of the labial vestibule over the apex of tooth 8' in the findings. Keep the patient's wording in the chief complaint."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0107",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A is the best treatment offered. The stem leaves same-visit access to debridement and drainage implicit, although access matters when evaluating the antibiotic in C. C still inappropriately waits for swelling to resolve.",
+          "suggestion": "Add “You can provide definitive conservative dental treatment today” to make the access assumption explicit."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation calls option D 'the reflex for any swelling.' This generalizes about learners and repeats the preceding discussion of delayed treatment.",
+          "suggestion": "Delete the last sentence. The explanation and the rationale for D already explain why prompt source control matters."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0172",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0110",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

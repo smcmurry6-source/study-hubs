@@ -1,0 +1,99 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation for B and C describes the criteria for symptomatic apical periodontitis. EN-8 describes normal apical tissues, but the cited set lacks the positive criteria for the competing diagnosis.",
+        "suggestion": "Add EN-14, printed under R07, for the biting, percussion and palpation criteria."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "high",
+        "detail": "The memory cue includes root canal treatment as a way to keep tooth 19 vital. Conventional root canal treatment removes the radicular pulp. Only C among these choices meets the patient's goal and the stated guideline criteria.",
+        "suggestion": "Use 'With spontaneous pain, full pulpotomy can preserve vital radicular pulp if the tissue is suitable and bleeding can be controlled.' Keep root canal treatment in the explanation as an alternative that sacrifices pulp vitality."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The reason for excluding B assumes that the radiograph establishes an existing pulp exposure. The box gives no operative confirmation. EN-53 defines indirect capping and explicitly cautions against using that definition to select treatment.",
+        "suggestion": "Explain that the ESE options for spontaneous pain in EN-100 are full pulpotomy or root canal treatment. Indirect capping is outside those options. Avoid inferring an open exposure from the radiograph alone."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "high",
+        "detail": "The cue equates negative cold or electric testing against responsive controls with necrosis. The C rationale also omits the apical evidence, and D says a vital inflamed pulp must respond. As EN-26 and EN-34 caution, calcification after trauma can suppress sensibility responses despite retained vitality. Normal control responses do not exclude this problem in tooth 8.",
+        "suggestion": "Base C and the cue on absent responses to both tests plus the apical radiolucency and fluctuant swelling. Describe a lingering response as typical of D and explain that this combination of findings strongly favors an infected necrotic pulp."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "B asserts a usually normal cold response in asymptomatic irreversible pulpitis. None of the four listed records describes that diagnosis.",
+        "suggestion": "Cite a record on asymptomatic irreversible pulpitis or focus B on why the combined sensibility and apical findings favor necrosis."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D correctly addresses prescribing, but the explanation leaves the plan for obtaining source control implicit when immediate care is unavailable.",
+        "suggestion": "Add that the patient still needs urgent referral for definitive treatment and should not wait for the antibiotic course to end."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The B rationale says 'what no route reaches is the inside of the necrotic canal.' EN-20 addresses delivery through the bloodstream in advanced necrosis. Direct intracanal delivery is possible, so the claim about every route is too broad.",
+        "suggestion": "Explain that oral and intravenous antibiotics reach perfused periapical tissues, but neither reliably delivers therapeutic concentrations into an avascular necrotic pulp. Keep D and the cue specific to systemic therapy."
+      }
+    ]
+  }
+]

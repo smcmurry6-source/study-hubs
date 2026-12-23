@@ -1,0 +1,262 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0175",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0109",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The cue 'Never a child' contradicts the explanation for B and the narrow emergency exception in COM-13. The explanation also omits the qualified interpreter's subsequent confirmation or supplementation.",
+          "suggestion": "Use 'For this routine discussion, offer a qualified interpreter at no charge.' Explain that a minor can bridge an imminent safety or welfare emergency only while a qualified interpreter is sought and none is immediately available. The arriving interpreter must confirm or supplement the exchange."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "A is the required offer, but 'who should interpret' and D leave open whether she voluntarily chose to arrange her own qualified interpreter. The D rationale addresses requiring her to do so. COM-12 expressly permits declining assistance.",
+          "suggestion": "Ask 'What interpretation service must this practice offer for the extraction discussion?' Rephrase D as 'A referral to a qualified interpreter she must arrange and pay for.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The memory cue says “Never a child,” contradicting the narrow emergency exception correctly described for B. COM-13 permits temporary reliance on a minor during an imminent threat if no qualified interpreter is immediately available.",
+          "suggestion": "Use “For this extraction discussion, offer a qualified interpreter at no charge.” If teaching the emergency exception, add that the qualified interpreter must then confirm or supplement the initial communication."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D is the required offer. C describes a private arrangement without saying the practice requires it. Under COM-12 and COM-13 the patient may decline the service, and the practice cannot require her to supply or pay for it.",
+          "suggestion": "Ask “Which interpretation arrangement must the practice offer under Section 1557?”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0174",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A, B and D each paraphrase something explicitly covered in the stem. C is the only unmentioned question. A reader can identify it by elimination without knowing which disclosures informed consent requires.",
+          "suggestion": "Keep C and replace at least one already-answered question with an unanswered question outside the required clinical disclosure, such as “How long have you been performing extractions?” Update its rationale to distinguish a reasonable patient question from a required disclosure element."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the longest response and the only one to mention a specific consequence of the tooth decision.",
+          "suggestion": "Shorten C to 'Ask her to explain in her own words why removal matters.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the longest option and the only one that names a specific clinical consequence to discuss.",
+          "suggestion": "Shorten A to “Ask her to explain in her own words why removal is recommended.”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0112",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "C and the cue shorten the fourth ability to 'choose.' ICR-13 requires the ability to communicate a choice. Making an internal choice and expressing it are distinct, especially in a case involving language access. The explanation already states the criterion accurately.",
+          "suggestion": "Use 'Her ability to understand, appreciate, reason and express a choice' in C and 'express a choice' in the cue."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "C and the memory cue reduce the fourth ability to “choose.” ICR-13, the explanation and the rationale for C specify communicating a choice. Making a choice internally and being able to express it are distinct.",
+          "suggestion": "Use “Her ability to understand, appreciate, reason and communicate a choice” in C and retain “communicate a choice” in the cue."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A 'full discussion' would already cover the consequences of no treatment, as R03 specifies. B still uniquely addresses documentation, but its first action sounds like an omitted disclosure.",
+          "suggestion": "Start B with 'Review the consequences of declining treatment' and retain the documentation step."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "“After a full discussion” and the earlier discussion of no treatment in R03 suggest that the consequences in B have already been explained. B remains best because documentation is still needed.",
+          "suggestion": "Phrase B as “Review the consequences of refusing care and document her refusal.”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0101",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "A says to present the discussion and document the call without explicitly obtaining the mother's authorization. The stem asks about valid permission for surgery today. ICR-18 describes a telephone option, while ICR-5 in this case set notes that written-consent requirements vary by state. The cue makes telephone documentation sound sufficient everywhere.",
+          "suggestion": "Specify that applicable law permits documented telephone consent for this extraction. Write A as 'Call her mother, discuss the extraction fully, obtain her consent and document it.' Keep witness confirmation advisable in the cue."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The shared chief complaint for R07 through R10 quotes the grandmother despite the 15-year-old being able to describe her symptoms.",
+          "suggestion": "Use the patient's words, for example 'My lower left back tooth has been killing me for four days.' Keep the grandmother's role in the history."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "A is the best route under ICR-18, but the stem asks what obtains valid permission for extraction today. A ends with documenting a discussion and never says the mother agrees. It also assumes a charted phone call suffices where the dentist practices. ICR-5 in R02 explains that written consent requirements vary by state.",
+          "suggestion": "Specify that the jurisdiction permits documented telephone consent for this procedure. Revise A to 'Discuss the extraction fully with her mother by phone and document her express permission.' Retain the witness recommendation in the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0102",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "B correctly identifies the defect in blanket consent, but 'one procedure, one discussion, one form' teaches a separate written form is always necessary. ICR-6 recommends specificity and ICR-5 allows documented oral discussion in some states. Neither establishes a one-form-per-procedure rule.",
+          "suggestion": "Replace the cue with 'Discuss and document the specific procedure. A blanket signature alone is insufficient.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The memory cue for D says 'one procedure, one discussion, one form.' It implies a separate form is always required for each procedure. ICR-6 recommends procedure-specific wording, and ICR-5 explicitly allows documentation of an oral discussion in some states. The cue contradicts the explanation and can confuse students applying R01.",
+          "suggestion": "Replace the cue with 'Discuss the specific procedure and document the decision. A blanket signature alone falls short.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The feedback for B opens with 'Right answer, wrong reason' even though the proposed 12-month expiration makes B incorrect.",
+          "suggestion": "Say 'The form is inadequate, but AAPD gives no 12-month expiration rule. The problem is the blanket wording.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A fits the custody facts, but the explanation and cue generalize the rule to all minors and parents without accounting for legally authorized exceptions or limits on parental authority.",
+          "suggestion": "Anchor the cue and D rationale to this case, for example 'Seek her assent. Obtain consent from her mother, who holds sole legal custody.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C fits this patient, but the explanation, B feedback and memory cue generalize the parental permission requirement to all minors. Some minors, including legally emancipated adolescents, can consent to their own dental care under applicable law.",
+          "suggestion": "Anchor the explanation and cue to this case, for example, 'Seek her assent. Her mother gives legal permission here.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0173",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

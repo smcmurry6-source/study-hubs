@@ -1,0 +1,452 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "physio",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-physio-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D is unique because of FAD synthesis. Eggs and milk are also riboflavin sources, so the diet does little to support an actual B2 deficiency in this patient.",
+          "suggestion": "Keep the conditional stem. Add that the fissures alone do not establish deficiency and that the FAD association identifies D."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0108",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "R04 has only A–C. B is correct, but the three major gland types exhaust the eligible answers, so adding a minor gland as D would give students an easy elimination.",
+          "suggestion": "Ask students to identify two samples in order, one watery with amylase and the other the thickest with the least starch digestion. Use A parotid/submandibular, B parotid/sublingual, C submandibular/sublingual, D sublingual/parotid. Update the explanations for each pair."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "A is correct, but the item has only three options (A–C). SFL-1 confirms these exhaust the major gland types, so a fourth gland outside this set would be ruled out by the stem.",
+          "suggestion": "Ask which pair describes sublingual saliva compared with parotid saliva. Use A, higher viscosity and lower amylase activity, B, higher viscosity and higher activity, C, lower viscosity and lower activity, and D, lower viscosity and higher activity. Update the explanation and four rationales using SFL-2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B is the expected fasting response, but a slight glucose decrease within the normal range need not trigger a measurable glucagon rise. The comparison point for more and less is implicit.",
+          "suggestion": "Ask how insulin and glucagon secretion change from baseline as fasting glucose falls into the hypoglycemic range."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A–D label the gas variable as CO₂, which can also denote total CO₂ on a chemistry panel. D is correct for arterial partial pressure.",
+          "suggestion": "Use PaCO₂ consistently in the four options to specify the arterial blood gas measurement."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A correctly predicts the immediate response, but the options label the respiratory variable simply CO₂, which can also refer to total CO₂ on a chemistry panel.",
+          "suggestion": "Specify arterial CO₂ partial pressure (PaCO₂) in the stem and use PaCO₂ in A–D."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0114",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Complete loss of the proton gradient is an extreme condition for muscle that still functions during meals. The biopsy wording leaves open whether this is a laboratory manipulation or the patient's baseline state. B holds for the stated experiment.",
+          "suggestion": "Specify that investigators induce the leak in mitochondria isolated from the biopsy."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0111",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "In a reviewable case set, R06 supplies a strong clue to R04 D. Of the four proposed defects, only D describes altered production of an organic matrix component. The other options concern water binding, mineral deposition and recoil. Naming low organic matrix production as the model for this girl's fractures effectively singles out D.",
+          "suggestion": "Move R06 to a separate bone culture experiment unconnected to the girl. State that production of normal organic matrix is reduced while mineral availability is adequate. Keep B as the key."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The model attributes fragility to low matrix production, then asks what restoring production would do. This points to 'less brittle' in C and D before the student considers how matrix affects bone. If the set is visible together, the stated production defect despite adequate mineral also points back to R05 C over A.",
+          "suggestion": "Ask about normal tissue without supplying a proposed defect for the girl. For example, 'Which cells deposit the organic matrix of new bone, and how does that matrix affect brittleness at a given mineral content?' Update the rationale to explain the role of collagen without referring to restoration."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "In 'when ATP binds to it,' the pronoun could refer to actin or to the myosin head. C is correct for ATP binding to myosin.",
+          "suggestion": "Use 'A masseter myosin head is attached to actin. What happens first when ATP binds to the myosin head?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0136",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0133",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B combines the most frequent first percentage (25% in B and C) with the most frequent second percentage (0% in A, B and D). This gives a test-wise guesser an advantage.",
+          "suggestion": "For a balanced set, use the four combinations of 25% or 50% for the first couple and 0% or 25% for the second. Update the corresponding explanations."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B combines the most frequent first value (25% in B and C) and second value (0% in A, B and D). A student can pick B by matching the repeated numbers without doing either cross.",
+          "suggestion": "Change A to 50% and 25% and revise its rationale to address confusing carrier risk with disease risk in the first couple and assuming two carriers in the second. This balances both columns."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0123",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0129",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The question asks for direct recall of the NAD precursor. The partial denture and intact base have no bearing on the vitamin or the potential deficiency signs.",
+          "suggestion": "Trim the denture details and keep the rash and gingival findings as context for the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0132",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation for C repeats A without addressing why a student might select the trigeminal nerve. Some salivary fibers do travel with trigeminal branches farther along their course.",
+          "suggestion": "With an anatomy citation, explain that salivary fibers join trigeminal branches peripherally and that the hypoglossal nerve supplies tongue muscles. Keep the stem’s brainstem qualifier."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0134",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "C is correct for two generations. The parallel phrases ‘each daughter’ and ‘each son’ can sound like siblings, especially after the mention of the patient’s unaffected partner. B would describe transmission of the familial variant to the patient’s own daughters and sons through her.",
+          "suggestion": "Ask ‘What is the probability that the patient’s father transmits the variant to each of his daughters and that the patient transmits it to each of her sons, respectively?’ Use the same explicit relationships in the explanation for C."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C is clear from the affected father's identity, but the stem switches generations between 'each daughter' and 'each son' without explicitly naming whose daughters and sons are being compared.",
+          "suggestion": "Ask for the transmission probabilities from the patient's father to each of his daughters and from the patient to each of her sons, respectively."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0126",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The level 3 tag may overstate the reasoning required. Recognizing the familiar association between tubular creatinine secretion and higher clearance selects D without using the study definition or calculating a clearance.",
+          "suggestion": "Consider cognitive level 2, or provide measured excretion rates and plasma concentrations for students to interpret if level 3 is intended."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "C can be selected by recalling that creatinine is secreted and inulin is not. The student need not use the clearance definition or analyze study data to answer, so cognitive level 3 seems high.",
+          "suggestion": "Use cognitive level 2 or provide measured excretion rates and plasma concentrations for interpretation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

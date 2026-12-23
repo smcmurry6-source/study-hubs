@@ -1,0 +1,34 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D says neither measurement addresses the structural effects of deep caries. The position of the alveolar crest relative to the caries margin can inform restorability, although it cannot establish restorability on its own. B remains the best pair.",
+        "suggestion": "For D, say that these measurements help assess periodontal support and margin placement but cannot establish restorability or determine pulpal status."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  }
+]

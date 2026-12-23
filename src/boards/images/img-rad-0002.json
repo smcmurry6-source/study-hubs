@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0002",
+  "file": "img-rad-0002.webp",
+  "kind": "radiograph",
+  "label": "Bitewing radiograph",
+  "alt": "Upper and lower posterior crowns. Between the two upper premolars, a dark wedge extends inward from the edge of the premolar on the right, just above the contact in the image. Bright material fills parts of the upper and lower molars on the left.",
+  "shows": "Proximal caries on the distal surface of the maxillary right first premolar (FDI 14, Universal 5). The authors report visible cavitation after cleaning in panel b. The bitewing alone does not establish cavitation.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13099902/",
+  "figure": "Figure 9a, preoperative bitewing, Frontiers in Dental Medicine, p. 11 (doi:10.3389/fdmed.2026.1739208).",
+  "title": "Bioactive and Ion-releasing materials in minimum intervention dentistry: a clinical pathway from prevention to restorative treatment",
+  "author": "Tassery H, Sauro S, Slimani A.",
+  "date": "2026",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Extracted the original figure from the article PDF and cropped to panel a, excluding the panel letter and other panels. No resizing. Exported as WebP at quality 85.",
+  "credit": "Tassery H et al., CC BY 4.0",
+  "sha256": "1fe36d8bd6d370402aa186ab622040d85633f78a2f4dcf31a5061d2cae65c279",
+  "width": 580,
+  "height": 468
+}

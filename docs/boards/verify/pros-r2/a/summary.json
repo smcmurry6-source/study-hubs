@@ -1,0 +1,1184 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box describes only the buccal shelves with evaluative words ('broad, firm'), which points at A without the content.",
+          "suggestion": "Describe the buccal shelves neutrally or give comparable descriptors for the crest and retromolar pads."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C's why line is circular ('misses selective-pressure teaching: ... the loaded area is the buccal shelf') and doesn't say why the crest is relieved (thin cancellous bone, resorbs under load; many texts call it a secondary area).",
+          "suggestion": "Say the crest is relieved/secondary because it is cancellous and resorbs under load."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (posterolateral slopes of the hard palate) is an internal support area, not a candidate location for a posterior border; few students would pick it.",
+          "suggestion": "Replace B with a real alternative such as 'At the fovea palatinae regardless of the vibrating line' or '5 mm behind the vibrating line onto the soft palate' (if C is reworded)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box mentions the hamular notches and soft-palate movement on 'ah', and only the key names both the vibrating line and the hamular notches; A is also the most specific option.",
+          "suggestion": "Mention hamular notches in a distractor too (D already does partly), or trim the box cue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Rest-minus-freeway is one of several methods; 'should be set' implies a single right method.",
+          "suggestion": "Phrase as 'Using the physiologic rest method, which OVD...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "CDN-15's claim says 'labial surface' of the central incisors is 8-10 mm in front of the papilla, while the quote (and the item) say 'incisal edges'.",
+          "suggestion": "Align the fact record's claim with the quoted source (incisal edges)."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The item uses nothing from the case box; it is a free-standing recall question in a case set.",
+          "suggestion": "Acceptable; optionally tie to the box (e.g. mention his papilla is identifiable on the cast)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D are a mirrored pair (too long / too short), which signals the key is one of them.",
+          "suggestion": "Replace D with another plausible cause, e.g. 'The maxillary anterior teeth are set too far labially' (which the cited fact says distorts 'f'), and keep the too-short rule in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0101",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "Only three options (A-C); the house style requires four. Newton has only three types, so the item format can't reach four as written.",
+          "suggestion": "Add a fourth plausible option such as 'Inflammatory papillary hyperplasia not related to the denture' or 'Chronic hyperplastic candidiasis', or recast the stem (e.g. 'Which finding places her lesion in Newton type II?') with four findings as options."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box wording 'smooth, diffuse ... entire palatal mucosa ... matching the denture's outline' restates the type II definition almost verbatim.",
+          "suggestion": "Describe it less definitionally, e.g. 'bright red, smooth palate under the denture, sharply limited to the denture's outline'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Nystatin oral suspension contains sucrose, relevant in a patient with type 2 diabetes; the plan also omits disinfecting/remaking the ill-fitting, cracked denture (identical across options, so not key-changing).",
+          "suggestion": "In the explanation, mention applying nystatin ointment/cream to the denture intaglio or using a sugar-free form, and that the dentures are soaked and later replaced."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and B are mirrored opposites; the box line 'also with both dentures held seated' exists only to rule out D.",
+          "suggestion": "Acceptable; optionally make D a different plausible cause (e.g. anterior teeth set too far labially)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Old dentures over a resorbed ridge usually lose OVD; the explanation doesn't account for why hers is too great.",
+          "suggestion": "Add that the mandibular reline 3 years ago at another office likely opened the vertical dimension."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0104",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, B and D all start with or amount to 'Keep both dentures'; C is the lone option that changes course, so a test-wise student picks the odd one out without knowing the ACP red flags.",
+          "suggestion": "Vary the distractors, e.g. A 'Reline both dentures chairside and recall in 6 months', B 'Switch to a once-daily zinc-free adhesive', D 'Repair the crack and reline the maxillary denture'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Her active denture stomatitis must be treated (and the tissues allowed to recover) before final impressions for new dentures; the explanation doesn't say so.",
+          "suggestion": "Add one line: treat the stomatitis and condition the tissues before impressions for replacements."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Her type 2 diabetes (and metformin-related B12 deficiency) are competing causes of neuropathy; the explanation could acknowledge them so B's role is clear.",
+          "suggestion": "Note in the explanation that diabetes and metformin can also cause neuropathy, which is why the physician evaluates, but the cream still stops."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0116",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Asking which option 'best preserves the tooth structure of teeth 29 and 31' is close to common sense: only one option leaves both neighbors untouched, so the item tests little beyond reading. The survival preamble in the stem is not needed to answer.",
+          "suggestion": "Accept as an easy (difficulty 1) item, or make it harder: ask for the best fixed option overall, given sound neighbors, ridge width, 8 mm interarch space and a canal 13 mm down, so the student has to weigh the case."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'FPD' abbreviation in A, C, D, while the cited sources use 'FDP'. Use one term consistently.",
+          "suggestion": "Spell out 'fixed partial denture' once or use one abbreviation across the batch."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The AAOMR also advised against cross-sectional imaging when the clinical exam and conventional films already show enough bone and the boundaries. This box (wide ridge, canal about 13 mm down on the panoramic) comes close to that, so a careful student might hesitate. The stem's 'according to the ACP position statement' keeps A keyable.",
+          "suggestion": "Optionally add 'for the site assessment before placement' in the stem, or note in the explanation that the AAOMR exception exists but the general recommendation is cross-sectional imaging."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0118",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Doesn't mention that twist drills often cut up to about 1 mm deeper than the implant's stated length, which is part of why the margin exists. A student who remembers that might defend 10 mm (B).",
+          "suggestion": "Add one clause to the explanation: the 2 mm margin already allows for drill overpreparation, so available bone minus 2 mm is the conventional maximum."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is high for applying a single subtraction rule.",
+          "suggestion": "Tag cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A's why line brings in periodontitis and peri-implantitis, which have nothing to do with a vertical root fracture. It reads as off-topic. Some data also tie implant sites of failed endodontically treated teeth to higher failure, which the why line doesn't address.",
+          "suggestion": "Rewrite A: 'A healed socket with no retained root fragments is not a pooled risk factor; the cause of tooth loss here (a fracture) was not shown to raise failure.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'In meta-analysis evidence' is awkward phrasing.",
+          "suggestion": "'According to meta-analyses, which part of his history is significantly associated with a higher risk of implant failure?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key B gives two reasons and is the only option that ties its reason to the stem's word 'margin' ('no cement left at the margin'). Three of the four options are cement-retained, so the odd one out is the key.",
+          "suggestion": "Make one distractor screw-retained with a wrong reason (e.g., 'Screw-retained, because it gives better esthetics than cementation'), so retention type alone doesn't give the answer."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option B doesn't say where the rest goes. Classic RPI teaching puts the rest mesially, and the cited fact records that this isn't stated in the sources. The distractors name distal and mesial rests explicitly, so B's silence stands out.",
+          "suggestion": "Write B as 'Mesial rest, distal proximal plate and an I-bar in the midfacial undercut', and add one line to the explanation on why the rest goes mesially."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and D are exact opposites ('same side' vs 'opposite side' of the fulcrum line), which narrows the choice to those two for a test-wise student.",
+          "suggestion": "Change one of them, e.g. B to 'On the distal end of each extension base, over the retromolar pad', so they aren't a mirror pair."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RPD-5's own conditions say to key placement only as 'on the opposite side of the fulcrum line'. The item does this. No problem, just confirmed.",
+          "suggestion": "None."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0114",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem ('Given the space measured below her anterior teeth') tells the student that space decides the answer, and B is the only option whose reason is about space being short. A student can pick B without knowing the roughly 8 mm threshold.",
+          "suggestion": "Make the stem neutral ('Which mandibular major connector is the best choice for her framework?') and give the distractors space-based reasons too, e.g. A: 'Lingual bar, because 6 mm is enough room for a bar' and C: 'Sublingual bar, because the floor of the mouth is shallow'. Then the student has to know the threshold."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and D both key a lingual bar, so a test-wise student can drop both as a pair.",
+          "suggestion": "Swap one of them for a different connector, such as a sublingual bar or a Kennedy (continuous) bar alone."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The 8 mm figure rests on RPD-15, marked partial (only a study inclusion criterion). Keying it as 'about 8 mm' follows the record's conditions. RPD-5, cited here, isn't used by this item.",
+          "suggestion": "Keep 'about'; drop the RPD-5 citation from this item."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The altered cast is classic teaching and the INBDE-expected answer, but clinical comparisons (e.g., altered cast vs one-piece cast outcomes) found little or no difference. 'Should' slightly overstates the evidence, and C is not clinically indefensible, especially if the master impression already recorded the ridges in function.",
+          "suggestion": "In the explanation, attribute the recommendation ('Prosthodontic glossary and reviews recommend...') and note that the evidence for better outcomes is limited. Or state in the stem that the master cast came from an alginate anatomic impression."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0126",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem announces that the gap is 'far wider than McLean's widely cited limit', which points straight at the consequences of a marginal gap (option A). It also asks for a measurement that can't be made with an explorer. The 120 µm figure is trivia here: it adds nothing to the diagnosis.",
+          "suggestion": "Drop the McLean clause and let the box findings (explorer drops in, soft dentin, radiolucency under the margin) carry the diagnosis, e.g. 'What most likely explains the findings at the distal margin of tooth 12?'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B's 'why' line rests partly on 'the box records no dry mouth', but amlodipine and metoprolol are both linked to xerostomia. The stronger reason is that the lesion is confined to the open margin.",
+          "suggestion": "Lead B's why line with the site argument (the lesion is confined to the open margin, not spread across exposed roots); keep the no-dry-mouth point second."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0127",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "An 'esthetic try-in scheduled for the next day' after the final impression is not a realistic timeline: a lab can't return a crown in one day. The detail exists only to eliminate ferric sulfate (D), so students may be confused about what is being tried in.",
+          "suggestion": "Make the next-day event plausible, e.g. 'he gives a client presentation tomorrow and the provisional crown will be evaluated for esthetics at that time' or 'the provisional's esthetics will be checked at a visit tomorrow', or simply say the margin is in his smile line and gingival staining must be avoided."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation cites 'a 2016 review' by year. That reads as source-tracking rather than teaching. 'Contraindicated with beta-blockers' is one review's absolute statement, and metoprolol is cardioselective.",
+          "suggestion": "Say 'epinephrine cord is avoided in uncontrolled hypertension and in patients taking beta-blockers' without naming the review's year."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0128",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem says the sulcus was rinsed, and the rationale uses that rinse to rule out hemostatic residue (A). It never explains why the same rinse would not also remove latex contamination (B). R02 established that an aluminum chloride cord was used, so A is a live alternative, and the item relies on an unstated asymmetry: water does not reliably remove the sulfur contamination from latex, while it does remove aluminum chloride.",
+          "suggestion": "State in the explanation and in B's why line that rinsing with water does not reliably remove the latex contamination (it needs cleaning, e.g. with hydrogen peroxide or chlorhexidine, per a cited source), or remove the cord or hemostatic from the scenario."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "IMR-5's own conditions note that the cited 2011 study found no inhibition from cords handled with latex gloves under clinical-like conditions, which is close to this scenario (the gloves touched while the cord was removed). The cited source only partly supports the key's mechanism.",
+          "suggestion": "Emphasize direct glove contact with the prepared tooth surface (already in the stem). Add a source showing direct latex contact with the preparation inhibits PVS, or soften the explanation to 'the most commonly accepted cause'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0129",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (translucency) is easy to eliminate because it is not a Munsell dimension. The stem's lighting and moisture details are padding that the question never uses.",
+          "suggestion": "Optionally replace D with a more tempting order distractor, or trim the stem to the question."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0130",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B's 'shared equally' is an extreme qualifier that makes it easy to eliminate.",
+          "suggestion": "Reword B as 'The technician's, after confirming with the dentist by phone' to make it more tempting."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation doesn't mention that forced eruption usually needs a supracrestal fiberotomy, or minor gingival recontouring afterward, and a stabilization period. A student may think forced eruption alone finishes the job.",
+          "suggestion": "Add a clause: 'with a fiberotomy and a retention period, so bone and gingiva are not pulled coronally with the root'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0122",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls retention 'the post's only job'. That absolute is slightly overstated: a post also anchors the core against displacement under function, which is still retention.",
+          "suggestion": "Say 'the post's job is to retain the core'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0123",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Three of the four options are metal posts (cast gold, titanium, stainless steel) with essentially the same 'why' (far stiffer than dentin). The key is the odd one out, so students can answer without knowing the content, and B, C and D are effectively the same answer.",
+          "suggestion": "Replace one metal distractor with a nonmetal stiff post, e.g. 'Prefabricated zirconia post' (esthetic but very stiff, about 200 GPa, and associated with unrestorable root fractures), so the item tests modulus rather than metal versus nonmetal."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem 'A prefabricated or custom post will be chosen before the core is built' is awkward.",
+          "suggestion": "Rephrase: 'Which post for tooth 8 carries the lowest risk of root fracture?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0124",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Many texts teach 4-5 mm of gutta-percha (minimum 4 mm). '3-5 mm' follows one source, and no competing option conflicts with it.",
+          "suggestion": "Optionally state 'about 4-5 mm (never less than 3 mm)' in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "B's why line is a sentence fragment ('Trusting a self-adhesive cement to bond on its own: ...').",
+          "suggestion": "Rewrite: 'A self-adhesive cement alone does not bond durably to glass ceramics; they still need the HF etch and silane.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0151",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Stem wording 'Each of the following contributes ... EXCEPT one. Which is the EXCEPTION?' is redundant.",
+          "suggestion": "'Each of the following contributes to a strong porcelain-to-metal bond EXCEPT:'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0139",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Case-set leak: later stems give this answer away. R03 ('her implants ... anterior to each mental foramen'), R04 ('Her two implants, placed between the mental foramina ... overdenture') and R05 ('the mandibular implant overdenture') all state the two-implant interforaminal overdenture outright, so anyone who sees the set before answering R02 gets it for free.",
+          "suggestion": "Order R02 first and show the stems one at a time with no going back, or reword R03-R05 so they don't name the number of implants or the prosthesis type (e.g., 'If implants are planned near the foramina...')."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'minimum ... first choice' echoes the York wording that only key A carries; a student who recalls only the phrase gets it.",
+          "suggestion": "Acceptable for a recall item. Optionally ask 'which treatment do the consensus statements recommend as the first choice'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0140",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Options are 1, 2, 3, 4 mm and the stem asks 'at least about how far ... even though her panoramic radiograph shows no anterior loop'. The conservative framing points to the largest number offered, so D can be picked without knowing the guideline.",
+          "suggestion": "Put the key in the middle of the range, e.g., 1, 2, 4, 8 mm (keep 4 mm), and remove 'even though ...' from the stem (keep the no-loop finding in the box)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The keyed number depends on one source ('a review's planning guideline', Juodzbalys 2010). Other common teaching gives 5-6 mm (e.g., Misch's safety margin anterior to the foramen), so a well-read student may reject all four options or doubt D. The stem doesn't name the review.",
+          "suggestion": "Name the source in the stem or the explanation, and mention in the rationale that some texts give 5-6 mm. Don't add 5 or 6 mm as distractors."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item tests recall of one number from one review, which is a low cognitive level for a case-based item tagged level 2.",
+          "suggestion": "Re-tag to cognitive level 1, or reframe around the principle (keep a margin anterior to the foramen because a panoramic image can't rule out a loop; CBCT if in doubt)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0141",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "key",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "high",
+          "detail": "The item has only three options (A-C); single-best-answer items must have four.",
+          "suggestion": "Add a fourth distractor that needs parallel implants too, e.g., 'D. Telescopic (double-crown) copings on each implant', with a why line explaining that they need parallel paths of insertion."
+        },
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "Standard Locator inserts handle up to about 10 degrees per implant (20 degrees between implants). The 40-degree figure needs the extended-range inserts. With 25 degrees of divergence, a plain 'Locator-type stud attachments' needs that qualifier, or a student who knows the 20-degree standard limit may reject A. Also, a bar is the classic way to deal with divergent implants, so C is defensible unless the tapered-arch point is the reason.",
+          "suggestion": "Write A as 'Locator-type stud attachments with extended-range inserts', state 'up to about 40 degrees between implants' in the rationale, and keep the V-shaped-arch reason for ruling out the bar."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem names the two-implant interforaminal overdenture, which answers R02 (see R02).",
+          "suggestion": "See R02."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0142",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Distractor A (monoplane zero-degree teeth) is the traditional textbook choice for bruxers and severely resorbed ridges, because it cuts horizontal forces, and her box lists both (nighttime grinding, severely resorbed mandibular ridge). A's why line says 'nothing in her box calls for them', which is inaccurate. The key holds only because the stem is tied to one trial.",
+          "suggestion": "Rewrite A's why line to say that monoplane teeth are a traditional option for parafunction and poor ridges, but the overdenture trial recommends lingualized occlusion, which also keeps horizontal load low and which patients prefer. Or replace A with a clearly wrong option (e.g., 'Bilateral balanced occlusion with 33-degree teeth')."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Tying the stem to 'a six-year trial' tests recall of one study's recommendation (the fact record itself warns that it rests on a single trial).",
+          "suggestion": "Ask 'which occlusal scheme is generally recommended', and use the trial only in the explanation."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option D's form ('Lingualized occlusion, cusped maxillary teeth') isn't parallel with the others ('X with Y').",
+          "suggestion": "'Lingualized occlusion with cusped maxillary teeth'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0150",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The ADA page marks the 2003 classification table as archived content; it is still the classification taught.",
+          "suggestion": "No change needed; optionally drop the year from the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0132",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Submucosal calculus on the abutment can also look like a radiopaque deposit; it isn't an option, so the key stands, but the explanation could mention telling the two apart.",
+          "suggestion": "Add a clause to the explanation: calculus is also possible, and an exploratory check or endoscope tells them apart; cement is likeliest at a cemented margin."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0133",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "With suspected residual cement (R08), removing the cement is the key part of 'prosthesis cleaning/controlling biofilm-retentive factors'. The explanation doesn't link the two.",
+          "suggestion": "Add to B's why line that the nonsurgical step includes removing the residual cement."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0134",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem gives only the mesial depth and '3 points' of bleeding without saying how many sites were probed. The stem also says 'after initial treatment', which hints at R09's nonsurgical answer.",
+          "suggestion": "Say 'probing depths up to 6 mm, bleeding on probing at 3 of 6 sites', and 'after the nonsurgical step' only if R09 is already answered."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0159",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "Only three options (A-C); the style requires single best answer with 4 options.",
+          "suggestion": "Add a fourth plausible distractor, e.g. 'D. Peripheral seal' or 'D. Vertical dimension of occlusion', with its own why line."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The patient's quote ('stays up when I laugh or yawn') explicitly rules out retention, which makes the item very easy; fine for difficulty 1 but the quote does most of the work.",
+          "suggestion": "Optional: keep as a recall item, or drop 'when I laugh or yawn' so the student must map 'slides sideways' to stability unaided."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0173",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Stem anchors the answer to 'a 2021 review's findings' rather than to clinical best practice; the 100% 15-year survival is an estimate from heterogeneous studies but the explanation presents it flatly.",
+          "suggestion": "Reword stem to 'Which fixed prosthesis is most appropriate...' and in the explanation say 'estimated' and 'heterogeneous studies' once."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0164",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The 0.5 mm minimum applies to conventional (3Y) zirconia; high-translucency (5Y) monolithic zirconias need more thickness, approaching lithium disilicate.",
+          "suggestion": "Say 'monolithic (high-strength) zirconia' in option C or the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0156",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is generous; identifying nonworking side and balanced articulation is application (level 2).",
+          "suggestion": "Set cognitive level 2."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Memory cue uses 'balancing' side, a term GPT-10 marks obsolete, in an item that cites GPT-10.",
+          "suggestion": "Cue: 'Complete dentures: the nonworking (old: balancing) side is meant to touch.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0170",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Each of the following is a function ... EXCEPT one. Which is the EXCEPTION?' is redundant.",
+          "suggestion": "'Each of the following is a function of the provisional restoration EXCEPT:'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0152",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (longer span) and D (sharper embrasure) obviously weaken the connector, so the item collapses to A vs B.",
+          "suggestion": "Replace one with a plausible strengthening-sounding change, e.g. 'Moving the connector toward the occlusal surface' or 'Thicker veneering porcelain over the connector'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Inconsistent number formatting ('About 1.0 mm' vs 'About 2 mm').",
+          "suggestion": "Use 1.0, 2.0, 1.5, 0.5 mm consistently."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0163",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "Only three options (A-C); style requires 4.",
+          "suggestion": "Add a fourth option that clearly improves retention, e.g. 'D. Luting with an adhesive resin cement', with a why line noting adhesive cements raise retention of short/tapered preparations."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option B is clinically awkward: reducing taper on an already 3.5 mm molar prep usually shortens the walls further; and grooves may still add resistance form even if not retention. The item hinges on one in vitro finding.",
+          "suggestion": "In the explanation, note that B is usually done with C, and that the question is about retention, not resistance."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0171",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "RMGI is accepted by some manufacturers for conventionally cementing full-coverage lithium disilicate crowns; it stays wrong here only because this is an onlay.",
+          "suggestion": "Add 'partial-coverage' to the why line for B so students do not over-learn 'never RMGI with lithium disilicate'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0157",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key alone is hedged ('at least as good'); every distractor makes a strong comparative claim (higher, better, poorer), a test-wise cue.",
+          "suggestion": "Hedge one or two distractors similarly, e.g. B 'Bilateral balanced occlusion is required for denture stability', D 'Canine guidance gives chewing comfort no better than zero-degree teeth'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0183",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option D ('Let the socket heal ungrafted, then place (type 4)') does not say whether augmentation is done at implant placement. A staged contour graft at a type 4 placement is a real approach, so a careful student could defend D.",
+          "suggestion": "Reword D to 'Let the socket heal without any grafting, then place the implant alone (type 4)', or have the explanation say the ITI rule calls for augmentation before or with a delayed placement."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option that names two types ('type 3 or 4') and the only one that mentions augmentation, so it looks like the 'complete' answer.",
+          "suggestion": "Give each distractor a matching procedural detail, e.g. C 'Place at extraction with a gap graft (type 1)'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The hypertension and lisinopril history is unrelated to the decision. That is acceptable as noise, but the box has no radiographic or biotype detail beyond the missing facial wall.",
+          "suggestion": "Optional: add the soft-tissue phenotype (e.g. thin) so the box reads like a full implant workup."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0179",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem ties the answer to 'finite element models', which tests recall of one review's sentence rather than design knowledge. The board-standard teaching (AP strap = rigid with less coverage) agrees with the key, but the framing is unlike INBDE wording.",
+          "suggestion": "Rephrase as 'Which maxillary major connector gives the greatest rigidity for a Kennedy Class I arch?' and keep the FEA citation in the explanation."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Some textbooks call the complete palatal plate highly rigid too (A), so it is defensible to readers who don't know the FEA ranking. The why line handles this only by appealing to the models.",
+          "suggestion": "Add a line to A's why saying the AP strap's L-beam/ring shape gives rigidity comparable or greater with far less coverage."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

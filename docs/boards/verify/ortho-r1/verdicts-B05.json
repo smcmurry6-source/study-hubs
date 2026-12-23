@@ -1,0 +1,36 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A, C and D explicitly target disc position, condylar outlines and bone changes. B alone omits an imaging target. A student can eliminate the three stated targets as different from the rheumatologist's concern about active inflammation without knowing which MRI protocol the AAPD recommends.",
+        "suggestion": "Ask which study best assesses active TMJ inflammation and list just the four studies in parallel. Use noncontrast TMJ MRI, contrast-enhanced TMJ MRI, repeat panoramic radiography and TMJ CBCT. Keep the imaging targets in the explanations."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B alone offers contact with the prescriber as well as pausing wear. A, C and D all leave the patient managing the new pain on his own.",
+        "suggestion": "Have A offer shorter wear while awaiting prompt review by the prescribing dentist. This tests whether the patient should stop wear completely even when follow-up is arranged. Remove the claim that A delays review if revised."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  }
+]

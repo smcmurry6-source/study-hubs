@@ -1,0 +1,16 @@
+/* ============ The full-length exam's look (widget/mock-exam.css, with widget/mock-exam.js) ============
+   Fetched with the module, only on a hub with core.json's mock.exam. The engine's tokens (widget/hub.css). ============ */
+:root .mk-exam > p { margin: 6px 0 0; }
+:root .mk-exam h2 + .seg { margin: 10px 0 4px; }
+:root .mk-exam h3 { margin: 20px 0 8px; font-size: 18px; }
+:root .mk-exam-list { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+:root .mk-exam h3 + .mk-exam-list { margin-top: 0; }
+:root .mk-exam-sec { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; min-height: 48px; padding: 8px 14px; border: 1px solid transparent; border-radius: var(--r-row); background: var(--row); }
+:root .mk-exam-sec > span:first-child { flex: 1 1 180px; }
+:root .mk-exam-sec > .num { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-label); }
+:root .mk-exam-sec.is-next { border-color: var(--hub-text); }
+:root .mk-exam .qc-go { flex-wrap: wrap; margin-top: 16px; }
+:root .mk-exam td.num { white-space: nowrap; }
+:root .mk-exam-score b { font-size: 32px; margin-right: 6px; }
+:root .mk-exam details { margin-top: 16px; }
+:root .mk-exam summary { padding: 10px 0; cursor: pointer; font-weight: var(--w-strong); }

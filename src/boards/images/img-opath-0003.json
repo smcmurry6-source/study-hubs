@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0003",
+  "file": "img-opath-0003.webp",
+  "kind": "photo",
+  "label": "Clinical photograph",
+  "alt": "Lower lip turned down by gloved fingers, with the lower front teeth above. On the inner surface of the lower lip, to one side of the midline, sits a small, round, smooth, dome-shaped swelling, pink with a slightly bluish, translucent look, sharply bordered against the surrounding lip lining, which shows fine superficial vessels.",
+  "shows": "Mucocele of the lower lip (labial mucosa).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11585126/",
+  "figure": "Figure 1: \"initial clinical presentation of the mucocele in the lower lip and maxillary midline diastema\"",
+  "title": "Diode laser removal of lower lip mucocele: a case report",
+  "author": "Amal Y, Tabbai S, Chhoul H",
+  "date": "2024",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the lower half of the photograph (the lower lip and lower incisors), leaving out the upper teeth; no text present; not resized (620 x 273 px); converted to WebP.",
+  "credit": "Amal Y et al., CC BY 4.0",
+  "sha256": "7b86d64252bddafdd712952a5f2084042a0a18421e6e2340c21e819350faac87",
+  "width": 620,
+  "height": 273
+}

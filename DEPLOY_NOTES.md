@@ -32,6 +32,54 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-23 (Boards branch only, the full-length exam)** — The mock's page on Boards now has the whole INBDE: 500 questions in
+  six 105-minute sections, in the real proportions, taken a section at a time with scores held until the end; Mini (250) and Micro (125) are the same
+  exam at half and a quarter the length. New engine files
+  `widget/mock-exam.js` and `.css`, fetched only on a hub with `mock.exam` in its `core.json`; other hubs' mocks are unchanged.
+- **2026-12-22 (Boards branch only, head and neck anatomy)** — Added 60 checked questions with explanations for every choice,
+  including 18 in five patient cases. All 19 boards units now have their checked questions. The public site is unchanged.
+- **2026-12-22 (Boards branch only, oral surgery)** — Added the last 3 checked questions (which biopsy to take, a third molar
+  blocking the second molar, axonotmesis), so oral surgery has all 48. Reworded the explanations of one biopsy question.
+- **2026-12-22 (Boards branch only, oral pathology and oral medicine)** — Added 87 checked questions with explanations for
+  every choice, including 42 in ten patient cases, and eleven licensed images. The public site is unchanged.
+  [Review history](docs/boards/HISTORY.md).
+
+- **2026-12-22 (Boards branch only, T-21)** — Added 12 checked questions. Endodontics now has
+  72, Anesthesia 36 and Professionalism 72. Restored a three-question facial pain case and
+  clarified drug precautions, consent and interpreter access. [Review history](docs/boards/HISTORY.md).
+
+- **2026-12-21 (Boards branch only, Periodontics)** — Added 26 checked questions for a total of 84.
+  Two new cases cover implant care and recession. The notes explain how to estimate attachment loss
+  and reassess implant treatment. [Review history](docs/boards/HISTORY.md).
+
+- **2026-12-20 (Boards branch only, oral radiology and imaging)** — Added 60 checked questions,
+  including 30 in seven patient cases. Six licensed radiographs appear with credits.
+  Corrected the ADA caries source date. [Boards](vault/hubs/boards.md).
+
+- **2026-12-19 (Boards branch only, oral radiology and imaging)** — Added U6 as upcoming with
+  two levels of notes, five licensed radiographs and a plan for 60 questions. [Boards](vault/hubs/boards.md).
+
+- **2026-12-19 (Boards branch only, general and systemic pathology)** — Added 36 checked questions
+  with explanations for every option, including 11 in three cases. [Boards](vault/hubs/boards.md).
+
+- **2026-12-19 (Boards branch only, general and systemic pathology)** — Added U4 as upcoming with Core
+  and Deep dive notes for seven sections and a plan for 36 questions. [Boards](vault/hubs/boards.md).
+
+- **2026-12-18 (Boards branch only, microbiology and immunology)** — Added U3 as upcoming with two levels
+  of notes and a plan for 60 questions. The public site is unchanged. [Boards](vault/hubs/boards.md).
+- **2026-12-18 (Boards branch only, physiology)** — Added 36 checked questions with explanations,
+  including three patient cases. The public site is unchanged. [Boards](vault/hubs/boards.md).
+- **2026-12-15 (Boards branch only, pediatric dentistry)** — Added U12 as upcoming with Core and Deep dive notes
+  and a plan for six cases and 36 standalone questions. The public site is unchanged. [Boards](vault/hubs/boards.md).
+- **2026-12-15 (Boards branch only, Chairside)** — The clinic now fills the viewport. Choose a shift in the
+  treatment room, see the same illustrated patient from the day sheet through Rounds and review one question
+  at a time. Practice record holds the weekly goal and unit windows. [Boards](vault/hubs/boards.md).
+- **2026-12-14 (Boards branch only, Chairside T-17)** — Half and Full shifts end with an attending’s case.
+  Added six protocols, unit windows, practice weeks, optional sound and two on-device trophies. Migration v110
+  is pending. [First audit](vault/hubs/boards.md).
+- **2026-12-14 (Boards branch only, Chairside T-16)** — Today's shift shares the drill. Quick visits give
+  immediate feedback and booked cases end in Rounds. Added same-day resume and confidence scoring. The converter
+  enables spaced review and both exam blocks. No launch or live database changes. [Boards](vault/hubs/boards.md).
 - **2026-12-14 (Boards T-14, shared engine, Codex)** — Hubs can offer timed standalone and case blocks alongside
   the usual mock. Each case stays together. The countdown continues across a reload and submits at zero.
   Updated About and Ask Timmy's help. [Boards integration](vault/tasks/2026-11-22-boards-onto-the-engine.md)

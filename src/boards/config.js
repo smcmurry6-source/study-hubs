@@ -1,0 +1,70 @@
+// Boards hub build configuration (BUILD_SPEC 2.1, docs/boards/ENGINE_PLAN.md section 4). Read by tools/build-boards.js,
+// which writes hubs/boards/content/ from it and the units; nothing here runs in the browser. The page's own settings
+// (its wording, the answered event) are in hubs/boards/index.html.
+'use strict';
+
+module.exports = {
+  HUB: 'boards',                                   // core.json's hub, RPC p_hub, the widget's data-hub (BUILD_SPEC 1.1)
+  TITLE: 'Boards Hub',                             // core.json's title
+  EXAM_NOTE: 'INBDE · Aug–Oct 2028 (expected)',    // core.json's examNote; no date until the class books it. UAB's D4s take the
+                                                   // INBDE from Aug 3 to Oct 11 (the 2026-27 calendar; Sam, 2026-12-05)
+                                                   // INBDE only since 2026-11-26 (Sam: "Lets do inbde only"; DECISIONS.md)
+  STATE_KEY: 'boards-state-v1',                    // core.json's stateKey (and SH_HUB's)
+
+  // Units in teaching order. A listed unit is a lecture on the hub: a 'preview' one shows as coming (its title only),
+  // a 'taught' one has its notes, and its items and cases once verification has set `checked`. All 19 launch together,
+  // with Chairside (Sam, 2026-12-05; DECISIONS.md); each unit is added here when its notes land. The engine draws Home and
+  // Notes only with a lecture, so pharm and medcx are listed while still 'preview'.
+  UNITS: ['pharm', 'medcx', 'perio', 'endo', 'anes', 'infect', 'prof', 'pubh', 'oper', 'pros', 'ortho', 'peds', 'oms', 'anat', 'physio', 'micro', 'gpath', 'rad', 'opath'],
+
+  // The groups of units in Notes, the bank's panel and Home's progress (core.json's groups): the INBDE's three
+  // components, each unit under the component of its home CCs (BUILD_SPEC 3.1: D&TP CC1-15, OHM CC16-38, P&P CC39-56),
+  // and Foundation knowledge for the four units with no home CC (Sam, 2026-11-26: "Group name is okay"; DECISIONS.md).
+  // The build fails on a published unit in no group or in two.
+  GROUPS: [
+    { id: 'fnd', code: 'FK', title: 'Foundation knowledge', units: ['anat', 'physio', 'micro', 'gpath'] },
+    { id: 'dtp', code: 'D&TP', title: 'Diagnosis and Treatment Planning', units: ['opath', 'rad', 'medcx'] },
+    { id: 'ohm', code: 'OHM', title: 'Oral Health Management', units: ['perio', 'endo', 'oper', 'pros', 'ortho', 'peds', 'oms', 'anes', 'pharm'] },
+    { id: 'pp', code: 'P&P', title: 'Practice and Profession', units: ['infect', 'prof', 'pubh'] },
+  ],
+
+  ENABLED_TYPES: ['mcq'],                          // the INBDE's single best answer (the ADEX formats were dropped 2026-11-26)
+
+  // Spaced review (BUILD_SPEC 1.5) and the daily plan's budget: not written yet. T-12 puts them in core.json (srs, plan)
+  // for widget/plan.js and widget/v3.js. Budget: 12 items a day, at most 4 new, new items only while the projected
+  // 7-day due load stays under 0.8 x budget per day; retirement after 3 right at the 120-day step.
+  SRS: { steps: [1, 3, 7, 14, 30, 60, 120], examCap: false, v: 'boards-1', fuzz: 0.1, server: true },
+  BUDGET: { daily: 12, newPerDay: 4, governor: 0.8, retireStep: 120, retireStreak: 3, retiredSamplePerMonth: 4 },
+
+  // Exam blocks (BUILD_SPEC 1.2): seconds per item, written as core.json's mock.blocks (T-14 builds the presets).
+  MOCK: { standaloneSec: 63, caseSec: 95 },
+
+  // The full-length exam, written as core.json's mock.exam (widget/mock-exam.js) once every unit is taught: the INBDE's own
+  // sections, minutes and breaks (2026 candidate guide p. 24) and its three components' shares (test specifications p. 1);
+  // docs/boards/research/inbde.md 1.2 and its component table. `cc` is each component's range of clinical content areas.
+  EXAM: {
+    final: 'The real INBDE reports pass or fail from a scaled score, so this percentage can\'t tell you whether you would pass.',
+    // Mini and Micro (Sam, 2026-12-23) are half and a quarter of it: the same 60/40 split of standalone and case questions
+    // and the same pace (75 standalone or 50 case questions take 78.75 minutes at the exam's rate, so 79)
+    sizes: [
+      { id: 'full', name: 'Full', label: 'Full-length INBDE', sections: [
+        { kind: 'standalone', n: 100, min: 105, day: 1, brk: 15 }, { kind: 'standalone', n: 100, min: 105, day: 1, brk: 30 },
+        { kind: 'standalone', n: 100, min: 105, day: 1, brk: 15 }, { kind: 'cases', n: 60, min: 105, day: 1 },
+        { kind: 'cases', n: 70, min: 105, day: 2, brk: 15 }, { kind: 'cases', n: 70, min: 105, day: 2 } ] },
+      { id: 'mini', name: 'Mini', label: 'Mini INBDE', sections: [
+        { kind: 'standalone', n: 75, min: 79 }, { kind: 'standalone', n: 75, min: 79 },
+        { kind: 'cases', n: 50, min: 79 }, { kind: 'cases', n: 50, min: 79 } ] },
+      { id: 'micro', name: 'Micro', label: 'Micro INBDE', sections: [
+        { kind: 'standalone', n: 75, min: 79 }, { kind: 'cases', n: 50, min: 79 } ] },
+    ],
+    mix: [
+      { label: 'Diagnosis and Treatment Planning', share: 0.362, cc: [1, 15] },
+      { label: 'Oral Health Management', share: 0.42, cc: [16, 38] },
+      { label: 'Practice and Profession', share: 0.218, cc: [39, 56] },
+    ],
+  },
+
+  // Size limits: the build fails over these.
+  CONTENT_GZIP_LIMIT: 1_500_000,               // sum of separately gzipped files in content/
+  GAME_GZIP_LIMIT: { 'chairside': 110 * 1000 }, // gzipped bytes per game bundle
+};

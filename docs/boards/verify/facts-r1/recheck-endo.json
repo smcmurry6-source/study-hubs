@@ -1,0 +1,360 @@
+[
+ {
+  "id": "EN-17",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-18",
+  "verdict": "fix",
+  "problems": [
+   "Conditions cite 'line 26' of the extracted source text; a line number in the extraction means nothing to a reader of the record."
+  ],
+  "claim": null,
+  "conditions": "Source is a 2009 narrative review of pulp tests (read in full text; quotes checked against it). Sensibility is not histologic diagnosis (the review says the relationship between sensory response and histology is weak and inconsistent) and not a direct vitality measure. Do not key a single test as proof of pulp health.",
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-19",
+  "verdict": "fix",
+  "problems": [
+   "Conditions cite 'line 96' of the extracted source text; a line number in the extraction means nothing to a reader of the record."
+  ],
+  "claim": null,
+  "conditions": "Source is a 2009 narrative review of pulp tests (read in full text; quotes checked against it). It describes evidence to 2009, not a current device recommendation. The review says laser Doppler flowmetry can give false results from signal contamination by non-pulp tissue and from obstruction of the light path (for example by crowns). Do not key LDF or pulse oximetry as routine office tests.",
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-24",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-25",
+  "verdict": "fix",
+  "problems": [
+   "Conditions say 'Use isolation and a control tooth': for EPT the source does not say this. It describes a gingival/mucosal control reading used by Peters et al.; isolation and a control tooth appear only in the laser Doppler discussion. The 'line 73' reference is an extraction line number."
+  ],
+  "claim": null,
+  "conditions": "Source is a 2009 narrative review of pulp tests (read in full text; quotes checked against it). EPT is not a stand-alone diagnosis: the review says the relationship between sensory response and histology is weak and inconsistent. EPT can also give false results in immature teeth, in teeth with calcified canals and in recently traumatized teeth. One cited study used the gingival/mucosal response as a control reading; do not key isolation or a control tooth as sourced EPT technique.",
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-26",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-28",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-43",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-44",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-45",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-46",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-48",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-49",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-50",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-51",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-64",
+  "verdict": "fix",
+  "problems": [
+   "'Global sample of human teeth (n=945)' is wrong: n=945 is individuals from museum osteological collections; the study analysed 5,970 teeth of 945 individuals (source line 135; line 109 says individuals (n = 945)). Table 4 counts are about 200 to 400 teeth per tooth type."
+  ],
+  "claim": "A CT study of 5,970 teeth from 945 individuals in a global sample of osteological collections found that canal number depends on the tooth: most incisors and canines have one canal, but a minority of mandibular incisors and canines have two.",
+  "conditions": "One primary CT study of skeletal (museum) specimens, not a clinical series or a guideline; counts come from its Table 4. Do not key a percentage without naming this sample, and do not key canal merging or apical exits from it.",
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-65",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-66",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-67",
+  "verdict": "fix",
+  "problems": [
+   "Conditions say second premolars with multiple canals 14-17% in some groups. The source gives a second canal in second premolars as 13.5-20% (Indian), 5.8-17.5% (Iranian) and 22.8% (Jordanian); 15-17% is the Type V pattern in Indian and Jordanian samples, a different thing."
+  ],
+  "claim": null,
+  "conditions": "Systematic review (2013) of anatomic studies, with population differences (C-shaped canals up to 24% in Chinese samples; a second canal in second premolars from about 6% to 23% across Indian, Iranian and Jordanian samples). Do not apply a pooled percentage to an unnamed population.",
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-68",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-69",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-70",
+  "verdict": "fix",
+  "problems": [
+   "The cited quote ('number of canals in the 3D reconstructed images') only describes what the review assessed; it supports none of the claim. Replace it with the abstract finding: 'pooled prevalence showed that Vertucci type IV and type I were the most prevalent in mesial and distal root canals, respectively' (and 'the most frequent finding was two canals in the mesial roots'; 'the presence of a single canal was the most frequently reported configuration in the distal root'). Claim, conditions and partial status are otherwise right."
+  ],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-71",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-73",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-74",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-75",
+  "verdict": "fix",
+  "problems": [
+   "Conditions say the source 'does not discuss mixing or chlorine loss'. It does: 'The tissue-dissolving capacity of NaOCl decreases when combined with EDTA solution, with no free chlorine detected in the combinations' (section Interaction between irrigants, NaOCl and EDTA)."
+  ],
+  "claim": null,
+  "conditions": "Expert consensus (2024, China). The source says EDTA is often applied together with NaOCl (at least 2.5%), softens the canal wall without stopping and so should not be the final irrigation. It also says NaOCl's tissue-dissolving capacity decreases when combined with EDTA, with no free chlorine detected in the mixture. Key no mixing or sequence rule beyond that.",
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-76",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-77",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-78",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-79",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-80",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-81",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-82",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-83",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-84",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-85",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-92",
+  "verdict": "fix",
+  "problems": [
+   "Conditions call the evidence 'low-quality evidence for causation'. The source rates its evidence Level 2 (Oxford CEBM), from observational cohort studies, with mostly radiographic and subjective outcome reading and unknown timing of restoration; it does not call it low quality."
+  ],
+  "claim": null,
+  "conditions": "Systematic review and meta-analysis of nine mostly observational studies (2011, over 10 years old): Oxford level 2 evidence, outcomes judged mostly on radiographs, so the findings are associations and not proof of cause. Adequate filling with an inadequate restoration did about as well (no significant difference) as an inadequate filling with an adequate restoration, so do not key one as clearly worse. No single restoration design is established.",
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-93",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ }
+]

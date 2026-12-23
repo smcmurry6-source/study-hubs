@@ -1,0 +1,41 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A assumes that every child with aa develops the disease. The phrase “only genotype aa causes disease” specifies which genotype can cause disease but leaves full penetrance implicit.",
+        "suggestion": "Use “Assume that all and only children with genotype aa develop the disease” or ask for the probability of genotype aa directly."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C assumes suppression during bone formation. The order of the sentences could suggest that the samples had already formed before suppression, which would leave previously deposited fibers in place.",
+        "suggestion": "State that researchers suppress organic matrix production during formation of the experimental bone and then compare samples matched for mineral content."
+      }
+    ]
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Three of the four options are hypersensitivity explanations (A paraben allergy, C sulfite sensitivity, D allergy to the anesthetic itself) and B is the only non-allergic one, while the box explicitly negates every allergic sign (no rash, hives, swelling or wheezing). A test-wise student can pick the odd one out without using the real discriminators: the symptoms began as the needle went in, before any solution was deposited, and cleared when she lay back.",
+        "suggestion": "Replace A (the weakest lure, since methylparaben left North American cartridges in 1984) with a non-allergic systemic alternative that has to be ruled out by timing and course, e.g. 'A reaction to the epinephrine from an intravascular injection' (why: epinephrine effects such as palpitations, tachycardia, anxiety and tremor follow deposition, not needle entry, and are not relieved by lying back) or 'Systemic toxicity from the anesthetic'. Keep C or D as the allergy lure. If A goes, the 'in Ohio' detail, which exists only to rebut A, can go too."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why lines for A, C and D rest only on the missing skin and airway signs; none uses the strongest discriminator in the box, that the reaction began as the needle went in, before any drug, preservative or antioxidant had been deposited.",
+        "suggestion": "Add to the A, C and D why lines: 'and it began as the needle went in, before any solution had been deposited.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box still carries her 'Novocaine' allergy label, and every option proceeds with an amide anesthetic without saying the label has been dealt with (LA-65: a suspected anesthetic allergy is referred to an allergist). Reading ahead, the stem also hints at R01's answer by ruling out an anesthetic or sulfite allergy.",
+        "suggestion": "Make sure the case set shows R02 only after R01 is answered, or add a neutral clause such as 'Having reviewed the 1998 episode with her, her dentist plans an amide anesthetic with a vasoconstrictor...'. Procaine is an ester and does not cross-react with amides, which the explanation could mention as a further reason the plan is safe."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Options A, B and D do not state the lidocaine concentration, yet B's why line computes cartridges from 34 mg per 1.7 mL, which assumes 2%.",
+        "suggestion": "Write '2% lidocaine with epinephrine 1:100,000' (and 1:50,000 in D) in the options."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The likeliest misconception behind A and D is that palatal parts of the tooth need a palatal injection. The why lines say only that the PSA covers them, without separating the pulp (palatal root included, from the PSA) from the palatal gingiva and mucosa (greater palatine nerve), which the crown preparation will also need anesthetized.",
+        "suggestion": "Add to A and D: 'The palatal gingiva needs a greater palatine block, but the tooth's pulp, palatal root included, is supplied by the posterior superior alveolar nerve.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation's clause 'though that nerve is absent in many patients' leaves students unsure what supplies the mesiobuccal aspect when the MSA nerve is absent, and what to do if it stays sensitive.",
+        "suggestion": "Drop the clause, or say plainly that the mesiobuccal aspect is left out only when an MSA nerve supplies it, and that an MSA block covers it then."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the only hedged option ('could still be'), D is the only absolute one ('reveals nothing ... positive or negative'), and A and D are weak, so the real contest is only B against C.",
+        "suggestion": "Replace D with a more tempting misconception, e.g. 'A hematoma can no longer result from this injection' (a needle passing through the pterygoid plexus can still cause one), and consider phrasing C without the hedge, e.g. 'An intravascular tip has not been ruled out'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The batch prints R05 to R08 under the case-set box, but R05 introduces a different patient (veneers on six anterior teeth) while the box patient is having a crown on tooth 14. Case sets hold two to six items, so R05 to R08 are probably meant as standalone items. If they are served with the box, students will try to apply them to her.",
+        "suggestion": "Serve R05 (and R06 to R08) as standalone items without the patient box, or confirm that the case set is R01 to R04 only."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B's why line opens with an argument for B being the answer ('Cognitive behavior therapy is the most accepted psychological treatment for phobia') before the reason it is not, which reads as if B might be right.",
+        "suggestion": "B: 'Dental phobia is itself an indication, and several extractions strengthen the case for sedation; cognitive behavior therapy may help her in the longer term but does not make sedation less indicated now.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The explanation names the author and year, and every why line leans on 'the review', so the item reads as one paper's wording rather than a general principle.",
+        "suggestion": "State the principle directly: behavioral methods come first, and sedation or general anesthesia is for a patient who cannot cooperate with them, will not undergo them or is dental-phobic, after weighing the drugs' risks. Leave the citation to the cited fact."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The brand name '(OraVerse)' appears in the stem and the memory cue; the style rule asks for generic drug names in stems and options.",
+        "suggestion": "Use 'phentolamine mesylate' alone in the stem, and mention OraVerse only in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Bupropion (C) is a norepinephrine-dopamine reuptake inhibitor. The item's own rule (explanation and memory cue: norepinephrine reuptake blockers exaggerate epinephrine; the cited source adds amphetamines and atomoxetine for that reason) makes C defensible to a student reasoning from mechanism. The memory cue also suggests bupropion is not a norepinephrine reuptake blocker, which is wrong pharmacology. D remains the best answer, but C is a real weak point.",
+        "suggestion": "Replace C with trazodone, or a second SSRI such as escitalopram. The source lists trazodone as having no significant interaction, and neither drug blocks norepinephrine reuptake. Alternatively keep bupropion and rewrite its why: 'Bupropion weakly blocks norepinephrine and dopamine reuptake, but it has no significant epinephrine interaction.' In that case, drop bupropion from the memory cue's 'do not' list or reword the cue so it doesn't imply bupropion leaves norepinephrine reuptake alone."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "R08 tests the same fact as R02 (tricyclics and SNRIs: minimize epinephrine). Its stem, 'a reason to minimize the epinephrine dose', points to R02's key A if both appear in the same set or session.",
+        "suggestion": "Keep R08 out of this case set (it doesn't use the patient box anyway) and don't serve it alongside R02."
+      }
+    ]
+  }
+]

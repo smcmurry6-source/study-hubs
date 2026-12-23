@@ -1,0 +1,737 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "ortho",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-ortho-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option without the repeated suffix 'space maintainer'. The stem already identifies the appliance class.",
+          "suggestion": "Use the short names crown and loop, Hawley-type appliance, lower lingual holding arch, and band and loop."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0106",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "C is the unique intersection of the method repeated in A, B and C and the interval repeated in C and D. A student can pick the most frequent value on both dimensions without knowing the AAPD recommendation.",
+          "suggestion": "Cross two plausible intervals, such as three and six months, with two methods, clinical examination alone and clinical examination with a radiograph. Update the corresponding why lines."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asks for an 'existing' record, but the case does not say what records are available.",
+          "suggestion": "Delete 'existing' so the question asks which type of record best serves the stated purpose."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0102",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B says 'Defer both' without identifying either assessment in the stem. Students have to infer the referents from other options. D alone spells out what the dentist would palpate for.",
+          "suggestion": "Ask when to palpate for unerupted teeth and when to assess arch length. Use parallel timing choices for both assessments, with the same later stage across the options."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The finding 'the lower midline shifts right' repeats the diagnostic term in C alone.",
+          "suggestion": "Describe the observation as 'At full closure, the lower midline lies to the right of the upper midline' so the student supplies the interpretation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "If the whole case is visible at once, R02 asks for a division, hinting that at least one side in R01 is Class II and narrowing the choices to B and D.",
+          "suggestion": "Present R02 after the R01 answer is submitted, or ask R02 about incisor inclination without naming divisions if students can preview the set."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0114",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The box already names mandibular retrusion. Choosing between B and D then requires applying one fact about treatment response, which fits level 2 better than level 3.",
+          "suggestion": "Use cognitive level 2 unless the item is expanded to require a more complex judgment."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem refers to an existing record and a discrepancy in profile. The box documents increased incisor projection but gives neither a record inventory nor a separate facial profile finding.",
+          "suggestion": "Ask which record would best distinguish the dental and skeletal contributions to the observed increased overjet, assuming all four records are available."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0122",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0121",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A describes variability, while D describes a direction. A group can move forward and downward on average with variable sagittal displacement among children. FGR-5 reports variability on local superimposition but does not establish that it was absent with cranial-base registration. The explanation for A treats those observations as mutually exclusive.",
+          "suggestion": "Ask for the reported group direction relative to the cranial base. Replace the variable movement in A and C with a competing direction such as backward and downward, and update both explanations."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Naming Yi et al. and asking for their reported result mainly tests study recall and landmark identification, with little interpretation for a level 3 item.",
+          "suggestion": "Use level 2, or supply the tracing observations and ask students to interpret why the reference structure matters."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B asks whether the ache travels. An affirmative answer alone does not tell the dentist which other areas hurt, as the explanation suggests.",
+          "suggestion": "Word B as “Where else, if anywhere, do you feel this ache?”"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation for B says no joint test reproduced the complaint. The box gives palpation and loading results, but full opening describes range and does not establish the pain response to opening, lateral movement or protrusion.",
+          "suggestion": "Limit the claim to the reported findings. Joint palpation elicited unfamiliar pressure and loading was painless."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0119",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A, B and C all contain “jaw” and describe jaw mechanics. D alone omits “jaw” and names a different region. A student can select the outlier in a question asking for the non-TMD finding without recognizing a sensory deficit as a warning sign.",
+          "suggestion": "Balance the anatomic wording. For example, use intermittent locking at meals, painful clicking near the ear on opening, cheek muscle stiffness on awakening, and reduced light-touch sensation over the cheek. Preserve D as the sole neurologic deficit."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B, C and D all contain ‘jaw’, making A stand out visually in a question asking for an atypical finding.",
+          "suggestion": "Vary the phrasing, for example B ‘Intermittent locking while chewing’ and D ‘Painful clicking on opening the mouth’."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0133",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A limits the exam to the left side, B explicitly limits it to the right, and C calls a visibly changing midline fixed. D is the only comprehensive assessment. A student can select it on general test-taking grounds without recognizing a functional shift.",
+          "suggestion": "Offer four plausible interpretations of the same closure exam. Vary the side or sides of transverse involvement and the direction of the functional shift, then ask which interpretation should guide planning."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0127",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box gives the synonym for B in “tips palatally” and explicitly rules out A, C and D with “symmetric,” “no mandibular slide” and “normally related jaw bases.” Almost all the diagnostic work is done for the reader.",
+          "suggestion": "Describe the crown of tooth 8 as lying palatal to its root apex. Offer competing directions of maxillary and mandibular incisor inclination alongside the skeletal and functional explanations. Ask which abnormal inclination the exam demonstrates."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0126",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "B describes the movement in the box, while A, C and D are excluded by the skeletal findings. The learner is recognizing a single pattern, which is easier than the level 3 tag suggests.",
+          "suggestion": "Use cognitive level 2 for recognition of a functional shift."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0129",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0124",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "C and D differ only by side, and the right side has both the deeper lock and the greater damage. No competing risk factor complicates prioritization at difficulty 3.",
+          "suggestion": "Consider difficulty 2 for this straightforward application of the risk factors."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0123",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Once simple subtraction eliminates A and B, “tradeoff” gives away C. In a crowded arch only reduced length reads as a cost of better alignment. Students can answer without knowing the observed effect of canine removal.",
+          "suggestion": "Ask which pair describes the current space discrepancy and a reported change in arch length after removal of the primary canines. Keep the tradeoff language in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0130",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The box explicitly accounts for both lateral incisors in A and D. B is contralateral, and its explanation assumes that eruption of tooth 9 excludes retention of tooth F. A successor can erupt while its primary predecessor remains. The options mostly test tooth numbering instead of recognition of a mesiodens.",
+          "suggestion": "Ask which eruption pattern raises suspicion for a mesiodens and use four plausible patterns, with delayed unilateral eruption and a retained primary central as the key. If retaining B, document exfoliation of tooth F or explain why its location makes it unlikely to obstruct tooth 8."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0128",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "B is the only choice about bones in a question that explicitly asks for a skeletal basis. A, C and D concern teeth. A reader can match “skeletal” to “jaw bases” without knowing which skeletal relationship produces anterior crossbite.",
+          "suggestion": "Replace D with a Class II relationship of the jaw bases. Explain why that sagittal discrepancy would tend to produce increased positive overjet. Supply a supporting fact for the new distractor."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0132",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A gives symmetry and palpability but leaves the location of the bulges unspecified. Bilateral palatal bulges could be symmetric and still indicate ectopic eruption.",
+          "suggestion": "Specify “Symmetric buccal canine bulges in the expected positions” in A."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0144",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0138",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0137",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A assumes the interruption of perfusion persists. The stem says flow stops without distinguishing sustained compression from a transient interruption, and the cue sounds categorical even though OTM-8 describes mixed mechanisms.",
+          "suggestion": "Specify sustained loading and ask which timing and route are most likely at site A under the pressure-tension model."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0140",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0135",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0142",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0134",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A is the only prediction of treatment success and the only strong assurance ('reliably prevents'). B, C and D are cautious statements about assessment factors, each directly cued by plaque, six weeks and crowding. The odd statement can be picked in the negative stem without knowing the evidence on malocclusion.",
+          "suggestion": "Ask which outcome the family can reasonably expect from a passive maintainer. Use parallel outcome choices such as preserving the remaining teeth's relative positions, recovering space already lost, relieving existing incisor crowding and preventing future malocclusion. Key preservation and explain the limits of the evidence."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0141",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0139",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "For this patient A and C give essentially the same advice, to stop while the teeth are straight and wait for movement. B also reduces wear, leaving D as the sole choice to continue and the only one invoking the orthodontist's authority.",
+          "suggestion": "Give the current prescription in the history and make all four choices concrete schedules. For example, with nightly wear prescribed, offer switching to alternate nights, increasing to full-time wear, stopping until movement occurs, or continuing nightly wear. Explain why a comfortable fit and stable alignment do not warrant changing that prescription."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0143",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0136",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0148",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0146",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A, C and D explicitly target disc position, condylar outlines and bone changes. B alone omits an imaging target. A student can eliminate the three stated targets as different from the rheumatologist's concern about active inflammation without knowing which MRI protocol the AAPD recommends.",
+          "suggestion": "Ask which study best assesses active TMJ inflammation and list just the four studies in parallel. Use noncontrast TMJ MRI, contrast-enhanced TMJ MRI, repeat panoramic radiography and TMJ CBCT. Keep the imaging targets in the explanations."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only plan without a stated imaging target. B, C and D explicitly direct attention to condylar outlines, disc position or bony changes. A student can eliminate these by comparing the stated goals with the rheumatologist’s concern about active inflammation, with little knowledge of the imaging modalities.",
+          "suggestion": "Use parallel plans such as A ‘Obtain contrast-enhanced TMJ MRI’, B ‘Repeat panoramic radiography’, C ‘Obtain noncontrast TMJ MRI’ and D ‘Obtain TMJ CBCT’. Keep each modality’s strengths in the explanations."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0147",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B alone offers contact with the prescriber as well as pausing wear. A, C and D all leave the patient managing the new pain on his own.",
+          "suggestion": "Have A offer shorter wear while awaiting prompt review by the prescribing dentist. This tests whether the patient should stop wear completely even when follow-up is arranged. Remove the claim that A delays review if revised."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0145",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

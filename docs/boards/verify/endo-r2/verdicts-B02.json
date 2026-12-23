@@ -1,0 +1,152 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Later stems in the same case set name the answer to R01: R02 asks 'whether tooth 14 has a crack', R03 says 'a worsening crack', R04 says 'the crack stops short of the pulp chamber floor'. If the case-set player lets a student see R02-R04 before locking R01, R01 can be answered without the content.",
+        "suggestion": "Make sure the case-set player shows each item only after the previous one is answered, with no going back to change R01; otherwise reword R02's stem to 'the suspected diagnosis'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "EN-14 is cited to support the key, but its own claim ('Percussion/bite tenderness points to the apical diagnosis (symptomatic apical periodontitis)') and its quote ('a painful response to biting') lend support to distractor A, since her pain is reproduced by biting. The why line for A handles it, but the citation cuts both ways.",
+        "suggestion": "Add one clause to the explanation: biting pain that only one cusp reproduces, with normal percussion of the whole tooth, points to a crack rather than to inflamed periapical tissue."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Options A-C all end with 'of tooth 14'. D does not, and it is the only option with an added qualifier ('with magnification'), so it stands out a little.",
+        "suggestion": "Write D as 'Transillumination of tooth 14 under magnification', or drop 'of tooth 14' from all four options."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The CBCT why line (C) rests only on EN-46's Conditions note, which is about vertical root fracture. EN-46's quote (deep probing in VRF) supports nothing in this item.",
+        "suggestion": "Cite a record on CBCT's limits for detecting cracks and the artifacts metal causes (for example the AAE/AAOMR position statement on CBCT), or keep C's why line to what the sources support."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem's key word 'crack' ('the crack had split') shows up again only in the key ('by the crack'). Distractor C (a craze line in the enamel) is too weak to tempt anyone: craze lines are a normal finding.",
+        "suggestion": "Drop 'by the crack' from A ('An isolated, narrow deep probing depth on one surface'), and replace C with a finding that sounds like a worse crack but is not one, e.g. 'A crack line now visible across the marginal ridge'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B's why line says new percussion tenderness 'points to apical inflammation'. A split tooth is often tender on biting and percussion too, so B is not so much wrong as nonspecific. The memory cue adds 'narrow', which is the VRF descriptor from EN-46 and is not in EN-45.",
+        "suggestion": "B: 'New tenderness is nonspecific: apical inflammation or a worsening crack can cause it, so it does not single out a split.' Either add 'narrow' to option A or take it out of the memory cue."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Recognizing which sign marks a split tooth is recall or comprehension, not cognitive level 3, and its phase is closer to dx than to plan.",
+        "suggestion": "Cognitive level 2; phase dx."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The opening sentence 'She asks how a worsening crack would show.' does nothing, and it puts the question in the patient's mouth awkwardly.",
+        "suggestion": "Stem: 'At a recall visit, which finding would most suggest that tooth 14 has split?'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "key",
+        "severity": "low",
+        "detail": "For a cracked, root-filled molar in a patient who clenches, many texts name a full-coverage crown as the standard restoration. The only crown offered (A) is ruled out by its timing, so D is the best option given, but the item could be read as teaching that an onlay is preferred over a crown here.",
+        "suggestion": "Word D as 'A cuspal-coverage restoration (crown or onlay) placed without delay', or make D the prompt crown and A the onlay after 6 months in a temporary."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem says the crack progressed 'over the next months' but never says why the diagnosed cracked tooth got no cuspal coverage first, which is the usual next step. Students may wonder whether the case is teaching that waiting was acceptable.",
+        "suggestion": "Add 'She put off treatment, and over the next months the pain becomes spontaneous...'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B ('No apical diagnosis applies once infection spreads past the tooth') is an absolute that no one would pick, so in effect the item has three options.",
+        "suggestion": "Replace B with a real AAE term students confuse, e.g. 'It is asymptomatic apical periodontitis, because the radiolucency shows a long-standing lesion'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and D say nearly the same thing (start the antibiotic now, put source control off), so they fall together, and B and C are a mirror pair that differ only on the antibiotic. That leaves a simple choice between B and C. Separately, R07's stem ('Which antibiotic ... suggest for him?') tells a student who can see it that an antibiotic is given, which rules out C.",
+        "suggestion": "Replace D with a different, plausible error, e.g. 'Debride the canal, leave the tooth open between visits to drain, and add an antibiotic' (leaving the tooth open is not recommended). Show R07 only after R06 is answered."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box (38.6 °C / 101.5 °F, firm swelling of the lower face beyond the alveolar process, malaise) meets standard oral surgery referral criteria (Hupp: temperature over 101 °F, swelling beyond the alveolar process). The key is still the best of the four options under the ADA guideline, but the explanation never mentions a next-day recheck or referral.",
+        "suggestion": "Add to the explanation: 'Recheck within 24 hours; a fever over 38.3 °C (101 °F) with facial swelling is a common threshold for referral to an oral and maxillofacial surgeon if he does not improve or source control cannot be done today.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation ('a drained, localized abscess would get no antibiotic') and C's why line ('No antibiotic is right for a localized abscess once drained') leave out the AAE exception that EN-61's conditions name (immunocompromised patients or those with predisposing conditions).",
+        "suggestion": "Add 'in a healthy patient' to both sentences."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A childhood hives history is the kind of penicillin label that allergy evaluation often removes (AB-5: about 10% report a penicillin allergy, under 1% are truly allergic). The stem correctly ties the answer to the ADA 2019 guideline, but the explanation leaves that teaching point out.",
+        "suggestion": "Optionally add one line: suggest he have the penicillin allergy label evaluated (allergy referral), since most such labels are not true allergies."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The stem asks for a finding that suggests deep space spread 'calling for hospital care'. Option B is a persistent fever of 38.6 °C (101.5 °F) the day after treatment. A temperature above 101 °F is a standard criterion for oral surgery referral and hospital admission (Hupp's referral criteria; Flynn's admission criteria), yet the explanation and B's why line call it something that just 'needs watching' or 'close review'. Taught that way, students may come away thinking a high fever does not warrant referral, and B satisfies the second half of the stem.",
+        "suggestion": "Shorten the stem to 'Which finding would most strongly suggest that the infection has spread into the deep fascial spaces?' Rewrite B's why line: 'A fever over 38.3 °C (101 °F) is itself a common reason to refer, but on its own it does not point to deep space spread the way trismus, dysphagia and dyspnea together do.' Make the explanation's 'needs watching' match."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A (tender, enlarged nodes) and B (38.6 °C) repeat yesterday's findings word for word, so a student rules them out simply because nothing changed. D is the only option that describes a worsening, which makes the item easy to answer by test-taking skill alone.",
+        "suggestion": "Replace A and B with new but benign next-day findings, e.g. 'Pus draining from the access opening' and 'Tooth 19 still tender to percussion'."
+      }
+    ]
+  }
+]

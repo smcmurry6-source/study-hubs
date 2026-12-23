@@ -1,0 +1,35 @@
+[
+ {"id":"R01","verdict":"pass","issues":[
+  {"check":"ambiguity","severity":"low","detail":"The box gives 'about 30 g is missing' and the explanation treats all of it as swallowed. That is the usual worst-case assumption, but nothing says so.","suggestion":"Add 'assume all of the missing paste was swallowed' to the stem, or say in the chief complaint that he ate about 30 g."},
+  {"check":"rationale","severity":"low","detail":"D's why line mentions cardiac monitoring, which option D does not list. Also, option C says nothing about oral calcium, which many protocols still give at 5-15 mg/kg before transfer.","suggestion":"Add cardiac monitoring to option D or drop it from the why line. Optionally note in the explanation that oral calcium and a call to poison control go with the transfer."}
+ ]},
+ {"id":"R02","verdict":"pass","issues":[
+  {"check":"distractor","severity":"low","detail":"In option D, 'Removing unsupported enamel' can read as conflicting with adhesive minimal intervention, where weakened enamel that composite can support is often kept. A strong student could hesitate between B and D.","suggestion":"Reword D to 'Removing only carious dentin and enamel that cannot be supported by the bonded restoration'."}
+ ]},
+ {"id":"R03","verdict":"pass","issues":[
+  {"check":"ambiguity","severity":"low","detail":"ADA 2023 splits moderate and advanced lesions by depth. Here the box calls the lesion 'advanced' but the radiograph says only 'in dentin, clear of the pulp'. The key depends on the lesion being advanced, because for moderate lesions the options carry no priority.","suggestion":"Give the radiographic depth that matches ADA's advanced category, e.g. 'into the inner third of dentin, clear of the pulp'."},
+  {"check":"giveaway","severity":"low","detail":"The stem's 'Before a preformed metal crown is placed' is echoed only in D ('the crown seals the lesion').","suggestion":"Shorten D to 'No carious tissue removal (seal the lesion)'."}
+ ]},
+ {"id":"R04","verdict":"pass","issues":[
+  {"check":"style","severity":"low","detail":"'Recommend LEAST' is awkward for an agent the guideline actively suggests NOT using. Also, A is the only home-applied product, which points to it.","suggestion":"Ask 'which does the ADA 2018 guideline suggest NOT using when the others are accessible?' Optionally make one distractor a home-use product too."}
+ ]},
+ {"id":"R05","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"B and C are both restorations, so the student can rule them out together. The box also lists every sign of inactivity at once (shiny, hard, plaque-free, cleansable, unchanged).","suggestion":"Swap C for a nonrestorative distractor such as '5% sodium fluoride varnish every 3 months'. That also tests whether an arrested lesion needs any active treatment despite his diabetes."}
+ ]},
+ {"id":"R06","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"D says 'with cotton-roll isolation', but the box says the area stays wet despite cotton rolls, so the option rules itself out.","suggestion":"Make D 'Place a resin-based sealant after etching and drying the exposed fissures'."}
+ ]},
+ {"id":"R07","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"A's why line opens with 'Controlling the causes comes first', which half-endorses A.","suggestion":"Reword it: 'Diet control is part of care, but alone it leaves a non-cleansable, active cavity that usually needs restoring.'"}
+ ]},
+ {"id":"R08","verdict":"pass","issues":[
+  {"check":"current","severity":"low","detail":"The '>75% replace' practice figure (B's why line) comes from older studies cited in a 2014 review, and repair is now more common. The absolute 'there is no ADA guideline on repair' may also date (FDI has a policy statement on repair).","suggestion":"Soften B's why line to 'surveys found dentists more often replaced than repaired'. Phrase C's rebuttal as 'ADA has no clinical practice guideline grading repair'."}
+ ]},
+ {"id":"R09","verdict":"fix","issues":[
+  {"check":"giveaway","severity":"medium","detail":"The stem rules out each distractor by name: 'proximal surfaces' sound rules out Class III, 'incisal edge' sound rules out VI and 'gingival third' sound rules out V. That leaves Class I by elimination, with no need to know that anterior lingual pits are Class I.","suggestion":"Cut the stem to 'a cavitated lesion confined to the lingual pit of tooth 7'. Optionally add a Class IV or Class II distractor."},
+  {"check":"style","severity":"low","detail":"The options are out of order (VI, I, III, V).","suggestion":"Order them I, III, V, VI."}
+ ]},
+ {"id":"R10","verdict":"pass","issues":[
+  {"check":"copy","severity":"low","detail":"The option strings reproduce the ADA page's exact formatting ('0.9% (9,040 ppm)'). These are facts, not prose, but the item reads as recall of one web page.","suggestion":"Optionally give the ppm values only, or ask the student to convert 5% NaF to % fluoride ion."}
+ ]}
+]

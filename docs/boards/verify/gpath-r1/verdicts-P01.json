@@ -1,0 +1,139 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B calls the aorta the wrong route for a venous embolus. The usual pulmonary route is correct here, but a right-to-left shunt can permit paradoxical embolism.",
+        "suggestion": "Say that a leg clot ordinarily travels to the lungs and does not explain embolism from atrial fibrillation in this case."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B is the only option without the word “platelet.” Opening with “Despite the platelet count” draws attention to that split, especially after the PT question in R03. A normal count alone cannot exclude A or C.",
+        "suggestion": "Ask which mechanism of warfarin could prolong bleeding. Replace D with a second coagulation mechanism such as enhanced antithrombin-mediated inhibition of factor Xa, and cite the heparin mechanism in GHE-10."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Identifying B requires direct recall of warfarin’s target. The INR trend and local findings are unnecessary for choosing it, so level 3 and difficulty 3 appear high.",
+        "suggestion": "Consider level 2 and difficulty 2 if the drug is still named in the stem."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B says the cerebral route assumes a source such as a left atrial thrombus. The stem asks about the likely route of a known leg thrombus. An unusual venous-to-arterial passage is possible.",
+        "suggestion": "Explain that a detached leg clot ordinarily travels through the right heart to the pulmonary arteries. The atrial fibrillation would raise concern for a separate source of emboli."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "C is the only test whose name repeats “heparin” from the medication history. A student can match that word without knowing how the infusion is monitored. A and D also both point to the same PT measurement.",
+        "suggestion": "Label C “Anti-Xa activity assay” and specify calibration for unfractionated heparin in the explanation. Replace D with a distinct test such as a fibrinogen assay and update its rationale and support."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The transfer record and explanation use PTT for routine infusion monitoring. Many laboratories use PTT as shorthand for the activated assay, but GHE-9 distinguishes the terms.",
+        "suggestion": "Use “activated partial thromboplastin time (aPTT)” consistently for the clinical assay, with a matching citation."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The stem defines B by describing new vessel sprouts. The patient history plays no role in identifying the term.",
+        "suggestion": "Consider difficulty 1 for this direct terminology question."
+      }
+    ]
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "GFL-5 describes plasma leakage but its quoted wording blurs the cause. It does not explicitly establish the increased vascular permeability named in B.",
+        "suggestion": "Add GPI-2 and GPI-4 to support the causal link between histamine, permeability and fluid escape in B and C."
+      }
+    ]
+  },
+  {
+    "id": "R13",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R14",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The box labels the platelet count “low,” and C alone restates that result as “fewer platelets.” This lets a reader select C without connecting marrow suppression to platelet production or distinguishing it from aspirin’s effect.",
+        "suggestion": "Omit the platelet count from the findings and ask which laboratory finding would reflect marrow suppression. Contrast a decreased platelet count with impaired platelet function, prolonged PT and prolonged aPTT. Update the explanations and citations."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The medication history adds the brand and trademark “Bayer®” to aspirin.",
+        "suggestion": "Use “Aspirin daily” in the box."
+      }
+    ]
+  }
+]

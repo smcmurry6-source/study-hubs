@@ -1,0 +1,32 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "current", "severity": "medium", "detail": "The explanation and key teach that bruise colors (purple vs yellow-green) date injuries to different times. Current forensic and pediatric evidence says bruise color cannot reliably age a bruise, so 'different colors = different stages' taught as fact is shaky. The source supports 'injuries in different stages of healing', not color dating.", "suggestion": "Keep B but reword it as 'Bruises on both cheeks, appearing to be of different ages', and add one line to the explanation: color is only a rough guide and cannot date a bruise precisely. The concern is also bilateral bruising of the cheeks (a protected, non-bony site) that one fall onto the mouth does not explain. Say so too."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation leaves out the strongest non-option red flag in the box, the history changing from the couch to the playground (a discrepant history, quoted in ABU-5).", "suggestion": "Add a clause: the changing history adds to the concern, but among the oral and facial findings the multi-age bilateral bruising stands out."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The box's description ('two opposing curved rows of small bruises forming an oval') rules out both animals without any knowledge of the threshold, so the item really only tests A vs D. That fits difficulty 1, but the distractors are weak.", "suggestion": "Optional: replace B or C with 'An adolescent human' or 'A child about his own age' so that the 3.0 cm cutoff has to be applied."},
+    {"check": "style", "severity": "low", "detail": "B's why line starts 'Cat bites also tear or puncture', and 'also' points at C, which students see as a separate option. The stem says 'the AAPD's guidance', but the source is the joint AAPD/AAP clinical report.", "suggestion": "Write 'Cat bites puncture or tear flesh...' and 'the AAPD/AAP clinical report' in the stem."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "A's why line says that seeking an explanation 'makes the dentist the investigator'. Asking a caregiver how an injury happened is a normal part of the history, and the AAPD/AAP report treats a history that fits or doesn't fit the injury as central. So the stated reason is partly wrong teaching. What is wrong with A is waiting on the explanation to decide whether to report, when suspicion already exists (here the history has already changed once). ABU-3 is PARTIAL on exactly this inference.", "suggestion": "Rewrite A's why line: 'Taking a history is appropriate, and it has already been taken and changed; once suspicion exists, the report doesn't wait on a caregiver's explanation, and further questioning (or confronting her with the boyfriend nearby) is the agency's job.'"},
+    {"check": "ambiguity", "severity": "low", "detail": "'Before he leaves the office' implies a timing standard, and ABU-3 says no cited source gives one.", "suggestion": "Use 'What is the dentist's responsibility regarding these findings?' or keep the phrase only as a setting, with no timing claim in the explanation."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation could note that the minimum-necessary standard still applies to the disclosure; that's not needed for the key.", "suggestion": "Optional clause: disclose what the report needs."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "D is the longest and most procedurally complete option ('present the full consent discussion, and document the call'), echoing the guidance's wording; C is close in length, so the cue is mild.", "suggestion": "Give C matching detail, e.g., 'Phone her father, present the full consent discussion, and document the call', so that only the custody fact separates C and D."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "copy", "severity": "low", "detail": "The quoted phrase 'any and all treatment deemed necessary' looks like the source's example wording of a blanket form.", "suggestion": "Acceptable as an illustration; optionally paraphrase it, e.g., 'whatever treatment the dentist finds necessary'."},
+    {"check": "rationale", "severity": "low", "detail": "A's why line 'Right answer, wrong reason' is confusing, since 'No' is shared by three options.", "suggestion": "Use 'No is right, but no 12-month expiry rule exists; the form fails on its wording, not its age.'"}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "In the case set, R05's explanation ('A minor cannot give legal consent, so permission must come from a parent') gives away R07 if feedback is shown between items.", "suggestion": "Make sure the set shows no feedback until the last item, or trim that sentence from R05's explanation."}
+  ]},
+  {"id": "R08", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "D is ruled out by logistics in the box (the mother is at work), not by behavior-guidance content, so it tests reading and not knowledge, and it leaves only three real options.", "suggestion": "Replace D with a content-based distractor that is wrong under AAPD guidance, e.g., 'Not describing the steps ahead of time, so she has less to worry about' (it contradicts tell-show-do and predictability), with a why line that says so."},
+    {"check": "giveaway", "severity": "low", "detail": "A and C are a near-identical pair differing in one clause, which cues that the key is one of them. B carries the absolute 'any', found only in a distractor.", "suggestion": "Accept the pair (it tests the key point), but make B 'Oral sedation before starting' without 'in place of any behavioral approach'."},
+    {"check": "citation", "severity": "low", "detail": "The stem says 'Under AAPD behavior guidance', but B's why line rests on LA-85, a 2016 literature review, not AAPD.", "suggestion": "Cite AAPD's behavior guidance on pharmacological management, or drop 'AAPD' from the reasoning for B."}
+  ]}
+]

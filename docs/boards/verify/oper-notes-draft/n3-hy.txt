@@ -1,0 +1,4 @@
+High-copper amalgam (6% copper or more) reduces or eliminates the weak, corrosion-prone gamma-2 (tin-mercury) phase, so it outlasts low-copper amalgam. <span class="ref" data-ref="AMG-3"></span>
+C-factor = bonded / unbonded surfaces; a Class I filled in one increment is 5 / 1, so place conventional composite in increments of about 2 mm. <span class="ref" data-ref="CMP-6"></span><span class="ref" data-ref="CMP-7"></span>
+Radiant exposure = irradiance x time: 1 W/cm2 for 20 s gives 20 J/cm2, within the 16-24 J/cm2 reported for a 2 mm increment. <span class="ref" data-ref="CMP-8"></span>
+Glass ionomer bonds chemically to tooth calcium and releases fluoride; RMGI adds HEMA and a light-cure step, gaining early strength but losing biocompatibility. <span class="ref" data-ref="GIC-2"></span><span class="ref" data-ref="GIC-4"></span><span class="ref" data-ref="GIC-8"></span>

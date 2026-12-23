@@ -36,5 +36,8 @@ __pycache__/
 tools/trailer/out/
 tools/trailer/names.local.json
 
+# Boards hub: cached copies of fact sources (tools/boards/check-quotes.mjs)
+.cache/
+
 # The cram video (tools/cram-video/): its working files, recordings and the video are never committed
 tools/cram-video/out/

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B is the only option with an absolute qualifier ('alone'), which makes it easier to discard one of the two continuation plans.",
+        "suggestion": "Use 'Continue clopidogrel and use dose timing in place of socket pressure' to make the proposed substitution explicit."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "AC-4 supports A. The explanation for C and D also invokes apixaban's role in reducing systemic embolism and stroke in atrial fibrillation. AC-3 identifies the drug class and covers dental timing but omits that indication.",
+        "suggestion": "Add a fact record documenting apixaban's indication for reducing stroke and systemic embolism in nonvalvular atrial fibrillation."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  }
+]

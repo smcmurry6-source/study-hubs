@@ -1,0 +1,33 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "Arithmetic checks out: D = 3 (teeth 3, 14, and 19 as filled with caries, code 2), M = 1 (tooth 30 lost to caries at age 20, code 4, counted because he is under 30), F = 3 (teeth 4, 12, 20), sealants on 2 and 15 excluded, so DMFT = 7. Each distractor's arithmetic also checks out (6 = no M, 8 = tooth 19 double-counted, 9 = sealants counted as F). The problem is the memory cue 'sealants and crowns are not F', which teaches something wrong. WHO Basic Methods code 7 (left out of the DMFT) covers bridge abutments, implants, veneers, and crowns placed for reasons other than caries. A tooth crowned because of caries is scored code 3 (filled) and does count in F. The cited fact IDX-2 also sums this up too broadly as 'teeth with crowns ... are not counted'.", "suggestion": "Reword the cue to 'Each tooth once: filled + caries = D; sealants, bridge abutments, implants and non-caries crowns or veneers are not counted.' Correct IDX-2's summary to match."},
+    {"check": "style", "severity": "low", "detail": "The box headings are 'Background and/or Patient History' and 'Current Findings', not the Patient / Chief Complaint / History / Findings labels the checklist names. This is fine if it is the house INBDE style.", "suggestion": "Keep it consistent with the rest of the bank."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "current", "severity": "low", "detail": "CDC's federal position on fluoridation has been changing since 2025. The stem anchors the answer to 'CDC's account', which is enough, but the wording should be checked against CDC's page again before release.", "suggestion": "Re-check CDC's 'About Community Water Fluoridation' page at release."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The box gives both the band's visibility and the depth in mm, so the item becomes a lookup. That is acceptable at cognitive level 2. Teeth 2 and 3 (FDI 17 and 16) are WHO index teeth, so the scoring holds under either the full-mouth or the index-tooth method.", "suggestion": "Optionally give only the band's visibility, so students have to know the cutoffs."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'Which group had a higher prevalence' does not say higher than what. Each option implicitly means 'compared with its counterpart' (no diabetes, non-flossers, no recent visit, men).", "suggestion": "Reword to 'which group had a higher prevalence of total periodontitis than its comparison group?'"},
+    {"check": "style", "severity": "low", "detail": "The explanation reads 'greatest among, among others, adults...', a duplicated word.", "suggestion": "Change to 'was greatest among men, Mexican Americans, smokers, those below the poverty level and adults with self-reported diabetes (59.9%)'."},
+    {"check": "tags", "severity": "low", "detail": "Tagged FK7, while R06, which draws on the same Eke source, is FK10. Diabetes is also an obvious risk factor, so difficulty 1 may fit better than 2.", "suggestion": "Align the FK tags across the Eke items and consider difficulty 1."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "current", "severity": "low", "detail": "The federal status of fluoridation has been in flux since April 2025. The key is correctly anchored to 'the PHS 2015 recommendation', so it stays right either way. The options match their sources: 0.7 (PHS), 1.2 (top of the 1962 range), 2.0 (EPA secondary MCL), 4.0 (EPA MCL).", "suggestion": "Re-check at release that CDC and PHS still list 0.7 mg/L."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The arithmetic is right: 34.4 + 7.8 = 42.2. Two of the options add up to the key, so a test-wise student can reason toward C without knowing the figure. This is mild and doubles as the teaching point.", "suggestion": "Optionally replace B with another plausible figure (for example 47%, from the earlier 2009-2010 report) so the sum is not visible in the options."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Three options are about plaque indices and only the key is about the gingival index, so the exception is also the odd one out. C and D both describe the O'Leary record. The content of every option is right: GI 1 = mild inflammation with no bleeding; PlI 0-3 at the margin; PCR is present/absent and reported as a percentage.", "suggestion": "Replace C or D with a true statement about the Gingival Index (for example 'a Gingival Index score of 3 includes a tendency to spontaneous bleeding')."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The memory cue says 'it can't go down', which is slightly absolute. A population's mean DMFT can fall as cohorts change, and over 30 years old M counts teeth lost for any reason. For the same children with no new disease, though, the key is right.", "suggestion": "Change the cue to 'treatment moves teeth from D to F; it doesn't lower an individual's DMFT'."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": []},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "This is pure recall of an exact survey figure for each age band. The figures match the source (1.2 / 5.9 / 11.4 / 19.7%). Its value for the INBDE is modest, but it is correctly tagged cognitive level 1, difficulty 1.", "suggestion": "Optionally test the trend or the 'about 1 in 5' figure instead of exact decimals."}
+  ]}
+]

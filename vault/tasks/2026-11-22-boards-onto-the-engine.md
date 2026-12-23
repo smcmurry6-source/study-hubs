@@ -60,11 +60,11 @@ engine reach it without a second copy.
       says it's on the engine (T-07, #562; the hub note 2026-11-25).
 - [x] [Package 3](2026-11-22-sustainable-for-years.md)'s box ticked when the storage bound is built (`migration_v105.sql` applied 2026-12-01 at about 08:48 UTC, 2:48 am Central, #595).
 - [x] T-12 in the shared engine (2026-12-14). Per-hub review gaps, Today's 12 and readiness, off by default.
-- [ ] T-12 on the boards branch when it next brings in `main`. Write `SRS` and `BUDGET` from `src/boards/config.js`
+- [x] T-12 on the boards branch when it next brings in `main`. Write `SRS` and `BUDGET` from `src/boards/config.js`
       to `core.json` as `srs` and `plan` in `tools/build-boards.js`. Rebuild the index, check Home and the drill,
       and mark the brief done. Keep the shared planner and tests as the source of truth.
 - [x] T-14 in the shared engine (2026-12-14). Standalone and case blocks, off by default.
-- [ ] When `claude/boards-hub` brings in the T-14 engine changes, rebuild with `node tools/build-boards.js`,
+- [x] When `claude/boards-hub` brings in the T-14 engine changes, rebuild with `node tools/build-boards.js`,
       check both block types with the converter's `mock.blocks`, and tick T-14 in the branch handoff.
 - [ ] T-15 (boards' wiring) also brings in what T-11 (#587) left for it: `sw.js` precaches `hubs/boards/content/facts.json` with
       the hub's other content (`HUBS` precaches only core, questions, notes and study), and the About page's entry for

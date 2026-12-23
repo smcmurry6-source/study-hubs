@@ -1,0 +1,34 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "D is the longest and only hedged option ('A breach unless ...'); A and C pair as 'Not a breach' leaving B vs D.", "suggestion": "Lengthen one distractor with a comparable qualifier, e.g. B: 'A breach only if the wrong recipient confirms having opened and read the attached plan'."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A and D share the same injury (torn labial frenum), cueing that the answer is one of the pair; the 4-month-old 'tripped while walking' is absurd enough to be picked on common sense.", "suggestion": "Make the D history less glaring (e.g. 'parent says he rolled off the couch onto a toy') or give another distractor a frenum injury too."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "copy", "severity": "low", "detail": "The retained surgical sponge is the source's own classic example and a stock prep-question scenario; not dental.", "suggestion": "Use a dental analog (e.g. a bur fragment left in an extraction socket, or wrong-tooth extraction) while keeping the key on the definition."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "Option A and its why line rely on NIA's 'Talking With Your Older Patients' advice for older adults with hearing loss who lip-read; this patient is 52 and a native ASL signer, so the NIA source fits loosely.", "suggestion": "Reword A as 'Speak directly to him, not to the interpreter' (standard interpreter etiquette) or drop 'NIA's advice' from the stem and justify A generally."},
+    {"check": "giveaway", "severity": "low", "detail": "C is the only option with a justifying clause ('since he asks for her to do it').", "suggestion": "Add a brief rationale clause to one other option, e.g. D: 'Ask him when scheduling how he prefers to communicate, and note it in the chart'."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Distractors A, C and D are weak (proof, age check, a second witness), and B echoes NIA's 'report what you see'; acceptable for difficulty 1 but easy.", "suggestion": "Consider a stronger distractor such as 'The patient's consent to the report' or 'A written statement from the patient'."}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "Option A says the mother was 'told last year of the care and how to get it', but the box says 'No previous dental visits', so it is unclear who informed her; 'who never came' does not say came where. AAPD's test needs her properly alerted by a health care provider about the condition, the treatment and how to access it.", "suggestion": "Reword A: 'A covered mother whose pediatrician explained the decay, the treatment needed and where to get it last year, but who never made the dental visit'."},
+    {"check": "ambiguity", "severity": "low", "detail": "Findings list caries on 'teeth A, J, K, T' but then call S 'carious tooth S'; S is missing from the caries list. Also A, J, K, T already span all four quadrants, so option C adds little that is new.", "suggestion": "Add S to the caries list; make C clearly an added fact (e.g. 'a second abscess and a fistula on tooth L')."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "citation", "severity": "medium", "detail": "The key D asserts chart retention is 'not by HIPAA'; REC-4's conditions explicitly say items must not key on the unsourced point that no federal law sets clinical chart retention, and HPA-20 is [partial] with that sentence marked an inference. The fact is true (HHS FAQ) but the item keys on an unverified claim.", "suggestion": "Either verify and cite HHS's FAQ that HIPAA sets no medical-record retention period, or reword D to what is sourced: 'Hold off: retention of child patients' records is set by each jurisdiction' and keep the HIPAA documentation point in C's why line only."},
+    {"check": "giveaway", "severity": "low", "detail": "C is the only 'Proceed' option against three 'Hold off' options, which narrows guessing.", "suggestion": "Make one more option a 'Proceed' (e.g. 'Proceed: records may be shredded once a patient is inactive for 5 years')."}
+  ]},
+  {"id": "R08", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem says she 'could not have discovered it sooner' and that 'the state applies a discovery rule'; only the key C echoes 'discovery'. A student can answer by matching the word without knowing what the discovery rule does, so cognitive level 3 is overstated.", "suggestion": "Remove the stem's naming of the rule, e.g. 'Her state's law delays the start of the period for an injury the patient could not have found', and/or recast the key without 'discovery' ('She may still file within a reasonable time after learning of the fragment'); or ask which doctrine helps her, with discovery rule, res ipsa loquitur, respondeat superior and minority tolling as options."},
+    {"check": "tags", "severity": "low", "detail": "Cognitive level 3 is high for an item that hands the rule to the student.", "suggestion": "Tag cognitive level 2 unless rewritten as above."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": []},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "State breach laws may add shorter deadlines or attorney-general notice; the stem asks specifically about HIPAA's rule, so the key holds.", "suggestion": "Optionally add 'Under HIPAA alone' to the stem to preempt state-law objections."}
+  ]}
+]

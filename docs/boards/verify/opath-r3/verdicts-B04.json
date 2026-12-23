@@ -1,0 +1,74 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Hands and feet clear' and 'No recent infection or cold sores' are included mainly to rule out erythema multiforme, and the 5% figure settles A.",
+    "suggestion": "Acceptable; these are normal pertinent negatives at this difficulty."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Convergence cue: 'whole mouth' is in C and D, 'lifelong' in B and C, and 'new biopsy' in A and C. C is the only option with all three repeated features, so it can be assembled without knowing proliferative verrucous leukoplakia.",
+    "suggestion": "Balance the features, e.g. B 'Wider laser removal of all plaques, then lifelong checks and a new biopsy of any treated site that changes'; D 'Checks of the whole mouth and a new biopsy wherever it changes, for 3 years, then routine recall'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The radiograph shows a lesion below carious, resorbing primary molars, so a radicular (inflammatory) cyst of a primary molar is the main real-world differential; the explanation only hints at it.",
+    "suggestion": "Name it in the explanation: an inflammatory cyst from a primary molar can envelop the premolar, and histology with the surgical findings tells them apart."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "The item turns on 'about multiplicative' (B) against 'more than multiplicative' (D). Much standard teaching describes the joint effect of tobacco and alcohol simply as multiplicative, so a student who knows the synergy well can miss it; only one source's wording separates the two.",
+    "suggestion": "Test the synergy itself, e.g. options: the risks stay independent and the higher one applies; the combined risk is about the sum; the combined risk is far greater than the sum (key, multiplicative or more); one habit offsets part of the other. Update the why lines and memory cue."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'The two relative risks added together' is not how an additive model is defined (it is RR1 + RR2 - 1), so A and C are loosely worded.",
+    "suggestion": "Speak of the added risks rather than adding relative risks."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "A repeat biopsy only weeks after the first may look premature to some students; the explanation does not say why the earlier result is not enough.",
+    "suggestion": "Add that the first sample was read with Candida present and the lesion has since changed, so it needs reassessment; referral is equally acceptable."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C ('now cured') and D ('check it again in a year') are weak next to a biopsy-proven dysplasia that persists.",
+    "suggestion": "Strengthen D, e.g. 'Leukoplakia with dysplasia: recheck in 6 months once he has quit smoking'."
+   }
+  ]
+ }
+]

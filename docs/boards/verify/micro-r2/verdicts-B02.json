@@ -1,0 +1,23 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[
+    {"check":"ambiguity","severity":"low","detail":"C is correct for the proteins' direct targets. The phrase 'tumor suppressor activity' leaves the target unspecified, which can confuse students familiar with increased p16 expression in HPV-associated carcinoma.","suggestion":"Ask how E6 and E7 affect the activity of their respective tumor suppressor targets, as described in VRL-8."}
+  ]},
+  {"id":"R03","verdict":"fix","issues":[
+    {"check":"giveaway","severity":"high","detail":"B can be reconstructed from the options alone. Dextran is the only repeated first entry (A, B), lactic acid is the only repeated second entry (B, D), and C is the exact reversal of B. The two singleton entries in A and D are the starting sugars named in the stem.","suggestion":"Balance the combinations. For example, ask which glucose-derived material contributes to plaque structure and which fructose-derived product promotes mineral loss. Cross dextran versus free glucose with lactic acid versus unfermented fructose in all four combinations, omitting the explicit polymer and fermentation-product clues."}
+  ]},
+  {"id":"R04","verdict":"fix","issues":[
+    {"check":"ambiguity","severity":"medium","detail":"D is intended, but B can also be read as unsupported if 'a yeast growth pattern' means the unicellular yeast form as distinct from the pseudohyphal form in A. The report describes chains without specifying the elongated buds and constricted junctions that help identify pseudohyphae.","suggestion":"Describe chains of elongated buds with constrictions at the junctions and reword B as 'The budding is characteristic of yeasts.' This preserves D as the single unsupported interpretation."}
+  ]},
+  {"id":"R05","verdict":"pass","issues":[]},
+  {"id":"R06","verdict":"pass","issues":[]},
+  {"id":"R07","verdict":"fix","issues":[
+    {"check":"distractor","severity":"medium","detail":"C proposes one possible local condition covered by D. The stem asks why the proportions 'might' differ, but the rationale dismisses C for lack of evidence about differential clearance. OBF-2 establishes general clearance without resolving the site comparison. D also repeats 'different' from the stem and is the only broad ecological explanation.","suggestion":"Ask which conclusion the observations best support. Recast C as 'The samples establish that chewing clears more bacteria from enamel' and D as 'Shared salivary exposure is compatible with site-specific microbial communities.' Make A and B parallel conclusions."}
+  ]},
+  {"id":"R08","verdict":"pass","issues":[]},
+  {"id":"R09","verdict":"pass","issues":[]},
+  {"id":"R10","verdict":"pass","issues":[]},
+  {"id":"R11","verdict":"pass","issues":[
+    {"check":"giveaway","severity":"low","detail":"D stands out as the only named protein with an alphanumeric designation. A, B and C are structural or matrix constituents.","suggestion":"Consider replacing one distractor with another named S. mutans surface protein that has a different documented ligand, and cite its function."}
+  ]}
+]

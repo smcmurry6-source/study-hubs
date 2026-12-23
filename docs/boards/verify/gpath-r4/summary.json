@@ -1,0 +1,147 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 9,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0138",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem asks for a general fact about free radicals. C can be selected without using the gingival sample or any other patient finding, so the level 2 application tag is generous.",
+          "suggestion": "Tag this as recall or ask students to interpret a change in the patient's sample after an antioxidant intervention."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "NEO-4 and NEO-16 support C, but the records under R02 omit the specific histologic features discussed in A and D. NEO-7 concerns metastasis, which none of the choices addresses.",
+          "suggestion": "Replace NEO-7 with NEO-10 from R01 to support the distinction between squamous differentiation and evidence of invasion."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C is favored, but some moderately differentiated tumors also retain keratinization and intercellular bridges. The box gives little indication of how extensively the tumor resembles normal squamous epithelium.",
+          "suggestion": "Specify that most tumor nests closely resemble mature squamous epithelium and show abundant keratinization, or ask which interpretation the biopsy most strongly favors."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B is the best interpretation, but the degree of resemblance and extent of keratinization are unspecified. Moderately differentiated tumors can retain some of both, although the reason given in A is incorrect.",
+          "suggestion": "Describe most tumor cells as closely resembling normal squamous cells with abundant keratinization, or ask which interpretation the findings most strongly favor."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0111",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "C is the intersection of two conspicuous cues. B, C and D repeat 'The findings inform T and N', while the pending distant workup makes the opposite claims of certainty in B and D easy to discard. A student can select C by matching repeated phrases and the word 'pending' without knowing what T or N measures.",
+          "suggestion": "Ask which components the local extension and separate regional node deposit inform, in that order. Use four parallel pairs such as T and T, T and M, T and N, and N and M. Keep the point about unresolved distant disease in the explanation."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "C can be selected by combining the prefix shared by A, C and D with the ending shared by B and C. The pending workup points to that ending even without knowing how to classify a regional node.",
+          "suggestion": "Keep the primary lesion under T in every option. Cross two interpretations of the node (part of T or separate N involvement) with two interpretations of distant status (unresolved or presumed absent because no distant disease has been reported). Update the rationales."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0137",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

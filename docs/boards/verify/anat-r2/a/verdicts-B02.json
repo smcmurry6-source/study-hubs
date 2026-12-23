@@ -1,0 +1,73 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The phase tag is set to 'plan', whereas the stem describes an intraoperative step ('During endodontic access of tooth 3, three primary canal orifices are located...').",
+        "suggestion": "Change the phase tag from 'plan' to 'tx' to match the intraoperative treatment context."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The 'Why each option' explanation for D states flatly that 'coronal mantle dentin forms first peripherally without tubules.' Although the cited emissivity review paper includes that phrasing, standard oral histology describes coronal mantle dentin as containing sparse or terminal-branched dentinal tubules (with only the outermost sub-DEJ zone potentially atubular).",
+        "suggestion": "Revise the option D rationale to state that coronal mantle dentin forms first peripherally beneath the dentinoenamel junction (with sparse terminal-branched tubules) rather than claiming it forms completely without tubules."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem begins with 'While immediately suspending dental treatment and activating emergency medical services,' which telegraphs an acute central stroke (upper motor neuron lesion) rather than a peripheral CN VII lesion. A test-wise student can immediately eliminate options C and D from the EMS activation cue without evaluating forehead sparing or limb weakness, collapsing the 2x2 matrix to a 50/50 choice between A and B.",
+        "suggestion": "Remove the management cue from the stem (for example, 'Which anatomical lesion site best accounts for these neurological findings?') while keeping the immediate suspension of treatment and EMS activation teaching point in the explanation and memory cue."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

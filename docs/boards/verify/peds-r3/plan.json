@@ -1,0 +1,35 @@
+{
+  "kind": "unit",
+  "unit": "peds",
+  "itemsFile": "src/boards/units/peds/items.js",
+  "highRisk": [
+    "b-peds-0110",
+    "b-peds-0128",
+    "b-peds-0136"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 7,
+      "targets": null
+    },
+    {
+      "name": "Q01",
+      "pass": 2,
+      "batch": "batch-Q01.md",
+      "key": "key-Q01.json",
+      "prompt": "prompt-Q01.md",
+      "verdicts": "verdicts-Q01.json",
+      "items": 7,
+      "targets": null
+    }
+  ],
+  "passes": 2,
+  "batchSize": 12,
+  "prepared": "2026-12-16"
+}

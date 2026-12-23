@@ -1,0 +1,78 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C asks for the latest counts, which could still be the three-day-old results in the box. The rationale relies on counts representative of his status at extraction.",
+        "suggestion": "Use 'His current blood counts and clinical status' for C."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "D matches the quoted interval exactly. The explanation and cue turn CH-2's wording '24 hours before' into an explicit window that would also accept any later draw.",
+        "suggestion": "Use '24 hours before' throughout and keep D at Thursday 9 a.m."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "A assumes that both doses stay at their usual times and that the physician wants the longest elapsed time since a dose. 'Timing the extraction around' the doses leaves the strategy unspecified. AC-3 also allows a physician-directed delay of the morning dose, which would change the calculation. The box addresses stopping therapy only.",
+        "suggestion": "State that she will take both doses on schedule and ask which appointment best applies the ADA scheduling strategy for reducing bleeding risk. Keep the elapsed-time calculation in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "D is clinically sound, but AC-4's specific claim about stent thrombosis and infarction addresses dual antiplatelet therapy. She takes one antiplatelet and an anticoagulant. The excerpts show a consultation recommendation and general MI risk without directly documenting the post-stent risk of withdrawing her P2Y12 inhibitor.",
+        "suggestion": "Add a citation on premature clopidogrel discontinuation after coronary stenting that applies to patients also receiving oral anticoagulation, or a general post-stent warning independent of the companion drug."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The box pairs each drug with its indication and R05 reinforces the clopidogrel–stent link. Choosing D mainly requires matching that pair, making level 3 and difficulty 3 ambitious.",
+        "suggestion": "Consider cognitive level 2 and difficulty 2."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "AC-5 identifies tranexamic acid as an antifibrinolytic in the fact summary, supporting B. The accompanying quotation lists the class without naming the drug or describing fibrin breakdown.",
+        "suggestion": "Include a tranexamic acid mechanism excerpt linking inhibition of fibrinolysis to preservation of fibrin."
+      }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "The box says she is enrolled in both Original Medicare and her state's Medicaid program. A low-income full dual eligible is very often a Qualified Medicare Beneficiary (QMB), and then Medicaid pays her Part B deductible and 20% coinsurance and providers may not bill her. So the key's 'with Part B cost sharing' (and the why line for C, 'she pays the 20% coinsurance') may be false for this patient, and C's 'nothing owed by her' is partly defensible. The item tests cost sharing on a patient whose cost sharing is probably covered.", "suggestion": "Make the key about what Medicare covers, not what she owes: B 'The exam and treatment of tooth 30's infection, with documented coordination between her cardiologist and dentist'. Rewrite C so it is wrong for a reason unrelated to cost sharing, e.g. 'Treatment of tooth 30 only if it is done during the valve surgery admission'. Or add to the stem that Part B cost sharing applies 'before any Medicaid help'. Fix the C why line and the memory cue to match."},
+    {"check": "giveaway", "severity": "low", "detail": "The key (B) is the longest and most qualified option (82 characters vs 55 to 62).", "suggestion": "Shorten B or lengthen a distractor (e.g. add a plausible qualifier to D)."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "Absolute words sit only in the distractors ('one standard ... set by federal rule', 'just when', 'only for members'), while the key is the only hedged option ('Some plans ... varying by plan'). A test-wise student picks D without knowing anything about Part C.", "suggestion": "Remove the absolutes and hedges asymmetry: e.g. A 'Plans keep Original Medicare's dental exclusion but lower the coinsurance', B 'Plans cover dental care tied to a covered medical procedure, like Parts A and B', C 'Plans offer routine dental care to members who also have Medicaid', D 'Plans may add routine dental care as an extra benefit'. Keep 'varies by plan' in the explanation rather than the option."},
+    {"check": "style", "severity": "low", "detail": "Options start with 'They', whose antecedent ('a Medicare Advantage plan') in the stem is singular; B's 'just when' is awkward.", "suggestion": "Write the stem as 'Which statement about Medicare Advantage plans' dental coverage is accurate?' and use 'only when' or rephrase B."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": []},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B and C differ only in frequency, a converging pair that signals the key is one of them.", "suggestion": "Replace B with another wrong-for-her option, e.g. '0.05% sodium fluoride over-the-counter rinse as her only measure' or keep the pair but make A or D also a varnish/gel variant."},
+    {"check": "distractor", "severity": "low", "detail": "For an older adult with root caries, ADA 2013 also lists prescription 0.5% (5,000 ppm) home gel or paste, a very common real-world choice; it is correctly absent from the options, but the explanation could note that it is an equally valid ADA option so students do not learn varnish as the only answer.", "suggestion": "Add one sentence to the explanation naming 1.23% APF gel and 0.5% home gel/paste as other ADA options for patients 6 or older."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The key (C) is the longest option, and B and D both express the pre-eruptive idea, so eliminating one eliminates the other.", "suggestion": "Trim C to 'Mainly after eruption, by acting topically at the enamel surface' and make D a different mechanism (e.g. 'Mainly by killing Streptococcus mutans outright')."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The box says he brushes with 'a children's toothpaste' without saying whether it contains fluoride; the stem still works but the box is a natural place to state it.", "suggestion": "Write 'a children's toothpaste without fluoride' (which also sets up the counseling point) or 'with fluoride'."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "Computed independently: age 4 = 3-6 row; 0.2 ppm = <0.3 ppm column; ADA 2010 = 0.50 mg fluoride ion/day. Key agrees. The schedule asks for all water sources; he attends preschool 4 days a week and its water source is not given.", "suggestion": "Add 'his preschool uses the same town water' to the box."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "R09 tests the same fact as R05 (2.26% varnish per ADA 2013, prophylaxis paste distractor) in the same batch; fine across separate cases, but some redundancy.", "suggestion": "Consider keeping both only if they land in different study sets."}
+  ]}
+]

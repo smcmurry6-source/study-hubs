@@ -1,0 +1,15 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"pass","issues":[]},
+  {"id":"R04","verdict":"pass","issues":[]},
+  {"id":"R05","verdict":"fix","issues":[
+    {"check":"giveaway","severity":"medium","detail":"D alone repeats the stem's word 'heat' in 'sterilize it with heat.' The device's heat tolerance matters clinically, but the literal match strongly cues D over high-level disinfection in B.","suggestion":"Keep the compatibility information. Specify a reusable holder rated for steam processing and word D as 'Clean it and sterilize it in an autoclave.'"}
+  ]},
+  {"id":"R06","verdict":"pass","issues":[]},
+  {"id":"R07","verdict":"pass","issues":[]},
+  {"id":"R08","verdict":"pass","issues":[]},
+  {"id":"R09","verdict":"fix","issues":[
+    {"check":"giveaway","severity":"high","detail":"A is the only option with the shortest recall and also ties for the shortest imaging interval. The options progress from most to least frequent care. A student can select A from 'risk remains high' without knowing either AAPD interval.","suggestion":"Keep A and B. Give C a 3-month recall with 12-month radiographs and D a 3-month recall with 3-month radiographs. Update the explanations to distinguish these schedules from the high-risk pathway."}
+  ]}
+]

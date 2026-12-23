@@ -1,0 +1,37 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"Stem wording 'Each of the following contributes ... EXCEPT one. Which is the EXCEPTION?' is redundant.","suggestion":"'Each of the following contributes to a strong porcelain-to-metal bond EXCEPT:'"}
+]},
+{"id":"R02","verdict":"fix","issues":[
+ {"check":"ambiguity","severity":"medium","detail":"Case-set leak: later stems give this answer away. R03 ('her implants ... anterior to each mental foramen'), R04 ('Her two implants, placed between the mental foramina ... overdenture') and R05 ('the mandibular implant overdenture') all state the two-implant interforaminal overdenture outright, so anyone who sees the set before answering R02 gets it for free.","suggestion":"Order R02 first and show the stems one at a time with no going back, or reword R03-R05 so they don't name the number of implants or the prosthesis type (e.g., 'If implants are planned near the foramina...')."},
+ {"check":"giveaway","severity":"low","detail":"'minimum ... first choice' echoes the York wording that only key A carries; a student who recalls only the phrase gets it.","suggestion":"Acceptable for a recall item. Optionally ask 'which treatment do the consensus statements recommend as the first choice'."}
+]},
+{"id":"R03","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"Options are 1, 2, 3, 4 mm and the stem asks 'at least about how far ... even though her panoramic radiograph shows no anterior loop'. The conservative framing points to the largest number offered, so D can be picked without knowing the guideline.","suggestion":"Put the key in the middle of the range, e.g., 1, 2, 4, 8 mm (keep 4 mm), and remove 'even though ...' from the stem (keep the no-loop finding in the box)."},
+ {"check":"ambiguity","severity":"medium","detail":"The keyed number depends on one source ('a review's planning guideline', Juodzbalys 2010). Other common teaching gives 5-6 mm (e.g., Misch's safety margin anterior to the foramen), so a well-read student may reject all four options or doubt D. The stem doesn't name the review.","suggestion":"Name the source in the stem or the explanation, and mention in the rationale that some texts give 5-6 mm. Don't add 5 or 6 mm as distractors."},
+ {"check":"tags","severity":"low","detail":"The item tests recall of one number from one review, which is a low cognitive level for a case-based item tagged level 2.","suggestion":"Re-tag to cognitive level 1, or reframe around the principle (keep a margin anterior to the foramen because a panoramic image can't rule out a loop; CBCT if in doubt)."}
+]},
+{"id":"R04","verdict":"fix","issues":[
+ {"check":"style","severity":"high","detail":"The item has only three options (A-C); single-best-answer items must have four.","suggestion":"Add a fourth distractor that needs parallel implants too, e.g., 'D. Telescopic (double-crown) copings on each implant', with a why line explaining that they need parallel paths of insertion."},
+ {"check":"key","severity":"medium","detail":"Standard Locator inserts handle up to about 10 degrees per implant (20 degrees between implants). The 40-degree figure needs the extended-range inserts. With 25 degrees of divergence, a plain 'Locator-type stud attachments' needs that qualifier, or a student who knows the 20-degree standard limit may reject A. Also, a bar is the classic way to deal with divergent implants, so C is defensible unless the tapered-arch point is the reason.","suggestion":"Write A as 'Locator-type stud attachments with extended-range inserts', state 'up to about 40 degrees between implants' in the rationale, and keep the V-shaped-arch reason for ruling out the bar."},
+ {"check":"ambiguity","severity":"low","detail":"The stem names the two-implant interforaminal overdenture, which answers R02 (see R02).","suggestion":"See R02."}
+]},
+{"id":"R05","verdict":"fix","issues":[
+ {"check":"distractor","severity":"medium","detail":"Distractor A (monoplane zero-degree teeth) is the traditional textbook choice for bruxers and severely resorbed ridges, because it cuts horizontal forces, and her box lists both (nighttime grinding, severely resorbed mandibular ridge). A's why line says 'nothing in her box calls for them', which is inaccurate. The key holds only because the stem is tied to one trial.","suggestion":"Rewrite A's why line to say that monoplane teeth are a traditional option for parafunction and poor ridges, but the overdenture trial recommends lingualized occlusion, which also keeps horizontal load low and which patients prefer. Or replace A with a clearly wrong option (e.g., 'Bilateral balanced occlusion with 33-degree teeth')."},
+ {"check":"ambiguity","severity":"low","detail":"Tying the stem to 'a six-year trial' tests recall of one study's recommendation (the fact record itself warns that it rests on a single trial).","suggestion":"Ask 'which occlusal scheme is generally recommended', and use the trial only in the explanation."},
+ {"check":"style","severity":"low","detail":"Option D's form ('Lingualized occlusion, cusped maxillary teeth') isn't parallel with the others ('X with Y').","suggestion":"'Lingualized occlusion with cusped maxillary teeth'."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"current","severity":"low","detail":"The ADA page marks the 2003 classification table as archived content; it is still the classification taught.","suggestion":"No change needed; optionally drop the year from the stem."}
+]},
+{"id":"R07","verdict":"pass","issues":[]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"Submucosal calculus on the abutment can also look like a radiopaque deposit; it isn't an option, so the key stands, but the explanation could mention telling the two apart.","suggestion":"Add a clause to the explanation: calculus is also possible, and an exploratory check or endoscope tells them apart; cement is likeliest at a cemented margin."}
+]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"With suspected residual cement (R08), removing the cement is the key part of 'prosthesis cleaning/controlling biofilm-retentive factors'. The explanation doesn't link the two.","suggestion":"Add to B's why line that the nonsurgical step includes removing the residual cement."}
+]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The stem gives only the mesial depth and '3 points' of bleeding without saying how many sites were probed. The stem also says 'after initial treatment', which hints at R09's nonsurgical answer.","suggestion":"Say 'probing depths up to 6 mm, bleeding on probing at 3 of 6 sites', and 'after the nonsurgical step' only if R09 is already answered."}
+]}
+]

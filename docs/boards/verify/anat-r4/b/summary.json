@@ -1,0 +1,285 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anat",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anat-0145",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Two Current Findings lines interpret the signs for the student ('indicating submucous cleft palate', 'consistent with velopharyngeal insufficiency').",
+          "suggestion": "Give the signs only (bifid uvula, translucent midline zone, hypernasal speech with nasal air escape) and name the diagnoses in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option B includes the auriculotemporal nerve, which arises from V3 just below the foramen ovale (CNV-8 quote), so its first part is inside the masticator space. The option is still wrong because of CN VII and the superficial temporal artery, but the why line places only the nerve's terminal branches outside and never says the trunk starts inside.",
+          "suggestion": "Replace the auriculotemporal nerve in B with 'parotid lymph nodes' or 'transverse facial artery', or say in the why line that the nerve begins in the masticator space and leaves it for the parotid region."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation calls option A 'a major distractor', which is item-writer jargon in student-facing text.",
+          "suggestion": "Write 'the most tempting wrong choice'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is generous: once the masseter, medial pterygoid and investing fascia are named, the item is recall of the compartment's contents.",
+          "suggestion": "Tag cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0107",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Option B contradicts the stem in its own words: the stem asks about the space 'just in front of the prevertebral fascia' and B says the infection spreads 'behind the prevertebral fascia'. It can be crossed out by reading alone, without knowing where any space ends.",
+          "suggestion": "Reword B without the location, e.g. 'To the coccyx, with vertebral osteomyelitis and epidural abscess', and keep the prevertebral-space explanation in the why line."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The keyed option says 'descending necrotizing mediastinitis from the posterior mediastinum', which reads as if the infection starts in the mediastinum; it descends from the neck into it.",
+          "suggestion": "Reword C as 'To the diaphragm, with descending necrotizing mediastinitis' or '...through the posterior mediastinum, with descending necrotizing mediastinitis'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D (ascending pharyngeal artery) is a weak distractor: it is a deep pharyngeal vessel with no relation to the lower mandibular border.",
+          "suggestion": "Consider 'Transverse facial artery' or 'Inferior alveolar artery' with a matching why line."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0161",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The CT line already says the collection is 'just under the right oral floor mucosa' and 'drainable', which points to drainage through the mouth without the mylohyoid rule.",
+          "suggestion": "Give the location as 'a small rim-enhancing collection between the oral floor mucosa and the mylohyoid' or drop 'drainable'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem asks why stones form, and only C offers saliva 'high in calcium and phosphate'; A's 'low mineral content' argues against stones by itself, so a test-wise student can lean to C.",
+          "suggestion": "Take 'with low mineral content' out of A, e.g. 'A network of short oral-floor ducts draining predominantly mucous, acidic saliva'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0102",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is high for recall of the nerve's typical course.",
+          "suggestion": "Tag cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line A describes the greater petrosal nerve as carrying only parasympathetic fibers to the lacrimal gland. It also carries taste from the palate, which is what makes the option tempting.",
+          "suggestion": "Add that its taste fibers come from the palate, not the anterior tongue (with a supporting fact record)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line D says 'the lingual nerve (CN V3) excludes them', which is awkward: a nerve does not exclude papillae.",
+          "suggestion": "Write 'the lingual nerve (CN V3) does not supply them'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0153",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "style",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation, the why for C and the memory cue state as settled fact that peri-implant hemidesmosomes are sparser and chiefly apical. PDL-4's own conditions say these comparisons derive largely from animal and histological studies, and the quoted text is softer ('when present ... tend only be apical'); no printed quote directly supports 'sparser'.",
+          "suggestion": "Hedge once in the explanation, e.g. 'in mostly animal and histologic studies, peri-implant hemidesmosomes tend to be fewer and mainly apical.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient box is mostly decorative: the implant bleeding, history and radiograph are not needed, and the stem can be answered as a pure recall question about tooth 29.",
+          "suggestion": "Acceptable as is; if edited, trim the unused history or shorten the stem to 'Which attachment structure anchors the healthy junctional epithelium to enamel on tooth 29, in contrast to the implant at site 30?'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "'Paired with Type I hemidesmosomes' is identical in all four options, so it adds reading load without discriminating.",
+          "suggestion": "Move 'Type I hemidesmosomes' to the stem and leave only the lamina composition and the hemidesmosome distribution in the options."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0147",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation adds that pain occurs 'even when routine block anesthesia does not fully quiet inflamed deep afferents'. None of the printed fact quotes address anesthetic failure, and option C explains the surviving sensation, not why the block failed.",
+          "suggestion": "Delete that clause, or state separately that lip numbness does not guarantee pulpal anesthesia and cite a record for it."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why for B ends 'do not mediate EPT or cold-evoked A-delta responses', which is circular (C fibers by definition do not mediate A-delta responses).",
+          "suggestion": "End it with 'and are not the fibers that normally respond to EPT or brief cold testing.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option that names both fiber types and spells out both halves of the stem; A and D only imply why file entry would hurt, which slightly favors C for a test-wise reader.",
+          "suggestion": "Optionally end A and D with an explicit reason for the instrumentation pain, keeping the lengths matched."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation does not give the clinical takeaway that negative cold and EPT results do not prove complete necrosis, and that vital tissue can remain in one canal of a multirooted tooth.",
+          "suggestion": "Add one sentence: 'Negative sensibility tests therefore do not prove that every canal is necrotic.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -739,6 +739,31 @@ function lint(hub, A){
       notes.push(`${hub}: ${Object.keys(REC).length} recording(s) offered${files['timmy-time'] ? ' and Timmy Time' : ''}` + (none.length ? `; not narrated (the device's voice): ${Object.entries(byLevel).map(([l, n]) => l === 'the study guide' ? l : `${n} ${l}`).join(', ')}` : ''));
     }
   }
+  if (hub === 'boards') lintBoards(A);
+}
+
+/* boards hub: the BUILD_SPEC 4.7 item rules on the published data (hubs/boards/content/, written by tools/build-boards.js),
+   through the same checks as the build (tools/boards/lint-core.cjs) and the fact records in src/boards/facts. The converter
+   writes a box as the engine's rows (Patient, Chief complaint, History, Findings, the lists joined by "; "), read back here;
+   Core is notes.json's plain and Deep dive its full (Core alone, when a unit has no Deep dive, is full). */
+function lintBoards(A){
+  const core = require('../boards/lint-core.cjs'), cfg = require('../../src/boards/config.js');
+  const box = rows => { if (!Array.isArray(rows)) return rows; const b = {}, f = { Patient: 'patient', 'Chief complaint': 'cc', History: 'hx', Findings: 'findings' };
+    rows.forEach(([k, v]) => { const n = f[k] || k; b[n] = n === 'hx' || n === 'findings' ? String(v).split('; ') : v; }); return b; };
+  const Q = (A.QUESTIONS || []).map(q => q.pbox ? Object.assign({}, q, { pbox: box(q.pbox) }) : q);
+  const C = ((A.CORE || {}).cases || []).map(c => Object.assign({}, c, { box: box(c.box) })), L = A.LECTURES || [], N = A.NOTES || {};
+  const R = {}, D = {};
+  Object.keys(N.full || {}).forEach(u => { if ((N.plain || {})[u]) { R[u] = N.plain[u]; D[u] = N.full[u]; } else R[u] = N.full[u]; });
+  const secIds = html => [...String(html || '').matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(m => m[1]);
+  const r = core.lintBoards({ items: Q, cases: C, enabledTypes: cfg.ENABLED_TYPES, lintFactRecords: false,
+    hasSec: (lec, sec) => R[lec] ? secIds(R[lec]).includes(sec) : null });
+  r.errors.forEach(f => problems.push(`boards: ${f.id} [${f.check}] ${f.msg}`));
+  const taught = new Set(L.filter(l => l.status === 'taught').map(l => l.id)), qids = new Set(Q.map(q => q.id));
+  Q.forEach(q => { if (!taught.has(q.lec)) problems.push(`boards: ${q.id} is published but unit ${q.lec} is not taught`); });
+  Object.keys(R).forEach(u => { if (!taught.has(u)) problems.push(`boards: unit ${u}'s notes are published but it is not taught`); });
+  C.forEach(c => (c.items || []).forEach(id => { if (!qids.has(id)) problems.push(`boards: case ${c.id} lists ${id}, which is not published`); }));
+  Object.keys(D).forEach(u => { if (secIds(R[u]).join() !== secIds(D[u]).join()) problems.push(`boards: ${u} Core and Deep dive notes have different section ids`); });
+  notes.push(`boards: lint of the published data: ${L.length} units (${taught.size} taught), ${Q.length} items, ${C.length} cases, ${r.errors.length} errors, ${r.warnings.length} warnings`);
 }
 
 (async () => {
@@ -1089,13 +1114,19 @@ function lint(hub, A){
        fixture: the first hub with questions, its page and content rewritten on the way here (in this test only, in a context
        of its own), with { plain: "Core", full: "Deep dive" }, "hy": false, and in one lecture a heading and a <section>
        with ids that its questions name (the heading in As taught only, the section in both levels). */
-    if (!vp.isMobile && firstHub.length) {
-      const hub = firstHub[0], name = `${hub} as a fixture with notes.levels, "hy": false and sections (${label})`;
+    /* The fixture's hub is the first one with a lecture to build it from (Plain English notes, an h4 in As taught, 3
+       questions): among the hubs checked, then the repo's other hubs on the engine. Since pharm was taught (T-18, 2026-12-06)
+       boards has questions, and so comes first, but it has these settings for real (walked above) and no h4 in its notes. */
+    const fixLec = h => { try { const rd = f => JSON.parse(fs.readFileSync(content(h, f), 'utf8')), core = rd('core.json'), Q = rd('questions.json'), N = rd('notes.json');
+      return (core.lectures || []).find(l => (N.plain || {})[l.id] && /<h4\b/.test((N.full || {})[l.id] || '') && Q.filter(q => q.lec === l.id).length >= 3) || null; } catch (e) { return null; } };
+    const fixHub = !vp.isMobile && firstHub.length ? engineHubs.concat(allHubs.filter(h => !engineHubs.includes(h) && fs.existsSync(content(h, 'core.json')))).find(h => qCount(h) && fixLec(h)) : null;
+    if (!vp.isMobile && firstHub.length && !fixHub) notes.push(`notes.levels fixture (${label}): no hub has a lecture with Plain English notes, an h4 and 3 questions to build it from, not walked`);
+    if (fixHub) {
+      const hub = fixHub, name = `${hub} as a fixture with notes.levels, "hy": false and sections (${label})`;
       const rd = f => JSON.parse(fs.readFileSync(content(hub, f), 'utf8'));
       const core = rd('core.json'), Q = rd('questions.json'), N = rd('notes.json');
-      const L = (core.lectures || []).find(l => (N.plain || {})[l.id] && /<h4\b/.test((N.full || {})[l.id] || '') && Q.filter(q => q.lec === l.id).length >= 3);
-      if (!L) problems.push(`${name}: no lecture with Plain English notes, an h4 and 3 questions to build the fixture from`);
-      else {
+      const L = fixLec(hub);
+      {
         const lq = Q.filter(q => q.lec === L.id);
         core.hy = false; core.likelyTopics = []; core.index = (core.index || []).map(x => [x[0], x[1], 0, x[3]]);
         Q.forEach(q => { delete q.likely; });
@@ -1164,13 +1195,14 @@ function lint(hub, A){
       if (h.checkin) problems.push(`${name} (${label}): Home offers a check-in for an exam with no date`);
       if (h.dated) problems.push(`${name} (${label}): SH_EXPORT.exams gives the widget a date for an exam that has none`);
       if (h.w > 1) problems.push(`${name} (${label}): Home scrolls sideways by ${h.w}px`);
-      /* spaced review (widget/v3.js): a right answer on a question three in a row comes back in 7 days, with no exam eve to stop at */
+      /* spaced review (widget/v3.js): the fourth right answer uses the configured interval (seven days by default), with no exam eve to stop at */
       const srs = await page.evaluate(() => { const H = window.shEggHooks; if (!H) return null;
         const key = 'sh_srs_' + H.hub, qid = 'smoke-undated-srs', was = localStorage.getItem(key);
         localStorage.setItem(key, JSON.stringify({ [qid]: { b: 3, due: H.day(0), t: H.day(-1) } }));
         document.dispatchEvent(new CustomEvent(H.answeredEvent, { detail: { qid, correct: true, smoke: true } }));
         const r = H.srs()[qid] || {}; if (was === null) localStorage.removeItem(key); else localStorage.setItem(key, was);
-        return { due: r.due, want: H.day(7) }; });
+        const cfg = window.SH_EXPORT.srs;
+        return { due: r.due, want: H.day(cfg ? window.shPlan.interval(cfg,qid,H.day(0),4) : 7) }; });
       if (!srs || srs.due !== srs.want) problems.push(`${name} (${label}): spaced review should send a question three right in a row to ${srs && srs.want} with no exam eve to cap it, not ${srs && srs.due}`);
       /* the notes' list names the exam by its note where a date would be (a hub without groups; with groups each course is named) */
       if (!(core.groups || []).length) {
@@ -2411,12 +2443,12 @@ function lint(hub, A){
     /* The trophy case and the cards on the design system (phase 4, session 6; vault/tasks/2026-11-12-redesign-trophy-case-and-cards.md).
        A new hub on the game layer whose profile won First Hundred, a run of 25, the Tooth Fairy, the Golden Probe and Full
        Arch in this hub: none of the case's files (widget/trophies.js and .css, widget/hub-art/trophies.js) load with the
-       page; a right answer grows no Full Arch chart and Settings has no Full Arch switch; More, Stats and trophies shows 27
+       page; a right answer grows no Full Arch chart and Settings has no Full Arch switch; More, Stats and trophies shows 29
        trophies, 16 on the Secrets shelf, no Full Arch among them, and Full Arch alone on the Retired shelf as "Full Arch
        (retired)"; a secret not found is its silhouette, its name nowhere in the page or a label; a won trophy is its
        drawing; every button has a fixed data-sht; the scoreboard, a card per lecture and the achievements are under it.
        Without Full Arch won there is no Retired shelf. A trophy the device hasn't seen plays the new card (drawn, "New
-       trophy", in the rank's metal, "... of 27 in your case") and a tap skips it. On the new dashboard the "you" card opens
+       trophy", in the rank's metal, "... of 29 in your case") and a tap skips it. On the new dashboard the "you" card opens
        the case. A card after a level-up card still plays (BUG-116). */
     {
       const json = (route, body) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
@@ -2458,7 +2490,7 @@ function lint(hub, A){
         else {
           const c = await page.evaluate(() => {
             const q = s => [...document.querySelectorAll(s)], k = b => b.getAttribute('data-k');
-            /* the 27 are the first three shelves; each hub's own eight sit on a shelf of their own under them (Sam, 2026-11-13) */
+            /* the 29 are the first three shelves; each hub's own eight sit on a shelf of their own under them (Sam, 2026-11-13) */
             const main = q('.sht-shelf:not(.is-retired):not(.is-hub) [data-sht="trophy"]'), ret = q('.sht-shelf.is-retired [data-sht="trophy"]');
             const hubShelves = q('.sht-shelf.is-hub').map(s => ({ h: ((s.querySelector('h3') || {}).textContent || '').trim(), n: s.querySelectorAll('[data-sht="trophy"]').length, keys: [...s.querySelectorAll('[data-sht="trophy"]')].every(b => /:/.test(k(b))),
               medals: s.querySelectorAll('[data-k^="mastery-"] .sht-obj svg').length }));
@@ -2472,7 +2504,7 @@ function lint(hub, A){
               board: !!document.querySelector('.stx-board .stx-gauge, .stx-board .stx-tiles'), lecs: q('.stx-lec').length, ach: !!document.querySelector('.stx-ach .stx-badges') };
           });
           const lecs = await page.evaluate(() => (window.SH_EXPORT && window.SH_EXPORT.lectures || []).length);
-          if (c.n !== 27 || c.secrets !== 16) problems.push(`${name} (${label}): the case should hold 27 trophies, 16 of them secret (${c.n}, ${c.secrets})`);
+          if (c.n !== 29 || c.secrets !== 16) problems.push(`${name} (${label}): the case should hold 29 trophies, 16 of them secret (${c.n}, ${c.secrets})`);
           if (!c.hubShelves.length || c.hubShelves.some(s => s.n !== 8 || !s.keys || s.medals !== 4)) problems.push(`${name} (${label}): the case should have a shelf for this hub with its 8 trophies, each keyed "<trophy>:<hub>", the four mastery medals drawn (${JSON.stringify(c.hubShelves)})`);
           if (c.arch) problems.push(`${name} (${label}): Full Arch is among the case's trophies (it is retired: only on the Retired shelf, for those who won it)`);
           if (c.ret !== 'fullarch:Full Arch (retired)') problems.push(`${name} (${label}): Full Arch, won here, should sit alone on the Retired shelf as "Full Arch (retired)" (${c.ret || 'none'})`);
@@ -2510,14 +2542,14 @@ function lint(hub, A){
           const t = await page.evaluate(() => { const el = document.querySelector('.sh-ru-tr');
             return { metal: el.getAttribute('data-metal'), eye: el.querySelector('.sh-ru-lv-eye').textContent, drawn: !!el.querySelector('.sh-ru-lv-coin svg[viewBox="0 0 64 64"]'),
               rare: (el.querySelector('.sh-ru-tr-rare') || {}).textContent || '', css: !!document.getElementById('sh-trophies-css'), frame: getComputedStyle(el).borderTopWidth }; });
-          if (t.metal !== 'gold' || t.eye !== 'New trophy' || !t.drawn || !/3 of 27 in your case/.test(t.rare) || !t.css || t.frame !== '3px')
-            problems.push(`${name} (${label}): the new trophy card should be drawn on the design system ("New trophy", the drawing, "3 of 27 in your case", widget/trophies.css): ${JSON.stringify(t)}`);
+          if (t.metal !== 'gold' || t.eye !== 'New trophy' || !t.drawn || !/3 of 29 in your case/.test(t.rare) || !t.css || t.frame !== '3px')
+            problems.push(`${name} (${label}): the new trophy card should be drawn on the design system ("New trophy", the drawing, "3 of 29 in your case", widget/trophies.css): ${JSON.stringify(t)}`);
           await card.click(); await page.waitForTimeout(800);
           if (await page.$('.sh-ru-tr')) problems.push(`${name} (${label}): a tap didn't skip the trophy card`);
         }
         errs.forEach(e => problems.push(`${name}, the card (${label}): JavaScript error: ${e}`));
         await page.close();
-        notes.push(`${name} (${label}): 27 trophies (16 secret), Full Arch only as retired, the stats under the case, and the new trophy card`);
+        notes.push(`${name} (${label}): 29 trophies (16 secret), Full Arch only as retired, the stats under the case, and the new trophy card`);
       }
       {
         const name = 'dashboard, the trophy case', { page, got, errs } = await tpage(['answers-100', 'fairy'], null);
@@ -2530,7 +2562,7 @@ function lint(hub, A){
           await btn.click();
           const ok = await page.waitForSelector('.dx-dlg .sht-cab', { timeout: 20000 }).catch(() => null); await page.waitForTimeout(600);
           const n = await page.$$eval('.dx-dlg .sht-shelf:not(.is-retired):not(.is-hub) [data-sht="trophy"]', b => b.length);
-          if (!ok || n !== 27) problems.push(`${name} (${label}): the "you" card should open the case with 27 trophies (${n})`);
+          if (!ok || n !== 29) problems.push(`${name} (${label}): the "you" card should open the case with 29 trophies (${n})`);
           const hs = await page.$$eval('.dx-dlg .sht-shelf.is-hub', ss => ss.map(s => s.querySelectorAll('[data-sht="trophy"]').length));
           if (hs.length !== LIVE_HUBS.length || hs.some(x => x !== 8)) problems.push(`${name} (${label}): the case on the dashboard should have a shelf of 8 for each of the ${LIVE_HUBS.length} live hub(s) (${hs.join(', ') || 'none'})`);
           await page.keyboard.press('Escape');

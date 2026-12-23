@@ -1,0 +1,648 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "medcx",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 12,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0124",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0165",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B asks for the latest counts, which could still be the 3-day-old results in the box. CH-7 calls for a current hematologic assessment.",
+          "suggestion": "Use 'His current blood counts and clinical status' for B."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0118",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "B matches the quoted CH-2 interval of 24 hours before surgery. The explanation and C and D rationales turn that instruction into a window that explicitly permits draws 18 or 2 hours before surgery. The CH-2 summary says 'within,' but the quoted guide does not.",
+          "suggestion": "Ask which draw matches the guide's stated 24-hour timing, leaving the number out of the stem. Retain B, give the actual intervals for C and D, and use '24 hours before' in the cue."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "B is exactly 24 hours before extraction. The CH-2 quotation asks the oncologist to order blood work 24 hours before surgery. It does not explicitly define an inclusive draw window or say that C and D also meet the recommendation, as their rationales claim.",
+          "suggestion": "Ask which time is exactly 24 hours before the planned extraction under the archived guide. Describe C and D as 18 and 2 hours before surgery, respectively, and use the exact interval in the cue."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0113",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "AC-3's summary supports A, but its excerpts cover changing a dose or continuing treatment. They omit the specific scheduling recommendation tested here.",
+          "suggestion": "Include the ADA passage on scheduling as late as possible after the last dose."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "AC-3's summary supports A, but its excerpts address delaying a dose, interruption and eligible procedures. They omit the scheduling advice that distinguishes A from B–D.",
+          "suggestion": "Include the ADA passage on scheduling the intervention as late as possible after the last dose."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0114",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "A is appropriate for this simple extraction. The explanation and cue extend the recommendation to all dental surgery and risk implying that AC-4 establishes similar bleeding rates for this patient's combination. Apixaban plus clopidogrel is an anticoagulant plus an antiplatelet. AC-4 compares dual, single and no antiplatelet therapy.",
+          "suggestion": "Limit the conclusion to continuing clopidogrel for this minor procedure, with local hemostasis and cardiologist involvement before any change. Identify the groups in the bleeding study or omit that comparison."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A's rationale says her cardiologist advised no change. The box says only that the cardiologist has not advised stopping either medicine. R06's physician recommendation concerns apixaban timing.",
+          "suggestion": "Say that the cardiologist has not recommended stopping clopidogrel."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "B is appropriate for this simple extraction, but 'alone or combined' and the blanket rule for dental surgery blur dual antiplatelet therapy with this patient's apixaban plus clopidogrel. The AC-4 bleeding comparison concerns single, dual or no antiplatelet therapy. It does not establish equivalent bleeding rates for her combined regimen.",
+          "suggestion": "Limit the comparison to the groups studied. Explain that apixaban is an anticoagulant, recommend local hemostasis for this extraction, and retain the need to consult cardiology before changing clopidogrel."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "R06 tells the student the physician recommends timing alone, and the shared box already says the cardiologist has not advised stopping either drug. Together these cues point directly to B over three medication changes. The B rationale also converts absence of advice to stop into affirmative advice to continue.",
+          "suggestion": "Remove the cardiologist sentence from the box, scope R06's timing instruction specifically to apixaban and justify B from the extraction type and stent history."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0115",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "D's rationale promises that stopping clopidogrel 'would lower her bleeding.' The interval before extraction is unspecified, platelet inhibition persists after stopping, and AC-4 reports clinically similar bleeding rates across antiplatelet groups. The claim could encourage a patient to skip doses for an uncertain benefit.",
+          "suggestion": "Explain that stopping clopidogrel does not increase socket bleeding and may provide little immediate bleeding benefit. Emphasize local hemostasis and the risk of stent thrombosis."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asks students to rank seriousness, although A and C can both be fatal. The intended distinction is which risk rises specifically with clopidogrel interruption.",
+          "suggestion": "Ask which complication is most directly associated with stopping clopidogrel while continuing apixaban."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "D's rationale promises that stopping clopidogrel 'would lower her bleeding.' The effect depends on when she stops and platelet recovery. AC-4 reports clinically similar minor oral surgery bleeding rates, and she continues apixaban.",
+          "suggestion": "Say that withholding clopidogrel does not itself increase socket bleeding risk. Avoid promising a bleeding reduction."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The phrase 'most serious risk' invites a severity comparison between A and B, both potentially fatal. The intended distinction is which risk increases when she stops clopidogrel.",
+          "suggestion": "Ask which complication is most directly associated with stopping clopidogrel while continuing apixaban."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "AC-4 and AC-5 support concern about premature antiplatelet interruption but do not document apixaban's role in preventing atrial fibrillation–related stroke, the basis for excluding B.",
+          "suggestion": "Add a fact record for apixaban's stroke prevention indication in nonvalvular atrial fibrillation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0164",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0126",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation for B says that older advice to avoid vasoconstrictors lacks support. SCD-5 establishes an expert preference for lidocaine with epinephrine, with no general evidence assessment of all vasoconstrictors.",
+          "suggestion": "Limit the statement to the expert recommendation for lidocaine with epinephrine in stable disease."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0127",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "C is the next letter in the specified ADA mnemonic, but the explanation and A's dismissal teach checking the pulse first and delaying the breathing assessment in an unresponsive adult. EM-4 lists the mnemonic and does not establish that clinical timing. Healthcare provider BLS calls for assessing breathing and pulse simultaneously within 10 seconds.",
+          "suggestion": "Ask which component follows positioning in the ADA mnemonic. Keep C for that question and distinguish the mnemonic from actual BLS in the explanation, A's rationale and the cue. In practice summon help, activate the emergency response and obtain an AED, check breathing and pulse together for no more than 10 seconds, and start CPR if breathing is absent or abnormal and no definite pulse is felt."
+        },
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "C follows the letters in ADA P-C-A-B-D, but the explanation for D teaches delaying the breathing assessment in a currently unresponsive adult. Healthcare provider BLS calls for simultaneous assessment of breathing and pulse within 10 seconds. EM-4 lists the mnemonic without supporting that delay.",
+          "suggestion": "Ask which component follows positioning in the ADA mnemonic and use component names for the options. Distinguish mnemonic recall from care of an unresponsive adult. Cite BLS for activating the emergency response, obtaining an AED and checking breathing and pulse together for no more than 10 seconds."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0128",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The shared box describes a planned injection. Only R02 explicitly says he lost consciousness, while this stem starts with 'The episode' and implies unconsciousness from the recovery time.",
+          "suggestion": "State that he briefly lost consciousness after becoming pale and nauseated during the injection so the question stands on its own."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The comparison with C relies on a postictal period and sustained convulsions, which do not characterize every generalized seizure.",
+          "suggestion": "Change C to 'A generalized tonic-clonic seizure' to specify the mimic under discussion."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0166",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0130",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "B's explanation categorically excludes focal neurologic symptoms with syncope. Transient focal symptoms can occasionally accompany syncope, and EM-6 supports urgent action for stroke signs without establishing this exclusion. C remains the best response.",
+          "suggestion": "Explain that new unilateral weakness and slurred speech after apparent recovery are stroke warning signs. Positioning and observation must not delay calling 911, even if the symptoms resolve."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation for D categorically excludes focal symptoms with syncope. Transient focal deficits can sometimes accompany syncope. EM-6 supports immediate 911 activation for new deficits regardless of the cause.",
+          "suggestion": "Keep A. Explain that new unilateral weakness and slurred speech after recovery cannot safely be attributed to a faint and require immediate stroke evaluation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The ASA-3 claim supports A and D, but its quoted excerpt ends before the remote MI and coronary stent examples.",
+          "suggestion": "Include the portion of the ASA III examples covering events more than three months ago."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0161",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0162",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0104",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "The memory cue, explanation and C's rationale list cephalexin for penicillin allergy without a crucial AHA restriction. That can direct a student to use cephalexin after penicillin-associated anaphylaxis, angioedema or urticaria. D is correct for this patient.",
+          "suggestion": "Add the AHA warning to the explanation and C's rationale and cite it. Avoid cephalosporins after anaphylaxis, angioedema or urticaria from penicillin or ampicillin. Limit the cue to the first-line drug for this nonallergic patient or include that exception."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "IE-5 and IE-6 cover drug selection, but neither establishes the prosthetic valve and extraction indications asserted in the explanation.",
+          "suggestion": "Also cite IE-2 and IE-4 from R08 for the patient and procedure criteria."
+        },
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "The memory cue and B rationale offer cephalexin for a penicillin allergy without the AHA safety exception. This could teach use after anaphylaxis, angioedema or urticaria with penicillin or ampicillin. IE-5 as printed omits the warning.",
+          "suggestion": "Keep C for this patient. Add the AHA cephalosporin exclusion to B and the explanation with a supporting citation. Either add the same warning to the cue or limit it to amoxicillin for patients without allergy."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0170",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0171",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0172",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0167",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0168",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0169",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "C is the only option that repeats a weekday in the dialysis schedule. A, B and D are each exactly one day after a session. The LEAST stem lets students pick the calendar outlier without knowing the scheduling advice.",
+          "suggestion": "Ask which appointment best fits the usual preference for elective care. Offer Monday before dialysis, Wednesday after dialysis, Saturday afternoon and Sunday afternoon. Saturday is the only day immediately after dialysis, and two choices fall on nondialysis days."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "C is the only weekday repeated from the dialysis schedule. A, B and D are each exactly one day after dialysis. The LEAST stem lets a student select the lone exception by matching days without knowing the scheduling advice.",
+          "suggestion": "Ask which appointment best fits the usual day preference and offer Friday afternoon, Saturday afternoon, Sunday afternoon and Monday afternoon. Saturday is the only day immediately after dialysis, and Sunday tests the distinction between a nondialysis day and the preferred day. Retain the evidence caveat."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "B is correct at 172/98. The B rationale uses the correct inclusive stage 2 thresholds, but the printed BP-1 table quote uses >140 or >90 and does not support the boundary values.",
+          "suggestion": "Retain the inclusive thresholds and cite the original 2017 ACC/AHA category table showing ≥140 or ≥90."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0163",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0111",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The memory cue for D changes oral mucosal perforation to mucosal manipulation. Merely moving or touching intact mucosa does not qualify and could lead to unnecessary antibiotics.",
+          "suggestion": "Use “gingival or periapical manipulation or oral mucosal perforation” and retain the listed exceptions."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "IE-4 lists A, B and C as exceptions in the claim, but its only quotation states the general rule. This leaves the apparent conflict between C and mucosal perforation unexplained in the source excerpts.",
+          "suggestion": "Include the AHA exception list in IE-4, particularly the line on routine anesthetic injections through noninfected tissue."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The memory cue broadens the indication to mucosal manipulation. IE-4 requires perforation of the oral mucosa when neither gingival nor periapical tissue is manipulated. Mere contact or retraction could be mistaken for an indication.",
+          "suggestion": "Keep A. Use 'gingival or periapical manipulation or oral mucosal perforation' and retain the listed exceptions, including C."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0112",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The C rationale and memory cue say prophylaxis may be considered only after joint surgery complications. PJ-2 says that for patients with such complications undergoing gingival manipulation or mucosal incision, consideration requires consultation. It does not establish complications as the only possible reason for individual assessment.",
+          "suggestion": "Keep B. State that four years since surgery is not an indication. For patients with prior joint surgery complications facing gingival manipulation or mucosal incision, discuss prophylaxis with the patient and orthopedic surgeon before considering it."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C and D both propose prophylaxis for this patient, and the amoxicillin regimen in D could implement the time-based recommendation in C.",
+          "suggestion": "Replace C with a distinct timing error, such as “Postpone routine cleaning until five years after joint replacement.”"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation for A and the memory cue say prophylaxis can be considered only after joint surgery complications. PJ-2 makes consultation a prerequisite for considering prophylaxis in that group. It does not establish that complications are the only possible reason to individualize care.",
+          "suggestion": "Keep C. Reject A because the ADA specifies no five-year indication. Say prior joint surgery complications warrant discussion with the patient and orthopedic surgeon before considering prophylaxis for gingival manipulation or mucosal incision."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0173",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "C is clinically reasonable. RES-1 supports the control assessment, but the only RES-2 quote recommending postponement comes from a pediatric review. The patient is 37.",
+          "suggestion": "Add an adult dental reference for elective deferral or describe postponement pending review of control as a clinical judgment based on the recurrent wheezing."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "A correctly counts three days of symptomatic albuterol use. RES-1 calls this a signal of inadequate control. The only RES-2 quote advising postponement is from a pediatric review. Those sources do not establish that this finding alone warrants postponing a crown preparation in an asymptomatic 37-year-old.",
+          "suggestion": "Ask which assessment of control is supported by the albuterol history. Key three symptomatic days per week suggesting inadequate control and advise reassessment. If retaining the scheduling decision, supply adult dental guidance supporting deferral in these circumstances."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0174",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RES-4 correctly summarizes the contraindication, but its quoted contraindications sentence stops at aspirin. B and D both depend on the extension to other NSAIDs such as naproxen.",
+          "suggestion": "Include the rest of the label sentence covering other NSAIDs so the quote directly supports both distractors."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RES-4 states the correct class-wide contraindication, but the verbatim contraindications excerpt stops at aspirin. The distinction matters for A and C, which involve naproxen, especially A because the other excerpts discuss bronchospasm.",
+          "suggestion": "Include the rest of the label sentence covering other NSAIDs in the contraindications quotation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0175",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0176",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}
