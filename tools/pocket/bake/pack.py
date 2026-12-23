@@ -18,6 +18,7 @@ def pack(name,items,W,bq=24,Q=80):
     rec=[];meta={}
     for key,src,opt in items:
         m,A,B=join(src) if isinstance(src,list) else load(src);fr=[]
+        if 'only' in opt:A,B=A[opt['only']],B[opt['only']];m.pop('anims',None)
         for a,b in zip(A,B):
             a,b=clean(a,b,True,opt.get('gap',6));ys,xs=np.nonzero(a[...,0]);y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1;a=a[y0:y1,x0:x1];b=b[y0:y1,x0:x1];h=a[...,0]>0
             t=np.zeros(a.shape[:2]+(3,));t[...,0]=a[...,0]*4;g=q(a[...,1],opt.get('bq',bq));t[...,1]=np.where(a[...,1]==0,0,np.maximum(g,8));t[...,2]=q(a[...,2],8);t[~h]=0
@@ -35,12 +36,19 @@ def pack(name,items,W,bq=24,Q=80):
 def fight():return pack('pocket',[('timA','timA',{}),('timB','timB',{}),('timC','timC',{}),('gerA','gerA',{}),('gerB','gerB',{}),('gerC','gerC',{}),('baby','baby',{}),('tools','tools',{}),('plates','plates',{}),('lamp','lamp',{}),('gerS','gerS',{}),('camp','camp',{}),('snail','snail',{}),('picker','picker',{})],1536)
 def bg():return pack('burrow',[('ground','ground',{'gap':14}),('village',['village0','village1','village2','village3'],{'gap':14}),('far','far',{'gap':30}),('ceil','ceil',{'gap':14}),('fore','fore',{'gap':20})],760,bq=16)
 def gumwood():return pack('gumwood',[(k,k,{}) for k in('trep','fuso','calculus','king','tanny')]+[(k,k,{}) for k in('trepling','fusling','pebble','kinglet','tanling')]+[(k,k,{}) for k in('raft','pool','fairy','hopeful','box','debate','gumA','gumB','garland','marlo')]+[('mappic','mappic',{'gap':14})],1536,bq=14,Q=68)
-def cl():return pack('clinic',[(k,k,{'gap':3}) for k in('yard','op','wait','steri','xray','pharm')]+[(k,k,{'gap':3}) for k in('folk0','folk1','folk2','tims','cat')],720,bq=18)
+def cl():return pack('clinic',[(k,k,{'gap':3}) for k in('op','wait','steri','xray','pharm')]+[(k,k,{'gap':3}) for k in('folk0','folk1','folk2','tims','cat','fire')],720,bq=18)
+# outdoors, and what each season brings (yard.glsl, seasons.glsl): the yard is always there, and one season with it. out0 to outk1: people dressed for it
+def yard():return pack('yard',[('ground','ground2',{'gap':3,'bq':14})]+[(k,k,{'gap':3}) for k in('pinet','oak','bare','bush','lamp2','fence','lot','sign','mailbox','lighth','boat','brolly','bird')],1060,bq=16,Q=62)
+def season(name,rack,*own):return pack(name,[(k,k,{'gap':3}) for k in own]+[('rack','rack',{'gap':3,'only':[rack]})]+([] if name=='spring' else [('out'+k,f'{name}_{n}',{'gap':3}) for k,n in(('0','folk0'),('1','folk1'),('2','folk2'),('k0','kid0'),('k1','kid1'))]),512,bq=16,Q=74)
+def winter():return season('winter',0,'baresnow','snowcap','snowman','sled','ice','drift','leaves','boots','heater','socks','lantern')
+def spring():return season('spring',1,'drift','puddle','tulips','daisies','petals','vase','stand','sash')
+def summer():return season('summer',2,'tulips','sunflowers','parasol','daisies','petals','fan','flatcat','vase')
+def fall():return season('fall',3,'leaves','leafpile','pumpkins','barrow','pumpkin','daisies','lantern')
 def people():return pack('people',[('patients','patients',{})]+[(k,k,{'gap':3}) for k in('kid0','kid1','thanks')],1024,bq=16,Q=72)
-# the first three are always loaded, in this order; the rest take turns in the renderer's fourth place (world/engine.js use)
-P={'pocket':fight,'burrow':bg,'clinic':cl,'gumwood':gumwood,'people':people}
+# the first three are always loaded, in this order; the rest have a place in the renderer each kind takes turns in (world/engine.js PLACE)
+P={'pocket':fight,'burrow':bg,'clinic':cl,'gumwood':gumwood,'people':people,'yard':yard,'winter':winter,'spring':spring,'summer':summer,'fall':fall}
 if __name__=='__main__':
     if len(sys.argv)>1:json.dump(P[sys.argv[1]](),open(f'{D}/out/{sys.argv[1]}.meta','w'))
     else:
-        o={k:json.load(open(f'{D}/out/{k}.meta')) for k in P};ex=json.loads(subprocess.check_output(['node','-e',f'const m=require("{D}/mats.js");const r=[];for(let i=0;i<80;i++)r.push((m.RAMPS[i]||[]).map(c=>c.slice(1)).join(""));const id={{}};for(const k in m)if(k!="RAMPS")id[k]=m[k];console.log(JSON.stringify([r,id]))']))
+        o={k:json.load(open(f'{D}/out/{k}.meta')) for k in P};ex=json.loads(subprocess.check_output(['node','-e',f'const m=require("{D}/mats.js");const r=[];for(let i=0;i<112;i++)r.push((m.RAMPS[i]||[]).map(c=>c.slice(1)).join(""));const id={{}};for(const k in m)if(k!="RAMPS")id[k]=m[k];console.log(JSON.stringify([r,id]))']))
         open(f'{ROOT}/src/boards/pocket/world/atlas.js','w').write('/* Built by the sprite baker (tools/pocket/bake/pack.py): where every frame sits in the sheets, and the color ramps. */\nmodule.exports = '+json.dumps({'sheets':o,'ramps':ex[0],'mat':ex[1]},separators=(',',':'))+';\n')
