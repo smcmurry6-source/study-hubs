@@ -2,23 +2,24 @@
    Whatever way you take, a night is two or three fights and two or three quiet stops: each stop is all fights or all quiet, except
    one, which can be either. */
 'use strict';
-const { next } = require('./rng.js');
+const { next } = require('./rng.js'), { taught } = require('../data/lessons.js');
 const F = 'fight', Q = 'quiet', X = 'either', SHAPES = [[F, Q, F, X, Q], [F, X, Q, F, Q], [F, Q, X, F, Q]];
 
 /* { stops: [[{ kind, to: [index in the next stop] }]] }. kind: germ, tough, camp, peddler, encounter, boss */
-function make(s, { depth = 0, mood = null, region = null, garden = 0 } = {}) {
+function make(s, { depth = 0, mood = null, region = null, garden = 0, teach = 0 } = {}) {
   const roll = n => Math.floor(next(s) * n), shape = SHAPES[roll(SHAPES.length)].slice();
   if (depth >= 4) shape.splice(3, 0, F);
   if (garden) shape.splice(shape.length - 1, 0, 'extra');      // the Garden's: one more encounter on every way down
-  const kinds = mood === 'lowtide' ? ['camp', 'encounter'] : ['camp', 'peddler', 'encounter'];
+  // the first nights hold only what's been met: a quiet stop is someone to meet until there are camps, then peddlers
+  const camps = taught(teach, 'camp'), tough = taught(teach, 'tough'), kinds = (mood === 'lowtide' ? ['camp', 'encounter'] : ['camp', 'peddler', 'encounter']).filter(k => k === 'encounter' || taught(teach, k));
   let fights = 0; const stops = shape.map((what, i) => {
     const n = mood === 'tangled' ? 3 : 2 + roll(2), last = i === shape.length - 1; let out;
     if (what === 'extra') out = Array(n).fill('encounter');
-    else if (what === F) { fights++; out = Array(n).fill('germ'); if (fights === 2 || mood === 'fullmoon') out[roll(n)] = 'tough'; if (fights === 2 && depth >= 11) out = out.map(() => 'tough'); else if (fights === 3 && depth >= 11) out[roll(n)] = 'tough'; }
+    else if (what === F) { fights++; out = Array(n).fill('germ'); if (fights === 2 || mood === 'fullmoon') { const at = roll(n); if (tough) out[at] = 'tough'; } if (fights === 2 && depth >= 11) out = out.map(() => 'tough'); else if (fights === 3 && depth >= 11) out[roll(n)] = 'tough'; }
     else {
       const bag = kinds.slice(); out = Array.from({ length: n }, () => bag.length ? bag.splice(roll(bag.length), 1)[0] : kinds[roll(kinds.length)]);
-      if (what === X) { out[roll(n)] = 'germ'; if (out.every(k => k === 'germ')) out[0] = 'camp'; }
-      if ((last || mood === 'lowtide') && !out.includes('camp')) out[out.findIndex(k => k !== 'germ')] = 'camp';
+      if (what === X) { out[roll(n)] = 'germ'; if (out.every(k => k === 'germ')) out[0] = kinds[0]; }
+      if (camps && (last || mood === 'lowtide') && !out.includes('camp')) out[out.findIndex(k => k !== 'germ')] = 'camp';
     }
     if (mood === 'fullmoon' && i) out = out.map(k => k === 'germ' ? 'tough' : k);
     return out.map(kind => ({ kind, to: [] }));

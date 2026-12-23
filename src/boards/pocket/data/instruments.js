@@ -74,6 +74,9 @@ const FAMILIES = { scaling: 'Scaling', handpiece: 'Handpiece', medicine: 'Medici
 /* each as it is played: DEF[id][0], or [1] upgraded */
 const DEF = {}; for (const id in I) { const { up, ...base } = I[id]; DEF[id] = [{ id, ...base }, { id, ...base, ...up, name: base.name + '+' }]; }
 const BAG = ['scaler', 'scaler', 'scaler', 'dam', 'dam', 'dam', 'drill', 'drill', 'lido', 'abx', 'mirror'];      // the first fight's
-/* the tools sheet's frames, in order: instruments, then charms */
-const TOOL_ART = ['scaler', 'drill', 'dam', 'lido', 'abx', 'mirror', 'beam', 'loupes', 'razor'];
-module.exports = { INSTRUMENTS: I, DEF, FAMILIES, BAG, TOOL_ART };
+/* its words away from a fight, with the numbers it starts from */
+function say(id, up = 0) {
+  const d = DEF[id][up ? 1 : 0], n = k => (d.fx.find(x => x[0] === k) || [])[1];
+  return d.text.replace(/Deal \{d\}: /, 'Deal ').replace(/: \{d\}\./, '.').replace(/ Now: \{m\}\./, '').replace('{d}', n('hit')).replace('{m}', n('dose'));
+}
+module.exports = { INSTRUMENTS: I, DEF, FAMILIES, BAG, say };

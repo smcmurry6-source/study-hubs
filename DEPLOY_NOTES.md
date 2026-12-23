@@ -32,6 +32,10 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-23 (Boards branch only, Deep Pocket's whole night)** — A night in Deep Pocket is now a path you choose: fights with one to three
+  germs, an instrument to take after each, charms, a camp to sleep or polish at, a peddler, someone to meet, and a tough one at the end. It teaches
+  one new thing a night for the first ten, finds you a new instrument for every night you clear, and picks up from any stop. All 60 instruments and 40
+  charms have a picture. New checks: `tools/ci/game-data.test.js`, and `tools/ci/game-play.js` plays whole nights and opens every kind of stop at four sizes.
 - **2026-12-23 (Boards branch only, Deep Pocket keeps your fight)** — Leave, close or reload Deep Pocket in the middle of a fight and
   it picks up at the same question or hand, with every answer and dollar kept. Two devices' saves are put together without losing
   money or rooms. `migration_v111.sql` (the save on the server, the weekly challenge, the class boss, visits and gifts; **not applied**), its suite

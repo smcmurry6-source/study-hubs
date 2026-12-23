@@ -37,7 +37,7 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   *Done 2026-12-23. For the next session:* the folders and checks are in [the hub note](../../../vault/hubs/boards.md). `rules/fight.js` is the
   prototype's fight as plain data with a seed, which is what DP-02 grows and DP-03 saves; until DP-03 the save is on the device and leaving
   ends the fight (the pay is kept). The sheets sit in `hubs/boards/game/` until DP-06 moves them to the audio site, and the
-  baker is still in `prototype/bake/`: move it to `tools/pocket/` in DP-05, when it's first needed. The game doesn't pay XP for a finished
+  baker moved to `tools/pocket/bake/` in DP-04. The game doesn't pay XP for a finished
   fight yet (answers pay as always). The site has 27 trophies again; the About page still says 29, for DP-22.
 - [x] **DP-02 The rules.** All of RULES.md with no art: path, 60 instruments, 40 charms, kits, moods, Depths, money, all 40 germs,
   bosses included, as data, and the simulator. *Done when:* the targets hold and `game-rules.test.js` runs them in CI.
@@ -52,8 +52,14 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   picked up by `carry()` in `main.js`. DP-04 puts the whole `rules/night.js` night there instead: raise `v` in `tonight.js`, check it the same way,
   and keep `given`, which is what stops the pay being paid twice. `migration_v111.sql` is written, tested (`tools/release/game.js`) and **not applied**: until it
   is, the page asks, gets nothing, and plays from the device. The weekly, boss, visit and gift calls have no page until DP-19.
-- [ ] **DP-04 The night, playable.** Path, picking instruments, camp, peddler, encounters, charms, upgrades, the pay, in Gumwood with
+- [x] **DP-04 The night, playable.** Path, picking instruments, camp, peddler, encounters, charms, upgrades, the pay, in Gumwood with
   the germ we have. The first ten nights' teaching. *Done when:* a whole night takes 10 to 15 minutes and resumes anywhere.
+  *Done 2026-12-23. For the next session:* `main.js` runs a night (`STAGE` has one entry a stop, `plan()` decides what tonight is), `act.js` acts out what
+  the rules say happened, `ui/screens.js` draws the sheets. The story is counted, not told: `best['story:gumwood']` goes 1, 2, 3, one for each
+  cleared night from night 2; Marlo's scenes go there. Every germ but Gingi is Gingi in its own colors (`skin()` in `world/burrow.js`), whoever you meet
+  is the mushroom picker with the plain trades in `data/encounters.js`, and healed ground is flowers and light. The baker is in
+  [`tools/pocket/bake/`](../../../tools/pocket/bake/README.md). A new instrument or charm needs its small picture: `game-data.test.js` fails without one.
+  Befriended germs are counted and named on the pay sheet, and help from DP-10. The lesson about staff waits for DP-09.
 - [ ] **DP-05 Gumwood, finished.** Trep, Fuso, Old Calculus and The Red Complex drawn and animated, five encounters, Marlo's three
   nights, the healed village, the map. *This sets the recipe for every region: write it down in ART_AND_SOUND.md.*
 - [ ] **DP-06 Sound.** The score tools, the main theme, Gumwood's two layers, the clinic's three, the boss theme, the first 45

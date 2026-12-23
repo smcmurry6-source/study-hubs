@@ -3,7 +3,7 @@
 // migration_v111's (tools/release/game.js checks the real one).      node --test tools/ci/game-save.test.js
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict'), eq = assert.deepEqual, ok = assert.ok, fs = require('node:fs'), path = require('node:path');
-const src = '../../src/boards/pocket/', saves = require(src + 'save.js'), F = require(src + 'rules/fight.js'), tonight = require(src + 'rules/tonight.js'), queue = require(src + 'learn/queue.js'), P = require('../pocket/player.js'), { REGIONS } = require(src + 'data/regions.js');
+const src = '../../src/boards/pocket/', saves = require(src + 'save.js'), F = require(src + 'rules/fight.js'), N = require(src + 'rules/night.js'), ROOMS = require(src + 'data/rooms.js'), tonight = require(src + 'rules/tonight.js'), queue = require(src + 'learn/queue.js'), P = require('../pocket/player.js'), { REGIONS } = require(src + 'data/regions.js');
 const clone = x => JSON.parse(JSON.stringify(x)), same = (a, b, m) => assert.equal(saves.text(a), saves.text(b), m);
 const store = (was = {}) => ({ m: { ...was }, getItem(k) { return k in this.m ? this.m[k] : null; }, setItem(k, v) { this.m[k] = String(v); } });
 const DIR = path.join(__dirname, 'fixtures/game-saves'), old = f => JSON.parse(fs.readFileSync(path.join(DIR, f)));
@@ -13,7 +13,7 @@ const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 test('a real save of every version loads, with everything in it', () => {
   for (let v = 1; v < saves.V; v++) ok(fs.existsSync(path.join(DIR, `v${v}.json`)), `a save from version ${v} in ${DIR}`);
   const b = box(store({ [saves.KEY]: JSON.stringify(old('v1.json')) })); eq([b.money, b.rooms, b.level, b.fights, b.wins, b.sound, b.tonight, b.data.v], [340, ['steri', 'xray'], 3, 4, 2, false, null, saves.V]);
-  b.earn(25); eq(b.money, 365); ok(b.buy('pharmacy')); eq([b.money, b.buy('pharmacy'), b.money], [165, false, 165]);
+  b.earn(425); eq(b.money, 765); ok(b.buy('pharmacy')); eq([b.money, b.buy('pharmacy'), b.money], [165, false, 165]);
 });
 test('a broken save loads as far as it can be read', () => {
   for (const raw of [null, 7, 'x', [], {}, { v: 0 }, { v: 1, money: 'lots', rooms: ['steri', 'gone', 'steri', 'constructor'], level: -2 }, { v: 2 }, { v: 2, purse: 4, bought: [], best: null, last: { night: 3 }, born: 'x' }, { v: 2, purse: { a: { n: 'x', earned: NaN } }, best: { level: 'x' } }, { v: 'x' }]) {
@@ -39,10 +39,10 @@ test('two saves put together are the same save, in any order and any number of t
   }
 });
 test('no money is lost or made twice, and a room bought on both is paid for once', () => {
-  for (let seed = 1; seed < 60; seed++) { const { all, earned } = crowd(seed), one = all.reduce((s, b) => saves.merge(s, clone(b.data)), saves.fresh()); eq(saves.money(one), Math.max(0, earned - 200 * Object.keys(one.bought).length)); }
-  const a = box(), b = box(); a.earn(500); b.take(clone(a.data)); a.buy('steri'); b.buy('steri'); b.earn(50); b.buy('xray'); a.take(clone(b.data)); eq([a.money, a.rooms], [150, ['steri', 'xray']]);
+  for (let seed = 1; seed < 60; seed++) { const { all, earned } = crowd(seed), one = all.reduce((s, b) => saves.merge(s, clone(b.data)), saves.fresh()); eq(saves.money(one), Math.max(0, earned - Object.keys(one.bought).reduce((n, k) => n + ROOMS[k.split(':')[0]].cost, 0))); }
+  const a = box(), b = box(); a.earn(750); b.take(clone(a.data)); a.buy('steri'); b.buy('steri'); b.earn(50); b.buy('xray'); a.take(clone(b.data)); eq([a.money, a.rooms], [150, ['steri', 'xray']]);
   // apart, each spends the same money: never below nothing, and nothing is taken away
-  const c = box(), d = box(); c.earn(200); d.take(clone(c.data)); c.buy('steri'); d.buy('xray'); c.take(clone(d.data)); eq([c.money, c.rooms], [0, ['steri', 'xray']]);
+  const c = box(), d = box(); c.earn(450); d.take(clone(c.data)); c.buy('steri'); d.buy('xray'); c.take(clone(d.data)); eq([c.money, c.rooms], [0, ['steri', 'xray']]);
 });
 test('two tabs on one device add up', () => { const st = store(), a = box(st), b = box(st); a.earn(100); b.earn(50); a.earn(10); b.buy('steri'); eq([a.money, b.money], [160, 160]); a.earn(100); eq(a.money, 260); ok(b.buy('steri')); eq(b.money, 60); });
 test('starting over holds on every device, and what comes after it stays', () => {
@@ -54,29 +54,54 @@ test('the newest night wins, and a finished one stays finished', () => {
   const live = { v: 1, n: 5 }; a.night(live); live.n = 6; eq(a.tonight.n, 5, 'a copy, not the fight itself');
 });
 
-/* ---------- a fight picked up ---------- */
-const held = (S, night = queue.start(), asked = null, given = 0) => tonight.pack({ fight: S, night, asked, given, missed: ['b-x'] });
+test('what only grows is never lost: instruments found, friends, the story, what has been explained', () => {
+  const a = box(), b = box(); a.mark('tool:hoe'); a.mark('story:gumwood', 2); b.mark('story:gumwood', 1); b.mark('friend:gingi', 3); a.mark('friend:gingi', 1); b.take(clone(a.data)); a.take(clone(b.data));
+  for (const x of [a, b]) eq([x.has('tool:hoe'), x.has('tool:gel'), x.far('story:gumwood'), x.far('friend:gingi')], [true, false, 2, 3]); const was = a.rev; a.mark('tool:hoe'); eq(a.rev, was, 'nothing new, nothing saved');
+  eq(a.solace, false); a.setSolace(true); b.take(clone(a.data)); eq(b.solace, true); b.setSolace(false); a.take(clone(b.data)); eq(a.solace, false);
+});
+
+/* ---------- a night picked up ---------- */
+const held = (night, q = queue.start(), asked = null, given = 0) => tonight.pack({ night, q, asked, given, missed: ['b-x'] });
+const first = (seed = 4, more) => N.go(N.create({ seed, teach: 1, ...more }), 0);
 test('a fight picked up at every step goes on exactly as it would have', () => {
   for (let seed = 1; seed < 40; seed++) {
-    const r = rng(seed), A = F.create({ seed, charms: ['loupes', 'razor', 'beam'].slice(seed % 3, seed % 3 + 1), rooms: seed % 2 ? ['steri', 'xray'] : [], level: 1 + seed % 4 }); let B = clone(A), steps = 0;
-    const both = f => { const was = tonight.unpack(clone(held(B))); ok(was, `step ${steps}`); B = was.fight; f(A); f(B); same(A, B); steps++; };
-    while (!A.over && A.turn < 40) { const right = r() < .7, sure = r() < .5; both(s => F.answer(s, right, sure)); while (!A.over) { const can = A.hand.map((_, i) => i).filter(i => F.canPlay(A, i)); if (!can.length || r() < .1) break; const i = can[Math.floor(r() * can.length)]; both(s => F.play(s, i)); } if (!A.over) both(F.endTurn); }
-    ok(A.over && steps > 5); eq(tonight.unpack(held(A)), null, 'one that is over isn’t picked up');
+    const r = rng(seed), A = N.create({ seed, rooms: seed % 2 ? { steri: 1, xray: 1 } : {} }); A.charms = ['loupes', 'razor', 'beam', 'twin'].slice(seed % 4, seed % 4 + 1); A.bag.push({ u: 90, id: ['veneer', 'explorer', 'impression'][seed % 3], up: 0 }); let steps = 0; N.go(A, N.ways(A)[0]); if (A.stage !== 'fight') continue; let B = clone(A);
+    const both = f => { const was = tonight.unpack(clone(held(B))); ok(was, `step ${steps}`); B = was.night; f(A.fight); f(B.fight); same(A, B); steps++; };
+    while (!A.fight.over && A.fight.turn < 40) {
+      const S = A.fight, right = r() < .7, sure = r() < .5; both(s => F.answer(s, right, sure));
+      while (!S.over) { if (S.choose) { const k = Math.floor(r() * S.choose.from.length); both(s => F.choose(s, k)); continue; } const can = S.hand.map((_, i) => i).filter(i => F.canPlay(S, i)); if (!can.length || r() < .1) break; const i = can[Math.floor(r() * can.length)], t = Math.floor(r() * S.foes.length); both(s => F.play(s, i, t)); }
+      if (!S.over) both(F.endTurn);
+    }
+    ok(A.fight.over && steps > 3); eq(tonight.unpack(held(A)), null, 'one that is over isn’t picked up'); N.settle(A); if (A.stage !== 'over') ok(tonight.unpack(held(A)));
   }
 });
-test('the question on the sheet comes back too; between questions there is none', () => {
-  const S = F.create({ seed: 4 }), q = queue.start(); queue.asked(q, { q: { id: 'b-a', lec: 'u', concept: 'c' }, why: 'region' }); const was = tonight.unpack(held(S, q, { id: 'b-a', comeback: true, why: 'comeback', of: 'b-0' }, 25));
-  eq([was.asked, was.given, was.missed, was.night.asked], [{ id: 'b-a', comeback: true, why: 'comeback', of: 'b-0' }, 25, ['b-x'], ['b-a']]); F.answer(S, true, true); eq(tonight.unpack(held(S, q, { id: 'b-a' })).asked, null);
+test('a whole night picked up at every stop goes on exactly as it would have, and what it paid only follows the answers and the shop', () => {
+  const seen = new Set();
+  for (let seed = 1; seed < 30; seed++) for (const teach of [0, 1 + seed % 10]) {
+    const opts = { seed, teach, story: seed % 4, depth: teach ? 0 : seed % 13, mood: teach ? null : ['fog', 'cleaning', 'lantern', null][seed % 4], solace: seed % 2 === 0 }, who = { p: .85, sure: 'honest', wits: 1 };
+    const kept = P.night(opts, who, { step(n) { seen.add(n.stage); const was = tonight.unpack(clone(held(n))); ok(was, `${n.stage} on night ${seed}`); ok(Number.isFinite(N.soFar(was.night).total)); return was.night; } }); same(kept, P.night(opts, who)); eq(tonight.unpack(held(kept)), null, 'a night that is over isn’t picked up'); eq(N.soFar(kept).total, N.pay(kept).total);
+  }
+  eq([...seen].sort(), ['camp', 'charm', 'encounter', 'fight', 'path', 'peddler', 'pick']);
 });
-test('a fight the game can’t play any more is dropped, never a crash', () => {
-  const S = F.create({ seed: 4 }), bad = [s => { s.draw[0].id = 'gone'; }, s => { s.foes[0].id = 'gone'; }, s => { s.foes = []; }, s => { s.charms = ['gone']; }, s => { s.hp = 0; }, s => { delete s.keep; }, s => { s.hand = null; }, s => { s.hp = '60'; }, s => { s.phase = 'x'; }, s => { s.foes[0].name = '<img src=x>'; }, s => { s.foes[0].hp = null; }, s => { s.foes[0].moves = []; }];
-  bad.forEach((f, i) => { const s = clone(S); f(s); eq(tonight.unpack(held(s)), null, `bad ${i}`); }); for (const x of [null, 1, 'x', [], {}, { v: 2, fight: S }, { v: 1 }]) eq(tonight.unpack(x), null);
+test('the question on the sheet comes back too; between questions there is none', () => {
+  const n = first(), q = queue.start(); queue.asked(q, { q: { id: 'b-a', lec: 'u', concept: 'c' }, why: 'region' }); const was = tonight.unpack(held(n, q, { id: 'b-a', comeback: true, why: 'comeback', of: 'b-0' }, 25));
+  eq([was.asked, was.given, was.missed, was.q.asked], [{ id: 'b-a', comeback: true, why: 'comeback', of: 'b-0' }, 25, ['b-x'], ['b-a']]); F.answer(n.fight, true, true); eq(tonight.unpack(held(n, q, { id: 'b-a' })).asked, null);
+  const m = N.create({ seed: 1 }); m.stage = 'encounter'; m.meeting = { from: ['riddle', 'rest'], asked: 'riddle' }; ok(tonight.unpack(held(m, q, { id: 'b-a' })).asked); m.meeting.asked = null; eq(tonight.unpack(held(m, q, { id: 'b-a' })).asked, null);
+});
+test('a night the game can’t play any more is dropped, never a crash', () => {
+  const S = first(), bad = [s => { s.draw[0].id = 'gone'; }, s => { s.foes[0].id = 'gone'; }, s => { s.foes = []; }, s => { s.charms = ['gone']; }, s => { s.hp = 0; }, s => { delete s.keep; }, s => { s.hand = null; }, s => { s.hp = '60'; }, s => { s.phase = 'x'; }, s => { s.foes[0].name = '<img src=x>'; }, s => { s.foes[0].hp = null; }, s => { s.foes[0].moves = []; }, s => { delete s.foes[0].x; }, s => { s.choose = { from: [] }; }];
+  bad.forEach((f, i) => { const s = clone(S); f(s.fight); eq(tonight.unpack(held(s)), null, `fight ${i}`); });
+  const worse = [n => { n.region = 'nowhere'; }, n => { n.kit = 'gone'; }, n => { n.mood = 'gone'; }, n => { n.bag = []; }, n => { n.bag[0].id = 'gone'; }, n => { n.charms = ['gone']; }, n => { n.hp = 0; }, n => { n.hp = 900; }, n => { n.stage = 'over'; }, n => { n.stage = 'constructor'; }, n => { n.path = null; }, n => { n.path.stops = []; }, n => { n.path.stops[0][0].to = [9]; }, n => { n.path.stops[1][0].kind = 'x'; }, n => { n.at = 40; }, n => { n.earned = 5; }, n => { n.stage = 'pick'; }, n => { n.stage = 'pick'; n.offer = [{ id: 'gone' }]; }, n => { n.stage = 'charm'; n.offer = ['gone']; }, n => { n.stage = 'peddler'; }, n => { n.stage = 'encounter'; n.meeting = { from: ['gone'] }; }, n => { n.stage = 'fight'; }];
+  const n = N.create({ seed: 3 }); ok(tonight.unpack(held(n))); worse.forEach((f, i) => { const s = clone(n); f(s); eq(tonight.unpack(held(s)), null, `night ${i}`); });
+  for (const x of [null, 1, 'x', [], {}, { v: 1, fight: S.fight }, { v: 2 }, { v: 2, night: 1 }, { v: 3, night: n }]) eq(tonight.unpack(x), null);
+  const less = clone(n); less.pool.push('gone'); eq(tonight.unpack(held(less)).night.pool, n.pool, 'one not found any more is only left out');
 });
 test('the longest night, with everything owned, is under the limit', () => {
-  let most = 0; const b = box(), c = box(); for (let i = 0; i < 6; i++) { b.earn(9); const o = box(); o.earn(1); b.take(clone(o.data)); }
-  for (const { id } of REGIONS) for (let seed = 1; seed < 6; seed++) { const n = P.night({ seed, region: id }, { p: .8, sure: 'honest', wits: 1 }); most = Math.max(most, JSON.stringify(n).length); }
-  ok(most > 1000, 'nights were played'); const q = queue.start(); for (let i = 0; i < 40; i++) q.asked.push('b-perio-' + i);
-  b.night({ v: 1, fight: { pad: 'x'.repeat(most) }, q }); const size = JSON.stringify(b.data).length; ok(size < saves.MOST * .75, `${size} of ${saves.MOST}`); c.take(b.data);
+  let most = null; const b = box(), c = box(); for (let i = 0; i < 6; i++) { b.earn(9); const o = box(); o.earn(1); b.take(clone(o.data)); }
+  for (const { id } of REGIONS) for (let seed = 1; seed < 6; seed++) P.night({ seed, region: id }, { p: .8, sure: 'honest', wits: 1 }, { step: n => { most = !most || JSON.stringify(n).length > JSON.stringify(most).length ? clone(n) : most; return n; }, fight: n => { if (JSON.stringify(n).length > JSON.stringify(most).length) most = clone(n); } });
+  ok(JSON.stringify(most).length > 4000, 'nights were played'); const q = queue.start(); for (let i = 0; i < 40; i++) q.asked.push('b-perio-' + i);
+  require(src + 'data/lessons.js').FOUND.forEach(id => b.mark('tool:' + id)); for (let i = 0; i < 24; i++) b.mark('friend:' + 'x'.repeat(8) + i, 25); for (let i = 0; i < 24; i++) b.mark('seen:thing' + i); REGIONS.forEach(r => b.mark('story:' + r.id, 3));
+  b.night(held(most, q)); const size = JSON.stringify(b.data).length; ok(size < saves.MOST * .75, `${size} of ${saves.MOST}`); c.take(b.data); console.log(`# the longest night and everything owned: ${size} of ${saves.MOST}`);
 });
 
 /* ---------- the server ---------- */

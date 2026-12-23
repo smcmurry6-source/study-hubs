@@ -1,0 +1,22 @@
+/* The first ten nights (docs/boards/game/RULES.md): each adds one idea, said in one sentence on the thing itself, the first time it
+   turns up. `from` is the first night it can. Nothing here is asked for or waited on: a night simply has less in it before. */
+'use strict';
+const LESSONS = {
+  path: { from: 2, text: 'Pick your way down. You can see every stop, and every way ends at the same germ.' },
+  pick: { from: 2, text: 'It’s yours for the rest of tonight, and turns up in your hand with the others.' },
+  camp: { from: 3, text: 'A camp. Sleep to heal, or make one instrument better. One or the other.' },
+  room: { from: 3, text: 'Your pay buys rooms, and every room helps Timmy at night.' },
+  charm: { from: 4, text: 'A charm changes one rule, all night long.' },
+  tough: { from: 5, text: 'A tough germ is harder, but it drops a charm.' },
+  friend: { from: 6, text: 'Get a small germ under a quarter of its health, then be sure and right: it makes friends.' },
+  peddler: { from: 7, text: 'The peddler takes what you’ve earned tonight. Spend it, or take it home.' },
+  staff: { from: 8, text: 'Someone new works here, and each of them helps at night.' },        // with the staff themselves (DP-09)
+  kit: { from: 9, text: 'A new way to start: other instruments, and a rule of its own.' },
+  mood: { from: 10, text: 'Every visit has a mood now. It’s on the patient’s card.' },
+};
+/* can this turn up yet? night 0 is a night with everything in it */
+const taught = (night, id) => !night || night >= LESSONS[id].from;
+/* the thirty-five instruments that aren't there from the first night, in the order they're found: one for each night cleared */
+const FOUND = ['hoe', 'finishing', 'sealant', 'gel', 'etch', 'planing', 'spray', 'checkup', 'articaine', 'matrix', 'polisher', 'slow', 'enamel', 'drip', 'crown', 'gracey', 'carbide', 'recall', 'opinion', 'veneer',
+  'quick', 'steady', 'homecare', 'loading', 'bridge', 'debridement', 'rotary', 'nightguard', 'antifungal', 'postcore', 'highspeed', 'nitrous', 'impression', 'implant', 'rehab'];
+module.exports = { LESSONS, taught, FOUND };

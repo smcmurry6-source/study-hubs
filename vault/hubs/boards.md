@@ -148,30 +148,32 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   and about 109 of the 175 in Practice and Profession, so a second exam repeats some of those; more there helps most.
 - **Deep Pocket is in the hub** (DP-01, 2026-12-23), in place of Chairside. More → Arcade → Deep Pocket, or
   `#more/arcade/deep-pocket`. Its source is `src/boards/pocket/`, small files that `node tools/build-boards.js` puts into one
-  script (`tools/boards/bundle.cjs`), fetched only when the game opens with its three picture sheets and two fonts in
+  script (`tools/boards/bundle.cjs`), fetched only when the game opens with its three picture sheets, the small pictures (`icons.webp`) and two fonts in
   `hubs/boards/game/`:
 
   | Folder | What it holds |
   |---|---|
-  | `data/` | 60 instruments, 40 charms, 40 germs, kits, moods, Depths, rooms; `balance.js`, the tuned numbers; and `regions.js`, the only list that ties units to the game |
+  | `data/` | 60 instruments, 40 charms, 40 germs, kits, moods, Depths, rooms; what each of the first ten nights teaches and the order instruments are found in (`lessons.js`); `balance.js`, the tuned numbers; and `regions.js`, the only list that ties units to the game |
   | `rules/` | a fight (`fight.js`, with `verbs.js` for instruments and `habits.js` for germs) and a night (`night.js`, `path.js`), as plain data with their own seeded chance; no page, so Node tests them. `tonight.js` packs and checks the one in the save |
   | `save.js`, `server.js` | the one save, on the device and the server; the calls |
   | `learn/` | which questions the sheet can ask, and which comes next |
   | `world/`, `ui/`, `sound/` | the drawn scenes, the panels, the sound |
-  | `main.js`, `arcade.js` | the turn; the hub's side, which opens and closes it |
+  | `main.js`, `act.js`, `arcade.js` | the night, stop by stop; acting out what the rules say happened; the hub's side, which opens and closes it |
+
+  The art is baked by `tools/pocket/bake/` (its README says how).
 
   The question on the sheet is the hub's own card, and an answer goes through `engine.record` once, with `ctx: "game"` (the
   server's name for it is `arcade`) and the confidence. It reads Today's set again before every question and marks it, so
   the game and the Question Bank share it. The save (`boards-pocket-v1`) is written after every action
-  and holds the fight in progress, so leaving, closing or reloading picks up at the same question or hand (DP-03). It goes to the server
-  at the end of a fight, after building and on leaving, at most every 20 seconds, once `migration_v111.sql` is applied; until then the calls fail quietly and
+  and holds the night in progress, so leaving, closing or reloading picks up at the same stop, question or hand (DP-03, DP-04). It goes to the server
+  at the end of a night, after building and on leaving, at most every 20 seconds, once `migration_v111.sql` is applied; until then the calls fail quietly and
   it stays on the device. Two devices' saves are put together by the page, in `merge()`, never by the server.
   `migration_v110.sql` (the game id in the arcade's lists) was applied on 2026-12-23. `migration_v111.sql`, the game's server, is still pending: Sam said to
   apply it, but the connector's confirmation question got no answer that day.
-  Checks: `node --test --test-concurrency=1 tools/ci/game-rules.test.js tools/ci/game-bank.test.js tools/ci/game-save.test.js` (under a minute; it plays the balance targets),
+  Checks: `node --test --test-concurrency=1 tools/ci/game-data.test.js tools/ci/game-rules.test.js tools/ci/game-bank.test.js tools/ci/game-save.test.js` (about a minute; it plays the balance targets),
   `node tools/release/game.js` (its server on a throwaway database, 10 seconds), after a number changes
   `node tools/pocket/sim.js` (every core, about a minute; the made-up student is `player.js`), and
-  `node tools/ci/game-play.js --shots <dir>` (a script plays it at three sizes, about a minute; `--only quick`, `longest` or `noWebGL` runs one part. To see what CI
+  `node tools/ci/game-play.js --shots <dir>` (a script plays whole nights at three sizes and opens every kind of stop at four, a few minutes; `--only walk`, `stops`, `quick`, `longest` or `noWebGL`, and `--size 390`, run one part. To see what CI
   sees, run it on Playwright's headless shell, which piles up frames where full Chrome waits, on two cores:
   `CHROMIUM_PATH=/opt/pw-browsers/chromium_headless_shell taskset -c 0,1 node tools/ci/game-play.js`).
 - **T-12 in the shared engine** (2026-12-14, #649, [engine task](../tasks/2026-11-22-boards-onto-the-engine.md)).

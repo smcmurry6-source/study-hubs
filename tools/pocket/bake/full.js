@@ -1,6 +1,8 @@
 const F=require('./frames.js'),t3=require('./t3.js');const flat=o=>{if(Array.isArray(o))return{frames:o};const frames=[],anims={};for(const k in o){anims[k]=[frames.length,o[k].length];frames.push(...o[k])}return{frames,anims}};
 const J={};for(const k of['timA','timB','timC'])J[k]={name:k,src:['timmy.glsl'],w:124,h:100,ox:62,oy:86,yaw:-.5,pitch:.2,...flat(F[k])};
 for(const k of['gerA','gerB','gerC'])J[k]={name:k,src:['germ.glsl'],w:196,h:140,ox:100,oy:126,yaw:.42,pitch:.2,...flat(F[k])};
+J.gerS={name:'gerS',src:['germ.glsl'],def:'#define SMALL .6',w:120,h:90,ox:61,oy:80,yaw:.42,pitch:.2,neps:.6,aos:.5,...flat(F.gerS)};
+for(const [i,k,w,h,ox,oy] of[[0,'camp',150,100,82,82],[1,'snail',136,92,64,80],[2,'picker',76,78,38,68]])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w,h,ox,oy,yaw:.3,pitch:.2,frames:F.quiet};
 J.baby={name:'baby',src:['germ.glsl'],def:'#define BABY',w:56,h:42,ox:28,oy:36,yaw:-.5,pitch:.2,neps:.5,aos:.25,frames:F.baby};
 J.tools={name:'tools',def:'#define TOOLONLY',src:['timmy.glsl'],w:60,h:60,ox:20,oy:40,yaw:.3,pitch:.1,frames:F.tools};
 J.plates={name:'plates',src:['plates.glsl'],w:44,h:36,ox:22,oy:18,yaw:.3,pitch:.2,frames:F.plates};

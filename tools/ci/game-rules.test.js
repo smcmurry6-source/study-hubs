@@ -4,7 +4,7 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict'), eq = assert.deepEqual, ok = assert.ok;
 const src = '../../src/boards/pocket/', F = require(src + 'rules/fight.js'), N = require(src + 'rules/night.js'), pathOf = require(src + 'rules/path.js'), { next } = require(src + 'rules/rng.js');
-const { DEF, FAMILIES, BAG, TOOL_ART } = require(src + 'data/instruments.js'), CHARMS = require(src + 'data/charms.js'), KITS = require(src + 'data/kits.js'), MOODS = require(src + 'data/moods.js'), DEPTHS = require(src + 'data/depths.js');
+const { DEF, FAMILIES, BAG, say } = require(src + 'data/instruments.js'), CHARMS = require(src + 'data/charms.js'), KITS = require(src + 'data/kits.js'), MOODS = require(src + 'data/moods.js'), DEPTHS = require(src + 'data/depths.js');
 const { GERMS, PARTS, FIRST, byRegion } = require(src + 'data/germs.js'), { REGIONS } = require(src + 'data/regions.js'), WORDS = require(src + 'data/words.js'), TRADES = require(src + 'data/encounters.js'), ROOM = require(src + 'data/night-rooms.js');
 const P = require('../pocket/player.js'), sim = require('../pocket/sim.js');
 const regions = REGIONS.map(r => r.id), keys = Object.keys, clone = x => JSON.parse(JSON.stringify(x));
@@ -61,7 +61,7 @@ test('a small germ under a quarter health and an answer you are sure of: it make
 test('sixty instruments, twelve a family, each complete, in American plain words', () => {
   eq(keys(DEF).length, 60); eq(keys(DEF).filter(id => DEF[id][0].first).length, 25); for (const f of keys(FAMILIES)) eq(keys(DEF).filter(id => DEF[id][0].family === f).length, 12, f);
   for (const [id, both] of Object.entries(DEF)) for (const d of both) { ok(d.name && d.text && d.cost >= 0 && d.cost <= 3 && ['attack', 'skill', 'set'].includes(d.kind) && d.fx.length, id); eq(d.kind === 'attack', d.fx.some(x => x[0] === 'hit'), id); eq(d.kind === 'set', d.fx.some(x => x[0] === 'set'), id); }
-  ok(BAG.concat(...keys(KITS).map(k => KITS[k].bag)).every(id => DEF[id])); ok(TOOL_ART.every(k => DEF[k] || CHARMS[k]));
+  ok(BAG.concat(...keys(KITS).map(k => KITS[k].bag)).every(id => DEF[id])); ok(keys(DEF).every(id => [0, 1].every(up => !/[{}]|undefined|NaN/.test(say(id, up)))));
   for (const id of keys(DEF)) ok(JSON.stringify(DEF[id][0]) !== JSON.stringify(DEF[id][1]), id + ' gets better');
 });
 test('every instrument does what its words say, plain and upgraded', () => {

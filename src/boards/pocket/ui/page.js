@@ -1,23 +1,23 @@
-/* The page over the canvas: the health bars, the bubble over the germ's head, the sheet, the numbers that fly, and where
-   the free part of the screen is. It draws what it's told and knows no rules. */
+/* The page over the canvas: the health bars, the bubble over a germ's head or a tag over each when there are several, the
+   sheet, the numbers that fly, and where the free part of the screen is. It draws what it's told and knows no rules. */
 'use strict';
-const { esc, icon } = require('./kit.js');
+const { esc, icon, pic, count } = require('./kit.js'), WORDS = require('../data/words.js');
 const HELP = [
   ['Answer a question', 'to start each turn. Right gives 3 energy. Wrong gives 1.'],
   ['Say how sure you are.', 'Sure and right heals 8 and charges your next instrument: it does double. Sure and wrong leaves you exposed: its next attack does double.'],
-  ['Spend energy on instruments', ', then end your turn. The bubble over its head shows what it does next.'],
-  ['Tartar', 'soaks up damage first. The scaler does double to it.'],
+  ['Spend energy on instruments', ', then end your turn. The bubble over a germ’s head shows what it does next. With more than one germ, tap the one you mean.'],
   ['Answer several right in a row', 'and every hit gets stronger, up to 4 more.'],
-  ['What you miss comes back', 'once it’s extra grumpy, at half health. Get it right that time for 4 energy and a charged instrument.'],
-  ['Don’t dawdle.', 'After seven turns it gets angrier every turn.'],
+  ['What you miss comes back', 'a few questions later. Get it right that time for 4 energy and a charged instrument.'],
+  ['Don’t dawdle.', 'After seven turns the germs get angrier every turn.'],
 ];
 const SHELL = `
 <canvas id="dp-view" aria-hidden="true"></canvas>
 <header id="dp-hud" hidden>
   <div class="dp-plate dp-me"><img class="dp-face" id="dp-faceMe" alt=""><b>Timmy</b><div class="dp-bar dp-hp"><i class="dp-lag"></i><i class="dp-fill"></i><span id="dp-myHp"></span></div><div class="dp-chips" id="dp-myChips"></div></div>
-  <div class="dp-plate dp-foe"><img class="dp-face" id="dp-faceFoe" alt=""><b id="dp-foeName"></b><div class="dp-bar dp-bad"><i class="dp-lag"></i><i class="dp-fill"></i><span id="dp-foeHp"></span></div><div class="dp-chips" id="dp-foeChips"></div></div>
+  <div class="dp-plate dp-foe"><button type="button" class="dp-face" id="dp-aboutBtn"><img id="dp-faceFoe" alt=""></button><b id="dp-foeName"></b><div class="dp-bar dp-bad"><i class="dp-lag"></i><i class="dp-fill"></i><span id="dp-foeHp"></span></div><div class="dp-chips" id="dp-foeChips"></div></div>
 </header>
 <div id="dp-intent" hidden></div>
+<div id="dp-tags" role="group" aria-label="Which germ your instruments go to" hidden></div>
 <div id="dp-pops" aria-hidden="true"></div>
 <div id="dp-shout" aria-hidden="true"></div>
 <p class="sr" id="dp-said" role="status"></p>
@@ -26,18 +26,21 @@ const SHELL = `
   <p id="dp-hint"></p>
   <div id="dp-row"><div id="dp-energy"></div><div id="dp-hand"></div><button id="dp-end" type="button">End turn</button></div>
 </section>
-<div id="dp-tools"><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-helpBtn" type="button" aria-label="How to play">?</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('close')}</button></div>
+<div id="dp-tools"><button id="dp-bagBtn" type="button" aria-label="Your bag" hidden>${icon('bag')}</button><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-helpBtn" type="button" aria-label="How to play">?</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('close')}</button></div>
 <dialog id="dp-help" aria-labelledby="dp-helpH"><h2 id="dp-helpH">How to play</h2>
   <ul>${HELP.map(([b, t]) => `<li><b>${b}</b>${t[0] === ',' ? '' : ' '}${t}</li>`).join('')}</ul>
-  <p class="dp-keys">Keys: 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 8 play an instrument, E end turn.</p>
+  <h3>Eight words</h3><dl>${Object.entries(WORDS).map(([w, t]) => `<div><dt>${w}</dt><dd>${t}</dd></div>`).join('')}</dl>
+  <p class="dp-keys">Keys: 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 8 play an instrument, left and right pick a germ, E end turn.</p>
   <button type="button" class="dp-go" id="dp-helpClose">Got it</button></dialog>
 <dialog id="dp-leave" aria-labelledby="dp-leaveH"><h2 id="dp-leaveH">Stop here for now?</h2>
   <p class="dp-lead">Timmy will wait right here. Open the game again and you carry on from this very moment. Every answer and every dollar is saved.</p>
   <div class="dp-foot dp-two dp-quit"><button type="button" class="dp-go" id="dp-stay">Keep playing</button><button type="button" class="dp-lock dp-sure" data-back>Leave</button></div></dialog>
+<dialog id="dp-about" aria-labelledby="dp-aboutH"><div id="dp-aboutIn"></div><button type="button" class="dp-go" id="dp-aboutClose">Got it</button></dialog>
+<dialog id="dp-bag" aria-labelledby="dp-bagH"><div id="dp-bagIn"></div><button type="button" class="dp-go" id="dp-bagClose">Close the bag</button></dialog>
 <div id="dp-load" role="status"><p>Lighting the lanterns…</p></div>`;
 
-module.exports = function page(root) {
-  const el = document.createElement('div'); el.className = 'dp-game'; el.tabIndex = -1; el.dataset.phase = 'load'; el.innerHTML = SHELL; root.replaceChildren(el);
+module.exports = function page(root, icons) {
+  const el = document.createElement('div'); el.className = 'dp-game'; el.tabIndex = -1; el.dataset.phase = 'load'; el.innerHTML = SHELL; el.style.setProperty('--icons', `url("${icons}")`); root.replaceChildren(el);
   const $ = id => el.querySelector('#dp-' + id), all = s => [...el.querySelectorAll(s)], watch = new ResizeObserver(() => layout());
   let W = null;
   /* the sheet sits beside the scene, not under it: a laptop, or a phone on its side */
@@ -54,33 +57,61 @@ module.exports = function page(root) {
   }
   watch.observe($('panel')); watch.observe($('play'));
 
+  let held = 0;
   function sheet(html, label) {
     const p = $('panel'); p.hidden = true; p.innerHTML = '<div class="dp-sheet">' + html + '</div>'; if (label) p.setAttribute('aria-label', label); else p.removeAttribute('aria-label');
+    // a double tap on a button would land its second tap on whatever this sheet has there
+    p.style.pointerEvents = 'none'; clearTimeout(held); held = setTimeout(() => { p.style.pointerEvents = ''; }, 350);
     void p.offsetWidth; p.hidden = false; $('play').hidden = true; p.focus({ preventScroll: true }); layout(); return p;
   }
 
   /* ---------- the health bars and tags ---------- */
   function bar(sel, v, max) { all(sel + ' i').forEach(i => { i.style.transform = `scaleX(${Math.max(0, v / max)})`; }); }
-  /* show: what's on screen so far, which trails the rules while a turn is acted out; S: the fight */
+  const chip = (k, t) => `<span class="dp-chip dp-${k}">${t}</span>`, set = (e, h) => { if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h; } };
+  let here = [], most = [], tags = [], onAim = () => {};
+  /* a tag's own small bar: what that germ has left */
+  function left(t) { const g = here[t.i]; if (!g) return; t.el.hidden = g.gone; t.el.style.setProperty('--hp', Math.max(0, g.hp / most[t.i])); t.hp.textContent = g.hp; t.el.classList.toggle('dp-tar', g.tartar > 0); }
+  const up = () => here.map((f, i) => f.gone ? -1 : i).filter(i => i > -1);
+  /* show: what's on screen so far, which trails the rules while a turn is acted out: { hp, block, at (the germ you mean), foes: [{ hp,
+     tartar, dose, numb, rage, loose, gone }], sets }. S: the fight */
   function hud(show, S) {
-    const foe = S.foes[0];
-    bar('.dp-hp', show.hp, S.max); bar('.dp-bad', show.foe, foe.max); $('myHp').textContent = `${show.hp} / ${S.max}`; $('foeHp').textContent = `${show.foe} / ${foe.max}`;
-    const c = (k, t) => `<span class="dp-chip dp-${k}">${t}</span>`, set = (e, h) => { if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h; } };
-    set($('myChips'), (show.block ? c('b', `Block ${show.block}`) : '') + (S.streak ? c('g', `${S.streak} in a row: +${Math.min(4, S.streak)} a hit`) : '') + (S.charged ? c('g', 'Charged') : '') + (S.exposed ? c('r', 'Exposed') : ''));
-    set($('foeChips'), (show.tartar ? c('t', `Tartar ${show.tartar}`) : '') + (show.dose ? c('d', `Dose ${show.dose}`) : '') + (show.numb ? c('n', 'Numb') : '') + (show.rage ? c('r', 'Extra grumpy') : ''));
+    here = show.foes; const f = show.foes[show.at] || show.foes[0], foe = S.foes[show.at] || S.foes[0], face = W.face(foe.id);
+    bar('.dp-hp', show.hp, S.max); bar('.dp-bad', f.hp, foe.max); $('myHp').textContent = `${show.hp} / ${S.max}`; $('foeHp').textContent = `${f.hp} / ${foe.max}`;
+    const name = foe.name.replace('The ', ''); if ($('foeName').textContent !== name) { $('foeName').textContent = name; $('aboutBtn').setAttribute('aria-label', `About ${foe.name}`); } if ($('faceFoe').src !== face) $('faceFoe').src = face;
+    set($('myChips'), (show.block ? chip('b', `Block ${show.block}`) : '') + (S.streak ? chip('g', `${S.streak} in a row: +${Math.min(show.most, S.streak)}`) : '') + (S.charged ? chip('g', 'Charged') : '') + (S.exposed ? chip('r', 'Exposed') : '')
+      + show.sets.map(c => `<span class="dp-chip dp-set" role="img" aria-label="${esc(c.name)} is set" title="${esc(c.text)}">${pic(c.id)}</span>`).join(''));
+    set($('foeChips'), (f.tartar ? chip('t', `Tartar ${f.tartar}`) : '') + (f.dose ? chip('d', `Dose ${f.dose}`) : '') + (f.numb ? chip('n', 'Numb') : '') + (f.loose ? chip('l', 'Loose') : '') + (f.rage ? chip('r', 'Extra grumpy') : ''));
+    most = S.foes.map(f => f.max); tags.forEach(t => { left(t); t.el.setAttribute('aria-pressed', t.i === show.at); });
   }
   function jolt(who) { const p = el.querySelector('.dp-plate.dp-' + who); p.classList.remove('dp-hit'); void p.offsetWidth; p.classList.add('dp-hit'); }
 
-  /* the bubble over the germ's head: what it does next, and the move after when the X-ray room is built */
-  function intent(m, after, calm) {
-    const n = x => x.hits > 1 ? `${x.dmg} × ${x.hits}` : x.dmg, e = $('intent');
-    e.innerHTML = `${esc(m.name)}<strong>${n(m)} damage</strong>` + (m.tartar ? `<small>and grows ${m.tartar} tartar</small>` : '') + (after ? `<small>Then ${esc(after.name.toLowerCase())}, ${n(after)}</small>` : '');
-    e.className = calm ? 'dp-safe' : ''; e.hidden = false;
+  /* what they do next. list: for each germ, { name, moves: [this one, the one after], calm }, or null when it's down; no moves: it can't be seen.
+     One germ has a bubble; two or more have a tag each, and tapping one is how you say which you mean */
+  const n = x => !x.hits ? 'Nothing' : x.hits > 1 ? `${x.dmg} × ${x.hits}` : String(x.dmg), told = m => !m ? 'its move is hidden' : !m.hits ? m.name : `${m.name}: ${count(m.hits, 'hit').replace('1 hit', 'one hit')} of ${m.dmg} damage${m.tartar ? `, and grows ${m.tartar} tartar` : ''}`;
+  let lone = -1;
+  /* a tag follows its germ as the scene moves, so it takes the aim as the finger goes down: by the time it's up, the tag can have slid away */
+  function intents(list, at) {
+    const on = list.map((x, i) => x ? i : -1).filter(i => i > -1), e = $('intent'), box = $('tags'); lone = on.length === 1 ? on[0] : -1;
+    if (on.length === 1) {
+      const { moves: [m, ...after], calm } = list[lone]; box.hidden = true; box.replaceChildren(); tags = [];
+      e.innerHTML = m ? `${esc(m.name)}<strong>${m.hits ? n(m) + ' damage' : 'Nothing this turn'}</strong>` + (m.tartar ? `<small>and grows ${m.tartar} tartar</small>` : '') + after.map(x => `<small>Then ${esc(x.name.toLowerCase())}, ${n(x)}</small>`).join('') : 'What’s next?<strong>Hidden</strong>';
+      e.className = calm ? 'dp-safe' : ''; e.hidden = false; return;
+    }
+    e.hidden = true; const focus = tags.find(t => t.el === document.activeElement);
+    if (tags.length !== on.length || tags.some((t, k) => t.i !== on[k])) {
+      tags = on.map(i => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dp-tag'; b.innerHTML = '<b></b><strong></strong><i class="dp-tagbar"><i></i><span></span></i>'; b.onpointerdown = e => { if (!e.button) onAim(i); }; b.onclick = () => { if (b.getAttribute('aria-pressed') !== 'true') onAim(i); }; return { i, el: b, hp: b.querySelector('span') }; }); box.replaceChildren(...tags.map(t => t.el)); if (focus) (tags.find(t => t.i === at) || tags[0]).el.focus();
+    }
+    for (const t of tags) { const { name, moves: [m, after], calm } = list[t.i]; t.el.querySelector('b').textContent = name.replace('The ', ''); t.el.querySelector('strong').innerHTML = (m ? n(m) : '?') + (m && m.tartar ? '<u></u>' : '') + (after ? `<small>${n(after)}</small>` : ''); t.el.classList.toggle('dp-safe', !!calm); t.el.setAttribute('aria-label', `${name}, ${here[t.i] ? here[t.i].hp + ' health, ' : ''}${told(m)}`); t.el.setAttribute('aria-pressed', t.i === at); left(t); }
+    box.hidden = false;
   }
+  const quiet = () => { $('intent').hidden = true; $('tags').hidden = true; };
   function follow() {
-    const e = $('intent'); if (e.hidden) return;
-    const p = W.project(W.foePos(4.15)), w = e.offsetWidth / 2 + 8, right = wide() && !$('panel').hidden ? el.clientWidth - $('panel').offsetWidth - 20 : el.clientWidth, min = $('hud').offsetTop + $('hud').offsetHeight + 2;
-    e.style.transform = `translate(${Math.round(Math.max(w, Math.min(right - w, p.x)) - w + 8)}px,${Math.round(Math.max(min, p.y - e.offsetHeight))}px)`;
+    const right = wide() && !$('panel').hidden ? el.clientWidth - $('panel').offsetWidth - 20 : el.clientWidth, min = $('hud').offsetTop + $('hud').offsetHeight + 2, e = $('intent');
+    if (!e.hidden) { const p = W.project(W.foePos(4.15, lone)), w = e.offsetWidth / 2 + 8; e.style.transform = `translate(${Math.round(Math.max(w, Math.min(right - w, p.x)) - w + 8)}px,${Math.round(Math.max(min, p.y - e.offsetHeight))}px)`; }
+    if ($('tags').hidden) return;
+    // side by side over their germs, never on top of each other
+    const at = tags.filter(t => !t.el.hidden).map(t => { const p = W.project(W.foePos(4.3, t.i)); return { t, x: p.x, y: p.y, w: t.el.offsetWidth }; }).sort((a, b) => a.x - b.x); let edge = right - 5;
+    for (const a of at.reverse()) { a.x = Math.min(a.x, edge - a.w / 2); edge = a.x - a.w / 2 - 6; } edge = 5; for (const a of at.reverse()) { a.x = Math.max(a.x, edge + a.w / 2); edge = a.x + a.w / 2 + 6; a.t.el.style.transform = `translate(${Math.round(a.x - a.w / 2)}px,${Math.round(Math.max(min, a.y - a.t.el.offsetHeight))}px)`; }
   }
   function popup(at, text, cls = '') {
     const p = W.settle(at), b = document.createElement('b'); b.className = cls && 'dp-' + cls; b.textContent = text;
@@ -93,7 +124,8 @@ module.exports = function page(root) {
   const say = t => { $('said').textContent = t; };
 
   return {
-    el, $, all, wide, layout, sheet, hud, jolt, intent, popup, shout, say,
+    el, $, all, wide, layout, sheet, hud, jolt, intents, quiet, popup, shout, say, up, told,
+    set onAim(f) { onAim = f; },
     phase(p) { el.dataset.phase = p; layout(); },
     world(world) { W = world; W.onresize = layout; W.tick(follow); layout(); },
     close() { watch.disconnect(); all('dialog[open]').forEach(d => d.close()); },

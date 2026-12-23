@@ -5,7 +5,7 @@ like it". New art sits beside the prototype's Gumwood and clinic on one sheet an
 
 ## How the art is made
 
-As in `prototype/bake/`: every character, prop and room is sculpted in code as a 3D model (signed distance fields), rendered
+As in `tools/pocket/bake/` ([how to run it](../../../tools/pocket/bake/README.md)): every character, prop and room is sculpted in code as a 3D model (signed distance fields), rendered
 once into pixel sprites that keep their depth, surface direction, material and glow, then lit as the game runs. No image
 generators and no bought art. Lanterns, the headlamp and hits really light the scene.
 

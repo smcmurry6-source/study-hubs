@@ -95,7 +95,7 @@ test('a chosen unit is kept to, a miss comes back as its twin, Today’s set goe
   const twins = bankOf.make([made(1, { concept: 'x' }), made(2, { concept: 'x' }), made(3), made(4)]), n = queue.start(), m = student(2);
   queue.asked(n, { q: twins.byId.get('zz-1'), why: 'region' }); queue.answered(n, { q: twins.byId.get('zz-1') }, false);
   assert.equal(queue.comeback(n, m.ctx(twins)), null, 'not straight after the miss');
-  queue.asked(n, { q: twins.byId.get('zz-3'), why: 'region' }); const c = queue.comeback(n, m.ctx(twins)); assert.equal(c.q.id, 'zz-2');
+  queue.asked(n, { q: twins.byId.get('zz-3'), why: 'region' }); assert.equal(queue.comeback(n, m.ctx(twins)), null, 'nor two later'); queue.asked(n, { q: twins.byId.get('zz-4'), why: 'region' }); const c = queue.comeback(n, m.ctx(twins)); assert.equal(c.q.id, 'zz-2');
   queue.asked(n, c); queue.answered(n, c, false); assert.equal(queue.comeback(n, m.ctx(twins)), null, 'once a night');
   // Today's set: open reviews and new ones from it come before others of their kind
   const me2 = student(9), ids = real.slice(0, 3).map(q => q.id); ids.forEach(id => { me2.tries[id] = { n: 1, last: true }; });

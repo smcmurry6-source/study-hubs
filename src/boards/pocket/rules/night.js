@@ -10,26 +10,28 @@
      encounter  meet(n, k), then reply(n, right) if it asked, or pay it with offer(n, u) if it wants an instrument
      over     pay(n) */
 'use strict';
-const { DEF } = require('../data/instruments.js'), CHARMS = require('../data/charms.js'), KITS = require('../data/kits.js'), { GERMS, byRegion } = require('../data/germs.js');
+const { DEF, BAG } = require('../data/instruments.js'), { taught } = require('../data/lessons.js'), CHARMS = require('../data/charms.js'), KITS = require('../data/kits.js'), { GERMS, FIRST, byRegion } = require('../data/germs.js');
 const MOODS = require('../data/moods.js'), DEPTHS = require('../data/depths.js'), ROOM = require('../data/night-rooms.js'), TRADES = require('../data/encounters.js'), B = require('../data/balance.js');
 const fights = require('./fight.js'), path = require('./path.js'), { next, shuffle } = require('./rng.js');
 const HEALTH = 60, CAMP = .3, GIFT = 25, PRICE = { instrument: 50, charm: 120, rare: 180, remove: 40 }, PAY = fights.PAY;
 
 /* pool: the instruments found so far (all of them if it isn't said). story: 1, 2 or 3, a region's upper, middle and boss night; 0 later.
-   solace: the free charm after a lost night. carried: a charm the Surgery suite kept */
-function create({ seed = 1, region = 'gumwood', story = 0, kit = 'student', depth = 0, mood = null, rooms = {}, helper = null, pool = Object.keys(DEF), solace = false, carried = null } = {}) {
+   solace: the free charm after a lost night. carried: a charm the Surgery suite kept. teach: which of the first ten nights this is
+   (data/lessons.js), so it holds only what's been met; 0 holds everything. On the first there is no path: one germ, and that's the night */
+function create({ seed = 1, region = 'gumwood', story = 0, kit = 'student', depth = 0, mood = null, rooms = {}, helper = null, pool = Object.keys(DEF), solace = false, carried = null, teach = 0 } = {}) {
   const K = KITS[kit], n = {
-    v: 1, seed: seed | 0, region, story, kit, depth, mood, rooms: { ...rooms }, helper, pool: pool.slice(), charms: carried ? [carried] : [], uid: 0, bag: [], tally: {}, coin: 0,
-    max: 0, hp: 0, stage: 'path', at: -1, way: 0, path: null, fight: null, offer: null, shop: null, meeting: null, after: null, family: null,
+    v: 1, seed: seed | 0, teach, region, story, kit, depth, mood, rooms: { ...rooms }, helper, pool: pool.slice(), charms: carried ? [carried] : [], uid: 0, bag: [], tally: {}, coin: 0,
+    max: 0, hp: 0, stage: 'path', at: -1, way: 0, trail: [], path: null, fight: null, offer: null, shop: null, meeting: null, after: null, family: null,
     asked: 0, right: 0, best: 0, streak: 0, stops: 0, earned: { tips: 0 }, spent: 0, lost: 0, won: null, friends: [], polish: room({ rooms }, 'hygiene', 'polish'), rolls: room({ rooms }, 'kids', 'reroll'), flowers: 0, swapped: false,
   };
   n.max = Math.min(K.health, depth >= 3 ? K.health - (HEALTH - DEPTHS[2].n) : K.health) + room(n, 'break', 'health'); n.hp = n.max;
-  n.bag = K.bag.map(id => card(n, id)); n.path = path.make(n, { depth, mood, region, garden: rooms.garden || 0 });
+  n.bag = (teach === 1 ? BAG : K.bag).map(id => card(n, id)); n.path = teach === 1 ? { stops: [[{ kind: 'boss', to: [] }]] } : path.make(n, { depth, mood, region, garden: rooms.garden || 0, teach });
   if (mood === 'family') n.family = ['scaling', 'handpiece', 'medicine', 'prevention', 'restoration'][Math.floor(next(n) * 5)];
   for (let i = room(n, 'lab', 'upgrade'); i > 0; i--) { const c = ripe(n)[0]; if (c) c.up = 1; }
-  if (room(n, 'lab', 'starts')) { n.offer = some(n, room(n, 'lab', 'starts')); n.stage = 'pick'; } else if (solace) charm(n, 3, 'common');
+  if (room(n, 'lab', 'starts')) { n.offer = some(n, room(n, 'lab', 'starts')); n.stage = 'pick'; } else if ((solace || teach === GIFTED) && taught(teach, 'charm')) charm(n, 3, 'common');
   return n;
 }
+const GIFTED = 4;      // the night charms are new starts with one to choose
 const room = (n, id, what) => n.rooms[id] ? ROOM[id][what][Math.min(3, n.rooms[id]) - 1] : 0;
 const card = (n, id, up = 0) => ({ u: ++n.uid, id, up });
 const ripe = n => shuffle(n, n.bag.filter(c => !c.up)).sort((a, b) => (DEF[b.id][0].cost > 0) - (DEF[a.id][0].cost > 0));
@@ -59,18 +61,19 @@ function ways(n) { if (n.stage !== 'path') return []; const to = n.path.stops[n.
 const cable = n => n.region === 'bridgeworks' && !n.swapped && n.stage === 'path' && n.at >= 0;
 function go(n, k) {
   const ok = ways(n).includes(k), far = !ok && cable(n) && n.path.stops[n.at + 1][k]; if (!ok && !far) return n; if (far) n.swapped = true;
-  n.at++; n.way = k; const stop = n.path.stops[n.at][k];
+  n.at++; n.way = k; n.trail.push(k); const stop = n.path.stops[n.at][k];
   if (['germ', 'tough', 'boss'].includes(stop.kind)) { n.fight = begin(n, stop.kind); n.stage = 'fight'; }
   else if (stop.kind === 'camp') { n.stage = 'camp'; n.camps = (helperN(n, 'firsttooth') ? 1 : 0); if (n.mood === 'cleaning') n.free = 1; }
   else if (stop.kind === 'peddler') stock(n);
-  else { const ids = shuffle(n, Object.keys(TRADES)); n.meeting = { from: ids.slice(0, room(n, 'garden', 'pair') ? 3 : 2), asked: null }; if (n.mood === 'lantern') n.earned.tips += MOODS.lantern.n; n.stage = 'encounter'; }
+  else { const ids = shuffle(n, Object.keys(TRADES).filter(id => taught(n.teach, TRADES[id].after || 'path'))); n.meeting = { from: ids.slice(0, room(n, 'garden', 'pair') ? 3 : 2), asked: null }; if (n.mood === 'lantern') n.earned.tips += MOODS.lantern.n; n.stage = 'encounter'; }
   return n;
 }
 function helperN(n, id) { return fights.helped({ helper: n.helper, mood: n.mood }, id); }
 /* which germs, and how strong */
 function foes(n, kind) {
-  const own = id => ({ hp: 1, pow: 1, ...B.germ[id] }), R = B.rested, rested = Math.min(R.most, Math.max(R.least, 1 + (R.usual - n.asked) * R.each)), deep = 1 + B.stop * n.at, tale = n.story ? B.story[n.story - 1] : 1, one = (id, role, g = { hp: 1, pow: 1 }) => ({ id, scale: B[role].hp * (role === 'boss' ? rested : 1) * own(id).hp * g.hp * tale * (role === 'boss' ? 1 : deep), pow: B[role].pow * own(id).pow * g.pow * tale * (role === 'boss' ? 1 : deep) });
+  const own = id => ({ hp: 1, pow: 1, ...B.germ[id] }), R = B.rested, rested = Math.min(R.most, Math.max(R.least, 1 + (R.usual - n.asked) * R.each)), deep = 1 + B.stop * n.at, tale = (n.story ? B.story[n.story - 1] : 1) * (B.teach[n.teach] || 1), one = (id, role, g = { hp: 1, pow: 1 }) => ({ id, scale: B[role].hp * (role === 'boss' ? rested : 1) * own(id).hp * g.hp * tale * (role === 'boss' ? 1 : deep), pow: B[role].pow * own(id).pow * g.pow * tale * (role === 'boss' ? 1 : deep) });
   const small = shuffle(n, byRegion(n.region, 'small')), [tough] = byRegion(n.region, 'tough'), [boss] = byRegion(n.region, 'boss');
+  if (n.teach === 1) return [{ ...FIRST }];
   if (kind === 'tough') return [one(tough, 'tough')];
   if (kind === 'boss') {
     // a region's first two nights end with its tough germ, grown to a boss's size
@@ -82,7 +85,7 @@ function foes(n, kind) {
   return Array.from({ length: lots }, (_, i) => one(group[i % group.length], 'small', B.group[lots]));
 }
 function begin(n, kind) {
-  const s = fights.create({ seed: Math.floor(next(n) * 2 ** 31), kit: n.kit, charms: n.charms, rooms: n.rooms, depth: n.depth, mood: n.mood, region: n.region, helper: n.helper, hp: n.hp, max: n.max, bag: n.bag, tally: n.tally, coin: n.coin, foes: foes(n, kind) });
+  const s = fights.create({ seed: Math.floor(next(n) * 2 ** 31), kit: n.kit, charms: n.charms, rooms: n.rooms, depth: n.depth, mood: n.mood, region: n.region, helper: n.helper, hp: n.hp, max: n.max, bag: n.bag, tally: n.tally, coin: n.coin, shy: !taught(n.teach, 'friend'), foes: foes(n, kind) });
   s.streak = n.streak; if (room(n, 'pharmacy', 'free') && !n.dosed) { s.f.med = 1; n.dosed = 1; }
   if (kind === 'boss' && s.charms.includes('owl')) for (const f of s.foes) f.hp = Math.round(f.hp * CHARMS.owl.n);
   return s;
@@ -155,8 +158,10 @@ function earned(n) { const s = n.fight; return (n.right + (s ? s.right : 0)) * P
 function pay(n) {
   const more = (n.mood === 'payday' ? MOODS.payday.pay : 0) + .08 * n.depth + (n.charms.includes('change') ? CHARMS.change.n : 0), lines = [[`${n.right} right ${n.right === 1 ? 'answer' : 'answers'}`, n.right * PAY.right]];
   if (n.best >= 3) lines.push([`Best run of ${n.best}`, n.best * PAY.run]);
-  if (n.stops) lines.push([`${n.stops} ${n.stops === 1 ? 'stop' : 'stops'} cleared`, n.stops * PAY.stop]); if (n.won) lines.push(['The boss', PAY.boss]); if (n.earned.tips) lines.push(['Found on the way', n.earned.tips]);
+  if (n.stops && n.teach !== 1) lines.push([`${n.stops} ${n.stops === 1 ? 'stop' : 'stops'} cleared`, n.stops * PAY.stop]); if (n.won) lines.push(['Pocket cleared', PAY.boss]); if (n.earned.tips) lines.push(['Found on the way', n.earned.tips]);
   const sum = lines.reduce((a, l) => a + l[1], 0); if (more) lines.push(['Tonight’s extra', Math.round(sum * more)]); if (n.lost) lines.push(['Taken by gremlins', -n.lost]); if (n.spent) lines.push(['Spent on the way', -n.spent]);
   return { lines, total: Math.max(n.right * PAY.right - n.spent, lines.reduce((a, l) => a + l[1], 0), 0) };
 }
-module.exports = { create, ways, cable, go, settle, take, reroll, wear, camp, buy, sell, leave, fair, meet, reply, offer, bet, STALLS, money, pay, foes, some };
+/* what it would pay if it ended now, the fight in progress and all: it goes in the save as it's earned */
+function soFar(n) { const s = n.fight; return pay(s ? { ...n, right: n.right + s.right, best: Math.max(n.best, s.best), lost: n.lost + s.stolen, earned: { tips: n.earned.tips + s.tips } } : n); }
+module.exports = { soFar, some, create, ways, cable, go, settle, take, reroll, wear, camp, buy, sell, leave, fair, meet, reply, offer, bet, STALLS, money, pay, foes };

@@ -1,5 +1,6 @@
 from pix import *
 import sys,io
+ROOT=os.path.abspath(D+'/../../..')
 # quantised channels, two stacked halves: top = material, shade, glow; bottom = normal x, normal y, depth
 def q(v,n):return np.round(v.astype(float)/255*(n-1))/(n-1)*255
 def join(names):
@@ -19,8 +20,8 @@ def pack(name,items,W,nq=20,bq=24):
         r[:]=[int(v) for v in r];r[0],r[1]=int(x),int(y);x+=r[2];sh=max(sh,r[3])
     H=y+sh;im=np.zeros((H*2,W,3),np.uint8)
     for r,t,u in rec:im[r[1]:r[1]+r[3],r[0]:r[0]+r[2]]=t;im[H+r[1]:H+r[1]+r[3],r[0]:r[0]+r[2]]=u
-    f=f'{D}/../deep-pocket/{name}.webp';Image.fromarray(im).save(f,lossless=True,quality=100,method=5);print(name,W,H*2,os.path.getsize(f)//1024,'KB');return {'w':W,'h':H,'s':meta}
-def fight():return pack('pocket',[('timA','timA',{}),('timB','timB',{}),('timC','timC',{}),('gerA','gerA',{'nq':14}),('gerB','gerB',{'nq':14}),('gerC','gerC',{'nq':14}),('baby','baby',{}),('tools','tools',{}),('plates','plates',{}),('lamp','lamp',{})],1536)
+    f=f'{ROOT}/hubs/boards/game/{name}.webp';Image.fromarray(im).save(f,lossless=True,quality=100,method=5);print(name,W,H*2,os.path.getsize(f)//1024,'KB');return {'w':W,'h':H,'s':meta}
+def fight():return pack('pocket',[('timA','timA',{}),('timB','timB',{}),('timC','timC',{}),('gerA','gerA',{'nq':14}),('gerB','gerB',{'nq':14}),('gerC','gerC',{'nq':14}),('baby','baby',{}),('tools','tools',{}),('plates','plates',{}),('lamp','lamp',{}),('gerS','gerS',{'nq':12}),('camp','camp',{'nq':14}),('snail','snail',{'nq':14}),('picker','picker',{'nq':14})],1536)
 def bg():return pack('burrow',[('ground','ground',{'gap':14,'nq':10}),('village',['village0','village1','village2','village3'],{'gap':14,'nq':10}),('far','far',{'gap':30,'nq':10}),('ceil','ceil',{'gap':14,'nq':10}),('fore','fore',{'gap':20,'nq':8})],760,bq=16)
 def cl():return pack('clinic',[(k,k,{'gap':3,'nq':12,'zq':1}) for k in('yard','op','wait','steri','xray','pharm')]+[(k,k,{'gap':3}) for k in('folk0','folk1','folk2','tims','cat')],720,bq=18)
 P={'pocket':fight,'burrow':bg,'clinic':cl}
@@ -28,4 +29,4 @@ if __name__=='__main__':
     if len(sys.argv)>1:json.dump(P[sys.argv[1]](),open(f'{D}/out/{sys.argv[1]}.meta','w'))
     else:
         o={k:json.load(open(f'{D}/out/{k}.meta')) for k in P};ex=json.loads(subprocess.check_output(['node','-e',f'const m=require("{D}/mats.js");const r=[];for(let i=0;i<64;i++)r.push((m.RAMPS[i]||[]).map(c=>c.slice(1)).join(""));const id={{}};for(const k in m)if(k!="RAMPS")id[k]=m[k];console.log(JSON.stringify([r,id]))']))
-        open(f'{D}/../deep-pocket/art.js','w').write('/* Built by the sprite baker: where every frame sits in the three texture sheets, and the color ramps. */\nwindow.ART='+json.dumps({'sheets':o,'ramps':ex[0],'mat':ex[1]},separators=(',',':'))+';\n')
+        open(f'{ROOT}/src/boards/pocket/world/atlas.js','w').write('/* Built by the sprite baker (tools/pocket/bake/pack.py): where every frame sits in the three sheets, and the color ramps. */\nmodule.exports = '+json.dumps({'sheets':o,'ramps':ex[0],'mat':ex[1]},separators=(',',':'))+';\n')

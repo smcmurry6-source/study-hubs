@@ -33,15 +33,15 @@ const attacks = d => d.fx.some(x => x[0] === 'hit'), spends = d => attacks(d) ||
 const twice = (s, c, d, n, F) => s.charged && !attacks(d) ? Math.round(n * F.charge(s)) : n;
 const V = {
   hit(s, c, d, fx, ev, F) {
-    const [, , , o = {}] = fx, dmg = size(s, c, d, fx, F), k = count(s, d, fx, F), crit = s.charged, hits = [], first = F.aim(s); if (!first) return;
+    const [, , , o = {}] = fx, dmg = size(s, c, d, fx, F), k = count(s, d, fx, F), crit = s.charged, hits = [], then = [], first = F.aim(s); if (!first) return;
     let mult = crit ? F.charge(s) : 1; if (F.has(s, 'perfect') && !s.block) mult *= F.num('perfect');
     const at = o.all ? F.alive(s) : [first];
     for (let n = 0; n < k; n++) for (const f of at) {
       const to = f.down ? (o.all ? null : F.aim(s) !== first && F.has(s, 'bonemeal') ? F.aim(s) : null) : f; if (!to) continue;
-      F.wound(s, to, dmg * mult, ev, { into: hits, tar: o.tar, pierce: o.pierce, family: d.family, card: c.id, first: n === 0, spill: 1 });
+      F.wound(s, to, dmg * mult, then, { into: hits, tar: o.tar, pierce: o.pierce, family: d.family, card: c.id, first: n === 0, spill: 1 });
       if (o.grow && to.down) { s.max += o.grow; s.hp += o.grow; s.grew += o.grow; }
     }
-    ev.push({ k: 'attack', card: c.id, crit, hits });
+    ev.push({ k: 'attack', card: c.id, crit, hits, family: d.family }, ...then);      // the hits first, then what they brought about
     F.after(s, () => { for (const f of at) if (!f.down) F.hook(s, f, 'touched', ev); });
     if (crit && !o.hold && !(F.has(s, 'quiet') && d.family === 'handpiece' && !s.t.handpiece)) s.charged = 0;
     s.keep.bond = 0; if (d.family === 'handpiece') { s.keep.spray = 0; s.t.handpiece++; } s.t.attacks++;

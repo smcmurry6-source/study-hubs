@@ -11,6 +11,7 @@ src/boards/pocket/
   ui/        sheets, hand, path, clinic panels, almanac. Real HTML over the canvas
   sound/     player, layers, mix
   save.js    one save, on the device and the server
+  act.js     acts out what the rules say happened
   main.js    ties them together, the hub's side of it
 tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, play.js (scripted player), sheet.js (contact sheets)
 ```
