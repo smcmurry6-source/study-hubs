@@ -46,7 +46,7 @@ the germs out. Only answering boards questions earns anything.
 ## The plan
 
 **The whole design and the build order are in [docs/boards/game/](../../docs/boards/game/README.md)** (2026-12-23): the rules, the
-world and story, the clinic, how questions are used and added, art and sound, the technical plan, and 22 briefs
+world and story, the clinic, how questions are used and added, art and sound, the technical plan, the opening, and 23 briefs
 ([BUILD.md](../../docs/boards/game/BUILD.md)). The prototype's source is in its `prototype/` folder. The next session starts
 at the first unticked brief, on `claude/boards-hub`.
 
@@ -71,7 +71,8 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Sam heard no sound on the play link at first, and does now (2026-12-23), after the update that says to turn silent mode off and asks again after an old mute. Which of the two
       it was isn't known
 - [ ] The two instrument libraries (FluidR3 GM, MuseScore General, both MIT) credited on the About page (DP-22; the names are in `tools/pocket/music/README.md`)
-- [ ] The 22 briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
+- [ ] The game begins with the opening and at the practice, for a new player and a returning one ([OPENING.md](../../docs/boards/game/OPENING.md), DP-10b; Sam, 2026-12-23)
+- [ ] The 23 briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
 - [ ] The boards hub live with the game
 
 ## Log
@@ -104,5 +105,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - 2026-12-23: **DP-06 done**: the music (the main theme, Gumwood, the clinic at three times of day, the boss) and 68 effects, "Play with sound" or "Play quietly" on the title, and
   sliders for each in the help. Measured, not heard: loudness, peaks, clicks, joins and balance, in a real browser. The audio site's pull request waits for Sam's "merge", so only Sam's play link
   has the sound for now. Then Sam: "Merge the audio and continue", so the sound is on in the hub, and DP-07 is next.
+- 2026-12-23: **The opening is in the plan** (Sam asked for it): a new game starts with a title, a cutscene of Timmy's graduation and a tutorial in the practice. The plan had
+  sent a new player straight into a fight and left the opening to DP-18; it is DP-10b now, before Sam's week of playing.
 
 ## Outcome

@@ -11,7 +11,8 @@ You always land in the clinic. Three things are possible, and the first is one t
 2. **See a patient**: someone is in the waiting room, with a case.
 3. **Build**: spend, place, move, talk.
 
-A new player goes straight into the first fight, then sees the clinic for the first time afterwards, empty and theirs.
+A new game begins with the opening: Timmy graduates, comes to Crown Harbor and unlocks the door of his own practice. The tutorial is played
+there, and the first night comes after it, never before (Sam, 2026-12-23: [OPENING.md](OPENING.md)).
 
 ## Daytime patients are INBDE cases
 

@@ -154,8 +154,9 @@ very little.
 
 ## The story
 
-Told in scenes of two to six lines, always skippable, always readable again in the almanac. Never more than 45 seconds
-between you and a question.
+It begins with Timmy's graduation and the key to Linwood's old practice: [OPENING.md](OPENING.md). After that it is
+told in scenes of two to six lines, always skippable, always readable again in the almanac. Never more than 45 seconds
+between you and a question, except in the opening.
 
 - **Act 1 (Gumwood, Enamel Heights, The Canals).** The whole town got toothache the same week. The germs aren't invading.
   They're *running*: something is making every mouth sweet, and the loud ones are pushing the rest out of their homes. Each

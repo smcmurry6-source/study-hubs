@@ -1,6 +1,6 @@
 # Building it: the order and the briefs
 
-Twenty-two briefs. The order gets one region perfect first, then everything around it, then the other seven, so a mistake in the
+Twenty-three briefs. The order gets one region perfect first, then everything around it, then the other seven, so a mistake in the
 recipe is made once. **Each brief is one session and one PR into `claude/boards-hub`,** never `main`. A region may take two sessions.
 
 ## How a session runs
@@ -79,11 +79,19 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
 ## Part 2: everything around it
 
 - [ ] **DP-07 Days.** Case patients, the patient box, Rounds, thank-yous, the waiting room, cases on the review schedule.
-- [ ] **DP-08 The practice.** Twelve rooms at three levels, the grid, buying, moving, day and night outside, four seasons.
+- [ ] **DP-08 The practice.** Twelve rooms at three levels, the grid, buying, moving, day and night outside, four seasons. From here the game
+  opens in the practice, for everyone, not in Gumwood.
 - [ ] **DP-09 Decorations and people.** 120 pieces in ten sets, keepsakes, staff, regulars and their routines, Floss.
 - [ ] **DP-10 Long play.** Helpers and befriending, the terrarium, kits' outfits, moods and Depths on screen, the almanac, the notice
   board, milestones, "When you say you're sure".
-- [ ] **▲ Sam plays a week:** the clinic, days, helpers, two kits. From here the game is whole, with one region.
+- [ ] **DP-10b The opening.** Everything in [OPENING.md](OPENING.md): the full-screen title with New game and Continue, the cutscene (graduation, the
+  letter, the ferry, the door, the headlamp), the tutorial played in the practice, then the first night. It comes here because it shows
+  the practice, its people and its days, which have to exist first. Send Sam the script and a picture of each scene as soon as they exist, and go on
+  building; the ▲ below is where Sam plays it.
+  *Done when:* a new player goes title, cutscene, practice, tutorial, first night, and a returning one always lands in the practice; it can be
+  skipped, stopped at any step and picked up, and watched again; it works with motion reduced, by keyboard, at 320 px and in
+  landscape, with sound and without; the limits in OPENING.md are measured; Sam has a recording of it.
+- [ ] **▲ Sam plays a week,** from New game: the opening, the clinic, days, helpers, two kits. From here the game is whole, with one region.
 
 ## Part 3: the world
 
@@ -98,7 +106,7 @@ is being built.
 - [ ] **DP-15 Echo Caverns**, and the end of Act 2
 - [ ] **DP-16 The Red Line**
 - [ ] **DP-17 The Night Fair** and the Ringmaster
-- [ ] **DP-18 The story whole.** The opening, the finale in Linwood's mouth, after the ending, 70 friendship scenes, letters, the
+- [ ] **DP-18 The story whole.** The finale in Linwood's mouth, after the ending, 70 friendship scenes, letters, the
   radio. Read start to finish by a fresh agent for sense, tone and spelling. **▲ Sam reads the script before it is built.**
 
 ## Part 4: together, and out the door
@@ -108,14 +116,14 @@ is being built.
   sound looked at again, the slowest screen made fast, dental facts on cards and germs checked by a fresh-context checker.
 - [ ] **DP-21 Everyone and every phone.** Keyboard, screen reader, reduced motion, 320 px, landscape, simple graphics, a slow phone, a lost
   connection, a full device. **▲ Sam and a few friends play it on their own phones** for a week, on a preview.
-- [ ] **DP-22 Launch with the hub.** The About page, the "Coming soon" card without Chairside, the two site trophies and their count, Ask
+- [ ] **DP-22 Launch with the hub.** The way in on Home, a large moving picture of the practice ([OPENING.md](OPENING.md)), the About page, the "Coming soon" card without Chairside, the two site trophies and their count, Ask
   Timmy's help, the event list and privacy lines, `prototype/` deleted, and the rest of the
   [boards launch list](../../../vault/tasks/2026-12-05-boards-audit.md). Sam says "merge".
 
 **What doesn't wait for the game:** Sam's 10-question check of each unit, the hub's own art, the database backup, and writing second questions
 for the 543 concepts that have one. They can happen in other sessions between briefs.
 
-**If the launch ever needs to come sooner:** after DP-12 plus DP-18's opening and DP-19 to DP-22, the game is whole with Act 1, and the other regions could follow as
+**If the launch ever needs to come sooner:** after DP-12 and DP-19 to DP-22, the game is whole with Act 1, and the other regions could follow as
 updates. Sam chose all eight, so that is only a way out, not the plan.
 
 ## After launch
