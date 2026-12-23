@@ -6,8 +6,8 @@ const { esc } = require('./kit.js');
 /* onLock(sure, pick, shown): pick is the authored choice; shown puts the card back exactly as it was drawn */
 function ask(page, engine, { q, comeback, onPick, onLock }) {
   const card = engine.card(q, { ctx: 'game', hold: true, onPick: () => { page.$('sure').disabled = page.$('unsure').disabled = false; onPick(); } });
-  const p = page.sheet(`<div class="dp-body">${comeback ? '<div class="dp-tagline">You missed this one. Get even: 4 energy and a charged hit.</div>' : ''}</div>
-    <div class="dp-foot dp-two"><button type="button" class="dp-lock" id="dp-unsure" disabled>Not sure<small>Play it safe</small></button><button type="button" class="dp-lock dp-sure" id="dp-sure" disabled>I’m sure<small>Double damage, or double pain</small></button></div>`, 'Question');
+  const p = page.sheet(`<div class="dp-body">${comeback ? '<div class="dp-tagline">You missed this one. Get even: 4 energy and a charged instrument.</div>' : ''}</div>
+    <div class="dp-foot dp-two"><button type="button" class="dp-lock" id="dp-unsure" disabled>Not sure<small>Play it safe</small></button><button type="button" class="dp-lock dp-sure" id="dp-sure" disabled>I’m sure<small>Heal and do double, or double pain</small></button></div>`, 'Question');
   p.querySelector('.dp-body').append(card);
   const lock = sure => { const pick = card.__picks()[0]; if (typeof pick === 'number') onLock(sure, pick, card.__fix); };
   page.$('sure').onclick = () => lock(true); page.$('unsure').onclick = () => lock(false);

@@ -3,12 +3,13 @@
 'use strict';
 const { esc, icon } = require('./kit.js');
 const HELP = [
-  ['Answer a question', 'to start each turn. Right gives 3 energy and heals 3. Wrong gives 1.'],
-  ['Say how sure you are.', 'Sure and right charges your next hit for double damage. Sure and wrong leaves you exposed: its next attack does double.'],
+  ['Answer a question', 'to start each turn. Right gives 3 energy. Wrong gives 1.'],
+  ['Say how sure you are.', 'Sure and right heals 8 and charges your next instrument: it does double. Sure and wrong leaves you exposed: its next attack does double.'],
   ['Spend energy on instruments', ', then end your turn. The bubble over its head shows what it does next.'],
   ['Tartar', 'soaks up damage first. The scaler does double to it.'],
-  ['Answer several right in a row', 'and every hit gets stronger.'],
-  ['What you miss comes back', 'once it’s extra grumpy, at half health. Get it right that time for 4 energy and a charged hit.'],
+  ['Answer several right in a row', 'and every hit gets stronger, up to 4 more.'],
+  ['What you miss comes back', 'once it’s extra grumpy, at half health. Get it right that time for 4 energy and a charged instrument.'],
+  ['Don’t dawdle.', 'After seven turns it gets angrier every turn.'],
 ];
 const SHELL = `
 <canvas id="dp-view" aria-hidden="true"></canvas>
@@ -62,10 +63,11 @@ module.exports = function page(root) {
   function bar(sel, v, max) { all(sel + ' i').forEach(i => { i.style.transform = `scaleX(${Math.max(0, v / max)})`; }); }
   /* show: what's on screen so far, which trails the rules while a turn is acted out; S: the fight */
   function hud(show, S) {
-    bar('.dp-hp', show.hp, S.max); bar('.dp-bad', show.foe, S.foe.max); $('myHp').textContent = `${show.hp} / ${S.max}`; $('foeHp').textContent = `${show.foe} / ${S.foe.max}`;
+    const foe = S.foes[0];
+    bar('.dp-hp', show.hp, S.max); bar('.dp-bad', show.foe, foe.max); $('myHp').textContent = `${show.hp} / ${S.max}`; $('foeHp').textContent = `${show.foe} / ${foe.max}`;
     const c = (k, t) => `<span class="dp-chip dp-${k}">${t}</span>`, set = (e, h) => { if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h; } };
-    set($('myChips'), (show.block ? c('b', `Block ${show.block}`) : '') + (S.streak > 1 ? c('g', `${S.streak} in a row: +${Math.min(4, S.streak - 1)} a hit`) : '') + (S.charged ? c('g', 'Charged') : '') + (S.exposed ? c('r', 'Exposed') : ''));
-    set($('foeChips'), (show.tartar ? c('t', `Tartar ${show.tartar}`) : '') + (show.dose ? c('d', `Antibiotic ${show.dose}`) : '') + (show.numb ? c('n', 'Numb') : '') + (show.rage ? c('r', 'Extra grumpy') : ''));
+    set($('myChips'), (show.block ? c('b', `Block ${show.block}`) : '') + (S.streak ? c('g', `${S.streak} in a row: +${Math.min(4, S.streak)} a hit`) : '') + (S.charged ? c('g', 'Charged') : '') + (S.exposed ? c('r', 'Exposed') : ''));
+    set($('foeChips'), (show.tartar ? c('t', `Tartar ${show.tartar}`) : '') + (show.dose ? c('d', `Dose ${show.dose}`) : '') + (show.numb ? c('n', 'Numb') : '') + (show.rage ? c('r', 'Extra grumpy') : ''));
   }
   function jolt(who) { const p = el.querySelector('.dp-plate.dp-' + who); p.classList.remove('dp-hit'); void p.offsetWidth; p.classList.add('dp-hit'); }
 

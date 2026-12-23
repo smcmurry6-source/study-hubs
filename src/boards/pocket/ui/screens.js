@@ -1,19 +1,20 @@
 /* The sheets between fights: the patient at the door, the pay, and the practice. */
 'use strict';
 const { esc } = require('./kit.js'), CHARMS = require('../data/charms.js'), ROOMS = require('../data/rooms.js');
+const DOOR = ['loupes', 'razor', 'beam'];      // the charms with a picture so far; all forty come with the night (DP-05)
 
 function door(page, art, save, { onPick, onPractice }) {
   const first = !save.fights;
   const p = page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-logo"><span>Deep</span> <span>Pocket</span></h1><p class="dp-lead">A patient came in with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.</p>'
     : `<h1 class="dp-h">Patient ${save.level}</h1><p class="dp-lead">Another deep pocket${save.level > 1 ? ', and this one is tougher' : ''}.${save.rooms.length ? ` Your practice helps: ${esc(save.rooms.map(r => ROOMS[r].name.toLowerCase()).join(', '))}.` : ''}</p>`}
-    <h2 class="dp-stem dp-ask">Pick one thing to bring</h2><div class="dp-cards3">${Object.entries(CHARMS).map(([k, r]) => `<button type="button" class="dp-big" data-charm="${k}"><div class="dp-pic"><img src="${art[k]}" alt=""></div><div><b>${esc(r.name)}</b><span>${esc(r.text)}</span></div></button>`).join('')}</div></div>${save.wins || save.money ? '<button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button>' : ''}`, first ? 'Deep Pocket' : 'Next patient');
+    <h2 class="dp-stem dp-ask">Pick one thing to bring</h2><div class="dp-cards3">${DOOR.map(k => [k, CHARMS[k]]).map(([k, r]) => `<button type="button" class="dp-big" data-charm="${k}"><div class="dp-pic"><img src="${art[k]}" alt=""></div><div><b>${esc(r.name)}</b><span>${esc(r.text)}</span></div></button>`).join('')}</div></div>${save.wins || save.money ? '<button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button>' : ''}`, first ? 'Deep Pocket' : 'Next patient');
   p.querySelectorAll('[data-charm]').forEach(b => { b.onclick = () => onPick(b.dataset.charm); }); if (page.$('toPrac')) page.$('toPrac').onclick = onPractice;
 }
 
 /* missed: the questions missed in this fight; their cues are the hub's own */
 function pay(page, sound, { S, lines, total, missed, to, onDone }) {
   const win = S.over === 'win', cues = missed.filter(q => q.cue);
-  page.sheet(`<div class="dp-body"><h2>${win ? 'The gums feel better' : 'Timmy needs a nap'}</h2><p class="dp-lead">${win ? `Cleared in ${S.turn} ${S.turn === 1 ? 'turn' : 'turns'} with ${S.hp} health left. Biggest hit: ${S.biggest}.` : `It had ${S.foe.hp} health left. You keep everything your answers earned.`}</p>
+  page.sheet(`<div class="dp-body"><h2>${win ? 'The gums feel better' : 'Timmy needs a nap'}</h2><p class="dp-lead">${win ? `Cleared in ${S.turn} ${S.turn === 1 ? 'turn' : 'turns'} with ${S.hp} health left. Biggest hit: ${S.biggest}.` : `It had ${S.foes[0].hp} health left. You keep everything your answers earned.`}</p>
     <div class="dp-pay">${lines.map(l => `<div><span>${esc(l[0])}</span><span>$${l[1]}</span></div>`).join('')}<div class="dp-sum"><span>Earned</span><span id="dp-sum" aria-label="$${total}">$0</span></div></div>
     ${cues.length ? `<div class="dp-miss"><b>Worth remembering</b>${cues.map(q => `<p>${esc(q.cue)}</p>`).join('')}</div>` : ''}</div><div class="dp-foot"><button type="button" class="dp-go" id="dp-on">${esc(to)}</button></div>`, win ? 'Pocket cleared' : 'The end of the fight');
   page.$('on').onclick = onDone;

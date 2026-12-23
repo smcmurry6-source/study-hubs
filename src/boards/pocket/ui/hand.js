@@ -1,14 +1,14 @@
 /* The instruments in Timmy's hand, the energy left, and End turn. */
 'use strict';
-const { esc } = require('./kit.js'), { INSTRUMENTS } = require('../data/instruments.js'), rules = require('../rules/fight.js');
+const { esc } = require('./kit.js'), rules = require('../rules/fight.js');
 module.exports = function hand(page, art, sound, onPlay) {
   let dealt = 0;
   function draw(S) {
-    const el = page.$('hand'), mult = S.charged ? (S.relic === 'loupes' ? 2.5 : 2) : 1, m = rules.dose(S), at = [...el.children].indexOf(document.activeElement);
+    const el = page.$('hand'), at = [...el.children].indexOf(document.activeElement);
     el.style.setProperty('--n', S.hand.length > 6 ? 4 : 3);
-    el.innerHTML = S.hand.map((id, i) => {
-      const c = INSTRUMENTS[id], d = c.dmg ? Math.round(rules.hitSize(S, id) * mult) : 0;
-      return `<button type="button" class="dp-card dp-${c.kind} ${S.charged && c.kind === 'attack' ? 'dp-hot' : ''}" data-i="${i}" ${rules.canPlay(S, i) ? '' : 'disabled'} style="${i >= dealt ? `animation-delay:${(i - dealt) * 60}ms` : 'animation:none'}" aria-label="${esc(c.name)}, costs ${c.cost}. ${esc(c.text.replace('{d}', d).replace('{m}', m))}"><span class="dp-cost">${c.cost}</span><div class="dp-art"><img src="${art[id]}" alt=""></div><b>${esc(c.name)}</b><span>${esc(c.text).replace('{d}', `<em>${d}</em>`).replace('{m}', `<em>${m}</em>`)}</span></button>`;
+    el.innerHTML = S.hand.map((held, i) => {
+      const id = held.id, c = rules.def(held), n = rules.cost(S, held);
+      return `<button type="button" class="dp-card dp-${c.kind} ${S.charged && rules.spends(c) ? 'dp-hot' : ''}" data-i="${i}" ${rules.canPlay(S, i) ? '' : 'disabled'} style="${i >= dealt ? `animation-delay:${(i - dealt) * 60}ms` : 'animation:none'}" aria-label="${esc(c.name)}, costs ${n}. ${esc(rules.words(S, held))}"><span class="dp-cost">${n}</span><div class="dp-art"><img src="${art[id]}" alt=""></div><b>${esc(c.name)}</b><span>${rules.words(S, held, x => `<em>${x}</em>`)}</span></button>`;
     }).join('');
     for (let i = dealt; i < S.hand.length; i++) sound.play('deal', 0, (i - dealt) * .06); dealt = S.hand.length;
     [...el.children].forEach(b => { b.onclick = () => onPlay(+b.dataset.i); });

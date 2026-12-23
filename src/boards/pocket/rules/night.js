@@ -27,7 +27,7 @@ function create({ seed = 1, region = 'gumwood', story = 0, kit = 'student', dept
   n.bag = K.bag.map(id => card(n, id)); n.path = path.make(n, { depth, mood, region, garden: rooms.garden || 0 });
   if (mood === 'family') n.family = ['scaling', 'handpiece', 'medicine', 'prevention', 'restoration'][Math.floor(next(n) * 5)];
   for (let i = room(n, 'lab', 'upgrade'); i > 0; i--) { const c = ripe(n)[0]; if (c) c.up = 1; }
-  if (room(n, 'lab', 'starts')) { n.offer = some(n, 3); n.stage = 'pick'; } else if (solace) charm(n, 3, 'common');
+  if (room(n, 'lab', 'starts')) { n.offer = some(n, room(n, 'lab', 'starts')); n.stage = 'pick'; } else if (solace) charm(n, 3, 'common');
   return n;
 }
 const room = (n, id, what) => n.rooms[id] ? ROOM[id][what][Math.min(3, n.rooms[id]) - 1] : 0;

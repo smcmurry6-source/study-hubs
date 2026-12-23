@@ -265,7 +265,9 @@ function act(s, f, ev) {
 function words(s, c, mark = x => x) {
   const d = def(c), hit = d.fx.find(x => x[0] === 'hit'), dose = d.fx.find(x => x[0] === 'dose'), f = aim(s); let dmg = 0;
   if (hit) { dmg = size(s, { ...c, waiting: 1 }, d, hit, F) * (s.charged ? charge(s) : 1); if (has(s, 'perfect') && !s.block) dmg *= num('perfect'); if (f && f.loose) dmg *= 1.5; }
-  return d.text.replace('{d}', mark(Math.round(dmg))).replace('{m}', dose && f ? mark(twice(s, c, d, V.much(s, d, dose, f, F), F)) : '');
+  // Charged doubles a Block or a heal too, so the words say so before it's played
+  const text = s.charged && !hit && spends(d) ? d.text.replace(/\b(Block|Heal) (\d+)/, (_, w, n) => `${w} ${mark(Math.round(n * charge(s)))}`) : d.text;
+  return text.replace('{d}', mark(Math.round(dmg))).replace('{m}', dose && f ? mark(twice(s, c, d, V.much(s, d, dose, f, F), F)) : '');
 }
 const PAY = { right: 25, run: 10, stop: 20, boss: 100 };
 /* what one fight on its own pays (the first night, before the path) */
@@ -275,5 +277,5 @@ function pay(s) {
   if (s.over === 'win') lines.push(['Pocket cleared', PAY.boss]);
   return { lines, total: lines.reduce((n, l) => n + l[1], 0) };
 }
-const F = { create, answer, canPlay, play, choose, endTurn, intent, sees, cost, words, pay, PAY, def, has, num, room, sets, alive, aim, run, charge, limit, start, uid, helped, hook, after, draw, guard, heal, sting, broke, wound, apply, join, count };
+const F = { create, answer, canPlay, play, choose, endTurn, intent, sees, cost, words, spends, pay, PAY, def, has, num, room, sets, alive, aim, run, charge, limit, start, uid, helped, hook, after, draw, guard, heal, sting, broke, wound, apply, join, count };
 module.exports = F;

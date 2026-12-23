@@ -33,8 +33,12 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   ends the fight (the pay is kept). The sheets sit in `hubs/boards/game/` until DP-06 moves them to the audio site, and the
   baker is still in `prototype/bake/`: move it to `tools/pocket/` in DP-05, when it's first needed. The game doesn't pay XP for a finished
   fight yet (answers pay as always). The site has 27 trophies again; the About page still says 29, for DP-22.
-- [ ] **DP-02 The rules.** All of RULES.md with no art: path, 60 instruments, 40 charms, kits, moods, Depths, money, all 40 germs,
+- [x] **DP-02 The rules.** All of RULES.md with no art: path, 60 instruments, 40 charms, kits, moods, Depths, money, all 40 germs,
   bosses included, as data, and the simulator. *Done when:* the targets hold and `game-rules.test.js` runs them in CI.
+  *Done 2026-12-23. For the next session:* `rules/night.js` is a whole night as plain data (its header lists every action by stage), and it
+  round-trips through JSON at any step, which is what DP-03 saves. The hub still plays one fight, on the new rules; `path`, picks, camp and the
+  rest have no page until DP-04. Who clears what is on target; night length and finished rooms aren't ([RULES.md](RULES.md), "Where they stand").
+  After changing a number: `node tools/pocket/sim.js`; after a new instrument or charm, `--rate` first, so the pretend student knows its worth.
 - [ ] **DP-03 Saves and the server.** The one save, two devices, resume mid-fight, and the migration in full, weekly, boss and gifts included.
   *Done when:* the database suites pass on a copy. **The migration is applied only after Sam's "merge".**
 - [ ] **DP-04 The night, playable.** Path, picking instruments, camp, peddler, encounters, charms, upgrades, the pay, in Gumwood with

@@ -3,6 +3,9 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-23 · DP-02, Deep Pocket's rules.** A whole night, every instrument, charm and germ, and the simulator that balances them (`tools/pocket/`).
+The hub's one fight runs on them. Results and the two targets not met: `game/RULES.md`, "Where they stand".
+
 **2026-12-23 · DP-01, Deep Pocket moves in.** The prototype's fight and practice are `src/boards/pocket/`, in the hub on the whole bank;
 Chairside came out. What it is and its checks: `vault/hubs/boards.md`. What the next game session needs: under DP-01 in `game/BUILD.md`.
 

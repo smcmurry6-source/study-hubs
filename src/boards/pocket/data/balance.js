@@ -6,7 +6,7 @@ module.exports = {
   small: { hp: 1, pow: 1 }, tough: { hp: 1, pow: 1 }, boss: { hp: 1, pow: 1 },
   group: { 2: { hp: .62, pow: .62 }, 3: { hp: .45, pow: .45 } },      // each germ, when there are two or three
   stop: .05,                                                         // more of both at each stop further down
-  story: [.92, .97, 1],                                              // a region's upper, middle and boss nights
+  story: [.92, .96, .985],                                              // a region's upper, middle and boss nights
   guest: [{ hp: 2.4, pow: 1.75 }, { hp: 2.6, pow: 1.98 }],              // the tough germ that ends the first two, grown to a boss's size
   rested: { usual: 9, each: .06, least: .75, most: 1.5 },               // the boss's health: more for each question under the usual that the way down took, less for each over
   germ: {

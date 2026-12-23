@@ -497,12 +497,13 @@ def("ui/page.js", function(module, require){
 'use strict';
 const { esc, icon } = require("ui/kit.js");
 const HELP = [
-  ['Answer a question', 'to start each turn. Right gives 3 energy and heals 3. Wrong gives 1.'],
-  ['Say how sure you are.', 'Sure and right charges your next hit for double damage. Sure and wrong leaves you exposed: its next attack does double.'],
+  ['Answer a question', 'to start each turn. Right gives 3 energy. Wrong gives 1.'],
+  ['Say how sure you are.', 'Sure and right heals 8 and charges your next instrument: it does double. Sure and wrong leaves you exposed: its next attack does double.'],
   ['Spend energy on instruments', ', then end your turn. The bubble over its head shows what it does next.'],
   ['Tartar', 'soaks up damage first. The scaler does double to it.'],
-  ['Answer several right in a row', 'and every hit gets stronger.'],
-  ['What you miss comes back', 'once it’s extra grumpy, at half health. Get it right that time for 4 energy and a charged hit.'],
+  ['Answer several right in a row', 'and every hit gets stronger, up to 4 more.'],
+  ['What you miss comes back', 'once it’s extra grumpy, at half health. Get it right that time for 4 energy and a charged instrument.'],
+  ['Don’t dawdle.', 'After seven turns it gets angrier every turn.'],
 ];
 const SHELL = `
 <canvas id="dp-view" aria-hidden="true"></canvas>
@@ -556,10 +557,11 @@ module.exports = function page(root) {
   function bar(sel, v, max) { all(sel + ' i').forEach(i => { i.style.transform = `scaleX(${Math.max(0, v / max)})`; }); }
   /* show: what's on screen so far, which trails the rules while a turn is acted out; S: the fight */
   function hud(show, S) {
-    bar('.dp-hp', show.hp, S.max); bar('.dp-bad', show.foe, S.foe.max); $('myHp').textContent = `${show.hp} / ${S.max}`; $('foeHp').textContent = `${show.foe} / ${S.foe.max}`;
+    const foe = S.foes[0];
+    bar('.dp-hp', show.hp, S.max); bar('.dp-bad', show.foe, foe.max); $('myHp').textContent = `${show.hp} / ${S.max}`; $('foeHp').textContent = `${show.foe} / ${foe.max}`;
     const c = (k, t) => `<span class="dp-chip dp-${k}">${t}</span>`, set = (e, h) => { if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h; } };
-    set($('myChips'), (show.block ? c('b', `Block ${show.block}`) : '') + (S.streak > 1 ? c('g', `${S.streak} in a row: +${Math.min(4, S.streak - 1)} a hit`) : '') + (S.charged ? c('g', 'Charged') : '') + (S.exposed ? c('r', 'Exposed') : ''));
-    set($('foeChips'), (show.tartar ? c('t', `Tartar ${show.tartar}`) : '') + (show.dose ? c('d', `Antibiotic ${show.dose}`) : '') + (show.numb ? c('n', 'Numb') : '') + (show.rage ? c('r', 'Extra grumpy') : ''));
+    set($('myChips'), (show.block ? c('b', `Block ${show.block}`) : '') + (S.streak ? c('g', `${S.streak} in a row: +${Math.min(4, S.streak)} a hit`) : '') + (S.charged ? c('g', 'Charged') : '') + (S.exposed ? c('r', 'Exposed') : ''));
+    set($('foeChips'), (show.tartar ? c('t', `Tartar ${show.tartar}`) : '') + (show.dose ? c('d', `Dose ${show.dose}`) : '') + (show.numb ? c('n', 'Numb') : '') + (show.rage ? c('r', 'Extra grumpy') : ''));
   }
   function jolt(who) { const p = el.querySelector('.dp-plate.dp-' + who); p.classList.remove('dp-hit'); void p.offsetWidth; p.classList.add('dp-hit'); }
 
@@ -602,8 +604,8 @@ const { esc } = require("ui/kit.js");
 /* onLock(sure, pick, shown): pick is the authored choice; shown puts the card back exactly as it was drawn */
 function ask(page, engine, { q, comeback, onPick, onLock }) {
   const card = engine.card(q, { ctx: 'game', hold: true, onPick: () => { page.$('sure').disabled = page.$('unsure').disabled = false; onPick(); } });
-  const p = page.sheet(`<div class="dp-body">${comeback ? '<div class="dp-tagline">You missed this one. Get even: 4 energy and a charged hit.</div>' : ''}</div>
-    <div class="dp-foot dp-two"><button type="button" class="dp-lock" id="dp-unsure" disabled>Not sure<small>Play it safe</small></button><button type="button" class="dp-lock dp-sure" id="dp-sure" disabled>I’m sure<small>Double damage, or double pain</small></button></div>`, 'Question');
+  const p = page.sheet(`<div class="dp-body">${comeback ? '<div class="dp-tagline">You missed this one. Get even: 4 energy and a charged instrument.</div>' : ''}</div>
+    <div class="dp-foot dp-two"><button type="button" class="dp-lock" id="dp-unsure" disabled>Not sure<small>Play it safe</small></button><button type="button" class="dp-lock dp-sure" id="dp-sure" disabled>I’m sure<small>Heal and do double, or double pain</small></button></div>`, 'Question');
   p.querySelector('.dp-body').append(card);
   const lock = sure => { const pick = card.__picks()[0]; if (typeof pick === 'number') onLock(sure, pick, card.__fix); };
   page.$('sure').onclick = () => lock(true); page.$('unsure').onclick = () => lock(false);
@@ -627,35 +629,315 @@ module.exports = { ask, tell };
 });
 /* ---- data/instruments.js ---- */
 def("data/instruments.js", function(module, require){
-/* The instruments Timmy plays, and the bag he starts with. {d} is the damage and {m} the dose, worked out as you play. */
+/* The sixty instruments, five families of twelve (docs/boards/game/RULES.md). An entry is words and numbers; `fx` lists what it
+   does, in order, in the verbs of rules/verbs.js. `up` is what changes when it's upgraded. In the text {d} is the damage and {m} the
+   dose, worked out as you play. `first`: there from the first night. The rest arrive by `unlock`, a few at a time. */
 'use strict';
-const INSTRUMENTS = {
-  scaler: { name: 'Scaler', cost: 1, kind: 'attack', dmg: 6, hits: 1, text: 'Deal {d}. Double against tartar.' },
-  drill: { name: 'Handpiece', cost: 2, kind: 'attack', dmg: 3, hits: 5, text: 'Deal {d}, five times.' },
-  dam: { name: 'Rubber dam', cost: 1, kind: 'skill', text: 'Block 8 damage this turn.' },
-  lido: { name: 'Lidocaine', cost: 1, kind: 'skill', text: 'Numb it. Its next attack does half.' },
-  abx: { name: 'Antibiotic', cost: 1, kind: 'skill', text: '{m} damage a turn, fading. Half through tartar.' },
-  mirror: { name: 'Mouth mirror', cost: 0, kind: 'skill', text: 'Draw 2 instruments.' },
+const SET = 'set', HIT = 'attack', AID = 'skill';
+const I = {
+  // Scaling: many cheap ones in a turn, and tartar breaks
+  scaler: { name: 'Scaler', family: 'scaling', cost: 1, kind: HIT, first: 1, text: 'Deal {d}. Double against tartar.', fx: [['hit', 6, 1, { tar: 2 }]], up: { fx: [['hit', 9, 1, { tar: 2 }]] } },
+  curette: { name: 'Curette', family: 'scaling', cost: 1, kind: HIT, first: 1, text: 'Deal {d}. Draw 1.', fx: [['hit', 7, 1], ['draw', 1]], up: { fx: [['hit', 10, 1], ['draw', 1]] } },
+  sickle: { name: 'Sickle', family: 'scaling', cost: 1, kind: HIT, first: 1, text: 'Deal {d}. 6 more if you broke tartar this turn.', fx: [['hit', 8, 1, { broke: 6 }]], up: { text: 'Deal {d}. 8 more if you broke tartar this turn.', fx: [['hit', 11, 1, { broke: 8 }]] } },
+  ultrasonic: { name: 'Ultrasonic', family: 'scaling', cost: 2, kind: HIT, first: 1, text: 'Deal {d} to every germ, three times.', fx: [['hit', 4, 3, { all: 1 }]], up: { fx: [['hit', 6, 3, { all: 1 }]] } },
+  explorer: { name: 'Explorer', family: 'scaling', cost: 0, kind: AID, first: 1, text: 'Look at your next 3 instruments. Take 1.', fx: [['look', 3]], up: { text: 'Look at your next 5 instruments. Take 1.', fx: [['look', 5]] } },
+  probe: { name: 'Perio probe', family: 'scaling', cost: 0, kind: AID, first: 1, text: 'Make it Loose.', fx: [['loose']], up: { text: 'Make it Loose. Draw 1.', fx: [['loose'], ['draw', 1]] } },
+  planing: { name: 'Root planing', family: 'scaling', cost: 2, kind: HIT, text: 'Deal {d}, then break all its tartar. Half of that as damage.', fx: [['hit', 6, 1, { pierce: 1 }], ['strip', .5]], up: { text: 'Deal {d}, then break all its tartar. All of that as damage.', fx: [['hit', 9, 1, { pierce: 1 }], ['strip', 1]] } },
+  gracey: { name: 'Gracey set', family: 'scaling', cost: 1, kind: AID, text: 'Add two free Curettes to your hand for this turn.', fx: [['add', 'curette', 2]], up: { text: 'Add two free upgraded Curettes to your hand for this turn.', fx: [['add', 'curette', 2, 1]] } },
+  polisher: { name: 'Air polisher', family: 'scaling', cost: 1, kind: HIT, text: 'Deal {d}: 3 for each instrument you’ve played this turn.', fx: [['hit', 3, 1, { by: 'played' }]], up: { text: 'Deal {d}: 4 for each instrument you’ve played this turn.', fx: [['hit', 4, 1, { by: 'played' }]] } },
+  quick: { name: 'Quick hands', family: 'scaling', cost: 1, kind: SET, text: 'Set. Every third instrument each turn does 8 damage.', fx: [['set']], n: 8, up: { text: 'Set. Every third instrument each turn does 12 damage.', n: 12 } },
+  hoe: { name: 'Hoe', family: 'scaling', cost: 1, kind: HIT, text: 'Deal {d}. Next turn, draw 1 more.', fx: [['hit', 6, 1], ['next', 'draw', 1]], up: { fx: [['hit', 9, 1], ['next', 'draw', 1]] } },
+  debridement: { name: 'Debridement', family: 'scaling', cost: 3, kind: HIT, text: 'Deal {d}: 7 for each instrument in your hand. Then discard them.', fx: [['hit', 7, 1, { by: 'hand' }], ['toss']], up: { cost: 2 } },
+  // Handpiece: many hits, and long runs of right answers
+  drill: { name: 'Handpiece', family: 'handpiece', cost: 2, kind: HIT, first: 1, text: 'Deal {d}, five times.', fx: [['hit', 3, 5]], up: { fx: [['hit', 4, 5]] } },
+  roundbur: { name: 'Round bur', family: 'handpiece', cost: 1, kind: HIT, first: 1, text: 'Deal {d}, twice.', fx: [['hit', 4, 2]], up: { fx: [['hit', 6, 2]] } },
+  diamond: { name: 'Diamond bur', family: 'handpiece', cost: 2, kind: HIT, first: 1, text: 'Deal {d}. Counts your run of right answers twice.', fx: [['hit', 18, 1, { run: 2 }]], up: { fx: [['hit', 25, 1, { run: 2 }]] } },
+  finishing: { name: 'Finishing bur', family: 'handpiece', cost: 1, kind: HIT, text: 'Deal {d}, three times. 1 more each time you play it tonight.', fx: [['hit', 2, 3, { tonight: 1 }]], up: { fx: [['hit', 3, 3, { tonight: 1 }]] } },
+  spray: { name: 'Water spray', family: 'handpiece', cost: 1, kind: AID, text: 'Your next handpiece hits 2 more times. Draw 1.', fx: [['keep', 'spray', 2], ['draw', 1]], up: { text: 'Your next handpiece hits 3 more times. Draw 1.', fx: [['keep', 'spray', 3], ['draw', 1]] } },
+  highspeed: { name: 'High speed', family: 'handpiece', cost: 3, kind: HIT, text: 'Deal {d}, seven times.', fx: [['hit', 4, 7]], up: { cost: 2 } },
+  handfile: { name: 'Hand file', family: 'handpiece', cost: 1, kind: HIT, first: 1, text: 'Deal {d}. 3 more each time you play it this fight.', fx: [['hit', 7, 1, { fight: 3 }]], up: { text: 'Deal {d}. 4 more each time you play it this fight.', fx: [['hit', 9, 1, { fight: 4 }]] } },
+  rotary: { name: 'Rotary files', family: 'handpiece', cost: 2, kind: HIT, text: 'Deal {d}: 8, and 4 for each right answer in a row, up to 8.', fx: [['hit', 4, 1, { by: 'run', plus: 8 }]], up: { text: 'Deal {d}: 11, and 6 for each right answer in a row, up to 8.', fx: [['hit', 6, 1, { by: 'run', plus: 11 }]] } },
+  steady: { name: 'Steady hand', family: 'handpiece', cost: 1, kind: SET, text: 'Set. Your first handpiece each turn costs 1 less.', fx: [['set']], up: { cost: 0 } },
+  implant: { name: 'Implant motor', family: 'handpiece', cost: 3, kind: HIT, text: 'Deal {d}. If it finishes a germ, 2 more health for good tonight.', fx: [['hit', 26, 1, { grow: 2 }]], up: { fx: [['hit', 36, 1, { grow: 2 }]] } },
+  slow: { name: 'Slow speed', family: 'handpiece', cost: 1, kind: HIT, text: 'Deal {d}, twice. Charged doesn’t run out on this one.', fx: [['hit', 3, 2, { hold: 1 }]], up: { fx: [['hit', 5, 2, { hold: 1 }]] } },
+  carbide: { name: 'Carbide', family: 'handpiece', cost: 2, kind: HIT, text: 'Deal {d}, three times. Ignores tartar.', fx: [['hit', 5, 3, { pierce: 1 }]], up: { fx: [['hit', 7, 3, { pierce: 1 }]] } },
+  // Medicine: slow, sure damage, and weaker attacks
+  lido: { name: 'Lidocaine', family: 'medicine', cost: 1, kind: AID, first: 1, text: 'Numb it. Its next attack does half.', fx: [['numb', 1]], up: { cost: 0 } },
+  abx: { name: 'Antibiotic', family: 'medicine', cost: 1, kind: AID, first: 1, text: 'Dose {m}. From the third one in a fight, only 3.', fx: [['dose', 6, { resist: 3 }]], up: { fx: [['dose', 9, { resist: 3 }]] } },
+  rinse: { name: 'Rinse', family: 'medicine', cost: 1, kind: AID, first: 1, text: 'Dose {m} to every germ.', fx: [['dose', 5, { all: 1 }]], up: { fx: [['dose', 7, { all: 1 }]] } },
+  articaine: { name: 'Articaine', family: 'medicine', cost: 2, kind: AID, text: 'Numb it for two turns. Draw 1.', fx: [['numb', 2], ['draw', 1]], up: { cost: 1 } },
+  epi: { name: 'Epinephrine', family: 'medicine', cost: 1, kind: AID, first: 1, text: '2 more energy next turn.', fx: [['next', 'energy', 2]], up: { text: '3 more energy next turn.', fx: [['next', 'energy', 3]] } },
+  ibuprofen: { name: 'Ibuprofen', family: 'medicine', cost: 1, kind: AID, first: 1, once: 1, text: 'Heal 6. Once a fight.', fx: [['heal', 6]], up: { text: 'Heal 9. Once a fight.', fx: [['heal', 9]] } },
+  loading: { name: 'Loading dose', family: 'medicine', cost: 2, kind: AID, text: 'Dose {m}, then double its Dose.', fx: [['dose', 3], ['double']], up: { cost: 1 } },
+  gel: { name: 'Topical gel', family: 'medicine', cost: 0, kind: AID, text: 'Dose {m}. Draw 1.', fx: [['dose', 2], ['draw', 1]], up: { fx: [['dose', 3], ['draw', 1]] } },
+  drip: { name: 'Drip line', family: 'medicine', cost: 1, kind: SET, text: 'Set. Dose 2 at the start of each turn.', fx: [['set']], n: 2, up: { text: 'Set. Dose 3 at the start of each turn.', n: 3 } },
+  opinion: { name: 'Second opinion', family: 'medicine', cost: 1, kind: HIT, text: 'Deal 4. If it’s Numb, deal its Dose as well: {d}.', fx: [['hit', 4, 1, { dose: 1 }]], up: { text: 'Deal 8. If it’s Numb, deal its Dose as well: {d}.', fx: [['hit', 8, 1, { dose: 1 }]] } },
+  nitrous: { name: 'Nitrous', family: 'medicine', cost: 2, kind: AID, text: 'Numb every germ. You draw 1 less next turn.', fx: [['numb', 1, { all: 1 }], ['next', 'draw', -1]], up: { cost: 1 } },
+  antifungal: { name: 'Antifungal', family: 'medicine', cost: 1, kind: AID, text: 'Dose 5. Dose 10 if it has no tartar. Now: {m}.', fx: [['dose', 5, { bare: 10 }]], up: { text: 'Dose 7. Dose 14 if it has no tartar. Now: {m}.', fx: [['dose', 7, { bare: 14 }]] } },
+  // Prevention: Block, and turning Block into something
+  dam: { name: 'Rubber dam', family: 'prevention', cost: 1, kind: AID, first: 1, text: 'Block 8.', fx: [['block', 8]], up: { text: 'Block 11.', fx: [['block', 11]] } },
+  varnish: { name: 'Fluoride varnish', family: 'prevention', cost: 1, kind: AID, first: 1, text: 'Block 6. Block you don’t use stays for one more turn.', fx: [['block', 6], ['keep', 'linger', 1]], up: { text: 'Block 9. Block you don’t use stays for one more turn.', fx: [['block', 9], ['keep', 'linger', 1]] } },
+  sealant: { name: 'Sealant', family: 'prevention', cost: 2, kind: SET, text: 'Set. Block 4 at the start of each turn.', fx: [['set'], ['block', 4]], n: 4, up: { text: 'Set. Block 6 at the start of each turn.', fx: [['set'], ['block', 6]], n: 6 } },
+  floss: { name: 'Floss', family: 'prevention', cost: 1, kind: HIT, first: 1, text: 'Deal {d} to every germ. Block 4.', fx: [['hit', 4, 1, { all: 1 }], ['block', 4]], up: { text: 'Deal {d} to every germ. Block 6.', fx: [['hit', 6, 1, { all: 1 }], ['block', 6]] } },
+  mouthguard: { name: 'Mouthguard', family: 'prevention', cost: 2, kind: AID, first: 1, text: 'Block 16. Draw 1.', fx: [['block', 16], ['draw', 1]], up: { text: 'Block 22. Draw 1.', fx: [['block', 22], ['draw', 1]] } },
+  biteblock: { name: 'Bite block', family: 'prevention', cost: 1, kind: AID, first: 1, text: 'Block 6. What it blocks hits back.', fx: [['block', 6], ['keep', 'thorns', 6]], up: { text: 'Block 9. What it blocks hits back.', fx: [['block', 9], ['keep', 'thorns', 9]] } },
+  toothbrush: { name: 'Toothbrush', family: 'prevention', cost: 0, kind: AID, first: 1, text: 'Block 3. Draw 1 if you have 3 right in a row.', fx: [['block', 3], ['draw', 1, { run: 3 }]], up: { text: 'Block 5. Draw 1 if you have 3 right in a row.', fx: [['block', 5], ['draw', 1, { run: 3 }]] } },
+  recall: { name: 'Recall card', family: 'prevention', cost: 1, kind: AID, text: 'Block 6. Comes back to your hand next turn.', back: 1, fx: [['block', 6]], up: { text: 'Block 9. Comes back to your hand next turn.', fx: [['block', 9]] } },
+  enamel: { name: 'Strong enamel', family: 'prevention', cost: 1, kind: HIT, text: 'Block 3. Then deal your Block: {d}.', fx: [['block', 3], ['hit', 1, 1, { by: 'block' }]], up: { cost: 0 } },
+  homecare: { name: 'Home care', family: 'prevention', cost: 1, kind: SET, text: 'Set. At the end of a turn, Block 2, and 3 more for each energy you didn’t spend.', fx: [['set']], n: 3, up: { cost: 0 } },
+  nightguard: { name: 'Night guard', family: 'prevention', cost: 2, kind: AID, text: 'Block 11. Its next attack is halved again if it’s a big one.', fx: [['block', 11], ['keep', 'guard', 1]], up: { text: 'Block 15. Its next attack is halved again if it’s a big one.', fx: [['block', 15], ['keep', 'guard', 1]] } },
+  checkup: { name: 'Checkup', family: 'prevention', cost: 1, kind: AID, text: 'You’re no longer Exposed. Block 6.', fx: [['calm'], ['block', 6]], up: { text: 'You’re no longer Exposed. Block 9.', fx: [['calm'], ['block', 9]] } },
+  // Restoration: ones that stay, and tricks with your hand
+  mirror: { name: 'Mouth mirror', family: 'restoration', cost: 0, kind: AID, first: 1, text: 'Draw 2 instruments.', fx: [['draw', 2]], up: { text: 'Draw 3 instruments.', fx: [['draw', 3]] } },
+  light: { name: 'Curing light', family: 'restoration', cost: 1, kind: HIT, first: 1, text: 'Deal {d} straight through tartar.', fx: [['hit', 9, 1, { pierce: 1 }]], up: { fx: [['hit', 13, 1, { pierce: 1 }]] } },
+  etch: { name: 'Etch', family: 'restoration', cost: 0, kind: AID, text: 'Your next Set instrument is free. Draw 1.', fx: [['keep', 'etch', 1], ['draw', 1]], up: { text: 'Your next Set instrument is free. Draw 2.', fx: [['keep', 'etch', 1], ['draw', 2]] } },
+  bond: { name: 'Bond', family: 'restoration', cost: 1, kind: AID, first: 1, text: 'Block 5. Your next attack does 6 more on every hit.', fx: [['block', 5], ['keep', 'bond', 6]], up: { text: 'Block 7. Your next attack does 9 more.', fx: [['block', 7], ['keep', 'bond', 9]] } },
+  composite: { name: 'Composite', family: 'restoration', cost: 1, kind: SET, first: 1, text: 'Set. 2 more damage on every hit.', fx: [['set']], n: 2, up: { cost: 0 } },
+  crown: { name: 'Crown', family: 'restoration', cost: 2, kind: SET, text: 'Set. The first hit against you each turn does half.', fx: [['set']], up: { cost: 1 } },
+  bridge: { name: 'Bridge', family: 'restoration', cost: 2, kind: AID, text: 'Play your last instrument again.', fx: [['again']], up: { cost: 1 } },
+  veneer: { name: 'Veneer', family: 'restoration', cost: 1, kind: AID, text: 'Copy an instrument in your hand for this turn. The copy is free.', fx: [['copy']], up: { cost: 0 } },
+  matrix: { name: 'Matrix band', family: 'restoration', cost: 1, kind: AID, text: 'Block 5. Keep up to 2 instruments for next turn.', fx: [['block', 5], ['keep', 'hold', 2]], up: { text: 'Block 8. Keep up to 3 instruments for next turn.', fx: [['block', 8], ['keep', 'hold', 3]] } },
+  rehab: { name: 'Full rehab', family: 'restoration', cost: 3, kind: SET, text: 'Set. 1 more energy each turn.', fx: [['set']], n: 1, up: { cost: 2 } },
+  impression: { name: 'Impression', family: 'restoration', cost: 1, kind: AID, text: 'Choose 1 of 3 instruments from any family for this fight. It’s free this turn.', once: 1, fx: [['cast', 3]], up: { cost: 0 } },
+  postcore: { name: 'Post and core', family: 'restoration', cost: 2, kind: SET, text: 'Set. When a Set instrument lands, this one too, deal 8 to every germ.', fx: [['set']], n: 8, up: { text: 'Set. When a Set instrument lands, this one too, deal 12 to every germ.', n: 12 } },
 };
-const BAG = ['scaler', 'scaler', 'scaler', 'dam', 'dam', 'dam', 'drill', 'drill', 'lido', 'abx', 'mirror'];
+const FAMILIES = { scaling: 'Scaling', handpiece: 'Handpiece', medicine: 'Medicine', prevention: 'Prevention', restoration: 'Restoration' };
+/* each as it is played: DEF[id][0], or [1] upgraded */
+const DEF = {}; for (const id in I) { const { up, ...base } = I[id]; DEF[id] = [{ id, ...base }, { id, ...base, ...up, name: base.name + '+' }]; }
+const BAG = ['scaler', 'scaler', 'scaler', 'dam', 'dam', 'dam', 'drill', 'drill', 'lido', 'abx', 'mirror'];      // the first fight's
 /* the tools sheet's frames, in order: instruments, then charms */
-const TOOL_ART = ['scaler', 'drill', 'dam', 'lido', 'abx', 'mirror', 'light', 'loupes', 'floss'];
-module.exports = { INSTRUMENTS, BAG, TOOL_ART };
+const TOOL_ART = ['scaler', 'drill', 'dam', 'lido', 'abx', 'mirror', 'beam', 'loupes', 'razor'];
+module.exports = { INSTRUMENTS: I, DEF, FAMILIES, BAG, TOOL_ART };
 });
 /* ---- data/germs.js ---- */
 def("data/germs.js", function(module, require){
-/* The germs. Each one's moves repeat in order, so a player can learn them. */
+/* The forty germs, five a region (docs/boards/game/WORLD.md). Moves repeat in order, so a player can learn them. `habit` is what it
+   does that no other germ does, in a line a player reads; the code for it is rules/habits.js, by the germ's id. `n` is the
+   habit's number. A move: dmg (each hit), hits, tartar it puts on, block it takes. `extra` is the move a boss adds at Depth 5.
+   `help` is what a befriended one does on Timmy's shoulder, at each of its four sizes. `parts` are germs that come with it. */
+'use strict';
+const m = (id, name, dmg, hits = 1, more = {}) => ({ id, name, dmg, hits, ...more });
+const GERMS = {
+  /* ---- Gumwood ---- */
+  gingi: { name: 'Gingi', latin: 'P. gingivalis', region: 'gumwood', role: 'small', hp: 46, tartar: 4, habit: 'Bites, spits and hardens.', help: { text: 'Block {n} every third turn.', n: [4, 5, 7, 9] },
+    moves: [m('bite', 'Bite', 7), m('spit', 'Acid spit', 3, 3), m('harden', 'Harden', 4, 1, { tartar: 7 }), m('chomp', 'Big chomp', 13)] },
+  trep: { name: 'Trep', latin: 'T. denticola', region: 'gumwood', role: 'small', hp: 42, tartar: 0, habit: 'Wriggles out of your first hit each turn.', help: { text: 'The first hit on you each fight does {n} less.', n: [6, 8, 11, 99] },
+    moves: [m('drill', 'Corkscrew', 4, 2), m('twist', 'Twist', 9), m('dart', 'Dart', 6)] },
+  fuso: { name: 'Fuso', latin: 'F. nucleatum', region: 'gumwood', role: 'small', hp: 44, tartar: 3, habit: 'Holds hands: the tartar it makes goes on every germ.', help: { text: 'Your first instruments each fight cost {n} less in all.', n: [1, 1, 2, 3] },
+    moves: [m('link', 'Link up', 5, 1, { tartar: 5, share: 1 }), m('spear', 'Spear', 9), m('swing', 'Swing', 4, 2)] },
+  calculus: { name: 'Old Calculus', region: 'gumwood', role: 'tough', hp: 74, tartar: 12, n: 6, habit: 'Grows 6 tartar at the end of any turn you don’t break through.',
+    moves: [m('slab', 'Slab', 9), m('grind', 'Grind', 5, 2), m('fall', 'Rockfall', 14)] },
+  redcomplex: { name: 'The Red Complex', region: 'gumwood', role: 'boss', hp: 58, tartar: 6, n: 2, habit: 'Three on one raft. When one falls, the others hit 2 harder.', parts: ['redtrep', 'redtan'], extra: m('raft', 'Rock the raft', 10, 1, { tartar: 5, share: 1 }),
+    moves: [m('bite', 'Bite', 6), m('harden', 'Harden', 2, 1, { tartar: 6 }), m('chomp', 'Big chomp', 10)] },
+  /* ---- Enamel Heights ---- */
+  mutans: { name: 'Mutans', latin: 'S. mutans', region: 'enamel', role: 'small', hp: 45, tartar: 0, habit: 'Any Block you have left, it eats: 1 health for every 2.', help: { text: 'Right answers melt {n} tartar.', n: [2, 3, 4, 6] },
+    moves: [m('acid', 'Acid', 3, 3), m('stick', 'Stick', 7), m('brew', 'Brew', 11)] },
+  lacto: { name: 'Lacto', latin: 'Lactobacillus', region: 'enamel', role: 'small', hp: 48, tartar: 0, n: 2, habit: 'Late and weak, and 2 stronger each turn.', help: { text: '{n} more damage on every hit from the fourth turn on.', n: [1, 1, 2, 3] },
+    moves: [m('sour', 'Sour', 4), m('froth', 'Froth', 2, 2)] },
+  gremlin: { name: 'Gremlin', region: 'enamel', role: 'small', hp: 40, tartar: 0, n: 15, habit: 'Steals $15 a turn, and leaves with it after its third.', help: { text: '${n} more for each germ you settle.', n: [5, 7, 10, 15] },
+    moves: [m('grab', 'Grab', 5), m('snatch', 'Snatch', 6), m('dash', 'Dash', 7)] },
+  whitespot: { name: 'White Spot', region: 'enamel', role: 'tough', hp: 68, tartar: 0, n: .5, habit: 'Hits do half. Block you have when your turn ends turns it back to enamel.',
+    moves: [m('chalk', 'Chalk', 8), m('dust', 'Dust', 4, 2), m('fade', 'Fade', 12)] },
+  cavity: { name: 'The Cavity', region: 'enamel', role: 'boss', hp: 165, tartar: 8, n: 3, habit: 'Deeper at two thirds and one third, and 3 stronger each time. A Set instrument plugs it: 10 damage, and one step weaker.', extra: m('ache', 'Deep ache', 6, 4),
+    moves: [m('soften', 'Soften', 8), m('crumble', 'Crumble', 4, 3), m('hollow', 'Hollow', 13)] },
+  /* ---- The Canals ---- */
+  wisp: { name: 'Pulp wisp', region: 'canals', role: 'small', hp: 40, tartar: 0, n: 3, habit: 'Zaps you for 3 when an instrument hits it, unless it’s Numb.', help: { text: 'Whatever hits you is zapped for {n}.', n: [3, 4, 6, 8] },
+    moves: [m('spark', 'Spark', 6), m('jolt', 'Jolt', 3, 2), m('shoot', 'Shooting pain', 10)] },
+  faecalis: { name: 'Faecalis', latin: 'E. faecalis', region: 'canals', role: 'small', hp: 28, tartar: 0, n: .35, habit: 'Lies down, waits, and gets up once more.', help: { text: 'Once a night, stay up at {n} health.', n: [1, 5, 10, 15] },
+    moves: [m('nudge', 'Nudge', 7), m('lurk', 'Lurk', 4, 1, { tartar: 4 }), m('lunge', 'Lunge', 11)] },
+  raft: { name: 'Raft', region: 'canals', role: 'small', hp: 11, tartar: 0, habit: 'Four tiny ones in a boat.', parts: ['rafter', 'rafter', 'rafter'], help: { text: 'Damage to every germ does {n} more.', n: [1, 1, 2, 3] },
+    moves: [m('row', 'Row', 2), m('splash', 'Splash', 3)] },
+  fourthcanal: { name: 'The Fourth Canal', region: 'canals', role: 'tough', hp: 72, tartar: 0, n: .5, habit: 'Hidden: hits do half. Play two families in a turn to find it, and it stays Loose.',
+    moves: [m('seep', 'Seep', 4, 2), m('swell', 'Swell', 9), m('flare', 'Flare-up', 14)] },
+  lodger: { name: 'The Old Lodger', region: 'canals', role: 'boss', hp: 66, tartar: 6, n: .5, habit: 'Comes back twice, and each time the family that beat it does half.', extra: m('squat', 'Settle in', 10, 1, { tartar: 10 }),
+    moves: [m('mutter', 'Mutter', 7), m('rattle', 'Rattle', 4, 2), m('slam', 'Slam', 13)] },
+  /* ---- Bridgeworks ---- */
+  screw: { name: 'Loose Screw', region: 'bridgeworks', role: 'small', hp: 46, tartar: 3, n: 1, habit: 'Knocks an instrument out of your next hand.', help: { text: 'Draw {n} more on the first turn of a fight.', n: [1, 1, 2, 2] },
+    moves: [m('rattle', 'Rattle', 4, 2, { knock: 1 }), m('spin', 'Spin', 8), m('strip', 'Strip', 6)] },
+  overbite: { name: 'Overbite', region: 'bridgeworks', role: 'small', hp: 48, tartar: 0, habit: 'One huge bite every other turn.', help: { text: 'Block {n} when a big attack is coming.', n: [6, 8, 10, 13] },
+    moves: [m('gape', 'Open wide', 1), m('chomp', 'Huge bite', 17)] },
+  elastic: { name: 'Elastic', region: 'bridgeworks', role: 'small', hp: 44, tartar: 0, habit: 'Pulls back, then snaps: one more hit each time.', help: { text: 'Handpieces hit {n} more every third turn.', n: [1, 1, 2, 3] },
+    moves: [m('stretch', 'Pull back', 2), m('snap', 'Snap', 4, 2, { grow: 1 })] },
+  dentures: { name: 'The Dentures', region: 'bridgeworks', role: 'tough', hp: 72, tartar: 6, habit: 'Takes the Block you have left and wears it as tartar.',
+    moves: [m('chatter', 'Chatter', 3, 3), m('clack', 'Clack', 9), m('bite', 'Full set', 14)] },
+  bruxa: { name: 'Bruxa', region: 'bridgeworks', role: 'boss', hp: 168, tartar: 6, n: 1, habit: 'Grinds 1 harder every turn. Numb takes 10 off her and 2 off her grind, and what you Block calms her as much again.', extra: m('gnash', 'Gnash', 8, 3),
+    moves: [m('grind', 'Grind', 3, 3), m('clench', 'Clench', 9), m('gnaw', 'Gnaw', 5, 2)] },
+  /* ---- Papilla Meadows ---- */
+  candida: { name: 'Candida', region: 'papilla', role: 'small', hp: 40, tartar: 0, n: 4, habit: 'Its coat halves damage. Four hits wipe it off, and it grows back in three turns.', help: { text: 'Heal {n} after each fight.', n: [2, 3, 4, 6] },
+    moves: [m('puff', 'Puff', 3, 2), m('spread', 'Spread', 7), m('bloom', 'Bloom', 10)] },
+  fever: { name: 'Fever', region: 'papilla', role: 'small', hp: 46, tartar: 0, n: 2.2, habit: 'Sleeps until you’re under half health, then blazes.', help: { text: '{n} more damage on every hit while you’re under half health.', n: [2, 2, 3, 4] },
+    moves: [m('doze', 'Doze', 4), m('flicker', 'Flicker', 3, 2), m('flare', 'Flare', 6)] },
+  lacework: { name: 'Lacework', region: 'papilla', role: 'small', hp: 42, tartar: 0, n: 1, habit: 'Webs: your Set instruments cost 1 more until a Scaling cuts them.', help: { text: 'Block {n} when a Set instrument lands.', n: [3, 4, 6, 8] },
+    moves: [m('weave', 'Weave', 5), m('snare', 'Snare', 4, 2), m('sting', 'Sting', 10)] },
+  crater: { name: 'The Crater', region: 'papilla', role: 'tough', hp: 92, tartar: 0, n: 13, habit: 'Burns itself for 13 a turn, and you for 3. Seven turns and it has healed.',
+    moves: [m('ember', 'Embers', 3, 3), m('spill', 'Spill', 10), m('erupt', 'Erupt', 15)] },
+  shaggy: { name: 'Old Shaggy', region: 'papilla', role: 'boss', hp: 128, tartar: 18, n: 16, habit: 'Fur. It grows back at two thirds and one third, and every layer you scrape through makes it 1 gentler.', extra: m('shake', 'Shake it all off', 5, 4),
+    moves: [m('lean', 'Lean on you', 10), m('swipe', 'Swipe', 5, 2), m('flop', 'Flop over', 15)] },
+  /* ---- Echo Caverns ---- */
+  echo: { name: 'Echo', region: 'echo', role: 'small', hp: 44, tartar: 0, habit: 'You can’t see its move until a right answer lights it.', help: { text: 'See {n} more of its moves.', n: [1, 1, 2, 3] },
+    moves: [m('ping', 'Ping', 6), m('ring', 'Ring', 3, 3), m('boom', 'Boom', 12)] },
+  crack: { name: 'Crack', region: 'echo', role: 'small', hp: 50, tartar: 0, habit: 'Splits in two at half health.', help: { text: 'When a germ falls, {n} damage to another.', n: [4, 6, 8, 12] },
+    moves: [m('split', 'Split', 6), m('snap', 'Snap', 9), m('chip', 'Chip', 3, 2)] },
+  bats: { name: 'Sinus bats', region: 'echo', role: 'small', hp: 42, tartar: 0, habit: 'A swarm: many small bites.', help: { text: 'Once a fight, cancel a hit of {n} or less.', n: [5, 7, 9, 12] },
+    moves: [m('flit', 'Flit', 1, 5), m('swarm', 'Swarm', 2, 5), m('swoop', 'Swoop', 2, 4)] },
+  nerve: { name: 'The Nerve', region: 'echo', role: 'tough', hp: 78, tartar: 0, n: 4, habit: 'Every third turn it glows. Each instrument that touches it then shocks you for 4.',
+    moves: [m('coil', 'Coil', 7), m('arc', 'Arc', 4, 2), m('surge', 'Surge', 13)] },
+  wisdom: { name: 'Old Wisdom', region: 'echo', role: 'boss', hp: 172, tartar: 6, n: 4, habit: 'Comes out in four pieces. One hit can’t go past the piece it’s on.', extra: m('riddle', 'A long riddle', 10, 2, { tartar: 5 }),
+    moves: [m('yawn', 'Yawn', 6), m('roll', 'Roll over', 5, 2), m('press', 'Press', 14)] },
+  /* ---- The Red Line ---- */
+  platelets: { name: 'Platelets', region: 'redline', role: 'small', hp: 42, tartar: 4, n: 2, habit: 'Piles up a wall, 2 thicker each turn.', help: { text: 'Start each fight with Block {n}.', n: [5, 6, 8, 11] },
+    moves: [m('stack', 'Stack', 4, 1, { tartar: 2 }), m('shove', 'Shove', 8), m('plug', 'Plug', 5, 1, { tartar: 3 })] },
+  mixup: { name: 'Mix-up', region: 'redline', role: 'small', hp: 44, tartar: 0, habit: 'Play two medicines in one turn and its Dose hits you too.', help: { text: 'Dose starts {n} higher.', n: [1, 1, 2, 3] },
+    moves: [m('swap', 'Swap', 7), m('scatter', 'Scatter', 3, 3), m('spill', 'Spill', 10)] },
+  highlow: { name: 'Highs and Lows', region: 'redline', role: 'small', hp: 45, tartar: 0, habit: 'Swings between huge and tiny.', help: { text: 'Heal {n} every third turn.', n: [2, 3, 4, 6] },
+    moves: [m('high', 'High', 15), m('low', 'Low', 2)] },
+  gauge: { name: 'The Gauge', region: 'redline', role: 'tough', hp: 78, tartar: 0, n: 16, habit: 'A hit of 16 or more pushes its needle up. At three it blows: 12 to you.',
+    moves: [m('hiss', 'Hiss', 4, 2), m('pound', 'Pound', 10), m('rise', 'Rise', 13)] },
+  storm: { name: 'The Storm', region: 'redline', role: 'boss', hp: 112, tartar: 4, n: 8, habit: 'An engine and three cars. The engine takes a tenth less for each car. From the eighth turn it hits twice as hard.', parts: ['car', 'car', 'car'], extra: m('whistle', 'Whistle', 8, 2),
+    moves: [m('steam', 'Steam', 7), m('pistons', 'Pistons', 3, 3), m('ram', 'Ram', 12)] },
+  /* ---- The Night Fair ---- */
+  toffee: { name: 'Toffee', region: 'fair', role: 'small', hp: 44, tartar: 0, habit: 'Sticks two of your instruments together: play both or neither.', help: { text: 'Once a fight, your {n} cheapest instruments are free.', n: [1, 2, 2, 3] },
+    moves: [m('stretch', 'Stretch', 6), m('pull', 'Pull', 3, 2), m('snap', 'Snap', 11)] },
+  ticket: { name: 'Ticket Taker', region: 'fair', role: 'small', hp: 38, tartar: 0, n: .75, habit: 'Behind a curtain. Your attacks find it 3 times in 4; the rest do half.', help: { text: 'The peddler has {n} more things.', n: [1, 1, 2, 3] },
+    moves: [m('stub', 'Tear a stub', 7), m('shuffle', 'Shuffle', 3, 3), m('reveal', 'Reveal', 11)] },
+  firsttooth: { name: 'First Tooth', region: 'fair', role: 'small', hp: 52, tartar: 0, n: 1.5, habit: 'An instrument it has seen before does half again as much. A new one does a quarter less.', help: { text: 'Camps heal {n} more.', n: [6, 8, 10, 14] },
+    moves: [m('wobble', 'Wobble', 5), m('cry', 'Cry', 3, 2), m('kick', 'Kick', 10)] },
+  mirrormaze: { name: 'Mirror Maze', region: 'fair', role: 'tough', hp: 76, tartar: 0, n: .2, habit: 'Gives back a fifth of the damage you did last turn.',
+    moves: [m('glint', 'Glint', 6), m('double', 'Double', 3, 2), m('shatter', 'Shatter', 10)] },
+  ringmaster: { name: 'The Ringmaster', region: 'fair', role: 'boss', hp: 170, tartar: 6, n: 2, habit: 'Three acts: grinds like Bruxa, digs in like the Lodger, burns like the Crater.', extra: m('encore', 'Encore', 8, 3),
+    moves: [m('whip', 'Crack the whip', 8), m('juggle', 'Juggle', 3, 3), m('finale', 'Big finish', 14)] },
+};
+/* what comes with some of them; never met on their own */
+const PARTS = {
+  redtrep: { name: 'Trep', of: 'redcomplex', hp: 44, tartar: 0, n: 2, moves: [m('drill', 'Corkscrew', 2, 2), m('twist', 'Twist', 5)] },
+  redtan: { name: 'Tanny', of: 'redcomplex', hp: 46, tartar: 4, n: 2, moves: [m('poke', 'Poke', 4), m('spit', 'Spit', 2, 2)] },
+  rafter: { name: 'Rafter', of: 'raft', hp: 10, tartar: 0, moves: [m('splash', 'Splash', 3), m('row', 'Row', 2)] },
+  car: { name: 'Car', of: 'storm', hp: 22, tartar: 0, moves: [m('rattle', 'Rattle', 2), m('sway', 'Sway', 3)] },
+  half: { name: 'Half a Crack', of: 'crack', hp: 20, tartar: 0, moves: [m('chip', 'Chip', 2, 2), m('snap', 'Snap', 5)] },
+};
+/* the first night's: one Gingi in a deep pocket, the fight the prototype is */
+const FIRST = { id: 'gingi', name: 'Gingivalis', hp: 160, tartar: 10, rage: 12,
+  moves: [m('bite', 'Bite', 10), m('spit', 'Acid spit', 4, 3), m('harden', 'Harden', 5, 1, { tartar: 14 }), m('chomp', 'Big chomp', 20)] };
+const byRegion = (region, role) => Object.keys(GERMS).filter(k => GERMS[k].region === region && (!role || GERMS[k].role === role));
+module.exports = { GERMS, PARTS, FIRST, byRegion, of: id => GERMS[id] || PARTS[id] };
+});
+/* ---- data/charms.js ---- */
+def("data/charms.js", function(module, require){
+/* The forty charms. Each changes a rule for the night; what it does is in rules/, by its name here. `n` is its number. */
 'use strict';
 module.exports = {
-  gingivalis: {
-    name: 'Gingivalis', hp: 160, tartar: 10, rage: 12,
-    moves: [
-      { id: 'bite', name: 'Bite', dmg: 10, hits: 1 },
-      { id: 'spit', name: 'Acid spit', dmg: 4, hits: 3 },
-      { id: 'harden', name: 'Harden', dmg: 5, hits: 1, tartar: 14 },
-      { id: 'chomp', name: 'Big chomp', dmg: 20, hits: 1 },
-    ],
-  },
+  loupes: { name: 'Loupes', n: 2.5, text: 'Charged hits do 2.5 times damage, not double.' },
+  razor: { name: 'Razor floss', n: 2, text: 'Every instrument you play also does 2.' },
+  bib: { name: 'Bib clip', n: 3, text: 'Block 3 whenever you play a Scaling instrument.' },
+  sparebur: { name: 'Spare bur', n: 1, text: 'Handpieces hit once more on the first turn of a fight.' },
+  pocketmirror: { name: 'Pocket mirror', n: 1, text: 'Draw 1 more on your first turn.' },
+  scale: { name: 'Tiny scale', n: 2, text: 'Dose starts 2 higher.' },
+  nametag: { name: 'Name tag', n: .2, text: 'The peddler charges 20% less.' },
+  kazoo: { name: 'Kazoo', n: 2, text: 'Right answers do 2 damage.' },
+  papercrown: { name: 'Paper crown', n: 1, text: '1 more damage on every hit while you’re at full health.' },
+  bentprobe: { name: 'Bent probe', n: 1, text: 'Breaking tartar draws 1.' },
+  gum: { name: 'Gum wrapper', n: 1.75, text: 'Exposed hits do a quarter less.' },
+  duck: { name: 'Rubber duck', n: .5, text: 'The first hit you take each fight is halved.' },
+  cotton: { name: 'Cotton rolls', n: 6, text: 'Start each fight with Block 6.' },
+  thermos: { name: 'Coffee thermos', n: 1, text: '1 more energy on the first turn of each fight.' },
+  molar: { name: 'Lucky molar', n: 1, text: 'Heal 1 more for each right answer.' },
+  sticky: { name: 'Sticky note', n: 1, text: 'Keep 1 instrument each turn.' },
+  depressor: { name: 'Tongue depressor', text: 'Small germs start Loose.' },
+  textbook: { name: 'Old textbook', n: 1, text: 'A comeback gives 2 more energy, not 1.' },
+  mittens: { name: 'Warm mittens', n: .45, text: 'Camps heal 45%.' },
+  appointment: { name: 'Appointment card', n: 2, text: 'See its next two moves.' },
+  lunchbox: { name: 'Tin lunchbox', n: 6, text: 'Heal 6 after a tough germ.' },
+  stars: { name: 'Glow stars', text: 'Charged lasts until you use it.' },
+  change: { name: 'Pocket change', n: .1, text: '10% more money tonight.' },
+  mints: { name: 'Sugar-free mints', text: 'Numb also makes it Loose.' },
+  beam: { name: 'Curing beam', rare: 1, n: 20, text: 'Every third right answer in a row fires a beam for 20.' },
+  golden: { name: 'Golden handpiece', rare: 1, n: 7, text: 'Runs of right answers add up to 7, not 4.' },
+  tray: { name: 'Bottomless tray', rare: 1, n: 7, text: 'Draw 7 each turn. You can hold 10.' },
+  living: { name: 'Living filling', rare: 1, n: 2, text: 'Each Set instrument also Blocks 2 each turn.' },
+  twin: { name: 'Mirror twin', rare: 1, text: 'Veneer’s copies stay for the fight.' },
+  perfect: { name: 'Perfect bite', rare: 1, n: 1.5, text: 'With no Block, your attacks do half again as much.' },
+  coin: { name: 'Ferryman’s coin', rare: 1, n: 10, text: 'Once a night, stand up again at 10 health.' },
+  collector: { name: 'Collector', rare: 1, n: 1, text: 'Your first attack each turn does 1 more on every hit for each charm you carry.' },
+  second: { name: 'Second chair', rare: 1, text: 'The first instrument each turn plays twice, then is gone for the fight.' },
+  glass: { name: 'Glass heart', rare: 1, n: 50, text: 'Block doesn’t go away, but you have 50 health at most.' },
+  pager: { name: 'Resident’s pager', rare: 1, n: 5, text: '5 energy when you’re right, none when you’re wrong.' },
+  poison: { name: 'Slow poison', rare: 1, n: 1, text: 'Dose fades by 1, not 2.' },
+  bonemeal: { name: 'Bone meal', rare: 1, text: 'Damage beyond a germ’s health hits the next one.' },
+  quiet: { name: 'Quiet drill', rare: 1, text: 'Your first handpiece each turn doesn’t use up Charged.' },
+  twosided: { name: 'Two-sided coin', rare: 1, n: 5, text: '“Not sure” and right gives Block 5.' },
+  owl: { name: 'Night owl', rare: 1, n: .85, text: 'The boss starts at 85% health, but shows no moves on turn one.' },
+};
+});
+/* ---- data/kits.js ---- */
+def("data/kits.js", function(module, require){
+/* Six ways to start: an outfit, ten instruments and one rule of its own (rules/ knows it by its name here). */
+'use strict';
+const of = o => Object.entries(o).flatMap(([id, n]) => Array(n).fill(id));
+module.exports = {
+  student: { name: 'Student', family: null, health: 60, text: 'The first miss each fight still gives 2 energy.', bag: of({ scaler: 3, dam: 3, drill: 1, lido: 1, abx: 1, mirror: 1 }) },
+  hygienist: { name: 'Hygienist', region: 'gumwood', family: 'scaling', health: 60, text: 'The third instrument each turn is free.', bag: of({ scaler: 2, curette: 2, sickle: 1, lido: 1, dam: 3, mirror: 1 }) },
+  prosthodontist: { name: 'Prosthodontist', region: 'bridgeworks', family: 'restoration', health: 60, text: 'Start each fight with a random Set instrument in hand, free on the first turn.', bag: of({ scaler: 1, light: 2, drill: 1, dam: 2, bond: 1, composite: 1, mirror: 2 }) },
+  pharmacist: { name: 'Pharmacist', region: 'redline', family: 'medicine', health: 60, text: 'When a dosed germ falls, its Dose jumps to the next.', bag: of({ scaler: 2, abx: 2, rinse: 1, lido: 1, dam: 3, mirror: 1 }) },
+  surgeon: { name: 'Surgeon', region: 'echo', family: 'handpiece', health: 55, text: '“I’m sure” and right: Charged does 3 times.', n: 3, bag: of({ drill: 1, roundbur: 2, handfile: 1, scaler: 1, dam: 3, lido: 1, mirror: 1 }) },
+  guardian: { name: 'Guardian', region: 'fair', family: 'prevention', health: 60, text: 'Half the Block you have left stays.', bag: of({ dam: 3, biteblock: 1, floss: 2, scaler: 2, drill: 1, mirror: 1 }) },
+};
+});
+/* ---- data/moods.js ---- */
+def("data/moods.js", function(module, require){
+/* Tonight's mood, from the second visit to a region on. Sixteen. `n` is the mood's number, where it has one. */
+'use strict';
+module.exports = {
+  fog: { name: 'Fog', text: 'Their moves are hidden on the first turn of a fight.' },
+  payday: { name: 'Payday', pay: .5, n: 1.15, text: 'Half again as much money. Germs hit 15% harder.' },
+  sugar: { name: 'Sugar rush', n: 1, text: 'You have 1 more energy each turn. Germs hit a third harder.' },
+  lowtide: { name: 'Low tide', text: 'No peddler, and at least two camps.' },
+  fullmoon: { name: 'Full moon', text: 'Tough germs everywhere, with two charms each.' },
+  tangled: { name: 'Tangled roots', text: 'Three ways at every fork.' },
+  echo: { name: 'Echo', text: 'The first instrument in each fight plays twice.' },
+  dry: { name: 'Dry mouth', n: 4, text: 'Camps heal a third less. Start each fight with Block 4.' },
+  visitors: { name: 'Visitors', text: 'Germs come in pairs, each one smaller.' },
+  cleaning: { name: 'Spring cleaning', text: 'Take one instrument out of your bag for free at each camp.' },
+  lantern: { name: 'Lantern festival', n: 30, text: 'Every encounter pays $30.' },
+  sleepy: { name: 'Sleepy', text: 'Germs don’t act on the first turn of a fight.' },
+  windy: { name: 'Windy', text: 'Draw 6 each turn, and lose one of them.' },
+  friends: { name: 'Old friends', text: 'Helpers do double.' },
+  family: { name: 'Family night', text: 'One family of instruments turns up twice as often.' },
+  tartar: { name: 'Heavy tartar', n: 8, text: 'Tartar on every germ. Breaking it heals 3.' },
+};
+});
+/* ---- data/depths.js ---- */
+def("data/depths.js", function(module, require){
+/* Twelve steps harder. Depth 5 is the first five lines together. `n` is what the simulator tunes. */
+'use strict';
+module.exports = [
+  { id: 'health', n: .25, text: 'Germs have 25% more health.' },
+  { id: 'tough', n: .33, text: 'Tough germs hit a third harder.' },
+  { id: 'start', n: 45, text: 'Start with 45 health.' },
+  { id: 'longer', text: 'One more fight on the path.' },
+  { id: 'newmove', text: 'Bosses have a new move.' },
+  { id: 'camps', n: .15, text: 'Camps heal 15%.' },
+  { id: 'crust', n: 6, text: 'Germs start with 6 more tartar.' },
+  { id: 'open', text: 'Exposed lasts two turns.' },
+  { id: 'prices', n: .25, text: 'The peddler charges a quarter more.' },
+  { id: 'angry', text: 'Bosses start angry.' },
+  { id: 'second', text: 'A second tough germ on the path.' },
+  { id: 'friend', text: 'The boss brings a friend.' },
+];
+});
+/* ---- data/night-rooms.js ---- */
+def("data/night-rooms.js", function(module, require){
+/* What each room does for a night, by its level (docs/boards/game/CLINIC.md). Prices, pictures and what a room does by day are DP-08's. */
+'use strict';
+module.exports = {
+  steri: { block: [3, 4, 5] },          // Block at the start of every fight
+  hygiene: { scaling: [1, 1, 1], more: [0, 1, 1], polish: [0, 0, 1] },      // Scaling does 1 more; offered more often; one free upgrade
+  xray: { see: ['tough', 'all', 'boss'] },                                 // whose next two moves show
+  pharmacy: { dose: [1, 1, 2], free: [0, 1, 1] },                          // Dose starts higher; one free Medicine a night
+  break: { health: [1, 2, 3] },
+  lab: { upgrade: [0, 1, 1], starts: [3, 3, 5] },                          // an upgrade before you go; how many to choose one more starting instrument from
+  kids: { reroll: [1, 2, 3] },
+  surgery: { charms: [1, 2, 2], carry: [0, 0, 1] },                        // more boss charms to choose from; keep one for the next night
+  garden: { encounter: [1, 1, 1], rare: [0, 1, 1], pair: [0, 0, 1] },      // one more encounter on every path
 };
 });
 /* ---- rules/rng.js ---- */
@@ -670,139 +952,442 @@ function next(s) {
 function shuffle(s, a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(next(s) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 module.exports = { next, shuffle };
 });
+/* ---- rules/habits.js ---- */
+def("rules/habits.js", function(module, require){
+/* What each germ does that no other does, by id. Every hook gets the fight, the germ and the list of events, and may change both.
+     start    as the fight begins                    turn     as each turn begins, after the answer's hand is dealt
+     hit      a hit on its way: returns the damage   touched  an attack instrument has hit it
+     played   any instrument was played              blocked  its attack was blocked, by b
+     end      your turn is over, before the germs move    after  it has moved
+     move     its move as it will be: changes m      fall     its health is gone: true if it gets up */
+'use strict';
+const { next } = require("rules/rng.js");
+const say = (ev, f, i, note, more) => ev.push({ k: 'habit', foe: i, id: f.id, note, ...more });
+const grown = (s, f, n) => { f.tartar += n; };
+/* health passes two thirds, then one third */
+const third = f => f.hp <= f.max / 3 ? 2 : f.hp <= f.max * 2 / 3 ? 1 : 0;
+
+const H = {
+  trep: { turn(s, f) { f.x.dodge = 1; }, hit(s, f, d) { if (!f.x.dodge) return d; f.x.dodge = 0; return 0; } },
+  calculus: { turn(s, f) { f.x.broke = 0; }, broke(s, f) { f.x.broke = 1; }, end(s, f, ev, i) { if (!f.x.broke) { grown(s, f, f.n); say(ev, f, i, 'grew', { tartar: f.tartar }); } } },
+  redcomplex: { friend(s, f) { f.anger += f.n; } }, redtrep: { friend(s, f) { f.anger += f.n; } }, redtan: { friend(s, f) { f.anger += f.n; } },
+  mutans: { after(s, f, ev, i) { const n = Math.floor(s.block / 2); if (n) { f.hp = Math.min(f.max, f.hp + n); s.block = 0; say(ev, f, i, 'ate your Block', { hp: f.hp }); } } },
+  lacto: { move(s, f, m) { m.dmg += f.n * (s.turn - 1); } },
+  gremlin: { after(s, f, ev, i) { f.x.took = (f.x.took || 0) + f.n; say(ev, f, i, 'stole', { money: f.n }); if (f.move >= 3) { f.hp = 0; f.down = f.gone = true; s.stolen += f.x.took; ev.push({ k: 'left', foe: i }); } } },
+  whitespot: { hit: (s, f, d) => d * f.n, end(s, f, ev, i, F) { if (s.block) { say(ev, f, i, 'turning back to enamel'); F.wound(s, f, s.block, ev, { pierce: 1, true: 1, family: 'prevention' }); } } },
+  cavity: { move(s, f, m) { m.dmg += f.n * Math.max(0, third(f) - (f.x.plug || 0)); }, landed(s, f, ev, i, F) { f.x.plug = (f.x.plug || 0) + 1; say(ev, f, i, 'plugged'); F.wound(s, f, 10, ev, { pierce: 1, true: 1, family: 'restoration' }); } },
+  wisp: { touched(s, f, ev, i, F) { if (!f.numb && f.hp > 0) { say(ev, f, i, 'zapped'); F.sting(s, f.n, ev); } } },
+  faecalis: { fall(s, f, ev, i) { if (f.x.up) return false; f.x.up = 1; f.hp = Math.round(f.max * f.n); f.dose = 0; say(ev, f, i, 'got up again', { hp: f.hp }); return true; } },
+  fourthcanal: { hit: (s, f, d) => f.x.found ? d : d * f.n, played(s, f, ev, i) { if (!f.x.found && s.t.families.length > 1) { f.x.found = 1; say(ev, f, i, 'found it'); } if (f.x.found) f.loose = true; }, turn(s, f) { if (f.x.found) f.loose = true; } },
+  lodger: { hit: (s, f, d, o) => f.x.shrugs && o.family === f.x.shrugs ? d * f.n : d, fall(s, f, ev, i, F, family) { if ((f.x.ups || 0) >= 2) return false; f.x.ups = (f.x.ups || 0) + 1; f.x.shrugs = family || null; f.hp = f.max = Math.round(f.max * .8); f.dose = 0; f.tartar += 4; say(ev, f, i, 'came back', { hp: f.hp, shrugs: f.x.shrugs }); return true; } },
+  screw: { after(s, f) { if (f.last && f.last.knock) s.next.draw -= f.n; } },
+  elastic: { move(s, f, m) { if (m.grow) m.hits += Math.floor(f.move / 2); } },
+  dentures: { after(s, f, ev, i) { if (s.block) { grown(s, f, s.block); s.block = 0; say(ev, f, i, 'wears your Block', { tartar: f.tartar }); } } },
+  bruxa: { move(s, f, m) { m.dmg += Math.floor(f.n * Math.max(0, s.turn - 1 - (f.x.calm || 0)) / (m.hits > 1 ? 2 : 1)); }, numbed(s, f, ev, i, F) { f.x.calm = (f.x.calm || 0) + 2; say(ev, f, i, 'calmer'); F.wound(s, f, 10, ev, { pierce: 1, true: 1, family: 'medicine' }); }, blocked(s, f, ev, i, F, b) { F.wound(s, f, b, ev, { pierce: 1, true: 1, family: 'prevention' }); } },
+  candida: { start(s, f) { f.x.coat = f.n; }, hit(s, f, d) { if (!f.x.coat) return d; f.x.coat--; if (!f.x.coat) f.x.back = 3; return d * .5; }, turn(s, f) { if (!f.x.coat && f.x.back-- <= 0) f.x.coat = f.n; } },
+  fever: { move(s, f, m) { if (s.hp < s.max / 2) m.dmg = Math.round(m.dmg * f.n); } },
+  lacework: { start(s, f) { f.x.web = 1; }, played(s, f, ev, i, F, c) { if (f.x.web && c.family === 'scaling') { f.x.web = 0; say(ev, f, i, 'webs cut'); } } },
+  crater: { end(s, f, ev, i, F) { F.wound(s, f, f.n, ev, { pierce: 1, true: 1 }); if (f.hp > 0) F.sting(s, 3, ev); if (f.hp > 0 && s.turn >= 7) { f.hp = 0; f.down = true; say(ev, f, i, 'healed over'); } } },
+  shaggy: { broke(s, f) { f.anger--; }, hurt(s, f, ev, i) { const t = third(f); if (t > (f.x.t || 0)) { f.x.t = t; grown(s, f, f.n); say(ev, f, i, 'more fur', { tartar: f.tartar }); } } },
+  crack: { fall: () => false, hurt(s, f, ev, i, F) { if (!f.x.split && f.hp > 0 && f.hp <= f.max / 2) { f.x.split = 1; const half = Math.ceil(f.hp / 2) + 2; f.hp = half; F.join(s, 'half', { hp: half, pow: f.pow }); say(ev, f, i, 'split in two', { hp: f.hp }); } } },
+  nerve: { glows: s => s.turn % 3 === 0, touched(s, f, ev, i, F) { if (s.turn % 3 === 0 && !f.numb) { say(ev, f, i, 'shocked you'); F.sting(s, f.n, ev); } } },
+  wisdom: { hit(s, f, d) { const piece = f.max / f.n, edge = Math.ceil((Math.ceil(f.hp / piece) - 1) * piece); return Math.min(d, f.tartar + f.hp - edge); } },
+  platelets: { after(s, f) { f.tartar += Math.min(8, f.n * s.turn); } },
+  mixup: { end(s, f, ev, i, F) { if (s.t.medicine > 1 && f.dose) { say(ev, f, i, 'mixed them up'); F.sting(s, Math.min(10, f.dose), ev); } } },
+  gauge: { hurt(s, f, ev, i, F, n) { if (n >= f.n) { f.x.needle = (f.x.needle || 0) + 1; say(ev, f, i, 'needle up', { needle: f.x.needle }); if (f.x.needle >= 3) { f.x.needle = 0; F.sting(s, 12, ev); } } } },
+  storm: { hit: (s, f, d) => d * (1 - .1 * s.foes.filter(o => o.id === 'car' && o.hp > 0).length), move(s, f, m) { if (s.turn >= f.n) m.dmg *= 2; } },
+  toffee: { turn(s, f) { s.stuck = s.hand.length > 1 && f.hp > 0 ? [s.hand[0].u, s.hand[1].u] : null; } },
+  ticket: { hit(s, f, d, o) { if (o.first) f.x.found = next(s) < f.n; return f.x.found ? d : d * .5; } },
+  firsttooth: { hit: (s, f, d, o) => o.card ? d * ((f.x.seen || []).includes(o.card) ? f.n : .75) : d, played(s, f, ev, i, F, c) { f.x.seen = [...new Set([...(f.x.seen || []), c.id])]; } },
+  mirrormaze: { move(s, f, m) { m.dmg += Math.min(9, Math.floor((s.dealt || 0) * f.n / m.hits)); } },
+  ringmaster: {
+    move(s, f, m) { if (third(f) === 0) m.dmg += Math.floor((s.turn - 1) / m.hits); },
+    hurt(s, f, ev, i, F, n, family) { const t = third(f); if (t > (f.x.act || 0)) { f.x.act = t; if (t === 1) f.x.shrugs = family || null; f.tartar += 6; say(ev, f, i, t === 1 ? 'Act two' : 'Act three', { tartar: f.tartar }); } },
+    hit: (s, f, d, o) => f.x.act === 1 && f.x.shrugs && o.family === f.x.shrugs ? d * .6 : d,
+    end(s, f, ev, i, F) { if (f.x.act === 2) { F.wound(s, f, 6, ev, { pierce: 1, true: 1 }); F.sting(s, f.n, ev); } },
+  },
+};
+module.exports = H;
+});
+/* ---- rules/verbs.js ---- */
+def("rules/verbs.js", function(module, require){
+/* What an instrument can do. An instrument's `fx` is a list of these (data/instruments.js): [verb, number, ...]. Each gets the fight,
+   the played one ({ u, id, up }), its definition, its numbers, the events, and F (rules/fight.js). */
+'use strict';
+const { DEF } = require("data/instruments.js"), { next, shuffle } = require("rules/rng.js");
+const def = c => DEF[c.id][c.up ? 1 : 0];
+
+/* how much one hit does, before Charged, Loose and the germ's own habit */
+function size(s, c, d, [, n, , o = {}], F) {
+  let v = n;
+  if (o.by === 'played') v *= s.t.played + (c.waiting ? 1 : 0);
+  if (o.by === 'hand') v *= s.hand.length - (c.waiting ? 1 : 0);
+  if (o.by === 'run') v *= Math.min(8, s.streak);
+  if (o.by === 'block') v = s.block + (c.waiting ? 3 : 0);
+  if (o.plus) v += o.plus;
+  if (o.broke && s.t.broke) v += o.broke;
+  if (o.fight) v += o.fight * (s.f.uses[c.u] || 0);
+  if (o.tonight) v += o.tonight * (s.tally[c.u] || 0);
+  if (o.dose) { const f = F.aim(s); if (f && f.numb) v += f.dose; }
+  v += F.run(s) * (o.run || 1) + F.sets(s, 'composite').reduce((a, x) => a + def(x).n, 0);
+  if (d.family === 'scaling') v += F.room(s, 'hygiene', 'scaling');
+  if (F.has(s, 'papercrown') && s.hp >= s.max) v += F.num('papercrown');
+  if (F.has(s, 'collector') && !s.t.attacks) v += s.charms.length;
+  v += F.helped(s, 'fever', s.hp < s.max / 2) + F.helped(s, 'lacto', s.turn >= 4) + (o.all ? F.helped(s, 'raft') : 0) + s.keep.bond;
+  return v;
+}
+function count(s, d, [, , k = 1], F) {
+  if (d.family !== 'handpiece') return k;
+  return k + s.keep.spray + (F.has(s, 'sparebur') && s.turn === 1 ? 1 : 0) + F.helped(s, 'elastic', s.turn % 3 === 0);
+}
+/* Charged doubles the next instrument that does anything with a number. One that hits spends it on the hit; the rest spend it here,
+   once for the whole instrument (rules/fight.js apply) */
+const attacks = d => d.fx.some(x => x[0] === 'hit'), spends = d => attacks(d) || d.fx.some(x => ['block', 'dose', 'heal'].includes(x[0]));
+const twice = (s, c, d, n, F) => s.charged && !attacks(d) ? Math.round(n * F.charge(s)) : n;
+const V = {
+  hit(s, c, d, fx, ev, F) {
+    const [, , , o = {}] = fx, dmg = size(s, c, d, fx, F), k = count(s, d, fx, F), crit = s.charged, hits = [], first = F.aim(s); if (!first) return;
+    let mult = crit ? F.charge(s) : 1; if (F.has(s, 'perfect') && !s.block) mult *= F.num('perfect');
+    const at = o.all ? F.alive(s) : [first];
+    for (let n = 0; n < k; n++) for (const f of at) {
+      const to = f.down ? (o.all ? null : F.aim(s) !== first && F.has(s, 'bonemeal') ? F.aim(s) : null) : f; if (!to) continue;
+      F.wound(s, to, dmg * mult, ev, { into: hits, tar: o.tar, pierce: o.pierce, family: d.family, card: c.id, first: n === 0, spill: 1 });
+      if (o.grow && to.down) { s.max += o.grow; s.hp += o.grow; s.grew += o.grow; }
+    }
+    ev.push({ k: 'attack', card: c.id, crit, hits });
+    F.after(s, () => { for (const f of at) if (!f.down) F.hook(s, f, 'touched', ev); });
+    if (crit && !o.hold && !(F.has(s, 'quiet') && d.family === 'handpiece' && !s.t.handpiece)) s.charged = 0;
+    s.keep.bond = 0; if (d.family === 'handpiece') { s.keep.spray = 0; s.t.handpiece++; } s.t.attacks++;
+  },
+  block(s, c, d, [, n], ev, F) { F.guard(s, twice(s, c, d, n, F), ev, c.id); },
+  draw(s, c, d, [, n, o = {}], ev, F) { if (!o.run || s.streak >= o.run) F.draw(s, n, ev); },
+  look(s, c, d, [, n]) {
+    if (!s.draw.length) s.draw = shuffle(s, s.pile.splice(0)); const from = s.draw.slice(-n).reverse();
+    if (from.length) s.choose = { why: 'look', from };
+  },
+  loose(s, c, d, fx, ev, F) { const f = F.aim(s); if (f) { f.loose = true; ev.push({ k: 'loose', foe: s.foes.indexOf(f), card: c.id }); } },
+  strip(s, c, d, [, part], ev, F) { const f = F.aim(s); if (!f || !f.tartar) return; const was = f.tartar; f.tartar = 0; F.broke(s, f, ev); F.wound(s, f, was * part, ev, { family: d.family }); },
+  add(s, c, d, [, id, n, up = 0], ev, F) { for (let i = 0; i < n && s.hand.length < F.limit(s); i++) s.hand.push({ u: F.uid(s), id, up, free: 1, brief: 1 }); ev.push({ k: 'draw', cards: s.hand.slice(-n) }); },
+  next(s, c, d, [, what, n]) { s.next[what] += n; },
+  toss(s) { s.used.push(...s.hand.splice(0)); },
+  set(s, c, d, fx, ev, F) {
+    s.sets.push({ u: c.u, id: c.id, up: c.up }); ev.push({ k: 'set', card: c.id });
+    for (const p of F.sets(s, 'postcore')) for (const f of F.alive(s)) F.wound(s, f, def(p).n, ev, { family: 'restoration' });
+    const b = F.helped(s, 'lacework'); if (b) F.guard(s, b, ev, 'lacework');
+    for (const f of F.alive(s)) F.hook(s, f, 'landed', ev);
+  },
+  keep(s, c, d, [, what, n]) { s.keep[what] = what === 'bond' ? s.keep.bond + n : Math.max(s.keep[what], n); },
+  numb(s, c, d, [, n, o = {}], ev, F) {
+    for (const f of o.all ? F.alive(s) : [F.aim(s)]) { if (!f) continue; const was = f.numb; f.numb = Math.max(f.numb, n); if (F.has(s, 'mints')) f.loose = true; ev.push({ k: 'numb', card: c.id, foe: s.foes.indexOf(f) }); if (!was) F.hook(s, f, 'numbed', ev); }
+  },
+  dose(s, c, d, fx, ev, F) { for (const f of (fx[2] || {}).all ? F.alive(s) : [F.aim(s)]) if (f) { f.dose += twice(s, c, d, V.much(s, d, fx, f, F), F); ev.push({ k: 'dose', card: c.id, foe: s.foes.indexOf(f), dose: f.dose }); } if ((fx[2] || {}).resist) s.f.abx++; },
+  much(s, d, [, n, o = {}], f, F) { return (o.resist && s.f.abx >= 2 ? o.resist : o.bare && !f.tartar ? o.bare : n) + (f.dose ? 0 : F.start(s)); },
+  double(s, c, d, fx, ev, F) { const f = F.aim(s); if (f && f.dose) { f.dose = Math.min(40, f.dose * 2); ev.push({ k: 'dose', card: c.id, foe: s.foes.indexOf(f), dose: f.dose }); } },
+  heal(s, c, d, [, n], ev, F) { F.heal(s, twice(s, c, d, n, F), ev); },
+  calm(s) { s.exposed = 0; },
+  again(s, c, d, fx, ev, F) { if (s.last) F.apply(s, s.last, ev); },
+  copy(s) { const from = s.hand.filter(x => x.id !== 'veneer'); if (from.length) s.choose = { why: 'copy', from }; },
+  cast(s, c, d, [, n], ev, F) { const all = Object.keys(DEF).filter(k => k !== 'impression'), from = []; while (from.length < n) { const id = all.splice(Math.floor(next(s) * all.length), 1)[0]; from.push({ u: F.uid(s), id, up: 0, free: 1 }); } s.choose = { why: 'cast', from }; },
+};
+module.exports = { V, def, size, count, attacks, spends, twice };
+});
 /* ---- rules/fight.js ---- */
 def("rules/fight.js", function(module, require){
-/* The rules of a fight. Nothing here draws or knows about a page, so it runs in Node too. The state is plain data. Every
-   action changes it and returns a list of events for the page to act out in order. */
-'use strict';
-const { INSTRUMENTS, BAG } = require("data/instruments.js"), GERMS = require("data/germs.js"), { shuffle } = require("rules/rng.js");
-const HAND = 5;
+/* The rules of a fight (docs/boards/game/RULES.md). Nothing here draws or knows about a page, so it runs in Node too. The state is
+   plain data with its own seeded chance. Every action changes it and returns a list of events for the page to act out in order.
 
-function create({ seed = 1, relic = 'loupes', rooms = [], level = 1, germ = 'gingivalis' } = {}) {
-  const s = { seed: seed | 0 }, deck = BAG.slice(), G = GERMS[germ];
-  if (rooms.includes('pharmacy')) deck.push('abx');
-  const max = Math.round(G.hp * (1 + 0.12 * (level - 1)));
-  return Object.assign(s, {
-    relic, rooms: rooms.slice(), level, turn: 1, phase: 'question', over: null,
-    hp: 55, max: 55, block: rooms.includes('steri') ? 12 : 0, energy: 0, streak: 0, charged: false, exposed: false,
-    right: 0, asked: 0, best: 0, biggest: 0,
-    draw: shuffle(s, deck), hand: [], pile: [],
-    foe: { id: germ, hp: max, max, tartar: G.tartar, dose: 0, numb: false, raged: false, move: 0 },
-  });
+   A turn: answer(), then play() as often as energy allows (choose() when one asks for a pick), then endTurn(). */
+'use strict';
+const { BAG } = require("data/instruments.js"), GERM = require("data/germs.js"), CHARMS = require("data/charms.js"), KITS = require("data/kits.js");
+const MOODS = require("data/moods.js"), DEPTHS = require("data/depths.js"), ROOM = require("data/night-rooms.js"), HABITS = require("rules/habits.js");
+const { V, def, size, count, attacks, spends, twice } = require("rules/verbs.js"), { next, shuffle } = require("rules/rng.js");
+const HAND = 5, HOLD = 8, RUN = 4, ENERGY = 3, HEAL = { sure: 8, unsure: 1 }, BIG = 14, RAGE = 2, LATE = 7;      // LATE: a long fight. From the end of this turn every germ is 2 angrier each turn, so it always ends
+const depthN = id => DEPTHS[DEPTHS.findIndex(d => d.id === id)].n;
+
+/* foes: [{ id, scale, pow, ... }]: a germ's id, how much of its health and strength it comes with, and anything to change on it */
+function create({ seed = 1, kit = null, charms = [], rooms = {}, depth = 0, mood = null, region = null, helper = null, level = 1, hp, max = 60, bag, tally = {}, coin = 0, stay = 0, foes = [{ ...GERM.FIRST }] } = {}) {
+  if (Array.isArray(rooms)) rooms = Object.fromEntries(rooms.map(r => [r, 1]));
+  const s = {
+    seed: seed | 0, uid: 1000, kit, charms: charms.slice(), rooms: { ...rooms }, depth, mood, region, helper, level, turn: 1, phase: 'question', over: null, choose: null,
+    max, hp: hp || max, block: 0, energy: 0, streak: 0, charged: 0, exposed: 0, right: 0, asked: 0, best: 0, biggest: 0, dealt: 0, dealing: 0, stolen: 0, tips: 0, grew: 0, coin, stay, friends: [],
+    draw: [], hand: [], used: [], pile: [], sets: [], last: null, stuck: null, foes: [], target: 0, tally: { ...tally },
+    keep: { bond: 0, spray: 0, etch: 0, linger: 0, thorns: 0, guard: 0, hold: 0 }, next: { draw: 0, energy: 0 },
+    f: { abx: 0, uses: {}, missed: 0, hurt: 0, slip: 0, thrown: 0, less: 0, free: 0, echo: 0, given: 0 }, t: null,
+  };
+  if (has(s, 'glass')) { s.max = Math.min(s.max, num('glass')); s.hp = Math.min(s.hp, s.max); }
+  s.t = fresh(); s.draw = shuffle(s, (bag || BAG.map((id, u) => ({ u, id, up: 0 }))).slice());
+  foes.forEach(o => { join(s, o.id, o); const g = GERM.of(o.id); (o.parts || g.parts || []).forEach(p => join(s, p, { scale: o.scale, pow: o.pow })); });
+  s.block = room(s, 'steri', 'block') + (has(s, 'cotton') ? num('cotton') : 0) + (mood === 'dry' ? MOODS.dry.n : 0) + helped(s, 'platelets');
+  s.f.less = helped(s, 'fuso'); s.f.free = helped(s, 'toffee');
+  if (kit === 'prosthodontist') s.f.given = 1;
+  foes.forEach((o, i) => { const f = s.foes[i]; if (GERM.of(f.id).role === 'small' && has(s, 'depressor')) f.loose = true; });
+  if (depth >= 10) alive(s).filter(f => isBoss(f)).forEach(f => { f.anger += RAGE; f.raged = true; });
+  s.foes.forEach(f => hook(s, f, 'start', []));
+  return s;
 }
-const bonus = s => Math.min(4, Math.max(0, s.streak - 1));
-function hitSize(s, id) { return INSTRUMENTS[id].dmg + bonus(s); }
-function intent(s, ahead = 0) {
-  const moves = GERMS[s.foe.id].moves, m = moves[(s.foe.move + ahead) % moves.length], lvl = (s.level - 1) + (s.foe.raged ? 2 : 0);
-  let d = m.dmg + (m.hits > 1 ? Math.ceil(lvl / 2) : lvl);
-  if (ahead === 0) { if (s.exposed) d *= 2; if (s.foe.numb) d = Math.floor(d / 2); }
-  return { id: m.id, name: m.name, dmg: d, hits: m.hits, tartar: m.tartar || 0 };
+const fresh = () => ({ played: 0, broke: 0, attacks: 0, handpiece: 0, medicine: 0, families: [], struck: 0 });
+const isBoss = f => { const g = GERM.of(f.id); return g.role === 'boss' || (g.of && GERM.of(g.of).role === 'boss'); };
+/* one more germ in the fight */
+function join(s, id, o = {}) {
+  const g = { ...GERM.of(id), ...o }, scale = (o.scale || 1) * (1 + .12 * (s.level - 1)) * (1 + (s.depth >= 1 ? depthN('health') : 0));
+  const max = o.hp && !o.moves ? o.hp : Math.max(1, Math.round(g.hp * scale)), boss = GERM.of(id).role === 'boss';
+  const f = { id, name: g.name, hp: max, max, tartar: (g.tartar || 0) + (s.depth >= 7 ? depthN('crust') : 0) + (s.mood === 'tartar' ? MOODS.tartar.n : 0), dose: 0, numb: 0, loose: false, raged: false, down: false, anger: s.level - 1, move: 0, last: null,
+    pow: (o.pow || 1) * (s.mood === 'payday' ? MOODS.payday.n : 1) * (s.mood === 'sugar' ? 1.33 : 1) * (g.role === 'tough' && s.depth >= 2 ? 1 + depthN('tough') : 1), n: g.n || 0, rage: g.rage || (boss && !g.parts ? 6 : 0), x: {} };
+  if (o.moves) f.moves = o.moves; else if (boss && s.depth >= 5 && g.extra) f.moves = [...g.moves, g.extra];
+  s.foes.push(f); return f;
 }
-function drawCards(s, n, ev) {
+
+/* ---------- what the rest asks ---------- */
+const has = (s, id) => s.charms.includes(id), num = id => CHARMS[id].n;
+const room = (s, id, what) => s.rooms[id] ? ROOM[id][what][Math.min(3, s.rooms[id]) - 1] : 0;
+const sets = (s, id) => s.sets.filter(c => c.id === id);
+const alive = s => s.foes.filter(f => !f.down);
+const aim = s => { const f = s.foes[s.target]; return f && !f.down ? f : alive(s)[0]; };
+const run = s => Math.min(has(s, 'golden') ? num('golden') : RUN, s.streak);
+const charge = s => Math.max(has(s, 'loupes') ? num('loupes') : 2, s.charged === 2 ? KITS.surgeon.n : 2);
+const limit = s => has(s, 'tray') ? 10 : HOLD;
+const start = s => (has(s, 'scale') ? num('scale') : 0) + room(s, 'pharmacy', 'dose') + helped(s, 'mixup');
+const uid = s => ++s.uid;
+/* what the helper on Timmy's shoulder adds: by how many nights they've had together (3, 10 and 25) */
+function helped(s, id, when = true) {
+  if (!when || !s.helper || s.helper.id !== id) return 0; const k = s.helper.nights || 0;
+  return GERM.of(id).help.n[k >= 25 ? 3 : k >= 10 ? 2 : k >= 3 ? 1 : 0] * (s.mood === 'friends' ? 2 : 1);
+}
+function hook(s, f, name, ev, ...more) { const h = HABITS[f.id]; return h && h[name] ? h[name](s, f, ev, s.foes.indexOf(f), F, ...more) : undefined; }
+const after = (s, fn) => fn();
+
+/* a germ's move as it stands. ahead: 1 is the one after */
+function intent(s, ahead = 0, i) {
+  const f = i === undefined ? aim(s) || s.foes[0] : s.foes[i], moves = f.moves || GERM.of(f.id).moves, m = { hits: 1, tartar: 0, ...moves[(f.move + ahead) % moves.length] };
+  if (ahead === 0 && s.mood === 'sleepy' && s.turn === 1) return { ...m, id: 'sleep', name: 'Asleep', dmg: 0, hits: 0, tartar: 0 };
+  m.dmg *= f.pow; const h = HABITS[f.id]; if (h && h.move) h.move(s, f, m);
+  m.dmg = Math.round(m.dmg) + (m.hits > 1 ? Math.ceil(f.anger / 2) : f.anger); m.dmg = Math.max(1, m.dmg); m.big = m.dmg * m.hits >= BIG;
+  if (ahead === 0) {
+    if (s.exposed && f === alive(s)[0]) m.dmg = Math.round(m.dmg * (has(s, 'gum') ? num('gum') : 2));
+    if (f.numb) m.dmg = Math.floor(m.dmg / 2);
+    if (s.keep.guard && m.big && f === alive(s)[0]) m.dmg = Math.floor(m.dmg / 2);
+  } else if (f.numb > ahead) m.dmg = Math.floor(m.dmg / 2);
+  return m;
+}
+/* how many moves ahead you can see: 0 is none */
+function sees(s, i) {
+  const f = s.foes[i === undefined ? s.foes.indexOf(aim(s)) : i], g = GERM.of(f.id), lvl = s.rooms.xray || 0;
+  if (s.turn === 1 && (s.mood === 'fog' || (has(s, 'owl') && isBoss(f)))) return 0;
+  if ((f.id === 'echo' || s.region === 'echo') && !s.streak) return 0;
+  return Math.max(has(s, 'appointment') ? num('appointment') : 1, (lvl && g.role === 'tough') || (lvl > 1 && !isBoss(f)) || lvl > 2 ? 2 : 1) + helped(s, 'echo') + (s.region === 'echo' && s.streak > 2 ? 1 : 0);
+}
+
+/* ---------- the small steps ---------- */
+function draw(s, n, ev) {
   const got = [];
-  while (n-- > 0 && s.hand.length < 8) {
-    if (!s.draw.length) { if (!s.pile.length) break; s.draw = shuffle(s, s.pile.splice(0)); }
-    const c = s.draw.pop(); s.hand.push(c); got.push(c);
-  }
+  while (n-- > 0 && s.hand.length < limit(s)) { if (!s.draw.length) { if (!s.pile.length) break; s.draw = shuffle(s, s.pile.splice(0)); } const c = s.draw.pop(); s.hand.push(c); got.push(c); }
   ev.push({ k: 'draw', cards: got });
 }
-// One hit on the foe. Tartar soaks it first; a scaler does double to tartar only.
-function strike(s, dmg, vsTartar = 1) {
-  const f = s.foe, h = { tar: 0, dmg: 0, broke: false };
-  if (f.tartar > 0) {
-    const soak = Math.min(f.tartar, Math.round(dmg * vsTartar));
-    f.tartar -= soak; h.tar = soak; dmg -= Math.ceil(soak / vsTartar); h.broke = f.tartar === 0;
+function guard(s, n, ev, card) { s.block += n; ev.push({ k: 'block', card, block: s.block }); }
+function heal(s, n, ev) { const was = s.hp; s.hp = Math.min(s.max, s.hp + n); if (s.hp > was) ev.push({ k: 'heal', n: s.hp - was, hp: s.hp }); }
+/* damage to Timmy that no Block stops */
+function sting(s, n, ev) { s.hp = Math.max(0, s.hp - n); ev.push({ k: 'sting', n, hp: s.hp }); stand(s, ev); }
+function stand(s, ev) {
+  if (s.hp > 0) return; let to = 0;
+  if (has(s, 'coin') && !(s.coin & 1)) { s.coin |= 1; to = num('coin'); } else if (helped(s, 'faecalis') && !(s.coin & 2)) { s.coin |= 2; to = helped(s, 'faecalis'); }
+  if (to) { s.hp = Math.min(s.max, to); ev.push({ k: 'stand', hp: s.hp }); }
+}
+function broke(s, f, ev) {
+  s.t.broke = 1; hook(s, f, 'broke', ev); if (has(s, 'bentprobe') && s.phase === 'play') draw(s, num('bentprobe'), ev); if (s.mood === 'tartar') heal(s, 3, ev);
+}
+/* one hit on a germ: its habit, Loose, then tartar, then health. pierce: straight through tartar. true: nothing changes the number */
+function wound(s, f, dmg, ev, o = {}) {
+  if (f.down || dmg <= 0) return null; const i = s.foes.indexOf(f), h = { foe: i, tar: 0, dmg: 0, broke: false };
+  if (!o.true) { const hab = HABITS[f.id]; if (hab && hab.hit) dmg = hab.hit(s, f, dmg, o); if (f.loose) dmg *= 1.5; }
+  dmg = Math.round(dmg);
+  if (f.tartar > 0 && !o.pierce && dmg > 0) {
+    const vs = o.tar || 1, soak = Math.min(f.tartar, Math.round(dmg * vs)); f.tartar -= soak; h.tar = soak; dmg -= Math.ceil(soak / vs); h.broke = f.tartar === 0;
   }
-  h.dmg = Math.min(f.hp, Math.max(0, dmg)); f.hp -= h.dmg; h.hp = f.hp; h.tartar = f.tartar;
-  s.biggest = Math.max(s.biggest, h.dmg + h.tar);
+  h.dmg = Math.min(f.hp, Math.max(0, dmg)); const over = dmg - h.dmg; f.hp -= h.dmg; h.hp = f.hp; h.tartar = f.tartar; s.dealing += h.dmg; s.biggest = Math.max(s.biggest, h.dmg + h.tar);
+  if (o.into) o.into.push(h); else ev.push({ k: o.k || 'hurt', foe: i, hit: h, family: o.family });
+  if (h.broke) broke(s, f, ev); if (h.dmg) hook(s, f, 'hurt', ev, h.dmg, o.family); fallen(s, f, ev, o.family);
+  if (over > 0 && f.down && o.spill && has(s, 'bonemeal')) { const to = aim(s); if (to) wound(s, to, over, ev, { ...o, spill: 1, into: o.into }); }
   return h;
 }
+function fallen(s, f, ev, family) {
+  if (f.hp > 0 || f.down) return; if (hook(s, f, 'fall', ev, family)) return;
+  f.down = true; f.hp = 0; ev.push({ k: 'down', foe: s.foes.indexOf(f) }); s.tips += helped(s, 'gremlin');
+  if (f.id === 'storm') s.foes.forEach(o => { if (!o.down) { o.hp = 0; o.down = true; ev.push({ k: 'down', foe: s.foes.indexOf(o) }); } });
+  for (const o of alive(s)) hook(s, o, 'friend', ev);
+  const to = aim(s); if (!to) return;
+  if (s.kit === 'pharmacist' && f.dose) { to.dose += f.dose; ev.push({ k: 'dose', card: null, foe: s.foes.indexOf(to), dose: to.dose }); }
+  const n = helped(s, 'crack'); if (n) wound(s, to, n, ev);
+}
+/* has it been decided? A germ at half health gets angry, if it's the kind that does */
 function check(s, ev) {
-  const f = s.foe;
   if (s.over) return true;
-  if (f.hp <= 0) { s.over = 'win'; ev.push({ k: 'win' }); return true; }
   if (s.hp <= 0) { s.over = 'lose'; ev.push({ k: 'lose' }); return true; }
-  if (!f.raged && f.hp <= f.max / 2) { f.raged = true; f.tartar += GERMS[f.id].rage; ev.push({ k: 'rage', tartar: f.tartar }); }
+  if (!alive(s).length) { s.over = 'win'; const n = helped(s, 'candida'); if (n) heal(s, n, ev); ev.push({ k: 'win' }); return true; }
+  for (const f of alive(s)) if (f.rage && !f.raged && f.hp <= f.max / 2) { f.raged = true; f.anger += RAGE; f.tartar += f.rage; ev.push({ k: 'rage', foe: s.foes.indexOf(f), tartar: f.tartar }); }
   return false;
 }
-// rushed: locked in faster than it can be read. It counts, but it doesn't Charge.
+
+/* ---------- a turn ---------- */
+/* rushed: locked in faster than it can be read. It counts, but it doesn't Charge. */
 function answer(s, correct, sure, { comeback = false, rushed = false } = {}) {
-  const ev = []; s.asked++;
+  if (s.phase !== 'question' || s.over) return []; const ev = []; s.asked++; s.dealing = 0;
+  const more = sets(s, 'rehab').reduce((n, c) => n + def(c).n, 0) + s.next.energy + (s.mood === 'sugar' ? MOODS.sugar.n : 0) + (has(s, 'thermos') && s.turn === 1 ? num('thermos') : 0) + (s.region === 'redline' && s.turn % 3 === 0 ? 1 : 0);
   if (correct) {
     s.right++; s.streak++; s.best = Math.max(s.best, s.streak);
-    s.energy = 3 + (comeback ? 1 : 0); s.charged = !rushed && (sure || comeback); s.hp = Math.min(s.max, s.hp + 3);
-    ev.push({ k: 'right', sure, comeback, streak: s.streak, energy: s.energy, charged: s.charged, hp: s.hp });
-    if (s.relic === 'light' && s.streak % 3 === 0) { ev.push({ k: 'beam', hit: strike(s, 20) }); check(s, ev); }
+    s.energy = (has(s, 'pager') ? num('pager') : ENERGY) + (comeback ? 1 + (has(s, 'textbook') ? num('textbook') : 0) : 0) + more;
+    if (!rushed && (sure || comeback)) s.charged = s.kit === 'surgeon' && sure ? 2 : 1; else if (!has(s, 'stars')) s.charged = 0;
+    s.hp = Math.min(s.max, s.hp + (sure && !rushed ? HEAL.sure : HEAL.unsure) + (has(s, 'molar') ? num('molar') : 0));
+    ev.push({ k: 'right', sure, comeback, streak: s.streak, energy: s.energy, charged: !!s.charged, hp: s.hp });
+    if (!sure && has(s, 'twosided')) guard(s, num('twosided'), ev, 'twosided');
+    const melt = helped(s, 'mutans'); if (melt) for (const f of alive(s)) f.tartar = Math.max(0, f.tartar - melt);
+    if (sure && !rushed) befriend(s, ev);
+    if (has(s, 'kazoo') && aim(s)) wound(s, aim(s), num('kazoo'), ev);
+    if (has(s, 'beam') && s.streak % 3 === 0 && aim(s)) wound(s, aim(s), num('beam'), ev, { k: 'beam' });
+    check(s, ev);
   } else {
-    s.streak = 0; s.energy = 1; s.charged = false; s.exposed = sure;
-    ev.push({ k: 'wrong', sure, energy: s.energy, exposed: sure });
+    s.streak = 0; if (!has(s, 'stars')) s.charged = 0; s.exposed = sure ? (s.depth >= 8 ? 2 : 1) : s.exposed;
+    s.energy = (has(s, 'pager') ? 0 : s.kit === 'student' && !s.f.missed ? 2 : 1) + more; s.f.missed++;
+    ev.push({ k: 'wrong', sure, energy: s.energy, exposed: !!s.exposed });
   }
-  s.phase = 'play';
-  if (!s.over) drawCards(s, HAND, ev);
+  s.next.energy = 0; s.phase = 'play';
+  if (!s.over) {
+    if (s.turn === 1 && s.f.given) { const all = Object.keys(require("data/instruments.js").DEF).filter(id => def({ id }).kind === 'set' && def({ id }).cost < 3); s.hand.push({ u: uid(s), id: all[Math.floor(next(s) * all.length)], up: 0, free: 1, once: 1 }); }
+    const windy = s.mood === 'windy', n = (has(s, 'tray') ? num('tray') : windy ? 6 : HAND) + s.next.draw + (s.turn === 1 ? (has(s, 'pocketmirror') ? num('pocketmirror') : 0) + helped(s, 'screw') : 0); s.next.draw = 0;
+    draw(s, Math.max(1, n), ev); if (windy && s.hand.length > 1) { const [gone] = s.hand.splice(Math.floor(next(s) * s.hand.length), 1); s.used.push(gone); ev.push({ k: 'blown', card: gone }); }
+    for (const f of alive(s)) hook(s, f, 'turn', ev);
+  }
   return ev;
 }
-function canPlay(s, i) { return s.phase === 'play' && !s.over && s.hand[i] && INSTRUMENTS[s.hand[i]].cost <= s.energy; }
-function play(s, i) {
-  if (!canPlay(s, i)) return [];
-  const ev = [], id = s.hand.splice(i, 1)[0], c = INSTRUMENTS[id], f = s.foe;
-  s.energy -= c.cost; s.pile.push(id);
-  if (c.kind === 'attack') {
-    const mult = s.charged ? (s.relic === 'loupes' ? 2.5 : 2) : 1, hits = [];
-    for (let n = 0; n < c.hits && f.hp > 0; n++) hits.push(strike(s, Math.round(hitSize(s, id) * mult), id === 'scaler' ? 2 : 1));
-    ev.push({ k: 'attack', card: id, crit: s.charged, hits }); s.charged = false;
-  } else if (id === 'dam') { s.block += 8; ev.push({ k: 'block', card: id, block: s.block }); }
-  else if (id === 'lido') { f.numb = true; ev.push({ k: 'numb', card: id }); }
-  else if (id === 'abx') { f.dose += dose(s); ev.push({ k: 'dose', card: id, dose: f.dose }); }
-  else { ev.push({ k: 'mirror', card: id }); drawCards(s, 2, ev); }
-  if (s.relic === 'floss' && f.hp > 0) ev.push({ k: 'floss', hit: strike(s, 3) });
+/* a small germ under a quarter health, and an answer you were sure of */
+function befriend(s, ev) {
+  const f = alive(s).find(f => GERM.of(f.id).role === 'small' && f.hp < f.max / 4); if (!f) return;
+  f.down = true; if (!s.friends.includes(f.id)) s.friends.push(f.id); ev.push({ k: 'friend', foe: s.foes.indexOf(f), id: f.id }); for (const o of alive(s)) hook(s, o, 'friend', ev);
+}
+function cost(s, c) {
+  const d = def(c); let n = d.cost; if (c.free) return 0;
+  if (d.kind === 'set') { if (s.keep.etch) return 0; n += alive(s).filter(f => f.id === 'lacework' && f.x.web).length ? 1 : 0; }
+  if (s.kit === 'hygienist' && s.t.played === 2) return 0;
+  if (d.family === 'handpiece' && !s.t.handpiece) n -= sets(s, 'steady').length;
+  if (d.family === 'medicine' && s.f.med && !s.t.medicine) n = 0;
+  return Math.max(0, n - s.f.less - (s.f.free && n < 2 ? n : 0));
+}
+/* Toffee's: the other one it's stuck to, still in hand */
+const twin = (s, c) => s.stuck && s.stuck.includes(c.u) && s.foes.some(f => f.id === 'toffee' && !f.down) ? s.hand.find(x => x.u !== c.u && s.stuck.includes(x.u)) : null;
+function canPlay(s, i) {
+  const c = s.hand[i]; if (s.phase !== 'play' || s.over || s.choose || !c) return false; const t = twin(s, c); return cost(s, c) + (t ? def(t).cost : 0) <= s.energy;
+}
+function play(s, i, target) {
+  if (!canPlay(s, i)) return []; if (Number.isInteger(target) && s.foes[target] && !s.foes[target].down) s.target = target;
+  const ev = [], c = s.hand[i], t = twin(s, c); s.stuck = null; one(s, c, ev); if (t && !s.over && !s.choose && s.hand.includes(t)) one(s, t, ev, true); return ev;
+}
+function one(s, c, ev, stuck) {
+  const d = def(c), n = stuck ? Math.min(s.energy, d.cost) : cost(s, c); s.hand.splice(s.hand.indexOf(c), 1);
+  if (!stuck) { if (s.f.less && d.cost && !c.free) s.f.less = Math.max(0, s.f.less - d.cost); else if (s.f.free && d.cost === 1 && !c.free) s.f.free--; }
+  if (d.kind === 'set' && d.cost && !c.free) s.keep.etch = 0; s.energy -= n;
+  s.t.played++; if (!s.t.families.includes(d.family)) s.t.families.push(d.family); if (d.family === 'medicine') s.t.medicine++;
+  const twice = s.t.played === 1 && d.kind !== 'set' && (has(s, 'second') || (s.mood === 'echo' && !s.f.echo)); s.f.echo = 1;
+  apply(s, c, ev); if (twice && !s.over && !s.choose) apply(s, c, ev);
+  s.f.uses[c.u] = (s.f.uses[c.u] || 0) + 1; s.tally[c.u] = (s.tally[c.u] || 0) + 1;
+  if (d.kind !== 'set' && !d.once && !c.brief && !c.once && !(twice && has(s, 'second'))) (d.back ? s.f.back || (s.f.back = []) : s.used).push(c);
+  if (d.kind !== 'set' && c.id !== 'bridge') s.last = { u: c.u, id: c.id, up: c.up };
+  if (!s.over) {
+    for (const f of alive(s)) hook(s, f, 'played', ev, c.id && d);
+    if (d.family === 'scaling' && has(s, 'bib')) guard(s, num('bib'), ev, 'bib');
+    if (has(s, 'razor') && aim(s)) wound(s, aim(s), num('razor'), ev, { k: 'floss' });
+    if (s.t.played % 3 === 0) for (const q of sets(s, 'quick')) if (aim(s)) wound(s, aim(s), def(q).n, ev, { family: 'scaling' });
+  }
   check(s, ev);
+}
+function apply(s, c, ev) { const d = def(c); for (const fx of d.fx) { if (!alive(s).length) break; V[fx[0]](s, c, d, fx, ev, F); } if (s.charged && !attacks(d) && spends(d)) s.charged = 0; }
+/* the pick an Explorer, a Veneer or an Impression asked for. k: which of s.choose.from */
+function choose(s, k) {
+  const q = s.choose; if (!q || !q.from[k]) return []; const c = q.from[k], ev = []; s.choose = null;
+  if (q.why === 'look') { s.draw.splice(s.draw.findIndex(x => x.u === c.u), 1); if (s.hand.length < limit(s)) s.hand.push(c); else s.used.push(c); ev.push({ k: 'draw', cards: [c] }); }
+  else if (s.hand.length < limit(s)) { const got = q.why === 'copy' ? { u: uid(s), id: c.id, up: c.up, free: 1, ...(has(s, 'twin') ? {} : { brief: 1 }) } : c; s.hand.push(got); ev.push({ k: 'draw', cards: [got] }); }
   return ev;
 }
-const dose = s => 6 + (s.rooms.includes('pharmacy') ? 3 : 0);
 function endTurn(s) {
-  if (s.phase !== 'play' || s.over) return [];
-  const ev = [], f = s.foe;
-  s.pile.push(...s.hand.splice(0)); ev.push({ k: 'discard' });
-  if (f.dose > 0) {
-    const hit = { tar: 0, dmg: Math.min(f.hp, f.tartar > 0 ? Math.ceil(f.dose / 2) : f.dose) };
-    f.hp -= hit.dmg; hit.hp = f.hp; hit.tartar = f.tartar; f.dose = Math.max(0, f.dose - 2);
-    ev.push({ k: 'tick', hit, dose: f.dose });
+  if (s.phase !== 'play' || s.over) return []; const ev = []; s.choose = null;      // a pick never made is a pick passed up
+  // what stays in hand: brief ones go for good, then the dearest you were allowed to keep
+  let hold = s.keep.hold + (has(s, 'sticky') ? num('sticky') : 0); const stay = [], left = s.hand.splice(0).filter(c => !c.brief).map(c => c.free ? { ...c, free: 0 } : c);
+  left.sort((a, b) => def(b).cost - def(a).cost).forEach(c => (hold-- > 0 ? stay : s.used).push(c)); ev.push({ k: 'discard' });
+  for (const h of sets(s, 'homecare')) guard(s, 2 + s.energy * def(h).n, ev, 'homecare');
+  s.pile.push(...s.used.splice(0));
+  for (const f of alive(s)) if (f.dose > 0) {
+    const n = Math.min(f.hp, f.tartar > 0 ? Math.ceil(f.dose / 2) : f.dose), hit = { foe: s.foes.indexOf(f), tar: 0, dmg: n }; f.hp -= n; s.dealing += n; hit.hp = f.hp; hit.tartar = f.tartar;
+    f.dose = Math.max(0, f.dose - (has(s, 'poison') ? num('poison') : 2)); ev.push({ k: 'tick', foe: hit.foe, hit, dose: f.dose }); fallen(s, f, ev, 'medicine');
   }
+  if (s.region === 'enamel' && s.block && !sets(s, 'sealant').length) s.block = Math.max(0, s.block - 2);
+  for (const f of alive(s)) if (!f.down) hook(s, f, 'end', ev);
   if (!check(s, ev)) {
-    const m = intent(s), hits = [];
-    for (let n = 0; n < m.hits && s.hp > 0; n++) {
-      const b = Math.min(s.block, m.dmg); s.block -= b;
-      const d = Math.min(s.hp, m.dmg - b); s.hp -= d; hits.push({ blocked: b, dmg: d, hp: s.hp, block: s.block });
-    }
-    if (m.tartar) f.tartar += m.tartar;
-    ev.push({ k: 'foe', move: m, hits, tartar: f.tartar });
-    f.numb = false; f.move++;
+    for (const f of alive(s)) { if (s.hp <= 0 || f.down) break; act(s, f, ev); }
     check(s, ev);
   }
-  if (!s.over) { s.block = 0; s.exposed = false; s.charged = false; s.energy = 0; s.turn++; s.phase = 'question'; ev.push({ k: 'turn', turn: s.turn }); }
-  return ev;
+  if (s.over) return ev;
+  for (const f of alive(s)) { f.loose = false; if (s.turn >= LATE) f.anger += 2; }
+  const keep = has(s, 'glass') || s.keep.linger ? s.block : s.kit === 'guardian' ? Math.floor(s.block / 2) : 0; s.block = keep;
+  s.keep = { ...s.keep, bond: 0, linger: 0, thorns: 0, guard: 0, hold: 0 }; if (!has(s, 'stars')) s.charged = 0; s.energy = 0; s.exposed = Math.max(0, s.exposed - 1); s.stuck = null; s.dealt = s.dealing; s.t = fresh(); s.turn++; s.phase = 'question';
+  s.hand = stay; if (s.f.back) { s.hand.push(...s.f.back); s.f.back = null; } while (s.hand.length > limit(s)) s.used.push(s.hand.pop());
+  ev.push({ k: 'turn', turn: s.turn }); begin(s, ev); check(s, ev); return ev;
 }
+/* the start of a turn, before its question */
+function begin(s, ev) {
+  for (const c of s.sets) { if (c.id === 'sealant') guard(s, def(c).n, ev, 'sealant'); if (has(s, 'living')) s.block += num('living'); }
+  for (const c of sets(s, 'drip')) { const f = aim(s); if (f) { f.dose += def(c).n + (f.dose ? 0 : start(s)); ev.push({ k: 'dose', card: 'drip', foe: s.foes.indexOf(f), dose: f.dose }); } }
+  const third = s.turn % 3 === 0; guard0(s, helped(s, 'gingi', third), ev); if (third) heal(s, helped(s, 'highlow'), ev);
+  if (alive(s).some((f, i) => intent(s, 0, s.foes.indexOf(f)).big)) guard0(s, helped(s, 'overbite'), ev);
+  if (s.region === 'papilla' && third && aim(s)) { const k = (s.turn / 3) % 3; ev.push({ k: 'mushroom', what: ['block', 'heal', 'dose'][k] }); if (k === 1) heal(s, 5, ev); else if (k === 2) alive(s).forEach(f => { f.dose += 4; }); else guard(s, 6, ev, 'mushroom'); }
+}
+const guard0 = (s, n, ev) => { if (n) guard(s, n, ev, 'helper'); };
+/* a germ takes its turn */
+function act(s, f, ev) {
+  const i = s.foes.indexOf(f), m = intent(s, 0, i), hits = []; if (s.region === 'redline' && s.turn % 3 === 0 && m.dmg) m.dmg += 1; let stopped = 0;
+  for (let n = 0; n < m.hits && s.hp > 0; n++) {
+    let d = m.dmg;
+    if (!s.t.struck && sets(s, 'crown').length) d = Math.ceil(d / 2); s.t.struck = 1;
+    if (!s.f.hurt && has(s, 'duck')) d = Math.ceil(d * num('duck')); if (!s.f.hurt) d = Math.max(0, d - helped(s, 'trep')); s.f.hurt = 1;
+    if (!s.f.slip && d && d <= helped(s, 'bats')) { s.f.slip = 1; d = 0; }
+    const b = Math.min(s.block, d); s.block -= b; stopped += b; d -= b; const took = Math.min(s.hp, d); s.hp -= took; hits.push({ blocked: b, dmg: took, hp: s.hp, block: s.block }); stand(s, ev);
+  }
+  if (m.tartar) (m.share ? alive(s) : [f]).forEach(o => { o.tartar += m.tartar; });
+  ev.push({ k: 'foe', foe: i, move: m, hits, tartar: f.tartar }); if (f === alive(s)[0] && s.exposed) s.exposed = s.depth >= 8 ? s.exposed : 0; f.last = m; f.move++; f.numb = Math.max(0, f.numb - 1);
+  if (s.keep.thorns && stopped) wound(s, f, Math.min(stopped, s.keep.thorns), ev, { family: 'prevention' }); const zap = helped(s, 'wisp'); if (zap && hits.some(h => h.dmg)) wound(s, f, zap, ev);
+  if (stopped && !f.down) hook(s, f, 'blocked', ev, stopped); if (s.hp > 0 && !f.down) hook(s, f, 'after', ev);
+}
+
+/* ---------- for the page ---------- */
+/* an instrument's words with its numbers as they'd be if it were played now */
+function words(s, c, mark = x => x) {
+  const d = def(c), hit = d.fx.find(x => x[0] === 'hit'), dose = d.fx.find(x => x[0] === 'dose'), f = aim(s); let dmg = 0;
+  if (hit) { dmg = size(s, { ...c, waiting: 1 }, d, hit, F) * (s.charged ? charge(s) : 1); if (has(s, 'perfect') && !s.block) dmg *= num('perfect'); if (f && f.loose) dmg *= 1.5; }
+  // Charged doubles a Block or a heal too, so the words say so before it's played
+  const text = s.charged && !hit && spends(d) ? d.text.replace(/\b(Block|Heal) (\d+)/, (_, w, n) => `${w} ${mark(Math.round(n * charge(s)))}`) : d.text;
+  return text.replace('{d}', mark(Math.round(dmg))).replace('{m}', dose && f ? mark(twice(s, c, d, V.much(s, d, dose, f, F), F)) : '');
+}
+const PAY = { right: 25, run: 10, stop: 20, boss: 100 };
+/* what one fight on its own pays (the first night, before the path) */
 function pay(s) {
-  const lines = [[`${s.right} right ${s.right === 1 ? 'answer' : 'answers'}`, s.right * 30]];
-  if (s.best >= 3) lines.push([`Best run of ${s.best}`, s.best * 10]);
-  if (s.over === 'win') lines.push(['Pocket cleared', 80]);
+  const lines = [[`${s.right} right ${s.right === 1 ? 'answer' : 'answers'}`, s.right * PAY.right]];
+  if (s.best >= 3) lines.push([`Best run of ${s.best}`, s.best * PAY.run]);
+  if (s.over === 'win') lines.push(['Pocket cleared', PAY.boss]);
   return { lines, total: lines.reduce((n, l) => n + l[1], 0) };
 }
-module.exports = { create, intent, answer, canPlay, play, endTurn, pay, hitSize, dose };
+const F = { create, answer, canPlay, play, choose, endTurn, intent, sees, cost, words, spends, pay, PAY, def, has, num, room, sets, alive, aim, run, charge, limit, start, uid, helped, hook, after, draw, guard, heal, sting, broke, wound, apply, join, count };
+module.exports = F;
 });
 /* ---- ui/hand.js ---- */
 def("ui/hand.js", function(module, require){
 /* The instruments in Timmy's hand, the energy left, and End turn. */
 'use strict';
-const { esc } = require("ui/kit.js"), { INSTRUMENTS } = require("data/instruments.js"), rules = require("rules/fight.js");
+const { esc } = require("ui/kit.js"), rules = require("rules/fight.js");
 module.exports = function hand(page, art, sound, onPlay) {
   let dealt = 0;
   function draw(S) {
-    const el = page.$('hand'), mult = S.charged ? (S.relic === 'loupes' ? 2.5 : 2) : 1, m = rules.dose(S), at = [...el.children].indexOf(document.activeElement);
+    const el = page.$('hand'), at = [...el.children].indexOf(document.activeElement);
     el.style.setProperty('--n', S.hand.length > 6 ? 4 : 3);
-    el.innerHTML = S.hand.map((id, i) => {
-      const c = INSTRUMENTS[id], d = c.dmg ? Math.round(rules.hitSize(S, id) * mult) : 0;
-      return `<button type="button" class="dp-card dp-${c.kind} ${S.charged && c.kind === 'attack' ? 'dp-hot' : ''}" data-i="${i}" ${rules.canPlay(S, i) ? '' : 'disabled'} style="${i >= dealt ? `animation-delay:${(i - dealt) * 60}ms` : 'animation:none'}" aria-label="${esc(c.name)}, costs ${c.cost}. ${esc(c.text.replace('{d}', d).replace('{m}', m))}"><span class="dp-cost">${c.cost}</span><div class="dp-art"><img src="${art[id]}" alt=""></div><b>${esc(c.name)}</b><span>${esc(c.text).replace('{d}', `<em>${d}</em>`).replace('{m}', `<em>${m}</em>`)}</span></button>`;
+    el.innerHTML = S.hand.map((held, i) => {
+      const id = held.id, c = rules.def(held), n = rules.cost(S, held);
+      return `<button type="button" class="dp-card dp-${c.kind} ${S.charged && rules.spends(c) ? 'dp-hot' : ''}" data-i="${i}" ${rules.canPlay(S, i) ? '' : 'disabled'} style="${i >= dealt ? `animation-delay:${(i - dealt) * 60}ms` : 'animation:none'}" aria-label="${esc(c.name)}, costs ${n}. ${esc(rules.words(S, held))}"><span class="dp-cost">${n}</span><div class="dp-art"><img src="${art[id]}" alt=""></div><b>${esc(c.name)}</b><span>${rules.words(S, held, x => `<em>${x}</em>`)}</span></button>`;
     }).join('');
     for (let i = dealt; i < S.hand.length; i++) sound.play('deal', 0, (i - dealt) * .06); dealt = S.hand.length;
     [...el.children].forEach(b => { b.onclick = () => onPlay(+b.dataset.i); });
@@ -816,24 +1401,14 @@ module.exports = function hand(page, art, sound, onPlay) {
   return { draw, deal(S) { dealt = 0; draw(S); }, played(S) { dealt = Math.max(0, S.hand.length - 1); } };
 };
 });
-/* ---- data/charms.js ---- */
-def("data/charms.js", function(module, require){
-/* What Timmy can bring along for a whole fight. */
-'use strict';
-module.exports = {
-  loupes: { name: 'Loupes', text: 'Charged hits deal 2.5 times damage, not double.' },
-  light: { name: 'Curing light', text: 'Every third right answer in a row fires a beam for 20.' },
-  floss: { name: 'Razor floss', text: 'Every instrument you play also cuts for 3.' },
-};
-});
 /* ---- data/rooms.js ---- */
 def("data/rooms.js", function(module, require){
 /* What the practice can add, and what each room does for Timmy. */
 'use strict';
 module.exports = {
-  steri: { name: 'Sterilization room', cost: 200, text: 'Start every fight with 12 block.' },
+  steri: { name: 'Sterilization room', cost: 200, text: 'Start every fight with Block 3.' },
   xray: { name: 'X-ray room', cost: 200, text: 'See its next two moves, not just one.' },
-  pharmacy: { name: 'Pharmacy', cost: 200, text: 'Antibiotics start 3 stronger, and you carry one more.' },
+  pharmacy: { name: 'Pharmacy', cost: 200, text: 'The first antibiotic on a germ starts 1 stronger.' },
 };
 });
 /* ---- ui/screens.js ---- */
@@ -841,19 +1416,20 @@ def("ui/screens.js", function(module, require){
 /* The sheets between fights: the patient at the door, the pay, and the practice. */
 'use strict';
 const { esc } = require("ui/kit.js"), CHARMS = require("data/charms.js"), ROOMS = require("data/rooms.js");
+const DOOR = ['loupes', 'razor', 'beam'];      // the charms with a picture so far; all forty come with the night (DP-05)
 
 function door(page, art, save, { onPick, onPractice }) {
   const first = !save.fights;
   const p = page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-logo"><span>Deep</span> <span>Pocket</span></h1><p class="dp-lead">A patient came in with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.</p>'
     : `<h1 class="dp-h">Patient ${save.level}</h1><p class="dp-lead">Another deep pocket${save.level > 1 ? ', and this one is tougher' : ''}.${save.rooms.length ? ` Your practice helps: ${esc(save.rooms.map(r => ROOMS[r].name.toLowerCase()).join(', '))}.` : ''}</p>`}
-    <h2 class="dp-stem dp-ask">Pick one thing to bring</h2><div class="dp-cards3">${Object.entries(CHARMS).map(([k, r]) => `<button type="button" class="dp-big" data-charm="${k}"><div class="dp-pic"><img src="${art[k]}" alt=""></div><div><b>${esc(r.name)}</b><span>${esc(r.text)}</span></div></button>`).join('')}</div></div>${save.wins || save.money ? '<button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button>' : ''}`, first ? 'Deep Pocket' : 'Next patient');
+    <h2 class="dp-stem dp-ask">Pick one thing to bring</h2><div class="dp-cards3">${DOOR.map(k => [k, CHARMS[k]]).map(([k, r]) => `<button type="button" class="dp-big" data-charm="${k}"><div class="dp-pic"><img src="${art[k]}" alt=""></div><div><b>${esc(r.name)}</b><span>${esc(r.text)}</span></div></button>`).join('')}</div></div>${save.wins || save.money ? '<button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button>' : ''}`, first ? 'Deep Pocket' : 'Next patient');
   p.querySelectorAll('[data-charm]').forEach(b => { b.onclick = () => onPick(b.dataset.charm); }); if (page.$('toPrac')) page.$('toPrac').onclick = onPractice;
 }
 
 /* missed: the questions missed in this fight; their cues are the hub's own */
 function pay(page, sound, { S, lines, total, missed, to, onDone }) {
   const win = S.over === 'win', cues = missed.filter(q => q.cue);
-  page.sheet(`<div class="dp-body"><h2>${win ? 'The gums feel better' : 'Timmy needs a nap'}</h2><p class="dp-lead">${win ? `Cleared in ${S.turn} ${S.turn === 1 ? 'turn' : 'turns'} with ${S.hp} health left. Biggest hit: ${S.biggest}.` : `It had ${S.foe.hp} health left. You keep everything your answers earned.`}</p>
+  page.sheet(`<div class="dp-body"><h2>${win ? 'The gums feel better' : 'Timmy needs a nap'}</h2><p class="dp-lead">${win ? `Cleared in ${S.turn} ${S.turn === 1 ? 'turn' : 'turns'} with ${S.hp} health left. Biggest hit: ${S.biggest}.` : `It had ${S.foes[0].hp} health left. You keep everything your answers earned.`}</p>
     <div class="dp-pay">${lines.map(l => `<div><span>${esc(l[0])}</span><span>$${l[1]}</span></div>`).join('')}<div class="dp-sum"><span>Earned</span><span id="dp-sum" aria-label="$${total}">$0</span></div></div>
     ${cues.length ? `<div class="dp-miss"><b>Worth remembering</b>${cues.map(q => `<p>${esc(q.cue)}</p>`).join('')}</div>` : ''}</div><div class="dp-foot"><button type="button" class="dp-go" id="dp-on">${esc(to)}</button></div>`, win ? 'Pocket cleared' : 'The end of the fight');
   page.$('on').onclick = onDone;
@@ -1053,7 +1629,7 @@ def("main.js", function(module, require){
 const world = require("world/index.js"), player = require("sound/player.js"), openPage = require("ui/page.js");
 const sheet = require("ui/question.js"), hands = require("ui/hand.js"), screens = require("ui/screens.js"), { icon } = require("ui/kit.js");
 const rules = require("rules/fight.js"), queue = require("learn/queue.js"), bankOf = require("learn/bank.js"), saves = require("save.js");
-const { TOOL_ART } = require("data/instruments.js"), GERMS = require("data/germs.js"), ROOMS = require("data/rooms.js"), { unitsOf, gaps } = require("data/regions.js");
+const { TOOL_ART } = require("data/instruments.js"), ROOMS = require("data/rooms.js"), { unitsOf, gaps } = require("data/regions.js");
 const ID = 'deep-pocket', REGION = 'gumwood';
 
 /* root: the hub's arcade stage. url(file): a file next to this one. Returns { close, phase } */
@@ -1076,12 +1652,12 @@ module.exports = function open(root, engine, url) {
   }
   function nextQuestion() {
     readPlan(); const ctx = context();
-    cur = (S.foe.raged && queue.comeback(night, ctx)) || queue.next(night, ctx);
+    cur = (S.foes[0].raged && queue.comeback(night, ctx)) || queue.next(night, ctx);
     if (!cur) return stuck('There are no questions to ask yet. Come back once the bank has loaded.');
     queue.asked(night, cur); intent(); page.hud(show, S); sound.play('tap');
     sheetUp = sheet.ask(page, engine, { q: cur.q, comeback: cur.comeback, onPick: () => sound.play('pick'), onLock: lock });
     setPhase('question'); since = performance.now(); if (closed) return;
-    const m = rules.intent(S); page.say(`${GERMS[S.foe.id].name} is about to use ${m.name}: ${m.hits > 1 ? m.hits + ' hits of ' : ''}${m.dmg} damage.`);
+    const m = rules.intent(S); page.say(`${S.foes[0].name} is about to use ${m.name}: ${m.hits > 1 ? m.hits + ' hits of ' : ''}${m.dmg} damage.`);
   }
   async function lock(sure, pick, shown) {
     if (phase !== 'question' || !cur) return; setPhase('verdict');
@@ -1090,8 +1666,8 @@ module.exports = function open(root, engine, url) {
     if (window.shDrill) window.shDrill.mark(q.id, ok);
     queue.answered(night, cur, ok); if (!ok && !missed.includes(q)) missed.push(q);
     const ev = rules.answer(S, ok, sure, { comeback, rushed }), over = !!S.over; settle();
-    const big = S.relic === 'loupes' ? '2.5 times' : 'double';
-    const [head, sub] = ok ? [comeback ? 'Got it this time!' : S.streak > 2 ? `Right! ${S.streak} in a row` : 'Right!', `${S.energy} energy${S.charged ? `, and your next hit does ${big} damage` : ''}${S.hp > before ? `. Healed ${S.hp - before}` : ''}.${rushed && sure ? ' That was too quick to charge.' : ''}`]
+    const big = rules.charge(S) > 2 ? `${rules.charge(S)} times as much` : 'double';
+    const [head, sub] = ok ? [comeback ? 'Got it this time!' : S.streak > 2 ? `Right! ${S.streak} in a row` : 'Right!', `${S.energy} energy${S.charged ? `, and your next instrument does ${big}` : ''}${S.hp > before ? `. Healed ${S.hp - before}` : ''}.${rushed && sure ? ' That was too quick to charge.' : ''}`]
       : ['Not this time', sure ? '1 energy, and you’re exposed: its next attack does double.' : '1 energy.'];
     $('intent').hidden = true; sheet.tell(page, engine, { q, pick, shown, ok, sure, head, sub, onDone: turn }); page.hud(show, S);
     if (ok) { sound.play('right', S.streak); W.cheer(S.streak); show.hp = S.hp; if (S.hp > before) page.popup(W.timPos(2.2), `+${S.hp - before}`, 'heal'); } else { sound.play('wrong'); W.flinch(); W.roarSmall(); }
@@ -1099,7 +1675,7 @@ module.exports = function open(root, engine, url) {
   }
 
   /* ---------- acting out what the rules say happened ---------- */
-  function intent() { page.intent(rules.intent(S), S.rooms.includes('xray') ? rules.intent(S, 1) : null, S.foe.numb); }
+  function intent() { page.intent(rules.intent(S), S.rooms.xray ? rules.intent(S, 1) : null, S.foes[0].numb); }
   function foeHit(h, crit, cls) {
     show.foe = h.hp; if (h.tartar !== show.tartar) { show.tartar = h.tartar; W.setPlates(h.tartar, true); sound.play('rock'); }
     if (h.tar) page.popup(W.foePos(3.6), h.tar, 'tar'); if (h.dmg) page.popup(W.foePos(2.9), h.dmg, cls || (crit ? 'crit' : '')); page.jolt('foe'); page.hud(show, S);
@@ -1110,7 +1686,7 @@ module.exports = function open(root, engine, url) {
       else if (e.k === 'block') { sound.play('shield'); show.block = e.block; page.hud(show, S); await W.guard(true); }
       else if (e.k === 'numb') { sound.play('throw'); await W.throwTool('lido', () => { sound.play('numb'); show.numb = true; page.hud(show, S); if (phase === 'play') intent(); }); }
       else if (e.k === 'dose') { sound.play('throw'); await W.throwTool('abx', () => { sound.play('dose'); show.dose = e.dose; W.dose(e.dose); page.hud(show, S); }); }
-      else if (e.k === 'mirror') { sound.play('mirror'); await W.gleam(); }
+      else if (e.k === 'draw') { sound.play('mirror'); await W.gleam(); }
       else if (e.k === 'floss') { sound.play('floss'); W.cut(); foeHit(e.hit); await W.wait(130); }
       else if (e.k === 'beam') { sound.play('beam'); page.shout('Three in a row!', 'gold'); await W.beam(() => foeHit(e.hit, true)); }
       else if (e.k === 'tick') { sound.play('dose'); await W.poison(() => { show.dose = e.dose; W.dose(e.dose); foeHit(e.hit, false, 'dose'); }); }
@@ -1125,7 +1701,7 @@ module.exports = function open(root, engine, url) {
         show.tartar = e.tartar; show.numb = false; show.block = 0; W.block(false); page.hud(show, S);
       }
     }
-    if (events.some(e => e.hits || e.hit || e.k === 'block')) page.say(`${GERMS[S.foe.id].name} has ${show.foe} health${show.tartar ? ` and ${show.tartar} tartar` : ''}. Timmy has ${show.hp}${show.block ? ` and ${show.block} block` : ''}.`);
+    if (events.some(e => e.hits || e.hit || e.k === 'block')) page.say(`${S.foes[0].name} has ${show.foe} health${show.tartar ? ` and ${show.tartar} tartar` : ''}. Timmy has ${show.hp}${show.block ? ` and ${show.block} block` : ''}.`);
   }
 
   /* ---------- a turn ---------- */
@@ -1148,13 +1724,13 @@ module.exports = function open(root, engine, url) {
     S = null; $('hud').hidden = $('intent').hidden = true; W.scene('fight'); W.reset(); W.setPlates(0); W.dose(0);
     screens.door(page, W.art, save, { onPick: begin, onPractice: () => practice() }); setPhase('title');
   }
-  async function begin(relic) {
+  async function begin(charm) {
     if (phase !== 'title') return; sound.start(); sound.play('card'); sound.song('pocket'); $('panel').hidden = true;
-    S = rules.create({ seed: Math.floor(Math.random() * 1e9), relic, rooms: save.rooms, level: save.level }); save.fights++; keep();
+    S = rules.create({ seed: Math.floor(Math.random() * 1e9), charms: [charm], rooms: save.rooms, level: save.level }); save.fights++; keep();
     const A = engine.state.arcade; if (A && A.plays) { A.plays[ID] = (A.plays[ID] || 0) + 1; engine.save(); }
     night = queue.start(); missed = []; paid = null; given = 0; done = false; ready = null; readPlan();
-    show = { hp: S.hp, foe: S.foe.hp, tartar: S.foe.tartar, block: S.block, dose: 0, numb: false, rage: false }; W.dose(0); W.setPlates(0); $('foeName').textContent = GERMS[S.foe.id].name; $('hud').hidden = false; page.hud(show, S);
-    setPhase('act'); page.el.focus(); sound.play('growl', true, 1.1); await W.enter(); W.setPlates(S.foe.tartar); sound.play('rock'); if (S.block) W.block(true); await W.wait(350); nextQuestion();
+    show = { hp: S.hp, foe: S.foes[0].hp, tartar: S.foes[0].tartar, block: S.block, dose: 0, numb: false, rage: false }; W.dose(0); W.setPlates(0); $('foeName').textContent = S.foes[0].name; $('hud').hidden = false; page.hud(show, S);
+    setPhase('act'); page.el.focus(); sound.play('growl', true, 1.1); await W.enter(); W.setPlates(S.foes[0].tartar); sound.play('rock'); if (S.block) W.block(true); await W.wait(350); nextQuestion();
   }
   /* the pay goes in the save the moment the fight is decided, before it's acted out, so closing the page then loses nothing */
   function settle(leaving) {

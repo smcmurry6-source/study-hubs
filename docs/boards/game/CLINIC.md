@@ -35,22 +35,22 @@ Every room changes the night in one way you can feel.
 | Room | First level | Levels 2 and 3 | Price |
 |---|---|---|---|
 | Waiting room, Operatory | (yours) | More patients a day, a nicer clinic | |
-| Sterilization | Start every fight with Block 8 | 12, 16 | $200 |
+| Sterilization | Start every fight with Block 3 | 4, 5 | $200 |
 | Hygiene bay | Scaling does 1 more | Offered more often; one free upgrade a night | $300 |
 | X-ray room | See the next two moves of tough germs | Of all germs; of the boss | $450 |
-| Pharmacy | Dose starts 2 higher | 3; one free Medicine a night | $600 |
-| Break room | Rest: start with 4 more health | 8, 12 | $800 |
+| Pharmacy | Dose starts 1 higher | One free Medicine a night; 2 higher | $600 |
+| Break room | Rest: start with 1 more health | 2, 3 | $800 |
 | Second operatory | A third patient each day | A fourth; cases pay 25% more | $1,000 |
 | Library | Read a section of the notes first, and its unit's right answers pay $5 more tonight | $8; two units | $1,250 |
-| Dental lab | Upgrade one instrument before you go | Two; choose from three starting instruments | $1,500 |
+| Dental lab | Choose one more instrument, of three, before you go | Upgrade one too; choose of five | $1,500 |
 | Terrarium | Your helper grows faster | Bring a second helper as a spare; they meet and play | $1,800 |
 | Kids' corner | One reroll of an instrument choice each night | Two, three | $2,100 |
 | Surgery suite | Bosses drop one more charm to choose from | Two; keep one for the next night | $2,500 |
 | Garden | One more encounter on every path | Rarer ones; choose between two | $3,000 |
 
 Level 2 costs twice the first price and level 3 three and a half times. All twelve come to about $100,000: something new
-nearly every night at first, and about 130 days of steady play to finish. Rooms make a night richer; they add at most about 8 points
-to the win rate at the same accuracy (the simulator checks), so a new player isn't far behind.
+nearly every night at first, and about 130 days of steady play to finish. Rooms make a night richer; all of them at the first level add about 8 points
+to the win rate at the same accuracy (DP-02 cut the numbers to get there; at the third level they add about 13, more than planned: [RULES.md](RULES.md)), so a new player isn't far behind.
 
 ## Decorating
 

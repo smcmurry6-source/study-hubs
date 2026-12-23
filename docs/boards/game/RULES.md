@@ -1,7 +1,7 @@
 # The night: rules of play
 
-Numbers are starting points for the simulator (`sim.js`, TECH.md). The shape of the rules is the decision; the numbers are
-tuned until the targets at the end hold.
+The shape of the rules is the decision; the numbers are tuned with the simulator (`node tools/pocket/sim.js`) against the targets at
+the end. The numbers here are the ones in `src/boards/pocket/data/` since DP-02 (2026-12-23). That folder is their home: change them there.
 
 ## A turn
 
@@ -9,13 +9,14 @@ tuned until the targets at the end hold.
 
    | | Right | Wrong |
    |---|---|---|
-   | **I'm sure** | 3 energy, heal 3, **Charged** | 1 energy, **Exposed** |
-   | **Not sure** | 3 energy, heal 3 | 1 energy |
+   | **I'm sure** | 3 energy, heal 8, **Charged** | 1 energy, **Exposed** |
+   | **Not sure** | 3 energy, heal 1 | 1 energy |
 
    Each right answer in a row adds 1 to every hit, up to 4. A miss starts the run again. After the verdict you see the
    explanation, then continue when you're ready. No clock, ever.
 2. **Your instruments.** Draw 5. Play what your energy allows. Unplayed ones are put back.
-3. **Their move.** Every germ shows what it is about to do, before you answer.
+3. **Their move.** Every germ shows what it is about to do, before you answer. From the end of the seventh turn, every germ hits 2 harder
+   each turn, so a long fight ends. Instruments you play come back once the bag is empty, never in the same turn.
 
 A question you miss comes back later the same night, as a different question on the same concept when the bank has one. Get
 it right for a **comeback**: 1 extra energy, and you're Charged.
@@ -28,7 +29,7 @@ The only special words in the game. Tapping one anywhere explains it.
 |---|---|
 | **Block** | Stops that much damage this turn |
 | **Tartar** | A germ's armor. It has to be broken first |
-| **Charged** | Your next instrument does double |
+| **Charged** | Your next instrument with a number does double: damage, Block, Dose or healing |
 | **Exposed** | Its next attack does double |
 | **Numb** | Its next attack does half |
 | **Dose** | Damage at the end of each turn. Fades by 2. Half through tartar |
@@ -48,10 +49,12 @@ Six stops, two or three ways to go at each fork, and you can see the whole path 
 | **Encounter** | A short scene with a choice (40 at launch, five a region). Some ask a question | 0 to 1 |
 | **Boss** | Each region's own | 5 to 6 |
 
-A night is always 2 or 3 fights, 2 or 3 quiet stops, then the boss: 14 to 18 questions. Timmy starts with 60 health and
+A night is always 2 or 3 fights, 2 or 3 quiet stops, then the boss: about 16 questions, and 14 to 18 in a bit over half of cleared nights. The boss has a little
+more health after a quick way down, and less after a long one. A region's first two nights end with its tough germ, grown to a boss's size. Timmy starts with 60 health and
 carries it from stop to stop.
 
-**The one money decision:** the peddler takes the money you earned *tonight*. Spend it on the run, or take it home.
+**The one money decision:** the peddler takes the money you earned *tonight*. Spend it on the run, or take it home. An instrument is $50, a
+charm $120, a rare one $180, and taking one away $40.
 
 **Losing** is Timmy getting sleepy and floating home. You keep everything your right answers earned, and see the one or two
 facts most worth remembering. The next night on that patient starts with one free charm to choose.
@@ -66,86 +69,86 @@ hub's own checked facts.
 
 | Name | Cost | Does |
 |---|---|---|
-| Scaler ★ | 1 | 6 damage. Double against tartar |
-| Curette | 1 | 5 damage. Draw 1 |
-| Sickle | 1 | 8 damage. 6 more if you broke tartar this turn |
-| Ultrasonic | 2 | 4 damage three times, to every germ |
-| Explorer | 0 | Look at your next 3 instruments. Take 1 |
-| Perio probe | 0 | Make it Loose |
-| Root planing | 2 | Break all its tartar. Half of that as damage |
-| Gracey set | 1 | Add two free Curettes to your hand for this turn |
-| Air polisher | 1 | 3 damage for each instrument you've played this turn |
-| Quick hands | 1 | Set. Every third instrument each turn does 8 damage |
-| Hoe | 1 | 4 damage. Next turn, draw 1 more |
-| Debridement | 3 | 5 damage for each instrument in your hand, then discard them |
+| Scaler ★ | 1 | Deal 6. Double against tartar. |
+| Curette | 1 | Deal 7. Draw 1. |
+| Sickle | 1 | Deal 8. 6 more if you broke tartar this turn. |
+| Ultrasonic | 2 | Deal 4 to every germ, three times. |
+| Explorer | 0 | Look at your next 3 instruments. Take 1. |
+| Perio probe | 0 | Make it Loose. |
+| Root planing | 2 | Deal 6, then break all its tartar. Half of that as damage. |
+| Gracey set | 1 | Add two free Curettes to your hand for this turn. |
+| Air polisher | 1 | Deal damage: 3 for each instrument you’ve played this turn. |
+| Quick hands | 1 | Set. Every third instrument each turn does 8 damage. |
+| Hoe | 1 | Deal 6. Next turn, draw 1 more. |
+| Debridement | 3 | Deal damage: 7 for each instrument in your hand. Then discard them. |
 
 **Handpiece.** Many hits. Loves long runs of right answers.
 
 | Name | Cost | Does |
 |---|---|---|
-| Handpiece ★ | 2 | 3 damage five times |
-| Round bur | 1 | 4 damage twice |
-| Diamond bur | 2 | 14 damage. Counts your run of right answers twice |
-| Finishing bur | 1 | 2 damage three times. 1 more each time you play it tonight |
-| Water spray | 1 | Your next handpiece hits 2 more times |
-| High speed | 3 | 4 damage seven times |
-| Hand file | 1 | 5 damage. 3 more each time you play it this fight |
-| Rotary files | 2 | 4 damage for each right answer in a row, up to 8 |
-| Steady hand | 1 | Set. Your first handpiece each turn costs 1 less |
-| Implant motor | 3 | 26 damage. If it finishes a germ, 2 more health for good tonight |
-| Slow speed | 1 | 3 damage twice. Charged doesn't run out on this one |
-| Carbide | 2 | 5 damage three times. Ignores tartar |
+| Handpiece ★ | 2 | Deal 3, five times. |
+| Round bur | 1 | Deal 4, twice. |
+| Diamond bur | 2 | Deal 18. Counts your run of right answers twice. |
+| Finishing bur | 1 | Deal 2, three times. 1 more each time you play it tonight. |
+| Water spray | 1 | Your next handpiece hits 2 more times. Draw 1. |
+| High speed | 3 | Deal 4, seven times. |
+| Hand file | 1 | Deal 7. 3 more each time you play it this fight. |
+| Rotary files | 2 | Deal damage: 8, and 4 for each right answer in a row, up to 8. |
+| Steady hand | 1 | Set. Your first handpiece each turn costs 1 less. |
+| Implant motor | 3 | Deal 26. If it finishes a germ, 2 more health for good tonight. |
+| Slow speed | 1 | Deal 3, twice. Charged doesn’t run out on this one. |
+| Carbide | 2 | Deal 5, three times. Ignores tartar. |
 
 **Medicine.** Slow, sure damage, and weaker attacks against you.
 
 | Name | Cost | Does |
 |---|---|---|
-| Lidocaine ★ | 1 | Numb |
-| Antibiotic ★ | 1 | Dose 6. From the third one in a fight, only 3 (germs learn to resist) |
-| Rinse | 1 | Dose 4 to every germ |
-| Articaine | 2 | Numb for two turns |
-| Epinephrine | 1 | 2 more energy next turn |
-| Ibuprofen | 1 | Heal 6. Once a fight |
-| Loading dose | 2 | Double its Dose |
-| Topical gel | 0 | Dose 2. Draw 1 |
-| Drip line | 1 | Set. Dose 2 at the start of each turn |
-| Second opinion | 1 | If it's Numb, damage equal to its Dose |
-| Nitrous | 2 | Every germ is Numb. You draw 1 less next turn |
-| Antifungal | 1 | Dose 5. Dose 10 if it has no tartar |
+| Lidocaine ★ | 1 | Numb it. Its next attack does half. |
+| Antibiotic ★ | 1 | Dose 6. From the third one in a fight, only 3. |
+| Rinse | 1 | Dose 5 to every germ. |
+| Articaine | 2 | Numb it for two turns. Draw 1. |
+| Epinephrine | 1 | 2 more energy next turn. |
+| Ibuprofen | 1 | Heal 6. Once a fight. |
+| Loading dose | 2 | Dose 3, then double its Dose. |
+| Topical gel | 0 | Dose 2. Draw 1. |
+| Drip line | 1 | Set. Dose 2 at the start of each turn. |
+| Second opinion | 1 | Deal 4. If it’s Numb, deal its Dose as well. |
+| Nitrous | 2 | Numb every germ. You draw 1 less next turn. |
+| Antifungal | 1 | Dose 5. Dose 10 if it has no tartar. |
 
 **Prevention.** Block, and turning Block into something.
 
 | Name | Cost | Does |
 |---|---|---|
-| Rubber dam ★ | 1 | Block 8 |
-| Fluoride varnish | 1 | Block 5. Block you don't use stays for one more turn |
-| Sealant | 2 | Set. Block 4 at the start of each turn |
-| Floss | 1 | 4 damage to every germ. Block 4 |
-| Mouthguard | 2 | Block 16 |
-| Bite block | 1 | Block 6. What it blocks hits back |
-| Toothbrush | 0 | Block 3. Draw 1 if you have 3 right in a row |
-| Recall card | 1 | Block 5. Comes back to your hand next turn |
-| Strong enamel | 1 | Damage equal to your Block |
-| Home care | 1 | Set. Energy you don't spend becomes Block 4 each |
-| Night guard | 2 | Block 10. Its next attack is halved again if it's a big one |
-| Checkup | 1 | Remove Exposed. Block 6 |
+| Rubber dam ★ | 1 | Block 8. |
+| Fluoride varnish | 1 | Block 6. Block you don’t use stays for one more turn. |
+| Sealant | 2 | Set. Block 4 at the start of each turn. |
+| Floss | 1 | Deal 4 to every germ. Block 4. |
+| Mouthguard | 2 | Block 16. Draw 1. |
+| Bite block | 1 | Block 6. What it blocks hits back. |
+| Toothbrush | 0 | Block 3. Draw 1 if you have 3 right in a row. |
+| Recall card | 1 | Block 6. Comes back to your hand next turn. |
+| Strong enamel | 1 | Block 3. Then deal your Block. |
+| Home care | 1 | Set. At the end of a turn, Block 2, and 3 more for each energy you didn’t spend. |
+| Night guard | 2 | Block 11. Its next attack is halved again if it’s a big one. |
+| Checkup | 1 | You’re no longer Exposed. Block 6. |
 
 **Restoration.** Instruments that stay, and tricks with your hand.
 
 | Name | Cost | Does |
 |---|---|---|
-| Mouth mirror ★ | 0 | Draw 2 |
-| Curing light | 1 | 6 damage straight through tartar |
-| Etch | 0 | Your next Set instrument is free |
-| Bond | 1 | Block 4. Your next attack does 6 more |
-| Composite | 1 | Set. 1 more damage on every hit |
-| Crown | 2 | Set. The first hit against you each turn does half |
-| Bridge | 2 | Play your last instrument again |
-| Veneer | 1 | Copy an instrument in your hand for this turn |
-| Matrix band | 1 | Keep up to 2 instruments for next turn |
-| Full rehab | 3 | Set. 1 more energy each turn |
-| Impression | 1 | Choose 1 of 3 instruments from any family for this fight |
-| Post and core | 2 | Set. When a Set instrument lands, 6 damage |
+| Mouth mirror ★ | 0 | Draw 2 instruments. |
+| Curing light | 1 | Deal 9 straight through tartar. |
+| Etch | 0 | Your next Set instrument is free. Draw 1. |
+| Bond | 1 | Block 5. Your next attack does 6 more on every hit. |
+| Composite | 1 | Set. 2 more damage on every hit. |
+| Crown | 2 | Set. The first hit against you each turn does half. |
+| Bridge | 2 | Play your last instrument again. |
+| Veneer | 1 | Copy an instrument in your hand for this turn. The copy is free. |
+| Matrix band | 1 | Block 5. Keep up to 2 instruments for next turn. |
+| Full rehab | 3 | Set. 1 more energy each turn. |
+| Impression | 1 | Choose 1 of 3 instruments from any family for this fight. It’s free this turn. |
+| Post and core | 2 | Set. When a Set instrument lands, this one too, deal 8 to every germ. |
 
 **How they arrive.** Twenty-five are there from the first night. The rest are found one or two at a time by clearing regions,
 meeting staff and filling the almanac, so there is something new to try for the first forty nights or so.
@@ -156,29 +159,29 @@ A charm changes a rule for the night. You find two to four a night. Common ones 
 
 | Common (24) | |
 |---|---|
-| Loupes: Charged hits do 2.5 times, not double | Cotton rolls: start each fight with Block 6 |
-| Razor floss: every instrument also does 2 | Coffee thermos: first turn of each fight, 1 more energy |
-| Bib clip: Block 3 whenever you play a Scaling | Lucky molar: heal 1 more for each right answer |
-| Spare bur: handpieces hit once more on turn one | Sticky note: keep 1 instrument each turn |
-| Pocket mirror: draw 1 more on your first turn | Tongue depressor: small germs start Loose |
-| Tiny scale: Dose starts 2 higher | Old textbook: a comeback gives 2 energy, not 1 |
-| Name tag: the peddler charges 20% less | Warm mittens: camps heal 45% |
-| Kazoo: right answers do 2 damage | Appointment card: see its next two moves |
-| Paper crown: 1 damage more while at full health | Tin lunchbox: heal 6 after a tough germ |
-| Bent probe: breaking tartar draws 1 | Glow stars: Charged lasts until you use it |
-| Gum wrapper: Exposed only adds half | Pocket change: 10% more money tonight |
-| Rubber duck: the first hit you take each fight is halved | Sugar-free mints: Numb also makes it Loose |
+| Loupes: Charged hits do 2.5 times damage, not double. | Cotton rolls: Start each fight with Block 6. |
+| Razor floss: Every instrument you play also does 2. | Coffee thermos: 1 more energy on the first turn of each fight. |
+| Bib clip: Block 3 whenever you play a Scaling instrument. | Lucky molar: Heal 1 more for each right answer. |
+| Spare bur: Handpieces hit once more on the first turn of a fight. | Sticky note: Keep 1 instrument each turn. |
+| Pocket mirror: Draw 1 more on your first turn. | Tongue depressor: Small germs start Loose. |
+| Tiny scale: Dose starts 2 higher. | Old textbook: A comeback gives 2 more energy, not 1. |
+| Name tag: The peddler charges 20% less. | Warm mittens: Camps heal 45%. |
+| Kazoo: Right answers do 2 damage. | Appointment card: See its next two moves. |
+| Paper crown: 1 more damage on every hit while you’re at full health. | Tin lunchbox: Heal 6 after a tough germ. |
+| Bent probe: Breaking tartar draws 1. | Glow stars: Charged lasts until you use it. |
+| Gum wrapper: Exposed hits do a quarter less. | Pocket change: 10% more money tonight. |
+| Rubber duck: The first hit you take each fight is halved. | Sugar-free mints: Numb also makes it Loose. |
 
 | Rare (16) | |
 |---|---|
-| Curing beam: every third right answer in a row fires 20 damage | Second chair: the first instrument each turn plays twice, then vanishes for the fight |
-| Golden handpiece: runs of right answers add up to 7, not 4 | Glass heart: Block doesn't go away, but you start with 40 health |
-| Bottomless tray: draw 7, hand limit 10 | Resident's pager: 4 energy when right, 0 when wrong |
-| Living filling: Set instruments also Block 2 each turn | Slow poison: Dose fades by 1, not 2 |
-| Mirror twin: Veneer copies stay for the fight | Bone meal: damage beyond a germ's health hits the next one |
-| Perfect bite: with no Block, attacks do 50% more | Quiet drill: handpieces don't use up Charged until the last hit |
-| Ferryman's coin: once a night, stand up again at 20 health | Two-sided coin: "Not sure" and right gives Block 5 |
-| Collector: 1 damage for every charm you carry | Night owl: the boss starts at 85% health, but shows no moves on turn one |
+| Curing beam: Every third right answer in a row fires a beam for 20. | Second chair: The first instrument each turn plays twice, then is gone for the fight. |
+| Golden handpiece: Runs of right answers add up to 7, not 4. | Glass heart: Block doesn’t go away, but you have 50 health at most. |
+| Bottomless tray: Draw 7 each turn. You can hold 10. | Resident’s pager: 5 energy when you’re right, none when you’re wrong. |
+| Living filling: Each Set instrument also Blocks 2 each turn. | Slow poison: Dose fades by 1, not 2. |
+| Mirror twin: Veneer’s copies stay for the fight. | Bone meal: Damage beyond a germ’s health hits the next one. |
+| Perfect bite: With no Block, your attacks do half again as much. | Quiet drill: Your first handpiece each turn doesn’t use up Charged. |
+| Ferryman’s coin: Once a night, stand up again at 10 health. | Two-sided coin: “Not sure” and right gives Block 5. |
+| Collector: Your first attack each turn does 1 more on every hit for each charm you carry. | Night owl: The boss starts at 85% health, but shows no moves on turn one. |
 
 ## Kits: six ways to start
 
@@ -188,10 +191,10 @@ drawn piece each, so they're cheap to make and easy to tell apart.
 | Kit | Found | Plays like |
 |---|---|---|
 | **Student** | From the start | A little of everything. Built in: the first miss each fight still gives 2 energy |
-| **Hygienist** | Clear Gumwood | Scaling. Built in: the fifth instrument each turn is free |
-| **Prosthodontist** | Clear Bridgeworks | Restoration. Built in: start each fight with a random Set in hand |
+| **Hygienist** | Clear Gumwood | Scaling. Built in: the third instrument each turn is free |
+| **Prosthodontist** | Clear Bridgeworks | Restoration. Built in: start each fight with a random Set in hand, free on the first turn |
 | **Pharmacist** | Clear The Red Line | Medicine. Built in: when a dosed germ falls, its Dose jumps to the next |
-| **Surgeon** | Clear Echo Caverns | Handpiece. 45 health. Built in: "I'm sure" and right is Charged times 2.5 |
+| **Surgeon** | Clear Echo Caverns | Handpiece. 55 health. Built in: "I'm sure" and right is Charged times 3 |
 | **Guardian** | Clear The Night Fair | Prevention. Built in: half your leftover Block stays |
 
 ## Helpers
@@ -204,8 +207,8 @@ together. The 24 are in [WORLD.md](WORLD.md).
 
 From the second visit to a region, tonight's mood is shown on the patient's card. Sixteen at launch.
 
-Fog (moves hidden on turn one) · Payday (half again as much money, germs hit 15% harder) · Sugar rush (everyone has 1 more
-energy, germs too) · Low tide (no peddler, two camps) · Full moon (tough germs everywhere, two charms each) · Tangled roots
+Fog (moves hidden on turn one) · Payday (half again as much money, germs hit 15% harder) · Sugar rush (1 more energy,
+germs hit a third harder) · Low tide (no peddler, two camps) · Full moon (tough germs everywhere, two charms each) · Tangled roots
 (three ways at every fork) · Echo (the first instrument each fight plays twice) · Dry mouth (camps heal less, Block 4 at the
 start of each fight) · Visitors (germs come in pairs, each smaller) · Spring cleaning (one free removal at each camp) ·
 Lantern festival (every encounter pays) · Sleepy (first turn of each fight, germs don't act) · Windy (hand of 6, one is lost
@@ -217,9 +220,9 @@ tartar (tartar everywhere, breaking it heals 3)
 Clear a region's story to open Depths there. Each step adds one line and keeps those before it. Tracked for each kit.
 A Depth pays 8% more money for each step. It never hides or delays a question.
 
-1 germs have 10% more health · 2 tough germs hit harder · 3 start with 52 health · 4 one more fight on the path · 5 bosses
-have a new move · 6 camps heal 20% · 7 germs start with tartar · 8 Exposed lasts two turns · 9 the peddler charges more ·
-10 bosses start angry · 11 a second tough germ on the path · 12 the boss brings a friend
+1 Germs have 25% more health · 2 Tough germs hit a third harder · 3 Start with 45 health · 4 One more fight on the path · 5
+Bosses have a new move · 6 Camps heal 15% · 7 Germs start with 6 more tartar · 8 Exposed lasts two turns · 9 The peddler
+charges a quarter more · 10 Bosses start angry · 11 A second tough germ on the path · 12 The boss brings a friend
 
 ## Money
 
@@ -258,9 +261,28 @@ A sensible but not perfect simulated player, 2,000 nights at each setting.
 And, checked in CI on every rules change:
 
 - **Honesty pays.** For every kit and charm, saying "I'm sure" only when you are is never worse than always or never saying it.
-  Not true yet: in the prototype at 70% right, *never* saying it wins about 83% of fights and honest play about 80%, though in
-  three more turns (`prototype/t/sim2.js`). At 45% honest play wins clearly (52% against 46% and 42%). DP-02 fixes the first.
 - **No dead ends.** Every family can win at Depth 0 with 60% right. No instrument is taken under 5% of the time offered.
 - **No runaway.** No pair of charms wins more than 97% at Depth 6 with 70% right.
 - **Length.** 14 to 18 questions in 90% of nights.
 - **Knowledge beats cleverness.** Going from 55% to 70% right helps more than going from random to sensible play.
+
+### Where they stand (DP-02, 2026-12-23)
+
+4,000 nights each. CI holds them within 2.5 points, which is what chance can do to its 2,000.
+
+| Right answers | A story night | Depth 6 | Depth 12 |
+|---|---|---|---|
+| 40% | 50.8% | 15.1% | 2.9% |
+| 55% | 63.8% | 29.9% | 8.2% |
+| 70% | 81.0% | 53.2% | 21.3% |
+| 85% | 91.2% | 75.7% | 46.2% |
+
+- **Met:** the table, to within a point. Honesty, for all six kits (at 45% right it wins by 8 to 17 points, at 70% by 1.6 to 8) and every
+  charm. Each family alone clears 59 to 73%. The least-taken instrument is taken 16% of the time. The best pair of charms (Loupes and Ferryman's coin) wins 83%.
+- **Not met: length.** The middle night is 16 questions at 70% right and 18 at 55%, but only 57% and 51% of cleared nights are 14 to 18; nearly
+  all are 11 to 24. Getting to 90% would mean the boss quietly stretching or shrinking to fit: a much stronger push of that kind was tried
+  and only reached 65%. A path always the same length would be less of a choice.
+- **About even: knowledge and cleverness.** Going from 55% to 70% right adds 16 points. Playing instruments sensibly rather than at random adds
+  14, and about 25 if the path and the picks were random as well. The first number is fixed by the table above.
+- **The rooms** (at 60% right) add 8 points when every one is at level 1, as planned, and 13 when every one is at level 3, which is more. DP-08 prices them;
+  look at it again there and in DP-20.
