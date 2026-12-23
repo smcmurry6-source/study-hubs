@@ -10,7 +10,7 @@ module.exports = function days(g) {
   /* today, from the save and the bank as they are now */
   function look() {
     ctx = g.context(); v = cases.load(save.chair, ctx); if (!v && save.chair) save.setChair(null);
-    d = cases.day(save.day, ctx, { not: v && v.case ? [v.case] : [] }); if (!same([d.day, d.ids, d.seen], save.day ? [save.day.day, save.day.ids, save.day.seen] : null)) save.setDay(d);
+    d = cases.day(save.day, ctx, { perDay: cases.perDay(save.levels), not: v && v.case ? [v.case] : [] }); if (!same([d.day, d.ids, d.seen], save.day ? [save.day.day, save.day.ids, save.day.seen] : null)) save.setDay(d);
     people = new Map(); const taken = v ? [v.who.name] : []; for (const id of d.ids) { const p = person(caseOf(id).box, { seed: seedOf(id, d.day) }, taken); taken.push(p.name); people.set(id, p); }
     if (v) people.set(v.case, person(v.case ? caseOf(v.case).box : [], v.who));
   }
@@ -18,7 +18,7 @@ module.exports = function days(g) {
   const face = p => mood => { const W = g.world(), s = W.here('people') && W.sprite('patients'); return s ? W.still('patients', s.a[p.build][0] + MOOD[mood], { map: p.map, tag: ':' + p.map.map(m => m[1]).join('.'), amb: .36 }) : ''; };
   const card = (p, c) => ({ name: p.name, face: face(p), about: c ? String(c.box[0][1]) : '' }), small = (id, p) => ({ id, n: p.child ? p.sex === 'm' ? 'kid0' : 'kid1' : p.sex === 'm' ? 'folk0' : 'folk1', look: p.look });
   /* for world/clinic.js: who is where */
-  const floor = () => ({ waiting: waiting().map(c => small(c.id, people.get(c.id))), chair: v ? small(v.case, people.get(v.case)) : null, thanks: Object.fromEntries(Object.keys(GIFTS).map(k => [k, save.far('thanks:' + k)])) });
+  const floor = () => ({ waiting: waiting().map(c => small(c.id, people.get(c.id))), chair: v ? small(v.case, people.get(v.case)) : null, thanks: Object.fromEntries(Object.keys(GIFTS).map(k => [k, save.far('thanks:' + k)])), friends: Object.keys(save.data.best).filter(k => k.startsWith('friend:')).sort((a, b) => save.far(b) - save.far(a)).map(k => k.slice(7)) });
   /* for the practice's sheet (ui/screens.js): the one in the chair first. null: this hub has no cases */
   function list() {
     if (!ctx.cases.length) return null; const next = v && cases.next(v, ctx), on = v && people.get(v.case);
@@ -46,7 +46,7 @@ module.exports = function days(g) {
   }
   /* the last answer: all of it is kept in one go, then every answer goes in the hub's record in order, once */
   function finish() {
-    const p = people.get(v.case), rows = cases.finish(v, ctx, p.gift); if (v.case && !d.seen.includes(v.case)) d.seen.push(v.case); save.visited({ chair: v, day: d, pay: v.end.pay, gift: v.end.gift }); sync.soon();
+    const p = people.get(v.case), rows = cases.finish(v, ctx, p.gift, cases.rates(save.levels)); if (v.case && !d.seen.includes(v.case)) d.seen.push(v.case); save.visited({ chair: v, day: d, pay: v.end.pay, gift: v.end.gift }); sync.soon();
     rows.forEach(r => g.record(r.q, r.pick, r.sure)); if (v.case) keep(rows); show();
   }
   /* the hub's own Cases set (widget/case-sets.js) shows it as done, with these answers */
@@ -56,11 +56,11 @@ module.exports = function days(g) {
   /* one that was edited since has no answer to go over any more */
   function rounds(who, c) {
     const rows = cases.rows(v, ctx).filter(r => r.pick !== null), at = v.end.at; if (at >= rows.length) return bye(who); const row = rows[at], go = k => () => { if (g.phase() !== 'rounds') return; v.end.at = k; save.setChair(v); sound.play('page'); show(); };
-    sheets.rounds(page, engine, { g: who, c, row, num: at + 1, of: rows.length, pay: cases.RIGHT, last: at === rows.length - 1, onNext: go(at + 1), onBack: at ? go(at - 1) : null }); sound.play(row.ok ? 'right' : 'wrong', at, .12); g.to('rounds');
+    sheets.rounds(page, engine, { g: who, c, row, num: at + 1, of: rows.length, pay: v.end.each, last: at === rows.length - 1, onNext: go(at + 1), onBack: at ? go(at - 1) : null }); sound.play(row.ok ? 'right' : 'wrong', at, .12); g.to('rounds');
   }
   function bye(who) {
     const p = people.get(v.case), { end: e, case: id } = v, W = g.world(), s = e.gift && W.here('people') && W.sprite('thanks');
-    sheets.bye(page, { g: who, e, says: e.well ? p.thanks : p.later, right: cases.RIGHT, well: cases.WELL, art: s ? W.still('thanks', s.a[e.gift][0], { amb: .5 }) : '', still: W.calm, onDone: () => { if (g.phase() !== 'bye') return; v = null; save.setChair(null); sync.soon(); sound.play('door'); W.out(id, { gift: e.gift, glad: e.well }); g.home(); } });
+    sheets.bye(page, { g: who, e, says: e.well ? p.thanks : p.later, right: e.each, well: e.pay - e.right * e.each, art: s ? W.still('thanks', s.a[e.gift][0], { amb: .5 }) : '', still: W.calm, onDone: () => { if (g.phase() !== 'bye') return; v = null; save.setChair(null); sync.soon(); sound.play('door'); W.out(id, { gift: e.gift, glad: e.well }); g.home(); } });
     sound.play(e.well ? 'heal' : 'set'); sound.play('pay', 0, .3); g.to('bye');
   }
   return { look, list, floor, more, call, seat, carry: show, get busy() { return !!v; }, get sheet() { return now; }, get visit() { return v; }, get asking() { const next = v && cases.next(v, ctx); return next && next.q; }, get today() { return d; } };

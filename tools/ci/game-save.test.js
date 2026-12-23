@@ -39,7 +39,7 @@ test('two saves put together are the same save, in any order and any number of t
   }
 });
 test('no money is lost or made twice, and a room bought on both is paid for once', () => {
-  for (let seed = 1; seed < 60; seed++) { const { all, earned } = crowd(seed), one = all.reduce((s, b) => saves.merge(s, clone(b.data)), saves.fresh()); eq(saves.money(one), Math.max(0, earned - Object.keys(one.bought).reduce((n, k) => n + ROOMS[k.split(':')[0]].cost, 0))); }
+  for (let seed = 1; seed < 60; seed++) { const { all, earned } = crowd(seed), one = all.reduce((s, b) => saves.merge(s, clone(b.data)), saves.fresh()); eq(saves.money(one), Math.max(0, earned - Object.keys(one.bought).reduce((n, k) => n + ROOMS[k.split(':')[0]].cost[k.split(':')[1] - 1], 0))); }
   const a = box(), b = box(); a.earn(750); b.take(clone(a.data)); a.buy('steri'); b.buy('steri'); b.earn(50); b.buy('xray'); a.take(clone(b.data)); eq([a.money, a.rooms], [150, ['steri', 'xray']]);
   // apart, each spends the same money: never below nothing, and nothing is taken away
   const c = box(), d = box(); c.earn(450); d.take(clone(c.data)); c.buy('steri'); d.buy('xray'); c.take(clone(d.data)); eq([c.money, c.rooms], [0, ['steri', 'xray']]);
@@ -113,8 +113,18 @@ test('the longest night, with everything owned, is under the limit', () => {
   let most = null; const b = box(), c = box(); for (let i = 0; i < 6; i++) { b.earn(9); const o = box(); o.earn(1); b.take(clone(o.data)); }
   for (const { id } of REGIONS) for (let seed = 1; seed < 6; seed++) P.night({ seed, region: id }, { p: .8, sure: 'honest', wits: 1 }, { step: n => { most = !most || JSON.stringify(n).length > JSON.stringify(most).length ? clone(n) : most; return n; }, fight: n => { if (JSON.stringify(n).length > JSON.stringify(most).length) most = clone(n); } });
   ok(JSON.stringify(most).length > 4000, 'nights were played'); const q = queue.start(); for (let i = 0; i < 40; i++) q.asked.push('b-perio-' + i);
-  require(src + 'data/lessons.js').FOUND.forEach(id => b.mark('tool:' + id)); for (let i = 0; i < 24; i++) b.mark('friend:' + 'x'.repeat(8) + i, 25); for (let i = 0; i < 24; i++) b.mark('seen:thing' + i); REGIONS.forEach(r => b.mark('story:' + r.id, 3));
+  require(src + 'data/lessons.js').FOUND.forEach(id => b.mark('tool:' + id)); for (let i = 0; i < 24; i++) b.mark('friend:' + 'x'.repeat(8) + i, 25); for (let i = 0; i < 24; i++) b.mark('seen:thing' + i); REGIONS.forEach(r => b.mark('story:' + r.id, 3)); b.earn(2e5); for (const id in ROOMS) while (b.next(id)) ok(b.buy(id)); eq(Object.values(b.levels), Array(14).fill(3));
   b.night(held(most, q)); const size = JSON.stringify(b.data).length; ok(size < saves.MOST * .75, `${size} of ${saves.MOST}`); c.take(b.data); console.log(`# the longest night and everything owned: ${size} of ${saves.MOST}`);
+});
+
+test('a room goes up a level at a time, is paid for once, and says how far along it is', () => {
+  const a = box(); eq([a.levels, a.rooms], [{ op: 1, wait: 1 }, []]); a.earn(100); ok(!a.buy('steri')); a.earn(1300); eq(a.next('steri'), { to: 1, cost: 200 }); ok(a.buy('steri', 1)); ok(!a.buy('steri', 1), 'the same level twice'); ok(a.buy('steri', 2)); eq([a.money, a.levels.steri, a.next('steri')], [800, 2, { to: 3, cost: 700 }]);
+  ok(a.buy('steri', 3)); eq([a.next('steri'), a.buy('steri'), a.money], [null, false, 100]); a.earn(600); ok(a.buy('wait')); eq([a.levels.wait, a.rooms, a.money], [2, ['steri'], 0], 'one you had from the start goes up, and isn’t one you bought');
+  const st = store(), x = box(st), y = box(st); x.earn(5000); y.reread(); ok(x.buy('xray', 1)); ok(!y.buy('xray', 1), 'bought in the other tab a moment ago'); eq([y.levels.xray, y.money], [1, 4550]);
+  const c = box(), d = box(); c.earn(3000); d.take(clone(c.data)); c.buy('steri'); c.buy('steri'); d.buy('steri'); d.take(clone(c.data)); eq([d.levels.steri, d.money], [2, 2400]);
+});
+test('what was read for tonight and the charm that was kept go with the save', () => {
+  const a = box(), b = box(); a.earn(1); a.setRead({ night: 4, units: ['perio'], at: [2] }); a.setCarry('bib'); b.take(clone(a.data)); eq([b.read, b.carry], [{ night: 4, units: ['perio'], at: [2] }, 'bib']); b.setCarry(null); a.take(clone(b.data)); eq(a.carry, null); a.erase(); eq([a.read, a.carry], [null, null]);
 });
 
 /* ---------- the server ---------- */

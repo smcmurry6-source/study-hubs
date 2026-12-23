@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-23 · DP-08b, Deep Pocket's rooms.** All fourteen rooms at three levels, a ruin until each is bought, a short repair when it is; what every room does by night and by day; the
+Library, which is the hub's own notes; and the two starting rooms as a wreck in layers for the opening. The browser test's new part (`--only rooms`) found the lawn missing after a night: two sheets had a sprite
+called `ground`. Placing things and the seasons' sounds are DP-08c in `game/BUILD.md`.
+
 **2026-12-23 · DP-08 part 1, Deep Pocket's practice outdoors.** The game opens in the practice for everyone, on the real date and hour: four seasons that turn over their first week, the sun
 where it would be, weather, clothes, a harbor to look at, and three things to do. `game-data.test.js` checks every day of four years against the site's seasons, and
 `game-play.js --only home` looks around it. The rooms are part 2 (DP-08b in `game/BUILD.md`).

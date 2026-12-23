@@ -169,6 +169,10 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   visit's answers are recorded and paid after its last question, in one change to the save, and the hub's own Cases set shows it as done.
   A case needs a first box line with the sex and age ("Female, 58 years old"): the patient is drawn from it, and `game-data.test.js` fails without one.
 
+  **Its rooms** (DP-08b, 2026-12-23): fourteen at three levels, ruins until they're bought; what each does is in [CLINIC.md](../../docs/boards/game/CLINIC.md), "Rooms". Words and prices `data/rooms.js`, numbers
+  `data/night-rooms.js` and `data/day-rooms.js`, places `world/plan.js`. The Library shows the hub's own notes by section (`learn/notes.js`, `ui/library.js`), so a unit's notes are there as soon as the build has them:
+  a section is a `<section>` with an `<h2>`, and `game-bank.test.js` fails if one can't be read. Pictures: `node tools/pocket/look.js <out> rooms`; its test: `game-play.js --only rooms`.
+
   **It opens in the practice** (DP-08, 2026-12-23), in the season and at the hour it really is ([CLINIC.md](../../docs/boards/game/CLINIC.md), "As built"): `data/seasons.js`, `world/yard.js`. To see
   another day, set `window.DP_WHEN = { day: '2027-07-15', hour: 9.5 }` before or while it runs; `node tools/pocket/look.js <out> seasons firsts home` takes the pictures. Its test keeps the seasons on the
   same days as `seasonOn()` in `widget/place.js`: change one and change the other.

@@ -1,38 +1,51 @@
 /* The practice, seen from above, with its patients and staff. Most of them only pass through. The ones with a case (learn/cases.js) are
-   guests: they wait on the sofa until they're asked in, lie back in the chair for as long as the visit takes, and leave something behind. */
+   guests: they wait on the sofa until they're asked in, lie back in the chair for as long as the visit takes, and leave something behind.
+   Where the rooms stand, what lights them and who works there is plan.js. One that hasn't been bought is a ruin. */
 'use strict';
-const { PI, lerp, rand, pick, hex, C } = require('./kit.js'), outside = require('./yard.js'), M = require('./atlas.js').mat;
+const { PI, lerp, rand, pick, hex, C } = require('./kit.js'), outside = require('./yard.js'), M = require('./atlas.js').mat, { ROOM, way } = require('./plan.js'), looks = require('./looks.js');
 module.exports = function clinic(w) {
   const { V, calm, bit, burst, ring, puffs, drawBits, tween, wait, shake, later, home } = w;
   /* ---------- the practice, from above ---------- */
   const R2 = Math.SQRT1_2, iso = (x, y, z) => [(x - z) * R2, (x + z) * R2 * .5 - y * .866, (x + z) * R2 * .866 + y * .5];
-  const ROOM = { op: ['op', 0, 0], wait: ['wait', 0, 84], steri: ['steri', 84, 0], xray: ['xray', 168, 0], pharmacy: ['pharm', 84, 84] }, PLIGHT = { op: [[31, 36, 46, 86, .85, C.warm, .1], [64, 30, 22, 60, .4, C.warm, 0]], wait: [[14, 11, 128, 92, 1.05, C.fire, .22, 1], [54, 32, 132, 78, .55, C.warm, 0], [6, 34, 117, 40, .4, C.fire, .1, 1]], steri: [[118, 36, 40, 88, .8, [1.12, 1.06, 1], .05], [103, 24, 18, 44, .5, C.warm, .1]], xray: [[206, 36, 44, 88, .7, [.86, 1, 1.25], .05], [226, 32, 12, 50, .5, C.cool, .12]], pharmacy: [[126, 34, 124, 88, .85, C.warm, .05], [159, 30, 159, 50, .75, [.6, 1.4, .7], .2]] };
-  w.cell = id => { const r = ROOM[id]; return [r[1], r[2]]; }; w.someone = () => LOOK(); const Y = outside(w);
-  let built = [], folks = [], rising = null, ask = 0, zap = 0; const PT = { x: 64, z: 128, y: 0, set: 'wave', dir: 0, busy: null };
+  w.someone = () => LOOK(); const Y = outside(w);
+  /* levels: { id: 1 to 3 }, the rooms that stand. rising: the one being built, or made better. wrecked: what's still wrong with the two you start with */
+  let levels = {}, folks = [], friends = [], rising = null, wrecked = {}, zap = 0, zapAt = [0, 0, 0]; const IDS = Object.keys(ROOM), has = id => !!levels[id], busy = {};
+  const DIM = -.13;      // nobody has lit a ruin in years
+  /* a room's picture: [sprite, frame], or null while the sheet it's on is still coming */
+  const art = (id, l) => { const r = ROOM[id], n = r.more && l > 1 ? r.more : r.art; return w.E.SPR[n] && w.E.on(n) ? [n, r.more ? Math.max(0, l - 2) : l - 1] : r.more ? [r.art, 0] : null; };
+  const PT = { x: 64, z: 128, y: 0, set: 'wave', dir: 0, busy: null };
   const LOOK = () => { const cl = [45, 56, 3, 51, 52, 44, 7, 50, 19, 28], a = pick(cl); return [[45, a], [56, pick([56, 47, 9, 14, 20, 43].filter(c => c !== a))], [47, pick([47, 9, 5, 49, 41, 21, 48])], [46, pick([46, 46, 54, 55])]]; }, SCRUB = c => [[45, c], [56, c], [47, pick([47, 9, 5, 41])], [46, pick([46, 54, 55])]];
-  const SEATS = [{ x: 18, by: null }, { x: 33, by: null }];
+  /* the sofa, and where to stand when it's full: only the ones with a case do that. to: the way there from the middle of the room */
+  const sofa = x => ({ x, z: 96, y: 2, set: 'sit', dir: 0, by: null, to: [[x, 106], [x, 98]] }), stand = (x, z, dir) => ({ x, z, y: 0, set: 'idle', dir, by: null, to: [[54, z], [x, z]] }), SEATS = [sofa(18), sofa(33), stand(66, 112, 3), stand(42, 131, 1), stand(68, 144, 3), stand(40, 146, 1)];
   /* where what they leave goes, first come first: cards stand on the mantel, drawings go up over the fire, plants along the low walls. Past these it's
-     only counted (the grid of DP-08 has room for more) */
+     only counted (the grid of DP-08b has room for more) */
   const SPOTS = { letter: [[8, 28, 123], [8, 28, 133], [1.6, 27, 111], [1.6, 27, 147]], drawing: [[6.4, 37, 128], [1.6, 25, 50], [6.4, 50, 128]], plant: [[81.8, 14, 134], [20, 14, 165.6], [81.8, 14, 154], [34, 14, 165.6]] };
   let guests = [], left = { letter: 0, plant: 0, drawing: 0 }, popped = null;
   /* f.trip: the walk they're on. Being asked in, or shown out, starts another and the one before it stops where it is */
   const off = (f, trip) => f.dead || f.trip !== trip;
   const goTo = async (f, ...pts) => { const trip = f.trip; for (const [x, z] of pts) { for (const ax of ['x', 'z']) { const to = ax === 'x' ? x : z, d = to - f[ax]; if (Math.abs(d) < .5) continue; f.set = 'walk'; f.dir = ax === 'x' ? (d > 0 ? 1 : 3) : d > 0 ? 0 : 2; const a = f[ax]; await tween(Math.abs(d) / f.v * 1000 / w.pace, k => { if (!off(f, trip)) f[ax] = lerp(a, to, k); }, 'lin'); if (off(f, trip)) throw 0; } } f.set = 'idle'; }, linger = async (f, a, b) => { const trip = f.trip; await wait(rand(a, b) / w.pace); if (off(f, trip)) throw 0; };
+  /* off to another room and back, if there's a way there. The chairs in the other bays take one at a time */
+  async function call(f, id) {
+    const r = ROOM[id], v = r.visit, to = way('wait', id, has); if (!to || (v.one && busy[id])) return false; if (v.one) busy[id] = f; const at = ([x, z]) => [r.x + x, r.z + z], by = (v.by || [[v.x, v.z]]).map(at);
+    try { await goTo(f, ...to, ...by); if (v.by) { f.x = r.x + v.x; f.z = r.z + v.z; } f.y = v.y || 0; f.set = v.set; f.dir = v.dir; if (v.zap) { await linger(f, 900, 1200); zapAt = [r.x + v.zap[0], v.zap[1], r.z + v.zap[2]]; zap = 1; } await linger(f, ...v.ms); if (v.by) { [f.x, f.z] = by.at(-1); if (v.set === 'lie') hearts(f); } f.y = 0; } finally { if (busy[id] === f) busy[id] = null; }
+    await goTo(f, ...by.reverse(), ...way('wait', id, has).reverse()); return true;
+  }
+  const some = ids => { const l = ids.filter(has); return l.length ? pick(l) : null; };
   async function visit(f) { // one patient's trip through the practice
     try { for (; ;) {
-      f.x = 54; f.z = 330; f.y = 0; f.on = true; await goTo(f, [54, 142]); f.dir = 3; await linger(f, 900, 1700); const s = SEATS.find(s => !s.by); if (s) { s.by = f; await goTo(f, [54, 106], [s.x, 106], [s.x, 98]); f.z = 96; f.y = 2; f.set = 'sit'; f.dir = 0; await linger(f, 3500, 9000); f.y = 0; f.z = 98; s.by = null; await goTo(f, [s.x, 106], [54, 106]); } else await goTo(f, [54, 106]);
-      if (built.includes('steri') && built.includes('xray') && Math.random() < .55) { await goTo(f, [54, 60], [198, 60], [198, 53]); f.dir = 2; await linger(f, 900, 1200); zap = 1; await linger(f, 900, 1500); await goTo(f, [198, 60], [54, 60]); }
-      while (PT.busy || PT.next) { if (PT.next || guests.includes(PT.busy)) throw 1; await goTo(f, [54, 70]); f.dir = 2; await linger(f, 1500, 2500); } PT.busy = f; await goTo(f, [54, 66], [46, 66]); f.x = 43; f.z = 46; f.y = 3; f.set = 'lie'; f.dir = 0; for (let k = rand(7, 11) * 4; k > 0 && !PT.next; k--) await linger(f, 250, 250); f.y = 0; f.x = 46; f.z = 66; f.set = 'idle'; hearts(f); PT.busy = null; await linger(f, 500, 700);
-      if (built.includes('pharmacy') && Math.random() < .6) { await goTo(f, [54, 112], [138, 112], [138, 137], [114, 137]); f.dir = 2; await linger(f, 2000, 3600); await goTo(f, [138, 137], [138, 178], [54, 178], [54, 330]); } else await goTo(f, [54, 330]); f.on = false; await linger(f, 800, 4000);
+      f.x = 54; f.z = 330; f.y = 0; f.on = true; await goTo(f, [54, 142]); f.dir = 3; await linger(f, 900, 1700); const s = SEATS.slice(0, 2).find(s => !s.by); if (s) { s.by = f; await goTo(f, [54, 106], ...s.to); Object.assign(f, { z: s.z, y: s.y, set: s.set, dir: s.dir }); await linger(f, 3500, 9000); f.y = 0; f.z = 98; s.by = null; await goTo(f, [s.x, 106], [54, 106]); } else await goTo(f, [54, 106]);
+      if (has('xray') && Math.random() < .5) await call(f, 'xray'); const other = Math.random() < .6 && some(['hygiene', 'op2']);
+      if (!other || !await call(f, other)) { while (PT.busy || PT.next) { if (PT.next || guests.includes(PT.busy)) throw 1; await goTo(f, [54, 70]); f.dir = 2; await linger(f, 1500, 2500); } PT.busy = f; await goTo(f, [54, 66], [46, 66]); f.x = 43; f.z = 46; f.y = 3; f.set = 'lie'; f.dir = 0; for (let k = rand(7, 11) * 4; k > 0 && !PT.next; k--) await linger(f, 250, 250); f.y = 0; f.x = 46; f.z = 66; f.set = 'idle'; hearts(f); PT.busy = null; await linger(f, 500, 700); await goTo(f, [54, 66], [54, 106]); }
+      const after = Math.random() < .8 && some(['pharmacy', 'library', 'kids', 'terrarium', 'garden']); if (after) await call(f, after); await goTo(f, [54, 330]); f.on = false; await linger(f, 800, 4000);
     } } catch (e) { if (e === 1) { await goTo(f, [54, f.z], [54, 330]).catch(quit); f.on = false; if (!f.dead) later(() => { if (!f.dead) visit(f); }, 9000); } else quit(e); } }
   const quit = e => { if (e) throw e; };      // 0: they were taken off the floor
   async function timmyWorks() { try { for (; ;) { if (PT.busy && PT.busy.set === 'lie') { await goTo(PT, [54, 128], [54, 70], [28, 70], [28, 64]); PT.set = 'work'; PT.dir = 2; while (PT.busy) { await linger(PT, 300, 400); if (Math.random() < .3) { const p = iso(24, 26, 48); bit({ k: 2, x: p[0], y: -p[1], s: 4, s1: .5, life: .5, c: C.spark[0], add: true, z: 400 }); } } PT.set = 'wave'; PT.dir = 0; await linger(PT, 900, 1100); await goTo(PT, [28, 70], [54, 70], [54, 128], [66, 128]); PT.set = 'wave'; PT.dir = 0; } await linger(PT, 400, 600); if (PT.set === 'idle' && Math.random() < .2) PT.set = 'wave'; else if (PT.set === 'wave' && Math.random() < .4) PT.set = 'idle'; } } catch (e) { if (e) throw e; } }
   const hearts = f => { for (let i = 0; i < 3; i++) { const p = iso(f.x, 30, f.z); bit({ k: 8, x: p[0] + rand(-6, 6), y: -p[1], vy: 16, s: 3, life: 1.3, c: C.coral, z: 400 }); } };
   /* ---------- the ones with a case ---------- */
-  const inChair = f => Object.assign(f, { x: 43, z: 46, y: 3, set: 'lie', dir: 0, on: true }), onSofa = (f, s) => { s.by = f; f.seat = s; Object.assign(f, { x: s.x, z: 96, y: 2, set: 'sit', dir: 0, on: true }); };
-  /* the empty seat, or one somebody who's only passing through has */
-  const seatFor = () => SEATS.find(s => !s.by) || SEATS.find(s => !guests.includes(s.by));
-  const up = f => { if (f.seat) { if (f.seat.by === f) f.seat.by = null; f.seat = null; f.y = 0; f.z = 98; } };
+  const inChair = f => Object.assign(f, { x: 43, z: 46, y: 3, set: 'lie', dir: 0, on: true }), onSofa = (f, s) => { s.by = f; f.seat = s; Object.assign(f, { x: s.x, z: s.z, y: s.y, set: s.set, dir: s.dir, on: true }); };
+  /* a seat on the sofa, even one somebody who's only passing through has, or else somewhere to stand */
+  const seatFor = () => SEATS.find(s => !s.by || !guests.includes(s.by));
+  const up = f => { if (f.seat) { if (f.seat.by === f) f.seat.by = null; const s = f.seat; f.seat = null; f.y = 0; if (s.set === 'sit') f.z = 98; return [...s.to.slice(0, -1).reverse(), [54, 106]]; } return [[54, f.z], [54, 106]]; };
   /* list: who's waiting, [{ id, n (their sprite), look }]. chair: whoever is in it. now: they were here already, so nobody comes in through the door */
   function setGuests(list, chair, now) {
     const want = [...(chair ? [chair] : []), ...list]; guests = guests.filter(g => { if (want.some(x => x.id === g.id) || g.going) return true; up(g); g.dead = true; if (PT.busy === g) PT.busy = null; return false; });
@@ -42,18 +55,18 @@ module.exports = function clinic(w) {
       const s = seatFor(); if (s && s.by) { s.by.dead = true; s.by.on = false; s.by = null; } if (now && s) onSofa(g, s); else later(() => { if (!g.dead && !g.called) comeIn(g).catch(quit); }, i * 900 / w.pace);
     });
   }
-  async function comeIn(g) { g.trip = {}; g.on = true; await goTo(g, [54, 142], [54, 106]); const s = seatFor(); if (!s) { g.dir = 0; return; } if (s.by) { s.by.dead = true; s.by.on = false; } s.by = g; g.seat = s; await goTo(g, [s.x, 106], [s.x, 98]); if (!g.called) onSofa(g, s); }
+  async function comeIn(g) { g.trip = {}; g.on = true; await goTo(g, [54, 142], [54, 106]); const s = seatFor(); if (!s) { g.dir = 0; return; } if (s.by) { s.by.dead = true; s.by.on = false; } s.by = g; g.seat = s; await goTo(g, ...s.to); if (!g.called) onSofa(g, s); }
   /* whoever has the chair without a case gives it up at once */
   function evict() { const b = PT.busy; if (b && !guests.includes(b)) { b.dead = true; b.on = false; } if (b) PT.busy = null; }
   /* asked in: up from the sofa and into the chair. The camera goes with them; nothing waits for either */
   async function seat(id) {
     const g = guests.find(g => g.id === id && !g.going); if (!g) return; const c = iso(40, 14, 52); V.tx = c[0]; V.ty = c[1]; V.close = 1.5; if (g.set === 'lie') return; g.called = true; g.trip = {}; PT.next = g;
-    try { if (!g.on) { g.on = true; g.x = 54; g.z = 160; } up(g); await goTo(g, [g.x, 106], [54, 106]); while (PT.busy) await linger(g, 200, 200); PT.busy = g; await goTo(g, [54, 66], [46, 66]); inChair(g); } catch (e) { quit(e); } finally { if (PT.next === g) PT.next = null; }
+    try { if (!g.on) { g.on = true; g.x = 54; g.z = 160; } await goTo(g, ...up(g)); while (PT.busy) await linger(g, 200, 200); PT.busy = g; await goTo(g, [54, 66], [46, 66]); inChair(g); } catch (e) { quit(e); } finally { if (PT.next === g) PT.next = null; }
   }
   /* not now, then: back to the sofa */
   async function unseat(id) {
     const g = guests.find(g => g.id === id && !g.going); V.close = 0; home(); if (!g) return; g.trip = {}; PT.next = null; if (g.set === 'lie') { g.x = 46; g.z = 66; g.y = 0; } if (PT.busy === g) PT.busy = null;
-    try { await goTo(g, [54, g.z], [54, 106]); g.called = false; const s = seatFor(); if (!s) return; if (s.by) { s.by.dead = true; s.by.on = false; } s.by = g; g.seat = s; await goTo(g, [s.x, 106], [s.x, 98]); onSofa(g, s); } catch (e) { quit(e); }
+    try { await goTo(g, [54, g.z], [54, 106]); g.called = false; const s = seatFor(); if (!s) return; if (s.by) { s.by.dead = true; s.by.on = false; } s.by = g; g.seat = s; await goTo(g, ...s.to); onSofa(g, s); } catch (e) { quit(e); }
   }
   /* it's over. gift: what they leave, or null; glad: it went well. They're shown out in their own time: the page goes on without them */
   async function out(id, { gift = null, glad = false } = {}) {
@@ -62,39 +75,67 @@ module.exports = function clinic(w) {
   }
   function leave(kind) { const at = SPOTS[kind][left[kind]++]; if (!at) return; popped = { at, t: w.time }; const p = iso(...at); ring(p[0], -p[1] + 6, C.gold, 34, .5, 600); burst(p[0], -p[1] + 6, 14, { k: 2, c: C.spark, v: 60, up: 30, g: 90, s: 4, s1: .5, life: .7, add: true, floor: null, z: 600 }); w.sfx('set'); }
 
-  function crowd() { for (const f of folks) f.dead = true; SEATS.forEach(s => { if (!guests.includes(s.by)) s.by = null; }); folks = []; if (!guests.includes(PT.busy)) PT.busy = null; const n = 2 + built.length; for (let i = 0; i < n; i++) { const f = { n: 'folk' + i % 3, look: LOOK(), v: rand(24, 32), x: 54, z: 330, y: 0, set: 'idle', dir: 0, on: false, p: rand(0, 6) }; folks.push(f); later(() => { if (!f.dead) visit(f); }, i * 2300 / w.pace); } // someone is already here
-    const a = folks[0], b = folks[1]; a.n = 'folk1'; const st = (n, x, z, set, dir, look, room) => folks.push({ n, look, x, z, y: 0, set, dir, on: true, room, p: rand(0, 6), v: 26 }); st('folk1', 26, 143, 'work', 0, SCRUB(3), 'wait'); st('folk0', 126, 17, 'work', 2, SCRUB(52), 'steri'); st('folk1', 240, 18, 'work', 2, SCRUB(44), 'xray'); st('folk0', 110, 111, 'work', 0, SCRUB(10), 'pharmacy'); }
+  /* everyone who's only here to be here: patients on their way through, who works in each room, and the germs in the terrarium */
+  function crowd() { for (const f of folks) f.dead = true; for (const k in busy) busy[k] = null; SEATS.forEach(s => { if (!guests.includes(s.by)) s.by = null; }); folks = []; if (!guests.includes(PT.busy)) PT.busy = null; const n = 2 + Math.min(7, IDS.filter(id => !ROOM[id].more && has(id)).length); for (let i = 0; i < n; i++) { const f = { n: 'folk' + i % 3, look: LOOK(), v: rand(24, 32), x: 54, z: 330, y: 0, set: 'idle', dir: 0, on: false, p: rand(0, 6) }; folks.push(f); later(() => { if (!f.dead) visit(f); }, i * 2300 / w.pace); } // someone is already here
+    for (const id of IDS) for (const [n, x, z, set, dir, c] of has(id) && ROOM[id].staff || []) folks.push({ n, look: c ? SCRUB(c) : LOOK(), x: ROOM[id].x + x, z: ROOM[id].z + z, y: 0, set, dir, on: true, room: id, p: rand(0, 6), v: 26 }); }
+  /* where the germs who made friends live, and which: theirs is the color they had in the burrow */
+  const HOMES = [[56, 33], [16, 66], [40, 32], [66, 60], [24, 31], [66, 74]], tint = id => { const m = looks.of(id).map; return !m || m[0][0] === M.SLIME ? m : [[M.SLIME, m[0][1]], [M.BELLY, 74], [M.SPOT, 9]]; };
+  const PLANK = ['#8a5a3c', '#6b4430', '#a87848'].map(hex);
   const FR = { walk: ['walkF', 'walkB'], idle: ['idleF', 'idleB'], sit: ['sit', 'sit'], work: ['workF', 'workB'], lie: ['lie', 'lie'], wave: ['wave', 'wave'] };
   function drawPractice(dt) {
     const X = (x, z) => V.ax - V.x + (x - z) * R2 + V.jx, P = (x, y, z) => { const p = iso(x, y, z); return [V.ax - V.x + p[0] + V.jx, V.ay + V.y + p[1] + V.jy, p[2]]; }, fk = () => 1 + .14 * Math.sin(w.time * 11) * Math.sin(w.time * 7.3) + .05 * Math.sin(w.time * 23); zap = Math.max(0, zap - dt * 2.2);
-    const sky = Y.look(), { s } = sky, warmth = 1 - .84 * sky.light, cold = s.name !== 'summer', glass = sky.light < .3 ? null : [[M.BLUEG, sky.gold > .45 ? 98 : 97]], on = n => w.E.on(n), put = (n, x, y, z, f = 0, o) => { const q = P(x, y, z); w.E.spr(n, f, q[0], q[1], q[2], o); };
-    Y.draw(P, dt, { built, lots: Object.keys(ROOM).filter(id => id !== 'op' && id !== 'wait' && !built.includes(id)) });
-    let p; for (const id of ['op', 'wait', ...built]) { const r = ROOM[id], up = rising && rising.id === id ? rising : null; p = P(r[1], up ? up.y : 0, r[2]); w.E.spr(r[0], 0, p[0], p[1], p[2], up ? { show: up.k, flash: up.flash, free: true, map: glass } : { map: glass }); for (const l of PLIGHT[id]) { if (l[7] && !cold) continue; const q = P(l[0], l[1], l[2]), k = up ? up.k * up.k : 1; w.E.light(q[0], q[1], q[2], l[3], l[4] * k * warmth * (l[7] ? fk() : 1), l[5], l[6] * k * warmth); } }
+    const sky = Y.look(), { s } = sky, warmth = 1 - .84 * sky.light, cold = s.name !== 'summer', glass = sky.light < .3 ? null : [[M.BLUEG, sky.gold > .45 ? 98 : 97]], green = Y.greens(), old = [...green, [M.BLUEG, 96]], shade = -.05 * sky.light, on = n => w.E.on(n), put = (n, x, y, z, f = 0, o) => { const q = P(x, y, z); w.E.spr(n, f, q[0], q[1], q[2], o); };
+    Y.draw(P, dt, IDS.some(id => !ROOM[id].more && (has(id) || rising && rising.id === id)));
+    const lamps = [], soft = warmth / (1 + .04 * IDS.filter(has).length);      // next door's light comes over the low walls, so a full house needs less of it in each room
+    for (const id of IDS) {
+      const r = ROOM[id], up = rising && rising.id === id ? rising : null, a = has(id) || up ? art(id, up ? up.to : levels[id]) : null, p = P(r.x, 0, r.z), pic = (n, f, o, z = 0) => w.E.spr(n, f, p[0], p[1], p[2] + z, o); if (p[0] < -130 || p[0] > w.E.vw + 130 || p[1] < -130 || p[1] > w.E.vh + 90) continue;
+      if (wrecked[id]) { [0, ...wrecked[id]].forEach(k => pic('wreck', (id === 'op' ? 0 : 5) + k, { bias: k * .001, map: green })); continue; }
+      /* a ruin, until what's put in its place is up */
+      if (!a || up && up.from === 0 && up.k < 1) pic('ruins', r.ruin, { map: old, bias: DIM, flash: up ? up.dust : 0 }, -3); if (!a) continue;
+      if (up && up.from && up.k < 1) { const was = art(id, up.from); if (was) pic(...was, { map: glass, flash: up.flash, bias: shade }, -1); }
+      pic(...a, up ? { show: up.k, flash: up.flash, free: true, map: glass, bias: shade } : { map: id === 'garden' ? green : glass, bias: shade }); const k = up ? (up.from ? 1 : up.k * up.k) : 1, l = up ? up.to : levels[id];
+      r.lamps.forEach((b, i) => { if (b[8] && !cold || (b[7] || 1) > l) return; const q = P(r.x + b[0], b[1], r.z + b[2]); lamps.push([i, q[0], q[1], q[2], b[3], b[4] * k * soft * (b[8] ? fk() : 1), b[5], b[6] * k * warmth]); });
+    }
+    /* the one each room can't do without comes first: there's a most the picture can hold */
+    lamps.sort((a, b) => a[0] - b[0]).forEach(l => w.E.light(...l.slice(1)));
     indoors(put, on, s, sky);
-    if (zap > 0) { const q = P(192, 26, 44); w.E.light(q[0], q[1], q[2], 90, zap, C.cool, zap * .5); }
-    const who = (n, f, look, k) => { if (!w.E.SPR[n]) n = 'folk0'; const out = f.z > 170 && n !== 'tims'; if (out && (f.set === 'walk' || f.set === 'idle')) n = Y.dressed(n); const back = f.dir > 1, a = w.E.SPR[n].a[FR[f.set][back ? 1 : 0]] || w.E.SPR[n].a.idleF, fps = f.set === 'walk' ? 9 : f.set === 'work' ? 5 : f.set === 'wave' ? 6 : 1.4, q = P(f.x, f.y, f.z), fr = a[0] + Math.floor((w.time + (f.p || 0)) * fps) % a[1]; w.E.spr(n, fr, q[0], q[1], q[2] + 1.5, { sx: f.dir % 2 && f.set !== 'lie' ? -1 : 1, map: look, bias: .06, flash: k }); if (out) Y.brolly((n, x, z, i, o, y) => put(n, x, y, z, i, o), f); if (f.set !== 'lie' && f.set !== 'sit') { const s = P(f.x, 0, f.z); w.E.shadow(s[0], s[1], s[2], 8); } };
-    for (const f of folks) if (f.on && (!f.room || f.room === 'wait' || built.includes(f.room)) && !(rising && rising.id === f.room)) who(f.n, f, f.look, 0); for (const g of guests) if (g.on) who(g.n, g, g.look, 0); who('tims', PT, null, 0);
-    if (w.E.SPR.thanks) for (const k in left) SPOTS[k].slice(0, left[k]).forEach(at => { const q = P(...at), a = w.E.SPR.thanks.a[k], fresh = popped && popped.at === at ? Math.max(0, 1 - (w.time - popped.t) * 1.4) : 0; w.E.spr('thanks', a[0], q[0], q[1] - (calm ? 0 : Math.round(Math.sin(fresh * PI) * 5)), q[2] + 1, { bias: .08, flash: fresh * .7 }); });
-    if (on('flatcat') && sky.light > .4) { const [x, z] = built.includes('steri') ? [122, 72] : [34, 152]; put('flatcat', x, 0, z, Math.floor(w.time * 1.1) % 4); } else put('cat', 24, 0, 137, Math.floor(w.time * 1.6) % 4); if (Math.random() < dt / 24) w.sfx('cat');
+    if (zap > 0) { const q = P(...zapAt); w.E.light(q[0], q[1], q[2], 90, zap, C.cool, zap * .5); }
+    const who = (n, f, look, k) => { if (!w.E.SPR[n]) n = 'folk0'; const out = f.z > 170 && n !== 'tims'; if (out && (f.set === 'walk' || f.set === 'idle')) n = Y.dressed(n); const back = f.dir > 1, a = w.E.SPR[n].a[FR[f.set][back ? 1 : 0]] || w.E.SPR[n].a.idleF, fps = f.set === 'walk' ? 9 : f.set === 'work' ? 5 : f.set === 'wave' ? 6 : 1.4, q = P(f.x, f.y, f.z), fr = a[0] + Math.floor((w.time + (f.p || 0)) * fps) % a[1]; w.E.spr(n, fr, q[0], q[1], q[2] + 1.5, { sx: f.dir % 2 && f.set !== 'lie' ? -1 : 1, map: look, bias: .06, flash: k }); if (out) Y.brolly((n, x, z, i, o, y) => put(n, x, y, z, i, o), f); if (f.set !== 'lie' && f.set !== 'sit') { const s = P(f.x, 0, f.z); feet.push([f.room ? 1 : 0, ...s]); } }, feet = [];
+    for (const f of folks) if (f.on && (!f.room || !wrecked[f.room] && !(rising && rising.id === f.room)) && (f.n[0] !== 'k' || on(f.n))) who(f.n, f, f.look, 0); for (const g of guests) if (g.on) who(g.n, g, g.look, 0); who('tims', PT, null, 0); feet.sort((a, b) => a[0] - b[0]).forEach(f => w.E.shadow(f[1], f[2], f[3], 8));
+    if (has('terrarium') && !(rising && rising.id === 'terrarium')) friends.slice(0, levels.terrarium * 2).forEach((id, i) => { const [x, z] = HOMES[i], h = calm ? 0 : Math.max(0, Math.sin(w.time * 3.1 + i * 2.2)) ** 3 * (Math.sin(w.time * .9 + i * 1.7) > 0 ? 5 : 0); put('baby', ROOM.terrarium.x + x, h, ROOM.terrarium.z + z, Math.floor(w.time * 3 + i) % 4, { sx: i % 2 ? .5 : -.5, sy: .5, map: tint(id), bias: .05 }); });
+    if (w.E.SPR.thanks && !wrecked.wait) for (const k in left) SPOTS[k].slice(0, left[k]).forEach(at => { const q = P(...at), a = w.E.SPR.thanks.a[k], fresh = popped && popped.at === at ? Math.max(0, 1 - (w.time - popped.t) * 1.4) : 0; w.E.spr('thanks', a[0], q[0], q[1] - (calm ? 0 : Math.round(Math.sin(fresh * PI) * 5)), q[2] + 1, { bias: .08, flash: fresh * .7 }); });
+    if (on('flatcat') && sky.light > .4) { const [x, z] = has('steri') ? [122, 72] : [34, 152]; put('flatcat', x, 0, z, Math.floor(w.time * 1.1) % 4); } else put('cat', 24, 0, 137, Math.floor(w.time * 1.6) % 4); if (Math.random() < dt / 24) w.sfx('cat');
     if (cold && Math.random() < dt * 3.2) { const q = iso(3, 62, 128); bit({ k: 5, x: q[0], y: -q[1], vx: rand(3, 9), vy: 15, s: 2.2, s1: 7, life: 2.4, c: hex('#aebbe0'), z: 300, a: .55 }); }
     Y.weather(dt, P);
-    drawBits(b => V.ax - V.x + b.x + V.jx, b => V.ay + V.y - b.y + V.jy); const c = P(100, 0, 100);
-    return Y.light(c);
+    drawBits(b => V.ax - V.x + b.x + V.jx, b => V.ay + V.y - b.y + V.jy); const m = reach();
+    return Y.light([V.ax - V.x + Math.max(0, m.x - 15) + V.jx, V.ay + V.y + Math.max(70, m.y - 10) + V.jy], 400 + Math.max(0, m.w - 180) * .3);
   }
   /* what the season brings inside. The fire is out in summer, and the stockings come down after the holidays */
   function indoors(put, on, s, sky) {
-    const t = w.time, has = (n, x, y, z, f, o) => { if (on(n)) put(n, x, y, z, f, o); }; if (s.name !== 'summer') has('fire', 0, 0, 128, Math.floor(t * 8) % 6); if (s.name === 'winter' && s.day < 37) has('socks', 0, 0, 128);
+    if (wrecked.wait) return; const t = w.time, has = (n, x, y, z, f, o) => { if (on(n)) put(n, x, y, z, f, o); }; if (s.name !== 'summer') has('fire', 0, 0, 128, Math.floor(t * 8) % 6); if (s.name === 'winter' && s.day < 37) has('socks', 0, 0, 128);
     has('rack', 75, 0, 160); has('boots', 66, 0, 157); has('stand', 67, 0, 158); has('heater', 78, 0, 93);
     has('vase', 34, 15, 154); has('pumpkin', 34, 15, 154); has('fan', 76, 0, 98, Math.floor(t * 12) % 3); if (sky.light > .3 && sky.wet.rain < .3 && s.turned > .4) { const f = Math.floor(t * 1.2) % 3; has('sash', 0, 20, 34, f); has('sash', 0, 19, 156, f); }
-    if (s.name === 'winter') { const f = 'snowcap'; if (on(f) && (s.turned > .5)) { has(f, 0, 0, 0, 0); has(f, 0, 0, 84, 2); has(f, 0, 0, 0, 1, { sx: -1 }); if (built.includes('steri')) has(f, 84, 0, 0, 2, { sx: -1 }); if (built.includes('xray')) has(f, 168, 0, 0, 3, { sx: -1 }); } }
+    if (s.name === 'winter') { const f = 'snowcap'; if (on(f) && (s.turned > .5)) { has(f, 0, 0, 0, 0); has(f, 0, 0, 84, 2); has(f, 0, 0, 0, 1, { sx: -1 }); ['steri', 'xray', 'surgery', 'library'].forEach((id, i) => { if (levels[id] && !(rising && rising.id === id)) has(f, ROOM[id].x, 0, 0, 2 + i % 2, { sx: -1 }); }); } }
   }
-  /* who: { waiting, chair, thanks: { letter: 2, … } }; still: only what has changed, with nobody taken off the floor */
-  function showRooms(l, who = {}, still) { built = [...l]; rising = null; if (still) return setGuests(who.waiting || [], who.chair); left = { letter: 0, plant: 0, drawing: 0, ...who.thanks }; w.clearBits(); PT.dead = false; PT.next = null; guests.forEach(g => { g.dead = true; }); guests = []; setGuests(who.waiting || [], who.chair, true); crowd(); if (!PT.going) { PT.going = true; timmyWorks(); } }
-  async function build(id, n, onSlam) {
-    const r = ROOM[id], c = iso(r[1] + 42, 14, r[2] + 42); V.tx = c[0]; V.ty = c[1]; V.close = 1.45; await wait(520); let q = 0; const at = (x, y, z) => { const p = iso(r[1] + x, y, r[2] + z); return [p[0], -p[1]]; }; for (let i = 0; i < 4; i++) { const p = at(rand(12, 72), 2, rand(12, 72)); onSlam(q++); shake(3); puffs(p[0], p[1], 9, { c: C.snow, w: 12, z: 500, s: 4, s1: 9 }); burst(p[0], p[1], 7, { k: 2, c: C.spark, v: 90, up: 40, g: 120, s: 4, s1: .5, life: .5, add: true, floor: null, z: 500 }); await wait(170); }
-    built.push(id); rising = { id, k: 0, y: 0, flash: 0 }; const R = rising; tween(1050, k => { R.k = k; for (let i = 0; i < (calm ? 0 : 2); i++) { const p = at(rand(0, 84), k * 46, rand(0, 84)); bit({ k: 2, x: p[0], y: p[1], vy: 20, s: rand(3, 6), s1: .5, life: .5, c: pick(C.spark), add: true, z: 500 }); } }, 'lin'); for (let i = 0; i < 4; i++) { onSlam(q++); shake(2.5); const p = at(rand(4, 80), 0, 84); puffs(p[0], p[1], 6, { c: C.snow, w: 16, z: 500, s: 4, s1: 8 }); await wait(250); } await wait(60); R.k = 1; R.flash = .8; tween(320, k => { R.y = Math.sin(k * PI) * 7; R.flash = .8 * (1 - k); }); await wait(330); rising = null; onSlam(q); shake(6); w.flash = .2; w.flashC = [1, .95, .75]; const m = at(42, 20, 42); ring(m[0], m[1], C.gold, 90, .6, 600); burst(m[0], m[1], 46, { k: 2, c: C.spark, v: 150, up: 70, g: 110, s: 6, s1: .6, life: 1.1, add: true, floor: null, z: 600, w: 30, h: 14 }); crowd(); later(() => { V.close = 0; home(); }, 1150 / w.pace);
+  /* l: { id: level }. who: { waiting, chair, thanks: { letter: 2, … }, friends: [germs' ids] }; still: only what has changed, with nobody taken off the floor */
+  function showRooms(l, who = {}, still) { levels = { ...l }; rising = null; friends = who.friends || friends; if (still) return setGuests(who.waiting || [], who.chair); left = { letter: 0, plant: 0, drawing: 0, ...who.thanks }; w.clearBits(); PT.dead = false; PT.next = null; guests.forEach(g => { g.dead = true; }); guests = []; setGuests(who.waiting || [], who.chair, true); crowd(); home(); if (!PT.going) { PT.going = true; timmyWorks(); } }
+  /* a ruin put right, or a room that stands made better. to: the level it will be; onSlam(i): a hammer falls */
+  async function build(id, to, onSlam) {
+    const r = ROOM[id], from = levels[id] || 0, c = iso(r.x + 42, 14, r.z + 42); V.tx = c[0]; V.ty = c[1]; V.close = 1.45; await wait(520); let q = 0; const at = (x, y, z) => { const p = iso(r.x + x, y, r.z + z); return [p[0], -p[1]]; }, spark = (p, n) => burst(p[0], p[1], n, { k: 2, c: C.spark, v: 90, up: 40, g: 120, s: 4, s1: .5, life: .5, add: true, floor: null, z: 500 }), R = rising = { id, from, to, k: 0, flash: 0, dust: 0 };
+    // the planks come off its doors, and what's lying about goes out with the dust
+    if (!from) for (const [x, y, z] of [[86, 9, 54], [54, 9, 86], [30, 4, 30], [60, 4, 58]]) { const p = at(x, y, z); onSlam(q++); shake(3); R.dust = .5; tween(160, k => { R.dust = .5 * (1 - k); }); puffs(p[0], p[1], 9, { c: C.dust, w: 14, z: 500, s: 4, s1: 10 }); burst(p[0], p[1], calm ? 3 : 8, { k: 0, c: PLANK, v: 80, up: 70, g: 210, s: 3, s1: 2, life: .8, floor: null, z: 520 }); spark(p, 4); await wait(210); }
+    else for (let i = 0; i < 3; i++) { const p = at(rand(16, 68), rand(4, 30), rand(16, 68)); onSlam(q++); shake(2.5); puffs(p[0], p[1], 7, { c: C.snow, w: 12, z: 500, s: 4, s1: 9 }); spark(p, 8); await wait(190); }
+    tween(from ? 620 : 1050, k => { R.k = k; for (let i = 0; i < (calm ? 0 : 2); i++) { const p = at(rand(0, 84), k * 46, rand(0, 84)); bit({ k: 2, x: p[0], y: p[1], vy: 20, s: rand(3, 6), s1: .5, life: .5, c: pick(C.spark), add: true, z: 500 }); } }, 'lin'); for (let i = 0; i < (from ? 2 : 4); i++) { onSlam(q++); shake(2.5); const p = at(rand(4, 80), 0, 84); puffs(p[0], p[1], 6, { c: C.snow, w: 16, z: 500, s: 4, s1: 8 }); await wait(250); }
+    await wait(from ? 130 : 60); levels[id] = to; R.k = 1; R.flash = .8; tween(320, k => { R.flash = .8 * (1 - k); }); await wait(330); if (rising === R) rising = null; onSlam(q); shake(6); w.flash = .2; w.flashC = [1, .95, .75]; const m = at(42, 20, 42); ring(m[0], m[1], C.gold, 90, .6, 600); burst(m[0], m[1], 46, { k: 2, c: C.spark, v: 150, up: 70, g: 110, s: 6, s1: .6, life: 1.1, add: true, floor: null, z: 600, w: 30, h: 14 }); crowd(); later(() => { V.close = 0; home(); }, 1150 / w.pace);
   }
+  /* the two rooms you start with, as they were before anyone lifted a finger: { op: [1, 2, 3, 4], wait: [4] }, what still has to come off each one (1 planks, 2 webs,
+     3 the hole in the roof, 4 rubble); [] is the bare room, and one that isn't named is as good as new. For the opening (docs/boards/game/OPENING.md) */
+  const wreck = l => { wrecked = { ...l }; };
+  /* how far the practice reaches, in the picture's own pixels: { x, y, w, h } from the middle of the first room's back corner */
+  function reach() { let x0 = 0, x1 = 0, y0 = 0, y1 = 0; for (const id of IDS) if (has(id)) { const r = ROOM[id]; x0 = Math.min(x0, (r.x - r.z - 84) * R2); x1 = Math.max(x1, (r.x + 84 - r.z) * R2); y0 = Math.min(y0, (r.x + r.z) * R2 / 2 - 41); y1 = Math.max(y1, (r.x + r.z + 168) * R2 / 2); } return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 }; }
+  /* a room as the page shows it: at a level, or (0) as it is before it's bought */
+  function picture(id, l) { const a = l ? art(id, l) : ['ruins', ROOM[id].ruin], n = a ? a[0] : 'ruins', f = a ? a[1] : ROOM[id].ruin || 0, q = w.E.SPR[n].f[f]; return w.E.still(n, f, { crop: [q[4] - 48, q[5] - 26, 96, 80], amb: .24, key: .72, map: l ? null : [[M.MOSS, 82], [M.LEAF, 92]] }); }
   /* which room is there: at (x, y) in the scene, from the middle of the view. null: the yard */
-  const spot = (x, y) => { const a = x / R2, b = y / R2 * 2, X = (a + b) / 2, Z = (b - a) / 2; for (const id in ROOM) { const r = ROOM[id]; if (X >= r[1] && X < r[1] + 84 && Z >= r[2] && Z < r[2] + 84) return id; } return null; };
-  return { spot, street: () => iso(70, 0, 262), sky: Y.look, showRooms, build, seat, unseat, out, drawPractice };
+  const spot = (x, y) => { const a = x / R2, b = y / R2 * 2, X = (a + b) / 2, Z = (b - a) / 2; return IDS.find(id => { const r = ROOM[id]; return X >= r.x && X < r.x + 84 && Z >= r.z && Z < r.z + 84; }) || null; };
+  return { spot, street: () => iso(70, 0, 262), sky: Y.look, showRooms, build, wreck, reach, picture, seat, unseat, out, drawPractice };
 };

@@ -29,15 +29,17 @@ module.exports = async function open(o) {
   /* ---------- the camera ---------- */
   /* how small and how big the practice can be looked at, in page pixels to one of its own: all of it to the harbor, and one patient's face. base: as it opens */
   const FAR = () => Math.max(W / 760, .62), CLOSE = 4.5; let base = 1;
-  function home() { if (mode === 'fight') { V.tx = w.span ? w.span.x : 10; V.ty = 0; } else { V.tx = 28; V.ty = 38; } V.near = 1; }
+  /* the middle of what's built, where it opens */
+  const middle = () => { const r = K.reach(); return [Math.max(28, r.x), Math.max(38, r.y)]; };
+  function home() { if (mode === 'fight') { V.tx = w.span ? w.span.x : 10; V.ty = 0; } else [V.tx, V.ty] = middle(); V.near = 1; }
   function frameUp(hard) {
     const a = w.area || { x: 0, y: 0, w: W, h: H }, fight = mode === 'fight';
-    let s = fight ? Math.min(a.w / ((a.w < 500 ? 212 : 238) + (w.span ? w.span.more : 0)), a.h / 156) : Math.min(a.w / 326, a.h / (V.wide ? 232 : 186));
+    let s = fight ? Math.min(a.w / ((a.w < 500 ? 212 : 238) + (w.span ? w.span.more : 0)), a.h / 156) : Math.min(a.w / Math.max(326, K.reach().w + 34), a.h / Math.max(V.wide ? 232 : 186, K.reach().h + 34));
     s = clamp(s, fight ? 1.15 : .95, 3.4); if (!fight) { base = s; s = clamp(s * V.near, FAR(), 5); } if (!fight && V.close) s = Math.min(4, s * V.close); s = Math.max(s, W / 760);
     V.ts = s; V.tax = (a.x + a.w / 2) / s; V.tay = fight ? Math.min((a.y + a.h) / s - 17, (a.y + a.h / 2) / s + 66) : (a.y + a.h / 2) / s;
     if (hard) { V.s = V.ts; V.ax = V.tax; V.ay = V.tay; V.x = V.tx; V.y = V.ty; }
   }
-  const lookAt = (x, y, s) => { V.tx = clamp(x, -170, 190); V.ty = clamp(y, -60, clamp(330 - H / s / 2, 60, 190)); };
+  const lookAt = (x, y, s) => { V.tx = clamp(x, -170, 320); V.ty = clamp(y, -60, clamp(360 - H / s / 2, 60, 240)); };
   /* a point in the burrow, in page pixels: where it is now, or (t) where the camera is heading */
   const view = (p, t) => mode === 'fight' ? { x: ((t ? V.tax : V.ax) + p.x - (t ? V.tx : V.x)) * (t ? V.ts : V.s), y: ((t ? V.tay : V.ay) - p.y + (t ? V.ty : V.y)) * (t ? V.ts : V.s) } : { x: 0, y: 0 };
   function resize() {
@@ -80,7 +82,7 @@ module.exports = async function open(o) {
   function season() { const n = K.sky().s.name; if (dressing !== n) { dressing = n; w.E.use(n); } return Promise.all(['yard', n].map(x => w.E.load(x))).then(() => { if (dressing === n) w.E.use(n); }, () => { dressing = null; }); }
   const api = {
     season, get sky() { return K.sky(); }, art, ...B.api,
-    showRooms: K.showRooms, build: K.build, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
+    showRooms: K.showRooms, build: K.build, wreck: K.wreck, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
     project: p => view(p), settle: p => view(p, true), free(r) { w.area = r; },
     /* looking around the practice: by so many of the page's pixels; so much closer, holding still what's at x, y there (two fingers, the wheel),
        or gliding to it (a button); and what's there. A tap or a drag ends the look at the street */
@@ -90,12 +92,12 @@ module.exports = async function open(o) {
       lookAt(V.tx + (held ? x - a.x - a.w / 2 : 0) * d, V.ty + (held ? y - a.y - a.h / 2 : 0) * d, s); if (held || calm) V.snap = true;
     },
     /* back to how it opens. looked: can it come closer, go further, and has it been moved at all? */
-    rest() { glance = 0; home(); if (calm) V.snap = true; }, get looked() { const s = base * V.near; return { closer: s < Math.max(CLOSE, base) - .01, further: s > FAR() + .01, moved: V.near !== 1 || V.tx !== 28 || V.ty !== 38 }; },
-     spot: (x, y) => K.spot(x / V.s - V.ax + V.x, y / V.s - V.ay + V.y),
+    rest() { glance = 0; home(); if (calm) V.snap = true; }, get looked() { const [x, y] = middle(), s = base * V.near; return { closer: s < Math.max(CLOSE, base) - .01, further: s > FAR() + .01, moved: V.near !== 1 || V.tx !== x || V.ty !== y }; },
+    spot: (x, y) => K.spot(x / V.s - V.ax + V.x, y / V.s - V.ay + V.y),
     wide(on) { V.wide = on; if (!on) { glance = 0; home(); } },
     /* the first visit of a season: one look at the street, then back */
     glance() { if (calm) return; const g = glance = {}, [x, y] = K.street(); V.tx = x; V.ty = y; V.near = 1.25; w.wait(3400).then(() => { if (glance === g && mode !== 'fight') { glance = 0; home(); } }); },
-    scene(m) { if (m === mode) return; mode = m; w.E.use(m === 'fight' ? 'gumwood' : 'people'); if (m !== 'fight') season(); w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
+    scene(m) { if (m === mode) return; mode = m; w.E.use(m === 'fight' ? 'gumwood' : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') season(); w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
     tick(f) { ticks.push(f); }, setSpeed(s) { w.pace = s; },
     close() {
       if (closed) return; closed = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers.clear(); tweens = []; sized.disconnect();
@@ -119,7 +121,10 @@ module.exports = async function open(o) {
   api.region = later('gumwood'); api.region().catch(() => { /* asked for again when a night begins */ });
   /* and the practice's: its patients' faces, and what they leave. Asked for when it's first by day; without it they come without a picture */
   api.people = later('people'); api.here = n => w.E.has(n);
-  for (const [k, n, c] of [['steri', 'steri', [38, 26, 82, 70]], ['xray', 'xray', [34, 24, 82, 70]], ['pharmacy', 'pharm', [16, 6, 82, 70]]]) art[k] = w.E.still(n, 0, { crop: c, amb: .2, key: .72 });
+  /* the practice's rooms, all but the two it starts with. Until they're in, the ones that stand look like the ruins they were */
+  api.rooms = later('rooms');
+  /* a room at one of its levels (0: before it's bought), as a picture for the page */
+  api.room = (id, l) => { const k = 'room:' + id + l; return art[k] && art[k].in === w.E.has('rooms') ? art[k].src : (art[k] = { in: w.E.has('rooms'), src: K.picture(id, l) }).src; };
   // the stage's own size, not the window's: opened from inside the hub, it isn't full height yet when this runs
   const sized = new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H || V.dpr !== Math.min(3, devicePixelRatio || 1)) resize(); });
   resize(); B.api.reset(); sized.observe(root);

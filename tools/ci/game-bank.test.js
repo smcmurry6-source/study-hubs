@@ -96,6 +96,11 @@ function see(me, all, bank, c, right, { mid } = {}) {
   for (; ; n++) { assert.ok(n < 20); if (mid) bank = mid(n, bank) || bank; const ctx = here(); v = visits.load(JSON.parse(JSON.stringify(v)), ctx); if (!v) return { v, said, bank }; const x = visits.next(v, ctx); if (!x) break; assert.equal(bank.byId.get(x.q.id), x.q, 'the question as it is now'); assert.equal(v.end, null); const ok = right(n); visits.answer(v, x.q, { pick: ok ? x.q.answer : (x.q.answer + 1) % x.q.choices.length, sure: true, shown: null }); said.push([x.q.id, ok]); }
   const rows = visits.finish(v, here(), 'letter'); rows.forEach(r => me.answer(r.q.id, r.ok)); return { v, rows, said, bank };
 }
+test('the rooms bring more patients in, and their visits pay more', () => {
+  const at = l => visits.perDay({ op: 1, wait: 1, ...l }), pays = l => Object.values(visits.rates({ op: 1, wait: 1, ...l })); assert.deepEqual([at({}), at({ wait: 2 }), at({ op2: 1 }), at({ wait: 3, op2: 3 })], [2, 3, 3, 6]); assert.deepEqual([pays({}), pays({ op: 2 }), pays({ op: 3, op2: 2 }), pays({ op: 3, op2: 3 })], [[25, 60], [30, 60], [35, 60], [44, 75]]);
+  const bank = bankOf.make(cases), ctx = { ...student(6).ctx(bank), cases: visits.cases(boxes, bank) }, d = visits.day(null, ctx); assert.equal(d.ids.length, 2); const more = visits.day(d, ctx, { perDay: 3 }); assert.deepEqual([more.ids.length, more.ids.slice(0, 2)], [3, d.ids], 'a room built today brings someone in today');
+  const c = ctx.cases[0], v = visits.visit(c, { seed: 'x', name: 'Ruth' }); c.items.forEach(q => visits.answer(v, q, { pick: q.answer, sure: true, shown: null })); visits.finish(v, ctx, null, visits.rates({ op: 2, op2: 3 })); assert.deepEqual([v.end.each, v.end.pay], [38, c.items.length * 38 + 75]); assert.equal(visits.load(JSON.parse(JSON.stringify(v)), ctx).end.each, 38);
+});
 test('1,000 days: two patients a day, the same all day, with new cases, the ones sent on and the ones from months ago', () => {
   const bank = bankOf.make([...real, ...cases]), all = [...core.cases, ...boxes]; let days = 0, seen = 0, back = 0, again = 0; const met = new Set();
   for (let s = 1; s <= 5; s++) {
@@ -168,4 +173,16 @@ test('5,000 questions: the next one in under 5 ms', () => {
   for (let i = 0; i < 50; i++) { me.setDay(i); rules(play(me, bank, 16).got); }
   const all = Array.from({ length: 1200 }, (_, i) => ({ id: 'c' + i, units: [units[i % units.length]], box: [['Patient', 'Male, 40 years old']], items: [0, 1, 2, 3].map(k => bank.list[(i * 4 + k) % bank.list.length].id) })), c2 = { ...ctx, cases: visits.cases(all, bank) }, days = [];
   for (let i = 0; i < 30; i++) { const t = performance.now(); visits.waiting(visits.day(null, c2), c2); days.push(performance.now() - t); } days.sort((a, b) => a - b); assert.ok(days[15] < 25, `a day with 1,200 cases took ${days[15].toFixed(1)} ms`);
+});
+/* the Library reads the hub's own notes, so a unit written tomorrow is on the shelf by itself */
+const notes = require('../../src/boards/pocket/learn/notes.js'), readings = require('../../hubs/boards/content/notes.json').full;
+test('every unit with notes is on the Library’s shelves, in whole sections with nothing left that leads out of the game', () => {
+  const near = unitsOf('gumwood'), all = notes.shelves(readings, near), many = Object.keys(readings).filter(u => /<section\b/.test(readings[u])); assert.deepEqual(all.map(s => s.id).sort(), many.sort()); assert.ok(all.length >= 19); assert.deepEqual(all.filter(s => s.near).map(s => s.id), near.filter(u => many.includes(u))); assert.ok(all[0].near);
+  for (const { id } of all) { const list = notes.sections(readings[id]); assert.ok(list.length > 1, id); assert.equal(new Set(list.map(s => s.id)).size, list.length);
+    for (const s of list) { const at = `${id}/${s.id}`; assert.ok(s.title.length > 2 && !/[<>]/.test(s.title), at); assert.ok(s.minutes >= 1 && s.minutes < 20, `${at}: ${s.minutes} minutes`); assert.ok(!/<a\b|<\/a>|<footer|class="ref"|\sid="|<script|\son\w+=/i.test(s.html), at); for (const t of ['div', 'table', 'ul', 'p', 'span', 'section', 'details', 'aside']) assert.equal((s.html.match(new RegExp(`<${t}\\b`, 'g')) || []).length, (s.html.match(new RegExp(`</${t}>`, 'g')) || []).length, `${at}: every <${t}> is closed`); } }
+  assert.deepEqual([notes.sections(''), notes.sections(null), notes.shelves(null, near)], [[], [], []]);
+});
+test('a section counts for one night, once for its unit, and for as many units as the Library holds', () => {
+  const at = { night: 5, unit: 'perio', section: 'a', most: 1 }, one = notes.done(null, at); assert.deepEqual(one, { night: 5, units: ['perio'], at: ['perio/a'] });
+  assert.equal(notes.done(one, at), null); assert.equal(notes.done(one, { ...at, unit: 'endo' }), null); assert.deepEqual(notes.done(one, { ...at, unit: 'endo', most: 2 }).units, ['perio', 'endo']); assert.deepEqual(notes.done(one, { ...at, night: 6, unit: 'endo' }).units, ['endo']); assert.equal(notes.forNight(one, 6), null); assert.equal(notes.forNight({ night: 6 }, 6), null);
 });

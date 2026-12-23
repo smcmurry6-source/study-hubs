@@ -92,20 +92,18 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   *Done 2026-12-23. For the next session:* CLINIC.md's "As built" has how it works; TECH.md has the renderer's side. `data/seasons.js` is the calendar, the sun and
   the weather, `world/yard.js` everything outdoors, `ui/around.js` looking around. `window.DP_WHEN = { day, hour, weather }` moves the clock, for the tests, `look.js`
   and the play link's Season button (`tools/boards/play-switch.js`). `main.js`'s phases by day are `home`, `title` (tonight's sheet), `waiting` and `rooms`; `practice` is gone.
-- [ ] **DP-08b The practice, part 2: the rooms.** The nine rooms not drawn yet, all fourteen at three levels, buying and moving, the grid, and what the rooms do.
-  Split from DP-08 on 2026-12-23, too big for one session. What was worked out for it, as a proposal, not a rule:
-  - **The floor plan.** Rooms are 84 units square, at x = 84 × column, z = 84 × row; tall back walls only on row 0 and column 0. Row 0: operatory, sterilization, x-ray,
-    surgery, library. Row 1: waiting room, pharmacy, hygiene bay, second operatory, dental lab. Row 2: the front path and yard, kids' corner, break room, terrarium,
-    garden. A room not built yet is the `lot` sprite. `TREES` in `world/yard.js` name the cell they stand in as their 4th item, so they go when it's built or offered.
-    The home view (`home()`, `frameUp()` and `pan()`'s limits in `world/index.js`) fits today's five rooms and has to grow with it.
-  - **Levels.** `data/night-rooms.js`, `rules/night.js` and `rules/fight.js` already do levels 1 to 3; `begin()` in `main.js` passes 1 for every room, and `save.buy(room)`
-    buys only level 1. Prices are CLINIC.md's: the first, twice it, three and a half times it. The waiting room and operatory need two prices of their own.
-  - **Perks with no screen yet:** the hygiene bay's free upgrade (`n.polish`), the surgery suite's choice of charm and the one it keeps, the lab's, the kids' corner's, the garden's.
-    By day: the second operatory (`perDay` in `day.js`; at level 3 cases pay 25% more), the library (from `engine.readings`), the terrarium (its growth waits for DP-10).
-  - **The grid.** 7-unit squares, 12 by 12 a room, with the free ones worked out by the baker; each placed thing its own line in the save, so two devices' moves merge;
-    two on one square settled the same way everywhere. The thank-yous move onto it from `SPOTS`. The 120 pieces are DP-09's.
-  - **Also:** the seasons' own sounds outside (rain, birds, wind; the practice has one air today), and `node tools/pocket/sim.js` again, since every room at level 3 adds
-    about 13 points against 8 planned.
+- [x] **DP-08b The practice, part 2: the rooms.** All fourteen rooms at three levels, ruins in place of the rooms you haven't bought, buying and making better, what every
+  room does by night and by day, the Library, and the two starting rooms as a wreck in layers for DP-10b.
+  *Done 2026-12-23. For the next session:* CLINIC.md's "As built" under Rooms has what each room does. `data/rooms.js` has prices and words, `data/night-rooms.js` and
+  `data/day-rooms.js` the numbers, `world/plan.js` where each stands, who works there and the way between them. `save.levels` is `{ id: 1 to 3 }`. The other rooms' pictures are a
+  sheet of their own (`rooms`), which shares a place with the burrow's: never give two sheets a sprite with the same name (a test says so). For DP-10b, `W.wreck({ op: [1, 2, 3, 4],
+  wait: [...] })` says what is still wrong with the two rooms, and `node tools/pocket/look.js <out> rooms --jobs 10` shows each layer. A full house is very busy to look at; leave floor free in DP-08c.
+- [ ] **DP-08c The practice, part 3: placing things, and the seasons' sounds.** Left from DP-08b on 2026-12-23, and comes before DP-09, whose 120 pieces stand on this grid. As a proposal, not a rule:
+  - **The grid.** 7-unit squares, 12 by 12 a room and some in the yard, with the free ones worked out by the baker from what each level's furniture covers; doors and the ways through
+    (`way()` and each room's `hub` in `world/plan.js`) stay clear. Pick up, turn, put down, by hand, by key and at 320 px. Each placed thing is its own line in the save, so two
+    devices' moves merge; two on one square are settled the same way everywhere, and a room made better later never loses what stood in it.
+  - **The thank-yous** move onto it from `SPOTS` in `world/clinic.js`, and can be moved.
+  - **The seasons' own sounds outside:** rain, birds, wind. The practice has one air today (`sound/files.js`; `tools/pocket/music/README.md` has how to render and push).
 - [ ] **DP-09 Decorations and people.** 120 pieces in ten sets, keepsakes, staff, regulars and their routines, Floss.
 - [ ] **DP-09b The story's bones.** [LORE.md](LORE.md): the whole story as a two-page outline, every thread with the brief that plants, repeats and pays it
   off; the memory and `data/callbacks.js` with its first 60 lines; The Harbor Molar; Gumwood's wrapper, legend, postcard and details. It comes before

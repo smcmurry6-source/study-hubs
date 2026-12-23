@@ -59,6 +59,7 @@ Questions are the hub's daily plan (`shPlan`) wearing a costume. For each night'
   that are nearly due, so playing a lot doesn't bury you next week.
 - **Study something:** on the patient card you can choose units ("pharmacology and anatomy tonight"). Then every question is
   from them, in any region. The world never decides what you may study.
+- **Read in the Library before a night** (DP-08b): for that night the unit counts as one of the region's. Which questions are due, and the limits, don't change.
 - Never two on one concept in a row, never the same question twice in a night except a miss coming back, at most four in a row
   from one unit.
 - Answering a question in the plan ticks **Today's 12** in the hub, and the other way around.

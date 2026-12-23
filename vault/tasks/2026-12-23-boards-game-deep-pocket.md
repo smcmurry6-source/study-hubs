@@ -59,7 +59,6 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] Night length: 14 to 18 questions in only a bit over half of cleared nights, against a target of 90% (DP-02). In DP-04 the middle night is about 10 to 15
       minutes (worked out, not timed on a person: see the log). Sam's nights at the first ▲ say whether the long ones matter; if they do, the path has to be a fixed length
 - [ ] A finished night pays XP and the arcade's crowns, now that `migration_v110.sql` is applied (since DP-04 only its answers pay, as they always did)
-- [ ] Rooms at level 3 add about 13 points, against 8 planned (DP-08b or DP-20)
 - [x] `migration_v110.sql` applied (2026-12-23)
 - [x] `migration_v111.sql` applied (2026-12-23, Sam in chat: "Merge the migration"), in `supabase/schema.sql` here; its job, `sh-game`, runs every 5 minutes
 - [ ] v110's and v111's lines in `supabase/schema.sql` on `main` too (they're on `claude/boards-hub` only): until then a migration written from `main`'s copy of
@@ -73,7 +72,10 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] The two instrument libraries (FluidR3 GM, MuseScore General, both MIT) credited on the About page (DP-22; the names are in `tools/pocket/music/README.md`)
 - [ ] The game begins with the opening and at the practice, for a new player and a returning one ([OPENING.md](../../docs/boards/game/OPENING.md), DP-10b; Sam, 2026-12-23)
 - [x] The practice is in the real world's season, all year (DP-08; Sam, 2026-12-23)
-- [ ] The other nine rooms, three levels, moving things and what each room does (DP-08b, split from DP-08), and the seasons' own sounds outside
+- [x] The other nine rooms, three levels and what each room does (DP-08b, 2026-12-23)
+- [ ] Placing and moving things on a grid, the thank-yous on it, and the seasons' own sounds outside (DP-08c, split from DP-08b; before DP-09)
+- [ ] The rooms at level 3 add 15.7 points to the win rate at 60% right, against 8 planned for level 1: look again in DP-20 ([RULES.md](../../docs/boards/game/RULES.md))
+- [ ] A practice with every room at level 3 is very full to look at, above all on a phone: Sam's word on it, then DP-08c or DP-21
 - [ ] The Crown Harbor collection and the boards trophies ([REWARDS.md](../../docs/boards/game/REWARDS.md), DP-19b; Sam, 2026-12-23), its migration applied only at the launch
 - [ ] How smoothly the practice runs on a real phone: only tried on a computer without a graphics chip, where it can't be told (Sam's play link, or DP-21)
 - [ ] The 24 briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
@@ -81,7 +83,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] The lore, threads, callbacks and small details of [LORE.md](../../docs/boards/game/LORE.md) (DP-09b, every region, paid off in DP-18; Sam, 2026-12-23)
 - [ ] More than one song a place, cycling, and music that reacts to the game ([ART_AND_SOUND.md](../../docs/boards/game/ART_AND_SOUND.md), DP-10c, then each region; Sam, 2026-12-23)
 - [x] Pan and zoom at the practice, in and out, with buttons to show it's there (Sam, 2026-12-23)
-- [ ] The practice starts as a boarded-up wreck, repaired with Timmy's last dollar, and unbought rooms are ruins (DP-08b draws it, DP-10b plays it; Sam, 2026-12-23)
+- [ ] The practice starts as a boarded-up wreck, repaired with Timmy's last dollar, and unbought rooms are ruins (Sam, 2026-12-23): drawn in DP-08b, the wreck in layers too; DP-10b plays it
 
 ## Log
 
@@ -119,5 +121,7 @@ at the first unticked brief, on `claude/boards-hub`.
   the boards shelf. The pieces and numbers are the agent's picks. A new brief, DP-19b; DP-10 has the save count what it needs.
 - 2026-12-23: **DP-08 part 1 done**: the game opens in the practice, in the real season and hour, for everyone. DP-08 was too big for one session: the rooms, their levels and the grid are
   DP-08b, next. Looked at in all four seasons and their first weeks at morning, evening and night, on a phone and a laptop, by script.
+- 2026-12-23: **DP-08b done**: fourteen rooms at three levels, ruins until they're bought, what each one does, and the Library. $106,500 in all. Moving things about and the seasons' sounds were split off as
+  DP-08c, next. Looked at by script at each level, by day and night, on a phone and a laptop; not on a real phone.
 
 ## Outcome

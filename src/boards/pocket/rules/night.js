@@ -1,14 +1,14 @@
 /* A night: the path, what you pick up on it, and the pay. Plain data, like a fight, so it can be saved at any point and picked up.
 
    stage says what it waits for:
-     path     go(n, k)                    k is one of ways(n)
+     path     go(n, k)                    k is one of ways(n); polish(n, u) first, when the Hygiene bay has one free
      fight    the fight's own actions on n.fight, then settle(n) once it's over
      pick     take(n, k) or take(n, null); reroll(n)
      charm    wear(n, k)                  one to choose, or null
      camp     camp(n, 'rest' | 'polish' | 'talk', u)
      peddler  buy(n, k), sell(n, u), then leave(n)
      encounter  meet(n, k), then reply(n, right) if it asked, or pay it with offer(n, u) if it wants an instrument
-     over     pay(n) */
+     over     pay(n); n.offer is the charms the Surgery suite can keep one of, after a night that was won */
 'use strict';
 const { DEF, BAG } = require('../data/instruments.js'), { taught } = require('../data/lessons.js'), CHARMS = require('../data/charms.js'), KITS = require('../data/kits.js'), { GERMS, FIRST, byRegion } = require('../data/germs.js');
 const MOODS = require('../data/moods.js'), DEPTHS = require('../data/depths.js'), ROOM = require('../data/night-rooms.js'), TRADES = require('../data/encounters.js'), { scenes } = require('../data/scenes.js'), B = require('../data/balance.js');
@@ -22,13 +22,14 @@ function create({ seed = 1, region = 'gumwood', story = 0, kit = 'student', dept
   const K = KITS[kit], n = {
     v: 1, seed: seed | 0, teach, region, story, kit, depth, mood, rooms: { ...rooms }, helper, pool: pool.slice(), charms: carried ? [carried] : [], uid: 0, bag: [], tally: {}, coin: 0,
     max: 0, hp: 0, stage: 'path', at: -1, way: 0, trail: [], path: null, fight: null, offer: null, shop: null, meeting: null, after: null, family: null,
-    asked: 0, right: 0, best: 0, streak: 0, stops: 0, earned: { tips: 0 }, spent: 0, lost: 0, won: null, friends: [], polish: room({ rooms }, 'hygiene', 'polish'), rolls: room({ rooms }, 'kids', 'reroll'), flowers: 0, swapped: false, met: null,
+    asked: 0, right: 0, best: 0, streak: 0, stops: 0, earned: { tips: 0 }, spent: 0, lost: 0, won: null, friends: [], polish: room({ rooms }, 'hygiene', 'polish'), rolls: room({ rooms }, 'kids', 'reroll'), flowers: 0, swapped: false, met: null, read: null,
   };
   n.max = Math.min(K.health, depth >= 3 ? K.health - (HEALTH - DEPTHS[2].n) : K.health) + room(n, 'break', 'health'); n.hp = n.max;
   n.bag = (teach === 1 ? BAG : K.bag).map(id => card(n, id)); n.path = teach === 1 ? { stops: [[{ kind: 'boss', to: [] }]] } : path.make(n, { depth, mood, region, garden: rooms.garden || 0, teach });
   if (mood === 'family') n.family = ['scaling', 'handpiece', 'medicine', 'prevention', 'restoration'][Math.floor(next(n) * 5)];
   for (let i = room(n, 'lab', 'upgrade'); i > 0; i--) { const c = ripe(n)[0]; if (c) c.up = 1; }
-  if (room(n, 'lab', 'starts')) { n.offer = some(n, room(n, 'lab', 'starts')); n.stage = 'pick'; } else if ((solace || teach === GIFTED) && taught(teach, 'charm')) charm(n, 3, 'common');
+  const gift = (solace || teach === GIFTED) && taught(teach, 'charm'), more = teach === 1 ? 0 : room(n, 'lab', 'starts');
+  if (more) { n.offer = some(n, more); n.stage = 'pick'; if (gift) n.after = ['gift']; } else if (gift) charm(n, 3, 'common');
   return n;
 }
 const GIFTED = 4;      // the night charms are new starts with one to choose
@@ -71,9 +72,11 @@ function go(n, k) {
 /* who's there, and what they offer: someone new tonight, with two things on offer that have been met by now */
 function someone(n) {
   const can = s => s.offers.filter(id => taught(n.teach, TRADES[id].after || 'path')), all = scenes(n.region).filter(s => can(s).length > 1), fresh = all.filter(s => !(n.met || []).includes(s.id));
-  const s = shuffle(n, fresh.length ? fresh : all)[0], from = shuffle(n, can(s)).slice(0, room(n, 'garden', 'pair') ? 3 : 2); n.met = [...(n.met || []), s.id];
+  const rare = room(n, 'garden', 'rare') ? s => can(s).some(id => RARE(TRADES[id].win)) : () => false, k = room(n, 'garden', 'pair') ? 3 : 2, best = l => l.some(rare) ? l.filter(rare) : l;
+  const s = shuffle(n, best(fresh.length ? fresh : all))[0], got = shuffle(n, can(s)), from = (rare(s) ? got.sort((a, b) => RARE(TRADES[b].win) - RARE(TRADES[a].win)) : got).slice(0, k); n.met = [...(n.met || []), s.id];
   return { scene: s.id, from: s.offers.filter(id => from.includes(id)), asked: null };
 }
+const RARE = w => w.charm || w.instrument ? 1 : 0;
 function helperN(n, id) { return fights.helped({ helper: n.helper, mood: n.mood }, id); }
 /* which germs, and how strong */
 function foes(n, kind) {
@@ -102,16 +105,18 @@ function settle(n) {
   if (s.grew) n.max += s.grew; n.hp = Math.min(n.max, s.hp); n.asked += s.asked; n.right += s.right; n.best = Math.max(n.best, s.best); n.streak = s.streak; n.tally = s.tally; n.coin = s.coin; n.lost += s.stolen; n.earned.tips += s.tips;
   s.friends.forEach(id => { if (!n.friends.includes(id)) n.friends.push(id); }); n.fight = null; n.offer = null;
   if (s.over === 'lose') { n.won = false; n.stage = 'over'; return n; }
-  cleared(n); if (kind === 'boss') { n.won = true; n.stage = 'over'; n.offer = room(n, 'surgery', 'charms') ? charmsFor(n, 1 + room(n, 'surgery', 'charms')) : null; return n; }
+  cleared(n); if (kind === 'boss') { n.won = true; n.stage = 'over'; n.offer = room(n, 'surgery', 'carry') && n.charms.length ? n.charms.slice() : null; return n; }
   if (kind === 'tough' && n.charms.includes('lunchbox')) heal(n, CHARMS.lunchbox.n);
   n.offer = some(n, 3); n.stage = 'pick'; if (kind === 'tough') n.after = Array(n.mood === 'fullmoon' ? 2 : 1).fill('charm');
   return n;
 }
 function cleared(n) { n.stops++; const stop = n.path.stops[n.at][n.way]; if (stop.bleeding) n.flowers++; if (stop.side) { if (next(n) < .5) n.earned.tips += 40; else n.side = 1; } }
 /* on to whatever is still owed, then the path */
-function on(n) { n.offer = null; if (n.after && n.after.length) { n.after = n.after.slice(1); const keep = n.after; charm(n, 2); n.after = keep; return n; } n.after = null; if (n.side) { n.side = 0; charm(n, 1); return n; } n.stage = 'path'; return n; }
+function on(n) { n.offer = null; if (n.after && n.after.length) { const [what, ...keep] = n.after; if (what === 'gift') charm(n, 3, 'common'); else charm(n, 2 + room(n, 'surgery', 'charms')); n.after = keep; return n; } n.after = null; if (n.side) { n.side = 0; charm(n, 1); return n; } n.stage = 'path'; return n; }
 function take(n, k) { if (n.stage !== 'pick' || (k !== null && !n.offer[k])) return n; if (k !== null) n.bag.push(card(n, n.offer[k].id, n.offer[k].up)); return on(n); }
-function reroll(n) { if (n.stage === 'pick' && n.rolls > 0) { n.rolls--; n.offer = some(n, 3); } return n; }
+function reroll(n) { if (n.stage === 'pick' && n.rolls > 0) { n.rolls--; n.offer = some(n, n.offer.length); } return n; }
+/* the Hygiene bay's: one instrument, on the way down */
+function polish(n, u) { const c = n.stage === 'path' && n.polish > 0 && n.bag.find(c => c.u === u && !c.up); if (c) { c.up = 1; n.polish--; } return n; }
 function wear(n, k) { if (n.stage !== 'charm' || (k !== null && !n.offer[k])) return n; if (k !== null) put(n, n.offer[k]); return on(n); }
 function put(n, id) { n.charms.push(id); if (id === 'glass') { n.max = Math.min(n.max, CHARMS.glass.n); n.hp = Math.min(n.hp, n.max); } }
 
@@ -160,14 +165,16 @@ const STALLS = [{ odds: 1 / 2, stake: 20, pays: 42 }, { odds: 1 / 6, stake: 10, 
 function bet(n, k) { const b = STALLS[k]; if (n.region !== 'fair' || n.stage !== 'path' || !b || n.betAt === n.at || money(n) < b.stake) return n; n.betAt = n.at; n.spent += b.stake; n.bet = next(n) < b.odds; if (n.bet) n.earned.tips += b.pays; return n; }
 
 /* ---------- the pay ---------- */
-function earned(n) { const s = n.fight; return (n.right + (s ? s.right : 0)) * PAY.right + n.stops * PAY.stop + n.earned.tips - n.lost; }
+function earned(n) { const s = n.fight; return (n.right + (s ? s.right : 0)) * PAY.right + n.stops * PAY.stop + n.earned.tips + (n.read ? n.read.sum : 0) - n.lost; }
+/* a right answer from a unit read about in the Library tonight: n.read is { units, pay, sum }, set before the way down (main.js) */
+function studied(n, unit) { if (n.read && n.read.units.includes(unit)) n.read.sum += n.read.pay; return n; }
 function pay(n) {
   const more = (n.mood === 'payday' ? MOODS.payday.pay : 0) + .08 * n.depth + (n.charms.includes('change') ? CHARMS.change.n : 0), lines = [[`${n.right} right ${n.right === 1 ? 'answer' : 'answers'}`, n.right * PAY.right]];
   if (n.best >= 3) lines.push([`Best run of ${n.best}`, n.best * PAY.run]);
-  if (n.stops && n.teach !== 1) lines.push([`${n.stops} ${n.stops === 1 ? 'stop' : 'stops'} cleared`, n.stops * PAY.stop]); if (n.won) lines.push(['Pocket cleared', PAY.boss]); if (n.earned.tips) lines.push(['Found on the way', n.earned.tips]);
+  if (n.stops && n.teach !== 1) lines.push([`${n.stops} ${n.stops === 1 ? 'stop' : 'stops'} cleared`, n.stops * PAY.stop]); if (n.won) lines.push(['Pocket cleared', PAY.boss]); if (n.read && n.read.sum) lines.push(['From what you read', n.read.sum]); if (n.earned.tips) lines.push(['Found on the way', n.earned.tips]);
   const sum = lines.reduce((a, l) => a + l[1], 0); if (more) lines.push(['Tonight’s extra', Math.round(sum * more)]); if (n.lost) lines.push(['Taken by gremlins', -n.lost]); if (n.spent) lines.push(['Spent on the way', -n.spent]);
   return { lines, total: Math.max(n.right * PAY.right - n.spent, lines.reduce((a, l) => a + l[1], 0), 0) };
 }
 /* what it would pay if it ended now, the fight in progress and all: it goes in the save as it's earned */
 function soFar(n) { const s = n.fight; return pay(s ? { ...n, right: n.right + s.right, best: Math.max(n.best, s.best), lost: n.lost + s.stolen, earned: { tips: n.earned.tips + s.tips } } : n); }
-module.exports = { soFar, some, create, ways, cable, go, settle, take, reroll, wear, camp, buy, sell, leave, fair, meet, reply, offer, bet, STALLS, money, pay, foes };
+module.exports = { soFar, some, create, ways, cable, go, settle, take, reroll, polish, studied, wear, camp, buy, sell, leave, fair, meet, reply, offer, bet, STALLS, money, pay, foes };
