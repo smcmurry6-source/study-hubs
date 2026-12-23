@@ -14,6 +14,10 @@ You always land in the clinic. Three things are possible, and the first is one t
 A new game begins with the opening: Timmy graduates, comes to Crown Harbor and unlocks the door of his own practice. The tutorial is played
 there, and the first night comes after it, never before (Sam, 2026-12-23: [OPENING.md](OPENING.md)).
 
+**As built** (DP-08, 2026-12-23): it opens on the practice itself with nothing over it but the day, the money and three buttons; each opens a sheet, and Escape or
+"Back to the practice" closes it. The very first time, and when a night was left in the middle, tonight's sheet is already open. Drag, pinch, the wheel and the arrow keys
+look around, and a tap on a room opens what it's for.
+
 ## Daytime patients are INBDE cases
 
 The bank has 124 cases with 493 questions: a patient box, then 2 to 6 linked questions. That is a large part of the real exam,
@@ -78,6 +82,17 @@ Today's date decides, for everyone, always. There is no season to pick or unlock
 - **Built as layers:** ground, trees, roofs and weather are separate from the buildings, so nothing has snow baked into it, and only the
   season it is gets downloaded.
 - What you placed stays where you put it, in every season. The night regions keep their own weather.
+
+**As built** (DP-08, 2026-12-23): `data/seasons.js` is all of it that isn't drawn. Season by the Central day; the hour is the player's own clock.
+
+- **The first week:** every tree, bush, patch of lawn and roof has its own moment to turn, so the two seasons stand side by side and each day has more of the new one.
+- **The sun** is where it would be over Birmingham at that date and hour, a little further south so the back walls never shade the rooms: long shadows and gold light in the evening,
+  short ones at noon in June. The windows, lamps, lanterns and indoor light follow it, and so does the music (morning, evening, night).
+- **The weather** is the same for everyone at the same hour: snow most of winter, showers in spring (umbrellas come out, puddles fill), clear summers with fireflies at dusk, fog on fall mornings
+  and evenings. With motion turned off nothing falls, drifts or flies.
+- **Clothes:** the people outside and in the waiting room are drawn again for winter, summer and fall; spring has raincoats and umbrellas.
+- **Downloads:** the yard once (about 113 KB) and only the season it is (5 to 21 KB). Without them the practice still opens, on a plain lawn.
+- Not yet: the seasons' own sounds outside, and what people say about them (DP-08b, DP-09).
 
 ## Decorating
 

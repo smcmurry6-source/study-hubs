@@ -284,5 +284,5 @@ And, checked in CI on every rules change:
   and only reached 65%. A path always the same length would be less of a choice.
 - **About even: knowledge and cleverness.** Going from 55% to 70% right adds 16 points. Playing instruments sensibly rather than at random adds
   14, and about 25 if the path and the picks were random as well. The first number is fixed by the table above.
-- **The rooms** (at 60% right) add 8 points when every one is at level 1, as planned, and 13 when every one is at level 3, which is more. DP-08 prices them;
+- **The rooms** (at 60% right) add 8 points when every one is at level 1, as planned, and 13 when every one is at level 3, which is more. DP-08b prices them;
   look at it again there and in DP-20.

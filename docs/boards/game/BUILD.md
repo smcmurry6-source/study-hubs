@@ -83,12 +83,29 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   sheets and `data/people.js` makes up the patient. The second operatory passes `perDay: 3` to `cases.day()` in `day.js`. **DP-10b's first patient** is
   `day.seat(cases.visit(null, { seed, name }, [one question id]))`: no box, one question, then Rounds and the goodbye; a drawn face of Marlo's own is still to add, since
   `people.js` makes one from the seed. Thank-yous are counted in the save (`best['thanks:letter']`) and stand in fixed places (`SPOTS` in `world/clinic.js`), eleven at most:
-  the grid can take over there. Finished cases, and those with 60% or more right, are counted for [REWARDS.md](REWARDS.md) (`save.cases`, `save.good`). The practice's own art still has the prototype's snow in it (roofs, yard, fence); nothing added here does. The fourth sheet slot
+  the grid can take over there. Finished cases, and those with 60% or more right, are counted for [REWARDS.md](REWARDS.md) (`save.cases`, `save.good`). The fourth sheet slot
   in `world/engine.js` is shared by the region and the patients (`people`): the one that's needed is loaded back in.
-- [ ] **DP-08 The practice.** Twelve rooms at three levels, the grid, buying, moving, day and night outside, and the four
-  seasons by the real date ([CLINIC.md](CLINIC.md)). From here the game opens in the practice, for everyone, not in Gumwood.
+- [x] **DP-08 The practice, part 1: outdoors, and where the game opens.** Day and night outside, and the four seasons by the real date
+  ([CLINIC.md](CLINIC.md)). From here the game opens in the practice, for everyone, not in Gumwood.
   *Seasons are done when:* each one, and the first week of each, looks right at morning, evening and night in screenshots; a test walks every day
   of a year against the site's own seasons; Sam's play link can show any of them (a switch only it has), and Sam has a picture of all four.
+  *Done 2026-12-23. For the next session:* CLINIC.md's "As built" has how it works; TECH.md has the renderer's side. `data/seasons.js` is the calendar, the sun and
+  the weather, `world/yard.js` everything outdoors, `ui/around.js` looking around. `window.DP_WHEN = { day, hour, weather }` moves the clock, for the tests, `look.js`
+  and the play link's Season button (`tools/boards/play-switch.js`). `main.js`'s phases by day are `home`, `title` (tonight's sheet), `waiting` and `rooms`; `practice` is gone.
+- [ ] **DP-08b The practice, part 2: the rooms.** The nine rooms not drawn yet, all fourteen at three levels, buying and moving, the grid, and what the rooms do.
+  Split from DP-08 on 2026-12-23, too big for one session. What was worked out for it, as a proposal, not a rule:
+  - **The floor plan.** Rooms are 84 units square, at x = 84 × column, z = 84 × row; tall back walls only on row 0 and column 0. Row 0: operatory, sterilization, x-ray,
+    surgery, library. Row 1: waiting room, pharmacy, hygiene bay, second operatory, dental lab. Row 2: the front path and yard, kids' corner, break room, terrarium,
+    garden. A room not built yet is the `lot` sprite. `TREES` in `world/yard.js` name the cell they stand in as their 4th item, so they go when it's built or offered.
+    The home view (`home()`, `frameUp()` and `pan()`'s limits in `world/index.js`) fits today's five rooms and has to grow with it.
+  - **Levels.** `data/night-rooms.js`, `rules/night.js` and `rules/fight.js` already do levels 1 to 3; `begin()` in `main.js` passes 1 for every room, and `save.buy(room)`
+    buys only level 1. Prices are CLINIC.md's: the first, twice it, three and a half times it. The waiting room and operatory need two prices of their own.
+  - **Perks with no screen yet:** the hygiene bay's free upgrade (`n.polish`), the surgery suite's choice of charm and the one it keeps, the lab's, the kids' corner's, the garden's.
+    By day: the second operatory (`perDay` in `day.js`; at level 3 cases pay 25% more), the library (from `engine.readings`), the terrarium (its growth waits for DP-10).
+  - **The grid.** 7-unit squares, 12 by 12 a room, with the free ones worked out by the baker; each placed thing its own line in the save, so two devices' moves merge;
+    two on one square settled the same way everywhere. The thank-yous move onto it from `SPOTS`. The 120 pieces are DP-09's.
+  - **Also:** the seasons' own sounds outside (rain, birds, wind; the practice has one air today), and `node tools/pocket/sim.js` again, since every room at level 3 adds
+    about 13 points against 8 planned.
 - [ ] **DP-09 Decorations and people.** 120 pieces in ten sets, keepsakes, staff, regulars and their routines, Floss.
 - [ ] **DP-10 Long play.** Helpers and befriending, the terrarium, kits' outfits, moods and Depths on screen, the almanac, the notice
   board, milestones, "When you say you're sure". The save starts counting what [REWARDS.md](REWARDS.md) needs (its "The save has to count" line lists it;
