@@ -25,14 +25,12 @@ tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, play.js (scr
 
 ## In the hub
 
-- It is the boards hub's game: More, Arcade, and a card on Home. `SH_HUB.arcade` as Chairside does today; the skin file
+- It is the boards hub's game: More, Arcade, and a card on Home. `SH_HUB.arcade` lists it; the skin file (`pocket/arcade.js`)
   loads the game on first use, so the hub itself gets no slower.
 - **Questions** are drawn by the engine's own question card inside the game's panel, and recorded through the engine's one answer
-  path (`HX.recordAnswer` with `ctx: "game"`), the way `src/boards/game/ui.js` does.
-- **The plan** comes from `shPlan` and the hub's review schedule; `src/boards/game/` shows how Today's 12 is marked.
-- **Chairside goes** in DP-01: `src/boards/game/`, `hubs/boards/game/chairside.js`, its tests, its two trophies (`cs-shift`,
-  `cs-week`) and its line in `migration_v110.sql`, which hasn't been applied. Grep every use first (`widget/ranks.js`,
-  `widget/v3.js`, `widget/pet.js`, `tools/ci/`, `tools/figures/site/medals.mjs`).
+  path (`HX.recordAnswer` with `ctx: "game"`): `src/boards/pocket/main.js`'s `lock()`.
+- **The plan** comes from `shDrill` and the hub's review schedule: `readPlan()` and `context()` in the same file.
+- **Chairside went** in DP-01 (2026-12-23), with its tests and its two trophies. `migration_v110.sql` (not applied yet) names `deep-pocket`.
 - Until launch the About page and the dashboard's "Coming soon" card still say Chairside. DP-22 changes both.
 
 ## Files that aren't code

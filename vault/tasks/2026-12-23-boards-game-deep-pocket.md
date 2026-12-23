@@ -70,5 +70,9 @@ at the first unticked brief, on `claude/boards-hub`.
   regions before launch; music composed for the game; clinic visits, a weekly challenge and a class boss; a real story with
   a cast; daytime cases plus building; nights of 10 to 15 minutes. Then: "be sure that when i add more questions to the
   boards hub they can be used easily in the game and it doesnt mess anything up" (LEARNING.md, "Adding questions").
+- 2026-12-23: **DP-01 done**: the fight and the practice play inside the boards hub on its whole bank, and Chairside is out.
+  Moving in turned up four bugs, all fixed with a check: the day's new-question limit never counted; the scene was cut short when the
+  game opened from the arcade; a double tap on "I'm sure" could press something on the next sheet; a night could go over
+  half reviews. Not tried on a real phone yet, and nobody has listened to it in the hub.
 
 ## Outcome

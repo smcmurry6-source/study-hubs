@@ -1,5 +1,7 @@
 # Boards hub: the move onto the engine (plan, 2026-11-22)
 
+**2026-12-23: Deep Pocket ([game/](game/README.md)) replaced Chairside; read Chairside below as history.**
+
 **Status: approved by Sam, 2026-11-22**, with one change: **Chairside stays** ("Sounds good except for getting rid of
 chairside. I want to keep it"; `DECISIONS.md`). Nothing in this plan is built yet. Written for the first Done when box of
 `vault/tasks/2026-11-22-boards-onto-the-engine.md` (on `main`): Sam said yes to moving boards onto the hub engine

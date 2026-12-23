@@ -1747,7 +1747,7 @@
     loadCss(WIDGET + "games.css"); loadCss(BASE + "arcade.css");
     return Promise.all([needQuestions(), needVariants(), needNotes(), needStudy(), loadScript(WIDGET + "games.js"), loadScript(BASE + "arcade.js")]).then(function(){
       if (!ARC && window.SH_ARCADE) ARC = window.SH_ARCADE({ esc: esc, state: STATE, save: saveState, toast: toast, questions: QS, lectures: LECS, lectureById: LBY, shuffled: shuffled,
-        studyDays: studyDayList, stats: function(){ return planStats; },
+        studyDays: studyDayList, stats: function(){ return planStats; }, plan: CORE.plan,
         readiness: function(id){
           var items = QBL[id] || [];
           return window.shPlan.readiness(id, { items: items, history: planHistory(items), stats: planStats, day: day(0) });

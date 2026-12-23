@@ -17,7 +17,7 @@ tool*, this page wins. On *what* the step requires, the other doc wins.
      `question-health-flags-are-leads.md`. **Not** the true/false, two-statement, numbered or "which statement" minimums:
      boards is INBDE-only (`"itemStyle": "inbde"`), and the lint *fails* those formats. **Not** `high-likelihood-topics.md`:
      boards has none (`"hy": false`).
-   - Chairside or the arcade skin: `vault/rules/arcade-skins.md`. Anything that pays XP or crowns:
+   - The game (Deep Pocket, `docs/boards/game/`) or the arcade skin: `vault/rules/arcade-skins.md`. Anything that pays XP or crowns:
      `earn-rates-stay-enjoyable.md`.
    - Any figure or image (opath and rad especially): `diagram-review.md`, `figures-teach-the-lecture.md`,
      `outside-sources-for-figures.md`, and `BUILD_SPEC.md` 4.8 (a license record per real image). `diagrams-anima.md`

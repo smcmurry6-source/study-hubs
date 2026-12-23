@@ -10,7 +10,7 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 
 Sam replaced Chairside and wants the hub to launch **with** the new game, all eight regions finished. The plan and its 22 briefs are
 in [game/](game/README.md); a game session does the next unticked one in [game/BUILD.md](game/BUILD.md). Where anything here,
-in `BUILD_SPEC.md` 6, `design/` or briefs T-16 and T-17 says Chairside, that plan wins. Unit work, the hub's art, Sam's spot
+in `BUILD_SPEC.md` 6, `design/` or briefs T-15 to T-17 says Chairside, that plan wins: its code came out in DP-01 (2026-12-23). Unit work, the hub's art, Sam's spot
 checks and the backup don't wait for it. **Most useful content now:** a second question for the 543 concepts that have one.
 
 ## One launch with all 19 units and the game (2026-12-05)
@@ -20,7 +20,7 @@ them): **"merge, launch all at once. yes to all other recomendations"**, then **
 (`DECISIONS.md`, 2026-12-05). So:
 
 - The hub goes live **once**, when **all 19 units** have their notes and checked questions and cases (`BUILD_SPEC.md` 3.1's
-  sizes, about 1,200) and **Chairside** works on T-12's daily plan, with T-14's exam blocks. Not one unit at a time.
+  sizes, about 1,200) and **the game** (Deep Pocket now) works on T-12's daily plan, with T-14's exam blocks. Not one unit at a time.
   The estimate is counted in 5-hour usage windows since 2026-12-09 (`BUILD_SPEC.md` 8.3).
 - **The pipeline** (`PLAN_V2.md`'s note at the top; any agent since 2026-12-15, `ANY_AGENT.md`): the session drafts; a fresh-context checker agent that never saw the drafting checks each batch of about 10
   with `checker-prompt.md` (two passes on high-risk items; stage 4b, two fresh passes, on every changed item); code checks
@@ -285,7 +285,7 @@ The [history](HISTORY.md) links all rounds.
    piece is in: what is left is 5, 6 and 7.
 5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.
 6. **T-15, the wiring**, last (the art shown to Sam first): `hubs.js`, `sw.js` (with `facts.json`), `widget/ranks.js`,
-   `review/`, `tools/publish-recap.js`, the budgets, Ask Timmy's exam note, the About page (the hub, Chairside, its source
+   `review/`, `tools/publish-recap.js`, the budgets, Ask Timmy's exam note, the About page (the hub, Deep Pocket, its source
    chips, EXCEPT / NOT / LEAST, and the line that the hub isn't affiliated with the ADA or the JCNDE and is written with AI
    from public sources). Then PR #70 out of draft, and Sam's "merge".
 7. **Before the launch, on `main`:** the database backup (the site evaluation's first box, `vault/tasks/2026-11-27-site-evaluation.md`).
@@ -310,4 +310,4 @@ The [history](HISTORY.md) links all rounds.
   converter or the hub's styles, in T-15.
 - UAB course calendar from D2 spring to D4 (unit order, cram windows).
 - A D4 or faculty member willing to look at high-risk questions.
-- Names: "Chairside" and "Boards Hub: INBDE" are the working names.
+- Names: "Boards Hub: INBDE" is the working name.

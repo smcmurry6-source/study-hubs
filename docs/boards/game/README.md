@@ -18,8 +18,11 @@ Planned with Sam on 2026-12-23. It replaces Chairside. The boards hub launches *
 | Code, saves, the server, budgets, tests | [TECH.md](TECH.md) |
 
 `prototype/` is the one fight Sam approved ("I like it"), with its sprite baker and test scripts. It is the bar for quality
-and the start of the code. The same thing is playable, for Sam only, at
-https://claude.ai/artifact/USTAaojmsJ4qHvuRdFSsGV.
+and the start of the code.
+
+**Sam's private play link**, https://claude.ai/artifact/USTAaojmsJ4qHvuRdFSsGV, is the game as it is now, inside a sealed copy of the hub (no database;
+answers stay in that browser). Update it with `node tools/boards/play-link.mjs <empty folder>`, then publish that folder's files over it with
+mode `replace`.
 
 ## What Sam decided (2026-12-23)
 
