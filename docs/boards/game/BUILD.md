@@ -25,8 +25,8 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
 
 > Do the next unticked brief in `docs/boards/game/BUILD.md` on `claude/boards-hub`. Read `AGENTS.md`, `docs/boards/NEXT.md` and
 > `docs/boards/game/README.md` first. Follow BUILD.md's "How a session runs" to the end: a PR into `claude/boards-hub`, merged when CI
-> is green, then the next brief launched in a new session at high effort, unless a ▲ comes first. Never apply a pending migration
-> without Sam's "merge".
+> is green, then the next brief launched in a new session at high effort, unless a ▲ comes first. Apply a finished, tested
+> migration once its PR is merged (Sam's standing OK, 2026-12-23, `vault/decisions.md`).
 
 ## Part 1: one perfect region
 
