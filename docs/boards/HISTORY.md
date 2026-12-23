@@ -3,6 +3,9 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-23 · DP-01, Deep Pocket moves in.** The prototype's fight and practice are `src/boards/pocket/`, in the hub on the whole bank;
+Chairside came out. What it is and its checks: `vault/hubs/boards.md`. What the next game session needs: under DP-01 in `game/BUILD.md`.
+
 **2026-12-23 · The full-length exam** (launch step 7). `widget/mock-exam.js` on the mock's page: 500 questions in the INBDE's six
 105-minute sections (100/100/100 standalone, 60/70/70 in whole cases), at the published 36.2/42.0/21.8 component shares (a paper
 comes out 181/210/109), no repeats, unseen questions first.

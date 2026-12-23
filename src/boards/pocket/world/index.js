@@ -1,0 +1,95 @@
+/* Deep Pocket's two places on one canvas: the burrow in the gums (burrow.js) and the practice from above (clinic.js).
+   This file has what they share: time, tweens, the camera and the frame. open() draws until close(), which stops every
+   loop and timer and gives the graphics memory back, so the game can be opened again on the same page. */
+'use strict';
+const Engine = require('./engine.js'), ART = require('./atlas.js');
+const { clamp, lerp, rand, EASE } = require('./kit.js');
+const sparks = require('./sparks.js'), burrow = require('./burrow.js'), clinic = require('./clinic.js');
+
+/* o: { canvas, root (the box the game fills), url(file), onLost() } */
+module.exports = async function open(o) {
+  const cv = o.canvas, root = o.root, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const V = { s: 3, ax: 160, ay: 160, x: 10, y: 0, ts: 3, tax: 160, tay: 160, tx: 10, ty: 0, dpr: 1, snap: true };
+  const w = { E: null, V, calm, area: null, pace: 1, stopT: 0, shakeK: 0, flash: 0, flashC: [1, .97, .85], ab: 0, punch: 0, time: 0 };
+  let mode = 'fight', last = 0, drawn = 0, owed = 0, tweens = [], raf = 0, closed = false, W = 1, H = 1;
+  const ticks = [], timers = new Set(), art = {};
+
+  w.wait = ms => new Promise(r => { tweens.push({ t: 0, d: ms, f: null, r }); });
+  w.tween = (ms, f, e = 'io') => new Promise(r => { f(0); tweens.push({ t: 0, d: ms, f: k => f(EASE[e](k)), r }); });
+  w.later = (f, ms) => { const t = setTimeout(() => { timers.delete(t); if (!closed) f(); }, ms); timers.add(t); };
+  w.stop = ms => { w.stopT = Math.max(w.stopT, calm ? 0 : ms); };
+  w.shake = k => { w.shakeK = Math.max(w.shakeK, calm ? 0 : k); };
+  w.home = home;
+  Object.assign(w, sparks(w));
+
+  /* ---------- the camera ---------- */
+  function home() { if (mode === 'fight') { V.tx = 10; V.ty = 0; } else { V.tx = 30; V.ty = 34; } }
+  function frameUp(hard) {
+    const a = w.area || { x: 0, y: 0, w: W, h: H }, fight = mode === 'fight';
+    let s = fight ? Math.min(a.w / (a.w < 500 ? 212 : 238), a.h / 156) : Math.min(a.w / (a.w < 500 ? 300 : 326), a.h / 186);
+    s = clamp(s, fight ? 1.15 : .95, 3.4); if (!fight && V.close) s = Math.min(4, s * V.close); s = Math.max(s, W / 760);
+    V.ts = s; V.tax = (a.x + a.w / 2) / s; V.tay = fight ? Math.min((a.y + a.h) / s - 17, (a.y + a.h / 2) / s + 66) : (a.y + a.h / 2) / s;
+    if (hard) { V.s = V.ts; V.ax = V.tax; V.ay = V.tay; V.x = V.tx; V.y = V.ty; }
+  }
+  /* a point in the burrow, in page pixels: where it is now, or (t) where the camera is heading */
+  const view = (p, t) => mode === 'fight' ? { x: ((t ? V.tax : V.ax) + p.x - (t ? V.tx : V.x)) * (t ? V.ts : V.s), y: ((t ? V.tay : V.ay) - p.y + (t ? V.ty : V.y)) * (t ? V.ts : V.s) } : { x: 0, y: 0 };
+  function resize() {
+    W = Math.max(1, root.clientWidth); H = Math.max(1, root.clientHeight); V.dpr = Math.min(3, devicePixelRatio || 1);
+    cv.width = Math.round(W * V.dpr); cv.height = Math.round(H * V.dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    if (api.onresize) api.onresize(); frameUp(true);
+  }
+
+  /* ---------- one frame ---------- */
+  function frame(now) {
+    if (closed || w.E.dead) return;
+    raf = requestAnimationFrame(frame);
+    const real = Math.min(.12, (now - last) / 1000 || .016); last = now;
+    let dt = real * w.pace; if (w.stopT > 0) { w.stopT -= real * 1000 * w.pace; dt *= .04; } w.time += dt; owed += dt;
+    for (let i = 0; i < tweens.length; i++) { const t = tweens[i]; t.t += dt * 1000; const k = t.d ? Math.min(1, t.t / t.d) : 1; if (t.f) t.f(k); if (k >= 1) { t.done = true; t.r(); } }
+    tweens = tweens.filter(t => !t.done); w.moveBits(dt);
+    frameUp(V.snap); V.snap = false;
+    const e = 1 - Math.exp(-7 * real * Math.max(1, w.pace * .6)); for (const [k, t] of [['s', 'ts'], ['ax', 'tax'], ['ay', 'tay'], ['x', 'tx'], ['y', 'ty']]) V[k] = lerp(V[k], V[t], e);
+    w.shakeK = Math.max(0, w.shakeK - real * 26 * Math.max(1, w.pace)); w.flash = Math.max(0, w.flash - real * 2.6 * w.pace); w.ab = Math.max(0, w.ab - real * 9); w.punch = lerp(w.punch, 0, 1 - Math.exp(-7 * real));
+    V.jx = w.shakeK > .3 ? rand(-1, 1) * w.shakeK * .6 : 0; V.jy = w.shakeK > .3 ? rand(-1, 1) * w.shakeK * .6 : 0;
+    // The fight's clock runs on; only the drawing waits for a slow machine. Never more than three frames waiting to be drawn;
+    // and where one takes over 30 ms (no graphics chip, an old phone), the next waits as long again, so taps, sheets and
+    // text always get half the time
+    const left = w.E.waiting(now), slow = w.E.cost > 30; if (left > (slow ? 0 : 2) || (slow && now - drawn < w.E.cost * 2)) return;
+    drawn = now; dt = owed; owed = 0;
+    // whole-pixel drawing, with the leftover fraction of the camera handled when it's scaled up, so scrolling stays smooth
+    const fx = V.ax - V.x, fy = mode === 'fight' ? V.ay + V.y : V.ay - V.y, rx = Math.floor(fx) - fx, ry = Math.floor(fy) - fy, k0 = [V.ax, V.ay, V.y];
+    V.ax += rx + 1; V.ay += ry + 1; V.top = V.ay; w.E.begin(Math.ceil(W / V.s) + 3, Math.ceil(H / V.s) + 3);
+    let env; if (mode === 'fight') env = B.drawFight(dt); else { const y = V.y; V.y = -y; env = K.drawPractice(dt); V.y = y; }
+    [V.ax, V.ay, V.y] = k0;
+    const c = mode === 'fight' ? view({ x: (B.T.x + B.F.x) / 2 + 14, y: 40 }) : { x: V.ax * V.s, y: V.ay * V.s };
+    w.E.end({ ...env, t: w.time, scale: V.s * V.dpr, ox: 1 + rx, oy: 1 + ry, zoom: 1 + w.punch, zx: c.x * V.dpr, zy: c.y * V.dpr, ab: w.ab, flash: calm ? 0 : w.flash, flashC: w.flashC });
+    w.E.sent(now); for (const f of ticks) f();
+  }
+
+  const B = burrow(w), K = clinic(w);
+  const api = {
+    art, reset: B.reset, enter: B.enter, attack: B.attack, throwTool: B.throwTool, guard: B.guard, gleam: B.gleam, beam: B.beam, cut: B.cut,
+    foeMove: B.foeMove, rage: B.rage, foeDies: B.foeDies, timmyFalls: B.timmyFalls, setPlates: B.setPlates, foePos: B.foePos, timPos: B.timPos,
+    poison: B.poison, cheer: B.cheer, flinch: B.flinch, roarSmall: B.roarSmall, block: B.block, dose: B.dose,
+    showRooms: K.showRooms, build: K.build, wait: w.wait, onresize: null,
+    project: p => view(p), settle: p => view(p, true), free(r) { w.area = r; },
+    scene(m) { if (m === mode) return; mode = m; w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
+    tick(f) { ticks.push(f); }, setSpeed(s) { w.pace = s; },
+    close() {
+      if (closed) return; closed = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers.clear(); tweens = []; sized.disconnect();
+      const E = w.E; if (E) { const lost = E.dead; E.dead = true; if (!lost) E.free(); }
+    },
+  };
+
+  w.E = await Engine(cv, ART, o.url, () => { if (!closed) o.onLost(); });
+  if (o.gone && o.gone()) { api.close(); return api; }
+  B.dress();
+  o.tools.forEach((k, i) => { if (k) art[k] = w.E.still('tools', i, { pad: 1 }); });
+  { const r = w.E.SPR.timA.f[0]; art.timmy = w.E.still('timA', 0, { crop: [Math.max(0, r[4] - 24), 1, 46, 38] }); const q = w.E.SPR.gerA.f[0]; art.germ = w.E.still('gerA', 0, { crop: [q[4] - 44, 22, 82, 68] }); }
+  for (const [k, n, c] of [['steri', 'steri', [38, 26, 82, 70]], ['xray', 'xray', [34, 24, 82, 70]], ['pharmacy', 'pharm', [16, 6, 82, 70]]]) art[k] = w.E.still(n, 0, { crop: c, amb: .2, key: .72 });
+  // the stage's own size, not the window's: opened from inside the hub, it isn't full height yet when this runs
+  const sized = new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H || V.dpr !== Math.min(3, devicePixelRatio || 1)) resize(); });
+  resize(); B.reset(); sized.observe(root);
+  raf = requestAnimationFrame(t => { last = t; frame(t); });
+  return api;
+};

@@ -24,10 +24,15 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
 
 ## Part 1: one perfect region
 
-- [ ] **DP-01 Move in.** The prototype becomes `src/boards/pocket/`, split as TECH.md says, built by `tools/build-boards.js` and opened
+- [x] **DP-01 Move in.** The prototype becomes `src/boards/pocket/`, split as TECH.md says, built by `tools/build-boards.js` and opened
   from the hub. Questions come from the hub's bank, through its card and answer path. Chairside comes out.
   *Done when:* the prototype's fight plays inside the hub on the whole bank, each answer is recorded once, `game-bank.test.js`
   passes, and nothing in the repo names Chairside except history, the About page and the "Coming soon" card.
+  *Done 2026-12-23. For the next session:* the folders and checks are in [the hub note](../../../vault/hubs/boards.md). `rules/fight.js` is the
+  prototype's fight as plain data with a seed, which is what DP-02 grows and DP-03 saves; until DP-03 the save is on the device and leaving
+  ends the fight (the pay is kept). The sheets sit in `hubs/boards/game/` until DP-06 moves them to the audio site, and the
+  baker is still in `prototype/bake/`: move it to `tools/pocket/` in DP-05, when it's first needed. The game doesn't pay XP for a finished
+  fight yet (answers pay as always). The site has 27 trophies again; the About page still says 29, for DP-22.
 - [ ] **DP-02 The rules.** All of RULES.md with no art: path, 60 instruments, 40 charms, kits, moods, Depths, money, all 40 germs,
   bosses included, as data, and the simulator. *Done when:* the targets hold and `game-rules.test.js` runs them in CI.
 - [ ] **DP-03 Saves and the server.** The one save, two devices, resume mid-fight, and the migration in full, weekly, boss and gifts included.

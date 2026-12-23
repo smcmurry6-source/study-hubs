@@ -9,7 +9,7 @@
      and, on the game layer, the road ahead (shJourneys.road, fetched by shRanks.journeys);
    - the showcase: one trophy on a gold stand, with its name, what it was for and the class's share. It opens on your
      rarest trophy (or the next one to win) and shows whichever you tap;
-   - the cabinet: Won by studying, The journeys, Secrets (29 trophies, 16 of them secret: shRanks.TROPHIES on the
+   - the cabinet: Won by studying, The journeys, Secrets (27 trophies, 16 of them secret: shRanks.TROPHIES on the
      redesign) and, only for someone who earned it, Full Arch on a shelf of its own, "Full Arch (retired)".
    A trophy won: its drawing, lit. Not won: dimmed, with what earns it. A secret not found: its silhouette and its
    riddle, never its name (not in the page, not in a label). Bowling is won on a device (sh_bowl_trophy), counted here at once,

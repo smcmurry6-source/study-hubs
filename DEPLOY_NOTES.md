@@ -32,6 +32,11 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-23 (Boards branch only, Deep Pocket moves in)** — The boards hub's arcade now has Deep Pocket: Timmy fights a grumpy
+  germ in a gum pocket, every turn starts with a question from the hub's whole bank, and the pay builds a small practice. Answers
+  count toward progress and Today's set, once each. It replaces Chairside, whose code, tests and two trophies are gone (the site
+  has 27 again). Source `src/boards/pocket/`, built by `tools/build-boards.js`; tests `tools/ci/game-{rules,bank}.test.js` and
+  `game-play.js`. `migration_v110.sql` (still not applied) now names `deep-pocket` and no longer adds `get_today_reach`.
 - **2026-12-23 (Boards branch only, the full-length exam)** — The mock's page on Boards now has the whole INBDE: 500 questions in
   six 105-minute sections, in the real proportions, taken a section at a time with scores held until the end; Mini (250) and Micro (125) are the same
   exam at half and a quarter the length. New engine files

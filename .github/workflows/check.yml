@@ -57,8 +57,8 @@ jobs:
         run: node tools/build-boards.js --check
       - name: Syntax and merge markers
         run: node tools/ci/syntax.js
-      - name: Chairside game core tests
-        run: node tools/ci/game-core-test.js && node tools/boards/game-art-test.js && node tools/ci/chairside.test.js
+      - name: Deep Pocket's rules, and its questions as the bank grows and changes
+        run: node --test tools/ci/game-rules.test.js tools/ci/game-bank.test.js
       - name: Boards plan logic
         if: ${{ !cancelled() }}
         run: node tools/ci/boards-plan.test.js
@@ -152,9 +152,9 @@ jobs:
           SMOKE_CHANGED_FROM: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
           SMOKE_PART: ${{ matrix.part }}
         run: node tools/ci/smoke.js
-      - name: Chairside shifts, reload, Rounds and shared drill
+      - name: Deep Pocket, played by a script in the hub on a laptop and two phones
         if: ${{ !cancelled() && matrix.part == 'desktop' }}
-        run: node tools/ci/game-smoke.js
+        run: node tools/ci/game-play.js
       - name: Preview safety (no production requests, noindex, fixtures)
         if: ${{ !cancelled() && matrix.part == 'desktop' }}
         run: node tools/ci/preview.js

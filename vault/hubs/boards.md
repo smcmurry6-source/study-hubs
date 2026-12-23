@@ -8,7 +8,7 @@ status: building
 # Boards (INBDE)
 
 A hub for the INBDE licensure exam (roughly August 2028; INBDE only since 2026-11-26, Sam: "Lets do inbde only"): notes, a large question bank written for this site,
-and a game built around the questions (Chairside). It is being built on its own branch, `claude/boards-hub`, in draft
+and a game built around the questions (Deep Pocket). It is being built on its own branch, `claude/boards-hub`, in draft
 PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on the live site yet. Orthodontics, occlusion and TMD
 (T-21 Part B, 2026-12-15) has 48 checked questions, 19 across five cases. Question 0102 is retired. The screening decision in the first case now uses 0149. See the unit’s blueprint and the [session decision](../decisions.md).
 
@@ -56,8 +56,8 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
 
 ## Before you work on it
 
-- **The game is Deep Pocket, not Chairside** (Sam, 2026-12-23), and the hub launches with it. The plan and the build order:
-  [docs/boards/game](../../docs/boards/game/README.md). Don't polish Chairside: DP-01 takes it out. Adding questions needs
+- **The game is Deep Pocket** (Sam, 2026-12-23; it replaced Chairside, whose files came out in DP-01), and the hub launches with it. The plan and the build order:
+  [docs/boards/game](../../docs/boards/game/README.md). Adding questions needs
   nothing extra for the game ([LEARNING.md](../../docs/boards/game/LEARNING.md)).
 - **Any agent can work on it** (Sam, 2026-12-15, using ChatGPT: "Be sure the repo instructions for the boards hub are clear
   for it to use and contribute"; Codex shipped ortho's part A and Chairside before that). Much of `docs/boards/` was written
@@ -146,35 +146,31 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   drawn by `widget/mock-exam.js`, with
   Mini (250) and Micro (125) at the same pace and proportions (Sam, 2026-12-23). The build leaves it out unless every unit is taught. A paper uses 500 of the 1,203 questions
   and about 109 of the 175 in Practice and Profession, so a second exam repeats some of those; more there helps most.
-- **Chairside clinic view** (2026-12-15). The game fills the viewport on entry. The expand button requests
-  browser full screen if supported. Escape closes help or Practice record, returns to the clinic or exits to Arcade.
-  Arrow keys move through menus. A through F select answers in display order. Confidence still locks them.
-  The operatory in `scene.js` stays mounted through the session. `gfx/portrait.js` draws fictional patients from
-  the visit seed, age and gender where given in the Patient row. No findings or clinical evidence are drawn.
-  The shift and save formats are unchanged. Rebuild with `node tools/build-boards.js`.
-- **Chairside T-16 and T-17** (2026-12-14). More → Arcade → Chairside, or `#more/arcade/chairside` on Boards.
-  The converter now includes T-12's plan and T-14's two timed block presets (#649 and #650). It builds the skin and
-  one lazy game script from `src/boards/game/`. #95 supplied the state machine and seeded randomness. #101 supplied
-  the portraits, facade and optional synthesized cues. Sound is off until requested in the clinic.
-  Quick visit serves one standalone item. Booked patient uses a whole case, keeping verdicts and Care private until Rounds.
-  The event carries `ctx: "game"` and confidence. The server receives the existing arcade context and no confidence.
-  The device keeps the unfinished visit for the day and the arcade's usual local best and play count. No leaderboard.
-  Check with `node tools/ci/chairside.test.js` and `node tools/ci/game-smoke.js --shots <dir>` (Playwright, blocked network).
-  The policy check compares mixed shifts. No strict win is possible at every fixed accuracy (at 95% honest is always Sure).
-  Half and Full shifts have three or five visits and an attending's case. Full shifts draft protocols before visits
-  one and four. The bonus counts correct answers that cleared the reading guard and were locked Sure or Unsure.
-  Practice weeks use the hub's synced study dates. A week away offers up to six priority visits. The goal and the
-  two site trophies are device-local, like Bowling. Only Today's shift uses a session, with no score sent. Pending
-  migration v110 adds the game id and a Central-time counts-only total for five or more distinct finishers.
-  [Launch list](../tasks/2026-12-05-boards-audit.md).
-- **Chairside exit gate.** In the first lessons audit after four weeks outside exam eves, use aggregate results.
-  At least 25% of Boards visitors should start a shift, 30% of players should return within 14 days, and 85% of
-  Chairside time should be on questions, feedback and Rounds. Compare game and bank accuracy on the same items
-  (within five percentage points). If all pass, consider the social features and bosses. Otherwise keep Today's
-  shift and put the remaining game effort into content.
+- **Deep Pocket is in the hub** (DP-01, 2026-12-23), in place of Chairside. More → Arcade → Deep Pocket, or
+  `#more/arcade/deep-pocket`. Its source is `src/boards/pocket/`, small files that `node tools/build-boards.js` puts into one
+  script (`tools/boards/bundle.cjs`), fetched only when the game opens with its three picture sheets and two fonts in
+  `hubs/boards/game/`:
+
+  | Folder | What it holds |
+  |---|---|
+  | `data/` | instruments, charms, germs, rooms, and `regions.js`, the only list that ties units to the game |
+  | `rules/` | a fight, as plain data with its own seeded chance; no page, so Node tests it |
+  | `learn/` | which questions the sheet can ask, and which comes next |
+  | `world/`, `ui/`, `sound/` | the drawn scenes, the panels, the sound |
+  | `main.js`, `arcade.js` | the turn; the hub's side, which opens and closes it |
+
+  The question on the sheet is the hub's own card, and an answer goes through `engine.record` once, with `ctx: "game"` (the
+  server's name for it is `arcade`) and the confidence. It reads Today's set again before every question and marks it, so
+  the game and the Question Bank share it. The save (`boards-pocket-v1`: money, rooms, level) is on the device only until
+  DP-03, and holds no question ids. Leaving in the middle of a fight keeps the answers and their pay, and ends the fight.
+  Pending `migration_v110.sql` adds the game id to the arcade's lists.
+  Checks: `node --test tools/ci/game-rules.test.js tools/ci/game-bank.test.js` (seconds) and
+  `node tools/ci/game-play.js --shots <dir>` (a script plays it at three sizes, about a minute; `--only quick`, `longest` or `noWebGL` runs one part. To see what CI
+  sees, run it on Playwright's headless shell, which piles up frames where full Chrome waits, on two cores:
+  `CHROMIUM_PATH=/opt/pw-browsers/chromium_headless_shell taskset -c 0,1 node tools/ci/game-play.js`).
 - **T-12 in the shared engine** (2026-12-14, #649, [engine task](../tasks/2026-11-22-boards-onto-the-engine.md)).
   The converter writes `SRS` and `BUDGET` as `core.json`'s `srs` and `plan`.
-  [Settings and checks](../how-to/build-a-hub.md). Chairside can use `shDrill.set(cb)` and `shDrill.mark(id, correct)`
+  [Settings and checks](../how-to/build-a-hub.md). A game can use `shDrill.set(cb)` and `shDrill.mark(id, correct)`
   to share Today's 12. The day’s set, final reviews and monthly refreshers stay on the device. T-13 restores
   the review steps from answer history and folded item state.
 - **Its storage grows with people × items, not with time** (Sam, 2026-11-22, [decisions](../decisions.md); package 3 of

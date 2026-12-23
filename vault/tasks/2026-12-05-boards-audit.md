@@ -259,11 +259,11 @@ handover page.
    - [x] T-16 shift loop, #95 core and #101 art sources (2026-12-14). See the [hub note](../hubs/boards.md).
    - [ ] Before launch, apply the pending arcade migration, check the new game id on a test session and verify the live answer keys.
    - [x] Keep the mixed-shift confidence check for protocols. A uniformly high-accuracy player can tie always-Sure.
-   - [ ] Measure the [Chairside exit gate](../hubs/boards.md) after four study weeks outside exam eves.
+   - ~~Measure the Chairside exit gate after four study weeks outside exam eves.~~ Dropped 2026-12-23: Deep Pocket replaced it.
 9. [ ] Sam's spot check: 10 random items a unit, from the review sheets (#94).
 10. [ ] T-15, trimmed: the art (emblem, masthead, medals, tint; shown to Sam), `hubs.js` (`"exams": []` and the note),
     `sw.js` (with `facts.json`), `widget/ranks.js`'s names and medal, `review/`, `tools/publish-recap.js`, the budgets, Ask
-    Timmy's exam note (the inbox line), the About page (the hub, its source chips, EXCEPT / NOT / LEAST, Chairside, and
+    Timmy's exam note (the inbox line), the About page (the hub, its source chips, EXCEPT / NOT / LEAST, Deep Pocket, and
     the not-affiliated line), `DEPLOY_NOTES.md` and a changelog line.
 11. [ ] The database backup (the site evaluation's first box), before the class's progress starts building up on boards.
 12. [ ] PR #70 out of draft; Sam says "merge"; the hub is live.
@@ -287,7 +287,7 @@ After launch: the recovery code and the handover page (the site evaluation), the
 - [x] The pipeline decided and written into `PLAN_V2.md` and `NEXT.md` (finding 11; #618).
 - [x] The ADA topics table in `docs/boards/research/` on the branch, each topic with its unit, CC and primary source to
       read (finding 13; #618).
-- [ ] The launch steps above, each in its own PR; the hub live with all 19 units and Chairside.
+- [ ] The launch steps above, each in its own PR; the hub live with all 19 units and Deep Pocket.
 - [ ] A backup before launch and a recovery code soon after (findings 15, 16): the site evaluation's boxes.
 - [ ] The not-affiliated line on the About page and the hub's Home (finding 17), and a handover page (finding 18).
 

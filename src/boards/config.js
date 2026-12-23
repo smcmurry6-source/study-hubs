@@ -13,7 +13,7 @@ module.exports = {
 
   // Units in teaching order. A listed unit is a lecture on the hub: a 'preview' one shows as coming (its title only),
   // a 'taught' one has its notes, and its items and cases once verification has set `checked`. All 19 launch together,
-  // with Chairside (Sam, 2026-12-05; DECISIONS.md); each unit is added here when its notes land. The engine draws Home and
+  // with the game (Sam, 2026-12-05; DECISIONS.md); each unit is added here when its notes land. The engine draws Home and
   // Notes only with a lecture, so pharm and medcx are listed while still 'preview'.
   UNITS: ['pharm', 'medcx', 'perio', 'endo', 'anes', 'infect', 'prof', 'pubh', 'oper', 'pros', 'ortho', 'peds', 'oms', 'anat', 'physio', 'micro', 'gpath', 'rad', 'opath'],
 
@@ -66,5 +66,5 @@ module.exports = {
 
   // Size limits: the build fails over these.
   CONTENT_GZIP_LIMIT: 1_500_000,               // sum of separately gzipped files in content/
-  GAME_GZIP_LIMIT: { 'chairside': 110 * 1000 }, // gzipped bytes per game bundle
+  GAME_GZIP_LIMIT: 180 * 1000,                 // Deep Pocket's code, words and styles, gzipped (docs/boards/game/TECH.md)
 };

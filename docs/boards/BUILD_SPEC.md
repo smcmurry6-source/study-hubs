@@ -735,7 +735,7 @@ with `audio:false`, so narrating some units never forces the rest.
 
 ## 6. The game: Chairside (final design after the critique)
 
-> **Replaced 2026-12-23** by Deep Pocket ([game/README.md](game/README.md)). Kept for how Chairside was built until it comes out.
+> **Replaced 2026-12-23** by Deep Pocket ([game/README.md](game/README.md)). Its code came out in DP-01 (2026-12-23); this section, and Chairside elsewhere in this spec, is history.
 
 ### 6.1 What it is
 
