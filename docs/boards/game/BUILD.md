@@ -83,7 +83,7 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   sheets and `data/people.js` makes up the patient. The second operatory passes `perDay: 3` to `cases.day()` in `day.js`. **DP-10b's first patient** is
   `day.seat(cases.visit(null, { seed, name }, [one question id]))`: no box, one question, then Rounds and the goodbye; a drawn face of Marlo's own is still to add, since
   `people.js` makes one from the seed. Thank-yous are counted in the save (`best['thanks:letter']`) and stand in fixed places (`SPOTS` in `world/clinic.js`), eleven at most:
-  the grid can take over there. The practice's own art still has the prototype's snow in it (roofs, yard, fence); nothing added here does. The fourth sheet slot
+  the grid can take over there. Finished cases, and those with 60% or more right, are counted for [REWARDS.md](REWARDS.md) (`save.cases`, `save.good`). The practice's own art still has the prototype's snow in it (roofs, yard, fence); nothing added here does. The fourth sheet slot
   in `world/engine.js` is shared by the region and the patients (`people`): the one that's needed is loaded back in.
 - [ ] **DP-08 The practice.** Twelve rooms at three levels, the grid, buying, moving, day and night outside, and the four
   seasons by the real date ([CLINIC.md](CLINIC.md)). From here the game opens in the practice, for everyone, not in Gumwood.

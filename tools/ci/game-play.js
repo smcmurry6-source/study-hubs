@@ -201,6 +201,10 @@ async function stops(browser, { width, height, still, dark }) {
         await tag.nth(was).focus(); await p.keyboard.press('Enter'); assert.equal(await aimed(), was, 'and so does Enter');
         await p.click('#dp-bagBtn'); bad.push(...(await wrong(p)).map(w => `the bag: ${w}`)); await p.click('#dp-bagClose');
       }
+      if (name === 'full') { // the hub's own messages drop in over the health bars on a phone: what's under one still works, and so does a button on it. Its streak cheer stays out: the game counts one itself
+        const say = (m, o) => p.evaluate(([m, o]) => { window.shToast(m, { ...o, ms: 60000, ...(o.act && { action: { label: o.act, run() { window.looked = true; } } }) }); }, [m, o]); await say('Synced with your other device, so everything you answered there is here too', { kind: 'sync' }); await say('Five in a row!', { kind: 'streak' }); await p.waitForTimeout(700); if (shots) await p.screenshot({ path: path.join(shots, `toast-${width}.png`) });
+        assert.deepEqual(await wrong(p), [], 'under a message'); assert.deepEqual([await p.isVisible('.hx-toast.is-sync'), await p.isVisible('.hx-toast.is-streak')], [true, false]); await p.evaluate(() => document.querySelectorAll('.hx-toast').forEach(t => t.click())); if (width < 700) { await say('Look at this', { act: 'Look' }); await p.click('.hxt-act'); assert.ok(await p.evaluate(() => window.looked)); await p.waitForSelector('.hx-toast', { state: 'detached' }); } // on a wide screen they stay behind the game
+      }
       if (['camp', 'full', 'riddle'].includes(name)) { await p.reload(); assert.deepEqual(await carry(), one, `${name}: the same again`); }
     }
     assert.deepEqual(bad, [], `stops at ${at}`); assert.deepEqual(errors, []); console.log(`${at}: ${Object.keys(all).length} stops, each picked up where it was left, whole and in reach`);

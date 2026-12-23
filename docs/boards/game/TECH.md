@@ -20,6 +20,7 @@ tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, player.js (m
 - **Rules never touch the page.** Every action is a function from state to new state and a list of events; the page acts
   the events out. The prototype's `logic.js` already works this way. It is what makes the simulator, resuming, and the
   weekly challenge being the same for everyone possible.
+- **The hub's own messages** (`widget/toast.js`) let taps through while the game is open, and its streak cheer stays out (`ui/pocket.css`): on a phone they cover the health bars. On a wide screen they stay behind the game.
 - **Data is data.** A new instrument, germ, charm, encounter or room is an entry in `data/`, checked by a schema test, and only
   something truly new needs code. Every entry names its picture and sound; the test fails on a missing one.
 - **Everything playable is HTML** (buttons, cards, text), with the canvas behind it as scenery. Keyboard and screen readers get

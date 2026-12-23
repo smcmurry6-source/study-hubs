@@ -110,7 +110,7 @@ own rewards inside the game. Secret ones sit inside `spoil` on the About page.
   from being worth much; it isn't proof against a determined one.
 - **The save has to count these from the start:** the highest Depth cleared in each region, kits cleared with, cases finished, comebacks, "I'm sure"
   given and right, Floss petted, the patient last lost. They go in as each brief builds its part, in the shapes `save.js` allows. A count
-  belongs to a device's own line, as money does, so two devices add up.
+  belongs to a device's own line, as money does, so two devices add up. Counted so far: cases finished, and those with 60% or more right (DP-07).
 - **Trophies:** `HUB_TROPHIES` in `widget/ranks.js` is the same for every hub today and needs entries for one hub only. `record_achievement`
   takes only the kinds it lists, and must not take these from the page: the function above writes them.
 - **The migration waits for the launch,** unlike the game's others: applied early, it would show the live site pieces it can't draw. It stays in

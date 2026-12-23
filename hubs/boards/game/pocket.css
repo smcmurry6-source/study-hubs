@@ -259,6 +259,9 @@ html:has(.dp-game) :is(.ska-fab,.shpet-home,.shpet-say,.sh-egg-parade){display:n
 .dp-game .dp-foot.dp-quit{padding:0;margin-top:16px}.dp-game dialog .dp-quit>*{width:auto;margin:0 3px}
 .dp-game #dp-load .dp-go{margin-top:18px;padding:12px 22px}
 
+/* the hub's own messages (widget/toast.js) drop in over the health bars on a phone: taps go through to what's under them, and its cheer
+   for five in a row stays out, since the game counts that itself */
+html:has(.dp-game) .hx-toast{pointer-events:none}html:has(.dp-game) .hx-toast :is(.hxt-act,.hxt-x){pointer-events:auto}html:has(.dp-game) .hx-toast.is-streak{display:none}
 /* ---------- the practice by day ---------- */
 .dp-game .dp-sheet h3{margin:16px 0 0;font:400 26px/1 var(--pix);color:var(--plum)}
 .dp-game .dp-sheet h3+.dp-cards3{margin-top:11px}
