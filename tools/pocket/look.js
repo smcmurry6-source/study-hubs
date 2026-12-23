@@ -2,13 +2,13 @@
 //   node tools/pocket/look.js <out dir> moves <germ id>...            every move, a fall and a new friend, frame by frame, one sheet a germ
 //   node tools/pocket/look.js <out dir> <home|talk|map|meet|hello|boss|day>...  the screen it opens on, the story, the map at three levels, everyone you meet, a first hello, the bosses, a patient by day
 //   node tools/pocket/look.js <out dir> seasons|firsts [spring,fall] [--size ...]   the practice in each season, and in each one's first week, by morning, evening and night
-//   --size phone|small|side|laptop (more than one: phone,laptop)       --region gumwood
+//   --size phone|small|side|laptop (more than one: phone,laptop)       --region gumwood       --scale 2, for one to send someone
 // Build first (node tools/build-boards.js). A boss's parts come with it: `moves redcomplex` has all three.
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const root = path.resolve(__dirname, '../..'), src = path.join(root, 'src/boards/pocket/'), guard = require(path.join(root, 'tools/ci/no-leaks.js'));
 const N = require(src + 'rules/night.js'), tonight = require(src + 'rules/tonight.js'), queue = require(src + 'learn/queue.js'), GERM = require(src + 'data/germs.js'), { LESSONS } = require(src + 'data/lessons.js'), { scenes } = require(src + 'data/scenes.js');
-const args = process.argv.slice(2), flag = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; }, sizes = flag('--size', 'phone').split(','), region = flag('--region', 'gumwood'), only = (flag('--only', '') || 'winter,spring,summer,fall').split(','), out = args.shift(), what = args;
+const args = process.argv.slice(2), flag = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; }, sizes = flag('--size', 'phone').split(','), region = flag('--region', 'gumwood'), sharp = +flag('--scale', 1), only = (flag('--only', '') || 'winter,spring,summer,fall').split(','), out = args.shift(), what = args;
 const SIZE = { phone: [390, 844], small: [320, 568], side: [844, 390], laptop: [1366, 768], scene: [560, 460] };
 if (!out || !what.length) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(0, 6).join('\n')); process.exit(1); } fs.mkdirSync(out, { recursive: true });
 
@@ -65,7 +65,7 @@ const moves = id => ({ size: 'scene', save: save(tale(0)), async run(p, shot, sh
   const jobs = what[0] === 'moves' ? what.slice(1).map(moves) : sizes.flatMap(size => what.flatMap(k => JOBS[k]().map(j => ({ size, ...j }))));
   const b = await guard.launch(chromium, { executablePath: process.env.CHROMIUM_PATH, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   async function one(j) {
-    const [width, height] = SIZE[j.size], ctx = await b.newContext({ viewport: { width, height }, serviceWorkers: 'block' }); await guard(ctx); await ctx.routeWebSocket(/.*/, ws => ws.close());
+    const [width, height] = SIZE[j.size], ctx = await b.newContext({ viewport: { width, height }, deviceScaleFactor: sharp, serviceWorkers: 'block' }); await guard(ctx); await ctx.routeWebSocket(/.*/, ws => ws.close());
     await ctx.route('**/*', r => { const u = new URL(r.request().url()); if (u.hostname !== '127.0.0.1') return r.fulfill({ json: [] }); const f = path.join(root, decodeURIComponent(u.pathname), u.pathname.endsWith('/') ? 'index.html' : ''); return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404 }); });
     const p = await ctx.newPage(); p.on('pageerror', e => { process.exitCode = 1; console.error(e.message); }); p.on('console', m => { if (m.type() === 'error') console.error(m.text().slice(0, 300)); });
     await p.addInitScript(w => { if (w) window.DP_WHEN = w; }, j.when); await p.addInitScript(s => { localStorage.setItem('sh_pref_celebrate', 'off'); localStorage.setItem('sh_pref_pet', 'off'); if (s) localStorage.setItem('boards-pocket-v1', JSON.stringify(s)); let made; Object.defineProperty(window, 'BoardsPocket', { get: () => made && ((r, e, u) => window.game = made(r, e, u)), set: f => { made = f; } }); }, j.save);
