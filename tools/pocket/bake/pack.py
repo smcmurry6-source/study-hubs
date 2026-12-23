@@ -36,7 +36,7 @@ def pack(name,items,W,bq=24,Q=80):
 def fight():return pack('pocket',[('timA','timA',{}),('timB','timB',{}),('timC','timC',{}),('gerA','gerA',{}),('gerB','gerB',{}),('gerC','gerC',{}),('baby','baby',{}),('tools','tools',{}),('plates','plates',{}),('lamp','lamp',{}),('gerS','gerS',{}),('camp','camp',{}),('snail','snail',{}),('picker','picker',{})],1536)
 def bg():return pack('burrow',[('ground','ground',{'gap':14}),('village',['village0','village1','village2','village3'],{'gap':14}),('far','far',{'gap':30}),('ceil','ceil',{'gap':14}),('fore','fore',{'gap':20})],760,bq=16)
 def gumwood():return pack('gumwood',[(k,k,{}) for k in('trep','fuso','calculus','king','tanny')]+[(k,k,{}) for k in('trepling','fusling','pebble','kinglet','tanling')]+[(k,k,{}) for k in('raft','pool','fairy','hopeful','box','debate','gumA','gumB','garland','marlo')]+[('mappic','mappic',{'gap':14})],1536,bq=14,Q=68)
-def cl():return pack('clinic',[(k,k,{'gap':3}) for k in('op','wait','ruins')]+[(k,k,{'gap':3}) for k in('folk0','folk1','folk2','tims','cat','fire')],1024,bq=18)
+def cl():return pack('clinic',[(k,k,{'gap':3}) for k in('op','wait','plot')]+[(k,k,{'gap':3}) for k in('folk0','folk1','folk2','tims','cat','fire')],1024,bq=18)
 # the rooms you buy, each at its three levels (the first two rooms' second and third), and what comes off those two when they're put right (rooms.glsl)
 def rooms():return pack('rooms',[(k,j,{'gap':3}) for k,j in[('opx','opL'),('waitx','waitL')]+[(k,k+'L') for k in('steri','xray','pharm')]+[(k,k) for k in('surg','libr','hygi','opr2','dlab','kidr','brkr','terr','gard','wreck')]],1024,bq=14,Q=66)
 # outdoors, and what each season brings (yard.glsl, seasons.glsl): the yard is always there, and one season with it. out0 to outk1: people dressed for it

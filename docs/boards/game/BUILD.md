@@ -92,7 +92,7 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   *Done 2026-12-23. For the next session:* CLINIC.md's "As built" has how it works; TECH.md has the renderer's side. `data/seasons.js` is the calendar, the sun and
   the weather, `world/yard.js` everything outdoors, `ui/around.js` looking around. `window.DP_WHEN = { day, hour, weather }` moves the clock, for the tests, `look.js`
   and the play link's Season button (`tools/boards/play-switch.js`). `main.js`'s phases by day are `home`, `title` (tonight's sheet), `waiting` and `rooms`; `practice` is gone.
-- [x] **DP-08b The practice, part 2: the rooms.** All fourteen rooms at three levels, ruins in place of the rooms you haven't bought, buying and making better, what every
+- [x] **DP-08b The practice, part 2: the rooms.** All fourteen rooms at three levels, plots on the lawn where the rooms you haven't bought would stand, buying and making better, what every
   room does by night and by day, the Library, and the two starting rooms as a wreck in layers for DP-10b.
   *Done 2026-12-23. For the next session:* CLINIC.md's "As built" under Rooms has what each room does. `data/rooms.js` has prices and words, `data/night-rooms.js` and
   `data/day-rooms.js` the numbers, `world/plan.js` where each stands, who works there and the way between them. `save.levels` is `{ id: 1 to 3 }`. The other rooms' pictures are a

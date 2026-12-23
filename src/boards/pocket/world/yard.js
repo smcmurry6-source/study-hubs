@@ -36,7 +36,7 @@ module.exports = function yard(w) {
   }
   const color = c => { const r = w.ramps[c]; return hex('#' + r.substr(5 * 6, 6)); };
 
-  /* what grows in the ruins, the garden and the wreck, as the lawn is now */
+  /* what grows in the garden and the wreck, as the lawn is now */
   const greens = () => { const { s } = look(), at = o => turned(o) ? s.name : s.was, g = LAWN[at(.1)], b = at(.45); return [[M.MOSS, g[0]], [M.LEAF, b === 'winter' ? M.SNOW : b === 'fall' ? 90 : LEAVES[b][0]], [M.TUFT, b === 'winter' ? 95 : b === 'fall' ? 88 : b === 'spring' ? 87 : M.TUFT]]; };
 
   /* P(x, y, z): a place in the practice, in the picture. begun: the first room has been bought, and somebody put the sign up straight */

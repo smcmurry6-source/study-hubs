@@ -44,10 +44,11 @@ record, so one you've started missing at night comes back sooner.
 Two to start, twelve to buy, three levels each. A room shows its level: better tools, more light, more people, more life.
 Every room changes the night in one way you can feel.
 
-**A room you haven't bought is a ruin:** planks across the door, cobwebs, a bucket under a leak. It's how Timmy found the whole building
-([OPENING.md](OPENING.md)). Buying it plays a short repair, planks off and lights on. The two you start with are patched and plain. From outside, the building
-looks as far along as it is: boarded windows clear one by one, and the sign straightens with the first room.
-The two starting rooms have a wrecked state as well, in layers that come off one at a time (planks, webs, the hole in the roof, rubble), which DP-10b's repairs use.
+**A room you haven't bought is a plot on the lawn:** its corners chalked on the grass and a small board with a plus on it, which is bright when you can afford the room and
+dark when you can't. Buying it plays a short build. Sam, 2026-12-23, on seeing them all drawn as ruins: "Dont have the entire layout be in ruins to start with. To begin with it should
+only be the first two or so tiles. The rest where you can expand should just be indicated another way." So **only the two starting rooms are ever a wreck** ([OPENING.md](OPENING.md)),
+and once they're put right they are patched and plain. The sign out front straightens with the first room you add.
+The two starting rooms' wrecked state is in layers that come off one at a time (planks, webs, the hole in the roof, rubble), which DP-10b's repairs use.
 
 | Room | First level | Second | Third | Prices |
 |---|---|---|---|---|
@@ -71,7 +72,7 @@ nearly every night at first, and about 130 days of steady play to finish. Rooms 
 
 **As built** (DP-08b, 2026-12-23):
 
-- **The Build sheet** lists what you haven't bought, then "Make one better", then what's finished. A tap on a room or a ruin opens it at that room. Buying shows the repair, or a shorter one
+- **The Build sheet** lists what you haven't bought, then "Make one better", then what's finished. A tap on a room or a plot opens it at that room. Buying shows it going up, or a shorter build
   for a room made better.
 - **What changed from the plan:** the Surgery suite works on tough germs' charms, since a boss ends the night and its charm would be no use. The Garden's third level gives three offers. The
   Terrarium only houses germs who made friends until helpers exist (DP-10). The two starting rooms' levels got prices and jobs of their own.

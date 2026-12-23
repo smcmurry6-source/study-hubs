@@ -1,4 +1,4 @@
-// The practice's other nine rooms, what every room gains at its second and third level, and the ruin each one is before it's bought. Comes after clinic.glsl,
+// The practice's other nine rooms, what every room gains at its second and third level, the plot each one is before it's bought, and the wreck of the first two. Comes after clinic.glsl,
 // whose shell and furniture it uses. P[0] is the level, 1 to 3. As there: x runs down to the right, z down to the left, and the doors are in the low front walls.
 #define L P[0]
 #define NODOOR 600.
@@ -143,7 +143,7 @@ void model(vec3 p){vec3 q=p;vec3 z=q.zyx;shell(q,WALLG,FLOORW,vec2(0,0),vec2(54,
     for(float i=0.;i<2.;i++){vec3 w=i<1.?q:q.zyx;A(cap(w,vec3(i<1.?78.:80.,0,3),vec3(i<1.?78.:80.,40,3),.8),WOODD,.1);if(i<1.)A(cap(w,vec3(3,0,3),vec3(3,42,3),.9),WOODD,.1);float h=clamp((w.x-3.)/76.,0.,1.),y=41.-9.*sin(h*PI);A((length(vec2(w.y-y,w.z-3.))-.4+max(0.,abs(w.x-41.)-38.))*.6,INK,.2);float k=(floor(h*9.)+.5)/9.;A(sph(w-vec3(3.+76.*k,39.4-9.*sin(k*PI),3),1.6)*.8,mod(floor(h*9.),3.)<1.?AMBERG:mod(floor(h*9.),3.)<2.?CORAL:LEAF,.45,1.);}}}
 #endif
 
-#if defined(TERR)||defined(GARD)||defined(RUIN)
+#if defined(TERR)||defined(GARD)
 void grass(vec3 q,float s){float a=n3(vec3(q.xz*.09,s)),t=h21(floor(q.xz*.6)+s);A(inBox(q,vec3(0,-3,0),vec3(C-3.,.2,C-3.)),MOSS,.04+.16*(a-.5)+(t>.95?.16:t<.05?-.13:0.));}
 void slabs(vec3 q,vec2 a,vec2 b){vec2 g=b-a;float u=clamp(dot(q.xz-a,g)/dot(g,g),0.,.999),n=floor(length(g)/9.),i=(floor(u*n)+.5)/n;vec2 c=a+g*i;A((length(vec3(q.x-c.x,(q.y-.2)*3.,q.z-c.y))-3.9)*.45,PATH,.1*h11(i*31.));}
 void flowers(vec3 q,vec3 o,float n,float s){{float f=length(q-o)-12.;if(f>2.){R.x=min(R.x,f);return;}}for(float i=0.;i<n;i++){float a=i*2.4+s,r=1.6*sqrt(i);vec3 f=q-o-vec3(cos(a)*r,3.4+2.4*h11(i+s),sin(a)*r);A(cap(q-o,vec3(cos(a)*r,0,sin(a)*r),vec3(cos(a)*r,3.4+2.4*h11(i+s),sin(a)*r),.5),LEAF,-.05);A(sph(f,1.5),TUFT,.15*h11(i));}}
@@ -218,7 +218,7 @@ void model(vec3 p){vec3 q=p;base1(p);if(q.y>62.){R.x=min(R.x,q.y-59.);return;}
 }
 #endif
 
-#if defined(RUIN)||defined(WRECK)
+#ifdef WRECK
 float gone(vec2 u,float s){return n3(vec3(u*.09,s))*.7+n3(vec3(u*.23,s+4.))*.3;}
 void web(vec3 q,vec3 o,vec3 a,vec3 b,float r){ // in a corner: threads out along a and b, and rings across them
   vec3 v=q-o;{float f=length(v)-r-1.;if(f>2.){R.x=min(R.x,f);return;}}vec3 n=normalize(cross(a,b));float d=abs(dot(v,n));vec2 u=vec2(dot(v,a),dot(v,b));if(u.x<-.6||u.y<-.6)return;float l=length(u),t=atan(u.y,u.x);float sp=abs(fract(t/PI*2.*4.+.5)-.5)/4.*PI*.5*l;float rg=abs(fract(l/4.2+.3*cos(t*16.)*.4)-.5)*4.2;A(max(max(min(sp-.32,rg-.36),d-.35),l-r)*.5,WHITE,.05);}
@@ -226,7 +226,6 @@ void plank(vec3 q,vec3 a,vec3 b,float w,float s){vec3 m=(a+b)*.5,x=normalize(b-a
 void bucket(vec3 b){A(max(cone(b,vec3(0,1,0),vec3(0,8,0),3.2,4.2),-cone(b,vec3(0,4,0),vec3(0,14,0),2.6,3.8))*.85,STEEL,.05);A(max(abs(cylZ(b-vec3(0,8,0),4.4,.4))-.4,8.-b.y)*.8,STEEL,.2);A(cylY(b-vec3(0,6.6,0),3.4,.5),BLUEG,.3,.1);}
 void wet(vec3 q,vec3 o,vec2 s){vec3 r=q-o;float l=length(r.xz/s)+.18*sin(atan(r.z,r.x)*3.);A((max((l-1.)*min(s.x,s.y),abs(r.y-.1)-.35))*.7,BLUEG,.0+.25*step(.62,n3(vec3(r.xz*.2,1.))),.05);}
 void rubble(vec3 q,vec3 o,float n,float s,float w){{float f=length((q-o).xz)-w-6.;if(f>2.){R.x=min(R.x,f);return;}}for(float i=0.;i<n;i++){float a=i*2.4+s,r=w*sqrt((i+.3)/n);float k=1.6+2.2*h11(i+s);vec3 v=q-o-vec3(cos(a)*r,k*.5+max(0.,2.6-r*.3),sin(a)*r);v.xz=rot(a*3.)*v.xz;v.xy=rot(h11(i)*.8)*v.xy;float h=h11(i*3.+s);A(rbox(v,vec3(k,k*.55,k*.7),.35),h<.45?BRICK:h<.75?STONE:CREAM,.12*h);}}
-void weeds(vec3 q,vec3 o,float s){{float f=length(q-o)-13.;if(f>2.){R.x=min(R.x,f);return;}}for(float i=0.;i<7.;i++){float a=i*2.4+s,h=5.+5.*h11(i+s);vec3 b=o+vec3(cos(a)*2.,0,sin(a)*2.);A(cone(q,b,b+vec3(cos(a)*3.4,h,sin(a)*3.4),.95,.25)*.8,MOSS,.1+.2*h11(i));}}
 void sheeted(vec3 r,vec3 s,float k){float f=1.1*sin(atan(r.z,r.x)*9.+k)*clamp(1.-r.y/s.y,0.,1.);float d=smin(rbox(r-vec3(0,s.y*.5,0),vec3(s.x,s.y*.5+1.,s.z),3.),ell(r-vec3(-s.x*.3,s.y*.8,0),vec3(s.x*.5,s.y*.45,s.z*.7)),4.);A(max(d-f,-r.y-.1)*.75,PAPER,-.12+.12*sin(atan(r.z,r.x)*9.+k));}
 // floorboards with some gone, and earth under them
 void oldfloor(vec3 q,float s,float bad){A(inBox(q,vec3(-3,-9,-3),vec3(C,-3.,C)),STONE,mod(q.y,4.)<1.?-.2:-.02);if(q.y>3.){R.x=min(R.x,q.y-0.);return;}A(inBox(q,vec3(-2,-3.4,-2),vec3(C-4.,-2.6,C-4.)),BARK,-.3+.2*n3(q*.4));if(q.y>3.){A(inBox(q,vec3(-2,-2,-2),vec3(C,0,C)),WOODD);return;}float r=floor(q.z/7.),o=h11(r+s)*40.,c=floor((q.x+o)/28.);float h=h21(vec2(c+s,r));float e=h<bad?0.:1.;float d=inBox(q,vec3(-2,-2,-2),vec3(C,0,C));float f=(mod(q.z,7.)<1.||mod(q.x+o,28.)<1.)?-.3:0.;vec2 u=vec2(mod(q.x+o,28.)-14.,mod(q.z,7.)-3.5);if(e<.5)d=max(d,-(max(abs(u.x)-11.-2.*sin(q.z*2.),abs(u.y)-3.5)));A(d*.8,WOODD,.16*(h-.4)+f+.06*sin(q.x*.5+r*9.));}
@@ -235,25 +234,11 @@ void oldwall(vec3 q,float s,float run,float hi,float brk){vec3 w=q; // x into th
 void oldlow(vec3 q,float s,vec2 gap){for(float k=0.;k<2.;k++){vec3 w=k<1.?q:q.zyx;if(gap[int(k)]<-1.)continue;vec3 v=vec3(w.x-C,w.y,w.z);float t=9.+4.*sin(floor(w.z/5.)*2.3+s+k)-3.*h11(floor(w.z/5.)+s);float d=inBox(v,vec3(-4.5,-2,0),vec3(0,13,C));d=max(d,(v.y-max(t,3.))*.8);float g=abs(w.z-gap[int(k)])-11.;d=max(d,-g);A(d,BRICK,(mod(w.y,4.)<.9||mod(w.z+floor(w.y/4.)*3.5,7.)<.9)?-.26:.03);for(float e=-1.;e<2.;e+=2.)A(inBox(v,vec3(-6.,-1,gap[int(k)]+e*12.5-2.),vec3(1.5,19,gap[int(k)]+e*12.5+2.)),WOODD,.12);}}
 void nailed(vec3 q,float at,float k){vec3 w=k<1.?q:q.zyx;vec3 o=vec3(C+2.4,0,at);w-=o;{float f=box(w-vec3(0,9,0),vec3(4,12,20));if(f>2.){R.x=min(R.x,f);return;}}plank(w,vec3(0,3.6,-16),vec3(0,14.4,16),2.1,1.);plank(w,vec3(1.8,14.6,-15),vec3(1.8,4.6,15),2.1,4.);}
 #endif
-#ifdef RUIN
-// P: 0 the look (0 with the tall wall behind it, 1 without, 2 the glasshouse, 3 the garden), 1 a number that varies it
-void model(vec3 p){vec3 q=p;float s=P[1];if(q.y>62.){R.x=min(R.x,q.y-59.);return;}
-  if(P[0]<1.5){oldfloor(q,s,.2);if(P[0]<.5)oldwall(q.zyx,s+2.,C,46.,1.);oldlow(q,s,vec2(54,54));nailed(q,54.,0.);nailed(q,54.,1.);
-    float v=mod(s,3.);if(P[0]<.5){web(q,vec3(4,30,.4),vec3(1,0,0),vec3(0,-1,0),20.);web(q,vec3(66,20,.4),vec3(-1,0,0),vec3(0,-1,0),14.);}
-    // a beam come down
-    vec3 a=v<1.?vec3(6,30,4):v<2.?vec3(74,26,5):vec3(8,3,20),b=v<1.?vec3(62,1.6,50):v<2.?vec3(22,1.6,56):vec3(66,3,30);{vec3 x=normalize(b-a),w=q-(a+b)*.5;float l=dot(w,x);vec3 r=w-x*l;A(max(max(abs(r.y),length(r.xz))-2.2,abs(l)-length(b-a)*.5)*.8,WOODD,.15+.08*sin(l*.5));}
-    rubble(q,v<1.?vec3(58,0,24):v<2.?vec3(20,0,22):vec3(56,0,62),11.,s,13.);rubble(q,v<1.?vec3(14,0,64):v<2.?vec3(66,0,66):vec3(18,0,54),6.,s+5.,8.);
-    vec3 k=v<1.?vec3(30,0,66):v<2.?vec3(50,0,32):vec3(38,0,46);wet(q,k,vec2(12,9));bucket(q-k);
-    if(v<1.)sheeted(q-vec3(28,0,26),vec3(12,13,8),1.);else if(v<2.)sheeted(q-vec3(22,0,56)-vec3(-4,0,8),vec3(8,17,8),3.);else sheeted(q-vec3(66,0,14),vec3(9,20,7),5.);
-    weeds(q,vec3(76,0,30),s);weeds(q,vec3(8,0,40),s+2.);weeds(q,vec3(30,0,78),s+4.);if(P[0]>.5){shrub(q,vec3(8,0,8),6.,s);weeds(q,vec3(40,0,8),s+1.);}}
-  else if(P[0]<2.5){A(inBox(q,vec3(-3,-9,-3),vec3(C,-1.2,C)),STONE,mod(q.y,4.)<1.?-.2:-.02);grass(q,5.);for(float k=0.;k<2.;k++){vec3 w=k<1.?q:q.zyx;for(float e=0.;e<2.;e++){float g=e>.5?abs(w.z-54.)-11.:1.;float t=5.-3.*step(.6,h11(floor(w.z/8.)+e*3.+k));A(max(inBox(w,vec3(e*C-4.,-2,0),vec3(e*C,t,C)),-g),BRICK,(mod(w.y,3.)<.7||mod(w.z+floor(w.y/3.)*3.5,7.)<.8)?-.25:-.02);}}
-    A(cap(q,vec3(0,0,0),vec3(1,32,1),1.),BONE,-.2);A(cap(q,vec3(80,0,0),vec3(83,24,-3),1.),BONE,-.2);A(cap(q,vec3(0,0,80),vec3(4,30,76),1.),BONE,-.2);A(cap(q,vec3(80,0,80),vec3(80,11,80),1.),BONE,-.2);A(cap(q,vec3(1,32,1),vec3(40,50,38),.9),BONE,-.2);A(cap(q,vec3(1,32,1),vec3(4,30,76),.9),BONE,-.2);A(cap(q,vec3(40,50,38),vec3(52,30,52),.9),BONE,-.2);A(cap(q,vec3(20,2,46),vec3(66,1.6,30),.9),BONE,-.15);A(cap(q,vec3(30,1.6,70),vec3(48,7,22),.9),BONE,-.15);
-    for(float i=0.;i<9.;i++){vec3 g=q-vec3(12.+60.*h11(i+3.),1.2,12.+60.*h11(i+9.));g.xz=rot(i)*g.xz;A(max(rbox(g,vec3(3.2,.3,2.4),.1),g.x+g.z-2.)*.8,GLASS,.25,.1);}nailed(q,54.,0.);nailed(q,54.,1.);bucket(q-vec3(24,0,26));for(float i=0.;i<7.;i++)weeds(q,vec3(10.+62.*h11(i),0,10.+62.*h11(i+4.)),i);shrub(q,vec3(64,0,14),8.,2.);shrub(q,vec3(12,0,62),7.,6.);
-    for(float i=0.;i<3.;i++)A(cap(q,vec3(2.+i*2.,0,6.+i*4.),vec3(3.+2.*sin(q.y*.3+i),26.-i*5.,4.+i*2.),1.3)*.75,LEAF,.1*n3(q));}
-  else{A(inBox(q,vec3(-3,-9,-3),vec3(C,-1.2,C)),STONE,mod(q.y,4.)<1.?-.2:-.02);grass(q,9.);for(float k=0.;k<2.;k++){vec3 w=k<1.?q:q.zyx;float i=clamp(floor(w.z/9.),0.,8.);float g=h11(i+k*20.);vec3 v=w-vec3(C-4.,0,i*9.+4.5);if(g>.28&&abs(i-(k<1.?6.:5.))>.5){v.yz=rot((g-.6)*.6)*v.yz;A(rbox(v-vec3(0,5.4,0),vec3(1.,6.4,2.8),.3)*.9,WHITE,-.22+.1*g);}}A(cap(q,vec3(80,6,2),vec3(80,7,46),.7),WHITE,-.25);A(cap(q,vec3(4,7,80),vec3(34,4,80),.7),WHITE,-.25);
-    nailed(q,54.,0.);for(float i=0.;i<11.;i++)weeds(q,vec3(8.+66.*h11(i*1.7),0,8.+64.*h11(i*2.3+4.)),i);shrub(q,vec3(16,0,16),10.,1.);shrub(q,vec3(66,0,22),8.,4.);shrub(q,vec3(24,0,60),7.,8.);wet(q,vec3(48,0,46),vec2(13,9));
-    {vec3 w=q-vec3(48,0,20);A(cone(w,vec3(0,0,0),vec3(3,22,0),3.2,1.8),BARK,.1*sin(atan(w.z,w.x)*5.));A(cap(w,vec3(2,16,0),vec3(-7,28,3),1.1),BARK,.1);A(cap(w,vec3(3,21,0),vec3(11,30,-3),1.),BARK,.1);A(cap(w,vec3(-4,24,1),vec3(-3,33,-2),.7),BARK,.1);}
-    {vec3 b=q-vec3(66,0,64);b.xy=rot(.5)*b.xy;rb(b,vec3(-8,2,-4),vec3(8,3.6,4),.4,WOODD,.1);}rubble(q,vec3(30,0,40),6.,3.,8.);}}
+#ifdef PLOT
+// where a room could stand: its corners chalked on the grass, and a small board with a plus on it. P[0]: 1 when it can be afforded, and the plus lights up
+void model(vec3 p){vec3 q=p-vec3(40,0,40);vec2 a=abs(q.xz);float e=max(a.x,a.y),i=min(a.x,a.y);A(max(max(abs(q.y-.2)-.3,abs(e-34.)-1.5),23.-i)*.8,WHITE,.2+.12*(n3(q*.8)-.5));
+  vec3 b=q;b.xz=rot(-PI*.25)*b.xz;A(cap(b,vec3(0,-1,0),vec3(0,8,0),1.3),WOODD,.05);vec3 c=b-vec3(0,13,0);A(rbox(c,vec3(7.4,6.4,1.4),1.),WOOD,max(abs(c.x)-6.2,abs(c.y)-5.2)>0.?-.2:.1);A(rbox(c-vec3(0,7.2,0),vec3(8.2,1.,2.2),.8),SNOW,.12);
+  float d=min(box(c-vec3(0,0,1.6),vec3(3.9,1.2,.8)),box(c-vec3(0,0,1.6),vec3(1.2,3.9,.8)));A(d,P[0]>.5?AMBERG:WOODD,P[0]>.5?.12:-.1,P[0]>.5?.4:0.);}
 #endif
 #ifdef WRECK
 /* the two rooms you start with, before anyone has lifted a finger. P: 0 which (0 the operatory, 1 the waiting room), 1 the layer: 0 the bare room, then what comes off it one at a time,
