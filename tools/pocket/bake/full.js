@@ -1,11 +1,16 @@
 const F=require('./frames.js'),t3=require('./t3.js');const flat=o=>{if(Array.isArray(o))return{frames:o};const frames=[],anims={};for(const k in o){anims[k]=[frames.length,o[k].length];frames.push(...o[k])}return{frames,anims}};
 const J={};for(const k of['timA','timB','timC'])J[k]={name:k,src:['timmy.glsl'],w:124,h:100,ox:62,oy:86,yaw:-.5,pitch:.2,...flat(F[k])};
-for(const k of['gerA','gerB','gerC'])J[k]={name:k,src:['germ.glsl'],w:196,h:140,ox:100,oy:126,yaw:.42,pitch:.2,...flat(F[k])};
-J.gerS={name:'gerS',src:['germ.glsl'],def:'#define SMALL .6',w:120,h:90,ox:61,oy:80,yaw:.42,pitch:.2,neps:.6,aos:.5,...flat(F.gerS)};
+for(const k of['gerA','gerB','gerC'])J[k]={name:k,src:['eyes.glsl','germ.glsl'],w:196,h:140,ox:100,oy:126,yaw:.42,pitch:.2,...flat(F[k])};
+J.gerS={name:'gerS',src:['eyes.glsl','germ.glsl'],def:'#define SMALL .6',w:120,h:90,ox:61,oy:80,yaw:.42,pitch:.2,neps:.6,aos:.5,...flat(F.gerS)};
 for(const [i,k,w,h,ox,oy] of[[0,'camp',150,100,82,82],[1,'snail',136,92,64,80],[2,'picker',76,78,38,68]])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w,h,ox,oy,yaw:.3,pitch:.2,frames:F.quiet};
-J.baby={name:'baby',src:['germ.glsl'],def:'#define BABY',w:56,h:42,ox:28,oy:36,yaw:-.5,pitch:.2,neps:.5,aos:.25,frames:F.baby};
+J.baby={name:'baby',src:['eyes.glsl','germ.glsl'],def:'#define BABY',w:56,h:42,ox:28,oy:36,yaw:-.5,pitch:.2,neps:.5,aos:.25,frames:F.baby};
 J.tools={name:'tools',def:'#define TOOLONLY',src:['timmy.glsl'],w:60,h:60,ox:20,oy:40,yaw:.3,pitch:.1,frames:F.tools};
 J.plates={name:'plates',src:['plates.glsl'],w:44,h:36,ox:22,oy:18,yaw:.3,pitch:.2,frames:F.plates};
+/* Gumwood's own cast: one size each, made to stand alone or beside others */
+const own=(name,file,size,w,h,ox,oy,o={})=>{J[name]={name,src:['eyes.glsl',file+'.glsl',...(file==='germ'?[]:['size.glsl'])],def:(size?`#define SIZE ${size}\n`:'')+(o.def||''),w,h,ox,oy,yaw:o.yaw||.42,pitch:.2,neps:o.neps||.6,aos:o.aos||.55,...flat(F[name])}};
+own('trep','trep',.84,124,116,70,106);own('fuso','fuso',.84,140,120,72,108);own('calculus','calculus',0,212,156,112,134);own('king','germ',0,200,150,102,126,{def:'#define KING',neps:.7,aos:.7});own('tanny','tanny',.82,124,90,70,80);
+const baby=(name,file,size,o={})=>own(name,file,size,60,50,30,42,{yaw:-.5,neps:.5,aos:.25,...o});baby('trepling','trep',.34);baby('fusling','fuso',.34);baby('pebble','calculus',.26);baby('kinglet','germ',0,{def:'#define KING\n#define BABY'});baby('tanling','tanny',.34);
+J.raft={name:'raft',src:['raft.glsl'],w:240,h:150,ox:110,oy:128,yaw:0,pitch:.2,near:260,frames:F.raft};
 const e=(name,def,o)=>({name,def:'#define '+def,src:['env.glsl'],pitch:.2,near:260,step:.75,frames:[[0]],z0:-200,z1:120,...o});
 J.ground=e('ground','GROUND',{w:760,h:200,ox:380,oy:76});J.far=e('far','FAR',{w:640,h:220,ox:320,oy:200,pitch:.08,near:420,z0:-260,z1:80});J.ceil=e('ceil','CEIL',{w:700,h:190,ox:350,oy:90,pitch:-.12});J.fore=e('fore','FORE',{w:760,h:110,ox:380,oy:70,pitch:.1});J.lamp=e('lamp','LAMP',{w:20,h:36,ox:10,oy:6,yaw:.3});
 for(let i=0;i<4;i++)J['village'+i]=e('village'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
