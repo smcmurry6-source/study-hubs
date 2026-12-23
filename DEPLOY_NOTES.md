@@ -33,7 +33,8 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 ## Recent major changes (newest first — add a line when you ship something)
 
 - **2026-12-23 (Boards branch only, the full-length exam)** — The mock's page on Boards now has the whole INBDE: 500 questions in
-  six 105-minute sections, in the real proportions, taken a section at a time with scores held until the end. New engine files
+  six 105-minute sections, in the real proportions, taken a section at a time with scores held until the end; Mini (250) and Micro (125) are the same
+  exam at half and a quarter the length. New engine files
   `widget/mock-exam.js` and `.css`, fetched only on a hub with `mock.exam` in its `core.json`; other hubs' mocks are unchanged.
 - **2026-12-22 (Boards branch only, head and neck anatomy)** — Added 60 checked questions with explanations for every choice,
   including 18 in five patient cases. All 19 boards units now have their checked questions. The public site is unchanged.

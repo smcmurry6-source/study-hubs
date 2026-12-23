@@ -7,6 +7,8 @@ session adds its entry at the top. Grep it; don't read it whole.
 105-minute sections (100/100/100 standalone, 60/70/70 in whole cases), at the published 36.2/42.0/21.8 component shares (a paper
 comes out 181/210/109), no repeats, unseen questions first.
 
+- **Mini and Micro** (Sam, the same day): 250 questions in four 79-minute sections and 125 in two, the same pace, 60/40 split and shares.
+  Each size keeps its own place, and a new paper leaves the questions another unfinished exam is about to ask for last.
 - **Choices:** a section is recorded and paid when it is handed in, not at the end (a server session lasts six hours), and its
   score is held on the page until the last section. XP and the hub's progress do move between sections. No time limit between
   sections or days; ending early scores what was handed in. The percentage carries a line saying it doesn't predict a pass.

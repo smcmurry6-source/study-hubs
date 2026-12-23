@@ -2468,7 +2468,7 @@ return { n: n, f: f, real: real, full: !f && n >= total };
 }
 var blocks = blockOptions();
 var exam = HX.CORE.mock.exam ? "<div data-mkexam></div>" : "";
-host.innerHTML = (STATE.exam ? exam : "") + blockOptionsHTML(blocks) + '<div class="panel mock-intro"><h2 data-mkh></h2><p>' + esc(X.blurb || "") + "</p>" +
+host.innerHTML = (STATE.exams ? exam : "") + blockOptionsHTML(blocks) + '<div class="panel mock-intro"><h2 data-mkh></h2><p>' + esc(X.blurb || "") + "</p>" +
 '<div class="mk-opts">' +
 '<div class="mk-opt"><span class="lab" id="mkLenL">How many</span><span class="seg seg-size" role="group" aria-labelledby="mkLenL">' +
 lens.map(function(n){ return '<button type="button" data-mklen="' + n + '" aria-pressed="false">' + n + "</button>"; }).join("") +
@@ -2480,7 +2480,7 @@ lens.map(function(n){ return '<button type="button" data-mklen="' + n + '" aria-
 '<p class="note" data-mknote></p>' +
 "</div>" +
 '<p class="note">' + esc(X.how || "It runs like the exam: pick an answer for every question with no feedback, then submit to see your score by lecture and go over each one.") + " A reload keeps your place.</p>" +
-'<div class="qc-go"><button class="btn btn-primary" type="button" data-mockstart>' + icon("mock", 18) + "Start the mock</button></div></div>" + (STATE.exam ? "" : exam);
+'<div class="qc-go"><button class="btn btn-primary" type="button" data-mockstart>' + icon("mock", 18) + "Start the mock</button></div></div>" + (STATE.exams ? "" : exam);
 $$("[data-block]", host).forEach(function(btn, i){
 btn.addEventListener("click", function(){
 btn.disabled = true;
@@ -2623,7 +2623,7 @@ var nRight = m.ids.filter(function(id){ return m.res[id]; }).length;
 var byL = mockLecsOf(m).map(function(lec){ var qs = m.ids.filter(function(id){ return QBY[id] && QBY[id].lec === lec; }); return { label: lecName(lec), correct: qs.filter(function(id){ return m.res[id]; }).length, total: qs.length }; });
 if (!m.exam) document.dispatchEvent(new CustomEvent("sh:mock-done", { detail: { correct: nRight, total: m.ids.length, byLec: byL, session: sid } }));
 if (sid) window.shGame.finishSession(sid, nRight, m.ids.length);
-if (m.exam && STATE.exam) { STATE.exam.done.push(m); STATE.mock = null; docEl.classList.remove("sh-mock-on"); }
+if (m.exam && (STATE.exams || {})[m.exam]) { STATE.exams[m.exam].done.push(m); STATE.mock = null; docEl.classList.remove("sh-mock-on"); }
 saveNow(); HX.paintMeters(); track("mock:submit");
 if (m.exam) { if (host.isConnected) drawQuestions(el, "mock"); } else drawMock(host, el); if (HX.view === "questions") window.scrollTo(0, 0);
 }

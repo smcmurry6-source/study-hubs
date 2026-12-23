@@ -1038,7 +1038,7 @@
     saveNow(); mockSession();
   }
   /* The full-length exam (core.mock.exam, the boards hub's INBDE): widget/mock-exam.js and .css, fetched the first time
-     the mock's page opens on a hub that has one. A section runs as a block, above; handed in, it goes to STATE.exam */
+     the mock's page opens on a hub that has one. A section runs as a block, above; handed in, it goes to STATE.exams */
   var MX = null, mxLoad = null;
   function drawExam(host, el){
     var slot = $("[data-mkexam]", host); if (!slot) return;
@@ -1122,7 +1122,7 @@
     var blocks = blockOptions();
     /* the full-length exam last, or first once one is under way or has results */
     var exam = HX.CORE.mock.exam ? "<div data-mkexam></div>" : "";
-    host.innerHTML = (STATE.exam ? exam : "") + blockOptionsHTML(blocks) + '<div class="panel mock-intro"><h2 data-mkh></h2><p>' + esc(X.blurb || "") + "</p>" +
+    host.innerHTML = (STATE.exams ? exam : "") + blockOptionsHTML(blocks) + '<div class="panel mock-intro"><h2 data-mkh></h2><p>' + esc(X.blurb || "") + "</p>" +
       '<div class="mk-opts">' +
         '<div class="mk-opt"><span class="lab" id="mkLenL">How many</span><span class="seg seg-size" role="group" aria-labelledby="mkLenL">' +
           lens.map(function(n){ return '<button type="button" data-mklen="' + n + '" aria-pressed="false">' + n + "</button>"; }).join("") +
@@ -1134,7 +1134,7 @@
         '<p class="note" data-mknote></p>' +
       "</div>" +
       '<p class="note">' + esc(X.how || "It runs like the exam: pick an answer for every question with no feedback, then submit to see your score by lecture and go over each one.") + " A reload keeps your place.</p>" +
-      '<div class="qc-go"><button class="btn btn-primary" type="button" data-mockstart>' + icon("mock", 18) + "Start the mock</button></div></div>" + (STATE.exam ? "" : exam);
+      '<div class="qc-go"><button class="btn btn-primary" type="button" data-mockstart>' + icon("mock", 18) + "Start the mock</button></div></div>" + (STATE.exams ? "" : exam);
     $$("[data-block]", host).forEach(function(btn, i){
       btn.addEventListener("click", function(){
         btn.disabled = true;
@@ -1287,7 +1287,7 @@
       /* an exam's section: recorded and paid like any block, its score held until the last one (widget/mock-exam.js) */
       if (!m.exam) document.dispatchEvent(new CustomEvent("sh:mock-done", { detail: { correct: nRight, total: m.ids.length, byLec: byL, session: sid } }));
       if (sid) window.shGame.finishSession(sid, nRight, m.ids.length);
-      if (m.exam && STATE.exam) { STATE.exam.done.push(m); STATE.mock = null; docEl.classList.remove("sh-mock-on"); }
+      if (m.exam && (STATE.exams || {})[m.exam]) { STATE.exams[m.exam].done.push(m); STATE.mock = null; docEl.classList.remove("sh-mock-on"); }
       saveNow(); HX.paintMeters(); track("mock:submit");
       if (m.exam) { if (host.isConnected) drawQuestions(el, "mock"); } else drawMock(host, el); if (HX.view === "questions") window.scrollTo(0, 0);
     }

@@ -43,12 +43,19 @@ module.exports = {
   // sections, minutes and breaks (2026 candidate guide p. 24) and its three components' shares (test specifications p. 1);
   // docs/boards/research/inbde.md 1.2 and its component table. `cc` is each component's range of clinical content areas.
   EXAM: {
-    label: 'Full-length INBDE',
     final: 'The real INBDE reports pass or fail from a scaled score, so this percentage can\'t tell you whether you would pass.',
-    sections: [
-      { kind: 'standalone', n: 100, min: 105, day: 1, brk: 15 }, { kind: 'standalone', n: 100, min: 105, day: 1, brk: 30 },
-      { kind: 'standalone', n: 100, min: 105, day: 1, brk: 15 }, { kind: 'cases', n: 60, min: 105, day: 1 },
-      { kind: 'cases', n: 70, min: 105, day: 2, brk: 15 }, { kind: 'cases', n: 70, min: 105, day: 2 },
+    // Mini and Micro (Sam, 2026-12-23) are half and a quarter of it: the same 60/40 split of standalone and case questions
+    // and the same pace (75 standalone or 50 case questions take 78.75 minutes at the exam's rate, so 79)
+    sizes: [
+      { id: 'full', name: 'Full', label: 'Full-length INBDE', sections: [
+        { kind: 'standalone', n: 100, min: 105, day: 1, brk: 15 }, { kind: 'standalone', n: 100, min: 105, day: 1, brk: 30 },
+        { kind: 'standalone', n: 100, min: 105, day: 1, brk: 15 }, { kind: 'cases', n: 60, min: 105, day: 1 },
+        { kind: 'cases', n: 70, min: 105, day: 2, brk: 15 }, { kind: 'cases', n: 70, min: 105, day: 2 } ] },
+      { id: 'mini', name: 'Mini', label: 'Mini INBDE', sections: [
+        { kind: 'standalone', n: 75, min: 79 }, { kind: 'standalone', n: 75, min: 79 },
+        { kind: 'cases', n: 50, min: 79 }, { kind: 'cases', n: 50, min: 79 } ] },
+      { id: 'micro', name: 'Micro', label: 'Micro INBDE', sections: [
+        { kind: 'standalone', n: 75, min: 79 }, { kind: 'cases', n: 50, min: 79 } ] },
     ],
     mix: [
       { label: 'Diagnosis and Treatment Planning', share: 0.362, cc: [1, 15] },

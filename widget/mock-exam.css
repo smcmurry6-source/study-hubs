@@ -1,6 +1,7 @@
 /* ============ The full-length exam's look (widget/mock-exam.css, with widget/mock-exam.js) ============
    Fetched with the module, only on a hub with core.json's mock.exam. The engine's tokens (widget/hub.css). ============ */
 :root .mk-exam > p { margin: 6px 0 0; }
+:root .mk-exam h2 + .seg { margin: 10px 0 4px; }
 :root .mk-exam h3 { margin: 20px 0 8px; font-size: 18px; }
 :root .mk-exam-list { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
 :root .mk-exam h3 + .mk-exam-list { margin-top: 0; }

@@ -1,5 +1,5 @@
 // The full-length exam (widget/mock-exam.js) on the boards hub's own bank, nothing saved to the live site.
-// 1: the real 500-question paper: exact sections, whole cases, no repeats, the published shares.
+// 1: the real papers, Full, Mini and Micro: exact sections, whole cases, no repeats, the published shares.
 // 2: a short exam from start to results: scores held until the end, one answered event per pick, reloads, a section that
 //    runs out of time, breaks, reviews, ending early. Desktop and phone. --shots <folder> saves pictures.
 'use strict';
@@ -16,8 +16,8 @@ const exam = core.mock.exam, area = q => exam.mix.findIndex(g => +q.cc.slice(2) 
 async function build(){
   const { buildFrom } = await import('../hub-next/build.mjs');
   const go = change => { const c = structuredClone(core); change(c.mock.exam); buildFrom('boards', { 'core.json': c, 'questions.json': structuredClone(questions), 'notes.json': { full: {} }, 'study.json': { hints: [], cram: [] } }); };
-  for (const [change, why] of [[e => { e.sections[0].n = 900; }, /needs 1100 standalone/], [e => { e.sections[3].kind = 'x'; }, /without a kind/],
-    [e => { e.mix[0].share = .5; }, /add up to 1/], [e => { e.sections = []; }, /its sections/]]) assert.throws(() => go(change), why);
+  for (const [change, why] of [[e => { e.sizes[0].sections[0].n = 900; }, /full needs 1100 standalone/], [e => { e.sizes[0].sections[3].kind = 'x'; }, /without a kind/],
+    [e => { e.mix[0].share = .5; }, /add up to 1/], [e => { e.sizes[1].sections = []; }, /its sections/], [e => { e.sizes[1].id = "full"; }, /one id/]]) assert.throws(() => go(change), why);
 }
 async function open(browser, width, sections){
   const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: dir ? 2 : 1, serviceWorkers: 'block', timezoneId: 'UTC' });
@@ -27,7 +27,7 @@ async function open(browser, width, sections){
     const u = new URL(route.request().url());
     if (u.hostname !== '127.0.0.1') return route.fulfill({ json: [] });
     if (sections && u.pathname.endsWith('/boards/content/core.json'))
-      return route.fulfill({ json: { ...core, mock: { ...core.mock, exam: { ...exam, sections } } } });
+      return route.fulfill({ json: { ...core, mock: { ...core.mock, exam: { ...exam, sizes: [{ ...exam.sizes[0], sections }, exam.sizes[2]] } } } });
     const file = path.join(root, decodeURIComponent(u.pathname));
     return fs.existsSync(file) && fs.statSync(file).isFile() ? route.fulfill({ path: file }) : route.fulfill({ status: 404 });
   });
@@ -59,30 +59,44 @@ async function open(browser, width, sections){
   await t.at(0); await page.goto(url); await t.ready(); await page.waitForSelector('.mk-exam [data-mkx="start"]');
   return t;
 }
-async function fullPaper(browser){
-  const t = await open(browser, 1280);
+async function papers(browser){
+  const t = await open(browser, 1280), { page } = t;
   await t.shot('start');
-  await t.page.click('.mk-exam [data-mkx="start"]');
-  await t.page.waitForFunction(() => document.querySelectorAll('[data-ctx="mock"]').length === 100);
-  assert.match(await t.page.locator('[data-clock]').innerText(), /105:00 left/);
-  const secs = (await t.state()).exam.secs, ids = secs.flat(), got = exam.mix.map(() => 0);
-  assert.deepEqual(secs.map(s => s.length), [100, 100, 100, 60, 70, 70]);
-  assert.equal(new Set(ids).size, 500);
+  /* each size started in turn, the section before it left unfinished (its clock dropped, its paper kept) */
+  for (const size of exam.sizes) {
+    await page.click('[data-size="' + size.id + '"]'); await t.fits();
+    assert.equal(await page.locator('.mk-exam-sec').count(), size.sections.length);
+    await t.shot(size.id);
+    await page.click('.mk-exam [data-mkx="start"]');
+    await page.waitForFunction(n => document.querySelectorAll('[data-ctx="mock"]').length === n, size.sections[0].n);
+    assert.match(await page.locator('[data-clock]').innerText(), new RegExp(size.sections[0].min + ':00 left'));
+    check(size, (await t.state()).exams[size.id].secs);
+    await page.locator('.mock-foot [data-submit]').click(); await page.locator('.mock-foot [data-submit]').click();
+    await page.waitForSelector('.mk-exam-sec.is-next');
+  }
+  /* three under way at once, each with its own place, and the shorter ones kept off the full one's questions to come */
+  const x = (await t.state()).exams, full = new Set(x.full.secs.slice(1).flat());
+  assert.deepEqual(exam.sizes.map(z => x[z.id].done.length), [1, 1, 1]);
+  assert(!x.micro.secs[0].some(id => full.has(id)), 'Micro took questions the full exam is about to ask');
+  assert.deepEqual(t.errors, []);
+  await t.context.close();
+}
+function check(size, secs){
+  const ids = secs.flat(), got = exam.mix.map(() => 0), alone = secs.filter((s, k) => size.sections[k].kind === 'standalone');
+  assert.deepEqual(secs.map(s => s.length), size.sections.map(s => s.n));
+  assert.equal(new Set(ids).size, ids.length);
   ids.forEach(id => got[area(Q.get(id))]++);
-  exam.mix.forEach((g, k) => assert(Math.abs(got[k] - 500 * g.share) <= 2, g.label + ': ' + got[k]));
+  exam.mix.forEach((g, k) => assert(Math.abs(got[k] - ids.length * g.share) <= 2, size.id + ' ' + g.label + ': ' + got[k]));
   secs.forEach((s, k) => {
-    if (exam.sections[k].kind === 'standalone') {
+    if (size.sections[k].kind === 'standalone') {
       assert(s.every(id => !Q.get(id).case));
-      const n = exam.mix.map((g, x) => s.filter(id => area(Q.get(id)) === x).length), all = secs.slice(0, 3).flat();
-      n.forEach((v, x) => assert(Math.abs(v - all.filter(id => area(Q.get(id)) === x).length / 3) <= 2, 'section ' + (k + 1) + ' is uneven: ' + n));
+      exam.mix.forEach((g, x) => { const n = l => l.filter(id => area(Q.get(id)) === x).length; assert(Math.abs(n(s) - n(alone.flat()) / alone.length) <= 2, size.id + ' section ' + (k + 1) + ' is uneven'); });
     } else for (let p = 0; p < s.length;) {
       const c = core.cases.find(c => c.id === Q.get(s[p]).case);
       assert.deepEqual(s.slice(p, p + c.items.length), c.items); p += c.items.length;
     }
   });
-  assert.deepEqual(t.errors, []);
-  console.log('✓ the full paper: 500 different questions, parts ' + got.join('/'));
-  await t.context.close();
+  console.log('✓ ' + size.label + ': ' + ids.length + ' different questions, parts ' + got.join('/'));
 }
 async function walk(browser, width){
   const sections = [{ kind: 'standalone', n: 4, min: 5, day: 1, brk: 15 }, { kind: 'cases', n: 7, min: 10, day: 1 }, { kind: 'standalone', n: 3, min: 5, day: 2 }];
@@ -96,7 +110,7 @@ async function walk(browser, width){
   await t.fits();
   await page.click('[data-mkx="start"]'); await page.waitForSelector('[data-mock-pick]');
   const one = await cards(); assert.equal(one.length, 4);
-  assert.match(await page.locator('.mock-bar').innerText(), /Section 1 of 3[\s\S]*5:00 left[\s\S]*Hand in this section/);
+  assert.match(await page.locator('.mock-bar').innerText(), /Full · Section 1 of 3[\s\S]*5:00 left[\s\S]*Hand in this section/);
   for (const [k, id] of one.entries()) await pick(id, k > 0);
   await held(); await t.fits();
   await t.at(60); await page.locator('.mock-foot [data-submit]').click();
@@ -114,7 +128,7 @@ async function walk(browser, width){
   assert.deepEqual(await cards(), two); assert.match(await page.locator('[data-clock]').innerText(), /9:00 left/);
   assert.equal(await page.locator('[data-mock-pick][aria-pressed="true"]').count(), 1);
   await page.goto('about:blank'); await t.at(5000); await page.goto(url); await page.waitForSelector('.mk-exam-sec.is-next');
-  assert.equal((await t.state()).exam.done.length, 2);
+  assert.equal((await t.state()).exams.full.done.length, 2);
   assert.match(await page.locator('.mk-exam').innerText(), /end of day 1/);
   await t.ready(); await held();
   if (width < 600) {
@@ -140,11 +154,11 @@ async function walk(browser, width){
   await page.reload(); await t.ready(); await page.waitForSelector('.mk-exam-score');
   assert.equal(await page.evaluate(() => results.length + answers.length), 0, 'a reload records nothing again');
   /* a new exam leans on questions not seen yet, and asks before it clears the results */
-  const before = (await t.state()).exam.secs.flat();
+  const before = (await t.state()).exams.full.secs.flat();
   await page.click('[data-mkx="start"]'); assert.equal(await page.locator('.mk-exam-score').count(), 1);
   await page.click('[data-mkx="start"]'); await page.waitForSelector('[data-mock-pick]');
   const taken = width < 600 ? before.slice(0, 5) : before.slice(0, 5).concat(before.slice(-3));
-  assert(!(await t.state()).exam.secs.flat().some(id => taken.includes(id)), 'a new paper repeats answered questions');
+  assert(!(await t.state()).exams.full.secs.flat().some(id => taken.includes(id)), 'a new paper repeats answered questions');
   assert.deepEqual(t.errors, []);
   console.log('✓ a short exam at ' + width + ' px: held scores, reload, time out, results, reviews, a new one');
   await t.context.close();
@@ -152,5 +166,5 @@ async function walk(browser, width){
 (async () => {
   await build();
   const browser = await noLeaks.launch(chromium, process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-  try { await Promise.all([fullPaper(browser), walk(browser, 1280), walk(browser, 390)]); } finally { await browser.close(); }
+  try { await Promise.all([papers(browser), walk(browser, 1280), walk(browser, 390)]); } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });
