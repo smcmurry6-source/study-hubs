@@ -7,7 +7,7 @@
 const world = require('./world/index.js'), player = require('./sound/player.js'), openPage = require('./ui/page.js');
 const sheet = require('./ui/question.js'), hands = require('./ui/hand.js'), screens = require('./ui/screens.js'), { icon } = require('./ui/kit.js');
 const rules = require('./rules/fight.js'), queue = require('./learn/queue.js'), bankOf = require('./learn/bank.js'), saves = require('./save.js');
-const { TOOL_ART } = require('./data/instruments.js'), GERMS = require('./data/germs.js'), ROOMS = require('./data/rooms.js'), { unitsOf, gaps } = require('./data/regions.js');
+const { TOOL_ART } = require('./data/instruments.js'), ROOMS = require('./data/rooms.js'), { unitsOf, gaps } = require('./data/regions.js');
 const ID = 'deep-pocket', REGION = 'gumwood';
 
 /* root: the hub's arcade stage. url(file): a file next to this one. Returns { close, phase } */
@@ -30,12 +30,12 @@ module.exports = function open(root, engine, url) {
   }
   function nextQuestion() {
     readPlan(); const ctx = context();
-    cur = (S.foe.raged && queue.comeback(night, ctx)) || queue.next(night, ctx);
+    cur = (S.foes[0].raged && queue.comeback(night, ctx)) || queue.next(night, ctx);
     if (!cur) return stuck('There are no questions to ask yet. Come back once the bank has loaded.');
     queue.asked(night, cur); intent(); page.hud(show, S); sound.play('tap');
     sheetUp = sheet.ask(page, engine, { q: cur.q, comeback: cur.comeback, onPick: () => sound.play('pick'), onLock: lock });
     setPhase('question'); since = performance.now(); if (closed) return;
-    const m = rules.intent(S); page.say(`${GERMS[S.foe.id].name} is about to use ${m.name}: ${m.hits > 1 ? m.hits + ' hits of ' : ''}${m.dmg} damage.`);
+    const m = rules.intent(S); page.say(`${S.foes[0].name} is about to use ${m.name}: ${m.hits > 1 ? m.hits + ' hits of ' : ''}${m.dmg} damage.`);
   }
   async function lock(sure, pick, shown) {
     if (phase !== 'question' || !cur) return; setPhase('verdict');
@@ -44,8 +44,8 @@ module.exports = function open(root, engine, url) {
     if (window.shDrill) window.shDrill.mark(q.id, ok);
     queue.answered(night, cur, ok); if (!ok && !missed.includes(q)) missed.push(q);
     const ev = rules.answer(S, ok, sure, { comeback, rushed }), over = !!S.over; settle();
-    const big = S.relic === 'loupes' ? '2.5 times' : 'double';
-    const [head, sub] = ok ? [comeback ? 'Got it this time!' : S.streak > 2 ? `Right! ${S.streak} in a row` : 'Right!', `${S.energy} energy${S.charged ? `, and your next hit does ${big} damage` : ''}${S.hp > before ? `. Healed ${S.hp - before}` : ''}.${rushed && sure ? ' That was too quick to charge.' : ''}`]
+    const big = rules.charge(S) > 2 ? `${rules.charge(S)} times as much` : 'double';
+    const [head, sub] = ok ? [comeback ? 'Got it this time!' : S.streak > 2 ? `Right! ${S.streak} in a row` : 'Right!', `${S.energy} energy${S.charged ? `, and your next instrument does ${big}` : ''}${S.hp > before ? `. Healed ${S.hp - before}` : ''}.${rushed && sure ? ' That was too quick to charge.' : ''}`]
       : ['Not this time', sure ? '1 energy, and you’re exposed: its next attack does double.' : '1 energy.'];
     $('intent').hidden = true; sheet.tell(page, engine, { q, pick, shown, ok, sure, head, sub, onDone: turn }); page.hud(show, S);
     if (ok) { sound.play('right', S.streak); W.cheer(S.streak); show.hp = S.hp; if (S.hp > before) page.popup(W.timPos(2.2), `+${S.hp - before}`, 'heal'); } else { sound.play('wrong'); W.flinch(); W.roarSmall(); }
@@ -53,7 +53,7 @@ module.exports = function open(root, engine, url) {
   }
 
   /* ---------- acting out what the rules say happened ---------- */
-  function intent() { page.intent(rules.intent(S), S.rooms.includes('xray') ? rules.intent(S, 1) : null, S.foe.numb); }
+  function intent() { page.intent(rules.intent(S), S.rooms.xray ? rules.intent(S, 1) : null, S.foes[0].numb); }
   function foeHit(h, crit, cls) {
     show.foe = h.hp; if (h.tartar !== show.tartar) { show.tartar = h.tartar; W.setPlates(h.tartar, true); sound.play('rock'); }
     if (h.tar) page.popup(W.foePos(3.6), h.tar, 'tar'); if (h.dmg) page.popup(W.foePos(2.9), h.dmg, cls || (crit ? 'crit' : '')); page.jolt('foe'); page.hud(show, S);
@@ -64,7 +64,7 @@ module.exports = function open(root, engine, url) {
       else if (e.k === 'block') { sound.play('shield'); show.block = e.block; page.hud(show, S); await W.guard(true); }
       else if (e.k === 'numb') { sound.play('throw'); await W.throwTool('lido', () => { sound.play('numb'); show.numb = true; page.hud(show, S); if (phase === 'play') intent(); }); }
       else if (e.k === 'dose') { sound.play('throw'); await W.throwTool('abx', () => { sound.play('dose'); show.dose = e.dose; W.dose(e.dose); page.hud(show, S); }); }
-      else if (e.k === 'mirror') { sound.play('mirror'); await W.gleam(); }
+      else if (e.k === 'draw') { sound.play('mirror'); await W.gleam(); }
       else if (e.k === 'floss') { sound.play('floss'); W.cut(); foeHit(e.hit); await W.wait(130); }
       else if (e.k === 'beam') { sound.play('beam'); page.shout('Three in a row!', 'gold'); await W.beam(() => foeHit(e.hit, true)); }
       else if (e.k === 'tick') { sound.play('dose'); await W.poison(() => { show.dose = e.dose; W.dose(e.dose); foeHit(e.hit, false, 'dose'); }); }
@@ -79,7 +79,7 @@ module.exports = function open(root, engine, url) {
         show.tartar = e.tartar; show.numb = false; show.block = 0; W.block(false); page.hud(show, S);
       }
     }
-    if (events.some(e => e.hits || e.hit || e.k === 'block')) page.say(`${GERMS[S.foe.id].name} has ${show.foe} health${show.tartar ? ` and ${show.tartar} tartar` : ''}. Timmy has ${show.hp}${show.block ? ` and ${show.block} block` : ''}.`);
+    if (events.some(e => e.hits || e.hit || e.k === 'block')) page.say(`${S.foes[0].name} has ${show.foe} health${show.tartar ? ` and ${show.tartar} tartar` : ''}. Timmy has ${show.hp}${show.block ? ` and ${show.block} block` : ''}.`);
   }
 
   /* ---------- a turn ---------- */
@@ -102,13 +102,13 @@ module.exports = function open(root, engine, url) {
     S = null; $('hud').hidden = $('intent').hidden = true; W.scene('fight'); W.reset(); W.setPlates(0); W.dose(0);
     screens.door(page, W.art, save, { onPick: begin, onPractice: () => practice() }); setPhase('title');
   }
-  async function begin(relic) {
+  async function begin(charm) {
     if (phase !== 'title') return; sound.start(); sound.play('card'); sound.song('pocket'); $('panel').hidden = true;
-    S = rules.create({ seed: Math.floor(Math.random() * 1e9), relic, rooms: save.rooms, level: save.level }); save.fights++; keep();
+    S = rules.create({ seed: Math.floor(Math.random() * 1e9), charms: [charm], rooms: save.rooms, level: save.level }); save.fights++; keep();
     const A = engine.state.arcade; if (A && A.plays) { A.plays[ID] = (A.plays[ID] || 0) + 1; engine.save(); }
     night = queue.start(); missed = []; paid = null; given = 0; done = false; ready = null; readPlan();
-    show = { hp: S.hp, foe: S.foe.hp, tartar: S.foe.tartar, block: S.block, dose: 0, numb: false, rage: false }; W.dose(0); W.setPlates(0); $('foeName').textContent = GERMS[S.foe.id].name; $('hud').hidden = false; page.hud(show, S);
-    setPhase('act'); page.el.focus(); sound.play('growl', true, 1.1); await W.enter(); W.setPlates(S.foe.tartar); sound.play('rock'); if (S.block) W.block(true); await W.wait(350); nextQuestion();
+    show = { hp: S.hp, foe: S.foes[0].hp, tartar: S.foes[0].tartar, block: S.block, dose: 0, numb: false, rage: false }; W.dose(0); W.setPlates(0); $('foeName').textContent = S.foes[0].name; $('hud').hidden = false; page.hud(show, S);
+    setPhase('act'); page.el.focus(); sound.play('growl', true, 1.1); await W.enter(); W.setPlates(S.foes[0].tartar); sound.play('rock'); if (S.block) W.block(true); await W.wait(350); nextQuestion();
   }
   /* the pay goes in the save the moment the fight is decided, before it's acted out, so closing the page then loses nothing */
   function settle(leaving) {

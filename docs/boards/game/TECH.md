@@ -104,7 +104,7 @@ no flash over three a second · reduced motion turns off shake, zoom and weather
 | `game-save.test.js` | Old saves, two devices, a save cut off halfway | Every PR on the game |
 | `game-data.test.js` | Every entry complete, its picture and sound exist, spelling, no text over its box | Every PR on the game |
 | `game-play.js` | A scripted player: a story night, a case, a purchase, reload mid-fight, on a phone and a laptop | Every PR on the game |
-| `sim.js` | 2,000 nights at each setting, for balance | By hand, after changing numbers |
+| `tools/pocket/sim.js` | 2,000 nights at each setting, for balance (`--rate`, `--fit`, `--pairs`; the student is `player.js`) | By hand, after changing numbers |
 
 The scripted player hides nothing from the site and never touches the class's data
 ([verify-before-pushing](../../../vault/how-to/verify-before-pushing.md), `tools/ci/no-leaks.js`).

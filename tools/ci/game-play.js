@@ -71,7 +71,7 @@ async function walk(browser, { width, height, still, dark }) {
     for (let k = 0; k < 12; k++) {      // block what's coming, then hit
       const i = await p.evaluate(() => {
         const f = window.game.fight; if (window.game.phase !== 'play' || f.over) return -1;
-        const can = [...document.querySelectorAll('.dp-game .dp-card')].map((b, i) => b.disabled || b.getAttribute('aria-disabled') === 'true' ? -1 : i).filter(i => i >= 0), has = re => can.find(i => re.test(f.hand[i]));
+        const can = [...document.querySelectorAll('.dp-game .dp-card')].map((b, i) => b.disabled || b.getAttribute('aria-disabled') === 'true' ? -1 : i).filter(i => i >= 0), has = re => can.find(i => re.test(f.hand[i].id));
         const m = document.querySelector('#dp-intent b, #dp-intent').textContent.match(/\d+(\s*×\s*\d+)?/), due = m ? m[0].split('×').reduce((a, b) => a * b, 1) : 0;
         for (const re of [/mirror/, f.block < due && !f.charged ? /lido|dam/ : /^$/, /abx/, /scaler|drill/, /./]) { const c = has(re); if (c !== undefined) return c; } return -1;
       });
@@ -90,7 +90,7 @@ async function walk(browser, { width, height, still, dark }) {
     await p.click('[data-charm]'); await phase(p, 'question'); await check('question'); await answer(true, false, true); await check('missed'); const missed = events[0].qid;
     await p.click('#dp-fight'); await phase(p, 'play'); await check('cards'); await p.keyboard.press('Escape'); await p.waitForSelector('#dp-leave[open]'); await check('leave'); await p.click('#dp-stay');
     // the page goes away in the middle of a fight: the answer stands, once
-    await p.keyboard.press('e'); await answer(false, true, false); const money = await p.evaluate(() => window.game.fight.right * 30);
+    await p.keyboard.press('e'); await answer(false, true, false); const money = await p.evaluate(() => window.game.fight.right * 25);
     await p.reload(); await fast(); assert.equal(events.length, 2); assert.equal(await p.evaluate(() => window.game.save.money), money, 'the pay so far is kept');
     const had = await p.evaluate(ids => ids.map(i => JSON.parse(localStorage['boards-state-v1']).seen[i].n), events.map(e => e.qid)); assert.deepEqual(had, [1, 1]);
     // fights to the end, until Today's set is done
@@ -148,7 +148,7 @@ async function quick(browser) {
   try {
     await p.goto(GAME); await phase(p, 'title'); await p.evaluate(() => window.game.world.setSpeed(8)); await p.click('[data-charm]'); await phase(p, 'question');
     const q = bank.get(await p.evaluate(() => window.game.question.id)); await p.click(`#dp-panel [data-i="${q.answer}"]`); await p.click('#dp-unsure'); await phase(p, 'verdict'); await p.waitForSelector('#dp-fight');
-    await p.evaluate(() => { const f = window.game.fight; Object.assign(f, { hand: ['scaler', 'scaler'], energy: 9 }); Object.assign(f.foe, { hp: 8, tartar: 0, raged: true }); });
+    await p.evaluate(() => { const f = window.game.fight; Object.assign(f, { hand: [1, 2].map(u => ({ u, id: 'scaler', up: 0 })), energy: 9 }); Object.assign(f.foes[0], { hp: 8, tartar: 0, raged: true }); });
     await p.click('#dp-fight'); await phase(p, 'play'); await p.evaluate(() => { const w = window.game.world, falls = w.foeDies; window.falls = []; w.foeDies = () => { window.falls.push(document.querySelector('#dp-foeHp').textContent); return falls(); }; for (let i = 0; i < 2; i++) document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true })); });
     assert.equal(await p.evaluate(() => window.game.fight.over), 'win'); await phase(p, 'end'); assert.deepEqual((await p.evaluate(() => window.falls)).map(t => t.split(' ')[0]), ['0'], 'the last hit lands, then the germ falls, once');
     await p.locator('#dp-panel .dp-go').click(); await phase(p, 'practice', 'title'); await p.waitForTimeout(1500); assert.ok(await p.evaluate(() => window.game.phase !== 'end'), 'the pay comes up once'); assert.deepEqual(errors, []); console.log('two quick instruments: the fight ends once, after the last hit');

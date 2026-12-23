@@ -153,8 +153,8 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
 
   | Folder | What it holds |
   |---|---|
-  | `data/` | instruments, charms, germs, rooms, and `regions.js`, the only list that ties units to the game |
-  | `rules/` | a fight, as plain data with its own seeded chance; no page, so Node tests it |
+  | `data/` | 60 instruments, 40 charms, 40 germs, kits, moods, Depths, rooms; `balance.js`, the tuned numbers; and `regions.js`, the only list that ties units to the game |
+  | `rules/` | a fight (`fight.js`, with `verbs.js` for instruments and `habits.js` for germs) and a night (`night.js`, `path.js`), as plain data with their own seeded chance; no page, so Node tests them |
   | `learn/` | which questions the sheet can ask, and which comes next |
   | `world/`, `ui/`, `sound/` | the drawn scenes, the panels, the sound |
   | `main.js`, `arcade.js` | the turn; the hub's side, which opens and closes it |
@@ -164,7 +164,8 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   the game and the Question Bank share it. The save (`boards-pocket-v1`: money, rooms, level) is on the device only until
   DP-03, and holds no question ids. Leaving in the middle of a fight keeps the answers and their pay, and ends the fight.
   Pending `migration_v110.sql` adds the game id to the arcade's lists.
-  Checks: `node --test tools/ci/game-rules.test.js tools/ci/game-bank.test.js` (seconds) and
+  Checks: `node --test --test-concurrency=1 tools/ci/game-rules.test.js tools/ci/game-bank.test.js` (under a minute; it plays the balance targets), after a number changes
+  `node tools/pocket/sim.js` (every core, about a minute; the made-up student is `player.js`), and
   `node tools/ci/game-play.js --shots <dir>` (a script plays it at three sizes, about a minute; `--only quick`, `longest` or `noWebGL` runs one part. To see what CI
   sees, run it on Playwright's headless shell, which piles up frames where full Chrome waits, on two cores:
   `CHROMIUM_PATH=/opt/pw-browsers/chromium_headless_shell taskset -c 0,1 node tools/ci/game-play.js`).
