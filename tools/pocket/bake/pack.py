@@ -1,32 +1,44 @@
 from pix import *
 import sys,io
 ROOT=os.path.abspath(D+'/../../..')
-# quantised channels, two stacked halves: top = material, shade, glow; bottom = normal x, normal y, depth
+# A sheet is two pictures. <name>.webp: material, shade and glow, exact, a pixel each. <name>-shape.webp: surface direction x and y and depth, side by side
+# in gray at half the size, squeezed like a photo: the light falls the same to the eye and it's a quarter of the weight
 def q(v,n):return np.round(v.astype(float)/255*(n-1))/(n-1)*255
 def join(names):
     ms=[load(n) for n in names];m=dict(ms[0][0]);A=np.concatenate([x[1] for x in ms],2);B=np.concatenate([x[2] for x in ms],2);m['w']=A.shape[2];return m,A,B
-def pack(name,items,W,nq=20,bq=24):
+# past a sprite's edge its shape carries on, so squeezing and halving never pull the edge toward nothing
+def spill(p,h,n=12):
+    p=p.astype(float);k=h.copy();p[~k]=0
+    for _ in range(n):
+        s=np.zeros_like(p);c=np.zeros(p.shape)
+        for d in((0,1),(0,-1),(1,0),(-1,0)):s+=np.roll(p*k,d,(0,1));c+=np.roll(k,d,(0,1))
+        new=~k&(c>0);p[new]=s[new]/c[new];k|=new
+    p[~k]=128;return p
+def pack(name,items,W,bq=24,Q=80):
     rec=[];meta={}
     for key,src,opt in items:
         m,A,B=join(src) if isinstance(src,list) else load(src);fr=[]
         for a,b in zip(A,B):
-            a,b=clean(a,b,True,opt.get('gap',6));ys,xs=np.nonzero(a[...,0]);y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1;a=a[y0:y1,x0:x1];b=b[y0:y1,x0:x1];h=a[...,0]>0;nn=opt.get('nq',nq)
-            t=np.zeros(a.shape[:2]+(3,));u=t.copy();t[...,0]=a[...,0]*4;g=q(a[...,1],bq);t[...,1]=np.where(a[...,1]==0,0,np.maximum(g,8));t[...,2]=q(a[...,2],8);u[...,0]=q(b[...,0],nn);u[...,1]=q(b[...,1],nn);u[...,2]=np.round(b[...,2]/opt.get('zq',2))*opt.get('zq',2);t[~h]=0;u[~h]=0
-            r=[0,0,x1-x0,y1-y0,int(m['ox']-x0),int(m['oy']-y0)];fr.append(r);rec.append((r,t,u))
+            a,b=clean(a,b,True,opt.get('gap',6));ys,xs=np.nonzero(a[...,0]);y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1;a=a[y0:y1,x0:x1];b=b[y0:y1,x0:x1];h=a[...,0]>0
+            t=np.zeros(a.shape[:2]+(3,));t[...,0]=a[...,0]*4;g=q(a[...,1],opt.get('bq',bq));t[...,1]=np.where(a[...,1]==0,0,np.maximum(g,8));t[...,2]=q(a[...,2],8);t[~h]=0
+            r=[0,0,x1-x0,y1-y0,int(m['ox']-x0),int(m['oy']-y0)];fr.append(r);rec.append((r,t,b[...,:3]))
         meta[key]={'f':fr,'z':[m['z0'],m['z1']],**({'a':m['anims']} if m.get('anims') else {})}
-    rec.sort(key=lambda r:-r[0][3]);x=y=sh=0
+    rec.sort(key=lambda r:-r[0][3]);x=y=sh=0;up=lambda v:v+2+v%2   # two pixels between sprites, and every one on an even pixel
     for r,t,u in rec:
         if x+r[2]>W:x=0;y+=sh;sh=0
-        r[:]=[int(v) for v in r];r[0],r[1]=int(x),int(y);x+=r[2];sh=max(sh,r[3])
-    H=y+sh;im=np.zeros((H*2,W,3),np.uint8)
-    for r,t,u in rec:im[r[1]:r[1]+r[3],r[0]:r[0]+r[2]]=t;im[H+r[1]:H+r[1]+r[3],r[0]:r[0]+r[2]]=u
-    f=f'{ROOT}/hubs/boards/game/{name}.webp';Image.fromarray(im).save(f,lossless=True,quality=100,method=5);print(name,W,H*2,os.path.getsize(f)//1024,'KB');return {'w':W,'h':H,'s':meta}
-def fight():return pack('pocket',[('timA','timA',{}),('timB','timB',{}),('timC','timC',{}),('gerA','gerA',{'nq':14}),('gerB','gerB',{'nq':14}),('gerC','gerC',{'nq':14}),('baby','baby',{}),('tools','tools',{}),('plates','plates',{}),('lamp','lamp',{}),('gerS','gerS',{'nq':12}),('camp','camp',{'nq':14}),('snail','snail',{'nq':14}),('picker','picker',{'nq':14})],1536)
-def bg():return pack('burrow',[('ground','ground',{'gap':14,'nq':10}),('village',['village0','village1','village2','village3'],{'gap':14,'nq':10}),('far','far',{'gap':30,'nq':10}),('ceil','ceil',{'gap':14,'nq':10}),('fore','fore',{'gap':20,'nq':8})],760,bq=16)
-def cl():return pack('clinic',[(k,k,{'gap':3,'nq':12,'zq':1}) for k in('yard','op','wait','steri','xray','pharm')]+[(k,k,{'gap':3}) for k in('folk0','folk1','folk2','tims','cat')],720,bq=18)
-P={'pocket':fight,'burrow':bg,'clinic':cl}
+        r[:]=[int(v) for v in r];r[0],r[1]=int(x),int(y);x+=up(r[2]);sh=max(sh,up(r[3]))
+    H=y+sh;im=np.zeros((H,W,3),np.uint8);sp=np.zeros((H,W,3))
+    for r,t,u in rec:im[r[1]:r[1]+r[3],r[0]:r[0]+r[2]]=t;sp[r[1]:r[1]+r[3],r[0]:r[0]+r[2]]=u
+    h=im[...,0]>0;half=np.concatenate([spill(sp[...,i],h).reshape(H//2,2,W//2,2).mean((1,3)) for i in range(3)],1).round().clip(0,255).astype(np.uint8)
+    f=f'{ROOT}/hubs/boards/game/{name}';Image.fromarray(im).save(f+'.webp',lossless=True,quality=100,method=5);Image.fromarray(np.stack([half]*3,-1)).save(f+'-shape.webp',quality=Q,method=6)
+    print(name,W,H,*(os.path.getsize(f+e)//1024 for e in('.webp','-shape.webp')),'KB');return {'w':W,'h':H,'s':meta}
+def fight():return pack('pocket',[('timA','timA',{}),('timB','timB',{}),('timC','timC',{}),('gerA','gerA',{}),('gerB','gerB',{}),('gerC','gerC',{}),('baby','baby',{}),('tools','tools',{}),('plates','plates',{}),('lamp','lamp',{}),('gerS','gerS',{}),('camp','camp',{}),('snail','snail',{}),('picker','picker',{})],1536)
+def bg():return pack('burrow',[('ground','ground',{'gap':14}),('village',['village0','village1','village2','village3'],{'gap':14}),('far','far',{'gap':30}),('ceil','ceil',{'gap':14}),('fore','fore',{'gap':20})],760,bq=16)
+def gumwood():return pack('gumwood',[(k,k,{}) for k in('trep','fuso','calculus','king','tanny')]+[(k,k,{}) for k in('trepling','fusling','pebble','kinglet','tanling')]+[(k,k,{}) for k in('raft','pool','fairy','hopeful','box','debate','gumA','gumB','garland','marlo')]+[('mappic','mappic',{'gap':14})],1536,bq=14,Q=68)
+def cl():return pack('clinic',[(k,k,{'gap':3}) for k in('yard','op','wait','steri','xray','pharm')]+[(k,k,{'gap':3}) for k in('folk0','folk1','folk2','tims','cat')],720,bq=18)
+P={'pocket':fight,'burrow':bg,'clinic':cl,'gumwood':gumwood}
 if __name__=='__main__':
     if len(sys.argv)>1:json.dump(P[sys.argv[1]](),open(f'{D}/out/{sys.argv[1]}.meta','w'))
     else:
         o={k:json.load(open(f'{D}/out/{k}.meta')) for k in P};ex=json.loads(subprocess.check_output(['node','-e',f'const m=require("{D}/mats.js");const r=[];for(let i=0;i<80;i++)r.push((m.RAMPS[i]||[]).map(c=>c.slice(1)).join(""));const id={{}};for(const k in m)if(k!="RAMPS")id[k]=m[k];console.log(JSON.stringify([r,id]))']))
-        open(f'{ROOT}/src/boards/pocket/world/atlas.js','w').write('/* Built by the sprite baker (tools/pocket/bake/pack.py): where every frame sits in the three sheets, and the color ramps. */\nmodule.exports = '+json.dumps({'sheets':o,'ramps':ex[0],'mat':ex[1]},separators=(',',':'))+';\n')
+        open(f'{ROOT}/src/boards/pocket/world/atlas.js','w').write('/* Built by the sprite baker (tools/pocket/bake/pack.py): where every frame sits in the sheets, and the color ramps. */\nmodule.exports = '+json.dumps({'sheets':o,'ramps':ex[0],'mat':ex[1]},separators=(',',':'))+';\n')

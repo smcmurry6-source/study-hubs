@@ -308,7 +308,7 @@ function build(opt) {
   // each file's address carries its own hash, so an update downloads only what changed
   const stamp = data => require('node:crypto').createHash('sha256').update(data).digest('hex').slice(0, 10), stamps = {};
   for (const [f, text] of Object.entries(game)) { outputs.set(path.join(gameOut, f), text); stamps[f] = stamp(text); }
-  for (const f of ['burrow.webp', 'clinic.webp', 'icons.webp', 'pocket.webp']) stamps[f] = stamp(fs.readFileSync(path.join(gameFiles, f)));
+  for (const f of fs.readdirSync(gameFiles).filter(f => f.endsWith('.webp')).sort()) stamps[f] = stamp(fs.readFileSync(path.join(gameFiles, f)));
   outputs.set(path.join(contentDir, 'arcade.js'), banner + readText(path.join(gameSrc, 'arcade.js')).replace('@files', JSON.stringify(stamps)));
   outputs.set(path.join(contentDir, 'arcade.css'), banner + readText(path.join(gameSrc, 'arcade.css')));
   // a unit with no region still plays (its questions turn up everywhere); this is the reminder to give it a home

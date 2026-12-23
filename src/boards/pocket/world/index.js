@@ -82,7 +82,16 @@ module.exports = async function open(o) {
   w.E = await Engine(cv, ART, o.url, () => { if (!closed) o.onLost(); });
   if (o.gone && o.gone()) { api.close(); return api; }
   B.dress();
-  { const r = w.E.SPR.timA.f[0]; art.timmy = w.E.still('timA', 0, { crop: [Math.max(0, r[4] - 24), 1, 46, 38] }); const q = w.E.SPR.gerA.f[0]; api.face = id => art['face:' + id] || (art['face:' + id] = w.E.still('gerA', 0, { crop: [q[4] - 44, 22, 82, 68], map: B.api.skin(id) })); }
+  { const r = w.E.SPR.timA.f[0]; art.timmy = w.E.still('timA', 0, { crop: [Math.max(0, r[4] - 24), 1, 46, 38] }); }
+  /* a germ's portrait: cut round its face, wherever that is in its first frame */
+  api.face = id => {
+    if (art['face:' + id]) return art['face:' + id]; const L = B.api.look(id), n = L.sheet || 'gerA', s = w.E.SPR[n]; if (!s) return art.timmy;
+    const r = s.f[0], [dx, dy, wide] = L.face, h = Math.round(wide * .83); return art['face:' + id] = w.E.still(n, 0, { crop: [r[4] + dx - (wide >> 1), r[5] - dy - (h >> 1), wide, h], map: L.map });
+  };
+  /* one frame of anything, as a picture for the page */
+  api.still = (n, f, o) => { const k = 'still:' + n + f + (o && o.key ? o.key : ''); return art[k] || (w.E.SPR[n] ? art[k] = w.E.still(n, f, o) : ''); };
+  /* the region's own sheet comes in behind the title: the first night needs none of it */
+  let coming = null; api.region = () => coming || (coming = w.E.load('gumwood').catch(e => { coming = null; throw e; })); api.region().catch(() => { /* asked for again when a night begins */ });
   for (const [k, n, c] of [['steri', 'steri', [38, 26, 82, 70]], ['xray', 'xray', [34, 24, 82, 70]], ['pharmacy', 'pharm', [16, 6, 82, 70]]]) art[k] = w.E.still(n, 0, { crop: c, amb: .2, key: .72 });
   // the stage's own size, not the window's: opened from inside the hub, it isn't full height yet when this runs
   const sized = new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H || V.dpr !== Math.min(3, devicePixelRatio || 1)) resize(); });

@@ -61,3 +61,6 @@ exports.tanny={ ...calm(ta), wind:some(ta,[{t:1,sq:.25,lean:.14},{t:1.6,sq:.4,le
 const tiny=o=>seq(4,(k,i)=>G({...o,t:k*TAU,sq:[.35,-.25,-.12,.15][i],mo:.4,lid:.06,br:-.35,lx:.35,ly:.1,ar:[0,.8,.6,.2][i],al:[0,.6,.5,.1][i]}));
 exports.trepling=tiny({}); exports.fusling=tiny({}); exports.pebble=tiny({}); exports.kinglet=tiny({}); exports.tanling=tiny({});
 exports.raft=seq(4,k=>[k*TAU]);
+
+/* Marlo's faces, in this order: at rest, talking, worried, worried and talking, counting, glad, laughing, looking away */
+exports.marlo=[[0,.2,0,-.3,0,0,0],[.8,.4,0,-.3,0,.03,0],[0,-1,0,.3,-.7,-.04,0],[.5,-1,0,-.3,-.2,-.03,0],[.3,.5,0,-.9,.5,.06,1],[0,1,0,-.3,.1,.05,0],[1,1,1,0,0,-.07,0],[0,-.6,0,1,-.4,-.05,0]];
