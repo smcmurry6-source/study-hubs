@@ -78,11 +78,12 @@ function hands(p, events, check) {
     await p.waitForFunction(() => window.game.phase !== 'question'); assert.equal(events.length, n + 1, 'one answer, recorded once');
     const a = events.at(-1); assert.deepEqual([a.ctx, a.conf, a.qid, a.correct, a.choice], ['game', sure ? 'sure' : 'unsure', id, right, pick]); return id;
   }
+  /* a germ's tag is found by its germ, not by counting: a beaten one keeps its tag until the hit lands */
   async function cards() {
     for (let k = 0; k < 20; k++) {
       const s = await p.evaluate(() => window.game.phase === 'play' && !window.game.fight.over ? JSON.parse(JSON.stringify(window.game.fight)) : null); if (!s) return;
       if (s.choose) { await check('choose'); await p.keyboard.press('1'); continue; }
-      const b = best(s); if (!b) break; const [i, t] = b; if (s.foes.filter(f => !f.down).length > 1 && s.target !== t) { await p.locator('.dp-tag').nth(s.foes.slice(0, t).filter(f => !f.down).length).click(); assert.equal(await p.evaluate(() => window.game.fight.target), t, 'a tap on its tag aims at it'); }
+      const b = best(s); if (!b) break; const [i, t] = b; if (s.foes.filter(f => !f.down).length > 1 && s.target !== t) { await p.click(`.dp-tag[data-foe="${t}"]`); assert.equal(await p.evaluate(() => window.game.fight.target), t, 'a tap on its tag aims at it'); }
       await p.keyboard.press(String(i + 1));
     }
     await p.keyboard.press('e');
@@ -177,9 +178,13 @@ async function stops(browser, { width, height, still, dark }) {
       const v = tonight.pack({ night, q: queue.start(), asked: null, given: N.soFar(night).total, missed: [] }); assert.ok(tonight.unpack(v), `${name} can be picked up`);
       const best = { level: 9, 'story:gumwood': 3 }; if (name !== 'path' && name !== 'peddler') for (const k in LESSONS) best['seen:' + k] = 1;
       await p.evaluate(s => { localStorage['boards-pocket-v1'] = s; }, JSON.stringify({ v: 2, born: { t: 0 }, purse: { d: { n: 1, earned: 5000, fights: 12, wins: 8 } }, bought: { 'steri:1': 200 }, best, last: { night: { at: 1, v } }, clinic: { rooms: {} } })); await p.evaluate(url => { location.href = url; location.reload(); }, GAME).catch(() => {});
-      const carry = async () => { await phase(p, 'title'); await p.evaluate(() => window.game.world.setSpeed(8)); await p.waitForSelector('#dp-carry'); await p.waitForTimeout(400); await p.click('#dp-carry'); await p.waitForFunction(() => !['act', 'title', 'load'].includes(window.game.phase)); return state(p); };
+      const carry = async () => { await phase(p, 'title'); await p.evaluate(() => window.game.world.setSpeed(8)); await p.waitForSelector('#dp-carry'); await p.waitForTimeout(400);
+        // the germs' tags are in their places as they appear, not once the scene is next drawn, which a slow machine puts off
+        await p.evaluate(() => { window.piled = 0; new MutationObserver(() => { const t = [...document.querySelectorAll('.dp-tag')].map(b => b.getBoundingClientRect()).filter(r => r.width); if (t.some((r, i) => t.some((q, k) => k > i && Math.abs(r.left - q.left) < r.width / 2))) window.piled++; }).observe(document.querySelector('#dp-tags'), { childList: true }); });
+        await p.click('#dp-carry'); await p.waitForFunction(() => !['act', 'title', 'load'].includes(window.game.phase)); return state(p); };
       const one = await carry(); await settled(p); await p.waitForTimeout(60); if (shots) await p.screenshot({ path: path.join(shots, `stop-${name}-${width}.png`) });
       bad.push(...(await wrong(p)).map(w => `${name}: ${w}`)); assert.deepEqual({ ...one.night, fight: null }, { ...v.night, fight: null }, `${name}: the same stop`);
+      assert.equal(await p.evaluate(() => window.piled), 0, `${name}: the germs’ tags came up on top of each other`);
       if (name === 'full') {
         // a tag takes the aim as the finger goes down, since it slides along with its germ, and the keyboard's way still works
         const aimed = () => p.evaluate(() => window.game.fight.target), tag = p.locator('.dp-tag'), was = await aimed(), to = [0, 1, 2].find(i => i !== was); await tag.nth(to).hover(); await p.mouse.down(); assert.equal(await aimed(), to, 'a finger down on its tag aims at it'); await p.mouse.up(); assert.equal(await aimed(), to);
