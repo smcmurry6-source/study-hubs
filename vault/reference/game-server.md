@@ -790,7 +790,7 @@ crowns and nothing else.
   ([inbox](../tasks/inbox.md)). **Time this plain**: on the live database `explain analyze`'s per-node timing triples the
   replay's window plan (1,126 against 352 ms).
 
-## Deep Pocket (migration_v111, pending)
+## Deep Pocket (migration_v111)
 
 The boards hub's game, on `claude/boards-hub`; its plan is [TECH.md](../../docs/boards/game/TECH.md). None of it touches the answer save.
 

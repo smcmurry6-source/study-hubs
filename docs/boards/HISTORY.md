@@ -5,7 +5,8 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 **2026-12-23 · DP-04, Deep Pocket's night.** A whole night in the hub: the path, one to three germs a fight, instruments and charms to pick, camp, the
 peddler, someone to meet, upgrades and the pay, taught one idea a night for ten nights, and picked up from any stop. A small picture for all 100
-instruments and charms. The baker moved to `tools/pocket/bake/`. Tests: `game-data.test.js`, and `game-play.js` plays whole nights.
+instruments and charms. The baker moved to `tools/pocket/bake/`. Tests: `game-data.test.js`, and `game-play.js` plays whole nights. `migration_v111.sql`
+applied, after Sam's "Merge the migration".
 
 **2026-12-23 · DP-03, Deep Pocket's saves and server.** A fight is kept after every action and picked up at the same moment; one save that two
 devices can always put together; and `migration_v111.sql` (the save, the weekly challenge, the class boss, visits and gifts), tested on a copy and not

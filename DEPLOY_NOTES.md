@@ -36,6 +36,8 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
   germs, an instrument to take after each, charms, a camp to sleep or polish at, a peddler, someone to meet, and a tough one at the end. It teaches
   one new thing a night for the first ten, finds you a new instrument for every night you clear, and picks up from any stop. All 60 instruments and 40
   charms have a picture. New checks: `tools/ci/game-data.test.js`, and `tools/ci/game-play.js` plays whole nights and opens every kind of stop at four sizes.
+  **`migration_v111.sql` applied** (Sam: "Merge the migration"): the game's save now also goes to the server, with the weekly challenge, class boss, visits and
+  gifts ready for their pages (DP-19). A job, `sh-game`, runs every 5 minutes. No existing function changed.
 - **2026-12-23 (Boards branch only, Deep Pocket keeps your fight)** — Leave, close or reload Deep Pocket in the middle of a fight and
   it picks up at the same question or hand, with every answer and dollar kept. Two devices' saves are put together without losing
   money or rooms. `migration_v111.sql` (the save on the server, the weekly challenge, the class boss, visits and gifts; **not applied**), its suite

@@ -50,8 +50,8 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   *Done 2026-12-23. For the next session:* `save.js` holds the save (its header says which part a new thing goes in, so two devices can always be put
   together) and the talk with the server. The fight in progress is `last.night`, packed and checked by `rules/tonight.js` after every action and
   picked up by `carry()` in `main.js`. DP-04 puts the whole `rules/night.js` night there instead: raise `v` in `tonight.js`, check it the same way,
-  and keep `given`, which is what stops the pay being paid twice. `migration_v111.sql` is written, tested (`tools/release/game.js`) and **not applied**: until it
-  is, the page asks, gets nothing, and plays from the device. The weekly, boss, visit and gift calls have no page until DP-19.
+  and keep `given`, which is what stops the pay being paid twice. `migration_v111.sql` was applied on
+  2026-12-23, after DP-04. The weekly, boss, visit and gift calls have no page until DP-19.
 - [x] **DP-04 The night, playable.** Path, picking instruments, camp, peddler, encounters, charms, upgrades, the pay, in Gumwood with
   the germ we have. The first ten nights' teaching. *Done when:* a whole night takes 10 to 15 minutes and resumes anywhere.
   *Done 2026-12-23. For the next session:* `main.js` runs a night (`STAGE` has one entry a stop, `plan()` decides what tonight is), `act.js` acts out what

@@ -61,10 +61,9 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] A finished night pays XP and the arcade's crowns, now that `migration_v110.sql` is applied (since DP-04 only its answers pay, as they always did)
 - [ ] Rooms at level 3 add about 13 points, against 8 planned (DP-08 or DP-20)
 - [x] `migration_v110.sql` applied (2026-12-23)
-- [ ] `migration_v111.sql` applied. Sam OK'd it on 2026-12-23; the connector's own confirmation question timed out, and nothing of it is live. Then append it to
-      `supabase/schema.sql` and take it out of `supabase/pending-migrations.txt`. It starts a pg_cron job, `sh-game`, every 5 minutes
-- [ ] v110's lines in `supabase/schema.sql` on `main` too (they're on `claude/boards-hub` only): until then a migration written from `main`'s copy of
-      `submit_arcade_score` or `sh_session_start` would undo it
+- [x] `migration_v111.sql` applied (2026-12-23, Sam in chat: "Merge the migration"), in `supabase/schema.sql` here; its job, `sh-game`, runs every 5 minutes
+- [ ] v110's and v111's lines in `supabase/schema.sql` on `main` too (they're on `claude/boards-hub` only): until then a migration written from `main`'s copy of
+      `submit_arcade_score` or `sh_session_start` would undo v110
 - [ ] The 22 briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
 - [ ] The boards hub live with the game
 

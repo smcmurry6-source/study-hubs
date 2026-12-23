@@ -166,10 +166,10 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   server's name for it is `arcade`) and the confidence. It reads Today's set again before every question and marks it, so
   the game and the Question Bank share it. The save (`boards-pocket-v1`) is written after every action
   and holds the night in progress, so leaving, closing or reloading picks up at the same stop, question or hand (DP-03, DP-04). It goes to the server
-  at the end of a night, after building and on leaving, at most every 20 seconds, once `migration_v111.sql` is applied; until then the calls fail quietly and
-  it stays on the device. Two devices' saves are put together by the page, in `merge()`, never by the server.
-  `migration_v110.sql` (the game id in the arcade's lists) was applied on 2026-12-23. `migration_v111.sql`, the game's server, is still pending: Sam said to
-  apply it, but the connector's confirmation question got no answer that day.
+  at the end of a night, after building and on leaving, at most every 20 seconds (`migration_v111.sql`); a call that fails does so quietly and
+  the save stays on the device. Two devices' saves are put together by the page, in `merge()`, never by the server.
+  `migration_v110.sql` (the game id in the arcade's lists) was applied on 2026-12-23. `migration_v111.sql`, the game's server, the same day (Sam: "Merge the
+  migration"): its `sh-game` job runs every 5 minutes.
   Checks: `node --test --test-concurrency=1 tools/ci/game-data.test.js tools/ci/game-rules.test.js tools/ci/game-bank.test.js tools/ci/game-save.test.js` (about a minute; it plays the balance targets),
   `node tools/release/game.js` (its server on a throwaway database, 10 seconds), after a number changes
   `node tools/pocket/sim.js` (every core, about a minute; the made-up student is `player.js`), and

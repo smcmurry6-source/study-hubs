@@ -60,8 +60,8 @@ and is the same origin:
 
 ## Server
 
-One migration, `migration_v111.sql` (DP-03; **pending**), tested on a throwaway copy (`tools/release/pg.js`, its own
-suite is `tools/release/game.js`, and `rls.js` checks what is closed), applied late at night after Sam's "merge".
+One migration, `migration_v111.sql` (DP-03; applied 2026-12-23), tested on a throwaway copy (`tools/release/pg.js`, its own
+suite is `tools/release/game.js`, and `rls.js` checks what is closed).
 
 | Table | Holds | Size |
 |---|---|---|
