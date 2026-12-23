@@ -111,11 +111,12 @@ Written for the game, note by note, as code, then rendered ahead of time through
 - **Layers.** Each region has a calm track and a fight layer, the same length, tempo and key, playing together. The fight
   layer fades in with the first question, and a third touch of color comes with four right in a row. A question on screen
   turns everything down and takes out the melody, so you can think.
-- **Twenty-one tracks at launch,** about 30 minutes: title; the opening (the main theme, arranged to its five scenes); clinic by morning, evening and night; eight regions (two layers each);
-  four boss themes (one for each act and the Ringmaster); the fair at 3 am; the finale; the pay and "Pocket cleared" stings.
+- **Thirty-five tracks at launch,** about 50 minutes: title; the opening (the main theme, arranged to its five scenes); clinic by morning, evening and night, three songs each; eight regions, two songs each,
+  all with their fight layers; four boss themes (one for each act and the Ringmaster); the fair at 3 am; the finale; the pay and "Pocket cleared" stings.
   The ten radio tunes from decoration sets are short.
 - **Not wearing out:** loops of 70 to 90 seconds, two different middles chosen as it plays, and quiet gaps with only the place's
   own sounds.
+- **More than one song a place, and music that reacts:** the next section.
 - **Made well:** human timing and loudness, real rooms (a small hall by region), no two instruments fighting for the same
   range, mastered to -16 LUFS with peaks under -1 dB, checked on phone speakers and headphones by measurement and by Sam's ears.
 - **What there is** (DP-06, 2026-12-23): the main theme, Gumwood (calm and fight), the clinic's morning, evening and night, and the boss theme, each about a minute
@@ -123,6 +124,41 @@ Written for the game, note by note, as code, then rendered ahead of time through
   sections of eight bars, a file for each layer, so nothing loads until it's needed. One boss theme so far; the other acts' come with their regions.
 - **Sam approves** the main theme and Gumwood before the rest is written. An agent can't hear: it checks loudness, balance,
   clicks and loop points by measurement, and Sam is the judge of whether it's any good.
+
+## Fresh, and listening to you
+
+Sam, 2026-12-23: "it would be good for it to have like a couple different options that just kind of cycle, just so things feel a little bit
+more fresh, and kind of like soundtracks that respond to kind of what's going on in the game [...] change like pace or tone or that kind of thing."
+
+**Cycling.** The clinic plays its three songs for that time of day in a shuffled order, never the same one twice running, with a quiet gap between.
+A region has two, and a night picks the one you didn't hear there last time and keeps it, so a night still downloads one region song.
+
+**Reacting.** *Built* is in the game since DP-06. The rest is DP-10c.
+
+| What's happening | What the music does | |
+|---|---|---|
+| A question is on screen | The melody steps out and only the bed stays | Built |
+| A fight starts | The fight layer joins | Built |
+| Four right in a row | A bright extra part joins | Built |
+| A boss gets grumpy | Its fight layer comes in | Built |
+| Eight in a row | The five notes ring out over the top, once | New |
+| You're low on health | Drums drop to one soft, low pulse, and the harmony darkens. It lifts when you heal | New |
+| The last germ is nearly down | The band builds, and the last hit lands on a chord | New |
+| A boss's last quarter | A faster section, about 10% up, in a higher key, with the whole band | New |
+| Winning, or losing | It resolves into the win, or thins to one instrument that plays you home. Never a sad trombone | New |
+| Camp, peddler, encounter | The same song on fewer instruments: a kalimba by the fire, a wheezy squeezebox for the snail | New |
+| A region heals | Its song gains an instrument for each story night, for good, as it gains lights | New |
+| Story scenes | The scene names a mood (warm, uneasy, funny, sad) and the bed follows | New |
+| Season and weather by day | A small color on top: sleigh bells and celesta, rain on wood, a lazy guitar, a low clarinet | New |
+
+**The rules.**
+- **Reading comes first.** While a question or explanation is up, nothing speeds up, builds or gets louder, whatever the fight is doing. The faster sections play
+  only while you use instruments and the germs move. There is no clock in this game, and the music must never sound like one.
+- **It never gives anything away:** nothing changes before the verdict that could hint whether an answer is right.
+- **Changes are musical.** They land on the next bar, in key, and hold at least four bars, so health going up and down doesn't flap.
+- **Pace is played, not stretched.** A faster part is its own rendered section. Speeding up a recording would raise its pitch and sound cheap.
+- **Few at once:** the bed and at most three layers, within the memory limit in [TECH.md](TECH.md). When two things ask, the more urgent one wins: a
+  boss's last quarter, then low health, then a run.
 
 ## Sound effects
 

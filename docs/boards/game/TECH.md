@@ -95,7 +95,7 @@ suite is `tools/release/game.js`, and `rls.js` checks what is closed).
 | Code and words, gzipped | 180 KB, loaded when the game opens |
 | First open to playable, on a phone on 4G | 4 seconds, with a drawn loading scene |
 | Added to the hub's own first load | 0 |
-| A region's art / its music | 700 KB / 1.6 MB |
+| A region's art / the one song of its two that a night plays | 700 KB / 1.6 MB, and up to 0.5 MB more for the parts that react, fetched when needed |
 | Frame rate on a mid-range 2021 phone | 60, never under 40. Drops bloom, then half the lights, then resolution by itself (DP-21). In since DP-01: the engine asks when each frame is really drawn (a fence; the page's clock can't tell); over 30 ms, it draws fewer, and the fight's clock runs on |
 | Graphics memory / decoded sound | 96 MB / 60 MB. A region is let go when you leave it |
 | Battery | 30 frames a second when nothing moves for 5 seconds; stops when the page is hidden |

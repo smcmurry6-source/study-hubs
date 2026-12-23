@@ -104,12 +104,17 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   *Done when:* a new player goes title, cutscene, practice, tutorial, first night, and a returning one always lands in the practice; it can be
   skipped, stopped at any step and picked up, and watched again; it works with motion reduced, by keyboard, at 320 px and in
   landscape, with sound and without; the limits in OPENING.md are measured; Sam has a recording of it.
+- [ ] **DP-10c Music that listens.** "Fresh, and listening to you" in [ART_AND_SOUND.md](ART_AND_SOUND.md): the cycling, the new reactions in `sound/player.js`, a second song for
+  Gumwood, two more for each time of day in the practice, and the reacting parts of Gumwood's, the boss's and the practice's songs. It comes before Sam's week so that Sam hears it
+  before seven regions copy it. Ask Sam first what's good and bad about the six songs there are, if that hasn't been answered; don't write more in a style Sam doesn't like.
+  *Done when:* a scripted night goes through every row of the table and a log shows each change landing on a bar, none while a question or explanation is up; the memory
+  and download limits hold; Sam has a two-minute recording that walks through the reactions, each named.
 - [ ] **▲ Sam plays a week,** from New game: the opening, the clinic, days, helpers, two kits. From here the game is whole, with one region.
 
 ## Part 3: the world
 
-Each region: its look, five germs, five encounters, its own rule, its person's three nights, its healed version, its two music
-layers and its sounds, and its share of [LORE.md](LORE.md): threads, legend, postcard, staged ending, callbacks and ten small details. Each ends with a contact sheet and a short recording for Sam, who can say "change this" while the next one
+Each region: its look, five germs, five encounters, its own rule, its person's three nights, its healed version, its two songs
+with the parts that react ([ART_AND_SOUND.md](ART_AND_SOUND.md), "Fresh, and listening to you") and its sounds, and its share of [LORE.md](LORE.md): threads, legend, postcard, staged ending, callbacks and ten small details. Each ends with a contact sheet and a short recording for Sam, who can say "change this" while the next one
 is being built.
 
 - [ ] **DP-11 Enamel Heights**
@@ -165,5 +170,5 @@ updates. Sam chose all eight, so that is only a way out, not the plan.
 | It outgrows what one person can follow | Eight words, one kind of money, one new idea a night. A new rule has to replace one |
 | Questions run out for daily players | Second questions for single-question concepts; reviews on the hub's schedule |
 | Phones get hot or slow | Budgets tested at every brief; quality steps down by itself |
-| Music sounds cheap | Real instruments, Sam's ears on the first tracks before the other sixteen |
+| Music sounds cheap | Real instruments, Sam's ears on the first tracks before the rest |
 | Dental mistakes in jokes and card backs | Facts come from the hub's checked records, and a checker reads every line in DP-20 |
