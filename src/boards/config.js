@@ -39,6 +39,24 @@ module.exports = {
   // Exam blocks (BUILD_SPEC 1.2): seconds per item, written as core.json's mock.blocks (T-14 builds the presets).
   MOCK: { standaloneSec: 63, caseSec: 95 },
 
+  // The full-length exam, written as core.json's mock.exam (widget/mock-exam.js) once every unit is taught: the INBDE's own
+  // sections, minutes and breaks (2026 candidate guide p. 24) and its three components' shares (test specifications p. 1);
+  // docs/boards/research/inbde.md 1.2 and its component table. `cc` is each component's range of clinical content areas.
+  EXAM: {
+    label: 'Full-length INBDE',
+    final: 'The real INBDE reports pass or fail from a scaled score, so this percentage can\'t tell you whether you would pass.',
+    sections: [
+      { kind: 'standalone', n: 100, min: 105, day: 1, brk: 15 }, { kind: 'standalone', n: 100, min: 105, day: 1, brk: 30 },
+      { kind: 'standalone', n: 100, min: 105, day: 1, brk: 15 }, { kind: 'cases', n: 60, min: 105, day: 1 },
+      { kind: 'cases', n: 70, min: 105, day: 2, brk: 15 }, { kind: 'cases', n: 70, min: 105, day: 2 },
+    ],
+    mix: [
+      { label: 'Diagnosis and Treatment Planning', share: 0.362, cc: [1, 15] },
+      { label: 'Oral Health Management', share: 0.42, cc: [16, 38] },
+      { label: 'Practice and Profession', share: 0.218, cc: [39, 56] },
+    ],
+  },
+
   // Size limits: the build fails over these.
   CONTENT_GZIP_LIMIT: 1_500_000,               // sum of separately gzipped files in content/
   GAME_GZIP_LIMIT: { 'chairside': 110 * 1000 }, // gzipped bytes per game bundle

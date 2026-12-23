@@ -247,7 +247,7 @@ handover page.
    - [ ] U7 source review. Complete PT-4 on repeat instrumentation and MG-1 on CEJ visibility.
      Add a direct source for the crown margin explanation in 0179.
      See the [handoff](../../docs/boards/NEXT.md).
-7. [ ] Add the full-length simulation once all units are in.
+7. [x] The full-length simulation (2026-12-23, `widget/mock-exam.js`; `docs/boards/HISTORY.md`).
    - [x] Enabled T-12 in the converter and checked both T-14 block types on the rebuilt Boards hub (2026-12-14).
    - [x] T-14 timed exam blocks in the shared engine. The [engine task](2026-11-22-boards-onto-the-engine.md) tracks the rebuild.
    - [x] T-12 in the shared engine (spaced review, Today's 12, readiness). The converter step is on the

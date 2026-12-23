@@ -170,6 +170,9 @@ jobs:
       - name: Timed standalone and whole-case exam blocks on desktop and phone
         if: ${{ !cancelled() && matrix.part == 'desktop' }}
         run: node tools/ci/mock-blocks.js
+      - name: The full-length exam on the boards bank (the 500-question paper, then a short one start to results)
+        if: ${{ !cancelled() && matrix.part == 'desktop' }}
+        run: node tools/ci/mock-exam.js
 
   # The one result to read: passes when the fast checks passed and both smoke halves passed (or kept an earlier green
   # result because only notes changed).

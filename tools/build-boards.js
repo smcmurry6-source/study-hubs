@@ -283,7 +283,9 @@ function build(opt) {
     timmyParts: 'lecture',
     lectures, cases, srs: config.SRS, plan: config.BUDGET,
     mock: { blueprint, limit: nMock * ((config.MOCK || {}).standaloneSec || 63),
-      blocks: { standalone: { sec: (config.MOCK || {}).standaloneSec }, cases: { sec: (config.MOCK || {}).caseSec } } },
+      blocks: { standalone: { sec: (config.MOCK || {}).standaloneSec }, cases: { sec: (config.MOCK || {}).caseSec } },
+      // the whole exam needs the whole bank: a partial build (one unit) leaves it out
+      ...(config.EXAM && lectures.length === config.UNITS.length && lectures.every(l => l.status === 'taught') ? { exam: config.EXAM } : {}) },
     srcLabel: { ref: 'Board fact' },
   };
   const figJS = usedFigs.size ? img.figuresJS(usedFigs, figures, images) : null;

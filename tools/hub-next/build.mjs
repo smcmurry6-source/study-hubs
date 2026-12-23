@@ -183,6 +183,25 @@ function mockBlocks(raw, hub){
   });
 }
 
+/* The full-length exam (core.json's mock.exam, widget/mock-exam.js): its sections in order, and the shares its questions
+   keep by content area. The bank must hold enough for one paper without a repeat. */
+function checkExam(E, core, questions, hub){
+  const bad = (why) => { throw new Error(hub + ": mock.exam " + why); }, whole = (n) => Number.isSafeInteger(n) && n > 0;
+  if (!E || typeof E.label !== "string" || !E.label.trim() || !Array.isArray(E.sections) || !E.sections.length) bad("needs a label and its sections");
+  for (const s of E.sections) if (!["standalone", "cases"].includes(s.kind) || !whole(s.n) || !whole(s.min)) bad("has a section without a kind, n or min");
+  if (E.mix) {
+    if (!E.mix.length || Math.abs(E.mix.reduce((a, g) => a + g.share, 0) - 1) > 0.001) bad("has shares that don't add up to 1");
+    for (const g of E.mix) if (!g.label || !(g.share > 0) || !Array.isArray(g.cc) || !(g.cc[0] <= g.cc[1])) bad("has a share without a label or cc range");
+  }
+  /* what the page can draw: multiple choice from a taught lecture, and only whole cases (eligible() in the module) */
+  const taught = new Set(core.lectures.filter((l) => !l.status || l.status === "taught").map((l) => l.id));
+  const ok = new Map(questions.filter((q) => q.type === "mcq" && taught.has(q.lec)).map((q) => [q.id, q]));
+  const need = (kind) => E.sections.filter((s) => s.kind === kind).reduce((a, s) => a + s.n, 0);
+  const have = { standalone: [...ok.values()].filter((q) => !q.case).length,
+    cases: (core.cases || []).filter((c) => c.items.every((id) => ok.has(id))).reduce((a, c) => a + c.items.length, 0) };
+  for (const kind of ["standalone", "cases"]) if (have[kind] < need(kind)) bad(`needs ${need(kind)} ${kind} questions and the bank has ${have[kind]}`);
+}
+
 export function buildFrom(hub, D){
   const core = D["core.json"], questions = D["questions.json"], notes = D["notes.json"], study = D["study.json"];
   /* a hub with no taught lecture yet (boards, before its first unit is published) may have no questions */
@@ -220,6 +239,7 @@ export function buildFrom(hub, D){
   const badCases = checkCases(core, questions);
   if (badCases.length) throw new Error(`hubs/${hub}/content/core.json's cases:\n  ` + badCases.join("\n  "));
   if (core.mock && core.mock.blocks !== undefined) core.mock.blocks = mockBlocks(core.mock.blocks, hub);
+  if (core.mock && core.mock.exam !== undefined) checkExam(core.mock.exam, core, questions, hub);
   /* Only hubs with a plan need difficulty, sibling and case information before the bank loads. */
   if (core.srs) {
     const { steps, fuzz = 0 } = core.srs;

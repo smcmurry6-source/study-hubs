@@ -3,6 +3,17 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-23 · The full-length exam** (launch step 7). `widget/mock-exam.js` on the mock's page: 500 questions in the INBDE's six
+105-minute sections (100/100/100 standalone, 60/70/70 in whole cases), at the published 36.2/42.0/21.8 component shares (a paper
+comes out 181/210/109), no repeats, unseen questions first.
+
+- **Choices:** a section is recorded and paid when it is handed in, not at the end (a server session lasts six hours), and its
+  score is held on the page until the last section. XP and the hub's progress do move between sections. No time limit between
+  sections or days; ending early scores what was handed in. The percentage carries a line saying it doesn't predict a pass.
+- It went into `claude/boards-hub` with the engine part, not `main` first: `main` had nothing newer and the launch brings both.
+- **Not matched:** the Foundation Knowledge shares (the bank's FK tags don't allow it) and one question per screen.
+- Test: `node tools/ci/mock-exam.js` (in "Check hubs").
+
 **2026-12-22 · T-21 Part B, Head and neck anatomy.** U1 is `taught` and complete at its 60, so all 19 units have their checked
 questions. 42 standalone, 18 in five cases, levels 6/39/15, eight negatives, key positions 14/15/15/16. Gemini drafted the 60 and ran
 rounds 1 and 2 (46 passed) and the round 3 fixes on 2026-12-17 (`antigravity/boards-t21-anat-b`); a Claude session took the branch over.
