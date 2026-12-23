@@ -1,16 +1,129 @@
-/* What the game keeps: money, rooms and how far you are, on this device. No question, answer or count is in here; those
-   stay with the hub. The save on the server, two devices and picking up mid-fight are DP-03. */
+/* What the game keeps: one save, on this device after every action and on the server now and then (docs/boards/game/TECH.md,
+   "Saves"). It holds no question but the ones in the night you're in the middle of.
+
+   Two devices can each have played on without the other, so a save is made of parts that can always be put together, in any
+   order and any number of times, with the same result:
+     purse   { device: { n, earned, fights, wins } }   each device writes only its own line; the line with the higher n is the newer
+     bought  { 'steri:1': 200 }                        each thing you own and what it cost. Money is what was earned less this,
+                                                       so a room bought on two devices is paid for once
+     best    { level: 4 }                              only grows: the higher one
+     last    { night: { at, v }, sound: { at, v } }    the newest one
+     born    { id: 0 }                                 which save this is, and how many times it was started over; linked devices
+                                                       have both ids. A save from before a start-over loses to the one after it
+                                                       (whole, so there the order can matter when three have been apart)
+     clinic  { rooms: { steri: 1 } }                   what a visitor sees. Worked out from what's owned
+   A new thing to keep goes in one of these. If the shape itself changes, raise V and add a step to STEPS and a real save of the
+   old version to tools/ci/fixtures/game-saves/. */
 'use strict';
-const KEY = 'boards-pocket-v1', ROOMS = require('./data/rooms.js');
-const fresh = () => ({ v: 1, money: 0, rooms: [], level: 1, fights: 0, wins: 0, sound: true });
-/* a save from any earlier version, or a broken one, always loads */
-function read(raw) {
-  const s = fresh(); if (!raw || typeof raw !== 'object') return s;
-  for (const k of ['money', 'fights', 'wins']) if (Number.isFinite(raw[k]) && raw[k] > 0) s[k] = Math.floor(raw[k]);
-  if (Number.isFinite(raw.level) && raw.level >= 1) s.level = Math.floor(raw.level);
-  if (Array.isArray(raw.rooms)) s.rooms = [...new Set(raw.rooms.filter(r => Object.prototype.hasOwnProperty.call(ROOMS, r)))];
-  s.sound = raw.sound !== false; return s;
+const ROOMS = require('./data/rooms.js');
+const KEY = 'boards-pocket-v1', V = 2, MOST = 24 * 1024, GAP = 20000;
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), num = x => Number.isFinite(x) ? x : 0, count = x => Math.max(0, Math.floor(num(x)));
+/* the same text for the same save: the server's jsonb hands keys back in its own order */
+const text = x => JSON.stringify(x, (k, v) => isObj(v) ? sorted(v) : v);
+const code = () => { const a = new Uint32Array(2); if (globalThis.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else a.forEach((_, i) => { a[i] = Math.random() * 2 ** 32; }); return a[0].toString(36) + a[1].toString(36); };
+const blank = () => ({ v: V, born: {}, purse: {}, bought: {}, best: { level: 1 }, last: {}, clinic: { rooms: {} } });
+const fresh = () => ({ ...blank(), born: { [code()]: 0 } });
+
+/* from each version to the next */
+const STEPS = {
+  // 1: money, rooms, level, fights and wins on one device (DP-01)
+  1(s) {
+    const rooms = [...new Set(Array.isArray(s.rooms) ? s.rooms : [])].filter(r => Object.hasOwn(ROOMS, r)), to = fresh(), spent = rooms.reduce((n, r) => n + ROOMS[r].cost, 0);
+    to.purse[code()] = { n: 1, earned: count(s.money) + spent, fights: count(s.fights), wins: count(s.wins) };
+    rooms.forEach(r => { to.bought[r + ':1'] = ROOMS[r].cost; }); to.best.level = Math.max(1, count(s.level)); if (s.sound === false) to.last.sound = { at: 1, v: false };
+    return to;
+  },
+};
+/* any save there has ever been, or a broken one, as today's; null when there's nothing in it. One from a newer version of the
+   game than this page (another device updated first) is read as far as it's understood, and its v is kept: see ahead() */
+function parse(raw) {
+  if (!isObj(raw)) return null; let s = raw, v = Number.isInteger(raw.v) && raw.v > 0 ? raw.v : 1; if (v === 1 && isObj(raw.purse)) v = V;
+  for (; v < V; v++) s = STEPS[v](s);
+  const to = blank(); to.v = Math.max(V, v);
+  for (const [k, n] of Object.entries(isObj(s.born) ? s.born : {})) to.born[k] = count(n);
+  for (const [k, p] of Object.entries(isObj(s.purse) ? s.purse : {})) if (isObj(p)) to.purse[k] = { n: count(p.n), earned: Math.round(num(p.earned)), fights: count(p.fights), wins: count(p.wins) };
+  for (const [k, n] of Object.entries(isObj(s.bought) ? s.bought : {})) to.bought[k] = count(n);
+  for (const [k, n] of Object.entries(isObj(s.best) ? s.best : {})) to.best[k] = Math.max(num(n), to.best[k] || 0);
+  for (const [k, l] of Object.entries(isObj(s.last) ? s.last : {})) if (isObj(l) && l.at > 0 && 'v' in l) to.last[k] = { at: num(l.at), v: l.v };
+  if (!Object.keys(to.born).length) to.born[code()] = 0; return look(to);
 }
-function load(store) { try { return read(JSON.parse(store.getItem(KEY))); } catch (e) { return fresh(); } }
-function keep(store, s) { try { store.setItem(KEY, JSON.stringify(s)); } catch (e) { /* private window or full: this visit still plays */ } }
-module.exports = { KEY, fresh, read, load, keep };
+const read = raw => parse(raw) || fresh();
+function look(s) {
+  const rooms = {}; for (const k in s.bought) { const [id, l] = k.split(':'); if (l) rooms[id] = Math.max(rooms[id] || 0, count(+l)); }
+  s.clinic = { rooms: sorted(rooms) }; return s;
+}
+const sorted = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
+const join = (a, b, pick) => { const o = { ...a }; for (const k in b) o[k] = Object.hasOwn(a, k) ? pick(a[k], b[k]) : b[k]; return sorted(o); };
+/* the same answer whichever comes first: ties go by what's in them */
+const newer = by => (a, b) => a[by] !== b[by] ? (a[by] > b[by] ? a : b) : text(a) >= text(b) ? a : b;
+
+/* one nobody has played or started over: it adds nothing, not even its id */
+const unused = s => ![s.purse, s.bought, s.last].some(o => Object.keys(o).length) && s.best.level === 1 && Object.keys(s.best).length === 1 && !Object.values(s.born).some(Boolean);
+/* two saves put together. Both are already read() */
+function merge(a, b) {
+  const a0 = unused(a), b0 = unused(b); if (a0 !== b0) { const s = a0 ? b : a; return look({ ...s, v: Math.max(a.v, b.v) }); }
+  const born = join(a.born, b.born, Math.max), over = (x, y) => Object.keys(x.born).some(k => k in y.born && x.born[k] > y.born[k]);
+  const v = Math.max(a.v, b.v), a1 = over(a, b), b1 = over(b, a);
+  if (a1 !== b1) { const w = a1 ? a : b; return look({ ...w, v, born }); }      // one was started over since: it is the save
+  return look({ v, born, purse: join(a.purse, b.purse, newer('n')), bought: join(a.bought, b.bought, Math.min), best: join(a.best, b.best, Math.max), last: join(a.last, b.last, newer('at')), clinic: null });
+}
+const total = (s, k) => Object.values(s.purse).reduce((n, p) => n + p[k], 0), spent = s => Object.values(s.bought).reduce((n, p) => n + p, 0);
+/* never shown below nothing: two devices apart can each spend the same money, and what's earned next makes it up */
+const money = s => Math.max(0, total(s, 'earned') - spent(s));
+
+/* the save as the game uses it. store: localStorage. Every change starts from what the device holds now, so two tabs of the
+   game don't undo each other. dev: this device's line in the purse, kept beside the save */
+function open(store, now = Date.now) {
+  const at = k => { try { return JSON.parse(store.getItem(k)); } catch (e) { return null; } }, put = (k, v) => { try { store.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+  let s = read(at(KEY)), dev = at(KEY + ':me'), rev = 0; if (typeof dev !== 'string' || !dev) put(KEY + ':me', dev = code()); put(KEY, s);
+  function change(f) { const was = parse(at(KEY)); if (was) s = merge(s, was); if (f) f(s); look(s); rev++; put(KEY, s); return s; }
+  const mine = f => change(s => { const p = s.purse[dev] || (s.purse[dev] = { n: 0, earned: 0, fights: 0, wins: 0 }); p.n++; f(p, s); });
+  const last = (k, v) => change(s => { s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v }; });
+  const get = (k, d) => s.last[k] && s.last[k].v !== null ? s.last[k].v : d;
+  return {
+    get data() { return s; }, get rev() { return rev; }, take(other) { s = merge(s, other); return change(); },
+    get money() { return money(s); }, get level() { return s.best.level; }, get fights() { return total(s, 'fights'); }, get wins() { return total(s, 'wins'); },
+    get rooms() { return Object.keys(s.clinic.rooms).filter(r => Object.hasOwn(ROOMS, r)); }, get sound() { return get('sound', true) !== false; }, get tonight() { return get('night', null); },
+    earn(n) { if (n) mine(p => { p.earned += n; }); }, began() { mine(p => { p.fights++; }); }, won() { mine((p, s) => { p.wins++; s.best.level++; }); },
+    buy(room) { const k = room + ':1', c = ROOMS[room].cost; change(); if (s.bought[k] !== undefined || money(s) < c) return false; change(s => { s.bought[k] = c; }); return true; },
+    setSound(on) { last('sound', !!on); }, night(v) { if (v || get('night', null)) last('night', v ? JSON.parse(JSON.stringify(v)) : null); },
+    erase() { change(s => { const born = {}; for (const k in s.born) born[k] = s.born[k] + 1; Object.assign(s, blank(), { born }, s.last.sound ? { last: { sound: s.last.sound } } : {}); }); },
+  };
+}
+
+/* the save on the server. ask(fn, args): a call that answers its value, or null when it didn't get through. beacon(fn, args): one
+   that outlives the page. busy(): the hub's quiet spell. Nothing here can stop the game: a call that fails is tried later. */
+function sync(box, { ask, beacon, busy, who, now = Date.now, later = setTimeout, stop = clearTimeout, onTake = () => {} }) {
+  let n = null, sent = -1, at = -Infinity, timer = null, going = null, shut = false, gap = GAP;      // gap: longer after each call that fails, up to 5 minutes
+  const ahead = () => box.data.v > V;      // saved by a newer version of the game: this page mustn't write over what it can't read
+  function took(r) { const was = text(box.data); [r.save, ...(Array.isArray(r.joined) ? r.joined : [])].forEach(x => { const o = parse(x); if (o) box.take(o); }); n = r.n; if (text(box.data) !== was) onTake(); }
+  const fits = () => JSON.stringify(box.data).length <= MOST;
+  async function go() {
+    for (let i = 0; i < 4; i++) {
+      if (n === null) { const r = await ask('get_game_save', { p_visitor: who() }); if (!r || !r.ok) return false; took(r); if (r.save && !(r.joined || []).length && text(parse(r.save)) === text(box.data)) { sent = box.rev; return true; } }
+      if (sent === box.rev || unused(box.data)) return true;      // nothing the server doesn't have
+      if (ahead() || !fits()) return false;
+      const rev = box.rev, r = await ask('put_game_save', { p_visitor: who(), p_save: box.data, p_n: n }); at = now();
+      if (!r) { n = null; return false; }                    // it may have been saved: read again before the next one
+      if (r.ok) { n = r.n; sent = rev; return true; }
+      if (r.error !== 'behind') return false; took(r);
+    }
+    return false;
+  }
+  /* ask for a save soon: now, or when 20 seconds have passed since the last */
+  function soon() {
+    if (shut || timer || sent === box.rev) return; const wait = Math.max(0, busy() ? GAP : 0, at + gap - now());
+    timer = later(() => { timer = null; if (busy()) return soon(); flush(); }, wait);
+  }
+  function flush() { if (going) return going; at = now(); return going = go().catch(() => false).then(ok => { going = null; gap = ok ? GAP : Math.min(gap * 2, 300000); if (ok && sent !== box.rev && !shut) soon(); return ok; }); }
+  /* the page came back: another device may have played meanwhile */
+  function back() { if (!shut && !going && !busy() && now() - at >= gap) { n = null; flush(); } }
+  /* the page is going away: one last save, if there's anything to say and it's clear what it goes over. It can't come twice in a
+     row: the next one waits until a save has gone through the ordinary way */
+  function leave() {
+    if (n === null || sent === box.rev || going || busy() || ahead() || !fits()) return; at = now(); sent = box.rev;
+    beacon('put_game_save', { p_visitor: who(), p_save: box.data, p_n: n }); n = null;
+  }
+  return { start: flush, soon, back, leave, close() { leave(); shut = true; if (timer) stop(timer); timer = null; } };
+}
+module.exports = { text, KEY, V, MOST, fresh, read, parse, merge, money, open, sync };

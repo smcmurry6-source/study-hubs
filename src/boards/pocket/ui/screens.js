@@ -11,6 +11,14 @@ function door(page, art, save, { onPick, onPractice }) {
   p.querySelectorAll('[data-charm]').forEach(b => { b.onclick = () => onPick(b.dataset.charm); }); if (page.$('toPrac')) page.$('toPrac').onclick = onPractice;
 }
 
+/* a fight was left in the middle */
+function resume(page, { fight, given }, { onCarry, onEnd }) {
+  const foe = fight.foes[0]; page.sheet(`<div class="dp-body"><h2>Timmy is right where you left him</h2><p class="dp-lead">Turn ${fight.turn} against ${esc(foe.name)}. Timmy has ${fight.hp} of ${fight.max} health, and it has ${foe.hp} of ${foe.max}.${given ? ` You’ve earned $${given} so far.` : ''}</p></div>
+    <div class="dp-foot"><button type="button" class="dp-go" id="dp-carry">Carry on</button><button type="button" class="dp-plain" id="dp-give">End this fight</button></div>`, 'Welcome back');
+  page.$('carry').onclick = onCarry;
+  page.$('give').onclick = e => { const b = e.currentTarget; if (b.dataset.sure) return onEnd(); b.dataset.sure = 1; b.textContent = 'Tap again to end it. You keep what you’ve earned.'; };
+}
+
 /* missed: the questions missed in this fight; their cues are the hub's own */
 function pay(page, sound, { S, lines, total, missed, to, onDone }) {
   const win = S.over === 'win', cues = missed.filter(q => q.cue);
@@ -31,4 +39,4 @@ function practice(page, art, save, { onBuild, onNext, onErase }) {
   p.querySelectorAll('[data-room]').forEach(b => { b.onclick = () => onBuild(b.dataset.room); }); page.$('next').onclick = onNext;
   page.$('erase').onclick = e => { const b = e.currentTarget; if (b.dataset.sure) return onErase(); b.dataset.sure = 1; b.textContent = 'Tap again to erase your money and rooms. Your answers stay.'; };
 }
-module.exports = { door, pay, practice };
+module.exports = { door, resume, pay, practice };

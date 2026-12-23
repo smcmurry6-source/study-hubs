@@ -31,7 +31,8 @@
     "week_pennants",
     "eve_bosses",
     "crown_gifts",
-    "analytics_moves"
+    "analytics_moves",
+    "game_saves", "game_weeks", "game_week_scores", "game_bosses", "game_gifts"
   ],
   "anonNoRun": [
     "sh_visit_key(text)",
@@ -75,6 +76,7 @@
     "sh_analytics_post(text, jsonb)",
     "sh_analytics_on_link()",
     "sh_analytics_key(text)",
-    "sh_analytics_move(integer, boolean)"
+    "sh_analytics_move(integer, boolean)",
+    "sh_game_boss_count(timestamptz, date, boolean)", "sh_game_boss_json(timestamptz, text)", "sh_game_boss_make(timestamptz)", "sh_game_boss_mine(text, date, timestamptz)", "sh_game_door(text)", "sh_game_me(text)", "sh_game_midnight(date)", "sh_game_monday(timestamptz)", "sh_game_on_link()", "sh_game_sweep(timestamptz)", "sh_game_tick()", "sh_game_week(timestamptz)", "sh_game_week_finish(timestamptz, text, date, integer)", "sh_game_week_ids(text[])", "sh_game_week_json(timestamptz, text)", "sh_game_week_start(timestamptz, text)"
   ]
 }

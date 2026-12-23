@@ -790,7 +790,23 @@ crowns and nothing else.
   ([inbox](../tasks/inbox.md)). **Time this plain**: on the live database `explain analyze`'s per-node timing triples the
   replay's window plan (1,126 against 352 ms).
 
+## Deep Pocket (migration_v111, pending)
+
+The boards hub's game, on `claude/boards-hub`; its plan is [TECH.md](../../docs/boards/game/TECH.md). None of it touches the answer save.
+
+- **The save** (`game_saves`, `get_game_save`, `put_game_save`): one row a person, with a number. A page saves over the number it read; behind, it
+  gets what's there, puts the two together itself (`merge()` in `src/boards/pocket/save.js`) and tries again. A linked device's save waits in `joined` for the page
+  to do the same.
+- **The weekly challenge** (`game_weeks`, `game_week_scores`): 16 questions from 16 units, told only once you start. The score is worked out from
+  the first recorded answer to each after that.
+- **The class boss** (`game_bosses`): 90% of the class's last four weeks of right answers as its health, 300 at least, counted every five minutes by the
+  `sh-game` pg_cron job, which also opens the week and sweeps old rows nightly.
+- **Visits and gifts** (`game_gifts`): by visit key, only for people who chose a name; a visit returns the clinic and the name.
+
 ## Tests
+
+`node tools/release/game.js` tests Deep Pocket's part alone, in ten seconds.
+
 
 `node tools/release/xp.js` builds a throwaway database from `supabase/schema.sql` with made-up history, applies the pending
 migrations as the release will, and checks all of the above (about 750 checks, the prizes of migration_v68 in section 14c, the mystery box, Studying now and the Crowns board of migration_v99 in section 18, the crowns given by hand of migration_v100 in section 19, the boards' tie order and the one rebuild of Link my devices of migration_v103 in section 21, the collections of migration_v75 in 14d, the exam-eve boss of migration_v97 in 14f, the shop's client in section 13b and Learn and Flashcards' in 14b: a replayed call, a double tap and a linked device

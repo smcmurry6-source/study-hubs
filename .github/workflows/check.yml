@@ -57,8 +57,8 @@ jobs:
         run: node tools/build-boards.js --check
       - name: Syntax and merge markers
         run: node tools/ci/syntax.js
-      - name: Deep Pocket's rules, and its questions as the bank grows and changes
-        run: node --test --test-concurrency=1 tools/ci/game-rules.test.js tools/ci/game-bank.test.js      # one at a time: the first uses every core, the second times how fast a question is picked
+      - name: Deep Pocket's rules, its questions as the bank grows and changes, and its save
+        run: node --test --test-concurrency=1 tools/ci/game-rules.test.js tools/ci/game-bank.test.js tools/ci/game-save.test.js      # one at a time: the first uses every core, the second times how fast a question is picked
       - name: Boards plan logic
         if: ${{ !cancelled() }}
         run: node tools/ci/boards-plan.test.js
@@ -85,6 +85,9 @@ jobs:
       - name: XP and the game layer on fixtures (migration_v54 waiting for its release; a replayed call, a double tap, a linked device)
         if: ${{ !cancelled() }}
         run: node tools/release/xp.js
+      - name: Deep Pocket's server on a throwaway copy (the save, the weekly challenge, the class boss, visits and gifts)
+        if: ${{ !cancelled() }}
+        run: node tools/release/game.js
       - name: The analytics database on fixtures (study-hubs-2's schema; the class database's move to it, migration_v108)
         if: ${{ !cancelled() }}
         run: node tools/release/analytics.js

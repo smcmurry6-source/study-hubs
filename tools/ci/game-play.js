@@ -1,5 +1,5 @@
-// Plays Deep Pocket in the real boards hub, behind the CI guard, at three sizes at once: fights to the end, a reload in
-// the middle of one, the practice, Today's set shared with the Question Bank, the longest question in the bank and one
+// Plays Deep Pocket in the real boards hub, behind the CI guard, at three sizes at once: fights to the end, reloads in
+// the middle of one that carry on from the same moment, the practice, Today's set shared with the Question Bank, the longest question in the bank and one
 // half as long again, both timed blocks, opening it ten times, and a browser with no WebGL.
 //   node tools/ci/game-play.js [--shots <dir>]
 'use strict';
@@ -89,9 +89,13 @@ async function walk(browser, { width, height, still, dark }) {
     await p.click('#dp-helpBtn'); await check('help'); await p.keyboard.press('Escape'); await p.waitForSelector('#dp-help', { state: 'hidden' });
     await p.click('[data-charm]'); await phase(p, 'question'); await check('question'); await answer(true, false, true); await check('missed'); const missed = events[0].qid;
     await p.click('#dp-fight'); await phase(p, 'play'); await check('cards'); await p.keyboard.press('Escape'); await p.waitForSelector('#dp-leave[open]'); await check('leave'); await p.click('#dp-stay');
-    // the page goes away in the middle of a fight: the answer stands, once
-    await p.keyboard.press('e'); await answer(false, true, false); const money = await p.evaluate(() => window.game.fight.right * 25);
-    await p.reload(); await fast(); assert.equal(events.length, 2); assert.equal(await p.evaluate(() => window.game.save.money), money, 'the pay so far is kept');
+    // the page goes away in the middle of a fight: the pay and the answers stand, once, and the fight goes on from the same moment
+    const now = () => p.evaluate(() => { const g = window.game; return { fight: g.fight, q: g.phase === 'question' ? g.question.id : null, money: g.save.money }; });
+    const again = async name => { const was = await now(), n = events.length; await p.reload(); await fast(); await p.waitForSelector('#dp-carry'); if (name) await check(name); assert.equal(await p.evaluate(() => window.game.save.money), was.money, 'the pay so far is kept'); await p.click('#dp-carry'); await phase(p, was.q ? 'question' : 'play'); assert.deepEqual(await now(), was, 'the same moment'); assert.equal(events.length, n); };
+    await again('waiting'); await check('carried'); await p.keyboard.press('e'); await phase(p, 'question'); await again(); await answer(false, true, false); assert.equal((await now()).money, 25);
+    await p.click('#dp-fight'); await phase(p, 'play'); await p.keyboard.press('1'); await again(); assert.equal(events.length, 2);
+    // leaving by the button keeps it too, and it can be ended
+    await p.click('#dp-exit'); await p.click('#dp-leave [data-back]'); await p.waitForSelector('[data-game="deep-pocket"]'); await p.click('[data-game="deep-pocket"]'); await p.waitForSelector('#dp-give'); await p.click('#dp-give'); await p.click('#dp-give'); await p.waitForSelector('[data-charm]'); assert.equal(await p.evaluate(() => window.game.save.money), 25);
     const had = await p.evaluate(ids => ids.map(i => JSON.parse(localStorage['boards-state-v1']).seen[i].n), events.map(e => e.qid)); assert.deepEqual(had, [1, 1]);
     // fights to the end, until Today's set is done
     let wins = 0; for (let g = 0; g < 6; g++) {

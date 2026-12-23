@@ -154,17 +154,21 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   | Folder | What it holds |
   |---|---|
   | `data/` | 60 instruments, 40 charms, 40 germs, kits, moods, Depths, rooms; `balance.js`, the tuned numbers; and `regions.js`, the only list that ties units to the game |
-  | `rules/` | a fight (`fight.js`, with `verbs.js` for instruments and `habits.js` for germs) and a night (`night.js`, `path.js`), as plain data with their own seeded chance; no page, so Node tests them |
+  | `rules/` | a fight (`fight.js`, with `verbs.js` for instruments and `habits.js` for germs) and a night (`night.js`, `path.js`), as plain data with their own seeded chance; no page, so Node tests them. `tonight.js` packs and checks the one in the save |
+  | `save.js`, `server.js` | the one save, on the device and the server; the calls |
   | `learn/` | which questions the sheet can ask, and which comes next |
   | `world/`, `ui/`, `sound/` | the drawn scenes, the panels, the sound |
   | `main.js`, `arcade.js` | the turn; the hub's side, which opens and closes it |
 
   The question on the sheet is the hub's own card, and an answer goes through `engine.record` once, with `ctx: "game"` (the
   server's name for it is `arcade`) and the confidence. It reads Today's set again before every question and marks it, so
-  the game and the Question Bank share it. The save (`boards-pocket-v1`: money, rooms, level) is on the device only until
-  DP-03, and holds no question ids. Leaving in the middle of a fight keeps the answers and their pay, and ends the fight.
-  Pending `migration_v110.sql` adds the game id to the arcade's lists.
-  Checks: `node --test --test-concurrency=1 tools/ci/game-rules.test.js tools/ci/game-bank.test.js` (under a minute; it plays the balance targets), after a number changes
+  the game and the Question Bank share it. The save (`boards-pocket-v1`) is written after every action
+  and holds the fight in progress, so leaving, closing or reloading picks up at the same question or hand (DP-03). It goes to the server
+  at the end of a fight, after building and on leaving, at most every 20 seconds, once `migration_v111.sql` is applied; until then the calls fail quietly and
+  it stays on the device. Two devices' saves are put together by the page, in `merge()`, never by the server.
+  Pending, both waiting for Sam's "merge": `migration_v110.sql` adds the game id to the arcade's lists, `migration_v111.sql` is the game's server.
+  Checks: `node --test --test-concurrency=1 tools/ci/game-rules.test.js tools/ci/game-bank.test.js tools/ci/game-save.test.js` (under a minute; it plays the balance targets),
+  `node tools/release/game.js` (its server on a throwaway database, 10 seconds), after a number changes
   `node tools/pocket/sim.js` (every core, about a minute; the made-up student is `player.js`), and
   `node tools/ci/game-play.js --shots <dir>` (a script plays it at three sizes, about a minute; `--only quick`, `longest` or `noWebGL` runs one part. To see what CI
   sees, run it on Playwright's headless shell, which piles up frames where full Chrome waits, on two cores:

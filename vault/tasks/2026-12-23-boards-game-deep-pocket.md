@@ -59,6 +59,8 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] Night length: 14 to 18 questions in only a bit over half of cleared nights, against a target of 90% (DP-02). Play DP-04 and see if it
       matters; if it does, the path has to be a fixed length
 - [ ] Rooms at level 3 add about 13 points, against 8 planned (DP-08 or DP-20)
+- [ ] `migration_v110.sql` and `migration_v111.sql` applied, late at night, after Sam's "merge" ([how](../how-to/run-sql-on-the-live-database.md)); then
+      both appended to `supabase/schema.sql` and taken out of `supabase/pending-migrations.txt`. v111 starts a pg_cron job, `sh-game`, every 5 minutes
 - [ ] The 22 briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
 - [ ] The boards hub live with the game
 
@@ -80,5 +82,8 @@ at the first unticked brief, on `claude/boards-hub`.
 - 2026-12-23: **DP-02 done**: the whole of RULES.md as data and rules, a simulator, and a test of every instrument, charm, germ, kit, mood and Depth in
   CI. What changed from the plan to make the targets hold is in RULES.md, which now has the real numbers: chiefly, "I'm sure" and right heals 8
   (it was 3) and "Not sure" 1, so being honest about what you know wins at every level; and Charged doubles any instrument, not only attacks.
+- 2026-12-23: **DP-03 done**: a fight is saved after every action and picked up at the same moment, two devices' saves are put together, and the
+  server (`migration_v111.sql`) is written and tested on a copy, not applied. The calls for the weekly challenge, class boss, visits and gifts wait for DP-19's page.
+  Not tried on two real devices, which needs the migration. Sam asked that each session launch the next (BUILD.md).
 
 ## Outcome
