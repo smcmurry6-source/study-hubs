@@ -59,8 +59,11 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] Night length: 14 to 18 questions in only a bit over half of cleared nights, against a target of 90% (DP-02). Play DP-04 and see if it
       matters; if it does, the path has to be a fixed length
 - [ ] Rooms at level 3 add about 13 points, against 8 planned (DP-08 or DP-20)
-- [ ] `migration_v110.sql` and `migration_v111.sql` applied, late at night, after Sam's "merge" ([how](../how-to/run-sql-on-the-live-database.md)); then
-      both appended to `supabase/schema.sql` and taken out of `supabase/pending-migrations.txt`. v111 starts a pg_cron job, `sh-game`, every 5 minutes
+- [x] `migration_v110.sql` applied (2026-12-23)
+- [ ] `migration_v111.sql` applied. Sam OK'd it on 2026-12-23; the connector's own confirmation question timed out, and nothing of it is live. Then append it to
+      `supabase/schema.sql` and take it out of `supabase/pending-migrations.txt`. It starts a pg_cron job, `sh-game`, every 5 minutes
+- [ ] v110's lines in `supabase/schema.sql` on `main` too (they're on `claude/boards-hub` only): until then a migration written from `main`'s copy of
+      `submit_arcade_score` or `sh_session_start` would undo it
 - [ ] The 22 briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
 - [ ] The boards hub live with the game
 

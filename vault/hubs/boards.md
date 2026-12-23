@@ -166,7 +166,8 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   and holds the fight in progress, so leaving, closing or reloading picks up at the same question or hand (DP-03). It goes to the server
   at the end of a fight, after building and on leaving, at most every 20 seconds, once `migration_v111.sql` is applied; until then the calls fail quietly and
   it stays on the device. Two devices' saves are put together by the page, in `merge()`, never by the server.
-  Pending, both waiting for Sam's "merge": `migration_v110.sql` adds the game id to the arcade's lists, `migration_v111.sql` is the game's server.
+  `migration_v110.sql` (the game id in the arcade's lists) was applied on 2026-12-23. `migration_v111.sql`, the game's server, is still pending: Sam said to
+  apply it, but the connector's confirmation question got no answer that day.
   Checks: `node --test --test-concurrency=1 tools/ci/game-rules.test.js tools/ci/game-bank.test.js tools/ci/game-save.test.js` (under a minute; it plays the balance targets),
   `node tools/release/game.js` (its server on a throwaway database, 10 seconds), after a number changes
   `node tools/pocket/sim.js` (every core, about a minute; the made-up student is `player.js`), and
