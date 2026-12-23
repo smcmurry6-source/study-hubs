@@ -165,8 +165,9 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   DP-03, and holds no question ids. Leaving in the middle of a fight keeps the answers and their pay, and ends the fight.
   Pending `migration_v110.sql` adds the game id to the arcade's lists.
   Checks: `node --test tools/ci/game-rules.test.js tools/ci/game-bank.test.js` (seconds) and
-  `node tools/ci/game-play.js --shots <dir>` (a script plays it at three sizes, about a minute and a half; `--only quick`, `longest` or `noWebGL` runs one part. To see what CI's
-  slow runner sees, put `taskset -c 0` in front).
+  `node tools/ci/game-play.js --shots <dir>` (a script plays it at three sizes, about a minute; `--only quick`, `longest` or `noWebGL` runs one part. To see what CI
+  sees, run it on Playwright's headless shell, which piles up frames where full Chrome waits, on two cores:
+  `CHROMIUM_PATH=/opt/pw-browsers/chromium_headless_shell taskset -c 0,1 node tools/ci/game-play.js`).
 - **T-12 in the shared engine** (2026-12-14, #649, [engine task](../tasks/2026-11-22-boards-onto-the-engine.md)).
   The converter writes `SRS` and `BUDGET` as `core.json`'s `srs` and `plan`.
   [Settings and checks](../how-to/build-a-hub.md). A game can use `shDrill.set(cb)` and `shDrill.mark(id, correct)`

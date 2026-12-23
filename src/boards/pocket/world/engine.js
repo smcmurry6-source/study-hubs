@@ -99,6 +99,14 @@
         for (let y = 0; y < q[3]; y++) for (let x = 0; x < q[2]; x++) { const X = x + q[0], Y = y + q[1], i = (Y * r[2] + X) * 4, j = i + r[2] * r[3] * 4, m = Math.round(d[i] / 4); if (!m || X >= r[2] || Y >= r[3]) continue; const nx = d[j] / 127.5 - 1, ny = d[j + 1] / 127.5 - 1, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)), L = (o.amb || .3) + .16 * ny + (d[i + 1] / 127.5 - 1) * .95 + .62 * (o.key || 1) * Math.max(0, (-nx * .5 + ny * .62 + nz * .6) * .8 + .2), lv = d[i + 1] < 2 ? 0 : Math.max(0, Math.min(7, Math.floor(L * 8))), k = (m * 8 + lv) * 4, e = 1 + d[i + 2] / 400, p = (y * q[2] + x) * 4; out.data[p] = Math.min(255, ramp[k] * e); out.data[p + 1] = Math.min(255, ramp[k + 1] * e); out.data[p + 2] = Math.min(255, ramp[k + 2] * e); out.data[p + 3] = 255; }
         cx.putImageData(out, pad, pad); return c.toDataURL(); }
     };
+    /* frames handed over but not drawn yet, and how long one really takes: the page's own clock can't tell, since a slow
+       machine lets it run ahead while frames pile up. waiting(now) is how many are left; E.cost is in ms */
+    const due = []; let freeAt = 0; E.cost = 0;
+    E.sent = now => { const s = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0); g.flush(); if (s) due.push({ s, at: now }); };
+    E.waiting = now => {
+      while (due.length && g.clientWaitSync(due[0].s, 0, 0) !== g.TIMEOUT_EXPIRED) { const d = due.shift(); g.deleteSync(d.s); E.cost += (Math.min(500, now - Math.max(d.at, freeAt)) - E.cost) * .2; freeAt = now; }
+      return due.length;
+    };
     E.free = () => { const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); };
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!E.dead) { E.dead = true; onLost(); } }); return E;
   };
