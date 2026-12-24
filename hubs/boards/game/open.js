@@ -262,7 +262,7 @@ function sure() { nav(`<p>${any() || far() >= 1 ? 'A new practice takes the plac
 function ask(f) { if (!sound.here || save.asked) return f(); nav(`<p>This game has music.</p>${btn('loud', 'dp-go', 'Play with sound')}${btn('hush', 'dp-lock', 'Play quietly')}`); for (const [id, yes] of [['loud', true], ['hush', false]]) tap(id, () => { g.hear(yes); sound.play('lock'); f(); }); }
 const fresh = () => { g.inside(false); play(0, begin); };
 function carry() {
-sound.play('door'); if (far() > 0 && far() < 1) return play(BEATS.findIndex(b => b.s === SCENES[Math.min(SCENES.length, Math.round(far() * 10)) - 1]), begin); if (any()) { mark(36); return off(); } if (save.tonight) return off(); enter(); step();
+sound.play('door'); if (far() > 0 && far() < 1) return play(BEATS.findIndex(b => b.s === SCENES[Math.min(SCENES.length, Math.round(far() * 10)) - 1]), begin); if (any() && far() < 1) mark(36); if (save.fights || save.tonight || far() > 35) return off(); enter(); step();
 }
 function off() { set(null); sound.song(W.sky.part); g.go(); }
 async function play(from, done, again) {
@@ -273,7 +273,7 @@ function size() { const w = el.clientWidth, h = el.clientHeight, tall = h > w, b
 function show(i, cut) {
 const b = BEATS[i]; turn++; if (cut || BEATS[beat].s !== b.s) { dip(); if (!seen1) mark((SCENES.indexOf(b.s) + 1) / 10); } beat = i; film.go(i);
 const p = $('line'), q = p.cloneNode(); q.className = b.who ? '' : 'dp-told'; q.innerHTML = b.say ? `${b.who ? `<b>${esc(b.who)}</b>` : ''}${esc(b.say)}` : ''; p.replaceWith(q); page.say([b.alt, b.who && b.say ? `${b.who}: ${b.say}` : b.say].filter(Boolean).join(' '));
-sound.song(['ferry', 'door'].includes(b.s) ? 'night' : 'theme'); sound.asking(!!b.quiet); for (const [at, name, k] of b.fx || []) wait(at * 1000, () => sound.play(name, k)); wait(b.ms, next);
+sound.song(b.s === 'ferry' || b.s === 'door' ? 'night' : 'theme'); sound.asking(!!b.quiet); for (const [at, name, k] of b.fx || []) wait(at * 1000, () => sound.play(name, k)); wait(b.ms, next);
 }
 function next() { if (on !== 'film') return; if (beat < LAST) show(beat + 1); else over(); }
 function skip() { if (on !== 'film') return; sound.play('tap'); if (beat < LAST) { show(LAST, true); turn++; wait(1900, over); } else over(); }

@@ -73,7 +73,7 @@ module.exports = function opening(g) {
   const fresh = () => { g.inside(false); play(0, begin); };
   /* back to wherever they were. A practice from before there was an opening isn't sent through it */
   function carry() {
-    sound.play('door'); if (far() > 0 && far() < 1) return play(BEATS.findIndex(b => b.s === SCENES[Math.min(SCENES.length, Math.round(far() * 10)) - 1]), begin); if (any()) { mark(36); return off(); } if (save.tonight) return off(); enter(); step();
+    sound.play('door'); if (far() > 0 && far() < 1) return play(BEATS.findIndex(b => b.s === SCENES[Math.min(SCENES.length, Math.round(far() * 10)) - 1]), begin); if (any() && far() < 1) mark(36); if (save.fights || save.tonight || far() > 35) return off(); enter(); step();
   }
   function off() { set(null); sound.song(W.sky.part); g.go(); }
 
@@ -88,7 +88,7 @@ module.exports = function opening(g) {
   function show(i, cut) {
     const b = BEATS[i]; turn++; if (cut || BEATS[beat].s !== b.s) { dip(); if (!seen1) mark((SCENES.indexOf(b.s) + 1) / 10); } beat = i; film.go(i);
     const p = $('line'), q = p.cloneNode(); q.className = b.who ? '' : 'dp-told'; q.innerHTML = b.say ? `${b.who ? `<b>${esc(b.who)}</b>` : ''}${esc(b.say)}` : ''; p.replaceWith(q); page.say([b.alt, b.who && b.say ? `${b.who}: ${b.say}` : b.say].filter(Boolean).join(' '));
-    sound.song(['ferry', 'door'].includes(b.s) ? 'night' : 'theme'); sound.asking(!!b.quiet); for (const [at, name, k] of b.fx || []) wait(at * 1000, () => sound.play(name, k)); wait(b.ms, next);
+    sound.song(b.s === 'ferry' || b.s === 'door' ? 'night' : 'theme'); sound.asking(!!b.quiet); for (const [at, name, k] of b.fx || []) wait(at * 1000, () => sound.play(name, k)); wait(b.ms, next);
   }
   function next() { if (on !== 'film') return; if (beat < LAST) show(beat + 1); else over(); }
   /* once: its last picture. Again: on with it */
