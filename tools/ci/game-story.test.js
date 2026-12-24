@@ -123,6 +123,12 @@ test('the small ads that tell a story tell it in order, to the end, and stay the
   const p = player(), print = press(p), at = MOLAR.serials.map(() => -1); for (let night = 0; night < 60; night++) print(night + 1, night).ads.slice(0, 2).forEach(ad => { const s = MOLAR.serials.findIndex(l => l.includes(ad)), k = MOLAR.serials[s].indexOf(ad); ok(k === at[s] || k === at[s] + 1, `${ad}: part ${k} after ${at[s]}`); at[s] = k; }); eq(at, MOLAR.serials.map(s => s.length - 1));
 });
 
+test('the two rooms everyone starts with have five things each to tap, clear of each other, and something new to say in every season', () => {
+  const l = NOTICE.practice; eq(l.map(o => o.room).sort().join(' '), 'op op op op op wait wait wait wait wait'); eq(new Set([...l, ...NOTICE.gumwood].map(o => o.id)).size, l.length + NOTICE.gumwood.length, 'each remembers for itself');
+  for (const o of l) { ok(o.name && o.at.every(n => n >= 0 && n <= 112), o.id); ok(o.says.filter(s => !T.needs(s)).length > 1 || o.says.length > 3, o.id); for (const s of SEASONS) { const t = player().facts(); t.delete('spring'); t.add(s); ok(T.pick(o.says, t, [], 0), `${o.id} in ${s}`); } }
+  const foot = o => [o.at[0] - o.at[2], (o.at[0] + o.at[2]) / 2 - o.at[1] * 1.2]; for (const r of ['op', 'wait']) for (const a of l) for (const b of l) if (a !== b && a.room === r && b.room === r) ok(Math.hypot(foot(a)[0] - foot(b)[0], foot(a)[1] - foot(b)[1]) > 6, `${a.id} and ${b.id}`);
+});
+
 /* ---------- how it starts (docs/boards/game/OPENING.md) ---------- */
 test('the opening says what it has to in 110 words, a line at a time, with a picture in words for each scene, and it’s over in a minute and a quarter', () => {
   const B = data('opening.js'), said = B.filter(b => b.say), count = t => t.split(/\s+/).length, song = require('../../src/boards/pocket/sound/files.js'), made = new Set(Object.values(song.cues).flatMap(c => Object.keys(c)));
@@ -137,6 +143,6 @@ test('the repairs take exactly his last five hundred dollars, whatever comes fir
 
 /* ---------- on the way down ---------- */
 test('each region that’s built has ten things to notice, each says all it has, and the wrapper waits for the first story', () => {
-  eq(keys(NOTICE), ['gumwood']); for (const r in NOTICE) { const l = NOTICE[r]; ok(l.length >= 10); eq(new Set(l.map(o => o.id)).size, l.length); for (const o of l) { ok(o.name && o.at.length === 3 && Math.abs(o.at[0]) < 160 && o.at[1] > -40 && o.at[1] < 140, o.id); ok(o.says.length > 1); const t = life('told2 flowers:1').facts(); if (o.needs) ok(T.fits(o.needs, t)); let heard = []; const said = new Set(); for (let n = 0; n < o.says.length; n++) { const got = T.pick(o.says, t, heard, n); heard = got.heard; said.add(got.text); } eq(said.size, o.says.length, o.id); ok(T.pick(o.says, player().facts(), [], 0), 'something for somebody new'); } }
-  eq(keys(WRAPS), keys(NOTICE)); for (const r in WRAPS) { ok(!T.fits(WRAPS[r].needs, player().facts())); ok(T.fits(WRAPS[r].needs, life('told1').facts())); ok(/^[a-z]+$/.test(WRAPS[r].word)); }
+  const downs = keys(NOTICE).filter(r => r !== 'practice'); eq(downs, ['gumwood']); for (const r of downs) { const l = NOTICE[r]; ok(l.length >= 10); eq(new Set(l.map(o => o.id)).size, l.length); for (const o of l) { ok(o.name && o.at.length === 3 && Math.abs(o.at[0]) < 160 && o.at[1] > -40 && o.at[1] < 140, o.id); ok(o.says.length > 1); const t = life('told2 flowers:1').facts(); if (o.needs) ok(T.fits(o.needs, t)); let heard = []; const said = new Set(); for (let n = 0; n < o.says.length; n++) { const got = T.pick(o.says, t, heard, n); heard = got.heard; said.add(got.text); } eq(said.size, o.says.length, o.id); ok(T.pick(o.says, player().facts(), [], 0), 'something for somebody new'); } }
+  eq(keys(WRAPS), downs); for (const r in WRAPS) { ok(!T.fits(WRAPS[r].needs, player().facts())); ok(T.fits(WRAPS[r].needs, life('told1').facts())); ok(/^[a-z]+$/.test(WRAPS[r].word)); }
 });

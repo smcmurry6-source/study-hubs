@@ -457,6 +457,128 @@
   ]
  },
  "notice": {
+  "practice": [
+   {
+    "id": "chair",
+    "room": "op",
+    "name": "The dental chair",
+    "at": [
+     46,
+     16,
+     50
+    ],
+    "says": ["It goes up. It mostly goes down.", "Timmy sat in it once, to see what it’s like. It took Rosa ten minutes to get him out.", "Somebody has written BRAVE under the armrest, where only patients can see it."]
+   },
+   {
+    "id": "sink",
+    "room": "op",
+    "name": "The sink",
+    "at": [
+     35,
+     18,
+     8
+    ],
+    "says": ["Both taps say C. One of them is lying.", "It drips four times and then thinks about it."]
+   },
+   {
+    "id": "poster",
+    "room": "op",
+    "name": "A picture of a tooth",
+    "at": [
+     26,
+     33,
+     2
+    ],
+    "says": ["FLOSS THE ONES YOU WANT TO KEEP. Somebody has drawn a mustache on it.", "It’s nobody Timmy knows. He checked."]
+   },
+   {
+    "id": "pane",
+    "room": "op",
+    "name": "The window",
+    "at": [
+     90,
+     29,
+     2
+    ],
+    "says": [
+     "You can see the whole harbor from here. The whole harbor can see the chair.",
+     ["There’s a face drawn in the frost. It has very good teeth.", "winter"],
+     ["A bee is trying to come in. It hasn’t got an appointment.", "spring"],
+     ["Somebody has opened it. The whole room smells of sea and sun cream.", "summer"],
+     ["One leaf is stuck to the glass. It’s been given a name.", "fall"]
+    ]
+   },
+   {
+    "id": "stool",
+    "room": "op",
+    "name": "The stool",
+    "at": [
+     21,
+     9,
+     69
+    ],
+    "says": ["It spins. Timmy found that out. So did the instrument tray.", "It’s exactly the right height for somebody else."]
+   },
+   {
+    "id": "bell",
+    "room": "wait",
+    "name": "The bell on the desk",
+    "at": [
+     38,
+     17,
+     97
+    ],
+    "says": ["Ding. “I heard the door,” says a voice, “and before that I heard you on the path.”", "Ding. Nobody comes. It was already your turn."]
+   },
+   {
+    "id": "pens",
+    "room": "wait",
+    "name": "A pot of pens",
+    "at": [
+     32,
+     22,
+     95
+    ],
+    "says": ["A whole pot of pens. Every one of them is the one that doesn’t work.", "There’s a chain for a pen. There’s no pen on the chain."]
+   },
+   {
+    "id": "hearth",
+    "room": "wait",
+    "name": "The fireplace",
+    "at": [
+     10,
+     9,
+     58
+    ],
+    "says": [
+     "It spits whenever somebody says “just a small pinch.”",
+     "The two candles are for show. The cat has seen to that.",
+     ["Snow keeps falling down the chimney. The fire takes it personally.", "snow"]
+    ]
+   },
+   {
+    "id": "shelf",
+    "room": "wait",
+    "name": "The bookshelf",
+    "at": [
+     6,
+     20,
+     12
+    ],
+    "says": ["Every magazine is from the same month. It was a good month.", "The crossword has been done, in pen. Every answer is TOOTH."]
+   },
+   {
+    "id": "fern",
+    "room": "wait",
+    "name": "The plant by the desk",
+    "at": [
+     7,
+     13,
+     80
+    ],
+    "says": ["It’s plastic. Rosa waters it anyway. It has grown.", "It leans toward whoever has had the most cavities."]
+   }
+  ],
   "gumwood": [
    {
     "id": "lantern",
