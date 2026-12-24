@@ -1305,7 +1305,7 @@ if (here) { document.addEventListener('visibilitychange', hush); for (const e of
 return {
 here, start, play, duck, set,
 song(id, turn = 0) { if (id === songId) return; songId = id; nth = turn; if (!st.home) Object.assign(st, calm); if (id !== 'night') st.home = false; rest = 0; songNow(); },
-radio(have, now1) { tunes = have; for (const k in bags) if (Array.isArray(bags[k])) bags[k] = []; if (now1 && song && F && day(songId)) { first = now1; drop(); song.stop(1); song = null; rest = now() + 1.5; } },
+radio(have, now1) { tunes = have; for (const k in bags) if (Array.isArray(bags[k])) bags[k] = []; if (now1 && live() && F && day(songId)) { first = now1; if (song) { drop(); song.stop(1); song = null; } rest = now() + 1.5; } },
 air(id, sky = null) { airId = id; outside = sky; if (live() && ready) { airNow(); outNow(); } },
 heat(h) { if (!h) Object.assign(st, calm, { asking: st.asking, home: st.home, place: st.place }); st.heat = h; if (h) { st.place = null; st.home = false; } react(); },
 streak(n) { if (n < 8) st.five = false; else if (st.streak < 8) st.five = true; set1('streak', n); },

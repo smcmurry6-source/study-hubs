@@ -347,7 +347,7 @@ module.exports = { TRUE, WORDS };
 def("ui/board.js", function(module, require){
 'use strict';
 const { esc, pic, count } = require("ui/kit.js"), G = require("rules/goals.js"), { SHELVES, METAL, METALS, HAD } = require("data/milestones.js"), { TRUE, WORDS } = require("data/almanac.js"), { REGIONS } = require("data/regions.js"), { STORY } = require("data/story.js"), { DEF, FAMILIES, say } = require("data/instruments.js"), CHARMS = require("data/charms.js"), GERM = require("data/germs.js"), WEAR = require("world/wear.js"), { does } = require("ui/pack.js");
-const SURE = 'boards-pocket-v1:sure', SIDES = ['Jobs', 'Milestones', 'Almanac'], PAGES = { germs: 'Germs', tools: 'Instruments', charms: 'Charms', ideas: 'Ideas', sure: 'How sure?', stories: 'Stories', wraps: 'Wrappers' };
+const SURE = 'boards-pocket-v1:sure', SIDES = ['Jobs', 'Milestones', 'Almanac'], PAGES = { germs: 'Germs', tools: 'Instruments', charms: 'Charms', ideas: 'Ideas', sure: 'How sure?', stories: 'Stories', wraps: 'Wrappers', radio: 'Radio' };
 const JOBPIC = { charms: 'loupes', healthy: 'ibuprofen', tough: 'tough', meet: 'encounter', buy: 'peddler', deep: 'boss', read: 'textbook', see: 'mirror', seen: 'mirror', well: 'stars', whole: 'perfect', pet: 'duck', right: 'textbook', streak: 'beam', back: 'recall', bloom: 'living', nights: 'thermos' };
 const CSS = `
 @media(max-aspect-ratio:1/1){.dp-game[data-phase=board] #dp-panel{max-height:82%;height:82%}}.dp-game [hidden].dp-new{display:none}
@@ -371,6 +371,7 @@ const CSS = `
 .dp-game .dp-wall{display:grid;gap:10px;margin:13px 0 4px}
 .dp-game .dp-bits{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:11px;margin:11px 3px 6px}
 .dp-game .dp-bits button{display:grid;justify-items:center;align-content:start;gap:5px;min-height:92px;padding:7px 4px 8px;border:0;background:#fffaf0;color:var(--plum);font:400 19px/1 var(--pix);cursor:pointer;--c:var(--line);box-shadow:-3px 0 0 var(--c),3px 0 0 var(--c),0 -3px 0 var(--c),0 3px 0 var(--c)}
+.dp-game .dp-tunes{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}.dp-game .dp-tunes button{min-height:58px;align-content:center;font-size:22px}.dp-game .dp-tunes small{font:700 14px/1.1 var(--read)}
 .dp-game .dp-bits button .dp-pic{width:54px;height:54px;display:grid;place-items:center;overflow:hidden;background:#64234a}.dp-game .dp-bits button:disabled{cursor:default;color:var(--soft);background:var(--paper2)}.dp-game .dp-bits button[aria-pressed=true]{--c:var(--teal);background:#d8f5e4}
 .dp-game .dp-about2{position:sticky;top:0;z-index:2;margin:13px 0 0;padding:10px 12px;min-height:66px;background:var(--plum);color:#fff7e6;font-size:15px;line-height:1.35;box-shadow:0 0 0 3px var(--dark)}.dp-game .dp-about2 b{display:block;font:400 24px/1.05 var(--pix);color:var(--amber)}
 .dp-game .dp-germ{align-items:start}.dp-game .dp-germ .dp-pic{height:72px}.dp-game .dp-germ .dp-pic img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}.dp-game .dp-germ em{display:block;margin:0 0 3px;padding:0;background:none;font:italic 700 14px/1.3 var(--read);color:var(--soft)}.dp-game .dp-germ .dp-true{margin-top:6px;padding-left:9px;border-left:4px solid var(--teal)}
@@ -471,6 +472,13 @@ const film = g.film && g.film(), first = film ? '<h3>How it started</h3><p class
 const who = (S, w) => w === S.who ? S.name : w === 'you' ? 'You' : '', lines = (S, l) => `<div class="dp-tale">${l.map(([w, , t]) => w ? `<p><b>${esc(who(S, w))}</b> ${esc(t)}</p>` : `<p class="dp-beat">${esc(t)}</p>`).join('')}</div>`;
 const has = (r, k, when) => save.has(`told:${r}:${k}:${when}`), any = G.BUILT.filter(r => has(r, 1, 'before'));
 el.innerHTML = first + (any.length ? any.map(r => { const S = STORY[r]; return `<h3>${esc(S.name)}, of ${REGIONS.find(x => x.id === r).name}</h3>${S.nights.flatMap((n, i) => [['before', 'on the way in'], ['after', 'afterward']].filter(([w]) => has(r, i + 1, w)).map(([w, t]) => `<details><summary>The ${['first', 'second', 'third'][i]} night, ${t}</summary>${lines(S, n[w])}</details>`)).join('')}${has(r, 3, 'after') ? '' : '<p class="dp-lead">There’s more of this one to come.</p>'}`; }).join('') : '<p class="dp-lead">Nobody has told you theirs yet. Marlo is on his way up from the lighthouse.</p>'); if (film) page.$('again').onclick = () => { sound.play('page'); film(); };
+},
+radio(el) {
+el.innerHTML = '<p class="dp-lead">Tuning in…</p>'; W().decor().then(sets => {
+if (!on() || !el.isConnected || leaf !== 'radio') return; const l = Object.keys(sets).map(k => { const all = [...sets[k].things, sets[k].paper, sets[k].floor], n = all.filter(t => save.goods[t[0]]).length; return { id: 'radio_' + k, name: sets[k].name, n, of: all.length }; }), has = l.filter(x => x.n === x.of);
+el.innerHTML = `<p class="dp-says">${has.length} of ${l.length} tunes</p><p class="dp-lead" aria-live="polite">${has.length ? 'They take turns with the practice’s own songs. Tap one to hear it next.' : 'Finish a set of decorations, and its own tune joins the radio.'}</p><div class="dp-bits dp-tunes">${l.map(x => `<button type="button" data-tune="${x.id}" ${x.n === x.of ? 'aria-pressed="false"' : 'disabled'}>${esc(x.name)}<small>${x.n === x.of ? 'Yours' : `${x.n} of ${x.of}`}</small></button>`).join('')}</div>`;
+el.querySelectorAll('[data-tune]').forEach(b => { b.onclick = () => { const x = has.find(x => x.id === b.dataset.tune), ok = sound.doing !== 'off'; if (ok) sound.radio(has.map(x => x.id), x.id); el.querySelectorAll('[data-tune]').forEach(y => { if (!y.disabled) y.setAttribute('aria-pressed', ok && y === b); }); el.querySelector('.dp-lead').textContent = ok ? `${x.name} is on next.` : 'The sound is off. The speaker at the top turns it on.'; }; });
+}, () => { if (on() && el.isConnected && leaf === 'radio') el.innerHTML = '<p class="dp-lead">Only static. It didn’t load: try this page again in a moment.</p>'; });
 },
 wraps(el) {
 const n = WORDS.filter(([r]) => save.has('wrap:' + r)).length;

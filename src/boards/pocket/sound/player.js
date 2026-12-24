@@ -218,7 +218,7 @@ module.exports = function player({ on = true, music = 1, effects = 1, list } = {
     /* what to play: a song, or a place or a time of day, which has several. turn: whose turn it is there. The practice's go round by themselves, with the tunes on its radio */
     song(id, turn = 0) { if (id === songId) return; songId = id; nth = turn; if (!st.home) Object.assign(st, calm); if (id !== 'night') st.home = false; rest = 0; songNow(); },
     /* have: the radio's tunes that have been earned. now: one that just was */
-    radio(have, now1) { tunes = have; for (const k in bags) if (Array.isArray(bags[k])) bags[k] = []; if (now1 && song && F && day(songId)) { first = now1; drop(); song.stop(1); song = null; rest = now() + 1.5; } },
+    radio(have, now1) { tunes = have; for (const k in bags) if (Array.isArray(bags[k])) bags[k] = []; if (now1 && live() && F && day(songId)) { first = now1; if (song) { drop(); song.stop(1); song = null; } rest = now() + 1.5; } },
     /* sky: what can be heard outside there just now, { rain, wind, birds, crickets }, 0 to 1, asked about once a second */
     air(id, sky = null) { airId = id; outside = sky; if (live() && ready) { airNow(); outNow(); } },
     /* 0: nobody's here. 1: a fight. 2: it's grumpy */
