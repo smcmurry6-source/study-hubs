@@ -32,6 +32,9 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-24 (Boards branch only, Deep Pocket: music that listens)** — The music follows what's going on: it steps back while you read, builds as the last germ goes down, thins out when you're low, speeds up for a boss's last quarter, and plays you home after a loss. Camps,
+  the peddler, strangers, stories and seasons each have their own version, a region gains an instrument as it heals, and there are two songs for Gumwood and three for each time of day. Finish a set of decorations and its tune joins the practice's radio, which has a page in the
+  almanac. For agents: what sound there is moved to `sound/list.json`, served as `game/sound.json`; new test `tools/ci/game-music.js` ([ART_AND_SOUND.md](docs/boards/game/ART_AND_SOUND.md), DP-10c).
 - **2026-12-24 (Boards branch only, Deep Pocket: the notice board and the almanac)** — A notice board out in front of the practice has three small jobs that pay a little and never run out, sixty milestones that give keepsakes and new
   instruments, and an almanac of the germs, instruments, charms, ideas and stories you've met, with how often you're right when you say you're sure. The first night after a week or more away is a gentle one. For agents: the save is
   version 4 (`met`); the Library's sheets, Build and the catalog are in `more.js` now ([BUILD.md](docs/boards/game/BUILD.md), DP-10a).

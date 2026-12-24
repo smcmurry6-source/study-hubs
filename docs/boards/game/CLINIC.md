@@ -147,7 +147,7 @@ Today's date decides, for everyone, always. There is no season to pick or unlock
 - **Wallpaper and floors** are bought once and worn by as many rooms as you like. Wallpaper goes on the six rooms with tall walls; a floor in every room but the Garden and the Terrarium. A tap on the room, or its
   button, puts it on or takes it off.
 - **What it costs to download:** 79 KB, once, the first time the practice opens. Until it's here, or if it never comes, the practice stands without them and nothing is lost.
-- Not yet: the radio tunes (DP-10c).
+- **The radio** (DP-10c): a finished set's tune comes on the radio at once, then takes turns with the practice's songs. The almanac's Radio page lists the ten and how far along each set is; a tap plays one next.
 
 **As built** (DP-09a, 2026-12-24), keepsakes: one from the end of Gumwood's story, one for each season with a night won in it, and a clay figure of every small germ you've made friends with. Each is a line in `data/things.js` with
 `needs`: what the save has to have counted, and how far. They hang on a wall like anything else, some over the room's own pictures, and the pay sheet says when there's a new one. There is no price and nothing to buy one with.

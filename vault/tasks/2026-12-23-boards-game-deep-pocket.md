@@ -79,11 +79,11 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] The game's code is within about 4 KB of its 180 KB: a second script, `more.js`, is fetched once the game is open (DP-09b), and new code goes there (DP-10, 2026-12-24)
 - [x] Helpers, the Terrarium, all six kits' outfits, moods and Depths on screen (DP-10, 2026-12-24)
 - [x] The almanac, the notice board, the milestones and "When you say you're sure", and a gentle first night after a break (DP-10a, 2026-12-24)
-- [ ] The almanac has no pages yet for people, letters or songs, which [WORLD.md](../../docs/boards/game/WORLD.md) lists: songs with DP-10c, the rest by DP-18
+- [ ] The almanac has no pages yet for people or letters, which [WORLD.md](../../docs/boards/game/WORLD.md) lists: by DP-18. Songs are its Radio page (DP-10c, 2026-12-24)
 - [ ] The third "boards" milestone needs the weekly challenge to be counted (DP-19)
 - [x] The opening is a script of its own, `open.js` (DP-10b, 2026-12-24), since `pocket.js` is nearly at its 180 KB: new code goes in `more.js`
 - [ ] All six staff add 11.3 points to the win rate at 60% right, and with every room finished 23.7: look again in DP-20 ([RULES.md](../../docs/boards/game/RULES.md))
-- [ ] The ten radio tunes for finished sets of decorations (DP-10c)
+- [x] The ten radio tunes for finished sets of decorations (DP-10c, 2026-12-24)
 - [ ] Someone listens to the rain, wind, birds and crickets: they were measured, not heard
 - [ ] The rooms at level 3 add 15.7 points to the win rate at 60% right, against 8 planned for level 1: look again in DP-20 ([RULES.md](../../docs/boards/game/RULES.md))
 - [ ] A practice with every room at level 3 was very full to look at: Sam called it "a bit cramped" (2026-12-24) and every room is a third bigger each way now (DP-08c). Sam's word on the new size
@@ -92,14 +92,16 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] The briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
 - [ ] The boards hub live with the game
 - [ ] The lore, threads, callbacks and small details of [LORE.md](../../docs/boards/game/LORE.md) (DP-09b, every region, paid off in DP-18; Sam, 2026-12-23)
-- [ ] More than one song a place, cycling, and music that reacts to the game ([ART_AND_SOUND.md](../../docs/boards/game/ART_AND_SOUND.md), DP-10c, then each region; Sam, 2026-12-23)
+- [x] More than one song a place, cycling, and music that reacts to the game ([ART_AND_SOUND.md](../../docs/boards/game/ART_AND_SOUND.md), DP-10c, 2026-12-24; Sam, 2026-12-23)
+- [ ] Two songs with their reacting parts for each of the other seven regions, by ART_AND_SOUND.md's recipe (DP-11 to DP-18)
+- [ ] Sam's word on the whole of the music, from the recording of 2026-12-24 or by playing: only the first six songs were heard before the rest were written
 - [x] Pan and zoom at the practice, in and out, with buttons to show it's there (Sam, 2026-12-23)
 - [x] The practice starts as a boarded-up wreck, repaired with Timmy's last dollar, and only its two starting rooms are; the rest is lawn, with no markers (Sam, 2026-12-23): both drawn in DP-08b, the wreck in layers; DP-10b plays it (2026-12-24)
 
 - [ ] Gumwood's staged ending, with the real characters and the camera moving ([LORE.md](../../docs/boards/game/LORE.md), "One staged moment"): its own brief since 2026-12-24, DP-10d, with Rosa's drawer and the fur on the soup bowl
 - [x] Five things to tap in each of the two first rooms (LORE.md; DP-10b, 2026-12-24)
 - [ ] Five in each of the other twelve rooms: `practice` in `data/notice.js`, by DP-18
-- [ ] The opening's theme arranged to its five scenes ([OPENING.md](../../docs/boards/game/OPENING.md)): DP-10c. Until then it plays the two songs there are
+- [x] The opening's theme arranged to its five scenes ([OPENING.md](../../docs/boards/game/OPENING.md)): done in DP-10c, 2026-12-24
 - [ ] The secondhand chair's tape and the buckets in the corners (OPENING.md) aren't drawn: with DP-20's look at everything
 - [x] The almanac's page of eight gaps for the wrappers' words (DP-10a, 2026-12-24); Gumwood's is saved as `wrap:gumwood`
 - [x] Room in the save: its very largest is 30,179 of 31,744 bytes at DP-10a, and the test stops at 31,109 (2026-12-24)

@@ -139,23 +139,23 @@ more fresh, and kind of like soundtracks that respond to kind of what's going on
 **Cycling.** The clinic plays its three songs for that time of day in a shuffled order, never the same one twice running, with a quiet gap between.
 A region has two, and a night picks the one you didn't hear there last time and keeps it, so a night still downloads one region song.
 
-**Reacting.** *Built* is in the game since DP-06. The rest is DP-10c.
+**Reacting.** All of it is in the game since DP-10c (2026-12-24), for Gumwood, the boss and the practice. *Name* is what the player calls it (`face()` in `sound/player.js`) and a song calls the part it plays it with.
 
-| What's happening | What the music does | |
+| What's happening | What the music does | Name |
 |---|---|---|
-| A question is on screen | The melody steps out and only the bed stays | Built |
-| A fight starts | The fight layer joins | Built |
-| Four right in a row | A bright extra part joins | Built |
-| A boss gets grumpy | Its fight layer comes in | Built |
-| Eight in a row | The five notes ring out over the top, once | New |
-| You're low on health | Drums drop to one soft, low pulse, and the harmony darkens. It lifts when you heal | New |
-| The last germ is nearly down | The band builds, and the last hit lands on a chord | New |
-| A boss's last quarter | A faster section, about 10% up, in a higher key, with the whole band | New |
-| Winning, or losing | It resolves into the win, or thins to one instrument that plays you home. Never a sad trombone | New |
-| Camp, peddler, encounter | The same song on fewer instruments: a kalimba by the fire, a wheezy squeezebox for the snail | New |
-| A region heals | Its song gains an instrument for each story night, for good, as it gains lights | New |
-| Story scenes | The scene names a mood (warm, uneasy, funny, sad) and the bed follows | New |
-| Season and weather by day | A small color on top: sleigh bells and celesta, rain on wood, a lazy guitar, a low clarinet | New |
+| A question is on screen | The melody steps out at once, and the drums drop to a third. It's back on the first bar after | `asking` |
+| A fight starts | The fight layer joins | `fight` |
+| Four right in a row | A bright extra part joins | `run` (`spark`) |
+| A boss gets grumpy | Its fight layer comes in | `grumpy` |
+| Eight in a row | The five notes ring out over the top, once | `five` |
+| You're low on health | Drums drop to one soft, low pulse, and the harmony darkens. It lifts when you heal | `low` |
+| The last germ is nearly down | The band builds, and the last hit lands on a chord | `build`, `end()` |
+| A boss's last quarter | A faster section, about 10% up, in a higher key, with the whole band. It settles while a question is up | `last` |
+| Winning, or losing | It resolves into the win, or thins to one instrument that plays you home. Never a sad trombone | `end()`, `home` |
+| Camp, peddler, encounter | The same song on fewer instruments: a kalimba by the fire, a wheezy squeezebox for the snail | `camp`, `peddler`, `encounter` |
+| A region heals | Its song gains an instrument for each story night, for good, as it gains lights | `grown()` (`grow`) |
+| Story scenes | The scene names a mood (warm, uneasy, funny, sad) and the bed follows | `mood()` |
+| Season and weather by day | A small color on top: sleigh bells and celesta, rain on wood, a lazy guitar, a low clarinet | `color` |
 
 **The rules.**
 - **Reading comes first.** While a question or explanation is up, nothing speeds up, builds or gets louder, whatever the fight is doing. The faster sections play
@@ -165,6 +165,24 @@ A region has two, and a night picks the one you didn't hear there last time and 
 - **Pace is played, not stretched.** A faster part is its own rendered section. Speeding up a recording would raise its pitch and sound cheap.
 - **Few at once:** the bed and at most three layers, within the memory limit in [TECH.md](TECH.md). When two things ask, the more urgent one wins: a
   boss's last quarter, then low health, then a run.
+
+**As built** (DP-10c, 2026-12-24). 44 songs and parts, 309 files, 37 MB on the audio site, of which a night downloads about 2 MB.
+
+- **Two ways to answer.** A *layer* plays with the song and comes in on a bar (`fight`, `spark`, `build`, a season's color, `bed0` to `bed3` for how healed a region is). A *mode* is a small song of its own in the same
+  key and pace, cut to on a bar (`gumwood_low`, `gumwood_camp`, `boss_last`, `story_sad`...): that is how the pace can really change. `modes` in the song's entry names them, and a song without one hears the next thing down.
+- **When.** The player works out the first bar it may land on, fetches what it needs first, and lands it there or on a later one. A change holds four bars. Only the boss's last quarter may settle while a question is up;
+  a loss doesn't wait for the four, and the opening's cuts don't wait for a bar (`snap`).
+- **The practice:** three songs for each time of day out of a shuffled bag, 18 seconds of quiet between, and a finished set's radio tune (`radio_<set>`) takes its turn with them: first right after the set is done, or when it's tapped
+  in the almanac's Radio page. **Gumwood:** two songs, a night each (`heard:gumwood` in the save).
+- **The opening** has the main theme arranged to its scenes: the hall, one piano for the mail, the ferry, the door, the desk (`HEARD` in `ui/opening.js`).
+- **Checked by** `node tools/ci/game-music.js`: a scripted night down every row of the table, on plain tones, with what the player says it did held against what is heard. `python3 tools/pocket/music/check.py` measures the real ones. Nobody but Sam has listened.
+
+**A region's music, from DP-11 on** (copy Gumwood's lines in `tools/pocket/music/`):
+
+1. Two songs in `songs.py` or `others.py`, each with bed, tune, fight and spark in four sections, both under 1.6 MB for bed, tune and fight. Not the same key, or pace, or band.
+2. In `moods.py`: `low`, `home`, `camp`, `peddler`, `encounter`, a `build` layer, `five`, and the four beds it grows through, for both songs; they stay under 0.5 MB a song. The boss's act theme has `low` and `last`.
+3. `CYCLES` gets the region's two. Then `render.py`, `check.py` until nothing is surely wrong, `push.mjs`.
+4. In `main.js`, `below()` names the region it asks for (`heard:<region>` picks the turn).
 
 ## Sound effects
 

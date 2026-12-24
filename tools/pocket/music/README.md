@@ -8,9 +8,9 @@ it again, the same to the byte with the same versions of the tools (the seeds ar
 ```bash
 apt-get update && apt-get install -y fluidsynth fluid-soundfont-gm musescore-general-soundfont lame
 pip install numpy scipy pyloudnorm
-python3 render.py                    # everything, about a minute; or name songs, or `fx` for the effects and the air
+python3 render.py                    # everything, some minutes; or name songs, or `fx` for the effects and the air; `list` writes the list only
 python3 check.py gumwood             # what can be measured of a song: loudness, peaks, spectrum, the tune over the bed, joins, rubs
-node ../../build-boards.js           # render.py rewrote src/boards/pocket/sound/files.js, which the game is built with
+node ../../build-boards.js           # render.py rewrote src/boards/pocket/sound/list.json, which the game is built with
 node ../push.mjs                     # puts it on the audio site and turns it on (its pull request there has to have merged)
 ```
 
@@ -18,13 +18,15 @@ node ../push.mjs                     # puts it on the audio site and turns it on
 |---|---|
 | `band.py` | The notation, the players (recordings of real instruments, through FluidSynth), their timing and touch, the rooms, the mix |
 | `songs.py` | The score. A song is four sections of eight bars (a, b, and c or d), each played by the parts in its `mix` |
+| `others.py` | Gumwood's second song, two more for each time of day at the practice, and the ten radio tunes |
+| `moods.py` | What makes the songs listen: the modes (low health, a boss's last quarter, home, the camp...), the build and season layers, the beds a region grows through, the stories and the opening; and `CYCLES`, which songs share a place |
 | `fx.py` | The effects, each made three times (`EFFECTS`: how loud, which file, how much echo), the air of a place, and what's outside the practice (rain, wind, birds, crickets) |
-| `render.py` | Plays it all, masters it (bed and tune at -16 LUFS), writes `out/*.mp3` and `sound/files.js` |
+| `render.py` | Plays it all, masters it (bed and tune at -16 LUFS), writes `out/*.mp3` and `sound/list.json`. `kind()` picks each file's quality and rate, which is what keeps a night's song under 1.6 MB |
 | `check.py` | The measurements |
 
 - **Layers.** `bed` always; `tune`, which steps back while a question is up; `fight`; `spark` at four right in a row. In the boss's song
   the fight layer waits until it's grumpy.
-- **A new region** (from DP-13): a song in `songs.py` with those four layers and a different band, under 1.6 MB for bed, tune and fight; its
+- **A new region** (from DP-11): two songs and their reacting parts, as the recipe in ART_AND_SOUND.md ("A region's music") says; its
   germs' voices, each with a roar, in a pack of their own in `fx.py` (`fx-<region>`), named by `voice` in `world/looks.js`; its air. The player
   loads `fx-gumwood` by name today (`start()`), so that becomes the region's.
 - **Timmy's five notes** are C F G C A over F. Every region has them somewhere.

@@ -107,5 +107,6 @@ questions are real ones, recorded like any other.
 - **After Sam watched it** (2026-12-24, four things that looked wrong, all fixed). Keep them so: a walk's picture is picked by how far somebody has gone (`walks()`, `STEP`), so feet don't slide, and the shadow is painted right under
   the feet and stays on the floor in a jump (`shade()`; the engine's own, worked out from depth, fell in front of him). A wide drawing is never tipped: by a degree it slips a row at a time, which reads as a line running along it. The
   strip of sea ends in wave tops, in front of the hull, so no straight edge shows through it. In the gown his hands are bare; the mittens belong to the scarf.
-- **Not as planned:** the patched chair has no tape on it, there are no buckets in the corners, and "Power and water" changes little to look at by day. The theme isn't arranged to the scenes yet (DP-10c). The large moving picture on Home is DP-22's.
+- **The music** is the main theme arranged to the scenes (DP-10c): the hall, one piano for the mail, the ferry, the door, the desk, each cut in with the picture (`HEARD` in `ui/opening.js`). It comes to rest on "Well. It's mine."
+- **Not as planned:** the patched chair has no tape on it, there are no buckets in the corners, and "Power and water" changes little to look at by day. The large moving picture on Home is DP-22's.
 - **To look at it:** `node tools/pocket/look.js <dir> opening`. Its test: `game-play.js --only opening`, which closes and reopens the page at every step.
