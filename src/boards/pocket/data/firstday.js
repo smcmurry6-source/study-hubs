@@ -14,7 +14,7 @@ const STEPS = {
   hang: ['One more thing', 'Timmy carried his diploma all the way here. Hang it anywhere you like. Everything you own can be moved, any time.'],
   sign: ['Ready?', 'Nobody comes in while the sign says Closed. Turn it, and you’re a dentist.'],
   marlo: ['Your first patient', 'Marlo keeps the lighthouse, and he’s holding his jaw. Patients come with questions. Your answers are how you treat them.'],
-  asks: 'Pick an answer, then say how sure you are.',
+  asks: 'Pick one. How sure are you?',
   paid: ['The first dollars', 'Marlo put them in the jar on his way out. These are yours to spend.'],
   lamp: ['The old headlamp', 'It lit up by itself. Marlo has a gum pocket 7 mm deep, and something grumpy has moved into it. Take the lamp, and Timmy can go down and see.'],
   day: ['So that’s the job', 'Every day has the same three things in it. Do them in any order, as often as you like.'],
@@ -23,4 +23,6 @@ const SAY = {
   rosa: 'There you are. I never left, you know. It’s my own broom.',
   day: ({ money, next, can }) => [['Go down at night.', 'It pays the most, and Marlo’s pocket heals a little every time.'], ['See a patient.', 'Two come in every day. Each right answer pays.'], ['Build.', can ? `You have $${money}. That’s enough for your first new room.` : `You have $${money}. The first new room is $${next}, and the catalog has smaller things.`]],
 };
-module.exports = { FIX, STEPS, SAY };
+/* what Marlo asks: a sore lower tooth, in one of the hub's own easy questions, whichever of these they haven't seen. After that, any short easy one */
+const ASKS = ['b-endo-0141', 'b-endo-0138', 'b-endo-0159'];
+module.exports = { FIX, STEPS, SAY, ASKS };

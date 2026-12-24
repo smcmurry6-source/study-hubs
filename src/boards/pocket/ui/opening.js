@@ -8,7 +8,7 @@
    g is what main.js has: { engine, page, save, sync, sound, world, phase(), to(phase), day, things, plan(), begin(plan, kit), stand(), home(), go() (into the game: whatever comes first), hear(on), inside(is he?),
      hour(at): another time of day, or nothing for the real one, context() }. at(phase) is asked before every change of phase: true, and the opening takes it from there. key(k): the same for a key */
 'use strict';
-const { esc } = require('./kit.js'), HELP = require('../data/help.js'), { film: FILM, BEATS, SHEET } = require('../world/film.js'), queue = require('../learn/queue.js'), cases = require('../learn/cases.js'), { STEPS, FIX, SAY } = require('../data/firstday.js'), { ROOM } = require('../world/plan.js'), ROOMS = require('../data/rooms.js'), { REGULARS } = require('../data/town.js'), { unitsOf } = require('../data/regions.js');
+const { esc } = require('./kit.js'), HELP = require('../data/help.js'), { film: FILM, BEATS, SHEET } = require('../world/film.js'), queue = require('../learn/queue.js'), cases = require('../learn/cases.js'), { STEPS, FIX, SAY, ASKS } = require('../data/firstday.js'), { ROOM } = require('../world/plan.js'), ROOMS = require('../data/rooms.js'), { REGULARS } = require('../data/town.js'), { unitsOf } = require('../data/regions.js');
 const SCENES = [...new Set(BEATS.map(b => b.s))], LAST = BEATS.length - 1, EVENING = { winter: 16.4, spring: 18.7, summer: 19.3, fall: 17.6 };
 const EDGE = c => `3px 0 0 ${c},-3px 0 0 ${c},0 -3px 0 ${c},3px 3px 0 ${c},-3px 3px 0 ${c},3px 6px 0 ${c},-3px 6px 0 ${c},0 9px 0 ${c},3px 9px 0 ${c},-3px 9px 0 ${c}`;
 const CSS = `
@@ -35,6 +35,7 @@ const CSS = `
 .dp-game .dp-hot1 span{padding:3px 9px 5px;background:var(--dark)}.dp-game .dp-hot1::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:150px;height:150px;margin:-82px 0 0 -75px;background:radial-gradient(circle,rgba(255,214,120,.85),rgba(255,190,90,.34) 42%,transparent 68%);animation:dp-glow 1.5s ease-in-out infinite}
 @keyframes dp-glow{50%{transform:scale(.72);opacity:.62}}.dp-game .dp-hot1 img{height:78px;filter:drop-shadow(3px 0 0 #48243a) drop-shadow(-3px 0 0 #48243a) drop-shadow(0 3px 0 #48243a) drop-shadow(0 -3px 0 #48243a)}
 @media(max-aspect-ratio:1/1){.dp-game .dp-jar{gap:10px}.dp-game .dp-jar img{width:46px;height:56px}.dp-game .dp-jar h2{font-size:28px}.dp-game .dp-jar strong{font-size:40px}.dp-game .dp-fix{padding:6px 11px 8px!important}.dp-game[data-phase=opening] .dp-cards3{gap:11px;margin-top:10px}}
+@media(max-width:359px){.dp-game .dp-jar h2{font-size:23px}.dp-game .dp-jar strong{font-size:34px}}
 .dp-game .dp-sign{display:block;padding:8px 13px 10px;background:#b2303f;color:#fff7e6;font:400 31px/1 var(--pix);border:4px solid;border-color:#f4c98a #b47953 #6d3a45 #d79d6d;box-shadow:-3px 0 0 var(--dark),3px 0 0 var(--dark),0 -3px 0 var(--dark),0 3px 0 var(--dark)}.dp-game .dp-sign.dp-yes{background:var(--teal);animation:dp-turn .4s steps(6)}@keyframes dp-turn{0%{transform:scaleX(1)}50%{transform:scaleX(0)}}
 .dp-game .dp-jar{display:flex;align-items:center;gap:14px}.dp-game .dp-jar img{width:64px;height:76px;object-fit:contain}.dp-game .dp-jar strong{flex:none;margin-left:auto;font:400 46px/1 var(--pix);color:var(--teal)}.dp-game .dp-jar strong.dp-out{color:var(--coral)}
 .dp-game .dp-fix{grid-template-columns:1fr auto!important;padding:9px 13px 11px!important}.dp-game .dp-fix:disabled{opacity:1}.dp-game .dp-fix:disabled .dp-price{color:var(--teal);font-size:24px}
@@ -106,29 +107,35 @@ module.exports = function opening(g) {
   function step() { const a = far(); set('step'); (a < 32 ? repairs : a < 33 ? diploma : a < 34 ? sign : a < 35 ? marlo : evening)(); }
   /* straight to the evening, with everything paid for */
   function knows() { sound.play('tap'); mark(35); enter(); step(); }
-  const jar = n => { const f = n > 330 ? 0 : n > 160 ? 1 : n > 0 ? 2 : 3, s = ready && W.sprite('jar') && W.still('jar', f, { amb: .5 }); return `<div class="dp-jar">${s ? `<img src="${s}" alt="">` : ''}<h2>${n ? STEPS.fix[0] : STEPS.fixed[0]}</h2><strong class="${n ? '' : 'dp-out'}">$${n}</strong></div>`; };
-  function repairs(at) {
+  /* one of the opening's own pictures, now or once its sheet is here: a page that carries on past the film hasn't fetched it yet */
+  const src = (n, f, amb) => ready && W.sprite(n) ? W.still(n, f, { amb }) : '';
+  function pic(n, f, amb) {
+    const s = src(n, f, amb); if (!s) fetched().then(() => { el.querySelectorAll('#dp-panel [data-pic],#dp-open [data-pic]').forEach(i => { const [n, f, amb] = i.dataset.pic.split(' '); i.src = src(n, +f, +amb); i.hidden = false; delete i.dataset.pic; }); follow(); }, () => { /* the words do */ });
+    return s ? `<img src="${s}" alt="">` : `<img alt="" hidden data-pic="${n} ${f} ${amb}">`;
+  }
+  const jar = n => { const f = n > 330 ? 0 : n > 160 ? 1 : n > 0 ? 2 : 3, s = pic('jar', f, .5); return `<div class="dp-jar">${s}<h2>${n ? STEPS.fix[0] : STEPS.fixed[0]}</h2><strong class="${n ? '' : 'dp-out'}">$${n}</strong></div>`; };
+  function repairs() {
     const n = left(); if (!n) { mark(32); rooms(); }
     sheet(`${jar(n)}<p class="dp-lead">${n ? STEPS.fix[1] : STEPS.fixed[1]}</p>${n ? `<div class="dp-cards3">${FIX.map((f, i) => { const ok = fixed() >> i & 1; return `<button type="button" class="dp-big dp-fix ${ok ? 'dp-built' : ''}" data-fix="${i}" ${ok ? 'disabled' : ''}><div><b>${esc(f.name)}</b><span>${esc(ok ? f.done : f.text)}</span></div><div class="dp-price">${ok ? 'Fixed' : '$' + f.cost}</div></button>`; }).join('')}</div>` : ''}`, n ? '' : btn('next', 'dp-go', 'Hang up the diploma'), 'The repairs');
-    el.querySelectorAll('[data-fix]').forEach(b => { b.onclick = () => fix(+b.dataset.fix); }); if (!n) { tap('next', () => { sound.play('page'); step(); }); $('next').focus({ preventScroll: true }); } else if (at !== undefined) { const b = el.querySelector('[data-fix]:not(:disabled)'); if (b) b.focus({ preventScroll: true }); }
+    el.querySelectorAll('[data-fix]').forEach(b => { b.onclick = () => fix(+b.dataset.fix); }); if (!n) { tap('next', () => { sound.play('page'); step(); }); $('next').focus({ preventScroll: true }); } else { const b = el.querySelector('[data-fix]:not(:disabled)'); if (b) b.focus({ preventScroll: true }); }
   }
   /* the emptier the jar, the lower it rings */
   function fix(i) {
-    if (on !== 'step' || fixed() >> i & 1) return; const scroll = el.querySelector('.dp-body').scrollTop; mark(1 + (fixed() | 1 << i)); const n = left(); sound.play('coin', n > 330 ? 5 : n > 160 ? 3 : n ? 1 : 0); sound.play('hammer', 0, .22); sound.play(n ? 'set' : 'built', 0, .5); rooms(); W.mended(FIX[i].at); repairs(i); el.querySelector('.dp-body').scrollTop = scroll; page.say(`${FIX[i].name}: fixed. $${n} left.`);
+    if (on !== 'step' || fixed() >> i & 1) return; const scroll = el.querySelector('.dp-body').scrollTop; mark(1 + (fixed() | 1 << i)); const n = left(); sound.play('coin', n > 330 ? 5 : n > 160 ? 3 : n ? 1 : 0); sound.play('hammer', 0, .22); sound.play(n ? 'set' : 'built', 0, .5); rooms(); W.mended(FIX[i].at); repairs(); el.querySelector('.dp-body').scrollTop = scroll; page.say(`${FIX[i].name}: fixed. $${n} left.`);
   }
   async function diploma() {
-    sheet(words(STEPS.hang), btn('next', 'dp-go', 'Hang it up'), 'The diploma'); tap('next', async () => { sound.play('tap'); try { await W.people(); } catch (e) { return hung(); } if (on !== 'step' || g.phase() !== 'opening') return; $('panel').hidden = true; things.take('k-diploma:1'); if (!things.holding) hung(); });
+    sheet(words(STEPS.hang), btn('next', 'dp-go', 'Hang it up'), 'The diploma'); $('next').focus({ preventScroll: true }); tap('next', async () => { sound.play('tap'); try { await W.people(); } catch (e) { return hung(); } if (on !== 'step' || g.phase() !== 'opening') return; $('panel').hidden = true; things.take('k-diploma:1'); if (!things.holding) hung(); });
   }
   function hung() { things.leave(); things.refresh(); W.rest(); mark(33); step(); }
   /* the one thing to tap: over a place in the practice, wherever that is on the page */
   function light(id, html, label, at, f) { const b = document.createElement('button'); b.type = 'button'; b.id = 'dp-' + id; b.className = 'dp-hot1'; b.setAttribute('aria-label', label); b.innerHTML = html; box.append(b); hot = { b, at }; b.onclick = () => { sound.start(); f(b); }; follow(); b.focus({ preventScroll: true }); }
   function follow() { if (!hot) return; const [x, y] = W.onPage(hot.at), { b } = hot, w = b.offsetWidth / 2, h = b.offsetHeight; b.style.transform = `translate(${Math.round(Math.max(8, Math.min(el.clientWidth - 8 - w * 2, x - w)))}px,${Math.round(Math.max(8, y - h))}px)`; }
   function sign() {
-    W.closer([60, 6, 200], 1.6); sheet(words(STEPS.sign), '', 'The sign'); light('sign', '<b class="dp-sign">Closed</b>', 'Turn the sign to Open', [68, 26, 224], async b => {
+    W.closer([60, 6, 200], 1.6); sheet(words(STEPS.sign), '', 'The sign'); light('sign', '<b class="dp-sign">Closed</b>', 'Turn the sign to Open', [68, 8, 226], async b => {
       if (far() > 33) return; mark(34); sound.play('door'); sound.play('built', 0, .3); const s = b.firstChild; s.textContent = 'Open'; s.classList.add('dp-yes'); b.setAttribute('aria-label', 'Open'); page.say('The sign says Open.'); $('panel').hidden = true; page.layout(); const n = turn; await W.wait(900); if (n !== turn) return; hot = null; b.remove();
       W.showRooms(save.levels, floor(), true); W.closer([34, 10, 188], 2); await W.wait(500); if (n !== turn) return; await page.bubble(() => W.over('rosa'), SAY.rosa, 3400); if (n === turn) step(); });
   }
-  const asks = () => { const c = g.context(), own = [...unitsOf('gumwood'), 'endo', 'oper'], short = q => [q.stem, ...q.choices].join('').length < 420, ok = c.bank.list.filter(q => own.includes(q.lec) && q.diff === 1 && q.cog === 1 && !q.case && !q.box && !q.img && !q.fig && !q.stim && short(q)), new1 = ok.filter(q => c.last(q.id) === null), l = new1.length ? new1 : ok; if (l.length) return l[Math.floor(Math.random() * l.length)].id; const q = queue.next(queue.start(), c); return q && q.q.id; };
+  const asks = () => { const c = g.context(), own = [...unitsOf('gumwood'), 'endo', 'oper'], short = q => [q.stem, ...q.choices].join('').length < 420, ok = c.bank.list.filter(q => own.includes(q.lec) && q.diff === 1 && q.cog === 1 && !q.case && !q.box && !q.img && !q.fig && !q.stim && short(q)), new1 = ok.filter(q => c.last(q.id) === null), l = new1.length ? new1 : ok, his = ASKS.find(id => new1.some(q => q.id === id)); if (his) return his; if (l.length) return l[Math.floor(Math.random() * l.length)].id; const q = queue.next(queue.start(), c); return q && q.q.id; };
   function marlo() {
     day.look(); if (day.busy) return day.carry(); W.closer([46, 10, 178], 1.7); W.showRooms(save.levels, floor({ waiting: [{ id: null, n: REGULARS.marlo.n, look: REGULARS.marlo.map }] }), true); sound.play('door', 0, .2);
     sheet(words(STEPS.marlo), btn('next', 'dp-go', 'Ask him in'), 'Marlo'); $('next').focus({ preventScroll: true }); tap('next', () => { const id = asks(); if (!id) { mark(35); return step(); } sound.play('tap'); W.rest(); day.seat(cases.visit(null, { seed: 'marlo', name: 'Marlo' }, [id])); });
@@ -136,8 +143,8 @@ module.exports = function opening(g) {
   /* he has gone home. Right or wrong, there's something in the jar */
   function paid() { if (!save.money) save.earn(20); mark(35); set('step'); W.showRooms(save.levels, floor(), true); sound.play('coin', 4); sound.play('coin', 6, .22); sheet(`<div class="dp-jar"><h2>${esc(STEPS.paid[0])}</h2><strong>$${save.money}</strong></div><p class="dp-lead">${esc(STEPS.paid[1])}</p>`, btn('next', 'dp-go', 'Carry on'), 'The first dollars', false); tap('next', () => { sound.play('page'); step(); }); $('next').focus({ preventScroll: true }); }
   function evening() {
-    if (W.sky.part === 'morning') g.hour({ hour: EVENING[W.sky.s.name] }); sound.song('evening'); W.closer([40, 14, 60], 1.7); sheet(words(STEPS.lamp), btn('around', 'dp-plain', 'Look around first'), 'The headlamp', false); tap('around', () => { sound.play('tap'); set(null); g.hour(null); W.wreck({}); g.inside(false); g.home(); });
-    const s = ready && W.sprite('hlamp') && W.still('hlamp', 1, { amb: .9 }); sound.play('light', 0, .5); light('lamp', `${s ? `<img src="${s}" alt="">` : ''}<span>The headlamp</span>`, 'Take the headlamp, and go down', [20, 30, 40], () => { sound.play('light'); down(); });
+    if (W.sky.part === 'morning') g.hour({ hour: EVENING[W.sky.s.name] }); sound.song('evening'); W.closer([62, 22, 44], 1.7); sheet(words(STEPS.lamp), btn('around', 'dp-plain', 'Look around first'), 'The headlamp', false); tap('around', () => { sound.play('tap'); set(null); g.hour(null); W.wreck({}); g.inside(false); g.home(); });
+    sound.play('light', 0, .5); light('lamp', `${pic('hlamp', 1, .1)}<span>The headlamp</span>`, 'Take the headlamp, and go down', [82, 20, 20], () => { sound.play('light'); down(); });
   }
   /* the first night. W.wreck: from here on it's a practice like any other */
   function down() { set(null); g.to('title'); g.begin(g.plan(), {}); g.hour(null); W.wreck({}); }
