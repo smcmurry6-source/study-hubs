@@ -10,7 +10,7 @@ module.exports = function placing(g) {
   /* where everything is now, from the save. Every time the practice is shown */
   function refresh() { list = P.settle(counts(), save.levels, save.things).map(t => ({ ...t, metal: P.metal(save, t.kind) })); if (hand && !by(hand.id)) hand = null; g.world().things(list); g.world().dress(Object.fromEntries(Object.keys(ROOMS).map(r => [r, { paper: save.wears('paper', r), floor: save.wears('floor', r) }]))); }
   const any = () => list.length > 0 && g.world().here('people') && (!Object.keys(save.goods).length || g.world().here('decor'));
-  const pic = kind => { const [n, a] = THINGS[kind].art, W = g.world(), m = P.metal(save, kind), s = W.sprite(n); return s ? `<img src="${W.still(n, a ? s.a[a][0] : 0, { amb: THINGS[kind].needs ? .3 : .5, ...(THINGS[kind].pal ? { map: W.tint(THINGS[kind].pal), tag: kind } : m ? { map: m, tag: m.join() } : {}) })}" alt="">` : ''; };
+  const pic = kind => { const [n, a] = THINGS[kind].art, W = g.world(), m = P.metal(save, kind), s = W.sprite(n); return s ? `<img src="${W.still(n, a ? s.a[a][0] : 0, { amb: m !== undefined ? .12 : THINGS[kind].needs ? .3 : .5, ...(THINGS[kind].pal ? { map: W.tint(THINGS[kind].pal), tag: kind } : m ? { map: m, tag: m.join() } : {}) })}" alt="">` : ''; };
   /* ---------- the bar ---------- */
   function bar(html, label) { const b = $('place'); b.innerHTML = html; b.setAttribute('aria-label', label); b.hidden = false; page.layout(); return b; }
   /* at: the thing whose button gets the focus */

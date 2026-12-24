@@ -2,7 +2,7 @@
    hired. The words are game/talk.json's (data/talk.js), which one comes up is rules/talk.js's, and where everyone is world/people.js's. main.js hands it what it has:
      { engine, page, save, sync, sound, world(), phase(), to(phase), stand(), taught() (can anyone be hired yet?), lesson(id), home(), rooms(), decor(), paper(), board() } */
 'use strict';
-const T = require('./rules/talk.js'), { STAFF: FACE, REGULARS } = require('./data/town.js'), STAFF = require('./data/staff.js'), GERM = require('./data/germs.js'), ROOMS = require('./data/rooms.js'), { esc } = require('./ui/kit.js'), { tabs } = require('./ui/decorate.js');
+const T = require('./rules/talk.js'), { STAFF: FACE, REGULARS } = require('./data/town.js'), STAFF = require('./data/staff.js'), GERM = require('./data/germs.js'), ROOMS = require('./data/rooms.js'), { esc, tabs } = require('./ui/kit.js');
 module.exports = function chat(g) {
   const { page, save, sync, sound } = g; let L = null, n = 0; const $ = page.$, W = () => g.world(), name = id => (STAFF[id] || REGULARS[id]).name, day = () => g.engine.day(0);
   /* asked for whenever the practice is shown, until it's here. Nobody says anything without it, and nothing else waits for it */

@@ -2,7 +2,7 @@
    and the practice by day. Each one is drawn from the night as it is and only says what was tapped. */
 'use strict';
 const { esc, pic, count, apple } = require('./kit.js'), { DEF, say } = require('../data/instruments.js'), STAFF = require('../data/staff.js'), THINGS = require('../data/things.js'), CHARMS = require('../data/charms.js'), ROOMS = require('../data/rooms.js'), WORDS = require('../data/words.js');
-const TRADES = require('../data/encounters.js'), KITS = require('../data/kits.js'), MOODS = require('../data/moods.js'), GERM = require('../data/germs.js'), { scene } = require('../data/scenes.js'), nights = require('../rules/night.js'), NIGHT = require('../data/night-rooms.js'), { tabs } = require('./decorate.js');
+const TRADES = require('../data/encounters.js'), KITS = require('../data/kits.js'), MOODS = require('../data/moods.js'), GERM = require('../data/germs.js'), { scene } = require('../data/scenes.js'), nights = require('../rules/night.js'), NIGHT = require('../data/night-rooms.js');
 
 const def = c => DEF[c.id][c.up ? 1 : 0];
 /* one thing to tap: its picture, its name and its words. side: a price, or what it costs to play */
@@ -167,16 +167,4 @@ function waiting(page, people, { onCall, onCarry, onMore, onBack, onPaper }) {
   const p = page.sheet(`<div class="dp-body">${on ? `<h2>In the chair</h2>${list([someone({ at: 'data-carry', g: on, text: on.text, cls: 'dp-built' })])}` : ''}${on && !wait.length ? '' : `<h2>In the waiting room</h2>${sofa}`}<div class="dp-foot dp-inline">${plain('paper', 'Read The Harbor Molar')}</div></div>${foot(plain('toPrac', 'Back to the practice'))}`, 'The waiting room');
   each(p, 'call', onCall); if (on) p.querySelector('[data-carry]').onclick = onCarry; if (page.$('another')) page.$('another').onclick = onMore; page.$('paper').onclick = onPaper; page.$('toPrac').onclick = onBack;
 }
-/* what can be built, then what can be made better. art(id, level): its picture; text: the lesson, the first time; at: the room that was tapped to get here */
-function rooms(page, art, save, { text, at, onBuild, onErase, onDecor, onPeople, onBack }) {
-  const on = save.levels, ids = Object.keys(ROOMS), fresh = ids.filter(k => !on[k]), more = ids.filter(k => on[k] && on[k] < 3), done = ids.filter(k => on[k] > 2), can = [...fresh, ...more].some(k => save.money >= save.next(k).cost);
-  const line = !fresh.length && !more.length ? 'Every room, as good as it gets. People come from three towns over.' : !fresh.length ? 'Every room is open. They could all be better.' : save.rooms.length ? 'Word is getting around. What’s next?' : can ? 'One chair, one cat, and room on the lawn for twelve more. You can afford your first one.' : 'One chair, one cat, and room on the lawn for twelve more. Clear a pocket to afford your first one.';
-  const one = k => { const n = save.next(k), l = on[k] || 0, ok = n && save.money >= n.cost; return `<button type="button" class="dp-big ${!n ? 'dp-built' : ok ? '' : 'dp-poor'}" data-room="${k}" ${ok ? '' : 'disabled'}><div class="dp-pic dp-room"><img src="${art(k, n ? n.to : 3)}" alt=""></div><div><b>${esc(ROOMS[k].name)}</b>${n && l ? `<em>Level ${n.to}</em>` : ''}<span>${esc(ROOMS[k].text[n ? n.to - 1 : 2])}</span></div><div class="dp-price">${n ? '$' + n.cost.toLocaleString('en-US') : 'Finished'}</div></button>`; };
-  const part = (t, l) => l.length ? `${t ? `<h3>${t}</h3>` : ''}<div class="dp-cards3">${l.map(one).join('')}</div>` : '';
-  const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong>$${save.money.toLocaleString('en-US')}</strong></div>${tabs(0)}<p class="dp-lead">${line}</p>${lesson(text)}
-    ${part('', fresh)}${part('Make one better', more)}${part('Finished', done)}<div class="dp-foot dp-inline">${plain('erase', 'Start over from nothing')}</div></div>
-    ${foot(plain('toPrac', 'Back to the practice'))}`, 'Build');
-  each(p, 'room', k => onBuild(k, save.next(k).to)); page.$('toPrac').onclick = onBack; page.$('side1').onclick = onDecor; page.$('side2').onclick = onPeople; twice(page.$('erase'), 'Tap again to erase your money, rooms and finds. Your answers stay.', onErase);
-  const b = at && p.querySelector(`[data-room="${at}"]`); if (b) { b.scrollIntoView({ block: 'center' }); if (!b.disabled) b.focus({ preventScroll: true }); }
-}
-module.exports = { tonight, resume, talk, map, pick, charm, choose, camp, peddler, encounter, pay, bag, about, waiting, rooms };
+module.exports = { tonight, resume, talk, map, pick, charm, choose, camp, peddler, encounter, pay, bag, about, waiting, foot, plain, lesson, twice, each };

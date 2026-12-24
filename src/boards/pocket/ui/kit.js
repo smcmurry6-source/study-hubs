@@ -21,4 +21,6 @@ const pic = (name, more = '') => { const [x, y] = at.get(name); return `<i class
 const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 /* an iPhone's silent mode mutes the game too, so there the words say so. A newer iPad calls itself a Mac, one you can touch */
 const nav = typeof navigator === 'undefined' ? { userAgent: '' } : navigator, apple = (/iPhone|iPod|iPad/.exec(nav.userAgent) || [/Macintosh/.test(nav.userAgent) && nav.maxTouchPoints > 1 ? 'iPad' : ''])[0];
-module.exports = { apple, esc, pic, count, icon: k => pix(ICONS[k]), sheet: PICTURES };
+/* the three sides of Build, on top of both */
+const tabs = on => `<div class="dp-tabs" role="group" aria-label="What to buy">${['Rooms', 'Decor', 'People'].map((t, i) => `<button type="button" id="dp-side${i}" aria-pressed="${i === on}">${t}</button>`).join('')}</div>`;
+module.exports = { tabs, apple, esc, pic, count, icon: k => pix(ICONS[k]), sheet: PICTURES };

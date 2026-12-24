@@ -184,6 +184,346 @@ return out.length ? `<div class="dp-grew">${out.join('')}</div>` : '';
 const lower = t => t[0].toLowerCase() + t.slice(1), card = (art, name, text, tag) => `<div class="dp-big dp-show">${art}<div><b>${esc(name)}</b><span>${esc(text)}</span></div><div class="dp-rare">${tag}</div></div>`;
 module.exports = { pack, tonight, along, fireside, grew, does, until, since, CSS };
 });
+/* ---- data/jobs.js ---- */
+def("data/jobs.js", function(module, require){
+'use strict';
+module.exports = {
+use: { what: 'night', each: 'tools', n: 1, pay: 60, text: 'Clear a night using {x} twice.', says: 'Wes' },
+family: { what: 'night', each: 'families', n: 1, pay: 60, text: 'Clear a night playing 8 {x} instruments.', says: 'Theo' },
+kit: { what: 'night', each: 'kits', n: 1, pay: 70, text: 'Clear a night with the {x}’s kit.', says: 'Somebody’s aunt', from: 9 },
+charms: { what: 'night', n: 1, pay: 60, text: 'Clear a night carrying 3 charms.', says: 'The peddler', from: 5 },
+healthy: { what: 'night', n: 1, pay: 60, text: 'Clear a night with at least half your health left.', says: 'Ines' },
+tough: { what: 'night', n: 1, pay: 60, text: 'Take the way past a tough germ, and beat it.', says: 'A worried gum', from: 5 },
+meet: { what: 'night', n: 1, pay: 50, text: 'Stop for somebody on the way down.', says: 'Nobody, it says', from: 3 },
+buy: { what: 'night', n: 1, pay: 50, text: 'Buy something from the peddler.', says: 'The peddler', from: 7 },
+pal: { what: 'night', each: 'pals', n: 1, pay: 60, text: 'Clear a night with {x} along.', says: 'Something very small', from: 6 },
+befriend: { what: 'night', n: 1, pay: 70, text: 'Make friends with a germ.', says: 'Something very small', from: 6 },
+deep: { what: 'night', n: 1, pay: 90, text: 'Clear a night at Depth 1 or deeper.', says: 'An old diver', from: 11 },
+read: { what: 'night', n: 1, pay: 60, text: 'Read in the library, then clear a night.', says: 'The library' },
+see: { what: 'day', each: 'waiting', n: 1, pay: 60, text: 'See a patient for {x}.', says: 'Rosa' },
+seen: { what: 'day', n: 3, pay: 70, text: 'See 3 patients.', of: 'cases', says: 'Rosa' },
+well: { what: 'day', n: 2, pay: 70, text: 'Get 60% or more right with 2 patients.', of: 'good', says: 'Amara' },
+whole: { what: 'day', n: 1, pay: 80, text: 'Get every question right for one patient.', says: 'A proud mother' },
+pet: { what: 'day', n: 3, pay: 40, text: 'Pet Floss 3 times. It’s for science.', of: 'pets', says: 'Unsigned. There’s a paw print' },
+right: { what: 'learn', each: 'units', n: 8, pay: 70, text: 'Get 8 questions right in {x}, by night or by day.', says: 'The Harbor Molar' },
+streak: { what: 'learn', n: 1, pay: 60, text: 'Get 5 right in a row in one night.', says: 'The lighthouse' },
+back: { what: 'learn', n: 2, pay: 70, text: 'Get 2 comebacks: an idea you missed, right later the same night.', of: 'back', says: 'A teacher, retired' },
+bloom: { what: 'learn', n: 2, pay: 60, text: 'Heal 2 bleeding places on the way down.', of: 'flowers', says: 'The garden club' },
+nights: { what: 'learn', n: 3, pay: 80, text: 'Clear 3 nights.', of: 'wins', says: 'The town council' },
+};
+});
+/* ---- rules/goals.js ---- */
+def("rules/goals.js", function(module, require){
+'use strict';
+const { SHELVES, HAD } = require("data/milestones.js"), JOBS = require("data/jobs.js"), { REGIONS } = require("data/regions.js"), { STORY } = require("data/story.js"), { GERMS } = require("data/germs.js"), CHARMS = require("data/charms.js"), KITS = require("data/kits.js"), { DEF, FAMILIES } = require("data/instruments.js"), { taught } = require("data/lessons.js");
+const ORDER = REGIONS.map(r => r.id), BUILT = ORDER.filter(id => STORY[id]), best = (save, pre) => Object.keys(save.data.best).filter(k => k.startsWith(pre) && save.data.best[k] > 0), sum = (save, pre) => best(save, pre).reduce((n, k) => n + save.far(k), 0);
+const PETS = 25, SURE = .85, germs = Object.keys(GERMS), charms = Object.keys(CHARMS), small = id => GERMS[id].role === 'small';
+const cured = (save, id) => save.met('germ', germs.indexOf(id)), carried = (save, id) => save.met('charm', charms.indexOf(id));
+const COUNT = {
+wins: s => s.wins, cases: s => s.cases, good: s => s.good, pets: s => s.pets, back: s => s.tallied('back'), jobs: s => s.tallied('jobs'), climb: s => s.far('climb'),
+regions: s => ORDER.filter(id => s.far('story:' + id) > 2).length, depth: s => Math.max(0, ...best(s, 'depth:').map(k => s.far(k))), friends: s => germs.filter(id => small(id) && s.has('friend:' + id)).length, flowers: s => sum(s, 'flowers:'),
+rooms: s => s.rooms.length, staff: s => s.staff.length, decor: s => Object.values(s.goods).reduce((a, b) => a + b, 0), wraps: s => ORDER.filter(id => s.has('wrap:' + id)).length, kits: s => Object.keys(KITS).filter(k => s.has('kit:' + k)).length, cured: s => germs.filter(id => cured(s, id)).length,
+secrets: s => +s.has('clean') + +s.has('again') + +(s.pets >= PETS), ideas: (s, hub) => hub.ideas, boards: (s, hub) => +!!hub.inbde + +!!hub.round,
+honest: s => s.tallied('sure'),
+};
+const ALSO = { honest: s => s.tallied('right') >= s.tallied('sure') * SURE };
+const MOST = {
+regions: b => b.length, wraps: b => b.length, friends: b => germs.filter(id => small(id) && b.includes(GERMS[id].region)).length, cured: b => germs.filter(id => b.includes(GERMS[id].region)).length, kits: b => Object.values(KITS).filter(k => !k.region || b.includes(k.region)).length,
+};
+function waits(shelf, i, built = BUILT) {
+if (shelf.of === 'boards') return i > 1 ? 'the weekly challenge' : null; const most = MOST[shelf.of], n = shelf.at[i]; if (!most || most(built) >= n) return null; const b = built.slice();
+for (const r of REGIONS) { if (b.includes(r.id)) continue; b.push(r.id); if (most(b) >= n) return r.name; } return null;
+}
+const words = (shelf, i) => shelf.at[i] === 1 && shelf.one ? shelf.one : shelf.text.replace('{n}', shelf.at[i]);
+function stands(save, hub, shelf) {
+const tier = Math.min(3, save.far('a:' + shelf.id)), now = COUNT[shelf.of](save, hub); return { shelf, tier, now, next: tier > 2 ? null : { i: tier, n: shelf.at[tier], text: words(shelf, tier), waits: waits(shelf, tier) } };
+}
+const all = (save, hub) => SHELVES.map(s => stands(save, hub, s)), reached = save => SHELVES.reduce((n, s) => n + Math.min(3, save.far('a:' + s.id)), 0);
+function check(save, hub) {
+const got = []; for (const shelf of SHELVES) {
+const was = save.far('a:' + shelf.id), now = COUNT[shelf.of](save, hub), ok = !ALSO[shelf.of] || ALSO[shelf.of](save); let to = was; while (to < 3 && ok && now >= shelf.at[to]) to++; if (to === was) continue; const o = { ['a:' + shelf.id]: to }; let pay = 0;
+for (let i = was; i < to; i++) { const tool = shelf.tools && shelf.tools[i], had = !!tool && save.has('tool:' + tool); if (had) pay += HAD; else if (tool) o['tool:' + tool] = 1; got.push({ shelf, i, tool, had, text: words(shelf, i) }); } save.note(o); save.earn(pay);
+}
+return got;
+}
+const uses = n => Object.entries(n.tally || {}).map(([u, k]) => [(n.bag.find(c => c.u === +u) || {}).id, k]).filter(x => x[0]), kinds = n => n.trail.map((k, i) => n.path.stops[i][k].kind);
+const NIGHT = {
+use: (n, x) => n.won && uses(n).reduce((a, [id, k]) => a + (id === x ? k : 0), 0) >= 2, family: (n, x) => n.won && uses(n).reduce((a, [id, k]) => a + (DEF[id][0].family === x ? k : 0), 0) >= 8, kit: (n, x) => n.won && n.kit === x, charms: n => n.won && n.charms.length > 2, healthy: n => n.won && n.hp * 2 >= n.max,
+tough: n => kinds(n).some((k, i) => k === 'tough' && (n.won || i < n.at)), meet: n => kinds(n).includes('encounter'), buy: n => n.spent > 0, pal: (n, x) => n.won && !!n.helper && n.helper.id === x, befriend: n => n.friends.length > 0, deep: n => n.won && n.depth > 0, read: n => n.won && !!n.read, streak: n => n.best > 4, right: (n, x, right) => right[x] || 0,
+};
+const DAY = { see: (v, x) => v.units.includes(x), whole: v => v.ok === v.of, right: (v, x) => v.right[x] || 0 };
+const split = id => { const i = id.indexOf(':'); return i < 0 ? [id, ''] : [id.slice(0, i), id.slice(i + 1)]; }, real = j => !!j && typeof j.id === 'string' && Object.hasOwn(JOBS, split(j.id)[0]);
+const EACH = {
+tools: s => Object.keys(DEF).filter(id => s.has('tool:' + id)), families: () => Object.keys(FAMILIES), kits: (s, hub) => hub.kits.filter(k => k !== 'student'), pals: (s, hub) => hub.pals, units: (s, hub) => hub.units, waiting: (s, hub) => hub.waiting,
+};
+const NEEDS = { deep: (s, hub) => hub.deep, read: (s, hub) => hub.read, seen: (s, hub) => hub.cases, well: (s, hub) => hub.cases, whole: (s, hub) => hub.cases };
+function could(save, hub, id) { const J = JOBS[id]; if (hub.night && hub.night < (J.from || 0) || NEEDS[id] && !NEEDS[id](save, hub)) return []; return J.each ? EACH[J.each](save, hub).map(x => id + ':' + x) : [id]; }
+function another(save, hub, what, up, lately, rnd) {
+const no = new Set(up.map(id => split(id)[0])), late = new Set(lately), of = w => Object.keys(JOBS).filter(id => (!w || JOBS[id].what === w) && !no.has(id)).map(id => [id, could(save, hub, id)]).filter(x => x[1].length), one = l => l[Math.floor(rnd() * l.length)];
+for (const l of [of(what).filter(x => !late.has(x[0])), of(what), of(null).filter(x => !late.has(x[0])), of(null)]) if (l.length) { const id = one(one(l)[1]), J = JOBS[split(id)[0]]; return J.of ? { id, b: COUNT[J.of](save, hub) } : { id, n: 0 }; }
+return null;
+}
+const SLOTS = ['day', 'night', 'learn'], LATELY = 5;
+function board(save, hub, rnd = Math.random) {
+const b = save.board || {}, jobs = SLOTS.map((_, i) => real((b.jobs || [])[i]) ? b.jobs[i] : null), was = Array.isArray(b.was) ? b.was.filter(x => typeof x === 'string') : [], o = { jobs, was, day: b.day || '' };
+SLOTS.forEach((what, i) => { if (jobs[i]) return; jobs[i] = another(save, hub, what, jobs.filter(Boolean).map(j => j.id), was, rnd); }); o.jobs = jobs.filter(Boolean); save.setBoard(o); return o;
+}
+const about = (id, x, hub) => ({ tools: () => (DEF[x] || [{}])[0].name, families: () => FAMILIES[x], kits: () => (KITS[x] || { name: '' }).name.toLowerCase(), pals: () => (GERMS[x] || {}).name })[JOBS[id].each] || (() => hub.name(x));
+function job(save, hub, j) {
+const [id, x] = split(j.id), J = JOBS[id], n = Math.max(0, J.of ? COUNT[J.of](save, hub) - (j.b || 0) : j.n || 0); return { id: j.id, art: [id, x], text: J.text.replace('{x}', J.each ? about(id, x, hub)() || '' : ''), says: J.says, pay: J.pay, n: Math.min(J.n, n), of: J.n, done: n >= J.n };
+}
+const ready = (save, hub) => ((save.board || {}).jobs || []).filter(j => real(j) && job(save, hub, j).done).length;
+function add(save, f) { const b = save.board; if (!b || !Array.isArray(b.jobs)) return; for (const j of b.jobs) if (real(j)) { const [id, x] = split(j.id); if (JOBS[id].of) continue; const n = +f(id, x) || 0; if (n) j.n = (j.n || 0) + n; } save.setBoard(b); }
+const night = (save, n, right) => add(save, (id, x) => NIGHT[id] && NIGHT[id](n, x, right)), visit = (save, v) => add(save, (id, x) => DAY[id] && DAY[id](v, x));
+function find(save, id) { save.reread(); const b = save.board; return b && Array.isArray(b.jobs) ? [b, b.jobs.findIndex(j => real(j) && j.id === id)] : [null, -1]; }
+const down = (b, i) => ({ ...b, jobs: b.jobs.map((j, k) => k === i ? null : j), was: [split(b.jobs[i].id)[0], ...(b.was || [])].slice(0, LATELY) });
+function collect(save, hub, id, rnd) { const [b, i] = find(save, id); if (i < 0) return 0; const j = job(save, hub, b.jobs[i]); if (!j.done) return 0; save.paid(j.pay, down(b, i)); board(save, hub, rnd); return j.pay; }
+const canSwap = (save, hub) => (save.board || {}).day !== hub.day;
+function swap(save, hub, id, rnd) { const [b, i] = find(save, id); if (i < 0 || b.day === hub.day) return false; save.setBoard({ ...down(b, i), day: hub.day }); board(save, hub, rnd); return true; }
+const FEW = 20;
+function honest([sure, right, maybe, well]) {
+const one = (n, r) => ({ n, right: r, pc: n ? Math.round(r / n * 100) : 0, enough: n >= FEW }), a = one(sure, right), b = one(maybe, well), left = FEW - sure;
+if (!a.enough) return { sure: a, not: b, says: `Say “I’m sure” ${left} more ${left === 1 ? 'time' : 'times'}, and this will tell you how often you’re right.`, tip: 'It takes twenty before the number means anything.' };
+const says = `When you say you’re sure, you’re right ${a.pc}% of the time.`, gap = b.enough ? a.pc - b.pc : null;
+const tip = a.pc >= 85 ? b.enough && b.pc >= 75 ? 'You know more than you let on. Try “I’m sure” a little more often.' : 'That’s well judged. When you feel sure on exam day, trust it and move on.' : a.pc >= 70 ? 'Close. When you feel sure, take one more look at the choice you like second best.' : gap !== null && gap < 8 ? 'Sure and not sure come out about the same. Before you lock one in, say to yourself why the others are wrong.' : 'A good few of the sure ones get away. Before you lock one in, say to yourself why the others are wrong.';
+return { sure: a, not: b, says, tip };
+}
+module.exports = { BUILT, COUNT, cured, carried, waits, words, stands, all, reached, check, board, job, ready, night, visit, collect, canSwap, swap, honest, could, FEW, SLOTS };
+});
+/* ---- data/almanac.js ---- */
+def("data/almanac.js", function(module, require){
+'use strict';
+const TRUE = {
+gingi: { ref: 'OBF-9', text: 'Hundreds of kinds of bacteria can live in one mouth’s biofilm. Some use up the oxygen, and that suits the ones who can’t stand it.' },
+trep: { ref: 'OBF-4', text: 'The gap between gum and tooth is the gingival crevice. Its fluid carries antibodies and the cells that eat bacteria.' },
+fuso: { ref: 'OBF-7', text: 'Biofilm bacteria sit in a slime they make themselves, rich in sugars, with proteins, fats and nucleic acids in it.' },
+calculus: { ref: 'BF-5', text: 'Calculus is plaque that has mineralized. It’s rough, which gives the next bacteria a good place to hold on.' },
+redcomplex: { ref: 'PSY-1', text: 'About 42% of US adults aged 30 or older who still have teeth have periodontitis. The bone is lost to the body’s own answer to the plaque.' },
+};
+const WORDS = [['echo', 'come'], ['papilla', 'and'], ['canals', 'see'], ['redline', 'me'], ['fair', 'I'], ['gumwood', 'kept'], ['enamel', 'your'], ['bridgeworks', 'seat']];
+module.exports = { TRUE, WORDS };
+});
+/* ---- ui/board.js ---- */
+def("ui/board.js", function(module, require){
+'use strict';
+const { esc, pic, count } = require("ui/kit.js"), G = require("rules/goals.js"), { SHELVES, METAL, METALS, HAD } = require("data/milestones.js"), { TRUE, WORDS } = require("data/almanac.js"), { REGIONS } = require("data/regions.js"), { STORY } = require("data/story.js"), { DEF, FAMILIES, say } = require("data/instruments.js"), CHARMS = require("data/charms.js"), GERM = require("data/germs.js"), WEAR = require("world/wear.js"), { does } = require("ui/pack.js");
+const SURE = 'boards-pocket-v1:sure', SIDES = ['Jobs', 'Milestones', 'Almanac'], PAGES = { germs: 'Germs', tools: 'Instruments', charms: 'Charms', ideas: 'Ideas', sure: 'How sure?', stories: 'Stories', wraps: 'Wrappers' };
+const JOBPIC = { charms: 'loupes', healthy: 'ibuprofen', tough: 'tough', meet: 'encounter', buy: 'peddler', deep: 'boss', read: 'textbook', see: 'mirror', seen: 'mirror', well: 'stars', whole: 'perfect', pet: 'duck', right: 'textbook', streak: 'beam', back: 'recall', bloom: 'living', nights: 'thermos' };
+const CSS = `
+@media(max-aspect-ratio:1/1){.dp-game[data-phase=board] #dp-panel{max-height:82%;height:82%}}.dp-game [hidden].dp-new{display:none}
+.dp-game .dp-cork{display:grid;gap:22px;margin:16px 0 4px;padding:24px 16px 20px;background:radial-gradient(#a4693f 1.4px,transparent 1.6px) 0 0/11px 9px,radial-gradient(#dba873 1.3px,transparent 1.5px) 5px 6px/13px 11px,#c48c5a;box-shadow:inset 0 0 0 5px var(--wood),inset 0 0 0 8px var(--wood2)}
+.dp-game .dp-note{position:relative;padding:17px 14px 13px;background:#fffaf0;box-shadow:3px 4px 0 #5d344055}
+.dp-game .dp-note:nth-child(3n+1){transform:rotate(-.7deg)}.dp-game .dp-note:nth-child(3n+2){background:#fff0c2;transform:rotate(.6deg)}.dp-game .dp-note:nth-child(3n){background:#e2f3ec;transform:rotate(-.3deg)}
+.dp-game .dp-note::before{content:"";position:absolute;left:50%;top:-8px;width:15px;height:15px;margin-left:-8px;background:var(--coral);box-shadow:-3px 0 0 var(--dark),3px 0 0 var(--dark),0 -3px 0 var(--dark),0 3px 0 var(--dark),inset 4px 4px 0 #ff9c8c}
+.dp-game .dp-noteTop{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:center}.dp-game .dp-noteTop .dp-pic{height:60px;display:grid;place-items:center;overflow:hidden;background:#64234a}.dp-game .dp-noteTop .dp-pic img{width:56px;height:52px;object-fit:contain;image-rendering:pixelated}.dp-game .dp-noteTop .dp-him{position:relative}
+.dp-game .dp-note h3{margin:0;font:400 25px/1.05 var(--pix);color:var(--plum)}.dp-game .dp-note small{display:block;margin-top:4px;font-size:14px;color:var(--soft)}
+.dp-game .dp-noteEnd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px}.dp-game .dp-noteEnd strong{font:400 30px/1 var(--pix);color:var(--teal)}
+.dp-game .dp-noteEnd button{width:auto;min-height:44px;margin:0 3px;padding:5px 14px 8px;font-size:23px}
+.dp-game .dp-tally{flex:1;display:grid;gap:4px;font-size:14px;font-weight:800;color:var(--soft)}
+.dp-game .dp-far{display:block;height:9px;background:#e8cfa6;box-shadow:inset 0 0 0 2px #b58f66}.dp-game .dp-far i{display:block;height:100%;background:var(--teal)}
+.dp-game .dp-goal{display:grid;grid-template-columns:66px 1fr;gap:12px;align-items:center;padding:8px 10px 10px 8px;background:#fffaf0;box-shadow:inset 0 0 0 2px var(--line)}
+.dp-game .dp-goal .dp-pic{width:66px;height:66px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(#5a4a86 0 72%,#43366c 72%)}.dp-game .dp-goal .dp-pic img{width:68px;height:72px;image-rendering:pixelated;object-fit:contain}.dp-game .dp-goal .dp-pic.dp-tool{background:#64234a}
+.dp-game .dp-not :is(img,.dp-ico){filter:brightness(0) opacity(.42)}
+.dp-game .dp-goal b{font:400 24px/1 var(--pix);color:var(--plum)}.dp-game .dp-goal p{margin:2px 0 6px;font-size:15px;line-height:1.3}.dp-game .dp-goal small{display:block;margin-top:4px;font-size:14px;font-weight:700;color:var(--soft)}
+.dp-game .dp-goalH{display:flex;align-items:center;justify-content:space-between;gap:8px}.dp-game .dp-pips{display:flex;gap:6px}.dp-game .dp-pips i{width:12px;height:12px;background:#e8cfa6;box-shadow:inset 0 0 0 2px #b58f66}.dp-game .dp-pips i.dp-on{background:var(--m);box-shadow:inset 0 0 0 2px var(--dark)}
+.dp-game .dp-fresh{box-shadow:inset 0 0 0 3px var(--teal);background:#d8f5e4}
+.dp-game .dp-wall{display:grid;gap:10px;margin:13px 0 4px}
+.dp-game .dp-bits{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:11px;margin:11px 3px 6px}
+.dp-game .dp-bits button{display:grid;justify-items:center;align-content:start;gap:5px;min-height:92px;padding:7px 4px 8px;border:0;background:#fffaf0;color:var(--plum);font:400 19px/1 var(--pix);cursor:pointer;--c:var(--line);box-shadow:-3px 0 0 var(--c),3px 0 0 var(--c),0 -3px 0 var(--c),0 3px 0 var(--c)}
+.dp-game .dp-bits button .dp-pic{width:54px;height:54px;display:grid;place-items:center;overflow:hidden;background:#64234a}.dp-game .dp-bits button:disabled{cursor:default;color:var(--soft);background:var(--paper2)}.dp-game .dp-bits button[aria-pressed=true]{--c:var(--teal);background:#d8f5e4}
+.dp-game .dp-about2{position:sticky;top:0;z-index:2;margin:13px 0 0;padding:10px 12px;min-height:66px;background:var(--plum);color:#fff7e6;font-size:15px;line-height:1.35;box-shadow:0 0 0 3px var(--dark)}.dp-game .dp-about2 b{display:block;font:400 24px/1.05 var(--pix);color:var(--amber)}
+.dp-game .dp-germ{align-items:start}.dp-game .dp-germ .dp-pic{height:72px}.dp-game .dp-germ .dp-pic img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}.dp-game .dp-germ em{display:block;margin:0 0 3px;padding:0;background:none;font:italic 700 14px/1.3 var(--read);color:var(--soft)}.dp-game .dp-germ .dp-true{margin-top:6px;padding-left:9px;border-left:4px solid var(--teal)}
+.dp-game .dp-marks{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.dp-game .dp-marks i{padding:2px 8px 4px;background:var(--teal);color:#fff;font:400 18px/1 var(--pix)}
+.dp-game .dp-page details{margin:10px 0 0;background:#fffaf0;box-shadow:inset 0 0 0 2px var(--line);padding:2px 12px 4px}.dp-game .dp-page summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0;font-weight:800}.dp-game .dp-page summary span{color:var(--soft);font-size:14px;white-space:nowrap}
+.dp-game .dp-cues{margin:0 0 10px;padding:0;list-style:none;display:grid;gap:8px}.dp-game .dp-cues li{padding-top:8px;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.dp-game .dp-tale p{margin:0 0 9px;font-size:15.5px;line-height:1.45}.dp-game .dp-tale b{color:var(--plum)}.dp-game .dp-tale .dp-beat{font-style:italic;color:var(--soft)}
+.dp-game .dp-gaps{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;margin:20px 0 14px;padding:24px 12px;list-style:none;background:repeating-linear-gradient(115deg,#fff6e4 0 26px,#f7c7bd 26px 36px)}.dp-game .dp-gaps li{min-width:62px;padding:2px 10px 7px;background:#fff6e4;box-shadow:inset 0 0 0 2px #cf9a90;text-align:center;font:400 34px/1.05 var(--pix);color:#5b2a3f}.dp-game .dp-gaps .dp-gap{background:#fff6e499;box-shadow:inset 0 -4px 0 #a8776f;color:#8a5a55}
+.dp-game .dp-says{margin:15px 0 0;font:400 30px/1.1 var(--pix);color:var(--plum)}
+.dp-game .dp-chart2{display:grid;gap:14px;margin:18px 0 6px}.dp-game .dp-sureBar{display:grid;gap:5px}.dp-game .dp-sureBar p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;font-size:15px}.dp-game .dp-sureBar p b{font:400 27px/1 var(--pix);color:var(--ink)}
+.dp-game .dp-track{position:relative;display:block;height:16px;background:#f0d9b2}.dp-game .dp-track i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--k)}.dp-game .dp-track::after{content:"";position:absolute;top:-3px;bottom:-3px;left:85%;width:2px;background:var(--soft)}
+.dp-game .dp-key{font-size:14px;color:var(--soft)}
+.dp-game .dp-perUnit{width:100%;margin-top:10px;border-collapse:collapse;font-size:15px}.dp-game .dp-perUnit :is(th,td){padding:9px 6px;border-top:1px solid var(--line);text-align:right;vertical-align:top}.dp-game .dp-perUnit :is(th,td):first-child{text-align:left;padding-left:0}.dp-game .dp-perUnit thead th{border:0;font-size:14px;color:var(--soft)}.dp-game .dp-perUnit tbody th{font-weight:800}.dp-game .dp-perUnit :is(thead th,small){white-space:nowrap}.dp-game .dp-perUnit small{display:block;color:var(--soft);font-size:13.5px}
+@media(min-width:681px){.dp-game .dp-germ{grid-template-columns:92px 1fr auto}.dp-game .dp-germ .dp-pic{height:86px}}
+`;
+module.exports = function board(g) {
+const { page, save, sync, sound, engine } = g, W = () => g.world(), dollars = n => '$' + n.toLocaleString('en-US'); let side = 0, leaf = 'germs', fresh = new Set(), box = null, held = {}, paidAt = -1e9;
+const seen = id => { const a = (engine.state.seen || {})[id]; return !!a && a.n > 0; };
+function round() { try { const by = {}; for (const l of engine.lectures) if (l.group) by[l.group] = by[l.group] || /Solid|Board-ready/.test(engine.readiness(l.id).band); return Object.keys(by).length > 1 && Object.values(by).every(Boolean); } catch (e) { return false; } }
+const inbde = () => { const x = (engine.state.exams || {}).full; return !!x && Array.isArray(x.secs) && Array.isArray(x.done) && x.secs.length > 0 && x.done.length >= x.secs.length; };
+function hub() {
+const met = new Set(); for (const q of engine.questions) if (q.concept && seen(q.id)) met.add(q.concept); const day = g.day(), weak = engine.lectures.map(l => { let r = 0; try { r = engine.readiness(l.id).likely; } catch (e) { /* nothing answered there */ } return [r, l.id]; }).sort((a, b) => a[0] - b[0]).slice(0, 4).map(x => x[1]);
+return { ideas: met.size, inbde: inbde(), round: round(), kits: g.kits(), pals: g.pals(), units: [...new Set([...g.units, ...weak])], waiting: day.units, cases: !!day.list(), night: g.teach(), deep: g.deep(), read: !!save.levels.library, name: g.unit, day: engine.day(0) };
+}
+const still = (s, i) => { const S = W().here('people') && W().sprite('award'), m = METAL[i]; return S ? W().still('award', S.a[s.keep][0], { amb: .12, tag: s.keep + (i || 0), ...(m ? { map: m } : {}) }) : ''; };
+const won = m => m.tool ? m.had ? `${m.text} You had the ${DEF[m.tool][0].name} already, so here’s ${dollars(HAD)}.` : `${m.text} It can turn up from tomorrow night.` : `${m.text} ${m.i ? `It’s ${METALS[m.i + 1]} now.` : 'It’s in your box of things, to put up wherever you like.'}`;
+const named = m => m.tool ? DEF[m.tool][0].name : `${m.shelf.name}, in ${METALS[m.i + 1]}`;
+const card = m => `<div class="dp-big dp-show"><div class="dp-pic">${m.tool ? pic(m.tool) : `<img src="${still(m.shelf, m.i + 1)}" alt="">`}</div><div><b>${esc(named(m))}</b><span>${esc(won(m))}</span></div><div class="dp-rare">Milestone</div></div>`;
+function look() { const got = G.check(save, hub()); got.forEach(m => fresh.add(m.shelf.id)); if (got.length) sync.soon(); return got; }
+function cards() { const got = look(); if (!got.length) return ''; const top = got.slice().sort((a, b) => b.i - a.i).slice(0, 3); return `<div class="dp-grew">${top.map(card).join('')}</div>${got.length > 3 ? `<p class="dp-lead">And ${count(got.length - 3, 'more milestone')}, on the notice board.</p>` : ''}`; }
+function night(n, asked, missed) { const right = {}, no = new Set(missed); for (const q of engine.questions) if (asked.includes(q.id) && !no.has(q.id)) right[q.lec] = (right[q.lec] || 0) + 1; G.night(save, n, right); return cards(); }
+function visit(units, rows) { const right = {}; rows.forEach(r => { if (r.ok) right[r.q.lec] = (right[r.q.lec] || 0) + 1; }); G.visit(save, { units, right, ok: rows.filter(r => r.ok).length, of: rows.length }); }
+function came() { const got = look(); if (!got.length) return; sound.play('built'); page.shout(got.length > 1 ? `${got.length} milestones!` : `${named(got[0])}!`, 'gold'); page.say(got.length > 1 ? `${got.length} milestones reached. They’re on the notice board.` : `Milestone: ${named(got[0])}. ${won(got[0])}`); if (got.some(m => m.shelf.keep)) g.things(); }
+const ready = () => G.ready(save, hub());
+function show() {
+side = 0; g.stand(); W().wide(false); const text = g.lesson('board');
+const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Notice board</h2><strong id="dp-purse"></strong></div><div class="dp-tabs" role="group" aria-label="What to look at">${SIDES.map((t, i) => `<button type="button" id="dp-side${i}">${t}</button>`).join('')}</div>${text ? `<p class="dp-new" id="dp-newJobs"><b>New</b>${esc(text)}</p>` : ''}<div class="dp-page"></div></div>
+<div class="dp-foot"><button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button></div>`, 'Notice board');
+box = p.querySelector('.dp-page'); g.to('board'); page.$('toPrac').onclick = () => { if (on()) g.home(); }; SIDES.forEach((t, i) => { page.$('side' + i).onclick = () => { if (!on()) return; sound.play('page'); side = i; draw(true); }; }); draw();
+}
+const on = () => g.phase() === 'board';
+function draw(top) { page.$('purse').textContent = dollars(save.money); SIDES.forEach((t, i) => page.$('side' + i).setAttribute('aria-pressed', i === side)); { const x = page.$('newJobs'); if (x) x.hidden = !!side; } [jobs, shelves, almanac][side](); if (top) box.parentElement.scrollTop = 0; }
+function art([id, x]) {
+if (id === 'use') return pic(x); if (id === 'family') return pic(Object.keys(DEF).find(k => DEF[k][0].family === x)); if (id === 'kit') return `<i class="dp-ico2">${WEAR.portrait(W(), x)}</i>`;
+if (id === 'pal' || id === 'befriend') return `<img src="${WEAR.face(W(), x || 'gingi')}" alt="">`; if (id === 'pet' && W().here('people')) return `<img src="${W().still('floss', W().sprite('floss').a.sit[0], { amb: .4 })}" alt="">`; return pic(JOBPIC[id]);
+}
+function jobs() {
+const h = hub(), b = G.board(save, h), can = G.canSwap(save, h), l = b.jobs.map(j => G.job(save, h, j));
+box.innerHTML = `<div class="dp-cork">${l.map(j => `<article class="dp-note ${j.done ? 'dp-done' : ''}"><div class="dp-noteTop"><div class="dp-pic ${j.art[0] === 'kit' ? 'dp-him' : ''}">${art(j.art)}</div><div><h3>${esc(j.text)}</h3><small>${esc(j.says)}</small></div></div><div class="dp-noteEnd"><strong>${dollars(j.pay)}</strong>${j.done ? '' : j.of > 1 ? `<div class="dp-tally"><span>${j.n} of ${j.of}</span><span class="dp-far" aria-hidden="true"><i style="width:${j.n / j.of * 100}%"></i></span></div>` : ''}${j.done ? `<button type="button" class="dp-go" data-paid="${esc(j.id)}" aria-label="Done. Collect ${dollars(j.pay)}: ${esc(j.text)}">Done! Collect</button>` : can ? `<button type="button" class="dp-plain" data-swap="${esc(j.id)}" aria-label="Swap this one: ${esc(j.text)}">Swap</button>` : ''}</div></article>`).join('')}</div>
+<p class="dp-lead">${can ? 'They stay up until you’ve done them. You can swap one a day.' : 'They stay up until you’ve done them. You’ve swapped one today.'}</p>`;
+const after = k => { const n = [...box.querySelectorAll('[data-paid],[data-swap]')]; (n[Math.min(k, n.length - 1)] || page.$('side0')).focus({ preventScroll: true }); };
+box.querySelectorAll('[data-paid]').forEach(x => { x.onclick = () => { if (!on()) return; const k = l.findIndex(j => j.id === x.dataset.paid), paid = G.collect(save, hub(), x.dataset.paid); if (paid) { paidAt = performance.now(); sync.soon(); sound.play('spend'); page.shout('+' + dollars(paid), 'gold'); const got = look(); page.say(`${dollars(paid)} earned. ${got.length ? `Milestone: ${named(got[0])}. ` : ''}Another one is up.`); } draw(); after(k); }; });
+box.querySelectorAll('[data-swap]').forEach(x => { x.onclick = () => { if (!on() || performance.now() - paidAt < 600) return; /* a double tap on Collect would land here */ const k = l.findIndex(j => j.id === x.dataset.swap); if (G.swap(save, hub(), x.dataset.swap)) { sync.soon(); sound.play('page'); page.say('Swapped for another one.'); } draw(); after(k); }; });
+}
+const COLORS = ['#c97a4a', '#b9c6d8', '#ffc861'];
+function shelves() {
+look(); const h = hub(), l = G.all(save, h), n = G.reached(save), row = s => {
+const { shelf, tier, now, next } = s, tool = shelf.tools && shelf.tools[Math.min(2, tier)], name = tool ? `${tier > 2 ? 'Has given you' : 'Next:'} ${DEF[tool][0].name}` : shelf.name, honest = shelf.of === 'honest' && save.tallied('sure') ? ` Right ${Math.round(save.tallied('right') / save.tallied('sure') * 100)}% of the time so far.` : '';
+return `<article class="dp-goal ${fresh.has(shelf.id) ? 'dp-fresh' : ''}" data-shelf="${shelf.id}"><div class="dp-pic ${tool ? 'dp-tool' : ''} ${tier && !tool || tier > 2 ? '' : 'dp-not'}">${tool ? pic(tool) : `<img src="${still(shelf, tier || 3)}" alt="">`}</div><div><div class="dp-goalH"><b>${esc(name)}</b><span class="dp-pips" role="img" aria-label="${tier} of 3 reached">${COLORS.map((c, i) => `<i ${i < tier ? `class="dp-on" style="--m:${c}"` : ''}></i>`).join('')}</span></div>
+${next ? `<p>${esc(next.text)}</p><span class="dp-far" aria-hidden="true"><i style="width:${Math.min(1, now / next.n) * 100}%"></i></span><small>${next.waits ? `Waits for ${esc(next.waits)}. ` : ''}${Math.min(now, next.n)} of ${next.n}.${esc(honest)}</small>` : `<p>${esc(G.words(shelf, 2))}</p><small>All three.</small>`}</div></article>`; };
+box.innerHTML = `<p class="dp-says">${n} of 60</p><p class="dp-lead">What’s reached stays reached. Each shelf goes from copper to silver to gold, or finds you an instrument.</p><div class="dp-wall">${l.map(row).join('')}</div>`; fresh = new Set();
+}
+function almanac() {
+box.innerHTML = `<div class="dp-sets" role="group" aria-label="Pages">${Object.keys(PAGES).map(k => `<button type="button" data-leaf="${k}">${PAGES[k]}</button>`).join('')}</div><div class="dp-leaf"></div>`;
+box.querySelectorAll('[data-leaf]').forEach(b => { b.onclick = () => { if (!on()) return; sound.play('page'); leaf = b.dataset.leaf; turn(); { const r = b.parentElement; r.scrollLeft = b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2; } }; }); turn();
+}
+function turn() { box.querySelectorAll('[data-leaf]').forEach(b => b.setAttribute('aria-pressed', b.dataset.leaf === leaf)); LEAF[leaf](box.querySelector('.dp-leaf')); }
+function bits(groups, key) {
+const all = groups.flatMap(x => x[1]), first = all.find(x => x.id === held[key] && x.has) || all.find(x => x.has);
+return { html: `<p class="dp-about2" aria-live="polite"></p>${groups.map(([h, l]) => `${h ? `<h3>${h}</h3>` : ''}<div class="dp-bits">${l.map(x => `<button type="button" data-bit="${x.id}" ${x.has ? '' : 'disabled'}><span class="dp-pic ${x.has ? '' : 'dp-not'}">${pic(x.id)}</span>${x.has ? esc(x.name) : x.no || 'Not yet'}</button>`).join('')}</div>`).join('')}`,
+wire(el) { const tell = x => { held[key] = x && x.id; el.querySelector('.dp-about2').innerHTML = x ? `<b>${esc(x.name)}</b>${esc(x.text)}` : 'Nothing found yet. The first ones turn up on the way down.'; el.querySelectorAll('[data-bit]').forEach(b => b.setAttribute('aria-pressed', !!x && b.dataset.bit === x.id)); }; el.querySelectorAll('[data-bit]').forEach(b => { b.onclick = () => { sound.play('pick'); tell(all.find(x => x.id === b.dataset.bit)); }; }); tell(first); } };
+}
+const LEAF = {
+germs(el) {
+const here = Object.keys(GERM.GERMS).filter(id => G.BUILT.includes(GERM.GERMS[id].region)), more = Object.keys(GERM.GERMS).length - here.length;
+if (!W().here('gumwood')) W().region().then(() => { if (on() && el.isConnected && leaf === 'germs') LEAF.germs(el); }, () => { /* without the faces, then */ });
+const one = id => { const x = GERM.GERMS[id], ok = G.cured(save, id), pal = save.far('friend:' + id), met = ok || pal || save.has('met:' + id), face = id === 'gingi' || W().here('gumwood') ? W().face(id) : ''; if (!met) return `<div class="dp-big dp-show dp-germ"><div class="dp-pic dp-not">${face ? `<img src="${face}" alt="">` : ''}</div><div><b>Not met yet</b><span>${{ small: 'It’s about, somewhere on the way down.', tough: 'Something heavy, behind a tough stop.', boss: 'At the very bottom.' }[x.role]}</span></div></div>`;
+return `<div class="dp-big dp-show dp-germ" data-germ="${id}"><div class="dp-pic">${face ? `<img src="${face}" alt="">` : ''}</div><div><b>${esc(x.name)}</b>${x.latin ? `<em>${esc(x.latin)}</em>` : ''}<span>${esc(x.habit)}</span>${TRUE[id] ? `<span class="dp-true">${esc(TRUE[id].text)}</span>` : ''}${pal ? `<span>As a friend: ${esc(does(id, save.far('with:' + id)))}</span>` : ''}<div class="dp-marks">${ok ? '<i>Settled</i>' : '<i>Met</i>'}${pal ? `<i>Friends, ${count(pal, 'night')}</i>` : ''}</div></div></div>`; };
+el.innerHTML = `${G.BUILT.map(r => `<h3>${REGIONS.find(x => x.id === r).name}</h3><div class="dp-cards3">${here.filter(id => GERM.GERMS[id].region === r).map(one).join('')}</div>`).join('')}${more ? `<p class="dp-lead">${more} more live in places Timmy hasn’t been.</p>` : ''}`;
+},
+tools(el) {
+const has = id => DEF[id][0].first || save.has('tool:' + id), goal = new Set(SHELVES.flatMap(s => s.tools || [])), all = Object.keys(DEF), b = bits(Object.keys(FAMILIES).map(f => [FAMILIES[f], all.filter(id => DEF[id][0].family === f).map(id => ({ id, name: DEF[id][0].name, text: say(id), has: has(id), no: goal.has(id) ? 'A milestone' : 'Not yet' }))]), 'tools');
+el.innerHTML = `<p class="dp-says">${all.filter(has).length} of ${all.length} found</p>${b.html}`; b.wire(el);
+},
+charms(el) { const all = Object.keys(CHARMS), b = bits([['', all.map(id => ({ id, name: CHARMS[id].name, text: CHARMS[id].text, has: G.carried(save, id) }))]], 'charms'); el.innerHTML = `<p class="dp-says">${all.filter(id => G.carried(save, id)).length} of ${all.length} carried</p>${b.html}`; b.wire(el); },
+ideas(el) {
+const by = new Map(), all = new Set(); for (const q of engine.questions) if (q.concept) { all.add(q.concept); if (seen(q.id) && q.cue && !by.has(q.concept)) by.set(q.concept, q); } const units = engine.lectures.map(l => [l, [...by.values()].filter(q => q.lec === l.id)]).filter(x => x[1].length);
+el.innerHTML = `<p class="dp-says">${count(by.size, 'idea').replace(/^\d+/, by.size.toLocaleString('en-US'))} met</p><p class="dp-lead">${by.size ? `Here and in the Question Bank, which has ${all.size.toLocaleString('en-US')} today. Each one, in a line.` : 'Every idea you’re asked about is written down here, in a line.'}</p>${units.map(([l, qs]) => `<details data-unit="${esc(l.id)}"><summary>${esc(g.unit(l.id))}<span>${qs.length}</span></summary><ul class="dp-cues"></ul></details>`).join('')}`;
+el.querySelectorAll('[data-unit]').forEach(d => { d.ontoggle = () => { const ul = d.querySelector('ul'); if (d.open && !ul.children.length) ul.innerHTML = units.find(x => x[0].id === d.dataset.unit)[1].map(q => `<li>${esc(q.cue)}</li>`).join(''); }; });
+},
+sure(el) {
+const h = G.honest(['sure', 'right', 'maybe', 'well'].map(k => save.tallied(k))), bar = (name, x, k) => `<div class="dp-sureBar" style="--k:${k}"><p><span>${name}</span><b>${x.enough ? x.pc + '%' : 'Not yet'}</b></p><span class="dp-track"><i style="width:${x.enough ? x.pc : 0}%"></i></span><p class="dp-key"><span>${x.enough ? `${x.right.toLocaleString('en-US')} right of ${x.n.toLocaleString('en-US')}` : `${x.n} so far. It shows from ${G.FEW}.`}</span></p></div>`, u = perUnit(), rows = Object.keys(u).filter(k => u[k][0] + u[k][2] > 4).sort((a, b) => u[b][0] - u[a][0]), cell = (n, r) => n ? `${Math.round(r / n * 100)}%<small>${r} of ${n}</small>` : '–';
+el.innerHTML = `<h3 class="dp-says">${esc(h.says)}</h3><p class="dp-lead">${esc(h.tip)}</p><div class="dp-chart2">${bar('“I’m sure”', h.sure, '#0b8f6b')}${bar('“Not sure”', h.not, '#b85f1e')}</div><p class="dp-key">How often each was right. The line is 85%. It counts the answers you give in this game.</p>
+${rows.length ? `<h3>By subject</h3><table class="dp-perUnit"><thead><tr><th scope="col">On this device</th><th scope="col">Sure</th><th scope="col">Not sure</th></tr></thead><tbody>${rows.map(k => `<tr><th scope="row">${esc(g.unit(k))}</th><td>${cell(u[k][0], u[k][1])}</td><td>${cell(u[k][2], u[k][3])}</td></tr>`).join('')}</tbody></table>` : ''}`;
+},
+stories(el) {
+const who = (S, w) => w === S.who ? S.name : w === 'you' ? 'You' : '', lines = (S, l) => `<div class="dp-tale">${l.map(([w, , t]) => w ? `<p><b>${esc(who(S, w))}</b> ${esc(t)}</p>` : `<p class="dp-beat">${esc(t)}</p>`).join('')}</div>`;
+const has = (r, k, when) => save.has(`told:${r}:${k}:${when}`), any = G.BUILT.filter(r => has(r, 1, 'before'));
+el.innerHTML = any.length ? any.map(r => { const S = STORY[r]; return `<h3>${esc(S.name)}, of ${REGIONS.find(x => x.id === r).name}</h3>${S.nights.flatMap((n, i) => [['before', 'on the way in'], ['after', 'afterward']].filter(([w]) => has(r, i + 1, w)).map(([w, t]) => `<details><summary>The ${['first', 'second', 'third'][i]} night, ${t}</summary>${lines(S, n[w])}</details>`)).join('')}${has(r, 3, 'after') ? '' : '<p class="dp-lead">There’s more of this one to come.</p>'}`; }).join('') : '<p class="dp-lead">Nobody has told you theirs yet. Marlo is on his way up from the lighthouse.</p>';
+},
+wraps(el) {
+const n = WORDS.filter(([r]) => save.has('wrap:' + r)).length;
+el.innerHTML = `<ol class="dp-gaps">${WORDS.map(([r, w]) => save.has('wrap:' + r) ? `<li>${w}</li>` : '<li class="dp-gap"><span role="img" aria-label="a word that’s missing">…</span></li>').join('')}</ol><p class="dp-lead">${n ? `${n === 1 ? 'One wrapper with a word inside' : `${n} wrappers with a word inside`}. ${n < 8 ? 'Somebody meant them to go together.' : 'That’s all of them.'}` : 'Striped candy, on every doorstep in town. Nobody has looked closely at a wrapper yet.'}</p>`;
+},
+};
+const born = () => Object.values(save.data.born).reduce((a, b) => a + b, 0), perUnit = () => { try { const x = JSON.parse(localStorage.getItem(SURE)); return x && x.b === born() && x.u && typeof x.u === 'object' ? Object.fromEntries(Object.entries(x.u).filter(([, v]) => Array.isArray(v) && v.length === 4 && v.every(Number.isFinite))) : {}; } catch (e) { return {}; } };
+function said(unit, sure, ok) { const u = perUnit(), v = u[unit] || (u[unit] = [0, 0, 0, 0]), i = sure ? 0 : 2; v[i]++; if (ok) v[i + 1]++; try { localStorage.setItem(SURE, JSON.stringify({ b: born(), u })); } catch (e) { /* a private window: only the totals, then */ } }
+return { show, came, night, visit, said, ready, look, hub };
+};
+module.exports.CSS = CSS;
+});
+/* ---- ui/library.js ---- */
+def("ui/library.js", function(module, require){
+'use strict';
+const { esc, count } = require("ui/kit.js"), { worth } = require("learn/notes.js");
+const line = (at, name, text, cls = '') => `<button type="button" class="dp-shelf ${cls}" ${at}><b>${esc(name)}</b><span>${esc(text)}</span></button>`;
+const foot = (...b) => `<div class="dp-foot">${b.join('')}</div>`, plain = (id, t) => `<button type="button" class="dp-plain" id="dp-${id}">${esc(t)}</button>`;
+const each = (p, key, f) => p.querySelectorAll(`[data-${key}]`).forEach(b => { b.onclick = () => f(b.dataset[key]); });
+const CSS = `
+.dp-game .dp-shelves{display:grid;gap:8px;margin:10px 0 16px}
+.dp-game .dp-shelf{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 12px;background:#fffaf0;text-align:left;box-shadow:inset 0 0 0 2px var(--line);font-size:15px}
+.dp-game .dp-shelf b{font-weight:800;line-height:1.25}.dp-game .dp-shelf span{flex:none;color:var(--soft);font-size:14px}
+.dp-game .dp-shelf.dp-done{background:#d8f5e4;box-shadow:inset 0 0 0 2px var(--teal)}
+@media(hover:hover){.dp-game .dp-shelf:hover{background:#fff;box-shadow:inset 0 0 0 2px var(--dark)}}
+.dp-game .dp-read{font-size:16px;line-height:1.5}.dp-game .dp-read h2{margin-bottom:8px}.dp-game .dp-read h3{margin:18px 0 4px}.dp-game .dp-read p{margin:0 0 11px}.dp-game .dp-read .dp-from{margin:0 0 2px;color:var(--soft);font-size:14px;font-weight:800}
+.dp-game .dp-read :is(ul,ol){margin:0 0 11px;padding-left:20px}
+.dp-game .dp-read table{display:block;overflow-x:auto;margin:12px 0 16px;border-collapse:collapse;font-size:14px;line-height:1.35}.dp-game .dp-read caption{padding-bottom:5px;text-align:left;font-weight:800;color:var(--plum)}
+.dp-game .dp-read :is(th,td){padding:6px 7px;border:2px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:break-word;hyphens:auto}.dp-game .dp-read th{background:var(--paper2)}
+`;
+function shelves(page, { shelves: all, back, onOpen, onBack, ...now }) {
+const rows = near => all.filter(s => s.near === near).map(s => line(`data-unit="${esc(s.id)}"`, s.name, s.read ? 'Read for tonight' : count(s.n, 'section'), s.read ? 'dp-done' : '')).join(''), near = rows(true), far = rows(false);
+const p = page.sheet(`<div class="dp-body"><h2>The library</h2><p class="dp-lead">${esc(worth(now))}</p>${near ? `<h3>Gumwood asks about</h3><div class="dp-shelves">${near}</div>` : ''}${far ? `<h3>${near ? 'Everything else' : 'Your notes'}</h3><div class="dp-shelves">${far}</div>` : ''}</div>${foot(plain('toBack', back))}`, 'The library');
+each(p, 'unit', onOpen); page.$('toBack').onclick = onBack;
+}
+function unit(page, { name, list, onRead, onBack }) {
+const p = page.sheet(`<div class="dp-body"><h2>${esc(name)}</h2><p class="dp-lead">Which section?</p><div class="dp-shelves">${list.map((s, i) => line(`data-sec="${i}"`, s.title, count(s.minutes, 'minute'))).join('')}</div></div>${foot(plain('toBack', 'Back to the shelves'))}`, name);
+each(p, 'sec', i => onRead(+i)); page.$('toBack').onclick = onBack;
+}
+function read(page, { name, section, counts, onDone, onBack }) {
+page.sheet(`<div class="dp-body dp-read"><p class="dp-from">${esc(name)}</p><h2>${esc(section.title)}</h2>${section.html}<div class="dp-foot dp-inline"><button type="button" class="dp-go" id="dp-readIt">${counts ? 'I’ve read it' : 'Close the book'}</button></div></div>${foot(plain('toBack', 'Pick another'))}`, section.title);
+page.$('readIt').onclick = onDone; page.$('toBack').onclick = onBack;
+}
+module.exports = { shelves, unit, read, CSS };
+});
+/* ---- ui/decorate.js ---- */
+def("ui/decorate.js", function(module, require){
+'use strict';
+const { esc, tabs } = require("ui/kit.js");
+const CSS = `
+.dp-game .dp-goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px;margin:12px 3px 8px}
+.dp-game .dp-goods button{display:grid;align-content:start;justify-items:center;gap:2px;padding:6px 6px 9px;border:0;background:#fffaf0;color:var(--ink);text-align:center;cursor:pointer;--c:var(--line);box-shadow:-3px 0 0 var(--c),3px 0 0 var(--c),0 -3px 0 var(--c),0 3px 0 var(--c)}
+@media(hover:hover){.dp-game .dp-goods button:not(:disabled):hover{--c:var(--dark);background:#fff}}
+.dp-game .dp-goods :disabled{cursor:default}.dp-game .dp-goods .dp-got{--c:var(--teal);background:#d8f5e4}
+.dp-game .dp-shot{width:100%;height:92px;margin-bottom:5px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(#8f6f74 0 62%,#6e4d56 62%);box-shadow:inset 0 0 0 3px rgba(255,225,170,.28)}
+.dp-game .dp-shot img{zoom:2;image-rendering:pixelated;display:block}.dp-game .dp-shot:is(.dp-paper,.dp-floor) img{zoom:1;width:100%;height:92px;object-fit:cover}.dp-game .dp-shot.dp-floor img{object-fit:contain}
+.dp-game .dp-goods b{font:400 22px/1 var(--pix);color:var(--plum)}.dp-game .dp-goods small{font:700 14px/1.2 var(--read);color:var(--soft)}.dp-game .dp-goods em{font:400 26px/1 var(--pix);color:var(--teal)}.dp-game .dp-goods .dp-poor em{color:#80604f}
+`;
+const dollars = n => '$' + n.toLocaleString('en-US');
+const inside = s => [...s.things.map(([id, name, price, , , , most]) => ({ id, name, price, most, part: 'things' })), ...['paper', 'floor'].map(part => ({ id: s[part][0], name: s[part][1], price: s[part][2], most: 1, part }))];
+function shop(page, sets, { save, still, lost, text, at, to, onSet, onBuy, onRooms, onPeople, onBack }) {
+const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong id="dp-purse"></strong></div>${tabs(1)}${text ? `<p class="dp-new"><b>New</b>${esc(text)}</p>` : '<p class="dp-lead">Just for looks. Put it anywhere, and move it whenever you like.</p>'}
+${sets ? `<div class="dp-sets" role="group" aria-label="Sets">${Object.keys(sets).map(k => `<button type="button" data-set="${k}">${esc(sets[k].name)}</button>`).join('')}</div><h3 id="dp-setName" tabindex="-1"></h3><div class="dp-goods"></div>` : `<p class="dp-lead" role="status">${lost ? 'The catalog didn’t arrive. Check your connection and open this again.' : 'Getting the catalog…'}</p>`}</div>
+<div class="dp-foot"><button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button></div>`, 'Decorations');
+page.$('toPrac').onclick = onBack; page.$('side0').onclick = onRooms; page.$('side2').onclick = onPeople; page.$('purse').textContent = dollars(save.money); if (!sets) return;
+const goods = save.goods, set = p.querySelector('.dp-goods');
+function show(k) {
+const l = inside(sets[k]), got = l.filter(t => goods[t.id]).length; p.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === k)); page.$('setName').textContent = `${sets[k].name}: ${got === l.length ? 'all 12' : `${got} of ${l.length}`}`;
+set.innerHTML = l.map(t => { const n = goods[t.id] || 0, all = n >= t.most, roll = t.part !== 'things', ok = roll && all || !all && save.money >= t.price;
+return `<button type="button" class="${all ? 'dp-got' : ok ? '' : 'dp-poor'}" data-good="${t.id}" ${ok ? '' : 'disabled'}><span class="dp-shot dp-${t.part}"><img src="${still('d_' + t.id)}" alt=""></span><b>${esc(t.name)}</b><small>${roll ? all ? 'Yours. Pick rooms' : t.part === 'paper' ? 'Wallpaper' : 'Floor' : n ? `${n} of ${t.most} yours` : t.most > 1 ? `Up to ${t.most}` : 'One of a kind'}</small>${all ? '' : `<em>${dollars(t.price)}</em>`}</button>`; }).join('');
+set.querySelectorAll('[data-good]').forEach((b, i) => { b.onclick = () => onBuy(k, l[i]); });
+}
+p.querySelectorAll('[data-set]').forEach(b => { b.onclick = () => { onSet(b.dataset.set); show(b.dataset.set); b.scrollIntoView({ block: 'nearest', inline: 'center' }); }; }); show(at);
+const b = to && p.querySelector(`[data-good="${to}"]`); if (b) { b.scrollIntoView({ block: 'center' }); if (!b.disabled) b.focus({ preventScroll: true }); }
+p.querySelector(`[data-set="${at}"]`).scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+module.exports = { shop, CSS };
+});
+/* ---- ui/rooms.js ---- */
+def("ui/rooms.js", function(module, require){
+'use strict';
+const { esc, tabs } = require("ui/kit.js"), { foot, plain, lesson, twice, each } = require("ui/screens.js"), ROOMS = require("data/rooms.js");
+function rooms(page, art, save, { text, at, onBuild, onErase, onDecor, onPeople, onBack }) {
+const on = save.levels, ids = Object.keys(ROOMS), fresh = ids.filter(k => !on[k]), more = ids.filter(k => on[k] && on[k] < 3), done = ids.filter(k => on[k] > 2), can = [...fresh, ...more].some(k => save.money >= save.next(k).cost);
+const line = !fresh.length && !more.length ? 'Every room, as good as it gets. People come from three towns over.' : !fresh.length ? 'Every room is open. They could all be better.' : save.rooms.length ? 'Word is getting around. What’s next?' : can ? 'One chair, one cat, and room on the lawn for twelve more. You can afford your first one.' : 'One chair, one cat, and room on the lawn for twelve more. Clear a pocket to afford your first one.';
+const one = k => { const n = save.next(k), l = on[k] || 0, ok = n && save.money >= n.cost; return `<button type="button" class="dp-big ${!n ? 'dp-built' : ok ? '' : 'dp-poor'}" data-room="${k}" ${ok ? '' : 'disabled'}><div class="dp-pic dp-room"><img src="${art(k, n ? n.to : 3)}" alt=""></div><div><b>${esc(ROOMS[k].name)}</b>${n && l ? `<em>Level ${n.to}</em>` : ''}<span>${esc(ROOMS[k].text[n ? n.to - 1 : 2])}</span></div><div class="dp-price">${n ? '$' + n.cost.toLocaleString('en-US') : 'Finished'}</div></button>`; };
+const part = (t, l) => l.length ? `${t ? `<h3>${t}</h3>` : ''}<div class="dp-cards3">${l.map(one).join('')}</div>` : '';
+const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong>$${save.money.toLocaleString('en-US')}</strong></div>${tabs(0)}<p class="dp-lead">${line}</p>${lesson(text)}
+${part('', fresh)}${part('Make one better', more)}${part('Finished', done)}<div class="dp-foot dp-inline">${plain('erase', 'Start over from nothing')}</div></div>
+${foot(plain('toPrac', 'Back to the practice'))}`, 'Build');
+each(p, 'room', k => onBuild(k, save.next(k).to)); page.$('toPrac').onclick = onBack; page.$('side1').onclick = onDecor; page.$('side2').onclick = onPeople; twice(page.$('erase'), 'Tap again to erase your money, rooms and finds. Your answers stay.', onErase);
+const b = at && p.querySelector(`[data-room="${at}"]`); if (b) { b.scrollIntoView({ block: 'center' }); if (!b.disabled) b.focus({ preventScroll: true }); }
+}
+module.exports = rooms;
+});
 /* ---- world/weather.js ---- */
 def("world/weather.js", function(module, require){
 'use strict';
@@ -218,9 +558,9 @@ module.exports = { weather, LOOKS };
 /* ---- more.js ---- */
 def("more.js", function(module, require){
 'use strict';
-const paper = require("rules/molar.js"), molar = require("ui/molar.js"), notice = require("ui/notice.js"), packing = require("ui/pack.js"), { wear, face } = require("world/wear.js"), { weather } = require("world/weather.js");
-{ const s = document.createElement('style'); s.textContent = molar.CSS + packing.CSS; document.head.append(s); }
-module.exports = { issue: paper.issue, print: molar.print, notice, packing, wear, face, weather };
+const paper = require("rules/molar.js"), molar = require("ui/molar.js"), notice = require("ui/notice.js"), packing = require("ui/pack.js"), board = require("ui/board.js"), books = require("ui/library.js"), decorate = require("ui/decorate.js"), rooms = require("ui/rooms.js"), { wear, face } = require("world/wear.js"), { weather } = require("world/weather.js");
+{ const s = document.createElement('style'); s.textContent = molar.CSS + packing.CSS + board.CSS + books.CSS + decorate.CSS; document.head.append(s); }
+module.exports = { issue: paper.issue, print: molar.print, notice, packing, board, books, rooms, shop: decorate.shop, wear, face, weather };
 });
 window.BoardsPocketMore = require("more.js");
 })();
