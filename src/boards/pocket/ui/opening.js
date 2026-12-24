@@ -129,7 +129,13 @@ module.exports = function opening(g) {
   function hung() { things.leave(); things.refresh(); W.rest(); mark(33); step(); }
   /* the one thing to tap: over a place in the practice, wherever that is on the page */
   function light(id, html, label, at, f) { const b = document.createElement('button'); b.type = 'button'; b.id = 'dp-' + id; b.className = 'dp-hot1'; b.setAttribute('aria-label', label); b.innerHTML = html; box.append(b); hot = { b, at }; b.onclick = () => { sound.start(); f(b); }; follow(); b.focus({ preventScroll: true }); }
-  function follow() { if (!hot) return; const [x, y] = W.onPage(hot.at), { b } = hot, w = b.offsetWidth / 2, h = b.offsetHeight; b.style.transform = `translate(${Math.round(Math.max(8, Math.min(el.clientWidth - 8 - w * 2, x - w)))}px,${Math.round(Math.max(8, Math.min(el.clientHeight - 8 - h, y - h)))}px)`; }
+  /* where the thing to tap is now, but never off the screen or under the game's own buttons (top right, or bottom left on a phone held sideways) while the camera moves */
+  function follow() {
+    if (!hot) return; const at = W.onPage(hot.at), { b } = hot, w = b.offsetWidth, h = b.offsetHeight, o = el.getBoundingClientRect(), t = el.querySelector('#dp-tools').getBoundingClientRect(), top = t.top - o.top, end = t.bottom - o.top;
+    const x = Math.max(8, Math.min(el.clientWidth - 8 - w, at[0] - w / 2)); let y = Math.max(8, Math.min(el.clientHeight - 8 - h, at[1] - h));
+    if (x + w + 8 > t.left - o.left && x < t.right - o.left + 8 && y + h + 8 > top && y < end + 8) y = top < el.clientHeight / 2 ? end + 8 : top - 8 - h;
+    b.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  }
   function sign() {
     W.closer([60, 6, 200], 1.6); sheet(words(STEPS.sign), '', 'The sign'); light('sign', '<b class="dp-sign">Closed</b>', 'Turn the sign to Open', [68, 8, 226], async b => {
       if (far() > 33) return; mark(34); sound.play('door'); sound.play('built', 0, .3); const s = b.firstChild; s.textContent = 'Open'; s.classList.add('dp-yes'); b.setAttribute('aria-label', 'Open'); page.say('The sign says Open.'); $('panel').hidden = true; page.layout(); const n = turn; await W.wait(900); if (n !== turn) return; hot = null; b.remove();
