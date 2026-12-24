@@ -1,4 +1,4 @@
-/* Plays the game's sound: a score in layers that listens to what's going on, effects out of two packs, and the air of a place
+/* Plays the game's sound: a score in layers that listens to what's going on, effects out of the packs, and the air of a place
    (docs/boards/game/ART_AND_SOUND.md, "Fresh, and listening to you"). files.js says where it all is and list.json, fetched with the first
    sound, what there is; tools/pocket/music/ makes both. Nothing is downloaded while sound is off, and a file that doesn't come is a quiet
    moment, never a stop: nothing in here can throw into the game.
@@ -17,7 +17,7 @@ const PLACES = ['camp', 'peddler', 'encounter'], UNDER = .35;      // UNDER: how
 /* in the key of whatever is playing */
 const TUNED = new Set(['right', 'built', 'heal', 'friend', 'bloom', 'pay', 'cleared', 'bosscleared', 'numb', 'set', 'shield', 'chord']), STEPS = [0, 2, 4, 7, 9, 12, 14, 16, 19];
 /* the big ones, and how long the music stands back for them, in seconds */
-const BIG = { crit: .5, beam: .9, slam: .5, chomp: .4, grumpy: 1.7, calculusroar: 1, gingiroar: .7, fusoroar: .7, treproar: .6, built: 1.1, friend: 1.4, cleared: 2, bosscleared: 3.8, lose: 2.2, pay: 1.2 };
+const BIG = { crit: .5, beam: .9, slam: .5, chomp: .4, grumpy: 1.7, calculusroar: 1, gingiroar: .7, fusoroar: .7, treproar: .6, mutansroar: .6, lactoroar: .7, gremlinroar: .6, whitespotroar: .8, cavityroar: 1.1, built: 1.1, friend: 1.4, cleared: 2, bosscleared: 3.8, lose: 2.2, pay: 1.2 };
 
 module.exports = function player({ on = true, music = 1, effects = 1, list } = {}) {
   const base = window.DP_SOUND || (up ? AT : ''), AC = window.AudioContext || window.webkitAudioContext, here = !!(base && AC && window.fetch);
@@ -160,7 +160,8 @@ module.exports = function player({ on = true, music = 1, effects = 1, list } = {
     return l;
   }
   function airNow() {
-    if (!live() || !F || (air ? air.id : null) === airId) return; if (air) air.stop(); air = airId && F.airs['air-' + airId] ? Loop(airId, 1, .8) : null;
+    if (!live() || !F) return; const healed = airId + st.grown, id = F.airs['air-' + healed] ? healed : airId; if (F.cues['fx-' + airId]) pack('fx-' + airId);      // a region's own effects come with its air, and its air can change as it heals
+    if ((air ? air.id : null) === id) return; if (air) air.stop(); air = id && F.airs['air-' + id] ? Loop(id, 1, .8) : null;
   }
   /* what's outside, over it: one loop each for the rain, the wind, the birds and the crickets, fetched when there's something of it to hear */
   function outNow() {

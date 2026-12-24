@@ -277,11 +277,11 @@ function skip() { if (on !== 'film') return; sound.play('tap'); if (beat < last(
 function over() { turn++; if (!seen1) mark(1); const f = then; then = null; f(); }
 const out = () => { set(null); film = null; g.inside(false); g.home(); };
 function watch() { play(0, out, true); }
-async function staged(r) {
-try { await Promise.all([fetched(), W.region('gumwood'), W.people(), Promise.race([W.rooms(), W.wait(4000)]).catch(() => { /* the first two rooms are here */ })]); } catch (e) { return false; } if (!el.isConnected) return false;
+async function staged(r, region) {
+sound.grown(3); sound.air(region); try { await Promise.all([fetched(), g.fetched(region), W.people(), Promise.race([W.rooms(), W.wait(4000)]).catch(() => { /* the first two rooms are here */ })]); } catch (e) { return false; } if (!el.isConnected) return false;
 g.hour({ hour: EVENING[W.sky.s.name] + 1.4 }); W.showRooms(save.levels, { waiting: [], chair: null }); things.refresh(); roll = r; reel(); const seen = await new Promise(f => play(0, () => f(true), true)); roll = MINE; film = null; g.hour(null); on = null; box.innerHTML = ''; el.classList.remove('dp-intro', 'dp-film1'); return seen;
 }
-const again1 = async r => { if (await staged(r)) out(); };
+const again1 = async (r, region) => { if (await staged(r, region)) out(); };
 const fixed = () => far() > 31 ? 31 : Math.max(0, Math.floor(far()) - 1), left = () => FIX.reduce((n, f, i) => fixed() >> i & 1 ? n : n + f.cost, 0);
 function rooms() { const off = i => !(fixed() >> i & 1), both = [off(1) && 1, off(2) && 2, off(0) && 3, off(2) && 4, off(3) && 9].filter(Boolean); W.wreck(fixed() === 31 ? {} : { op: off(4) ? [0, ...both] : both, wait: off(2) ? [0, ...both] : both }, true); }
 const floor = more => ({ waiting: [], chair: null, staff: far() > 33 ? ['rosa'] : [], regulars: [], ...more });

@@ -78,7 +78,7 @@ module.exports = async function open(o) {
     w.E.sent(now); for (const f of ticks) f();
   }
 
-  const B = burrow(w), K = clinic(w); w.sky = K.sky; w.gum = B.gum; w.practice = K.drawPractice;      // the last two are for a film (ending.js)
+  const B = burrow(w), K = clinic(w); w.sky = K.sky; w.land = B.land; w.practice = K.drawPractice;      // the last two are for a film (ending.js)
   /* the season's own sheet, and the yard's: only the one it is. Without them the practice is still there, on a plain lawn */
   let dressing = null, glance = 0;
   function season() { const n = K.sky().s.name; if (dressing !== n) { dressing = n; w.E.use(n); } return Promise.all(['yard', n].map(x => w.E.load(x))).then(() => { if (dressing === n) w.E.use(n); }, () => { dressing = null; }); }

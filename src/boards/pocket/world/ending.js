@@ -43,7 +43,7 @@ const gumwood = {
     const bowl = (x, y, z) => { const [a, b] = look(x, y, z), at = (dx, dy, hw, hh, c, n) => E.fx(0, Math.round(X(a)) + dx, Math.round(Y(b)) - dy, 900 + n, hw, hh, 0, 0, c, 1, false); at(0, 3, 5, .5, [.8, .86, .92], 1); at(0, 2, 5, .5, [.46, .6, .76], 1); at(0, 1, 4, .5, [.38, .5, .68], 1); at(0, 0, 3, .5, [.3, .4, .58], 1); at(0, 3, 3.5, .5, [.36, .2, .2], 2); at(-4, 4, .5, 1, [1, .62, .28], 3); at(3, 4, .5, 1.5, [1, .7, .36], 3); at(4, 5, 1, .5, [.95, .55, .22], 3); };
     return {
       raft(t, i) {
-        w.raft = null; w.gum.reset(); w.gum.well(3, 24); w.gum.draw({ X, Y, dt: k.still ? 0 : 1 / 60, heal: 0, fl: flick }); put('pool', k.still ? 0 : Math.floor(w.time * 3) % 4, 66, -14, 76);
+        w.raft = null; const gum = w.land('gumwood'); gum.reset(); gum.well(3, 24); gum.draw({ X, Y, dt: k.still ? 0 : 1 / 60, heal: 0, fl: flick }); put('pool', k.still ? 0 : Math.floor(w.time * 3) % 4, 66, -14, 76);
         const wave = i === 2 && t > 1.7; crew(60, -11, 80, 1, i === 2 && t < 1.8 ? 'redcomplex' : null); k.timmy(wave ? 'timC' : 'timA', wave ? 13 + (k.still ? 1 : Math.floor(t * 7) % 4) : k.still ? 0 : Math.floor(t * 5) % 3, -54, 0, 84); light(-38, 46, 96, 120, .3, [1.25, 1.1, .85], .04);
         const to = i === 2 ? ease(0, 1, t) : 0; return { who: i ? lerp(-54, 60, to) : lerp(-40, 60, ease(.4, 2.6, t)), cam: [i ? lerp(-30, 34, to) : lerp(20, 34, ease(0, 3, t)), 50, i ? 164 : lerp(204, 168, ease(0, 3, t))], env: BELOW };
       },
@@ -80,4 +80,36 @@ const gumwood = {
     };
   },
 };
-module.exports = { gumwood };
+/* ---------- Enamel Heights: the mine stops, Dot's last visit, the street, the drawer, and somebody's footprints ---------- */
+const SHIFT = [['cavity', 62, 0], ['whitespot', 92, 1], ['mutans', 118, 3], ['lacto', 142, 2], ['gremlin', 166, 1]], PIT = [20, 24], NIGHTSHIFT = [1.35, .9, 1.1];
+const enamel = {
+  song: 'story', heard: { mine: null, lamp: 'uneasy', chair: 'funny', street: 'sad', desk: 'sad', prints: null }, air: { mine: 'enamel', lamp: 'enamel', chair: 'practice', street: 'wind', desk: 'practice', prints: 'enamel' },
+  turns: { mine: ['burrow', 'enamel', 'opening'], lamp: ['burrow', 'enamel', 'opening'], chair: ['rooms', 'people', 'decor'], street: ['enamel', 'opening'], desk: ['rooms', 'people', 'decor'], prints: ['burrow', 'enamel', 'opening'] }, wide: { mine: 250, lamp: 250, prints: 250 },
+  beats: [
+    { s: 'mine', ms: 3600, fx: [[.7, 'crunch'], [1.3, 'crunch'], [1.9, 'crunch']], alt: 'Enamel Heights at night, with clean snow and green light in the sky. The wheel over the mine is still turning. Five small germs have come out, one behind the other. Timmy is waiting for them.' },
+    { s: 'mine', who: 'Timmy', say: 'So who’s been running it?', ms: 3200 },
+    { s: 'mine', who: 'All five', say: 'We never saw anyone. We heard humming.', ms: 4200 },
+    { s: 'lamp', ms: 5600, still: 4.4, fx: [[.2, 'wheel']], alt: 'The wheel goes round once more, and stops. In the way into the mine a lamp is still lit, hung very low.' },
+    said('enamel', 0, 5000, { alt: 'The practice, in the evening. Dot is in the chair, and Timmy is beside her.' }), said('enamel', 1, 4700), said('enamel', 2, 5000),
+    { ...said('enamel', 4, 5200), s: 'street', alt: 'The street by the harbor, late. Dot has stopped on her way home, and looks back.' },
+    { s: 'desk', ms: 4800, still: 4, alt: 'The front desk. Rosa looks at a drawer, and doesn’t say anything.' },
+    { s: 'prints', ms: 6600, still: 5.8, fx: [[.5, 'crunch'], [1.3, 'crunch'], [2.1, 'crunch'], [2.9, 'crunch'], [3.7, 'crunch']], alt: 'Outside the mine, very small footprints go away along the rails. A long way off, somebody is carrying a light.' },
+  ],
+  sets(k) {
+    const { w, E, put, light, shade, X, Y, ease, rnd, idle, NIGHT, WARM } = k, flick = i => 1 + (k.still ? 0 : .07 * Math.sin(w.time * 9 + i * 7) * Math.sin(w.time * 5.3 + i * 3));
+    const hill = () => { const at = w.land('enamel'); at.reset(); at.well(3); at.draw({ X, Y, dt: k.still ? 0 : 1 / 60, heal: 0, fl: flick }); return at.env({ ...NIGHT, ray: [0, 0, 0, 0] }, 1, false); };
+    const small = ([id, x, p], dx, f, up = 0) => { const L = looks.of(id); put(L.small, f, x + dx, 1 + up, 40 + p * 3, { map: L.map, bias: .06 }); shade(x + dx, 1, 40 + p * 3, 11, up); };
+    return {
+      mine(t, i) {
+        const env = hill(); SHIFT.forEach((g, n) => { const from = 150 + n * 6, k1 = i ? 1 : ease(n * .25, 2.2 + n * .3, t, 'lin'), hop = i === 2 && t > .3 && t < 2.6 && !k.still ? Math.abs(Math.sin(t * 7 + n * 1.3)) * 3 : 0; small(g, lerp(from, 0, k1), k.still ? 0 : Math.floor(t * (k1 < 1 ? 8 : 2.4) + n) % 4, hop); });
+        k.timmy('timA', k.still ? 0 : Math.floor(t * 5) % 3, -28, 0, 60); light(-12, 46, 80, 120, .3, [1.25, 1.1, .85], .04); return { who: i === 1 ? -4 : 60, cam: [lerp(30, 42, i ? 1 : ease(0, 3, t)), 62, i ? 178 : lerp(236, 178, ease(0, 3.2, t))], env };
+      },
+      lamp(t) { const env = hill(); return { who: PIT[0], cam: [PIT[0], lerp(74, 34, ease(1.8, 4.2, t)), lerp(150, 84, ease(1.8, 4.2, t))], env }; },
+      chair() { return { cam: [0, 60, 200], env: NIGHT }; },
+      street() { put('dot', 8, 0, 20, 60); return { cam: [0, 60, 150], env: NIGHT }; },
+      desk() { return { cam: [0, 60, 200], env: NIGHT }; },
+      prints(t) { const env = hill(); void t; return { cam: [-60, 50, 170], env }; },
+    };
+  },
+};
+module.exports = { gumwood, enamel };

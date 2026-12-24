@@ -84,8 +84,8 @@ const STORY = {
       [D, 'lost', 'How deep does it go?', 'uneasy'],
       [YOU, 'calm', 'Through the enamel and into the dentin. It hasn’t reached the nerve. Tonight we stop it.'],
     ], after: [
-      [D, 'glad', 'I’ve had cold water. I’ve had the cold spoon. I stood in the street with my mouth open.'],
-      [YOU, 'calm', 'It’s filled, and most of that tooth is still yours. Keep the sweet things to mealtimes.'],
+      [D, 'glad', 'Cold water. Cold spoon. I stood in the street with my mouth open.'],
+      [YOU, 'calm', 'It’s filled, and it’s still yours. Keep sweet things to mealtimes.'],
       [D, 'laughing', 'So I’m to have pudding. I’ll tell everyone a dentist said so.', 'funny'],
       [null, 'lost', 'Timmy says the mine has stopped. Somebody left a lamp lit down there, hung very low.', 'uneasy'],
       [D, 'away', 'That post. If it ever does turn up, it’d smell of bread.', 'sad'],
