@@ -102,14 +102,14 @@ test('no two sheets have a sprite by the same name, or the wrong one is drawn; t
   eq(keys(where).filter(n => where[n].length > 1 && !where[n].every(k => seasons.includes(k))), []);
 });
 test('every room has a place of its own, a picture for each level, and a way in from the waiting room', () => {
-  const { ROOM, way } = require(path.join(root, 'src/boards/pocket/world/plan.js')), frames = s => (DRAWN[s] || { f: [] }).f.length, inside = (id, x, z) => ok(x >= 0 && x <= 84 && z >= 0 && z <= 84, `${id}: ${x}, ${z}`);
+  const { ROOM, SIZE, HUB, way } = require(path.join(root, 'src/boards/pocket/world/plan.js')), frames = s => (DRAWN[s] || { f: [] }).f.length, inside = (id, x, z) => ok(x >= 0 && x <= SIZE && z >= 0 && z <= SIZE, `${id}: ${x}, ${z}`);
   eq(keys(ROOM).sort(), keys(ROOMS).sort()); eq(new Set(keys(ROOM).map(id => ROOM[id].cell.join())).size, 14); ok(!keys(ROOM).some(id => ROOM[id].cell.join() === '0,2'), 'the front path stays clear'); eq(frames('plot'), 4, 'four kinds of nothing much, where a room could stand');
   for (const id of keys(ROOM)) {
     const r = ROOM[id], own = ROOMS[id].own; ok(r.more ? frames(r.art) >= 1 && frames(r.more) === 2 : frames(r.art) === 3, `${id} has a picture for each level`); ok(r.cell[0] < 5 && r.cell[1] < 3);
-    inside(id, ...r.hub); ok(r.lamps.length > 1 && r.lamps.every(l => l.length > 6 && l[5].length === 3 && (l[7] || 1) <= 3), `${id}'s lamps`); for (const [who, x, z, set, dir] of r.staff || []) { inside(id, x, z); ok(dir >= 0 && dir < 4 && frames(who), `${id}: ${who}`); ok(['work', 'sit', 'idle', 'wave'].includes(set), `${id}: ${set}`); }
+    ok(r.lamps.length > 1 && r.lamps.every(l => l.length > 6 && l[5].length === 3 && (l[7] || 1) <= 3), `${id}'s lamps`); for (const [who, x, z, set, dir] of r.staff || []) { inside(id, x, z); ok(dir >= 0 && dir < 4 && frames(who), `${id}: ${who}`); ok(['work', 'sit', 'idle', 'wave'].includes(set), `${id}: ${set}`); }
     if (r.visit) { inside(id, r.visit.x, r.visit.z); ok(r.visit.ms[0] < r.visit.ms[1]); }
     // whatever was built first, there's a way in or nobody goes: never a point off the map, and never one through a plot
-    for (const stands of [() => true, x => ROOMS[x].own || x === id, x => ROOMS[x].own || x === id || ROOM[x].cell[1] === 1]) { const w = id === 'wait' ? [] : way('wait', id, stands); if (!w) continue; for (const [x, z] of w) { const over = keys(ROOM).find(k => x >= ROOM[k].x && x < ROOM[k].x + 84 && z >= ROOM[k].z && z < ROOM[k].z + 84); ok(over && stands(over), `to ${id} through ${over} at ${x}, ${z}`); } if (w.length) eq(w.at(-1), [r.x + r.hub[0], r.z + r.hub[1]]); }
+    for (const stands of [() => true, x => ROOMS[x].own || x === id, x => ROOMS[x].own || x === id || ROOM[x].cell[1] === 1]) { const w = id === 'wait' ? [] : way('wait', id, stands); if (!w) continue; for (const [x, z] of w) { const over = keys(ROOM).find(k => x >= ROOM[k].x && x < ROOM[k].x + SIZE && z >= ROOM[k].z && z < ROOM[k].z + SIZE); ok(over && stands(over), `to ${id} through ${over} at ${x}, ${z}`); } if (w.length) eq(w.at(-1), [r.x + HUB[0], r.z + HUB[1]]); }
     if (id !== 'wait') ok(way('wait', id, () => true), `a way to ${id}`);
   }
   eq(way('wait', 'garden', x => ROOMS[x].own || x === 'garden'), null);

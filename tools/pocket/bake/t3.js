@@ -1,6 +1,6 @@
 const Y=Math.PI/4,X=Math.PI/6;const c=(name,def,o)=>({name,def:'#define '+def,src:['clinic.glsl'],yaw:Y,pitch:X,near:420,step:.8,neps:.6,aos:.55,frames:[[0]],z0:-300,z1:340,...o});
 // every room is baked in the same world frame, shifted to its own cell
-const room=(n,d,o)=>c(n,d,{w:128,h:136,ox:62,oy:62,...o});
+const room=(n,d,o)=>c(n,d,{w:168,h:154,ox:82,oy:62,...o});
 // levels: the same frame three times, so what doesn't change between them weighs nothing in the sheet (rooms.glsl)
 const lv=(k,d,o={})=>room(k,d+(o.more?'\n#define MORE\n#define model base1':''),{src:['clinic.glsl','rooms.glsl'],frames:o.more===2?[[2],[3]]:[[1],[2],[3]]});
 const J={op:room('op','OPR'),wait:room('wait','WAIT'),steri:room('steri','STERI'),xray:room('xray','XRAY'),pharm:room('pharm','PHARM'),

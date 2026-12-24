@@ -1,11 +1,11 @@
 /* The jobs for yard.glsl and seasons.glsl: the same camera as the rooms (t3.js), the size each piece needs */
 const Y=Math.PI/4,X=Math.PI/6,c=(name,def,w,h,ox,oy,o={})=>({name,def:'#define '+def,src:['clinic.glsl',...(o.file||['yard.glsl'])],w,h,ox,oy,yaw:Y,pitch:X,near:o.near||150,step:.8,neps:.6,aos:.55,frames:[[0]],...o});
 const J={};
-J.ground2=c('ground2','GROUND2',1060,800,470,240,{near:1100,z0:-900,z1:900,aos:.6});
+J.ground2=c('ground2','GROUND2',1240,890,540,240,{near:1100,z0:-900,z1:900,aos:.6});
 J.pinet=c('pinet','PINET',56,72,28,60,{frames:[[0],[2.1]]});J.oak=c('oak','OAK',68,80,34,66,{step:.7,frames:[[1,0,1],[2.3,0,.86],[4.1,0,1.1]]});J.bare=c('bare','OAK',68,80,34,66,{step:.7,frames:[[1,1,1],[2.3,1,.86],[4.1,1,1.1]]});J.baresnow=c('baresnow','OAK',68,80,34,66,{step:.7,frames:[[1,2,1],[2.3,2,.86],[4.1,2,1.1]]});
 J.bush=c('bush','BUSH',34,28,17,20,{step:.7,frames:[[0],[2.2]]});J.lamp2=c('lamp2','LAMP2',20,56,10,50);J.fence=c('fence','FENCE',56,52,6,18);J.sign=c('sign','SIGN',34,46,17,36);J.mailbox=c('mailbox','MAILBOX',20,28,10,22);
 J.lighth=c('lighth','LIGHTH',64,112,32,90,{near:220});J.boat=c('boat','BOAT',48,64,24,46,{step:.7,frames:[0,1,2,3].flatMap(i=>[[i*1.571,0]]).concat([0,1,2,3].map(i=>[i*1.571,1])),anims:{fish:[0,4],sail:[4,4]}});
-J.snowcap=c('snowcap','SNOWCAP',136,96,64,50,{near:260,z0:-150,z1:150,frames:[[0,1],[1,0],[2,0],[3,0]]});
+J.snowcap=c('snowcap','SNOWCAP',176,116,84,50,{near:260,z0:-150,z1:150,frames:[[0,1],[1,0],[2,0],[3,0]]});
 /* what a season brings: seasons.glsl */
 const v=(name,what,w,h,ox,oy,o={})=>{J[name]=c(name,'WHAT '+what,w,h,ox,oy,{file:['seasons.glsl'],near:90,...o});};
 v('snowman',0,44,56,22,46);v('sled',1,40,30,20,20);v('ice',2,150,96,24,20,{near:200});v('drift',3,64,40,32,24);v('puddle',4,56,34,28,17);v('tulips',5,60,44,10,18);v('sunflowers',6,60,64,10,46);v('parasol',7,60,64,30,48);v('leafpile',8,46,34,23,22);v('pumpkins',9,44,34,22,22);v('leaves',10,72,42,36,21);v('daisies',11,72,42,36,21);

@@ -40,7 +40,7 @@ def cl():return pack('clinic',[(k,k,{'gap':3}) for k in('op','wait','plot')]+[(k
 # the rooms you buy, each at its three levels (the first two rooms' second and third), and what comes off those two when they're put right (rooms.glsl)
 def rooms():return pack('rooms',[(k,j,{'gap':3}) for k,j in[('opx','opL'),('waitx','waitL')]+[(k,k+'L') for k in('steri','xray','pharm')]+[(k,k) for k in('surg','libr','hygi','opr2','dlab','kidr','brkr','terr','gard','wreck')]],1024,bq=14,Q=66)
 # outdoors, and what each season brings (yard.glsl, seasons.glsl): the yard is always there, and one season with it. out0 to outk1: people dressed for it
-def yard():return pack('yard',[('lawn','ground2',{'gap':3,'bq':14})]+[(k,k,{'gap':3}) for k in('pinet','oak','bare','bush','lamp2','fence','sign','mailbox','lighth','boat','brolly','bird')],1060,bq=16,Q=62)
+def yard():return pack('yard',[('lawn','ground2',{'gap':3,'bq':14})]+[(k,k,{'gap':3}) for k in('pinet','oak','bare','bush','lamp2','fence','sign','mailbox','lighth','boat','brolly','bird')],1240,bq=16,Q=62)
 def season(name,rack,*own):return pack(name,[(k,k,{'gap':3}) for k in own]+[('rack','rack',{'gap':3,'only':[rack]})]+([] if name=='spring' else [('out'+k,f'{name}_{n}',{'gap':3}) for k,n in(('0','folk0'),('1','folk1'),('2','folk2'),('k0','kid0'),('k1','kid1'))]),512,bq=16,Q=74)
 def winter():return season('winter',0,'baresnow','snowcap','snowman','sled','ice','drift','leaves','boots','heater','socks','lantern')
 def spring():return season('spring',1,'drift','puddle','tulips','daisies','petals','vase','stand','sash')

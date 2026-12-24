@@ -28,18 +28,18 @@ module.exports = async function open(o) {
 
   /* ---------- the camera ---------- */
   /* how small and how big the practice can be looked at, in page pixels to one of its own: all of it to the harbor, and one patient's face. base: as it opens */
-  const FAR = () => Math.max(W / 760, .62), CLOSE = 4.5; let base = 1;
-  /* the middle of what's built, where it opens */
-  const middle = () => { const r = K.reach(); return [Math.max(28, r.x), Math.max(38, r.y)]; };
+  const FAR = () => Math.max(W / 900, .54), CLOSE = 4.5; let base = 1;
+  /* how close it opens: all that's built, but nobody smaller than this. And where: the middle of it, with lawn to its right while there are only a few rooms, as long as the first ones' left wall is in the picture */
+  const box = () => w.area || { x: 0, y: 0, w: W, h: H }, opens = () => { const a = box(), r = K.reach(); return clamp(Math.min(a.w / Math.max(326, r.w + 34), a.h / Math.max(V.wide ? 232 : 186, r.h + 34)), .95, 3.4); };
+  const middle = () => { const r = K.reach(); return [Math.max(r.x, Math.min(38, r.x + (box().w / opens() - r.w) / 2 - 10)), Math.max(54, r.y)]; };
   function home() { if (mode === 'fight') { V.tx = w.span ? w.span.x : 10; V.ty = 0; } else [V.tx, V.ty] = middle(); V.near = 1; }
   function frameUp(hard) {
-    const a = w.area || { x: 0, y: 0, w: W, h: H }, fight = mode === 'fight';
-    let s = fight ? Math.min(a.w / ((a.w < 500 ? 212 : 238) + (w.span ? w.span.more : 0)), a.h / 156) : Math.min(a.w / Math.max(326, K.reach().w + 34), a.h / Math.max(V.wide ? 232 : 186, K.reach().h + 34));
-    s = clamp(s, fight ? 1.15 : .95, 3.4); if (!fight) { base = s; s = clamp(s * V.near, FAR(), 5); } if (!fight && V.close) s = Math.min(4, s * V.close); s = Math.max(s, W / 760);
+    const a = box(), fight = mode === 'fight';
+    let s = fight ? clamp(Math.min(a.w / ((a.w < 500 ? 212 : 238) + (w.span ? w.span.more : 0)), a.h / 156), 1.15, 3.4) : opens(); if (!fight) { base = s; s = clamp(s * V.near, FAR(), 5); } if (!fight && V.close) s = Math.min(4, s * V.close); s = Math.max(s, W / 900);
     V.ts = s; V.tax = (a.x + a.w / 2) / s; V.tay = fight ? Math.min((a.y + a.h) / s - 17, (a.y + a.h / 2) / s + 66) : (a.y + a.h / 2) / s;
     if (hard) { V.s = V.ts; V.ax = V.tax; V.ay = V.tay; V.x = V.tx; V.y = V.ty; }
   }
-  const lookAt = (x, y, s) => { V.tx = clamp(x, -170, 320); V.ty = clamp(y, -60, clamp(360 - H / s / 2, 60, 240)); };
+  const lookAt = (x, y, s) => { V.tx = clamp(x, -200, 410); V.ty = clamp(y, -60, clamp(430 - H / s / 2, 80, 310)); };
   /* a point in the burrow, in page pixels: where it is now, or (t) where the camera is heading */
   const view = (p, t) => mode === 'fight' ? { x: ((t ? V.tax : V.ax) + p.x - (t ? V.tx : V.x)) * (t ? V.ts : V.s), y: ((t ? V.tay : V.ay) - p.y + (t ? V.ty : V.y)) * (t ? V.ts : V.s) } : { x: 0, y: 0 };
   function resize() {
@@ -88,7 +88,7 @@ module.exports = async function open(o) {
        or gliding to it (a button); and what's there. A tap or a drag ends the look at the street */
     pan(dx, dy) { glance = 0; const s = base * V.near; lookAt(V.tx - dx / s, V.ty - dy / s, s); V.x = V.tx; V.y = V.ty; },
     zoom(k, x, y) {
-      glance = 0; const was = base * V.near, s = clamp(was * k, FAR(), Math.max(CLOSE, base)), a = w.area || { x: 0, y: 0, w: W, h: H }, held = x !== undefined, d = held ? 1 / was - 1 / s : 0; V.near = s / base;
+      glance = 0; const was = base * V.near, s = clamp(was * k, FAR(), Math.max(CLOSE, base)), a = box(), held = x !== undefined, d = held ? 1 / was - 1 / s : 0; V.near = s / base;
       lookAt(V.tx + (held ? x - a.x - a.w / 2 : 0) * d, V.ty + (held ? y - a.y - a.h / 2 : 0) * d, s); if (held || calm) V.snap = true;
     },
     /* back to how it opens. looked: can it come closer, go further, and has it been moved at all? */
