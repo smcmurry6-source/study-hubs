@@ -103,8 +103,8 @@ a sharper alternative to `img-rad-0001`. The original remains available. Opath h
 `img-opath-0002` is still small (374 px; no sharper one found). Images in notes are not supported.
 T-15 writes the About page's `#image-credits` list.
 
-**Gpath Parts A and B complete** (U4, 2026-12-19). All 36 checked, including 11 across three cases.
-Next free ID is `b-gpath-0140`. Keep the [source limits](verify/gpath-notes/review.md) for Sam's sample.
+**Gpath Parts A and B complete** (U4, 2026-12-19). All 36 checked, including 11 across three cases; 14 second questions drafted (`b-gpath-0140` to `b-gpath-0153`), stage 4 not run (prompts in `docs/boards/verify/gpath-second-r1/`).
+Next free ID is `b-gpath-0154`. Keep the [source limits](verify/gpath-notes/review.md) for Sam's sample.
 Keep assay questions in their monitoring contexts. Avoid drug changes, clearance thresholds and
 diagnoses from isolated oral signs. Separate grade from spread and use TNM components without assigning a stage group.
 For coagulation, distinguish factor II (prothrombin) from IIa (thrombin). One excerpt in GHE-4
