@@ -34,6 +34,7 @@ generators and no bought art. Lanterns, the headlamp and hits really light the s
 | Where the boss is fought | the raft and its pool | `raft.glsl`, `world/gumwood.js` |
 | Five people to meet | picker, fairy, a hopeful germ, a locked box, two papillae | `props.glsl`, `PROPS` in `world/burrow.js`, words in `data/scenes.js` |
 | Its person and their three nights | Marlo, 8 faces | `cast.glsl`, `data/story.js` |
+| How its story ends | a film of under a minute, once: the raft, the chair, Rosa's desk, the lighthouse | `world/ending.js` |
 | How it heals | 3 levels, front to back, with flags, lamps, people out walking and a flower where each sore place was | `world/gumwood.js`, ramps in `HEALED` |
 | Its map picture | one tall drawing behind the path | `village.glsl` (`mappic`) |
 
@@ -48,7 +49,8 @@ generators and no bought art. Lanterns, the headlamp and hits really light the s
    there before writing another; every one has anticipation, contact and follow-through.
 5. **The place**, a file like `world/gumwood.js`: what moves, what heals at which level, where it bleeds, where the boss stands.
 6. **People, person, map picture.**
-7. **Look at all of it** (below), then the tests, then the numbers.
+7. **The staged ending** (below), once everything it's made of is drawn.
+8. **Look at all of it** (below), then the tests, then the numbers.
 
 **Healing.** A region's sheet is drawn sore. Its healed version is the same sprites with three ramps swapped (ground, moss, what grows), so it costs nothing to
 download. One level comes for each story night, and the ground heals first, then the houses, then the far layer and ceiling. `best['flowers:<region>']`
@@ -59,6 +61,18 @@ the person; only its name and wording do (a test compares them). Each has one pa
 
 **The story.** Two to six short lines before a story night and after it's won, 110 words at most a scene, always skippable, told once. A scene missed because the game was
 closed is told the next time it opens. Real disease is never the joke.
+
+**A staged ending** (DP-10d). After the third night a region's story ends in a film instead of a talk, made only of pictures the game already has: the region's, the practice's, and the opening's for the sea and the harbor. No new sheet.
+
+- **Words first.** The third night's `after` in `data/story.js` stays the story, and the film takes its lines from there (`said()`), so nothing is written twice and the talk can stand in when the pictures don't come. Lines of its own are for who isn't in the talk: the
+  germs, Rosa. At most 110 words and 60 seconds, with time to read each (`game-story.test.js` counts). Every scene starts with an `alt`, for whoever hears it.
+- **Four places is enough:** what the germs do now, the patient's last visit, one thing at the practice that belongs to the larger story ([OUTLINE.md](OUTLINE.md) says which, a region), and a last picture with no words.
+- **One entry in `world/ending.js`,** whose top says what each part is: the beats, what each scene sounds like, which sheets it's drawn from, and a picture of the seconds since the beat began. Nothing is remembered from one picture to the next, so any moment
+  can be looked at alone, and `still` says which second stands for the beat when motion is off. `w.gum` draws the region, `w.practice(0, { folk, cat })` the practice with only the people you name and its front desk clear, `look(x, y, z)` turns a place there into the camera's.
+- **It comes on by itself:** once the region is in there, `main.js` plays it after the third night and the almanac's Stories page has a button for it. Nothing to add for either.
+- **Look at it moving.** `look.js <dir> ending --size phone,small,side,laptop`, then `--moments 12 --beats 9,11 --size scene` for anything that jumps, falls or is handed over, and once in each season (`--only spring`): the practice puts things on its counters.
+  A phone sees a third of what a laptop does, so give `who` for whoever has to stay in view. What looking caught in Gumwood's: the raft behind the grass, Timmy in front of Rosa, a bowl drawn over the spring flowers, a raft that hardly moved.
+- **For Sam:** `node tools/pocket/sounds.mjs`, then `node tools/pocket/reel.js <out.mp4> --region <region>`, about three minutes. It has its sound, and doesn't stutter however slow the machine is.
 
 **What it may weigh.** 700 KB for everything a region downloads. Gumwood is about 685: 563 for its own sheet and 122 for its layers, which are in a sheet of
 their own (`burrow`). Every sheet is two pictures, which about halves it ([the baker's README](../../../tools/pocket/bake/README.md)). What makes a

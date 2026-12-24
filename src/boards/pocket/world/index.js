@@ -78,7 +78,7 @@ module.exports = async function open(o) {
     w.E.sent(now); for (const f of ticks) f();
   }
 
-  const B = burrow(w), K = clinic(w); w.sky = K.sky;
+  const B = burrow(w), K = clinic(w); w.sky = K.sky; w.gum = B.place; w.practice = K.drawPractice;      // the last two are for a film (ending.js)
   /* the season's own sheet, and the yard's: only the one it is. Without them the practice is still there, on a plain lawn */
   let dressing = null, glance = 0;
   function season() { const n = K.sky().s.name; if (dressing !== n) { dressing = n; w.E.use(n); } return Promise.all(['yard', n].map(x => w.E.load(x))).then(() => { if (dressing === n) w.E.use(n); }, () => { dressing = null; }); }
@@ -118,7 +118,7 @@ module.exports = async function open(o) {
     glance() { if (calm) return; const g = glance = {}, [x, y] = K.street(); V.tx = x; V.ty = y; V.near = 1.25; w.wait(3400).then(() => { if (glance === g && mode !== 'fight') { glance = 0; home(); } }); },
     /* what Timmy has on and who came along (wear.js), and tonight's mood (weather.js): each is given the world, or null. help: whoever came along does its bit */
     wear(f) { w.fit = f && f(w); }, weather(f) { w.air = f && f(w); }, help() { if (w.fit) w.fit.hop(); },
-    /* the opening, in place of both (film.js, from open.js): f makes it. Nothing: it's over, and a scene() comes next */
+    /* the opening, or the end of a region's story, in place of both (film.js, from open.js): f makes it. Nothing: it's over, and a scene() comes next */
     film(f) { mode = 'fight'; w.clearBits(); w.film = null; w.film = f(w); w.E.use('opening'); return w.film; }, sheet(n, s) { w.E.add(n, s); return w.E.load(n); },
     scene(m) { if (m === mode && !w.film) return; if (w.film) { w.film = null; if (w.E.has('decor')) w.E.use('decor'); } mode = m; w.E.use(m === 'fight' ? 'gumwood' : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') season(); w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
     tick(f) { ticks.push(f); }, setSpeed(s) { w.pace = s; },

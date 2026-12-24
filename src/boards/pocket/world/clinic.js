@@ -84,7 +84,8 @@ module.exports = function clinic(w) {
   const HOMES = [[45, 33], [14, 70], [91, 36], [92, 69], [55, 55], [98, 101]], tint = id => { const m = looks.of(id).map; return !m || m[0][0] === M.SLIME ? m : [[M.SLIME, m[0][1]], [M.BELLY, 74], [M.SPOT, 9]]; };
   const PLANK = ['#8a5a3c', '#6b4430', '#a87848'].map(hex);
   const FR = { walk: ['walkF', 'walkB'], idle: ['idleF', 'idleB'], sit: ['sit', 'sit'], work: ['workF', 'workB'], lie: ['lie', 'lie'], wave: ['wave', 'wave'] };
-  function drawPractice(dt) {
+  /* cast: a film's own people, in place of whoever is in: { folk: [{ n, look, x, y, z, set, dir, room }], cat: { x, y, z, set, dir } } */
+  function drawPractice(dt, cast) {
     const X = (x, z) => V.ax - V.x + (x - z) * R2 + V.jx, P = (x, y, z) => { const p = iso(x, y, z); return [V.ax - V.x + p[0] + V.jx, V.ay + V.y + p[1] + V.jy, p[2]]; }, fk = () => 1 + .14 * Math.sin(w.time * 11) * Math.sin(w.time * 7.3) + .05 * Math.sin(w.time * 23); zap = Math.max(0, zap - dt * 2.2);
     const sky = Y.look(), { s } = sky, warmth = 1 - .84 * sky.light, cold = s.name !== 'summer', glass = sky.light < .3 ? null : [[M.BLUEG, sky.gold > .45 ? 98 : 97]], green = Y.greens(), shade = -.05 * sky.light, on = n => w.E.on(n), put = (n, x, y, z, f = 0, o) => { const q = P(x, y, z); w.E.spr(n, f, q[0], q[1], q[2], o); };
     Y.draw(P, dt, IDS.some(id => !ROOM[id].more && (has(id) || rising && rising.id === id)));
@@ -101,13 +102,13 @@ module.exports = function clinic(w) {
     for (const t of placed()) { const b = THINGS[t.kind].lamp; if (!b) continue; const [x, y, z] = t.at, s = t.spot.side, q = P(x + (s === 'l' ? 4 : 0), y + b[0], z + (s === 'b' ? 4 : 0)); lamps.push([9, q[0], q[1], q[2], b[1], b[2] * soft, b[3], b[4] * warmth]); }
     /* the one each room can't do without comes first: there's a most the picture can hold */
     lamps.sort((a, b) => a[0] - b[0]).forEach(l => w.E.light(...l.slice(1)));
-    indoors(put, on, s, sky);
+    indoors(put, on, s, sky, cast);
     if (zap > 0) { const q = P(...zapAt); w.E.light(q[0], q[1], q[2], 90, zap, C.cool, zap * .5); }
     const draw = (n, f, look, k) => { if (!w.E.SPR[n]) n = 'folk0'; const out = f.z > SIZE * 2 && !f.room && n !== 'tims'; if (out && (f.set === 'walk' || f.set === 'idle')) n = Y.dressed(n); const back = f.dir > 1, a = w.E.SPR[n].a[FR[f.wave > w.time && f.set !== 'walk' && f.set !== 'sit' ? 'wave' : f.set][back ? 1 : 0]] || w.E.SPR[n].a.idleF, fps = f.set === 'walk' ? 9 : f.set === 'work' ? 5 : f.set === 'wave' ? 6 : 1.4, g = out ? Y.ground(f.z) : { y: 0, near: 0 }, q = P(f.x, f.y + g.y, f.z), fr = a[0] + Math.floor((w.time + (f.p || 0)) * fps) % a[1]; w.E.spr(n, fr, q[0], q[1], q[2] + g.near + 1.5, { sx: f.dir % 2 && f.set !== 'lie' ? -1 : 1, map: look, bias: .06, flash: k }); if (out) Y.brolly((n, x, z, i, o, y) => put(n, x, y, z, i, o), f, g.y); if (f.set !== 'lie' && f.set !== 'sit') { const s = P(f.x, g.y, f.z); feet.push([f.room ? 1 : 0, s[0], s[1], s[2] + g.near]); } }, feet = [];
-    for (const f of folks) if (f.on && (!f.room || !wrecked[f.room] && !(rising && rising.id === f.room)) && (f.n[0] !== 'k' || on(f.n))) draw(f.n, f, f.look, 0); for (const f of known.all) if (f.on && !wrecked[f.home.room] && !(rising && rising.id === f.home.room) && (f.n[0] !== 'k' || on(f.n))) draw(f.n, f, f.look, 0); for (const g of guests) if (g.on) draw(g.n, g, g.look, 0); draw('tims', PT, null, 0); feet.sort((a, b) => a[0] - b[0]).forEach(f => w.E.shadow(f[1], f[2], f[3], 8));
+    if (cast) cast.folk.forEach(f => draw(f.n, f, f.look, 0)); else { for (const f of folks) if (f.on && (!f.room || !wrecked[f.room] && !(rising && rising.id === f.room)) && (f.n[0] !== 'k' || on(f.n))) draw(f.n, f, f.look, 0); for (const f of known.all) if (f.on && !wrecked[f.home.room] && !(rising && rising.id === f.home.room) && (f.n[0] !== 'k' || on(f.n))) draw(f.n, f, f.look, 0); for (const g of guests) if (g.on) draw(g.n, g, g.look, 0); draw('tims', PT, null, 0); } feet.sort((a, b) => a[0] - b[0]).forEach(f => w.E.shadow(f[1], f[2], f[3], 8));
     if (has('terrarium') && !(rising && rising.id === 'terrarium')) friends.slice(0, levels.terrarium * 2).forEach((id, i) => { const [x, z] = HOMES[i], h = calm ? 0 : Math.max(0, Math.sin(w.time * 3.1 + i * 2.2)) ** 3 * (Math.sin(w.time * .9 + i * 1.7) > 0 ? 5 : 0); put(looks.pal(id), ROOM.terrarium.x + x, h, ROOM.terrarium.z + z, h > 1 ? 2 : Math.floor(w.time * 1.8 + i) % 2, { sx: i % 2 ? .65 : -.65, sy: .65, map: looks.of(id).map, bias: .05 }); });
     stood(P);
-    known.sky(sky); known.drawCat(put); if (!wrecked.wait) known.paper(put); known.notice(put); if (Math.random() < dt / 24 && known.list().includes('floss')) w.sfx('cat');
+    known.sky(sky); known.drawCat(put, cast && cast.cat); if (!wrecked.wait) known.paper(put); known.notice(put); if (!cast && Math.random() < dt / 24 && known.list().includes('floss')) w.sfx('cat');
     if (cold && Math.random() < dt * 3.2) { const q = iso(3, 62, 170); bit({ k: 5, x: q[0], y: -q[1], vx: rand(3, 9), vy: 15, s: 2.2, s1: 7, life: 2.4, c: hex('#aebbe0'), z: 300, a: .55 }); }
     Y.weather(dt, P);
     drawBits(b => V.ax - V.x + b.x + V.jx, b => V.ay + V.y - b.y + V.jy); const m = reach();
@@ -129,11 +130,11 @@ module.exports = function clinic(w) {
     for (const d of held.dots) { const far = Math.hypot(d[0] - held.at[0], d[1] - held.at[1], d[2] - held.at[2]); if (far > 58 || far < 3) continue; const q = P(...d), up = flat ? 0 : 5; const x = Math.round(q[0]), y = Math.round(q[1] - up), a = 1 - far / 62; w.E.fx(0, x, y, q[2] + 12, 2, 1, 0, 0, [.14, .08, .2], .62 * a, false); w.E.fx(0, x, y, q[2] + 12.5, 1, up ? 1 : .5, 0, 0, [1, .95, .7], a, false); }
     const q = thing(P, held, flat ? 4 : 0, 60, { flash: calm ? .22 : .2 + .14 * Math.sin(w.time * 5) }); if (q && flat) w.E.shadow(q[0], q[1], q[2], 7);
   }
-  /* what the season brings inside. The fire is out in summer, and the stockings come down after the holidays */
-  function indoors(put, on, s, sky) {
+  /* what the season brings inside. In a film (cast) the front desk is clear. The fire is out in summer, and the stockings come down after the holidays */
+  function indoors(put, on, s, sky, cast) {
     if (wrecked.wait) return; const t = w.time, has = (n, x, y, z, f, o) => { if (on(n)) put(n, x, y, z, f, o); }; if (s.name !== 'summer') has('fire', 0, 0, 170, Math.floor(t * 8) % 6); if (s.name === 'winter' && s.day < 37) has('socks', 0, 0, 170);
     has('rack', 100, 0, 215); has('boots', 88, 0, 214); has('stand', 88, 0, 214); has('heater', 100, 0, 172);
-    has('vase', 37, 15, 208); has('pumpkin', 37, 15, 208); has('fan', 100, 0, 172, Math.floor(t * 12) % 3); if (sky.light > .3 && sky.wet.rain < .3 && s.turned > .4) { const f = Math.floor(t * 1.2) % 3; has('sash', 0, 20, 42, f); has('sash', 0, 19, 205, f); }
+    if (!cast) { has('vase', 37, 15, 208); has('pumpkin', 37, 15, 208); } has('fan', 100, 0, 172, Math.floor(t * 12) % 3); if (sky.light > .3 && sky.wet.rain < .3 && s.turned > .4) { const f = Math.floor(t * 1.2) % 3; has('sash', 0, 20, 42, f); has('sash', 0, 19, 205, f); }
     if (s.name === 'winter') { const f = 'snowcap'; if (on(f) && (s.turned > .5)) { has(f, 0, 0, 0, 0); has(f, 0, 0, SIZE, 2); has(f, 0, 0, 0, 1, { sx: -1 }); ['steri', 'xray', 'surgery', 'library'].forEach((id, i) => { if (levels[id] && !(rising && rising.id === id)) has(f, ROOM[id].x, 0, 0, 2 + i % 2, { sx: -1 }); }); } }
   }
   /* l: { id: level }. who: { waiting, chair, friends: [germs' ids] }; still: only what has changed, with nobody taken off the floor */

@@ -98,7 +98,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Pan and zoom at the practice, in and out, with buttons to show it's there (Sam, 2026-12-23)
 - [x] The practice starts as a boarded-up wreck, repaired with Timmy's last dollar, and only its two starting rooms are; the rest is lawn, with no markers (Sam, 2026-12-23): both drawn in DP-08b, the wreck in layers; DP-10b plays it (2026-12-24)
 
-- [ ] Gumwood's staged ending, with the real characters and the camera moving ([LORE.md](../../docs/boards/game/LORE.md), "One staged moment"): its own brief since 2026-12-24, DP-10d, with Rosa's drawer and the fur on the soup bowl
+- [x] Gumwood's staged ending, done 2026-12-24, with the real characters and the camera moving ([LORE.md](../../docs/boards/game/LORE.md), "One staged moment"): its own brief since 2026-12-24, DP-10d, with Rosa's drawer and the fur on the soup bowl
 - [x] Five things to tap in each of the two first rooms (LORE.md; DP-10b, 2026-12-24)
 - [ ] Five in each of the other twelve rooms: `practice` in `data/notice.js`, by DP-18
 - [x] The opening's theme arranged to its five scenes ([OPENING.md](../../docs/boards/game/OPENING.md)): done in DP-10c, 2026-12-24
@@ -158,5 +158,7 @@ at the first unticked brief, on `claude/boards-hub`.
   sizes; not on a real phone. The jobs, the keepsakes and every line are the agent's picks.
 - 2026-12-24: **DP-10b done**: the title, the film, the repairs, the first day and ten things to tap in the first two rooms. Measured on a slowed computer, looked at by script at four sizes; not on a real phone, and nobody has listened to it with its sound. Gumwood's staged ending
   was split off as DP-10d, before Sam's week.
+- 2026-12-24: **DP-10d done**: how Marlo's story ends, a film of 58 seconds, with the recipe for the other seven and a tool that records one with its sound. Found on the way: anyone who closed the game before a night's closing scene was stuck on Continue afterward (fixed). Looked at
+  by script at four sizes and in four seasons; not on a real phone. The germs' and Rosa's lines are the agent's writing. **Next is Sam's week of play (the ▲ in BUILD.md).**
 
 ## Outcome

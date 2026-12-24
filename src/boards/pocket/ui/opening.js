@@ -6,10 +6,10 @@
      32 the practice is whole   33 the diploma hangs   34 the sign says Open   35 Marlo has been seen   36 the first day has been explained, or this practice is older than the opening
 
    g is what main.js has: { engine, page, save, sync, sound, world, phase(), to(phase), day, things, plan(), begin(plan, kit), stand(), home(), go() (into the game: whatever comes first), hear(on), inside(is he?),
-     hour(at): another time of day, or nothing for the real one, context() }. at(phase) is asked before every change of phase: true, and the opening takes it from there. key(k): the same for a key */
+     hour(at): another time of day, or nothing for the real one, outside: what's heard from in there, context() }. staged(reel): the end of a region's story (world/ending.js), in the same frame, with the same band. at(phase) is asked before every change of phase: true, and the opening takes it from there. key(k): the same for a key */
 'use strict';
 const { esc } = require('./kit.js'), HELP = require('../data/help.js'), { film: FILM, BEATS, SHEET } = require('../world/film.js'), queue = require('../learn/queue.js'), cases = require('../learn/cases.js'), { STEPS, FIX, SAY, ASKS } = require('../data/firstday.js'), { ROOM } = require('../world/plan.js'), ROOMS = require('../data/rooms.js'), { REGULARS } = require('../data/town.js'), { unitsOf } = require('../data/regions.js');
-const SCENES = [...new Set(BEATS.map(b => b.s))], LAST = BEATS.length - 1, EVENING = { winter: 16.4, spring: 18.7, summer: 19.3, fall: 17.6 };
+const SCENES = [...new Set(BEATS.map(b => b.s))], EVENING = { winter: 16.4, spring: 18.7, summer: 19.3, fall: 17.6 };
 const EDGE = c => `3px 0 0 ${c},-3px 0 0 ${c},0 -3px 0 ${c},3px 3px 0 ${c},-3px 3px 0 ${c},3px 6px 0 ${c},-3px 6px 0 ${c},0 9px 0 ${c},3px 9px 0 ${c},-3px 9px 0 ${c}`;
 const CSS = `
 .dp-game #dp-open{position:absolute;inset:0;z-index:5;pointer-events:none}.dp-game #dp-open>*{pointer-events:auto}
@@ -51,8 +51,8 @@ module.exports = function opening(g) {
   let on = null, film = null, beat = 0, turn = 0, then = null, seen1 = false, hot = null, ready = false;
   const far = () => save.far('open'), mark = n => { if (n > far()) { save.mark('open', n); sync.soon(); } }, wait = (ms, f) => { const n = turn; W.wait(ms).then(() => { if (n === turn && el.isConnected) f(); }); }, any = () => save.fights || save.cases || save.rooms.length || far() > 35, still = W.calm;
   const btn = (id, cls, t) => `<button type="button" class="${cls}" id="dp-${id}">${t}</button>`, tap = (id, f) => { $(id).onclick = e => { e.stopPropagation(); sound.start(); f(); }; };
-  function set(mode, html = '') { on = mode; turn++; hot = null; box.innerHTML = html; el.classList.toggle('dp-intro', mode === 'title' || mode === 'film'); el.classList.toggle('dp-film1', mode === 'film'); if (mode) g.to('opening'); if (mode !== 'step') $('panel').hidden = true; page.layout(); }
-  const fetched = () => W.sheet('opening', SHEET).then(() => { ready = true; }), reel = () => { film = W.film(FILM); W.free({ x: 0, y: 0, w: el.clientWidth, h: el.clientHeight }); }, dip = () => { box.querySelectorAll('.dp-dip').forEach(x => x.remove()); if (!still) { const d = document.createElement('i'); d.className = 'dp-dip'; box.append(d); } };
+  function set(mode, html = '') { on = mode; turn++; hot = null; box.innerHTML = html; el.classList.toggle('dp-intro', mode === 'title' || mode === 'film'); el.classList.toggle('dp-film1', mode === 'film'); if (mode) g.to('opening'); if (mode !== 'step') $('panel').hidden = true; /* the last sheet has a Go on of its own */ if (mode && mode !== 'step') $('panel').innerHTML = ''; page.layout(); }
+  const fetched = () => W.sheet('opening', SHEET).then(() => { ready = true; }), reel = () => { film = W.film(w => FILM(w, roll === MINE ? null : roll)); W.free({ x: 0, y: 0, w: el.clientWidth, h: el.clientHeight }); }, dip = () => { box.querySelectorAll('.dp-dip').forEach(x => x.remove()); if (!still) { const d = document.createElement('i'); d.className = 'dp-dip'; box.append(d); } };
 
   /* ---------- the title ---------- */
   /* nobody has been here: the practice from the street, at dusk. Somebody has: their own, as they left it */
@@ -78,6 +78,10 @@ module.exports = function opening(g) {
   function off() { set(null); sound.song(W.sky.part); g.go(); }
 
   /* ---------- the film ---------- */
+  /* the theme, a scene at a time (tools/pocket/music/moods.py): each cut of the picture is the music's too */
+  const HEARD = { hall: null, empty: 'mail', letter: 'mail', ferry: 'ferry', door: 'door', inside: 'door', desk: 'desk' }, MINE = { beats: BEATS, song: 'opening', heard: HEARD };
+  /* which film is in: the opening, or one that was handed over (staged) */
+  let roll = MINE;
   /* from: which beat. done: what comes after it. A film that can't be fetched is skipped, not waited for */
   async function play(from, done, again) {
     set('film', `<div class="dp-reel" id="dp-reel"></div><div class="dp-band"><p id="dp-line"></p><div>${btn('skip', '', 'Skip')}<button type="button" id="dp-on" aria-label="Go on">▸</button></div></div>`); then = done; seen1 = !!again;
@@ -85,18 +89,24 @@ module.exports = function opening(g) {
   }
   /* the band the words are in: as tall as the longest of them needs, the whole way through, so the picture never jumps */
   function size() { const w = el.clientWidth, h = el.clientHeight, tall = h > w, b = tall ? w < 380 ? 176 : 172 : h < 500 ? 84 : 118; el.style.setProperty('--band', b + 'px'); if (film) film.low = b; }
-  /* the theme, a scene at a time (tools/pocket/music/moods.py): each cut of the picture is the music's too */
-  const HEARD = { hall: null, empty: 'mail', letter: 'mail', ferry: 'ferry', door: 'door', inside: 'door', desk: 'desk' };
   function show(i, cut) {
-    const b = BEATS[i]; turn++; if (cut || BEATS[beat].s !== b.s) { dip(); if (!seen1) mark((SCENES.indexOf(b.s) + 1) / 10); } beat = i; film.go(i);
+    const l = roll.beats, b = l[i]; turn++; if (cut || l[beat].s !== b.s) { dip(); if (roll.air) sound.air(roll.air[b.s], roll.air[b.s] === 'practice' ? g.outside : null); if (!seen1) mark((SCENES.indexOf(b.s) + 1) / 10); } beat = i; film.go(i);
     const p = $('line'), q = p.cloneNode(); q.className = b.who ? '' : 'dp-told'; q.innerHTML = b.say ? `${b.who ? `<b>${esc(b.who)}</b>` : ''}${esc(b.say)}` : ''; p.replaceWith(q); page.say([b.alt, b.who && b.say ? `${b.who}: ${b.say}` : b.say].filter(Boolean).join(' '));
-    sound.song('opening'); sound.mood(HEARD[b.s]); for (const [at, name, k] of b.fx || []) wait(at * 1000, () => sound.play(name, k)); wait(b.ms, next);
+    sound.song(roll.song); sound.mood(roll.heard[b.s]); for (const [at, name, k] of b.fx || []) wait(at * 1000, () => sound.play(name, k)); wait(b.ms, next);
   }
-  function next() { if (on !== 'film') return; if (beat < LAST) show(beat + 1); else over(); }
+  const last = () => roll.beats.length - 1;
+  function next() { if (on !== 'film') return; if (beat < last()) show(beat + 1); else over(); }
   /* once: its last picture. Again: on with it */
-  function skip() { if (on !== 'film') return; sound.play('tap'); if (beat < LAST) { show(LAST, true); turn++; wait(1900, over); } else over(); }
+  function skip() { if (on !== 'film') return; sound.play('tap'); if (beat < last()) { show(last(), true); turn++; wait(1900, over); } else over(); }
   function over() { turn++; if (!seen1) mark(1); const f = then; then = null; f(); }
-  function watch() { play(0, () => { set(null); film = null; g.inside(false); g.home(); }, true); }
+  const out = () => { set(null); film = null; g.inside(false); g.home(); };
+  function watch() { play(0, out, true); }
+  /* the end of a region's story: true when it has been seen, or skipped; false when its pictures couldn't be fetched, and then it's told in words. The lamps are lit, whatever time it is */
+  async function staged(r) {
+    try { await Promise.all([fetched(), W.region(), W.people(), Promise.race([W.rooms(), W.wait(4000)]).catch(() => { /* the first two rooms are here */ })]); } catch (e) { return false; } if (!el.isConnected) return false;
+    g.hour({ hour: EVENING[W.sky.s.name] + 1.4 }); W.showRooms(save.levels, { waiting: [], chair: null }); things.refresh(); roll = r; reel(); const seen = await new Promise(f => play(0, () => f(true), true)); roll = MINE; film = null; g.hour(null); on = null; box.innerHTML = ''; el.classList.remove('dp-intro', 'dp-film1'); return seen;
+  }
+  const again1 = async r => { if (await staged(r)) out(); };
 
   /* ---------- the first day ---------- */
   const fixed = () => far() > 31 ? 31 : Math.max(0, Math.floor(far()) - 1), left = () => FIX.reduce((n, f, i) => fixed() >> i & 1 ? n : n + f.cost, 0);
@@ -166,7 +176,7 @@ module.exports = function opening(g) {
   W.tick(() => { follow(); if (on === 'step' && g.phase() === 'place' && !things.holding) hung(); });
   addEventListener('resize', () => { if (on === 'film') size(); });
   return {
-    title, watch, fresh: () => { set('title', '<nav class="dp-first"></nav>'); fresh(); }, get on() { return on; }, get beat() { return on === 'film' ? beat : null; }, get film() { return film; }, skip,
+    title, watch, staged, replay: again1, fresh: () => { set('title', '<nav class="dp-first"></nav>'); fresh(); }, get on() { return on; }, get beat() { return on === 'film' ? beat : null; }, get film() { return film; }, skip,
     /* another device's save came in while the title was up */
     again() { if (on === 'title') title(); },
     at(p) {

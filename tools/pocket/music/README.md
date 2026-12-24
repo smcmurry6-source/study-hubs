@@ -32,6 +32,7 @@ node ../push.mjs                     # puts it on the audio site and turns it on
 - **Timmy's five notes** are C F G C A over F. Every region has them somewhere.
 - **A new effect** is played as `sound.play('name')`, or `w.sfx('name', x)` from the scene. `tools/ci/game-data.test.js` fails on one that
   is played and not made, and on one that is made and never played.
+- **Changing no sound, but needing the files** (the play link, a recording): `node tools/pocket/sounds.mjs` fetches them from the audio site. A second render isn't the same to the last byte.
 - **What nobody has checked** is how it sounds: an agent can measure, not hear. Sam's ears decide.
 
 **Credits** (both fonts are under the MIT license; the About page names them when the game goes live, DP-22): FluidR3 GM by Frank Wen;

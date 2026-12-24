@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-24 · DP-10d, how Marlo's story ends.** Gumwood's third night closes with a film of 14 beats and 58 seconds in the game's own art, on the opening's player: the raft goes, Marlo's last visit, the old letter in Rosa's drawer, the lighthouse finding the raft. The browser
+test found that the film's button for going on did nothing after a real win (the pay's sheet, hidden, had one with the same name), and that anyone who closed the game before a closing scene was stuck on Continue. `reel.js` records a film a picture at a time with its sound.
+Next is Sam's week of play.
+
 **2026-12-24 · DP-10c, Deep Pocket's music listens.** Sam heard the six songs there were ("Sounds good"); then a second for Gumwood, six more for the practice, ten radio tunes, and the parts that react: 44 songs and parts, 309 files. Every change lands on a bar, holds for four and waits
 while a question is up, which `tools/ci/game-music.js` checks by listening to plain tones. Measuring with the real files found 71 MB of decoded sound against a limit of 60; it's 58 at the most now. Measuring the recording found the song that carries Timmy home swallowed by the sound of losing.
 The almanac has a Radio page.

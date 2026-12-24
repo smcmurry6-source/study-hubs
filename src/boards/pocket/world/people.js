@@ -48,8 +48,8 @@ module.exports = function people(w, c) {
   const flat = () => sky && sky.light > .4 && w.E.on('flatcat'), lies = () => has('steri') ? [136, 80] : [48, 200];
   /* today's paper, on the low table (ui/molar.js), and the notice board out in front (ui/board.js) */
   const paper = put => { if (w.E.on('keep')) put('keep', ...TABLE, w.E.SPR.keep.a.molar[0], { bias: .05 }); }, notice = put => { if (w.E.on('notice')) put('notice', NOTICE[0], 0, NOTICE[1], 0, { sx: -1, bias: .05 }); };
-  function drawCat(put) {
-    if (!cat || !w.E.on('floss')) return put('cat', BASKET[0], 0, BASKET[2], Math.floor(w.time * 1.6) % 4); if (flat() && cat.set === 'bed') { const [x, z] = lies(); return put('flatcat', x, 0, z, Math.floor(w.time * 1.1) % 4); } const { set, x, y, z, dir } = cat;
+  function drawCat(put, f = cat) {
+    if (!f || !w.E.on('floss')) return put('cat', BASKET[0], 0, BASKET[2], Math.floor(w.time * 1.6) % 4); if (flat() && f.set === 'bed') { const [x, z] = lies(); return put('flatcat', x, 0, z, Math.floor(w.time * 1.1) % 4); } const { set, x, y, z, dir } = f;
     if (set === 'bed') { put('cat', BASKET[0], 0, BASKET[2], Math.floor(w.time * 1.6) % 4); if (w.nap) put(looks.pal(w.nap), BASKET[0] - 2, 9, BASKET[2], Math.floor(w.time * .8) % 2, { sx: .6, sy: .6, map: looks.of(w.nap).map, bias: .12 }); return; } put('floss', BASKET[0], 0, BASKET[2], w.E.SPR.floss.a.basket[0]); if (set === 'gone') return;
     const a = w.E.SPR.floss.a[set === 'sit' ? 'sit' : dir > 1 ? 'walkB' : 'walkF']; put('floss', x, y, z, a[0] + Math.floor(w.time * (set === 'sit' ? 1.3 : 9)) % a[1], { sx: dir % 2 ? -1 : 1, bias: .06 });
   }
