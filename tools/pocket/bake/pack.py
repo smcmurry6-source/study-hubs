@@ -53,10 +53,13 @@ def decor():
     d=json.loads(subprocess.check_output(['node','-e',f'console.log(JSON.stringify(require("{ROOT}/src/boards/pocket/data/decor.js")))']))
     flat=lambda k,t:(lambda a,b:({'ox':0,'oy':0,'z0':-70,'z1':70},a[None],b[None]))(*decorpaper.picture(k,t[3],t[4]))
     return pack('decor',[('d_'+t[0],'d_'+t[0],{'gap':8}) for s in d.values() for t in s['things']]+[('d_'+s[k][0],flat(k,s[k]),{'flat':1,'bq':24}) for s in d.values() for k in('paper','floor')],1024,bq=16,Q=66)
+# the opening, for whoever watches it: like the decorations, a sheet that isn't in atlas.js (openjobs.js)
+def opening():return pack('opening',[(k,k,{'gap':g}) for k,g in(('hall',14),('inside',14),('ferry',8),('sea',30),('harbor',14),('front',10),('street',14),('cobbles',30),('grad',6),('capfly',6),('dean',6),('juno',6),('letter',6),('fdoor',6),('bits',6),('hlamp',6),('jar',4),('catside',5),('tplain',6),('tgown',6))],1024,bq=14,Q=66)
 # the first three are always loaded, in this order; the rest have a place in the renderer each kind takes turns in (world/engine.js PLACE)
 P={'pocket':fight,'burrow':bg,'clinic':cl,'rooms':rooms,'gumwood':gumwood,'people':people,'yard':yard,'winter':winter,'spring':spring,'summer':summer,'fall':fall}
 if __name__=='__main__':
     if sys.argv[1:]==['decor']:open(ROOT+'/src/boards/pocket/world/decor.json','w').write(json.dumps(decor(),separators=(',',':')).replace('},"d_','},\n"d_')+'\n')
+    elif sys.argv[1:]==['opening']:open(ROOT+'/src/boards/pocket/world/opening.json','w').write(json.dumps(opening(),separators=(',',':')).replace('},"','},\n"')+'\n')
     elif len(sys.argv)>1:json.dump(P[sys.argv[1]](),open(f'{D}/out/{sys.argv[1]}.meta','w'))
     else:
         o={k:json.load(open(f'{D}/out/{k}.meta')) for k in P};ex=json.loads(subprocess.check_output(['node','-e',f'const m=require("{D}/mats.js");const r=[];for(let i=0;i<112;i++)r.push((m.RAMPS[i]||[]).map(c=>c.slice(1)).join(""));const id={{}};for(const k in m)if(k!="RAMPS")id[k]=m[k];console.log(JSON.stringify([r,id]))']))
