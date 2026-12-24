@@ -26,7 +26,8 @@ and the start of the code.
 
 **Sam's private play link**, https://claude.ai/artifact/USTAaojmsJ4qHvuRdFSsGV, is the game as it is now, inside a sealed copy of the hub (no database;
 answers stay in that browser). Update it with `node tools/boards/play-link.mjs <empty folder>`, then publish that folder's files over it with
-mode `replace`.
+mode `replace`. The sound goes up in packs, a file or a few to a song (DP-10c). Compare with
+`list_files` and send only what changed: everything at once is close to what one publish takes, 256 files. *About 60 sound files from before the packs are still in it, unused; a `replace` clears them.*
 
 ## What Sam decided (2026-12-23)
 
