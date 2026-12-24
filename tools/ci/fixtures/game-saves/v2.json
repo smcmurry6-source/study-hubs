@@ -1,0 +1,81 @@
+{
+ "v": 2,
+ "born": {
+  "1d2e9jz11c39o2": 0
+ },
+ "purse": {
+  "tomvzi1r21mvn": {
+   "n": 6,
+   "earned": 640,
+   "fights": 2,
+   "wins": 1,
+   "cases": 0,
+   "good": 0,
+   "back": 3,
+   "sure": 9,
+   "right": 7,
+   "pets": 4
+  }
+ },
+ "bought": {
+  "s:rosa": 400,
+  "steri:1": 200
+ },
+ "best": {
+  "friend:gingi": 1,
+  "kit:student": 20811,
+  "level": 2,
+  "pal:gingi": 20811,
+  "seen:cards": 1,
+  "story:gumwood": 1,
+  "tool:hoe": 1,
+  "won:winter": 20811
+ },
+ "last": {
+  "at:crate:1": {
+   "at": 1798081444000,
+   "v": "wait f 4 1 0"
+  },
+  "at:crate:2": {
+   "at": 1798081505000,
+   "v": "wait f 6 1 0"
+  },
+  "carry": {
+   "at": 1798081627000,
+   "v": "bib"
+  },
+  "eve": {
+   "at": 1798081383000,
+   "v": {
+    "won": true,
+    "who": "marlo",
+    "friends": [
+     "gingi"
+    ],
+    "bloom": false,
+    "again": false
+   }
+  },
+  "music": {
+   "at": 1798081322000,
+   "v": 0.6
+  },
+  "night": {
+   "at": 1798081749000,
+   "v": null
+  },
+  "paper:wait": {
+   "at": 1798081566000,
+   "v": "waves"
+  },
+  "sound": {
+   "at": 1798081261000,
+   "v": true
+  }
+ },
+ "clinic": {
+  "rooms": {
+   "steri": 1
+  }
+ }
+}

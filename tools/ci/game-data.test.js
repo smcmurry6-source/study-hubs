@@ -33,7 +33,7 @@ test('charms, moods, kits, trades, rooms and words say what they do', () => {
   for (const w in WORDS) line(WORDS[w], w);
 });
 test('one new idea a night: the lessons come in order, short, and no two on the same night but the first three stops', () => {
-  const at = Object.values(LESSONS).map(l => l.from); eq(at, at.slice().sort((a, b) => a - b)); ok(at[0] === 2 && at.at(-1) === 10); for (let n = 4; n <= 10; n++) eq(at.filter(x => x === n).length, 1, `night ${n}`); for (const id in LESSONS) line(LESSONS[id].text, id);
+  const at = Object.values(LESSONS).filter(l => !l.follows).map(l => l.from); eq(at, at.slice().sort((a, b) => a - b)); ok(at[0] === 2 && at.at(-1) === 10); for (let n = 4; n <= 10; n++) eq(at.filter(x => x === n).length, 1, `night ${n}`); for (const id in LESSONS) line(LESSONS[id].text, id);
 });
 test('every germ is whole, and the five in each region fill its places', () => {
   const all = { ...GERMS, ...PARTS }; for (const id in all) { const g = all[id]; name(g.name, id); if (g.habit) line(g.habit, id); else ok(all[g.of], id); ok(g.hp > 0 && Number.isFinite(g.tartar) && g.moves.length > 1, id); g.moves.forEach(m => { ok(m.id && m.dmg >= 0 && m.hits >= 0, `${id} ${m.id}`); name(m.name, `${id} ${m.id}`); }); (g.parts || []).forEach(p => ok(PARTS[p], p)); }

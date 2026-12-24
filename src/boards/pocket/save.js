@@ -19,8 +19,10 @@
                                                        their cases' ids; chair: the patient in the chair, and what's been picked (learn/cases.js); eve: how the last night went, { won, who: which patient, friends: which
                                                        germs made friends, bloom: a bleeding place healed, again: won after losing with the same patient }; read: what
                                                        was read in the Library for the next night, { night, units, at: [sections] }; carry: the charm the Surgery suite kept for it;
-                                                       at:letter:3: where that one thing was put in the practice, a line each (rules/place.js), so two devices' moves go together; paper:wait, floor:wait: what that room is done up in, or ''; first: who was seen first, its `at` counted down so that the
-                                                       earlier of two stays; away: the last time nobody had played for a week or more, and how many days it was
+                                                       paper:wait, floor:wait: what that room is done up in, or ''; first: who was seen first, its `at` counted down so that the
+                                                       earlier of two stays; away: the last time nobody had played for a week or more, and how many days it was; pack: the kit, helper and Depth of the last night
+     put     { 'letter:3': 'wait f 4 1 0 mjd0c2aa' }   where that one thing was put in the practice (rules/place.js), and when, in base 36: the newest. A line each, so two devices' moves go together; and short, for
+                                                       there can be a hundred of them and the save has a most
      born    { id: 0 }                                 which save this is, and how many times it was started over; linked devices
                                                        have both ids. A save from before a start-over loses to the one after it
                                                        (whole, so there the order can matter when three have been apart)
@@ -29,14 +31,14 @@
    old version to tools/ci/fixtures/game-saves/. */
 'use strict';
 const ROOMS = require('./data/rooms.js'), STAFF = require('./data/staff.js');
-const KEY = 'boards-pocket-v1', V = 2, MOST = 31 * 1024, GAP = 20000;
+const KEY = 'boards-pocket-v1', V = 3, MOST = 31 * 1024, GAP = 20000;
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), num = x => Number.isFinite(x) ? x : 0, count = x => Math.max(0, Math.floor(num(x)));
 /* how long a save is as the server writes it out, a space after each comma and colon: it takes none over 32 KB (put_game_save) */
 const size = x => { const t = JSON.stringify(x); return t.length + (t.match(/":|,/g) || []).length; };
 /* the same text for the same save: the server's jsonb hands keys back in its own order */
 const text = x => JSON.stringify(x, (k, v) => isObj(v) ? sorted(v) : v);
 const code = () => { const a = new Uint32Array(2); if (globalThis.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else a.forEach((_, i) => { a[i] = Math.random() * 2 ** 32; }); return a[0].toString(36) + a[1].toString(36); };
-const blank = () => ({ v: V, born: {}, purse: {}, bought: {}, best: { level: 1 }, last: {}, clinic: { rooms: {} } });
+const blank = () => ({ v: V, born: {}, purse: {}, bought: {}, best: { level: 1 }, last: {}, put: {}, clinic: { rooms: {} } });
 const fresh = () => ({ ...blank(), born: { [code()]: 0 } });
 
 /* from each version to the next */
@@ -48,12 +50,19 @@ const STEPS = {
     rooms.forEach(r => { to.bought[r + ':1'] = ROOMS[r].cost[0]; }); to.best.level = Math.max(1, count(s.level)); if (s.sound === false) to.last.sound = { at: 1, v: false };
     return to;
   },
+  // 2: where each thing was put was a line of `last`, 'at:letter:3': { at, v } (DP-07)
+  2(s) {
+    const last = {}, put = {}; for (const [k, l] of Object.entries(isObj(s.last) ? s.last : {})) if (!k.startsWith('at:')) last[k] = l; else if (isObj(l) && l.at > 0) put[k.slice(3)] = spot(l.v, num(l.at));
+    return { ...s, last, put };
+  },
 };
+/* where a thing was put, as it's kept, and as it's used: { at, v } */
+const spot = (v, at) => `${v || ''} ${Math.round(at).toString(36)}`, spotted = x => { const i = x.lastIndexOf(' '); return { at: parseInt(x.slice(i + 1), 36), v: x.slice(0, i) }; };
 const TALLY = ['back', 'sure', 'right', 'pets'], tallies = f => Object.fromEntries(TALLY.map(k => [k, f(k)]));
 /* any save there has ever been, or a broken one, as today's; null when there's nothing in it. One from a newer version of the
    game than this page (another device updated first) is read as far as it's understood, and its v is kept: see ahead() */
 function parse(raw) {
-  if (!isObj(raw)) return null; let s = raw, v = Number.isInteger(raw.v) && raw.v > 0 ? raw.v : 1; if (v === 1 && isObj(raw.purse)) v = V;
+  if (!isObj(raw)) return null; let s = raw, v = Number.isInteger(raw.v) && raw.v > 0 ? raw.v : 1; if (v === 1 && isObj(raw.purse)) v = 2;
   for (; v < V; v++) s = STEPS[v](s);
   const to = blank(); to.v = Math.max(V, v);
   for (const [k, n] of Object.entries(isObj(s.born) ? s.born : {})) to.born[k] = count(n);
@@ -61,6 +70,7 @@ function parse(raw) {
   for (const [k, n] of Object.entries(isObj(s.bought) ? s.bought : {})) to.bought[k] = count(n);
   for (const [k, n] of Object.entries(isObj(s.best) ? s.best : {})) to.best[k] = Math.max(num(n), to.best[k] || 0);
   for (const [k, l] of Object.entries(isObj(s.last) ? s.last : {})) if (isObj(l) && l.at > 0 && 'v' in l) to.last[k] = { at: num(l.at), v: l.v };
+  for (const [k, x] of Object.entries(isObj(s.put) ? s.put : {})) if (typeof x === 'string' && / [\da-z]{1,9}$/.test(x)) to.put[k] = x;
   if (!Object.keys(to.born).length) to.born[code()] = 0; return look(to);
 }
 const read = raw => parse(raw) || fresh();
@@ -74,14 +84,14 @@ const join = (a, b, pick) => { const o = { ...a }; for (const k in b) o[k] = Obj
 const newer = by => (a, b) => a[by] !== b[by] ? (a[by] > b[by] ? a : b) : text(a) >= text(b) ? a : b;
 
 /* one nobody has played or started over: it adds nothing, not even its id */
-const unused = s => ![s.purse, s.bought, s.last].some(o => Object.keys(o).length) && s.best.level === 1 && Object.keys(s.best).length === 1 && !Object.values(s.born).some(Boolean);
+const unused = s => ![s.purse, s.bought, s.last, s.put].some(o => Object.keys(o).length) && s.best.level === 1 && Object.keys(s.best).length === 1 && !Object.values(s.born).some(Boolean);
 /* two saves put together. Both are already read() */
 function merge(a, b) {
   const a0 = unused(a), b0 = unused(b); if (a0 !== b0) { const s = a0 ? b : a; return look({ ...s, v: Math.max(a.v, b.v) }); }
   const born = join(a.born, b.born, Math.max), over = (x, y) => Object.keys(x.born).some(k => k in y.born && x.born[k] > y.born[k]);
   const v = Math.max(a.v, b.v), a1 = over(a, b), b1 = over(b, a);
   if (a1 !== b1) { const w = a1 ? a : b; return look({ ...w, v, born }); }      // one was started over since: it is the save
-  return look({ v, born, purse: join(a.purse, b.purse, newer('n')), bought: join(a.bought, b.bought, Math.min), best: join(a.best, b.best, Math.max), last: join(a.last, b.last, newer('at')), clinic: null });
+  return look({ v, born, purse: join(a.purse, b.purse, newer('n')), bought: join(a.bought, b.bought, Math.min), best: join(a.best, b.best, Math.max), last: join(a.last, b.last, newer('at')), put: join(a.put, b.put, (x, y) => { const p = spotted(x).at, q = spotted(y).at; return p > q || (p === q && x >= y) ? x : y; }), clinic: null });
 }
 const total = (s, k) => Object.values(s.purse).reduce((n, p) => n + p[k], 0), spent = s => Object.values(s.bought).reduce((n, p) => n + p, 0);
 /* never shown below nothing: two devices apart can each spend the same money, and what's earned next makes it up */
@@ -122,8 +132,8 @@ function open(store, now = Date.now) {
     /* what a room is done up in: part is 'paper' or 'floor'. '' is how it was built */
     wears: (part, room) => get(part + ':' + room, ''), dress(part, room, id) { last(part + ':' + room, id); },
     /* what was put somewhere by hand: { 'letter:3': { at, v } }. rest: the others as they stand, for any with no line yet: older than any move */
-    get things() { return Object.fromEntries(Object.keys(s.last).filter(k => k.startsWith('at:')).map(k => [k.slice(3), s.last[k]])); },
-    place(id, v, rest = {}) { change(s => { for (const k in rest) if (!s.last['at:' + k]) s.last['at:' + k] = { at: 1, v: rest[k] }; const k = 'at:' + id; s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v }; }); },
+    get things() { return Object.fromEntries(Object.keys(s.put).map(k => [k, spotted(s.put[k])])); },
+    place(id, v, rest = {}) { change(s => { for (const k in rest) if (!s.put[k]) s.put[k] = spot(rest[k], 1); s.put[id] = spot(v, Math.max(now(), (s.put[id] ? spotted(s.put[id]).at : 0) + 1)); }); },
     get read() { return get('read', null); }, setRead(v) { if (v || get('read', null)) last('read', v); }, get carry() { return get('carry', null); }, setCarry(v) { if (v !== get('carry', null)) last('carry', v || null); },
     /* what only grows: is it there, how far it is, and more of it */
     has(k) { return !!s.best[k]; }, far(k) { return s.best[k] || 0; }, mark(k, n = 1) { this.note({ [k]: n }); },
@@ -134,6 +144,8 @@ function open(store, now = Date.now) {
     /* by day. A visit that's over is one change: how it came out, its pay and what they left, so none of it is ever there without the rest */
     get day() { return get('day', null); }, setDay(v) { last('day', v); }, get chair() { return get('chair', null); }, setChair(v) { if (v || get('chair', null)) last('chair', v ? JSON.parse(JSON.stringify(v)) : null); }, reread() { change(); },
     visited({ chair, day, pay, gift }) { mine((p, s) => { p.earned += pay; if (chair.case) { p.cases++; if (chair.end.well) p.good++; if (!s.last.first && chair.who.name) s.last.first = { at: 4e12 - now(), v: chair.who.name }; } for (const [k, v] of [['chair', chair], ['day', day]]) s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v: JSON.parse(JSON.stringify(v)) }; if (gift) s.best['thanks:' + gift] = (s.best['thanks:' + gift] || 0) + 1; }); },
+    /* what was last packed: { kit, helper, depth } */
+    get pack() { const v = get('pack', null); return isObj(v) ? v : {}; }, setPack(v) { if (text(v) !== text(this.pack)) last('pack', v); },
     get solace() { return get('solace', false) === true; }, setSolace(on) { if (on !== (get('solace', false) === true)) last('solace', !!on); },
     setSound(on) { last('sound', !!on); }, setVolume(k, v) { last(k, v); }, night(v) { if (v || get('night', null)) last('night', v ? JSON.parse(JSON.stringify(v)) : null); },
     erase() { change(s => { const born = {}; for (const k in s.born) born[k] = s.born[k] + 1; Object.assign(s, blank(), { born }, { last: Object.fromEntries(['sound', 'music', 'effects'].filter(k => s.last[k]).map(k => [k, s.last[k]])) }); }); },

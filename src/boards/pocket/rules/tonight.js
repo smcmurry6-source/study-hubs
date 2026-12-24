@@ -29,7 +29,8 @@ const STAGE = {
   encounter: n => isObj(n.meeting) && Array.isArray(n.meeting.from) && n.meeting.from.length > 0 && n.meeting.from.every(id => own(TRADES, id)) && [undefined, scene(n.meeting.scene).id].includes(n.meeting.scene) && (!n.meeting.asked || own(TRADES, n.meeting.asked)) && (!n.meeting.owes || isObj(n.meeting.owes)),
 };
 function nightOk(n) {
-  n.staff = n.staff || []; n.trim = n.trim || 0; if (n.fight) { n.fight.staff = n.fight.staff || []; if (isObj(n.fight.f)) n.fight.f.set = n.fight.f.set || 0; }      // a night from before anyone could be hired
+  n.staff = n.staff || []; n.trim = n.trim || 0; if (n.fight) { n.fight.staff = n.fight.staff || []; if (isObj(n.fight.f)) { n.fight.f.set = n.fight.f.set || 0; n.fight.f.lost = n.fight.f.lost || 0; } }      // a night from before anyone could be hired
+  for (const x of [n, n.fight]) if (x && x.helper && !(isObj(x.helper) && own(GERMS, x.helper.id) && GERMS[x.helper.id].help && whole(x.helper.nights, 0, 1e6))) x.helper = null;      // the helper isn't in the game any more: the night goes on without it
   if (!like(NIGHT, n) || !own(STAGE, n.stage) || !(n.hp > 0 && n.hp <= n.max) || !own(KITS, n.kit) || (n.mood !== null && !own(MOODS, n.mood)) || !REGIONS.some(r => r.id === n.region)) return false;
   if (!whole(n.teach, 0, 99) || !whole(n.story, 0, 3) || !whole(n.depth, 0, 12) || !n.bag.length || !n.bag.every(held) || !n.charms.every(c => own(CHARMS, c))) return false;
   const at = n.path && n.path.stops; if (!Array.isArray(at) || !at.length || !whole(n.at, -1, at.length - 1)) return false;
