@@ -311,6 +311,8 @@ function build(opt) {
   // what the practice is decorated with: every piece, and where its picture is in decor.webp. Data the game fetches when it needs it, so it isn't in the code's budget
   { const line = o => `{\n${Object.entries(o).map(([k, v]) => ` ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}`, sheet = JSON.parse(readText(path.join(gameSrc, 'world', 'decor.json')));
     const text = `{ "sheet": { "w": ${sheet.w}, "h": ${sheet.h}, "s": ${line(sheet.s)} },\n"sets": ${line(freshRequire(path.join(gameSrc, 'data', 'decor.js')))} }\n`; outputs.set(path.join(gameOut, 'decor.json'), text); stamps['decor.json'] = stamp(text); }
+  // and what the people there say
+  { const text = JSON.stringify(freshRequire(path.join(gameSrc, 'data', 'talk.js')), null, 1).replace(/\[\n\s+("(?:[^"\\]|\\.)*"(?:,\n\s+"(?:[^"\\]|\\.)*")*)\n\s+\]/g, (m, l) => `[${l.replace(/,\n\s+/g, ', ')}]`) + '\n'; outputs.set(path.join(gameOut, 'talk.json'), text); stamps['talk.json'] = stamp(text); }
   for (const f of fs.readdirSync(gameFiles).filter(f => f.endsWith('.webp')).sort()) stamps[f] = stamp(fs.readFileSync(path.join(gameFiles, f)));
   outputs.set(path.join(contentDir, 'arcade.js'), banner + readText(path.join(gameSrc, 'arcade.js')).replace('@files', JSON.stringify(stamps)));
   // what the game has on the audio site, for the site to know what's still in use (its tools/publish.mjs) and for tools/audio/check.mjs

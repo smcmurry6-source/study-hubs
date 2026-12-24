@@ -116,7 +116,7 @@ Today's date decides, for everyone, always. There is no season to pick or unlock
 - **Downloads:** the yard once (about 113 KB) and only the season it is (5 to 21 KB). Without them the practice still opens, on a plain lawn.
 - **What you hear** (DP-08c) follows the same weather: rain, wind, birds by day (most in spring, none in winter, quiet in a downpour) and crickets on warm nights. `heard()` in `data/seasons.js` says how loud
   each is.
-- Not yet: what people say about the season (DP-09).
+- What people say about the season is under People.
 
 ## Decorating
 
@@ -147,7 +147,11 @@ Today's date decides, for everyone, always. There is no season to pick or unlock
 - **Wallpaper and floors** are bought once and worn by as many rooms as you like. Wallpaper goes on the six rooms with tall walls; a floor in every room but the Garden and the Terrarium. A tap on the room, or its
   button, puts it on or takes it off.
 - **What it costs to download:** 79 KB, once, the first time the practice opens. Until it's here, or if it never comes, the practice stands without them and nothing is lost.
-- Not yet: keepsakes (DP-09a) and the radio tunes (DP-10c).
+- Not yet: the radio tunes (DP-10c).
+
+**As built** (DP-09a, 2026-12-24), keepsakes: one from the end of Gumwood's story, one for each season with a night won in it, and a clay figure of every small germ you've made friends with. Each is a line in `data/things.js` with
+`needs`: what the save has to have counted, and how far. They hang on a wall like anything else, some over the room's own pictures, and the pay sheet says when there's a new one. There is no price and nothing to buy one with.
+Each later region adds one for its boss; Depth 12's wait for Depths.
 
 ## People
 
@@ -157,6 +161,20 @@ Today's date decides, for everyone, always. There is no season to pick or unlock
 - **Regulars** drop in, sit in favorite seats, talk to each other. What they say follows the story and last night.
 - **Helpers** live in the terrarium, wander, nap on the cat.
 - The scene never freezes: patients read, Theo waters the plants, snow slides off the roof, Floss judges you.
+
+**As built** (DP-09a, 2026-12-24):
+
+- **Hiring** is the third side of Build, People, from night 8. Each of the six needs their room first (their desk is in it); Rosa also waits until Marlo's story is done. $400 Rosa, $500 Kit, $600 Amara, $900 Theo, $1,200 Ines,
+  $1,500 Wes, once. What each adds to the win rate is in [RULES.md](RULES.md).
+- **By day** each has a desk (`desk` in `world/plan.js`) and leaves it now and then for an errand in another room that stands. Kit, Amara, Theo and Wes have a room of their own to come back to; Ines works at the chair.
+- **By night:** Kit's gel is in the bag; Ines's sixth instrument comes on the first turn; Wes makes the first Set of a fight free; Amara's names are on the map under each germ stop; "Leave one at home with Theo" is on the map before the first
+  stop; Rosa's two patients, each with a mood, are on the Tonight sheet.
+- **Regulars:** Marlo, Dot, Juno, Gus, Fern, Quill, Nell and Pip. Up to three a day, the same three all day, each only once the room with their favorite seat stands (`T.today()`). They visit each other and talk.
+- **What they say:** about 20 KB of words in `data/talk.js`. A line can need something to be true (a season, the weather, how last night went, a part of the story, a room, a person who works there), and is never said otherwise. Nobody
+  repeats a line until they've said the rest. Tap someone, or "Say hello" on their card.
+- **Floss** sleeps in the basket by the front desk, wanders, sits, and leaves by the waiting room's window in the evening. The basket is empty then.
+- **Getting about:** every path, desk, seat and errand is on squares nobody can put furniture on, at every level of every room; `game-people.test.js` walks them all. A rug can go under anyone.
+- Not yet: Linwood, the helpers in the terrarium, and friendship scenes with the regulars.
 
 ## Classmates
 

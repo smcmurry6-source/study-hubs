@@ -5,7 +5,8 @@
 ```
 src/boards/pocket/
   rules/     fights, path, instruments, charms, kits, moods, Depths, money. Pure functions, no page, seeded
-  data/      instruments.js charms.js germs.js regions.js encounters.js scenes.js story.js people.js rooms.js decor.js  (words and numbers)
+  data/      instruments.js charms.js germs.js regions.js encounters.js scenes.js story.js people.js rooms.js decor.js
+             staff.js town.js talk.js  (words and numbers)
   learn/     which question next, which patient, comebacks, "I'm sure" record. Pure functions over the engine's plan
   world/     the renderer (engine.js), scenes, camera, animation
   ui/        sheets, hand, path, clinic panels, almanac. Real HTML over the canvas
@@ -13,6 +14,7 @@ src/boards/pocket/
   save.js    one save, on the device and the server
   act.js     acts out what the rules say happened
   day.js     a patient by day, from the sofa to the goodbye
+  chat.js    who is in the practice today, what they say, and hiring
   main.js    ties them together, the hub's side of it
 tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, player.js (made-up student), look.js (pictures of every move and screen)
 ```
@@ -34,6 +36,8 @@ tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, player.js (m
   `stock()` in `rules/place.js` adds the kinds to `data/things.js`'s. A bought one is `bought['d:crate:1']`, at its price; what a room is done up in is `last['paper:wait']` and `last['floor:wait']`.
 - **A wallpaper or a floor** is one flat picture, laid over the wall or floor material of its room by the sprite shader (`FS_SPR`): a number from 128 up in the picture map's fourth channel is where on the sheet it starts (`E.tile()`), so the sheet must stay
   within 1,024 by 512.
+- **People you know** (DP-09a): `world/people.js` moves them, `chat.js` is the page's side, `rules/talk.js` picks a line. `data/talk.js` is read only by the build, which writes `game/talk.json` (20 KB, fetched when the practice opens;
+  without it nobody speaks and nothing else waits). Somebody hired is `bought['s:theo']`. `save.eve` is last night in a few words, used for two days. What each person has already said is on the device only (`boards-pocket-v1:said`).
 - **Outside sounds** (DP-08c) are loops over the practice's air: `sound.air('practice', levels)`, asked once a second. One is downloaded the first time there's something of it to hear.
 - **Forty lights and 24 shadows a picture,** and only those that reach it. The more rooms stand, the softer each lamp, or a full house washes out.
 - **The lawn is flat and exact** (`show: 2`): a sheet's depth has too few steps for a picture that wide, so the shader works the ground's out from its material (lawn, street, water), and it sits 9
@@ -133,7 +137,8 @@ no flash over three a second · reduced motion turns off shake, zoom and weather
 | `game-bank.test.js` | Adding, changing and retiring questions ([LEARNING.md](LEARNING.md)) | Every PR on the game or questions |
 | `game-save.test.js` | Old saves, two devices, a save cut off halfway | Every PR on the game |
 | `game-data.test.js` | Every entry complete, its picture and sound exist, spelling, no text over its box; every day of four years against the site's seasons | Every PR on the game |
-| `game-play.js` | A scripted player: a story night, a case, a purchase, reload mid-fight, the practice looked around in every season, a room built and made better, a section read, a charm kept, on a phone and a laptop | Every PR on the game |
+| `game-people.test.js` | Every path the people walk is clear, every line can come up and none before it's true, each member of staff's night perk, keepsakes | Every PR on the game |
+| `game-play.js` | A scripted player: a story night, a case, a purchase, somebody hired, reload mid-fight, the practice looked around in every season, a room built and made better, a section read, a charm kept, on a phone and a laptop | Every PR on the game |
 | `tools/pocket/sim.js` | 2,000 nights at each setting, for balance (`--rate`, `--fit`, `--pairs`; the student is `player.js`) | By hand, after changing numbers |
 
 The scripted player hides nothing from the site and never touches the class's data

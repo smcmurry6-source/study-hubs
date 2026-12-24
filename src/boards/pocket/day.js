@@ -63,5 +63,5 @@ module.exports = function days(g) {
     sheets.bye(page, { g: who, e, says: e.well ? p.thanks : p.later, right: e.each, well: e.pay - e.right * e.each, art: s ? W.still('thanks', s.a[e.gift][0], { amb: .5 }) : '', boxed: !!e.gift && save.far('thanks:' + e.gift) > THINGS[e.gift].start.length, still: W.calm, onDone: () => { if (g.phase() !== 'bye') return; v = null; save.setChair(null); sync.soon(); sound.play('door'); g.things(); W.out(id, { gift: e.gift && `${e.gift}:${save.far('thanks:' + e.gift)}`, glad: e.well }); g.home(); } });
     sound.play(e.well ? 'heal' : 'set'); sound.play('pay', 0, .3); g.to('bye');
   }
-  return { look, list, floor, more, call, seat, carry: show, get busy() { return !!v; }, get sheet() { return now; }, get visit() { return v; }, get asking() { const next = v && cases.next(v, ctx); return next && next.q; }, get today() { return d; } };
+  return { look, list, floor, face, more, call, seat, carry: show, get busy() { return !!v; }, get sheet() { return now; }, get visit() { return v; }, get asking() { const next = v && cases.next(v, ctx); return next && next.q; }, get today() { return d; } };
 };

@@ -3,16 +3,16 @@
    part is 'things', 'paper' or 'floor' */
 'use strict';
 const { esc } = require('./kit.js');
-/* the two sides of Build, on top of both */
-const tabs = on => `<div class="dp-tabs" role="group" aria-label="What to buy">${['Rooms', 'Decorations'].map((t, i) => `<button type="button" id="dp-side${i}" aria-pressed="${i === on}">${t}</button>`).join('')}</div>`;
+/* the three sides of Build, on top of both */
+const tabs = on => `<div class="dp-tabs" role="group" aria-label="What to buy">${['Rooms', 'Decor', 'People'].map((t, i) => `<button type="button" id="dp-side${i}" aria-pressed="${i === on}">${t}</button>`).join('')}</div>`;
 const dollars = n => '$' + n.toLocaleString('en-US');
 /* what's in a set, the same for all three kinds: { id, name, price, most, part } */
 const inside = s => [...s.things.map(([id, name, price, , , , most]) => ({ id, name, price, most, part: 'things' })), ...['paper', 'floor'].map(part => ({ id: s[part][0], name: s[part][1], price: s[part][2], most: 1, part }))];
-function shop(page, sets, { save, still, lost, text, at, to, onSet, onBuy, onRooms, onBack }) {
+function shop(page, sets, { save, still, lost, text, at, to, onSet, onBuy, onRooms, onPeople, onBack }) {
   const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong id="dp-purse"></strong></div>${tabs(1)}${text ? `<p class="dp-new"><b>New</b>${esc(text)}</p>` : '<p class="dp-lead">Just for looks. Put it anywhere, and move it whenever you like.</p>'}
     ${sets ? `<div class="dp-sets" role="group" aria-label="Sets">${Object.keys(sets).map(k => `<button type="button" data-set="${k}">${esc(sets[k].name)}</button>`).join('')}</div><h3 id="dp-setName" tabindex="-1"></h3><div class="dp-goods"></div>` : `<p class="dp-lead" role="status">${lost ? 'The catalog didn’t arrive. Check your connection and open this again.' : 'Getting the catalog…'}</p>`}</div>
     <div class="dp-foot"><button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button></div>`, 'Decorations');
-  page.$('toPrac').onclick = onBack; page.$('side0').onclick = onRooms; page.$('purse').textContent = dollars(save.money); if (!sets) return;
+  page.$('toPrac').onclick = onBack; page.$('side0').onclick = onRooms; page.$('side2').onclick = onPeople; page.$('purse').textContent = dollars(save.money); if (!sets) return;
   const goods = save.goods, set = p.querySelector('.dp-goods');
   function show(k) {
     const l = inside(sets[k]), got = l.filter(t => goods[t.id]).length; p.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === k)); page.$('setName').textContent = `${sets[k].name}: ${got === l.length ? 'all 12' : `${got} of ${l.length}`}`;

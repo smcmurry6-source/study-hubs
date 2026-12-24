@@ -12,7 +12,7 @@ const LESSONS = {
   tough: { from: 5, text: 'A tough germ is harder, but it drops a charm.' },
   friend: { from: 6, text: 'Get a small germ under a quarter of its health, then be sure and right: it makes friends.' },
   peddler: { from: 7, text: 'The peddler takes what you’ve earned tonight. Spend it, or take it home.' },
-  staff: { from: 8, text: 'Someone new works here, and each of them helps at night.' },        // with the staff themselves (DP-09)
+  staff: { from: 8, text: 'Some people in town would like to work here. You hire each of them once, and each one helps at night.' },
   kit: { from: 9, text: 'A new way to start: other instruments, and a rule of its own.' },
   mood: { from: 10, text: 'Every visit has a mood now. It’s on the patient’s card.' },
 };

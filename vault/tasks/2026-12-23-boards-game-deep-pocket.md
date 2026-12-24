@@ -75,7 +75,9 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] The other nine rooms, three levels and what each room does (DP-08b, 2026-12-23)
 - [x] Placing and moving things on a grid, the thank-yous on it, and the seasons' own sounds outside (DP-08c, 2026-12-24)
 - [x] Things that take more than one square, and the catalog: 120 decorations in ten sets (DP-09, 2026-12-24)
-- [ ] Staff, regulars and their routines, Floss, and keepsakes that can't be bought (DP-09a, split off DP-09)
+- [x] Staff, regulars and their routines, Floss, and keepsakes that can't be bought (DP-09a, 2026-12-24)
+- [ ] The game's code is within about 4 KB of its 180 KB: make room, or fetch a second script later, before DP-10's helpers and almanac ([BUILD.md](../../docs/boards/game/BUILD.md), DP-09a's notes)
+- [ ] All six staff add 11.3 points to the win rate at 60% right, and with every room finished 23.7: look again in DP-20 ([RULES.md](../../docs/boards/game/RULES.md))
 - [ ] The ten radio tunes for finished sets of decorations (DP-10c)
 - [ ] Someone listens to the rain, wind, birds and crickets: they were measured, not heard
 - [ ] The rooms at level 3 add 15.7 points to the win rate at 60% right, against 8 planned for level 1: look again in DP-20 ([RULES.md](../../docs/boards/game/RULES.md))
@@ -130,5 +132,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - 2026-12-24: **DP-08c done**: bigger rooms, moving what patients leave, and the sounds outside. Looked at by script in every season, on a phone and a laptop; the sounds are measured, not heard; not on a real phone.
 - 2026-12-24: **DP-09 done**: the catalog and its 120 decorations, furniture of any size, rugs, wallpapers and floors. The people were split off as DP-09a, next. Every piece looked at by script, on its own and in a room, by day and by
   night; not on a real phone. The set list, names and prices are the agent's picks.
+- 2026-12-24: **DP-09a done**: six staff, eight regulars, Floss, and keepsakes. Looked at by script, on a phone and a laptop, by day and in the evening; not on a real phone. The staff's prices, who the regulars are drawn as and every line
+  they say are the agent's picks.
 
 ## Outcome

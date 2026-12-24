@@ -6,11 +6,11 @@ const P = require('../rules/place.js'), THINGS = require('../data/things.js'), R
 const DIR = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }, room = id => id === 'yard' ? 'Front yard' : ROOMS[id].name;
 module.exports = function placing(g) {
   const { page, save, sync, sound } = g, { $ } = page; let list = [], hand = null, from = null, roll = null, off = [0, 0];
-  const counts = () => { const goods = save.goods; return Object.fromEntries(Object.keys(THINGS).map(k => [k, THINGS[k].price ? goods[k] || 0 : save.far('thanks:' + k)])); }, here = t => ({ kind: t.kind, side: t.spot.side, turn: t.spot.turn, at: P.at(t.spot, t.kind) }), by = id => list.find(t => t.id === id), name = t => THINGS[t.kind].name, on = () => g.phase() === 'place', all = t => P.open(list, t.id, save.levels, t.turn);
+  const counts = () => P.counts(save), here = t => ({ kind: t.kind, side: t.spot.side, turn: t.spot.turn, at: P.at(t.spot, t.kind) }), by = id => list.find(t => t.id === id), name = t => THINGS[t.kind].name, on = () => g.phase() === 'place', all = t => P.open(list, t.id, save.levels, t.turn);
   /* where everything is now, from the save. Every time the practice is shown */
   function refresh() { list = P.settle(counts(), save.levels, save.things); if (hand && !by(hand.id)) hand = null; g.world().things(list); g.world().dress(Object.fromEntries(Object.keys(ROOMS).map(r => [r, { paper: save.wears('paper', r), floor: save.wears('floor', r) }]))); }
   const any = () => list.length > 0 && g.world().here('people') && (!Object.keys(save.goods).length || g.world().here('decor'));
-  const pic = kind => { const [n, a] = THINGS[kind].art, W = g.world(), s = W.sprite(n); return s ? `<img src="${W.still(n, a ? s.a[a][0] : 0, { amb: .5 })}" alt="">` : ''; };
+  const pic = kind => { const [n, a] = THINGS[kind].art, W = g.world(), s = W.sprite(n); return s ? `<img src="${W.still(n, a ? s.a[a][0] : 0, { amb: THINGS[kind].needs ? .3 : .5, ...(THINGS[kind].pal ? { map: W.tint(THINGS[kind].pal), tag: kind } : {}) })}" alt="">` : ''; };
   /* ---------- the bar ---------- */
   function bar(html, label) { const b = $('place'); b.innerHTML = html; b.setAttribute('aria-label', label); b.hidden = false; page.layout(); return b; }
   /* at: the thing whose button gets the focus */
@@ -52,7 +52,7 @@ module.exports = function placing(g) {
   function put() { const same = hand.was && P.same(hand.was, hand.spot), n = name(hand), r = room(hand.spot.room); sound.play('set'); g.world().land(hand.id); done(same ? null : P.pack(hand.spot), `${n} put down. ${r}.`); }
   function stow() { sound.play('page'); done('box', `${name(hand)} put in the box.`); }
   function undo() { sound.play('tap'); done(null, `${name(hand)} put back.`); }
-  return {
+  return { pic,
     refresh, any, start,
     /* from the catalog: one that was just bought, in your hand at once; or a wallpaper or a floor, { part, id, name } */
     take(id, set) { hand = roll = null; from = set; refresh(); g.to('place'); tray(id); pick(id); }, rolls(r, set) { hand = null; roll = r; from = set; refresh(); g.to('place'); rolls(); },

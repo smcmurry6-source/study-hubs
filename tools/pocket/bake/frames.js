@@ -72,3 +72,8 @@ exports.patients=Object.fromEntries(PEOPLE.map((k,i)=>[k,[[0,-1,0,.35,-.4,-.05,i
 exports.thanks={letter:[[0]],drawing:[[1]],plant:[[2]]};
 /* a child in the waiting room, a boy's hair and a girl's */
 exports.kid0=folk(0);exports.kid1=folk(1);
+
+/* what can't be bought (src/boards/pocket/data/things.js): the Red Complex's flag, a friend in clay, and one thing for each season */
+exports.keep={flag:[[0]],pal:[[1]],winter:[[2]],spring:[[3]],summer:[[4]],fall:[[5]]};
+/* Floss, out of the basket. Sitting: the tail goes, and the last one is a slow blink */
+exports.floss={walkF:[0,1,2,3,4,5].map(i=>[i*1.047,0,0]),walkB:[0,1,2,3,4,5].map(i=>[i*1.047,0,1]),sit:[[0,1,0],[.9,1,0],[1.57,1,0],[.9,1,0],[0,1,0],[4.71,1,0]],basket:[[0,2,0]]};

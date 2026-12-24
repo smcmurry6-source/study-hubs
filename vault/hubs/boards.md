@@ -189,10 +189,10 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   the save stays on the device. Two devices' saves are put together by the page, in `merge()`, never by the server.
   `migration_v110.sql` (the game id in the arcade's lists) was applied on 2026-12-23. `migration_v111.sql`, the game's server, the same day (Sam: "Merge the
   migration"): its `sh-game` job runs every 5 minutes.
-  Checks: `node --test --test-concurrency=1 tools/ci/game-data.test.js tools/ci/game-rules.test.js tools/ci/game-bank.test.js tools/ci/game-save.test.js` (about a minute; it plays the balance targets),
+  Checks: `node --test --test-concurrency=1 tools/ci/game-data.test.js tools/ci/game-rules.test.js tools/ci/game-bank.test.js tools/ci/game-save.test.js tools/ci/game-people.test.js` (about a minute; it plays the balance targets),
   `node tools/release/game.js` (its server on a throwaway database, 10 seconds), after a number changes
   `node tools/pocket/sim.js` (every core, about a minute; the made-up student is `player.js`), and
-  `node tools/ci/game-play.js --shots <dir>` (a script plays whole nights at three sizes, and opens every kind of stop and sees patients by day at four, a few minutes; `--only walk`, `home`, `stops`, `visits`, `quick`, `longest`, `noWebGL` or `sound`, and `--size 390`, run one part. To see what CI
+  `node tools/ci/game-play.js --shots <dir>` (a script plays whole nights at three sizes, and opens every kind of stop and sees patients by day at four, a few minutes; `--only walk`, `home`, `people`, `stops`, `visits`, `quick`, `longest`, `noWebGL` or `sound`, and `--size 390`, run one part. To see what CI
   sees, run it on Playwright's headless shell, which piles up frames where full Chrome waits, on two cores:
   `CHROMIUM_PATH=/opt/pw-browsers/chromium_headless_shell taskset -c 0,1 node tools/ci/game-play.js`).
 - **T-12 in the shared engine** (2026-12-14, #649, [engine task](../tasks/2026-11-22-boards-onto-the-engine.md)).

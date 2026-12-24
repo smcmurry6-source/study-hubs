@@ -4,10 +4,12 @@
      node tools/pocket/sim.js --rate          learn what each instrument and charm is worth, into ratings.json (then run it again)
      node tools/pocket/sim.js --pairs         every pair of charms at Depth 6 (about a minute)
      node tools/pocket/sim.js --fit           each boss's and tough germ's health, so every region is about as hard (prints balance.js `germ`)
+     node tools/pocket/sim.js --staff         what each of the staff adds at 60% right, all of them, and all of them with every room finished
+     node tools/pocket/sim.js --moods         what each mood adds (player.js EASY)
      --nights <n>                             nights at each setting (2,000) */
 'use strict';
 const os = require('node:os'), path = require('node:path'), fs = require('node:fs'), { Worker, isMainThread, parentPort, workerData } = require('node:worker_threads');
-const src = path.join(__dirname, '../../src/boards/pocket'), { REGIONS } = require(src + '/data/regions.js'), CHARMS = require(src + '/data/charms.js'), KITS = require(src + '/data/kits.js'), { DEF, FAMILIES } = require(src + '/data/instruments.js'), N = require(src + '/rules/night.js');
+const src = path.join(__dirname, '../../src/boards/pocket'), { REGIONS } = require(src + '/data/regions.js'), CHARMS = require(src + '/data/charms.js'), STAFF = require(src + '/data/staff.js'), MOODS = require(src + '/data/moods.js'), ROOM = require(src + '/data/night-rooms.js'), KITS = require(src + '/data/kits.js'), { DEF, FAMILIES } = require(src + '/data/instruments.js'), N = require(src + '/rules/night.js');
 const P = require('./player.js'), B = require(src + '/data/balance.js'), names = REGIONS.map(r => r.id);
 
 /* one setting: { n, from, opts, who, want }. Regions take turns unless one is named */
@@ -46,6 +48,9 @@ else if (isMainThread && require.main === module) (async () => {
       console.log(pass, names.map((_, i) => pc(rs[i * 2]).toFixed(0) + '%/' + mean(rs[i * 2 + 1].asked).toFixed(1)).join(' '));
     }
     console.log(JSON.stringify(germ));
+  } else if (arg('staff') || arg('moods')) {
+    const n = val('nights', 6000), who = { p: .6 }, ids = Object.keys(STAFF), all3 = Object.fromEntries(Object.keys(ROOM).map(k => [k, 3])), set = arg('moods') ? Object.keys(MOODS).map(mood => [mood, { mood }]) : [...ids.map(id => [id, { staff: [id] }]), ['all six', { staff: ids }], ['every room finished', { rooms: all3 }], ['both', { staff: ids, rooms: all3 }]];
+    const [base, ...rs] = await all([{ n, opts: {}, who }, ...set.map(([, opts]) => ({ n, opts, who }))]); row('nobody', pc(base).toFixed(1) + '%'); set.forEach(([k], i) => row(k, (pc(rs[i]) - pc(base)).toFixed(1), '$' + Math.round(rs[i].pay / rs[i].n)));
   } else if (arg('pairs')) {
     const c = Object.keys(CHARMS), pairs = c.flatMap((a, i) => c.slice(i + 1).map(b => [a, b])), n = val('nights', 120), rs = await all(pairs.map(wear => ({ n, opts: { depth: 6, wear }, who: { p: .7 } })));
     const top = pairs.map((p, i) => [pc(rs[i]), p.join(' + ')]).sort((a, b) => b[0] - a[0]); console.log('best pairs at Depth 6, 70% right (limit 97%)'); top.slice(0, 12).forEach(x => row(x[1], x[0].toFixed(0) + '%')); console.log('worst:', top.slice(-3).map(x => x[1] + ' ' + x[0].toFixed(0) + '%').join(', '));

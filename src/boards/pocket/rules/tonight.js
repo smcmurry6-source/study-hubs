@@ -29,10 +29,11 @@ const STAGE = {
   encounter: n => isObj(n.meeting) && Array.isArray(n.meeting.from) && n.meeting.from.length > 0 && n.meeting.from.every(id => own(TRADES, id)) && [undefined, scene(n.meeting.scene).id].includes(n.meeting.scene) && (!n.meeting.asked || own(TRADES, n.meeting.asked)) && (!n.meeting.owes || isObj(n.meeting.owes)),
 };
 function nightOk(n) {
+  n.staff = n.staff || []; n.trim = n.trim || 0; if (n.fight) { n.fight.staff = n.fight.staff || []; if (isObj(n.fight.f)) n.fight.f.set = n.fight.f.set || 0; }      // a night from before anyone could be hired
   if (!like(NIGHT, n) || !own(STAGE, n.stage) || !(n.hp > 0 && n.hp <= n.max) || !own(KITS, n.kit) || (n.mood !== null && !own(MOODS, n.mood)) || !REGIONS.some(r => r.id === n.region)) return false;
   if (!whole(n.teach, 0, 99) || !whole(n.story, 0, 3) || !whole(n.depth, 0, 12) || !n.bag.length || !n.bag.every(held) || !n.charms.every(c => own(CHARMS, c))) return false;
   const at = n.path && n.path.stops; if (!Array.isArray(at) || !at.length || !whole(n.at, -1, at.length - 1)) return false;
-  if (!at.every((stop, i) => Array.isArray(stop) && stop.length && stop.every(s => isObj(s) && KINDS.includes(s.kind) && Array.isArray(s.to) && s.to.every(k => whole(k, 0, (at[i + 1] || []).length - 1))))) return false;
+  if (!at.every((stop, i) => Array.isArray(stop) && stop.length && stop.every(s => isObj(s) && KINDS.includes(s.kind) && (!s.who || Array.isArray(s.who) && s.who.length > 0 && s.who.length < 4 && s.who.every(id => own(GERMS, id))) && Array.isArray(s.to) && s.to.every(k => whole(k, 0, (at[i + 1] || []).length - 1))))) return false;
   if (n.at >= 0 && !at[n.at][n.way]) return false;
   if (n.met !== undefined && n.met !== null && !Array.isArray(n.met)) return false; if (n.read && !(Array.isArray(n.read.units) && Number.isFinite(n.read.pay) && Number.isFinite(n.read.sum))) return false; n.pool = n.pool.filter(id => own(DEF, id)); if (!STAGE[n.stage](n)) return false; return Number.isFinite(nights.soFar(n).total);
 }

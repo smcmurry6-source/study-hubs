@@ -85,7 +85,7 @@ module.exports = async function open(o) {
   const api = {
     season, get sky() { return K.sky(); }, art, ...B.api,
     showRooms: K.showRooms, build: K.build, wreck: K.wreck, dress: K.dress, things: K.things, land: K.land, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
-    project: p => view(p), settle: p => view(p, true), free(r) { const [x, y] = middle(), still = mode !== 'fight' && V.near === 1 && V.tx === x && V.ty === y; w.area = r; if (still) home(); },      // nobody has looked around yet: the middle of what's free now
+    project: p => p.page || view(p), settle: p => view(p, true), free(r) { const [x, y] = middle(), still = mode !== 'fight' && V.near === 1 && V.tx === x && V.ty === y; w.area = r; if (still) home(); },      // nobody has looked around yet: the middle of what's free now
     /* looking around the practice: by so many of the page's pixels; so much closer, holding still what's at x, y there (two fingers, the wheel),
        or gliding to it (a button); and what's there. A tap or a drag ends the look at the street */
     pan(dx, dy) { glance = 0; const s = base * V.near; lookAt(V.tx - dx / s, V.ty - dy / s, s); V.x = V.tx; V.y = V.ty; },
@@ -106,6 +106,10 @@ module.exports = async function open(o) {
     /* come closer to it, as close as a finger needs; and keep it in the picture, clear of the buttons, while it's moved by key */
     closer(at, least = 2.4) { glance = 0; const s = clamp(Math.max(base * V.near, least), FAR(), Math.max(CLOSE, base)), p = K.foot(at); V.near = s / base; lookAt(p[0], p[1], s); if (calm) V.snap = true; },
     keep(at) { const a = box(), s = base * V.near, p = K.foot(at), x = (p[0] - V.tx) * s, y = (p[1] - V.ty) * s, w = Math.max(20, a.w / 2 - 60), h = Math.max(20, a.h / 2 - 50); lookAt(V.tx + (x - clamp(x, -w, w - 44)) / s, V.ty + (y - clamp(y, -h, h)) / s, s); if (calm) V.snap = true; },
+    /* somebody known by name: over their head, for a bubble; who's under a finger; who's about; and a wave. meet, talk: what people.js asks when one of them goes to see another */
+    over: id => { const t = K.known.where(id); if (!t) return { page: { x: -999, y: -999 } }; const p = K.foot([t.x, t.y, t.z]); return { page: { x: (p[0] + V.ax - V.x) * V.s, y: (p[1] - t.h + V.ay - V.y) * V.s } }; },
+    who(x, y) { let id = null, least = Infinity; for (const k of K.known.list()) { const t = K.known.where(k), p = t && K.foot([t.x, t.y, t.z]); if (!p) continue; const dx = Math.abs((p[0] + V.ax - V.x) * V.s - x) / Math.max(20, 10 * V.s), dy = Math.abs((p[1] - t.h / 2 + V.ay - V.y) * V.s - y) / Math.max(20, (t.h / 2 + 3) * V.s), d = Math.hypot(dx, dy); if (dx < 1 && dy < 1 && d < least) { least = d; id = k; } } return id; },
+    desk: id => { const t = K.known.where(id); return t && [t.x, t.y, t.z]; }, get about() { return K.known.list(); }, greet: K.known.greet, tint: K.tint, set meet(f) { w.meet = f; }, set talk(f) { w.talk = f; },
     spot: (x, y) => K.spot(x / V.s - V.ax + V.x, y / V.s - V.ay + V.y),
     wide(on) { V.wide = on; if (!on) { glance = 0; home(); } },
     /* the first visit of a season: one look at the street, then back */
@@ -133,6 +137,8 @@ module.exports = async function open(o) {
   const later = (n, get = () => w.E.load(n)) => { let coming = null; return () => coming || (coming = get().catch(e => { coming = null; throw e; })); };
   api.region = later('gumwood'); api.region().catch(() => { /* asked for again when a night begins */ });
   /* and the practice's: its patients' faces, and what they leave. Asked for when it's first by day; without it they come without a picture */
+  /* what everyone says (data/talk.js) */
+  api.lines = later('talk', async () => { const r = await fetch(o.url('talk.json')); if (!r.ok) throw new Error('talk.json'); return r.json(); });
   api.people = later('people'); api.here = n => w.E.has(n);
   /* the practice's rooms, all but the two it starts with. Until they're in, the ones that stand are the lawn they were */
   api.rooms = later('rooms');
