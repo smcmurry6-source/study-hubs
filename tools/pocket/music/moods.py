@@ -9,6 +9,7 @@ Then the scenes of a story, and the opening's."""
 from songs import *
 import others      # the songs that take turns
 import heights     # Enamel Heights' two
+import canals      # the Canals' two
 from songs import SONGS, PAGES
 from band import line, chords, voiced, near, rng
 
@@ -98,6 +99,13 @@ alone('enamel', line('b4:.5 e5:.5 f#5:1.5 b5:.5! g5:1 | e5:1.5 d5:.5 c5:1 e5:1 |
 fights('enamel2', 'F#m | F#m | Dm/F | Dm/F | Bm/F# | Bm/F# | G/F# | C#7sus4', k=4, who='englishhorn', sings='panflute', lonely='f#4:2 c#5:1 b4:3 | a4:4 r:2 | r:6 | r:3 a4:2 f4:1 | f#4:2 c#5:1 d5:3 | b4:4 r:2 | r:6 | c#4:4 r:2'); heals('enamel2', ICE); stops('enamel2', ('a', 0), ('d', -12), ('c', 0), COLD)
 alone('enamel2', line('c#5:1 f#5:1 g#5:2 c#6:1! a5:1 | a5:3 f#5:2 d5:1 | e5:1 a5:1 b5:2 c#6:1 b5:1 | b5:3 g#5:2 r:1 | c#5:1 f#5:1 g#5:2 c#6:1! a5:1 | d6:2 a5:1 f#5:3 | b5:2 a5:1 g#5:2 b5:1 | a5:6', .66, 8, 6), 'F#m | D | A | E | F#m | D | Bm7 E7 | A', bpm=112, beats=6)
 
+# ================================================================ the Canals
+BOAT = ('whistle', 'mandolin', 'bass', 'oboe', 'epiano'); WET = ('mandolin', 'viola', 'flute')
+fights('canals', 'Cm | Cm | Abm/B | Abm/B | Fm/C | Fm/C | Db/C | G7sus4', k=-2, who='oboe', sings='whistle', lonely='c4:1.5 g4:.5 f4:2 | eb4:3 r:1 | r:4 | r:2 eb4:1 b3:1 | c4:1.5 g4:.5 ab4:2 | f4:3 r:1 | r:4 | g3:3 r:1'); heals('canals', WET); stops('canals', ('b', 0), ('d', -12), ('c', 12), BOAT)
+alone('canals', line('g4:.5 c5:.5 d5:1.5 g5:.5! eb5:1 | c5:1.5 bb4:.5 ab4:1 c5:1 | g4:.5 bb4:.5 eb5:1.5 g5:.5 f5:1 | d5:2 bb4:1 d5:1 | g4:.5 c5:.5 d5:1.5 g5:.5! eb5:1 | ab5:1.5 g5:.5 eb5:1 c5:1 | f5:1 eb5:1 d5:1 f5:1 | eb5:4', .66, 8), 'Cm | Ab | Eb | Bb | Cm | Ab | Fm7 Bb7 | Eb')
+fights('canals2', 'Fm | Fm | Dbm/E | Dbm/E | Bbm/F | Bbm/F | Gb/F | C7sus4', k=3, who='oboe', sings='whistle', lonely='f4:2 c5:1 bb4:3 | ab4:4 r:2 | r:6 | r:3 ab4:2 e4:1 | f4:2 c5:1 db5:3 | bb4:4 r:2 | r:6 | c4:4 r:2'); heals('canals2', WET); stops('canals2', ('a', 0), ('d', -12), ('c', 12), BOAT)
+alone('canals2', line('c5:1 f5:1 g5:1 c6:2! ab5:1 | ab5:3 f5:2 db5:1 | eb5:1 ab5:1 bb5:1 c6:2 bb5:1 | bb5:3 g5:2 r:1 | c5:1 f5:1 g5:1 c6:2! ab5:1 | db6:2 ab5:1 f5:3 | bb5:2 ab5:1 g5:2 bb5:1 | ab5:6', .66, 8, 6), 'Fm | Db | Ab | Eb | Fm | Db | Bbm7 Eb7 | Ab', bpm=112, beats=6)
+
 # ================================================================ the practice
 TIMES = {t: [t, t + '2', t + '3'] for t in ('morning', 'evening', 'night')}
 for v in TIMES.values(): [colors(id) for id in v]
@@ -131,4 +139,4 @@ song('opening_desk', secs='a', bpm=80, key=0, room='hall', loud=-1, parts=lambda
 SONGS['opening']['modes'] = {k: 'opening_' + k for k in ('mail', 'ferry', 'door', 'desk')}
 
 # which songs take turns, by the name the game asks for. DAY: the practice's, which rest between songs and take in the radio's tunes
-CYCLES = {**TIMES, 'gumwood': ['gumwood', 'gumwood2'], 'enamel': ['enamel', 'enamel2']}; DAY = list(TIMES)
+CYCLES = {**TIMES, 'gumwood': ['gumwood', 'gumwood2'], 'enamel': ['enamel', 'enamel2'], 'canals': ['canals', 'canals2']}; DAY = list(TIMES)

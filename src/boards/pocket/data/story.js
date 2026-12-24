@@ -131,7 +131,7 @@ const STORY = {
       [J, 'away', 'If he asks, tell him I never minded the company.'],
     ], after: [
       [J, 'glad', 'I lay down. Nothing happened. It was marvelous.'],
-      [YOU, 'calm', 'It’s clean and it’s sealed. It’ll want a crown on top, to keep it strong.'],
+      [YOU, 'calm', 'It’s clean and it’s sealed. It’ll want a crown, to keep it strong.'],
       [J, 'laughing', 'A crown. Wait till I tell the gulls.', 'funny'],
       [null, 'calm', 'Timmy says there’s a wall at the very bottom, where no patient could reach. There’s a neat little arrow on it.', 'uneasy'],
       [null, 'lost', 'And two sets of initials: A.L., and a tiny S. The A.L. is like the one in his headlamp.'],
