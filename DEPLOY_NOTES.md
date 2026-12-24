@@ -32,6 +32,8 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-24 (Boards branch only, Deep Pocket: Enamel Heights)** — A second place to go at night, once Marlo's story is told: a snowy mountain with an old sugar mine, five new germs (Mutans, Lacto, the Gremlin, White Spot and The Cavity), five new people to meet, snow that melts 2 of your
+  Block a turn unless a Sealant is set, and three nights with Dot, the baker. It heals as Gumwood does, and tonight's sheet asks which of the two to go to. Its own songs and film come next (DP-11b). A region has its own script and pictures, fetched the first time a night goes there.
 - **2026-12-24 (Boards branch only, Deep Pocket: how Marlo's story ends)** — After Gumwood's third night the story ends in a short film, not a talk: the raft goes, Marlo's last visit, Rosa's drawer, and the lighthouse. It can be skipped, is told in words if its pictures don't
   come, and can be watched again from the almanac's Stories page. Closing the game before a night's closing scene no longer leaves Continue stuck. `tools/pocket/reel.js` records such a film with its sound; `tools/pocket/sounds.mjs` fetches the game's sound from the audio site.
 - **2026-12-24 (Boards branch only, Deep Pocket: music that listens)** — The music follows what's going on: it steps back while you read, builds as the last germ goes down, thins out when you're low, speeds up for a boss's last quarter, and plays you home after a loss. Camps,

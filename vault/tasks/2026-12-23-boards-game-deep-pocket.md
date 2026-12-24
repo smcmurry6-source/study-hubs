@@ -63,7 +63,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] `migration_v111.sql` applied (2026-12-23, Sam in chat: "Merge the migration"), in `supabase/schema.sql` here; its job, `sh-game`, runs every 5 minutes
 - [ ] v110's and v111's lines in `supabase/schema.sql` on `main` too (they're on `claude/boards-hub` only): until then a migration written from `main`'s copy of
       `submit_arcade_score` or `sh_session_start` would undo v110
-- [ ] Nights in a region other than Gumwood: `main.js`, `world/burrow.js` and `world/index.js` still name Gumwood (DP-11; the list is in ART_AND_SOUND.md)
+- [x] Nights in a region other than Gumwood: `main.js`, `world/burrow.js` and `world/index.js` still name Gumwood (DP-11; the list is in ART_AND_SOUND.md). *Done in DP-11, 2026-12-24*
 - [x] **Sam merges the audio site's pull request** ([study-hubs-audio #3](https://github.com/smcmurry6-source/study-hubs-audio/pull/3)), which lets it carry the game's sound (DP-06)
 - [x] After that: `node tools/pocket/push.mjs`, and what it changes committed: the sound is on in the hub (2026-12-23)
 - [ ] The picture sheets move from `hubs/boards/game/` to the audio site too, both files of each named in `content/game.json`

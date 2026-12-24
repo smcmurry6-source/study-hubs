@@ -76,6 +76,7 @@ and is the same origin:
 - Files are named by their content, so they're cached for good and an update downloads only what changed.
 - **A sheet is two pictures** (DP-05): `<name>.webp` (material, shade, glow, exact) and `<name>-shape.webp` (surface direction and depth, half size, squeezed), so
   `game.json` names both. `pocket`, `burrow` and `clinic` load when the game opens, `gumwood` and the practice's `rooms` behind them; a night waits for its region.
+  Every region after Gumwood also has a script of its own (`game/<id>.js`, at most 24 KB gzipped, from `src/boards/pocket/regions/`), run once when it's first needed. The four seasons' frames are `game/<season>.json`, fetched with their pictures.
 - `prototype/` holds the first sheets (1 MB, once). It is deleted from the branch at launch.
 
 ## Saves

@@ -75,7 +75,7 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   `node tools/pocket/push.mjs`. The picture sheets still sit in `hubs/boards/game/`; they can move there now.
 - [ ] **▲ Sam plays Gumwood** on a phone, with sound, for a few nights. Is it fun on the third night? Too easy? Is the music good?
   Change the recipe here, before seven more regions copy it. *Sam said "continue" on 2026-12-23, before answering these, so Part 2 goes on; ask again before DP-11, the first
-  region that copies Gumwood.*
+  region that copies Gumwood. On 2026-12-24 Sam wrote "Start dp-11", without answering them: they're still open.*
 
 ## Part 2: everything around it
 
@@ -169,7 +169,8 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   *Done 2026-12-24. For the next session:* "A staged ending" in [ART_AND_SOUND.md](ART_AND_SOUND.md) is the recipe. A region's film is one entry in `world/ending.js` (in `more.js`), played by the opening's own player (`staged()` in `ui/opening.js`), so `open.js` is
   fetched for it. It takes the place of the third night's closing talk, and a region without an entry, or one whose pictures can't be fetched, still has the talk. Gumwood's is 14 beats, 58 seconds. *Lore placed:* the letter goes in Rosa's drawer, there's orange fur on the soup
   bowl, and Floss leaves by the window. `reel.js` makes the recording with its sound. Sizes: `pocket.js` with its CSS 177.5 of 180, `more.js` 32.8 of 60, `open.js` 18.3 of 24.
-- [ ] **▲ Sam plays a week,** from New game: the opening, the clinic, days, helpers, two kits. From here the game is whole, with one region.
+- [ ] **▲ Sam plays a week,** from New game: the opening, the clinic, days, helpers, two kits. From here the game is whole, with one region. *Sam wrote "Start dp-11" on 2026-12-24, right
+  after DP-10d, without saying how a week of playing went, so Part 3 has begun and this box stays open.*
 
 ## Part 3: the world
 
@@ -177,7 +178,20 @@ Each region: its look, five germs, five encounters, its own rule, its person's t
 with the parts that react ([ART_AND_SOUND.md](ART_AND_SOUND.md), "Fresh, and listening to you") and its sounds, and its share of [LORE.md](LORE.md): threads, legend, postcard, staged ending, callbacks and ten small details. Each ends with a contact sheet and a short recording for Sam, who can say "change this" while the next one
 is being built.
 
-- [ ] **DP-11 Enamel Heights**
+- [x] **DP-11 Enamel Heights:** the place, its five germs, five people to meet, acid snow, Dot's three nights, how it heals, and its share of the lore. Split in two: its songs, sounds and staged ending are DP-11b.
+  *Done 2026-12-24. For the next session:* how a region is added now is in the recipe ([ART_AND_SOUND.md](ART_AND_SOUND.md), "How a region is wired in"): it has a script of its own (`game/enamel.js`, 9.0 of 24 KB), fetched with its pictures (669 of 700 KB) the first
+  time a night goes there. Tonight's sheet has a button for each region once there are two open; a region the student hasn't finished is picked for them. Until DP-11b it plays Gumwood's songs and air (`tune` in `data/patients.js`), and Dot's third night ends in a talk.
+  Sizes: `pocket.js` with its CSS 177.7 of 180 KB, `more.js` 34.6 of 60, `open.js` 18.3 of 24.
+  *Placed.* Threads: the wrapper word *your* (on a crystal, after Dot's first night), the wheel over the mine that turns with nobody there, rails that go TO THE FAIR, Dot asking after old post, and Rosa promising to say. Legend: the miner who never came up. Postcard: the Heights'.
+  Ten details and two more, in `data/notice.js`: the way into the mine, the wheel, the rails, the signpost, the snowman, the skis, the crystal, the icicles, the lit window, the snow that fizzes (ordinary snow once Dot's first night is won) and the paper snowflakes. Callbacks: 14 in `data/callbacks.js`
+  (the yeti's mitten, the germ in a hard hat, the box, the canary, the boss, White Spot's letter, Dot's tastes, cold water, both wrappers on the radio), with headlines and small ads in `data/molar.js`. A keepsake: sugar from the old mine.
+- [ ] **DP-11b Enamel Heights' songs, sounds and staged ending.** Split from DP-11, which left Gumwood's music standing in.
+  *Songs:* two, as "A region's music" in [ART_AND_SOUND.md](ART_AND_SOUND.md) says: glass bells, harp, wind ([WORLD.md](WORLD.md)), each with its fight, spark, modes and the four beds it grows through; not Gumwood's keys, pace or band. Then take `tune: 'gumwood'` out of `data/patients.js`.
+  *Sounds:* the five germs' voices, the region's air (wind, the wheel's one squeaking note, icicles), and the snow's fizz, which borrows `splat` in `act.js` `melt()`. `sound/player.js` still asks for `fx-gumwood` whatever the region.
+  *Staged ending:* `ENDINGS.enamel` in `world/ending.js`, from Dot's third `after` in `data/story.js`; `staged` in `ui/opening.js` still draws Gumwood's region (`W.region('gumwood')`), so give it the region's, and take `enamel` out of `WAITS` in `game-story.test.js`.
+  *Needs* the repo `smcmurry6-source/study-hubs-audio` attached (`add_repo`) to publish the sound.
+  *Done when:* a night there has its own two songs, which react as Gumwood's do (`game-music.js` walks its table there too), at most 1.6 MB a song and 0.5 for its reacting parts; the film plays once after Dot's third night, with motion reduced and at 320 px too, and again from the almanac; Sam has a
+  short recording of the region with its sound (`reel.js --region enamel`).
 - [ ] **DP-12 The Canals**, and the end of Act 1
 - [ ] **DP-13 Bridgeworks**
 - [ ] **DP-14 Papilla Meadows**
