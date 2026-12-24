@@ -31,6 +31,7 @@ function tonight(page, save, t, { pack, onPlace, onTap, onGo, onBack, onRead, as
     ${t.places.length > 1 ? `<div class="dp-sets" role="group" aria-label="Where tonight">${t.places.map(r => `<button type="button" id="dp-at-${r.id}" data-at="${r.id}" aria-pressed="${r.id === t.at}">${r.name}</button>`).join('')}</div>` : ''}
     ${t.solace ? '<p class="dp-box">Last night was rough. Someone left Timmy a charm.</p>' : ''}
     ${t.back ? '<p class="dp-box">Good to see you. Somebody swept the paths and left Timmy a charm, and it’s a quiet one tonight.</p>' : ''}
+    ${t.rule ? `<div class="dp-box" id="dp-rule"><b>${t.rule[0]}</b><div>${t.rule[1]}</div></div>` : ''}
     ${mood ? `${lesson(t.lessons.mood)}<div class="dp-box"><b>Tonight: ${esc(mood.name)}</b><div>${esc(mood.text)}</div></div>` : ''}
     ${t.pair ? `${lesson(t.lessons.mood)}<h2 class="dp-stem dp-ask" id="dp-pairH">Rosa booked two. Who will you see?</h2><div class="dp-cards3" role="group" aria-labelledby="dp-pairH">${t.pair.map((g, i) => `<button type="button" class="dp-big dp-person" data-pair="${i}" aria-pressed="${!i}"><div class="dp-pic dp-room">${g.face ? `<img src="${g.face}" alt="">` : ''}</div><div><b>${esc(g.name)}</b><em>${esc(MOODS[g.mood].name)}</em><span>${esc(MOODS[g.mood].text)}</span></div></button>`).join('')}</div>` : ''}
     ${pack ? pack.html : ''}

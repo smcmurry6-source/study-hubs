@@ -50,7 +50,7 @@ test('everyone in a region with its own scenes is drawn: the germs, the ones tha
 });
 test('a region that’s built is whole: its place, its patient, its germs’ ways of moving, and both its healings', () => {
   const PLACES = require(path.join(root, 'src/boards/pocket/world/places.js')), PATIENTS = data('patients.js'), { TELLS } = require(path.join(root, 'src/boards/pocket/rules/talk.js')), { REGULARS } = data('town.js'); eq(keys(PLACES).sort(), ['gumwood', ...BUILT].sort()); eq(keys(PATIENTS).sort(), keys(PLACES).sort()); eq(keys(TELLS).sort(), keys(PLACES).sort()); eq(keys(SCENES).sort(), keys(PLACES).sort()); eq(keys(STORY).sort(), keys(PLACES).sort());
-  for (const r in PATIENTS) { const p = PATIENTS[r]; ok(REGULARS[p.who], r); eq(p.nights.length, 3, r); [...p.nights, p.again, p.what].forEach(t => line(t, r)); ok(p.name && p.clear, r); } for (const r of BUILT) ok(keys(LOOKS).some(id => GERMS[id] && GERMS[id].region === r), r);
+  for (const r in PATIENTS) { const p = PATIENTS[r]; ok(REGULARS[p.who], r); eq(p.nights.length, 3, r); [...p.nights, p.again, p.what].forEach(t => line(t, r)); ok(p.name && p.clear, r); if (p.rule) { name(p.rule[0], r); line(p.rule[1], r); } } for (const r of BUILT) ok(keys(LOOKS).some(id => GERMS[id] && GERMS[id].region === r), r);
 });
 test('five people to meet in a region, each with trades of their own words, true to what the trade does', () => {
   const ids = Object.values(SCENES).flat().map(s => s.id); eq(new Set(ids).size, ids.length);

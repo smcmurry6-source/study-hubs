@@ -442,7 +442,7 @@ for (const n in w.E.SPR.gerS.a) AS[n] = ['gerS', ...w.E.SPR.gerS.a[n]]; AN.baby 
 const middle = () => (T.x + (on()[0] || prop || { x: 56 }).x) / 2 + 14;
 go('gumwood');
 return { dress, middle, go, gum: made.gumwood, api: { reset, enter, carry, join, attack, throwTool: (id, to, onLand) => throwTool(id, G[to[0]], onLand, false, to.map(i => G[i])), guard, gleam, beam, cut, foeMove, rage, foeDies, befriend, slipAway, timmyFalls, setPlates, foePos, timPos, poison, cheer, flinch, roarSmall, arrive, sleep, got, goOn,
-deep(i, k) { const g = G[i]; if (!g) return; const was = g.deep || 0; g.deep = k > 2 / 3 ? 0 : k > 1 / 3 ? 1 : 2; if (g.deep > was && w.E.SPR[g.L.sheet] && w.E.SPR[g.L.sheet].a.gidle1) { shake(7); burst(g.x - 20, 40, 16, { c: C.rock, v: 130, up: 60, s: 2.6, spin: true, life: .8, z: 90 }); } }, async mend(i) { const g = G[i]; pose(g, 'well', 0); glow(g.x, 50, C.mint[1], 60, .5); burst(g.x, 44, 12, { k: 2, c: C.mint, v: 50, up: 40, g: -20, s: 4, s1: .5, life: .8, add: true, floor: null, z: 90 }); await wait(140); g.f = 1; await wait(240); if (g.set === 'well') rest(g); },
+deep(i, k) { const g = G[i]; if (!g) return; const was = g.deep || 0; g.deep = k > 2 / 3 ? 0 : k > 1 / 3 ? 1 : 2; if (g.deep > was && w.E.SPR[g.L.sheet] && w.E.SPR[g.L.sheet].a.gidle1) { shake(7); burst(g.x - 20, 40, 16, { c: C.rock, v: 130, up: 60, s: 2.6, spin: true, life: .8, z: 90 }); } }, /* the snow, at Timmy's Block */ melt() { burst(T.x + 8, 58, 14, { k: 5, c: C.goo, v: 34, up: 30, g: -30, s: 2, s1: 5, life: .8, z: 92, a: .8 }); }, async mend(i) { const g = G[i]; pose(g, 'well', 0); glow(g.x, 50, C.mint[1], 60, .5); burst(g.x, 44, 12, { k: 2, c: C.mint, v: 50, up: 40, g: -20, s: 4, s1: .5, life: .8, add: true, floor: null, z: 90 }); await wait(140); g.f = 1; await wait(240); if (g.set === 'well') rest(g); },
 block(on) { T.shieldTo = on ? 1 : 0; if (T.set === 'idle' || T.set === 'dam') rest(T); }, dose(i, n) { G[i].dose = n; }, aim(i) { aimed = i; }, here: () => prop && prop.who, hides: x => !!prop && Math.abs(prop.x - x) < 34, bloom: () => place.cleared(), propPos: h => ({ x: prop ? prop.x : 56, y: h * 24 }), look: LOOK.of, way: wayOf, grumble: i => says(G[i]), well: (l, n) => place.well(l, n), bleed: on => place.bleed(on), wrapper: on => place.wrapper(on), picture: n => place.picture(n), postcard }, drawFight };
 };
 });
@@ -2036,7 +2036,7 @@ for (const f of alive(s)) if (f.dose > 0) {
 const n = Math.min(f.hp, f.tartar > 0 ? Math.ceil(f.dose / 2) : f.dose), hit = { foe: s.foes.indexOf(f), tar: 0, dmg: n }; f.hp -= n; s.dealing += n; hit.hp = f.hp; hit.tartar = f.tartar;
 f.dose = Math.max(0, f.dose - (has(s, 'poison') ? num('poison') : 2)); ev.push({ k: 'tick', foe: hit.foe, hit, dose: f.dose }); fallen(s, f, ev, 'medicine');
 }
-if (s.region === 'enamel' && s.block && !sets(s, 'sealant').length) s.block = Math.max(0, s.block - 2);
+if (s.region === 'enamel' && s.block && !sets(s, 'sealant').length) { const n = Math.min(2, s.block); s.block -= n; ev.push({ k: 'melt', n, block: s.block }); }
 for (const f of alive(s)) if (!f.down) hook(s, f, 'end', ev);
 if (!check(s, ev)) {
 for (const f of alive(s)) { if (s.hp <= 0 || f.down) break; act(s, f, ev); }
@@ -2122,6 +2122,7 @@ async hurt(e) { play('floss', 0, 0, e.foe); W.cut(e.foe); hit(e.hit); await W.wa
 async floss(e) { await DO.hurt(e); },
 async beam(e) { sound.play('beam'); page.shout('Three in a row!', 'gold'); await W.beam(e.foe, () => hit(e.hit, true)); },
 async block(e) { sound.play('shield'); show.block = e.block; draw(); await W.guard(true); },
+async melt(e) { sound.play('splat'); show.block = e.block; W.melt(); page.popup(W.timPos(2.6), `Acid snow: ${e.n} Block`, 'note'); draw(); await W.wait(260); },
 async help(e) { W.help(); page.popup(W.timPos(3), `${GERM.of(e.id).name}!`, 'heal'); await W.wait(120); },
 async heal(e) { show.hp = e.hp; sound.play('heal'); page.popup(W.timPos(2.2), `+${e.n}`, 'heal'); draw(); await W.wait(180); },
 async sting(e) { show.hp = e.hp; sound.play('hurt', e.n); W.flinch(); page.popup(W.timPos(2), e.n, 'me'); page.jolt('me'); draw(); await W.wait(260); },
@@ -2750,6 +2751,7 @@ const p = page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-h">The first
 ${t.places.length > 1 ? `<div class="dp-sets" role="group" aria-label="Where tonight">${t.places.map(r => `<button type="button" id="dp-at-${r.id}" data-at="${r.id}" aria-pressed="${r.id === t.at}">${r.name}</button>`).join('')}</div>` : ''}
 ${t.solace ? '<p class="dp-box">Last night was rough. Someone left Timmy a charm.</p>' : ''}
 ${t.back ? '<p class="dp-box">Good to see you. Somebody swept the paths and left Timmy a charm, and it’s a quiet one tonight.</p>' : ''}
+${t.rule ? `<div class="dp-box" id="dp-rule"><b>${t.rule[0]}</b><div>${t.rule[1]}</div></div>` : ''}
 ${mood ? `${lesson(t.lessons.mood)}<div class="dp-box"><b>Tonight: ${esc(mood.name)}</b><div>${esc(mood.text)}</div></div>` : ''}
 ${t.pair ? `${lesson(t.lessons.mood)}<h2 class="dp-stem dp-ask" id="dp-pairH">Rosa booked two. Who will you see?</h2><div class="dp-cards3" role="group" aria-labelledby="dp-pairH">${t.pair.map((g, i) => `<button type="button" class="dp-big dp-person" data-pair="${i}" aria-pressed="${!i}"><div class="dp-pic dp-room">${g.face ? `<img src="${g.face}" alt="">` : ''}</div><div><b>${esc(g.name)}</b><em>${esc(MOODS[g.mood].name)}</em><span>${esc(MOODS[g.mood].text)}</span></div></button>`).join('')}</div>` : ''}
 ${pack ? pack.html : ''}
@@ -3274,7 +3276,7 @@ def("data/patients.js", function(module, require){
 module.exports = {
 gumwood: { who: 'marlo', name: 'Marlo', what: 'Marlo keeps the lighthouse, and has a deep pocket in Gumwood.', clear: 'Flowers are coming up all the way down.', again: 'The Red Complex has grown back. It does that.',
 nights: ['The upper path tonight. Old Calculus sits at the end of it, bigger than he should be.', 'Deeper down tonight. Old Calculus grew back, and he remembers you.', 'All the way to the bottom tonight, where the Red Complex lives: three of them, on one raft.'] },
-enamel: { who: 'dot', name: 'Dot', tune: 'gumwood', what: 'Dot bakes for the whole town, and has a sore tooth in Enamel Heights.', clear: 'It’s snowing, and it’s only snow.', better: 'That tooth feels better', again: 'The Cavity has opened up again. Someone’s been at the cookies.',
+enamel: { who: 'dot', name: 'Dot', tune: 'gumwood', what: 'Dot bakes for the whole town, and has a sore tooth in Enamel Heights.', clear: 'It’s snowing, and it’s only snow.', better: 'That tooth feels better', rule: ['Acid snow', 'At the end of your turn it melts 2 of your Block. A Set Sealant keeps it off.'], again: 'The Cavity has opened up again. Someone’s been at the cookies.',
 nights: ['The snow up there fizzes tonight. White Spot is out in it, and hitting him hardly helps. Your Block does.', 'Down past the mine tonight. White Spot is back, a little less there than before.', 'Into the mine tonight, where the Cavity is. It gets deeper as you go. Anything you Set in it plugs it.'] },
 };
 });
