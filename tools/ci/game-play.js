@@ -351,7 +351,7 @@ async function place(browser, { width, height, still, dark }) {
 }
 /* the rooms: a plot tapped, built and made better, a section read in the Library for tonight, and the charm the Surgery suite keeps for the next night */
 async function rooms(browser, { width, height, still, dark }) {
-  const { ctx, p, errors } = await open(browser, { width, height, still, dark, before: () => { window.DP_WHEN = { day: '2027-07-15', hour: 9.5 }; } }), at = `${width}px`, bad = [], best = { level: 9, 'story:gumwood': 3, 'told:gumwood:3:after': 1, 'season:summer': 2027 }; for (const k in LESSONS) best['seen:' + k] = 1;
+  const { ctx, p, errors } = await open(browser, { width, height, still, dark, before: () => { window.DP_WHEN = { day: '2027-07-15', hour: 9.5 }; } }), at = `${width}px`, bad = [], best = { level: 9, 'story:gumwood': 3, 'told:gumwood:3:after': 1, 'season:summer': 2027, ...PAST }; for (const k in LESSONS) best['seen:' + k] = 1;
   const { boss } = nights(), v = tonight.pack({ night: boss, q: queue.start(), asked: null, given: N.soFar(boss).total, missed: [] }), save = { v: 2, born: { t: 0 }, purse: { d: { n: 1, earned: 30000, fights: 12, wins: 8 } }, bought: { 'library:1': 1250, 'surgery:1': 2500, 'surgery:2': 5000, 'surgery:3': 8750, 'hygiene:1': 300 }, best, last: {}, clinic: { rooms: {} } };
   const look = async name => { await settled(p); if (shots) await p.screenshot({ path: path.join(shots, `rooms-${name}-${width}.png`) }); bad.push(...(await wrong(p)).map(w => `${name}: ${w}`)); assert.deepEqual(errors, [], name); }, get = f => p.evaluate(f), tap = async s => { await p.waitForTimeout(400); await p.click(s); };
   // the practice comes to rest, then the room is tapped where it is
