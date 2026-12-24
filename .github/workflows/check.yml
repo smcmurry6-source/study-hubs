@@ -132,7 +132,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [desktop, phone]   # the desktop half has the question-bank lint and preview safety; the phone half the top bars
+        part: [desktop, phone, game]   # the desktop half has the question-bank lint and preview safety; the phone half the top bars; Deep Pocket is played in a job of its own
     steps:
       - uses: actions/checkout@v7
         with:
@@ -151,15 +151,16 @@ jobs:
             npx playwright install chromium
           }
       - name: Click through the hubs this PR changes (every hub on main or when a shared file changes) and lint their question banks
+        if: ${{ matrix.part != 'game' }}
         env:
           SMOKE_CHANGED_FROM: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
           SMOKE_PART: ${{ matrix.part }}
         run: node tools/ci/smoke.js
       - name: Deep Pocket, played by a script in the hub on a laptop and two phones
-        if: ${{ !cancelled() && matrix.part == 'desktop' }}
+        if: ${{ !cancelled() && matrix.part == 'game' }}
         run: node tools/ci/game-play.js
       - name: Deep Pocket's music, listened to through a scripted night (every change on a bar, none over a question)
-        if: ${{ !cancelled() && matrix.part == 'desktop' }}
+        if: ${{ !cancelled() && matrix.part == 'game' }}
         run: node tools/ci/game-music.js
       - name: Preview safety (no production requests, noindex, fixtures)
         if: ${{ !cancelled() && matrix.part == 'desktop' }}

@@ -183,6 +183,7 @@ is being built.
   time a night goes there. Tonight's sheet has a button for each region once there are two open; a region the student hasn't finished is picked for them. Until DP-11b it plays Gumwood's songs and air (`tune` in `data/patients.js`), and Dot's third night ends in a talk.
   Sizes: `pocket.js` with its CSS 177.7 of 180 KB, `more.js` 34.6 of 60, `open.js` 18.3 of 24. DP-12's five germs won't fit in what's left of the first: a region's looks (`world/looks.js`) can move to
   its own script first, and the map and almanac ask for the script before they draw one.
+  CI plays the game in a job of its own now, `smoke (game)`: with a second region it no longer fit in the desktop job's 20 minutes.
   *Placed.* Threads: the wrapper word *your* (on a crystal, after Dot's first night), the wheel over the mine that turns with nobody there, rails that go TO THE FAIR, Dot asking after old post, and Rosa promising to say. Legend: the miner who never came up. Postcard: the Heights'.
   Ten details and two more, in `data/notice.js`: the way into the mine, the wheel, the rails, the signpost, the snowman, the skis, the crystal, the icicles, the lit window, the snow that fizzes (ordinary snow once Dot's first night is won) and the paper snowflakes. Callbacks: 14 in `data/callbacks.js`
   (the yeti's mitten, the germ in a hard hat, the box, the canary, the boss, White Spot's letter, Dot's tastes, cold water, both wrappers on the radio), with headlines and small ads in `data/molar.js`. A keepsake: sugar from the old mine.
