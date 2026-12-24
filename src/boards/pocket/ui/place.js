@@ -6,11 +6,11 @@ const P = require('../rules/place.js'), THINGS = require('../data/things.js'), R
 const DIR = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }, room = id => id === 'yard' ? 'Front yard' : ROOMS[id].name;
 module.exports = function placing(g) {
   const { page, save, sync, sound } = g, { $ } = page; let list = [], hand = null, from = null, roll = null, off = [0, 0];
-  const counts = () => P.counts(save), here = t => ({ kind: t.kind, side: t.spot.side, turn: t.spot.turn, at: P.at(t.spot, t.kind) }), by = id => list.find(t => t.id === id), name = t => THINGS[t.kind].name, on = () => g.phase() === 'place', all = t => P.open(list, t.id, save.levels, t.turn);
+  const counts = () => P.counts(save), here = t => ({ kind: t.kind, metal: t.metal, side: t.spot.side, turn: t.spot.turn, at: P.at(t.spot, t.kind) }), by = id => list.find(t => t.id === id), name = t => THINGS[t.kind].name, on = () => g.phase() === 'place', all = t => P.open(list, t.id, save.levels, t.turn);
   /* where everything is now, from the save. Every time the practice is shown */
-  function refresh() { list = P.settle(counts(), save.levels, save.things); if (hand && !by(hand.id)) hand = null; g.world().things(list); g.world().dress(Object.fromEntries(Object.keys(ROOMS).map(r => [r, { paper: save.wears('paper', r), floor: save.wears('floor', r) }]))); }
+  function refresh() { list = P.settle(counts(), save.levels, save.things).map(t => ({ ...t, metal: P.metal(save, t.kind) })); if (hand && !by(hand.id)) hand = null; g.world().things(list); g.world().dress(Object.fromEntries(Object.keys(ROOMS).map(r => [r, { paper: save.wears('paper', r), floor: save.wears('floor', r) }]))); }
   const any = () => list.length > 0 && g.world().here('people') && (!Object.keys(save.goods).length || g.world().here('decor'));
-  const pic = kind => { const [n, a] = THINGS[kind].art, W = g.world(), s = W.sprite(n); return s ? `<img src="${W.still(n, a ? s.a[a][0] : 0, { amb: THINGS[kind].needs ? .3 : .5, ...(THINGS[kind].pal ? { map: W.tint(THINGS[kind].pal), tag: kind } : {}) })}" alt="">` : ''; };
+  const pic = kind => { const [n, a] = THINGS[kind].art, W = g.world(), m = P.metal(save, kind), s = W.sprite(n); return s ? `<img src="${W.still(n, a ? s.a[a][0] : 0, { amb: m !== undefined ? .12 : THINGS[kind].needs ? .3 : .5, ...(THINGS[kind].pal ? { map: W.tint(THINGS[kind].pal), tag: kind } : m ? { map: m, tag: m.join() } : {}) })}" alt="">` : ''; };
   /* ---------- the bar ---------- */
   function bar(html, label) { const b = $('place'); b.innerHTML = html; b.setAttribute('aria-label', label); b.hidden = false; page.layout(); return b; }
   /* at: the thing whose button gets the focus */
@@ -36,10 +36,10 @@ module.exports = function placing(g) {
   /* the same in words: which square of the room it's over */
   const tell = () => { const { side, c, r } = hand.spot; page.say(`${name(hand)}: ${room(hand.spot.room)}, ${side === 'f' || side === 'r' ? `row ${r + 1}, square ${c + 1}` : `${side === 'l' ? 'left' : 'back'} wall, ${r ? 'high' : 'low'}, square ${c + 1}`}.`); };
   /* ---------- in your hand ---------- */
-  function show(follow) { const at = P.at(hand.spot, hand.kind); g.world().hold({ id: hand.id, kind: hand.kind, side: hand.spot.side, turn: hand.turn, at, dots: hand.all.map(s => P.at(s, hand.kind)) }); if (follow) g.world().keep(at); }
+  function show(follow) { const at = P.at(hand.spot, hand.kind); g.world().hold({ id: hand.id, kind: hand.kind, metal: hand.metal, side: hand.spot.side, turn: hand.turn, at, dots: hand.all.map(s => P.at(s, hand.kind)) }); if (follow) g.world().keep(at); }
   function start() { hand = roll = from = null; refresh(); g.to('place'); tray(); const f = $('place').querySelector('button'); if (f) f.focus({ preventScroll: true }); page.say('Your things. Pick one up to move it.'); }
   function pick(id) {
-    const t = by(id), W = g.world(); if (!t) return; hand = { id, kind: t.kind, turn: t.spot ? t.spot.turn : 0, was: t.spot }; hand.all = all(hand);
+    const t = by(id), W = g.world(); if (!t) return; hand = { id, kind: t.kind, metal: t.metal, turn: t.spot ? t.spot.turn : 0, was: t.spot }; hand.all = all(hand);
     if (!hand.all.length) { hand = null; page.say('There’s no room left for it.'); page.shout('No room left for it'); return; }
     hand.spot = t.spot || hand.all[W.middle(hand.all.map(s => P.at(s, t.kind)))]; sound.play('pick'); W.closer(P.at(hand.spot, hand.kind)); show(); held(); tell();
   }

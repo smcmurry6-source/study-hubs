@@ -18,6 +18,7 @@ here into pixel sprites that keep their depth, surface direction, material and g
 | What a season brings: snow caps, a snowman, blossom, flowers, pumpkins, and people dressed for it | `seasons.glsl`; `GARB` in `clinic.glsl` for clothes; jobs in `yardjobs.js` | the same, with `winter`, `spring`, `summer` or `fall` |
 | The patients' faces | `patients.glsl` (hair, glasses and beards by build; five faces each) | the same, with `people` |
 | The two children, what patients leave, Floss and the basket, keepsakes | `clinic.glsl` (`KID`, `THANKS`, `FLOSS`, `KEEP`) | the same, with `people` |
+| What milestones earn, and the notice board in the yard | `clinic.glsl` (`AWARD`, `NOTICE`) | the same, with `people`; `python3 awardsheet.py out.png` shows all sixteen in copper, silver and gold |
 | The 100 things in the catalog | `decor/<set>.glsl`, with `decor/kit.glsl` for what they share; jobs from `src/boards/pocket/data/decor.js` (`decorjobs.js`) | `node decorjobs.js <set or id>,...`, `python3 decorsheet.py out.png <set>` to look at them, `python3 pack.py decor` |
 | The ten wallpapers and ten floors | `decorpaper.py`, which draws them flat | `python3 pack.py decor` |
 | Only colors | `mats.js` | `python3 pack.py` |

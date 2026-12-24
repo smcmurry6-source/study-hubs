@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-24 · DP-10a, what you look back on in Deep Pocket.** A notice board at the practice: three small jobs with no time limit, sixty milestones with keepsakes and twelve instruments, and an almanac with a page for how often "I'm sure" was right. Coming
+back after a week starts with a gentle night. The browser test found that a double tap on Collect also swapped the job that had just gone up, and the new `game-goals.test.js` that a board the game couldn't read stopped it. The Library, Build and
+the catalog moved to `more.js` to make room.
+
 **2026-12-24 · DP-09b, the bones of Deep Pocket's story.** The whole story as a two-page outline (`docs/boards/game/OUTLINE.md`); a memory of what a player did, with 71 lines that bring it up later; The Harbor Molar, a
 one-page paper for the waiting room; and Gumwood's first candy wrapper, the lantern nobody lights, eleven things to tap and a postcard. The new test (`game-story.test.js`) found a line that could never come up and a headline that could have been untrue.
 What prints all this is a second script, `more.js`, since `pocket.js` is within 4 KB of its limit.

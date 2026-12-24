@@ -9,9 +9,11 @@
      most    how many of them can be out or in the box. Past that they're only counted
      start   where the first ones go by themselves, or as near to it as there's room, a kind at a time in this order. The ones after that wait in the box */
 'use strict';
-const { GERMS } = require('./germs.js');
+const { GERMS } = require('./germs.js'), { SHELVES } = require('./milestones.js');
 /* something from everyone and everything that mattered: the boss at the end of a region's story, a night cleared in each season, and each kind of germ that has made friends */
 const kept = (name, art, needs, start, more) => ({ name, on: 'wall', w: 2, d: 1, turns: 3, art: ['keep', art], most: 1, needs, start: start ? [start] : [], ...more }), STARTS = { gingi: 'op l 2 0' };
+/* and one for each shelf of milestones that has one: copper from the first, then silver, then gold (rules/place.js metal()) */
+const awards = Object.fromEntries(SHELVES.filter(s => s.keep).map(s => ['a-' + s.id, kept(s.name, s.keep, ['a:' + s.id, 1], null, { art: ['award', s.keep] })]));
 module.exports = {
   drawing: { name: 'Drawing', on: 'wall', w: 2, d: 1, turns: 3, art: ['thanks', 'drawing'], most: 12, start: ['wait l 7 1', 'op l 0 1', 'op b 7 1'] },
   letter: { name: 'Letter', on: 'wall', w: 2, d: 1, turns: 3, art: ['thanks', 'letter'], most: 12, start: ['wait l 4 1', 'wait l 4 0', 'op l 2 1', 'op b 0 1'] },
@@ -19,4 +21,5 @@ module.exports = {
   'k-gumwood': kept('The Red Complex’s flag', 'flag', ['story:gumwood', 3], 'op b 9 1'),
   'k-winter': kept('Snow globe', 'winter', ['won:winter', 1], 'op l 8 1'), 'k-spring': kept('Pressed blossom', 'spring', ['won:spring', 1], 'op l 14 1'), 'k-summer': kept('Jar of summer', 'summer', ['won:summer', 1], 'op l 14 0'), 'k-fall': kept('Pressed leaf', 'fall', ['won:fall', 1], 'op l 9 0'),
   ...Object.fromEntries(Object.keys(GERMS).filter(id => GERMS[id].role === 'small').map(id => ['pal-' + id, kept(`${GERMS[id].name}, in clay`, 'pal', ['friend:' + id, 1], STARTS[id], { pal: id })])),
+  ...awards,
 };

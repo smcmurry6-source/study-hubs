@@ -157,6 +157,15 @@ test('a chosen unit is kept to, a miss comes back as its twin, Today’s set goe
   assert.ok(queue.next(queue.start({ units: ['gone'] }), me2.ctx(bank)).q);
 });
 
+test('back after a while: nine in ten are ones that are due, and none is new while there are', () => {
+  const bank = bankOf.make(real); for (let s = 1; s <= 25; s++) {
+    const me = student(s); me.setDay(0); for (const q of bank.list.slice(s * 9, s * 9 + 160)) me.answer(q.id, me.random() < .7); me.setDay(40); const ctx = me.ctx; me.ctx = (...a) => ({ ...ctx(...a), back: true });
+    const known = new Set(Object.keys(me.tries)), r = play(me, bank, 18), fresh = r.got.filter(g => !g.comeback && !known.has(g.q.id)); rules(r.got); assert.ok(!r.got.some(g => g.why === 'added')); assert.ok(r.got.filter(g => g.why === 'review' || g.comeback).length >= 15, `${s}: ${r.got.map(g => g.why)}`); assert.ok(fresh.length <= 3, `${fresh.length} new to them`);
+  }
+  // someone who has nothing due still has a night
+  const me = student(3), ctx = me.ctx; me.ctx = (...a) => ({ ...ctx(...a), back: true }); assert.equal(play(me, bank, 12).got.length, 12);
+});
+
 test('a bank smaller than a night goes round again instead of stopping', () => {
   const bank = bankOf.make(grow(3)), me = student(3), n = queue.start(); for (let i = 0; i < 9; i++) { const p = queue.next(n, me.ctx(bank)); assert.ok(p.q); queue.asked(n, p); me.answer(p.q.id, true); }
 });

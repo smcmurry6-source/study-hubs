@@ -107,7 +107,7 @@ module.exports = function clinic(w) {
     for (const f of folks) if (f.on && (!f.room || !wrecked[f.room] && !(rising && rising.id === f.room)) && (f.n[0] !== 'k' || on(f.n))) draw(f.n, f, f.look, 0); for (const f of known.all) if (f.on && !wrecked[f.home.room] && !(rising && rising.id === f.home.room) && (f.n[0] !== 'k' || on(f.n))) draw(f.n, f, f.look, 0); for (const g of guests) if (g.on) draw(g.n, g, g.look, 0); draw('tims', PT, null, 0); feet.sort((a, b) => a[0] - b[0]).forEach(f => w.E.shadow(f[1], f[2], f[3], 8));
     if (has('terrarium') && !(rising && rising.id === 'terrarium')) friends.slice(0, levels.terrarium * 2).forEach((id, i) => { const [x, z] = HOMES[i], h = calm ? 0 : Math.max(0, Math.sin(w.time * 3.1 + i * 2.2)) ** 3 * (Math.sin(w.time * .9 + i * 1.7) > 0 ? 5 : 0); put(looks.pal(id), ROOM.terrarium.x + x, h, ROOM.terrarium.z + z, h > 1 ? 2 : Math.floor(w.time * 1.8 + i) % 2, { sx: i % 2 ? .65 : -.65, sy: .65, map: looks.of(id).map, bias: .05 }); });
     stood(P);
-    known.sky(sky); known.drawCat(put); if (!wrecked.wait) known.paper(put); if (Math.random() < dt / 24 && known.list().includes('floss')) w.sfx('cat');
+    known.sky(sky); known.drawCat(put); if (!wrecked.wait) known.paper(put); known.notice(put); if (Math.random() < dt / 24 && known.list().includes('floss')) w.sfx('cat');
     if (cold && Math.random() < dt * 3.2) { const q = iso(3, 62, 170); bit({ k: 5, x: q[0], y: -q[1], vx: rand(3, 9), vy: 15, s: 2.2, s1: 7, life: 2.4, c: hex('#aebbe0'), z: 300, a: .55 }); }
     Y.weather(dt, P);
     drawBits(b => V.ax - V.x + b.x + V.jx, b => V.ay + V.y - b.y + V.jy); const m = reach();
@@ -121,7 +121,7 @@ module.exports = function clinic(w) {
     return [n, f, side === 'b' || side !== 'l' && turn % 2 ? -1 : 1];
   }
   /* a floor thing's second way round is its mirror; a picture hangs straight, or a little crooked. On the far wall it's the left one's, mirrored */
-  function thing(P, { kind, side, turn, at }, lift, z, o) { const f = frame(kind, side, turn); if (!f) return null; const q = P(...at), wall = side === 'l' || side === 'b'; w.E.spr(f[0], f[1], q[0], q[1] - lift, q[2] + z, { map: THINGS[kind].pal ? tint(THINGS[kind].pal) : null, bias: wall ? -.06 : .08, sx: f[2], rot: wall && turn ? (turn === 1 ? .1 : -.1) : 0, ...o }); return q; }
+  function thing(P, { kind, side, turn, at, metal }, lift, z, o) { const f = frame(kind, side, turn); if (!f) return null; const q = P(...at), wall = side === 'l' || side === 'b'; w.E.spr(f[0], f[1], q[0], q[1] - lift, q[2] + z, { map: THINGS[kind].pal ? tint(THINGS[kind].pal) : metal || null, bias: wall ? -.06 : .08, sx: f[2], rot: wall && turn ? (turn === 1 ? .1 : -.1) : 0, ...o }); return q; }
   function stood(P) {
     for (const t of placed()) { const fresh = popped && popped.id === t.id ? Math.max(0, 1 - (w.time - popped.t) * 1.4) : 0; thing(P, { ...t, side: t.spot.side, turn: t.spot.turn, at: t.at }, calm ? 0 : Math.round(Math.sin(fresh * PI) * 5), t.spot.side === 'r' ? .7 : 1.4, { flash: fresh * .7 }); }
     if (!held) return; const flat = held.side === 'f' || held.side === 'r';

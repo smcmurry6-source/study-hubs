@@ -5,24 +5,27 @@
    order and any number of times, with the same result:
      purse   { device: { n, earned, fights, wins,       each device writes only its own line; the line with the higher n is the newer.
                          cases, good } }           cases: patients finished by day; good: those with 60% or more right
-                                                       back, sure, right, pets: misses that came back and were right, answers said to be sure, those of them that were, and how often Floss was petted. For the
-                                                       secret trophies and what's left behind (REWARDS.md), so they're counted from the start
+                                                       back, sure, right, pets: misses that came back and were right, answers said to be sure, those of them that were, and how often Floss was petted;
+                                                       maybe, well: answers said to be not sure, and those of them that were right; jobs: jobs off the notice board. For the
+                                                       secret trophies, the milestones and "When you say you're sure" (rules/goals.js)
      bought  { 'steri:1': 200, 'steri:2': 400 }        each thing you own and what it cost; a room's levels are a thing each. Money is what was earned less this,
                                                        so a room bought on two devices is paid for once.
                                                        d:crate:2: the second crab crate, and what it cost; a wallpaper or a floor is one of those too. s:theo: somebody hired
      best    { level: 4, 'tool:hoe': 1 }               only grows: the higher one. tool: an instrument found; friend: nights a germ made
                                                        friends; story: how far a region's story is; seen: a thing that has been
                                                        explained (data/lessons.js); thanks: what patients have left, how many of each; won: a night cleared in that season;
-                                                       kit: one cleared with that kit. Those two, and what the town remembers of you (rules/memory.js), hold the day it first happened
+                                                       kit: one cleared with that kit; a: how many of a shelf's three milestones are reached (data/milestones.js). Those first two, and what the town remembers of you (rules/memory.js), hold the day it first happened
      last    { night: { at, v }, sound: { at, v } }    the newest one. sound: on or off, once it's been asked; music, effects: how loud, 0 to 1; night: the night in progress (rules/tonight.js); solace: the last
                                                        night was lost, and the next starts with a charm; day: who has come in today, by
                                                        their cases' ids; chair: the patient in the chair, and what's been picked (learn/cases.js); eve: how the last night went, { won, who: which patient, friends: which
                                                        germs made friends, bloom: a bleeding place healed, again: won after losing with the same patient }; read: what
                                                        was read in the Library for the next night, { night, units, at: [sections] }; carry: the charm the Surgery suite kept for it;
                                                        paper:wait, floor:wait: what that room is done up in, or ''; first: who was seen first, its `at` counted down so that the
-                                                       earlier of two stays; away: the last time nobody had played for a week or more, and how many days it was; pack: the kit, helper and Depth of the last night
+                                                       earlier of two stays; away: the last time nobody had played for a week or more, and how many days it was; pack: the kit, helper and Depth of the last night;
+                                                       board: the three jobs on the notice board and the day one was last swapped (rules/goals.js)
      put     { 'letter:3': 'wait f 4 1 0 mjd0c2aa' }   where that one thing was put in the practice (rules/place.js), and when, in base 36: the newest. A line each, so two devices' moves go together; and short, for
                                                        there can be a hundred of them and the save has a most
+     met     { germ: '1f', charm: '3' }                which germs have been cured and which charms carried: a bit for each, in the order of its data file, as hex. Two devices' are both kept
      born    { id: 0 }                                 which save this is, and how many times it was started over; linked devices
                                                        have both ids. A save from before a start-over loses to the one after it
                                                        (whole, so there the order can matter when three have been apart)
@@ -30,15 +33,15 @@
    A new thing to keep goes in one of these. If the shape itself changes, raise V and add a step to STEPS and a real save of the
    old version to tools/ci/fixtures/game-saves/. */
 'use strict';
-const ROOMS = require('./data/rooms.js'), STAFF = require('./data/staff.js');
-const KEY = 'boards-pocket-v1', V = 3, MOST = 31 * 1024, GAP = 20000;
+const ROOMS = require('./data/rooms.js'), STAFF = require('./data/staff.js'), { GERMS } = require('./data/germs.js');
+const KEY = 'boards-pocket-v1', V = 4, MOST = 31 * 1024, GAP = 20000;
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), num = x => Number.isFinite(x) ? x : 0, count = x => Math.max(0, Math.floor(num(x)));
 /* how long a save is as the server writes it out, a space after each comma and colon: it takes none over 32 KB (put_game_save) */
 const size = x => { const t = JSON.stringify(x); return t.length + (t.match(/":|,/g) || []).length; };
 /* the same text for the same save: the server's jsonb hands keys back in its own order */
 const text = x => JSON.stringify(x, (k, v) => isObj(v) ? sorted(v) : v);
 const code = () => { const a = new Uint32Array(2); if (globalThis.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else a.forEach((_, i) => { a[i] = Math.random() * 2 ** 32; }); return a[0].toString(36) + a[1].toString(36); };
-const blank = () => ({ v: V, born: {}, purse: {}, bought: {}, best: { level: 1 }, last: {}, put: {}, clinic: { rooms: {} } });
+const blank = () => ({ v: V, born: {}, purse: {}, bought: {}, best: { level: 1 }, last: {}, put: {}, met: {}, clinic: { rooms: {} } });
 const fresh = () => ({ ...blank(), born: { [code()]: 0 } });
 
 /* from each version to the next */
@@ -55,10 +58,14 @@ const STEPS = {
     const last = {}, put = {}; for (const [k, l] of Object.entries(isObj(s.last) ? s.last : {})) if (!k.startsWith('at:')) last[k] = l; else if (isObj(l) && l.at > 0) put[k.slice(3)] = spot(l.v, num(l.at));
     return { ...s, last, put };
   },
+  // 3: nobody wrote down who was cured or what was carried (DP-10a). A tough germ or a boss that was beaten was cured
+  3(s) { return { ...s, met: { germ: bits(Object.keys(GERMS).flatMap((id, i) => isObj(s.best) && (s.best['beat:' + id] || s.best['friend:' + id]) ? [i] : [])) } }; },
 };
+/* a bit for each of these numbers, as hex; what's in either of two; and is this one in it */
+const bits = l => l.reduce((n, i) => n | 1n << BigInt(i), 0n).toString(16), hex = x => typeof x === 'string' && /^[\da-f]{1,64}$/.test(x) ? BigInt('0x' + x) : 0n, either = (a, b) => (hex(a) | hex(b)).toString(16), isIn = (x, i) => !!(hex(x) >> BigInt(i) & 1n);
 /* where a thing was put, as it's kept, and as it's used: { at, v } */
 const spot = (v, at) => `${v || ''} ${Math.round(at).toString(36)}`, spotted = x => { const i = x.lastIndexOf(' '); return { at: parseInt(x.slice(i + 1), 36), v: x.slice(0, i) }; };
-const TALLY = ['back', 'sure', 'right', 'pets'], tallies = f => Object.fromEntries(TALLY.map(k => [k, f(k)]));
+const TALLY = ['back', 'sure', 'right', 'pets', 'maybe', 'well', 'jobs'], tallies = f => Object.fromEntries(TALLY.map(k => [k, f(k)]));
 /* any save there has ever been, or a broken one, as today's; null when there's nothing in it. One from a newer version of the
    game than this page (another device updated first) is read as far as it's understood, and its v is kept: see ahead() */
 function parse(raw) {
@@ -71,6 +78,7 @@ function parse(raw) {
   for (const [k, n] of Object.entries(isObj(s.best) ? s.best : {})) to.best[k] = Math.max(num(n), to.best[k] || 0);
   for (const [k, l] of Object.entries(isObj(s.last) ? s.last : {})) if (isObj(l) && l.at > 0 && 'v' in l) to.last[k] = { at: num(l.at), v: l.v };
   for (const [k, x] of Object.entries(isObj(s.put) ? s.put : {})) if (typeof x === 'string' && / [\da-z]{1,9}$/.test(x)) to.put[k] = x;
+  for (const [k, x] of Object.entries(isObj(s.met) ? s.met : {})) if (hex(x)) to.met[k] = either(x);
   if (!Object.keys(to.born).length) to.born[code()] = 0; return look(to);
 }
 const read = raw => parse(raw) || fresh();
@@ -91,7 +99,7 @@ function merge(a, b) {
   const born = join(a.born, b.born, Math.max), over = (x, y) => Object.keys(x.born).some(k => k in y.born && x.born[k] > y.born[k]);
   const v = Math.max(a.v, b.v), a1 = over(a, b), b1 = over(b, a);
   if (a1 !== b1) { const w = a1 ? a : b; return look({ ...w, v, born }); }      // one was started over since: it is the save
-  return look({ v, born, purse: join(a.purse, b.purse, newer('n')), bought: join(a.bought, b.bought, Math.min), best: join(a.best, b.best, Math.max), last: join(a.last, b.last, newer('at')), put: join(a.put, b.put, (x, y) => { const p = spotted(x).at, q = spotted(y).at; return p > q || (p === q && x >= y) ? x : y; }), clinic: null });
+  return look({ v, born, purse: join(a.purse, b.purse, newer('n')), bought: join(a.bought, b.bought, Math.min), best: join(a.best, b.best, Math.max), last: join(a.last, b.last, newer('at')), put: join(a.put, b.put, (x, y) => { const p = spotted(x).at, q = spotted(y).at; return p > q || (p === q && x >= y) ? x : y; }), met: join(a.met, b.met, either), clinic: null });
 }
 const total = (s, k) => Object.values(s.purse).reduce((n, p) => n + p[k], 0), spent = s => Object.values(s.bought).reduce((n, p) => n + p, 0);
 /* never shown below nothing: two devices apart can each spend the same money, and what's earned next makes it up */
@@ -139,6 +147,11 @@ function open(store, now = Date.now) {
     has(k) { return !!s.best[k]; }, far(k) { return s.best[k] || 0; }, mark(k, n = 1) { this.note({ [k]: n }); },
     /* several at once, in one change */
     note(o) { if (Object.keys(o).some(k => !(s.best[k] >= o[k]))) change(s => { for (const k in o) s.best[k] = Math.max(s.best[k] || 0, o[k]); }); },
+    /* the same for the ones that are only a bit each. part: 'germ' or 'charm'; l: their places in the data file */
+    meet(part, l) { if (l.some(i => !isIn(s.met[part], i))) change(s => { s.met[part] = either(s.met[part], bits(l)); }); }, met(part, i) { return isIn(s.met[part], i); },
+    /* the notice board. A job that's done is paid, counted and taken down in one change, so it's never paid for twice */
+    get board() { const v = get('board', null); return isObj(v) ? JSON.parse(JSON.stringify(v)) : null; }, setBoard(v) { if (text(v) !== text(this.board)) last('board', v); },
+    paid(pay, v) { mine((p, s) => { p.earned += pay; p.jobs++; s.last.board = { at: Math.max(now(), (s.last.board || { at: 0 }).at + 1), v }; }); },
     /* who was seen first, by their first name, and when; and how many days it had been, the last time it was a week or more: { at, v } */
     get first() { return get('first', ''); }, get since() { return s.last.first ? 4e12 - s.last.first.at : 0; }, get away() { return s.last.away || null; }, setAway(n) { last('away', n); },
     /* by day. A visit that's over is one change: how it came out, its pay and what they left, so none of it is ever there without the rest */

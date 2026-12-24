@@ -18,4 +18,7 @@ function done(read, { night, unit, section, most }) {
   const r = forNight(read, night) || { night, units: [], at: [] }; if (r.units.includes(unit) || r.units.length >= most) return null;
   return { night, units: [...r.units, unit], at: [...(r.at || []), unit + '/' + section] };
 }
-module.exports = { sections, shelves, forNight, done };
+/* pay: what a right answer is worth more; most: how many units; read: the names of the ones read for tonight */
+const worth = ({ pay, most, read }) => read.length >= most ? `You’re ready for tonight: right answers in ${read.join(' and ')} pay $${pay} more.`
+  : read.length ? `Right answers in ${read.join(' and ')} pay $${pay} more tonight. One more unit can, too.` : `Read a section before a night, and right answers from its unit pay $${pay} more.`;
+module.exports = { sections, shelves, forNight, done, worth };

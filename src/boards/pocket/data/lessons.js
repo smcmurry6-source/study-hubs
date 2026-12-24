@@ -9,6 +9,7 @@ const LESSONS = {
   room: { from: 3, text: 'Your pay buys rooms, and every room helps Timmy at night.' },
   decor: { from: 3, text: 'Buy something, then drag it where you want it. Pick rooms for wallpaper and floors.' },
   patient: { from: 3, text: 'Read the box first. It stays with you while you answer, and you hear how you did after the last question.' },
+  board: { from: 3, text: 'Small jobs from around town. There’s no hurry about any of them, and you can swap one a day.' },
   charm: { from: 4, text: 'A charm changes one rule, all night long.' },
   tough: { from: 5, text: 'A tough germ is harder, but it drops a charm.' },
   friend: { from: 6, text: 'Get a small germ under a quarter of its health, then be sure and right: it makes friends.' },
@@ -21,7 +22,6 @@ const LESSONS = {
 };
 /* can this turn up yet? night 0 is a night with everything in it */
 const taught = (night, id) => !night || night >= LESSONS[id].from;
-/* the thirty-five instruments that aren't there from the first night, in the order they're found: one for each night cleared */
-const FOUND = ['hoe', 'finishing', 'sealant', 'gel', 'etch', 'planing', 'spray', 'checkup', 'articaine', 'matrix', 'polisher', 'slow', 'enamel', 'drip', 'crown', 'gracey', 'carbide', 'recall', 'opinion', 'veneer',
-  'quick', 'steady', 'homecare', 'loading', 'bridge', 'debridement', 'rotary', 'nightguard', 'antifungal', 'postcore', 'highspeed', 'nitrous', 'impression', 'implant', 'rehab'];
+/* twenty-three of the instruments that aren't there from the first night, in the order they're found: one for each night cleared. The other twelve are milestones' (data/milestones.js) */
+const FOUND = ['hoe', 'finishing', 'sealant', 'gel', 'etch', 'planing', 'spray', 'checkup', 'articaine', 'matrix', 'polisher', 'slow', 'enamel', 'drip', 'crown', 'gracey', 'carbide', 'loading', 'debridement', 'rotary', 'nightguard', 'antifungal', 'postcore'];
 module.exports = { LESSONS, taught, FOUND };

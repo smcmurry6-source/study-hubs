@@ -1,6 +1,6 @@
 /* The practice by day: who's in the waiting room, and a visit from the sofa to the goodbye. The rules are learn/cases.js's; this keeps the
    save, the page (ui/day.js) and the practice (world/clinic.js) in step with them. main.js hands it what it has: g is
-     { engine, page, save, sync, sound, world(), context(), record(q, pick, sure), phase(), to(phase), lesson(id), home(), things(): what stands about, drawn again } */
+     { engine, page, save, sync, sound, world(), context(), record(q, pick, sure), phase(), to(phase), lesson(id), home(), things(): what stands about, drawn again, seen(units, rows): a visit is over } */
 'use strict';
 const cases = require('./learn/cases.js'), { person } = require('./data/people.js'), { friends } = require('./rules/memory.js'), THINGS = require('./data/things.js'), sheets = require('./ui/day.js');
 const MOOD = { sore: 0, sorely: 1, calm: 2, glad: 3, gladly: 4 };      // the frames of `patients` in tools/pocket/bake/frames.js
@@ -47,7 +47,7 @@ module.exports = function days(g) {
   /* the last answer: all of it is kept in one go, then every answer goes in the hub's record in order, once */
   function finish() {
     const p = people.get(v.case), rows = cases.finish(v, ctx, p.gift, cases.rates(save.levels)); if (v.case && !d.seen.includes(v.case)) d.seen.push(v.case); save.visited({ chair: v, day: d, pay: v.end.pay, gift: v.end.gift }); sync.soon();
-    rows.forEach(r => g.record(r.q, r.pick, r.sure)); if (v.case) keep(rows); show();
+    rows.forEach(r => g.record(r.q, r.pick, r.sure)); if (v.case) { keep(rows); g.seen(caseOf(v.case).units, rows); } show();
   }
   /* the hub's own Cases set (widget/case-sets.js) shows it as done, with these answers */
   function keep(rows) {
@@ -63,5 +63,5 @@ module.exports = function days(g) {
     sheets.bye(page, { g: who, e, says: e.well ? p.thanks : p.later, right: e.each, well: e.pay - e.right * e.each, art: s ? W.still('thanks', s.a[e.gift][0], { amb: .5 }) : '', boxed: !!e.gift && save.far('thanks:' + e.gift) > THINGS[e.gift].start.length, still: W.calm, onDone: () => { if (g.phase() !== 'bye') return; v = null; save.setChair(null); sync.soon(); sound.play('door'); g.things(); W.out(id, { gift: e.gift && `${e.gift}:${save.far('thanks:' + e.gift)}`, glad: e.well }); g.home(); } });
     sound.play(e.well ? 'heal' : 'set'); sound.play('pay', 0, .3); g.to('bye');
   }
-  return { look, list, floor, face, more, call, seat, carry: show, get busy() { return !!v; }, get sheet() { return now; }, get visit() { return v; }, get asking() { const next = v && cases.next(v, ctx); return next && next.q; }, get today() { return d; } };
+  return { look, list, floor, face, more, call, seat, carry: show, get busy() { return !!v; }, get sheet() { return now; }, get visit() { return v; }, get asking() { const next = v && cases.next(v, ctx); return next && next.q; }, get today() { return d; }, /* what the ones still waiting came about */ get units() { return d ? [...new Set(waiting().flatMap(c => c.units))] : []; } };
 };
