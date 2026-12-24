@@ -56,6 +56,7 @@ html:has(.dp-game) :is(.ska-fab,.shpet-home,.shpet-say,.sh-egg-parade){display:n
 .dp-game.dp-post::before{content:attr(data-post);position:absolute;z-index:6;left:0;right:0;bottom:13px;text-align:center;font:400 34px/1 var(--pix);color:var(--ink);pointer-events:none}
 .dp-game.dp-post :is(#dp-tools,#dp-look){visibility:hidden}
 @media(max-aspect-ratio:1/1){.dp-game.dp-post::after{border-width:22vh 14px 27vh}.dp-game.dp-post::before{bottom:calc(27vh - 58px)}}
+@media(max-height:500px){.dp-game.dp-post::after{border-width:8px 8px 36px}.dp-game.dp-post::before{bottom:7px;font-size:24px}}
 .dp-game #dp-tags{position:absolute;inset:0;z-index:2;pointer-events:none}
 .dp-game .dp-tag,.dp-game #dp-intent{transition:none!important}   /* they follow a germ, so they're never on their way */
 .dp-game .dp-tag{position:absolute;left:0;top:0;min-width:62px;min-height:44px;padding:3px 7px 5px;background:var(--paper);text-align:center;font:400 19px/1 var(--pix);color:var(--soft);pointer-events:auto;white-space:nowrap}

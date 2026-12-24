@@ -29,7 +29,7 @@ const CSS = `
 .dp-molar ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .dp-molar li{border-top:1px solid #b9ab8c;padding-top:6px}
 .dp-molar li:first-child{border:0;padding:0}
-.dp-game .dp-hot{position:absolute;left:0;top:0;width:52px;height:52px;padding:0;border:0;background:none;box-shadow:none;cursor:pointer}
+.dp-game .dp-spy{position:absolute;left:0;top:0;width:52px;height:52px;padding:0;border:0;background:none;box-shadow:none;cursor:pointer}
 .dp-game .dp-word{display:grid;justify-items:center;gap:16px;text-align:center;font-size:17px}
 .dp-wrap{position:relative;margin:26px 50px 6px;padding:15px 30px;background:repeating-linear-gradient(115deg,#fff6e4 0 17px,#f3a29a 17px 25px);box-shadow:0 5px 0 #0002}
 .dp-wrap::before,.dp-wrap::after{content:"";position:absolute;top:6px;bottom:6px;width:36px;right:100%;background:inherit;clip-path:polygon(0 0,100% 38%,100% 62%,0 100%,25% 50%)}

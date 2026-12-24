@@ -429,7 +429,7 @@ for (const n in w.E.SPR.gerS.a) AS[n] = ['gerS', ...w.E.SPR.gerS.a[n]]; AN.baby 
 }
 const middle = () => (T.x + (on()[0] || prop || { x: 56 }).x) / 2 + 14;
 return { dress, middle, api: { reset, enter, carry, join, attack, throwTool: (id, to, onLand) => throwTool(id, G[to[0]], onLand, false, to.map(i => G[i])), guard, gleam, beam, cut, foeMove, rage, foeDies, befriend, slipAway, timmyFalls, setPlates, foePos, timPos, poison, cheer, flinch, roarSmall, arrive, sleep, got, goOn,
-block(on) { T.shieldTo = on ? 1 : 0; if (T.set === 'idle' || T.set === 'dam') rest(T); }, dose(i, n) { G[i].dose = n; }, aim(i) { aimed = i; }, here: () => prop && prop.who, bloom: place.cleared, propPos: h => ({ x: prop ? prop.x : 56, y: h * 24 }), look: LOOK.of, way: wayOf, grumble: i => says(G[i]), well: place.well, bleed: place.bleed, wrapper: place.wrapper, postcard }, drawFight };
+block(on) { T.shieldTo = on ? 1 : 0; if (T.set === 'idle' || T.set === 'dam') rest(T); }, dose(i, n) { G[i].dose = n; }, aim(i) { aimed = i; }, here: () => prop && prop.who, hides: x => !!prop && Math.abs(prop.x - x) < 34, bloom: place.cleared, propPos: h => ({ x: prop ? prop.x : 56, y: h * 24 }), look: LOOK.of, way: wayOf, grumble: i => says(G[i]), well: place.well, bleed: place.bleed, wrapper: place.wrapper, postcard }, drawFight };
 };
 });
 /* ---- data/seasons.js ---- */
@@ -1407,11 +1407,13 @@ function bubble(at, text, ms, soft = null) { const n = ++spoke, b = $('bubble');
 const hush = () => { spoke++; $('bubble').hidden = true; voice = whose = null; };
 const quiet = () => { $('intent').hidden = true; $('tags').hidden = true; };
 const clear = () => ({ right: wide() && !$('panel').hidden ? el.clientWidth - $('panel').offsetWidth - 20 : el.clientWidth, low: !$('panel').hidden ? wide() ? Infinity : $('panel').offsetTop : $('play').hidden ? Infinity : $('play').offsetTop + (wide() ? 26 : 0) });
+let more = null; const also = f => { more = f; };
 function follow() {
+if (more) more();
 const { right, low } = clear(), min = $('hud').offsetTop + $('hud').offsetHeight + 2, e = $('intent');
 const over = (y, tall) => Math.round(Math.max(min, Math.min(low, y) - tall));
 if (!e.hidden) { const p = W.project(W.foePos(4.15, lone)), w = e.offsetWidth / 2 + 8; e.style.transform = `translate(${Math.round(Math.max(w, Math.min(right - w, p.x)) - w + 8)}px,${over(p.y, e.offsetHeight)}px)`; }
-if (voice) { const b = $('bubble'), p = W.project(voice()), w = b.offsetWidth / 2 + 8, x = Math.max(w, Math.min(el.clientWidth - w, p.x)), t = $('tools'), top = x + w > t.offsetLeft ? t.offsetTop + t.offsetHeight + 8 : 8; b.style.transform = `translate(${Math.round(x - w + 8)}px,${Math.round(Math.max(top, p.y - b.offsetHeight))}px)`; b.style.visibility = voice().page && (p.x < 0 || p.y < 0 || p.x > el.clientWidth || p.y > el.clientHeight) ? 'hidden' : ''; }
+if (voice) { const b = $('bubble'), p = W.project(voice()), w = b.offsetWidth / 2 + 8, x = Math.max(w, Math.min(right - w, p.x)), t = $('tools'), top = t.offsetTop < 60 && x + w > t.offsetLeft ? t.offsetTop + t.offsetHeight + 8 : 8; b.style.transform = `translate(${Math.round(x - w + 8)}px,${Math.round(Math.max(top, p.y - b.offsetHeight))}px)`; b.style.visibility = voice().page && (p.x < 0 || p.y < 0 || p.x > el.clientWidth || p.y > el.clientHeight) ? 'hidden' : ''; }
 if ($('tags').hidden) return;
 const at = tags.filter(t => !t.el.hidden).map(t => { const p = W.project(W.foePos(4.3, t.i)); return { t, x: p.x, y: p.y, w: t.el.offsetWidth }; }).sort((a, b) => a.x - b.x); let edge = right - 5;
 for (const a of at.reverse()) { a.x = Math.min(a.x, edge - a.w / 2); edge = a.x - a.w / 2 - 6; } edge = 5; for (const a of at.reverse()) { a.x = Math.max(a.x, edge + a.w / 2); edge = a.x + a.w / 2 + 6; a.t.el.style.transform = `translate(${Math.round(a.x - a.w / 2)}px,${over(a.y, a.t.el.offsetHeight)}px)`; }
@@ -1425,7 +1427,7 @@ let shouted = 0;
 function shout(t, cls = '') { const n = ++shouted; $('shout').innerHTML = `<span class="${cls && 'dp-' + cls}">${esc(t)}</span>`; setTimeout(() => { if (n === shouted) $('shout').innerHTML = ''; }, 1200); }
 const say = t => { $('said').textContent = t; };
 return {
-el, $, all, wide, layout, clear, sheet, home, hold, hud, jolt, intents, quiet, bubble, hush, mine: k => whose === k, get speaking() { return !!voice; }, popup, shout, say, up, told,
+el, $, all, wide, layout, clear, also, sheet, home, hold, hud, jolt, intents, quiet, bubble, hush, mine: k => whose === k, get speaking() { return !!voice; }, popup, shout, say, up, told,
 set onAim(f) { onAim = f; },
 phase(p) { el.dataset.phase = p; if (p !== 'home') $('home').hidden = $('now').hidden = true; if (p !== 'place') $('place').hidden = true; layout(); },
 world(world) { W = world; W.onresize = layout; W.tick(follow); layout(); },
@@ -3402,7 +3404,7 @@ const outside = () => W && W.sky ? heard(W.sky) : {};
 let bank = null, W = null, sound = player({ on: hears(), music: save.volume('music'), effects: save.volume('effects') }), hand = null, scene = null, closed = false, phase = 'load', now = null;
 let n = null, S = null, Q = null, number = 0, cur = null, since = 0, missed = [], given = 0, e = null, planned = [], later = null, coached = save.fights > 0, pictures = true;
 const setPhase = p => { if (p !== phase && (phase === 'home' || QUIET.includes(phase))) page.hush(); phase = p; $('bagBtn').hidden = !n || !!e; page.phase(p); if (look) look.show(QUIET.includes(p)); };
-let look = null, more1 = null; const more = () => more1 || (more1 = Promise.all([engine.loadScript(url('more.js')), W.lines()]).then(() => { if (!closed && !look) { look = window.BoardsPocketMore.notice({ page, save, sound, world: () => W, words: () => chat.words, facts: () => chat.facts(), region: REGION }); W.tick(look.place); if (QUIET.includes(phase)) look.show(true); } }, e => { more1 = null; throw e; }));
+let look = null, more1 = null; const more = () => more1 || (more1 = Promise.all([engine.loadScript(url('more.js')), W.lines()]).then(() => { if (!closed && !look) { look = window.BoardsPocketMore.notice({ page, save, sound, world: () => W, words: () => chat.words, facts: () => chat.facts(), region: REGION }); page.also(look.place); if (QUIET.includes(phase)) look.show(true); } }, e => { more1 = null; throw e; }));
 const keep = () => { if (n && !e) save.night(tonight.pack({ night: n, q: Q, given, missed: missed.map(q => q.id), asked: cur && (n.stage === 'fight' ? S.phase === 'question' : n.meeting && n.meeting.asked) ? { id: cur.q.id, comeback: cur.comeback, why: cur.why, of: cur.of } : null })); };
 function settle() {
 if (!n || e) return; const at = Date.now(); if (n.stage === 'fight' && n.fight.over) { memory.fought(save, n.fight, at); nights.settle(n); }

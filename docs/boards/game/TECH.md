@@ -113,7 +113,7 @@ suite is `tools/release/game.js`, and `rls.js` checks what is closed).
 
 | | Limit |
 |---|---|
-| Code and words, gzipped | 180 KB, loaded when the game opens. *About 165 used at DP-09, with comments left out of the built file (`bare()` in `tools/boards/bundle.cjs`)* |
+| Code and words, gzipped | 180 KB, loaded when the game opens. *About 176 used at DP-09b, with comments left out of the built file (`bare()` in `tools/boards/bundle.cjs`).* A second script, `more.js`, has 60 KB of its own and comes once the game is open: it takes shared modules from the first (`BoardsPocketParts`) |
 | First open to playable, on a phone on 4G | 4 seconds, with a drawn loading scene |
 | Added to the hub's own first load | 0 |
 | A region's art / the one song of its two that a night plays | 700 KB / 1.6 MB, and up to 0.5 MB more for the parts that react, fetched when needed |
@@ -137,6 +137,7 @@ no flash over three a second · reduced motion turns off shake, zoom and weather
 | `game-bank.test.js` | Adding, changing and retiring questions ([LEARNING.md](LEARNING.md)) | Every PR on the game or questions |
 | `game-save.test.js` | Old saves, two devices, a save cut off halfway | Every PR on the game |
 | `game-data.test.js` | Every entry complete, its picture and sound exist, spelling, no text over its box; every day of four years against the site's seasons | Every PR on the game |
+| `game-story.test.js` | Every callback, line of the Molar and thing to notice is played into being on a real save, none comes up before it's true, and two players with different nights hear different things | Every PR on the game |
 | `game-people.test.js` | Every path the people walk is clear, every line can come up and none before it's true, each member of staff's night perk, keepsakes | Every PR on the game |
 | `game-play.js` | A scripted player: a story night, a case, a purchase, somebody hired, reload mid-fight, the practice looked around in every season, a room built and made better, a section read, a charm kept, on a phone and a laptop | Every PR on the game |
 | `tools/pocket/sim.js` | 2,000 nights at each setting, for balance (`--rate`, `--fit`, `--pairs`; the student is `player.js`) | By hand, after changing numbers |

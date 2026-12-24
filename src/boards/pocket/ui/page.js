@@ -137,12 +137,15 @@ module.exports = function page(root, icons) {
   const quiet = () => { $('intent').hidden = true; $('tags').hidden = true; };
   /* how far right, and how far down, nothing covers the scene */
   const clear = () => ({ right: wide() && !$('panel').hidden ? el.clientWidth - $('panel').offsetWidth - 20 : el.clientWidth, low: !$('panel').hidden ? wide() ? Infinity : $('panel').offsetTop : $('play').hidden ? Infinity : $('play').offsetTop + (wide() ? 26 : 0) });
+  /* f: something else that has a place over the scene, moved whenever these are (ui/notice.js) */
+  let more = null; const also = f => { more = f; };
   function follow() {
+    if (more) more();
     const { right, low } = clear(), min = $('hud').offsetTop + $('hud').offsetHeight + 2, e = $('intent');
     // over a sheet, or the hand, from the moment it comes: the scene glides up out of its way, and a slow phone draws that late
     const over = (y, tall) => Math.round(Math.max(min, Math.min(low, y) - tall));
     if (!e.hidden) { const p = W.project(W.foePos(4.15, lone)), w = e.offsetWidth / 2 + 8; e.style.transform = `translate(${Math.round(Math.max(w, Math.min(right - w, p.x)) - w + 8)}px,${over(p.y, e.offsetHeight)}px)`; }
-    if (voice) { const b = $('bubble'), p = W.project(voice()), w = b.offsetWidth / 2 + 8, x = Math.max(w, Math.min(el.clientWidth - w, p.x)), t = $('tools'), top = x + w > t.offsetLeft ? t.offsetTop + t.offsetHeight + 8 : 8; b.style.transform = `translate(${Math.round(x - w + 8)}px,${Math.round(Math.max(top, p.y - b.offsetHeight))}px)`; b.style.visibility = voice().page && (p.x < 0 || p.y < 0 || p.x > el.clientWidth || p.y > el.clientHeight) ? 'hidden' : ''; }
+    if (voice) { const b = $('bubble'), p = W.project(voice()), w = b.offsetWidth / 2 + 8, x = Math.max(w, Math.min(right - w, p.x)), t = $('tools'), top = t.offsetTop < 60 && x + w > t.offsetLeft ? t.offsetTop + t.offsetHeight + 8 : 8; b.style.transform = `translate(${Math.round(x - w + 8)}px,${Math.round(Math.max(top, p.y - b.offsetHeight))}px)`; b.style.visibility = voice().page && (p.x < 0 || p.y < 0 || p.x > el.clientWidth || p.y > el.clientHeight) ? 'hidden' : ''; }
     if ($('tags').hidden) return;
     // side by side over their germs, never on top of each other
     const at = tags.filter(t => !t.el.hidden).map(t => { const p = W.project(W.foePos(4.3, t.i)); return { t, x: p.x, y: p.y, w: t.el.offsetWidth }; }).sort((a, b) => a.x - b.x); let edge = right - 5;
@@ -159,7 +162,7 @@ module.exports = function page(root, icons) {
   const say = t => { $('said').textContent = t; };
 
   return {
-    el, $, all, wide, layout, clear, sheet, home, hold, hud, jolt, intents, quiet, bubble, hush, mine: k => whose === k, get speaking() { return !!voice; }, popup, shout, say, up, told,
+    el, $, all, wide, layout, clear, also, sheet, home, hold, hud, jolt, intents, quiet, bubble, hush, mine: k => whose === k, get speaking() { return !!voice; }, popup, shout, say, up, told,
     set onAim(f) { onAim = f; },
     phase(p) { el.dataset.phase = p; if (p !== 'home') $('home').hidden = $('now').hidden = true; if (p !== 'place') $('place').hidden = true; layout(); },
     world(world) { W = world; W.onresize = layout; W.tick(follow); layout(); },

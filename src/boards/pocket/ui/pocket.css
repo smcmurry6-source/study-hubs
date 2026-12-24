@@ -64,6 +64,7 @@ html:has(.dp-game) :is(.ska-fab,.shpet-home,.shpet-say,.sh-egg-parade){display:n
 .dp-game.dp-post::before{content:attr(data-post);position:absolute;z-index:6;left:0;right:0;bottom:13px;text-align:center;font:400 34px/1 var(--pix);color:var(--ink);pointer-events:none}
 .dp-game.dp-post :is(#dp-tools,#dp-look){visibility:hidden}
 @media(max-aspect-ratio:1/1){.dp-game.dp-post::after{border-width:22vh 14px 27vh}.dp-game.dp-post::before{bottom:calc(27vh - 58px)}}
+@media(max-height:500px){.dp-game.dp-post::after{border-width:8px 8px 36px}.dp-game.dp-post::before{bottom:7px;font-size:24px}}
 
 /* two or three germs: a tag over each, and the one you mean is lit */
 .dp-game #dp-tags{position:absolute;inset:0;z-index:2;pointer-events:none}

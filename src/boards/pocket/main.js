@@ -23,7 +23,7 @@ module.exports = function open(root, engine, url) {
   let n = null, S = null, Q = null, number = 0, cur = null, since = 0, missed = [], given = 0, e = null, planned = [], later = null, coached = save.fights > 0, pictures = true;
   const setPhase = p => { if (p !== phase && (phase === 'home' || QUIET.includes(phase))) page.hush(); phase = p; $('bagBtn').hidden = !n || !!e; page.phase(p); if (look) look.show(QUIET.includes(p)); };
   /* the second script (more.js), asked for once the practice is up: the paper, and what there is to notice on the way down. Nothing waits for it but the paper */
-  let look = null, more1 = null; const more = () => more1 || (more1 = Promise.all([engine.loadScript(url('more.js')), W.lines()]).then(() => { if (!closed && !look) { look = window.BoardsPocketMore.notice({ page, save, sound, world: () => W, words: () => chat.words, facts: () => chat.facts(), region: REGION }); W.tick(look.place); if (QUIET.includes(phase)) look.show(true); } }, e => { more1 = null; throw e; }));
+  let look = null, more1 = null; const more = () => more1 || (more1 = Promise.all([engine.loadScript(url('more.js')), W.lines()]).then(() => { if (!closed && !look) { look = window.BoardsPocketMore.notice({ page, save, sound, world: () => W, words: () => chat.words, facts: () => chat.facts(), region: REGION }); page.also(look.place); if (QUIET.includes(phase)) look.show(true); } }, e => { more1 = null; throw e; }));
 
   /* ---------- the save ---------- */
   /* the night as it stands, after every action, so it can be picked up from here */

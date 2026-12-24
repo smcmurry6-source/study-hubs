@@ -54,6 +54,7 @@ every night you go down.
 | **The stopped clock** | DP-09a: Gus can't mend it. DP-10b: a shot of it at ten past four | A sillier try each act: DP-12, DP-15, DP-17 | DP-18: Linwood stopped it by hand, and starts it |
 | **Where Floss goes** | DP-09a: out by the same window each evening | DP-10b: fur on the soup bowl. DP-14: the lit attic. DP-16: a bell on the wind | DP-18: Floss walks you to Linwood's door |
 | **Rosa's soup** | DP-09a: she steps out to the front step each evening | DP-13: two bowls in her bag. DP-15: one comes back washed | DP-18: she has fed him for eleven years, and told nobody |
+| **"KEPT: one seat, front row"** | **DP-09b: a small ad in the Molar,** a little different each time ("Bring a coat. It gets cold on the way") | Every third night, all game long | DP-17: the seat with the ribbon at the Night Fair. Sweet placed the ad |
 | **Marlo's logbook** | DP-05: "Weather, poor. Keeper, trying." | **DP-09b: a line of it in the Molar.** The count goes down, slips, and goes down again, in every act | DP-18: the last entry is about you |
 
 **Gumwood's legend** is the lantern nobody lights. Every local explains it, and every local is wrong. The truth is in plain sight: the wick is new. Somebody small has trimmed it every

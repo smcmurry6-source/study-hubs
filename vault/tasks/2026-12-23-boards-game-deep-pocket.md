@@ -91,6 +91,12 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Pan and zoom at the practice, in and out, with buttons to show it's there (Sam, 2026-12-23)
 - [ ] The practice starts as a boarded-up wreck, repaired with Timmy's last dollar, and only its two starting rooms are; the rest is lawn, with no markers (Sam, 2026-12-23): both drawn in DP-08b, the wreck in layers; DP-10b plays it
 
+- [ ] Gumwood's staged ending, with the real characters and the camera moving ([LORE.md](../../docs/boards/game/LORE.md), "One staged moment"): not in DP-09b's brief; DP-10b builds the scenes it needs, so it goes with that one
+- [ ] The practice's own things to tap, five a room (LORE.md): DP-10b, the way `data/notice.js` does Gumwood's
+- [ ] The almanac's page of eight gaps for the wrappers' words (DP-10); Gumwood's is saved as `wrap:gumwood`
+- [ ] Room in the save before anything more is counted: its very largest is 31,058 of 31,744 bytes (DP-10; shorten the `at:` lines)
+- [ ] Sam's word on the story's outline ([OUTLINE.md](../../docs/boards/game/OUTLINE.md), sent 2026-12-24): nothing waits for it
+
 ## Log
 
 - 2026-12-23: written, with the prototype. Played through by script on laptop and phone sizes (wins, losses, keyboard
