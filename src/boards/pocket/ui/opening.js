@@ -61,7 +61,7 @@ module.exports = function opening(g) {
     if (any() || far() > 34) { g.stand(); W.wide(true); } else if (begun || !ready) { enter(); W.wide(true); } else { if (!film) reel(); film.go(-1); }
     set('title', '<h1 class="dp-name"><span>Deep</span> <span>Pocket</span></h1><nav class="dp-first" aria-label="Deep Pocket"></nav>'); sound.song('theme'); menu(); page.say('Deep Pocket');
   }
-  const nav = html => { box.querySelector('.dp-first').innerHTML = html; if (film && W.film0) film.low = box.querySelector('.dp-first').offsetHeight * .55; const b = box.querySelector('.dp-first button'); if (b) b.focus({ preventScroll: true }); };
+  const nav = html => { box.querySelector('.dp-first').innerHTML = html; if (film && W.film0) film.low = box.querySelector('.dp-first').offsetHeight * .55; else page.layout(); const b = box.querySelector('.dp-first button'); if (b) b.focus({ preventScroll: true }); };
   function menu() {
     const mine = any() || far() >= 1, some = mine || far() > 0;
     nav(some ? btn('continue', 'dp-go', 'Continue') + `<div>${btn('new', 'dp-lock', 'New game')}${mine ? btn('watch', 'dp-lock', 'Watch the opening') : ''}</div>` : btn('new', 'dp-go', 'New game'));

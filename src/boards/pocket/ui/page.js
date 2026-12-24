@@ -54,6 +54,7 @@ module.exports = function page(root, icons) {
     else if (!pl.hidden) r.h = Math.max(150, h - pl.offsetHeight - top + (wide() ? 26 : 0));
     if (!$('place').hidden) r.h = Math.max(150, h - $('place').offsetHeight - top);
     if (!$('home').hidden) r.h = Math.max(150, h - $('home').offsetHeight - top - (wide() ? 0 : 6));
+    const name = !W.film0 && el.querySelector('.dp-name'); if (name) { r.y = name.offsetTop + name.offsetHeight; r.h = Math.max(150, h - r.y - name.nextSibling.offsetHeight); }      // between the title and its buttons
     W.free(r); Object.assign($('shout').style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h * .7 + 'px' });
     follow();   // out from under a sheet at once, not when the scene is next drawn
   }
