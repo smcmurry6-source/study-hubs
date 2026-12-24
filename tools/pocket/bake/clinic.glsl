@@ -173,7 +173,7 @@ void model(vec3 p){if(P[1]>1.5){A(torY(p-vec3(0,1.6,0),9.6,2.),WOOD,.18*sin(atan
   A(ell(h,vec3(4.2,3.7,3.7)),CATF,abs(h.x)<.7&&h.y>1.2?-.25:.1);for(float i=-1.;i<2.;i+=2.){A(cone(h,vec3(i*2.5,2.4,-.2),vec3(i*3.3,6.,-.4),1.6,.35),CATF,.05);A(ell(h-vec3(i*1.7,.4,3.2),vec3(.8,P[1]>.5&&P[0]>4.6?.25:1.1,.6)),INK,-.2);}A(ell(h-vec3(0,-1.3,3.),vec3(2.,1.3,1.4)),WHITE,-.08);A(sph(h-vec3(0,-.7,4.3),.55),PINK,.1);}
 #endif
 #ifdef KEEP
-// what can't be bought, each on the wall it faces +x from, its foot at the bottom. P: 0 the Red Complex's flag 1 a friend, in clay 2 winter 3 spring 4 summer 5 fall
+// what can't be bought, each on the wall it faces +x from, its foot at the bottom. P: 0 the Red Complex's flag 1 a friend, in clay 2 winter 3 spring 4 summer 5 fall 6 The Harbor Molar, folded, flat on a table
 void shelf(vec3 p){A(rbox(p-vec3(4.,1.2,0),vec3(4.,.9,5.8),.3),WOOD,.12);A(cap(p,vec3(1.,.4,3.6),vec3(5.,.4,3.6),.6),WOODD);A(cap(p,vec3(1.,.4,-3.6),vec3(5.,.4,-3.6),.6),WOODD);}
 void frame(vec3 r,float m){A(rbox(r,vec3(.9,6.4,5.8),.4),WOOD,.14);A(rbox(r-vec3(.5,0,0),vec3(.8,5.1,4.5),.1),m,.12);}
 void model(vec3 p){float k=P[0];
@@ -183,5 +183,7 @@ void model(vec3 p){float k=P[0];
   else if(k<2.5){shelf(p);vec3 q=p-vec3(4.2,0,0);A(cone(q,vec3(0,2.2,0),vec3(0,4.4,0),4.4,3.4)*.9,WOODD,.1);vec3 g=q-vec3(0,8.6,0);float s=sph(g,4.9);bool inside=false;vec3 tr=g-vec3(1.6,-1.2,.4);if(length(vec2(tr.z,tr.y+1.))<3.4&&g.x>0.){float tz=abs(tr.z);if(tr.y>-2.&&tr.y<3.2&&tz<(3.2-tr.y)*.5){A(s,PINE,.1+(mod(tr.y,1.7)<.7?-.2:.1));inside=true;}}if(!inside)A(s,g.y<-2.4?SNOW:BLUEG,g.y<-2.4?.1:h11(floor(g.z*1.1)*7.+floor(g.y*1.1)*13.)>.8?.45:-.02);A(sph(g-vec3(3.2,2.4,-2.4),1.1),WHITE,.4,.2);}
   else if(k<3.5){vec3 r=p-vec3(1,7,0);r.yz=rot(.05)*r.yz;frame(r,PAPER);vec2 u=r.zy;if(abs(u.x+u.y*.35+.2)<.45&&abs(u.y+.8)<3.6)A(rbox(r-vec3(.6,0,0),vec3(.9,4.6,4.),.1),BARK,.1);for(float i=0.;i<4.;i++){vec2 c=vec2(mod(i,2.)<1.?-1.9:1.5,2.8-i*1.7);float a=atan(u.y-c.y,u.x-c.x);if(length(u-c)<1.35+.35*cos(a*5.))A(rbox(r-vec3(.6,0,0),vec3(1.1,4.7,4.2),.1),length(u-c)<.5?AMBERG:FLOW,.12);}}
   else if(k<4.5){shelf(p);vec3 q=p-vec3(4.2,0,0);A(rbox(q-vec3(0,6.6,0),vec3(3.6,4.4,3.8),1.8),q.y<4.4?ROPE:BLUEG,q.y<4.4?.1:-.05);A(cylY(q-vec3(0,11.4,0),3.4,.9),BRASS,.1);vec3 s=q-vec3(3.,5.,-1.);A(ell(s,vec3(1.6,1.9,2.1)),CORAL,.16*sin(atan(s.y+1.6,s.z)*9.));vec3 st=q-vec3(3.6,7.4,1.5);float a=atan(st.y,st.z);A(max(length(st.yz)-1.3-.8*cos(a*5.),abs(st.x)-.9)*.6,AMBERG,.2);}
+  else if(k>5.5){ // the paper: two folds, a black name across the top, a picture and two columns
+    vec3 r=p-vec3(0,1.,0);r.xz=rot(.16)*r.xz;A(rbox(r-vec3(.3,-.5,.3),vec3(6.2,.45,4.9),.15),CREAM,-.22);vec2 u=r.xz;float ink=0.;if(u.y<-2.4&&u.y>-3.9&&abs(u.x)<5.)ink=.62;else if(u.x<-.6&&u.x>-5.&&u.y>-1.4&&u.y<2.)ink=.4;else if(u.x>.6&&abs(u.x-2.9)<2.2&&abs(u.y-.9)<2.9&&mod(u.y+9.,1.6)<.7)ink=.34;A(rbox(r-vec3(0,.35,0),vec3(6.,.5,4.7),.2),PAPER,.3-ink);}
   else{vec3 r=p-vec3(1,7,0);r.yz=rot(-.05)*r.yz;frame(r,CREAM);vec2 u=vec2(r.z,r.y+.4);float a=atan(u.x,u.y),l=length(u);float leaf=3.1+1.3*cos(a*5.)+.35*cos(a*15.);if(l<leaf&&abs(a)<2.7)A(rbox(r-vec3(.6,0,0),vec3(1.,4.8,4.3),.1),CORAL,abs(sin(a*2.5))<.1?-.3:l<1.4?.25:.02);if(abs(u.x)<.4&&u.y<0.&&u.y>-4.2)A(rbox(r-vec3(.6,0,0),vec3(1.1,4.8,4.3),.1),WOODD);}}
 #endif

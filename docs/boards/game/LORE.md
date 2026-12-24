@@ -4,7 +4,7 @@ Sam, 2026-12-23: "wanting to emphasize lots of lore and interesting storytelling
 just really interesting and engaging, regardless of the actual studying. Just the storytelling and art and attention to detail. Like I
 said, the GTA 6 of INBDE study review."
 
-[WORLD.md](WORLD.md) has the regions, the cast and the plot. This is what makes them worth caring about: a past, clues that pay off, and a town
+[WORLD.md](WORLD.md) has the regions, the cast and the plot, and [OUTLINE.md](OUTLINE.md) has all of it in order, with the brief that builds each part. This is what makes them worth caring about: a past, clues that pay off, and a town
 that remembers you. **It gives the whole story away.** The history and threads are the agent's proposals from that line; Sam can change any.
 
 ## The bar
