@@ -315,10 +315,12 @@ function build(opt) {
     const text = `{ "sheet": { "w": ${sheet.w}, "h": ${sheet.h}, "s": ${line(sheet.s)} },\n"sets": ${line(freshRequire(path.join(gameSrc, 'data', 'decor.js')))} }\n`; outputs.set(path.join(gameOut, 'decor.json'), text); stamps['decor.json'] = stamp(text); }
   // and what the people there say, what they bring up later, the newspaper, and what there is to notice on the way down
   { const data = f => freshRequire(path.join(gameSrc, 'data', f + '.js')), text = JSON.stringify({ ...data('talk'), back: data('callbacks'), molar: data('molar'), notice: data('notice') }, null, 1).replace(/\[\n\s+("(?:[^"\\]|\\.)*"(?:,\n\s+"(?:[^"\\]|\\.)*")*)\n\s+\]/g, (m, l) => `[${l.replace(/,\n\s+/g, ', ')}]`) + '\n'; outputs.set(path.join(gameOut, 'talk.json'), text); stamps['talk.json'] = stamp(text); }
+  // and what there is to hear: fetched with the game's first sound
+  const heard = readText(path.join(gameSrc, 'sound', 'list.json')); outputs.set(path.join(gameOut, 'sound.json'), heard); stamps['sound.json'] = stamp(heard);
   for (const f of fs.readdirSync(gameFiles).filter(f => f.endsWith('.webp')).sort()) stamps[f] = stamp(fs.readFileSync(path.join(gameFiles, f)));
   outputs.set(path.join(contentDir, 'arcade.js'), banner + readText(path.join(gameSrc, 'arcade.js')).replace('@files', JSON.stringify(stamps)));
   // what the game has on the audio site, for the site to know what's still in use (its tools/publish.mjs) and for tools/audio/check.mjs
-  { const { up, files } = require(path.join(gameSrc, 'sound', 'files.js')); outputs.set(path.join(contentDir, 'game.json'), `{ "v": 1, "up": ${up}, "files": {\n${Object.entries(files).map(([n, [hash, bytes]]) => ` "${n}": { "file": "${n}.${hash}.mp3", "bytes": ${bytes} }`).join(',\n')}\n} }\n`); }
+  { const { up } = freshRequire(path.join(gameSrc, 'sound', 'files.js')), { files } = JSON.parse(heard); outputs.set(path.join(contentDir, 'game.json'), `{ "v": 1, "up": ${up}, "files": {\n${Object.entries(files).map(([n, [hash, bytes]]) => ` "${n}": { "file": "${n}.${hash}.mp3", "bytes": ${bytes} }`).join(',\n')}\n} }\n`); }
   outputs.set(path.join(contentDir, 'arcade.css'), banner + readText(path.join(gameSrc, 'arcade.css')));
   // a unit with no region still plays (its questions turn up everywhere); this is the reminder to give it a home
   const homes = require(path.join(gameSrc, 'data', 'regions.js')).gaps(config.UNITS);

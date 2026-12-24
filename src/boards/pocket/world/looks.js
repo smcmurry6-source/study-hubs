@@ -6,7 +6,7 @@
      goo      what flies off it, glow the light it gives
      face     its portrait: how far from its feet the middle is, and how wide a piece to cut
      moves    how it does each of its moves, by the move's id: one of the ways in burrow.js. One that isn't here goes by the move's numbers
-     voice    what it grumbles with (sound/files.js); with 'roar' after it, what it's like when it's cross
+     voice    what it grumbles with (sound/list.json); with 'roar' after it, what it's like when it's cross
      reach    how near Timmy it comes for a hit; plates: how wide and high its tartar sits on it
    Gingi has none of this: its three sheets are the first ones, and it comes in two sizes. */
 'use strict';

@@ -8,8 +8,8 @@ const world = require('./world/index.js'), player = require('./sound/player.js')
 const days = require('./day.js'), casesOf = require('./learn/cases.js'), sheet = require('./ui/question.js'), hands = require('./ui/hand.js'), screens = require('./ui/screens.js'), notes = require('./learn/notes.js'), { day: byDay } = require('./data/day-rooms.js'), NIGHT = require('./data/night-rooms.js'), chatting = require('./chat.js'), talking = require('./rules/talk.js'), placed = require('./rules/place.js'), { person } = require('./data/people.js'), STAFF = require('./data/staff.js'), looking = require('./ui/around.js'), placing = require('./ui/place.js'), { icon, apple } = require('./ui/kit.js');
 const rules = require('./rules/fight.js'), memory = require('./rules/memory.js'), nights = require('./rules/night.js'), queue = require('./learn/queue.js'), bankOf = require('./learn/bank.js'), saves = require('./save.js'), tonight = require('./rules/tonight.js'), server = require('./server.js');
 const { heard, tint } = require('./data/seasons.js');
-const { DEF } = require('./data/instruments.js'), { LESSONS, taught, FOUND } = require('./data/lessons.js'), GERM = require('./data/germs.js'), MOODS = require('./data/moods.js'), ROOMS = require('./data/rooms.js'), THINGS = require('./data/things.js'), CHARMS = require('./data/charms.js'), KITS = require('./data/kits.js'), { unitsOf, gaps } = require('./data/regions.js'), { scene: sceneOf } = require('./data/scenes.js'), { STORY, FACES } = require('./data/story.js'), { HEALED } = require('./world/looks.js');
-const ID = 'deep-pocket', REGION = 'gumwood', TALE = 'story:' + REGION, FLOWERS = 'flowers:' + REGION, PATIENT = STORY[REGION], QUIET = ['path', 'pick', 'charm', 'camp', 'peddler', 'encounter'];
+const { DEF } = require('./data/instruments.js'), { LESSONS, taught, FOUND } = require('./data/lessons.js'), GERM = require('./data/germs.js'), MOODS = require('./data/moods.js'), ROOMS = require('./data/rooms.js'), THINGS = require('./data/things.js'), CHARMS = require('./data/charms.js'), KITS = require('./data/kits.js'), { unitsOf, gaps } = require('./data/regions.js'), { scene: sceneOf } = require('./data/scenes.js'), PATIENTS = require('./data/patients.js'), { HEALED } = require('./world/looks.js');
+const ID = 'deep-pocket', REGION = 'gumwood', TALE = 'story:' + REGION, FLOWERS = 'flowers:' + REGION, PATIENT = PATIENTS[REGION], QUIET = ['path', 'pick', 'charm', 'camp', 'peddler', 'encounter'];
 
 /* root: the hub's arcade stage. url(file): a file next to this one. Returns { close, phase, and what the tests read } */
 module.exports = function open(root, engine, url) {
@@ -208,11 +208,11 @@ module.exports = function open(root, engine, url) {
 
   /* ---------- the story ---------- */
   const told = (k, when) => `told:${REGION}:${k}:${when}`;
-  /* a scene of it, in the practice, unless it's been read: k is which night, when is 'before' or 'after' */
-  function tell(k, when) {
-    if (!k || save.has(told(k, when)) || closed) return Promise.resolve(); setPhase('act'); page.quiet(); $('hud').hidden = $('play').hidden = true; W.wide(false); W.scene('practice'); inside = true; day.look(); W.showRooms(save.levels, { ...floor(), waiting: [], chair: null }); things.refresh(); sound.start(); sound.air('practice', outside); sound.song('story');
+  /* a scene of it, in the practice, unless it's been read: k is which night, when is 'before' or 'after'. Its words are in the second script: without that, the night goes on, and it's told another time */
+  async function tell(k, when) {
+    if (!k || save.has(told(k, when)) || closed) return; try { await more(); } catch (e) { return; } if (closed) return; const { STORY, FACES } = more2().tale, lines = STORY[REGION].nights[k - 1][when]; setPhase('act'); page.quiet(); $('hud').hidden = $('play').hidden = true; W.wide(false); W.scene('practice'); inside = true; day.look(); W.showRooms(save.levels, { ...floor(), waiting: [], chair: null }); things.refresh(); sound.start(); sound.air('practice', outside); sound.song('story');
     return new Promise(done => {
-      screens.talk(page, { name: PATIENT.name, lines: PATIENT.nights[k - 1][when], still: W.calm, face: (kind, on) => W.still(PATIENT.who, FACES[kind][on ? 1 : 0]), onLine: i => { if (i) sound.play('page'); const m = PATIENT.nights[k - 1][when][i][3]; if (m !== undefined) sound.mood(m); }, onDone: () => { if (phase !== 'talk') return; save.mark(told(k, when), when === 'after' ? memory.first(Date.now()) : 1); setPhase('act'); $('panel').hidden = true; page.layout(); if (when === 'after') sound.song(W.sky.part); done(); } });
+      screens.talk(page, { name: PATIENT.name, lines, still: W.calm, face: (kind, on) => W.still(PATIENT.who, FACES[kind][on ? 1 : 0]), onLine: i => { if (i) sound.play('page'); const m = lines[i][3]; if (m !== undefined) sound.mood(m); }, onDone: () => { if (phase !== 'talk') return; save.mark(told(k, when), when === 'after' ? memory.first(Date.now()) : 1); setPhase('act'); $('panel').hidden = true; page.layout(); if (when === 'after') sound.song(W.sky.part); done(); } });
       setPhase('talk');
     });
   }

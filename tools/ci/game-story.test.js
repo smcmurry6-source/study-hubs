@@ -131,7 +131,7 @@ test('the two rooms everyone starts with have five things each to tap, clear of 
 
 /* ---------- how it starts (docs/boards/game/OPENING.md) ---------- */
 test('the opening says what it has to in 110 words, a line at a time, with a picture in words for each scene, and it’s over in a minute and a quarter', () => {
-  const B = data('opening.js'), said = B.filter(b => b.say), count = t => t.split(/\s+/).length, song = require('../../src/boards/pocket/sound/files.js'), made = new Set(Object.values(song.cues).flatMap(c => Object.keys(c)));
+  const B = data('opening.js'), said = B.filter(b => b.say), count = t => t.split(/\s+/).length, song = require('../../src/boards/pocket/sound/list.json'), made = new Set(Object.values(song.cues).flatMap(c => Object.keys(c)));
   ok(said.reduce((n, b) => n + count(b.say), 0) <= 110); ok(B.reduce((n, b) => n + b.ms, 0) <= 75000); B.forEach((b, i) => { if (!i || B[i - 1].s !== b.s) ok(b.alt, `${b.s} is told to whoever can't see it`); if (b.say) { ok(b.say.length <= 95 && !b.say.includes('—'), b.say); ok(b.ms >= 1400 + count(b.say) * 260, `time to read "${b.say}"`); } for (const [at, n] of b.fx || []) { ok(made.has(n), n); ok(at * 1000 < b.ms, `${b.s}: ${n}`); } });
   eq([...new Set(B.map(b => b.s))].length <= 9, true); ok(!/UAB|Alabama|Birmingham/i.test(JSON.stringify(B)), 'nobody’s real school');
 });

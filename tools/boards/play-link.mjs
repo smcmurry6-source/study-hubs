@@ -4,7 +4,7 @@
 // It has one thing the site doesn't: a Season button at the practice (play-switch.js), for any season, hour and weather.
 // Its sound is beside its files, since the page can't reach the audio site: tools/pocket/music/render.py makes it first.
 //   node tools/boards/play-link.mjs <empty dir>
-import fs from 'node:fs'; import { createHash } from 'node:crypto'; import { createRequire } from 'node:module'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import fs from 'node:fs'; import { createHash } from 'node:crypto'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), out = process.argv[2] && path.resolve(process.argv[2]);
 if (!out || out.startsWith(root + path.sep) || (fs.existsSync(out) && fs.readdirSync(out).length)) { console.error('Give an empty folder outside the repo.'); process.exit(1); }
 
@@ -14,7 +14,7 @@ const copy = (from, to, keep = () => true) => { for (const e of fs.readdirSync(p
 
 for (const d of ['content', 'game', 'img']) copy('hubs/boards/' + d, d);
 copy('assets/fonts', 'assets/fonts');
-for (const [name, [hash]] of Object.entries(createRequire(import.meta.url)(path.join(root, 'src/boards/pocket/sound/files.js')).files)) {
+for (const [name, [hash]] of Object.entries(JSON.parse(fs.readFileSync(path.join(root, 'src/boards/pocket/sound/list.json'), 'utf8')).files)) {
   const f = path.join(root, 'tools/pocket/music/out', name + '.mp3'), b = fs.existsSync(f) && fs.readFileSync(f); if (!b || createHash('sha1').update(b).digest('hex').slice(0, 10) !== hash) { console.error(`${name}.mp3 isn't rendered, or is another take: python3 tools/pocket/music/render.py`); process.exit(1); }
   put(`sound/${name}.${hash}.mp3`, b);
 }

@@ -4,11 +4,11 @@
    it is to begin with. Real disease is never the joke, and neither is trying to quit. Under 110 words a scene, so nobody is
    ever more than 45 seconds from a question (tools/ci/game-data.test.js counts). */
 'use strict';
-const M = 'marlo', YOU = 'you';
+const PATIENTS = require('./patients.js'), M = 'marlo', YOU = 'you';
 /* the frames of `marlo` in tools/pocket/bake/frames.js: [quiet, talking] */
 const FACES = { calm: [0, 1], worried: [2, 3], counting: [4, 1], glad: [5, 1], laughing: [6, 6], away: [7, 7] };
 const STORY = {
-  gumwood: { who: 'marlo', name: 'Marlo', what: 'Marlo keeps the lighthouse, and has a deep pocket in Gumwood.', nights: [
+  gumwood: { ...PATIENTS.gumwood, nights: [
     { before: [
       [M, 'counting', 'Two hundred and eleven steps from the lighthouse to your door. I counted them twice.'],
       [M, 'worried', 'My gums have been sore since last week. So have everyone’s. The whole town, the same week.', 'uneasy'],
