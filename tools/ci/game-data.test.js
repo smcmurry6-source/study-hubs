@@ -5,7 +5,7 @@
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const root = path.join(__dirname, '../..'), data = f => require(path.join(root, 'src/boards/pocket/data', f)), { eq, ok } = { eq: assert.deepEqual, ok: assert.ok }, keys = Object.keys;
 const { INSTRUMENTS, DEF, FAMILIES, BAG, say } = data('instruments.js'), CHARMS = data('charms.js'), KITS = data('kits.js'), MOODS = data('moods.js'), TRADES = data('encounters.js'), ROOMS = data('rooms.js'), NIGHT_ROOMS = data('night-rooms.js'), DAY_ROOMS = data('day-rooms.js').DAY, WORDS = data('words.js');
-const { GERMS, PARTS, FIRST } = data('germs.js'), { REGIONS } = data('regions.js'), { LESSONS, FOUND } = data('lessons.js'), PICTURES = data('pictures.js'), { SCENES } = data('scenes.js'), { STORY, FACES } = data('story.js'), LOOKS = require(path.join(root, 'src/boards/pocket/world/looks.js')).LOOKS, DRAWN = Object.assign({}, ...Object.values(require(path.join(root, 'src/boards/pocket/world/atlas.js')).sheets).map(x => x.s)), pictured = new Set(PICTURES.names);
+const { GERMS, PARTS, FIRST } = data('germs.js'), { REGIONS } = data('regions.js'), { LESSONS, FOUND } = data('lessons.js'), PICTURES = data('pictures.js'), { SCENES } = data('scenes.js'), { STORY, FACES } = data('story.js'), { SHELVES } = data('milestones.js'), LOOKS = require(path.join(root, 'src/boards/pocket/world/looks.js')).LOOKS, DRAWN = Object.assign({}, ...Object.values(require(path.join(root, 'src/boards/pocket/world/atlas.js')).sheets).map(x => x.s)), pictured = new Set(PICTURES.names);
 /* a sentence a player reads: it starts with a capital, a number or a quotation, ends properly, and has nothing left to fill in */
 const line = (t, where, most = 130) => { ok(typeof t === 'string' && /^[A-Z0-9“]/.test(t) && /[.?!”]$/.test(t), `${where}: ${t}`); ok(t.length <= most, `${where} is ${t.length} letters long`); ok(!/[{}<>]|undefined|NaN|\bnull\b/.test(t), `${where}: ${t}`); ok(!/'|"/.test(t), `${where} has a straight quotation mark`); };
 const name = (t, where) => ok(typeof t === 'string' && t.length > 2 && t.length < 24, `${where}: ${t}`);
@@ -22,7 +22,7 @@ test('every instrument reads properly on a card, on a sheet and upgraded', () =>
   for (const id in INSTRUMENTS) ok(JSON.stringify({ ...DEF[id][0], name: 0 }) !== JSON.stringify({ ...DEF[id][1], name: 0 }), `${id}: the upgrade changes something`);
 });
 test('the instruments there from the start and the ones found later are all of them, once each', () => {
-  eq([...keys(DEF).filter(id => DEF[id][0].first), ...FOUND].sort(), keys(DEF).sort()); [...BAG, ...Object.values(KITS).flatMap(k => k.bag)].forEach(id => ok(DEF[id], id)); BAG.concat(KITS.student.bag, KITS.hygienist.bag).forEach(id => ok(DEF[id][0].first, `${id} is there from the start`));
+  eq([...keys(DEF).filter(id => DEF[id][0].first), ...FOUND, ...SHELVES.flatMap(s => s.tools || [])].sort(), keys(DEF).sort()); [...BAG, ...Object.values(KITS).flatMap(k => k.bag)].forEach(id => ok(DEF[id], id)); BAG.concat(KITS.student.bag, KITS.hygienist.bag).forEach(id => ok(DEF[id][0].first, `${id} is there from the start`));
 });
 test('charms, moods, kits, trades, rooms and words say what they do', () => {
   for (const [what, all] of Object.entries({ CHARMS, MOODS, TRADES, ROOMS })) for (const id in all) { name(all[id].name, `${what} ${id}`); [].concat(all[id].text).forEach(t => line(t, `${what} ${id}`)); }

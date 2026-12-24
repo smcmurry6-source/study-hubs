@@ -272,7 +272,7 @@ const about = (id, x, hub) => ({ tools: () => (DEF[x] || [{}])[0].name, families
 function job(save, hub, j) {
 const [id, x] = split(j.id), J = JOBS[id], n = Math.max(0, J.of ? COUNT[J.of](save, hub) - (j.b || 0) : j.n || 0); return { id: j.id, art: [id, x], text: J.text.replace('{x}', J.each ? about(id, x, hub)() || '' : ''), says: J.says, pay: J.pay, n: Math.min(J.n, n), of: J.n, done: n >= J.n };
 }
-const ready = (save, hub) => ((save.board || {}).jobs || []).filter(j => real(j) && job(save, hub, j).done).length;
+const pinned = save => { const b = save.board; return b && Array.isArray(b.jobs) ? b.jobs : []; }, ready = (save, hub) => pinned(save).filter(j => real(j) && job(save, hub, j).done).length;
 function add(save, f) { const b = save.board; if (!b || !Array.isArray(b.jobs)) return; for (const j of b.jobs) if (real(j)) { const [id, x] = split(j.id); if (JOBS[id].of) continue; const n = +f(id, x) || 0; if (n) j.n = (j.n || 0) + n; } save.setBoard(b); }
 const night = (save, n, right) => add(save, (id, x) => NIGHT[id] && NIGHT[id](n, x, right)), visit = (save, v) => add(save, (id, x) => DAY[id] && DAY[id](v, x));
 function find(save, id) { save.reread(); const b = save.board; return b && Array.isArray(b.jobs) ? [b, b.jobs.findIndex(j => real(j) && j.id === id)] : [null, -1]; }
@@ -311,6 +311,7 @@ const SURE = 'boards-pocket-v1:sure', SIDES = ['Jobs', 'Milestones', 'Almanac'],
 const JOBPIC = { charms: 'loupes', healthy: 'ibuprofen', tough: 'tough', meet: 'encounter', buy: 'peddler', deep: 'boss', read: 'textbook', see: 'mirror', seen: 'mirror', well: 'stars', whole: 'perfect', pet: 'duck', right: 'textbook', streak: 'beam', back: 'recall', bloom: 'living', nights: 'thermos' };
 const CSS = `
 @media(max-aspect-ratio:1/1){.dp-game[data-phase=board] #dp-panel{max-height:82%;height:82%}}.dp-game [hidden].dp-new{display:none}
+@media(max-width:379px){.dp-game[data-phase=board] .dp-tabs{grid-template-columns:.8fr 1.15fr 1fr;gap:9px}.dp-game[data-phase=board] .dp-tabs button{padding:5px 3px 7px;font-size:21px}}
 .dp-game .dp-cork{display:grid;gap:22px;margin:16px 0 4px;padding:24px 16px 20px;background:radial-gradient(#a4693f 1.4px,transparent 1.6px) 0 0/11px 9px,radial-gradient(#dba873 1.3px,transparent 1.5px) 5px 6px/13px 11px,#c48c5a;box-shadow:inset 0 0 0 5px var(--wood),inset 0 0 0 8px var(--wood2)}
 .dp-game .dp-note{position:relative;padding:17px 14px 13px;background:#fffaf0;box-shadow:3px 4px 0 #5d344055}
 .dp-game .dp-note:nth-child(3n+1){transform:rotate(-.7deg)}.dp-game .dp-note:nth-child(3n+2){background:#fff0c2;transform:rotate(.6deg)}.dp-game .dp-note:nth-child(3n){background:#e2f3ec;transform:rotate(-.3deg)}

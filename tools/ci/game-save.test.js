@@ -17,6 +17,13 @@ test('a real save of every version loads, with everything in it', () => {
   // 2: a line of `last` for each thing that was put somewhere, which has a part of its own now
   const c = box(store({ [saves.KEY]: JSON.stringify(old('v2.json')) })), was = old('v2.json').last; eq([c.money, c.levels.steri, c.staff, c.goods, c.wears('paper', 'wait'), c.carry, c.pets, c.tallied('back'), c.far('friend:gingi'), c.eve.who, c.data.v], [old('v2.json').purse[Object.keys(old('v2.json').purse)[0]].earned - Object.values(old('v2.json').bought).reduce((a, x) => a + x), 1, ['rosa'], {}, 'waves', 'bib', 4, 3, 1, 'marlo', saves.V]);
   eq(c.things, { 'crate:1': was['at:crate:1'], 'crate:2': was['at:crate:2'] }); ok(!Object.keys(c.data.last).some(k => k.startsWith('at:'))); same(saves.read(clone(c.data)), c.data);
+  // 3: nobody had written down who was cured; whoever was beaten for good or made friends was
+  const d = box(store({ [saves.KEY]: JSON.stringify(old('v3.json')) })), ids = Object.keys(require(src + 'data/germs.js').GERMS); eq([d.data.v, d.money, d.fights, ids.filter((_, i) => d.met('germ', i)), d.met('charm', 0), d.board, d.tallied('maybe'), d.tallied('jobs')], [saves.V, 450, 7, ['trep'], false, null, 0, 0]); same(saves.read(clone(d.data)), d.data);
+});
+test('what was met, on two devices, is met; and a job is paid once', () => {
+  const a = box(), b = box(); b.take(clone(a.data)); a.meet('germ', [0, 3]); b.meet('germ', [3, 33]); b.meet('charm', [39]); a.take(clone(b.data)); b.take(clone(a.data)); same(a.data, b.data); eq([0, 1, 3, 33].map(i => a.met('germ', i)), [true, false, true, true]); ok(a.met('charm', 39));
+  for (const bad of [{ germ: 'zz' }, { germ: 5 }, { germ: '<img>' }, 7, null, { germ: 'f'.repeat(900) }]) { const s = saves.read({ ...clone(a.data), met: bad }); ok(s && Object.values(s.met).every(x => /^[\da-f]{0,64}$/.test(x)), JSON.stringify(bad)); }
+  const m = a.money; a.paid(60, { jobs: [], was: ['use'], day: '' }); eq([a.money - m, a.tallied('jobs'), a.board], [60, 1, { jobs: [], was: ['use'], day: '' }]); b.take(clone(a.data)); eq([b.tallied('jobs'), b.board.was], [1, ['use']]); a.erase(); eq([a.met('germ', 0), a.board], [false, null]);
 });
 test('where things were put: the newest wins whichever way round, a line each, and starting over clears it', () => {
   const a = box(), b = box(); a.earn(1); a.place('letter:1', 'wait f 4 1 0'); b.take(clone(a.data)); b.place('letter:1', 'op b 2 1 1'); a.place('plant:1', 'yard f 9 9 0', { 'plant:2': 'wait f 1 1 0' }); const x = saves.merge(clone(a.data), clone(b.data)); same(x, saves.merge(clone(b.data), clone(a.data)));
@@ -120,7 +127,7 @@ test('a night the game can’t play any more is dropped, never a crash', () => {
   const less = clone(n); less.pool.push('gone'); eq(tonight.unpack(held(less)).night.pool, n.pool, 'one not found any more is only left out');
 });
 test('the longest night, with everything owned, is under the limit', () => {
-  let most = null; const b = box(), c = box(); for (let i = 0; i < 6; i++) { b.earn(9); const o = box(); o.earn(1); b.take(clone(o.data)); }
+  let most = null; const b = box(), c = box(); const all7 = s => { s.earn(99999); s.tally({ back: 999, sure: 9999, right: 9999, pets: 999, maybe: 9999, well: 9999, jobs: 999 }); }; all7(b); for (let i = 0; i < 6; i++) { const o = box(); all7(o); b.take(clone(o.data)); }
   for (const { id } of REGIONS) for (let seed = 1; seed < 6; seed++) P.night({ seed, region: id }, { p: .8, sure: 'honest', wits: 1 }, { step: n => { most = !most || JSON.stringify(n).length > JSON.stringify(most).length ? clone(n) : most; return n; }, fight: n => { if (JSON.stringify(n).length > JSON.stringify(most).length) most = clone(n); } });
   ok(JSON.stringify(most).length > 4000, 'nights were played'); const q = queue.start(); for (let i = 0; i < 40; i++) q.asked.push('b-perio-' + i);
   require(src + 'data/lessons.js').FOUND.forEach(id => b.mark('tool:' + id)); for (let i = 0; i < 24; i++) b.mark('friend:' + 'x'.repeat(8) + i, 25); for (let i = 0; i < 24; i++) b.mark('seen:thing' + i); REGIONS.forEach(r => b.mark('story:' + r.id, 3)); b.earn(2e5); for (const id in ROOMS) while (b.next(id)) ok(b.buy(id)); eq(Object.values(b.levels), Array(14).fill(3));
@@ -130,6 +137,9 @@ test('the longest night, with everything owned, is under the limit', () => {
   // and everything the town remembers: every trade, every tough germ and boss lost to and beaten, every small one a friend, and a wrapper and three postcards a region
   { const G = require(src + 'data/germs.js').GERMS, S = require(src + 'data/scenes.js').SCENES, o = { climb: 40, close: 79190, late: 79190, here: 20820 }; for (const id in G) if (G[id].role === 'small') o['pal:' + id] = 79190; else o['lost:' + id] = o['beat:' + id] = 79190; for (const w of Object.values(S).flat()) for (const k of w.keep || []) o[`did:${w.id}:${k}`] = 79190;
     for (const w of ['winter', 'spring', 'summer', 'fall']) o['won:' + w] = 79190; for (const k in require(src + 'data/kits.js')) o['kit:' + k] = 79190; Object.assign(o, { clean: 79190, again: 79190 }); for (const id in G) if (G[id].role === 'small') o['with:' + id] = 9999; for (const { id } of REGIONS) for (const k in require(src + 'data/kits.js')) o[`depth:${id}:${k}`] = 12; b.setPack({ kit: 'prosthodontist', helper: 'firsttooth', depth: 12 }); for (const { id } of REGIONS) { o['wrap:' + id] = 79190; for (const i of [1, 2, 3]) o[`view:${id}${i}`] = o[`told:${id}:${i}:after`] = 79190; } b.note(o); b.setAway(400); }
+  // and the notice board, everyone cured and every charm carried, every milestone, its keepsake put up
+  { const J = require(src + 'data/jobs.js'), M = require(src + 'data/milestones.js').SHELVES; b.setBoard({ jobs: ['use:debridement', 'see:' + 'x'.repeat(8), 'right:' + 'x'.repeat(8)].map(id => ({ id, n: 99999 })), was: Object.keys(J).sort((x, y) => y.length - x.length).slice(0, 5), day: '2027-01-01' }); b.meet('germ', [...Array(40).keys()]); b.meet('charm', [...Array(40).keys()]);
+    M.forEach(s => { b.mark('a:' + s.id, 3); (s.tools || []).forEach(t => b.mark('tool:' + t)); if (s.keep) b.place(`a-${s.id}:1`, 'surgery b 10 1 2'); }); }
   b.night(held(most, q)); const size = saves.size(b.data); ok(size < saves.MOST * .98, `${size} of ${saves.MOST}`); c.take(b.data); console.log(`# the longest night and everything owned: ${size} of ${saves.MOST}`);
 });
 

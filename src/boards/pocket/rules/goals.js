@@ -81,7 +81,7 @@ function job(save, hub, j) {
   const [id, x] = split(j.id), J = JOBS[id], n = Math.max(0, J.of ? COUNT[J.of](save, hub) - (j.b || 0) : j.n || 0); return { id: j.id, art: [id, x], text: J.text.replace('{x}', J.each ? about(id, x, hub)() || '' : ''), says: J.says, pay: J.pay, n: Math.min(J.n, n), of: J.n, done: n >= J.n };
 }
 /* how many are done and waiting to be taken down */
-const ready = (save, hub) => ((save.board || {}).jobs || []).filter(j => real(j) && job(save, hub, j).done).length;
+const pinned = save => { const b = save.board; return b && Array.isArray(b.jobs) ? b.jobs : []; }, ready = (save, hub) => pinned(save).filter(j => real(j) && job(save, hub, j).done).length;
 function add(save, f) { const b = save.board; if (!b || !Array.isArray(b.jobs)) return; for (const j of b.jobs) if (real(j)) { const [id, x] = split(j.id); if (JOBS[id].of) continue; const n = +f(id, x) || 0; if (n) j.n = (j.n || 0) + n; } save.setBoard(b); }
 /* a night is over. right: how many were right in each unit */
 const night = (save, n, right) => add(save, (id, x) => NIGHT[id] && NIGHT[id](n, x, right)), visit = (save, v) => add(save, (id, x) => DAY[id] && DAY[id](v, x));
