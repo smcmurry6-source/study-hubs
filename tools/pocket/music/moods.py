@@ -25,8 +25,8 @@ def more(id, layer, name, how, notes, secs=None):
     s = SONGS[id]; s['mix'][name] = (how[0], layer, *how[1:])
     for q in secs or s['parts']: s['parts'][q][name] = notes(PAGES[id][0][q]) if callable(notes) else notes[q]
 FIVE = [[0, .5, 72, .8], [.5, .5, 77, .85], [1, 1.5, 79, .95], [2.5, .5, 84, .9], [3, 3, 81, 1]]      # Timmy's, in F
-def fits(ch, k=0, n=4):      # the bars nothing in them is a half step from a note of his
-    return [b for b in range(8) if all(not {(p - k) % 12 for p in pcs} & {1, 3, 6, 8, 11} for at, d, pcs, _, _ in ch if b * n <= at < b * n + n)]
+def fits(ch, k=0, n=4):      # the bars nothing in them is a half step from a note of his. Not the last: they'd ring on into the next section
+    return [b for b in range(7) if all(not {(p - k) % 12 for p in pcs} & {1, 3, 6, 8, 11} for at, d, pcs, _, _ in ch if b * n <= at < b * n + n)]
 LONELY = 'd4:1.5 a4:.5 g4:2 | f4:3 r:1 | r:4 | r:2 f4:1 eb4:1 | d4:1.5 a4:.5 bb4:2 | g4:3 r:1 | r:4 | a3:3 r:1'
 
 # ================================================================ a fight

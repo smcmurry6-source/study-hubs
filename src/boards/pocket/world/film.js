@@ -41,11 +41,12 @@ module.exports = { BEATS, SHEET, film: (w, reel) => {
     }
   }
   function hall(dim) { put('hall', 0, 0, 0, -20); for (const x of [-105, 104]) light(x, 110, 30, 150, .55 * dim, WARM, .16 * dim); light(0, 96, 40, 120, .5 * dim, WARM, .05 * dim); for (const x of [-150, -50, 50, 150]) light(x, -2, 46, 92, .5 * dim, C.warm, .04 * dim); }
-  function street(s, dusk) {
+  /* bare: without the practice, which was a wreck then */
+  function street(s, dusk, bare) {
     const t = now(), winter = s.n === 'winter', g = [[M.LEAF, LEAF[s.n]]];
-    put('harbor', 0, 40, 46, -300, { bias: -.1 }, .35); put('street', 0, 0, 0, -60, { bias: -.04 }); put('front', 0, 0, 0, 0, { map: winter ? null : g }); if (winter) put('front', 1, 0, 0, 1);
+    put('harbor', 0, 40, 46, -300, { bias: -.1 }, .35); put('street', 0, 0, 0, -60, { bias: -.04 }); if (!bare) { put('front', 0, 0, 0, 0, { map: winter ? null : g }); if (winter) put('front', 1, 0, 0, 1); put('bits', 1, -14, 74, 46, { rot: still ? .16 : .16 + .05 * Math.sin(t * 1.3) }); }
     for (const x of [-480, 0, 480]) put('cobbles', 0, x, -14, 20, { map: s.rain > .15 ? [[M.STONE, M.ASPH]] : null }); if (E.vh > 230) box(V.x, -46 - 100, 30, E.vw, 100, [.07, .045, .1], 1);
-    put('bits', 1, -14, 74, 46, { rot: still ? .16 : .16 + .05 * Math.sin(t * 1.3) }); for (const [x, k] of [[-152, 0], [168, 2]]) { const at = winter ? 8 : s.n === 'fall' && k ? 7 : 6; put('bits', at, x, 0, 16, { map: [[M.LEAF, s.n === 'spring' ? 86 : LEAF[s.n]]], sx: k ? -1 : 1 }); }
+    for (const [x, k] of [[-152, 0], [168, 2]]) { const at = winter ? 8 : s.n === 'fall' && k ? 7 : 6; put('bits', at, x, 0, 16, { map: [[M.LEAF, s.n === 'spring' ? 86 : LEAF[s.n]]], sx: k ? -1 : 1 }); }
     for (const x of [-112, 118]) { const f = still ? 1 : 1 + .06 * Math.sin(t * 11 + x) * Math.sin(t * 7); put('bits', 5, x, 0, 40); light(x, 83, 56, 128, .8 * f, WARM, .3 * f); } light(-240, 40, 20, 80, .3, WARM, .08); light(236, 44, 20, 80, .3, WARM, .08);
     lamp(216, 131, .35, dusk ? .45 : .8);
   }
@@ -55,7 +56,7 @@ module.exports = { BEATS, SHEET, film: (w, reel) => {
   const cat = (f, x, y) => { put('catside', f, x, y, 34, { bias: .08 }); }, tail = t => still ? 0 : (t * .9) % 4 > 3.7 ? 2 : Math.floor(t * 1.4) % 2;
 
   /* ---------- what happens, a picture for each: { cam: [x, middle, how tall], env } ---------- */
-  const SETS = reel ? reel.sets({ w, E, V, X, Y, put, light, shade, box, walks, timmy, idle, now, sky, stars, falling, lamp, ease, rnd, NIGHT, INDOORS, WARM, MOON, get still() { return still; } }) : {
+  const SETS = reel ? reel.sets({ w, E, V, X, Y, put, light, shade, box, walks, timmy, idle, now, sky, stars, falling, lamp, street: s => street(s, false, true), ease, rnd, NIGHT, INDOORS, WARM, MOON, get still() { return still; } }) : {
     street(t) { const s = sky(); street(s, true); put('fdoor', 0, 34, 4, 14); falling(s); if (s.clear) stars(.5); const dusk = { ...NIGHT, amb: [.27, .1, 0, 0], moon: [.62, .4, .55, .36], moonC: [1.5, .92, .66, 1], fogC: [.5, .3, .4, 1], fog: [-60, 520, .5, 0], bg0: [.93, .55, .46], bg1: [.3, .22, .47], vig: .34 }; return { cam: [lerp(-26, 6, still ? 1 : ease(0, 14, t)), 74, 236], env: dusk }; },
     hall(t, i) {
       let cam = [0, 60, 212], dean = 0, who = 40; hall(1);
