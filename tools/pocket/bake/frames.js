@@ -59,6 +59,8 @@ exports.king={ gidle:gi({br:.46,lid:.36},8), gblink:[G({t:.6,lid:.85})], numb:gi
 exports.tanny={ ...calm(ta), wind:some(ta,[{t:1,sq:.25,lean:.14},{t:1.6,sq:.4,lean:.24,mo:.4}]), poke:some({...ta,br:-.2},[{t:2,al:.6,x:.6,lean:-.16,mo:.4},{t:2.6,al:1,x:1,lean:-.34,sq:-.15,mo:.7,lid:.6},{t:3.2,al:.3,x:.3,lean:-.05,sq:.15}]), puff:some(ta,[{t:1,sq:-.15,mo:.02,puff:.08,lean:.1,lid:.5},{t:1.6,sq:-.28,mo:.02,puff:.14,lean:.16,lid:.7}]), spit:some(ta,[{t:2.2,sq:.15,mo:1,lean:-.2,al:.5,ar:.8,lid:.8},{t:2.8,sq:0,mo:.9,lean:-.1,al:.4,ar:.6,lid:.7}]),
  ...hits({...ta,br:-.45}), sulk:some({...ta,lid:.4,mo:.75,br:-.5},[{t:0,sq:.3,al:.3,ar:.5},{t:.8,sq:.2,al:.35,ar:.6}]) };
 const tiny=o=>seq(4,(k,i)=>G({...o,t:k*TAU,sq:[.35,-.25,-.12,.15][i],mo:.4,lid:.06,br:-.35,lx:.35,ly:.1,ar:[0,.8,.6,.2][i],al:[0,.6,.5,.1][i]}));
+/* the same ones, riding on Timmy: sitting, breathing out, and a hop */
+const pal=()=>[G({t:0,sq:.14,mo:.3,lid:.1,br:-.35,lx:.3,ly:.1}),G({t:1.6,sq:.24,mo:.25,lid:.14,br:-.35,lx:.3,ly:.1}),G({t:3,sq:-.22,mo:.75,lid:.02,br:-.4,lx:.3,ly:.2,ar:.9,al:.8})];exports.palG=pal();exports.palT=pal();exports.palF=pal();exports.hats=[0,1,2,3,4].map(i=>[i]);
 exports.trepling=tiny({}); exports.fusling=tiny({}); exports.pebble=tiny({}); exports.kinglet=tiny({}); exports.tanling=tiny({});
 exports.raft=seq(4,k=>[k*TAU]);
 
