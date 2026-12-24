@@ -59,7 +59,7 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   cleared night from night 2; Marlo's scenes go there. Every germ but Gingi is Gingi in its own colors (`skin()` in `world/burrow.js`), whoever you meet
   is the mushroom picker with the plain trades in `data/encounters.js`, and healed ground is flowers and light. The baker is in
   [`tools/pocket/bake/`](../../../tools/pocket/bake/README.md). A new instrument or charm needs its small picture: `game-data.test.js` fails without one.
-  Befriended germs are counted and named on the pay sheet, and help from DP-10. The lesson about staff waits for DP-09.
+  Befriended germs are counted and named on the pay sheet, and help from DP-10. The lesson about staff waits for DP-09a.
 - [x] **DP-05 Gumwood, finished.** Trep, Fuso, Old Calculus and The Red Complex drawn and animated, five encounters, Marlo's three
   nights, the healed village, the map. *This sets the recipe for every region: write it down in ART_AND_SOUND.md.*
   *Done 2026-12-23. For the next session:* the recipe is in [ART_AND_SOUND.md](ART_AND_SOUND.md), with what the first new region still has to change in the code. For
@@ -101,9 +101,17 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
 - [x] **DP-08c The practice, part 3: placing things, and the seasons' sounds.** Bigger rooms (Sam: "a bit cramped"), what patients leave can be put anywhere, and rain, wind, birds and crickets outside.
   *Done 2026-12-24. For the next session:* CLINIC.md's "As built" under Decorating has how it works. A room is 112 units, 16 squares of 7. **A new kind of thing** is an entry in `data/things.js` (wall or
   floor, how many turns, how many at most), a sprite, and something that counts how many you have; the grid, the save and the "Your things" sheet take it from there. It takes one square today: a sofa needs more, which is the first
-  thing DP-09 adds to `rules/place.js`. **After changing any room's model** run `node tools/pocket/bake/grid.js`, which works out the free squares again (`world/free.js`). **About 20 KB of the 180 KB for code is left** for the
-  rest of the game, now that the build leaves comments out: 120 pieces' words and numbers have to be short, or be fetched on their own. DP-10b's diploma can be the first thing a player hangs.
-- [ ] **DP-09 Decorations and people.** 120 pieces in ten sets, keepsakes, staff, regulars and their routines, Floss.
+  thing DP-09 adds to `rules/place.js`. **After changing any room's model** run `node tools/pocket/bake/grid.js`, which works out the free squares again (`world/free.js`). DP-10b's diploma can be the first thing a player hangs.
+- [x] **DP-09 Decorations.** The catalog: 120 pieces in ten sets, furniture that takes more than one square, rugs, wallpapers and floors. (It was "Decorations and people"; the people were too much for one session and are DP-09a.)
+  *Done 2026-12-24. For the next session:* CLINIC.md's second "As built" under Decorating has how it works. **A new thing to buy** is a line in `data/decor.js`, a model in `tools/pocket/bake/decor/`, and
+  `python3 pack.py decor`; its words, numbers and sprite places are `game/decor.json`, fetched with its sheet and not counted in the code. **About 15 KB of the 180 KB for code is left,** for people, helpers, the opening and
+  the rest: words belong in a fetched file like that one. `save.goods` is what was bought, `save.wears(part, room)` what a room is done up in, `P.stock(sets)` adds the kinds to `data/things.js`'s. A keepsake for a wall can be
+  given a `set` in `THINGS` to hang over a room's own pictures. A set's radio tune is DP-10c's.
+- [ ] **DP-09a People and keepsakes.** The rest of "People" and "Decorating" in [CLINIC.md](CLINIC.md): the six staff, hired once, each with a desk, a routine and one night perk ("The lesson about staff" waits for it); the
+  regulars, who drop in, sit in favorite seats, talk to each other and say something about the season, the story and last night; Floss; and keepsakes that can't be bought, for what there is to earn one from today
+  (the boss, a friendship, a season), with the rest counted in the save for later. Split it again if it is too much.
+  *Done when:* each member of staff can be hired, is seen at work and does their perk at night, with the simulator run again for what they add to the win rate; what people say is never about something that
+  hasn't happened; everyone walks round furniture a player has put down or is seen not to need to; every keepsake can be placed.
 - [ ] **DP-09b The story's bones.** [LORE.md](LORE.md): the whole story as a two-page outline, every thread with the brief that plants, repeats and pays it
   off; the memory and `data/callbacks.js` with its first 60 lines; The Harbor Molar; Gumwood's wrapper, legend, postcard and details. It comes before
   the opening because the opening plants half the clues. Send Sam the outline, and go on building.
@@ -119,7 +127,7 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   skipped, stopped at any step and picked up, and watched again; it works with motion reduced, by keyboard, at 320 px and in
   landscape, with sound and without; the limits in OPENING.md are measured; Sam has a recording of it.
 - [ ] **DP-10c Music that listens.** "Fresh, and listening to you" in [ART_AND_SOUND.md](ART_AND_SOUND.md): the cycling, the new reactions in `sound/player.js`, a second song for
-  Gumwood, two more for each time of day in the practice, and the reacting parts of Gumwood's, the boss's and the practice's songs. It comes before Sam's week so that Sam hears it
+  Gumwood, two more for each time of day in the practice, the ten short radio tunes a finished set of decorations earns (DP-09), and the reacting parts of Gumwood's, the boss's and the practice's songs. It comes before Sam's week so that Sam hears it
   before seven regions copy it. Ask Sam first what's good and bad about the six songs there are, if that hasn't been answered; don't write more in a style Sam doesn't like.
   *Done when:* a scripted night goes through every row of the table and a log shows each change landing on a bar, none while a question or explanation is up; the memory
   and download limits hold; Sam has a two-minute recording that walks through the reactions, each named.

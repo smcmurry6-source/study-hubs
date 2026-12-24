@@ -1,6 +1,7 @@
 /* Which squares of each room's floor and tall walls are free at each of its levels, for putting things down (src/boards/pocket/rules/place.js). Looks at every
    room straight down and at its walls straight on, as they're baked, and writes src/boards/pocket/world/free.js:   node grid.js
-   Run it after changing any room in clinic.glsl or rooms.glsl. A square is taken when furniture covers more than a corner of it; what hangs above head height isn't in the way */
+   Run it after changing any room in clinic.glsl or rooms.glsl. A square is taken when furniture covers more than a corner of it; what hangs above head height isn't in the way.
+   A wall is looked at twice: once with everything on it, and once without the room's own pictures, which something bigger may hang over */
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), bake = require('./bake.js'), T = require('./t3.js'), M = require('./mats.js');
 const N = 16, S = 7, C = N * S, HEAD = 26, WALL = 48, ROWS = [[18, 30], [31, 40]], ROOMS = { op: ['op', 'opL'], wait: ['wait', 'waitL'], steri: ['steriL'], xray: ['xrayL'], surgery: ['surg'], library: ['libr'], pharmacy: ['pharmL'], hygiene: ['hygi'], op2: ['opr2'], lab: ['dlab'], kids: ['kidr'], break: ['brkr'], terrarium: ['terr'], garden: ['gard'] };
@@ -16,10 +17,10 @@ const hex = bits => (bits.join('').match(/.{4}/g) || []).map(b => parseInt(b, 2)
     const views = {}; for (const v in VIEWS) views[v] = ROOMS[id].flatMap(k => read(`grid-${k}-${v}`));
     out[id] = views.f.map((at, l) => {
       const f = []; for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) { let n = 0; for (let i = 0; i < S; i++) for (let j = 0; j < S; j++) { const p = at(x * S + i, z * S + j); if (!p || p[1] > 1.3 || p[0] === M.BLUEG) n++; } f.push(n > 5 ? 1 : 0); }
-      const br = ROOM[id].breast, wall = v => ROWS.map(([y0, y1]) => { const r = []; for (let c = 0; c < N; c++) { const on = v === 'l' && br && c >= br.c && c < br.c + 2; let n = on ? -5 : 0; for (let i = 0; i < S; i++) for (let y = y0; y < y1; y++) { const a = c * S + i, p = views[v][l](v === 'l' ? C - 1 - a : a, WALL - 1 - y); if (!p || Math.abs(p[1] - (on ? br.x : 0)) > .7) n++; } r.push(n > 5 ? 1 : 0); } return hex(r); }).join('');
-      return [hex(f), wall('l'), wall('b')];
+      const br = ROOM[id].breast, wall = (v, far) => ROWS.map(([y0, y1]) => { const r = []; for (let c = 0; c < N; c++) { const on = v === 'l' && br && c >= br.c && c < br.c + 2; let n = on ? -5 : 0; for (let i = 0; i < S; i++) for (let y = y0; y < y1; y++) { const a = c * S + i, p = views[v][l](v === 'l' ? C - 1 - a : a, WALL - 1 - y); if (!p || Math.abs(p[1] - (on ? br.x : 0)) > far) n++; } r.push(n > 5 ? 1 : 0); } return hex(r); }).join('');
+      return [hex(f), wall('l', .7), wall('b', .7), wall('l', 1.9), wall('b', 1.9)];
     });
   }
-  fs.writeFileSync(path.join(__dirname, '../../../src/boards/pocket/world/free.js'), '/* Built by tools/pocket/bake/grid.js: the squares furniture covers, a bit each. Room: [level 1, 2, 3], each [the floor, a row at a time from the back corner; the left wall, low then high; the far wall] */\nmodule.exports = {\n' + Object.entries(out).map(([k, l]) => `  ${k}: ${JSON.stringify(l).replace(/"/g, "'")},`).join('\n') + '\n};\n');
-  if (process.argv.includes('--show')) for (const id in out) { console.log(id); const f = out[id].map(l => l[0].split('').map(h => parseInt(h, 16).toString(2).padStart(4, '0')).join('').replace(/0/g, '·').replace(/1/g, '#').match(/.{16}/g)); for (let z = 0; z < N; z++) console.log(f.map(l => l[z]).join('  ')); console.log(out[id].map(l => l[1] + ' ' + l[2]).join('   ')); }
+  fs.writeFileSync(path.join(__dirname, '../../../src/boards/pocket/world/free.js'), '/* Built by tools/pocket/bake/grid.js: the squares furniture covers, a bit each. Room: [level 1, 2, 3], each [the floor, a row at a time from the back corner; the left wall, low then high; the far wall; both again, without the pictures that hang flat on them] */\nmodule.exports = {\n' + Object.entries(out).map(([k, l]) => `  ${k}: ${JSON.stringify(l).replace(/"/g, "'")},`).join('\n') + '\n};\n');
+  if (process.argv.includes('--show')) for (const id in out) { console.log(id); const f = out[id].map(l => l[0].split('').map(h => parseInt(h, 16).toString(2).padStart(4, '0')).join('').replace(/0/g, '·').replace(/1/g, '#').match(/.{16}/g)); for (let z = 0; z < N; z++) console.log(f.map(l => l[z]).join('  ')); console.log(out[id].map(l => l.slice(1).join(' ')).join('   ')); }
 })();

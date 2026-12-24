@@ -16,10 +16,12 @@ here into pixel sprites that keep their depth, surface direction, material and g
 | What a season brings: snow caps, a snowman, blossom, flowers, pumpkins, and people dressed for it | `seasons.glsl`; `GARB` in `clinic.glsl` for clothes; jobs in `yardjobs.js` | the same, with `winter`, `spring`, `summer` or `fall` |
 | The patients' faces | `patients.glsl` (hair, glasses and beards by build; five faces each) | the same, with `people` |
 | The two children, what patients leave | `clinic.glsl` (`KID`, `THANKS`) | the same, with `people` |
+| The 100 things in the catalog | `decor/<set>.glsl`, with `decor/kit.glsl` for what they share; jobs from `src/boards/pocket/data/decor.js` (`decorjobs.js`) | `node decorjobs.js <set or id>,...`, `python3 decorsheet.py out.png <set>` to look at them, `python3 pack.py decor` |
+| The ten wallpapers and ten floors | `decorpaper.py`, which draws them flat | `python3 pack.py decor` |
 | Only colors | `mats.js` | `python3 pack.py` |
 | A small picture of an instrument, a charm or a stop | `icons.glsl`, a new one's name comes from `data/` | `node icons.js [icons3,...]`, `python3 icons.py --sheet out.png` to look at them |
 
-The jobs are listed in `full.js` and `icons.js`; run slow ones side by side. `pack.py <sheet>` writes `hubs/boards/game/<sheet>.webp` and `<sheet>-shape.webp` and prints their sizes; with no
+The jobs are listed in `full.js` and `icons.js`; run slow ones side by side. `pack.py <sheet>` writes `hubs/boards/game/<sheet>.webp` and `<sheet>-shape.webp` and prints their sizes; `pack.py decor` writes `src/boards/pocket/world/decor.json` too; with no
 name it writes `src/boards/pocket/world/atlas.js`. `icons.py` writes `hubs/boards/game/icons.webp` and `src/boards/pocket/data/pictures.js`. Then
 `node tools/build-boards.js`, and `node --test tools/ci/game-data.test.js` says which pictures are missing.
 

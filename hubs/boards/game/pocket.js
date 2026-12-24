@@ -601,27 +601,27 @@ module.exports = {
 /* ---- world/free.js ---- */
 def("world/free.js", function(module, require){
 module.exports = {
-  op: [['fffffe0f80018001800183019fc19fc18f01b001b00180008000c001e001ff9f','cf1c0f1c','7e1e3e1e'],['fffffe0f8001e001e00d830d9fcd9fc18f01b001b00180008000c001e001ff9f','df5c0f5c','7e5f3e5e'],['fffffe0f8001e001e00d830d9fcd9fc18f01b001b001e000e000c001e001ff9f','df5c0f5c','7e5f3e5e']],
-  wait: [['ff01ff01ff0180018c1d9e1dce1dc00dc001c001c001c000fc00fe01be01ff9f','f3fff25f','ffffffff'],['ff0fff0fff0f80078c1f9e1dce1dc00dc001c001c001c000fc00fe01be01ff9f','fbfffa5f','ffffffff'],['ff0fff0fff0f80078c1f9e1dce1dc00dc001c001c001c000fc00fe01be01ff9f','fbfffa5f','ffffffff']],
-  steri: [['ffffffffe001e001e005400707e707e50fc1080100010000000000010001ff9f','ffffffff','79fc73de'],['ffffffffe001e001e0054007e7e7f7e5ffc1680100010000000000010001ff9f','ffffffff','7dfc77de'],['ffffffffe001e001f8055c07e7e7f7e5ffc1680100010000000000010001ff9f','ffffffff','7dfc77de']],
-  xray: [['ffff003f0019001906010f071f870707000100010001000000004001e001ff9f','ffffffff','783e783e'],['ffff003f0019001906014f07df874707000100010001000000004001e001ff9f','ffffffff','793e793e'],['ffff003f0019001906014f07df874707000100010001000000004001e007ff9f','ffffffff','793e793e']],
-  surgery: [['fffff80f0001300130090fdd1fc10fc13801780130010000000000010001ff9f','ffffffff','400f040e'],['fffff80f000130013009ffddffc10fc13801780130010000000000010001ff9f','ffffffff','432f072e'],['fffff80f000130013009ffddffc10fc1380178013001000000006001e001ff9f','ffffffff','432f07ae']],
-  library: [['ffff7f1f00010001e001ff197f191f19181918010001000100014001e001ff9f','ffffffff','ff00ff00'],['ffff7f1f000d0001e001ff197f191f19181d180f0005000100014001e001ff9f','ffffffff','ff5fff5f'],['ffff7f1f000d0001e001ff197f191f19181d180f0005000100034007e00dff9f','ffffffff','ff5fff5f']],
-  pharmacy: [['ff07fe0fc607c601c001bc017e017e01000100010001000000007001f803ff9f','ffffffff','ffffffff'],['ff07fe0fc607c601c007bc077e077e03000100010001000000007001f803ff9f','ffffffff','ffffffff'],['ff07fe0fc607c601c007bc077e077e03001f001f0001000000007001f803ff9f','ffffffff','ffffffff']],
-  hygiene: [['fe01fe0f0005000100077e07ff1f7f1f601f600100010000000000010001ff9f','ffffffff','ffffffff'],['fe1ffe1f000f000100077e07ff1f7f1f601f600100010000000000010001ff9f','ffffffff','ffffffff'],['fe1ffe1f000f000100077e07ff1f7f1f601f600100010000000000030007ff9f','ffffffff','ffffffff']],
-  op2: [['ff0fff0f000f000100017e01ff017f016007600700010000000000011801ff9f','ffffffff','ffffffff'],['ff0fff0f000f000100077e0fff057f016007600700010000000000011801ff9f','ffffffff','ffffffff'],['ff0fff0f000f000100077e0fff057f0160076007000100000000e001f801ff9f','ffffffff','ffffffff']],
-  lab: [['ff1fff1f0801000100011f071f071f011001300700070007000700010001ff9f','ffffffff','ffffffff'],['ff1fff1f08010001e001ff01ff011f011001300700070007000700010001ff9f','ffffffff','ffffffff'],['ff1fff1f08010001e00fff0fff0f1f0ff001f00700070007000700010001ff9f','ffffffff','ffffffff']],
-  kids: [['400f600f40010001600f6001000100011c013e011801100100011e011e01ff9f','ffffffff','ffffffff'],['3e0f7e0f7e010001600f6001000100011c013e011801100100011e011e01ff9f','ffffffff','ffffffff'],['3e0f7e0f7e010001600f60010001000f1c0f3e0f1801100100011e011e01ff9f','ffffffff','ffffffff']],
-  break: [['ff0fff0f000f18015801ee01ee01ff81ef81ec01ec01000000004001c001ff9f','ffffffff','ffffffff'],['ff0fff0f000f18015801ee0fee0fff81ef81ec01ec010000000000010001ff9f','ffffffff','ffffffff'],['ff0fff0f000f18015801ee0fee0fff81ef81ec01ec0100004000e001e001ff9f','ffffffff','ffffffff']],
-  terrarium: [['ff0f9f419fc1874182019f41bf41bf41ff41cc410041465066540041e047ff1f','ffffffff','ffffffff'],['ff0fff47ffcfe74fb20dbf41bf41bf41ff41cc410041465066540041e047ff1f','ffffffff','ffffffff'],['ff0fffc7ffcfe74fb20fbf47ff4fff4fff4fcc450041465064540241ef47ff1f','ffffffff','ffffffff']],
-  garden: [['00033e4f3e4f3e4f01cfc1c7ff4f5f0f1f4f304f0043040322432243ff5fffdf','ffffffff','ffffffff'],['00033e4f3e4f3e4f01cfc1c7ff4f5f0f1f4f304f0043040f225f224fff5fffdf','ffffffff','ffffffff'],['00033e4f3e4f3e4fe1cff1c7ff4fff0f7f4f304f0043600f625f224fff5fffdf','ffffffff','ffffffff']],
+  op: [['fffffe0f80018001800183019fc19fc18f01b001b00180008000c001e001ff9f','cf1c0f1c','7e1e3e1e','cf000f00','681e001e'],['fffffe0f8001e001e00d830d9fcd9fc18f01b001b00180008000c001e001ff9f','df5c0f5c','7e5f3e5e','df000f00','681f005e'],['fffffe0f8001e001e00d830d9fcd9fc18f01b001b001e000e000c001e001ff9f','df5c0f5c','7e5f3e5e','df180f00','681f005e']],
+  wait: [['ff01ff01ff0180018c1d9e1dce1dc00dc001c001c001c000fc00fe01be01ff9f','f3fff25f','ffffffff','f3fff25f','ffffffff'],['ff0fff0fff0f80078c1f9e1dce1dc00dc001c001c001c000fc00fe01be01ff9f','fbfffa5f','ffffffff','fbfffa5f','ffffffff'],['ff0fff0fff0f80078c1f9e1dce1dc00dc001c001c001c000fc00fe01be01ff9f','fbfffa5f','ffffffff','fbfffa5f','ffffffff']],
+  steri: [['ffffffffe001e001e005400707e707e50fc1080100010000000000010001ff9f','ffffffff','79fc73de','ffffffff','79fc03de'],['ffffffffe001e001e0054007e7e7f7e5ffc1680100010000000000010001ff9f','ffffffff','7dfc77de','ffffffff','7dfc07de'],['ffffffffe001e001f8055c07e7e7f7e5ffc1680100010000000000010001ff9f','ffffffff','7dfc77de','ffffffff','7dfc07de']],
+  xray: [['ffff003f0019001906010f071f870707000100010001000000004001e001ff9f','ffffffff','783e783e','ffffffff','783e783e'],['ffff003f0019001906014f07df874707000100010001000000004001e001ff9f','ffffffff','793e793e','ffffffff','793e793e'],['ffff003f0019001906014f07df874707000100010001000000004001e007ff9f','ffffffff','793e793e','ffffffff','793e793e']],
+  surgery: [['fffff80f0001300130090fdd1fc10fc13801780130010000000000010001ff9f','ffffffff','400f040e','ffffffff','400f040e'],['fffff80f000130013009ffddffc10fc13801780130010000000000010001ff9f','ffffffff','432f072e','ffffffff','400f040e'],['fffff80f000130013009ffddffc10fc1380178013001000000006001e001ff9f','ffffffff','432f07ae','ffffffff','400f048e']],
+  library: [['ffff7f1f00010001e001ff197f191f19181918010001000100014001e001ff9f','ffffffff','ff00ff00','ffffffff','ff00ff00'],['ffff7f1f000d0001e001ff197f191f19181d180f0005000100014001e001ff9f','ffffffff','ff5fff5f','ffffffff','ff1fff1f'],['ffff7f1f000d0001e001ff197f191f19181d180f0005000100034007e00dff9f','ffffffff','ff5fff5f','ffffffff','ff1fff1f']],
+  pharmacy: [['ff07fe0fc607c601c001bc017e017e01000100010001000000007001f803ff9f','ffffffff','ffffffff','ffffffff','ffffffff'],['ff07fe0fc607c601c007bc077e077e03000100010001000000007001f803ff9f','ffffffff','ffffffff','ffffffff','ffffffff'],['ff07fe0fc607c601c007bc077e077e03001f001f0001000000007001f803ff9f','ffffffff','ffffffff','ffffffff','ffffffff']],
+  hygiene: [['fe01fe0f0005000100077e07ff1f7f1f601f600100010000000000010001ff9f','ffffffff','ffffffff','ffffffff','ffffffff'],['fe1ffe1f000f000100077e07ff1f7f1f601f600100010000000000010001ff9f','ffffffff','ffffffff','ffffffff','ffffffff'],['fe1ffe1f000f000100077e07ff1f7f1f601f600100010000000000030007ff9f','ffffffff','ffffffff','ffffffff','ffffffff']],
+  op2: [['ff0fff0f000f000100017e01ff017f016007600700010000000000011801ff9f','ffffffff','ffffffff','ffffffff','ffffffff'],['ff0fff0f000f000100077e0fff057f016007600700010000000000011801ff9f','ffffffff','ffffffff','ffffffff','ffffffff'],['ff0fff0f000f000100077e0fff057f0160076007000100000000e001f801ff9f','ffffffff','ffffffff','ffffffff','ffffffff']],
+  lab: [['ff1fff1f0801000100011f071f071f011001300700070007000700010001ff9f','ffffffff','ffffffff','ffffffff','ffffffff'],['ff1fff1f08010001e001ff01ff011f011001300700070007000700010001ff9f','ffffffff','ffffffff','ffffffff','ffffffff'],['ff1fff1f08010001e00fff0fff0f1f0ff001f00700070007000700010001ff9f','ffffffff','ffffffff','ffffffff','ffffffff']],
+  kids: [['400f600f40010001600f6001000100011c013e011801100100011e011e01ff9f','ffffffff','ffffffff','ffffffff','ffffffff'],['3e0f7e0f7e010001600f6001000100011c013e011801100100011e011e01ff9f','ffffffff','ffffffff','ffffffff','ffffffff'],['3e0f7e0f7e010001600f60010001000f1c0f3e0f1801100100011e011e01ff9f','ffffffff','ffffffff','ffffffff','ffffffff']],
+  break: [['ff0fff0f000f18015801ee01ee01ff81ef81ec01ec01000000004001c001ff9f','ffffffff','ffffffff','ffffffff','ffffffff'],['ff0fff0f000f18015801ee0fee0fff81ef81ec01ec010000000000010001ff9f','ffffffff','ffffffff','ffffffff','ffffffff'],['ff0fff0f000f18015801ee0fee0fff81ef81ec01ec0100004000e001e001ff9f','ffffffff','ffffffff','ffffffff','ffffffff']],
+  terrarium: [['ff0f9f419fc1874182019f41bf41bf41ff41cc410041465066540041e047ff1f','ffffffff','ffffffff','ffffffff','ffffffff'],['ff0fff47ffcfe74fb20dbf41bf41bf41ff41cc410041465066540041e047ff1f','ffffffff','ffffffff','ffffffff','ffffffff'],['ff0fffc7ffcfe74fb20fbf47ff4fff4fff4fcc450041465064540241ef47ff1f','ffffffff','ffffffff','ffffffff','ffffffff']],
+  garden: [['00033e4f3e4f3e4f01cfc1c7ff4f5f0f1f4f304f0043040322432243ff5fffdf','ffffffff','ffffffff','ffffffff','ffffffff'],['00033e4f3e4f3e4f01cfc1c7ff4f5f0f1f4f304f0043040f225f224fff5fffdf','ffffffff','ffffffff','ffffffff','ffffffff'],['00033e4f3e4f3e4fe1cff1c7ff4fff0f7f4f304f0043600f625f224fff5fffdf','ffffffff','ffffffff','ffffffff','ffffffff']],
 };
 });
 /* ---- rules/place.js ---- */
 def("rules/place.js", function(module, require){
 'use strict';
 const THINGS = require("data/things.js"), FREE = require("world/free.js"), { ROOM, SIZE, HUB } = require("world/plan.js"), { taken: yardTaken, YARD } = require("world/lawn.js");
-const N = 16, S = SIZE / N, SIDE = { f: [0, N], r: [0, N], l: [1, 2], b: [2, 2] }, ON = { floor: ['f'], rug: ['r'], wall: ['l', 'b'] }, HANG = [18, 31], ORDER = { f: 0, l: 1, b: 2, r: 3 };
+const N = 16, S = SIZE / N, SIDE = { f: [0, N], r: [0, N], l: [1, 2], b: [2, 2] }, ON = { floor: ['f'], rug: ['r'], wall: ['l', 'b'] }, HANG = [18, 31], OVER = 2, ORDER = { f: 0, l: 1, b: 2, r: 3 };
 const across = s => s.room === 'yard' ? YARD.w : N, down = s => s.room === 'yard' ? YARD.d : SIDE[s.side][1];
 function stock(sets) {
   for (const set in sets) for (const [id, name, price, where, w, d, most, { back, move, lamp } = {}] of sets[set].things) {
@@ -633,7 +633,8 @@ function walked(on, pts, near) { let [x, z] = pts[0]; for (const [X, Z] of pts) 
 function base(room, level, side) {
   const key = room + level + side; if (memo.has(key)) return memo.get(key); let on;
   if (room === 'yard') on = side === 'f' || side === 'r' ? yardTaken(S) : null; else {
-    const r = ROOM[room], at = FREE[room] && FREE[room][level - 1]; if (!r || !at) return null; on = Uint8Array.from([...at[SIDE[side][0]]].flatMap(h => [8, 4, 2, 1].map(b => +!!(parseInt(h, 16) & b))));
+    const r = ROOM[room], at = FREE[room] && FREE[room][level - 1]; if (!r || !at) return null; const bits = h => [...h].flatMap(h => [8, 4, 2, 1].map(b => +!!(parseInt(h, 16) & b))), n = SIDE[side][0], bare = n && bits(at[n + 2]);
+    on = Uint8Array.from(bits(at[n]), (x, i) => x && n && !bare[i] ? OVER : x);
     if (side === 'f') {
       const [x, z] = HUB, top = !r.cell[1], last = r.cell[0] === 4, first = !r.cell[0], v = r.visit; walked(on, [[x, top ? z : 0], [x, SIZE]], 12); walked(on, [[first ? x : 0, z], [last ? x : SIZE, z]], 12);
       for (const w of r.keep || []) walked(on, w, 8); for (const [, a, b] of r.staff || []) walked(on, [[a, b]], 6); if (v) walked(on, [HUB, ...(v.by || [[v.x, v.z]])], 6);
@@ -645,13 +646,13 @@ const size = (kind, turn) => { const t = THINGS[kind]; return t.on !== 'wall' &&
 function board(levels) {
   const on = {}, get = s => { const k = s.room + ':' + s.side; if (k in on) return on[k]; const b = s.room === 'yard' || levels[s.room] ? base(s.room, levels[s.room] || 1, s.side) : null; return on[k] = b && b.slice(); };
   const each = (s, kind, f) => { const [w, d] = size(kind, s.turn), W = across(s); if (s.c < 0 || s.r < 0 || s.c + w > W || s.r + d > down(s)) return false; for (let r = s.r; r < s.r + d; r++) for (let c = s.c; c < s.c + w; c++) if (f(r * W + c) === false) return false; return true; };
-  return { fits(s, kind) { if (!ON[THINGS[kind].on].includes(s.side)) return false; const b = get(s); return !!b && each(s, kind, i => !b[i]); }, put(s, kind) { const b = get(s); each(s, kind, i => { b[i] = 1; }); }, rooms: [...Object.keys(ROOM).filter(id => levels[id]), 'yard'] };
+  return { fits(s, kind) { if (!ON[THINGS[kind].on].includes(s.side)) return false; const b = get(s); const no = THINGS[kind].set ? 1 : 1 | OVER; return !!b && each(s, kind, i => !(b[i] & no)); }, put(s, kind) { const b = get(s); each(s, kind, i => { b[i] = 1; }); }, rooms: [...Object.keys(ROOM).filter(id => levels[id]), 'yard'] };
 }
 const pack = s => s ? [s.room, s.side, s.c, s.r, s.turn].join(' ') : 'box';
 function unpack(v, kind) { if (typeof v !== 'string') return null; const [room, side, ...n] = v.split(' '), [c, r, turn = 0] = n.map(Number); return (room === 'yard' || Object.hasOwn(ROOM, room)) && Object.hasOwn(SIDE, side) && [c, r, turn].every(x => Number.isInteger(x) && x >= 0 && x < 64) ? { room, side, c, r, turn: turn % THINGS[kind].turns } : null; }
 function at(s, kind) {
   const [w, d] = size(kind, s.turn), o = s.room === 'yard' ? YARD : ROOM[s.room], m = (s.c + w / 2) * S; if (s.side === 'f' || s.side === 'r') return [o.x + m, 0, o.z + (s.r + d / 2) * S];
-  const b = o.breast, y = HANG[s.r]; if (s.side === 'l' && b && s.c < b.c + 2 && s.c + w > b.c) return [b.x + 1, y, o.z + b.z]; return s.side === 'l' ? [o.x + 1.6, y, o.z + m] : [o.x + m, y, o.z + 1.6];
+  const b = o.breast, y = HANG[s.r]; if (s.side === 'l' && b && s.c < b.c + 2 && s.c + w > b.c) return [b.x + 1, y, o.z + b.z]; const off = THINGS[kind].set ? 2.2 : 1.6; return s.side === 'l' ? [o.x + off, y, o.z + m] : [o.x + m, y, o.z + off];
 }
 const flat = (s, kind) => { const [w, d] = size(kind, s.turn), [x, , z] = at(s, kind); return s.side === 'l' ? [-z / S, -s.r] : s.side === 'b' ? [x / S, -s.r] : [x / S - (w - 1) / 2, z / S - (d - 1) / 2]; };
 function spots(b, kind, turn, room) { const out = []; for (const side of ON[THINGS[kind].on]) for (let r = 0, s0 = { room, side }; r < down(s0); r++) for (let c = 0; c < across(s0); c++) { const s = { room, side, c, r, turn }; if (b.fits(s, kind)) out.push(s); } return out; }
@@ -2541,8 +2542,8 @@ const { esc } = require("ui/kit.js");
 const tabs = on => `<div class="dp-tabs" role="group" aria-label="What to buy">${['Rooms', 'Decorations'].map((t, i) => `<button type="button" id="dp-side${i}" aria-pressed="${i === on}">${t}</button>`).join('')}</div>`;
 const dollars = n => '$' + n.toLocaleString('en-US');
 const inside = s => [...s.things.map(([id, name, price, , , , most]) => ({ id, name, price, most, part: 'things' })), ...['paper', 'floor'].map(part => ({ id: s[part][0], name: s[part][1], price: s[part][2], most: 1, part }))];
-function shop(page, sets, { save, still, lost, text, at, onSet, onBuy, onRooms, onBack }) {
-  const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong id="dp-purse"></strong></div>${tabs(1)}<p class="dp-lead">Just for looks. Put it anywhere, and move it whenever you like.</p>${text ? `<p class="dp-new"><b>New</b>${esc(text)}</p>` : ''}
+function shop(page, sets, { save, still, lost, text, at, to, onSet, onBuy, onRooms, onBack }) {
+  const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong id="dp-purse"></strong></div>${tabs(1)}${text ? `<p class="dp-new"><b>New</b>${esc(text)}</p>` : '<p class="dp-lead">Just for looks. Put it anywhere, and move it whenever you like.</p>'}
     ${sets ? `<div class="dp-sets" role="group" aria-label="Sets">${Object.keys(sets).map(k => `<button type="button" data-set="${k}">${esc(sets[k].name)}</button>`).join('')}</div><h3 id="dp-setName" tabindex="-1"></h3><div class="dp-goods"></div>` : `<p class="dp-lead" role="status">${lost ? 'The catalog didn’t arrive. Check your connection and open this again.' : 'Getting the catalog…'}</p>`}</div>
     <div class="dp-foot"><button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button></div>`, 'Decorations');
   page.$('toPrac').onclick = onBack; page.$('side0').onclick = onRooms; page.$('purse').textContent = dollars(save.money); if (!sets) return;
@@ -2554,6 +2555,7 @@ function shop(page, sets, { save, still, lost, text, at, onSet, onBuy, onRooms, 
     set.querySelectorAll('[data-good]').forEach((b, i) => { b.onclick = () => onBuy(k, l[i]); });
   }
   p.querySelectorAll('[data-set]').forEach(b => { b.onclick = () => { onSet(b.dataset.set); show(b.dataset.set); b.scrollIntoView({ block: 'nearest', inline: 'center' }); }; }); show(at);
+  const b = to && p.querySelector(`[data-good="${to}"]`); if (b) { b.scrollIntoView({ block: 'center' }); if (!b.disabled) b.focus({ preventScroll: true }); }
   p.querySelector(`[data-set="${at}"]`).scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 module.exports = { shop, tabs };
@@ -2929,8 +2931,9 @@ module.exports = { make, usable, rushed };
 def("save.js", function(module, require){
 'use strict';
 const ROOMS = require("data/rooms.js");
-const KEY = 'boards-pocket-v1', V = 2, MOST = 24 * 1024, GAP = 20000;
+const KEY = 'boards-pocket-v1', V = 2, MOST = 31 * 1024, GAP = 20000;
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), num = x => Number.isFinite(x) ? x : 0, count = x => Math.max(0, Math.floor(num(x)));
+const size = x => { const t = JSON.stringify(x); return t.length + (t.match(/":|,/g) || []).length; };
 const text = x => JSON.stringify(x, (k, v) => isObj(v) ? sorted(v) : v);
 const code = () => { const a = new Uint32Array(2); if (globalThis.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else a.forEach((_, i) => { a[i] = Math.random() * 2 ** 32; }); return a[0].toString(36) + a[1].toString(36); };
 const blank = () => ({ v: V, born: {}, purse: {}, bought: {}, best: { level: 1 }, last: {}, clinic: { rooms: {} } });
@@ -3006,7 +3009,7 @@ function sync(box, { ask, beacon, busy, who, now = Date.now, later = setTimeout,
   let n = null, sent = -1, at = -Infinity, timer = null, going = null, shut = false, gap = GAP;      // gap: longer after each call that fails, up to 5 minutes
   const ahead = () => box.data.v > V;      // saved by a newer version of the game: this page mustn't write over what it can't read
   function took(r) { const was = text(box.data); [r.save, ...(Array.isArray(r.joined) ? r.joined : [])].forEach(x => { const o = parse(x); if (o) box.take(o); }); n = r.n; if (text(box.data) !== was) onTake(); }
-  const fits = () => JSON.stringify(box.data).length <= MOST;
+  const fits = () => size(box.data) <= MOST;
   async function go() {
     for (let i = 0; i < 4; i++) {
       if (n === null) { const r = await ask('get_game_save', { p_visitor: who() }); if (!r || !r.ok) return false; took(r); if (r.save && !(r.joined || []).length && text(parse(r.save)) === text(box.data)) { sent = box.rev; return true; } }
@@ -3031,7 +3034,7 @@ function sync(box, { ask, beacon, busy, who, now = Date.now, later = setTimeout,
   }
   return { start: flush, soon, back, leave, close() { leave(); shut = true; if (timer) stop(timer); timer = null; } };
 }
-module.exports = { text, KEY, V, MOST, fresh, read, parse, merge, money, open, sync };
+module.exports = { text, size, KEY, V, MOST, fresh, read, parse, merge, money, open, sync };
 });
 /* ---- data/regions.js ---- */
 def("data/regions.js", function(module, require){
@@ -3379,14 +3382,14 @@ module.exports = function open(root, engine, url) {
   function rooms(at) {
     stand(); W.wide(false); screens.rooms(page, W.room, save, { at, text: save.has('seen:room') ? '' : LESSONS.room.text, onBuild: build, onErase: () => { save.erase(); sync.soon(); inside = false; home(); }, onDecor: () => { if (phase !== 'rooms') return; sound.play('page'); decor(); }, onBack: home0 }); save.mark('seen:room'); setPhase('rooms');
   }
-  let open1 = 'harbor', sets = null;
+  let open1 = 'harbor', sets = null, last1 = null;
   function decor(at = open1) {
-    open1 = at; stand(); W.wide(false); const show = lost => { catalog.shop(page, sets, { save, lost, still: k => W.still(k, 0, { amb: .5 }), text: sets && !save.has('seen:decor') ? LESSONS.decor.text : '', at: open1, onSet: k => { sound.play('page'); open1 = k; }, onBuy: buy, onRooms: () => { if (phase !== 'decor') return; sound.play('page'); rooms(); }, onBack: home0 }); if (sets) save.mark('seen:decor'); setPhase('decor'); };
+    open1 = at; stand(); W.wide(false); const show = lost => { catalog.shop(page, sets, { save, lost, still: k => W.still(k, 0, { amb: .34 }), to: last1, text: sets && !save.has('seen:decor') ? LESSONS.decor.text : '', at: open1, onSet: k => { sound.play('page'); open1 = k; last1 = null; }, onBuy: buy, onRooms: () => { if (phase !== 'decor') return; sound.play('page'); rooms(); }, onBack: home0 }); if (sets) save.mark('seen:decor'); setPhase('decor'); };
     show(); if (!sets) W.decor().then(s => { sets = s; if (!closed && phase === 'decor') show(); }, () => { if (!closed && phase === 'decor') show(true); });
   }
   function buy(set, { id, name, price, most, part }) {
-    if (phase !== 'decor') return; const roll = part !== 'things', had = save.goods[id], n = roll && had ? 1 : save.shop(id, price, most); if (!n) return decor(); sound.play(roll && had ? 'page' : 'spend'); if (!roll || !had) sync.soon();
-    if (roll) things.rolls({ part, id, name }, set); else things.take(`${id}:${n}`, set); view.show();
+    if (phase !== 'decor') return; last1 = id; const roll = part !== 'things', had = save.goods[id], n = roll && had ? 1 : save.shop(id, price, most); if (!n) return decor(); sound.play(roll && had ? 'page' : 'spend'); if (!roll || !had) sync.soon();
+    $('panel').hidden = true; if (roll) things.rolls({ part, id, name }, set); else things.take(`${id}:${n}`, set); view.show();
   }
   const things = placing({ page, save, sync, sound, world: () => W, phase: () => phase, to: setPhase, leave: from => { W.rest(); if (from) return decor(from); home(true); $('look-pot').focus({ preventScroll: true }); }, shop: from => { W.rest(); decor(from || undefined); } });
   $('look-pot').onclick = () => { if (phase !== 'home') return; sound.start(); sound.play('tap'); things.start(); view.show(); };

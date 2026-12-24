@@ -136,6 +136,19 @@ Today's date decides, for everyone, always. There is no season to pick or unlock
 - **New ones** place themselves up to a handful, as before; after that they wait in the box. A room made better, or two devices that used the same square, never lose anything: the one put there first keeps the square and
   the other goes to the nearest free one (`settle()` in `rules/place.js`), the same on every device.
 
+**As built** (DP-09, 2026-12-24), the catalog:
+
+- **Build has two sides,** Rooms and Decorations. Decorations has the ten sets, each with ten things, a wallpaper and a floor. All of it is for looks: nothing here helps by night. Buying a thing puts it in your hand
+  at once; how many there are of each is on its card (one to four). The whole catalog, every copy included, is about $51,000.
+- **Furniture** takes the squares it covers, turned or not. Pieces with a back have four turns, others two; a square rug and anything for a wall has one. **A rug** goes under furniture and through the walkways, but not under
+  what is built into the room. Lamps, fires, the fish tank and signs light the room at night.
+- **For the walls:** a finished room's walls are nearly full, so a piece you bought may hang over the room's own pictures (not over a window with depth, a shelf or a cabinet). With all fourteen rooms finished, about 21 of
+  the 30 kinds hang at once; the rest wait in the box. A letter or a drawing still goes beside things, never on top.
+- **Wallpaper and floors** are bought once and worn by as many rooms as you like. Wallpaper goes on the six rooms with tall walls; a floor in every room but the Garden and the Terrarium. A tap on the room, or its
+  button, puts it on or takes it off.
+- **What it costs to download:** 79 KB, once, the first time the practice opens. Until it's here, or if it never comes, the practice stands without them and nothing is lost.
+- Not yet: keepsakes (DP-09a) and the radio tunes (DP-10c).
+
 ## People
 
 - **Staff** are hired once ($400 to $1,500), have their own desk and routine, and one night perk each: Theo lets you remove an

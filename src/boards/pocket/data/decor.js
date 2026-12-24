@@ -42,7 +42,7 @@ module.exports = {
     ['quilt', 'Hanging quilt', 240, 'w', 3, 2, 1], ['plaid', 'Plaid rug', 190, 'r', 3, 3, 2]], paper: ['logwall', 'Log wall', 280, [5, 6], 7], floor: ['pine', 'Wide pine', 260, [33, 29], 11] },
   modern: { name: 'Clean Modern', things: [
     ['couch', 'Low couch', 900, 'f', 4, 2, 2, { back: 1 }], ['egg', 'Egg chair', 680, 'f', 2, 2, 2, { back: 1 }], ['glasstable', 'Glass table', 420, 'f', 3, 2, 1], ['arc', 'Arc lamp', 380, 'f', 2, 1, 1, { back: 1, lamp: [22, 66, .6, pale, .14] }],
-    ['snake', 'Snake plant', 100, 'f', 1, 1, 3], ['records', 'Record player', 560, 'f', 2, 1, 1, { back: 1, move: [4, 4] }], ['ring', 'Ring light', 260, 'w', 2, 2, 1, { lamp: [11, 58, .55, pale, .18] }], ['abstract', 'Big abstract', 500, 'w', 3, 2, 1],
+    ['snake', 'Snake plant', 100, 'f', 1, 1, 3], ['records', 'Record player', 560, 'f', 2, 1, 1, { back: 1, move: [4, 4] }], ['ring', 'Ring light', 260, 'w', 2, 2, 1, { lamp: [11, 54, .4, pale, .08] }], ['abstract', 'Big abstract', 500, 'w', 3, 2, 1],
     ['ledge', 'Floating shelf', 140, 'w', 3, 1, 2], ['whiterug', 'Round white rug', 240, 'r', 3, 3, 2]], paper: ['arches', 'Soft arches', 260, [4, 33], 8], floor: ['concrete', 'Pale concrete', 320, [57, 38], 16] },
   old: { name: 'Old Practice', things: [
     ['oldchair', 'Antique dental chair', 1100, 'f', 2, 2, 1, { back: 1 }], ['cabinet', 'Instrument cabinet', 620, 'f', 2, 1, 1, { back: 1 }], ['treadle', 'Treadle drill', 440, 'f', 1, 1, 1], ['molar', 'Giant model molar', 380, 'f', 2, 2, 1],

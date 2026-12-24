@@ -8,8 +8,9 @@
    furniture, stands on the nearest free one in the same room. The save isn't touched by that, so it goes back when there's room again. Nothing here draws anything */
 'use strict';
 const THINGS = require('../data/things.js'), FREE = require('../world/free.js'), { ROOM, SIZE, HUB } = require('../world/plan.js'), { taken: yardTaken, YARD } = require('../world/lawn.js');
-const N = 16, S = SIZE / N, SIDE = { f: [0, N], r: [0, N], l: [1, 2], b: [2, 2] }, ON = { floor: ['f'], rug: ['r'], wall: ['l', 'b'] }, HANG = [18, 31], ORDER = { f: 0, l: 1, b: 2, r: 3 };
+const N = 16, S = SIZE / N, SIDE = { f: [0, N], r: [0, N], l: [1, 2], b: [2, 2] }, ON = { floor: ['f'], rug: ['r'], wall: ['l', 'b'] }, HANG = [18, 31], OVER = 2, ORDER = { f: 0, l: 1, b: 2, r: 3 };
 const across = s => s.room === 'yard' ? YARD.w : N, down = s => s.room === 'yard' ? YARD.d : SIDE[s.side][1];
+/* OVER: a square of wall with one of the room's own pictures on it. What was bought for a wall may hang over it; a letter goes beside it */
 /* what can be bought (game/decor.json, from data/decor.js), once it's here: a kind each, like the ones that are always there */
 function stock(sets) {
   for (const set in sets) for (const [id, name, price, where, w, d, most, { back, move, lamp } = {}] of sets[set].things) {
@@ -23,7 +24,8 @@ function walked(on, pts, near) { let [x, z] = pts[0]; for (const [X, Z] of pts) 
 function base(room, level, side) {
   const key = room + level + side; if (memo.has(key)) return memo.get(key); let on;
   if (room === 'yard') on = side === 'f' || side === 'r' ? yardTaken(S) : null; else {
-    const r = ROOM[room], at = FREE[room] && FREE[room][level - 1]; if (!r || !at) return null; on = Uint8Array.from([...at[SIDE[side][0]]].flatMap(h => [8, 4, 2, 1].map(b => +!!(parseInt(h, 16) & b))));
+    const r = ROOM[room], at = FREE[room] && FREE[room][level - 1]; if (!r || !at) return null; const bits = h => [...h].flatMap(h => [8, 4, 2, 1].map(b => +!!(parseInt(h, 16) & b))), n = SIDE[side][0], bare = n && bits(at[n + 2]);
+    on = Uint8Array.from(bits(at[n]), (x, i) => x && n && !bare[i] ? OVER : x);
     if (side === 'f') {
       const [x, z] = HUB, top = !r.cell[1], last = r.cell[0] === 4, first = !r.cell[0], v = r.visit; walked(on, [[x, top ? z : 0], [x, SIZE]], 12); walked(on, [[first ? x : 0, z], [last ? x : SIZE, z]], 12);
       for (const w of r.keep || []) walked(on, w, 8); for (const [, a, b] of r.staff || []) walked(on, [[a, b]], 6); if (v) walked(on, [HUB, ...(v.by || [[v.x, v.z]])], 6);
@@ -36,7 +38,7 @@ const size = (kind, turn) => { const t = THINGS[kind]; return t.on !== 'wall' &&
 function board(levels) {
   const on = {}, get = s => { const k = s.room + ':' + s.side; if (k in on) return on[k]; const b = s.room === 'yard' || levels[s.room] ? base(s.room, levels[s.room] || 1, s.side) : null; return on[k] = b && b.slice(); };
   const each = (s, kind, f) => { const [w, d] = size(kind, s.turn), W = across(s); if (s.c < 0 || s.r < 0 || s.c + w > W || s.r + d > down(s)) return false; for (let r = s.r; r < s.r + d; r++) for (let c = s.c; c < s.c + w; c++) if (f(r * W + c) === false) return false; return true; };
-  return { fits(s, kind) { if (!ON[THINGS[kind].on].includes(s.side)) return false; const b = get(s); return !!b && each(s, kind, i => !b[i]); }, put(s, kind) { const b = get(s); each(s, kind, i => { b[i] = 1; }); }, rooms: [...Object.keys(ROOM).filter(id => levels[id]), 'yard'] };
+  return { fits(s, kind) { if (!ON[THINGS[kind].on].includes(s.side)) return false; const b = get(s); const no = THINGS[kind].set ? 1 : 1 | OVER; return !!b && each(s, kind, i => !(b[i] & no)); }, put(s, kind) { const b = get(s); each(s, kind, i => { b[i] = 1; }); }, rooms: [...Object.keys(ROOM).filter(id => levels[id]), 'yard'] };
 }
 /* ---------- a place, in the save and in the practice ---------- */
 const pack = s => s ? [s.room, s.side, s.c, s.r, s.turn].join(' ') : 'box';
@@ -45,7 +47,7 @@ function unpack(v, kind) { if (typeof v !== 'string') return null; const [room, 
 /* where its foot is: [x, y, z] in the practice's own units */
 function at(s, kind) {
   const [w, d] = size(kind, s.turn), o = s.room === 'yard' ? YARD : ROOM[s.room], m = (s.c + w / 2) * S; if (s.side === 'f' || s.side === 'r') return [o.x + m, 0, o.z + (s.r + d / 2) * S];
-  const b = o.breast, y = HANG[s.r]; if (s.side === 'l' && b && s.c < b.c + 2 && s.c + w > b.c) return [b.x + 1, y, o.z + b.z]; return s.side === 'l' ? [o.x + 1.6, y, o.z + m] : [o.x + m, y, o.z + 1.6];
+  const b = o.breast, y = HANG[s.r]; if (s.side === 'l' && b && s.c < b.c + 2 && s.c + w > b.c) return [b.x + 1, y, o.z + b.z]; const off = THINGS[kind].set ? 2.2 : 1.6; return s.side === 'l' ? [o.x + off, y, o.z + m] : [o.x + m, y, o.z + off];
 }
 /* the same as squares over the whole practice, for the arrow keys. A wall goes on round the back corner: left of it is less than nothing */
 const flat = (s, kind) => { const [w, d] = size(kind, s.turn), [x, , z] = at(s, kind); return s.side === 'l' ? [-z / S, -s.r] : s.side === 'b' ? [x / S, -s.r] : [x / S - (w - 1) / 2, z / S - (d - 1) / 2]; };

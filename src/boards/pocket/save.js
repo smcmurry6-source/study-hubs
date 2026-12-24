@@ -24,8 +24,10 @@
    old version to tools/ci/fixtures/game-saves/. */
 'use strict';
 const ROOMS = require('./data/rooms.js');
-const KEY = 'boards-pocket-v1', V = 2, MOST = 24 * 1024, GAP = 20000;
+const KEY = 'boards-pocket-v1', V = 2, MOST = 31 * 1024, GAP = 20000;
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), num = x => Number.isFinite(x) ? x : 0, count = x => Math.max(0, Math.floor(num(x)));
+/* how long a save is as the server writes it out, a space after each comma and colon: it takes none over 32 KB (put_game_save) */
+const size = x => { const t = JSON.stringify(x); return t.length + (t.match(/":|,/g) || []).length; };
 /* the same text for the same save: the server's jsonb hands keys back in its own order */
 const text = x => JSON.stringify(x, (k, v) => isObj(v) ? sorted(v) : v);
 const code = () => { const a = new Uint32Array(2); if (globalThis.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else a.forEach((_, i) => { a[i] = Math.random() * 2 ** 32; }); return a[0].toString(36) + a[1].toString(36); };
@@ -127,7 +129,7 @@ function sync(box, { ask, beacon, busy, who, now = Date.now, later = setTimeout,
   let n = null, sent = -1, at = -Infinity, timer = null, going = null, shut = false, gap = GAP;      // gap: longer after each call that fails, up to 5 minutes
   const ahead = () => box.data.v > V;      // saved by a newer version of the game: this page mustn't write over what it can't read
   function took(r) { const was = text(box.data); [r.save, ...(Array.isArray(r.joined) ? r.joined : [])].forEach(x => { const o = parse(x); if (o) box.take(o); }); n = r.n; if (text(box.data) !== was) onTake(); }
-  const fits = () => JSON.stringify(box.data).length <= MOST;
+  const fits = () => size(box.data) <= MOST;
   async function go() {
     for (let i = 0; i < 4; i++) {
       if (n === null) { const r = await ask('get_game_save', { p_visitor: who() }); if (!r || !r.ok) return false; took(r); if (r.save && !(r.joined || []).length && text(parse(r.save)) === text(box.data)) { sent = box.rev; return true; } }
@@ -156,4 +158,4 @@ function sync(box, { ask, beacon, busy, who, now = Date.now, later = setTimeout,
   }
   return { start: flush, soon, back, leave, close() { leave(); shut = true; if (timer) stop(timer); timer = null; } };
 }
-module.exports = { text, KEY, V, MOST, fresh, read, parse, merge, money, open, sync };
+module.exports = { text, size, KEY, V, MOST, fresh, read, parse, merge, money, open, sync };
