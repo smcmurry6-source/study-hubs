@@ -6,6 +6,10 @@ for(const [i,k,w,h,ox,oy] of[[0,'camp',150,100,82,82],[1,'snail',136,92,64,80],[
 for(const [i,k] of[[7,'gumA'],[8,'gumB']])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w:40,h:42,ox:20,oy:35,yaw:-.7,pitch:.2,neps:.5,aos:.35,frames:F.quiet};
 J.garland={name:'garland',src:['village.glsl'],def:'#define WHAT 0',w:190,h:40,ox:95,oy:4,yaw:0,pitch:.1,neps:.5,aos:.3,frames:[[0],[Math.PI/2],[Math.PI],[Math.PI*1.5]]};
 J.mappic={name:'mappic',src:['village.glsl'],def:'#define WHAT 1',w:240,h:300,ox:120,oy:14,yaw:0,pitch:.06,near:120,step:.7,frames:[[0]]};
+/* Enamel Heights' own */
+for(const [i,k,w,h,ox,oy,yaw] of[[20,'ropes',116,84,58,72,.3],[21,'hopeful2',96,84,54,72,.3],[22,'box2',104,74,50,60,.3],[23,'yeti',120,100,62,86,.3],[24,'canary',104,94,50,80,.3]])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w,h,ox,oy,yaw,pitch:.2,frames:F.quiet};
+for(const [i,k] of[[25,'snoA'],[26,'snoB']])J[k]={...J.gumA,name:k,def:'#define WHO '+i};
+J.dot={name:'dot',src:['cast.glsl'],def:'#define WHO 1',w:84,h:90,ox:42,oy:52,yaw:-.28,pitch:.08,frames:F.dot};
 J.marlo={name:'marlo',src:['cast.glsl'],def:'#define WHO 0',w:84,h:84,ox:42,oy:46,yaw:-.28,pitch:.08,frames:F.marlo};
 J.patients={name:'patients',src:['patients.glsl'],w:84,h:92,ox:42,oy:52,yaw:-.28,pitch:.08,...flat(F.patients)};
 J.baby={name:'baby',src:['eyes.glsl','germ.glsl'],def:'#define BABY',w:56,h:42,ox:28,oy:36,yaw:-.5,pitch:.2,neps:.5,aos:.25,frames:F.baby};
@@ -26,6 +30,11 @@ J.raft={name:'raft',src:['raft.glsl'],w:240,h:150,ox:110,oy:128,yaw:0,pitch:.2,n
 const e=(name,def,o)=>({name,def:'#define '+def,src:['env.glsl'],pitch:.2,near:260,step:.75,frames:[[0]],z0:-200,z1:120,...o});
 J.ground=e('ground','GROUND',{w:760,h:200,ox:380,oy:76});J.far=e('far','FAR',{w:640,h:220,ox:320,oy:200,pitch:.08,near:420,z0:-260,z1:80});J.ceil=e('ceil','CEIL',{w:700,h:190,ox:350,oy:90,pitch:-.12});J.fore=e('fore','FORE',{w:760,h:110,ox:380,oy:70,pitch:.1});J.lamp=e('lamp','LAMP',{w:20,h:36,ox:10,oy:6,yaw:.3});
 for(let i=0;i<4;i++)J['village'+i]=e('village'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
+/* Enamel Heights' own layers (enamel.glsl), as wide and as deep as Gumwood's */
+const en=(name,def,o)=>({...e(name,def,o),src:['enamel.glsl']});
+J.eground=en('eground','GROUND',{w:760,h:200,ox:380,oy:76});J.efar=en('efar','FAR',{w:640,h:220,ox:320,oy:200,pitch:.08,near:420,z0:-260,z1:80});J.eceil=en('eceil','CEIL',{w:700,h:130,ox:350,oy:44,pitch:-.12});J.efore=en('efore','FORE',{w:760,h:130,ox:380,oy:90,pitch:.1});
+J.egarland={...J.garland,name:'egarland',src:['enamel.glsl'],def:'#define GARLAND'};J.emappic={...J.mappic,name:'emappic',src:['enamel.glsl'],def:'#define MAP',oy:50};
+for(let i=0;i<4;i++)J['evillage'+i]=en('evillage'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
 for(const k of['op','wait','steri','xray','pharm','opL','waitL','steriL','xrayL','pharmL','surg','libr','hygi','opr2','dlab','kidr','brkr','terr','gard','plot','wreck'])J[k]=t3[k];
 const f=(name,def,o)=>({name,def:'#define '+def,src:['clinic.glsl'],yaw:Math.PI/4,pitch:Math.PI/6,near:100,step:.8,neps:.6,aos:.55,...o});
 for(const k of['folk0','folk1','folk2'])J[k]=f(k,'FOLK',{w:42,h:44,ox:21,oy:36,...flat(F[k])});for(const k of['kid0','kid1'])J[k]=f(k,'FOLK\n#define KID',{w:36,h:38,ox:18,oy:30,...flat(F[k])});J.thanks=f('thanks','THANKS',{w:30,h:30,ox:15,oy:22,...flat(F.thanks)});J.keep=f('keep','KEEP',{w:34,h:36,ox:17,oy:27,...flat(F.keep)});J.award=f('award','AWARD',{w:34,h:36,ox:17,oy:27,...flat(F.award)});J.notice=f('notice','AWARD',{w:48,h:52,ox:24,oy:43,...flat(F.notice)});J.floss=f('floss','FLOSS',{w:36,h:38,ox:18,oy:29,...flat(F.floss)});J.cat=f('cat','CAT',{w:30,h:24,ox:15,oy:14,frames:F.cat});J.tims={...f('tims','SMALL .5',{w:52,h:48,ox:26,oy:40,...flat(F.tims)}),src:['timmy.glsl']};

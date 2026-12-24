@@ -8,7 +8,7 @@ void model0(vec3 p0){
   vec3 hl=vec3(-56.-P[5]*20.,42.+P[5]*26.+sin(t)*2.,18.),hr=vec3(54.+P[6]*8.,42.+P[6]*38.+sin(t+1.7)*2.,14.);float ar=min(cone(p,vec3(-22,64,6),hl,11.,8.),cone(p,vec3(22,64,6),hr,11.,8.));for(float i=-1.;i<2.;i++){ar=smin(ar,cone(p,hl,hl+vec3(-9.,i*7.-4.,4.),4.8,1.8),3.);ar=smin(ar,cone(p,hr,hr+vec3(8.,i*7.-4.,4.),4.8,1.8),3.);}ar=smin(ar,cone(p,hl+vec3(6,0,0),hl+vec3(10,-20.+3.*sin(t),0),7.,1.5),5.);ar=smin(ar,cone(p,hr-vec3(6,0,0),hr+vec3(-10,-20.+3.*sin(t+1.),0),7.,1.5),5.);
   float all=smin(d,ar,7.);
   // it's porous: pits all over, and a few places where the shine is coming back
-  float po=n3(p*.16+3.),pit=smoothstep(.7,.8,n3(p*.42));all+=pit*1.4;vec3 h=p-vec3(-2,80,0);
+  float po=n3(p*.16+3.),pit=smoothstep(.76,.86,n3(p*.3));all+=pit*1.4;vec3 h=p-vec3(-2,80,0);
   for(float i=-1.;i<2.;i+=2.)all=smax(all,-ell(h-vec3(i*11.5,2.-abs(P[4])*1.,25.),vec3(8.5,10.5*(1.-P[3]*.7),13.)),2.);vec3 mq=h-vec3(0,-17.-mo*4.,24.);float cav=ell(mq,vec3(7.+mo*4.,2.4+mo*10.,14.));all=smax(all,-cav,2.);
   float m=SLIME,b=.03+.16*(fbm(p*.06)-.5)-pit*.2;if(po>.72){m=ENAMEL;b=.2;}if(p.y<hem+7.)b-=.12;A(all*.85,m,b);
   A(max(max(cav+1.4,ell(h,vec3(30,28,24))),-1e3),INK,-.3);for(float i=-1.;i<2.;i+=2.){vec3 e=h-vec3(i*11.5,2.,17.);A(ell(e,vec3(9.,11.,5.)),INK,-.35);A(sph(e-vec3(P[8]*3.4,P[9]*3.,4.6),3.2*(1.-P[3]*.6)),BLUEG,.35,.95);vec3 br=h-vec3(i*12.,15.-P[4]*3.,23.);br.xy=rot(-i*P[4]*.8)*br.xy;A(ell(br,vec3(10.,2.6,4.)),SPOT,.05);}
