@@ -14,10 +14,12 @@ J.plates={name:'plates',src:['plates.glsl'],w:44,h:36,ox:22,oy:18,yaw:.3,pitch:.
 /* Gumwood's own cast: one size each, made to stand alone or beside others */
 const own=(name,file,size,w,h,ox,oy,o={})=>{J[name]={name,src:['eyes.glsl',file+'.glsl',...(file==='germ'?[]:['size.glsl'])],def:(size?`#define SIZE ${size}\n`:'')+(o.def||''),w,h,ox,oy,yaw:o.yaw||.42,pitch:.2,neps:o.neps||.6,aos:o.aos||.55,...flat(F[name])}};
 own('trep','trep',.84,124,116,70,106);own('fuso','fuso',.84,140,120,72,108);own('calculus','calculus',0,212,156,112,134);own('king','germ',0,200,150,102,126,{def:'#define KING',neps:.7,aos:.7});own('tanny','tanny',.82,124,90,70,80);
+own('mutans','mutans',.8,132,108,64,98);own('lacto','lacto',.8,124,122,60,112);own('gremlin','gremlin',.84,140,100,72,92);own('whitespot','whitespot',.96,180,150,92,132);own('cavity','cavity',0,236,170,126,148,{neps:.7,aos:.7});
 const baby=(name,file,size,o={})=>own(name,file,size,60,50,30,42,{yaw:-.5,neps:.5,aos:.25,...o});baby('trepling','trep',.34);baby('fusling','fuso',.34);baby('pebble','calculus',.26);baby('kinglet','germ',0,{def:'#define KING\n#define BABY'});baby('tanling','tanny',.34);
+baby('mutling','mutans',.32);baby('lactling','lacto',.3);baby('gremling','gremlin',.34);baby('chalkling','whitespot',.24);baby('cavling','cavity',.22);
 /* who comes along with Timmy, one a small germ (a new region adds its three), and what each kit puts on his head: they turn and tip with him, so they're seen from where he is */
 const pal=(name,file,def)=>{J[name]={name,src:['eyes.glsl',file+'.glsl',...(file==='germ'?[]:['size.glsl'])],def,w:48,h:44,ox:24,oy:36,yaw:-.5,pitch:.2,neps:.4,aos:.2,frames:F[name]}};
-pal('palG','germ','#define BABY\n#define BABYK .185');pal('palT','trep','#define SIZE .25');pal('palF','fuso','#define SIZE .25');
+pal('palG','germ','#define BABY\n#define BABYK .185');pal('palT','trep','#define SIZE .25');pal('palF','fuso','#define SIZE .25');pal('palM','mutans','#define SIZE .25');pal('palL','lacto','#define SIZE .23');pal('palR','gremlin','#define SIZE .25');
 J.hats={name:'hats',src:['hats.glsl'],w:52,h:44,ox:26,oy:32,yaw:-.5,pitch:.2,neps:.5,aos:.35,frames:F.hats};
 J.pool={name:'pool',src:['raft.glsl'],def:'#define POOL',w:270,h:80,ox:135,oy:26,yaw:0,pitch:.2,near:260,frames:F.raft};
 J.raft={name:'raft',src:['raft.glsl'],w:240,h:150,ox:110,oy:128,yaw:0,pitch:.2,near:260,frames:F.raft};
