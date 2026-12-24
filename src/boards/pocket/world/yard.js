@@ -39,7 +39,7 @@ module.exports = function yard(w) {
 
   /* P(x, y, z): a place in the practice, in the picture. begun: the first room has been bought, and somebody put the sign up straight */
   function draw(P, dt, begun) {
-    const E = w.E, { s, wet } = look(), t = w.time, on = n => E.on(n), put = (n, x, z, f = 0, o, y = 0) => { const p = P(x, y, z); if (p[0] > -90 && p[0] < E.vw + 90 && p[1] > -40 && p[1] < E.vh + 120) E.spr(n, f, p[0], p[1], p[2], o); };
+    const E = w.E, { s, wet } = look(), t = w.time, on = n => E.on(n), put = (n, x, z, f = 0, o, y = 0, near = 0) => { const p = P(x, y, z); if (p[0] > -90 && p[0] < E.vw + 90 && p[1] > -40 && p[1] < E.vh + 120) E.spr(n, f, p[0], p[1], p[2] + near, o); };
     const snow = s.name === 'winter' ? s.turned : s.was === 'winter' ? 1 - s.turned : 0, cap = (o, to) => (s.name === 'winter' ? turned(o) : s.was === 'winter' && !turned(o)) ? null : [[M.SNOW, to]];
     { const p = P(0, 0, 0), now = LAWN[s.name], old = LAWN[s.was], k = i => turned([.1, .45, .8][i]) ? now[i] : old[i]; E.spr('lawn', 0, p[0], p[1], p[2] - 9, { show: 2, map: [[M.LEAF, k(0)], [M.MOSS, k(1)], [M.PINE, k(2)], wet.rain > .15 ? [M.ASPH, 96] : sky.light > .35 ? [M.BLUEG, 94] : null].filter(Boolean) }); }
     TREES.forEach(([x, z, kind], i) => {
@@ -66,13 +66,16 @@ module.exports = function yard(w) {
     if (s.name === 'fall') { const c = LEAVES.fall; has('leafpile', -26, 320, .6, 0, { map: [[M.LEAF, c[0][0]], [M.TUFT, c[2][0]], [M.AMBERG, c[1][0]]] }); has('barrow', 19, 301, .75, 0, { map: [[M.LEAF, 88], [M.TUFT, 90], [M.AMBERG, 89]] }); if (s.day > 5) { has('pumpkins', 101, 237); has('lantern', 50, 236); } if (s.turned < .8) [[253, 348], [333, 348]].forEach(([x, z]) => has('daisies', x, z, 0, 0, { map: [[M.LEAF, 83]] })); }
     /* birds on the grass, and gulls over the water */
     const B = E.SPR.bird; if (B && sky.light > .3) { if (s.name !== 'winter' && wet.rain < .4) [[195, 346], [208, 342], [-10, 333]].forEach(([x, z], i) => { if (s.name === 'spring' || i === 0) put('bird', x, z, B.a.peck[0] + (Math.sin(t * 5 + i * 2) > .55 && Math.sin(t * .7 + i) > 0 ? 1 : 0), i === 1 ? { sx: -1 } : null); }); for (let i = 0; i < (s.name === 'winter' ? 1 : 3); i++) { const x = ((t * (14 + i * 3) + i * 330) % 900) - 290, z = 474 + i * 46 + 22 * Math.sin(t * .4 + i * 2); put('bird', x, z, B.a.fly[0] + [0, 1, 2, 1][Math.floor(t * 6 + i) % 4], null, 46 + 8 * Math.sin(t * .6 + i)); } }
-    passers(dt, put);
+    passers(dt, put); for (const f of walkers) { const g = ground(f.z), p = P(f.x, g.y, f.z); E.shadow(p[0], p[1], p[2] + g.near, 9); }
     for (const q of lamps) E.light(q[0], q[1], q[2] + 6, 92, .95 * sky.lamp, C.warm, .26 * sky.lamp);
   }
+  /* how far down the ground is out there, and how much nearer the lawn's picture is than it really is there: from the front step to the path, and off the curb to the street. Whoever is outside is put down
+     by it, or they walk on air, a step above their own shadow */
+  const ground = z => { const a = Math.max(0, Math.min(1, (z - 224) / 9)), b = Math.max(0, Math.min(1, (z - 380) / 5)); return { y: -7.5 * a - 2.5 * b, near: 7.5 * a - 13 * b }; };
   /* people on their way past */
   function passers(dt, put) {
     const E = w.E; if (walkers.length < 2 && Math.random() < dt * .25) { const d = Math.random() < .5 ? 1 : -1; walkers.push({ n: pick([0, 1, 2]), x: d > 0 ? -290 : 640, z: d > 0 ? 408 : 394, d, v: rand(20, 28), look: w.someone(), p: rand(0, 6) }); }
-    for (const f of walkers) { f.x += f.d * f.v * dt; const n = dressed('folk' + f.n), a = E.SPR[n].a[f.d > 0 ? 'walkF' : 'walkB']; put(n, f.x, f.z, a[0] + Math.floor((w.time + f.p) * 9) % a[1], { sx: f.d > 0 ? -1 : -1, map: f.look, bias: .06 }, -9); brolly(put, f, -9); } walkers = walkers.filter(f => f.x > -310 && f.x < 660);
+    for (const f of walkers) { f.x += f.d * f.v * dt; const n = dressed('folk' + f.n), a = E.SPR[n].a[f.d > 0 ? 'walkF' : 'walkB']; put(n, f.x, f.z, a[0] + Math.floor((w.time + f.p) * 9) % a[1], { sx: f.d > 0 ? -1 : -1, map: f.look, bias: .06 }, ground(f.z).y, ground(f.z).near); brolly(put, f, ground(f.z).y); } walkers = walkers.filter(f => f.x > -310 && f.x < 660);
   }
   /* someone outdoors: dressed for the season, where it has clothes of its own; under an umbrella when it rains */
   const dressed = n => { const o = 'out' + n.replace('folk', '').replace('kid', 'k'); return w.E.on(o) ? o : n; };
@@ -96,5 +99,5 @@ module.exports = function yard(w) {
     return { up: [0, .866, .5], amb: [lerp(.13, .25 + gray * .16, k) + gold * .035, .07, 0, 0], moon: byDay ? [...v, sunny] : [-.45, .72, .53, .13 + .06 * gold], moonC: byDay ? [...mix([1.1, 1.02, .86], [1.6, .92, .5], gold), 1] : [...mix([.6, .8, 1.35], [1.3, .75, .8], gold), 1], sun: byDay ? [.72 * (1 - dull * .8), 70, 0, 0] : [0, 0, 0, 0],
       fog: [-1000, 1, 0, 0], fogC: [0, 0, 0, 1], bg0: bg, bg1: bg, edge: [c[0] + 8, w.E.vh - c[1] + 4, far, 1], warm: mix(grade, [.93, .97, 1.02], gray), vig: lerp(.42, .16, k), bloom: lerp(.55, .3, k) };
   }
-  return { look, greens, draw, weather, light, dressed, brolly };
+  return { look, greens, draw, weather, light, dressed, brolly, ground };
 };

@@ -67,5 +67,6 @@ module.exports = {
   // Size limits: the build fails over these.
   CONTENT_GZIP_LIMIT: 1_500_000,               // sum of separately gzipped files in content/
   GAME_MORE_LIMIT: 60 * 1000,                 // and its second script, fetched behind the first look (src/boards/pocket/more.js)
+  GAME_OPEN_LIMIT: 24 * 1000,                 // its third, the title and the opening (src/boards/pocket/open.js)
   GAME_GZIP_LIMIT: 180 * 1000,                 // Deep Pocket's code, words and styles, gzipped (docs/boards/game/TECH.md)
 };

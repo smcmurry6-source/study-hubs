@@ -15,7 +15,7 @@ function bundle(entry, name, { has = new Set(), after = null } = {}) {
     if (ids.has(file) || after && after.has.has(key(file))) return;
     if (open.includes(file)) throw new Error(`${key(file)} requires itself, through ${open.map(key).join(' > ')}`);
     open.push(file);
-    const src = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n').trim(), found = [];
+    const src = (file.endsWith('.json') ? 'module.exports = ' : '') + fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n').trim(), found = [];
     const code = src.replace(/\brequire\(\s*(['"])([^'"]+)\1\s*\)/g, (m, q, want) => {
       if (!/^\.\.?\//.test(want)) throw new Error(`${key(file)} requires ${want}: only files beside it can go in the page`);
       const f = path.resolve(path.dirname(file), want); if (!fs.existsSync(f)) throw new Error(`${key(file)} requires ${want}, which doesn't exist`);

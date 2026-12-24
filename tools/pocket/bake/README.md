@@ -21,6 +21,7 @@ here into pixel sprites that keep their depth, surface direction, material and g
 | What milestones earn, and the notice board in the yard | `clinic.glsl` (`AWARD`, `NOTICE`) | the same, with `people`; `python3 awardsheet.py out.png` shows all sixteen in copper, silver and gold |
 | The 100 things in the catalog | `decor/<set>.glsl`, with `decor/kit.glsl` for what they share; jobs from `src/boards/pocket/data/decor.js` (`decorjobs.js`) | `node decorjobs.js <set or id>,...`, `python3 decorsheet.py out.png <set>` to look at them, `python3 pack.py decor` |
 | The ten wallpapers and ten floors | `decorpaper.py`, which draws them flat | `python3 pack.py decor` |
+| The opening's own pictures: the hall, the ferry, the front of the practice, the letter, the headlamp, the jar | `opening.glsl`, jobs in `openjobs.js`; the diploma and jar you keep are `KEEP` in `clinic.glsl` (sheet `people`) | `node openjobs.js`, `python3 pack.py opening`, which writes `world/opening.json` |
 | Only colors | `mats.js` | `python3 pack.py` |
 | A small picture of an instrument, a charm or a stop | `icons.glsl`, a new one's name comes from `data/` | `node icons.js [icons3,...]`, `python3 icons.py --sheet out.png` to look at them |
 

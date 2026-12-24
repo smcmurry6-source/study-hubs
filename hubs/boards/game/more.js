@@ -63,23 +63,28 @@ module.exports = { print, CSS };
 /* ---- ui/notice.js ---- */
 def("ui/notice.js", function(module, require){
 'use strict';
-const T = require("rules/talk.js"), { first } = require("rules/memory.js");
+const { ROOM } = require("world/plan.js"), T = require("rules/talk.js"), { first } = require("rules/memory.js");
 const WRAPS = { gumwood: { word: 'kept', at: [57, 30, 1], needs: 'told1' } };
 module.exports = function notice(g) {
-const { page, save, sound } = g, box = page.$('hots'), W = () => g.world(); let list = [], n = 0, up = false;
+const { page, save, sound } = g, box = page.$('hots'), W = () => g.world(); let list = [], n = 0, up = 0;
+const spot = (o, more = 0) => o.room ? (([x, y]) => ({ x, y }))(W().onPage([ROOM[o.room].x + o.at[0], o.at[1] + more, ROOM[o.room].z + o.at[2]])) : W().at(o.at[0], o.at[1] + more, o.at[2]).page;
 const one = (o, tap) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dp-spy'; b.dataset.hot = o.id; b.setAttribute('aria-label', o.name); b.onclick = () => { if (up) tap(o); }; return { ...o, b }; };
 function show(on) {
-up = on; box.hidden = !on; if (!on) return; const L = g.words(), t = g.facts(), wrap = WRAPS[g.region]; if (!L) return;
-const here = L.notice[g.region].filter(o => T.fits(o.needs, t)); list = here.map(o => one(o, says)); if (wrap && T.fits(wrap.needs, t) && !save.has('wrap:' + g.region)) list.unshift(one({ id: 'wrap', name: 'Something striped in the fence', ...wrap }, found));
+up = on; box.hidden = !on; if (!on) return; const L = g.words(), t = g.facts(), wrap = on === 1 && WRAPS[g.region]; if (!L) { list = []; return; }
+const here = L.notice[on === 1 ? g.region : 'practice'].filter(o => T.fits(o.needs, t)); list = here.map(o => one(o, says)); if (on === 2) list.forEach(o => { o.b.style.pointerEvents = 'none'; }); if (wrap && T.fits(wrap.needs, t) && !save.has('wrap:' + g.region)) list.unshift(one({ id: 'wrap', name: 'Something striped in the fence', ...wrap }, found));
 const at = document.activeElement, had = box.contains(at) && at.dataset.hot; box.replaceChildren(...list.map(o => o.b)); place(); const same = had && list.find(o => o.id === had); if (same) same.b.focus({ preventScroll: true });
 }
-function place() { if (!up) return; const { right, low: sheet } = page.clear(), low = Math.min(sheet, page.el.clientHeight), had = [], t = page.$('tools'), under = p => p.x > t.offsetLeft - 27 && p.x < t.offsetLeft + t.offsetWidth + 27 && p.y > t.offsetTop - 27 && p.y < t.offsetTop + t.offsetHeight + 27; for (const o of list) { const p = W().at(...o.at).page, off = o.at[2] === 1 && o.at[1] > 12 && W().hides(o.at[0]) || p.x < 27 || p.x > right - 27 || p.y < 27 || p.y > low - 27 || under(p) || had.some(q => Math.abs(q.x - p.x) < 30 && Math.abs(q.y - p.y) < 30); if (!off) had.push(p); if (o.b.hidden !== off) o.b.hidden = off; if (!off) o.b.style.transform = `translate(${Math.round(p.x - 26)}px,${Math.round(p.y - 26)}px)`; } }
-function says(o) { const got = T.pick(o.says, g.facts(), save.said('n:' + o.id), n++); if (!got) return; save.say('n:' + o.id, got.heard); sound.play('pick'); page.bubble(() => W().at(o.at[0], o.at[1] + 12, o.at[2]), got.text, 1700 + got.text.length * 48); }
+function place() { if (!up) return; const { right, low: sheet } = page.clear(), low = Math.min(sheet, page.el.clientHeight), had = [], t = page.$('tools'), under = p => p.x > t.offsetLeft - 27 && p.x < t.offsetLeft + t.offsetWidth + 27 && p.y > t.offsetTop - 27 && p.y < t.offsetTop + t.offsetHeight + 27; for (const o of list) { const p = spot(o), off = !o.room && o.at[2] === 1 && o.at[1] > 12 && W().hides(o.at[0]) || p.x < 27 || p.x > right - 27 || p.y < 27 || p.y > low - 27 || under(p) || !o.room && had.some(q => Math.abs(q.x - p.x) < 30 && Math.abs(q.y - p.y) < 30); if (!off) had.push(p); if (o.b.hidden !== off) o.b.hidden = off; if (!off) o.b.style.transform = `translate(${Math.round(p.x - 26)}px,${Math.round(p.y - 26)}px)`; } }
+function says(o) { const got = T.pick(o.says, g.facts(), save.said('n:' + o.id), n++); if (!got) return; save.say('n:' + o.id, got.heard); sound.play('pick'); page.bubble(() => ({ page: spot(o, o.room ? 5 : 12) }), got.text, 1700 + got.text.length * 48); }
+function tap(x, y) {
+if (up !== 2) return false; const [a, b] = W().onPage([0, 0, 0]), [c, d] = W().onPage([10, 0, 0]), far = Math.max(9, Math.hypot(c - a, d - b) * .55); let hit = null, near = far;
+for (const o of list) { const p = spot(o), k = Math.hypot(p.x - x, p.y - y); if (k < near) { near = k; hit = o; } } if (hit) says(hit); return !!hit;
+}
 function found(o) {
 save.mark('wrap:' + g.region, first(Date.now())); sound.play('page'); page.hush(); W().wrapper(false); show(true);
 page.$('aboutIn').innerHTML = `<div class="dp-word"><h2>A candy wrapper</h2><div class="dp-wrap"><b>${o.word}</b></div><p>Striped, like the ones on the doorsteps. There’s no candy in it. There’s a word, in very small, very careful handwriting.</p><p>Timmy folds it up and puts it in his lunchbox.</p></div>`; page.$('about').showModal(); page.$('about').scrollTop = 0;
 }
-return { show, place, get list() { return list; } };
+return { show, place, tap, get list() { return list; } };
 };
 module.exports.WRAPS = WRAPS;
 });
@@ -427,9 +432,10 @@ el.innerHTML = `<h3 class="dp-says">${esc(h.says)}</h3><p class="dp-lead">${esc(
 ${rows.length ? `<h3>By subject</h3><table class="dp-perUnit"><thead><tr><th scope="col">On this device</th><th scope="col">Sure</th><th scope="col">Not sure</th></tr></thead><tbody>${rows.map(k => `<tr><th scope="row">${esc(g.unit(k))}</th><td>${cell(u[k][0], u[k][1])}</td><td>${cell(u[k][2], u[k][3])}</td></tr>`).join('')}</tbody></table>` : ''}`;
 },
 stories(el) {
+const film = g.film && g.film(), first = film ? '<h3>How it started</h3><p class="dp-lead">Graduation, a letter, a ferry and a door handle.</p><button type="button" class="dp-go" id="dp-again" style="margin:10px 0 18px">Watch the opening</button>' : '';
 const who = (S, w) => w === S.who ? S.name : w === 'you' ? 'You' : '', lines = (S, l) => `<div class="dp-tale">${l.map(([w, , t]) => w ? `<p><b>${esc(who(S, w))}</b> ${esc(t)}</p>` : `<p class="dp-beat">${esc(t)}</p>`).join('')}</div>`;
 const has = (r, k, when) => save.has(`told:${r}:${k}:${when}`), any = G.BUILT.filter(r => has(r, 1, 'before'));
-el.innerHTML = any.length ? any.map(r => { const S = STORY[r]; return `<h3>${esc(S.name)}, of ${REGIONS.find(x => x.id === r).name}</h3>${S.nights.flatMap((n, i) => [['before', 'on the way in'], ['after', 'afterward']].filter(([w]) => has(r, i + 1, w)).map(([w, t]) => `<details><summary>The ${['first', 'second', 'third'][i]} night, ${t}</summary>${lines(S, n[w])}</details>`)).join('')}${has(r, 3, 'after') ? '' : '<p class="dp-lead">There’s more of this one to come.</p>'}`; }).join('') : '<p class="dp-lead">Nobody has told you theirs yet. Marlo is on his way up from the lighthouse.</p>';
+el.innerHTML = first + (any.length ? any.map(r => { const S = STORY[r]; return `<h3>${esc(S.name)}, of ${REGIONS.find(x => x.id === r).name}</h3>${S.nights.flatMap((n, i) => [['before', 'on the way in'], ['after', 'afterward']].filter(([w]) => has(r, i + 1, w)).map(([w, t]) => `<details><summary>The ${['first', 'second', 'third'][i]} night, ${t}</summary>${lines(S, n[w])}</details>`)).join('')}${has(r, 3, 'after') ? '' : '<p class="dp-lead">There’s more of this one to come.</p>'}`; }).join('') : '<p class="dp-lead">Nobody has told you theirs yet. Marlo is on his way up from the lighthouse.</p>'); if (film) page.$('again').onclick = () => { sound.play('page'); film(); };
 },
 wraps(el) {
 const n = WORDS.filter(([r]) => save.has('wrap:' + r)).length;

@@ -170,6 +170,9 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   **What you look back on** (DP-10a, 2026-12-24): the notice board's jobs, the sixty milestones and the almanac are one sheet (`ui/board.js`), and `rules/goals.js` works all of it out from the save. A shelf's id and numbers, a job's id and the order of the germs
   and charms are in people's saves: never change them.
 
+  **How a new game begins** (DP-10b, 2026-12-24): title, film, repairs, first day, first night, in a third script, `open.js` (`ui/opening.js`, `world/film.js`, `data/opening.js`, `data/firstday.js`): [OPENING.md](../../docs/boards/game/OPENING.md), "As built". The save's
+  `best.open` says how far somebody is. A script that drives the game has to get past the title first (`#dp-continue`, then `#dp-hush`).
+
   **By day** (DP-07, 2026-12-23) the hub's cases are the patients: two a day in the waiting room, nothing said until the last question, then Rounds with the box beside it. All of a
   visit's answers are recorded and paid after its last question, in one change to the save, and the hub's own Cases set shows it as done.
   A case needs a first box line with the sex and age ("Female, 58 years old"): the patient is drawn from it, and `game-data.test.js` fails without one.
@@ -197,7 +200,7 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   Checks: `node --test --test-concurrency=1 tools/ci/game-data.test.js tools/ci/game-rules.test.js tools/ci/game-bank.test.js tools/ci/game-save.test.js tools/ci/game-people.test.js tools/ci/game-story.test.js` (about a minute; it plays the balance targets),
   `node tools/release/game.js` (its server on a throwaway database, 10 seconds), after a number changes
   `node tools/pocket/sim.js` (every core, about a minute; the made-up student is `player.js`), and
-  `node tools/ci/game-play.js --shots <dir>` (a script plays whole nights at three sizes, and opens every kind of stop and sees patients by day at four, a few minutes; `--only walk`, `home`, `people`, `stops`, `visits`, `quick`, `longest`, `noWebGL` or `sound`, and `--size 390`, run one part. To see what CI
+  `node tools/ci/game-play.js --shots <dir>` (a script plays whole nights at three sizes, and opens every kind of stop and sees patients by day at four, a few minutes; `--only opening`, `walk`, `home`, `people`, `stops`, `visits`, `quick`, `longest`, `noWebGL` or `sound`, and `--size 390`, run one part. To see what CI
   sees, run it on Playwright's headless shell, which piles up frames where full Chrome waits, on two cores:
   `CHROMIUM_PATH=/opt/pw-browsers/chromium_headless_shell taskset -c 0,1 node tools/ci/game-play.js`).
 - **T-12 in the shared engine** (2026-12-14, #649, [engine task](../tasks/2026-11-22-boards-onto-the-engine.md)).

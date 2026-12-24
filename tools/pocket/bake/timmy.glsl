@@ -26,6 +26,12 @@ void tool(vec3 p,float id){
   }
 }
 #ifndef TOOLONLY
+#ifdef GOWN
+// a cap a size too small and a gown a size too long, with the lilac that dentistry wears
+void gown(vec3 p,vec3 q){float a=atan(p.z,p.x),f=.9*sin(a*11.);float d=max(cone(p,vec3(0,6,0),vec3(0,19,0),21.5+f*.6,15.5),max(p.y-19.,2.6+f*.5-p.y+max(0.,p.z)*.0))*.8;A(d,INK,.24+.12*sin(a*11.)+(abs(p.x-1.)<1.2&&p.z>0.?-.2:0.));
+  float c=(length(vec2(length(p.xz/vec2(1.,.86))-14.8+max(0.,p.z)*.12,p.y-18.6+max(0.,p.z)*.42))-3.1)*.8;A(c,LILAC,.2);A(max(abs(abs(p.x-1.)-5.2)-1.9,max(cone(p,vec3(0,6,0),vec3(0,19,0),22.3+f*.6,16.3),max(p.y-18.,4.-p.y)))*.8,LILAC,.12);
+  vec3 h=q-vec3(-1,21.5,1);h.xy=rot(P[20])*h.xy;h.y-=P[21];A(max(ell(h-vec3(0,-3,0),vec3(13.5,9.,12.)),abs(h.y)-3.4)*.8,INK,.18);vec3 b=h-vec3(0,4.4,0);b.xz=rot(.62)*b.xz;A(rbox(b,vec3(16.5,1.5,16.5),.7),INK,.34);A(sph(h-vec3(0,6.4,0),1.7),BRASS,.2);float s=P[14];vec3 t0=vec3(0,6.4,0),t1=vec3(12.5,6.2,14.5),t2=t1+vec3(1.5+2.*sin(s),-10.,1.+1.5*cos(s));A(min(cap(h,t0,t1,.9),cap(h,t1,t2,.9)),BRASS,.15);A(cone(h,t2,t2+vec3(.6*sin(s),-5.,0),1.4,2.3),BRASS,.3);}
+#endif
 void model0(vec3 p0){
   vec3 p=p0;p.y-=P[16];float sq=P[0];p.xy=rot(P[1])*p.xy;vec3 q=p-vec3(0,29,0);q.y/=1.-sq*.22;q.xz/=1.+sq*.14;
   // body: a molar with four cusps and two stubby roots
@@ -33,7 +39,11 @@ void model0(vec3 p0){
   float d=rbox(b,vec3(18.5,15.,14.5),10.5);for(float i=0.;i<4.;i++){vec2 c=vec2(mod(i,2.)*2.-1.,floor(i/2.)*2.-1.);d=smin(d,ell(b-vec3(c.x*9.,11.5+c.y*-.8,c.y*6.5),vec3(9.2,9.5,8.2)),5.);}
   d=smax(d,-cap(b,vec3(-20,22.5,0),vec3(20,22.5,0),3.4),4.);d=smax(d,-cap(b,vec3(0,22.,-20),vec3(0,22.,20),3.6),4.);
   float body=d;
-  vec3 fl=vec3(-8.5,4.+P[2]*5.,P[2]*3.),fr=vec3(8.5,4.+P[3]*5.,P[3]*3.);float lg=min(cone(p,vec3(-8,17,0),fl,7.4,5.),cone(p,vec3(8,17,0),fr,7.4,5.));lg=min(lg,min(ell(p-fl-vec3(0,-1.,1.8),vec3(5.6,3.6,7.)),ell(p-fr-vec3(0,-1.,1.8),vec3(5.6,3.6,7.))));d=smin(d,lg,4.);
+  vec3 fl=vec3(-8.5,4.+P[2]*5.,P[2]*3.),fr=vec3(8.5,4.+P[3]*5.,P[3]*3.);
+#ifdef FILM
+  fl.xz+=P[19]*9.*vec2(.88,.48);fr.xz-=P[19]*9.*vec2(.88,.48); // a real stride, along the way he's going
+#endif
+  float lg=min(cone(p,vec3(-8,17,0),fl,7.4,5.),cone(p,vec3(8,17,0),fr,7.4,5.));lg=min(lg,min(ell(p-fl-vec3(0,-1.,1.8),vec3(5.6,3.6,7.)),ell(p-fr-vec3(0,-1.,1.8),vec3(5.6,3.6,7.))));d=smin(d,lg,4.);
   float m=ENAMEL,bi=.1+.05*n3(p*.25),em=0.;
   if(q.z>2.&&d<1.5){ // the face, painted on
     vec2 f=vec2(q.x,q.y);float ex=abs(f.x-P[17])-7.6;float ff=P[12];float ey=f.y-1.5;
@@ -46,17 +56,31 @@ void model0(vec3 p0){
     vec2 mo=vec2(f.x-P[17],f.y+5.2);if(ff<1.5||ff>3.5){float w=ff>.5&&ff<1.5?5.:3.7;if(length(mo/vec2(w,w*1.05))<1.&&mo.y<.4){m=mo.y<-1.7?CORAL:MOUTH;bi=mo.y<-1.7?.2:-.2;}}else if(ff<2.5){if(length(mo/vec2(2.6,2.2))<1.){m=MOUTH;bi=-.2;}}else if(length(mo/vec2(1.7,1.4))<1.){m=MOUTH;bi=-.1;}
   }
   A(d,m,bi,em);
+#ifndef FILM
   // headband and lamp
   float bn=max(body-1.5,abs(q.y-12.2)-2.);A(bn,LEATHER,abs(abs(q.y-12.2)-1.5)<.5?.12:-.08);vec3 l=q-vec3(P[17]*.6,14.,14.);l.yz=rot(-.25)*l.yz;A(cylZ(l,4.6,2.4)-.5,BRASS,.05);A(cylZ(l-vec3(0,0,2.4),3.6,1.1),AMBERG,.4,1.);A(torZ(l-vec3(0,0,2.8),4.,.8),BRASS,.15);
+#endif
+#ifdef GOWN
+  gown(p,q);
+#else
   // knitted scarf
   vec3 s=p-vec3(0,13.6,0);float an=atan(s.z,s.x);float rr=length(s.xz/vec2(1.,.84));float kn=abs(sin(an*17.+s.y*1.3))*.55;float sc=(length(vec2(rr-15.2,s.y*.98))-4.3-kn)*.8;float st=mod(floor((an+PI)*3.5),2.);A(sc,st>.5?TEAL:CREAM,(kn-.3)*.35+(st>.5?.05:-.05));
   float ph=P[14];vec3 a0=vec3(-13,15,-7);for(float i=0.;i<5.;i++){vec3 a1=a0+vec3(-6.2,-1.6+sin(ph-i*1.1)*(1.2+i*.75),-1.2);vec3 tq=p;float dd=cap(tq,a0,a1,1.);float tl=max(abs(dd)-1.,0.);dd=cap(vec3(p.x,(p.y-a0.y)*.45+a0.y,p.z),a0,vec3(a1.x,(a1.y-a0.y)*.45+a0.y,a1.z),1.9);A(dd,mod(i,2.)>.5?CREAM:TEAL,.12*sin(p.y*2.2+p.x));a0=a1;}
   for(float i=-1.;i<2.;i++)A(cap(p,a0+vec3(0,i*2.4,0),a0+vec3(-4.,i*3.+sin(ph-5.5)*2.,0),.8),CREAM);
+#ifndef FILM
   // satchel
   vec3 g=p-vec3(-14.5,14,-9);g.xz=rot(.5)*g.xz;A(rbox(g,vec3(6.5,6.5,4.5),1.8),LEATHER,-.05);A(rbox(g-vec3(0,3.,-.6),vec3(7.1,4.4,5.1),1.8),LEATHER,.12);A(sph(g-vec3(0,-1.6,-5.2),1.3),BRASS,.2);
+#endif
+#endif
   // mittens and tool
   vec3 hr=vec3(P[4],P[5],P[6]),hl=vec3(P[9],P[10],P[11]);A(cap(p,vec3(16.5,20,5),hr,2.7),ENAMEL,.05);A(cap(p,vec3(-16.5,20,5),hl,2.7),ENAMEL,-.05);
+#ifdef GOWN
+  // no mittens on the big day: wide sleeves, and his own hands
+  A(cone(p,vec3(14,20,4),mix(vec3(16.5,20,5),hr,.72),3.4,5.2)*.8,INK,.2);A(cone(p,vec3(-14,20,4),mix(vec3(-16.5,20,5),hl,.72),3.4,5.2)*.8,INK,.14);
+  float hd=smin(sph(p-hr,4.),sph(p-hr-vec3(-1.8,2.8,2.2),1.8),1.6);A(hd,ENAMEL,.06);hd=smin(sph(p-hl,4.),sph(p-hl-vec3(1.8,2.8,2.2),1.8),1.6);A(hd,ENAMEL,.0);
+#else
   float hd=smin(sph(p-hr,4.9),sph(p-hr-vec3(-1.6,3.,2.6),2.4),2.);A(hd,TEAL,.08+.1*sin(p.y*2.6));A(torY(p-hr+vec3(1.2,3.,0),3.2,1.3),CREAM);hd=smin(sph(p-hl,4.9),sph(p-hl-vec3(1.6,3.,2.6),2.4),2.);A(hd,TEAL,.08+.1*sin(p.y*2.6));
+#endif
   if(P[8]>-.5){vec3 t=p-hr;t.zy=rot(P[15])*t.zy;t.xy=rot(P[7])*t.xy;tool(t,P[8]);}
 }
 void model(vec3 p){
