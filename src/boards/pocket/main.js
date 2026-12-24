@@ -17,7 +17,7 @@ module.exports = function open(root, engine, url) {
   const save = saves.open(localStorage), sync = saves.sync(save, { ...server, onTake: () => refresh() });
   const hears = () => save.asked && save.sound;
   const outside = () => W && W.sky ? heard(W.sky) : {};
-  let bank = null, W = null, sound = player({ on: hears(), music: save.volume('music'), effects: save.volume('effects') }), hand = null, scene = null, closed = false, phase = 'load', now = null;
+  let bank = null, W = null, sound = player({ on: hears(), music: save.volume('music'), effects: save.volume('effects'), list: async () => { const r = await fetch(url('sound.json')); return r.ok ? r.json() : Promise.reject(new Error('sound.json')); } }), hand = null, scene = null, closed = false, phase = 'load', now = null;
   /* n: the night (rules/night.js). S: the fight in it. Q: what it has asked (learn/queue.js). cur: the question on the sheet. given: what's
      been paid so far. e: how the night ended, once it has */
   let n = null, S = null, Q = null, number = 0, cur = null, since = 0, missed = [], given = 0, e = null, planned = [], later = null, coached = save.fights > 0, pictures = true;
@@ -82,14 +82,14 @@ module.exports = function open(root, engine, url) {
     const [head, sub] = ok ? [comeback ? 'Got it this time!' : S.streak > 2 ? `Right! ${S.streak} in a row` : 'Right!', `${got}${S.charged ? `, and your next instrument does ${big}` : ''}${S.hp > before ? `. Healed ${S.hp - before}` : ''}.${rushed && sure ? ' That was too quick to charge.' : ''}`]
       : ['Not this time', `${got}${sure ? ', and you’re exposed: its next attack does double' : ''}.`];
     page.quiet(); sheet.tell(page, engine, { q, pick, shown, ok, sure, head, sub: sub + known(ok, q), to: over ? 'Carry on' : 'Pick your instruments', onDone: turn });
-    sound.play('lock'); sound.asking(false); sound.streak(S.streak);
+    sound.play('lock'); sound.streak(S.streak);
     if (ok) { sound.play('right', S.streak, .09); W.cheer(S.streak); scene.show.hp = ev[0].hp; if (S.hp > before) page.popup(W.timPos(2.2), `+${S.hp - before}`, 'heal'); } else { sound.play('wrong', 0, .09); W.flinch(); W.roarSmall(); }
     scene.draw(); if (ev.some(e => e.k === 'friend')) later = ev; else scene.act(ev);      // a new friend waits until the sheet is out of the way
   }
 
   /* ---------- a turn ---------- */
   function turn() {
-    if (phase !== 'verdict') return; $('panel').hidden = true; const ev = later; later = null;
+    if (phase !== 'verdict') return; $('panel').hidden = true; sound.asking(false); const ev = later; later = null;
     if (ev || S.over) { setPhase('act'); page.layout(); (ev ? scene.act(ev) : scene.idle()).then(() => { if (closed) return; if (S.over) fought(); else deal(); }); } else deal();
   }
   function deal() {
@@ -137,7 +137,7 @@ module.exports = function open(root, engine, url) {
   const WHO = { camp: () => 'camp', peddler: () => 'snail', encounter: () => sceneOf(n.meeting.scene).sprite };
   /* whatever the night waits for now. back: it was picked up from the save; came: Timmy has just walked here */
   async function stop({ back, came } = {}) {
-    if (closed) return; now = null; page.quiet(); if (came && n.at === 2 && n.story && !save.has('view:' + REGION + n.story)) { await postcard(); if (closed) return; } if (n.stage === 'over') return ending(); if (n.stage === 'fight') return fight(back);
+    if (closed) return; now = null; page.quiet(); if (came && n.at === 2 && n.story && !save.has('view:' + REGION + n.story)) { await postcard(); if (closed) return; } if (n.stage === 'over') return ending(); sound.place(n.stage); if (n.stage === 'fight') return fight(back);
     if (back || came) { setPhase('act'); const who = WHO[n.stage]; if (who) sound.play(n.stage === 'camp' ? 'kettle' : 'door', 0, .9, .3); const there = W.arrive(who ? who() : null); bleeds(); await there; if (closed) return; }
     const s = STAGE[n.stage]; setPhase(n.stage); s();
   }
@@ -191,8 +191,8 @@ module.exports = function open(root, engine, url) {
     if (!cur) { readPlan(); cur = queue.next(Q, context()); if (!cur) return none(); queue.asked(Q, cur); keep(); }
     const who = sceneOf(n.meeting.scene); now = sheet.ask(page, engine, { q: cur.q, riddle: true, line: who.asks || 'A riddle', onPick: () => sound.play('pick'), onLock: answered }); setPhase('question'); sound.asking(true);
     function answered(sure, pick, shown) {
-      if (phase !== 'question') return; setPhase('verdict'); const { q } = cur, ok = record(null, pick), was = nights.money(n); nights.reply(n, ok); memory.chose(save, who.id, 'riddle', Date.now()); cur = null; settle(); sound.asking(false); sound.play(ok ? 'right' : 'wrong', 1); if (ok) W.cheer(2); else W.flinch();
-      sheet.tell(page, engine, { q, pick, shown, ok, sure: false, head: ok ? 'Right!' : 'Not this time', sub: `${ok ? 'A charm for you.' : `$${nights.money(n) - was} for trying.`} ${who.bye[ok ? 'right' : 'wrong'] || ''}${known(ok, q)}`, to: 'Carry on', onDone: next });
+      if (phase !== 'question') return; setPhase('verdict'); const { q } = cur, ok = record(null, pick), was = nights.money(n); nights.reply(n, ok); memory.chose(save, who.id, 'riddle', Date.now()); cur = null; settle(); sound.play(ok ? 'right' : 'wrong', 1); if (ok) W.cheer(2); else W.flinch();
+      sheet.tell(page, engine, { q, pick, shown, ok, sure: false, head: ok ? 'Right!' : 'Not this time', sub: `${ok ? 'A charm for you.' : `$${nights.money(n) - was} for trying.`} ${who.bye[ok ? 'right' : 'wrong'] || ''}${known(ok, q)}`, to: 'Carry on', onDone: () => { sound.asking(false); next(); } });
     }
   }
   /* the pay, and what the night brought */
