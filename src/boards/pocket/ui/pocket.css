@@ -421,8 +421,9 @@ html:has(.dp-game) .hx-toast{pointer-events:none}html:has(.dp-game) .hx-toast :i
 .dp-game :is(.dp-tabs,.dp-sets) button{min-height:44px;padding:5px 10px 7px;border:0;background:#fffaf0;color:var(--ink);font:400 23px/1 var(--pix);cursor:pointer;--c:var(--line);box-shadow:-3px 0 0 var(--c),3px 0 0 var(--c),0 -3px 0 var(--c),0 3px 0 var(--c)}
 .dp-game :is(.dp-tabs,.dp-sets) button[aria-pressed=true]{--c:var(--dark);background:var(--plum);color:#fff7e6}
 .dp-game .dp-sets{display:flex;flex-wrap:wrap;gap:12px;margin:14px 3px 0}.dp-game .dp-sets button{font-size:21px;padding:4px 11px 6px}
+@media(min-width:681px) and (min-height:501px){.dp-game .dp-sets{gap:9px 10px}.dp-game .dp-sets button{min-width:52px;font-size:19px;padding:3px 7px 5px}}
 .dp-game #dp-setName{margin:18px 0 0;outline:0}
-.dp-game .dp-goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px;margin:12px 3px 8px}
+.dp-game .dp-goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px;margin:12px 3px 8px}
 .dp-game .dp-goods button{display:grid;align-content:start;justify-items:center;gap:2px;padding:6px 6px 9px;border:0;background:#fffaf0;color:var(--ink);text-align:center;cursor:pointer;--c:var(--line);box-shadow:-3px 0 0 var(--c),3px 0 0 var(--c),0 -3px 0 var(--c),0 3px 0 var(--c)}
 @media(hover:hover){.dp-game .dp-goods button:not(:disabled):hover{--c:var(--dark);background:#fff}}
 .dp-game .dp-goods :disabled{cursor:default}.dp-game .dp-goods .dp-got{--c:var(--teal);background:#d8f5e4}
