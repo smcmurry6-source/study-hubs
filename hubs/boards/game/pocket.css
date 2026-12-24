@@ -94,8 +94,6 @@ html:has(.dp-game) :is(.ska-fab,.shpet-home,.shpet-say,.sh-egg-parade){display:n
 .dp-game .dp-foot{padding:9px 16px 16px;display:grid;gap:10px}
 .dp-game .dp-foot.dp-two{grid-template-columns:1fr 1fr;gap:16px}
 .dp-game .dp-sheet h1{font:400 clamp(50px,7.5vw,70px)/.95 var(--pix);color:var(--plum)}
-.dp-game .dp-sheet h1.dp-logo{margin:2px 0 14px;font-size:clamp(66px,9vw,92px);line-height:.78;color:#fff7e2;letter-spacing:1px;text-shadow:0 3px 0 #ead9cc,0 6px 0 #c9a6b8,3px 0 0 #48243a,-3px 0 0 #48243a,0 -3px 0 #48243a,3px 6px 0 #48243a,-3px 6px 0 #48243a,3px 3px 0 #48243a,-3px 3px 0 #48243a,0 9px 0 #48243a,3px 9px 0 #48243a,-3px 9px 0 #48243a,0 14px 0 #cd6777,4px 12px 0 #cd6777,-4px 12px 0 #cd6777}
-.dp-game .dp-sheet h1.dp-logo span+span{color:#ffd977;text-shadow:0 3px 0 #ee9238,0 6px 0 #c2632f,3px 0 0 #48243a,-3px 0 0 #48243a,0 -3px 0 #48243a,3px 6px 0 #48243a,-3px 6px 0 #48243a,3px 3px 0 #48243a,-3px 3px 0 #48243a,0 9px 0 #48243a,3px 9px 0 #48243a,-3px 9px 0 #48243a,0 14px 0 #cd6777,4px 12px 0 #cd6777,-4px 12px 0 #cd6777}
 .dp-game .dp-sheet h2{font:400 35px/1.05 var(--pix);color:var(--plum)}
 .dp-game .dp-lead{margin-top:8px;color:var(--soft)}
 .dp-game .dp-box{margin:0 0 13px;padding:10px 12px;background:var(--paper2);font-size:15px;line-height:1.4}
@@ -333,7 +331,6 @@ box-shadow:calc(var(--px)*-1) 0 0 var(--c),var(--px) 0 0 var(--c),0 calc(var(--p
 .dp-game #dp-hint{position:absolute;right:12px;bottom:158px;width:190px;font-size:13px;line-height:1.3;text-align:left}.dp-game .dp-foot .dp-about{min-height:0}
 .dp-game #dp-play{padding-bottom:12px;gap:8px}.dp-game #dp-end{min-height:48px;margin-bottom:0;width:104px;font-size:22px}.dp-game #dp-energy{width:48px;height:48px;font-size:34px;margin-bottom:0}
 .dp-game .dp-lock{min-height:44px;padding:5px 8px 6px}.dp-game .dp-go{min-height:44px;padding:6px 10px 7px}.dp-game .dp-foot{padding:7px 12px 10px}.dp-game .dp-verdict{padding:7px 14px 8px;font-size:26px}
-.dp-game .dp-sheet h1.dp-logo{font-size:52px}
 .dp-game:is(.dp-held,:not([data-phase=play],[data-phase=act],[data-phase=home],[data-phase=place])) #dp-tools{top:auto;right:auto;left:14px;bottom:14px}
 }
 .dp-game:is([data-phase=home],[data-phase=place]) #dp-view{cursor:grab;touch-action:none}.dp-game:is([data-phase=home],[data-phase=place]) #dp-view:active{cursor:grabbing}

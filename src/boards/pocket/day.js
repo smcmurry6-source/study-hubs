@@ -2,17 +2,19 @@
    save, the page (ui/day.js) and the practice (world/clinic.js) in step with them. main.js hands it what it has: g is
      { engine, page, save, sync, sound, world(), context(), record(q, pick, sure), phase(), to(phase), lesson(id), home(), things(): what stands about, drawn again, seen(units, rows): a visit is over } */
 'use strict';
-const cases = require('./learn/cases.js'), { person } = require('./data/people.js'), { friends } = require('./rules/memory.js'), THINGS = require('./data/things.js'), sheets = require('./ui/day.js');
+const cases = require('./learn/cases.js'), { person } = require('./data/people.js'), { REGULARS: { marlo: M } } = require('./data/town.js'), { friends } = require('./rules/memory.js'), THINGS = require('./data/things.js'), sheets = require('./ui/day.js');
 const MOOD = { sore: 0, sorely: 1, calm: 2, glad: 3, gladly: 4 };      // the frames of `patients` in tools/pocket/bake/frames.js
 module.exports = function days(g) {
   const { engine, page, save, sync, sound } = g; let ctx = null, d = null, v = null, now = null, people = new Map();
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), caseOf = id => ctx.cases.find(c => c.id === id) || null, seedOf = (id, day) => id + ':' + day;
+  /* whoever is in the chair. The first patient of all is somebody everyone knows (ui/opening.js) */
+  const whose = () => ({ ...person(v.case ? caseOf(v.case).box : [], v.who), ...(!v.case && v.who.name === M.name ? { build: M.build, map: M.map, look: M.map, sex: 'm', child: false, gift: null, thanks: M.thanks, later: M.later } : {}) });
   /* today, from the save and the bank as they are now */
   function look() {
     ctx = g.context(); v = cases.load(save.chair, ctx); if (!v && save.chair) save.setChair(null);
     d = cases.day(save.day, ctx, { perDay: cases.perDay(save.levels), not: v && v.case ? [v.case] : [] }); if (!same([d.day, d.ids, d.seen], save.day ? [save.day.day, save.day.ids, save.day.seen] : null)) save.setDay(d);
     people = new Map(); const taken = v ? [v.who.name] : []; for (const id of d.ids) { const p = person(caseOf(id).box, { seed: seedOf(id, d.day) }, taken); taken.push(p.name); people.set(id, p); }
-    if (v) people.set(v.case, person(v.case ? caseOf(v.case).box : [], v.who));
+    if (v) people.set(v.case, whose());
   }
   const waiting = () => cases.waiting(d, ctx).filter(c => !v || c.id !== v.case);
   const face = p => mood => { const W = g.world(), s = W.here('people') && W.sprite('patients'); return s ? W.still('patients', s.a[p.build][0] + MOOD[mood], { map: p.map, tag: ':' + p.map.map(m => m[1]).join('.'), amb: .36 }) : ''; };
@@ -30,7 +32,7 @@ module.exports = function days(g) {
   /* ---------- a visit ---------- */
   function call(id) { const c = caseOf(id), p = people.get(id); if (!c || !p || v) return; seat(cases.visit(c, { seed: seedOf(id, d.day), name: p.name })); }
   /* anyone at all can be put in the chair, with a box or without */
-  function seat(visit) { v = visit; if (!people.has(v.case)) people.set(v.case, person(v.case ? caseOf(v.case).box : [], v.who)); save.setChair(v); sync.soon(); g.world().seat(v.case); show(); }
+  function seat(visit) { v = visit; if (!people.has(v.case)) people.set(v.case, whose()); save.setChair(v); sync.soon(); g.world().seat(v.case); show(); }
   function show() {
     const c = v.case && caseOf(v.case), p = people.get(v.case), who = card(p, c); page.quiet(); g.world().seat(v.case);
     if (v.end) return rounds(who, c); const next = cases.next(v, ctx); if (!next) return finish();

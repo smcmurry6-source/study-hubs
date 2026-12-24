@@ -57,8 +57,8 @@ const { PI, clamp, lerp, C, EASE } = require("world/kit.js"), M = require("world
 const ease = (a, b, t, e = 'io') => EASE[e](clamp((t - a) / (b - a), 0, 1)), rnd = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }, mix = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
 const T = { stand: 0, blink: 1, walk: 2, reach: 6, pull: 7, got: 8, glad: 9, tired: 10, up: 11, bent: 12, back: 13 }, G = { stand: 0, blink: 1, walk: 2, trip: 6, fly: 7, down: 8, got: 9, glad: 10, wave: 11, read: 12 };
 const LEAF = { winter: M.SNOW, spring: 81, summer: 92, fall: 88 }, WARM = [1.35, 1.04, .7], MOON = [.6, .82, 1.4], NIGHTFALL = [[.2, .17, .36], [.06, .06, .17]];
-module.exports = { BEATS, film: w => {
-const { V, calm } = w, E = w.E; E.add('opening', SHEET); let set = 'street', beat = -1, since = 0, low = 0, still = false;
+module.exports = { BEATS, SHEET, film: w => {
+const { V, calm } = w, E = w.E; let set = 'street', beat = -1, since = 0, low = 0, still = false;
 const sky = () => { const k = w.sky(), n = k.s.name, wet = k.wet; return { n, snow: Math.max(wet.snow, n === 'winter' ? .4 : 0), rain: wet.snow > .1 ? 0 : Math.max(wet.rain, n === 'spring' ? .3 : 0), fog: Math.max(wet.fog, n === 'fall' ? .5 : 0), clear: n === 'summer' && wet.rain < .1 && wet.fog < .2 }; };
 const X = (x, p = 1) => V.ax + x - V.x * p + V.jx, Y = (y, p = 1) => V.ay - y + V.y * p + V.jy;
 const put = (n, f, x, y, z, o, p) => E.spr(n, f, X(x, p), Y(y, p), z, o), light = (x, y, z, r, k, c, h = 0, p) => E.light(X(x, p), Y(y, p), z, r, k, c, h), shade = (x, y, z, r) => E.shadow(X(x), Y(y) + 1, z - 12, r), box = (x, y, z, a, b, c, k) => E.fx(0, X(x), Y(y), z, a, b, 0, 0, c, k, false);
@@ -156,11 +156,188 @@ at(i, t) { this.go(i); since = w.time - t; }, set low(v) { low = v; }, get beat(
 return api;
 } };
 });
+/* ---- data/help.js ---- */
+def("data/help.js", function(module, require){
+'use strict';
+module.exports = [
+['Answer a question', 'to start each turn. Right gives 3 energy. Wrong gives 1.'],
+['Say how sure you are.', 'Sure and right heals 8 and charges your next instrument: it does double. Sure and wrong leaves you exposed: its next attack does double.'],
+['Spend energy on instruments', ', then end your turn. The bubble over a germ’s head shows what it does next. With more than one germ, tap the one you mean.'],
+['Answer several right in a row', 'and every hit gets stronger, up to 4 more.'],
+['What you miss comes back', 'a few questions later. Get it right that time for 4 energy and a charged instrument.'],
+['Don’t dawdle.', 'After seven turns the germs get angrier every turn.'],
+['By day, patients come in.', 'Read the box, answer all their questions, then go over them together. $25 for each one right, and $60 more when most of them are.'],
+['Look around your practice.', 'Drag to move. Pinch, scroll or tap + and − to come closer or see all the way to the harbor. Tap a room to open it. It has the same season and time of day as you do.'],
+['Put things where you like.', 'The button with the plant lists what’s yours. Build has a catalog of 120 more. Tap one to pick it up, drag it or tap a square, turn it, and put it down.'],
+['Every room can be made better,', 'twice. Tap Build to see what each one does.'],
+['Read the paper.', 'The Harbor Molar is on the waiting-room table, and there’s a new one after every night.'],
+['Say hello.', 'Tap anyone you know in the practice, or Floss. Hire people under Build. Each one helps at night too.'],
+];
+});
+/* ---- data/firstday.js ---- */
+def("data/firstday.js", function(module, require){
+'use strict';
+const FIX = [
+{ name: 'The roof', text: 'Where the sky comes in.', done: 'The sky is back outside.', cost: 150, at: [60, 20, 60] },
+{ name: 'Planks and glass', text: 'So the windows are windows again.', done: 'There’s a harbor out there.', cost: 80, at: [10, 26, 150] },
+{ name: 'Cobwebs and plaster', text: 'The spiders have been told.', done: 'Mostly plaster now.', cost: 20, at: [50, 14, 170] },
+{ name: 'Power and water', text: 'For the lights, the tools and the kettle.', done: 'Everything hums a little.', cost: 100, at: [80, 20, 100] },
+{ name: 'A secondhand chair', text: 'It goes up. It mostly goes down.', done: 'It squeaks, but it’s yours.', cost: 150, at: [46, 8, 50] },
+];
+const STEPS = {
+fix: ['Five hundred dollars', 'It will go fast. Start wherever you like.'],
+fixed: ['That was all of it', 'It’s a practice again. The jar stays, for whatever comes next.'],
+hang: ['One more thing', 'Timmy carried his diploma all the way here. Hang it anywhere you like. Everything you own can be moved, any time.'],
+sign: ['Ready?', 'Nobody comes in while the sign says Closed. Turn it, and you’re a dentist.'],
+marlo: ['Your first patient', 'Marlo keeps the lighthouse, and he’s holding his jaw. Patients come with questions. Your answers are how you treat them.'],
+asks: 'Pick an answer, then say how sure you are.',
+paid: ['The first dollars', 'Marlo put them in the jar on his way out. These are yours to spend.'],
+lamp: ['The old headlamp', 'It lit up by itself. Marlo has a gum pocket 7 mm deep, and something grumpy has moved into it. Take the lamp, and Timmy can go down and see.'],
+day: ['So that’s the job', 'Every day has the same three things in it. Do them in any order, as often as you like.'],
+};
+const SAY = {
+rosa: 'There you are. I never left, you know. It’s my own broom.',
+day: ({ money, next, can }) => [['Go down at night.', 'It pays the most, and Marlo’s pocket heals a little every time.'], ['See a patient.', 'Two come in every day. Each right answer pays.'], ['Build.', can ? `You have $${money}. That’s enough for your first new room.` : `You have $${money}. The first new room is $${next}, and the catalog has smaller things.`]],
+};
+module.exports = { FIX, STEPS, SAY };
+});
+/* ---- ui/opening.js ---- */
+def("ui/opening.js", function(module, require){
+'use strict';
+const { esc } = require("ui/kit.js"), HELP = require("data/help.js"), { film: FILM, BEATS, SHEET } = require("world/film.js"), queue = require("learn/queue.js"), cases = require("learn/cases.js"), { STEPS, FIX, SAY } = require("data/firstday.js"), { ROOM } = require("world/plan.js"), ROOMS = require("data/rooms.js"), { REGULARS } = require("data/town.js"), { unitsOf } = require("data/regions.js");
+const SCENES = [...new Set(BEATS.map(b => b.s))], LAST = BEATS.length - 1, EVENING = { winter: 16.4, spring: 18.7, summer: 19.3, fall: 17.6 };
+const EDGE = c => `3px 0 0 ${c},-3px 0 0 ${c},0 -3px 0 ${c},3px 3px 0 ${c},-3px 3px 0 ${c},3px 6px 0 ${c},-3px 6px 0 ${c},0 9px 0 ${c},3px 9px 0 ${c},-3px 9px 0 ${c}`;
+const CSS = `
+.dp-game #dp-open{position:absolute;inset:0;z-index:5;pointer-events:none}.dp-game #dp-open>*{pointer-events:auto}
+.dp-game.dp-intro #dp-tools{top:13px!important;right:13px!important;left:auto!important;bottom:auto!important}.dp-game.dp-film1 #dp-helpBtn{display:none}
+.dp-game .dp-name{position:absolute;left:0;right:0;top:clamp(20px,7.5vh,84px);margin:0;text-align:center;font:400 clamp(76px,15vmin,150px)/.78 var(--pix);letter-spacing:1px;color:#fff7e2;pointer-events:none!important;text-shadow:0 3px 0 #ead9cc,0 6px 0 #c9a6b8,${EDGE('#48243a')},0 14px 0 #cd6777,4px 12px 0 #cd6777,-4px 12px 0 #cd6777}
+.dp-game .dp-name span{display:inline-block}.dp-game .dp-name span+span{color:#ffd977;text-shadow:0 3px 0 #ee9238,0 6px 0 #c2632f,${EDGE('#48243a')},0 14px 0 #cd6777,4px 12px 0 #cd6777,-4px 12px 0 #cd6777}
+.dp-game .dp-first{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(440px,100%);padding:0 17px clamp(18px,5vh,46px);display:grid;gap:14px}
+.dp-game .dp-first p{padding:9px 13px 11px;background:var(--dark);color:#fff7e6;text-align:center;font:400 23px/1.15 var(--pix)}
+.dp-game .dp-first .dp-go{min-height:58px;font-size:31px}.dp-game .dp-first .dp-lock{font-size:25px;--c:var(--dark)}.dp-game .dp-first .dp-lock:not(.dp-sure){background:var(--paper);color:var(--plum);border-color:var(--line)}
+.dp-game .dp-first>div{display:grid;grid-template-columns:1fr 1fr;gap:16px}.dp-game .dp-first>div>:only-child{grid-column:1/-1}
+.dp-game .dp-reel{position:absolute;inset:0;cursor:pointer}
+.dp-game .dp-band{position:absolute;left:0;right:0;bottom:0;height:var(--band);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;padding:10px max(16px,calc(50vw - 470px)) 14px;background:#170c22;box-shadow:0 -3px 0 #48243a,0 -6px 0 #170c22;color:#fff7e6}
+.dp-game .dp-band p{font:400 31px/1.06 var(--pix);text-wrap:balance}.dp-game .dp-band p b{display:block;margin-bottom:4px;font:400 22px/1 var(--pix);color:var(--amber)}.dp-game .dp-band p.dp-told{color:#f3d9c0}
+.dp-game .dp-band p:not(:empty){animation:dp-line .24s steps(4)}@keyframes dp-line{0%{transform:translateY(9px);opacity:0}}
+.dp-game .dp-band div{display:flex;gap:12px}.dp-game .dp-band button{min-width:48px;height:48px;padding:0 15px 4px;background:#3a2350;color:#fff7e6;font:400 25px/1 var(--pix);box-shadow:-3px 0 0 #0d0615,3px 0 0 #0d0615,0 -3px 0 #0d0615,0 3px 0 #0d0615}
+.dp-game .dp-band #dp-on{color:var(--amber);animation:dp-nudge 1.2s steps(2) infinite}
+.dp-game .dp-dip{position:absolute;inset:0;background:#0d0615;pointer-events:none!important;opacity:0;animation:dp-dip .7s linear}@keyframes dp-dip{0%,20%{opacity:1}100%{opacity:0}}
+@media(max-aspect-ratio:1/1){.dp-game .dp-band{grid-template-columns:1fr;grid-template-rows:1fr auto;padding:12px 16px 14px}.dp-game .dp-band p{font-size:29px}.dp-game .dp-band div{justify-content:space-between}}
+@media(max-width:379px){.dp-game .dp-band p{font-size:25px}.dp-game .dp-band{padding:10px 13px 12px}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.dp-game .dp-name{top:14px;font-size:66px}.dp-game .dp-band p{font-size:25px}.dp-game .dp-band p b{font-size:19px;margin-bottom:1px}.dp-game .dp-first{width:min(700px,calc(100% - 24px));grid-auto-flow:column;grid-auto-columns:1fr;align-items:end;padding-bottom:16px}.dp-game .dp-first p{grid-column:1/-1;grid-row:1;font-size:21px}.dp-game .dp-first .dp-go{min-height:52px;font-size:26px}.dp-game .dp-first .dp-lock{font-size:22px}}
+.dp-game .dp-hot1{position:absolute;left:0;top:0;min-width:64px;min-height:60px;padding:6px 8px;display:grid;justify-items:center;align-content:end;gap:2px;background:none;color:#fff7e6;font:400 23px/1 var(--pix)!important}
+.dp-game .dp-hot1 span{padding:3px 9px 5px;background:var(--dark)}.dp-game .dp-hot1::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:150px;height:150px;margin:-82px 0 0 -75px;background:radial-gradient(circle,rgba(255,214,120,.85),rgba(255,190,90,.34) 42%,transparent 68%);animation:dp-glow 1.5s ease-in-out infinite}
+@keyframes dp-glow{50%{transform:scale(.72);opacity:.62}}.dp-game .dp-hot1 img{height:62px}
+.dp-game .dp-sign{display:block;padding:8px 13px 10px;background:#b2303f;color:#fff7e6;font:400 31px/1 var(--pix);border:4px solid;border-color:#f4c98a #b47953 #6d3a45 #d79d6d;box-shadow:-3px 0 0 var(--dark),3px 0 0 var(--dark),0 -3px 0 var(--dark),0 3px 0 var(--dark)}.dp-game .dp-sign.dp-yes{background:var(--teal);animation:dp-turn .4s steps(6)}@keyframes dp-turn{0%{transform:scaleX(1)}50%{transform:scaleX(0)}}
+.dp-game .dp-jar{display:flex;align-items:center;gap:14px}.dp-game .dp-jar img{width:64px;height:76px;object-fit:contain}.dp-game .dp-jar strong{margin-left:auto;font:400 46px/1 var(--pix);color:var(--teal)}.dp-game .dp-jar strong.dp-out{color:var(--coral)}
+.dp-game .dp-fix{grid-template-columns:1fr auto!important;padding:9px 13px 11px!important}.dp-game .dp-fix:disabled{opacity:1}.dp-game .dp-fix:disabled .dp-price{color:var(--teal);font-size:24px}
+.dp-game .dp-know{justify-self:center;font-size:15px}.dp-game .dp-foot.dp-solo{padding-top:2px}
+.dp-game[data-phase=opening] #dp-panel{max-height:62%}@media(min-aspect-ratio:1/1){.dp-game[data-phase=opening] #dp-panel{max-height:none}}
+.dp-game #dp-home button.dp-lit{outline:4px solid var(--amber);outline-offset:4px;animation:dp-nudge 1s steps(2) infinite}`;
+module.exports = function opening(g) {
+const { page, save, sync, sound, world: W, engine, day, things } = g, { el, $ } = page, style = document.createElement('style'), box = document.createElement('section');
+style.textContent = CSS; el.append(style); box.id = 'dp-open'; box.setAttribute('aria-label', 'Deep Pocket'); el.insertBefore(box, $('tools'));
+$('how').innerHTML = HELP.map(([b, t]) => `<li><b>${b}</b>${t[0] === ',' ? '' : ' '}${t}</li>`).join('');
+let on = null, film = null, beat = 0, turn = 0, then = null, seen1 = false, hot = null, ready = false;
+const far = () => save.far('open'), mark = n => { if (n > far()) { save.mark('open', n); sync.soon(); } }, wait = (ms, f) => { const n = turn; W.wait(ms).then(() => { if (n === turn && el.isConnected) f(); }); }, any = () => save.fights || save.cases || save.rooms.length || far() > 35, still = W.calm;
+const btn = (id, cls, t) => `<button type="button" class="${cls}" id="dp-${id}">${t}</button>`, tap = (id, f) => { $(id).onclick = e => { e.stopPropagation(); sound.start(); f(); }; };
+function set(mode, html = '') { on = mode; turn++; hot = null; box.innerHTML = html; el.classList.toggle('dp-intro', mode === 'title' || mode === 'film'); el.classList.toggle('dp-film1', mode === 'film'); if (mode) g.to('opening'); if (mode !== 'step') $('panel').hidden = true; page.layout(); }
+const fetched = () => W.sheet('opening', SHEET).then(() => { ready = true; }), reel = () => { film = W.film(FILM); W.free({ x: 0, y: 0, w: el.clientWidth, h: el.clientHeight }); }, dip = () => { box.querySelectorAll('.dp-dip').forEach(x => x.remove()); if (!still) { const d = document.createElement('i'); d.className = 'dp-dip'; box.append(d); } };
+async function title() {
+const begun = far() >= 1, mine = any() || begun; if (!mine) { try { await fetched(); } catch (e) { /* the practice as it was, then */ } } if (!el.isConnected || on && on !== 'title') return;
+if (any() || far() > 34) { g.stand(); W.wide(true); } else if (begun || !ready) { enter(); W.wide(true); } else { if (!film) reel(); film.go(-1); }
+set('title', '<h1 class="dp-name"><span>Deep</span> <span>Pocket</span></h1><nav class="dp-first" aria-label="Deep Pocket"></nav>'); sound.song('theme'); menu(); page.say('Deep Pocket');
+}
+const nav = html => { box.querySelector('.dp-first').innerHTML = html; if (film && W.film0) film.low = box.querySelector('.dp-first').offsetHeight * .55; const b = box.querySelector('.dp-first button'); if (b) b.focus({ preventScroll: true }); };
+function menu() {
+const mine = any() || far() >= 1, some = mine || far() > 0;
+nav(some ? btn('continue', 'dp-go', 'Continue') + `<div>${btn('new', 'dp-lock', 'New game')}${mine ? btn('watch', 'dp-lock', 'Watch the opening') : ''}</div>` : btn('new', 'dp-go', 'New game'));
+if (some) tap('continue', () => { sound.play('tap'); ask(carry); }); tap('new', () => { sound.play('tap'); if (some) sure(); else ask(() => play(0, begin)); }); if (mine) tap('watch', () => { sound.play('tap'); ask(watch); });
+}
+function sure() { nav(`<p>${any() || far() >= 1 ? 'A new practice takes the place of this one, with its money and everything in it. Your answers stay.' : 'Start again from the beginning?'}</p>${btn('keep', 'dp-go', 'Keep this one')}${btn('fresh', 'dp-lock', 'Start a new one')}`); tap('keep', () => { sound.play('tap'); menu(); }); tap('fresh', () => { sound.play('lock'); save.erase(); sync.soon(); ask(fresh); }); }
+function ask(f) { if (!sound.here || save.asked) return f(); nav(`<p>This game has music.</p>${btn('loud', 'dp-go', 'Play with sound')}${btn('hush', 'dp-lock', 'Play quietly')}`); for (const [id, yes] of [['loud', true], ['hush', false]]) tap(id, () => { g.hear(yes); sound.play('lock'); f(); }); }
+const fresh = () => { g.inside(false); play(0, begin); };
+function carry() {
+sound.play('door'); if (far() > 0 && far() < 1) return play(BEATS.findIndex(b => b.s === SCENES[Math.min(SCENES.length, Math.round(far() * 10)) - 1]), begin); if (any()) { mark(36); return off(); } if (save.tonight) return off(); enter(); step();
+}
+function off() { set(null); sound.song(W.sky.part); g.go(); }
+async function play(from, done, again) {
+set('film', `<div class="dp-reel" id="dp-reel"></div><div class="dp-band"><p id="dp-line"></p><div>${btn('skip', '', 'Skip')}<button type="button" id="dp-on" aria-label="Go on">▸</button></div></div>`); then = done; seen1 = !!again;
+if (!ready) { try { await fetched(); } catch (e) { return done(); } if (on !== 'film' || !el.isConnected) return; } if (!W.film0) reel(); size(); tap('reel', next); tap('on', next); tap('skip', skip); $('on').focus({ preventScroll: true }); sound.air(null); show(from, true);
+}
+function size() { const w = el.clientWidth, h = el.clientHeight, tall = h > w, b = tall ? w < 380 ? 176 : 172 : h < 500 ? 84 : 118; el.style.setProperty('--band', b + 'px'); if (film) film.low = b; }
+function show(i, cut) {
+const b = BEATS[i]; turn++; if (cut || BEATS[beat].s !== b.s) { dip(); if (!seen1) mark((SCENES.indexOf(b.s) + 1) / 10); } beat = i; film.go(i);
+const p = $('line'), q = p.cloneNode(); q.className = b.who ? '' : 'dp-told'; q.innerHTML = b.say ? `${b.who ? `<b>${esc(b.who)}</b>` : ''}${esc(b.say)}` : ''; p.replaceWith(q); page.say([b.alt, b.who && b.say ? `${b.who}: ${b.say}` : b.say].filter(Boolean).join(' '));
+sound.song(['ferry', 'door'].includes(b.s) ? 'night' : 'theme'); sound.asking(!!b.quiet); for (const [at, name, k] of b.fx || []) wait(at * 1000, () => sound.play(name, k)); wait(b.ms, next);
+}
+function next() { if (on !== 'film') return; if (beat < LAST) show(beat + 1); else over(); }
+function skip() { if (on !== 'film') return; sound.play('tap'); if (beat < LAST) { show(LAST, true); turn++; wait(1900, over); } else over(); }
+function over() { turn++; sound.asking(false); if (!seen1) mark(1); const f = then; then = null; f(); }
+function watch() { play(0, () => { set(null); film = null; g.inside(false); g.home(); }, true); }
+const fixed = () => far() > 31 ? 31 : Math.max(0, Math.floor(far()) - 1), left = () => FIX.reduce((n, f, i) => fixed() >> i & 1 ? n : n + f.cost, 0);
+function rooms() { const off = i => !(fixed() >> i & 1), both = [off(1) && 1, off(2) && 2, off(0) && 3, off(2) && 4, off(3) && 9].filter(Boolean); W.wreck(fixed() === 31 ? {} : { op: off(4) ? [0, ...both] : both, wait: off(2) ? [0, ...both] : both }, true); }
+const floor = more => ({ waiting: [], chair: null, staff: far() > 33 ? ['rosa'] : [], regulars: [], ...more });
+function enter() { film = null; g.inside(true); W.wide(false); W.scene('practice'); rooms(); W.showRooms(save.levels, floor()); W.people().then(() => { if (el.isConnected) things.refresh(); }, () => { /* without the small things, then */ }); sound.air('practice'); sound.song(W.sky.part); }
+function begin() { if (save.fights) { set(null); return g.go(); } enter(); step(); }
+const sheet = (html, foot, label, know = true) => { page.sheet(`<div class="dp-body">${html}</div><div class="dp-foot ${foot ? '' : 'dp-solo'}">${foot}${know ? btn('know', 'dp-plain dp-know', 'I know how this works') : ''}</div>`, label); if (know) tap('know', knows); }, words = s => `<h2>${esc(s[0])}</h2><p class="dp-lead">${esc(s[1])}</p>`;
+function step() { const a = far(); set('step'); (a < 32 ? repairs : a < 33 ? diploma : a < 34 ? sign : a < 35 ? marlo : evening)(); }
+function knows() { sound.play('tap'); mark(35); enter(); step(); }
+const jar = n => { const f = n > 330 ? 0 : n > 160 ? 1 : n > 0 ? 2 : 3, s = ready && W.sprite('jar') && W.still('jar', f, { amb: .5 }); return `<div class="dp-jar">${s ? `<img src="${s}" alt="">` : ''}<h2>${n ? STEPS.fix[0] : STEPS.fixed[0]}</h2><strong class="${n ? '' : 'dp-out'}">$${n}</strong></div>`; };
+function repairs(at) {
+const n = left(); if (!n) { mark(32); rooms(); }
+sheet(`${jar(n)}<p class="dp-lead">${n ? STEPS.fix[1] : STEPS.fixed[1]}</p>${n ? `<div class="dp-cards3">${FIX.map((f, i) => { const ok = fixed() >> i & 1; return `<button type="button" class="dp-big dp-fix ${ok ? 'dp-built' : ''}" data-fix="${i}" ${ok ? 'disabled' : ''}><div><b>${esc(f.name)}</b><span>${esc(ok ? f.done : f.text)}</span></div><div class="dp-price">${ok ? 'Fixed' : '$' + f.cost}</div></button>`; }).join('')}</div>` : ''}`, n ? '' : btn('next', 'dp-go', 'Hang up the diploma'), 'The repairs');
+el.querySelectorAll('[data-fix]').forEach(b => { b.onclick = () => fix(+b.dataset.fix); }); if (!n) { tap('next', () => { sound.play('page'); step(); }); $('next').focus({ preventScroll: true }); } else if (at !== undefined) { const b = el.querySelector('[data-fix]:not(:disabled)'); if (b) b.focus({ preventScroll: true }); }
+}
+function fix(i) {
+if (on !== 'step' || fixed() >> i & 1) return; const scroll = el.querySelector('.dp-body').scrollTop; mark(1 + (fixed() | 1 << i)); const n = left(); sound.play('coin', n > 330 ? 5 : n > 160 ? 3 : n ? 1 : 0); sound.play('hammer', 0, .22); sound.play(n ? 'set' : 'built', 0, .5); rooms(); W.mended(FIX[i].at); repairs(i); el.querySelector('.dp-body').scrollTop = scroll; page.say(`${FIX[i].name}: fixed. $${n} left.`);
+}
+async function diploma() {
+sheet(words(STEPS.hang), btn('next', 'dp-go', 'Hang it up'), 'The diploma'); tap('next', async () => { sound.play('tap'); try { await W.people(); } catch (e) { return hung(); } if (on !== 'step' || g.phase() !== 'opening') return; $('panel').hidden = true; things.take('k-diploma:1'); if (!things.holding) hung(); });
+}
+function hung() { things.leave(); things.refresh(); W.rest(); mark(33); step(); }
+function light(id, html, label, at, f) { const b = document.createElement('button'); b.type = 'button'; b.id = 'dp-' + id; b.className = 'dp-hot1'; b.setAttribute('aria-label', label); b.innerHTML = html; box.append(b); hot = { b, at }; b.onclick = () => { sound.start(); f(b); }; follow(); b.focus({ preventScroll: true }); }
+function follow() { if (!hot) return; const [x, y] = W.onPage(hot.at), { b } = hot, w = b.offsetWidth / 2, h = b.offsetHeight; b.style.transform = `translate(${Math.round(Math.max(8, Math.min(el.clientWidth - 8 - w * 2, x - w)))}px,${Math.round(Math.max(8, y - h))}px)`; }
+function sign() {
+W.closer([60, 6, 200], 1.6); sheet(words(STEPS.sign), '', 'The sign'); light('sign', '<b class="dp-sign">Closed</b>', 'Turn the sign to Open', [68, 26, 224], async b => {
+if (far() > 33) return; mark(34); sound.play('door'); sound.play('built', 0, .3); const s = b.firstChild; s.textContent = 'Open'; s.classList.add('dp-yes'); b.setAttribute('aria-label', 'Open'); page.say('The sign says Open.'); $('panel').hidden = true; page.layout(); const n = turn; await W.wait(900); if (n !== turn) return; hot = null; b.remove();
+W.showRooms(save.levels, floor(), true); W.closer([34, 10, 188], 2); await W.wait(500); if (n !== turn) return; await page.bubble(() => W.over('rosa'), SAY.rosa, 3400); if (n === turn) step(); });
+}
+const asks = () => { const c = g.context(), own = [...unitsOf('gumwood'), 'endo', 'oper'], short = q => [q.stem, ...q.choices].join('').length < 420, ok = c.bank.list.filter(q => own.includes(q.lec) && q.diff === 1 && q.cog === 1 && !q.case && !q.box && !q.img && !q.fig && !q.stim && short(q)), new1 = ok.filter(q => c.last(q.id) === null), l = new1.length ? new1 : ok; if (l.length) return l[Math.floor(Math.random() * l.length)].id; const q = queue.next(queue.start(), c); return q && q.q.id; };
+function marlo() {
+day.look(); if (day.busy) return day.carry(); W.closer([46, 10, 178], 1.7); W.showRooms(save.levels, floor({ waiting: [{ id: null, n: REGULARS.marlo.n, look: REGULARS.marlo.map }] }), true); sound.play('door', 0, .2);
+sheet(words(STEPS.marlo), btn('next', 'dp-go', 'Ask him in'), 'Marlo'); $('next').focus({ preventScroll: true }); tap('next', () => { const id = asks(); if (!id) { mark(35); return step(); } sound.play('tap'); W.rest(); day.seat(cases.visit(null, { seed: 'marlo', name: 'Marlo' }, [id])); });
+}
+function paid() { if (!save.money) save.earn(20); mark(35); set('step'); W.showRooms(save.levels, floor(), true); sound.play('coin', 4); sound.play('coin', 6, .22); sheet(`<div class="dp-jar"><h2>${esc(STEPS.paid[0])}</h2><strong>$${save.money}</strong></div><p class="dp-lead">${esc(STEPS.paid[1])}</p>`, btn('next', 'dp-go', 'Carry on'), 'The first dollars', false); tap('next', () => { sound.play('page'); step(); }); $('next').focus({ preventScroll: true }); }
+function evening() {
+if (W.sky.part === 'morning') g.hour({ hour: EVENING[W.sky.s.name] }); sound.song('evening'); W.closer([40, 14, 60], 1.7); sheet(words(STEPS.lamp), btn('around', 'dp-plain', 'Look around first'), 'The headlamp', false); tap('around', () => { sound.play('tap'); set(null); g.hour(null); W.wreck({}); g.inside(false); g.home(); });
+const s = ready && W.sprite('hlamp') && W.still('hlamp', 1, { amb: .9 }); sound.play('light', 0, .5); light('lamp', `${s ? `<img src="${s}" alt="">` : ''}<span>The headlamp</span>`, 'Take the headlamp, and go down', [20, 30, 40], () => { sound.play('light'); down(); });
+}
+function down() { set(null); g.to('title'); g.begin(g.plan(), {}); g.hour(null); W.wreck({}); }
+function days() {
+if (far() > 35 || !save.fights || on) return; set('step'); const next = Object.keys(ROOMS).map(k => save.next(k)).filter(Boolean).reduce((a, x) => Math.min(a, x.cost), Infinity), can = save.money >= next;
+sheet(`<h2>${esc(STEPS.day[0])}</h2><p class="dp-lead">${esc(STEPS.day[1])}</p><ul class="dp-day">${SAY.day({ money: save.money, next, can }).map(([b, t]) => `<li><b>${esc(b)}</b> ${esc(t)}</li>`).join('')}</ul>`, btn('next', 'dp-go', 'Got it'), 'Your days', false); $('next').focus({ preventScroll: true });
+tap('next', () => { sound.play('tap'); mark(36); set(null); g.home(); const b = $('build'); if (b) { b.classList.add('dp-lit'); b.addEventListener('click', () => b.classList.remove('dp-lit')); } });
+}
+W.tick(() => { follow(); if (on === 'step' && g.phase() === 'place' && !things.holding) hung(); });
+addEventListener('resize', () => { if (on === 'film') size(); });
+return {
+title, watch, fresh: () => { set('title', '<nav class="dp-first"></nav>'); fresh(); }, get on() { return on; }, get beat() { return on === 'film' ? beat : null; }, get film() { return film; }, skip,
+again() { if (on === 'title') title(); },
+at(p) {
+if (on === 'step' && p === 'waiting') { paid(); return true; } if (on === 'step' && p === 'home') { hung(); return true; }
+if (on === 'step' && p === 'chart') { const t = el.querySelector('#dp-panel .dp-pat p'); if (t) t.textContent = STEPS.asks; } if (!on && p === 'home') Promise.resolve().then(days); return false;
+},
+key(k) { if (on === 'film') { if (k === 'escape') skip(); else if (['enter', ' ', 'arrowright'].includes(k)) next(); else return false; return true; } return false; },
+};
+};
+});
 /* ---- open.js ---- */
 def("open.js", function(module, require){
 'use strict';
-const { film, BEATS } = require("world/film.js");
-module.exports = { film, BEATS };
+const { film, BEATS } = require("world/film.js"), opening = require("ui/opening.js");
+module.exports = { film, BEATS, opening };
 });
 window.BoardsPocketOpen = require("open.js");
 })();

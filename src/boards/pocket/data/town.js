@@ -16,7 +16,7 @@ const STAFF = {
   wes: { build: 'fade', n: 'folk0', map: look(54, 47, 5, 56) },
 };
 const REGULARS = {
-  marlo: { name: 'Marlo', about: 'Keeps the lighthouse. Counts everything.', room: 'hygiene', own: 'marlo', build: 'beard', n: 'folk0', map: look(54, 8, 30, 9) },
+  marlo: { name: 'Marlo', about: 'Keeps the lighthouse. Counts everything.', room: 'hygiene', thanks: 'Huh. First time it’s been quiet since Tuesday. I counted.', later: 'It can wait. I’m good at waiting. I run a lighthouse.', own: 'marlo', build: 'beard', n: 'folk0', map: look(54, 8, 30, 9) },
   dot: { name: 'Dot', about: 'The baker. Has an opinion about everyone.', room: 'break', build: 'bun', n: 'folk1', map: look(46, 49, 4, 21) },
   juno: { name: 'Captain Juno', about: 'Runs the ferry on no sleep at all.', room: 'op2', build: 'short', n: 'folk0', map: look(55, 9, 28, 9) },
   gus: { name: 'Gus', about: 'Mends clocks. Yawns a lot.', room: 'lab', build: 'balding', n: 'folk0', map: look(46, 38, 43, 20) },

@@ -2,20 +2,6 @@
    sheet, the numbers that fly, and where the free part of the screen is. It draws what it's told and knows no rules. */
 'use strict';
 const { esc, icon, pic, count } = require('./kit.js'), WORDS = require('../data/words.js');
-const HELP = [
-  ['Answer a question', 'to start each turn. Right gives 3 energy. Wrong gives 1.'],
-  ['Say how sure you are.', 'Sure and right heals 8 and charges your next instrument: it does double. Sure and wrong leaves you exposed: its next attack does double.'],
-  ['Spend energy on instruments', ', then end your turn. The bubble over a germ’s head shows what it does next. With more than one germ, tap the one you mean.'],
-  ['Answer several right in a row', 'and every hit gets stronger, up to 4 more.'],
-  ['What you miss comes back', 'a few questions later. Get it right that time for 4 energy and a charged instrument.'],
-  ['Don’t dawdle.', 'After seven turns the germs get angrier every turn.'],
-  ['By day, patients come in.', 'Read the box, answer all their questions, then go over them together. $25 for each one right, and $60 more when most of them are.'],
-  ['Look around your practice.', 'Drag to move. Pinch, scroll or tap + and − to come closer or see all the way to the harbor. Tap a room to open it. It has the same season and time of day as you do.'],
-  ['Put things where you like.', 'The button with the plant lists what’s yours. Build has a catalog of 120 more. Tap one to pick it up, drag it or tap a square, turn it, and put it down.'],
-  ['Every room can be made better,', 'twice. Tap Build to see what each one does.'],
-  ['Read the paper.', 'The Harbor Molar is on the waiting-room table, and there’s a new one after every night.'],
-  ['Say hello.', 'Tap anyone you know in the practice, or Floss. Hire people under Build. Each one helps at night too.'],
-];
 const SHELL = `
 <canvas id="dp-view" aria-hidden="true"></canvas>
 <header id="dp-hud" hidden>
@@ -40,7 +26,7 @@ const SHELL = `
 <div id="dp-tools"><button id="dp-bagBtn" type="button" aria-label="Your bag" hidden>${icon('bag')}</button><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-helpBtn" type="button" aria-label="How to play">?</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('close')}</button></div>
 <div id="dp-look" role="group" aria-label="Look around">${[['closer', 'Closer'], ['further', 'Further away'], ['pot', 'Move your things'], ['house', 'Back to how it was']].map(([k, t]) => `<button type="button" id="dp-look-${k}" aria-label="${t}">${icon(k)}</button>`).join('')}</div>
 <dialog id="dp-help" aria-labelledby="dp-helpH"><h2 id="dp-helpH">How to play</h2>
-  <ul>${HELP.map(([b, t]) => `<li><b>${b}</b>${t[0] === ',' ? '' : ' '}${t}</li>`).join('')}</ul>
+  <ul id="dp-how"></ul>
   <h3>Eight words</h3><dl>${Object.entries(WORDS).map(([w, t]) => `<div><dt>${w}</dt><dd>${t}</dd></div>`).join('')}</dl>
   <div id="dp-mix" hidden><h3>Sound</h3>${[['music', 'Music'], ['effects', 'Effects']].map(([k, t]) => `<label class="dp-vol"><span>${t}</span><input type="range" id="dp-${k}" min="0" max="100" step="5"></label>`).join('')}<p id="dp-doing"></p></div>
   <p class="dp-keys">Keys: 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 8 play an instrument, left and right pick a germ, E end turn, B the patient box, arrows look around the practice, + and − come closer and go further, 0 goes back. With something in your hand: arrows move it, R turns it, Enter puts it down, Delete puts it in the box, Escape puts it back.</p>

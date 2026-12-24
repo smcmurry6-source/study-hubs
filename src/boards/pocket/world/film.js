@@ -10,8 +10,8 @@ const ease = (a, b, t, e = 'io') => EASE[e](clamp((t - a) / (b - a), 0, 1)), rnd
 const T = { stand: 0, blink: 1, walk: 2, reach: 6, pull: 7, got: 8, glad: 9, tired: 10, up: 11, bent: 12, back: 13 }, G = { stand: 0, blink: 1, walk: 2, trip: 6, fly: 7, down: 8, got: 9, glad: 10, wave: 11, read: 12 };
 const LEAF = { winter: M.SNOW, spring: 81, summer: 92, fall: 88 }, WARM = [1.35, 1.04, .7], MOON = [.6, .82, 1.4], NIGHTFALL = [[.2, .17, .36], [.06, .06, .17]];
 
-module.exports = { BEATS, film: w => {
-  const { V, calm } = w, E = w.E; E.add('opening', SHEET); let set = 'street', beat = -1, since = 0, low = 0, still = false;
+module.exports = { BEATS, SHEET, film: w => {
+  const { V, calm } = w, E = w.E; let set = 'street', beat = -1, since = 0, low = 0, still = false;
   /* what the season brings to the crossing and the street: whatever is out there now, or else what it's known for */
   const sky = () => { const k = w.sky(), n = k.s.name, wet = k.wet; return { n, snow: Math.max(wet.snow, n === 'winter' ? .4 : 0), rain: wet.snow > .1 ? 0 : Math.max(wet.rain, n === 'spring' ? .3 : 0), fog: Math.max(wet.fog, n === 'fall' ? .5 : 0), clear: n === 'summer' && wet.rain < .1 && wet.fog < .2 }; };
   const X = (x, p = 1) => V.ax + x - V.x * p + V.jx, Y = (y, p = 1) => V.ay - y + V.y * p + V.jy;
@@ -54,7 +54,7 @@ module.exports = { BEATS, film: w => {
 
   /* ---------- what happens, a picture for each: { cam: [x, middle, how tall], env } ---------- */
   const SETS = {
-    street(t) { const s = sky(); street(s, true); put('fdoor', 0, 34, 4, 14); falling(s); if (s.clear) stars(.5); const dusk = { ...NIGHT, amb: [.27, .1, 0, 0], moon: [.62, .4, .55, .36], moonC: [1.5, .92, .66, 1], fogC: [.5, .3, .4, 1], fog: [-60, 520, .5, 0], bg0: [.93, .55, .46], bg1: [.3, .22, .47], vig: .34 }; return { cam: [lerp(-26, 6, still ? 1 : ease(0, 14, t)), 62, 214], env: dusk }; },
+    street(t) { const s = sky(); street(s, true); put('fdoor', 0, 34, 4, 14); falling(s); if (s.clear) stars(.5); const dusk = { ...NIGHT, amb: [.27, .1, 0, 0], moon: [.62, .4, .55, .36], moonC: [1.5, .92, .66, 1], fogC: [.5, .3, .4, 1], fog: [-60, 520, .5, 0], bg0: [.93, .55, .46], bg1: [.3, .22, .47], vig: .34 }; return { cam: [lerp(-26, 6, still ? 1 : ease(0, 14, t)), 74, 236], env: dusk }; },
     hall(t, i) {
       let cam = [0, 60, 212], dean = 0, who = 40; hall(1);
       if (i === 0) { cam = [lerp(0, 14, ease(0, 2.6, t)), lerp(78, 58, ease(0, 2.6, t)), lerp(150, 206, ease(0, 2.6, t))]; dean = Math.floor(now() * 3) % 2 && !still ? 1 : 0; rows(false, 0); }

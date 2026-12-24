@@ -9,7 +9,7 @@ module.exports = function clinic(w) {
   const R2 = Math.SQRT1_2, iso = (x, y, z) => [(x - z) * R2, (x + z) * R2 * .5 - y * .866, (x + z) * R2 * .866 + y * .5];
   w.someone = () => LOOK(); const Y = outside(w);
   /* levels: { id: 1 to 3 }, the rooms that stand. rising: the one being built, or made better. wrecked: what's still wrong with the two you start with */
-  let who = {}, levels = {}, folks = [], friends = [], rising = null, wrecked = {}, zap = 0, zapAt = [0, 0, 0]; const IDS = Object.keys(ROOM), has = id => !!levels[id], busy = {};
+  let who = {}, levels = {}, folks = [], friends = [], rising = null, wrecked = {}, alone = false, zap = 0, zapAt = [0, 0, 0]; const IDS = Object.keys(ROOM), has = id => !!levels[id], busy = {};
   /* what a room is done up in, as swaps for its picture: { paper: 'waves', floor: 'deck' } */
   const skin = id => { const on = wears[id], at = ROOM[id].skin; if (!on || !at) return []; const [p, f] = [at[0] && on.paper && w.E.tile('d_' + on.paper), at[1] && on.floor && w.E.tile('d_' + on.floor, true)]; return [...(p ? [[M[at[0]], p]] : []), ...(f ? [[M[at[1]], f], [M.TILE, f]] : [])]; };
   /* a room's picture: [sprite, frame], or null while the sheet it's on is still coming */
@@ -78,7 +78,7 @@ module.exports = function clinic(w) {
   const land = id => { popped = { id, t: w.time }; };
 
   /* everyone who's only here to be here: patients on their way through, who works in each room, and the germs in the terrarium */
-  function crowd() { known.set(who); for (const f of folks) f.dead = true; for (const k in busy) busy[k] = null; SEATS.forEach(s => { if (!guests.includes(s.by)) s.by = null; }); folks = []; if (!guests.includes(PT.busy)) PT.busy = null; const n = 2 + Math.min(7, IDS.filter(id => !ROOM[id].more && has(id)).length); for (let i = 0; i < n; i++) { const f = { n: 'folk' + i % 3, look: LOOK(), v: rand(28, 36), x: DOOR, z: STREET, y: 0, set: 'idle', dir: 0, on: false, p: rand(0, 6) }; folks.push(f); later(() => { if (!f.dead) visit(f); }, i * 2300 / w.pace); } // someone is already here
+  function crowd() { known.set(who); for (const f of folks) f.dead = true; for (const k in busy) busy[k] = null; SEATS.forEach(s => { if (!guests.includes(s.by)) s.by = null; }); folks = []; if (!guests.includes(PT.busy)) PT.busy = null; const n = alone ? 0 : 2 + Math.min(7, IDS.filter(id => !ROOM[id].more && has(id)).length); for (let i = 0; i < n; i++) { const f = { n: 'folk' + i % 3, look: LOOK(), v: rand(28, 36), x: DOOR, z: STREET, y: 0, set: 'idle', dir: 0, on: false, p: rand(0, 6) }; folks.push(f); later(() => { if (!f.dead) visit(f); }, i * 2300 / w.pace); } // someone is already here
     for (const id of IDS) for (const [n, x, z, set, dir, c] of has(id) && !known.posted(id) && ROOM[id].staff || []) folks.push({ n, look: c ? SCRUB(c) : LOOK(), x: ROOM[id].x + x, z: ROOM[id].z + z, y: 0, set, dir, on: true, room: id, p: rand(0, 6), v: 26 }); }
   /* where the germs who made friends live, and which: theirs is the color they had in the burrow */
   const HOMES = [[45, 33], [14, 70], [91, 36], [92, 69], [55, 55], [98, 101]], tint = id => { const m = looks.of(id).map; return !m || m[0][0] === M.SLIME ? m : [[M.SLIME, m[0][1]], [M.BELLY, 74], [M.SPOT, 9]]; };
@@ -91,12 +91,12 @@ module.exports = function clinic(w) {
     const lamps = [], soft = warmth / (1 + .04 * IDS.filter(has).length);      // next door's light comes over the low walls, so a full house needs less of it in each room
     for (const id of IDS) {
       const r = ROOM[id], up = rising && rising.id === id ? rising : null, a = has(id) || up ? art(id, up ? up.to : levels[id]) : null, p = P(r.x, 0, r.z), pic = (n, f, o, z = 0) => w.E.spr(n, f, p[0], p[1], p[2] + z, o); if (p[0] < -95 || p[0] > w.E.vw + 95 || p[1] < -110 || p[1] > w.E.vh + 90) continue;
-      if (wrecked[id]) { [0, ...wrecked[id]].forEach(k => pic('wreck', (id === 'op' ? 0 : 5) + k, { bias: k * .001, map: green })); continue; }
+      const off = wrecked[id]; if (off) { off.forEach(k => k < 9 && pic('wreck', (id === 'op' ? 0 : 5) + k, { bias: k * .001, map: green })); if (off[0] === 0) continue; }
       /* what grows there by itself, until what's put there is up */
       if (!a || up && up.from === 0 && up.k < 1) pic('plot', (r.cell[0] + r.cell[1] * 2) % 4, { map: green, flash: up ? up.dust : 0 }, -3); if (!a) continue;
       if (up && up.from && up.k < 1) { const was = art(id, up.from); if (was) pic(...was, { map: glass, flash: up.flash, bias: shade }, -1); }
       const on = [...skin(id), ...(glass || [])]; pic(...a, up ? { show: up.k, flash: up.flash, free: true, map: on, bias: shade } : { map: id === 'garden' ? green : on, bias: shade }); const k = up ? (up.from ? 1 : up.k * up.k) : 1, l = up ? up.to : levels[id];
-      r.lamps.forEach((b, i) => { if (b[8] && !cold || (b[7] || 1) > l) return; const q = P(r.x + b[0], b[1], r.z + b[2]); lamps.push([i, q[0], q[1], q[2], b[3], b[4] * k * soft * (b[8] ? fk() : 1), b[5], b[6] * k * warmth]); });
+      if (!off || !off.includes(9)) r.lamps.forEach((b, i) => { if (b[8] && !cold || (b[7] || 1) > l) return; const q = P(r.x + b[0], b[1], r.z + b[2]); lamps.push([i, q[0], q[1], q[2], b[3], b[4] * k * soft * (b[8] ? fk() : 1), b[5], b[6] * k * warmth]); });
     }
     for (const t of placed()) { const b = THINGS[t.kind].lamp; if (!b) continue; const [x, y, z] = t.at, s = t.spot.side, q = P(x + (s === 'l' ? 4 : 0), y + b[0], z + (s === 'b' ? 4 : 0)); lamps.push([9, q[0], q[1], q[2], b[1], b[2] * soft, b[3], b[4] * warmth]); }
     /* the one each room can't do without comes first: there's a most the picture can hold */
@@ -147,14 +147,15 @@ module.exports = function clinic(w) {
     tween(from ? 620 : 1050, k => { R.k = k; for (let i = 0; i < (calm ? 0 : 2); i++) { const p = at(rand(0, SIZE), k * 46, rand(0, SIZE)); bit({ k: 2, x: p[0], y: p[1], vy: 20, s: rand(3, 6), s1: .5, life: .5, c: pick(C.spark), add: true, z: 500 }); } }, 'lin'); for (let i = 0; i < (from ? 2 : 4); i++) { onSlam(q++); shake(2.5); const p = at(rand(4, 108), 0, SIZE); puffs(p[0], p[1], 6, { c: C.snow, w: 16, z: 500, s: 4, s1: 8 }); await wait(250); }
     await wait(from ? 130 : 60); levels[id] = to; R.k = 1; R.flash = .8; tween(320, k => { R.flash = .8 * (1 - k); }); await wait(330); if (rising === R) rising = null; onSlam(q); shake(6); w.flash = .2; w.flashC = [1, .95, .75]; const m = at(56, 20, 56); ring(m[0], m[1], C.gold, 116, .6, 600); burst(m[0], m[1], 46, { k: 2, c: C.spark, v: 150, up: 70, g: 110, s: 6, s1: .6, life: 1.1, add: true, floor: null, z: 600, w: 30, h: 14 }); crowd(); later(() => { V.close = 0; home(); }, 1150 / w.pace);
   }
-  /* the two rooms you start with, as they were before anyone lifted a finger: { op: [1, 2, 3, 4], wait: [4] }, what still has to come off each one (1 planks, 2 webs,
-     3 the hole in the roof, 4 rubble); [] is the bare room, and one that isn't named is as good as new. For the opening (docs/boards/game/OPENING.md) */
-  const wreck = l => { wrecked = { ...l }; };
+  /* the two rooms you start with, as they were before anyone lifted a finger: { op: [0, 1, 2, 3, 4, 9], wait: [4] }, what still has to come off each one, 0 first (0 it's bare, 1 planks, 2 webs,
+     3 the hole in the roof, 4 rubble, 9 no light); one that isn't named is as good as new. by1: nobody just passes through. For the opening (docs/boards/game/OPENING.md).
+     mended: something was put right there */
+  const wreck = (l, by1) => { wrecked = { ...l }; alone = !!by1; }, mended = at => { const p = iso(...at); shake(4); puffs(p[0], -p[1], 16, { c: C.snow, w: 34, z: 500, s: 4, s1: 12 }); burst(p[0], -p[1], 22, { k: 2, c: C.spark, v: 90, up: 40, g: 110, s: 5, s1: .5, life: .8, add: true, floor: null, z: 600, w: 26, h: 10 }); };
   /* how far the practice reaches, in the picture's own pixels: { x, y, w, h } from the middle of the first room's back corner */
   function reach() { let x0 = 0, x1 = 0, y0 = 0, y1 = 0; for (const id of IDS) if (has(id)) { const r = ROOM[id]; x0 = Math.min(x0, (r.x - r.z - SIZE) * R2); x1 = Math.max(x1, (r.x + SIZE - r.z) * R2); y0 = Math.min(y0, (r.x + r.z) * R2 / 2 - 41); y1 = Math.max(y1, (r.x + r.z + SIZE * 2) * R2 / 2); } return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 }; }
   /* a room as the page shows it: at a level, or (0) the lawn where it would stand */
   function picture(id, l) { const a = l ? art(id, l) : ['plot', 0], [n, f] = a || ['plot', 0], q = w.E.SPR[n].f[f]; return w.E.still(n, f, { crop: [q[4] - 62, q[5] - 28, 124, 104], amb: .24, key: .72 }); }
   /* which room is there: at (x, y) in the scene, from the middle of the view. null: the yard */
   const spot = (x, y) => { const a = x / R2, b = y / R2 * 2, X = (a + b) / 2, Z = (b - a) / 2; return IDS.find(id => { const r = ROOM[id]; return X >= r.x && X < r.x + SIZE && Z >= r.z && Z < r.z + SIZE; }) || null; };
-  return { spot, frame, tint, known, foot: at => iso(...at), dress(o) { wears = o; }, things(list) { put = list.filter(t => t.spot).map(t => ({ ...t, at: footing(t.spot, t.kind) })); }, hold(h) { held = h; }, land, street: () => iso(90, 0, 346), sky: Y.look, showRooms, build, wreck, reach, picture, seat, unseat, out, drawPractice };
+  return { spot, frame, tint, known, foot: at => iso(...at), dress(o) { wears = o; }, things(list) { put = list.filter(t => t.spot).map(t => ({ ...t, at: footing(t.spot, t.kind) })); }, hold(h) { held = h; }, land, street: () => iso(90, 0, 346), sky: Y.look, showRooms, build, wreck, mended, reach, picture, seat, unseat, out, drawPractice };
 };
