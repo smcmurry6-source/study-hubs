@@ -3,6 +3,9 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-24 · DP-09a, the people of Deep Pocket's practice.** Six staff to hire, each at a desk by day and with one thing they do by night; eight regulars, up to three a day; Floss; keepsakes from the boss, the seasons and befriended
+germs. What anyone says is checked against what has happened. The new test found desks and seats whose way in went through furniture. All six staff add 11 points to the win rate at 60% right. The code is within 4 KB of its 180.
+
 **2026-12-24 · DP-09, Deep Pocket's decorations.** A catalog of 120 in ten sets: furniture of any size, rugs that go under it, things for the walls, wallpapers and floors. Its words and pictures are fetched on their own
 (79 KB), so the code grew by 5 KB. The unit tests found two things by filling a finished practice: its walls had almost nowhere for the big wall pieces (they may hang over the room's own pictures now), and a save with everything
 in it was over its limit (raised to what the server takes). The people are DP-09a.

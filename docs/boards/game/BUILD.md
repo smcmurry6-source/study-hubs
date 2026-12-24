@@ -16,7 +16,8 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
    anything left over on the to-do list.
 6. **Once the PR is merged, launch the next brief in a new session** (Sam, 2026-12-23: "Once this session is merged, launch dp-04 in a
    new session"; "Have dp-04 do the same for dp-05 and so on"; "Launch all of the next sessions at high effort level"): `create_session`
-   on this repo, from `claude/boards-hub`, `effort: high`, titled with the brief, with the prompt below. **Launch nothing past a ▲:** tell Sam it is their
+   on this repo, from `claude/boards-hub`, `effort: high`, titled with the brief, with the prompt below, and when Sam's usage window next resets if
+   you know it (NEXT.md, "Checkpoints"). **Launch nothing past a ▲:** tell Sam it is their
    turn, and what to look at; the next brief starts when Sam says go. Nor when the PR couldn't merge.
 
 **Stop for Sam** at the briefs marked ▲. Everything else merges into `claude/boards-hub` when CI is green (Sam's standing OK of 2026-12-09).
@@ -107,11 +108,15 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   `python3 pack.py decor`; its words, numbers and sprite places are `game/decor.json`, fetched with its sheet and not counted in the code. **About 15 KB of the 180 KB for code is left,** for people, helpers, the opening and
   the rest: words belong in a fetched file like that one. `save.goods` is what was bought, `save.wears(part, room)` what a room is done up in, `P.stock(sets)` adds the kinds to `data/things.js`'s. A keepsake for a wall can be
   given a `set` in `THINGS` to hang over a room's own pictures. A set's radio tune is DP-10c's.
-- [ ] **DP-09a People and keepsakes.** The rest of "People" and "Decorating" in [CLINIC.md](CLINIC.md): the six staff, hired once, each with a desk, a routine and one night perk ("The lesson about staff" waits for it); the
+- [x] **DP-09a People and keepsakes.** The rest of "People" and "Decorating" in [CLINIC.md](CLINIC.md): the six staff, hired once, each with a desk, a routine and one night perk ("The lesson about staff" waits for it); the
   regulars, who drop in, sit in favorite seats, talk to each other and say something about the season, the story and last night; Floss; and keepsakes that can't be bought, for what there is to earn one from today
   (the boss, a friendship, a season), with the rest counted in the save for later. Split it again if it is too much.
   *Done when:* each member of staff can be hired, is seen at work and does their perk at night, with the simulator run again for what they add to the win rate; what people say is never about something that
   hasn't happened; everyone walks round furniture a player has put down or is seen not to need to; every keepsake can be placed.
+  *Done 2026-12-24. For the next session:* CLINIC.md's "As built" under People has how it works. **Only about 4 KB of the 180 KB for code is left:** DP-09b's callbacks and anything else in words go in a fetched file, and DP-10 will
+  need code taken out first or a second script fetched later. What people say is `data/talk.js` (fetched as `game/talk.json`); a line with a condition is `[text, 'needs']`, and `facts()` in `rules/talk.js` is the list of what
+  can be known, which is where `data/callbacks.js` can start. `save.eve` is what last night was like. The purse counts `right`, `sure`, `back` and `pets`, and `best` has `won:<season>` and `kit:<id>`, for DP-10 (LORE.md's and REWARDS.md's lists); Depths
+  aren't counted yet, because none can be played. **Story threads placed:** Floss leaves by the same window each evening and is back in the morning; Rosa steps out to the front step each evening; Gus and the stopped clock; Marlo counts.
 - [ ] **DP-09b The story's bones.** [LORE.md](LORE.md): the whole story as a two-page outline, every thread with the brief that plants, repeats and pays it
   off; the memory and `data/callbacks.js` with its first 60 lines; The Harbor Molar; Gumwood's wrapper, legend, postcard and details. It comes before
   the opening because the opening plants half the clues. Send Sam the outline, and go on building.

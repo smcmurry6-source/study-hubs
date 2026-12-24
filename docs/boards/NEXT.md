@@ -59,7 +59,8 @@ was the context, 300,000 tokens and more, re-read on every step and written agai
    - Each agent gets its own scratch folder and is forbidden every other path (Session 3's lesson, `HISTORY.md`).
 5. **Checkpoints:** commit and push after the draft and after each checking round. A cloud session also keeps one
    `send_later` to itself armed about 5 hours 15 minutes ahead ("resume from your last checkpoint if you stopped on a usage
-   limit"), replaced at each checkpoint and deleted at the end.
+   limit"), replaced at each checkpoint and deleted at the end. **When Sam gives a reset time, set it for five minutes after that instead,**
+   and near 90% of the window stop at a good point: commit, push, say where you stopped (Sam, 2026-12-24).
 6. **Write back briefly:** one entry at the top of `HISTORY.md` for what the session did; here, only what the next session
    needs (its unit's open list, the next steps).
 
