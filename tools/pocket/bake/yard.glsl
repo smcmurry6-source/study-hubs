@@ -1,21 +1,21 @@
 // Outside the practice, in pieces, so nothing has a season baked into it (src/boards/pocket/world/yard.js puts them together). Comes after clinic.glsl.
 // The ground's three grasses (LEAF, MOSS, PINE) and the trees' leaves (LEAF, TUFT) are only names: each season swaps in its own colors, or snow.
-#define STREET 296.
-#define QUAY 356.
+#define STREET 380.
+#define QUAY 440.
 float land(vec2 q){return -9.+2.2*n3(vec3(q*.03,1.))+.8*n3(vec3(q*.12,4.));}
 #ifdef GROUND2
 void model(vec3 p){
-  float flat1=smoothstep(26.,8.,abs(p.z-326.)-22.);float y=mix(land(p.xz),-9.,flat1);
-  float pth=length(vec2(p.x-54.-3.*sin(p.z*.04-6.),max(0.,abs(p.z-232.)-62.)))-10.;
+  float flat1=smoothstep(26.,8.,abs(p.z-410.)-22.);float y=mix(land(p.xz),-9.,flat1);
+  float pth=length(vec2(p.x-DX-3.*sin(p.z*.04-6.),max(0.,abs(p.z-304.)-74.)))-10.;
   // water, past the wall of the quay
   if(p.z>QUAY-14.){float w=n3(vec3(p.x*.045+3.*n3(vec3(p.xz*.02,1.)),p.z*.17,2.)),g=n3(vec3(p.xz*.014,4.));A((p.y+27.)*.8,BLUEG,(w>.74&&g>.5?.26:w>.6?.03:w<.3?-.13:-.07)+.1*(g-.5));}
   // the quay: big stones, an edge of planks, and a landing that runs out over the water
   {vec3 q=p-vec3(0,0,QUAY);float st=mod(floor(p.y/7.),2.)*9.;A(max(p.z-QUAY,-(p.z-QUAY+16.))+0.>0.&&p.y>-9.?1e3:inBox(p,vec3(-1500,-60,QUAY-16.),vec3(1500,-9.4,QUAY)),STONE,(mod(p.x+st,18.)<1.||mod(p.y,7.)<1.)?-.3:.1*(h21(vec2(floor((p.x+st)/18.),floor(p.y/7.)))-.5));A(inBox(p,vec3(-1500,-10,QUAY-5.),vec3(1500,-6.6,QUAY+2.)),WOOD,mod(p.x,14.)<1.?-.25:.1*(h11(floor(p.x/14.))-.3));}
-  if(p.x>150.&&p.x<206.){A(inBox(p,vec3(164,-13,QUAY-2.),vec3(192,-10,QUAY+74.)),WOOD,mod(p.z,6.)<.9?-.28:.16*(h11(floor(p.z/6.)+3.)-.4));for(float i=0.;i<4.;i++)for(float s=0.;s<2.;s++)A(cap(p,vec3(164.+s*28.,-46,QUAY+6.+i*21.),vec3(164.+s*28.,-4.,QUAY+6.+i*21.),1.7),WOODD,p.y>-6.5?.3:0.);}
+  if(p.x>206.&&p.x<262.){A(inBox(p,vec3(220,-13,QUAY-2.),vec3(248,-10,QUAY+74.)),WOOD,mod(p.z,6.)<.9?-.28:.16*(h11(floor(p.z/6.)+3.)-.4));for(float i=0.;i<4.;i++)for(float s=0.;s<2.;s++)A(cap(p,vec3(220.+s*28.,-46,QUAY+6.+i*21.),vec3(220.+s*28.,-4.,QUAY+6.+i*21.),1.7),WOODD,p.y>-6.5?.3:0.);}
   if(p.z<QUAY-3.){
     // the street: cobbles between two curbs
-    float rd=abs(p.z-318.)-18.;
-    if(rd<0.){vec2 g=p.xz/vec2(7.,5.);g.x+=mod(floor(g.y),2.)*.5;vec2 c=floor(g),f=fract(g)-.5;A(rbox(vec3(f.x*7.,p.y+11.4,f.y*5.),vec3(3.2,1.4,2.2),1.)*.7,ASPH,.16*(h21(c)-.5)+(abs(abs(p.z-318.)-8.)<2.4?.07:0.));A((p.y+11.2)*.8,ASPH,-.3);}
+    float rd=abs(p.z-402.)-18.;
+    if(rd<0.){vec2 g=p.xz/vec2(7.,5.);g.x+=mod(floor(g.y),2.)*.5;vec2 c=floor(g),f=fract(g)-.5;A(rbox(vec3(f.x*7.,p.y+11.4,f.y*5.),vec3(3.2,1.4,2.2),1.)*.7,ASPH,.16*(h21(c)-.5)+(abs(abs(p.z-402.)-8.)<2.4?.07:0.));A((p.y+11.2)*.8,ASPH,-.3);}
     float kerb=abs(rd-1.6)-1.6;A(max(kerb,p.y+7.6)*.8,STONE,mod(p.x,13.)<.9?-.25:.05);
     float dr=y-smoothstep(3.,-2.,pth)*2.2-smoothstep(1.,-1.,rd)*8.;
     float a=n3(vec3(p.xz*.045,5.)),b=n3(vec3(p.xz*.05,9.)),t=h21(floor(p.xz*.55)),m=a>.56?LEAF:b>.5?MOSS:PINE;
@@ -67,6 +67,6 @@ void model(vec3 p){p.y-=.8*sin(P[0]);p.xy=rot(.05*sin(P[0]+.8))*p.xy;vec3 h=p;h.
 #endif
 #ifdef SNOWCAP
 // snow on top of a wall that runs away from the corner at 0,0 along +z. P: 0 which stretch of it, 1 it turns the corner
-void model(vec3 q){float k=P[0],o=k*84.;vec3 w=q;float sn=rbox(w-vec3(-2.,48.8+1.2*sin((w.z+o)*.16+k*2.),40),vec3(4.6,2.6,47),1.6);A(max(sn,w.z-84.)*.9,SNOW,.12);for(float i=0.;i<5.;i++)A(cone(q,vec3(1.9,46.,8.+i*16.5+4.*h11(i+k)),vec3(2.1,41.-3.*h11(i*2.+k),8.+i*16.5+4.*h11(i+k)),1.,.2),GLASS,.2);
-  if(P[1]>.5){vec3 v=q.zyx;float s2=rbox(v-vec3(-2.,48.8+1.2*sin((v.z)*.16+2.),40),vec3(4.6,2.6,47),1.6);A(max(s2,v.z-84.)*.9,SNOW,.12);}}
+void model(vec3 q){float k=P[0],o=k*C;vec3 w=q;float sn=rbox(w-vec3(-2.,49.7+.9*sin((w.z+o)*.16+k*2.),54),vec3(4.6,2.6,61),1.6);A(max(sn,w.z-C)*.9,SNOW,.12);for(float i=0.;i<7.;i++)A(cone(q,vec3(1.9,46.,8.+i*16.5+4.*h11(i+k)),vec3(2.1,41.-3.*h11(i*2.+k),8.+i*16.5+4.*h11(i+k)),1.,.2),GLASS,.2);
+  if(P[1]>.5){vec3 v=q.zyx;float s2=rbox(v-vec3(-2.,49.7+.9*sin((v.z)*.16+2.),54),vec3(4.6,2.6,61),1.6);A(max(s2,v.z-C)*.9,SNOW,.12);}}
 #endif

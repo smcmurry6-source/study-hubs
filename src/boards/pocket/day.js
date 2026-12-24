@@ -1,8 +1,8 @@
 /* The practice by day: who's in the waiting room, and a visit from the sofa to the goodbye. The rules are learn/cases.js's; this keeps the
    save, the page (ui/day.js) and the practice (world/clinic.js) in step with them. main.js hands it what it has: g is
-     { engine, page, save, sync, sound, world(), context(), record(q, pick, sure), phase(), to(phase), lesson(id), home() } */
+     { engine, page, save, sync, sound, world(), context(), record(q, pick, sure), phase(), to(phase), lesson(id), home(), things(): what stands about, drawn again } */
 'use strict';
-const cases = require('./learn/cases.js'), { person, GIFTS } = require('./data/people.js'), sheets = require('./ui/day.js');
+const cases = require('./learn/cases.js'), { person } = require('./data/people.js'), THINGS = require('./data/things.js'), sheets = require('./ui/day.js');
 const MOOD = { sore: 0, sorely: 1, calm: 2, glad: 3, gladly: 4 };      // the frames of `patients` in tools/pocket/bake/frames.js
 module.exports = function days(g) {
   const { engine, page, save, sync, sound } = g; let ctx = null, d = null, v = null, now = null, people = new Map();
@@ -18,7 +18,7 @@ module.exports = function days(g) {
   const face = p => mood => { const W = g.world(), s = W.here('people') && W.sprite('patients'); return s ? W.still('patients', s.a[p.build][0] + MOOD[mood], { map: p.map, tag: ':' + p.map.map(m => m[1]).join('.'), amb: .36 }) : ''; };
   const card = (p, c) => ({ name: p.name, face: face(p), about: c ? String(c.box[0][1]) : '' }), small = (id, p) => ({ id, n: p.child ? p.sex === 'm' ? 'kid0' : 'kid1' : p.sex === 'm' ? 'folk0' : 'folk1', look: p.look });
   /* for world/clinic.js: who is where */
-  const floor = () => ({ waiting: waiting().map(c => small(c.id, people.get(c.id))), chair: v ? small(v.case, people.get(v.case)) : null, thanks: Object.fromEntries(Object.keys(GIFTS).map(k => [k, save.far('thanks:' + k)])), friends: Object.keys(save.data.best).filter(k => k.startsWith('friend:')).sort((a, b) => save.far(b) - save.far(a)).map(k => k.slice(7)) });
+  const floor = () => ({ waiting: waiting().map(c => small(c.id, people.get(c.id))), chair: v ? small(v.case, people.get(v.case)) : null, friends: Object.keys(save.data.best).filter(k => k.startsWith('friend:')).sort((a, b) => save.far(b) - save.far(a)).map(k => k.slice(7)) });
   /* for the practice's sheet (ui/screens.js): the one in the chair first. null: this hub has no cases */
   function list() {
     if (!ctx.cases.length) return null; const next = v && cases.next(v, ctx), on = v && people.get(v.case);
@@ -60,7 +60,7 @@ module.exports = function days(g) {
   }
   function bye(who) {
     const p = people.get(v.case), { end: e, case: id } = v, W = g.world(), s = e.gift && W.here('people') && W.sprite('thanks');
-    sheets.bye(page, { g: who, e, says: e.well ? p.thanks : p.later, right: e.each, well: e.pay - e.right * e.each, art: s ? W.still('thanks', s.a[e.gift][0], { amb: .5 }) : '', still: W.calm, onDone: () => { if (g.phase() !== 'bye') return; v = null; save.setChair(null); sync.soon(); sound.play('door'); W.out(id, { gift: e.gift, glad: e.well }); g.home(); } });
+    sheets.bye(page, { g: who, e, says: e.well ? p.thanks : p.later, right: e.each, well: e.pay - e.right * e.each, art: s ? W.still('thanks', s.a[e.gift][0], { amb: .5 }) : '', boxed: !!e.gift && save.far('thanks:' + e.gift) > THINGS[e.gift].start.length, still: W.calm, onDone: () => { if (g.phase() !== 'bye') return; v = null; save.setChair(null); sync.soon(); sound.play('door'); g.things(); W.out(id, { gift: e.gift && `${e.gift}:${save.far('thanks:' + e.gift)}`, glad: e.well }); g.home(); } });
     sound.play(e.well ? 'heal' : 'set'); sound.play('pay', 0, .3); g.to('bye');
   }
   return { look, list, floor, more, call, seat, carry: show, get busy() { return !!v; }, get sheet() { return now; }, get visit() { return v; }, get asking() { const next = v && cases.next(v, ctx); return next && next.q; }, get today() { return d; } };

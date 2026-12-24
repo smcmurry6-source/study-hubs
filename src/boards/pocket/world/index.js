@@ -28,18 +28,20 @@ module.exports = async function open(o) {
 
   /* ---------- the camera ---------- */
   /* how small and how big the practice can be looked at, in page pixels to one of its own: all of it to the harbor, and one patient's face. base: as it opens */
-  const FAR = () => Math.max(W / 760, .62), CLOSE = 4.5; let base = 1;
-  /* the middle of what's built, where it opens */
-  const middle = () => { const r = K.reach(); return [Math.max(28, r.x), Math.max(38, r.y)]; };
+  const FAR = () => Math.max(W / 900, .54), CLOSE = 4.5; let base = 1;
+  /* how close it opens: all that's built, but nobody smaller than this. And where: the middle of it, with lawn to its right while there are only a few rooms, as long as the first ones' left wall is in the picture */
+  const box = () => w.area || { x: 0, y: 0, w: W, h: H }, opens = () => { const a = box(), r = K.reach(); return clamp(Math.min(a.w / Math.max(326, r.w + 34), a.h / Math.max(V.wide ? 232 : 186, r.h + 34)), .95, 3.4); };
+  const middle = () => { const r = K.reach(); return [Math.max(r.x, Math.min(38, r.x + (box().w / opens() - r.w) / 2 - 10)), Math.max(54, r.y)]; };
   function home() { if (mode === 'fight') { V.tx = w.span ? w.span.x : 10; V.ty = 0; } else [V.tx, V.ty] = middle(); V.near = 1; }
   function frameUp(hard) {
-    const a = w.area || { x: 0, y: 0, w: W, h: H }, fight = mode === 'fight';
-    let s = fight ? Math.min(a.w / ((a.w < 500 ? 212 : 238) + (w.span ? w.span.more : 0)), a.h / 156) : Math.min(a.w / Math.max(326, K.reach().w + 34), a.h / Math.max(V.wide ? 232 : 186, K.reach().h + 34));
-    s = clamp(s, fight ? 1.15 : .95, 3.4); if (!fight) { base = s; s = clamp(s * V.near, FAR(), 5); } if (!fight && V.close) s = Math.min(4, s * V.close); s = Math.max(s, W / 760);
+    const a = box(), fight = mode === 'fight';
+    let s = fight ? clamp(Math.min(a.w / ((a.w < 500 ? 212 : 238) + (w.span ? w.span.more : 0)), a.h / 156), 1.15, 3.4) : opens(); if (!fight) { base = s; s = clamp(s * V.near, FAR(), 5); } if (!fight && V.close) s = Math.min(4, s * V.close); s = Math.max(s, W / 900);
     V.ts = s; V.tax = (a.x + a.w / 2) / s; V.tay = fight ? Math.min((a.y + a.h) / s - 17, (a.y + a.h / 2) / s + 66) : (a.y + a.h / 2) / s;
     if (hard) { V.s = V.ts; V.ax = V.tax; V.ay = V.tay; V.x = V.tx; V.y = V.ty; }
   }
-  const lookAt = (x, y, s) => { V.tx = clamp(x, -170, 320); V.ty = clamp(y, -60, clamp(360 - H / s / 2, 60, 240)); };
+  const lookAt = (x, y, s) => { V.tx = clamp(x, -200, 410); V.ty = clamp(y, -60, clamp(430 - H / s / 2, 80, 310)); };
+  /* a place in the practice, on the page: where the middle of what stands there is */
+  const onPage = at => { const p = K.foot(at); return [(p[0] + V.ax - V.x) * V.s, (p[1] - 4 + V.ay - V.y) * V.s]; };
   /* a point in the burrow, in page pixels: where it is now, or (t) where the camera is heading */
   const view = (p, t) => mode === 'fight' ? { x: ((t ? V.tax : V.ax) + p.x - (t ? V.tx : V.x)) * (t ? V.ts : V.s), y: ((t ? V.tay : V.ay) - p.y + (t ? V.ty : V.y)) * (t ? V.ts : V.s) } : { x: 0, y: 0 };
   function resize() {
@@ -82,17 +84,23 @@ module.exports = async function open(o) {
   function season() { const n = K.sky().s.name; if (dressing !== n) { dressing = n; w.E.use(n); } return Promise.all(['yard', n].map(x => w.E.load(x))).then(() => { if (dressing === n) w.E.use(n); }, () => { dressing = null; }); }
   const api = {
     season, get sky() { return K.sky(); }, art, ...B.api,
-    showRooms: K.showRooms, build: K.build, wreck: K.wreck, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
-    project: p => view(p), settle: p => view(p, true), free(r) { w.area = r; },
+    showRooms: K.showRooms, build: K.build, wreck: K.wreck, things: K.things, land: K.land, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
+    project: p => view(p), settle: p => view(p, true), free(r) { const [x, y] = middle(), still = mode !== 'fight' && V.near === 1 && V.tx === x && V.ty === y; w.area = r; if (still) home(); },      // nobody has looked around yet: the middle of what's free now
     /* looking around the practice: by so many of the page's pixels; so much closer, holding still what's at x, y there (two fingers, the wheel),
        or gliding to it (a button); and what's there. A tap or a drag ends the look at the street */
     pan(dx, dy) { glance = 0; const s = base * V.near; lookAt(V.tx - dx / s, V.ty - dy / s, s); V.x = V.tx; V.y = V.ty; },
     zoom(k, x, y) {
-      glance = 0; const was = base * V.near, s = clamp(was * k, FAR(), Math.max(CLOSE, base)), a = w.area || { x: 0, y: 0, w: W, h: H }, held = x !== undefined, d = held ? 1 / was - 1 / s : 0; V.near = s / base;
+      glance = 0; const was = base * V.near, s = clamp(was * k, FAR(), Math.max(CLOSE, base)), a = box(), held = x !== undefined, d = held ? 1 / was - 1 / s : 0; V.near = s / base;
       lookAt(V.tx + (held ? x - a.x - a.w / 2 : 0) * d, V.ty + (held ? y - a.y - a.h / 2 : 0) * d, s); if (held || calm) V.snap = true;
     },
     /* back to how it opens. looked: can it come closer, go further, and has it been moved at all? */
     rest() { glance = 0; home(); if (calm) V.snap = true; }, get looked() { const [x, y] = middle(), s = base * V.near; return { closer: s < Math.max(CLOSE, base) - .01, further: s > FAR() + .01, moved: V.near !== 1 || V.tx !== x || V.ty !== y }; },
+    /* the thing in your hand (ui/place.js), and finding a place for it. pts: [[x, y, z]] in the practice; near: which of them is closest to x, y on the page, and how far off */
+    hold: K.hold, near(pts, x, y) { let i = -1, far = Infinity; pts.forEach((p, k) => { const [a, b] = onPage(p), d = Math.hypot(a - x, b - y); if (d < far) { far = d; i = k; } }); return { i, far }; },
+    middle(pts) { const a = box(); return this.near(pts, a.x + a.w / 2, a.y + a.h / 2).i; }, nearest(pts, at) { const [x, y] = onPage(at); return this.near(pts, x, y).i; },
+    /* come closer to it, as close as a finger needs; and keep it in the picture, clear of the buttons, while it's moved by key */
+    closer(at) { glance = 0; const s = clamp(Math.max(base * V.near, 2.4), FAR(), Math.max(CLOSE, base)), p = K.foot(at); V.near = s / base; lookAt(p[0], p[1], s); if (calm) V.snap = true; },
+    keep(at) { const a = box(), s = base * V.near, p = K.foot(at), x = (p[0] - V.tx) * s, y = (p[1] - V.ty) * s, w = Math.max(20, a.w / 2 - 60), h = Math.max(20, a.h / 2 - 50); lookAt(V.tx + (x - clamp(x, -w, w - 44)) / s, V.ty + (y - clamp(y, -h, h)) / s, s); if (calm) V.snap = true; },
     spot: (x, y) => K.spot(x / V.s - V.ax + V.x, y / V.s - V.ay + V.y),
     wide(on) { V.wide = on; if (!on) { glance = 0; home(); } },
     /* the first visit of a season: one look at the street, then back */

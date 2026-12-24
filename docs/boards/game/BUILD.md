@@ -97,13 +97,12 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   *Done 2026-12-23. For the next session:* CLINIC.md's "As built" under Rooms has what each room does. `data/rooms.js` has prices and words, `data/night-rooms.js` and
   `data/day-rooms.js` the numbers, `world/plan.js` where each stands, who works there and the way between them. `save.levels` is `{ id: 1 to 3 }`. The other rooms' pictures are a
   sheet of their own (`rooms`), which shares a place with the burrow's: never give two sheets a sprite with the same name (a test says so). For DP-10b, `W.wreck({ op: [1, 2, 3, 4],
-  wait: [...] })` says what is still wrong with the two rooms, and `node tools/pocket/look.js <out> rooms --jobs 10` shows each layer. A full house is very busy to look at; leave floor free in DP-08c.
-- [ ] **DP-08c The practice, part 3: placing things, and the seasons' sounds.** Left from DP-08b on 2026-12-23, and comes before DP-09, whose 120 pieces stand on this grid. As a proposal, not a rule:
-  - **The grid.** 7-unit squares, 12 by 12 a room and some in the yard, with the free ones worked out by the baker from what each level's furniture covers; doors and the ways through
-    (`way()` and each room's `hub` in `world/plan.js`) stay clear. Pick up, turn, put down, by hand, by key and at 320 px. Each placed thing is its own line in the save, so two
-    devices' moves merge; two on one square are settled the same way everywhere, and a room made better later never loses what stood in it.
-  - **The thank-yous** move onto it from `SPOTS` in `world/clinic.js`, and can be moved.
-  - **The seasons' own sounds outside:** rain, birds, wind. The practice has one air today (`sound/files.js`; `tools/pocket/music/README.md` has how to render and push).
+  wait: [...] })` says what is still wrong with the two rooms, and `node tools/pocket/look.js <out> rooms --jobs 10` shows each layer. A full house is very busy to look at.
+- [x] **DP-08c The practice, part 3: placing things, and the seasons' sounds.** Bigger rooms (Sam: "a bit cramped"), what patients leave can be put anywhere, and rain, wind, birds and crickets outside.
+  *Done 2026-12-24. For the next session:* CLINIC.md's "As built" under Decorating has how it works. A room is 112 units, 16 squares of 7. **A new kind of thing** is an entry in `data/things.js` (wall or
+  floor, how many turns, how many at most), a sprite, and something that counts how many you have; the grid, the save and the "Your things" sheet take it from there. It takes one square today: a sofa needs more, which is the first
+  thing DP-09 adds to `rules/place.js`. **After changing any room's model** run `node tools/pocket/bake/grid.js`, which works out the free squares again (`world/free.js`). **About 20 KB of the 180 KB for code is left** for the
+  rest of the game, now that the build leaves comments out: 120 pieces' words and numbers have to be short, or be fetched on their own. DP-10b's diploma can be the first thing a player hangs.
 - [ ] **DP-09 Decorations and people.** 120 pieces in ten sets, keepsakes, staff, regulars and their routines, Floss.
 - [ ] **DP-09b The story's bones.** [LORE.md](LORE.md): the whole story as a two-page outline, every thread with the brief that plants, repeats and pays it
   off; the memory and `data/callbacks.js` with its first 60 lines; The Harbor Molar; Gumwood's wrapper, legend, postcard and details. It comes before

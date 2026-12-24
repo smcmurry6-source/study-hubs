@@ -26,8 +26,11 @@ tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, player.js (m
   that. `world/yard.js` looks at it once a second, and `main.js` changes the label and the song when the part of the day or the season does.
 - **Six picture sheets at once** in `world/engine.js` (`PLACE`): `pocket`, one shared by `burrow` and `rooms`, `clinic`, one shared by the region and `people`, `yard`, and the season's own. `use(name)` says which of
   those that share a place is wanted. Sprites are found by name, so only the seasons may use one twice (`game-data.test.js`).
-- **The rooms** (`world/plan.js`): five across and three deep, 84 units square, with each one's picture, lamps, people, and doors; `way(from, to, stands)` is the walk between two through the ones
+- **The rooms** (`world/plan.js`): five across and three deep, 112 units square (84 until DP-08c), with each one's picture, lamps, people, and doors; `way(from, to, stands)` is the walk between two through the ones
   that stand. `world/clinic.js` draws them: `showRooms(levels, who)`, `build(id, to)`, and `wreck({ op: [1, 2, 3, 4], wait: [...] })` for the opening. The view grows with what's built (`reach()`).
+- **Things you can move** (DP-08c): `data/things.js` (kinds), `rules/place.js` (squares, and settling two on one), `world/free.js` (generated: free squares), `ui/place.js` (moving them). In the save, each is a line of
+  its own under `last`, `'at:plant:1': 'wait f 4 1 0'` or `'box'`, so two devices' moves merge like everything else there.
+- **Outside sounds** (DP-08c) are loops over the practice's air: `sound.air('practice', levels)`, asked once a second. One is downloaded the first time there's something of it to hear.
 - **Forty lights and 24 shadows a picture,** and only those that reach it. The more rooms stand, the softer each lamp, or a full house washes out.
 - **The lawn is flat and exact** (`show: 2`): a sheet's depth has too few steps for a picture that wide, so the shader works the ground's out from its material (lawn, street, water), and it sits 9
   units back so floors, feet and puddles are always over it. A new ground material needs a line there.
@@ -102,7 +105,7 @@ suite is `tools/release/game.js`, and `rls.js` checks what is closed).
 
 | | Limit |
 |---|---|
-| Code and words, gzipped | 180 KB, loaded when the game opens |
+| Code and words, gzipped | 180 KB, loaded when the game opens. *About 160 used at DP-08c, with comments left out of the built file (`bare()` in `tools/boards/bundle.cjs`)* |
 | First open to playable, on a phone on 4G | 4 seconds, with a drawn loading scene |
 | Added to the hub's own first load | 0 |
 | A region's art / the one song of its two that a night plays | 700 KB / 1.6 MB, and up to 0.5 MB more for the parts that react, fetched when needed |

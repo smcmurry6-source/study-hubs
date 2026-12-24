@@ -85,6 +85,13 @@ test('every sound the game plays is in the packs, every one in them is played, a
   for (const id of all.match(/sound\.song\([^;]*/g).flatMap(t => [...t.replace(/[!=]== '\w+'/g, '').matchAll(/'(\w+)'/g)].map(m => m[1])).concat('gumwood')) ok(S.songs[id], id); ok(S.airs['air-gumwood'] && S.airs['air-practice'] && S.files.fx && S.files['fx-gumwood']);
   const region = Object.entries(S.files).filter(([n]) => /^gumwood-(bed|tune|fight)/.test(n)).reduce((a, [, f]) => a + f[1], 0); ok(region <= 1.6 * 2 ** 20, `Gumwood's music is ${Math.round(region / 1024)} KB`);
 });
+test('what is heard outside: each has its loop, birds by day and never in winter or a downpour, crickets on a warm night', () => {
+  const { heard, NAMES } = data('seasons.js'), F = require(path.join(root, 'src/boards/pocket/sound/files.js')), at = (name, light, wet, day = 30) => heard({ s: { name, day }, light, wet: { rain: 0, snow: 0, fog: 0, wind: .5, ...wet } });
+  for (const k in at('spring', 1)) ok(F.airs['air-' + k] && F.files['air-' + k], k);
+  for (const s of NAMES) for (const l of [0, .5, 1]) for (const rain of [0, .5, 1]) for (const wind of [.3, 1]) for (const v of Object.values(at(s, l, { rain, wind }))) ok(v >= 0 && v <= 1, `${s} ${l} ${rain}`);
+  ok(at('spring', 1).birds > at('summer', 1).birds && at('summer', 1).birds > at('fall', 1).birds && !at('winter', 1).birds); ok(!at('spring', 0).birds && !at('spring', 1, { rain: 1 }).birds); eq(at('spring', 1, { rain: 1 }).rain, 1);
+  ok(at('summer', 0).crickets === 1 && !at('summer', 1).crickets && at('fall', 0, {}, 5).crickets && !at('fall', 0, {}, 40).crickets && !at('winter', 0).crickets && !at('spring', 0).crickets);
+});
 test('every day of four years: the practice is in the season the site says, it turns over a week, and the sun and weather are whole', () => {
   const S = data('seasons.js'), place = fs.readFileSync(path.join(root, 'widget/place.js'), 'utf8'), from = place.indexOf('function seasonOn('); ok(from > 0, 'widget/place.js has seasonOn');
   const site = new Function('day', place.slice(from, place.indexOf('\n', from)) + '\nreturn seasonOn(day);'), sheets = require(path.join(root, 'src/boards/pocket/world/atlas.js')).sheets; let was = null, seen = new Set(), hot = [];
@@ -102,15 +109,56 @@ test('no two sheets have a sprite by the same name, or the wrong one is drawn; t
   eq(keys(where).filter(n => where[n].length > 1 && !where[n].every(k => seasons.includes(k))), []);
 });
 test('every room has a place of its own, a picture for each level, and a way in from the waiting room', () => {
-  const { ROOM, way } = require(path.join(root, 'src/boards/pocket/world/plan.js')), frames = s => (DRAWN[s] || { f: [] }).f.length, inside = (id, x, z) => ok(x >= 0 && x <= 84 && z >= 0 && z <= 84, `${id}: ${x}, ${z}`);
+  const { ROOM, SIZE, HUB, way } = require(path.join(root, 'src/boards/pocket/world/plan.js')), frames = s => (DRAWN[s] || { f: [] }).f.length, inside = (id, x, z) => ok(x >= 0 && x <= SIZE && z >= 0 && z <= SIZE, `${id}: ${x}, ${z}`);
   eq(keys(ROOM).sort(), keys(ROOMS).sort()); eq(new Set(keys(ROOM).map(id => ROOM[id].cell.join())).size, 14); ok(!keys(ROOM).some(id => ROOM[id].cell.join() === '0,2'), 'the front path stays clear'); eq(frames('plot'), 4, 'four kinds of nothing much, where a room could stand');
   for (const id of keys(ROOM)) {
     const r = ROOM[id], own = ROOMS[id].own; ok(r.more ? frames(r.art) >= 1 && frames(r.more) === 2 : frames(r.art) === 3, `${id} has a picture for each level`); ok(r.cell[0] < 5 && r.cell[1] < 3);
-    inside(id, ...r.hub); ok(r.lamps.length > 1 && r.lamps.every(l => l.length > 6 && l[5].length === 3 && (l[7] || 1) <= 3), `${id}'s lamps`); for (const [who, x, z, set, dir] of r.staff || []) { inside(id, x, z); ok(dir >= 0 && dir < 4 && frames(who), `${id}: ${who}`); ok(['work', 'sit', 'idle', 'wave'].includes(set), `${id}: ${set}`); }
+    ok(r.lamps.length > 1 && r.lamps.every(l => l.length > 6 && l[5].length === 3 && (l[7] || 1) <= 3), `${id}'s lamps`); for (const [who, x, z, set, dir] of r.staff || []) { inside(id, x, z); ok(dir >= 0 && dir < 4 && frames(who), `${id}: ${who}`); ok(['work', 'sit', 'idle', 'wave'].includes(set), `${id}: ${set}`); }
     if (r.visit) { inside(id, r.visit.x, r.visit.z); ok(r.visit.ms[0] < r.visit.ms[1]); }
     // whatever was built first, there's a way in or nobody goes: never a point off the map, and never one through a plot
-    for (const stands of [() => true, x => ROOMS[x].own || x === id, x => ROOMS[x].own || x === id || ROOM[x].cell[1] === 1]) { const w = id === 'wait' ? [] : way('wait', id, stands); if (!w) continue; for (const [x, z] of w) { const over = keys(ROOM).find(k => x >= ROOM[k].x && x < ROOM[k].x + 84 && z >= ROOM[k].z && z < ROOM[k].z + 84); ok(over && stands(over), `to ${id} through ${over} at ${x}, ${z}`); } if (w.length) eq(w.at(-1), [r.x + r.hub[0], r.z + r.hub[1]]); }
+    for (const stands of [() => true, x => ROOMS[x].own || x === id, x => ROOMS[x].own || x === id || ROOM[x].cell[1] === 1]) { const w = id === 'wait' ? [] : way('wait', id, stands); if (!w) continue; for (const [x, z] of w) { const over = keys(ROOM).find(k => x >= ROOM[k].x && x < ROOM[k].x + SIZE && z >= ROOM[k].z && z < ROOM[k].z + SIZE); ok(over && stands(over), `to ${id} through ${over} at ${x}, ${z}`); } if (w.length) eq(w.at(-1), [r.x + HUB[0], r.z + HUB[1]]); }
     if (id !== 'wait') ok(way('wait', id, () => true), `a way to ${id}`);
   }
   eq(way('wait', 'garden', x => ROOMS[x].own || x === 'garden'), null);
+});
+
+/* ---------- things that can be put anywhere (rules/place.js) ---------- */
+const P = require(path.join(root, 'src/boards/pocket/rules/place.js')), THINGS = require(path.join(root, 'src/boards/pocket/data/things.js')), FREE = require(path.join(root, 'src/boards/pocket/world/free.js')), PLAN = require(path.join(root, 'src/boards/pocket/world/plan.js'));
+const two = { op: 1, wait: 1 }, every = l => Object.fromEntries(keys(ROOMS).map(id => [id, l])), full = Object.fromEntries(keys(THINGS).map(k => [k, 99])), roll = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+/* no square twice, and nothing on a square that isn't free at this level */
+const sound = (list, levels, why) => { const b = P.board(levels); for (const t of list) if (t.spot) { ok(b.fits(t.spot, t.kind), `${why}: ${t.id} at ${P.pack(t.spot)}`); b.put(t.spot, t.kind); } };
+const spread = (rnd, levels, n = 20) => { const lines = {}; let list = P.settle(full, levels, {}); for (let i = 0; i < n; i++) { const t = list[rnd() * list.length | 0], open = P.open(list, t.id, levels, rnd() * THINGS[t.kind].turns | 0); if (!open.length) continue; lines[t.id] = { at: 100 + i, v: P.pack(open[rnd() * open.length | 0]) }; for (const o of list) if (!o.own && o.spot && o.id !== t.id) lines[o.id] = { at: 1, v: P.pack(o.spot) }; list = P.settle(full, levels, lines); } return { lines, list }; };
+test('the baker has looked at every room at every level, there is room to put things in each, and nothing goes where people walk', () => {
+  eq(keys(FREE).sort(), keys(PLAN.ROOM).sort(), 'run node tools/pocket/bake/grid.js'); for (const id in FREE) { eq(FREE[id].length, 3, id); for (const l of FREE[id]) eq(l.map(s => s.length), [64, 8, 8], id); }
+  for (const l of [1, 2, 3]) {
+    const levels = every(l), list = P.settle({ plant: 1, drawing: 1 }, levels, {}), at = P.open(list, 'plant:1', levels, 0), feet = at.map(s => P.at(s, 'plant')), clear = ([x, z], why) => ok(!feet.some(([a, , b]) => Math.hypot(a - x, b - z) < 6), `${why} at level ${l}`);
+    for (const id of [...keys(PLAN.ROOM), 'yard']) ok(at.filter(s => s.room === id).length > 20, `${id} has ${at.filter(s => s.room === id).length} squares left at level ${l}`);
+    for (const id in PLAN.ROOM) { const r = PLAN.ROOM[id]; for (let k = 80; k < 112; k += 4) clear([r.x + PLAN.HUB[0], r.z + k], `${id}'s way in`); for (const [, x, z] of r.staff || []) clear([r.x + x, r.z + z], `who works in ${id}`); if (r.visit) clear([r.x + r.visit.x, r.z + r.visit.z], `where a patient goes in ${id}`); } for (let z = 230; z < 350; z += 5) clear([PLAN.HUB[0], z], 'the front path');
+    ok(P.open(list, 'drawing:1', levels, 0).length > 12, `walls to hang things on at level ${l}`);
+  }
+});
+test('what patients leave finds its own place at first, and the first few are never left in the box', () => {
+  for (const k in require(path.join(root, 'src/boards/pocket/data/people.js')).GIFTS) ok(THINGS[k], `a ${k} can be put somewhere`);
+  for (const k in THINGS) { const t = THINGS[k]; ok(t.start.length <= t.most && t.turns > 0, k); eq(DRAWN[t.art[0]].a[t.art[1]] !== undefined, true, `${k} has a picture`); for (const s of t.start) ok(P.unpack(s, k), s); }
+  for (const levels of [two, ...[1, 2, 3].map(every)]) { const list = P.settle(full, levels, {}); sound(list, levels, 'at first'); eq(list.length, keys(THINGS).reduce((n, k) => n + THINGS[k].most, 0)); for (const t of list) eq(!!t.spot, t.n <= THINGS[t.kind].start.length, `${t.id}: ${P.pack(t.spot)}`); }
+  eq(P.settle({}, two, {}), []); eq(P.settle({ plant: 1 }, two, {}).length, 1);
+});
+test('the same things in the same places whichever order they are heard of in, and nothing is lost when a room is made better', () => {
+  for (let seed = 1; seed < 25; seed++) {
+    const rnd = roll(seed * 77), { lines, list } = spread(rnd, every(1)); sound(list, every(1), 'put down'); for (const id in lines) eq(P.pack(list.find(t => t.id === id).spot), lines[id].v, 'where it was put');
+    const mixed = Object.fromEntries(Object.entries(lines).sort(() => rnd() - .5)); eq(P.settle(full, every(1), mixed), list);
+    for (const l of [2, 3]) { const now = P.settle(full, every(l), lines); sound(now, every(l), `level ${l}`); for (const id in lines) { const t = now.find(t => t.id === id); ok(t.spot, `${id} from ${lines[id].v} is nowhere at level ${l}`); if (t.kind === 'plant') eq(t.spot.room, lines[id].v.split(' ')[0], 'still in its room'); } }
+    eq(P.settle(full, every(1), lines), list, 'and back');
+  }
+  // two put down on one square, on two devices: the first keeps it, the other is right beside it
+  const both = P.settle(full, two, { 'plant:5': { at: 9, v: 'yard f 24 6 0' }, 'plant:6': { at: 8, v: 'yard f 24 6 1' } }), [a, b] = [5, 6].map(n => both.find(t => t.id === `plant:${n}`).spot); eq(P.pack(b), 'yard f 24 6 1'); eq(Math.abs(a.c - 24) + Math.abs(a.r - 6), 1);
+  // what isn't a place is as if nobody had touched it; a room that isn't there yet keeps its line for later
+  for (const v of ['', 'attic f 1 1 0', 'op x 1 1 0', 'op f a 1 0', 'op f -1 1 0', 7, null, {}, 'constructor f 1 1 0']) eq(P.settle({ plant: 1 }, two, { 'plant:1': { at: 5, v } })[0].spot, P.settle({ plant: 1 }, two, {})[0].spot, String(v)); eq(P.settle({ plant: 1 }, two, { 'plant:1': { at: 5, v: 'box' } })[0].spot, null);
+});
+test('the arrow keys reach everywhere there is room, and never leave it', () => {
+  for (const [levels, id] of [[two, 'plant:1'], [every(3), 'plant:1'], [two, 'drawing:1'], [every(3), 'drawing:1']]) {
+    const list = P.settle(full, levels, {}), me = list.find(t => t.id === id), all = P.open(list, id, levels, 0), seen = new Set([P.pack(me.spot)]), line = [me.spot]; ok(all.some(s => P.same(s, me.spot)));
+    while (line.length) { const s = line.shift(); for (const d of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = P.step(all, s, me.kind, d), k = P.pack(n); if (!seen.has(k)) { seen.add(k); line.push(n); } } }
+    eq(all.filter(s => !seen.has(P.pack(s))).map(P.pack), [], `${id} can't get there`);
+  }
 });

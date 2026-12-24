@@ -15,8 +15,8 @@ const BIG = { crit: .5, beam: .9, slam: .5, chomp: .4, grumpy: 1.7, calculusroar
 
 module.exports = function player({ on = true, music = 1, effects = 1 } = {}) {
   const base = window.DP_SOUND || (F.up ? F.base : ''), AC = window.AudioContext || window.webkitAudioContext, here = !!(base && AC && window.fetch);
-  let ac = null, out, songs, sounds, airs, room, low = null, fix = 0, timer = 0, dead = false, wanted = on;
-  let song = null, songId = null, airId = null, air = null, heat = 0, streak = 0, asking = false, dipped = 0, lost = false;
+  let ac = null, out, songs, sounds, airs, room, low = null, fix = 0, timer = 0, ticks = 0, ready = false, dead = false, wanted = on;
+  let song = null, songId = null, airId = null, air = null, outside = null, over = {}, heat = 0, streak = 0, asking = false, dipped = 0, lost = false;
   const vol = { music, effects }, packs = {}, last = {}; let voices = [];
   const live = () => ac && wanted && !dead, now = () => ac.currentTime, gain = (v, to) => { const g = ac.createGain(); g.gain.value = v; g.connect(to); return g; };
   const to = (g, v, how = .3) => { g.gain.cancelScheduledValues(now()); g.gain.setTargetAtTime(v, now(), how); };
@@ -78,10 +78,23 @@ module.exports = function player({ on = true, music = 1, effects = 1 } = {}) {
     };
   }
   function songNow() { if (!live() || (song ? song.id : null) === songId) return; if (song) song.stop(); song = songId && F.songs[songId] ? Song(songId) : null; }
-  async function airNow() {
-    if (!live() || (air ? air.id : null) === airId) return; if (air) { const a = air; to(a.g, 0, .5); setTimeout(() => { a.gone = true; if (a.n) a.n.stop(); a.g.disconnect(); }, 2500); } air = null; if (!airId || !F.airs['air-' + airId]) return;
-    const a = air = { id: airId, g: gain(0, airs) }, c = F.airs['air-' + airId];
-    try { const buf = await load('air-' + airId, true); if (a.gone || dead || !ac) return; const n = a.n = ac.createBufferSource(); n.buffer = buf; n.loop = true; n.loopStart = c.at + fix; n.loopEnd = c.at + fix + c.seconds; n.connect(a.g); n.start(0, c.at + fix); to(a.g, 1, .8); } catch (e) { if (air === a) air = null; airId = null; }
+  /* a quiet loop, the end of its file running into its start. up: how loud, once it's here */
+  function Loop(id, up, how) {
+    const c = F.airs['air-' + id], l = { id, up, g: gain(0, airs), n: null, gone: false,
+      turn(v, how = 1.2) { if (Math.abs(v - l.up) < .02 && (v || !l.up)) return; l.up = v; if (l.n) to(l.g, v, how); },
+      stop(ms = 2500) { l.gone = true; to(l.g, 0, ms / 5000); setTimeout(() => { if (l.n) try { l.n.stop(); } catch (e) { /* it had ended */ } l.g.disconnect(); }, ms); } };
+    load('air-' + id, true).then(buf => { if (l.gone || dead || !ac) return; const n = l.n = ac.createBufferSource(); n.buffer = buf; n.loop = true; n.loopStart = c.at + fix; n.loopEnd = c.at + fix + c.seconds; n.connect(l.g); n.start(0, c.at + fix); to(l.g, l.up, how); }, () => { if (ac) l.lost = now() + 30; });
+    return l;
+  }
+  function airNow() {
+    if (!live() || (air ? air.id : null) === airId) return; if (air) air.stop(); air = airId && F.airs['air-' + airId] ? Loop(airId, 1, .8) : null;
+  }
+  /* what's outside, over it: one loop each for the rain, the wind, the birds and the crickets, fetched when there's something of it to hear */
+  function outNow() {
+    const is = outside ? outside() : {};
+    for (const k of ['rain', 'wind', 'birds', 'crickets']) {
+      const v = is[k] > .04 ? is[k] : 0, l = over[k]; if (l && l.lost && l.lost < now()) { l.stop(0); delete over[k]; } else if (l) { l.turn(v, outside ? 1.2 : .5); if (!v && !outside) { l.stop(); delete over[k]; } } else if (v) over[k] = Loop(k, v, 1.5);
+    }
   }
 
   /* ---------- effects ---------- */
@@ -114,12 +127,12 @@ module.exports = function player({ on = true, music = 1, effects = 1 } = {}) {
       out = gain(1, lid); songs = gain(LEVEL.music * vol.music, out); sounds = gain(LEVEL.fx * vol.effects, out); airs = gain(LEVEL.air * vol.effects, out); room = ac.createGain(); timer = setInterval(tick, 250);
     }
     if (ac.state !== 'running' && !document.hidden) ac.resume().catch(() => { /* not from a tap: the next one */ });
-    if (out.gain.value < 1) to(out, 1, .05); (async () => { await pack('fx'); if (!live()) return; songNow(); airNow(); pack('fx-gumwood'); })();
+    if (out.gain.value < 1) to(out, 1, .05); (async () => { await pack('fx'); ready = true; if (!live()) return; songNow(); airNow(); outNow(); pack('fx-gumwood'); })();
   }
-  function tick() { if (!live() || ac.state !== 'running') return; songNow(); if (song) song.tick(); }
+  function tick() { if (!live() || ac.state !== 'running') return; songNow(); if (song) song.tick(); if (ready) { airNow(); if (++ticks % 4 === 0) outNow(); } }
   /* everything it was playing is let go; what's decoded of the effects stays */
   function set(v) {
-    wanted = v; if (v) return start(); if (!ac) return; to(out, 0, .03); if (song) song.stop(); song = null; if (air) { const a = air; air = null; a.gone = true; setTimeout(() => { if (a.n) a.n.stop(); a.g.disconnect(); }, 200); }
+    wanted = v; if (v) return start(); if (!ac) return; to(out, 0, .03); if (song) song.stop(); song = null; for (const l of [air, ...Object.values(over)]) if (l) l.stop(200); air = null; over = {};
     setTimeout(() => { if (ac && !wanted) ac.suspend().catch(() => {}); }, 250);
   }
   const hush = () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else if (wanted) ac.resume().catch(() => {}); };
@@ -129,14 +142,16 @@ module.exports = function player({ on = true, music = 1, effects = 1 } = {}) {
   if (here) { document.addEventListener('visibilitychange', hush); for (const e of TAPS) document.addEventListener(e, wake, true); }
   return {
     here, start, play, duck, set,
-    song(id) { if (id !== songId) { songId = id; heat = 0; streak = 0; asking = false; songNow(); } }, air(id) { airId = id; airNow(); },
+    song(id) { if (id !== songId) { songId = id; heat = 0; streak = 0; asking = false; songNow(); } },
+    /* sky: what can be heard outside there just now, { rain, wind, birds, crickets }, 0 to 1, asked about once a second */
+    air(id, sky = null) { airId = id; outside = sky; if (live() && ready) { airNow(); outNow(); } },
     /* 0: nobody's here. 1: a fight. 2: it's grumpy */
     heat(h) { heat = h; if (!h) streak = 0; if (song) song.mix(); }, streak(n) { streak = n; if (song) song.mix(); }, asking(q) { asking = q; if (song) song.mix(q ? .35 : .5); },
     volume(k, v) { vol[k] = v; if (!ac) return; if (k === 'music') to(songs, LEVEL.music * v, .03); else { to(sounds, LEVEL.fx * v, .03); to(airs, LEVEL.air * v, .03); } },
-    close() { dead = true; clearInterval(timer); document.removeEventListener('visibilitychange', hush); for (const e of TAPS) document.removeEventListener(e, wake, true); if (ac) ac.close().catch(() => {}); ac = song = air = null; for (const k in packs) delete packs[k]; },
+    close() { dead = true; clearInterval(timer); document.removeEventListener('visibilitychange', hush); for (const e of TAPS) document.removeEventListener(e, wake, true); if (ac) ac.close().catch(() => {}); ac = song = air = null; over = {}; for (const k in packs) delete packs[k]; },
     /* what it's doing, for the help to say: a silent game looks the same whatever the reason */
     get doing() { return !wanted ? 'off' : !ac ? 'waiting' : ac.state !== 'running' ? 'held' : lost ? 'lost' : !packs.fx || !packs.fx.buf ? 'loading' : 'on'; },
     /* for the tests and the measuring */
-    get state() { return { on: wanted, ctx: ac ? ac.state : null, song: songId, now: song && ac ? song.now : null, air: air && air.n ? air.id : null, heat, streak, asking, packs: Object.keys(packs).filter(p => packs[p].buf), voices: ac ? voices.filter(v => v.end > now()).map(v => v.name) : [], fix, node: out, ac }; },
+    get state() { return { on: wanted, ctx: ac ? ac.state : null, song: songId, now: song && ac ? song.now : null, air: air && air.n ? air.id : null, outside: Object.fromEntries(Object.values(over).filter(l => l.n && l.up).map(l => [l.id, l.up])), heat, streak, asking, packs: Object.keys(packs).filter(p => packs[p].buf), voices: ac ? voices.filter(v => v.end > now()).map(v => v.name) : [], fix, node: out, ac }; },
   };
 };

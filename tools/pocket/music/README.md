@@ -18,7 +18,7 @@ node ../push.mjs                     # puts it on the audio site and turns it on
 |---|---|
 | `band.py` | The notation, the players (recordings of real instruments, through FluidSynth), their timing and touch, the rooms, the mix |
 | `songs.py` | The score. A song is four sections of eight bars (a, b, and c or d), each played by the parts in its `mix` |
-| `fx.py` | The effects, each made three times (`EFFECTS`: how loud, which file, how much echo), and the air of a place |
+| `fx.py` | The effects, each made three times (`EFFECTS`: how loud, which file, how much echo), the air of a place, and what's outside the practice (rain, wind, birds, crickets) |
 | `render.py` | Plays it all, masters it (bed and tune at -16 LUFS), writes `out/*.mp3` and `sound/files.js` |
 | `check.py` | The measurements |
 

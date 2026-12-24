@@ -1,6 +1,10 @@
 { "v": 1, "up": true, "files": {
+ "air-birds": { "file": "air-birds.768e400723.mp3", "bytes": 119232 },
+ "air-crickets": { "file": "air-crickets.df464c6ed7.mp3", "bytes": 75528 },
  "air-gumwood": { "file": "air-gumwood.ca599d4a94.mp3", "bytes": 91548 },
  "air-practice": { "file": "air-practice.55f3cbca4c.mp3", "bytes": 85212 },
+ "air-rain": { "file": "air-rain.76a6ba1ca3.mp3", "bytes": 108324 },
+ "air-wind": { "file": "air-wind.db4db6529e.mp3", "bytes": 110052 },
  "boss-bed-a": { "file": "boss-bed-a.c24f9953f4.mp3", "bytes": 184212 },
  "boss-bed-b": { "file": "boss-bed-b.81ae82b0e7.mp3", "bytes": 189108 },
  "boss-bed-c": { "file": "boss-bed-c.41a47f89a7.mp3", "bytes": 161784 },

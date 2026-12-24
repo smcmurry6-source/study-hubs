@@ -73,9 +73,11 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] The game begins with the opening and at the practice, for a new player and a returning one ([OPENING.md](../../docs/boards/game/OPENING.md), DP-10b; Sam, 2026-12-23)
 - [x] The practice is in the real world's season, all year (DP-08; Sam, 2026-12-23)
 - [x] The other nine rooms, three levels and what each room does (DP-08b, 2026-12-23)
-- [ ] Placing and moving things on a grid, the thank-yous on it, and the seasons' own sounds outside (DP-08c, split from DP-08b; before DP-09)
+- [x] Placing and moving things on a grid, the thank-yous on it, and the seasons' own sounds outside (DP-08c, 2026-12-24)
+- [ ] Things that take more than one square, which DP-09's furniture needs (`rules/place.js` knows one square a thing)
+- [ ] Someone listens to the rain, wind, birds and crickets: they were measured, not heard
 - [ ] The rooms at level 3 add 15.7 points to the win rate at 60% right, against 8 planned for level 1: look again in DP-20 ([RULES.md](../../docs/boards/game/RULES.md))
-- [ ] A practice with every room at level 3 is very full to look at, above all on a phone: Sam's word on it, then DP-08c or DP-21
+- [ ] A practice with every room at level 3 was very full to look at: Sam called it "a bit cramped" (2026-12-24) and every room is a third bigger each way now (DP-08c). Sam's word on the new size
 - [ ] The Crown Harbor collection and the boards trophies ([REWARDS.md](../../docs/boards/game/REWARDS.md), DP-19b; Sam, 2026-12-23), its migration applied only at the launch
 - [ ] How smoothly the practice runs on a real phone: only tried on a computer without a graphics chip, where it can't be told (Sam's play link, or DP-21)
 - [ ] The 24 briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
@@ -123,5 +125,6 @@ at the first unticked brief, on `claude/boards-hub`.
   DP-08b, next. Looked at in all four seasons and their first weeks at morning, evening and night, on a phone and a laptop, by script.
 - 2026-12-23: **DP-08b done**: fourteen rooms at three levels, lawn until they're bought, what each one does, and the Library. $106,500 in all. Moving things about and the seasons' sounds were split off as
   DP-08c, next. Looked at by script at each level, by day and night, on a phone and a laptop; not on a real phone.
+- 2026-12-24: **DP-08c done**: bigger rooms, moving what patients leave, and the sounds outside. Looked at by script in every season, on a phone and a laptop; the sounds are measured, not heard; not on a real phone.
 
 ## Outcome

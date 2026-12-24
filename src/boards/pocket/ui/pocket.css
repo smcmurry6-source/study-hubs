@@ -290,7 +290,7 @@ html:has(.dp-game) .hx-toast{pointer-events:none}html:has(.dp-game) .hx-toast :i
 .dp-game .dp-side .dp-case dl>div{grid-template-columns:1fr;gap:1px}
 .dp-game .dp-boxBtn{display:none;min-height:44px;padding:6px 11px 8px;background:var(--plum);color:#fff7e6;font:400 21px/1 var(--pix)}
 .dp-game .dp-verdict.dp-slim{padding:8px 16px 9px;font-size:27px}.dp-game .dp-verdict.dp-slim b{float:right;font:inherit;color:var(--amber)}
-.dp-game .dp-gift{display:flex;align-items:center;gap:12px}.dp-game .dp-gift img{width:54px;height:54px;object-fit:contain}
+.dp-game .dp-gift{display:flex;align-items:center;gap:12px}.dp-game .dp-gift img{width:54px;height:54px;object-fit:contain}.dp-game .dp-gift small{display:block;font:600 14px/1.3 var(--read);color:var(--soft)}
 .dp-game #dp-round:only-child,.dp-game #dp-bye{grid-column:1/-1}
 /* the next question comes up on the chart that's already there */
 .dp-game #dp-panel.dp-turn{animation:none}.dp-game .dp-turn .dp-main>:is(.dp-body,.dp-verdict){animation:dp-in .2s steps(5)}
@@ -370,13 +370,13 @@ html:has(.dp-game) .hx-toast{pointer-events:none}html:has(.dp-game) .hx-toast :i
   .dp-game .dp-lock{min-height:44px;padding:5px 8px 6px}.dp-game .dp-go{min-height:44px;padding:6px 10px 7px}.dp-game .dp-foot{padding:7px 12px 10px}.dp-game .dp-verdict{padding:7px 14px 8px;font-size:26px}
   .dp-game .dp-sheet h1.dp-logo{font-size:52px}
   /* the sheet takes the corner the buttons are in, so they move under the scene */
-  .dp-game:is(.dp-held,:not([data-phase=play],[data-phase=act],[data-phase=home])) #dp-tools{top:auto;right:auto;left:14px;bottom:14px}
+  .dp-game:is(.dp-held,:not([data-phase=play],[data-phase=act],[data-phase=home],[data-phase=place])) #dp-tools{top:auto;right:auto;left:14px;bottom:14px}
 }
 
 /* the practice with nothing over it: the day and the money, and the three things there are to do */
-.dp-game[data-phase=home] #dp-view{cursor:grab;touch-action:none}.dp-game[data-phase=home] #dp-view:active{cursor:grabbing}
+.dp-game:is([data-phase=home],[data-phase=place]) #dp-view{cursor:grab;touch-action:none}.dp-game:is([data-phase=home],[data-phase=place]) #dp-view:active{cursor:grabbing}
 .dp-game #dp-now{position:absolute;z-index:3;top:13px;left:16px;display:flex;align-items:center;gap:12px;min-height:44px;margin:0;padding:4px 14px 6px;background:var(--dark);color:#fff1d6;font:400 23px/1 var(--pix);pointer-events:none}.dp-game #dp-now b{font:400 30px/1 var(--pix);color:var(--amber)}
-.dp-game #dp-look{display:none;position:absolute;z-index:3;top:73px;right:13px;gap:10px}.dp-game[data-phase=home] #dp-look{display:grid}.dp-game #dp-look [aria-disabled=true] svg{opacity:.3}
+.dp-game #dp-look{display:none;position:absolute;z-index:3;top:73px;right:13px;gap:10px}.dp-game:is([data-phase=home],[data-phase=place]) #dp-look{display:grid}.dp-game[data-phase=place] #dp-look-pot{display:none}.dp-game #dp-look [aria-disabled=true] svg{opacity:.3}
 .dp-game #dp-now[hidden],.dp-game #dp-home[hidden]{display:none}
 .dp-game #dp-home{position:absolute;z-index:3;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,320px) minmax(0,220px) minmax(0,220px);justify-content:center;align-items:end;gap:18px;padding:0 20px calc(20px + env(safe-area-inset-bottom));pointer-events:none}
 .dp-game #dp-home button{pointer-events:auto;position:relative;margin:0;min-height:66px;padding:8px 14px 10px;text-align:center;text-decoration:none;font:400 28px/1 var(--pix)}
@@ -387,6 +387,19 @@ html:has(.dp-game) .hx-toast{pointer-events:none}html:has(.dp-game) .hx-toast :i
 .dp-game #dp-home i{position:absolute;right:-8px;top:-12px;min-width:30px;height:30px;padding:3px 6px 0;background:var(--coral);color:#fff;font:400 24px/1 var(--pix);box-shadow:-3px 0 0 var(--dark),3px 0 0 var(--dark),0 -3px 0 var(--dark),0 3px 0 var(--dark)}
 @media(max-width:680px){.dp-game #dp-home{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:0 14px calc(16px + env(safe-area-inset-bottom))}.dp-game #dp-home button:first-child{grid-column:1/-1}.dp-game #dp-home button{min-height:60px;padding:7px 8px 9px;font-size:26px}}
 @media(max-height:500px){.dp-game #dp-home{padding-bottom:12px;gap:14px}.dp-game #dp-home button{min-height:52px;font-size:24px;padding:5px 10px 7px}.dp-game #dp-home small{margin-top:2px;font-size:13px}}
+/* your things: a row of them to pick from, and what to do with the one in your hand */
+.dp-game #dp-place{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:9px max(14px,calc(50% - 400px)) calc(14px + env(safe-area-inset-bottom));background:var(--paper);color:var(--ink);box-shadow:0 -3px 0 var(--dark),0 -6px 0 var(--line)}.dp-game #dp-place[hidden]{display:none}
+.dp-game #dp-place p{margin:0 0 8px;font:700 15px/1.3 var(--read);color:var(--soft)}.dp-game #dp-place p b{font:400 24px/1 var(--pix);color:var(--ink);margin-right:6px}
+.dp-game #dp-place .dp-plain{--c:var(--dark);margin:0;background:#fffaf0;color:var(--ink);text-decoration:none;border-bottom:4px solid var(--line);box-shadow:-3px 0 0 var(--c),3px 0 0 var(--c),0 -3px 0 var(--c),0 3px 0 var(--c)}
+.dp-game .dp-tray{display:flex;gap:12px;overflow-x:auto;margin:0 -14px 10px;padding:4px 16px 7px;scrollbar-width:thin}
+.dp-game .dp-tray button{flex:none;width:112px;padding:6px 6px 7px;display:grid;justify-items:center;align-content:start;gap:1px;text-align:center}.dp-game .dp-tray span{height:34px;display:grid;place-items:center}.dp-game .dp-tray img{height:34px;width:44px;object-fit:contain;image-rendering:pixelated}
+.dp-game .dp-tray b{font:400 20px/1 var(--pix)}.dp-game .dp-tray small{font:700 13px/1.15 var(--read);color:var(--soft)}
+.dp-game #dp-place .dp-go{display:block;width:100%;max-width:320px;margin:0 auto}
+.dp-game .dp-hold{display:flex;flex-wrap:wrap;gap:12px;padding:3px}.dp-game .dp-hold button{flex:1 1 84px;min-height:48px;padding:6px 4px 8px;font:400 22px/1 var(--pix);text-align:center}
+.dp-game #dp-place .dp-hold .dp-go{max-width:none;width:auto}
+@media(max-width:560px){.dp-game .dp-hold .dp-go{flex-basis:100%}}
+@media(max-height:500px){.dp-game #dp-place{padding-top:6px;padding-bottom:8px}.dp-game #dp-place p{margin-bottom:4px}.dp-game .dp-tray{margin-bottom:6px}.dp-game .dp-tray button{grid-template-columns:auto auto;width:auto;column-gap:8px;justify-items:start;text-align:left}.dp-game .dp-tray span{grid-row:1/3}.dp-game #dp-place .dp-go{min-height:44px}}
+@media(max-height:500px) and (min-width:561px){.dp-game #dp-place:has(.dp-tray){display:grid;grid-template-columns:minmax(0,1fr) 140px;column-gap:16px;align-items:center}.dp-game #dp-place:has(.dp-tray)[hidden]{display:none}.dp-game #dp-place:has(.dp-tray) p{grid-column:1/-1}.dp-game .dp-tray{margin-bottom:0}}
 /* phones: the day over the money, clear of the buttons; on the smallest, the count above the words */
 @media(max-width:480px){.dp-game #dp-now{display:grid;left:11px;gap:3px;padding:6px 10px 7px;font-size:21px}.dp-game #dp-now b{font-size:26px}}
 @media(max-width:379px){.dp-game #dp-now{font-size:18px;padding:6px 8px 7px}.dp-game #dp-home button{font-size:24px}.dp-game #dp-home i{right:-9px;top:-17px;min-width:26px;height:26px;font-size:20px;padding-top:2px}}
