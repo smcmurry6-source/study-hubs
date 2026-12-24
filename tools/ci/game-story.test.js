@@ -135,6 +135,15 @@ test('the opening says what it has to in 110 words, a line at a time, with a pic
   ok(said.reduce((n, b) => n + count(b.say), 0) <= 110); ok(B.reduce((n, b) => n + b.ms, 0) <= 75000); B.forEach((b, i) => { if (!i || B[i - 1].s !== b.s) ok(b.alt, `${b.s} is told to whoever can't see it`); if (b.say) { ok(b.say.length <= 95 && !b.say.includes('—'), b.say); ok(b.ms >= 1400 + count(b.say) * 260, `time to read "${b.say}"`); } for (const [at, n] of b.fx || []) { ok(made.has(n), n); ok(at * 1000 < b.ms, `${b.s}: ${n}`); } });
   eq([...new Set(B.map(b => b.s))].length <= 9, true); ok(!/UAB|Alabama|Birmingham/i.test(JSON.stringify(B)), 'nobody’s real school');
 });
+test('how a region’s story ends: under a minute and 110 words, the story’s own lines in order, and every scene has a picture, a mood, its sheets and words for whoever can’t see it', () => {
+  const ENDS = require(src + 'world/ending.js'), { STORY } = data('story.js'), S = require(src + 'sound/list.json'), { sheets } = require(src + 'world/atlas.js'), made = new Set(Object.values(S.cues).flatMap(c => Object.keys(c))), count = t => t.split(/\s+/).length;
+  for (const r in STORY) {
+    const E = ENDS[r]; ok(E, r); const B = E.beats, said = B.filter(b => b.say), scenes = [...new Set(B.map(b => b.s))], pictures = E.sets({}); ok(said.reduce((n, b) => n + count(b.say), 0) <= 110, r); ok(B.reduce((n, b) => n + b.ms, 0) <= 60000, `${r}: ${B.reduce((n, b) => n + b.ms, 0)} ms`);
+    B.forEach((b, i) => { if (!i || B[i - 1].s !== b.s) ok(b.alt, `${b.s} is told to whoever can't see it`); if (b.say) { ok(b.who && b.say.length <= 70 && !b.say.includes('—'), b.say); ok(b.ms >= 1400 + count(b.say) * 260, `time to read "${b.say}"`); } for (const [at, n] of b.fx || []) { ok(made.has(n), n); ok(at * 1000 < b.ms, `${b.s}: ${n}`); } });
+    for (const s of scenes) { eq(typeof pictures[s], 'function', s); ok(E.heard[s] === null || S.songs[S.songs[E.song].modes[E.heard[s]]], `${s} sounds like nothing there is`); ok(E.air[s] === null || S.airs['air-' + E.air[s]], s); ok(E.turns[s].length && E.turns[s].every(n => sheets[n] || ['opening', 'decor'].includes(n)), s); }
+    const spoken = STORY[r].nights[2].after.filter(l => l[0]).map(l => l[2]); eq(said.map(b => b.say).filter(t => spoken.includes(t)), spoken, 'the almanac has the same words');
+  }
+});
 test('the repairs take exactly his last five hundred dollars, whatever comes first, and every step is a line or two', () => {
   const { FIX, STEPS, SAY, ASKS } = data('firstday.js'), qs = new Map(require('../../hubs/boards/content/questions.json').map(q => [q.id, q])); eq(FIX.map(f => f.cost).reduce((a, b) => a + b), 500); eq(FIX.length, 5); for (const f of FIX) ok(f.name && f.text.length <= 45 && f.done.length <= 45 && f.at.length === 3, f.name);
   for (const k in STEPS) if (Array.isArray(STEPS[k])) ok(STEPS[k][0].length <= 24 && STEPS[k][1].length <= 150, k); ok(SAY.rosa.length <= 90); for (const can of [true, false]) SAY.day({ money: 85, next: 200, can }).forEach(l => ok(l.every(t => t && !/undefined|NaN/.test(t))));
