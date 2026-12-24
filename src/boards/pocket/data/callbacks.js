@@ -111,6 +111,24 @@ module.exports = [
   ['dot', 'wrap:enamel', '“Your.” Your what? That’s neat writing. Whoever it is had somebody to teach them.'],
   ['radio', 'wrap:gumwood wrap:enamel', 'We have a second wrapper. “Kept.” “Your.” I tried them both ways round on the air. Four people rang in, and one of them was crying.'],
 
+  /* ---------- the Canals, and Captain Juno ---------- */
+  ['juno', 'juno3', 'I lay down last night, all the way flat. The ceiling’s very nice. I’d never seen it.'],
+  ['juno', 'old:juno3', 'I bring people to this dock now, and they get off here. Saves me the trip to the mainland.'],
+  ['juno', 'wrap:canals', '“See,” it says. One word, on a candy wrapper. I’ve had longer letters from the harbor board.'],
+  ['marlo', 'told3 juno3', 'The ferry was on time this morning. I’ve had to start a new column.'],
+  ['rosa', 'juno3', 'Captain Juno’s down in my book as “just passing.” Three visits of just passing.'],
+  ['rosa', 'did:hopeful3:tip', 'That résumé’s back, and it’s damp. Under “can you swim” it says “we’ll see.”'],
+  ['dot', 'juno3', 'Juno came in for a loaf and stayed awake the whole time. I nearly didn’t know what to do.'],
+  ['dot', 'old:dot3 juno3', 'No old post turned up, I suppose? No. Well. My mother asks after the place, that’s all. She never says why.'],
+  ['gus', 'juno3', 'Captain Juno’s on time now. I’ve set three clocks by it, and they all agree. It’s unsettling.'],
+  ['gus', 'juno2', 'I held a magnet to your waiting-room clock. It’s still ten past four. My spoons aren’t where I left them.'],
+  ['pip', 'did:swan:drawer', 'You met a swan with PEDALS? Does it know? Don’t tell it.'],
+  ['germ', 'beat:lodger', 'You got the old fellow out? He owed me a chair.'],
+  ['germ', 'did:box3:bargain', 'You’re the one who fell in after the box! It says the water was lovely till then.'],
+  ['letter', 'old:beat:fourthcanal', 'Nobody had ever found me before. I’d got very good at it. I’ve put a light on, now. Yours, the fourth one.'],
+  ['radio', 'did:troll:rest', 'A troll has asked for airtime. He says a dentist sat through all nine verses. I have heard of courage. I had not heard of that.'],
+  ['radio', 'wrap:gumwood wrap:enamel wrap:canals', 'Three wrappers now. “Kept.” “Your.” “See.” I know how every film ends, and I don’t know how this one does. It’s wonderful. I hate it.'],
+
   /* ---------- you were gone a while. Nobody minds ---------- */
   ['rosa', 'away', 'There you are. Your mug’s on its hook. I turned it so the handle faces you.'],
   ['marlo', 'told1 away', '“Timmy, back soon.” I wrote that every morning. This morning I got to cross it out.'],
