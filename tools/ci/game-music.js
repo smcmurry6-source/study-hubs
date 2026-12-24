@@ -37,14 +37,15 @@ async function page(browser) {
   }, list);
   return { ctx, p, errors, asked };
 }
-async function night(browser) {
+/* R: which region's song. The boss is everybody's, and so is the way home from it */
+async function night(browser, R = 'gumwood') {
   const { ctx, p, errors, asked } = await page(browser);
   try {
-    const tones = [...new Set(['gumwood', 'boss'].flatMap(id => Object.keys(LIST.files).filter(n => (n.startsWith(id + '-') || n.startsWith(id + '_')) && LAYERS.includes(n.split('-')[1].replace(/\d$/, ''))).map(pitch)))]; await p.evaluate(t => { window.tones = t; }, tones);
-    await p.click('button'); const r = await p.evaluate(async () => {
+    const tones = [...new Set([R, 'boss'].flatMap(id => Object.keys(LIST.files).filter(n => (n.startsWith(id + '-') || n.startsWith(id + '_')) && LAYERS.includes(n.split('-')[1].replace(/\d$/, ''))).map(pitch)))]; await p.evaluate(t => { window.tones = t; }, tones);
+    await p.click('button'); const r = await p.evaluate(async R => {
       const { s, did, at, sleep } = window, out = {}, mark = k => { out[k] = at(); }, read = async f => { const a = at(); s.asking(true); out.reads.push([a]); await sleep(300); f(); await sleep(2600); out.reads.at(-1)[1] = at(); s.asking(false); return at(); }; out.reads = [];
       // down there, and a fight starts
-      s.grown(2); s.song('gumwood', 0); for (let i = 0; i < 400 && !s.state.now; i++) await sleep(20); let t = at(); s.heat(1); out.fight = await did('fight', t); await sleep(1200);
+      s.grown(2); s.song(R, 0); for (let i = 0; i < 400 && !s.state.now; i++) await sleep(20); let t = at(); s.heat(1); out.fight = await did('fight', t); await sleep(1200);
       // a question: the tune steps out. Four in a row are asked for while he reads, and wait for him
       t = await read(() => s.streak(4)); out.run = await did('run', t); await sleep(300);
       t = await read(() => s.streak(8)); out.five = await did('five', t); await sleep(2200);
@@ -58,7 +59,7 @@ async function night(browser) {
       s.song('boss'); s.heat(1); await did('begin', t = at()); await sleep(900); t = at(); s.heat(2); out.grumpy = await did('grumpy', t); t = at(); s.feel(false, false, true); out.last = await did('last', t); await sleep(1000); t = at(); s.asking(true); out.reads.push([t]); out.settle = await did('grumpy', t); await sleep(1500); out.reads.at(-1)[1] = at(); s.asking(false); out.again = await did('last', at());
       // and this time he loses
       t = at(); s.end(false); s.heat(0); out.home = await did('home', t); s.song('night'); await sleep(1500); out.stays = s.state.now && s.state.now.id; out.log = s.state.log; out.grid = window.grid; out.levels = window.levels; out.most = s.state.most; return out;
-    });
+    }, R);
     const bar = id => list.songs[id].seconds / 8, near = r.log.filter(e => !e.hush && !['begin', 'win', 'color', 'back'].includes(e.what));
     // every change is on a bar of what was playing, by when its sections really began
     const on = (at, id) => { const g = r.grid.filter(g => g.id === id && g.from <= at + .05).at(-1); assert.ok(g, `${id} at ${at}`); const n = (at - g.from) / bar(id); return Math.abs(n - Math.round(n)) * bar(id); }; let was = r.log.find(e => e.what === 'begin').song, held = 0, seen = [];
@@ -73,11 +74,11 @@ async function night(browser) {
     }
     // what each of them sounds like
     const level = (e, song, layer, after = .45) => { const f = pitch(`${song}-${layer}`), l = r.levels.filter(([t]) => t > e.at + after && t < e.at + after + .25); assert.ok(l.length > 2); return l.reduce((a, [, x]) => a + x[f], 0) / l.length; }, is = (e, song, layer) => assert.ok(level(e, song, layer) > .012, `${e.what}: no ${layer} in ${song} (${level(e, song, layer)})`), isnt = (e, song, layer, after) => assert.ok(level(e, song, layer, after) < .008, `${e.what}: ${layer} in ${song} (${level(e, song, layer, after)})`);
-    is(r.fight, 'gumwood', 'bed'); is(r.fight, 'gumwood', 'tune'); is(r.fight, 'gumwood', 'fight'); isnt(r.fight, 'gumwood', 'spark'); is(r.run, 'gumwood', 'spark'); is(r.five, 'gumwood', 'five'); is(r.low, 'gumwood_low', 'bed'); isnt(r.low, 'gumwood', 'bed'); isnt(r.low, 'gumwood', 'fight'); is(r.well, 'gumwood', 'fight'); isnt(r.well, 'gumwood_low', 'bed'); is(r.build, 'gumwood', 'build'); isnt(r.win, 'gumwood', 'bed', .3);
-    for (const k of ['camp', 'peddler', 'encounter']) { is(r[k], 'gumwood_' + k, 'bed'); isnt(r[k], 'gumwood', 'bed'); } is(r.last, 'boss_last', 'bed'); isnt(r.last, 'boss', 'bed'); is(r.settle, 'boss', 'bed'); isnt(r.settle, 'boss_last', 'bed'); is(r.home, 'gumwood_home', 'bed'); assert.equal(r.stays, 'gumwood_home', 'he is played home before the night’s song');
-    assert.ok(r.win.at - r.winAsked < .05, 'the last hit is the downbeat'); assert.ok(r.five.at < r.reads[1][1] + 8 * bar('gumwood'), 'soon'); assert.equal(r.log.filter(e => e.what === 'five').length, 1, 'once'); for (const k of ['fight', 'run', 'low', 'build', 'camp', 'peddler', 'encounter', 'calm', 'grumpy', 'last', 'home']) assert.ok(seen.includes(k), k);
-    assert.ok(asked.includes('gumwood-bed2-a') && !asked.some(n => /^gumwood-bed[013]/.test(n)), 'as healed as the place is, and only that'); assert.ok(!asked.some(n => /gumwood2|radio|story|opening|morning/.test(n)), 'nothing that isn’t wanted'); assert.deepEqual(errors, []);
-    console.log(`music: ${seen.length} changes in a night, each on a bar and none over a question (${seen.join(', ')}, and five notes)`);
+    is(r.fight, R, 'bed'); is(r.fight, R, 'tune'); is(r.fight, R, 'fight'); isnt(r.fight, R, 'spark'); is(r.run, R, 'spark'); is(r.five, R, 'five'); is(r.low, R + '_low', 'bed'); isnt(r.low, R, 'bed'); isnt(r.low, R, 'fight'); is(r.well, R, 'fight'); isnt(r.well, R + '_low', 'bed'); is(r.build, R, 'build'); isnt(r.win, R, 'bed', .3);
+    for (const k of ['camp', 'peddler', 'encounter']) { is(r[k], `${R}_${k}`, 'bed'); isnt(r[k], R, 'bed'); } is(r.last, 'boss_last', 'bed'); isnt(r.last, 'boss', 'bed'); is(r.settle, 'boss', 'bed'); isnt(r.settle, 'boss_last', 'bed'); is(r.home, 'gumwood_home', 'bed'); assert.equal(r.stays, 'gumwood_home', 'he is played home before the night’s song');
+    assert.ok(r.win.at - r.winAsked < .05, 'the last hit is the downbeat'); assert.ok(r.five.at < r.reads[1][1] + 8 * bar(R), 'soon'); assert.equal(r.log.filter(e => e.what === 'five').length, 1, 'once'); for (const k of ['fight', 'run', 'low', 'build', 'camp', 'peddler', 'encounter', 'calm', 'grumpy', 'last', 'home']) assert.ok(seen.includes(k), k);
+    assert.ok(asked.includes(R + '-bed2-a') && !asked.some(n => n.startsWith(R + '-bed') && !n.startsWith(R + '-bed2')), 'as healed as the place is, and only that'); assert.ok(!asked.some(n => /gumwood2|enamel2|radio|story|opening|morning/.test(n)), 'nothing that isn’t wanted'); assert.deepEqual(errors, []);
+    console.log(`music: ${seen.length} changes in a night (${R}), each on a bar and none over a question (${seen.join(', ')}, and five notes)`);
   } finally { await ctx.close(); }
 }
 async function day(browser) {
@@ -98,7 +99,7 @@ async function day(browser) {
 async function scenes(browser) { const { ctx, p, errors } = await page(browser); try { await p.click('button'); const r = await p.evaluate(async () => { const { s, at, sleep, did } = window, wait = async f => { for (let i = 0; i < 1000 && !f(); i++) await sleep(20); };
       s.air(null); s.song('story'); await wait(() => s.state.now); let t = at(); s.mood('uneasy'); const uneasy = await did('uneasy', t); await wait(() => s.state.now && s.state.now.id === 'story_uneasy'); s.song('opening'); await wait(() => s.state.now); await sleep(500); t = at(); s.mood('mail'); const mail = await did('mail', t); return { uneasy, mail, cut: mail.at - t };
     }); assert.deepEqual(errors, []); assert.equal(r.mail.song, 'opening_mail'); assert.ok(r.cut < 1.2, `the picture was cut ${r.cut.toFixed(2)} s before`); assert.equal(r.uneasy.song, 'story_uneasy'); } finally { await ctx.close(); } }
-module.exports = async browser => { await Promise.all([night(browser), day(browser), scenes(browser)]); };
+module.exports = async browser => { await Promise.all([night(browser), night(browser, 'enamel'), day(browser), scenes(browser)]); };
 if (require.main === module) (async () => {
   const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright'), browser = await guard.launch(chromium, { executablePath: process.env.CHROMIUM_PATH, args: ['--autoplay-policy=no-user-gesture-required'] });
   try { await module.exports(browser); } finally { await browser.close(); }

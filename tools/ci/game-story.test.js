@@ -139,9 +139,8 @@ test('the opening says what it has to in 110 words, a line at a time, with a pic
 });
 test('how a region’s story ends: under a minute and 110 words, the story’s own lines in order, and every scene has a picture, a mood, its sheets and words for whoever can’t see it', () => {
   const ENDS = require(src + 'world/ending.js'), { STORY } = data('story.js'), S = require(src + 'sound/list.json'), { sheets } = require(src + 'world/atlas.js'), made = new Set(Object.values(S.cues).flatMap(c => Object.keys(c))), count = t => t.split(/\s+/).length;
-  const WAITS = ['enamel'];      // DP-11b stages it (docs/boards/game/BUILD.md). Until then its last scene is told like the others
-  eq(Object.keys(STORY).filter(r => !ENDS[r]), WAITS); for (const r in STORY) {
-    const E = ENDS[r]; if (!E) continue; const B = E.beats, said = B.filter(b => b.say), scenes = [...new Set(B.map(b => b.s))], pictures = E.sets({}); ok(said.reduce((n, b) => n + count(b.say), 0) <= 110, r); ok(B.reduce((n, b) => n + b.ms, 0) <= 60000, `${r}: ${B.reduce((n, b) => n + b.ms, 0)} ms`);
+  eq(Object.keys(STORY).filter(r => !ENDS[r]), [], 'every region has one'); for (const r in STORY) {
+    const E = ENDS[r], B = E.beats, said = B.filter(b => b.say), scenes = [...new Set(B.map(b => b.s))], pictures = E.sets({}); ok(said.reduce((n, b) => n + count(b.say), 0) <= 110, r); ok(B.reduce((n, b) => n + b.ms, 0) <= 60000, `${r}: ${B.reduce((n, b) => n + b.ms, 0)} ms`);
     B.forEach((b, i) => { if (!i || B[i - 1].s !== b.s) ok(b.alt, `${b.s} is told to whoever can't see it`); if (b.say) { ok(b.who && b.say.length <= 70 && !b.say.includes('—'), b.say); ok(b.ms >= 1400 + count(b.say) * 260, `time to read "${b.say}"`); } for (const [at, n] of b.fx || []) { ok(made.has(n), n); ok(at * 1000 < b.ms, `${b.s}: ${n}`); } });
     for (const s of scenes) { eq(typeof pictures[s], 'function', s); ok(E.heard[s] === null || S.songs[S.songs[E.song].modes[E.heard[s]]], `${s} sounds like nothing there is`); ok(E.air[s] === null || S.airs['air-' + E.air[s]], s); ok(E.turns[s].length && E.turns[s].every(n => sheets[n] || ['opening', 'decor'].includes(n)), s); }
     const spoken = STORY[r].nights[2].after.filter(l => l[0]).map(l => l[2]); eq(said.map(b => b.say).filter(t => spoken.includes(t)), spoken, 'the almanac has the same words');

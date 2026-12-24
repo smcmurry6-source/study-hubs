@@ -8,6 +8,7 @@ songs.py: layers that join them, and small songs of their own at the same pace, 
 Then the scenes of a story, and the opening's."""
 from songs import *
 import others      # the songs that take turns
+import heights     # Enamel Heights' two
 from songs import SONGS, PAGES
 from band import line, chords, voiced, near, rng
 
@@ -24,42 +25,44 @@ def more(id, layer, name, how, notes, secs=None):
     s = SONGS[id]; s['mix'][name] = (how[0], layer, *how[1:])
     for q in secs or s['parts']: s['parts'][q][name] = notes(PAGES[id][0][q]) if callable(notes) else notes[q]
 FIVE = [[0, .5, 72, .8], [.5, .5, 77, .85], [1, 1.5, 79, .95], [2.5, .5, 84, .9], [3, 3, 81, 1]]      # Timmy's, in F
-def fits(ch, k=0):      # the bars nothing in them is a half step from a note of his
-    return [b for b in range(8) if all(not {(p - k) % 12 for p in pcs} & {1, 3, 6, 8, 11} for at, d, pcs, _, _ in ch if b * 4 <= at < b * 4 + 4)]
+def fits(ch, k=0, n=4):      # the bars nothing in them is a half step from a note of his. Not the last: they'd ring on into the next section
+    return [b for b in range(7) if all(not {(p - k) % 12 for p in pcs} & {1, 3, 6, 8, 11} for at, d, pcs, _, _ in ch if b * n <= at < b * n + n)]
+LONELY = 'd4:1.5 a4:.5 g4:2 | f4:3 r:1 | r:4 | r:2 f4:1 eb4:1 | d4:1.5 a4:.5 bb4:2 | g4:3 r:1 | r:4 | a3:3 r:1'
 
 # ================================================================ a fight
-def fights(id, low, k=0, big=False):
-    """low: eight bars of darker chords. k: the key his notes are in, half steps from F. big: a boss."""
-    s = SONGS[id]; ch = PAGES[id][0]; room, bpm = s['room'], s['bpm']; m = s.setdefault('modes', {})
-    climb = lambda n: [[a, d, p, v * (.35 + .65 * ((a % 8) / 8))] for a, d, p, v in n]      # every two bars it swells, and starts again
-    rolls = climb(beat({38: 'o---o---o-o-o-oo'}, 8, .8)); toms = climb(beat({41: 'x.....o.x...o.o.', 36: 'x.......x.....o.'}, 8, .85))
+def fights(id, low, k=0, big=False, lonely=LONELY, who='bassoon', sings='flute'):
+    """low: eight bars of darker chords, and over them, `lonely`, on `who`. k: the key his notes are in, half steps from F; `sings` holds the last of them. big: a boss."""
+    s = SONGS[id]; ch = PAGES[id][0]; room, bpm = s['room'], s['bpm']; m = s.setdefault('modes', {}); n = s['beats']; w = 8 if n == 4 else n
+    climb = lambda x: [[a, d, p, v * (.35 + .65 * ((a % w) / w))] for a, d, p, v in x]      # every two bars (of four) it swells, and starts again
+    rolls = climb(beat({38: 'o---o---o-o-o-oo'} if n == 4 else {38: 'o---o---o---o-o-o-o-oooo'}, 2 * n, .8)); toms = climb(beat({41: 'x.....o.x...o.o.', 36: 'x.......x.....o.'} if n == 4 else {41: 'x.....o.....x...o...o.o.', 36: 'x...........x.......o...'}, 2 * n, .85))
     s['parts']['a'] |= {'rolls1': rolls, 'toms1': toms, 'five1': up(FIVE, 12 + k), 'five2': up(FIVE, k), 'five3': up(FIVE, k)}
-    s['mix'] |= {'rolls1': ('orch', 'build', -4, .1, .6, .2, {}), 'toms1': ('taiko', 'build', -1, -.1, .6, .22, {'keys': {41: 45, 36: 38}}), 'five1': ('glock', 'five', -4, .15, .5, .5, {}), 'five2': ('celesta', 'five', -4, -.15, .6, .45, {}), 'five3': ('trumpet' if big else 'flute', 'five', -4, 0, .4, .4, {'hi': 7000})}
-    s['five'] = {q: b for q in ch for b in [fits(ch[q], k)] if b}
-    l = chords(low); beats = [[b * 4 + at, .3, 36, v] for b in range(8) for at, v in ((0, .62), (.5, .36))]
-    song(id + '_low', small=True, secs='a', bpm=bpm, key=s['key'], room=room, loud=-4, mono=True, air=-3, parts=lambda _: {
-        'pulse': beats, 'under': joined(bass(l, 36, [(0, 3.9, 'r')], .5)), 'dark': pad(l, 46, 62, 3, .4), 'alone': line('d4:1.5 a4:.5 g4:2 | f4:3 r:1 | r:4 | r:2 f4:1 eb4:1 | d4:1.5 a4:.5 bb4:2 | g4:3 r:1 | r:4 | a3:3 r:1', .5, 8)}, mix={
-        'pulse': ('taiko', 'bed', -4, 0, .4, .3, {'keys': {36: 38}, 'hi': 1400}), 'under': ('contrabass', 'bed', -6, 0, .3, .25, {'hi': 1500}), 'dark': ('slowstrings', 'bed', -7, 0, 1, .5, {'lo': 120, 'hi': 3600}), 'alone': ('bassoon' if not big else 'horn', 'tune', -2, -.1, .4, .5, {'hi': 4000}),
+    s['mix'] |= {'rolls1': ('orch', 'build', -4, .1, .6, .2, {}), 'toms1': ('taiko', 'build', -1, -.1, .6, .22, {'keys': {41: 45, 36: 38}}), 'five1': ('glock', 'five', -4, .15, .5, .5, {}), 'five2': ('celesta', 'five', -4, -.15, .6, .45, {}), 'five3': ('trumpet' if big else sings, 'five', -4, 0, .4, .4, {'hi': 7000})}
+    s['five'] = {q: b for q in ch for b in [fits(ch[q], k, n)] if b}
+    l = chords(low, n); beats = [[b * n + at, .3, 36, v] for b in range(8) for at, v in ((0, .62), (.5, .36))]
+    song(id + '_low', small=True, secs='a', bpm=bpm, beats=n, key=s['key'], room=room, loud=-4, mono=True, air=-3, parts=lambda _: {
+        'pulse': beats, 'under': joined(bass(l, 36, [(0, n - .1, 'r')], .5)), 'dark': pad(l, 46, 62, 3, .4), 'alone': line(lonely, .5, 8, n)}, mix={
+        'pulse': ('taiko', 'bed', -4, 0, .4, .3, {'keys': {36: 38}, 'hi': 1400}), 'under': ('contrabass', 'bed', -6, 0, .3, .25, {'hi': 1500}), 'dark': ('slowstrings', 'bed', -7, 0, 1, .5, {'lo': 120, 'hi': 3600}), 'alone': (who if not big else 'horn', 'tune', -2, -.1, .4, .5, {'hi': 4000}),
     }); m['low'] = id + '_low'
 
-def alone(id, tune, ch, bpm=80):      # one instrument that plays you home
-    c = chords(ch); song(id + '_home', small=True, secs='a', bpm=bpm, key=SONGS[id]['key'], room='hall', once=True, loud=-3, mono=True, parts=lambda _: {'harp': tune + soft(arp(c, 48, 67, [0, 2, 1, 2], 1, .4, 2.4), .9) + bass(c, 41, [(0, 3.5, 'r')], .42)}, mix={'harp': ('harp', 'bed', 0, 0, .8, .45, {})}); SONGS[id]['modes']['home'] = id + '_home'
+def alone(id, tune, ch, bpm=80, beats=4):      # one instrument that plays you home
+    c = chords(ch, beats); song(id + '_home', small=True, secs='a', bpm=bpm, beats=beats, key=SONGS[id]['key'], room='hall', once=True, loud=-3, mono=True, parts=lambda _: {'harp': tune + soft(arp(c, 48, 67, [0, 2, 1, 2] if beats == 4 else [0, 2, 1, 3, 2, 1], 1, .4, 2.4), .9) + bass(c, 41, [(0, beats - .5, 'r')], .42)}, mix={'harp': ('harp', 'bed', 0, 0, .8, .45, {})}); SONGS[id]['modes']['home'] = id + '_home'
 
 # ================================================================ on the way down
-def stops(id, fire, snail, stranger):
-    """Which section each borrows, and how far the tune moves to sit where the instrument sounds best."""
-    s = SONGS[id]; ch, tunes = PAGES[id]; about = dict(secs='a', bpm=s['bpm'], key=s['key'], swing=s['swing'], mono=True, small=True); m = s.setdefault('modes', {})
-    (q, k), (r, j), (t, i) = fire, snail, stranger
-    song(id + '_camp', room='parlor', loud=-3, **about, parts=lambda _: {'kalimba': up(tunes[q], k), 'guitar': arp(ch[q], 45, 62, [0, 2, 1, 3], 1, .42, 2.2), 'low': bass(ch[q], 40, [(0, 3, 'r')], .42)}, mix={'kalimba': ('kalimba', 'bed', 0, .1, .6, .4, {}), 'guitar': ('guitar', 'bed', -6, -.2, .7, .3, {}), 'low': ('pizz', 'bed', -8, 0, .3, .2, {})})
-    wheeze = comp(ch[r], 55, 69, [(1, .35, 1), (3, .3, .85)], 3, .5)
-    song(id + '_peddler', room='parlor', loud=-3, **about, parts=lambda _: {'squeeze': up(tunes[r], j), 'wheeze': wheeze, 'pizz': bass(ch[r], 40, [(0, .7, 'r'), (2, .7, '5')], .6), 'shell': beat({76: '....o.......o...'}, 8, .4)}, mix={'squeeze': ('accordion', 'bed', 0, .1, .5, .22, {'hi': 6500}), 'wheeze': ('accordion', 'bed', -9, -.25, .5, .2, {'hi': 5000}), 'pizz': ('pizz', 'bed', -5, 0, .3, .2, {}), 'shell': ('kit', 'bed', -16, .3, .5, .3, {})})
-    song(id + '_encounter', room=s['room'], loud=-3, **about, parts=lambda _: {'who': up(tunes[t], i), 'vibes': comp(ch[t], 57, 74, [(0, 3.4, 1)], 3, .4, .08), 'tip': joined(bass(ch[t], 40, [(0, .5, 'r'), (2.5, .4, '5')], .5))}, mix={'who': ('clarinet', 'tune', 0, 0, .4, .4, {}), 'vibes': ('vibes', 'bed', -8, .2, .8, .5, {}), 'tip': ('pizz', 'bed', -8, -.2, .4, .3, {})})
+def stops(id, fire, snail, stranger, band=('kalimba', 'guitar', 'pizz', 'clarinet', 'vibes')):
+    """Which section each borrows, and how far the tune moves to sit where the instrument sounds best. band: who plays the tune by the fire, what's
+    under it, what plucks, who the stranger is and what's under them (the snail always plays its accordion)."""
+    s = SONGS[id]; ch, tunes = PAGES[id]; n = s['beats']; about = dict(secs='a', bpm=s['bpm'], beats=n, key=s['key'], swing=s['swing'], mono=True, small=True); m = s.setdefault('modes', {})
+    (q, k), (r, j), (t, i) = fire, snail, stranger; sings, strums, plucks, who, rings = band; hits = lambda c, lo, hi, at, *a: comp(c, lo, hi, at, *a) if n == 4 else heights.six(c, lo, hi, at, *a)
+    song(id + '_camp', room='parlor', loud=-3, **about, parts=lambda _: {sings: up(tunes[q], k), strums: arp(ch[q], 45, 62, [0, 2, 1, 3] if n == 4 else [0, 2, 1, 3, 2, 1], 1, .42, 2.2), 'low': bass(ch[q], 40, [(0, n - 1, 'r')], .42)}, mix={sings: (sings, 'bed', 0, .1, .6, .4, {}), strums: (strums, 'bed', -6, -.2, .7, .3, {}), 'low': (plucks, 'bed', -8, 0, .3, .2, {})})
+    wheeze = hits(ch[r], 55, 69, [(1, .35, 1), (3, .3, .85)] if n == 4 else [(1, .35, 1), (2, .3, .8), (4, .35, .95), (5, .3, .8)], 3, .5)
+    song(id + '_peddler', room='parlor', loud=-3, **about, parts=lambda _: {'squeeze': up(tunes[r], j), 'wheeze': wheeze, 'pizz': bass(ch[r], 40, [(0, .7, 'r'), (n / 2, .7, '5')], .6), 'shell': beat({76: '....o.......o...' if n == 4 else '....o...o.......o...o...'}, 2 * n, .4)}, mix={'squeeze': ('accordion', 'bed', 0, .1, .5, .22, {'hi': 6500}), 'wheeze': ('accordion', 'bed', -9, -.25, .5, .2, {'hi': 5000}), 'pizz': (plucks, 'bed', -5, 0, .3, .2, {}), 'shell': ('kit', 'bed', -16, .3, .5, .3, {})})
+    song(id + '_encounter', room=s['room'], loud=-3, **about, parts=lambda _: {'who': up(tunes[t], i), rings: hits(ch[t], 57, 74, [(0, n - .6, 1)], 3, .4, .08), 'tip': joined(bass(ch[t], 40, [(0, .5, 'r'), (2.5 if n == 4 else 3, .4, '5')], .5))}, mix={'who': (who, 'tune', 0, 0, .4, .4, {}), rings: (rings, 'bed', -8, .2, .8, .5, {}), 'tip': (plucks, 'bed', -8, -.2, .4, .3, {})})
     m |= {k: f'{id}_{k}' for k in ('camp', 'peddler', 'encounter')}
 
-def heals(id):
-    more(id, 'grow1', 'lanterns', ('celesta', -11, .35, .6, .5, {}), lambda ch: arp(ch, 72, 89, [0, None, 2, None, 1, None, 3, None], .5, .42, 2))
-    more(id, 'grow2', 'people', ('horn', -9, -.3, .5, .4, {}), lambda ch: joined(one(ch, 50, 62, .46)))
-    more(id, 'grow3', 'flowers', ('strings', -9, .15, .9, .45, {'lo': 300}), lambda ch: joined(one(ch, 69, 82, .42)))
+def heals(id, band=('celesta', 'horn', 'strings')):
+    more(id, 'grow1', 'lanterns', (band[0], -11, .35, .6, .5, {}), lambda ch: arp(ch, 72, 89, [0, None, 2, None, 1, None, 3, None], .5, .42, 2))
+    more(id, 'grow2', 'people', (band[1], -9, -.3, .5, .4, {}), lambda ch: joined(one(ch, 50, 62, .46)))
+    more(id, 'grow3', 'flowers', (band[2], -9, .15, .9, .45, {'lo': 300}), lambda ch: joined(one(ch, 69, 82, .42)))
     SONGS[id]['grow'] = 3
 
 # ================================================================ the season, by day
@@ -87,6 +90,13 @@ def quarter(q):      # the whole band, a step up and a tenth faster: it's played
     p = {k: up(v, 0 if SONGS['boss']['mix'][k][0] in ('orch', 'taiko') else 2) for k, v in SONGS['boss']['parts'][q].items() if SONGS['boss']['mix'][k][1] in ('bed', 'tune', 'fight', 'spark')}
     return p | {'brass': up(PAGES['boss'][1][q], 2 if q == 'a' else -10), 'cym': [[0, 2, 57, .7], [16, 2, 57, .6]]}
 song('boss_last', tight=True, secs='ab', bpm=123, key=2, room='pit', air=2, loud=1.5, parts=quarter, mix={k: (v[0], 'bed', *v[2:]) for k, v in SONGS['boss']['mix'].items() if v[1] in ('bed', 'tune', 'fight', 'spark')} | {'brass': ('trumpet', 'bed', -5, .2, .4, .34, {'hi': 7500}), 'cym': ('orch', 'bed', -12, 0, .8, .3, {})}); SONGS['boss']['modes']['last'] = 'boss_last'
+
+# ================================================================ Enamel Heights
+COLD = ('musicbox', 'harp', 'contrabass', 'ocarina', 'bowed'); ICE = ('crystal', 'oohs', 'tremolo')
+fights('enamel', 'Em | Em | Cm/Eb | Cm/Eb | Am/E | Am/E | F/E | B7sus4', k=2, who='englishhorn', sings='panflute', lonely='e4:1.5 b4:.5 a4:2 | g4:3 r:1 | r:4 | r:2 g4:1 eb4:1 | e4:1.5 b4:.5 c5:2 | a4:3 r:1 | r:4 | b3:3 r:1'); heals('enamel', ICE); stops('enamel', ('b', 0), ('d', -12), ('c', 0), COLD)
+alone('enamel', line('b4:.5 e5:.5 f#5:1.5 b5:.5! g5:1 | e5:1.5 d5:.5 c5:1 e5:1 | b4:.5 d5:.5 g5:1.5 b5:.5 a5:1 | f#5:2 d5:1 f#5:1 | b4:.5 e5:.5 f#5:1.5 b5:.5! g5:1 | c6:1.5 b5:.5 g5:1 e5:1 | a5:1 g5:1 f#5:1 a5:1 | g5:4', .66, 8), 'Em | C | G | D | Em | C | Am7 D7 | G')
+fights('enamel2', 'F#m | F#m | Dm/F | Dm/F | Bm/F# | Bm/F# | G/F# | C#7sus4', k=4, who='englishhorn', sings='panflute', lonely='f#4:2 c#5:1 b4:3 | a4:4 r:2 | r:6 | r:3 a4:2 f4:1 | f#4:2 c#5:1 d5:3 | b4:4 r:2 | r:6 | c#4:4 r:2'); heals('enamel2', ICE); stops('enamel2', ('a', 0), ('d', -12), ('c', 0), COLD)
+alone('enamel2', line('c#5:1 f#5:1 g#5:2 c#6:1! a5:1 | a5:3 f#5:2 d5:1 | e5:1 a5:1 b5:2 c#6:1 b5:1 | b5:3 g#5:2 r:1 | c#5:1 f#5:1 g#5:2 c#6:1! a5:1 | d6:2 a5:1 f#5:3 | b5:2 a5:1 g#5:2 b5:1 | a5:6', .66, 8, 6), 'F#m | D | A | E | F#m | D | Bm7 E7 | A', bpm=112, beats=6)
 
 # ================================================================ the practice
 TIMES = {t: [t, t + '2', t + '3'] for t in ('morning', 'evening', 'night')}
@@ -121,4 +131,4 @@ song('opening_desk', secs='a', bpm=80, key=0, room='hall', loud=-1, parts=lambda
 SONGS['opening']['modes'] = {k: 'opening_' + k for k in ('mail', 'ferry', 'door', 'desk')}
 
 # which songs take turns, by the name the game asks for. DAY: the practice's, which rest between songs and take in the radio's tunes
-CYCLES = {**TIMES, 'gumwood': ['gumwood', 'gumwood2']}; DAY = list(TIMES)
+CYCLES = {**TIMES, 'gumwood': ['gumwood', 'gumwood2'], 'enamel': ['enamel', 'enamel2']}; DAY = list(TIMES)

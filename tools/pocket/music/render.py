@@ -81,7 +81,10 @@ def listing():
     files, line = {}, lambda o: json.dumps(o, separators=(',', ':')); told = os.path.join(os.path.dirname(LIST), 'list.json')
     for f in sorted(os.listdir(OUT)):
         if f.endswith('.mp3'): b = open(os.path.join(OUT, f), 'rb').read(); files[f[:-4]] = [hashlib.sha1(b).hexdigest()[:10], len(b)]
-    about = {n: json.load(open(os.path.join(OUT, n + '.json'))) for n in (*fx.PACKS, *fx.AIRS)}; was, now = [open(f).read() if os.path.exists(f) else '' for f in (LIST, told)]
+    was, now = [open(f).read() if os.path.exists(f) else '' for f in (LIST, told)]; had = json.loads(now or '{"cues":{},"airs":{}}')
+    def of(n):      # a pack fetched by sounds.mjs, and not made here, is as the list already has it
+        f = os.path.join(OUT, n + '.json'); return json.load(open(f)) if os.path.exists(f) else had['airs'][n] if n in had['airs'] else {'cues': had['cues'][n], 'click': had['click']}
+    about = {n: of(n) for n in (*fx.PACKS, *fx.AIRS)}
     each = lambda o: '{\n' + ',\n'.join(f'{line(k)}:{line(v)}' for k, v in o.items()) + '\n}'
     text = '{"lead":%s,"click":%s,"rest":%s,\n"files":%s,\n"cycles":%s,"day":%s,\n"songs":%s,\n"airs":%s,\n"cues":{\n%s\n}}\n' % (LEAD, about['fx']['click'], REST, each(files), line(moods.CYCLES), line(moods.DAY), each({n: about_song(n, s, files) for n, s in SONGS.items()}), line({n: about[n] for n in fx.AIRS}), ',\n'.join(f'{line(p)}:{each(about[p]["cues"])}' for p in fx.PACKS))
     open(told, 'w').write(text); same = 'up: true' in was and now == text
@@ -94,7 +97,8 @@ def main(a):
     import fx
     if a == ['list']: return listing()
     os.makedirs(OUT, exist_ok=True); jobs = int(a[a.index('--jobs') + 1]) if '--jobs' in a else 4; named = [n for n in SONGS for x in a if n == x or x.endswith('*') and n.startswith(x[:-1])]
-    todo = [(make, s) for s in named or (SONGS if 'songs' in a or 'fx' not in a else [])] + [(make_fx, n) for n in ((*fx.PACKS, *fx.AIRS) if 'fx' in a or not (named or 'songs' in a) else [])]
+    some = [n for n in (*fx.PACKS, *fx.AIRS) if n in a]; every = not (named or some or 'songs' in a or 'fx' in a)      # `fx-enamel` alone, `fx` for them all
+    todo = [(make, s) for s in named or (SONGS if 'songs' in a or every else [])] + [(make_fx, n) for n in some or ((*fx.PACKS, *fx.AIRS) if 'fx' in a or every else [])]
     with mp.Pool(jobs) as pool:
         for name, size in pool.imap_unordered(one, todo): print(name, f'{sum(size.values()) / 1024:.0f} KB', {l: round(sum(v for k, v in size.items() if f'-{l}-' in k) / 1024) for l in LAYERS if any(f'-{l}-' in k for k in size)}, flush=True)
     listing()

@@ -130,6 +130,23 @@ def calculus(r, i): p = 74 + 5 * i; return fit(voice(r, [('o', 'r', p, p * .86, 
 def calculusroar(r, i): p = 66 + 4 * i; return fit(voice(r, [('u', 'a', p, p * 1.45, .3), ('a', 'o', p * 1.5, p * .7, .75)], 1.8, .9, .35), .5 * crumbs(r, .9, 26, -1.1, .9), .5 * thud(r, 80, 34, .8, .25, .1))
 
 # the moments: short pieces of music, in F
+# Enamel Heights' five, what the acid does to snow, and its wheel
+def mutans(r, i): p = 380 + 30 * i; return fit(voice(r, [('o', 'i', p, p * 1.3, .06), ('u', 'o', p * 1.25, p * .95, .07), ('o', 'i', p * 1.1, p * 1.45, .06), ('i', 'u', p * 1.4, p * .8, .1)][i % 2:], .62, .3, .1, .55), at(.05, .35 * bubble(r, 620 + 90 * i, .06)))
+def mutansroar(r, i): p = 330 + 20 * i; return fit(voice(r, [('u', 'i', p, p * 1.7, .13), ('i', 'a', p * 1.75, p * 1.3, .12), ('a', 'o', p * 1.5, p * .7, .34)], .68, .6, .2, .5), *(at(.12 + .07 * k, .4 * bubble(r, r.uniform(420, 900), .06)) for k in range(5)))
+def lacto(r, i): p = 205 + 14 * i; return voice(r, [('m', 'a', p, p * 1.22, .2), ('a', 'o', p * 1.2, p * .72, .34)], .84, .12, .3)      # it had only just got to sleep
+def lactoroar(r, i): p = 190 + 10 * i; return fit(voice(r, [('m', 'a', p, p * 1.6, .26), ('a', 'e', p * 1.62, p * 1.35, .2), ('e', 'u', p * 1.3, p * .6, .36)], .9, .55, .35), .3 * sweep(r, .7, 700, 2400, .8) * env(.7, .2, .18))
+def gremlin(r, i): p = 640 + 40 * i; return voice(r, [x for k in range(3 + i % 2) for x in (('i', 'e', p * (1.1, 1.3, 1.05, .95)[k], p * (.95, 1.05, .85, .75)[k], .065), (0, 0, 0, 0, .025))], .5, .25, .16)      # it's got something of yours
+def gremlinroar(r, i): p = 560 + 30 * i; return voice(r, [('i', 'e', p, p * 1.7, .1), ('e', 'i', p * 1.3, p * 2, .1), ('i', 'a', p * 2, p * 1.1, .28)], .54, .6, .24)
+def whitespot(r, i): p = 290 + 18 * i; return fit(voice(r, [('u', 'o', p, p * 1.12, .24), ('o', 'u', p * 1.1, p * .9, .36)], .95, .02, 1.1), .25 * sweep(r, .6, 1500, 3200, .4) * np.sin(np.linspace(0, math.pi, int(.6 * SR))) ** 2)      # hardly there
+def whitespotroar(r, i): p = 260 + 12 * i; return fit(voice(r, [('u', 'a', p, p * 1.5, .34), ('a', 'u', p * 1.5, p * .75, .5)], 1, .25, 1.4), .5 * sweep(r, .85, 900, 4200, .5) * np.sin(np.linspace(0, math.pi, int(.85 * SR))) ** 2, *(at(.2 + .09 * k, .16 * ring(r, .4, f, GLASS, .1)) for k, f in enumerate((1975, 2349, 2960))))
+def cavity(r, i): p = 62 + 5 * i; x = fit(voice(r, [('u', 'o', p, p * 1.12, .34), ('o', 'u', p * 1.1, p * .8, .5)], 2, .55, .3), .4 * wave(glide(98 + 6 * i, 72, .8), (1, .3)) * env(.8, .1, .25)); return x + .5 * np.concatenate([np.zeros(int(.11 * SR)), x])[:len(x)]      # there's a lot of room in there
+def cavityroar(r, i): p = 56 + 4 * i; x = fit(voice(r, [('u', 'a', p, p * 1.6, .36), ('a', 'o', p * 1.62, p * .7, .85)], 2.1, .8, .45), .6 * thud(r, 76, 30, .9, .3, .1), .5 * air(r, 1.1, 90, 900) * env(1.1, .25, .3), .4 * crumbs(r, 1, 20, -.9, 1)); return x + .5 * np.concatenate([np.zeros(int(.13 * SR)), x])[:len(x)]
+def fizz(r, i): d = .62; n = int(d * SR); pops = np.zeros(n + SR // 5); [pops.__setitem__(slice(a, a + len(b)), pops[a:a + len(b)] + b) for a, b in ((int(r.beta(1, 1.8) * d * SR), bubble(r, r.uniform(1500, 4200), .014) * r.uniform(.15, .8)) for _ in range(60))]; return fit(.7 * cut(r.normal(0, 1, n), 3200, 12000) * env(d, .03, .2) * (.7 + .3 * np.sin(TAU * 13 * T(d) + i)) * .5, .8 * pops, .4 * bubble(r, 420 + 60 * i, .1))
+def squeal(r, f, d): return wave(glide(f * .93, f, d, .5) * (1 + .006 * np.sign(np.sin(TAU * 47 * T(d)))), (1, .5, .28, .12)) * np.sin(np.linspace(0, math.pi, int(d * SR))) ** .7 * (.7 + .3 * np.sin(TAU * 94 * T(d)))
+FLAT = 1318.5 * 2 ** (-.35 / 12)      # an E, and the canary's right about it
+def wheel(r, i): return fit(squeal(r, FLAT, .3), at(1.05, .9 * squeal(r, FLAT, .38)), at(2.4, .7 * squeal(r, FLAT * .985, .55)), at(3.25, .9 * thud(r, 120, 48, .4, .1, .5)), at(3.25, .4 * ring(r, .6, 410, METAL, .1)), at(3.4, .3 * crumbs(r, .4, 9, 0, 1.4)))      # round, and round, and that's that
+def crunch(r, i): return fit(.8 * cut(r.normal(0, 1, int(.11 * SR)), 1100, 7000) * env(.11, .012, .03) * (1 + .8 * np.sign(np.sin(TAU * (120 + 17 * i) * T(.11)))) * .4, .35 * thud(r, 190, 110, .08, .02, .1))      # a small boot in snow
+
 def arp(inst, ns, gap, l=.4, v=.7, t=0): return [(t + k * gap, n, l, v) for k, n in enumerate(ns)]
 def built(r, i): return fit(play('celesta', arp('', (72, 77, 81, 84, 89), .07), 1.5), .7 * play('harp', arp('', (53, 60, 65, 69), .035, 1), 1.6), .5 * play('horn', [(.14, n, .6, .55) for n in (60, 65, 69)], 1.2), .3 * play('glock', [(.35, 89 + (0, 4, 7)[i], .6, .5)], 1.4))
 def grumpy(r, i): return fit(play('timpani', [(k * .055, 38, .06, .35 + .05 * k) for k in range(10)] + [(.56, 38, .5, .95)], 1.7), .8 * play('trombone', [(.56, 38, .55, .85), (.56, 45, .55, .8), (.56, 51, .55, .75)], 1.6), .6 * play('strings', [(0, 62, .55, .5), (0, 63, .55, .5), (.56, 57, .4, .8)], 1.4))
@@ -155,6 +172,8 @@ EFFECTS = {
     'grumpy': E(grumpy, -14.5, echo=.2, n=1), 'chord': E(chord, -14, echo=.25, n=1), 'cleared': E(cleared, -14.5, echo=.2, n=1), 'bosscleared': E(bosscleared, -13.5, echo=.25, n=1), 'lose': E(lose, -18, echo=.25, n=1), 'pay': E(pay, -18, echo=.12, n=1),
     'spit': E(spit, -20, 'fx-gumwood'), 'splat': E(splat, -20, 'fx-gumwood'), 'bite': E(bite, -18, 'fx-gumwood'), 'chomp': E(chomp, -14.5, 'fx-gumwood'), 'spin': E(spin, -20, 'fx-gumwood'), 'dart': E(dart, -20, 'fx-gumwood'), 'link': E(link, -20, 'fx-gumwood'), 'stomp': E(stomp, -17, 'fx-gumwood'), 'slam': E(slam, -14, 'fx-gumwood'), 'rocks': E(rocks, -16, 'fx-gumwood'), 'splash': E(splash, -22, 'fx-gumwood'),
     'gingi': E(gingi, -20, 'fx-gumwood'), 'gingiroar': E(gingiroar, -15, 'fx-gumwood', .15), 'trep': E(trep, -21.5, 'fx-gumwood'), 'treproar': E(treproar, -17, 'fx-gumwood', .15), 'fuso': E(fuso, -20.5, 'fx-gumwood'), 'fusoroar': E(fusoroar, -16, 'fx-gumwood', .15), 'tanny': E(tanny, -21, 'fx-gumwood'), 'tannyroar': E(tannyroar, -17, 'fx-gumwood', .15), 'calculus': E(calculus, -18, 'fx-gumwood', .15), 'calculusroar': E(calculusroar, -14, 'fx-gumwood', .2),
+    'mutans': E(mutans, -20.5, 'fx-enamel'), 'mutansroar': E(mutansroar, -16.5, 'fx-enamel', .15), 'lacto': E(lacto, -20.5, 'fx-enamel'), 'lactoroar': E(lactoroar, -16.5, 'fx-enamel', .15), 'gremlin': E(gremlin, -21.5, 'fx-enamel'), 'gremlinroar': E(gremlinroar, -17, 'fx-enamel', .15), 'whitespot': E(whitespot, -20.5, 'fx-enamel', .2), 'whitespotroar': E(whitespotroar, -16, 'fx-enamel', .25), 'cavity': E(cavity, -18, 'fx-enamel', .2), 'cavityroar': E(cavityroar, -14, 'fx-enamel', .25),
+    'fizz': E(fizz, -21, 'fx-enamel'), 'wheel': E(wheel, -24, 'fx-enamel', .3, 1), 'crunch': E(crunch, -26, 'fx-enamel', .05),
 }
 def effect(name, i):
     f, lufs = EFFECTS[name][:2]; x = cut(f(rng('fx', name, i), i), 28, 15000)
@@ -171,6 +190,14 @@ def gumwood(d=22):
     r = rng('air', 'gumwood'); n = int((d + 2) * SR); w = r.normal(0, 1, n); x = .8 * cut(w, 45, 170) * (.6 + .4 * wander(r, n, 3)) * 3 + .3 * cut(r.normal(0, 1, n), 260, 700) * wander(r, n, 5); drips = np.zeros(n)
     for _ in range(13): a = r.uniform(0, d - .5); b = bubble(r, r.uniform(700, 1500), .05) * r.uniform(.1, .5); k = int(a * SR); drips[k:k + len(b)] += b
     return loop(x * .1 + drips * .5 + 1.1 * reverb(np.stack([drips] * 2), 'pit').mean(0), d)
+def heights(d=24, works=True):
+    """The wind round the top of something, icicles, and while the mine is working, its wheel: one note, every time round."""
+    r = rng('air', 'enamel'); n = int((d + 2) * SR); w = r.normal(0, 1, n); gust = wander(r, n, 2) ** 1.3; x = .7 * cut(w, 110, 300) * (.4 + .6 * gust) + .12 * cut(r.normal(0, 1, n), 2600, 7000) * gust ** 2
+    for f, slow, a in ((520, 3, .8), (640, 4, .7), (790, 5, .5), (980, 4, .3)): x = x + a * cut(w, f * .94, f * 1.06) * wander(r, n, slow) ** 2 * (.25 + .75 * gust) * 1.6      # it whistles, through a gap somewhere
+    ice, turn = np.zeros(n), np.zeros(n)
+    for a, m in ((2.1, 95), (2.45, 90), (7.7, 98), (12.9, 93), (13.2, 95), (13.6, 86), (19.4, 90), (20.0, 98)): b = ring(r, .9, 440 * 2 ** ((m - 69) / 12), GLASS, .16) * r.uniform(.12, .34); k = int(a * SR); ice[k:k + len(b)] += b
+    for k in range(int((d + 2) / 6)): b = squeal(r, FLAT, .34) * (.34, .28, .36, .3)[k % 4]; a = int((4.6 + 6 * k) * SR); turn[a:a + len(b)] += b[:max(0, n - a)]
+    return loop(.75 * x + far(ice, .8, 'heights') * .8 + (cut(far(turn, 1.1, 'heights'), 500, 5000) * .28 if works else 0), d)
 def practice(d=20):
     r = rng('air', 'practice'); n = int((d + 2) * SR); x = .5 * cut(r.normal(0, 1, n), 60, 260) * 2.4 + .1 * cut(r.normal(0, 1, n), 800, 3000) * wander(r, n, 4); tick = np.zeros(n)
     for k in range(int(d + 2)):
@@ -213,7 +240,7 @@ def crickets(d=18):
             at += every * r.uniform(.96, 1.05)
         out += on * sing * loud
     return loop(far(out, .5), d)
-AIRS = {'air-gumwood': (gumwood, 22, -37), 'air-practice': (practice, 20, -41), 'air-rain': (rain, 21, -36), 'air-wind': (wind, 24, -37), 'air-birds': (birds, 29, -41), 'air-crickets': (crickets, 18, -46)}
+AIRS = {'air-gumwood': (gumwood, 22, -37), 'air-enamel': (heights, 24, -37), 'air-enamel3': (lambda d: heights(d, False), 24, -38), 'air-practice': (practice, 20, -41), 'air-rain': (rain, 21, -36), 'air-wind': (wind, 24, -37), 'air-birds': (birds, 29, -41), 'air-crickets': (crickets, 18, -46)}
 
 GAP, CLICK = .09, .05      # silence between effects; where the first file's click is, which tells the player what the browser's decoder adds
 def pack(name):
@@ -227,4 +254,4 @@ def pack(name):
         if p == name: [add(k, echo, effect(k, i)) for i in range(n)]
     return np.concatenate(parts), cues, round(CLICK + float(np.argmax(np.abs(click) > .25)) / SR, 5)
 def airs(name): f, d, lufs = AIRS[name]; x = f(d); x = x * 10 ** ((lufs - loud(x)) / 20); return np.concatenate([x[-int(.3 * SR):], x, x[:int(.3 * SR)]]), {'at': .3, 'seconds': d}
-PACKS = ('fx', 'fx-gumwood')
+PACKS = ('fx', 'fx-gumwood', 'fx-enamel')

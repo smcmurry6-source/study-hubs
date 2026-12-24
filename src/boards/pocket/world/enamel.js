@@ -14,7 +14,7 @@ module.exports = function enamel(w) {
   const STARS = Array.from({ length: 70 }, () => ({ x: rand(-330, 330), y: rand(70, 330), p: rand(0, TAU), s: Math.random() < .2 ? 1 : .5 })), FLAKES = Array.from({ length: 120 }, (_, i) => ({ x: rand(0, 640), y: rand(0, 300), z: i % 4 ? rand(.7, 1) : rand(1.1, 1.4), v: rand(13, 26), p: rand(0, TAU), s: Math.random() < .35 ? 1 : .5 }));
   const BLOOM = Array.from({ length: 84 }, (_, i) => ({ x: -290 + (i * 37 % 84) * 7 + rand(-5, 5), y: i % 3 ? rand(4, 10) : rand(-9, -3), z: i % 3 ? -8 : 66, s: rand(2.6, 4.4), c: pick(PETALS), d: rand(0, .55), r: rand(0, 6) })), GLINTS = [[-313, 24], [-195, 22], [-94, 8], [108, 16], [136, 9], [281, 28]];
   const LINES = [[-108, 120, 2], [116, 128, 2], [262, 122, 3], [-286, 118, 3]], FOLK = [[-150, 1, 0], [112, -1, 1], [220, -1, 0], [-20, 1, 1]].map(([x, dir, kind]) => ({ x, dir, kind, wait: 0, f: rand(0, 4) })), SEEN = [0, 1, 2, 4], FIRES = [[-152, 141], [-84, 107], [161, 157]];
-  let level = 0, wrap = false, sky = 0;
+  let level = 0, wrap = false, sky = 0, turn, asleep = false; const HUB = [62, 133], BRASS = [.62, .43, .26];
   const rise = x => 3.4 * Math.sin(x * .019 + 2) + 2 * Math.sin(x * .053 - 1.6);
   function draw({ X, Y, dt, heal, fl }) {
     const E = w.E, V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time;
@@ -25,12 +25,14 @@ module.exports = function enamel(w) {
       const u = i / 33, x = (u - .5) * 520, a = Math.sin(u * 5 + t * .16 + wave[b]) + .6 * Math.sin(u * 11 - t * .11 + wave[b + 1]), y = 176 + b * 27 + a * 15, k = .55 + .45 * Math.sin(u * 17 + t * .5 + wave[b + 2]); E.fx(1, X(x, .18), Y(y, .2), -590 + b, 14, 34 + 16 * k, a * .12, 0, mix(SKY[b], SKY[b + 1], clamp(.5 + a * .4, 0, 1)), (.16 + .2 * k) * sky, true);
     }
     layer('efar', 3, X(0, .35), Y(30, .5), -560); layer('evillage', 2, X(0, .8), Y(0, .95), 0); layer('eground', 1, X(0), Y(0), 0); layer('eceil', 3, X(0, .62), Y(Math.max(178, V.top - 26), .8), -90); layer('efore', 1, X(0, 1.35), Y(-76, 1.3), 330, { bias: -.16 });
+    // its wheel goes round, till the mine's stopped (turn: a film says how far round it is, or null, that it isn't turning. asleep: nobody is about)
+    { const a = turn === undefined ? level > 2 ? null : t * 1.05 : turn, x = X(HUB[0], .8), y = Y(HUB[1], .95); if (a !== null) { for (const [p, q] of [[8.5, 4], [7, 6.5], [4, 8.5]]) E.fx(0, x, y, -60, p, q, 0, 0, [.09, .08, .17], 1, false); for (let i = 0; i < 4; i++) E.fx(0, x, y, -58, 9, .6, a + .3 + i * PI / 4, 0, BRASS, 1, false); E.fx(7, x, y, -56, 2.5, 2.5, 0, 0, BRASS, 1, false); } }
     // the mine is working: a light that comes and goes down there, the wheel's hum in the ground, and sugar on the air. Well, it's only a mine with a lamp left on
     { const x = X(20, .8), y = Y(24, .95), own = level > 1 ? 1 : 1 - heal, k = .55 + .45 * Math.sin(t * 2.1) * Math.sin(t * .7); E.light(x, y, 40, 96, level > 1 ? .5 * fl(3) : (.3 + .5 * k), level > 1 ? C.warm : [1.5, .8, 1.1], .15); if (own && !w.calm && level < 2 && Math.random() < dt * 5) w.bit({ k: 5, x: 20 + rand(-9, 9), y: 22, vx: rand(-10, 10), vy: rand(8, 20), s: 1.6, s1: 4, life: rand(1, 2), c: pick(SUGAR), z: -4, a: .5 }); }
     // the bakery's window, and smoke from the chimneys once people are home
     E.light(X(-145, .8), Y(30, .95), 34, 110, .5 * fl(8), C.warm, .14); if (!w.calm) FIRES.slice(0, 1 + level).forEach(([x, y]) => { if (Math.random() < dt * 2.4) w.bit({ k: 5, x: x + w.V.x * .2, y, vx: rand(3, 9), vy: rand(9, 15), s: 2, s1: 6, life: rand(1.6, 2.8), c: C.snow[2], z: -30, a: .35 }); });
     LINES.forEach(([x, y, at], i) => { if (level < at) return; E.spr('egarland', w.calm ? 0 : (w.time * 2.2 + i | 0) % 4, X(x, .86), Y(y, .9), -22); E.light(X(x, .86), Y(y - 20, .9), 30, 120, .34 * fl(i + 20), C.warm, .1); });
-    for (const p of FOLK.slice(0, SEEN[level])) {
+    for (const p of FOLK.slice(0, asleep ? 0 : SEEN[level])) {
       if (!w.calm) { if (p.wait > 0) p.wait -= dt; else { p.x += p.dir * dt * 8; p.f += dt * 6; if (Math.random() < dt * .12) p.wait = rand(1.5, 5); if (p.x > 270) p.dir = -1; if (p.x < -270) p.dir = 1; } }
       E.spr(p.kind ? 'snoB' : 'snoA', p.wait > 0 ? 0 : (p.f | 0) % 4, X(p.x, .97), Y(rise(p.x) + 5), -34, { sx: p.dir }); E.shadow(X(p.x, .97), Y(rise(p.x) + 3), -34, 9); if (!p.kind) E.light(X(p.x + p.dir * 8, .97), Y(rise(p.x) + 9), -16, 60, .3 * fl(p.x | 0), C.warm, .07);
     }
@@ -79,5 +81,5 @@ module.exports = function enamel(w) {
     };
   }
   return { draw, env, ways, lamps: [[-136, 104], [162, 108], [-262, 98], [284, 104]], dark: -1, glare: .55, props: { ropes: { x: 46, light: [0, 40], w: 52 }, hopeful2: { x: 42, light: [6, 44], w: 34 }, box2: { x: 46, light: [-4, 24], w: 46 }, yeti: { x: 50, light: [-20, 34], w: 52 }, canary: { x: 44, light: [14, 20], w: 46 } }, picture: n => ['emappic', [...HEALED.slice(0, n), ...SORE]],
-    ride: () => 0, wrapper(v) { wrap = v; }, ribbon() { /* none */ }, tilt() { /* nothing floats here */ }, reset() { /* nothing to put back */ }, cleared() { /* the snow does it, by itself */ }, well(l) { level = clamp(l | 0, 0, 3); }, bleed() { /* only in Gumwood */ } };
+    ride: () => 0, wrapper(v) { wrap = v; }, ribbon() { /* none */ }, tilt() { /* nothing floats here */ }, reset() { turn = undefined; asleep = false; }, film(a, night) { turn = a; asleep = night; }, cleared() { /* the snow does it, by itself */ }, well(l) { level = clamp(l | 0, 0, 3); }, bleed() { /* only in Gumwood */ } };
 };

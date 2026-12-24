@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-24 · DP-11b, Enamel Heights sounds like itself, and how Dot's story ends.** Two songs of its own (glass, harp and a dulcimer in E minor; a music box and a tower bell in six), each with its fight, its modes and the four beds it grows through; five germs' voices, wind,
+icicles, and a wheel that squeaks until the mine stops. After Dot's third night a film of ten beats: the five germs who never saw who was running it, the wheel stopping, a lamp hung very low, Dot's last visit, Rosa's drawer, and somebody's very small footprints. The film's own tests and
+the music's now walk every region. The wheel over the mine turns in the game too: it only squeaked before.
+
 **2026-12-24 · DP-10d, how Marlo's story ends.** Gumwood's third night closes with a film of 14 beats and 58 seconds in the game's own art, on the opening's player: the raft goes, Marlo's last visit, the old letter in Rosa's drawer, the lighthouse finding the raft. The browser
 test found that the film's button for going on did nothing after a real win (the pay's sheet, hidden, had one with the same name), and that anyone who closed the game before a closing scene was stuck on Continue. `reel.js` records a film a picture at a time with its sound.
 Next is Sam's week of play.
