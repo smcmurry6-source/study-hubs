@@ -1132,7 +1132,7 @@ module.exports = { up: false, base: 'https://smcmurry6-source.github.io/study-hu
 def("sound/player.js", function(module, require){
 'use strict';
 const { up, base: AT } = require("sound/files.js");
-const LAYERS = ['bed', 'tune', 'fight', 'spark', 'build', 'color'], AHEAD = 6, REST = 18, HOLD = 4, MOST = 12, LEVEL = { music: .5, fx: .95, air: .9, room: .9 };
+const LAYERS = ['bed', 'tune', 'fight', 'spark', 'build', 'color'], AHEAD = 6, HOLD = 4, MOST = 12, LEVEL = { music: .5, fx: .95, air: .9, room: .9 };
 const PLACES = ['camp', 'peddler', 'encounter'], UNDER = .35;
 const TUNED = new Set(['right', 'built', 'heal', 'friend', 'bloom', 'pay', 'cleared', 'bosscleared', 'numb', 'set', 'shield', 'chord']), STEPS = [0, 2, 4, 7, 9, 12, 14, 16, 19];
 const BIG = { crit: .5, beam: .9, slam: .5, chomp: .4, grumpy: 1.7, calculusroar: 1, gingiroar: .7, fusoroar: .7, treproar: .6, built: 1.1, friend: 1.4, cleared: 2, bosscleared: 3.8, lose: 3.2, pay: 1.2 };
@@ -1176,6 +1176,7 @@ const size = b => b.length * b.numberOfChannels * 4, weigh = () => { let n = 0; 
 function Song(id, root, { at: from = 0, bufs = null, q: q0 = null } = {}) {
 const s = F.songs[id], bus = gain(0, songs), layer = {}, bar = s.seconds / 8; let secs = [], at = s.once ? 0 : place[id] || 0, next = from, busy = false, over = false, end = 0, turn = Math.random() < .5 ? 1 : 0;
 const named = l => l === 'color' ? st.color : l === 'bed' && s.grow ? 'bed' + Math.min(s.grow, st.grown) : l, file = (l, q) => `${id}-${named(l)}` + (s.layers[l] === '*' ? '' : '-' + q);
+let once = null; const part = (l, q) => { const small = l !== 'bed' || s.lite || st.heat > 0; if (s.layers[l] !== '*') return load(file(l, q), small); if (!once) { once = load(file(l, q), small); once.catch(() => { once = null; }); } return once; };
 const me = { id, root, key: s.key, bar, token: null, from, end: () => end, stop, tick, begun: () => secs.length > 0, names: LAYERS.filter(l => s.layers[l] || l === 'color' && s.colors) };
 me.names.forEach(l => { layer[l] = gain(l === 'bed' || l === 'color' ? 1 : 0, bus); }); if (from) { bus.gain.setValueAtTime(0, now()); bus.gain.setTargetAtTime(1, Math.max(now(), from - .05), .012); } else bus.gain.setTargetAtTime(1, now(), .25);
 const need = (q, f = me.token) => wants(id, q, f);
@@ -1189,9 +1190,9 @@ const nextQ = () => { const f = s.form[at % s.form.length]; return f.length > 1 
 async function more() {
 if (s.once && at >= s.form.length) { end = end || next; return; } if (me.rounds && at >= s.form.length * me.rounds) { end = end || next; return; } const q = q0 || nextQ(), ls = need(q), color = st.color; busy = true; if (s.form[at % s.form.length].length > 1) turn++;
 try {
-const got = bufs || await Promise.all(ls.map(l => load(file(l, q)))); if (over || !ac) return; if (next < now() + F.lead + .05 && !bufs) next = now() + F.lead + .08; if (!me.from) me.from = next;
+const got = bufs || await Promise.all(ls.map(l => part(l, q))); if (over || !ac) return; if (next < now() + F.lead + .05 && !bufs) next = now() + F.lead + .08; if (!me.from) me.from = next;
 const sec = { q, at: next, src: {} }; ls.forEach((l, i) => { sec.src[l] = true; join(sec, l, got[i]); }); bufs = q0 = null; secs.push(sec); if (s.colors && me.color !== color) { if (color || me.color) note('color', next, { color, bar: 0 }); me.color = color; } next += s.seconds; at++; place[id] = at % (s.form.length * 2);
-if (!st.heat && !me.rounds && !s.once && at % (s.form.length * 2) === 0 && id === root) next += REST;
+if (!st.heat && !me.rounds && !s.once && at % (s.form.length * 2) === 0 && id === root) next += F.rest;
 busy = false;
 } catch (e) { setTimeout(() => { busy = false; }, 15000); }
 }
@@ -1199,7 +1200,7 @@ function tick() {
 if (over) return; const t = now(); secs = secs.filter(x => x.at + s.seconds + 3 > t); if (!busy && next - t < AHEAD) more();
 for (const sec of secs) if (sec.at + s.seconds - 1 > t) me.fill(sec);
 }
-me.fill = (sec, f) => { for (const l of need(sec.q, f)) if (!sec.src[l]) { sec.src[l] = true; load(file(l, sec.q)).then(b => join(sec, l, b)).catch(() => { setTimeout(() => { if (sec.src[l] === true) sec.src[l] = null; }, 8000); }); } };
+me.fill = (sec, f) => { for (const l of need(sec.q, f)) if (!sec.src[l]) { sec.src[l] = true; part(l, sec.q).then(b => join(sec, l, b)).catch(() => { setTimeout(() => { if (sec.src[l] === true) sec.src[l] = null; }, 8000); }); } };
 me.where = t => { const c = secs.find(x => x.at <= t && t < x.at + s.seconds - .001); return c && { sec: c, bar: Math.floor((t - c.at) / bar + .001) }; };
 me.next = t => { const c = me.where(t); if (c) return c.sec.at + Math.ceil((t - c.sec.at) / bar - .001) * bar; const l = secs.find(x => x.at >= t); return l ? l.at : t; };
 me.ready = f => { const t = now(); let ok = true; for (const sec of secs) if (sec.at + s.seconds > t + .5) { me.fill(sec, f); if (need(sec.q, f).some(l => sec.src[l] === true)) ok = false; } return ok; };
@@ -1220,7 +1221,7 @@ const day = id => !!(F.cycles[id] && F.cycles[id].length && F.day.includes(id));
 function songNow() {
 if (!live() || !F) return; const t = now();
 if (song && song.of !== songId) { if (songId === 'night' && st.home && modes().home && (song.id === modes().home ? !song.end() || t < song.end() + 1 : t < homeBy)) return; drop(); song.stop(); song = null; }
-if (song && song.end() && t > song.end() + 1.5 && !st.home) { song.stop(); song = null; rest = day(songId) ? t + REST : 0; }
+if (song && song.end() && t > song.end() + 1.5 && !st.home) { song.stop(); song = null; rest = day(songId) ? t + F.rest : 0; }
 if (song || !songId || t < rest) return; const l = F.cycles[songId], id = day(songId) ? pick(songId) : l ? l[nth % l.length] : songId; if (!F.songs[id]) return; if (day(songId)) { bags.was = id; delete place[id]; }
 const s = song = Song(id, id); s.of = songId; if (day(songId)) s.rounds = 2; s.token = 'calm'; const f = face(), own = modes()[f]; if (own) { song = Song(own, id); song.of = songId; } song.token = f; song.mix(); hold = 0; st.home = false; note('begin', t, { song: song.id, face: f });
 }
@@ -1238,10 +1239,10 @@ const at = snap ? t + .06 : song.next(Math.max(t + .12, settles ? 0 : hold)); if
 if (!song.ready(f)) return; const at = song.next(Math.max(t + .05, settles ? 0 : hold)); if (at > t + song.bar + .2) return; const w = song.where(at + .001), was = song.token; song.token = f; song.mix(at); song.token = was; pending = { song, face: f, at, was, settles, bar: w ? w.bar : 0 };
 }
 }
-const Track = (id, q, f) => { const s = F.songs[id]; return Promise.all(wants(id, q, f).map(l => load(`${id}-${l === 'bed' && s.grow ? 'bed' + Math.min(s.grow, st.grown) : l === 'color' ? st.color : l}` + (s.layers[l] === '*' ? '' : '-' + q)))); };
+const Track = (id, q, f) => { const s = F.songs[id]; return Promise.all(wants(id, q, f).map(l => load(`${id}-${l === 'bed' && s.grow ? 'bed' + Math.min(s.grow, st.grown) : l === 'color' ? st.color : l}` + (s.layers[l] === '*' ? '' : '-' + q), l !== 'bed' || s.lite))); };
 function ring(t) {
 if (!st.five || five || st.asking || pending || !F.songs[song.id].five) return; const at = song.fives(t + .15); if (!at || at > t + song.bar) return;
-if (st.five === true) { st.five = 'here'; load(song.id + '-five').then(b => { st.five = b; }, () => { st.five = false; }); return; } if (st.five === 'here') return; const n = ac.createBufferSource(); n.buffer = st.five; n.connect(songs); n.start(at - F.lead, fix); st.five = false; five = { n, at, bar: song.where(at + .001).bar };
+if (st.five === true) { st.five = 'here'; load(song.id + '-five', true).then(b => { st.five = b; }, () => { st.five = false; }); return; } if (st.five === 'here') return; const n = ac.createBufferSource(); n.buffer = st.five; n.connect(songs); n.start(at - F.lead, fix); st.five = false; five = { n, at, bar: song.where(at + .001).bar };
 }
 const early = new Set(); function soon() { const m = modes(), s = F.songs[song.root]; for (const f of [...['low', 'last'].filter(k => m[k]).flatMap(k => Object.entries(F.songs[m[k]].layers).map(([l, q]) => `${m[k]}-${l}-${q[0]}`)), s.layers.build && song.root + '-build', s.five && song.root + '-five']) if (f && F.files[f] && !early.has(f)) { early.add(f); fetch(`${base}${f}.${F.files[f][0]}.mp3`, { cache: 'force-cache' }).catch(() => early.delete(f)); } }
 function end(won, big, kind) {

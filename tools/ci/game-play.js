@@ -5,7 +5,7 @@
 // the practice, looked around by hand and by key, in every season; its rooms: a plot tapped and built, one made better, a book read for the night, and a charm kept;
 // what patients left, moved by hand and by key and still there after a reload; the catalog, with a sofa bought, a rug under it, a wallpaper and a floor; somebody hired, and everyone who works there by day and by night; the newspaper, what answers a tap on the way down, the wrapper and the postcard; the longest
 // question in the bank and one half as long again, both timed blocks, opening it ten times, a browser with no WebGL, and the sound: asked about once,
-// nothing downloaded without it, the right song in the right place, and files that never come.
+// nothing downloaded without it, the right song in the right place, and files that never come. The music's own night is in game-music.js.
 //   node tools/ci/game-play.js [--shots <dir>] [--only opening|walk|home|place|decor|people|packing|story|board|rooms|stops|visits|longest|quick|noWebGL|sound] [--size 1366|844|390|320]
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
@@ -13,7 +13,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const guard = require('./no-leaks.js');
 const root = path.resolve(__dirname, '../..'), base = 'http://127.0.0.1/hubs/boards/', GAME = base + '#more/arcade/deep-pocket';
 const shots = process.argv.includes('--shots') && process.argv[process.argv.indexOf('--shots') + 1];
-const src = '../../src/boards/pocket/', F = require(src + 'rules/fight.js'), N = require(src + 'rules/night.js'), tonight = require(src + 'rules/tonight.js'), queue = require(src + 'learn/queue.js'), memory = require(src + 'rules/memory.js'), player = require('../pocket/player.js'), { LESSONS } = require(src + 'data/lessons.js'), SOUND = require(src + 'sound/files.js'), { FIX, ASKS } = require(src + 'data/firstday.js'), { BEATS: OPENING } = require(src + 'world/film.js');
+const src = '../../src/boards/pocket/', F = require(src + 'rules/fight.js'), N = require(src + 'rules/night.js'), tonight = require(src + 'rules/tonight.js'), queue = require(src + 'learn/queue.js'), memory = require(src + 'rules/memory.js'), player = require('../pocket/player.js'), { LESSONS } = require(src + 'data/lessons.js'), SOUND = require(src + 'sound/list.json'), { FIX, ASKS } = require(src + 'data/firstday.js'), { BEATS: OPENING } = require(src + 'world/film.js');
 const { practice } = require(src + 'data/notice.js'), NOTICE = { practice };
 const bank = new Map(require('../../hubs/boards/content/questions.json').map(q => [q.id, q]));
 
@@ -595,7 +595,7 @@ async function sound(browser) {
     await p.reload(); await phase(p, 'title'); assert.equal(await p.locator('#dp-hush').count(), 0, 'asked once'); await start(); await p.click('#dp-carry'); await phase(p, 'question'); assert.equal((await now()).ctx, null);
     // the speaker turns it on where you are: the region's song, with its tune out of the way of the question
     await p.click('#dp-mute'); await until('it plays', () => { const s = window.game.sound.state; return s.ctx === 'running' && s.song === 'gumwood' && s.now && s.now.on.includes('fight') && s.air === 'gumwood' && s.packs.length === 2; }); assert.equal((await now()).asking, true); assert.equal(asked[0], 'fx', 'what a tap needs comes first'); assert.ok(!asked.some(f => /spark|theme|boss|rain|wind|birds|crickets/.test(f)), 'only what is playing');
-    await answer(true, true, true); const s = await now(); assert.deepEqual([s.asking, s.streak, s.heat], [false, 1, 1]); assert.ok(s.voices.length <= 12);
+    await answer(true, true, true); const s = await now(); assert.deepEqual([s.asking, s.streak, s.heat], [true, 1, 1], 'it waits while he reads why, too'); assert.ok(s.voices.length <= 12);
     // off again: it all stops, and stays stopped
     await p.click('#dp-mute'); await until('it stops', () => window.game.sound.state.ctx === 'suspended' && !window.game.sound.state.now); const n = asked.length; await p.waitForTimeout(700); assert.equal(asked.length, n);
     // how loud each is, kept
