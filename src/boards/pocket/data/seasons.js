@@ -38,4 +38,7 @@ function now(at = new Date()) {
 }
 /* morning, evening or night: which song, and what a sheet calls it */
 const part = (day, hour) => { const h = sun(day, hour).high; return h < -4 ? 'night' : hour > 12 && h < 22 ? 'evening' : 'morning'; };
-module.exports = { NAMES, seasonOn, season, sun, weather, now, part };
+/* what that sounds like from inside: 0 to 1 of each loop (sound/player.js). light: 1 by day, 0 at night. Birds sit out the rain, and go south */
+const SINGS = { spring: 1, summer: .7, fall: .3, winter: 0 }, BLOWS = { spring: .5, summer: .3, fall: .9, winter: .8 };
+const heard = ({ s, light, wet }) => ({ rain: wet.rain, wind: wet.wind * BLOWS[s.name], birds: SINGS[s.name] * light * (1 - wet.rain) ** 2, crickets: s.name === 'summer' || (s.name === 'fall' && s.day < 28) ? (1 - light) ** 2 * (1 - wet.rain) : 0 });
+module.exports = { NAMES, seasonOn, season, sun, weather, now, part, heard };

@@ -173,7 +173,44 @@ def practice(d=20):
     for k in range(int(d + 2)):
         for h, f in ((0, 2100), (.5, 1750)): b = ring(r, .05, f, WOOD, .006) * .16; a = int((k + h) * SR); tick[a:a + len(b)] += b
     return loop(x * .1 + tick * .5 + .5 * reverb(np.stack([tick] * 2), 'parlor').mean(0), d)
-AIRS = {'air-gumwood': (gumwood, 22, -37), 'air-practice': (practice, 20, -41)}
+# what's outside the practice, over its own air: the game turns each up and down with the sky (weather() in the player)
+def scatter(r, n, many, make):
+    """Small things here and there. make: the sound of one."""
+    out = np.zeros(n)
+    for _ in range(many): b = make(); a = int(r.uniform(0, max(1, n - len(b)))); out[a:a + len(b)] += b[:n - a]
+    return out
+def far(x, k, name='parlor'): return x + k * cut(reverb(np.stack([x] * 2), name).mean(0), 400)
+def rain(d=21):
+    r = rng('air', 'rain'); n = int((d + 2) * SR); fall = .5 * cut(r.normal(0, 1, n), 900, 5200) * (.8 + .2 * wander(r, n, 3)) + .5 * cut(r.normal(0, 1, n), 250, 900) * (.7 + .3 * wander(r, n, 2))
+    def drop(): f = r.uniform(1300, 4200); return ring(r, .03, f, ((1, 1, 1), (1.6, .3, .5)), .004) * r.uniform(.05, .6) ** 2
+    def sill(): return bubble(r, r.uniform(500, 1100), .05) * r.uniform(.05, .3)
+    return loop(.16 * fall + .5 * scatter(r, n, 1500, drop) + .35 * far(scatter(r, n, 60, sill), .5), d)
+def wind(d=24):
+    r = rng('air', 'wind'); n = int((d + 2) * SR); w = r.normal(0, 1, n); gust = wander(r, n, 2) ** 1.5; x = .8 * cut(w, 90, 260) * (.45 + .55 * gust)
+    for lo, hi, a, slow in ((260, 480, .8, 3), (480, 850, .55, 4), (850, 1500, .25, 5)): x = x + a * cut(w, lo, hi) * gust * wander(r, n, slow)
+    return loop(x + .12 * cut(r.normal(0, 1, n), 2200, 6000) * gust ** 2, d)      # and the leaves
+def birds(d=29):
+    """Four that know the harbor: one that whistles in phrases, one that says two notes, one that trills, and a dove a long way off."""
+    r = rng('air', 'birds'); n = int((d + 2) * SR); near, off = np.zeros(n), np.zeros(n)
+    def note(f, g, s, soft=.25): return wave(glide(f, g, s, 1), (1, .04)) * env(s, .012, s * soft + .02)
+    def put(to, at, notes, loud):
+        for wait, x in notes: at += wait; k = int(at * SR); to[k:k + len(x)] += (x * loud)[:max(0, n - k)]; at += len(x) / SR
+    def robin(): f = r.uniform(2100, 2500); return [(r.uniform(.03, .11), note(f * a, f * b, r.uniform(.09, .17), .5)) for a, b in ((1, 1.3), (1.35, 1.1), (1.05, 1.4), (1.5, 1.15), (1.1, 1.25))[:int(r.integers(3, 6))]]
+    def two(): f = r.uniform(3500, 3800); return [(0, note(f, f * .985, .34, .6)), (.09, note(f * .86, f * .85, .4, .6))]
+    def trill(): f = r.uniform(3700, 4300); return [(.028, note(f * 1.12, f * .9, .036, .5) * min(1, .35 + k * .09) * min(1, (15 - k) * .2)) for k in range(14)]
+    def dove(): return [(0, note(430, 520, .32, .7)), (.05, note(520, 455, .55, .8)), (.32, note(460, 450, .38, .7)), (.24, note(460, 450, .38, .7))]
+    for at, who, loud, where in ((1.2, robin, .8, near), (3.6, two, .35, off), (6.4, robin, .5, off), (8.9, trill, .3, near), (10.6, dove, .5, off), (13.7, robin, .7, near), (15.5, robin, .55, near), (18.2, two, .4, near), (19.9, two, .22, off), (21.8, trill, .22, off), (23.6, dove, .4, off), (26.2, robin, .45, off)): put(where, at + r.uniform(-.3, .3), who(), loud)
+    return loop(far(near, .2) + cut(far(off, .6), None, 5200), d)
+def crickets(d=18):
+    r = rng('air', 'crickets'); n = int((d + 2) * SR); out = np.zeros(n)
+    for f, every, loud in ((4150, .62, 1), (4480, .71, .55), (3900, .83, .4), (4700, .55, .22)):
+        at, on = r.uniform(0, .5), np.zeros(n); sing = .35 + .65 * wander(r, n, 3)
+        while at < d + 1.7:
+            for k in range(3): x = wave(glide(f, f * .985, .024, 1), (1,)) * np.hanning(int(.024 * SR) + 8)[:len(T(.024))]; a = int((at + k * .043) * SR); on[a:a + len(x)] += x
+            at += every * r.uniform(.96, 1.05)
+        out += on * sing * loud
+    return loop(far(out, .5), d)
+AIRS = {'air-gumwood': (gumwood, 22, -37), 'air-practice': (practice, 20, -41), 'air-rain': (rain, 21, -36), 'air-wind': (wind, 24, -37), 'air-birds': (birds, 29, -41), 'air-crickets': (crickets, 18, -46)}
 
 GAP, CLICK = .09, .05      # silence between effects; where the first file's click is, which tells the player what the browser's decoder adds
 def pack(name):

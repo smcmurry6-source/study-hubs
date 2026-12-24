@@ -7,6 +7,7 @@
 const world = require('./world/index.js'), player = require('./sound/player.js'), openPage = require('./ui/page.js'), acting = require('./act.js');
 const days = require('./day.js'), casesOf = require('./learn/cases.js'), sheet = require('./ui/question.js'), hands = require('./ui/hand.js'), screens = require('./ui/screens.js'), shelf = require('./ui/library.js'), notes = require('./learn/notes.js'), { day: byDay } = require('./data/day-rooms.js'), NIGHT = require('./data/night-rooms.js'), looking = require('./ui/around.js'), placing = require('./ui/place.js'), { icon, apple } = require('./ui/kit.js');
 const rules = require('./rules/fight.js'), nights = require('./rules/night.js'), queue = require('./learn/queue.js'), bankOf = require('./learn/bank.js'), saves = require('./save.js'), tonight = require('./rules/tonight.js'), server = require('./server.js');
+const { heard } = require('./data/seasons.js');
 const { DEF } = require('./data/instruments.js'), { LESSONS, taught, FOUND } = require('./data/lessons.js'), GERM = require('./data/germs.js'), MOODS = require('./data/moods.js'), ROOMS = require('./data/rooms.js'), THINGS = require('./data/things.js'), CHARMS = require('./data/charms.js'), { unitsOf, gaps } = require('./data/regions.js'), { scene: sceneOf } = require('./data/scenes.js'), { STORY, FACES } = require('./data/story.js'), { HEALED } = require('./world/looks.js');
 const ID = 'deep-pocket', REGION = 'gumwood', TALE = 'story:' + REGION, FLOWERS = 'flowers:' + REGION, PATIENT = STORY[REGION];
 
@@ -15,6 +16,7 @@ module.exports = function open(root, engine, url) {
   const page = openPage(root, new URL(url('icons.webp'), document.baseURI).href), $ = page.$, tried = id => (engine.state.seen || {})[id], last = id => { const a = tried(id); return a ? !!a.last : null; };      // the hub's record: { n, c, last }
   const save = saves.open(localStorage), sync = saves.sync(save, { ...server, onTake: () => refresh() });
   const hears = () => save.asked && save.sound;
+  const outside = () => W && W.sky ? heard(W.sky) : {};
   let bank = null, W = null, sound = player({ on: hears(), music: save.volume('music'), effects: save.volume('effects') }), hand = null, scene = null, closed = false, phase = 'load', now = null;
   /* n: the night (rules/night.js). S: the fight in it. Q: what it has asked (learn/queue.js). cur: the question on the sheet. given: what's
      been paid so far. e: how the night ended, once it has */
@@ -190,7 +192,7 @@ module.exports = function open(root, engine, url) {
   const told = (k, when) => `told:${REGION}:${k}:${when}`;
   /* a scene of it, in the practice, unless it's been read: k is which night, when is 'before' or 'after' */
   function tell(k, when) {
-    if (!k || save.has(told(k, when)) || closed) return Promise.resolve(); setPhase('act'); page.quiet(); $('hud').hidden = $('play').hidden = true; W.wide(false); W.scene('practice'); inside = true; day.look(); W.showRooms(save.levels, { ...day.floor(), waiting: [], chair: null }); things.refresh(); sound.start(); sound.air('practice'); sound.song(when === 'before' ? 'evening' : 'morning');
+    if (!k || save.has(told(k, when)) || closed) return Promise.resolve(); setPhase('act'); page.quiet(); $('hud').hidden = $('play').hidden = true; W.wide(false); W.scene('practice'); inside = true; day.look(); W.showRooms(save.levels, { ...day.floor(), waiting: [], chair: null }); things.refresh(); sound.start(); sound.air('practice', outside); sound.song(when === 'before' ? 'evening' : 'morning');
     return new Promise(done => {
       screens.talk(page, { name: PATIENT.name, lines: PATIENT.nights[k - 1][when], still: W.calm, face: (kind, on) => W.still(PATIENT.who, FACES[kind][on ? 1 : 0]), onLine: i => { if (i) sound.play('page'); }, onDone: () => { if (phase !== 'talk') return; save.mark(told(k, when)); setPhase('act'); $('panel').hidden = true; page.layout(); done(); } });
       setPhase('talk');
@@ -247,7 +249,7 @@ module.exports = function open(root, engine, url) {
   /* everything is over, and Timmy is here: who's in, and which rooms stand. Coming in from the night or the door, it's all set out afresh */
   function stand() {
     const came = !inside, back = phase !== 'load', first = !W.here('people'); n = S = e = cur = now = later = ready = null; number = save.fights > 10 ? 0 : save.fights; day.look(); shown = looks(); $('hud').hidden = $('play').hidden = true; page.quiet();
-    if (came) W.scene('practice'); W.showRooms(save.levels, day.floor(), !came); things.leave(); things.refresh(); inside = true; if (came) { sound.start(); sound.air('practice'); sound.song(W.sky.part); if (back) sound.play('door', 0, .2); }
+    if (came) W.scene('practice'); W.showRooms(save.levels, day.floor(), !came); things.leave(); things.refresh(); inside = true; if (came) { sound.start(); sound.air('practice', outside); sound.song(W.sky.part); if (back) sound.play('door', 0, .2); }
     // the faces come in behind the first look at the place. Without them the patients are there all the same
     if (first) W.people().then(() => { if (closed) return; if (phase === 'waiting') waiting(); $('look-pot').hidden = !things.any(); }).catch(() => { /* the next time by day asks again */ });
   }

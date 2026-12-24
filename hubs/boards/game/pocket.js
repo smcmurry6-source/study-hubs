@@ -458,7 +458,9 @@ function now(at = new Date()) {
   return { day, hour: at.getHours() + at.getMinutes() / 60 };
 }
 const part = (day, hour) => { const h = sun(day, hour).high; return h < -4 ? 'night' : hour > 12 && h < 22 ? 'evening' : 'morning'; };
-module.exports = { NAMES, seasonOn, season, sun, weather, now, part };
+const SINGS = { spring: 1, summer: .7, fall: .3, winter: 0 }, BLOWS = { spring: .5, summer: .3, fall: .9, winter: .8 };
+const heard = ({ s, light, wet }) => ({ rain: wet.rain, wind: wet.wind * BLOWS[s.name], birds: SINGS[s.name] * light * (1 - wet.rain) ** 2, crickets: s.name === 'summer' || (s.name === 'fall' && s.day < 28) ? (1 - light) ** 2 * (1 - wet.rain) : 0 });
+module.exports = { NAMES, seasonOn, season, sun, weather, now, part, heard };
 });
 /* ---- world/lawn.js ---- */
 def("world/lawn.js", function(module, require){
@@ -891,10 +893,10 @@ module.exports = async function open(o) {
 /* ---- sound/files.js ---- */
 def("sound/files.js", function(module, require){
 module.exports = {
-  up: true, base: 'https://smcmurry6-source.github.io/study-hubs-audio/hubs/boards/game/', lead: 0.16,
-  files: {"air-gumwood":["ca599d4a94",91548],"air-practice":["55f3cbca4c",85212],"boss-bed-a":["c24f9953f4",184212],"boss-bed-b":["81ae82b0e7",189108],"boss-bed-c":["41a47f89a7",161784],"boss-bed-d":["d7e3b52d12",168192],"boss-fight-a":["12e46a26e3",113400],"boss-fight-b":["aaf1d526f4",112896],"boss-fight-c":["a75deee48a",112680],"boss-fight-d":["aff0bfc161",112680],"boss-spark-a":["74c21eae6b",106092],"boss-spark-b":["f68bae27bd",113868],"boss-spark-c":["243dda8870",108972],"boss-spark-d":["be8db32410",111096],"boss-tune-a":["6eaa6c84c7",84744],"boss-tune-b":["5e83843b1e",95256],"boss-tune-c":["e306183a7f",82440],"boss-tune-d":["9134761c2f",83196],"evening-bed-a":["ec453bc241",256608],"evening-bed-b":["b925b2beab",276084],"evening-bed-c":["fdbfe48830",276912],"evening-bed-d":["333f28db2a",260136],"evening-tune-a":["b1e574dca6",112932],"evening-tune-b":["91064bc62b",112860],"evening-tune-c":["e768bcea0d",114048],"evening-tune-d":["e116a8bde2",112464],"fx-gumwood":["ea26871d30",270828],"fx":["7bdf8558e3",689544],"gumwood-bed-a":["c42c072b1f",181872],"gumwood-bed-b":["ed111ea667",202032],"gumwood-bed-c":["5ff3e311e5",195228],"gumwood-bed-d":["3ca8b6a5c6",187416],"gumwood-fight-a":["e3f9d2c8ba",123264],"gumwood-fight-b":["3bb12018b1",122832],"gumwood-fight-c":["aa56a569f6",123624],"gumwood-fight-d":["bca9bec291",122508],"gumwood-spark-a":["dd7b6ea596",126288],"gumwood-spark-b":["b9353fed80",130320],"gumwood-spark-c":["9cf7866dab",131040],"gumwood-spark-d":["3e10e1e0b7",126252],"gumwood-tune-a":["e51634fb63",92232],"gumwood-tune-b":["d5a8e8dfe1",96804],"gumwood-tune-c":["d4558a5c01",106776],"gumwood-tune-d":["441afd2303",99432],"morning-bed-a":["03144e078a",257580],"morning-bed-b":["59232b81b7",253008],"morning-bed-c":["5b84337912",185220],"morning-bed-d":["2918fd60f2",255780],"morning-tune-a":["f11eddd980",102276],"morning-tune-b":["5d9567f9a4",91836],"morning-tune-c":["9df3d152a8",99432],"morning-tune-d":["dd235026ea",106200],"night-bed-a":["c0c2792a37",157968],"night-bed-b":["94e1ee49dc",183708],"night-bed-c":["d722783f6c",191484],"night-bed-d":["e641c3fa5e",192924],"night-tune-a":["42ec44bbd3",92772],"night-tune-b":["1ed83ac300",105120],"night-tune-c":["87a086b043",100296],"night-tune-d":["c20082284a",93240],"theme-bed-a":["cc9fbc3749",203472],"theme-bed-b":["7c3a5efced",236304],"theme-bed-c":["f109e27ebd",231624],"theme-bed-d":["64ffbec85f",222084],"theme-tune-a":["a93a89390a",113652],"theme-tune-b":["65854ee10a",127944],"theme-tune-c":["6c2ce22866",108144],"theme-tune-d":["572498716f",120564]},
+  up: false, base: 'https://smcmurry6-source.github.io/study-hubs-audio/hubs/boards/game/', lead: 0.16,
+  files: {"air-birds":["768e400723",119232],"air-crickets":["df464c6ed7",75528],"air-gumwood":["ca599d4a94",91548],"air-practice":["55f3cbca4c",85212],"air-rain":["76a6ba1ca3",108324],"air-wind":["db4db6529e",110052],"boss-bed-a":["c24f9953f4",184212],"boss-bed-b":["81ae82b0e7",189108],"boss-bed-c":["41a47f89a7",161784],"boss-bed-d":["d7e3b52d12",168192],"boss-fight-a":["12e46a26e3",113400],"boss-fight-b":["aaf1d526f4",112896],"boss-fight-c":["a75deee48a",112680],"boss-fight-d":["aff0bfc161",112680],"boss-spark-a":["74c21eae6b",106092],"boss-spark-b":["f68bae27bd",113868],"boss-spark-c":["243dda8870",108972],"boss-spark-d":["be8db32410",111096],"boss-tune-a":["6eaa6c84c7",84744],"boss-tune-b":["5e83843b1e",95256],"boss-tune-c":["e306183a7f",82440],"boss-tune-d":["9134761c2f",83196],"evening-bed-a":["ec453bc241",256608],"evening-bed-b":["b925b2beab",276084],"evening-bed-c":["fdbfe48830",276912],"evening-bed-d":["333f28db2a",260136],"evening-tune-a":["b1e574dca6",112932],"evening-tune-b":["91064bc62b",112860],"evening-tune-c":["e768bcea0d",114048],"evening-tune-d":["e116a8bde2",112464],"fx-gumwood":["ea26871d30",270828],"fx":["7bdf8558e3",689544],"gumwood-bed-a":["c42c072b1f",181872],"gumwood-bed-b":["ed111ea667",202032],"gumwood-bed-c":["5ff3e311e5",195228],"gumwood-bed-d":["3ca8b6a5c6",187416],"gumwood-fight-a":["e3f9d2c8ba",123264],"gumwood-fight-b":["3bb12018b1",122832],"gumwood-fight-c":["aa56a569f6",123624],"gumwood-fight-d":["bca9bec291",122508],"gumwood-spark-a":["dd7b6ea596",126288],"gumwood-spark-b":["b9353fed80",130320],"gumwood-spark-c":["9cf7866dab",131040],"gumwood-spark-d":["3e10e1e0b7",126252],"gumwood-tune-a":["e51634fb63",92232],"gumwood-tune-b":["d5a8e8dfe1",96804],"gumwood-tune-c":["d4558a5c01",106776],"gumwood-tune-d":["441afd2303",99432],"morning-bed-a":["03144e078a",257580],"morning-bed-b":["59232b81b7",253008],"morning-bed-c":["5b84337912",185220],"morning-bed-d":["2918fd60f2",255780],"morning-tune-a":["f11eddd980",102276],"morning-tune-b":["5d9567f9a4",91836],"morning-tune-c":["9df3d152a8",99432],"morning-tune-d":["dd235026ea",106200],"night-bed-a":["c0c2792a37",157968],"night-bed-b":["94e1ee49dc",183708],"night-bed-c":["d722783f6c",191484],"night-bed-d":["e641c3fa5e",192924],"night-tune-a":["42ec44bbd3",92772],"night-tune-b":["1ed83ac300",105120],"night-tune-c":["87a086b043",100296],"night-tune-d":["c20082284a",93240],"theme-bed-a":["cc9fbc3749",203472],"theme-bed-b":["7c3a5efced",236304],"theme-bed-c":["f109e27ebd",231624],"theme-bed-d":["64ffbec85f",222084],"theme-tune-a":["a93a89390a",113652],"theme-tune-b":["65854ee10a",127944],"theme-tune-c":["6c2ce22866",108144],"theme-tune-d":["572498716f",120564]},
   songs: {"theme":{"key":0,"seconds":24.0,"form":["a","b","cd","b"],"layers":{"bed":"abcd","tune":"abcd"}},"gumwood":{"key":0,"seconds":20.0,"form":["a","b","cd","b"],"layers":{"bed":"abcd","tune":"abcd","fight":"abcd","spark":"abcd"}},"morning":{"key":2,"seconds":18.46154,"form":["a","b","cd","b"],"layers":{"bed":"abcd","tune":"abcd"}},"evening":{"key":5,"seconds":25.26316,"form":["a","b","cd","b"],"layers":{"bed":"abcd","tune":"abcd"}},"night":{"key":0,"seconds":20.0,"form":["a","b","cd","b"],"layers":{"bed":"abcd","tune":"abcd"}},"boss":{"key":0,"seconds":17.14286,"form":["a","b","cd","b"],"layers":{"bed":"abcd","tune":"abcd","fight":"abcd","spark":"abcd"}}},
-  airs: {"air-gumwood":{"at":0.3,"seconds":22},"air-practice":{"at":0.3,"seconds":20}},
+  airs: {"air-gumwood":{"at":0.3,"seconds":22},"air-practice":{"at":0.3,"seconds":20},"air-rain":{"at":0.3,"seconds":21},"air-wind":{"at":0.3,"seconds":24},"air-birds":{"at":0.3,"seconds":29},"air-crickets":{"at":0.3,"seconds":18}},
   click: 0.0502, cues: {
     'fx': {"room":[0,0.2,1.05,1.34,1.05],"tap":[0,2.48,0.067,2.6373,0.067,2.794,0.066],"pick":[0,2.95,0.116,3.1562,0.116,3.3623,0.116],"lock":[0,3.5688,0.192,3.8512,0.192,4.1327,0.19],"page":[0,4.4124,0.127,4.6294,0.127,4.8469,0.127],"card":[0,5.0642,0.15,5.304,0.152,5.5457,0.149],"deal":[0,5.7851,0.077,5.9525,0.077,6.1198,0.076],"coin":[0,6.2862,0.499,6.8757,0.5,7.4656,0.5],"spend":[0,8.0556,0.41,8.5551,0.421,9.066,0.427],"right":[0.12,9.5834,1.099,10.7723,1.098,11.9603,1.099,13.1497,1.093,14.333,1.096,15.5194,1.098,16.707,1.099,17.8959,1.081],"wrong":[0.12,19.0666,0.531,19.688,0.543,20.3211,0.531],"scaler":[0.1,20.9424,0.229,21.2616,0.233,21.5841,0.236],"drill":[0.1,21.9098,0.259,22.2591,0.268,22.6173,0.259],"bash":[0.1,22.9668,0.295,23.3522,0.296,23.7383,0.297],"crit":[0.1,24.1258,0.517,24.7331,0.541,25.3641,0.522],"beam":[0.2,25.9764,0.952,27.0183,0.903,28.0115,0.946],"light":[0.1,29.0476,0.556,29.6937,0.576,30.3598,0.585],"floss":[0.1,31.0346,0.217,31.3414,0.216,31.6473,0.218],"throw":[0.1,31.9551,0.28,32.3255,0.283,32.6989,0.283],"numb":[0.2,33.0724,0.827,33.9896,0.824,34.9032,0.826],"dose":[0.15,35.8188,0.408,36.3172,0.416,36.8227,0.474],"mirror":[0.2,37.3864,1.054,38.5305,1.054,39.6746,1.055],"heal":[0.2,40.8194,1.398,42.3075,1.399,43.7961,1.4],"shield":[0.1,45.286,0.54,45.9158,0.512,46.5175,0.521],"clang":[0.1,47.1285,0.582,47.8006,0.612,48.5028,0.598],"set":[0.1,49.1911,0.435,49.7161,0.442,50.2481,0.442],"rock":[0.1,50.7798,0.312,51.182,0.334,51.606,0.399],"grow":[0.1,52.095,0.395,52.5804,0.405,53.075,0.409],"hurt":[0.1,53.5736,0.317,53.981,0.317,54.3883,0.317],"step":[0.1,54.7953,0.077,54.9626,0.075,55.128,0.077],"land":[0.1,55.2948,0.195,55.5801,0.197,55.8675,0.193],"cheer":[0.12,56.1505,0.292,56.5328,0.292,56.9149,0.292],"snore":[0.1,57.297,1.296,58.6828,1.295,60.0682,1.293],"fall":[0.1,61.4514,1.044,62.5857,1.044,63.72,1.044],"poof":[0.15,64.8544,0.492,65.4367,0.498,66.0249,0.568],"friend":[0.2,66.6829,1.598,68.371,1.6,70.0608,1.6],"door":[0.1,71.7505,1.3,73.1401,0.853,74.0831,0.824],"kettle":[0.1,74.9975,1.324,76.411,1.333,77.8345,1.332],"cat":[0.1,79.2567,0.512,79.8589,0.512,80.4607,0.512],"hammer":[0.1,81.0629,0.16,81.3128,0.158,81.5604,0.162],"built":[0.2,81.812,1.597,83.4988,1.598,85.1865,1.597],"bloom":[0.2,86.8738,0.952,87.9162,1.004,89.0104,0.834],"grumpy":[0.2,89.934,1.692],"cleared":[0.2,91.7162,1.993],"bosscleared":[0.25,93.7994,3.794],"lose":[0.25,97.6834,2.588],"pay":[0.12,100.3617,1.199]},
     'fx-gumwood': {"spit":[0.1,0.2,0.157,0.4466,0.156,0.6923,0.155],"splat":[0.1,0.9377,0.178,1.2061,0.179,1.4747,0.178],"bite":[0.1,1.7429,0.095,1.9277,0.095,2.1126,0.095],"chomp":[0.1,2.2973,0.389,2.7761,0.388,3.2542,0.379],"spin":[0.1,3.7235,0.412,4.2256,0.413,4.7284,0.412],"dart":[0.1,5.23,0.164,5.4843,0.167,5.7415,0.167],"link":[0.1,5.9985,0.336,6.4247,0.335,6.8501,0.338],"stomp":[0.1,7.2782,0.493,7.8617,0.494,8.4453,0.49],"slam":[0.1,9.0255,0.788,9.9035,0.787,10.7808,0.788],"rocks":[0.1,11.6585,0.67,12.4181,0.639,13.1468,0.646],"splash":[0.1,13.8827,0.308,14.2809,0.308,14.6791,0.308],"gingi":[0.1,15.0768,0.256,15.4233,0.256,15.7688,0.379],"gingiroar":[0.15,16.2377,0.668,16.9958,0.668,17.7535,0.667],"trep":[0.1,18.5101,0.24,18.8398,0.24,19.1697,0.24],"treproar":[0.15,19.4995,0.521,20.1106,0.521,20.7214,0.521],"fuso":[0.1,21.3324,0.368,21.7905,0.368,22.2482,0.367],"fusoroar":[0.15,22.7053,0.624,23.4198,0.626,24.1356,0.625],"tanny":[0.1,24.8502,0.325,25.2656,0.326,25.6812,0.326],"tannyroar":[0.15,26.097,0.56,26.7468,0.56,27.3965,0.56],"calculus":[0.15,28.0468,0.636,28.7727,0.631,29.4935,0.632],"calculusroar":[0.2,30.2157,1.024,31.3297,1.027,32.4465,1.028]}
@@ -910,8 +912,8 @@ const TUNED = new Set(['right', 'built', 'heal', 'friend', 'bloom', 'pay', 'clea
 const BIG = { crit: .5, beam: .9, slam: .5, chomp: .4, grumpy: 1.7, calculusroar: 1, gingiroar: .7, fusoroar: .7, treproar: .6, built: 1.1, friend: 1.4, cleared: 2, bosscleared: 3.8, lose: 3.2, pay: 1.2 };
 module.exports = function player({ on = true, music = 1, effects = 1 } = {}) {
   const base = window.DP_SOUND || (F.up ? F.base : ''), AC = window.AudioContext || window.webkitAudioContext, here = !!(base && AC && window.fetch);
-  let ac = null, out, songs, sounds, airs, room, low = null, fix = 0, timer = 0, dead = false, wanted = on;
-  let song = null, songId = null, airId = null, air = null, heat = 0, streak = 0, asking = false, dipped = 0, lost = false;
+  let ac = null, out, songs, sounds, airs, room, low = null, fix = 0, timer = 0, ticks = 0, ready = false, dead = false, wanted = on;
+  let song = null, songId = null, airId = null, air = null, outside = null, over = {}, heat = 0, streak = 0, asking = false, dipped = 0, lost = false;
   const vol = { music, effects }, packs = {}, last = {}; let voices = [];
   const live = () => ac && wanted && !dead, now = () => ac.currentTime, gain = (v, to) => { const g = ac.createGain(); g.gain.value = v; g.connect(to); return g; };
   const to = (g, v, how = .3) => { g.gain.cancelScheduledValues(now()); g.gain.setTargetAtTime(v, now(), how); };
@@ -967,10 +969,21 @@ module.exports = function player({ on = true, music = 1, effects = 1 } = {}) {
     };
   }
   function songNow() { if (!live() || (song ? song.id : null) === songId) return; if (song) song.stop(); song = songId && F.songs[songId] ? Song(songId) : null; }
-  async function airNow() {
-    if (!live() || (air ? air.id : null) === airId) return; if (air) { const a = air; to(a.g, 0, .5); setTimeout(() => { a.gone = true; if (a.n) a.n.stop(); a.g.disconnect(); }, 2500); } air = null; if (!airId || !F.airs['air-' + airId]) return;
-    const a = air = { id: airId, g: gain(0, airs) }, c = F.airs['air-' + airId];
-    try { const buf = await load('air-' + airId, true); if (a.gone || dead || !ac) return; const n = a.n = ac.createBufferSource(); n.buffer = buf; n.loop = true; n.loopStart = c.at + fix; n.loopEnd = c.at + fix + c.seconds; n.connect(a.g); n.start(0, c.at + fix); to(a.g, 1, .8); } catch (e) { if (air === a) air = null; airId = null; }
+  function Loop(id, up, how) {
+    const c = F.airs['air-' + id], l = { id, up, g: gain(0, airs), n: null, gone: false,
+      turn(v, how = 1.2) { if (Math.abs(v - l.up) < .02 && (v || !l.up)) return; l.up = v; if (l.n) to(l.g, v, how); },
+      stop(ms = 2500) { l.gone = true; to(l.g, 0, ms / 5000); setTimeout(() => { if (l.n) try { l.n.stop(); } catch (e) { /* it had ended */ } l.g.disconnect(); }, ms); } };
+    load('air-' + id, true).then(buf => { if (l.gone || dead || !ac) return; const n = l.n = ac.createBufferSource(); n.buffer = buf; n.loop = true; n.loopStart = c.at + fix; n.loopEnd = c.at + fix + c.seconds; n.connect(l.g); n.start(0, c.at + fix); to(l.g, l.up, how); }, () => { if (ac) l.lost = now() + 30; });
+    return l;
+  }
+  function airNow() {
+    if (!live() || (air ? air.id : null) === airId) return; if (air) air.stop(); air = airId && F.airs['air-' + airId] ? Loop(airId, 1, .8) : null;
+  }
+  function outNow() {
+    const is = outside ? outside() : {};
+    for (const k of ['rain', 'wind', 'birds', 'crickets']) {
+      const v = is[k] > .04 ? is[k] : 0, l = over[k]; if (l && l.lost && l.lost < now()) { l.stop(0); delete over[k]; } else if (l) { l.turn(v, outside ? 1.2 : .5); if (!v && !outside) { l.stop(); delete over[k]; } } else if (v) over[k] = Loop(k, v, 1.5);
+    }
   }
   const where = {}; for (const p in F.cues) for (const k in F.cues[p]) where[k] = p;
   function play(name, n = 0, delay = 0, x = 0) {
@@ -998,11 +1011,11 @@ module.exports = function player({ on = true, music = 1, effects = 1 } = {}) {
       out = gain(1, lid); songs = gain(LEVEL.music * vol.music, out); sounds = gain(LEVEL.fx * vol.effects, out); airs = gain(LEVEL.air * vol.effects, out); room = ac.createGain(); timer = setInterval(tick, 250);
     }
     if (ac.state !== 'running' && !document.hidden) ac.resume().catch(() => { /* not from a tap: the next one */ });
-    if (out.gain.value < 1) to(out, 1, .05); (async () => { await pack('fx'); if (!live()) return; songNow(); airNow(); pack('fx-gumwood'); })();
+    if (out.gain.value < 1) to(out, 1, .05); (async () => { await pack('fx'); ready = true; if (!live()) return; songNow(); airNow(); outNow(); pack('fx-gumwood'); })();
   }
-  function tick() { if (!live() || ac.state !== 'running') return; songNow(); if (song) song.tick(); }
+  function tick() { if (!live() || ac.state !== 'running') return; songNow(); if (song) song.tick(); if (ready) { airNow(); if (++ticks % 4 === 0) outNow(); } }
   function set(v) {
-    wanted = v; if (v) return start(); if (!ac) return; to(out, 0, .03); if (song) song.stop(); song = null; if (air) { const a = air; air = null; a.gone = true; setTimeout(() => { if (a.n) a.n.stop(); a.g.disconnect(); }, 200); }
+    wanted = v; if (v) return start(); if (!ac) return; to(out, 0, .03); if (song) song.stop(); song = null; for (const l of [air, ...Object.values(over)]) if (l) l.stop(200); air = null; over = {};
     setTimeout(() => { if (ac && !wanted) ac.suspend().catch(() => {}); }, 250);
   }
   const hush = () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else if (wanted) ac.resume().catch(() => {}); };
@@ -1011,12 +1024,13 @@ module.exports = function player({ on = true, music = 1, effects = 1 } = {}) {
   if (here) { document.addEventListener('visibilitychange', hush); for (const e of TAPS) document.addEventListener(e, wake, true); }
   return {
     here, start, play, duck, set,
-    song(id) { if (id !== songId) { songId = id; heat = 0; streak = 0; asking = false; songNow(); } }, air(id) { airId = id; airNow(); },
+    song(id) { if (id !== songId) { songId = id; heat = 0; streak = 0; asking = false; songNow(); } },
+    air(id, sky = null) { airId = id; outside = sky; if (live() && ready) { airNow(); outNow(); } },
     heat(h) { heat = h; if (!h) streak = 0; if (song) song.mix(); }, streak(n) { streak = n; if (song) song.mix(); }, asking(q) { asking = q; if (song) song.mix(q ? .35 : .5); },
     volume(k, v) { vol[k] = v; if (!ac) return; if (k === 'music') to(songs, LEVEL.music * v, .03); else { to(sounds, LEVEL.fx * v, .03); to(airs, LEVEL.air * v, .03); } },
-    close() { dead = true; clearInterval(timer); document.removeEventListener('visibilitychange', hush); for (const e of TAPS) document.removeEventListener(e, wake, true); if (ac) ac.close().catch(() => {}); ac = song = air = null; for (const k in packs) delete packs[k]; },
+    close() { dead = true; clearInterval(timer); document.removeEventListener('visibilitychange', hush); for (const e of TAPS) document.removeEventListener(e, wake, true); if (ac) ac.close().catch(() => {}); ac = song = air = null; over = {}; for (const k in packs) delete packs[k]; },
     get doing() { return !wanted ? 'off' : !ac ? 'waiting' : ac.state !== 'running' ? 'held' : lost ? 'lost' : !packs.fx || !packs.fx.buf ? 'loading' : 'on'; },
-    get state() { return { on: wanted, ctx: ac ? ac.state : null, song: songId, now: song && ac ? song.now : null, air: air && air.n ? air.id : null, heat, streak, asking, packs: Object.keys(packs).filter(p => packs[p].buf), voices: ac ? voices.filter(v => v.end > now()).map(v => v.name) : [], fix, node: out, ac }; },
+    get state() { return { on: wanted, ctx: ac ? ac.state : null, song: songId, now: song && ac ? song.now : null, air: air && air.n ? air.id : null, outside: Object.fromEntries(Object.values(over).filter(l => l.n && l.up).map(l => [l.id, l.up])), heat, streak, asking, packs: Object.keys(packs).filter(p => packs[p].buf), voices: ac ? voices.filter(v => v.end > now()).map(v => v.name) : [], fix, node: out, ac }; },
   };
 };
 });
@@ -3091,12 +3105,14 @@ def("main.js", function(module, require){
 const world = require("world/index.js"), player = require("sound/player.js"), openPage = require("ui/page.js"), acting = require("act.js");
 const days = require("day.js"), casesOf = require("learn/cases.js"), sheet = require("ui/question.js"), hands = require("ui/hand.js"), screens = require("ui/screens.js"), shelf = require("ui/library.js"), notes = require("learn/notes.js"), { day: byDay } = require("data/day-rooms.js"), NIGHT = require("data/night-rooms.js"), looking = require("ui/around.js"), placing = require("ui/place.js"), { icon, apple } = require("ui/kit.js");
 const rules = require("rules/fight.js"), nights = require("rules/night.js"), queue = require("learn/queue.js"), bankOf = require("learn/bank.js"), saves = require("save.js"), tonight = require("rules/tonight.js"), server = require("server.js");
+const { heard } = require("data/seasons.js");
 const { DEF } = require("data/instruments.js"), { LESSONS, taught, FOUND } = require("data/lessons.js"), GERM = require("data/germs.js"), MOODS = require("data/moods.js"), ROOMS = require("data/rooms.js"), THINGS = require("data/things.js"), CHARMS = require("data/charms.js"), { unitsOf, gaps } = require("data/regions.js"), { scene: sceneOf } = require("data/scenes.js"), { STORY, FACES } = require("data/story.js"), { HEALED } = require("world/looks.js");
 const ID = 'deep-pocket', REGION = 'gumwood', TALE = 'story:' + REGION, FLOWERS = 'flowers:' + REGION, PATIENT = STORY[REGION];
 module.exports = function open(root, engine, url) {
   const page = openPage(root, new URL(url('icons.webp'), document.baseURI).href), $ = page.$, tried = id => (engine.state.seen || {})[id], last = id => { const a = tried(id); return a ? !!a.last : null; };      // the hub's record: { n, c, last }
   const save = saves.open(localStorage), sync = saves.sync(save, { ...server, onTake: () => refresh() });
   const hears = () => save.asked && save.sound;
+  const outside = () => W && W.sky ? heard(W.sky) : {};
   let bank = null, W = null, sound = player({ on: hears(), music: save.volume('music'), effects: save.volume('effects') }), hand = null, scene = null, closed = false, phase = 'load', now = null;
   let n = null, S = null, Q = null, number = 0, cur = null, since = 0, missed = [], given = 0, e = null, planned = [], later = null, coached = save.fights > 0, pictures = true;
   const setPhase = p => { phase = p; $('bagBtn').hidden = !n || !!e; page.phase(p); };
@@ -3238,7 +3254,7 @@ module.exports = function open(root, engine, url) {
   }
   const told = (k, when) => `told:${REGION}:${k}:${when}`;
   function tell(k, when) {
-    if (!k || save.has(told(k, when)) || closed) return Promise.resolve(); setPhase('act'); page.quiet(); $('hud').hidden = $('play').hidden = true; W.wide(false); W.scene('practice'); inside = true; day.look(); W.showRooms(save.levels, { ...day.floor(), waiting: [], chair: null }); things.refresh(); sound.start(); sound.air('practice'); sound.song(when === 'before' ? 'evening' : 'morning');
+    if (!k || save.has(told(k, when)) || closed) return Promise.resolve(); setPhase('act'); page.quiet(); $('hud').hidden = $('play').hidden = true; W.wide(false); W.scene('practice'); inside = true; day.look(); W.showRooms(save.levels, { ...day.floor(), waiting: [], chair: null }); things.refresh(); sound.start(); sound.air('practice', outside); sound.song(when === 'before' ? 'evening' : 'morning');
     return new Promise(done => {
       screens.talk(page, { name: PATIENT.name, lines: PATIENT.nights[k - 1][when], still: W.calm, face: (kind, on) => W.still(PATIENT.who, FACES[kind][on ? 1 : 0]), onLine: i => { if (i) sound.play('page'); }, onDone: () => { if (phase !== 'talk') return; save.mark(told(k, when)); setPhase('act'); $('panel').hidden = true; page.layout(); done(); } });
       setPhase('talk');
@@ -3283,7 +3299,7 @@ module.exports = function open(root, engine, url) {
   let inside = false;
   function stand() {
     const came = !inside, back = phase !== 'load', first = !W.here('people'); n = S = e = cur = now = later = ready = null; number = save.fights > 10 ? 0 : save.fights; day.look(); shown = looks(); $('hud').hidden = $('play').hidden = true; page.quiet();
-    if (came) W.scene('practice'); W.showRooms(save.levels, day.floor(), !came); things.leave(); things.refresh(); inside = true; if (came) { sound.start(); sound.air('practice'); sound.song(W.sky.part); if (back) sound.play('door', 0, .2); }
+    if (came) W.scene('practice'); W.showRooms(save.levels, day.floor(), !came); things.leave(); things.refresh(); inside = true; if (came) { sound.start(); sound.air('practice', outside); sound.song(W.sky.part); if (back) sound.play('door', 0, .2); }
     if (first) W.people().then(() => { if (closed) return; if (phase === 'waiting') waiting(); $('look-pot').hidden = !things.any(); }).catch(() => { /* the next time by day asks again */ });
   }
   const DAYTIME = { morning: 'day', evening: 'evening', night: 'night' };

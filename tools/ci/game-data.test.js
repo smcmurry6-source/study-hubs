@@ -85,6 +85,13 @@ test('every sound the game plays is in the packs, every one in them is played, a
   for (const id of all.match(/sound\.song\([^;]*/g).flatMap(t => [...t.replace(/[!=]== '\w+'/g, '').matchAll(/'(\w+)'/g)].map(m => m[1])).concat('gumwood')) ok(S.songs[id], id); ok(S.airs['air-gumwood'] && S.airs['air-practice'] && S.files.fx && S.files['fx-gumwood']);
   const region = Object.entries(S.files).filter(([n]) => /^gumwood-(bed|tune|fight)/.test(n)).reduce((a, [, f]) => a + f[1], 0); ok(region <= 1.6 * 2 ** 20, `Gumwood's music is ${Math.round(region / 1024)} KB`);
 });
+test('what is heard outside: each has its loop, birds by day and never in winter or a downpour, crickets on a warm night', () => {
+  const { heard, NAMES } = data('seasons.js'), F = require(path.join(root, 'src/boards/pocket/sound/files.js')), at = (name, light, wet, day = 30) => heard({ s: { name, day }, light, wet: { rain: 0, snow: 0, fog: 0, wind: .5, ...wet } });
+  for (const k in at('spring', 1)) ok(F.airs['air-' + k] && F.files['air-' + k], k);
+  for (const s of NAMES) for (const l of [0, .5, 1]) for (const rain of [0, .5, 1]) for (const wind of [.3, 1]) for (const v of Object.values(at(s, l, { rain, wind }))) ok(v >= 0 && v <= 1, `${s} ${l} ${rain}`);
+  ok(at('spring', 1).birds > at('summer', 1).birds && at('summer', 1).birds > at('fall', 1).birds && !at('winter', 1).birds); ok(!at('spring', 0).birds && !at('spring', 1, { rain: 1 }).birds); eq(at('spring', 1, { rain: 1 }).rain, 1);
+  ok(at('summer', 0).crickets === 1 && !at('summer', 1).crickets && at('fall', 0, {}, 5).crickets && !at('fall', 0, {}, 40).crickets && !at('winter', 0).crickets && !at('spring', 0).crickets);
+});
 test('every day of four years: the practice is in the season the site says, it turns over a week, and the sun and weather are whole', () => {
   const S = data('seasons.js'), place = fs.readFileSync(path.join(root, 'widget/place.js'), 'utf8'), from = place.indexOf('function seasonOn('); ok(from > 0, 'widget/place.js has seasonOn');
   const site = new Function('day', place.slice(from, place.indexOf('\n', from)) + '\nreturn seasonOn(day);'), sheets = require(path.join(root, 'src/boards/pocket/world/atlas.js')).sheets; let was = null, seen = new Set(), hot = [];
