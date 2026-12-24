@@ -5,6 +5,8 @@
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const root = path.join(__dirname, '../..'), data = f => require(path.join(root, 'src/boards/pocket/data', f)), { eq, ok } = { eq: assert.deepEqual, ok: assert.ok }, keys = Object.keys;
 const { INSTRUMENTS, DEF, FAMILIES, BAG, say } = data('instruments.js'), CHARMS = data('charms.js'), KITS = data('kits.js'), MOODS = data('moods.js'), TRADES = data('encounters.js'), ROOMS = data('rooms.js'), NIGHT_ROOMS = data('night-rooms.js'), DAY_ROOMS = data('day-rooms.js').DAY, WORDS = data('words.js');
+/* every region but the first has a script of its own (src/boards/pocket/regions/), which puts its people, its place and its pictures where the first one's are */
+const BUILT = fs.readdirSync(path.join(root, 'src/boards/pocket/regions')).filter(f => /^[a-z]+\.js$/.test(f)).map(f => require(path.join(root, 'src/boards/pocket/regions', f)).id);
 const { GERMS, PARTS, FIRST } = data('germs.js'), { REGIONS } = data('regions.js'), { LESSONS, FOUND } = data('lessons.js'), PICTURES = data('pictures.js'), { SCENES } = data('scenes.js'), { STORY, FACES } = data('story.js'), { SHELVES } = data('milestones.js'), LOOKS = require(path.join(root, 'src/boards/pocket/world/looks.js')).LOOKS, DRAWN = Object.assign({}, ...Object.values(require(path.join(root, 'src/boards/pocket/world/atlas.js')).sheets).map(x => x.s)), pictured = new Set(PICTURES.names);
 /* a sentence a player reads: it starts with a capital, a number or a quotation, ends properly, and has nothing left to fill in */
 const line = (t, where, most = 130) => { ok(typeof t === 'string' && /^[A-Z0-9“]/.test(t) && /[.?!”]$/.test(t), `${where}: ${t}`); ok(t.length <= most, `${where} is ${t.length} letters long`); ok(!/[{}<>]|undefined|NaN|\bnull\b/.test(t), `${where}: ${t}`); ok(!/'|"/.test(t), `${where} has a straight quotation mark`); };
@@ -46,6 +48,10 @@ test('everyone in a region with its own scenes is drawn: the germs, the ones tha
     ok(Object.values(GERMS).filter(g => g.region === r).every(g => g.hello), `each of the five in ${r} says hello`); SCENES[r].forEach(s => ok(drawn.has(s.sprite), s.sprite));
   }
 });
+test('a region that’s built is whole: its place, its patient, its germs’ ways of moving, and both its healings', () => {
+  const PLACES = require(path.join(root, 'src/boards/pocket/world/places.js')), PATIENTS = data('patients.js'), { TELLS } = require(path.join(root, 'src/boards/pocket/rules/talk.js')), { REGULARS } = data('town.js'); eq(keys(PLACES).sort(), ['gumwood', ...BUILT].sort()); eq(keys(PATIENTS).sort(), keys(PLACES).sort()); eq(keys(TELLS).sort(), keys(PLACES).sort()); eq(keys(SCENES).sort(), keys(PLACES).sort()); eq(keys(STORY).sort(), keys(PLACES).sort());
+  for (const r in PATIENTS) { const p = PATIENTS[r]; ok(REGULARS[p.who], r); eq(p.nights.length, 3, r); [...p.nights, p.again, p.what].forEach(t => line(t, r)); ok(p.name && p.clear, r); } for (const r of BUILT) ok(keys(LOOKS).some(id => GERMS[id] && GERMS[id].region === r), r);
+});
 test('five people to meet in a region, each with trades of their own words, true to what the trade does', () => {
   const ids = Object.values(SCENES).flat().map(s => s.id); eq(new Set(ids).size, ids.length);
   for (const r in SCENES) { eq(SCENES[r].length, 5, r); ok(SCENES[r].some(s => s.offers.filter(id => !TRADES[id].after).length > 1), `${r}: someone to meet on the second night`); ok(keys(TRADES).every(id => SCENES[r].some(s => s.offers.includes(id))), `${r} has every trade`);
@@ -65,14 +71,14 @@ test('whoever a patient box describes has a name, a face and something kind to s
 test('the story is told in two to six lines at a time, and nobody is more than 45 seconds from a question', () => {
   for (const r in STORY) {
     const s = STORY[r]; name(s.name, r); line(s.what, r); eq(s.nights.length, 3, r); const frames = DRAWN[s.who].f.length;
-    s.nights.forEach((n, i) => { eq(keys(n), ['before', 'after']); for (const when in n) { const l = n[when], at = `${r} ${i + 1} ${when}`; ok(l.length >= 2 && l.length <= 6, at); l.forEach(([who, face, words]) => { ok([s.who, 'you', null].includes(who), at); ok(FACES[face] && FACES[face].every(f => f < frames), `${at}: ${face}`); line(words, at); });
+    s.nights.forEach((n, i) => { eq(keys(n), ['before', 'after']); for (const when in n) { const l = n[when], at = `${r} ${i + 1} ${when}`; ok(l.length >= 2 && l.length <= 6, at); l.forEach(([who, face, words]) => { ok([s.who, 'you', null].includes(who), at); const F = s.faces || FACES; ok(F[face] && F[face].every(f => f < frames), `${at}: ${face}`); line(words, at); });
       ok(l.map(x => x[2]).join(' ').split(' ').length <= 110, `${at} is ${l.map(x => x[2]).join(' ').split(' ').length} words`); } });
   }
 });
 test('each sheet is two pictures, the shape half the size and three across, and a region is under 700 KB', () => {
   const { sheets } = require(path.join(root, 'src/boards/pocket/world/atlas.js')), at = n => `hubs/boards/game/${n}.webp`, size = n => fs.statSync(path.join(root, at(n))).size;
   for (const n in sheets) { const { w, h } = sheets[n]; eq(webp(at(n)), [w, h], n); eq(webp(at(n + '-shape')), [w / 2 * 3, h / 2], n); }
-  const kb = ['burrow', 'gumwood'].reduce((a, n) => a + size(n) + size(n + '-shape'), 0) / 1024; ok(kb <= 700, `Gumwood is ${Math.round(kb)} KB`);
+  const kb = ['burrow', 'gumwood'].reduce((a, n) => a + size(n) + size(n + '-shape'), 0) / 1024; ok(kb <= 700, `Gumwood is ${Math.round(kb)} KB`); for (const r of BUILT) { const k = (size(r) + size(r + '-shape')) / 1024; ok(k <= 700, `${r} is ${Math.round(k)} KB`); }
 });
 test('every sound the game plays is in the packs, every one in them is played, and every song and voice is whole', () => {
   const src = path.join(root, 'src/boards/pocket'), S = require(path.join(src, 'sound/list.json')), all = fs.readdirSync(src, { recursive: true }).filter(f => f.endsWith('.js') && !f.startsWith('sound')).map(f => fs.readFileSync(path.join(src, f), 'utf8')).join('\n');

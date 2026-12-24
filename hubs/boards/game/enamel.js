@@ -58,7 +58,7 @@ async crumble(F, hits, land) { setA(F, 'grind', 12); sfx('slam', F.x); shake(5);
 async hollow(F, hits, land) { await frames(F, 'wind', [0, 1, 2], 110); await wait(120); for (let i = 0; i < hits.length; i++) { pose(F, 'slam', 0); await wait(60); F.f = 1; sfx('slam', F.x); shake(11); w.punch = Math.max(w.punch, .06); for (let j = 0; j < 3; j++) ring(F.x - 40, 12, C.gold, 60 + j * 60, .5 + j * .12); puffs(F.x - 40, 2, 14, { w: 50 }); shards(5, 16); await tween(300, k => { const x = lerp(F.x - 40, T.home, k); burst(x, 4, 2, { c: [C.blue, C.white], v: 80, up: 110, s: 2.4, spin: true, life: .5 }); }, 'lin'); land(hits[i], i, true); F.f = 2; await wait(280); } },
 };
 }
-return { draw, env, ways, lamps: [[-136, 104], [162, 108], [-262, 98], [284, 104]], dark: -1, props: { ropes: { x: 46, light: [0, 40], w: 52 }, hopeful2: { x: 42, light: [6, 44], w: 34 }, box2: { x: 46, light: [-4, 24], w: 46 }, yeti: { x: 50, light: [-20, 34], w: 52 }, canary: { x: 44, light: [14, 20], w: 46 } }, picture: n => ['emappic', [...HEALED.slice(0, n), ...SORE]],
+return { draw, env, ways, lamps: [[-136, 104], [162, 108], [-262, 98], [284, 104]], dark: -1, glare: .55, props: { ropes: { x: 46, light: [0, 40], w: 52 }, hopeful2: { x: 42, light: [6, 44], w: 34 }, box2: { x: 46, light: [-4, 24], w: 46 }, yeti: { x: 50, light: [-20, 34], w: 52 }, canary: { x: 44, light: [14, 20], w: 46 } }, picture: n => ['emappic', [...HEALED.slice(0, n), ...SORE]],
 ride: () => 0, wrapper(v) { wrap = v; }, ribbon() { /* none */ }, tilt() { /* nothing floats here */ }, reset() { /* nothing to put back */ }, cleared() { /* the snow does it, by itself */ }, well(l) { level = clamp(l | 0, 0, 3); }, bleed() { /* only in Gumwood */ } };
 };
 });
@@ -93,19 +93,19 @@ def("regions/enamel-scenes.js", function(module, require){
 'use strict';
 module.exports = [
 { id: 'ropes', sprite: 'ropes', name: 'Two papillae, on one rope', says: '“Up is this way.” “That’s down.” They’ve been roped together since Tuesday.', offers: ['polish', 'swap', 'rest'], keep: [],
-as: { polish: { name: 'Let them sharpen something' }, swap: { name: 'Trade kit with them' }, rest: { name: 'Hold the rope for a bit' } },
+as: { polish: { name: 'Let them sharpen one' }, swap: { name: 'Trade kit with them' }, rest: { name: 'Hold the rope for a bit' } },
 bye: { polish: 'Mind the end. That end.', swap: 'We only wanted one of those!', rest: 'That’s the first rest since Tuesday.', no: 'See? THEY’RE going up.' } },
 { id: 'hopeful2', sprite: 'hopeful2', name: 'A germ in a hard hat', says: '“I’m on trial at the mine,” it says. “I haven’t met the boss. Nobody has.”', offers: ['riddle', 'tip', 'polish'], keep: ['tip'], asks: 'It says this was on the form',
-as: { riddle: { name: 'Help it with the form' }, tip: { name: 'Carry its sandwiches', text: 'It gives you $40 of its first pay.' }, polish: { name: 'Lend it something to dig with' } },
+as: { riddle: { name: 'Help it with the form' }, tip: { name: 'Carry its sandwiches', text: 'It gives you $40 of its first pay.' }, polish: { name: 'Lend it a sharp one' } },
 bye: { tip: 'I’m told that’s what pay is for!', polish: 'It works! I’ve hit my foot!', right: 'It writes that in the box marked OTHER.', wrong: 'It says the form got that wrong as well.', no: 'You’ll say you saw me working?' } },
 { id: 'box2', sprite: 'box2', name: 'A locked box, frozen shut', says: '“Password,” says the lock, through the ice. “And a blanket.”', offers: ['bargain', 'riddle', 'rest'], keep: ['bargain'], asks: 'The lock says it through its teeth',
 as: { riddle: { name: 'Guess, loudly' }, bargain: { name: 'Lick the lock' }, rest: { name: 'Breathe on it' } },
 bye: { bargain: 'I didn’t ask you to do that.', rest: 'That’s nearly a blanket.', right: 'Something goes click, or cracks.', wrong: 'Cold. Very cold. No, I mean me.', no: 'Tell the other box I’m well.' } },
 { id: 'yeti', sprite: 'yeti', name: 'A yeti with one mitten', says: '“It’s blue,” says the yeti. “It looks like this one, but it’s the other one.”', offers: ['drawer', 'rest', 'swap'], keep: ['rest'],
-as: { drawer: { name: 'Leave something to keep warm in' }, rest: { name: 'Help look for it' }, swap: { name: 'See what else turned up' } },
+as: { drawer: { name: 'Leave it a warm thing' }, rest: { name: 'Help look for it' }, swap: { name: 'See what else turned up' } },
 bye: { drawer: 'It isn’t a mitten. I’ll love it.', rest: 'We didn’t find it. It was nice, though.', swap: 'Four spoons, and no mitten.', no: 'If it waves at you, that’s it.' } },
 { id: 'canary', sprite: 'canary', name: 'A canary, on strike', says: '“That mine’s been running for a month with nobody in it,” she says. “So who am I warning?”', offers: ['tip', 'bargain', 'drawer'], keep: ['tip', 'drawer'],
-as: { tip: { name: 'Hold the sign', text: 'There’s $40 in the strike fund.' }, bargain: { name: 'Go and look down the shaft' }, drawer: { name: 'Leave something for the stove' } },
+as: { tip: { name: 'Hold the sign', text: 'There’s $40 in the strike fund.' }, bargain: { name: 'Look down the shaft' }, drawer: { name: 'Stoke her stove' } },
 bye: { tip: 'Higher. People have to read it.', bargain: 'Well? Nobody? I TOLD them.', drawer: 'That’ll burn till Thursday.', no: 'Tweet. That’s all you get.' } },
 ];
 });

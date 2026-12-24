@@ -1,6 +1,6 @@
 /* Enamel Heights: snow on crystal, a sugar mine that's working with nobody in it, and the sky over it. As gumwood.js, it draws the place, and burrow.js draws whoever is in it.
    It heals from the front to the back, a layer for each story night: the snow turns from acid to white, the village lights its windows, and the aurora comes out. In the region's own script (regions/enamel.js).
-     lamps     where lanterns hang, instead of the burrow's         dark  the one nobody lights: none here
+     lamps     where lanterns hang, instead of the burrow's         dark  the one nobody lights: none here         glare  how far they're turned down once the snow is white
      env       the light over it, from the burrow's                 props where whoever you meet stands
      ways      how its germs attack (burrow.js WAYS): the ones only they have */
 'use strict';
@@ -78,6 +78,6 @@ module.exports = function enamel(w) {
       async hollow(F, hits, land) { await frames(F, 'wind', [0, 1, 2], 110); await wait(120); for (let i = 0; i < hits.length; i++) { pose(F, 'slam', 0); await wait(60); F.f = 1; sfx('slam', F.x); shake(11); w.punch = Math.max(w.punch, .06); for (let j = 0; j < 3; j++) ring(F.x - 40, 12, C.gold, 60 + j * 60, .5 + j * .12); puffs(F.x - 40, 2, 14, { w: 50 }); shards(5, 16); await tween(300, k => { const x = lerp(F.x - 40, T.home, k); burst(x, 4, 2, { c: [C.blue, C.white], v: 80, up: 110, s: 2.4, spin: true, life: .5 }); }, 'lin'); land(hits[i], i, true); F.f = 2; await wait(280); } },
     };
   }
-  return { draw, env, ways, lamps: [[-136, 104], [162, 108], [-262, 98], [284, 104]], dark: -1, props: { ropes: { x: 46, light: [0, 40], w: 52 }, hopeful2: { x: 42, light: [6, 44], w: 34 }, box2: { x: 46, light: [-4, 24], w: 46 }, yeti: { x: 50, light: [-20, 34], w: 52 }, canary: { x: 44, light: [14, 20], w: 46 } }, picture: n => ['emappic', [...HEALED.slice(0, n), ...SORE]],
+  return { draw, env, ways, lamps: [[-136, 104], [162, 108], [-262, 98], [284, 104]], dark: -1, glare: .55, props: { ropes: { x: 46, light: [0, 40], w: 52 }, hopeful2: { x: 42, light: [6, 44], w: 34 }, box2: { x: 46, light: [-4, 24], w: 46 }, yeti: { x: 50, light: [-20, 34], w: 52 }, canary: { x: 44, light: [14, 20], w: 46 } }, picture: n => ['emappic', [...HEALED.slice(0, n), ...SORE]],
     ride: () => 0, wrapper(v) { wrap = v; }, ribbon() { /* none */ }, tilt() { /* nothing floats here */ }, reset() { /* nothing to put back */ }, cleared() { /* the snow does it, by itself */ }, well(l) { level = clamp(l | 0, 0, 3); }, bleed() { /* only in Gumwood */ } };
 };

@@ -27,7 +27,7 @@ const LOOKS = {
   lacto: { voice: 'tanny', sheet: 'lacto', small: 'lactling', k: .8, w: .62, map: swap(101, 48, 102), goo: colors(['#e6e0c2', '#c5b88f', '#fff8df', '#94855f']), glow: [1.2, 1.2, .9], face: [-4, 52, 58], reach: 50, plates: [.62, .9], moves: { sour: 'spit', froth: 'froth' } },
   gremlin: { voice: 'trep', sheet: 'gremlin', small: 'gremling', k: .66, w: .66, map: swap(103, 65, 104), goo: colors(['#7fb7c9', '#4c86a4', '#b6e0e6', '#2f5a7c']), glow: [.7, 1.1, 1.4], face: [-4, 36, 60], reach: 50, plates: [.62, .7], moves: { grab: 'dart', snatch: 'snatch', dash: 'dash' } },
   whitespot: { voice: 'fuso', sheet: 'whitespot', small: 'chalkling', k: 1, w: .95, map: [[15, 105], [17, 106]], goo: C.snow, glow: [1.1, 1.2, 1.4], face: [-4, 66, 80], reach: 66, plates: [.9, .9], moves: { chalk: 'bite', dust: 'dust', fade: 'fade' } },
-  cavity: { voice: 'calculus', sheet: 'cavity', small: 'cavling', k: 1.15, w: 1.3, map: [[15, 107], [17, 108]], goo: C.rock, glow: [1.5, .9, .5], face: [-6, 62, 104], reach: 96, plates: [1.2, 1], moves: { soften: 'gape', crumble: 'crumble', hollow: 'hollow', ache: 'gape' } },
+  cavity: { voice: 'calculus', sheet: 'cavity', small: 'cavling', k: 1.15, w: 1.3, map: [[15, 107], [17, 108]], goo: C.rock, glow: [1.5, .9, .5], face: [-14, 44, 74], reach: 96, plates: [1.2, 1], moves: { soften: 'gape', crumble: 'crumble', hollow: 'hollow', ache: 'gape' } },
 };
 /* a region's own three ramps, [sore, healed]: ground, moss and what grows on it. gumwood.js and the map swap them */
 const HEALED = [[24, 75], [25, 76], [26, 77]];

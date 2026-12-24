@@ -42,4 +42,4 @@ function recall(list, who, could, t, heard, n) {
   const can = ids => list.map((l, i) => i).filter(i => ids.includes(list[i][0]) && fits(list[i][1], t)), all = can(could); if (all.every(i => heard.includes(i))) heard = heard.filter(i => !all.includes(i));
   const left = can(who).filter(i => !heard.includes(i)); if (!left.length) return null; const old = left.filter(i => /\bold:/.test(list[i][1])), from = old.length ? old : left, at = from[n % from.length]; return { at, who: list[at][0], text: list[at][2], heard: [...heard, at] };
 }
-module.exports = { facts, fits, pick, pair, recall, known, today, words, needs, fill, IDS: [...Object.keys(STAFF), ...Object.keys(REGULARS)] };
+module.exports = { TELLS, facts, fits, pick, pair, recall, known, today, words, needs, fill, IDS: [...Object.keys(STAFF), ...Object.keys(REGULARS)] };
