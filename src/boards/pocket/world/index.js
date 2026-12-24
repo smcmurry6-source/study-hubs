@@ -4,7 +4,7 @@
 'use strict';
 const Engine = require('./engine.js'), ART = require('./atlas.js');
 const { clamp, lerp, rand, EASE } = require('./kit.js');
-const sparks = require('./sparks.js'), burrow = require('./burrow.js'), clinic = require('./clinic.js'), seasons = require('../data/seasons.js');
+const sparks = require('./sparks.js'), burrow = require('./burrow.js'), clinic = require('./clinic.js'), { stock } = require('../rules/place.js'), seasons = require('../data/seasons.js');
 
 /* o: { canvas, root (the box the game fills), url(file), onLost() } */
 module.exports = async function open(o) {
@@ -84,7 +84,7 @@ module.exports = async function open(o) {
   function season() { const n = K.sky().s.name; if (dressing !== n) { dressing = n; w.E.use(n); } return Promise.all(['yard', n].map(x => w.E.load(x))).then(() => { if (dressing === n) w.E.use(n); }, () => { dressing = null; }); }
   const api = {
     season, get sky() { return K.sky(); }, art, ...B.api,
-    showRooms: K.showRooms, build: K.build, wreck: K.wreck, things: K.things, land: K.land, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
+    showRooms: K.showRooms, build: K.build, wreck: K.wreck, dress: K.dress, things: K.things, land: K.land, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
     project: p => view(p), settle: p => view(p, true), free(r) { const [x, y] = middle(), still = mode !== 'fight' && V.near === 1 && V.tx === x && V.ty === y; w.area = r; if (still) home(); },      // nobody has looked around yet: the middle of what's free now
     /* looking around the practice: by so many of the page's pixels; so much closer, holding still what's at x, y there (two fingers, the wheel),
        or gliding to it (a button); and what's there. A tap or a drag ends the look at the street */
@@ -97,9 +97,14 @@ module.exports = async function open(o) {
     rest() { glance = 0; home(); if (calm) V.snap = true; }, get looked() { const [x, y] = middle(), s = base * V.near; return { closer: s < Math.max(CLOSE, base) - .01, further: s > FAR() + .01, moved: V.near !== 1 || V.tx !== x || V.ty !== y }; },
     /* the thing in your hand (ui/place.js), and finding a place for it. pts: [[x, y, z]] in the practice; near: which of them is closest to x, y on the page, and how far off */
     hold: K.hold, near(pts, x, y) { let i = -1, far = Infinity; pts.forEach((p, k) => { const [a, b] = onPage(p), d = Math.hypot(a - x, b - y); if (d < far) { far = d; i = k; } }); return { i, far }; },
-    middle(pts) { const a = box(); return this.near(pts, a.x + a.w / 2, a.y + a.h / 2).i; }, nearest(pts, at) { const [x, y] = onPage(at); return this.near(pts, x, y).i; },
+    /* which of these things is at x, y on the page: [{ kind, side, turn, at }]. The smallest one whose picture is there, else the nearest, and how far off */
+    hit(list, x, y) {
+      let i = -1, far = Infinity, least = Infinity; list.forEach((t, k) => { const f = K.frame(t.kind, t.side, t.turn); if (!f) return; const r = w.E.SPR[f[0]].f[f[1]], p = K.foot(t.at), a = (p[0] + V.ax - V.x) * V.s, b = (p[1] + V.ay - V.y) * V.s, x0 = a - (f[2] < 0 ? r[2] - r[4] : r[4]) * V.s, y0 = b - r[5] * V.s;
+        const d = Math.hypot(Math.max(0, x0 - x, x - x0 - r[2] * V.s), Math.max(0, y0 - y, y - y0 - r[3] * V.s)), size = r[2] * r[3] + (t.side === 'r' ? 1e5 : 0); if (d < far - .5 || d < far + .5 && size < least) { far = d; least = size; i = k; } }); return { i, far };
+    },
+    onPage, middle(pts) { const a = box(); return this.near(pts, a.x + a.w / 2, a.y + a.h / 2).i; }, nearest(pts, at) { const [x, y] = onPage(at); return this.near(pts, x, y).i; },
     /* come closer to it, as close as a finger needs; and keep it in the picture, clear of the buttons, while it's moved by key */
-    closer(at) { glance = 0; const s = clamp(Math.max(base * V.near, 2.4), FAR(), Math.max(CLOSE, base)), p = K.foot(at); V.near = s / base; lookAt(p[0], p[1], s); if (calm) V.snap = true; },
+    closer(at, least = 2.4) { glance = 0; const s = clamp(Math.max(base * V.near, least), FAR(), Math.max(CLOSE, base)), p = K.foot(at); V.near = s / base; lookAt(p[0], p[1], s); if (calm) V.snap = true; },
     keep(at) { const a = box(), s = base * V.near, p = K.foot(at), x = (p[0] - V.tx) * s, y = (p[1] - V.ty) * s, w = Math.max(20, a.w / 2 - 60), h = Math.max(20, a.h / 2 - 50); lookAt(V.tx + (x - clamp(x, -w, w - 44)) / s, V.ty + (y - clamp(y, -h, h)) / s, s); if (calm) V.snap = true; },
     spot: (x, y) => K.spot(x / V.s - V.ax + V.x, y / V.s - V.ay + V.y),
     wide(on) { V.wide = on; if (!on) { glance = 0; home(); } },
@@ -125,12 +130,14 @@ module.exports = async function open(o) {
   /* one frame of anything, as a picture for the page */
   api.still = (n, f, o) => { const k = 'still:' + n + f + (o && o.tag ? o.tag : ''); return art[k] || (w.E.SPR[n] ? art[k] = w.E.still(n, f, o) : ''); };
   /* the region's own sheet comes in behind the title: the first night needs none of it */
-  const later = n => { let coming = null; return () => coming || (coming = w.E.load(n).catch(e => { coming = null; throw e; })); };
+  const later = (n, get = () => w.E.load(n)) => { let coming = null; return () => coming || (coming = get().catch(e => { coming = null; throw e; })); };
   api.region = later('gumwood'); api.region().catch(() => { /* asked for again when a night begins */ });
   /* and the practice's: its patients' faces, and what they leave. Asked for when it's first by day; without it they come without a picture */
   api.people = later('people'); api.here = n => w.E.has(n);
   /* the practice's rooms, all but the two it starts with. Until they're in, the ones that stand are the lawn they were */
   api.rooms = later('rooms');
+  /* what can be bought for it, and the pictures of that: fetched when some of it is owned, or the catalog is opened. Gives the sets */
+  api.decor = later('decor', async () => { const r = await fetch(o.url('decor.json')); if (!r.ok) throw new Error('decor.json'); const d = await r.json(); w.E.add('decor', d.sheet); await w.E.load('decor'); w.E.use('decor'); stock(d.sets); return d.sets; });
   /* a room at one of its levels (0: before it's bought), as a picture for the page */
   api.room = (id, l) => { const k = 'room:' + id + l; return art[k] && art[k].in === w.E.has('rooms') ? art[k].src : (art[k] = { in: w.E.has('rooms'), src: K.picture(id, l) }).src; };
   // the stage's own size, not the window's: opened from inside the hub, it isn't full height yet when this runs

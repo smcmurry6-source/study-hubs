@@ -6,6 +6,7 @@ const LESSONS = {
   pick: { from: 2, text: 'It’s yours for the rest of tonight, and turns up in your hand with the others.' },
   camp: { from: 3, text: 'A camp. Sleep to heal, or make one instrument better. One or the other.' },
   room: { from: 3, text: 'Your pay buys rooms, and every room helps Timmy at night.' },
+  decor: { from: 3, text: 'Buy something, then drag it where you want it. Pick rooms for wallpaper and floors.' },
   patient: { from: 3, text: 'Read the box first. It stays with you while you answer, and you hear how you did after the last question.' },
   charm: { from: 4, text: 'A charm changes one rule, all night long.' },
   tough: { from: 5, text: 'A tough germ is harder, but it drops a charm.' },

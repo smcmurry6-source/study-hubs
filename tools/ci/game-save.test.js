@@ -114,7 +114,10 @@ test('the longest night, with everything owned, is under the limit', () => {
   for (const { id } of REGIONS) for (let seed = 1; seed < 6; seed++) P.night({ seed, region: id }, { p: .8, sure: 'honest', wits: 1 }, { step: n => { most = !most || JSON.stringify(n).length > JSON.stringify(most).length ? clone(n) : most; return n; }, fight: n => { if (JSON.stringify(n).length > JSON.stringify(most).length) most = clone(n); } });
   ok(JSON.stringify(most).length > 4000, 'nights were played'); const q = queue.start(); for (let i = 0; i < 40; i++) q.asked.push('b-perio-' + i);
   require(src + 'data/lessons.js').FOUND.forEach(id => b.mark('tool:' + id)); for (let i = 0; i < 24; i++) b.mark('friend:' + 'x'.repeat(8) + i, 25); for (let i = 0; i < 24; i++) b.mark('seen:thing' + i); REGIONS.forEach(r => b.mark('story:' + r.id, 3)); b.earn(2e5); for (const id in ROOMS) while (b.next(id)) ok(b.buy(id)); eq(Object.values(b.levels), Array(14).fill(3));
-  b.night(held(most, q)); const size = JSON.stringify(b.data).length; ok(size < saves.MOST * .75, `${size} of ${saves.MOST}`); c.take(b.data); console.log(`# the longest night and everything owned: ${size} of ${saves.MOST}`);
+  // and the catalog, all of it, put down one by one, with every room done up, and everything patients can leave
+  const D = require(src + 'data/decor.js'), T = require(src + 'data/things.js'), all = Object.values(D).flatMap(s => [...s.things.map(t => [t[0], t[2], t[6]]), [s.paper[0], s.paper[2], 1], [s.floor[0], s.floor[2], 1]]); for (const [id, price, most] of all) { for (let i = 1; i <= most; i++) { eq(b.shop(id, price, most), i); b.place(`${id}:${i}`, 'pharmacy f 12 11 3'); } eq(b.shop(id, price, most), 0, 'no more than there are'); }
+  for (const k of ['letter', 'plant', 'drawing']) for (let i = 1; i <= T[k].most; i++) b.place(`${k}:${i}`, 'surgery b 10 1 2'); for (const r in ROOMS) { for (const [i, part] of ['paper', 'floor'].entries()) if (require(src + 'rules/place.js').skin(r)[i]) b.dress(part, r, 'terracotta'); } eq(Object.values(b.levels), Array(14).fill(3), 'a crate is not a room');
+  b.night(held(most, q)); const size = saves.size(b.data); ok(size < saves.MOST * .9, `${size} of ${saves.MOST}`); c.take(b.data); console.log(`# the longest night and everything owned: ${size} of ${saves.MOST}`);
 });
 
 test('a room goes up a level at a time, is paid for once, and says how far along it is', () => {
@@ -122,6 +125,10 @@ test('a room goes up a level at a time, is paid for once, and says how far along
   ok(a.buy('steri', 3)); eq([a.next('steri'), a.buy('steri'), a.money], [null, false, 100]); a.earn(600); ok(a.buy('wait')); eq([a.levels.wait, a.rooms, a.money], [2, ['steri'], 0], 'one you had from the start goes up, and isn’t one you bought');
   const st = store(), x = box(st), y = box(st); x.earn(5000); y.reread(); ok(x.buy('xray', 1)); ok(!y.buy('xray', 1), 'bought in the other tab a moment ago'); eq([y.levels.xray, y.money], [1, 4550]);
   const c = box(), d = box(); c.earn(3000); d.take(clone(c.data)); c.buy('steri'); c.buy('steri'); d.buy('steri'); d.take(clone(c.data)); eq([d.levels.steri, d.money], [2, 2400]);
+});
+test('a thing is bought once for each one, on one device or two, only with the money for it; and what a room wears is the newest', () => {
+  const a = box(), b = box(); a.earn(500); b.earn(1); a.take(clone(b.data)); b.take(clone(a.data)); eq([a.shop('crate', 120, 2), a.shop('crate', 120, 2), a.shop('crate', 120, 2), a.goods.crate, a.money], [1, 2, 0, 2, 261]); eq(a.shop('fountain', 1200, 1), 0); eq(a.money, 261); eq(a.data.clinic.rooms.d, undefined);
+  b.shop('crate', 120, 2); eq(b.goods, { crate: 1 }); a.dress('paper', 'wait', 'waves'); b.dress('paper', 'wait', 'stars'); b.dress('floor', 'op', 'deck'); const ab = saves.merge(clone(a.data), clone(b.data)); same(ab, saves.merge(clone(b.data), clone(a.data))); a.take(ab); eq([a.goods.crate, a.money, a.wears('paper', 'wait'), a.wears('floor', 'op'), a.wears('floor', 'wait')], [2, 261, 'stars', 'deck', ''], 'the first crate, bought on both, is paid for once'); a.erase(); eq([a.goods, a.wears('paper', 'wait')], [{}, '']);
 });
 test('what was read for tonight and the charm that was kept go with the save', () => {
   const a = box(), b = box(); a.earn(1); a.setRead({ night: 4, units: ['perio'], at: [2] }); a.setCarry('bib'); b.take(clone(a.data)); eq([b.read, b.carry], [{ night: 4, units: ['perio'], at: [2] }, 'bib']); b.setCarry(null); a.take(clone(b.data)); eq(a.carry, null); a.erase(); eq([a.read, a.carry], [null, null]);

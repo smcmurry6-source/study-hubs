@@ -1,5 +1,5 @@
 from pix import *
-import sys,io
+import sys,io,decorpaper
 ROOT=os.path.abspath(D+'/../../..')
 # A sheet is two pictures. <name>.webp: material, shade and glow, exact, a pixel each. <name>-shape.webp: surface direction x and y and depth, side by side
 # in gray at half the size, squeezed like a photo: the light falls the same to the eye and it's a quarter of the weight
@@ -17,10 +17,11 @@ def spill(p,h,n=12):
 def pack(name,items,W,bq=24,Q=80):
     rec=[];meta={}
     for key,src,opt in items:
-        m,A,B=join(src) if isinstance(src,list) else load(src);fr=[]
+        m,A,B=src if isinstance(src,tuple) else join(src) if isinstance(src,list) else load(src);fr=[]
         if 'only' in opt:A,B=A[opt['only']],B[opt['only']];m.pop('anims',None)
         for a,b in zip(A,B):
-            a,b=clean(a,b,True,opt.get('gap',6));ys,xs=np.nonzero(a[...,0]);y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1;a=a[y0:y1,x0:x1];b=b[y0:y1,x0:x1];h=a[...,0]>0
+            if not opt.get('flat'):a,b=clean(a,b,True,opt.get('gap',6))
+            ys,xs=np.nonzero(a[...,0]);y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1;a=a[y0:y1,x0:x1];b=b[y0:y1,x0:x1];h=a[...,0]>0
             t=np.zeros(a.shape[:2]+(3,));t[...,0]=a[...,0]*4;g=q(a[...,1],opt.get('bq',bq));t[...,1]=np.where(a[...,1]==0,0,np.maximum(g,8));t[...,2]=q(a[...,2],8);t[~h]=0
             r=[0,0,x1-x0,y1-y0,int(m['ox']-x0),int(m['oy']-y0)];fr.append(r);rec.append((r,t,b[...,:3]))
         meta[key]={'f':fr,'z':[m['z0'],m['z1']],**({'a':m['anims']} if m.get('anims') else {})}
@@ -47,10 +48,16 @@ def spring():return season('spring',1,'drift','puddle','tulips','daisies','petal
 def summer():return season('summer',2,'tulips','sunflowers','parasol','daisies','petals','fan','flatcat','vase')
 def fall():return season('fall',3,'leaves','leafpile','pumpkins','barrow','pumpkin','daisies','lantern')
 def people():return pack('people',[('patients','patients',{})]+[(k,k,{'gap':3}) for k in('kid0','kid1','thanks')],1024,bq=16,Q=72)
+# what the practice is decorated with (decor/): a sheet that isn't in atlas.js. tools/build-boards.js puts where its pictures are in game/decor.json, with what each costs
+def decor():
+    d=json.loads(subprocess.check_output(['node','-e',f'console.log(JSON.stringify(require("{ROOT}/src/boards/pocket/data/decor.js")))']))
+    flat=lambda k,t:(lambda a,b:({'ox':0,'oy':0,'z0':-70,'z1':70},a[None],b[None]))(*decorpaper.picture(k,t[3],t[4]))
+    return pack('decor',[('d_'+t[0],'d_'+t[0],{'gap':8}) for s in d.values() for t in s['things']]+[('d_'+s[k][0],flat(k,s[k]),{'flat':1,'bq':24}) for s in d.values() for k in('paper','floor')],1024,bq=16,Q=66)
 # the first three are always loaded, in this order; the rest have a place in the renderer each kind takes turns in (world/engine.js PLACE)
 P={'pocket':fight,'burrow':bg,'clinic':cl,'rooms':rooms,'gumwood':gumwood,'people':people,'yard':yard,'winter':winter,'spring':spring,'summer':summer,'fall':fall}
 if __name__=='__main__':
-    if len(sys.argv)>1:json.dump(P[sys.argv[1]](),open(f'{D}/out/{sys.argv[1]}.meta','w'))
+    if sys.argv[1:]==['decor']:open(ROOT+'/src/boards/pocket/world/decor.json','w').write(json.dumps(decor(),separators=(',',':')).replace('},"d_','},\n"d_')+'\n')
+    elif len(sys.argv)>1:json.dump(P[sys.argv[1]](),open(f'{D}/out/{sys.argv[1]}.meta','w'))
     else:
         o={k:json.load(open(f'{D}/out/{k}.meta')) for k in P};ex=json.loads(subprocess.check_output(['node','-e',f'const m=require("{D}/mats.js");const r=[];for(let i=0;i<112;i++)r.push((m.RAMPS[i]||[]).map(c=>c.slice(1)).join(""));const id={{}};for(const k in m)if(k!="RAMPS")id[k]=m[k];console.log(JSON.stringify([r,id]))']))
         open(f'{ROOT}/src/boards/pocket/world/atlas.js','w').write('/* Built by the sprite baker (tools/pocket/bake/pack.py): where every frame sits in the sheets, and the color ramps. */\nmodule.exports = '+json.dumps({'sheets':o,'ramps':ex[0],'mat':ex[1]},separators=(',',':'))+';\n')

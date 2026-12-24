@@ -24,12 +24,16 @@ tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, player.js (m
 - **Whatever follows the scene is kept clear of a sheet or the hand by its own place, not by the camera** (`follow()` in `ui/page.js`): the camera glides, and a slow phone draws that late. `game-play.js --only stops` checks it the moment each one comes.
 - **The practice's clock** is `data/seasons.js` through `w.when()` (`world/index.js`), and `window.DP_WHEN = { day, hour, weather }` moves it: the tests, `look.js` and Sam's play link use
   that. `world/yard.js` looks at it once a second, and `main.js` changes the label and the song when the part of the day or the season does.
-- **Six picture sheets at once** in `world/engine.js` (`PLACE`): `pocket`, one shared by `burrow` and `rooms`, `clinic`, one shared by the region and `people`, `yard`, and the season's own. `use(name)` says which of
+- **Seven picture sheets at once** in `world/engine.js` (`PLACE`): `pocket`, one shared by `burrow` and `rooms`, `clinic`, one shared by the region and `people`, `yard`, the season's own, and `decor`. `use(name)` says which of
   those that share a place is wanted. Sprites are found by name, so only the seasons may use one twice (`game-data.test.js`).
 - **The rooms** (`world/plan.js`): five across and three deep, 112 units square (84 until DP-08c), with each one's picture, lamps, people, and doors; `way(from, to, stands)` is the walk between two through the ones
   that stand. `world/clinic.js` draws them: `showRooms(levels, who)`, `build(id, to)`, and `wreck({ op: [1, 2, 3, 4], wait: [...] })` for the opening. The view grows with what's built (`reach()`).
 - **Things you can move** (DP-08c): `data/things.js` (kinds), `rules/place.js` (squares, and settling two on one), `world/free.js` (generated: free squares), `ui/place.js` (moving them). In the save, each is a line of
   its own under `last`, `'at:plant:1': 'wait f 4 1 0'` or `'box'`, so two devices' moves merge like everything else there.
+- **Decorations** (DP-09): `data/decor.js` is the list, and only the build reads it. `game/decor.json` is that list and where each picture is on the `decor` sheet; the page fetches it (`api.decor` in `world/index.js`) and
+  `stock()` in `rules/place.js` adds the kinds to `data/things.js`'s. A bought one is `bought['d:crate:1']`, at its price; what a room is done up in is `last['paper:wait']` and `last['floor:wait']`.
+- **A wallpaper or a floor** is one flat picture, laid over the wall or floor material of its room by the sprite shader (`FS_SPR`): a number from 128 up in the picture map's fourth channel is where on the sheet it starts (`E.tile()`), so the sheet must stay
+  within 1,024 by 512.
 - **Outside sounds** (DP-08c) are loops over the practice's air: `sound.air('practice', levels)`, asked once a second. One is downloaded the first time there's something of it to hear.
 - **Forty lights and 24 shadows a picture,** and only those that reach it. The more rooms stand, the softer each lamp, or a full house washes out.
 - **The lawn is flat and exact** (`show: 2`): a sheet's depth has too few steps for a picture that wide, so the shader works the ground's out from its material (lawn, street, water), and it sits 9
@@ -70,7 +74,7 @@ and is the same origin:
 
 ## Saves
 
-*Built in DP-03: `src/boards/pocket/save.js`, whose header has the shape.* One save for each player, under 24 KB: progress, clinic layout, collection, friendships, settings, and the night in progress.
+*Built in DP-03: `src/boards/pocket/save.js`, whose header has the shape.* One save for each player, at most 31 KB as the server writes it out (it takes none over 32; it was 24 KB until DP-09, and the longest night with every decoration bought and placed is 27.5): progress, clinic layout, collection, friendships, settings, and the night in progress.
 
 - **On the device** after every action. **On the server** at the end of each stop, after buying or building, and when
   the page is hidden, at most once every 20 seconds, never during a quiet spell (`shDb.busy()`).
@@ -105,7 +109,7 @@ suite is `tools/release/game.js`, and `rls.js` checks what is closed).
 
 | | Limit |
 |---|---|
-| Code and words, gzipped | 180 KB, loaded when the game opens. *About 160 used at DP-08c, with comments left out of the built file (`bare()` in `tools/boards/bundle.cjs`)* |
+| Code and words, gzipped | 180 KB, loaded when the game opens. *About 165 used at DP-09, with comments left out of the built file (`bare()` in `tools/boards/bundle.cjs`)* |
 | First open to playable, on a phone on 4G | 4 seconds, with a drawn loading scene |
 | Added to the hub's own first load | 0 |
 | A region's art / the one song of its two that a night plays | 700 KB / 1.6 MB, and up to 0.5 MB more for the parts that react, fetched when needed |

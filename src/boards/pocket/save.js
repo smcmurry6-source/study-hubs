@@ -6,7 +6,8 @@
      purse   { device: { n, earned, fights, wins,       each device writes only its own line; the line with the higher n is the newer.
                          cases, good } }           cases: patients finished by day; good: those with 60% or more right
      bought  { 'steri:1': 200, 'steri:2': 400 }        each thing you own and what it cost; a room's levels are a thing each. Money is what was earned less this,
-                                                       so a room bought on two devices is paid for once
+                                                       so a room bought on two devices is paid for once.
+                                                       d:crate:2: the second crab crate, and what it cost; a wallpaper or a floor is one of those too
      best    { level: 4, 'tool:hoe': 1 }               only grows: the higher one. tool: an instrument found; friend: nights a germ made
                                                        friends; story: how far a region's story is; seen: a thing that has been
                                                        explained (data/lessons.js); thanks: what patients have left, how many of each
@@ -14,7 +15,7 @@
                                                        night was lost, and the next starts with a charm; day: who has come in today, by
                                                        their cases' ids; chair: the patient in the chair, and what's been picked (learn/cases.js); read: what
                                                        was read in the Library for the next night, { night, units, at: [sections] }; carry: the charm the Surgery suite kept for it;
-                                                       at:letter:3: where that one thing was put in the practice, a line each (rules/place.js), so two devices' moves go together
+                                                       at:letter:3: where that one thing was put in the practice, a line each (rules/place.js), so two devices' moves go together; paper:wait, floor:wait: what that room is done up in, or ''
      born    { id: 0 }                                 which save this is, and how many times it was started over; linked devices
                                                        have both ids. A save from before a start-over loses to the one after it
                                                        (whole, so there the order can matter when three have been apart)
@@ -23,8 +24,10 @@
    old version to tools/ci/fixtures/game-saves/. */
 'use strict';
 const ROOMS = require('./data/rooms.js');
-const KEY = 'boards-pocket-v1', V = 2, MOST = 24 * 1024, GAP = 20000;
+const KEY = 'boards-pocket-v1', V = 2, MOST = 31 * 1024, GAP = 20000;
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), num = x => Number.isFinite(x) ? x : 0, count = x => Math.max(0, Math.floor(num(x)));
+/* how long a save is as the server writes it out, a space after each comma and colon: it takes none over 32 KB (put_game_save) */
+const size = x => { const t = JSON.stringify(x); return t.length + (t.match(/":|,/g) || []).length; };
 /* the same text for the same save: the server's jsonb hands keys back in its own order */
 const text = x => JSON.stringify(x, (k, v) => isObj(v) ? sorted(v) : v);
 const code = () => { const a = new Uint32Array(2); if (globalThis.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else a.forEach((_, i) => { a[i] = Math.random() * 2 ** 32; }); return a[0].toString(36) + a[1].toString(36); };
@@ -56,7 +59,7 @@ function parse(raw) {
 }
 const read = raw => parse(raw) || fresh();
 function look(s) {
-  const rooms = {}; for (const k in s.bought) { const [id, l] = k.split(':'); if (l) rooms[id] = Math.max(rooms[id] || 0, count(+l)); }
+  const rooms = {}; for (const k in s.bought) { const [id, l] = k.split(':'); if (l && id !== 'd') rooms[id] = Math.max(rooms[id] || 0, count(+l)); }
   s.clinic = { rooms: sorted(rooms) }; return s;
 }
 const sorted = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
@@ -100,6 +103,11 @@ function open(store, now = Date.now) {
     next(room) { const to = (this.levels[room] || 0) + 1; return to > 3 ? null : { to, cost: ROOMS[room].cost[to - 1] }; },
     /* to: the level that was offered. Bought in another tab since, it isn't paid for again, nor is the one after it bought by mistake */
     buy(room, to) { change(); const n = this.next(room); if (!n || (to && n.to !== to) || money(s) < n.cost) return false; change(s => { s.bought[room + ':' + n.to] = n.cost; }); return true; },
+    /* what was bought to put down, how many of each: { crate: 2 }. shop: one more, if there's the money and fewer than `most`: which one it is, or 0 */
+    get goods() { const n = {}; for (const k in s.bought) if (k.startsWith('d:')) { const id = k.split(':')[1]; n[id] = (n[id] || 0) + 1; } return n; },
+    shop(id, price, most) { change(); const n = (this.goods[id] || 0) + 1; if (n > most || money(s) < price) return 0; change(s => { s.bought[`d:${id}:${n}`] = price; }); return n; },
+    /* what a room is done up in: part is 'paper' or 'floor'. '' is how it was built */
+    wears: (part, room) => get(part + ':' + room, ''), dress(part, room, id) { last(part + ':' + room, id); },
     /* what was put somewhere by hand: { 'letter:3': { at, v } }. rest: the others as they stand, for any with no line yet: older than any move */
     get things() { return Object.fromEntries(Object.keys(s.last).filter(k => k.startsWith('at:')).map(k => [k.slice(3), s.last[k]])); },
     place(id, v, rest = {}) { change(s => { for (const k in rest) if (!s.last['at:' + k]) s.last['at:' + k] = { at: 1, v: rest[k] }; const k = 'at:' + id; s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v }; }); },
@@ -121,7 +129,7 @@ function sync(box, { ask, beacon, busy, who, now = Date.now, later = setTimeout,
   let n = null, sent = -1, at = -Infinity, timer = null, going = null, shut = false, gap = GAP;      // gap: longer after each call that fails, up to 5 minutes
   const ahead = () => box.data.v > V;      // saved by a newer version of the game: this page mustn't write over what it can't read
   function took(r) { const was = text(box.data); [r.save, ...(Array.isArray(r.joined) ? r.joined : [])].forEach(x => { const o = parse(x); if (o) box.take(o); }); n = r.n; if (text(box.data) !== was) onTake(); }
-  const fits = () => JSON.stringify(box.data).length <= MOST;
+  const fits = () => size(box.data) <= MOST;
   async function go() {
     for (let i = 0; i < 4; i++) {
       if (n === null) { const r = await ask('get_game_save', { p_visitor: who() }); if (!r || !r.ok) return false; took(r); if (r.save && !(r.joined || []).length && text(parse(r.save)) === text(box.data)) { sent = box.rev; return true; } }
@@ -150,4 +158,4 @@ function sync(box, { ask, beacon, busy, who, now = Date.now, later = setTimeout,
   }
   return { start: flush, soon, back, leave, close() { leave(); shut = true; if (timer) stop(timer); timer = null; } };
 }
-module.exports = { text, KEY, V, MOST, fresh, read, parse, merge, money, open, sync };
+module.exports = { text, size, KEY, V, MOST, fresh, read, parse, merge, money, open, sync };

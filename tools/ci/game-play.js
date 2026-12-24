@@ -3,10 +3,10 @@
 // opened from a save at four sizes, checked for anything off the screen or covered, and left and picked up again; two patients by
 // day at the same sizes, from the sofa to the goodbye, with nothing said or recorded until the last question; the screen it opens on,
 // the practice, looked around by hand and by key, in every season; its rooms: a plot tapped and built, one made better, a book read for the night, and a charm kept;
-// what patients left, moved by hand and by key and still there after a reload; the longest
+// what patients left, moved by hand and by key and still there after a reload; the catalog, with a sofa bought, a rug under it, a wallpaper and a floor; the longest
 // question in the bank and one half as long again, both timed blocks, opening it ten times, a browser with no WebGL, and the sound: asked about once,
 // nothing downloaded without it, the right song in the right place, and files that never come.
-//   node tools/ci/game-play.js [--shots <dir>] [--only walk|home|place|rooms|stops|visits|longest|quick|noWebGL|sound] [--size 1366|844|390|320]
+//   node tools/ci/game-play.js [--shots <dir>] [--only walk|home|place|decor|rooms|stops|visits|longest|quick|noWebGL|sound] [--size 1366|844|390|320]
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
@@ -53,8 +53,8 @@ const wrong = p => p.evaluate(() => {
   if (document.documentElement.scrollWidth > W) out.push('the page scrolls sideways');
   const dialog = document.querySelector('.dp-game dialog[open]');
   stage.querySelectorAll('button,#dp-panel,.dp-bar,#dp-intent,.dp-tag').forEach(b => {
-    const q = b.getBoundingClientRect(), box = b.closest('.dp-body,.dp-side,dialog,.dp-lots,.dp-tray'), name = b.id || b.getAttribute('aria-label') || b.className; if (!q.width || b.closest('dialog:not([open])')) return;
-    if (!b.closest('.dp-lots,.dp-tray') && (q.left < -1 || q.right > W + 1) || (!box && (q.top < -1 || q.bottom > H + 1))) out.push(`${name} is off the screen`);
+    const q = b.getBoundingClientRect(), box = b.closest('.dp-body,.dp-side,dialog,.dp-lots,.dp-tray,.dp-sets'), name = b.id || b.getAttribute('aria-label') || b.className; if (!q.width || b.closest('dialog:not([open])')) return;
+    if (!b.closest('.dp-lots,.dp-tray,.dp-sets') && (q.left < -1 || q.right > W + 1) || (!box && (q.top < -1 || q.bottom > H + 1))) out.push(`${name} is off the screen`);
     if (b.tagName !== 'BUTTON') return; const count = b.matches('#dp-home button') && b.querySelector('i'); if (count) count.hidden = true; const over = b.scrollWidth > b.clientWidth + 2; if (count) count.hidden = false; /* how many are waiting hangs over the corner */ if (over && !b.matches('.dp-stop')) out.push(`${name} is wider than its box`);
     if (Math.min(q.width, q.height) < 43.5 && !b.closest('.qcard') && !b.matches('.dp-face')) out.push(`${name} is ${Math.round(q.width)} by ${Math.round(q.height)}`);
     if (box || dialog || getComputedStyle(b).pointerEvents === 'none' || getComputedStyle(b).visibility === 'hidden') return; const top = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); if (!b.contains(top)) out.push(`${name} is under ${top && (top.id || top.className)}`);
@@ -287,6 +287,31 @@ async function home(browser, { width, height, still, dark }) {
   } catch (e) { if (shots) await p.screenshot({ path: path.join(shots, `failed-home-${width}.png`) }).catch(() => {}); console.error(at, 'home', bad, errors); throw e; } finally { await ctx.close(); }
 }
 
+/* the catalog: a big piece bought and put down, turned to its back; a rug under it; a wallpaper and a floor put in rooms and taken off; what there isn't the money for; and all of it still there after a reload */
+async function decor(browser, { width, height, still, dark }) {
+  const { ctx, p, errors } = await open(browser, { width, height, still, dark, before: () => { window.DP_WHEN = { day: '2027-04-22', hour: 10 }; } }), at = `${width}px`, bad = [], get = (f, a) => p.evaluate(f, a), box = g => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, { at: 5, v }]));
+  const save = { v: 2, born: { t: 0 }, purse: { d: { n: 1, earned: 5200, fights: 6, wins: 3 } }, bought: { 'steri:1': 200, 'xray:1': 0, 'd:barrel:1': 60, 'd:quilt:1': 240 }, best: { level: 4, 'story:gumwood': 3, 'told:gumwood:3:after': 1, 'seen:room': 1, 'season:spring': 2027, 'thanks:letter': 2, 'thanks:plant': 1 }, last: box({ 'at:barrel:1': 'wait f 13 14 0' }), clinic: { rooms: {} } };
+  const look = async name => { await settled(p); if (shots) { await p.waitForTimeout(900); await p.screenshot({ path: path.join(shots, `decor-${name}-${width}.png`) }); } bad.push(...(await wrong(p)).map(w => `${name}: ${w}`)); assert.deepEqual(errors, [], name); };
+  const where = id => get(id => { const t = window.game.things.list.find(t => t.id === id); return t && t.spot && [t.spot.room, t.spot.side, t.spot.c, t.spot.r, t.spot.turn].join(' '); }, id), held = () => get(() => { const h = window.game.things.hand; return h && [h.id, h.spot.room, h.spot.side, h.spot.c, h.spot.r, h.turn].join(' '); }), money = () => get(() => window.game.save.money), done = async () => { await p.click('#dp-placed'); await phase(p, 'decor'); };
+  try {
+    await p.goto(base + '#more/arcade'); await p.waitForSelector('[data-game="deep-pocket"]'); await get(s => { localStorage['boards-pocket-v1'] = s; }, JSON.stringify(save)); await p.evaluate(url => { location.href = url; location.reload(); }, GAME).catch(() => {}); await phase(p, 'home'); await get(() => window.game.world.setSpeed(3));
+    await p.waitForSelector('#dp-look-pot:not([hidden])'); assert.equal(await where('barrel:1'), 'wait f 13 14 0'); assert.equal(await where('quilt:1'), null, 'one that was never put down waits in the box'); const had = await money();
+    await p.click('#dp-build'); await phase(p, 'rooms'); await p.click('#dp-side1'); await phase(p, 'decor'); await p.waitForSelector('.dp-goods button'); assert.equal(await p.locator('.dp-goods button').count(), 12); await look('catalog');
+    for (const k of await get(() => [...document.querySelectorAll('[data-set]')].map(b => b.dataset.set))) { await p.click(`[data-set="${k}"]`); assert.equal(await get(() => [...document.querySelectorAll('.dp-goods img')].filter(i => i.src.startsWith('data:image')).length), 12, k); bad.push(...(await wrong(p)).map(w => `${k}: ${w}`)); }
+    // a sofa: in the hand at once, round to its back, and down. Then a rug that goes under it
+    await p.click('[data-set="harbor"]'); await p.click('[data-good="dinghy"]'); await phase(p, 'place'); assert.match(await held(), /^dinghy:1 /); assert.equal(await money(), had - 950); assert.equal(await where('dinghy:1'), null, 'not down yet'); await look('sofa'); await p.keyboard.press('r'); await p.keyboard.press('r'); await p.keyboard.press('ArrowDown'); const sofa = (await held()).slice(9); assert.match(sofa, /2$/, 'its back'); await p.click('#dp-put'); assert.equal(await where('dinghy:1'), sofa); await done();
+    await p.click('[data-good="ropemat"]'); await phase(p, 'place'); assert.match(await held(), /^ropemat:1 \w+ r /); assert.ok(!await p.isVisible('#dp-turn'), 'a square rug has one way round'); const [room, , c, r] = sofa.split(' '), open = await get(([room, c, r]) => window.game.things.hand.all.some(s => s.room === room && s.c < c + 2 && s.c + 3 > c && s.r < r + 2 && s.r + 3 > r), [room, +c, +r]); assert.ok(open, 'a rug can go under it'); await p.click('#dp-put'); const rug = await where('ropemat:1'); await look('rug'); assert.equal(await where('dinghy:1'), sofa, 'and moves nothing'); await done();
+    // left in the box, it's still yours
+    await p.click('[data-good="wheel"]'); await phase(p, 'place'); assert.match(await held(), / [lb] /); await p.click('#dp-undo'); assert.equal(await where('wheel:1'), null); await p.waitForSelector('[data-thing="wheel:1"]'); await done();
+    // walls and floors: one price, any rooms. The second time it only asks where
+    await p.click('[data-good="waves"]'); await phase(p, 'place'); const paid = await money(); assert.deepEqual(await get(() => [...document.querySelectorAll('[data-wear]')].map(b => b.dataset.wear)), ['op', 'wait', 'steri', 'xray'], 'the rooms with a wall for it'); for (const k of ['wait', 'op']) await p.click(`[data-wear="${k}"]`); await look('paper'); await p.click('[data-wear="op"]'); assert.deepEqual(await get(() => ['wait', 'op'].map(r => window.game.save.wears('paper', r))), ['waves', '']); await done(); await p.click('[data-good="waves"]'); await phase(p, 'place'); assert.equal(await money(), paid, 'paid for once'); await done();
+    await p.click('[data-good="deck"]'); await phase(p, 'place'); await p.click('[data-wear="steri"]'); await look('floor'); await done(); await look('yours');
+    // the money runs out
+    const left = await money(), dear = await get(() => [...document.querySelectorAll('.dp-goods .dp-poor')].every(b => b.disabled)); assert.ok(dear && left >= 0);
+    await p.click('#dp-toPrac'); await phase(p, 'home'); await get(() => window.game.world.rest()); await look('practice'); await p.reload(); await phase(p, 'home'); await p.waitForSelector('#dp-look-pot:not([hidden])'); assert.deepEqual([await where('dinghy:1'), await where('ropemat:1'), await where('wheel:1'), await money()], [sofa, rug, null, left], 'all there after a reload');
+    assert.deepEqual(bad, [], `decor at ${at}`); console.log(`${at}: the catalog, a sofa, a rug under it, a wallpaper and a floor, and all still there after a reload`);
+  } catch (e) { if (shots) await p.screenshot({ path: path.join(shots, `failed-decor-${width}.png`) }).catch(() => {}); console.error(at, 'decor', bad, errors); throw e; } finally { await ctx.close(); }
+}
 /* your things: picked up from the list and from the picture, dragged, tapped to a square, turned, moved by key, put in the box and back; and each still there after a reload */
 async function place(browser, { width, height, still, dark }) {
   const { ctx, p, errors } = await open(browser, { width, height, still, dark, before: () => { window.DP_WHEN = { day: '2027-04-22', hour: 10 }; } }), at = `${width}px`, bad = [], get = (f, a) => p.evaluate(f, a);
@@ -418,7 +443,7 @@ async function sound(browser) {
 const arg = k => process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : null, SIZES = [{ width: 1366, height: 768 }, { width: 844, height: 390 }, { width: 390, height: 844 }, { width: 320, height: 568, still: true, dark: true }];      // --only and --size: one part, while working on it
 (async () => {
   const browser = await guard.launch(chromium, { executablePath: process.env.CHROMIUM_PATH, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const jobs = [...SIZES.filter(s => s.width !== 844).map(s => ['walk', s.width, () => walk(browser, s)]), ...SIZES.map(s => ['stops', s.width, () => stops(browser, s)]), ...SIZES.map(s => ['visits', s.width, () => visits(browser, s)]), ...SIZES.map(s => ['home', s.width, () => home(browser, s)]), ...SIZES.map(s => ['place', s.width, () => place(browser, s)]), ...SIZES.map(s => ['rooms', s.width, () => rooms(browser, s)]), ['longest', 320, () => longest(browser)], ['noWebGL', 390, () => noWebGL(browser)], ['quick', 390, () => quick(browser)], ['sound', 320, () => sound(browser)]].filter(([k, w]) => (!arg('--only') || k === arg('--only')) && (!arg('--size') || w === +arg('--size')));
+  const jobs = [...SIZES.filter(s => s.width !== 844).map(s => ['walk', s.width, () => walk(browser, s)]), ...SIZES.map(s => ['stops', s.width, () => stops(browser, s)]), ...SIZES.map(s => ['visits', s.width, () => visits(browser, s)]), ...SIZES.map(s => ['home', s.width, () => home(browser, s)]), ...SIZES.map(s => ['decor', s.width, () => decor(browser, s)]), ...SIZES.map(s => ['place', s.width, () => place(browser, s)]), ...SIZES.map(s => ['rooms', s.width, () => rooms(browser, s)]), ['longest', 320, () => longest(browser)], ['noWebGL', 390, () => noWebGL(browser)], ['quick', 390, () => quick(browser)], ['sound', 320, () => sound(browser)]].filter(([k, w]) => (!arg('--only') || k === arg('--only')) && (!arg('--size') || w === +arg('--size')));
   // three or so at a time: each draws its scene without a graphics card
   let bad = 0; const line = async () => { while (jobs.length) { const [k, w, job] = jobs.shift(), t = Date.now(); try { await job(); console.log(`  ${k} ${w}: ${Math.round((Date.now() - t) / 1000)} s`); } catch (e) { bad++; console.error(`${k} ${w} failed:`, e); } } };
   try { await Promise.all([line(), line(), line(), line()]); if (bad) process.exitCode = 1; } finally { await browser.close(); }

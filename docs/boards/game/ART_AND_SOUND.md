@@ -94,7 +94,7 @@ pick its place file by region, where it now asks for `gumwood.js`; have `sound/p
 | Clinic | 14 rooms at 3 levels, yard, street, four seasons. *DP-08b: the first two rooms, what grows on the lawn and everyone in them 38 KB, the other rooms and the wreck 156, the yard 112, a season 5 to 21, of which only one is ever fetched* | 500 KB |
 | People | 9 regulars, 6 staff, 16 patients from parts, Floss: walk, sit, lie, talk. *DP-07: eleven busts with five faces each, colored by `data/people.js`, two children and the thank-yous: 67 KB, fetched the first time by day* | 200 KB |
 | The opening | Graduation hall, ferry and harbor, the dark practice; Timmy in cap and gown ([OPENING.md](OPENING.md)) | 400 KB, only if watched |
-| Decorations | 120 pieces, 4 turns each | 300 KB, by set |
+| Decorations | 120 pieces, 4 turns each. *DP-09: all of them are 63 KB on one sheet, a turn being the mirror of another, and 5 KB of words and numbers* | 300 KB, by set |
 | Icons | 60 instruments, 40 charms, 16 moods, 12 rooms | 150 KB |
 
 Only what is on screen is downloaded: about 1 MB for the clinic and the first fight, then each region the first time you go.

@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-24 · DP-09, Deep Pocket's decorations.** A catalog of 120 in ten sets: furniture of any size, rugs that go under it, things for the walls, wallpapers and floors. Its words and pictures are fetched on their own
+(79 KB), so the code grew by 5 KB. The unit tests found two things by filling a finished practice: its walls had almost nowhere for the big wall pieces (they may hang over the room's own pictures now), and a save with everything
+in it was over its limit (raised to what the server takes). The people are DP-09a.
+
 **2026-12-24 · DP-08c, placing things in Deep Pocket's practice.** Rooms a third bigger each way (Sam: "a bit cramped"); letters, plants and drawings can be put anywhere, by hand or by key; rain, wind, birds and
 crickets outside. `game-play.js --only place` moves things at four sizes. The build leaves comments out now, since the code had reached its 180 KB.
 
