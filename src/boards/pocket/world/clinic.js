@@ -102,7 +102,7 @@ module.exports = function clinic(w) {
     for (const t of placed()) { const b = THINGS[t.kind].lamp; if (!b) continue; const [x, y, z] = t.at, s = t.spot.side, q = P(x + (s === 'l' ? 4 : 0), y + b[0], z + (s === 'b' ? 4 : 0)); lamps.push([9, q[0], q[1], q[2], b[1], b[2] * soft, b[3], b[4] * warmth]); }
     /* the one each room can't do without comes first: there's a most the picture can hold */
     lamps.sort((a, b) => a[0] - b[0]).forEach(l => w.E.light(...l.slice(1)));
-    indoors(put, on, s, sky);
+    indoors(put, on, s, sky, cast);
     if (zap > 0) { const q = P(...zapAt); w.E.light(q[0], q[1], q[2], 90, zap, C.cool, zap * .5); }
     const draw = (n, f, look, k) => { if (!w.E.SPR[n]) n = 'folk0'; const out = f.z > SIZE * 2 && !f.room && n !== 'tims'; if (out && (f.set === 'walk' || f.set === 'idle')) n = Y.dressed(n); const back = f.dir > 1, a = w.E.SPR[n].a[FR[f.wave > w.time && f.set !== 'walk' && f.set !== 'sit' ? 'wave' : f.set][back ? 1 : 0]] || w.E.SPR[n].a.idleF, fps = f.set === 'walk' ? 9 : f.set === 'work' ? 5 : f.set === 'wave' ? 6 : 1.4, g = out ? Y.ground(f.z) : { y: 0, near: 0 }, q = P(f.x, f.y + g.y, f.z), fr = a[0] + Math.floor((w.time + (f.p || 0)) * fps) % a[1]; w.E.spr(n, fr, q[0], q[1], q[2] + g.near + 1.5, { sx: f.dir % 2 && f.set !== 'lie' ? -1 : 1, map: look, bias: .06, flash: k }); if (out) Y.brolly((n, x, z, i, o, y) => put(n, x, y, z, i, o), f, g.y); if (f.set !== 'lie' && f.set !== 'sit') { const s = P(f.x, g.y, f.z); feet.push([f.room ? 1 : 0, s[0], s[1], s[2] + g.near]); } }, feet = [];
     if (cast) cast.folk.forEach(f => draw(f.n, f, f.look, 0)); else { for (const f of folks) if (f.on && (!f.room || !wrecked[f.room] && !(rising && rising.id === f.room)) && (f.n[0] !== 'k' || on(f.n))) draw(f.n, f, f.look, 0); for (const f of known.all) if (f.on && !wrecked[f.home.room] && !(rising && rising.id === f.home.room) && (f.n[0] !== 'k' || on(f.n))) draw(f.n, f, f.look, 0); for (const g of guests) if (g.on) draw(g.n, g, g.look, 0); draw('tims', PT, null, 0); } feet.sort((a, b) => a[0] - b[0]).forEach(f => w.E.shadow(f[1], f[2], f[3], 8));
@@ -130,11 +130,11 @@ module.exports = function clinic(w) {
     for (const d of held.dots) { const far = Math.hypot(d[0] - held.at[0], d[1] - held.at[1], d[2] - held.at[2]); if (far > 58 || far < 3) continue; const q = P(...d), up = flat ? 0 : 5; const x = Math.round(q[0]), y = Math.round(q[1] - up), a = 1 - far / 62; w.E.fx(0, x, y, q[2] + 12, 2, 1, 0, 0, [.14, .08, .2], .62 * a, false); w.E.fx(0, x, y, q[2] + 12.5, 1, up ? 1 : .5, 0, 0, [1, .95, .7], a, false); }
     const q = thing(P, held, flat ? 4 : 0, 60, { flash: calm ? .22 : .2 + .14 * Math.sin(w.time * 5) }); if (q && flat) w.E.shadow(q[0], q[1], q[2], 7);
   }
-  /* what the season brings inside. The fire is out in summer, and the stockings come down after the holidays */
-  function indoors(put, on, s, sky) {
+  /* what the season brings inside. In a film (cast) the front desk is clear. The fire is out in summer, and the stockings come down after the holidays */
+  function indoors(put, on, s, sky, cast) {
     if (wrecked.wait) return; const t = w.time, has = (n, x, y, z, f, o) => { if (on(n)) put(n, x, y, z, f, o); }; if (s.name !== 'summer') has('fire', 0, 0, 170, Math.floor(t * 8) % 6); if (s.name === 'winter' && s.day < 37) has('socks', 0, 0, 170);
     has('rack', 100, 0, 215); has('boots', 88, 0, 214); has('stand', 88, 0, 214); has('heater', 100, 0, 172);
-    has('vase', 37, 15, 208); has('pumpkin', 37, 15, 208); has('fan', 100, 0, 172, Math.floor(t * 12) % 3); if (sky.light > .3 && sky.wet.rain < .3 && s.turned > .4) { const f = Math.floor(t * 1.2) % 3; has('sash', 0, 20, 42, f); has('sash', 0, 19, 205, f); }
+    if (!cast) { has('vase', 37, 15, 208); has('pumpkin', 37, 15, 208); } has('fan', 100, 0, 172, Math.floor(t * 12) % 3); if (sky.light > .3 && sky.wet.rain < .3 && s.turned > .4) { const f = Math.floor(t * 1.2) % 3; has('sash', 0, 20, 42, f); has('sash', 0, 19, 205, f); }
     if (s.name === 'winter') { const f = 'snowcap'; if (on(f) && (s.turned > .5)) { has(f, 0, 0, 0, 0); has(f, 0, 0, SIZE, 2); has(f, 0, 0, 0, 1, { sx: -1 }); ['steri', 'xray', 'surgery', 'library'].forEach((id, i) => { if (levels[id] && !(rising && rising.id === id)) has(f, ROOM[id].x, 0, 0, 2 + i % 2, { sx: -1 }); }); } }
   }
   /* l: { id: level }. who: { waiting, chair, friends: [germs' ids] }; still: only what has changed, with nobody taken off the floor */

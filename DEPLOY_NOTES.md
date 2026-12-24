@@ -32,6 +32,8 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-24 (Boards branch only, Deep Pocket: how Marlo's story ends)** — After Gumwood's third night the story ends in a short film, not a talk: the raft goes, Marlo's last visit, Rosa's drawer, and the lighthouse. It can be skipped, is told in words if its pictures don't
+  come, and can be watched again from the almanac's Stories page. Closing the game before a night's closing scene no longer leaves Continue stuck. `tools/pocket/reel.js` records such a film with its sound; `tools/pocket/sounds.mjs` fetches the game's sound from the audio site.
 - **2026-12-24 (Boards branch only, Deep Pocket: music that listens)** — The music follows what's going on: it steps back while you read, builds as the last germ goes down, thins out when you're low, speeds up for a boss's last quarter, and plays you home after a loss. Camps,
   the peddler, strangers, stories and seasons each have their own version, a region gains an instrument as it heals, and there are two songs for Gumwood and three for each time of day. Finish a set of decorations and its tune joins the practice's radio, which has a page in the
   almanac. For agents: what sound there is moved to `sound/list.json`, served as `game/sound.json`; new test `tools/ci/game-music.js` ([ART_AND_SOUND.md](docs/boards/game/ART_AND_SOUND.md), DP-10c).

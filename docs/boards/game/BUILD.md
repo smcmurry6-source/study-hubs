@@ -162,10 +162,13 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   *Done 2026-12-24. For the next session:* "As built" and the recipe for a region's music are under the table in [ART_AND_SOUND.md](ART_AND_SOUND.md). Sam heard six songs first ("Sounds good"), then the rest were written in that style. **A staged scene** (DP-10d) gets
   its music from `sound.song('story')` and `sound.mood('uneasy' | 'funny' | 'sad' | null)`, as `tell()` in `main.js` does, and a scene cut with the picture can use `snap` as the opening does. **Changing any sound:** `render.py`, `check.py`, then
   `node tools/pocket/push.mjs`, which needs the audio repo attached. `sound/list.json` is fetched as `game/sound.json`, so it isn't in the code's 180 KB: `pocket.js` with its CSS is at 177.4, `more.js` at 28.7 of 60, `open.js` at 17.8 of 24.
-- [ ] **DP-10d Gumwood's staged ending.** Split from DP-10b, which had the opening to fill it. "One staged moment at the end of each region's story" in [LORE.md](LORE.md): after Marlo's third night, the real characters, light and camera, in Gumwood's own art and
+- [x] **DP-10d Gumwood's staged ending.** Split from DP-10b, which had the opening to fill it. "One staged moment at the end of each region's story" in [LORE.md](LORE.md): after Marlo's third night, the real characters, light and camera, in Gumwood's own art and
   the practice's, no new sheet. The film's player (`world/film.js`: sets, cues and a camera) is what to build it on; it is in `open.js`, so either that script is fetched for it or the player moves to `more.js`. With it, the two bits of lore DP-10b left:
   Rosa puts the unopened letter in her drawer, and there is fur on the soup bowl.
   *Done when:* it plays once after the third night, can be skipped and seen again from the almanac's Stories page, works with motion reduced, by keyboard and at 320 px, and Sam has a recording. It's the pattern for the other seven, so say how in ART_AND_SOUND.md's recipe.
+  *Done 2026-12-24. For the next session:* "A staged ending" in [ART_AND_SOUND.md](ART_AND_SOUND.md) is the recipe. A region's film is one entry in `world/ending.js` (in `more.js`), played by the opening's own player (`staged()` in `ui/opening.js`), so `open.js` is
+  fetched for it. It takes the place of the third night's closing talk, and a region without an entry, or one whose pictures can't be fetched, still has the talk. Gumwood's is 14 beats, 58 seconds. *Lore placed:* the letter goes in Rosa's drawer, there's orange fur on the soup
+  bowl, and Floss leaves by the window. `reel.js` makes the recording with its sound. Sizes: `pocket.js` with its CSS 177.5 of 180, `more.js` 32.8 of 60, `open.js` 18.3 of 24.
 - [ ] **▲ Sam plays a week,** from New game: the opening, the clinic, days, helpers, two kits. From here the game is whole, with one region.
 
 ## Part 3: the world

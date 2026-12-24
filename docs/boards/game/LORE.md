@@ -109,3 +109,4 @@ thread closes, and that they wanted to go on reading.
 - **In the practice** (DP-10b), `practice` in the same file has five for each of the two first rooms, by tap or by key. The other twelve rooms have none yet.
 - **The wrapper** is `WRAPS` in `ui/notice.js`, one a region: a word, a place, and when. **The postcard** is `postcard()` in `main.js` and `world/burrow.js`; a tap cuts it short.
 - All these words are fetched (`game/talk.json`), and what prints them is a second script (`game/more.js`). If either doesn't come, the game goes on without it.
+- **The staged ending** (DP-10d) is a film, one entry a region in `world/ending.js`; how to make one is "A staged ending" in [ART_AND_SOUND.md](ART_AND_SOUND.md). Gumwood's has the letter going into Rosa's drawer and Floss's fur on the soup bowl.
