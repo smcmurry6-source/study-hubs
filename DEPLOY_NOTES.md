@@ -32,6 +32,8 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-24 (Boards branch only, Deep Pocket: room to move)** — The practice's rooms are a third bigger each way, with people and furniture the same size. The letters, plants and drawings patients leave can be moved: "Move your
+  things", then tap, drag or use the arrow keys, and turn them, put them in the yard or back in the box. Outside you can hear rain, wind, birds and, on summer nights, crickets, with the day's own weather.
 - **2026-12-23 (Boards branch only, Deep Pocket's rooms)** — The practice has fourteen rooms, each at three levels. One you haven't bought is lawn with a few wildflowers, and buying it plays a short build. Every room changes the night or
   the day: more patients, a sharper bag, a charm kept for next time, and a Library where reading a section of the hub's notes makes that unit's right answers pay more that night.
   (`src/boards/pocket/{data/{rooms,day-rooms}.js,world/plan.js,learn/notes.js,ui/library.js}`, the `rooms` sheet; checks in `game-data`, `game-bank`, `game-rules`, `game-save` and `game-play.js --only rooms`)

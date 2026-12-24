@@ -166,7 +166,7 @@ About 90, each with three variations so nothing repeats exactly. Built the same 
 sources ahead of time, never raw beeps.
 
 - **Families:** tap, card, coin and page; each instrument family; block, numb, dose, tartar cracking; every germ's voice (a
-  few grumbles each, pitched by size); footsteps by ground; doors, kettle, cat, snow; each region's air.
+  few grumbles each, pitched by size); footsteps by ground; doors, kettle, cat, snow; each region's air. *The practice also has rain, wind, birds and crickets, about 100 KB each (DP-08c).*
 - **The right-answer sound** climbs one note for each right answer in a row, in the key of whatever is playing.
 - **The wrong-answer sound** is soft, low and short. Never a buzzer.
 - **Mix:** the voice of the moment is loudest, at most 12 at once, music dips under big hits.

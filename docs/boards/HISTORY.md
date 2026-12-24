@@ -3,6 +3,9 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-24 · DP-08c, placing things in Deep Pocket's practice.** Rooms a third bigger each way (Sam: "a bit cramped"); letters, plants and drawings can be put anywhere, by hand or by key; rain, wind, birds and
+crickets outside. `game-play.js --only place` moves things at four sizes. The build leaves comments out now, since the code had reached its 180 KB.
+
 **2026-12-23 · DP-08b, Deep Pocket's rooms.** All fourteen rooms at three levels, lawn and wildflowers until each is bought, a short build when it is; what every room does by night and by day; the
 Library, which is the hub's own notes; and the two starting rooms as a wreck in layers for the opening. The browser test's new part (`--only rooms`) found the lawn missing after a night: two sheets had a sprite
 called `ground`. Placing things and the seasons' sounds are DP-08c in `game/BUILD.md`.

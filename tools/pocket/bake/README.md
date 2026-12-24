@@ -11,6 +11,7 @@ here into pixel sprites that keep their depth, surface direction, material and g
 | The raft, the other people to meet, Marlo, the flags and the map picture | `raft.glsl`, `props.glsl`, `cast.glsl`, `village.glsl` | the same, with `gumwood` |
 | Gumwood's layers; the first two rooms and the people in them | `env.glsl`; `clinic.glsl` | the same, with `burrow` or `clinic` |
 | The other rooms, each at three levels, the plot a room would stand on, and the wreck's layers | `rooms.glsl` (`P[0]` is the level), jobs in `t3.js` | the same, with `rooms`, or `clinic` for the plot |
+| Which squares of a room are free to put things on | nothing by hand: any change to a room's model | `node grid.js` (`--again` keeps its renders, `--show` prints the squares), which writes `world/free.js` |
 | The yard, street, harbor, trees and boats | `yard.glsl`, jobs in `yardjobs.js` | the same, with `yard` |
 | What a season brings: snow caps, a snowman, blossom, flowers, pumpkins, and people dressed for it | `seasons.glsl`; `GARB` in `clinic.glsl` for clothes; jobs in `yardjobs.js` | the same, with `winter`, `spring`, `summer` or `fall` |
 | The patients' faces | `patients.glsl` (hair, glasses and beards by build; five faces each) | the same, with `people` |

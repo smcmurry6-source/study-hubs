@@ -81,7 +81,8 @@ nearly every night at first, and about 130 days of steady play to finish. Rooms 
 - **More patients** come in with the waiting room and the second operatory: up to six a day.
 - **People** work in each room, and whoever passes through visits rooms they can walk to. A room with no way in yet is lived in all the same.
 - **The other rooms are a sheet of their own** (156 KB), fetched as the game opens and drawn when it's here.
-- Not yet: moving things (DP-08c). A house with everything at level 3 is very full, and small on a phone until you pinch in.
+- **Bigger rooms** (DP-08c): Sam, 2026-12-24: "The practice looks a bit cramped. Could you make things at a larger scale so theres les cramping". Every room is a third longer each way, 112 units
+  where it was 84, with people and furniture the size they were, so there is about three quarters more floor. A house with everything at level 3 is still small on a phone until you pinch in.
 
 ## The seasons are the real ones
 
@@ -113,7 +114,9 @@ Today's date decides, for everyone, always. There is no season to pick or unlock
   and evenings. With motion turned off nothing falls, drifts or flies.
 - **Clothes:** the people outside and in the waiting room are drawn again for winter, summer and fall; spring has raincoats and umbrellas.
 - **Downloads:** the yard once (about 113 KB) and only the season it is (5 to 21 KB). Without them the practice still opens, on a plain lawn.
-- Not yet: the seasons' own sounds outside, and what people say about them (DP-08c, DP-09).
+- **What you hear** (DP-08c) follows the same weather: rain, wind, birds by day (most in spring, none in winter, quiet in a downpour) and crickets on warm nights. `heard()` in `data/seasons.js` says how loud
+  each is.
+- Not yet: what people say about the season (DP-09).
 
 ## Decorating
 
@@ -123,6 +126,15 @@ Today's date decides, for everyone, always. There is no season to pick or unlock
 - **Keepsakes,** which can't be bought: something from each boss, each friendship, each Depth 12, each season. The wall of a
   two-year player tells its own story.
 - Finishing a set changes the music on the radio to that set's tune.
+
+**As built** (DP-08c, 2026-12-24), for the letters, plants and drawings patients leave, and everything DP-09 adds:
+
+- **The grid** is 7-unit squares, 16 by 16 a room, the same squares up its two back walls, and a stretch of lawn by the gate. `world/free.js` says which are free at each level: `tools/pocket/bake/grid.js` renders
+  each room from above and from the front and works it out. The ways through, the places people stand and a strip by each door are left out, so nothing can block one.
+- **Moving something:** "Move your things" opens the list. Pick one, or tap it in the room; free squares show as small dots. Tap or drag to move it, then Put down, Turn, In the box or Cancel. By key: arrows, R, Enter,
+  Delete, Escape.
+- **New ones** place themselves up to a handful, as before; after that they wait in the box. A room made better, or two devices that used the same square, never lose anything: the one put there first keeps the square and
+  the other goes to the nearest free one (`settle()` in `rules/place.js`), the same on every device.
 
 ## People
 
