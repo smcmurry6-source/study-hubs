@@ -308,6 +308,9 @@ function build(opt) {
   // each file's address carries its own hash, so an update downloads only what changed
   const stamp = data => require('node:crypto').createHash('sha256').update(data).digest('hex').slice(0, 10), stamps = {};
   for (const [f, text] of Object.entries(game)) { outputs.set(path.join(gameOut, f), text); stamps[f] = stamp(text); }
+  // what the practice is decorated with: every piece, and where its picture is in decor.webp. Data the game fetches when it needs it, so it isn't in the code's budget
+  { const line = o => `{\n${Object.entries(o).map(([k, v]) => ` ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}`, sheet = JSON.parse(readText(path.join(gameSrc, 'world', 'decor.json')));
+    const text = `{ "sheet": { "w": ${sheet.w}, "h": ${sheet.h}, "s": ${line(sheet.s)} },\n"sets": ${line(freshRequire(path.join(gameSrc, 'data', 'decor.js')))} }\n`; outputs.set(path.join(gameOut, 'decor.json'), text); stamps['decor.json'] = stamp(text); }
   for (const f of fs.readdirSync(gameFiles).filter(f => f.endsWith('.webp')).sort()) stamps[f] = stamp(fs.readFileSync(path.join(gameFiles, f)));
   outputs.set(path.join(contentDir, 'arcade.js'), banner + readText(path.join(gameSrc, 'arcade.js')).replace('@files', JSON.stringify(stamps)));
   // what the game has on the audio site, for the site to know what's still in use (its tools/publish.mjs) and for tools/audio/check.mjs
@@ -481,7 +484,7 @@ async function main() {
   if (opt.unit) { console.log(`\n✓ unit ${opt.unit} is valid (--unit writes nothing)`); return 0; }
 
   // files in the folders this writes that it no longer builds (a game bundle dropped, a content file renamed)
-  const leftovers = () => [[r.contentDir, /(\.json|^figures\.(js|css))$/], [r.gameOut, /\.js$/]].flatMap(([d, re]) =>
+  const leftovers = () => [[r.contentDir, /(\.json|^figures\.(js|css))$/], [r.gameOut, /\.(js|json)$/]].flatMap(([d, re]) =>
     exists(d) ? fs.readdirSync(d).filter(f => re.test(f)).map(f => path.join(d, f)).filter(p => !r.outputs.has(p)) : []);
   if (opt.check) {
     const stale = [];

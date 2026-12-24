@@ -10,6 +10,8 @@ module.exports = function clinic(w) {
   w.someone = () => LOOK(); const Y = outside(w);
   /* levels: { id: 1 to 3 }, the rooms that stand. rising: the one being built, or made better. wrecked: what's still wrong with the two you start with */
   let levels = {}, folks = [], friends = [], rising = null, wrecked = {}, zap = 0, zapAt = [0, 0, 0]; const IDS = Object.keys(ROOM), has = id => !!levels[id], busy = {};
+  /* what a room is done up in, as swaps for its picture: { paper: 'waves', floor: 'deck' } */
+  const skin = id => { const on = wears[id], at = ROOM[id].skin; if (!on || !at) return []; const [p, f] = [at[0] && on.paper && w.E.tile('d_' + on.paper), at[1] && on.floor && w.E.tile('d_' + on.floor, true)]; return [...(p ? [[M[at[0]], p]] : []), ...(f ? [[M[at[1]], f], [M.TILE, f]] : [])]; };
   /* a room's picture: [sprite, frame], or null while the sheet it's on is still coming */
   const art = (id, l) => { const r = ROOM[id], n = r.more && l > 1 ? r.more : r.art; return w.E.SPR[n] && w.E.on(n) ? [n, r.more ? Math.max(0, l - 2) : l - 1] : r.more ? [r.art, 0] : null; };
   /* the way in: from the street, up the path and in at the front door, which is the waiting room's. The chair's own numbers are the first room's */
@@ -19,7 +21,7 @@ module.exports = function clinic(w) {
   /* the sofa, and where to stand when it's full: only the ones with a case do that. to: the way there from the middle of the room */
   const sofa = x => ({ x, z: 124, y: 2, set: 'sit', dir: 0, by: null, to: [[x, 136], [x, 126]] }), stand = (x, z, dir) => ({ x, z, y: 0, set: 'idle', dir, by: null, to: [[DOOR, z], [x, z]] }), SEATS = [sofa(19), sofa(32), sofa(45), stand(84, 146, 3), stand(50, 180, 1), stand(86, 206, 3)];
   /* what stands about, and where (rules/place.js): [{ id, kind, spot, at }]. hold: the one in your hand. coming: left by someone who hasn't put it down yet */
-  let guests = [], put = [], held = null, popped = null; const coming = new Set();
+  let guests = [], put = [], held = null, popped = null, wears = {}; const coming = new Set();
   /* f.trip: the walk they're on. Being asked in, or shown out, starts another and the one before it stops where it is */
   const off = (f, trip) => f.dead || f.trip !== trip;
   const goTo = async (f, ...pts) => { const trip = f.trip; for (const [x, z] of pts) { for (const ax of ['x', 'z']) { const to = ax === 'x' ? x : z, d = to - f[ax]; if (Math.abs(d) < .5) continue; f.set = 'walk'; f.dir = ax === 'x' ? (d > 0 ? 1 : 3) : d > 0 ? 0 : 2; const a = f[ax]; await tween(Math.abs(d) / f.v * 1000 / w.pace, k => { if (!off(f, trip)) f[ax] = lerp(a, to, k); }, 'lin'); if (off(f, trip)) throw 0; } } f.set = 'idle'; }, linger = async (f, a, b) => { const trip = f.trip; await wait(rand(a, b) / w.pace); if (off(f, trip)) throw 0; };
@@ -93,9 +95,10 @@ module.exports = function clinic(w) {
       /* what grows there by itself, until what's put there is up */
       if (!a || up && up.from === 0 && up.k < 1) pic('plot', (r.cell[0] + r.cell[1] * 2) % 4, { map: green, flash: up ? up.dust : 0 }, -3); if (!a) continue;
       if (up && up.from && up.k < 1) { const was = art(id, up.from); if (was) pic(...was, { map: glass, flash: up.flash, bias: shade }, -1); }
-      pic(...a, up ? { show: up.k, flash: up.flash, free: true, map: glass, bias: shade } : { map: id === 'garden' ? green : glass, bias: shade }); const k = up ? (up.from ? 1 : up.k * up.k) : 1, l = up ? up.to : levels[id];
+      const on = [...skin(id), ...(glass || [])]; pic(...a, up ? { show: up.k, flash: up.flash, free: true, map: on, bias: shade } : { map: id === 'garden' ? green : on, bias: shade }); const k = up ? (up.from ? 1 : up.k * up.k) : 1, l = up ? up.to : levels[id];
       r.lamps.forEach((b, i) => { if (b[8] && !cold || (b[7] || 1) > l) return; const q = P(r.x + b[0], b[1], r.z + b[2]); lamps.push([i, q[0], q[1], q[2], b[3], b[4] * k * soft * (b[8] ? fk() : 1), b[5], b[6] * k * warmth]); });
     }
+    for (const t of placed()) { const b = THINGS[t.kind].lamp; if (!b) continue; const [x, y, z] = t.at, s = t.spot.side, q = P(x + (s === 'l' ? 4 : 0), y + b[0], z + (s === 'b' ? 4 : 0)); lamps.push([9, q[0], q[1], q[2], b[1], b[2] * soft, b[3], b[4] * warmth]); }
     /* the one each room can't do without comes first: there's a most the picture can hold */
     lamps.sort((a, b) => a[0] - b[0]).forEach(l => w.E.light(...l.slice(1)));
     indoors(put, on, s, sky);
@@ -110,14 +113,21 @@ module.exports = function clinic(w) {
     drawBits(b => V.ax - V.x + b.x + V.jx, b => V.ay + V.y - b.y + V.jy); const m = reach();
     return Y.light([V.ax - V.x + Math.max(0, m.x - 20) + V.jx, V.ay + V.y + Math.max(92, m.y - 10) + V.jy], 480 + Math.max(0, m.w - 238) * .3);
   }
+  /* what's out and in the picture: not what a patient is still carrying, what's in your hand, or what's in a room that's being built */
+  const placed = () => put.filter(t => !(coming.has(t.id) || held && held.id === t.id || wrecked[t.spot.room] || rising && rising.id === t.spot.room));
+  /* which picture of it: [sprite, frame, 1 or -1 for the mirror]. A quarter turn is the mirror, a half is its back */
+  function frame(kind, side, turn) {
+    const t = THINGS[kind], [n, a] = t.art, s = w.E.SPR[n]; if (!s || !w.E.on(n)) return null; const f = (a ? s.a[a][0] : 0) + (t.back && turn > 1 ? t.back : 0) + (t.move && !calm ? Math.floor(w.time * t.move[1]) % t.move[0] : 0);
+    return [n, f, side === 'b' || side !== 'l' && turn % 2 ? -1 : 1];
+  }
   /* a floor thing's second way round is its mirror; a picture hangs straight, or a little crooked. On the far wall it's the left one's, mirrored */
-  function thing(P, { kind, side, turn, at }, lift, z, o) { const [n, a] = THINGS[kind].art; if (!w.E.SPR[n]) return null; const q = P(...at), far = side === 'b', wall = side !== 'f'; w.E.spr(n, w.E.SPR[n].a[a][0], q[0], q[1] - lift, q[2] + z, { bias: wall ? -.06 : .08, sx: far || !wall && turn ? -1 : 1, rot: wall && turn ? (turn === 1 ? .1 : -.1) : 0, ...o }); return q; }
+  function thing(P, { kind, side, turn, at }, lift, z, o) { const f = frame(kind, side, turn); if (!f) return null; const q = P(...at), wall = side === 'l' || side === 'b'; w.E.spr(f[0], f[1], q[0], q[1] - lift, q[2] + z, { bias: wall ? -.06 : .08, sx: f[2], rot: wall && turn ? (turn === 1 ? .1 : -.1) : 0, ...o }); return q; }
   function stood(P) {
-    for (const t of put) { if (coming.has(t.id) || held && held.id === t.id || wrecked[t.spot.room] || rising && rising.id === t.spot.room) continue; const fresh = popped && popped.id === t.id ? Math.max(0, 1 - (w.time - popped.t) * 1.4) : 0; thing(P, { ...t, side: t.spot.side, turn: t.spot.turn, at: t.at }, calm ? 0 : Math.round(Math.sin(fresh * PI) * 5), 1, { flash: fresh * .7 }); }
-    if (!held) return;
+    for (const t of placed()) { const fresh = popped && popped.id === t.id ? Math.max(0, 1 - (w.time - popped.t) * 1.4) : 0; thing(P, { ...t, side: t.spot.side, turn: t.spot.turn, at: t.at }, calm ? 0 : Math.round(Math.sin(fresh * PI) * 5), t.spot.side === 'r' ? .7 : 1.4, { flash: fresh * .7 }); }
+    if (!held) return; const flat = held.side === 'f' || held.side === 'r';
     /* in your hand: the free squares round it show, faintly, and only for as long */
-    for (const d of held.dots) { const far = Math.hypot(d[0] - held.at[0], d[1] - held.at[1], d[2] - held.at[2]); if (far > 58 || far < 3) continue; const q = P(...d), up = held.side === 'f' ? 0 : 5; const x = Math.round(q[0]), y = Math.round(q[1] - up), a = 1 - far / 62; w.E.fx(0, x, y, q[2] + 12, 2, 1, 0, 0, [.14, .08, .2], .62 * a, false); w.E.fx(0, x, y, q[2] + 12.5, 1, up ? 1 : .5, 0, 0, [1, .95, .7], a, false); }
-    const q = thing(P, held, held.side === 'f' ? 4 : 0, 60, { flash: calm ? .22 : .2 + .14 * Math.sin(w.time * 5) }); if (q && held.side === 'f') w.E.shadow(q[0], q[1], q[2], 7);
+    for (const d of held.dots) { const far = Math.hypot(d[0] - held.at[0], d[1] - held.at[1], d[2] - held.at[2]); if (far > 58 || far < 3) continue; const q = P(...d), up = flat ? 0 : 5; const x = Math.round(q[0]), y = Math.round(q[1] - up), a = 1 - far / 62; w.E.fx(0, x, y, q[2] + 12, 2, 1, 0, 0, [.14, .08, .2], .62 * a, false); w.E.fx(0, x, y, q[2] + 12.5, 1, up ? 1 : .5, 0, 0, [1, .95, .7], a, false); }
+    const q = thing(P, held, flat ? 4 : 0, 60, { flash: calm ? .22 : .2 + .14 * Math.sin(w.time * 5) }); if (q && flat) w.E.shadow(q[0], q[1], q[2], 7);
   }
   /* what the season brings inside. The fire is out in summer, and the stockings come down after the holidays */
   function indoors(put, on, s, sky) {
@@ -146,5 +156,5 @@ module.exports = function clinic(w) {
   function picture(id, l) { const a = l ? art(id, l) : ['plot', 0], [n, f] = a || ['plot', 0], q = w.E.SPR[n].f[f]; return w.E.still(n, f, { crop: [q[4] - 62, q[5] - 28, 124, 104], amb: .24, key: .72 }); }
   /* which room is there: at (x, y) in the scene, from the middle of the view. null: the yard */
   const spot = (x, y) => { const a = x / R2, b = y / R2 * 2, X = (a + b) / 2, Z = (b - a) / 2; return IDS.find(id => { const r = ROOM[id]; return X >= r.x && X < r.x + SIZE && Z >= r.z && Z < r.z + SIZE; }) || null; };
-  return { spot, foot: at => iso(...at), things(list) { put = list.filter(t => t.spot).map(t => ({ ...t, at: footing(t.spot, t.kind) })); }, hold(h) { held = h; }, land, street: () => iso(90, 0, 346), sky: Y.look, showRooms, build, wreck, reach, picture, seat, unseat, out, drawPractice };
+  return { spot, frame, foot: at => iso(...at), dress(o) { wears = o; }, things(list) { put = list.filter(t => t.spot).map(t => ({ ...t, at: footing(t.spot, t.kind) })); }, hold(h) { held = h; }, land, street: () => iso(90, 0, 346), sky: Y.look, showRooms, build, wreck, reach, picture, seat, unseat, out, drawPractice };
 };

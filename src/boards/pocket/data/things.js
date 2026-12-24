@@ -1,9 +1,9 @@
 /* The things that can be put anywhere in the practice, a kind to a line. What patients leave is the first of them (docs/boards/game/CLINIC.md, "Decorating");
-   a new kind needs a line here, a picture, and somewhere to count how many there are (rules/place.js owned()).
-     on      'floor' or 'wall'
+   a new kind needs a line here, a picture, and somewhere to count how many there are (rules/place.js owned()). The 100 that can be bought come later, from game/decor.json (rules/place.js stock()).
+     on      'floor', 'wall', or 'rug': on the floor, under everything
      w, d    how many squares wide and deep; on a wall, d is how many rows
-     turns   how many ways round it goes. A floor thing's second is its mirror, and one that isn't square takes d by w then; a picture hangs straight, or a little crooked either way
-     art     [sprite, which of its anims]
+     turns   how many ways round it goes. A floor thing's second is its mirror, and one that isn't square takes d by w then; a picture hangs straight, or a little crooked either way. One with a back has four, its back at `back` frames on
+     art     [sprite, which of its anims]. move: [frames, how many a second]. lamp: [height, how far, how bright, color, halo]
      most    how many of them can be out or in the box. Past that they're only counted
      start   where the first ones go by themselves, or as near to it as there's room, a kind at a time in this order. The ones after that wait in the box */
 'use strict';

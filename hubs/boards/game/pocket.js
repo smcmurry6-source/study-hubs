@@ -9,15 +9,17 @@ def("world/engine.js", function(module, require){
 {
   const VS_SPR = `#version 300 es
   layout(location=0) in vec3 aP;layout(location=1) in vec4 aR;layout(location=2) in vec2 aO;layout(location=3) in vec4 aM;layout(location=4) in vec2 aZ;layout(location=5) in vec4 aE;layout(location=6) in vec4 aS;layout(location=7) in vec4 aT;
-  uniform vec2 uV;out vec2 vC;flat out vec4 vR,vE,vS,vT;flat out vec3 vZ;flat out vec2 vF;
-  void main(){vec2 c=vec2(gl_VertexID&1,gl_VertexID>>1);vC=c*aR.zw;vec2 l=vC-aO;vec2 p=aP.xy+vec2(aM.x*l.x+aM.y*l.y,aM.z*l.x+aM.w*l.y);vR=aR;vE=aE;vS=aS;vT=aT;vZ=vec3(aP.z,aZ);vF=vec2(sign(aM.x+.0001),aO.y);gl_Position=vec4(p.x/uV.x*2.-1.,1.-p.y/uV.y*2.,0,1);}`;
+  uniform vec2 uV;out vec2 vC;flat out vec4 vR,vE,vS,vT;flat out vec3 vZ,vF;
+  void main(){vec2 c=vec2(gl_VertexID&1,gl_VertexID>>1);vC=c*aR.zw;vec2 l=vC-aO;vec2 p=aP.xy+vec2(aM.x*l.x+aM.y*l.y,aM.z*l.x+aM.w*l.y);vR=aR;vE=aE;vS=aS;vT=aT;vZ=vec3(aP.z,aZ);vF=vec3(sign(aM.x+.0001),aO.y,aO.x);gl_Position=vec4(p.x/uV.x*2.-1.,1.-p.y/uV.y*2.,0,1);}`;
   const FS_SPR = `#version 300 es
-  precision highp float;precision highp int;uniform highp sampler2D uA[6];uniform sampler2D uB[6];uniform vec2 uS[6];in vec2 vC;flat in vec4 vR,vE,vS,vT;flat in vec3 vZ;flat in vec2 vF;layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;
-  vec3 tx(ivec2 p){int i=int(vE.x+.5);return i==0?texelFetch(uA[0],p,0).rgb:i==1?texelFetch(uA[1],p,0).rgb:i==2?texelFetch(uA[2],p,0).rgb:i==3?texelFetch(uA[3],p,0).rgb:i==4?texelFetch(uA[4],p,0).rgb:texelFetch(uA[5],p,0).rgb;}
-  float s1(vec2 q){int i=int(vE.x+.5);return i==0?textureLod(uB[0],q,0.).r:i==1?textureLod(uB[1],q,0.).r:i==2?textureLod(uB[2],q,0.).r:i==3?textureLod(uB[3],q,0.).r:i==4?textureLod(uB[4],q,0.).r:textureLod(uB[5],q,0.).r;}
+  precision highp float;precision highp int;uniform highp sampler2D uA[7];uniform sampler2D uB[7];uniform vec2 uS[7];in vec2 vC;flat in vec4 vR,vE,vS,vT;flat in vec3 vZ,vF;layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;
+  vec3 tx(ivec2 p){int i=int(vE.x+.5);return i==0?texelFetch(uA[0],p,0).rgb:i==1?texelFetch(uA[1],p,0).rgb:i==2?texelFetch(uA[2],p,0).rgb:i==3?texelFetch(uA[3],p,0).rgb:i==4?texelFetch(uA[4],p,0).rgb:i==5?texelFetch(uA[5],p,0).rgb:texelFetch(uA[6],p,0).rgb;}
+  float s1(vec2 q){int i=int(vE.x+.5);return i==0?textureLod(uB[0],q,0.).r:i==1?textureLod(uB[1],q,0.).r:i==2?textureLod(uB[2],q,0.).r:i==3?textureLod(uB[3],q,0.).r:i==4?textureLod(uB[4],q,0.).r:i==5?textureLod(uB[5],q,0.).r:textureLod(uB[6],q,0.).r;}
   vec3 shape(ivec2 p){int i=int(vE.x+.5);vec2 q=(vec2(p)+.5)/vec2(uS[i].x*3.,uS[i].y);return vec3(s1(q),s1(q+vec2(1./3.,0)),s1(q+vec2(2./3.,0)));}
   void main(){ivec2 c=ivec2(clamp(floor(vC),vec2(0),vR.zw-1.));ivec2 p=ivec2(vR.xy)+c;vec3 a=tx(p);if(a.r<.004)discard;if(vE.w<1.&&float(c.y)<vR.w*(1.-vE.w)+2.*sin(float(c.x)*.7))discard;
    vec3 b=shape(p);float m=floor(a.r*255./4.+.5),m0=m;for(int i=0;i<4;i++)if(vS[i]>0.&&abs(m-vS[i])<.5){m=vT[i];break;}
+   if(m>=128.){float v=m-128.,w=131072.;ivec2 o=c-ivec2(vF.z,vF.y),t;bool wall=v<w;if(wall){int k=o.x<0?-o.x-1:o.x,h=k/2-o.y;t=ivec2(k,39-h);if(h<15||h>39||k>79||abs(mix(vZ.y,vZ.z,b.b)-float(k)*.866-float(h)*.577)>7.)v=-1.;}else{v-=w;t=o+ivec2(80,0);if(t.x<0||t.x>159||t.y<0||t.y>79)v=-1.;}
+    m=m0;if(v>=0.){vec3 q=texelFetch(uA[6],2*ivec2(mod(v,512.),floor(v/512.))+t,0).rgb;if(q.r>.004){m=floor(q.r*255./4.+.5);if(a.g>.004)a.g=clamp(q.g+min(a.g-.5,0.)*.5,.01,1.);}}}
    float z=vZ.x+mix(vZ.y,vZ.z,b.b);
    if(vE.w>1.5){float f=vZ.x+(floor(vC.y)+.5-vF.y)*1.7320508;if(m0==19.||m0==18.||m0==40.||m0==31.)z=f;else if(m0==42.)z=f-18.;else if(m0==44.)z=f-54.;}float e=clamp((z+1024.)/2048.,0.,1.);gl_FragDepth=1.-e;float q=floor(e*65535.);o0=vec4(m/255.,a.g<.004?0.:clamp(a.g+vE.z*.5,.01,1.),a.b,vE.y);o1=vec4((b.r*2.-1.)*vF.x*.5+.5,b.g,floor(q/256.)/255.,mod(q,256.)/255.);}`;
   const VS_FULL = `#version 300 es
@@ -73,8 +75,8 @@ def("world/engine.js", function(module, require){
     const P = { spr: prog(VS_SPR, FS_SPR), lit: prog(VS_FULL, FS_LIT), fx: prog(VS_FX, FS_FX), down: prog(VS_FULL, FS_DOWN), up: prog(VS_FULL, FS_UP), out: prog(VS_FULL, FS_OUT) };
     g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.pixelStorei(g.UNPACK_ALIGNMENT, 1);
     const tex = (f, w, h) => { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, f], [g.TEXTURE_MAG_FILTER, f], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v); if (w) g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, null); return t; };
-    const PLACE = { pocket: 0, burrow: 1, rooms: 1, clinic: 2, gumwood: 3, people: 3, yard: 4, winter: 5, spring: 5, summer: 5, fall: 5 }, PLACES = 6;
-    const names = Object.keys(ART.sheets), sheets = names.map(() => null), SPR = {}, turn = [0, 1, 2, 3, names.indexOf('yard'), names.indexOf('winter')], picture = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Could not load ' + n)); i.src = url(n + '.webp'); });
+    const PLACE = { pocket: 0, burrow: 1, rooms: 1, clinic: 2, gumwood: 3, people: 3, yard: 4, winter: 5, spring: 5, summer: 5, fall: 5, decor: 6 }, PLACES = 7;
+    const names = Object.keys(ART.sheets), sheets = names.map(() => null), SPR = {}, turn = [0, 1, 2, 3, names.indexOf('yard'), names.indexOf('winter'), names.indexOf('decor')], picture = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Could not load ' + n)); i.src = url(n + '.webp'); });
     const UNITS = [0, PLACES].map(k => Array.from({ length: PLACES }, (_, i) => i + k)), none = [tex(g.NEAREST, 1, 1), tex(g.LINEAR, 1, 1)];
     async function load(n) {
       const at = names.indexOf(n); if (sheets[at]) return; const [a, b] = await Promise.all([picture(n), picture(n + '-shape')]); if (sheets[at] || E.dead) return;
@@ -92,7 +94,7 @@ def("world/engine.js", function(module, require){
     const bind = (i, t) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, t); };
     const li = new Float32Array(160), ld = new Float32Array(160), lh = new Float32Array(40), sh = new Float32Array(96); let nl = 0, ns = 0, VH = 0;
     const E = {
-      SPR, load, use(n) { const at = names.indexOf(n); turn[PLACE[n]] = at; learn(at); }, has: n => !!sheets[names.indexOf(n)], on: n => !!SPR[n] && turn[SPR[n].place] === SPR[n].sheet,
+      SPR, load, tile(n, floor) { const s = SPR[n], r = s && E.on(n) && s.f[0]; return r ? 128 + r[0] / 2 + r[1] * 256 + (floor ? 131072 : 0) : 0; }, add(n, sheet) { if (names.includes(n)) return; ART.sheets[n] = sheet; names.push(n); sheets.push(null); }, use(n) { const at = names.indexOf(n); turn[PLACE[n]] = at; learn(at); }, has: n => !!sheets[names.indexOf(n)], on: n => !!SPR[n] && turn[SPR[n].place] === SPR[n].sheet,
       begin(vw, vh) { ni = nf = nl = ns = 0; VH = vh; if (vw > W || vh > H) alloc(Math.max(vw, W), Math.max(vh, H)); E.vw = vw; E.vh = vh; },
       spr(n, f, x, y, z, o) { const s = SPR[n], r = s && s.f[f]; if (!r || ni >= 640 || turn[s.place] !== s.sheet) return; const sx = o && o.sx || 1, sy = o && o.sy || 1, a = o && o.rot || 0, c = Math.cos(a), q = Math.sin(a), i = ni++ * NI, m = o && o.map; if (!a && !(o && o.free)) { x = Math.round(x); y = Math.round(y); } ib.set([x, y, z, r[0], r[1], r[2], r[3], r[4], r[5], c * sx, -q * sy, q * sx, c * sy, s.z[0], s.z[1], s.place, o && o.flash || 0, o && o.bias || 0, o && o.show != null ? o.show : 1], i); for (let k = 0; k < 4; k++) { ib[i + 19 + k] = m && m[k] ? m[k][0] : 0; ib[i + 23 + k] = m && m[k] ? m[k][1] : 0; } },
       light(x, y, z, r, k, c, halo) { if (nl >= 40 || k <= 0 || x < -r || y < -r || x > E.vw + r || y > E.vh + r) return; li.set([x, VH - y, z, r], nl * 4); ld.set([c[0], c[1], c[2], k], nl * 4); lh[nl++] = halo || 0; },
@@ -101,7 +103,7 @@ def("world/engine.js", function(module, require){
       end(e) {
         const vw = E.vw, vh = E.vh, cw = canvas.width, ch = canvas.height; g.disable(g.BLEND); g.enable(g.DEPTH_TEST); g.depthMask(true); g.depthFunc(g.LEQUAL);
         g.bindFramebuffer(g.FRAMEBUFFER, R.gf); g.viewport(0, 0, vw, vh); g.clearColor(0, 0, 0, 0); g.clearDepth(1); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
-        g.useProgram(P.spr.p); let u = P.spr.u; for (let i = 0; i < PLACES; i++) { const s = sheets[turn[i]]; bind(i, s ? s.t : none[0]); bind(PLACES + i, s ? s.u : none[1]); } g.uniform1iv(u.uA, UNITS[0]); g.uniform1iv(u.uB, UNITS[1]); g.uniform2fv(u.uS, turn.flatMap(i => [ART.sheets[names[i]].w, ART.sheets[names[i]].h])); g.uniform2f(u.uV, vw, vh); g.bindVertexArray(vs.v); g.bindBuffer(g.ARRAY_BUFFER, vs.b); g.bufferData(g.ARRAY_BUFFER, ib.subarray(0, ni * NI), g.STREAM_DRAW); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, ni);
+        g.useProgram(P.spr.p); let u = P.spr.u; for (let i = 0; i < PLACES; i++) { const s = sheets[turn[i]]; bind(i, s ? s.t : none[0]); bind(PLACES + i, s ? s.u : none[1]); } g.uniform1iv(u.uA, UNITS[0]); g.uniform1iv(u.uB, UNITS[1]); g.uniform2fv(u.uS, turn.flatMap(i => names[i] ? [ART.sheets[names[i]].w, ART.sheets[names[i]].h] : [2, 2])); g.uniform2f(u.uV, vw, vh); g.bindVertexArray(vs.v); g.bindBuffer(g.ARRAY_BUFFER, vs.b); g.bufferData(g.ARRAY_BUFFER, ib.subarray(0, ni * NI), g.STREAM_DRAW); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, ni);
         g.bindFramebuffer(g.FRAMEBUFFER, R.lf); g.disable(g.DEPTH_TEST); g.useProgram(P.lit.p); u = P.lit.u; bind(0, R.a); bind(1, R.b); bind(2, pal); g.uniform1i(u.uG0, 0); g.uniform1i(u.uG1, 1); g.uniform1i(u.uP, 2); g.uniform2f(u.uV, vw, vh); g.uniform1i(u.uN, nl); g.uniform1i(u.uK, ns); g.uniform4fv(u.uL, li); g.uniform4fv(u.uD, ld); g.uniform1fv(u.uHa, lh); g.uniform4fv(u.uS, sh); g.uniform3fv(u.uUp, e.up); g.uniform4fv(u.uAmb, e.amb); g.uniform4fv(u.uMoon, e.moon); g.uniform4fv(u.uMoonC, e.moonC); g.uniform4fv(u.uSun, e.sun || [0, 0, 0, 0]); g.uniform4fv(u.uFog, e.fog); g.uniform4fv(u.uFogC, e.fogC); g.uniform4fv(u.uEdge, e.edge || [0, 0, 1, 0]); g.uniform4fv(u.uRay, e.ray || [0, 0, 0, 1]); g.uniform3fv(u.uBg0, e.bg0); g.uniform3fv(u.uBg1, e.bg1); g.uniform3fv(u.uWarm, e.warm || [1, 1, 1]); g.uniform1f(u.uT, e.t); g.bindVertexArray(v0); g.drawArrays(g.TRIANGLES, 0, 3);
         if (nf) { g.enable(g.DEPTH_TEST); g.depthMask(false); g.enable(g.BLEND); g.blendFuncSeparate(g.ONE, g.ONE_MINUS_SRC_ALPHA, g.ZERO, g.ONE); g.useProgram(P.fx.p); g.uniform2f(P.fx.u.uV, vw, vh); g.bindVertexArray(vf.v); g.bindBuffer(g.ARRAY_BUFFER, vf.b); g.bufferData(g.ARRAY_BUFFER, fb.subarray(0, nf * NF), g.STREAM_DRAW); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, nf); g.disable(g.DEPTH_TEST); g.disable(g.BLEND); g.depthMask(true); g.bindVertexArray(v0); }
         g.useProgram(P.down.p); u = P.down.u; g.uniform1i(u.uX, 0); let src = R.l, w = W, h = H, aw = vw, ah = vh; for (let k = 0; k < 4; k++) { g.bindFramebuffer(g.FRAMEBUFFER, R.mf[k]); g.viewport(0, 0, Math.ceil(aw / 2), Math.ceil(ah / 2)); bind(0, src); g.uniform2f(u.uD, 1 / w, 1 / h); g.uniform2f(u.uM, (aw - .5) / w, (ah - .5) / h); g.uniform1f(u.uFirst, k ? 0 : 1); g.drawArrays(g.TRIANGLES, 0, 3); src = R.m[k]; w = W >> k + 1; h = H >> k + 1; aw = Math.ceil(aw / 2); ah = Math.ceil(ah / 2); }
@@ -562,18 +564,18 @@ def("world/plan.js", function(module, require){
 'use strict';
 const { C } = require("world/kit.js"), day = [1.12, 1.06, 1], cool = [.86, 1, 1.25], SIZE = 112, HUB = [68, 84];
 const ROOM = {
-  op: { art: 'op', more: 'opx', cell: [0, 0], side: 1, lamps: [[34, 36, 50, 108, .85, C.warm, .1], [90, 30, 24, 72, .45, C.warm, 0], [11, 26, 28, 60, .5, C.fire, .14, 2]], keep: [[[68, 78], [32, 78], [32, 69]], [[68, 72], [49, 72]]] },
-  wait: { art: 'wait', more: 'waitx', cell: [0, 1], side: 1, lamps: [[14, 11, 58, 108, 1.05, C.fire, .22, 1, 1], [68, 34, 60, 100, .6, C.warm, 0], [6, 34, 47, 44, .4, C.fire, .1, 1, 1], [101, 28, 24, 66, .6, C.warm, .16, 2], [36, 44, 44, 84, .5, C.warm, .16, 3]], staff: [['folk1', 28, 84, 'work', 0, 3]], breast: { c: 7, x: 5.6, z: 58 }, keep: [[[46, 24], [46, 10]], [[19, 24], [68, 24]], [[84, 34], [50, 68], [86, 94], [86, 60]], [[27, 72], [48, 88]]] },
-  steri: { art: 'steri', cell: [1, 0], side: 1, lamps: [[52, 36, 46, 112, .8, day, .05], [19, 24, 18, 48, .5, C.warm, .1], [22, 18, 54, 44, .4, cool, .1, 2]], staff: [['folk0', 56, 18, 'work', 2, 52]] },
-  xray: { art: 'xray', cell: [2, 0], side: 1, lamps: [[50, 36, 50, 112, .7, cool, .05], [84, 32, 12, 60, .5, C.cool, .12], [14, 22, 44, 50, .4, C.cool, .12, 2]], staff: [['folk1', 98, 19, 'work', 2, 44]], visit: { x: 42, z: 58, set: 'idle', dir: 2, ms: [1900, 2800], zap: [36, 26, 48] } },
-  surgery: { art: 'surg', cell: [3, 0], side: 1, lamps: [[38, 34, 30, 112, .9, day, .1], [86, 26, 40, 46, .4, C.cool, .08], [61, 34, 30, 76, .5, day, .08, 3]], staff: [['folk0', 46, 62, 'work', 2, 7]] },
-  library: { art: 'libr', cell: [4, 0], lamps: [[42, 24, 46, 104, .85, C.warm, .1], [43, 34, 14, 64, .35, C.warm, 0], [94, 28, 66, 66, .6, C.warm, .18, 2], [46, 40, 47, 70, .5, C.fire, .18, 3]], staff: [['folk1', 18, 18, 'work', 2, 50]], visit: { x: 43, z: 13, y: 4, set: 'sit', dir: 0, by: [[65, 22], [43, 20]], ms: [5000, 9000] } },
-  pharmacy: { art: 'pharm', cell: [1, 1], side: 1, lamps: [[44, 34, 50, 108, .85, C.warm, .05], [98, 30, 98, 56, .75, [.6, 1.4, .7], .2], [93, 24, 63, 52, .6, [1.1, .7, 1.3], .2, 3]], staff: [['folk0', 27, 34, 'work', 0, 10]], visit: { x: 30, z: 60, set: 'idle', dir: 2, ms: [2000, 3600] } },
-  hygiene: { art: 'hygi', cell: [2, 1], side: 1, lamps: [[36, 36, 48, 112, .85, day, .06], [93, 18, 14, 54, .5, C.cool, .16, 2], [88, 28, 46, 50, .35, C.warm, 0]], staff: [['folk1', 22, 63, 'work', 2, 5]], visit: { x: 31, z: 46, y: 3, set: 'lie', dir: 0, by: [[34, 65]], ms: [9000, 16000], one: 1 } },
-  op2: { art: 'opr2', cell: [3, 1], side: 1, lamps: [[36, 36, 48, 112, .85, C.warm, .06], [96, 25, 38, 46, .4, [.7, 1.3, .8], .12, 2], [12, 18, 100, 68, .7, C.fire, .24, 3]], staff: [['folk0', 22, 63, 'work', 2, 19]], visit: { x: 31, z: 46, y: 3, set: 'lie', dir: 0, by: [[34, 65]], ms: [9000, 16000], one: 1 } },
-  lab: { art: 'dlab', cell: [4, 1], lamps: [[40, 36, 42, 108, .85, C.warm, .06], [18, 12, 38, 60, .8, C.fire, .24, 2], [92, 22, 52, 52, .5, C.cool, .14, 3]], staff: [['folk1', 30, 24, 'work', 2, 56]] },
-  kids: { art: 'kidr', cell: [1, 2], lamps: [[54, 36, 54, 116, .9, C.warm, .06], [95, 16, 72, 50, .5, C.warm, .16, 3]], staff: [['kid0', 48, 50, 'wave', 0], ['kid1', 44, 76, 'idle', 1]], visit: { x: 58, z: 64, set: 'wave', dir: 3, ms: [2500, 5000] } },
-  break: { art: 'brkr', cell: [2, 2], side: 1, lamps: [[40, 36, 50, 108, .85, C.warm, .06], [96, 17, 50, 54, .6, C.coral, .2, 2], [14, 12, 98, 48, .6, C.fire, .16, 3]], staff: [['folk2', 11, 56, 'sit', 1, 14]] },
+  op: { art: 'op', more: 'opx', skin: ['WALLG', 'FLOORW'], cell: [0, 0], side: 1, lamps: [[34, 36, 50, 108, .85, C.warm, .1], [90, 30, 24, 72, .45, C.warm, 0], [11, 26, 28, 60, .5, C.fire, .14, 2]], keep: [[[68, 78], [32, 78], [32, 69]], [[68, 72], [49, 72]]] },
+  wait: { art: 'wait', more: 'waitx', skin: ['WALLR', 'FLOORW'], cell: [0, 1], side: 1, lamps: [[14, 11, 58, 108, 1.05, C.fire, .22, 1, 1], [68, 34, 60, 100, .6, C.warm, 0], [6, 34, 47, 44, .4, C.fire, .1, 1, 1], [101, 28, 24, 66, .6, C.warm, .16, 2], [36, 44, 44, 84, .5, C.warm, .16, 3]], staff: [['folk1', 28, 84, 'work', 0, 3]], breast: { c: 7, x: 5.6, z: 58 }, keep: [[[46, 24], [46, 10]], [[19, 24], [68, 24]], [[84, 34], [50, 68], [86, 94], [86, 60]], [[27, 72], [48, 88]]] },
+  steri: { art: 'steri', skin: ['WALLB', 'TILEB'], cell: [1, 0], side: 1, lamps: [[52, 36, 46, 112, .8, day, .05], [19, 24, 18, 48, .5, C.warm, .1], [22, 18, 54, 44, .4, cool, .1, 2]], staff: [['folk0', 56, 18, 'work', 2, 52]] },
+  xray: { art: 'xray', skin: ['LILAC', 'TILEB'], cell: [2, 0], side: 1, lamps: [[50, 36, 50, 112, .7, cool, .05], [84, 32, 12, 60, .5, C.cool, .12], [14, 22, 44, 50, .4, C.cool, .12, 2]], staff: [['folk1', 98, 19, 'work', 2, 44]], visit: { x: 42, z: 58, set: 'idle', dir: 2, ms: [1900, 2800], zap: [36, 26, 48] } },
+  surgery: { art: 'surg', skin: ['TEAL', 'TILE'], cell: [3, 0], side: 1, lamps: [[38, 34, 30, 112, .9, day, .1], [86, 26, 40, 46, .4, C.cool, .08], [61, 34, 30, 76, .5, day, .08, 3]], staff: [['folk0', 46, 62, 'work', 2, 7]] },
+  library: { art: 'libr', skin: ['WALLW', 'FLOORW'], cell: [4, 0], lamps: [[42, 24, 46, 104, .85, C.warm, .1], [43, 34, 14, 64, .35, C.warm, 0], [94, 28, 66, 66, .6, C.warm, .18, 2], [46, 40, 47, 70, .5, C.fire, .18, 3]], staff: [['folk1', 18, 18, 'work', 2, 50]], visit: { x: 43, z: 13, y: 4, set: 'sit', dir: 0, by: [[65, 22], [43, 20]], ms: [5000, 9000] } },
+  pharmacy: { art: 'pharm', skin: ['', 'FLOORW'], cell: [1, 1], side: 1, lamps: [[44, 34, 50, 108, .85, C.warm, .05], [98, 30, 98, 56, .75, [.6, 1.4, .7], .2], [93, 24, 63, 52, .6, [1.1, .7, 1.3], .2, 3]], staff: [['folk0', 27, 34, 'work', 0, 10]], visit: { x: 30, z: 60, set: 'idle', dir: 2, ms: [2000, 3600] } },
+  hygiene: { art: 'hygi', skin: ['', 'TILE'], cell: [2, 1], side: 1, lamps: [[36, 36, 48, 112, .85, day, .06], [93, 18, 14, 54, .5, C.cool, .16, 2], [88, 28, 46, 50, .35, C.warm, 0]], staff: [['folk1', 22, 63, 'work', 2, 5]], visit: { x: 31, z: 46, y: 3, set: 'lie', dir: 0, by: [[34, 65]], ms: [9000, 16000], one: 1 } },
+  op2: { art: 'opr2', skin: ['', 'FLOORW'], cell: [3, 1], side: 1, lamps: [[36, 36, 48, 112, .85, C.warm, .06], [96, 25, 38, 46, .4, [.7, 1.3, .8], .12, 2], [12, 18, 100, 68, .7, C.fire, .24, 3]], staff: [['folk0', 22, 63, 'work', 2, 19]], visit: { x: 31, z: 46, y: 3, set: 'lie', dir: 0, by: [[34, 65]], ms: [9000, 16000], one: 1 } },
+  lab: { art: 'dlab', skin: ['', 'TILEB'], cell: [4, 1], lamps: [[40, 36, 42, 108, .85, C.warm, .06], [18, 12, 38, 60, .8, C.fire, .24, 2], [92, 22, 52, 52, .5, C.cool, .14, 3]], staff: [['folk1', 30, 24, 'work', 2, 56]] },
+  kids: { art: 'kidr', skin: ['', 'FLOORW'], cell: [1, 2], lamps: [[54, 36, 54, 116, .9, C.warm, .06], [95, 16, 72, 50, .5, C.warm, .16, 3]], staff: [['kid0', 48, 50, 'wave', 0], ['kid1', 44, 76, 'idle', 1]], visit: { x: 58, z: 64, set: 'wave', dir: 3, ms: [2500, 5000] } },
+  break: { art: 'brkr', skin: ['', 'FLOORW'], cell: [2, 2], side: 1, lamps: [[40, 36, 50, 108, .85, C.warm, .06], [96, 17, 50, 54, .6, C.coral, .2, 2], [14, 12, 98, 48, .6, C.fire, .16, 3]], staff: [['folk2', 11, 56, 'sit', 1, 14]] },
   terrarium: { art: 'terr', cell: [3, 2], side: 1, lamps: [[54, 34, 54, 112, .7, [.9, 1.2, .8], .06], [50, 8, 28, 40, .5, C.warm, .16], [40, 9, 100, 60, .7, [.7, 1, 1.3], .22, 3]], visit: { x: 40, z: 71, set: 'idle', dir: 2, ms: [3000, 6000] } },
   garden: { art: 'gard', cell: [4, 2], lamps: [[56, 30, 56, 100, .55, C.warm, .05], [12, 20, 46, 60, .7, C.fire, .22, 3]], staff: [['folk2', 34, 68, 'work', 2, 9]], visit: { x: 58, z: 46, set: 'idle', dir: 3, ms: [3000, 6000] } },
 };
@@ -619,13 +621,18 @@ module.exports = {
 def("rules/place.js", function(module, require){
 'use strict';
 const THINGS = require("data/things.js"), FREE = require("world/free.js"), { ROOM, SIZE, HUB } = require("world/plan.js"), { taken: yardTaken, YARD } = require("world/lawn.js");
-const N = 16, S = SIZE / N, SIDE = { f: [0, N], l: [1, 2], b: [2, 2] }, HANG = [18, 31], ORDER = { f: 0, l: 1, b: 2 };
+const N = 16, S = SIZE / N, SIDE = { f: [0, N], r: [0, N], l: [1, 2], b: [2, 2] }, ON = { floor: ['f'], rug: ['r'], wall: ['l', 'b'] }, HANG = [18, 31], ORDER = { f: 0, l: 1, b: 2, r: 3 };
 const across = s => s.room === 'yard' ? YARD.w : N, down = s => s.room === 'yard' ? YARD.d : SIDE[s.side][1];
+function stock(sets) {
+  for (const set in sets) for (const [id, name, price, where, w, d, most, { back, move, lamp } = {}] of sets[set].things) {
+    const on = { f: 'floor', w: 'wall', r: 'rug' }[where]; THINGS[id] = { name, on, w, d, most, price, set, turns: on === 'wall' || on === 'rug' && w === d ? 1 : back ? 4 : 2, art: ['d_' + id], back: back ? move ? move[0] : 1 : 0, move, lamp };
+  }
+}
 const memo = new Map();
 function walked(on, pts, near) { let [x, z] = pts[0]; for (const [X, Z] of pts) { for (const [a, b] of [[X, z], [X, Z]]) { for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { const cx = (c + .5) * S, cz = (r + .5) * S; if (cx > Math.min(x, a) - near && cx < Math.max(x, a) + near && cz > Math.min(z, b) - near && cz < Math.max(z, b) + near) on[r * N + c] = 1; } x = a; z = b; } } }
 function base(room, level, side) {
   const key = room + level + side; if (memo.has(key)) return memo.get(key); let on;
-  if (room === 'yard') on = side === 'f' ? yardTaken(S) : null; else {
+  if (room === 'yard') on = side === 'f' || side === 'r' ? yardTaken(S) : null; else {
     const r = ROOM[room], at = FREE[room] && FREE[room][level - 1]; if (!r || !at) return null; on = Uint8Array.from([...at[SIDE[side][0]]].flatMap(h => [8, 4, 2, 1].map(b => +!!(parseInt(h, 16) & b))));
     if (side === 'f') {
       const [x, z] = HUB, top = !r.cell[1], last = r.cell[0] === 4, first = !r.cell[0], v = r.visit; walked(on, [[x, top ? z : 0], [x, SIZE]], 12); walked(on, [[first ? x : 0, z], [last ? x : SIZE, z]], 12);
@@ -634,20 +641,20 @@ function base(room, level, side) {
   }
   memo.set(key, on); return on;
 }
-const size = (kind, turn) => { const t = THINGS[kind]; return t.on === 'floor' && turn % 2 ? [t.d, t.w] : [t.w, t.d]; };
+const size = (kind, turn) => { const t = THINGS[kind]; return t.on !== 'wall' && turn % 2 ? [t.d, t.w] : [t.w, t.d]; };
 function board(levels) {
   const on = {}, get = s => { const k = s.room + ':' + s.side; if (k in on) return on[k]; const b = s.room === 'yard' || levels[s.room] ? base(s.room, levels[s.room] || 1, s.side) : null; return on[k] = b && b.slice(); };
   const each = (s, kind, f) => { const [w, d] = size(kind, s.turn), W = across(s); if (s.c < 0 || s.r < 0 || s.c + w > W || s.r + d > down(s)) return false; for (let r = s.r; r < s.r + d; r++) for (let c = s.c; c < s.c + w; c++) if (f(r * W + c) === false) return false; return true; };
-  return { fits(s, kind) { if ((THINGS[kind].on === 'floor') !== (s.side === 'f')) return false; const b = get(s); return !!b && each(s, kind, i => !b[i]); }, put(s, kind) { const b = get(s); each(s, kind, i => { b[i] = 1; }); }, rooms: [...Object.keys(ROOM).filter(id => levels[id]), 'yard'] };
+  return { fits(s, kind) { if (!ON[THINGS[kind].on].includes(s.side)) return false; const b = get(s); return !!b && each(s, kind, i => !b[i]); }, put(s, kind) { const b = get(s); each(s, kind, i => { b[i] = 1; }); }, rooms: [...Object.keys(ROOM).filter(id => levels[id]), 'yard'] };
 }
 const pack = s => s ? [s.room, s.side, s.c, s.r, s.turn].join(' ') : 'box';
 function unpack(v, kind) { if (typeof v !== 'string') return null; const [room, side, ...n] = v.split(' '), [c, r, turn = 0] = n.map(Number); return (room === 'yard' || Object.hasOwn(ROOM, room)) && Object.hasOwn(SIDE, side) && [c, r, turn].every(x => Number.isInteger(x) && x >= 0 && x < 64) ? { room, side, c, r, turn: turn % THINGS[kind].turns } : null; }
 function at(s, kind) {
-  const [w, d] = size(kind, s.turn), o = s.room === 'yard' ? YARD : ROOM[s.room], m = (s.c + w / 2) * S; if (s.side === 'f') return [o.x + m, 0, o.z + (s.r + d / 2) * S];
+  const [w, d] = size(kind, s.turn), o = s.room === 'yard' ? YARD : ROOM[s.room], m = (s.c + w / 2) * S; if (s.side === 'f' || s.side === 'r') return [o.x + m, 0, o.z + (s.r + d / 2) * S];
   const b = o.breast, y = HANG[s.r]; if (s.side === 'l' && b && s.c < b.c + 2 && s.c + w > b.c) return [b.x + 1, y, o.z + b.z]; return s.side === 'l' ? [o.x + 1.6, y, o.z + m] : [o.x + m, y, o.z + 1.6];
 }
 const flat = (s, kind) => { const [w, d] = size(kind, s.turn), [x, , z] = at(s, kind); return s.side === 'l' ? [-z / S, -s.r] : s.side === 'b' ? [x / S, -s.r] : [x / S - (w - 1) / 2, z / S - (d - 1) / 2]; };
-function spots(b, kind, turn, room) { const out = []; for (const side of THINGS[kind].on === 'floor' ? ['f'] : ['l', 'b']) for (let r = 0, s0 = { room, side }; r < down(s0); r++) for (let c = 0; c < across(s0); c++) { const s = { room, side, c, r, turn }; if (b.fits(s, kind)) out.push(s); } return out; }
+function spots(b, kind, turn, room) { const out = []; for (const side of ON[THINGS[kind].on]) for (let r = 0, s0 = { room, side }; r < down(s0); r++) for (let c = 0; c < across(s0); c++) { const s = { room, side, c, r, turn }; if (b.fits(s, kind)) out.push(s); } return out; }
 const rank = (a, b) => ORDER[a.side] - ORDER[b.side] || a.r - b.r || a.c - b.c;
 function nearest(b, kind, s) { if (b.fits(s, kind)) return s; const [x, y] = flat(s, kind), far = p => { const [u, v] = flat(p, kind); return Math.round(((u - x) ** 2 + (v - y) ** 2) * 16); }; return spots(b, kind, s.turn, s.room).map(p => [far(p), p]).sort((p, q) => p[0] - q[0] || rank(p[1], q[1])).map(p => p[1])[0] || null; }
 const owned = counts => Object.keys(THINGS).flatMap(kind => Array.from({ length: Math.min(THINGS[kind].most, Math.max(0, Math.floor(counts[kind] || 0))) }, (_, i) => ({ id: `${kind}:${i + 1}`, kind, n: i + 1 })));
@@ -655,13 +662,14 @@ function settle(counts, levels, lines) {
   const b = board(levels), all = owned(counts).map(t => { const l = lines[t.id], v = l && l.v, s = unpack(v, t.kind); return { ...t, when: l ? l.at : 0, s, own: v === 'box' || !!s, spot: null }; }), later = [];
   const stand = (t, s) => { let p = nearest(b, t.kind, s); for (const room of b.rooms) p = p || spots(b, t.kind, s.turn, room)[0]; if (p) { b.put(p, t.kind); t.spot = p; } };      // a room with nowhere left at all: next door, not lost
   for (const t of all.filter(t => t.s && (t.s.room === 'yard' || levels[t.s.room])).sort((p, q) => p.when - q.when || (p.id < q.id ? -1 : 1))) stand(t, t.s);
-  for (const t of all) if (!t.own) { const start = THINGS[t.kind].start[t.n - 1]; if (start) later.push([t, unpack(start, t.kind)]); } for (const [t, s] of later) stand(t, s);
+  for (const t of all) if (!t.own) { const { start: first } = THINGS[t.kind], start = first && first[t.n - 1]; if (start) later.push([t, unpack(start, t.kind)]); } for (const [t, s] of later) stand(t, s);
   return all.map(({ id, kind, n, own, spot }) => ({ id, kind, n, own, spot }));
 }
 function open(list, id, levels, turn) { const b = board(levels), me = list.find(t => t.id === id); for (const t of list) if (t !== me && t.spot) b.put(t.spot, t.kind); return b.rooms.flatMap(room => spots(b, me.kind, turn, room)); }
 function step(all, s, kind, [dx, dy]) { const [x, y] = flat(s, kind); let best = s, least = Infinity; for (const p of all) { const [u, v] = flat(p, kind), on = (u - x) * dx + (v - y) * dy, off = Math.abs((u - x) * dy) + Math.abs((v - y) * dx); if (on < .5) continue; const far = on + off * 3; if (far < least - 1e-6) { least = far; best = p; } } return best; }
+const skin = room => ROOM[room].skin || ['', ''], middle = room => [ROOM[room].x + SIZE / 2, 14, ROOM[room].z + SIZE / 2];
 const same = (a, b) => pack(a) === pack(b);
-module.exports = { S, settle, open, step, at, pack, unpack, owned, same, board, nearest };
+module.exports = { S, stock, settle, open, step, at, pack, unpack, owned, same, board, nearest, skin, middle };
 });
 /* ---- world/clinic.js ---- */
 def("world/clinic.js", function(module, require){
@@ -672,12 +680,13 @@ module.exports = function clinic(w) {
   const R2 = Math.SQRT1_2, iso = (x, y, z) => [(x - z) * R2, (x + z) * R2 * .5 - y * .866, (x + z) * R2 * .866 + y * .5];
   w.someone = () => LOOK(); const Y = outside(w);
   let levels = {}, folks = [], friends = [], rising = null, wrecked = {}, zap = 0, zapAt = [0, 0, 0]; const IDS = Object.keys(ROOM), has = id => !!levels[id], busy = {};
+  const skin = id => { const on = wears[id], at = ROOM[id].skin; if (!on || !at) return []; const [p, f] = [at[0] && on.paper && w.E.tile('d_' + on.paper), at[1] && on.floor && w.E.tile('d_' + on.floor, true)]; return [...(p ? [[M[at[0]], p]] : []), ...(f ? [[M[at[1]], f], [M.TILE, f]] : [])]; };
   const art = (id, l) => { const r = ROOM[id], n = r.more && l > 1 ? r.more : r.art; return w.E.SPR[n] && w.E.on(n) ? [n, r.more ? Math.max(0, l - 2) : l - 1] : r.more ? [r.art, 0] : null; };
   const DOOR = HUB[0], STREET = 420, PAUSE = [DOOR, 172], CHAIR = { x: 46, z: 50 }, BY = [[DOOR, 72], [49, 72]], REST = [86, 172];
   const PT = { x: REST[0], z: REST[1], y: 0, set: 'wave', dir: 0, busy: null };
   const LOOK = () => { const cl = [45, 56, 3, 51, 52, 44, 7, 50, 19, 28], a = pick(cl); return [[45, a], [56, pick([56, 47, 9, 14, 20, 43].filter(c => c !== a))], [47, pick([47, 9, 5, 49, 41, 21, 48])], [46, pick([46, 46, 54, 55])]]; }, SCRUB = c => [[45, c], [56, c], [47, pick([47, 9, 5, 41])], [46, pick([46, 54, 55])]];
   const sofa = x => ({ x, z: 124, y: 2, set: 'sit', dir: 0, by: null, to: [[x, 136], [x, 126]] }), stand = (x, z, dir) => ({ x, z, y: 0, set: 'idle', dir, by: null, to: [[DOOR, z], [x, z]] }), SEATS = [sofa(19), sofa(32), sofa(45), stand(84, 146, 3), stand(50, 180, 1), stand(86, 206, 3)];
-  let guests = [], put = [], held = null, popped = null; const coming = new Set();
+  let guests = [], put = [], held = null, popped = null, wears = {}; const coming = new Set();
   const off = (f, trip) => f.dead || f.trip !== trip;
   const goTo = async (f, ...pts) => { const trip = f.trip; for (const [x, z] of pts) { for (const ax of ['x', 'z']) { const to = ax === 'x' ? x : z, d = to - f[ax]; if (Math.abs(d) < .5) continue; f.set = 'walk'; f.dir = ax === 'x' ? (d > 0 ? 1 : 3) : d > 0 ? 0 : 2; const a = f[ax]; await tween(Math.abs(d) / f.v * 1000 / w.pace, k => { if (!off(f, trip)) f[ax] = lerp(a, to, k); }, 'lin'); if (off(f, trip)) throw 0; } } f.set = 'idle'; }, linger = async (f, a, b) => { const trip = f.trip; await wait(rand(a, b) / w.pace); if (off(f, trip)) throw 0; };
   async function call(f, id) {
@@ -738,9 +747,10 @@ module.exports = function clinic(w) {
       if (wrecked[id]) { [0, ...wrecked[id]].forEach(k => pic('wreck', (id === 'op' ? 0 : 5) + k, { bias: k * .001, map: green })); continue; }
       if (!a || up && up.from === 0 && up.k < 1) pic('plot', (r.cell[0] + r.cell[1] * 2) % 4, { map: green, flash: up ? up.dust : 0 }, -3); if (!a) continue;
       if (up && up.from && up.k < 1) { const was = art(id, up.from); if (was) pic(...was, { map: glass, flash: up.flash, bias: shade }, -1); }
-      pic(...a, up ? { show: up.k, flash: up.flash, free: true, map: glass, bias: shade } : { map: id === 'garden' ? green : glass, bias: shade }); const k = up ? (up.from ? 1 : up.k * up.k) : 1, l = up ? up.to : levels[id];
+      const on = [...skin(id), ...(glass || [])]; pic(...a, up ? { show: up.k, flash: up.flash, free: true, map: on, bias: shade } : { map: id === 'garden' ? green : on, bias: shade }); const k = up ? (up.from ? 1 : up.k * up.k) : 1, l = up ? up.to : levels[id];
       r.lamps.forEach((b, i) => { if (b[8] && !cold || (b[7] || 1) > l) return; const q = P(r.x + b[0], b[1], r.z + b[2]); lamps.push([i, q[0], q[1], q[2], b[3], b[4] * k * soft * (b[8] ? fk() : 1), b[5], b[6] * k * warmth]); });
     }
+    for (const t of placed()) { const b = THINGS[t.kind].lamp; if (!b) continue; const [x, y, z] = t.at, s = t.spot.side, q = P(x + (s === 'l' ? 4 : 0), y + b[0], z + (s === 'b' ? 4 : 0)); lamps.push([9, q[0], q[1], q[2], b[1], b[2] * soft, b[3], b[4] * warmth]); }
     lamps.sort((a, b) => a[0] - b[0]).forEach(l => w.E.light(...l.slice(1)));
     indoors(put, on, s, sky);
     if (zap > 0) { const q = P(...zapAt); w.E.light(q[0], q[1], q[2], 90, zap, C.cool, zap * .5); }
@@ -754,12 +764,17 @@ module.exports = function clinic(w) {
     drawBits(b => V.ax - V.x + b.x + V.jx, b => V.ay + V.y - b.y + V.jy); const m = reach();
     return Y.light([V.ax - V.x + Math.max(0, m.x - 20) + V.jx, V.ay + V.y + Math.max(92, m.y - 10) + V.jy], 480 + Math.max(0, m.w - 238) * .3);
   }
-  function thing(P, { kind, side, turn, at }, lift, z, o) { const [n, a] = THINGS[kind].art; if (!w.E.SPR[n]) return null; const q = P(...at), far = side === 'b', wall = side !== 'f'; w.E.spr(n, w.E.SPR[n].a[a][0], q[0], q[1] - lift, q[2] + z, { bias: wall ? -.06 : .08, sx: far || !wall && turn ? -1 : 1, rot: wall && turn ? (turn === 1 ? .1 : -.1) : 0, ...o }); return q; }
+  const placed = () => put.filter(t => !(coming.has(t.id) || held && held.id === t.id || wrecked[t.spot.room] || rising && rising.id === t.spot.room));
+  function frame(kind, side, turn) {
+    const t = THINGS[kind], [n, a] = t.art, s = w.E.SPR[n]; if (!s || !w.E.on(n)) return null; const f = (a ? s.a[a][0] : 0) + (t.back && turn > 1 ? t.back : 0) + (t.move && !calm ? Math.floor(w.time * t.move[1]) % t.move[0] : 0);
+    return [n, f, side === 'b' || side !== 'l' && turn % 2 ? -1 : 1];
+  }
+  function thing(P, { kind, side, turn, at }, lift, z, o) { const f = frame(kind, side, turn); if (!f) return null; const q = P(...at), wall = side === 'l' || side === 'b'; w.E.spr(f[0], f[1], q[0], q[1] - lift, q[2] + z, { bias: wall ? -.06 : .08, sx: f[2], rot: wall && turn ? (turn === 1 ? .1 : -.1) : 0, ...o }); return q; }
   function stood(P) {
-    for (const t of put) { if (coming.has(t.id) || held && held.id === t.id || wrecked[t.spot.room] || rising && rising.id === t.spot.room) continue; const fresh = popped && popped.id === t.id ? Math.max(0, 1 - (w.time - popped.t) * 1.4) : 0; thing(P, { ...t, side: t.spot.side, turn: t.spot.turn, at: t.at }, calm ? 0 : Math.round(Math.sin(fresh * PI) * 5), 1, { flash: fresh * .7 }); }
-    if (!held) return;
-    for (const d of held.dots) { const far = Math.hypot(d[0] - held.at[0], d[1] - held.at[1], d[2] - held.at[2]); if (far > 58 || far < 3) continue; const q = P(...d), up = held.side === 'f' ? 0 : 5; const x = Math.round(q[0]), y = Math.round(q[1] - up), a = 1 - far / 62; w.E.fx(0, x, y, q[2] + 12, 2, 1, 0, 0, [.14, .08, .2], .62 * a, false); w.E.fx(0, x, y, q[2] + 12.5, 1, up ? 1 : .5, 0, 0, [1, .95, .7], a, false); }
-    const q = thing(P, held, held.side === 'f' ? 4 : 0, 60, { flash: calm ? .22 : .2 + .14 * Math.sin(w.time * 5) }); if (q && held.side === 'f') w.E.shadow(q[0], q[1], q[2], 7);
+    for (const t of placed()) { const fresh = popped && popped.id === t.id ? Math.max(0, 1 - (w.time - popped.t) * 1.4) : 0; thing(P, { ...t, side: t.spot.side, turn: t.spot.turn, at: t.at }, calm ? 0 : Math.round(Math.sin(fresh * PI) * 5), t.spot.side === 'r' ? .7 : 1.4, { flash: fresh * .7 }); }
+    if (!held) return; const flat = held.side === 'f' || held.side === 'r';
+    for (const d of held.dots) { const far = Math.hypot(d[0] - held.at[0], d[1] - held.at[1], d[2] - held.at[2]); if (far > 58 || far < 3) continue; const q = P(...d), up = flat ? 0 : 5; const x = Math.round(q[0]), y = Math.round(q[1] - up), a = 1 - far / 62; w.E.fx(0, x, y, q[2] + 12, 2, 1, 0, 0, [.14, .08, .2], .62 * a, false); w.E.fx(0, x, y, q[2] + 12.5, 1, up ? 1 : .5, 0, 0, [1, .95, .7], a, false); }
+    const q = thing(P, held, flat ? 4 : 0, 60, { flash: calm ? .22 : .2 + .14 * Math.sin(w.time * 5) }); if (q && flat) w.E.shadow(q[0], q[1], q[2], 7);
   }
   function indoors(put, on, s, sky) {
     if (wrecked.wait) return; const t = w.time, has = (n, x, y, z, f, o) => { if (on(n)) put(n, x, y, z, f, o); }; if (s.name !== 'summer') has('fire', 0, 0, 170, Math.floor(t * 8) % 6); if (s.name === 'winter' && s.day < 37) has('socks', 0, 0, 170);
@@ -779,7 +794,7 @@ module.exports = function clinic(w) {
   function reach() { let x0 = 0, x1 = 0, y0 = 0, y1 = 0; for (const id of IDS) if (has(id)) { const r = ROOM[id]; x0 = Math.min(x0, (r.x - r.z - SIZE) * R2); x1 = Math.max(x1, (r.x + SIZE - r.z) * R2); y0 = Math.min(y0, (r.x + r.z) * R2 / 2 - 41); y1 = Math.max(y1, (r.x + r.z + SIZE * 2) * R2 / 2); } return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 }; }
   function picture(id, l) { const a = l ? art(id, l) : ['plot', 0], [n, f] = a || ['plot', 0], q = w.E.SPR[n].f[f]; return w.E.still(n, f, { crop: [q[4] - 62, q[5] - 28, 124, 104], amb: .24, key: .72 }); }
   const spot = (x, y) => { const a = x / R2, b = y / R2 * 2, X = (a + b) / 2, Z = (b - a) / 2; return IDS.find(id => { const r = ROOM[id]; return X >= r.x && X < r.x + SIZE && Z >= r.z && Z < r.z + SIZE; }) || null; };
-  return { spot, foot: at => iso(...at), things(list) { put = list.filter(t => t.spot).map(t => ({ ...t, at: footing(t.spot, t.kind) })); }, hold(h) { held = h; }, land, street: () => iso(90, 0, 346), sky: Y.look, showRooms, build, wreck, reach, picture, seat, unseat, out, drawPractice };
+  return { spot, frame, foot: at => iso(...at), dress(o) { wears = o; }, things(list) { put = list.filter(t => t.spot).map(t => ({ ...t, at: footing(t.spot, t.kind) })); }, hold(h) { held = h; }, land, street: () => iso(90, 0, 346), sky: Y.look, showRooms, build, wreck, reach, picture, seat, unseat, out, drawPractice };
 };
 });
 /* ---- world/index.js ---- */
@@ -787,7 +802,7 @@ def("world/index.js", function(module, require){
 'use strict';
 const Engine = require("world/engine.js"), ART = require("world/atlas.js");
 const { clamp, lerp, rand, EASE } = require("world/kit.js");
-const sparks = require("world/sparks.js"), burrow = require("world/burrow.js"), clinic = require("world/clinic.js"), seasons = require("data/seasons.js");
+const sparks = require("world/sparks.js"), burrow = require("world/burrow.js"), clinic = require("world/clinic.js"), { stock } = require("rules/place.js"), seasons = require("data/seasons.js");
 module.exports = async function open(o) {
   const cv = o.canvas, root = o.root, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const V = { s: 3, ax: 160, ay: 160, x: 10, y: 0, ts: 3, tax: 160, tay: 160, tx: 10, ty: 0, dpr: 1, snap: true, near: 1, wide: false };
@@ -848,7 +863,7 @@ module.exports = async function open(o) {
   function season() { const n = K.sky().s.name; if (dressing !== n) { dressing = n; w.E.use(n); } return Promise.all(['yard', n].map(x => w.E.load(x))).then(() => { if (dressing === n) w.E.use(n); }, () => { dressing = null; }); }
   const api = {
     season, get sky() { return K.sky(); }, art, ...B.api,
-    showRooms: K.showRooms, build: K.build, wreck: K.wreck, things: K.things, land: K.land, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
+    showRooms: K.showRooms, build: K.build, wreck: K.wreck, dress: K.dress, things: K.things, land: K.land, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
     project: p => view(p), settle: p => view(p, true), free(r) { const [x, y] = middle(), still = mode !== 'fight' && V.near === 1 && V.tx === x && V.ty === y; w.area = r; if (still) home(); },      // nobody has looked around yet: the middle of what's free now
     pan(dx, dy) { glance = 0; const s = base * V.near; lookAt(V.tx - dx / s, V.ty - dy / s, s); V.x = V.tx; V.y = V.ty; },
     zoom(k, x, y) {
@@ -857,8 +872,12 @@ module.exports = async function open(o) {
     },
     rest() { glance = 0; home(); if (calm) V.snap = true; }, get looked() { const [x, y] = middle(), s = base * V.near; return { closer: s < Math.max(CLOSE, base) - .01, further: s > FAR() + .01, moved: V.near !== 1 || V.tx !== x || V.ty !== y }; },
     hold: K.hold, near(pts, x, y) { let i = -1, far = Infinity; pts.forEach((p, k) => { const [a, b] = onPage(p), d = Math.hypot(a - x, b - y); if (d < far) { far = d; i = k; } }); return { i, far }; },
-    middle(pts) { const a = box(); return this.near(pts, a.x + a.w / 2, a.y + a.h / 2).i; }, nearest(pts, at) { const [x, y] = onPage(at); return this.near(pts, x, y).i; },
-    closer(at) { glance = 0; const s = clamp(Math.max(base * V.near, 2.4), FAR(), Math.max(CLOSE, base)), p = K.foot(at); V.near = s / base; lookAt(p[0], p[1], s); if (calm) V.snap = true; },
+    hit(list, x, y) {
+      let i = -1, far = Infinity, least = Infinity; list.forEach((t, k) => { const f = K.frame(t.kind, t.side, t.turn); if (!f) return; const r = w.E.SPR[f[0]].f[f[1]], p = K.foot(t.at), a = (p[0] + V.ax - V.x) * V.s, b = (p[1] + V.ay - V.y) * V.s, x0 = a - (f[2] < 0 ? r[2] - r[4] : r[4]) * V.s, y0 = b - r[5] * V.s;
+        const d = Math.hypot(Math.max(0, x0 - x, x - x0 - r[2] * V.s), Math.max(0, y0 - y, y - y0 - r[3] * V.s)), size = r[2] * r[3] + (t.side === 'r' ? 1e5 : 0); if (d < far - .5 || d < far + .5 && size < least) { far = d; least = size; i = k; } }); return { i, far };
+    },
+    onPage, middle(pts) { const a = box(); return this.near(pts, a.x + a.w / 2, a.y + a.h / 2).i; }, nearest(pts, at) { const [x, y] = onPage(at); return this.near(pts, x, y).i; },
+    closer(at, least = 2.4) { glance = 0; const s = clamp(Math.max(base * V.near, least), FAR(), Math.max(CLOSE, base)), p = K.foot(at); V.near = s / base; lookAt(p[0], p[1], s); if (calm) V.snap = true; },
     keep(at) { const a = box(), s = base * V.near, p = K.foot(at), x = (p[0] - V.tx) * s, y = (p[1] - V.ty) * s, w = Math.max(20, a.w / 2 - 60), h = Math.max(20, a.h / 2 - 50); lookAt(V.tx + (x - clamp(x, -w, w - 44)) / s, V.ty + (y - clamp(y, -h, h)) / s, s); if (calm) V.snap = true; },
     spot: (x, y) => K.spot(x / V.s - V.ax + V.x, y / V.s - V.ay + V.y),
     wide(on) { V.wide = on; if (!on) { glance = 0; home(); } },
@@ -879,10 +898,11 @@ module.exports = async function open(o) {
     const r = s.f[0], [dx, dy, wide] = L.face, h = Math.round(wide * .83); return art['face:' + id] = w.E.still(n, 0, { crop: [r[4] + dx - (wide >> 1), r[5] - dy - (h >> 1), wide, h], map: L.map });
   };
   api.still = (n, f, o) => { const k = 'still:' + n + f + (o && o.tag ? o.tag : ''); return art[k] || (w.E.SPR[n] ? art[k] = w.E.still(n, f, o) : ''); };
-  const later = n => { let coming = null; return () => coming || (coming = w.E.load(n).catch(e => { coming = null; throw e; })); };
+  const later = (n, get = () => w.E.load(n)) => { let coming = null; return () => coming || (coming = get().catch(e => { coming = null; throw e; })); };
   api.region = later('gumwood'); api.region().catch(() => { /* asked for again when a night begins */ });
   api.people = later('people'); api.here = n => w.E.has(n);
   api.rooms = later('rooms');
+  api.decor = later('decor', async () => { const r = await fetch(o.url('decor.json')); if (!r.ok) throw new Error('decor.json'); const d = await r.json(); w.E.add('decor', d.sheet); await w.E.load('decor'); w.E.use('decor'); stock(d.sets); return d.sets; });
   api.room = (id, l) => { const k = 'room:' + id + l; return art[k] && art[k].in === w.E.has('rooms') ? art[k].src : (art[k] = { in: w.E.has('rooms'), src: K.picture(id, l) }).src; };
   const sized = new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H || V.dpr !== Math.min(3, devicePixelRatio || 1)) resize(); });
   resize(); B.api.reset(); sized.observe(root);
@@ -1084,7 +1104,7 @@ const HELP = [
   ['Don’t dawdle.', 'After seven turns the germs get angrier every turn.'],
   ['By day, patients come in.', 'Read the box, answer all their questions, then go over them together. $25 for each one right, and $60 more when most of them are.'],
   ['Look around your practice.', 'Drag to move. Pinch, scroll or tap + and − to come closer or see all the way to the harbor. Tap a room to open it. It has the same season and time of day as you do.'],
-  ['Put things where you like.', 'The button with the plant lists what your patients left you. Tap one to pick it up, drag it or tap a square, turn it, and put it down.'],
+  ['Put things where you like.', 'The button with the plant lists what’s yours. Build has a catalog of 120 more. Tap one to pick it up, drag it or tap a square, turn it, and put it down.'],
   ['Every room can be made better,', 'twice. Tap Build to see what each one does.'],
 ];
 const SHELL = `
@@ -2302,6 +2322,7 @@ const LESSONS = {
   pick: { from: 2, text: 'It’s yours for the rest of tonight, and turns up in your hand with the others.' },
   camp: { from: 3, text: 'A camp. Sleep to heal, or make one instrument better. One or the other.' },
   room: { from: 3, text: 'Your pay buys rooms, and every room helps Timmy at night.' },
+  decor: { from: 3, text: 'Buy something, then drag it where you want it. Pick rooms for wallpaper and floors.' },
   patient: { from: 3, text: 'Read the box first. It stays with you while you answer, and you hear how you did after the last question.' },
   charm: { from: 4, text: 'A charm changes one rule, all night long.' },
   tough: { from: 5, text: 'A tough germ is harder, but it drops a charm.' },
@@ -2513,11 +2534,35 @@ function pay(n) {
 function soFar(n) { const s = n.fight; return pay(s ? { ...n, right: n.right + s.right, best: Math.max(n.best, s.best), lost: n.lost + s.stolen, earned: { tips: n.earned.tips + s.tips } } : n); }
 module.exports = { soFar, some, create, ways, cable, go, settle, take, reroll, polish, studied, wear, camp, buy, sell, leave, fair, meet, reply, offer, bet, STALLS, money, pay, foes };
 });
+/* ---- ui/decorate.js ---- */
+def("ui/decorate.js", function(module, require){
+'use strict';
+const { esc } = require("ui/kit.js");
+const tabs = on => `<div class="dp-tabs" role="group" aria-label="What to buy">${['Rooms', 'Decorations'].map((t, i) => `<button type="button" id="dp-side${i}" aria-pressed="${i === on}">${t}</button>`).join('')}</div>`;
+const dollars = n => '$' + n.toLocaleString('en-US');
+const inside = s => [...s.things.map(([id, name, price, , , , most]) => ({ id, name, price, most, part: 'things' })), ...['paper', 'floor'].map(part => ({ id: s[part][0], name: s[part][1], price: s[part][2], most: 1, part }))];
+function shop(page, sets, { save, still, lost, text, at, onSet, onBuy, onRooms, onBack }) {
+  const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong id="dp-purse"></strong></div>${tabs(1)}<p class="dp-lead">Just for looks. Put it anywhere, and move it whenever you like.</p>${text ? `<p class="dp-new"><b>New</b>${esc(text)}</p>` : ''}
+    ${sets ? `<div class="dp-sets" role="group" aria-label="Sets">${Object.keys(sets).map(k => `<button type="button" data-set="${k}">${esc(sets[k].name)}</button>`).join('')}</div><h3 id="dp-setName" tabindex="-1"></h3><div class="dp-goods"></div>` : `<p class="dp-lead" role="status">${lost ? 'The catalog didn’t arrive. Check your connection and open this again.' : 'Getting the catalog…'}</p>`}</div>
+    <div class="dp-foot"><button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button></div>`, 'Decorations');
+  page.$('toPrac').onclick = onBack; page.$('side0').onclick = onRooms; page.$('purse').textContent = dollars(save.money); if (!sets) return;
+  const goods = save.goods, set = p.querySelector('.dp-goods');
+  function show(k) {
+    const l = inside(sets[k]), got = l.filter(t => goods[t.id]).length; p.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === k)); page.$('setName').textContent = `${sets[k].name}: ${got === l.length ? 'all 12' : `${got} of ${l.length}`}`;
+    set.innerHTML = l.map(t => { const n = goods[t.id] || 0, all = n >= t.most, roll = t.part !== 'things', ok = roll && all || !all && save.money >= t.price;
+      return `<button type="button" class="${all ? 'dp-got' : ok ? '' : 'dp-poor'}" data-good="${t.id}" ${ok ? '' : 'disabled'}><span class="dp-shot dp-${t.part}"><img src="${still('d_' + t.id)}" alt=""></span><b>${esc(t.name)}</b><small>${roll ? all ? 'Yours. Pick rooms' : t.part === 'paper' ? 'Wallpaper' : 'Floor' : n ? `${n} of ${t.most} yours` : t.most > 1 ? `Up to ${t.most}` : 'One of a kind'}</small>${all ? '' : `<em>${dollars(t.price)}</em>`}</button>`; }).join('');
+    set.querySelectorAll('[data-good]').forEach((b, i) => { b.onclick = () => onBuy(k, l[i]); });
+  }
+  p.querySelectorAll('[data-set]').forEach(b => { b.onclick = () => { onSet(b.dataset.set); show(b.dataset.set); b.scrollIntoView({ block: 'nearest', inline: 'center' }); }; }); show(at);
+  p.querySelector(`[data-set="${at}"]`).scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+module.exports = { shop, tabs };
+});
 /* ---- ui/screens.js ---- */
 def("ui/screens.js", function(module, require){
 'use strict';
 const { esc, pic, count, apple } = require("ui/kit.js"), { DEF, say } = require("data/instruments.js"), CHARMS = require("data/charms.js"), ROOMS = require("data/rooms.js"), WORDS = require("data/words.js");
-const TRADES = require("data/encounters.js"), KITS = require("data/kits.js"), MOODS = require("data/moods.js"), GERM = require("data/germs.js"), { scene } = require("data/scenes.js"), nights = require("rules/night.js"), NIGHT = require("data/night-rooms.js");
+const TRADES = require("data/encounters.js"), KITS = require("data/kits.js"), MOODS = require("data/moods.js"), GERM = require("data/germs.js"), { scene } = require("data/scenes.js"), nights = require("rules/night.js"), NIGHT = require("data/night-rooms.js"), { tabs } = require("ui/decorate.js");
 const def = c => DEF[c.id][c.up ? 1 : 0];
 const row = ({ at, art, name, text, side = '', cls = '', off = false, more = '' }) => `<button type="button" class="dp-big ${cls}" ${at} ${off ? 'disabled' : ''} ${more}><div class="dp-pic">${pic(art)}</div><div><b>${esc(name)}</b><span>${esc(text)}</span></div>${side}</button>`;
 const energy = n => `<div class="dp-e" role="img" aria-label="costs ${n} energy">${n}</div>`, price = n => `<div class="dp-price">$${n}</div>`;
@@ -2644,15 +2689,15 @@ function waiting(page, people, { onCall, onCarry, onMore, onBack }) {
   const p = page.sheet(`<div class="dp-body">${on ? `<h2>In the chair</h2>${list([someone({ at: 'data-carry', g: on, text: on.text, cls: 'dp-built' })])}` : ''}${on && !wait.length ? '' : `<h2>In the waiting room</h2>${sofa}`}</div>${foot(plain('toPrac', 'Back to the practice'))}`, 'The waiting room');
   each(p, 'call', onCall); if (on) p.querySelector('[data-carry]').onclick = onCarry; if (page.$('another')) page.$('another').onclick = onMore; page.$('toPrac').onclick = onBack;
 }
-function rooms(page, art, save, { text, at, onBuild, onErase, onBack }) {
+function rooms(page, art, save, { text, at, onBuild, onErase, onDecor, onBack }) {
   const on = save.levels, ids = Object.keys(ROOMS), fresh = ids.filter(k => !on[k]), more = ids.filter(k => on[k] && on[k] < 3), done = ids.filter(k => on[k] > 2), can = [...fresh, ...more].some(k => save.money >= save.next(k).cost);
   const line = !fresh.length && !more.length ? 'Every room, as good as it gets. People come from three towns over.' : !fresh.length ? 'Every room is open. They could all be better.' : save.rooms.length ? 'Word is getting around. What’s next?' : can ? 'One chair, one cat, and room on the lawn for twelve more. You can afford your first one.' : 'One chair, one cat, and room on the lawn for twelve more. Clear a pocket to afford your first one.';
   const one = k => { const n = save.next(k), l = on[k] || 0, ok = n && save.money >= n.cost; return `<button type="button" class="dp-big ${!n ? 'dp-built' : ok ? '' : 'dp-poor'}" data-room="${k}" ${ok ? '' : 'disabled'}><div class="dp-pic dp-room"><img src="${art(k, n ? n.to : 3)}" alt=""></div><div><b>${esc(ROOMS[k].name)}</b>${n && l ? `<em>Level ${n.to}</em>` : ''}<span>${esc(ROOMS[k].text[n ? n.to - 1 : 2])}</span></div><div class="dp-price">${n ? '$' + n.cost.toLocaleString('en-US') : 'Finished'}</div></button>`; };
   const part = (t, l) => l.length ? `${t ? `<h3>${t}</h3>` : ''}<div class="dp-cards3">${l.map(one).join('')}</div>` : '';
-  const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong>$${save.money.toLocaleString('en-US')}</strong></div><p class="dp-lead">${line}</p>${lesson(text)}
+  const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong>$${save.money.toLocaleString('en-US')}</strong></div>${tabs(0)}<p class="dp-lead">${line}</p>${lesson(text)}
     ${part('', fresh)}${part('Make one better', more)}${part('Finished', done)}<div class="dp-foot dp-inline">${plain('erase', 'Start over from nothing')}</div></div>
     ${foot(plain('toPrac', 'Back to the practice'))}`, 'Build');
-  each(p, 'room', k => onBuild(k, save.next(k).to)); page.$('toPrac').onclick = onBack; twice(page.$('erase'), 'Tap again to erase your money, rooms and finds. Your answers stay.', onErase);
+  each(p, 'room', k => onBuild(k, save.next(k).to)); page.$('toPrac').onclick = onBack; page.$('side1').onclick = onDecor; twice(page.$('erase'), 'Tap again to erase your money, rooms and finds. Your answers stay.', onErase);
   const b = at && p.querySelector(`[data-room="${at}"]`); if (b) { b.scrollIntoView({ block: 'center' }); if (!b.disabled) b.focus({ preventScroll: true }); }
 }
 module.exports = { tonight, resume, talk, map, pick, charm, choose, camp, peddler, encounter, pay, bag, about, waiting, rooms };
@@ -2724,29 +2769,36 @@ module.exports = function around(canvas, { on, world, onTap, buttons, onButton, 
 /* ---- ui/place.js ---- */
 def("ui/place.js", function(module, require){
 'use strict';
-const P = require("rules/place.js"), THINGS = require("data/things.js"), ROOMS = require("data/rooms.js"), { esc } = require("ui/kit.js");
+const P = require("rules/place.js"), THINGS = require("data/things.js"), ROOMS = require("data/rooms.js"), { esc, icon } = require("ui/kit.js");
 const DIR = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }, room = id => id === 'yard' ? 'Front yard' : ROOMS[id].name;
 module.exports = function placing(g) {
-  const { page, save, sync, sound } = g, { $ } = page; let list = [], hand = null;
-  const counts = () => Object.fromEntries(Object.keys(THINGS).map(k => [k, save.far('thanks:' + k)])), by = id => list.find(t => t.id === id), name = t => THINGS[t.kind].name, on = () => g.phase() === 'place', all = t => P.open(list, t.id, save.levels, t.turn);
-  function refresh() { list = P.settle(counts(), save.levels, save.things); if (hand && !by(hand.id)) hand = null; g.world().things(list); }
-  const any = () => list.length > 0 && g.world().here('people');
-  const pic = kind => { const [n, a] = THINGS[kind].art, W = g.world(), s = W.sprite(n); return s ? `<img src="${W.still(n, s.a[a][0], { amb: .5 })}" alt="">` : ''; };
+  const { page, save, sync, sound } = g, { $ } = page; let list = [], hand = null, from = null, roll = null, off = [0, 0];
+  const counts = () => { const goods = save.goods; return Object.fromEntries(Object.keys(THINGS).map(k => [k, THINGS[k].price ? goods[k] || 0 : save.far('thanks:' + k)])); }, here = t => ({ kind: t.kind, side: t.spot.side, turn: t.spot.turn, at: P.at(t.spot, t.kind) }), by = id => list.find(t => t.id === id), name = t => THINGS[t.kind].name, on = () => g.phase() === 'place', all = t => P.open(list, t.id, save.levels, t.turn);
+  function refresh() { list = P.settle(counts(), save.levels, save.things); if (hand && !by(hand.id)) hand = null; g.world().things(list); g.world().dress(Object.fromEntries(Object.keys(ROOMS).map(r => [r, { paper: save.wears('paper', r), floor: save.wears('floor', r) }]))); }
+  const any = () => list.length > 0 && g.world().here('people') && (!Object.keys(save.goods).length || g.world().here('decor'));
+  const pic = kind => { const [n, a] = THINGS[kind].art, W = g.world(), s = W.sprite(n); return s ? `<img src="${W.still(n, a ? s.a[a][0] : 0, { amb: .5 })}" alt="">` : ''; };
   function bar(html, label) { const b = $('place'); b.innerHTML = html; b.setAttribute('aria-label', label); b.hidden = false; page.layout(); return b; }
   function tray(at) {
     const boxed = Object.keys(THINGS).map(k => list.filter(t => t.kind === k && !t.spot)).filter(l => l.length), out = list.filter(t => t.spot), one = (t, where) => `<button type="button" class="dp-plain" data-thing="${t.id}"><span aria-hidden="true">${pic(t.kind)}</span><b>${name(t)}</b><small>${esc(where)}</small></button>`;
-    const b = bar(`<p>Tap something to pick it up.</p><div class="dp-tray">${boxed.map(l => one(l[0], `${l.length} in the box`)).join('')}${out.map(t => one(t, room(t.spot.room))).join('')}</div><button type="button" class="dp-go" id="dp-placed">Done</button>`, 'Your things');
-    b.querySelectorAll('[data-thing]').forEach(x => { x.onclick = () => { if (on() && !hand) pick(x.dataset.thing); }; }); $('placed').onclick = () => { if (on()) { sound.play('tap'); g.leave(); } };
+    const b = bar(`<p>Tap something to pick it up.</p><div class="dp-tray"><button type="button" class="dp-plain" id="dp-catalog"><span aria-hidden="true">${icon('bag')}</span><b>Catalog</b><small>Buy more</small></button>${boxed.map(l => one(l[0], `${l.length} in the box`)).join('')}${out.map(t => one(t, room(t.spot.room))).join('')}</div><button type="button" class="dp-go" id="dp-placed">${from ? 'Back to the catalog' : 'Done'}</button>`, 'Your things'); $('catalog').onclick = () => { if (on() && !hand) { sound.play('page'); g.shop(from); } };
+    b.querySelectorAll('[data-thing]').forEach(x => { x.onclick = () => { if (on() && !hand) pick(x.dataset.thing); }; }); $('placed').onclick = done1;
     const f = at && (b.querySelector(`[data-thing="${at}"]`) || b.querySelector('[data-thing]')); if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest', inline: 'center' }); }
   }
+  const done1 = () => { if (on()) { sound.play('tap'); g.leave(from); } };
+  const fit = r => save.levels[r] && P.skin(r)[roll.part === 'paper' ? 0 : 1];
+  function rolls(at) {
+    const b = bar(`<p><b>${esc(roll.name)}</b> Pick its rooms. Tap again to take it off.</p><div class="dp-tray">${Object.keys(ROOMS).filter(fit).map(r => `<button type="button" class="dp-plain" data-wear="${r}" aria-pressed="${save.wears(roll.part, r) === roll.id}"><b>${esc(ROOMS[r].name)}</b></button>`).join('')}</div><button type="button" class="dp-go" id="dp-placed">Back to the catalog</button>`, roll.name);
+    b.querySelectorAll('[data-wear]').forEach(x => { x.onclick = () => wear(x.dataset.wear); }); $('placed').onclick = done1; const f = b.querySelector(at ? `[data-wear="${at}"]` : 'button'); if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+  }
+  function wear(r) { if (!on() || !roll || !fit(r)) return; const off = save.wears(roll.part, r) === roll.id; save.dress(roll.part, r, off ? '' : roll.id); sync.soon(); sound.play(off ? 'page' : 'set'); refresh(); g.world().closer(P.middle(r), 1.7); rolls(r); page.say(`${roll.name}: ${off ? 'off' : 'on'}, ${ROOMS[r].name}.`); }
   function held() {
-    const b = bar(`<p><b>${name(hand)}</b> <span id="dp-placeAt"></span></p><div class="dp-hold"><button type="button" class="dp-go" id="dp-put">Put down</button><button type="button" class="dp-plain" id="dp-turn">Turn</button>${hand.was ? '<button type="button" class="dp-plain" id="dp-stow">In the box</button>' : ''}<button type="button" class="dp-plain" id="dp-undo">Cancel</button></div>`, `${name(hand)}, in your hand`);
+    const b = bar(`<p><b>${name(hand)}</b> <span id="dp-placeAt"></span></p><div class="dp-hold"><button type="button" class="dp-go" id="dp-put">Put down</button>${THINGS[hand.kind].turns > 1 ? '<button type="button" class="dp-plain" id="dp-turn">Turn</button>' : ''}${hand.was ? '<button type="button" class="dp-plain" id="dp-stow">In the box</button>' : ''}<button type="button" class="dp-plain" id="dp-undo">${hand.was ? 'Cancel' : 'Leave in the box'}</button></div>`, `${name(hand)}, in your hand`);
     for (const [id, f] of [['put', put], ['turn', turn], ['stow', stow], ['undo', undo]]) if ($(id)) $(id).onclick = () => { if (on() && hand) f(); }; b.querySelector('#dp-put').focus({ preventScroll: true }); where();
   }
   const where = () => { $('placeAt').textContent = room(hand.spot.room); };
-  const tell = () => { const { side, c, r } = hand.spot; page.say(`${name(hand)}: ${room(hand.spot.room)}, ${side === 'f' ? `row ${r + 1}, square ${c + 1}` : `${side === 'l' ? 'left' : 'back'} wall, ${r ? 'high' : 'low'}, square ${c + 1}`}.`); };
+  const tell = () => { const { side, c, r } = hand.spot; page.say(`${name(hand)}: ${room(hand.spot.room)}, ${side === 'f' || side === 'r' ? `row ${r + 1}, square ${c + 1}` : `${side === 'l' ? 'left' : 'back'} wall, ${r ? 'high' : 'low'}, square ${c + 1}`}.`); };
   function show(follow) { const at = P.at(hand.spot, hand.kind); g.world().hold({ id: hand.id, kind: hand.kind, side: hand.spot.side, turn: hand.turn, at, dots: hand.all.map(s => P.at(s, hand.kind)) }); if (follow) g.world().keep(at); }
-  function start() { hand = null; refresh(); g.to('place'); tray(); const f = $('place').querySelector('button'); if (f) f.focus({ preventScroll: true }); page.say('Your things. Pick one up to move it.'); }
+  function start() { hand = roll = from = null; refresh(); g.to('place'); tray(); const f = $('place').querySelector('button'); if (f) f.focus({ preventScroll: true }); page.say('Your things. Pick one up to move it.'); }
   function pick(id) {
     const t = by(id), W = g.world(); if (!t) return; hand = { id, kind: t.kind, turn: t.spot ? t.spot.turn : 0, was: t.spot }; hand.all = all(hand);
     if (!hand.all.length) { hand = null; page.say('There’s no room left for it.'); page.shout('No room left for it'); return; }
@@ -2754,22 +2806,24 @@ module.exports = function placing(g) {
   }
   function over(s) { if (!hand || P.same(s, hand.spot)) return false; const r = hand.spot.room; hand.spot = s; sound.play('tap'); if (r !== s.room) where(); return true; }
   const near = (x, y) => { const i = g.world().near(hand.all.map(s => P.at(s, hand.kind)), x, y); return hand.all[i.i]; };
-  function turn() { const n = { ...hand, turn: (hand.turn + 1) % THINGS[hand.kind].turns }, open = all(n); if (!open.length) return; hand.turn = n.turn; hand.all = open; const s = { ...hand.spot, turn: n.turn }; hand.spot = open.find(p => P.same(p, s)) || open[g.world().nearest(open.map(p => P.at(p, hand.kind)), P.at(hand.spot, hand.kind))]; sound.play('page'); where(); show(); page.say('Turned.'); }
+  function turn() { if (THINGS[hand.kind].turns < 2) return; const n = { ...hand, turn: (hand.turn + 1) % THINGS[hand.kind].turns }, open = all(n); if (!open.length) return; hand.turn = n.turn; hand.all = open; const s = { ...hand.spot, turn: n.turn }; hand.spot = open.find(p => P.same(p, s)) || open[g.world().nearest(open.map(p => P.at(p, hand.kind)), P.at(hand.spot, hand.kind))]; sound.play('page'); where(); show(); page.say('Turned.'); }
   const pins = () => Object.fromEntries(list.filter(t => !t.own && t.spot && t.id !== hand.id).map(t => [t.id, P.pack(t.spot)]));
   function done(v, words) { const { id } = hand; if (v) { save.place(id, v, pins()); sync.soon(); } hand = null; g.world().hold(null); refresh(); tray(id); page.say(words); }
   function put() { const same = hand.was && P.same(hand.was, hand.spot), n = name(hand), r = room(hand.spot.room); sound.play('set'); g.world().land(hand.id); done(same ? null : P.pack(hand.spot), `${n} put down. ${r}.`); }
   function stow() { sound.play('page'); done('box', `${name(hand)} put in the box.`); }
   function undo() { sound.play('tap'); done(null, `${name(hand)} put back.`); }
   return {
-    refresh, any, start, get holding() { return !!hand; }, get list() { return list; }, get hand() { return hand; },
-    again() { const id = hand && hand.id; const f = document.activeElement; refresh(); if (!id || !hand) return tray(id || f && f.dataset.thing); hand.was = by(id).spot; hand.all = all(hand); const i = hand.all.findIndex(s => P.same(s, hand.spot)); if (i < 0) { if (!hand.all.length) return undo(); hand.spot = hand.all[g.world().nearest(hand.all.map(s => P.at(s, hand.kind)), P.at(hand.spot, hand.kind))]; } where(); show(); },
-    tap(x, y) { if (hand) { if (over(near(x, y))) { show(); tell(); } return; } const l = list.filter(t => t.spot), i = g.world().near(l.map(t => P.at(t.spot, t.kind)), x, y); if (i.i >= 0 && i.far < 34) pick(l[i.i].id); },
-    grab: (x, y) => !!hand && g.world().near([P.at(hand.spot, hand.kind)], x, y).far < 38, drag(x, y) { if (hand && over(near(x, y))) { show(); tell(); } },
+    refresh, any, start,
+    take(id, set) { hand = roll = null; from = set; refresh(); g.to('place'); tray(id); pick(id); }, rolls(r, set) { hand = null; roll = r; from = set; refresh(); g.to('place'); rolls(); },
+    get holding() { return !!hand; }, get list() { return list; }, get hand() { return hand; },
+    again() { if (roll) { refresh(); return rolls(); } const id = hand && hand.id; const f = document.activeElement; refresh(); if (!id || !hand) return tray(id || f && f.dataset.thing); hand.was = by(id).spot; hand.all = all(hand); const i = hand.all.findIndex(s => P.same(s, hand.spot)); if (i < 0) { if (!hand.all.length) return undo(); hand.spot = hand.all[g.world().nearest(hand.all.map(s => P.at(s, hand.kind)), P.at(hand.spot, hand.kind))]; } where(); show(); },
+    tap(x, y) { if (roll) { const r = g.world().spot(x, y); if (r) wear(r); return; } if (hand) { if (over(near(x, y))) { show(); tell(); } return; } const l = list.filter(t => t.spot), i = g.world().hit(l.map(here), x, y); if (i.i >= 0 && i.far < 22) pick(l[i.i].id); },
+    grab(x, y) { if (!hand || g.world().hit([{ ...here(hand), turn: hand.turn }], x, y).far > 26) return false; const [a, b] = g.world().onPage(P.at(hand.spot, hand.kind)); off = [x - a, y - b]; return true; }, drag(x, y) { if (hand && over(near(x - off[0], y - off[1]))) { show(); tell(); } },
     key(k) {
       if (k === 'escape') { if (hand) undo(); else return false; return true; } if (!hand) return false; if (DIR[k]) { if (over(P.step(hand.all, hand.spot, hand.kind, DIR[k]))) { show(true); tell(); } return true; }
       if (k === 'r') turn(); else if ((k === 'delete' || k === 'backspace') && hand.was) stow(); else return false; return true;
     },
-    leave() { if (hand) { hand = null; g.world().hold(null); } },
+    leave() { roll = null; if (hand) { hand = null; g.world().hold(null); } },
   };
 };
 });
@@ -2902,7 +2956,7 @@ function parse(raw) {
 }
 const read = raw => parse(raw) || fresh();
 function look(s) {
-  const rooms = {}; for (const k in s.bought) { const [id, l] = k.split(':'); if (l) rooms[id] = Math.max(rooms[id] || 0, count(+l)); }
+  const rooms = {}; for (const k in s.bought) { const [id, l] = k.split(':'); if (l && id !== 'd') rooms[id] = Math.max(rooms[id] || 0, count(+l)); }
   s.clinic = { rooms: sorted(rooms) }; return s;
 }
 const sorted = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
@@ -2934,6 +2988,9 @@ function open(store, now = Date.now) {
     earn(n) { if (n) mine(p => { p.earned += n; }); }, began() { mine(p => { p.fights++; }); }, won() { mine((p, s) => { p.wins++; s.best.level++; }); },
     next(room) { const to = (this.levels[room] || 0) + 1; return to > 3 ? null : { to, cost: ROOMS[room].cost[to - 1] }; },
     buy(room, to) { change(); const n = this.next(room); if (!n || (to && n.to !== to) || money(s) < n.cost) return false; change(s => { s.bought[room + ':' + n.to] = n.cost; }); return true; },
+    get goods() { const n = {}; for (const k in s.bought) if (k.startsWith('d:')) { const id = k.split(':')[1]; n[id] = (n[id] || 0) + 1; } return n; },
+    shop(id, price, most) { change(); const n = (this.goods[id] || 0) + 1; if (n > most || money(s) < price) return 0; change(s => { s.bought[`d:${id}:${n}`] = price; }); return n; },
+    wears: (part, room) => get(part + ':' + room, ''), dress(part, room, id) { last(part + ':' + room, id); },
     get things() { return Object.fromEntries(Object.keys(s.last).filter(k => k.startsWith('at:')).map(k => [k.slice(3), s.last[k]])); },
     place(id, v, rest = {}) { change(s => { for (const k in rest) if (!s.last['at:' + k]) s.last['at:' + k] = { at: 1, v: rest[k] }; const k = 'at:' + id; s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v }; }); },
     get read() { return get('read', null); }, setRead(v) { if (v || get('read', null)) last('read', v); }, get carry() { return get('carry', null); }, setCarry(v) { if (v !== get('carry', null)) last('carry', v || null); },
@@ -3103,7 +3160,7 @@ module.exports = { STORY, FACES };
 def("main.js", function(module, require){
 'use strict';
 const world = require("world/index.js"), player = require("sound/player.js"), openPage = require("ui/page.js"), acting = require("act.js");
-const days = require("day.js"), casesOf = require("learn/cases.js"), sheet = require("ui/question.js"), hands = require("ui/hand.js"), screens = require("ui/screens.js"), shelf = require("ui/library.js"), notes = require("learn/notes.js"), { day: byDay } = require("data/day-rooms.js"), NIGHT = require("data/night-rooms.js"), looking = require("ui/around.js"), placing = require("ui/place.js"), { icon, apple } = require("ui/kit.js");
+const days = require("day.js"), casesOf = require("learn/cases.js"), sheet = require("ui/question.js"), hands = require("ui/hand.js"), screens = require("ui/screens.js"), shelf = require("ui/library.js"), catalog = require("ui/decorate.js"), notes = require("learn/notes.js"), { day: byDay } = require("data/day-rooms.js"), NIGHT = require("data/night-rooms.js"), looking = require("ui/around.js"), placing = require("ui/place.js"), { icon, apple } = require("ui/kit.js");
 const rules = require("rules/fight.js"), nights = require("rules/night.js"), queue = require("learn/queue.js"), bankOf = require("learn/bank.js"), saves = require("save.js"), tonight = require("rules/tonight.js"), server = require("server.js");
 const { heard } = require("data/seasons.js");
 const { DEF } = require("data/instruments.js"), { LESSONS, taught, FOUND } = require("data/lessons.js"), GERM = require("data/germs.js"), MOODS = require("data/moods.js"), ROOMS = require("data/rooms.js"), THINGS = require("data/things.js"), CHARMS = require("data/charms.js"), { unitsOf, gaps } = require("data/regions.js"), { scene: sceneOf } = require("data/scenes.js"), { STORY, FACES } = require("data/story.js"), { HEALED } = require("world/looks.js");
@@ -3273,7 +3330,7 @@ module.exports = function open(root, engine, url) {
   const pool = () => Object.keys(DEF).filter(id => DEF[id][0].first || save.has('tool:' + id));
   let shown = '';
   const looks = () => JSON.stringify([save.tonight, save.money, save.level, save.levels, save.fights, save.day, save.chair, save.read, save.carry, save.things, Object.keys(THINGS).map(k => save.far('thanks:' + k))]);
-  function refresh() { if (closed || shown === looks()) return; ({ title: lobby, home: () => home(true), place: () => { shown = looks(); W.showRooms(save.levels, day.floor(), true); things.again(); }, waiting, rooms: () => rooms() }[phase] || (() => {}))(); }
+  function refresh() { if (closed || shown === looks()) return; ({ title: lobby, home: () => home(true), place: () => { shown = looks(); W.showRooms(save.levels, day.floor(), true); things.again(); }, waiting, rooms: () => rooms(), decor: () => decor() }[phase] || (() => {}))(); }
   function lobby() {
     stand(); W.wide(false);
     const ask = sound.here && !save.asked ? hear : null, onBack = () => { if (phase !== 'title') return; sound.play('tap'); home(true); };      // ask: once, on the first button that starts something
@@ -3300,6 +3357,7 @@ module.exports = function open(root, engine, url) {
   function stand() {
     const came = !inside, back = phase !== 'load', first = !W.here('people'); n = S = e = cur = now = later = ready = null; number = save.fights > 10 ? 0 : save.fights; day.look(); shown = looks(); $('hud').hidden = $('play').hidden = true; page.quiet();
     if (came) W.scene('practice'); W.showRooms(save.levels, day.floor(), !came); things.leave(); things.refresh(); inside = true; if (came) { sound.start(); sound.air('practice', outside); sound.song(W.sky.part); if (back) sound.play('door', 0, .2); }
+    if (Object.keys(save.goods).length && !W.here('decor')) W.decor().then(() => { if (closed) return; things.refresh(); $('look-pot').hidden = !things.any(); }).catch(() => { /* the next time by day asks again */ });
     if (first) W.people().then(() => { if (closed) return; if (phase === 'waiting') waiting(); $('look-pot').hidden = !things.any(); }).catch(() => { /* the next time by day asks again */ });
   }
   const DAYTIME = { morning: 'day', evening: 'evening', night: 'night' };
@@ -3319,9 +3377,18 @@ module.exports = function open(root, engine, url) {
     screens.waiting(page, who, { onCall: id => { if (phase !== 'waiting') return; sound.play('door'); day.call(id); }, onCarry: () => { if (phase !== 'waiting') return; sound.play('page'); day.carry(); }, onMore: () => { if (phase !== 'waiting') return; sound.play('door'); day.more(); waiting(); }, onBack: home0 }); setPhase('waiting');
   }
   function rooms(at) {
-    stand(); W.wide(false); screens.rooms(page, W.room, save, { at, text: save.has('seen:room') ? '' : LESSONS.room.text, onBuild: build, onErase: () => { save.erase(); sync.soon(); inside = false; home(); }, onBack: home0 }); save.mark('seen:room'); setPhase('rooms');
+    stand(); W.wide(false); screens.rooms(page, W.room, save, { at, text: save.has('seen:room') ? '' : LESSONS.room.text, onBuild: build, onErase: () => { save.erase(); sync.soon(); inside = false; home(); }, onDecor: () => { if (phase !== 'rooms') return; sound.play('page'); decor(); }, onBack: home0 }); save.mark('seen:room'); setPhase('rooms');
   }
-  const things = placing({ page, save, sync, sound, world: () => W, phase: () => phase, to: setPhase, leave: () => { W.rest(); home(true); $('look-pot').focus({ preventScroll: true }); } });
+  let open1 = 'harbor', sets = null;
+  function decor(at = open1) {
+    open1 = at; stand(); W.wide(false); const show = lost => { catalog.shop(page, sets, { save, lost, still: k => W.still(k, 0, { amb: .5 }), text: sets && !save.has('seen:decor') ? LESSONS.decor.text : '', at: open1, onSet: k => { sound.play('page'); open1 = k; }, onBuy: buy, onRooms: () => { if (phase !== 'decor') return; sound.play('page'); rooms(); }, onBack: home0 }); if (sets) save.mark('seen:decor'); setPhase('decor'); };
+    show(); if (!sets) W.decor().then(s => { sets = s; if (!closed && phase === 'decor') show(); }, () => { if (!closed && phase === 'decor') show(true); });
+  }
+  function buy(set, { id, name, price, most, part }) {
+    if (phase !== 'decor') return; const roll = part !== 'things', had = save.goods[id], n = roll && had ? 1 : save.shop(id, price, most); if (!n) return decor(); sound.play(roll && had ? 'page' : 'spend'); if (!roll || !had) sync.soon();
+    if (roll) things.rolls({ part, id, name }, set); else things.take(`${id}:${n}`, set); view.show();
+  }
+  const things = placing({ page, save, sync, sound, world: () => W, phase: () => phase, to: setPhase, leave: from => { W.rest(); if (from) return decor(from); home(true); $('look-pot').focus({ preventScroll: true }); }, shop: from => { W.rest(); decor(from || undefined); } });
   $('look-pot').onclick = () => { if (phase !== 'home') return; sound.start(); sound.play('tap'); things.start(); view.show(); };
   const view = looking($('view'), { hand: things, buttons: ['closer', 'further', 'house'].map(k => $('look-' + k)), onButton: () => { sound.start(); sound.play('tap'); }, on: () => phase === 'home' || phase === 'place', world: () => W, onTap: (x, y) => { if (phase === 'place') { things.tap(x, y); return view.show(); } const at = W.spot(x, y); if (!at) return; sound.play('tap'); if ((at === 'wait' || at === 'op') && day.list()) waiting(); else if (at === 'library' && save.levels.library && shelves().length) library(home0, true); else rooms(at); } });
   const day = days({ engine, page, save, sync, sound, world: () => W, context: () => ({ ...context(), cases: casesOf.cases(engine.cases, bank, pictures) }), record: put, phase: () => phase, to: setPhase, lesson, home: waiting, things: () => things.refresh() });
@@ -3359,7 +3426,7 @@ module.exports = function open(root, engine, url) {
     const t = ev.target, mine = page.el.contains(t) || t === document.body || t === document.documentElement; if (!mine || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
     if (ev.key === 'Tab') return trap(ev); if (ev.repeat && !(phase === 'place' && things.holding && /^Arrow/.test(ev.key))) return;
     const k = ev.key.toLowerCase(), d = +k, on = phase === 'question' ? now : phase === 'chart' ? day.sheet : null; let used = true;
-    if (phase === 'place' && things.key(k)) view.show(); else if (k === 'escape') { if (['waiting', 'rooms', 'title', 'library'].includes(phase)) home0(); else if (phase === 'place') { sound.play('tap'); W.rest(); home(true); } else leave(); } else if ((phase === 'home' || phase === 'place') && view.key(k)) { /* looked around */ }
+    if (phase === 'place' && things.key(k)) view.show(); else if (k === 'escape') { if (['waiting', 'rooms', 'decor', 'title', 'library'].includes(phase)) home0(); else if (phase === 'place') { sound.play('tap'); W.rest(); home(true); } else leave(); } else if ((phase === 'home' || phase === 'place') && view.key(k)) { /* looked around */ }
     else if (on && d >= 1 && d <= 5) on.pick(d - 1); else if (on && k === 's') on.lock(true); else if (on && k === 'n') on.lock(false); else if (phase === 'chart' && k === 'b') on.box();
     else if (phase === 'play' && d >= 1 && d <= 9) { if (S.choose) takeOne(d - 1); else playCard(d - 1); } else if (phase === 'play' && k === 'e') endTurn();
     else if (['play', 'question'].includes(phase) && /^arrow(left|right)$/.test(k) && page.up().length > 1) point(k === 'arrowleft' ? -1 : 1);

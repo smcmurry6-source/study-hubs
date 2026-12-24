@@ -8,7 +8,7 @@
              move  [frames, how many a second]
              lamp  [height, how far, how bright, color, halo]
    paper, floor: [id, name, price, colors, pattern]. A wallpaper's colors are the paper's and its pattern's; a floor's are the first and second tile's. Each is a
-     ramp in tools/pocket/bake/mats.js, and the pattern is one of the shader's (world/engine.js) */
+     ramp in tools/pocket/bake/mats.js, and the pattern is one of tools/pocket/bake/decorpaper.py's */
 'use strict';
 const warm = [1.4, 1.02, .62], gold = [1.5, 1.05, .5], fire = [1.6, .85, .4], cool = [.7, 1.05, 1.5], sea = [.6, 1.2, 1.4], pale = [1.15, 1.1, 1];
 module.exports = {
@@ -27,11 +27,11 @@ module.exports = {
   clockwork: { name: 'Clockwork', things: [
     ['grandfather', 'Grandfather clock', 850, 'f', 2, 1, 1, { back: 1, move: [4, 4] }], ['geartable', 'Gear table', 380, 'f', 2, 2, 1], ['rivet', 'Riveted armchair', 520, 'f', 2, 2, 2, { back: 1 }], ['musicbox', 'Music box', 300, 'f', 1, 1, 1, { move: [4, 3] }],
     ['pipelamp', 'Pipe lamp', 260, 'f', 1, 1, 2, { lamp: [16, 58, .6, warm, .16] }], ['robot', 'Wind-up robot', 600, 'f', 1, 1, 1, { move: [4, 3] }], ['cuckoo', 'Cuckoo clock', 280, 'w', 1, 1, 1, { move: [4, 2] }], ['gears', 'Turning gears', 450, 'w', 2, 2, 1, { move: [4, 5] }],
-    ['gauges', 'Pressure gauges', 160, 'w', 2, 1, 1], ['clockrug', 'Clock rug', 220, 'r', 3, 3, 1]], paper: ['cogs', 'Brass cogs', 260, [6, 7], 4], floor: ['copper', 'Copper plates', 340, [30, 33], 14] },
+    ['gauges', 'Pressure gauges', 160, 'w', 2, 1, 1], ['clockrug', 'Clock rug', 220, 'r', 3, 3, 1]], paper: ['cogs', 'Brass cogs', 260, [6, 7], 4], floor: ['copper', 'Copper plates', 340, [43, 33], 14] },
   observatory: { name: 'Observatory', things: [
     ['telescope', 'Telescope', 1000, 'f', 2, 2, 1, { back: 1 }], ['moon', 'Moon globe', 350, 'f', 1, 1, 1, { lamp: [13, 54, .55, pale, .2] }], ['orrery', 'Orrery', 1100, 'f', 2, 2, 1, { move: [8, 3], lamp: [15, 46, .5, gold, .16] }], ['daybed', 'Stargazer’s daybed', 640, 'f', 4, 2, 1, { back: 1 }],
     ['charts', 'Books and charts', 70, 'f', 1, 1, 3], ['starlamp', 'Star lamp', 280, 'f', 1, 1, 2, { lamp: [19, 62, .6, gold, .2] }], ['starchart', 'Star chart', 320, 'w', 3, 2, 1, { lamp: [12, 26, .25, cool, .06] }], ['comet', 'Brass comet', 190, 'w', 2, 1, 1],
-    ['phases', 'Phases of the moon', 170, 'w', 3, 1, 1], ['skyrug', 'Night-sky rug', 260, 'r', 3, 3, 1]], paper: ['stars', 'Constellations', 280, [63, 30], 5], floor: ['midnight', 'Midnight boards', 320, [56, 34], 11] },
+    ['phases', 'Phases of the moon', 170, 'w', 3, 1, 1], ['skyrug', 'Night-sky rug', 260, 'r', 3, 3, 1]], paper: ['stars', 'Constellations', 280, [63, 30], 5], floor: ['midnight', 'Midnight boards', 320, [63, 56], 11] },
   carnival: { name: 'Carnival', things: [
     ['horse', 'Carousel horse', 1000, 'f', 2, 1, 1, { back: 1, move: [6, 4] }], ['popcorn', 'Popcorn cart', 750, 'f', 2, 2, 1, { back: 1, lamp: [18, 52, .55, gold, .16] }], ['bigtop', 'Reading tent', 880, 'f', 3, 3, 1, { back: 1, lamp: [8, 34, .4, warm, .06] }], ['drum', 'Drum stool', 90, 'f', 1, 1, 4],
     ['striker', 'High striker', 480, 'f', 1, 1, 1, { back: 1 }], ['balloons', 'Balloons', 80, 'f', 1, 1, 3, { move: [4, 1.6] }], ['masks', 'Paper masks', 120, 'w', 2, 1, 1], ['marquee', 'Marquee star', 300, 'w', 2, 2, 1, { move: [2, 2], lamp: [11, 46, .5, gold, .2] }],

@@ -11,7 +11,7 @@ const HELP = [
   ['Don’t dawdle.', 'After seven turns the germs get angrier every turn.'],
   ['By day, patients come in.', 'Read the box, answer all their questions, then go over them together. $25 for each one right, and $60 more when most of them are.'],
   ['Look around your practice.', 'Drag to move. Pinch, scroll or tap + and − to come closer or see all the way to the harbor. Tap a room to open it. It has the same season and time of day as you do.'],
-  ['Put things where you like.', 'The button with the plant lists what your patients left you. Tap one to pick it up, drag it or tap a square, turn it, and put it down.'],
+  ['Put things where you like.', 'The button with the plant lists what’s yours. Build has a catalog of 120 more. Tap one to pick it up, drag it or tap a square, turn it, and put it down.'],
   ['Every room can be made better,', 'twice. Tap Build to see what each one does.'],
 ];
 const SHELL = `
