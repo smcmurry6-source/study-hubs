@@ -76,7 +76,7 @@ exports.thanks={letter:[[0]],drawing:[[1]],plant:[[2]]};
 exports.kid0=folk(0);exports.kid1=folk(1);
 
 /* what can't be bought (src/boards/pocket/data/things.js): the Red Complex's flag, a friend in clay, and one thing for each season */
-exports.keep={flag:[[0]],pal:[[1]],winter:[[2]],spring:[[3]],summer:[[4]],fall:[[5]],molar:[[6]],diploma:[[7]],jar:[[8]],crystal:[[9]]};
+exports.keep={flag:[[0]],pal:[[1]],winter:[[2]],spring:[[3]],summer:[[4]],fall:[[5]],molar:[[6]],diploma:[[7]],jar:[[8]],crystal:[[9]],buoy:[[10]]};
 /* what the milestones earn, on a shelf (src/boards/pocket/data/milestones.js names them in this order), and the notice board in the front yard */
 exports.award=Object.fromEntries(['lantern','book','anchor','peak','boat','flower','chart','heart','key','brush','candy','paw','hat','glass','pin','cap'].map((k,i)=>[k,[[i]]]));exports.notice={board:[[16]]};
 /* Floss, out of the basket. Sitting: the tail goes, and the last one is a slow blink */
@@ -114,4 +114,6 @@ exports.fourthcanal={ gidle:seq(6,k=>G({...fc,t:k*TAU,sq:.05*Math.sin(k*TAU),lx:
 exports.lodger={ ...calm(lo,6), wind:some(lo,[{t:1,sq:.12,lean:.08,al:.4,ar:.3},{t:1.7,sq:.06,lean:.18,al:1,ar:.5,mo:.5,br:.45},{t:2.2,sq:.02,lean:.22,al:1.25,ar:.6,mo:.8,br:.5}]), slam:some({...lo,br:.5,lid:.2},[{t:2.7,sq:-.06,lean:-.16,al:.8,ar:.4,mo:1},{t:3.1,sq:.26,lean:-.26,al:.1,ar:.2,mo:.8},{t:3.7,sq:.12,lean:-.12,mo:.3}]),
  keys:seq(4,k=>G({...lo,t:k*TAU,sq:.06*Math.sin(k*TAU*2),lean:.1*Math.sin(k*TAU),ar:.95+.18*Math.cos(k*TAU*2),al:.1,mo:.55,br:.5,lid:.25})), spit:some({...lo,br:.45,lid:.35},[{t:1.6,sq:.06,mo:.7,lean:-.08},{t:2.6,sq:-.02,mo:.25,lean:-.04}]), puff:some(lo,[{t:1,sq:-.04,mo:.02,puff:.03},{t:1.6,sq:-.08,mo:.02,puff:.07,lean:.06}]),
  hard:some({...lo,lid:.7},[{t:1,sq:.1,x:.4,mo:.3},{t:1.8,sq:.16,x:.8,mo:.5,lid:.9},{t:2.6,sq:.1,x:1,mo:.05,lid:.6}]), down:some({...lo,w:.5},[{t:1,sq:.2,lean:.1,mo:.7,lid:.3,br:-.3,ar:.5},{t:2,sq:.4,x:.6,lid:.8,mo:.3,br:-.3},{t:3,sq:.5,x:1,lid:1,mo:.1,br:-.2},{t:3.6,sq:.44,x:1,lid:.45,mo:.1,br:.3,w:0},{t:4.4,sq:-.1,x:.2,lid:.15,mo:.8,br:.5,al:.5,ar:.7,w:0}]), ...hits(lo) };
-exports.wispling=tiny({});exports.faecling=tiny({lid:.3});exports.rowling=tiny({x:.1});exports.canalling=tiny({x:0});exports.lodgling=tiny({lid:.2});exports.palW=pal();exports.palE=pal();exports.palO=pal();
+exports.wispling=tiny({});exports.faecling=tiny({lid:.3});exports.rowling=tiny({x:.1});exports.canalling=tiny({x:1});exports.lodgling=tiny({lid:.2});exports.palW=pal();exports.palE=pal();exports.palO=pal();
+/* Captain Juno: calm, talking, lost, sorry, pointing, glad, laughing, short with you, looking away */
+exports.captain=[[0,.1,0,-.3,0,0,0,.42],[.7,.1,0,-.3,0,.03,0,.38],[.2,-.8,0,.3,.6,-.05,0,.1],[.3,-1,0,-.3,-.5,-.04,0,.45],[.5,.2,0,-.7,.3,.05,1,.3],[0,1,0,-.3,.1,.05,0,.2],[1,1,1,0,0,-.07,0,0],[.2,-.6,0,-.4,0,.02,1,.55],[0,-.3,0,1,-.1,-.06,0,.5]];

@@ -38,6 +38,16 @@ const en=(name,def,o)=>({...e(name,def,o),src:['enamel.glsl']});
 J.eground=en('eground','GROUND',{w:760,h:200,ox:380,oy:76});J.efar=en('efar','FAR',{w:640,h:220,ox:320,oy:200,pitch:.08,near:420,z0:-260,z1:80});J.eceil=en('eceil','CEIL',{w:700,h:130,ox:350,oy:44,pitch:-.12});J.efore=en('efore','FORE',{w:760,h:130,ox:380,oy:90,pitch:.1});
 J.egarland={...J.garland,name:'egarland',src:['enamel.glsl'],def:'#define GARLAND'};J.emappic={...J.mappic,name:'emappic',src:['enamel.glsl'],def:'#define MAP',oy:50};
 for(let i=0;i<4;i++)J['evillage'+i]=en('evillage'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
+/* The Canals' own layers (canals.glsl), and what floats there */
+const ca=(name,def,o)=>({...e(name,def,o),src:['canals.glsl']});
+J.cground=ca('cground','GROUND',{w:760,h:200,ox:380,oy:76});J.cfar=ca('cfar','FAR',{w:640,h:220,ox:320,oy:200,pitch:.08,near:420,z0:-260,z1:80});J.cceil=ca('cceil','CEIL',{w:700,h:158,ox:350,oy:44,pitch:-.12});J.cfore=ca('cfore','FORE',{w:760,h:130,ox:380,oy:90,pitch:.1});
+J.cgarland={...J.garland,name:'cgarland',src:['canals.glsl'],def:'#define GARLAND',h:48};J.cmappic={...J.mappic,name:'cmappic',src:['canals.glsl'],def:'#define MAP',oy:50};
+for(let i=0;i<4;i++)J['cvillage'+i]=ca('cvillage'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
+for(const [i,k,w,h,ox,oy,yaw] of[[27,'rowers',140,74,70,60,.25],[28,'hopeful3',96,84,54,72,.3],[29,'box3',112,76,56,60,.3],[30,'troll',124,108,66,94,.3],[31,'swan',124,100,62,84,.35]])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w,h,ox,oy,yaw,pitch:.2,frames:F.quiet};
+for(const [i,k] of[[32,'canA'],[33,'canB']])J[k]={...J.gumA,name:k,def:'#define WHO '+i};
+J.captain={name:'captain',src:['cast.glsl'],def:'#define WHO 2',w:88,h:92,ox:44,oy:52,yaw:-.28,pitch:.08,frames:F.captain};
+J.gondola={name:'gondola',src:['canals.glsl'],def:'#define GONDOLA',w:130,h:60,ox:65,oy:44,yaw:.2,pitch:.2,frames:F.raft};
+J.crew={name:'crew',src:['canals.glsl'],def:'#define BOAT',w:240,h:80,ox:120,oy:40,yaw:0,pitch:.2,near:260,frames:F.raft};J.crewb={name:'crewb',src:['canals.glsl'],def:'#define BOAT\n#define BACK',w:240,h:150,ox:120,oy:126,yaw:0,pitch:.2,near:260,frames:F.raft};
 for(const k of['op','wait','steri','xray','pharm','opL','waitL','steriL','xrayL','pharmL','surg','libr','hygi','opr2','dlab','kidr','brkr','terr','gard','plot','wreck'])J[k]=t3[k];
 const f=(name,def,o)=>({name,def:'#define '+def,src:['clinic.glsl'],yaw:Math.PI/4,pitch:Math.PI/6,near:100,step:.8,neps:.6,aos:.55,...o});
 for(const k of['folk0','folk1','folk2'])J[k]=f(k,'FOLK',{w:42,h:44,ox:21,oy:36,...flat(F[k])});for(const k of['kid0','kid1'])J[k]=f(k,'FOLK\n#define KID',{w:36,h:38,ox:18,oy:30,...flat(F[k])});J.thanks=f('thanks','THANKS',{w:30,h:30,ox:15,oy:22,...flat(F.thanks)});J.keep=f('keep','KEEP',{w:34,h:36,ox:17,oy:27,...flat(F.keep)});J.award=f('award','AWARD',{w:34,h:36,ox:17,oy:27,...flat(F.award)});J.notice=f('notice','AWARD',{w:48,h:52,ox:24,oy:43,...flat(F.notice)});J.floss=f('floss','FLOSS',{w:36,h:38,ox:18,oy:29,...flat(F.floss)});J.cat=f('cat','CAT',{w:30,h:24,ox:15,oy:14,frames:F.cat});J.tims={...f('tims','SMALL .5',{w:52,h:48,ox:26,oy:40,...flat(F.tims)}),src:['timmy.glsl']};

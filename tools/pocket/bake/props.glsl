@@ -52,11 +52,11 @@ void model(vec3 p){float t=P[0],br=sin(t)*.6;
   // a cup of something hot, and the wand stuck in the ground with her bag on it
   vec3 c=vec3(-9,25.+br*.6,13);A(cap(p,vec3(-3,30,4),c+vec3(2,-1,-1),2.7),TEAL,-.04);A(sph(p-c-vec3(1.6,-.6,-1),2.7),SKIN1,.05);A(cylY(p-c-vec3(-1.6,1.4,0),3.2,3.),CORAL,.1);A(cylY(p-c-vec3(-1.6,4.,0),2.5,.6),WOODD);A(cap(p,vec3(12,30,4),vec3(16,20,8),2.7),TEAL,.02);A(sph(p-vec3(16,19.4,8.4),2.7),SKIN1,.05);
   vec3 w=p-vec3(30,0,4);w.xy=rot(-.1)*w.xy;A(cap(w,vec3(0,-1,0),vec3(0,36,0),1.),CREAM,.05);float st=1e3;for(float i=0.;i<5.;i++){float a=i*1.2566+1.5708;st=min(st,cone(w-vec3(0,40,0),vec3(0),vec3(cos(a)*7.,sin(a)*7.,0),2.8,.6));}A(st,AMBERG,.4,.95);A(ell(w-vec3(3.4,21,2),vec3(5.,6.5,3.6)),CREAM,.05+.08*sin(w.x*2.));A(max(abs(length(w.xy-vec2(1.6,28.))-3.6)-.6,abs(w.z-1.)-.7),ROPE);}
-#elif WHO==4||WHO==21
+#elif WHO==4||WHO==21||WHO==28
 void model(vec3 p){float t=P[0],br=sin(t)*.9;vec3 q=p;q.y/=1.+br*.012;
   // a small round germ dressed for an interview
   float b=smin(ell(q-vec3(0,15,0),vec3(16.5,15.5,14)),ell(q-vec3(0,29,0),vec3(12.,12.,11)),9.);b=smax(b,-(p.y+.2),2.);for(float i=0.;i<7.;i++){float a=i*.9+.4;b=smin(b,sph(q-vec3(cos(a)*13.,13.+9.*sin(i*2.1),sin(a)*11.-2.),3.4),4.);}A(b,GLASS,.05+.1*(n3(p*.3)-.5));
-  A(smax(ell(q-vec3(-1,13,5),vec3(11.4,11.6,10.6)),-(p.y-1.),1.),PAPER,.05);for(float i=-1.;i<2.;i+=2.)A(ell(p-vec3(i*7.,1.8,6),vec3(5.,2.6,6.)),WOODD,.15);
+  A(smax(ell(q-vec3(-1,13,5),vec3(11.4,11.6,10.6)+(WHO==28?vec3(5.4,2.,4.):vec3(0))),-(p.y-1.),1.),PAPER,WHO==28?(mod(q.y+40.,5.)<2.5?-.62:.08):.05);for(float i=-1.;i<2.;i+=2.)A(ell(p-vec3(i*7.,1.8,6),vec3(5.,2.6,6.)),WOODD,.15);
   // a tie, somewhat straight
   A(ell(q-vec3(-1.4,23.4,12.),vec3(2.3,2.,1.6)),CORAL,.12);vec3 ti=q-vec3(-1.8,15.6,14.6);ti.xy=rot(.12+.05*sin(t))*ti.xy;A(max(max(abs(ti.x)-1.4-(6.6-ti.y)*.17,abs(ti.y)-6.4),max(abs(ti.z)-1.,(-ti.y-4.2+abs(ti.x))*.7))-.4,CORAL,mod(ti.y+ti.x*.8+20.,4.)<1.4?-.28:.05);
   // hopeful eyes behind round glasses, a small worried mouth, his hair parted and wet down
@@ -71,8 +71,13 @@ void model(vec3 p){float t=P[0],br=sin(t)*.9;vec3 q=p;q.y/=1.+br*.012;
   ch=3.4;A(max(ell(h-vec3(0,8.,0),vec3(14.4,11.,13.6)),-(h.y-8.4)),BRASS,.05+(abs(h.x)<1.6?.14:0.));A(cylY(h-vec3(0,8.4,2.),16.2,.8)-.5,BRASS,-.05);
   vec3 pk=p-vec3(-31,20,12);pk.xy=rot(.16)*pk.xy;A(cap(pk,vec3(0,-20,0),vec3(0,16,0),1.5),WOOD,.1*sin(pk.y));A(max(abs(length(pk.xy-vec2(0,-28))-11.)-1.6+abs(pk.x)*.09,max(-pk.y-22.,abs(pk.z)-1.6)),STEEL,.1);A(sph(p-vec3(-28,21,12),3.5),GLASS,.14);
 #endif
+#if WHO==28
+  // he has the hat. He's been told there's also a boat
+  vec3 st=h-vec3(0,9.6,-1.);st.xy=rot(-.1)*st.xy;A(cylY(st,17.6,.8)-.5,CREAM,.02+.12*sin(length(st.xz)*2.2));A(cylY(st-vec3(0,4.4,0),10.4,3.8)-.6,CREAM,.05+.1*sin(st.y*2.6));A(cylY(st-vec3(0,2.4,0),11.2,1.5),CORAL);A(cone(st,vec3(8.,2,-6),vec3(17,-3,-8),2.,3.),CORAL,.06);A(cone(st,vec3(8.,2,-6),vec3(14,-7,-8),2.,2.6),CORAL,-.04);ch=2.6;
+  vec3 oa=p-vec3(-30,20,11);oa.xy=rot(.1)*oa.xy;A(cap(oa,vec3(0,-20,0),vec3(0,28,0),1.6),WOOD,.1);A(rbox(oa-vec3(0,33,0),vec3(5.4,10,1.5),1.2),WOOD,.1+(abs(oa.x)<.7?-.2:0.));A(sph(p-vec3(-28.6,20,11),3.6),GLASS,.14);A(ell(p-vec3(6,.2,16),vec3(26,1.,12)),GLASS,.1);
+#endif
   A(cylY(h-vec3(1,15.+ch,0),3.6,.8),BRASS,.05);A(cylY(h-vec3(1,18.+ch,0),1.7,3.),WHITE);A(cone(h,vec3(1,22.4+ch,0),vec3(1.+sin(t)*.8,26.6+ch,0),1.8,.4),AMBERG,.4,1.);}
-#elif WHO==5||WHO==22
+#elif WHO==5||WHO==22||WHO==29
 void model(vec3 p){float t=P[0],ra=max(0.,sin(t))*.05;
   // an old chest, half sunk in the moss, humming. The lock does the talking
   vec3 q=p;q.xy=rot(-.05)*q.xy;vec3 b=q-vec3(0,12,0);float bx=rbox(b,vec3(27,12.5,16),2.);A(bx,WOOD,(mod(b.y+30.,6.)<.9?-.3:0.)+.12*(n3(vec3(b.x*.12,b.y*.8,b.z*.12))-.5));
@@ -84,7 +89,13 @@ void model(vec3 p){float t=P[0],ra=max(0.,sin(t))*.05;
   vec3 k=q-vec3(-1.,18.-ra*20.,20.4);A(max(abs(length(k.xy-vec2(0,8.))-5.6)-1.5,max(abs(k.z)-1.6,-(k.y-7.))),STEEL,.05);A(rbox(k,vec3(9.4,8.6,3.4),3.),BRASS,.12);A(torZ(k-vec3(0,0,3.4),0.1,.1),BRASS);
   for(float i=-1.;i<2.;i+=2.){vec3 e=k-vec3(i*4.2,2.6,3.6);A(sph(e,2.7),EYEW,.1);A(sph(e-vec3(-.7,.1+.5*sin(t),1.8),1.3),INK,-.3);A(cap(k,vec3(i*7.,7.-.4*sin(t),5.6),vec3(i*1.8,5.2,6.2),.9),WOODD,-.1);}
   A(min(sph(k-vec3(0,-2.6,3.),1.9),cone(k,vec3(0,-3,3.6),vec3(0,-6.4,3.6),1.1,1.9)),INK,-.35);
-#if WHO==22
+#if WHO==29
+  // the same chest again. It has been all the way round by water, and it has picked some things up
+  float wt=max(length((p.xz-vec2(0,4))/vec2(44,28))-1.,0.)*28.;A(max(wt,abs(p.y-3.6-.7*sin(p.x*.22+t)-.6*sin(p.z*.4-t))-1.1)*.7,GLASS,.02+.22*step(.7,sin(length((p.xz-vec2(0,4))*vec2(1,1.5))*.5-t)));for(float i=0.;i<7.;i++){vec3 s=q-vec3(-24.+i*8.+3.*h11(i),8.+9.*h11(i+3.),16.4);if(abs(s.x)<4.&&abs(q.x+1.)<9.)continue;A(max(cone(s,vec3(0,0,-1),vec3(0,0,2.4),2.8,1.3),-(length(s.xy)-.8)),BONE,.05);}
+  A((ell(p-vec3(16,28,4),vec3(13,2.2,12))-1.4*n3(p*.5))*.6,MOSS,.2*(n3(p*.6)-.5));for(float i=0.;i<4.;i++)A(cone(p,vec3(8.+i*5.,27,16.5),vec3(7.+i*5.6,14.-6.*h11(i),19.),1.9,.8),MOSS,.05);
+  // a crab, who was here first
+  vec3 cb=p-vec3(-15.+1.6*sin(t),32.4,4);A(ell(cb,vec3(6.4,3.6,4.6)),CORAL,.1);for(float i=-1.;i<2.;i+=2.){A(cap(cb,vec3(i*2.,3,3),vec3(i*2.4,6.4,3.4),.6),CORAL);A(sph(cb-vec3(i*2.4,7.2,3.6),1.5),EYEW,.2);A(sph(cb-vec3(i*2.4-.4,7.2,4.6),.8),INK);A(cap(cb,vec3(i*5.,1,2),vec3(i*9.4,4.+sin(t+i),4),1.1),CORAL);A(max(sph(cb-vec3(i*10.,6.2+sin(t+i),4.),3.),-(abs(cb.x-i*10.)-.8+max(0.,6.6+sin(t+i)-cb.y)*3.)),CORAL,.16);}
+#elif WHO==22
   // the same chest, further up and frozen in to the hinges; somebody has had a go at the ice
   float ic=rock((p-vec3(4,4,2))*vec3(.62,1.15,.9),25.,3.);ic=smin(ic*.9,ell(p-vec3(14,5,8),vec3(24,11,18)),5.);A(max(ic,-(p.y+.5)),GLASS,.06+.1*(n3(p*.2)-.5)-(abs(n3(p*.11)-.5)<.025?.25:0.),.12);float sn=max(min(ld,bx)-2.6-1.6*n3(p*.3),-(p.y-34.+abs(p.x+4.)*.12-3.*n3(p*.2)));A(sn*.6,SNOW,.08);
   for(float i=0.;i<6.;i++){float x=-23.+i*9.+2.*h11(i);A(cone(p,vec3(x,25,18.),vec3(x,18.-9.*h11(i+4.),18.6),1.8,.3),GLASS,.24,.15);}
@@ -180,4 +191,52 @@ void model(vec3 p){float t=P[0],br=sin(t)*.7;
   // the cage, wide open, and a small stove with a kettle for the long afternoon
   vec3 g=p-vec3(27,14,-8);float an=atan(g.z,g.x),rr=length(g.xz);float dome=abs(max(length(vec2(rr,max(g.y-6.,0.)))-12.,-g.y-13.))-.7;A(max(dome,max(abs(sin(an*6.))*rr*.16-.8,-(max(abs(an-1.2)-.5,abs(g.y+2.)-8.))))*.7,BRASS,.05);A(cylY(g-vec3(0,-13,0),13.,1.2),BRASS,-.1);A(torY(g-vec3(0,6,0),12.,.8),BRASS,.05);A(torZ(g-vec3(0,20.5,0),2.6,.8),BRASS,.1);
   vec3 v=p-vec3(33,0,12);A(cylY(v-vec3(0,5,0),6.,5.),INK,.3);A(max(max(abs(v.x)-3.,abs(v.y-5.)-2.),abs(v.z-5.6)-1.),AMBERG,.4,1.);A(ell(v-vec3(0,13,0),vec3(5.,4.,5.)),CORAL,.05);A(cone(v,vec3(-4,13,0),vec3(-9,16,0),1.5,.8),CORAL,.05);A(sph(v-vec3(0,17.4,0),1.2),INK,.2);}
+#elif WHO==27
+// two papillae in one gondola, rowing, and facing each other to do it
+void rower(vec3 p,float s,float t,float say){
+  float ph=sin(t+(s<0.?0.:1.57));vec3 q=p;q.xy=rot(s*.16*ph)*q.xy;float hh=30.;float b=cone(q,vec3(0,5,0),vec3(0,hh,0),10.4,3.8);b=smin(b,ell(q-vec3(0,4,0),vec3(11.6,5.6,10.)),4.);b=smax(b,-(q.y+.4),1.5);A(b,s<0.?PINK:GUM,.1);A(max(b-1.3,max(-(q.y-1.),q.y-14.)),WHITE,mod(q.y+20.,4.6)<2.3?-.6:.05);A(torY(q-vec3(0,14.4,0),9.,2.),s<0.?CORAL:TEAL,.05);A(cap(q,vec3(4.*s,14,9),vec3(6.*s,8,11),1.8),s<0.?CORAL:TEAL,-.05);
+  for(float i=-1.;i<2.;i+=2.){vec3 e=q-vec3(-s*2.6+i*3.4,20.6,7.);A(sph(e,3.),EYEW,.12);A(sph(e-vec3(-s*1.3,.2,1.9),1.4),INK,-.3);A(sph(e-vec3(-s*1.3-.6,1.1,2.7),.6),WHITE,.6,.3);A(cap(q,vec3(-s*2.6+i*6.,25.4-(i*s<0.?1.4:0.)*say,7.4),vec3(-s*2.6+i*1.6,24.4-(i*s<0.?1.8:.4),9.),.8),MOUTH,-.1);}A(ell(q-vec3(-s*2.6,16.2,8.6),vec3(2.2,.6+1.6*say,1.6)),MOUTH,-.25);
+  vec3 st=q-vec3(0,hh+2.,0);A(cylY(st,9.6,.6)-.4,CREAM,.02+.1*sin(length(st.xz)*2.4));A(cylY(st-vec3(0,2.8,0),5.6,2.4)-.4,CREAM,.08);A(cylY(st-vec3(0,1.6,0),6.2,1.),s<0.?CORAL:TEAL);
+  vec3 ha=vec3(-s*(11.+3.*ph),14.-2.*ph,11.);A(cap(q,vec3(-s*7.,13,4),ha,2.3),WHITE,-.1);A(sph(q-ha,2.8),s<0.?PINK:GUM,.1);A(cap(q,vec3(s*7.,13,4),ha+vec3(s*3.4,4.,0),2.3),WHITE,-.16);vec3 o=q-ha;o.xy=rot(s*(.55+.3*ph))*o.xy;A(cap(o,vec3(0,14,1),vec3(0,-20,1),1.2),WOOD,.08);A(rbox(o-vec3(0,-25,1),vec3(3.6,7.4,1.),.8),WOOD,.12);}
+void model(vec3 p){float t=P[0],a=clamp(.5+.9*sin(t),0.,1.);p.y-=1.6+.8*sin(t);vec3 g=p-vec3(0,4,0);float u=g.x/54.,sh=13.*u*u*u*u+5.*u*u,w=13.*sqrt(max(0.,1.-u*u))+.4;vec3 q=g-vec3(0,sh,0);float ou=length(vec2(q.z/w*11.,min(q.y,0.)))-11.;float d=max(max(ou,q.y),abs(g.x)-53.6);d=max(d,-max(length(vec2(q.z/w*11.,min(q.y,0.)))-9.,-6.-q.y));A(d*.5,INK,.26+(q.y>-1.6?.16:0.)+(abs(q.y+4.)<.6?.22:0.));
+  for(float i=-1.;i<2.;i+=2.){vec3 e=g-vec3(i*52.,17.,0);A(cone(e,vec3(-i*4.,-4,0),vec3(i*3.,10.,0),2.6,1.7),STEEL,.1);A(max(torZ(e-vec3(i*2.,12.,0),4.4,1.5),-(e.y-9.)),STEEL,.2);for(float j=0.;j<4.;j++)A(cap(e,vec3(i*1.4,1.+j*2.4,0),vec3(i*7.,1.6+j*2.4,0),.8),STEEL,.2);}
+  rower(p-vec3(-23,2,0),-1.,t,a);rower(p-vec3(23,2,0),1.,t+3.,1.-a);A(rbox(p-vec3(0,6,0),vec3(5,2,8),1.4),CORAL,.05);lamp0((p-vec3(0,18.,-4))/.9);A(cap(p,vec3(0,4,-4),vec3(0,14,-4),.9),BRASS);
+  float wt=max(length((p.xz-vec2(0,3))/vec2(62,24))-1.,0.)*24.;A(max(wt,abs(p.y+1.6-.6*sin(p.x*.2+t)-.5*sin(p.z*.4-t))-1.)*.7,GLASS,.02+.22*step(.72,sin(length((p.xz-vec2(0,3))*vec2(.6,1.5))*.55-t)));}
+#elif WHO==30
+void model(vec3 p){float t=P[0],br=sin(t)*.8,mo=.5+.5*sin(t*1.);vec3 q=p;q.y/=1.+br*.008;
+  // the troll: all nose and lungs. He takes the toll in songs, his own
+  float b=smin(ell(q-vec3(2,22,0),vec3(25,23,19)),ell(q-vec3(-2,47,3),vec3(20,15.5,16)),10.);for(float i=-1.;i<2.;i+=2.)b=smin(b,ell(q-vec3(i*11.+2.,4,6),vec3(10,5.5,12.)),4.);b=smax(b,-(q.y+.3),2.);b+=.9*(fbm(q*.12)-.5);vec3 h=q-vec3(-4,46,16);vec3 mq=h-vec3(0,-8.6,3.);float cav=ell(mq,vec3(9.,2.+6.4*mo,8.));b=smax(b,-cav,1.5);A(b*.9,cav<1.2?SPOT:MOSS,-.02+.16*(fbm(q*.16)-.5));A(max(cav+.8,h.z-6.),MOUTH,-.25);A(ell(mq-vec3(1,-2.-3.*mo,0),vec3(5,2.4,4)),CORAL,.05);A(cone(h,vec3(-5,-11.6-6.*mo,5.),vec3(-5.4,-6.-6.*mo,7.),2.4,1.),TOOTHY);A(cone(h,vec3(5,-11.4-6.*mo,5.),vec3(5.4,-6.4-6.*mo,7.),2.2,1.),TOOTHY);
+  A(ell(h-vec3(-1.,.6,6.),vec3(8.4,7.2,9.)),MOSS,.18);for(float i=-1.;i<2.;i+=2.){A(max(abs(length((h.xy-vec2(i*8.4,6.6))*vec2(1.,1.2))-4.)-.8,max(-(h.y-6.),abs(h.z-1.6)-3.)),INK,-.1);A(ell(h-vec3(i*8.4,12.4+mo,1.4),vec3(6.4,2.4,3.)),ROPE,.2*sin(h.x*2.));A(cone(q,vec3(i*17.-2.,48,0),vec3(i*31.-2.,54.+2.*sin(t+i),-2),5.4,1.6),MOSS,.06);A(sph(h-vec3(i*13.,-3.,1.),3.4),CORAL,.0);}
+  // a hat that was a bucket, and a scarf for the voice
+  vec3 c=q-vec3(-1,60,0);c.xy=rot(.12)*c.xy;A(cone(c,vec3(0,-1,0),vec3(0,11,0),12.6,9.6),STEEL,-.02+(abs(mod(c.y+9.,8.)-4.)<.8?-.2:0.));A(max(abs(length(c.xy-vec2(0,4))-14.)-.8,max(c.y-6.,abs(c.z)-1.)),STEEL,.1);A(torY(q-vec3(0,34,2),18.4,4.2),AMBERG,-.3+.14*sin(atan(q.z,q.x)*16.));A(cone(q,vec3(9,33,19),vec3(14,14,22),4.,5.4),AMBERG,-.3+.14*sin(q.y*1.6));
+  // a hand on the heart, the other out for the high note, and a hat of coins
+  vec3 l1=vec3(-34.,44.+7.*mo,15.);A(smin(cone(q,vec3(-19,33,4),l1,7.,5.),sph(q-l1,6.4),3.),MOSS,.05);for(float i=-1.;i<2.;i++)A(cap(q,l1,l1+vec3(-6.,5.-i*4.,3.),2.2),MOSS,.1);A(cone(q,vec3(22,32,5),vec3(12,26,22),7.,5.4),MOSS,.02);for(float i=0.;i<3.;i++)A(cap(q,vec3(12,28.-i*3.6,22),vec3(4.,28.-i*3.6,24),2.3),MOSS,.1);
+  vec3 k=p-vec3(-37,0,18);A(max(cylY(k-vec3(0,4,0),7.4,4.),-cylY(k-vec3(0,7,0),6.,5.)),INK,.3);A(cylY(k-vec3(0,.8,0),11.,.6),INK,.36);for(float i=0.;i<4.;i++)A(cylY(k-vec3(cos(i*2.)*3.,6.4+.6*i,sin(i*2.)*3.),2.4,.6),BRASS,.2);
+  // the notes come out in brass
+  for(float i=0.;i<2.;i++){float u=fract(t/6.283+i*.5);vec3 n=q-vec3(-26.-14.*u,60.+16.*u+i*4.,12.);A(ell(n,vec3(2.8,2.2,1.6)),BRASS,.3,.4);A(cap(n,vec3(2.2,0,0),vec3(2.2,9,0),.7),BRASS,.3,.4);A(cap(n,vec3(2.2,9,0),vec3(6.,6.6,0),.9),BRASS,.3,.4);}}
+#elif WHO==31
+void model(vec3 p){float t=P[0];p.y-=1.4+.9*sin(t);p.xy=rot(.025*sin(t+1.))*p.xy;
+  // a swan, and there's a seat in it, and pedals. It would rather not discuss them
+  vec3 q=p-vec3(6,10,0);float d=ell(q,vec3(31,14,18));float hol=ell(q-vec3(6,10,0),vec3(17,12.,11.5));d=smax(d,-hol,1.6);vec3 tl=q-vec3(29,7,0);tl.xy=rot(.6)*tl.xy;d=smin(d,ell(tl,vec3(12,5,7)),6.);
+  vec3 a=vec3(-24,4,0),b1=vec3(-34,22,0),b2=vec3(-23.,38.,0),b3=vec3(-29.,50.+sin(t)*.6,0);float nk=smin(cone(q,a,b1,9.,6.4),cone(q,b1,b2,6.4,5.2),4.);nk=smin(nk,cone(q,b2,b3,5.2,5.4),4.);d=smin(d,nk,7.);vec3 h=q-b3-vec3(-3.,2.,0);d=smin(d,ell(h,vec3(9.4,7.8,7.6)),3.);A(d*.9,WHITE,-.14+.08*(n3(q*.2)-.5)+(abs(q.y+3.)<.7&&abs(q.x-2.)<34.?-.16:0.));
+  for(float i=-1.;i<2.;i+=2.)for(float j=0.;j<3.;j++){vec3 w=q-vec3(6.+j*7.,3.+j*3.4,i*(17.-j*1.2));w.xy=rot(.35+j*.08)*w.xy;A(ell(w,vec3(17.-j*2.6,6.6-j*.8,3.2)),WHITE,-.05-.08*j+(mod(w.x+40.,5.)<.9?-.18:0.));}
+  // the beak, the mask, one eye that has seen itself in the water; a crown of gold paint
+  A(cone(h,vec3(-6.,-1.,0),vec3(-17.,-4.,0),4.6,2.),AMBERG,-.18);A(ell(h-vec3(-7.,1.8,0),vec3(4.4,3.8,5.)),INK,.1);for(float i=-1.;i<2.;i+=2.){A(ell(h-vec3(-3.6,2.4,i*6.4),vec3(2.2,2.8,1.4)),INK,-.1);A(sph(h-vec3(-4.2,3.4,i*7.6),.8),WHITE,.6,.3);A(cap(h,vec3(-6.4,6.,i*6.),vec3(-1.4,6.6,i*6.6),.7),INK);}
+  for(float i=0.;i<5.;i++){float an=i*1.257;A(cone(h,vec3(1.+cos(an)*4.,7.,sin(an)*4.),vec3(1.+cos(an)*5.,12.,sin(an)*5.),1.4,.5),BRASS,.2);}A(torY(h-vec3(1,7.2,0),4.2,1.1),BRASS,.1);
+  // the seat, the pedals, the number: 7
+  A(rbox(q-vec3(12,6.6,0),vec3(6.,1.6,8.4),1.),CORAL,.05);A(rbox(q-vec3(18.6,13,0),vec3(1.8,7.,8.4),1.2),CORAL,.1);for(float i=-1.;i<2.;i+=2.){float ph=t+i*1.57;vec3 pd=vec3(-5.+4.*cos(ph),9.+4.*sin(ph),i*5.);A(cap(q,vec3(-5,9,i*3.),pd-vec3(0,0,i*1.),.8),STEEL,.1);A(rbox(q-pd,vec3(2.6,.9,2.4),.4),CORAL,.1);}A(cap(q,vec3(-5,9,-4),vec3(-5,9,4),1.),STEEL);
+  vec3 n=q-vec3(-14,-2.,17.4);A(max(length(n.xy)-6.,abs(n.z)-2.6),TEAL,.1);A(max(min(max(abs(n.y-2.4)-.8,abs(n.x)-2.4),max(abs(n.x-1.+(2.4-n.y)*.3)-.8,abs(n.y)-3.)),abs(n.z-2.6)-.6),WHITE,.2);
+  float wt=max(length((p.xz-vec2(4,0))/vec2(50,27))-1.,0.)*27.;A(max(wt,abs(p.y-.4-.6*sin(p.x*.2+t)-.5*sin(p.z*.4-t))-1.)*.7,GLASS,.02+.22*step(.72,sin(length((p.xz-vec2(4,0))*vec2(.7,1.4))*.55-t)));}
+#elif WHO==32||WHO==33
+void model(vec3 p){float w=sin(P[0]),b=abs(cos(P[0]))*1.2;p/=.8;vec3 q=p-vec3(0,b,0);
+  // the people here: teeth, dressed for a boat (32), or for a party that has been going on for some time (33)
+  for(float i=-1.;i<2.;i+=2.){vec3 f=vec3(i*3.6,1.6+max(0.,i*w)*2.,i*w*4.);A(cap(p,vec3(i*3.6,8.+b,0),f+vec3(0,1,0),2.),ENAMEL2,-.06);A(ell(p-f-vec3(0,0,1.2),vec3(2.8,2.,3.8)),INK,.3);}
+  float d=rbox(q-vec3(0,14.5,0),vec3(9.,8.4,7.6),5.);for(float i=-1.;i<2.;i+=2.)d=smin(d,ell(q-vec3(i*4.6,21.6,0),vec3(4.8,4.2,6.)),3.);A(d,ENAMEL2,.12+.08*(n3(q*.3)-.5));for(float i=-1.;i<2.;i+=2.){A(ell(q-vec3(-.8+i*3.2,17.4,7.4),vec3(1.1,1.7,1.1)),INK,-.3);A(ell(q-vec3(-.8+i*5.6,14.8,6.6),vec3(1.5,1.,1.3)),PINK,.1);}A(ell(q-vec3(-.8,14.6,7.8),vec3(1.3,.8,.8)),MOUTH);
+  for(float i=-1.;i<2.;i+=2.)A(cap(q,vec3(i*8.,12.4,0),vec3(i*10.4,8.4,-i*w*4.+2.),1.9),WHO==32?WHITE:LILAC,-.04);
+#if WHO==32
+  A(max(d-.8,q.y-12.6),WHITE,mod(q.y+20.,3.6)<1.8?-.6:.05);A(rbox(q-vec3(0,12.4,0),vec3(9.4,1.2,8.),1.),CORAL,.05);vec3 c=q-vec3(.2,25.2,0);A(cylY(c,12.4,.5)-.4,CREAM,.02+.1*sin(length(c.xz)*2.4));A(cylY(c-vec3(0,2.8,0),7.,2.3)-.4,CREAM,.08);A(cylY(c-vec3(0,1.5,0),7.7,1.),CORAL);A(cap(q,vec3(11,-2,-1),vec3(13,33,-3),1.),WOOD,.1);
+#else
+  A(max(cone(q,vec3(0,2,-1),vec3(0,14,-1),12.4,9.4),-(q.z+.5-abs(q.x)*.2)*-1.),LILAC,-.1+.12*sin(atan(q.z,q.x)*9.));vec3 m=q-vec3(-.8,17.6,7.6);A(max(ell(m,vec3(7.4,4.,2.6)),-min(length(m.xy-vec2(-3.2,0))-1.7,length(m.xy-vec2(3.2,0))-1.7)),BRASS,.12);A(cone(q,vec3(-.8,16.,9.),vec3(-3.4,12.,15.),2.2,.6),WHITE,-.05);for(float i=-1.;i<2.;i++)A(cone(q,vec3(4.+i*1.4,22,6),vec3(8.+i*4.,33.-abs(i)*2.,3),1.6,.6),i==0.?TEAL:CORAL,.1);vec3 c=q-vec3(0,24.,-1);A(max(ell(c,vec3(12.6,3.6,10.)),-(c.y+1.)),INK,.3);
+#endif
+  R.x*=.8;}
 #endif
