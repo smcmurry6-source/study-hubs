@@ -1,5 +1,6 @@
 /* The opening, filmed from the side: the title's street, and the five scenes (docs/boards/game/OPENING.md; the words are data/opening.js). Its pictures are a sheet of their
    own, game/opening.webp, which only somebody who watches it downloads (tools/pocket/bake/openjobs.js). In open.js, the game's third script; index.js film() puts it on the canvas.
+   The end of a region's story is filmed by the same camera (ending.js): it hands film() a reel of its own, { beats, wide, turns, sets(kit) }, and draws with what's in the kit.
 
    Every beat is a picture of the seconds since it began, and nothing carries over from the last one. So a tap that jumps ahead, coming back to it, and standing still for
    whoever asked their device for less motion are all the same thing: another number of seconds. x is right, y is up from the ground, z toward you, as in the burrow. */
@@ -10,8 +11,8 @@ const ease = (a, b, t, e = 'io') => EASE[e](clamp((t - a) / (b - a), 0, 1)), rnd
 const T = { stand: 0, blink: 1, walk: 2, reach: 10, pull: 11, got: 12, glad: 13, tired: 14, up: 15, bent: 16, back: 17 }, G = { stand: 0, blink: 1, walk: 2, trip: 10, fly: 11, down: 12, got: 13, glad: 14, wave: 15, read: 16 }, STEP = 3.42, DARK = [.03, .015, .06];
 const LEAF = { winter: M.SNOW, spring: 81, summer: 92, fall: 88 }, WARM = [1.35, 1.04, .7], MOON = [.6, .82, 1.4], NIGHTFALL = [[.2, .17, .36], [.06, .06, .17]];
 
-module.exports = { BEATS, SHEET, film: w => {
-  const { V, calm } = w, E = w.E; let set = 'street', beat = -1, since = 0, low = 0, still = false;
+module.exports = { BEATS, SHEET, film: (w, reel) => {
+  const { V, calm } = w, E = w.E, list = reel ? reel.beats : BEATS; let set = reel ? list[0].s : 'street', beat = -1, since = 0, low = 0, still = false;
   /* what the season brings to the crossing and the street: whatever is out there now, or else what it's known for */
   const sky = () => { const k = w.sky(), n = k.s.name, wet = k.wet; return { n, snow: Math.max(wet.snow, n === 'winter' ? .4 : 0), rain: wet.snow > .1 ? 0 : Math.max(wet.rain, n === 'spring' ? .3 : 0), fog: Math.max(wet.fog, n === 'fall' ? .5 : 0), clear: n === 'summer' && wet.rain < .1 && wet.fog < .2 }; };
   const X = (x, p = 1) => V.ax + x - V.x * p + V.jx, Y = (y, p = 1) => V.ay - y + V.y * p + V.jy;
@@ -54,7 +55,7 @@ module.exports = { BEATS, SHEET, film: w => {
   const cat = (f, x, y) => { put('catside', f, x, y, 34, { bias: .08 }); }, tail = t => still ? 0 : (t * .9) % 4 > 3.7 ? 2 : Math.floor(t * 1.4) % 2;
 
   /* ---------- what happens, a picture for each: { cam: [x, middle, how tall], env } ---------- */
-  const SETS = {
+  const SETS = reel ? reel.sets({ w, E, V, X, Y, put, light, shade, box, walks, timmy, idle, now, sky, stars, falling, lamp, ease, rnd, NIGHT, INDOORS, WARM, MOON, get still() { return still; } }) : {
     street(t) { const s = sky(); street(s, true); put('fdoor', 0, 34, 4, 14); falling(s); if (s.clear) stars(.5); const dusk = { ...NIGHT, amb: [.27, .1, 0, 0], moon: [.62, .4, .55, .36], moonC: [1.5, .92, .66, 1], fogC: [.5, .3, .4, 1], fog: [-60, 520, .5, 0], bg0: [.93, .55, .46], bg1: [.3, .22, .47], vig: .34 }; return { cam: [lerp(-26, 6, still ? 1 : ease(0, 14, t)), 74, 236], env: dusk }; },
     hall(t, i) {
       let cam = [0, 60, 212], dean = 0, who = 40; hall(1);
@@ -109,16 +110,16 @@ module.exports = { BEATS, SHEET, film: w => {
     },
   };
   /* how far each place goes, for the edges of the picture */
-  const WIDE = { hall: 278, empty: 278, letter: 278, ferry: 9999, inside: 249, desk: 249, street: 278, door: 278 }; let shot = [0, 60, 200], who = null, env = NIGHT;
+  const WIDE = reel ? reel.wide : { hall: 278, empty: 278, letter: 278, ferry: 9999, inside: 249, desk: 249, street: 278, door: 278 }; const wide = () => WIDE[set] || 9999; let shot = [0, 60, 200], who = null, env = NIGHT;
   const api = {
     /* the camera: as much as it was told to show, never past the end of the place, and on a narrow screen it goes with whoever it's about */
     lens(W, H) {
-      const tall = H - low, [x, mid, h] = shot, s = Math.max(Math.min(tall / h, W / Math.min(h * .84, 176), 5), W / (WIDE[set] * 1.96)), half = W / s / 2, e = WIDE[set] - 2, at = who == null ? x : clamp(x, who + 30 - half, who - 30 + half);
+      const tall = H - low, [x, mid, h] = shot, s = Math.max(Math.min(tall / h, W / Math.min(h * .84, 176), 5), W / (wide() * 1.96)), half = W / s / 2, e = wide() - 2, at = who == null ? x : clamp(x, who + 30 - half, who - 30 + half);
       return { s, x: half > e ? 0 : clamp(at, half - e, e - half), ax: half, ay: tall / 2 / s + mid };
     },
-    draw(dt) { void dt; const t = still ? BEATS[beat] && BEATS[beat].still || 99 : w.time - since; const r = SETS[set](t, beat); shot = r.cam; who = r.who; env = r.env; return env; },
+    draw(dt) { void dt; const t = still ? list[beat] && list[beat].still || 99 : w.time - since; const r = SETS[set](t, beat); shot = r.cam; who = r.who; env = r.env; return env; },
     /* i: which beat, or -1: the title's street. quiet: for whoever asked for less motion, the picture as it ends */
-    go(i) { beat = i; set = i < 0 ? 'street' : BEATS[i].s; since = w.time; still = calm; w.clearBits(); },
+    go(i) { beat = i; set = i < 0 ? 'street' : list[i].s; if (reel) reel.turns[set].forEach(n => { if (E.has(n)) E.use(n); }); since = w.time; still = calm; w.clearBits(); },
     /* one second of it, for the tests and for looking at it */
     at(i, t) { this.go(i); since = w.time - t; }, set low(v) { low = v; }, get beat() { return beat; }, get set() { return set; },
   };

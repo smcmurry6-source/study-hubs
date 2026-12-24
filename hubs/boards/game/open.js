@@ -54,8 +54,8 @@ const { PI, clamp, lerp, C, EASE } = require("world/kit.js"), M = require("world
 const ease = (a, b, t, e = 'io') => EASE[e](clamp((t - a) / (b - a), 0, 1)), rnd = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }, mix = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
 const T = { stand: 0, blink: 1, walk: 2, reach: 10, pull: 11, got: 12, glad: 13, tired: 14, up: 15, bent: 16, back: 17 }, G = { stand: 0, blink: 1, walk: 2, trip: 10, fly: 11, down: 12, got: 13, glad: 14, wave: 15, read: 16 }, STEP = 3.42, DARK = [.03, .015, .06];
 const LEAF = { winter: M.SNOW, spring: 81, summer: 92, fall: 88 }, WARM = [1.35, 1.04, .7], MOON = [.6, .82, 1.4], NIGHTFALL = [[.2, .17, .36], [.06, .06, .17]];
-module.exports = { BEATS, SHEET, film: w => {
-const { V, calm } = w, E = w.E; let set = 'street', beat = -1, since = 0, low = 0, still = false;
+module.exports = { BEATS, SHEET, film: (w, reel) => {
+const { V, calm } = w, E = w.E, list = reel ? reel.beats : BEATS; let set = reel ? list[0].s : 'street', beat = -1, since = 0, low = 0, still = false;
 const sky = () => { const k = w.sky(), n = k.s.name, wet = k.wet; return { n, snow: Math.max(wet.snow, n === 'winter' ? .4 : 0), rain: wet.snow > .1 ? 0 : Math.max(wet.rain, n === 'spring' ? .3 : 0), fog: Math.max(wet.fog, n === 'fall' ? .5 : 0), clear: n === 'summer' && wet.rain < .1 && wet.fog < .2 }; };
 const X = (x, p = 1) => V.ax + x - V.x * p + V.jx, Y = (y, p = 1) => V.ay - y + V.y * p + V.jy;
 const put = (n, f, x, y, z, o, p) => E.spr(n, f, X(x, p), Y(y, p), z, o), light = (x, y, z, r, k, c, h = 0, p) => E.light(X(x, p), Y(y, p), z, r, k, c, h), shade = (x, y, z, r, up = 0) => { const k = 1 / (1 + up * .06); E.fx(1, X(x), Y(y) + .5, z - 2, r * 1.15 * k, 4.5, 0, 0, DARK, .85 * k, false); E.fx(1, X(x), Y(y) + .5, z - 3, r * 1.8, 7, 0, 0, DARK, .5 * k, false); }, box = (x, y, z, a, b, c, k) => E.fx(0, X(x), Y(y), z, a, b, 0, 0, c, k, false);
@@ -87,7 +87,7 @@ lamp(216, 131, .35, dusk ? .45 : .8);
 function lamp(x, y, p, k) { const a = still ? .8 : Math.sin(w.time * .8), on = Math.max(0, a); light(x, y, -280, 130, .5 * k, C.warm, (.2 + .5 * on) * k, p); const far = 120 * Math.abs(a), to = still || Math.cos(w.time * .8) > 0 ? -1 : 1; for (const [n, h] of [[1, 9], [.7, 6], [.45, 4]]) E.fx(1, X(x + to * far * n, p), Y(y, p), -310, Math.max(6, far * n), h, 0, 0, C.gold, .3 * k, true); }
 function inside() { put('inside', 0, 0, 0, -20); const f = still ? 1 : 1 + .03 * Math.sin(now() * 1.1); light(44, 150, 50, 170, .8 * f, MOON, .2); light(44, 40, 60, 100, .5 * f, MOON, .05); light(-62, 92, 30, 60, .35, WARM, .12); for (let i = 0; i < 16; i++) { const y = (rnd(i) * 150 - now() * (2 + rnd(i + 4) * 3)) % 150; E.fx(0, X(18 + rnd(i + 8) * 54 + Math.sin(now() * .5 + i) * 4), Y(y < 0 ? y + 150 : y), 50, .5, .5, 0, 0, MOON, .5, true); } }
 const cat = (f, x, y) => { put('catside', f, x, y, 34, { bias: .08 }); }, tail = t => still ? 0 : (t * .9) % 4 > 3.7 ? 2 : Math.floor(t * 1.4) % 2;
-const SETS = {
+const SETS = reel ? reel.sets({ w, E, V, X, Y, put, light, shade, box, walks, timmy, idle, now, sky, stars, falling, lamp, ease, rnd, NIGHT, INDOORS, WARM, MOON, get still() { return still; } }) : {
 street(t) { const s = sky(); street(s, true); put('fdoor', 0, 34, 4, 14); falling(s); if (s.clear) stars(.5); const dusk = { ...NIGHT, amb: [.27, .1, 0, 0], moon: [.62, .4, .55, .36], moonC: [1.5, .92, .66, 1], fogC: [.5, .3, .4, 1], fog: [-60, 520, .5, 0], bg0: [.93, .55, .46], bg1: [.3, .22, .47], vig: .34 }; return { cam: [lerp(-26, 6, still ? 1 : ease(0, 14, t)), 74, 236], env: dusk }; },
 hall(t, i) {
 let cam = [0, 60, 212], dean = 0, who = 40; hall(1);
@@ -140,14 +140,14 @@ cat(i > 15 && t > .8 ? 3 : tail(t), 38, 26);
 const back = i === 17 ? ease(.4, 3.8, t) : 0; return { who: i === 14 ? p.x : i === 16 ? 112 : 128, cam: i === 14 ? [lerp(112, 152, ease(0, 1.8, t)), 52, lerp(166, 134, ease(.6, 2, t))] : i === 15 ? [154, 48, lerp(134, 112, ease(0, 2, t))] : i === 16 ? [lerp(152, 82, ease(.4, 1.6, t)), lerp(48, 74, ease(.4, 1.6, t)), lerp(112, 168, ease(.4, 1.6, t))] : [lerp(82, 30, back), lerp(70, 62, back), lerp(168, 250, back)], env: { ...INDOORS, moonC: [...MOON, 1] } };
 },
 };
-const WIDE = { hall: 278, empty: 278, letter: 278, ferry: 9999, inside: 249, desk: 249, street: 278, door: 278 }; let shot = [0, 60, 200], who = null, env = NIGHT;
+const WIDE = reel ? reel.wide : { hall: 278, empty: 278, letter: 278, ferry: 9999, inside: 249, desk: 249, street: 278, door: 278 }; const wide = () => WIDE[set] || 9999; let shot = [0, 60, 200], who = null, env = NIGHT;
 const api = {
 lens(W, H) {
-const tall = H - low, [x, mid, h] = shot, s = Math.max(Math.min(tall / h, W / Math.min(h * .84, 176), 5), W / (WIDE[set] * 1.96)), half = W / s / 2, e = WIDE[set] - 2, at = who == null ? x : clamp(x, who + 30 - half, who - 30 + half);
+const tall = H - low, [x, mid, h] = shot, s = Math.max(Math.min(tall / h, W / Math.min(h * .84, 176), 5), W / (wide() * 1.96)), half = W / s / 2, e = wide() - 2, at = who == null ? x : clamp(x, who + 30 - half, who - 30 + half);
 return { s, x: half > e ? 0 : clamp(at, half - e, e - half), ax: half, ay: tall / 2 / s + mid };
 },
-draw(dt) { void dt; const t = still ? BEATS[beat] && BEATS[beat].still || 99 : w.time - since; const r = SETS[set](t, beat); shot = r.cam; who = r.who; env = r.env; return env; },
-go(i) { beat = i; set = i < 0 ? 'street' : BEATS[i].s; since = w.time; still = calm; w.clearBits(); },
+draw(dt) { void dt; const t = still ? list[beat] && list[beat].still || 99 : w.time - since; const r = SETS[set](t, beat); shot = r.cam; who = r.who; env = r.env; return env; },
+go(i) { beat = i; set = i < 0 ? 'street' : list[i].s; if (reel) reel.turns[set].forEach(n => { if (E.has(n)) E.use(n); }); since = w.time; still = calm; w.clearBits(); },
 at(i, t) { this.go(i); since = w.time - t; }, set low(v) { low = v; }, get beat() { return beat; }, get set() { return set; },
 };
 return api;
@@ -200,7 +200,7 @@ module.exports = { FIX, STEPS, SAY, ASKS };
 def("ui/opening.js", function(module, require){
 'use strict';
 const { esc } = require("ui/kit.js"), HELP = require("data/help.js"), { film: FILM, BEATS, SHEET } = require("world/film.js"), queue = require("learn/queue.js"), cases = require("learn/cases.js"), { STEPS, FIX, SAY, ASKS } = require("data/firstday.js"), { ROOM } = require("world/plan.js"), ROOMS = require("data/rooms.js"), { REGULARS } = require("data/town.js"), { unitsOf } = require("data/regions.js");
-const SCENES = [...new Set(BEATS.map(b => b.s))], LAST = BEATS.length - 1, EVENING = { winter: 16.4, spring: 18.7, summer: 19.3, fall: 17.6 };
+const SCENES = [...new Set(BEATS.map(b => b.s))], EVENING = { winter: 16.4, spring: 18.7, summer: 19.3, fall: 17.6 };
 const EDGE = c => `3px 0 0 ${c},-3px 0 0 ${c},0 -3px 0 ${c},3px 3px 0 ${c},-3px 3px 0 ${c},3px 6px 0 ${c},-3px 6px 0 ${c},0 9px 0 ${c},3px 9px 0 ${c},-3px 9px 0 ${c}`;
 const CSS = `
 .dp-game #dp-open{position:absolute;inset:0;z-index:5;pointer-events:none}.dp-game #dp-open>*{pointer-events:auto}
@@ -240,7 +240,7 @@ let on = null, film = null, beat = 0, turn = 0, then = null, seen1 = false, hot 
 const far = () => save.far('open'), mark = n => { if (n > far()) { save.mark('open', n); sync.soon(); } }, wait = (ms, f) => { const n = turn; W.wait(ms).then(() => { if (n === turn && el.isConnected) f(); }); }, any = () => save.fights || save.cases || save.rooms.length || far() > 35, still = W.calm;
 const btn = (id, cls, t) => `<button type="button" class="${cls}" id="dp-${id}">${t}</button>`, tap = (id, f) => { $(id).onclick = e => { e.stopPropagation(); sound.start(); f(); }; };
 function set(mode, html = '') { on = mode; turn++; hot = null; box.innerHTML = html; el.classList.toggle('dp-intro', mode === 'title' || mode === 'film'); el.classList.toggle('dp-film1', mode === 'film'); if (mode) g.to('opening'); if (mode !== 'step') $('panel').hidden = true; page.layout(); }
-const fetched = () => W.sheet('opening', SHEET).then(() => { ready = true; }), reel = () => { film = W.film(FILM); W.free({ x: 0, y: 0, w: el.clientWidth, h: el.clientHeight }); }, dip = () => { box.querySelectorAll('.dp-dip').forEach(x => x.remove()); if (!still) { const d = document.createElement('i'); d.className = 'dp-dip'; box.append(d); } };
+const fetched = () => W.sheet('opening', SHEET).then(() => { ready = true; }), reel = () => { film = W.film(w => FILM(w, roll === MINE ? null : roll)); W.free({ x: 0, y: 0, w: el.clientWidth, h: el.clientHeight }); }, dip = () => { box.querySelectorAll('.dp-dip').forEach(x => x.remove()); if (!still) { const d = document.createElement('i'); d.className = 'dp-dip'; box.append(d); } };
 async function title() {
 const begun = far() >= 1, mine = any() || begun; if (!mine) { try { await fetched(); } catch (e) { /* the practice as it was, then */ } } if (!el.isConnected || on && on !== 'title') return;
 if (any() || far() > 34) { g.stand(); W.wide(true); } else if (begun || !ready) { enter(); W.wide(true); } else { if (!film) reel(); film.go(-1); }
@@ -259,21 +259,29 @@ function carry() {
 sound.play('door'); if (far() > 0 && far() < 1) return play(BEATS.findIndex(b => b.s === SCENES[Math.min(SCENES.length, Math.round(far() * 10)) - 1]), begin); if (any() && far() < 1) mark(36); if (save.fights || save.tonight || far() > 35) return off(); enter(); step();
 }
 function off() { set(null); sound.song(W.sky.part); g.go(); }
+const HEARD = { hall: null, empty: 'mail', letter: 'mail', ferry: 'ferry', door: 'door', inside: 'door', desk: 'desk' }, MINE = { beats: BEATS, song: 'opening', heard: HEARD };
+let roll = MINE;
 async function play(from, done, again) {
 set('film', `<div class="dp-reel" id="dp-reel"></div><div class="dp-band"><p id="dp-line"></p><div>${btn('skip', '', 'Skip')}<button type="button" id="dp-on" aria-label="Go on">▸</button></div></div>`); then = done; seen1 = !!again;
 if (!ready) { try { await fetched(); } catch (e) { return done(); } if (on !== 'film' || !el.isConnected) return; } if (!W.film0) reel(); size(); tap('reel', next); tap('on', next); tap('skip', skip); $('on').focus({ preventScroll: true }); sound.air(null); show(from, true);
 }
 function size() { const w = el.clientWidth, h = el.clientHeight, tall = h > w, b = tall ? w < 380 ? 176 : 172 : h < 500 ? 84 : 118; el.style.setProperty('--band', b + 'px'); if (film) film.low = b; }
-const HEARD = { hall: null, empty: 'mail', letter: 'mail', ferry: 'ferry', door: 'door', inside: 'door', desk: 'desk' };
 function show(i, cut) {
-const b = BEATS[i]; turn++; if (cut || BEATS[beat].s !== b.s) { dip(); if (!seen1) mark((SCENES.indexOf(b.s) + 1) / 10); } beat = i; film.go(i);
+const l = roll.beats, b = l[i]; turn++; if (cut || l[beat].s !== b.s) { dip(); if (roll.air) sound.air(roll.air[b.s], roll.air[b.s] === 'practice' ? g.outside : null); if (!seen1) mark((SCENES.indexOf(b.s) + 1) / 10); } beat = i; film.go(i);
 const p = $('line'), q = p.cloneNode(); q.className = b.who ? '' : 'dp-told'; q.innerHTML = b.say ? `${b.who ? `<b>${esc(b.who)}</b>` : ''}${esc(b.say)}` : ''; p.replaceWith(q); page.say([b.alt, b.who && b.say ? `${b.who}: ${b.say}` : b.say].filter(Boolean).join(' '));
-sound.song('opening'); sound.mood(HEARD[b.s]); for (const [at, name, k] of b.fx || []) wait(at * 1000, () => sound.play(name, k)); wait(b.ms, next);
+sound.song(roll.song); sound.mood(roll.heard[b.s]); for (const [at, name, k] of b.fx || []) wait(at * 1000, () => sound.play(name, k)); wait(b.ms, next);
 }
-function next() { if (on !== 'film') return; if (beat < LAST) show(beat + 1); else over(); }
-function skip() { if (on !== 'film') return; sound.play('tap'); if (beat < LAST) { show(LAST, true); turn++; wait(1900, over); } else over(); }
+const last = () => roll.beats.length - 1;
+function next() { if (on !== 'film') return; if (beat < last()) show(beat + 1); else over(); }
+function skip() { if (on !== 'film') return; sound.play('tap'); if (beat < last()) { show(last(), true); turn++; wait(1900, over); } else over(); }
 function over() { turn++; if (!seen1) mark(1); const f = then; then = null; f(); }
-function watch() { play(0, () => { set(null); film = null; g.inside(false); g.home(); }, true); }
+const out = () => { set(null); film = null; g.inside(false); g.home(); };
+function watch() { play(0, out, true); }
+async function staged(r) {
+try { await Promise.all([fetched(), W.region(), W.people(), Promise.race([W.rooms(), W.wait(4000)]).catch(() => { /* the first two rooms are here */ })]); } catch (e) { return false; } if (!el.isConnected) return false;
+g.hour({ hour: EVENING[W.sky.s.name] + 1.4 }); W.showRooms(save.levels, { waiting: [], chair: null }); things.refresh(); roll = r; reel(); const seen = await new Promise(f => play(0, () => f(true), true)); roll = MINE; film = null; g.hour(null); on = null; box.innerHTML = ''; el.classList.remove('dp-intro', 'dp-film1'); return seen;
+}
+const again1 = async r => { if (await staged(r)) out(); };
 const fixed = () => far() > 31 ? 31 : Math.max(0, Math.floor(far()) - 1), left = () => FIX.reduce((n, f, i) => fixed() >> i & 1 ? n : n + f.cost, 0);
 function rooms() { const off = i => !(fixed() >> i & 1), both = [off(1) && 1, off(2) && 2, off(0) && 3, off(2) && 4, off(3) && 9].filter(Boolean); W.wreck(fixed() === 31 ? {} : { op: off(4) ? [0, ...both] : both, wait: off(2) ? [0, ...both] : both }, true); }
 const floor = more => ({ waiting: [], chair: null, staff: far() > 33 ? ['rosa'] : [], regulars: [], ...more });
@@ -331,7 +339,7 @@ tap('next', () => { sound.play('tap'); mark(36); set(null); g.home(); const b = 
 W.tick(() => { follow(); if (on === 'step' && g.phase() === 'place' && !things.holding) hung(); });
 addEventListener('resize', () => { if (on === 'film') size(); });
 return {
-title, watch, fresh: () => { set('title', '<nav class="dp-first"></nav>'); fresh(); }, get on() { return on; }, get beat() { return on === 'film' ? beat : null; }, get film() { return film; }, skip,
+title, watch, staged, replay: again1, fresh: () => { set('title', '<nav class="dp-first"></nav>'); fresh(); }, get on() { return on; }, get beat() { return on === 'film' ? beat : null; }, get film() { return film; }, skip,
 again() { if (on === 'title') title(); },
 at(p) {
 if (on === 'step' && p === 'waiting') { paid(); return true; } if (on === 'step' && p === 'home') { hung(); return true; }

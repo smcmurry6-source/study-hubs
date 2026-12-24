@@ -40,7 +40,8 @@ const STORY = {
       [YOU, 'worried', 'Three germs who can’t stand fresh air, all on one raft. The deeper the pocket, the better they like it.'],
     ], after: [
       [M, 'laughing', 'I can hear the sea in there! No, wait. That’s the sea.'],
-      [YOU, 'glad', 'The pocket is closing up. Come back every three months, and we’ll help it stay that way.'],
+      [YOU, 'glad', 'The pocket is closing up.'],
+      [YOU, 'glad', 'Come back every three months, and we’ll help it stay that way.'],
       [M, 'counting', 'Four times a year. That goes in the logbook, right under day six.'],
       [null, 'calm', 'The raft had gone with the tide. Timmy asked them where. Away from the sweet, they said.', 'uneasy'],
       [M, 'glad', 'I’ll keep the lamp lit, then. In case anyone small is out there.', ''],
