@@ -305,7 +305,7 @@ function fix(i) {
 if (on !== 'step' || fixed() >> i & 1) return; const scroll = el.querySelector('.dp-body').scrollTop; mark(1 + (fixed() | 1 << i)); const n = left(); sound.play('coin', n > 330 ? 5 : n > 160 ? 3 : n ? 1 : 0); sound.play('hammer', 0, .22); sound.play(n ? 'set' : 'built', 0, .5); rooms(); W.mended(FIX[i].at); repairs(); el.querySelector('.dp-body').scrollTop = scroll; page.say(`${FIX[i].name}: fixed. $${n} left.`);
 }
 async function diploma() {
-sheet(words(STEPS.hang), btn('next', 'dp-go', 'Hang it up'), 'The diploma'); $('next').focus({ preventScroll: true }); tap('next', async () => { sound.play('tap'); try { await W.people(); } catch (e) { return hung(); } if (on !== 'step' || g.phase() !== 'opening') return; $('panel').hidden = true; things.take('k-diploma:1'); if (!things.holding) hung(); });
+sheet(words(STEPS.hang), btn('next', 'dp-go', 'Hang it up'), 'The diploma'); $('next').focus({ preventScroll: true }); tap('next', async () => { sound.play('tap'); try { await Promise.all([W.people(), g.more()]); } catch (e) { return hung(); } if (on !== 'step' || g.phase() !== 'opening') return; $('panel').hidden = true; things.take('k-diploma:1'); if (!things.holding) hung(); });
 }
 function hung() { things.leave(); things.refresh(); W.rest(); mark(33); step(); }
 function light(id, html, label, at, f) { const b = document.createElement('button'); b.type = 'button'; b.id = 'dp-' + id; b.className = 'dp-hot1'; b.setAttribute('aria-label', label); b.innerHTML = html; box.append(b); hot = { b, at }; b.onclick = () => { sound.start(); f(b); }; follow(); b.focus({ preventScroll: true }); }

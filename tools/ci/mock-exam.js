@@ -27,7 +27,8 @@ async function open(browser, width, sections){
     const u = new URL(route.request().url());
     if (u.hostname !== '127.0.0.1') return route.fulfill({ json: [] });
     if (sections && u.pathname.endsWith('/boards/content/core.json'))
-      return route.fulfill({ json: { ...core, mock: { ...core.mock, exam: { ...exam, sizes: [{ ...exam.sizes[0], sections }, exam.sizes[2]] } } } });
+      /* the bank has one case of two questions: a five-question case drawn first leaves room in a section of seven for that one alone, met before or not */
+      return route.fulfill({ json: { ...core, cases: core.cases.filter(c => c.items.length > 2), mock: { ...core.mock, exam: { ...exam, sizes: [{ ...exam.sizes[0], sections }, exam.sizes[2]] } } } });
     const file = path.join(root, decodeURIComponent(u.pathname));
     return fs.existsSync(file) && fs.statSync(file).isFile() ? route.fulfill({ path: file }) : route.fulfill({ status: 404 });
   });

@@ -20,10 +20,13 @@ const own=(name,file,size,w,h,ox,oy,o={})=>{J[name]={name,src:['eyes.glsl',file+
 own('trep','trep',.84,124,116,70,106);own('fuso','fuso',.84,140,120,72,108);own('calculus','calculus',0,212,156,112,134);own('king','germ',0,200,150,102,126,{def:'#define KING',neps:.7,aos:.7});own('tanny','tanny',.82,124,90,70,80);
 own('mutans','mutans',.8,132,108,64,98);own('lacto','lacto',.8,124,122,60,112);own('gremlin','gremlin',.84,140,100,72,92);own('whitespot','whitespot',.96,180,150,92,132);own('cavity','cavity',0,236,170,126,148,{neps:.7,aos:.7});
 const baby=(name,file,size,o={})=>own(name,file,size,60,50,30,42,{yaw:-.5,neps:.5,aos:.25,...o});baby('trepling','trep',.34);baby('fusling','fuso',.34);baby('pebble','calculus',.26);baby('kinglet','germ',0,{def:'#define KING\n#define BABY'});baby('tanling','tanny',.34);
+own('wisp','wisp',.86,136,120,74,108);own('faecalis','faecalis',.86,150,104,64,94);own('rafter','rafter',.62,104,78,54,64);own('fourthcanal','fourthcanal',0,190,136,100,118,{neps:.7});own('lodger','lodger',0,218,156,116,134,{neps:.7,aos:.7});
+baby('wispling','wisp',.32);baby('faecling','faecalis',.34);baby('rowling','rafter',.36);baby('canalling','fourthcanal',.27);baby('lodgling','lodger',.26);
 baby('mutling','mutans',.32);baby('lactling','lacto',.3);baby('gremling','gremlin',.34);baby('chalkling','whitespot',.24);baby('cavling','cavity',.22);
 /* who comes along with Timmy, one a small germ (a new region adds its three), and what each kit puts on his head: they turn and tip with him, so they're seen from where he is */
 const pal=(name,file,def)=>{J[name]={name,src:['eyes.glsl',file+'.glsl',...(file==='germ'?[]:['size.glsl'])],def,w:48,h:44,ox:24,oy:36,yaw:-.5,pitch:.2,neps:.4,aos:.2,frames:F[name]}};
 pal('palG','germ','#define BABY\n#define BABYK .185');pal('palT','trep','#define SIZE .25');pal('palF','fuso','#define SIZE .25');pal('palM','mutans','#define SIZE .25');pal('palL','lacto','#define SIZE .23');pal('palR','gremlin','#define SIZE .25');
+pal('palW','wisp','#define SIZE .24');pal('palE','faecalis','#define SIZE .26');pal('palO','rafter','#define SIZE .27');
 J.hats={name:'hats',src:['hats.glsl'],w:52,h:44,ox:26,oy:32,yaw:-.5,pitch:.2,neps:.5,aos:.35,frames:F.hats};
 J.pool={name:'pool',src:['raft.glsl'],def:'#define POOL',w:270,h:80,ox:135,oy:26,yaw:0,pitch:.2,near:260,frames:F.raft};
 J.raft={name:'raft',src:['raft.glsl'],w:240,h:150,ox:110,oy:128,yaw:0,pitch:.2,near:260,frames:F.raft};
@@ -35,6 +38,16 @@ const en=(name,def,o)=>({...e(name,def,o),src:['enamel.glsl']});
 J.eground=en('eground','GROUND',{w:760,h:200,ox:380,oy:76});J.efar=en('efar','FAR',{w:640,h:220,ox:320,oy:200,pitch:.08,near:420,z0:-260,z1:80});J.eceil=en('eceil','CEIL',{w:700,h:130,ox:350,oy:44,pitch:-.12});J.efore=en('efore','FORE',{w:760,h:130,ox:380,oy:90,pitch:.1});
 J.egarland={...J.garland,name:'egarland',src:['enamel.glsl'],def:'#define GARLAND'};J.emappic={...J.mappic,name:'emappic',src:['enamel.glsl'],def:'#define MAP',oy:50};
 for(let i=0;i<4;i++)J['evillage'+i]=en('evillage'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
+/* The Canals' own layers (canals.glsl), and what floats there */
+const ca=(name,def,o)=>({...e(name,def,o),src:['canals.glsl']});
+J.cground=ca('cground','GROUND',{w:760,h:200,ox:380,oy:76});J.cfar=ca('cfar','FAR',{w:640,h:220,ox:320,oy:200,pitch:.08,near:420,z0:-260,z1:80});J.cceil=ca('cceil','CEIL',{w:700,h:158,ox:350,oy:44,pitch:-.12});J.cfore=ca('cfore','FORE',{w:760,h:130,ox:380,oy:90,pitch:.1});
+J.cgarland={...J.garland,name:'cgarland',src:['canals.glsl'],def:'#define GARLAND',h:48};J.cmappic={...J.mappic,name:'cmappic',src:['canals.glsl'],def:'#define MAP',oy:50};
+for(let i=0;i<4;i++)J['cvillage'+i]=ca('cvillage'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
+for(const [i,k,w,h,ox,oy,yaw] of[[27,'rowers',140,74,70,60,.25],[28,'hopeful3',96,84,54,72,.3],[29,'box3',112,76,56,60,.3],[30,'troll',124,108,66,94,.3],[31,'swan',124,100,62,84,.35]])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w,h,ox,oy,yaw,pitch:.2,frames:F.quiet};
+for(const [i,k] of[[32,'canA'],[33,'canB']])J[k]={...J.gumA,name:k,def:'#define WHO '+i};
+J.captain={name:'captain',src:['cast.glsl'],def:'#define WHO 2',w:88,h:92,ox:44,oy:52,yaw:-.28,pitch:.08,frames:F.captain};
+J.gondola={name:'gondola',src:['canals.glsl'],def:'#define GONDOLA',w:130,h:60,ox:65,oy:44,yaw:.2,pitch:.2,frames:F.raft};
+J.crew={name:'crew',src:['canals.glsl'],def:'#define BOAT',w:240,h:80,ox:120,oy:40,yaw:0,pitch:.2,near:260,frames:F.raft};J.crewb={name:'crewb',src:['canals.glsl'],def:'#define BOAT\n#define BACK',w:240,h:150,ox:120,oy:126,yaw:0,pitch:.2,near:260,frames:F.raft};
 for(const k of['op','wait','steri','xray','pharm','opL','waitL','steriL','xrayL','pharmL','surg','libr','hygi','opr2','dlab','kidr','brkr','terr','gard','plot','wreck'])J[k]=t3[k];
 const f=(name,def,o)=>({name,def:'#define '+def,src:['clinic.glsl'],yaw:Math.PI/4,pitch:Math.PI/6,near:100,step:.8,neps:.6,aos:.55,...o});
 for(const k of['folk0','folk1','folk2'])J[k]=f(k,'FOLK',{w:42,h:44,ox:21,oy:36,...flat(F[k])});for(const k of['kid0','kid1'])J[k]=f(k,'FOLK\n#define KID',{w:36,h:38,ox:18,oy:30,...flat(F[k])});J.thanks=f('thanks','THANKS',{w:30,h:30,ox:15,oy:22,...flat(F.thanks)});J.keep=f('keep','KEEP',{w:34,h:36,ox:17,oy:27,...flat(F.keep)});J.award=f('award','AWARD',{w:34,h:36,ox:17,oy:27,...flat(F.award)});J.notice=f('notice','AWARD',{w:48,h:52,ox:24,oy:43,...flat(F.notice)});J.floss=f('floss','FLOSS',{w:36,h:38,ox:18,oy:29,...flat(F.floss)});J.cat=f('cat','CAT',{w:30,h:24,ox:15,oy:14,frames:F.cat});J.tims={...f('tims','SMALL .5',{w:52,h:48,ox:26,oy:40,...flat(F.tims)}),src:['timmy.glsl']};

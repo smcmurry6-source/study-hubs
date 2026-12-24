@@ -8,6 +8,9 @@ const PALS = {
   mutans: ['I used to brew for a whole molar. Now it’s cocoa, and nobody melts.', 'You can give me your crumbs. I don’t do anything with them any more. I just like to hold them.', 'When you get one right, I blow on the tartar. It’s a very particular sort of blow.', 'I made you something. It’s only warm water. I wanted you to have it.'],
   lacto: ['Sorry. Have I missed the fire?', 'I do my best work after the fourth turn. Some of us are evening people.', 'I was late to my own culture. They’d already taken the photograph.', 'I came early today. I sat outside until it felt right.'],
   gremlin: ['I put your money back. Count it. There’s more. Don’t ask.', 'This is my good hat. It was somebody’s thimble.', 'I only take things to see if anyone notices. You noticed.', 'I found a button today and I LEFT it. I’ve been thinking about it ever since.'],
+  wisp: ['Is it all right if I sit here? I won’t touch anything. I won’t touch ANYTHING.', 'It isn’t that I’m cross. It’s that everything’s so loud. It’s quieter on your shoulder.', 'If something hits you I’ll zap it. I don’t mean to. It’s more of a sneeze.', 'You held my hand today, and nothing happened. I’ve told everyone nothing happened.'],
+  faecalis: ['I’m resting my eyes. It’s a professional sort of resting.', 'People step over me. You stopped. I nearly got up.', 'If you go down, stay down a second. Then get up. Nobody ever expects the getting up.', 'I got up early today. There’s a whole other half to it.'],
+  raft: ['There are four of us. We’ve voted, and we like you, three to one. He’ll come round.', 'We’re not lost. We’re between two places we’ve been.', 'We used to all row different ways. Then you came, and we had somewhere to go.', 'He’s come round.'],
 };
 const EVERYONE = ['It’s warm here. Can we stay a minute?', 'Thanks for bringing me along.', 'I can see a long way from up there.', 'Same time tomorrow?'];
 module.exports = { PALS, EVERYONE };

@@ -4,11 +4,13 @@
    it is to begin with. Real disease is never the joke, and neither is trying to quit. Under 110 words a scene, so nobody is
    ever more than 45 seconds from a question (tools/ci/game-data.test.js counts). */
 'use strict';
-const PATIENTS = require('./patients.js'), M = 'marlo', D = 'dot', YOU = 'you';
+const PATIENTS = require('./patients.js'), M = 'marlo', D = 'dot', J = 'juno', YOU = 'you';
 /* the frames of `marlo` in tools/pocket/bake/frames.js: [quiet, talking] */
 const FACES = { calm: [0, 1], worried: [2, 3], counting: [4, 1], glad: [5, 1], laughing: [6, 6], away: [7, 7] };
 /* and of `dot`. A region whose teller isn't Marlo has its own (`faces`) */
 const DOT = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
+/* and of `captain`, who is Juno */
+const JUNO = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const STORY = {
   gumwood: { ...PATIENTS.gumwood, nights: [
     { before: [
@@ -90,6 +92,50 @@ const STORY = {
       [null, 'lost', 'Timmy says the mine has stopped. Somebody left a lamp lit down there, hung very low.', 'uneasy'],
       [D, 'away', 'That post. If it ever does turn up, it’d smell of bread.', 'sad'],
       [null, 'away', 'At her desk, Rosa looks at a drawer, and doesn’t say anything.'],
+    ] },
+  ] },
+  /* one root canal treatment, over three nights: what hurts, and it isn't always where it hurts; the canal nobody expected; and right to the end, and sealed. The last scene is the end of Act 1 */
+  canals: { ...PATIENTS.canals, faces: JUNO, nights: [
+    { before: [
+      [J, 'short', 'I’m not a patient. I’m a ferry captain having a sit-down.', 'funny'],
+      [YOU, 'calm', 'Which tooth is it?'],
+      [J, 'pointing', 'This one. Or the one under it. On Sundays it’s my ear.'],
+      [YOU, 'calm', 'A sore nerve can do that. You can feel it somewhere it isn’t.'],
+      [J, 'away', 'It’s worst lying down. So I don’t lie down. I’ve got very good at leaning.', 'sad'],
+      [J, 'calm', 'I whistle, and it takes the edge off. Same five notes. I didn’t make them up, before you ask.', 'uneasy'],
+    ], after: [
+      [J, 'lost', 'Huh. It’s gone quiet. I could hear the engine.'],
+      [YOU, 'calm', 'It was the top one all along. The nerve in it is badly inflamed, and it won’t get better by itself.'],
+      [YOU, 'calm', 'We clean out the canals inside the tooth, and you keep the tooth.'],
+      [J, 'laughing', 'I’ve canals? In my own tooth? And nobody told the ferry?', 'funny'],
+      [null, 'calm', 'Timmy says there are three of them on the map down there. He says he could hear four.', 'uneasy'],
+    ] },
+    { before: [
+      [J, 'glad', 'Slept. Two hours, in the wheelhouse, sitting up. I dreamed of sleeping.'],
+      [J, 'sorry', 'It’s back, though. Not so loud. Like somebody moving furniture upstairs.', 'sad'],
+      [YOU, 'calm', 'We cleaned three canals. Teeth like this one often have a fourth, and it hides.'],
+      [J, 'pointing', 'I’ve taken half this town across to the dentist on the mainland. Four times a day, for years.'],
+      [J, 'away', 'I always waited in the boat.', 'sad'],
+    ], after: [
+      [J, 'laughing', 'It was behind a WALL? Twenty years I’ve looked for a shortcut like that.', 'funny'],
+      [YOU, 'calm', 'It’s narrow, and it’s easy to miss. We only found it because we kept looking.'],
+      [YOU, 'calm', 'But somebody’s been living at the end of it for a long time.', 'uneasy'],
+      [J, 'lost', 'A lodger. In my tooth. Does he whistle?'],
+      [null, 'lost', 'Timmy has to think about it. He says yes. Five notes.'],
+    ] },
+    { before: [
+      [J, 'calm', 'Tied the ferry up myself. There’s a sign on it. It says BACK SOON. It’s never said that before.'],
+      [J, 'sorry', 'I’ll say it once. It hurts. It’s hurt for a long time.', 'sad'],
+      [YOU, 'calm', 'Thank you for telling me.'],
+      [YOU, 'calm', 'Tonight we clean right down to the end, and then we seal it, so nobody can move back in.'],
+      [J, 'away', 'If he asks, tell him I never minded the company.'],
+    ], after: [
+      [J, 'glad', 'I lay down. Nothing happened. It was marvelous.'],
+      [YOU, 'calm', 'It’s clean and it’s sealed. It’ll want a crown on top, to keep it strong.'],
+      [J, 'laughing', 'A crown. Wait till I tell the gulls.', 'funny'],
+      [null, 'calm', 'Timmy says there’s a wall at the very bottom, where no patient could reach. There’s a neat little arrow on it.', 'uneasy'],
+      [null, 'lost', 'And two sets of initials: A.L., and a tiny S. The A.L. is like the one in his headlamp.'],
+      [null, 'lost', 'Somebody has been down here before him.'],
     ] },
   ] },
 };

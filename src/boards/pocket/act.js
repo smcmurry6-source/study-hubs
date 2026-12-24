@@ -1,10 +1,12 @@
 /* Acts out what the rules say happened: each event becomes a movement, a sound and a number, in order. The rules are always ahead;
    `show` is what's on the screen so far, and catches up when everything has been acted out. */
 'use strict';
-const F = require('./rules/fight.js'), GERM = require('./data/germs.js'), CHARMS = require('./data/charms.js'), { def } = require('./rules/verbs.js');
+const F = require('./rules/fight.js'), GERM = require('./data/germs.js'), CHARMS = require('./data/charms.js'), { def } = require('./rules/verbs.js'), { FAMILIES } = require('./data/instruments.js');
 /* the ones that say how a turn went; without any of them, drawing is the thing to show */
 const SEEN = new Set(['attack', 'block', 'numb', 'dose', 'set', 'loose', 'heal', 'hurt']);
 
+/* what a germ does about it, besides the words over its head */
+const BACK = { 'got up again': 'rise', 'came back': 'rise', 'found it': 'found' };
 /* what an instrument sounds like as it lands, by how it's used (burrow.js) */
 const HIT = { scaler: 'scaler', drill: 'drill', bash: 'bash', beam: 'light', floss: 'floss', throw: 'numb' };
 
@@ -56,7 +58,8 @@ module.exports = function acting(page, W, sound) {
     async habit(e) {
       while (show.foes.length < S.foes.length) { const f = S.foes[show.foes.length]; show.foes.push(shot(f)); W.join(f.id, e.foe); }
       const f = show.foes[e.foe]; if ('hp' in e) f.hp = e.hp; if ('tartar' in e) { f.tartar = e.tartar; W.setPlates(e.foe, e.tartar, true); play('grow', 0, 0, e.foe); }
-      page.popup(at(3.3, e.foe), e.money ? `Took $${e.money}` : e.note[0].toUpperCase() + e.note.slice(1), 'note'); draw(); if (e.id === 'whitespot') await W.mend(e.foe); await W.wait(320);
+      const did = BACK[e.note], up = did === 'rise' && W[did](e.foe);
+      page.popup(at(3.3, e.foe), e.money ? `Took $${e.money}` : e.shrugs ? `Came back! ${FAMILIES[e.shrugs]} does half` : e.note[0].toUpperCase() + e.note.slice(1), 'note'); if (up) { await up; f.numb = !!S.foes[e.foe].numb; } draw(); if (e.id === 'whitespot') await W.mend(e.foe); if (did === 'found') { f.loose = true; await W.found(e.foe); draw(); } await W.wait(320);
     },
     async down(e) { const end = finale(e.foe); gone(e.foe); if (!end) sulk(); await W.foeDies(e.foe, end); },
     async left(e) { gone(e.foe); await W.slipAway(e.foe); },

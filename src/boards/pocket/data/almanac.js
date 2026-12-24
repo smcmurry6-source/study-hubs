@@ -12,6 +12,11 @@ const TRUE = {
   gremlin: { ref: 'CAR-7', text: 'How often you have sugar matters, as well as how much. Between meals, each time makes the acid last longer.' },
   whitespot: { ref: 'EST-9', text: 'A white spot looks chalky because enamel that has lost mineral bends light differently. Its pores hold air or saliva.' },
   cavity: { ref: 'CAR-1', text: 'Decay comes and goes: teeth lose mineral and take it back, all the time. A cavity is what’s left when they lose more.' },
+  wisp: { ref: 'EN-4', text: 'An inflamed nerve can ache by itself, linger after something cold, and be felt in another place entirely.' },
+  faecalis: { ref: 'EN-95', text: 'When a root canal treatment fails, it’s most often bacteria that stayed on in the canal, or got back in past a leak.' },
+  raft: { ref: 'EN-94', text: 'Once the pulp has died, bacteria settle in the canals. A root canal treatment brings their number down and keeps more out.' },
+  fourthcanal: { ref: 'EN-68', text: 'Upper first molars often hide a second canal in one root, the mesiobuccal. Scans found it in about two out of three.' },
+  lodger: { ref: 'EN-91', text: 'A tooth that still isn’t well after a root canal needn’t be lost. Cleaning the canals again is one of the choices.' },
 };
 /* which region's wrapper has which word, in the order they read (docs/boards/game/OUTLINE.md). Where each one is hidden is ui/notice.js WRAPS */
 const WORDS = [['echo', 'come'], ['papilla', 'and'], ['canals', 'see'], ['redline', 'me'], ['fair', 'I'], ['gumwood', 'kept'], ['enamel', 'your'], ['bridgeworks', 'seat']];
