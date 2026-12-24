@@ -196,13 +196,17 @@ module.exports = function burrow(w) {
   async function got() { cheer(3); glow(T.x, 74, C.gold, 46, .5); ring(T.x, 74, C.gold, 40, .45); await wait(420); }
   async function goOn() { T.shieldTo = 0; steps(620, 5); const a = T.x; setA(T, 'run', 14); await tween(620, k => { T.x = lerp(a, 190, k * k); if (Math.random() < .35) puffs(T.x - 8, 2, 1, { s: 2.4, s1: 4.5 }); }, 'lin'); w.flash = .7; w.flashC = [.08, .04, .1]; }
 
+  /* the path opens out: the camera goes back for one look at all of it, with Timmy small in it, and stays a breath. Resolves when it's been seen; w.wait is what a tap cuts short (main.js) */
+  function postcard(on) { if (on) { reset(); w.span = { more: 150, x: 0 }; T.x = -52; w.wide = true; } else { w.span = null; w.wide = false; } w.home(); }
+
   /* ---------- the burrow ---------- */
-  const LAMPS = [[-128, 98], [-24, 112], [104, 104], [206, 96], [-236, 92], [306, 104]], MOTES = Array.from({ length: 54 }, () => ({ x: rand(-300, 300), y: rand(4, 170), z: rand(.6, 1.3), p: rand(0, TAU), v: rand(3, 9), w: Math.random() < .28 }));
+  /* the last of the lanterns is the one nobody lights: Gumwood's legend (LORE.md) */
+  const LAMPS = [[-128, 98], [-24, 112], [104, 104], [206, 96], [-236, 92], [306, 104], [62, 90]], DARK = 6, MOTES = Array.from({ length: 54 }, () => ({ x: rand(-300, 300), y: rand(4, 170), z: rand(.6, 1.3), p: rand(0, TAU), v: rand(3, 9), w: Math.random() < .28 }));
   function drawFight(dt) {
     const X = (x, p = 1) => V.ax + (x - V.x * p) + V.jx, Y = (y, p = 1) => V.ay - (y - V.y * p) + V.jy, fl = i => 1 + .07 * Math.sin(w.time * 9 + i * 7) * Math.sin(w.time * 5.3 + i * 3);
     heal = lerp(heal, healTo, 1 - Math.exp(-1.3 * dt)); T.shield = lerp(T.shield, T.shieldTo, 1 - Math.exp(-12 * dt)); step(T, dt); G.forEach(g => step(g, dt)); const mad = G.some(g => g.on && g.rage && !g.baby);
     const well = place.draw({ X, Y, dt, heal, fl });
-    LAMPS.forEach(([x, y], i) => { const a = Math.sin(w.time * .9 + i * 1.7) * .05, L = Math.max(y + 60, V.top + 10) - y, px = X(x, .96) + Math.sin(a) * L, py = Y(y, .96); for (let k = 0; k < L + 14; k += 8) w.E.fx(0, Math.floor(X(x, .96) + Math.sin(a) * (L - k)) + .5, Math.floor(py - k) - 3.5, -12, .5, 4, 0, 0, k % 16 ? [.24, .12, .18] : [.3, .16, .2], 1, false); w.E.spr('lamp', 0, px, py, -10, { rot: a }); w.E.light(px, py + 13, 44, 172, .62 * fl(i) * (1 - well * .12), C.warm, .17); });
+    LAMPS.forEach(([x, y], i) => { const a = Math.sin(w.time * .9 + i * 1.7) * .05, L = Math.max(y + 60, V.top + 10) - y, px = X(x, .96) + Math.sin(a) * L, py = Y(y, .96); for (let k = 0; k < L + 14; k += 8) w.E.fx(0, Math.floor(X(x, .96) + Math.sin(a) * (L - k)) + .5, Math.floor(py - k) - 3.5, -12, .5, 4, 0, 0, k % 16 ? [.24, .12, .18] : [.3, .16, .2], 1, false); w.E.spr('lamp', 0, px, py, -10, { rot: a }); if (i !== DARK) w.E.light(px, py + 13, 44, 172, .62 * fl(i) * (1 - well * .12), C.warm, .17); else place.ribbon(px, py, a); });
     // the headlamp, a cool rim from the crack in the roof, and mushrooms that glow
     w.E.light(X(T.x + 16), Y(T.y + 46), 96, 135, T.set === 'nap' ? .1 : .26, [1.25, 1.1, .85], T.set === 'nap' ? 0 : .04); w.E.light(X(134), Y(16), 74, 78, .5, C.teal, .11); w.E.light(X(-108), Y(14), 74, 70, .42, C.fire, .08); w.E.light(X(-2), Y(-44), 120, 170, .3, [1.2, .7, .8], 0);
     for (const F of on()) w.E.light(X(F.x), Y(30 * F.k), 90, 110 * F.k, F.rage ? .35 : .14, F.rage ? C.fire : F.L.glow, F.rage ? .1 : .04);
@@ -239,5 +243,5 @@ module.exports = function burrow(w) {
   /* what the camera leans on: Timmy and whoever is nearest him */
   const middle = () => (T.x + (on()[0] || prop || { x: 56 }).x) / 2 + 14;
   return { dress, middle, api: { reset, enter, carry, join, attack, throwTool: (id, to, onLand) => throwTool(id, G[to[0]], onLand, false, to.map(i => G[i])), guard, gleam, beam, cut, foeMove, rage, foeDies, befriend, slipAway, timmyFalls, setPlates, foePos, timPos, poison, cheer, flinch, roarSmall, arrive, sleep, got, goOn,
-    block(on) { T.shieldTo = on ? 1 : 0; if (T.set === 'idle' || T.set === 'dam') rest(T); }, dose(i, n) { G[i].dose = n; }, aim(i) { aimed = i; }, here: () => prop && prop.who, bloom: place.cleared, propPos: h => ({ x: prop ? prop.x : 56, y: h * 24 }), look: LOOK.of, way: wayOf, grumble: i => says(G[i]), well: place.well, bleed: place.bleed }, drawFight };
+    block(on) { T.shieldTo = on ? 1 : 0; if (T.set === 'idle' || T.set === 'dam') rest(T); }, dose(i, n) { G[i].dose = n; }, aim(i) { aimed = i; }, here: () => prop && prop.who, hides: x => !!prop && Math.abs(prop.x - x) < 34, bloom: place.cleared, propPos: h => ({ x: prop ? prop.x : 56, y: h * 24 }), look: LOOK.of, way: wayOf, grumble: i => says(G[i]), well: place.well, bleed: place.bleed, wrapper: place.wrapper, postcard }, drawFight };
 };

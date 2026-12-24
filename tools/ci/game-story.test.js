@@ -1,0 +1,123 @@
+// The story's bones (docs/boards/game/LORE.md, OUTLINE.md), with no page: what the town remembers of you (rules/memory.js, data/callbacks.js), The Harbor Molar (data/molar.js) and what answers
+// a tap on the way down (data/notice.js). Every line is played into being on a real save with the game's own functions, and none may speak of what hasn't happened.
+//      node --test tools/ci/game-story.test.js
+'use strict';
+const test = require('node:test'), assert = require('node:assert/strict'), eq = assert.deepEqual, ok = assert.ok;
+const src = '../../src/boards/pocket/', data = f => require(src + 'data/' + f), BACK = data('callbacks.js'), MOLAR = data('molar.js'), NOTICE = data('notice.js'), { STAFF, REGULARS } = data('town.js'), PAY = data('staff.js'), ROOMS = data('rooms.js'), GERM = data('germs.js'), THINGS = data('things.js'), { scene } = data('scenes.js'), KITS = data('kits.js');
+const T = require(src + 'rules/talk.js'), M = require(src + 'rules/memory.js'), P = require(src + 'rules/molar.js'), N = require(src + 'rules/night.js'), saves = require(src + 'save.js'), { WRAPS } = require(src + 'ui/notice.js');
+const DAY = 864e5, NOW = Date.UTC(2027, 3, 20, 15), HOUR = 36e5, clone = x => JSON.parse(JSON.stringify(x)), keys = Object.keys;
+const SEASONS = ['winter', 'spring', 'summer', 'fall'], PARTS = ['morning', 'evening', 'night'], WET = ['snow', 'rain', 'fog'];
+
+/* ---------- a player ---------- */
+function player(at = NOW) {
+  const p = { at, sky: { s: { name: 'spring' }, part: 'morning', wet: { snow: 0, rain: 0, fog: 0 } } }, m = {}; p.save = saves.open({ getItem: k => k in m ? m[k] : null, setItem: (k, v) => { m[k] = String(v); } }, () => p.at);
+  p.facts = (who = []) => T.facts(p.save, p.sky, who, p.at);
+  /* a night as main.js settle() leaves it: the germs met, then how it ended */
+  p.night = ({ won = true, foes = ['gingi'], friends = [], hp = 40, kit = 'student', hour = 21, season = p.sky.s.name, flowers = 0, story = 0 } = {}) => {
+    const { save } = p, n = Object.assign(N.create({ seed: 5, kit }), { won, hp, friends, flowers }), eve = save.eve, who = story ? 'story' + story : 'patient' + save.level; save.began(); M.fought(save, { over: won ? 'win' : 'lose', foes: foes.map(id => ({ id })) }, p.at); if (won) save.won();
+    if (story && won) save.mark('story:gumwood', story); if (flowers) save.mark('flowers:gumwood', save.far('flowers:gumwood') + flowers); friends.forEach(id => save.mark('friend:' + id, save.far('friend:' + id) + 1)); const run = M.slept(save, n, { eve, season, hour, now: p.at });
+    save.setEve({ won, run, who, friends, bloom: !!flowers, again: !!(won && eve && !eve.won && eve.who === who) }); return p;
+  };
+  p.visit = (gift = '', name = 'Virgil') => { p.save.visited({ chair: { case: 'c', who: { name }, end: { well: true } }, day: {}, pay: 5, gift }); return p; };
+  p.room = r => { while (!p.save.levels[r]) { p.save.earn(9000); ok(p.save.buy(r), r); } }; p.hire = id => { p.room(PAY[id].room); p.save.earn(PAY[id].cost); p.save.hire(id); return p; };
+  return p;
+}
+/* how each thing that can be true comes true. n: how many */
+const times = (n, f) => { for (let i = 0; i < n; i++) f(i); }, tough = id => GERM.GERMS[id] && ['tough', 'boss'].includes(GERM.GERMS[id].role);
+const HOW = {
+  did: (p, who, what) => { ok(scene(who).keep.includes(what), `${who} ${what} is kept`); ok(scene(who).offers.includes(what)); M.chose(p.save, who, what, p.at); }, lost: (p, id) => p.night({ won: false, foes: id ? [id] : undefined }), beat: (p, id) => p.night({ foes: [id] }), got: (p, id) => { p.night({ won: false, foes: [id] }); p.at += DAY; p.night({ foes: [id] }); },
+  pal: (p, id) => p.night({ friends: [id] }), close: p => p.night({ hp: 3 }), late: p => p.night({ hour: 1 }), kit: (p, id) => { ok(KITS[id], id); p.night({ kit: id }); }, won: (p, s) => p.night({ season: s }), again: p => { p.night({ won: false }); p.night(); }, made: p => p.night({ friends: ['trep'] }), bloom: p => p.night({ flowers: 1 }),
+  climb: (p, n) => times(+n, () => p.night()), run: (p, n) => times(+n, () => p.night()), wins: (p, n) => times(+n, i => p.night({ won: true })), nights: (p, n) => times(+n, () => p.night({ won: false })), flowers: (p, n) => times(+n, () => p.night({ flowers: 1 })), friend: (p, id, n) => times(+n, () => p.night({ friends: [id] })), friends: p => p.night({ friends: ['trep'] }),
+  cases: (p, n = 1) => times(+n, () => p.visit()), gifts: (p, n = 1) => times(+n, () => p.visit('plant')), gave: (p, id) => { ok(THINGS[id].start && THINGS[id].art[0] === 'thanks', id); p.visit(id); }, first: p => p.visit(), pets: (p, n = 1) => p.save.tally({ pets: +n }), decor: p => { p.save.earn(9000); ok(p.save.shop('crate', 10, 9)); },
+  put: (p, id, room) => { ok(THINGS[id], id); if (!ROOMS[room].own) p.room(room); p.save.place(id + ':1', room + ' l 4 1'); }, wrap: (p, r) => { ok(WRAPS[r], r); p.save.mark('wrap:' + r, M.first(p.at)); }, room: (p, r) => { if (!ROOMS[r].own) p.room(r); }, staff: (p, id) => p.hire(id),
+  told1: p => { p.night({ story: 1 }); p.save.mark('told:gumwood:1:after', M.first(p.at)); }, told2: p => { HOW.told1(p); p.night({ story: 2, foes: ['calculus'] }); p.save.mark('told:gumwood:2:after', M.first(p.at)); }, told3: p => { HOW.told2(p); p.night({ story: 3, foes: ['redcomplex'] }); p.save.mark('told:gumwood:3:after', M.first(p.at)); },
+  away: (p, n = 8) => { p.at -= n * DAY; M.back(p.save, p.at); p.at += n * DAY; M.back(p.save, p.at); },
+};
+/* a player for whom all of it is true, and nothing it says isn't. What's `old:` was ten days ago, last night was last night */
+const LAST = ['won', 'lost', 'again', 'made', 'bloom', 'run'];
+function life(need) {
+  const p = player(), want = need.split(' ').filter(w => w && w[0] !== '!'), sky = w => { if (SEASONS.includes(w)) p.sky.s.name = w; else if (PARTS.includes(w)) p.sky.part = w; else if (WET.includes(w)) p.sky.wet[w] = 1; else return false; return true; }, how = w => { const [k, ...a] = w.split(':'); ok(HOW[k], `nothing in the game makes "${w}" true`); HOW[k](p, ...a); };
+  if (need.includes('!spring')) p.sky.s.name = 'summer'; const rest = want.filter(w => !sky(w)), old = rest.filter(w => w.startsWith('old:')), last = rest.filter(w => LAST.includes(w.split(':')[0]) && !/^(won|lost):/.test(w)), then = rest.filter(w => !old.includes(w) && !last.includes(w)); const deep = then.filter(w => !/^told/.test(w)), told = then.filter(w => /^told/.test(w));
+  p.at = NOW - 14 * DAY; told.forEach(how); p.at = NOW - 10 * DAY; old.forEach(w => how(w.slice(4))); p.at = NOW - 3 * DAY; deep.filter(w => !w.startsWith('away')).forEach(how); p.at = NOW; deep.filter(w => w.startsWith('away')).forEach(how);
+  /* one night that is all of it at once */
+  p.at = NOW - 6 * HOUR; if (last.length) { const has = k => last.some(w => w.split(':')[0] === k), run = last.find(w => w.startsWith('run:')); if (has('lost')) p.night({ won: false }); else { if (has('again')) p.night({ won: false }); if (run) times(+run.split(':')[1] - 1, () => p.night()); p.night({ friends: has('made') ? ['trep'] : [], flowers: has('bloom') ? 1 : 0 }); } } p.at = NOW; return p;
+}
+const holds = (need, why) => { const p = life(need), t = p.facts(); ok(T.fits(need, t), `${why}: "${need}" can't all be true. It has: ${[...t].join(' ')}`); return p; };
+
+/* ---------- every line of it ---------- */
+const NOTES = keys(NOTICE).flatMap(r => NOTICE[r].flatMap(o => o.says.map(l => [`${r} ${o.id}`, [o.needs || '', T.needs(l)].filter(Boolean).join(' '), T.words(l)])));
+const PAPER = [...MOLAR.heads.map(([a, b, n = '']) => ['head', n, `${a}. ${b}`]), ...['log', 'small', 'fixed', 'radio', 'letters'].flatMap(k => MOLAR[k].map(l => [k, T.needs(l), T.words(l)])), ...MOLAR.serials.flat().map(l => ['serial', '', l])], LINES = [...BACK, ...PAPER, ...NOTES];
+test('every line is short enough, said once, by somebody there is', () => {
+  ok(BACK.length >= 60, `${BACK.length} callbacks`); ok(BACK.filter(l => l[1].includes('old:')).length >= 12, 'and enough of them look back a while'); const printed = ['radio', 'letter'], says = new Set([...keys(STAFF), ...keys(REGULARS), 'floss', 'germ', ...printed, ...keys(GERM.GERMS).filter(id => GERM.GERMS[id].role === 'small')]);
+  for (const l of BACK) { eq(l.length, 3); ok(says.has(l[0]), l[0]); ok(l[1], `"${l[2]}" remembers nothing`); ok(l[2].length <= (printed.includes(l[0]) ? 170 : 110), `${l[2].length}: ${l[2]}`); if (l[0] === 'marlo') ok(/told/.test(l[1]), l[2]); }
+  for (const [, , t] of NOTES) ok(t.length <= 110, t); for (const s of MOLAR.serials) eq(s.length, MOLAR.serials[0].length); const all = LINES.map(l => l[2]); eq(all.filter((t, i) => all.indexOf(t) !== i), []); for (const t of all) { ok(!/["']/.test(t), `curly quotes: ${t}`); ok(!/Linwood|\bquestions?\b|percent|\bscore|streak|\bquit/i.test(t), t); }
+});
+test('every line can come true, and does come up', () => {
+  for (const [who, need] of LINES) holds(need, who);
+  /* by day, by night and in print: whoever says it has it to say once it's true, and gets to it */
+  for (const [who, need, text] of BACK) { const p = life(need); if (STAFF[who]) { if (who === 'rosa') p.save.mark('story:gumwood', 3); p.hire(who); } else if (REGULARS[who] && who !== 'marlo') p.room(REGULARS[who].room); if (STAFF[who]) ok(p.save.staff.includes(who)); if (REGULARS[who]) ok(T.known(p.save.levels, p.save.data.best).includes(who), `${who} is about`); ok(T.fits(need, p.facts()), text);
+    let heard = [], got, n = 0; const seen = []; while (n < 90 && (got = T.recall(BACK, [who], [who, 'floss'], p.facts(), heard, n++)) && !seen.includes(got.text)) { heard = got.heard; seen.push(got.text); } ok(seen.includes(text), `${who} never says: ${text}`); }
+});
+test('for somebody new nobody has anything to bring up, and nothing that is remembered is true yet', () => {
+  const t = player().facts(); for (const l of BACK) ok(!T.fits(l[1], t), l[2]); for (const l of BACK) for (const w of l[1].split(' ').filter(w => w[0] !== '!' && !SEASONS.includes(w))) ok(!t.has(w), w); eq(T.recall(BACK, [...keys(STAFF), ...keys(REGULARS)], ['floss'], t, [], 1), null);
+  /* and each thing brings only itself: with any one of them missing, the line waits */
+  for (const [who, need, text] of BACK) { const want = need.split(' ').filter(w => w[0] !== '!' && w !== 'told1'); if (want.length > 1) for (const w of want) { const rest = want.filter(x => x !== w).join(' '), f = life(rest).facts(); if (!f.has(w)) ok(!T.fits(need, f), `${who} without ${w}: ${text}`); } }
+});
+/* the words that say something happened, and what has to be true for them. A name before the : is any of its kind */
+const SAYS = [[/\{friend\}/, ['made']], [/\{first\}|first patient|First name/, ['old:first']], [/\braft\b|Three (on|of them)/i, ['redcomplex', 'told3']], [/Calculus|old rock|the rock\b|Rock with/i, ['calculus', 'told2']], [/(my|One|Marlo’s) toothbrush/i, ['told2', 'beat:calculus']], [/past midnight|at this hour/i, ['late']], [/wrapper/i, ['wrap']], [/\bbox\b.*(shook|hand)|I have been shaken/i, ['did:box']], [/\bfairy\b/i, ['did:fairy']], [/for an interview|résumé/i, ['did:hopeful']], [/basket/i, ['did:picker']],
+  [/nights? (running|in a row)|in a row/i, ['climb', 'run']], [/picnic|flowers (on|where|seen)|by the flowers|grew overnight|now there’s a bee/i, ['flowers', 'bloom']], [/crossed? it out|You’re back|There you are|light on again|sleeping on your coat/i, ['away']], [/drawing up/i, ['put:drawing']], [/(up|down) in Gumwood last night|Timmy (is|was) (home|back)/i, ['won', 'lost']], [/\bsnow/i, ['snow', 'winter', 'won:winter', 'log']], [/watering can|gravel|blanket|glass house/i, ['pal', 'friends']], [/hand(shake|s with)/i, ['pal:fuso', 'friend:fuso', 'did:box']], [/lighthouse job|Marlo/, ['told', 'log', 'fixed']]];
+test('nobody mentions what hasn’t happened', () => {
+  for (const [who, need, text] of [...BACK, ...PAPER, ...NOTES]) { if (who === 'serial') continue; const on = [who, ...need.split(' ').filter(w => w[0] !== '!')]; for (const [says, any] of SAYS) if (says.test(text)) ok(any.some(a => on.some(w => w === a || w.startsWith(a) || w.endsWith(':' + a) || w.includes(a))), `${who}: "${text}" needs one of ${any}, and has "${need}"`);
+    for (const id in STAFF) if (id !== 'rosa' && id !== who && new RegExp(`\\b${STAFF[id].name}\\b`).test(text) && !['fixed', 'log'].includes(who)) ok(need.includes('staff:' + id), `${who}: ${text}`); }
+});
+test('what is less than a week old isn’t old, and a run is only as long as it lasted', () => {
+  const p = player(); p.night({ friends: ['trep'] }); ok(p.facts().has('pal:trep') && !p.facts().has('old:pal:trep')); p.at += 6 * DAY; ok(!p.facts().has('old:pal:trep')); p.at += DAY; ok(p.facts().has('old:pal:trep')); p.night({ friends: ['trep'] }); ok(p.facts().has('old:pal:trep'), 'the first time is the one that counts');
+  p.night(); ok(p.facts().has('run:3')); p.night({ won: false }); ok(!p.facts().has('run:1')); ok(p.facts().has('climb:3')); p.night(); ok(p.facts().has('run:1') && !p.facts().has('run:3') && p.facts().has('climb:3')); const q = player(); q.night({ won: false, foes: ['calculus'] }); eq(q.facts().has('got:calculus'), false); q.at += DAY; q.night({ foes: ['calculus', 'gingi'] }); ok(q.facts().has('got:calculus')); ok(!q.facts().has('beat:gingi'), 'only the ones worth remembering');
+  const r = player(); r.night({ foes: ['calculus'] }); r.at += DAY; r.night({ won: false, foes: ['calculus'] }); ok(!r.facts().has('got:calculus'), 'beaten first and lost to later isn’t coming back from it');
+});
+test('something is brought up once, by whoever is there, and comes round again only after all of it has', () => {
+  const p = holds('old:close got:redcomplex did:fairy:rest did:picker:drawer flowers:5', 'a player'); p.room('break'); p.room('garden'); p.hire('ines'); const could = [...p.save.staff, ...T.known(p.save.levels, p.save.data.best)], can = BACK.map((l, i) => i).filter(i => could.includes(BACK[i][0]) && T.fits(BACK[i][1], p.facts())); ok(can.length > 3, `${can.length}`); let heard = []; const said = [];
+  for (let n = 0; n < can.length; n++) { const got = T.recall(BACK, could, could, p.facts(), heard, n * 5 + 2); heard = got.heard; said.push(got.at); } eq([...said].sort((a, b) => a - b), can); ok(T.recall(BACK, could, could, p.facts(), heard, 1), 'then it starts over'); eq(T.recall(BACK, [BACK[can[0]][0]], [...could], p.facts(), can.slice(0, -1), 1) === null || BACK[can.at(-1)][0] === BACK[can[0]][0], true, 'somebody with nothing new waits for the others');
+});
+
+/* ---------- two players ---------- */
+/* everything that's brought up to somebody, and printed, over so many days and nights from here */
+function hears(p, days, how) {
+  const out = new Set(), said = {}, box = { said: k => said[k] || [], say: (k, l) => { said[k] = l; } }; let heard = [], n = 0; for (let d = 0; d < days; d++) { how(d); p.at += 12 * HOUR; const t = p.facts(), who = [...p.save.staff, ...T.known(p.save.levels, p.save.data.best), 'floss'], got = T.recall(BACK, who, who, t, heard, n++), dark = T.recall(BACK, ['germ', 'gingi', 'trep', 'fuso'], ['germ', 'gingi', 'trep', 'fuso'], t, heard, n++);
+    if (got) { heard = got.heard; ok(T.fits(BACK[got.at][1], t)); out.add(got.text); } if (dark) { heard = [...new Set([...heard, ...dark.heard])]; ok(T.fits(BACK[dark.at][1], t)); out.add(dark.text); } const i = P.issue(MOLAR, BACK, t, { night: p.save.fights, id: M.today(p.at) * 1000 + p.save.fights, ...box }); if (i.yours.radio) out.add(i.radio); if (i.yours.letter) out.add(i.letter); out.add(i.head[0]); p.at += 12 * HOUR; } return out;
+}
+test('two players with different nights hear different things', () => {
+  const a = player(), b = player(); for (const p of [a, b]) { p.room('break'); p.room('garden'); p.room('lab'); p.hire('ines'); }
+  const one = hears(a, 14, d => { M.chose(a.save, 'box', 'bargain', a.at); a.night({ won: d % 3 > 0, foes: d % 2 ? ['calculus'] : ['gingi'], friends: d % 4 ? [] : ['trep'], hour: d % 5 ? 21 : 1 }); a.save.tally({ pets: 2 }); });
+  const two = hears(b, 14, d => { M.chose(b.save, 'fairy', 'rest', b.at); M.chose(b.save, 'picker', 'drawer', b.at); b.night({ hp: d % 4 ? 40 : 2, flowers: d % 3 ? 0 : 1 }); b.visit(d % 2 ? '' : 'plant'); });
+  const both = [...one].filter(t => two.has(t)), just = [...one].filter(t => !two.has(t)).length, other = [...two].filter(t => !one.has(t)).length; console.log(`# one heard ${one.size} things, the other ${two.size}, and ${both.length} were the same`); ok(one.size > 12 && two.size > 12); ok(just > 8 && other > 8, `${just} and ${other} of their own`); ok(both.length < Math.min(one.size, two.size) / 2);
+  ok([...one].some(t => /hand in the box|WHOLE HAND/.test(t)) && ![...two].some(t => /hand in the box|WHOLE HAND/.test(t))); ok([...two].some(t => /Small woman|filled his basket/.test(t)) && ![...one].some(t => /Small woman|filled his basket/.test(t)));
+});
+test('two devices agree on what happened and when', () => {
+  const a = player(), b = player(); b.save.take(clone(a.save.data)); a.night({ foes: ['calculus'], friends: ['trep'] }); b.at += 3 * DAY; b.night({ foes: ['calculus'], hp: 2, hour: 1 }); a.visit('', 'Virgil'); b.visit('', 'Pearl'); const A = clone(a.save.data), B = clone(b.save.data); a.save.take(B); b.save.take(A); eq(a.save.data, b.save.data); eq(M.ago(a.save.far('beat:calculus'), NOW + 9 * DAY), 9, 'the earlier of the two'); eq(a.save.first, 'Virgil', 'and who was first'); ok(a.save.has('close') && a.save.has('late') && a.save.has('pal:trep'));
+  const c = player(); M.back(c.save, c.at); c.at += 5 * DAY; M.back(c.save, c.at); eq(c.save.away, null); c.at += 40 * DAY; M.back(c.save, c.at); eq(c.save.away.v, 40); ok(c.facts().has('away:30')); M.back(c.save, c.at + 1000); eq(c.save.away.v, 40); c.at += 3 * DAY; ok(!c.facts().has('away'), 'noticed for two days');
+  /* a save from before any of this: what was only ever 1 happened, and nobody claims to know when */
+  const d = player(); d.save.mark('told:gumwood:1:after', 1); ok(d.facts().has('told1') && !d.facts().has('old:told1'));
+});
+
+/* ---------- The Harbor Molar ---------- */
+const press = p => { const said = {}, box = { said: k => said[k] || [], say: (k, l) => { said[k] = l; } }; return (id, night = p.save.fights, t = p.facts()) => P.issue(MOLAR, BACK, t, { night, id, ...box }); };
+test('everything in the paper gets printed, and only what is so', () => {
+  const got = { head: new Set(), small: new Set(), fixed: new Set(), radio: new Set(), letter: new Set(), log: new Set() }, by = { small: 'small', fixed: 'fixed', radio: 'radio', letter: 'letters', log: 'log' };
+  const run = need => { const p = life(need), t = p.facts(), print = press(p); for (let i = 1; i < 90; i++) { const o = print(i, 40 + i % 7, t); got.head.add(o.head[0]); if (o.brief) ok(o.brief !== o.head[0]); eq(o.ads.length, 4); eq(new Set(o.ads).size, 4); ok(o.log && o.radio && o.letter && o.fixed); o.ads.slice(2).forEach(x => got.small.add(x)); got.fixed.add(o.fixed); got.log.add(o.log); got.radio.add(o.radio); got.letter.add(o.letter); const h = MOLAR.heads.find(x => x[0] === o.head[0]); ok(T.fits(h[2] || '', t), h[0]); } };
+  for (const need of new Set(PAPER.map(l => l[1]))) run(need); for (const l of BACK.filter(l => ['radio', 'letter'].includes(l[0]))) run(l[1]);
+  eq(MOLAR.heads.map(h => h[0]).filter(h => !got.head.has(h)), []); for (const k in by) eq(MOLAR[by[k]].map(T.words).filter(w => !got[k].has(w)), [], k); eq(BACK.filter(l => l[0] === 'radio' || l[0] === 'letter').filter(l => !got[l[0]].has(l[2])).map(l => l[2]), []);
+});
+test('the night is news while it is, the first time for each kind of night; an issue opened again is the same one', () => {
+  const p = player(); let print = press(p); const quiet = print(1); ok(!/\b(won|lost)\b/.test(MOLAR.heads.find(h => h[0] === quiet.head[0])[2] || '')); p.night({ friends: ['trep'] }); const o = print(2); eq(o.head[0], 'Local germ changes sides'); eq(T.fill(o.head[1], p.save).slice(0, 4), 'Trep'); eq(print(2), o, 'as it was'); p.visit('plant'); p.save.tally({ pets: 50 }); eq({ ...print(2), log: 0 }, { ...o, log: 0 }, 'even after a busy day');
+  p.at += DAY; p.night({ won: false }); ok(/\blost\b/.test(MOLAR.heads.find(h => h[0] === print(3).head[0])[2])); p.at += 3 * DAY; ok(!/\b(won|lost)\b/.test(MOLAR.heads.find(h => h[0] === print(4).head[0])[2] || ''), 'three days on it’s about the town again');
+});
+test('the small ads that tell a story tell it in order, to the end, and stay there', () => {
+  const p = player(), print = press(p), at = MOLAR.serials.map(() => -1); for (let night = 0; night < 60; night++) print(night + 1, night).ads.slice(0, 2).forEach(ad => { const s = MOLAR.serials.findIndex(l => l.includes(ad)), k = MOLAR.serials[s].indexOf(ad); ok(k === at[s] || k === at[s] + 1, `${ad}: part ${k} after ${at[s]}`); at[s] = k; }); eq(at, MOLAR.serials.map(s => s.length - 1));
+});
+
+/* ---------- on the way down ---------- */
+test('each region that’s built has ten things to notice, each says all it has, and the wrapper waits for the first story', () => {
+  eq(keys(NOTICE), ['gumwood']); for (const r in NOTICE) { const l = NOTICE[r]; ok(l.length >= 10); eq(new Set(l.map(o => o.id)).size, l.length); for (const o of l) { ok(o.name && o.at.length === 3 && Math.abs(o.at[0]) < 160 && o.at[1] > -40 && o.at[1] < 140, o.id); ok(o.says.length > 1); const t = life('told2 flowers:1').facts(); if (o.needs) ok(T.fits(o.needs, t)); let heard = []; const said = new Set(); for (let n = 0; n < o.says.length; n++) { const got = T.pick(o.says, t, heard, n); heard = got.heard; said.add(got.text); } eq(said.size, o.says.length, o.id); ok(T.pick(o.says, player().facts(), [], 0), 'something for somebody new'); } }
+  eq(keys(WRAPS), keys(NOTICE)); for (const r in WRAPS) { ok(!T.fits(WRAPS[r].needs, player().facts())); ok(T.fits(WRAPS[r].needs, life('told1').facts())); ok(/^[a-z]+$/.test(WRAPS[r].word)); }
+});

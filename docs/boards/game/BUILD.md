@@ -117,10 +117,17 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   need code taken out first or a second script fetched later. What people say is `data/talk.js` (fetched as `game/talk.json`); a line with a condition is `[text, 'needs']`, and `facts()` in `rules/talk.js` is the list of what
   can be known, which is where `data/callbacks.js` can start. `save.eve` is what last night was like. The purse counts `right`, `sure`, `back` and `pets`, and `best` has `won:<season>` and `kit:<id>`, for DP-10 (LORE.md's and REWARDS.md's lists); Depths
   aren't counted yet, because none can be played. **Story threads placed:** Floss leaves by the same window each evening and is back in the morning; Rosa steps out to the front step each evening; Gus and the stopped clock; Marlo counts.
-- [ ] **DP-09b The story's bones.** [LORE.md](LORE.md): the whole story as a two-page outline, every thread with the brief that plants, repeats and pays it
+- [x] **DP-09b The story's bones.** [LORE.md](LORE.md): the whole story as a two-page outline, every thread with the brief that plants, repeats and pays it
   off; the memory and `data/callbacks.js` with its first 60 lines; The Harbor Molar; Gumwood's wrapper, legend, postcard and details. It comes before
   the opening because the opening plants half the clues. Send Sam the outline, and go on building.
   *Done when:* a test shows every callback can come up and none speaks of what hasn't happened; two made-up players with different nights hear different things.
+  *Done 2026-12-24. For the next session:* LORE.md's "As built" has how the memory, the paper and the tap spots work, and the recipe for a callback. **Code: about 4 KB of `pocket.js`'s 180 KB is left, but there is now a second
+  script,** `more.js` (4 KB of its 60 used; `src/boards/pocket/more.js`), fetched once the game is open: DP-10's almanac, notice board and milestones belong there. **The save is nearly full at its very largest** (31,058 of
+  31,744 bytes with all eight regions, the whole catalog and the longest night): anything DP-10 counts needs room made first, and the `at:` lines (where each thing stands) are the ones to shorten. One callback about once a visit by day and
+  one a night from a small germ; 71 so far, 16 of them about something more than a week old.
+  **Gumwood's list.** *Threads placed:* the first wrapper word (*kept*, in the brush fence once Marlo's first story is told); the lantern nobody lights, with a striped ribbon on it and everyone wrong about why; a line from Marlo's
+  logbook and "KEPT: one seat, front row" in every few issues of the Molar. *Eleven details to tap:* lantern, signpost, fence, round window, chimney, dentist's sign, crates, glowing mushroom, doorknob, flags, flowers.
+  *Callbacks:* the four trades that count, Old Calculus, the raft and the wrapper. *Postcard:* halfway down on a story night, once each.
 - [ ] **DP-10 Long play.** Helpers and befriending, the terrarium, kits' outfits, moods and Depths on screen, the almanac, the notice
   board, milestones, "When you say you're sure". The save starts counting what [REWARDS.md](REWARDS.md) needs (its "The save has to count" line lists it;
   a brief before this one that builds a counted thing counts it then).

@@ -13,13 +13,14 @@
      best    { level: 4, 'tool:hoe': 1 }               only grows: the higher one. tool: an instrument found; friend: nights a germ made
                                                        friends; story: how far a region's story is; seen: a thing that has been
                                                        explained (data/lessons.js); thanks: what patients have left, how many of each; won: a night cleared in that season;
-                                                       kit: one cleared with that kit
+                                                       kit: one cleared with that kit. Those two, and what the town remembers of you (rules/memory.js), hold the day it first happened
      last    { night: { at, v }, sound: { at, v } }    the newest one. sound: on or off, once it's been asked; music, effects: how loud, 0 to 1; night: the night in progress (rules/tonight.js); solace: the last
                                                        night was lost, and the next starts with a charm; day: who has come in today, by
                                                        their cases' ids; chair: the patient in the chair, and what's been picked (learn/cases.js); eve: how the last night went, { won, who: which patient, friends: which
                                                        germs made friends, bloom: a bleeding place healed, again: won after losing with the same patient }; read: what
                                                        was read in the Library for the next night, { night, units, at: [sections] }; carry: the charm the Surgery suite kept for it;
-                                                       at:letter:3: where that one thing was put in the practice, a line each (rules/place.js), so two devices' moves go together; paper:wait, floor:wait: what that room is done up in, or ''
+                                                       at:letter:3: where that one thing was put in the practice, a line each (rules/place.js), so two devices' moves go together; paper:wait, floor:wait: what that room is done up in, or ''; first: who was seen first, its `at` counted down so that the
+                                                       earlier of two stays; away: the last time nobody had played for a week or more, and how many days it was
      born    { id: 0 }                                 which save this is, and how many times it was started over; linked devices
                                                        have both ids. A save from before a start-over loses to the one after it
                                                        (whole, so there the order can matter when three have been apart)
@@ -125,10 +126,14 @@ function open(store, now = Date.now) {
     place(id, v, rest = {}) { change(s => { for (const k in rest) if (!s.last['at:' + k]) s.last['at:' + k] = { at: 1, v: rest[k] }; const k = 'at:' + id; s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v }; }); },
     get read() { return get('read', null); }, setRead(v) { if (v || get('read', null)) last('read', v); }, get carry() { return get('carry', null); }, setCarry(v) { if (v !== get('carry', null)) last('carry', v || null); },
     /* what only grows: is it there, how far it is, and more of it */
-    has(k) { return !!s.best[k]; }, far(k) { return s.best[k] || 0; }, mark(k, n = 1) { if (!(s.best[k] >= n)) change(s => { s.best[k] = Math.max(s.best[k] || 0, n); }); },
+    has(k) { return !!s.best[k]; }, far(k) { return s.best[k] || 0; }, mark(k, n = 1) { this.note({ [k]: n }); },
+    /* several at once, in one change */
+    note(o) { if (Object.keys(o).some(k => !(s.best[k] >= o[k]))) change(s => { for (const k in o) s.best[k] = Math.max(s.best[k] || 0, o[k]); }); },
+    /* who was seen first, by their first name, and when; and how many days it had been, the last time it was a week or more: { at, v } */
+    get first() { return get('first', ''); }, get since() { return s.last.first ? 4e12 - s.last.first.at : 0; }, get away() { return s.last.away || null; }, setAway(n) { last('away', n); },
     /* by day. A visit that's over is one change: how it came out, its pay and what they left, so none of it is ever there without the rest */
     get day() { return get('day', null); }, setDay(v) { last('day', v); }, get chair() { return get('chair', null); }, setChair(v) { if (v || get('chair', null)) last('chair', v ? JSON.parse(JSON.stringify(v)) : null); }, reread() { change(); },
-    visited({ chair, day, pay, gift }) { mine((p, s) => { p.earned += pay; if (chair.case) { p.cases++; if (chair.end.well) p.good++; } for (const [k, v] of [['chair', chair], ['day', day]]) s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v: JSON.parse(JSON.stringify(v)) }; if (gift) s.best['thanks:' + gift] = (s.best['thanks:' + gift] || 0) + 1; }); },
+    visited({ chair, day, pay, gift }) { mine((p, s) => { p.earned += pay; if (chair.case) { p.cases++; if (chair.end.well) p.good++; if (!s.last.first && chair.who.name) s.last.first = { at: 4e12 - now(), v: chair.who.name }; } for (const [k, v] of [['chair', chair], ['day', day]]) s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v: JSON.parse(JSON.stringify(v)) }; if (gift) s.best['thanks:' + gift] = (s.best['thanks:' + gift] || 0) + 1; }); },
     get solace() { return get('solace', false) === true; }, setSolace(on) { if (on !== (get('solace', false) === true)) last('solace', !!on); },
     setSound(on) { last('sound', !!on); }, setVolume(k, v) { last(k, v); }, night(v) { if (v || get('night', null)) last('night', v ? JSON.parse(JSON.stringify(v)) : null); },
     erase() { change(s => { const born = {}; for (const k in s.born) born[k] = s.born[k] + 1; Object.assign(s, blank(), { born }, { last: Object.fromEntries(['sound', 'music', 'effects'].filter(k => s.last[k]).map(k => [k, s.last[k]])) }); }); },

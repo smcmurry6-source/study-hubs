@@ -157,13 +157,13 @@ function about(f) {
 
 /* ---------- the practice ---------- */
 /* who's in today. people: day.js list */
-function waiting(page, people, { onCall, onCarry, onMore, onBack }) {
+function waiting(page, people, { onCall, onCarry, onMore, onBack, onPaper }) {
   const someone = ({ at, g, text, side = '', cls = '' }) => `<button type="button" class="dp-big dp-someone ${cls}" ${at}><div class="dp-pic dp-room">${g.face('sore') ? `<img src="${g.face('sore')}" alt="">` : ''}</div><div><b>${esc(g.name)}, ${g.age}</b><span>${esc(text)}</span></div>${side}</button>`;
   const on = people.chair, wait = people.waiting;
   const sofa = wait.length ? list(wait.map(g => someone({ at: `data-call="${esc(g.id)}" ${on ? 'disabled' : ''}`, g, text: g.says, side: `<div class="dp-n"><b>${g.n}</b>${g.n > 1 ? 'questions' : 'question'}</div>` })))
     : `<p class="dp-lead">You’ve seen everyone who was waiting. More come tomorrow.</p>${people.more ? `<div class="dp-foot dp-inline">${plain('another', 'See who else could come in today')}</div>` : ''}`;
-  const p = page.sheet(`<div class="dp-body">${on ? `<h2>In the chair</h2>${list([someone({ at: 'data-carry', g: on, text: on.text, cls: 'dp-built' })])}` : ''}${on && !wait.length ? '' : `<h2>In the waiting room</h2>${sofa}`}</div>${foot(plain('toPrac', 'Back to the practice'))}`, 'The waiting room');
-  each(p, 'call', onCall); if (on) p.querySelector('[data-carry]').onclick = onCarry; if (page.$('another')) page.$('another').onclick = onMore; page.$('toPrac').onclick = onBack;
+  const p = page.sheet(`<div class="dp-body">${on ? `<h2>In the chair</h2>${list([someone({ at: 'data-carry', g: on, text: on.text, cls: 'dp-built' })])}` : ''}${on && !wait.length ? '' : `<h2>In the waiting room</h2>${sofa}`}<div class="dp-foot dp-inline">${plain('paper', 'Read The Harbor Molar')}</div></div>${foot(plain('toPrac', 'Back to the practice'))}`, 'The waiting room');
+  each(p, 'call', onCall); if (on) p.querySelector('[data-carry]').onclick = onCarry; if (page.$('another')) page.$('another').onclick = onMore; page.$('paper').onclick = onPaper; page.$('toPrac').onclick = onBack;
 }
 /* what can be built, then what can be made better. art(id, level): its picture; text: the lesson, the first time; at: the room that was tapped to get here */
 function rooms(page, art, save, { text, at, onBuild, onErase, onDecor, onPeople, onBack }) {

@@ -4,7 +4,7 @@ Sam, 2026-12-23: "wanting to emphasize lots of lore and interesting storytelling
 just really interesting and engaging, regardless of the actual studying. Just the storytelling and art and attention to detail. Like I
 said, the GTA 6 of INBDE study review."
 
-[WORLD.md](WORLD.md) has the regions, the cast and the plot. This is what makes them worth caring about: a past, clues that pay off, and a town
+[WORLD.md](WORLD.md) has the regions, the cast and the plot, and [OUTLINE.md](OUTLINE.md) has all of it in order, with the brief that builds each part. This is what makes them worth caring about: a past, clues that pay off, and a town
 that remembers you. **It gives the whole story away.** The history and threads are the agent's proposals from that line; Sam can change any.
 
 ## The bar
@@ -95,3 +95,16 @@ Before its PR, a brief that builds a place or a person lists in BUILD.md, in a l
 callbacks, and its postcard. A region without them isn't finished. **DP-09b** writes the outline and builds the memory, and gives Gumwood, already built, its
 share. DP-10b plants the letter, the initials, the clock and the cat. **DP-18** pays everything off, and its reader checks two more things: that every
 thread closes, and that they wanted to go on reading.
+
+## As built (DP-09b, 2026-12-24)
+
+- **What's remembered** is a short key in the save's `best`, whose number is the day it first happened, counted down so that the earlier day wins when two devices meet (`rules/memory.js`, whose top lists the keys). `facts()` in
+  `rules/talk.js` turns the save and the sky into a set of words: `beat:calculus`, `old:beat:calculus` (a week ago or more), `climb:5`, `gave:plant`, `away`.
+- **To add a callback:** a line in `data/callbacks.js`, `[who, what has to be true, the words]`. If nothing knows the thing yet, note it where it happens (`rules/memory.js`; for a trade, `keep` on its scene in `data/scenes.js`).
+  `tools/ci/game-story.test.js` needs to know how the thing comes about (`HOW`), then plays the line into being.
+- **When it's said:** the first person you tap (or who stops for a talk) each visit, if they have something; one small germ a night, as a fight begins; and in print. Older things first, and nothing twice until all of it has been said.
+- **The Harbor Molar** lies on the waiting room's low table (tap it, or "Read The Harbor Molar" under the sofa's list). A new issue after every night and every day; opened again, it's the same one. Six stories run in its small ads, a
+  part every third night. Words: `data/molar.js`; an issue: `rules/molar.js`.
+- **Things to notice** are buttons nobody can see over the picture, on a night's quiet stops (`data/notice.js`, places in the burrow's own units). Look at them with `node tools/pocket/look.js <dir> story`, which marks each one.
+- **The wrapper** is `WRAPS` in `ui/notice.js`, one a region: a word, a place, and when. **The postcard** is `postcard()` in `main.js` and `world/burrow.js`; a tap cuts it short.
+- All these words are fetched (`game/talk.json`), and what prints them is a second script (`game/more.js`). If either doesn't come, the game goes on without it.

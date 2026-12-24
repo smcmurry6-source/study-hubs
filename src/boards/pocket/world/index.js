@@ -85,6 +85,8 @@ module.exports = async function open(o) {
   const api = {
     season, get sky() { return K.sky(); }, art, ...B.api,
     showRooms: K.showRooms, build: K.build, wreck: K.wreck, dress: K.dress, things: K.things, land: K.land, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
+    /* a place in the burrow on the page, back: how far behind Timmy it is drawn (1 is where he stands) */
+    at: (x, y, back = 1) => ({ page: view({ x: x + V.x * (1 - back), y: y - V.y * (1 - back) }) }),
     project: p => p.page || view(p), settle: p => view(p, true), free(r) { const [x, y] = middle(), still = mode !== 'fight' && V.near === 1 && V.tx === x && V.ty === y; w.area = r; if (still) home(); },      // nobody has looked around yet: the middle of what's free now
     /* looking around the practice: by so many of the page's pixels; so much closer, holding still what's at x, y there (two fingers, the wheel),
        or gliding to it (a button); and what's there. A tap or a drag ends the look at the street */
@@ -106,9 +108,9 @@ module.exports = async function open(o) {
     /* come closer to it, as close as a finger needs; and keep it in the picture, clear of the buttons, while it's moved by key */
     closer(at, least = 2.4) { glance = 0; const s = clamp(Math.max(base * V.near, least), FAR(), Math.max(CLOSE, base)), p = K.foot(at); V.near = s / base; lookAt(p[0], p[1], s); if (calm) V.snap = true; },
     keep(at) { const a = box(), s = base * V.near, p = K.foot(at), x = (p[0] - V.tx) * s, y = (p[1] - V.ty) * s, w = Math.max(20, a.w / 2 - 60), h = Math.max(20, a.h / 2 - 50); lookAt(V.tx + (x - clamp(x, -w, w - 44)) / s, V.ty + (y - clamp(y, -h, h)) / s, s); if (calm) V.snap = true; },
-    /* somebody known by name: over their head, for a bubble; who's under a finger; who's about; and a wave. meet, talk: what people.js asks when one of them goes to see another */
+    /* somebody known by name: over their head, for a bubble; who's under a finger; who's about; and a wave. The paper is a small thing in the middle of a room people tap, so it keeps to itself. meet, talk: what people.js asks when one of them goes to see another */
     over: id => { const t = K.known.where(id); if (!t) return { page: { x: -999, y: -999 } }; const p = K.foot([t.x, t.y, t.z]); return { page: { x: (p[0] + V.ax - V.x) * V.s, y: (p[1] - t.h + V.ay - V.y) * V.s } }; },
-    who(x, y) { let id = null, least = Infinity; for (const k of K.known.list()) { const t = K.known.where(k), p = t && K.foot([t.x, t.y, t.z]); if (!p) continue; const dx = Math.abs((p[0] + V.ax - V.x) * V.s - x) / Math.max(20, 10 * V.s), dy = Math.abs((p[1] - t.h / 2 + V.ay - V.y) * V.s - y) / Math.max(20, (t.h / 2 + 3) * V.s), d = Math.hypot(dx, dy); if (dx < 1 && dy < 1 && d < least) { least = d; id = k; } } return id; },
+    who(x, y) { let id = null, least = Infinity; for (const k of K.known.list()) { const t = K.known.where(k), p = t && K.foot([t.x, t.y, t.z]), wide = k === 'molar' ? 14 : 20; if (!p) continue; const dx = Math.abs((p[0] + V.ax - V.x) * V.s - x) / Math.max(wide, 10 * V.s), dy = Math.abs((p[1] - t.h / 2 + V.ay - V.y) * V.s - y) / Math.max(wide, (t.h / 2 + 3) * V.s), d = Math.hypot(dx, dy); if (dx < 1 && dy < 1 && d < least) { least = d; id = k; } } return id; },
     desk: id => { const t = K.known.where(id); return t && [t.x, t.y, t.z]; }, get about() { return K.known.list(); }, greet: K.known.greet, tint: K.tint, set meet(f) { w.meet = f; }, set talk(f) { w.talk = f; },
     spot: (x, y) => K.spot(x / V.s - V.ax + V.x, y / V.s - V.ay + V.y),
     wide(on) { V.wide = on; if (!on) { glance = 0; home(); } },

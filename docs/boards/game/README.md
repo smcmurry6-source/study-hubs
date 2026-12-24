@@ -14,6 +14,7 @@ Planned with Sam on 2026-12-23. It replaces Chairside. The boards hub launches *
 | The title, the opening cutscene, the tutorial | [OPENING.md](OPENING.md) |
 | Regions, germs, bosses, the cast, the story | [WORLD.md](WORLD.md) |
 | The town's past, clues and payoffs, callbacks, small details | [LORE.md](LORE.md) |
+| The whole story in order, and which brief builds each clue | [OUTLINE.md](OUTLINE.md) |
 | The practice, daytime cases, staff, decorating, classmates | [CLINIC.md](CLINIC.md) |
 | Which question comes next, what is recorded, **adding questions** | [LEARNING.md](LEARNING.md) |
 | What you earn for Timmy, Timmy's place and the trophy case | [REWARDS.md](REWARDS.md) |

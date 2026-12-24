@@ -13,6 +13,7 @@ const HELP = [
   ['Look around your practice.', 'Drag to move. Pinch, scroll or tap + and − to come closer or see all the way to the harbor. Tap a room to open it. It has the same season and time of day as you do.'],
   ['Put things where you like.', 'The button with the plant lists what’s yours. Build has a catalog of 120 more. Tap one to pick it up, drag it or tap a square, turn it, and put it down.'],
   ['Every room can be made better,', 'twice. Tap Build to see what each one does.'],
+  ['Read the paper.', 'The Harbor Molar is on the waiting-room table, and there’s a new one after every night.'],
   ['Say hello.', 'Tap anyone you know in the practice, or Floss. Hire people under Build. Each one helps at night too.'],
 ];
 const SHELL = `
@@ -28,6 +29,7 @@ const SHELL = `
 <div id="dp-shout" aria-hidden="true"></div>
 <p class="sr" id="dp-said" role="status"></p>
 <section id="dp-panel" tabindex="-1" hidden></section>
+<div id="dp-hots" role="group" aria-label="Things to look at" hidden></div>
 <section id="dp-play" hidden aria-label="Your turn">
   <p id="dp-hint"></p>
   <div id="dp-row"><div id="dp-energy"></div><div id="dp-hand"></div><button id="dp-end" type="button">End turn</button></div>
@@ -133,12 +135,17 @@ module.exports = function page(root, icons) {
   function bubble(at, text, ms, soft = null) { const n = ++spoke, b = $('bubble'); voice = at; whose = soft; b.textContent = text; b.hidden = false; if (!soft) say(text); follow(); return W.wait(ms).then(() => { if (n === spoke) { b.hidden = true; voice = null; } }); }
   const hush = () => { spoke++; $('bubble').hidden = true; voice = whose = null; };
   const quiet = () => { $('intent').hidden = true; $('tags').hidden = true; };
+  /* how far right, and how far down, nothing covers the scene */
+  const clear = () => ({ right: wide() && !$('panel').hidden ? el.clientWidth - $('panel').offsetWidth - 20 : el.clientWidth, low: !$('panel').hidden ? wide() ? Infinity : $('panel').offsetTop : $('play').hidden ? Infinity : $('play').offsetTop + (wide() ? 26 : 0) });
+  /* f: something else that has a place over the scene, moved whenever these are (ui/notice.js) */
+  let more = null; const also = f => { more = f; };
   function follow() {
-    const right = wide() && !$('panel').hidden ? el.clientWidth - $('panel').offsetWidth - 20 : el.clientWidth, min = $('hud').offsetTop + $('hud').offsetHeight + 2, e = $('intent');
+    if (more) more();
+    const { right, low } = clear(), min = $('hud').offsetTop + $('hud').offsetHeight + 2, e = $('intent');
     // over a sheet, or the hand, from the moment it comes: the scene glides up out of its way, and a slow phone draws that late
-    const low = !$('panel').hidden ? wide() ? Infinity : $('panel').offsetTop : $('play').hidden ? Infinity : $('play').offsetTop + (wide() ? 26 : 0), over = (y, tall) => Math.round(Math.max(min, Math.min(low, y) - tall));
+    const over = (y, tall) => Math.round(Math.max(min, Math.min(low, y) - tall));
     if (!e.hidden) { const p = W.project(W.foePos(4.15, lone)), w = e.offsetWidth / 2 + 8; e.style.transform = `translate(${Math.round(Math.max(w, Math.min(right - w, p.x)) - w + 8)}px,${over(p.y, e.offsetHeight)}px)`; }
-    if (voice) { const b = $('bubble'), p = W.project(voice()), w = b.offsetWidth / 2 + 8; b.style.transform = `translate(${Math.round(Math.max(w, Math.min(el.clientWidth - w, p.x)) - w + 8)}px,${Math.round(Math.max(8, p.y - b.offsetHeight))}px)`; b.style.visibility = voice().page && (p.x < 0 || p.y < 0 || p.x > el.clientWidth || p.y > el.clientHeight) ? 'hidden' : ''; }
+    if (voice) { const b = $('bubble'), p = W.project(voice()), w = b.offsetWidth / 2 + 8, x = Math.max(w, Math.min(right - w, p.x)), t = $('tools'), top = t.offsetTop < 60 && x + w > t.offsetLeft ? t.offsetTop + t.offsetHeight + 8 : 8; b.style.transform = `translate(${Math.round(x - w + 8)}px,${Math.round(Math.max(top, p.y - b.offsetHeight))}px)`; b.style.visibility = voice().page && (p.x < 0 || p.y < 0 || p.x > el.clientWidth || p.y > el.clientHeight) ? 'hidden' : ''; }
     if ($('tags').hidden) return;
     // side by side over their germs, never on top of each other
     const at = tags.filter(t => !t.el.hidden).map(t => { const p = W.project(W.foePos(4.3, t.i)); return { t, x: p.x, y: p.y, w: t.el.offsetWidth }; }).sort((a, b) => a.x - b.x); let edge = right - 5;
@@ -155,7 +162,7 @@ module.exports = function page(root, icons) {
   const say = t => { $('said').textContent = t; };
 
   return {
-    el, $, all, wide, layout, sheet, home, hold, hud, jolt, intents, quiet, bubble, hush, mine: k => whose === k, get speaking() { return !!voice; }, popup, shout, say, up, told,
+    el, $, all, wide, layout, clear, also, sheet, home, hold, hud, jolt, intents, quiet, bubble, hush, mine: k => whose === k, get speaking() { return !!voice; }, popup, shout, say, up, told,
     set onAim(f) { onAim = f; },
     phase(p) { el.dataset.phase = p; if (p !== 'home') $('home').hidden = $('now').hidden = true; if (p !== 'place') $('place').hidden = true; layout(); },
     world(world) { W = world; W.onresize = layout; W.tick(follow); layout(); },

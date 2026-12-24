@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-24 · DP-09b, the bones of Deep Pocket's story.** The whole story as a two-page outline (`docs/boards/game/OUTLINE.md`); a memory of what a player did, with 71 lines that bring it up later; The Harbor Molar, a
+one-page paper for the waiting room; and Gumwood's first candy wrapper, the lantern nobody lights, eleven things to tap and a postcard. The new test (`game-story.test.js`) found a line that could never come up and a headline that could have been untrue.
+What prints all this is a second script, `more.js`, since `pocket.js` is within 4 KB of its limit.
+
 **2026-12-24 · DP-09a, the people of Deep Pocket's practice.** Six staff to hire, each at a desk by day and with one thing they do by night; eight regulars, up to three a day; Floss; keepsakes from the boss, the seasons and befriended
 germs. What anyone says is checked against what has happened. The new test found desks and seats whose way in went through furniture. All six staff add 11 points to the win rate at 60% right. The code is within 4 KB of its 180.
 
