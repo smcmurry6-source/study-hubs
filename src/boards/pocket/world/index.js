@@ -34,7 +34,7 @@ module.exports = async function open(o) {
   const middle = () => { const r = K.reach(); return [Math.max(r.x, Math.min(38, r.x + (box().w / opens() - r.w) / 2 - 10)), Math.max(54, r.y)]; };
   function home() { if (mode === 'fight') { V.tx = w.span ? w.span.x : 10; V.ty = 0; } else [V.tx, V.ty] = middle(); V.near = 1; }
   function frameUp(hard) {
-    const a = box(), fight = mode === 'fight';
+    const a = box(), fight = mode === 'fight', f = w.film && w.film.lens(W, H); if (f) { V.s = V.ts = f.s; V.ax = V.tax = f.ax; V.ay = V.tay = f.ay; V.x = V.tx = f.x; V.y = V.ty = 0; return; }
     let s = fight ? clamp(Math.min(a.w / ((a.w < 500 ? 212 : 238) + (w.span ? w.span.more : 0)), a.h / 156), 1.15, 3.4) : opens(); if (!fight) { base = s; s = clamp(s * V.near, FAR(), 5); } if (!fight && V.close) s = Math.min(4, s * V.close); s = Math.max(s, W / 900);
     V.ts = s; V.tax = (a.x + a.w / 2) / s; V.tay = fight ? Math.min((a.y + a.h) / s - 17, (a.y + a.h / 2) / s + 66) : (a.y + a.h / 2) / s;
     if (hard) { V.s = V.ts; V.ax = V.tax; V.ay = V.tay; V.x = V.tx; V.y = V.ty; }
@@ -71,19 +71,19 @@ module.exports = async function open(o) {
     const fx = V.ax - V.x, fy = mode === 'fight' ? V.ay + V.y : V.ay - V.y, rx = Math.floor(fx) - fx, ry = Math.floor(fy) - fy, k0 = [V.ax, V.ay, V.y];
     V.ax += rx + 1; V.ay += ry + 1; V.top = V.ay; w.E.begin(Math.ceil(W / V.s) + 3, Math.ceil(H / V.s) + 3);
     if (mode !== 'fight' && K.sky().s.name !== dressing) season();
-    let env; if (mode === 'fight') env = B.drawFight(dt); else { const y = V.y; V.y = -y; env = K.drawPractice(dt); V.y = y; }
+    let env; if (mode === 'fight') env = w.film ? w.film.draw(dt) : B.drawFight(dt); else { const y = V.y; V.y = -y; env = K.drawPractice(dt); V.y = y; }
     [V.ax, V.ay, V.y] = k0;
     const c = mode === 'fight' ? view({ x: B.middle(), y: 40 }) : { x: V.ax * V.s, y: V.ay * V.s };
     w.E.end({ ...env, t: w.time, scale: V.s * V.dpr, ox: 1 + rx, oy: 1 + ry, zoom: 1 + w.punch, zx: c.x * V.dpr, zy: c.y * V.dpr, ab: w.ab, flash: calm ? 0 : w.flash, flashC: w.flashC });
     w.E.sent(now); for (const f of ticks) f();
   }
 
-  const B = burrow(w), K = clinic(w);
+  const B = burrow(w), K = clinic(w); w.sky = K.sky;
   /* the season's own sheet, and the yard's: only the one it is. Without them the practice is still there, on a plain lawn */
   let dressing = null, glance = 0;
   function season() { const n = K.sky().s.name; if (dressing !== n) { dressing = n; w.E.use(n); } return Promise.all(['yard', n].map(x => w.E.load(x))).then(() => { if (dressing === n) w.E.use(n); }, () => { dressing = null; }); }
   const api = {
-    season, get sky() { return K.sky(); }, art, ...B.api,
+    season, get sky() { return K.sky(); }, get film0() { return w.film; }, art, ...B.api,
     showRooms: K.showRooms, build: K.build, wreck: K.wreck, dress: K.dress, things: K.things, land: K.land, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
     /* a place in the burrow on the page, back: how far behind Timmy it is drawn (1 is where he stands) */
     at: (x, y, back = 1) => ({ page: view({ x: x + V.x * (1 - back), y: y - V.y * (1 - back) }) }),
@@ -118,7 +118,9 @@ module.exports = async function open(o) {
     glance() { if (calm) return; const g = glance = {}, [x, y] = K.street(); V.tx = x; V.ty = y; V.near = 1.25; w.wait(3400).then(() => { if (glance === g && mode !== 'fight') { glance = 0; home(); } }); },
     /* what Timmy has on and who came along (wear.js), and tonight's mood (weather.js): each is given the world, or null. help: whoever came along does its bit */
     wear(f) { w.fit = f && f(w); }, weather(f) { w.air = f && f(w); }, help() { if (w.fit) w.fit.hop(); },
-    scene(m) { if (m === mode) return; mode = m; w.E.use(m === 'fight' ? 'gumwood' : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') season(); w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
+    /* the opening, in place of both (film.js, from open.js): f makes it. Nothing: it's over, and a scene() comes next */
+    film(f) { mode = 'fight'; w.clearBits(); w.film = null; w.film = f(w); w.E.use('opening'); return w.film; }, sheet: n => w.E.load(n),
+    scene(m) { if (m === mode && !w.film) return; if (w.film) { w.film = null; if (w.E.has('decor')) w.E.use('decor'); } mode = m; w.E.use(m === 'fight' ? 'gumwood' : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') season(); w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
     tick(f) { ticks.push(f); }, setSpeed(s) { w.pace = s; },
     close() {
       if (closed) return; closed = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers.clear(); tweens = []; sized.disconnect();
