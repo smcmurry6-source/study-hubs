@@ -77,5 +77,7 @@ exports.kid0=folk(0);exports.kid1=folk(1);
 
 /* what can't be bought (src/boards/pocket/data/things.js): the Red Complex's flag, a friend in clay, and one thing for each season */
 exports.keep={flag:[[0]],pal:[[1]],winter:[[2]],spring:[[3]],summer:[[4]],fall:[[5]],molar:[[6]]};
+/* what the milestones earn, on a shelf (src/boards/pocket/data/milestones.js names them in this order), and the notice board in the front yard */
+exports.award=Object.fromEntries(['lantern','book','anchor','peak','boat','flower','chart','heart','key','brush','candy','paw','hat','glass','pin','cap'].map((k,i)=>[k,[[i]]]));exports.notice={board:[[16]]};
 /* Floss, out of the basket. Sitting: the tail goes, and the last one is a slow blink */
 exports.floss={walkF:[0,1,2,3,4,5].map(i=>[i*1.047,0,0]),walkB:[0,1,2,3,4,5].map(i=>[i*1.047,0,1]),sit:[[0,1,0],[.9,1,0],[1.57,1,0],[.9,1,0],[0,1,0],[4.71,1,0]],basket:[[0,2,0]]};
