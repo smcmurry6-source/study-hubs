@@ -110,6 +110,8 @@ and the weight, of its pictures and of its script.
 4. **Its sheet:** a function in `tools/pocket/bake/pack.py` and a line in its `REGIONS`, which writes `regions/<id>.json`. `engine.js` gives it Gumwood's slot in graphics memory (`PLACE`), so the last region is let go.
 5. **To look at:** `look.js ... --region <id>` and `game-play.js --only region`. The tests load every script in `regions/` by themselves; `game-data.test.js`'s "a region that's built is whole" says what's missing.
 
+What looking caught in the Canals: a portrait that was a blank square because the picture had another name than the person, lanterns on cords tied to nothing, and dark letters cut in dark stone.
+
 What looking caught in Enamel Heights: lamps that burned holes in the snow, icicles that shattered into squares, germs off center in their squares on a laptop's map, and a rule nobody could see, two Block gone with no word about it.
 
 ## What has to be drawn

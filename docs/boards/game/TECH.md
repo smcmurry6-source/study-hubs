@@ -30,7 +30,7 @@ tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, player.js (m
   those that share a place is wanted. Sprites are found by name, so only the seasons may use one twice (`game-data.test.js`).
 - **The rooms** (`world/plan.js`): five across and three deep, 112 units square (84 until DP-08c), with each one's picture, lamps, people, and doors; `way(from, to, stands)` is the walk between two through the ones
   that stand. `world/clinic.js` draws them: `showRooms(levels, who)`, `build(id, to)`, and `wreck({ op: [1, 2, 3, 4], wait: [...] })` for the opening. The view grows with what's built (`reach()`).
-- **Things you can move** (DP-08c): `data/things.js` (kinds), `rules/place.js` (squares, and settling two on one), `world/free.js` (generated: free squares), `ui/place.js` (moving them). In the save, each is a line of
+- **Things you can move** (DP-08c): `data/things.js` (kinds), `rules/place.js` (squares, and settling two on one), `world/free.js` (generated: free squares), `ui/things.js` (what's where, in the first script) and `ui/place.js` (moving them, in `more.js` since DP-12). In the save, each is a line of
   its own under `last`, `'at:plant:1': 'wait f 4 1 0'` or `'box'`, so two devices' moves merge like everything else there.
 - **Decorations** (DP-09): `data/decor.js` is the list, and only the build reads it. `game/decor.json` is that list and where each picture is on the `decor` sheet; the page fetches it (`api.decor` in `world/index.js`) and
   `stock()` in `rules/place.js` adds the kinds to `data/things.js`'s. A bought one is `bought['d:crate:1']`, at its price; what a room is done up in is `last['paper:wait']` and `last['floor:wait']`.

@@ -163,5 +163,7 @@ at the first unticked brief, on `claude/boards-hub`.
   by script at four sizes and in four seasons; not on a real phone. The germs' and Rosa's lines are the agent's writing. **Next is Sam's week of play (the ▲ in BUILD.md).**
 - 2026-12-24: **DP-11b done**: Enamel Heights has two songs of its own that react as Gumwood's do, its germs' voices, its air and effects, and a film of ten beats for how Dot's story ends. The tests for the songs and the endings walk every region now. Measured and looked at by
   script at four sizes, not on a real phone; an agent can't hear, so whether the songs are any good is Sam's to say. The germs' lines are the agent's writing. The two ▲ before DP-11 (Sam plays Gumwood, Sam plays a week) are still Sam's. **Next: DP-12, The Canals.**
+- 2026-12-24: **DP-12 done**: the Canals, with five germs, five people to meet, a side canal hidden on the map, Captain Juno's three nights and how the city heals. Split as DP-11 was: its songs, sounds and staged ending, the end of Act 1, are DP-12b, and Gumwood's music plays there until then.
+  Looked at by script at four sizes, not on a real phone. Juno's, the germs' and everyone else's lines are the agent's writing. **Next: DP-12b.**
 
 ## Outcome

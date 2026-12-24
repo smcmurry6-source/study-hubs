@@ -59,6 +59,6 @@ module.exports = {
     { id: 'clear', name: 'Clear water', at: [-24, -22, 1], needs: 'juno1', says: ['You can see right down. There’s a street, and a lamppost, and nineteen hats.', 'He waves. Somebody down there waves too. It isn’t him.'] },
     { id: 'church', name: 'The church with the wet doorstep', at: [140, 40, .8], says: ['The choir’s mostly bubbles. They’re very good.', 'High tide’s in the front row by ten. It never sings.'] },
     { id: 'paperboat', name: 'A paper boat', at: [66, -18, 1], needs: 'juno2', says: ['It’s made from a page of the Molar. It’s the best thing that’s ever been done with it.', 'There’s a very small passenger drawn on it, in very neat pencil. A top hat? It’s gone round the corner.'] },
-    { id: 'arrow', name: 'Something scratched in the stone', at: [-24, -20, 1], needs: 'juno3', says: ['A neat little arrow. A.L., it says. And then a very small S., in somebody else’s hand.', 'The S. is lower down. Whoever it was couldn’t reach.', 'It isn’t new. There’s moss in the L.'] },
+    { id: 'arrow', name: 'Something scratched in the stone', at: [-24, -24, 1], needs: 'juno3', says: ['A neat little arrow. A.L., it says. And then a very small S., in somebody else’s hand.', 'The S. is lower down. Whoever it was couldn’t reach.', 'It isn’t new. There’s moss in the L.'] },
   ],
 };
