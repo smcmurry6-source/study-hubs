@@ -187,13 +187,17 @@ is being built.
   *Placed.* Threads: the wrapper word *your* (on a crystal, after Dot's first night), the wheel over the mine that turns with nobody there, rails that go TO THE FAIR, Dot asking after old post, and Rosa promising to say. Legend: the miner who never came up. Postcard: the Heights'.
   Ten details and two more, in `data/notice.js`: the way into the mine, the wheel, the rails, the signpost, the snowman, the skis, the crystal, the icicles, the lit window, the snow that fizzes (ordinary snow once Dot's first night is won) and the paper snowflakes. Callbacks: 14 in `data/callbacks.js`
   (the yeti's mitten, the germ in a hard hat, the box, the canary, the boss, White Spot's letter, Dot's tastes, cold water, both wrappers on the radio), with headlines and small ads in `data/molar.js`. A keepsake: sugar from the old mine.
-- [ ] **DP-11b Enamel Heights' songs, sounds and staged ending.** Split from DP-11, which left Gumwood's music standing in.
+- [x] **DP-11b Enamel Heights' songs, sounds and staged ending.** Split from DP-11, which left Gumwood's music standing in.
   *Songs:* two, as "A region's music" in [ART_AND_SOUND.md](ART_AND_SOUND.md) says: glass bells, harp, wind ([WORLD.md](WORLD.md)), each with its fight, spark, modes and the four beds it grows through; not Gumwood's keys, pace or band. Then take `tune: 'gumwood'` out of `data/patients.js`.
   *Sounds:* the five germs' voices, the region's air (wind, the wheel's one squeaking note, icicles), and the snow's fizz, which borrows `splat` in `act.js` `melt()`. `sound/player.js` still asks for `fx-gumwood` whatever the region.
   *Staged ending:* `ENDINGS.enamel` in `world/ending.js`, from Dot's third `after` in `data/story.js`; `staged` in `ui/opening.js` still draws Gumwood's region (`W.region('gumwood')`), so give it the region's, and take `enamel` out of `WAITS` in `game-story.test.js`.
   *Needs* the repo `smcmurry6-source/study-hubs-audio` attached (`add_repo`) to publish the sound.
   *Done when:* a night there has its own two songs, which react as Gumwood's do (`game-music.js` walks its table there too), at most 1.6 MB a song and 0.5 for its reacting parts; the film plays once after Dot's third night, with motion reduced and at 320 px too, and again from the almanac; Sam has a
   short recording of the region with its sound (`reel.js --region enamel`).
+  *Done 2026-12-24. For the next session:* a region's sound is named after it and nothing else has to be told: `CYCLES[<id>]`, a pack `fx-<id>` and an air `air-<id>` (and `air-<id>3` if it sounds different once it's well), and the player asks for them. A song can be in six (`beats`), and
+  `fights()`, `stops()` and `heals()` take the players' names, so no two regions need the same band. The film's `sets` get the region from `w.land('<id>')`, the harbor street from `street()`, and the practice as before; `at.film()` in `world/enamel.js` is how a film stops its wheel and sends everyone home.
+  Tests that walk every region by themselves now: `game-data`, `game-story` (every region has an ending), `game-music.js`; add a line to `LAST` in `game-play.js` for the new ending. Sizes: `pocket.js` with its CSS 177.8 of 180 KB, `more.js` 36.6 of 60, `open.js` 18.3 of 24, `enamel.js` 9.2 of 24.
+  *Placed.* The lamp hung very low in the mine, the letter in Rosa's drawer again, very small footprints along the rails, and somebody a long way off with a light. The germs heard humming. Nobody is named.
 - [ ] **DP-12 The Canals**, and the end of Act 1
 - [ ] **DP-13 Bridgeworks**
 - [ ] **DP-14 Papilla Meadows**

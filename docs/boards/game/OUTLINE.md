@@ -15,7 +15,7 @@ open." The waiting-room clock says ten past four. The headlamp on the hook has *
 
 - **Gumwood** (Marlo; built). The whole town got sore gums the same week, and there is striped candy on the doorsteps. The germs weren't marching in, they were *running*. The
   three on the raft leave with the tide, "away from the sweet". Marlo keeps the lamp lit, in case anyone small is out there.
-- **Enamel Heights** (Dot; DP-11). A sugar mine, shut for years, is working again, and nobody's in it. Dot is short with everyone about sweets, and asks whether any old post ever
+- **Enamel Heights** (Dot; built). A sugar mine, shut for years, is working again, and nobody's in it: the germs who worked there only heard humming. It stops, and somebody has left a lamp hung very low, and small footprints. Dot is short with everyone about sweets, and asks whether any old post ever
   turned up. Then she changes the subject.
 - **The Canals** (Juno; DP-12). At the bottom, on a wall no patient could reach, a neat little arrow and two sets of initials: *A.L.*, and a tiny *S.* **Act 1 ends:** somebody
   has been down here before you.

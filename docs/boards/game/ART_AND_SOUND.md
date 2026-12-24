@@ -68,10 +68,10 @@ closed is told the next time it opens. Real disease is never the joke.
   germs, Rosa. At most 110 words and 60 seconds, with time to read each (`game-story.test.js` counts). Every scene starts with an `alt`, for whoever hears it.
 - **Four places is enough:** what the germs do now, the patient's last visit, one thing at the practice that belongs to the larger story ([OUTLINE.md](OUTLINE.md) says which, a region), and a last picture with no words.
 - **One entry in `world/ending.js`,** whose top says what each part is: the beats, what each scene sounds like, which sheets it's drawn from, and a picture of the seconds since the beat began. Nothing is remembered from one picture to the next, so any moment
-  can be looked at alone, and `still` says which second stands for the beat when motion is off. `w.gum` draws the region, `w.practice(0, { folk, cat })` the practice with only the people you name and its front desk clear, `look(x, y, z)` turns a place there into the camera's.
+  can be looked at alone, and `still` says which second stands for the beat when motion is off. `w.land('<region>')` is the region, to `reset()`, make `well()` and `draw()`, `street()` is the harbor's street, `w.practice(0, { folk, cat })` the practice with only the people you name and its front desk clear, `look(x, y, z)` turns a place there into the camera's.
 - **It comes on by itself:** once the region is in there, `main.js` plays it after the third night and the almanac's Stories page has a button for it. Nothing to add for either.
 - **Look at it moving.** `look.js <dir> ending --size phone,small,side,laptop`, then `--moments 12 --beats 9,11 --size scene` for anything that jumps, falls or is handed over, and once in each season (`--only spring`): the practice puts things on its counters.
-  A phone sees a third of what a laptop does, so give `who` for whoever has to stay in view. What looking caught in Gumwood's: the raft behind the grass, Timmy in front of Rosa, a bowl drawn over the spring flowers, a raft that hardly moved.
+  A phone sees a third of what a laptop does, so give `who` for whoever has to stay in view. What looking caught in Enamel Heights': a lamp nobody could see for its own light, footprints lost in white snow, and passersby walking through a night that was meant to be empty. In Gumwood's: the raft behind the grass, Timmy in front of Rosa, a bowl drawn over the spring flowers, a raft that hardly moved.
 - **For Sam:** `node tools/pocket/sounds.mjs`, then `node tools/pocket/reel.js <out.mp4> --region <region>`, about three minutes. It has its sound, and doesn't stutter however slow the machine is.
 
 **What it may weigh.** 700 KB for everything a region downloads. Gumwood is about 685: 563 for its own sheet and 122 for its layers, which are in a sheet of
@@ -103,8 +103,7 @@ and the weight, of its pictures and of its script.
 
 **How a region is wired in** (DP-11, Enamel Heights; copy its lines). `main.js` and `burrow.js` name Gumwood only as the first one.
 
-1. **What the game needs before the region is fetched** stays in the first script: its row in `data/regions.js`, its person in `data/patients.js` (`rule` is the box on tonight's sheet that says what's different there; `tune` lends it another region's music until
-   it has its own), its germs' numbers in `data/germs.js`, their looks in `world/looks.js`, its rule in `rules/fight.js` with an event `act.js` shows, and its `TELLS` in `rules/talk.js`.
+1. **What the game needs before the region is fetched** stays in the first script: its row in `data/regions.js`, its person in `data/patients.js` (`rule` is the box on tonight's sheet that says what's different there), its germs' numbers in `data/germs.js`, their looks in `world/looks.js`, its rule in `rules/fight.js` with an event `act.js` shows, and its `TELLS` in `rules/talk.js`.
 2. **Everything else is the region's own script,** `regions/<id>.js`, built to `game/<id>.js` by itself because it's there: its place (`world/<id>.js`), its frames (`regions/<id>.json`) and its five people (`regions/<id>-scenes.js`). At most 24 KB gzipped (`GAME_REGION_LIMIT`).
    A place may set `ways` (how its own germs move, beside the shared ones in `burrow.js`) and `glare` (how bright lamps burn there: snow is white, and Gumwood's washed it out).
 3. **Its story, what there is to notice, headlines and callbacks** go in `data/`, which is in `more.js` or `talk.json`.
@@ -204,7 +203,11 @@ A region has two, and a night picks the one you didn't hear there last time and 
 1. Two songs in `songs.py` or `others.py`, each with bed, tune, fight and spark in four sections, both under 1.6 MB for bed, tune and fight. Not the same key, or pace, or band.
 2. In `moods.py`: `low`, `home`, `camp`, `peddler`, `encounter`, a `build` layer, `five`, and the four beds it grows through, for both songs; they stay under 0.5 MB a song. The boss's act theme has `low` and `last`.
 3. `CYCLES` gets the region's two. Then `render.py`, `check.py` until nothing is surely wrong, `push.mjs`.
-4. In `main.js`, `below()` names the region it asks for (`heard:<region>` picks the turn).
+4. Its effects in `fx.py`, a pack `fx-<region>`: each germ's voice and its roar (named by `voice` in `world/looks.js`; list the roars in `BIG` in `player.js`), and what only that place does. Its air, `air-<region>`, a loop with nothing in it you'd notice twice, and
+   `air-<region>3` if it's different once all three nights are won (the Heights' wheel stops). Nothing else has to be wired: `below()` in `main.js` asks for whatever has the region's name.
+
+**Enamel Heights'** (DP-11b, `heights.py`): the first in E minor at 108, on glass, harp and a dulcimer; the second in F sharp minor, in six, a music box over a tower bell. A song may set `beats` (6 to a bar), and `fights()`, `stops()` and `heals()` in `moods.py` take the
+players' names (`who`, `sings`, `band`) and the lonely tune, so a region sounds like itself in every mode. A bar of six is longer: watch the 1.6 MB, and let harps ring no longer than their chord.
 
 ## Sound effects
 
@@ -216,7 +219,7 @@ sources ahead of time, never raw beeps.
 - **The right-answer sound** climbs one note for each right answer in a row, in the key of whatever is playing.
 - **The wrong-answer sound** is soft, low and short. Never a buzzer.
 - **Mix:** the voice of the moment is loudest, at most 12 at once, music dips under big hits.
-- **68 are made** (DP-06). In the code: `sound.play('name')`, or `w.sfx('name', x)` from a scene, where x is how far left or right it comes from. `game-data.test.js` fails
+- **68 are made** (DP-06), and a region's own with each region (Enamel Heights: five voices and roars, the fizz, the wheel, a step in snow). In the code: `sound.play('name')`, or `w.sfx('name', x)` from a scene, where x is how far left or right it comes from. `game-data.test.js` fails
   on a name nobody made.
 
 ## Playing with sound

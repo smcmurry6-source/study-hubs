@@ -94,7 +94,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] The boards hub live with the game
 - [ ] The lore, threads, callbacks and small details of [LORE.md](../../docs/boards/game/LORE.md) (DP-09b, every region, paid off in DP-18; Sam, 2026-12-23)
 - [x] More than one song a place, cycling, and music that reacts to the game ([ART_AND_SOUND.md](../../docs/boards/game/ART_AND_SOUND.md), DP-10c, 2026-12-24; Sam, 2026-12-23)
-- [ ] Two songs with their reacting parts for each of the other seven regions, by ART_AND_SOUND.md's recipe (DP-11 to DP-18)
+- [ ] Two songs with their reacting parts for each of the other seven regions, by ART_AND_SOUND.md's recipe (DP-11 to DP-18). *Enamel Heights has its two (DP-11b, 2026-12-24); six regions to go*
 - [ ] Sam's word on the whole of the music, from the recording of 2026-12-24 or by playing: only the first six songs were heard before the rest were written
 - [x] Pan and zoom at the practice, in and out, with buttons to show it's there (Sam, 2026-12-23)
 - [x] The practice starts as a boarded-up wreck, repaired with Timmy's last dollar, and only its two starting rooms are; the rest is lawn, with no markers (Sam, 2026-12-23): both drawn in DP-08b, the wreck in layers; DP-10b plays it (2026-12-24)
@@ -161,5 +161,7 @@ at the first unticked brief, on `claude/boards-hub`.
   was split off as DP-10d, before Sam's week.
 - 2026-12-24: **DP-10d done**: how Marlo's story ends, a film of 58 seconds, with the recipe for the other seven and a tool that records one with its sound. Found on the way: anyone who closed the game before a night's closing scene was stuck on Continue afterward (fixed). Looked at
   by script at four sizes and in four seasons; not on a real phone. The germs' and Rosa's lines are the agent's writing. **Next is Sam's week of play (the ▲ in BUILD.md).**
+- 2026-12-24: **DP-11b done**: Enamel Heights has two songs of its own that react as Gumwood's do, its germs' voices, its air and effects, and a film of ten beats for how Dot's story ends. The tests for the songs and the endings walk every region now. Measured and looked at by
+  script at four sizes, not on a real phone; an agent can't hear, so whether the songs are any good is Sam's to say. The germs' lines are the agent's writing. The two ▲ before DP-11 (Sam plays Gumwood, Sam plays a week) are still Sam's. **Next: DP-12, The Canals.**
 
 ## Outcome
