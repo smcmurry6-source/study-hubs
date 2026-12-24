@@ -514,7 +514,7 @@ return { n: 'oak', frame: kind, map: [[M.LEAF, c[0]], [M.TUFT, c[1]]], c };
 const color = c => { const r = w.ramps[c]; return hex('#' + r.substr(5 * 6, 6)); };
 const greens = () => { const { s } = look(), at = o => turned(o) ? s.name : s.was, g = LAWN[at(.1)], b = at(.45); return [[M.MOSS, g[0]], [M.LEAF, b === 'winter' ? M.SNOW : b === 'fall' ? 90 : LEAVES[b][0]], [M.TUFT, b === 'winter' ? 95 : b === 'fall' ? 88 : b === 'spring' ? 87 : M.TUFT]]; };
 function draw(P, dt, begun) {
-const E = w.E, { s, wet } = look(), t = w.time, on = n => E.on(n), put = (n, x, z, f = 0, o, y = 0) => { const p = P(x, y, z); if (p[0] > -90 && p[0] < E.vw + 90 && p[1] > -40 && p[1] < E.vh + 120) E.spr(n, f, p[0], p[1], p[2], o); };
+const E = w.E, { s, wet } = look(), t = w.time, on = n => E.on(n), put = (n, x, z, f = 0, o, y = 0, near = 0) => { const p = P(x, y, z); if (p[0] > -90 && p[0] < E.vw + 90 && p[1] > -40 && p[1] < E.vh + 120) E.spr(n, f, p[0], p[1], p[2] + near, o); };
 const snow = s.name === 'winter' ? s.turned : s.was === 'winter' ? 1 - s.turned : 0, cap = (o, to) => (s.name === 'winter' ? turned(o) : s.was === 'winter' && !turned(o)) ? null : [[M.SNOW, to]];
 { const p = P(0, 0, 0), now = LAWN[s.name], old = LAWN[s.was], k = i => turned([.1, .45, .8][i]) ? now[i] : old[i]; E.spr('lawn', 0, p[0], p[1], p[2] - 9, { show: 2, map: [[M.LEAF, k(0)], [M.MOSS, k(1)], [M.PINE, k(2)], wet.rain > .15 ? [M.ASPH, 96] : sky.light > .35 ? [M.BLUEG, 94] : null].filter(Boolean) }); }
 TREES.forEach(([x, z, kind], i) => {
@@ -538,12 +538,13 @@ if (s.name === 'spring') { has('tulips', 96, 235, .5); has('tulips', -10, 235, .
 if (s.name === 'summer') { has('sunflowers', -14, 235, .8); has('sunflowers', 171, 348, .6); has('parasol', -24, 317, .4); if (!turned(.55)) has('tulips', 96, 235); [[5, 317], [253, 348], [333, 348], [-60, 301], [453, 346]].forEach(([x, z], i) => put('daisies', x, z, 0, { map: [[M.LEAF, 83]] })); }
 if (s.name === 'fall') { const c = LEAVES.fall; has('leafpile', -26, 320, .6, 0, { map: [[M.LEAF, c[0][0]], [M.TUFT, c[2][0]], [M.AMBERG, c[1][0]]] }); has('barrow', 19, 301, .75, 0, { map: [[M.LEAF, 88], [M.TUFT, 90], [M.AMBERG, 89]] }); if (s.day > 5) { has('pumpkins', 101, 237); has('lantern', 50, 236); } if (s.turned < .8) [[253, 348], [333, 348]].forEach(([x, z]) => has('daisies', x, z, 0, 0, { map: [[M.LEAF, 83]] })); }
 const B = E.SPR.bird; if (B && sky.light > .3) { if (s.name !== 'winter' && wet.rain < .4) [[195, 346], [208, 342], [-10, 333]].forEach(([x, z], i) => { if (s.name === 'spring' || i === 0) put('bird', x, z, B.a.peck[0] + (Math.sin(t * 5 + i * 2) > .55 && Math.sin(t * .7 + i) > 0 ? 1 : 0), i === 1 ? { sx: -1 } : null); }); for (let i = 0; i < (s.name === 'winter' ? 1 : 3); i++) { const x = ((t * (14 + i * 3) + i * 330) % 900) - 290, z = 474 + i * 46 + 22 * Math.sin(t * .4 + i * 2); put('bird', x, z, B.a.fly[0] + [0, 1, 2, 1][Math.floor(t * 6 + i) % 4], null, 46 + 8 * Math.sin(t * .6 + i)); } }
-passers(dt, put);
+passers(dt, put); for (const f of walkers) { const g = ground(f.z), p = P(f.x, g.y, f.z); E.shadow(p[0], p[1], p[2] + g.near, 9); }
 for (const q of lamps) E.light(q[0], q[1], q[2] + 6, 92, .95 * sky.lamp, C.warm, .26 * sky.lamp);
 }
+const ground = z => { const a = Math.max(0, Math.min(1, (z - 224) / 9)), b = Math.max(0, Math.min(1, (z - 380) / 5)); return { y: -7.5 * a - 2.5 * b, near: 7.5 * a - 13 * b }; };
 function passers(dt, put) {
 const E = w.E; if (walkers.length < 2 && Math.random() < dt * .25) { const d = Math.random() < .5 ? 1 : -1; walkers.push({ n: pick([0, 1, 2]), x: d > 0 ? -290 : 640, z: d > 0 ? 408 : 394, d, v: rand(20, 28), look: w.someone(), p: rand(0, 6) }); }
-for (const f of walkers) { f.x += f.d * f.v * dt; const n = dressed('folk' + f.n), a = E.SPR[n].a[f.d > 0 ? 'walkF' : 'walkB']; put(n, f.x, f.z, a[0] + Math.floor((w.time + f.p) * 9) % a[1], { sx: f.d > 0 ? -1 : -1, map: f.look, bias: .06 }, -9); brolly(put, f, -9); } walkers = walkers.filter(f => f.x > -310 && f.x < 660);
+for (const f of walkers) { f.x += f.d * f.v * dt; const n = dressed('folk' + f.n), a = E.SPR[n].a[f.d > 0 ? 'walkF' : 'walkB']; put(n, f.x, f.z, a[0] + Math.floor((w.time + f.p) * 9) % a[1], { sx: f.d > 0 ? -1 : -1, map: f.look, bias: .06 }, ground(f.z).y, ground(f.z).near); brolly(put, f, ground(f.z).y); } walkers = walkers.filter(f => f.x > -310 && f.x < 660);
 }
 const dressed = n => { const o = 'out' + n.replace('folk', '').replace('kid', 'k'); return w.E.on(o) ? o : n; };
 function brolly(put, f, y = 0) { if (look().wet.rain > .15) put('brolly', f.x, f.z, 0, { map: [[M.CLOTH1, (f.look && f.look[0] && f.look[0][1]) || M.CORAL]], bias: .06 }, y + 21); }
@@ -561,7 +562,7 @@ const bg = mix(mix(NIGHT, tone('bg'), k), DUSK, gold * .55), warm = mix([1, 1, 1
 return { up: [0, .866, .5], amb: [lerp(.13, .25 + gray * .16, k) + gold * .035, .07, 0, 0], moon: byDay ? [...v, sunny] : [-.45, .72, .53, .13 + .06 * gold], moonC: byDay ? [...mix([1.1, 1.02, .86], [1.6, .92, .5], gold), 1] : [...mix([.6, .8, 1.35], [1.3, .75, .8], gold), 1], sun: byDay ? [.72 * (1 - dull * .8), 70, 0, 0] : [0, 0, 0, 0],
 fog: [-1000, 1, 0, 0], fogC: [0, 0, 0, 1], bg0: bg, bg1: bg, edge: [c[0] + 8, w.E.vh - c[1] + 4, far, 1], warm: mix(grade, [.93, .97, 1.02], gray), vig: lerp(.42, .16, k), bloom: lerp(.55, .3, k) };
 }
-return { look, greens, draw, weather, light, dressed, brolly };
+return { look, greens, draw, weather, light, dressed, brolly, ground };
 };
 });
 /* ---- world/plan.js ---- */
@@ -981,7 +982,7 @@ for (const t of placed()) { const b = THINGS[t.kind].lamp; if (!b) continue; con
 lamps.sort((a, b) => a[0] - b[0]).forEach(l => w.E.light(...l.slice(1)));
 indoors(put, on, s, sky);
 if (zap > 0) { const q = P(...zapAt); w.E.light(q[0], q[1], q[2], 90, zap, C.cool, zap * .5); }
-const draw = (n, f, look, k) => { if (!w.E.SPR[n]) n = 'folk0'; const out = f.z > SIZE * 2 && !f.room && n !== 'tims'; if (out && (f.set === 'walk' || f.set === 'idle')) n = Y.dressed(n); const back = f.dir > 1, a = w.E.SPR[n].a[FR[f.wave > w.time && f.set !== 'walk' && f.set !== 'sit' ? 'wave' : f.set][back ? 1 : 0]] || w.E.SPR[n].a.idleF, fps = f.set === 'walk' ? 9 : f.set === 'work' ? 5 : f.set === 'wave' ? 6 : 1.4, q = P(f.x, f.y, f.z), fr = a[0] + Math.floor((w.time + (f.p || 0)) * fps) % a[1]; w.E.spr(n, fr, q[0], q[1], q[2] + 1.5, { sx: f.dir % 2 && f.set !== 'lie' ? -1 : 1, map: look, bias: .06, flash: k }); if (out) Y.brolly((n, x, z, i, o, y) => put(n, x, y, z, i, o), f); if (f.set !== 'lie' && f.set !== 'sit') { const s = P(f.x, 0, f.z); feet.push([f.room ? 1 : 0, ...s]); } }, feet = [];
+const draw = (n, f, look, k) => { if (!w.E.SPR[n]) n = 'folk0'; const out = f.z > SIZE * 2 && !f.room && n !== 'tims'; if (out && (f.set === 'walk' || f.set === 'idle')) n = Y.dressed(n); const back = f.dir > 1, a = w.E.SPR[n].a[FR[f.wave > w.time && f.set !== 'walk' && f.set !== 'sit' ? 'wave' : f.set][back ? 1 : 0]] || w.E.SPR[n].a.idleF, fps = f.set === 'walk' ? 9 : f.set === 'work' ? 5 : f.set === 'wave' ? 6 : 1.4, g = out ? Y.ground(f.z) : { y: 0, near: 0 }, q = P(f.x, f.y + g.y, f.z), fr = a[0] + Math.floor((w.time + (f.p || 0)) * fps) % a[1]; w.E.spr(n, fr, q[0], q[1], q[2] + g.near + 1.5, { sx: f.dir % 2 && f.set !== 'lie' ? -1 : 1, map: look, bias: .06, flash: k }); if (out) Y.brolly((n, x, z, i, o, y) => put(n, x, y, z, i, o), f, g.y); if (f.set !== 'lie' && f.set !== 'sit') { const s = P(f.x, g.y, f.z); feet.push([f.room ? 1 : 0, s[0], s[1], s[2] + g.near]); } }, feet = [];
 for (const f of folks) if (f.on && (!f.room || !wrecked[f.room] && !(rising && rising.id === f.room)) && (f.n[0] !== 'k' || on(f.n))) draw(f.n, f, f.look, 0); for (const f of known.all) if (f.on && !wrecked[f.home.room] && !(rising && rising.id === f.home.room) && (f.n[0] !== 'k' || on(f.n))) draw(f.n, f, f.look, 0); for (const g of guests) if (g.on) draw(g.n, g, g.look, 0); draw('tims', PT, null, 0); feet.sort((a, b) => a[0] - b[0]).forEach(f => w.E.shadow(f[1], f[2], f[3], 8));
 if (has('terrarium') && !(rising && rising.id === 'terrarium')) friends.slice(0, levels.terrarium * 2).forEach((id, i) => { const [x, z] = HOMES[i], h = calm ? 0 : Math.max(0, Math.sin(w.time * 3.1 + i * 2.2)) ** 3 * (Math.sin(w.time * .9 + i * 1.7) > 0 ? 5 : 0); put(looks.pal(id), ROOM.terrarium.x + x, h, ROOM.terrarium.z + z, h > 1 ? 2 : Math.floor(w.time * 1.8 + i) % 2, { sx: i % 2 ? .65 : -.65, sy: .65, map: looks.of(id).map, bias: .05 }); });
 stood(P);

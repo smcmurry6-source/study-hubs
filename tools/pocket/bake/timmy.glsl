@@ -39,7 +39,11 @@ void model0(vec3 p0){
   float d=rbox(b,vec3(18.5,15.,14.5),10.5);for(float i=0.;i<4.;i++){vec2 c=vec2(mod(i,2.)*2.-1.,floor(i/2.)*2.-1.);d=smin(d,ell(b-vec3(c.x*9.,11.5+c.y*-.8,c.y*6.5),vec3(9.2,9.5,8.2)),5.);}
   d=smax(d,-cap(b,vec3(-20,22.5,0),vec3(20,22.5,0),3.4),4.);d=smax(d,-cap(b,vec3(0,22.,-20),vec3(0,22.,20),3.6),4.);
   float body=d;
-  vec3 fl=vec3(-8.5,4.+P[2]*5.,P[2]*3.),fr=vec3(8.5,4.+P[3]*5.,P[3]*3.);float lg=min(cone(p,vec3(-8,17,0),fl,7.4,5.),cone(p,vec3(8,17,0),fr,7.4,5.));lg=min(lg,min(ell(p-fl-vec3(0,-1.,1.8),vec3(5.6,3.6,7.)),ell(p-fr-vec3(0,-1.,1.8),vec3(5.6,3.6,7.))));d=smin(d,lg,4.);
+  vec3 fl=vec3(-8.5,4.+P[2]*5.,P[2]*3.),fr=vec3(8.5,4.+P[3]*5.,P[3]*3.);
+#ifdef FILM
+  fl.xz+=P[19]*9.*vec2(.88,.48);fr.xz-=P[19]*9.*vec2(.88,.48); // a real stride, along the way he's going
+#endif
+  float lg=min(cone(p,vec3(-8,17,0),fl,7.4,5.),cone(p,vec3(8,17,0),fr,7.4,5.));lg=min(lg,min(ell(p-fl-vec3(0,-1.,1.8),vec3(5.6,3.6,7.)),ell(p-fr-vec3(0,-1.,1.8),vec3(5.6,3.6,7.))));d=smin(d,lg,4.);
   float m=ENAMEL,bi=.1+.05*n3(p*.25),em=0.;
   if(q.z>2.&&d<1.5){ // the face, painted on
     vec2 f=vec2(q.x,q.y);float ex=abs(f.x-P[17])-7.6;float ff=P[12];float ey=f.y-1.5;
@@ -70,7 +74,13 @@ void model0(vec3 p0){
 #endif
   // mittens and tool
   vec3 hr=vec3(P[4],P[5],P[6]),hl=vec3(P[9],P[10],P[11]);A(cap(p,vec3(16.5,20,5),hr,2.7),ENAMEL,.05);A(cap(p,vec3(-16.5,20,5),hl,2.7),ENAMEL,-.05);
+#ifdef GOWN
+  // no mittens on the big day: wide sleeves, and his own hands
+  A(cone(p,vec3(14,20,4),mix(vec3(16.5,20,5),hr,.72),3.4,5.2)*.8,INK,.2);A(cone(p,vec3(-14,20,4),mix(vec3(-16.5,20,5),hl,.72),3.4,5.2)*.8,INK,.14);
+  float hd=smin(sph(p-hr,4.),sph(p-hr-vec3(-1.8,2.8,2.2),1.8),1.6);A(hd,ENAMEL,.06);hd=smin(sph(p-hl,4.),sph(p-hl-vec3(1.8,2.8,2.2),1.8),1.6);A(hd,ENAMEL,.0);
+#else
   float hd=smin(sph(p-hr,4.9),sph(p-hr-vec3(-1.6,3.,2.6),2.4),2.);A(hd,TEAL,.08+.1*sin(p.y*2.6));A(torY(p-hr+vec3(1.2,3.,0),3.2,1.3),CREAM);hd=smin(sph(p-hl,4.9),sph(p-hl-vec3(1.6,3.,2.6),2.4),2.);A(hd,TEAL,.08+.1*sin(p.y*2.6));
+#endif
   if(P[8]>-.5){vec3 t=p-hr;t.zy=rot(P[15])*t.zy;t.xy=rot(P[7])*t.xy;tool(t,P[8]);}
 }
 void model(vec3 p){

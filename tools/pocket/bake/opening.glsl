@@ -88,8 +88,9 @@ void model(vec3 p){
   A(torX((p-vec3(-120,-14,27.))*vec3(1.),6.,2.6),INK,.15);A(torX(p-vec3(60,-13,25.),6.,2.6),INK,.15);}
 #endif
 #ifdef SEA
-/* a strip of the night's sea, the same at both ends. P[0] phase */
-void model(vec3 p){float k=2.*PI/320.;float y=2.6*sin(p.x*k*5.+P[0])+1.6*sin(p.x*k*9.-P[0]*2.+p.z*.1)+1.2*sin(p.x*k*16.+P[0]+p.z*.2)+2.*sin(p.z*.16+p.x*k*2.);float d=p.y-y;float cr=n3(vec3(sin(p.x*k)*18.+30.,cos(p.x*k)*18.+30.,p.z*.12+P[0]*.0));A(max(d,p.z-40.)*.6,WATER,(p.z>38.5?-.12:(y>3.4&&cr>.45?.42:y>2.?.12:-.04)+.14*(cr-.5))-(p.y<-5.?.3:0.));}
+/* a strip of the night's sea, the same at both ends. P[0] phase. It stops 42 back, so all of it is in front of the boat and its far edge is wave tops: run on to the top of the
+   picture, that edge was a straight row that showed through the hull in dashes as the waves went by */
+void model(vec3 p){float k=2.*PI/320.;float y=2.6*sin(p.x*k*5.+P[0])+1.6*sin(p.x*k*9.-P[0]*2.+p.z*.1)+1.2*sin(p.x*k*16.+P[0]+p.z*.2)+2.*sin(p.z*.16+p.x*k*2.);float d=p.y-y;float cr=n3(vec3(sin(p.x*k)*18.+30.,cos(p.x*k)*18.+30.,p.z*.12+P[0]*.0));A(max(d,abs(p.z+1.)-41.)*.6,WATER,(p.z>38.5?-.12:(y>3.4&&cr>.45?.42:y>2.?.12:-.04)+.14*(cr-.5))-(p.y<-5.?.3:0.));}
 #endif
 #ifdef HARBOR
 /* Crown Harbor from the water: cliffs square and white like teeth, and a town with its lamps lit */

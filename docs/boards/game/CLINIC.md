@@ -48,7 +48,7 @@ Every room changes the night in one way you can feel.
 the Build button says how many you can afford, and buying one plays a short build. Sam, 2026-12-23, on seeing them all drawn as ruins: "Dont have the entire layout be in ruins to start with. To begin with it should
 only be the first two or so tiles. The rest where you can expand should just be indicated another way", and then, of boards with a plus and chalked corners: "The indicators are too much. Needs to be more subtle or just nature or something." So **only the two starting rooms are ever a wreck** ([OPENING.md](OPENING.md)),
 and once they're put right they are patched and plain. The sign out front straightens with the first room you add.
-The two starting rooms' wrecked state is in layers that come off one at a time (planks, webs, the hole in the roof, rubble), which the opening's repairs take off (DP-10b).
+The two starting rooms' wrecked state is in layers that come off one at a time (planks, webs, the hole in the roof, rubble), which the opening's repairs take off (DP-10b). The path and the road are lower than the practice's floor: whoever is outside is drawn at `yard.js`'s `ground(z)`, height and depth, with their shadow there too, or they float.
 
 | Room | First level | Second | Third | Prices |
 |---|---|---|---|---|

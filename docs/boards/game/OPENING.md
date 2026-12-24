@@ -102,7 +102,10 @@ questions are real ones, recorded like any other.
 - **Marlo's question** is one of three easy ones about a sore lower tooth (`ASKS`), recorded like any other; after those, any short easy one in Gumwood's units.
 - **"I know how this works"** is under every step to the evening. "Look around first" at the headlamp goes to the practice. The three choices of a day are explained after the first night, even if the game was closed in it.
 - **New game over an old practice** asks first, marks the new save as newer (`born`), and leaves every answer. An older practice goes home, and can watch the opening from the title or the almanac's Stories page.
-- **Measured** at 390 px on a CPU slowed four times and 8 Mbps, by script: New game to the practice, skipped, 2.5 seconds (limit 5); to the first question, skipped, 73 seconds (limit 90), and watched, 144 (limit 240); new pictures, 133 KB (limit 400). The title itself is there
+- **Measured** at 390 px on a CPU slowed four times and 8 Mbps, by script: New game to the practice, skipped, 2.5 seconds (limit 5); to the first question, skipped, 73 seconds (limit 90), and watched, 144 (limit 240); new pictures, 136 KB (limit 400). The title itself is there
   about 4 seconds after a cold start. Not tried on a real phone.
+- **After Sam watched it** (2026-12-24, four things that looked wrong, all fixed). Keep them so: a walk's picture is picked by how far somebody has gone (`walks()`, `STEP`), so feet don't slide, and the shadow is painted right under
+  the feet and stays on the floor in a jump (`shade()`; the engine's own, worked out from depth, fell in front of him). A wide drawing is never tipped: by a degree it slips a row at a time, which reads as a line running along it. The
+  strip of sea ends in wave tops, in front of the hull, so no straight edge shows through it. In the gown his hands are bare; the mittens belong to the scarf.
 - **Not as planned:** the patched chair has no tape on it, there are no buckets in the corners, and "Power and water" changes little to look at by day. The theme isn't arranged to the scenes yet (DP-10c). The large moving picture on Home is DP-22's.
 - **To look at it:** `node tools/pocket/look.js <dir> opening`. Its test: `game-play.js --only opening`, which closes and reopens the page at every step.
