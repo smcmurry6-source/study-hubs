@@ -32,6 +32,9 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-24 (Boards branch only, Deep Pocket: what you take down with you)** — A small germ you've befriended can come along at night: it rides on Timmy, does one small thing, says something by the fire, and gets better with nights together. Friends
+  live in the Terrarium. The kits have outfits, each of the sixteen moods has its own weather in the pocket, and once Gumwood's story is done you can go down deeper for more money, a step at a time. For agents: the save is version 3 (`put`); new game code goes
+  in `more.js` ([BUILD.md](docs/boards/game/BUILD.md), DP-10).
 - **2026-12-24 (Boards branch only, Deep Pocket: room to move)** — The practice's rooms are a third bigger each way, with people and furniture the same size. The letters, plants and drawings patients leave can be moved: "Move your
   things", then tap, drag or use the arrow keys, and turn them, put them in the yard or back in the box. Outside you can hear rain, wind, birds and, on summer nights, crickets, with the day's own weather.
 - **2026-12-23 (Boards branch only, Deep Pocket's rooms)** — The practice has fourteen rooms, each at three levels. One you haven't bought is lawn with a few wildflowers, and buying it plays a short build. Every room changes the night or

@@ -165,6 +165,9 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   `data/scenes.js`, the story `data/story.js`, how each germ looks and moves `world/looks.js`, the place and its healing `world/gumwood.js`.
   The art is baked by `tools/pocket/bake/` (its README says how). `node tools/pocket/look.js` takes pictures of every move and screen.
 
+  **What Timmy takes down** (DP-10, 2026-12-24): a kit, a befriended germ and a Depth, chosen on tonight's sheet (`ui/pack.js`), worn in the world (`world/wear.js`), with each mood's air (`world/weather.js`). These are in the second script,
+  `more.js`, which is fetched once the game is open: `pocket.js` is nearly at its 180 KB, so new game code goes there.
+
   **By day** (DP-07, 2026-12-23) the hub's cases are the patients: two a day in the waiting room, nothing said until the last question, then Rounds with the box beside it. All of a
   visit's answers are recorded and paid after its last question, in one change to the save, and the hub's own Cases set shows it as done.
   A case needs a first box line with the sex and age ("Female, 58 years old"): the patient is drawn from it, and `game-data.test.js` fails without one.

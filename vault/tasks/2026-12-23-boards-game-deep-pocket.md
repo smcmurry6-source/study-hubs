@@ -76,7 +76,10 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Placing and moving things on a grid, the thank-yous on it, and the seasons' own sounds outside (DP-08c, 2026-12-24)
 - [x] Things that take more than one square, and the catalog: 120 decorations in ten sets (DP-09, 2026-12-24)
 - [x] Staff, regulars and their routines, Floss, and keepsakes that can't be bought (DP-09a, 2026-12-24)
-- [ ] The game's code is within about 4 KB of its 180 KB: make room, or fetch a second script later, before DP-10's helpers and almanac ([BUILD.md](../../docs/boards/game/BUILD.md), DP-09a's notes)
+- [x] The game's code is within about 4 KB of its 180 KB: a second script, `more.js`, is fetched once the game is open (DP-09b), and new code goes there (DP-10, 2026-12-24)
+- [x] Helpers, the Terrarium, all six kits' outfits, moods and Depths on screen (DP-10, 2026-12-24)
+- [ ] The almanac, the notice board, the milestones and "When you say you're sure" (DP-10a)
+- [ ] `pocket.js` itself has about 2 KB left of its 180: DP-10b's opening has to go in `more.js` or a script of its own, and it runs before `more.js` is fetched today
 - [ ] All six staff add 11.3 points to the win rate at 60% right, and with every room finished 23.7: look again in DP-20 ([RULES.md](../../docs/boards/game/RULES.md))
 - [ ] The ten radio tunes for finished sets of decorations (DP-10c)
 - [ ] Someone listens to the rain, wind, birds and crickets: they were measured, not heard
@@ -93,8 +96,8 @@ at the first unticked brief, on `claude/boards-hub`.
 
 - [ ] Gumwood's staged ending, with the real characters and the camera moving ([LORE.md](../../docs/boards/game/LORE.md), "One staged moment"): not in DP-09b's brief; DP-10b builds the scenes it needs, so it goes with that one
 - [ ] The practice's own things to tap, five a room (LORE.md): DP-10b, the way `data/notice.js` does Gumwood's
-- [ ] The almanac's page of eight gaps for the wrappers' words (DP-10); Gumwood's is saved as `wrap:gumwood`
-- [ ] Room in the save before anything more is counted: its very largest is 31,058 of 31,744 bytes (DP-10; shorten the `at:` lines)
+- [ ] The almanac's page of eight gaps for the wrappers' words (DP-10a); Gumwood's is saved as `wrap:gumwood`
+- [x] Room in the save: its very largest is 28,518 of 31,744 bytes, with DP-10's new counts in it (DP-10, 2026-12-24)
 - [ ] Sam's word on the story's outline ([OUTLINE.md](../../docs/boards/game/OUTLINE.md), sent 2026-12-24): nothing waits for it
 
 ## Log
@@ -142,5 +145,7 @@ at the first unticked brief, on `claude/boards-hub`.
   they say are the agent's picks.
 - 2026-12-24: **DP-09b done**: the story's outline (sent to Sam), what the town remembers and 71 lines that bring it up, The Harbor Molar, and Gumwood's wrapper, unlit lantern, eleven things to tap and postcard. Looked at by script at
   phone and laptop sizes; not on a real phone. The outline and every line are the agent's writing.
+- 2026-12-24: **DP-10 done**: a friend can come along at night and grows, friends live in the Terrarium, six kits each with a hat and colors, sixteen moods with their own air, and Depths to choose. The save is version 3, with room again.
+  The almanac, notice board, milestones and "When you say you're sure" were split off as DP-10a, next. Looked at by script at four screen sizes; not on a real phone. The hats and the friends' lines are the agent's picks.
 
 ## Outcome

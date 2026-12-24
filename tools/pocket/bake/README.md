@@ -8,6 +8,8 @@ here into pixel sprites that keep their depth, surface direction, material and g
 |---|---|---|
 | Timmy, Gingi, the camp, the peddler, the mushroom picker | `timmy.glsl`, `germ.glsl`, `props.glsl`; poses in `frames.js` | `node full.js <job>,<job>`, `python3 pack.py pocket`, `python3 pack.py` |
 | Gumwood's own germs | `trep.glsl`, `fuso.glsl`, `tanny.glsl`, `calculus.glsl`, and The Red Complex in `germ.glsl` (`KING`); their eyes in `eyes.glsl`, smaller ones through `size.glsl` | the same, with `gumwood` |
+| The six kits' hats, and where Timmy's head is in each frame to stand one on | `hats.glsl`; after any change to Timmy's poses, `node heads.js`, which writes `world/heads.js` | the same, with `pocket`; `python3 hatsheet.py out.png` to look at them on him |
+| The small germs who come along (`palG`, `palT`, `palF`) | the germ's own file, with its pose in `frames.js` and its job in `full.js` | the same, with `pocket` |
 | The raft, the other people to meet, Marlo, the flags and the map picture | `raft.glsl`, `props.glsl`, `cast.glsl`, `village.glsl` | the same, with `gumwood` |
 | Gumwood's layers; the first two rooms and the people in them | `env.glsl`; `clinic.glsl` | the same, with `burrow` or `clinic` |
 | The other rooms, each at three levels, the plot a room would stand on, and the wreck's layers | `rooms.glsl` (`P[0]` is the level), jobs in `t3.js` | the same, with `rooms`, or `clinic` for the plot |

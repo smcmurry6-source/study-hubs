@@ -197,11 +197,18 @@ drawn piece each, so they're cheap to make and easy to tell apart.
 | **Surgeon** | Clear Echo Caverns | Handpiece. 55 health. Built in: "I'm sure" and right is Charged times 3 |
 | **Guardian** | Clear The Night Fair | Prevention. Built in: half your leftover Block stays |
 
+**As built** (DP-10, 2026-12-24): "Pack your bag" is on tonight's sheet from the second kit on. A kit is yours when its region's story is finished (`plan()` in `main.js`), so the hygienist's is the only one that can be had until Bridgeworks.
+All six are drawn: a hat and a change of colors, in the fights, at the camp and on the sheets (`world/wear.js`; [ART_AND_SOUND.md](ART_AND_SOUND.md), "Hats and companions").
+
 ## Helpers
 
 A small germ can be **befriended** rather than beaten: get it under a quarter health, then answer "I'm sure" and be right.
 Bring one helper each night. It cheers from Timmy's shoulder and does one small thing. They grow at 3, 10 and 25 nights
 together. The 24 are in [WORLD.md](WORLD.md).
+
+**As built** (DP-10, 2026-12-24): a germ who makes friends is in the save (`friend:<id>`) and can come along from night 6, picked on tonight's sheet under "Who comes along?"; a second tap leaves it at home. It hops
+beside Timmy with its name over him each time it helps, sits by the fire at camp and says a line there (`data/pals.js`), and is in the bag with what it does. Nights together are `with:<id>`: one for each night it
+came, won or lost, and one for each night it slept in the Terrarium. The pay sheet says when it got better, and the choice says how many nights are left. Two of its four steps are often the same number: then nothing is announced.
 
 ## Moods: every replay is a little different
 
@@ -215,10 +222,16 @@ Lantern festival (every encounter pays) · Sleepy (first turn of each fight, ger
 each turn) · Old friends (helpers do double) · Family night (one family of instruments is offered twice as often) · Heavy
 tartar (tartar everywhere, breaking it heals 3)
 
+**As built** (DP-10, 2026-12-24): each mood has its own air down in the pocket (`world/weather.js`): fog, falling coins, sugar, a moon, rings, lanterns, leaves and so on, drawn over the scene and never over a question; still when motion is
+reduced. Its name is on the map, its rule on tonight's sheet and in the bag. "Old friends" is only offered to someone who has a friend to bring.
+
 ## Depth: twelve steps harder
 
 Clear a region's story to open Depths there. Each step adds one line and keeps those before it. Tracked for each kit.
 A Depth pays 8% more money for each step. It never hides or delays a question.
+
+**As built** (DP-10, 2026-12-24): "How deep?" on tonight's sheet, once Gumwood's story is done, starts at the usual depth or where you last went. You may go one step past the hardest you've cleared there with that kit (`depth:<region>:<kit>`).
+The bag lists every line that's on.
 
 1 Germs have 25% more health · 2 Tough germs hit a third harder · 3 Start with 45 health · 4 One more fight on the path · 5
 Bosses have a new move · 6 Camps heal 15% · 7 Germs start with 6 more tartar · 8 Exposed lasts two turns · 9 The peddler
