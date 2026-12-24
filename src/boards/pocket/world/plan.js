@@ -9,12 +9,14 @@
      lamps   [x, y, z, how far, how bright, color, halo, from which level, 1 for a fire], the one the room can't do without first
      staff   who works there: [who, x, z, what they're doing, which way they face, their scrubs]
      visit   what a patient does there: { x, z, set, dir, y, ms }
+     keep    the first two rooms' own ways: where people walk, or stand, besides (rules/place.js keeps things out of them, and out of the ways through)
+     breast  the chimney: from which wall square, two of them, and how far it stands out. A picture hangs on it too
    docs/boards/game/TECH.md has how it's drawn. */
 'use strict';
 const { C } = require('./kit.js'), day = [1.12, 1.06, 1], cool = [.86, 1, 1.25], SIZE = 112, HUB = [68, 84];
 const ROOM = {
-  op: { art: 'op', more: 'opx', cell: [0, 0], side: 1, lamps: [[34, 36, 50, 108, .85, C.warm, .1], [90, 30, 24, 72, .45, C.warm, 0], [11, 26, 28, 60, .5, C.fire, .14, 2]] },
-  wait: { art: 'wait', more: 'waitx', cell: [0, 1], side: 1, lamps: [[14, 11, 58, 108, 1.05, C.fire, .22, 1, 1], [68, 34, 60, 100, .6, C.warm, 0], [6, 34, 47, 44, .4, C.fire, .1, 1, 1], [101, 28, 24, 66, .6, C.warm, .16, 2], [36, 44, 44, 84, .5, C.warm, .16, 3]], staff: [['folk1', 28, 84, 'work', 0, 3]] },
+  op: { art: 'op', more: 'opx', cell: [0, 0], side: 1, lamps: [[34, 36, 50, 108, .85, C.warm, .1], [90, 30, 24, 72, .45, C.warm, 0], [11, 26, 28, 60, .5, C.fire, .14, 2]], keep: [[[68, 78], [32, 78], [32, 69]], [[68, 72], [49, 72]]] },
+  wait: { art: 'wait', more: 'waitx', cell: [0, 1], side: 1, lamps: [[14, 11, 58, 108, 1.05, C.fire, .22, 1, 1], [68, 34, 60, 100, .6, C.warm, 0], [6, 34, 47, 44, .4, C.fire, .1, 1, 1], [101, 28, 24, 66, .6, C.warm, .16, 2], [36, 44, 44, 84, .5, C.warm, .16, 3]], staff: [['folk1', 28, 84, 'work', 0, 3]], breast: { c: 7, x: 5.6, z: 58 }, keep: [[[46, 24], [46, 10]], [[19, 24], [68, 24]], [[84, 34], [50, 68], [86, 94], [86, 60]], [[27, 72], [48, 88]]] },
   steri: { art: 'steri', cell: [1, 0], side: 1, lamps: [[52, 36, 46, 112, .8, day, .05], [19, 24, 18, 48, .5, C.warm, .1], [22, 18, 54, 44, .4, cool, .1, 2]], staff: [['folk0', 56, 18, 'work', 2, 52]] },
   xray: { art: 'xray', cell: [2, 0], side: 1, lamps: [[50, 36, 50, 112, .7, cool, .05], [84, 32, 12, 60, .5, C.cool, .12], [14, 22, 44, 50, .4, C.cool, .12, 2]], staff: [['folk1', 98, 19, 'work', 2, 44]], visit: { x: 42, z: 58, set: 'idle', dir: 2, ms: [1900, 2800], zap: [36, 26, 48] } },
   surgery: { art: 'surg', cell: [3, 0], side: 1, lamps: [[38, 34, 30, 112, .9, day, .1], [86, 26, 40, 46, .4, C.cool, .08], [61, 34, 30, 76, .5, day, .08, 3]], staff: [['folk0', 46, 62, 'work', 2, 7]] },

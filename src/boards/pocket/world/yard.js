@@ -8,9 +8,7 @@ const step = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k *
 const LAWN = { winter: [M.SNOW, M.SNOW, 95], spring: [81, 80, 81], summer: [83, 82, 83], fall: [85, 84, 85] };
 /* a tree's two greens: spring's are in blossom at first, fall's each have their own */
 const LEAVES = { bloom: [[86, 87], [87, 86], [86, 86]], spring: [81, 80], summer: [92, 93], fall: [[88, 90], [89, 88], [90, 93], [91, 88], [88, 89]] };
-const TREES = [[-44, 24, 0], [-78, 99, 1], [-38, 157, 2], [-70, 229, 'pine'], [-30, 301, 1], [-112, 171, 'pine'], [-120, 40, 0], [-52, -48, 'pine'], [37, -44, 2], [123, -58, 0], [203, -36, 'pine'], [285, -62, 1], [373, -40, 'pine'], [461, -52, 2], [93, -112, 'pine'], [227, -110, 2], [-20, -100, 1], [349, -116, 0],
-  [592, 45, 1], [586, 155, 'pine'], [610, 261, 0], [586, 346, 2], [-150, 293, 0], [-96, 336, 2]];
-const BUSHES = [[-12, 261], [37, 248], [-52, 261], [32, 346], [117, 346], [-20, 80], [-16, 195], [248, 346], [387, 344], [570, 213], [-80, 346]], POSTS = [[-92, 374], [24, 374], [123, 374], [280, 374], [440, 374], [48, 275], [97, 320]];
+const { TREES, BUSHES, POSTS } = require('./lawn.js');
 /* light for each season's day, and what the edge of the world fades to */
 const DAY = { winter: { bg: [.75, .82, .93], warm: [.97, 1, 1.05] }, spring: { bg: [.72, .87, .88], warm: [1.01, 1.01, .99] }, summer: { bg: [.6, .83, .87], warm: [1.05, 1.01, .94] }, fall: { bg: [.88, .81, .72], warm: [1.07, .98, .9] } }, NIGHT = [.1, .12, .27], DUSK = [.82, .52, .54];
 

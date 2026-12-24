@@ -1,13 +1,14 @@
 /* Looking around the practice: drag to move, pinch or the wheel to come closer to what's under it, the three buttons, the arrow keys, and a
-   tap on a room. Only while nothing is over it. on(): is it? onTap(x, y): where, in the picture's own pixels. buttons: closer, further, back */
+   tap on a room. Only while nothing is over it. on(): is it? onTap(x, y): where, in the picture's own pixels. buttons: closer, further, back. hand: something being carried, { grab(x, y): is
+   that it? drag(x, y): it comes along } */
 'use strict';
-module.exports = function around(canvas, { on, world, onTap, buttons, onButton }) {
-  const down = new Map(); let moved = 0, apart = 0;
+module.exports = function around(canvas, { on, world, onTap, buttons, onButton, hand }) {
+  const down = new Map(); let moved = 0, apart = 0, carry = false;
   const gap = () => { const [a, b] = [...down.values()]; return Math.hypot(a.x - b.x, a.y - b.y); }, at = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-  const start = e => { if (!on() || e.button) return; if (!down.size) moved = 0; down.set(e.pointerId, at(e)); try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* it's gone already */ } if (down.size === 2) apart = gap(); };
+  const start = e => { if (!on() || e.button) return; const p = at(e); if (!down.size) { moved = 0; carry = hand.grab(p.x, p.y); } else carry = false; down.set(e.pointerId, p); try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* it's gone already */ } if (down.size === 2) apart = gap(); };
   const move = e => {
     const was = down.get(e.pointerId); if (!was) return; if (!on()) return down.clear(); const p = at(e), dx = p.x - was.x, dy = p.y - was.y; down.set(e.pointerId, p); moved += Math.abs(dx) + Math.abs(dy);
-    if (down.size === 2) { const g = gap(); const [a, b] = [...down.values()]; world().pan(dx / 2, dy / 2); world().zoom(g / (apart || g), (a.x + b.x) / 2, (a.y + b.y) / 2); apart = g; moved = 99; } else if (moved > 6) world().pan(dx, dy);
+    if (down.size === 2) { const g = gap(); const [a, b] = [...down.values()]; world().pan(dx / 2, dy / 2); world().zoom(g / (apart || g), (a.x + b.x) / 2, (a.y + b.y) / 2); apart = g; moved = 99; } else if (moved > 6) { if (carry) hand.drag(p.x, p.y); else world().pan(dx, dy); }
     show();
   };
   const end = e => { const p = down.get(e.pointerId); if (!p) return; down.delete(e.pointerId); if (e.type === 'pointerup' && !down.size && moved <= 6 && on()) onTap(p.x, p.y); };

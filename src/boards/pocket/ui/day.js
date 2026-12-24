@@ -38,11 +38,11 @@ function rounds(page, engine, { g, c, row, num, of, pay, last, onNext, onBack })
   page.$('round').onclick = onNext; if (onBack) page.$('prev').onclick = onBack;
 }
 /* e: how it came out (learn/cases.js finish). art: a picture of what they left */
-function bye(page, { g, e, says, right, well, art, still, onDone }) {
+function bye(page, { g, e, says, right, well, art, boxed, still, onDone }) {
   const line = (t, n) => `<div><span>${t}</span><span>$${n}</span></div>`;
   const p = page.sheet(`<div class="dp-body dp-talk"><b class="dp-who">${esc(g.name)}</b><p id="dp-says">${esc(says)}</p>
     <p class="dp-lead">${e.well ? `${e.right} of ${count(e.of, 'question')} right. ${esc(g.name)} is in good hands.` : `${e.right} of ${count(e.of, 'question')} right, so you asked a specialist to have a look too. ${esc(g.name)} will be back another day.`}</p>
-    ${e.gift ? `<p class="dp-box dp-gift">${art ? `<img src="${art}" alt="">` : ''}<b>${GIFTS[e.gift][1]}</b></p>` : ''}
+    ${e.gift ? `<p class="dp-box dp-gift">${art ? `<img src="${art}" alt="">` : ''}<b>${GIFTS[e.gift][1]}${boxed ? '<small>It’s in the box with your things.</small>' : ''}</b></p>` : ''}
     <div class="dp-pay">${line(count(e.right, 'right answer'), e.right * right)}${e.well ? line('The visit went well', well) : ''}<div class="dp-sum"><span>Earned</span><span>$${e.pay}</span></div></div></div>${foot('<button type="button" class="dp-go" id="dp-bye">Back to the waiting room</button>')}`, `Goodbye, ${g.name}`);
   page.$('bye').onclick = onDone; const [a, b] = e.well ? ['glad', 'gladly'] : ['calm', 'calm']; if (!g.face(a)) return;
   const pic = document.createElement('img'); pic.className = 'dp-face2'; pic.alt = ''; pic.src = g.face(a); p.prepend(pic); page.layout();

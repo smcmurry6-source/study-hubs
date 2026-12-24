@@ -13,7 +13,8 @@
      last    { night: { at, v }, sound: { at, v } }    the newest one. sound: on or off, once it's been asked; music, effects: how loud, 0 to 1; night: the night in progress (rules/tonight.js); solace: the last
                                                        night was lost, and the next starts with a charm; day: who has come in today, by
                                                        their cases' ids; chair: the patient in the chair, and what's been picked (learn/cases.js); read: what
-                                                       was read in the Library for the next night, { night, units, at: [sections] }; carry: the charm the Surgery suite kept for it
+                                                       was read in the Library for the next night, { night, units, at: [sections] }; carry: the charm the Surgery suite kept for it;
+                                                       at:letter:3: where that one thing was put in the practice, a line each (rules/place.js), so two devices' moves go together
      born    { id: 0 }                                 which save this is, and how many times it was started over; linked devices
                                                        have both ids. A save from before a start-over loses to the one after it
                                                        (whole, so there the order can matter when three have been apart)
@@ -99,6 +100,9 @@ function open(store, now = Date.now) {
     next(room) { const to = (this.levels[room] || 0) + 1; return to > 3 ? null : { to, cost: ROOMS[room].cost[to - 1] }; },
     /* to: the level that was offered. Bought in another tab since, it isn't paid for again, nor is the one after it bought by mistake */
     buy(room, to) { change(); const n = this.next(room); if (!n || (to && n.to !== to) || money(s) < n.cost) return false; change(s => { s.bought[room + ':' + n.to] = n.cost; }); return true; },
+    /* what was put somewhere by hand: { 'letter:3': { at, v } }. rest: the others as they stand, for any with no line yet: older than any move */
+    get things() { return Object.fromEntries(Object.keys(s.last).filter(k => k.startsWith('at:')).map(k => [k.slice(3), s.last[k]])); },
+    place(id, v, rest = {}) { change(s => { for (const k in rest) if (!s.last['at:' + k]) s.last['at:' + k] = { at: 1, v: rest[k] }; const k = 'at:' + id; s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v }; }); },
     get read() { return get('read', null); }, setRead(v) { if (v || get('read', null)) last('read', v); }, get carry() { return get('carry', null); }, setCarry(v) { if (v !== get('carry', null)) last('carry', v || null); },
     /* what only grows: is it there, how far it is, and more of it */
     has(k) { return !!s.best[k]; }, far(k) { return s.best[k] || 0; }, mark(k, n = 1) { if (!(s.best[k] >= n)) change(s => { s.best[k] = Math.max(s.best[k] || 0, n); }); },

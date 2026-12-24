@@ -2,7 +2,7 @@
    guests: they wait on the sofa until they're asked in, lie back in the chair for as long as the visit takes, and leave something behind.
    Where the rooms stand, what lights them and who works there is plan.js. One that hasn't been bought is lawn, with whatever grows there. */
 'use strict';
-const { PI, lerp, rand, pick, hex, C } = require('./kit.js'), outside = require('./yard.js'), M = require('./atlas.js').mat, { ROOM, SIZE, HUB, way } = require('./plan.js'), looks = require('./looks.js');
+const { PI, lerp, rand, pick, hex, C } = require('./kit.js'), outside = require('./yard.js'), M = require('./atlas.js').mat, { ROOM, SIZE, HUB, way } = require('./plan.js'), looks = require('./looks.js'), THINGS = require('../data/things.js'), footing = require('../rules/place.js').at;
 module.exports = function clinic(w) {
   const { V, calm, bit, burst, ring, puffs, drawBits, tween, wait, shake, later, home } = w;
   /* ---------- the practice, from above ---------- */
@@ -13,15 +13,13 @@ module.exports = function clinic(w) {
   /* a room's picture: [sprite, frame], or null while the sheet it's on is still coming */
   const art = (id, l) => { const r = ROOM[id], n = r.more && l > 1 ? r.more : r.art; return w.E.SPR[n] && w.E.on(n) ? [n, r.more ? Math.max(0, l - 2) : l - 1] : r.more ? [r.art, 0] : null; };
   /* the way in: from the street, up the path and in at the front door, which is the waiting room's. The chair's own numbers are the first room's */
-  const DOOR = HUB[0], IN = SIZE + HUB[1], STREET = 420, PAUSE = [DOOR, 172], CHAIR = { x: 46, z: 50 }, BY = [[DOOR, 72], [49, 72]], REST = [86, 172];
+  const DOOR = HUB[0], STREET = 420, PAUSE = [DOOR, 172], CHAIR = { x: 46, z: 50 }, BY = [[DOOR, 72], [49, 72]], REST = [86, 172];
   const PT = { x: REST[0], z: REST[1], y: 0, set: 'wave', dir: 0, busy: null };
   const LOOK = () => { const cl = [45, 56, 3, 51, 52, 44, 7, 50, 19, 28], a = pick(cl); return [[45, a], [56, pick([56, 47, 9, 14, 20, 43].filter(c => c !== a))], [47, pick([47, 9, 5, 49, 41, 21, 48])], [46, pick([46, 46, 54, 55])]]; }, SCRUB = c => [[45, c], [56, c], [47, pick([47, 9, 5, 41])], [46, pick([46, 54, 55])]];
   /* the sofa, and where to stand when it's full: only the ones with a case do that. to: the way there from the middle of the room */
   const sofa = x => ({ x, z: 124, y: 2, set: 'sit', dir: 0, by: null, to: [[x, 136], [x, 126]] }), stand = (x, z, dir) => ({ x, z, y: 0, set: 'idle', dir, by: null, to: [[DOOR, z], [x, z]] }), SEATS = [sofa(19), sofa(32), sofa(45), stand(84, 146, 3), stand(50, 180, 1), stand(86, 206, 3)];
-  /* where what they leave goes, first come first: cards stand on the mantel, drawings go up over the fire, plants along the low walls. Past these it's
-     only counted (the grid of DP-08b has room for more) */
-  const SPOTS = { letter: [[8, 28, 123], [8, 28, 133], [1.6, 27, 111], [1.6, 27, 147]], drawing: [[6.4, 37, 128], [1.6, 25, 50], [6.4, 50, 128]], plant: [[81.8, 14, 134], [20, 14, 165.6], [81.8, 14, 154], [34, 14, 165.6]] };
-  let guests = [], left = { letter: 0, plant: 0, drawing: 0 }, popped = null;
+  /* what stands about, and where (rules/place.js): [{ id, kind, spot, at }]. hold: the one in your hand. coming: left by someone who hasn't put it down yet */
+  let guests = [], put = [], held = null, popped = null; const coming = new Set();
   /* f.trip: the walk they're on. Being asked in, or shown out, starts another and the one before it stops where it is */
   const off = (f, trip) => f.dead || f.trip !== trip;
   const goTo = async (f, ...pts) => { const trip = f.trip; for (const [x, z] of pts) { for (const ax of ['x', 'z']) { const to = ax === 'x' ? x : z, d = to - f[ax]; if (Math.abs(d) < .5) continue; f.set = 'walk'; f.dir = ax === 'x' ? (d > 0 ? 1 : 3) : d > 0 ? 0 : 2; const a = f[ax]; await tween(Math.abs(d) / f.v * 1000 / w.pace, k => { if (!off(f, trip)) f[ax] = lerp(a, to, k); }, 'lin'); if (off(f, trip)) throw 0; } } f.set = 'idle'; }, linger = async (f, a, b) => { const trip = f.trip; await wait(rand(a, b) / w.pace); if (off(f, trip)) throw 0; };
@@ -69,12 +67,13 @@ module.exports = function clinic(w) {
     const g = guests.find(g => g.id === id && !g.going); V.close = 0; home(); if (!g) return; g.trip = {}; PT.next = null; if (g.set === 'lie') { [g.x, g.z] = BY[1]; g.y = 0; } if (PT.busy === g) PT.busy = null;
     try { await goTo(g, [DOOR, g.z], [DOOR, 136]); g.called = false; const s = seatFor(); if (!s) return; if (s.by) { s.by.dead = true; s.by.on = false; } s.by = g; g.seat = s; await goTo(g, ...s.to); onSofa(g, s); } catch (e) { quit(e); }
   }
-  /* it's over. gift: what they leave, or null; glad: it went well. They're shown out in their own time: the page goes on without them */
+  /* it's over. gift: which thing they leave ('letter:3'), or null; glad: it went well. They're shown out in their own time: the page goes on without them */
   async function out(id, { gift = null, glad = false } = {}) {
-    const g = guests.find(g => g.id === id && !g.going); V.close = 0; home(); if (!g) { if (gift) leave(gift); return; } g.going = g.called = true; g.trip = {}; PT.next = null; up(g);
-    try { Object.assign(g, { x: BY[1][0], z: BY[1][1], y: 0, set: 'idle', on: true }); if (glad) hearts(g); if (PT.busy === g) PT.busy = null; await linger(g, 500, 600); await goTo(g, BY[0], [DOOR, 150]); if (gift) { g.dir = 3; leave(gift); await linger(g, 700, 800); } await goTo(g, [DOOR, STREET]); } catch (e) { quit(e); } finally { guests = guests.filter(x => x !== g); }
+    const g = guests.find(g => g.id === id && !g.going); V.close = 0; home(); if (gift) coming.add(gift); if (!g) { if (gift) leave(gift); return; } g.going = g.called = true; g.trip = {}; PT.next = null; up(g);
+    try { Object.assign(g, { x: BY[1][0], z: BY[1][1], y: 0, set: 'idle', on: true }); if (glad) hearts(g); if (PT.busy === g) PT.busy = null; await linger(g, 500, 600); await goTo(g, BY[0], [DOOR, 150]); if (gift) { g.dir = 3; leave(gift); await linger(g, 700, 800); } await goTo(g, [DOOR, STREET]); } catch (e) { quit(e); } finally { guests = guests.filter(x => x !== g); coming.delete(gift); }
   }
-  function leave(kind) { const at = SPOTS[kind][left[kind]++]; if (!at) return; popped = { at, t: w.time }; const p = iso(...at); ring(p[0], -p[1] + 6, C.gold, 34, .5, 600); burst(p[0], -p[1] + 6, 14, { k: 2, c: C.spark, v: 60, up: 30, g: 90, s: 4, s1: .5, life: .7, add: true, floor: null, z: 600 }); w.sfx('set'); }
+  function leave(id) { if (!coming.delete(id)) return; land(id); const t = put.find(t => t.id === id); if (!t) return; const p = iso(...t.at); ring(p[0], -p[1] + 6, C.gold, 34, .5, 600); burst(p[0], -p[1] + 6, 14, { k: 2, c: C.spark, v: 60, up: 30, g: 90, s: 4, s1: .5, life: .7, add: true, floor: null, z: 600 }); w.sfx('set'); }
+  const land = id => { popped = { id, t: w.time }; };
 
   /* everyone who's only here to be here: patients on their way through, who works in each room, and the germs in the terrarium */
   function crowd() { for (const f of folks) f.dead = true; for (const k in busy) busy[k] = null; SEATS.forEach(s => { if (!guests.includes(s.by)) s.by = null; }); folks = []; if (!guests.includes(PT.busy)) PT.busy = null; const n = 2 + Math.min(7, IDS.filter(id => !ROOM[id].more && has(id)).length); for (let i = 0; i < n; i++) { const f = { n: 'folk' + i % 3, look: LOOK(), v: rand(28, 36), x: DOOR, z: STREET, y: 0, set: 'idle', dir: 0, on: false, p: rand(0, 6) }; folks.push(f); later(() => { if (!f.dead) visit(f); }, i * 2300 / w.pace); } // someone is already here
@@ -104,12 +103,21 @@ module.exports = function clinic(w) {
     const who = (n, f, look, k) => { if (!w.E.SPR[n]) n = 'folk0'; const out = f.z > SIZE * 2 && !f.room && n !== 'tims'; if (out && (f.set === 'walk' || f.set === 'idle')) n = Y.dressed(n); const back = f.dir > 1, a = w.E.SPR[n].a[FR[f.set][back ? 1 : 0]] || w.E.SPR[n].a.idleF, fps = f.set === 'walk' ? 9 : f.set === 'work' ? 5 : f.set === 'wave' ? 6 : 1.4, q = P(f.x, f.y, f.z), fr = a[0] + Math.floor((w.time + (f.p || 0)) * fps) % a[1]; w.E.spr(n, fr, q[0], q[1], q[2] + 1.5, { sx: f.dir % 2 && f.set !== 'lie' ? -1 : 1, map: look, bias: .06, flash: k }); if (out) Y.brolly((n, x, z, i, o, y) => put(n, x, y, z, i, o), f); if (f.set !== 'lie' && f.set !== 'sit') { const s = P(f.x, 0, f.z); feet.push([f.room ? 1 : 0, ...s]); } }, feet = [];
     for (const f of folks) if (f.on && (!f.room || !wrecked[f.room] && !(rising && rising.id === f.room)) && (f.n[0] !== 'k' || on(f.n))) who(f.n, f, f.look, 0); for (const g of guests) if (g.on) who(g.n, g, g.look, 0); who('tims', PT, null, 0); feet.sort((a, b) => a[0] - b[0]).forEach(f => w.E.shadow(f[1], f[2], f[3], 8));
     if (has('terrarium') && !(rising && rising.id === 'terrarium')) friends.slice(0, levels.terrarium * 2).forEach((id, i) => { const [x, z] = HOMES[i], h = calm ? 0 : Math.max(0, Math.sin(w.time * 3.1 + i * 2.2)) ** 3 * (Math.sin(w.time * .9 + i * 1.7) > 0 ? 5 : 0); put('baby', ROOM.terrarium.x + x, h, ROOM.terrarium.z + z, Math.floor(w.time * 3 + i) % 4, { sx: i % 2 ? .5 : -.5, sy: .5, map: tint(id), bias: .05 }); });
-    if (w.E.SPR.thanks && !wrecked.wait) for (const k in left) SPOTS[k].slice(0, left[k]).forEach(at => { const q = P(...at), a = w.E.SPR.thanks.a[k], fresh = popped && popped.at === at ? Math.max(0, 1 - (w.time - popped.t) * 1.4) : 0; w.E.spr('thanks', a[0], q[0], q[1] - (calm ? 0 : Math.round(Math.sin(fresh * PI) * 5)), q[2] + 1, { bias: .08, flash: fresh * .7 }); });
+    stood(P);
     if (on('flatcat') && sky.light > .4) { const [x, z] = has('steri') ? [SIZE + 24, 80] : [48, 200]; put('flatcat', x, 0, z, Math.floor(w.time * 1.1) % 4); } else put('cat', 27, 0, 184, Math.floor(w.time * 1.6) % 4); if (Math.random() < dt / 24) w.sfx('cat');
     if (cold && Math.random() < dt * 3.2) { const q = iso(3, 62, 170); bit({ k: 5, x: q[0], y: -q[1], vx: rand(3, 9), vy: 15, s: 2.2, s1: 7, life: 2.4, c: hex('#aebbe0'), z: 300, a: .55 }); }
     Y.weather(dt, P);
     drawBits(b => V.ax - V.x + b.x + V.jx, b => V.ay + V.y - b.y + V.jy); const m = reach();
     return Y.light([V.ax - V.x + Math.max(0, m.x - 20) + V.jx, V.ay + V.y + Math.max(92, m.y - 10) + V.jy], 480 + Math.max(0, m.w - 238) * .3);
+  }
+  /* a floor thing's second way round is its mirror; a picture hangs straight, or a little crooked. On the far wall it's the left one's, mirrored */
+  function thing(P, { kind, side, turn, at }, lift, z, o) { const [n, a] = THINGS[kind].art; if (!w.E.SPR[n]) return null; const q = P(...at), far = side === 'b', wall = side !== 'f'; w.E.spr(n, w.E.SPR[n].a[a][0], q[0], q[1] - lift, q[2] + z, { bias: wall ? -.06 : .08, sx: far || !wall && turn ? -1 : 1, rot: wall && turn ? (turn === 1 ? .1 : -.1) : 0, ...o }); return q; }
+  function stood(P) {
+    for (const t of put) { if (coming.has(t.id) || held && held.id === t.id || wrecked[t.spot.room] || rising && rising.id === t.spot.room) continue; const fresh = popped && popped.id === t.id ? Math.max(0, 1 - (w.time - popped.t) * 1.4) : 0; thing(P, { ...t, side: t.spot.side, turn: t.spot.turn, at: t.at }, calm ? 0 : Math.round(Math.sin(fresh * PI) * 5), 1, { flash: fresh * .7 }); }
+    if (!held) return;
+    /* in your hand: the free squares round it show, faintly, and only for as long */
+    for (const d of held.dots) { const far = Math.hypot(d[0] - held.at[0], d[1] - held.at[1], d[2] - held.at[2]); if (far > 58 || far < 3) continue; const q = P(...d), up = held.side === 'f' ? 0 : 5; const x = Math.round(q[0]), y = Math.round(q[1] - up), a = 1 - far / 62; w.E.fx(0, x, y, q[2] + 12, 2, 1, 0, 0, [.14, .08, .2], .62 * a, false); w.E.fx(0, x, y, q[2] + 12.5, 1, up ? 1 : .5, 0, 0, [1, .95, .7], a, false); }
+    const q = thing(P, held, held.side === 'f' ? 4 : 0, 60, { flash: calm ? .22 : .2 + .14 * Math.sin(w.time * 5) }); if (q && held.side === 'f') w.E.shadow(q[0], q[1], q[2], 7);
   }
   /* what the season brings inside. The fire is out in summer, and the stockings come down after the holidays */
   function indoors(put, on, s, sky) {
@@ -118,8 +126,8 @@ module.exports = function clinic(w) {
     has('vase', 37, 15, 208); has('pumpkin', 37, 15, 208); has('fan', 100, 0, 172, Math.floor(t * 12) % 3); if (sky.light > .3 && sky.wet.rain < .3 && s.turned > .4) { const f = Math.floor(t * 1.2) % 3; has('sash', 0, 20, 42, f); has('sash', 0, 19, 205, f); }
     if (s.name === 'winter') { const f = 'snowcap'; if (on(f) && (s.turned > .5)) { has(f, 0, 0, 0, 0); has(f, 0, 0, SIZE, 2); has(f, 0, 0, 0, 1, { sx: -1 }); ['steri', 'xray', 'surgery', 'library'].forEach((id, i) => { if (levels[id] && !(rising && rising.id === id)) has(f, ROOM[id].x, 0, 0, 2 + i % 2, { sx: -1 }); }); } }
   }
-  /* l: { id: level }. who: { waiting, chair, thanks: { letter: 2, … }, friends: [germs' ids] }; still: only what has changed, with nobody taken off the floor */
-  function showRooms(l, who = {}, still) { levels = { ...l }; rising = null; friends = who.friends || friends; if (still) return setGuests(who.waiting || [], who.chair); left = { letter: 0, plant: 0, drawing: 0, ...who.thanks }; w.clearBits(); PT.dead = false; PT.next = null; guests.forEach(g => { g.dead = true; }); guests = []; setGuests(who.waiting || [], who.chair, true); crowd(); home(); if (!PT.going) { PT.going = true; timmyWorks(); } }
+  /* l: { id: level }. who: { waiting, chair, friends: [germs' ids] }; still: only what has changed, with nobody taken off the floor */
+  function showRooms(l, who = {}, still) { levels = { ...l }; rising = null; friends = who.friends || friends; if (still) return setGuests(who.waiting || [], who.chair); coming.clear(); w.clearBits(); PT.dead = false; PT.next = null; guests.forEach(g => { g.dead = true; }); guests = []; setGuests(who.waiting || [], who.chair, true); crowd(); home(); if (!PT.going) { PT.going = true; timmyWorks(); } }
   /* a room put up on its plot, or one that stands made better. to: the level it will be; onSlam(i): a hammer falls */
   async function build(id, to, onSlam) {
     const r = ROOM[id], from = levels[id] || 0, c = iso(r.x + 56, 14, r.z + 56); V.tx = c[0]; V.ty = c[1]; V.close = 1.45; await wait(520); let q = 0; const at = (x, y, z) => { const p = iso(r.x + x, y, r.z + z); return [p[0], -p[1]]; }, spark = (p, n) => burst(p[0], p[1], n, { k: 2, c: C.spark, v: 90, up: 40, g: 120, s: 4, s1: .5, life: .5, add: true, floor: null, z: 500 }), R = rising = { id, from, to, k: 0, flash: 0, dust: 0 };
@@ -138,5 +146,5 @@ module.exports = function clinic(w) {
   function picture(id, l) { const a = l ? art(id, l) : ['plot', 0], [n, f] = a || ['plot', 0], q = w.E.SPR[n].f[f]; return w.E.still(n, f, { crop: [q[4] - 62, q[5] - 28, 124, 104], amb: .24, key: .72 }); }
   /* which room is there: at (x, y) in the scene, from the middle of the view. null: the yard */
   const spot = (x, y) => { const a = x / R2, b = y / R2 * 2, X = (a + b) / 2, Z = (b - a) / 2; return IDS.find(id => { const r = ROOM[id]; return X >= r.x && X < r.x + SIZE && Z >= r.z && Z < r.z + SIZE; }) || null; };
-  return { spot, street: () => iso(90, 0, 346), sky: Y.look, showRooms, build, wreck, reach, picture, seat, unseat, out, drawPractice };
+  return { spot, foot: at => iso(...at), things(list) { put = list.filter(t => t.spot).map(t => ({ ...t, at: footing(t.spot, t.kind) })); }, hold(h) { held = h; }, land, street: () => iso(90, 0, 346), sky: Y.look, showRooms, build, wreck, reach, picture, seat, unseat, out, drawPractice };
 };

@@ -11,6 +11,7 @@ const ICONS = {
   closer: ['...kkk...', '...kkk...', '...kkk...', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', '...kkk...', '...kkk...', '...kkk...'],
   further: ['.........', '.........', '.........', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', '.........', '.........', '.........'],
   house: ['....k....', '...kkk...', '..kkkkk..', '.kkkkkkk.', 'kkkkkkkkk', '.kkkkkkk.', '.kkk.kkk.', '.kkk.kkk.', '.kkk.kkk.'],
+  pot: ['..kk.kk..', '.kkk.kkk.', '..kkkkk..', '....k....', '.kkkkkkk.', '.kkkkkkk.', '..kkkkk..', '..kkkkk..', '..kkkkk..'],
   bag: ['...kkk...', '..k...k..', '.kkkkkkk.', 'kkkkkkkkk', 'kkkaaakkk', 'kkkaaakkk', 'kkkkkkkkk', 'kkkkkkkkk', '.kkkkkkk.'],
 };
 /* one square of icons.webp; its size is the box's --s (pocket.css). Decoration: the words beside it say what it is */
