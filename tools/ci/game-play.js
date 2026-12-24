@@ -524,7 +524,7 @@ async function packing(browser, { width, height, still, dark }) {
 }
 async function people(browser, { width, height, still, dark }) {
   const { ctx, p, errors } = await open(browser, { width, height, still, dark, before: () => { window.DP_WHEN = { day: '2027-01-20', hour: 9.5 }; } }), at = `${width}px`, bad = [], get = (f, a) => p.evaluate(f, a);
-  const save = { v: 2, born: { t: 0 }, purse: { d: { n: 1, earned: 9000, fights: 14, wins: 9 } }, bought: Object.fromEntries(['steri', 'xray', 'hygiene', 'pharmacy', 'break', 'terrarium'].map(k => [k + ':1', 1]).concat([['s:rosa', 400], ['s:amara', 600]])), best: { level: 9, 'story:gumwood': 3, ...Object.fromEntries([1, 2, 3].map(i => [`told:gumwood:${i}:after`, 1])), 'seen:room': 1, 'season:winter': 2027, 'friend:trep': 1 }, last: {}, clinic: { rooms: {} } };
+  const save = { v: 2, born: { t: 0 }, purse: { d: { n: 1, earned: 9000, fights: 14, wins: 9 } }, bought: Object.fromEntries(['steri', 'xray', 'hygiene', 'pharmacy', 'break', 'terrarium'].map(k => [k + ':1', 1]).concat([['s:rosa', 400], ['s:amara', 600]])), best: { level: 9, 'story:gumwood': 3, ...Object.fromEntries([1, 2, 3].map(i => [`told:gumwood:${i}:after`, 1])), ...PAST, 'seen:room': 1, 'season:winter': 2027, 'friend:trep': 1 }, last: {}, clinic: { rooms: {} } };
   const look = async name => { await settled(p); if (shots) { await p.waitForTimeout(700); await p.screenshot({ path: path.join(shots, `people-${name}-${width}.png`) }); } bad.push(...(await wrong(p)).map(w => `${name}: ${w}`)); assert.deepEqual(errors, [], name); };
   const bubble = () => p.waitForFunction(() => { const b = document.querySelector('#dp-bubble'); return !b.hidden && b.textContent.length > 1 && b.textContent; }).then(h => h.jsonValue());
   try {
