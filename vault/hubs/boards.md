@@ -185,7 +185,7 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   another day, set `window.DP_WHEN = { day: '2027-07-15', hour: 9.5 }` before or while it runs; `node tools/pocket/look.js <out> seasons firsts home` takes the pictures. Its test keeps the seasons on the
   same days as `seasonOn()` in `widget/place.js`: change one and change the other.
 
-  **Its sound** (DP-06, 2026-12-23): six songs and 68 effects, made from code in [`tools/pocket/music/`](../../tools/pocket/music/README.md) and played by `sound/player.js`. The rendered
+  **Its sound** (DP-06; the music that listens, DP-10c, 2026-12-24): 44 songs and parts and 69 effects, made from code in [`tools/pocket/music/`](../../tools/pocket/music/README.md) and played by `sound/player.js`. The rendered
   files are never committed: they are on the audio site, sent with `node tools/pocket/push.mjs` (`up` in `sound/files.js` says they're there; while it's false the game is silent, with no sound button).
   Sam's play link carries the files itself, and a Season button of its own (`tools/boards/play-switch.js`).
 

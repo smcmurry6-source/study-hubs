@@ -75,18 +75,29 @@ test('each sheet is two pictures, the shape half the size and three across, and 
   const kb = ['burrow', 'gumwood'].reduce((a, n) => a + size(n) + size(n + '-shape'), 0) / 1024; ok(kb <= 700, `Gumwood is ${Math.round(kb)} KB`);
 });
 test('every sound the game plays is in the packs, every one in them is played, and every song and voice is whole', () => {
-  const src = path.join(root, 'src/boards/pocket'), S = require(path.join(src, 'sound/files.js')), all = fs.readdirSync(src, { recursive: true }).filter(f => f.endsWith('.js') && !f.startsWith('sound')).map(f => fs.readFileSync(path.join(src, f), 'utf8')).join('\n');
-  const cues = Object.assign({}, ...Object.values(S.cues)), voices = new Set(Object.values(LOOKS).map(l => l.voice)), played = new Set([...voices].flatMap(v => [v, v + 'roar'])); ok(!voices.has(undefined), 'every look has a voice');
+  const src = path.join(root, 'src/boards/pocket'), S = require(path.join(src, 'sound/list.json')), all = fs.readdirSync(src, { recursive: true }).filter(f => f.endsWith('.js') && !f.startsWith('sound')).map(f => fs.readFileSync(path.join(src, f), 'utf8')).join('\n');
+  const cues = Object.assign({}, ...Object.values(S.cues)), voices = new Set(Object.values(LOOKS).map(l => l.voice)), played = new Set([...voices].flatMap(v => [v, v + 'roar']).concat('chord'));      // the chord is the player's own: the last hit
+  ok(!voices.has(undefined), 'every look has a voice');
   for (const m of all.matchAll(/\b(?:sound\.play|play|sfx|did)\(([^;]*)/g)) for (const q of m[1].split(/=>|\)[,;]? /)[0].replace(/[!=]== '\w+'/g, '').matchAll(/'([a-z]+)'/g)) played.add(q[1]);
   Object.values(all.match(/const HIT = \{([^}]*)/)[1].matchAll(/'(\w+)'/g).toArray()).forEach(m => played.add(m[1]));
   eq([...played].filter(n => !cues[n]), [], 'played, but not made'); eq(keys(cues).filter(n => n !== 'room' && !played.has(n)), [], 'made, but never played');
   for (const n in cues) { ok(cues[n].length % 2 === 1 && cues[n].length >= 3, n); let end = 0; for (let i = 1; i < cues[n].length; i += 2) { ok(cues[n][i] >= end, n); end = cues[n][i] + cues[n][i + 1]; } } eq(cues.right.length, 17, 'eight steps');
-  for (const id in S.songs) { const s = S.songs[id], q = [...new Set(s.form.join(''))]; ok(s.seconds > 10 && q.length, id); for (const l in s.layers) for (const x of s.layers[l]) ok(S.files[`${id}-${l}-${x}`], `${id} ${l} ${x}`); q.forEach(x => ok(s.layers.bed.includes(x) && s.layers.tune.includes(x), `${id} ${x}`)); }
+  // each section of each song has a bed (a region's, one for each night of its story), and every layer it says it has is there. What stands in for a song is one too
+  for (const id in S.songs) {
+    const s = S.songs[id], q = [...new Set(s.form.join(''))]; ok(s.seconds >= 10 && q.length, id); q.forEach(x => ok(s.layers.bed.includes(x), `${id} ${x}`)); if (s.layers.tune && !/_/.test(id)) q.forEach(x => ok(s.layers.tune.includes(x), `${id} ${x}`));
+    for (const l in s.layers) for (const x of s.layers[l]) for (const n of l === 'bed' && s.grow ? [0, 1, 2, 3].slice(0, s.grow + 1).map(k => `bed${k}`) : [l]) ok(S.files[x === '*' ? `${id}-${n}` : `${id}-${n}-${x}`], `${id} ${n} ${x}`);
+    for (const m of Object.values(s.modes || {})) ok(S.songs[m], `${id}: ${m}`); if (s.five) { ok(S.files[id + '-five'], `${id}'s five`); q.forEach(x => ok((s.five[x] || []).length > 3 && s.five[x].every(b => b >= 0 && b < 7), `${id} ${x}`)); }
+  }
+  // everything the table in ART_AND_SOUND.md promises of a region's songs and a boss's, and what each takes turns with
+  for (const id of S.cycles.gumwood) { const s = S.songs[id]; eq(['low', 'home', 'camp', 'peddler', 'encounter'].filter(m => !s.modes[m]), [], id); ok(s.layers.fight && s.layers.spark && s.layers.build && s.five && s.grow === 3, id); } ok(S.songs.boss.modes.last && S.songs.boss.modes.low && S.songs.boss.modes.home); ok(S.songs.boss_last.seconds < S.songs.boss.seconds * .92 && S.songs.boss_last.key > S.songs.boss.key, 'faster, and higher');
+  eq(S.cycles.gumwood.length, 2); for (const t of S.day) { eq(S.cycles[t].length, 3, t); for (const id of S.cycles[t]) ok(['winter', 'spring', 'summer', 'fall'].every(c => S.songs[id].layers[c]), `${id} in every season`); } eq(keys(S.songs).filter(k => k.startsWith('radio_')).map(k => k.slice(6)).sort(), keys(data('decor.js')).sort(), 'a tune for each set');
+  const moods = new Set(Object.values(STORY).flatMap(r => r.nights.flatMap(n => [...n.before, ...n.after])).map(l => l[3]).filter(Boolean)); eq([...moods].filter(m => !S.songs.story.modes[m]), [], 'a scene feels like nothing there is'); ok(moods.size === 3, 'each is used');
   for (const id of all.match(/sound\.song\([^;]*/g).flatMap(t => [...t.replace(/[!=]== '\w+'/g, '').matchAll(/'(\w+)'/g)].map(m => m[1])).concat('gumwood')) ok(S.songs[id], id); ok(S.airs['air-gumwood'] && S.airs['air-practice'] && S.files.fx && S.files['fx-gumwood']);
-  const region = Object.entries(S.files).filter(([n]) => /^gumwood-(bed|tune|fight)/.test(n)).reduce((a, [, f]) => a + f[1], 0); ok(region <= 1.6 * 2 ** 20, `Gumwood's music is ${Math.round(region / 1024)} KB`);
+  // what one night may fetch: the song at its fullest, and what answers to what's going on (TECH.md, "Budgets")
+  const sum = re => Object.entries(S.files).filter(([n]) => re.test(n)).reduce((a, [, f]) => a + f[1], 0) / 1024, most = { gumwood: 'bed3', gumwood2: 'bed3', boss: 'bed' }; for (const id in most) { const a = sum(new RegExp(`^${id}-(${most[id]}|tune|fight)-`)), b = sum(new RegExp(`^${id}(-build|-five|_)`)); ok(a <= 1.6 * 1024, `${id} is ${Math.round(a)} KB`); ok(b <= 512, `what answers in ${id} is ${Math.round(b)} KB`); }
 });
 test('what is heard outside: each has its loop, birds by day and never in winter or a downpour, crickets on a warm night', () => {
-  const { heard, NAMES } = data('seasons.js'), F = require(path.join(root, 'src/boards/pocket/sound/files.js')), at = (name, light, wet, day = 30) => heard({ s: { name, day }, light, wet: { rain: 0, snow: 0, fog: 0, wind: .5, ...wet } });
+  const { heard, NAMES } = data('seasons.js'), F = require(path.join(root, 'src/boards/pocket/sound/list.json')), at = (name, light, wet, day = 30) => heard({ s: { name, day }, light, wet: { rain: 0, snow: 0, fog: 0, wind: .5, ...wet } });
   for (const k in at('spring', 1)) ok(F.airs['air-' + k] && F.files['air-' + k], k);
   for (const s of NAMES) for (const l of [0, .5, 1]) for (const rain of [0, .5, 1]) for (const wind of [.3, 1]) for (const v of Object.values(at(s, l, { rain, wind }))) ok(v >= 0 && v <= 1, `${s} ${l} ${rain}`);
   ok(at('spring', 1).birds > at('summer', 1).birds && at('summer', 1).birds > at('fall', 1).birds && !at('winter', 1).birds); ok(!at('spring', 0).birds && !at('spring', 1, { rain: 1 }).birds); eq(at('spring', 1, { rain: 1 }).rain, 1);

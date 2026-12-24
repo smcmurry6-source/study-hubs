@@ -3,7 +3,7 @@ theme, in the minor in Gumwood, as a lullaby at night, and with one note bent wr
 
 A song is sections of eight bars, played in the order `form` says; where form offers two, the player picks one each time round.
 Each part belongs to a layer: bed (always there), tune (rests while there's a question to read), fight (comes in with the first
-question; in the boss's song, when it gets grumpy) and spark (four right in a row).
+question; in the boss's song, when it gets grumpy) and spark (four right in a row). What reacts to the rest of the game is in moods.py.
 mix: part: (instrument, layer, loudness against the tune, pan, width, echo, more)."""
 from band import line, chords, voiced, near, pitch
 
@@ -43,8 +43,8 @@ def soft(notes, k): return [[a, d, p, v * k] for a, d, p, v in notes]
 def bars(notes, *which, beats=4): return [n for n in notes if int(n[0] // beats) + 1 in which]
 def late(notes, by): return [[a + by, d, p, v] for a, d, p, v in notes]
 
-SONGS = {}
-def song(id, parts, **kw): SONGS[id] = {'beats': 4, 'swing': 0, **kw, 'parts': {s: parts(s) for s in 'abcd'}}      # worked out here: the next song uses the same names
+SONGS, PAGES = {}, {}      # PAGES: each song's chords and tunes, for moods.py to play another way
+def song(id, parts, secs='abcd', **kw): SONGS[id] = {'beats': 4, 'swing': 0, 'form': list(secs), **kw, 'parts': {s: parts(s) for s in secs}}      # worked out here: the next song uses the same names
 
 # ================================================================ the title
 A, B, C, D = 'F | Dm7 | Bbmaj7 | C7sus4 C | F/A | Bb | Gm7 | C7sus4', 'F | C/E | Dm7 | Am7 | Bbmaj7 | F/A | Gm7 | C7sus4 C', 'Dm | Am/C | Bb | F | Gm | Dm/F | Eb | C7sus4 C7', 'Bbmaj7 | C | Am7 | Dm7 | Bbmaj7 | C/Bb | Am7 D7 | Gm7 C7'
@@ -55,6 +55,7 @@ tc = line('a4:.5 d5:.5 e5:1.5 a5:.5 f5:1 | e5:2 c5:1 a4:1 | bb4:.5 d5:.5 f5:1.5 
 td = line('d5:1 f5:1 a5:1.5 g5:.5 | g5:2 e5:1 c5:1 | c5:1 e5:1 g5:1.5 a5:.5 | a5:2 f5:1 e5:1 | d5:1 f5:1 a5:1.5 bb5:.5 | c6:2 bb5:1 g5:1 | a5:2 f#5:1 a5:1 | bb5:1 d5:1 e5:2', .62, 8)
 harp8 = [0, 1, 2, 3, 4, 3, 2, 1]
 horn = line('r:2 a3:1 c4:1 | c4:2 g3:2 | r:1 f3:1 a3:1 c4:1 | c4:2 e4:2 | d4:3 r:1 | c4:2 a3:2 | d4:2 bb3:2 | bb3:2 c4:2', .55, 8)
+PAGES['theme'] = {'a': a, 'b': b, 'c': c, 'd': d}, {'a': ta, 'b': tb, 'c': tc, 'd': td}
 song('theme', bpm=80, key=0, room='hall', form=['a', 'b', 'cd', 'b'], parts=lambda s: {
     'a': {'tunePiano': ta, 'tuneCelesta': soft(up(bars(ta, 1, 3, 5), 24), .7), 'left': arp(a, 41, 60, [0, 1, 2, 3, 2, 1, 2, 1], .5, .4, 2.5), 'low': bass(a, 41, [(0, 3.9, 'r')], .5), 'strings': bars(pad(a, 55, 72, 4, .42), 5, 6, 7, 8), 'glock': line('r:28 r:3 c6:.5, f6:.5,', .4)},
     'b': {'flute': tb, 'violins': soft(up(tb, -12), .85), 'horn': horn, 'harp': arp(b, 53, 72, harp8, .5, .5, 2), 'strings': pad(b, 50, 69, 4, .52), 'low': bass(b, 41, [(0, 2.9, 'r'), (3, 1, '5')], .62), 'pluck': bass(b, 41, [(0, 1, 'r'), (2, 1, '5')], .55), 'glock': line('r:3 f6:.5, g6:.5 | r:4 | r:3 a6:.5, f6:.5 | r:4 | r:3 a6:.5, d6:.5 | r:4 | r:4 | r:2 c6:.5, e6:.5 g6:1,', .5, 8)},
@@ -80,6 +81,7 @@ thump = beat({36: 'x.....x...x.....', 41: '....o.......o.o.'}, 7, .8) + late(bea
 hats = beat({38: '....x..-....x.-.', 40: 'o.-.o.-.o.-.o.-.', 54: '..o...o...o...o.'}, 8, .55)
 def stab(ch): return comp(ch, 50, 67, [(1.5, .3, 1), (3.5, .3, .8)], 3, .6)
 def rain(ch): return arp(ch, 74, 91, [0, 1, 2, 3, 2, 1, 3, 2], .25, .5, 2)
+PAGES['gumwood'] = {'a': a, 'b': b, 'c': c, 'd': d}, {'a': ta1 + ta2, 'b': tb, 'c': tc, 'd': td}
 song('gumwood', bpm=96, key=0, room='burrow', swing=.55, form=['a', 'b', 'cd', 'b'], parts=lambda s: {
     'a': {'bassoon': ta1, 'clarinet': ta2, 'pizz': bass(a, 40, oom, .7), 'marimba': comp(a, 53, 69, chop, 3, .5), 'strings': bars(pad(a, 50, 67, 3, .36), 5, 6, 7, 8), 'drips': line('r:4 | r:3 a6:1, | r:4 | r:3.5 d7:.5, | r:4 | r:3 f6:1, | r:4 | r:3 e6:.5, a6:.5,', .4, 8), 'ticks': tick},
     'b': {'clarinet': tb, 'recorder': soft(up(bars(tb, 1, 5), 12), .7), 'pizz': bass(b, 40, oom + [(3.5, .4, 'w')], .72), 'marimba': comp(b, 53, 69, skip, 3, .52), 'strings': pad(b, 50, 69, 4, .44), 'harp': arp(b, 57, 74, [0, 2, 1, 3], .5, .42, 2), 'drips': line('r:4 | r:4 | r:3 c7:1, | r:4 | r:4 | r:3 f6:.5, bb6:.5, | r:4 | r:4', .4, 8), 'ticks': tick},
@@ -101,7 +103,8 @@ tc = line('b4:1 e5:1 g5:1.5 f#5:.5 | f#5:2 d5:1 b4:1 | c5:1 e5:1 g5:1.5 a5:.5 | 
 td = line('g5:1 e5:.5 g5:.5 b5:1 g5:1 | f#5:1 d5:.5 f#5:.5 a5:1 f#5:1 | e5:1 c5:.5 e5:.5 g5:1 e5:1 | d5:2 b4:1 d5:1 | g5:1 e5:.5 g5:.5 b5:1 d6:1! | d6:1 b5:1 g#5:1 b5:1 | c6:1.5 b5:.5 a5:1 e5:1 | f#5:1 a5:1 c6:1 r:1', .62, 8)
 pick = [0, 2, 1, 3, 2, 1, 3, 2]; walk = [(0, 1.4, 'r'), (1.5, .45, '5'), (2, 1.4, '5'), (3.5, .45, 'w')]
 shake = beat({40: 'o.-.x.-.o.-.x.-.', 36: 'o.....o.........', 82: '--o---o---o---o-'}, 8, .45); shake[-3:] = []
-song('morning', bpm=104, key=2, room='parlor', form=['a', 'b', 'cd', 'b'], parts=lambda s: {
+PAGES['morning'] = {'a': a, 'b': b, 'c': c, 'd': d}, {'a': ta, 'b': tb, 'c': tc, 'd': td}
+song('morning', air=1.5, bpm=104, key=2, room='parlor', form=['a', 'b', 'cd', 'b'], parts=lambda s: {
     'a': {'flute': ta, 'guitar': arp(a, 50, 67, pick, .5, .52, 2.2), 'bass': bass(a, 35, walk, .62), 'brush': shake, 'strings': bars(pad(a, 55, 71, 3, .34), 5, 6, 7, 8), 'glock': line('r:4 | r:4 | r:4 | r:1 d6:.5, a6:.5, f#6:1, r:1 | r:4 | r:4 | r:4 | r:3 d6:.5, a6:.5,', .45, 8)},
     'b': {'clarinet': tb, 'glockTune': soft(up(bars(tb, 1, 3, 5, 7), 12), .7), 'guitar': comp(b, 50, 67, [(0, 1, 1), (1, .5, .7), (1.5, 1, .9), (2.5, .5, .7), (3, .9, .85)], 4, .5, .018), 'bass': bass(b, 35, walk, .66), 'brush': shake, 'strings': pad(b, 55, 72, 4, .38), 'left': line('r:4 | ' * 7 + 'b4:.5, d5:.5 g5:1, r:2', .5, 8)},
     'c': {'flute': tc, 'guitar': arp(c, 50, 67, pick, .5, .48, 2.2), 'bass': bass(c, 35, [(0, 2.8, 'r'), (3, .9, '5')], .58), 'strings': pad(c, 55, 72, 4, .4), 'brush': beat({40: 'o...o...o...o...'}, 8, .34), 'clarinetLow': line('g4:4 | f#4:4 | e4:4 | d4:4 | e4:4 | e4:4 | a4:4 | g4:2 f#4:2', .42, 8)},
@@ -126,7 +129,8 @@ def stroll(ch, about=38, vel=.62):      # a walking bass: the chord on one, and 
         for k in range(int(d)): out.append([at + k, .92, (lo if d == 4 else [root, nxt - go])[k], vel * (1 if k % 2 == 0 else .88)])
     return out
 swish = beat({40: 'o.....', 39: '...o..', 51: 'o....-', 44: '...o..'}, 8, .42, 3)
-song('evening', bpm=76, key=5, room='parlor', swing=1, form=['a', 'b', 'cd', 'b'], parts=lambda s: {
+PAGES['evening'] = {'a': a, 'b': b, 'c': c, 'd': d}, {'a': ta, 'b': tb, 'c': tc, 'd': td}
+song('evening', air=0, bpm=76, key=5, room='parlor', swing=1, form=['a', 'b', 'cd', 'b'], parts=lambda s: {
     'a': {'clarinet': ta, 'piano': comp(a, 53, 70, charleston, 4, .46, .012), 'bass': stroll(a), 'brush': swish},
     'b': {'clarinet': tb, 'piano': comp(b, 53, 70, lazy, 4, .48, .012) , 'answer': line('r:4 | r:4 | r:4 | r:4 | r:4 | r:4 | r:1 d5:.5 f5:.5 g5:.5 bb5:.5 g5:1 | f5:.5 d5:.5 c5:.5 bb4:.5 a4:1, r:1', .5, 8), 'bass': stroll(b), 'brush': swish, 'strings': pad(b, 55, 72, 3, .34)},
     'c': {'vibes': tc, 'piano': comp(c, 53, 70, [(0, 3.4, 1)], 4, .42, .03), 'bass': bass(c, 38, [(0, 1.9, 'r'), (2, 1.9, '5')], .58), 'brush': swish, 'strings': pad(c, 55, 72, 3, .36)},
@@ -145,6 +149,7 @@ tc = line('a4:1 d5:1 e5:1 | a5:1 e5:2 | d5:1 f5:1 bb5:1 | a5:2 f5:1 | g5:1 d5:1 
 td = line('a5:2 f5:1 | e5:2 c5:1 | d5:1 f5:1 a5:1 | c6:2 a5:1 | bb5:1 a5:1 f5:1 | db5:1 f5:1 g5:1 | a5:1.5 g5:.5 f5:1 | e5:2 r:1', .5, 8, 3)
 def rock(ch, vel=.36): return [n for at, d, v in voiced(ch, 50, 67, 3) for n in ([at + 1, 1.8, v[0], vel], [at + 1, 1.8, v[1], vel], [at + 2, .95, v[2], vel * .85])]
 def ground(ch, vel=.44): return [[at, d * .98, near(r, 41), vel] for at, d, pcs, r, _ in ch]
+PAGES['night'] = {'a': a, 'b': b, 'c': c, 'd': d}, {'a': ta, 'b': tb, 'c': tc, 'd': td}
 song('night', bpm=72, beats=3, key=0, room='hall', form=['a', 'b', 'cd', 'b'], parts=lambda s: {
     'a': {'pianoTune': ta, 'left': rock(a) + ground(a)},
     'b': {'pianoTune': tb, 'celloSings': soft(up(tb, -12), .9), 'left': rock(b) + ground(b), 'strings': pad(b, 53, 70, 3, .32), 'celesta': line('r:3 | r:3 | r:3 | r:3 | r:3 | r:3 | r:1 c6:1, f6:1, | a6:2, r:1', .4, 8, 3)},
@@ -168,7 +173,8 @@ timp = lambda ch: bass(ch, 41, [(0, 1, 'r'), (1.5, .4, 'r'), (3, .8, '5')], .7)
 rolls = beat({38: 'x.--x.--x.--x-xx', 59: '................'}, 8, .62) + [[0, 2, 57, .7], [16, 2, 57, .6]]; big = beat({41: 'x..x..x.x..x..x.', 36: 'x.......x.......'}, 8, .8)
 def shout(ch): return comp(ch, 50, 67, [(0, .5, 1), (.75, .25, .7), (2.5, .5, .95)], 3, .78, skip_root=False)
 def run(ch): return arp(ch, 62, 79, [0, 1, 2, 3, 3, 2, 1, 0], .25, .6, 1)
-song('boss', bpm=112, key=0, room='pit', form=['a', 'b', 'cd', 'b'], parts=lambda s: {
+PAGES['boss'] = {'a': a, 'b': b, 'c': c, 'd': d}, {'a': ta, 'b': tb, 'c': tc, 'd': td}
+song('boss', air=2, bpm=112, key=0, room='pit', form=['a', 'b', 'cd', 'b'], parts=lambda s: {
     'a': {'horn': ta, 'bassoon': soft(up(ta, -12), .8), 'saw': saw(a), 'pluckSaw': saw(a), 'tuba': bass(a, 34, tub, .7), 'timp': timp(a), 'drum': drum, 'snare': snare, 'strings': pad(a, 50, 67, 3, .46)},
     'b': {'violins': tb, 'trumpet': soft(up(tb, -12), .85), 'saw': saw(b), 'pluckSaw': saw(b), 'tuba': bass(b, 34, tub, .7), 'timp': timp(b), 'drum': drum, 'snare': snare, 'strings': pad(b, 53, 70, 4, .5)},
     'c': {'bassoon': tc, 'clarinet': soft(up(bars(tc, 3, 4, 5, 7, 8), 12), .75), 'pizz': bass(c, 40, [(0, .5, 'r'), (1, .4, '5'), (2, .5, 'r'), (3, .4, '5')], .72), 'timp': bass(c, 41, [(0, 1, 'r')], .5), 'snare': beat({37: '....o.......o...'}, 8, .5), 'strings': bars(pad(c, 50, 67, 3, .42), 5, 6, 7, 8)},

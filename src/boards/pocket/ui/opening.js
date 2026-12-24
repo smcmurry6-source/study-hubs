@@ -85,15 +85,17 @@ module.exports = function opening(g) {
   }
   /* the band the words are in: as tall as the longest of them needs, the whole way through, so the picture never jumps */
   function size() { const w = el.clientWidth, h = el.clientHeight, tall = h > w, b = tall ? w < 380 ? 176 : 172 : h < 500 ? 84 : 118; el.style.setProperty('--band', b + 'px'); if (film) film.low = b; }
+  /* the theme, a scene at a time (tools/pocket/music/moods.py): each cut of the picture is the music's too */
+  const HEARD = { hall: null, empty: 'mail', letter: 'mail', ferry: 'ferry', door: 'door', inside: 'door', desk: 'desk' };
   function show(i, cut) {
     const b = BEATS[i]; turn++; if (cut || BEATS[beat].s !== b.s) { dip(); if (!seen1) mark((SCENES.indexOf(b.s) + 1) / 10); } beat = i; film.go(i);
     const p = $('line'), q = p.cloneNode(); q.className = b.who ? '' : 'dp-told'; q.innerHTML = b.say ? `${b.who ? `<b>${esc(b.who)}</b>` : ''}${esc(b.say)}` : ''; p.replaceWith(q); page.say([b.alt, b.who && b.say ? `${b.who}: ${b.say}` : b.say].filter(Boolean).join(' '));
-    sound.song(b.s === 'ferry' || b.s === 'door' ? 'night' : 'theme'); sound.asking(!!b.quiet); for (const [at, name, k] of b.fx || []) wait(at * 1000, () => sound.play(name, k)); wait(b.ms, next);
+    sound.song('opening'); sound.mood(HEARD[b.s]); for (const [at, name, k] of b.fx || []) wait(at * 1000, () => sound.play(name, k)); wait(b.ms, next);
   }
   function next() { if (on !== 'film') return; if (beat < LAST) show(beat + 1); else over(); }
   /* once: its last picture. Again: on with it */
   function skip() { if (on !== 'film') return; sound.play('tap'); if (beat < LAST) { show(LAST, true); turn++; wait(1900, over); } else over(); }
-  function over() { turn++; sound.asking(false); if (!seen1) mark(1); const f = then; then = null; f(); }
+  function over() { turn++; if (!seen1) mark(1); const f = then; then = null; f(); }
   function watch() { play(0, () => { set(null); film = null; g.inside(false); g.home(); }, true); }
 
   /* ---------- the first day ---------- */

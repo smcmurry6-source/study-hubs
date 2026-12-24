@@ -4,7 +4,7 @@
 // It has one thing the site doesn't: a Season button at the practice (play-switch.js), for any season, hour and weather.
 // Its sound is beside its files, since the page can't reach the audio site: tools/pocket/music/render.py makes it first.
 //   node tools/boards/play-link.mjs <empty dir>
-import fs from 'node:fs'; import { createHash } from 'node:crypto'; import { createRequire } from 'node:module'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import fs from 'node:fs'; import { createHash } from 'node:crypto'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), out = process.argv[2] && path.resolve(process.argv[2]);
 if (!out || out.startsWith(root + path.sep) || (fs.existsSync(out) && fs.readdirSync(out).length)) { console.error('Give an empty folder outside the repo.'); process.exit(1); }
 
@@ -14,10 +14,15 @@ const copy = (from, to, keep = () => true) => { for (const e of fs.readdirSync(p
 
 for (const d of ['content', 'game', 'img']) copy('hubs/boards/' + d, d);
 copy('assets/fonts', 'assets/fonts');
-for (const [name, [hash]] of Object.entries(createRequire(import.meta.url)(path.join(root, 'src/boards/pocket/sound/files.js')).files)) {
+const { files } = JSON.parse(fs.readFileSync(path.join(root, 'src/boards/pocket/sound/list.json'), 'utf8')), packs = {}, song = n => n.replace(/-.*/, ''), heavy = {}; for (const k in files) heavy[song(k)] = (heavy[song(k)] || 0) + files[k][1];
+/* a small song is one file, a big one a file for its bed (each of them) and one for the rest */
+const kind = n => /^(fx|air)/.test(n) ? n : heavy[song(n)] < 1e6 ? song(n) : `${song(n)}-${(n.match(/-(bed\d?)/) || [0, 'rest'])[1]}`;
+for (const [name, [hash]] of Object.entries(files)) {
   const f = path.join(root, 'tools/pocket/music/out', name + '.mp3'), b = fs.existsSync(f) && fs.readFileSync(f); if (!b || createHash('sha1').update(b).digest('hex').slice(0, 10) !== hash) { console.error(`${name}.mp3 isn't rendered, or is another take: python3 tools/pocket/music/render.py`); process.exit(1); }
-  put(`sound/${name}.${hash}.mp3`, b);
+  (packs[kind(name)] ||= []).push([`${name}.${hash}.mp3`, b]);
 }
+// they go up in packs: an artifact takes 256 files at a time, and there are more of these than that. The page cuts them out again
+const cut = {}; for (const [k, l] of Object.entries(packs)) { const all = Buffer.concat(l.map(x => x[1])), to = `${k}.${createHash('sha1').update(all).digest('hex').slice(0, 10)}.mp3`; let at = 0; for (const [name, b] of l) { cut[name] = [to, at, at += b.length]; } put('sound/' + to, all); }
 // what the page's bundles already hold, and what only other pages use, stays out
 const held = new Set((fs.readFileSync(path.join(root, 'tools/bundle/bundles.json'), 'utf8').match(/"[\w./-]+\.(js|css)"/g) || []).map(f => f.slice(1, -1).replace(/^widget\//, '')).filter(f => !/\.bundle\./.test(f)));
 copy('widget', 'widget', f => !held.has(f.slice(7)) && !/\/(sfx|vid|place|outfits)\/|\/vendor\/supabase-\d|dash|\.md$|LICENSE|\/(cram-sheet|video|guide|recap|podcast|archive|hub-art\/(review|class|eveboss|board))/.test(f));
@@ -25,7 +30,9 @@ copy('widget', 'widget', f => !held.has(f.slice(7)) && !/\/(sfx|vid|place|outfit
 const seal = `<script>
 /* the sealed copy (tools/boards/play-link.mjs): no database, no outside requests, and it opens on the game */
 { const own = u => new URL(u, document.baseURI).origin === new URL(document.baseURI).origin, real = window.fetch.bind(window), none = () => new Response('[]', { headers: { 'content-type': 'application/json' } });
-  window.fetch = (u, o) => own(u && u.url || u) ? real(u, o) : Promise.resolve(none());
+  const CUT = ${JSON.stringify(cut)}, packs = {}, pack = k => packs[k] = packs[k] || real('./sound/' + k).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(k + ': ' + r.status))).catch(e => { delete packs[k]; throw e; });
+  const sound = u => { const c = /\\/sound\\//.test(u) && CUT[String(u).split('/').pop()]; return c && pack(c[0]).then(b => new Response(b.slice(c[1], c[2]), { headers: { 'content-type': 'audio/mpeg' } })); };
+  window.fetch = (u, o) => own(u && u.url || u) ? sound(u && u.url || u) || real(u, o) : Promise.resolve(none());
   navigator.sendBeacon = () => true; window.WebSocket = class extends EventTarget { constructor() { super(); this.readyState = 3; } send() {} close() {} };
   window.DP_SOUND = new URL('./sound/', document.baseURI).href;
   if (!location.hash) location.hash = '#more/arcade/deep-pocket'; }

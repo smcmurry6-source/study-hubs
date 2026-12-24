@@ -158,6 +158,9 @@ jobs:
       - name: Deep Pocket, played by a script in the hub on a laptop and two phones
         if: ${{ !cancelled() && matrix.part == 'desktop' }}
         run: node tools/ci/game-play.js
+      - name: Deep Pocket's music, listened to through a scripted night (every change on a bar, none over a question)
+        if: ${{ !cancelled() && matrix.part == 'desktop' }}
+        run: node tools/ci/game-music.js
       - name: Preview safety (no production requests, noindex, fixtures)
         if: ${{ !cancelled() && matrix.part == 'desktop' }}
         run: node tools/ci/preview.js

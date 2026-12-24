@@ -3,7 +3,6 @@
 var made = {};
 function require(k){ return made[k] || window.BoardsPocketParts(k); }
 function def(k, f){ var m = { exports: {} }; f(m, require); made[k] = m.exports; }
-/* ---- rules/molar.js ---- */
 def("rules/molar.js", function(module, require){
 'use strict';
 const T = require("rules/talk.js");
@@ -20,7 +19,6 @@ return { no: 2100 + night, head, brief: brief && brief[0], ads: ads.filter(Boole
 }
 module.exports = { issue };
 });
-/* ---- ui/molar.js ---- */
 def("ui/molar.js", function(module, require){
 'use strict';
 const { esc } = require("ui/kit.js");
@@ -60,7 +58,6 @@ const CSS = `
 `;
 module.exports = { print, CSS };
 });
-/* ---- ui/notice.js ---- */
 def("ui/notice.js", function(module, require){
 'use strict';
 const { ROOM } = require("world/plan.js"), T = require("rules/talk.js"), { first } = require("rules/memory.js");
@@ -88,12 +85,10 @@ return { show, place, tap, get list() { return list; } };
 };
 module.exports.WRAPS = WRAPS;
 });
-/* ---- world/heads.js ---- */
 def("world/heads.js", function(module, require){
 'use strict';
 module.exports = {"idle":[[4,48,8,-11,44,0],[4,48,8,-11,44,0],[4,47,8,-11,44,0],[4,48,8,-11,44,0],[4,48,8,-11,44,0],[3,48,8,-11,45,0],[3,48,8,-11,45,0],[3,48,8,-11,45,0]],"blink":[[4,48,8,-11,44,0]],"run":[[8,51,6,-7,49,-10],[8,49,6,-7,47,-10],[8,49,6,-7,47,-10],[8,51,6,-7,49,-10],[8,49,6,-7,47,-10],[8,49,6,-7,47,-10]],"scaler":[[-1,47,10,-16,41,12],[-5,46,12,-19,38,20],[13,48,3,-1,48,-22],[14,46,1,0,47,-26],[9,47,5,-7,45,-12]],"drill":[[-2,46,11,-17,40,14],[12,47,3,-3,47,-20],[13,47,2,-2,47,-22]],"dam":[[4,47,8,-11,44,0],[6,47,6,-10,44,-5],[0,46,10,-16,40,10]],"throwL":[[-5,46,12,-19,38,20]],"throwA":[[-5,46,12,-19,38,20]],"toss":[[13,47,2,-2,47,-22],[9,48,5,-6,46,-12]],"mirror":[[4,48,8,-11,44,0],[3,50,8,-11,47,0]],"beam":[[0,47,9,-15,42,8],[9,48,5,-6,46,-12]],"cheer":[[4,46,7,-12,43,0],[3,58,10,-11,54,0],[3,53,9,-11,50,0]],"hurt":[[-9,49,15,-23,40,30],[-2,46,11,-17,40,14]],"fall":[[-5,46,12,-19,38,20],[4,46,7,-12,42,0],[4,44,7,-13,41,0]],"nap":[[4,44,7,-13,41,0],[4,44,7,-13,40,0],[4,44,7,-13,41,0],[4,45,7,-12,41,0]],"floss":[[10,47,4,-5,47,-15]],"bye":[[4,48,8,-11,44,0],[4,47,8,-11,44,0],[4,48,8,-11,44,0],[3,48,8,-11,45,0]]};
 });
-/* ---- world/wear.js ---- */
 def("world/wear.js", function(module, require){
 'use strict';
 const LOOK = require("world/looks.js"), HEADS = require("world/heads.js");
@@ -121,7 +116,6 @@ return him + img(W.still('hats', K.hat), r[4] - x + hx - f[4], 62 - r[3] + r[5] 
 const face = (W, id) => W.still(sheet(id), 0, { map: LOOK.of(id).map, tag: id });
 module.exports = { wear, portrait, face, sheet, KITS };
 });
-/* ---- data/pals.js ---- */
 def("data/pals.js", function(module, require){
 'use strict';
 const PALS = {
@@ -132,7 +126,6 @@ fuso: ['Hold this. It’s my other hand. Now we’re a bridge.', 'I used to hold
 const EVERYONE = ['It’s warm here. Can we stay a minute?', 'Thanks for bringing me along.', 'I can see a long way from up there.', 'Same time tomorrow?'];
 module.exports = { PALS, EVERYONE };
 });
-/* ---- ui/pack.js ---- */
 def("ui/pack.js", function(module, require){
 'use strict';
 const { esc, count } = require("ui/kit.js"), KITS = require("data/kits.js"), DEPTHS = require("data/depths.js"), MOODS = require("data/moods.js"), GERM = require("data/germs.js"), { LESSONS } = require("data/lessons.js"), M = require("rules/memory.js"), WEAR = require("world/wear.js"), { PALS, EVERYONE } = require("data/pals.js");
@@ -189,7 +182,6 @@ return out.length ? `<div class="dp-grew">${out.join('')}</div>` : '';
 const lower = t => t[0].toLowerCase() + t.slice(1), card = (art, name, text, tag) => `<div class="dp-big dp-show">${art}<div><b>${esc(name)}</b><span>${esc(text)}</span></div><div class="dp-rare">${tag}</div></div>`;
 module.exports = { pack, tonight, along, fireside, grew, does, until, since, CSS };
 });
-/* ---- data/jobs.js ---- */
 def("data/jobs.js", function(module, require){
 'use strict';
 module.exports = {
@@ -217,7 +209,52 @@ bloom: { what: 'learn', n: 2, pay: 60, text: 'Heal 2 bleeding places on the way 
 nights: { what: 'learn', n: 3, pay: 80, text: 'Clear 3 nights.', of: 'wins', says: 'The town council' },
 };
 });
-/* ---- rules/goals.js ---- */
+def("data/story.js", function(module, require){
+'use strict';
+const PATIENTS = require("data/patients.js"), M = 'marlo', YOU = 'you';
+const FACES = { calm: [0, 1], worried: [2, 3], counting: [4, 1], glad: [5, 1], laughing: [6, 6], away: [7, 7] };
+const STORY = {
+gumwood: { ...PATIENTS.gumwood, nights: [
+{ before: [
+[M, 'counting', 'Two hundred and eleven steps from the lighthouse to your door. I counted them twice.'],
+[M, 'worried', 'My gums have been sore since last week. So have everyone’s. The whole town, the same week.', 'uneasy'],
+[M, 'away', 'Someone’s been leaving striped candy on the doorsteps. I counted nine pieces on mine. Then I counted none.'],
+[M, 'calm', 'And yes, I smoke. I’m trying to stop. Eleven a day, down from twenty. It’s all in the logbook.', ''],
+[null, 'glad', 'Timmy holds up a mitten, ready to go. Marlo shakes it.'],
+], after: [
+[M, 'glad', 'It’s quieter in there. I can count my teeth without wincing. Twenty-eight.'],
+[null, 'calm', 'Timmy says the germs weren’t marching in. They were running.'],
+[M, 'worried', 'Running? From what?', 'uneasy'],
+[null, 'away', 'Timmy doesn’t know yet. He polishes his headlamp and thinks about it.'],
+] },
+{ before: [
+[M, 'counting', 'Eight a day now. It’s in the logbook. Eight is less than eleven.'],
+[M, 'worried', 'But my gums bleed more than they did. I thought I was doing it right.', 'sad'],
+[YOU, 'worried', 'You are. Smoking hides bleeding. It was sore all along, and now we can see it.'],
+[M, 'glad', 'Good news that looks like bad news. We get a lot of that at sea.', ''],
+[M, 'away', 'There was more candy, by the way. Every doorstep on the lane.', 'uneasy'],
+], after: [
+[M, 'laughing', 'A rock with a beard? In my gums? With a toothbrush stuck in him? So that’s where it went.', 'funny'],
+[YOU, 'calm', 'That’s tartar. Plaque that sat still until it turned to stone. No brush will move it after that.'],
+[M, 'counting', 'I’ve sat still in one lighthouse for fourteen years. I’ll try not to take it personally.'],
+] },
+{ before: [
+[M, 'away', 'Four days without one. Then last night, on the stairs, I had one. Step ninety.', 'sad'],
+[YOU, 'worried', 'Most people need more than one try. You still did the four days.'],
+[M, 'calm', 'I put it in the logbook. Weather, poor. Keeper, trying.'],
+[M, 'worried', 'It’s the very bottom that hurts now. What lives down there?', 'uneasy'],
+[YOU, 'worried', 'Three germs who can’t stand fresh air, all on one raft. The deeper the pocket, the better they like it.'],
+], after: [
+[M, 'laughing', 'I can hear the sea in there! No, wait. That’s the sea.'],
+[YOU, 'glad', 'The pocket is closing up. Come back every three months, and we’ll help it stay that way.'],
+[M, 'counting', 'Four times a year. That goes in the logbook, right under day six.'],
+[null, 'calm', 'The raft had gone with the tide. Timmy asked them where. Away from the sweet, they said.', 'uneasy'],
+[M, 'glad', 'I’ll keep the lamp lit, then. In case anyone small is out there.', ''],
+] },
+] },
+};
+module.exports = { STORY, FACES };
+});
 def("rules/goals.js", function(module, require){
 'use strict';
 const { SHELVES, HAD } = require("data/milestones.js"), JOBS = require("data/jobs.js"), { REGIONS } = require("data/regions.js"), { STORY } = require("data/story.js"), { GERMS } = require("data/germs.js"), CHARMS = require("data/charms.js"), KITS = require("data/kits.js"), { DEF, FAMILIES } = require("data/instruments.js"), { taught } = require("data/lessons.js");
@@ -295,7 +332,6 @@ return { sure: a, not: b, says, tip };
 }
 module.exports = { BUILT, COUNT, cured, carried, waits, words, stands, all, reached, check, board, job, ready, night, visit, collect, canSwap, swap, honest, could, FEW, SLOTS };
 });
-/* ---- data/almanac.js ---- */
 def("data/almanac.js", function(module, require){
 'use strict';
 const TRUE = {
@@ -308,11 +344,10 @@ redcomplex: { ref: 'PSY-1', text: 'About 42% of US adults aged 30 or older who s
 const WORDS = [['echo', 'come'], ['papilla', 'and'], ['canals', 'see'], ['redline', 'me'], ['fair', 'I'], ['gumwood', 'kept'], ['enamel', 'your'], ['bridgeworks', 'seat']];
 module.exports = { TRUE, WORDS };
 });
-/* ---- ui/board.js ---- */
 def("ui/board.js", function(module, require){
 'use strict';
 const { esc, pic, count } = require("ui/kit.js"), G = require("rules/goals.js"), { SHELVES, METAL, METALS, HAD } = require("data/milestones.js"), { TRUE, WORDS } = require("data/almanac.js"), { REGIONS } = require("data/regions.js"), { STORY } = require("data/story.js"), { DEF, FAMILIES, say } = require("data/instruments.js"), CHARMS = require("data/charms.js"), GERM = require("data/germs.js"), WEAR = require("world/wear.js"), { does } = require("ui/pack.js");
-const SURE = 'boards-pocket-v1:sure', SIDES = ['Jobs', 'Milestones', 'Almanac'], PAGES = { germs: 'Germs', tools: 'Instruments', charms: 'Charms', ideas: 'Ideas', sure: 'How sure?', stories: 'Stories', wraps: 'Wrappers' };
+const SURE = 'boards-pocket-v1:sure', SIDES = ['Jobs', 'Milestones', 'Almanac'], PAGES = { germs: 'Germs', tools: 'Instruments', charms: 'Charms', ideas: 'Ideas', sure: 'How sure?', stories: 'Stories', wraps: 'Wrappers', radio: 'Radio' };
 const JOBPIC = { charms: 'loupes', healthy: 'ibuprofen', tough: 'tough', meet: 'encounter', buy: 'peddler', deep: 'boss', read: 'textbook', see: 'mirror', seen: 'mirror', well: 'stars', whole: 'perfect', pet: 'duck', right: 'textbook', streak: 'beam', back: 'recall', bloom: 'living', nights: 'thermos' };
 const CSS = `
 @media(max-aspect-ratio:1/1){.dp-game[data-phase=board] #dp-panel{max-height:82%;height:82%}}.dp-game [hidden].dp-new{display:none}
@@ -336,6 +371,7 @@ const CSS = `
 .dp-game .dp-wall{display:grid;gap:10px;margin:13px 0 4px}
 .dp-game .dp-bits{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:11px;margin:11px 3px 6px}
 .dp-game .dp-bits button{display:grid;justify-items:center;align-content:start;gap:5px;min-height:92px;padding:7px 4px 8px;border:0;background:#fffaf0;color:var(--plum);font:400 19px/1 var(--pix);cursor:pointer;--c:var(--line);box-shadow:-3px 0 0 var(--c),3px 0 0 var(--c),0 -3px 0 var(--c),0 3px 0 var(--c)}
+.dp-game .dp-tunes{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}.dp-game .dp-tunes button{min-height:58px;align-content:center;font-size:22px}.dp-game .dp-tunes small{font:700 14px/1.1 var(--read)}
 .dp-game .dp-bits button .dp-pic{width:54px;height:54px;display:grid;place-items:center;overflow:hidden;background:#64234a}.dp-game .dp-bits button:disabled{cursor:default;color:var(--soft);background:var(--paper2)}.dp-game .dp-bits button[aria-pressed=true]{--c:var(--teal);background:#d8f5e4}
 .dp-game .dp-about2{position:sticky;top:0;z-index:2;margin:13px 0 0;padding:10px 12px;min-height:66px;background:var(--plum);color:#fff7e6;font-size:15px;line-height:1.35;box-shadow:0 0 0 3px var(--dark)}.dp-game .dp-about2 b{display:block;font:400 24px/1.05 var(--pix);color:var(--amber)}
 .dp-game .dp-germ{align-items:start}.dp-game .dp-germ .dp-pic{height:72px}.dp-game .dp-germ .dp-pic img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}.dp-game .dp-germ em{display:block;margin:0 0 3px;padding:0;background:none;font:italic 700 14px/1.3 var(--read);color:var(--soft)}.dp-game .dp-germ .dp-true{margin-top:6px;padding-left:9px;border-left:4px solid var(--teal)}
@@ -437,6 +473,13 @@ const who = (S, w) => w === S.who ? S.name : w === 'you' ? 'You' : '', lines = (
 const has = (r, k, when) => save.has(`told:${r}:${k}:${when}`), any = G.BUILT.filter(r => has(r, 1, 'before'));
 el.innerHTML = first + (any.length ? any.map(r => { const S = STORY[r]; return `<h3>${esc(S.name)}, of ${REGIONS.find(x => x.id === r).name}</h3>${S.nights.flatMap((n, i) => [['before', 'on the way in'], ['after', 'afterward']].filter(([w]) => has(r, i + 1, w)).map(([w, t]) => `<details><summary>The ${['first', 'second', 'third'][i]} night, ${t}</summary>${lines(S, n[w])}</details>`)).join('')}${has(r, 3, 'after') ? '' : '<p class="dp-lead">There’s more of this one to come.</p>'}`; }).join('') : '<p class="dp-lead">Nobody has told you theirs yet. Marlo is on his way up from the lighthouse.</p>'); if (film) page.$('again').onclick = () => { sound.play('page'); film(); };
 },
+radio(el) {
+el.innerHTML = '<p class="dp-lead">Tuning in…</p>'; W().decor().then(sets => {
+if (!on() || !el.isConnected || leaf !== 'radio') return; const l = Object.keys(sets).map(k => { const all = [...sets[k].things, sets[k].paper, sets[k].floor], n = all.filter(t => save.goods[t[0]]).length; return { id: 'radio_' + k, name: sets[k].name, n, of: all.length }; }), has = l.filter(x => x.n === x.of);
+el.innerHTML = `<p class="dp-says">${has.length} of ${l.length} tunes</p><p class="dp-lead" aria-live="polite">${has.length ? 'They take turns with the practice’s own songs. Tap one to hear it next.' : 'Finish a set of decorations, and its own tune joins the radio.'}</p><div class="dp-bits dp-tunes">${l.map(x => `<button type="button" data-tune="${x.id}" ${x.n === x.of ? 'aria-pressed="false"' : 'disabled'}>${esc(x.name)}<small>${x.n === x.of ? 'Yours' : `${x.n} of ${x.of}`}</small></button>`).join('')}</div>`;
+el.querySelectorAll('[data-tune]').forEach(b => { b.onclick = () => { const x = has.find(x => x.id === b.dataset.tune), ok = sound.doing !== 'off'; if (ok) sound.radio(has.map(x => x.id), x.id); el.querySelectorAll('[data-tune]').forEach(y => { if (!y.disabled) y.setAttribute('aria-pressed', ok && y === b); }); el.querySelector('.dp-lead').textContent = ok ? `${x.name} is on next.` : 'The sound is off. The speaker at the top turns it on.'; }; });
+}, () => { if (on() && el.isConnected && leaf === 'radio') el.innerHTML = '<p class="dp-lead">Only static. It didn’t load: try this page again in a moment.</p>'; });
+},
 wraps(el) {
 const n = WORDS.filter(([r]) => save.has('wrap:' + r)).length;
 el.innerHTML = `<ol class="dp-gaps">${WORDS.map(([r, w]) => save.has('wrap:' + r) ? `<li>${w}</li>` : '<li class="dp-gap"><span role="img" aria-label="a word that’s missing">…</span></li>').join('')}</ol><p class="dp-lead">${n ? `${n === 1 ? 'One wrapper with a word inside' : `${n} wrappers with a word inside`}. ${n < 8 ? 'Somebody meant them to go together.' : 'That’s all of them.'}` : 'Striped candy, on every doorstep in town. Nobody has looked closely at a wrapper yet.'}</p>`;
@@ -448,7 +491,6 @@ return { show, came, night, visit, said, ready, look, hub };
 };
 module.exports.CSS = CSS;
 });
-/* ---- ui/library.js ---- */
 def("ui/library.js", function(module, require){
 'use strict';
 const { esc, count } = require("ui/kit.js"), { worth } = require("learn/notes.js");
@@ -481,7 +523,6 @@ page.$('readIt').onclick = onDone; page.$('toBack').onclick = onBack;
 }
 module.exports = { shelves, unit, read, CSS };
 });
-/* ---- ui/decorate.js ---- */
 def("ui/decorate.js", function(module, require){
 'use strict';
 const { esc, tabs } = require("ui/kit.js");
@@ -514,7 +555,6 @@ p.querySelector(`[data-set="${at}"]`).scrollIntoView({ block: 'nearest', inline:
 }
 module.exports = { shop, CSS };
 });
-/* ---- ui/rooms.js ---- */
 def("ui/rooms.js", function(module, require){
 'use strict';
 const { esc, tabs } = require("ui/kit.js"), { foot, plain, lesson, twice, each } = require("ui/screens.js"), ROOMS = require("data/rooms.js");
@@ -531,7 +571,6 @@ const b = at && p.querySelector(`[data-room="${at}"]`); if (b) { b.scrollIntoVie
 }
 module.exports = rooms;
 });
-/* ---- world/weather.js ---- */
 def("world/weather.js", function(module, require){
 'use strict';
 const { rand, pick, lerp, hex, C } = require("world/kit.js"), col = a => a.map(hex);
@@ -562,12 +601,11 @@ LOOKS[mood](w, e, { ...at, calm, some, drift, family, beat: calm ? .6 : 1 }); re
 } : null;
 module.exports = { weather, LOOKS };
 });
-/* ---- more.js ---- */
 def("more.js", function(module, require){
 'use strict';
-const paper = require("rules/molar.js"), molar = require("ui/molar.js"), notice = require("ui/notice.js"), packing = require("ui/pack.js"), board = require("ui/board.js"), books = require("ui/library.js"), decorate = require("ui/decorate.js"), rooms = require("ui/rooms.js"), { wear, face } = require("world/wear.js"), { weather } = require("world/weather.js");
+const paper = require("rules/molar.js"), molar = require("ui/molar.js"), notice = require("ui/notice.js"), packing = require("ui/pack.js"), board = require("ui/board.js"), books = require("ui/library.js"), decorate = require("ui/decorate.js"), rooms = require("ui/rooms.js"), { wear, face } = require("world/wear.js"), { weather } = require("world/weather.js"), tale = require("data/story.js");
 { const s = document.createElement('style'); s.textContent = molar.CSS + packing.CSS + board.CSS + books.CSS + decorate.CSS; document.head.append(s); }
-module.exports = { issue: paper.issue, print: molar.print, notice, packing, board, books, rooms, shop: decorate.shop, wear, face, weather };
+module.exports = { issue: paper.issue, print: molar.print, notice, packing, board, books, rooms, shop: decorate.shop, wear, face, weather, tale };
 });
 window.BoardsPocketMore = require("more.js");
 })();

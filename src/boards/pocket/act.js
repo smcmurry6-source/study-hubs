@@ -11,7 +11,10 @@ const HIT = { scaler: 'scaler', drill: 'drill', bash: 'bash', beam: 'light', flo
 module.exports = function acting(page, W, sound) {
   let S = null, show = null, boss = false, live = false, chain = Promise.resolve(), waiting = 0;
   const shot = f => ({ hp: f.hp, tartar: f.tartar, dose: f.dose, numb: !!f.numb, rage: f.raged, loose: !!f.loose, gone: f.down });
-  const last = i => !!S.over && show.foes.every((f, k) => k === i || f.gone), draw = () => page.hud(show, S), at = (h, i) => W.foePos(h, i), play = (name, n, late, i) => sound.play(name, n, late, i === undefined ? 0 : Math.max(-.6, Math.min(.6, (W.foePos(1, i).x - 10) / 170))), aim = () => Math.max(0, S.foes.indexOf(F.aim(S)));
+  const last = i => !!S.over && show.foes.every((f, k) => k === i || f.gone), draw = () => { page.hud(show, S); feel(); }, at = (h, i) => W.foePos(h, i), play = (name, n, late, i) => sound.play(name, n, late, i === undefined ? 0 : Math.max(-.6, Math.min(.6, (W.foePos(1, i).x - 10) / 170))), aim = () => Math.max(0, S.foes.indexOf(F.aim(S)));
+  /* what the music hears of it: hurt (until he's well over it), the last one nearly down, and a boss's last quarter */
+  let low = false;
+  function feel() { const up = show.foes.filter(f => !f.gone), sum = (l, k) => l.reduce((a, f) => a + f[k], 0), left = sum(up, 'hp'); low = show.hp > 0 && show.hp <= S.max * (low ? .45 : .3); sound.feel(low, !boss && up.length === 1 && left > 0 && left <= S.foes[show.foes.indexOf(up[0])].max * .35, boss && left > 0 && left <= sum(S.foes, 'max') / 4); }
   function sync() { show.foes = S.foes.map(shot); Object.assign(show, { hp: S.hp, block: S.block, at: aim(), sets: S.sets.map(def) }); W.aim(show.at); draw(); if (live && !S.over) intents(); }
   function intents() {
     page.intents(S.foes.map((f, i) => {
@@ -31,7 +34,7 @@ module.exports = function acting(page, W, sound) {
   function sulk() { show.foes.forEach((f, i) => { const id = S.foes[i].id; if (!f.gone && (GERM.of(id).of || id) === 'redcomplex') page.popup(at(3.4, i), `Hits ${S.foes[i].n || GERM.of(id).n} harder`, 'note'); }); }
   /* the last one is a bigger moment, and a boss the biggest */
   function finale(i) {
-    if (!last(i)) return false; page.quiet(); sound.duck(boss ? 4200 : 2600); sound.play('grow');
+    if (!last(i)) return false; page.quiet(); sound.duck(boss ? 4200 : 2600); sound.end(true, boss); sound.play('grow');
     W.later(() => { sound.play(boss ? 'bosscleared' : 'cleared'); page.shout(boss ? 'Pocket cleared!' : 'Cleared!', 'gold'); }, boss ? 1300 : 900); return true;
   }
 
@@ -56,7 +59,7 @@ module.exports = function acting(page, W, sound) {
     },
     async down(e) { const end = finale(e.foe); gone(e.foe); if (!end) sulk(); await W.foeDies(e.foe, end); },
     async left(e) { gone(e.foe); await W.slipAway(e.foe); },
-    async friend(e) { const end = last(e.foe); page.quiet(); sound.play('friend'); page.shout('A new friend!', 'gold'); gone(e.foe); if (!end) sulk(); await W.befriend(e.foe, end); },
+    async friend(e) { const end = last(e.foe); page.quiet(); if (end) sound.end(true, boss, true); sound.play('friend'); page.shout('A new friend!', 'gold'); gone(e.foe); if (!end) sulk(); await W.befriend(e.foe, end); },
     async blown() { sound.play('throw'); page.popup(W.timPos(2.6), 'The wind took one', 'note'); await W.wait(200); },
     async foe(e) {
       page.quiet(); const f = show.foes[e.foe];
@@ -70,7 +73,7 @@ module.exports = function acting(page, W, sound) {
       draw();
     },
     async turn(e) { show.foes.forEach(f => { f.loose = false; }); show.block = e.block; W.block(!!e.block); draw(); },
-    async lose() { page.quiet(); sound.duck(3000); sound.play('lose'); await W.timmyFalls(); await W.wait(400); },
+    async lose() { page.quiet(); sound.duck(3000); sound.end(false); sound.play('lose'); await W.timmyFalls(); await W.wait(400); },
   };
   /* an instrument that reaches several germs at once is thrown once, and lands on them all */
   async function thrown(list, again) {

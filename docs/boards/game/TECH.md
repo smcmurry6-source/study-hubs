@@ -10,7 +10,7 @@ src/boards/pocket/
   learn/     which question next, which patient, comebacks, "I'm sure" record. Pure functions over the engine's plan
   world/     the renderer (engine.js), scenes, camera, animation
   ui/        sheets, hand, path, clinic panels, almanac. Real HTML over the canvas
-  sound/     player.js (songs in layers, effects, the mix) and files.js (what there is; written by tools/pocket/music/render.py)
+  sound/     player.js (songs in layers and modes, effects, the mix), files.js (is it on, and where) and list.json (what there is; written by tools/pocket/music/render.py, served as game/sound.json and fetched with the first sound)
   save.js    one save, on the device and the server
   act.js     acts out what the rules say happened
   day.js     a patient by day, from the sofa to the goodbye
@@ -66,7 +66,7 @@ Sprite sheets and music would grow this repo with every redraw, and recordings m
 ([no-narration-in-the-repo](../../../vault/rules/no-narration-in-the-repo.md)). They go on **the audio site**, which keeps no history
 and is the same origin:
 
-- `hubs/boards/game/<name>.<hash>.<webp|mp3|json>`, named by a committed `hubs/boards/content/game.json`, which `tools/build-boards.js` writes from `sound/files.js`.
+- `hubs/boards/game/<name>.<hash>.<webp|mp3|json>`, named by a committed `hubs/boards/content/game.json`, which `tools/build-boards.js` writes from `sound/list.json`.
   MP3, not M4A: every browser starts it at the same moment, near enough to measure, so the layers stay together.
 - The audio repo's `tools/publish.mjs` takes that folder and prunes it by `game.json`, as its `video/` folder works ([its pull request](https://github.com/smcmurry6-source/study-hubs-audio/pull/3),
   merged 2026-12-23). While the hub isn't on the live site, it reads `game.json` from `claude/boards-hub`.
@@ -115,12 +115,12 @@ suite is `tools/release/game.js`, and `rls.js` checks what is closed).
 
 | | Limit |
 |---|---|
-| Code and words, gzipped | 180 KB, loaded when the game opens. *About 178 used at DP-10a, with comments left out of the built file (`bare()` in `tools/boards/bundle.cjs`).* A second script, `more.js`, has 60 KB of its own (27 used) and comes once the game is open: it takes shared modules from the first (`BoardsPocketParts`) |
+| Code and words, gzipped | 180 KB, loaded when the game opens. *About 177 used at DP-10c, with comments left out of the built file (`bare()` in `tools/boards/bundle.cjs`).* A second script, `more.js`, has 60 KB of its own (29 used) and comes once the game is open: it takes shared modules from the first (`BoardsPocketParts`) |
 | First open to playable, on a phone on 4G | 4 seconds, with a drawn loading scene |
 | Added to the hub's own first load | 0 |
 | A region's art / the one song of its two that a night plays | 700 KB / 1.6 MB, and up to 0.5 MB more for the parts that react, fetched when needed |
 | Frame rate on a mid-range 2021 phone | 60, never under 40. Drops bloom, then half the lights, then resolution by itself (DP-21). In since DP-01: the engine asks when each frame is really drawn (a fence; the page's clock can't tell); over 30 ms, it draws fewer, and the fight's clock runs on |
-| Graphics memory / decoded sound | 96 MB / 60 MB. A region is let go when you leave it |
+| Graphics memory / decoded sound | 96 MB / 60 MB. A region is let go when you leave it. *Sound at its most, measured with the real files at DP-10c: 48 MB in a boss's fight, 55 in Gumwood with everything on, 58 at the practice. To fit, everything but a bed outside a fight is decoded at 32 kHz* |
 | Battery | 30 frames a second when nothing moves for 5 seconds; stops when the page is hidden |
 
 Old phones without WebGL2, and anyone who chooses **Simple graphics**, get still scenes and the same game.
@@ -142,6 +142,7 @@ no flash over three a second · reduced motion turns off shake, zoom and weather
 | `game-story.test.js` | Every callback, line of the Molar and thing to notice is played into being on a real save, none comes up before it's true, and two players with different nights hear different things | Every PR on the game |
 | `game-people.test.js` | Every path the people walk is clear, every line can come up and none before it's true, each member of staff's night perk, keepsakes | Every PR on the game |
 | `game-play.js` | A scripted player: a story night, a case, a purchase, somebody hired, reload mid-fight, the practice looked around in every season, a room built and made better, a section read, a charm kept, on a phone and a laptop | Every PR on the game |
+| `game-music.js` | The music's own player on plain tones, through a scripted night down every row of the table in [ART_AND_SOUND.md](ART_AND_SOUND.md), a day at the practice and the stories: every change on a bar, none over a question | Every PR on the game, under a minute |
 | `tools/pocket/sim.js` | 2,000 nights at each setting, for balance (`--rate`, `--fit`, `--pairs`; the student is `player.js`) | By hand, after changing numbers |
 
 The scripted player hides nothing from the site and never touches the class's data

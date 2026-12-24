@@ -3,7 +3,6 @@
 var made = {};
 function require(k){ return made[k] || window.BoardsPocketParts(k); }
 function def(k, f){ var m = { exports: {} }; f(m, require); made[k] = m.exports; }
-/* ---- world/opening.json ---- */
 def("world/opening.json", function(module, require){
 module.exports = {"w":1024,"h":1076,"s":{"hall":{"f":[[0,0,560,220,280,166]],"z":[-100,100]},
 "inside":{"f":[[0,222,502,176,251,150]],"z":[-100,100]},
@@ -26,7 +25,6 @@ module.exports = {"w":1024,"h":1076,"s":{"hall":{"f":[[0,0,560,220,280,166]],"z"
 "tplain":{"f":[[256,990,60,43,38,41],[766,938,60,44,38,41],[828,938,62,44,39,41],[892,938,61,44,39,41],[574,938,59,46,38,42],[704,938,59,45,39,41],[956,938,58,44,39,41],[422,990,59,42,39,41],[318,990,60,43,39,42],[484,990,61,42,39,41],[0,990,66,44,39,41],[636,938,65,46,39,41],[548,990,65,42,38,40],[68,990,60,44,38,42],[616,990,59,42,38,40],[130,990,60,44,37,41],[192,990,62,44,39,40],[728,990,60,41,22,39]],"z":[-100,100],"a":{"stand":[0,2],"walk":[2,8],"reach":[10,2],"got":[12,1],"glad":[13,1],"tired":[14,1],"up":[15,1],"bent":[16,1],"back":[17,1]}},
 "tgown":{"f":[[374,938,39,47,18,45],[416,938,39,47,18,45],[458,938,41,47,19,45],[126,938,40,48,19,46],[0,938,40,50,19,47],[42,938,39,49,19,46],[168,938,38,48,19,45],[208,938,39,48,19,46],[250,938,40,48,19,46],[292,938,40,48,19,46],[430,872,47,54,30,48],[480,872,56,54,45,43],[678,990,48,42,39,32],[84,938,40,49,18,49],[758,690,40,68,18,69],[380,990,40,43,18,41],[334,938,38,48,18,46]],"z":[-100,100],"a":{"stand":[0,2],"walk":[2,8],"trip":[10,2],"down":[12,1],"got":[13,1],"glad":[14,2],"read":[16,1]}}}}
 });
-/* ---- data/opening.js ---- */
 def("data/opening.js", function(module, require){
 'use strict';
 module.exports = [
@@ -34,9 +32,9 @@ module.exports = [
 { s: 'hall', who: 'The dean', say: 'Doctor Timothy Tooth!', ms: 4300, fx: [[.4, 'cheer'], [3.5, 'poof']] },
 { s: 'hall', who: 'Timmy', say: 'I’m fine! I meant to do that.', ms: 3400, fx: [[.25, 'land']] },
 { s: 'hall', ms: 4200, fx: [[1.1, 'cheer'], [1.2, 'pay']] },
-{ s: 'empty', say: 'Everyone else had a job to get to. Timmy had mail.', ms: 4800, quiet: true, fx: [[2.6, 'page']], alt: 'The hall empties. Timmy is alone on the stage with an envelope.' },
-{ s: 'letter', say: 'Dear Doctor. Our dentist locked his door one winter. We all have toothache now. Please come.', ms: 7200, quiet: true, fx: [[.7, 'page']], alt: 'A letter with a key taped inside it, signed all over by a whole town.' },
-{ s: 'letter', say: 'Love, Crown Harbor (all of it).', ms: 3300, quiet: true },
+{ s: 'empty', say: 'Everyone else had a job to get to. Timmy had mail.', ms: 4800, fx: [[2.6, 'page']], alt: 'The hall empties. Timmy is alone on the stage with an envelope.' },
+{ s: 'letter', say: 'Dear Doctor. Our dentist locked his door one winter. We all have toothache now. Please come.', ms: 7200, fx: [[.7, 'page']], alt: 'A letter with a key taped inside it, signed all over by a whole town.' },
+{ s: 'letter', say: 'Love, Crown Harbor (all of it).', ms: 3300 },
 { s: 'ferry', ms: 3400, alt: 'A small ferry at night. Timmy stands at the rail with one suitcase and his diploma. A lighthouse turns ahead.' },
 { s: 'ferry', who: 'Captain Juno', say: 'You’re the dentist? Good. Not for me. I’m fine.', ms: 5200 },
 { s: 'ferry', ms: 3800 },
@@ -50,7 +48,6 @@ module.exports = [
 { s: 'desk', who: 'Timmy', say: 'Well. It’s mine.', ms: 4200 },
 ];
 });
-/* ---- world/film.js ---- */
 def("world/film.js", function(module, require){
 'use strict';
 const { PI, clamp, lerp, C, EASE } = require("world/kit.js"), M = require("world/atlas.js").mat, SHEET = require("world/opening.json"), BEATS = require("data/opening.js");
@@ -156,7 +153,6 @@ at(i, t) { this.go(i); since = w.time - t; }, set low(v) { low = v; }, get beat(
 return api;
 } };
 });
-/* ---- data/help.js ---- */
 def("data/help.js", function(module, require){
 'use strict';
 module.exports = [
@@ -174,7 +170,6 @@ module.exports = [
 ['Say hello.', 'Tap anyone you know in the practice, or Floss. Hire people under Build. Each one helps at night too.'],
 ];
 });
-/* ---- data/firstday.js ---- */
 def("data/firstday.js", function(module, require){
 'use strict';
 const FIX = [
@@ -202,7 +197,6 @@ day: ({ money, next, can }) => [['Go down at night.', 'It pays the most, and Mar
 const ASKS = ['b-endo-0141', 'b-endo-0138', 'b-endo-0159'];
 module.exports = { FIX, STEPS, SAY, ASKS };
 });
-/* ---- ui/opening.js ---- */
 def("ui/opening.js", function(module, require){
 'use strict';
 const { esc } = require("ui/kit.js"), HELP = require("data/help.js"), { film: FILM, BEATS, SHEET } = require("world/film.js"), queue = require("learn/queue.js"), cases = require("learn/cases.js"), { STEPS, FIX, SAY, ASKS } = require("data/firstday.js"), { ROOM } = require("world/plan.js"), ROOMS = require("data/rooms.js"), { REGULARS } = require("data/town.js"), { unitsOf } = require("data/regions.js");
@@ -270,14 +264,15 @@ set('film', `<div class="dp-reel" id="dp-reel"></div><div class="dp-band"><p id=
 if (!ready) { try { await fetched(); } catch (e) { return done(); } if (on !== 'film' || !el.isConnected) return; } if (!W.film0) reel(); size(); tap('reel', next); tap('on', next); tap('skip', skip); $('on').focus({ preventScroll: true }); sound.air(null); show(from, true);
 }
 function size() { const w = el.clientWidth, h = el.clientHeight, tall = h > w, b = tall ? w < 380 ? 176 : 172 : h < 500 ? 84 : 118; el.style.setProperty('--band', b + 'px'); if (film) film.low = b; }
+const HEARD = { hall: null, empty: 'mail', letter: 'mail', ferry: 'ferry', door: 'door', inside: 'door', desk: 'desk' };
 function show(i, cut) {
 const b = BEATS[i]; turn++; if (cut || BEATS[beat].s !== b.s) { dip(); if (!seen1) mark((SCENES.indexOf(b.s) + 1) / 10); } beat = i; film.go(i);
 const p = $('line'), q = p.cloneNode(); q.className = b.who ? '' : 'dp-told'; q.innerHTML = b.say ? `${b.who ? `<b>${esc(b.who)}</b>` : ''}${esc(b.say)}` : ''; p.replaceWith(q); page.say([b.alt, b.who && b.say ? `${b.who}: ${b.say}` : b.say].filter(Boolean).join(' '));
-sound.song(b.s === 'ferry' || b.s === 'door' ? 'night' : 'theme'); sound.asking(!!b.quiet); for (const [at, name, k] of b.fx || []) wait(at * 1000, () => sound.play(name, k)); wait(b.ms, next);
+sound.song('opening'); sound.mood(HEARD[b.s]); for (const [at, name, k] of b.fx || []) wait(at * 1000, () => sound.play(name, k)); wait(b.ms, next);
 }
 function next() { if (on !== 'film') return; if (beat < LAST) show(beat + 1); else over(); }
 function skip() { if (on !== 'film') return; sound.play('tap'); if (beat < LAST) { show(LAST, true); turn++; wait(1900, over); } else over(); }
-function over() { turn++; sound.asking(false); if (!seen1) mark(1); const f = then; then = null; f(); }
+function over() { turn++; if (!seen1) mark(1); const f = then; then = null; f(); }
 function watch() { play(0, () => { set(null); film = null; g.inside(false); g.home(); }, true); }
 const fixed = () => far() > 31 ? 31 : Math.max(0, Math.floor(far()) - 1), left = () => FIX.reduce((n, f, i) => fixed() >> i & 1 ? n : n + f.cost, 0);
 function rooms() { const off = i => !(fixed() >> i & 1), both = [off(1) && 1, off(2) && 2, off(0) && 3, off(2) && 4, off(3) && 9].filter(Boolean); W.wreck(fixed() === 31 ? {} : { op: off(4) ? [0, ...both] : both, wait: off(2) ? [0, ...both] : both }, true); }
@@ -346,7 +341,6 @@ key(k) { if (on === 'film') { if (k === 'escape') skip(); else if (['enter', ' '
 };
 };
 });
-/* ---- open.js ---- */
 def("open.js", function(module, require){
 'use strict';
 const { film, BEATS } = require("world/film.js"), opening = require("ui/opening.js");

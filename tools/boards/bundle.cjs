@@ -22,7 +22,7 @@ function bundle(entry, name, { has = new Set(), after = null } = {}) {
       found.push(f); return `require("${key(f)}")`;
     });
     found.forEach(add); open.pop(); ids.set(file, true); has.add(key(file));
-    out.push(`/* ---- ${key(file)} ---- */\ndef(${JSON.stringify(key(file))}, function(module, require){\n${bare(code)}\n});`);
+    out.push(`def(${JSON.stringify(key(file))}, function(module, require){\n${bare(code)}\n});`);
   })(entry);
   return `(function(){\nvar made = {};\nfunction require(k){ return made[k]${after ? ` || window.${after.name}Parts(k)` : ''}; }\nfunction def(k, f){ var m = { exports: {} }; f(m, require); made[k] = m.exports; }\n${out.join('\n')}\nwindow.${name} = require(${JSON.stringify(key(entry))});${after ? '' : `\nwindow.${name}Parts = require;`}\n})();\n`;
 }

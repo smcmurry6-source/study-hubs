@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-24 · DP-10c, Deep Pocket's music listens.** Sam heard the six songs there were ("Sounds good"); then a second for Gumwood, six more for the practice, ten radio tunes, and the parts that react: 44 songs and parts, 309 files. Every change lands on a bar, holds for four and waits
+while a question is up, which `tools/ci/game-music.js` checks by listening to plain tones. Measuring with the real files found 71 MB of decoded sound against a limit of 60; it's 58 at the most now. Measuring the recording found the song that carries Timmy home swallowed by the sound of losing.
+The almanac has a Radio page.
+
 **2026-12-24 · DP-10b, how a new game of Deep Pocket begins.** A full-screen title, a film of 18 beats (graduation, a letter from a whole town, the ferry, the door, the headlamp), the wreck repaired with exactly $500, and a first day up to the first
 night; stopped at any step it picks up there, and it can be watched again. Ten things to tap in the two first rooms. The browser test found that closing the game in the first night skipped the explanation of a day, that pictures were missing after a reload, and that
 the Closed sign could be off a short screen while the camera moved. Gumwood's staged ending is its own brief now (DP-10d).
