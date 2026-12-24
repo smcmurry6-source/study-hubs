@@ -90,6 +90,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] The Crown Harbor collection and the boards trophies ([REWARDS.md](../../docs/boards/game/REWARDS.md), DP-19b; Sam, 2026-12-23), its migration applied only at the launch
 - [ ] How smoothly the practice runs on a real phone: only tried on a computer without a graphics chip, where it can't be told (Sam's play link, or DP-21)
 - [ ] The briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
+- [ ] The showcase video, 5 to 10 minutes on "the game, art, and vibes", filmed once the game is finished (DP-21b; Sam, 2026-12-24)
 - [ ] The boards hub live with the game
 - [ ] The lore, threads, callbacks and small details of [LORE.md](../../docs/boards/game/LORE.md) (DP-09b, every region, paid off in DP-18; Sam, 2026-12-23)
 - [x] More than one song a place, cycling, and music that reacts to the game ([ART_AND_SOUND.md](../../docs/boards/game/ART_AND_SOUND.md), DP-10c, 2026-12-24; Sam, 2026-12-23)

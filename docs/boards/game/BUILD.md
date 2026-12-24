@@ -214,6 +214,18 @@ is being built.
   sound looked at again, the slowest screen made fast, dental facts on cards and germs checked by a fresh-context checker.
 - [ ] **DP-21 Everyone and every phone.** Keyboard, screen reader, reduced motion, 320 px, landscape, simple graphics, a slow phone, a lost
   connection, a full device. **▲ Sam and a few friends play it on their own phones** for a week, on a preview.
+- [ ] **DP-21b The showcase video.** Sam, 2026-12-24: "When deep pocket is done, make a roughly 5-10 minute video showcasing the game, art, and vibes". It comes here because the game is
+  finished once what DP-21's players found is fixed, and the video is then ready for launch day. **Don't film it sooner:** a cut without all eight regions isn't what Sam asked for.
+  *Must show:* the game (a night from the path to the pay, a day at the practice), the art (all eight regions, the germs and bosses, the practice from wreck to finished, the seasons and hours) and the vibes
+  (its own music and sounds, the town and its people, quiet shots left long enough to enjoy).
+  *Who it's for:* Sam's friends who will never play it, not classmates. **The finale and the late story twists go in** (Sam, 2026-12-24: "dont worry about spoilers"). It has to make sense to someone who has never seen the
+  game or a boards question, so it says early what the game is, and tells the story from the graduation to the ending clearly enough that the twists land.
+  *The agent's picks, which Sam said sound good:* 7 to 8 minutes, wide 16:9, 1080p; the game's own songs carry it, with short captions and no narrator.
+  Send Sam the shot list and a picture of each scene as soon as they exist, and go on building.
+  *How:* real play of the finished game on a made-up save, never the live site or a classmate's name or practice. `tools/pocket/reel.js` already films an ending with its sound, a picture at a time so nothing stutters: widen it to
+  nights, days and camera moves. `tools/trailer/` has the captions, the cut and what Sam said about the last trailer ("professional and polished"; no jittery scrolling; small captions).
+  *Done when:* it runs 5 to 10 minutes; it was watched start to finish as pictures and its sound measured (no silence, clicks or clipping, cuts on the music); every region and the finale are in it; Sam has the file. The video and its working files are never
+  committed; the shot list and tools are. It's a file for Sam to share: it doesn't go on the site or to the class, where it would give the ending away.
 - [ ] **DP-22 Launch with the hub.** The way in on Home, a large moving picture of the practice ([OPENING.md](OPENING.md)), the About page, the "Coming soon" card without Chairside, the two site trophies and their count, the Crown Harbor collection and the boards trophies (About page, then its migration once the drawings are live), Ask
   Timmy's help, the event list and privacy lines, `prototype/` deleted, and the rest of the
   [boards launch list](../../../vault/tasks/2026-12-05-boards-audit.md). Sam says "merge".
