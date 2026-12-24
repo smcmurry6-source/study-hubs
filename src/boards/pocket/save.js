@@ -5,15 +5,19 @@
    order and any number of times, with the same result:
      purse   { device: { n, earned, fights, wins,       each device writes only its own line; the line with the higher n is the newer.
                          cases, good } }           cases: patients finished by day; good: those with 60% or more right
+                                                       back, sure, right, pets: misses that came back and were right, answers said to be sure, those of them that were, and how often Floss was petted. For the
+                                                       secret trophies and what's left behind (REWARDS.md), so they're counted from the start
      bought  { 'steri:1': 200, 'steri:2': 400 }        each thing you own and what it cost; a room's levels are a thing each. Money is what was earned less this,
                                                        so a room bought on two devices is paid for once.
-                                                       d:crate:2: the second crab crate, and what it cost; a wallpaper or a floor is one of those too
+                                                       d:crate:2: the second crab crate, and what it cost; a wallpaper or a floor is one of those too. s:theo: somebody hired
      best    { level: 4, 'tool:hoe': 1 }               only grows: the higher one. tool: an instrument found; friend: nights a germ made
                                                        friends; story: how far a region's story is; seen: a thing that has been
-                                                       explained (data/lessons.js); thanks: what patients have left, how many of each
+                                                       explained (data/lessons.js); thanks: what patients have left, how many of each; won: a night cleared in that season;
+                                                       kit: one cleared with that kit
      last    { night: { at, v }, sound: { at, v } }    the newest one. sound: on or off, once it's been asked; music, effects: how loud, 0 to 1; night: the night in progress (rules/tonight.js); solace: the last
                                                        night was lost, and the next starts with a charm; day: who has come in today, by
-                                                       their cases' ids; chair: the patient in the chair, and what's been picked (learn/cases.js); read: what
+                                                       their cases' ids; chair: the patient in the chair, and what's been picked (learn/cases.js); eve: how the last night went, { won, who: which patient, friends: which
+                                                       germs made friends, bloom: a bleeding place healed, again: won after losing with the same patient }; read: what
                                                        was read in the Library for the next night, { night, units, at: [sections] }; carry: the charm the Surgery suite kept for it;
                                                        at:letter:3: where that one thing was put in the practice, a line each (rules/place.js), so two devices' moves go together; paper:wait, floor:wait: what that room is done up in, or ''
      born    { id: 0 }                                 which save this is, and how many times it was started over; linked devices
@@ -23,7 +27,7 @@
    A new thing to keep goes in one of these. If the shape itself changes, raise V and add a step to STEPS and a real save of the
    old version to tools/ci/fixtures/game-saves/. */
 'use strict';
-const ROOMS = require('./data/rooms.js');
+const ROOMS = require('./data/rooms.js'), STAFF = require('./data/staff.js');
 const KEY = 'boards-pocket-v1', V = 2, MOST = 31 * 1024, GAP = 20000;
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), num = x => Number.isFinite(x) ? x : 0, count = x => Math.max(0, Math.floor(num(x)));
 /* how long a save is as the server writes it out, a space after each comma and colon: it takes none over 32 KB (put_game_save) */
@@ -44,6 +48,7 @@ const STEPS = {
     return to;
   },
 };
+const TALLY = ['back', 'sure', 'right', 'pets'], tallies = f => Object.fromEntries(TALLY.map(k => [k, f(k)]));
 /* any save there has ever been, or a broken one, as today's; null when there's nothing in it. One from a newer version of the
    game than this page (another device updated first) is read as far as it's understood, and its v is kept: see ahead() */
 function parse(raw) {
@@ -51,7 +56,7 @@ function parse(raw) {
   for (; v < V; v++) s = STEPS[v](s);
   const to = blank(); to.v = Math.max(V, v);
   for (const [k, n] of Object.entries(isObj(s.born) ? s.born : {})) to.born[k] = count(n);
-  for (const [k, p] of Object.entries(isObj(s.purse) ? s.purse : {})) if (isObj(p)) to.purse[k] = { n: count(p.n), earned: Math.round(num(p.earned)), fights: count(p.fights), wins: count(p.wins), cases: count(p.cases), good: count(p.good) };
+  for (const [k, p] of Object.entries(isObj(s.purse) ? s.purse : {})) if (isObj(p)) to.purse[k] = { n: count(p.n), earned: Math.round(num(p.earned)), fights: count(p.fights), wins: count(p.wins), cases: count(p.cases), good: count(p.good), ...tallies(k => count(p[k])) };
   for (const [k, n] of Object.entries(isObj(s.bought) ? s.bought : {})) to.bought[k] = count(n);
   for (const [k, n] of Object.entries(isObj(s.best) ? s.best : {})) to.best[k] = Math.max(num(n), to.best[k] || 0);
   for (const [k, l] of Object.entries(isObj(s.last) ? s.last : {})) if (isObj(l) && l.at > 0 && 'v' in l) to.last[k] = { at: num(l.at), v: l.v };
@@ -59,7 +64,7 @@ function parse(raw) {
 }
 const read = raw => parse(raw) || fresh();
 function look(s) {
-  const rooms = {}; for (const k in s.bought) { const [id, l] = k.split(':'); if (l && id !== 'd') rooms[id] = Math.max(rooms[id] || 0, count(+l)); }
+  const rooms = {}; for (const k in s.bought) { const [id, l] = k.split(':'); if (l && Object.hasOwn(ROOMS, id)) rooms[id] = Math.max(rooms[id] || 0, count(+l)); }
   s.clinic = { rooms: sorted(rooms) }; return s;
 }
 const sorted = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
@@ -89,7 +94,7 @@ function open(store, now = Date.now) {
   const at = k => { try { return JSON.parse(store.getItem(k)); } catch (e) { return null; } }, put = (k, v) => { try { store.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
   let s = read(at(KEY)), dev = at(KEY + ':me'), rev = 0; if (typeof dev !== 'string' || !dev) put(KEY + ':me', dev = code()); put(KEY, s);
   function change(f) { const was = parse(at(KEY)); if (was) s = merge(s, was); if (f) f(s); look(s); rev++; put(KEY, s); return s; }
-  const mine = f => change(s => { const p = s.purse[dev] || (s.purse[dev] = { n: 0, earned: 0, fights: 0, wins: 0, cases: 0, good: 0 }); p.n++; f(p, s); });
+  const mine = f => change(s => { const p = s.purse[dev] || (s.purse[dev] = { n: 0, earned: 0, fights: 0, wins: 0, cases: 0, good: 0, ...tallies(() => 0) }); p.n++; f(p, s); });
   const last = (k, v) => change(s => { s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v }; });
   const get = (k, d) => s.last[k] && s.last[k].v !== null ? s.last[k].v : d;
   return {
@@ -99,6 +104,13 @@ function open(store, now = Date.now) {
     get levels() { const at = s.clinic.rooms; return Object.fromEntries(Object.keys(ROOMS).map(r => [r, Math.min(3, Math.max(at[r] || 0, ROOMS[r].own || 0))]).filter(x => x[1])); },
     get rooms() { return Object.keys(ROOMS).filter(r => !ROOMS[r].own && s.clinic.rooms[r]); }, get sound() { return get('sound', true) !== false; }, get asked() { return get('sound', null) !== null && s.last.sound.at > SOUND; }, volume(k) { const v = get(k, 1); return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; }, get tonight() { return get('night', null); },
     earn(n) { if (n) mine(p => { p.earned += n; }); }, began() { mine(p => { p.fights++; }); }, won() { mine((p, s) => { p.wins++; s.best.level++; }); },
+    /* who works here: hired once, and paid for once however many devices did it. Only the ones this version of the game knows */
+    get staff() { return Object.keys(STAFF).filter(id => 's:' + id in s.bought); }, hire(id) { change(); if ('s:' + id in s.bought || money(s) < STAFF[id].cost) return false; change(s => { s.bought['s:' + id] = STAFF[id].cost; }); return true; },
+    /* tallies: { sure: 1, right: 1 } more */
+    tally(o) { mine(p => { for (const k in o) p[k] += o[k]; }); }, get pets() { return total(s, 'pets'); }, tallied(k) { return total(s, k); },
+    get eve() { const v = get('eve', null); return isObj(v) ? { ...v, at: s.last.eve.at } : null; }, setEve(v) { last('eve', v); },
+    /* which lines each of them has said (rules/talk.js), on this device alone: it isn't worth a line of the save */
+    said(id) { const l = (at(KEY + ':said') || {})[id]; return Array.isArray(l) ? l.filter(Number.isInteger) : []; }, say(id, l) { put(KEY + ':said', { ...at(KEY + ':said'), [id]: l }); },
     /* what the room's next level is, and what it costs: { to, cost }, or null when it's finished */
     next(room) { const to = (this.levels[room] || 0) + 1; return to > 3 ? null : { to, cost: ROOMS[room].cost[to - 1] }; },
     /* to: the level that was offered. Bought in another tab since, it isn't paid for again, nor is the one after it bought by mistake */

@@ -3,10 +3,10 @@
 // opened from a save at four sizes, checked for anything off the screen or covered, and left and picked up again; two patients by
 // day at the same sizes, from the sofa to the goodbye, with nothing said or recorded until the last question; the screen it opens on,
 // the practice, looked around by hand and by key, in every season; its rooms: a plot tapped and built, one made better, a book read for the night, and a charm kept;
-// what patients left, moved by hand and by key and still there after a reload; the catalog, with a sofa bought, a rug under it, a wallpaper and a floor; the longest
+// what patients left, moved by hand and by key and still there after a reload; the catalog, with a sofa bought, a rug under it, a wallpaper and a floor; somebody hired, and everyone who works there by day and by night; the longest
 // question in the bank and one half as long again, both timed blocks, opening it ten times, a browser with no WebGL, and the sound: asked about once,
 // nothing downloaded without it, the right song in the right place, and files that never come.
-//   node tools/ci/game-play.js [--shots <dir>] [--only walk|home|place|decor|rooms|stops|visits|longest|quick|noWebGL|sound] [--size 1366|844|390|320]
+//   node tools/ci/game-play.js [--shots <dir>] [--only walk|home|place|decor|people|rooms|stops|visits|longest|quick|noWebGL|sound] [--size 1366|844|390|320]
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
@@ -400,6 +400,31 @@ async function quick(browser) {
   } finally { await ctx.close(); }
 }
 
+/* the people: somebody hired and seen at work, a hello from their card and in the practice, Floss, Rosa's two for tonight, Amara's germs on the map, one left with Theo, and a keepsake on the wall */
+async function people(browser, { width, height, still, dark }) {
+  const { ctx, p, errors } = await open(browser, { width, height, still, dark, before: () => { window.DP_WHEN = { day: '2027-01-20', hour: 9.5 }; } }), at = `${width}px`, bad = [], get = (f, a) => p.evaluate(f, a);
+  const save = { v: 2, born: { t: 0 }, purse: { d: { n: 1, earned: 9000, fights: 14, wins: 9 } }, bought: Object.fromEntries(['steri', 'xray', 'hygiene', 'pharmacy', 'break', 'terrarium'].map(k => [k + ':1', 1]).concat([['s:rosa', 400], ['s:amara', 600]])), best: { level: 9, 'story:gumwood': 3, ...Object.fromEntries([1, 2, 3].map(i => [`told:gumwood:${i}:after`, 1])), 'seen:room': 1, 'season:winter': 2027, 'friend:trep': 1 }, last: {}, clinic: { rooms: {} } };
+  const look = async name => { await settled(p); if (shots) { await p.waitForTimeout(700); await p.screenshot({ path: path.join(shots, `people-${name}-${width}.png`) }); } bad.push(...(await wrong(p)).map(w => `${name}: ${w}`)); assert.deepEqual(errors, [], name); };
+  const bubble = () => p.waitForFunction(() => { const b = document.querySelector('#dp-bubble'); return !b.hidden && b.textContent.length > 1 && b.textContent; }).then(h => h.jsonValue());
+  try {
+    await p.goto(base + '#more/arcade'); await p.waitForSelector('[data-game="deep-pocket"]'); await get(s => { localStorage['boards-pocket-v1'] = s; }, JSON.stringify(save)); await p.evaluate(url => { location.href = url; location.reload(); }, GAME).catch(() => {}); await phase(p, 'home');
+    await p.waitForFunction(() => window.game.world.here('people') && window.game.world.here('rooms')); await p.waitForTimeout(600); const here = await get(() => window.game.chat.people()); assert.deepEqual(here.staff.slice().sort(), ['amara', 'rosa']); assert.equal(here.regulars.length, 3);
+    // hired: once, for the money, and at their desk
+    await p.click('#dp-build'); await phase(p, 'rooms'); await p.click('#dp-side2'); await phase(p, 'people'); await look('sheet'); assert.deepEqual(await get(() => [...document.querySelectorAll('[data-hire]')].filter(b => !b.disabled).map(b => b.dataset.hire).sort()), ['ines', 'kit', 'theo'], 'only those with a room to stand in'); const had = await get(() => window.game.save.money);
+    await p.click('[data-hire="theo"]'); await phase(p, 'act'); const hello = await bubble(); assert.ok(hello.length > 10); await phase(p, 'people'); assert.equal(await get(() => window.game.save.money), had - 900); assert.ok(await get(() => window.game.save.staff.includes('theo') && !!window.game.world.desk('theo'))); assert.equal(await p.locator('[data-hire="theo"]').count(), 0);
+    // a hello, on the card and over their head
+    await p.click('[data-chat="theo"]'); assert.match(await p.innerText('[data-chat="theo"] span'), /^“.+”$/); await look('hello'); if (await p.locator('[data-chat="floss"]').count()) { await p.click('[data-chat="floss"]'); assert.equal(await get(() => window.game.save.tallied('pets')), 1); }
+    await p.click('#dp-toPrac'); await phase(p, 'home'); await get(() => { const W = window.game.world; W.closer(W.desk('theo'), 3); }); await p.waitForTimeout(900); const hit = await get(() => { const W = window.game.world, o = W.over('theo').page, cv = document.querySelector('.dp-game canvas'); for (let y = o.y - 10; y < o.y + 90; y += 5) for (const x of [o.x, o.x - 8, o.x + 8]) if (W.who(x, y) === 'theo' && document.elementFromPoint(x, y) === cv) return { x, y }; return null; }); assert.ok(hit, 'Theo can be tapped'); await p.mouse.click(hit.x, hit.y); await bubble(); await look('tapped'); await get(() => window.game.world.rest());
+    // tonight: Rosa's two, and the one picked is the one that's seen
+    await p.click('#dp-tonight'); await phase(p, 'title'); assert.equal(await p.locator('[data-pair]').count(), 2); await p.click('[data-pair="1"]'); assert.equal(await p.getAttribute('[data-pair="1"]', 'aria-pressed'), 'true'); await look('two'); const mood = await p.innerText('[data-pair="1"] em'); await p.click('#dp-down'); await phase(p, 'path', 'pick'); if (await get(() => window.game.phase) === 'pick') { await p.click('#dp-skip'); await phase(p, 'path'); }
+    assert.equal(await get(() => window.game.night.mood), Object.entries(require(src + 'data/moods.js')).find(([, m]) => m.name.toLowerCase() === mood.toLowerCase())[0]); assert.ok(await get(() => window.game.night.path.stops.flat().filter(s => s.kind === 'germ').every(s => s.who && s.who.length))); await look('map');
+    // Theo keeps one, once
+    const bag = await get(() => window.game.night.bag.length); await p.click('#dp-trim'); await p.click('[data-slot="0"]'); await look('trim'); await p.click('#dp-slotGo'); await phase(p, 'path'); assert.equal(await get(() => window.game.night.bag.length), bag - 1); assert.equal(await p.locator('#dp-trim').count(), 0); await p.reload(); await phase(p, 'title'); assert.equal(await get(() => window.game.save.tonight.night.bag.length), bag - 1, 'still so after a reload');
+    // what was earned is on the wall
+    assert.ok(await get(() => window.game.things.list.some(t => t.id === 'k-gumwood:1' && t.spot))); assert.deepEqual(bad, [], `people at ${at}`); console.log(`${at}: Theo hired and said hello, Rosa's two, Amara's germs, one left at home, and a keepsake on the wall`);
+  } catch (e) { if (shots) await p.screenshot({ path: path.join(shots, `failed-people-${width}.png`) }).catch(() => {}); console.error(at, 'people', bad, errors); throw e; } finally { await ctx.close(); }
+}
+
 /* no WebGL: it says so, and the way back works */
 async function noWebGL(browser) {
   const { ctx, p } = await open(browser, { width: 390, height: 844, before: () => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : get.call(this, k, ...a); }; } });
@@ -443,7 +468,7 @@ async function sound(browser) {
 const arg = k => process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : null, SIZES = [{ width: 1366, height: 768 }, { width: 844, height: 390 }, { width: 390, height: 844 }, { width: 320, height: 568, still: true, dark: true }];      // --only and --size: one part, while working on it
 (async () => {
   const browser = await guard.launch(chromium, { executablePath: process.env.CHROMIUM_PATH, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const jobs = [...SIZES.filter(s => s.width !== 844).map(s => ['walk', s.width, () => walk(browser, s)]), ...SIZES.map(s => ['stops', s.width, () => stops(browser, s)]), ...SIZES.map(s => ['visits', s.width, () => visits(browser, s)]), ...SIZES.map(s => ['home', s.width, () => home(browser, s)]), ...SIZES.map(s => ['decor', s.width, () => decor(browser, s)]), ...SIZES.map(s => ['place', s.width, () => place(browser, s)]), ...SIZES.map(s => ['rooms', s.width, () => rooms(browser, s)]), ['longest', 320, () => longest(browser)], ['noWebGL', 390, () => noWebGL(browser)], ['quick', 390, () => quick(browser)], ['sound', 320, () => sound(browser)]].filter(([k, w]) => (!arg('--only') || k === arg('--only')) && (!arg('--size') || w === +arg('--size')));
+  const jobs = [...SIZES.filter(s => s.width !== 844).map(s => ['walk', s.width, () => walk(browser, s)]), ...SIZES.map(s => ['stops', s.width, () => stops(browser, s)]), ...SIZES.map(s => ['visits', s.width, () => visits(browser, s)]), ...SIZES.map(s => ['home', s.width, () => home(browser, s)]), ...SIZES.map(s => ['decor', s.width, () => decor(browser, s)]), ...SIZES.map(s => ['people', s.width, () => people(browser, s)]), ...SIZES.map(s => ['place', s.width, () => place(browser, s)]), ...SIZES.map(s => ['rooms', s.width, () => rooms(browser, s)]), ['longest', 320, () => longest(browser)], ['noWebGL', 390, () => noWebGL(browser)], ['quick', 390, () => quick(browser)], ['sound', 320, () => sound(browser)]].filter(([k, w]) => (!arg('--only') || k === arg('--only')) && (!arg('--size') || w === +arg('--size')));
   // three or so at a time: each draws its scene without a graphics card
   let bad = 0; const line = async () => { while (jobs.length) { const [k, w, job] = jobs.shift(), t = Date.now(); try { await job(); console.log(`  ${k} ${w}: ${Math.round((Date.now() - t) / 1000)} s`); } catch (e) { bad++; console.error(`${k} ${w} failed:`, e); } } };
   try { await Promise.all([line(), line(), line(), line()]); if (bad) process.exitCode = 1; } finally { await browser.close(); }

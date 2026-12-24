@@ -4,11 +4,19 @@
      w, d    how many squares wide and deep; on a wall, d is how many rows
      turns   how many ways round it goes. A floor thing's second is its mirror, and one that isn't square takes d by w then; a picture hangs straight, or a little crooked either way. One with a back has four, its back at `back` frames on
      art     [sprite, which of its anims]. move: [frames, how many a second]. lamp: [height, how far, how bright, color, halo]
+     needs   it can't be bought: what in the save's `best` it's for, and how far that has to be (save.js). There's one of it, from then on; a new boss, friend or season needs only its line
+     pal     the germ it was made to look like (world/looks.js has its colors)
      most    how many of them can be out or in the box. Past that they're only counted
      start   where the first ones go by themselves, or as near to it as there's room, a kind at a time in this order. The ones after that wait in the box */
 'use strict';
+const { GERMS } = require('./germs.js');
+/* something from everyone and everything that mattered: the boss at the end of a region's story, a night cleared in each season, and each kind of germ that has made friends */
+const kept = (name, art, needs, start, more) => ({ name, on: 'wall', w: 2, d: 1, turns: 3, art: ['keep', art], most: 1, needs, start: start ? [start] : [], ...more }), STARTS = { gingi: 'op l 2 0' };
 module.exports = {
   drawing: { name: 'Drawing', on: 'wall', w: 2, d: 1, turns: 3, art: ['thanks', 'drawing'], most: 12, start: ['wait l 7 1', 'op l 0 1', 'op b 7 1'] },
   letter: { name: 'Letter', on: 'wall', w: 2, d: 1, turns: 3, art: ['thanks', 'letter'], most: 12, start: ['wait l 4 1', 'wait l 4 0', 'op l 2 1', 'op b 0 1'] },
   plant: { name: 'Plant', on: 'floor', w: 1, d: 1, turns: 2, art: ['thanks', 'plant'], most: 12, start: ['wait f 7 7', 'op f 14 8', 'wait f 14 14', 'yard f 17 3'] },
+  'k-gumwood': kept('The Red Complex’s flag', 'flag', ['story:gumwood', 3], 'op b 9 1'),
+  'k-winter': kept('Snow globe', 'winter', ['won:winter', 1], 'op l 8 1'), 'k-spring': kept('Pressed blossom', 'spring', ['won:spring', 1], 'op l 14 1'), 'k-summer': kept('Jar of summer', 'summer', ['won:summer', 1], 'op l 14 0'), 'k-fall': kept('Pressed leaf', 'fall', ['won:fall', 1], 'op l 9 0'),
+  ...Object.fromEntries(Object.keys(GERMS).filter(id => GERMS[id].role === 'small').map(id => ['pal-' + id, kept(`${GERMS[id].name}, in clay`, 'pal', ['friend:' + id, 1], STARTS[id], { pal: id })])),
 };

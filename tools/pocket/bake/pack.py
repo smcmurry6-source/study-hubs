@@ -47,7 +47,7 @@ def winter():return season('winter',0,'baresnow','snowcap','snowman','sled','ice
 def spring():return season('spring',1,'drift','puddle','tulips','daisies','petals','vase','stand','sash')
 def summer():return season('summer',2,'tulips','sunflowers','parasol','daisies','petals','fan','flatcat','vase')
 def fall():return season('fall',3,'leaves','leafpile','pumpkins','barrow','pumpkin','daisies','lantern')
-def people():return pack('people',[('patients','patients',{})]+[(k,k,{'gap':3}) for k in('kid0','kid1','thanks')],1024,bq=16,Q=72)
+def people():return pack('people',[('patients','patients',{})]+[(k,k,{'gap':3}) for k in('kid0','kid1','thanks','keep','floss')],1024,bq=16,Q=72)
 # what the practice is decorated with (decor/): a sheet that isn't in atlas.js. tools/build-boards.js puts where its pictures are in game/decor.json, with what each costs
 def decor():
     d=json.loads(subprocess.check_output(['node','-e',f'console.log(JSON.stringify(require("{ROOT}/src/boards/pocket/data/decor.js")))']))

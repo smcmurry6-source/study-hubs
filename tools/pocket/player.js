@@ -54,16 +54,20 @@ const strongest = n => n.bag.filter(c => !c.up).sort((a, b) => rate(b.id) + DEF[
 
 /* the charm a finished Surgery suite keeps from last night: the one worth most of three it might have worn, on the seven nights in ten that follow a win */
 const carry = ({ rooms = {}, seed = 1 }) => rooms.surgery === 3 && seed % 10 < 7 ? [1, 2, 3].map(k => Object.keys(CHARMS)[(seed * 7 + k * 11) % 40]).sort((a, b) => (RATING.charms[b] || 0) - (RATING.charms[a] || 0))[0] : null;
+/* how many points of the win rate each mood is worth at 60% right (sim.js --moods) */
+const EASY = { fog: 0, payday: -10, sugar: 6, lowtide: 0, fullmoon: 9, tangled: -1, echo: 0, dry: 1, visitors: 0, cleaning: 3, lantern: 0, sleepy: 7, windy: -1, friends: 0, family: -1, tartar: 3 };
 /* a whole night. who: { p, sure, wits, picks: 'random' to learn what things are worth }. log is told of every offer; log.step may hand back
    the night as a save would */
 function night(opts, who, log) {
+  // with Rosa there are two patients to pick from, each with a mood of their own: the likelier win, by what the simulator found each mood is worth
+  if (opts.staff && opts.staff.includes('rosa') && !opts.mood) { const m = Object.keys(EASY), a = opts.seed % 16, b = (a + 1 + (opts.seed >> 4) % 15) % 16; opts = { ...opts, mood: EASY[m[a]] >= EASY[m[b]] ? m[a] : m[b] }; }
   const n = N.create({ carried: carry(opts), ...opts }), r = { seed: (opts.seed * 7919 + 13) | 0 }, dumb = who.picks === 'random' || who.wits === 0 && who.picks !== 'sensible'; who = { ...who, missed: [], n: 0 };
   const any = list => Math.floor(next(r) * list.length); let asks = 0, guard = 0; if (opts.wear) n.charms.push(...opts.wear);
   if (n.teach === 1) N.go(n, 0);      // the first night has no path
   while (n.stage !== 'over' && ++guard < 200) {
     if (log && log.step) Object.assign(n, log.step(n));
     const hurt = n.hp / n.max;
-    if (n.stage === 'path') { if (n.polish && !dumb) { const c = strongest(n); if (c) N.polish(n, c.u); } const w = N.ways(n), kind = k => n.path.stops[n.at + 1][k].kind; const like = k => ({ camp: hurt < .75 ? 4 : 2, tough: hurt > .6 ? 3.5 : 0, germ: 2, peddler: N.money(n) >= 100 ? 3 : 1, encounter: 2.5, boss: 0 })[kind(k)]; N.go(n, dumb ? w[any(w)] : w[soft(r, w, like, .7)]); if (n.stage === 'fight') n.kind0 = n.path.stops[n.at][n.way].kind; }
+    if (n.stage === 'path') { if (n.trim && n.at < 0 && !dumb) N.trim(n, weakest(n).u); if (n.polish && !dumb) { const c = strongest(n); if (c) N.polish(n, c.u); } const w = N.ways(n), kind = k => n.path.stops[n.at + 1][k].kind; const like = k => ((n.path.stops[n.at + 1][k].who || [0]).length - 1) * .8 + ({ camp: hurt < .75 ? 4 : 2, tough: hurt > .6 ? 3.5 : 0, germ: 2, peddler: N.money(n) >= 100 ? 3 : 1, encounter: 2.5, boss: 0 })[kind(k)]; N.go(n, dumb ? w[any(w)] : w[soft(r, w, like, .7)]); if (n.stage === 'fight') n.kind0 = n.path.stops[n.at][n.way].kind; }
     else if (n.stage === 'fight') { fight(n.fight, r, who); if (log && log.fight) log.fight(n); N.settle(n); }
     else if (n.stage === 'pick') { while (n.rolls > 0 && !dumb && Math.max(...n.offer.map(o => rate(o.id, n))) < 1) N.reroll(n); const from = n.offer, k = dumb ? any(from) : soft(r, from, o => rate(o.id, n) + (o.up ? 1.5 : 0), 1.6); if (log && log.pick) log.pick(from.map(o => o.id), from[k].id); N.take(n, k); }
     else if (n.stage === 'charm') { const from = n.offer, k = dumb ? any(from) : soft(r, from, id => RATING.charms[id] || 0, 1.6); if (log && log.charm) log.charm(from, from[k]); N.wear(n, k); }

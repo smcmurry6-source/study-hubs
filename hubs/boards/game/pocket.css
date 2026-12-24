@@ -369,7 +369,7 @@ html:has(.dp-game) .hx-toast{pointer-events:none}html:has(.dp-game) .hx-toast :i
 .dp-game .dp-read table{display:block;overflow-x:auto;margin:12px 0 16px;border-collapse:collapse;font-size:14px;line-height:1.35}.dp-game .dp-read caption{padding-bottom:5px;text-align:left;font-weight:800;color:var(--plum)}
 .dp-game .dp-read :is(th,td){padding:6px 7px;border:2px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:break-word;hyphens:auto}.dp-game .dp-read th{background:var(--paper2)}
 @media(max-aspect-ratio:1/1){.dp-game[data-phase=decor] #dp-panel{max-height:80%}}
-.dp-game .dp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 3px 4px}
+.dp-game .dp-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 3px 4px}
 .dp-game :is(.dp-tabs,.dp-sets) button{min-height:44px;padding:5px 10px 7px;border:0;background:#fffaf0;color:var(--ink);font:400 23px/1 var(--pix);cursor:pointer;--c:var(--line);box-shadow:-3px 0 0 var(--c),3px 0 0 var(--c),0 -3px 0 var(--c),0 3px 0 var(--c)}
 .dp-game :is(.dp-tabs,.dp-sets) button[aria-pressed=true]{--c:var(--dark);background:var(--plum);color:#fff7e6}
 .dp-game .dp-sets{display:flex;flex-wrap:wrap;gap:12px;margin:14px 3px 0}.dp-game .dp-sets button{font-size:21px;padding:4px 11px 6px}
@@ -384,3 +384,8 @@ html:has(.dp-game) .hx-toast{pointer-events:none}html:has(.dp-game) .hx-toast :i
 .dp-game .dp-goods b{font:400 22px/1 var(--pix);color:var(--plum)}.dp-game .dp-goods small{font:700 14px/1.2 var(--read);color:var(--soft)}.dp-game .dp-goods em{font:400 26px/1 var(--pix);color:var(--teal)}.dp-game .dp-goods .dp-poor em{color:#80604f}
 .dp-game .dp-tray [data-wear]{min-height:52px;align-content:center}.dp-game #dp-place .dp-tray [aria-pressed=true]{--c:var(--teal);background:#d8f5e4}.dp-game #dp-catalog svg{height:30px}
 @media(max-width:680px),(max-height:500px){.dp-game .dp-sets{flex-wrap:nowrap;overflow-x:auto;margin:12px -8px 0;padding:3px 11px 8px;scrollbar-width:thin}.dp-game .dp-sets button{flex:none}.dp-game #dp-setName{margin-top:10px}}
+.dp-game .dp-person .dp-pic.dp-room{background:radial-gradient(circle at 50% 40%,#f0b46a 0 30%,#c4744e 30% 56%,#8a4248 56%)}
+.dp-game .dp-person .dp-pic.dp-room img{object-position:50% 12%}.dp-game .dp-floss .dp-pic.dp-room img{object-fit:contain;object-position:50% 80%}
+.dp-game .dp-hi{align-self:center;padding:4px 9px 6px;background:var(--plum);color:#fff7e6;font:400 20px/1 var(--pix);white-space:nowrap}
+@media(max-width:350px){.dp-game .dp-hi{white-space:normal;width:48px;box-sizing:border-box;line-height:.9}}
+.dp-game .dp-told2 span{color:var(--ink);font-weight:700}

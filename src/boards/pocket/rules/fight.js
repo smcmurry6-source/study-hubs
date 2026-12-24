@@ -4,20 +4,20 @@
    A turn: answer(), then play() as often as energy allows (choose() when one asks for a pick), then endTurn(). */
 'use strict';
 const { BAG } = require('../data/instruments.js'), GERM = require('../data/germs.js'), CHARMS = require('../data/charms.js'), KITS = require('../data/kits.js');
-const MOODS = require('../data/moods.js'), DEPTHS = require('../data/depths.js'), ROOM = require('../data/night-rooms.js'), HABITS = require('./habits.js');
+const MOODS = require('../data/moods.js'), DEPTHS = require('../data/depths.js'), ROOM = require('../data/night-rooms.js'), HABITS = require('./habits.js'), STAFF = require('../data/staff.js');
 const { V, def, size, count, attacks, spends, twice } = require('./verbs.js'), { next, shuffle } = require('./rng.js');
 const HAND = 5, HOLD = 8, RUN = 4, ENERGY = 3, HEAL = { sure: 8, unsure: 1 }, BIG = 14, RAGE = 2, LATE = 7;      // LATE: a long fight. From the end of this turn every germ is 2 angrier each turn, so it always ends
 const depthN = id => DEPTHS[DEPTHS.findIndex(d => d.id === id)].n;
 
 /* foes: [{ id, scale, pow, ... }]: a germ's id, how much of its health and strength it comes with, and anything to change on it */
-function create({ seed = 1, kit = null, charms = [], rooms = {}, depth = 0, mood = null, region = null, helper = null, level = 1, hp, max = 60, bag, tally = {}, coin = 0, stay = 0, shy = false, foes = [{ ...GERM.FIRST }] } = {}) {
+function create({ seed = 1, kit = null, charms = [], rooms = {}, staff = [], depth = 0, mood = null, region = null, helper = null, level = 1, hp, max = 60, bag, tally = {}, coin = 0, stay = 0, shy = false, foes = [{ ...GERM.FIRST }] } = {}) {
   if (Array.isArray(rooms)) rooms = Object.fromEntries(rooms.map(r => [r, 1]));
   const s = {
-    seed: seed | 0, uid: 1000, kit, charms: charms.slice(), rooms: { ...rooms }, depth, mood, region, helper, level, turn: 1, phase: 'question', over: null, choose: null,
+    seed: seed | 0, uid: 1000, kit, charms: charms.slice(), rooms: { ...rooms }, staff: staff.slice(), depth, mood, region, helper, level, turn: 1, phase: 'question', over: null, choose: null,
     max, hp: hp || max, block: 0, energy: 0, streak: 0, charged: 0, exposed: 0, right: 0, asked: 0, best: 0, biggest: 0, dealt: 0, dealing: 0, stolen: 0, tips: 0, grew: 0, coin, stay, shy, friends: [],
     draw: [], hand: [], used: [], pile: [], sets: [], last: null, stuck: null, foes: [], target: 0, tally: { ...tally },
     keep: { bond: 0, spray: 0, etch: 0, linger: 0, thorns: 0, guard: 0, hold: 0 }, next: { draw: 0, energy: 0 },
-    f: { abx: 0, uses: {}, missed: 0, hurt: 0, slip: 0, thrown: 0, less: 0, free: 0, echo: 0, given: 0 }, t: null,
+    f: { abx: 0, uses: {}, missed: 0, hurt: 0, slip: 0, thrown: 0, less: 0, free: 0, echo: 0, given: 0, set: staff.includes('wes') ? STAFF.wes.n : 0 }, t: null,
   };
   if (has(s, 'glass')) { s.max = Math.min(s.max, num('glass')); s.hp = Math.min(s.hp, s.max); }
   s.t = fresh(); s.draw = shuffle(s, (bag || BAG.map((id, u) => ({ u, id, up: 0 }))).slice());
@@ -157,7 +157,7 @@ function answer(s, correct, sure, { comeback = false, rushed = false } = {}) {
   s.next.energy = 0; s.phase = 'play';
   if (!s.over) {
     if (s.turn === 1 && s.f.given) { const all = Object.keys(require('../data/instruments.js').DEF).filter(id => def({ id }).kind === 'set' && def({ id }).cost < 3); s.hand.push({ u: uid(s), id: all[Math.floor(next(s) * all.length)], up: 0, free: 1, once: 1 }); }
-    const windy = s.mood === 'windy', n = (has(s, 'tray') ? num('tray') : windy ? 6 : HAND) + s.next.draw + (s.turn === 1 ? (has(s, 'pocketmirror') ? num('pocketmirror') : 0) + helped(s, 'screw') : 0); s.next.draw = 0;
+    const windy = s.mood === 'windy', n = (has(s, 'tray') ? num('tray') : windy ? 6 : HAND) + s.next.draw + (s.turn === 1 ? (has(s, 'pocketmirror') ? num('pocketmirror') : 0) + helped(s, 'screw') + (s.staff.includes('ines') ? STAFF.ines.n : 0) : 0); s.next.draw = 0;
     draw(s, Math.max(1, n), ev); if (windy && s.hand.length > 1) { const [gone] = s.hand.splice(Math.floor(next(s) * s.hand.length), 1); s.used.push(gone); ev.push({ k: 'blown', card: gone }); }
     for (const f of alive(s)) hook(s, f, 'turn', ev);
   }
@@ -171,7 +171,7 @@ function befriend(s, ev) {
 }
 function cost(s, c) {
   const d = def(c); let n = d.cost; if (c.free) return 0;
-  if (d.kind === 'set') { if (s.keep.etch) return 0; n += alive(s).filter(f => f.id === 'lacework' && f.x.web).length ? 1 : 0; }
+  if (d.kind === 'set') { if (s.keep.etch || s.f.set) return 0; n += alive(s).filter(f => f.id === 'lacework' && f.x.web).length ? 1 : 0; }
   if (s.kit === 'hygienist' && s.t.played === 2) return 0;
   if (d.family === 'handpiece' && !s.t.handpiece) n -= sets(s, 'steady').length;
   if (d.family === 'medicine' && s.f.med && !s.t.medicine) n = 0;
@@ -189,7 +189,7 @@ function play(s, i, target) {
 function one(s, c, ev, stuck) {
   const d = def(c), n = stuck ? Math.min(s.energy, d.cost) : cost(s, c); s.hand.splice(s.hand.indexOf(c), 1);
   if (!stuck) { if (s.f.less && d.cost && !c.free) s.f.less = Math.max(0, s.f.less - d.cost); else if (s.f.free && d.cost === 1 && !c.free) s.f.free--; }
-  if (d.kind === 'set' && d.cost && !c.free) s.keep.etch = 0; s.energy -= n;
+  if (d.kind === 'set' && d.cost && !c.free) { if (s.keep.etch) s.keep.etch = 0; else if (s.f.set) s.f.set--; } s.energy -= n;
   s.t.played++; if (!s.t.families.includes(d.family)) s.t.families.push(d.family); if (d.family === 'medicine') s.t.medicine++;
   const twice = s.t.played === 1 && d.kind !== 'set' && (has(s, 'second') || (s.mood === 'echo' && !s.f.echo)); s.f.echo = 1;
   apply(s, c, ev); if (twice && !s.over && !s.choose) apply(s, c, ev);
