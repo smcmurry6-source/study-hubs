@@ -56,7 +56,7 @@ async function night(browser, R = 'gumwood') {
       // by the fire, at the snail's, with a stranger, and each of those asks something
       for (let i = 0; i < 500 && !s.state.now; i++) await sleep(20); for (const k of ['camp', 'peddler', 'encounter']) { t = at(); s.place(k); out[k] = await did(k, t); } await read(() => {}); t = at(); s.place('fight'); out.calm = await did('calm', t);
       // the boss: it loses its temper, and then its last quarter, which settles under a question and comes back after it
-      s.song('boss'); s.heat(1); await did('begin', t = at()); await sleep(900); t = at(); s.heat(2); out.grumpy = await did('grumpy', t); t = at(); s.feel(false, false, true); out.last = await did('last', t); await sleep(1000); t = at(); s.asking(true); out.reads.push([t]); out.settle = await did('grumpy', t); await sleep(1500); out.reads.at(-1)[1] = at(); s.asking(false); out.again = await did('last', at());
+      t = at(); s.song('boss'); s.heat(1); await did('begin', t); await sleep(900); t = at(); s.heat(2); out.grumpy = await did('grumpy', t); t = at(); s.feel(false, false, true); out.last = await did('last', t); await sleep(1000); t = at(); s.asking(true); out.reads.push([t]); out.settle = await did('grumpy', t); await sleep(1500); out.reads.at(-1)[1] = t = at(); s.asking(false); out.again = await did('last', t);
       // and this time he loses
       t = at(); s.end(false); s.heat(0); out.home = await did('home', t); s.song('night'); await sleep(1500); out.stays = s.state.now && s.state.now.id; out.log = s.state.log; out.grid = window.grid; out.levels = window.levels; out.most = s.state.most; return out;
     }, R);
