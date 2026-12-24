@@ -3,6 +3,8 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-24 · Gpath second questions drafted (b-gpath-0140 to b-gpath-0153).** Wrote 14 standalone draft items (`checked: null`) covering every single-question concept in `gpath` (0 skipped; cog 1/9/4, two `except` negatives). Lint, build, syntax and vault checks pass with zero errors; stage 4 checker batches are prepared in `docs/boards/verify/gpath-second-r1/`.
+
 **2026-12-24 · DP-10b, how a new game of Deep Pocket begins.** A full-screen title, a film of 18 beats (graduation, a letter from a whole town, the ferry, the door, the headlamp), the wreck repaired with exactly $500, and a first day up to the first
 night; stopped at any step it picks up there, and it can be watched again. Ten things to tap in the two first rooms. The browser test found that closing the game in the first night skipped the explanation of a day, that pictures were missing after a reload, and that
 the Closed sign could be off a short screen while the camera moved. Gumwood's staged ending is its own brief now (DP-10d).
