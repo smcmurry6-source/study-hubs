@@ -54,7 +54,7 @@ module.exports = function player({ on = true, music = 1, effects = 1, list } = {
 
   /* ---------- the score ---------- */
   /* what's going on, and the song it's played by: one of its modes, or itself. A song that has no answer to one hears the next */
-  let asked = 0, hold = 0, pending = null, five = null, warm = null, rest = 0, tunes = [], first = null, most = 0, homeBy = 0; const bags = {}, place = {}, log = [], held = new Set(), modes = () => F.songs[song.root].modes || {};
+  let nth = 0, asked = 0, hold = 0, pending = null, five = null, warm = null, rest = 0, tunes = [], first = null, most = 0, homeBy = 0; const bags = {}, place = {}, log = [], held = new Set(), modes = () => F.songs[song.root].modes || {};
   function face() {
     const m = modes(), s = F.songs[song.root]; if (st.home && m.home) return 'home'; if (!st.heat) return st.place && m[st.place] ? st.place : st.mood && m[st.mood] ? st.mood : 'calm';
     return st.last && m.last && !st.asking ? 'last' : st.low && m.low ? 'low' : (st.near || st.last) && s.layers.build && !st.asking ? 'build' : st.streak >= 4 ? 'run' : st.heat > 1 ? 'grumpy' : 'fight';
@@ -117,7 +117,7 @@ module.exports = function player({ on = true, music = 1, effects = 1, list } = {
     if (!live() || !F) return; const t = now();
     if (song && song.of !== songId) { if (songId === 'night' && st.home && modes().home && (song.id === modes().home ? !song.end() || t < song.end() + 1 : t < homeBy)) return; drop(); song.stop(); song = null; }
     if (song && song.end() && t > song.end() + 1.5 && !st.home) { song.stop(); song = null; rest = day(songId) ? t + REST : 0; }
-    if (song || !songId || t < rest) return; const id = day(songId) ? pick(songId) : songId; if (!F.songs[id]) return; if (day(songId)) { bags.was = id; delete place[id]; }
+    if (song || !songId || t < rest) return; const l = F.cycles[songId], id = day(songId) ? pick(songId) : l ? l[nth % l.length] : songId; if (!F.songs[id]) return; if (day(songId)) { bags.was = id; delete place[id]; }
     const s = song = Song(id, id); s.of = songId; if (day(songId)) s.rounds = 2; s.token = 'calm'; const f = face(), own = modes()[f]; if (own) { song = Song(own, id); song.of = songId; } song.token = f; song.mix(); hold = 0; st.home = false; note('begin', t, { song: song.id, face: f });
   }
   /* a change that was on its way isn't any more */
@@ -145,9 +145,9 @@ module.exports = function player({ on = true, music = 1, effects = 1, list } = {
   }
   /* what a fight may want in a hurry is fetched while there's time. The browser keeps it: nothing is held here */
   const early = new Set(); function soon() { const m = modes(), s = F.songs[song.root]; for (const f of [...['low', 'last'].filter(k => m[k]).flatMap(k => Object.entries(F.songs[m[k]].layers).map(([l, q]) => `${m[k]}-${l}-${q[0]}`)), s.layers.build && song.root + '-build', s.five && song.root + '-five']) if (f && F.files[f] && !early.has(f)) { early.add(f); fetch(`${base}${f}.${F.files[f][0]}.mp3`, { cache: 'force-cache' }).catch(() => early.delete(f)); } }
-  /* the last hit is where the music stops: it is the downbeat. What comes after the fanfare begins afresh */
-  function end(won, big) {
-    if (!live() || !F || !song) return; if (!won) { Object.assign(st, calm, { home: true }); hold = 0; homeBy = now() + 6; return react(); } landed(); drop(); const t = now(); if (!st.asking) play('chord'); note('win', t, { song: song.id, from: song.token, bar: 0, reading: st.asking }); song.stop(.05); song = null; rest = t + (big ? 5.4 : 3.6); Object.assign(st, { low: false, near: false, last: false, streak: 0, five: false });
+  /* the last hit is where the music stops: it is the downbeat. kind: it wasn't a hit, it made a friend. What comes after the fanfare begins afresh */
+  function end(won, big, kind) {
+    if (!live() || !F || !song) return; if (!won) { Object.assign(st, calm, { home: true }); hold = 0; homeBy = now() + 6; return react(); } landed(); drop(); const t = now(); if (!kind) play('chord'); note('win', t, { song: song.id, from: song.token, bar: 0, reading: st.asking }); song.stop(.05); song = null; rest = t + (big ? 5.4 : 3.6); Object.assign(st, { low: false, near: false, last: false, streak: 0, five: false });
   }
   function set1(k, v) { if (st[k] === v) return; st[k] = v; react(); }
   /* a quiet loop, the end of its file running into its start. up: how loud, once it's here */
@@ -214,8 +214,8 @@ module.exports = function player({ on = true, music = 1, effects = 1, list } = {
   if (here) { document.addEventListener('visibilitychange', hush); for (const e of TAPS) document.addEventListener(e, wake, true); }
   return {
     here, start, play, duck, set,
-    /* what to play: a song, or a time of day, which has several. The practice's go round with the tunes on its radio */
-    song(id) { if (id === songId) return; songId = id; if (!st.home) Object.assign(st, calm); if (id !== 'night') st.home = false; rest = 0; songNow(); },
+    /* what to play: a song, or a place or a time of day, which has several. turn: whose turn it is there. The practice's go round by themselves, with the tunes on its radio */
+    song(id, turn = 0) { if (id === songId) return; songId = id; nth = turn; if (!st.home) Object.assign(st, calm); if (id !== 'night') st.home = false; rest = 0; songNow(); },
     /* have: the radio's tunes that have been earned. now: one that just was */
     radio(have, now1) { tunes = have; for (const k in bags) if (Array.isArray(bags[k])) bags[k] = []; if (now1 && song && F && day(songId)) { first = now1; drop(); song.stop(1); song = null; rest = now() + 1.5; } },
     /* sky: what can be heard outside there just now, { rain, wind, birds, crickets }, 0 to 1, asked about once a second */

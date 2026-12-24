@@ -59,7 +59,7 @@ module.exports = function acting(page, W, sound) {
     },
     async down(e) { const end = finale(e.foe); gone(e.foe); if (!end) sulk(); await W.foeDies(e.foe, end); },
     async left(e) { gone(e.foe); await W.slipAway(e.foe); },
-    async friend(e) { const end = last(e.foe); page.quiet(); sound.play('friend'); page.shout('A new friend!', 'gold'); gone(e.foe); if (!end) sulk(); await W.befriend(e.foe, end); },
+    async friend(e) { const end = last(e.foe); page.quiet(); if (end) sound.end(true, boss, true); sound.play('friend'); page.shout('A new friend!', 'gold'); gone(e.foe); if (!end) sulk(); await W.befriend(e.foe, end); },
     async blown() { sound.play('throw'); page.popup(W.timPos(2.6), 'The wind took one', 'note'); await W.wait(200); },
     async foe(e) {
       page.quiet(); const f = show.foes[e.foe];

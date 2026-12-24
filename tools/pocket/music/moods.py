@@ -34,21 +34,21 @@ def fights(id, low, k=0, big=False):
     climb = lambda n: [[a, d, p, v * (.35 + .65 * ((a % 8) / 8))] for a, d, p, v in n]      # every two bars it swells, and starts again
     rolls = climb(beat({38: 'o---o---o-o-o-oo'}, 8, .8)); toms = climb(beat({41: 'x.....o.x...o.o.', 36: 'x.......x.....o.'}, 8, .85))
     s['parts']['a'] |= {'rolls1': rolls, 'toms1': toms, 'five1': up(FIVE, 12 + k), 'five2': up(FIVE, k), 'five3': up(FIVE, k)}
-    s['mix'] |= {'rolls1': ('orch', 'build', -9, .1, .6, .2, {}), 'toms1': ('taiko', 'build', -6, -.1, .6, .22, {'keys': {41: 45, 36: 38}}), 'five1': ('glock', 'five', -4, .15, .5, .5, {}), 'five2': ('celesta', 'five', -4, -.15, .6, .45, {}), 'five3': ('trumpet' if big else 'flute', 'five', -4, 0, .4, .4, {'hi': 7000})}
+    s['mix'] |= {'rolls1': ('orch', 'build', -4, .1, .6, .2, {}), 'toms1': ('taiko', 'build', -1, -.1, .6, .22, {'keys': {41: 45, 36: 38}}), 'five1': ('glock', 'five', -4, .15, .5, .5, {}), 'five2': ('celesta', 'five', -4, -.15, .6, .45, {}), 'five3': ('trumpet' if big else 'flute', 'five', -4, 0, .4, .4, {'hi': 7000})}
     s['five'] = {q: b for q in ch for b in [fits(ch[q], k)] if b}
     l = chords(low); beats = [[b * 4 + at, .3, 36, v] for b in range(8) for at, v in ((0, .62), (.5, .36))]
-    song(id + '_low', secs='a', bpm=bpm, key=s['key'], room=room, loud=-4, mono=True, air=-3, parts=lambda _: {
+    song(id + '_low', small=True, secs='a', bpm=bpm, key=s['key'], room=room, loud=-4, mono=True, air=-3, parts=lambda _: {
         'pulse': beats, 'under': joined(bass(l, 36, [(0, 3.9, 'r')], .5)), 'dark': pad(l, 46, 62, 3, .4), 'alone': line('d4:1.5 a4:.5 g4:2 | f4:3 r:1 | r:4 | r:2 f4:1 eb4:1 | d4:1.5 a4:.5 bb4:2 | g4:3 r:1 | r:4 | a3:3 r:1', .5, 8)}, mix={
         'pulse': ('taiko', 'bed', -4, 0, .4, .3, {'keys': {36: 38}, 'hi': 1400}), 'under': ('contrabass', 'bed', -6, 0, .3, .25, {'hi': 1500}), 'dark': ('slowstrings', 'bed', -7, 0, 1, .5, {'lo': 120, 'hi': 3600}), 'alone': ('bassoon' if not big else 'horn', 'tune', -2, -.1, .4, .5, {'hi': 4000}),
     }); m['low'] = id + '_low'
 
 def alone(id, tune, ch, bpm=80):      # one instrument that plays you home
-    c = chords(ch); song(id + '_home', secs='a', bpm=bpm, key=SONGS[id]['key'], room='hall', once=True, loud=-3, mono=True, parts=lambda _: {'harp': tune + soft(arp(c, 48, 67, [0, 2, 1, 2], 1, .4, 2.4), .9) + bass(c, 41, [(0, 3.5, 'r')], .42)}, mix={'harp': ('harp', 'bed', 0, 0, .8, .45, {})}); SONGS[id]['modes']['home'] = id + '_home'
+    c = chords(ch); song(id + '_home', small=True, secs='a', bpm=bpm, key=SONGS[id]['key'], room='hall', once=True, loud=-3, mono=True, parts=lambda _: {'harp': tune + soft(arp(c, 48, 67, [0, 2, 1, 2], 1, .4, 2.4), .9) + bass(c, 41, [(0, 3.5, 'r')], .42)}, mix={'harp': ('harp', 'bed', 0, 0, .8, .45, {})}); SONGS[id]['modes']['home'] = id + '_home'
 
 # ================================================================ on the way down
 def stops(id, fire, snail, stranger):
     """Which section each borrows, and how far the tune moves to sit where the instrument sounds best."""
-    s = SONGS[id]; ch, tunes = PAGES[id]; about = dict(secs='a', bpm=s['bpm'], key=s['key'], swing=s['swing'], mono=True); m = s.setdefault('modes', {})
+    s = SONGS[id]; ch, tunes = PAGES[id]; about = dict(secs='a', bpm=s['bpm'], key=s['key'], swing=s['swing'], mono=True, small=True); m = s.setdefault('modes', {})
     (q, k), (r, j), (t, i) = fire, snail, stranger
     song(id + '_camp', room='parlor', loud=-3, **about, parts=lambda _: {'kalimba': up(tunes[q], k), 'guitar': arp(ch[q], 45, 62, [0, 2, 1, 3], 1, .42, 2.2), 'low': bass(ch[q], 40, [(0, 3, 'r')], .42)}, mix={'kalimba': ('kalimba', 'bed', 0, .1, .6, .4, {}), 'guitar': ('guitar', 'bed', -6, -.2, .7, .3, {}), 'low': ('pizz', 'bed', -8, 0, .3, .2, {})})
     wheeze = comp(ch[r], 55, 69, [(1, .35, 1), (3, .3, .85)], 3, .5)
@@ -86,7 +86,7 @@ fights('boss', 'Dm | Dm | Eb/D | Eb/D | Bbm/Db | Bbm/Db | Gm/D | A7sus4', big=Tr
 def quarter(q):      # the whole band, a step up and a tenth faster: it's played that way, not wound on
     p = {k: up(v, 0 if SONGS['boss']['mix'][k][0] in ('orch', 'taiko') else 2) for k, v in SONGS['boss']['parts'][q].items() if SONGS['boss']['mix'][k][1] in ('bed', 'tune', 'fight', 'spark')}
     return p | {'brass': up(PAGES['boss'][1][q], 2 if q == 'a' else -10), 'cym': [[0, 2, 57, .7], [16, 2, 57, .6]]}
-song('boss_last', secs='ab', bpm=123, key=2, room='pit', air=2, loud=.5, parts=quarter, mix={k: (v[0], 'bed', *v[2:]) for k, v in SONGS['boss']['mix'].items() if v[1] in ('bed', 'tune', 'fight', 'spark')} | {'brass': ('trumpet', 'bed', -5, .2, .4, .34, {'hi': 7500}), 'cym': ('orch', 'bed', -12, 0, .8, .3, {})}); SONGS['boss']['modes']['last'] = 'boss_last'
+song('boss_last', tight=True, secs='ab', bpm=123, key=2, room='pit', air=2, loud=1.5, parts=quarter, mix={k: (v[0], 'bed', *v[2:]) for k, v in SONGS['boss']['mix'].items() if v[1] in ('bed', 'tune', 'fight', 'spark')} | {'brass': ('trumpet', 'bed', -5, .2, .4, .34, {'hi': 7500}), 'cym': ('orch', 'bed', -12, 0, .8, .3, {})}); SONGS['boss']['modes']['last'] = 'boss_last'
 
 # ================================================================ the practice
 TIMES = {t: [t, t + '2', t + '3'] for t in ('morning', 'evening', 'night')}
@@ -105,7 +105,7 @@ scene('story_sad', ('Dm | Bbmaj7 | F/A | Gm | Bbmaj7 | F/A | Gm7 | A7', 'Dm | Dm
 SONGS['story']['modes'] = {'uneasy': 'story_uneasy', 'funny': 'story_funny', 'sad': 'story_sad'}
 
 # ================================================================ the opening: the theme, a scene at a time. Each begins with its picture
-P = {k: chords(v, b) for k, v, b in (('hall', 'F | Bb/F | F | C7sus4 C7 | Dm | Bb | Gm7 | C7', 4), ('mail', 'Dm7 | Dm7 | Bbmaj7 | Bbmaj7 | Am7 | Gm7 | C7sus4 | C7sus4', 4), ('ferry', 'Dm | Am/C | Bbmaj7 | F/A | Gm7 | F/A | Bb | C7sus4', 3), ('door', 'F | F | Bbm/F | F | Dm | G7 | C7sus4 | C7', 4), ('desk', 'Bbmaj7 | C/Bb | Am7 | Dm7 | Gm7 | C7sus4 | F | F', 4))}
+P = {k: chords(v, b) for k, v, b in (('hall', 'F | Bb/F | F | C7sus4 C7 | Dm | Bb | Gm7 | C7', 4), ('mail', 'Dm7 | Dm7 | Bbmaj7 | Bbmaj7 | Am7 | Gm7 | C7sus4 | C7sus4', 4), ('ferry', 'Dm | Am/C | Bbmaj7 | F/A | Gm7 | F/A | Bb | C7sus4', 3), ('door', 'F | F | Bbm/F | F | Dm | G7 | C7sus4 | C7', 4), ('desk', 'Bbmaj7 | C/Bb | Am7 Dm7 | Gm7 C7sus4 | F | F | Bb/F | F', 4))}
 cap = line('c5:.5 f5:.5 g5:1.5! c6:.5! a5:1 | bb5:1 a5:.5 g5:.5 f5:2 | c5:.5 f5:.5 g5:1.5 c6:.5! a5:1 | g5:2 r:2 | d5:.5 f5:.5 a5:1.5 d6:.5! c6:1 | bb5:1 a5:1 g5:1 f5:1 | g5:1.5 a5:.5 bb5:1 d6:1 | c6:3 r:1', .76, 8)
 march = beat({38: 'x..ox.x.x..ox...', 36: 'x.......x.......'}, 8, .5)
 song('opening', secs='a', bpm=92, key=0, room='hall', parts=lambda _: {'trumpet': up(cap, -12), 'violins': soft(cap, .85), 'horns': pad(P['hall'], 50, 65, 3, .6, False), 'tuba': bass(P['hall'], 34, [(0, 1, 'r'), (2, 1, '5')], .62), 'snare': march, 'cym': [[0, 2, 57, .7]], 'timp': bass(P['hall'], 41, [(0, 1, 'r')], .55)}, mix={
@@ -116,8 +116,8 @@ row = line('d5:1 a5:1 g5:1 | e5:2 c5:1 | d5:1 f5:1 a5:1 | c5:2 a4:1 | bb4:1 d5:1
 song('opening_ferry', secs='a', bpm=84, beats=3, key=0, room='hall', mono=True, loud=-2, parts=lambda _: {'squeeze': up(row, -12), 'celesta': soft(up(bars(row, 1, 3, 5, 7, beats=3), 12), .6), 'harp': arp(P['ferry'], 50, 69, [0, 1, 2, 3, 2, 1], .5, .44, 2), 'low': bass(P['ferry'], 38, [(0, 2.8, 'r')], .5), 'strings': pad(P['ferry'], 53, 69, 3, .38)}, mix={'squeeze': ('accordion', 'bed', -1, .1, .5, .35, {'hi': 6000}), 'celesta': ('celesta', 'bed', -9, -.3, .6, .5, {}), 'harp': ('harp', 'bed', -6, -.25, .7, .35, {}), 'low': ('contrabass', 'bed', -6, 0, .3, .25, {}), 'strings': ('slowstrings', 'bed', -8, 0, 1, .5, {'lo': 160})})
 creak = line('c4:.5 f4:.5 g4:1.5! c5:.5 a4:1 | r:2 f4:.5 r:.5 c4:.5 r:.5 | c4:.5 f4:.5 ab4:1.5! db5:.5 bb4:1 | a4:.5 r:.5 f4:.5 r:2.5 | d4:.5 f4:.5 a4:1 r:2 | b4:.5 g4:.5 f4:1 r:2 | g4:.5 bb4:.5 c5:1 bb4:.5 g4:.5 f4:1 | e4:1 r:3', .56, 8)
 song('opening_door', secs='a', bpm=84, key=0, room='parlor', mono=True, loud=-3, parts=lambda _: {'bassoon': up(creak, -12), 'clarinet': bars(creak, 3, 5, 7), 'pizz': bass(P['door'], 41, [(0, .6, 'r'), (2, .5, '5')], .56), 'tick': beat({76: 'o...-...o...-...'}, 8, .34), 'drip': line('r:4 | r:3 c7:1, | r:4 | r:3 f6:.5, a6:.5, | r:4 | r:3 d7:1, | r:4 | r:2 c7:1, g6:1,', .4, 8)}, mix={'bassoon': ('bassoon', 'bed', 0, -.15, .4, .35, {}), 'clarinet': ('clarinet', 'bed', -5, .2, .4, .35, {}), 'pizz': ('pizz', 'bed', -3, 0, .3, .25, {}), 'tick': ('kit', 'bed', -18, .4, .4, .3, {}), 'drip': ('celesta', 'bed', -11, .4, .6, .6, {})})
-lamp = line('d5:1 f5:1 a5:1.5 g5:.5 | g5:2 e5:1 c5:1 | c5:1 e5:1 g5:1.5 a5:.5 | a5:2 f5:1 e5:1 | d5:1 bb4:1 d5:1 f5:1 | g5:3 r:1 | c5:.5 f5:.5 g5:1.5 c6:.5 a5:1 | a5:4', .6, 8)
-song('opening_desk', secs='a', bpm=84, key=0, room='hall', loud=-1, parts=lambda _: {'piano': lamp, 'left': arp(P['desk'], 46, 65, [0, 1, 2, 3, 2, 1, 2, 1], .5, .4, 2.5), 'strings': [[a, d, p, v * (.5 + .5 * a / 32)] for a, d, p, v in pad(P['desk'], 50, 69, 4, .5)], 'low': bass(P['desk'], 41, [(0, 3.8, 'r')], .5), 'glow': bars(up(lamp, 12), 7), 'horn': bars(up(lamp, -12), 7, 8)}, mix={'piano': ('piano', 'bed', 0, 0, .7, .3, {}), 'left': ('piano', 'bed', -8, -.1, .8, .3, {}), 'strings': ('slowstrings', 'bed', -7, 0, 1, .45, {'lo': 160}), 'low': ('contrabass', 'bed', -9, 0, .3, .25, {}), 'glow': ('celesta', 'bed', -7, .3, .6, .5, {}), 'horn': ('horn', 'bed', -8, .3, .5, .45, {})})
+lamp = line('d5:1 f5:1 a5:1.5 g5:.5 | g5:2 e5:1 c5:1 | c5:.5 e5:.5 g5:1 a5:1 f5:1 | bb4:.5 d5:.5 f5:1 g5:2 | c5:.5 f5:.5 g5:1.5 c6:.5 a5:1 | a5:4 | r:2 d5:1 f5:1 | c5:4', .6, 8)      # home on "Well. It's mine.", twelve seconds in
+song('opening_desk', secs='a', bpm=80, key=0, room='hall', loud=-1, parts=lambda _: {'piano': lamp, 'left': arp(P['desk'], 46, 65, [0, 1, 2, 3, 2, 1, 2, 1], .5, .4, 2.5), 'strings': [[a, d, p, v * (.5 + .5 * min(1, a / 16))] for a, d, p, v in pad(P['desk'], 50, 69, 4, .5)], 'low': bass(P['desk'], 41, [(0, 3.8, 'r')], .5), 'glow': bars(up(lamp, 12), 5), 'horn': bars(up(lamp, -12), 5, 6)}, mix={'piano': ('piano', 'bed', 0, 0, .7, .3, {}), 'left': ('piano', 'bed', -8, -.1, .8, .3, {}), 'strings': ('slowstrings', 'bed', -7, 0, 1, .45, {'lo': 160}), 'low': ('contrabass', 'bed', -9, 0, .3, .25, {}), 'glow': ('celesta', 'bed', -7, .3, .6, .5, {}), 'horn': ('horn', 'bed', -8, .3, .5, .45, {})})
 SONGS['opening']['modes'] = {k: 'opening_' + k for k in ('mail', 'ferry', 'door', 'desk')}
 
 # which songs take turns, by the name the game asks for. DAY: the practice's, which rest between songs and take in the radio's tunes
