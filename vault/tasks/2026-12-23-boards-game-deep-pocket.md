@@ -140,5 +140,7 @@ at the first unticked brief, on `claude/boards-hub`.
   night; not on a real phone. The set list, names and prices are the agent's picks.
 - 2026-12-24: **DP-09a done**: six staff, eight regulars, Floss, and keepsakes. Looked at by script, on a phone and a laptop, by day and in the evening; not on a real phone. The staff's prices, who the regulars are drawn as and every line
   they say are the agent's picks.
+- 2026-12-24: **DP-09b done**: the story's outline (sent to Sam), what the town remembers and 71 lines that bring it up, The Harbor Molar, and Gumwood's wrapper, unlit lantern, eleven things to tap and postcard. Looked at by script at
+  phone and laptop sizes; not on a real phone. The outline and every line are the agent's writing.
 
 ## Outcome
