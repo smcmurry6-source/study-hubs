@@ -151,7 +151,8 @@ hub's own checked facts.
 | Post and core | 2 | Set. When a Set instrument lands, this one too, deal 8 to every germ. |
 
 **How they arrive.** Twenty-five are there from the first night. The rest are found one or two at a time by clearing regions,
-meeting staff and filling the almanac, so there is something new to try for the first forty nights or so.
+meeting staff and filling the almanac, so there is something new to try for the first forty nights or so. *As built (DP-10a): 23 come one for each night cleared (`FOUND` in
+`data/lessons.js`), and the other twelve from milestones (`data/milestones.js`).*
 
 ## Charms: forty
 

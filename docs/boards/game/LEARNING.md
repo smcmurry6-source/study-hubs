@@ -74,7 +74,7 @@ Questions are the hub's daily plan (`shPlan`) wearing a costume. For each night'
   nothing.
 - An answer locked in faster than it can be read is recorded, but doesn't Charge. The hub's own two-second rule for XP holds.
 - **"I'm sure" is saved** with the answer on the device, and feeds one page: "When you say you're sure, you're right 84% of the
-  time." Knowing that before exam day is worth more than most facts.
+  time." Knowing that before exam day is worth more than most facts. (Built in DP-10a: the almanac's "How sure?", CLINIC.md.)
 - Explanations are always shown, always scroll, and never auto-advance. A confident miss opens the full explanation, the cue
   and the link to the notes.
 

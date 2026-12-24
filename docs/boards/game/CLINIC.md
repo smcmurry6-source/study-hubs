@@ -203,3 +203,13 @@ Fixed choices only.
   on the boards hub's own shelf, and a collection for Timmy and Timmy's place that only boards progress earns: [REWARDS.md](REWARDS.md).
 - **Coming back after a break:** everyone is pleased to see you, the paths are swept, and the first night is a gentle one on
   what you're most likely to have forgotten.
+
+**As built** (DP-10a, 2026-12-24), one sheet with three sides, opened from "Notice board" at the practice from the third night on, or by tapping the board out in front (`ui/board.js`, `rules/goals.js`):
+
+- **Jobs:** 22 kinds (`data/jobs.js`), three up at once: one for the night, one for the day, one that's either. They pay $40 to $90, stay up until they're done, and one can be swapped a day. One that's done waits to be collected, and the button
+  at the practice has the count. Nothing is offered that hasn't been explained yet or can't be done.
+- **Milestones:** twenty shelves of three (`data/milestones.js`). Sixteen give a keepsake, copper, then silver, then gold, to put up in the practice; four give an instrument each time, twelve in all, found nowhere else (one you
+  already had pays $100). What a night finished is on the pay sheet. One that needs a region that isn't built says which. The third of "boards" waits for the weekly challenge (DP-19).
+- **The almanac:** germs (with one true line each from a checked record, `data/almanac.js`), instruments, charms, the hub's ideas (each question's own cue, only once it's been answered), how sure, stories and wrappers.
+- **"When you say you're sure"** counts this game's answers, shows nothing under twenty of either kind, and gives one line of advice. By subject, it's counted on the device alone (`boards-pocket-v1:sure`), since the save has no room for it.
+- **The first night back** after a week or more: germs at 80% of their health, a charm to start with, no mood, Depth or double patient, nine questions in ten from the ones that are due, and nothing new. It never says how long it was.

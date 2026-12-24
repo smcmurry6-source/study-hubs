@@ -78,7 +78,7 @@ and is the same origin:
 
 ## Saves
 
-*Built in DP-03: `src/boards/pocket/save.js`, whose header has the shape.* One save for each player, at most 31 KB as the server writes it out (it takes none over 32; it was 24 KB until DP-09). *Version 3 since DP-10: where a thing stands is a short line in `put`, not `last`. The largest there can be, eight regions, every decoration bought and placed, every friend and Depth and the longest night, is 28,518 of 31,744 bytes; `game-save.test.js` prints it*: progress, clinic layout, collection, friendships, settings, and the night in progress.
+*Built in DP-03: `src/boards/pocket/save.js`, whose header has the shape.* One save for each player, at most 31 KB as the server writes it out (it takes none over 32; it was 24 KB until DP-09). *Version 4 since DP-10a: `met` holds which germs were cured and which charms carried, a bit each, in the order of their data files. The largest there can be is 30,179 bytes now.* *Version 3 since DP-10: where a thing stands is a short line in `put`, not `last`. The largest there can be, eight regions, every decoration bought and placed, every friend and Depth and the longest night, was 28,518 of 31,744 bytes then; `game-save.test.js` prints it*: progress, clinic layout, collection, friendships, settings, and the night in progress.
 
 - **On the device** after every action. **On the server** at the end of each stop, after buying or building, and when
   the page is hidden, at most once every 20 seconds, never during a quiet spell (`shDb.busy()`).
@@ -113,7 +113,7 @@ suite is `tools/release/game.js`, and `rls.js` checks what is closed).
 
 | | Limit |
 |---|---|
-| Code and words, gzipped | 180 KB, loaded when the game opens. *About 178 used at DP-10, with comments left out of the built file (`bare()` in `tools/boards/bundle.cjs`).* A second script, `more.js`, has 60 KB of its own (11 used) and comes once the game is open: it takes shared modules from the first (`BoardsPocketParts`) |
+| Code and words, gzipped | 180 KB, loaded when the game opens. *About 178 used at DP-10a, with comments left out of the built file (`bare()` in `tools/boards/bundle.cjs`).* A second script, `more.js`, has 60 KB of its own (27 used) and comes once the game is open: it takes shared modules from the first (`BoardsPocketParts`) |
 | First open to playable, on a phone on 4G | 4 seconds, with a drawn loading scene |
 | Added to the hub's own first load | 0 |
 | A region's art / the one song of its two that a night plays | 700 KB / 1.6 MB, and up to 0.5 MB more for the parts that react, fetched when needed |

@@ -167,6 +167,8 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
 
   **What Timmy takes down** (DP-10, 2026-12-24): a kit, a befriended germ and a Depth, chosen on tonight's sheet (`ui/pack.js`), worn in the world (`world/wear.js`), with each mood's air (`world/weather.js`). These are in the second script,
   `more.js`, which is fetched once the game is open: `pocket.js` is nearly at its 180 KB, so new game code goes there.
+  **What you look back on** (DP-10a, 2026-12-24): the notice board's jobs, the sixty milestones and the almanac are one sheet (`ui/board.js`), and `rules/goals.js` works all of it out from the save. A shelf's id and numbers, a job's id and the order of the germs
+  and charms are in people's saves: never change them.
 
   **By day** (DP-07, 2026-12-23) the hub's cases are the patients: two a day in the waiting room, nothing said until the last question, then Rounds with the box beside it. All of a
   visit's answers are recorded and paid after its last question, in one change to the save, and the hub's own Cases set shows it as done.
