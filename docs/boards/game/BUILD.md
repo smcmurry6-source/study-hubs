@@ -143,18 +143,26 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   A sheet that lives there opens through `soon()` in `main.js`, which waits for the script or says it won't open. **The save's very largest is 30,179 of 31,744 bytes** (version 4), and the test stops at 31,109: a new thing to
   keep has to be small. OPENING.md wants the opening watched again from the almanac: its Stories page (`ui/board.js` `LEAF.stories`) is the place. **A new region** adds five facts to `data/almanac.js`, each from a checked record, and its wrapper; its
   milestones open by themselves. `game-goals.test.js` fails until it has. Milestones: 49 of the 60 can be reached today, and each of the other 11 names what it waits for.
-- [ ] **DP-10b The opening.** Everything in [OPENING.md](OPENING.md): the full-screen title with New game and Continue, the cutscene (graduation, the
+- [x] **DP-10b The opening.** Everything in [OPENING.md](OPENING.md): the full-screen title with New game and Continue, the cutscene (graduation, the
   letter, the ferry, the door, the headlamp), the wreck and the repairs that take Timmy's last dollar, the tutorial played in the practice, then the first night. It comes here because it shows
   the practice, its people and its days, which have to exist first. Send Sam the script and a picture of each scene as soon as they exist, and go on
   building; the ▲ below is where Sam plays it.
   *Done when:* a new player goes title, cutscene, practice, tutorial, first night, and a returning one always lands in the practice; it can be
   skipped, stopped at any step and picked up, and watched again; it works with motion reduced, by keyboard, at 320 px and in
   landscape, with sound and without; the limits in OPENING.md are measured; Sam has a recording of it.
+  *Done 2026-12-24. For the next session:* "As built" in [OPENING.md](OPENING.md) has how it works. It is the game's third script, `open.js` (24 KB allowed, 18 used), fetched before the title. The film plays the `theme` and `night` songs as they are:
+  **an arrangement of the theme to its five scenes is DP-10c's**, one line in `show()` of `ui/opening.js` to switch on. `game-play.js` gets past the title by itself; a test that wants it sets `window.keepTitle`.
+  *Lore placed:* the unopened letter (one more in the post behind the door), A.L. in the headlamp's band, the clock at ten past four, the cat who was there first, and "our dentist locked his door one winter". Running jokes begun: the door handle, Juno's tooth. Ten things to tap in the two
+  first rooms (`practice` in `data/notice.js`: chair, sink, poster, window, stool, bell, pens, hearth, bookshelf, plant). No postcard or callbacks of its own. *Not placed:* Rosa's drawer and the fur on the soup bowl (on the list for DP-10d).
 - [ ] **DP-10c Music that listens.** "Fresh, and listening to you" in [ART_AND_SOUND.md](ART_AND_SOUND.md): the cycling, the new reactions in `sound/player.js`, a second song for
   Gumwood, two more for each time of day in the practice, the ten short radio tunes a finished set of decorations earns (DP-09), and the reacting parts of Gumwood's, the boss's and the practice's songs. It comes before Sam's week so that Sam hears it
   before seven regions copy it. Ask Sam first what's good and bad about the six songs there are, if that hasn't been answered; don't write more in a style Sam doesn't like.
   *Done when:* a scripted night goes through every row of the table and a log shows each change landing on a bar, none while a question or explanation is up; the memory
   and download limits hold; Sam has a two-minute recording that walks through the reactions, each named.
+- [ ] **DP-10d Gumwood's staged ending.** Split from DP-10b, which had the opening to fill it. "One staged moment at the end of each region's story" in [LORE.md](LORE.md): after Marlo's third night, the real characters, light and camera, in Gumwood's own art and
+  the practice's, no new sheet. The film's player (`world/film.js`: sets, cues and a camera) is what to build it on; it is in `open.js`, so either that script is fetched for it or the player moves to `more.js`. With it, the two bits of lore DP-10b left:
+  Rosa puts the unopened letter in her drawer, and there is fur on the soup bowl.
+  *Done when:* it plays once after the third night, can be skipped and seen again from the almanac's Stories page, works with motion reduced, by keyboard and at 320 px, and Sam has a recording. It's the pattern for the other seven, so say how in ART_AND_SOUND.md's recipe.
 - [ ] **▲ Sam plays a week,** from New game: the opening, the clinic, days, helpers, two kits. From here the game is whole, with one region.
 
 ## Part 3: the world

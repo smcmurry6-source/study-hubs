@@ -106,5 +106,6 @@ thread closes, and that they wanted to go on reading.
 - **The Harbor Molar** lies on the waiting room's low table (tap it, or "Read The Harbor Molar" under the sofa's list). A new issue after every night and every day; opened again, it's the same one. Six stories run in its small ads, a
   part every third night. Words: `data/molar.js`; an issue: `rules/molar.js`.
 - **Things to notice** are buttons nobody can see over the picture, on a night's quiet stops (`data/notice.js`, places in the burrow's own units). Look at them with `node tools/pocket/look.js <dir> story`, which marks each one.
+- **In the practice** (DP-10b), `practice` in the same file has five for each of the two first rooms, by tap or by key. The other twelve rooms have none yet.
 - **The wrapper** is `WRAPS` in `ui/notice.js`, one a region: a word, a place, and when. **The postcard** is `postcard()` in `main.js` and `world/burrow.js`; a tap cuts it short.
 - All these words are fetched (`game/talk.json`), and what prints them is a second script (`game/more.js`). If either doesn't come, the game goes on without it.

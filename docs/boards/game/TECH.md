@@ -43,6 +43,8 @@ tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, player.js (m
 - **The lawn is flat and exact** (`show: 2`): a sheet's depth has too few steps for a picture that wide, so the shader works the ground's out from its material (lawn, street, water), and it sits 9
   units back so floors, feet and puddles are always over it. A new ground material needs a line there.
 - **The sun's shadows** are found in the picture, pixel by pixel (`uSun`): what isn't on the screen throws none.
+- **Three scripts:** `pocket.js` (180 KB at most), `more.js` (60) and, before the title, `open.js` (24): the title and the opening ([OPENING.md](OPENING.md), "As built"). `tools/build-boards.js` fails over a limit.
+- **Things to notice** (`data/notice.js`, `ui/notice.js`) are in the practice too, since DP-10b: places in a room's own units, asked after people and before rooms when the picture is tapped, with a button each for a keyboard.
 - **Data is data.** A new instrument, germ, charm, encounter or room is an entry in `data/`, checked by a schema test, and only
   something truly new needs code. Every entry names its picture and sound; the test fails on a missing one.
 - **Everything playable is HTML** (buttons, cards, text), with the canvas behind it as scenery. Keyboard and screen readers get

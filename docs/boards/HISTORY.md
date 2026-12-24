@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-24 · DP-10b, how a new game of Deep Pocket begins.** A full-screen title, a film of 18 beats (graduation, a letter from a whole town, the ferry, the door, the headlamp), the wreck repaired with exactly $500, and a first day up to the first
+night; stopped at any step it picks up there, and it can be watched again. Ten things to tap in the two first rooms. The browser test found that closing the game in the first night skipped the explanation of a day, that pictures were missing after a reload, and that
+the Closed sign could be off a short screen while the camera moved. Gumwood's staged ending is its own brief now (DP-10d).
+
 **2026-12-24 · DP-10a, what you look back on in Deep Pocket.** A notice board at the practice: three small jobs with no time limit, sixty milestones with keepsakes and twelve instruments, and an almanac with a page for how often "I'm sure" was right. Coming
 back after a week starts with a gentle night. The browser test found that a double tap on Collect also swapped the job that had just gone up, and the new `game-goals.test.js` that a board the game couldn't read stopped it. The Library, Build and
 the catalog moved to `more.js` to make room.

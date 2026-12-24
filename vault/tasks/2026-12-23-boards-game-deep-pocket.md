@@ -70,7 +70,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Sam heard no sound on the play link at first, and does now (2026-12-23), after the update that says to turn silent mode off and asks again after an old mute. Which of the two
       it was isn't known
 - [ ] The two instrument libraries (FluidR3 GM, MuseScore General, both MIT) credited on the About page (DP-22; the names are in `tools/pocket/music/README.md`)
-- [ ] The game begins with the opening and at the practice, for a new player and a returning one ([OPENING.md](../../docs/boards/game/OPENING.md), DP-10b; Sam, 2026-12-23)
+- [x] The game begins with the opening and at the practice, for a new player and a returning one ([OPENING.md](../../docs/boards/game/OPENING.md), DP-10b, 2026-12-24; Sam, 2026-12-23)
 - [x] The practice is in the real world's season, all year (DP-08; Sam, 2026-12-23)
 - [x] The other nine rooms, three levels and what each room does (DP-08b, 2026-12-23)
 - [x] Placing and moving things on a grid, the thank-yous on it, and the seasons' own sounds outside (DP-08c, 2026-12-24)
@@ -81,7 +81,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] The almanac, the notice board, the milestones and "When you say you're sure", and a gentle first night after a break (DP-10a, 2026-12-24)
 - [ ] The almanac has no pages yet for people, letters or songs, which [WORLD.md](../../docs/boards/game/WORLD.md) lists: songs with DP-10c, the rest by DP-18
 - [ ] The third "boards" milestone needs the weekly challenge to be counted (DP-19)
-- [ ] `pocket.js` itself has about 1.8 KB left of its 180, after three sheets moved out in DP-10a: DP-10b's opening has to go in `more.js` or a script of its own, and it runs before `more.js` is fetched today
+- [x] The opening is a script of its own, `open.js` (DP-10b, 2026-12-24), since `pocket.js` is nearly at its 180 KB: new code goes in `more.js`
 - [ ] All six staff add 11.3 points to the win rate at 60% right, and with every room finished 23.7: look again in DP-20 ([RULES.md](../../docs/boards/game/RULES.md))
 - [ ] The ten radio tunes for finished sets of decorations (DP-10c)
 - [ ] Someone listens to the rain, wind, birds and crickets: they were measured, not heard
@@ -94,10 +94,13 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] The lore, threads, callbacks and small details of [LORE.md](../../docs/boards/game/LORE.md) (DP-09b, every region, paid off in DP-18; Sam, 2026-12-23)
 - [ ] More than one song a place, cycling, and music that reacts to the game ([ART_AND_SOUND.md](../../docs/boards/game/ART_AND_SOUND.md), DP-10c, then each region; Sam, 2026-12-23)
 - [x] Pan and zoom at the practice, in and out, with buttons to show it's there (Sam, 2026-12-23)
-- [ ] The practice starts as a boarded-up wreck, repaired with Timmy's last dollar, and only its two starting rooms are; the rest is lawn, with no markers (Sam, 2026-12-23): both drawn in DP-08b, the wreck in layers; DP-10b plays it
+- [x] The practice starts as a boarded-up wreck, repaired with Timmy's last dollar, and only its two starting rooms are; the rest is lawn, with no markers (Sam, 2026-12-23): both drawn in DP-08b, the wreck in layers; DP-10b plays it (2026-12-24)
 
-- [ ] Gumwood's staged ending, with the real characters and the camera moving ([LORE.md](../../docs/boards/game/LORE.md), "One staged moment"): not in DP-09b's brief; DP-10b builds the scenes it needs, so it goes with that one
-- [ ] The practice's own things to tap, five a room (LORE.md): DP-10b, the way `data/notice.js` does Gumwood's
+- [ ] Gumwood's staged ending, with the real characters and the camera moving ([LORE.md](../../docs/boards/game/LORE.md), "One staged moment"): its own brief since 2026-12-24, DP-10d, with Rosa's drawer and the fur on the soup bowl
+- [x] Five things to tap in each of the two first rooms (LORE.md; DP-10b, 2026-12-24)
+- [ ] Five in each of the other twelve rooms: `practice` in `data/notice.js`, by DP-18
+- [ ] The opening's theme arranged to its five scenes ([OPENING.md](../../docs/boards/game/OPENING.md)): DP-10c. Until then it plays the two songs there are
+- [ ] The secondhand chair's tape and the buckets in the corners (OPENING.md) aren't drawn: with DP-20's look at everything
 - [x] The almanac's page of eight gaps for the wrappers' words (DP-10a, 2026-12-24); Gumwood's is saved as `wrap:gumwood`
 - [x] Room in the save: its very largest is 30,179 of 31,744 bytes at DP-10a, and the test stops at 31,109 (2026-12-24)
 - [ ] Sam's word on the story's outline ([OUTLINE.md](../../docs/boards/game/OUTLINE.md), sent 2026-12-24): nothing waits for it
@@ -151,5 +154,7 @@ at the first unticked brief, on `claude/boards-hub`.
   The almanac, notice board, milestones and "When you say you're sure" were split off as DP-10a, next. Looked at by script at four screen sizes; not on a real phone. The hats and the friends' lines are the agent's picks.
 - 2026-12-24: **DP-10a done**: the notice board, sixty milestones (49 can be reached today), the almanac, "When you say you're sure" and the gentle first night back. The save is version 4. Looked at by script at four screen
   sizes; not on a real phone. The jobs, the keepsakes and every line are the agent's picks.
+- 2026-12-24: **DP-10b done**: the title, the film, the repairs, the first day and ten things to tap in the first two rooms. Measured on a slowed computer, looked at by script at four sizes; not on a real phone, and nobody has listened to it with its sound. Gumwood's staged ending
+  was split off as DP-10d, before Sam's week.
 
 ## Outcome

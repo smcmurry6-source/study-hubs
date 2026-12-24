@@ -91,3 +91,18 @@ questions are real ones, recorded like any other.
 - Tap New game to the practice: under 5 seconds on a mid-range phone if skipped. To the first question: under 4 minutes if watched, and
   under 90 seconds with the cutscene skipped, repairs included.
 - No graduation details from any real school, and nobody real in the crowd.
+
+## As built (DP-10b, 2026-12-24)
+
+- **Where it is.** `ui/opening.js` (the title, the film's words, the first day), `world/film.js` (its pictures, camera and cues), `data/opening.js` (the words, a beat to a line) and `data/firstday.js` (each step, the repairs). Together they are `open.js`,
+  the game's third script. `main.js` asks `intro.at(phase)` before every change of phase, and the opening takes it from there or doesn't.
+- **Where somebody is** is one number in the save, `best.open`, that only grows, so two devices agree: the top of `ui/opening.js` lists it. The film is picked up at the start of the scene, the first day at the same step, repairs included.
+- **The film** is 18 beats in five scenes: 77 words, about 73 seconds untouched. Each beat has a still for reduced motion and is read out for a screen reader. Skip shows the last picture first. If its pictures can't be fetched it's passed over.
+- **The $500 isn't the save's.** The jar is worked out from which repairs are done; Marlo's visit pays the first real dollars: $85 if right, $20 if not.
+- **Marlo's question** is one of three easy ones about a sore lower tooth (`ASKS`), recorded like any other; after those, any short easy one in Gumwood's units.
+- **"I know how this works"** is under every step to the evening. "Look around first" at the headlamp goes to the practice. The three choices of a day are explained after the first night, even if the game was closed in it.
+- **New game over an old practice** asks first, marks the new save as newer (`born`), and leaves every answer. An older practice goes home, and can watch the opening from the title or the almanac's Stories page.
+- **Measured** at 390 px on a CPU slowed four times and 8 Mbps, by script: New game to the practice, skipped, 2.5 seconds (limit 5); to the first question, skipped, 73 seconds (limit 90), and watched, 144 (limit 240); new pictures, 133 KB (limit 400). The title itself is there
+  about 4 seconds after a cold start. Not tried on a real phone.
+- **Not as planned:** the patched chair has no tape on it, there are no buckets in the corners, and "Power and water" changes little to look at by day. The theme isn't arranged to the scenes yet (DP-10c). The large moving picture on Home is DP-22's.
+- **To look at it:** `node tools/pocket/look.js <dir> opening`. Its test: `game-play.js --only opening`, which closes and reopens the page at every step.
