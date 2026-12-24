@@ -10,7 +10,7 @@ module.exports = function burrow(w) {
   const T = { home: -60, x: -60, y: 0, z: 16, set: 'idle', f: 0, fps: 8, loop: true, sx: 1, sy: 1, rot: 0, flash: 0, trail: [], shield: 0, shieldTo: 0, blink: 2 }, G = [], AS = {};
   /* where they stand, by how many: k how big Gingi is there (the others come in one size), z how near, d how far down the ground that puts them */
   const BIG = { k: 1, z: 16, d: 0 }, NEAR = { k: .6, z: 74, d: 9 }, FAR = { k: .6, z: 6, d: 0 };
-  const SPOTS = { one: [{ x: 56, ...BIG }], two: [{ x: 22, ...NEAR }, { x: 86, ...FAR }], three: [{ x: 8, ...NEAR }, { x: 58, ...FAR }, { x: 108, ...NEAR }], pair: [{ x: 44, ...BIG }, { x: 110, ...NEAR }], raft: [{ x: 60, ...BIG, d: -6 }, { x: 8, ...NEAR, d: 2 }, { x: 112, ...NEAR, d: 2 }], four: [{ x: 2, ...NEAR }, { x: 42, ...FAR }, { x: 82, ...NEAR }, { x: 122, ...FAR }] };
+  const SPOTS = { one: [{ x: 56, ...BIG }], two: [{ x: 22, ...NEAR }, { x: 86, ...FAR }], three: [{ x: 8, ...NEAR }, { x: 58, ...FAR }, { x: 108, ...NEAR }], pair: [{ x: 44, ...BIG }, { x: 110, ...NEAR }], raft: [{ x: 60, ...BIG, d: -6 }, { x: 8, ...NEAR, d: 2 }, { x: 112, ...NEAR, d: 2 }, { x: 156, ...FAR }], four: [{ x: 2, ...NEAR }, { x: 42, ...FAR }, { x: 82, ...NEAR }, { x: 122, ...FAR }] };
   const germ = (id, at) => { const L = LOOK.of(id), k = L.sheet ? L.k : at.k; return { id, L, home: at.x, x: at.x, y: 0, z: at.z, d: at.d, floor: at.d, k, w: L.sheet ? L.w : k, map: L.map || null, set: 'idle', f: 0, fps: 8, loop: true, sx: 1, sy: 1, rot: 0, flash: 0, rage: false, numb: 0, dose: 0, plates: 0, kick: [], on: true, baby: false, sulky: false, blink: rand(1, 4) }; };
   const on = () => G.filter(g => g.on && !g.baby);
   const ROCKS = [[46, 46, 30, 1], [-34, 72, 10, 3], [38, 14, 42, 2], [30, 66, 26, 4], [-50, 12, 36, 0], [54, 28, 24, 3], [-14, 8, 48, 1], [14, 10, 48, 4]];
@@ -214,7 +214,7 @@ module.exports = function burrow(w) {
     // Timmy
     const tf = T.set === 'idle' && T.blink < 0 ? ['blink', 0] : [T.set, T.f | 0], an = AN[tf[0]]; T.trail.unshift([T.x, T.y]); T.trail.length = 7;
     if (T.ghost && !calm) for (const i of [2, 4, 6]) if (T.trail[i]) w.E.fx(1, X(T.trail[i][0]), Y(T.trail[i][1] + 30), 0, 26, 32, 0, 0, C.mint[1], .5 - i * .06, true);
-    w.E.spr(an[0], an[1] + Math.min(an[2] - 1, tf[1]), X(T.x + (T.drill ? rand(-1, 1) : 0)), Y(T.y - 3), T.z, { sx: T.sx, sy: T.sy, flash: T.flash * .85, bias: .07 }); w.E.shadow(X(T.x), Y(-3) + 2, 16, Math.max(8, 25 - T.y * .2));
+    const now = Math.min(an[2] - 1, tf[1]); w.E.spr(an[0], an[1] + now, X(T.x + (T.drill ? rand(-1, 1) : 0)), Y(T.y - 3), T.z, { sx: T.sx, sy: T.sy, flash: T.flash * .85, bias: .07, map: w.fit && w.fit.map }); if (w.fit) w.fit.draw(X, Y, T, tf[0], now); w.E.shadow(X(T.x), Y(-3) + 2, 16, Math.max(8, 25 - T.y * .2));
     if (T.shield > .05) { const k = T.shield, s = 34 + Math.sin(w.time * 4); w.E.fx(3, X(T.x + 8), Y(T.y + 31), 92, s * k, s * k * 1.08, 0, .55, C.mint[1], .8, true); w.E.fx(1, X(T.x + 8), Y(T.y + 31), 92, 42 * k, 44 * k, 0, 0, C.mint[2], .2, true); w.E.light(X(T.x + 24), Y(34), 70, 80, .25 * k, C.teal, 0); }
     if (prop) {
       const [lx, ly] = prop.light, fire = prop.who === 'camp'; prop.t += dt; w.E.spr(prop.who, (prop.t * (fire ? 9 : 4) | 0) % 4, X(prop.x), Y(prop.hop - 3), 12, { bias: .06 }); w.E.shadow(X(prop.x), Y(-3) + 2, 10, prop.w || 20);
@@ -233,7 +233,7 @@ module.exports = function burrow(w) {
     if (T.set === 'nap' && Math.random() < dt * 1.6) bit({ k: 0, x: T.x + 20, y: 34, vx: 6, vy: 14, s: 1.4, life: 1.6, c: C.snow[1], z: 90 });
     for (const m of MOTES) { const a = .5 + .5 * Math.sin(w.time * 1.7 + m.p), x = ((m.x + w.time * m.v + 300) % 600) - 300, y = m.y + Math.sin(w.time * .6 + m.p) * 9; w.E.fx(0, X(x, m.z), Y(y, m.z), m.z > 1 ? 120 : -60, .5, .5, 0, 0, m.w ? C.gold : [.95, .78, .8], a * (m.w ? .95 : .5), true); if (m.w) w.E.fx(1, X(x, m.z), Y(y, m.z), m.z > 1 ? 120 : -60, 7, 7, 0, 0, C.gold, a * .5, true); }
     drawBits(b => X(b.x), b => Y(b.y));
-    return { up: [0, .98, .2], amb: [.19 + well * .07, .12, 0, 0], moon: [.35, .72, -.6, .24 + well * .1], moonC: [.55, .85, 1.45, 1], fog: [-60, 520, .74, 0], fogC: [...(mad ? [.36, .13, .22] : [lerp(.25, .5, well), lerp(.17, .34, well), lerp(.38, .46, well)]), 1], bg0: [.13, .055, .16], bg1: [.12, .05, .15], ray: [.15 + well * .12, X(-60, .6), w.E.vh - Y(40), w.E.vh - Y(210)], warm: [1 + well * .06, 1 + well * .05, 1], vig: .5 - well * .2, bloom: .62 };
+    const e = { up: [0, .98, .2], amb: [.19 + well * .07, .12, 0, 0], moon: [.35, .72, -.6, .24 + well * .1], moonC: [.55, .85, 1.45, 1], fog: [-60, 520, .74, 0], fogC: [...(mad ? [.36, .13, .22] : [lerp(.25, .5, well), lerp(.17, .34, well), lerp(.38, .46, well)]), 1], bg0: [.13, .055, .16], bg1: [.12, .05, .15], ray: [.15 + well * .12, X(-60, .6), w.E.vh - Y(40), w.E.vh - Y(210)], warm: [1 + well * .06, 1 + well * .05, 1], vig: .5 - well * .2, bloom: .62 }; return w.air ? w.air(e, { X, Y, dt, fl }) : e;
   }
   /* the sprite sets each pose is drawn from, once the sheets are in */
   function dress() {

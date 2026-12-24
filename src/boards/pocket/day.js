@@ -2,7 +2,7 @@
    save, the page (ui/day.js) and the practice (world/clinic.js) in step with them. main.js hands it what it has: g is
      { engine, page, save, sync, sound, world(), context(), record(q, pick, sure), phase(), to(phase), lesson(id), home(), things(): what stands about, drawn again } */
 'use strict';
-const cases = require('./learn/cases.js'), { person } = require('./data/people.js'), THINGS = require('./data/things.js'), sheets = require('./ui/day.js');
+const cases = require('./learn/cases.js'), { person } = require('./data/people.js'), { friends } = require('./rules/memory.js'), THINGS = require('./data/things.js'), sheets = require('./ui/day.js');
 const MOOD = { sore: 0, sorely: 1, calm: 2, glad: 3, gladly: 4 };      // the frames of `patients` in tools/pocket/bake/frames.js
 module.exports = function days(g) {
   const { engine, page, save, sync, sound } = g; let ctx = null, d = null, v = null, now = null, people = new Map();
@@ -18,7 +18,7 @@ module.exports = function days(g) {
   const face = p => mood => { const W = g.world(), s = W.here('people') && W.sprite('patients'); return s ? W.still('patients', s.a[p.build][0] + MOOD[mood], { map: p.map, tag: ':' + p.map.map(m => m[1]).join('.'), amb: .36 }) : ''; };
   const card = (p, c) => ({ name: p.name, face: face(p), about: c ? String(c.box[0][1]) : '' }), small = (id, p) => ({ id, n: p.child ? p.sex === 'm' ? 'kid0' : 'kid1' : p.sex === 'm' ? 'folk0' : 'folk1', look: p.look });
   /* for world/clinic.js: who is where */
-  const floor = () => ({ waiting: waiting().map(c => small(c.id, people.get(c.id))), chair: v ? small(v.case, people.get(v.case)) : null, friends: Object.keys(save.data.best).filter(k => k.startsWith('friend:')).sort((a, b) => save.far(b) - save.far(a)).map(k => k.slice(7)) });
+  const floor = () => ({ waiting: waiting().map(c => small(c.id, people.get(c.id))), chair: v ? small(v.case, people.get(v.case)) : null, friends: friends(save), nap: save.eve && save.eve.pal });      // nap: who came along last night, asleep on Floss
   /* for the practice's sheet (ui/screens.js): the one in the chair first. null: this hub has no cases */
   function list() {
     if (!ctx.cases.length) return null; const next = v && cases.next(v, ctx), on = v && people.get(v.case);

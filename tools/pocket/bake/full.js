@@ -15,6 +15,10 @@ J.plates={name:'plates',src:['plates.glsl'],w:44,h:36,ox:22,oy:18,yaw:.3,pitch:.
 const own=(name,file,size,w,h,ox,oy,o={})=>{J[name]={name,src:['eyes.glsl',file+'.glsl',...(file==='germ'?[]:['size.glsl'])],def:(size?`#define SIZE ${size}\n`:'')+(o.def||''),w,h,ox,oy,yaw:o.yaw||.42,pitch:.2,neps:o.neps||.6,aos:o.aos||.55,...flat(F[name])}};
 own('trep','trep',.84,124,116,70,106);own('fuso','fuso',.84,140,120,72,108);own('calculus','calculus',0,212,156,112,134);own('king','germ',0,200,150,102,126,{def:'#define KING',neps:.7,aos:.7});own('tanny','tanny',.82,124,90,70,80);
 const baby=(name,file,size,o={})=>own(name,file,size,60,50,30,42,{yaw:-.5,neps:.5,aos:.25,...o});baby('trepling','trep',.34);baby('fusling','fuso',.34);baby('pebble','calculus',.26);baby('kinglet','germ',0,{def:'#define KING\n#define BABY'});baby('tanling','tanny',.34);
+/* who comes along with Timmy, one a small germ (a new region adds its three), and what each kit puts on his head: they turn and tip with him, so they're seen from where he is */
+const pal=(name,file,def)=>{J[name]={name,src:['eyes.glsl',file+'.glsl',...(file==='germ'?[]:['size.glsl'])],def,w:48,h:44,ox:24,oy:36,yaw:-.5,pitch:.2,neps:.4,aos:.2,frames:F[name]}};
+pal('palG','germ','#define BABY\n#define BABYK .185');pal('palT','trep','#define SIZE .25');pal('palF','fuso','#define SIZE .25');
+J.hats={name:'hats',src:['hats.glsl'],w:52,h:44,ox:26,oy:32,yaw:-.5,pitch:.2,neps:.5,aos:.35,frames:F.hats};
 J.pool={name:'pool',src:['raft.glsl'],def:'#define POOL',w:270,h:80,ox:135,oy:26,yaw:0,pitch:.2,near:260,frames:F.raft};
 J.raft={name:'raft',src:['raft.glsl'],w:240,h:150,ox:110,oy:128,yaw:0,pitch:.2,near:260,frames:F.raft};
 const e=(name,def,o)=>({name,def:'#define '+def,src:['env.glsl'],pitch:.2,near:260,step:.75,frames:[[0]],z0:-200,z1:120,...o});

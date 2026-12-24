@@ -75,7 +75,7 @@ nearly every night at first, and about 130 days of steady play to finish. Rooms 
 - **The Build sheet** lists what you haven't bought, then "Make one better", then what's finished. A tap on a room or a plot opens it at that room. Buying shows it going up, or a shorter build
   for a room made better.
 - **What changed from the plan:** the Surgery suite works on tough germs' charms, since a boss ends the night and its charm would be no use. The Garden's third level gives three offers. The
-  Terrarium only houses germs who made friends until helpers exist (DP-10). The two starting rooms' levels got prices and jobs of their own.
+  Terrarium only houses germs who made friends until helpers exist (DP-10: they live in it, best friends first, and each night there counts as one together). The two starting rooms' levels got prices and jobs of their own.
 - **The Library** is the hub's own notes, a section at a time, with the units tonight's region asks about first. A section counts once its last button is tapped, for that unit and the next
   night, and that night the unit can turn up as if it were the region's own. Reading more is always possible and pays nothing. Nothing in it leads out of the game: source chips and links stay in the hub.
 - **More patients** come in with the waiting room and the second operatory: up to six a day.
@@ -174,7 +174,8 @@ Each later region adds one for its boss; Depth 12's wait for Depths.
   repeats a line until they've said the rest. Tap someone, or "Say hello" on their card.
 - **Floss** sleeps in the basket by the front desk, wanders, sits, and leaves by the waiting room's window in the evening. The basket is empty then.
 - **Getting about:** every path, desk, seat and errand is on squares nobody can put furniture on, at every level of every room; `game-people.test.js` walks them all. A rug can go under anyone.
-- Not yet: Linwood, the helpers in the terrarium, and friendship scenes with the regulars.
+- **Helpers** (DP-10): the friends who live in the Terrarium are seen in it, and the one who came along last night naps on Floss the next day.
+- Not yet: Linwood, and friendship scenes with the regulars.
 
 ## Classmates
 

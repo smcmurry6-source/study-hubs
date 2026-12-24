@@ -204,6 +204,11 @@ test('forty germs, five a region: three small, one tough, one boss, each whole',
   for (const [id, g] of Object.entries({ ...GERMS, ...PARTS })) { ok(g.name && g.hp > 0 && g.moves.length >= 2 && g.moves.every(m => m.id && m.name && m.dmg > 0), id); if (PARTS[id]) continue; ok(g.habit, id); if (g.role === 'small') ok(g.help.text && g.help.n.length === 4, id); if (g.role === 'boss') ok(g.extra, id); }
 });
 for (const id of keys(GERM)) test(`germ: ${GERMS[id].name}. ${GERMS[id].habit}`, GERM[id]);
+test('a helper says so when it does its bit, and only then; and health lost is counted, not what was blocked', () => {
+  const h = (id, o) => ready({ helper: { id, nights: 0 }, ...o }), helps = ev => ev.filter(e => e.k === 'help').map(e => e.id); let s = h('trep'); eq(helps(F.endTurn(s)), ['trep']); s.phase = 'play'; eq(helps(F.endTurn(s)), [], 'the first hit only');
+  s = h('gingi'); eq(helps(F.endTurn(s)), []); s.phase = 'play'; eq(helps(F.endTurn(s)), ['gingi'], 'every third turn'); s = h('fuso', {}); s.hand = [{ u: 900, id: 'scaler', up: 0 }, { u: 901, id: 'scaler', up: 0 }]; s.energy = 9; eq([helps(F.play(s, 0)), helps(F.play(s, 0))], [['fuso'], []]); s = ready({}); eq(helps(F.endTurn(s)), []);
+  s = ready({}); s.block = 999; F.endTurn(s); eq([s.f.lost, s.f.hurt], [0, 1]); s = ready({}); s.block = 0; const was = s.hp; F.endTurn(s); ok(s.f.lost > 0); eq(s.f.lost, was - s.hp);
+});
 test('every helper helps, and more the longer it has been around', () => {
   for (const id of keys(GERMS).filter(k => GERMS[k].role === 'small')) { const n = [0, 3, 10, 25].map(nights => F.helped({ helper: { id, nights }, mood: null }, id)); ok(n[0] > 0 && n.every((v, i) => !i || v >= n[i - 1]) && n[3] > n[0], id); }
   const h = (id, o) => ready({ helper: { id, nights: 0 }, ...o }); eq(h('platelets').block, 5); eq(h('mixup').hand.length, 5); let s = h('wisp'); eq(lost(s, () => F.endTurn(s)), 3); s = h('trep'); s.hp = 60; F.endTurn(s); eq(s.hp, 56); s = h('faecalis'); s.hp = 4; F.endTurn(s); eq([s.hp, s.over], [1, null]); eq(ready({ helper: { id: 'platelets', nights: 0 }, mood: 'friends' }).block, 10);

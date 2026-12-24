@@ -39,7 +39,10 @@ void model0(vec3 p0){
 
 void model(vec3 p){
 #ifdef BABY
- p/=.27;model0(p);R.x*=.27;
+#ifndef BABYK
+#define BABYK .27
+#endif
+ p/=BABYK;model0(p);R.x*=BABYK;
 #elif defined(SMALL)
  p/=SMALL;model0(p);R.x*=SMALL;
 #else

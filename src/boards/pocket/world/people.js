@@ -2,7 +2,7 @@
    passes through is clinic.js's. Where they stand and the ways there are plan.js's; what they say, and to whom, is the page's (chat.js): this only walks them over and waits.
    c is what clinic.js lends it: { goTo, linger, has, iso, quit, hearts, timmy (Timmy, with who's in the chair) } */
 'use strict';
-const { rand, pick, lerp } = require('./kit.js'), { ROOM, HUB, way, post, RING, ERRANDS, STEP } = require('./plan.js'), { STAFF, REGULARS } = require('../data/town.js');
+const { rand, pick, lerp } = require('./kit.js'), { ROOM, HUB, way, post, RING, ERRANDS, STEP } = require('./plan.js'), { STAFF, REGULARS } = require('../data/town.js'), looks = require('./looks.js');
 const TABLE = [45, 9, 165], BASKET = [27, 0, 184], SILL = [[14, 13, 199], [2, 20, 205]], SPOTS = [[8, 7], [-8, 7], [8, -7]];      // the last two are how Floss leaves: the counter, and the window behind it
 module.exports = function people(w, c) {
   const { goTo, linger, has, iso, quit } = c; let all = [], cat = null, sky = null; const by = id => all.find(f => f.id === id);
@@ -50,7 +50,7 @@ module.exports = function people(w, c) {
   const paper = put => { if (w.E.on('keep')) put('keep', ...TABLE, w.E.SPR.keep.a.molar[0], { bias: .05 }); };
   function drawCat(put) {
     if (!cat || !w.E.on('floss')) return put('cat', BASKET[0], 0, BASKET[2], Math.floor(w.time * 1.6) % 4); if (flat() && cat.set === 'bed') { const [x, z] = lies(); return put('flatcat', x, 0, z, Math.floor(w.time * 1.1) % 4); } const { set, x, y, z, dir } = cat;
-    if (set === 'bed') return put('cat', BASKET[0], 0, BASKET[2], Math.floor(w.time * 1.6) % 4); put('floss', BASKET[0], 0, BASKET[2], w.E.SPR.floss.a.basket[0]); if (set === 'gone') return;
+    if (set === 'bed') { put('cat', BASKET[0], 0, BASKET[2], Math.floor(w.time * 1.6) % 4); if (w.nap) put(looks.pal(w.nap), BASKET[0] - 2, 9, BASKET[2], Math.floor(w.time * .8) % 2, { sx: .6, sy: .6, map: looks.of(w.nap).map, bias: .12 }); return; } put('floss', BASKET[0], 0, BASKET[2], w.E.SPR.floss.a.basket[0]); if (set === 'gone') return;
     const a = w.E.SPR.floss.a[set === 'sit' ? 'sit' : dir > 1 ? 'walkB' : 'walkF']; put('floss', x, y, z, a[0] + Math.floor(w.time * (set === 'sit' ? 1.3 : 9)) % a[1], { sx: dir % 2 ? -1 : 1, bias: .06 });
   }
   /* ---------- for the page ---------- */

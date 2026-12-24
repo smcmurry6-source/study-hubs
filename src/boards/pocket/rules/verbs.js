@@ -60,7 +60,7 @@ const V = {
   set(s, c, d, fx, ev, F) {
     s.sets.push({ u: c.u, id: c.id, up: c.up }); ev.push({ k: 'set', card: c.id });
     for (const p of F.sets(s, 'postcore')) for (const f of F.alive(s)) F.wound(s, f, def(p).n, ev, { family: 'restoration' });
-    const b = F.helped(s, 'lacework'); if (b) F.guard(s, b, ev, 'lacework');
+    const b = F.aid(s, 'lacework', ev); if (b) F.guard(s, b, ev, 'lacework');
     for (const f of F.alive(s)) F.hook(s, f, 'landed', ev);
   },
   keep(s, c, d, [, what, n]) { s.keep[what] = what === 'bond' ? s.keep.bond + n : Math.max(s.keep[what], n); },

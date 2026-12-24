@@ -17,7 +17,7 @@ function create({ seed = 1, kit = null, charms = [], rooms = {}, staff = [], dep
     max, hp: hp || max, block: 0, energy: 0, streak: 0, charged: 0, exposed: 0, right: 0, asked: 0, best: 0, biggest: 0, dealt: 0, dealing: 0, stolen: 0, tips: 0, grew: 0, coin, stay, shy, friends: [],
     draw: [], hand: [], used: [], pile: [], sets: [], last: null, stuck: null, foes: [], target: 0, tally: { ...tally },
     keep: { bond: 0, spray: 0, etch: 0, linger: 0, thorns: 0, guard: 0, hold: 0 }, next: { draw: 0, energy: 0 },
-    f: { abx: 0, uses: {}, missed: 0, hurt: 0, slip: 0, thrown: 0, less: 0, free: 0, echo: 0, given: 0, set: staff.includes('wes') ? STAFF.wes.n : 0 }, t: null,
+    f: { abx: 0, uses: {}, missed: 0, hurt: 0, slip: 0, thrown: 0, lost: 0, less: 0, free: 0, echo: 0, given: 0, set: staff.includes('wes') ? STAFF.wes.n : 0 }, t: null,
   };
   if (has(s, 'glass')) { s.max = Math.min(s.max, num('glass')); s.hp = Math.min(s.hp, s.max); }
   s.t = fresh(); s.draw = shuffle(s, (bag || BAG.map((id, u) => ({ u, id, up: 0 }))).slice());
@@ -53,6 +53,8 @@ const charge = s => Math.max(has(s, 'loupes') ? num('loupes') : 2, s.charged ===
 const limit = s => has(s, 'tray') ? 10 : HOLD;
 const start = s => (has(s, 'scale') ? num('scale') : 0) + room(s, 'pharmacy', 'dose') + helped(s, 'mixup');
 const uid = s => ++s.uid;
+/* the same, where the page can show it: the helper hops as it does its bit */
+function aid(s, id, ev, when) { const n = helped(s, id, when); if (n) ev.push({ k: 'help', id }); return n; }
 /* what the helper on Timmy's shoulder adds: by how many nights they've had together (3, 10 and 25) */
 function helped(s, id, when = true) {
   if (!when || !s.helper || s.helper.id !== id) return 0; const k = s.helper.nights || 0;
@@ -91,10 +93,10 @@ function draw(s, n, ev) {
 function guard(s, n, ev, card) { s.block += n; ev.push({ k: 'block', card, block: s.block }); }
 function heal(s, n, ev) { const was = s.hp; s.hp = Math.min(s.max, s.hp + n); if (s.hp > was) ev.push({ k: 'heal', n: s.hp - was, hp: s.hp }); }
 /* damage to Timmy that no Block stops */
-function sting(s, n, ev) { s.hp = Math.max(0, s.hp - n); ev.push({ k: 'sting', n, hp: s.hp }); stand(s, ev); }
+function sting(s, n, ev) { s.f.lost += Math.min(s.hp, n); s.hp = Math.max(0, s.hp - n); ev.push({ k: 'sting', n, hp: s.hp }); stand(s, ev); }
 function stand(s, ev) {
   if (s.hp > 0) return; let to = 0;
-  if (has(s, 'coin') && !(s.coin & 1)) { s.coin |= 1; to = num('coin'); } else if (helped(s, 'faecalis') && !(s.coin & 2)) { s.coin |= 2; to = helped(s, 'faecalis'); }
+  if (has(s, 'coin') && !(s.coin & 1)) { s.coin |= 1; to = num('coin'); } else if (helped(s, 'faecalis') && !(s.coin & 2)) { s.coin |= 2; to = aid(s, 'faecalis', ev); }
   if (to) { s.hp = Math.min(s.max, to); ev.push({ k: 'stand', hp: s.hp }); }
 }
 function broke(s, f, ev) {
@@ -116,18 +118,18 @@ function wound(s, f, dmg, ev, o = {}) {
 }
 function fallen(s, f, ev, family) {
   if (f.hp > 0 || f.down) return; if (hook(s, f, 'fall', ev, family)) return;
-  f.down = true; f.hp = 0; ev.push({ k: 'down', foe: s.foes.indexOf(f) }); s.tips += helped(s, 'gremlin');
+  f.down = true; f.hp = 0; ev.push({ k: 'down', foe: s.foes.indexOf(f) }); s.tips += aid(s, 'gremlin', ev);
   if (f.id === 'storm') s.foes.forEach(o => { if (!o.down) { o.hp = 0; o.down = true; ev.push({ k: 'down', foe: s.foes.indexOf(o) }); } });
   for (const o of alive(s)) hook(s, o, 'friend', ev);
   const to = aim(s); if (!to) return;
   if (s.kit === 'pharmacist' && f.dose) { to.dose += f.dose; ev.push({ k: 'dose', card: null, foe: s.foes.indexOf(to), dose: to.dose }); }
-  const n = helped(s, 'crack'); if (n) wound(s, to, n, ev);
+  const n = aid(s, 'crack', ev); if (n) wound(s, to, n, ev);
 }
 /* has it been decided? A germ at half health gets angry, if it's the kind that does */
 function check(s, ev) {
   if (s.over) return true;
   if (s.hp <= 0) { s.over = 'lose'; ev.push({ k: 'lose' }); return true; }
-  if (!alive(s).length) { s.over = 'win'; const n = helped(s, 'candida'); if (n) heal(s, n, ev); ev.push({ k: 'win' }); return true; }
+  if (!alive(s).length) { s.over = 'win'; const n = aid(s, 'candida', ev, s.hp < s.max); if (n) heal(s, n, ev); ev.push({ k: 'win' }); return true; }
   for (const f of alive(s)) if (f.rage && !f.raged && f.hp <= f.max / 2) { f.raged = true; f.anger += RAGE; f.tartar += f.rage; ev.push({ k: 'rage', foe: s.foes.indexOf(f), tartar: f.tartar }); }
   return false;
 }
@@ -144,7 +146,7 @@ function answer(s, correct, sure, { comeback = false, rushed = false } = {}) {
     s.hp = Math.min(s.max, s.hp + (sure && !rushed ? HEAL.sure : HEAL.unsure) + (has(s, 'molar') ? num('molar') : 0));
     ev.push({ k: 'right', sure, comeback, streak: s.streak, energy: s.energy, charged: !!s.charged, hp: s.hp });
     if (!sure && has(s, 'twosided')) guard(s, num('twosided'), ev, 'twosided');
-    const melt = helped(s, 'mutans'); if (melt) for (const f of alive(s)) f.tartar = Math.max(0, f.tartar - melt);
+    const melt = aid(s, 'mutans', ev, alive(s).some(f => f.tartar)); if (melt) for (const f of alive(s)) f.tartar = Math.max(0, f.tartar - melt);
     if (sure && !rushed) befriend(s, ev);
     if (has(s, 'kazoo') && aim(s)) wound(s, aim(s), num('kazoo'), ev);
     if (has(s, 'beam') && s.streak % 3 === 0 && aim(s)) wound(s, aim(s), num('beam'), ev, { k: 'beam' });
@@ -157,7 +159,7 @@ function answer(s, correct, sure, { comeback = false, rushed = false } = {}) {
   s.next.energy = 0; s.phase = 'play';
   if (!s.over) {
     if (s.turn === 1 && s.f.given) { const all = Object.keys(require('../data/instruments.js').DEF).filter(id => def({ id }).kind === 'set' && def({ id }).cost < 3); s.hand.push({ u: uid(s), id: all[Math.floor(next(s) * all.length)], up: 0, free: 1, once: 1 }); }
-    const windy = s.mood === 'windy', n = (has(s, 'tray') ? num('tray') : windy ? 6 : HAND) + s.next.draw + (s.turn === 1 ? (has(s, 'pocketmirror') ? num('pocketmirror') : 0) + helped(s, 'screw') + (s.staff.includes('ines') ? STAFF.ines.n : 0) : 0); s.next.draw = 0;
+    const windy = s.mood === 'windy', n = (has(s, 'tray') ? num('tray') : windy ? 6 : HAND) + s.next.draw + (s.turn === 1 ? (has(s, 'pocketmirror') ? num('pocketmirror') : 0) + aid(s, 'screw', ev) + (s.staff.includes('ines') ? STAFF.ines.n : 0) : 0); s.next.draw = 0;
     draw(s, Math.max(1, n), ev); if (windy && s.hand.length > 1) { const [gone] = s.hand.splice(Math.floor(next(s) * s.hand.length), 1); s.used.push(gone); ev.push({ k: 'blown', card: gone }); }
     for (const f of alive(s)) hook(s, f, 'turn', ev);
   }
@@ -188,7 +190,7 @@ function play(s, i, target) {
 }
 function one(s, c, ev, stuck) {
   const d = def(c), n = stuck ? Math.min(s.energy, d.cost) : cost(s, c); s.hand.splice(s.hand.indexOf(c), 1);
-  if (!stuck) { if (s.f.less && d.cost && !c.free) s.f.less = Math.max(0, s.f.less - d.cost); else if (s.f.free && d.cost === 1 && !c.free) s.f.free--; }
+  if (!stuck) { if ((s.f.less && d.cost || s.f.free && d.cost === 1) && !c.free) ev.push({ k: 'help', id: s.helper && s.helper.id }); if (s.f.less && d.cost && !c.free) s.f.less = Math.max(0, s.f.less - d.cost); else if (s.f.free && d.cost === 1 && !c.free) s.f.free--; }
   if (d.kind === 'set' && d.cost && !c.free) { if (s.keep.etch) s.keep.etch = 0; else if (s.f.set) s.f.set--; } s.energy -= n;
   s.t.played++; if (!s.t.families.includes(d.family)) s.t.families.push(d.family); if (d.family === 'medicine') s.t.medicine++;
   const twice = s.t.played === 1 && d.kind !== 'set' && (has(s, 'second') || (s.mood === 'echo' && !s.f.echo)); s.f.echo = 1;
@@ -240,8 +242,8 @@ function endTurn(s) {
 function begin(s, ev) {
   for (const c of s.sets) { if (c.id === 'sealant') guard(s, def(c).n, ev, 'sealant'); if (has(s, 'living')) s.block += num('living'); }
   for (const c of sets(s, 'drip')) { const f = aim(s); if (f) { f.dose += def(c).n + (f.dose ? 0 : start(s)); ev.push({ k: 'dose', card: 'drip', foe: s.foes.indexOf(f), dose: f.dose }); } }
-  const third = s.turn % 3 === 0; guard0(s, helped(s, 'gingi', third), ev); if (third) heal(s, helped(s, 'highlow'), ev);
-  if (alive(s).some((f, i) => intent(s, 0, s.foes.indexOf(f)).big)) guard0(s, helped(s, 'overbite'), ev);
+  const third = s.turn % 3 === 0; guard0(s, aid(s, 'gingi', ev, third), ev); heal(s, aid(s, 'highlow', ev, third && s.hp < s.max), ev);
+  if (alive(s).some((f, i) => intent(s, 0, s.foes.indexOf(f)).big)) guard0(s, aid(s, 'overbite', ev), ev);
   if (s.region === 'papilla' && third && aim(s)) { const k = (s.turn / 3) % 3; ev.push({ k: 'mushroom', what: ['block', 'heal', 'dose'][k] }); if (k === 1) heal(s, 5, ev); else if (k === 2) alive(s).forEach(f => { f.dose += 4; }); else guard(s, 6, ev, 'mushroom'); }
 }
 const guard0 = (s, n, ev) => { if (n) guard(s, n, ev, 'helper'); };
@@ -251,13 +253,13 @@ function act(s, f, ev) {
   for (let n = 0; n < m.hits && s.hp > 0; n++) {
     let d = m.dmg;
     if (!s.t.struck && sets(s, 'crown').length) d = Math.ceil(d / 2); s.t.struck = 1;
-    if (!s.f.hurt && has(s, 'duck')) d = Math.ceil(d * num('duck')); if (!s.f.hurt) d = Math.max(0, d - helped(s, 'trep')); s.f.hurt = 1;
-    if (!s.f.slip && d && d <= helped(s, 'bats')) { s.f.slip = 1; d = 0; }
-    const b = Math.min(s.block, d); s.block -= b; stopped += b; d -= b; const took = Math.min(s.hp, d); s.hp -= took; hits.push({ blocked: b, dmg: took, hp: s.hp, block: s.block }); stand(s, up);
+    if (!s.f.hurt && has(s, 'duck')) d = Math.ceil(d * num('duck')); if (!s.f.hurt) d = Math.max(0, d - aid(s, 'trep', ev, d > 0)); s.f.hurt = 1;
+    if (!s.f.slip && d && d <= helped(s, 'bats')) { s.f.slip = 1; d = 0; aid(s, 'bats', ev); }
+    const b = Math.min(s.block, d); s.block -= b; stopped += b; d -= b; const took = Math.min(s.hp, d); s.hp -= took; s.f.lost += took; hits.push({ blocked: b, dmg: took, hp: s.hp, block: s.block }); stand(s, up);
   }
   if (m.tartar) (m.share ? alive(s) : [f]).forEach(o => { o.tartar += m.tartar; });
   ev.push({ k: 'foe', foe: i, move: m, hits, tartar: f.tartar }, ...up); if (f === alive(s)[0] && s.exposed) s.exposed = s.depth >= 8 ? s.exposed : 0; f.last = m; f.move++; f.numb = Math.max(0, f.numb - 1);
-  if (s.keep.thorns && stopped) wound(s, f, Math.min(stopped, s.keep.thorns), ev, { family: 'prevention' }); const zap = helped(s, 'wisp'); if (zap && hits.some(h => h.dmg)) wound(s, f, zap, ev);
+  if (s.keep.thorns && stopped) wound(s, f, Math.min(stopped, s.keep.thorns), ev, { family: 'prevention' }); const zap = aid(s, 'wisp', ev, !f.down && hits.some(h => h.dmg)); if (zap) wound(s, f, zap, ev);
   if (stopped && !f.down) hook(s, f, 'blocked', ev, stopped); if (s.hp > 0 && !f.down) hook(s, f, 'after', ev);
 }
 
@@ -278,5 +280,5 @@ function pay(s) {
   if (s.over === 'win') lines.push(['Pocket cleared', PAY.boss]);
   return { lines, total: lines.reduce((n, l) => n + l[1], 0) };
 }
-const F = { create, answer, canPlay, play, choose, endTurn, intent, sees, cost, words, spends, pay, PAY, def, has, num, room, sets, alive, aim, run, charge, limit, start, uid, helped, hook, after, draw, guard, heal, sting, broke, wound, apply, join, count };
+const F = { create, answer, canPlay, play, choose, endTurn, intent, sees, cost, words, spends, pay, PAY, def, has, num, room, sets, alive, aim, run, charge, limit, start, uid, helped, aid, hook, after, draw, guard, heal, sting, broke, wound, apply, join, count };
 module.exports = F;

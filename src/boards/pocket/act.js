@@ -41,6 +41,7 @@ module.exports = function acting(page, W, sound) {
     async floss(e) { await DO.hurt(e); },
     async beam(e) { sound.play('beam'); page.shout('Three in a row!', 'gold'); await W.beam(e.foe, () => hit(e.hit, true)); },
     async block(e) { sound.play('shield'); show.block = e.block; draw(); await W.guard(true); },
+    async help(e) { W.help(); page.popup(W.timPos(3), `${GERM.of(e.id).name}!`, 'heal'); await W.wait(120); },
     async heal(e) { show.hp = e.hp; sound.play('heal'); page.popup(W.timPos(2.2), `+${e.n}`, 'heal'); draw(); await W.wait(180); },
     async sting(e) { show.hp = e.hp; sound.play('hurt', e.n); W.flinch(); page.popup(W.timPos(2), e.n, 'me'); page.jolt('me'); draw(); await W.wait(260); },
     async stand(e) { show.hp = e.hp; sound.play('built'); page.shout('Up again!', 'gold'); draw(); await W.got(); },

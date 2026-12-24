@@ -68,12 +68,18 @@ than size does.
 **The renderer's limits.** At most 63 ramps can be baked in (`mats.js`); 64 and up are reached only by swapping as it's drawn, at most 4 swaps a
 sprite. So bake a germ in the three slime ramps (15, 16, 17) and give it its own colors in `looks.js`: numb, angry and befriended then come free.
 
+**Hats and companions** (DP-10). A kit is one hat and one swap of colors, not a second Timmy. The hats are in `hats.glsl`; `node heads.js` works out where Timmy's head is in every frame (`world/heads.js`), and
+`world/wear.js` stands the hat there. A small germ who comes along is baked small, three pictures (sitting, breathing, a hop): `palG`, `palT` and `palF` for Gingi, Trep and Fuso, in
+`frames.js` and `full.js`. `pal()` in `looks.js` finds the right one by the germ's sheet, and anybody without their own is a small Gingi in their colors (their `looks.js` entry). A region's brief bakes one for each of its three small germs whose shape is
+its own, and gives each four fireside lines in `data/pals.js`.
+
 **Look at it**, all of it, before calling it done:
 
 ```bash
 node tools/build-boards.js
 node tools/pocket/look.js <dir> moves <germ> <germ>...                       # every move, a fall and a new friend, frame by frame
 node tools/pocket/look.js <dir> talk map meet hello boss --size phone,small,side,laptop --region <region>
+node tools/pocket/look.js <dir> pack moods --size phone,laptop             # kits, companions, the three choices, Depths; and all sixteen moods
 ```
 
 What looking caught in Gumwood and no test did: the map hid its own boss on a laptop, a goodbye swung the camera about, and a big portrait pushed the button off a short phone.

@@ -14,6 +14,16 @@ test('a real save of every version loads, with everything in it', () => {
   for (let v = 1; v < saves.V; v++) ok(fs.existsSync(path.join(DIR, `v${v}.json`)), `a save from version ${v} in ${DIR}`);
   const b = box(store({ [saves.KEY]: JSON.stringify(old('v1.json')) })); eq([b.money, b.rooms, b.level, b.fights, b.wins, b.sound, b.tonight, b.data.v], [340, ['steri', 'xray'], 3, 4, 2, false, null, saves.V]);
   b.earn(425); eq(b.money, 765); ok(b.buy('pharmacy')); eq([b.money, b.buy('pharmacy'), b.money], [165, false, 165]);
+  // 2: a line of `last` for each thing that was put somewhere, which has a part of its own now
+  const c = box(store({ [saves.KEY]: JSON.stringify(old('v2.json')) })), was = old('v2.json').last; eq([c.money, c.levels.steri, c.staff, c.goods, c.wears('paper', 'wait'), c.carry, c.pets, c.tallied('back'), c.far('friend:gingi'), c.eve.who, c.data.v], [old('v2.json').purse[Object.keys(old('v2.json').purse)[0]].earned - Object.values(old('v2.json').bought).reduce((a, x) => a + x), 1, ['rosa'], {}, 'waves', 'bib', 4, 3, 1, 'marlo', saves.V]);
+  eq(c.things, { 'crate:1': was['at:crate:1'], 'crate:2': was['at:crate:2'] }); ok(!Object.keys(c.data.last).some(k => k.startsWith('at:'))); same(saves.read(clone(c.data)), c.data);
+});
+test('where things were put: the newest wins whichever way round, a line each, and starting over clears it', () => {
+  const a = box(), b = box(); a.earn(1); a.place('letter:1', 'wait f 4 1 0'); b.take(clone(a.data)); b.place('letter:1', 'op b 2 1 1'); a.place('plant:1', 'yard f 9 9 0', { 'plant:2': 'wait f 1 1 0' }); const x = saves.merge(clone(a.data), clone(b.data)); same(x, saves.merge(clone(b.data), clone(a.data)));
+  a.take(x); eq(Object.fromEntries(Object.entries(a.things).map(([k, t]) => [k, t.v])), { 'letter:1': 'op b 2 1 1', 'plant:1': 'yard f 9 9 0', 'plant:2': 'wait f 1 1 0' }); eq(a.things['plant:2'].at, 1); const s = clone(a.data); Object.assign(s.put, { bad: 7, worse: 'x', worst: { at: 1 } }); eq(Object.keys(saves.read(s).put).length, 3, 'what can’t be read is left out'); a.erase(); eq(a.things, {});
+});
+test('what was packed last time is there next time, and only written when it changes', () => {
+  const a = box(); eq(a.pack, {}); a.setPack({ kit: 'hygienist', helper: 'trep', depth: 2 }); const { rev } = a; a.setPack({ depth: 2, helper: 'trep', kit: 'hygienist' }); eq([a.pack.helper, a.rev], ['trep', rev]);
 });
 test('a broken save loads as far as it can be read', () => {
   for (const raw of [null, 7, 'x', [], {}, { v: 0 }, { v: 1, money: 'lots', rooms: ['steri', 'gone', 'steri', 'constructor'], level: -2 }, { v: 2 }, { v: 2, purse: 4, bought: [], best: null, last: { night: 3 }, born: 'x' }, { v: 2, purse: { a: { n: 'x', earned: NaN } }, best: { level: 'x' } }, { v: 'x' }]) {
@@ -119,7 +129,7 @@ test('the longest night, with everything owned, is under the limit', () => {
   for (const k of ['letter', 'plant', 'drawing']) for (let i = 1; i <= T[k].most; i++) b.place(`${k}:${i}`, 'surgery b 10 1 2'); for (const r in ROOMS) { for (const [i, part] of ['paper', 'floor'].entries()) if (require(src + 'rules/place.js').skin(r)[i]) b.dress(part, r, 'terracotta'); } eq(Object.values(b.levels), Array(14).fill(3), 'a crate is not a room');
   // and everything the town remembers: every trade, every tough germ and boss lost to and beaten, every small one a friend, and a wrapper and three postcards a region
   { const G = require(src + 'data/germs.js').GERMS, S = require(src + 'data/scenes.js').SCENES, o = { climb: 40, close: 79190, late: 79190, here: 20820 }; for (const id in G) if (G[id].role === 'small') o['pal:' + id] = 79190; else o['lost:' + id] = o['beat:' + id] = 79190; for (const w of Object.values(S).flat()) for (const k of w.keep || []) o[`did:${w.id}:${k}`] = 79190;
-    for (const w of ['winter', 'spring', 'summer', 'fall']) o['won:' + w] = 79190; for (const k in require(src + 'data/kits.js')) o['kit:' + k] = 79190; for (const { id } of REGIONS) { o['wrap:' + id] = 79190; for (const i of [1, 2, 3]) o[`view:${id}${i}`] = o[`told:${id}:${i}:after`] = 79190; } b.note(o); b.setAway(400); }
+    for (const w of ['winter', 'spring', 'summer', 'fall']) o['won:' + w] = 79190; for (const k in require(src + 'data/kits.js')) o['kit:' + k] = 79190; Object.assign(o, { clean: 79190, again: 79190 }); for (const id in G) if (G[id].role === 'small') o['with:' + id] = 9999; for (const { id } of REGIONS) for (const k in require(src + 'data/kits.js')) o[`depth:${id}:${k}`] = 12; b.setPack({ kit: 'prosthodontist', helper: 'firsttooth', depth: 12 }); for (const { id } of REGIONS) { o['wrap:' + id] = 79190; for (const i of [1, 2, 3]) o[`view:${id}${i}`] = o[`told:${id}:${i}:after`] = 79190; } b.note(o); b.setAway(400); }
   b.night(held(most, q)); const size = saves.size(b.data); ok(size < saves.MOST * .98, `${size} of ${saves.MOST}`); c.take(b.data); console.log(`# the longest night and everything owned: ${size} of ${saves.MOST}`);
 });
 

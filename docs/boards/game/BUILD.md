@@ -128,9 +128,17 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
   **Gumwood's list.** *Threads placed:* the first wrapper word (*kept*, in the brush fence once Marlo's first story is told); the lantern nobody lights, with a striped ribbon on it and everyone wrong about why; a line from Marlo's
   logbook and "KEPT: one seat, front row" in every few issues of the Molar. *Eleven details to tap:* lantern, signpost, fence, round window, chimney, dentist's sign, crates, glowing mushroom, doorknob, flags, flowers.
   *Callbacks:* the four trades that count, Old Calculus, the raft and the wrapper. *Postcard:* halfway down on a story night, once each.
-- [ ] **DP-10 Long play.** Helpers and befriending, the terrarium, kits' outfits, moods and Depths on screen, the almanac, the notice
-  board, milestones, "When you say you're sure". The save starts counting what [REWARDS.md](REWARDS.md) needs (its "The save has to count" line lists it;
-  a brief before this one that builds a counted thing counts it then).
+- [x] **DP-10 Long play, part 1: what you take down with you.** Helpers and befriending, the terrarium, kits' outfits, moods and Depths on screen. The save gets room, and counts what [REWARDS.md](REWARDS.md) needs. (It was all of "Long
+  play"; the almanac, the notice board and the milestones were too much for one session and are DP-10a.)
+  *Done 2026-12-24. For the next session:* the "As built" notes under Kits, Helpers, Moods and Depth in [RULES.md](RULES.md) have how each works. `ui/pack.js` is the three choices on tonight's sheet, `world/wear.js` what Timmy has on, `world/weather.js`
+  a mood's air, `data/pals.js` what a friend says by the fire. **`pocket.js` has only about 2 KB of its 180 left: everything new goes in `more.js`** (11 of its 60 used), and `main.js` reaches it by `more2()`, which is null until it's fetched.
+  **The save has 3.2 KB left at its very largest** (28,518 of 31,744 bytes). What it counts for milestones is in the headers of `save.js` and `rules/memory.js`. A kit is open once its region's `story:` is 3, so a region's brief gets its
+  kit for nothing; it adds its three small germs' fireside lines, and a small model for any with a shape of its own (ART_AND_SOUND.md, "Hats and companions").
+- [ ] **DP-10a Long play, part 2: what you look back on.** The almanac (germs met, cured and befriended; instruments and charms found; the hub's facts met; the wrappers' page of eight gaps; the stories so far, told again from `data/story.js`), the
+  notice board with its three small goals, the sixty milestones, and "When you say you're sure": [CLINIC.md](CLINIC.md), "Goals, without pressure", [LEARNING.md](LEARNING.md) and [LORE.md](LORE.md). All of it in `more.js`, words in a fetched file if
+  they're long. Nothing may expire, nag or count days away. The same list has "Coming back after a break": people already notice (DP-09b), the gentle first night isn't built.
+  *Done when:* each is reached from the practice by tap and by keyboard and looked at on a phone and a laptop; a test works out every milestone and goal from a made-up save, and each can be reached with what is built today or says plainly which
+  region it waits for; the chart is right for made-up answers and says so when there are too few; the save's very largest still fits.
 - [ ] **DP-10b The opening.** Everything in [OPENING.md](OPENING.md): the full-screen title with New game and Continue, the cutscene (graduation, the
   letter, the ferry, the door, the headlamp), the wreck and the repairs that take Timmy's last dollar, the tutorial played in the practice, then the first night. It comes here because it shows
   the practice, its people and its days, which have to exist first. Send Sam the script and a picture of each scene as soon as they exist, and go on

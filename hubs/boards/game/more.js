@@ -83,12 +83,144 @@ return { show, place, get list() { return list; } };
 };
 module.exports.WRAPS = WRAPS;
 });
+/* ---- world/heads.js ---- */
+def("world/heads.js", function(module, require){
+'use strict';
+module.exports = {"idle":[[4,48,8,-11,44,0],[4,48,8,-11,44,0],[4,47,8,-11,44,0],[4,48,8,-11,44,0],[4,48,8,-11,44,0],[3,48,8,-11,45,0],[3,48,8,-11,45,0],[3,48,8,-11,45,0]],"blink":[[4,48,8,-11,44,0]],"run":[[8,51,6,-7,49,-10],[8,49,6,-7,47,-10],[8,49,6,-7,47,-10],[8,51,6,-7,49,-10],[8,49,6,-7,47,-10],[8,49,6,-7,47,-10]],"scaler":[[-1,47,10,-16,41,12],[-5,46,12,-19,38,20],[13,48,3,-1,48,-22],[14,46,1,0,47,-26],[9,47,5,-7,45,-12]],"drill":[[-2,46,11,-17,40,14],[12,47,3,-3,47,-20],[13,47,2,-2,47,-22]],"dam":[[4,47,8,-11,44,0],[6,47,6,-10,44,-5],[0,46,10,-16,40,10]],"throwL":[[-5,46,12,-19,38,20]],"throwA":[[-5,46,12,-19,38,20]],"toss":[[13,47,2,-2,47,-22],[9,48,5,-6,46,-12]],"mirror":[[4,48,8,-11,44,0],[3,50,8,-11,47,0]],"beam":[[0,47,9,-15,42,8],[9,48,5,-6,46,-12]],"cheer":[[4,46,7,-12,43,0],[3,58,10,-11,54,0],[3,53,9,-11,50,0]],"hurt":[[-9,49,15,-23,40,30],[-2,46,11,-17,40,14]],"fall":[[-5,46,12,-19,38,20],[4,46,7,-12,42,0],[4,44,7,-13,41,0]],"nap":[[4,44,7,-13,41,0],[4,44,7,-13,40,0],[4,44,7,-13,41,0],[4,45,7,-12,41,0]],"floss":[[10,47,4,-5,47,-15]],"bye":[[4,48,8,-11,44,0],[4,47,8,-11,44,0],[4,48,8,-11,44,0],[3,48,8,-11,45,0]]};
+});
+/* ---- world/wear.js ---- */
+def("world/wear.js", function(module, require){
+'use strict';
+const LOOK = require("world/looks.js"), HEADS = require("world/heads.js");
+const TEAL = 3, KITS = { student: null, hygienist: { hat: 0, ramp: 44 }, prosthodontist: { hat: 1, ramp: 52 }, pharmacist: { hat: 2, ramp: 21 }, surgeon: { hat: 3, ramp: 19 }, guardian: { hat: 4, ramp: 88 } };
+const sheet = LOOK.pal, color = kit => KITS[kit] ? [[TEAL, KITS[kit].ramp]] : null;
+const wear = (kit, pal) => w => {
+const K = KITS[kit], S = pal && sheet(pal), map = S && LOOK.of(pal).map; let up = 0, from = 0;
+return {
+map: color(kit),
+hop() { from = w.time; up = 1; },
+draw(X, Y, T, set, i) {
+const at = HEADS[set] || HEADS.idle, h = at[Math.min(at.length - 1, i)], rot = h[5] / 100, o = { sx: T.sx, sy: T.sy, rot, free: 1, flash: T.flash * .85 };
+if (K) w.E.spr('hats', K.hat, X(T.x + h[0] * T.sx), Y(T.y - 3 + h[1] * T.sy), T.z + h[2], { ...o, bias: .1 });
+if (!S) return; const t = (w.time - from) / .7; if (up && t > 1) up = 0; const k = up ? Math.abs(Math.sin(t * Math.PI * 2)) * (1 - t * .5) : 0, busy = set !== 'idle' && set !== 'blink' && set !== 'nap', still = w.calm && !up;
+w.E.spr(S, k > .25 || set === 'cheer' ? 2 : still ? 0 : Math.floor(w.time * (busy ? 7 : 1.8)) % 2, X(T.x + h[3] * T.sx), Y(T.y - 3 + h[4] * T.sy + k * 13), T.z + 18, { ...o, map, bias: .14 });
+if (up) w.E.light(X(T.x + h[3]), Y(T.y + h[4] + 10), 90, 60, .5 * (1 - t), LOOK.of(pal).glow, .2);
+},
+};
+};
+function portrait(W, kit) {
+const K = KITS[kit], T = W.sprite('timA'), H = W.sprite('hats'); if (!T || !H) return ''; const r = T.f[0], x = r[4] - 29, img = (src, a, b, w, h) => src ? `<img src="${src}" alt="" style="left:${a / .62}%;top:${b / .62}%;width:${w / .62}%;height:${h / .62}%">` : '';
+const him = img(W.still('timA', 0, { crop: [x, 0, 62, r[3]], map: color(kit), tag: kit }), 0, 62 - r[3], 62, r[3]); if (!K) return him; const f = H.f[K.hat], [hx, hy] = HEADS.idle[0];
+return him + img(W.still('hats', K.hat), r[4] - x + hx - f[4], 62 - r[3] + r[5] - hy - f[5], f[2], f[3]);
+}
+const face = (W, id) => W.still(sheet(id), 0, { map: LOOK.of(id).map, tag: id });
+module.exports = { wear, portrait, face, sheet, KITS };
+});
+/* ---- data/pals.js ---- */
+def("data/pals.js", function(module, require){
+'use strict';
+const PALS = {
+gingi: ['This is a good fire. I’m not saying that because I like you. It’s just a good fire.', 'You know I bit you once. You brought me anyway. I think about that.', 'I told the others the pocket’s taken. By us, I meant.', 'If I fall asleep up there, don’t move your head.'],
+trep: ['I can hold still for eleven seconds. Watch. No, you missed it.', 'Everything down here is round corners. That’s why I’m so good at it.', 'When I see one coming I pull your ear. That’s the system. We have a system!', 'I stopped wriggling just now. Did you see? I wasn’t even trying to.'],
+fuso: ['Hold this. It’s my other hand. Now we’re a bridge.', 'I used to hold everybody together down here. It’s nice to be held up for a change.', 'I pass you things so you don’t have to reach. That’s all friendship is, I think.', 'I counted. I’ve held a lot of hands. Yours is the one with a glove on it.'],
+};
+const EVERYONE = ['It’s warm here. Can we stay a minute?', 'Thanks for bringing me along.', 'I can see a long way from up there.', 'Same time tomorrow?'];
+module.exports = { PALS, EVERYONE };
+});
+/* ---- ui/pack.js ---- */
+def("ui/pack.js", function(module, require){
+'use strict';
+const { esc, count } = require("ui/kit.js"), KITS = require("data/kits.js"), DEPTHS = require("data/depths.js"), MOODS = require("data/moods.js"), GERM = require("data/germs.js"), { LESSONS } = require("data/lessons.js"), M = require("rules/memory.js"), WEAR = require("world/wear.js"), { PALS, EVERYONE } = require("data/pals.js");
+const { GROWS, grown } = M, DEEPEST = DEPTHS.length;
+const CSS = `
+.dp-game .dp-big .dp-pic.dp-him{position:relative;display:block;background:radial-gradient(circle at 50% 46%,#6b77b8 0 30%,#434b86 30% 56%,#2b2f5b 56%)}
+.dp-game .dp-him img{position:absolute;image-rendering:pixelated;max-width:none}
+.dp-game .dp-him i{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px}
+.dp-game .dp-big .dp-pic.dp-pal{background:radial-gradient(circle at 50% 46%,#6fae8c 0 30%,#3f7a68 30% 56%,#255048 56%)}
+.dp-game .dp-pal img{image-rendering:pixelated;width:58px;height:58px;object-fit:contain}
+.dp-game .dp-big small{display:block;margin-top:2px;font-size:13.5px;line-height:1.3;color:var(--soft)}
+.dp-game .dp-deep{display:grid;grid-template-columns:52px 1fr 52px;gap:12px;align-items:center;margin:14px 3px 3px;text-align:center}
+.dp-game .dp-deep button{--c:var(--dark);width:52px;height:52px;background:var(--amber);color:var(--dark);font:400 36px/44px var(--pix);box-shadow:-3px 0 0 var(--c),3px 0 0 var(--c),0 -3px 0 var(--c),0 3px 0 var(--c)}
+.dp-game .dp-deep button:disabled{--c:var(--line);background:var(--paper2);color:var(--soft)}
+.dp-game .dp-deep b{display:block;font:400 27px/1.1 var(--pix);color:var(--plum)}.dp-game .dp-deep span{font-size:15px;line-height:1.35}
+.dp-game .dp-all{margin:10px 3px 0;font-size:15px}.dp-game .dp-all summary{min-height:44px;display:flex;align-items:center;font-weight:800;color:var(--soft);cursor:pointer;text-decoration:underline}.dp-game .dp-all ol{margin:0;padding-left:26px;line-height:1.5}
+.dp-game .dp-grew{display:grid;gap:14px;margin:14px 3px 3px}
+`;
+const lesson = t => t ? `<p class="dp-new"><b>New</b>${esc(t)}</p>` : '';
+const does = (id, nights) => { const h = GERM.of(id).help, n = h.n[grown(nights)]; return n === 99 ? 'The first hit on you each fight misses.' : h.text.replace('{n}', n); };
+const until = (id, nights) => { const n = GERM.of(id).help.n, k = grown(nights); for (let i = k; i < GROWS.length; i++) if (n[i + 1] !== n[k]) return GROWS[i] - nights; return 0; };
+const since = (id, nights) => { const more = until(id, nights), had = nights ? `${count(nights, 'night')} together.` : 'Your first night together.'; return more ? `${had} Does more after ${nights ? `${more} more` : count(more, 'night')}.` : `${had} As good as it gets.`; };
+const pays = d => `Pays ${d * 8}% more.`;
+function pack(W, t, said) {
+const kits = t.kits.length > 1 ? t.kits : [], now = { kit: t.kits.includes(t.was.kit) ? t.was.kit : 'student', helper: t.pals.some(p => p.id === t.was.helper) ? t.was.helper : t.pals.length && t.was.helper !== '' ? t.pals[0].id : null, depth: 0 }, open = () => t.deep ? Math.min(DEEPEST, t.deep(now.kit)) : 0;
+now.depth = Math.min(open(), Math.max(0, t.was.depth | 0));
+const kit = k => `<button type="button" class="dp-big" data-kit="${k}" aria-pressed="${k === now.kit}"><div class="dp-pic dp-him"><i>${WEAR.portrait(W, k)}</i></div><div><b>${KITS[k].name}</b><span>${esc(KITS[k].text)}</span></div></button>`;
+const pal = p => `<button type="button" class="dp-big" data-pal="${p.id}" aria-pressed="${p.id === now.helper}"><div class="dp-pic dp-pal"><img src="${WEAR.face(W, p.id)}" alt=""></div><div><b>${esc(GERM.of(p.id).name)}</b><span>${esc(does(p.id, p.nights))}</span><small>${since(p.id, p.nights)}</small></div></button>`;
+const deep = () => { const d = now.depth, top = open(); return `<button type="button" id="dp-less" aria-label="Less deep" ${d ? '' : 'disabled'}>−</button><div aria-live="polite"><b>${d ? `Depth ${d}` : 'The usual depth'}</b><span>${d ? `${esc(DEPTHS[d - 1].text)} ${pays(d)}` : 'Nothing added.'}${d === top && d < DEEPEST ? ` Clear it with this kit to open Depth ${d + 1}.` : ''}</span></div><button type="button" id="dp-deeper" aria-label="Deeper" ${d < top ? '' : 'disabled'}>+</button>`; };
+const all = () => now.depth > 1 ? `<details class="dp-all"><summary>All ${now.depth} lines</summary><ol>${lines(now.depth)}</ol></details>` : '';
+return {
+html: `${kits.length ? `${lesson(said('kit'))}<h2 class="dp-stem dp-ask" id="dp-kitH">Pack your bag</h2><div class="dp-cards3" role="group" aria-labelledby="dp-kitH">${kits.map(kit).join('')}</div>` : ''}
+${t.pals.length ? `${lesson(said('helper'))}<h2 class="dp-stem dp-ask" id="dp-palH">Who comes along?</h2><div class="dp-cards3" role="group" aria-labelledby="dp-palH">${t.pals.map(pal).join('')}</div>` : ''}
+${t.deep ? `${lesson(said('depth'))}<h2 class="dp-stem dp-ask" id="dp-deepH">How deep?</h2><div class="dp-deep" id="dp-deep" role="group" aria-labelledby="dp-deepH">${deep()}</div><div id="dp-deepAll">${all()}</div>` : ''}`,
+wire(p, tap) {
+const press = (key, v) => p.querySelectorAll(`[data-${key}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset[key] === v));
+const step = d => { const id = d > 0 ? 'deeper' : 'less'; now.depth = Math.max(0, Math.min(open(), now.depth + d)); redo(); const b = p.querySelector('#dp-' + id); (b.disabled ? p.querySelector(`#dp-${d > 0 ? 'less' : 'deeper'}`) : b).focus({ preventScroll: true }); tap(); };
+const redo = () => { const el = p.querySelector('#dp-deep'); if (!el) return; el.innerHTML = deep(); p.querySelector('#dp-deepAll').innerHTML = all(); p.querySelector('#dp-less').onclick = () => step(-1); p.querySelector('#dp-deeper').onclick = () => step(1); };
+p.querySelectorAll('[data-kit]').forEach(b => { b.onclick = () => { now.kit = b.dataset.kit; now.depth = Math.min(now.depth, open()); press('kit', now.kit); redo(); tap(); }; });
+p.querySelectorAll('[data-pal]').forEach(b => { b.onclick = () => { now.helper = now.helper === b.dataset.pal ? null : b.dataset.pal; press('pal', now.helper); tap(); }; }); redo();
+},
+choice: () => ({ ...now }),
+};
+}
+const lines = d => DEPTHS.slice(0, d).map(x => `<li>${esc(x.text)}</li>`).join('');
+const tonight = n => [n.mood && MOODS[n.mood].name, n.depth && `Depth ${n.depth}`].filter(Boolean).join(' · ');
+const along = n => `${n.helper ? `<h3>Along with you</h3><p class="dp-lead"><b>${esc(GERM.of(n.helper.id).name)}.</b> ${esc(does(n.helper.id, n.helper.nights))}${n.mood === 'friends' ? ' Double that tonight.' : ''}</p>` : ''}${n.depth ? `<h3>Depth ${n.depth}</h3><ol class="dp-all">${lines(n.depth)}</ol>` : ''}`;
+function fireside(n) { const { id, nights } = n.helper, l = PALS[id] || EVERYONE; return nights >= 10 ? l[3 - (n.seed + nights) % 2] : l[(n.seed + nights) % 3]; }
+function grew(W, n, before, after, deep) {
+const out = []; for (const id in after) { const a = before[id] || 0, b = after[id]; if (GERM.of(id).help.n[grown(b)] !== GERM.of(id).help.n[grown(a)]) out.push(card(`<div class="dp-pic dp-pal"><img src="${WEAR.face(W, id)}" alt=""></div>`, `${GERM.of(id).name} got better at helping`, does(id, b), 'Grew')); }
+if (n.won && n.depth && n.depth > deep) out.push(card(`<div class="dp-pic dp-him"><i>${WEAR.portrait(W, n.kit)}</i></div>`, `Depth ${n.depth} cleared`, n.depth < DEEPEST ? `With the ${KITS[n.kit].name.toLowerCase()}’s kit. Depth ${n.depth + 1} is open: ${lower(DEPTHS[n.depth].text)}` : `With the ${KITS[n.kit].name.toLowerCase()}’s kit. There’s nothing deeper than this.`, 'New'));
+return out.length ? `<div class="dp-grew">${out.join('')}</div>` : '';
+}
+const lower = t => t[0].toLowerCase() + t.slice(1), card = (art, name, text, tag) => `<div class="dp-big dp-show">${art}<div><b>${esc(name)}</b><span>${esc(text)}</span></div><div class="dp-rare">${tag}</div></div>`;
+module.exports = { pack, tonight, along, fireside, grew, does, until, since, CSS };
+});
+/* ---- world/weather.js ---- */
+def("world/weather.js", function(module, require){
+'use strict';
+const { rand, pick, lerp, hex, C } = require("world/kit.js"), col = a => a.map(hex);
+const mix = (a, b, k) => a.map((v, i) => i < b.length ? lerp(v, b[i], k) : v), FAMILY = { scaling: '#7fe0d0', handpiece: '#ffb35c', medicine: '#ff8fa3', prevention: '#8fc7ff', restoration: '#e6d3a3' };
+const PETAL = col(['#6f8a4a', '#a9813f', '#c46a3a']), SUGAR = col(['#ffd1e6', '#fff4fa', '#ff9ccb']), GRIT = col(['#cbb994', '#a8926b', '#e6d8b8']), HEART = col(['#ff8fa3', '#ffc1cc']), SOAP = [.8, 1, 1.1], MIST = [.72, .66, .84];
+const air = (e, c, k) => { e.fogC = [...mix(e.fogC, c, k).slice(0, 3), 1]; };
+const LOOKS = {
+fog(w, e, { X, Y, drift }) { e.fog = [-120, 260, .9, 0]; air(e, MIST, .55); e.ray[0] *= .4; for (let i = 0; i < 5; i++) w.E.fx(1, X(drift(i, 9)), Y(14 + i % 3 * 16), 100 - i * 30, 120, 20, 0, 0, MIST, .22, false); },
+payday(w, e, { some }) { air(e, [.62, .42, .16], .5); e.warm = [1.12, 1.03, .84]; some(9, () => w.bit({ k: 7, x: rand(-160, 175), y: rand(150, 190), vy: rand(-70, -42), s: rand(2, 3), life: 3.2, c: C.gold, z: rand(-10, 118) })); some(6, () => w.bit({ k: 2, x: rand(-160, 175), y: rand(20, 150), s: rand(4, 7), s1: .4, life: .7, c: C.gold, add: true, z: 110 })); },
+sugar(w, e, { some }) { air(e, [.62, .28, .5], .5); e.warm = [1.1, .96, 1.04]; some(16, () => w.bit({ k: 0, x: rand(-170, 180), y: 180, vy: rand(-95, -60), vx: rand(-12, 12), s: pick([.6, 1]), life: 2.6, c: pick(SUGAR), z: rand(-30, 120) })); },
+lowtide(w, e, { X, Y, some }) { air(e, [.04, .34, .42], .8); e.moonC = [.3, 1.05, 1.25, 1]; e.warm = [.9, 1.04, 1.06]; w.E.light(X(20), Y(6), 80, 220, .45, C.teal, .1); some(5, () => w.bit({ k: 7, x: rand(-160, 170), y: 175, vy: -10, g: 260, s: rand(1.6, 2.4), life: 1.15, c: [.55, .9, .95], z: rand(-20, 116) })); },
+fullmoon(w, e) { e.moon = [...e.moon.slice(0, 3), .62]; e.moonC = [.85, .98, 1.35, 1]; e.ray[0] = .5; e.amb = [e.amb[0] + .05, ...e.amb.slice(1)]; },
+tangled(w, e, { some }) { air(e, [.16, .26, .14], .6); e.moonC = [.7, 1.05, .8, 1]; some(1.6, () => w.bit({ k: 5, x: rand(-160, 170), y: 175, vy: rand(-30, -18), vx: rand(-14, 14), s: rand(1.6, 2.8), life: 5, vr: 2, c: pick(PETAL), z: rand(-20, 110) })); },
+echo(w, e, { X, Y, beat }) { air(e, [.16, .3, .42], .6); for (let i = 0; i < 4; i++) { const t = (w.time * .3 + i / 4) % 1; w.E.fx(3, X(10), Y(62), -40, 24 + t * 230, 18 + t * 150, 0, .93, C.teal, (1 - t) * .5 * beat, true); } },
+dry(w, e, { some }) { air(e, [.5, .36, .22], .65); e.warm = [1.12, 1, .84]; e.ray[0] *= 1.6; some(7, () => w.bit({ k: 0, x: rand(-190, 120), y: rand(4, 120), vx: rand(14, 36), vy: rand(-3, 5), s: .6, life: 3.4, c: GRIT[2], a: .7, z: rand(-30, 120) })); },
+visitors(w, e, { X, Y, calm }) { air(e, [.12, .07, .2], .45); for (let i = 0; i < 8; i++) { const t = calm ? 1 : (w.time * .5 + i * 1.37) % 4.6, x = X([-150, -112, -76, -30, 26, 74, 120, 160][i], .8), y = Y([74, 118, 92, 132, 112, 138, 98, 126][i], .8); if (t > 3.6 || t % 1.9 < .09) continue; for (const k of [-5, 5]) { w.E.fx(7, x + k, y, 60, 3.6, 4.4, 0, 0, i % 2 ? C.gold : C.mint[1], 1, false); w.E.fx(0, x + k + Math.sin(w.time * .8 + i), y, 61, 1, 1.6, 0, 0, [.08, .04, .1], 1, false); } } },
+cleaning(w, e, { some }) { e.warm = [.98, 1.04, 1.06]; air(e, [.28, .42, .5], .45); some(3.4, () => w.bit({ k: 3, x: rand(-150, 165), y: rand(0, 40), vy: rand(16, 30), vx: rand(-6, 6), s: rand(2.5, 5), s1: rand(5, 7), life: rand(2.6, 4), c: SOAP, add: true, a: .7, z: rand(-10, 110) })); },
+lantern(w, e, { X, Y, fl }) { air(e, [.5, .26, .2], .5); e.warm = [1.12, 1, .86]; for (let i = 0; i < 9; i++) { const y = (w.time * (9 + i % 3 * 3) + i * 53) % 250 - 20, x = [-158, -120, -82, -44, -4, 38, 78, 116, 156][i] + Math.sin(w.time * .5 + i * 2) * 9, a = X(x, .9), b = Y(y, .9), k = 1 + i % 3 * .25; w.E.fx(1, a, b, 58, 24 * k, 24 * k, 0, 0, C.fire, .75 * fl(i), true); w.E.fx(0, a, b, 60, 5 * k, 6.5 * k, 0, 0, [.95, .5, .22], 1, false); w.E.fx(0, a, b - 7 * k, 61, 3.4 * k, 1, 0, 0, [.5, .2, .16], 1, false); w.E.fx(0, a, b + 2, 61, 3 * k, 4 * k, 0, 0, [1.2, .95, .5], 1, false); if (i % 3 === 0) w.E.light(a, b, 50, 110, .3 * fl(i), C.warm, .05); } },
+sleepy(w, e, { some }) { e.amb = [e.amb[0] * .8, ...e.amb.slice(1)]; air(e, [.14, .13, .34], .7); e.vig = .72; e.warm = [.92, .95, 1.1]; some(1.3, () => w.bit({ k: 1, x: rand(-140, 150), y: rand(10, 70), vy: rand(4, 9), vx: rand(-4, 4), s: 5, s1: 2, life: 4, c: C.blue, a: .55, add: true, z: rand(0, 110) })); },
+windy(w, e, { X, Y, some, calm }) { air(e, [.36, .4, .5], .4); for (let i = 0; i < 11 && !calm; i++) { const x = (w.time * (250 + i * 31) + i * 131) % 680 - 340, y = 14 + i * 16 + Math.sin(x * .02 + i) * 6; w.E.fx(0, X(x), Y(y), i % 2 ? 108 : -10, 26 + i % 4 * 9, .5, 0, 0, C.snow[1], .34, true); } some(9, () => w.bit({ k: 5, x: -200, y: rand(10, 150), vx: rand(150, 230), vy: rand(-18, 18), s: rand(2.2, 3.6), life: 2.6, vr: 6, c: pick(PETAL), z: rand(0, 116) })); },
+friends(w, e, { some }) { air(e, [.55, .22, .34], .5); e.warm = [1.08, .99, .99]; some(7, () => w.bit({ k: 8, x: rand(-155, 165), y: rand(4, 70), vy: rand(16, 30), vx: rand(-6, 6), s: rand(4.5, 7), s1: 3, life: rand(2.4, 3.8), c: pick(HEART), z: rand(20, 116) })); },
+family(w, e, { X, Y, some, family }) { const c = hex(FAMILY[family] || FAMILY.scaling); air(e, c.map(v => v * .5), .6); w.E.light(X(10), Y(120), 60, 260, .5, c.map(v => v * 1.3), .08); some(9, () => w.bit({ k: 2, x: rand(-160, 170), y: rand(10, 150), vy: rand(4, 14), s: rand(3.5, 6.5), s1: .3, life: rand(1.2, 2.2), c, add: true, z: rand(0, 116) })); },
+tartar(w, e, { some }) { air(e, [.42, .37, .28], .65); e.warm = [1.05, 1, .9]; some(9, () => w.bit({ k: 0, x: rand(-170, 175), y: 178, vy: rand(-60, -34), s: pick([.6, 1, 1.5]), life: 4, c: pick(GRIT), z: rand(-30, 118) })); },
+};
+const weather = (mood, family) => LOOKS[mood] ? w => (e, at) => {
+const calm = w.calm, some = (n, f) => { for (let k = calm ? 0 : n * at.dt; k > 0; k--) if (Math.random() < k) f(); }, drift = (i, v) => ((calm ? 0 : w.time * v) + i * 118 + 400) % 560 - 280;
+LOOKS[mood](w, e, { ...at, calm, some, drift, family, beat: calm ? .6 : 1 }); return e;
+} : null;
+module.exports = { weather, LOOKS };
+});
 /* ---- more.js ---- */
 def("more.js", function(module, require){
 'use strict';
-const paper = require("rules/molar.js"), molar = require("ui/molar.js"), notice = require("ui/notice.js");
-{ const s = document.createElement('style'); s.textContent = molar.CSS; document.head.append(s); }
-module.exports = { issue: paper.issue, print: molar.print, notice };
+const paper = require("rules/molar.js"), molar = require("ui/molar.js"), notice = require("ui/notice.js"), packing = require("ui/pack.js"), { wear, face } = require("world/wear.js"), { weather } = require("world/weather.js");
+{ const s = document.createElement('style'); s.textContent = molar.CSS + packing.CSS; document.head.append(s); }
+module.exports = { issue: paper.issue, print: molar.print, notice, packing, wear, face, weather };
 });
 window.BoardsPocketMore = require("more.js");
 })();
