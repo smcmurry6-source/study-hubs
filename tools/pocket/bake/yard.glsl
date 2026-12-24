@@ -67,6 +67,6 @@ void model(vec3 p){p.y-=.8*sin(P[0]);p.xy=rot(.05*sin(P[0]+.8))*p.xy;vec3 h=p;h.
 #endif
 #ifdef SNOWCAP
 // snow on top of a wall that runs away from the corner at 0,0 along +z. P: 0 which stretch of it, 1 it turns the corner
-void model(vec3 q){float k=P[0],o=k*C;vec3 w=q;float sn=rbox(w-vec3(-2.,48.8+1.2*sin((w.z+o)*.16+k*2.),54),vec3(4.6,2.6,61),1.6);A(max(sn,w.z-C)*.9,SNOW,.12);for(float i=0.;i<7.;i++)A(cone(q,vec3(1.9,46.,8.+i*16.5+4.*h11(i+k)),vec3(2.1,41.-3.*h11(i*2.+k),8.+i*16.5+4.*h11(i+k)),1.,.2),GLASS,.2);
-  if(P[1]>.5){vec3 v=q.zyx;float s2=rbox(v-vec3(-2.,48.8+1.2*sin((v.z)*.16+2.),54),vec3(4.6,2.6,61),1.6);A(max(s2,v.z-C)*.9,SNOW,.12);}}
+void model(vec3 q){float k=P[0],o=k*C;vec3 w=q;float sn=rbox(w-vec3(-2.,49.7+.9*sin((w.z+o)*.16+k*2.),54),vec3(4.6,2.6,61),1.6);A(max(sn,w.z-C)*.9,SNOW,.12);for(float i=0.;i<7.;i++)A(cone(q,vec3(1.9,46.,8.+i*16.5+4.*h11(i+k)),vec3(2.1,41.-3.*h11(i*2.+k),8.+i*16.5+4.*h11(i+k)),1.,.2),GLASS,.2);
+  if(P[1]>.5){vec3 v=q.zyx;float s2=rbox(v-vec3(-2.,49.7+.9*sin((v.z)*.16+2.),54),vec3(4.6,2.6,61),1.6);A(max(s2,v.z-C)*.9,SNOW,.12);}}
 #endif
