@@ -31,4 +31,19 @@ module.exports = {
     { id: 'flags', name: 'Flags across the lane', at: [84, 113, .86], needs: 'told2', says: ['Every flag says TUESDAY on one side. On the other side it says NO.', 'It’s for a festival. Everybody’s sure of that. Nobody’s sure which.'] },
     { id: 'flowers', name: 'Flowers on the path', at: [-26, 2, 1], needs: 'flowers:1', says: ['It used to be sore here. Now there’s a bee.', 'They grew overnight. Nobody planted them. Everyone’s taking credit.'] },
   ],
+  /* the legend is the miner who never came up. The rails are where all the sugar goes (docs/boards/game/OUTLINE.md, The Night Fair) */
+  enamel: [
+    { id: 'mine', name: 'The way into the mine', at: [20, 24, .8], says: ['“He went down for one more bag,” they say, “and never came up.” They can’t say who he was.', 'IN MEMORY OF THE MINER, says a brass plate. There isn’t a name on it. There never was.', '“He had the smallest boots in the whole mine,” says somebody. “That’s how you’d know him.”', '“You can hear him digging,” they say. It’s more like humming.', ['The lamp in there is lit. The oil’s fresh.', 'dot1'], ['There are very small footprints going in. There are very small footprints coming out. Nobody tells that part.', 'dot2']] },
+    { id: 'wheel', name: 'The wheel over the mine', at: [62, 116, .8], says: ['It’s going round. It isn’t lifting anyone.', 'It squeaks on the same note every time. The canary says it’s flat.', ['It’s stopped. The whole hill is quieter, and nobody can sleep.', 'dot3']] },
+    { id: 'rails', name: 'The rails', at: [-20, 5, 1], says: ['They’re shiny. Something has been using them.', 'In at one side of the mine and out at the other. There’s a sign: TO THE FAIR. There isn’t a fair.', 'Timmy puts an ear to one. It’s cold. That was the whole discovery.'] },
+    { id: 'post', name: 'The signpost', at: [-74, 28, 1], says: ['UP. FURTHER UP. COOKIES.', '“Mine closed,” says one arm. Somebody has crossed out the d, and then the c.', ['It used to point at the snow and say DON’T. Now it says GO ON, THEN.', 'dot1']] },
+    { id: 'snowman', name: 'The snowman', at: [100, 27, .8], says: ['It has two eyes, a green scarf and a full set of teeth. Somebody cares.', 'It has a hat, and it takes it off to nobody.', ['It’s thinner than it was. This snow isn’t good for anyone.', '!dot1'], ['It’s put on weight. Everybody’s very pleased.', 'dot2']] },
+    { id: 'skis', name: 'A pair of skis', at: [142, 30, .8], says: ['One says LEFT. So does the other one.', 'They’ve been here since the last time somebody went up, and came down some other way.'] },
+    { id: 'crystal', name: 'A crystal', at: [136, 10, 1], says: ['Enamel: the hardest thing in the body, and still a bit nervous around lemonade.', 'Timmy’s in there fourteen times, upside down. He waves. They all do.'] },
+    { id: 'icicles', name: 'Icicles', at: [40, -20, 1], says: ['They ring if you flick them. He’s done four. A fifth, and it’s nearly a tune.', 'They drip, and then think better of it.'] },
+    { id: 'hut', name: 'A window with a light in it', at: [-72, 38, .8], says: ['“Shut that, you’re letting the tooth in.”', 'Someone is knitting. It’s one mitten. It’s blue. They look guilty.'] },
+    { id: 'fizz', name: 'The snow', at: [-28, -6, 1], needs: '!dot1', says: ['It fizzes. Timmy puts his tongue back in.', 'It’s eaten through a bucket. The bucket was there to measure it.'] },
+    { id: 'flakes', name: 'Ordinary snow', at: [-28, -6, 1], needs: 'dot1', says: ['It’s only snow. He checked, with his tongue. He checked twice.', 'It’s settled on everything, very evenly, like an opinion.'] },
+    { id: 'string', name: 'Paper snowflakes on a string', at: [112, 112, .86], needs: 'dot2', says: ['No two are alike. One of them is a duck.', 'They’re made out of old sugar bags. HEIGHTS MINE, says one, and then half a date.'] },
+  ],
 };

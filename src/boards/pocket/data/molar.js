@@ -11,7 +11,9 @@
 'use strict';
 module.exports = {
   heads: [
-    ['Pocket cleared in Gumwood', 'Timmy was back up by a sensible hour with both mittens. Residents report a draft. It is thought to be fresh air.', 'won'],
+    ['Pocket cleared in Gumwood', 'Timmy was back up by a sensible hour with both mittens. Residents report a draft. It is thought to be fresh air.', 'won at:gumwood'],
+    ['Snow in the Heights, then none', 'Timmy came down before midnight with a red nose and a clean pocket. The Heights say it’s the first quiet they’ve heard in a month.', 'won at:enamel'],
+    ['Mine shuts, never having opened', 'The wheel over Enamel Heights has stopped. Nobody had been working there, and all of them have been sent home.', 'won dot3 at:enamel'],
     ['Quiet night, thanks to someone', 'Nothing was heard from below after midnight except, some say, sweeping. The practice had no comment. It had tea.', 'won'],
     ['Gums “feeling much more like gums”', 'A patient spoke to this paper on the way home. We asked for more detail. They smiled, which we suppose is the detail.', 'won'],
     ['Second time does it', 'The same pocket, the same Timmy, a different morning. Asked for the secret, he held up his lunchbox.', 'won again'],
@@ -25,6 +27,7 @@ module.exports = {
     ['Lamp left burning', 'The light over the dental practice stayed on until late. Neighbors say they slept better for it.', 'lost'],
     ['Whole town has toothache', 'It began last week, in every house at once. Nobody has said the word “candy” to this paper, though several had some in their pockets.', '!told1'],
     ['Candy on the doorsteps again', 'Striped, wrapped, and nobody’s. The bakery wishes it known that it is not the bakery.', 'told1'],
+    ['Old sugar mine heard running', 'It shut years ago. We asked who’d started it. Everyone we asked was looking at somebody else.', 'dot1 !dot3'],
     ['Nothing happened on Tuesday', 'We sent someone to check. They have not come back, but they did send a postcard.'],
     ['Gull', 'It is still here.'],
     ['Town clock and dental clock disagree', 'One says it is now. The other says ten past four. Gus is standing between them.'],
@@ -53,7 +56,7 @@ module.exports = {
     ['SLED for sale. Steers itself. That is also why it’s for sale.', 'snow'], ['ONE MITTEN, red. Its friend is welcome to call.', 'winter'], ['GOSLINGS are crossing the harbor road whenever they feel like it.', 'spring'], ['ICE. We had some.', 'summer'], ['LEAVES, all sizes. Take as many as you like. Please.', 'fall'],
     ['IF YOU CAN READ THIS you are facing the right way. The Harbor Road Committee.', 'fog'], ['UMBRELLA, found inside out. Will swap for one that isn’t.', 'rain'],
     ['DENTIST now seeing patients on the harbor road. Bring your own teeth.', 'cases'], ['TO WHOEVER keeps petting the cat at the dental practice: some of us would like a turn.', 'pets:5'], ['VISITING HOURS at the glass house: whenever they wave.', 'room:terrarium friends'], ['PLANTS cheered up. Ask for Theo.', 'staff:theo'],
-    ['CRAB CRATES. We are out. Someone on the harbor road is decorating.', 'decor'], ['PICNICS. Gumwood, by the flowers. Bring something small.', 'flowers:3'], ['LARGE ROCK seeks somewhere quiet to sit still. Has references.', 'beat:calculus'], ['BRUSHES, all sizes, slightly built into a fence.', 'told2'],
+    ['CRAB CRATES. We are out. Someone on the harbor road is decorating.', 'decor'], ['PICNICS. Gumwood, by the flowers. Bring something small.', 'flowers:3'], ['LARGE ROCK seeks somewhere quiet to sit still. Has references.', 'beat:calculus'], ['MITTEN, blue, one. The other one is with its owner, who is tall.', 'did:yeti:rest'], ['WANTED: miners. No, sorry. WANTED: whoever has been doing it.', 'dot2'], ['BRUSHES, all sizes, slightly built into a fence.', 'told2'],
   ],
   fixed: [
     'We said the clock at the dental practice was wrong. It was right, twice.', 'We said the ferry sank. It was docking. Captain Juno has been to see us about it.', 'A picture of a molar was printed upside down. The molar has been very good about it.', 'We said the moon was full. It had only eaten well.',

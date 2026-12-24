@@ -362,6 +362,20 @@
   ["dot", "wrap:gumwood", "Show me that wrapper? Hm. Not one of mine. Mine don’t have anything to say."],
   ["marlo", "told1 old:wrap:gumwood", "One wrapper, one word. I gave it a page of its own in the logbook, in case it gets company."],
   ["radio", "wrap:gumwood", "A candy wrapper with a word in it. One word! Either it’s a message or it’s a very short book. I have not read the ending. I feel ill."],
+  ["marlo", "told1 did:yeti:rest", "A very large fellow came by the rocks, asking about a mitten. Blue. It’s in the logbook, under Lost."],
+  ["pip", "did:yeti:rest", "You met a YETI? Are they all missing a mitten, or is it the one? I’ve got some string he can have."],
+  ["rosa", "did:hopeful2:tip", "That résumé’s back. Under “experience” it says “mine.” I asked whose. It says that’s the trouble."],
+  ["germ", "did:box2:bargain", "You’re the one who licked the box! It’s asking if you got your tongue back."],
+  ["radio", "did:canary:tip", "A canary has rung in to say a dentist held her sign up for an hour. She said it wasn’t straight. She said to say thank you."],
+  ["quill", "old:did:canary:drawer", "I sat with a canary down there. Lovely stove. She says you filled it. We did not discuss who’s running the mine. I know, of course."],
+  ["germ", "beat:cavity", "You filled in the big one? I used to do my echoes in there."],
+  ["letter", "old:beat:whitespot", "I was hit forty times before anyone thought to give me something back. I’m nearly see-through. I mean that kindly. Yours, a spot."],
+  ["dot", "old:dot1", "Eight tastes yesterday. I’ve put it on the wall in flour, like Marlo with his book. Don’t tell Marlo."],
+  ["dot", "dot3", "Cold water, first thing. I stand there and grin at it. Pip thinks I’ve gone wrong."],
+  ["pip", "dot3", "Mum’s got a filling and I’m not allowed to see it any more today. I’ve seen it nine times."],
+  ["rosa", "old:dot2", "Dot asked me about old post again. I said I’d let her know. I will let her know."],
+  ["dot", "wrap:enamel", "“Your.” Your what? That’s neat writing. Whoever it is had somebody to teach them."],
+  ["radio", "wrap:gumwood wrap:enamel", "We have a second wrapper. “Kept.” “Your.” I tried them both ways round on the air. Four people rang in, and one of them was crying."],
   ["rosa", "away", "There you are. Your mug’s on its hook. I turned it so the handle faces you."],
   ["marlo", "told1 away", "“Timmy, back soon.” I wrote that every morning. This morning I got to cross it out."],
   ["floss", "away", "Floss has been sleeping on your coat. There is some coat left."],
@@ -370,7 +384,9 @@
  ],
  "molar": {
   "heads": [
-   ["Pocket cleared in Gumwood", "Timmy was back up by a sensible hour with both mittens. Residents report a draft. It is thought to be fresh air.", "won"],
+   ["Pocket cleared in Gumwood", "Timmy was back up by a sensible hour with both mittens. Residents report a draft. It is thought to be fresh air.", "won at:gumwood"],
+   ["Snow in the Heights, then none", "Timmy came down before midnight with a red nose and a clean pocket. The Heights say it’s the first quiet they’ve heard in a month.", "won at:enamel"],
+   ["Mine shuts, never having opened", "The wheel over Enamel Heights has stopped. Nobody had been working there, and all of them have been sent home.", "won dot3 at:enamel"],
    ["Quiet night, thanks to someone", "Nothing was heard from below after midnight except, some say, sweeping. The practice had no comment. It had tea.", "won"],
    ["Gums “feeling much more like gums”", "A patient spoke to this paper on the way home. We asked for more detail. They smiled, which we suppose is the detail.", "won"],
    ["Second time does it", "The same pocket, the same Timmy, a different morning. Asked for the secret, he held up his lunchbox.", "won again"],
@@ -384,6 +400,7 @@
    ["Lamp left burning", "The light over the dental practice stayed on until late. Neighbors say they slept better for it.", "lost"],
    ["Whole town has toothache", "It began last week, in every house at once. Nobody has said the word “candy” to this paper, though several had some in their pockets.", "!told1"],
    ["Candy on the doorsteps again", "Striped, wrapped, and nobody’s. The bakery wishes it known that it is not the bakery.", "told1"],
+   ["Old sugar mine heard running", "It shut years ago. We asked who’d started it. Everyone we asked was looking at somebody else.", "dot1 !dot3"],
    ["Nothing happened on Tuesday", "We sent someone to check. They have not come back, but they did send a postcard."],
    ["Gull", "It is still here."],
    ["Town clock and dental clock disagree", "One says it is now. The other says ten past four. Gus is standing between them."],
@@ -434,6 +451,8 @@
    ["CRAB CRATES. We are out. Someone on the harbor road is decorating.", "decor"],
    ["PICNICS. Gumwood, by the flowers. Bring something small.", "flowers:3"],
    ["LARGE ROCK seeks somewhere quiet to sit still. Has references.", "beat:calculus"],
+   ["MITTEN, blue, one. The other one is with its owner, who is tall.", "did:yeti:rest"],
+   ["WANTED: miners. No, sorry. WANTED: whoever has been doing it.", "dot2"],
    ["BRUSHES, all sizes, slightly built into a fence.", "told2"]
   ],
   "fixed": ["We said the clock at the dental practice was wrong. It was right, twice.", "We said the ferry sank. It was docking. Captain Juno has been to see us about it.", "A picture of a molar was printed upside down. The molar has been very good about it.", "We said the moon was full. It had only eaten well.", "The answers to last week’s crossword were wrong. The crossword was right.", "We wrote “public hearing.” It was a public herring. It has been put back.", "We called Marlo’s lighthouse “tall.” It is two hundred and eleven steps.", "Yesterday’s paper said “today.” We regret this every day."],
@@ -709,6 +728,151 @@
     ],
     "needs": "flowers:1",
     "says": ["It used to be sore here. Now there’s a bee.", "They grew overnight. Nobody planted them. Everyone’s taking credit."]
+   }
+  ],
+  "enamel": [
+   {
+    "id": "mine",
+    "name": "The way into the mine",
+    "at": [
+     20,
+     24,
+     0.8
+    ],
+    "says": [
+     "“He went down for one more bag,” they say, “and never came up.” They can’t say who he was.",
+     "IN MEMORY OF THE MINER, says a brass plate. There isn’t a name on it. There never was.",
+     "“He had the smallest boots in the whole mine,” says somebody. “That’s how you’d know him.”",
+     "“You can hear him digging,” they say. It’s more like humming.",
+     ["The lamp in there is lit. The oil’s fresh.", "dot1"],
+     ["There are very small footprints going in. There are very small footprints coming out. Nobody tells that part.", "dot2"]
+    ]
+   },
+   {
+    "id": "wheel",
+    "name": "The wheel over the mine",
+    "at": [
+     62,
+     116,
+     0.8
+    ],
+    "says": [
+     "It’s going round. It isn’t lifting anyone.",
+     "It squeaks on the same note every time. The canary says it’s flat.",
+     ["It’s stopped. The whole hill is quieter, and nobody can sleep.", "dot3"]
+    ]
+   },
+   {
+    "id": "rails",
+    "name": "The rails",
+    "at": [
+     -20,
+     5,
+     1
+    ],
+    "says": ["They’re shiny. Something has been using them.", "In at one side of the mine and out at the other. There’s a sign: TO THE FAIR. There isn’t a fair.", "Timmy puts an ear to one. It’s cold. That was the whole discovery."]
+   },
+   {
+    "id": "post",
+    "name": "The signpost",
+    "at": [
+     -74,
+     28,
+     1
+    ],
+    "says": [
+     "UP. FURTHER UP. COOKIES.",
+     "“Mine closed,” says one arm. Somebody has crossed out the d, and then the c.",
+     ["It used to point at the snow and say DON’T. Now it says GO ON, THEN.", "dot1"]
+    ]
+   },
+   {
+    "id": "snowman",
+    "name": "The snowman",
+    "at": [
+     100,
+     27,
+     0.8
+    ],
+    "says": [
+     "It has two eyes, a green scarf and a full set of teeth. Somebody cares.",
+     "It has a hat, and it takes it off to nobody.",
+     ["It’s thinner than it was. This snow isn’t good for anyone.", "!dot1"],
+     ["It’s put on weight. Everybody’s very pleased.", "dot2"]
+    ]
+   },
+   {
+    "id": "skis",
+    "name": "A pair of skis",
+    "at": [
+     142,
+     30,
+     0.8
+    ],
+    "says": ["One says LEFT. So does the other one.", "They’ve been here since the last time somebody went up, and came down some other way."]
+   },
+   {
+    "id": "crystal",
+    "name": "A crystal",
+    "at": [
+     136,
+     10,
+     1
+    ],
+    "says": ["Enamel: the hardest thing in the body, and still a bit nervous around lemonade.", "Timmy’s in there fourteen times, upside down. He waves. They all do."]
+   },
+   {
+    "id": "icicles",
+    "name": "Icicles",
+    "at": [
+     40,
+     -20,
+     1
+    ],
+    "says": ["They ring if you flick them. He’s done four. A fifth, and it’s nearly a tune.", "They drip, and then think better of it."]
+   },
+   {
+    "id": "hut",
+    "name": "A window with a light in it",
+    "at": [
+     -72,
+     38,
+     0.8
+    ],
+    "says": ["“Shut that, you’re letting the tooth in.”", "Someone is knitting. It’s one mitten. It’s blue. They look guilty."]
+   },
+   {
+    "id": "fizz",
+    "name": "The snow",
+    "at": [
+     -28,
+     -6,
+     1
+    ],
+    "needs": "!dot1",
+    "says": ["It fizzes. Timmy puts his tongue back in.", "It’s eaten through a bucket. The bucket was there to measure it."]
+   },
+   {
+    "id": "flakes",
+    "name": "Ordinary snow",
+    "at": [
+     -28,
+     -6,
+     1
+    ],
+    "needs": "dot1",
+    "says": ["It’s only snow. He checked, with his tongue. He checked twice.", "It’s settled on everything, very evenly, like an opinion."]
+   },
+   {
+    "id": "string",
+    "name": "Paper snowflakes on a string",
+    "at": [
+     112,
+     112,
+     0.86
+    ],
+    "needs": "dot2",
+    "says": ["No two are alike. One of them is a duck.", "They’re made out of old sugar bags. HEIGHTS MINE, says one, and then half a date."]
    }
   ]
  }

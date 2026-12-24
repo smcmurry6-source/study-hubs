@@ -4,9 +4,11 @@
    it is to begin with. Real disease is never the joke, and neither is trying to quit. Under 110 words a scene, so nobody is
    ever more than 45 seconds from a question (tools/ci/game-data.test.js counts). */
 'use strict';
-const PATIENTS = require('./patients.js'), M = 'marlo', YOU = 'you';
+const PATIENTS = require('./patients.js'), M = 'marlo', D = 'dot', YOU = 'you';
 /* the frames of `marlo` in tools/pocket/bake/frames.js: [quiet, talking] */
 const FACES = { calm: [0, 1], worried: [2, 3], counting: [4, 1], glad: [5, 1], laughing: [6, 6], away: [7, 7] };
+/* and of `dot`. A region whose teller isn't Marlo has its own (`faces`) */
+const DOT = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const STORY = {
   gumwood: { ...PATIENTS.gumwood, nights: [
     { before: [
@@ -45,6 +47,49 @@ const STORY = {
       [M, 'counting', 'Four times a year. That goes in the logbook, right under day six.'],
       [null, 'calm', 'The raft had gone with the tide. Timmy asked them where. Away from the sweet, they said.', 'uneasy'],
       [M, 'glad', 'I’ll keep the lamp lit, then. In case anyone small is out there.', ''],
+    ] },
+  ] },
+  enamel: { ...PATIENTS.enamel, faces: DOT, nights: [
+    { before: [
+      [D, 'calm', 'Buns first, then the tooth. It’s only cold water that does it. And cold air. And the spoon.'],
+      [YOU, 'calm', 'Do you taste things while you bake?'],
+      [D, 'pointing', 'Forty times a day, a lick at a time. That’s not eating. That’s work.'],
+      [D, 'short', 'And the striped stuff on the doorsteps isn’t mine, before you ask. Everyone asks.', 'uneasy'],
+      [null, 'calm', 'She dusts the flour off the chair, the lamp and Timmy.', ''],
+    ], after: [
+      [D, 'glad', 'Well. It’s stopped arguing with the spoon.'],
+      [YOU, 'calm', 'It’s a white spot. The tooth has lost some mineral there, and it isn’t a hole yet. Fluoride can help turn it back.'],
+      [YOU, 'calm', 'So can fewer licks. Every one of them starts it off again.'],
+      [D, 'pointing', 'Forty, I said. It might be fifty.'],
+      [null, 'lost', 'Timmy says the old sugar mine is running. He looked in. There was nobody in it.', 'uneasy'],
+    ] },
+    { before: [
+      [D, 'calm', 'Nine a day now. I put the spoon on the high shelf. I’m not tall.'],
+      [D, 'sorry', 'But there’s another one, at the back. I can feel a hole in it with my tongue.', 'sad'],
+      [YOU, 'calm', 'Then we’ll clean it out and fill it, and leave you as much tooth as we can.'],
+      [D, 'away', 'That practice of yours. It was shut up a long time. Did any old post ever turn up?', 'uneasy'],
+      [D, 'short', 'Never mind. Are those buns yours or mine? They’re yours. Eat them.', ''],
+    ], after: [
+      [D, 'laughing', 'A ghost made of chalk? You hit him, and he said thank you?', 'funny'],
+      [YOU, 'calm', 'Hitting him doesn’t help. He’s only enamel that lost something. You have to give it back.'],
+      [D, 'lost', 'Give it back. Hm. And if it’s been years?', 'sad'],
+      [YOU, 'calm', 'Then it’s still worth trying.'],
+      [D, 'pointing', 'You’re a good one. You’re too thin, but you’re a good one.', ''],
+    ] },
+    { before: [
+      [D, 'calm', 'Pip wants to know if you’re keeping the hole. Pip’s seven.', 'funny'],
+      [D, 'sorry', 'I put this off. I had buns in. My mother would have dragged me here by the apron.', 'sad'],
+      [D, 'away', 'She won’t have a sore tooth in the house. She won’t say why, either.'],
+      [YOU, 'calm', 'You’re here now, and that’s in good time.', ''],
+      [D, 'lost', 'How deep does it go?', 'uneasy'],
+      [YOU, 'calm', 'Through the enamel and into the dentin. It hasn’t reached the nerve. Tonight we stop it.'],
+    ], after: [
+      [D, 'glad', 'I’ve had cold water. I’ve had the cold spoon. I stood in the street with my mouth open.'],
+      [YOU, 'calm', 'It’s filled, and most of that tooth is still yours. Keep the sweet things to mealtimes.'],
+      [D, 'laughing', 'So I’m to have pudding. I’ll tell everyone a dentist said so.', 'funny'],
+      [null, 'lost', 'Timmy says the mine has stopped. Somebody left a lamp lit down there, hung very low.', 'uneasy'],
+      [D, 'away', 'That post. If it ever does turn up, it’d smell of bread.', 'sad'],
+      [null, 'away', 'At her desk, Rosa looks at a drawer, and doesn’t say anything.'],
     ] },
   ] },
 };

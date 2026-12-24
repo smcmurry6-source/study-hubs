@@ -2,16 +2,18 @@
    sky. Nobody says the same thing twice until they have said everything that fits. Pure: nothing here draws or saves. */
 'use strict';
 const { REGULARS, STAFF } = require('../data/town.js'), GERM = require('../data/germs.js'), M = require('./memory.js'), DAY = 864e5, LATELY = 2 * DAY, STEPS = [1, 3, 5, 10, 25, 50, 100];
+/* what the nights of a region's story are called, once they've been told: told1 to told3 are Gumwood's */
+const TELLS = { gumwood: 'told', enamel: 'dot' };
 /* save: save.js's. sky: world/yard.js look(), { s: the season, part, wet }. who: ids of whoever is in. Gives a Set of words */
 function facts(save, sky, who = [], now = Date.now()) {
   const t = new Set(), on = (k, x) => { if (x) t.add(k); }, best = save.data.best, eve = save.eve, near = eve && now - eve.at < LATELY && now >= eve.at - DAY ? eve : null, any = p => Object.keys(best).some(k => k.startsWith(p) && best[k] > 0);
   if (sky) { t.add(sky.s.name); t.add(sky.part); for (const k of ['snow', 'rain', 'fog']) on(k, sky.wet[k] > .35); }
-  if (near) { t.add(near.won ? 'won' : 'lost'); on('again', near.again); on('made', near.friends && near.friends.length); on('bloom', near.bloom); }
+  if (near) { t.add(near.won ? 'won' : 'lost'); t.add('at:' + (near.r || 'gumwood')); on('again', near.again); on('made', near.friends && near.friends.length); on('bloom', near.bloom); }
   const run = near && near.won ? near.run || 0 : 0;
-  for (const k of [1, 2, 3]) on('told' + k, best[`told:gumwood:${k}:after`]);
+  for (const r in TELLS) for (const k of [1, 2, 3]) on(TELLS[r] + k, best[`told:${r}:${k}:after`]);
   on('friends', any('friend:')); on('gifts', any('thanks:')); on('cases', save.cases); on('decor', Object.keys(save.goods).length); on('pets', save.pets);
   /* what's remembered, each under its own name, and old: once it's a week ago. got: beaten after it had won */
-  for (const k in best) { const d = M.ago(best[k], now); if (d === null) continue; const w = k.replace(/^told:gumwood:(\d):after$/, 'told$1'); t.add(w); on('old:' + w, d >= 7); if (k.startsWith('beat:')) on('got:' + k.slice(5), best['lost:' + k.slice(5)] >= best[k]); }
+  for (const k in best) { const d = M.ago(best[k], now); if (d === null) continue; const w = k.replace(/^told:(\w+):(\d):after$/, (m, r, n) => (TELLS[r] || r) + n); t.add(w); on('old:' + w, d >= 7); if (k.startsWith('beat:')) on('got:' + k.slice(5), best['lost:' + k.slice(5)] >= best[k]); }
   /* how many, by steps: wins:10 is ten or more. run: nights won in a row, up to last night's; climb: the most there have ever been */
   const many = { run, wins: save.wins, nights: save.fights, cases: save.cases, pets: save.pets, climb: best.climb, flowers: best['flowers:gumwood'], gifts: 0 }; for (const k in best) { if (k.startsWith('friend:')) many[k] = best[k]; if (k.startsWith('thanks:')) { many.gifts += best[k]; on('gave:' + k.slice(7), best[k]); } }
   for (const k in many) for (const n of STEPS) on(k + ':' + n, many[k] >= n);

@@ -11,7 +11,7 @@ const HIT = { scaler: 'scaler', drill: 'drill', bash: 'bash', beam: 'light', flo
 module.exports = function acting(page, W, sound) {
   let S = null, show = null, boss = false, live = false, chain = Promise.resolve(), waiting = 0;
   const shot = f => ({ hp: f.hp, tartar: f.tartar, dose: f.dose, numb: !!f.numb, rage: f.raged, loose: !!f.loose, gone: f.down });
-  const last = i => !!S.over && show.foes.every((f, k) => k === i || f.gone), draw = () => { page.hud(show, S); feel(); }, at = (h, i) => W.foePos(h, i), play = (name, n, late, i) => sound.play(name, n, late, i === undefined ? 0 : Math.max(-.6, Math.min(.6, (W.foePos(1, i).x - 10) / 170))), aim = () => Math.max(0, S.foes.indexOf(F.aim(S)));
+  const last = i => !!S.over && show.foes.every((f, k) => k === i || f.gone), draw = () => { page.hud(show, S); show.foes.forEach((f, i) => { if (!f.gone) W.deep(i, f.hp / S.foes[i].max); }); feel(); }, at = (h, i) => W.foePos(h, i), play = (name, n, late, i) => sound.play(name, n, late, i === undefined ? 0 : Math.max(-.6, Math.min(.6, (W.foePos(1, i).x - 10) / 170))), aim = () => Math.max(0, S.foes.indexOf(F.aim(S)));
   /* what the music hears of it: hurt (until he's well over it), the last one nearly down, and a boss's last quarter */
   let low = false;
   function feel() { const up = show.foes.filter(f => !f.gone), sum = (l, k) => l.reduce((a, f) => a + f[k], 0), left = sum(up, 'hp'); low = show.hp > 0 && show.hp <= S.max * (low ? .45 : .3); sound.feel(low, !boss && up.length === 1 && left > 0 && left <= S.foes[show.foes.indexOf(up[0])].max * .35, boss && left > 0 && left <= sum(S.foes, 'max') / 4); }
@@ -55,7 +55,7 @@ module.exports = function acting(page, W, sound) {
     async habit(e) {
       while (show.foes.length < S.foes.length) { const f = S.foes[show.foes.length]; show.foes.push(shot(f)); W.join(f.id, e.foe); }
       const f = show.foes[e.foe]; if ('hp' in e) f.hp = e.hp; if ('tartar' in e) { f.tartar = e.tartar; W.setPlates(e.foe, e.tartar, true); play('grow', 0, 0, e.foe); }
-      page.popup(at(3.3, e.foe), e.money ? `Took $${e.money}` : e.note[0].toUpperCase() + e.note.slice(1), 'note'); draw(); await W.wait(320);
+      page.popup(at(3.3, e.foe), e.money ? `Took $${e.money}` : e.note[0].toUpperCase() + e.note.slice(1), 'note'); draw(); if (e.id === 'whitespot') await W.mend(e.foe); await W.wait(320);
     },
     async down(e) { const end = finale(e.foe); gone(e.foe); if (!end) sulk(); await W.foeDies(e.foe, end); },
     async left(e) { gone(e.foe); await W.slipAway(e.foe); },

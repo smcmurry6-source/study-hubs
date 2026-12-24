@@ -11,7 +11,7 @@ module.exports = async function open(o) {
   const cv = o.canvas, root = o.root, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const V = { s: 3, ax: 160, ay: 160, x: 10, y: 0, ts: 3, tax: 160, tay: 160, tx: 10, ty: 0, dpr: 1, snap: true, near: 1, wide: false };
   const w = { E: null, V, calm, area: null, pace: 1, stopT: 0, shakeK: 0, flash: 0, flashC: [1, .97, .85], ab: 0, punch: 0, time: 0, span: null };
-  let mode = 'fight', last = 0, drawn = 0, owed = 0, tweens = [], raf = 0, closed = false, W = 1, H = 1;
+  let mode = 'fight', where = 'gumwood', last = 0, drawn = 0, owed = 0, tweens = [], raf = 0, closed = false, W = 1, H = 1;
   const ticks = [], timers = new Set(), art = {};
 
   w.wait = ms => new Promise(r => { tweens.push({ t: 0, d: ms, f: null, r }); });
@@ -78,7 +78,7 @@ module.exports = async function open(o) {
     w.E.sent(now); for (const f of ticks) f();
   }
 
-  const B = burrow(w), K = clinic(w); w.sky = K.sky; w.gum = B.place; w.practice = K.drawPractice;      // the last two are for a film (ending.js)
+  const B = burrow(w), K = clinic(w); w.sky = K.sky; w.gum = B.gum; w.practice = K.drawPractice;      // the last two are for a film (ending.js)
   /* the season's own sheet, and the yard's: only the one it is. Without them the practice is still there, on a plain lawn */
   let dressing = null, glance = 0;
   function season() { const n = K.sky().s.name; if (dressing !== n) { dressing = n; w.E.use(n); } return Promise.all(['yard', n].map(x => w.E.load(x))).then(() => { if (dressing === n) w.E.use(n); }, () => { dressing = null; }); }
@@ -120,7 +120,7 @@ module.exports = async function open(o) {
     wear(f) { w.fit = f && f(w); }, weather(f) { w.air = f && f(w); }, help() { if (w.fit) w.fit.hop(); },
     /* the opening, or the end of a region's story, in place of both (film.js, from open.js): f makes it. Nothing: it's over, and a scene() comes next */
     film(f) { mode = 'fight'; w.clearBits(); w.film = null; w.film = f(w); w.E.use('opening'); return w.film; }, sheet(n, s) { w.E.add(n, s); return w.E.load(n); },
-    scene(m) { if (m === mode && !w.film) return; if (w.film) { w.film = null; if (w.E.has('decor')) w.E.use('decor'); } mode = m; w.E.use(m === 'fight' ? 'gumwood' : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') season(); w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
+    scene(m) { if (m === mode && !w.film) return; if (w.film) { w.film = null; if (w.E.has('decor')) w.E.use('decor'); } mode = m; w.E.use(m === 'fight' ? where : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') season(); w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
     tick(f) { ticks.push(f); }, setSpeed(s) { w.pace = s; },
     close() {
       if (closed) return; closed = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers.clear(); tweens = []; sized.disconnect();
@@ -141,7 +141,9 @@ module.exports = async function open(o) {
   api.still = (n, f, o) => { const k = 'still:' + n + f + (o && o.tag ? o.tag : ''); return art[k] || (w.E.SPR[n] ? art[k] = w.E.still(n, f, o) : ''); };
   /* the region's own sheet comes in behind the title: the first night needs none of it */
   const later = (n, get = () => w.E.load(n)) => { let coming = null; return () => coming || (coming = get().catch(e => { coming = null; throw e; })); };
-  api.region = later('gumwood'); api.region().catch(() => { /* asked for again when a night begins */ });
+  const regions = {}; api.region = (id = where) => (regions[id] || (regions[id] = later(id, () => { w.E.add(id, ART.sheets[id]); return w.E.load(id).then(() => { if (id !== where) w.E.rest(id); }); })))(); api.region().catch(() => { /* asked for again when a night begins */ });
+  /* which region the next night is in (its own script has been run: main.js), and its map, healed as far as n of 3 */
+  api.go = id => { for (const k in regions) if (k !== id) w.E.rest(k); where = id; B.go(id); }; api.map = n => { const [s, map] = B.api.picture(n); return api.still(s, 0, { map, tag: 'h' + n, amb: .42 }); };
   /* and the practice's: its patients' faces, and what they leave. Asked for when it's first by day; without it they come without a picture */
   /* what everyone says (data/talk.js) */
   api.lines = later('talk', async () => { const r = await fetch(o.url('talk.json')); if (!r.ok) throw new Error('talk.json'); return r.json(); });

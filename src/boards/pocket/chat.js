@@ -34,7 +34,7 @@ module.exports = function chat(g) {
     for (let i = 0; i < p.lines.length; i++) { if (g.phase() !== 'home' || i && !page.mine(a + b)) return; const id = i % 2 ? b : a; await page.bubble(() => W().over(id), p.lines[i], long(p.lines[i]), a + b); }
   }
   /* ---------- the People side of Build ---------- */
-  const face = (id, k = FACE[id] || REGULARS[id]) => { if (k.own && W().here('gumwood')) return W().still(k.own, 0); const s = W().here('people') && W().sprite('patients'); return s ? W().still('patients', s.a[k.build][0] + 2, { map: k.map, tag: ':' + id, amb: .36 }) : ''; };
+  const face = (id, k = FACE[id] || REGULARS[id]) => { if (k.own && W().sprite(k.own)) return W().still(k.own, 0); const s = W().here('people') && W().sprite('patients'); return s ? W().still('patients', s.a[k.build][0] + 2, { map: k.map, tag: ':' + id, amb: .36 }) : ''; };
   const card = (at, id, title, more, text, side = '', cls = '') => `<button type="button" class="dp-big dp-person ${cls}" ${at}><div class="dp-pic dp-room">${id && face(id) ? `<img src="${face(id)}" alt="">` : ''}</div><div><b>${esc(title)}</b>${more ? `<em>${esc(more)}</em>` : ''}<span>${esc(text)}</span></div>${side}</button>`;
   const cost = id => `<div class="dp-price">$${STAFF[id].cost.toLocaleString('en-US')}</div>`;
   /* why somebody can't be hired yet, or ''. The room first: that's where their desk is */

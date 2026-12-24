@@ -1,7 +1,7 @@
 /* What's saved of the night in progress, and whether a saved one can still be played: the game may have changed since, and an
    instrument, a charm or a germ it holds may be gone. Then it's dropped, and what it had earned was already paid. */
 'use strict';
-const { DEF } = require('../data/instruments.js'), { GERMS, PARTS } = require('../data/germs.js'), CHARMS = require('../data/charms.js'), TRADES = require('../data/encounters.js'), KITS = require('../data/kits.js'), MOODS = require('../data/moods.js'), { REGIONS } = require('../data/regions.js'), { scene } = require('../data/scenes.js');
+const { DEF } = require('../data/instruments.js'), { GERMS, PARTS } = require('../data/germs.js'), CHARMS = require('../data/charms.js'), TRADES = require('../data/encounters.js'), KITS = require('../data/kits.js'), MOODS = require('../data/moods.js'), PATIENTS = require('../data/patients.js'), { SCENES, scene } = require('../data/scenes.js');
 const fights = require('./fight.js'), nights = require('./night.js'), queue = require('../learn/queue.js');
 const V = 2, isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), own = (o, k) => typeof k === 'string' && Object.hasOwn(o, k), whole = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
 const FIGHT = fights.create(), NIGHT = nights.create(), KINDS = ['germ', 'tough', 'camp', 'peddler', 'encounter', 'boss'];
@@ -18,7 +18,7 @@ function fightOk(f) {
   if (f.choose !== null && !(isObj(f.choose) && Array.isArray(f.choose.from) && f.choose.from.length && f.choose.from.every(held))) return false;
   f.foes.forEach((g, i) => { if (!g.down) { const m = fights.intent(f, 0, i); if (!Number.isFinite(m.dmg) || !m.name) throw 0; fights.sees(f, i); } }); f.hand.forEach(c => { fights.words(f, c); fights.cost(f, c); }); return true;
 }
-/* what each stage waits for is there to choose from */
+/* what each stage waits for is there to choose from. A region's own script has the words of who you meet there, and may not have come yet (main.js fetched) */
 const STAGE = {
   path: n => nights.ways(n).length > 0,
   fight: n => fightOk(n.fight),
@@ -26,12 +26,12 @@ const STAGE = {
   charm: n => Array.isArray(n.offer) && n.offer.length > 0 && n.offer.every(c => own(CHARMS, c)),
   camp: () => true,
   peddler: n => isObj(n.shop) && Number.isFinite(n.shop.remove) && Array.isArray(n.shop.goods) && n.shop.goods.every(g => isObj(g) && Number.isFinite(g.price) && (g.what === 'charm' ? own(CHARMS, g.id) : tool(g))),
-  encounter: n => isObj(n.meeting) && Array.isArray(n.meeting.from) && n.meeting.from.length > 0 && n.meeting.from.every(id => own(TRADES, id)) && [undefined, scene(n.meeting.scene).id].includes(n.meeting.scene) && (!n.meeting.asked || own(TRADES, n.meeting.asked)) && (!n.meeting.owes || isObj(n.meeting.owes)),
+  encounter: n => isObj(n.meeting) && Array.isArray(n.meeting.from) && n.meeting.from.length > 0 && n.meeting.from.every(id => own(TRADES, id)) && (!SCENES[n.region] || [undefined, scene(n.meeting.scene).id].includes(n.meeting.scene)) && (!n.meeting.asked || own(TRADES, n.meeting.asked)) && (!n.meeting.owes || isObj(n.meeting.owes)),
 };
 function nightOk(n) {
   n.staff = n.staff || []; n.trim = n.trim || 0; if (n.fight) { n.fight.staff = n.fight.staff || []; if (isObj(n.fight.f)) { n.fight.f.set = n.fight.f.set || 0; n.fight.f.lost = n.fight.f.lost || 0; } }      // a night from before anyone could be hired
   for (const x of [n, n.fight]) if (x && x.helper && !(isObj(x.helper) && own(GERMS, x.helper.id) && GERMS[x.helper.id].help && whole(x.helper.nights, 0, 1e6))) x.helper = null;      // the helper isn't in the game any more: the night goes on without it
-  if (!like(NIGHT, n) || !own(STAGE, n.stage) || !(n.hp > 0 && n.hp <= n.max) || !own(KITS, n.kit) || (n.mood !== null && !own(MOODS, n.mood)) || !REGIONS.some(r => r.id === n.region)) return false;
+  if (!like(NIGHT, n) || !own(STAGE, n.stage) || !(n.hp > 0 && n.hp <= n.max) || !own(KITS, n.kit) || (n.mood !== null && !own(MOODS, n.mood)) || !own(PATIENTS, n.region)) return false;
   if (!whole(n.teach, 0, 99) || !whole(n.story, 0, 3) || !whole(n.depth, 0, 12) || !n.bag.length || !n.bag.every(held) || !n.charms.every(c => own(CHARMS, c))) return false;
   const at = n.path && n.path.stops; if (!Array.isArray(at) || !at.length || !whole(n.at, -1, at.length - 1)) return false;
   if (!at.every((stop, i) => Array.isArray(stop) && stop.length && stop.every(s => isObj(s) && KINDS.includes(s.kind) && (!s.who || Array.isArray(s.who) && s.who.length > 0 && s.who.length < 4 && s.who.every(id => own(GERMS, id))) && Array.isArray(s.to) && s.to.every(k => whole(k, 0, (at[i + 1] || []).length - 1))))) return false;
