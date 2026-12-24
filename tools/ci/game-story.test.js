@@ -138,8 +138,8 @@ test('the opening says what it has to in 110 words, a line at a time, with a pic
   ok(said.reduce((n, b) => n + count(b.say), 0) <= 110); ok(B.reduce((n, b) => n + b.ms, 0) <= 75000); B.forEach((b, i) => { if (!i || B[i - 1].s !== b.s) ok(b.alt, `${b.s} is told to whoever can't see it`); if (b.say) { ok(b.say.length <= 95 && !b.say.includes('—'), b.say); ok(b.ms >= 1400 + count(b.say) * 260, `time to read "${b.say}"`); } for (const [at, n] of b.fx || []) { ok(made.has(n), n); ok(at * 1000 < b.ms, `${b.s}: ${n}`); } });
   eq([...new Set(B.map(b => b.s))].length <= 9, true); ok(!/UAB|Alabama|Birmingham/i.test(JSON.stringify(B)), 'nobody’s real school');
 });
-/* its end is told in words until it has its film, a session after its pictures (DP-12b) */
-const WAITS = ['canals'];
+/* a region whose film comes a session after its pictures: until then its end is told in words */
+const WAITS = [];
 test('how a region’s story ends: under a minute and 110 words, the story’s own lines in order, and every scene has a picture, a mood, its sheets and words for whoever can’t see it', () => {
   const ENDS = require(src + 'world/ending.js'), { STORY } = data('story.js'), S = require(src + 'sound/list.json'), { sheets } = require(src + 'world/atlas.js'), made = new Set(Object.values(S.cues).flatMap(c => Object.keys(c))), count = t => t.split(/\s+/).length;
   eq(Object.keys(STORY).filter(r => !ENDS[r]), WAITS, 'every region has one'); for (const r in STORY) if (ENDS[r]) {

@@ -71,7 +71,7 @@ closed is told the next time it opens. Real disease is never the joke.
   can be looked at alone, and `still` says which second stands for the beat when motion is off. `w.land('<region>')` is the region, to `reset()`, make `well()` and `draw()`, `street()` is the harbor's street, `w.practice(0, { folk, cat })` the practice with only the people you name and its front desk clear, `look(x, y, z)` turns a place there into the camera's.
 - **It comes on by itself:** once the region is in there, `main.js` plays it after the third night and the almanac's Stories page has a button for it. Nothing to add for either.
 - **Look at it moving.** `look.js <dir> ending --size phone,small,side,laptop`, then `--moments 12 --beats 9,11 --size scene` for anything that jumps, falls or is handed over, and once in each season (`--only spring`): the practice puts things on its counters.
-  A phone sees a third of what a laptop does, so give `who` for whoever has to stay in view. What looking caught in Enamel Heights': a lamp nobody could see for its own light, footprints lost in white snow, and passersby walking through a night that was meant to be empty. In Gumwood's: the raft behind the grass, Timmy in front of Rosa, a bowl drawn over the spring flowers, a raft that hardly moved.
+  A phone sees a third of what a laptop does, so give `who` for whoever has to stay in view. What looking caught in the Canals': half the crew behind a mooring pole and out of the picture, a tiny S that read as a comma, and Timmy cut off at the eyes. In Enamel Heights': a lamp nobody could see for its own light, footprints lost in white snow, and passersby walking through a night that was meant to be empty. In Gumwood's: the raft behind the grass, Timmy in front of Rosa, a bowl drawn over the spring flowers, a raft that hardly moved.
 - **For Sam:** `node tools/pocket/sounds.mjs`, then `node tools/pocket/reel.js <out.mp4> --region <region>`, about three minutes. It has its sound, and doesn't stutter however slow the machine is.
 
 **What it may weigh.** 700 KB for everything a region downloads. Gumwood is about 685: 563 for its own sheet and 122 for its layers, which are in a sheet of
@@ -211,6 +211,9 @@ A region has two, and a night picks the one you didn't hear there last time and 
 **Enamel Heights'** (DP-11b, `heights.py`): the first in E minor at 108, on glass, harp and a dulcimer; the second in F sharp minor, in six, a music box over a tower bell. A song may set `beats` (6 to a bar), and `fights()`, `stops()` and `heals()` in `moods.py` take the
 players' names (`who`, `sings`, `band`) and the lonely tune, so a region sounds like itself in every mode. A bar of six is longer: watch the 1.6 MB, and let harps ring no longer than their chord.
 
+**The Canals'** (DP-12b, `canals.py`): the first a tango that walks, in C minor at 116, on a bandoneon over a plucked bass, and Juno whistles its third section; the second a boat song in F minor, in six, on an oboe, which a fight turns into a tarantella. The water is an electric piano, high up, that never
+plays two bars the same way. A strum of the same kind as the tune hides it (a mandolin under a mandolin): turn the strum down there.
+
 ## Sound effects
 
 About 90, each with three variations so nothing repeats exactly. Built the same way: layered from recorded and modeled
@@ -221,7 +224,7 @@ sources ahead of time, never raw beeps.
 - **The right-answer sound** climbs one note for each right answer in a row, in the key of whatever is playing.
 - **The wrong-answer sound** is soft, low and short. Never a buzzer.
 - **Mix:** the voice of the moment is loudest, at most 12 at once, music dips under big hits.
-- **68 are made** (DP-06), and a region's own with each region (Enamel Heights: five voices and roars, the fizz, the wheel, a step in snow). In the code: `sound.play('name')`, or `w.sfx('name', x)` from a scene, where x is how far left or right it comes from. `game-data.test.js` fails
+- **68 are made** (DP-06), and a region's own with each region (Enamel Heights: five voices and roars, the fizz, the wheel, a step in snow; the Canals: five and their roars, the side canal, an oar, somebody whistling). In the code: `sound.play('name')`, or `w.sfx('name', x)` from a scene, where x is how far left or right it comes from. `game-data.test.js` fails
   on a name nobody made.
 
 ## Playing with sound

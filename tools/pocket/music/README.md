@@ -19,6 +19,7 @@ node ../push.mjs                     # puts it on the audio site and turns it on
 | `band.py` | The notation, the players (recordings of real instruments, through FluidSynth), their timing and touch, the rooms, the mix |
 | `songs.py` | The score. A song is four sections of eight bars (a, b, and c or d), each played by the parts in its `mix` |
 | `heights.py` | Enamel Heights' two songs |
+| `canals.py` | The Canals' two songs |
 | `others.py` | Gumwood's second song, two more for each time of day at the practice, and the ten radio tunes |
 | `moods.py` | What makes the songs listen: the modes (low health, a boss's last quarter, home, the camp...), the build and season layers, the beds a region grows through, the stories and the opening; and `CYCLES`, which songs share a place |
 | `fx.py` | The effects, each made three times (`EFFECTS`: how loud, which file, how much echo), the air of a place, and what's outside the practice (rain, wind, birds, crickets) |

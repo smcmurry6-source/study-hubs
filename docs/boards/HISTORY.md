@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-24 · DP-12b, the Canals sound like themselves, and the end of Act 1.** Two songs (a tango on a bandoneon in C minor that Juno whistles in the middle of; a boat song in six that a fight turns into a tarantella), each with its fight, its modes and the four beds it grows through; five germs' voices,
+water under a bridge, an oar, a bell a long way off, and sounds of their own for the side canal, for a hidden germ being found and for one getting up again. After Juno's third night a film of 13 beats: the five leave in one boat, Juno lies down, Timmy's headlamp finds the arrow and A.L., Rosa doesn't answer,
+and somebody whistles five notes across the harbor. No region borrows Gumwood's music now.
+
 **2026-12-24 · DP-11b, Enamel Heights sounds like itself, and how Dot's story ends.** Two songs of its own (glass, harp and a dulcimer in E minor; a music box and a tower bell in six), each with its fight, its modes and the four beds it grows through; five germs' voices, wind,
 icicles, and a wheel that squeaks until the mine stops. After Dot's third night a film of ten beats: the five germs who never saw who was running it, the wheel stopping, a lamp hung very low, Dot's last visit, Rosa's drawer, and somebody's very small footprints. The film's own tests and
 the music's now walk every region. The wheel over the mine turns in the game too: it only squeaked before.
