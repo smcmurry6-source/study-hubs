@@ -52,7 +52,7 @@ void model(vec3 p){float t=P[0],br=sin(t)*.6;
   // a cup of something hot, and the wand stuck in the ground with her bag on it
   vec3 c=vec3(-9,25.+br*.6,13);A(cap(p,vec3(-3,30,4),c+vec3(2,-1,-1),2.7),TEAL,-.04);A(sph(p-c-vec3(1.6,-.6,-1),2.7),SKIN1,.05);A(cylY(p-c-vec3(-1.6,1.4,0),3.2,3.),CORAL,.1);A(cylY(p-c-vec3(-1.6,4.,0),2.5,.6),WOODD);A(cap(p,vec3(12,30,4),vec3(16,20,8),2.7),TEAL,.02);A(sph(p-vec3(16,19.4,8.4),2.7),SKIN1,.05);
   vec3 w=p-vec3(30,0,4);w.xy=rot(-.1)*w.xy;A(cap(w,vec3(0,-1,0),vec3(0,36,0),1.),CREAM,.05);float st=1e3;for(float i=0.;i<5.;i++){float a=i*1.2566+1.5708;st=min(st,cone(w-vec3(0,40,0),vec3(0),vec3(cos(a)*7.,sin(a)*7.,0),2.8,.6));}A(st,AMBERG,.4,.95);A(ell(w-vec3(3.4,21,2),vec3(5.,6.5,3.6)),CREAM,.05+.08*sin(w.x*2.));A(max(abs(length(w.xy-vec2(1.6,28.))-3.6)-.6,abs(w.z-1.)-.7),ROPE);}
-#elif WHO==4
+#elif WHO==4||WHO==21
 void model(vec3 p){float t=P[0],br=sin(t)*.9;vec3 q=p;q.y/=1.+br*.012;
   // a small round germ dressed for an interview
   float b=smin(ell(q-vec3(0,15,0),vec3(16.5,15.5,14)),ell(q-vec3(0,29,0),vec3(12.,12.,11)),9.);b=smax(b,-(p.y+.2),2.);for(float i=0.;i<7.;i++){float a=i*.9+.4;b=smin(b,sph(q-vec3(cos(a)*13.,13.+9.*sin(i*2.1),sin(a)*11.-2.),3.4),4.);}A(b,GLASS,.05+.1*(n3(p*.3)-.5));
@@ -65,9 +65,14 @@ void model(vec3 p){float t=P[0],br=sin(t)*.9;vec3 q=p;q.y/=1.+br*.012;
   // the case, and one sheet of paper with a lot of white on it
   vec3 k=p-vec3(-23,8,8);A(rbox(k,vec3(9.5,7.,3.6),1.4),LEATHER,.05+(abs(k.y-1.)<.5?-.25:0.));A(rbox(k-vec3(0,1.,3.8),vec3(1.8,1.6,.6),.4),BRASS,.15);A(max(abs(length((k.xy-vec2(0,7.4))*vec2(.8,1.))-3.)-.8,max(abs(k.z)-1.,-(k.y-7.))),LEATHER,-.1);
   A(cap(q,vec3(-13,20,5),vec3(-22,17,8),3.),GLASS,.02);A(sph(q-vec3(-22.6,16.4,8.4),3.3),GLASS,.12);vec3 r=vec3(18,25.+sin(t)*1.4,12);A(cap(q,vec3(12,21,5),r,3.),GLASS,-.02);A(sph(q-r,3.3),GLASS,.12);vec3 s=q-r-vec3(3.4,5.4,2);s.xy=rot(-.2)*s.xy;A(rbox(s,vec3(5.4,7.2,.5),.3),PAPER,.2+(abs(s.x)<3.6&&s.y>1.&&mod(s.y,2.)<.8?-.5:0.));
-  // a candle on his head: he came straight from work
-  A(cylY(h-vec3(1,15.,0),3.6,.8),BRASS,.05);A(cylY(h-vec3(1,18.,0),1.7,3.),WHITE);A(cone(h,vec3(1,22.4,0),vec3(1.+sin(t)*.8,26.6,0),1.8,.4),AMBERG,.4,1.);}
-#elif WHO==5
+  // a candle on his head: he came straight from work. Up at the mine it's on a hard hat a size too big, and he has a pickaxe by the wrong end
+  float ch=0.;
+#if WHO==21
+  ch=3.4;A(max(ell(h-vec3(0,8.,0),vec3(14.4,11.,13.6)),-(h.y-8.4)),BRASS,.05+(abs(h.x)<1.6?.14:0.));A(cylY(h-vec3(0,8.4,2.),16.2,.8)-.5,BRASS,-.05);
+  vec3 pk=p-vec3(-31,20,12);pk.xy=rot(.16)*pk.xy;A(cap(pk,vec3(0,-20,0),vec3(0,16,0),1.5),WOOD,.1*sin(pk.y));A(max(abs(length(pk.xy-vec2(0,-28))-11.)-1.6+abs(pk.x)*.09,max(-pk.y-22.,abs(pk.z)-1.6)),STEEL,.1);A(sph(p-vec3(-28,21,12),3.5),GLASS,.14);
+#endif
+  A(cylY(h-vec3(1,15.+ch,0),3.6,.8),BRASS,.05);A(cylY(h-vec3(1,18.+ch,0),1.7,3.),WHITE);A(cone(h,vec3(1,22.4+ch,0),vec3(1.+sin(t)*.8,26.6+ch,0),1.8,.4),AMBERG,.4,1.);}
+#elif WHO==5||WHO==22
 void model(vec3 p){float t=P[0],ra=max(0.,sin(t))*.05;
   // an old chest, half sunk in the moss, humming. The lock does the talking
   vec3 q=p;q.xy=rot(-.05)*q.xy;vec3 b=q-vec3(0,12,0);float bx=rbox(b,vec3(27,12.5,16),2.);A(bx,WOOD,(mod(b.y+30.,6.)<.9?-.3:0.)+.12*(n3(vec3(b.x*.12,b.y*.8,b.z*.12))-.5));
@@ -79,8 +84,14 @@ void model(vec3 p){float t=P[0],ra=max(0.,sin(t))*.05;
   vec3 k=q-vec3(-1.,18.-ra*20.,20.4);A(max(abs(length(k.xy-vec2(0,8.))-5.6)-1.5,max(abs(k.z)-1.6,-(k.y-7.))),STEEL,.05);A(rbox(k,vec3(9.4,8.6,3.4),3.),BRASS,.12);A(torZ(k-vec3(0,0,3.4),0.1,.1),BRASS);
   for(float i=-1.;i<2.;i+=2.){vec3 e=k-vec3(i*4.2,2.6,3.6);A(sph(e,2.7),EYEW,.1);A(sph(e-vec3(-.7,.1+.5*sin(t),1.8),1.3),INK,-.3);A(cap(k,vec3(i*7.,7.-.4*sin(t),5.6),vec3(i*1.8,5.2,6.2),.9),WOODD,-.1);}
   A(min(sph(k-vec3(0,-2.6,3.),1.9),cone(k,vec3(0,-3,3.6),vec3(0,-6.4,3.6),1.1,1.9)),INK,-.35);
+#if WHO==22
+  // the same chest, further up and frozen in to the hinges; somebody has had a go at the ice
+  float ic=rock((p-vec3(4,4,2))*vec3(.62,1.15,.9),25.,3.);ic=smin(ic*.9,ell(p-vec3(14,5,8),vec3(24,11,18)),5.);A(max(ic,-(p.y+.5)),GLASS,.06+.1*(n3(p*.2)-.5)-(abs(n3(p*.11)-.5)<.025?.25:0.),.12);float sn=max(min(ld,bx)-2.6-1.6*n3(p*.3),-(p.y-34.+abs(p.x+4.)*.12-3.*n3(p*.2)));A(sn*.6,SNOW,.08);
+  for(float i=0.;i<6.;i++){float x=-23.+i*9.+2.*h11(i);A(cone(p,vec3(x,25,18.),vec3(x,18.-9.*h11(i+4.),18.6),1.8,.3),GLASS,.24,.15);}
+#else
   // moss over one corner, two mushrooms, somebody's earlier attempts
   float mo=max(min(ld,bx)-1.2-3.*n3(p*.35),-(p.x+p.y*.35-29.-9.*n3(p*.16)));A(mo*.6,MOSS,.3*(n3(p*.5)-.5));for(float i=0.;i<2.;i++){vec3 s=p-vec3(31.+i*6.,0,9.-i*8.);A(cone(s,vec3(0,-1,0),vec3(0,7.+i*4.,0),2.2,1.6),CREAM);A(max(ell(s-vec3(0,7.+i*4.,0),vec3(6.,5.,6.)),-(s.y-6.4-i*4.)),i<1.?CAPT:CAPR,.05);}
+#endif
   vec3 c=p-vec3(-34,1.4,13);c.xz=rot(.5)*c.xz;A(cap(c,vec3(-9,0,0),vec3(9,0,0),1.2),STEEL,.05);A(cap(c,vec3(9,0,0),vec3(12,0,3),1.2),STEEL,.1);A(cap(p,vec3(-26,1.2,20),vec3(-20,1.2,24),1.),BONE,.1);}
 #elif WHO==6
 void papil(vec3 p,float s,float t,float say){ // a papilla: the little point of gum between two teeth. s: -1, 1 which one
@@ -95,10 +106,10 @@ void model(vec3 p){float t=P[0],a=clamp(.5+.9*sin(t),0.,1.);papil(p-vec3(-27,0,0
   // a lamp on a post between them, and a bell nobody rings
   A(cap(p,vec3(0,-1,-8),vec3(0,46,-8),1.6),WOODD,.05);A(cap(p,vec3(-7,46,-8),vec3(7,46,-8),1.3),WOODD);lamp0(p-vec3(-6.+sin(t)*.4,34,-7));A(cone(p,vec3(7,40,-8),vec3(7,43,-8),3.6,1.6),BRASS,.05);A(sph(p-vec3(7,37.6,-8),1.2),BRASS,-.1);
   A(rbox(p-vec3(0,3,10),vec3(5.,3.,4.),.8),PAPER,mod(p.y+9.,2.)<.7?-.22:.02);}
-#elif WHO==7||WHO==8
+#elif WHO==7||WHO==8||WHO==25||WHO==26
 void model(vec3 p){float w=sin(P[0]),b=abs(cos(P[0]))*1.2;p/=.8;vec3 q=p-vec3(0,b,0);
   // someone who lives there: a tooth, in a scarf and whatever keeps the damp off
-  for(float i=-1.;i<2.;i+=2.){vec3 f=vec3(i*3.6,1.6+max(0.,i*w)*2.,i*w*4.);A(cap(p,vec3(i*3.6,8.+b,0),f+vec3(0,1,0),2.),ENAMEL2,-.06);A(ell(p-f-vec3(0,0,1.2),vec3(2.8,2.,3.8)),WHO==7?WOODD:CORAL,.1);}
+  for(float i=-1.;i<2.;i+=2.){vec3 f=vec3(i*3.6,1.6+max(0.,i*w)*2.,i*w*4.);A(cap(p,vec3(i*3.6,8.+b,0),f+vec3(0,1,0),2.),ENAMEL2,-.06);A(ell(p-f-vec3(0,0,1.2),vec3(2.8,2.,3.8)),WHO==7||WHO==26?WOODD:CORAL,.1);}
   float d=rbox(q-vec3(0,14.5,0),vec3(9.,8.4,7.6),5.);for(float i=-1.;i<2.;i+=2.)d=smin(d,ell(q-vec3(i*4.6,21.6,0),vec3(4.8,4.2,6.)),3.);A(d,ENAMEL2,.12+.08*(n3(q*.3)-.5));
   for(float i=-1.;i<2.;i+=2.){A(ell(q-vec3(-.8+i*3.2,17.4,7.4),vec3(1.1,1.7,1.1)),INK,-.3);A(ell(q-vec3(-.8+i*5.6,14.8,6.6),vec3(1.5,1.,1.3)),PINK,.1);}A(ell(q-vec3(-.8,14.6,7.8),vec3(1.3,.8,.8)),MOUTH);
   A(rbox(q-vec3(0,10.4,0),vec3(9.8,1.9,8.4),1.8),WHO==7?CORAL:TEAL,mod(q.x+q.z+40.,4.)<1.6?-.22:.05);A(cap(q,vec3(5,10,7.4),vec3(6,4.5,8.4),1.7),WHO==7?CORAL:TEAL,0.);
@@ -106,11 +117,19 @@ void model(vec3 p){float w=sin(P[0]),b=abs(cos(P[0]))*1.2;p/=.8;vec3 q=p-vec3(0,
 #if WHO==7
   vec3 c=q-vec3(.4,22.6,0);A(max(ell(c,vec3(12.6,9.6,11.6)),-(c.y-.8)),CAPR,.03);for(float i=0.;i<6.;i++){float a=i*2.4+.8,e=.4+.5*fract(i*.37);A(ell(c-vec3(cos(a)*cos(e),sin(e),sin(a)*cos(e))*vec3(12.4,9.4,11.4),vec3(1.7)),CREAM,.12);}
   lamp0((q-vec3(-10.8,2.2,5.+w*3.))/.55);
+#elif WHO>=25
+  // up in the snow: a hood with fur round it, and skis, or a tray of something from Dot's
+  vec3 c=q-vec3(0,17.,-.8);A(max(ell(c,vec3(12.2,12.,11.4)),-max(-(c.z-2.2),length((c.xy-vec2(-.6,-.6))*vec2(1.,1.05))-8.4)),WHO==25?CORAL:BLUEG,.02);A(torZ(c-vec3(-.6,-.6,7.2),9.2,2.4),CREAM,.1+.3*(n3(q*1.2)-.5));
+#if WHO==25
+  A(cap(q,vec3(9,-2,-3),vec3(12,31,-5),1.1),WOOD,.1);A(cap(q,vec3(12,-2,-3),vec3(8,31,-5),1.1),CAPT,.1);
+#else
+  vec3 y=q-vec3(-9.,9.,9.);A(rbox(y,vec3(6.4,.9,4.6),.5),WOOD,.1);for(float i=0.;i<3.;i++)A(ell(y-vec3(-3.6+i*3.6,2.2,0),vec3(2.1,1.8,2.4)),ROPE,.12);
+#endif
 #else
   vec3 c=q-vec3(0,18.,-.6);A(max(ell(c,vec3(11.4,10.6,10.4)),-max(-(c.z-1.6),length(c.xy-vec2(-.6,-1.))-8.6)),LILAC,.05+.07*sin(atan(c.y,c.x)*9.));A(ell(q-vec3(10.6,5.4,4.-w*3.),vec3(4.6,3.6,3.8)),ROPE,.14*sin(q.y*3.));A(sph(q-vec3(9.4,8.6,4.-w*3.),2.),CORAL,.15);A(sph(q-vec3(12.2,8.4,4.-w*3.),1.9),AMBERG,.1);A(max(abs(length(q.xy-vec2(10.6,7.6))-4.2)-.6,abs(q.z-4.+w*3.)-.8),ROPE,.05);
 #endif
   R.x*=.8;}
-#else
+#elif WHO==2
 void model(vec3 p){float t=P[0],br=sin(t)*.6;
   // a mushroom picker: more hat than person
   float b=cone(p,vec3(0,5,0),vec3(0,20.+br,0),12.,9.);b=smax(b,-(p.y-1.),1.5);A(b,TEAL,-.05+.08*sin(p.y*2.2)+(abs(p.x+1.)<.8&&p.z>0.?-.25:0.));for(float i=-1.;i<2.;i+=2.)A(ell(p-vec3(i*6.,2,4),vec3(5.,3.,6.5)),LEATHER,-.1);
@@ -122,4 +141,43 @@ void model(vec3 p){float t=P[0],br=sin(t)*.6;
   vec3 hl=vec3(-15,13,9);A(cap(p,vec3(-9,17,3),hl,3.),TEAL,.05);A(sph(p-hl,3.4),CREAM);vec3 k=p-vec3(-19,5,11);A(max(cone(k,vec3(0,-4,0),vec3(0,4,0),6.6,8.6),abs(k.y)-5.),ROPE,.16*sin(k.y*3.)*sin(atan(k.z,k.x)*9.));A(max(abs(length(k.xy-vec2(0,4))-8.)-.9,max(abs(k.z)-1.,-(k.y-3.))),ROPE,.1);
   for(float i=0.;i<4.;i++){vec3 m=k-vec3(-4.5+i*3.,6.+mod(i,2.)*1.6,sin(i*3.)*2.5);A(max(ell(m,vec3(3.4,3.,3.4)),-(m.y+.8)),i==1.?CAPT:i==3.?LILAC:CORAL,.12);}
   vec3 hr=vec3(17,19.+br,7);A(cap(p,vec3(9,17,3),hr,3.),TEAL,-.02);A(sph(p-hr,3.4),CREAM);lamp0(p-hr-vec3(1.+sin(t)*.5,-11.5,1));}
+#elif WHO==20
+// two papillae on one rope, with one map, and two ideas about which way is up
+void climber(vec3 p,float s,float t,float say){
+  vec3 q=p;q.xy=rot(-s*.07*say)*q.xy;float hh=30.+sin(t)*.8;float b=cone(q,vec3(0,5,0),vec3(0,hh,0),11.,4.);b=smin(b,ell(q-vec3(0,4,0),vec3(12.4,5.6,11.)),4.);b=smax(b,-(q.y+.4),1.5);A(b,s<0.?PINK:GUM,.1);
+  A(max(b-1.5,max(-(q.y-1.2),q.y-14.5)),s<0.?CORAL:BLUEG,.03+(abs(q.x+1.)<.8&&q.z>0.?-.25:0.)+(abs(mod(q.y+20.,5.)-2.5)<.5?-.12:0.));A(torY(q-vec3(0,14.8,0),9.6,2.4),CREAM,.05+.3*(n3(q*1.1)-.5));A(torY(q-vec3(0,7.,0),12.8,1.1),ROPE,mod(atan(q.z,q.x)*7.,2.)<1.?-.12:.12);
+  for(float i=-1.;i<2.;i+=2.){vec3 e=q-vec3(-1.4+i*3.6,20.8,7.);A(sph(e,3.),EYEW,.12);A(sph(e-vec3(s*-.9,.3,2.),1.4),INK,-.3);A(sph(e-vec3(-1.,1.2,2.9),.6),WHITE,.6,.3);A(cap(q,vec3(-1.4+i*6.2,25.8+say,7.4),vec3(-1.4+i*1.6,24.4-say*.6,9.),.8),MOUTH,-.1);A(cylZ(q-vec3(-1.+i*3.,28.6,6.4),2.8,1.2)-.4,s<0.?BRASS:STEEL,.05);A(sph(q-vec3(-1.+i*3.,28.6,7.4),1.9),TEAL,.25,.15);}
+  A(ell(q-vec3(-1.4,16.4,8.6),vec3(2.2,.6+1.6*say,1.6)),MOUTH,-.25);
+  vec3 u=vec3(s*-15.,s<0.?20.+16.*say:14.-9.*say,7.);A(cap(q,vec3(s*-9.,11,3),u,2.6),s<0.?CORAL:BLUEG,.05);A(sph(q-u,3.1),s<0.?TEAL:AMBERG,.05);A(cap(q,u,u+vec3(s*-1.,s<0.?5.:-5.,1.),1.4),s<0.?TEAL:AMBERG,.05);A(cap(q,vec3(s*9.,11,3),vec3(s*13.,4,7),2.5),s<0.?CORAL:BLUEG,-.05);A(sph(q-vec3(s*13.,3.4,7.4),3.),s<0.?TEAL:AMBERG);
+  if(s<0.){vec3 a=p-vec3(-17,0,3);A(cap(a,vec3(0,0,0),vec3(-3,33,0),1.1),WOOD);A(cap(a,vec3(-9,31,0),vec3(4,35,0),1.3),STEEL,.1);}else{A(rbox(p-vec3(3,13,-13),vec3(8.5,10,5),2.6),MOSS,.05+(abs(p.y-14.)<.7?-.25:0.));A(cylX(p-vec3(3,25,-13),3.4,9.),CREAM,.05);}}
+void model(vec3 p){float t=P[0],a=clamp(.5+.9*sin(t),0.,1.);climber(p-vec3(-29,0,0),-1.,t,a);climber(p-vec3(29,0,-4),1.,t+3.,1.-a);
+  float x=p.x/20.;A(max(length(vec2(p.y-2.6-4.*x*x+.6*sin(p.x*.6),p.z-9.))-1.1,abs(p.x)-19.)*.8,ROPE,mod(p.x+40.,3.)<1.5?-.12:.12);vec3 m=p-vec3(0,1.2,17);A(rbox(m,vec3(9.5,.5,6.5),.4),PAPER,.1);A(max(rbox(m-vec3(0,.3,0),vec3(9.5,.5,6.5),.4),abs(m.z-2.*sin(m.x*.7))-.7),CORAL);
+  A(cap(p,vec3(0,-1,-10),vec3(0,40,-10),1.5),WOODD,.05);lamp0(p-vec3(sin(t)*.4,43,-9));A(ell(p-vec3(0,.6,-10),vec3(7,3,5)),SNOW,.1);}
+#elif WHO==23
+void model(vec3 p){float t=P[0],br=sin(t)*.9;vec3 q=p;q.y/=1.+br*.008;
+  // a yeti: mostly coat. One mitten, and a string that used to have two
+  float b=smin(ell(q-vec3(0,24,0),vec3(26,25,20)),ell(q-vec3(0,50,2),vec3(18.5,17,16)),14.);for(float i=-1.;i<2.;i+=2.)b=smin(b,ell(q-vec3(i*11.,5,6),vec3(10.5,6.5,13.)),4.);b=smax(b,-(q.y+.3),2.);
+  float al=0.;vec3 l1=vec3(-31,20.+br,14),r1=vec3(27,31.+sin(t+1.)*2.,17);float ar=min(cone(q,vec3(-20,38,2),l1,8.6,7.),cone(q,vec3(20,38,2),r1,8.6,7.));b=smin(b,ar,4.);
+  float tuft=1.9*(n3(vec3(q.x*.4,q.y*.13+floor(q.x*.33)*.7,q.z*.4))-.3)+1.1*abs(sin(q.y*.36+3.*n3(vec3(q.xz*.25,2.))));A((b-tuft)*.72,SNOW,.08+.13*(n3(vec3(q.x*.3,q.y*.12,q.z*.3))-.5)+.05*step(40.,q.y));
+  vec3 h=q-vec3(-3,49,18.);A(ell(h,vec3(13.6,11.4,6.)),WATER,.06);for(float i=-1.;i<2.;i+=2.){vec3 e=h-vec3(i*5.4,2.,4.6);A(sph(e,3.7),EYEW,.12);A(sph(e-vec3(-.8,-.6+.3*sin(t),2.4),1.9),INK,-.3);A(sph(e-vec3(-1.6,.8,3.4),.7),WHITE,.6,.3);A(cap(h,vec3(i*9.,8.4-i*.3,4.),vec3(i*2.6,7.4+i*.2,6.),1.3),SNOW,.1);A(ell(h-vec3(i*8.8,-3.,4.),vec3(2.2,1.3,1.4)),PINK,.1);}A(ell(h-vec3(0,-1.6,6.),vec3(2.4,1.7,1.6)),INK,.1);A(max(abs(length(h.xy-vec2(0,-8.))-3.)-.6,max(-(h.y+7.),abs(h.z-5.)-2.)),MOUTH,-.15);
+  for(float i=-1.;i<2.;i+=2.)A(cone(q,vec3(i*10.,63,0),vec3(i*15.,71.+i,-1),3.6,1.2),ROPE,.05);
+  // the mitten it has, and the hand the other one was on
+  A(ell(q-l1-vec3(-1.,-4.4,1.),vec3(7.6,8.4,6.4)),CORAL,.06+(abs(mod(q.y+20.,6.)-3.)<.8?.2:0.));A(cap(q,l1+vec3(5,-2,3),l1+vec3(8.,-6,4.6),2.9),CORAL,.08);A(torY(q-l1-vec3(-.4,4.,0),6.6,2.),CREAM,.08);A(ell(q-r1-vec3(1,2.4,2),vec3(6.,6.4,4.8)),WATER,.06);for(float i=-1.;i<2.;i++)A(cap(q,r1+vec3(1.+i*3.4,6,3),r1+vec3(1.+i*4.4,12.-abs(i),4),1.9),WATER,.08);
+  A(cap(q,vec3(-24,31,14),vec3(-9,37,20.5),.6),CORAL,.2);A(cap(q,vec3(-9,37,20.5),vec3(15,36,20),.6),CORAL,.2);A(cap(q,vec3(15,36,20),vec3(20,23.+sin(t)*1.,22),.6),CORAL,.2);A(sph(q-vec3(20,22.4+sin(t)*1.,22),1.2),CORAL,.2);
+  // a lamp in the snow, and a line of holes it has already dug
+  lamp0(p-vec3(-42,6,8));for(float i=0.;i<3.;i++)A(ell(p-vec3(33.+i*8.,.6,2.+i*6.),vec3(5.4,3.,4.4)),SNOW,.1);}
+#elif WHO==24
+void model(vec3 p){float t=P[0],br=sin(t)*.7;
+  // a canary on strike: her cage has the door open, she's on an upturned bucket, and her sign says it all
+  vec3 b=p-vec3(-2,20.+br*.4,0);float d=smin(ell(b,vec3(13.4,14.,12.4)),ell(b-vec3(-2,13.,1),vec3(10.4,9.8,10.)),7.);A(d,AMBERG,-.12+.09*(n3(b*.4)-.5));A(smax(ell(b-vec3(-3,-1,3),vec3(10.6,11.4,10.6)),-(b.y+20.),1.),CREAM,.08);vec3 tl=b-vec3(12,-7,-6);tl.xy=rot(.6)*tl.xy;A(ell(tl,vec3(12,3.4,4.6)),AMBERG,-.24);
+  vec3 h=b-vec3(-2,13.4,1);for(float i=-1.;i<2.;i+=2.){vec3 e=h-vec3(-1.4+i*4.4,1.4,8.);A(ell(e,vec3(1.8,2.6,1.6)),INK,-.3);A(sph(e-vec3(-.6,1.,1.4),.75),WHITE,.6,.3);A(cap(h,vec3(-1.4+i*7.4,6.2,7.),vec3(-1.4+i*2.2,4.4,9.6),1.),WOODD,-.1);A(ell(h-vec3(-1.4+i*6.8,-2.,7.2),vec3(1.8,1.2,1.)),CORAL,.15);}
+  float o=max(0.,sin(t*1.))*1.4;A(cone(h,vec3(-1.6,-1.+o*.4,8.),vec3(-3.6,-1.4+o,15.),3.,.6),CORAL,.12);A(cone(h,vec3(-1.6,-2.4-o*.3,8.),vec3(-3.,-3.2-o,13.),2.2,.5),CORAL,-.1);
+  vec3 c=h-vec3(-.4,6.,-.6);A(max(ell(c,vec3(11.4,9.,11.)),-(c.y-.6)),BRASS,.02+(abs(c.x)<1.4?.14:0.));A(cylY(c-vec3(-.6,.8,1.6),12.6,.6)-.5,BRASS,-.08);A(cylZ(c-vec3(-1,4.6,10.),2.8,1.6),STEEL,.05);A(sph(c-vec3(-1,4.6,11.4),2.),AMBERG,.5,1.);
+  // a wing round the sign, the other on her hip
+  A(ell(b-vec3(-13,1.,5),vec3(4.,7.6,5.)),AMBERG,-.2);A(ell(b-vec3(12,-1.,4),vec3(3.6,7.4,5.4)),AMBERG,-.22);vec3 s=p-vec3(-23,0,8);s.xy=rot(-.03+.03*sin(t))*s.xy;A(cap(s,vec3(0,0,0),vec3(0,44,0),1.3),WOOD);vec3 bd=s-vec3(0,52,.6);A(rbox(bd,vec3(15,10,1.1),.6),PAPER,max(abs(bd.x)-13.4,abs(bd.y)-8.4)>0.?-.2:.1);
+  float x=abs(length(bd.xy-vec2(6.4,0))-4.6)-.9;A(max(max(x,abs(bd.z-1.4)-.5),-1e3),CORAL,.05);A(max(box(bd-vec3(6.4,0,1.4),vec3(9,.8,.5)),length(bd.xy-vec2(6.4,0))-4.6),CORAL,.05);A(max(abs(abs(bd.y)-3.)-.8,max(abs(bd.x+6.4)-4.6,abs(bd.z-1.2)-.5)),INK,.1);A(max(abs(bd.y)-.8,max(abs(bd.x+7.4)-3.4,abs(bd.z-1.2)-.5)),INK,.1);
+  for(float i=-1.;i<2.;i+=2.){A(cap(p,vec3(-3.+i*4.,9,4),vec3(-3.+i*4.6,6.2,10),1.1),CORAL);for(float j=-1.;j<2.;j++)A(cap(p,vec3(-3.+i*4.6,6.2,10),vec3(-3.+i*4.6+j*2.4,6,13),.8),CORAL,.08);}A(max(cone(p,vec3(-1,-1,0),vec3(-1,7,0),11.4,9.),abs(p.y-3.)-3.6),STEEL,-.05+(abs(p.y-3.)<.7?-.2:0.));
+  // the cage, wide open, and a small stove with a kettle for the long afternoon
+  vec3 g=p-vec3(27,14,-8);float an=atan(g.z,g.x),rr=length(g.xz);float dome=abs(max(length(vec2(rr,max(g.y-6.,0.)))-12.,-g.y-13.))-.7;A(max(dome,max(abs(sin(an*6.))*rr*.16-.8,-(max(abs(an-1.2)-.5,abs(g.y+2.)-8.))))*.7,BRASS,.05);A(cylY(g-vec3(0,-13,0),13.,1.2),BRASS,-.1);A(torY(g-vec3(0,6,0),12.,.8),BRASS,.05);A(torZ(g-vec3(0,20.5,0),2.6,.8),BRASS,.1);
+  vec3 v=p-vec3(33,0,12);A(cylY(v-vec3(0,5,0),6.,5.),INK,.3);A(max(max(abs(v.x)-3.,abs(v.y-5.)-2.),abs(v.z-5.6)-1.),AMBERG,.4,1.);A(ell(v-vec3(0,13,0),vec3(5.,4.,5.)),CORAL,.05);A(cone(v,vec3(-4,13,0),vec3(-9,16,0),1.5,.8),CORAL,.05);A(sph(v-vec3(0,17.4,0),1.2),INK,.2);}
 #endif

@@ -95,6 +95,21 @@ module.exports = [
   ['dot', 'wrap:gumwood', 'Show me that wrapper? Hm. Not one of mine. Mine don’t have anything to say.'],
   ['marlo', 'told1 old:wrap:gumwood', 'One wrapper, one word. I gave it a page of its own in the logbook, in case it gets company.'],
   ['radio', 'wrap:gumwood', 'A candy wrapper with a word in it. One word! Either it’s a message or it’s a very short book. I have not read the ending. I feel ill.'],
+  /* ---------- Enamel Heights, and Dot ---------- */
+  ['marlo', 'told1 did:yeti:rest', 'A very large fellow came by the rocks, asking about a mitten. Blue. It’s in the logbook, under Lost.'],
+  ['pip', 'did:yeti:rest', 'You met a YETI? Are they all missing a mitten, or is it the one? I’ve got some string he can have.'],
+  ['rosa', 'did:hopeful2:tip', 'That résumé’s back. Under “experience” it says “mine.” I asked whose. It says that’s the trouble.'],
+  ['germ', 'did:box2:bargain', 'You’re the one who licked the box! It’s asking if you got your tongue back.'],
+  ['radio', 'did:canary:tip', 'A canary has rung in to say a dentist held her sign up for an hour. She said it wasn’t straight. She said to say thank you.'],
+  ['quill', 'old:did:canary:drawer', 'A canary tells me you filled her stove. We did not discuss who’s running the mine. I know, of course.'],
+  ['germ', 'beat:cavity', 'You filled in the big one? I used to do my echoes in there.'],
+  ['letter', 'old:beat:whitespot', 'I was hit forty times before anyone thought to give me something back. I’m nearly see-through. I mean that kindly. Yours, a spot.'],
+  ['dot', 'told1 old:dot1', 'Eight tastes yesterday. I’ve put it on the wall in flour, like Marlo with his book. Don’t tell Marlo.'],
+  ['dot', 'dot3', 'Cold water, first thing. I stand there and grin at it. Pip thinks I’ve gone wrong.'],
+  ['pip', 'dot3', 'Mum’s got a filling and I’m not allowed to see it any more today. I’ve seen it nine times.'],
+  ['rosa', 'old:dot2', 'Dot asked me about old post again. I said I’d let her know. I will let her know.'],
+  ['dot', 'wrap:enamel', '“Your.” Your what? That’s neat writing. Whoever it is had somebody to teach them.'],
+  ['radio', 'wrap:gumwood wrap:enamel', 'We have a second wrapper. “Kept.” “Your.” I tried them both ways round on the air. Four people rang in, and one of them was crying.'],
 
   /* ---------- you were gone a while. Nobody minds ---------- */
   ['rosa', 'away', 'There you are. Your mug’s on its hook. I turned it so the handle faces you.'],

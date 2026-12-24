@@ -22,15 +22,16 @@ const twice = (b, text, then) => { b.onclick = () => { if (b.dataset.sure) retur
 const each = (p, key, f) => p.querySelectorAll(`[data-${key}]`).forEach(b => { b.onclick = () => f(b.dataset[key]); });
 
 /* ---------- tonight ---------- */
-const WHERE = [null, 'The upper path tonight. Old Calculus sits at the end of it, bigger than he should be.', 'Deeper down tonight. Old Calculus grew back, and he remembers you.', 'All the way to the bottom tonight, where the Red Complex lives: three of them, on one raft.'];
-/* t.pair: Rosa's two, { name, face, mood }; onGo(which of them). pack: his kit, who comes along and how deep (ui/pack.js), once there's a choice
+/* t: tonight as main.js planned it; what its region says about itself is data/patients.js. places: where you can go, once there's more than one; onPlace(which). t.pair: Rosa's two, { name, face, mood }; onGo(which of them). pack: his kit, who comes along and how deep (ui/pack.js), once there's a choice
    t: tonight as main.js planned it. t.book: { says, more } from the Library, once it stands; more: there's something left to read */
-function tonight(page, save, t, { pack, onTap, onGo, onBack, onRead, ask }) {
+function tonight(page, save, t, { pack, onPlace, onTap, onGo, onBack, onRead, ask }) {
   let two = 0; const first = t.night === 1, mood = !t.pair && t.mood && MOODS[t.mood], helps = [...save.rooms.filter(r => NIGHT[r]).map(r => ROOMS[r].text[save.levels[r] - 1]), ...save.staff.map(id => `${STAFF[id].name}: ${STAFF[id].text}`)];
   const p = page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-h">The first night</h1>' + lead('A patient came in with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.')
-    : `<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story ? t.what : `Patient ${save.level} has a deep pocket in Gumwood.`} ${WHERE[t.story] || 'The Red Complex has grown back. It does that.'}`)}
+    : `<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story ? t.what : `Patient ${save.level} needs you in ${t.where}.`} ${t.nights[t.story - 1] || t.again}`)}
+    ${t.places.length > 1 ? `<div class="dp-sets" role="group" aria-label="Where tonight">${t.places.map(r => `<button type="button" id="dp-at-${r.id}" data-at="${r.id}" aria-pressed="${r.id === t.at}">${r.name}</button>`).join('')}</div>` : ''}
     ${t.solace ? '<p class="dp-box">Last night was rough. Someone left Timmy a charm.</p>' : ''}
     ${t.back ? '<p class="dp-box">Good to see you. Somebody swept the paths and left Timmy a charm, and it’s a quiet one tonight.</p>' : ''}
+    ${t.rule ? `<div class="dp-box" id="dp-rule"><b>${t.rule[0]}</b><div>${t.rule[1]}</div></div>` : ''}
     ${mood ? `${lesson(t.lessons.mood)}<div class="dp-box"><b>Tonight: ${esc(mood.name)}</b><div>${esc(mood.text)}</div></div>` : ''}
     ${t.pair ? `${lesson(t.lessons.mood)}<h2 class="dp-stem dp-ask" id="dp-pairH">Rosa booked two. Who will you see?</h2><div class="dp-cards3" role="group" aria-labelledby="dp-pairH">${t.pair.map((g, i) => `<button type="button" class="dp-big dp-person" data-pair="${i}" aria-pressed="${!i}"><div class="dp-pic dp-room">${g.face ? `<img src="${g.face}" alt="">` : ''}</div><div><b>${esc(g.name)}</b><em>${esc(MOODS[g.mood].name)}</em><span>${esc(MOODS[g.mood].text)}</span></div></button>`).join('')}</div>` : ''}
     ${pack ? pack.html : ''}
@@ -38,7 +39,7 @@ function tonight(page, save, t, { pack, onTap, onGo, onBack, onRead, ask }) {
     ${t.book ? `<div class="dp-box dp-book"><p>${esc(t.book.says)}</p>${t.book.more ? plain('read', 'Go to the library') : ''}</div>` : ''}
     ${helps.length ? `<p class="dp-helps"><b>Your practice helps</b>${helps.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}</div>
     ${foot(start('down', first ? 'Send Timmy down' : 'Go down', ask), plain('toPrac', first ? 'Look around first' : 'Back to the practice'))}`, 'Tonight');
-  if (pack) pack.wire(p, onTap); each(p, 'pair', i => { two = +i; p.querySelectorAll('[data-pair]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pair === i)); }); page.$('down').onclick = () => { if (ask) ask(true); onGo(two); }; if (ask) page.$('hush').onclick = () => { ask(false); onGo(two); }; page.$('toPrac').onclick = onBack; if (page.$('read')) page.$('read').onclick = onRead;
+  if (pack) pack.wire(p, onTap); each(p, 'at', onPlace); each(p, 'pair', i => { two = +i; p.querySelectorAll('[data-pair]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pair === i)); }); page.$('down').onclick = () => { if (ask) ask(true); onGo(two); }; if (ask) page.$('hush').onclick = () => { ask(false); onGo(two); }; page.$('toPrac').onclick = onBack; if (page.$('read')) page.$('read').onclick = onRead;
 }
 /* a night was left in the middle */
 function resume(page, night, number, given, { onCarry, onEnd, onBack, ask }) {
@@ -131,12 +132,12 @@ function talk(page, { name, lines, face, still, onLine, onDone }) {
 /* ---------- the end of a night ---------- */
 /* e: how it ended (main.js wrap). missed: the questions missed tonight; their cues are the hub's own */
 /* onKeep(id): which of tonight's charms goes along next time, when there's a Surgery suite to keep it in. The first one does until another is tapped */
-function pay(page, sound, { e, n, missed, to, onDone, onKeep }) {
+function pay(page, sound, { e, n, missed, to, at, onDone, onKeep }) {
   const cues = missed.filter(q => q.cue).slice(0, 6), more = [];
   if (e.tool) more.push(row({ at: 'data-found', art: e.tool, name: DEF[e.tool][0].name, text: `${say(e.tool)} It can turn up from tomorrow night.`, side: '<div class="dp-rare">New</div>', cls: 'dp-show', off: true }));
   for (const k of e.kept || []) more.push(`<div class="dp-big dp-show"><div class="dp-pic">${e.pic ? e.pic(k) : ''}</div><div><b>${esc(THINGS[k].name)}</b><span>To keep. It’s up in your practice, and you can move it anywhere.</span></div><div class="dp-rare">Yours</div></div>`);
-  const friends = e.friends.map(id => GERM.of(id).name), story = e.story === 3 ? 'Gumwood is clear. Flowers are coming up all the way down.' : e.story ? `Gumwood: ${e.story} of 3 paths clear.` : '';
-  const keep = e.won && n.offer || [], p = page.sheet(`<div class="dp-body"><h2>${e.won ? 'The gums feel better' : 'Timmy needs a nap'}</h2>${lead(e.won ? `${n.right} of ${count(n.asked, 'question')} right, and home with ${n.hp} health.${story ? ' ' + story : ''}` : `${n.right} of ${count(n.asked, 'question')} right. You keep everything your answers earned, and tomorrow night Timmy sets out again.`)}
+  const friends = e.friends.map(id => GERM.of(id).name), story = e.story === 3 ? `${at.where} is clear. ${at.clear}` : e.story ? `${at.where}: ${e.story} of 3 paths clear.` : '';
+  const keep = e.won && n.offer || [], p = page.sheet(`<div class="dp-body"><h2>${e.won ? at.better || 'The gums feel better' : 'Timmy needs a nap'}</h2>${lead(e.won ? `${n.right} of ${count(n.asked, 'question')} right, and home with ${n.hp} health.${story ? ' ' + story : ''}` : `${n.right} of ${count(n.asked, 'question')} right. You keep everything your answers earned, and tomorrow night Timmy sets out again.`)}
     <div class="dp-pay">${e.pay.lines.map(l => `<div><span>${esc(l[0])}</span><span>${l[1] < 0 ? '−' : ''}$${Math.abs(l[1])}</span></div>`).join('')}<div class="dp-sum"><span>Earned</span><span id="dp-sum" aria-label="$${e.pay.total}">$0</span></div></div>
     ${friends.length ? `<p class="dp-box"><b>${friends.join(' and ')} made friends with Timmy tonight.</b></p>` : ''}${e.grew || ''}${more.length ? list(more) : ''}
     ${keep.length ? `<h3 id="dp-keepH">${keep.length > 1 ? 'Keep one charm for the next night' : 'Kept for the next night'}</h3><div class="dp-cards3" role="group" aria-labelledby="dp-keepH">${keep.map((id, i) => row({ at: `data-keep="${id}"`, art: id, name: CHARMS[id].name, text: CHARMS[id].text, more: `aria-pressed="${!i}"` })).join('')}</div>` : ''}

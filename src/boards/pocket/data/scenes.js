@@ -22,6 +22,6 @@ const SCENES = {
       bye: { polish: 'See? Both, every day.', swap: 'We agree on this one!', rest: 'You’re a good listener.', no: 'He agrees with me!' } },
   ],
 };
-/* a region that has none of its own yet borrows Gumwood's. A night saved before there were scenes was with the mushroom picker */
+/* every other region's five are in its own script (regions/), which puts them in here. A region that has none of its own yet borrows Gumwood's. A night saved before there were scenes was with the mushroom picker */
 const scenes = region => SCENES[region] || SCENES.gumwood, scene = id => Object.values(SCENES).flat().find(s => s.id === id) || SCENES.gumwood[0];
 module.exports = { SCENES, scenes, scene };

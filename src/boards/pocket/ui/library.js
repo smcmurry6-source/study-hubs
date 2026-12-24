@@ -16,9 +16,9 @@ const CSS = `
 .dp-game .dp-read :is(th,td){padding:6px 7px;border:2px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:break-word;hyphens:auto}.dp-game .dp-read th{background:var(--paper2)}
 `;
 /* shelves: [{ id, name, near, n, read }] */
-function shelves(page, { shelves: all, back, onOpen, onBack, ...now }) {
+function shelves(page, { shelves: all, place, back, onOpen, onBack, ...now }) {
   const rows = near => all.filter(s => s.near === near).map(s => line(`data-unit="${esc(s.id)}"`, s.name, s.read ? 'Read for tonight' : count(s.n, 'section'), s.read ? 'dp-done' : '')).join(''), near = rows(true), far = rows(false);
-  const p = page.sheet(`<div class="dp-body"><h2>The library</h2><p class="dp-lead">${esc(worth(now))}</p>${near ? `<h3>Gumwood asks about</h3><div class="dp-shelves">${near}</div>` : ''}${far ? `<h3>${near ? 'Everything else' : 'Your notes'}</h3><div class="dp-shelves">${far}</div>` : ''}</div>${foot(plain('toBack', back))}`, 'The library');
+  const p = page.sheet(`<div class="dp-body"><h2>The library</h2><p class="dp-lead">${esc(worth(now))}</p>${near ? `<h3>${esc(place)} asks about</h3><div class="dp-shelves">${near}</div>` : ''}${far ? `<h3>${near ? 'Everything else' : 'Your notes'}</h3><div class="dp-shelves">${far}</div>` : ''}</div>${foot(plain('toBack', back))}`, 'The library');
   each(p, 'unit', onOpen); page.$('toBack').onclick = onBack;
 }
 /* list: learn/notes.js sections */

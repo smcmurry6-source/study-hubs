@@ -225,7 +225,7 @@ function endTurn(s) {
     const n = Math.min(f.hp, f.tartar > 0 ? Math.ceil(f.dose / 2) : f.dose), hit = { foe: s.foes.indexOf(f), tar: 0, dmg: n }; f.hp -= n; s.dealing += n; hit.hp = f.hp; hit.tartar = f.tartar;
     f.dose = Math.max(0, f.dose - (has(s, 'poison') ? num('poison') : 2)); ev.push({ k: 'tick', foe: hit.foe, hit, dose: f.dose }); fallen(s, f, ev, 'medicine');
   }
-  if (s.region === 'enamel' && s.block && !sets(s, 'sealant').length) s.block = Math.max(0, s.block - 2);
+  if (s.region === 'enamel' && s.block && !sets(s, 'sealant').length) { const n = Math.min(2, s.block); s.block -= n; ev.push({ k: 'melt', n, block: s.block }); }
   for (const f of alive(s)) if (!f.down) hook(s, f, 'end', ev);
   if (!check(s, ev)) {
     for (const f of alive(s)) { if (s.hp <= 0 || f.down) break; act(s, f, ev); }

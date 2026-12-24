@@ -32,7 +32,7 @@ generators and no bought art. Lanterns, the headlamp and hits really light the s
 | Five germs, each with its own silhouette and moves | Gingi, Trep, Fuso, Old Calculus, and The Red Complex, whose third is Tanny | a `.glsl` each, poses in `frames.js`, looks in `world/looks.js` |
 | What each turns into, beaten or befriended | 5 small ones, 4 frames each | the same model, smaller |
 | Where the boss is fought | the raft and its pool | `raft.glsl`, `world/gumwood.js` |
-| Five people to meet | picker, fairy, a hopeful germ, a locked box, two papillae | `props.glsl`, `PROPS` in `world/burrow.js`, words in `data/scenes.js` |
+| Five people to meet | picker, fairy, a hopeful germ, a locked box, two papillae | `props.glsl`, `PROPS` in `world/burrow.js`, words in `data/scenes.js` (another region's: `regions/<id>-scenes.js`) |
 | Its person and their three nights | Marlo, 8 faces | `cast.glsl`, `data/story.js` |
 | How its story ends | a film of under a minute, once: the raft, the chair, Rosa's desk, the lighthouse | `world/ending.js` |
 | How it heals | 3 levels, front to back, with flags, lamps, people out walking and a flower where each sore place was | `world/gumwood.js`, ramps in `HEALED` |
@@ -99,11 +99,19 @@ node tools/pocket/look.js <dir> pack moods --size phone,laptop             # kit
 What looking caught in Gumwood and no test did: the map hid its own boss on a laptop, a goodbye swung the camera about, and a big portrait pushed the button off a short phone.
 
 **Then the tests.** `game-data.test.js` checks a region as soon as it has scenes or a story: everyone in it is drawn, five people with true numbers, the story's length,
-and the weight. Add the region to its weight check.
+and the weight, of its pictures and of its script.
 
-**The first new region also has to** (DP-11): give `main.js` a region chosen at the start of a night (`REGION` is Gumwood's id for now); let `world/burrow.js`
-pick its place file by region, where it now asks for `gumwood.js`; have `sound/player.js` load that region's voices, where it now asks for `fx-gumwood`; and have `region()` in `world/index.js` load that region's sheet and let the last one go
-(graphics memory, [TECH.md](TECH.md)).
+**How a region is wired in** (DP-11, Enamel Heights; copy its lines). `main.js` and `burrow.js` name Gumwood only as the first one.
+
+1. **What the game needs before the region is fetched** stays in the first script: its row in `data/regions.js`, its person in `data/patients.js` (`rule` is the box on tonight's sheet that says what's different there; `tune` lends it another region's music until
+   it has its own), its germs' numbers in `data/germs.js`, their looks in `world/looks.js`, its rule in `rules/fight.js` with an event `act.js` shows, and its `TELLS` in `rules/talk.js`.
+2. **Everything else is the region's own script,** `regions/<id>.js`, built to `game/<id>.js` by itself because it's there: its place (`world/<id>.js`), its frames (`regions/<id>.json`) and its five people (`regions/<id>-scenes.js`). At most 24 KB gzipped (`GAME_REGION_LIMIT`).
+   A place may set `ways` (how its own germs move, beside the shared ones in `burrow.js`) and `glare` (how bright lamps burn there: snow is white, and Gumwood's washed it out).
+3. **Its story, what there is to notice, headlines and callbacks** go in `data/`, which is in `more.js` or `talk.json`.
+4. **Its sheet:** a function in `tools/pocket/bake/pack.py` and a line in its `REGIONS`, which writes `regions/<id>.json`. `engine.js` gives it Gumwood's slot in graphics memory (`PLACE`), so the last region is let go.
+5. **To look at:** `look.js ... --region <id>` and `game-play.js --only region`. The tests load every script in `regions/` by themselves; `game-data.test.js`'s "a region that's built is whole" says what's missing.
+
+What looking caught in Enamel Heights: lamps that burned holes in the snow, icicles that shattered into squares, germs off center in their squares on a laptop's map, and a rule nobody could see, two Block gone with no word about it.
 
 ## What has to be drawn
 

@@ -7,6 +7,11 @@ const TRUE = {
   fuso: { ref: 'OBF-7', text: 'Biofilm bacteria sit in a slime they make themselves, rich in sugars, with proteins, fats and nucleic acids in it.' },
   calculus: { ref: 'BF-5', text: 'Calculus is plaque that has mineralized. It’s rough, which gives the next bacteria a good place to hold on.' },
   redcomplex: { ref: 'PSY-1', text: 'About 42% of US adults aged 30 or older who still have teeth have periodontitis. The bone is lost to the body’s own answer to the plaque.' },
+  mutans: { ref: 'CAR-5', text: 'Within minutes of something sweet, plaque turns acid enough to dissolve enamel. Saliva slowly brings it back.' },
+  lacto: { ref: 'CAR-3', text: 'Lactobacilli go with decay that has already reached the dentin, more than with the start of it.' },
+  gremlin: { ref: 'CAR-7', text: 'How often you have sugar matters, as well as how much. Between meals, each time makes the acid last longer.' },
+  whitespot: { ref: 'EST-9', text: 'A white spot looks chalky because enamel that has lost mineral bends light differently. Its pores hold air or saliva.' },
+  cavity: { ref: 'CAR-1', text: 'Decay comes and goes: teeth lose mineral and take it back, all the time. A cavity is what’s left when they lose more.' },
 };
 /* which region's wrapper has which word, in the order they read (docs/boards/game/OUTLINE.md). Where each one is hidden is ui/notice.js WRAPS */
 const WORDS = [['echo', 'come'], ['papilla', 'and'], ['canals', 'see'], ['redline', 'me'], ['fair', 'I'], ['gumwood', 'kept'], ['enamel', 'your'], ['bridgeworks', 'seat']];

@@ -5,7 +5,7 @@
      map      the ramps it wears, [baked in, drawn in]; rage and numb are what it wears angry and numb (Gingi's, if it doesn't say)
      goo      what flies off it, glow the light it gives
      face     its portrait: how far from its feet the middle is, and how wide a piece to cut
-     moves    how it does each of its moves, by the move's id: one of the ways in burrow.js. One that isn't here goes by the move's numbers
+     moves    how it does each of its moves, by the move's id: one of the ways in burrow.js, or its region's own (enamel.js ways). One that isn't here goes by the move's numbers
      voice    what it grumbles with (sound/list.json); with 'roar' after it, what it's like when it's cross
      reach    how near Timmy it comes for a hit; plates: how wide and high its tartar sits on it
    Gingi has none of this: its three sheets are the first ones, and it comes in two sizes. */
@@ -23,9 +23,14 @@ const LOOKS = {
   calculus: { voice: 'calculus', sheet: 'calculus', small: 'pebble', k: 1.05, w: 1.08, map: [[20, 73]], rage: [[20, 74]], numb: [[20, 62]], goo: C.rock, glow: [1.2, 1.1, .7], face: [-24, 62, 74], reach: 78, plates: [1.05, .9], moves: { slab: 'slam', grind: 'grind', fall: 'rocks' } },
   redcomplex: { voice: 'gingi', sheet: 'king', small: 'kinglet', k: 1, w: 1, map: swap(68, 69, 70), goo: C.hot, glow: [1.4, .7, .6], face: [-3, 58, 92], reach: 66, moves: { bite: 'bite', harden: 'harden', chomp: 'chomp', raft: 'rock' } },
   redtan: TANNY,
+  mutans: { voice: 'gingi', sheet: 'mutans', small: 'mutling', k: .66, w: .74, map: swap(99, 99, 100), goo: colors(['#f2a65a', '#c9713f', '#ffd98a', '#8a4632']), glow: [1.4, 1, .6], face: [-4, 34, 62], reach: 52, plates: [.7, .7], moves: { acid: 'sling', stick: 'bite', brew: 'brew' } },
+  lacto: { voice: 'tanny', sheet: 'lacto', small: 'lactling', k: .8, w: .62, map: swap(101, 48, 102), goo: colors(['#e6e0c2', '#c5b88f', '#fff8df', '#94855f']), glow: [1.2, 1.2, .9], face: [-4, 52, 58], reach: 50, plates: [.62, .9], moves: { sour: 'spit', froth: 'froth' } },
+  gremlin: { voice: 'trep', sheet: 'gremlin', small: 'gremling', k: .66, w: .66, map: swap(103, 65, 104), goo: colors(['#7fb7c9', '#4c86a4', '#b6e0e6', '#2f5a7c']), glow: [.7, 1.1, 1.4], face: [-4, 36, 60], reach: 50, plates: [.62, .7], moves: { grab: 'dart', snatch: 'snatch', dash: 'dash' } },
+  whitespot: { voice: 'fuso', sheet: 'whitespot', small: 'chalkling', k: 1, w: .95, map: [[15, 105], [17, 106]], goo: C.snow, glow: [1.1, 1.2, 1.4], face: [-4, 66, 80], reach: 66, plates: [.9, .9], moves: { chalk: 'bite', dust: 'dust', fade: 'fade' } },
+  cavity: { voice: 'calculus', sheet: 'cavity', small: 'cavling', k: 1.15, w: 1.3, map: [[15, 107], [17, 108]], goo: C.rock, glow: [1.5, .9, .5], face: [-14, 44, 74], reach: 96, plates: [1.2, 1], moves: { soften: 'gape', crumble: 'crumble', hollow: 'hollow', ache: 'gape' } },
 };
 /* a region's own three ramps, [sore, healed]: ground, moss and what grows on it. gumwood.js and the map swap them */
 const HEALED = [[24, 75], [25, 76], [26, 77]];
 /* the small one that rides on Timmy's head, lives in the Terrarium and naps on Floss: three pictures, sitting, breathing and hopping. The thin ones have their own; everybody else is a small Gingi in their colors */
-const pal = id => ({ trep: 'palT', fuso: 'palF' })[(LOOKS[id] || LOOKS.gingi).sheet] || 'palG';
+const pal = id => ({ trep: 'palT', fuso: 'palF', mutans: 'palM', lacto: 'palL', gremlin: 'palR' })[(LOOKS[id] || LOOKS.gingi).sheet] || 'palG';
 module.exports = { HEALED, pal, of: id => LOOKS[id] || LOOKS.gingi, RAGE, NUMB, LOOKS };

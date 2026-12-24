@@ -76,8 +76,26 @@ exports.thanks={letter:[[0]],drawing:[[1]],plant:[[2]]};
 exports.kid0=folk(0);exports.kid1=folk(1);
 
 /* what can't be bought (src/boards/pocket/data/things.js): the Red Complex's flag, a friend in clay, and one thing for each season */
-exports.keep={flag:[[0]],pal:[[1]],winter:[[2]],spring:[[3]],summer:[[4]],fall:[[5]],molar:[[6]],diploma:[[7]],jar:[[8]]};
+exports.keep={flag:[[0]],pal:[[1]],winter:[[2]],spring:[[3]],summer:[[4]],fall:[[5]],molar:[[6]],diploma:[[7]],jar:[[8]],crystal:[[9]]};
 /* what the milestones earn, on a shelf (src/boards/pocket/data/milestones.js names them in this order), and the notice board in the front yard */
 exports.award=Object.fromEntries(['lantern','book','anchor','peak','boat','flower','chart','heart','key','brush','candy','paw','hat','glass','pin','cap'].map((k,i)=>[k,[[i]]]));exports.notice={board:[[16]]};
 /* Floss, out of the basket. Sitting: the tail goes, and the last one is a slow blink */
 exports.floss={walkF:[0,1,2,3,4,5].map(i=>[i*1.047,0,0]),walkB:[0,1,2,3,4,5].map(i=>[i*1.047,0,1]),sit:[[0,1,0],[.9,1,0],[1.57,1,0],[.9,1,0],[0,1,0],[4.71,1,0]],basket:[[0,2,0]]};
+
+/* ---------- Enamel Heights' own ---------- */
+const mu={mo:.25,lid:.2,br:.22,lx:-.4}, la={mo:.12,lid:.52,br:-.02,lx:-.4,ly:-.2}, gr={mo:.25,lid:.16,br:.3,lx:-.5}, ws={mo:.15,lid:.05,br:-.3,lx:-.4,ly:0}, cv={mo:.2,lid:.2,br:.3,lx:-.4,ly:0};
+exports.mutans={ ...calm(mu), wind:some(mu,[{t:1,sq:.2,lean:.1,ar:.4},{t:1.6,sq:.36,lean:.2,ar:.8,mo:.6,x:-.2}]), splash:some({...mu,br:.4,lid:.12},[{t:2.2,sq:-.1,lean:-.14,ar:.95,al:.4,mo:.7,x:.7},{t:2.9,sq:.08,lean:-.24,ar:.7,al:.5,mo:.8,x:1.5},{t:3.5,sq:.06,lean:-.1,ar:.4,al:.2,x:.7}]),
+ bite:some({...mu,br:.46,lid:.12},[{t:2.6,sq:-.25,mo:1,lean:-.26,al:.9,ar:.3},{t:3,sq:-.05,mo:.9,lean:-.36,al:1.05,ar:.2},{t:3.4,sq:.3,mo:.02,lean:-.28,al:.7},{t:4,sq:.18,lean:-.08,al:.3}]), brew:some({...mu,br:.42},[{t:1,sq:.2,ar:.3,al:.5,mo:.1,lid:.5},{t:2.4,sq:-.15,ar:1.1,al:.9,mo:.9,lid:.08},{t:3.8,sq:-.05,ar:1.2,al:.8,mo:1,lid:.08}]), ...hits(mu) };
+exports.lacto={ ...calm(la), wind:some({...la,lid:.4},[{t:1,sq:.2,lean:.1,ar:.4},{t:1.6,sq:.3,lean:.22,ar:.9,mo:.9,lid:.8}]), bite:some({...la,lid:.2,br:.35},[{t:2.4,sq:-.2,lean:-.4,al:1,mo:.8},{t:2.8,sq:-.25,lean:-.56,al:1.15,mo:.9},{t:3.2,sq:.2,lean:-.4,al:.7,mo:.2},{t:4,sq:.1,lean:-.1,al:.3}]),
+ puff:some(la,[{t:1,sq:-.1,mo:.02,puff:.06,ar:.6,lid:.6},{t:1.6,sq:-.2,mo:.02,puff:.13,lean:.12,ar:.7,lid:.75}]), spit:some({...la,lid:.25,br:.3},[{t:2.2,sq:.12,mo:.9,lean:-.2,al:.4,ar:.4},{t:2.8,sq:0,mo:.6,lean:-.1,al:.2,ar:.3}]), awake:some({...la,lid:.05,br:.4},[{t:1,sq:.3,mo:.1,x:.1},{t:2,sq:-.24,mo:1,al:.9,ar:1,x:.6},{t:3.2,sq:-.12,mo:.8,al:.7,ar:.8,x:.5}]), ...hits(la) };
+exports.gremlin={ ...calm(gr), wind:some(gr,[{t:1,sq:.3,lean:.16},{t:1.6,sq:.5,lean:.3,mo:.5,lid:.3}]), bite:some({...gr,br:-.1,lid:.08},[{t:2.4,sq:-.25,lean:-.4,al:1,mo:.8},{t:2.8,sq:-.3,lean:-.5,al:1.2,mo:.9},{t:3.2,sq:.2,lean:-.25,al:.5,mo:.4,x:.8},{t:4,sq:.1,lean:.05,al:.1,x:1}]),
+ dodge:some({...gr,lid:.05,mo:.7},[{t:1,sq:.15,lean:.46,w:.8},{t:2,sq:-.2,lean:.6,w:1.1}]), run:seq(4,k=>G({...gr,t:k*TAU,sq:.12+.2*Math.sin(k*TAU),lean:.3,mo:.8,br:-.2,lx:-.7,x:1.2,al:-.2})), ...hits(gr) };
+exports.whitespot={ ...calm(ws,6), wind:some(ws,[{t:1,sq:.12,lean:.14,al:.2,ar:.6},{t:1.6,sq:-.08,lean:.24,ar:1.1,mo:.7,x:.4}]), bite:some({...ws,br:.5},[{t:2.6,sq:-.15,lean:-.3,al:.9,ar:.8,mo:1,x:1},{t:3,sq:-.05,lean:-.4,al:1.1,ar:.5,mo:.9,x:1},{t:3.4,sq:.15,lean:-.26,al:.5,mo:.3,x:.4},{t:4,sq:.06,lean:-.08,al:.2}]),
+ shake:seq(4,k=>G({...ws,t:k*TAU,sq:.08*Math.sin(k*TAU),x:.8+.4*Math.sin(k*TAU),al:.7,ar:.8,mo:.8,br:.4,w:1.1})), fade:some({...ws,br:.5},[{t:1,sq:.4,mo:.1,lid:.6,x:-.4},{t:2,sq:.8,mo:.2,lid:.8,x:-.6},{t:3,sq:-.25,al:1,ar:1.1,mo:1,x:1.4}]), well:some({...ws,lid:.5,br:-.5},[{t:1,sq:.05,mo:.3},{t:2.4,sq:.12,mo:.4,ly:.4}]), ...hits(ws) };
+const deep=(x,n)=>seq(n,k=>G({...cv,t:k*TAU,sq:.12*Math.sin(k*TAU),x,mo:.2+.08*Math.sin(k*TAU)}));
+exports.cavity={ gidle:deep(0,4), gidle1:deep(1,4), gidle2:deep(2,4), gblink:[G({...cv,t:.6,lid:.9,x:1})], numb:some({...cv,lid:.62,br:-.12,x:1},[{t:0,w:.3},{t:2.1,sq:.1,w:.3},{t:4.2,sq:-.05,w:.3}]), wind:some({...cv,x:1},[{t:1,sq:.14,lean:.08,ar:.4,al:.2},{t:1.6,sq:.08,lean:.18,ar:1,mo:.7},{t:2.2,sq:.05,lean:.22,ar:1.1,mo:.9}]),
+ slam:some({...cv,x:1,br:.5,lid:.1},[{t:2.6,sq:-.12,lean:-.2,al:.9,ar:.5,mo:1},{t:3,sq:.3,lean:-.3,al:.4,mo:.8},{t:3.5,sq:.16,lean:-.14,al:.2,mo:.3}]), grind:seq(4,k=>G({...cv,x:1,t:k*TAU,al:.3+.4*Math.sin(k*TAU),ar:.3-.4*Math.sin(k*TAU),lean:-.1+.05*Math.cos(k*TAU),sq:.1,mo:.6,br:.5})),
+ gape:some({...cv,x:2,br:.5,lid:.05},[{t:1,sq:.2,mo:.0,lid:.7},{t:2,sq:-.1,mo:1.1,al:.4,ar:.4},{t:3.2,sq:-.14,mo:1.35,al:.6,ar:.6},{t:4.4,sq:-.1,mo:1.2,al:.5,ar:.5}]), hard:some({...cv,x:1},[{t:1,sq:.3,mo:.02,lid:.7},{t:1.5,sq:.4,mo:.02,lid:.95,w:.5},{t:2,sq:-.1,mo:.6,lid:.1,br:.5,ar:.3,al:.2}]), ...hits({...cv,x:1}) };
+exports.mutling=tiny({});exports.lactling=tiny({lid:.2});exports.gremling=tiny({});exports.chalkling=tiny({});exports.cavling=tiny({x:0});exports.palM=pal();exports.palL=pal();exports.palR=pal();
+// Dot: 0 easy, 1 talking, 2 lost in it, 3 sorry, 4 pointing with the spoon, 5 pleased, 6 laughing, 7 short with you, 8 looking away
+exports.dot=[[0,.3,0,-.3,0,0,0],[.8,.3,0,-.3,0,.03,0],[0,-.7,0,.4,-.6,-.05,0],[.4,-1,0,-.3,-.2,-.03,0],[.5,.2,0,-.8,.3,.05,1],[0,1,0,-.3,.1,.05,0],[1,1,1,0,0,-.07,0],[.2,-.9,0,-.4,0,.02,1],[0,-.2,0,1,.1,-.06,0]];
