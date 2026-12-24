@@ -61,7 +61,7 @@ module.exports = { print, CSS };
 def("ui/notice.js", function(module, require){
 'use strict';
 const { ROOM } = require("world/plan.js"), T = require("rules/talk.js"), { first } = require("rules/memory.js");
-const WRAPS = { gumwood: { name: 'Something striped in the fence', word: 'kept', at: [57, 30, 1], needs: 'told1' }, enamel: { name: 'Something striped on a crystal', word: 'your', at: [101, 15, 1], needs: 'dot1' } };
+const WRAPS = { gumwood: { name: 'Something striped in the fence', word: 'kept', at: [57, 30, 1], needs: 'told1' }, enamel: { name: 'Something striped on a crystal', word: 'your', at: [101, 15, 1], needs: 'dot1' }, canals: { name: 'Something striped on a mooring pole', word: 'see', at: [118, 26, 1], needs: 'juno1' } };
 module.exports = function notice(g) {
 const { page, save, sound } = g, box = page.$('hots'), W = () => g.world(); let list = [], n = 0, up = 0;
 const spot = (o, more = 0) => o.room ? (([x, y]) => ({ x, y }))(W().onPage([ROOM[o.room].x + o.at[0], o.at[1] + more, ROOM[o.room].z + o.at[2]])) : W().at(o.at[0], o.at[1] + more, o.at[2]).page;
@@ -125,6 +125,9 @@ fuso: ['Hold this. It’s my other hand. Now we’re a bridge.', 'I used to hold
 mutans: ['I used to brew for a whole molar. Now it’s cocoa, and nobody melts.', 'You can give me your crumbs. I don’t do anything with them any more. I just like to hold them.', 'When you get one right, I blow on the tartar. It’s a very particular sort of blow.', 'I made you something. It’s only warm water. I wanted you to have it.'],
 lacto: ['Sorry. Have I missed the fire?', 'I do my best work after the fourth turn. Some of us are evening people.', 'I was late to my own culture. They’d already taken the photograph.', 'I came early today. I sat outside until it felt right.'],
 gremlin: ['I put your money back. Count it. There’s more. Don’t ask.', 'This is my good hat. It was somebody’s thimble.', 'I only take things to see if anyone notices. You noticed.', 'I found a button today and I LEFT it. I’ve been thinking about it ever since.'],
+wisp: ['Is it all right if I sit here? I won’t touch anything. I won’t touch ANYTHING.', 'It isn’t that I’m cross. It’s that everything’s so loud. It’s quieter on your shoulder.', 'If something hits you I’ll zap it. I don’t mean to. It’s more of a sneeze.', 'You held my hand today, and nothing happened. I’ve told everyone nothing happened.'],
+faecalis: ['I’m resting my eyes. It’s a professional sort of resting.', 'People step over me. You stopped. I nearly got up.', 'If you go down, stay down a second. Then get up. Nobody ever expects the getting up.', 'I got up early today. There’s a whole other half to it.'],
+raft: ['There are four of us. We’ve voted, and we like you, three to one. He’ll come round.', 'We’re not lost. We’re between two places we’ve been.', 'We used to all row different ways. Then you came, and we had somewhere to go.', 'He’s come round.'],
 };
 const EVERYONE = ['It’s warm here. Can we stay a minute?', 'Thanks for bringing me along.', 'I can see a long way from up there.', 'Same time tomorrow?'];
 module.exports = { PALS, EVERYONE };
@@ -214,9 +217,10 @@ nights: { what: 'learn', n: 3, pay: 80, text: 'Clear 3 nights.', of: 'wins', say
 });
 def("data/story.js", function(module, require){
 'use strict';
-const PATIENTS = require("data/patients.js"), M = 'marlo', D = 'dot', YOU = 'you';
+const PATIENTS = require("data/patients.js"), M = 'marlo', D = 'dot', J = 'juno', YOU = 'you';
 const FACES = { calm: [0, 1], worried: [2, 3], counting: [4, 1], glad: [5, 1], laughing: [6, 6], away: [7, 7] };
 const DOT = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
+const JUNO = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const STORY = {
 gumwood: { ...PATIENTS.gumwood, nights: [
 { before: [
@@ -298,6 +302,49 @@ enamel: { ...PATIENTS.enamel, faces: DOT, nights: [
 [null, 'lost', 'Timmy says the mine has stopped. Somebody left a lamp lit down there, hung very low.', 'uneasy'],
 [D, 'away', 'That post. If it ever does turn up, it’d smell of bread.', 'sad'],
 [null, 'away', 'At her desk, Rosa looks at a drawer, and doesn’t say anything.'],
+] },
+] },
+canals: { ...PATIENTS.canals, faces: JUNO, nights: [
+{ before: [
+[J, 'short', 'I’m not a patient. I’m a ferry captain having a sit-down.', 'funny'],
+[YOU, 'calm', 'Which tooth is it?'],
+[J, 'pointing', 'This one. Or the one under it. On Sundays it’s my ear.'],
+[YOU, 'calm', 'A sore nerve can do that. You can feel it somewhere it isn’t.'],
+[J, 'away', 'It’s worst lying down. So I don’t lie down. I’ve got very good at leaning.', 'sad'],
+[J, 'calm', 'I whistle, and it takes the edge off. Same five notes. I didn’t make them up, before you ask.', 'uneasy'],
+], after: [
+[J, 'lost', 'Huh. It’s gone quiet. I could hear the engine.'],
+[YOU, 'calm', 'It was the top one all along. The nerve in it is badly inflamed, and it won’t get better by itself.'],
+[YOU, 'calm', 'We clean out the canals inside the tooth, and you keep the tooth.'],
+[J, 'laughing', 'I’ve canals? In my own tooth? And nobody told the ferry?', 'funny'],
+[null, 'calm', 'Timmy says there are three of them on the map down there. He says he could hear four.', 'uneasy'],
+] },
+{ before: [
+[J, 'glad', 'Slept. Two hours, in the wheelhouse, sitting up. I dreamed of sleeping.'],
+[J, 'sorry', 'It’s back, though. Not so loud. Like somebody moving furniture upstairs.', 'sad'],
+[YOU, 'calm', 'We cleaned three canals. Teeth like this one often have a fourth, and it hides.'],
+[J, 'pointing', 'I’ve taken half this town across to the dentist on the mainland. Four times a day, for years.'],
+[J, 'away', 'I always waited in the boat.', 'sad'],
+], after: [
+[J, 'laughing', 'It was behind a WALL? Twenty years I’ve looked for a shortcut like that.', 'funny'],
+[YOU, 'calm', 'It’s narrow, and it’s easy to miss. We only found it because we kept looking.'],
+[YOU, 'calm', 'But somebody’s been living at the end of it for a long time.', 'uneasy'],
+[J, 'lost', 'A lodger. In my tooth. Does he whistle?'],
+[null, 'lost', 'Timmy has to think about it. He says yes. Five notes.'],
+] },
+{ before: [
+[J, 'calm', 'Tied the ferry up myself. There’s a sign on it. It says BACK SOON. It’s never said that before.'],
+[J, 'sorry', 'I’ll say it once. It hurts. It’s hurt for a long time.', 'sad'],
+[YOU, 'calm', 'Thank you for telling me.'],
+[YOU, 'calm', 'Tonight we clean right down to the end, and then we seal it, so nobody can move back in.'],
+[J, 'away', 'If he asks, tell him I never minded the company.'],
+], after: [
+[J, 'glad', 'I lay down. Nothing happened. It was marvelous.'],
+[YOU, 'calm', 'It’s clean and it’s sealed. It’ll want a crown on top, to keep it strong.'],
+[J, 'laughing', 'A crown. Wait till I tell the gulls.', 'funny'],
+[null, 'calm', 'Timmy says there’s a wall at the very bottom, where no patient could reach. There’s a neat little arrow on it.', 'uneasy'],
+[null, 'lost', 'And two sets of initials: A.L., and a tiny S. The A.L. is like the one in his headlamp.'],
+[null, 'lost', 'Somebody has been down here before him.'],
 ] },
 ] },
 };
@@ -393,6 +440,11 @@ lacto: { ref: 'CAR-3', text: 'Lactobacilli go with decay that has already reache
 gremlin: { ref: 'CAR-7', text: 'How often you have sugar matters, as well as how much. Between meals, each time makes the acid last longer.' },
 whitespot: { ref: 'EST-9', text: 'A white spot looks chalky because enamel that has lost mineral bends light differently. Its pores hold air or saliva.' },
 cavity: { ref: 'CAR-1', text: 'Decay comes and goes: teeth lose mineral and take it back, all the time. A cavity is what’s left when they lose more.' },
+wisp: { ref: 'EN-4', text: 'An inflamed nerve can ache by itself, linger after something cold, and be felt in another place entirely.' },
+faecalis: { ref: 'EN-95', text: 'When a root canal treatment fails, it’s most often bacteria that stayed on in the canal, or got back in past a leak.' },
+raft: { ref: 'EN-94', text: 'Once the pulp has died, bacteria settle in the canals. A root canal treatment brings their number down and keeps more out.' },
+fourthcanal: { ref: 'EN-68', text: 'Upper first molars often hide a second canal in one root, the mesiobuccal. Scans found it in about two out of three.' },
+lodger: { ref: 'EN-91', text: 'A tooth that still isn’t well after a root canal needn’t be lost. Cleaning the canals again is one of the choices.' },
 };
 const WORDS = [['echo', 'come'], ['papilla', 'and'], ['canals', 'see'], ['redline', 'me'], ['fair', 'I'], ['gumwood', 'kept'], ['enamel', 'your'], ['bridgeworks', 'seat']];
 module.exports = { TRUE, WORDS };
@@ -738,6 +790,61 @@ const b = at && p.querySelector(`[data-room="${at}"]`); if (b) { b.scrollIntoVie
 }
 module.exports = rooms;
 });
+def("ui/place.js", function(module, require){
+'use strict';
+const P = require("rules/place.js"), THINGS = require("data/things.js"), ROOMS = require("data/rooms.js"), { esc, icon } = require("ui/kit.js");
+const DIR = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }, room = id => id === 'yard' ? 'Front yard' : ROOMS[id].name;
+module.exports = function placing(g, t0) {
+const { page, save, sync, sound } = g, { $ } = page; let from = null, roll = null, off = [0, 0];
+const { refresh, pic } = t0, here = t => ({ kind: t.kind, metal: t.metal, side: t.spot.side, turn: t.spot.turn, at: P.at(t.spot, t.kind) }), by = id => t0.list.find(t => t.id === id), name = t => THINGS[t.kind].name, on = () => g.phase() === 'place', all = t => P.open(t0.list, t.id, save.levels, t.turn);
+function bar(html, label) { const b = $('place'); b.innerHTML = html; b.setAttribute('aria-label', label); b.hidden = false; page.layout(); return b; }
+function tray(at) {
+const boxed = Object.keys(THINGS).map(k => t0.list.filter(t => t.kind === k && !t.spot)).filter(l => l.length), out = t0.list.filter(t => t.spot), one = (t, where) => `<button type="button" class="dp-plain" data-thing="${t.id}"><span aria-hidden="true">${pic(t.kind)}</span><b>${name(t)}</b><small>${esc(where)}</small></button>`;
+const b = bar(`<p>Tap something to pick it up.</p><div class="dp-tray"><button type="button" class="dp-plain" id="dp-catalog"><span aria-hidden="true">${icon('bag')}</span><b>Catalog</b><small>Buy more</small></button>${boxed.map(l => one(l[0], `${l.length} in the box`)).join('')}${out.map(t => one(t, room(t.spot.room))).join('')}</div><button type="button" class="dp-go" id="dp-placed">${from ? 'Back to the catalog' : 'Done'}</button>`, 'Your things'); $('catalog').onclick = () => { if (on() && !t0.hand) { sound.play('page'); g.shop(from); } };
+b.querySelectorAll('[data-thing]').forEach(x => { x.onclick = () => { if (on() && !t0.hand) pick(x.dataset.thing); }; }); $('placed').onclick = done1;
+const f = at && (b.querySelector(`[data-thing="${at}"]`) || b.querySelector('[data-thing]')); if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+}
+const done1 = () => { if (on()) { sound.play('tap'); g.leave(from); } };
+const fit = r => save.levels[r] && P.skin(r)[roll.part === 'paper' ? 0 : 1];
+function rolls(at) {
+const b = bar(`<p><b>${esc(roll.name)}</b> Pick its rooms. Tap again to take it off.</p><div class="dp-tray">${Object.keys(ROOMS).filter(fit).map(r => `<button type="button" class="dp-plain" data-wear="${r}" aria-pressed="${save.wears(roll.part, r) === roll.id}"><b>${esc(ROOMS[r].name)}</b></button>`).join('')}</div><button type="button" class="dp-go" id="dp-placed">Back to the catalog</button>`, roll.name);
+b.querySelectorAll('[data-wear]').forEach(x => { x.onclick = () => wear(x.dataset.wear); }); $('placed').onclick = done1; const f = b.querySelector(at ? `[data-wear="${at}"]` : 'button'); if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+}
+function wear(r) { if (!on() || !roll || !fit(r)) return; const off = save.wears(roll.part, r) === roll.id; save.dress(roll.part, r, off ? '' : roll.id); sync.soon(); sound.play(off ? 'page' : 'set'); refresh(); g.world().closer(P.middle(r), 1.7); rolls(r); page.say(`${roll.name}: ${off ? 'off' : 'on'}, ${ROOMS[r].name}.`); }
+function held() {
+const b = bar(`<p><b>${name(t0.hand)}</b> <span id="dp-placeAt"></span></p><div class="dp-hold"><button type="button" class="dp-go" id="dp-put">Put down</button>${THINGS[t0.hand.kind].turns > 1 ? '<button type="button" class="dp-plain" id="dp-turn">Turn</button>' : ''}${t0.hand.was ? '<button type="button" class="dp-plain" id="dp-stow">In the box</button>' : ''}<button type="button" class="dp-plain" id="dp-undo">${t0.hand.was ? 'Cancel' : 'Leave in the box'}</button></div>`, `${name(t0.hand)}, in your hand`);
+for (const [id, f] of [['put', put], ['turn', turn], ['stow', stow], ['undo', undo]]) if ($(id)) $(id).onclick = () => { if (on() && t0.hand) f(); }; b.querySelector('#dp-put').focus({ preventScroll: true }); where();
+}
+const where = () => { $('placeAt').textContent = room(t0.hand.spot.room); };
+const tell = () => { const { side, c, r } = t0.hand.spot; page.say(`${name(t0.hand)}: ${room(t0.hand.spot.room)}, ${side === 'f' || side === 'r' ? `row ${r + 1}, square ${c + 1}` : `${side === 'l' ? 'left' : 'back'} wall, ${r ? 'high' : 'low'}, square ${c + 1}`}.`); };
+function show(follow) { const at = P.at(t0.hand.spot, t0.hand.kind); g.world().hold({ id: t0.hand.id, kind: t0.hand.kind, metal: t0.hand.metal, side: t0.hand.spot.side, turn: t0.hand.turn, at, dots: t0.hand.all.map(s => P.at(s, t0.hand.kind)) }); if (follow) g.world().keep(at); }
+function start() { t0.hand = roll = from = null; refresh(); g.to('place'); tray(); const f = $('place').querySelector('button'); if (f) f.focus({ preventScroll: true }); page.say('Your things. Pick one up to move it.'); }
+function pick(id) {
+const t = by(id), W = g.world(); if (!t) return; t0.hand = { id, kind: t.kind, metal: t.metal, turn: t.spot ? t.spot.turn : 0, was: t.spot }; t0.hand.all = all(t0.hand);
+if (!t0.hand.all.length) { t0.hand = null; page.say('There’s no room left for it.'); page.shout('No room left for it'); return; }
+t0.hand.spot = t.spot || t0.hand.all[W.middle(t0.hand.all.map(s => P.at(s, t.kind)))]; sound.play('pick'); W.closer(P.at(t0.hand.spot, t0.hand.kind)); show(); held(); tell();
+}
+function over(s) { if (!t0.hand || P.same(s, t0.hand.spot)) return false; const r = t0.hand.spot.room; t0.hand.spot = s; sound.play('tap'); if (r !== s.room) where(); return true; }
+const near = (x, y) => { const i = g.world().near(t0.hand.all.map(s => P.at(s, t0.hand.kind)), x, y); return t0.hand.all[i.i]; };
+function turn() { if (THINGS[t0.hand.kind].turns < 2) return; const n = { ...t0.hand, turn: (t0.hand.turn + 1) % THINGS[t0.hand.kind].turns }, open = all(n); if (!open.length) return; t0.hand.turn = n.turn; t0.hand.all = open; const s = { ...t0.hand.spot, turn: n.turn }; t0.hand.spot = open.find(p => P.same(p, s)) || open[g.world().nearest(open.map(p => P.at(p, t0.hand.kind)), P.at(t0.hand.spot, t0.hand.kind))]; sound.play('page'); where(); show(); page.say('Turned.'); }
+const pins = () => Object.fromEntries(t0.list.filter(t => !t.own && t.spot && t.id !== t0.hand.id).map(t => [t.id, P.pack(t.spot)]));
+function done(v, words) { const { id } = t0.hand; if (v) { save.place(id, v, pins()); sync.soon(); } t0.hand = null; g.world().hold(null); refresh(); tray(id); page.say(words); }
+function put() { const same = t0.hand.was && P.same(t0.hand.was, t0.hand.spot), n = name(t0.hand), r = room(t0.hand.spot.room); sound.play('set'); g.world().land(t0.hand.id); done(same ? null : P.pack(t0.hand.spot), `${n} put down. ${r}.`); }
+function stow() { sound.play('page'); done('box', `${name(t0.hand)} put in the box.`); }
+function undo() { sound.play('tap'); done(null, `${name(t0.hand)} put back.`); }
+return { start,
+take(id, set) { t0.hand = roll = null; from = set; refresh(); g.to('place'); tray(id); pick(id); }, rolls(r, set) { t0.hand = null; roll = r; from = set; refresh(); g.to('place'); rolls(); },
+again() { if (roll) { refresh(); return rolls(); } const id = t0.hand && t0.hand.id; const f = document.activeElement; refresh(); if (!id || !t0.hand) return tray(id || f && f.dataset.thing); t0.hand.was = by(id).spot; t0.hand.all = all(t0.hand); const i = t0.hand.all.findIndex(s => P.same(s, t0.hand.spot)); if (i < 0) { if (!t0.hand.all.length) return undo(); t0.hand.spot = t0.hand.all[g.world().nearest(t0.hand.all.map(s => P.at(s, t0.hand.kind)), P.at(t0.hand.spot, t0.hand.kind))]; } where(); show(); },
+tap(x, y) { if (roll) { const r = g.world().spot(x, y); if (r) wear(r); return; } if (t0.hand) { if (over(near(x, y))) { show(); tell(); } return; } const l = t0.list.filter(t => t.spot), i = g.world().hit(l.map(here), x, y); if (i.i >= 0 && i.far < 22) pick(l[i.i].id); },
+grab(x, y) { if (!t0.hand || g.world().hit([{ ...here(t0.hand), turn: t0.hand.turn }], x, y).far > 26) return false; const [a, b] = g.world().onPage(P.at(t0.hand.spot, t0.hand.kind)); off = [x - a, y - b]; return true; }, drag(x, y) { if (t0.hand && over(near(x - off[0], y - off[1]))) { show(); tell(); } },
+key(k) {
+if (k === 'escape') { if (t0.hand) undo(); else return false; return true; } if (!t0.hand) return false; if (DIR[k]) { if (over(P.step(t0.hand.all, t0.hand.spot, t0.hand.kind, DIR[k]))) { show(true); tell(); } return true; }
+if (k === 'r') turn(); else if ((k === 'delete' || k === 'backspace') && t0.hand.was) stow(); else return false; return true;
+},
+leave() { roll = null; },
+};
+};
+});
 def("world/weather.js", function(module, require){
 'use strict';
 const { rand, pick, lerp, hex, C } = require("world/kit.js"), col = a => a.map(hex);
@@ -770,9 +877,9 @@ module.exports = { weather, LOOKS };
 });
 def("more.js", function(module, require){
 'use strict';
-const paper = require("rules/molar.js"), molar = require("ui/molar.js"), notice = require("ui/notice.js"), packing = require("ui/pack.js"), board = require("ui/board.js"), books = require("ui/library.js"), decorate = require("ui/decorate.js"), rooms = require("ui/rooms.js"), { wear, face } = require("world/wear.js"), { weather } = require("world/weather.js"), tale = require("data/story.js"), endings = require("world/ending.js");
+const paper = require("rules/molar.js"), molar = require("ui/molar.js"), notice = require("ui/notice.js"), packing = require("ui/pack.js"), board = require("ui/board.js"), books = require("ui/library.js"), decorate = require("ui/decorate.js"), rooms = require("ui/rooms.js"), placing = require("ui/place.js"), { wear, face } = require("world/wear.js"), { weather } = require("world/weather.js"), tale = require("data/story.js"), endings = require("world/ending.js");
 { const s = document.createElement('style'); s.textContent = molar.CSS + packing.CSS + board.CSS + books.CSS + decorate.CSS; document.head.append(s); }
-module.exports = { issue: paper.issue, print: molar.print, notice, packing, board, books, rooms, shop: decorate.shop, wear, face, weather, tale, endings };
+module.exports = { issue: paper.issue, placing, print: molar.print, notice, packing, board, books, rooms, shop: decorate.shop, wear, face, weather, tale, endings };
 });
 window.BoardsPocketMore = require("more.js");
 })();

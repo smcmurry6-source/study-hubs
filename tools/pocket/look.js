@@ -114,11 +114,12 @@ const JOBS = {
 /* one germ, move by move, half as fast as it plays: { move: [picture] } */
 const moves = id => ({ size: 'scene', save: save({ ...tale(0), ...done(3), ...met }, at('germ')), async run(p, shot, sheet) {
   await p.click('#dp-carry'); await phase(p, 'act', 'chart'); await p.waitForTimeout(800);
-  const g = GERM.of(id), cast = [{ id, big: g.role !== 'small' }, ...(g.role === 'boss' ? g.parts || [] : []).map(id => ({ id }))], rows = {}; await p.addStyleTag({ content: '#dp-panel,#dp-hud,#dp-tools{visibility:hidden!important}' });
+  const g = GERM.of(id), cast = [{ id, big: g.role !== 'small' }, ...(g.parts || []).map(id => ({ id }))], rows = {}; await p.addStyleTag({ content: '#dp-panel,#dp-hud,#dp-tools{visibility:hidden!important}' });
   const go = async (name, f, ...a) => { await p.evaluate(([f, a]) => { window.done = 0; const W = window.game.world; Promise.resolve(f === 'foeMove' ? W.foeMove(a[0], a[1], Array.from({ length: Math.max(1, a[1].hits) }, () => ({ dmg: a[1].dmg, hp: 50, block: 0, blocked: 0 })), () => {}, a[1].tartar || 0) : W[f](...a)).catch(e => console.error(String(e))).then(() => { window.done = 1; }); }, [f, a]); const r = rows[name] = [];
-    for (let k = 0; k < 14; k++) { r.push(await p.screenshot({ clip: { x: 0, y: 200, width: 560, height: 230 } })); if (await p.evaluate(() => window.done)) break; await p.waitForTimeout(130); } await p.waitForFunction(() => window.done, null, { timeout: 30000 }); };
+    for (let k = 0; k < 14; k++) { r.push(await p.screenshot({ clip: { x: 0, y: 40, width: 560, height: 230 } })); if (await p.evaluate(() => window.done)) break; await p.waitForTimeout(130); } await p.waitForFunction(() => window.done, null, { timeout: 30000 }); };
   await p.evaluate(() => { window.game.world.poison = window.game.world.dose = () => {}; }); const enter = () => p.evaluate(async c => { const W = window.game.world; await W.region(); W.setSpeed(4); await W.enter(c); W.setSpeed(.5); }, cast); await enter();
   for (const [i, c] of cast.entries()) { const d = GERM.of(c.id); for (const m of d.moves.concat(d.extra || [])) await go(`${d.name}: ${m.name}`, 'foeMove', i, m); }
+  { const did = { faecalis: 'rise', lodger: 'rise', fourthcanal: 'found' }[id]; if (did) await go(did === 'rise' ? 'gets up again' : 'is found', did, 0); }
   await go('falls', 'foeDies', cast.length - 1, cast.length === 1); await enter(); await go('makes friends', 'befriend', 0, cast.length === 1); await sheet(`moves-${id}`, rows);
 } });
 

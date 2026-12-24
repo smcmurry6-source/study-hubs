@@ -5,7 +5,7 @@
      .1 to .7   the film, by scene          1 to 31   it's over; 1 + which repairs are done, a bit each (FIX)
      32 the practice is whole   33 the diploma hangs   34 the sign says Open   35 Marlo has been seen   36 the first day has been explained, or this practice is older than the opening
 
-   g is what main.js has: { engine, page, save, sync, sound, world, phase(), to(phase), day, things, plan(), begin(plan, kit), stand(), home(), go() (into the game: whatever comes first), hear(on), inside(is he?),
+   g is what main.js has: { engine, page, save, sync, sound, world, phase(), to(phase), day, things, more() (fetches more.js), plan(), begin(plan, kit), stand(), home(), go() (into the game: whatever comes first), hear(on), inside(is he?),
      hour(at): another time of day, or nothing for the real one, outside: what's heard from in there, context() }. fetched(region): its script and its pictures. staged(reel, region): the end of a region's story (world/ending.js), in the same frame, with the same band. at(phase) is asked before every change of phase: true, and the opening takes it from there. key(k): the same for a key */
 'use strict';
 const { esc } = require('./kit.js'), HELP = require('../data/help.js'), { film: FILM, BEATS, SHEET } = require('../world/film.js'), queue = require('../learn/queue.js'), cases = require('../learn/cases.js'), { STEPS, FIX, SAY, ASKS } = require('../data/firstday.js'), { ROOM } = require('../world/plan.js'), ROOMS = require('../data/rooms.js'), { REGULARS } = require('../data/town.js'), { unitsOf } = require('../data/regions.js');
@@ -136,7 +136,7 @@ module.exports = function opening(g) {
     if (on !== 'step' || fixed() >> i & 1) return; const scroll = el.querySelector('.dp-body').scrollTop; mark(1 + (fixed() | 1 << i)); const n = left(); sound.play('coin', n > 330 ? 5 : n > 160 ? 3 : n ? 1 : 0); sound.play('hammer', 0, .22); sound.play(n ? 'set' : 'built', 0, .5); rooms(); W.mended(FIX[i].at); repairs(); el.querySelector('.dp-body').scrollTop = scroll; page.say(`${FIX[i].name}: fixed. $${n} left.`);
   }
   async function diploma() {
-    sheet(words(STEPS.hang), btn('next', 'dp-go', 'Hang it up'), 'The diploma'); $('next').focus({ preventScroll: true }); tap('next', async () => { sound.play('tap'); try { await W.people(); } catch (e) { return hung(); } if (on !== 'step' || g.phase() !== 'opening') return; $('panel').hidden = true; things.take('k-diploma:1'); if (!things.holding) hung(); });
+    sheet(words(STEPS.hang), btn('next', 'dp-go', 'Hang it up'), 'The diploma'); $('next').focus({ preventScroll: true }); tap('next', async () => { sound.play('tap'); try { await Promise.all([W.people(), g.more()]); } catch (e) { return hung(); } if (on !== 'step' || g.phase() !== 'opening') return; $('panel').hidden = true; things.take('k-diploma:1'); if (!things.holding) hung(); });
   }
   function hung() { things.leave(); things.refresh(); W.rest(); mark(33); step(); }
   /* the one thing to tap: over a place in the practice, wherever that is on the page */

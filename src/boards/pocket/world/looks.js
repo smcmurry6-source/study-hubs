@@ -15,6 +15,8 @@ const swap = (slime, belly, spot) => [[15, slime], [16, belly], [17, spot]], col
 const RAGE = swap(58, 59, 60), NUMB = swap(61, 62, 63);
 const TREP = { voice: 'trep', sheet: 'trep', small: 'trepling', k: .8, w: .62, map: swap(64, 65, 66), goo: colors(['#a384e0', '#7a5cc4', '#c8aef2', '#54399a']), glow: [1, .8, 1.4], face: [-6, 60, 56], reach: 42, plates: [.62, .92], moves: { drill: 'spin', twist: 'spin', dart: 'dart' } };
 const TANNY = { voice: 'tanny', sheet: 'tanny', small: 'tanling', k: .66, w: .62, map: swap(72, 65, 70), goo: colors(['#d0838a', '#a85a78', '#eeb0a2', '#783866']), glow: [1.3, .8, .9], face: [-8, 40, 56], reach: 48, plates: [.62, .85], moves: { poke: 'poke', spit: 'spit' }, tears: 1 };
+/* a Raft is four of these, in a boat (crew) */
+const RAFT = { voice: 'tanny', sheet: 'rafter', small: 'rowling', k: .46, w: .42, map: swap(92, 92, 93), goo: colors(['#ff9f6b', '#d86a4a', '#ffd0a0', '#97403f']), glow: [1.4, 1, .7], face: [-6, 24, 44], reach: 40, plates: [.42, .5], crew: 1, moves: { row: 'row', splash: 'splash' } };
 const LOOKS = {
   gingi: { voice: 'gingi', k: 1, w: 1, goo: C.goo, glow: [.8, 1.3, .7], face: [-3, 50, 82], reach: 66 },
   trep: TREP,
@@ -28,9 +30,15 @@ const LOOKS = {
   gremlin: { voice: 'gremlin', sheet: 'gremlin', small: 'gremling', k: .66, w: .66, map: swap(103, 65, 104), goo: colors(['#7fb7c9', '#4c86a4', '#b6e0e6', '#2f5a7c']), glow: [.7, 1.1, 1.4], face: [-4, 36, 60], reach: 50, plates: [.62, .7], moves: { grab: 'dart', snatch: 'snatch', dash: 'dash' } },
   whitespot: { voice: 'whitespot', sheet: 'whitespot', small: 'chalkling', k: 1, w: .95, map: [[15, 105], [17, 106]], goo: C.snow, glow: [1.1, 1.2, 1.4], face: [-4, 66, 80], reach: 66, plates: [.9, .9], moves: { chalk: 'bite', dust: 'dust', fade: 'fade' } },
   cavity: { voice: 'cavity', sheet: 'cavity', small: 'cavling', k: 1.15, w: 1.3, map: [[15, 107], [17, 108]], goo: C.rock, glow: [1.5, .9, .5], face: [-14, 44, 74], reach: 96, plates: [1.2, 1], moves: { soften: 'gape', crumble: 'crumble', hollow: 'hollow', ache: 'gape' } },
+  wisp: { voice: 'trep', sheet: 'wisp', small: 'wispling', k: .7, w: .62, map: swap(102, 98, 103), goo: colors(['#ffd97a', '#f2a65a', '#fff6cf', '#c96f4a']), glow: [1.5, 1.2, .7], face: [-6, 46, 60], reach: 50, plates: [.6, .75], moves: { spark: 'zap', jolt: 'zap', shoot: 'shoot' } },
+  faecalis: { voice: 'gingi', sheet: 'faecalis', small: 'faecling', k: .62, w: .72, map: swap(103, 103, 104), goo: colors(['#7fb7c9', '#4c86a4', '#b6e0e6', '#2f5a7c']), glow: [.8, 1.1, 1.4], face: [-6, 32, 62], reach: 52, plates: [.7, .62], moves: { nudge: 'bite', lunge: 'lunge' } },
+  raft: RAFT, rafter: RAFT,
+  /* hides: it's shut until it has been found, and its second set of pictures is it with the door open */
+  fourthcanal: { voice: 'gingi', sheet: 'fourthcanal', small: 'canalling', k: 1.05, w: .95, map: swap(94, 94, 95), goo: colors(['#8fa66b', '#6f8a5e', '#c7d79a', '#4a6350']), glow: [.9, 1.3, 1], face: [0, 60, 88], reach: 66, plates: [.9, .95], hides: 1, moves: { seep: 'seep', swell: 'swell', flare: 'flare' } },
+  lodger: { voice: 'calculus', sheet: 'lodger', small: 'lodgling', k: 1.15, w: 1.2, map: swap(112, 112, 113), goo: colors(['#a08fc4', '#74649c', '#cfc2ea', '#4c3f70']), glow: [1.1, .95, 1.5], face: [-10, 70, 84], reach: 84, plates: [1.15, 1.05], moves: { mutter: 'mutter', rattle: 'rattle', slam: 'slam' } },
 };
 /* a region's own three ramps, [sore, healed]: ground, moss and what grows on it. gumwood.js and the map swap them */
 const HEALED = [[24, 75], [25, 76], [26, 77]];
 /* the small one that rides on Timmy's head, lives in the Terrarium and naps on Floss: three pictures, sitting, breathing and hopping. The thin ones have their own; everybody else is a small Gingi in their colors */
-const pal = id => ({ trep: 'palT', fuso: 'palF', mutans: 'palM', lacto: 'palL', gremlin: 'palR' })[(LOOKS[id] || LOOKS.gingi).sheet] || 'palG';
+const pal = id => ({ trep: 'palT', fuso: 'palF', mutans: 'palM', lacto: 'palL', gremlin: 'palR', wisp: 'palW', faecalis: 'palE', rafter: 'palO' })[(LOOKS[id] || LOOKS.gingi).sheet] || 'palG';
 module.exports = { HEALED, pal, of: id => LOOKS[id] || LOOKS.gingi, RAGE, NUMB, LOOKS };

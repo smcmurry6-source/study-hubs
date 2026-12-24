@@ -376,6 +376,22 @@
   ["rosa", "old:dot2", "Dot asked me about old post again. I said I’d let her know. I will let her know."],
   ["dot", "wrap:enamel", "“Your.” Your what? That’s neat writing. Whoever it is had somebody to teach them."],
   ["radio", "wrap:gumwood wrap:enamel", "We have a second wrapper. “Kept.” “Your.” I tried them both ways round on the air. Four people rang in, and one of them was crying."],
+  ["juno", "juno3", "I lay down last night, all the way flat. The ceiling’s very nice. I’d never seen it."],
+  ["juno", "old:juno3", "I bring people to this dock now, and they get off here. Saves me the trip to the mainland."],
+  ["juno", "wrap:canals", "“See,” it says. One word, on a candy wrapper. I’ve had longer letters from the harbor board."],
+  ["marlo", "told3 juno3", "The ferry was on time this morning. I’ve had to start a new column."],
+  ["rosa", "juno3", "Captain Juno’s down in my book as “just passing.” Three visits of just passing."],
+  ["rosa", "did:hopeful3:tip", "That résumé’s back, and it’s damp. Under “can you swim” it says “we’ll see.”"],
+  ["dot", "juno3", "Juno came in for a loaf and stayed awake the whole time. I nearly didn’t know what to do."],
+  ["dot", "old:dot3 juno3", "No old post turned up, I suppose? No. Well. My mother asks after the place, that’s all. She never says why."],
+  ["gus", "juno3", "Captain Juno’s on time now. I’ve set three clocks by it, and they all agree. It’s unsettling."],
+  ["gus", "juno2", "I held a magnet to your waiting-room clock. It’s still ten past four. My spoons aren’t where I left them."],
+  ["pip", "did:swan:drawer", "You met a swan with PEDALS? Does it know? Don’t tell it."],
+  ["germ", "beat:lodger", "You got the old fellow out? He owed me a chair."],
+  ["germ", "did:box3:bargain", "You’re the one who fell in after the box! It says the water was lovely till then."],
+  ["letter", "old:beat:fourthcanal", "Nobody had ever found me before. I’d got very good at it. I’ve put a light on, now. Yours, the fourth one."],
+  ["radio", "did:troll:rest", "A troll has asked for airtime. He says a dentist sat through all nine verses. I have heard of courage. I had not heard of that."],
+  ["radio", "wrap:gumwood wrap:enamel wrap:canals", "Three wrappers now. “Kept.” “Your.” “See.” I know how every film ends, and I don’t know how this one does. It’s wonderful. I hate it."],
   ["rosa", "away", "There you are. Your mug’s on its hook. I turned it so the handle faces you."],
   ["marlo", "told1 away", "“Timmy, back soon.” I wrote that every morning. This morning I got to cross it out."],
   ["floss", "away", "Floss has been sleeping on your coat. There is some coat left."],
@@ -387,6 +403,8 @@
    ["Pocket cleared in Gumwood", "Timmy was back up by a sensible hour with both mittens. Residents report a draft. It is thought to be fresh air.", "won at:gumwood"],
    ["Snow in the Heights, then none", "Timmy came down before midnight with a red nose and a clean pocket. The Heights say it’s the first quiet they’ve heard in a month.", "won at:enamel"],
    ["Mine shuts, never having opened", "The wheel over Enamel Heights has stopped. Nobody had been working there, and all of them have been sent home.", "won dot3 at:enamel"],
+   ["Water clear in the Canals", "Timmy surfaced before midnight, damp and pleased. Residents can see the bottom, and would like it known that not all of that is theirs.", "won at:canals"],
+   ["Ferry leaves on time", "Passengers were not ready for it. Captain Juno was seen to yawn, once, for pleasure.", "won juno3 at:canals"],
    ["Quiet night, thanks to someone", "Nothing was heard from below after midnight except, some say, sweeping. The practice had no comment. It had tea.", "won"],
    ["Gums “feeling much more like gums”", "A patient spoke to this paper on the way home. We asked for more detail. They smiled, which we suppose is the detail.", "won"],
    ["Second time does it", "The same pocket, the same Timmy, a different morning. Asked for the secret, he held up his lunchbox.", "won again"],
@@ -453,7 +471,9 @@
    ["LARGE ROCK seeks somewhere quiet to sit still. Has references.", "beat:calculus"],
    ["MITTEN, blue, one. The other one is with its owner, who is tall.", "did:yeti:rest"],
    ["WANTED: miners. No, sorry. WANTED: whoever has been doing it.", "dot2"],
-   ["BRUSHES, all sizes, slightly built into a fence.", "told2"]
+   ["BRUSHES, all sizes, slightly built into a fence.", "told2"],
+   ["SMALL BOAT, striped, found adrift with nobody in it. Not for sale. It won’t hold still.", "juno1"],
+   ["SINGING, loud, under the bridge most nights. Complaints to the troll. He’ll sing them.", "did:troll:rest"]
   ],
   "fixed": ["We said the clock at the dental practice was wrong. It was right, twice.", "We said the ferry sank. It was docking. Captain Juno has been to see us about it.", "A picture of a molar was printed upside down. The molar has been very good about it.", "We said the moon was full. It had only eaten well.", "The answers to last week’s crossword were wrong. The crossword was right.", "We wrote “public hearing.” It was a public herring. It has been put back.", "We called Marlo’s lighthouse “tall.” It is two hundred and eleven steps.", "Yesterday’s paper said “today.” We regret this every day."],
   "radio": [
@@ -873,6 +893,160 @@
     ],
     "needs": "dot2",
     "says": ["No two are alike. One of them is a duck.", "They’re made out of old sugar bags. HEIGHTS MINE, says one, and then half a date."]
+   }
+  ],
+  "canals": [
+   {
+    "id": "gondola",
+    "name": "A gondola with nobody in it",
+    "at": [
+     104,
+     24,
+     0.86
+    ],
+    "says": [
+     "“He got out for a minute,” they say. They’re sure about the minute. Nobody can say which year.",
+     "It’s going somewhere. It’s taking its time.",
+     "“It only stops for people who aren’t waiting for it,” says somebody, who’s waiting for it.",
+     ["The seat’s been dusted. There’s a blanket on it, folded small.", "juno1"],
+     ["It nodded. It’s a boat, so perhaps it only bobbed.", "juno2"]
+    ]
+   },
+   {
+    "id": "hump",
+    "name": "The bridge",
+    "at": [
+     24,
+     58,
+     0.8
+    ],
+    "says": [
+     "It goes up, and then it goes down again. People come from all over.",
+     "There’s a sign: NO FISHING, NO DIVING, NO SINGING. The last one’s been scratched off. From underneath.",
+     ["The lamp on it’s been cleaned. You can see as far as the next lamp.", "juno1"]
+    ]
+   },
+   {
+    "id": "washing",
+    "name": "The washing",
+    "at": [
+     -60,
+     104,
+     0.86
+    ],
+    "says": ["Four socks, and a lantern. The lantern’s nearly dry.", "It goes right across the street. They share the pegs, and nothing else since the wedding."]
+   },
+   {
+    "id": "poles",
+    "name": "A striped pole",
+    "at": [
+     -120,
+     24,
+     1
+    ],
+    "says": ["For tying boats to. Or for a barber who’s let himself go.", "It leans. They all lean the same way. It’s the town that’s crooked."]
+   },
+   {
+    "id": "signs",
+    "name": "The signpost",
+    "at": [
+     -74,
+     30,
+     1
+    ],
+    "says": [
+     "Two arrows, one each way. They both say STATION. There isn’t a station.",
+     "THIS WAY, it says, that way.",
+     ["Somebody’s added a third one, in chalk, pointing down.", "juno2"]
+    ]
+   },
+   {
+    "id": "belltower",
+    "name": "The bell tower",
+    "at": [
+     -106,
+     78,
+     0.8
+    ],
+    "says": ["It’s leaning on the evening.", "It strikes nine at four. Everybody’s used to it. They have dinner twice."]
+   },
+   {
+    "id": "steps",
+    "name": "Some steps",
+    "at": [
+     128,
+     -8,
+     1
+    ],
+    "says": ["They go down into the water and carry on. So did somebody’s Tuesday.", "Every one of them was the bottom one, once."]
+   },
+   {
+    "id": "windows",
+    "name": "A light under the water",
+    "at": [
+     30,
+     -36,
+     1
+    ],
+    "says": [
+     "Somebody’s in. There’s a doorbell. It goes bloop.",
+     "A curtain moves. A fish looks out, and closes it again.",
+     ["They’ve got a plant on the sill, and it’s weed, and they’re very proud of it.", "juno1"]
+    ]
+   },
+   {
+    "id": "murk",
+    "name": "The water",
+    "at": [
+     -24,
+     -22,
+     1
+    ],
+    "needs": "!juno1",
+    "says": ["You can’t see the bottom. The bottom would like it kept that way.", "Timmy drops in a pebble. After a bit, somebody hands it back."]
+   },
+   {
+    "id": "clear",
+    "name": "Clear water",
+    "at": [
+     -24,
+     -22,
+     1
+    ],
+    "needs": "juno1",
+    "says": ["You can see right down. There’s a street, and a lamppost, and nineteen hats.", "He waves. Somebody down there waves too. It isn’t him."]
+   },
+   {
+    "id": "church",
+    "name": "The church with the wet doorstep",
+    "at": [
+     140,
+     40,
+     0.8
+    ],
+    "says": ["The choir’s mostly bubbles. They’re very good.", "High tide’s in the front row by ten. It never sings."]
+   },
+   {
+    "id": "paperboat",
+    "name": "A paper boat",
+    "at": [
+     66,
+     -18,
+     1
+    ],
+    "needs": "juno2",
+    "says": ["It’s made from a page of the Molar. It’s the best thing that’s ever been done with it.", "There’s a very small passenger drawn on it, in very neat pencil. A top hat? It’s gone round the corner."]
+   },
+   {
+    "id": "arrow",
+    "name": "Something scratched in the stone",
+    "at": [
+     -24,
+     -13,
+     1
+    ],
+    "needs": "juno3",
+    "says": ["A neat little arrow. A.L., it says. And then a very small S., in somebody else’s hand.", "The S. is lower down. Whoever it was couldn’t reach.", "It isn’t new. There’s moss in the L."]
    }
   ]
  }
