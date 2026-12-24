@@ -116,6 +116,8 @@ module.exports = async function open(o) {
     wide(on) { V.wide = on; if (!on) { glance = 0; home(); } },
     /* the first visit of a season: one look at the street, then back */
     glance() { if (calm) return; const g = glance = {}, [x, y] = K.street(); V.tx = x; V.ty = y; V.near = 1.25; w.wait(3400).then(() => { if (glance === g && mode !== 'fight') { glance = 0; home(); } }); },
+    /* what Timmy has on and who came along (wear.js), and tonight's mood (weather.js): each is given the world, or null. help: whoever came along does its bit */
+    wear(f) { w.fit = f && f(w); }, weather(f) { w.air = f && f(w); }, help() { if (w.fit) w.fit.hop(); },
     scene(m) { if (m === mode) return; mode = m; w.E.use(m === 'fight' ? 'gumwood' : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') season(); w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
     tick(f) { ticks.push(f); }, setSpeed(s) { w.pace = s; },
     close() {

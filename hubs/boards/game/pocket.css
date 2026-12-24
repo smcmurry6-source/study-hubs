@@ -136,6 +136,7 @@ html:has(.dp-game) :is(.ska-fab,.shpet-home,.shpet-say,.sh-egg-parade){display:n
 .dp-game .dp-big[aria-pressed=true]{--c:var(--teal);background:#d8f5e4;outline:3px solid var(--teal);outline-offset:3px}
 .dp-game .dp-big.dp-show{cursor:default}
 .dp-game .dp-big .dp-e{width:30px;height:30px;background:var(--amber);box-shadow:-3px 0 0 var(--dark),3px 0 0 var(--dark),0 -3px 0 var(--dark),0 3px 0 var(--dark);font:400 25px/29px var(--pix);text-align:center}
+.dp-game .dp-sky{margin:4px 0 0;font:400 21px/1.1 var(--pix);color:var(--teal)}
 .dp-game .dp-rare{padding:3px 8px 4px;background:var(--plum);color:var(--amber);font:400 20px/1 var(--pix)}
 .dp-game .dp-new{margin-top:9px;padding:8px 11px;background:#d8f5e4;font-size:15px;font-weight:800;box-shadow:inset 4px 0 0 var(--teal)}
 .dp-game .dp-new b{margin-right:8px;padding:1px 7px 3px;background:var(--teal);color:#fff;font:400 19px/1 var(--pix)}

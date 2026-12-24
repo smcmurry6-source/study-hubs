@@ -8,7 +8,7 @@ const world = require('./world/index.js'), player = require('./sound/player.js')
 const days = require('./day.js'), casesOf = require('./learn/cases.js'), sheet = require('./ui/question.js'), hands = require('./ui/hand.js'), screens = require('./ui/screens.js'), shelf = require('./ui/library.js'), catalog = require('./ui/decorate.js'), notes = require('./learn/notes.js'), { day: byDay } = require('./data/day-rooms.js'), NIGHT = require('./data/night-rooms.js'), chatting = require('./chat.js'), talking = require('./rules/talk.js'), placed = require('./rules/place.js'), { person } = require('./data/people.js'), STAFF = require('./data/staff.js'), looking = require('./ui/around.js'), placing = require('./ui/place.js'), { icon, apple } = require('./ui/kit.js');
 const rules = require('./rules/fight.js'), memory = require('./rules/memory.js'), nights = require('./rules/night.js'), queue = require('./learn/queue.js'), bankOf = require('./learn/bank.js'), saves = require('./save.js'), tonight = require('./rules/tonight.js'), server = require('./server.js');
 const { heard } = require('./data/seasons.js');
-const { DEF } = require('./data/instruments.js'), { LESSONS, taught, FOUND } = require('./data/lessons.js'), GERM = require('./data/germs.js'), MOODS = require('./data/moods.js'), ROOMS = require('./data/rooms.js'), THINGS = require('./data/things.js'), CHARMS = require('./data/charms.js'), { unitsOf, gaps } = require('./data/regions.js'), { scene: sceneOf } = require('./data/scenes.js'), { STORY, FACES } = require('./data/story.js'), { HEALED } = require('./world/looks.js');
+const { DEF } = require('./data/instruments.js'), { LESSONS, taught, FOUND } = require('./data/lessons.js'), GERM = require('./data/germs.js'), MOODS = require('./data/moods.js'), ROOMS = require('./data/rooms.js'), THINGS = require('./data/things.js'), CHARMS = require('./data/charms.js'), KITS = require('./data/kits.js'), { unitsOf, gaps } = require('./data/regions.js'), { scene: sceneOf } = require('./data/scenes.js'), { STORY, FACES } = require('./data/story.js'), { HEALED } = require('./world/looks.js');
 const ID = 'deep-pocket', REGION = 'gumwood', TALE = 'story:' + REGION, FLOWERS = 'flowers:' + REGION, PATIENT = STORY[REGION], QUIET = ['path', 'pick', 'charm', 'camp', 'peddler', 'encounter'];
 
 /* root: the hub's arcade stage. url(file): a file next to this one. Returns { close, phase, and what the tests read } */
@@ -33,12 +33,12 @@ module.exports = function open(root, engine, url) {
   function settle() {
     if (!n || e) return; const at = Date.now(); if (n.stage === 'fight' && n.fight.over) { memory.fought(save, n.fight, at); nights.settle(n); }
     const t = nights.soFar(n).total; save.earn(t - given); given = t; if (n.stage !== 'over') return keep();
-    e = { won: n.won, pay: nights.pay(n), friends: n.friends, story: n.won ? n.story : 0, tool: null }; save.night(null); const had = placed.kept(save), eve = save.eve, who = n.story ? 'story' + n.story : 'patient' + save.level;
+    e = { won: n.won, pay: nights.pay(n), friends: n.friends, story: n.won ? n.story : 0, tool: null }; save.night(null); const had = placed.kept(save), nightsWith = () => Object.fromEntries(memory.friends(save).map(id => [id, save.far('with:' + id)])), was = nightsWith(), deep = save.far(`depth:${n.region}:${n.kit}`), eve = save.eve, who = n.story ? 'story' + n.story : 'patient' + save.level;
     if (n.won) {
       save.won(); if (n.story) save.mark(TALE, n.story); e.tool = FOUND.find(id => !save.has('tool:' + id)) || null; if (e.tool) save.mark('tool:' + e.tool);
       const A = engine.state.arcade; if (A && A.best) { A.best[ID] = Math.max(A.best[ID] || 0, save.wins); engine.save(); }
     } else save.setSolace(true); if (n.won && n.offer) save.setCarry(n.offer[0]);
-    if (n.flowers) save.mark(FLOWERS, save.far(FLOWERS) + n.flowers); n.friends.forEach(id => save.mark('friend:' + id, save.far('friend:' + id) + 1)); const run = memory.slept(save, n, { eve, season: W.sky && W.sky.s.name, hour: W.sky ? W.sky.hour : 12, now: at }); save.setEve({ won: !!n.won, run, who, friends: n.friends.slice(0, 3), bloom: !!n.flowers, again: !!(n.won && eve && !eve.won && eve.who === who) });
+    if (n.flowers) save.mark(FLOWERS, save.far(FLOWERS) + n.flowers); n.friends.forEach(id => save.mark('friend:' + id, save.far('friend:' + id) + 1)); const again = !!(n.won && eve && !eve.won && eve.who === who), run = memory.slept(save, n, { again, eve, season: W.sky && W.sky.s.name, hour: W.sky ? W.sky.hour : 12, now: at }); save.setEve({ won: !!n.won, run, who, friends: n.friends.slice(0, 3), bloom: !!n.flowers, again, pal: n.helper ? n.helper.id : undefined }); if (more2()) e.grew = more2().packing.grew(W, n, was, nightsWith(), deep);
     e.kept = placed.kept(save).filter(k => !had.includes(k)); e.pic = k => things.pic(k); sync.soon();
   }
   /* a new thing is said once, on the thing itself */
@@ -155,7 +155,7 @@ module.exports = function open(root, engine, url) {
   /* something new in the bag, or on Timmy: he holds it up */
   async function got() { setPhase('act'); $('panel').hidden = true; page.layout(); sound.play('built'); await W.got(); stop(); }
   const STAGE = {
-    path() { now = screens.map(page, n, { art: W.still('mappic', 0, { map: HEALED.slice(0, save.far(TALE)), tag: 'h' + Math.min(3, save.far(TALE)), amb: .42 }), text: lesson('path') || (n.path.stops.flat().some(s => s.kind === 'tough') ? lesson('tough') : ''), onGo: async k => { if (phase !== 'path') return; nights.go(n, k); did(); await off(); stop({ came: true }); },
+    path() { now = screens.map(page, n, { sky: more2() ? more2().packing.tonight(n) : n.mood ? MOODS[n.mood].name : '', art: W.still('mappic', 0, { map: HEALED.slice(0, save.far(TALE)), tag: 'h' + Math.min(3, save.far(TALE)), amb: .42 }), text: lesson('path') || (n.path.stops.flat().some(s => s.kind === 'tough') ? lesson('tough') : ''), onGo: async k => { if (phase !== 'path') return; nights.go(n, k); did(); await off(); stop({ came: true }); },
       onPolish: n.polish > 0 && n.bag.some(c => !c.up) ? () => { if (phase !== 'path') return; sound.play('tap'); now = null; screens.choose(page, n, { title: 'Polish which one?', line: 'Your hygiene bay does one a night. It stays better until morning.', act: 'Polish it', better: true, back: 'Back to the path', onBack: again, onTake: u => { if (phase !== 'path') return; nights.polish(n, u); did('card'); got(); } }); } : null,
       onTrim: n.trim > 0 && n.at < 0 && n.bag.length > 5 ? () => { if (phase !== 'path') return; sound.play('tap'); now = null; screens.choose(page, n, { title: 'Leave which one at home?', line: 'Theo looks after it till morning. The others turn up more often.', act: 'Leave it with Theo', back: 'Back to the path', onBack: again, onTake: u => { if (phase !== 'path') return; nights.trim(n, u); did('card'); again(); } }); } : null }); },
     pick() {
@@ -164,7 +164,8 @@ module.exports = function open(root, engine, url) {
     charm() { screens.charm(page, n, { text: lesson('charm'), onTake: k => { if (phase !== 'charm') return; nights.wear(n, k); did('card'); if (k === null) next(); else got(); } }); },
     camp() {
       const trial = JSON.parse(JSON.stringify(n)), heal = nights.camp(trial, 'rest').hp - n.hp;
-      screens.camp(page, n, { text: lesson('camp'), heal,
+      screens.camp(page, n, { text: lesson('camp'), heal, pal: n.helper && more2() ? { name: GERM.of(n.helper.id).name, face: more2().face(W, n.helper.id), text: n.hp < n.max ? `Heal ${Math.min(6, n.max - n.hp)}. And it found $25 for you.` : 'It found $25 for you.' } : null,
+        onTalk: async () => { if (phase !== 'camp') return; const was = n.hp, says = more2().packing.fireside(n); nights.camp(n, 'talk'); did(); setPhase('act'); $('panel').hidden = true; page.layout(); W.help(); sound.play('friend'); await page.bubble(() => W.timPos(3), says, 1600 + says.length * 38); if (closed) return; if (n.hp > was) page.popup(W.timPos(2.2), `+${n.hp - was}`, 'heal'); stop(); },
         onRest: async () => { if (phase !== 'camp') return; nights.camp(n, 'rest'); did(); setPhase('act'); $('panel').hidden = true; page.layout(); await W.sleep(); if (heal) page.popup(W.timPos(2.2), `+${heal}`, 'heal'); sound.play('heal'); await W.wait(400); stop(); },
         onPolish: () => { sound.play('tap'); screens.choose(page, n, { title: 'Polish which one?', line: 'It stays better for the rest of tonight.', act: 'Polish it', better: true, back: 'Back', onBack: again, onTake: u => { if (phase !== 'camp') return; nights.camp(n, 'polish', u); did('card'); got(); } }); },
         onClean: () => { sound.play('tap'); screens.choose(page, n, { title: 'Leave which one?', line: 'It stays behind for the rest of tonight.', act: 'Leave it here', back: 'Back', onBack: again, onTake: u => { nights.camp(n, 'clean', u); did('card'); again(); } }); } });
@@ -219,9 +220,9 @@ module.exports = function open(root, engine, url) {
   /* ---------- before and after a night ---------- */
   /* what tonight will be. The same until it's begun, however often it's looked at */
   function plan() {
-    const night = save.fights + 1, teach = night > 10 ? 0 : night, far = save.far(TALE), story = night > 1 && far < 3 ? far + 1 : 0, moods = Object.keys(MOODS).filter(k => k !== 'friends');      // Old friends wait for the helpers (DP-10)
+    const night = save.fights + 1, teach = night > 10 ? 0 : night, far = save.far(TALE), story = night > 1 && far < 3 ? far + 1 : 0, pals = memory.friends(save).map(id => ({ id, nights: save.far('with:' + id) })), moods = Object.keys(MOODS).filter(k => k !== 'friends' || pals.length);      // Old friends waits for one
     const at = (night * 7 + 3) % moods.length, mood = night > 1 && !story && taught(teach, 'mood') ? moods[at] : null, pair = mood && save.staff.includes('rosa') ? [mood, moods[(at + 1 + night % (moods.length - 1)) % moods.length]] : null, names = [];
-    return { night, teach, story, what: PATIENT.what, mood, pair: pair && pair.map((mood, i) => { const p = person([], { seed: `night:${night}:${i}` }, names); names.push(p.name); return { mood, name: p.name, p }; }), kits: far > 2 && taught(teach, 'kit') ? ['student', 'hygienist'] : null, solace: save.solace && taught(teach, 'charm'), carry: save.carry && Object.hasOwn(CHARMS, save.carry) ? save.carry : null, book: books(night) };
+    return { night, teach, story, what: PATIENT.what, mood, pair: pair && pair.map((mood, i) => { const p = person([], { seed: `night:${night}:${i}` }, names); names.push(p.name); return { mood, name: p.name, p }; }), kits: taught(teach, 'kit') ? Object.keys(KITS).filter(k => !KITS[k].region || save.far('story:' + KITS[k].region) > 2) : ['student'], pals, was: save.pack, deep: far > 2 && !story && taught(teach, 'depth') ? kit => save.far(`depth:${REGION}:${kit}`) + 1 : null, solace: save.solace && taught(teach, 'charm'), carry: save.carry && Object.hasOwn(CHARMS, save.carry) ? save.carry : null, book: books(night) };
   }
   const pool = () => Object.keys(DEF).filter(id => DEF[id][0].first || save.has('tool:' + id));
   let shown = '';
@@ -234,15 +235,21 @@ module.exports = function open(root, engine, url) {
     const ask = sound.here && !save.asked ? hear : null, onBack = () => { if (phase !== 'title') return; sound.play('tap'); home(true); };      // ask: once, on the first button that starts something
     const was = tonight.unpack(save.tonight); if (!was && save.tonight) save.night(null);
     if (was) screens.resume(page, was.night, save.fights, was.given, { onCarry: () => carry(was), onEnd: () => { save.night(null); sync.soon(); sound.play('tap'); lobby(); }, onBack, ask });
-    else { const t = plan(); number = t.teach; t.lessons = { mood: t.mood ? lesson('mood') : '', kit: t.kits ? lesson('kit') : '' }; if (t.pair) t.pair.forEach(g => { g.face = day.face(g.p)('calm'); }); screens.tonight(page, save, t, { onGo: (kit, i) => begin(t.pair ? { ...t, mood: t.pair[i].mood } : t, kit), onRead: () => { if (phase !== 'title') return; sound.play('tap'); library(lobby); }, onBack, ask }); }
+    else {
+      const t = plan(), some = t.kits.length > 1 || t.pals.length || t.deep, P = more2(), pack = P && some ? P.packing.pack(W, t, lesson) : null; number = t.teach; t.lessons = { mood: t.mood && (P || !some) ? lesson('mood') : '' }; if (!P && some) more().then(() => { if (!closed && phase === 'title') lobby(); }, () => { /* he goes as he is */ });
+      if (t.pair) t.pair.forEach(g => { g.face = day.face(g.p)('calm'); }); screens.tonight(page, save, t, { pack, onTap: () => sound.play('pick'), onGo: i => begin(t.pair ? { ...t, mood: t.pair[i].mood } : t, pack ? pack.choice() : {}), onRead: () => { if (phase !== 'title') return; sound.play('tap'); library(lobby); }, onBack, ask });
+    }
     setPhase('title');
   }
+  /* what he has on, who's along, and tonight's weather: once the second script is here, which it nearly always is by now */
+  const more2 = () => window.BoardsPocketMore && look && window.BoardsPocketMore;
+  function dressed() { const night = n, on = () => { const P = more2(); if (closed || n !== night || !P) return; W.wear(P.wear(n.kit, n.helper && n.helper.id)); W.weather(P.weather(n.mood, n.family)); }; W.wear(null); W.weather(null); if (more2()) on(); else more().then(on, () => { /* he goes as he is */ }); }
   /* down to Gumwood */
   function down() { inside = false; chat.night(); more().catch(() => { /* nothing to notice, tonight */ }); W.well(save.far(TALE), save.far(FLOWERS)); W.wrapper(save.has('told:gumwood:1:after') && !save.has('wrap:' + REGION)); W.scene('fight'); W.reset(); }
   const music = () => { sound.start(); sound.play('lock'); sound.air(REGION); sound.song(REGION); $('panel').hidden = true; };
-  async function begin(t, kit) {
-    if (phase !== 'title') return; music(); e = null; setPhase('act'); page.layout(); if (t.teach !== 1) { if (!await arrived()) return; await tell(t.story, 'before'); if (closed) return; sound.air(REGION); sound.song(REGION); }
-    down(); n = nights.create({ seed: Math.floor(Math.random() * 1e9), region: REGION, story: t.story, kit, mood: t.mood, rooms: Object.fromEntries(Object.entries(save.levels).filter(([r]) => NIGHT[r])), staff: save.staff, pool: pool(), solace: t.solace, carried: t.carry, teach: t.teach });
+  async function begin(t, { kit = 'student', helper = null, depth = 0 }) {
+    if (phase !== 'title') return; music(); const pal = helper && t.pals.find(p => p.id === helper); e = null; setPhase('act'); page.layout(); if (t.teach !== 1) { if (!await arrived()) return; await tell(t.story, 'before'); if (closed) return; sound.air(REGION); sound.song(REGION); }
+    down(); n = nights.create({ seed: Math.floor(Math.random() * 1e9), region: REGION, story: t.story, kit, depth, helper: pal && { ...pal }, mood: t.mood, rooms: Object.fromEntries(Object.entries(save.levels).filter(([r]) => NIGHT[r])), staff: save.staff, pool: pool(), solace: t.solace, carried: t.carry, teach: t.teach }); if (t.kits.length > 1 || t.pals.length || t.deep) save.setPack({ kit, helper: helper || '', depth }); dressed();
     { const r = notes.forNight(save.read, t.night), more = byDay(save.levels, 'library', 'pay'); if (r && more) n.read = { units: r.units.slice(), pay: more, sum: 0 }; } save.setCarry(null);
     if (t.solace) save.setSolace(false); save.began(); number = save.fights; const A = engine.state.arcade; if (A && A.plays) { A.plays[ID] = (A.plays[ID] || 0) + 1; engine.save(); }
     Q = queue.start(); missed = []; given = 0; cur = null; if (t.teach === 1) nights.go(n, 0);      // the first night has no path: one germ, and that's the night
@@ -250,7 +257,7 @@ module.exports = function open(root, engine, url) {
   }
   /* a night from the save: the same stop, and in a fight the same foes, the same hand, the same question */
   async function carry(was) {
-    if (phase !== 'title') return; music(); if (was.night.teach !== 1) { setPhase('act'); if (!await arrived()) return; } down(); ({ night: n, q: Q, given } = was); e = null; number = save.fights; missed = was.missed.map(i => bank.byId.get(i)).filter(Boolean); coached = true;
+    if (phase !== 'title') return; music(); if (was.night.teach !== 1) { setPhase('act'); if (!await arrived()) return; } down(); ({ night: n, q: Q, given } = was); dressed(); e = null; number = save.fights; missed = was.missed.map(i => bank.byId.get(i)).filter(Boolean); coached = true;
     const q = was.asked && bank.byId.get(was.asked.id); cur = q ? { ...was.asked, q } : null; stop({ back: true });      // no question: it was between two, or that one left the bank since
   }
 
@@ -344,7 +351,7 @@ module.exports = function open(root, engine, url) {
     on: `Sound is playing. Hear nothing? ${apple ? `Turn off silent mode on your ${apple}, and turn` : 'Check that this tab isn’t muted, and turn'} the volume up.` };
   const doing = () => { const t = DOING[sound.doing]; if ($('doing').textContent !== t) $('doing').textContent = t; if ($('help').open && !closed) setTimeout(doing, 500); };
   $('helpBtn').onclick = () => { dialog('help'); if (sound.here) doing(); }; $('helpClose').onclick = () => $('help').close(); $('end').onclick = endTurn; page.onAim = aim;
-  $('bagBtn').onclick = () => { $('bagIn').innerHTML = screens.bag(n, number, given); dialog('bag'); }; $('bagClose').onclick = () => $('bag').close();
+  $('bagBtn').onclick = () => { $('bagIn').innerHTML = screens.bag(n, number, given, more2() ? more2().packing.along(n) : ''); dialog('bag'); }; $('bagClose').onclick = () => $('bag').close();
   $('aboutBtn').onclick = () => { if (!S) return; $('aboutIn').innerHTML = screens.about(S.foes[scene.show.at]); dialog('about'); }; $('aboutClose').onclick = () => $('about').close();
   /* a [data-back] tap is the hub's: it closes the game and shows the arcade again */
   const back = () => { const b = document.createElement('button'); b.setAttribute('data-back', ''); b.hidden = true; page.el.append(b); b.click(); };

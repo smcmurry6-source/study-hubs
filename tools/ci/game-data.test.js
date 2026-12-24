@@ -183,3 +183,10 @@ test('the arrow keys reach everywhere there is room, and never leave it', () => 
     eq(all.filter(s => !seen.has(P.pack(s))).map(P.pack), [], `${id} can't get there`);
   }
 });
+test('what he takes down: every kit has its color and hat, every friend its words, every mood its air, and each picture of him a place for them', () => {
+  const at = f => require(path.join(root, 'src/boards/pocket', f)), P = at('ui/pack.js'), { PALS, EVERYONE } = data('pals.js'), W = at('world/wear.js'), AIR = at('world/weather.js').LOOKS, looks = at('world/looks.js'), HEADS = at('world/heads.js'), S = Object.assign({}, ...Object.values(at('world/atlas.js').sheets).map(x => x.s)), small = keys(GERMS).filter(id => GERMS[id].role === 'small');
+  eq(keys(W.KITS).sort(), keys(KITS).sort()); eq(new Set(keys(KITS).map(k => W.KITS[k] && W.KITS[k].ramp)).size, 6); eq(keys(KITS).filter(k => W.KITS[k] && !S.hats.f[W.KITS[k].hat]), []); eq(keys(AIR).sort(), keys(MOODS).sort());
+  for (const k of ['timA', 'timB', 'timC']) for (const n in S[k].a) eq((HEADS[n] || []).length, S[k].a[n][1], `${n}: a place for each picture`);
+  for (const id of small) { eq(S[looks.pal(id)].f.length, 3, id); for (const n of [0, 2, 3, 9, 10, 24, 25, 90]) { line(P.does(id, n).replace(/^\$/, ''), id); const more = P.until(id, n); ok(more >= 0 && (n < 25 || !more), id); if (more) ok(P.does(id, n) !== P.does(id, n + more) && P.does(id, n) === P.does(id, n + more - 1), `${id} after ${n}`); ok(P.since(id, n).length < 90); } if (GERMS[id].hello) eq((PALS[id] || []).length, 4, `${id} has something to say by the fire`); }
+  for (const l of [...Object.values(PALS), EVERYONE]) { eq(l.length, 4); l.forEach(t => line(t, 'by the fire', 110)); } const says = n => new Set(Array.from({ length: 30 }, (_, seed) => P.fireside({ seed, helper: { id: 'trep', nights: n } }))); eq([says(0).size, says(0).has(PALS.trep[3]), says(12).has(PALS.trep[3])], [3, false, true]);
+});

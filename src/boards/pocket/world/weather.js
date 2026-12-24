@@ -1,0 +1,34 @@
+/* Each mood on screen (data/moods.js): its light, its air, and something small going by. burrow.js hands over the light it worked out for the frame, and this changes it. In more.js.
+   e: that light: amb, moon (its last number is how strong), ray, fog [from, to, how much], fogC, warm, vig. Nothing here is needed to know what a mood does: its words are on the card. */
+'use strict';
+const { rand, pick, lerp, hex, C } = require('./kit.js'), col = a => a.map(hex);
+const mix = (a, b, k) => a.map((v, i) => i < b.length ? lerp(v, b[i], k) : v), FAMILY = { scaling: '#7fe0d0', handpiece: '#ffb35c', medicine: '#ff8fa3', prevention: '#8fc7ff', restoration: '#e6d3a3' };
+const PETAL = col(['#6f8a4a', '#a9813f', '#c46a3a']), SUGAR = col(['#ffd1e6', '#fff4fa', '#ff9ccb']), GRIT = col(['#cbb994', '#a8926b', '#e6d8b8']), HEART = col(['#ff8fa3', '#ffc1cc']), SOAP = [.8, 1, 1.1], MIST = [.72, .66, .84];
+/* w: the world. X, Y: from the burrow to the frame. some(n, f): f, n times a second */
+const air = (e, c, k) => { e.fogC = [...mix(e.fogC, c, k).slice(0, 3), 1]; };
+const LOOKS = {
+  fog(w, e, { X, Y, drift }) { e.fog = [-120, 260, .9, 0]; air(e, MIST, .55); e.ray[0] *= .4; for (let i = 0; i < 5; i++) w.E.fx(1, X(drift(i, 9)), Y(14 + i % 3 * 16), 100 - i * 30, 120, 20, 0, 0, MIST, .22, false); },
+  payday(w, e, { some }) { air(e, [.62, .42, .16], .5); e.warm = [1.12, 1.03, .84]; some(9, () => w.bit({ k: 7, x: rand(-160, 175), y: rand(150, 190), vy: rand(-70, -42), s: rand(2, 3), life: 3.2, c: C.gold, z: rand(-10, 118) })); some(6, () => w.bit({ k: 2, x: rand(-160, 175), y: rand(20, 150), s: rand(4, 7), s1: .4, life: .7, c: C.gold, add: true, z: 110 })); },
+  sugar(w, e, { some }) { air(e, [.62, .28, .5], .5); e.warm = [1.1, .96, 1.04]; some(16, () => w.bit({ k: 0, x: rand(-170, 180), y: 180, vy: rand(-95, -60), vx: rand(-12, 12), s: pick([.6, 1]), life: 2.6, c: pick(SUGAR), z: rand(-30, 120) })); },
+  lowtide(w, e, { X, Y, some }) { air(e, [.04, .34, .42], .8); e.moonC = [.3, 1.05, 1.25, 1]; e.warm = [.9, 1.04, 1.06]; w.E.light(X(20), Y(6), 80, 220, .45, C.teal, .1); some(5, () => w.bit({ k: 7, x: rand(-160, 170), y: 175, vy: -10, g: 260, s: rand(1.6, 2.4), life: 1.15, c: [.55, .9, .95], z: rand(-20, 116) })); },
+  fullmoon(w, e) { e.moon = [...e.moon.slice(0, 3), .62]; e.moonC = [.85, .98, 1.35, 1]; e.ray[0] = .5; e.amb = [e.amb[0] + .05, ...e.amb.slice(1)]; },
+  tangled(w, e, { some }) { air(e, [.16, .26, .14], .6); e.moonC = [.7, 1.05, .8, 1]; some(1.6, () => w.bit({ k: 5, x: rand(-160, 170), y: 175, vy: rand(-30, -18), vx: rand(-14, 14), s: rand(1.6, 2.8), life: 5, vr: 2, c: pick(PETAL), z: rand(-20, 110) })); },
+  echo(w, e, { X, Y, beat }) { air(e, [.16, .3, .42], .6); for (let i = 0; i < 4; i++) { const t = (w.time * .3 + i / 4) % 1; w.E.fx(3, X(10), Y(62), -40, 24 + t * 230, 18 + t * 150, 0, .93, C.teal, (1 - t) * .5 * beat, true); } },
+  dry(w, e, { some }) { air(e, [.5, .36, .22], .65); e.warm = [1.12, 1, .84]; e.ray[0] *= 1.6; some(7, () => w.bit({ k: 0, x: rand(-190, 120), y: rand(4, 120), vx: rand(14, 36), vy: rand(-3, 5), s: .6, life: 3.4, c: GRIT[2], a: .7, z: rand(-30, 120) })); },
+  /* somebody's home, back there */
+  visitors(w, e, { X, Y, calm }) { air(e, [.12, .07, .2], .45); for (let i = 0; i < 8; i++) { const t = calm ? 1 : (w.time * .5 + i * 1.37) % 4.6, x = X([-150, -112, -76, -30, 26, 74, 120, 160][i], .8), y = Y([74, 118, 92, 132, 112, 138, 98, 126][i], .8); if (t > 3.6 || t % 1.9 < .09) continue; for (const k of [-5, 5]) { w.E.fx(7, x + k, y, 60, 3.6, 4.4, 0, 0, i % 2 ? C.gold : C.mint[1], 1, false); w.E.fx(0, x + k + Math.sin(w.time * .8 + i), y, 61, 1, 1.6, 0, 0, [.08, .04, .1], 1, false); } } },
+  cleaning(w, e, { some }) { e.warm = [.98, 1.04, 1.06]; air(e, [.28, .42, .5], .45); some(3.4, () => w.bit({ k: 3, x: rand(-150, 165), y: rand(0, 40), vy: rand(16, 30), vx: rand(-6, 6), s: rand(2.5, 5), s1: rand(5, 7), life: rand(2.6, 4), c: SOAP, add: true, a: .7, z: rand(-10, 110) })); },
+  /* paper lanterns, let go of further down */
+  lantern(w, e, { X, Y, fl }) { air(e, [.5, .26, .2], .5); e.warm = [1.12, 1, .86]; for (let i = 0; i < 9; i++) { const y = (w.time * (9 + i % 3 * 3) + i * 53) % 250 - 20, x = [-158, -120, -82, -44, -4, 38, 78, 116, 156][i] + Math.sin(w.time * .5 + i * 2) * 9, a = X(x, .9), b = Y(y, .9), k = 1 + i % 3 * .25; w.E.fx(1, a, b, 58, 24 * k, 24 * k, 0, 0, C.fire, .75 * fl(i), true); w.E.fx(0, a, b, 60, 5 * k, 6.5 * k, 0, 0, [.95, .5, .22], 1, false); w.E.fx(0, a, b - 7 * k, 61, 3.4 * k, 1, 0, 0, [.5, .2, .16], 1, false); w.E.fx(0, a, b + 2, 61, 3 * k, 4 * k, 0, 0, [1.2, .95, .5], 1, false); if (i % 3 === 0) w.E.light(a, b, 50, 110, .3 * fl(i), C.warm, .05); } },
+  sleepy(w, e, { some }) { e.amb = [e.amb[0] * .8, ...e.amb.slice(1)]; air(e, [.14, .13, .34], .7); e.vig = .72; e.warm = [.92, .95, 1.1]; some(1.3, () => w.bit({ k: 1, x: rand(-140, 150), y: rand(10, 70), vy: rand(4, 9), vx: rand(-4, 4), s: 5, s1: 2, life: 4, c: C.blue, a: .55, add: true, z: rand(0, 110) })); },
+  windy(w, e, { X, Y, some, calm }) { air(e, [.36, .4, .5], .4); for (let i = 0; i < 11 && !calm; i++) { const x = (w.time * (250 + i * 31) + i * 131) % 680 - 340, y = 14 + i * 16 + Math.sin(x * .02 + i) * 6; w.E.fx(0, X(x), Y(y), i % 2 ? 108 : -10, 26 + i % 4 * 9, .5, 0, 0, C.snow[1], .34, true); } some(9, () => w.bit({ k: 5, x: -200, y: rand(10, 150), vx: rand(150, 230), vy: rand(-18, 18), s: rand(2.2, 3.6), life: 2.6, vr: 6, c: pick(PETAL), z: rand(0, 116) })); },
+  friends(w, e, { some }) { air(e, [.55, .22, .34], .5); e.warm = [1.08, .99, .99]; some(7, () => w.bit({ k: 8, x: rand(-155, 165), y: rand(4, 70), vy: rand(16, 30), vx: rand(-6, 6), s: rand(4.5, 7), s1: 3, life: rand(2.4, 3.8), c: pick(HEART), z: rand(20, 116) })); },
+  family(w, e, { X, Y, some, family }) { const c = hex(FAMILY[family] || FAMILY.scaling); air(e, c.map(v => v * .5), .6); w.E.light(X(10), Y(120), 60, 260, .5, c.map(v => v * 1.3), .08); some(9, () => w.bit({ k: 2, x: rand(-160, 170), y: rand(10, 150), vy: rand(4, 14), s: rand(3.5, 6.5), s1: .3, life: rand(1.2, 2.2), c, add: true, z: rand(0, 116) })); },
+  tartar(w, e, { some }) { air(e, [.42, .37, .28], .65); e.warm = [1.05, 1, .9]; some(9, () => w.bit({ k: 0, x: rand(-170, 175), y: 178, vy: rand(-60, -34), s: pick([.6, 1, 1.5]), life: 4, c: pick(GRIT), z: rand(-30, 118) })); },
+};
+/* mood: its id; family: the one that turns up tonight. Gives what world/index.js weather() wants. calm: nothing falls or drifts, and the light stays */
+const weather = (mood, family) => LOOKS[mood] ? w => (e, at) => {
+  const calm = w.calm, some = (n, f) => { for (let k = calm ? 0 : n * at.dt; k > 0; k--) if (Math.random() < k) f(); }, drift = (i, v) => ((calm ? 0 : w.time * v) + i * 118 + 400) % 560 - 280;
+  LOOKS[mood](w, e, { ...at, calm, some, drift, family, beat: calm ? .6 : 1 }); return e;
+} : null;
+module.exports = { weather, LOOKS };

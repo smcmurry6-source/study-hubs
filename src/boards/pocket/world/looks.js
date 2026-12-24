@@ -26,4 +26,6 @@ const LOOKS = {
 };
 /* a region's own three ramps, [sore, healed]: ground, moss and what grows on it. gumwood.js and the map swap them */
 const HEALED = [[24, 75], [25, 76], [26, 77]];
-module.exports = { HEALED, of: id => LOOKS[id] || LOOKS.gingi, RAGE, NUMB, LOOKS };
+/* the small one that rides on Timmy's head, lives in the Terrarium and naps on Floss: three pictures, sitting, breathing and hopping. The thin ones have their own; everybody else is a small Gingi in their colors */
+const pal = id => ({ trep: 'palT', fuso: 'palF' })[(LOOKS[id] || LOOKS.gingi).sheet] || 'palG';
+module.exports = { HEALED, pal, of: id => LOOKS[id] || LOOKS.gingi, RAGE, NUMB, LOOKS };

@@ -1,6 +1,6 @@
 /* Deep Pocket's second script, game/more.js: what the first look at the game doesn't need, fetched behind it (main.js more()). tools/build-boards.js bundles it with everything pocket.js already
    holds left out: a file both of them use is pocket.js's, once, so what it remembers is shared. Its styles are in here with it. Its own limit is GAME_MORE_LIMIT in src/boards/config.js. */
 'use strict';
-const paper = require('./rules/molar.js'), molar = require('./ui/molar.js'), notice = require('./ui/notice.js');
-{ const s = document.createElement('style'); s.textContent = molar.CSS; document.head.append(s); }
-module.exports = { issue: paper.issue, print: molar.print, notice };
+const paper = require('./rules/molar.js'), molar = require('./ui/molar.js'), notice = require('./ui/notice.js'), packing = require('./ui/pack.js'), { wear, face } = require('./world/wear.js'), { weather } = require('./world/weather.js');
+{ const s = document.createElement('style'); s.textContent = molar.CSS + packing.CSS; document.head.append(s); }
+module.exports = { issue: paper.issue, print: molar.print, notice, packing, wear, face, weather };
