@@ -7,7 +7,7 @@
    settle() is the same on every device, whatever order it hears of things in: the one put down first keeps its square, and one that finds its square taken, by another thing or by new
    furniture, stands on the nearest free one in the same room. The save isn't touched by that, so it goes back when there's room again. Nothing here draws anything */
 'use strict';
-const THINGS = require('../data/things.js'), FREE = require('../world/free.js'), { ROOM, SIZE, HUB } = require('../world/plan.js'), { taken: yardTaken, YARD } = require('../world/lawn.js');
+const THINGS = require('../data/things.js'), { METAL } = require('../data/milestones.js'), FREE = require('../world/free.js'), { ROOM, SIZE, HUB } = require('../world/plan.js'), { taken: yardTaken, YARD } = require('../world/lawn.js');
 const N = 16, S = SIZE / N, SIDE = { f: [0, N], r: [0, N], l: [1, 2], b: [2, 2] }, ON = { floor: ['f'], rug: ['r'], wall: ['l', 'b'] }, HANG = [18, 31], OVER = 2, ORDER = { f: 0, l: 1, b: 2, r: 3 };
 const across = s => s.room === 'yard' ? YARD.w : N, down = s => s.room === 'yard' ? YARD.d : SIDE[s.side][1];
 /* OVER: a square of wall with one of the room's own pictures on it. What was bought for a wall, or earned, may be hung over it; a letter goes beside it */
@@ -74,5 +74,7 @@ function open(list, id, levels, turn) { const b = board(levels), me = list.find(
 function step(all, s, kind, [dx, dy]) { const [x, y] = flat(s, kind); let best = s, least = Infinity; for (const p of all) { const [u, v] = flat(p, kind), on = (u - x) * dx + (v - y) * dy, off = Math.abs((u - x) * dy) + Math.abs((v - y) * dx); if (on < .5) continue; const far = on + off * 3; if (far < least - 1e-6) { least = far; best = p; } } return best; }
 /* what a room's tall walls and its floor are made of: [walls, floor], '' where there's nothing a wallpaper or a floor could go on. And its middle, for the camera */
 const skin = room => ROOM[room].skin || ['', ''], middle = room => [ROOM[room].x + SIZE / 2, 14, ROOM[room].z + SIZE / 2];
+/* what a milestone's keepsake is made of so far: the ramps to swap (data/things.js METAL), or undefined */
+const metal = (save, kind) => { const k = THINGS[kind].needs; return k && k[0].startsWith('a:') ? METAL[Math.min(3, save.far(k[0]))] : undefined; };
 const same = (a, b) => pack(a) === pack(b);
-module.exports = { S, stock, counts, kept, settle, open, step, at, pack, unpack, owned, same, board, nearest, skin, middle };
+module.exports = { S, metal, stock, counts, kept, settle, open, step, at, pack, unpack, owned, same, board, nearest, skin, middle };

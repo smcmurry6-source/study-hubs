@@ -5,11 +5,11 @@ const TREES = [[-44, 24, 0], [-78, 99, 1], [-38, 157, 2], [-70, 229, 'pine'], [-
 const BUSHES = [[-12, 261], [37, 248], [-52, 261], [32, 346], [117, 346], [-20, 80], [-16, 195], [248, 346], [387, 344], [570, 213], [-80, 346]], POSTS = [[-92, 374], [24, 374], [123, 374], [280, 374], [440, 374], [48, 275], [97, 320]];
 /* the piece of the front yard things can be put on: from its far left corner, in squares */
 const YARD = { x: -84, z: 231, w: 28, d: 17 };
-/* what else is out there, whichever season: [x, z, how far round it]. Something of each season's stands by the path, so nothing is ever under it when it comes */
-const OUT = [[100, 292, 11], [48, 354, 7], [-26, 322, 12], [19, 298, 11], [50, 236, 4], [87, 236, 4], [96, 235, 9], [101, 237, 9], [-10, 235, 9], [-14, 235, 9], [-24, 317, 12], [84, 236, 8]];
+/* NOTICE: the notice board (rules/goals.js), facing the street. OUT: what else is out there, whichever season: [x, z, how far round it]. Something of each season's stands by the path, so nothing is ever under it when it comes */
+const NOTICE = [97, 262], OUT = [[...NOTICE, 13], [100, 292, 11], [48, 354, 7], [-26, 322, 12], [19, 298, 11], [50, 236, 4], [87, 236, 4], [96, 235, 9], [101, 237, 9], [-10, 235, 9], [-14, 235, 9], [-24, 317, 12], [84, 236, 8]];
 function taken(S) {
   const on = new Uint8Array(YARD.w * YARD.d), all = [...OUT, ...TREES.map(([x, z, k]) => [x, z, k === 'pine' ? 11 : 9]), ...BUSHES.map(([x, z]) => [x, z, 9]), ...POSTS.map(([x, z]) => [x, z, 5])];
   for (let r = 0; r < YARD.d; r++) for (let c = 0; c < YARD.w; c++) { const x = YARD.x + (c + .5) * S, z = YARD.z + (r + .5) * S; if (x > 53 && x < 83 || all.some(([a, b, n]) => Math.hypot(x - a, z - b) < n)) on[r * YARD.w + c] = 1; }
   return on;
 }
-module.exports = { TREES, BUSHES, POSTS, YARD, taken };
+module.exports = { NOTICE, TREES, BUSHES, POSTS, YARD, taken };

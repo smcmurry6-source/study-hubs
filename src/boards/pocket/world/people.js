@@ -2,7 +2,7 @@
    passes through is clinic.js's. Where they stand and the ways there are plan.js's; what they say, and to whom, is the page's (chat.js): this only walks them over and waits.
    c is what clinic.js lends it: { goTo, linger, has, iso, quit, hearts, timmy (Timmy, with who's in the chair) } */
 'use strict';
-const { rand, pick, lerp } = require('./kit.js'), { ROOM, HUB, way, post, RING, ERRANDS, STEP } = require('./plan.js'), { STAFF, REGULARS } = require('../data/town.js'), looks = require('./looks.js');
+const { rand, pick, lerp } = require('./kit.js'), { ROOM, HUB, way, post, RING, ERRANDS, STEP } = require('./plan.js'), { STAFF, REGULARS } = require('../data/town.js'), looks = require('./looks.js'), { NOTICE } = require('./lawn.js');
 const TABLE = [45, 9, 165], BASKET = [27, 0, 184], SILL = [[14, 13, 199], [2, 20, 205]], SPOTS = [[8, 7], [-8, 7], [8, -7]];      // the last two are how Floss leaves: the counter, and the window behind it
 module.exports = function people(w, c) {
   const { goTo, linger, has, iso, quit } = c; let all = [], cat = null, sky = null; const by = id => all.find(f => f.id === id);
@@ -46,8 +46,8 @@ module.exports = function people(w, c) {
     } } catch (e) { quit(e); }
   }
   const flat = () => sky && sky.light > .4 && w.E.on('flatcat'), lies = () => has('steri') ? [136, 80] : [48, 200];
-  /* today's paper, on the low table (ui/molar.js) */
-  const paper = put => { if (w.E.on('keep')) put('keep', ...TABLE, w.E.SPR.keep.a.molar[0], { bias: .05 }); };
+  /* today's paper, on the low table (ui/molar.js), and the notice board out in front (ui/board.js) */
+  const paper = put => { if (w.E.on('keep')) put('keep', ...TABLE, w.E.SPR.keep.a.molar[0], { bias: .05 }); }, notice = put => { if (w.E.on('notice')) put('notice', NOTICE[0], 0, NOTICE[1], 0, { sx: -1, bias: .05 }); };
   function drawCat(put) {
     if (!cat || !w.E.on('floss')) return put('cat', BASKET[0], 0, BASKET[2], Math.floor(w.time * 1.6) % 4); if (flat() && cat.set === 'bed') { const [x, z] = lies(); return put('flatcat', x, 0, z, Math.floor(w.time * 1.1) % 4); } const { set, x, y, z, dir } = cat;
     if (set === 'bed') { put('cat', BASKET[0], 0, BASKET[2], Math.floor(w.time * 1.6) % 4); if (w.nap) put(looks.pal(w.nap), BASKET[0] - 2, 9, BASKET[2], Math.floor(w.time * .8) % 2, { sx: .6, sy: .6, map: looks.of(w.nap).map, bias: .12 }); return; } put('floss', BASKET[0], 0, BASKET[2], w.E.SPR.floss.a.basket[0]); if (set === 'gone') return;
@@ -55,9 +55,9 @@ module.exports = function people(w, c) {
   }
   /* ---------- for the page ---------- */
   /* where one of them is: the middle of them, and how tall. Floss is 'floss', and 'basket' while it's empty */
-  const where = id => { if (id === 'molar') return { x: TABLE[0], y: TABLE[1], z: TABLE[2], h: 6 }; if (id === 'floss' || id === 'basket') { if (!cat || (id === 'basket') !== (cat.set === 'gone')) return null; const [x, z] = cat.set === 'gone' ? [BASKET[0], BASKET[2]] : flat() && cat.set === 'bed' ? lies() : [cat.x, cat.z]; return { x, y: cat.set === 'gone' ? 0 : cat.y, z, h: 20 }; } const f = by(id); return f && f.on ? { x: f.x, y: f.y, z: f.z, h: f.n[0] === 'k' ? 26 : 34 } : null; };
-  const list = () => [...all.filter(f => f.on).map(f => f.id), cat && cat.set === 'gone' ? 'basket' : 'floss', 'molar'];
+  const where = id => { if (id === 'molar') return { x: TABLE[0], y: TABLE[1], z: TABLE[2], h: 6 }; if (id === 'board') return { x: NOTICE[0], y: 0, z: NOTICE[1], h: 32 }; if (id === 'floss' || id === 'basket') { if (!cat || (id === 'basket') !== (cat.set === 'gone')) return null; const [x, z] = cat.set === 'gone' ? [BASKET[0], BASKET[2]] : flat() && cat.set === 'bed' ? lies() : [cat.x, cat.z]; return { x, y: cat.set === 'gone' ? 0 : cat.y, z, h: 20 }; } const f = by(id); return f && f.on ? { x: f.x, y: f.y, z: f.z, h: f.n[0] === 'k' ? 26 : 34 } : null; };
+  const list = () => [...all.filter(f => f.on).map(f => f.id), cat && cat.set === 'gone' ? 'basket' : 'floss', 'molar', 'board'];
   /* they look up, and wave */
   const greet = id => { const f = by(id); if (f) { f.wave = w.time + 1.6; f.dir = f.set === 'sit' ? f.dir : 0; } else if (id === 'floss') { const p = where(id); if (p) c.hearts({ x: p.x, z: p.z }); } };
-  return { set, paper, drawCat, where, list, greet, sky(s) { sky = s; }, get all() { return all; }, posted: room => all.some(f => f.id in STAFF && f.home.room === room) };
+  return { set, paper, notice, drawCat, where, list, greet, sky(s) { sky = s; }, get all() { return all; }, posted: room => all.some(f => f.id in STAFF && f.home.room === room) };
 };

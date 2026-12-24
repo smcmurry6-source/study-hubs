@@ -1,6 +1,6 @@
 /* The people of the practice, on the page's side: who is in today, what each of them says when they're tapped, two of them talking, Floss, and the People side of Build, where the staff are
    hired. The words are game/talk.json's (data/talk.js), which one comes up is rules/talk.js's, and where everyone is world/people.js's. main.js hands it what it has:
-     { engine, page, save, sync, sound, world(), phase(), to(phase), stand(), taught() (can anyone be hired yet?), lesson(id), home(), rooms(), decor(), paper() } */
+     { engine, page, save, sync, sound, world(), phase(), to(phase), stand(), taught() (can anyone be hired yet?), lesson(id), home(), rooms(), decor(), paper(), board() } */
 'use strict';
 const T = require('./rules/talk.js'), { STAFF: FACE, REGULARS } = require('./data/town.js'), STAFF = require('./data/staff.js'), GERM = require('./data/germs.js'), ROOMS = require('./data/rooms.js'), { esc } = require('./ui/kit.js'), { tabs } = require('./ui/decorate.js');
 module.exports = function chat(g) {
@@ -20,7 +20,7 @@ module.exports = function chat(g) {
   function germ(foes) { if (spoke || !L) return null; const small = foes.map(id => GERM.GERMS[id] && GERM.GERMS[id].role === 'small'), i = small.indexOf(true); if (i < 0) return null; const got = recall(['germ', ...foes.filter((x, k) => small[k])], ['germ', ...Object.keys(GERM.GERMS)]); if (!got) return null; spoke = true; return { i: Math.max(i, foes.indexOf(got.who)), text: got.text }; }
   /* tapped, in the practice. True if there was anyone there */
   function tap(x, y) {
-    const id = W().who(x, y); if (!id) return false; if (id === 'molar') g.paper(); else if (id === 'floss') pet(); else if (id === 'basket') { const t = next('gone', L && L.gone); if (t) page.bubble(() => W().over(id), t, long(t)); }
+    const id = W().who(x, y); if (!id) return false; if (id === 'molar') g.paper(); else if (id === 'board') g.board(); else if (id === 'floss') pet(); else if (id === 'basket') { const t = next('gone', L && L.gone); if (t) page.bubble(() => W().over(id), t, long(t)); }
     else { sound.play('pick'); W().greet(id); const t = L && said(id); if (t) page.bubble(() => W().over(id), t, long(t)); } return true;
   }
   function pet() { sound.play('cat'); W().greet('floss'); save.tally({ pets: 1 }); const t = L && back('floss') || next('floss', L && L.floss); if (t) page.bubble(() => W().over('floss'), t, long(t)); return t; }
