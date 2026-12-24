@@ -7,6 +7,7 @@ songs.py: layers that join them, and small songs of their own at the same pace, 
   colors(id, ...)   the season, over one of the practice's songs
 Then the scenes of a story, and the opening's."""
 from songs import *
+import others      # the songs that take turns
 from songs import SONGS, PAGES
 from band import line, chords, voiced, near, rng
 
@@ -79,6 +80,8 @@ def colors(id, secs='ab'):
 # ================================================================ Gumwood, and its bosses
 fights('gumwood', 'Dm | Dm | Bbm/Db | Bbm/Db | Gm/D | Gm/D | Eb/D | A7sus4'); heals('gumwood'); stops('gumwood', ('b', 0), ('d', -12), ('c', 0))
 alone('gumwood', line('a4:.5 d5:.5 e5:1.5 a5:.5! f5:1 | d5:1.5 c5:.5 bb4:1 d5:1 | a4:.5 c5:.5 f5:1.5 a5:.5 g5:1 | e5:2 c5:1 e5:1 | a4:.5 d5:.5 e5:1.5 a5:.5! f5:1 | bb5:1.5 a5:.5 f5:1 d5:1 | g5:1 f5:1 e5:1 g5:1 | f5:4', .66, 8), 'Dm | Bb | F | C | Dm | Bb | Gm7 C7 | F')
+fights('gumwood2', 'Gm | Gm | Ebm/Gb | Ebm/Gb | Cm/G | Cm/G | Ab/G | D7sus4', k=5); heals('gumwood2'); stops('gumwood2', ('a', 0), ('b', -12), ('c', 12))
+alone('gumwood2', line('d4:.5 g4:.5 a4:1.5 d5:.5! bb4:1 | g4:1.5 f4:.5 eb4:1 g4:1 | d5:.5 f5:.5 bb5:1.5 d6:.5 c6:1 | a5:2 f5:1 a5:1 | d5:.5 g5:.5 a5:1.5 d6:.5! bb5:1 | eb6:1.5 d6:.5 bb5:1 g5:1 | c5:1 eb5:1 a5:1 c6:1 | bb5:4', .66, 8), 'Gm | Eb | Bb | F | Gm | Eb | Cm7 F7 | Bb')
 fights('boss', 'Dm | Dm | Eb/D | Eb/D | Bbm/Db | Bbm/Db | Gm/D | A7sus4', big=True); SONGS['boss'] |= {'late': True}; SONGS['boss']['modes']['home'] = 'gumwood_home'
 def quarter(q):      # the whole band, a step up and a tenth faster: it's played that way, not wound on
     p = {k: up(v, 0 if SONGS['boss']['mix'][k][0] in ('orch', 'taiko') else 2) for k, v in SONGS['boss']['parts'][q].items() if SONGS['boss']['mix'][k][1] in ('bed', 'tune', 'fight', 'spark')}
@@ -86,7 +89,8 @@ def quarter(q):      # the whole band, a step up and a tenth faster: it's played
 song('boss_last', secs='ab', bpm=123, key=2, room='pit', air=2, loud=.5, parts=quarter, mix={k: (v[0], 'bed', *v[2:]) for k, v in SONGS['boss']['mix'].items() if v[1] in ('bed', 'tune', 'fight', 'spark')} | {'brass': ('trumpet', 'bed', -5, .2, .4, .34, {'hi': 7500}), 'cym': ('orch', 'bed', -12, 0, .8, .3, {})}); SONGS['boss']['modes']['last'] = 'boss_last'
 
 # ================================================================ the practice
-for id in ('morning', 'evening', 'night'): colors(id)
+TIMES = {t: [t, t + '2', t + '3'] for t in ('morning', 'evening', 'night')}
+for v in TIMES.values(): [colors(id) for id in v]
 
 # ================================================================ a scene of the story: how it feels
 def scene(id, pages, bpm, parts, mix, **kw): ch = {q: chords(p, kw.get('beats', 4)) for q, p in zip('ab', pages)}; song(id, secs='ab', bpm=bpm, key=0, room='parlor', loud=-3, mono=True, parts=lambda q: parts(q, ch[q]), mix=mix, **kw)
@@ -117,4 +121,4 @@ song('opening_desk', secs='a', bpm=84, key=0, room='hall', loud=-1, parts=lambda
 SONGS['opening']['modes'] = {k: 'opening_' + k for k in ('mail', 'ferry', 'door', 'desk')}
 
 # which songs take turns, by the name the game asks for. DAY: the practice's, which rest between songs and take in the radio's tunes
-CYCLES = {'morning': ['morning'], 'evening': ['evening'], 'night': ['night'], 'gumwood': ['gumwood']}; DAY = ['morning', 'evening', 'night']
+CYCLES = {**TIMES, 'gumwood': ['gumwood', 'gumwood2']}; DAY = list(TIMES)
