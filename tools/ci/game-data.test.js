@@ -9,6 +9,8 @@ const { INSTRUMENTS, DEF, FAMILIES, BAG, say } = data('instruments.js'), CHARMS 
 const BUILT = fs.readdirSync(path.join(root, 'src/boards/pocket/regions')).filter(f => /^[a-z]+\.js$/.test(f)).map(f => require(path.join(root, 'src/boards/pocket/regions', f)).id);
 const ALL = ['gumwood', ...BUILT];      // Gumwood comes with the game: it has no script of its own
 const { GERMS, PARTS, FIRST } = data('germs.js'), { REGIONS } = data('regions.js'), { LESSONS, FOUND } = data('lessons.js'), PICTURES = data('pictures.js'), { SCENES } = data('scenes.js'), { STORY, FACES } = data('story.js'), { SHELVES } = data('milestones.js'), LOOKS = require(path.join(root, 'src/boards/pocket/world/looks.js')).LOOKS, DRAWN = Object.assign({}, ...Object.values(require(path.join(root, 'src/boards/pocket/world/atlas.js')).sheets).map(x => x.s)), pictured = new Set(PICTURES.names);
+/* a new region's songs and sounds come a session after its pictures (DP-11b, DP-12b): until they do, it plays the ones of the region in its `tune` */
+const SUNG = ALL.filter(r => { const { tune } = data('patients.js')[r]; ok(!tune || ALL.includes(tune), r); return !tune; });
 /* a sentence a player reads: it starts with a capital, a number or a quotation, ends properly, and has nothing left to fill in */
 const line = (t, where, most = 130) => { ok(typeof t === 'string' && /^[A-Z0-9“]/.test(t) && /[.?!”]$/.test(t), `${where}: ${t}`); ok(t.length <= most, `${where} is ${t.length} letters long`); ok(!/[{}<>]|undefined|NaN|\bnull\b/.test(t), `${where}: ${t}`); ok(!/'|"/.test(t), `${where} has a straight quotation mark`); };
 const name = (t, where) => ok(typeof t === 'string' && t.length > 2 && t.length < 24, `${where}: ${t}`);
@@ -71,7 +73,7 @@ test('whoever a patient box describes has a name, a face and something kind to s
 });
 test('the story is told in two to six lines at a time, and nobody is more than 45 seconds from a question', () => {
   for (const r in STORY) {
-    const s = STORY[r]; name(s.name, r); line(s.what, r); eq(s.nights.length, 3, r); const frames = DRAWN[s.who].f.length;
+    const s = STORY[r]; name(s.name, r); line(s.what, r); eq(s.nights.length, 3, r); const frames = DRAWN[s.pic || s.who].f.length;
     s.nights.forEach((n, i) => { eq(keys(n), ['before', 'after']); for (const when in n) { const l = n[when], at = `${r} ${i + 1} ${when}`; ok(l.length >= 2 && l.length <= 6, at); l.forEach(([who, face, words]) => { ok([s.who, 'you', null].includes(who), at); const F = s.faces || FACES; ok(F[face] && F[face].every(f => f < frames), `${at}: ${face}`); line(words, at); });
       ok(l.map(x => x[2]).join(' ').split(' ').length <= 110, `${at} is ${l.map(x => x[2]).join(' ').split(' ').length} words`); } });
   }
@@ -97,10 +99,10 @@ test('every sound the game plays is in the packs, every one in them is played, a
     for (const m of Object.values(s.modes || {})) ok(S.songs[m], `${id}: ${m}`); if (s.five) { ok(S.files[id + '-five'], `${id}'s five`); q.forEach(x => ok((s.five[x] || []).length > 3 && s.five[x].every(b => b >= 0 && b < 7), `${id} ${x}`)); }
   }
   // everything the table in ART_AND_SOUND.md promises of a region's songs and a boss's, and what each takes turns with
-  for (const r of ALL) { eq(S.cycles[r].length, 2, r); ok(S.airs['air-' + r], r); } for (const id of ALL.flatMap(r => S.cycles[r])) { const s = S.songs[id]; eq(['low', 'home', 'camp', 'peddler', 'encounter'].filter(m => !s.modes[m]), [], id); ok(s.layers.fight && s.layers.spark && s.layers.build && s.five && s.grow === 3, id); } ok(S.songs.boss.modes.last && S.songs.boss.modes.low && S.songs.boss.modes.home); ok(S.songs.boss_last.seconds < S.songs.boss.seconds * .92 && S.songs.boss_last.key > S.songs.boss.key, 'faster, and higher');
+  for (const r of SUNG) { eq(S.cycles[r].length, 2, r); ok(S.airs['air-' + r], r); } for (const id of SUNG.flatMap(r => S.cycles[r])) { const s = S.songs[id]; eq(['low', 'home', 'camp', 'peddler', 'encounter'].filter(m => !s.modes[m]), [], id); ok(s.layers.fight && s.layers.spark && s.layers.build && s.five && s.grow === 3, id); } ok(S.songs.boss.modes.last && S.songs.boss.modes.low && S.songs.boss.modes.home); ok(S.songs.boss_last.seconds < S.songs.boss.seconds * .92 && S.songs.boss_last.key > S.songs.boss.key, 'faster, and higher');
   for (const t of S.day) { eq(S.cycles[t].length, 3, t); for (const id of S.cycles[t]) ok(['winter', 'spring', 'summer', 'fall'].every(c => S.songs[id].layers[c]), `${id} in every season`); } eq(keys(S.songs).filter(k => k.startsWith('radio_')).map(k => k.slice(6)).sort(), keys(data('decor.js')).sort(), 'a tune for each set');
   const moods = new Set(Object.values(STORY).flatMap(r => r.nights.flatMap(n => [...n.before, ...n.after])).map(l => l[3]).filter(Boolean)); eq([...moods].filter(m => !S.songs.story.modes[m]), [], 'a scene feels like nothing there is'); ok(moods.size === 3, 'each is used');
-  for (const id of all.match(/sound\.song\([^;]*/g).flatMap(t => [...t.replace(/[!=]== '\w+'/g, '').matchAll(/'(\w+)'/g)].map(m => m[1])).concat(ALL.flatMap(r => S.cycles[r]))) ok(S.songs[id], id); ok( S.airs['air-practice'] && S.files.fx && S.files['fx-gumwood']);
+  for (const id of all.match(/sound\.song\([^;]*/g).flatMap(t => [...t.replace(/[!=]== '\w+'/g, '').matchAll(/'(\w+)'/g)].map(m => m[1])).concat(SUNG.flatMap(r => S.cycles[r]))) ok(S.songs[id], id); ok( S.airs['air-practice'] && S.files.fx && S.files['fx-gumwood']);
   // what one night may fetch: the song at its fullest, and what answers to what's going on (TECH.md, "Budgets")
   const sum = re => Object.entries(S.files).filter(([n]) => re.test(n)).reduce((a, [, f]) => a + f[1], 0) / 1024, most = { gumwood: 'bed3', gumwood2: 'bed3', enamel: 'bed3', enamel2: 'bed3', boss: 'bed' }; for (const id in most) { const a = sum(new RegExp(`^${id}-(${most[id]}|tune|fight)-`)), b = sum(new RegExp(`^${id}(-build|-five|_)`)); ok(a <= 1.6 * 1024, `${id} is ${Math.round(a)} KB`); ok(b <= 512, `what answers in ${id} is ${Math.round(b)} KB`); }
 });

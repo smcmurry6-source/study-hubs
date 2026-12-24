@@ -908,7 +908,7 @@
      "“He got out for a minute,” they say. They’re sure about the minute. Nobody can say which year.",
      "It’s going somewhere. It’s taking its time.",
      "“It only stops for people who aren’t waiting for it,” says somebody, who’s waiting for it.",
-     ["The seat’s been dusted. There’s a blanket on it, folded small.", "juno1"],
+     ["The seat’s been dusted. Somebody’s left a cushion.", "juno1"],
      ["It nodded. It’s a boat, so perhaps it only bobbed.", "juno2"]
     ]
    },
@@ -1042,7 +1042,7 @@
     "name": "Something scratched in the stone",
     "at": [
      -24,
-     -13,
+     -20,
      1
     ],
     "needs": "juno3",

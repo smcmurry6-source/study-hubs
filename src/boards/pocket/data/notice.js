@@ -47,7 +47,7 @@ module.exports = {
     { id: 'string', name: 'Paper snowflakes on a string', at: [112, 112, .86], needs: 'dot2', says: ['No two are alike. One of them is a duck.', 'They’re made out of old sugar bags. HEIGHTS MINE, says one, and then half a date.'] },
   ],
   canals: [
-    { id: 'gondola', name: 'A gondola with nobody in it', at: [104, 24, .86], says: ['“He got out for a minute,” they say. They’re sure about the minute. Nobody can say which year.', 'It’s going somewhere. It’s taking its time.', '“It only stops for people who aren’t waiting for it,” says somebody, who’s waiting for it.', ['The seat’s been dusted. There’s a blanket on it, folded small.', 'juno1'], ['It nodded. It’s a boat, so perhaps it only bobbed.', 'juno2']] },
+    { id: 'gondola', name: 'A gondola with nobody in it', at: [104, 24, .86], says: ['“He got out for a minute,” they say. They’re sure about the minute. Nobody can say which year.', 'It’s going somewhere. It’s taking its time.', '“It only stops for people who aren’t waiting for it,” says somebody, who’s waiting for it.', ['The seat’s been dusted. Somebody’s left a cushion.', 'juno1'], ['It nodded. It’s a boat, so perhaps it only bobbed.', 'juno2']] },
     { id: 'hump', name: 'The bridge', at: [24, 58, .8], says: ['It goes up, and then it goes down again. People come from all over.', 'There’s a sign: NO FISHING, NO DIVING, NO SINGING. The last one’s been scratched off. From underneath.', ['The lamp on it’s been cleaned. You can see as far as the next lamp.', 'juno1']] },
     { id: 'washing', name: 'The washing', at: [-60, 104, .86], says: ['Four socks, and a lantern. The lantern’s nearly dry.', 'It goes right across the street. They share the pegs, and nothing else since the wedding.'] },
     { id: 'poles', name: 'A striped pole', at: [-120, 24, 1], says: ['For tying boats to. Or for a barber who’s let himself go.', 'It leans. They all lean the same way. It’s the town that’s crooked.'] },
@@ -59,6 +59,6 @@ module.exports = {
     { id: 'clear', name: 'Clear water', at: [-24, -22, 1], needs: 'juno1', says: ['You can see right down. There’s a street, and a lamppost, and nineteen hats.', 'He waves. Somebody down there waves too. It isn’t him.'] },
     { id: 'church', name: 'The church with the wet doorstep', at: [140, 40, .8], says: ['The choir’s mostly bubbles. They’re very good.', 'High tide’s in the front row by ten. It never sings.'] },
     { id: 'paperboat', name: 'A paper boat', at: [66, -18, 1], needs: 'juno2', says: ['It’s made from a page of the Molar. It’s the best thing that’s ever been done with it.', 'There’s a very small passenger drawn on it, in very neat pencil. A top hat? It’s gone round the corner.'] },
-    { id: 'arrow', name: 'Something scratched in the stone', at: [-24, -13, 1], needs: 'juno3', says: ['A neat little arrow. A.L., it says. And then a very small S., in somebody else’s hand.', 'The S. is lower down. Whoever it was couldn’t reach.', 'It isn’t new. There’s moss in the L.'] },
+    { id: 'arrow', name: 'Something scratched in the stone', at: [-24, -20, 1], needs: 'juno3', says: ['A neat little arrow. A.L., it says. And then a very small S., in somebody else’s hand.', 'The S. is lower down. Whoever it was couldn’t reach.', 'It isn’t new. There’s moss in the L.'] },
   ],
 };

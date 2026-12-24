@@ -167,6 +167,8 @@ html:has(.dp-game) :is(.ska-fab,.shpet-home,.shpet-say,.sh-egg-parade){display:n
 @keyframes dp-beckon{50%{box-shadow:-3px 0 0 var(--dark),3px 0 0 var(--dark),0 -3px 0 var(--dark),0 3px 0 var(--dark),0 0 0 10px #ffe3a0}}
 .dp-game .dp-stop.dp-past{opacity:.42}.dp-game .dp-stop.dp-been{background:var(--teal)}
 .dp-game .dp-stop[aria-pressed=true]{outline:4px solid var(--plum);outline-offset:7px}
+.dp-game .dp-stop.dp-bend{background:#3f3a63}.dp-game .dp-stop.dp-bend>b{color:#b9b3dc;font:400 32px/1 var(--pix)}
+.dp-game .dp-stop s{position:absolute;z-index:-1;inset:-10px;border:4px solid #d4f6ff;border-radius:50%;animation:dp-ripple 2.4s steps(8) infinite}.dp-game .dp-stop s+s{animation-delay:-1.2s}@keyframes dp-ripple{0%{transform:scale(.8);opacity:1}to{transform:scale(1.5);opacity:0}}
 .dp-game .dp-stop u{position:absolute;right:-5px;top:-5px;width:15px;height:15px;background:#e4344a;box-shadow:inset 3px 3px 0 #ff9a9a,-2px 0 0 #48243a,2px 0 0 #48243a,0 -2px 0 #48243a,0 2px 0 #48243a}
 .dp-game .dp-foot .dp-about{min-height:44px;font-size:15px;line-height:1.35}
 /* the story: whoever's talking stands on the sheet */

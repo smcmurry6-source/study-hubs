@@ -28,7 +28,7 @@ const GERMS = {
   cavity: { name: 'The Cavity', region: 'enamel', role: 'boss', hp: 165, tartar: 8, n: 3, habit: 'Deeper at two thirds and one third, and 3 stronger each time. A Set instrument plugs it: 10 damage, and one step weaker.', hello: 'Come in. There’s always room.', extra: m('ache', 'Deep ache', 6, 4),
     moves: [m('soften', 'Soften', 8), m('crumble', 'Crumble', 4, 3), m('hollow', 'Hollow', 13)] },
   /* ---- The Canals ---- */
-  wisp: { name: 'Pulp wisp', region: 'canals', role: 'small', hp: 40, tartar: 0, n: 3, habit: 'Zaps you for 3 when an instrument hits it, unless it’s Numb.', hello: 'Don’t touch me don’t touch me don’t touch me', help: { text: 'Whatever hits you is zapped for {n}.', n: [3, 4, 6, 8] },
+  wisp: { name: 'Pulp wisp', region: 'canals', role: 'small', hp: 40, tartar: 0, n: 3, habit: 'Zaps you for 3 when an instrument hits it, unless it’s Numb.', hello: 'Don’t touch me don’t touch me don’t touch me!', help: { text: 'Whatever hits you is zapped for {n}.', n: [3, 4, 6, 8] },
     moves: [m('spark', 'Spark', 6), m('jolt', 'Jolt', 3, 2), m('shoot', 'Shooting pain', 10)] },
   faecalis: { name: 'Faecalis', latin: 'E. faecalis', region: 'canals', role: 'small', hp: 28, tartar: 0, n: .35, habit: 'Lies down, waits, and gets up once more.', hello: 'Don’t mind me. I was just lying down.', help: { text: 'Once a night, stay up at {n} health.', n: [1, 5, 10, 15] },
     moves: [m('nudge', 'Nudge', 7), m('lurk', 'Lurk', 4, 1, { tartar: 4 }), m('lunge', 'Lunge', 11)] },
