@@ -52,7 +52,7 @@ every night you go down.
 | **The candy wrappers** | DP-05: candy on the doorsteps. **DP-09b: the first word, *kept*, in Gumwood's fence** | One a region, any order: *your* DP-11, *see* DP-12, *seat* DP-13, *and* DP-14, *come* DP-15, *me* DP-16, *I* DP-17. DP-10: the almanac's page of eight gaps | DP-17: *come and see me I kept your seat*. DP-18: Maggie's letter says the same thing |
 | **Two sets of initials** | DP-10b: A.L. in the headlamp's band | DP-12: with a tiny S. DP-13 to 15: on every note, and Quill's theories, all wrong | DP-17: S. is Sweet. DP-18: the T. |
 | **The stopped clock** | DP-09a: Gus can't mend it. DP-10b: a shot of it at ten past four | A sillier try each act: DP-12, DP-15, DP-17 | DP-18: Linwood stopped it by hand, and starts it |
-| **Where Floss goes** | DP-09a: out by the same window each evening | DP-10b: fur on the soup bowl. DP-14: the lit attic. DP-16: her bell on the wind | DP-18: Floss walks you to Linwood's door |
+| **Where Floss goes** | DP-09a: out by the same window each evening | DP-10b: fur on the soup bowl. DP-14: the lit attic. DP-16: a bell on the wind | DP-18: Floss walks you to Linwood's door |
 | **Rosa's soup** | DP-09a: she steps out to the front step each evening | DP-13: two bowls in her bag. DP-15: one comes back washed | DP-18: she has fed him for eleven years, and told nobody |
 | **Marlo's logbook** | DP-05: "Weather, poor. Keeper, trying." | **DP-09b: a line of it in the Molar.** The count goes down, slips, and goes down again, in every act | DP-18: the last entry is about you |
 

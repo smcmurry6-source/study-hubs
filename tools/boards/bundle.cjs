@@ -4,14 +4,15 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path');
 
-/* what a page needs of it: without the comments that have lines of their own. About a seventh of the download */
-const bare = text => text.replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*\n?/gm, '').replace(/^[ \t]*\/\/.*\n/gm, '').replace(/\n{2,}/g, '\n');
+/* what a page needs of it: without the comments that have lines of their own or end one (after four spaces or more), or the space each line starts with. About a sixth of the download */
+const bare = text => text.replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*\n?/gm, '').replace(/^[ \t]*\/\/.*\n/gm, '').replace(/ {4,}\/\/ .*$/gm, '').replace(/^[ \t]+/gm, '').replace(/\n{2,}/g, '\n');
 
-function bundle(entry, name) {
+/* has: a Set that is given the files the script holds. after: { name, has } of a script the page has already run: a file it holds isn't put in this one again, but taken from it */
+function bundle(entry, name, { has = new Set(), after = null } = {}) {
   const root = path.dirname(entry), ids = new Map(), out = [], open = [];
   const key = f => path.relative(root, f).split(path.sep).join('/');
   (function add(file) {
-    if (ids.has(file)) return;
+    if (ids.has(file) || after && after.has.has(key(file))) return;
     if (open.includes(file)) throw new Error(`${key(file)} requires itself, through ${open.map(key).join(' > ')}`);
     open.push(file);
     const src = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n').trim(), found = [];
@@ -20,9 +21,9 @@ function bundle(entry, name) {
       const f = path.resolve(path.dirname(file), want); if (!fs.existsSync(f)) throw new Error(`${key(file)} requires ${want}, which doesn't exist`);
       found.push(f); return `require("${key(f)}")`;
     });
-    found.forEach(add); open.pop(); ids.set(file, true);
+    found.forEach(add); open.pop(); ids.set(file, true); has.add(key(file));
     out.push(`/* ---- ${key(file)} ---- */\ndef(${JSON.stringify(key(file))}, function(module, require){\n${bare(code)}\n});`);
   })(entry);
-  return `(function(){\nvar made = {};\nfunction require(k){ return made[k]; }\nfunction def(k, f){ var m = { exports: {} }; f(m, require); made[k] = m.exports; }\n${out.join('\n')}\nwindow.${name} = require(${JSON.stringify(key(entry))});\n})();\n`;
+  return `(function(){\nvar made = {};\nfunction require(k){ return made[k]${after ? ` || window.${after.name}Parts(k)` : ''}; }\nfunction def(k, f){ var m = { exports: {} }; f(m, require); made[k] = m.exports; }\n${out.join('\n')}\nwindow.${name} = require(${JSON.stringify(key(entry))});${after ? '' : `\nwindow.${name}Parts = require;`}\n})();\n`;
 }
 module.exports = { bundle, bare };

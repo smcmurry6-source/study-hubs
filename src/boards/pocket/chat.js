@@ -1,8 +1,8 @@
 /* The people of the practice, on the page's side: who is in today, what each of them says when they're tapped, two of them talking, Floss, and the People side of Build, where the staff are
    hired. The words are game/talk.json's (data/talk.js), which one comes up is rules/talk.js's, and where everyone is world/people.js's. main.js hands it what it has:
-     { engine, page, save, sync, sound, world(), phase(), to(phase), stand(), taught() (can anyone be hired yet?), lesson(id), home(), rooms(), decor() } */
+     { engine, page, save, sync, sound, world(), phase(), to(phase), stand(), taught() (can anyone be hired yet?), lesson(id), home(), rooms(), decor(), paper() } */
 'use strict';
-const T = require('./rules/talk.js'), { STAFF: FACE, REGULARS } = require('./data/town.js'), STAFF = require('./data/staff.js'), ROOMS = require('./data/rooms.js'), { esc } = require('./ui/kit.js'), { tabs } = require('./ui/decorate.js');
+const T = require('./rules/talk.js'), { STAFF: FACE, REGULARS } = require('./data/town.js'), STAFF = require('./data/staff.js'), GERM = require('./data/germs.js'), ROOMS = require('./data/rooms.js'), { esc } = require('./ui/kit.js'), { tabs } = require('./ui/decorate.js');
 module.exports = function chat(g) {
   const { page, save, sync, sound } = g; let L = null, n = 0; const $ = page.$, W = () => g.world(), name = id => (STAFF[id] || REGULARS[id]).name, day = () => g.engine.day(0);
   /* asked for whenever the practice is shown, until it's here. Nobody says anything without it, and nothing else waits for it */
@@ -10,21 +10,27 @@ module.exports = function chat(g) {
   const people = () => ({ staff: save.staff, regulars: T.today(save.levels, save.data.best, day()) }), all = () => { const p = people(); return [...p.staff, ...p.regulars]; };
   const facts = () => T.facts(save, W().sky, all()), long = t => 1500 + t.length * 48;
   /* the next thing they have to say: '' when there's nothing */
-  function next(id, lines) { const got = L && lines && T.pick(lines, facts(), save.said(id), n++ + new Date().getMinutes()); if (!got) return ''; save.say(id, got.heard); return T.fill(got.text, save.eve); }
-  const said = id => next(id, (L.staff[id] || {}).lines || L.regulars[id]);
+  function next(id, lines) { const got = L && lines && T.pick(lines, facts(), save.said(id), n++ + new Date().getMinutes()); if (!got) return ''; save.say(id, got.heard); return T.fill(got.text, save); }
+  /* about once a visit, somebody brings up something you did (data/callbacks.js): the first of them who has something, when they're tapped or stop by to talk. By night it's a germ, once, as a fight begins */
+  let fresh = true, spoke = false; const could = () => [...save.staff, ...T.known(save.levels, save.data.best), 'floss'];
+  function recall(who, all) { const got = L && T.recall(L.back, who, all, facts(), save.said('back'), n++ + new Date().getMinutes()); if (!got) return null; save.say('back', got.heard); return { who: got.who, text: T.fill(got.text, save) }; }
+  const back = id => { const got = fresh && recall([id], could()); if (got) fresh = false; return got ? got.text : ''; };
+  const said = id => back(id) || next(id, (L.staff[id] || {}).lines || L.regulars[id]);
+  /* foes: the ids of who's there. { i: which of them, text }, or null */
+  function germ(foes) { if (spoke || !L) return null; const small = foes.map(id => GERM.GERMS[id] && GERM.GERMS[id].role === 'small'), i = small.indexOf(true); if (i < 0) return null; const got = recall(['germ', ...foes.filter((x, k) => small[k])], ['germ', ...Object.keys(GERM.GERMS)]); if (!got) return null; spoke = true; return { i: Math.max(i, foes.indexOf(got.who)), text: got.text }; }
   /* tapped, in the practice. True if there was anyone there */
   function tap(x, y) {
-    const id = W().who(x, y); if (!id) return false; if (id === 'floss') pet(); else if (id === 'basket') { const t = next('gone', L && L.gone); if (t) page.bubble(() => W().over(id), t, long(t)); }
+    const id = W().who(x, y); if (!id) return false; if (id === 'molar') g.paper(); else if (id === 'floss') pet(); else if (id === 'basket') { const t = next('gone', L && L.gone); if (t) page.bubble(() => W().over(id), t, long(t)); }
     else { sound.play('pick'); W().greet(id); const t = L && said(id); if (t) page.bubble(() => W().over(id), t, long(t)); } return true;
   }
-  function pet() { sound.play('cat'); W().greet('floss'); save.tally({ pets: 1 }); const t = next('floss', L && L.floss); if (t) page.bubble(() => W().over('floss'), t, long(t)); return t; }
+  function pet() { sound.play('cat'); W().greet('floss'); save.tally({ pets: 1 }); const t = L && back('floss') || next('floss', L && L.floss); if (t) page.bubble(() => W().over('floss'), t, long(t)); return t; }
   /* ---------- two of them ---------- */
   const told = new Set(), heard = () => save.said('pairs'), seen = id => { const p = W().over(id).page; return p.x > 0 && p.y > 0 && p.x < page.el.clientWidth && p.y < page.el.clientHeight; };
   /* a would like to see somebody: who? Only one they have something to say to, and not the same thing twice while the game is open */
   function meet(a, ids) { if (!L) return null; const t = facts(), had = heard(), can = ids.map(b => [b, T.pair(L.pairs, a, b, t, had)]).filter(x => x[1] && !told.has(x[1].at)).sort((p, q) => had.indexOf(p[1].at) - had.indexOf(q[1].at)); return can.length ? can[0][0] : null; }
   /* they stand together a moment whether or not anyone is looking; the words are for when nothing is over the practice */
   async function talk(a, b) {
-    const p = L && T.pair(L.pairs, a, b, facts(), heard()); if (!p || g.phase() !== 'home' || !seen(a) || page.speaking) return W().wait(2500); told.add(p.at); save.say('pairs', p.heard);
+    const p = L && T.pair(L.pairs, a, b, facts(), heard()), mine = p && g.phase() === 'home' && seen(a) && !page.speaking && back(a); if (mine) return page.bubble(() => W().over(a), mine, long(mine)); if (!p || g.phase() !== 'home' || !seen(a) || page.speaking) return W().wait(2500); told.add(p.at); save.say('pairs', p.heard);
     for (let i = 0; i < p.lines.length; i++) { if (g.phase() !== 'home' || i && !page.mine(a + b)) return; const id = i % 2 ? b : a; await page.bubble(() => W().over(id), p.lines[i], long(p.lines[i]), a + b); }
   }
   /* ---------- the People side of Build ---------- */
@@ -50,5 +56,5 @@ module.exports = function chat(g) {
     if (g.phase() !== 'people' || not(id) || !save.hire(id)) return; sync.soon(); g.to('act'); sound.play('spend'); $('panel').hidden = true; page.layout(); g.refresh(); const at = W().desk(id); if (at) W().closer(at, 2.2);
     await W().wait(500); if (g.phase() !== 'act') return; sound.play('built'); W().greet(id); page.shout(`${name(id)} works here now!`, 'gold'); const t = L && L.staff[id].hello; if (t) await page.bubble(() => W().over(id), t, long(t)); else await W().wait(1300); if (g.phase() !== 'act') return; W().rest(); show(id);
   }
-  return { load, people, tap, show, face };
+  return { load, people, tap, show, face, facts, germ, get words() { return L; }, visit() { fresh = true; }, night() { spoke = false; } };
 };
