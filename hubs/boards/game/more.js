@@ -435,7 +435,7 @@ papilla: { ...PATIENTS.papilla, faces: FERN, nights: [
 [YOU, 'calm', 'There’s somebody very big at the end of the meadow. Everyone runs from him.'],
 [F, 'away', 'And he doesn’t chase them? Then he’s shy. Take a brush.', 'sad'],
 ], after: [
-[YOU, 'calm', 'That wasn’t fur. It’s the top of your tongue, grown long. Brush it every day, gently, and it stays short.'],
+[YOU, 'calm', 'That wasn’t fur. It’s your tongue, grown long. Brush it every day.'],
 [F, 'glad', 'And him?'],
 [YOU, 'calm', 'He wanted a bath. Nobody had ever stayed long enough to ask.'],
 [null, 'lost', 'Then the tall mushroom hummed, and the whole meadow joined in. Five notes. Timmy knew them.', 'uneasy'],
@@ -801,7 +801,7 @@ beats: [
 { s: 'bath', who: 'Old Shaggy', say: 'I can see my feet. Hello, feet.', ms: 3700 },
 { s: 'hum', ms: 7500, still: 4.6, fx: [[.4, 'meadowhum']], alt: 'The tall mushroom hums five notes, and one after another the whole meadow joins in. Under it there’s a bench with two seats, one of them very small. Nobody’s sitting there.' },
 { s: 'hum', who: 'Timmy', say: 'It’s waiting for somebody.', ms: 3300 },
-said('papilla', 0, 5700, { alt: 'The practice, in the evening. Fern is in the chair, and Timmy is beside her.' }), said('papilla', 1, 2500), said('papilla', 2, 4500),
+said('papilla', 0, 5600, { alt: 'The practice, in the evening. Fern is in the chair, and Timmy is beside her.' }), said('papilla', 1, 2500), said('papilla', 2, 4700),
 { ...said('papilla', 4, 4700), s: 'glass', still: 4, alt: 'Fern is in her glasshouse at night, with her plants. Through the glass there’s a tall dark house across the street, and one window lit, right at the top.' },
 { ...said('papilla', 5, 6200), s: 'attic', still: 3, fx: [[1.5, 'light']], alt: 'The attic window goes dark.' },
 { s: 'attic', ms: 6400, still: 5, fx: [[1.1, 'light'], [3.2, 'cat']], alt: 'It comes on again. An orange cat gets up on the sill, inside, as if it lived there.' },

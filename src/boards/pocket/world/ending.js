@@ -290,7 +290,7 @@ const papilla = {
     { s: 'bath', who: 'Old Shaggy', say: 'I can see my feet. Hello, feet.', ms: 3700 },
     { s: 'hum', ms: 7500, still: 4.6, fx: [[.4, 'meadowhum']], alt: 'The tall mushroom hums five notes, and one after another the whole meadow joins in. Under it there’s a bench with two seats, one of them very small. Nobody’s sitting there.' },
     { s: 'hum', who: 'Timmy', say: 'It’s waiting for somebody.', ms: 3300 },
-    said('papilla', 0, 5700, { alt: 'The practice, in the evening. Fern is in the chair, and Timmy is beside her.' }), said('papilla', 1, 2500), said('papilla', 2, 4500),
+    said('papilla', 0, 5600, { alt: 'The practice, in the evening. Fern is in the chair, and Timmy is beside her.' }), said('papilla', 1, 2500), said('papilla', 2, 4700),
     { ...said('papilla', 4, 4700), s: 'glass', still: 4, alt: 'Fern is in her glasshouse at night, with her plants. Through the glass there’s a tall dark house across the street, and one window lit, right at the top.' },
     { ...said('papilla', 5, 6200), s: 'attic', still: 3, fx: [[1.5, 'light']], alt: 'The attic window goes dark.' },
     { s: 'attic', ms: 6400, still: 5, fx: [[1.1, 'light'], [3.2, 'cat']], alt: 'It comes on again. An orange cat gets up on the sill, inside, as if it lived there.' },

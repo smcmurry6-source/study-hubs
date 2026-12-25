@@ -224,7 +224,7 @@ const STORY = {
       [YOU, 'calm', 'There’s somebody very big at the end of the meadow. Everyone runs from him.'],
       [F, 'away', 'And he doesn’t chase them? Then he’s shy. Take a brush.', 'sad'],
     ], after: [
-      [YOU, 'calm', 'That wasn’t fur. It’s the top of your tongue, grown long. Brush it every day, gently, and it stays short.'],
+      [YOU, 'calm', 'That wasn’t fur. It’s your tongue, grown long. Brush it every day.'],
       [F, 'glad', 'And him?'],
       [YOU, 'calm', 'He wanted a bath. Nobody had ever stayed long enough to ask.'],
       [null, 'lost', 'Then the tall mushroom hummed, and the whole meadow joined in. Five notes. Timmy knew them.', 'uneasy'],

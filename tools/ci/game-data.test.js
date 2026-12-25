@@ -85,7 +85,7 @@ test('each sheet is two pictures, the shape half the size and three across, and 
 });
 test('every sound the game plays is in the packs, every one in them is played, and every song and voice is whole', () => {
   const src = path.join(root, 'src/boards/pocket'), S = require(path.join(src, 'sound/list.json')), all = fs.readdirSync(src, { recursive: true }).filter(f => f.endsWith('.js') && !f.startsWith('sound')).map(f => fs.readFileSync(path.join(src, f), 'utf8')).join('\n');
-  const cues = Object.assign({}, ...Object.values(S.cues)), voices = new Set(Object.values(LOOKS).map(l => l.voice)), played = new Set([...voices].flatMap(v => [v, v + 'roar']).concat('chord'));      // the chord is the player's own: the last hit
+  const cues = Object.assign({}, ...Object.values(S.cues)), voices = new Set(Object.values(LOOKS).map(l => l.voice)), played = new Set([...voices].flatMap(v => [v, v + 'roar']).concat('chord', ...Object.values(LOOKS).map(l => l.heard || [])));      // the chord is the player's own: the last hit
   ok(!voices.has(undefined), 'every look has a voice');
   for (const m of all.matchAll(/\b(?:sound\.play|play|sfx|did)\(([^;]*)/g)) for (const q of m[1].split(/=>|\)[,;]? /)[0].replace(/[!=]== '\w+'/g, '').matchAll(/'([a-z]+)'/g)) played.add(q[1]);
   Object.values(all.match(/const HIT = \{([^}]*)/)[1].matchAll(/'(\w+)'/g).toArray()).forEach(m => played.add(m[1]));
