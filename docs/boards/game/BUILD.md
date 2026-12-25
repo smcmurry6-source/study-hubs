@@ -331,6 +331,8 @@ is being built.
   *Placed.* A show at eight with one ribboned seat in the front row and nobody in the rest; the five notes whistled in under the canvas by somebody who's seven; Pip asking whether he heard; the mask still smiling after it's off; "You're not him."; Sweet under a blanket beside the kept seat; the eight words read once, in the lamp's light, with Mason reading too. The bow on the seat is the fair's own coral. **Who the seat's for isn't said, and nobody is named.**
 - [ ] **DP-18 The story whole.** The finale in Linwood's mouth, after the ending, 70 friendship scenes, letters, the
   radio. **Linwood calls the cat Floss,** the one time anyone does (LORE.md, "Where Mason goes"). Every thread in [LORE.md](LORE.md) paid off, and 200 callbacks in all. Read start to finish by a fresh agent for sense, tone, spelling, and whether they wanted to go on. **▲ Sam reads the script before it is built.**
+  *The script is written and waits for Sam (2026-12-25):* [FINALE.md](FINALE.md). It has six questions for Sam at its top, and at its end the five briefs it suggests, DP-18a to DP-18e. **Build none of it before Sam
+  has answered.** Not in it: the 60 things to tap on in the practice's other twelve rooms, and scenes for the seasons after the ending.
 
 ## Part 4: together, and out the door
 

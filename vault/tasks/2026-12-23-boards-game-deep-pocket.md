@@ -108,6 +108,8 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] The cat is named Mason, by Timmy, in the opening (Sam, 2026-12-25): DP-16c, 2026-12-25
 - [x] Sam's yes or no: did Linwood call the cat Floss? Yes (2026-12-25)
 - [ ] The finale has Linwood call the cat Floss, which pays off the crates' "not the cat" (DP-18)
+- [ ] **Sam reads the ending's script**, [FINALE.md](../../docs/boards/game/FINALE.md) (written 2026-12-25), and answers its six questions. Nothing in it is built before that; then its five briefs, DP-18a to DP-18e, go into BUILD.md
+- [ ] Small scenes for each season after the ending ([WORLD.md](../../docs/boards/game/WORLD.md), "After"): not in the script
 - [ ] The secondhand chair's tape and the buckets in the corners (OPENING.md) aren't drawn: with DP-20's look at everything
 - [x] The almanac's page of eight gaps for the wrappers' words (DP-10a, 2026-12-24); Gumwood's is saved as `wrap:gumwood`
 - [x] Room in the save: its very largest is 30,179 of 31,744 bytes at DP-10a, and the test stops at 31,109 (2026-12-24)
@@ -193,5 +195,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - 2026-12-25: **DP-16c done**: Timmy names the cat in the opening ("Mason. You look like a Mason."), and every line, card and job says Mason. The film is 19 beats and exactly the 75 seconds it may be. The crates' "not the cat" is untouched, for DP-18. Looked at by script, not on a real phone. **Next: DP-17b.**
 - 2026-12-25: **DP-17b done**: The Night Fair has two songs of its own that react as the others do (the calliope plays the five notes backward until the first night's won), its germs' voices, air and effects, and a film of 9 beats that ends Pip's story and fills the board of wrappers. All eight regions are finished. Measured and looked at by script, not on a real phone; an agent can't hear, so whether the songs are any good is Sam's to say.
   Sweet's and Pip's lines are the agent's writing. **Next: DP-18, The story whole, which is a ▲: Sam says go, its script is written first, and Sam reads it before anything is built.**
+- 2026-12-25: **DP-18's script is written, and waits for Sam** (Sam, 2026-12-25: "go, write the DP-18 script"): [FINALE.md](../../docs/boards/game/FINALE.md), read start to finish by a fresh agent. Nothing is built.
+  DP-18 stays unticked.
 
 ## Outcome
