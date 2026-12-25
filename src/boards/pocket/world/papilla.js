@@ -50,7 +50,7 @@ module.exports = function papilla(w) {
     return { x: HERE.x, y: at > 1 ? 52 : 34, says: how[2] };
   }
   /* Lacework's threads, from her to Timmy, until they're cut. q0, X and Y: burrow.js's */
-  function web(F, T, q0, X, Y) { for (let j = 0; j < 3; j++) for (let i = 0; i < 9; i++) { const at = k => [X(lerp(F.x - 20, T.x + 10, k)), Y(lerp((62 - j * 20) * q0 - F.d, 52 - j * 17, k) - Math.sin(k * PI) * (5 + j * 2) + Math.sin(w.time * 2 + j) * .6)], [ax, ay] = at(i / 9), [bx, by] = at((i + 1) / 9); w.E.fx(0, (ax + bx) / 2, (ay + by) / 2, 60, Math.hypot(bx - ax, by - ay) / 2 + .3, .45, Math.atan2(by - ay, bx - ax), 0, C.white, .62, false); if (j < 2 && i) w.E.fx(0, ax, ay + 8, 60, .4, 8, 0, 0, C.white, .36, false); } }
+  function web(F, T, q0, X, Y) { for (let j = 0; j < 3; j++) for (let i = 0; i < 9; i++) { const at = k => [X(lerp(F.x - 20, T.x + 10, k)), Y(lerp((62 - j * 20) * q0 - F.d, 52 - j * 17, k) - Math.sin(k * PI) * (5 + j * 2) + Math.sin(w.time * 2 + j) * .6)], [ax, ay] = at(i / 9), [bx, by] = at((i + 1) / 9); w.E.fx(0, (ax + bx) / 2, (ay + by) / 2, 60, Math.hypot(bx - ax, by - ay) / 2 + .3, .6, Math.atan2(by - ay, bx - ax), 0, C.white, .9, false); if (j < 2 && i) w.E.fx(0, ax, ay + 8, 60, .4, 8, 0, 0, C.white, .6, false); } }
   /* its germs' own ways of doing things. g: what burrow.js lends */
   function ways({ T, pose, setA, frames, near, back, goo }) {
     const { wait, tween, bit, burst, ring, glow, puffs, shake, slash, sfx } = w, cloud = (x, y, n, c, o) => burst(x, y, n, { k: 5, c, v: 60, up: 12, g: -6, dr: 1.8, s: 3, s1: 8, life: .9, floor: null, z: 92, a: .8, ...o });

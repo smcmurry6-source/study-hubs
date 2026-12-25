@@ -3,6 +3,9 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-25 · DP-14, Papilla Meadows.** The fifth region: a pink meadow at night, mushroom houses, a big moon and a tall blue mushroom that hums five notes. Five germs (Candida, Fever, Lacework, the Crater, Old Shaggy), whose rules now show on them (a coat on or off, asleep or awake, webs up or cut), a mushroom that grows beside
+Timmy and opens every third turn, five people to meet, Fern's three nights, and how it heals. No new color ramp: it shares older ones. Its songs, sounds and film are DP-14b.
+
 **2026-12-25 · DP-13b, Bridgeworks sounds like itself, and how Gus's story ends.** Two songs (a march in C on a clarinet, a cornet and a banjo, over clockwork; a hymn in B minor for the night shift that a fight turns into a gallop), each with its fight, its modes and the four beds it grows through; five germs' voices, gulls, a rail and a
 tug a long way off, a hammer until it's well, and a bell on the cable car. After Gus's third night a film of 12 beats, 55 seconds: the small germs hum Bruxa to sleep, a note by her pillow, Gus has slept, Rosa packs two bowls, and he winds a clock nobody has come back for in eleven years.
 
