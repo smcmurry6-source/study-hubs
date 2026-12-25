@@ -54,7 +54,10 @@ J.bground=br('bground','GROUND',{w:760,h:200,ox:380,oy:76});J.bfar=br('bfar','FA
 J.bgarland={...J.garland,name:'bgarland',src:['bridgeworks.glsl'],def:'#define GARLAND',h:48};J.bmappic={...J.mappic,name:'bmappic',src:['bridgeworks.glsl'],def:'#define MAP',oy:50};
 for(let i=0;i<4;i++)J['bvillage'+i]=br('bvillage'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
 J.cablecar={name:'cablecar',src:['bridgeworks.glsl'],def:'#define CAR',w:52,h:64,ox:26,oy:10,yaw:.3,pitch:.12,frames:F.raft};
+for(const [i,k,w,h,ox,oy,yaw] of[[34,'seesaw',136,92,68,82,.25],[35,'hopeful4',96,90,52,78,.3],[36,'box4',92,116,46,98,.3],[37,'diver',112,94,62,82,.3],[38,'polisher',128,98,46,86,.2]])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w,h,ox,oy,yaw,pitch:.2,frames:F.quiet};
+for(const [i,k] of[[39,'briA'],[40,'briB']])J[k]={...J.gumA,name:k,def:'#define WHO '+i};
 J.captain={name:'captain',src:['cast.glsl'],def:'#define WHO 2',w:88,h:92,ox:44,oy:52,yaw:-.28,pitch:.08,frames:F.captain};
+J.gus={...J.captain,name:'gus',def:'#define WHO 3',frames:F.gus};
 J.gondola={name:'gondola',src:['canals.glsl'],def:'#define GONDOLA',w:130,h:60,ox:65,oy:44,yaw:.2,pitch:.2,frames:F.raft};
 J.crew={name:'crew',src:['canals.glsl'],def:'#define BOAT',w:240,h:80,ox:120,oy:40,yaw:0,pitch:.2,near:260,frames:F.raft};J.crewb={name:'crewb',src:['canals.glsl'],def:'#define BOAT\n#define BACK',w:240,h:150,ox:120,oy:126,yaw:0,pitch:.2,near:260,frames:F.raft};
 for(const k of['op','wait','steri','xray','pharm','opL','waitL','steriL','xrayL','pharmL','surg','libr','hygi','opr2','dlab','kidr','brkr','terr','gard','plot','wreck'])J[k]=t3[k];

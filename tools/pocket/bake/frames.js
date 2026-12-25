@@ -76,7 +76,7 @@ exports.thanks={letter:[[0]],drawing:[[1]],plant:[[2]]};
 exports.kid0=folk(0);exports.kid1=folk(1);
 
 /* what can't be bought (src/boards/pocket/data/things.js): the Red Complex's flag, a friend in clay, and one thing for each season */
-exports.keep={flag:[[0]],pal:[[1]],winter:[[2]],spring:[[3]],summer:[[4]],fall:[[5]],molar:[[6]],diploma:[[7]],jar:[[8]],crystal:[[9]],buoy:[[10]]};
+exports.keep={flag:[[0]],pal:[[1]],winter:[[2]],spring:[[3]],summer:[[4]],fall:[[5]],molar:[[6]],diploma:[[7]],jar:[[8]],crystal:[[9]],buoy:[[10]],car:[[11]]};
 /* what the milestones earn, on a shelf (src/boards/pocket/data/milestones.js names them in this order), and the notice board in the front yard */
 exports.award=Object.fromEntries(['lantern','book','anchor','peak','boat','flower','chart','heart','key','brush','candy','paw','hat','glass','pin','cap'].map((k,i)=>[k,[[i]]]));exports.notice={board:[[16]]};
 /* Floss, out of the basket. Sitting: the tail goes, and the last one is a slow blink */
@@ -129,5 +129,7 @@ exports.bruxa={ gidle:seq(6,k=>G({...bx,t:k*TAU,sq:.07*Math.sin(k*TAU),x:.55*Mat
  grind:seq(6,k=>G({...bx,t:k*TAU,sq:.06,x:1.15*Math.sin(k*TAU),lean:-.1+.03*Math.cos(k*TAU),al:.5,ar:.2,br:.4})), slam:some(bx,[{t:2.7,lean:-.18,al:1,ar:.5,mo:1,x:0},{t:3.1,sq:.22,lean:-.27,al:.6,ar:.1,mo:0,x:-.4},{t:3.7,sq:.12,lean:-.12,al:.3,x:-.2}]), clench:some({...bx,br:.5},[{t:1,sq:.1,mo:.1,puff:.03},{t:1.7,sq:.2,mo:0,puff:.08,x:.3,al:.3,ar:.4,w:.5},{t:2.4,sq:.12,mo:0,puff:.05,x:-.3,al:.3,ar:.4,w:.5}]),
  ...hits(bx), ghurt:some({...bx,br:-.2},[{t:1,sq:-.08,lean:.18,mo:.6,x:.6,al:.2,ar:.5,w:.7},{t:2,sq:.2,lean:.1,mo:.2,x:-.4,w:.5},{t:3,sq:.05,lean:.03,w:.2}]), roar:some({...bx,lid:.3,br:.55},[{t:0,sq:-.1,mo:1.2,al:.7,ar:.9,w:.4},{t:3.1,sq:-.16,mo:1.1,al:.8,ar:.8,w:.4}]), die:some({...bx,lid:.1,br:-.5,ly:.2},[{t:1,sq:-.06,mo:.5,lean:.1},{t:2,sq:.08,mo:.9,al:.6,ar:.9},{t:3,sq:.2,mo:1.1,al:.8,ar:1,lid:.9},{t:4,sq:.42,mo:.2,lid:1,lean:.14}]) };
 exports.screwling=tiny({});exports.bitling=tiny({});exports.elastling=tiny({});exports.dentling=tiny({x:0});exports.bruxling=tiny({lid:.5});exports.palS=pal();exports.palB=pal();exports.palK=pal();
+/* Gus, the same nine: he's awake for most of them */
+exports.gus=[[0,.1,0,-.3,-.1,.03,0,.5],[.7,.2,0,-.3,0,.05,0,.42],[.2,-.9,0,.3,.5,-.06,0,.2],[.2,-1,0,-.3,-.6,.05,0,.5],[.4,.3,0,-.5,.4,.04,1,.3],[0,1,0,-.3,.1,-.05,0,.12],[1,1,1,0,0,.08,0,0],[.2,-.7,0,-.4,0,.02,1,.55],[0,0,1,0,0,.16,0,1]];
 /* Captain Juno: calm, talking, lost, sorry, pointing, glad, laughing, short with you, looking away */
 exports.captain=[[0,.1,0,-.3,0,0,0,.42],[.7,.1,0,-.3,0,.03,0,.38],[.2,-.8,0,.3,.6,-.05,0,.1],[.3,-1,0,-.3,-.5,-.04,0,.45],[.5,.2,0,-.7,.3,.05,1,.3],[0,1,0,-.3,.1,.05,0,.2],[1,1,1,0,0,-.07,0,0],[.2,-.6,0,-.4,0,.02,1,.55],[0,-.3,0,1,-.1,-.06,0,.5]];
