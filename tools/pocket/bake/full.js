@@ -65,8 +65,11 @@ J.pground=pa('pground','GROUND',{w:760,h:200,ox:380,oy:76});J.pfar=pa('pfar','FA
 J.pgarland={...J.garland,name:'pgarland',src:['papilla.glsl'],def:'#define GARLAND',h:48};J.pmappic={...J.mappic,name:'pmappic',src:['papilla.glsl'],def:'#define MAP',oy:50};
 for(let i=0;i<4;i++)J['pvillage'+i]=pa('pvillage'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
 J.sprout={name:'sprout',src:['papilla.glsl'],def:'#define SPROUT',w:46,h:48,ox:23,oy:40,yaw:-.3,pitch:.2,neps:.5,aos:.35,frames:F.sprout};
+for(const [i,k,w,h,ox,oy,yaw] of[[41,'fence2',132,92,66,82,.25],[42,'hopeful5',100,90,50,78,.3],[43,'box5',118,84,56,68,.3],[44,'choir',136,72,68,60,.25],[45,'barber',120,84,62,72,.3]])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w,h,ox,oy,yaw,pitch:.2,frames:F.quiet};
+for(const [i,k] of[[46,'papA'],[47,'papB']])J[k]={...J.gumA,name:k,def:'#define WHO '+i};
 J.captain={name:'captain',src:['cast.glsl'],def:'#define WHO 2',w:88,h:92,ox:44,oy:52,yaw:-.28,pitch:.08,frames:F.captain};
 J.gus={...J.captain,name:'gus',def:'#define WHO 3',frames:F.gus};
+J.fern={...J.captain,name:'fern',def:'#define WHO 4',frames:F.fern};
 J.gondola={name:'gondola',src:['canals.glsl'],def:'#define GONDOLA',w:130,h:60,ox:65,oy:44,yaw:.2,pitch:.2,frames:F.raft};
 J.crew={name:'crew',src:['canals.glsl'],def:'#define BOAT',w:240,h:80,ox:120,oy:40,yaw:0,pitch:.2,near:260,frames:F.raft};J.crewb={name:'crewb',src:['canals.glsl'],def:'#define BOAT\n#define BACK',w:240,h:150,ox:120,oy:126,yaw:0,pitch:.2,near:260,frames:F.raft};
 for(const k of['op','wait','steri','xray','pharm','opL','waitL','steriL','xrayL','pharmL','surg','libr','hygi','opr2','dlab','kidr','brkr','terr','gard','plot','wreck'])J[k]=t3[k];
