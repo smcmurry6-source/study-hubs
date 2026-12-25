@@ -110,6 +110,8 @@ and the weight, of its pictures and of its script.
 4. **Its sheet:** a function in `tools/pocket/bake/pack.py` and a line in its `REGIONS`, which writes `regions/<id>.json`. `engine.js` gives it Gumwood's slot in graphics memory (`PLACE`), so the last region is let go.
 5. **To look at:** `look.js ... --region <id>` and `game-play.js --only region`. The tests load every script in `regions/` by themselves; `game-data.test.js`'s "a region that's built is whole" says what's missing.
 
+What looking caught at the Night Fair: the Ringmaster's face behind the bubble on a phone, a fortune teller hidden by her own glass ball, a germ whose head was inside the cannon, a balloon cut off by its frame, and somebody small out for a stroll straight through the middle of a boss fight.
+
 What looking caught on the Red Line: a bell cord that hung in front of Timmy's face, stations so pale they washed out the map, a jump that went off the top of a laptop, the tunnel's wall ending below its roof on a tall phone, and a boss filmed in the wrong region (`look.js moves` needs `--region`, too).
 
 What looking caught in Echo Caverns: pillars cut off flat at the top of a tall phone, the pieces of Old Wisdom hanging in the air after they'd come off, rings that read as a chain, two garlands tied to the same mast, and a dark patch over a candle that smudged whoever stood in front of it.
