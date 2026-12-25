@@ -12,7 +12,7 @@ from render import OUT, LEAD, TAIL, laid, seconds      # and with it moods.py, w
 BANDS = [(30, 90), (90, 250), (250, 500), (500, 1000), (1000, 2000), (2000, 4000), (4000, 8000), (8000, 15000)]
 bad = []      # the game plays music at half (player.js LEVEL), so a peak over nothing is still 6 dB under
 COLOR = {'winter', 'spring', 'summer', 'fall'}
-def TOGETHER(a, b): return not (a in COLOR and (b in COLOR or b in ('fight', 'spark', 'build', 'five')) or b in COLOR and a in ('fight', 'spark', 'build', 'five') or 'five' in (a, b))      # his five notes only ring over bars that fit
+def TOGETHER(a, b): return not ('sore' in (a, b) and ('grow' in a or 'grow' in b) or a in COLOR and (b in COLOR or b in ('fight', 'spark', 'build', 'five')) or b in COLOR and a in ('fight', 'spark', 'build', 'five') or 'five' in (a, b))      # his five notes only ring over bars that fit
 def spread(x):
     f, p = signal.welch(x.mean(0), SR, nperseg=8192); e = np.array([p[(f >= a) & (f < b)].sum() for a, b in BANDS]); return 10 * np.log10(e / e.sum() + 1e-9)
 def clashes(song, sec):

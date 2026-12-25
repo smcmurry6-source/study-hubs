@@ -14,8 +14,12 @@ def seconds(s): return s['beats'] * 8 * 60 / s['bpm']
 def play_part(song, sec, part):
     s = SONGS[song]; inst, layer, level, pan, width, echo, more = s['mix'][part]; notes = s['parts'][sec][part]
     if more.get('keys'): notes = [[a, d, more['keys'].get(p, p), v] for a, d, p, v in notes]
+    back = round(seconds(s) * SR) if more.get('flip') else 0      # backward, as a tape is: every note swells up out of nothing and stops dead. It's heard where it's written
+    if back: notes = [[s['beats'] * 8 - a - d, d, p, v] for a, d, p, v in notes]
     n = perform(notes, inst, s['bpm'], s['beats'], f'{song}/{sec}/{part}', .7 if inst in DRUMS else 1, s['swing'], LEAD, more.get('short'))
-    return sound(*BAND[inst], n, LEAD + seconds(s) + TAIL, breath(n, inst))
+    x = sound(*BAND[inst], n, LEAD + seconds(s) + TAIL, breath(n, inst))
+    if back: a = int(LEAD * SR); y = np.zeros_like(x); k = int(.02 * SR); y[:, a:a + back] = x[:, a:a + back][:, ::-1]; y[:, a:a + k] *= np.linspace(0, 1, k); x = y
+    return x
 def song_layers(song):
     """{layer: {section: stereo}}, each part at its loudness against the tune, in its place in the room, before mastering."""
     s = SONGS[song]; out = {}
@@ -43,7 +47,7 @@ def master(song, layers):
     layers = {l: {q: shelf(x, 4500, s.get('air', 4)) for q, x in v.items()} for l, v in layers.items()}
     g = 10 ** ((-16 + s.get('loud', 0) - loud(laid(song, layers, ('bed', 'tune'), form))) / 20); lid = {'bed': -5, 'tune': -5, 'fight': -7, 'five': -6, 'build': -7}; layers = {l: {q: x * g for q, x in v.items()} for l, v in layers.items()}
     for k in range(1, s.get('grow', 0) + 1): layers[f'bed{k}'] = {q: x + sum(layers[f'grow{i}'][q] for i in range(1, k + 1)) * 10 ** (-.35 * k / 20) for q, x in layers['bed'].items()}      # an instrument more for each night of its story
-    if s.get('grow'): layers['bed0'] = layers.pop('bed'); [layers.pop(f'grow{k}') for k in range(1, s['grow'] + 1)]
+    if s.get('grow'): layers['bed0'] = layers.pop('bed'); layers['bed0'] = {q: x + layers.get('sore', {}).get(q, 0) for q, x in layers['bed0'].items()}; layers.pop('sore', None); [layers.pop(f'grow{k}') for k in range(1, s['grow'] + 1)]
     if 'five' in layers: n = int((LEAD + seconds(s) / 4 + 1.6) * SR); x = layers['five']['a'][:, :n].copy(); x[:, -SR:] *= np.cos(np.linspace(0, math.pi / 2, SR)) ** 2; layers['five'] = {'a': x}
     return {l: {q: tame(x, lid.get('bed' if l[:3] == 'bed' else l, -12)) for q, x in v.items()} for l, v in layers.items()}
 ONCE = ('build', 'five')      # one file, whichever section it's over

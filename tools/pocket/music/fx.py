@@ -346,6 +346,62 @@ def crayoned(r, i):
     for a, d, k in ((0, .15, .8), (.17, .13, .7), (.32, .16, .9), (.52, .42, 1)): m = int(d * SR); out = fit(out, at(a, k * cut(r.normal(0, 1, m), 900 * r.uniform(.9, 1.2), 4600) * np.sin(np.linspace(0, math.pi, m)) ** .6 * (.6 + .4 * np.sign(np.sin(TAU * r.uniform(70, 95) * T(d)[:m])))))
     return out
 
+# the Night Fair's five, a whip that's only toffee, a shutter, a mirror, the stalls, and an audience that isn't there
+def tacky(r, d=.12, k=1.): return k * fit(*(at(r.uniform(0, d), r.uniform(.3, .8) * bubble(r, r.uniform(260, 620), .05)) for _ in range(6)), .5 * air(r, d, 300, 2400) * env(d, .01, .04))
+def toffee(r, i): p = 210 + 16 * i; return fit(voice(r, [('u', 'a', p, p * 1.6, .2), ('a', 'o', p * 1.62, p * .84, .3)], .95, .12, .1, .2), at(.36, tacky(r, .12, .6)))      # it says it slowly, and it won't let go of the end
+def toffeeroar(r, i): p = 170 + 10 * i; return fit(voice(r, [('u', 'a', p, p * 1.9, .3), ('a', 'o', p * 1.95, p * .7, .48)], 1.08, .6, .2, .3), tacky(r, .3), at(.6, .8 * tacky(r, .16)))
+def ticket(r, i): p = 330 + 24 * i; return fit(voice(r, [('e', 'i', p, p * 1.04, .06), (0, 0, 0, 0, .02), ('e', 'e', p, p * 1.02, .06), (0, 0, 0, 0, .02), ('e', 'i', p * 1.02, p, .06), ('a', 'e', p * 1.3, p * 1.5, .15)], .7, .24, .06), at(.36, .3 * deal(r, i)))      # three to one, three to one
+def ticketroar(r, i): p = 290 + 16 * i; return fit(voice(r, [('e', 'a', p, p * 1.5, .12), (0, 0, 0, 0, .03), ('a', 'e', p * 1.6, p * 1.3, .13), ('e', 'i', p * 1.4, p * 2., .28)], .78, .62, .14), *(at(.06 * k, .35 * deal(r, k % 3)) for k in range(6)))
+def firsttooth(r, i): p = 640 + 40 * i; return fit(voice(r, [('m', 'i', p, p * 1.12, .12), (0, 0, 0, 0, .05), ('i', 'e', p * 1.16, p * .94, .16)], .46, .05, .22), *(at(.03 + .045 * k, .2 * ring(r, .06, 1500 * (1 + .05 * (k % 2)), TOOTH, .007, 3)) for k in range(6)))      # it's chattering
+def firsttoothroar(r, i): p = 560 + 24 * i; return voice(r, [('i', 'a', p, p * 1.5, .16), ('a', 'a', p * 1.55, p * 1.35, .22), ('a', 'u', p * 1.4, p * .8, .26)], .5, .3, .24, .15)
+def mirrored(x, k=.8): return np.concatenate([x, k * x[::-1]])      # whatever it says, it says back
+def mirrormaze(r, i): p = 150 + 10 * i; return fit(mirrored(voice(r, [('o', 'e', p, p * 1.3, .2), ('e', 'i', p * 1.32, p * 1.1, .1)], 1.15, .14, .34)), .3 * ring(r, .8, 2100 * (1 + .05 * i), GLASS, .16), at(.3, .2 * ring(r, .7, 2650 * (1 + .05 * i), GLASS, .14)))
+def mirrormazeroar(r, i): p = 124 + 8 * i; return fit(mirrored(voice(r, [('u', 'a', p, p * 1.7, .3), ('a', 'e', p * 1.75, p * 1.5, .22)], 1.3, .6, .4)), .35 * ring(r, 1., 1480, GLASS, .22), .3 * sweep(r, .9, 900, 4200, .6) * env(.9, .3, .3))
+def ringmaster(r, i): p = 128 + 8 * i; return fit(voice(r, [('r', 'e', p, p * 1.1, .1), ('e', 'a', p * 1.35, p * 1.6, .16), ('a', 'o', p * 1.6, p * .9, .34)], 1.3, .36, .1), at(.02, .16 * voice(r, [('i', 'e', p * 4.2, p * 4.5, .1), ('e', 'a', p * 5, p * 5.4, .16), ('a', 'o', p * 5.2, p * 3.6, .3)], .44, .04, .16)))      # a very big voice, with a very small one doing it
+def ringmasterroar(r, i): p = 104 + 6 * i; return fit(voice(r, [('r', 'a', p, p * 1.7, .24), ('a', 'a', p * 1.75, p * 1.6, .34), ('a', 'o', p * 1.6, p * .7, .4)], 1.45, .8, .24), .22 * voice(r, [('i', 'a', p * 4.4, p * 6, .3), ('a', 'u', p * 6, p * 4, .5)], .44, .1, .2), .5 * play('orch', [(0, 57, 1, .7), (0, 36, .4, .9)], 1.3))
+def pulled(r, i): d = .4; return fit(.55 * squeal(r, 190 + 18 * i, d) * np.linspace(.3, 1, len(T(d))), .8 * wave(glide(92, 210 + 14 * i, d, 1.6), (1, .4, .2)) * np.sin(np.linspace(0, math.pi, int(d * SR))) ** .7, .8 * tacky(r, .3), at(.36, .5 * splat(r, i)))
+def twanged(r, i): d = .5; t = T(d); return fit(1.1 * wave((150 + 12 * i) * (1 + .5 * np.exp(-t / .05)) * (1 + .12 * np.sin(TAU * 21 * t) * np.exp(-t / .18)), (1, .6, .35, .2)) * env(d, .002, .14), .9 * thud(r, 170, 50, .3, .08, .8), .7 * splat(r, i))
+def torn(r, i): return fit(*(at(.009 * k + r.uniform(0, .003), (.5 + .03 * k) * air(r, .02, 1500 + 90 * k, 9000) * env(.02, .0006, .004)) for k in range(15)), at(.15, .5 * page(r, i)))      # along the dotted line
+def slats(r, n, f0, f1, gap): return fit(*(at(k * gap * r.uniform(.94, 1.06), (.6 + .4 * r.uniform()) * fit(ring(r, .06, f0 * (f1 / f0) ** (k / n), METAL, .011, 3), .4 * ring(r, .05, 330, WOOD, .012, 2))) for k in range(n)))
+def shuttered(r, i): return fit(.7 * slats(r, 13, 1500 + 60 * i, 900, .026), .3 * sweep(r, .36, 2600, 900, .8) * env(.36, .04, .12), at(.36, fit(.9 * thud(r, 160, 62, .22, .05, .7), .6 * ring(r, .22, 620, METAL, .03, 2))))      # down it comes
+def unshuttered(r, i): return fit(.7 * slats(r, 11, 900, 1700 + 60 * i, .022), .3 * sweep(r, .28, 900, 3000, .8) * env(.28, .05, .1), at(.27, play('glock', [(0, 88, .4, .6), (.09, 93, .5, .6)], 1.1)))
+def wobbled(r, i): return fit(.7 * creak(r, .1, 1100 + 80 * i, 1500, 70), at(.09, .8 * ring(r, .09, 980 * (1 + .06 * i), TOOTH, .013, 3)), .4 * step(r, i))
+def wailed(r, i): p = 620 + 30 * i; return fit(voice(r, [('m', 'a', p, p * 1.4, .14)] + [x for k in range(3) for x in (('a', 'a', p * 1.45 * .94 ** k, p * 1.25 * .94 ** k, .16), ('a', 'i', p * 1.3 * .94 ** k, p * 1.42 * .94 ** k, .07))] + [('i', 'u', p * 1.2, p * .8, .24)], .5, .16, .22, .3), *(at(.2 + .1 * k, .3 * bubble(r, r.uniform(700, 1400), .05)) for k in range(7)))
+def glinted(r, i): return fit(ring(r, .6, 3300 * (1 + .07 * i), GLASS, .09), .5 * sweep(r, .1, 5000, 9000, .5) * env(.1, .01, .03), at(.05, .5 * ring(r, .5, 4400 * (1 + .07 * i), GLASS, .07)))
+def shards(r, d, n): return fit(*(at(d * r.beta(1, 2.2), r.uniform(.15, 1) ** 1.4 * ring(r, .3, r.uniform(1700, 5600), GLASS, r.uniform(.015, .06), 3)) for _ in range(n)))
+def smashed(r, i): return fit(1. * thud(r, 210, 70, .24, .05, 1.2), .9 * air(r, .1, 1800, 13000) * env(.1, .0006, .022), shards(r, .75 + .1 * i, 46), *(at(.62 + .16 * k, .4 * .7 ** k * ring(r, .3, 2700 + 500 * k, GLASS, .05, 3)) for k in range(3)))      # seven years, eleven, something like that
+def whipped(r, i): return fit(.8 * sweep(r, .22, 700, 3400, .5) * env(.22, .16, .03), at(.2, fit(.6 * air(r, .05, 900, 6000) * env(.05, .0008, .012), 1. * splat(r, i), .5 * wave(glide(420 + 30 * i, 130, .16, .6), (1, .4)) * env(.16, .002, .05), at(.12, .6 * tacky(r, .18)))))      # it ought to crack. It goes "splap"
+def rolled(r, d, v=.6): return play('kit', [(k * .042, 38, .05, v * (.35 + .65 * k * .042 / d)) for k in range(int(d / .042))], d + .3)
+def ringside(r, d=.42): return fit(.6 * rolled(r, d), at(d, .8 * play('orch', [(0, 57, 1, .7), (0, 36, .4, .85)], 1.2)))
+def firstact(r, i): return fit(ringside(r), at(.44, .7 * play('calliope', [(k * .07, n, .3, .7) for k, n in enumerate((65, 69, 72, 77))], .9)))
+def secondact(r, i): return fit(ringside(r), .7 * gnash(r, i), at(.44, .7 * play('trombone', [(0, 53, .5, .8), (0, 59, .5, .7)], 1.)), at(.5, .5 * thud(r, 120, 44, .4, .12, .6)))
+def thirdact(r, i): return fit(ringside(r), .6 * sweep(r, .9, 500, 3800, .8) * env(.9, .4, .2), at(.44, .8 * play('brass', [(0, n, .6, .85) for n in (53, 59, 62, 68)], 1.2)), at(.46, .4 * steamy(r, .6, 1200, 9000)))
+def claps(r, d, v=.6): return play('clapping', [(0, 60, d * .7, v), (.04, 67, d * .6, v * .7), (.02, 55, d * .65, v * .6)], d)
+def applauded(r, i): x = claps(r, 1.7); return cut(fit(.5 * x, .9 * reverb(np.stack([x] * 2), 'fair').mean(0)[:len(x)]), 200, 5200) * np.linspace(1, .3, len(x))      # it's a recording, and it's the same one every time
+def won(r, i): return fit(.8 * play('glock', [(0, 89, .2, .7), (.09, 93, .2, .7), (.18, 96, .7, .8)], 1.4), .7 * play('calliope', [(0, 77, .1, .7), (.09, 81, .1, .7), (.18, 84, .5, .8), (.18, 72, .5, .6)], 1.2), at(.34, .8 * spend(r, i)), at(.18, .5 * ring(r, 1., 1760, METAL, .2)))
+def lost(r, i): d = .62; return fit(.8 * wave(glide(920 + 40 * i, 300, d, .8) * (1 + .02 * np.sin(TAU * 7 * T(d))), (1, .1)) * env(d, .03, 2) * np.linspace(1, .5, int(d * SR)), .06 * air(r, d, 900, 4000), at(.6, .55 * shuttered(r, i)))      # a slide whistle, and the shutter
+GAPPED = (0, .6, 1.2, 2.4, 3.)      # when each of the five begins (world/fair-film.js turns the lights to it)
+def gapped(r, i):
+    """Timmy's five notes, the right way round, whistled by somebody of seven through where a tooth was: a good deal of air in it, some spit, and very nearly in tune."""
+    n = int(5.7 * SR); out = np.zeros(n); last = 72
+    for a, m, d, off in zip(GAPPED, (72, 77, 79, 84, 81), (.5, .5, 1.05, .5, 1.7), (-.12, .1, -.05, -.22, .02)):
+        q = int(d * SR); t = np.arange(q) / SR; f = 440 * 2 ** ((m + 12 + off - 69) / 12) * 2 ** ((last - m) / 12 * .3 * np.exp(-t / .03)) * (1 + .007 * np.sin(TAU * 5.1 * t + m) + .006 * signal.sosfilt(signal.butter(1, 9, fs=SR, output='sos'), r.normal(0, 14, q))); x = np.sin(TAU * np.cumsum(f) / SR)
+        x = (x + .5 * cut(r.normal(0, 1, q), 1500, 7000) * (.35 + .8 * np.exp(-t / .05))) * np.minimum(1, t / .03) * np.minimum(1, (d - t) / .08); k = int(a * SR); out[k:k + q] += x; last = m
+    for a in (1.16, 2.36, 2.96): b = .35 * bubble(r, r.uniform(900, 1500), .04); k = int(a * SR); out[k:k + len(b)] += b
+    return cut(.5 * out + 1.1 * reverb(np.stack([out] * 2), 'fair').mean(0)[:n], 350, 8000)
+DARKENED = (.3, .62, .92, 1.2, 1.46, 1.7, 1.92, 2.12, 2.6)      # when each row of lamps goes out, and then the last (world/fair-film.js)
+def darkened(r, i):
+    """Every lamp there is, a row at a time, and the organ running out of steam underneath."""
+    n = int(4.6 * SR); out = np.zeros(n); t = np.arange(int(3 * SR)) / SR; sag = 2 ** (-(np.minimum(t, 2.6) / 2.6) ** 2 * 1.6); wheeze = sum(wave(440 * 2 ** ((m - 69) / 12) * sag, (1, .35, .18, .08)) for m in (53, 60, 65, 69)) / 4 * np.minimum(1, t / .1) * np.clip((2.75 - t) / .7, 0, 1); out[:len(wheeze)] += .22 * wheeze + .05 * cut(r.normal(0, 1, len(t)), 900, 4000) * np.clip((2.9 - t) / 1.2, 0, 1)
+    for j, a in enumerate(DARKENED): x = fit(1. * thud(r, 150 - 6 * j, 52, .24, .06, .7), .55 * ring(r, .4, 760 * .95 ** j, METAL, .05, 2), .1 * ring(r, .5, 3600, GLASS, .08)) * (1.25 if j == len(DARKENED) - 1 else .8); k = int(a * SR); out[k:k + len(x)] += x[:n - k]
+    return .7 * out + .9 * reverb(np.stack([out] * 2), 'fair').mean(0)[:n]
+def unmasked(r, i): return fit(.7 * sweep(r, .3, 1800, 3600, .6) * env(.3, .08, .08), at(.3, .8 * bubble(r, 300, .1)), at(.34, .4 * tacky(r, .1)), at(1., fit(.8 * ring(r, .3, 520, WOOD, .04, 2), .4 * thud(r, 170, 80, .16, .04, .3))), at(1.24, .4 * ring(r, .3, 560, WOOD, .035, 2)), at(1.38, .22 * ring(r, .3, 580, WOOD, .03, 2)))      # a ribbon, a pop, and something hollow put down on the boards
+def sweet(r, i): p = 520; return voice(r, [('u', 'o', p, p * 1.04, .16), (0, 0, 0, 0, .07), ('o', 'o', p * 1.1, p * .98, .2), (0, 0, 0, 0, .09), ('i', 'm', p * 1.0, p * .74, .4)], .5, .02, .3)      # you're. Not. Him
+READ = (0, .62, 1.24, 2.0, 2.9, 3.52, 4.14, 4.9)      # when each of the eight words is lit (world/fair-film.js)
+def readout(r, i):
+    """The board, a word at a time, on a music box: his five notes, and for once the three that come after them."""
+    return fit(play('musicbox', [(a, n, 1.6, .62) for a, n in zip(READ, (72, 77, 79, 84, 81, 79, 76, 77))], 7.4), .32 * play('celesta', [(a, n - 12, 1.4, .5) for a, n in zip(READ, (72, 77, 79, 84, 81, 79, 76, 77))], 7.4), .34 * play('harp', [(0, 53, 2, .4), (2., 48, 2, .4), (2.9, 53, 1, .4), (4.14, 48, 1, .4), (4.9, 41, 2, .45), (4.9, 57, 2, .4), (4.98, 60, 2, .4)], 7.4))
+
 def arp(inst, ns, gap, l=.4, v=.7, t=0): return [(t + k * gap, n, l, v) for k, n in enumerate(ns)]
 def built(r, i): return fit(play('celesta', arp('', (72, 77, 81, 84, 89), .07), 1.5), .7 * play('harp', arp('', (53, 60, 65, 69), .035, 1), 1.6), .5 * play('horn', [(.14, n, .6, .55) for n in (60, 65, 69)], 1.2), .3 * play('glock', [(.35, 89 + (0, 4, 7)[i], .6, .5)], 1.4))
 def grumpy(r, i): return fit(play('timpani', [(k * .055, 38, .06, .35 + .05 * k) for k in range(10)] + [(.56, 38, .5, .95)], 1.7), .8 * play('trombone', [(.56, 38, .55, .85), (.56, 45, .55, .8), (.56, 51, .55, .75)], 1.6), .6 * play('strings', [(0, 62, .55, .5), (0, 63, .55, .5), (.56, 57, .4, .8)], 1.4))
@@ -384,6 +440,9 @@ EFFECTS = {
     'lit': E(lit, -20, 'fx-echo', .3), 'unlit': E(unlit, -20, 'fx-echo', .25), 'shown': E(shown, -21, 'fx-echo', .2), 'faded': E(faded, -22, 'fx-echo', .25), 'charged': E(charged, -20, 'fx-echo', .15), 'spent': E(spent, -22, 'fx-echo', .15), 'pinged': E(pinged, -20.5, 'fx-echo', .3), 'zapped': E(zapped, -18.5, 'fx-echo', .15), 'flapped': E(flapped, -21, 'fx-echo', .15), 'tumbled': E(tumbled, -17, 'fx-echo', .25), 'answered': E(answered, -21, 'fx-echo', 0, 1), 'calliope': E(calliope, -23, 'fx-echo', 0, 1),
     'platelets': E(platelets, -21, 'fx-redline'), 'plateletsroar': E(plateletsroar, -16.5, 'fx-redline', .15), 'mixup': E(mixup, -21, 'fx-redline'), 'mixuproar': E(mixuproar, -16.5, 'fx-redline', .15), 'highlow': E(highlow, -21.5, 'fx-redline'), 'highlowroar': E(highlowroar, -17, 'fx-redline', .15), 'gauge': E(gauge, -19.5, 'fx-redline', .15), 'gaugeroar': E(gaugeroar, -15, 'fx-redline', .2), 'storm': E(storm, -18.5, 'fx-redline', .2), 'stormroar': E(stormroar, -14, 'fx-redline', .25), 'car': E(car, -22, 'fx-redline'), 'carroar': E(carroar, -17.5, 'fx-redline', .15),
     'braked': E(braked, -22, 'fx-redline', .2, 2), 'departed': E(departed, -22, 'fx-redline', .2, 2), 'tooted': E(tooted, -18, 'fx-redline', .25), 'uncoupled': E(uncoupled, -18, 'fx-redline', .2), 'hissed': E(hissed, -21, 'fx-redline', .15), 'spilled': E(spilled, -19, 'fx-redline', .15), 'hyped': E(hyped, -21, 'fx-redline', .15), 'slumped': E(slumped, -22, 'fx-redline', .15), 'risen': E(risen, -20.5, 'fx-redline', .15), 'settled': E(settled, -22, 'fx-redline', .15), 'rung': E(rung, -21, 'fx-redline', .25, 1), 'uphill': E(uphill, -22, 'fx-redline', 0, 1), 'nighttrain': E(nighttrain, -25, 'fx-redline', 0, 1), 'crayoned': E(crayoned, -23, 'fx-redline', .05, 1),
+    'toffee': E(toffee, -21, 'fx-fair'), 'toffeeroar': E(toffeeroar, -16.5, 'fx-fair', .15), 'ticket': E(ticket, -21.5, 'fx-fair'), 'ticketroar': E(ticketroar, -17, 'fx-fair', .15), 'firsttooth': E(firsttooth, -21.5, 'fx-fair'), 'firsttoothroar': E(firsttoothroar, -17, 'fx-fair', .15), 'mirrormaze': E(mirrormaze, -20, 'fx-fair', .2), 'mirrormazeroar': E(mirrormazeroar, -15.5, 'fx-fair', .25), 'ringmaster': E(ringmaster, -18.5, 'fx-fair', .2), 'ringmasterroar': E(ringmasterroar, -14, 'fx-fair', .25),
+    'pulled': E(pulled, -20.5, 'fx-fair'), 'twanged': E(twanged, -16, 'fx-fair', .15), 'torn': E(torn, -21, 'fx-fair'), 'shuttered': E(shuttered, -21, 'fx-fair', .15), 'unshuttered': E(unshuttered, -20, 'fx-fair', .15, 2), 'wobbled': E(wobbled, -22, 'fx-fair'), 'wailed': E(wailed, -18, 'fx-fair', .15, 2), 'glinted': E(glinted, -23, 'fx-fair', .25), 'smashed': E(smashed, -15.5, 'fx-fair', .2, 2), 'whipped': E(whipped, -17, 'fx-fair', .15), 'firstact': E(firstact, -19, 'fx-fair', .2, 1), 'secondact': E(secondact, -18.5, 'fx-fair', .2, 1), 'thirdact': E(thirdact, -17.5, 'fx-fair', .2, 1), 'applauded': E(applauded, -22, 'fx-fair', 0, 1), 'won': E(won, -18, 'fx-fair', .1, 1), 'lost': E(lost, -21, 'fx-fair', .1, 1),
+    'gapped': E(gapped, -21, 'fx-fair', 0, 1), 'darkened': E(darkened, -18.5, 'fx-fair', 0, 1), 'unmasked': E(unmasked, -22, 'fx-fair', .25, 1), 'sweet': E(sweet, -23, 'fx-fair', .25, 1), 'readout': E(readout, -20, 'fx-fair', .1, 1),
 }
 def effect(name, i):
     f, lufs = EFFECTS[name][:2]; x = cut(f(rng('fx', name, i), i), 28, 15000)
@@ -478,6 +537,20 @@ def carriages(d=28, sore=True):
     else:
         for a in (4.6, 8.6, 12.6, 18.4, 22.4): put(off, a, snore(r, 0))
     return loop(.6 * cut(w, 48, 190) * (.55 + .45 * run) + .1 * cut(r.normal(0, 1, n), 500, 1600) * run + .3 * far(rail, .7, 'redline') + .5 * far(heart, .3, 'redline') + .3 * far(wood, .7, 'redline') + .16 * cut(far(off, 1.4, 'redline'), 200, 2600), d)
+def midway(d=30, sore=True):
+    """A crowd that isn't there: a murmur, and some clapping, that swells up and stops where it ought to start, because it's going backward. Bulbs, which hum and tick, and a big wheel that wants oil. Put right it's the same crowd forward, somebody laughs, and somebody has won something."""
+    r = rng('air', 'fair'); n = int((d + 2) * SR); t = np.arange(n) / SR; folk, wheel_, lamps, off = (np.zeros(n) for _ in range(4))
+    def put(to, a, x): k = int(a * SR); to[k:k + len(x)] += x[:max(0, n - k)]
+    for _ in range(150 if sore else 230): p = r.uniform(110, 320); v = 'aeiou'; put(folk, r.uniform(0, d + 1), r.uniform(.2, 1) * voice(r, [(v[int(r.integers(5))], v[int(r.integers(5))], p, p * r.uniform(.8, 1.25), r.uniform(.1, .26)) for _ in range(int(r.integers(1, 4)))], r.uniform(.8, 1.2), .15, .2))
+    for a, k in ((4.5, .7), (13., 1.), (23.5, .8)): x = claps(r, 2.6) * np.exp(-T(2.6) / .8); put(folk, a, k * 2.2 * (x[::-1] if sore else x))
+    folk = cut(far(folk, 1.6, 'fair'), 160, 1500 if sore else 2600)
+    for a in np.arange(.8, d, 5.) : put(wheel_, a, .8 * squeal(r, 620 if sore else 700, 1.1) if sore else .25 * squeal(r, 700, .5)); put(wheel_, a + 2.3, .5 * creak(r, .5, 380, 300, 26))
+    for a in np.arange(.2, d, .42): put(lamps, a + r.uniform(0, .02), r.uniform(.3, .8) * ring(r, .03, 3400 if int(a / .42) % 3 else 2900, METAL, .003, 3))
+    hum = sum(a * np.sin(TAU * round(f * d) / d * t) for f, a in ((120, 1), (240, .7), (360, .4), (720, .12)))
+    if not sore:
+        for a, p in ((2.4, 340), (10.2, 420), (18.8, 300), (26.4, 460)): put(off, a, voice(r, [x for k in range(4) for x in (('a', 'e', p * (1.2 - .06 * k), p * (1.05 - .06 * k), .09), (0, 0, 0, 0, .05))], .8, .06, .2))
+        for a in (7.1, 21.6): put(off, a, .5 * play('glock', [(0, 89, .2, .6), (.1, 93, .2, .6), (.2, 96, .5, .6)], 1.2))
+    return loop(.34 * folk + (.035 if sore else .02) * hum + .1 * lamps + .3 * cut(far(wheel_, 1.3, 'fair'), 200, 2600) + .16 * cut(far(off, 1.5, 'fair'), 250, 3400) + .16 * cut(r.normal(0, 1, n), 60, 220) * (.6 + .4 * wander(r, n, 2)), d)
 def practice(d=20):
     r = rng('air', 'practice'); n = int((d + 2) * SR); x = .5 * cut(r.normal(0, 1, n), 60, 260) * 2.4 + .1 * cut(r.normal(0, 1, n), 800, 3000) * wander(r, n, 4); tick = np.zeros(n)
     for k in range(int(d + 2)):
@@ -520,7 +593,7 @@ def crickets(d=18):
             at += every * r.uniform(.96, 1.05)
         out += on * sing * loud
     return loop(far(out, .5), d)
-AIRS = {'air-gumwood': (gumwood, 22, -37), 'air-enamel': (heights, 24, -37), 'air-enamel3': (lambda d: heights(d, False), 24, -38), 'air-canals': (canals, 24, -37), 'air-canals3': (lambda d: canals(d, False), 24, -38), 'air-bridgeworks': (wharf, 26, -37), 'air-bridgeworks3': (lambda d: wharf(d, False), 26, -38), 'air-papilla': (meadow, 28, -37), 'air-papilla3': (lambda d: meadow(d, False), 28, -38), 'air-echo': (caverns, 30, -37), 'air-echo3': (lambda d: caverns(d, False), 30, -38), 'air-redline': (carriages, 28, -37), 'air-redline3': (lambda d: carriages(d, False), 28, -38), 'air-practice': (practice, 20, -41), 'air-rain': (rain, 21, -36), 'air-wind': (wind, 24, -37), 'air-birds': (birds, 29, -41), 'air-crickets': (crickets, 18, -46)}
+AIRS = {'air-gumwood': (gumwood, 22, -37), 'air-enamel': (heights, 24, -37), 'air-enamel3': (lambda d: heights(d, False), 24, -38), 'air-canals': (canals, 24, -37), 'air-canals3': (lambda d: canals(d, False), 24, -38), 'air-bridgeworks': (wharf, 26, -37), 'air-bridgeworks3': (lambda d: wharf(d, False), 26, -38), 'air-papilla': (meadow, 28, -37), 'air-papilla3': (lambda d: meadow(d, False), 28, -38), 'air-echo': (caverns, 30, -37), 'air-echo3': (lambda d: caverns(d, False), 30, -38), 'air-redline': (carriages, 28, -37), 'air-redline3': (lambda d: carriages(d, False), 28, -38), 'air-fair': (midway, 30, -37), 'air-fair3': (lambda d: midway(d, False), 30, -38), 'air-practice': (practice, 20, -41), 'air-rain': (rain, 21, -36), 'air-wind': (wind, 24, -37), 'air-birds': (birds, 29, -41), 'air-crickets': (crickets, 18, -46)}
 
 GAP, CLICK = .09, .05      # silence between effects; where the first file's click is, which tells the player what the browser's decoder adds
 def pack(name):
@@ -534,4 +607,4 @@ def pack(name):
         if p == name: [add(k, echo, effect(k, i)) for i in range(n)]
     return np.concatenate(parts), cues, round(CLICK + float(np.argmax(np.abs(click) > .25)) / SR, 5)
 def airs(name): f, d, lufs = AIRS[name]; x = f(d); x = x * 10 ** ((lufs - loud(x)) / 20); return np.concatenate([x[-int(.3 * SR):], x, x[:int(.3 * SR)]]), {'at': .3, 'seconds': d}
-PACKS = ('fx', 'fx-gumwood', 'fx-enamel', 'fx-canals', 'fx-bridgeworks', 'fx-papilla', 'fx-echo', 'fx-redline')
+PACKS = ('fx', 'fx-gumwood', 'fx-enamel', 'fx-canals', 'fx-bridgeworks', 'fx-papilla', 'fx-echo', 'fx-redline', 'fx-fair')

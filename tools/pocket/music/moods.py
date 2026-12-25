@@ -14,6 +14,7 @@ import bridges     # Bridgeworks' two
 import meadows     # Papilla Meadows' two
 import caverns     # Echo Caverns' two
 import trains      # the Red Line's two
+import fairground  # the Night Fair's two
 from songs import SONGS, PAGES
 from band import line, chords, voiced, near, rng
 
@@ -138,6 +139,18 @@ alone('redline', line('f4:.5 bb4:.5 c5:1.5 f5:.5! db5:1 | bb4:1.5 ab4:.5 gb4:1 b
 fights('redline2', 'Fm | Fm | Dbm/E | Dbm/E | Bbm/F | Bbm/F | Gb/F | C7sus4', k=3, who='harmonica', sings='tenor', lonely='f4:1.5 c5:.5 bb4:2 | ab4:3 r:1 | r:4 | r:2 ab4:1 e4:1 | f4:1.5 c5:.5 db5:2 | bb4:3 r:1 | r:4 | c4:3 r:1'); heals('redline2', BERTHS); stops('redline2', ('a', 0), ('d', -12), ('c', 0), CREW)
 alone('redline2', line('eb4:.5 ab4:.5 bb4:1.5 eb5:.5! c5:1 | ab4:2 c5:1 ab4:1 | f4:.5 ab4:.5 db5:1.5 f5:.5 eb5:1 | bb4:3 r:1 | c5:.5 eb5:.5 ab5:1.5! g5:.5 eb5:1 | f5:1.5 db5:.5 bb4:1 f4:1 | g4:1 bb4:1 db5:1 g4:1 | ab4:4', .66, 8), 'Ab | Fm | Db | Eb7 | Ab/C | Bbm7 | Eb7 | Ab', bpm=96)
 
+# ================================================================ the Night Fair
+STAND = ('violin', 'mandolin', 'pizz', 'calliope', 'musicbox'); LAMPS = ('glock', 'accordion', 'flute')
+def turned(id, calls, span):
+    """What goes backward until the first night's won (the bed of level 0: render.py), and forward after: the calliope with his five notes, and the bulbs."""
+    heals(id, LAMPS); pipes = ('calliope', -4, .35, .4, .4); lamps = (LAMPS[0], -11, .35, .6, .5); s = SONGS[id]
+    more(id, 'grow1', 'pipes', (*pipes, {'hi': 7500}), calls, calls); more(id, 'sore', 'pipesBack', (*pipes, {'hi': 7500, 'flip': True}), {q: fairground.retro(v, span) for q, v in calls.items()}, calls)
+    more(id, 'sore', 'lanternsBack', (*lamps, {'flip': True}), {q: s['parts'][q]['lanterns'] for q in s['parts']})
+fights('fair', 'F#m | F#m | Dm/F | Dm/F | Bm/F# | Bm/F# | G/F# | C#7sus4', k=4, who='musicbox', sings='calliope', lonely='c#5:3 e5:1 b4:2 | a4:1 e4:3 r:2 | r:6 | r:3 a4:2 f4:1 | c#5:3 e5:1 d5:2 | b4:4 r:2 | r:6 | c#4:4 r:2'); turned('fair', fairground.CALLS, 12); stops('fair', ('b', -12), ('d', -12), ('c', 0), STAND)
+alone('fair', line('a4:2 c#5:1 e5:2! d5:1 | c#5:2 b4:1 f#4:3 | f#4:1 a4:1 d5:1 f#5:2! e5:1 | e5:3 b4:2 r:1 | a4:2 c#5:1 e5:2! a5:1 | g5:2 e5:1 c#5:3 | d5:1 f#5:1 b4:1 g#4:2 b4:1 | a4:6', .66, 8, 6), 'A | F#m | D | E | A | A7 | Bm7 E7 | A', bpm=120, beats=6)
+fights('fair2', 'C#m | C#m | Am/C | Am/C | F#m/C# | F#m/C# | D/C# | G#7sus4', k=-1, who='musicbox', sings='calliope', lonely='g#4:2 b4:.5 f#4:1.5 | e4:.5 b3:2.5 r:1 | r:4 | r:2 e4:1 c4:1 | g#4:2 b4:.5 a4:1.5 | f#4:3 r:1 | r:4 | g#3:3 r:1'); turned('fair2', fairground.CALLS2, 8); stops('fair2', ('c', 0), ('d', -12), ('b', 0), STAND)
+alone('fair2', line('b4:1 e5:1.5! d#5:.5 b4:1 | c#5:1.5 b4:.5 g#4:2 | a4:.5 c#5:.5 e5:1.5! f#5:.5 e5:1 | d#5:2 b4:1 f#5:1 | g#5:1.5! f#5:.5 e5:1 b4:1 | c#5:1 e5:1 a5:1 e5:1 | c#5:1 a4:1 d#5:1 f#5:1 | e5:4', .66, 8), 'E | C#m | A | B | E | A | F#m7 B7 | E', bpm=96)
+
 # ================================================================ the practice
 TIMES = {t: [t, t + '2', t + '3'] for t in ('morning', 'evening', 'night')}
 for v in TIMES.values(): [colors(id) for id in v]
@@ -171,4 +184,4 @@ song('opening_desk', secs='a', bpm=80, key=0, room='hall', loud=-1, parts=lambda
 SONGS['opening']['modes'] = {k: 'opening_' + k for k in ('mail', 'ferry', 'door', 'desk')}
 
 # which songs take turns, by the name the game asks for. DAY: the practice's, which rest between songs and take in the radio's tunes
-CYCLES = {**TIMES, 'gumwood': ['gumwood', 'gumwood2'], 'enamel': ['enamel', 'enamel2'], 'canals': ['canals', 'canals2'], 'bridgeworks': ['bridgeworks', 'bridgeworks2'], 'papilla': ['papilla', 'papilla2'], 'echo': ['echo', 'echo2'], 'redline': ['redline', 'redline2']}; DAY = list(TIMES)
+CYCLES = {**TIMES, 'gumwood': ['gumwood', 'gumwood2'], 'enamel': ['enamel', 'enamel2'], 'canals': ['canals', 'canals2'], 'bridgeworks': ['bridgeworks', 'bridgeworks2'], 'papilla': ['papilla', 'papilla2'], 'echo': ['echo', 'echo2'], 'redline': ['redline', 'redline2'], 'fair': ['fair', 'fair2']}; DAY = list(TIMES)
