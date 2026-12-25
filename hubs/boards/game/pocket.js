@@ -1146,7 +1146,7 @@ return api;
 };
 });
 def("sound/files.js", function(module, require){
-module.exports = { up: false, base: 'https://smcmurry6-source.github.io/study-hubs-audio/hubs/boards/game/' };
+module.exports = { up: true, base: 'https://smcmurry6-source.github.io/study-hubs-audio/hubs/boards/game/' };
 });
 def("sound/player.js", function(module, require){
 'use strict';
