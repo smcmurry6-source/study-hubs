@@ -24,7 +24,7 @@ const H = {
   faecalis: { fall(s, f, ev, i) { if (f.x.up) return false; f.x.up = 1; f.hp = Math.round(f.max * f.n); f.dose = 0; say(ev, f, i, 'got up again', { hp: f.hp }); return true; } },
   fourthcanal: { hit: (s, f, d) => f.x.found ? d : d * f.n, played(s, f, ev, i) { if (!f.x.found && s.t.families.length > 1) { f.x.found = 1; say(ev, f, i, 'found it'); } if (f.x.found) f.loose = true; }, turn(s, f) { if (f.x.found) f.loose = true; } },
   lodger: { hit: (s, f, d, o) => f.x.shrugs && o.family === f.x.shrugs ? d * f.n : d, fall(s, f, ev, i, F, family) { if ((f.x.ups || 0) >= 2) return false; f.x.ups = (f.x.ups || 0) + 1; f.x.shrugs = family || null; f.hp = f.max = Math.round(f.max * .8); f.dose = 0; f.tartar += 4; say(ev, f, i, 'came back', { hp: f.hp, shrugs: f.x.shrugs }); return true; } },
-  screw: { after(s, f) { if (f.last && f.last.knock) s.next.draw -= f.n; } },
+  screw: { after(s, f, ev, i) { if (f.last && f.last.knock) { s.next.draw -= f.n; say(ev, f, i, 'knocked one loose'); } } },
   elastic: { move(s, f, m) { if (m.grow) m.hits += Math.floor(f.move / 2); } },
   dentures: { after(s, f, ev, i) { if (s.block) { grown(s, f, s.block); s.block = 0; say(ev, f, i, 'wears your Block', { tartar: f.tartar }); } } },
   bruxa: { move(s, f, m) { m.dmg += Math.floor(f.n * Math.max(0, s.turn - 1 - (f.x.calm || 0)) / (m.hits > 1 ? 2 : 1)); }, numbed(s, f, ev, i, F) { f.x.calm = (f.x.calm || 0) + 2; say(ev, f, i, 'calmer'); F.wound(s, f, 10, ev, { pierce: 1, true: 1, family: 'medicine' }); }, blocked(s, f, ev, i, F, b) { F.wound(s, f, b, ev, { pierce: 1, true: 1, family: 'prevention' }); } },

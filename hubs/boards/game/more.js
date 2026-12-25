@@ -61,7 +61,7 @@ module.exports = { print, CSS };
 def("ui/notice.js", function(module, require){
 'use strict';
 const { ROOM } = require("world/plan.js"), T = require("rules/talk.js"), { first } = require("rules/memory.js");
-const WRAPS = { gumwood: { name: 'Something striped in the fence', word: 'kept', at: [57, 30, 1], needs: 'told1' }, enamel: { name: 'Something striped on a crystal', word: 'your', at: [101, 15, 1], needs: 'dot1' }, canals: { name: 'Something striped on a mooring pole', word: 'see', at: [118, 26, 1], needs: 'juno1' } };
+const WRAPS = { gumwood: { name: 'Something striped in the fence', word: 'kept', at: [57, 30, 1], needs: 'told1' }, enamel: { name: 'Something striped on a crystal', word: 'your', at: [101, 15, 1], needs: 'dot1' }, canals: { name: 'Something striped on a mooring pole', word: 'see', at: [118, 26, 1], needs: 'juno1' }, bridgeworks: { name: 'Something striped between the rails', word: 'seat', at: [112, 5, 1], needs: 'gus1' } };
 module.exports = function notice(g) {
 const { page, save, sound } = g, box = page.$('hots'), W = () => g.world(); let list = [], n = 0, up = 0;
 const spot = (o, more = 0) => o.room ? (([x, y]) => ({ x, y }))(W().onPage([ROOM[o.room].x + o.at[0], o.at[1] + more, ROOM[o.room].z + o.at[2]])) : W().at(o.at[0], o.at[1] + more, o.at[2]).page;
@@ -128,6 +128,9 @@ gremlin: ['I put your money back. Count it. There’s more. Don’t ask.', 'This
 wisp: ['Is it all right if I sit here? I won’t touch anything. I won’t touch ANYTHING.', 'It isn’t that I’m cross. It’s that everything’s so loud. It’s quieter on your shoulder.', 'If something hits you I’ll zap it. I don’t mean to. It’s more of a sneeze.', 'You held my hand today, and nothing happened. I’ve told everyone nothing happened.'],
 faecalis: ['I’m resting my eyes. It’s a professional sort of resting.', 'People step over me. You stopped. I nearly got up.', 'If you go down, stay down a second. Then get up. Nobody ever expects the getting up.', 'I got up early today. There’s a whole other half to it.'],
 raft: ['There are four of us. We’ve voted, and we like you, three to one. He’ll come round.', 'We’re not lost. We’re between two places we’ve been.', 'We used to all row different ways. Then you came, and we had somewhere to go.', 'He’s come round.'],
+screw: ['I’ve come loose from everything I ever held up. You’re still here, though.', 'I like a job where somebody checks on you. Even just a quarter turn.', 'If I rattle, it’s not nerves. It’s joy. They sound the same.', 'I’ve been thinking I might stay put. Not tight. Just put.'],
+overbite: ['Everyone theeth the teeth and thinkth I’m going to bite. I moathtly get cold gumth.', 'I can hold a whole umbrella in here. Athk me when it rainth.', 'When thomething big’th coming, get behind me. There’th plenty of me in front.', 'You thtopped looking at my teeth. You look at my fathe now.'],
+elastic: ['I used to hold a wire to a tooth. All day. We never spoke.', 'If I seem far away, give me a second. I’ll come back all at once.', 'I’ve been stretched for so long I forgot I had a size. This is it! Look!', 'You can go as far as you like tomorrow. I’ll reach.'],
 };
 const EVERYONE = ['It’s warm here. Can we stay a minute?', 'Thanks for bringing me along.', 'I can see a long way from up there.', 'Same time tomorrow?'];
 module.exports = { PALS, EVERYONE };
@@ -217,10 +220,11 @@ nights: { what: 'learn', n: 3, pay: 80, text: 'Clear 3 nights.', of: 'wins', say
 });
 def("data/story.js", function(module, require){
 'use strict';
-const PATIENTS = require("data/patients.js"), M = 'marlo', D = 'dot', J = 'juno', YOU = 'you';
+const PATIENTS = require("data/patients.js"), M = 'marlo', D = 'dot', J = 'juno', G = 'gus', YOU = 'you';
 const FACES = { calm: [0, 1], worried: [2, 3], counting: [4, 1], glad: [5, 1], laughing: [6, 6], away: [7, 7] };
 const DOT = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const JUNO = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
+const GUS = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const STORY = {
 gumwood: { ...PATIENTS.gumwood, nights: [
 { before: [
@@ -347,6 +351,49 @@ canals: { ...PATIENTS.canals, faces: JUNO, nights: [
 [null, 'lost', 'Somebody has been down here before him.'],
 ] },
 ] },
+bridgeworks: { ...PATIENTS.bridgeworks, faces: GUS, nights: [
+{ before: [
+[G, 'short', 'I’m not tired. I slept eight hours. Four clocks will tell you.', 'funny'],
+[YOU, 'calm', 'And how do you feel when you wake up?'],
+[G, 'sorry', 'Like somebody’s been winding my jaw.', 'sad'],
+[G, 'pointing', 'And this was in my toast. It’s gold. It isn’t off a clock. I checked them all.'],
+[YOU, 'calm', 'That’s your crown. Let’s find out what shook it loose.'],
+[G, 'away', 'I do hear something at night. I thought it was the clocks.', 'uneasy'],
+], after: [
+[YOU, 'calm', 'It isn’t the clocks. You grind your teeth in your sleep. They’re worn flat.'],
+[G, 'lost', 'All night? With my own teeth? I’d charge somebody for that.', 'funny'],
+[YOU, 'calm', 'The crown’s all right. It’s clean, and it’s back on.'],
+[null, 'calm', 'Timmy found a note down there, pinned to a tooth. It’s forty years old, and very tidy.', 'uneasy'],
+[null, 'lost', '“Third screw along is loose. Good company, though.” It’s signed A.L. There’s a tiny S. beside it.'],
+] },
+{ before: [
+[G, 'glad', 'The crown’s holding. I had toast twice.'],
+[G, 'pointing', 'There’s a gap behind it, though. I’ve lost peas in there.', 'funny'],
+[YOU, 'calm', 'We can build a bridge across. It holds on to the tooth at each side.'],
+[G, 'calm', 'I mended a bridge once. It had a cuckoo.'],
+[G, 'away', 'I dreamed I was winding something all night, and it wouldn’t stay wound.', 'sad'],
+], after: [
+[YOU, 'calm', 'That’s a temporary one, while the real one’s being made. Go easy on it.'],
+[G, 'laughing', 'Under construction! At my age!', 'funny'],
+[null, 'calm', 'Timmy found more notes. There’s one on every tower.'],
+[null, 'calm', '“Tea with the Elastic. It stayed till four.” “The Dentures let me win.”'],
+[null, 'lost', 'All A.L., and all with the tiny S. Whoever it was made friends down there too.', 'uneasy'],
+] },
+{ before: [
+[G, 'sorry', 'I stayed up to hear myself do it. I fell asleep and missed it.', 'funny'],
+[YOU, 'calm', 'Somebody’s grinding away at the very end of the wharf. She isn’t cross. She’s asleep.'],
+[G, 'calm', 'Then go gently. You never get anywhere by hitting a clock.'],
+[YOU, 'calm', 'What do you do?'],
+[G, 'away', 'Hold it still a while. Keep it company. It’s mostly that.', 'sad'],
+], after: [
+[YOU, 'calm', 'Your bridge is in. And this is a night guard. You may still grind, but it’ll wear down instead of you.'],
+[G, 'glad', 'I slept. I woke up, and I’d SLEPT.'],
+[null, 'calm', 'Timmy sat with her until she stopped. There was one more note, by her pillow.'],
+[null, 'lost', '“Sleeps badly. We hum to her, and it helps. A.L.” And the tiny S.', 'uneasy'],
+[G, 'lost', 'I know that writing. It’s on the label of a clock at my place.'],
+[G, 'away', 'It came in to be mended eleven years ago. Nobody came back for it. I wind it anyway.', 'sad'],
+] },
+] },
 };
 module.exports = { STORY, FACES };
 });
@@ -445,6 +492,11 @@ faecalis: { ref: 'EN-95', text: 'When a root canal treatment fails, it’s most 
 raft: { ref: 'EN-94', text: 'Once the pulp has died, bacteria settle in the canals. A root canal treatment brings their number down and keeps more out.' },
 fourthcanal: { ref: 'EN-68', text: 'Upper first molars often hide a second canal in one root, the mesiobuccal. Scans found it in about two out of three.' },
 lodger: { ref: 'EN-91', text: 'A tooth that still isn’t well after a root canal needn’t be lost. Cleaning the canals again is one of the choices.' },
+screw: { ref: 'IMP-20', text: 'A crown can be screwed on to an implant, so it can come off again for repairs. The usual trouble is the screw working loose.' },
+overbite: { ref: 'MAL-7', text: 'Overbite is how far the top front teeth overlap the bottom ones, up and down. Front to back is overjet.' },
+elastic: { ref: 'OAP-1', text: 'In braces it’s the wire that moves the teeth. Small elastics often tie it to the brackets.' },
+dentures: { ref: 'RPD-24', text: 'A partial denture is brushed every day, and spends the night in water so it won’t dry out and warp. Never hot water.' },
+bruxa: { ref: 'CAR-13', text: 'Teeth that rub on teeth wear down. That’s attrition, and it needs no bacteria at all.' },
 };
 const WORDS = [['echo', 'come'], ['papilla', 'and'], ['canals', 'see'], ['redline', 'me'], ['fair', 'I'], ['gumwood', 'kept'], ['enamel', 'your'], ['bridgeworks', 'seat']];
 module.exports = { TRUE, WORDS };

@@ -392,6 +392,22 @@
   ["letter", "old:beat:fourthcanal", "Nobody had ever found me before. I’d got very good at it. I’ve put a light on, now. Yours, the fourth one."],
   ["radio", "did:troll:rest", "A troll has asked for airtime. He says a dentist sat through all nine verses. I have heard of courage. I had not heard of that."],
   ["radio", "wrap:gumwood wrap:enamel wrap:canals", "Three wrappers now. “Kept.” “Your.” “See.” I know how every film ends, and I don’t know how this one does. It’s wonderful. I hate it."],
+  ["gus", "gus3", "I woke up this morning. I’ve been waking up for years, but this time I was there for it."],
+  ["gus", "gus1", "I sang your clock a hymn. Two verses. It’s still ten past four, but it’s thinking."],
+  ["gus", "gus2", "I said sorry to your clock. I don’t know what for. It seemed like the kind of clock you’d say it to."],
+  ["gus", "old:gus3", "I still grind. The guard’s got a groove in it now, and I haven’t. That’s good engineering, that is."],
+  ["gus", "wrap:bridgeworks", "“Seat,” it says, on a candy wrapper. I turned it over, in case there was a chair."],
+  ["pip", "gus2", "Rosa’s got TWO bowls in her bag. I asked who the other one’s for. She said “soup.”"],
+  ["pip", "did:diver:swap", "You got him back! He’s been in the SEA. That’s two for shark now, and only one for dentist."],
+  ["juno", "gus3", "Gus fell asleep on the crossing. Not a sound out of him. I turned the engine down so as not to spoil it."],
+  ["dot", "gus3", "Gus is having the seeded loaf again. He used to say it fought back."],
+  ["rosa", "did:hopeful4:tip", "I’ve had a time sheet in from a germ. You’ve signed it. It says “hours: all of them.”"],
+  ["marlo", "told3 gus3", "Gus set my lamp to turn on the minute. The ships don’t know what to do with themselves."],
+  ["quill", "did:polisher:polish", "A crown that size, and nobody to wear it? I know how this ends. It’s a very big king, and he did it."],
+  ["germ", "beat:bruxa", "You’re the one who sat with her! We’ve all been able to sleep. It’s horrible. It’s so quiet."],
+  ["germ", "did:box4:bargain", "The box went abroad. It’s back. It says they wanted a password there too."],
+  ["letter", "old:beat:dentures", "We have been put in a glass by a window, and we can see the harbor. We chatter less. There is more to look at."],
+  ["radio", "gus3", "And the time is now. Gus tells me I may say so with confidence. He slept through my entire show, and asked me to thank whoever did it."],
   ["rosa", "away", "There you are. Your mug’s on its hook. I turned it so the handle faces you."],
   ["marlo", "told1 away", "“Timmy, back soon.” I wrote that every morning. This morning I got to cross it out."],
   ["floss", "away", "Floss has been sleeping on your coat. There is some coat left."],
@@ -405,6 +421,8 @@
    ["Mine shuts, never having opened", "The wheel over Enamel Heights has stopped. Nobody had been working there, and all of them have been sent home.", "won dot3 at:enamel"],
    ["Water clear in the Canals", "Timmy surfaced before midnight, damp and pleased. Residents can see the bottom, and would like it known that not all of that is theirs.", "won at:canals"],
    ["Ferry leaves on time", "Passengers were not ready for it. Captain Juno was seen to yawn, once, for pleasure.", "won juno3 at:canals"],
+   ["Bridgeworks holds", "Timmy walked the whole wharf last night and nothing fell off it. Engineers are asking what was different.", "won at:bridgeworks"],
+   ["Clockmaker rested", "Gus was seen before nine, awake, on purpose. He set the harbor clock right and told it a joke. It’s still running.", "won gus3 at:bridgeworks"],
    ["Quiet night, thanks to someone", "Nothing was heard from below after midnight except, some say, sweeping. The practice had no comment. It had tea.", "won"],
    ["Gums “feeling much more like gums”", "A patient spoke to this paper on the way home. We asked for more detail. They smiled, which we suppose is the detail.", "won"],
    ["Second time does it", "The same pocket, the same Timmy, a different morning. Asked for the secret, he held up his lunchbox.", "won again"],
@@ -473,7 +491,9 @@
    ["WANTED: miners. No, sorry. WANTED: whoever has been doing it.", "dot2"],
    ["BRUSHES, all sizes, slightly built into a fence.", "told2"],
    ["SMALL BOAT, striped, found adrift with nobody in it. Not for sale. It won’t hold still.", "juno1"],
-   ["SINGING, loud, under the bridge most nights. Complaints to the troll. He’ll sing them.", "did:troll:rest"]
+   ["SINGING, loud, under the bridge most nights. Complaints to the troll. He’ll sing them.", "did:troll:rest"],
+   ["SCREWS, assorted, found loose. Will the owner please say where, before we lean on it.", "gus1"],
+   ["CROWN, gold, extremely large, nearly clean. Enquiries from extremely large people only.", "did:polisher:polish"]
   ],
   "fixed": ["We said the clock at the dental practice was wrong. It was right, twice.", "We said the ferry sank. It was docking. Captain Juno has been to see us about it.", "A picture of a molar was printed upside down. The molar has been very good about it.", "We said the moon was full. It had only eaten well.", "The answers to last week’s crossword were wrong. The crossword was right.", "We wrote “public hearing.” It was a public herring. It has been put back.", "We called Marlo’s lighthouse “tall.” It is two hundred and eleven steps.", "Yesterday’s paper said “today.” We regret this every day."],
   "radio": [
@@ -1047,6 +1067,154 @@
     ],
     "needs": "juno3",
     "says": ["A neat little arrow. A.L., it says. And then a very small S., in somebody else’s hand.", "The S. is lower down. Whoever it was couldn’t reach.", "It isn’t new. There’s moss in the L."]
+   }
+  ],
+  "bridgeworks": [
+   {
+    "id": "bigcrown",
+    "name": "A gold crown the size of a church",
+    "at": [
+     98,
+     60,
+     0.35
+    ],
+    "says": [
+     "It was made for somebody too big, they say. He was measured, and then he went off to grow into it.",
+     "“He’s coming back for it,” everyone says, and looks at the sea. It’s nowhere near the sea.",
+     "There are lights on in it. Somebody’s living in there till the king comes. Rent’s very reasonable.",
+     ["It’s got a shape inside, like anything that’s made to fit. It would sit on that hill just right.", "gus2"]
+    ]
+   },
+   {
+    "id": "stump",
+    "name": "A hill with one lit window",
+    "at": [
+     -74,
+     40,
+     0.35
+    ],
+    "says": [
+     "It’s a funny shape for a hill. It’s flat on top, and somebody’s smoothed the sides.",
+     "Trees do well up there. They’ve got something to hold on to.",
+     ["The one lit window’s for whoever’s up late. It’s always the same somebody.", "gus1"]
+    ]
+   },
+   {
+    "id": "clock",
+    "name": "The clock tower",
+    "at": [
+     -76,
+     100,
+     0.8
+    ],
+    "says": [
+     "It’s right. It’s so right that people have stopped looking at it.",
+     ["Gus does this one on Tuesdays. There’s a cushion up there, and a flask.", "gus1"],
+     "It has a tooth on top instead of a cockerel. It turns to face whoever’s late."
+    ]
+   },
+   {
+    "id": "hook",
+    "name": "The crane",
+    "at": [
+     -110,
+     62,
+     0.8
+    ],
+    "says": ["It’s been lowering that crown since spring. Nobody wants to be the one who says “there.”", "Up a bit. Left a bit. That’s the whole job, and it’s taken years to learn."]
+   },
+   {
+    "id": "braces",
+    "name": "The teeth under the wharf",
+    "at": [
+     -56,
+     -26,
+     1
+    ],
+    "says": ["They hold the whole place up. They used to be crooked. You can’t rush a wharf.", "One wire runs through all of them. If you put your ear to it you can hear the far end having lunch."]
+   },
+   {
+    "id": "tires",
+    "name": "A tire",
+    "at": [
+     -20,
+     -21,
+     1
+    ],
+    "says": ["It’s an elastic from something enormous. It says SMALL on it.", "So the boats don’t bump. The boats say they don’t need it. The boats are fibbing."]
+   },
+   {
+    "id": "gauge",
+    "name": "A gauge, in the red",
+    "at": [
+     -82,
+     41,
+     1
+    ],
+    "says": [
+     "The needle’s past TIGHT and nearly at SING.",
+     "There’s an arrow under it, to wherever the trouble is. It’s pointing at the gauge.",
+     ["It’s come down a bit. It’s on HUM.", "gus1"]
+    ]
+   },
+   {
+    "id": "bollard",
+    "name": "A bollard shaped like a crown",
+    "at": [
+     146,
+     2,
+     1
+    ],
+    "says": ["For tying boats to. It’s the only crown in town that fits what it’s on.", "Somebody’s been sitting on it. It’s warm. It’s very shiny in the middle."]
+   },
+   {
+    "id": "pontic",
+    "name": "The bridge",
+    "at": [
+     42,
+     49,
+     0.8
+    ],
+    "says": ["Three crowns, joined up. The middle one doesn’t touch the ground. It’s carried by its friends.", "Everyone walks a bit slower over the middle one. It likes that."]
+   },
+   {
+    "id": "tug",
+    "name": "The tugboat",
+    "at": [
+     -136,
+     -9,
+     0.8
+    ],
+    "says": ["It’s called PULL. Its brother’s called WIGGLE FIRST.", "It toots at every single gull. It knows them all by name, and they’re all called Steve."]
+   },
+   {
+    "id": "sunken",
+    "name": "Gold, down in the water",
+    "at": [
+     34,
+     -39,
+     1
+    ],
+    "says": [
+     "Dropped ones. Every fish in this harbor’s had work done.",
+     ["Something down there’s wearing one. It bows.", "gus2"]
+    ]
+   },
+   {
+    "id": "note",
+    "name": "A small tidy note",
+    "at": [
+     4,
+     -38,
+     1
+    ],
+    "needs": "gus1",
+    "says": [
+     "“This one’s settling in nicely.” A.L. It’s about the tooth it’s pinned to. It did settle in.",
+     "A very small S. is next to it. And under that, smaller still, somebody’s drawn the tooth.",
+     ["“Back Thursday. Biscuits in the usual place.” There’s a crumb. It’s forty years old. Timmy leaves it.", "gus2"],
+     ["Every note’s at the height a grown-up would pin it. Every S. is as high as somebody very small can reach.", "gus3"]
+    ]
    }
   ]
  }

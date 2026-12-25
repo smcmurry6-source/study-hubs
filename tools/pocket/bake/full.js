@@ -22,11 +22,14 @@ own('mutans','mutans',.8,132,108,64,98);own('lacto','lacto',.8,124,122,60,112);o
 const baby=(name,file,size,o={})=>own(name,file,size,60,50,30,42,{yaw:-.5,neps:.5,aos:.25,...o});baby('trepling','trep',.34);baby('fusling','fuso',.34);baby('pebble','calculus',.26);baby('kinglet','germ',0,{def:'#define KING\n#define BABY'});baby('tanling','tanny',.34);
 own('wisp','wisp',.86,136,120,74,108);own('faecalis','faecalis',.86,150,104,64,94);own('rafter','rafter',.62,104,78,54,64);own('fourthcanal','fourthcanal',0,190,136,100,118,{neps:.7});own('lodger','lodger',0,218,156,116,134,{neps:.7,aos:.7});
 baby('wispling','wisp',.32);baby('faecling','faecalis',.34);baby('rowling','rafter',.36);baby('canalling','fourthcanal',.27);baby('lodgling','lodger',.26);
+/* Bridgeworks' */
+own('screw','screw',.84,132,112,66,102);own('overbite','overbite',.82,150,112,74,102);own('elastic','elastic',.84,150,130,76,120);own('dentures','dentures',0,214,150,108,132,{neps:.7,aos:.7});own('bruxa','bruxa',0,220,160,112,142,{neps:.7,aos:.7});
+baby('screwling','screw',.33);baby('bitling','overbite',.31);baby('elastling','elastic',.31);baby('dentling','dentures',.25);baby('bruxling','bruxa',.25);
 baby('mutling','mutans',.32);baby('lactling','lacto',.3);baby('gremling','gremlin',.34);baby('chalkling','whitespot',.24);baby('cavling','cavity',.22);
 /* who comes along with Timmy, one a small germ (a new region adds its three), and what each kit puts on his head: they turn and tip with him, so they're seen from where he is */
 const pal=(name,file,def)=>{J[name]={name,src:['eyes.glsl',file+'.glsl',...(file==='germ'?[]:['size.glsl'])],def,w:48,h:44,ox:24,oy:36,yaw:-.5,pitch:.2,neps:.4,aos:.2,frames:F[name]}};
 pal('palG','germ','#define BABY\n#define BABYK .185');pal('palT','trep','#define SIZE .25');pal('palF','fuso','#define SIZE .25');pal('palM','mutans','#define SIZE .25');pal('palL','lacto','#define SIZE .23');pal('palR','gremlin','#define SIZE .25');
-pal('palW','wisp','#define SIZE .24');pal('palE','faecalis','#define SIZE .26');pal('palO','rafter','#define SIZE .27');
+pal('palW','wisp','#define SIZE .24');pal('palE','faecalis','#define SIZE .26');pal('palO','rafter','#define SIZE .27');pal('palS','screw','#define SIZE .24');pal('palB','overbite','#define SIZE .23');pal('palK','elastic','#define SIZE .22');
 J.hats={name:'hats',src:['hats.glsl'],w:52,h:44,ox:26,oy:32,yaw:-.5,pitch:.2,neps:.5,aos:.35,frames:F.hats};
 J.pool={name:'pool',src:['raft.glsl'],def:'#define POOL',w:270,h:80,ox:135,oy:26,yaw:0,pitch:.2,near:260,frames:F.raft};
 J.raft={name:'raft',src:['raft.glsl'],w:240,h:150,ox:110,oy:128,yaw:0,pitch:.2,near:260,frames:F.raft};
@@ -45,7 +48,16 @@ J.cgarland={...J.garland,name:'cgarland',src:['canals.glsl'],def:'#define GARLAN
 for(let i=0;i<4;i++)J['cvillage'+i]=ca('cvillage'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
 for(const [i,k,w,h,ox,oy,yaw] of[[27,'rowers',140,74,70,60,.25],[28,'hopeful3',96,84,54,72,.3],[29,'box3',112,76,56,60,.3],[30,'troll',124,108,66,94,.3],[31,'swan',124,100,62,84,.35]])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w,h,ox,oy,yaw,pitch:.2,frames:F.quiet};
 for(const [i,k] of[[32,'canA'],[33,'canB']])J[k]={...J.gumA,name:k,def:'#define WHO '+i};
+/* Bridgeworks' own layers (bridgeworks.glsl), and what runs along its cable */
+const br=(name,def,o)=>({...e(name,def,o),src:['bridgeworks.glsl']});
+J.bground=br('bground','GROUND',{w:760,h:200,ox:380,oy:76});J.bfar=br('bfar','FAR',{w:640,h:220,ox:320,oy:200,pitch:.08,near:420,z0:-260,z1:80});J.bceil=br('bceil','CEIL',{w:700,h:158,ox:350,oy:44,pitch:-.12});J.bfore=br('bfore','FORE',{w:760,h:130,ox:380,oy:90,pitch:.1});
+J.bgarland={...J.garland,name:'bgarland',src:['bridgeworks.glsl'],def:'#define GARLAND',h:48};J.bmappic={...J.mappic,name:'bmappic',src:['bridgeworks.glsl'],def:'#define MAP',oy:50};
+for(let i=0;i<4;i++)J['bvillage'+i]=br('bvillage'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
+J.cablecar={name:'cablecar',src:['bridgeworks.glsl'],def:'#define CAR',w:52,h:64,ox:26,oy:10,yaw:.3,pitch:.12,frames:F.raft};
+for(const [i,k,w,h,ox,oy,yaw] of[[34,'seesaw',136,92,68,82,.25],[35,'hopeful4',96,90,52,78,.3],[36,'box4',92,116,46,98,.3],[37,'diver',112,94,62,82,.3],[38,'polisher',128,98,46,86,.2]])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w,h,ox,oy,yaw,pitch:.2,frames:F.quiet};
+for(const [i,k] of[[39,'briA'],[40,'briB']])J[k]={...J.gumA,name:k,def:'#define WHO '+i};
 J.captain={name:'captain',src:['cast.glsl'],def:'#define WHO 2',w:88,h:92,ox:44,oy:52,yaw:-.28,pitch:.08,frames:F.captain};
+J.gus={...J.captain,name:'gus',def:'#define WHO 3',frames:F.gus};
 J.gondola={name:'gondola',src:['canals.glsl'],def:'#define GONDOLA',w:130,h:60,ox:65,oy:44,yaw:.2,pitch:.2,frames:F.raft};
 J.crew={name:'crew',src:['canals.glsl'],def:'#define BOAT',w:240,h:80,ox:120,oy:40,yaw:0,pitch:.2,near:260,frames:F.raft};J.crewb={name:'crewb',src:['canals.glsl'],def:'#define BOAT\n#define BACK',w:240,h:150,ox:120,oy:126,yaw:0,pitch:.2,near:260,frames:F.raft};
 for(const k of['op','wait','steri','xray','pharm','opL','waitL','steriL','xrayL','pharmL','surg','libr','hygi','opr2','dlab','kidr','brkr','terr','gard','plot','wreck'])J[k]=t3[k];

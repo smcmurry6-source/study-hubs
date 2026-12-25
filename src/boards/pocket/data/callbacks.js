@@ -128,6 +128,23 @@ module.exports = [
   ['letter', 'old:beat:fourthcanal', 'Nobody had ever found me before. I’d got very good at it. I’ve put a light on, now. Yours, the fourth one.'],
   ['radio', 'did:troll:rest', 'A troll has asked for airtime. He says a dentist sat through all nine verses. I have heard of courage. I had not heard of that.'],
   ['radio', 'wrap:gumwood wrap:enamel wrap:canals', 'Three wrappers now. “Kept.” “Your.” “See.” I know how every film ends, and I don’t know how this one does. It’s wonderful. I hate it.'],
+  /* ---------- the Bridgeworks, and Gus ---------- */
+  ['gus', 'gus3', 'I woke up this morning. I’ve been waking up for years, but this time I was there for it.'],
+  ['gus', 'gus1', 'I sang your clock a hymn. Two verses. It’s still ten past four, but it’s thinking.'],
+  ['gus', 'gus2', 'I said sorry to your clock. I don’t know what for. It seemed like the kind of clock you’d say it to.'],
+  ['gus', 'old:gus3', 'I still grind. The guard’s got a groove in it now, and I haven’t. That’s good engineering, that is.'],
+  ['gus', 'wrap:bridgeworks', '“Seat,” it says, on a candy wrapper. I turned it over, in case there was a chair.'],
+  ['pip', 'gus2', 'Rosa’s got TWO bowls in her bag. I asked who the other one’s for. She said “soup.”'],
+  ['pip', 'did:diver:swap', 'You got him back! He’s been in the SEA. That’s two for shark now, and only one for dentist.'],
+  ['juno', 'gus3', 'Gus fell asleep on the crossing. Not a sound out of him. I turned the engine down so as not to spoil it.'],
+  ['dot', 'gus3', 'Gus is having the seeded loaf again. He used to say it fought back.'],
+  ['rosa', 'did:hopeful4:tip', 'I’ve had a time sheet in from a germ. You’ve signed it. It says “hours: all of them.”'],
+  ['marlo', 'told3 gus3', 'Gus set my lamp to turn on the minute. The ships don’t know what to do with themselves.'],
+  ['quill', 'did:polisher:polish', 'A crown that size, and nobody to wear it? I know how this ends. It’s a very big king, and he did it.'],
+  ['germ', 'beat:bruxa', 'You’re the one who sat with her! We’ve all been able to sleep. It’s horrible. It’s so quiet.'],
+  ['germ', 'did:box4:bargain', 'The box went abroad. It’s back. It says they wanted a password there too.'],
+  ['letter', 'old:beat:dentures', 'We have been put in a glass by a window, and we can see the harbor. We chatter less. There is more to look at.'],
+  ['radio', 'gus3', 'And the time is now. Gus tells me I may say so with confidence. He slept through my entire show, and asked me to thank whoever did it.'],
 
   /* ---------- you were gone a while. Nobody minds ---------- */
   ['rosa', 'away', 'There you are. Your mug’s on its hook. I turned it so the handle faces you.'],

@@ -3,6 +3,9 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-25 · DP-13, Bridgeworks.** The fourth region: a harbor town of gold crowns and iron at sunset, with braces for rails and cable cars overhead. Five germs (the Loose Screw, the Overbite, the Elastic, the Dentures and Bruxa, who grinds in her sleep), five people to meet, cable cars that swap two stops on the map and are ridden in
+the world, Gus's three nights, and how it heals. A region's looks moved into its own script first, which gave the first script 5 KB back. Its songs, sounds and film are DP-13b.
+
 **2026-12-24 · DP-12b, the Canals sound like themselves, and the end of Act 1.** Two songs (a tango on a bandoneon in C minor that Juno whistles in the middle of; a boat song in six that a fight turns into a tarantella), each with its fight, its modes and the four beds it grows through; five germs' voices,
 water under a bridge, an oar, a bell a long way off, and sounds of their own for the side canal, for a hidden germ being found and for one getting up again. After Juno's third night a film of 13 beats: the five leave in one boat, Juno lies down, Timmy's headlamp finds the arrow and A.L., Rosa doesn't answer,
 and somebody whistles five notes across the harbor. No region borrows Gumwood's music now.
