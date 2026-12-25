@@ -3,6 +3,9 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-25 · DP-16b, The Red Line sounds like itself.** Two songs (the night train in B flat minor, brushes that never stop, a bass that goes lub-dub and a harmonica two carriages along; the sleeping car in A flat, a tenor saxophone over a slow swing and a heartbeat), each with its fight, its modes and the four beds it grows through; six germs' voices, wheels over joints, the train braking, whistling and leaving on the dub.
+After Nell's third night a film of 10 beats, 50 seconds: The Storm stopped in a siding, a bell rung for a stop that isn't on the map, a swept platform with nobody on it, music up the hill, the stop back on the map in crayon, and the board of wrappers with one gap left.
+
 **2026-12-25 · DP-16, The Red Line.** The seventh region, and Act 3 begins: a night train through the bloodstream that never stops moving, with a station every third turn (Heart Central, Liver Junction, Kidney Falls) that gives you 1 more energy and makes each germ hit 1 harder. Five germs (Platelets; Mix-up; Highs and Lows; The Gauge, whose needle climbs when you hit too hard; and The Storm, a runaway engine with three cars),
 five passengers, Nell's three nights, a stop scratched off the map that somebody keeps ringing for, and how the line heals. The last five color ramps are used. Its songs, sounds and film are DP-16b.
 

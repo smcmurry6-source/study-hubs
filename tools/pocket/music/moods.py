@@ -13,6 +13,7 @@ import canals      # the Canals' two
 import bridges     # Bridgeworks' two
 import meadows     # Papilla Meadows' two
 import caverns     # Echo Caverns' two
+import trains      # the Red Line's two
 from songs import SONGS, PAGES
 from band import line, chords, voiced, near, rng
 
@@ -130,6 +131,13 @@ alone('echo', line('bb4:.5 eb5:.5 f5:1.5 bb5:.5! gb5:1 | f5:2 db5:1 ab4:1 | cb5:
 fights('echo2', 'Am | Am | Fm/Ab | Fm/Ab | Dm/A | Dm/A | Bb/A | E7sus4', k=-5, who='oohs', sings='ahhs', lonely='a4:1.5 e5:.5 d5:2 | c5:3 r:1 | r:4 | r:2 c5:1 ab4:1 | a4:1.5 e5:.5 f5:2 | d5:3 r:1 | r:4 | e4:3 r:1'); heals('echo2', NAVE); stops('echo2', ('c', 0), ('d', -12), ('a', 0), VAULT)
 alone('echo2', line('e4:.5 a4:.5 b4:1.5 e5:.5! c5:1 | c5:1.5 b4:.5 g4:1 c5:1 | a4:.5 c5:.5 f5:1.5 a5:.5 g5:1 | e5:2 c5:1 g4:1 | e4:.5 a4:.5 b4:1.5 e5:.5! c5:1 | f5:1.5 e5:.5 d5:1 a4:1 | d5:1 f5:1 e5:1 d5:1 | c5:4', .66, 8), 'Am | C/G | F | C | Am | Dm7 | Dm7 G7 | C')
 
+# ================================================================ the Red Line
+CREW = ('harmonica', 'guitar', 'bass', 'tenor', 'vibes'); BERTHS = ('dulcimer', 'horn', 'clarinet')      # more of the passengers have got something out of a suitcase
+fights('redline', 'Bbm | Bbm | Gbm/A | Gbm/A | Ebm/Bb | Ebm/Bb | B/Bb | F7sus4', k=-4, who='harmonica', sings='tenor', lonely='bb4:1.5 f5:.5 eb5:2 | db5:3 r:1 | r:4 | r:2 db5:1 a4:1 | bb4:1.5 f5:.5 gb5:2 | eb5:3 r:1 | r:4 | f4:3 r:1'); heals('redline', BERTHS); stops('redline', ('b', 0), ('d', -12), ('c', 0), CREW)
+alone('redline', line('f4:.5 bb4:.5 c5:1.5 f5:.5! db5:1 | bb4:1.5 ab4:.5 gb4:1 bb4:1 | f4:.5 ab4:.5 db5:1.5 f5:.5 eb5:1 | c5:2 ab4:1 c5:1 | f4:.5 bb4:.5 c5:1.5 f5:.5! db5:1 | gb5:1.5 f5:.5 db5:1 bb4:1 | eb5:1 db5:1 c5:1 eb5:1 | db5:4', .66, 8), 'Bbm | Gb | Db | Ab | Bbm | Gb | Ebm7 Ab7 | Db')
+fights('redline2', 'Fm | Fm | Dbm/E | Dbm/E | Bbm/F | Bbm/F | Gb/F | C7sus4', k=3, who='harmonica', sings='tenor', lonely='f4:1.5 c5:.5 bb4:2 | ab4:3 r:1 | r:4 | r:2 ab4:1 e4:1 | f4:1.5 c5:.5 db5:2 | bb4:3 r:1 | r:4 | c4:3 r:1'); heals('redline2', BERTHS); stops('redline2', ('a', 0), ('d', -12), ('c', 0), CREW)
+alone('redline2', line('eb4:.5 ab4:.5 bb4:1.5 eb5:.5! c5:1 | ab4:2 c5:1 ab4:1 | f4:.5 ab4:.5 db5:1.5 f5:.5 eb5:1 | bb4:3 r:1 | c5:.5 eb5:.5 ab5:1.5! g5:.5 eb5:1 | f5:1.5 db5:.5 bb4:1 f4:1 | g4:1 bb4:1 db5:1 g4:1 | ab4:4', .66, 8), 'Ab | Fm | Db | Eb7 | Ab/C | Bbm7 | Eb7 | Ab', bpm=96)
+
 # ================================================================ the practice
 TIMES = {t: [t, t + '2', t + '3'] for t in ('morning', 'evening', 'night')}
 for v in TIMES.values(): [colors(id) for id in v]
@@ -163,4 +171,4 @@ song('opening_desk', secs='a', bpm=80, key=0, room='hall', loud=-1, parts=lambda
 SONGS['opening']['modes'] = {k: 'opening_' + k for k in ('mail', 'ferry', 'door', 'desk')}
 
 # which songs take turns, by the name the game asks for. DAY: the practice's, which rest between songs and take in the radio's tunes
-CYCLES = {**TIMES, 'gumwood': ['gumwood', 'gumwood2'], 'enamel': ['enamel', 'enamel2'], 'canals': ['canals', 'canals2'], 'bridgeworks': ['bridgeworks', 'bridgeworks2'], 'papilla': ['papilla', 'papilla2'], 'echo': ['echo', 'echo2']}; DAY = list(TIMES)
+CYCLES = {**TIMES, 'gumwood': ['gumwood', 'gumwood2'], 'enamel': ['enamel', 'enamel2'], 'canals': ['canals', 'canals2'], 'bridgeworks': ['bridgeworks', 'bridgeworks2'], 'papilla': ['papilla', 'papilla2'], 'echo': ['echo', 'echo2'], 'redline': ['redline', 'redline2']}; DAY = list(TIMES)
