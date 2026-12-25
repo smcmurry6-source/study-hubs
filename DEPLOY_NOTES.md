@@ -32,6 +32,8 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-25 (Boards branch only, Deep Pocket: Papilla Meadows)** — A fifth place to go at night, once Gus's story is told: a pink meadow under a big moon, with mushrooms people live in. A mushroom grows beside Timmy and opens every third turn, to heal, Block or dose every germ. Five new germs (Candida, whose white coat wipes off,
+  Fever, who sleeps until you're low, Lacework and her webs, the Crater, who mostly hurts itself, and Old Shaggy, who wants a bath), five new people to meet, and three nights with Fern, who prefers plants. Flowers come up as it heals.
 - **2026-12-25 (Boards branch only, Deep Pocket: Bridgeworks' sound, and how Gus's story ends)** — Bridgeworks has two songs of its own, voices for its five germs, gulls and a tug in the distance, a bell on the cable car, and a short film after Gus's third night: who hums to Bruxa, what's in Rosa's bag, and a clock nobody came back for.
 - **2026-12-25 (Boards branch only, Deep Pocket: Bridgeworks)** — A fourth place to go at night, once Captain Juno's story is told: a harbor of gold crowns at sunset, with cable cars that swap two stops on the map, five new germs (the Loose Screw, the Overbite, the Elastic, the Dentures and Bruxa, who grinds in her sleep), five new people to meet, and three nights with Gus, who mends clocks. The
   lights come on along the wharf as it heals.

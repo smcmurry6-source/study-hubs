@@ -129,7 +129,7 @@ module.exports = function open(root, engine, url) {
   async function fight(back) {
     S = n.fight; ready = null; readPlan(); scene.begin(S, n.path.stops[n.at][n.way].kind === 'boss'); $('hud').hidden = false; setPhase('act'); page.el.focus(); sound.song(n.teach !== 1 && n.path.stops[n.at][n.way].kind === 'boss' ? 'boss' : tune(), save.far(TURN())); sound.air(tune()); sound.heat(1);
     await W.enter(scene.cast()); if (closed) return;
-    S.foes.forEach((f, i) => { if (f.down) return; W.setPlates(i, f.tartar); W.dose(i, f.dose); if (f.raged || f.numb) W.carry(i, f.raged, f.numb); if (f.x.found) W.found(i, true); }); W.aim(scene.show.at); if (S.foes.some(f => f.tartar)) sound.play('grow'); if (S.foes.some(f => f.raged)) sound.heat(2); if (S.block) W.block(true); bleeds(); await W.wait(350);
+    S.foes.forEach((f, i) => { if (f.down) return; W.setPlates(i, f.tartar); W.dose(i, f.dose); if (f.raged || f.numb) W.carry(i, f.raged, f.numb); if (f.x.found) W.found(i, true); }); scene.arrive(); W.aim(scene.show.at); if (S.foes.some(f => f.tartar)) sound.play('grow'); if (S.foes.some(f => f.raged)) sound.heat(2); if (S.block) W.block(true); bleeds(); await W.wait(350);
     if (closed) return; await hello(); if (closed) return; if (S.phase === 'play') { $('play').hidden = false; setPhase('play'); hint(); scene.turn(true); return hand.deal(S); }
     if (back && cur) return showQuestion(); nextQuestion();
   }

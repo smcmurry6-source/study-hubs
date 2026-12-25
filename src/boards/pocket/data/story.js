@@ -4,7 +4,7 @@
    it is to begin with. Real disease is never the joke, and neither is trying to quit. Under 110 words a scene, so nobody is
    ever more than 45 seconds from a question (tools/ci/game-data.test.js counts). */
 'use strict';
-const PATIENTS = require('./patients.js'), M = 'marlo', D = 'dot', J = 'juno', G = 'gus', YOU = 'you';
+const PATIENTS = require('./patients.js'), M = 'marlo', D = 'dot', J = 'juno', G = 'gus', F = 'fern', YOU = 'you';
 /* the frames of `marlo` in tools/pocket/bake/frames.js: [quiet, talking] */
 const FACES = { calm: [0, 1], worried: [2, 3], counting: [4, 1], glad: [5, 1], laughing: [6, 6], away: [7, 7] };
 /* and of `dot`. A region whose teller isn't Marlo has its own (`faces`) */
@@ -13,6 +13,8 @@ const DOT = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad:
 const JUNO = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 /* and of Gus */
 const GUS = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
+/* and of Fern */
+const FERN = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const STORY = {
   gumwood: { ...PATIENTS.gumwood, nights: [
     { before: [
@@ -182,6 +184,52 @@ const STORY = {
       [null, 'lost', '“Sleeps badly. We hum to her, and it helps. A.L.” And the tiny S.', 'uneasy'],
       [G, 'lost', 'I know that writing. It’s on the label of a clock at my place.'],
       [G, 'away', 'Nobody’s been back for it in eleven years. I wind it anyway.', 'sad'],
+    ] },
+  ] },
+  /* somebody who would rather grow things than meet people: thrush from an inhaler and a canker sore, a white lace that is only watched, and a tongue that wants a brush. The mushrooms know the five notes */
+  papilla: { ...PATIENTS.papilla, faces: FERN, nights: [
+    { before: [
+      [F, 'short', 'I don’t usually come to people. Something’s growing in my mouth, and I didn’t plant it.', 'funny'],
+      [YOU, 'calm', 'It’s white. Does it wipe off?'],
+      [F, 'calm', 'Yes. Then it’s back by Thursday. In a moss, I’d admire that.', 'funny'],
+      [F, 'pointing', 'There’s a sore spot too. And this is my inhaler. It’s the pollen.'],
+      [YOU, 'calm', 'That helps. I’ll go down and look.'],
+      [F, 'away', 'Mind where you tread. Things may be asleep.', 'uneasy'],
+    ], after: [
+      [YOU, 'calm', 'The white is thrush. It’s a yeast, and it likes your inhaler. These drops clear it. Rinse and spit after every puff.'],
+      [F, 'sorry', 'I’ve been feeding it.', 'funny'],
+      [YOU, 'calm', 'The sore should heal by itself. If it’s still there in two weeks, I want to see it.'],
+      [F, 'glad', 'So I do nothing. I’m excellent at that.'],
+      [null, 'calm', 'There’s a bench down there with two seats. One’s very small, and has a step up to it.', 'uneasy'],
+      [null, 'lost', 'A note was pinned to the back. “S. likes this spot. A.L.” The S. underneath is bigger than usual.'],
+    ] },
+    { before: [
+      [F, 'glad', 'Both gone. The sore took nine days. I didn’t say a word to it.', 'funny'],
+      [F, 'pointing', 'Now there’s this. Both cheeks, like lace. It doesn’t wipe off.'],
+      [YOU, 'calm', 'Does it hurt?'],
+      [F, 'calm', 'No. It’s rather well made.'],
+      [F, 'away', 'Some nights there’s a light in the attic across the street from you. I’d thought that house was empty.', 'uneasy'],
+    ], after: [
+      [YOU, 'calm', 'I took a tiny piece, to be sure what it is. It’s called lichen planus.'],
+      [F, 'laughing', 'Lichen. In ME.', 'funny'],
+      [YOU, 'calm', 'It isn’t the plant, and nobody can catch it. It may stay for years. I’d like to look at it twice a year.'],
+      [F, 'glad', 'Something small that wants looking at twice a year. I know how to do that.'],
+      [null, 'calm', 'Rosa was moving her envelope when Timmy came up. That drawer gets damp, she said.', 'uneasy'],
+      [null, 'lost', 'She dried it on her sleeve, both sides, and put it somewhere warmer.', 'sad'],
+    ] },
+    { before: [
+      [F, 'short', 'My tongue has grown fur. I’d like to know what it thinks it is.', 'funny'],
+      [YOU, 'calm', 'Do you ever brush it?'],
+      [F, 'sorry', 'It’s been tea and toast for a month. I had a sick orchid. You forget yourself.', 'sad'],
+      [YOU, 'calm', 'There’s somebody very big at the end of the meadow. Everyone runs from him.'],
+      [F, 'away', 'And he doesn’t chase them? Then he’s shy. Take a brush.', 'sad'],
+    ], after: [
+      [YOU, 'calm', 'That wasn’t fur. It’s the top of your tongue, grown long. Brush it every day, gently, and it stays short.'],
+      [F, 'glad', 'And him?'],
+      [YOU, 'calm', 'He wanted a bath. Nobody had ever stayed long enough to ask.'],
+      [null, 'lost', 'Then the tall mushroom hummed, and the whole meadow joined in. Five notes. Timmy knew them.', 'uneasy'],
+      [F, 'lost', 'I waved at that attic last night. I don’t wave.'],
+      [F, 'away', 'The light went out. Then, after a while, it came on again.', 'sad'],
     ] },
   ] },
 };

@@ -110,6 +110,8 @@ and the weight, of its pictures and of its script.
 4. **Its sheet:** a function in `tools/pocket/bake/pack.py` and a line in its `REGIONS`, which writes `regions/<id>.json`. `engine.js` gives it Gumwood's slot in graphics memory (`PLACE`), so the last region is let go.
 5. **To look at:** `look.js ... --region <id>` and `game-play.js --only region`. The tests load every script in `regions/` by themselves; `game-data.test.js`'s "a region that's built is whole" says what's missing.
 
+What looking caught in Papilla Meadows: a mushroom that grew where nobody could see it (behind the ground, then inside Timmy's face), neighbors out for a walk behind the grass, a new function with the same name as Timmy's outfit, and things to tap that were behind his head.
+
 What looking caught in Bridgeworks: a sun that read as a Christmas ornament until it was cut into stripes, a cable drawn as broken dashes (`Y()` points down, so a slope's turn is the other way round), a ride in the cable car that nobody would ever have seen, because arriving put everything back first, and notes pinned upside down.
 
 What looking caught in the Canals: a portrait that was a blank square because the picture had another name than the person, lanterns on cords tied to nothing, and dark letters cut in dark stone.

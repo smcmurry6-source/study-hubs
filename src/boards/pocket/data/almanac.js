@@ -22,6 +22,11 @@ const TRUE = {
   elastic: { ref: 'OAP-1', text: 'In braces it’s the wire that moves the teeth. Small elastics often tie it to the brackets.' },
   dentures: { ref: 'RPD-24', text: 'A partial denture is brushed every day, and spends the night in water so it won’t dry out and warp. Never hot water.' },
   bruxa: { ref: 'CAR-13', text: 'Teeth that rub on teeth wear down. That’s attrition, and it needs no bacteria at all.' },
+  candida: { ref: 'WRL-7', text: 'Thrush is a white coat of yeast that wipes off, and leaves a red patch under it. Most white patches don’t wipe off.' },
+  fever: { ref: 'ULV-9', text: 'Cold sores come back on the lips, or on gum and palate that’s tight to the bone. Canker sores prefer the soft places.' },
+  lacework: { ref: 'WRL-11', text: 'Lichen planus often makes a white lace inside the cheeks. It’s no plant, and it can stay for years, so a dentist keeps looking.' },
+  crater: { ref: 'ULV-4', text: 'Most canker sores are small and round, with a red ring. They usually heal by themselves in about two weeks, without a scar.' },
+  shaggy: { ref: 'WRL-5', text: 'A hairy tongue isn’t hair. It’s the tongue’s own tiny threads, grown long because they aren’t being shed or brushed away.' },
 };
 /* which region's wrapper has which word, in the order they read (docs/boards/game/OUTLINE.md). Where each one is hidden is ui/notice.js WRAPS */
 const WORDS = [['echo', 'come'], ['papilla', 'and'], ['canals', 'see'], ['redline', 'me'], ['fair', 'I'], ['gumwood', 'kept'], ['enamel', 'your'], ['bridgeworks', 'seat']];

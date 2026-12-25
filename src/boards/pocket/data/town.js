@@ -20,7 +20,7 @@ const REGULARS = {
   dot: { name: 'Dot', about: 'The baker. Has an opinion about everyone.', room: 'break', own: 'dot', build: 'bun', n: 'folk1', map: look(46, 49, 4, 21) },
   juno: { name: 'Captain Juno', about: 'Runs the ferry on no sleep at all.', room: 'op2', own: 'captain', build: 'short', n: 'folk0', map: look(55, 9, 28, 9) },
   gus: { name: 'Gus', about: 'Mends clocks. Yawns a lot.', room: 'lab', own: 'gus', build: 'balding', n: 'folk0', map: look(46, 38, 43, 20) },
-  fern: { name: 'Fern', about: 'Grows impossible plants in a glasshouse.', room: 'terrarium', build: 'long', n: 'folk2', map: look(46, 41, 40, 14) },
+  fern: { name: 'Fern', about: 'Grows impossible plants in a glasshouse.', room: 'terrarium', own: 'fern', build: 'long', n: 'folk2', map: look(54, 8, 18, 14) },
   quill: { name: 'Professor Quill', about: 'Caves by day, the radio at night.', room: 'xray', build: 'perm', n: 'folk1', map: look(54, 10, 14, 43) },
   nell: { name: 'Nell', about: 'The night train’s conductor.', room: 'pharmacy', build: 'curls', n: 'folk1', map: look(55, 47, 56, 9) },
   pip: { name: 'Pip', about: 'Seven. A dentist one day, or a shark.', room: 'kids', build: 'mop', n: 'kid0', map: look(46, 49, 44, 21) },

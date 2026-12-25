@@ -62,7 +62,7 @@ async rattle(F, hits, land) { setA(F, 'keys', 13); for (let i = 0; i < hits.leng
 };
 }
 return { draw, env, ways, wet: SPRAY, ride, lamps: [], dark: -1, glare: .45, props: { rowers: { x: 42, light: [0, 28], w: 60 }, hopeful3: { x: 42, light: [4, 48], w: 34 }, box3: { x: 46, light: [-4, 24], w: 46 }, troll: { x: 48, light: [-20, 30], w: 44 }, swan: { x: 48, light: [-16, 40], w: 50 } }, picture: n => ['cmappic', [...HEALED.slice(0, n), ...SORE.slice(Math.min(n, 2))]],
-wrapper(v) { wrap = v; }, ribbon() { /* none */ }, tilt() { /* the boat sees to itself */ }, reset() { asleep = false; }, film(a, night) { asleep = night; }, cleared() { if (w.crew) w.crew.away = true; }, well(l) { level = clamp(l | 0, 0, 3); }, bleed() { /* only in Gumwood */ } };
+wrapper(v) { wrap = v; }, ribbon() { }, tilt() { }, reset() { asleep = false; }, film(a, night) { asleep = night; }, cleared() { if (w.crew) w.crew.away = true; }, well(l) { level = clamp(l | 0, 0, 3); }, bleed() { } };
 };
 });
 def("regions/canals.json", function(module, require){

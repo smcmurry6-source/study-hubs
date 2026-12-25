@@ -61,7 +61,7 @@ module.exports = { print, CSS };
 def("ui/notice.js", function(module, require){
 'use strict';
 const { ROOM } = require("world/plan.js"), T = require("rules/talk.js"), { first } = require("rules/memory.js");
-const WRAPS = { gumwood: { name: 'Something striped in the fence', word: 'kept', at: [57, 30, 1], needs: 'told1' }, enamel: { name: 'Something striped on a crystal', word: 'your', at: [101, 15, 1], needs: 'dot1' }, canals: { name: 'Something striped on a mooring pole', word: 'see', at: [118, 26, 1], needs: 'juno1' }, bridgeworks: { name: 'Something striped between the rails', word: 'seat', at: [112, 5, 1], needs: 'gus1' } };
+const WRAPS = { gumwood: { name: 'Something striped in the fence', word: 'kept', at: [57, 30, 1], needs: 'told1' }, enamel: { name: 'Something striped on a crystal', word: 'your', at: [101, 15, 1], needs: 'dot1' }, canals: { name: 'Something striped on a mooring pole', word: 'see', at: [118, 26, 1], needs: 'juno1' }, bridgeworks: { name: 'Something striped between the rails', word: 'seat', at: [112, 5, 1], needs: 'gus1' }, papilla: { name: 'Something striped in the clover', word: 'and', at: [88, 13, 1], needs: 'fern1' } };
 module.exports = function notice(g) {
 const { page, save, sound } = g, box = page.$('hots'), W = () => g.world(); let list = [], n = 0, up = 0;
 const spot = (o, more = 0) => o.room ? (([x, y]) => ({ x, y }))(W().onPage([ROOM[o.room].x + o.at[0], o.at[1] + more, ROOM[o.room].z + o.at[2]])) : W().at(o.at[0], o.at[1] + more, o.at[2]).page;
@@ -131,6 +131,9 @@ raft: ['There are four of us. We’ve voted, and we like you, three to one. He�
 screw: ['I’ve come loose from everything I ever held up. You’re still here, though.', 'I like a job where somebody checks on you. Even just a quarter turn.', 'If I rattle, it’s not nerves. It’s joy. They sound the same.', 'I’ve been thinking I might stay put. Not tight. Just put.'],
 overbite: ['Everyone theeth the teeth and thinkth I’m going to bite. I moathtly get cold gumth.', 'I can hold a whole umbrella in here. Athk me when it rainth.', 'When thomething big’th coming, get behind me. There’th plenty of me in front.', 'You thtopped looking at my teeth. You look at my fathe now.'],
 elastic: ['I used to hold a wire to a tooth. All day. We never spoke.', 'If I seem far away, give me a second. I’ll come back all at once.', 'I’ve been stretched for so long I forgot I had a size. This is it! Look!', 'You can go as far as you like tomorrow. I’ll reach.'],
+candida: ['Can you hold my coat? No. Actually, can I hold it? You can hold a sleeve.', 'I shed. I’m sorry about your shoulder. It’s very soft now, though.', 'I grew back today and nobody minded. That’s a new one for me.', 'You can have the coat tonight. I’ll grow another. You looked cold.'],
+fever: ['Zzz. I’m listening. Zzz. Go on.', 'I’m a night light, mostly. People only ever meet me on a bad day.', 'When you’re low, I wake up. I can’t help it. I’m told it’s called caring.', 'I dreamed you were all right. Then I woke up, and I checked.'],
+lacework: ['You’ve a loose thread. I’m not saying anything. I’m looking at it.', 'I made a scarf for the campfire. It didn’t go well. It went quickly.', 'This one’s for you. It’s got six holes. I didn’t know how many you’d need.', 'I used to make webs so things would stay. You just stay.'],
 };
 const EVERYONE = ['It’s warm here. Can we stay a minute?', 'Thanks for bringing me along.', 'I can see a long way from up there.', 'Same time tomorrow?'];
 module.exports = { PALS, EVERYONE };
@@ -220,11 +223,12 @@ nights: { what: 'learn', n: 3, pay: 80, text: 'Clear 3 nights.', of: 'wins', say
 });
 def("data/story.js", function(module, require){
 'use strict';
-const PATIENTS = require("data/patients.js"), M = 'marlo', D = 'dot', J = 'juno', G = 'gus', YOU = 'you';
+const PATIENTS = require("data/patients.js"), M = 'marlo', D = 'dot', J = 'juno', G = 'gus', F = 'fern', YOU = 'you';
 const FACES = { calm: [0, 1], worried: [2, 3], counting: [4, 1], glad: [5, 1], laughing: [6, 6], away: [7, 7] };
 const DOT = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const JUNO = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const GUS = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
+const FERN = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const STORY = {
 gumwood: { ...PATIENTS.gumwood, nights: [
 { before: [
@@ -394,6 +398,51 @@ bridgeworks: { ...PATIENTS.bridgeworks, faces: GUS, nights: [
 [G, 'away', 'Nobody’s been back for it in eleven years. I wind it anyway.', 'sad'],
 ] },
 ] },
+papilla: { ...PATIENTS.papilla, faces: FERN, nights: [
+{ before: [
+[F, 'short', 'I don’t usually come to people. Something’s growing in my mouth, and I didn’t plant it.', 'funny'],
+[YOU, 'calm', 'It’s white. Does it wipe off?'],
+[F, 'calm', 'Yes. Then it’s back by Thursday. In a moss, I’d admire that.', 'funny'],
+[F, 'pointing', 'There’s a sore spot too. And this is my inhaler. It’s the pollen.'],
+[YOU, 'calm', 'That helps. I’ll go down and look.'],
+[F, 'away', 'Mind where you tread. Things may be asleep.', 'uneasy'],
+], after: [
+[YOU, 'calm', 'The white is thrush. It’s a yeast, and it likes your inhaler. These drops clear it. Rinse and spit after every puff.'],
+[F, 'sorry', 'I’ve been feeding it.', 'funny'],
+[YOU, 'calm', 'The sore should heal by itself. If it’s still there in two weeks, I want to see it.'],
+[F, 'glad', 'So I do nothing. I’m excellent at that.'],
+[null, 'calm', 'There’s a bench down there with two seats. One’s very small, and has a step up to it.', 'uneasy'],
+[null, 'lost', 'A note was pinned to the back. “S. likes this spot. A.L.” The S. underneath is bigger than usual.'],
+] },
+{ before: [
+[F, 'glad', 'Both gone. The sore took nine days. I didn’t say a word to it.', 'funny'],
+[F, 'pointing', 'Now there’s this. Both cheeks, like lace. It doesn’t wipe off.'],
+[YOU, 'calm', 'Does it hurt?'],
+[F, 'calm', 'No. It’s rather well made.'],
+[F, 'away', 'Some nights there’s a light in the attic across the street from you. I’d thought that house was empty.', 'uneasy'],
+], after: [
+[YOU, 'calm', 'I took a tiny piece, to be sure what it is. It’s called lichen planus.'],
+[F, 'laughing', 'Lichen. In ME.', 'funny'],
+[YOU, 'calm', 'It isn’t the plant, and nobody can catch it. It may stay for years. I’d like to look at it twice a year.'],
+[F, 'glad', 'Something small that wants looking at twice a year. I know how to do that.'],
+[null, 'calm', 'Rosa was moving her envelope when Timmy came up. That drawer gets damp, she said.', 'uneasy'],
+[null, 'lost', 'She dried it on her sleeve, both sides, and put it somewhere warmer.', 'sad'],
+] },
+{ before: [
+[F, 'short', 'My tongue has grown fur. I’d like to know what it thinks it is.', 'funny'],
+[YOU, 'calm', 'Do you ever brush it?'],
+[F, 'sorry', 'It’s been tea and toast for a month. I had a sick orchid. You forget yourself.', 'sad'],
+[YOU, 'calm', 'There’s somebody very big at the end of the meadow. Everyone runs from him.'],
+[F, 'away', 'And he doesn’t chase them? Then he’s shy. Take a brush.', 'sad'],
+], after: [
+[YOU, 'calm', 'That wasn’t fur. It’s the top of your tongue, grown long. Brush it every day, gently, and it stays short.'],
+[F, 'glad', 'And him?'],
+[YOU, 'calm', 'He wanted a bath. Nobody had ever stayed long enough to ask.'],
+[null, 'lost', 'Then the tall mushroom hummed, and the whole meadow joined in. Five notes. Timmy knew them.', 'uneasy'],
+[F, 'lost', 'I waved at that attic last night. I don’t wave.'],
+[F, 'away', 'The light went out. Then, after a while, it came on again.', 'sad'],
+] },
+] },
 };
 module.exports = { STORY, FACES };
 });
@@ -497,6 +546,11 @@ overbite: { ref: 'MAL-7', text: 'Overbite is how far the top front teeth overlap
 elastic: { ref: 'OAP-1', text: 'In braces it’s the wire that moves the teeth. Small elastics often tie it to the brackets.' },
 dentures: { ref: 'RPD-24', text: 'A partial denture is brushed every day, and spends the night in water so it won’t dry out and warp. Never hot water.' },
 bruxa: { ref: 'CAR-13', text: 'Teeth that rub on teeth wear down. That’s attrition, and it needs no bacteria at all.' },
+candida: { ref: 'WRL-7', text: 'Thrush is a white coat of yeast that wipes off, and leaves a red patch under it. Most white patches don’t wipe off.' },
+fever: { ref: 'ULV-9', text: 'Cold sores come back on the lips, or on gum and palate that’s tight to the bone. Canker sores prefer the soft places.' },
+lacework: { ref: 'WRL-11', text: 'Lichen planus often makes a white lace inside the cheeks. It’s no plant, and it can stay for years, so a dentist keeps looking.' },
+crater: { ref: 'ULV-4', text: 'Most canker sores are small and round, with a red ring. They usually heal by themselves in about two weeks, without a scar.' },
+shaggy: { ref: 'WRL-5', text: 'A hairy tongue isn’t hair. It’s the tongue’s own tiny threads, grown long because they aren’t being shed or brushed away.' },
 };
 const WORDS = [['echo', 'come'], ['papilla', 'and'], ['canals', 'see'], ['redline', 'me'], ['fair', 'I'], ['gumwood', 'kept'], ['enamel', 'your'], ['bridgeworks', 'seat']];
 module.exports = { TRUE, WORDS };
@@ -787,7 +841,7 @@ const seen = id => { const a = (engine.state.seen || {})[id]; return !!a && a.n 
 function round() { try { const by = {}; for (const l of engine.lectures) if (l.group) by[l.group] = by[l.group] || /Solid|Board-ready/.test(engine.readiness(l.id).band); return Object.keys(by).length > 1 && Object.values(by).every(Boolean); } catch (e) { return false; } }
 const inbde = () => { const x = (engine.state.exams || {}).full; return !!x && Array.isArray(x.secs) && Array.isArray(x.done) && x.secs.length > 0 && x.done.length >= x.secs.length; };
 function hub() {
-const met = new Set(); for (const q of engine.questions) if (q.concept && seen(q.id)) met.add(q.concept); const day = g.day(), weak = engine.lectures.map(l => { let r = 0; try { r = engine.readiness(l.id).likely; } catch (e) { /* nothing answered there */ } return [r, l.id]; }).sort((a, b) => a[0] - b[0]).slice(0, 4).map(x => x[1]);
+const met = new Set(); for (const q of engine.questions) if (q.concept && seen(q.id)) met.add(q.concept); const day = g.day(), weak = engine.lectures.map(l => { let r = 0; try { r = engine.readiness(l.id).likely; } catch (e) { } return [r, l.id]; }).sort((a, b) => a[0] - b[0]).slice(0, 4).map(x => x[1]);
 return { ideas: met.size, inbde: inbde(), round: round(), kits: g.kits(), pals: g.pals(), units: [...new Set([...g.units(), ...weak])], waiting: day.units, cases: !!day.list(), night: g.teach(), deep: g.deep(), read: !!save.levels.library, name: g.unit, day: engine.day(0) };
 }
 const still = (s, i) => { const S = W().here('people') && W().sprite('award'), m = METAL[i]; return S ? W().still('award', S.a[s.keep][0], { amb: .12, tag: s.keep + (i || 0), ...(m ? { map: m } : {}) }) : ''; };
@@ -818,7 +872,7 @@ box.innerHTML = `<div class="dp-cork">${l.map(j => `<article class="dp-note ${j.
 <p class="dp-lead">${can ? 'They stay up until you’ve done them. You can swap one a day.' : 'They stay up until you’ve done them. You’ve swapped one today.'}</p>`;
 const after = k => { const n = [...box.querySelectorAll('[data-paid],[data-swap]')]; (n[Math.min(k, n.length - 1)] || page.$('side0')).focus({ preventScroll: true }); };
 box.querySelectorAll('[data-paid]').forEach(x => { x.onclick = () => { if (!on()) return; const k = l.findIndex(j => j.id === x.dataset.paid), paid = G.collect(save, hub(), x.dataset.paid); if (paid) { paidAt = performance.now(); sync.soon(); sound.play('spend'); page.shout('+' + dollars(paid), 'gold'); const got = look(); page.say(`${dollars(paid)} earned. ${got.length ? `Milestone: ${named(got[0])}. ` : ''}Another one is up.`); } draw(); after(k); }; });
-box.querySelectorAll('[data-swap]').forEach(x => { x.onclick = () => { if (!on() || performance.now() - paidAt < 600) return; /* a double tap on Collect would land here */ const k = l.findIndex(j => j.id === x.dataset.swap); if (G.swap(save, hub(), x.dataset.swap)) { sync.soon(); sound.play('page'); page.say('Swapped for another one.'); } draw(); after(k); }; });
+box.querySelectorAll('[data-swap]').forEach(x => { x.onclick = () => { if (!on() || performance.now() - paidAt < 600) return; const k = l.findIndex(j => j.id === x.dataset.swap); if (G.swap(save, hub(), x.dataset.swap)) { sync.soon(); sound.play('page'); page.say('Swapped for another one.'); } draw(); after(k); }; });
 }
 const COLORS = ['#c97a4a', '#b9c6d8', '#ffc861'];
 function shelves() {
@@ -841,7 +895,7 @@ wire(el) { const tell = x => { held[key] = x && x.id; el.querySelector('.dp-abou
 const LEAF = {
 germs(el) {
 const here = Object.keys(GERM.GERMS).filter(id => G.BUILT.includes(GERM.GERMS[id].region)), more = Object.keys(GERM.GERMS).length - here.length;
-G.BUILT.filter(r => !W().here(r) && here.some(id => GERM.GERMS[id].region === r && save.has('met:' + id))).slice(0, 1).forEach(r => g.fetched(r).then(() => { if (on() && el.isConnected && leaf === 'germs') LEAF.germs(el); }, () => { /* not today */ }));
+G.BUILT.filter(r => !W().here(r) && here.some(id => GERM.GERMS[id].region === r && save.has('met:' + id))).slice(0, 1).forEach(r => g.fetched(r).then(() => { if (on() && el.isConnected && leaf === 'germs') LEAF.germs(el); }, () => { }));
 const one = id => { const x = GERM.GERMS[id], ok = G.cured(save, id), pal = save.far('friend:' + id), met = ok || pal || save.has('met:' + id), face = id === 'gingi' || W().here(x.region) ? W().face(id) : ''; if (!met) return `<div class="dp-big dp-show dp-germ"><div class="dp-pic dp-not">${face ? `<img src="${face}" alt="">` : ''}</div><div><b>Not met yet</b><span>${{ small: 'It’s about, somewhere on the way down.', tough: 'Something heavy, behind a tough stop.', boss: 'At the very bottom.' }[x.role]}</span></div></div>`;
 return `<div class="dp-big dp-show dp-germ" data-germ="${id}"><div class="dp-pic">${face ? `<img src="${face}" alt="">` : ''}</div><div><b>${esc(x.name)}</b>${x.latin ? `<em>${esc(x.latin)}</em>` : ''}<span>${esc(x.habit)}</span>${TRUE[id] ? `<span class="dp-true">${esc(TRUE[id].text)}</span>` : ''}${pal ? `<span>As a friend: ${esc(does(id, save.far('with:' + id)))}</span>` : ''}<div class="dp-marks">${ok ? '<i>Settled</i>' : '<i>Met</i>'}${pal ? `<i>Friends, ${count(pal, 'night')}</i>` : ''}</div></div></div>`; };
 el.innerHTML = `${G.BUILT.map(r => `<h3>${REGIONS.find(x => x.id === r).name}</h3><div class="dp-cards3">${here.filter(id => GERM.GERMS[id].region === r).map(one).join('')}</div>`).join('')}${more ? `<p class="dp-lead">${more} more live in places Timmy hasn’t been.</p>` : ''}`;
@@ -880,7 +934,7 @@ el.innerHTML = `<ol class="dp-gaps">${WORDS.map(([r, w]) => save.has('wrap:' + r
 },
 };
 const born = () => Object.values(save.data.born).reduce((a, b) => a + b, 0), perUnit = () => { try { const x = JSON.parse(localStorage.getItem(SURE)); return x && x.b === born() && x.u && typeof x.u === 'object' ? Object.fromEntries(Object.entries(x.u).filter(([, v]) => Array.isArray(v) && v.length === 4 && v.every(Number.isFinite))) : {}; } catch (e) { return {}; } };
-function said(unit, sure, ok) { const u = perUnit(), v = u[unit] || (u[unit] = [0, 0, 0, 0]), i = sure ? 0 : 2; v[i]++; if (ok) v[i + 1]++; try { localStorage.setItem(SURE, JSON.stringify({ b: born(), u })); } catch (e) { /* a private window: only the totals, then */ } }
+function said(unit, sure, ok) { const u = perUnit(), v = u[unit] || (u[unit] = [0, 0, 0, 0]), i = sure ? 0 : 2; v[i]++; if (ok) v[i + 1]++; try { localStorage.setItem(SURE, JSON.stringify({ b: born(), u })); } catch (e) { } }
 return { show, came, night, visit, said, ready, look, hub };
 };
 module.exports.CSS = CSS;
