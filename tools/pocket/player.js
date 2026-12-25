@@ -2,6 +2,7 @@
    perfect hand with the instruments. It looks one instrument ahead and no further. Used by sim.js and tools/ci/game-rules.test.js. */
 'use strict';
 const path = require('node:path'), src = path.join(__dirname, '../../src/boards/pocket');
+require(src + '/regions/gumwood.js');      // who you meet there: its own script brings them
 const F = require(src + '/rules/fight.js'), N = require(src + '/rules/night.js'), { next } = require(src + '/rules/rng.js');
 const { DEF } = require(src + '/data/instruments.js'), CHARMS = require(src + '/data/charms.js'), { of } = require(src + '/data/germs.js'), KITS = require(src + '/data/kits.js');
 let RATING = { instruments: {}, charms: {} }; try { RATING = require('./ratings.json'); } catch (e) { /* sim.js --rate writes it */ }

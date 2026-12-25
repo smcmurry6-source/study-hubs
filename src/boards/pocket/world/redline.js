@@ -3,7 +3,7 @@
    slides in and stops (sprout(), which act.js calls with the turn). Whoever has asked for less motion gets the same train, without the going by: a station is there, or it isn't.
    At a quiet stop it stands at Heart Central, so what there is to notice stays put. It heals from the front to the back, a layer for each story night. In the region's own script (regions/redline.js). */
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./gumwood.js'), LOOK = require('./looks.js');
+const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./candy.js'), LOOK = require('./looks.js');
 /* baked in wall, carpet, brick and glass; sore, and well */
 const SORE = [[24, 123], [50, 125], [43, 79], [13, 42]], HEALED = [[24, 124], [50, 126], [43, 118], [13, 110]];
 const STOPS = [['rheart', 'Heart Central', 1], ['rliver', 'Liver Junction', 2], ['rkidney', 'Kidney Falls', 3]];      // its picture, its name, and the night it's put right

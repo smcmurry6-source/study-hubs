@@ -4,7 +4,7 @@
 const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), LOOK = require('./looks.js'), PLACES = require('./places.js');
 module.exports = function burrow(w) {
   const { V, calm, bit, burst, ring, glow, slash, puffs, drawBits, tween, wait, stop, shake, later, sfx } = w;
-  let heal = 0, healTo = 0, place = null; const made = {};
+  let heal = 0, healTo = 0, place = { draw: () => 0, reset() { /* nowhere yet: the first region's script is still coming */ }, lamps: [], dark: -1 }; const made = {};
   /* ---------- the two fighters ---------- */
   const AN = {};
   const T = { home: -60, x: -60, y: 0, z: 16, set: 'idle', f: 0, fps: 8, loop: true, sx: 1, sy: 1, rot: 0, flash: 0, trail: [], shield: 0, shieldTo: 0, blink: 2 }, G = [], AS = {};
@@ -99,36 +99,10 @@ module.exports = function burrow(w) {
       for (let i = 0; i < hits.length; i++) { for (let j = 0; j < 3; j++) { burst(T.x + 22, rand(22, 44), 4, { k: 2, c: C.spark, v: 150, dir: rand(1.6, 4.2), arc: .5, g: 200, s: 3, s1: .5, life: .35, add: true }); F.x = T.home + F.L.reach + rand(-2, 2); shake(1.4); await wait(38); } if (i) sfx('spin', F.x); land(hits[i], i); await wait(130); }
       pose(F, 'bite', 3); await back(F, 260);
     },
-    /* Fuso stretches out both arms, and whoever is beside it takes hold: the tartar runs from hand to hand */
-    async link(F, hits, land, m, tartar, n) {
-      pose(F, 'link', 0); await wait(120); F.f = 1; await wait(130); F.f = 2; const all = on(), y = g => 36 * g.k - g.d; sfx('link', F.x); sparkle(F.x, y(F));
-      for (const g of all) if (g !== F) { for (let i = 0; i <= 10; i++) bit({ k: 0, x: lerp(F.x, g.x, i / 10), y: lerp(y(F), y(g), i / 10) + Math.sin(i / 10 * PI) * 12, s: 1.8, life: .3 + i * .05, c: C.gold, z: 95, add: true }); sparkle(g.x, y(g)); g.sx = 1.08; g.sy = .94; }
-      await wait(200); setPlates(n, tartar, true); sfx('grow', F.x); shake(3); for (const g of all) ring(g.x, y(g), C.rock[2], 48 * g.k, .4); await wait(180);
-      if (hits.length) await WAYS.dart(F, hits, land);
-    },
-    /* one fist after the other, round and round */
-    async swing(F, hits, land) {
-      await frames(F, 'wind', [0, 1], 90); F.ghost = 1; await tween(150, k => near(F, k, F.home, T.home + F.L.reach - 8, 8), 'in'); F.ghost = 0;
-      for (let i = 0; i < hits.length; i++) { const up = i % 2; await frames(F, 'swing', up ? [2] : [0], 95); F.f = up ? 3 : 1; sfx('bite', T.x + 20); slash(T.x + 22, up ? 28 : 46, up ? -2.4 : 2.5, C.gold, 36, .24, up ? -1 : 1); land(hits[i], i); await wait(140); } await back(F);
-    },
-    async poke(F, hits, land) { for (let i = 0; i < hits.length; i++) { await frames(F, 'wind', [0, 1], 110); await tween(190, k => near(F, k, F.home, T.home + F.L.reach + 14, 7)); pose(F, 'poke', 0); await wait(80); F.f = 1; sfx('bite', T.x + 20); slash(T.x + 26, 26, PI, C.white, 24, .18); land(hits[i], i); await wait(140); F.f = 2; await wait(60); await back(F, 260); } },
     /* Old Calculus walks: two steps the whole burrow feels, and a fist like a paving stone */
     async stomp(F, to) { const a = F.x, d = F.d; for (let i = 1; i < 3; i++) { await tween(210, k => { F.x = lerp(a, to, (i - 1 + k) / 2); F.y = Math.sin(k * PI) * 5; }); F.y = 0; sfx('stomp', F.x); shake(4); puffs(F.x, 2 - d, 6, { w: 44 }); F.sx = 1.05; F.sy = .95; await wait(50); } },
     async slam(F, hits, land) {
       for (let i = 0; i < hits.length; i++) { await WAYS.stomp(F, T.home + F.L.reach); await frames(F, 'wind', [0, 1, 2], 80); await wait(90); pose(F, 'slam', 0); await wait(50); F.f = 1; sfx('slam', T.x + 20); shake(9); w.punch = Math.max(w.punch, .05); puffs(T.x + 20, 2, 12, { w: 34 }); burst(T.x + 20, 6, 10, { c: C.rock, v: 140, up: 90, s: 2.2, spin: true, life: .8 }); land(hits[i], i, true); await wait(230); F.f = 2; await back(F, 420); shake(2); }
-    },
-    async grind(F, hits, land) {
-      await WAYS.stomp(F, T.home + F.L.reach - 6); for (let i = 0; i < hits.length; i++) { pose(F, 'grind', i % 2 * 2); await wait(110); sfx('rock', T.x + 20); F.f = i % 2 * 2 + 1; for (let j = 0; j < 3; j++) { burst(T.x + 22, 26, 4, { c: C.rock, v: 110, up: 40, s: 1.8, spin: true, life: .6 }); shake(2.4); await wait(40); } land(hits[i], i); await wait(130); } await back(F, 420);
-    },
-    /* both fists over his head, then the ground: what was loose in the roof comes down on Timmy */
-    async rocks(F, hits, land) {
-      await frames(F, 'heave', [0, 1, 1], 130); await wait(160); F.f = 2; sfx('slam', F.x); shake(10); w.punch = Math.max(w.punch, .06); puffs(F.x, 3 - F.d, 16, { w: 60 }); ring(F.x, 8 - F.d, C.rock[2], 90, .5); await wait(130); F.f = 3;
-      for (let j = 0; j < 7; j++) falling.push({ x: T.home + (j - 3) * 11 + rand(-3, 3), y: 190 + rand(0, 90), v: 0, r: rand(0, 6), vr: rand(-6, 6), f: j % 5, s: j === 3 ? 1.5 : rand(.7, 1.1) });
-      sfx('rocks', T.x, 250); await wait(430); for (let i = 0; i < hits.length; i++) { shake(8); puffs(T.x, 2, 14, { w: 40 }); land(hits[i], i, true); await wait(260); }
-    },
-    /* the whole raft goes over on one side, and the water comes in */
-    async rock(F, hits, land) {
-      on().forEach(g => setA(g, 'roar', 14)); await tween(620, k => { place.tilt(Math.sin(k * PI * 2) * .07 * (1 - k * .3)); }, 'lin'); place.tilt(0); sfx('splash', T.x); shake(6); for (let i = 0; i < 26; i++) bit({ k: 7, x: -30 + rand(-10, 20), y: rand(4, 30), vx: rand(-150, -50), vy: rand(40, 130), g: 260, s: rand(1.6, 3.2), life: rand(.5, .9), c: pick([hex('#cd9dbb'), hex('#eccbd4'), C.white]), z: 90 }); await wait(200); hits.forEach((h, i) => land(h, i, true)); await wait(260); on().forEach(rest);
     },
   };
   const sparkle = (x, y) => burst(x, y, 8, { k: 2, c: C.spark, v: 60, g: 0, s: 4, s1: .5, life: .5, add: true, floor: null, z: 95 });
@@ -201,7 +175,7 @@ module.exports = function burrow(w) {
 
   /* ---------- the burrow ---------- */
   /* which region it is: its place (places.js), made once, with what it brings of its own: who you meet there, and how its germs do things */
-  const land = id => { if (!made[id]) { const p = made[id] = PLACES[id](w); Object.assign(PROPS, p.props); if (p.ways) Object.assign(WAYS, p.ways({ T, on, pose, setA, frames, near, back, goo })); } return made[id]; }, go = id => { place = land(id); };
+  const land = id => { if (!made[id]) { const p = made[id] = PLACES[id](w); Object.assign(PROPS, p.props); if (p.ways) Object.assign(WAYS, p.ways({ T, on, pose, setA, frames, near, back, goo, rest, setPlates, sparkle, falling, WAYS })); } return made[id]; }, go = id => { place = land(id); };
   /* the last of Gumwood's lanterns is the one nobody lights: its legend (LORE.md) */
   const LAMPS = [[-128, 98], [-24, 112], [104, 104], [206, 96], [-236, 92], [306, 104], [62, 90]], DARK = 6, MOTES = Array.from({ length: 54 }, () => ({ x: rand(-300, 300), y: rand(4, 170), z: rand(.6, 1.3), p: rand(0, TAU), v: rand(3, 9), w: Math.random() < .28 }));
   function drawFight(dt) {
@@ -245,7 +219,6 @@ module.exports = function burrow(w) {
   }
   /* what the camera leans on: Timmy and whoever is nearest him */
   const middle = () => (T.x + (on()[0] || prop || { x: 56 }).x) / 2 + 14;
-  go('gumwood');
   return { dress, middle, go, land, api: { reset, enter, carry, join, attack, throwTool: (id, to, onLand) => throwTool(id, G[to[0]], onLand, false, to.map(i => G[i])), guard, gleam, beam, cut, foeMove, rage, foeDies, befriend, slipAway, timmyFalls, setPlates, foePos, timPos, poison, cheer, flinch, roarSmall, arrive, sleep, got, goOn,
     /* how much of it is left, 1 to 0: some are drawn deeper and deeper (The Cavity) */ deep(i, k) { const g = G[i]; if (!g) return; g.left = k; if (g.L.hides) return; const was = g.deep || 0; g.deep = k > 2 / 3 ? 0 : k > 1 / 3 ? 1 : 2; if (g.deep > was && w.E.SPR[g.L.sheet] && w.E.SPR[g.L.sheet].a.gidle1) { shake(7); burst(g.x - 20, 40, 16, { c: g.L.chips || C.rock, v: 130, up: 60, s: 2.6, spin: true, life: .8, z: 90 }); } }, seems(i, n, fast) { const g = G[i]; if (!g || !g.L.hides || (g.deep || 0) === n) return; g.deep = n; if (g.L.bare) g.map = n ? g.L.bare : g.L.map; if (fast) return; sfx((g.L.heard || ['grow', 'splat'])[n], g.x); burst(g.x - 8, 48 * g.k, 16, { k: 5, c: g.L.goo, v: 90, up: 30, g: 20, s: 3, s1: 7, life: .8, floor: null, z: 90, a: .8 }); g.sx = .9; g.sy = 1.12; }, sprout: (k, what) => place.sprout && place.sprout(k, what), /* it went down, and it isn't staying down */ async rise(i) { const g = G[i]; w.punch = .05; sfx('getup', g.x); for (const f of [0, 1, 2]) { pose(g, 'down', f); await wait(130); } puffs(g.x, 2, 8, { w: 40 * g.k }); await wait(520); g.f = 3; await wait(260); g.f = 4; g.sx = .88; g.sy = 1.16; ring(g.x, 40 * g.k, g.L.goo[2], 84 * g.k, .5); shake(5); says(g, true); await wait(240); rest(g); },
     /* what was hidden isn't any more. was: it had been found already */ async found(i, was) { const g = G[i]; if (!g) return; g.deep = 1; if (was) return rest(g); sfx('reveal', g.x); glow(g.x, 50, C.gold, 80, .5); for (const f of [0, 1, 2]) { pose(g, 'open', f); shake(3); burst(g.x, 40, 8, { c: C.rock, v: 120, up: 60, s: 2.2, spin: true, life: .8, z: 90 }); await wait(150); } ring(g.x, 48, C.gold, 90, .5); await wait(260); rest(g); }, /* the snow, at Timmy's Block */ melt() { burst(T.x + 8, 58, 14, { k: 5, c: C.goo, v: 34, up: 30, g: -30, s: 2, s1: 5, life: .8, z: 92, a: .8 }); }, async mend(i) { const g = G[i]; pose(g, 'well', 0); glow(g.x, 50, C.mint[1], 60, .5); burst(g.x, 44, 12, { k: 2, c: C.mint, v: 50, up: 40, g: -20, s: 4, s1: .5, life: .8, add: true, floor: null, z: 90 }); await wait(140); g.f = 1; await wait(240); if (g.set === 'well') rest(g); },

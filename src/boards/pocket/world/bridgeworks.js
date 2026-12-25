@@ -2,7 +2,7 @@
    It heals from the front to the back, a layer for each story night: the wharf holds still and its lamps are lit, the towers across the water get their color back, and then the far shore. Until then it smokes, sparks and rattles.
    In the region's own script (regions/bridgeworks.js). */
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./gumwood.js');
+const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./candy.js');
 /* baked in porcelain, gold, water and stone; sore, and well */
 const SORE = [[34, 119], [7, 91], [13, 115], [20, 114]], HEALED = [[34, 120], [7, 90], [13, 117]];
 const SUN = hex('#ffd9a0'), GOLD = ['#fff3c4', '#ffd36b', '#e0a040'].map(hex), IRON = hex('#4a4260'), SMOKE = ['#6b5a72', '#83707f', '#54465e'].map(hex), SPARKS = ['#ffffff', '#ffe98a', '#ffb050'].map(hex), SPRAY = ['#8fd3dd', '#d9f4f2', '#ffffff'].map(hex), PETALS = ['#ffffff', '#ffd9e4', '#fff0c4', '#f7b9cf'].map(hex), GREEN = [.3, .55, .36], CHIPS = ['#fff6e6', '#e6d6c4', '#cbb8b4'].map(hex), RUBBER = ['#ff8fb4', '#ffd0e0', '#d65a8c'].map(hex), PAPER = hex('#f6f1e2'), INK = hex('#6a5f86');

@@ -2,7 +2,7 @@
    It heals from the front to the back, a layer for each story night: the meadow, then the houses and the frogs, then the hills. Until then it's dry and mauve, and what blows across it is seed.
    A mushroom grows in the grass beside Timmy, and does something for him every third turn (rules/fight.js begin): sprout(). In the region's own script (regions/papilla.js). */
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./gumwood.js');
+const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./candy.js');
 /* baked in grass, gum, coral and glass; sore, and well */
 const SORE = [[26, 53], [24, 76], [21, 107], [13, 79]], HEALED = [[26, 86], [24, 75], [21, 21], [13, 13]];
 const MOON = hex('#fff3d6'), PETALS = ['#ffffff', '#ffd9e4', '#fff0c4', '#d2c5e8', '#ffb9a0'].map(hex), GREEN = [.36, .6, .36], SEED = ['#a8929c', '#cdb9b8', '#8a7488'].map(hex), SPORE = ['#e4f8fb', '#bfe6f3', '#8fc9e4'].map(hex), THREAD = ['#ffffff', '#ece5f6', '#d2c5e8'].map(hex), FUR = ['#784c54', '#98695f', '#d2b089'].map(hex), EMBER = ['#ffeebb', '#ffc07c', '#f58c58'].map(hex), PAPER = hex('#f6f1e2'), INK = hex('#6a5f86');

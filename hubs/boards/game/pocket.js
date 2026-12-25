@@ -175,71 +175,24 @@ def("world/looks.js", function(module, require){
 const { hex, C } = require("world/kit.js");
 const swap = (slime, belly, spot) => [[15, slime], [16, belly], [17, spot]], colors = a => a.map(hex);
 const RAGE = swap(58, 59, 60), NUMB = swap(61, 62, 63);
-const TREP = { voice: 'trep', sheet: 'trep', small: 'trepling', k: .8, w: .62, map: swap(64, 65, 66), goo: colors(['#a384e0', '#7a5cc4', '#c8aef2', '#54399a']), glow: [1, .8, 1.4], face: [-6, 60, 56], reach: 42, plates: [.62, .92], moves: { drill: 'spin', twist: 'spin', dart: 'dart' } };
-const TANNY = { voice: 'tanny', sheet: 'tanny', small: 'tanling', k: .66, w: .62, map: swap(72, 65, 70), goo: colors(['#d0838a', '#a85a78', '#eeb0a2', '#783866']), glow: [1.3, .8, .9], face: [-8, 40, 56], reach: 48, plates: [.62, .85], moves: { poke: 'poke', spit: 'spit' }, tears: 1 };
 const LOOKS = {
 gingi: { voice: 'gingi', k: 1, w: 1, goo: C.goo, glow: [.8, 1.3, .7], face: [-3, 50, 82], reach: 66 },
-trep: TREP,
-redtrep: { ...TREP, map: swap(71, 65, 70), goo: C.hot, glow: [1.4, .7, .7] },
-fuso: { voice: 'fuso', sheet: 'fuso', small: 'fusling', k: .8, w: .66, map: swap(67, 4, 14), goo: colors(['#f0a03c', '#d2752f', '#fdc961', '#a24a32']), glow: [1.4, 1, .6], face: [-4, 56, 60], reach: 62, plates: [.62, .95], moves: { link: 'link', spear: 'dart', swing: 'swing' } },
-calculus: { voice: 'calculus', sheet: 'calculus', small: 'pebble', k: 1.05, w: 1.08, map: [[20, 73]], rage: [[20, 74]], numb: [[20, 62]], goo: C.rock, glow: [1.2, 1.1, .7], face: [-24, 62, 74], reach: 78, plates: [1.05, .9], moves: { slab: 'slam', grind: 'grind', fall: 'rocks' } },
-redcomplex: { voice: 'gingi', sheet: 'king', small: 'kinglet', k: 1, w: 1, map: swap(68, 69, 70), goo: C.hot, glow: [1.4, .7, .6], face: [-3, 58, 92], reach: 66, moves: { bite: 'bite', harden: 'harden', chomp: 'chomp', raft: 'rock' } },
-redtan: TANNY,
 };
 const HEALED = [[24, 75], [25, 76], [26, 77]];
-const PALS = { trep: ['palT'], fuso: ['palF'], mutans: ['palM', 99, 99, 100], lacto: ['palL', 101, 48, 102], gremlin: ['palR', 103, 65, 104], wisp: ['palW', 102, 98, 103], faecalis: ['palE', 103, 103, 104], raft: ['palO', 92, 92, 93], screw: ['palS', 8, 56, 49], overbite: ['palB', 44, 56, 52], elastic: ['palK', 87, 86, 89], candida: ['palC', 65, 10, 24], fever: ['palV', 42, 30, 9], lacework: ['palY', 52, 10, 102], echo: ['palX', 63, 13, 61], crack: ['palQ', 2, 23, 43], bats: ['palH', 53, 21, 122], platelets: ['palP', 52, 11, 53], mixup: ['palI', 21, 44, 53], highlow: ['palN', 90, 34, 53] };
+const PALS = { trep: ['palT', 64, 65, 66], fuso: ['palF', 67, 4, 14], mutans: ['palM', 99, 99, 100], lacto: ['palL', 101, 48, 102], gremlin: ['palR', 103, 65, 104], wisp: ['palW', 102, 98, 103], faecalis: ['palE', 103, 103, 104], raft: ['palO', 92, 92, 93], screw: ['palS', 8, 56, 49], overbite: ['palB', 44, 56, 52], elastic: ['palK', 87, 86, 89], candida: ['palC', 65, 10, 24], fever: ['palV', 42, 30, 9], lacework: ['palY', 52, 10, 102], echo: ['palX', 63, 13, 61], crack: ['palQ', 2, 23, 43], bats: ['palH', 53, 21, 122], platelets: ['palP', 52, 11, 53], mixup: ['palI', 21, 44, 53], highlow: ['palN', 90, 34, 53] };
 const pal = id => (PALS[id] || ['palG'])[0], worn = id => swap(...PALS[id].slice(1)), ABROAD = {}; for (const id in PALS) if (!LOOKS[id]) ABROAD[id] = { ...LOOKS.gingi, map: worn(id) };
 module.exports = { HEALED, pal, worn, swap, colors, of: id => LOOKS[id] || ABROAD[id] || LOOKS.gingi, RAGE, NUMB, LOOKS };
 });
-def("world/gumwood.js", function(module, require){
-'use strict';
-const { TAU, clamp, lerp, rand, pick, hex, C } = require("world/kit.js");
-const { HEALED } = require("world/looks.js"), SORE = [1.6, .3, .35], COLORS = ['#f7abad', '#ffecd2', '#ffd977', '#d2c5e8', '#ff9c86'].map(hex);
-const STRIPE = ['#fff3dc', '#ee8f8a'].map(hex), candy = w => (x, y, z, k, r) => { const E = w.E, c = Math.cos(r), s = Math.sin(r), q = (dx, dy, a, b, turn, col) => E.fx(0, x + (dx * c - dy * s) * k, y + (dx * s + dy * c) * k, z + 1, a * k, b * k, r + turn, 0, STRIPE[col], 1, false); q(-5, 0, 1.7, 1.7, .78, 0); q(5, 0, 1.7, 1.7, .78, 1); q(0, 0, 3.6, 2.2, 0, 0); q(-1.7, 0, .7, 2.2, 0, 1); q(1.5, 0, .7, 2.2, 0, 1); };
-module.exports = function gumwood(w) {
-const FLOWERS = Array.from({ length: 96 }, (_, i) => ({ x: -290 + (i * 37 % 96) * 6 + rand(-5, 5), y: i % 3 ? rand(9, 26) : rand(-9, -2), z: i % 3 ? -8 : 66, s: rand(3.4, 5.6), c: pick(COLORS), d: rand(0, .55), r: rand(0, 6) }));
-const SPOTS = [[-26, -5], [22, -9], [66, -6], [104, -10], [140, -5]], LINES = [[-118, 128, 2], [70, 136, 2], [236, 126, 3], [-268, 122, 3]];
-const FOLK = [[-150, 1, 0], [96, -1, 1], [196, -1, 0], [-10, 1, 1]].map(([x, dir, kind]) => ({ x, dir, kind, wait: 0, f: rand(0, 4) })), SEEN = [0, 1, 2, 4];
-let level = 0, grown = 0, sore = 0, open = 0, lean = 0, wrap = false;
-const twist = candy(w);
-const rise = x => 3 * Math.sin(x * .021 + 1) + 1.6 * Math.sin(x * .06 - 1.6);
-const ride = x => Math.sin(w.time * 1.35) * 1.4 - (x - 60) * Math.sin(lean + Math.sin(w.time * .9) * .006);
-function draw({ X, Y, dt, heal, fl }) {
-const E = w.E, V = w.V, well = Math.max(heal, level * .24);
-const layer = (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, o); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); };
-{ const r = E.SPR.far.f[0], yy = Math.round(Y(34, .5)); layer('far', 3, X(0, .35), yy, -560); if (yy - r[5] > 0) E.spr('far', 0, X(0, .35), yy - r[5] * 2 + 1, -561, { sy: -1, map: level > 2 ? HEALED : null }); }
-layer('village', 2, X(0, .8), Y(0, .95), 0); layer('ground', 1, X(0), Y(0), 0); layer('ceil', 3, X(0, .62), Y(Math.max(176, V.top - 34), .8), -90); layer('fore', 1, X(0, 1.35), Y(-74, 1.3), 330, { bias: -.16 });
-LINES.forEach(([x, y, at], i) => { if (level < at) return; E.spr('garland', w.calm ? 0 : (w.time * 2.2 + i | 0) % 4, X(x, .86), Y(y, .9), -22); E.light(X(x, .86), Y(y - 20, .9), 30, 120, .34 * fl(i + 20), C.warm, .1); });
-for (const p of FOLK.slice(0, SEEN[level])) {
-if (!w.calm) { if (p.wait > 0) p.wait -= dt; else { p.x += p.dir * dt * 9; p.f += dt * 6; if (Math.random() < dt * .12) p.wait = rand(1.5, 5); if (p.x > 270) p.dir = -1; if (p.x < -270) p.dir = 1; } }
-E.spr(p.kind ? 'gumB' : 'gumA', p.wait > 0 ? 0 : (p.f | 0) % 4, X(p.x, .97), Y(rise(p.x) + 5), -34, { sx: p.dir }); E.shadow(X(p.x, .97), Y(rise(p.x) + 3), -34, 9); if (!p.kind) E.light(X(p.x - p.dir * 8, .97), Y(rise(p.x) + 9), -16, 60, .3 * fl(p.x | 0), C.warm, .07);
-}
-open = lerp(open, sore === 2 ? 1 : 0, 1 - Math.exp(-2.4 * dt));
-if (sore) SPOTS.forEach(([x, y], i) => {
-if (sore === 1) { const k = .6 + .4 * Math.sin(w.time * 2.6 + i * 1.9); E.fx(1, X(x), Y(y), 74, 15 + 4 * k, 9 + 2 * k, 0, 0, [.95, .16, .22], .55 + .3 * k, true); E.fx(5, X(x), Y(y), 75, 5.5, 3, 0, .1, [.72, .1, .2], 1, false); E.fx(0, X(x - 1.5), Y(y + 1), 76, .5, .5, 0, 0, [1, .75, .7], 1, false); if (i % 2) E.light(X(x), Y(y + 6), 96, 62, .34 * k, SORE, .06); }
-else for (let j = 0; j < 4; j++) { const k = clamp(open * 1.6 - j * .15, 0, 1); if (k > .05) E.fx(9, X(x + [0, -7, 7, 2][j]), Y(y + [3, 0, 1, -4][j]), 76 + j, (j ? 4.4 : 7) * k, (j ? 4.4 : 7) * k, 0, i + j + Math.sin(w.time + i) * .1, COLORS[(i + j) % 5], 1, false); }
-});
-const kept = Math.min(FLOWERS.length, level * 22 + grown * 4);
-FLOWERS.forEach((f, i) => { const k = i < kept ? 1 : clamp((heal - f.d) * 3, 0, 1); if (k > 0) E.fx(9, X(f.x), Y(f.y - 4), f.z, f.s * k, f.s * k, 0, f.r + (w.calm ? 0 : Math.sin(w.time + f.r) * .1), f.c, 1, false); });
-if (wrap) { twist(X(57), Y(30), 8, 1.15, .35 + (w.calm ? 0 : Math.sin(w.time * 1.7) * .16)); const k = Math.max(0, Math.sin(w.time * .9)) ** 18; if (k > .05) E.fx(2, X(61), Y(33), 10, 5 * k, 5 * k, 0, 0, [1, .95, .8], k, true); }
-if (w.raft) { const R = w.raft, f = w.calm ? 0 : (w.time * 3 | 0) % 4, x = R.x + R.dx; E.spr('pool', f, X(R.x + 6), Y(-14), 0); E.spr('raft', f, X(x), Y(-13 + ride(60)), 2, { rot: lean + (w.calm ? 0 : Math.sin(w.time * .9) * .006), free: true }); E.light(X(x + 50), Y(72), 60, 130, .5 * fl(31), C.warm, .13); }
-return well;
-}
-return { draw, ride, picture: n => ['mappic', HEALED.slice(0, n)], wrapper(on) { wrap = on; }, ribbon(x, y, a) { w.E.fx(0, x + .5, y + 15.5, 6, 3, 3.6, a, 0, [.17, .12, .24], 1, false); w.E.fx(0, x - 1, y + 14.5, 7, .5, 1.5, a, 0, [.42, .36, .52], 1, false); twist(x + .5, y + 5, -8, .9, a - .2); }, tilt(a) { lean = a; }, reset() { sore = open = lean = 0; }, cleared() { if (sore) sore = 2; },
-well(l, n) { level = clamp(l | 0, 0, 3); grown = n || 0; }, bleed(on) { sore = on ? 1 : 0; open = 0; } };
-};
-module.exports.candy = candy;
-});
 def("world/places.js", function(module, require){
 'use strict';
-module.exports = { gumwood: require("world/gumwood.js") };
+module.exports = {};
 });
 def("world/burrow.js", function(module, require){
 'use strict';
 const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require("world/kit.js"), LOOK = require("world/looks.js"), PLACES = require("world/places.js");
 module.exports = function burrow(w) {
 const { V, calm, bit, burst, ring, glow, slash, puffs, drawBits, tween, wait, stop, shake, later, sfx } = w;
-let heal = 0, healTo = 0, place = null; const made = {};
+let heal = 0, healTo = 0, place = { draw: () => 0, reset() { }, lamps: [], dark: -1 }; const made = {};
 const AN = {};
 const T = { home: -60, x: -60, y: 0, z: 16, set: 'idle', f: 0, fps: 8, loop: true, sx: 1, sy: 1, rot: 0, flash: 0, trail: [], shield: 0, shieldTo: 0, blink: 2 }, G = [], AS = {};
 const BIG = { k: 1, z: 16, d: 0 }, NEAR = { k: .6, z: 74, d: 9 }, FAR = { k: .6, z: 6, d: 0 };
@@ -321,31 +274,9 @@ await frames(F, 'wind', [0, 1, 2], 90); F.sx = .9; F.sy = 1.12; await wait(90); 
 for (let i = 0; i < hits.length; i++) { for (let j = 0; j < 3; j++) { burst(T.x + 22, rand(22, 44), 4, { k: 2, c: C.spark, v: 150, dir: rand(1.6, 4.2), arc: .5, g: 200, s: 3, s1: .5, life: .35, add: true }); F.x = T.home + F.L.reach + rand(-2, 2); shake(1.4); await wait(38); } if (i) sfx('spin', F.x); land(hits[i], i); await wait(130); }
 pose(F, 'bite', 3); await back(F, 260);
 },
-async link(F, hits, land, m, tartar, n) {
-pose(F, 'link', 0); await wait(120); F.f = 1; await wait(130); F.f = 2; const all = on(), y = g => 36 * g.k - g.d; sfx('link', F.x); sparkle(F.x, y(F));
-for (const g of all) if (g !== F) { for (let i = 0; i <= 10; i++) bit({ k: 0, x: lerp(F.x, g.x, i / 10), y: lerp(y(F), y(g), i / 10) + Math.sin(i / 10 * PI) * 12, s: 1.8, life: .3 + i * .05, c: C.gold, z: 95, add: true }); sparkle(g.x, y(g)); g.sx = 1.08; g.sy = .94; }
-await wait(200); setPlates(n, tartar, true); sfx('grow', F.x); shake(3); for (const g of all) ring(g.x, y(g), C.rock[2], 48 * g.k, .4); await wait(180);
-if (hits.length) await WAYS.dart(F, hits, land);
-},
-async swing(F, hits, land) {
-await frames(F, 'wind', [0, 1], 90); F.ghost = 1; await tween(150, k => near(F, k, F.home, T.home + F.L.reach - 8, 8), 'in'); F.ghost = 0;
-for (let i = 0; i < hits.length; i++) { const up = i % 2; await frames(F, 'swing', up ? [2] : [0], 95); F.f = up ? 3 : 1; sfx('bite', T.x + 20); slash(T.x + 22, up ? 28 : 46, up ? -2.4 : 2.5, C.gold, 36, .24, up ? -1 : 1); land(hits[i], i); await wait(140); } await back(F);
-},
-async poke(F, hits, land) { for (let i = 0; i < hits.length; i++) { await frames(F, 'wind', [0, 1], 110); await tween(190, k => near(F, k, F.home, T.home + F.L.reach + 14, 7)); pose(F, 'poke', 0); await wait(80); F.f = 1; sfx('bite', T.x + 20); slash(T.x + 26, 26, PI, C.white, 24, .18); land(hits[i], i); await wait(140); F.f = 2; await wait(60); await back(F, 260); } },
 async stomp(F, to) { const a = F.x, d = F.d; for (let i = 1; i < 3; i++) { await tween(210, k => { F.x = lerp(a, to, (i - 1 + k) / 2); F.y = Math.sin(k * PI) * 5; }); F.y = 0; sfx('stomp', F.x); shake(4); puffs(F.x, 2 - d, 6, { w: 44 }); F.sx = 1.05; F.sy = .95; await wait(50); } },
 async slam(F, hits, land) {
 for (let i = 0; i < hits.length; i++) { await WAYS.stomp(F, T.home + F.L.reach); await frames(F, 'wind', [0, 1, 2], 80); await wait(90); pose(F, 'slam', 0); await wait(50); F.f = 1; sfx('slam', T.x + 20); shake(9); w.punch = Math.max(w.punch, .05); puffs(T.x + 20, 2, 12, { w: 34 }); burst(T.x + 20, 6, 10, { c: C.rock, v: 140, up: 90, s: 2.2, spin: true, life: .8 }); land(hits[i], i, true); await wait(230); F.f = 2; await back(F, 420); shake(2); }
-},
-async grind(F, hits, land) {
-await WAYS.stomp(F, T.home + F.L.reach - 6); for (let i = 0; i < hits.length; i++) { pose(F, 'grind', i % 2 * 2); await wait(110); sfx('rock', T.x + 20); F.f = i % 2 * 2 + 1; for (let j = 0; j < 3; j++) { burst(T.x + 22, 26, 4, { c: C.rock, v: 110, up: 40, s: 1.8, spin: true, life: .6 }); shake(2.4); await wait(40); } land(hits[i], i); await wait(130); } await back(F, 420);
-},
-async rocks(F, hits, land) {
-await frames(F, 'heave', [0, 1, 1], 130); await wait(160); F.f = 2; sfx('slam', F.x); shake(10); w.punch = Math.max(w.punch, .06); puffs(F.x, 3 - F.d, 16, { w: 60 }); ring(F.x, 8 - F.d, C.rock[2], 90, .5); await wait(130); F.f = 3;
-for (let j = 0; j < 7; j++) falling.push({ x: T.home + (j - 3) * 11 + rand(-3, 3), y: 190 + rand(0, 90), v: 0, r: rand(0, 6), vr: rand(-6, 6), f: j % 5, s: j === 3 ? 1.5 : rand(.7, 1.1) });
-sfx('rocks', T.x, 250); await wait(430); for (let i = 0; i < hits.length; i++) { shake(8); puffs(T.x, 2, 14, { w: 40 }); land(hits[i], i, true); await wait(260); }
-},
-async rock(F, hits, land) {
-on().forEach(g => setA(g, 'roar', 14)); await tween(620, k => { place.tilt(Math.sin(k * PI * 2) * .07 * (1 - k * .3)); }, 'lin'); place.tilt(0); sfx('splash', T.x); shake(6); for (let i = 0; i < 26; i++) bit({ k: 7, x: -30 + rand(-10, 20), y: rand(4, 30), vx: rand(-150, -50), vy: rand(40, 130), g: 260, s: rand(1.6, 3.2), life: rand(.5, .9), c: pick([hex('#cd9dbb'), hex('#eccbd4'), C.white]), z: 90 }); await wait(200); hits.forEach((h, i) => land(h, i, true)); await wait(260); on().forEach(rest);
 },
 };
 const sparkle = (x, y) => burst(x, y, 8, { k: 2, c: C.spark, v: 60, g: 0, s: 4, s1: .5, life: .5, add: true, floor: null, z: 95 });
@@ -399,7 +330,7 @@ async function sleep() { const at = T.home + 18; setA(T, 'run', 12); await tween
 async function got() { cheer(3); glow(T.x, 74, C.gold, 46, .5); ring(T.x, 74, C.gold, 40, .45); await wait(420); }
 async function goOn() { T.shieldTo = 0; steps(620, 5); const a = T.x; setA(T, 'run', 14); await tween(620, k => { T.x = lerp(a, 190, k * k); if (Math.random() < .35) puffs(T.x - 8, 2, 1, { s: 2.4, s1: 4.5 }); }, 'lin'); w.flash = .7; w.flashC = [.08, .04, .1]; }
 function postcard(on) { if (on) { reset(); w.span = { more: 150, x: 0 }; T.x = -52; w.wide = true; } else { w.span = null; w.wide = false; } w.home(); }
-const land = id => { if (!made[id]) { const p = made[id] = PLACES[id](w); Object.assign(PROPS, p.props); if (p.ways) Object.assign(WAYS, p.ways({ T, on, pose, setA, frames, near, back, goo })); } return made[id]; }, go = id => { place = land(id); };
+const land = id => { if (!made[id]) { const p = made[id] = PLACES[id](w); Object.assign(PROPS, p.props); if (p.ways) Object.assign(WAYS, p.ways({ T, on, pose, setA, frames, near, back, goo, rest, setPlates, sparkle, falling, WAYS })); } return made[id]; }, go = id => { place = land(id); };
 const LAMPS = [[-128, 98], [-24, 112], [104, 104], [206, 96], [-236, 92], [306, 104], [62, 90]], DARK = 6, MOTES = Array.from({ length: 54 }, () => ({ x: rand(-300, 300), y: rand(4, 170), z: rand(.6, 1.3), p: rand(0, TAU), v: rand(3, 9), w: Math.random() < .28 }));
 function drawFight(dt) {
 const X = (x, p = 1) => V.ax + (x - V.x * p) + V.jx, Y = (y, p = 1) => V.ay - (y - V.y * p) + V.jy, fl = i => 1 + .07 * Math.sin(w.time * 9 + i * 7) * Math.sin(w.time * 5.3 + i * 3);
@@ -437,7 +368,6 @@ for (const k of ['timA', 'timB', 'timC', 'gerA', 'gerB', 'gerC']) for (const n i
 for (const n in w.E.SPR.gerS.a) AS[n] = ['gerS', ...w.E.SPR.gerS.a[n]]; AN.baby = ['baby', 0, 4]; T.set = 'idle';
 }
 const middle = () => (T.x + (on()[0] || prop || { x: 56 }).x) / 2 + 14;
-go('gumwood');
 return { dress, middle, go, land, api: { reset, enter, carry, join, attack, throwTool: (id, to, onLand) => throwTool(id, G[to[0]], onLand, false, to.map(i => G[i])), guard, gleam, beam, cut, foeMove, rage, foeDies, befriend, slipAway, timmyFalls, setPlates, foePos, timPos, poison, cheer, flinch, roarSmall, arrive, sleep, got, goOn,
 deep(i, k) { const g = G[i]; if (!g) return; g.left = k; if (g.L.hides) return; const was = g.deep || 0; g.deep = k > 2 / 3 ? 0 : k > 1 / 3 ? 1 : 2; if (g.deep > was && w.E.SPR[g.L.sheet] && w.E.SPR[g.L.sheet].a.gidle1) { shake(7); burst(g.x - 20, 40, 16, { c: g.L.chips || C.rock, v: 130, up: 60, s: 2.6, spin: true, life: .8, z: 90 }); } }, seems(i, n, fast) { const g = G[i]; if (!g || !g.L.hides || (g.deep || 0) === n) return; g.deep = n; if (g.L.bare) g.map = n ? g.L.bare : g.L.map; if (fast) return; sfx((g.L.heard || ['grow', 'splat'])[n], g.x); burst(g.x - 8, 48 * g.k, 16, { k: 5, c: g.L.goo, v: 90, up: 30, g: 20, s: 3, s1: 7, life: .8, floor: null, z: 90, a: .8 }); g.sx = .9; g.sy = 1.12; }, sprout: (k, what) => place.sprout && place.sprout(k, what), async rise(i) { const g = G[i]; w.punch = .05; sfx('getup', g.x); for (const f of [0, 1, 2]) { pose(g, 'down', f); await wait(130); } puffs(g.x, 2, 8, { w: 40 * g.k }); await wait(520); g.f = 3; await wait(260); g.f = 4; g.sx = .88; g.sy = 1.16; ring(g.x, 40 * g.k, g.L.goo[2], 84 * g.k, .5); shake(5); says(g, true); await wait(240); rest(g); },
 async found(i, was) { const g = G[i]; if (!g) return; g.deep = 1; if (was) return rest(g); sfx('reveal', g.x); glow(g.x, 50, C.gold, 80, .5); for (const f of [0, 1, 2]) { pose(g, 'open', f); shake(3); burst(g.x, 40, 8, { c: C.rock, v: 120, up: 60, s: 2.2, spin: true, life: .8, z: 90 }); await wait(150); } ring(g.x, 48, C.gold, 90, .5); await wait(260); rest(g); }, melt() { burst(T.x + 8, 58, 14, { k: 5, c: C.goo, v: 34, up: 30, g: -30, s: 2, s1: 5, life: .8, z: 92, a: .8 }); }, async mend(i) { const g = G[i]; pose(g, 'well', 0); glow(g.x, 50, C.mint[1], 60, .5); burst(g.x, 44, 12, { k: 2, c: C.mint, v: 50, up: 40, g: -20, s: 4, s1: .5, life: .8, add: true, floor: null, z: 90 }); await wait(140); g.f = 1; await wait(240); if (g.set === 'well') rest(g); },
@@ -1132,7 +1062,7 @@ const r = s.f[0], [dx, dy, wide] = L.face, h = Math.round(wide * .83); return ar
 };
 api.still = (n, f, o) => { const k = 'still:' + n + f + (o && o.tag ? o.tag : ''); return art[k] || (w.E.SPR[n] ? art[k] = w.E.still(n, f, o) : ''); };
 const later = (n, get = () => w.E.load(n)) => { let coming = null; return () => coming || (coming = get().catch(e => { coming = null; throw e; })); };
-const regions = {}; api.region = (id = where) => (regions[id] || (regions[id] = later(id, () => { w.E.add(id, ART.sheets[id]); return w.E.load(id).then(() => { if (id !== where) w.E.rest(id); }); })))(); api.region().catch(() => { });
+const regions = {}; api.region = (id = where) => (regions[id] || (regions[id] = later(id, () => { w.E.add(id, ART.sheets[id]); return w.E.load(id).then(() => { if (id !== where) w.E.rest(id); }); })))();
 api.go = id => { for (const k in regions) if (k !== id) w.E.rest(k); where = id; B.go(id); }; api.map = n => { const [s, map] = B.api.picture(n); return api.still(s, 0, { map, tag: 'h' + n, amb: .42 }); };
 api.lines = later('talk', async () => { const r = await fetch(o.url('talk.json')); if (!r.ok) throw new Error('talk.json'); return r.json(); });
 api.people = later('people'); api.here = n => w.E.has(n);
@@ -2288,26 +2218,8 @@ module.exports = { person, reads, NAMES, BUILDS, GIFTS, SAYS };
 });
 def("data/scenes.js", function(module, require){
 'use strict';
-const SCENES = {
-gumwood: [
-{ id: 'picker', sprite: 'picker', name: 'A mushroom picker', says: 'A lamp, a basket, and all night to talk.', offers: ['rest', 'drawer', 'tip'], keep: ['drawer'],
-as: { rest: { name: 'Share the bench' }, drawer: { name: 'Fill the basket' }, tip: { name: 'Take the envelope' } },
-bye: { rest: 'Mind the slippery ones.', drawer: 'Ooh. That will hold a door open.', tip: 'It was under a toadstool.', no: 'More for me, then.' } },
-{ id: 'fairy', sprite: 'fairy', name: 'A tooth fairy on her break', says: '“Six more pillows,” she says, with her shoes off. “Then I’m home.”', offers: ['tip', 'bargain', 'rest'], keep: ['tip', 'rest'],
-as: { tip: { name: 'Ask what a molar pays', text: 'She pays $40, up front.' }, bargain: { name: 'Borrow her wand' }, rest: { name: 'Sit on the step' } },
-bye: { tip: 'Don’t spend it on candy.', bargain: 'It nips a little.', rest: 'Feet up. Fairy’s orders.', no: 'Floss!' } },
-{ id: 'hopeful', sprite: 'hopeful', name: 'A germ with a résumé', says: '“I’ve been in plaque since I was small,” it says. “I’d like to work with people.”', offers: ['riddle', 'polish', 'tip'], keep: ['riddle', 'polish'], asks: 'Help it practice for the interview',
-as: { riddle: { name: 'Practice the interview' }, polish: { name: 'Give it a trial shift' }, tip: { name: 'Read the résumé', text: 'There’s $40 tucked inside it.' } },
-bye: { polish: 'I can start Monday!', tip: 'That was for the bus. Keep it!', right: 'It writes that down, twice.', wrong: 'It says that’s what it would have said.', no: 'You’ll keep it on file?' } },
-{ id: 'box', sprite: 'box', name: 'A locked box', says: '“Password?” says the lock. “I also take flattery.”', offers: ['riddle', 'bargain', 'tip'], keep: ['bargain', 'tip'], asks: 'The lock has a question',
-as: { riddle: { name: 'Guess the password' }, bargain: { name: 'Reach in anyway' }, tip: { name: 'Give it a shake', text: 'It coughs up $40.' } },
-bye: { bargain: 'Ha! Worth it?', tip: 'Rude. Effective, but rude.', right: 'The lock sulks open.', wrong: 'The lock feels bad for you.', no: 'Nobody ever stays.' } },
-{ id: 'debate', sprite: 'debate', name: 'Two papillae, arguing', says: '“Floss, then brush!” “Brush, then floss!” They’ve been at it since Tuesday.', offers: ['polish', 'swap', 'rest'], keep: ['swap'],
-as: { polish: { name: 'Let them both show you' }, swap: { name: 'Settle it with a trade' }, rest: { name: 'Listen for a while' } },
-bye: { polish: 'See? Both, every day.', swap: 'We agree on this one!', rest: 'You’re a good listener.', no: 'He agrees with me!' } },
-],
-};
-const scenes = region => SCENES[region] || SCENES.gumwood, scene = id => Object.values(SCENES).flat().find(s => s.id === id) || SCENES.gumwood[0];
+const SCENES = {};
+const scenes = region => SCENES[region] || SCENES.gumwood || [], scene = id => Object.values(SCENES).flat().find(s => s.id === id) || scenes('gumwood')[0] || {};
 module.exports = { SCENES, scenes, scene };
 });
 def("rules/memory.js", function(module, require){
@@ -3347,7 +3259,7 @@ const outside = () => W && W.sky ? { ...heard(W.sky), color: tint(W.sky) } : {};
 let R = 'gumwood', picked = null; const TALE = () => 'story:' + R, FLOWERS = () => 'flowers:' + R, TURN = () => 'heard:' + R, who1 = () => PATIENTS[R], NAME = () => REGIONS.find(r => r.id === R).name, told = (k, when, r = R) => `told:${r}:${k}:${when}`, far = r => save.far('story:' + r);
 const places = () => Object.keys(PATIENTS).filter(r => r === 'gumwood' || far('gumwood') > 2);
 function where() { const l = places(), left = ((save.tonight || {}).night || {}).region; R = Object.hasOwn(PATIENTS, left || '') ? left : l.includes(picked) ? picked : l.find(r => far(r) % 3) || l.find(r => !far(r)) || l[save.fights % l.length]; }
-const fetched = async (r = R) => { if (!PLACES[r]) await engine.loadScript(url(r + '.js')); await W.region(r); };
+const script = async (r = R) => { if (!PLACES[r]) await engine.loadScript(url(r + '.js')); }, fetched = async (r = R) => { await script(r); await W.region(r); };
 const tune = () => who1().tune || R, below = () => { sound.grown(save.far(TALE())); sound.air(tune()); sound.song(tune(), save.far(TURN())); };
 function radio(id) { if (!sets || !sound.here) return; const all = Object.keys(sets).filter(k => { const s = sets[k]; return [...s.things, s.paper, s.floor].every(t => save.goods[t[0]]); }).map(k => 'radio_' + k), now = id && all.find(k => !tunes.includes(k)); tunes = all; sound.radio(all, now); if (now) page.shout('A new tune on the radio!', 'gold'); }
 let sets = null, tunes = [];
@@ -3511,9 +3423,9 @@ setPhase('talk');
 });
 }
 const owed = () => { for (const r of places()) { const k = Math.min(3, far(r)); if (k && save.has(told(k, 'before', r)) && !save.has(told(k, 'after', r))) { R = r; return k; } } return 0; };
-async function arrived() {
+async function arrived(first) {
 let here = false; const slow = setTimeout(() => { if (!here && !closed) page.sheet('<div class="dp-body"><p class="dp-lead" role="status">Walking down to ' + NAME() + '…</p></div>', 'One moment'); }, 500);
-try { await fetched(); } catch (e) { if (!closed) stuck(NAME() + ' couldn’t load. Check your connection and open the game again. Everything you’ve earned is saved.'); return false; } finally { here = true; clearTimeout(slow); }
+try { await (first ? script() : fetched()); } catch (e) { if (!closed) stuck(NAME() + ' couldn’t load. Check your connection and open the game again. Everything you’ve earned is saved.'); return false; } finally { here = true; clearTimeout(slow); }
 return !closed;
 }
 function plan() {
@@ -3542,7 +3454,7 @@ function dressed() { const night = n, on = () => { const P = more2(); if (closed
 function down() { inside = false; chat.night(); more().catch(() => { }); W.go(R); W.well(save.far(TALE()), save.far(FLOWERS())); W.wrapper(save.has(told(1, 'after')) && !save.has('wrap:' + R)); W.scene('fight'); W.reset(); }
 const music = () => { sound.start(); sound.play('lock'); below(); $('panel').hidden = true; };
 async function begin(t, { kit = 'student', helper = null, depth = 0 }) {
-if (phase !== 'title') return; save.mark(TURN(), save.far(TURN()) + 1); music(); const pal = helper && t.pals.find(p => p.id === helper); e = null; setPhase('act'); page.layout(); if (t.teach !== 1) { if (!await arrived()) return; await tell(t.story, 'before'); if (closed) return; below(); }
+if (phase !== 'title') return; save.mark(TURN(), save.far(TURN()) + 1); music(); const pal = helper && t.pals.find(p => p.id === helper); e = null; setPhase('act'); page.layout(); if (!await arrived(t.teach === 1)) return; if (t.teach !== 1) { await tell(t.story, 'before'); if (closed) return; below(); }
 down(); picked = null; n = nights.create({ seed: Math.floor(Math.random() * 1e9), region: R, story: t.story, kit, depth, helper: pal && { ...pal }, mood: t.mood, rooms: Object.fromEntries(Object.entries(save.levels).filter(([r]) => NIGHT[r])), staff: save.staff, pool: pool(), solace: t.solace, gentle: t.back, carried: t.carry, teach: t.teach }); if (t.kits.length > 1 || t.pals.length || t.deep) save.setPack({ kit, helper: helper || '', depth }); dressed();
 { const r = notes.forNight(save.read, t.night), more = byDay(save.levels, 'library', 'pay'); if (r && more) n.read = { units: r.units.slice(), pay: more, sum: 0 }; } save.setCarry(null);
 if (t.solace) save.setSolace(false); save.began(); number = save.fights; const A = engine.state.arcade; if (A && A.plays) { A.plays[ID] = (A.plays[ID] || 0) + 1; engine.save(); }
@@ -3550,7 +3462,7 @@ Q = queue.start(); missed = []; given = 0; cur = null; if (t.teach === 1) nights
 settle(); setPhase('act'); page.layout(); if (n.stage === 'fight') return stop(); stop({ came: true });
 }
 async function carry(was) {
-if (phase !== 'title') return; music(); if (was.night.teach !== 1) { setPhase('act'); if (!await arrived()) return; } down(); ({ night: n, q: Q, given } = was); dressed(); e = null; number = save.fights; missed = was.missed.map(i => bank.byId.get(i)).filter(Boolean); coached = true;
+if (phase !== 'title') return; music(); setPhase('act'); if (!await arrived(was.night.teach === 1)) return; down(); ({ night: n, q: Q, given } = was); dressed(); e = null; number = save.fights; missed = was.missed.map(i => bank.byId.get(i)).filter(Boolean); coached = true;
 const q = was.asked && bank.byId.get(was.asked.id); cur = q ? { ...was.asked, q } : null; stop({ back: true });
 }
 let inside = false;
@@ -3671,7 +3583,7 @@ let pictures = true; try { await engine.figures(); } catch (e) { pictures = fals
 if (closed) return; bank = bankOf.make(engine.questions, pictures);
 try {
 const w = await world({ canvas: $('view'), root: page.el, url, when: () => ({ ...window.DP_WHEN, ...hour0 }), gone: () => closed, onLost: () => stuck('The graphics stopped on this device. Your answers and money are saved. Open the game again to carry on.') });
-if (closed) { w.close(); return; } W = w;
+if (closed) { w.close(); return; } W = w; fetched('gumwood').catch(() => { });
 } catch (e) { if (!closed) { console.error(e); stuck('The game couldn’t start in this browser. Try another browser or device. Your questions are all in the Question Bank.'); } return; }
 try { await W.season(); } catch (e) { } if (closed) return;
 { const coming = W.rooms().then(() => { if (!closed && phase === 'rooms') rooms(); }, () => { }); if (save.rooms.length || save.levels.op > 1 || save.levels.wait > 1) await Promise.race([coming, new Promise(r => setTimeout(r, 4000))]); if (closed) return; }

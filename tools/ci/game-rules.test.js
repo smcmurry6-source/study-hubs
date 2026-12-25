@@ -3,6 +3,7 @@
 // germ, kit, mood and Depth, and fails when one is added without a check.
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict'), eq = assert.deepEqual, ok = assert.ok;
+require('../../src/boards/pocket/regions/gumwood.js');      // who you meet there: its own script brings them
 const src = '../../src/boards/pocket/', F = require(src + 'rules/fight.js'), N = require(src + 'rules/night.js'), pathOf = require(src + 'rules/path.js'), { next } = require(src + 'rules/rng.js');
 const { DEF, FAMILIES, BAG, say } = require(src + 'data/instruments.js'), CHARMS = require(src + 'data/charms.js'), KITS = require(src + 'data/kits.js'), MOODS = require(src + 'data/moods.js'), DEPTHS = require(src + 'data/depths.js');
 const { GERMS, PARTS, FIRST, byRegion } = require(src + 'data/germs.js'), { REGIONS } = require(src + 'data/regions.js'), WORDS = require(src + 'data/words.js'), TRADES = require(src + 'data/encounters.js'), ROOM = require(src + 'data/night-rooms.js');

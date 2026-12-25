@@ -4,7 +4,7 @@
      env       the light over it, from the burrow's                 props where whoever you meet stands
      ways      how its germs attack (burrow.js WAYS): the ones only they have */
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./gumwood.js');
+const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./candy.js');
 /* baked in snow, crystal and stone; sore, and well */
 const SORE = [[32, 78], [13, 79]], HEALED = [[32, 109], [13, 110], [34, 111]];
 const ACID = hex('#b9c069'), WHITE = hex('#f4f8ff'), SKY = ['#5ff0c0', '#54c8f0', '#9a8cf5', '#e48ad8'].map(hex), PETALS = ['#ffffff', '#dbeaff', '#cfe3ff', '#f3e6ff'].map(hex), WET = ['#d8e06a', '#a9c24a', '#f1f5a8'].map(hex), SUGAR = ['#ffffff', '#ffe9f0', '#ffd6e2'].map(hex);

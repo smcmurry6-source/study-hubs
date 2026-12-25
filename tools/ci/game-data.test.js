@@ -5,9 +5,9 @@
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const root = path.join(__dirname, '../..'), data = f => require(path.join(root, 'src/boards/pocket/data', f)), { eq, ok } = { eq: assert.deepEqual, ok: assert.ok }, keys = Object.keys;
 const { INSTRUMENTS, DEF, FAMILIES, BAG, say } = data('instruments.js'), CHARMS = data('charms.js'), KITS = data('kits.js'), MOODS = data('moods.js'), TRADES = data('encounters.js'), ROOMS = data('rooms.js'), NIGHT_ROOMS = data('night-rooms.js'), DAY_ROOMS = data('day-rooms.js').DAY, WORDS = data('words.js');
-/* every region but the first has a script of its own (src/boards/pocket/regions/), which puts its people, its place and its pictures where the first one's are */
+/* every region has a script of its own (src/boards/pocket/regions/), which puts its people, its place, its looks and (but for Gumwood's, which are the first ones) its pictures with the rest */
 const BUILT = fs.readdirSync(path.join(root, 'src/boards/pocket/regions')).filter(f => /^[a-z]+\.js$/.test(f)).map(f => require(path.join(root, 'src/boards/pocket/regions', f)).id);
-const ALL = ['gumwood', ...BUILT];      // Gumwood comes with the game: it has no script of its own
+const ALL = BUILT;
 const { GERMS, PARTS, FIRST } = data('germs.js'), { REGIONS } = data('regions.js'), { LESSONS, FOUND } = data('lessons.js'), PICTURES = data('pictures.js'), { SCENES } = data('scenes.js'), { STORY, FACES } = data('story.js'), { SHELVES } = data('milestones.js'), LOOKS = require(path.join(root, 'src/boards/pocket/world/looks.js')).LOOKS, DRAWN = Object.assign({}, ...Object.values(require(path.join(root, 'src/boards/pocket/world/atlas.js')).sheets).map(x => x.s)), pictured = new Set(PICTURES.names);
 /* a new region's songs and sounds come a session after its pictures (DP-11b, DP-12b): until they do, it plays the ones of the region in its `tune` */
 const SUNG = ALL.filter(r => { const { tune } = data('patients.js')[r]; ok(!tune || ALL.includes(tune), r); return !tune; });
@@ -52,7 +52,7 @@ test('everyone in a region with its own scenes is drawn: the germs, the ones tha
   }
 });
 test('a region that’s built is whole: its place, its patient, its germs’ ways of moving, and both its healings', () => {
-  const PLACES = require(path.join(root, 'src/boards/pocket/world/places.js')), PATIENTS = data('patients.js'), { TELLS } = require(path.join(root, 'src/boards/pocket/rules/talk.js')), { REGULARS } = data('town.js'); eq(keys(PLACES).sort(), ['gumwood', ...BUILT].sort()); eq(keys(PATIENTS).sort(), keys(PLACES).sort()); eq(keys(TELLS).sort(), keys(PLACES).sort()); eq(keys(SCENES).sort(), keys(PLACES).sort()); eq(keys(STORY).sort(), keys(PLACES).sort());
+  const PLACES = require(path.join(root, 'src/boards/pocket/world/places.js')), PATIENTS = data('patients.js'), { TELLS } = require(path.join(root, 'src/boards/pocket/rules/talk.js')), { REGULARS } = data('town.js'); eq(keys(PLACES).sort(), BUILT.slice().sort()); eq(keys(PATIENTS).sort(), keys(PLACES).sort()); eq(keys(TELLS).sort(), keys(PLACES).sort()); eq(keys(SCENES).sort(), keys(PLACES).sort()); eq(keys(STORY).sort(), keys(PLACES).sort());
   for (const r in PATIENTS) { const p = PATIENTS[r]; ok(REGULARS[p.who], r); eq(p.nights.length, 3, r); [...p.nights, p.again, p.what].forEach(t => line(t, r)); ok(p.name && p.clear, r); if (p.rule) { name(p.rule[0], r); line(p.rule[1], r); } } for (const r of BUILT) ok(keys(LOOKS).some(id => GERMS[id] && GERMS[id].region === r), r);
 });
 test('five people to meet in a region, each with trades of their own words, true to what the trade does', () => {
@@ -81,7 +81,7 @@ test('the story is told in two to six lines at a time, and nobody is more than 4
 test('each sheet is two pictures, the shape half the size and three across, and a region is under 700 KB', () => {
   const { sheets } = require(path.join(root, 'src/boards/pocket/world/atlas.js')), at = n => `hubs/boards/game/${n}.webp`, size = n => fs.statSync(path.join(root, at(n))).size;
   for (const n in sheets) { const { w, h } = sheets[n]; eq(webp(at(n)), [w, h], n); eq(webp(at(n + '-shape')), [w / 2 * 3, h / 2], n); }
-  const kb = ['burrow', 'gumwood'].reduce((a, n) => a + size(n) + size(n + '-shape'), 0) / 1024; ok(kb <= 700, `Gumwood is ${Math.round(kb)} KB`); for (const r of BUILT) { const k = (size(r) + size(r + '-shape')) / 1024; ok(k <= 700, `${r} is ${Math.round(k)} KB`); }
+  const kb = ['burrow', 'gumwood'].reduce((a, n) => a + size(n) + size(n + '-shape'), 0) / 1024; ok(kb <= 700, `Gumwood is ${Math.round(kb)} KB`); for (const r of BUILT.filter(r => r !== 'gumwood')) { const k = (size(r) + size(r + '-shape')) / 1024; ok(k <= 700, `${r} is ${Math.round(k)} KB`); }
 });
 test('every sound the game plays is in the packs, every one in them is played, and every song and voice is whole', () => {
   const src = path.join(root, 'src/boards/pocket'), S = require(path.join(src, 'sound/list.json')), all = fs.readdirSync(src, { recursive: true }).filter(f => f.endsWith('.js') && !f.startsWith('sound')).map(f => fs.readFileSync(path.join(src, f), 'utf8')).join('\n');

@@ -3,9 +3,15 @@
 var made = {};
 function require(k){ return made[k] || window.BoardsPocketParts(k); }
 function def(k, f){ var m = { exports: {} }; f(m, require); made[k] = m.exports; }
+def("world/candy.js", function(module, require){
+'use strict';
+const { hex } = require("world/kit.js");
+const STRIPE = ['#fff3dc', '#ee8f8a'].map(hex), candy = w => (x, y, z, k, r) => { const E = w.E, c = Math.cos(r), s = Math.sin(r), q = (dx, dy, a, b, turn, col) => E.fx(0, x + (dx * c - dy * s) * k, y + (dx * s + dy * c) * k, z + 1, a * k, b * k, r + turn, 0, STRIPE[col], 1, false); q(-5, 0, 1.7, 1.7, .78, 0); q(5, 0, 1.7, 1.7, .78, 1); q(0, 0, 3.6, 2.2, 0, 0); q(-1.7, 0, .7, 2.2, 0, 1); q(1.5, 0, .7, 2.2, 0, 1); };
+module.exports = { candy };
+});
 def("world/canals.js", function(module, require){
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require("world/kit.js"), { candy } = require("world/gumwood.js");
+const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require("world/kit.js"), { candy } = require("world/candy.js");
 const SORE = [[34, 114], [13, 115]], HEALED = [[34, 116], [13, 117], [43, 118]];
 const MOON = hex('#f3efd2'), PALE = hex('#cfe6f2'), MURK = ['#6f8a5e', '#8fa66b', '#53704f'].map(hex), SPRAY = ['#8fd3dd', '#d9f4f2', '#ffffff'].map(hex), PETALS = ['#ffffff', '#ffd9e4', '#fff0c4', '#f7b9cf'].map(hex), BOLT = ['#ffffff', '#ffe98a', '#a9ecff'].map(hex), WORDS = ['#3c3357', '#5d4f7e', '#8a7bb0'].map(hex), PAPER = hex('#f6f1e2'), FOLD = hex('#c9c6d6'), CUT = [.7, .72, .9], POLE = ['#2e7d74', '#cfd6e6', '#d98f3f'].map(hex);
 const CARVING = ['..............#', '...............#', '#################', '...............#', '..............#', '', '', '.###......#', '#...#.....#', '#...#.....#', '#####.....#..........##', '#...#.....#.........#', '#...#.....#..........#', '#...#..#..####..#.....#', '....................##'];

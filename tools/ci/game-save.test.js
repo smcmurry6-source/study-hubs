@@ -3,6 +3,7 @@
 // migration_v111's (tools/release/game.js checks the real one).      node --test tools/ci/game-save.test.js
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict'), eq = assert.deepEqual, ok = assert.ok, fs = require('node:fs'), path = require('node:path');
+require('../../src/boards/pocket/regions/gumwood.js');      // who you meet there: its own script brings them
 const src = '../../src/boards/pocket/', saves = require(src + 'save.js'), F = require(src + 'rules/fight.js'), N = require(src + 'rules/night.js'), ROOMS = require(src + 'data/rooms.js'), tonight = require(src + 'rules/tonight.js'), queue = require(src + 'learn/queue.js'), P = require('../pocket/player.js'), { REGIONS } = require(src + 'data/regions.js');
 const clone = x => JSON.parse(JSON.stringify(x)), same = (a, b, m) => assert.equal(saves.text(a), saves.text(b), m);
 const store = (was = {}) => ({ m: { ...was }, getItem(k) { return k in this.m ? this.m[k] : null; }, setItem(k, v) { this.m[k] = String(v); } });

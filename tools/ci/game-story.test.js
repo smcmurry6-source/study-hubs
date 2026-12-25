@@ -3,7 +3,7 @@
 //      node --test tools/ci/game-story.test.js
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict'), eq = assert.deepEqual, ok = assert.ok;
-require('../../src/boards/pocket/regions/enamel.js'); require('../../src/boards/pocket/regions/canals.js'); require('../../src/boards/pocket/regions/bridgeworks.js'); require('../../src/boards/pocket/regions/papilla.js'); require('../../src/boards/pocket/regions/echo.js'); require('../../src/boards/pocket/regions/redline.js');
+require('../../src/boards/pocket/regions/gumwood.js'); require('../../src/boards/pocket/regions/enamel.js'); require('../../src/boards/pocket/regions/canals.js'); require('../../src/boards/pocket/regions/bridgeworks.js'); require('../../src/boards/pocket/regions/papilla.js'); require('../../src/boards/pocket/regions/echo.js'); require('../../src/boards/pocket/regions/redline.js');
 const src = '../../src/boards/pocket/', data = f => require(src + 'data/' + f), BACK = data('callbacks.js'), MOLAR = data('molar.js'), NOTICE = data('notice.js'), { STAFF, REGULARS } = data('town.js'), PAY = data('staff.js'), ROOMS = data('rooms.js'), GERM = data('germs.js'), THINGS = data('things.js'), { scene } = data('scenes.js'), KITS = data('kits.js');
 const T = require(src + 'rules/talk.js'), M = require(src + 'rules/memory.js'), P = require(src + 'rules/molar.js'), N = require(src + 'rules/night.js'), saves = require(src + 'save.js'), { WRAPS } = require(src + 'ui/notice.js');
 const DAY = 864e5, NOW = Date.UTC(2027, 3, 20, 15), HOUR = 36e5, clone = x => JSON.parse(JSON.stringify(x)), keys = Object.keys;
