@@ -94,7 +94,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] The boards hub live with the game
 - [ ] The lore, threads, callbacks and small details of [LORE.md](../../docs/boards/game/LORE.md) (DP-09b, every region, paid off in DP-18; Sam, 2026-12-23)
 - [x] More than one song a place, cycling, and music that reacts to the game ([ART_AND_SOUND.md](../../docs/boards/game/ART_AND_SOUND.md), DP-10c, 2026-12-24; Sam, 2026-12-23)
-- [ ] Two songs with their reacting parts for each of the other seven regions, by ART_AND_SOUND.md's recipe (DP-11 to DP-18). *Enamel Heights (DP-11b), the Canals (DP-12b), Bridgeworks (DP-13b) and Papilla Meadows (DP-14b) have theirs, 2026-12-25; three regions to go*
+- [ ] Two songs with their reacting parts for each of the other seven regions, by ART_AND_SOUND.md's recipe (DP-11 to DP-18). *Enamel Heights (DP-11b), the Canals (DP-12b), Bridgeworks (DP-13b), Papilla Meadows (DP-14b) and Echo Caverns (DP-15b) have theirs, 2026-12-25; two regions to go: The Red Line (DP-16b) and The Night Fair*
 - [x] Room for the last films: `more.js` is at 53.9 of 60 KB with five of them, so give the films a file of their own, or each region its own (DP-15; BUILD.md, DP-14b's note). *Each is in its region's own script since DP-15, 2026-12-25: `more.js` is at 44.3*
 - [x] More room for colors before DP-14 draws a region: five ramps are left, 123 to 127 (BUILD.md, DP-13's note). *DP-14 needed none of them, 2026-12-25: it shares older ramps, swapped when they're drawn, and the next regions can too*
 - [ ] Sam's word on the whole of the music, from the recording of 2026-12-24 or by playing: only the first six songs were heard before the rest were written
@@ -181,5 +181,7 @@ at the first unticked brief, on `claude/boards-hub`.
   Looked at by script, not on a real phone. Quill's, the germs' and everyone else's lines are the agent's writing. **Next: DP-15b.**
 - 2026-12-25: **DP-15b done**: Echo Caverns has two songs of its own that react as the others do, its germs' voices, air and effects, and a film of 11 beats that ends Quill's story and Act 2. Measured and looked at by script at four sizes and in four seasons, not on a real phone; an agent can't hear, so whether the songs are any good is Sam's to say.
   Old Wisdom's, the dark's and Timmy's lines in the film are the agent's writing. **Next: DP-16, The Red Line.**
+- 2026-12-25: **DP-16 done**: The Red Line, with five germs, five passengers to meet, a train that pulls into a station every third turn, Nell's three nights and how the line heals. Split as the last ones were: its songs, sounds and staged ending are DP-16b, and Gumwood's music plays there until then.
+  Looked at by script, not on a real phone. Nell's, the germs' and everyone else's lines are the agent's writing. **Next: DP-16b.**
 
 ## Outcome

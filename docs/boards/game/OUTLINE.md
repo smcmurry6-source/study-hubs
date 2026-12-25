@@ -29,7 +29,7 @@ open." The waiting-room clock says ten past four. The headlamp on the hook has *
 
 **Act 3: who has been leaving the candy?**
 
-- **The Red Line** (Nell; DP-16). The map has a stop scratched off it. Nell has never stopped there; tonight someone rings the bell.
+- **The Red Line** (Nell; built). The map has a stop scratched off it, and everybody has a reason for it. Somebody rings for it each night, somebody who had to stack three suitcases to reach the cord. On the third night Nell stops: a swept platform with nobody on it, and music up the hill. By morning the stop is back on the map, in crayon.
 - **The Night Fair** (Pip; DP-17). It's so bright that someone would have to come. One seat in the front row has a ribbon on it, and always has. Three acts, and the Ringmaster won't
   take off the mask, until you whistle the five notes the right way round. It's **Sweet**: the first germ Linwood ever befriended, who waited eleven years, then lit every light there is.
 
