@@ -3,6 +3,9 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-25 · DP-15b, Echo Caverns sounds like itself, and the end of Act 2.** Two songs (evensong in E flat minor for a choir, bowed metal and deep drums, where the back of the cave sings each phrase again; the late show in A minor, a walking bass and finger snaps at three in the morning), each with its fight, its modes and the four beds it grows through; five germs' voices, drips,
+wings, and the room lighting up and going dark. After Quill's third night a film of 11 beats, 53 seconds: Old Wisdom asleep in four pieces, the dark that says good night first, A.L.'s last note, Quill on the air saying how it ends, Timmy shaking his head, and a board with a pin for every wrapper that shows the ones you've found.
+
 **2026-12-25 · DP-15, Echo Caverns.** The sixth region: a dark cathedral of bone hung with x-ray films, where each right answer in a row lights more of the room and a wrong one puts it out. Five germs (Echo, whose move you can't see until you light it; Crack; Sinus Bats; Nerve; and Old Wisdom, who comes apart in four pieces),
 five people to meet, Professor Quill's three nights, the last of A.L.'s notes, and how it heals. No new color ramp. Each region's film moved into the region's own script, which gave the second script 10 KB back. Its songs, sounds and film are DP-15b.
 
