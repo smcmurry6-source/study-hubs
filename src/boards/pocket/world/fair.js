@@ -14,7 +14,7 @@ module.exports = function fair(w) {
   const twist = candy(w), STARS = Array.from({ length: 60 }, () => ({ x: rand(-330, 330), y: rand(90, 360), p: rand(0, TAU), s: Math.random() < .14 ? .9 : .5 }));
   const FLOWERS = Array.from({ length: 60 }, (_, i) => ({ x: -304 + i * 10.3 + rand(-3, 3), y: i % 2 ? 15 + rand(-1, 3) : rand(-7, -3), s: rand(2.2, 3.8), c: pick(PINKS), d: rand(0, .55), r: rand(0, 6), z: i % 2 ? -26 : 63 }));
   const LINES = [[-30, 118, 1], [150, 112, 1], [-212, 116, 2], [330, 110, 3]], FOLK = [[-160, 1, 0], [124, -1, 1], [232, -1, 0], [-52, 1, 1]].map(([x, dir, kind]) => ({ x, dir, kind, wait: 0, f: rand(0, 4) })), SEEN = [0, 1, 2, 4];
-  let level = 0, wrap = false, asleep = false, turned = 0, who = null, bang = 4, spin = -1;
+  let level = 0, wrap = false, asleep = false, clear = false, turned = 0, who = null, bang = 4, spin = -1;
   function draw({ X, Y, dt, heal, fl }) {
     const E = w.E, V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time, top = Math.max(186, V.top - 16), P = .8, VY = .95, on = level ? 1 : clamp(heal * 1.4, 0, 1);
     // which way everything goes: back, until the first night's put right. It slows down and thinks about it, in between
@@ -37,9 +37,9 @@ module.exports = function fair(w) {
     // what the organ's playing: it goes in, and then one day it comes out
     if (!w.calm) for (let i = 0; i < 5; i++) { const k0 = (t * .16 + i / 5) % 1, k = spin > 0 ? k0 : 1 - k0, x = X(62 + i * 5 + Math.sin(k * 7 + i) * 9 * k, P), y = Y(68 + k * 58, VY), a = Math.min(1, k * 5, (1 - k) * 3) * .9, c = on > .5 ? PINKS[i] : [.8, .74, .95]; E.fx(0, x + 1.5, y - 3.4, 22, .5, 3.4, 0, 0, c, a, false); E.fx(0, x + 2.6, y - 6.4, 22, 1.4, .8, .4, 0, c, a, false); E.fx(7, x, y, 22, 2, 1.6, 0, 0, c, a, false); }
     LINES.forEach(([x, y, at], i) => { E.spr('fgarland', w.calm ? 0 : (w.time * 2.2 + i | 0) % 4, X(x, .86), Y(y, .9), 30); E.light(X(x, .86), Y(y - 18, .9), 44, 110, (level >= at ? .36 : .2) * fl(i + 20), C.warm, .07); });
-    const busy = who && who().length;   // nobody walks through a fight: they watch from the ends of it
+    const busy = clear || who && who().length, off = clear ? 96 : 130;   // nobody walks through a fight, or past the kept seat in the film: they watch from the ends of it
     for (const p of FOLK.slice(0, asleep ? 0 : SEEN[level])) {
-      if (busy && Math.abs(p.x) < 130) { p.dir = p.x < 0 ? -1 : 1; p.wait = 0; p.x = w.calm ? 134 * p.dir : p.x + p.dir * dt * 30; }
+      if (busy && Math.abs(p.x) < off) { p.dir = p.x < 0 ? -1 : 1; p.wait = 0; p.x = w.calm || clear ? (off + 4) * p.dir : p.x + p.dir * dt * 30; }
       if (!w.calm) { if (p.wait > 0) p.wait -= dt; else { p.x += p.dir * dt * 9; p.f += dt * 6; if (Math.random() < dt * .14) p.wait = rand(1.5, 5); if (p.x > 270) p.dir = -1; if (p.x < -270) p.dir = 1; } }
       E.spr(p.kind ? 'faiB' : 'faiA', p.wait > 0 ? 0 : (p.f | 0) % 4, X(p.x), Y(2), 3, { sx: -p.dir, bias: .05 }); E.shadow(X(p.x), Y(3), 2, 9);
     }
@@ -97,5 +97,5 @@ module.exports = function fair(w) {
     };
   }
   return { draw, env, ways, wet: PINKS, ride: () => 0, lamps: [], dark: -1, glare: .5, props: { agree: { x: 50, light: [0, 34], w: 50 }, hopeful8: { x: 54, light: [-10, 40], w: 44 }, box8: { x: 54, light: [0, 50], w: 50 }, rider: { x: 54, light: [0, 40], w: 44 }, teller: { x: 54, light: [0, 40], w: 48 } }, picture: n => ['fmappic', n ? HEALED.slice(0, n).concat(SORE.slice(n)) : SORE],
-    wrapper(v) { wrap = v; }, ribbon() { /* none, up there */ }, tilt() { /* it's a boardwalk */ }, reset() { asleep = false; }, film(a, night) { asleep = night; }, cleared() { /* people come */ }, well(l) { level = clamp(l | 0, 0, 3); }, bleed() { /* only in Gumwood */ } };
+    wrapper(v) { wrap = v; }, ribbon() { /* none, up there */ }, tilt() { /* it's a boardwalk */ }, reset() { asleep = clear = false; }, film(a, night) { asleep = night; clear = true; }, cleared() { /* people come */ }, well(l) { level = clamp(l | 0, 0, 3); }, bleed() { /* only in Gumwood */ } };
 };

@@ -75,8 +75,8 @@ module.exports = ({ said, look, person, tim, BED, note, desk, PIN, PINS }) => {
           const at = w.land('fair'); at.reset(); at.well(3); at.film(null, false); at.draw({ X, Y, dt: k.still ? 0 : 1 / 60, heal: 0, fl: flick });
           const x = 13, y = 12, nod = k.still ? 0 : Math.max(0, Math.sin(w.time * 1.5)) * .8; sweet(k.still ? 0 : Math.floor(now() * 1.3) % 4, x, y - nod, 40, { sx: -.8, sy: .8 });
           /* its blanket, which was over the arm of the chair */ for (let q = 0; q < 11; q++) { const a = 13 + q * .25; box(x, y + 9 - q, 46, a + 1, .5, DARKER, 1); box(x, y + 9 - q, 47, a, .5, q % 4 === 1 ? [1, .93, .8] : q % 4 === 3 ? [.96, .74, .4] : [.36, .62, .6], 1); } for (let q = -12; q < 13; q += 4) box(x + q, y - 3, 47, .5, 1.5, [1, .93, .8], 1);
-          bow(-10, 25, 48, .8);
-          light(x, y + 16, 90, 62, .5 * flick(1), WARM, .08); k.timmy('timA', k.still ? 0 : Math.floor(t * 5) % 3, 62, 0, 60, { sx: -1 }); light(46, 46, 96, 90, .3, [1.25, 1.1, .85], .04);
+          /* small, and above its card, which says KEPT */ for (const d of [-1, 1]) { for (let q = 0; q < 7; q++) box(-10 + d * (1.5 + q), 32.5, 48, .5, 1 + q * .5, q === 6 ? [.66, .2, .28] : CORAL, 1); for (let q = 0; q < 4; q++) box(-10 + d * (1 + q), 30.5 - q, 48, 1, .5, CORAL, 1); } box(-10, 32.5, 49, 1.5, 1.5, [1, .72, .66], 1);
+          light(x, y + 16, 90, 62, .3 * flick(1), WARM, .05); k.timmy('timA', k.still ? 0 : Math.floor(t * 5) % 3, 62, 0, 60, { sx: -1 }); light(46, 46, 96, 90, .3, [1.25, 1.1, .85], .04);
           const c = k.still ? 1 : ease(2.6, 5.8, t), a = k.still ? 1 : ease(0, 2.4, t), env = at.env({ ...NIGHT, ray: [0, 0, 0, 0] }, 1, false); if (c > 0) { E.fx(1, X(-10), Y(17), 90, 20, 17, 0, 0, C.gold, .26 * c, true); light(-10, 30, 90, 50, .5 * c, WARM, .06); }
           return { who: lerp(18, -4, c), cam: [lerp(lerp(-20, 22, a), -2, c), lerp(lerp(76, 38, a), 28, c), lerp(lerp(226, 134, a), 100, c)], env };
         },

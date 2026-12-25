@@ -21,7 +21,7 @@ module.exports = function fair(w) {
 const twist = candy(w), STARS = Array.from({ length: 60 }, () => ({ x: rand(-330, 330), y: rand(90, 360), p: rand(0, TAU), s: Math.random() < .14 ? .9 : .5 }));
 const FLOWERS = Array.from({ length: 60 }, (_, i) => ({ x: -304 + i * 10.3 + rand(-3, 3), y: i % 2 ? 15 + rand(-1, 3) : rand(-7, -3), s: rand(2.2, 3.8), c: pick(PINKS), d: rand(0, .55), r: rand(0, 6), z: i % 2 ? -26 : 63 }));
 const LINES = [[-30, 118, 1], [150, 112, 1], [-212, 116, 2], [330, 110, 3]], FOLK = [[-160, 1, 0], [124, -1, 1], [232, -1, 0], [-52, 1, 1]].map(([x, dir, kind]) => ({ x, dir, kind, wait: 0, f: rand(0, 4) })), SEEN = [0, 1, 2, 4];
-let level = 0, wrap = false, asleep = false, turned = 0, who = null, bang = 4, spin = -1;
+let level = 0, wrap = false, asleep = false, clear = false, turned = 0, who = null, bang = 4, spin = -1;
 function draw({ X, Y, dt, heal, fl }) {
 const E = w.E, V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time, top = Math.max(186, V.top - 16), P = .8, VY = .95, on = level ? 1 : clamp(heal * 1.4, 0, 1);
 spin = lerp(spin, on > .5 ? 1 : -1, 1 - Math.exp(-.9 * dt)); if (!w.calm) turned += dt * .13 * spin;
@@ -38,9 +38,9 @@ for (const x of [-262, -131, 0, 131, 262]) E.light(X(x, .62), Y(top - 44, .8), 4
 if (!w.calm) for (let i = 0; i < 9; i++) { const a = -turned * 16 + i * TAU / 9, z = Math.sin(a); if (z < -.2) continue; E.fx(2, X(-83 + Math.cos(a) * 35, P), Y(56 - z * 5, VY), 36, 3.4, 3.4, 0, .1, i % 3 ? GOLD[1] : C.white, .5 + .5 * z, true); }
 if (!w.calm) for (let i = 0; i < 5; i++) { const k0 = (t * .16 + i / 5) % 1, k = spin > 0 ? k0 : 1 - k0, x = X(62 + i * 5 + Math.sin(k * 7 + i) * 9 * k, P), y = Y(68 + k * 58, VY), a = Math.min(1, k * 5, (1 - k) * 3) * .9, c = on > .5 ? PINKS[i] : [.8, .74, .95]; E.fx(0, x + 1.5, y - 3.4, 22, .5, 3.4, 0, 0, c, a, false); E.fx(0, x + 2.6, y - 6.4, 22, 1.4, .8, .4, 0, c, a, false); E.fx(7, x, y, 22, 2, 1.6, 0, 0, c, a, false); }
 LINES.forEach(([x, y, at], i) => { E.spr('fgarland', w.calm ? 0 : (w.time * 2.2 + i | 0) % 4, X(x, .86), Y(y, .9), 30); E.light(X(x, .86), Y(y - 18, .9), 44, 110, (level >= at ? .36 : .2) * fl(i + 20), C.warm, .07); });
-const busy = who && who().length;   // nobody walks through a fight: they watch from the ends of it
+const busy = clear || who && who().length, off = clear ? 96 : 130;   // nobody walks through a fight, or past the kept seat in the film: they watch from the ends of it
 for (const p of FOLK.slice(0, asleep ? 0 : SEEN[level])) {
-if (busy && Math.abs(p.x) < 130) { p.dir = p.x < 0 ? -1 : 1; p.wait = 0; p.x = w.calm ? 134 * p.dir : p.x + p.dir * dt * 30; }
+if (busy && Math.abs(p.x) < off) { p.dir = p.x < 0 ? -1 : 1; p.wait = 0; p.x = w.calm || clear ? (off + 4) * p.dir : p.x + p.dir * dt * 30; }
 if (!w.calm) { if (p.wait > 0) p.wait -= dt; else { p.x += p.dir * dt * 9; p.f += dt * 6; if (Math.random() < dt * .14) p.wait = rand(1.5, 5); if (p.x > 270) p.dir = -1; if (p.x < -270) p.dir = 1; } }
 E.spr(p.kind ? 'faiB' : 'faiA', p.wait > 0 ? 0 : (p.f | 0) % 4, X(p.x), Y(2), 3, { sx: -p.dir, bias: .05 }); E.shadow(X(p.x), Y(3), 2, 9);
 }
@@ -77,7 +77,7 @@ async encoring(F, hits, land) { pose(F, 'encore', 0); sfx('applauded', F.x); awa
 };
 }
 return { draw, env, ways, wet: PINKS, ride: () => 0, lamps: [], dark: -1, glare: .5, props: { agree: { x: 50, light: [0, 34], w: 50 }, hopeful8: { x: 54, light: [-10, 40], w: 44 }, box8: { x: 54, light: [0, 50], w: 50 }, rider: { x: 54, light: [0, 40], w: 44 }, teller: { x: 54, light: [0, 40], w: 48 } }, picture: n => ['fmappic', n ? HEALED.slice(0, n).concat(SORE.slice(n)) : SORE],
-wrapper(v) { wrap = v; }, ribbon() { }, tilt() { }, reset() { asleep = false; }, film(a, night) { asleep = night; }, cleared() { }, well(l) { level = clamp(l | 0, 0, 3); }, bleed() { } };
+wrapper(v) { wrap = v; }, ribbon() { }, tilt() { }, reset() { asleep = clear = false; }, film(a, night) { asleep = night; clear = true; }, cleared() { }, well(l) { level = clamp(l | 0, 0, 3); }, bleed() { } };
 };
 });
 def("world/fair-film.js", function(module, require){
@@ -150,8 +150,8 @@ seat(t) {
 const at = w.land('fair'); at.reset(); at.well(3); at.film(null, false); at.draw({ X, Y, dt: k.still ? 0 : 1 / 60, heal: 0, fl: flick });
 const x = 13, y = 12, nod = k.still ? 0 : Math.max(0, Math.sin(w.time * 1.5)) * .8; sweet(k.still ? 0 : Math.floor(now() * 1.3) % 4, x, y - nod, 40, { sx: -.8, sy: .8 });
 for (let q = 0; q < 11; q++) { const a = 13 + q * .25; box(x, y + 9 - q, 46, a + 1, .5, DARKER, 1); box(x, y + 9 - q, 47, a, .5, q % 4 === 1 ? [1, .93, .8] : q % 4 === 3 ? [.96, .74, .4] : [.36, .62, .6], 1); } for (let q = -12; q < 13; q += 4) box(x + q, y - 3, 47, .5, 1.5, [1, .93, .8], 1);
-bow(-10, 25, 48, .8);
-light(x, y + 16, 90, 62, .5 * flick(1), WARM, .08); k.timmy('timA', k.still ? 0 : Math.floor(t * 5) % 3, 62, 0, 60, { sx: -1 }); light(46, 46, 96, 90, .3, [1.25, 1.1, .85], .04);
+for (const d of [-1, 1]) { for (let q = 0; q < 7; q++) box(-10 + d * (1.5 + q), 32.5, 48, .5, 1 + q * .5, q === 6 ? [.66, .2, .28] : CORAL, 1); for (let q = 0; q < 4; q++) box(-10 + d * (1 + q), 30.5 - q, 48, 1, .5, CORAL, 1); } box(-10, 32.5, 49, 1.5, 1.5, [1, .72, .66], 1);
+light(x, y + 16, 90, 62, .3 * flick(1), WARM, .05); k.timmy('timA', k.still ? 0 : Math.floor(t * 5) % 3, 62, 0, 60, { sx: -1 }); light(46, 46, 96, 90, .3, [1.25, 1.1, .85], .04);
 const c = k.still ? 1 : ease(2.6, 5.8, t), a = k.still ? 1 : ease(0, 2.4, t), env = at.env({ ...NIGHT, ray: [0, 0, 0, 0] }, 1, false); if (c > 0) { E.fx(1, X(-10), Y(17), 90, 20, 17, 0, 0, C.gold, .26 * c, true); light(-10, 30, 90, 50, .5 * c, WARM, .06); }
 return { who: lerp(18, -4, c), cam: [lerp(lerp(-20, 22, a), -2, c), lerp(lerp(76, 38, a), 28, c), lerp(lerp(226, 134, a), 100, c)], env };
 },
