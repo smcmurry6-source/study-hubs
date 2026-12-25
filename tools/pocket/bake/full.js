@@ -35,10 +35,13 @@ baby('echoling','echo',.32);baby('crackling','crack',.36);baby('batling','bats',
 own('platelets','platelets',.84,132,122,66,108);own('mixup','mixup',.84,140,112,72,98);own('highlow','highlow',.8,128,146,64,132);own('gauge','gauge',0,204,168,102,152,{neps:.7,aos:.7});own('storm','storm',0,236,184,112,162,{neps:.7,aos:.7});own('car','storm',.64,88,66,44,56,{def:'#define CAR'});
 baby('plateling','platelets',.33);baby('mixling','mixup',.33);baby('hiloling','highlow',.28);baby('gaugeling','gauge',.24);baby('stormling','storm',.42,{def:'#define CAR'});
 baby('mutling','mutans',.32);baby('lactling','lacto',.3);baby('gremling','gremlin',.34);baby('chalkling','whitespot',.24);baby('cavling','cavity',.22);
+/* The Night Fair's */
+own('toffee','toffee',.84,176,112,110,98);own('ticket','ticket',.8,128,116,68,104);own('firsttooth','firsttooth',.86,132,102,66,90);own('mirrormaze','mirrormaze',.98,194,142,100,128,{neps:.7,aos:.6});own('ringmaster','ringmaster',.66,146,152,75,140,{neps:.7,aos:.7});J.ringmaster.src.splice(1,0,'sweet.glsl');
+baby('toffling','toffee',.31);baby('tickling','ticket',.3);baby('toothling','firsttooth',.35);baby('mirrling','mirrormaze',.27);baby('sweetling','sweet',.5,{def:'#define SELF'});
 /* who comes along with Timmy, one a small germ (a new region adds its three), and what each kit puts on his head: they turn and tip with him, so they're seen from where he is */
 const pal=(name,file,def)=>{J[name]={name,src:['eyes.glsl',file+'.glsl',...(file==='germ'?[]:['size.glsl'])],def,w:48,h:44,ox:24,oy:36,yaw:-.5,pitch:.2,neps:.4,aos:.2,frames:F[name]}};
 pal('palG','germ','#define BABY\n#define BABYK .185');pal('palT','trep','#define SIZE .25');pal('palF','fuso','#define SIZE .25');pal('palM','mutans','#define SIZE .25');pal('palL','lacto','#define SIZE .23');pal('palR','gremlin','#define SIZE .25');
-pal('palW','wisp','#define SIZE .24');pal('palE','faecalis','#define SIZE .26');pal('palO','rafter','#define SIZE .27');pal('palS','screw','#define SIZE .24');pal('palB','overbite','#define SIZE .23');pal('palK','elastic','#define SIZE .22');pal('palC','candida','#define SIZE .24');pal('palV','fever','#define SIZE .22');pal('palY','lacework','#define SIZE .25');pal('palX','echo','#define SIZE .23');pal('palQ','crack','#define SIZE .27');pal('palH','bats','#define SIZE .22');pal('palP','platelets','#define SIZE .24');pal('palI','mixup','#define SIZE .24');pal('palN','highlow','#define SIZE .21');
+pal('palW','wisp','#define SIZE .24');pal('palE','faecalis','#define SIZE .26');pal('palO','rafter','#define SIZE .27');pal('palS','screw','#define SIZE .24');pal('palB','overbite','#define SIZE .23');pal('palK','elastic','#define SIZE .22');pal('palC','candida','#define SIZE .24');pal('palV','fever','#define SIZE .22');pal('palY','lacework','#define SIZE .25');pal('palX','echo','#define SIZE .23');pal('palQ','crack','#define SIZE .27');pal('palH','bats','#define SIZE .22');pal('palP','platelets','#define SIZE .24');pal('palI','mixup','#define SIZE .24');pal('palN','highlow','#define SIZE .21');pal('palA','toffee','#define SIZE .22');pal('palD','ticket','#define SIZE .22');pal('palJ','firsttooth','#define SIZE .25');
 J.hats={name:'hats',src:['hats.glsl'],w:52,h:44,ox:26,oy:32,yaw:-.5,pitch:.2,neps:.5,aos:.35,frames:F.hats};
 J.pool={name:'pool',src:['raft.glsl'],def:'#define POOL',w:270,h:80,ox:135,oy:26,yaw:0,pitch:.2,near:260,frames:F.raft};
 J.raft={name:'raft',src:['raft.glsl'],w:240,h:150,ox:110,oy:128,yaw:0,pitch:.2,near:260,frames:F.raft};
@@ -88,9 +91,18 @@ J.rwheel=rr('rwheel','WHEEL',{w:28,h:28,ox:14,oy:14,pitch:.1,near:60,neps:.5,aos
 for(const [i,k,w,h,ox,oy,yaw] of[[55,'window',124,94,62,84,.2],[56,'hopeful7',116,88,50,78,.3],[57,'box7',104,84,56,70,.3],[58,'pigeon',128,98,58,86,.25],[59,'inspector',108,90,56,78,.3]])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w,h,ox,oy,yaw,pitch:.2,frames:F.quiet};
 for(const [i,k] of[[60,'redA'],[61,'redB']])J[k]={...J.gumA,name:k,def:'#define WHO '+i};
 J.rgarland={...J.garland,name:'rgarland',src:['redline.glsl'],def:'#define GARLAND',h:48};J.rmappic={...J.mappic,name:'rmappic',src:['redline.glsl'],def:'#define MAP',oy:32};
+/* The Night Fair's own layers (fair.glsl), and the big wheel, which is turned as it's drawn */
+const fa=(name,def,o)=>({...e(name,def,o),src:['fair.glsl']}),near={near:60,neps:.5,aos:.4,z0:-100,z1:100};
+J.fground=fa('fground','GROUND',{w:760,h:200,ox:380,oy:76});J.ffar=fa('ffar','FAR',{w:640,h:220,ox:320,oy:200,pitch:.08,near:420,z0:-260,z1:80});J.fceil=fa('fceil','CEIL',{w:700,h:158,ox:350,oy:44,pitch:-.12});J.ffore=fa('ffore','FORE',{w:760,h:130,ox:380,oy:90,pitch:.1});
+for(let i=0;i<4;i++)J['fvillage'+i]=fa('fvillage'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
+J.fwheel=fa('fwheel','WHEEL',{w:130,h:130,ox:65,oy:65,pitch:0,...near});J.flegs=fa('flegs','LEGS',{w:96,h:106,ox:48,oy:6,pitch:.05,...near});J.fcar=fa('fcar','CAR',{w:24,h:28,ox:12,oy:8,yaw:-.3,pitch:.1,...near,frames:F.fcar});
+J.fgarland={...J.garland,name:'fgarland',src:['fair.glsl'],def:'#define GARLAND',h:48};J.fmappic={...J.mappic,name:'fmappic',src:['fair.glsl'],def:'#define MAP',oy:50};
+for(const [i,k,w,h,ox,oy,yaw] of[[62,'agree',116,84,58,72,.2],[63,'hopeful8',116,92,62,78,.3],[64,'box8',112,92,58,78,.3],[65,'rider',104,116,54,100,.35],[66,'teller',112,100,58,86,.25]])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w,h,ox,oy,yaw,pitch:.2,frames:F.quiet};
+for(const [i,k] of[[67,'faiA'],[68,'faiB']])J[k]={...J.gumA,name:k,def:'#define WHO '+i};
 J.captain={name:'captain',src:['cast.glsl'],def:'#define WHO 2',w:88,h:92,ox:44,oy:52,yaw:-.28,pitch:.08,frames:F.captain};
 J.gus={...J.captain,name:'gus',def:'#define WHO 3',frames:F.gus};
 J.nell={...J.captain,name:'nell',def:'#define WHO 6',frames:F.nell};
+J.pip={...J.captain,name:'pip',def:'#define WHO 7',frames:F.pip};
 J.quill={...J.captain,name:'quill',def:'#define WHO 5',frames:F.quill};
 J.fern={...J.captain,name:'fern',def:'#define WHO 4',frames:F.fern};
 J.gondola={name:'gondola',src:['canals.glsl'],def:'#define GONDOLA',w:130,h:60,ox:65,oy:44,yaw:.2,pitch:.2,frames:F.raft};

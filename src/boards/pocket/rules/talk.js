@@ -3,7 +3,7 @@
 'use strict';
 const { REGULARS, STAFF } = require('../data/town.js'), GERM = require('../data/germs.js'), M = require('./memory.js'), DAY = 864e5, LATELY = 2 * DAY, STEPS = [1, 3, 5, 10, 25, 50, 100];
 /* what the nights of a region's story are called, once they've been told: told1 to told3 are Gumwood's */
-const TELLS = { gumwood: 'told', enamel: 'dot', canals: 'juno', bridgeworks: 'gus', papilla: 'fern', echo: 'quill', redline: 'nell' };
+const TELLS = { gumwood: 'told', enamel: 'dot', canals: 'juno', bridgeworks: 'gus', papilla: 'fern', echo: 'quill', redline: 'nell', fair: 'pip' };
 /* save: save.js's. sky: world/yard.js look(), { s: the season, part, wet }. who: ids of whoever is in. Gives a Set of words */
 function facts(save, sky, who = [], now = Date.now()) {
   const t = new Set(), on = (k, x) => { if (x) t.add(k); }, best = save.data.best, eve = save.eve, near = eve && now - eve.at < LATELY && now >= eve.at - DAY ? eve : null, any = p => Object.keys(best).some(k => k.startsWith(p) && best[k] > 0);

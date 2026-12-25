@@ -169,6 +169,7 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   **Papilla Meadows is in** (DP-14, 2026-12-25), open after Gus's three nights. It shares older ramps, and has its own songs, sounds and staged ending since DP-14b (same day).
   **Echo Caverns is in** (DP-15, 2026-12-25), open after Fern's three nights, with its own songs, sounds and staged ending, the end of Act 2, since DP-15b (same day). Since DP-15 each region's film is in the region's own script (`world/<id>-film.js`), and Gumwood's frames are fetched with its pictures.
   **The Red Line is in** (DP-16, 2026-12-25), open after Quill's three nights, with its own songs, sounds and staged ending since DP-16b (same day). Its place moves, and a station every third turn is the place's `sprout`. The color ramps are all used since then (123 to 127 were the last).
+  **The Night Fair is in** (DP-17, 2026-12-25), open after Nell's three nights, with Gumwood's music until DP-17b. It swaps older ramps, and its stalls are `STALLS` in `rules/night.js`. All eight regions are built. Gumwood is in a script of its own too since then (`regions/gumwood.js`).
   The art is baked by `tools/pocket/bake/` (its README says how). `node tools/pocket/look.js` takes pictures of every move and screen.
 
   **What Timmy takes down** (DP-10, 2026-12-24): a kit, a befriended germ and a Depth, chosen on tonight's sheet (`ui/pack.js`), worn in the world (`world/wear.js`), with each mood's air (`world/weather.js`). These are in the second script,

@@ -3,6 +3,7 @@
 // germ, kit, mood and Depth, and fails when one is added without a check.
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict'), eq = assert.deepEqual, ok = assert.ok;
+require('../../src/boards/pocket/regions/gumwood.js');      // who you meet there: its own script brings them
 const src = '../../src/boards/pocket/', F = require(src + 'rules/fight.js'), N = require(src + 'rules/night.js'), pathOf = require(src + 'rules/path.js'), { next } = require(src + 'rules/rng.js');
 const { DEF, FAMILIES, BAG, say } = require(src + 'data/instruments.js'), CHARMS = require(src + 'data/charms.js'), KITS = require(src + 'data/kits.js'), MOODS = require(src + 'data/moods.js'), DEPTHS = require(src + 'data/depths.js');
 const { GERMS, PARTS, FIRST, byRegion } = require(src + 'data/germs.js'), { REGIONS } = require(src + 'data/regions.js'), WORDS = require(src + 'data/words.js'), TRADES = require(src + 'data/encounters.js'), ROOM = require(src + 'data/night-rooms.js');
@@ -297,7 +298,7 @@ test('someone new at every encounter in a night, with two trades that have been 
     }
     if (teach !== 2) eq(new Set(met).size, met.length, 'nobody twice in a night'); eq(n.met || [], met);
   }
-  eq([...seen].sort(), SC.SCENES.gumwood.map(s => s.id).sort()); eq([...offers].sort(), keys(TRADES).sort()); eq(SC.scenes('fair'), SC.SCENES.gumwood);
+  eq([...seen].sort(), SC.SCENES.gumwood.map(s => s.id).sort()); eq([...offers].sort(), keys(TRADES).sort()); eq(SC.scenes('somewhere new'), SC.SCENES.gumwood);
 });
 test('every encounter trade does what it says, and one you cannot pay is not taken', () => {
   for (const id of keys(TRADES)) for (const right of [true, false]) {
@@ -310,9 +311,10 @@ test('every encounter trade does what it says, and one you cannot pay is not tak
 test('the regions’ own rules', () => {
   let s = start({ region: 'enamel' }); F.answer(s, true, false); s.block = 12; const snow = F.endTurn(s).find(e => e.k === 'melt'); eq([s.hp, snow.n, snow.block], [60, 2, 10], 'and it says so'); s = start({ region: 'redline' }); F.answer(s, true, false); eq(F.endTurn(s).filter(e => e.k === 'station'), []); F.answer(s, true, false); eq(F.endTurn(s).filter(e => e.k === 'station'), [{ k: 'station', turn: 3 }], 'and it says so'); F.answer(s, true, false); eq(s.energy, 4);
   { const h = start({ region: 'redline', foes: [{ id: 'highlow' }] }), g = start({ region: 'redline', foes: [{ id: 'gauge' }] }); eq([F.hook(h, h.foes[0], 'wear'), F.hook(g, g.foes[0], 'wear')], [1, 0], 'High comes first, and the needle starts at nothing'); g.foes[0].x.needle = 2; h.foes[0].move++; eq([F.hook(h, h.foes[0], 'wear'), F.hook(g, g.foes[0], 'wear')], [0, 2]); }
+  { const t = start({ region: 'fair', foes: [{ id: 'ticket' }] }), r = start({ region: 'fair', foes: [{ id: 'ringmaster' }] }), w = s => F.hook(s, s.foes[0], 'wear'); eq([w(t), w(r)], [0, 0], 'the shutter’s down, and it’s the first act'); t.foes[0].x.found = true; for (const k of [1, 2]) { F.wound(r, r.foes[0], r.foes[0].tartar + r.foes[0].max * .36, []); eq(w(r), k, `act ${k + 1}`); } eq(w(t), 1); }
   s = start({ region: 'papilla' }); for (let i = 0; i < 2; i++) { F.answer(s, true, false); F.endTurn(s); } ok(s.hp > 0 && s.turn === 3); s = start({ region: 'echo' }); eq(F.sees(s), 0); s.streak = 3; eq(F.sees(s), 2);
   const n = N.create({ region: 'bridgeworks' }); N.go(n, 0); n.stage = 'path'; ok(N.cable(n)); for (let seed = 0; seed < 9; seed++) { eq(N.create({ seed, region: 'canals' }).path.stops.flat().filter(x => x.side).length, 1); } ok(Array.from({ length: 9 }, (_, seed) => N.create({ seed }).path.stops.flat().some(x => x.bleeding)).filter(Boolean).length > 6);
-  const f = N.create({ region: 'fair' }); f.earned.tips = 100; N.bet(f, 0); eq(f.spent, N.STALLS[0].stake); N.bet(f, 0); eq(f.spent, N.STALLS[0].stake); for (const b of N.STALLS) ok(b.pays * b.odds >= b.stake * .9 && b.pays * b.odds <= b.stake * 1.1, 'a fair game');
+  const f = N.create({ region: 'fair' }); f.earned.tips = 100; N.bet(f, 0); eq(f.spent, N.STALLS[0].stake); N.bet(f, 0); eq(f.spent, N.STALLS[0].stake, 'one a stop'); f.at++; N.bet(f, 1); eq(f.spent, N.STALLS[0].stake + N.STALLS[1].stake, 'and another at the next'); for (const b of N.STALLS) ok(b.pays * b.odds >= b.stake * .9 && b.pays * b.odds <= b.stake * 1.1, 'a fair game');
 });
 test('the pay follows right answers, and never loses what they earned', () => {
   const s = F.create(); s.right = 5; s.best = 4; s.over = 'win'; eq(F.pay(s), { lines: [['5 right answers', 125], ['Best run of 4', 40], ['Pocket cleared', 100]], total: 265 });

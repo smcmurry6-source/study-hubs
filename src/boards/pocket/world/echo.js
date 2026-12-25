@@ -2,7 +2,7 @@
    It's dark. Each right answer in a row lights more of it, and more of what a germ will do (rules/fight.js sees): sprout(), which act.js calls with how many in a row. One wrong, and the candles go out.
    It heals from the front to the back, a layer for each story night. In the region's own script (regions/echo.js). */
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./gumwood.js'), LOOK = require('./looks.js');
+const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./candy.js'), LOOK = require('./looks.js');
 /* baked in stone, gum, bone and glass; sore, and well */
 const SORE = [[20, 41], [25, 47], [57, 78], [13, 79]], HEALED = [[20, 42], [25, 56], [57, 57], [13, 110]];
 const FILM = ['#ffffff', '#c4f4fc', '#94e2f8', '#62c2ee'].map(hex), PALE = ['#ffffff', '#cbdaf6', '#c4f4fc', '#e6e0fa'].map(hex), GREEN = [.3, .46, .62], BONE = ['#fffcf4', '#e2d3c6', '#c9b7b6'].map(hex), DUSK = ['#a873a3', '#83508c', '#613575'].map(hex), SPARK = ['#ffffff', '#fff6b4', '#94e2f8'].map(hex), PAPER = hex('#f6f1e2'), INK = hex('#6a5f86'), NIGHT = [.02, .025, .075];

@@ -188,5 +188,7 @@ at the first unticked brief, on `claude/boards-hub`.
   Looked at by script, not on a real phone. Nell's, the germs' and everyone else's lines are the agent's writing. **Next: DP-16b.**
 - 2026-12-25: **DP-16b done**: The Red Line has two songs of its own that react as the others do, its germs' voices, air and effects, and a film of 10 beats that ends Nell's story. Measured and looked at by script, not on a real phone; an agent can't hear, so whether the songs are any good is Sam's to say.
   Timmy's, The Storm's and Nell's lines in the film are the agent's writing. **Next: DP-17, The Night Fair.**
+- 2026-12-25: **DP-17 done**: The Night Fair, the last region, with five germs, the Ringmaster's three acts, five people to meet, stalls with true odds, Pip's three nights and how the fair fills up. Split as the last ones were: its songs, sounds and staged ending are DP-17b, and Gumwood's music plays there until then.
+  Looked at by script, not on a real phone. Pip's, the germs' and everyone else's lines are the agent's writing, and so is telling S. is Sweet here (OUTLINE.md's plan). **Next: DP-16c, the cat is Mason, then DP-17b.**
 
 ## Outcome

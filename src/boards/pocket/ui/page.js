@@ -60,14 +60,18 @@ module.exports = function page(root, icons) {
   }
   watch.observe($('panel')); watch.observe($('play')); watch.observe($('home')); watch.observe($('place'));
 
-  let held = 0;
+  /* a sheet takes no taps until it's been on the screen for a moment, and until there's been a moment without one: a double tap's second would land on whatever this
+     sheet has there. By the clock alone, a page that stalled let it through (BUG-214) */
+  let held = 0, tapped = 0; const LULL = 350; el.addEventListener('pointerdown', () => { tapped = performance.now(); }, true);
+  function settle(p) {
+    const n = ++held; let seen = 0; p.style.pointerEvents = 'none';
+    const look = () => { if (n !== held) return; const left = Math.max(seen, tapped) + LULL - performance.now(); if (left > 0) setTimeout(look, left); else p.style.pointerEvents = ''; }; requestAnimationFrame(() => { seen = performance.now(); look(); });
+  }
   /* the sheet stays up, but it's done with: nothing on it can be tapped */
   const hold = on => { $('panel').inert = on; el.classList.toggle('dp-held', on); };
   function sheet(html, label) {
     const p = $('panel'); p.hidden = true; p.classList.remove('dp-turn'); hold(false); p.innerHTML = '<div class="dp-sheet">' + html + '</div>'; if (label) p.setAttribute('aria-label', label); else p.removeAttribute('aria-label');
-    // a double tap on a button would land its second tap on whatever this sheet has there
-    p.style.pointerEvents = 'none'; clearTimeout(held); held = setTimeout(() => { p.style.pointerEvents = ''; }, 350);
-    void p.offsetWidth; p.hidden = false; $('play').hidden = $('home').hidden = $('now').hidden = true; p.focus({ preventScroll: true }); layout(); return p;
+    settle(p); void p.offsetWidth; p.hidden = false; $('play').hidden = $('home').hidden = $('now').hidden = true; p.focus({ preventScroll: true }); layout(); return p;
   }
 
   /* the practice with nothing over it. now: the day and the money. list: [{ id, name, more, n (how many wait), go }], the first one big */

@@ -141,7 +141,7 @@ module.exports = async function open(o) {
   api.still = (n, f, o) => { const k = 'still:' + n + f + (o && o.tag ? o.tag : ''); return art[k] || (w.E.SPR[n] ? art[k] = w.E.still(n, f, o) : ''); };
   /* the region's own sheet comes in behind the title: the first night needs none of it */
   const later = (n, get = () => w.E.load(n)) => { let coming = null; return () => coming || (coming = get().catch(e => { coming = null; throw e; })); };
-  const regions = {}; api.region = (id = where) => (regions[id] || (regions[id] = later(id, () => { w.E.add(id, ART.sheets[id]); return w.E.load(id).then(() => { if (id !== where) w.E.rest(id); }); })))(); api.region().catch(() => { /* asked for again when a night begins */ });
+  const regions = {}; api.region = (id = where) => (regions[id] || (regions[id] = later(id, () => { w.E.add(id, ART.sheets[id]); return w.E.load(id).then(() => { if (id !== where) w.E.rest(id); }); })))();
   /* which region the next night is in (its own script has been run: main.js), and its map, healed as far as n of 3 */
   api.go = id => { for (const k in regions) if (k !== id) w.E.rest(k); where = id; B.go(id); }; api.map = n => { const [s, map] = B.api.picture(n); return api.still(s, 0, { map, tag: 'h' + n, amb: .42 }); };
   /* and the practice's: its patients' faces, and what they leave. Asked for when it's first by day; without it they come without a picture */

@@ -23,6 +23,9 @@ const PALS = {
   platelets: ['Block’s up. You’re welcome. Is there tea?', 'We’ve never built anything nobody walked into. This is new for us.', 'If you get a cut, shout. No, don’t shout. We’ll know.', 'We built a very small wall round your bed. It’s only to say we were here.'],
   mixup: ['Red end up. Or blue end. I’ve written it down. I’ve written it down twice.', 'I read you the label, all of it. You listened to the small print!', 'I used to be in the wrong bottle. It’s a horrible feeling. Everybody’s so polite.', 'I know what I’m for now. It says so on the side. You wrote it.'],
   highlow: ['I’m up! I’m UP! I’m going to have a lie down.', 'I had a cracker. Then I sat. Then I was just all right. For an HOUR.', 'You don’t mind which one of me turns up. Most people had a favorite.', 'I looked for the middle all this time. It’s about the height of your shoulder.'],
+  toffee: ['I’ve let go of your ear. No, I haven’t. Give me a minute.', 'I stuck your two cheapest things together. They get on!', 'People only like me till I’m in their teeth. You just sat down.', 'If you have to go, go slowly. I stretch.'],
+  ticket: ['Three to one it wants another log. There. I never lie.', 'I had a word with the snail. There’s more under that counter than he lets on.', 'I stood behind that curtain for years, and nobody picked it. You picked it.', 'The odds of a night like this one? I haven’t got a sign for it.'],
+  firsttooth: ['Is this the fire? Does it hurt? Oh. It’s only warm.', 'You showed me everything first. So this is my blanket.', 'I was the first one in, so I’ll be the first one out. I’m told there’s money in it.', 'This isn’t shaking. I’m just about ready, that’s all.'],
 };
 const EVERYONE = ['It’s warm here. Can we stay a minute?', 'Thanks for bringing me along.', 'I can see a long way from up there.', 'Same time tomorrow?'];
 module.exports = { PALS, EVERYONE };

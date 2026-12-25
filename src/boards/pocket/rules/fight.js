@@ -280,5 +280,5 @@ function pay(s) {
   if (s.over === 'win') lines.push(['Pocket cleared', PAY.boss]);
   return { lines, total: lines.reduce((n, l) => n + l[1], 0) };
 }
-const F = { create, answer, canPlay, play, choose, endTurn, intent, sees, cost, words, spends, pay, PAY, def, has, num, room, sets, alive, aim, run, charge, limit, start, uid, helped, aid, hook, after, draw, guard, heal, sting, broke, wound, apply, join, count };
+const F = { create, answer, canPlay, twin, play, choose, endTurn, intent, sees, cost, words, spends, pay, PAY, def, has, num, room, sets, alive, aim, run, charge, limit, start, uid, helped, aid, hook, after, draw, guard, heal, sting, broke, wound, apply, join, count };
 module.exports = F;

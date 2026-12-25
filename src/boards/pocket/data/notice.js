@@ -117,4 +117,18 @@ module.exports = {
     { id: 'cells', name: 'Red cells, going by', at: [62, 92, .8], says: ['They’re all carrying a bit of air to somebody. Nobody asked them to.', 'If you wave, they wobble. That’s them waving.'] },
     { id: 'wind', name: 'A bell, a long way off', at: [-70, 100, .25], says: ['It isn’t the train’s. It’s smaller. It’s about the right size for a collar.', 'It goes when you listen for it. It comes back when you don’t.', ['There’s music as well tonight, if you hold your breath. The bell’s walking toward it.', 'nell3']] },
   ],
+  fair: [
+    { id: 'kept', name: 'A seat in the front row', at: [-10, 18, 1], says: ['There’s a ribbon across it, and a card that says KEPT. It’s been dusted today.', 'It’s taken, says the popcorn. It’s always taken, says the bear. Nobody’s ever seen who by.', ['It’s for somebody with a lamp on their head. Not this lamp.', 'pip3']] },
+    { id: 'post', name: 'A signpost', at: [-101, 40, 1], says: ['FREE CANDY. MORE FREE CANDY. The third arm said WAY OUT, and it’s been painted over.', 'Somebody’s painted WAY OUT back in, small and low down. You’d have to be three inches tall to see it.'] },
+    { id: 'barrel', name: 'A barrel of candy', at: [122, 14, 1], says: ['FREE. TAKE ONE. TAKE TWO. Under that, smaller: PLEASE STAY.', 'However much you take out, it’s full again. It doesn’t look very happy about it.'] },
+    { id: 'jotting', name: 'A small tidy note', at: [-10, 7, 1], needs: 'pip1', says: ['“S. ate the whole stall. S. says it was the wind.” A.L.', '“S. asked who puts the lights out when everyone’s gone. I said, whoever is last.” A.L.', ['“S. is for Sweet. I should have said so on the first one.” A.L.', 'pip3']] },
+    { id: 'bigwheel', name: 'The big wheel', at: [-60, 96, .5], says: ['Twelve seats, and nobody in them. It slows down at the bottom every time anyway, to be polite.', ['There’s somebody in every seat. One of them’s waving with both hands.', 'pip3']] },
+    { id: 'horses', name: 'The carousel', at: [-78, 44, .8], says: ['It’s going backward. The horses have got used to it.', 'Each horse has a name on its saddle. There’s one that just says OURS.', ['It’s going forward! The horses look as if they’ve had some news.', 'pip3']] },
+    { id: 'organ', name: 'A steam organ', at: [70, 36, .8], says: ['It’s playing by itself, back to front. It stops before the last note, like somebody who’s lost a name.', 'The paper roll’s in the wrong way round. Whoever did it did it very neatly.'] },
+    { id: 'mint', name: 'The moon', at: [84, 128, .25], says: ['It’s striped. Timmy decides not to wonder who’s been licking it.', 'It’s a peppermint. Or it’s the moon, and somebody’s been up there with a brush.'] },
+    { id: 'cans', name: 'Some cans, in a stack', at: [-138, 34, .8], says: ['Six cans, three throws. The odds are on a card, and the card’s right. Somebody here is honest.', 'There’s a bear for a prize. He’s been up there so long that he’s got a name badge.'] },
+    { id: 'bigtop', name: 'The big tent', at: [8, 60, .8], says: ['Row after row of seats, and a show every night at eight. Nobody’s told it that nobody’s coming.', 'There’s a pair of stilts leaning on the back. Somebody’s sewn trousers on them.'] },
+    { id: 'poster', name: 'A poster', at: [36, 26, .8], says: ['TONIGHT! AND EVERY NIGHT! He’s drawn himself extremely tall.', 'There’s an older one under it. It’s the same show, with two names on. One of them’s been folded over.'] },
+    { id: 'bulbs', name: 'A string of lamps', at: [110, 84, .86], says: ['They’re all lit. There must be three thousand of them, and there’s one very small ladder.', 'The one on the end’s gone out. No, it’s back. That was quick.'] },
+  ],
 };

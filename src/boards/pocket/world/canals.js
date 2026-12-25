@@ -4,7 +4,7 @@
      wet       what splashes here                             ride  how far up a boat is, at x
    w.crew is the boat a Raft comes in ({ x, dx, away }): burrow.js puts them in it, and it's drawn here, half behind them and half in front. */
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./gumwood.js');
+const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./candy.js');
 /* baked in stone, water and brick; sore, and well */
 const SORE = [[34, 114], [13, 115]], HEALED = [[34, 116], [13, 117], [43, 118]];
 const MOON = hex('#f3efd2'), PALE = hex('#cfe6f2'), MURK = ['#6f8a5e', '#8fa66b', '#53704f'].map(hex), SPRAY = ['#8fd3dd', '#d9f4f2', '#ffffff'].map(hex), PETALS = ['#ffffff', '#ffd9e4', '#fff0c4', '#f7b9cf'].map(hex), BOLT = ['#ffffff', '#ffe98a', '#a9ecff'].map(hex), WORDS = ['#3c3357', '#5d4f7e', '#8a7bb0'].map(hex), PAPER = hex('#f6f1e2'), FOLD = hex('#c9c6d6'), CUT = [.7, .72, .9], POLE = ['#2e7d74', '#cfd6e6', '#d98f3f'].map(hex);

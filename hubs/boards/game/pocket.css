@@ -192,6 +192,8 @@ html:has(.dp-game) :is(.ska-fab,.shpet-home,.shpet-say,.sh-egg-parade){display:n
 .dp-game .dp-card .dp-cost{position:absolute;z-index:1;left:-9px;top:-10px;width:30px;height:30px;min-height:0;margin:0;background:var(--amber);box-shadow:-3px 0 0 var(--dark),3px 0 0 var(--dark),0 -3px 0 var(--dark),0 3px 0 var(--dark);font:400 25px/29px var(--pix);color:var(--ink)}
 .dp-game .dp-card:disabled{filter:saturate(.45) brightness(.66);cursor:default}
 .dp-game .dp-card.dp-hot{--c:var(--amber)}
+.dp-game .dp-card.dp-stuck{--c:#e0913f}.dp-game .dp-stuck+.dp-stuck::before{content:"";position:absolute;z-index:2;left:-19px;top:34%;width:26px;height:12px;background:linear-gradient(#ffd08a 0 3px,#e0913f 3px 9px,#9a5526 9px);box-shadow:0 22px 0 -2px #e0913f,4px 40px 0 -3px #c87830;pointer-events:none}
+.dp-game .dp-odds{display:grid;place-items:center;align-self:stretch;min-height:58px;background:#5b2a6e;color:#ffd977;font:400 25px/1 var(--pix);box-shadow:inset 0 0 0 3px #ffd977;text-align:center}
 .dp-game .dp-card.dp-hot:not(:disabled) .dp-art{animation:dp-hot .8s steps(2) infinite}
 @keyframes dp-hot{50%{filter:brightness(1.35) saturate(1.2)}}
 @media(hover:hover){.dp-game .dp-card:not(:disabled):hover{transform:translateY(-15px);z-index:2}}

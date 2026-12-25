@@ -3,15 +3,15 @@
 const { esc, pic } = require('./kit.js'), rules = require('../rules/fight.js');
 module.exports = function hand(page, sound, onPlay, onTake) {
   let dealt = 0;
-  const face = (S, held, i, cost, can, attr, late) => {
-    const c = rules.def(held); return `<button type="button" class="dp-card dp-${c.kind} dp-${c.family} ${S.charged && rules.spends(c) ? 'dp-hot' : ''}" ${attr}="${i}" ${can ? '' : 'disabled'} style="${late >= 0 ? `animation-delay:${late * 60}ms` : 'animation:none'}" aria-label="${esc(c.name)}, ${cost ? `costs ${cost}` : 'free'}. ${esc(rules.words(S, held))}"><span class="dp-cost">${cost}</span><div class="dp-art">${pic(held.id)}</div><b>${esc(c.name)}</b><span>${rules.words(S, held, x => `<em>${x}</em>`)}</span></button>`;
+  const face = (S, held, i, cost, can, attr, late, to) => {
+    const c = rules.def(held); return `<button type="button" class="dp-card dp-${c.kind} dp-${c.family} ${S.charged && rules.spends(c) ? 'dp-hot' : ''} ${to ? 'dp-stuck' : ''}" ${attr}="${i}" ${can ? '' : 'disabled'} style="${late >= 0 ? `animation-delay:${late * 60}ms` : 'animation:none'}" aria-label="${esc(c.name)}, ${cost ? `costs ${cost}` : 'free'}.${to ? ` Stuck to ${esc(rules.def(to).name)}: they’re played together.` : ''} ${esc(rules.words(S, held))}"><span class="dp-cost">${cost}</span><div class="dp-art">${pic(held.id)}</div><b>${esc(c.name)}</b><span>${rules.words(S, held, x => `<em>${x}</em>`)}</span></button>`;
   };
   /* the keyboard stays where it was: the next one it can take, or End turn */
   function focus(el, at) { if (at > -1 || document.activeElement === document.body) { const b = [...el.children].slice(Math.max(0, at)).concat([...el.children]).find(b => !b.disabled) || page.$('end'); b.focus({ preventScroll: true }); } }
   function draw(S) {
     if (S.choose) return choose(S); const el = page.$('hand'), at = [...el.children].indexOf(document.activeElement);
     page.$('play').classList.remove('dp-choosing'); el.classList.toggle('dp-lots', S.hand.length > 6);
-    el.innerHTML = S.hand.map((held, i) => face(S, held, i, rules.cost(S, held), rules.canPlay(S, i), 'data-i', i - dealt)).join('');
+    el.innerHTML = S.hand.map((held, i) => face(S, held, i, rules.cost(S, held), rules.canPlay(S, i), 'data-i', i - dealt, rules.twin(S, held))).join('');
     for (let i = dealt; i < S.hand.length; i++) sound.play('deal', 0, (i - dealt) * .06); dealt = S.hand.length;
     [...el.children].forEach(b => { b.onclick = () => onPlay(+b.dataset.i); });
     const e = page.$('energy'), n = String(S.energy); if (e.textContent !== n) { e.classList.remove('dp-bump'); void e.offsetWidth; e.classList.add('dp-bump'); }

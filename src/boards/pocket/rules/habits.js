@@ -44,10 +44,11 @@ const H = {
   gauge: { wear: (s, f) => f.x.needle || 0, hurt(s, f, ev, i, F, n) { if (n >= f.n) { f.x.needle = (f.x.needle || 0) + 1; say(ev, f, i, 'needle up', { needle: f.x.needle }); if (f.x.needle >= 3) { f.x.needle = 0; F.sting(s, 12, ev); } } } },
   storm: { hit: (s, f, d) => d * (1 - .1 * s.foes.filter(o => o.id === 'car' && o.hp > 0).length), move(s, f, m) { if (s.turn >= f.n) m.dmg *= 2; } },
   toffee: { turn(s, f) { s.stuck = s.hand.length > 1 && f.hp > 0 ? [s.hand[0].u, s.hand[1].u] : null; } },
-  ticket: { hit(s, f, d, o) { if (o.first) f.x.found = next(s) < f.n; return f.x.found ? d : d * .5; } },
+  ticket: { hit(s, f, d, o) { if (o.first) f.x.found = next(s) < f.n; return f.x.found ? d : d * .5; }, wear: (s, f) => f.x.found ? 1 : 0 },
   firsttooth: { hit: (s, f, d, o) => o.card ? d * ((f.x.seen || []).includes(o.card) ? f.n : .75) : d, played(s, f, ev, i, F, c) { f.x.seen = [...new Set([...(f.x.seen || []), c.id])]; } },
   mirrormaze: { move(s, f, m) { m.dmg += Math.min(9, Math.floor((s.dealt || 0) * f.n / m.hits)); } },
   ringmaster: {
+    wear: (s, f) => f.x.act || 0,
     move(s, f, m) { if (third(f) === 0) m.dmg += Math.floor((s.turn - 1) / m.hits); },
     hurt(s, f, ev, i, F, n, family) { const t = third(f); if (t > (f.x.act || 0)) { f.x.act = t; if (t === 1) f.x.shrugs = family || null; f.tartar += 6; say(ev, f, i, t === 1 ? 'Act two' : 'Act three', { tartar: f.tartar }); } },
     hit: (s, f, d, o) => f.x.act === 1 && f.x.shrugs && o.family === f.x.shrugs ? d * .6 : d,

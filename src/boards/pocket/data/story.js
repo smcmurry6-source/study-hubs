@@ -4,7 +4,7 @@
    it is to begin with. Real disease is never the joke, and neither is trying to quit. Under 110 words a scene, so nobody is
    ever more than 45 seconds from a question (tools/ci/game-data.test.js counts). */
 'use strict';
-const PATIENTS = require('./patients.js'), M = 'marlo', D = 'dot', J = 'juno', G = 'gus', F = 'fern', Q = 'quill', N = 'nell', YOU = 'you';
+const PATIENTS = require('./patients.js'), M = 'marlo', D = 'dot', J = 'juno', G = 'gus', F = 'fern', Q = 'quill', N = 'nell', P = 'pip', YOU = 'you';
 /* the frames of `marlo` in tools/pocket/bake/frames.js: [quiet, talking] */
 const FACES = { calm: [0, 1], worried: [2, 3], counting: [4, 1], glad: [5, 1], laughing: [6, 6], away: [7, 7] };
 /* and of `dot`. A region whose teller isn't Marlo has its own (`faces`) */
@@ -19,6 +19,8 @@ const FERN = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad
 const QUILL = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 /* and of Nell */
 const NELL = QUILL;
+/* and of Pip, whose `short` is a shark */
+const PIP = QUILL;
 const STORY = {
   gumwood: { ...PATIENTS.gumwood, nights: [
     { before: [
@@ -327,6 +329,50 @@ const STORY = {
       [N, 'lost', 'And it rang. So I stopped.', 'uneasy'],
       [N, 'away', 'There was a platform. It was swept. There was music, up the hill.'],
       [null, 'calm', 'Nobody was on it. But the stop’s back on the map. It’s in crayon.', 'sad'],
+    ] },
+  ] },
+  /* a child's teeth: one that's meant to come out, grooves worth covering and who gets to say yes, and a hole under a steel cap. Act 3 ends: who S. is, and why there's a fair */
+  fair: { ...PATIENTS.fair, faces: PIP, nights: [
+    { before: [
+      [P, 'pointing', 'I’ve got a wobbly one. Look. LOOK. I can do it with just my tongue.', 'funny'],
+      [YOU, 'calm', 'That’s a very good wobble. It’s meant to go, that one. There’s a bigger one behind it.'],
+      [P, 'short', 'Sharks get new ones for EVER. That’s one for shark.'],
+      [YOU, 'calm', 'How much candy do you have in a day, Pip?', ''],
+      [P, 'sorry', 'None. One. It’s free, at the fair. It’s free ALL DAY.', 'uneasy'],
+      [P, 'away', 'You can hear it from my bed. Mom says there isn’t a fair.'],
+    ], after: [
+      [YOU, 'calm', 'All clean. It isn’t only how much, you know. It’s how often. A piece with dinner is better than a piece an hour.'],
+      [P, 'glad', 'So eleven at once is GOOD.', 'funny'],
+      [YOU, 'calm', 'Let’s start with one.'],
+      [P, 'lost', 'The man at the fair’s really tall. But his knees are in the wrong place.', 'uneasy'],
+      [P, 'away', 'He asked if I knew anybody with a lamp on their head. I said I’d ask.'],
+    ] },
+    { before: [
+      [P, 'laughing', 'It came OUT! It came out in a BUN! And I’ve got new ones, right at the back.', 'funny'],
+      [YOU, 'calm', 'Those are for keeps, and the grooves are deep. I’d like to paint a cover over them. Your mom’s said yes. What do you say?', ''],
+      [P, 'lost', 'You’re asking ME?'],
+      [YOU, 'calm', 'They’re your teeth.'],
+      [P, 'short', 'Then yes. Nobody ever asks a shark.', 'funny'],
+    ], after: [
+      [YOU, 'calm', 'Four covers, set hard with a blue light. You held very still.'],
+      [P, 'glad', 'I was being a rock.', 'funny'],
+      [P, 'pointing', 'The music up there’s back to front. I can do it the right way round now, through the gap. Listen.', 'uneasy'],
+      [null, 'calm', 'Five notes, with some spit in them. Under the front desk, the cat sat straight up.'],
+      [P, 'away', 'When I did it for the tall man, he dropped his hat. He had to hold on to a horse.', 'sad'],
+    ] },
+    { before: [
+      [P, 'sorry', 'One at the side hurts when I have candy, and then it stops. I didn’t say. I thought you’d shut the fair.', 'uneasy'],
+      [YOU, 'calm', 'Thank you for saying. There’s a hole in it. I can put a steel cap right over the top, and no drill.', ''],
+      [P, 'glad', 'STEEL?', 'funny'],
+      [P, 'away', 'He isn’t bad, you know. He keeps one seat with a ribbon on. He says it’s taken. Nobody ever comes.', 'sad'],
+      [YOU, 'calm', 'If you feel like whistling while I’m in there, I won’t mind.', ''],
+    ], after: [
+      [YOU, 'calm', 'The cap’s on. No sugar gets in now, so the hole stops there.'],
+      [P, 'glad', 'I’ve got a METAL one. Sharks haven’t got a metal one.', 'funny'],
+      [P, 'lost', 'I whistled, when you were in there. Did he hear me?', 'uneasy'],
+      [YOU, 'calm', 'Every light stopped. Then he took off the mask.'],
+      [null, 'away', 'It was small, and sugar all through. It said, “You’re not him.”', 'sad'],
+      [YOU, 'calm', 'It’s called Sweet. That’s the S. It’s been lonely for eleven years.'],
     ] },
   ] },
 };

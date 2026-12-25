@@ -3,6 +3,9 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-25 · DP-17, The Night Fair.** The eighth region and the last: a carnival with every light on and nobody there, whose music goes backward. Five germs (Toffee, which sticks two instruments together; the Ticket Taker and three curtains; First Tooth, which is only frightened; the Mirror Maze, which gives back a fifth of what you did; and the Ringmaster, in three acts, each a trick of a boss from before),
+five people to meet, stalls that take one small bet a stop at the odds on the sign, Pip's three nights, and how the fair fills up as it heals. S. is Sweet, and it's said out loud. Gumwood moved into a script of its own to make room. Its songs, sounds and film are DP-17b.
+
 **2026-12-25 · DP-16b, The Red Line sounds like itself.** Two songs (the night train in B flat minor, brushes that never stop, a bass that goes lub-dub and a harmonica two carriages along; the sleeping car in A flat, a tenor saxophone over a slow swing and a heartbeat), each with its fight, its modes and the four beds it grows through; six germs' voices, wheels over joints, the train braking, whistling and leaving on the dub.
 After Nell's third night a film of 10 beats, 50 seconds: The Storm stopped in a siding, a bell rung for a stop that isn't on the map, a swept platform with nobody on it, music up the hill, the stop back on the map in crayon, and the board of wrappers with one gap left.
 
