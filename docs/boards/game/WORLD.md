@@ -147,7 +147,7 @@ can be bought from the start; healing its person takes half off that room's next
 | **Dr. Linwood** | He's in his attic. It's a long story | Finale | Library |
 
 **Staff** you hire: **Rosa** (front desk, already there), **Theo** (hygienist), **Ines** (assistant), **Wes** (lab), **Amara**
-(imaging), **Kit** (pharmacist). And **Floss**, the cat, who came with the building.
+(imaging), **Kit** (pharmacist). And **Mason**, the cat, who came with the building and is named by Timmy in the opening (Sam, 2026-12-25). *Called Floss in the game and the other notes until DP-16c.*
 
 **Also:** the **Peddler**, a snail with a shop on its shell, in every region. The **Lamplighter**, who runs the camps and says
 very little.
