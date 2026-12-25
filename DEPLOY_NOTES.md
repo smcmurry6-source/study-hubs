@@ -32,6 +32,8 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-25 (Boards branch only, Deep Pocket: The Red Line's sound, and how Nell's story ends)** — The Red Line has two songs of its own, voices for its six germs, wheels over the joints and a heartbeat, a train you can hear brake, whistle and leave, and a short film after Nell's third night: a runaway engine that has stopped, a bell, a swept platform with nobody on it, music up the hill, and a stop back on the map in crayon.
+  Files: `tools/pocket/music/trains.py`, `src/boards/pocket/world/redline-film.js`, `regions/redline.js`.
 - **2026-12-25 (Boards branch only, Deep Pocket: The Red Line)** — A seventh place to go at night, once Professor Quill's story is told: a night train through the bloodstream that keeps moving. Every third turn it pulls into a station, which gives you 1 more energy and makes each germ hit 1 harder. Five new germs (The Gauge minds how hard you hit it; The Storm is a runaway engine with three cars), five passengers to meet, Nell's three nights, and a stop somebody scratched off the map. Its own music, sounds and film come next (DP-16b).
 
 - **2026-12-25 (Boards branch only, Deep Pocket: Echo Caverns' sound, and the end of Act 2)** — Echo Caverns has two songs of its own, voices for its five germs, drips and wings in the dark, a sound for the room lighting up and one for it going out, and a short film after Professor Quill's third night: a riddle in four pieces, somebody who says good night first, the last of A.L.'s notes, and a board with a pin for every candy wrapper.

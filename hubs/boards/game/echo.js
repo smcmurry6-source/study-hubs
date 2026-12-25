@@ -87,9 +87,9 @@ sprout, wrapper(v) { wrap = v; }, ribbon() { }, tilt() { }, reset() { asleep = f
 def("world/echo-film.js", function(module, require){
 'use strict';
 const { PI, clamp, lerp, C } = require("world/kit.js"), looks = require("world/looks.js"), { REGULARS } = require("data/town.js");
-module.exports = ({ said, look, person, tim, BED, word, note, WORDS }) => {
+module.exports = ({ said, look, person, tim, BED, word, note, desk, PIN }) => {
 const LAID = [[48, 3, .06], [40, 4, .05], [26, -30, .1]], CALLIOPE = [.7, 2, 2.65, 4.55, 5.2];
-const TUCKED = [['echo', -80, 0, 0], ['crack', -58, 2, 0], ['nerve', 116, 1, 0], ['bats', -18, 3, 92]], DARKER = [.04, .04, .1], PAPER = [.96, .93, .86], PEN = [.33, .29, .47], CORAL = [.93, .42, .42], WOOD = [[.16, .09, .13], [.27, .15, .17], [.42, .25, .2], [.6, .38, .27]], ROWS = [WORDS.slice(0, 3), WORDS.slice(3, 6), WORDS.slice(6)];
+const TUCKED = [['echo', -80, 0, 0], ['crack', -58, 2, 0], ['nerve', 116, 1, 0], ['bats', -18, 3, 92]], PAPER = [.96, .93, .86], { DARKER, PEN, CORAL, WOOD } = PIN;
 return {
 song: 'story', heard: { bed: null, chair: 'funny', note: 'sad', air: 'uneasy', pin: null, board: null }, air: { bed: 'echo', chair: 'practice', note: 'echo', air: null, pin: 'echo', board: null },
 turns: { bed: ['burrow', 'echo', 'opening'], chair: ['rooms', 'people', 'decor'], note: ['burrow', 'echo', 'opening'], air: ['echo', 'opening'], pin: ['burrow', 'echo', 'opening'], board: ['echo', 'opening'] }, wide: { bed: 250, pin: 250 },
@@ -153,17 +153,10 @@ const f = Math.abs(no) < .35 ? .7 : 1; k.timmy('timA', k.still ? 0 : Math.floor(
 return { who: -11, cam: [lerp(6, 0, ease(0, 5, t)), lerp(44, 40, ease(0, 5, t)), lerp(132, 104, ease(0, 5, t))], env };
 },
 board(t) {
-const p = t - 1, now = k.still ? 0 : w.time; stars(.8); put('harbor', 0, 118, 40, -300, { bias: -.1, sx: .6, sy: .6 }, .7); lamp(150, 92, .7, .8);
-for (const [x, y, a, b] of [[-140, 60, 210, 200], [270, 60, 110, 200], [115, -60, 45, 100], [115, 190, 45, 60]]) box(x, y, -60, a, b, [.2, .13, .26], 1); for (let x = -340; x < 380; x += 18) if (x < 70 || x > 160) box(x, 100, -59, .5, 160, [.17, .1, .22], 1); for (const x of [71, 115, 159]) box(x, 85, -57, 2, 46, WOOD[2], 1); for (const y of [41, 85, 129]) box(115, y, -56, 45, 1.5, WOOD[2], 1); box(115, 39, -55, 50, 2, WOOD[3], 1);
-box(1, 77, -52, 56, 35, DARKER, .5); box(0, 78, -50, 56, 35, WOOD[2], 1); box(0, 112.5, -49, 56, .5, WOOD[3], 1); box(0, 78, -48, 53, 32, [.62, .42, .3], 1); for (let q = 0; q < 60; q++) box(-51 + q * 37 % 103, 48 + q * 23 % 61, -47, .5, .5, q % 2 ? [.72, .52, .38] : [.5, .32, .24], 1);
-const sweep = k.still ? -16 : lerp(100, -16, ease(3.8, 7.4, t)), WIDE = l => l.length * 2 + 4; ROWS.forEach((row, n) => { const y = 98 - n * 20; let x = -row.reduce((a, [, l]) => a + WIDE(l) * 2 + 9, -9) / 2; for (const [r, l] of row) { const a = WIDE(l), c = x + a; x += a * 2 + 9; if (has('wrap:' + r)) { for (const d of [-1, 1]) for (let q = 0; q < 4; q++) box(c + d * (a + 1 + q), y, -44, .5, 1.5 + q, q % 2 ? [.93, .56, .54] : [1, .96, .88], 1); box(c + 1, y - 1, -45, a, 5.5, DARKER, .4); box(c, y, -44, a, 5.5, [1, .96, .88], 1); for (const e of [-1, 1]) { box(c, y + e * 5, -43, a, .5, [.93, .56, .54], 1); } word(k, l.toUpperCase(), Math.round(c - l.length * 2) + .5, y + 2.5, -42, [.36, .16, .26]); } const p = Math.round(c); if (!has('wrap:' + r)) for (const d of [-1, 1]) { for (let q = -a; q < a; q += 4) box(p + q + 1, y + d * 5, -45, 1, .5, [.86, .66, .5], 1); box(p + d * a, y, -45, .5, 2, [.86, .66, .5], 1); } disc(p + 1, y + 6.5, -41, 1.5, DARKER); disc(p, y + 7.5, -40, 2, CORAL); box(p - .5, y + 8, -39, .5, .5, [1, .9, .86], 1); } });
-disc(-100, 96, -50, 15, WOOD[1]); disc(-100, 96, -49, 13.5, WOOD[3]); disc(-100, 96, -48, 12, [.95, .92, .84]); for (let q = 0; q < 12; q++) box(-100 + Math.round(Math.sin(q * PI / 6) * 10), 96 + Math.round(Math.cos(q * PI / 6) * 10), -47, .5, .5, PEN, 1); for (const [ang, l] of [[2.18, 6], [PI / 3, 9]]) for (let d = 0; d <= l; d++) box(-100 + Math.round(Math.sin(ang) * d), 96 + Math.round(Math.cos(ang) * d), -46, .5, .5, PEN, 1);
-for (const x of [-98, -80]) for (let q = 0; q < 8; q++) box(x, 2 + q, 70, [4, 4, 5, 6, 6, 7, 7, 7][q], .5, q > 6 ? [.8, .88, .95] : q === 4 ? [.93, .93, .98] : [.36, .5, .7], 1);
-box(0, -42, 60, 400, 42, WOOD[1], 1); box(0, 0, 61, 400, 2, WOOD[3], 1); box(0, -3, 61, 400, 1, WOOD[2], 1);
+const p = t - 1, now = k.still ? 0 : w.time; const sweep = k.still ? -16 : lerp(100, -16, ease(3.8, 7.4, t)); desk(k, sweep, k.still ? 1 : ease(3.8, 5, t));
 const heard = CALLIOPE.reduce((a, s) => p > s ? Math.max(a, Math.exp(-(p - s) * 1.6)) : a, 0), rx = -26; box(rx, 17, 64, 24, 15, [.2, .09, .12], 1); box(rx, 17, 65, 23, 14, [.52, .26, .2], 1); box(rx, 30.5, 66, 23, .5, [.76, .44, .3], 1); box(rx - 8, 16, 67, 12, 10, [.24, .13, .15], 1); for (let q = -8; q < 9; q += 3) box(rx - 8, 16 + q, 68, 12, .5, [.7, .5, .34], 1); const glow = p > 0 || k.still ? .35 + .65 * heard : .12; box(rx + 13, 20, 68, 7, 5, [glow, .76 * glow, .4 * glow], 1); box(rx + 10 + (k.still ? 3 : Math.sin(now * .7) * 2 + 2), 20, 69, .5, 4.5, CORAL, 1); for (const d of [9, 17]) disc(rx + d, 10, 68, 2.5, [.86, .68, .4]); for (const d of [-18, 18]) box(rx + d, 2, 66, 3, 1.5, [.2, .09, .12], 1); light(rx + 13, 22, 90, 70, .7 * glow, WARM, .22 * glow);
 CALLIOPE.forEach((s, n) => { const q = (p - s + .5) / 1.3; if (q > 0 && q < 1) note(k, lerp(rx - 46 + n * 3, rx - 10, q), lerp(44 + n % 2 * 5, 18, q * q), 130, n % 2, Math.min(1, q * 4, (1 - q) * 4)); });
 { const f = p < 2.8 ? 2 : k.still ? 0 : Math.floor(t * 1.1) % 2; put('catside', f, 33, 1, 80, { bias: .06, sx: -1 }); }
-light(0, 104, 30, 120, .55 * flick(2), WARM, .05); light(110, 90, 0, 90, .4, MOON); { const o = k.still ? 1 : ease(3.8, 5, t); E.fx(1, X(sweep), Y(78), -38, 34, 26, 0, 0, C.gold, .34 * o, true); light(sweep, 78, 10, 60, .7 * o, [1.4, 1.2, .8]); }
 const n = ease(4.6, 8.8, t); return { who: 0, cam: [lerp(6, -4, ease(0, 5, t)), lerp(58, 72, n), lerp(lerp(166, 150, ease(0, 4, t)), 108, n)], env: { ...NIGHT, vig: .5 } };
 },
 };

@@ -143,7 +143,7 @@ module.exports = function burrow(w) {
   async function foeDies(i, last) {
     const F = G[i], q = F.k; F.numb = F.dose = 0; F.plates = 0; pose(F, 'die', 0); w.punch = .06; const n = last ? 12 : 7;
     for (let j = 0; j < n; j++) { F.f = Math.min(3, j * 4 / n | 0); F.flash = j % 2 ? .8 : 0; F.sx = 1 + j * .016 + (j % 2) * .05; F.sy = 1 + j * .012; shake(2 + j * .3); burst(F.x + rand(-36, 36) * q, rand(16, 76) * q - F.d, 3, { k: 1, c: C.white, v: 10, g: 0, s: 6 * q, s1: 14 * q, life: .3, add: true, floor: null, z: 90 }); await wait(last ? 78 : 56); }
-    sfx('poof', F.x); F.baby = true; F.rage = false; F.sx = F.sy = 1; F.flash = 0; w.flash = last ? .85 : .3; w.flashC = [1, .98, .86]; shake(last ? 10 : 6); w.ab = last ? 3 : 1.6; ring(F.x, 44 * q, C.white, last ? 130 : 70, last ? .7 : .45); ring(F.x, 44 * q, F.L.goo[2], last ? 90 : 50, .5); burst(F.x, 44 * q, last ? 70 : 30, { k: 7, c: F.L.goo, v: last ? 260 : 180, up: 90, s: 3.2 * q, life: last ? 1.3 : .9 }); burst(F.x, 44 * q, last ? 24 : 10, { k: 2, c: C.spark, v: 220, g: 60, s: 6, s1: .6, life: .8, add: true, floor: null }); setA(F, 'baby', 4);
+    sfx(F.L.frees || 'poof', F.x); F.baby = true; F.rage = false; F.sx = F.sy = 1; F.flash = 0; w.flash = last ? .85 : .3; w.flashC = [1, .98, .86]; shake(last ? 10 : 6); w.ab = last ? 3 : 1.6; ring(F.x, 44 * q, C.white, last ? 130 : 70, last ? .7 : .45); ring(F.x, 44 * q, F.L.goo[2], last ? 90 : 50, .5); burst(F.x, 44 * q, last ? 70 : 30, { k: 7, c: F.L.goo, v: last ? 260 : 180, up: 90, s: 3.2 * q, life: last ? 1.3 : .9 }); burst(F.x, 44 * q, last ? 24 : 10, { k: 2, c: C.spark, v: 220, g: 60, s: 6, s1: .6, life: .8, add: true, floor: null }); setA(F, 'baby', 4);
     if (!last) { sulk(F); hop(F, F.x + 30, 300, 14).then(() => hop(F, F.x + 50, 340, 16)).then(() => hop(F, F.x + 70, 380, 16)).then(() => { F.on = false; }); return wait(260); }
     healTo = 1; place.cleared(); await wait(500); setA(T, 'bye', 8); await wait(260); for (let j = 0; j < 2; j++) { hearts(F); cheer(2); await hop(F, F.x, 320, 12); } for (const d of [30, 34, 40]) await hop(F, F.x + d, 330, 16); hop(F, F.x + 60, 420, 18).then(() => { if (F.baby) F.on = false; }); await wait(320);
   }
@@ -181,7 +181,7 @@ module.exports = function burrow(w) {
   }
   /* the Red Complex comes in by water, all of it at once, and so does a Raft. The Storm comes in on time */
   async function aboard(come) {
-    const R = w.raft || w.crew || w.train, wet = place.wet || [hex('#cd9dbb'), hex('#eccbd4'), C.white], off = d => { R.dx = d; come.forEach(g => { g.x = g.home + d; }); }; off(270); await runIn(); w.home();
+    const R = w.raft || w.crew || w.train, wet = place.wet || [hex('#cd9dbb'), hex('#eccbd4'), C.white], off = d => { R.dx = d; come.forEach(g => { g.x = g.home + d; }); }; off(270); await runIn(); w.home(); if (w.train) sfx('tooted', 90);
     await tween(1500, k => { off(270 * (1 - k)); if (Math.random() < .3) puffs(R.x + R.dx - 100, -8, 1, { c: wet.slice(0, 2), s: 2 }); }, 'out'); off(0); sfx(w.train ? 'slam' : 'splash', 0); shake(5); w.punch = .05; for (let i = 0; i < 18; i++) bit({ k: 7, x: -34 + rand(-14, 10), y: rand(-4, 6), vx: rand(-110, -20), vy: rand(50, 120), g: 260, s: rand(1.4, 2.8), life: rand(.5, .8), c: pick(wet), z: 90 }); hop(T, T.home, 240, 10); await wait(200);
     for (const g of [...come].reverse()) { setA(g, 'roar', 14); says(g, g.k >= 1); ring(g.x, 46 * g.k - g.d, g.L.goo[2], 90 * g.k, .45); shake(g.k < 1 ? 2 : 5); await wait(g.k < 1 ? 220 : 520); } come.forEach(rest);
   }
