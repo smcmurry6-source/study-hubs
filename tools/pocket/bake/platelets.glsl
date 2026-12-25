@@ -1,0 +1,22 @@
+// Platelets: a wall that is still being built, by the wall. Three of them, each standing on the one below, and only the top one can see. P[11]: how far they've bunched up, 0 loose, 1 a wall. BELLY is the paler rim, SPOT the grain in them
+float plate(vec3 q,float r,float h,float s,float t){float a=atan(q.z,q.x),l=length(q.xz);float rr=r+1.3*sin(a*7.+s*3.+t)+.9*sin(a*4.-s*2.);vec2 u=vec2(max(l-rr+h,0.),q.y*(1.+.12*smoothstep(0.,r,l)));return (length(u)-h)*.86;}
+void nub(inout float d,vec3 q,float r,float s,float t){for(float i=0.;i<4.;i++){float a=s*1.7+i*1.55+.12*sin(t+i);vec3 e=vec3(cos(a),-.1+.2*sin(i*3.+s),sin(a));d=smin(d,cone(q,e*(r-4.),e*(r+6.5+1.5*sin(t+i*2.)),4.6,2.1),4.);}}
+void model0(vec3 p0){
+  vec3 p=p0;float t=P[0],sq=P[1],mo=P[2],w=P[12],z=P[11];float k=clamp(p.y/95.,0.,1.2);p.x-=(P[7]*42.+1.4*sin(t))*k*k;p.y/=1.-sq*.24;p.xz/=1.+sq*.14+P[10];p.x-=w*sin(p.y*.12+t*4.)*2.8;
+  // each leans its own way, and puts it down to the others
+  float s1=(3.4*sin(t)+7.)*(1.-z),s2=(-3.6*sin(t+.8)-4.)*(1.-z);vec3 q0=p-vec3(1.,14.5,0),q1=p-vec3(s1,37.5+.8*sin(t+1.),0),q2=p-vec3(s2,64.+1.3*sin(t),0);q1.xy=rot(.05*(1.-z)*sin(t+2.)+.04)*q1.xy;q2.xy=rot(-.06*(1.-z))*q2.xy;
+  float d0=plate(q0,33.,13.,1.,t),d1=plate(q1,33.,12.,2.,t+1.),d2=plate(q2,29.5,17.,3.,t+2.);nub(d0,q0,32.,.4,t);nub(d1,q1,29.,2.2,t+1.);d0=smax(d0,-(p.y-.3),2.);
+  vec3 hl=q2+vec3(30.+P[5]*13.,9.-P[5]*13.-sin(t)*1.6,-17.),hr=q2+vec3(-32.-P[6]*4.,8.-P[6]*32.-sin(t+1.7)*1.6,-13.);float ar=min(cone(q2,vec3(-21,-3,8),q2-hl,6.6,5.4),cone(q2,vec3(22,-3,8),q2-hr,6.6,5.4));ar=smin(ar,min(sph(hl,7.6),sph(hr,7.6)),2.);for(float i=-1.;i<2.;i++){ar=smin(ar,ell(hl-vec3(-5.4,i*4.2,3.),vec3(4.4,2.7,3.4)),2.);ar=smin(ar,ell(hr-vec3(5.4,i*4.2,3.),vec3(4.4,2.7,3.4)),2.);}
+  vec3 h=q2-vec3(-1.,1.,0);vec3 mq=h-vec3(-2.,-8.4-mo*1.6,24.);mq.y-=mq.x*mq.x*.02;float cav=ell(mq,vec3(9.+mo*2.,1.7+mo*7.4,11.));float top=smax(smin(d2,ar,4.),-cav,1.4);
+  for(float i=0.;i<3.;i++){float d=i<1.?d0:i<2.?d1:top;vec3 q=i<1.?q0:i<2.?q1:q2;float r=i<1.?35.:i<2.?32.:29.5;float l=length(q.xz);float g=n3(q*.42+i*9.);float m=SLIME,b=.08*(1.-i)*-.6+.12*(fbm(q*.09+i)-.5);if(abs(q.y+1.)<2.6&&l>r-9.&&(i<2.||ar>3.)){m=BELLY;b=.02;}else if(g>.77&&l>r-14.){m=SPOT;b=-.02;}if(i>1.&&cav<1.4)m=SPOT;A(d*.9,m,b,.03);}
+  A(max(cav+.8,d2-16.),MOUTH,-.32);A(max(ell(mq-vec3(1.4,-4.-mo*3.,-2),vec3(6,3.4,5)),cav),CORAL,.05);A(rbox(mq-vec3(-3.,1.6+mo*6.2,-.6),vec3(3.,2.7,1.4),.8),TOOTHY,.1);A(rbox(mq-vec3(3.6,1.4+mo*6.,-.6),vec3(2.7,2.4,1.4),.8),TOOTHY,.04);
+  // the one in the middle is asleep, and the one at the bottom isn't happy
+  for(float i=-1.;i<2.;i+=2.){vec3 e=q1-vec3(-2.+i*8.,1.4,32.4);A(max(abs(length(e.xy)-3.1)-.8,max(e.y+.2,abs(e.z)-3.4))*.8,INK,-.2);vec3 f=q0-vec3(-2.+i*9.,2.,34.6);A(ell(f,vec3(2.7,3.3,2.6)),INK,-.2);A(sph(f-vec3(-1.,1.3,2.2),.9),WHITE,.4,.3);vec3 br=f-vec3(0,5.6,.6);br.xy=rot(i*.38)*br.xy;A(rbox(br,vec3(4.4,1.1,1.8),.8),SPOT,-.2);}
+  {vec3 m1=q0-vec3(-2.,-4.6,36.);m1.y+=m1.x*m1.x*.07;A(rbox(m1,vec3(4.6,.9,1.8),.7),INK,-.2);vec3 m2=q1-vec3(-2.,-4.6,33.6);A(ell(m2,vec3(2.1,2.3+.7*sin(t),2.)),MOUTH,-.2);A(sph(q1-vec3(4.4+sin(t),-6.+sin(t),36.),2.3+1.1*sin(t)),GLASS,.3,.15);}
+  vec2 lk=vec2(P[8],P[9]);eyeBall(h,vec3(-10.4,5.4,21.),9.,lk,P[3],-1.);eyeBall(h,vec3(9.2,6.,21.8),10.,lk,P[3],1.);
+  // a hard hat, for whatever is above him, which is nothing
+  vec3 c=q2-vec3(1.,14.6,0);c.xy=rot(.1+.05*sin(t))*c.xy;c.yz=rot(-.12)*c.yz;float dome=smax(ell(c,vec3(20.,16.4,20.)),-c.y+1.,1.);A(dome*.9,AMBERG,.08-(abs(abs(c.x)-6.5)<1.2?.22:0.));A(max(ell(c-vec3(0,0,4.),vec3(24.,2.4,25.)),-c.y-2.),AMBERG,.2);A(rbox(c-vec3(0,8.,0),vec3(2.4,10.6,20.5)*vec3(1,.92,.72),2.)+max(0.,length(c)-19.)*.5,AMBERG,.24);A(cylZ(c-vec3(0,6.6,17.6),4.,1.6),CORAL,.05);A(max(max(abs(c.x)-2.6,abs(c.y-6.6)-.8),abs(c.z-19.4)-.6),WHITE,.2);A(max(max(abs(c.x)-.8,abs(c.y-6.6)-2.6),abs(c.z-19.4)-.6),WHITE,.2);
+  // a brick, and what goes on a brick
+  vec3 bk=hl+vec3(7.,-4.,-6.);bk.xy=rot(.22)*bk.xy;bk.xz=rot(.3)*bk.xz;A(rbox(bk,vec3(11.,5.2,6.4),1.),BRICK,.12+.2*(n3(bk*.5)-.5)-(length(bk.xy)<2.4?.2:0.));A(rbox(bk-vec3(1.,6.,0),vec3(9.6,1.4,5.4),1.2)-.8*n3(bk*.4),PAPER,.05);
+  vec3 tr=hr-vec3(5.,3.,5.);tr.xy=rot(-.5-P[6]*.7)*tr.xy;A(cap(tr,vec3(0,-6,0),vec3(0,6,0),2.3),WOOD,.12);A(cap(tr,vec3(0,6,0),vec3(3.4,12,0),1.2),STEEL,.1);vec3 bl=tr-vec3(3.4,23.,0);A(max(max(abs(bl.x)*1.-(12.-bl.y)*.36,abs(bl.z)-1.2),-bl.y-12.)*.8-.4,STEEL,.16+(bl.x>0.?.12:-.05));A(ell(bl-vec3(0,-4.,2.),vec3(4.6,5.6,2.2)),PAPER,.02);
+}

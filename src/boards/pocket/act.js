@@ -17,9 +17,9 @@ module.exports = function acting(page, W, sound) {
   /* what the music hears of it: hurt (until he's well over it), the last one nearly down, and a boss's last quarter */
   let low = false;
   function feel() { const up = show.foes.filter(f => !f.gone), sum = (l, k) => l.reduce((a, f) => a + f[k], 0), left = sum(up, 'hp'); low = show.hp > 0 && show.hp <= S.max * (low ? .45 : .3); sound.feel(low, !boss && up.length === 1 && left > 0 && left <= S.foes[show.foes.indexOf(up[0])].max * .35, boss && left > 0 && left <= sum(S.foes, 'max') / 4); }
-  /* how each germ is, besides its health (habits.js wear), the lights in Echo Caverns (draw, above: how many right in a row), and the mushroom at Papilla Meadows: a stage a turn, then up, then a sit down */
+  /* how each germ is, besides its health (habits.js wear), the lights in Echo Caverns (draw, above: how many right in a row), and the mushroom at Papilla Meadows: a stage a turn, then up, then a sit down. The Red Line's train goes, and stops, by the same count */
   const wear = fast => S.foes.forEach((f, i) => { const n = F.hook(S, f, 'wear'); if (n !== undefined && !f.down) W.seems(i, n, fast); });
-  const TODO = ['block', 'heal', 'dose'], grow = (turn, at = turn % 3 || 3) => { const o = S.region === 'papilla' && W.sprout(at, TODO[Math.ceil(turn / 3) % 3]); if (o && at === 2) page.popup(o, `Next turn: ${o.says}`, 'note'); return o; };
+  const TODO = ['block', 'heal', 'dose'], grow = (turn, at = turn % 3 || 3, fast) => { if (S.region === 'redline') return W.sprout(turn, fast); const o = S.region === 'papilla' && W.sprout(at, TODO[Math.ceil(turn / 3) % 3]); if (o && at === 2) page.popup(o, `Next turn: ${o.says}`, 'note'); return o; };
   function sync() { wear(); show.foes = S.foes.map(shot); Object.assign(show, { hp: S.hp, block: S.block, at: aim(), sets: S.sets.map(def) }); W.aim(show.at); draw(); if (live && !S.over) intents(); }
   function intents() {
     page.intents(S.foes.map((f, i) => {
@@ -51,6 +51,7 @@ module.exports = function acting(page, W, sound) {
     async block(e) { sound.play('shield'); show.block = e.block; draw(); await W.guard(true); },
     async melt(e) { sound.play('fizz'); show.block = e.block; W.melt(); page.popup(W.timPos(2.6), `Acid snow: ${e.n} Block`, 'note'); draw(); await W.wait(260); },
     async mushroom() { const s = S, t = S.turn, o = grow(t); if (o) { page.popup(o, `Mushroom: ${o.says}`, 'heal'); W.later(() => { if (s === S && S.turn === t) grow(t, 4); }, 1500); await W.wait(420); } },
+    async station(e) { const o = grow(e.turn); page.popup(o, `${o.says}: 1 more energy`, 'heal'); await W.wait(420); },
     async help(e) { W.help(); page.popup(W.timPos(3), `${GERM.of(e.id).name}!`, 'heal'); await W.wait(120); },
     async heal(e) { show.hp = e.hp; sound.play('heal'); page.popup(W.timPos(2.2), `+${e.n}`, 'heal'); draw(); await W.wait(180); },
     async sting(e) { show.hp = e.hp; sound.play('hurt', e.n); W.flinch(); page.popup(W.timPos(2), e.n, 'me'); page.jolt('me'); draw(); await W.wait(260); },
@@ -107,7 +108,7 @@ module.exports = function acting(page, W, sound) {
     /* a fight as it stands now. end: it's the night's last */
     begin(fight, end) { S = fight; boss = end; live = false; chain = Promise.resolve(); waiting = 0; show = { most: S.charms.includes('golden') ? CHARMS.golden.n : 4 }; sync(); },
     /* the world has just been filled: what isn't said by an event */
-    arrive() { wear(true); grow(S.turn, S.turn % 3 || 4); },
+    arrive() { wear(true); grow(S.turn, S.turn % 3 || 4, true); },
     act(events) { const s = S; waiting++; chain = chain.then(() => s === S && run(events)).then(() => { if (s === S && !--waiting) sync(); }); return chain; },
     idle: () => chain, draw, intents,
     /* it's the player's turn: what the germs mean to do is kept up to date over their heads */

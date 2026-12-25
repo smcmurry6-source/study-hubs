@@ -182,6 +182,27 @@ module.exports = [
   ['letter', 'old:beat:nerve', 'Nobody has touched me in a week, and I am so calm. You may visit. Do not touch anything.'],
   ['radio', 'quill3', 'We’ll close tonight with something I can’t explain. Five notes, from a long way out. If they’re yours, ring in. If you’re small, somebody will hold the telephone.'],
 
+  /* ---------- The Red Line, and Nell ---------- */
+  ['nell', 'nell1', 'I take the top tray at four in the afternoon now, and say good morning to it. It’s going down nicely.'],
+  ['nell', 'nell2', 'One hat at a time. I read all three labels out on the platform. I got a round of applause.'],
+  ['nell', 'nell3', 'I’m eating like a horse and I’ve shut the windows. The passengers sent you a card. It’s signed “Warm.”'],
+  ['nell', 'old:nell3', 'I still stop there, every night. Nobody gets on. But somebody’s sweeping, and you can’t just wave at that.'],
+  ['nell', 'did:pigeon:drawer', 'You left something with my Lost Property! She’s filed it under “finally.”'],
+  ['nell', 'wrap:redline', 'You found one on my train? “Me.” That’s all it says? Oh. Oh, that’s a lot for one word.'],
+  ['rosa', 'did:hopeful7:tip', 'That résumé came by train. There’s tea on it, in a perfect ring. It’s the neatest thing on there.'],
+  ['pip', 'nell2', 'Nell says you can ring a train to stop. Sharks can’t stop. That’s one more for dentist.'],
+  ['quill', 'nell3', 'A platform nobody’s on, swept. I know how that ends. No. Do you know, I don’t.'],
+  ['gus', 'nell2', 'I read your clock Nell’s timetable, for the shame of it. Ten past four. It didn’t even blink.'],
+  ['juno', 'nell1', 'Nell’s train is four minutes late, and she says it’s the sea’s fault. The sea says it was on time.'],
+  ['dot', 'nell3', 'Nell had two buns. Then she had two more. I stood there and I nearly cried on the tray.'],
+  ['marlo', 'told1 nell2', 'Three a day. Nell’s given me a ticket for every one I don’t have. I’ve enough to get to the moon.'],
+  ['fern', 'nell3', 'Your cat went past my gate at dusk, ringing. Straight up the harbor road, like something with an appointment.'],
+  ['germ', 'beat:storm', 'You stopped the runaway! I was ON that. I’d like to say thank you, and also I’m going to lie down.'],
+  ['germ', 'did:box7:bargain', 'You opened somebody’s luggage! It says it was going on holiday. It’s going to go anyway.'],
+  ['letter', 'old:beat:storm', 'Dear Timmy, I have been stood still for a week. There is so much to look at. Did you know about hedges? Yours, in the siding.'],
+  ['letter', 'old:beat:gauge', 'I am at a hundred and eighteen. I sat in a deck chair and nobody hit me. I am writing to everyone I know.'],
+  ['radio', 'nell3', 'And the night train’s late, for the best of reasons: it stopped. If you were on the platform, and it’s you we think it is, it’ll stop tomorrow, too.'],
+
   /* ---------- you were gone a while. Nobody minds ---------- */
   ['rosa', 'away', 'There you are. Your mug’s on its hook. I turned it so the handle faces you.'],
   ['marlo', 'told1 away', '“Timmy, back soon.” I wrote that every morning. This morning I got to cross it out.'],

@@ -31,6 +31,11 @@ const TRUE = {
   crack: { ref: 'EN-43', text: 'A cracked tooth can hurt when you bite, or when you let go. It can mind cold and sweets too, and still be alive inside.' },
   bats: { ref: 'EN-51', text: 'A bad upper tooth can upset the sinus above it, most often on one side only. The tooth itself often doesn’t hurt at all.' },
   nerve: { ref: 'LA-68', text: 'The nerve that runs through the lower jaw ends in two branches, the mental and the incisive.' },
+  platelets: { ref: 'GHE-1', text: 'When a vessel is cut, platelets stick to what’s underneath it, and then to each other, and plug the hole.' },
+  mixup: { ref: 'RX-4', text: 'Acetaminophen hides in lots of medicines. The most for one day, 4,000 mg, counts all of them together.' },
+  highlow: { ref: 'DM-3', text: 'Blood sugar under 70 is too low. It can make somebody shaky, sweaty, hungry, muddled or cross.' },
+  gauge: { ref: 'BP-3', text: 'If the first blood pressure is high, take it again. If it’s still over 160/100, treatment that can wait should wait.' },
+  storm: { ref: 'END-2', text: 'A thyroid storm is rare, and an emergency. It mostly comes to people whose overactive thyroid isn’t being treated.' },
   wisdom: { ref: 'EXO-5', text: 'A tooth that’s hard to get out can be cut into pieces first. Each piece asks less of the bone than the whole tooth would.' },
 };
 /* which region's wrapper has which word, in the order they read (docs/boards/game/OUTLINE.md). Where each one is hidden is ui/notice.js WRAPS */

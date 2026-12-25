@@ -10,7 +10,7 @@ module.exports = function burrow(w) {
   const T = { home: -60, x: -60, y: 0, z: 16, set: 'idle', f: 0, fps: 8, loop: true, sx: 1, sy: 1, rot: 0, flash: 0, trail: [], shield: 0, shieldTo: 0, blink: 2 }, G = [], AS = {};
   /* where they stand, by how many: k how big Gingi is there (the others come in one size), z how near, d how far down the ground that puts them */
   const BIG = { k: 1, z: 16, d: 0 }, NEAR = { k: .6, z: 74, d: 9 }, FAR = { k: .6, z: 6, d: 0 };
-  const SPOTS = { one: [{ x: 56, ...BIG }], two: [{ x: 22, ...NEAR }, { x: 86, ...FAR }], three: [{ x: 8, ...NEAR }, { x: 58, ...FAR }, { x: 108, ...NEAR }], pair: [{ x: 44, ...BIG }, { x: 110, ...NEAR }], raft: [{ x: 60, ...BIG, d: -6 }, { x: 8, ...NEAR, d: 2 }, { x: 112, ...NEAR, d: 2 }, { x: 156, ...FAR }], four: [{ x: 2, ...NEAR }, { x: 42, ...FAR }, { x: 82, ...NEAR }, { x: 122, ...FAR }], crew: [8, 46, 84, 122].map((x, i) => ({ x, k: 1, z: i % 2 ? 24 : 40, d: 0 })) };
+  const SPOTS = { one: [{ x: 56, ...BIG }], two: [{ x: 22, ...NEAR }, { x: 86, ...FAR }], three: [{ x: 8, ...NEAR }, { x: 58, ...FAR }, { x: 108, ...NEAR }], pair: [{ x: 44, ...BIG }, { x: 110, ...NEAR }], raft: [{ x: 60, ...BIG, d: -6 }, { x: 8, ...NEAR, d: 2 }, { x: 112, ...NEAR, d: 2 }, { x: 156, ...FAR }], four: [{ x: 2, ...NEAR }, { x: 42, ...FAR }, { x: 82, ...NEAR }, { x: 122, ...FAR }], train: [{ x: 40, ...BIG }, { x: 26, ...NEAR, d: 15 }, { x: 73, ...NEAR, d: 15 }, { x: 120, ...NEAR, d: 15 }], crew: [8, 46, 84, 122].map((x, i) => ({ x, k: 1, z: i % 2 ? 24 : 40, d: 0 })) };
   const germ = (id, at) => { const L = LOOK.of(id), k = L.sheet ? L.k : at.k; return { id, L, home: at.x, x: at.x, y: 0, z: at.z, d: at.d, floor: at.d, k, w: L.sheet ? L.w : k, map: L.map || null, set: 'idle', f: 0, fps: 8, loop: true, sx: 1, sy: 1, rot: 0, flash: 0, rage: false, numb: 0, dose: 0, plates: 0, kick: [], on: true, baby: false, sulky: false, blink: rand(1, 4) }; };
   const on = () => G.filter(g => g.on && !g.baby);
   const ROCKS = [[46, 46, 30, 1], [-34, 72, 10, 3], [38, 14, 42, 2], [30, 66, 26, 4], [-50, 12, 36, 0], [54, 28, 24, 3], [-14, 8, 48, 1], [14, 10, 48, 4]];
@@ -163,10 +163,10 @@ module.exports = function burrow(w) {
   const wide = g => g.L.plates || [g.k, g.k];      // how far apart its plates of tartar sit
   function setPlates(at, n, pop) { const F = G[at]; if (!F) return; const was = F.plates; F.plates = n <= 0 ? 0 : clamp(Math.ceil(n / 3), 1, 8); for (let i = was; i < F.plates; i++) F.kick[i] = 1; if (pop && F.plates < was) for (let i = F.plates; i < was; i++) burst(F.x + ROCKS[i][0] * wide(F)[0], ROCKS[i][1] * wide(F)[1] - F.d, 9, { c: C.rock, v: 120, up: 60, s: 2.6, spin: true, life: .9 }); }
   /* an empty burrow, with Timmy in it */
-  function reset() { G.length = 0; prop = null; w.span = null; Object.assign(T, { x: T.home, y: 0, z: 16, sx: 1, sy: 1, shieldTo: 0, shield: 0, flash: 0, ghost: 0, drill: false }); shots.length = falling.length = 0; glob = null; w.raft = w.crew = null; beamK = 0; aimed = -1; heal = healTo = 0; place.reset(); T.set = ''; rest(T); }
+  function reset() { G.length = 0; prop = null; w.span = null; Object.assign(T, { x: T.home, y: 0, z: 16, sx: 1, sy: 1, shieldTo: 0, shield: 0, flash: 0, ghost: 0, drill: false }); shots.length = falling.length = 0; glob = null; w.raft = w.crew = w.train = null; beamK = 0; aimed = -1; heal = healTo = 0; place.reset(); T.set = ''; rest(T); }
   /* who's here: [{ id, big }] in the fight's order. Seen a little from further away when there are three */
   function cast(list) {
-    const n = list.length, big = list.some(f => f.big), sail = n && LOOK.of(list[0].id).crew, at = SPOTS[sail ? 'crew' : n === 1 ? 'one' : big ? n === 2 ? 'pair' : 'raft' : n === 2 ? 'two' : n === 3 ? 'three' : 'four']; G.length = 0; list.forEach((f, i) => { const g = germ(f.id, at[i % at.length]); if (f.down) g.on = false; G.push(g); rest(g); }); w.raft = list.some(f => f.id === 'redcomplex') ? { x: 60, dx: 0, a: 0 } : null; w.crew = sail ? { x: 65, dx: 0, away: false } : null;
+    const n = list.length, big = list.some(f => f.big), sail = n && LOOK.of(list[0].id).crew, train = n && LOOK.of(list[0].id).train, at = SPOTS[sail ? 'crew' : train ? 'train' : n === 1 ? 'one' : big ? n === 2 ? 'pair' : 'raft' : n === 2 ? 'two' : n === 3 ? 'three' : 'four']; G.length = 0; list.forEach((f, i) => { const g = germ(f.id, at[i % at.length]); if (f.down) g.on = false; G.push(g); rest(g); }); w.raft = list.some(f => f.id === 'redcomplex') ? { x: 60, dx: 0, a: 0 } : null; w.crew = sail ? { x: 65, dx: 0, away: false } : null; w.train = train ? { x: 60, dx: 0 } : null;
     w.span = n === 1 ? null : n === 2 ? { more: 6, x: 14 } : n === 3 ? { more: 36, x: 27 } : { more: 44, x: 30 }; w.home();
   }
   /* a germ that wasn't there when the fight began */
@@ -175,14 +175,14 @@ module.exports = function burrow(w) {
   function carry(i, rage, numb) { const F = G[i]; F.rage = rage; F.numb = numb ? 1 : 0; rest(F); }
   async function runIn() { T.x = -210; setA(T, 'run', 13); steps(880, 6); V.tx = -30; await tween(880, k => { T.x = lerp(-210, T.home, k); if (Math.random() < .3) puffs(T.x - 8, 2, 1, { s: 2.4, s1: 4.5 }); }, 'lin'); rest(T); }
   async function enter(list) {
-    reset(); cast(list); const come = G.filter(g => g.on); if (w.raft || w.crew) return aboard(come); come.forEach(g => { g.y = 210; }); await runIn(); await wait(80); w.home();
+    reset(); cast(list); const come = G.filter(g => g.on); if (w.raft || w.crew || w.train) return aboard(come); come.forEach(g => { g.y = 210; }); await runIn(); await wait(80); w.home();
     for (const F of come) { const q = F.k; pose(F, 'bite', 0); await tween(q < 1 ? 230 : 300, k => { F.y = 210 * (1 - k); }, 'in'); F.y = 0; F.f = 2; sfx(q < 1 ? 'land' : 'stomp', F.x); F.sx = 1.28; F.sy = .7; shake(11 * q); w.punch = .07 * q; w.flash = .12 * q; puffs(F.x, 3 - F.d, 22 * q, { w: 54 * q, v: 70, s: 5, s1: 10 }); burst(F.x, 3 - F.d, 16 * q, { c: C.rock, v: 130, up: 90, s: 2, spin: true }); if (F === come[0]) hop(T, T.home, 240, 10); await wait(q < 1 ? 110 : 240); setA(F, 'roar', 16); says(F, F === come.at(-1) && q >= 1); ring(F.x, 46 * q, F.L.goo[2], 100 * q, .5); shake(3); if (F === come.at(-1)) await wait(520); }
     come.forEach(rest);
   }
-  /* the Red Complex comes in by water, all of it at once, and so does a Raft */
+  /* the Red Complex comes in by water, all of it at once, and so does a Raft. The Storm comes in on time */
   async function aboard(come) {
-    const R = w.raft || w.crew, wet = place.wet || [hex('#cd9dbb'), hex('#eccbd4'), C.white], off = d => { R.dx = d; come.forEach(g => { g.x = g.home + d; }); }; off(270); await runIn(); w.home();
-    await tween(1500, k => { off(270 * (1 - k)); if (Math.random() < .3) puffs(R.x + R.dx - 100, -8, 1, { c: wet.slice(0, 2), s: 2 }); }, 'out'); off(0); sfx('splash', 0); shake(5); w.punch = .05; for (let i = 0; i < 18; i++) bit({ k: 7, x: -34 + rand(-14, 10), y: rand(-4, 6), vx: rand(-110, -20), vy: rand(50, 120), g: 260, s: rand(1.4, 2.8), life: rand(.5, .8), c: pick(wet), z: 90 }); hop(T, T.home, 240, 10); await wait(200);
+    const R = w.raft || w.crew || w.train, wet = place.wet || [hex('#cd9dbb'), hex('#eccbd4'), C.white], off = d => { R.dx = d; come.forEach(g => { g.x = g.home + d; }); }; off(270); await runIn(); w.home();
+    await tween(1500, k => { off(270 * (1 - k)); if (Math.random() < .3) puffs(R.x + R.dx - 100, -8, 1, { c: wet.slice(0, 2), s: 2 }); }, 'out'); off(0); sfx(w.train ? 'slam' : 'splash', 0); shake(5); w.punch = .05; for (let i = 0; i < 18; i++) bit({ k: 7, x: -34 + rand(-14, 10), y: rand(-4, 6), vx: rand(-110, -20), vy: rand(50, 120), g: 260, s: rand(1.4, 2.8), life: rand(.5, .8), c: pick(wet), z: 90 }); hop(T, T.home, 240, 10); await wait(200);
     for (const g of [...come].reverse()) { setA(g, 'roar', 14); says(g, g.k >= 1); ring(g.x, 46 * g.k - g.d, g.L.goo[2], 90 * g.k, .45); shake(g.k < 1 ? 2 : 5); await wait(g.k < 1 ? 220 : 520); } come.forEach(rest);
   }
 

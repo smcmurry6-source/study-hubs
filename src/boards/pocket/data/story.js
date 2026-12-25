@@ -4,7 +4,7 @@
    it is to begin with. Real disease is never the joke, and neither is trying to quit. Under 110 words a scene, so nobody is
    ever more than 45 seconds from a question (tools/ci/game-data.test.js counts). */
 'use strict';
-const PATIENTS = require('./patients.js'), M = 'marlo', D = 'dot', J = 'juno', G = 'gus', F = 'fern', Q = 'quill', YOU = 'you';
+const PATIENTS = require('./patients.js'), M = 'marlo', D = 'dot', J = 'juno', G = 'gus', F = 'fern', Q = 'quill', N = 'nell', YOU = 'you';
 /* the frames of `marlo` in tools/pocket/bake/frames.js: [quiet, talking] */
 const FACES = { calm: [0, 1], worried: [2, 3], counting: [4, 1], glad: [5, 1], laughing: [6, 6], away: [7, 7] };
 /* and of `dot`. A region whose teller isn't Marlo has its own (`faces`) */
@@ -17,6 +17,8 @@ const GUS = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad:
 const FERN = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 /* and of Professor Quill */
 const QUILL = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
+/* and of Nell */
+const NELL = QUILL;
 const STORY = {
   gumwood: { ...PATIENTS.gumwood, nights: [
     { before: [
@@ -280,6 +282,51 @@ const STORY = {
       [null, 'sorry', '“I can’t come tomorrow. I’m sorry. It wasn’t you. A.L.”', 'sad'],
       [Q, 'away', 'I know how that one ends. He never comes back.'],
       [null, 'lost', 'Timmy pinned it up again, straight. Then he shook his head.'],
+    ] },
+  ] },
+  /* somebody who's always just leaving: a blood pressure pill that makes gums grow, one medicine in three boxes, and a thyroid stuck on full steam, which her dentist is the first to notice. Act 3 begins: there's a stop scratched off the map, and
+     somebody small keeps ringing for it. After the third night she stops */
+  redline: { ...PATIENTS.redline, faces: NELL, nights: [
+    { before: [
+      [N, 'calm', 'Tickets, please. Sorry. Habit. You said to bring everything I take, so I’ve brought the tackle box.', 'funny'],
+      [N, 'sorry', 'It’s my gums. They’ve grown. They’re halfway up my teeth, like a hedge.'],
+      [YOU, 'calm', 'The blood pressure one can do that. Top tray. When did you last take it?'],
+      [N, 'lost', 'I take it in the morning. I work nights. When’s morning?', 'funny'],
+      [YOU, 'calm', 'Let’s have your arm first, then. After that, the hedge.'],
+      [N, 'away', 'Mind the map, down there. There’s a stop scratched off it. Nobody ever rings for that one.', 'uneasy'],
+    ], after: [
+      [YOU, 'calm', 'It was too high tonight, twice, so I only cleaned. Ask your doctor about a different pill. Don’t just stop that one.'],
+      [N, 'pointing', 'I’ve written “morning” on the tray. It means when I wake up. That’s four in the afternoon.', 'funny'],
+      [YOU, 'glad', 'That’s a very good morning.'],
+      [N, 'lost', 'Somebody rang the bell last night. For the stop that isn’t there.', 'uneasy'],
+      [N, 'away', 'I didn’t stop. You don’t, for a bell like that. I’ve thought about it ever since.', 'sad'],
+    ] },
+    { before: [
+      [N, 'glad', 'New pill, same hook! I can see teeth I haven’t seen since spring.', 'funny'],
+      [N, 'short', 'But one at the back’s been throbbing since the coast. So I took the tooth one. And the cold one. And the knee one.'],
+      [YOU, 'calm', 'Read me the small print. All three.'],
+      [N, 'lost', 'It’s the same. It’s the same pill, in three different hats.', 'uneasy'],
+      [YOU, 'calm', 'Too much of that one can hurt your liver. Ring your doctor and say how many. I’ll go and see to the tooth.', ''],
+    ], after: [
+      [YOU, 'calm', 'The tooth’s mended. What did your doctor say?'],
+      [N, 'sorry', 'Blood test, and it’s fine. One hat at a time from now on. I’ve labeled the hats.', 'funny'],
+      [N, 'lost', 'It rang again. I went and looked at the cord. It’s right up by the ceiling.', 'uneasy'],
+      [N, 'away', 'Somebody had stacked three suitcases under it, to reach.'],
+      [null, 'lost', 'Timmy asked how big they were. She held out her hands. They weren’t very far apart.', 'sad'],
+    ] },
+    { before: [
+      [N, 'short', 'I’m running hot. I’ve had every window on the train open. The passengers are in blankets.', 'funny'],
+      [YOU, 'calm', 'Your pulse is a hundred and thirty, and you’re sitting down. Have you lost weight?', 'uneasy'],
+      [N, 'lost', 'Two holes on the belt. I thought it was the stairs.'],
+      [YOU, 'calm', 'There’s a small lump in your neck, too. No drilling today. Your doctor’s seeing you in ten minutes. I’ve rung.', ''],
+      [N, 'sorry', 'You haven’t even looked at my teeth.'],
+      [N, 'pointing', 'If it rings tonight, I’m going to stop. I’ve told the timetable.', 'sad'],
+    ], after: [
+      [YOU, 'calm', 'Your doctor found it: a thyroid stuck on full steam. It has a pill.'],
+      [N, 'glad', 'Middle tray. It’s got its own hook.', 'funny'],
+      [N, 'lost', 'And it rang. So I stopped.', 'uneasy'],
+      [N, 'away', 'There was a platform. It was swept. There was music, up the hill.'],
+      [null, 'calm', 'Nobody was on it. But the stop’s back on the map. It’s in crayon.', 'sad'],
     ] },
   ] },
 };

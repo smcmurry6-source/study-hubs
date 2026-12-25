@@ -442,6 +442,25 @@
   ["letter", "old:beat:wisdom", "I have thought of the end of that riddle. Come by when you have an afternoon. Bring a cushion. Yours, lying down."],
   ["letter", "old:beat:nerve", "Nobody has touched me in a week, and I am so calm. You may visit. Do not touch anything."],
   ["radio", "quill3", "We’ll close tonight with something I can’t explain. Five notes, from a long way out. If they’re yours, ring in. If you’re small, somebody will hold the telephone."],
+  ["nell", "nell1", "I take the top tray at four in the afternoon now, and say good morning to it. It’s going down nicely."],
+  ["nell", "nell2", "One hat at a time. I read all three labels out on the platform. I got a round of applause."],
+  ["nell", "nell3", "I’m eating like a horse and I’ve shut the windows. The passengers sent you a card. It’s signed “Warm.”"],
+  ["nell", "old:nell3", "I still stop there, every night. Nobody gets on. But somebody’s sweeping, and you can’t just wave at that."],
+  ["nell", "did:pigeon:drawer", "You left something with my Lost Property! She’s filed it under “finally.”"],
+  ["nell", "wrap:redline", "You found one on my train? “Me.” That’s all it says? Oh. Oh, that’s a lot for one word."],
+  ["rosa", "did:hopeful7:tip", "That résumé came by train. There’s tea on it, in a perfect ring. It’s the neatest thing on there."],
+  ["pip", "nell2", "Nell says you can ring a train to stop. Sharks can’t stop. That’s one more for dentist."],
+  ["quill", "nell3", "A platform nobody’s on, swept. I know how that ends. No. Do you know, I don’t."],
+  ["gus", "nell2", "I read your clock Nell’s timetable, for the shame of it. Ten past four. It didn’t even blink."],
+  ["juno", "nell1", "Nell’s train is four minutes late, and she says it’s the sea’s fault. The sea says it was on time."],
+  ["dot", "nell3", "Nell had two buns. Then she had two more. I stood there and I nearly cried on the tray."],
+  ["marlo", "told1 nell2", "Three a day. Nell’s given me a ticket for every one I don’t have. I’ve enough to get to the moon."],
+  ["fern", "nell3", "Your cat went past my gate at dusk, ringing. Straight up the harbor road, like something with an appointment."],
+  ["germ", "beat:storm", "You stopped the runaway! I was ON that. I’d like to say thank you, and also I’m going to lie down."],
+  ["germ", "did:box7:bargain", "You opened somebody’s luggage! It says it was going on holiday. It’s going to go anyway."],
+  ["letter", "old:beat:storm", "Dear Timmy, I have been stood still for a week. There is so much to look at. Did you know about hedges? Yours, in the siding."],
+  ["letter", "old:beat:gauge", "I am at a hundred and eighteen. I sat in a deck chair and nobody hit me. I am writing to everyone I know."],
+  ["radio", "nell3", "And the night train’s late, for the best of reasons: it stopped. If you were on the platform, and it’s you we think it is, it’ll stop tomorrow, too."],
   ["rosa", "away", "There you are. Your mug’s on its hook. I turned it so the handle faces you."],
   ["marlo", "told1 away", "“Timmy, back soon.” I wrote that every morning. This morning I got to cross it out."],
   ["floss", "away", "Floss has been sleeping on your coat. There is some coat left."],
@@ -461,6 +480,8 @@
    ["Beast found to be mostly mud", "The terror of the meadow has had a bath. Neighbors who ran from him for years have started to run back.", "won fern3 at:papilla"],
    ["Lights on in Echo Caverns", "Every window in the place was lit when Timmy came up last night. The bats have asked if it could be turned down a little.", "won at:echo"],
    ["Oldest resident gets up", "Old Wisdom has moved for the first time since anyone started counting. He has moved to four new places, and is lying down in all of them.", "won quill3 at:echo"],
+   ["Night train on time", "It left when it said, and got there when it meant to. Several passengers were asleep in the wrong place and have asked that it not happen again.", "won at:redline"],
+   ["Train stops where there isn’t a stop", "The conductor says somebody rang. The timetable has been told, and is sitting down. The platform, readers write in to say, was very clean.", "won nell3 at:redline"],
    ["Quiet night, thanks to someone", "Nothing was heard from below after midnight except, some say, sweeping. The practice had no comment. It had tea.", "won"],
    ["Gums “feeling much more like gums”", "A patient spoke to this paper on the way home. We asked for more detail. They smiled, which we suppose is the detail.", "won"],
    ["Second time does it", "The same pocket, the same Timmy, a different morning. Asked for the secret, he held up his lunchbox.", "won again"],
@@ -525,6 +546,8 @@
    ["CRAB CRATES. We are out. Someone on the harbor road is decorating.", "decor"],
    ["PICNICS. Gumwood, by the flowers. Bring something small.", "flowers:3"],
    ["EARS, large, will listen to anything. Ask at any bat.", "quill1"],
+   ["COATS, forty, hardly shivered in. The night train has shut its windows.", "nell3"],
+   ["HATS, three, all the same pill. Ask on the platform. Wear one.", "nell2"],
    ["LOST: the end of a riddle. Began it in about 1911. O. Wisdom, lying down.", "quill3"],
    ["LARGE ROCK seeks somewhere quiet to sit still. Has references.", "beat:calculus"],
    ["MITTEN, blue, one. The other one is with its owner, who is tall.", "did:yeti:rest"],
@@ -1538,6 +1561,145 @@
     ],
     "needs": "quill2",
     "says": ["One of them’s got a ghost on it. The ghost’s wearing headphones.", "They bring them in when it rains. It’s a cave. They haven’t had to yet."]
+   }
+  ],
+  "redline": [
+   {
+    "id": "map",
+    "name": "The map of the line",
+    "at": [
+     -91,
+     34,
+     1
+    ],
+    "says": [
+     "Heart Central, Liver Junction, Kidney Falls. After that there’s a scratch.",
+     "It’s a misprint, says the driver. It’s bad luck, says the porter. It was never there, says everybody, fast.",
+     "Somebody scratched that stop off with a coin. Somebody else has been trying to rub it back on.",
+     ["The stop’s back. It’s in crayon. It’s got a flag on it.", "nell3"]
+    ]
+   },
+   {
+    "id": "cord",
+    "name": "The bell cord",
+    "at": [
+     112,
+     62,
+     1
+    ],
+    "says": [
+     "Pull once to stop. Nobody has for eleven years. It’s been oiled, though.",
+     ["It’s very high up, for somebody.", "nell2"]
+    ]
+   },
+   {
+    "id": "cases",
+    "name": "Three suitcases",
+    "at": [
+     121,
+     14,
+     1
+    ],
+    "says": ["Three small suitcases, stacked like stairs. They’re nobody’s. They’ve been nobody’s for ages.", "The top one’s got a footprint on it. It’s about the size of a gumdrop."]
+   },
+   {
+    "id": "note",
+    "name": "A small tidy note",
+    "at": [
+     -9,
+     24,
+     1
+    ],
+    "needs": "nell1",
+    "says": [
+     "“S. wanted the window seat. S. always wants the window seat.” A.L.",
+     "“Slept past our stop. Went all the way round. Nobody minded.” A.L.",
+     ["“Last train tonight. S. waved until the tunnel.” A.L.", "nell3"]
+    ]
+   },
+   {
+    "id": "clock",
+    "name": "The station clock",
+    "at": [
+     0,
+     98,
+     0.8
+    ],
+    "says": ["It doesn’t tick. It goes lub, and then it goes dub. Every train on the line leaves on the dub.", "It runs fast when somebody’s nervous. They’ve stopped mentioning it."]
+   },
+   {
+    "id": "gates",
+    "name": "Heart Central",
+    "at": [
+     -46,
+     34,
+     0.8
+    ],
+    "says": ["Four platforms: two for coming in, two for going out. The gates only swing the one way, so nobody argues.", "Everybody changes here. They go off to the lungs for some air, and come straight back."]
+   },
+   {
+    "id": "sleeper",
+    "name": "Somebody asleep in there",
+    "at": [
+     -34,
+     -29,
+     1
+    ],
+    "says": ["Hat on, ticket in it, missed their stop eleven times. They look so happy about it.", "It’s somebody with wings, and her shoes off. There’s a sign on the glass. It says SHH."]
+   },
+   {
+    "id": "cards",
+    "name": "A game of cards",
+    "at": [
+     22,
+     -29,
+     1
+    ],
+    "says": ["Two red cells, playing snap. A thousand times round the line today, and it’s still her turn.", "They both have the same card. They both always have the same card."]
+   },
+   {
+    "id": "trombone",
+    "name": "A trombone",
+    "at": [
+     78,
+     -29,
+     1
+    ],
+    "says": ["It’s got a window seat and a ticket. Nobody’s asked. How do you not ask?", "It’s wearing the seat belt."]
+   },
+   {
+    "id": "seat",
+    "name": "An empty seat",
+    "at": [
+     -90,
+     -29,
+     1
+    ],
+    "says": ["It’s got a coat on it, folded very small, and a card that says KEPT.", "Everybody else has tried to sit there once. They all say it was still warm."]
+   },
+   {
+    "id": "cells",
+    "name": "Red cells, going by",
+    "at": [
+     62,
+     92,
+     0.8
+    ],
+    "says": ["They’re all carrying a bit of air to somebody. Nobody asked them to.", "If you wave, they wobble. That’s them waving."]
+   },
+   {
+    "id": "wind",
+    "name": "A bell, a long way off",
+    "at": [
+     -70,
+     100,
+     0.25
+    ],
+    "says": [
+     "It isn’t the train’s. It’s smaller. It’s about the right size for a collar.",
+     "It goes when you listen for it. It comes back when you don’t.",
+     ["There’s music as well tonight, if you hold your breath. The bell’s walking toward it.", "nell3"]
+    ]
    }
   ]
  }
