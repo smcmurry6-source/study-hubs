@@ -89,4 +89,7 @@ module.exports = {
     { id: 'fence', name: 'A fence made of toothpicks', at: [118, 16, 1], says: ['It wouldn’t keep anything out. It’s more of a suggestion.', 'One’s mint. Something’s been licking it.'] },
     { id: 'bulbs', name: 'Bulbs, under the ground', at: [44, -34, 1], says: ['They’re asleep. They’ve got a plan for later.', 'There’s a blue thread from each one to the next, so none of them has to wake up first.', ['One’s been planted very shallow, with a very small hand.', 'fern2']] },
   ],
+  echo: [
+    { id: 'mast', name: 'The mast', at: [16, 118, .8], says: ['a', 'b'] },
+  ],
 };

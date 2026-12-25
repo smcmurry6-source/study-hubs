@@ -61,7 +61,7 @@ module.exports = { print, CSS };
 def("ui/notice.js", function(module, require){
 'use strict';
 const { ROOM } = require("world/plan.js"), T = require("rules/talk.js"), { first } = require("rules/memory.js");
-const WRAPS = { gumwood: { name: 'Something striped in the fence', word: 'kept', at: [57, 30, 1], needs: 'told1' }, enamel: { name: 'Something striped on a crystal', word: 'your', at: [101, 15, 1], needs: 'dot1' }, canals: { name: 'Something striped on a mooring pole', word: 'see', at: [118, 26, 1], needs: 'juno1' }, bridgeworks: { name: 'Something striped between the rails', word: 'seat', at: [112, 5, 1], needs: 'gus1' }, papilla: { name: 'Something striped in the clover', word: 'and', at: [88, 13, 1], needs: 'fern1' } };
+const WRAPS = { gumwood: { name: 'Something striped in the fence', word: 'kept', at: [57, 30, 1], needs: 'told1' }, enamel: { name: 'Something striped on a crystal', word: 'your', at: [101, 15, 1], needs: 'dot1' }, canals: { name: 'Something striped on a mooring pole', word: 'see', at: [118, 26, 1], needs: 'juno1' }, bridgeworks: { name: 'Something striped between the rails', word: 'seat', at: [112, 5, 1], needs: 'gus1' }, papilla: { name: 'Something striped in the clover', word: 'and', at: [88, 13, 1], needs: 'fern1' }, echo: { name: 'Something striped, by the rail', word: 'come', at: [88, 13, 1], needs: 'quill1' } };
 module.exports = function notice(g) {
 const { page, save, sound } = g, box = page.$('hots'), W = () => g.world(); let list = [], n = 0, up = 0;
 const spot = (o, more = 0) => o.room ? (([x, y]) => ({ x, y }))(W().onPage([ROOM[o.room].x + o.at[0], o.at[1] + more, ROOM[o.room].z + o.at[2]])) : W().at(o.at[0], o.at[1] + more, o.at[2]).page;
@@ -223,12 +223,13 @@ nights: { what: 'learn', n: 3, pay: 80, text: 'Clear 3 nights.', of: 'wins', say
 });
 def("data/story.js", function(module, require){
 'use strict';
-const PATIENTS = require("data/patients.js"), M = 'marlo', D = 'dot', J = 'juno', G = 'gus', F = 'fern', YOU = 'you';
+const PATIENTS = require("data/patients.js"), M = 'marlo', D = 'dot', J = 'juno', G = 'gus', F = 'fern', Q = 'quill', YOU = 'you';
 const FACES = { calm: [0, 1], worried: [2, 3], counting: [4, 1], glad: [5, 1], laughing: [6, 6], away: [7, 7] };
 const DOT = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const JUNO = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const GUS = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const FERN = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
+const QUILL = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const STORY = {
 gumwood: { ...PATIENTS.gumwood, nights: [
 { before: [
@@ -443,6 +444,53 @@ papilla: { ...PATIENTS.papilla, faces: FERN, nights: [
 [F, 'away', 'The light went out. Then, after a while, it came on again.', 'sad'],
 ] },
 ] },
+echo: { ...PATIENTS.echo, faces: QUILL, nights: [
+{ before: [
+[Q, 'pointing', 'You’ll say it’s nothing. Then it’s something. Then it’s fine. I’ve seen this one.', 'funny'],
+[Q, 'calm', 'Four top teeth, all at once. It’s worse when I bend down to look in a hole.'],
+[YOU, 'calm', 'Have you had a cold? Let me take a picture.'],
+[YOU, 'calm', 'There’s a ghost on it.', 'uneasy'],
+[Q, 'glad', 'I KNEW it.', 'funny'],
+[YOU, 'calm', 'It’s your headphones. We’ll take them off and do another.'],
+], after: [
+[YOU, 'calm', 'Your teeth are fine. It’s the sinus, just above them. It caught your cold. Rest, and rinse your nose with salt water. If it isn’t better in ten days, see your doctor.'],
+[Q, 'lost', 'So the teeth didn’t do it.', 'funny'],
+[YOU, 'calm', 'They were only standing nearby.'],
+[Q, 'short', 'It’s ALWAYS the one standing nearby.', 'funny'],
+[null, 'calm', 'Timmy said hello to the dark down there, to hear it echo.', ''],
+[null, 'lost', 'It said hello first.', 'uneasy'],
+] },
+{ before: [
+[Q, 'glad', 'Better in six days! I’d told my listeners seven. I’ve apologized.', 'funny'],
+[Q, 'short', 'Now there’s one tooth that goes off like a bell. Not when I bite. When I let go.'],
+[YOU, 'calm', 'What were you chewing?'],
+[Q, 'sorry', 'A pencil. It was a very tense book.', 'funny'],
+[YOU, 'calm', 'That sounds like a crack. I’ll go down and see how far it runs.'],
+[Q, 'away', 'Something’s getting into my show. At three, when everybody’s asleep. I’ll tell you if it comes again.', 'uneasy'],
+], after: [
+[YOU, 'calm', 'It’s cracked, but it’s still alive inside. A crown will hold it together, like a hoop on a barrel.'],
+[Q, 'laughing', 'A barrel! I’ve been called worse, on air.', 'funny'],
+[Q, 'lost', 'It came again. A calliope, a long way off. Five notes. I wrote them down.', 'uneasy'],
+[null, 'calm', 'Timmy hummed them. They didn’t sound like anything. Then he tried them from the other end.'],
+[null, 'lost', 'He stopped, and looked at the window.'],
+[null, 'away', 'Rosa was unpacking her bag. Two soup bowls. One had come back washed.', 'sad'],
+] },
+{ before: [
+[Q, 'short', 'Right at the back. It’s sore, and I can’t open wide. On the radio, that’s most of the job.', 'funny'],
+[YOU, 'calm', 'It’s a wisdom tooth, lying on its side. It isn’t ever going to come up.'],
+[Q, 'calm', 'Ah. It’s retired.', 'funny'],
+[YOU, 'calm', 'The nerve to your lip runs close by. I’ll take it out in pieces, so I don’t have to push.', ''],
+[Q, 'pointing', 'Those notes down there. A.L., and a little S. A Lobster, and his Sister. That’s theory nine.', 'funny'],
+[Q, 'away', 'You’ll find the last one tonight. There’s always a last one. I’ve never been glad to.', 'sad'],
+], after: [
+[YOU, 'calm', 'It came out in four pieces. Go gently for a week, and no straws.'],
+[Q, 'laughing', 'My lip’th athleep. I’m on the air in an hour.', 'funny'],
+[null, 'calm', 'Old Wisdom had been lying on something. It was a note.', 'uneasy'],
+[null, 'sorry', '“I can’t come tomorrow. I’m sorry. It wasn’t you. A.L.”', 'sad'],
+[Q, 'away', 'I know how that one ends. He never comes back.'],
+[null, 'lost', 'Timmy pinned it up again, straight. Then he shook his head.'],
+] },
+] },
 };
 module.exports = { STORY, FACES };
 });
@@ -551,6 +599,11 @@ fever: { ref: 'ULV-9', text: 'Cold sores come back on the lips, or on gum and pa
 lacework: { ref: 'WRL-11', text: 'Lichen planus often makes a white lace inside the cheeks. It’s no plant, and it can stay for years, so a dentist keeps looking.' },
 crater: { ref: 'ULV-4', text: 'Most canker sores are small and round, with a red ring. They usually heal by themselves in about two weeks, without a scar.' },
 shaggy: { ref: 'WRL-5', text: 'A hairy tongue isn’t hair. It’s the tongue’s own tiny threads, grown long because they aren’t being shed or brushed away.' },
+echo: { ref: 'RXQ-27', text: 'One earring can show up twice in a panoramic x-ray: once where it is, and once as a ghost. That’s why they ask you to take it off.' },
+crack: { ref: 'EN-43', text: 'A cracked tooth can hurt when you bite, or when you let go. It can mind cold and sweets too, and still be alive inside.' },
+bats: { ref: 'EN-51', text: 'A bad upper tooth can upset the sinus above it, most often on one side only. The tooth itself often doesn’t hurt at all.' },
+nerve: { ref: 'LA-68', text: 'The nerve that runs through the lower jaw ends in two branches, the mental and the incisive.' },
+wisdom: { ref: 'EXO-5', text: 'A tooth that’s hard to get out can be cut into pieces first. Each piece asks less of the bone than the whole tooth would.' },
 };
 const WORDS = [['echo', 'come'], ['papilla', 'and'], ['canals', 'see'], ['redline', 'me'], ['fair', 'I'], ['gumwood', 'kept'], ['enamel', 'your'], ['bridgeworks', 'seat']];
 module.exports = { TRUE, WORDS };

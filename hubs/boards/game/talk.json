@@ -1380,6 +1380,18 @@
      ["One’s been planted very shallow, with a very small hand.", "fern2"]
     ]
    }
+  ],
+  "echo": [
+   {
+    "id": "mast",
+    "name": "The mast",
+    "at": [
+     16,
+     118,
+     0.8
+    ],
+    "says": ["a", "b"]
+   }
   ]
  }
 }

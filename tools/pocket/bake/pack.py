@@ -14,6 +14,7 @@ def spill(p,h,n=12):
         for d in((0,1),(0,-1),(1,0),(-1,0)):s+=np.roll(p*k,d,(0,1));c+=np.roll(k,d,(0,1))
         new=~k&(c>0);p[new]=s[new]/c[new];k|=new
     p[~k]=128;return p
+# dx: how far to the right of its own middle it's drawn, for what's longer behind than in front
 def pack(name,items,W,bq=24,Q=80):
     rec=[];meta={}
     for key,src,opt in items:
@@ -23,7 +24,7 @@ def pack(name,items,W,bq=24,Q=80):
             if not opt.get('flat'):a,b=clean(a,b,True,opt.get('gap',6))
             ys,xs=np.nonzero(a[...,0]);y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1;a=a[y0:y1,x0:x1];b=b[y0:y1,x0:x1];h=a[...,0]>0
             t=np.zeros(a.shape[:2]+(3,));t[...,0]=a[...,0]*4;g=q(a[...,1],opt.get('bq',bq));t[...,1]=np.where(a[...,1]==0,0,np.maximum(g,8));t[...,2]=q(a[...,2],8);t[~h]=0
-            r=[0,0,x1-x0,y1-y0,int(m['ox']-x0),int(m['oy']-y0)];fr.append(r);rec.append((r,t,b[...,:3]))
+            r=[0,0,x1-x0,y1-y0,int(m['ox']-x0-opt.get('dx',0)),int(m['oy']-y0)];fr.append(r);rec.append((r,t,b[...,:3]))
         meta[key]={'f':fr,'z':[m['z0'],m['z1']],**({'a':m['anims']} if m.get('anims') else {})}
     rec.sort(key=lambda r:-r[0][3]);x=y=sh=0;up=lambda v:v+2+v%2   # two pixels between sprites, and every one on an even pixel
     for r,t,u in rec:
@@ -42,7 +43,7 @@ def enamel():return pack('enamel',[('eground','eground',{'gap':14,'bq':16}),('ev
 def canals():return pack('canals',[('cground','cground',{'gap':14,'bq':16}),('cvillage',['cvillage0','cvillage1','cvillage2','cvillage3'],{'gap':14,'bq':16}),('cfar','cfar',{'gap':30,'bq':16}),('cceil','cceil',{'gap':14}),('cfore','cfore',{'gap':20})]+[(k,k,{}) for k in('wisp','faecalis','rafter')]+[(k,k,{'bq':9}) for k in('fourthcanal','lodger')]+[(k,k,{}) for k in('wispling','faecling','rowling','canalling','lodgling')]+[(k,k,{}) for k in('rowers','hopeful3','box3','troll','swan','canA','canB','cgarland','captain','gondola','crew','crewb')]+[('cmappic','cmappic',{'gap':14})],1536,bq=14,Q=66)
 def bridgeworks():return pack('bridgeworks',[('bground','bground',{'gap':14,'bq':16}),('bvillage',['bvillage0','bvillage1','bvillage2','bvillage3'],{'gap':14,'bq':16}),('bfar','bfar',{'gap':30,'bq':16}),('bceil','bceil',{'gap':14}),('bfore','bfore',{'gap':20})]+[(k,k,{}) for k in('screw','overbite','elastic')]+[(k,k,{'bq':9}) for k in('dentures','bruxa')]+[(k,k,{}) for k in('screwling','bitling','elastling','dentling','bruxling')]+[(k,k,{}) for k in('seesaw','hopeful4','box4','diver','polisher','briA','briB','bgarland','gus','cablecar')]+[('bmappic','bmappic',{'gap':14})],1536,bq=14,Q=66)
 def papilla():return pack('papilla',[('pground','pground',{'gap':14,'bq':11}),('pvillage',['pvillage0','pvillage1','pvillage2','pvillage3'],{'gap':14,'bq':11}),('pfar','pfar',{'gap':30,'bq':11}),('pceil','pceil',{'gap':14}),('pfore','pfore',{'gap':20})]+[(k,k,{}) for k in('candida','fever','lacework')]+[(k,k,{'bq':7}) for k in('crater','shaggy')]+[(k,k,{}) for k in('candling','feverling','laceling','craterling','shagling')]+[(k,k,{}) for k in('fence2','hopeful5','box5','choir','barber','papA','papB','pgarland','fern','sprout')]+[('pmappic','pmappic',{'gap':14})],1536,bq=10,Q=52)
-def echo():return pack('echo',[('xground','xground',{'gap':14,'bq':16}),('xvillage',['xvillage0','xvillage1','xvillage2','xvillage3'],{'gap':14,'bq':16}),('xfar','xfar',{'gap':30,'bq':16}),('xceil','xceil',{'gap':14}),('xfore','xfore',{'gap':20})]+[(k,k,{}) for k in('echo','crack','crackh','bats')]+[(k,k,{'bq':9}) for k in('nerve','wisdom','wparts')]+[(k,k,{}) for k in('echoling','crackling','batling','nerveling','wisling')]+[(k,k,{}) for k in('cavern','hopeful6','box6','optician','jigsaw','cavA','cavB','xgarland','quill')]+[('xmappic','xmappic',{'gap':14})],1536,bq=14,Q=66)
+def echo():return pack('echo',[('xground','xground',{'gap':14,'bq':16}),('xvillage',['xvillage0','xvillage1','xvillage2','xvillage3'],{'gap':14,'bq':16}),('xfar','xfar',{'gap':30,'bq':16}),('xceil','xceil',{'gap':14}),('xfore','xfore',{'gap':20})]+[(k,k,{}) for k in('echo','crack','crackh','bats')]+[('nerve','nerve',{'bq':9})]+[(k,k,{'bq':9,'dx':30}) for k in('wisdom','wparts')]+[(k,k,{}) for k in('echoling','crackling','batling','nerveling','wisling')]+[(k,k,{}) for k in('cavern','hopeful6','box6','optician','jigsaw','cavA','cavB','xgarland','quill')]+[('xmappic','xmappic',{'gap':14})],1536,bq=14,Q=66)
 def cl():return pack('clinic',[(k,k,{'gap':3}) for k in('op','wait','plot')]+[(k,k,{'gap':3}) for k in('folk0','folk1','folk2','tims','cat','fire')],1024,bq=18)
 # the rooms you buy, each at its three levels (the first two rooms' second and third), and what comes off those two when they're put right (rooms.glsl)
 def rooms():return pack('rooms',[(k,j,{'gap':3}) for k,j in[('opx','opL'),('waitx','waitL')]+[(k,k+'L') for k in('steri','xray','pharm')]+[(k,k) for k in('surg','libr','hygi','opr2','dlab','kidr','brkr','terr','gard','wreck')]],1024,bq=14,Q=66)

@@ -3,6 +3,7 @@
 //   node tools/pocket/look.js <out dir> <home|talk|map|meet|hello|boss|day>...  the screen it opens on, the story, the map at three levels, everyone you meet, a first hello, the bosses, a patient by day
 //   node tools/pocket/look.js <out dir> opening [--only winter]        the title, every beat of the film, and each step of the first day
 //   node tools/pocket/look.js <out dir> car --region bridgeworks   the cable car: on the map, and the ride
+//   node tools/pocket/look.js <out dir> dark --region echo         Echo Caverns, lit by one right answer after another, and Old Wisdom a piece at a time
 //   node tools/pocket/look.js <out dir> ending [--moments 4] [--beats 9,11]   how the region's story ends: every beat of it, or so many moments of each, or only these beats
 //   node tools/pocket/look.js <out dir> rooms                          the rooms before they're bought and at each level, one being built, Build and the Library, and the wreck
 //   node tools/pocket/look.js <out dir> seasons|firsts [spring,fall] [--size ...]   the practice in each season, and in each one's first week, by morning, evening and night
@@ -18,7 +19,7 @@ for (const f of fs.readdirSync(src + 'regions')) if (/^[a-z]+\.js$/.test(f)) req
 const N = require(src + 'rules/night.js'), tonight = require(src + 'rules/tonight.js'), queue = require(src + 'learn/queue.js'), GERM = require(src + 'data/germs.js'), { LESSONS } = require(src + 'data/lessons.js'), { scenes } = require(src + 'data/scenes.js'), ROOMS = require(src + 'data/rooms.js'), { REGIONS } = require(src + 'data/regions.js');
 const args = process.argv.slice(2), flag = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; }, sizes = flag('--size', 'phone').split(','), region = flag('--region', 'gumwood'), sharp = +flag('--scale', 1), few = flag('--jobs', ''), moments = +flag('--moments', 1), beats = flag('--beats', ''), only = (flag('--only', '') || 'winter,spring,summer,fall').split(','), out = args.shift(), what = args;
 const SIZE = { phone: [390, 844], small: [320, 568], side: [844, 390], laptop: [1366, 768], scene: [560, 460] };
-if (!out || !what.length) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(0, 13).join('\n')); process.exit(1); } fs.mkdirSync(out, { recursive: true });
+if (!out || !what.length) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(0, 14).join('\n')); process.exit(1); } fs.mkdirSync(out, { recursive: true });
 
 /* a save with everything explained, and a night in it standing at the first stop of this kind */
 const save = (best, night, nights = 6) => ({ v: 2, born: { t: 0 }, purse: { d: { n: 1, earned: 900, fights: nights, wins: 1 } }, bought: { 'steri:1': 200 }, best: { level: 6, ...Object.fromEntries(Object.keys(LESSONS).map(k => ['seen:' + k, 1])), ...best }, last: night ? { night: { at: 1, v: tonight.pack({ night, q: queue.start(), asked: null, given: 0, missed: [] }) } } : {}, clinic: { rooms: {} } });
@@ -112,6 +113,9 @@ const JOBS = {
     const n = night ? 'place-all' : 'place', keys = async (...k) => { for (const x of k) await p.keyboard.press(x); await p.waitForTimeout(900); }; await p.waitForSelector('#dp-look-pot:not([hidden])'); await p.waitForTimeout(900); await shot(`${n}-0-home`); await p.click('#dp-look-pot'); await phase(p, 'place'); await p.waitForTimeout(600); await shot(`${n}-1-things`);
     await p.click('[data-thing="plant:1"]'); await p.waitForTimeout(1300); await shot(`${n}-2-plant`); await keys('ArrowRight', 'ArrowRight', 'ArrowUp', 'r'); await shot(`${n}-3-moved`); await p.click('#dp-put'); await p.waitForTimeout(500); await shot(`${n}-4-down`);
     await p.click('[data-thing^="drawing"]'); await p.waitForTimeout(1300); await keys('r', 'ArrowRight'); await shot(`${n}-5-drawing`); await p.click('#dp-put'); await p.click('[data-thing="plant:4"]'); await p.waitForTimeout(1300); await keys('ArrowDown', 'ArrowDown', 'ArrowDown'); await shot(`${n}-6-yard`); await p.click('#dp-put'); await p.click('#dp-placed'); await p.waitForTimeout(1200); await shot(`${n}-7-done`); } })),
+  /* Echo Caverns as it lights up, one right answer in a row at a time, and Old Wisdom a piece at a time */
+  dark: () => [1, 3].map(k => ({ save: save({ ...tale(k - 1), ...done(3), ...met }, at('boss', k)), async run(p, shot) {
+    await p.click('#dp-carry'); await phase(p, 'question'); await p.evaluate(() => { document.querySelector('#dp-panel').style.visibility = 'hidden'; }); for (const n of [0, 1, 2, 3, 4]) { await p.evaluate(n => { window.game.world.sprout(n); if (n) window.game.world.deep(0, 1 - n * .25 || .1); }, n); await p.waitForTimeout(n ? 1500 : 2600); await shot(`dark-${k}-${n}`); } } })),
   boss: () => [1, 3].map(k => ({ save: save({ ...tale(k - 1), ...done(3), ...met }, at('boss', k)), async run(p, shot) {
     await p.click('#dp-carry'); await phase(p, 'question'); await p.waitForTimeout(600); await shot(`boss-${k}-question`); await p.click(`#dp-panel [data-i="${await p.evaluate(() => window.game.question.answer)}"]`); await p.click('#dp-sure'); await p.waitForSelector('#dp-fight'); await p.waitForTimeout(500); await p.click('#dp-fight'); await phase(p, 'play'); await p.waitForTimeout(1200); await shot(`boss-${k}-cards`); } })),
 };

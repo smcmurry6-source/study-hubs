@@ -13,11 +13,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const guard = require('./no-leaks.js');
 const root = path.resolve(__dirname, '../..'), base = 'http://127.0.0.1/hubs/boards/', GAME = base + '#more/arcade/deep-pocket';
 const shots = process.argv.includes('--shots') && process.argv[process.argv.indexOf('--shots') + 1];
-require('../../src/boards/pocket/regions/enamel.js'); require('../../src/boards/pocket/regions/canals.js'); require('../../src/boards/pocket/regions/bridgeworks.js'); require('../../src/boards/pocket/regions/papilla.js');
+require('../../src/boards/pocket/regions/enamel.js'); require('../../src/boards/pocket/regions/canals.js'); require('../../src/boards/pocket/regions/bridgeworks.js'); require('../../src/boards/pocket/regions/papilla.js'); require('../../src/boards/pocket/regions/echo.js');
 const src = '../../src/boards/pocket/', F = require(src + 'rules/fight.js'), N = require(src + 'rules/night.js'), tonight = require(src + 'rules/tonight.js'), queue = require(src + 'learn/queue.js'), memory = require(src + 'rules/memory.js'), player = require('../pocket/player.js'), { LESSONS } = require(src + 'data/lessons.js'), HARBOR = require(src + 'data/decor.js').harbor, SOUND = require(src + 'sound/list.json'), { FIX, ASKS } = require(src + 'data/firstday.js'), { BEATS: OPENING } = require(src + 'world/film.js'), ENDINGS = require(src + 'world/ending.js');
 const { GERMS, PARTS } = require(src + 'data/germs.js'), { ROOM } = require(src + 'world/plan.js'), { practice } = require(src + 'data/notice.js'), NOTICE = { practice };
 /* Enamel Heights' story is over with too, for a part that wants a night in Gumwood with none of its own: they take turns then, by how many nights there have been */
-const PAST = Object.fromEntries(['enamel', 'canals', 'bridgeworks', 'papilla'].flatMap(r => [[`story:${r}`, 3], ...[1, 2, 3].flatMap(k => ['before', 'after'].map(w => [`told:${r}:${k}:${w}`, 1]))]));
+const PAST = Object.fromEntries(['enamel', 'canals', 'bridgeworks', 'papilla', 'echo'].flatMap(r => [[`story:${r}`, 3], ...[1, 2, 3].flatMap(k => ['before', 'after'].map(w => [`told:${r}:${k}:${w}`, 1]))]));
 const bank = new Map(require('../../hubs/boards/content/questions.json').map(q => [q.id, q]));
 
 async function open(browser, { width, height, still, dark, before, sounds }) {
