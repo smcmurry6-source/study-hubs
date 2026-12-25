@@ -20,7 +20,7 @@ module.exports = function days(g) {
   const face = p => mood => { const W = g.world(), s = W.here('people') && W.sprite('patients'); return s ? W.still('patients', s.a[p.build][0] + MOOD[mood], { map: p.map, tag: ':' + p.map.map(m => m[1]).join('.'), amb: .36 }) : ''; };
   const card = (p, c) => ({ name: p.name, face: face(p), about: c ? String(c.box[0][1]) : '' }), small = (id, p) => ({ id, n: p.child ? p.sex === 'm' ? 'kid0' : 'kid1' : p.sex === 'm' ? 'folk0' : 'folk1', look: p.look });
   /* for world/clinic.js: who is where */
-  const floor = () => ({ waiting: waiting().map(c => small(c.id, people.get(c.id))), chair: v ? small(v.case, people.get(v.case)) : null, friends: friends(save), nap: save.eve && save.eve.pal });      // nap: who came along last night, asleep on Floss
+  const floor = () => ({ waiting: waiting().map(c => small(c.id, people.get(c.id))), chair: v ? small(v.case, people.get(v.case)) : null, friends: friends(save), nap: save.eve && save.eve.pal });      // nap: who came along last night, asleep on Mason
   /* for the practice's sheet (ui/screens.js): the one in the chair first. null: this hub has no cases */
   function list() {
     if (!ctx.cases.length) return null; const next = v && cases.next(v, ctx), on = v && people.get(v.case);

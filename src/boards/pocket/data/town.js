@@ -1,4 +1,4 @@
-/* Everyone you get to know by day (docs/boards/game/WORLD.md, "The cast"): the six who can be hired, the regulars, and Floss. Where each one works or likes to sit is world/plan.js's
+/* Everyone you get to know by day (docs/boards/game/WORLD.md, "The cast"): the six who can be hired, the regulars, and Mason the cat (`floss` in the code). Where each one works or likes to sit is world/plan.js's
    (`desk`, `seat`), what they say is data/talk.js's, and what the staff do by night is data/staff.js's.
      about   what it says under their name
      build   whose picture they have close up: one of `patients` in tools/pocket/bake/frames.js, or a sprite of their own

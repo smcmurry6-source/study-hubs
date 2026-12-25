@@ -1,9 +1,9 @@
-/* The people you know by name, in the practice: the staff at their desks and on their errands, the regulars in their favorite seats, who drop in on each other, and Floss. Everyone else who
+/* The people you know by name, in the practice: the staff at their desks and on their errands, the regulars in their favorite seats, who drop in on each other, and Mason the cat (`floss` in the code). Everyone else who
    passes through is clinic.js's. Where they stand and the ways there are plan.js's; what they say, and to whom, is the page's (chat.js): this only walks them over and waits.
    c is what clinic.js lends it: { goTo, linger, has, iso, quit, hearts, timmy (Timmy, with who's in the chair) } */
 'use strict';
 const { rand, pick, lerp } = require('./kit.js'), { ROOM, HUB, way, post, RING, ERRANDS, STEP } = require('./plan.js'), { STAFF, REGULARS } = require('../data/town.js'), looks = require('./looks.js'), { NOTICE } = require('./lawn.js');
-const TABLE = [45, 9, 165], BASKET = [27, 0, 184], SILL = [[14, 13, 199], [2, 20, 205]], SPOTS = [[8, 7], [-8, 7], [8, -7]];      // the last two are how Floss leaves: the counter, and the window behind it
+const TABLE = [45, 9, 165], BASKET = [27, 0, 184], SILL = [[14, 13, 199], [2, 20, 205]], SPOTS = [[8, 7], [-8, 7], [8, -7]];      // the last two are how Mason leaves: the counter, and the window behind it
 module.exports = function people(w, c) {
   const { goTo, linger, has, iso, quit } = c; let all = [], cat = null, sky = null; const by = id => all.find(f => f.id === id);
   const back = p => [...p.slice(0, -1).reverse(), p.hub], settled = f => { const p = f.home, [x, z] = p.at(-1); Object.assign(f, { x, z, y: 0, set: p.set, dir: p.dir, on: true, in: true }); };
@@ -33,7 +33,7 @@ module.exports = function people(w, c) {
     all = []; const s = [], r = []; staff.forEach(id => one(id, STAFF[id], s)); regulars.forEach((id, i) => one(id, REGULARS[id], r, { late: i > 0 && i === regulars.length - 1 })); all = [...s, ...r]; s.forEach(works); r.forEach(sits);
     if (!cat) { cat = { v: 40, x: BASKET[0], z: BASKET[2], y: 0, set: 'bed', dir: 0, p: 0 }; roams(cat); }
   }
-  /* ---------- Floss ---------- */
+  /* ---------- Mason, the cat ---------- */
   const hop = (f, [x, y, z], ms) => { const a = [f.x, f.y, f.z]; f.dir = 3; f.set = 'walk'; return w.tween(ms / w.pace, k => { f.x = lerp(a[0], x, k); f.z = lerp(a[2], z, k); f.y = lerp(a[1], y, k) + Math.sin(k * Math.PI) * 9; }, 'lin'); }, bed = f => Object.assign(f, { x: BASKET[0], y: 0, z: BASKET[2], set: 'bed' });
   /* asleep, mostly. By day a turn round the rooms, and a sit in one of them. Out by the window every evening, and back for the night: nobody says where (LORE.md) */
   async function roams(f) {
@@ -54,7 +54,7 @@ module.exports = function people(w, c) {
     const a = w.E.SPR.floss.a[set === 'sit' ? 'sit' : dir > 1 ? 'walkB' : 'walkF']; put('floss', x, y, z, a[0] + Math.floor(w.time * (set === 'sit' ? 1.3 : 9)) % a[1], { sx: dir % 2 ? -1 : 1, bias: .06 });
   }
   /* ---------- for the page ---------- */
-  /* where one of them is: the middle of them, and how tall. Floss is 'floss', and 'basket' while it's empty */
+  /* where one of them is: the middle of them, and how tall. Mason is 'floss', and 'basket' while it's empty */
   const where = id => { if (id === 'molar') return { x: TABLE[0], y: TABLE[1], z: TABLE[2], h: 6 }; if (id === 'board') return { x: NOTICE[0], y: 0, z: NOTICE[1], h: 32 }; if (id === 'floss' || id === 'basket') { if (!cat || (id === 'basket') !== (cat.set === 'gone')) return null; const [x, z] = cat.set === 'gone' ? [BASKET[0], BASKET[2]] : flat() && cat.set === 'bed' ? lies() : [cat.x, cat.z]; return { x, y: cat.set === 'gone' ? 0 : cat.y, z, h: 20 }; } const f = by(id); return f && f.on ? { x: f.x, y: f.y, z: f.z, h: f.n[0] === 'k' ? 26 : 34 } : null; };
   const list = () => [...all.filter(f => f.on).map(f => f.id), cat && cat.set === 'gone' ? 'basket' : 'floss', 'molar', 'board'];
   /* they look up, and wave */

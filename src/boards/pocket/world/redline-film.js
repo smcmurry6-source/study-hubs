@@ -16,7 +16,7 @@ module.exports = ({ said, look, person, tim, BED, word, note, desk, PIN, PINS })
       { ...said('redline', 2, 4400), s: 'bell', still: 3.4, fx: [[.4, 'braked']] },
       { ...said('redline', 3, 7400), s: 'platform', still: 3.4, fx: [[1.4, 'uphill']], alt: 'The train has stopped at a small platform on a hillside. One lamp is lit. A broom leans on it, and the leaves are in a neat heap. Nobody is there. Music comes down from the top of the hill.' },
       { ...said('redline', 4, 6800), s: 'map', still: 6, fx: [[2.6, 'crayoned']], alt: 'The map of the line. After Kidney Falls there’s a scratch where a stop used to be. Somebody has drawn it back on in crayon, with a flag.' },
-      { s: 'board', ms: 7600, still: 6.6, fx: [[.9, 'nighttrain']], alt: 'The front desk, late. The night train goes by outside, over the water, and the orange cat watches it. The light from the lighthouse crosses the board of candy wrappers, and stops on a pin with nothing on it.' },
+      { s: 'board', ms: 7600, still: 6.6, fx: [[.9, 'nighttrain']], alt: 'The front desk, late. The night train goes by outside, over the water, and Mason, the orange cat, watches it. The light from the lighthouse crosses the board of candy wrappers, and stops on a pin with nothing on it.' },
     ],
     sets(k) {
       const { w, E, put, light, shade, box, X, Y, ease, stars, NIGHT, WARM, MOON } = k, inside = (folk, cat) => w.practice(0, { folk, cat }), flick = i => 1 + (k.still ? 0 : .05 * Math.sin(w.time * 9 + i * 7) * Math.sin(w.time * 5.3 + i * 3));

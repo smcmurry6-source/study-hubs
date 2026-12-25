@@ -48,7 +48,7 @@ mode `patch`. The sound goes up in packs, a file or a few to a song (DP-10c). Co
   cool thing to start it out and maybe an opening cutscene where timmy graduates dental school and goes to open his own practice. I want this to
   feel like a whole game, not just some mini game you click into." The practice starts "completely run down and dilapidated", and fixing it takes
   "every last dollar he has". See [OPENING.md](OPENING.md).
-- **The cat is Mason** (2026-12-25): "lets name the cat mason. Have timmy do it in the opening cutscene". It was Floss, the agent's name; the change is DP-16c in [BUILD.md](BUILD.md). **New lines say Mason.**
+- **The cat is Mason** (2026-12-25): "lets name the cat mason. Have timmy do it in the opening cutscene". Done in DP-16c. The code's id is still `floss`, and **nobody says that name of the cat before Linwood does** (DP-18, [LORE.md](LORE.md)).
 - **Seasons:** "I also want the seasons to reflect the real world, so when its spring, it will be spring time at the practice." See [CLINIC.md](CLINIC.md).
 - **Rewards on the rest of the site:** "add in cosmetics for timmys place, timmy and such. It can be a collection that is linked to boards hub
   progression and not purchasable. There should be unique achievements and stuff too." See [REWARDS.md](REWARDS.md).

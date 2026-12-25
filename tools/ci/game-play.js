@@ -511,7 +511,7 @@ async function quick(browser) {
   } finally { await ctx.close(); }
 }
 
-/* the people: somebody hired and seen at work, a hello from their card and in the practice, Floss, Rosa's two for tonight, Amara's germs on the map, one left with Theo, and a keepsake on the wall */
+/* the people: somebody hired and seen at work, a hello from their card and in the practice, Mason, Rosa's two for tonight, Amara's germs on the map, one left with Theo, and a keepsake on the wall */
 /* (840 nights: whoever has finished every story is sent to each place in turn, and that's Gumwood's turn however many there are, up to eight) */
 /* what he takes down: a kit, a friend and how deep are chosen on tonight's sheet, go down with him, are there after a reload, and are what's offered next time */
 async function packing(browser, { width, height, still, dark }) {

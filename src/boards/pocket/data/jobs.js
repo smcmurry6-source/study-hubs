@@ -25,7 +25,7 @@ module.exports = {
   seen: { what: 'day', n: 3, pay: 70, text: 'See 3 patients.', of: 'cases', says: 'Rosa' },
   well: { what: 'day', n: 2, pay: 70, text: 'Get 60% or more right with 2 patients.', of: 'good', says: 'Amara' },
   whole: { what: 'day', n: 1, pay: 80, text: 'Get every question right for one patient.', says: 'A proud mother' },
-  pet: { what: 'day', n: 3, pay: 40, text: 'Pet Floss 3 times. It’s for science.', of: 'pets', says: 'Unsigned. There’s a paw print' },
+  pet: { what: 'day', n: 3, pay: 40, text: 'Pet Mason 3 times. It’s for science.', of: 'pets', says: 'Unsigned. There’s a paw print' },
   right: { what: 'learn', each: 'units', n: 8, pay: 70, text: 'Get 8 questions right in {x}, by night or by day.', says: 'The Harbor Molar' },
   streak: { what: 'learn', n: 1, pay: 60, text: 'Get 5 right in a row in one night.', says: 'The lighthouse' },
   back: { what: 'learn', n: 2, pay: 70, text: 'Get 2 comebacks: an idea you missed, right later the same night.', of: 'back', says: 'A teacher, retired' },

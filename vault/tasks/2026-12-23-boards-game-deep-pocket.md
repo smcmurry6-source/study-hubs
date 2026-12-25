@@ -75,7 +75,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] The other nine rooms, three levels and what each room does (DP-08b, 2026-12-23)
 - [x] Placing and moving things on a grid, the thank-yous on it, and the seasons' own sounds outside (DP-08c, 2026-12-24)
 - [x] Things that take more than one square, and the catalog: 120 decorations in ten sets (DP-09, 2026-12-24)
-- [x] Staff, regulars and their routines, Floss, and keepsakes that can't be bought (DP-09a, 2026-12-24)
+- [x] Staff, regulars and their routines, the cat, and keepsakes that can't be bought (DP-09a, 2026-12-24)
 - [x] The game's code is within about 4 KB of its 180 KB: a second script, `more.js`, is fetched once the game is open (DP-09b), and new code goes there (DP-10, 2026-12-24)
 - [x] Helpers, the Terrarium, all six kits' outfits, moods and Depths on screen (DP-10, 2026-12-24)
 - [x] The almanac, the notice board, the milestones and "When you say you're sure", and a gentle first night after a break (DP-10a, 2026-12-24)
@@ -105,7 +105,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Five things to tap in each of the two first rooms (LORE.md; DP-10b, 2026-12-24)
 - [ ] Five in each of the other twelve rooms: `practice` in `data/notice.js`, by DP-18
 - [x] The opening's theme arranged to its five scenes ([OPENING.md](../../docs/boards/game/OPENING.md)): done in DP-10c, 2026-12-24
-- [ ] The cat is named Mason, by Timmy, in the opening (Sam, 2026-12-25): DP-16c in BUILD.md, before DP-17
+- [x] The cat is named Mason, by Timmy, in the opening (Sam, 2026-12-25): DP-16c, 2026-12-25
 - [x] Sam's yes or no: did Linwood call the cat Floss? Yes (2026-12-25)
 - [ ] The finale has Linwood call the cat Floss, which pays off the crates' "not the cat" (DP-18)
 - [ ] The secondhand chair's tape and the buckets in the corners (OPENING.md) aren't drawn: with DP-20's look at everything
@@ -190,5 +190,6 @@ at the first unticked brief, on `claude/boards-hub`.
   Timmy's, The Storm's and Nell's lines in the film are the agent's writing. **Next: DP-17, The Night Fair.**
 - 2026-12-25: **DP-17 done**: The Night Fair, the last region, with five germs, the Ringmaster's three acts, five people to meet, stalls with true odds, Pip's three nights and how the fair fills up. Split as the last ones were: its songs, sounds and staged ending are DP-17b, and Gumwood's music plays there until then.
   Looked at by script, not on a real phone. Pip's, the germs' and everyone else's lines are the agent's writing, and so is telling S. is Sweet here (OUTLINE.md's plan). **Next: DP-16c, the cat is Mason, then DP-17b.**
+- 2026-12-25: **DP-16c done**: Timmy names the cat in the opening ("Mason. You look like a Mason."), and every line, card and job says Mason. The film is 19 beats and exactly the 75 seconds it may be. The crates' "not the cat" is untouched, for DP-18. Looked at by script, not on a real phone. **Next: DP-17b.**
 
 ## Outcome

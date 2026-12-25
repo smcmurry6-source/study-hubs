@@ -54,7 +54,7 @@ void model(vec3 p){vec3 q=p;
 #elif WHAT==18
   pump(q,4.);
 #elif WHAT==19
-  // Floss, flat out on the cool tiles
+  // Mason, flat out on the cool tiles
   {float b=.3*sin(P[0]);vec3 u=q;float s=sin(u.x*1.1+u.z*.3);A(cap(vec3(u.x,u.y*1.25,u.z),vec3(-6,2.6,0),vec3(4,2.8+b,0),3.5),CATF,s>.5?-.28:.06);vec3 h=u-vec3(9.4,2.8,1);A(ell(h,vec3(3.7,3.1,3.6)),CATF,.08);A(cone(h,vec3(.4,2.2,-2.2),vec3(1.,5.,-3.),1.4,.4),CATF);A(cone(h,vec3(.4,2.2,2.2),vec3(1.,5.,3.),1.4,.4),CATF);A(ell(h-vec3(2.9,-.7,.6),vec3(1.2,1.1,1.5)),WHITE,-.1);for(float i=-1.;i<2.;i+=2.){A(cap(u,vec3(3.5,1.2,i*2.6),vec3(8.,1.,i*5.4),1.2),CATF,.05);A(cap(u,vec3(-6,1.2,i*2.6),vec3(-10.,1.,i*4.6),1.2),CATF,-.05);A(sph(u-vec3(8.6,1.,i*5.7),1.3),WHITE,-.1);A(cap(h,vec3(3.,.7,i*1.1+.4),vec3(2.6,.6,i*2.4+.4),.4),INK);}for(float i=0.;i<5.;i++)A(sph(u-vec3(-9.5-i*1.8,1.4,(i>3.?.9*sin(P[0]):0.)+i*i*.22),1.3),i>3.?WHITE:CATF,mod(i,2.)<1.?-.1:.05);}
 #elif WHAT==20
   {float w=P[0];if(P[1]<.5){vec3 u=q;u.xy=rot(w*.7)*(u.xy-vec2(0,3.4))+vec2(0,3.4);A(ell(u-vec3(0,3.6,0),vec3(3.2,2.4,2.3)),CORAL,.0);A(ell(u-vec3(.8,2.8,0),vec3(2.4,1.6,1.9)),CREAM,.05);A(sph(u-vec3(2.8,5.8,0),1.9),BARK,.1);A(cone(u,vec3(4.2,5.8,0),vec3(6.,5.5,0),.7,.15),AMBERG);A(cap(u,vec3(-2.6,4,0),vec3(-5.6,4.8,0),.8),BARK);A(min(cap(q,vec3(0,1.6,1),vec3(.3,0,1),.3),cap(q,vec3(0,1.6,-1),vec3(.3,0,-1),.3)),INK);}

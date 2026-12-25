@@ -357,7 +357,7 @@ const STORY = {
       [YOU, 'calm', 'Four covers, set hard with a blue light. You held very still.'],
       [P, 'glad', 'I was being a rock.', 'funny'],
       [P, 'pointing', 'The music up there’s back to front. I can do it the right way round now, through the gap. Listen.', 'uneasy'],
-      [null, 'calm', 'Five notes, with some spit in them. Under the front desk, the cat sat straight up.'],
+      [null, 'calm', 'Five notes, with some spit in them. Under the front desk, Mason sat straight up.'],
       [P, 'away', 'When I did it for the tall man, he dropped his hat. He had to hold on to a horse.', 'sad'],
     ] },
     { before: [

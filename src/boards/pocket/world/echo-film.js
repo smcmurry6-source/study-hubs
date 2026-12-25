@@ -18,7 +18,7 @@ module.exports = ({ said, look, person, tim, BED, word, note, desk, PIN }) => {
       { s: 'note', who: 'Timmy', say: '“I can’t come tomorrow. I’m sorry. It wasn’t you.”', ms: 5600, fx: [[.4, 'page']], alt: 'The note that was under Old Wisdom. It has been folded in four. It’s signed A.L., and this time nobody else has signed it.' },
       { ...said('echo', 4, 5400), s: 'air', fx: [[.2, 'light']], alt: 'Quill’s little studio at night. The lamp over the door says he’s on the air. He has headphones on, and all the posters behind him are of endings.' },
       { s: 'pin', ms: 5200, still: 1.9, fx: [[1.1, 'page']], alt: 'In the caverns, Timmy has pinned the note up again, low down on a stone. He puts it straight. Then he shakes his head.' },
-      { s: 'board', ms: 9200, still: 6.4, fx: [[1, 'calliope']], alt: 'The front desk, late. There’s a board on the wall with a pin for each candy wrapper, and some pins have nothing on them yet. By itself, very quietly, the radio plays five notes, backward. The orange cat looks up.' },
+      { s: 'board', ms: 9200, still: 6.4, fx: [[1, 'calliope']], alt: 'The front desk, late. There’s a board on the wall with a pin for each candy wrapper, and some pins have nothing on them yet. By itself, very quietly, the radio plays five notes, backward. Mason, the orange cat, looks up.' },
     ],
     sets(k) {
       const { w, E, put, light, shade, box, X, Y, ease, stars, lamp, NIGHT, WARM, MOON } = k, has = k.has || (() => false), inside = (folk, cat) => w.practice(0, { folk, cat }), flick = i => 1 + (k.still ? 0 : .07 * Math.sin(w.time * 9 + i * 7) * Math.sin(w.time * 5.3 + i * 3));

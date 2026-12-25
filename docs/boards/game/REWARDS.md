@@ -38,7 +38,7 @@ Five of the outfits are the game's own kits, drawn for the site's Timmy.
 | Linwood's headlamp | Outfit | Clearing your first night. Everyone who plays gets one early |
 | Crown Harbor at dusk | Scene | The end of Act 1 (Gumwood, Enamel Heights, The Canals) |
 | The terrarium | Yard | Befriending 10 kinds of germ. A few of them wander about in it |
-| Floss, asleep on a crate | Yard | Finishing 25 daytime cases |
+| Mason, asleep on a crate | Yard | Finishing 25 daytime cases |
 | The old practice | Home | Finishing the story. Every window is lit |
 
 **From studying boards, in the bank or the game (5)**
@@ -79,7 +79,7 @@ total. Each pays a trophy's usual 25 crowns.
 | Full Length | Finish the full-length INBDE |
 | All-Rounder | A strong unit in each of the hub's four groups |
 | *Secret:* Not a Scratch | Beat a boss without losing any health |
-| *Secret:* Cat Person | Pet Floss 25 times |
+| *Secret:* Cat Person | Pet Mason 25 times |
 | *Secret:* Same Time Tomorrow | Lose a night, then clear that same patient on your next one |
 
 These are a few of the game's sixty milestones ([CLINIC.md](CLINIC.md)) that the rest of the site gets to see. The milestones keep their
@@ -109,9 +109,9 @@ own rewards inside the game. Secret ones sit inside `spoil` on the About page.
   ([TECH.md](TECH.md)), so each finished region also needs 30 boards answers on record for that person. That keeps an edited save
   from being worth much; it isn't proof against a determined one.
 - **The save has to count these from the start:** the highest Depth cleared in each region, kits cleared with, cases finished, comebacks, "I'm sure"
-  given and right, Floss petted, the patient last lost. They go in as each brief builds its part, in the shapes `save.js` allows. A count
+  given and right, Mason petted, the patient last lost. They go in as each brief builds its part, in the shapes `save.js` allows. A count
   belongs to a device's own line, as money does, so two devices add up. Counted so far:
-  cases finished, and those with 60% or more right (DP-07); comebacks, "I'm sure" given and right, Floss petted, seasons and kits won with (DP-09a); friends made (DP-04) and nights together,
+  cases finished, and those with 60% or more right (DP-07); comebacks, "I'm sure" given and right, Mason petted, seasons and kits won with (DP-09a); friends made (DP-04) and nights together,
   the hardest Depth cleared in each region with each kit (`depth:gumwood:student`), a boss beaten without losing health (`clean`), and a patient won the night after losing with them (`again`), all DP-10. Weekly challenges and the
   full-length exam are the server's to count.
 - **Trophies:** `HUB_TROPHIES` in `widget/ranks.js` is the same for every hub today and needs entries for one hub only. `record_achievement`

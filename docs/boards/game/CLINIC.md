@@ -93,7 +93,7 @@ Today's date decides, for everyone, always. There is no season to pick or unlock
 |---|---|---|---|
 | **Winter** | December 1 to March 19 | Snow on the roofs and falling, bare trees, a frozen edge to the harbor, dark by late afternoon | Coats on the hooks, boots by the door, the heater glowing |
 | **Spring** | March 20 to May 31 | The snow is gone. Blossom, puddles, rain showers, birds, the first boats out | Windows open, cut flowers, umbrellas in the stand |
-| **Summer** | June 1 to September 21 | Deep green, long bright evenings, sails, fireflies after dark | Fans turning, sun hats, Floss flat on the cool tiles |
+| **Summer** | June 1 to September 21 | Deep green, long bright evenings, sails, fireflies after dark | Fans turning, sun hats, Mason flat on the cool tiles |
 | **Fall** | September 22 to November 30 | Orange trees, leaves that drift and pile up, fog on the water | Scarves, a pumpkin on the desk, warmer lamps |
 
 - The days are the site's own (`seasonOn()` in `widget/place.js`, by the Central day), so Timmy's place and the practice always agree.
@@ -160,7 +160,7 @@ Each later region adds one for its boss; Depth 12's wait for Depths.
   stops, Kit starts you with a Topical gel, Rosa books a second choice of patient each night.
 - **Regulars** drop in, sit in favorite seats, talk to each other. What they say follows the story and last night.
 - **Helpers** live in the terrarium, wander, nap on the cat.
-- The scene never freezes: patients read, Theo waters the plants, snow slides off the roof, Floss judges you.
+- The scene never freezes: patients read, Theo waters the plants, snow slides off the roof, Mason judges you.
 
 **As built** (DP-09a, 2026-12-24):
 
@@ -172,9 +172,9 @@ Each later region adds one for its boss; Depth 12's wait for Depths.
 - **Regulars:** Marlo, Dot, Juno, Gus, Fern, Quill, Nell and Pip. Up to three a day, the same three all day, each only once the room with their favorite seat stands (`T.today()`). They visit each other and talk.
 - **What they say:** about 20 KB of words in `data/talk.js`. A line can need something to be true (a season, the weather, how last night went, a part of the story, a room, a person who works there), and is never said otherwise. Nobody
   repeats a line until they've said the rest. Tap someone, or "Say hello" on their card.
-- **Floss** sleeps in the basket by the front desk, wanders, sits, and leaves by the waiting room's window in the evening. The basket is empty then.
+- **Mason**, the cat (`floss` in the code), sleeps in the basket by the front desk, wanders, sits, and leaves by the waiting room's window in the evening. The basket is empty then.
 - **Getting about:** every path, desk, seat and errand is on squares nobody can put furniture on, at every level of every room; `game-people.test.js` walks them all. A rug can go under anyone.
-- **Helpers** (DP-10): the friends who live in the Terrarium are seen in it, and the one who came along last night naps on Floss the next day.
+- **Helpers** (DP-10): the friends who live in the Terrarium are seen in it, and the one who came along last night naps on Mason the next day.
 - Not yet: Linwood, and friendship scenes with the regulars.
 
 ## Classmates

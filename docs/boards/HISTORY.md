@@ -3,6 +3,9 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-25 · DP-16c, the cat is Mason.** Timmy names the cat in the opening, right after its "Mrow.": he walks over to the broken chair, says "Mason. You look like a Mason.", and the cat slowly shuts its eyes. Every line, card, job and note that called the cat Floss says Mason; the instrument, the brushing jokes and the crates' "not the cat" are as they were.
+The film is still 75 seconds: the ferry and the "Mrow." gave up the time, and the desk's music still comes home on "Well. It's mine."
+
 **2026-12-25 · DP-17, The Night Fair.** The eighth region and the last: a carnival with every light on and nobody there, whose music goes backward. Five germs (Toffee, which sticks two instruments together; the Ticket Taker and three curtains; First Tooth, which is only frightened; the Mirror Maze, which gives back a fifth of what you did; and the Ringmaster, in three acts, each a trick of a boss from before),
 five people to meet, stalls that take one small bet a stop at the odds on the sign, Pip's three nights, and how the fair fills up as it heals. S. is Sweet, and it's said out loud. Gumwood moved into a script of its own to make room. Its songs, sounds and film are DP-17b.
 
