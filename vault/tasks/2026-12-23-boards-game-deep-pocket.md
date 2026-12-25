@@ -179,5 +179,7 @@ at the first unticked brief, on `claude/boards-hub`.
   Timmy's and Old Shaggy's lines in the film are the agent's writing; Timmy's first line of Fern's last visit got shorter to fit it ("That wasn’t fur. It’s your tongue, grown long. Brush it every day."). **Next: DP-15, Echo Caverns.**
 - 2026-12-25: **DP-15 done**: Echo Caverns, with five germs, five people to meet, a room that right answers light and a wrong one puts out, Professor Quill's three nights and how the caverns heal. Split as the last ones were: its songs, sounds and staged ending, the end of Act 2, are DP-15b, and Gumwood's music plays there until then.
   Looked at by script, not on a real phone. Quill's, the germs' and everyone else's lines are the agent's writing. **Next: DP-15b.**
+- 2026-12-25: **DP-15b done**: Echo Caverns has two songs of its own that react as the others do, its germs' voices, air and effects, and a film of 11 beats that ends Quill's story and Act 2. Measured and looked at by script at four sizes and in four seasons, not on a real phone; an agent can't hear, so whether the songs are any good is Sam's to say.
+  Old Wisdom's, the dark's and Timmy's lines in the film are the agent's writing. **Next: DP-16, The Red Line.**
 
 ## Outcome

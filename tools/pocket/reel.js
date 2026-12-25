@@ -11,7 +11,7 @@ const { files } = JSON.parse(fs.readFileSync(src + 'sound/list.json', 'utf8')), 
 for (const f of fs.readdirSync(src + 'regions')) if (/^[a-z]+\.js$/.test(f)) require(src + 'regions/' + f);      // each brings its own film
 const beats = require(src + 'world/ending.js')(region).beats, cuts = beats.map((b, i) => i).filter(i => !i || beats[i].s !== beats[i - 1].s), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reel-')), before = Object.keys(require(src + 'data/patients.js')), done = before.slice(0, before.indexOf(region) + 1), told = done.flatMap(r => [1, 2, 3].flatMap(k => ['before', 'after'].map(w => [`told:${r}:${k}:${w}`, 1]))).slice(0, -1);      // the regions before it are over with
 const save = () => ({ v: 4, born: { t: 0 }, purse: { d: { n: 1, earned: 900, fights: 9, wins: 6 } }, bought: { 'steri:1': 200, 'xray:1': 450, 'pharmacy:1': 600 }, last: { sound: { at: Date.UTC(2026, 11, 24), v: true } }, clinic: { rooms: {} },
-  best: { level: 6, open: 36, ...Object.fromEntries(done.flatMap(r => [['story:' + r, 3], ['flowers:' + r, 9]])), ...Object.fromEntries(['winter', 'spring', 'summer', 'fall'].map(s => ['season:' + s, 9999])), ...Object.fromEntries(told), ...Object.fromEntries(Object.keys(LESSONS).map(k => ['seen:' + k, 1])) } });
+  best: { level: 6, open: 36, ...Object.fromEntries(done.flatMap(r => [['story:' + r, 3], ['flowers:' + r, 9], ['wrap:' + r, 1]])), ...Object.fromEntries(['winter', 'spring', 'summer', 'fall'].map(s => ['season:' + s, 9999])), ...Object.fromEntries(told), ...Object.fromEntries(Object.keys(LESSONS).map(k => ['seen:' + k, 1])) } });
 const [width, height] = size === 'laptop' ? [1366, 768] : [390, 844];
 
 async function open(b, loud) {
