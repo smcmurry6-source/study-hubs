@@ -7,7 +7,7 @@ const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { cand
 const SORE = [[26, 53], [24, 76], [21, 107], [13, 79]], HEALED = [[26, 86], [24, 75], [21, 21], [13, 13]];
 const MOON = hex('#fff3d6'), PETALS = ['#ffffff', '#ffd9e4', '#fff0c4', '#d2c5e8', '#ffb9a0'].map(hex), GREEN = [.36, .6, .36], SEED = ['#a8929c', '#cdb9b8', '#8a7488'].map(hex), SPORE = ['#e4f8fb', '#bfe6f3', '#8fc9e4'].map(hex), THREAD = ['#ffffff', '#ece5f6', '#d2c5e8'].map(hex), FUR = ['#784c54', '#98695f', '#d2b089'].map(hex), EMBER = ['#ffeebb', '#ffc07c', '#f58c58'].map(hex), PAPER = hex('#f6f1e2'), INK = hex('#6a5f86');
 /* what the mushroom is about to do, by its color: [ramp, what flies off it, in words] */
-const GROWS = { block: [[27, 13], SPORE, '6 Block'], heal: [[27, 21], ['#ffc9a6', '#ffa381', '#f07a62'].map(hex), 'heal 5'], dose: [[27, 52], ['#ece5f6', '#d2c5e8', '#8c78bd'].map(hex), '4 dose each'] }, HERE = { x: -23, y: 9 };
+const GROWS = { block: [[27, 13], SPORE, '6 Block'], heal: [[27, 21], ['#ffc9a6', '#ffa381', '#f07a62'].map(hex), 'heal 5'], dose: [[27, 52], ['#ece5f6', '#d2c5e8', '#8c78bd'].map(hex), '4 dose each'] }, HERE = { x: -92, y: -3 };
 const mix = (a, b, k) => a.map((v, i) => lerp(v, b[i], k)), rise = x => 3.2 * Math.sin(x * .019 + .6) + 1.5 * Math.sin(x * .055 - 1.3) + 1.5;
 module.exports = function papilla(w) {
   const twist = candy(w), STARS = Array.from({ length: 80 }, () => ({ x: rand(-330, 330), y: rand(70, 330), p: rand(0, TAU), s: Math.random() < .12 ? .9 : .5 })), FLIES = Array.from({ length: 34 }, () => ({ x: rand(-300, 300), y: rand(6, 90), z: rand(.7, 1.25), p: rand(0, TAU), v: rand(-5, 5) }));
@@ -26,7 +26,7 @@ module.exports = function papilla(w) {
     LINES.forEach(([x, y, at], i) => { if (level < at) return; E.spr('pgarland', w.calm ? 0 : (w.time * 2.2 + i | 0) % 4, X(x, P), Y(y, VY), 21); E.light(X(x, P), Y(y - 20, VY), 40, 120, .32 * fl(i + 20), C.warm, .08); });
     for (const p of FOLK.slice(0, asleep ? 0 : SEEN[level])) {
       if (!w.calm) { if (p.wait > 0) p.wait -= dt; else { p.x += p.dir * dt * 8; p.f += dt * 6; if (Math.random() < dt * .12) p.wait = rand(1.5, 5); if (p.x > 270) p.dir = -1; if (p.x < -270) p.dir = 1; } }
-      const y = rise(p.x) + 9; E.spr(p.kind ? 'papB' : 'papA', p.wait > 0 ? 0 : (p.f | 0) % 4, X(p.x, .97), Y(y), -30, { sx: p.dir }); E.shadow(X(p.x, .97), Y(y - 2), -30, 9);
+      E.spr(p.kind ? 'papB' : 'papA', p.wait > 0 ? 0 : (p.f | 0) % 4, X(p.x), Y(1), 4, { sx: p.dir, bias: .05 }); E.shadow(X(p.x), Y(2), 3, 9);
     }
     // the hum, if you can see it: a ring goes out from the tall one, five at a time, and then it thinks about it
     if (!w.calm && level) { sung = (sung + dt) % 9; for (let i = 0; i < 5; i++) { const k = (sung - i * .5) / 1.6; if (k > 0 && k < 1) E.fx(3, X(6, P), Y(86, VY), 30, 26 + k * 40, 14 + k * 24, 0, .3, SPORE[1], .3 * (1 - k), true); } }
@@ -37,7 +37,7 @@ module.exports = function papilla(w) {
     // the notes: on the back of the bench first, and lower down after that, each with something very small beside it
     [[-9, 30, 1], [-150, -30, 2], [96, -32, 2], [-66, -34, 3]].forEach(([x, y, at]) => { if (level < at) return; const a = X(x), b = Y(y), z = y > 0 ? 20 : 74; E.fx(0, a, b, z, 5, 4, .05, 0, PAPER, 1, false); for (const [dx, dy, n] of [[-.6, 2, 3], [.2, .4, 3.4], [-1.4, -1.2, 2]]) E.fx(0, a + dx, b + dy, z + .2, n, .4, .05, 0, INK, .85, false); E.fx(7, a, b - 3.6, z + .4, .9, .9, 0, 0, C.coral, 1, false); E.fx(0, a + 3.2, b + 2.6, z + .3, .5, .5, 0, 0, C.coral, 1, false); });
     // the one that's growing. What it's about to do is the color of its cap
-    if (grown) { const g = grown, x = X(HERE.x), y = Y(HERE.y); g.pop = Math.max(0, g.pop - dt * .85); g.s = lerp(g.s, 1, 1 - Math.exp(-11 * dt)); const up = g.at === 3 ? w.calm ? 3 : 3 + (w.time * 6 | 0) % 4 : g.at === 4 ? 7 : g.at; E.spr('sprout', up, x, y, -8, { map: [g.how[0]], sx: 1.15 * (2 - g.s), sy: 1.15 * g.s, flash: g.pop > .8 ? .5 : 0 }); E.shadow(x, y + 1, -8, 12); if (g.at > 1 && g.at < 4) E.light(x, y - 22, 40, 60, .3 + .2 * Math.sin(t * 3), g.how[1][1].map(v => v * 1.2), .08); }
+    if (grown) { const g = grown, x = X(HERE.x), y = Y(HERE.y); g.pop = Math.max(0, g.pop - dt * .85); g.s = lerp(g.s, 1, 1 - Math.exp(-11 * dt)); const up = g.at === 3 ? w.calm ? 3 : 3 + (w.time * 6 | 0) % 4 : g.at === 4 ? 7 : g.at; E.spr('sprout', up, x, y, 34, { bias: .08, map: [g.how[0]], sx: 1.15 * (2 - g.s), sy: 1.15 * g.s, flash: g.pop > .8 ? .5 : 0 }); E.shadow(x, y + 2, 32, 12); if (g.at > 1 && g.at < 4) E.light(x, y - 22, 40, 60, .3 + .2 * Math.sin(t * 3), g.how[1][1].map(v => v * 1.2), .08); }
     if (wrap) { twist(X(88), Y(13), 24, 1.15, .4 + Math.sin(t * 1.7) * .1); const k = Math.max(0, Math.sin(t * .9)) ** 18; if (k > .05) E.fx(2, X(92), Y(16), 26, 5 * k, 5 * k, 0, 0, [1, .95, .8], k, true); }
     return well;
   }

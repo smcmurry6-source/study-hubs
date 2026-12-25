@@ -18,7 +18,7 @@ module.exports = function acting(page, W, sound) {
   let low = false;
   function feel() { const up = show.foes.filter(f => !f.gone), sum = (l, k) => l.reduce((a, f) => a + f[k], 0), left = sum(up, 'hp'); low = show.hp > 0 && show.hp <= S.max * (low ? .45 : .3); sound.feel(low, !boss && up.length === 1 && left > 0 && left <= S.foes[show.foes.indexOf(up[0])].max * .35, boss && left > 0 && left <= sum(S.foes, 'max') / 4); }
   /* how each germ is, besides its health (habits.js wear), and the mushroom at Papilla Meadows: a stage a turn, then up, then a sit down */
-  const wear = fast => S.foes.forEach((f, i) => { const n = F.hook(S, f, 'wear'); if (n !== undefined && !f.down) W.wear(i, n, fast); });
+  const wear = fast => S.foes.forEach((f, i) => { const n = F.hook(S, f, 'wear'); if (n !== undefined && !f.down) W.seems(i, n, fast); });
   const TODO = ['block', 'heal', 'dose'], grow = (turn, at = turn % 3 || 3) => { const o = S.region === 'papilla' && W.sprout(at, TODO[Math.ceil(turn / 3) % 3]); if (o && at === 2) page.popup(o, `Next turn: ${o.says}`, 'note'); return o; };
   function sync() { wear(); show.foes = S.foes.map(shot); Object.assign(show, { hp: S.hp, block: S.block, at: aim(), sets: S.sets.map(def) }); W.aim(show.at); draw(); if (live && !S.over) intents(); }
   function intents() {

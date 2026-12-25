@@ -4,7 +4,7 @@
      played   any instrument was played              blocked  its attack was blocked, by b
      end      your turn is over, before the germs move    after  it has moved
      move     its move as it will be: changes m      fall     its health is gone: true if it gets up
-     wear     how it looks, besides its health: 0, or 1 once its coat is off, it's awake, its web is cut (world/burrow.js wear) */
+     wear     how it looks, besides its health: 0, or 1 once its coat is off, it's awake, its web is cut (world/burrow.js seems) */
 'use strict';
 const { next } = require('./rng.js');
 const say = (ev, f, i, note, more) => ev.push({ k: 'habit', foe: i, id: f.id, note, ...more });

@@ -1296,8 +1296,8 @@
     "id": "haircut",
     "name": "A hill that wants a haircut",
     "at": [
-     -96,
-     42,
+     -60,
+     76,
      0.35
     ],
     "says": [
@@ -1320,21 +1320,21 @@
     "id": "pond",
     "name": "Three frogs",
     "at": [
-     64,
+     56,
      18,
      0.8
     ],
     "says": ["They’re the choir. The one in the middle’s only there for the lily pad.", "They stop when you look at them. Then one of them can’t help it."]
    },
    {
-    "id": "basket",
-    "name": "A basket on a rope",
+    "id": "washing",
+    "name": "A washing line",
     "at": [
-     -62,
-     46,
+     -86,
+     88,
      0.8
     ],
-    "says": ["For the shopping, or for whoever can’t face the stairs.", "There’s a note in it. “Two eggs, please.” There are three eggs in it. That’s neighbors for you."]
+    "says": ["It’s been out all week. It’s getting very fresh.", "One sock of each color. The other ones live at other houses. It’s how they keep in touch."]
    },
    {
     "id": "stairs",
@@ -1344,7 +1344,7 @@
      52,
      0.8
     ],
-    "says": ["It gets one more step every year. So does the mushroom. They’ve agreed not to talk about it.", "The washing’s out. It’s been out all week. It’s getting very fresh."]
+    "says": ["It gets one more step every year. So does the mushroom. They’ve agreed not to talk about it.", "There’s a lamp at every turn, for whoever comes home late."]
    },
    {
     "id": "sign",
