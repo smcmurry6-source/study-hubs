@@ -12,5 +12,5 @@ module.exports = [
   ['Put things where you like.', 'The button with the plant lists what’s yours. Build has a catalog of 120 more. Tap one to pick it up, drag it or tap a square, turn it, and put it down.'],
   ['Every room can be made better,', 'twice. Tap Build to see what each one does.'],
   ['Read the paper.', 'The Harbor Molar is on the waiting-room table, and there’s a new one after every night.'],
-  ['Say hello.', 'Tap anyone you know in the practice, or Floss. Hire people under Build. Each one helps at night too.'],
+  ['Say hello.', 'Tap anyone you know in the practice, or Mason, the cat. Hire people under Build. Each one helps at night too.'],
 ];

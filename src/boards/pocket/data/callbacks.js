@@ -2,7 +2,7 @@
    rules/talk.js facts() says what's true, and recall() there picks one: about one a visit by day, one a night from a germ.
 
    A line is [who says it, what has to be true, the words]:
-     who     somebody by day (data/town.js, or floss); a germ at the start of a fight (`germ` is any small one, or one by name); `radio`, Quill's show, and `letter`, a former patient: both of
+     who     somebody by day (data/town.js, or floss, who is Mason the cat); a germ at the start of a fight (`germ` is any small one, or one by name); `radio`, Quill's show, and `letter`, a former patient: both of
              those are printed in The Harbor Molar (data/molar.js)
      true    as in data/talk.js, and:
                did:box:tip   lost:calculus   beat:calculus   got:calculus (beaten after it had won)   pal:trep   close   late   won:winter   kit:hygienist   wrap:gumwood   told3   first
@@ -74,7 +74,7 @@ module.exports = [
   ['marlo', 'told1 cases:25', 'Twenty-five people through that door. I counted from the gallery. Twenty-six, with me.'],
   ['letter', 'cases:10', 'I ate an apple. A whole one, on both sides. I’m writing to say there is nothing left of it.'],
   ['dot', 'pets:10', 'That cat smells of you now. Used to smell of my bakery. I’m not hurt. Have a bun.'],
-  ['pip', 'pets:25', 'I’m Floss’s second favorite. You’re first. I’ve decided to be brave about it.'],
+  ['pip', 'pets:25', 'I’m Mason’s second favorite. You’re first. I’ve decided to be brave about it.'],
   ['theo', 'gifts:5', 'Patients have left you five things now. I dust them on Wednesdays. Gently.'],
   ['letter', 'gave:plant', 'Is the plant alive? Mine never are. If it’s bad news, there’s no need to write back.'],
   ['fern', 'flowers:5', 'Five sore places, and flowers on every one. I counted. I don’t usually count.'],
@@ -206,7 +206,7 @@ module.exports = [
   /* ---------- you were gone a while. Nobody minds ---------- */
   ['rosa', 'away', 'There you are. Your mug’s on its hook. I turned it so the handle faces you.'],
   ['marlo', 'told1 away', '“Timmy, back soon.” I wrote that every morning. This morning I got to cross it out.'],
-  ['floss', 'away', 'Floss has been sleeping on your coat. There is some coat left.'],
+  ['floss', 'away', 'Mason has been sleeping on your coat. There is some coat left.'],
   ['germ', 'away', 'You’re back! We thought you’d retired. Some of us cried. I had something in my eye.'],
   ['radio', 'away', 'There’s a light on again on the harbor road. I did say there would be. For once I don’t mind having given it away.'],
 

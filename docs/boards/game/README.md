@@ -27,7 +27,7 @@ and the start of the code.
 **Sam's private play link**, https://claude.ai/artifact/USTAaojmsJ4qHvuRdFSsGV, is the game as it is now, inside a sealed copy of the hub (no database;
 answers stay in that browser). Update it with `node tools/boards/play-link.mjs <empty folder>` (`node tools/pocket/sounds.mjs` first, for its sound), then publish what changed in that folder over it with
 mode `patch`. The sound goes up in packs, a file or a few to a song (DP-10c). Compare with
-`list_files` and send only what changed: everything at once is close to what one publish takes, 256 files. *Up to date with DP-17 (2026-12-25): 341 files, 107 MB. Only the 19 that were new or changed went up, with mode `patch`, which keeps the rest; name what's gone in `remove`. All of it at once is now over the 64 MB one publish takes, so never `replace` it in one go. A region's songs are about 22 files: past 256, more than one call.*
+`list_files` and send only what changed: everything at once is close to what one publish takes, 256 files. *Up to date with DP-16c (2026-12-25): 341 files, 107 MB. Only the seven that changed went up, with mode `patch`, which keeps the rest; name what's gone in `remove`. All of it at once is now over the 64 MB one publish takes, so never `replace` it in one go. A region's songs are about 22 files: past 256, more than one call.*
 
 ## What Sam decided (2026-12-23)
 
@@ -48,7 +48,7 @@ mode `patch`. The sound goes up in packs, a file or a few to a song (DP-10c). Co
   cool thing to start it out and maybe an opening cutscene where timmy graduates dental school and goes to open his own practice. I want this to
   feel like a whole game, not just some mini game you click into." The practice starts "completely run down and dilapidated", and fixing it takes
   "every last dollar he has". See [OPENING.md](OPENING.md).
-- **The cat is Mason** (2026-12-25): "lets name the cat mason. Have timmy do it in the opening cutscene". It was Floss, the agent's name; the change is DP-16c in [BUILD.md](BUILD.md). **New lines say Mason.**
+- **The cat is Mason** (2026-12-25): "lets name the cat mason. Have timmy do it in the opening cutscene". Done in DP-16c. The code's id is still `floss`, and **nobody says that name of the cat before Linwood does** (DP-18, [LORE.md](LORE.md)).
 - **Seasons:** "I also want the seasons to reflect the real world, so when its spring, it will be spring time at the practice." See [CLINIC.md](CLINIC.md).
 - **Rewards on the rest of the site:** "add in cosmetics for timmys place, timmy and such. It can be a collection that is linked to boards hub
   progression and not purchasable. There should be unique achievements and stuff too." See [REWARDS.md](REWARDS.md).

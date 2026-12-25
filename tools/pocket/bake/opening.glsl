@@ -200,7 +200,7 @@ void model(vec3 p){vec3 q=p;float d=length(vec2(length((q.xy-vec2(0,-13))/vec2(.
 void model(vec3 p){float f=P[0]*17.;A(max(cylY(p-vec3(0,1.+f*.5,0),7.4,f*.5+.5)-.4,-1e3),f>.2?BRASS:GLASS,.05+.35*(n3(p*.8)-.5));A(max(abs(cylY(p-vec3(0,11,0),8.4,10.)-1.)-.4,p.z-2.),GLASS,.12);for(float s=-1.;s<2.;s+=2.)A(cap(p,vec3(s*9.,2,1),vec3(s*9.,20,1),.8),GLASS,.4);A(torY(p-vec3(0,21.6,0),7.4,1.5),GLASS,.3);A(torY(p-vec3(0,1,0),8.4,1.3),GLASS,.1);A(max(rbox(p-vec3(0,10,8.4),vec3(6,4.4,1.),.6),-1e3),PAPER,.1);tooth(p-vec3(0,10.6,9.6),.5,CORAL,.0);}
 #endif
 #ifdef CATS
-/* Floss, from the side. P: 0 tail, 1 eyes shut, 2 looking up, 3 mouth */
+/* Mason, from the side. P: 0 tail, 1 eyes shut, 2 looking up, 3 mouth */
 void model(vec3 p){float b=smin(ell(p-vec3(-4,9,0),vec3(11.5,9.5,8)),ell(p-vec3(4,10,0),vec3(8,9,7)),4.);A(b,CATF,.05+(mod(p.x+p.y*.3+30.,6.)<1.8&&p.y>9.?-.22:0.));A(ell(p-vec3(9.,3.,3.4),vec3(4.,2.4,2.4)),WHITE,.05);A(ell(p-vec3(9.,3.,-2.6),vec3(4.,2.4,2.4)),WHITE,-.05);A(ell(p-vec3(8.4,9,3.),vec3(4,5.4,3.4)),WHITE,.05);
   vec3 h=p-vec3(10,21.+P[2],2);h.xy=rot(-P[2]*.16)*h.xy;A(ell(h,vec3(8.6,7.6,7.6)),CATF,.08+(abs(abs(h.x)-2.4)<.7&&h.y>3.?-.25:0.));for(float s=-1.;s<2.;s+=2.){A(cone(h,vec3(s*5.,5,0),vec3(s*7.,12.4,-.4),3.2,.8),CATF);A(cone(h,vec3(s*5.2,5.6,1.6),vec3(s*6.8,10.6,1.2),1.8,.5),PINK);vec3 e=h-vec3(s*3.6,.8,6.6);if(P[1]>.5)A(max(abs(length(e.xy-vec2(0,1.2))-2.)-.55,max(e.y-.4,abs(e.z)-1.4)),INK);else{A(ell(e,vec3(1.9,2.2,1.2)),LEAF,.35,.35);A(ell(e-vec3(0,0,.6),vec3(.7,1.8,1.)),INK);}for(float j=0.;j<2.;j++)A(cap(h,vec3(s*4.,-2.-j*1.2,6.6),vec3(s*12.,-1.-j*3.,5.),.35),WHITE);}
   A(ell(h-vec3(0,-3.,6.),vec3(3.6,2.6,2.6)),WHITE,.1);A(sph(h-vec3(0,-1.6,8.6),.9),PINK,.1);if(P[3]>.5)A(ell(h-vec3(0,-4.4,8.2),vec3(1.3,1.5,1.)),MOUTH);

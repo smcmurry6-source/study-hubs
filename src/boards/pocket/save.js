@@ -5,7 +5,7 @@
    order and any number of times, with the same result:
      purse   { device: { n, earned, fights, wins,       each device writes only its own line; the line with the higher n is the newer.
                          cases, good } }           cases: patients finished by day; good: those with 60% or more right
-                                                       back, sure, right, pets: misses that came back and were right, answers said to be sure, those of them that were, and how often Floss was petted;
+                                                       back, sure, right, pets: misses that came back and were right, answers said to be sure, those of them that were, and how often Mason was petted;
                                                        maybe, well: answers said to be not sure, and those of them that were right; jobs: jobs off the notice board. For the
                                                        secret trophies, the milestones and "When you say you're sure" (rules/goals.js)
      bought  { 'steri:1': 200, 'steri:2': 400 }        each thing you own and what it cost; a room's levels are a thing each. Money is what was earned less this,

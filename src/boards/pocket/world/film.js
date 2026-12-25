@@ -53,7 +53,7 @@ module.exports = { BEATS, SHEET, film: (w, reel) => {
   /* the lighthouse, wherever it's drawn: its light goes round */
   function lamp(x, y, p, k) { const a = still ? .8 : Math.sin(w.time * .8), on = Math.max(0, a); light(x, y, -280, 130, .5 * k, C.warm, (.2 + .5 * on) * k, p); const far = 120 * Math.abs(a), to = still || Math.cos(w.time * .8) > 0 ? -1 : 1; for (const [n, h] of [[1, 9], [.7, 6], [.45, 4]]) E.fx(1, X(x + to * far * n, p), Y(y, p), -310, Math.max(6, far * n), h, 0, 0, C.gold, .3 * k, true); }
   function inside() { put('inside', 0, 0, 0, -20); const f = still ? 1 : 1 + .03 * Math.sin(now() * 1.1); light(44, 150, 50, 170, .8 * f, MOON, .2); light(44, 40, 60, 100, .5 * f, MOON, .05); light(-62, 92, 30, 60, .35, WARM, .12); for (let i = 0; i < 16; i++) { const y = (rnd(i) * 150 - now() * (2 + rnd(i + 4) * 3)) % 150; E.fx(0, X(18 + rnd(i + 8) * 54 + Math.sin(now() * .5 + i) * 4), Y(y < 0 ? y + 150 : y), 50, .5, .5, 0, 0, MOON, .5, true); } }
-  const cat = (f, x, y) => { put('catside', f, x, y, 34, { bias: .08 }); }, tail = t => still ? 0 : (t * .9) % 4 > 3.7 ? 2 : Math.floor(t * 1.4) % 2;
+  const cat = (f, x, y, left) => { put('catside', f, x, y, 34, { bias: .08, sx: left ? -1 : 1 }); }, tail = t => still ? 0 : (t * .9) % 4 > 3.7 ? 2 : Math.floor(t * 1.4) % 2;
 
   /* ---------- what happens, a picture for each: { cam: [x, middle, how tall], env } ---------- */
   const SETS = reel ? reel.sets({ has: reel.has, w, E, V, X, Y, put, light, shade, box, walks, timmy, idle, now, sky, stars, falling, lamp, street: s => street(s, false, true), ease, rnd, NIGHT, INDOORS, WARM, MOON, get still() { return still; } }) : {
@@ -77,13 +77,13 @@ module.exports = { BEATS, SHEET, film: (w, reel) => {
     letter(t, i) { hall(.25); timmy('tgown', G.read, 0, 0, 20); box(V.x, 55, 90, E.vw, E.vh, [.07, .03, .09], .82); const open = i > 5 || t > .8, k = i > 5 ? 1 : ease(open ? .8 : 0, open ? 1.3 : .5, t, 'out'), n = Math.min(1, E.vw / 156); put('letter', open ? 1 : 0, 0, lerp(open ? 46 : 0, 55, k), 130, { sx: n, sy: n }); light(-30, 90, 190, 230, .85, WARM); return { cam: [0, 55, 146], env: { ...INDOORS, amb: [.3, .1, 0, 0] } }; },
     /* the boat goes up and down by whole pixels, all of it at once. Tipped by a degree, a drawing this wide slips a row at a time, and it looks like a line running along it */
     ferry(t, i) {
-      const s = sky(), all = still ? 6 : [0, 3.4, 8.6][i - 7] + t, bob = still ? 0 : Math.round(Math.sin(w.time * 1.1) * 2.4), near = lerp(.62, .95, ease(0, 12.5, all)), hx = lerp(150, 62, ease(0, 12.5, all)), f = still ? 0 : Math.floor(w.time * 2.4) % 4;
+      const s = sky(), all = still ? 6 : [0, 3.4, 8.6][i - 7] + t, bob = still ? 0 : Math.round(Math.sin(w.time * 1.1) * 2.4), near = lerp(.62, .95, ease(0, 11.3, all)), hx = lerp(150, 62, ease(0, 11.3, all)), f = still ? 0 : Math.floor(w.time * 2.4) % 4;
       stars(s.clear ? 1 : .35); put('harbor', 0, hx, -6, -300, { sx: near, sy: near, bias: -.08 }, .3); lamp(hx + 176 * near, -6 + 85 * near, .3, 1); for (let k = -2; k < 3; k++) { put('sea', (f + 1) % 4, k * 320 + 60 - (now() * 4) % 320, -18, -200, { map: [[M.WATER, M.ASPH]], bias: -.14 }, .5); put('sea', f, k * 320 - (now() * 14) % 320, -34, 70, { map: [[M.WATER, M.ASPH]] }); }
       if (E.vh > 200) for (const [y, a] of [[-46, .5], [-54, .6], [-64, 1]]) box(V.x, y - 140, 125, E.vw, 140, [.055, .05, .14], a);
       put('ferry', 0, 0, bob, 0); light(-52, 72, 50, 70, .7, WARM, .2); light(-86, 25, 40, 74, .7, WARM, .12); light(-28, 42, 50, 78, .9, WARM, .34); light(60, 50, 90, 110, .3, MOON);
       const talk = i === 8, juno = talk ? t < 1.3 ? Math.floor(now() * 6) % 2 ? 1 : 0 : t < 2.6 ? 1 : t < 3.5 ? 2 : 3 : 0; put('juno', still && talk ? 3 : juno, 26, 4 + bob, 30, { bias: .05, sx: i === 8 || i === 7 ? 1 : -1 }); put('bits', 2, 74, 4 + bob, 34); timmy('tplain', talk && t > .3 && t < 4 ? T.stand + idle(t, 1) : i === 9 && t > 1.4 ? T.up : T.stand + idle(t, 0), 102, 4 + bob, 32, { sx: talk ? -1 : 1 }); put('bits', 3, 74, 26 + bob, 36, { rot: .1 });
       if (!still) for (let k = 0; k < 5; k++) { const a = (w.time * .5 + k / 5) % 1; E.fx(5, X(-128 - a * 40), Y(104 + a * 34 + bob), 2, 5 + a * 11, 5 + a * 11, 0, a, [.5, .48, .62], .5 * (1 - a), false); }
-      falling(s, -50); return { who: i === 8 ? 64 : 102, cam: [lerp(i === 7 ? -20 : 40, i === 9 ? 86 : 62, ease(0, 3, t)), lerp(i === 7 ? 44 : 36, i === 9 ? 46 : 36, ease(0, 3, t)), i === 8 ? lerp(196, 168, ease(0, 2, t)) : i === 9 ? lerp(168, 206, ease(0, 3.4, t)) : 200], env: NIGHT };
+      falling(s, -50); return { who: i === 8 ? 64 : 102, cam: [lerp(i === 7 ? -20 : 40, i === 9 ? 86 : 62, ease(0, 3, t)), lerp(i === 7 ? 44 : 36, i === 9 ? 46 : 36, ease(0, 3, t)), i === 8 ? lerp(196, 168, ease(0, 2, t)) : i === 9 ? lerp(168, 206, ease(0, 2.4, t)) : 200], env: NIGHT };
     },
     door(t, i) {
       const s = sky(); if (s.clear) stars(.8); street(s, false); falling(s); const p = walks(-120, i === 10 ? -2 : -2, .4, 3, t), at = i === 10 ? p.x : 16, y = i === 10 ? -8 : lerp(-8, 3, ease(0, .3, t)); let f = 0, door = 0; const jig = x => still ? 0 : x;
@@ -96,18 +96,19 @@ module.exports = { BEATS, SHEET, film: (w, reel) => {
       return { who: i === 10 ? at : 20, cam: i === 10 ? [lerp(-34, 6, ease(0, 4, t)), lerp(48, 66, ease(2, 4.6, t)), lerp(166, 206, ease(1, 4.6, t))] : [24, 44, lerp(150, 126, ease(0, 2, t))], env: NIGHT };
     },
     inside(t, i) {
-      inside(); const p = walks(-200, -150, .2, 1.4, t), on = i > 12 ? null : p, look = i > 12; put('bits', 2, -178, 0, 26);
-      timmy('tplain', on && p.on ? T.walk + p.f : look ? T.stand + idle(t, 1) : t > 2 ? T.up : T.stand, look ? -150 : p.x, 0, 30); cat(look ? t < 1.1 ? 4 : t > 1.9 ? 2 : 1 : tail(t), 38, 26); light(-196, 40, 40, 90, .4, MOON, .05); light(38, 50, 70, 60, .4, MOON);
-      return { who: look ? null : p.x, cam: look ? [lerp(-120, 30, ease(0, .9, t)), lerp(56, 48, ease(0, .9, t)), lerp(176, 118, ease(0, 1.2, t))] : [lerp(-190, -120, ease(0, 3, t)), 56, 176], env: { ...INDOORS, moonC: [...MOON, 1] } };
+      /* he comes in, the cat has something to say, and he goes over to it and gives it a name (Sam's: Mason). He sets off while the cat's being looked at, so he's nearly there when that's over */
+      inside(); const look = i > 12, named = i === 14, p = named ? walks(-64, -6, 0, 1, t) : look ? walks(-150, -64, .9, 2.4, t) : walks(-200, -150, .2, 1.4, t); put('bits', 2, -178, 0, 26);
+      timmy('tplain', p.on ? T.walk + p.f : named ? t > 2.1 ? T.glad : t > 1.1 ? T.up : T.stand : look ? T.stand + idle(t, 1) : t > 2 ? T.up : T.stand, p.x, 0, 30); cat(named ? t < .7 ? tail(t) : t < 1.9 ? 3 : 2 : look ? t < 1.1 ? 4 : t > 1.9 ? 2 : 1 : tail(t), 38, 26, named && t > .7); light(-196, 40, 40, 90, .4, MOON, .05); light(38, 50, 70, 60, .4, MOON);
+      return { who: look ? null : p.x, cam: named ? [lerp(30, 17, ease(0, 1, t)), lerp(48, 42, ease(0, 1.2, t)), lerp(118, 112, ease(0, 1.4, t))] : look ? [lerp(-120, 30, ease(0, .9, t)), lerp(56, 48, ease(0, .9, t)), lerp(176, 118, ease(0, 1.2, t))] : [lerp(-190, -120, ease(0, 3, t)), 56, 176], env: { ...INDOORS, moonC: [...MOON, 1] } };
     },
     desk(t, i) {
-      inside(); const p = walks(86, 142, .1, 1.5, t), flick = i === 14 && t > 2 && t < 2.9 ? still ? 1 : [1, 0, 1, 1, 0, 1, 0, 0, 1][Math.floor((t - 2) * 10) % 9] : 0, tip = i === 15 ? t : i > 15 ? 9 : 0, up = i === 16 && t > .5;
+      inside(); const p = walks(86, 142, .1, 1.5, t), flick = i === 15 && t > 2 && t < 2.9 ? still ? 1 : [1, 0, 1, 1, 0, 1, 0, 0, 1][Math.floor((t - 2) * 10) % 9] : 0, tip = i === 16 ? t : i > 16 ? 9 : 0, up = i === 17 && t > .5;
       put('hlamp', flick ? 1 : 0, 196, 83, 12, { bias: .04 }); if (flick) light(190, 74, 50, 120, 1, C.warm, .5); else light(196, 76, 50, 46, .4, WARM); light(150, 60, 70, 90, .5, WARM, .03);
       put('jar', !tip ? 0 : tip < .5 ? 1 : tip < 1 ? 2 : 3, 176, 35, 30, { rot: tip > .2 && tip < 1.6 && !still ? .5 * Math.sin(clamp((tip - .2) / 1.4, 0, 1) * PI) : 0 }); if (tip > .5) put('bits', 4, 156, 35, 32, { show: 1 });
       if (tip > .4 && tip < 1.8 && !still) for (let n = 0; n < 6; n++) { const k = (tip * 2.4 + n / 6) % 1; E.fx(7, X(174 - k * 14 - n), Y(44 - k * 9), 40, 1.4, 1.4, 0, 0, C.gold, 1, false); }
-      const f = i === 14 ? p.on ? T.walk + p.f : t > 2.05 ? T.up : T.stand : i === 15 ? t < 1.5 ? T.reach : Math.floor(t * 2.5) % 2 && !still ? T.reach : T.stand : up ? T.up : i === 17 ? t > 1 && t < 2.6 ? T.glad : T.stand + idle(t, 0) : T.stand; timmy('tplain', f, i === 14 ? p.x : i === 17 ? 128 : 136, 0, 26, { sx: i === 17 || up ? -1 : 1 });
-      cat(i > 15 && t > .8 ? 3 : tail(t), 38, 26);
-      const back = i === 17 ? ease(.4, 3.8, t) : 0; return { who: i === 14 ? p.x : i === 16 ? 112 : 128, cam: i === 14 ? [lerp(112, 152, ease(0, 1.8, t)), 52, lerp(166, 134, ease(.6, 2, t))] : i === 15 ? [154, 48, lerp(134, 112, ease(0, 2, t))] : i === 16 ? [lerp(152, 82, ease(.4, 1.6, t)), lerp(48, 74, ease(.4, 1.6, t)), lerp(112, 168, ease(.4, 1.6, t))] : [lerp(82, 30, back), lerp(70, 62, back), lerp(168, 250, back)], env: { ...INDOORS, moonC: [...MOON, 1] } };
+      const f = i === 15 ? p.on ? T.walk + p.f : t > 2.05 ? T.up : T.stand : i === 16 ? t < 1.5 ? T.reach : Math.floor(t * 2.5) % 2 && !still ? T.reach : T.stand : up ? T.up : i === 18 ? t > 1 && t < 2.6 ? T.glad : T.stand + idle(t, 0) : T.stand; timmy('tplain', f, i === 15 ? p.x : i === 18 ? 128 : 136, 0, 26, { sx: i === 18 || up ? -1 : 1 });
+      cat(i > 16 && t > .8 ? 3 : tail(t), 38, 26);
+      const back = i === 18 ? ease(.4, 3.8, t) : 0; return { who: i === 15 ? p.x : i === 17 ? 112 : 128, cam: i === 15 ? [lerp(112, 152, ease(0, 1.8, t)), 52, lerp(166, 134, ease(.6, 2, t))] : i === 16 ? [154, 48, lerp(134, 112, ease(0, 2, t))] : i === 17 ? [lerp(152, 82, ease(.4, 1.6, t)), lerp(48, 74, ease(.4, 1.6, t)), lerp(112, 168, ease(.4, 1.6, t))] : [lerp(82, 30, back), lerp(70, 62, back), lerp(168, 250, back)], env: { ...INDOORS, moonC: [...MOON, 1] } };
     },
   };
   /* how far each place goes, for the edges of the picture */

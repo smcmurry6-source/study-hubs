@@ -32,6 +32,7 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-25 (Boards branch only, Deep Pocket: the cat is Mason)** — Timmy names the cat in the opening ("Mason. You look like a Mason."), and the cat has that name everywhere in the game. The film is as long as it was.
 - **2026-12-25 (Boards branch only, Deep Pocket: The Night Fair)** — The eighth and last place to go at night, once Nell's story is told: a fair with every light on and nobody there. Five new germs (Toffee sticks two of your instruments together; the Mirror Maze gives back a fifth of what you did last turn; the Ringmaster has three acts, each a trick from a boss you've met), five people to meet, stalls that take one small bet a stop at the odds painted on the sign, Pip's three nights, and who has been leaving the candy. Its own music, sounds and film come next (DP-17b).
 - **2026-12-25 (Boards branch only, Deep Pocket: The Red Line's sound, and how Nell's story ends)** — The Red Line has two songs of its own, voices for its six germs, wheels over the joints and a heartbeat, a train you can hear brake, whistle and leave, and a short film after Nell's third night: a runaway engine that has stopped, a bell, a swept platform with nobody on it, music up the hill, and a stop back on the map in crayon.
   Files: `tools/pocket/music/trains.py`, `src/boards/pocket/world/redline-film.js`, `regions/redline.js`.

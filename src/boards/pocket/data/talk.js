@@ -6,7 +6,7 @@
      won lost          how the last night went, for two days after it.  again: it was won after losing it the time before
      made bloom        a germ made friends last night ({friend} is its name); a bleeding place healed into flowers
      told1 told2 told3 Marlo's first, second and third night is won, and its scene has been told
-     friends cases decor gifts pets      a germ friend at all, a patient seen, something bought for looks, something a patient left, Floss has been petted
+     friends cases decor gifts pets      a germ friend at all, a patient seen, something bought for looks, something a patient left, Mason has been petted
      room:lab  staff:theo  in:dot        that room stands, they work here, they're in today
      !won              isn't
    Everything a line says happened has to be in its list (tools/ci/game-people.test.js reads them against it). Nobody mentions a question or a score, nothing said about a lost night is a tease,
@@ -235,10 +235,10 @@ module.exports = {
       'I lost one! Look! Don’t look too close, I’ve been poking it.',
       'I’m seven and a quarter. The quarter is new.',
       'If I’m a dentist AND a shark, who does my teeth?',
-      'I counted Floss’s whiskers. Floss left at eleven.',
+      'I counted Mason’s whiskers. Mason left at eleven.',
       'I brushed for two whole songs. Short ones.',
       ['I made a snow tooth. It’s got roots and everything. They’re under the snow.', 'winter'],
-      ['There’s a worm by the gate and I named it Floss Two.', 'rain'],
+      ['There’s a worm by the gate and I named it Mason Two.', 'rain'],
       ['It stays light till bedtime. That’s a trick to make bedtime longer.', 'summer'],
       ['I jumped in the leaves and there was a shoe in there. Not mine.', 'fall'],
       ['Did Timmy win? I knew it. I did the dance already.', 'won'],
@@ -248,11 +248,12 @@ module.exports = {
       ['I drew you. That’s you, that’s Timmy, that’s a shark. It’s waiting its turn.', 'cases'],
     ],
   },
-  floss: ['Floss allows it.', 'A purr, about as loud as a small boat.', 'Floss turns over. That’s an honor.', 'Prrrt.', 'One eye opens. It closes. You may go on.', 'Floss leans. You are furniture now.',
-    ['Warm as toast. That’s the best spot in the house, and Floss knows it.', 'winter'], ['Floss is flat. It’s that kind of day.', 'summer morning'], ['Damp paws. Somebody’s been out on the step.', 'rain'],
-    ['Floss gives your sleeve a good long sniff. You smell of adventures.', 'won'], ['Floss sits on your foot, and stays there.', 'lost']],
+  /* the cat: Mason, which Timmy named in the opening. In the code it's still floss, a name nobody sees */
+  floss: ['Mason allows it.', 'A purr, about as loud as a small boat.', 'Mason turns over. That’s an honor.', 'Prrrt.', 'One eye opens. It closes. You may go on.', 'Mason leans. You are furniture now.',
+    ['Warm as toast. That’s the best spot in the house, and Mason knows it.', 'winter'], ['Mason is flat. It’s that kind of day.', 'summer morning'], ['Damp paws. Somebody’s been out on the step.', 'rain'],
+    ['Mason gives your sleeve a good long sniff. You smell of adventures.', 'won'], ['Mason sits on your foot, and stays there.', 'lost']],
   /* a tap on the basket while it's empty */
-  gone: ['The basket’s still warm. The window by the desk is open a crack.', 'Out for the evening. Floss doesn’t say where.'],
+  gone: ['The basket’s still warm. The window by the desk is open a crack.', 'Out for the evening. Mason doesn’t say where.'],
   pairs: [
     ['marlo', 'dot', 'told1', 'Seven raisins in this one, Dot.', 'You’re meant to eat it, Marlo.', 'I will. Now that I know.'],
     ['dot', 'marlo', 'told1', 'You’re looking better.', 'I walked here in nine minutes. It was eleven.', 'That’ll be the buns.'],

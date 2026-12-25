@@ -24,7 +24,7 @@ test('their desks are where they say, one each, and nobody is without their room
   eq(keys(STAFF).sort(), keys(FACE).sort()); for (const id in STAFF) { eq(PLAN.ROOM[STAFF[id].room].desk[0], id); ok(PLAN.ERRANDS[id].every(r => PLAN.ROOM[r]), id); } for (const id in REGULARS) eq(PLAN.ROOM[REGULARS[id].room].seat[0], id);
   for (const id of T.IDS) eq(!!PLAN.post(id, r => r === 'op' || r === 'wait'), ['rosa', 'ines', 'marlo'].includes(id), id);
   for (const k of [...Object.values(FACE), ...Object.values(REGULARS)]) { ok(ART.sheets.people.s.patients.a[k.build], k.build); ok(k.map.every(m => m.every(Number.isInteger))); }
-  const cast = [...keys(STAFF).map(k => STAFF[k].name), ...Object.values(REGULARS).map(r => r.name.split(' ').at(-1)), 'Floss']; eq(new Set(cast).size, cast.length); const names = Object.values(PEOPLE.NAMES).flat(2); eq(cast.filter(n => names.includes(n)), [], 'a patient with the name of somebody who works here');
+  const cast = [...keys(STAFF).map(k => STAFF[k].name), ...Object.values(REGULARS).map(r => r.name.split(' ').at(-1)), 'Mason']; eq(new Set(cast).size, cast.length); const names = Object.values(PEOPLE.NAMES).flat(2); eq(cast.filter(n => names.includes(n)), [], 'a patient with the name of somebody who works here');
 });
 
 /* ---------- what they say ---------- */
