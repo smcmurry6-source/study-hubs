@@ -17,7 +17,7 @@ const PLACES = ['camp', 'peddler', 'encounter'], UNDER = .35;      // UNDER: how
 /* in the key of whatever is playing */
 const TUNED = new Set(['right', 'built', 'heal', 'friend', 'bloom', 'pay', 'cleared', 'bosscleared', 'numb', 'set', 'shield', 'chord']), STEPS = [0, 2, 4, 7, 9, 12, 14, 16, 19];
 /* the big ones, and how long the music stands back for them, in seconds */
-const BIG = { crit: .5, beam: .9, slam: .5, chomp: .4, grumpy: 1.7, calculusroar: 1, gingiroar: .7, fusoroar: .7, treproar: .6, mutansroar: .6, lactoroar: .7, gremlinroar: .6, whitespotroar: .8, cavityroar: 1.1, wisproar: .6, faecalisroar: .7, rafterroar: .6, fourthcanalroar: 1.1, lodgerroar: 1.1, whistled: 5, built: 1.1, friend: 1.4, cleared: 2, bosscleared: 3.8, lose: 2.2, pay: 1.2 };
+const BIG = { crit: .5, beam: .9, slam: .5, chomp: .4, grumpy: 1.7, calculusroar: 1, gingiroar: .7, fusoroar: .7, treproar: .6, mutansroar: .6, lactoroar: .7, gremlinroar: .6, whitespotroar: .8, cavityroar: 1.1, wisproar: .6, faecalisroar: .7, rafterroar: .6, fourthcanalroar: 1.1, lodgerroar: 1.1, screwroar: .6, overbiteroar: .9, elasticroar: .7, denturesroar: .8, bruxaroar: 1.1, whistled: 5, hummed: 4.4, built: 1.1, friend: 1.4, cleared: 2, bosscleared: 3.8, lose: 2.2, pay: 1.2 };
 
 module.exports = function player({ on = true, music = 1, effects = 1, list } = {}) {
   const base = window.DP_SOUND || (up ? AT : ''), AC = window.AudioContext || window.webkitAudioContext, here = !!(base && AC && window.fetch);

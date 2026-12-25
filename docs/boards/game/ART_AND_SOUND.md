@@ -71,7 +71,7 @@ closed is told the next time it opens. Real disease is never the joke.
   can be looked at alone, and `still` says which second stands for the beat when motion is off. `w.land('<region>')` is the region, to `reset()`, make `well()` and `draw()`, `street()` is the harbor's street, `w.practice(0, { folk, cat })` the practice with only the people you name and its front desk clear, `look(x, y, z)` turns a place there into the camera's.
 - **It comes on by itself:** once the region is in there, `main.js` plays it after the third night and the almanac's Stories page has a button for it. Nothing to add for either.
 - **Look at it moving.** `look.js <dir> ending --size phone,small,side,laptop`, then `--moments 12 --beats 9,11 --size scene` for anything that jumps, falls or is handed over, and once in each season (`--only spring`): the practice puts things on its counters.
-  A phone sees a third of what a laptop does, so give `who` for whoever has to stay in view. What looking caught in the Canals': half the crew behind a mooring pole and out of the picture, a tiny S that read as a comma, and Timmy cut off at the eyes. In Enamel Heights': a lamp nobody could see for its own light, footprints lost in white snow, and passersby walking through a night that was meant to be empty. In Gumwood's: the raft behind the grass, Timmy in front of Rosa, a bowl drawn over the spring flowers, a raft that hardly moved.
+  A phone sees a third of what a laptop does, so give `who` for whoever has to stay in view. What looking caught in Bridgeworks': a tiny S that read as a C, A.L. hanging off the edge of its own note, a bag in front of the bowls that go in it, and Gus's coat ending in mid-air on a phone. In the Canals': half the crew behind a mooring pole and out of the picture, a tiny S that read as a comma, and Timmy cut off at the eyes. In Enamel Heights': a lamp nobody could see for its own light, footprints lost in white snow, and passersby walking through a night that was meant to be empty. In Gumwood's: the raft behind the grass, Timmy in front of Rosa, a bowl drawn over the spring flowers, a raft that hardly moved.
 - **For Sam:** `node tools/pocket/sounds.mjs`, then `node tools/pocket/reel.js <out.mp4> --region <region>`, about three minutes. It has its sound, and doesn't stutter however slow the machine is.
 
 **What it may weigh.** 700 KB for everything a region downloads. Gumwood is about 685: 563 for its own sheet and 122 for its layers, which are in a sheet of
@@ -216,6 +216,9 @@ players' names (`who`, `sings`, `band`) and the lonely tune, so a region sounds 
 **The Canals'** (DP-12b, `canals.py`): the first a tango that walks, in C minor at 116, on a bandoneon over a plucked bass, and Juno whistles its third section; the second a boat song in F minor, in six, on an oboe, which a fight turns into a tarantella. The water is an electric piano, high up, that never
 plays two bars the same way. A strum of the same kind as the tune hides it (a mandolin under a mandolin): turn the strum down there.
 
+**Bridgeworks'** (DP-13b, `bridges.py`): the first a march for a town that's always being mended, in C major at 126, on a clarinet, a cornet, a trombone and a banjo by turns, over a tuba and a banjo that goes round like gears; the drums are clock and workshop: blocks, an anvil, a tick that won't stay on the beat. The second is the
+night shift, in B minor at 88: a hymn over wheels going over joins, which a fight turns into a gallop. A slow song's modes weigh more, since their bars are longer: `bridgeworks2_home` goes a little faster than the song to fit in the 512 KB.
+
 ## Sound effects
 
 About 90, each with three variations so nothing repeats exactly. Built the same way: layered from recorded and modeled
@@ -226,7 +229,7 @@ sources ahead of time, never raw beeps.
 - **The right-answer sound** climbs one note for each right answer in a row, in the key of whatever is playing.
 - **The wrong-answer sound** is soft, low and short. Never a buzzer.
 - **Mix:** the voice of the moment is loudest, at most 12 at once, music dips under big hits.
-- **68 are made** (DP-06), and a region's own with each region (Enamel Heights: five voices and roars, the fizz, the wheel, a step in snow; the Canals: five and their roars, the side canal, an oar, somebody whistling). In the code: `sound.play('name')`, or `w.sfx('name', x)` from a scene, where x is how far left or right it comes from. `game-data.test.js` fails
+- **68 are made** (DP-06), and a region's own with each region (Enamel Heights: five voices and roars, the fizz, the wheel, a step in snow; the Canals: five and their roars, the side canal, an oar, somebody whistling; Bridgeworks: five and theirs, the rattle and what it knocks out of your hand, rubber, a grind, the cable car, a clock being wound, somebody humming). In the code: `sound.play('name')`, or `w.sfx('name', x)` from a scene, where x is how far left or right it comes from. `game-data.test.js` fails
   on a name nobody made.
 
 ## Playing with sound

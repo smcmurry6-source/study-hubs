@@ -3,6 +3,9 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-25 · DP-13b, Bridgeworks sounds like itself, and how Gus's story ends.** Two songs (a march in C on a clarinet, a cornet and a banjo, over clockwork; a hymn in B minor for the night shift that a fight turns into a gallop), each with its fight, its modes and the four beds it grows through; five germs' voices, gulls, a rail and a
+tug a long way off, a hammer until it's well, and a bell on the cable car. After Gus's third night a film of 12 beats, 55 seconds: the small germs hum Bruxa to sleep, a note by her pillow, Gus has slept, Rosa packs two bowls, and he winds a clock nobody has come back for in eleven years.
+
 **2026-12-25 · DP-13, Bridgeworks.** The fourth region: a harbor town of gold crowns and iron at sunset, with braces for rails and cable cars overhead. Five germs (the Loose Screw, the Overbite, the Elastic, the Dentures and Bruxa, who grinds in her sleep), five people to meet, cable cars that swap two stops on the map and are ridden in
 the world, Gus's three nights, and how it heals. A region's looks moved into its own script first, which gave the first script 5 KB back. Its songs, sounds and film are DP-13b.
 

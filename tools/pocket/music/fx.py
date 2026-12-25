@@ -173,6 +173,41 @@ def whistled(r, i):
         x = (x + .5 * cut(r.normal(0, 1, n), 1100, 3400) * .3) * np.minimum(1, t / .035) * np.minimum(1, (d - t) / .07); k = int(t0 * SR); out[k:k + n] += x; t0 += d + .035; last = m
     return cut(.45 * out + 1.5 * reverb(np.stack([out] * 2), 'hall').mean(0), 300, 5200)
 
+# Bridgeworks' five, what they do it with, the cable car, a clock with somebody to wind it, and a tune hummed to somebody asleep
+def jangle(r, d, many, f=1500, spread=.5): return fit(*(at(d * (k + r.uniform(0, .5)) / many, r.uniform(.4, 1) * ring(r, .12, f * 2 ** r.uniform(-spread, spread), METAL, .018, 3)) for k in range(many)))      # something with too much room in its hole
+def clicks(r, d, many, f=820): return fit(*(at(d * k / many + r.uniform(0, .006), (1 if k % 2 == 0 else .7) * ring(r, .06, f * (1 + .22 * (k % 2)) * r.uniform(.96, 1.04), TOOTH, .009, 3)) for k in range(many)))      # teeth, meeting
+def twang(r, f0, f1, d, shake=11): n = int(d * SR); t = T(d); return wave(glide(f0, f1, d, .6) * (1 + .09 * np.exp(-t / (d * .4)) * np.sin(TAU * shake * t)), (1, .6, .45, .3, .2, .1)) * env(d, .003, d * .38)      # rubber, let go
+def millstone(r, d, f=150, rate=9): t = T(d); return (cut(r.normal(0, 1, len(t)), 260, 2600) * .8 + squeal(r, f, d) * .5) * (.3 + .7 * np.abs(np.sin(math.pi * rate * t)) ** 1.6) * np.sin(np.linspace(0, math.pi, len(t))) ** .5      # one row of teeth over another
+def screw(r, i): p = 560 + 40 * i; return fit(voice(r, [x for k in range(3 + i % 2) for x in (('e', 'i', p * (1, 1.12, .92, 1.2)[k], p * (1.1, .96, 1.05, .8)[k], .06), (0, 0, 0, 0, .018))], .56, .3, .1, .3), .4 * jangle(r, .3, 7))      # it can't sit still to say it
+def screwroar(r, i): p = 500 + 26 * i; return fit(voice(r, [('i', 'e', p, p * 1.6, .13), ('e', 'i', p * 1.6, p * 1.25, .1), ('i', 'a', p * 1.8, p * .9, .3)], .6, .65, .2, .55), .6 * jangle(r, .6, 22), at(.3, .4 * ring(r, .5, 1180, METAL, .08)))
+def overbite(r, i): p = 178 + 12 * i; return fit(voice(r, [('m', 'a', p, p * 1.3, .26), ('a', 'o', p * 1.28, p * .8, .2)], 1.05, .28, .22), at(.46, .8 * clicks(r, .02, 1, 520)))      # all jaw
+def overbiteroar(r, i): p = 150 + 8 * i; return fit(voice(r, [('o', 'a', p, p * 1.7, .34), ('a', 'a', p * 1.72, p * 1.4, .24), ('a', 'o', p * 1.35, p * .8, .2)], 1.2, .8, .3), at(.76, 1.1 * ring(r, .2, 380, TOOTH, .035, 3)), at(.76, .7 * thud(r, 150, 48, .3, .08, .6)))
+def elastic(r, i): p = 330 + 24 * i; return fit(voice(r, [('u', 'i', p, p * 1.9, .2), ('i', 'o', p * 1.95, p * .9, .1)][:2], .68, .2, .08), at(.24, .5 * twang(r, 250 + 20 * i, 172, .34)))      # drawn out, and let go
+def elasticroar(r, i): p = 280 + 16 * i; return fit(voice(r, [('u', 'e', p, p * 2.2, .34), ('e', 'i', p * 2.2, p * 2.5, .12), ('i', 'a', p * 2.1, p * .8, .24)], .72, .6, .18), .35 * squeal(r, 520, .34), at(.44, .8 * twang(r, 330, 128, .5, 14)))
+def dentures(r, i): p = 210 + 14 * i; return fit(voice(r, [('a', 'e', p, p * 1.1, .09), (0, 0, 0, 0, .03), ('e', 'a', p * 1.15, p * .95, .09), (0, 0, 0, 0, .03), ('a', 'o', p * 1.05, p * .78, .14)][i % 2 * 2:], .98, .4, .16), .8 * clicks(r, .42 - .12 * (i % 2), 7 - 2 * (i % 2)))      # upper and lower don't quite agree
+def denturesroar(r, i): p = 185 + 9 * i; return fit(voice(r, [('a', 'e', p, p * 1.5, .2), ('e', 'a', p * 1.5, p * 1.2, .18), ('a', 'o', p * 1.25, p * .7, .32)], 1.05, .75, .24), .5 * voice(r, [('e', 'a', p * 1.34, p * 2, .24), ('a', 'o', p * 1.9, p * .95, .42)], .8, .6, .2), clicks(r, .66, 14, 700), at(.7, .8 * ring(r, .2, 420, TOOTH, .035, 3)))
+def bruxa(r, i): p = 88 + 6 * i; return fit(voice(r, [('m', 'u', p, p * 1.14, .3), ('u', 'm', p * 1.1, p * .8, .42)], 1.5, .45, .42), at(.12, .34 * millstone(r, .56, 170 + 12 * i, 5)))      # asleep, and busy
+def bruxaroar(r, i): p = 72 + 4 * i; return fit(voice(r, [('m', 'o', p, p * 1.5, .3), ('o', 'a', p * 1.52, p * 1.35, .3), ('a', 'm', p * 1.3, p * .64, .5)], 1.75, .82, .45), .6 * millstone(r, 1.05, 140 + 8 * i, 7), .5 * crumbs(r, .9, 22, -.9, 1.1), at(.55, .5 * thud(r, 90, 36, .6, .18, .2)))
+def rattle(r, i): return fit(.9 * jangle(r, .22, 9 + i, 1250, .35), .4 * ring(r, .2, 300 * (1 + .08 * i), WOOD, .03, 2))      # loose, and proud of it
+def knocked(r, i): return fit(1. * ring(r, .4, 1480 * (1 + .06 * i), METAL, .06, 3), .7 * thud(r, 210, 90, .14, .035, .8), *(at(.16 + .13 * k ** .8, .62 ** k * ring(r, .3, 2050 * (1 + .05 * k), METAL, .045, 3)) for k in range(4)))      # out of your hand, and along the floor
+def stretch(r, i): d = .34; return fit(.8 * squeal(r, 300 + 26 * i, d) * np.linspace(.4, 1, len(T(d))), .5 * wave(glide(120 + 10 * i, 330 + 20 * i, d, 1.5), (1, .5, .3)) * np.sin(np.linspace(0, math.pi, int(d * SR))) ** .8)
+def gnash(r, i): return fit(.9 * millstone(r, .3, 190 + 20 * i, 8), .5 * ring(r, .14, 520 * (1 + .08 * i), TOOTH, .02, 3), .4 * crumbs(r, .24, 10, -.4, 1.4))
+def cablecar(r, i):
+    """A bell, the wheel over the rope, two towers going by, and down the other side."""
+    d = 2.1; t = T(d); hum = wave(glide(96, 150, d, .7), (1, .5, .4, .2)) * np.sin(np.linspace(0, math.pi, len(t))) ** .7 * (.75 + .25 * np.sin(TAU * 17 * t)); run = cut(r.normal(0, 1, len(t)), 500, 2400) * np.sin(np.linspace(0, math.pi, len(t))) * (.5 + .5 * np.sin(TAU * 11 * t) ** 2)
+    return fit(.45 * hum, .4 * run, *(at(a, .55 * ring(r, .9, 1318, METAL, .16)) for a in (0, .17)), *(at(a + b, .7 * ring(r, .12, f, METAL, .02, 3)) for a in (.72, 1.38) for b, f in ((0, 520), (.075, 610))), at(1.95, .5 * thud(r, 130, 62, .24, .06, .5)))
+def tick(r, k, v=1.): return v * fit(ring(r, .05, 1750 if k % 2 == 0 else 1380, WOOD, .008, 3), .3 * ring(r, .08, 4100, METAL, .008, 3))
+def wound(r, i): return fit(*(at(.62 * j + .055 * k, (.5 + .06 * k) * ring(r, .05, 1050 + 40 * k, METAL, .01, 3)) for j in range(3) for k in range(7)), *(at(.62 * j, .16 * squeal(r, 420, .3)) for j in range(3)), *(at(2.05 + .5 * k, tick(r, k, .8)) for k in range(7)))      # three turns of the key, and it goes
+def hummed(r, i):
+    """Timmy's five notes, hummed by small germs who only half know it, to somebody asleep."""
+    out = np.zeros(1); r2 = r
+    for who, (size, down, loud) in enumerate(((.7, 0, 1), (.8, 0, .7), (.95, 12, .8))):
+        t0 = .05 + .03 * who; x = np.zeros(1)
+        for m, d in ((60, .5), (65, .5), (67, 1.1), (72, .5), (69, 1.5)): f = 440 * 2 ** ((m - down - 69) / 12) * (1 + r2.normal(0, .004)); x = fit(x, at(t0, voice(r2, [('m', 'm', f * .97, f, d)], size, .06, .05))); t0 += d + .03 + r2.uniform(0, .02)
+        out = fit(out, loud * x)
+    return cut(out + .8 * reverb(np.stack([out] * 2), 'hall').mean(0), 90, 4200)
+def hooter(r, d=1.6, f=147): t = T(d); return wave(np.full(len(t), f) * (1 + .003 * np.sin(TAU * 4 * t)), (1, .7, .55, .35, .25, .12)) * np.minimum(1, t / .12) * np.minimum(1, (d - t) / .35)      # a tug, asking to be let past
+
 def arp(inst, ns, gap, l=.4, v=.7, t=0): return [(t + k * gap, n, l, v) for k, n in enumerate(ns)]
 def built(r, i): return fit(play('celesta', arp('', (72, 77, 81, 84, 89), .07), 1.5), .7 * play('harp', arp('', (53, 60, 65, 69), .035, 1), 1.6), .5 * play('horn', [(.14, n, .6, .55) for n in (60, 65, 69)], 1.2), .3 * play('glock', [(.35, 89 + (0, 4, 7)[i], .6, .5)], 1.4))
 def grumpy(r, i): return fit(play('timpani', [(k * .055, 38, .06, .35 + .05 * k) for k in range(10)] + [(.56, 38, .5, .95)], 1.7), .8 * play('trombone', [(.56, 38, .55, .85), (.56, 45, .55, .8), (.56, 51, .55, .75)], 1.6), .6 * play('strings', [(0, 62, .55, .5), (0, 63, .55, .5), (.56, 57, .4, .8)], 1.4))
@@ -203,6 +238,8 @@ EFFECTS = {
     'getup': E(getup, -18, 'fx-gumwood', .15), 'reveal': E(reveal, -18, 'fx-gumwood', .2),
     'wisp': E(wisp, -22, 'fx-canals', .15), 'wisproar': E(wisproar, -17, 'fx-canals', .2), 'faecalis': E(faecalis, -20.5, 'fx-canals'), 'faecalisroar': E(faecalisroar, -16, 'fx-canals', .15), 'rafter': E(rafter, -21, 'fx-canals', .15), 'rafterroar': E(rafterroar, -16.5, 'fx-canals', .2), 'fourthcanal': E(fourthcanal, -19.5, 'fx-canals', .25), 'fourthcanalroar': E(fourthcanalroar, -15, 'fx-canals', .3), 'lodger': E(lodger, -18.5, 'fx-canals', .2), 'lodgerroar': E(lodgerroar, -14, 'fx-canals', .25),
     'ripple': E(ripple, -20, 'fx-canals', .25), 'oar': E(oar, -26, 'fx-canals', .2), 'whistled': E(whistled, -21, 'fx-canals', 0, 1),
+    'screw': E(screw, -21.5, 'fx-bridgeworks'), 'screwroar': E(screwroar, -17, 'fx-bridgeworks', .15), 'overbite': E(overbite, -20, 'fx-bridgeworks'), 'overbiteroar': E(overbiteroar, -15.5, 'fx-bridgeworks', .15), 'elastic': E(elastic, -21, 'fx-bridgeworks'), 'elasticroar': E(elasticroar, -17, 'fx-bridgeworks', .15), 'dentures': E(dentures, -20, 'fx-bridgeworks'), 'denturesroar': E(denturesroar, -15.5, 'fx-bridgeworks', .15), 'bruxa': E(bruxa, -19, 'fx-bridgeworks', .2), 'bruxaroar': E(bruxaroar, -14.5, 'fx-bridgeworks', .25),
+    'rattle': E(rattle, -21, 'fx-bridgeworks'), 'knocked': E(knocked, -19, 'fx-bridgeworks', .15), 'stretch': E(stretch, -22, 'fx-bridgeworks'), 'gnash': E(gnash, -20, 'fx-bridgeworks'), 'cablecar': E(cablecar, -19, 'fx-bridgeworks', .25, 1), 'wound': E(wound, -26, 'fx-bridgeworks', .1, 1), 'hummed': E(hummed, -21, 'fx-bridgeworks', .1, 1),
 }
 def effect(name, i):
     f, lufs = EFFECTS[name][:2]; x = cut(f(rng('fx', name, i), i), 28, 15000)
@@ -236,6 +273,20 @@ def canals(d=24, foul=True):
     for k in range(3): b = fit(.35 * squeal(r, 228, .2), at(.2, slosh(r, .55, 300, 1200))) * (.4, .55, .4)[k]; a = int((6.2 + 1.9 * k) * SR); row[a:a + len(b)] += b
     for a, k in ((15.0, 1), (17.6, .8)): b = ring(r, 4, 392, ((.5, .5, 1.5), (1, 1, 1), (1.19, .6, .8), (2.01, .5, .5), (2.7, .25, .3)), .9) * .16 * k; k0 = int(a * SR); toll[k0:k0 + len(b)] += b[:max(0, n - k0)]
     return loop((.6 if foul else .3) * cut(w, 70, 240) * (.6 + .4 * wander(r, n, 3)) * 1.4 + .5 * far(laps, .7, 'canals') + .6 * far(scatter(r, n, 34 if foul else 60, plip), .9, 'canals') + .55 * cut(far(row, 1.4, 'canals'), 200, 2600) + .7 * cut(far(toll, 1.6, 'hall'), 150, 2400), d)
+def wharf(d=26, sore=True):
+    """Water under planks, a rail that ticks as it cools, a tug a long way off, and gulls. While it's sore there are fewer gulls, and somebody is always hammering."""
+    r = rng('air', 'bridgeworks'); n = int((d + 2) * SR); w = r.normal(0, 1, n); rail, tug, birds_, work = (np.zeros(n) for _ in range(4))
+    def put(to, a, x): k = int(a * SR); to[k:k + len(x)] += x[:max(0, n - k)]
+    def slap(): return fit(slosh(r, r.uniform(.3, .7), 260, 1300), at(.05, .3 * thud(r, 190, 120, .1, .03, .1))) * r.uniform(.25, .9)
+    def mew(f, l): t = T(l); return wave(f * (1 + .34 * np.sin(math.pi * np.minimum(1, t / l) ** .7)), (1, .7, .5, .3, .15)) * np.sin(np.linspace(0, math.pi, len(t))) ** .6 * (.8 + .2 * np.sin(TAU * 31 * t))
+    for a in (3.1, 9.4, 9.62, 16.8, 22.3): put(rail, a, ring(r, .5, r.uniform(1500, 2100), METAL, .06) * r.uniform(.25, .6))
+    put(tug, 12.2, hooter(r)); put(tug, 14.1, .7 * hooter(r, .8))
+    for a, many, k in ((5.6, 3, .7), (19.7, 2, .45)) if sore else ((2.3, 3, .6), (7.4, 4, .8), (17.2, 2, .4), (20.6, 5, .7)):
+        for j in range(many): put(birds_, a + .42 * j + r.uniform(0, .05), k * .85 ** j * mew(r.uniform(820, 960), r.uniform(.26, .4)))
+    if sore:
+        for a in (.8, 7.2, 14.9, 23.6):
+            for j in range(4): put(work, a + .56 * j, fit(ring(r, .5, 940, METAL, .07, 2), .5 * thud(r, 160, 70, .16, .04, .5)) * (.8, 1, .9, 1)[j])
+    return loop((.55 if sore else .34) * cut(w, 70, 260) * (.6 + .4 * wander(r, n, 3)) * 1.4 + .5 * far(scatter(r, n, 34, slap), .7, 'bridgeworks') + .22 * far(rail, .9, 'bridgeworks') + .3 * cut(far(tug, 1.6, 'hall'), 90, 1100) + .16 * cut(far(birds_, 1.3, 'hall'), 500, 4200) + .3 * cut(far(work, 1.5, 'bridgeworks'), 200, 3000), d)
 def practice(d=20):
     r = rng('air', 'practice'); n = int((d + 2) * SR); x = .5 * cut(r.normal(0, 1, n), 60, 260) * 2.4 + .1 * cut(r.normal(0, 1, n), 800, 3000) * wander(r, n, 4); tick = np.zeros(n)
     for k in range(int(d + 2)):
@@ -278,7 +329,7 @@ def crickets(d=18):
             at += every * r.uniform(.96, 1.05)
         out += on * sing * loud
     return loop(far(out, .5), d)
-AIRS = {'air-gumwood': (gumwood, 22, -37), 'air-enamel': (heights, 24, -37), 'air-enamel3': (lambda d: heights(d, False), 24, -38), 'air-canals': (canals, 24, -37), 'air-canals3': (lambda d: canals(d, False), 24, -38), 'air-practice': (practice, 20, -41), 'air-rain': (rain, 21, -36), 'air-wind': (wind, 24, -37), 'air-birds': (birds, 29, -41), 'air-crickets': (crickets, 18, -46)}
+AIRS = {'air-gumwood': (gumwood, 22, -37), 'air-enamel': (heights, 24, -37), 'air-enamel3': (lambda d: heights(d, False), 24, -38), 'air-canals': (canals, 24, -37), 'air-canals3': (lambda d: canals(d, False), 24, -38), 'air-bridgeworks': (wharf, 26, -37), 'air-bridgeworks3': (lambda d: wharf(d, False), 26, -38), 'air-practice': (practice, 20, -41), 'air-rain': (rain, 21, -36), 'air-wind': (wind, 24, -37), 'air-birds': (birds, 29, -41), 'air-crickets': (crickets, 18, -46)}
 
 GAP, CLICK = .09, .05      # silence between effects; where the first file's click is, which tells the player what the browser's decoder adds
 def pack(name):
@@ -292,4 +343,4 @@ def pack(name):
         if p == name: [add(k, echo, effect(k, i)) for i in range(n)]
     return np.concatenate(parts), cues, round(CLICK + float(np.argmax(np.abs(click) > .25)) / SR, 5)
 def airs(name): f, d, lufs = AIRS[name]; x = f(d); x = x * 10 ** ((lufs - loud(x)) / 20); return np.concatenate([x[-int(.3 * SR):], x, x[:int(.3 * SR)]]), {'at': .3, 'seconds': d}
-PACKS = ('fx', 'fx-gumwood', 'fx-enamel', 'fx-canals')
+PACKS = ('fx', 'fx-gumwood', 'fx-enamel', 'fx-canals', 'fx-bridgeworks')
