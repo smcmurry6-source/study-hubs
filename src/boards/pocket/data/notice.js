@@ -90,6 +90,17 @@ module.exports = {
     { id: 'bulbs', name: 'Bulbs, under the ground', at: [44, -34, 1], says: ['They’re asleep. They’ve got a plan for later.', 'There’s a blue thread from each one to the next, so none of them has to wake up first.', ['One’s been planted very shallow, with a very small hand.', 'fern2']] },
   ],
   echo: [
-    { id: 'mast', name: 'The mast', at: [16, 118, .8], says: ['a', 'b'] },
+    { id: 'dark', name: 'The dark, at the very back', at: [36, 66, .25], says: ['Say “hello” and it says “hello.” Now and then it says it first.', 'It’s the shape of the cave, everyone says. They say it fast, and keep walking.', 'It’s a very old echo, they’ll tell you. It’s only tired of waiting to be asked.', ['It says “good night” in a big voice, and then in a very small one. There’s nobody there.', 'quill2']] },
+    { id: 'note', name: 'A small tidy note', at: [-9, 24, 1], needs: 'quill1', says: ['“Dark tonight. S. held the lamp.” A.L. It’s a wobbly S. It was a big lamp.', '“We said good night to the back of the cave, in case it’s lonely.” A.L.', ['“I can’t come tomorrow. I’m sorry. It wasn’t you.” It’s pinned very low down. He must have knelt to do it.', 'quill3']] },
+    { id: 'mast', name: 'The mast', at: [16, 118, .8], says: ['It’s for the late show. Every bat for miles comes in on it.', 'The light on top means ON AIR. It’s always on. So are the bats.'] },
+    { id: 'horn', name: 'A big brass horn', at: [-16, 60, .8], says: ['Put your ear to it, and you can hear somebody else putting their ear to it.', 'It’s for playing very old songs to very new bats.'] },
+    { id: 'rose', name: 'A round window', at: [-124, 62, .8], says: ['It’s a molar, in colored glass. It took a hundred years, and it’s in upside down. Nobody’s said.', 'There’s a candle behind it, for anyone who’s coming the long way.'] },
+    { id: 'organ', name: 'The organ', at: [146, 58, .8], says: ['The pipes are all root canals. You can hear which one’s had work done.', 'The stool’s been wound right up, for somebody small.', ['There’s one sheet of music on it. Five notes. It’s been left upside down.', 'quill2']] },
+    { id: 'sign', name: 'A signpost', at: [-88, 22, 1], says: ['It says MIND THE BATS. A bat’s hanging off it, minding.', 'On the back it says MIND YOUR HEAD. That’s for on the way out.'] },
+    { id: 'family', name: 'Somebody asleep, upside down', at: [-34, -36, 1], says: ['Three bats, and one quilt. It’s on the floor. It’s always on the floor.', 'They’ve hung their picture the right way up. For them.'] },
+    { id: 'film', name: 'A tooth, in the rock', at: [18, -37, 1], says: ['It’s an x-ray of somebody’s molar. It’s a good one. There’s nothing wrong with it at all.', 'They’re all through the wall down here. Some people leave initials. Some people leave these.'] },
+    { id: 'crystal', name: 'A blue crystal', at: [138, 14, 1], says: ['It gets a bit brighter when somebody knows something.', 'It goes ping when you’re right. It goes ping when you’re wrong, too, but it’s sorry about it.'] },
+    { id: 'rail', name: 'A rail made of ribs', at: [108, 12, 1], says: ['It’s a whale, say the experts. It’s Grandad, say the bats, and he’d have loved this.', 'Run a stick along it and it plays a tune. Somebody has, a lot. The low end’s worn smooth.'] },
+    { id: 'films', name: 'X-rays, pegged out to dry', at: [-72, 92, .8], needs: 'quill2', says: ['One of them’s got a ghost on it. The ghost’s wearing headphones.', 'They bring them in when it rains. It’s a cave. They haven’t had to yet.'] },
   ],
 };

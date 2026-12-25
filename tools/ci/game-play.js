@@ -595,6 +595,7 @@ const NEXT = {
   canals: { name: /The Canals/, tonight: /Wisps on the water[\s\S]*Hidden canal[\s\S]*ripples/, first: /Captain Juno[\s\S]*not a patient/, spots: ['hump', 'signs', 'poles', 'belltower', 'washing'], map: [true, 1], end: 'fourthcanal', better: /gone quiet/i, after: /hear the engine/, second: /Behind the wall/ },
   bridgeworks: { name: /The Bridgeworks/, tonight: /loose at the Bridgeworks[\s\S]*Cable car[\s\S]*other side of the path/, first: /Gus[\s\S]*not tired/, spots: ['pontic', 'clock', 'hook', 'tires', 'braces', 'gauge'], map: [false, 0], car: true, end: 'dentures', better: /jaw’s had a rest/i, after: /It isn’t the clocks/, second: /along the towers/ },
   papilla: { name: /Papilla Meadows/, tonight: /White coats[\s\S]*The mushroom[\s\S]*every third turn/, first: /Fern[\s\S]*didn’t plant it/, spots: ['hum', 'bench', 'pond', 'washing', 'stairs', 'sign'], map: [false, 0], end: 'crater', better: /weeding done/i, after: /The white is thrush/, second: /through the houses/i },
+  echo: { name: /Echo Caverns/, tonight: /Dark tonight[\s\S]*The dark[\s\S]*right answer in a row/, first: /Professor Quill[\s\S]*I’ve seen this one/, spots: ['mast', 'horn', 'rose', 'organ', 'sign', 'dark', 'rail'], map: [false, 0], end: 'nerve', better: /ache gone/i, after: /Your teeth are fine/, second: /Between the churches/ },
 };
 async function region(browser, { width, height, still, dark }, E = 'enamel') {
   const O = NEXT[E], done = Object.keys(NEXT).slice(0, Object.keys(NEXT).indexOf(E));

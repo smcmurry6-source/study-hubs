@@ -17,6 +17,9 @@ const PALS = {
   candida: ['Can you hold my coat? No. Actually, can I hold it? You can hold a sleeve.', 'I shed. I’m sorry about your shoulder. It’s very soft now, though.', 'I grew back today and nobody minded. That’s a new one for me.', 'You can have the coat tonight. I’ll grow another. You looked cold.'],
   fever: ['Zzz. I’m listening. Zzz. Go on.', 'I’m a night light, mostly. People only ever meet me on a bad day.', 'When you’re low, I wake up. I can’t help it. I’m told it’s called caring.', 'I dreamed you were all right. Then I woke up, and I checked.'],
   lacework: ['You’ve a loose thread. I’m not saying anything. I’m looking at it.', 'I made a scarf for the campfire. It didn’t go well. It went quickly.', 'This one’s for you. It’s got six holes. I didn’t know how many you’d need.', 'I used to make webs so things would stay. You just stay.'],
+  echo: ['It’s warm. It’s warm. Sorry. Habit.', 'You go first. No, really. I’ve always wanted to see what I’d say.', 'I told you their next move before they knew it. That’s the only thing I’ve ever said first.', 'I said something today and nobody’d said it before me. It was “stay.”'],
+  crack: ['I’m not broken. I’m two people being very close.', 'If I come apart in the night, just put me back by the feet.', 'When one falls down, I throw a bit of me at the next one. I’ve plenty. You’d be surprised.', 'You can see the light through me, from this side. I used to mind that.'],
+  bats: ['There’s nine of us on your hat. Ten. Hold still. Nine.', 'We heard that one coming, so we got in the way. It’s what ears are for.', 'We all sleep in one sock. It’s somebody’s sock. We’re very grateful.', 'We’ve called you something in bat. You can’t hear it. It’s nice, though.'],
 };
 const EVERYONE = ['It’s warm here. Can we stay a minute?', 'Thanks for bringing me along.', 'I can see a long way from up there.', 'Same time tomorrow?'];
 module.exports = { PALS, EVERYONE };

@@ -424,6 +424,24 @@
   ["germ", "beat:shaggy", "You’re the one who gave him the bath! He smells of soap. We keep not recognizing him."],
   ["letter", "old:beat:crater", "You sat with me until I stopped. I am a pond now. A frog has moved in, and I am trying not to be proud."],
   ["radio", "fern3", "A listener asks what that humming is, out past the meadow. It’s the wind, says everyone. I held up a finger. There was no wind."],
+  ["quill", "quill1", "My sinus has cleared. I said so on air. Somebody rang in and wept. It may have been a wrong number."],
+  ["quill", "quill2", "I bite on pencils with the other side now. The crown’s for special occasions. Toast."],
+  ["quill", "quill3", "I keep that last note of theirs in my head. I’d like to be wrong about it. I’m out of practice."],
+  ["quill", "old:quill3", "Theory fourteen. A.L. is A Lantern, and S. is Somebody’s. I can feel I’m getting close."],
+  ["quill", "did:optician:polish", "You’ve been to my optician! Eight eyes, and not one of them can find her keys."],
+  ["quill", "wrap:echo", "“Come,” says that wrapper. Come WHERE? It’s the best first line I’ve read in years."],
+  ["quill", "gus3 quill2", "Gus has moved on to a fork, for your clock. I did say he would. He’s stopped speaking to me until spoons."],
+  ["rosa", "did:hopeful6:tip", "That résumé’s back, twice. It says everything on it twice. I’ve filed it twice."],
+  ["pip", "quill2", "Rosa’s other bowl comes back CLEAN. I asked if it was a dog. She said dogs don’t dry up after."],
+  ["nell", "quill3", "I heard about that note. People do come back, you know. I’ve a whole train of them, most nights."],
+  ["fern", "quill2", "Quill rang me at three to ask if I’d hummed something. I said it wasn’t me. I was up, though."],
+  ["juno", "quill3", "Quill did a whole show with a numb lip. I understood it better than usual."],
+  ["germ", "beat:wisdom", "You’re the one who got the old man up! He’s in four places now, and he’s asleep in all of them."],
+  ["germ", "did:jigsaw:tip", "You found where the bone goes! That was MY bone. No, keep it. He looks so happy."],
+  ["germ", "did:box6:bargain", "You shook the box! It’s telling everyone it had a sock in it. It’s never been so proud."],
+  ["letter", "old:beat:wisdom", "I have thought of the end of that riddle. Come by when you have an afternoon. Bring a cushion. Yours, lying down."],
+  ["letter", "old:beat:nerve", "Nobody has touched me in a week, and I am so calm. You may visit. Do not touch anything."],
+  ["radio", "quill3", "We’ll close tonight with something I can’t explain. Five notes, from a long way out. If they’re yours, ring in. If you’re small, somebody will hold the telephone."],
   ["rosa", "away", "There you are. Your mug’s on its hook. I turned it so the handle faces you."],
   ["marlo", "told1 away", "“Timmy, back soon.” I wrote that every morning. This morning I got to cross it out."],
   ["floss", "away", "Floss has been sleeping on your coat. There is some coat left."],
@@ -441,6 +459,8 @@
    ["Clockmaker rested", "Gus was seen before nine, awake, on purpose. He set the harbor clock right and told it a joke. It’s still running.", "won gus3 at:bridgeworks"],
    ["Meadow in flower", "Timmy walked back through Papilla Meadows last night and had to be asked not to step on it. He went round. It took an hour.", "won at:papilla"],
    ["Beast found to be mostly mud", "The terror of the meadow has had a bath. Neighbors who ran from him for years have started to run back.", "won fern3 at:papilla"],
+   ["Lights on in Echo Caverns", "Every window in the place was lit when Timmy came up last night. The bats have asked if it could be turned down a little.", "won at:echo"],
+   ["Oldest resident gets up", "Old Wisdom has moved for the first time since anyone started counting. He has moved to four new places, and is lying down in all of them.", "won quill3 at:echo"],
    ["Quiet night, thanks to someone", "Nothing was heard from below after midnight except, some say, sweeping. The practice had no comment. It had tea.", "won"],
    ["Gums “feeling much more like gums”", "A patient spoke to this paper on the way home. We asked for more detail. They smiled, which we suppose is the detail.", "won"],
    ["Second time does it", "The same pocket, the same Timmy, a different morning. Asked for the secret, he held up his lunchbox.", "won again"],
@@ -504,6 +524,8 @@
    ["PLANTS cheered up. Ask for Theo.", "staff:theo"],
    ["CRAB CRATES. We are out. Someone on the harbor road is decorating.", "decor"],
    ["PICNICS. Gumwood, by the flowers. Bring something small.", "flowers:3"],
+   ["EARS, large, will listen to anything. Ask at any bat.", "quill1"],
+   ["LOST: the end of a riddle. Began it in about 1911. O. Wisdom, lying down.", "quill3"],
    ["LARGE ROCK seeks somewhere quiet to sit still. Has references.", "beat:calculus"],
    ["MITTEN, blue, one. The other one is with its owner, who is tall.", "did:yeti:rest"],
    ["WANTED: miners. No, sorry. WANTED: whoever has been doing it.", "dot2"],
@@ -1383,6 +1405,36 @@
   ],
   "echo": [
    {
+    "id": "dark",
+    "name": "The dark, at the very back",
+    "at": [
+     36,
+     66,
+     0.25
+    ],
+    "says": [
+     "Say “hello” and it says “hello.” Now and then it says it first.",
+     "It’s the shape of the cave, everyone says. They say it fast, and keep walking.",
+     "It’s a very old echo, they’ll tell you. It’s only tired of waiting to be asked.",
+     ["It says “good night” in a big voice, and then in a very small one. There’s nobody there.", "quill2"]
+    ]
+   },
+   {
+    "id": "note",
+    "name": "A small tidy note",
+    "at": [
+     -9,
+     24,
+     1
+    ],
+    "needs": "quill1",
+    "says": [
+     "“Dark tonight. S. held the lamp.” A.L. It’s a wobbly S. It was a big lamp.",
+     "“We said good night to the back of the cave, in case it’s lonely.” A.L.",
+     ["“I can’t come tomorrow. I’m sorry. It wasn’t you.” It’s pinned very low down. He must have knelt to do it.", "quill3"]
+    ]
+   },
+   {
     "id": "mast",
     "name": "The mast",
     "at": [
@@ -1390,7 +1442,102 @@
      118,
      0.8
     ],
-    "says": ["a", "b"]
+    "says": ["It’s for the late show. Every bat for miles comes in on it.", "The light on top means ON AIR. It’s always on. So are the bats."]
+   },
+   {
+    "id": "horn",
+    "name": "A big brass horn",
+    "at": [
+     -16,
+     60,
+     0.8
+    ],
+    "says": ["Put your ear to it, and you can hear somebody else putting their ear to it.", "It’s for playing very old songs to very new bats."]
+   },
+   {
+    "id": "rose",
+    "name": "A round window",
+    "at": [
+     -124,
+     62,
+     0.8
+    ],
+    "says": ["It’s a molar, in colored glass. It took a hundred years, and it’s in upside down. Nobody’s said.", "There’s a candle behind it, for anyone who’s coming the long way."]
+   },
+   {
+    "id": "organ",
+    "name": "The organ",
+    "at": [
+     146,
+     58,
+     0.8
+    ],
+    "says": [
+     "The pipes are all root canals. You can hear which one’s had work done.",
+     "The stool’s been wound right up, for somebody small.",
+     ["There’s one sheet of music on it. Five notes. It’s been left upside down.", "quill2"]
+    ]
+   },
+   {
+    "id": "sign",
+    "name": "A signpost",
+    "at": [
+     -88,
+     22,
+     1
+    ],
+    "says": ["It says MIND THE BATS. A bat’s hanging off it, minding.", "On the back it says MIND YOUR HEAD. That’s for on the way out."]
+   },
+   {
+    "id": "family",
+    "name": "Somebody asleep, upside down",
+    "at": [
+     -34,
+     -36,
+     1
+    ],
+    "says": ["Three bats, and one quilt. It’s on the floor. It’s always on the floor.", "They’ve hung their picture the right way up. For them."]
+   },
+   {
+    "id": "film",
+    "name": "A tooth, in the rock",
+    "at": [
+     18,
+     -37,
+     1
+    ],
+    "says": ["It’s an x-ray of somebody’s molar. It’s a good one. There’s nothing wrong with it at all.", "They’re all through the wall down here. Some people leave initials. Some people leave these."]
+   },
+   {
+    "id": "crystal",
+    "name": "A blue crystal",
+    "at": [
+     138,
+     14,
+     1
+    ],
+    "says": ["It gets a bit brighter when somebody knows something.", "It goes ping when you’re right. It goes ping when you’re wrong, too, but it’s sorry about it."]
+   },
+   {
+    "id": "rail",
+    "name": "A rail made of ribs",
+    "at": [
+     108,
+     12,
+     1
+    ],
+    "says": ["It’s a whale, say the experts. It’s Grandad, say the bats, and he’d have loved this.", "Run a stick along it and it plays a tune. Somebody has, a lot. The low end’s worn smooth."]
+   },
+   {
+    "id": "films",
+    "name": "X-rays, pegged out to dry",
+    "at": [
+     -72,
+     92,
+     0.8
+    ],
+    "needs": "quill2",
+    "says": ["One of them’s got a ghost on it. The ghost’s wearing headphones.", "They bring them in when it rains. It’s a cave. They haven’t had to yet."]
    }
   ]
  }

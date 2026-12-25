@@ -244,7 +244,7 @@ const STORY = {
       [Q, 'glad', 'I KNEW it.', 'funny'],
       [YOU, 'calm', 'It’s your headphones. We’ll take them off and do another.'],
     ], after: [
-      [YOU, 'calm', 'Your teeth are fine. It’s the sinus, just above them. It caught your cold. Rest, and rinse your nose with salt water. If it isn’t better in ten days, see your doctor.'],
+      [YOU, 'calm', 'Your teeth are fine. It’s your cold, in the sinus above them. Rinse it with salt water. Still sore in ten days? See your doctor.'],
       [Q, 'lost', 'So the teeth didn’t do it.', 'funny'],
       [YOU, 'calm', 'They were only standing nearby.'],
       [Q, 'short', 'It’s ALWAYS the one standing nearby.', 'funny'],

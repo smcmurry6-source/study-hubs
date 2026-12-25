@@ -69,7 +69,7 @@ const GERMS = {
     moves: [m('flit', 'Flit', 1, 5), m('swarm', 'Swarm', 2, 5), m('swoop', 'Swoop', 2, 4)] },
   nerve: { name: 'The Nerve', region: 'echo', role: 'tough', hp: 78, tartar: 0, n: 4, habit: 'Every third turn it glows. Each instrument that touches it then shocks you for 4.', hello: 'I’m fine. I’m FINE. Who touched that?',
     moves: [m('coil', 'Coil', 7), m('arc', 'Arc', 4, 2), m('surge', 'Surge', 13)] },
-  wisdom: { name: 'Old Wisdom', region: 'echo', role: 'boss', hp: 172, tartar: 6, n: 4, habit: 'Comes out in four pieces. One hit can’t go past the piece it’s on.', hello: 'You’re very young. Everyone is. Sit. This is a long one.', extra: m('riddle', 'A long riddle', 10, 2, { tartar: 5 }),
+  wisdom: { name: 'Old Wisdom', region: 'echo', role: 'boss', hp: 172, tartar: 6, n: 4, habit: 'Comes out in four pieces. One hit can’t go past the piece it’s on.', hello: 'You’re young. Everyone is. Sit. It’s a long one.', extra: m('riddle', 'A long riddle', 10, 2, { tartar: 5 }),
     moves: [m('yawn', 'Yawn', 6), m('roll', 'Roll over', 5, 2), m('press', 'Press', 14)] },
   /* ---- The Red Line ---- */
   platelets: { name: 'Platelets', region: 'redline', role: 'small', hp: 42, tartar: 4, n: 2, habit: 'Piles up a wall, 2 thicker each turn.', help: { text: 'Start each fight with Block {n}.', n: [5, 6, 8, 11] },
