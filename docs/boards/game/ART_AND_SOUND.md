@@ -34,7 +34,7 @@ generators and no bought art. Lanterns, the headlamp and hits really light the s
 | Where the boss is fought | the raft and its pool | `raft.glsl`, `world/gumwood.js` |
 | Five people to meet | picker, fairy, a hopeful germ, a locked box, two papillae | `props.glsl`, `PROPS` in `world/burrow.js`, words in `data/scenes.js` (another region's: `regions/<id>-scenes.js`) |
 | Its person and their three nights | Marlo, 8 faces | `cast.glsl`, `data/story.js` |
-| How its story ends | a film of under a minute, once: the raft, the chair, Rosa's desk, the lighthouse | `world/ending.js` |
+| How its story ends | a film of under a minute, once: the raft, the chair, Rosa's desk, the lighthouse | Gumwood's `world/ending.js`, every other region's `world/<id>-film.js` (DP-15) |
 | How it heals | 3 levels, front to back, with flags, lamps, people out walking and a flower where each sore place was | `world/gumwood.js`, ramps in `HEALED` |
 | Its map picture | one tall drawing behind the path | `village.glsl` (`mappic`) |
 
@@ -67,9 +67,9 @@ closed is told the next time it opens. Real disease is never the joke.
 - **Words first.** The third night's `after` in `data/story.js` stays the story, and the film takes its lines from there (`said()`), so nothing is written twice and the talk can stand in when the pictures don't come. Lines of its own are for who isn't in the talk: the
   germs, Rosa. At most 110 words and 60 seconds, with time to read each (`game-story.test.js` counts). Every scene starts with an `alt`, for whoever hears it.
 - **Four places is enough:** what the germs do now, the patient's last visit, one thing at the practice that belongs to the larger story ([OUTLINE.md](OUTLINE.md) says which, a region), and a last picture with no words.
-- **One entry in `world/ending.js`,** whose top says what each part is: the beats, what each scene sounds like, which sheets it's drawn from, and a picture of the seconds since the beat began. Nothing is remembered from one picture to the next, so any moment
+- **One file, `world/<id>-film.js`,** hung on the region's place in `regions/<id>.js` (`PLACES.<id>.film`, since DP-15: it comes with the region and counts toward its 24 KB). `world/ending.js` has Gumwood's and the tools they share, and its top says what each part is: the beats, what each scene sounds like, which sheets it's drawn from, and a picture of the seconds since the beat began. Nothing is remembered from one picture to the next, so any moment
   can be looked at alone, and `still` says which second stands for the beat when motion is off. `w.land('<region>')` is the region, to `reset()`, make `well()` and `draw()`, `street()` is the harbor's street, `w.practice(0, { folk, cat })` the practice with only the people you name and its front desk clear, `look(x, y, z)` turns a place there into the camera's.
-- **It comes on by itself:** once the region is in there, `main.js` plays it after the third night and the almanac's Stories page has a button for it. Nothing to add for either.
+- **It comes on by itself:** once the region has a film and no `tune`, `main.js` plays it after the third night and the almanac's Stories page has a button for it. Nothing to add for either.
 - **Look at it moving.** `look.js <dir> ending --size phone,small,side,laptop`, then `--moments 12 --beats 9,11 --size scene` for anything that jumps, falls or is handed over, and once in each season (`--only spring`): the practice puts things on its counters.
   A phone sees a third of what a laptop does, so give `who` for whoever has to stay in view. What looking caught in Papilla Meadows': Old Shaggy in front of the bench the scene is about, a bath that left him as brown as before, a glasshouse with no bench because the squares had run out, a hand that came up in front of the table, and a cat bleached white by its own window. Listening by numbers caught one more: a hum that ended 15 dB over where it began. In Bridgeworks': a tiny S that read as a C, A.L. hanging off the edge of its own note, a bag in front of the bowls that go in it, and Gus's coat ending in mid-air on a phone. In the Canals': half the crew behind a mooring pole and out of the picture, a tiny S that read as a comma, and Timmy cut off at the eyes. In Enamel Heights': a lamp nobody could see for its own light, footprints lost in white snow, and passersby walking through a night that was meant to be empty. In Gumwood's: the raft behind the grass, Timmy in front of Rosa, a bowl drawn over the spring flowers, a raft that hardly moved.
 - **For Sam:** `node tools/pocket/sounds.mjs`, then `node tools/pocket/reel.js <out.mp4> --region <region>`, about three minutes. It has its sound, and doesn't stutter however slow the machine is.
@@ -109,6 +109,8 @@ and the weight, of its pictures and of its script.
 3. **Its story, what there is to notice, headlines and callbacks** go in `data/`, which is in `more.js` or `talk.json`.
 4. **Its sheet:** a function in `tools/pocket/bake/pack.py` and a line in its `REGIONS`, which writes `regions/<id>.json`. `engine.js` gives it Gumwood's slot in graphics memory (`PLACE`), so the last region is let go.
 5. **To look at:** `look.js ... --region <id>` and `game-play.js --only region`. The tests load every script in `regions/` by themselves; `game-data.test.js`'s "a region that's built is whole" says what's missing.
+
+What looking caught in Echo Caverns: pillars cut off flat at the top of a tall phone, the pieces of Old Wisdom hanging in the air after they'd come off, rings that read as a chain, two garlands tied to the same mast, and a dark patch over a candle that smudged whoever stood in front of it.
 
 What looking caught in Papilla Meadows: a mushroom that grew where nobody could see it (behind the ground, then inside Timmy's face), neighbors out for a walk behind the grass, a new function with the same name as Timmy's outfit, and things to tap that were behind his head.
 

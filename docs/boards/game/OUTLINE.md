@@ -24,7 +24,7 @@ open." The waiting-room clock says ten past four. The headlamp on the hook has *
 
 - **Bridgeworks** (Gus; built). Forty years of tidy notes. A.L. made friends with germs too. Gus has now tried a magnet, a hymn and an apology on the stopped clock. There's another clock at his place, left to be mended eleven years ago and never fetched, and he knows the handwriting on the notes from its label. He can't put a name to it, and he winds it anyway: the label says *Runs slow. Good company, though.* The small germs hum to Bruxa, and two people taught them, one of them tiny.
 - **Papilla Meadows** (Fern; built). A bench down there with two seats, one very small, beside a mushroom that A.L. and S. taught five notes. Fern has seen a light in the attic across the street, some nights. She waved at it; it went out, and after a while came on again. Rosa has moved the envelope somewhere drier.
-- **Echo Caverns** (Quill; DP-15). The last note: "I can't come tomorrow. I'm sorry. It wasn't you." Quill picks up a calliope at 3 am, five notes, backward.
+- **Echo Caverns** (Quill; built). The last note: "I can't come tomorrow. I'm sorry. It wasn't you." Quill, who tells everybody how everything ends, says he never comes back, and Timmy shakes his head. The radio picks up a calliope at 3 am, five notes, backward. Rosa's second bowl is back, washed. Quill numbers their theories about who A.L. and S. were, and they're all wrong.
   **Act 2 ends:** the wrappers found so far say *come and see … kept your seat*. The two words missing are the ones that say who.
 
 **Act 3: who has been leaving the candy?**

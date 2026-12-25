@@ -14,6 +14,7 @@ here into pixel sprites that keep their depth, surface direction, material and g
 | Enamel Heights: its five germs; its layers and map picture; Dot; the people to meet there | `mutans.glsl`, `lacto.glsl`, `gremlin.glsl`, `whitespot.glsl`, `cavity.glsl`; `enamel.glsl`; `WHO 1` in `cast.glsl`; `props.glsl` | the same, with `enamel`, which writes `regions/enamel.json` (`REGIONS` in `pack.py`; every later region's does the same) |
 | Bridgeworks: its five germs; its layers and map picture; Gus; the people to meet there | `screw.glsl`, `overbite.glsl`, `elastic.glsl`, `dentures.glsl`, `bruxa.glsl`; `bridgeworks.glsl`; Gus in `cast.glsl`; `props.glsl` | the same, with `bridgeworks`, which writes `regions/bridgeworks.json` |
 | Papilla Meadows: its five germs; its layers, map picture and the mushroom on the field; Fern; the people to meet there | `candida.glsl`, `fever.glsl`, `lacework.glsl`, `crater.glsl`, `shaggy.glsl`; `papilla.glsl`; Fern in `cast.glsl`; `props.glsl` | the same, with `papilla`, which writes `regions/papilla.json` |
+| Echo Caverns: its five germs; its layers and map picture; Professor Quill; the people to meet there | `echo.glsl`, `crack.glsl`, `bats.glsl`, `nerve.glsl`, `wisdom.glsl`; `caverns.glsl`; Quill in `cast.glsl`; `props.glsl` | the same, with `echo`, which writes `regions/echo.json` |
 | Gumwood's layers; the first two rooms and the people in them | `env.glsl`; `clinic.glsl` | the same, with `burrow` or `clinic` |
 | The other rooms, each at three levels, the plot a room would stand on, and the wreck's layers | `rooms.glsl` (`P[0]` is the level), jobs in `t3.js` | the same, with `rooms`, or `clinic` for the plot |
 | Which squares of a room are free to put things on | nothing by hand: any change to a room's model | `node grid.js` (`--again` keeps its renders, `--show` prints the squares), which writes `world/free.js` |
@@ -35,6 +36,7 @@ name it writes `src/boards/pocket/world/atlas.js`. `icons.py` writes `hubs/board
 **A sheet is two pictures.** `<sheet>.webp` keeps material, shade and glow exactly, a pixel each. `<sheet>-shape.webp` has surface direction x and y and depth side by side, in
 gray, at half the size and squeezed like a photo: the light falls the same to the eye, and a sheet weighs about half. That is why `pack.py` puts every sprite on an even
 pixel with two between them and carries its shape on past its edge. Don't squeeze the first picture: its numbers are names of colors.
+A sprite's `dx` in `pack.py` says how far right of its own middle it's drawn, for what's longer behind than in front (Old Wisdom).
 
 **To see it in the game:** `node tools/pocket/look.js` ([the recipe for a region](../../../docs/boards/game/ART_AND_SOUND.md)).
 
