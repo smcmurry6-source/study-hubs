@@ -4,13 +4,15 @@
    it is to begin with. Real disease is never the joke, and neither is trying to quit. Under 110 words a scene, so nobody is
    ever more than 45 seconds from a question (tools/ci/game-data.test.js counts). */
 'use strict';
-const PATIENTS = require('./patients.js'), M = 'marlo', D = 'dot', J = 'juno', YOU = 'you';
+const PATIENTS = require('./patients.js'), M = 'marlo', D = 'dot', J = 'juno', G = 'gus', YOU = 'you';
 /* the frames of `marlo` in tools/pocket/bake/frames.js: [quiet, talking] */
 const FACES = { calm: [0, 1], worried: [2, 3], counting: [4, 1], glad: [5, 1], laughing: [6, 6], away: [7, 7] };
 /* and of `dot`. A region whose teller isn't Marlo has its own (`faces`) */
 const DOT = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 /* and of `captain`, who is Juno */
 const JUNO = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
+/* and of Gus */
+const GUS = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const STORY = {
   gumwood: { ...PATIENTS.gumwood, nights: [
     { before: [
@@ -136,6 +138,50 @@ const STORY = {
       [null, 'calm', 'Timmy says there’s a wall at the very bottom, where no patient could reach. There’s a neat little arrow on it.', 'uneasy'],
       [null, 'lost', 'And two sets of initials: A.L., and a tiny S. The A.L. is like the one in his headlamp.'],
       [null, 'lost', 'Somebody has been down here before him.'],
+    ] },
+  ] },
+  /* somebody who grinds his teeth asleep and never knew: a crown shaken loose and put back, a bridge across an old gap, and a night guard, which takes the wear but doesn't stop the grinding. The notes begin here */
+  bridgeworks: { ...PATIENTS.bridgeworks, faces: GUS, nights: [
+    { before: [
+      [G, 'short', 'I’m not tired. I slept eight hours. Four clocks will tell you.', 'funny'],
+      [YOU, 'calm', 'And how do you feel when you wake up?'],
+      [G, 'sorry', 'Like somebody’s been winding my jaw.', 'sad'],
+      [G, 'pointing', 'And this was in my toast. It’s gold. It isn’t off a clock. I checked them all.'],
+      [YOU, 'calm', 'That’s your crown. Let’s find out what shook it loose.'],
+      [G, 'away', 'I do hear something at night. I thought it was the clocks.', 'uneasy'],
+    ], after: [
+      [YOU, 'calm', 'It isn’t the clocks. You grind your teeth in your sleep. They’re worn flat.'],
+      [G, 'lost', 'All night? With my own teeth? I’d charge somebody for that.', 'funny'],
+      [YOU, 'calm', 'The crown’s all right. It’s clean, and it’s back on.'],
+      [null, 'calm', 'Timmy found a note down there, pinned to a tooth. It’s forty years old, and very tidy.', 'uneasy'],
+      [null, 'lost', '“Third screw along is loose. Good company, though.” It’s signed A.L. There’s a tiny S. beside it.'],
+    ] },
+    { before: [
+      [G, 'glad', 'The crown’s holding. I had toast twice.'],
+      [G, 'pointing', 'There’s a gap behind it, though. I’ve lost peas in there.', 'funny'],
+      [YOU, 'calm', 'We can build a bridge across. It holds on to the tooth at each side.'],
+      [G, 'calm', 'I mended a bridge once. It had a cuckoo.'],
+      [G, 'away', 'I dreamed I was winding something all night, and it wouldn’t stay wound.', 'sad'],
+    ], after: [
+      [YOU, 'calm', 'That’s a temporary one, while the real one’s being made. Go easy on it.'],
+      [G, 'laughing', 'Under construction! At my age!', 'funny'],
+      [null, 'calm', 'Timmy found more notes. There’s one on every tower.'],
+      [null, 'calm', '“Tea with the Elastic. It stayed till four.” “The Dentures let me win.”'],
+      [null, 'lost', 'All A.L., and all with the tiny S. Whoever it was made friends down there too.', 'uneasy'],
+    ] },
+    { before: [
+      [G, 'sorry', 'I stayed up to hear myself do it. I fell asleep and missed it.', 'funny'],
+      [YOU, 'calm', 'Somebody’s grinding away at the very end of the wharf. She isn’t cross. She’s asleep.'],
+      [G, 'calm', 'Then go gently. You never get anywhere by hitting a clock.'],
+      [YOU, 'calm', 'What do you do?'],
+      [G, 'away', 'Hold it still a while. Keep it company. It’s mostly that.', 'sad'],
+    ], after: [
+      [YOU, 'calm', 'Your bridge is in. And this is a night guard. You may still grind, but it’ll wear down instead of you.'],
+      [G, 'glad', 'I slept. I woke up, and I’d SLEPT.'],
+      [null, 'calm', 'Timmy sat with her until she stopped. There was one more note, by her pillow.'],
+      [null, 'lost', '“Sleeps badly. We hum to her, and it helps. A.L.” And the tiny S.', 'uneasy'],
+      [G, 'lost', 'I know that writing. It’s on the label of a clock at my place.'],
+      [G, 'away', 'It came in to be mended eleven years ago. Nobody came back for it. I wind it anyway.', 'sad'],
     ] },
   ] },
 };

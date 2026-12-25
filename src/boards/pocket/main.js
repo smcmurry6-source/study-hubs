@@ -150,6 +150,7 @@ module.exports = function open(root, engine, url) {
   /* whatever the night waits for now. back: it was picked up from the save; came: Timmy has just walked here */
   /* the Canals: a stop with ripples by it has a side canal, and what was in it is in his bag by now (rules/night.js cleared) */
   let passed = {}; function ripples() { if (passed.n === n && passed.stops !== n.stops) { const s = n.path.stops[n.at][n.way], charm = n.side || n.stage === 'charm' && n.offer.length === 1; if (s.side) { page.shout('A side canal!', 'gold'); page.popup(W.timPos(3), charm ? 'There’s a charm in it' : 'There’s $40 in it', 'note'); sound.play('ripple'); } } passed = { n, stops: n.stops }; }
+  /* the Bridgeworks: he came by cable car */ const rode = () => { W.car(); page.shout('Up and over!', 'gold'); sound.play('ripple'); };
   async function stop({ back, came } = {}) {
     if (closed) return; now = null; page.quiet(); ripples(); if (came && n.at === 2 && n.story && !save.has('view:' + R + n.story)) { await postcard(); if (closed) return; } if (n.stage === 'over') return ending(); sound.place(n.stage); if (n.stage === 'fight') return fight(back);
     if (back || came) { setPhase('act'); const who = WHO[n.stage]; if (who) sound.play(n.stage === 'camp' ? 'kettle' : 'door', 0, .9, .3); const there = W.arrive(who ? who() : null); bleeds(); await there; if (closed) return; }
@@ -172,7 +173,7 @@ module.exports = function open(root, engine, url) {
   /* something new in the bag, or on Timmy: he holds it up */
   async function got() { setPhase('act'); $('panel').hidden = true; page.layout(); sound.play('built'); await W.got(); stop(); }
   const STAGE = {
-    path() { now = screens.map(page, n, { sky: more2() ? more2().packing.tonight(n) : n.mood ? MOODS[n.mood].name : '', art: W.map(Math.min(3, save.far(TALE()))), text: lesson('path') || (n.path.stops.flat().some(s => s.kind === 'tough') ? lesson('tough') : ''), onGo: async k => { if (phase !== 'path') return; nights.go(n, k); did(); await off(); stop({ came: true }); },
+    path() { now = screens.map(page, n, { sky: more2() ? more2().packing.tonight(n) : n.mood ? MOODS[n.mood].name : '', art: W.map(Math.min(3, save.far(TALE()))), text: lesson('path') || (n.path.stops.flat().some(s => s.kind === 'tough') ? lesson('tough') : ''), onGo: async k => { if (phase !== 'path') return; const by = n.swapped; nights.go(n, k); did(); await off(); if (n.swapped && !by) rode(); stop({ came: true }); },
       onPolish: n.polish > 0 && n.bag.some(c => !c.up) ? () => { if (phase !== 'path') return; sound.play('tap'); now = null; screens.choose(page, n, { title: 'Polish which one?', line: 'Your hygiene bay does one a night. It stays better until morning.', act: 'Polish it', better: true, back: 'Back to the path', onBack: again, onTake: u => { if (phase !== 'path') return; nights.polish(n, u); did('card'); got(); } }); } : null,
       onTrim: n.trim > 0 && n.at < 0 && n.bag.length > 5 ? () => { if (phase !== 'path') return; sound.play('tap'); now = null; screens.choose(page, n, { title: 'Leave which one at home?', line: 'Theo looks after it till morning. The others turn up more often.', act: 'Leave it with Theo', back: 'Back to the path', onBack: again, onTake: u => { if (phase !== 'path') return; nights.trim(n, u); did('card'); again(); } }); } : null }); },
     pick() {

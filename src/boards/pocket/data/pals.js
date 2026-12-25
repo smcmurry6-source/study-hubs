@@ -11,6 +11,9 @@ const PALS = {
   wisp: ['Is it all right if I sit here? I won’t touch anything. I won’t touch ANYTHING.', 'It isn’t that I’m cross. It’s that everything’s so loud. It’s quieter on your shoulder.', 'If something hits you I’ll zap it. I don’t mean to. It’s more of a sneeze.', 'You held my hand today, and nothing happened. I’ve told everyone nothing happened.'],
   faecalis: ['I’m resting my eyes. It’s a professional sort of resting.', 'People step over me. You stopped. I nearly got up.', 'If you go down, stay down a second. Then get up. Nobody ever expects the getting up.', 'I got up early today. There’s a whole other half to it.'],
   raft: ['There are four of us. We’ve voted, and we like you, three to one. He’ll come round.', 'We’re not lost. We’re between two places we’ve been.', 'We used to all row different ways. Then you came, and we had somewhere to go.', 'He’s come round.'],
+  screw: ['I’ve come loose from everything I ever held up. You’re still here, though.', 'I like a job where somebody checks on you. Even just a quarter turn.', 'If I rattle, it’s not nerves. It’s joy. They sound the same.', 'I’ve been thinking I might stay put. Not tight. Just put.'],
+  overbite: ['Everyone theeth the teeth and thinkth I’m going to bite. I moathtly get cold gumth.', 'I can hold a whole umbrella in here. Athk me when it rainth.', 'When thomething big’th coming, get behind me. There’th plenty of me in front.', 'You thtopped looking at my teeth. You look at my fathe now.'],
+  elastic: ['I used to hold a wire to a tooth. All day. We never spoke.', 'If I seem far away, give me a second. I’ll come back all at once.', 'I’ve been stretched for so long I forgot I had a size. This is it! Look!', 'You can go as far as you like tomorrow. I’ll reach.'],
 };
 const EVERYONE = ['It’s warm here. Can we stay a minute?', 'Thanks for bringing me along.', 'I can see a long way from up there.', 'Same time tomorrow?'];
 module.exports = { PALS, EVERYONE };

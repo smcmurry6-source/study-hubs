@@ -17,6 +17,11 @@ const TRUE = {
   raft: { ref: 'EN-94', text: 'Once the pulp has died, bacteria settle in the canals. A root canal treatment brings their number down and keeps more out.' },
   fourthcanal: { ref: 'EN-68', text: 'Upper first molars often hide a second canal in one root, the mesiobuccal. Scans found it in about two out of three.' },
   lodger: { ref: 'EN-91', text: 'A tooth that still isn’t well after a root canal needn’t be lost. Cleaning the canals again is one of the choices.' },
+  screw: { ref: 'IMP-20', text: 'A crown can be screwed on to an implant, so it can come off again for repairs. The usual trouble is the screw working loose.' },
+  overbite: { ref: 'MAL-7', text: 'Overbite is how far the top front teeth overlap the bottom ones, up and down. Front to back is overjet.' },
+  elastic: { ref: 'OAP-1', text: 'In braces it’s the wire that moves the teeth. Small elastics often tie it to the brackets.' },
+  dentures: { ref: 'RPD-24', text: 'A partial denture is brushed every day, and spends the night in water so it won’t dry out and warp. Never hot water.' },
+  bruxa: { ref: 'CAR-13', text: 'Teeth that rub on teeth wear down. That’s attrition, and it needs no bacteria at all.' },
 };
 /* which region's wrapper has which word, in the order they read (docs/boards/game/OUTLINE.md). Where each one is hidden is ui/notice.js WRAPS */
 const WORDS = [['echo', 'come'], ['papilla', 'and'], ['canals', 'see'], ['redline', 'me'], ['fair', 'I'], ['gumwood', 'kept'], ['enamel', 'your'], ['bridgeworks', 'seat']];
