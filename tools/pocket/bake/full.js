@@ -48,6 +48,12 @@ J.cgarland={...J.garland,name:'cgarland',src:['canals.glsl'],def:'#define GARLAN
 for(let i=0;i<4;i++)J['cvillage'+i]=ca('cvillage'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
 for(const [i,k,w,h,ox,oy,yaw] of[[27,'rowers',140,74,70,60,.25],[28,'hopeful3',96,84,54,72,.3],[29,'box3',112,76,56,60,.3],[30,'troll',124,108,66,94,.3],[31,'swan',124,100,62,84,.35]])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w,h,ox,oy,yaw,pitch:.2,frames:F.quiet};
 for(const [i,k] of[[32,'canA'],[33,'canB']])J[k]={...J.gumA,name:k,def:'#define WHO '+i};
+/* Bridgeworks' own layers (bridgeworks.glsl), and what runs along its cable */
+const br=(name,def,o)=>({...e(name,def,o),src:['bridgeworks.glsl']});
+J.bground=br('bground','GROUND',{w:760,h:200,ox:380,oy:76});J.bfar=br('bfar','FAR',{w:640,h:220,ox:320,oy:200,pitch:.08,near:420,z0:-260,z1:80});J.bceil=br('bceil','CEIL',{w:700,h:158,ox:350,oy:44,pitch:-.12});J.bfore=br('bfore','FORE',{w:760,h:130,ox:380,oy:90,pitch:.1});
+J.bgarland={...J.garland,name:'bgarland',src:['bridgeworks.glsl'],def:'#define GARLAND',h:48};J.bmappic={...J.mappic,name:'bmappic',src:['bridgeworks.glsl'],def:'#define MAP',oy:50};
+for(let i=0;i<4;i++)J['bvillage'+i]=br('bvillage'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
+J.cablecar={name:'cablecar',src:['bridgeworks.glsl'],def:'#define CAR',w:52,h:64,ox:26,oy:10,yaw:.3,pitch:.12,frames:F.raft};
 J.captain={name:'captain',src:['cast.glsl'],def:'#define WHO 2',w:88,h:92,ox:44,oy:52,yaw:-.28,pitch:.08,frames:F.captain};
 J.gondola={name:'gondola',src:['canals.glsl'],def:'#define GONDOLA',w:130,h:60,ox:65,oy:44,yaw:.2,pitch:.2,frames:F.raft};
 J.crew={name:'crew',src:['canals.glsl'],def:'#define BOAT',w:240,h:80,ox:120,oy:40,yaw:0,pitch:.2,near:260,frames:F.raft};J.crewb={name:'crewb',src:['canals.glsl'],def:'#define BOAT\n#define BACK',w:240,h:150,ox:120,oy:126,yaw:0,pitch:.2,near:260,frames:F.raft};
