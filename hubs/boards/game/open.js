@@ -87,7 +87,7 @@ lamp(216, 131, .35, dusk ? .45 : .8);
 function lamp(x, y, p, k) { const a = still ? .8 : Math.sin(w.time * .8), on = Math.max(0, a); light(x, y, -280, 130, .5 * k, C.warm, (.2 + .5 * on) * k, p); const far = 120 * Math.abs(a), to = still || Math.cos(w.time * .8) > 0 ? -1 : 1; for (const [n, h] of [[1, 9], [.7, 6], [.45, 4]]) E.fx(1, X(x + to * far * n, p), Y(y, p), -310, Math.max(6, far * n), h, 0, 0, C.gold, .3 * k, true); }
 function inside() { put('inside', 0, 0, 0, -20); const f = still ? 1 : 1 + .03 * Math.sin(now() * 1.1); light(44, 150, 50, 170, .8 * f, MOON, .2); light(44, 40, 60, 100, .5 * f, MOON, .05); light(-62, 92, 30, 60, .35, WARM, .12); for (let i = 0; i < 16; i++) { const y = (rnd(i) * 150 - now() * (2 + rnd(i + 4) * 3)) % 150; E.fx(0, X(18 + rnd(i + 8) * 54 + Math.sin(now() * .5 + i) * 4), Y(y < 0 ? y + 150 : y), 50, .5, .5, 0, 0, MOON, .5, true); } }
 const cat = (f, x, y) => { put('catside', f, x, y, 34, { bias: .08 }); }, tail = t => still ? 0 : (t * .9) % 4 > 3.7 ? 2 : Math.floor(t * 1.4) % 2;
-const SETS = reel ? reel.sets({ w, E, V, X, Y, put, light, shade, box, walks, timmy, idle, now, sky, stars, falling, lamp, street: s => street(s, false, true), ease, rnd, NIGHT, INDOORS, WARM, MOON, get still() { return still; } }) : {
+const SETS = reel ? reel.sets({ has: reel.has, w, E, V, X, Y, put, light, shade, box, walks, timmy, idle, now, sky, stars, falling, lamp, street: s => street(s, false, true), ease, rnd, NIGHT, INDOORS, WARM, MOON, get still() { return still; } }) : {
 street(t) { const s = sky(); street(s, true); put('fdoor', 0, 34, 4, 14); falling(s); if (s.clear) stars(.5); const dusk = { ...NIGHT, amb: [.27, .1, 0, 0], moon: [.62, .4, .55, .36], moonC: [1.5, .92, .66, 1], fogC: [.5, .3, .4, 1], fog: [-60, 520, .5, 0], bg0: [.93, .55, .46], bg1: [.3, .22, .47], vig: .34 }; return { cam: [lerp(-26, 6, still ? 1 : ease(0, 14, t)), 74, 236], env: dusk }; },
 hall(t, i) {
 let cam = [0, 60, 212], dean = 0, who = 40; hall(1);
@@ -279,7 +279,7 @@ const out = () => { set(null); film = null; g.inside(false); g.home(); };
 function watch() { play(0, out, true); }
 async function staged(r, region) {
 sound.grown(3); sound.air(region); try { await Promise.all([fetched(), g.fetched(region), W.people(), Promise.race([W.rooms(), W.wait(4000)]).catch(() => { })]); } catch (e) { return false; } if (!el.isConnected) return false;
-g.hour({ hour: EVENING[W.sky.s.name] + 1.4 }); W.showRooms(save.levels, { waiting: [], chair: null }); things.refresh(); roll = r; reel(); const seen = await new Promise(f => play(0, () => f(true), true)); roll = MINE; film = null; g.hour(null); on = null; box.innerHTML = ''; el.classList.remove('dp-intro', 'dp-film1'); return seen;
+g.hour({ hour: EVENING[W.sky.s.name] + 1.4 }); W.showRooms(save.levels, { waiting: [], chair: null }); things.refresh(); roll = { ...r, has: k => save.has(k) }; reel(); const seen = await new Promise(f => play(0, () => f(true), true)); roll = MINE; film = null; g.hour(null); on = null; box.innerHTML = ''; el.classList.remove('dp-intro', 'dp-film1'); return seen;
 }
 const again1 = async (r, region) => { if (await staged(r, region)) out(); };
 const fixed = () => far() > 31 ? 31 : Math.max(0, Math.floor(far()) - 1), left = () => FIX.reduce((n, f, i) => fixed() >> i & 1 ? n : n + f.cost, 0);

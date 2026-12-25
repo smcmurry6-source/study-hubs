@@ -1146,7 +1146,7 @@ return api;
 };
 });
 def("sound/files.js", function(module, require){
-module.exports = { up: true, base: 'https://smcmurry6-source.github.io/study-hubs-audio/hubs/boards/game/' };
+module.exports = { up: false, base: 'https://smcmurry6-source.github.io/study-hubs-audio/hubs/boards/game/' };
 });
 def("sound/player.js", function(module, require){
 'use strict';
@@ -1154,7 +1154,7 @@ const { up, base: AT } = require("sound/files.js");
 const LAYERS = ['bed', 'tune', 'fight', 'spark', 'build', 'color'], AHEAD = 6, HOLD = 4, MOST = 12, LEVEL = { music: .5, fx: .95, air: .9, room: .9 };
 const PLACES = ['camp', 'peddler', 'encounter'], UNDER = .35;
 const TUNED = new Set(['right', 'built', 'heal', 'friend', 'bloom', 'pay', 'cleared', 'bosscleared', 'numb', 'set', 'shield', 'chord']), STEPS = [0, 2, 4, 7, 9, 12, 14, 16, 19];
-const BIG = { crit: .5, beam: .9, slam: .5, chomp: .4, grumpy: 1.7, calculusroar: 1, gingiroar: .7, fusoroar: .7, treproar: .6, mutansroar: .6, lactoroar: .7, gremlinroar: .6, whitespotroar: .8, cavityroar: 1.1, wisproar: .6, faecalisroar: .7, rafterroar: .6, fourthcanalroar: 1.1, lodgerroar: 1.1, screwroar: .6, overbiteroar: .9, elasticroar: .7, denturesroar: .8, bruxaroar: 1.1, candidaroar: .7, feverroar: .7, laceworkroar: .7, craterroar: 1, shaggyroar: 1.2, whistled: 5, hummed: 4.4, meadowhum: 7, built: 1.1, friend: 1.4, cleared: 2, bosscleared: 3.8, lose: 2.2, pay: 1.2 };
+const BIG = { crit: .5, beam: .9, slam: .5, chomp: .4, grumpy: 1.7, calculusroar: 1, gingiroar: .7, fusoroar: .7, treproar: .6, mutansroar: .6, lactoroar: .7, gremlinroar: .6, whitespotroar: .8, cavityroar: 1.1, wisproar: .6, faecalisroar: .7, rafterroar: .6, fourthcanalroar: 1.1, lodgerroar: 1.1, screwroar: .6, overbiteroar: .9, elasticroar: .7, denturesroar: .8, bruxaroar: 1.1, candidaroar: .7, feverroar: .7, laceworkroar: .7, craterroar: 1, shaggyroar: 1.2, echoroar: .8, crackroar: .7, batsroar: .6, nerveroar: .8, wisdomroar: 1.3, whistled: 5, hummed: 4.4, meadowhum: 7, answered: 4, calliope: 8, built: 1.1, friend: 1.4, cleared: 2, bosscleared: 3.8, lose: 2.2, pay: 1.2 };
 module.exports = function player({ on = true, music = 1, effects = 1, list } = {}) {
 const base = window.DP_SOUND || (up ? AT : ''), AC = window.AudioContext || window.webkitAudioContext, here = !!(base && AC && window.fetch);
 let F = null, ac = null, out, songs, sounds, airs, room, low = null, fix = 0, timer = 0, ticks = 0, ready = false, dead = false, wanted = on;
@@ -3248,7 +3248,7 @@ bridgeworks: { who: 'gus', name: 'Gus', what: 'Gus mends the town’s clocks, an
 nights: ['Something’s loose at the Bridgeworks tonight. The Dentures are at the end, and they’ll wear any Block you leave lying about.', 'Up along the towers tonight. The Dentures are back in, and they’ve been practicing.', 'Down to the wharf’s end tonight, where Bruxa grinds in her sleep. Wake her gently: Numb and Block calm her faster than hitting.'] },
 papilla: { who: 'fern', name: 'Fern', what: 'Fern grows impossible plants, and has something at Papilla Meadows that she didn’t plant.', clear: 'The meadow’s up to your knees in flowers, and it’s humming.', better: 'That’s the weeding done', rule: ['The mushroom', 'It opens every third turn. A red cap heals you, a purple one doses every germ, a blue one Blocks.'], again: 'Old Shaggy is muddy again. He says it was an accident.',
 nights: ['White coats in the grass tonight. Many small hits wipe them off. The Crater’s at the end, and it mostly hurts itself.', 'Through the houses tonight, and there are webs up. A Scaling cuts them. The Crater’s back, and it’s sorry.', 'Right across the meadow tonight, to Old Shaggy. Everyone runs from him. Bring something that scrapes.'] },
-echo: { who: 'quill', name: 'Professor Quill', what: 'Quill does the late show on the radio, and has an ache in Echo Caverns.', clear: 'There’s a light on in every window, and somebody’s practicing the organ.', better: 'That’s the ache gone', rule: ['The dark', 'Each right answer in a row lights more of it, and more of what a germ will do. A wrong one puts the lights out.'], tune: 'gumwood', again: 'Old Wisdom has nodded off across the way again. He says he was here first.',
+echo: { who: 'quill', name: 'Professor Quill', what: 'Quill does the late show on the radio, and has an ache in Echo Caverns.', clear: 'There’s a light on in every window, and somebody’s practicing the organ.', better: 'That’s the ache gone', rule: ['The dark', 'Each right answer in a row lights more of it, and more of what a germ will do. A wrong one puts the lights out.'], again: 'Old Wisdom has nodded off across the way again. He says he was here first.',
 nights: ['Dark tonight. Get a few right in a row to see what’s coming. The Nerve’s at the end. When it glows, don’t touch it.', 'Between the churches tonight. The Nerve’s back, and it’s been told about you. It glows every third turn.', 'Right to the back tonight, where Old Wisdom’s lying on his side. He comes out in four pieces, one at a time.'] },
 };
 });

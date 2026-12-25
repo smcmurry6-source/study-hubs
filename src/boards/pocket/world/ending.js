@@ -6,10 +6,10 @@
      heard  how each scene feels, a mood of the song `story`      air  what's heard round it: 'gumwood', 'practice' or null
      turns  the sheets each scene is drawn from, of those that take turns (world/engine.js)
      wide   how far a scene goes to each side of its middle, for one that has an end
-     sets   a picture of the seconds since the beat began, for each scene, with film.js's own tools. x is right and y is up. In the practice, look() and at() turn a place in its rooms into that
+     sets   (its kit's has(key) asks the save: which wrappers were found) a picture of the seconds since the beat began, for each scene, with film.js's own tools. x is right and y is up. In the practice, look() and at() turn a place in its rooms into that
    A picture is only ever a number of seconds. Nothing carries over from the last one */
 'use strict';
-const { PI, clamp, lerp, C } = require('./kit.js'), M = require('./atlas.js').mat, looks = require('./looks.js'), { STORY } = require('../data/story.js'), { STAFF, REGULARS } = require('../data/town.js'), PLACES = require('./places.js');
+const { PI, clamp, lerp, C } = require('./kit.js'), M = require('./atlas.js').mat, looks = require('./looks.js'), { STORY } = require('../data/story.js'), { STAFF, REGULARS } = require('../data/town.js'), { WORDS } = require('../data/almanac.js'), PLACES = require('./places.js');
 const said = (r, i, ms, more) => { const [who, , say] = STORY[r].nights[2].after[i]; return { s: 'chair', who: who === 'you' ? 'Timmy' : STORY[r].name, say, ms, ...more }; };
 const R2 = Math.SQRT1_2, look = (x, y, z) => [(x - z) * R2, y * .866 - (x + z) * R2 * .5];      // a place in the practice, as the camera has it
 
@@ -17,7 +17,7 @@ const R2 = Math.SQRT1_2, look = (x, y, z) => [(x - z) * R2, y * .866 - (x + z) *
 const person = (p, x, z, set, dir, more) => ({ n: p.n, look: p.map, x, z, y: 0, set, dir, p: 0, room: 1, ...more }), tim = (x, z, set, dir) => person({ n: 'tims', map: null }, x, z, set, dir), BED = { x: 27, y: 0, z: 184, set: 'bed', dir: 0 };
 
 /* anything written down that small: three wide and five high, a letter every four */
-const LETTERS = { A: [2, 5, 7, 5, 5], B: [6, 5, 6, 5, 6], C: [3, 4, 4, 4, 3], D: [6, 5, 5, 5, 6], E: [7, 4, 6, 4, 7], G: [3, 4, 5, 5, 3], H: [5, 5, 7, 5, 5], I: [7, 2, 2, 2, 7], K: [5, 5, 6, 5, 5], L: [4, 4, 4, 4, 7], M: [5, 7, 7, 5, 5], N: [6, 5, 5, 5, 5], O: [2, 5, 5, 5, 2], P: [6, 5, 6, 4, 4], R: [6, 5, 6, 5, 5], S: [3, 4, 2, 1, 6], T: [7, 2, 2, 2, 2], U: [5, 5, 5, 5, 7], W: [5, 5, 7, 7, 5], Y: [5, 5, 2, 2, 2], '.': [0, 0, 0, 0, 4], ',': [0, 0, 0, 2, 4] };
+const LETTERS = { A: [2, 5, 7, 5, 5], B: [6, 5, 6, 5, 6], C: [3, 4, 4, 4, 3], D: [6, 5, 5, 5, 6], E: [7, 4, 6, 4, 7], G: [3, 4, 5, 5, 3], H: [5, 5, 7, 5, 5], I: [7, 2, 2, 2, 7], K: [5, 5, 6, 5, 5], L: [4, 4, 4, 4, 7], M: [5, 7, 7, 5, 5], N: [6, 5, 5, 5, 5], O: [2, 5, 5, 5, 2], P: [6, 5, 6, 4, 4], R: [6, 5, 6, 5, 5], S: [3, 4, 2, 1, 6], T: [7, 2, 2, 2, 2], U: [5, 5, 5, 5, 7], W: [5, 5, 7, 7, 5], Y: [5, 5, 2, 2, 2], '.': [0, 0, 0, 0, 4], '’': [2, 2, 4, 0, 0], ',': [0, 0, 0, 2, 4] };
 const word = (k, l, x, y, z, c, s = 1) => [...l].forEach((ch, n) => (LETTERS[ch] || []).forEach((row, q) => { for (let m = 0; m < 3; m++) if (row & 4 >> m) k.box(x + (n * 4 + m) * s, y - q * s, z, s / 2, s / 2, c, 1); }));
 /* a note of music, in the air */
 const note = (k, x0, y0, z, gold, o) => { const x = Math.round(x0) + .5, y = Math.round(y0) + .5; for (const [c, g] of [[[.2, .1, .24], 1], [gold ? [1, .87, .5] : [1, .98, .9], 0]]) { k.box(x, y, z - g, 2.5 + g, 1.5 + g, c, o); k.box(x + 2, y + 5, z - g, .5 + g, 5 + g, c, o); k.box(x + 4, y + 8.5, z - g, 1.5 + g, 1 + g, c, o); } };
@@ -88,6 +88,6 @@ const gumwood = {
     };
   },
 };
-const IRON = [.2, .15, .14], TOOLS = { said, look, person, tim, BED, word, note, ROSA, SEA, IRON }, made = { gumwood };
+const IRON = [.2, .15, .14], TOOLS = { said, look, person, tim, BED, word, note, ROSA, SEA, IRON, WORDS }, made = { gumwood };
 /* the film of a region, or nothing when it has none yet */
 module.exports = id => made[id] || (PLACES[id] && PLACES[id].film ? made[id] = PLACES[id].film(TOOLS) : null);

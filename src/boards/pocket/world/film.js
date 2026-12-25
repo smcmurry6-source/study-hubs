@@ -56,7 +56,7 @@ module.exports = { BEATS, SHEET, film: (w, reel) => {
   const cat = (f, x, y) => { put('catside', f, x, y, 34, { bias: .08 }); }, tail = t => still ? 0 : (t * .9) % 4 > 3.7 ? 2 : Math.floor(t * 1.4) % 2;
 
   /* ---------- what happens, a picture for each: { cam: [x, middle, how tall], env } ---------- */
-  const SETS = reel ? reel.sets({ w, E, V, X, Y, put, light, shade, box, walks, timmy, idle, now, sky, stars, falling, lamp, street: s => street(s, false, true), ease, rnd, NIGHT, INDOORS, WARM, MOON, get still() { return still; } }) : {
+  const SETS = reel ? reel.sets({ has: reel.has, w, E, V, X, Y, put, light, shade, box, walks, timmy, idle, now, sky, stars, falling, lamp, street: s => street(s, false, true), ease, rnd, NIGHT, INDOORS, WARM, MOON, get still() { return still; } }) : {
     street(t) { const s = sky(); street(s, true); put('fdoor', 0, 34, 4, 14); falling(s); if (s.clear) stars(.5); const dusk = { ...NIGHT, amb: [.27, .1, 0, 0], moon: [.62, .4, .55, .36], moonC: [1.5, .92, .66, 1], fogC: [.5, .3, .4, 1], fog: [-60, 520, .5, 0], bg0: [.93, .55, .46], bg1: [.3, .22, .47], vig: .34 }; return { cam: [lerp(-26, 6, still ? 1 : ease(0, 14, t)), 74, 236], env: dusk }; },
     hall(t, i) {
       let cam = [0, 60, 212], dean = 0, who = 40; hall(1);

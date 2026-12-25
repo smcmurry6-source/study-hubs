@@ -242,6 +242,52 @@ def meadowhum(r, i):
         for a, n, d in five[since:]: f = 440 * 2 ** ((n + by - 69) / 12) * (1 + r.normal(0, .003)); out = fit(out, at(a + .02 + .022 * who, loud * voice(r, [('m', 'm', f * .98, f, d)], size, .05, .06)))
     out = fit(out, .4 * play('panflute', [(a, n + 12, d, .5) for a, n, d in five[3:]], 7.4), *(at(a, .16 * frog(r, f, .3)) for a, f in ((3.3, 560), (4.2, 690), (5.0, 520), (5.62, 640), (6.3, 540)))); out = out[:int(7.2 * SR)]; k = int(.8 * SR); out[-k:] *= np.linspace(1, 0, k); return cut(out + .9 * reverb(np.stack([out] * 2), 'papilla').mean(0), 60, 5200)
 
+# Echo Caverns' five, the lights, what lights up and goes out with them, a piece of somebody old, the back of the cave, and what comes in on the radio at three
+def again(x, gap, k, many=2, hi=3000): return fit(x, *(at(gap * n, k ** n * cut(x, 160, hi / n)) for n in range(1, many + 1)))      # and what comes back of it, a little less each time
+def buzz(r, d, f=120, a=1.): return a * wave(np.full(int(d * SR), f) * (1 + .01 * np.sin(TAU * 7 * T(d))), (.5, 1, .3, .8, .2, .5, .15, .3)) * (.6 + .4 * np.sign(np.sin(TAU * r.uniform(23, 31) * T(d))))
+def sparks(r, d, many): return fit(*(at(d * r.beta(1, 1.5), r.uniform(.3, 1) * air(r, .02, 2200, 13000) * env(.02, .0005, .004)) for _ in range(many)))
+def flaps(r, d, rate=17, f=700): return fit(*(at(k / rate + r.uniform(0, .008), r.uniform(.6, 1) * sweep(r, .05, f * 1.7, f, .9) * env(.05, .008, .014)) for k in range(int(d * rate))))      # leather, in a hurry
+def creak(r, d, f0, f1, rate=60):
+    """Wood, or a tooth, that would rather not: a row of small ticks, closer and closer."""
+    out = np.zeros(int((d + .06) * SR)); t = 0.
+    while t < d: x = t / d; b = ring(r, .04, f0 * (f1 / f0) ** x, TOOTH, .007, 3) * (.4 + .6 * x); k = int(t * SR); out[k:k + len(b)] += b[:len(out) - k]; t += 1 / (rate * (.5 + x) * r.uniform(.85, 1.15))
+    return out
+def echo(r, i): p = 470 + 34 * i; return again(voice(r, [('e', 'o', p, p * 1.18, .1), (0, 0, 0, 0, .02), ('o', 'u', p * 1.2, p * .92, .15)], .74, .03, .5), .3, .5)      # it says it, and then it says it
+def echoroar(r, i): p = 400 + 24 * i; return again(fit(voice(r, [('u', 'a', p, p * 1.9, .16), ('a', 'o', p * 1.92, p * 1.2, .26)], .8, .3, .5), .4 * sweep(r, .4, 3800, 900, .7) * env(.4, .02, .14)), .26, .62, 3)
+def crack(r, i): p = 262 + 20 * i; return fit(voice(r, [('a', 'e', p, p * .94, .12), (0, 0, 0, 0, .03), ('e', 'a', p * 1.08, p * .8, .2)], .92, .34, .1), at(.13, .5 * creak(r, .22, 900, 1500)))      # it's only a line
+def crackroar(r, i): p = 208 + 14 * i; return fit(voice(r, [('a', 'a', p, p * 1.6, .16), ('a', 'o', p * 1.62, p * .72, .34)], .98, .78, .22), .6 * creak(r, .34, 700, 1900, 90), at(.36, fit(ring(r, .24, 860, TOOTH, .03, 3), .7 * thud(r, 210, 70, .2, .05, .9))))
+def bats(r, i): return fit(*(at(a, k * voice(r, [('i', v, p * (1 + .05 * i), p * 1.2, .07), (v, 'i', p * 1.3, p * .96, .08)], z, .1, .14)) for a, p, v, z, k in ((0, 900, 'e', .42, 1), (.09, 1080, 'i', .36, .7), (.17, 800, 'a', .46, .85), (.29, 1010, 'e', .38, .5))), .3 * flaps(r, .42, 18, 900))      # is it night? is it night? is it night?
+def batsroar(r, i): return fit(*(at(r.uniform(0, .16), r.uniform(.5, 1) * voice(r, [('i', 'a', p, p * 1.7, .14), ('a', 'i', p * 1.7, p * 1.1, .22)], r.uniform(.36, .5), .4, .2)) for p in (640, 760, 830, 940, 1040)), .7 * flaps(r, .6, 23, 760))
+def nerve(r, i): p = 330 + 26 * i; return fit(voice(r, [('i', 'e', p, p * 1.3, .08), (0, 0, 0, 0, .03), ('e', 'i', p * 1.34, p * 1.42, .07), (0, 0, 0, 0, .02), ('i', 'i', p * 1.5, p * 1.36, .12)], .7, .5, .06), .3 * buzz(r, .4) * env(.4, .03, .2, .1), .35 * sparks(r, .4, 7))      # it's fine. It's FINE
+def nerveroar(r, i): p = 290 + 18 * i; return fit(voice(r, [('e', 'a', p, p * 2.1, .2), ('a', 'i', p * 2.1, p * 1.9, .2), ('i', 'e', p * 1.8, p * .9, .2)], .74, .8, .12), .7 * buzz(r, .62, 116) * env(.62, .02, .25, .2), .8 * sparks(r, .62, 34))
+def wisdom(r, i): p = 60 + 4 * i; return fit(voice(r, [('m', 'a', p, p * 1.3, .42), ('a', 'o', p * 1.28, p * .92, .34), ('o', 'm', p * .9, p * .74, .4)], 1.95, .42, .5), at(.55, .3 * creak(r, .5, 240, 170, 26)), .2 * air(r, 1.1, 60, 420) * env(1.1, .2, .4))      # sit. It's a long one
+def wisdomroar(r, i): p = 50 + 3 * i; return again(fit(voice(r, [('o', 'a', p, p * 1.7, .4), ('a', 'a', p * 1.74, p * 1.56, .34), ('a', 'o', p * 1.5, p * .66, .5)], 2.05, .8, .5), .5 * crumbs(r, 1., 30, -1.5, .4), at(.1, .8 * thud(r, 74, 30, .8, .24, .3))), .5, .34, 1, 900)
+def lit(r, i):
+    """A light goes on, all over, the way a film is taken: a switch, a hum that climbs, and something glass that knows."""
+    return fit(.6 * ring(r, .12, 440, METAL, .014, 3), .5 * thud(r, 150, 90, .1, .03, .5), at(.03, .4 * buzz(r, .3, 118) * env(.3, .12, .06)), at(.05, .5 * wave(glide(240, 520, .3, 1.5), (1, .3)) * env(.3, .14, .05)), at(.24, fit(*(at(k * .05, .85 ** k * ring(r, 1.1, f * (1, 1.122, 1.335)[i], GLASS, .2)) for k, f in enumerate((1046.5, 1568, 2093))))))
+def unlit(r, i): return fit(1.1 * sweep(r, .34, 1500, 420, .9) * np.sin(np.linspace(0, math.pi, int(.34 * SR))) ** 1.2, *(at(.16 + .07 * k + r.uniform(0, .03), .5 * bubble(r, 260 * r.uniform(.9, 1.2), .05)) for k in range(4)), at(.3, .6 * wave(glide(200 - 10 * i, 70, .5, .7), (1, .3, .1)) * env(.5, .05, .16)), at(.36, .22 * air(r, .7, 1800, 6000) * env(.7, .03, .2)))      # somebody has blown the candles out
+def shown(r, i): return fit(.7 * sweep(r, .26, 900, 4800, .5) * env(.26, .1, .06), at(.13, fit(ring(r, .7, 1480 * (1 + .06 * i), GLASS, .12), .6 * ring(r, .6, 2220 * (1 + .06 * i), GLASS, .1))), .3 * buzz(r, .3) * env(.3, .06, .08))
+def faded(r, i): return fit(.7 * sweep(r, .5, 3600, 420, .6) * env(.5, .02, .15), .5 * again(voice(r, [('u', 'u', 520 + 30 * i, 380, .13)], .74, .02, .7), .17, .5))
+def charged(r, i): d = .6; return fit(.6 * wave(glide(110 + 6 * i, 470 + 20 * i, d, 1.7), (1, .6, .4, .3, .2)) * np.linspace(.1, 1, int(d * SR)) ** 1.4 * env(d, .01, 2) * (.7 + .3 * np.sin(TAU * 29 * T(d))), at(.12, .7 * sparks(r, .5, 22)), at(.52, .4 * ring(r, .3, 2700, METAL, .04)))      # nobody touch it
+def spent(r, i): d = .5; return fit(.6 * wave(glide(430 + 20 * i, 96, d, .7), (1, .6, .4, .3)) * env(d, .01, .16), .4 * sparks(r, .3, 7), at(.2, .4 * sweep(r, .3, 2400, 900, .7) * env(.3, .03, .1)))
+def pinged(r, i): return again(fit(.8 * wave(glide(1480 + 70 * i, 1390 + 70 * i, .16, 1), (1, .1)) * env(.16, .003, .05), .4 * ring(r, .3, 2960, GLASS, .04), .5 * thud(r, 240, 120, .1, .03, .2)), .13, .55, 3, 5200)      # a sound you can see
+def zapped(r, i): d = .24; return fit(.8 * buzz(r, d, 190 + 20 * i) * env(d, .002, .07), 1. * sparks(r, d, 18), .8 * sweep(r, .12, 7200, 1600, .6) * env(.12, .001, .03), .6 * thud(r, 240, 70, .16, .04, .8))
+def flapped(r, i): return fit(1. * flaps(r, .52, 21, 620 + 60 * i), .5 * sweep(r, .45, 700, 1900, .7) * np.sin(np.linspace(0, math.pi, int(.45 * SR))), at(.1, .3 * voice(r, [('i', 'i', 980, 1200, .07)], .4, .1, .1)))
+def tumbled(r, i): return fit(1.1 * ring(r, .4, 300 * (1 + .07 * i), TOOTH, .05, 2), .7 * creak(r, .16, 420, 760, 80), at(.3, fit(1.2 * thud(r, 118, 36, .5, .14, .7), .8 * ring(r, .3, 236, STONE, .05, 2), .6 * crumbs(r, .4, 22, -.8, 1))), at(.66, .5 * thud(r, 124, 54, .24, .07, .4)), at(.86, .25 * thud(r, 130, 66, .16, .05, .3)))      # that's one of four
+def answered(r, i):
+    """The back of the cave says good night, in a big voice and then a very small one. Nobody has said it yet."""
+    big = voice(r, [('o', 'o', 96, 104, .34), (0, 0, 0, 0, .05), ('a', 'i', 110, 84, .62)], 1.7, .1, .55); small = voice(r, [('o', 'o', 402, 430, .22), (0, 0, 0, 0, .04), ('a', 'i', 452, 380, .42)], .7, .02, .3); out = fit(big, at(1.5, .5 * small)); out = np.pad(out, (0, int(1.4 * SR)))
+    return cut(.55 * out + 1.5 * reverb(np.stack([out] * 2), 'echo').mean(0), 70, 3400)
+CALLIOPE = (.7, 2.0, 2.65, 4.55, 5.2)      # when each of the five begins (world/echo-film.js lights the dial by them)
+def calliope(r, i):
+    """Timmy's five notes, the wrong way round, on a steam organ a long way off, and through a small radio that isn't quite on the station."""
+    n = int(8 * SR); t = np.arange(n) / SR; out = np.zeros(n)
+    for a, m, d in zip(CALLIOPE, (81, 84, 79, 77, 72), (1.2, .55, 1.8, .55, 1.9)):
+        q = int(d * SR); u = np.arange(q) / SR; f = 440 * 2 ** ((m - 69) / 12) * (1 + .009 * np.sin(TAU * 6.3 * u) + .012 * np.exp(-u / .05)); x = wave(f, (1, .34, .2, .1, .05)) + .1 * cut(r.normal(0, 1, q), 900, 4200); k = int(a * SR); out[k:k + q] += x * np.minimum(1, u / .03) * np.minimum(1, (d - u) / .09)
+    away = out * (.72 + .28 * np.sin(TAU * .31 * t + 1)) ; away = .35 * away + 1.1 * reverb(np.stack([away] * 2), 'hall').mean(0); hiss = cut(r.normal(0, 1, n), 700, 4600) * (.05 + .035 * wander(r, n, 5)); pops = np.zeros(n)
+    for _ in range(16): b = ring(r, .02, r.uniform(1500, 3600), WOOD, .003, 3) * r.uniform(.05, .3); k = int(r.uniform(.2, 7.6) * SR); pops[k:k + len(b)] += b[:n - k]
+    return cut(away + hiss + pops, 380, 3300, 4) * np.minimum(1, t / .5) * np.minimum(1, (8 - t) / .9)
+
 def arp(inst, ns, gap, l=.4, v=.7, t=0): return [(t + k * gap, n, l, v) for k, n in enumerate(ns)]
 def built(r, i): return fit(play('celesta', arp('', (72, 77, 81, 84, 89), .07), 1.5), .7 * play('harp', arp('', (53, 60, 65, 69), .035, 1), 1.6), .5 * play('horn', [(.14, n, .6, .55) for n in (60, 65, 69)], 1.2), .3 * play('glock', [(.35, 89 + (0, 4, 7)[i], .6, .5)], 1.4))
 def grumpy(r, i): return fit(play('timpani', [(k * .055, 38, .06, .35 + .05 * k) for k in range(10)] + [(.56, 38, .5, .95)], 1.7), .8 * play('trombone', [(.56, 38, .55, .85), (.56, 45, .55, .8), (.56, 51, .55, .75)], 1.6), .6 * play('strings', [(0, 62, .55, .5), (0, 63, .55, .5), (.56, 57, .4, .8)], 1.4))
@@ -276,6 +322,8 @@ EFFECTS = {
     'rattle': E(rattle, -21, 'fx-bridgeworks'), 'knocked': E(knocked, -19, 'fx-bridgeworks', .15), 'stretch': E(stretch, -22, 'fx-bridgeworks'), 'gnash': E(gnash, -20, 'fx-bridgeworks'), 'cablecar': E(cablecar, -19, 'fx-bridgeworks', .25, 1), 'wound': E(wound, -26, 'fx-bridgeworks', .1, 1), 'hummed': E(hummed, -21, 'fx-bridgeworks', .1, 1),
     'candida': E(candida, -21, 'fx-papilla'), 'candidaroar': E(candidaroar, -16.5, 'fx-papilla', .15), 'fever': E(fever, -21.5, 'fx-papilla'), 'feverroar': E(feverroar, -16.5, 'fx-papilla', .15), 'lacework': E(lacework, -21.5, 'fx-papilla'), 'laceworkroar': E(laceworkroar, -17, 'fx-papilla', .15), 'crater': E(crater, -19.5, 'fx-papilla'), 'craterroar': E(craterroar, -15, 'fx-papilla', .2), 'shaggy': E(shaggy, -19, 'fx-papilla', .15), 'shaggyroar': E(shaggyroar, -14.5, 'fx-papilla', .25),
     'coated': E(coated, -21, 'fx-papilla'), 'wiped': E(wiped, -20, 'fx-papilla'), 'struck': E(struck, -20, 'fx-papilla'), 'snipped': E(snipped, -21, 'fx-papilla'), 'opened': E(opened, -18.5, 'fx-papilla', .2), 'meadowhum': E(meadowhum, -21, 'fx-papilla', .1, 1),
+    'echo': E(echo, -21.5, 'fx-echo', .25), 'echoroar': E(echoroar, -16.5, 'fx-echo', .3), 'crack': E(crack, -20.5, 'fx-echo', .15), 'crackroar': E(crackroar, -16, 'fx-echo', .2), 'bats': E(bats, -21.5, 'fx-echo', .2), 'batsroar': E(batsroar, -17, 'fx-echo', .25), 'nerve': E(nerve, -20.5, 'fx-echo', .15), 'nerveroar': E(nerveroar, -15.5, 'fx-echo', .2), 'wisdom': E(wisdom, -18.5, 'fx-echo', .25), 'wisdomroar': E(wisdomroar, -14, 'fx-echo', .3),
+    'lit': E(lit, -20, 'fx-echo', .3), 'unlit': E(unlit, -20, 'fx-echo', .25), 'shown': E(shown, -21, 'fx-echo', .2), 'faded': E(faded, -22, 'fx-echo', .25), 'charged': E(charged, -20, 'fx-echo', .15), 'spent': E(spent, -22, 'fx-echo', .15), 'pinged': E(pinged, -20.5, 'fx-echo', .3), 'zapped': E(zapped, -18.5, 'fx-echo', .15), 'flapped': E(flapped, -21, 'fx-echo', .15), 'tumbled': E(tumbled, -17, 'fx-echo', .25), 'answered': E(answered, -21, 'fx-echo', 0, 1), 'calliope': E(calliope, -23, 'fx-echo', 0, 1),
 }
 def effect(name, i):
     f, lufs = EFFECTS[name][:2]; x = cut(f(rng('fx', name, i), i), 28, 15000)
@@ -341,6 +389,20 @@ def meadow(d=28, sore=True):
         for a, f, l in ((4.1, 470, .8), (4.75, 690, .4), (8.2, 760, .35), (8.6, 760, .3), (13.3, 470, .7), (13.9, 540, .5), (14.35, 690, .35), (17.8, 430, .5), (22.0, 470, .8), (22.5, 540, .45), (25.7, 720, .3)): put(pond, a, frog(r, f, r.uniform(.24, .4), r.uniform(23, 31)) * l)
         for a, m, l in ((6.2, 53, 2.6), (15.6, 48, 2.4), (18.6, 55, 3)): f = 440 * 2 ** ((m - 69) / 12); t = T(l); put(off, a, wave(np.full(len(t), f) * (1 + .004 * np.sin(TAU * 4.6 * t)), (1, .16, .1)) * np.sin(np.linspace(0, math.pi, len(t))) ** .8)
     return loop(.62 * x + dry + .035 * song_ + .3 * cut(far(pond, 1.2, 'papilla'), 200, 3600) + .12 * cut(far(off, 1.5, 'hall'), 90, 1400), d)
+def caverns(d=30, dark=True):
+    """A drip, and what the back of the cave makes of it; wings, going over; and the hum of a great many films with a light behind them. Once it's lit there are more wings, and somebody a long way off is learning the organ."""
+    r = rng('air', 'echo'); n = int((d + 2) * SR); w = r.normal(0, 1, n); drip, over, pipes = (np.zeros(n) for _ in range(3)); t = np.arange(n) / SR
+    def put(to, a, x): k = int(a * SR); to[k:k + len(x)] += x[:max(0, n - k)]
+    x = .7 * cut(w, 48, 170) * (.55 + .45 * wander(r, n, 2)) + .22 * cut(w, 330, 420) * wander(r, n, 3) ** 2      # a very big room, with nobody in it
+    for f, a in ((120, 1), (240, .6), (360, .22), (480, .16)): x = x + (.05 if dark else .035) * a * np.sin(TAU * round(f * d) / d * t + r.uniform(0, 6)) * (.7 + .3 * wander(r, n, 2))
+    for a, f, l in ((1.7, 940, 1), (6.3, 1280, .7), (10.9, 820, .9), (15.2, 1100, .6), (19.8, 940, 1), (24.6, 1350, .55), (27.9, 760, .7)):
+        b = fit(bubble(r, f, .06), .3 * ring(r, .1, f * 2.1, GLASS, .02)) * l
+        for k in range(3): put(drip, a + .62 * k * (1 + .06 * k), b * .4 ** k)
+    for a, l, f in ((4.2, .8, 640), (13.4, 1.1, 560), (22.7, .7, 700)) if dark else ((3.6, .8, 640), (4.3, .6, 800), (12.8, 1.1, 560), (18.1, .7, 760), (22.2, .9, 640), (22.9, .6, 820)): b = flaps(r, l, 15, f); put(over, a, b * np.sin(np.linspace(0, math.pi, len(b))) ** 1.4)
+    if not dark:      # the same four notes, and then not quite
+        for a, m, l in ((7.0, 65, .8), (7.9, 69, .8), (8.8, 72, .8), (9.7, 71, .5), (10.5, 72, 1.6), (16.2, 65, .8), (17.1, 69, .8), (18.0, 72, .8), (18.9, 70, 1.7), (25.4, 60, 2.2)):
+            f = 440 * 2 ** ((m - 69) / 12); u = T(l); put(pipes, a, wave(np.full(len(u), f), (1, .5, .16, .3, .05)) * np.minimum(1, u / .05) * np.minimum(1, (l - u) / .12))
+    return loop(x + .9 * far(drip, 1.7, 'echo') + .3 * cut(far(over, 1.2, 'echo'), 200, 3800) + .05 * cut(far(pipes, 2.2, 'echo'), 120, 1900), d)
 def practice(d=20):
     r = rng('air', 'practice'); n = int((d + 2) * SR); x = .5 * cut(r.normal(0, 1, n), 60, 260) * 2.4 + .1 * cut(r.normal(0, 1, n), 800, 3000) * wander(r, n, 4); tick = np.zeros(n)
     for k in range(int(d + 2)):
@@ -383,7 +445,7 @@ def crickets(d=18):
             at += every * r.uniform(.96, 1.05)
         out += on * sing * loud
     return loop(far(out, .5), d)
-AIRS = {'air-gumwood': (gumwood, 22, -37), 'air-enamel': (heights, 24, -37), 'air-enamel3': (lambda d: heights(d, False), 24, -38), 'air-canals': (canals, 24, -37), 'air-canals3': (lambda d: canals(d, False), 24, -38), 'air-bridgeworks': (wharf, 26, -37), 'air-bridgeworks3': (lambda d: wharf(d, False), 26, -38), 'air-papilla': (meadow, 28, -37), 'air-papilla3': (lambda d: meadow(d, False), 28, -38), 'air-practice': (practice, 20, -41), 'air-rain': (rain, 21, -36), 'air-wind': (wind, 24, -37), 'air-birds': (birds, 29, -41), 'air-crickets': (crickets, 18, -46)}
+AIRS = {'air-gumwood': (gumwood, 22, -37), 'air-enamel': (heights, 24, -37), 'air-enamel3': (lambda d: heights(d, False), 24, -38), 'air-canals': (canals, 24, -37), 'air-canals3': (lambda d: canals(d, False), 24, -38), 'air-bridgeworks': (wharf, 26, -37), 'air-bridgeworks3': (lambda d: wharf(d, False), 26, -38), 'air-papilla': (meadow, 28, -37), 'air-papilla3': (lambda d: meadow(d, False), 28, -38), 'air-echo': (caverns, 30, -37), 'air-echo3': (lambda d: caverns(d, False), 30, -38), 'air-practice': (practice, 20, -41), 'air-rain': (rain, 21, -36), 'air-wind': (wind, 24, -37), 'air-birds': (birds, 29, -41), 'air-crickets': (crickets, 18, -46)}
 
 GAP, CLICK = .09, .05      # silence between effects; where the first file's click is, which tells the player what the browser's decoder adds
 def pack(name):
@@ -397,4 +459,4 @@ def pack(name):
         if p == name: [add(k, echo, effect(k, i)) for i in range(n)]
     return np.concatenate(parts), cues, round(CLICK + float(np.argmax(np.abs(click) > .25)) / SR, 5)
 def airs(name): f, d, lufs = AIRS[name]; x = f(d); x = x * 10 ** ((lufs - loud(x)) / 20); return np.concatenate([x[-int(.3 * SR):], x, x[:int(.3 * SR)]]), {'at': .3, 'seconds': d}
-PACKS = ('fx', 'fx-gumwood', 'fx-enamel', 'fx-canals', 'fx-bridgeworks', 'fx-papilla')
+PACKS = ('fx', 'fx-gumwood', 'fx-enamel', 'fx-canals', 'fx-bridgeworks', 'fx-papilla', 'fx-echo')

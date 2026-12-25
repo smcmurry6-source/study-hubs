@@ -44,14 +44,14 @@ return well;
 function env(e, well, mad) { const d = dim(); return { ...e, amb: [.12 + lit * .12 + well * .06, .12, 0, 0], moon: [-.2, .8, -.5, .1 + lit * .16 + well * .1], moonC: [.7, .92, 1.5, 1], fog: [lerp(-60, 6, d), lerp(560, 110, d), lerp(.56, .94, d), 0], fogC: [...(mad ? mix([.3, .1, .22], [.1, .03, .08], d) : mix(mix([.02, .025, .075], [.13, .16, .34], lit), [.24, .34, .58], well * lit)), 1], bg0: mix([.02, .02, .06], [.05, .06, .18], lit), bg1: mix([.04, .05, .13], mix([.12, .13, .3], [.16, .3, .52], well), lit), ray: [.03 + lit * .1, e.ray[1], e.ray[2], e.ray[3]], vig: .74 - lit * .24 - well * .12 }; }
 function sprout(k) {
 const was = fighting ? row : -1; row = k; fighting = true; if (was < 0 || k === was) return;
-if (k > was && k < 5) { w.flash = Math.max(w.flash, .1 + .03 * k); w.flashC = [.7, .92, 1]; w.sfx('mirror', -60); w.ring(-60, 40, FILM[2], 90 + k * 34, .6); LIT.forEach(([x, y, , kind, at], i) => { if (at < [0, .42, .64, .84, 1][k] && i < 4) w.burst(x, y, 5, { k: 2, c: kind ? C.spark : FILM, v: 40, up: 30, g: -10, s: 3.4, s1: .5, life: .7, add: true, floor: null, z: 70 }); }); }
-if (!k && was) { w.sfx('poof', 0); for (const [x, y, , kind] of LIT) if (kind) w.burst(x, y, 5, { k: 5, c: C.snow, v: 12, up: 26, g: -16, dr: 1.4, s: 1.6, s1: 5, life: 1.2, floor: null, z: 70, a: .6 }); }
+if (k > was && k < 5) { w.flash = Math.max(w.flash, .1 + .03 * k); w.flashC = [.7, .92, 1]; w.sfx('lit', -60); w.ring(-60, 40, FILM[2], 90 + k * 34, .6); LIT.forEach(([x, y, , kind, at], i) => { if (at < [0, .42, .64, .84, 1][k] && i < 4) w.burst(x, y, 5, { k: 2, c: kind ? C.spark : FILM, v: 40, up: 30, g: -10, s: 3.4, s1: .5, life: .7, add: true, floor: null, z: 70 }); }); }
+if (!k && was) { w.sfx('unlit', 0); for (const [x, y, , kind] of LIT) if (kind) w.burst(x, y, 5, { k: 5, c: C.snow, v: 12, up: 26, g: -16, dr: 1.4, s: 1.6, s1: 5, life: 1.2, floor: null, z: 70, a: .6 }); }
 }
 function web(F, T, q0, X, Y) {
 const E = w.E, left = F.left === undefined ? 1 : F.left, map = F.numb ? LOOK.NUMB : F.rage ? LOOK.RAGE : F.map, x = X(F.x), y = Y(F.y - 3 - F.d), f = w.calm ? 0 : w.time * 3 | 0;
 [2, 1, 0].forEach((k, i) => {
 if (left > (3 - i) / 4 + .001) { off[k] = null; return E.spr('wparts', k * 4 + f % 4, x, y, F.z - .5, { map, sx: F.sx, sy: F.sy, flash: F.flash * .8, bias: .05 }); }
-if (!off[k]) { off[k] = { at: w.time }; w.shake(9); w.sfx('rock', F.x + 40); w.burst(F.x + 40, k === 2 ? 70 : 30, 20, { c: F.L.chips, v: 150, up: 80, s: 2.6, spin: true, life: .9, z: 92 }); w.puffs(F.x + 50, 3, 10, { w: 40 }); }
+if (!off[k]) { off[k] = { at: w.time }; w.shake(9); w.sfx('tumbled', F.x + 40); w.burst(F.x + 40, k === 2 ? 70 : 30, 20, { c: F.L.chips, v: 150, up: 80, s: 2.6, spin: true, life: .9, z: 92 }); w.puffs(F.x + 50, 3, 10, { w: 40 }); }
 const g = clamp((w.time - off[k].at) / .8, 0, 1), [dx, dy, r] = GONE[k]; E.spr('wparts', k * 4 + (f >> 1) % 4, X(F.home + dx * g), Y(-3 + dy * g + Math.sin(g * PI) * 34), -4 - k * 5, { rot: r * g, map: F.L.map, bias: -.05 });
 if (g === 1 && !w.calm && Math.random() < .012) w.bit({ k: 0, x: F.home + dx + 70, y: 40, vx: 5, vy: 13, s: 1.4, life: 1.2, c: C.snow[1], z: 40 });
 });
@@ -62,18 +62,18 @@ const sound = async (F, n, big, c, y0 = 46) => { for (let j = 0; j < n; j++) { c
 const zap = (x0, y0, x1, y1, n = 9) => { let px = x0, py = y0; for (let i = 1; i <= n; i++) { const k = i / n, x = lerp(x0, x1, k) + (i < n ? rand(-6, 6) : 0), y = lerp(y0, y1, k) + (i < n ? rand(-9, 9) : 0); for (let j = 0; j < 4; j++) bit({ k: 0, x: lerp(px, x, j / 4), y: lerp(py, y, j / 4), s: 1.6, s1: .4, life: .3, c: SPARK[j % 3], z: 95, g: 0, add: true }); px = x; py = y; } burst(x1, y1, 7, { k: 2, c: SPARK, v: 140, g: 60, s: 4, s1: .5, life: .3, add: true, floor: null, z: 95 }); };
 const chip = (F, y0, up, ms) => tween(ms, k => { bit({ k: 1, x: lerp(F.x - 22 * F.w, T.x + 8, k), y: lerp(y0, 34, k) + Math.sin(k * PI) * up, s: 3.4, s1: 2, life: .16, c: pick(BONE), z: 94 }); }, 'lin');
 return {
-async pinging(F, hits, land) { for (let i = 0; i < hits.length; i++) { await frames(F, 'wind', [0, 1], 110); pose(F, 'call', 0); sfx('reveal', F.x); await wait(60); F.f = 1; await sound(F, 3, true, FILM); T.sx = .88; T.sy = 1.08; land(hits[i], i); F.f = 2; await wait(170); } },
-async ringing(F, hits, land) { await frames(F, 'wind', [0, 1], 100); for (let i = 0; i < hits.length; i++) { pose(F, 'call', 1); sfx('reveal', F.x); await sound(F, 3, false, FILM.slice(1), 56 - i * 8); land(hits[i], i); F.f = 2; await wait(70); } ring(T.x - 30, 40, FILM[3], 60, .7); await wait(160); },
+async pinging(F, hits, land) { for (let i = 0; i < hits.length; i++) { await frames(F, 'wind', [0, 1], 110); pose(F, 'call', 0); sfx('pinged', F.x); await wait(60); F.f = 1; await sound(F, 3, true, FILM); T.sx = .88; T.sy = 1.08; land(hits[i], i); F.f = 2; await wait(170); } },
+async ringing(F, hits, land) { await frames(F, 'wind', [0, 1], 100); for (let i = 0; i < hits.length; i++) { pose(F, 'call', 1); sfx('pinged', F.x); await sound(F, 3, false, FILM.slice(1), 56 - i * 8); land(hits[i], i); F.f = 2; await wait(70); } ring(T.x - 30, 40, FILM[3], 60, .7); await wait(160); },
 async booming(F, hits, land) { await frames(F, 'wind', [0, 1, 1], 140); pose(F, 'boom', 0); sfx('slam', F.x); shake(5); w.flash = .22; w.flashC = [.7, .92, 1]; for (let j = 0; j < 3; j++) { ring(F.x, 48 * F.k, FILM[1 + j], 60 + j * 46, .6); if (j === 1) F.f = 1; await wait(80); } await wait(200); for (let j = 0; j < 4; j++) { ring(T.x - 70 + j * 18, 44, FILM[j % 4], 90 - j * 18, .4); await wait(46); } shake(8); sfx('slam', T.x); T.sx = 1.2; T.sy = .84; hits.forEach((h, i) => land(h, i, true)); F.f = 2; await wait(280); },
 async parting(F, hits, land) { await frames(F, 'part', [0, 1], 150); sfx('rock', F.x); shake(4); for (let j = 0; j < 11; j++) { const x = lerp(F.x - 24, T.x, j / 10); burst(x, 3, 3, { c: BONE, v: 70, up: 60, s: 1.7, spin: true, life: .6, z: 92 }); bit({ k: 2, x, y: 4, s: 5, s1: .5, life: .4, c: C.gold, add: true, z: 93 }); if (j === 9) { shake(5); hits.forEach((h, i) => land(h, i)); } await wait(28); } F.f = 2; await wait(220); },
 async snapping(F, hits, land) { for (let i = 0; i < hits.length; i++) { await frames(F, 'wind', [0, 1], 120); F.ghost = 1; pose(F, 'snap', 0); sfx('dart', F.x); await tween(130, k => near(F, k, F.home, T.home + F.L.reach, 18), 'in'); F.y = 0; F.ghost = 0; F.f = 1; sfx('chomp', T.x + 18); slash(T.x + 18, 44, PI * .6, C.white, 40, .22); slash(T.x + 18, 26, -PI * .6, C.gold, 40, .22, -1); shake(5); land(hits[i], i, true); await wait(170); F.f = 2; await back(F, 260); } },
 async chipping(F, hits, land) { for (let i = 0; i < hits.length; i++) { pose(F, 'wind', 1); await wait(90); pose(F, 'part', 1); sfx('throw', F.x); burst(F.x - 10, 40 * F.k, 5, { c: BONE, v: 90, up: 40, s: 1.8, spin: true, life: .5, z: 92 }); await chip(F, 44 * F.k, 24, 200); sfx('rock', T.x); burst(T.x + 8, 34, 9, { c: BONE, v: 110, up: 40, s: 1.8, spin: true, life: .6, z: 94 }); land(hits[i], i); await wait(70); } },
-async fluttering(F, hits, land) { setA(F, 'swarm', 20); F.ghost = 1; sfx('spin', F.x); await tween(260, k => near(F, k, F.home, T.home + 26, 26), 'in'); for (let i = 0; i < hits.length; i++) { const a = F.x, b = T.home + (i % 2 ? 30 : -14); await tween(110, k => { F.x = lerp(a, b, k); F.y = 26 + Math.sin(k * PI) * 10; }, 'lin'); slash(T.x + (i % 2 ? 10 : -4), 30 + i * 6 % 26, i % 2 ? .4 : 2.7, DUSK[0], 24, .16); sfx('bite', T.x); land(hits[i], i); } F.ghost = 0; await back(F, 320); F.y = 0; },
+async fluttering(F, hits, land) { setA(F, 'swarm', 20); F.ghost = 1; sfx('flapped', F.x); await tween(260, k => near(F, k, F.home, T.home + 26, 26), 'in'); for (let i = 0; i < hits.length; i++) { const a = F.x, b = T.home + (i % 2 ? 30 : -14); await tween(110, k => { F.x = lerp(a, b, k); F.y = 26 + Math.sin(k * PI) * 10; }, 'lin'); slash(T.x + (i % 2 ? 10 : -4), 30 + i * 6 % 26, i % 2 ? .4 : 2.7, DUSK[0], 24, .16); sfx('bite', T.x); land(hits[i], i); } F.ghost = 0; await back(F, 320); F.y = 0; },
 async sneezing(F, hits, land) { await frames(F, 'wind', [0, 1], 200); F.sy = 1.12; await wait(140); pose(F, 'sneeze', 0); sfx('poof', F.x); shake(6); F.sx = 1.14; F.sy = .88; for (let i = 0; i < hits.length; i++) { for (let j = 0; j < 4; j++) burst(lerp(F.x - 26, T.x + 6, j / 3), lerp(44 * F.k, 36, j / 3) + rand(-8, 8), 3, { k: j % 2 ? 5 : 7, c: j % 2 ? C.snow : DUSK, v: 80, dir: PI, arc: 1, up: 10, s: 2.6, s1: j % 2 ? 6 : 1, life: .5, floor: null, z: 94, a: .85 }); if (i === 1) F.f = 1; land(hits[i], i); await wait(86); } F.f = 2; await wait(240); },
 async swooping(F, hits, land) { pose(F, 'wind', 1); await wait(160); setA(F, 'swarm', 18); F.ghost = 1; const a = F.x; await tween(240, k => { F.x = lerp(a, a - 18, k); F.y = 70 * Math.sin(k * PI / 2); }, 'out'); sfx('dart', F.x); await tween(200, k => { F.x = lerp(a - 18, T.home + F.L.reach - 18, k); F.y = lerp(70, 6, k); }, 'in'); for (let i = 0; i < hits.length; i++) { slash(T.x + 12, 50 - i * 8, PI * (i % 2 ? -.8 : .8), DUSK[0], 40, .2, i % 2 ? -1 : 1); sfx('bite', T.x + 14); shake(2); land(hits[i], i); await wait(80); } F.ghost = 0; F.y = 0; await back(F, 340); },
 async coiling(F, hits, land) { for (let i = 0; i < hits.length; i++) { await frames(F, 'curl', [0, 1, 1], 110); F.sx = 1.1; F.sy = .86; F.ghost = 1; sfx('spin', F.x); await tween(200, k => near(F, k, F.home, T.home + F.L.reach - 6, 30), 'in'); F.y = 0; F.ghost = 0; pose(F, 'lash', 1); slash(T.x + 14, 34, PI, C.gold, 48, .24); sfx('bite', T.x + 16); shake(4); land(hits[i], i); await wait(150); F.f = 2; await back(F, 280); } },
-async arcing(F, hits, land) { await frames(F, 'wind', [0, 1], 120); for (let i = 0; i < hits.length; i++) { pose(F, 'lash', 0); await wait(60); F.f = 1; sfx('light', F.x); zap(F.x - 26, 84 * F.k, T.x + 6, 40 - i * 8); glow(T.x + 6, 38, SPARK[1], 40, .25); shake(3); land(hits[i], i); await wait(190); F.f = 2; await wait(50); } },
-async surging(F, hits, land) { pose(F, 'surge', 0); sfx('light', F.x); for (let j = 0; j < 7; j++) { const a = rand(0, TAU); zap(F.x + Math.cos(a) * 60, 60 + Math.sin(a) * 46, F.x, 60, 4); F.x = F.home + (j % 2 ? 2 : -2); shake(1 + j * .5); await wait(56); } F.x = F.home; F.f = 1; w.flash = .3; w.flashC = [1, .96, .7]; w.punch = Math.max(w.punch, .06); shake(10); sfx('slam', T.x); for (let j = 0; j < 4; j++) { zap(F.x - 24 + j * 6, 90 * F.k, T.x + rand(-10, 14), rand(16, 52), 10); zap(T.x + rand(-60, 60), 150, T.x, 40, 8); if (j === 1) hits.forEach((h, i) => land(h, i, true)); await wait(70); } F.f = 2; await wait(280); },
+async arcing(F, hits, land) { await frames(F, 'wind', [0, 1], 120); for (let i = 0; i < hits.length; i++) { pose(F, 'lash', 0); await wait(60); F.f = 1; sfx('zapped', F.x); zap(F.x - 26, 84 * F.k, T.x + 6, 40 - i * 8); glow(T.x + 6, 38, SPARK[1], 40, .25); shake(3); land(hits[i], i); await wait(190); F.f = 2; await wait(50); } },
+async surging(F, hits, land) { pose(F, 'surge', 0); sfx('zapped', F.x); for (let j = 0; j < 7; j++) { const a = rand(0, TAU); zap(F.x + Math.cos(a) * 60, 60 + Math.sin(a) * 46, F.x, 60, 4); F.x = F.home + (j % 2 ? 2 : -2); shake(1 + j * .5); await wait(56); } F.x = F.home; F.f = 1; w.flash = .3; w.flashC = [1, .96, .7]; w.punch = Math.max(w.punch, .06); shake(10); sfx('slam', T.x); for (let j = 0; j < 4; j++) { zap(F.x - 24 + j * 6, 90 * F.k, T.x + rand(-10, 14), rand(16, 52), 10); zap(T.x + rand(-60, 60), 150, T.x, 40, 8); if (j === 1) hits.forEach((h, i) => land(h, i, true)); await wait(70); } F.f = 2; await wait(280); },
 async yawning(F, hits, land) { await frames(F, 'yawn', [0, 1], 190); sfx('snore', F.x); for (let j = 0; j < 8; j++) { const a = rand(-.7, .7); bit({ k: 0, x: T.x + rand(-20, 30), y: 40 + a * 40, vx: 170, vy: -a * 50, s: 1.2, life: .5, c: C.snow[1], z: 92, g: 0 }); T.x = T.home + j * 1.1; await wait(34); } F.f = 2; await wait(180); sfx('poof', F.x); shake(4); for (let j = 0; j < 7; j++) { burst(lerp(F.x - 60, T.x + 6, j / 6), 32 + rand(-8, 8), 3, { k: 5, c: C.snow, v: 60, dir: PI, arc: .7, g: -6, s: 3, s1: 9, life: .7, floor: null, z: 94, a: .6 }); await wait(26); } T.x = T.home; hits.forEach((h, i) => land(h, i)); await wait(260); },
 async rollover(F, hits, land) { const a = F.x; for (let i = 0; i < hits.length; i++) { const from = F.x, to = i % 2 ? T.home + F.L.reach + 14 : T.home + F.L.reach; await tween(260, k => { F.x = lerp(from, to, k); F.f = Math.min(2, k * 3 | 0); F.set = 'roll'; F.fps = 0; F.y = Math.abs(Math.sin(k * PI)) * 5; }); F.y = 0; sfx('stomp', F.x); shake(6); puffs(T.x + 20, 2, 8, { w: 36 }); T.sy = .76; T.sx = 1.2; land(hits[i], i); await wait(150); } if (F.x !== a) await back(F, 460); shake(2); },
 async pressing(F, hits, land) { const a = F.x; pose(F, 'wind', 1); await tween(380, k => { F.x = lerp(a, T.home + F.L.reach + 6, k); F.y = Math.abs(Math.sin(k * PI * 2)) * 4; }); F.y = 0; for (let i = 0; i < hits.length; i++) { pose(F, 'press', 0); F.sy = 1.1; await wait(260); F.f = 1; F.sx = 1.1; F.sy = .88; sfx('slam', T.x + 10); shake(12); w.punch = Math.max(w.punch, .08); T.sy = .55; T.sx = 1.36; puffs(T.x + 10, 2, 16, { w: 54 }); land(hits[i], i, true); await wait(240); F.f = 2; await wait(140); } await back(F, 520); },
@@ -82,6 +82,61 @@ async riddling(F, hits, land) { setA(F, 'gidle', 7); for (let j = 0; j < 10; j++
 }
 return { draw, env, ways, web, wet: FILM, ride: () => 0, lamps: [], dark: -1, glare: .5, props: { cavern: { x: 46, light: [0, 28], w: 62 }, hopeful6: { x: 44, light: [6, 44], w: 34 }, box6: { x: 48, light: [0, 30], w: 54, r: 120 }, optician: { x: 50, light: [-39, 60], w: 58 }, jigsaw: { x: 48, light: [-40, 40], w: 56 } }, picture: n => ['xmappic', n ? HEALED.slice(0, n).concat(SORE.slice(n)) : SORE],
 sprout, wrapper(v) { wrap = v; }, ribbon() { }, tilt() { }, reset() { asleep = false; fighting = false; off = []; }, film(a, night) { asleep = night; }, cleared() { fighting = false; }, well(l) { level = clamp(l | 0, 0, 3); }, bleed() { } };
+};
+});
+def("world/echo-film.js", function(module, require){
+'use strict';
+const { PI, clamp, lerp, C } = require("world/kit.js"), looks = require("world/looks.js"), { REGULARS } = require("data/town.js");
+module.exports = ({ said, look, person, tim, BED, word, note, WORDS }) => {
+const LAID = [[48, 3, .06], [40, 4, .05], [26, -30, .1]], CALLIOPE = [.7, 2, 2.65, 4.55, 5.2];
+const TUCKED = [['echo', -88, 0], ['crack', -58, 2], ['nerve', 128, 1]], DARKER = [.04, .04, .1], PAPER = [.96, .93, .86], PEN = [.33, .29, .47], CORAL = [.93, .42, .42], WOOD = [[.16, .09, .13], [.27, .15, .17], [.42, .25, .2], [.6, .38, .27]], ROWS = [WORDS.slice(0, 3), WORDS.slice(3, 6), WORDS.slice(6)];
+return {
+song: 'story', heard: { bed: null, chair: 'funny', note: 'sad', air: 'uneasy', pin: null, board: null }, air: { bed: 'echo', chair: 'practice', note: 'echo', air: null, pin: 'echo', board: null },
+turns: { bed: ['burrow', 'echo', 'opening'], chair: ['rooms', 'people', 'decor'], note: ['burrow', 'echo', 'opening'], air: ['echo', 'opening'], pin: ['burrow', 'echo', 'opening'], board: ['echo', 'opening'] }, wide: { bed: 250, pin: 250 },
+beats: [
+{ s: 'bed', ms: 4600, fx: [[1.2, 'snore']], alt: 'Echo Caverns by night, with every candle lit. Old Wisdom has gone to bed, in four pieces, and each piece has a blanket of its own. Small germs are tucking him in. Timmy is there too.' },
+{ s: 'bed', who: 'Old Wisdom', say: 'What comes in four, and is lying down?', ms: 4100 },
+{ s: 'bed', who: 'Timmy', say: 'You.', ms: 2300 },
+{ s: 'bed', who: 'The dark', say: 'Good night.', ms: 4300, fx: [[.4, 'answered']] },
+{ s: 'bed', who: 'Timmy', say: 'Good night.', ms: 2700 },
+said('echo', 0, 5600, { alt: 'The practice, in the evening. Professor Quill is in the chair, and Timmy is beside him.' }), said('echo', 1, 4300),
+{ s: 'note', who: 'Timmy', say: '“I can’t come tomorrow. I’m sorry. It wasn’t you.”', ms: 5600, fx: [[.4, 'page']], alt: 'The note that was under Old Wisdom. It has been folded in four. It’s signed A.L., and this time nobody else has signed it.' },
+{ ...said('echo', 4, 5400), s: 'air', fx: [[.2, 'light']], alt: 'Quill’s little studio at night. The lamp over the door says he’s on the air. He has headphones on, and all the posters behind him are of endings.' },
+{ s: 'pin', ms: 5200, still: 1.9, fx: [[1.1, 'page']], alt: 'In the caverns, Timmy has pinned the note up again, low down on a stone. He puts it straight. Then he shakes his head.' },
+{ s: 'board', ms: 9200, still: 6.4, fx: [[1, 'calliope']], alt: 'The front desk, late. There’s a board on the wall with a pin for each candy wrapper, and some pins have nothing on them yet. By itself, very quietly, the radio plays five notes, backward. The orange cat looks up.' },
+],
+sets(k) {
+const { w, E, put, light, shade, box, X, Y, ease, stars, lamp, NIGHT, WARM, MOON } = k, has = k.has || (() => false), inside = (folk, cat) => w.practice(0, { folk, cat }), flick = i => 1 + (k.still ? 0 : .07 * Math.sin(w.time * 9 + i * 7) * Math.sin(w.time * 5.3 + i * 3));
+const land = () => { const at = w.land('echo'); at.reset(); at.well(3); at.film(null, true); at.draw({ X, Y, dt: k.still ? 0 : 1 / 60, heal: 0, fl: flick }); return at.env({ ...NIGHT, ray: [0, 0, 0, 0] }, 1, false); };
+const disc = (x, y, z, r, c) => { for (let q = -r + .5; q < r; q++) box(x, y + q, z, Math.round(Math.sqrt(r * r - q * q)), .5, c, 1); };
+const asleep = (h, f = 'gblink') => {
+const L = looks.of('wisdom'), breath = p => k.still ? 0 : Math.sin(w.time * 1.2 + p) * .014, a = E.SPR.wisdom.a[f]; LAID.forEach(([dx, dy, r], n) => put('wparts', n * 4, h + dx, dy - 3, -4 - n * 5, { rot: r, map: L.map, sy: 1 + breath(n + 1), bias: -.05 }));
+put('wisdom', a[0], h, 0, 20, { map: L.map, sy: 1 + breath(0), sx: 1 - breath(0) * .5 }); shade(h, 0, 20, 70); return L;
+};
+return {
+bed(t, i) {
+const env = land(); asleep(36, i === 1 ? 'gidle' : 'gblink');
+TUCKED.forEach(([id, x, p]) => { const G = looks.of(id), up = i === 3 && t > .5 && t < 2.4; put(G.small, k.still ? 0 : Math.floor(w.time * (up ? 7 : 2) + p) % 4, x, 0, 84 + p, { map: G.map, bias: .06, sx: x > 36 ? 1 : -1 }); shade(x, 0, 84 + p, 11); });
+k.timmy('timA', k.still ? 0 : Math.floor(t * 5) % 3, -24, 0, 90); light(-8, 46, 96, 110, .3, [1.25, 1.1, .85], .04); return { who: i === 1 ? 10 : -20, cam: [20, 56, 180], env };
+},
+chair(t, i) {
+const env = inside([person(REGULARS.quill, 46, 50, 'lie', 0, { y: 3 }), tim(32, 69, i === 5 ? 'work' : 'idle', 1)], BED), [x, y] = look(42, 16, 56); return { who: x, cam: [x, y, lerp(124, 98, (i - 5 + clamp(t / 6, 0, 1)) / 2)], env };
+},
+note(t) {
+box(0, 36, -60, 260, 200, [.24, .24, .4], 1); return { who: 0, cam: [0, 36, lerp(104, 92, ease(0, 5, t))], env: { ...NIGHT, vig: .7 } };
+},
+air(t) {
+box(0, 60, -60, 300, 200, WOOD[0], 1); put('quill', t < 3.4 && !k.still && Math.floor(t * 7) % 2 ? 1 : t > 3.8 ? 3 : 0, -6, 42, 60); return { who: -6, cam: [0, 60, 150], env: NIGHT };
+},
+pin(t) {
+const env = land(); asleep(110); k.timmy('timA', 0, -20, 0, 84); return { who: -10, cam: [0, 44, 120], env };
+},
+board(t) {
+box(0, 60, -60, 300, 200, WOOD[0], 1); return { who: 0, cam: [0, 60, 150], env: NIGHT };
+},
+};
+},
+};
 };
 });
 def("regions/echo.json", function(module, require){
@@ -135,20 +190,20 @@ bye: { tip: 'A TAIL. I’d been so worried.', bargain: 'If it falls over, it was
 });
 def("world/echo-looks.js", function(module, require){
 'use strict';
-const { swap, colors, worn } = require("world/looks.js"), CRACK = { voice: 'gingi', map: worn('crack'), goo: colors(['#fffcf4', '#e2d3c6', '#ffbb4d', '#a894a5']), glow: [1.3, 1.1, .8], chips: colors(['#f8f0e8', '#e2d3c6', '#ffd977']) };
+const { swap, colors, worn } = require("world/looks.js"), CRACK = { voice: 'crack', map: worn('crack'), goo: colors(['#fffcf4', '#e2d3c6', '#ffbb4d', '#a894a5']), glow: [1.3, 1.1, .8], chips: colors(['#f8f0e8', '#e2d3c6', '#ffd977']) };
 module.exports = {
-echo: { voice: 'tanny', heard: ['poof', 'reveal'], sheet: 'echo', small: 'echoling', k: .92, w: .66, hides: 1, map: worn('echo'), goo: colors(['#bfe6f3', '#8fc9e4', '#ffffff', '#3f73a8']), glow: [.7, 1, 1.5], face: [-4, 56, 64], reach: 50, plates: [.62, .85], moves: { ping: 'pinging', ring: 'ringing', boom: 'booming' } },
+echo: { voice: 'echo', heard: ['faded', 'shown'], sheet: 'echo', small: 'echoling', k: .92, w: .66, hides: 1, map: worn('echo'), goo: colors(['#bfe6f3', '#8fc9e4', '#ffffff', '#3f73a8']), glow: [.7, 1, 1.5], face: [-4, 56, 64], reach: 50, plates: [.62, .85], moves: { ping: 'pinging', ring: 'ringing', boom: 'booming' } },
 crack: { ...CRACK, sheet: 'crack', small: 'crackling', k: .66, w: .72, face: [-4, 40, 66], reach: 54, plates: [.75, .6], moves: { split: 'parting', snap: 'snapping', chip: 'chipping' } },
 half: { ...CRACK, sheet: 'crackh', small: 'crackling', k: .54, w: .46, face: [-8, 32, 46], reach: 42, plates: [.4, .5], moves: { snap: 'snapping', chip: 'chipping' } },
-bats: { voice: 'trep', sheet: 'bats', small: 'batling', k: .86, w: .84, map: worn('bats'), goo: colors(['#a873a3', '#83508c', '#eccbd4', '#43205c']), glow: [1.1, .8, 1.3], face: [-6, 42, 78], reach: 58, plates: [.8, .75], moves: { flit: 'fluttering', swarm: 'sneezing', swoop: 'swooping' } },
-nerve: { voice: 'fuso', heard: ['poof', 'light'], sheet: 'nerve', small: 'nerveling', k: 1.06, w: .8, hides: 1, map: swap(90, 110, 88), goo: colors(['#ffe883', '#f7cf5c', '#ffffff', '#94e2f8']), glow: [1.5, 1.3, .7], face: [2, 72, 66], reach: 62, plates: [.85, 1], moves: { coil: 'coiling', arc: 'arcing', surge: 'surging' } },
-wisdom: { voice: 'calculus', sheet: 'wisdom', small: 'wisling', k: 1.12, w: 1.1, hides: 1, web: 1, map: swap(107, 24, 41), goo: colors(['#d2c0ae', '#b59e94', '#fbf5e6', '#e88e8f']), glow: [1.3, 1.1, .8], face: [-28, 58, 96], reach: 84, plates: [1, .95], chips: colors(['#d2c0ae', '#b59e94', '#fbf5e6']), moves: { yawn: 'yawning', roll: 'rollover', press: 'pressing', riddle: 'riddling' } },
+bats: { voice: 'bats', sheet: 'bats', small: 'batling', k: .86, w: .84, map: worn('bats'), goo: colors(['#a873a3', '#83508c', '#eccbd4', '#43205c']), glow: [1.1, .8, 1.3], face: [-6, 42, 78], reach: 58, plates: [.8, .75], moves: { flit: 'fluttering', swarm: 'sneezing', swoop: 'swooping' } },
+nerve: { voice: 'nerve', heard: ['spent', 'charged'], sheet: 'nerve', small: 'nerveling', k: 1.06, w: .8, hides: 1, map: swap(90, 110, 88), goo: colors(['#ffe883', '#f7cf5c', '#ffffff', '#94e2f8']), glow: [1.5, 1.3, .7], face: [2, 72, 66], reach: 62, plates: [.85, 1], moves: { coil: 'coiling', arc: 'arcing', surge: 'surging' } },
+wisdom: { voice: 'wisdom', sheet: 'wisdom', small: 'wisling', k: 1.12, w: 1.1, hides: 1, web: 1, map: swap(107, 24, 41), goo: colors(['#d2c0ae', '#b59e94', '#fbf5e6', '#e88e8f']), glow: [1.3, 1.1, .8], face: [-28, 58, 96], reach: 84, plates: [1, .95], chips: colors(['#d2c0ae', '#b59e94', '#fbf5e6']), moves: { yawn: 'yawning', roll: 'rollover', press: 'pressing', riddle: 'riddling' } },
 };
 });
 def("regions/echo.js", function(module, require){
 'use strict';
 const PLACES = require("world/places.js"), ART = require("world/atlas.js"), { SCENES } = require("data/scenes.js"), { LOOKS } = require("world/looks.js");
-PLACES.echo = require("world/echo.js"); ART.sheets.echo = require("regions/echo.json"); SCENES.echo = require("regions/echo-scenes.js"); Object.assign(LOOKS, require("world/echo-looks.js"));
+PLACES.echo = require("world/echo.js"); PLACES.echo.film = require("world/echo-film.js"); ART.sheets.echo = require("regions/echo.json"); SCENES.echo = require("regions/echo-scenes.js"); Object.assign(LOOKS, require("world/echo-looks.js"));
 module.exports = { id: 'echo' };
 });
 window.BoardsPocket_echo = require("regions/echo.js");
