@@ -237,8 +237,8 @@ def opened(r, i):
 JOINED = (.05, .88, 1.71, 3.24, 4.07)      # when each of the five begins (world/ending.js draws them)
 def meadowhum(r, i):
     """Timmy's five notes. The tall mushroom has the first two to itself, small voices come in on the third, and by the fourth it's everybody, and the frogs."""
-    five = list(zip(JOINED, (60, 65, 67, 72, 69), (.8, .8, 1.5, .8, 2.5))); out = .9 * play('bottle', [(a, n - 12, d, .75) for a, n, d in five], 7.4) + .55 * play('bottle', [(a + .02, n, d, .6) for a, n, d in five], 7.4)
-    for who, (size, by, loud, since) in enumerate(((.72, 0, .5, 2), (.86, 0, .42, 2), (1.05, -12, .5, 3), (.66, 12, .2, 3), (1.7, -24, .5, 4))):
+    five = list(zip(JOINED, (60, 65, 67, 72, 69), (.8, .8, 1.5, .8, 2.5))); out = 1.7 * play('bottle', [(a, n - 12, d, .75) for a, n, d in five], 7.4) + 1.2 * play('bottle', [(a + .02, n, d, .6) for a, n, d in five], 7.4)
+    for who, (size, by, loud, since) in enumerate(((.72, 0, .27, 2), (.86, 0, .22, 2), (1.05, -12, .2, 3), (.66, 12, .11, 3), (1.7, -24, .17, 4))):
         for a, n, d in five[since:]: f = 440 * 2 ** ((n + by - 69) / 12) * (1 + r.normal(0, .003)); out = fit(out, at(a + .02 + .022 * who, loud * voice(r, [('m', 'm', f * .98, f, d)], size, .05, .06)))
     out = fit(out, .4 * play('panflute', [(a, n + 12, d, .5) for a, n, d in five[3:]], 7.4), *(at(a, .16 * frog(r, f, .3)) for a, f in ((3.3, 560), (4.2, 690), (5.0, 520), (5.62, 640), (6.3, 540)))); out = out[:int(7.2 * SR)]; k = int(.8 * SR); out[-k:] *= np.linspace(1, 0, k); return cut(out + .9 * reverb(np.stack([out] * 2), 'papilla').mean(0), 60, 5200)
 
@@ -275,7 +275,7 @@ EFFECTS = {
     'screw': E(screw, -21.5, 'fx-bridgeworks'), 'screwroar': E(screwroar, -17, 'fx-bridgeworks', .15), 'overbite': E(overbite, -20, 'fx-bridgeworks'), 'overbiteroar': E(overbiteroar, -15.5, 'fx-bridgeworks', .15), 'elastic': E(elastic, -21, 'fx-bridgeworks'), 'elasticroar': E(elasticroar, -17, 'fx-bridgeworks', .15), 'dentures': E(dentures, -20, 'fx-bridgeworks'), 'denturesroar': E(denturesroar, -15.5, 'fx-bridgeworks', .15), 'bruxa': E(bruxa, -19, 'fx-bridgeworks', .2), 'bruxaroar': E(bruxaroar, -14.5, 'fx-bridgeworks', .25),
     'rattle': E(rattle, -21, 'fx-bridgeworks'), 'knocked': E(knocked, -19, 'fx-bridgeworks', .15), 'stretch': E(stretch, -22, 'fx-bridgeworks'), 'gnash': E(gnash, -20, 'fx-bridgeworks'), 'cablecar': E(cablecar, -19, 'fx-bridgeworks', .25, 1), 'wound': E(wound, -26, 'fx-bridgeworks', .1, 1), 'hummed': E(hummed, -21, 'fx-bridgeworks', .1, 1),
     'candida': E(candida, -21, 'fx-papilla'), 'candidaroar': E(candidaroar, -16.5, 'fx-papilla', .15), 'fever': E(fever, -21.5, 'fx-papilla'), 'feverroar': E(feverroar, -16.5, 'fx-papilla', .15), 'lacework': E(lacework, -21.5, 'fx-papilla'), 'laceworkroar': E(laceworkroar, -17, 'fx-papilla', .15), 'crater': E(crater, -19.5, 'fx-papilla'), 'craterroar': E(craterroar, -15, 'fx-papilla', .2), 'shaggy': E(shaggy, -19, 'fx-papilla', .15), 'shaggyroar': E(shaggyroar, -14.5, 'fx-papilla', .25),
-    'coated': E(coated, -21, 'fx-papilla'), 'wiped': E(wiped, -20, 'fx-papilla'), 'struck': E(struck, -20, 'fx-papilla'), 'snipped': E(snipped, -21, 'fx-papilla'), 'opened': E(opened, -18.5, 'fx-papilla', .2), 'meadowhum': E(meadowhum, -20, 'fx-papilla', .1, 1),
+    'coated': E(coated, -21, 'fx-papilla'), 'wiped': E(wiped, -20, 'fx-papilla'), 'struck': E(struck, -20, 'fx-papilla'), 'snipped': E(snipped, -21, 'fx-papilla'), 'opened': E(opened, -18.5, 'fx-papilla', .2), 'meadowhum': E(meadowhum, -21, 'fx-papilla', .1, 1),
 }
 def effect(name, i):
     f, lufs = EFFECTS[name][:2]; x = cut(f(rng('fx', name, i), i), 28, 15000)
