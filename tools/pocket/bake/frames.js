@@ -77,7 +77,7 @@ exports.thanks={letter:[[0]],drawing:[[1]],plant:[[2]]};
 exports.kid0=folk(0);exports.kid1=folk(1);
 
 /* what can't be bought (src/boards/pocket/data/things.js): the Red Complex's flag, a friend in clay, and one thing for each season */
-exports.keep={flag:[[0]],pal:[[1]],winter:[[2]],spring:[[3]],summer:[[4]],fall:[[5]],molar:[[6]],diploma:[[7]],jar:[[8]],crystal:[[9]],buoy:[[10]],car:[[11]],hum:[[12]],answer:[[13]]};
+exports.keep={flag:[[0]],pal:[[1]],winter:[[2]],spring:[[3]],summer:[[4]],fall:[[5]],molar:[[6]],diploma:[[7]],jar:[[8]],crystal:[[9]],buoy:[[10]],car:[[11]],hum:[[12]],answer:[[13]],bell:[[14]]};
 /* what the milestones earn, on a shelf (src/boards/pocket/data/milestones.js names them in this order), and the notice board in the front yard */
 exports.award=Object.fromEntries(['lantern','book','anchor','peak','boat','flower','chart','heart','key','brush','candy','paw','hat','glass','pin','cap'].map((k,i)=>[k,[[i]]]));exports.notice={board:[[16]]};
 /* Floss, out of the basket. Sitting: the tail goes, and the last one is a slow blink */
@@ -168,6 +168,7 @@ exports.storm={ gidle:seq(6,k=>G({...exQ,t:k*TAU,x:-k*TAU,sq:.05*Math.sin(k*TAU)
  ...hits({...exQ,c:.1}), ghurt:some({...exQ,br:-.2},[{t:1,sq:-.05,lean:.14,mo:.5,lid:.4,w:.5},{t:2,sq:.1,lean:.06,lid:.4,w:.4},{t:3,sq:.03,lean:.02}]), die:some({...exQ,br:-.45,ly:.2},[{t:1,sq:-.04,lean:.08,mo:.6,lid:.05},{t:2,sq:.08,mo:.7,lid:.1,al:.4,ar:.5},{t:3,sq:.2,mo:.5,lid:.6},{t:4,sq:.36,mo:.1,lid:1}]) };
 exports.car={ ...calm(exC,5), wind:some(exC,[{t:1,sq:.16,lean:.08,ar:.4},{t:1.7,sq:.26,lean:.14,ar:.8,mo:.4}]), rattle:seq(4,k=>G({...exC,t:k*TAU,sq:.14*Math.sin(k*TAU),lean:.1*Math.cos(k*TAU),mo:.7,lid:.1,al:.5,ar:.5,w:.6})), ...hits(exC) };
 exports.plateling=tiny({});exports.mixling=tiny({});exports.hiloling=tiny({x:.5,});exports.gaugeling=tiny({x:0});exports.stormling=tiny({c:.02});exports.palP=pal();exports.palI=pal();exports.palN=pal().map((q,i)=>{q[11]=[.5,.35,.95][i];return q});
+exports.wheel=[0,1,2,3].map(i=>[i/4*2]);exports.cell=[0,1,2,3].map(i=>[i*Math.PI/2]);
 exports.nell=[[0,.3,0,-.3,0,-.02,0,.3],[.6,.4,0,-.3,.1,.03,0,.24],[.15,-.8,0,.3,-.6,-.05,0,.4],[.2,-1,0,-.4,-.6,.05,0,.46],[.45,.4,0,-.3,.2,.04,1,.2],[0,1,0,-.3,.2,-.05,0,.06],[1,1,1,0,0,.08,0,0],[.2,-.6,0,-.4,0,.02,1,.5],[0,.1,0,1,.4,-.07,0,.36]];
 exports.quill=[[0,.3,0,-.3,0,-.02,0,.34],[.7,.3,0,-.3,.1,.03,0,.3],[.2,-.9,0,.4,-.6,-.06,0,.2],[.2,-1,0,-.4,-.6,.05,0,.5],[.45,.4,0,-.3,.2,.04,1,.26],[0,1,0,-.3,.2,-.05,0,.1],[1,1,1,0,0,.08,0,0],[.2,-.6,0,-.4,0,.02,1,.5],[0,.1,0,1,.4,-.07,0,.4]];
 exports.captain=[[0,.1,0,-.3,0,0,0,.42],[.7,.1,0,-.3,0,.03,0,.38],[.2,-.8,0,.3,.6,-.05,0,.1],[.3,-1,0,-.3,-.5,-.04,0,.45],[.5,.2,0,-.7,.3,.05,1,.3],[0,1,0,-.3,.1,.05,0,.2],[1,1,1,0,0,-.07,0,0],[.2,-.6,0,-.4,0,.02,1,.55],[0,-.3,0,1,-.1,-.06,0,.5]];

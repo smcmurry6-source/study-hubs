@@ -80,8 +80,17 @@ J.xgarland={...J.garland,name:'xgarland',src:['caverns.glsl'],def:'#define GARLA
 for(let i=0;i<4;i++)J['xvillage'+i]=xx('xvillage'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
 for(const [i,k,w,h,ox,oy,yaw] of[[48,'cavern',136,84,68,72,.2],[49,'hopeful6',96,84,58,72,.3],[50,'box6',124,128,62,116,.25],[51,'optician',132,92,70,80,.2],[52,'jigsaw',128,88,66,76,.2]])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w,h,ox,oy,yaw,pitch:.2,frames:F.quiet};
 for(const [i,k] of[[53,'cavA'],[54,'cavB']])J[k]={...J.gumA,name:k,def:'#define WHO '+i};
+/* The Red Line. What goes by is 640 across, and joins up with itself */
+const rr=(name,def,o)=>({...e(name,def,o),src:['redline.glsl']});
+J.rground=rr('rground','GROUND',{w:760,h:172,ox:380,oy:98});J.rfar=rr('rfar','FAR',{w:640,h:190,ox:320,oy:166,pitch:.08,near:420,z0:-260,z1:80});J.rceil=rr('rceil','CEIL',{w:640,h:120,ox:320,oy:40,pitch:-.12});J.rfore=rr('rfore','FORE',{w:640,h:116,ox:320,oy:76,pitch:.1});J.rtrack=rr('rtrack','TRACK',{w:640,h:84,ox:320,oy:-52});
+for(const [i,k] of[[0,'heart'],[1,'liver'],[2,'kidney']])for(let j=0;j<2;j++)J['r'+k+j]=rr('r'+k+j,'VILLAGE\n#define STOP '+i,{w:200,h:206,ox:200-200*j,oy:180});
+J.rwheel=rr('rwheel','WHEEL',{w:28,h:28,ox:14,oy:14,pitch:.1,near:60,neps:.5,aos:.3,z0:-100,z1:100,frames:F.wheel});J.rcell=rr('rcell','CELL',{w:36,h:34,ox:20,oy:18,yaw:-.2,pitch:.1,near:60,neps:.5,aos:.3,z0:-100,z1:100,frames:F.cell});
+for(const [i,k,w,h,ox,oy,yaw] of[[55,'window',124,94,62,84,.2],[56,'hopeful7',116,88,50,78,.3],[57,'box7',104,84,56,70,.3],[58,'pigeon',128,98,58,86,.25],[59,'inspector',108,90,56,78,.3]])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w,h,ox,oy,yaw,pitch:.2,frames:F.quiet};
+for(const [i,k] of[[60,'redA'],[61,'redB']])J[k]={...J.gumA,name:k,def:'#define WHO '+i};
+J.rgarland={...J.garland,name:'rgarland',src:['redline.glsl'],def:'#define GARLAND',h:48};J.rmappic={...J.mappic,name:'rmappic',src:['redline.glsl'],def:'#define MAP',oy:32};
 J.captain={name:'captain',src:['cast.glsl'],def:'#define WHO 2',w:88,h:92,ox:44,oy:52,yaw:-.28,pitch:.08,frames:F.captain};
 J.gus={...J.captain,name:'gus',def:'#define WHO 3',frames:F.gus};
+J.nell={...J.captain,name:'nell',def:'#define WHO 6',frames:F.nell};
 J.quill={...J.captain,name:'quill',def:'#define WHO 5',frames:F.quill};
 J.fern={...J.captain,name:'fern',def:'#define WHO 4',frames:F.fern};
 J.gondola={name:'gondola',src:['canals.glsl'],def:'#define GONDOLA',w:130,h:60,ox:65,oy:44,yaw:.2,pitch:.2,frames:F.raft};
