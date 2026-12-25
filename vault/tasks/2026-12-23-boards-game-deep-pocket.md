@@ -94,7 +94,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] The boards hub live with the game
 - [ ] The lore, threads, callbacks and small details of [LORE.md](../../docs/boards/game/LORE.md) (DP-09b, every region, paid off in DP-18; Sam, 2026-12-23)
 - [x] More than one song a place, cycling, and music that reacts to the game ([ART_AND_SOUND.md](../../docs/boards/game/ART_AND_SOUND.md), DP-10c, 2026-12-24; Sam, 2026-12-23)
-- [ ] Two songs with their reacting parts for each of the other seven regions, by ART_AND_SOUND.md's recipe (DP-11 to DP-18). *Enamel Heights (DP-11b), the Canals (DP-12b), Bridgeworks (DP-13b), Papilla Meadows (DP-14b), Echo Caverns (DP-15b) and The Red Line (DP-16b) have theirs, 2026-12-25; one region to go: The Night Fair*
+- [x] Two songs with their reacting parts for each of the other seven regions, by ART_AND_SOUND.md's recipe (DP-11 to DP-18). *Enamel Heights (DP-11b), the Canals (DP-12b), Bridgeworks (DP-13b), Papilla Meadows (DP-14b), Echo Caverns (DP-15b) The Red Line (DP-16b) and The Night Fair (DP-17b) have theirs, 2026-12-25*
 - [x] Room for the last films: `more.js` is at 53.9 of 60 KB with five of them, so give the films a file of their own, or each region its own (DP-15; BUILD.md, DP-14b's note). *Each is in its region's own script since DP-15, 2026-12-25: `more.js` is at 44.3*
 - [x] More room for colors before DP-14 draws a region: five ramps are left, 123 to 127 (BUILD.md, DP-13's note). *DP-14 needed none of them, 2026-12-25: it shares older ramps, swapped when they're drawn, and the next regions can too*
 - [ ] Sam's word on the whole of the music, from the recording of 2026-12-24 or by playing: only the first six songs were heard before the rest were written
@@ -191,5 +191,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - 2026-12-25: **DP-17 done**: The Night Fair, the last region, with five germs, the Ringmaster's three acts, five people to meet, stalls with true odds, Pip's three nights and how the fair fills up. Split as the last ones were: its songs, sounds and staged ending are DP-17b, and Gumwood's music plays there until then.
   Looked at by script, not on a real phone. Pip's, the germs' and everyone else's lines are the agent's writing, and so is telling S. is Sweet here (OUTLINE.md's plan). **Next: DP-16c, the cat is Mason, then DP-17b.**
 - 2026-12-25: **DP-16c done**: Timmy names the cat in the opening ("Mason. You look like a Mason."), and every line, card and job says Mason. The film is 19 beats and exactly the 75 seconds it may be. The crates' "not the cat" is untouched, for DP-18. Looked at by script, not on a real phone. **Next: DP-17b.**
+- 2026-12-25: **DP-17b done**: The Night Fair has two songs of its own that react as the others do (the calliope plays the five notes backward until the first night's won), its germs' voices, air and effects, and a film of 9 beats that ends Pip's story and fills the board of wrappers. All eight regions are finished. Measured and looked at by script, not on a real phone; an agent can't hear, so whether the songs are any good is Sam's to say.
+  Sweet's and Pip's lines are the agent's writing. **Next: DP-18, The story whole, which is a ▲: Sam says go, its script is written first, and Sam reads it before anything is built.**
 
 ## Outcome

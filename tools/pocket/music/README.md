@@ -24,6 +24,7 @@ node ../push.mjs                     # puts it on the audio site and turns it on
 | `meadows.py` | Papilla Meadows' two songs |
 | `caverns.py` | Echo Caverns' two songs |
 | `trains.py` | The Red Line's two songs |
+| `fairground.py` | The Night Fair's two songs |
 | `others.py` | Gumwood's second song, two more for each time of day at the practice, and the ten radio tunes |
 | `moods.py` | What makes the songs listen: the modes (low health, a boss's last quarter, home, the camp...), the build and season layers, the beds a region grows through, the stories and the opening; and `CYCLES`, which songs share a place |
 | `fx.py` | The effects, each made three times (`EFFECTS`: how loud, which file, how much echo), the air of a place, and what's outside the practice (rain, wind, birds, crickets) |
@@ -32,6 +33,7 @@ node ../push.mjs                     # puts it on the audio site and turns it on
 
 - **Layers.** `bed` always; `tune`, which steps back while a question is up; `fight`; `spark` at four right in a row. In the boss's song
   the fight layer waits until it's grumpy.
+- **Backward:** a part marked `flip` is played as a tape is, each note swelling up and stopping dead, where it's written. The layer `sore` is only in the bed of a place that isn't well yet (`bed0`): the Night Fair's calliope.
 - **A new region** (from DP-11): two songs and their reacting parts, as the recipe in ART_AND_SOUND.md ("A region's music") says; its
   germs' voices, each with a roar, in a pack of their own in `fx.py` (`fx-<region>`), named by `voice` in `world/looks.js`; its air (`air-<region>`).
   The player asks for each by the region's name. `fx-gumwood` always loads too: the shared moves and the boss are in it.
