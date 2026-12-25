@@ -106,7 +106,8 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] Five in each of the other twelve rooms: `practice` in `data/notice.js`, by DP-18
 - [x] The opening's theme arranged to its five scenes ([OPENING.md](../../docs/boards/game/OPENING.md)): done in DP-10c, 2026-12-24
 - [ ] The cat is named Mason, by Timmy, in the opening (Sam, 2026-12-25): DP-16c in BUILD.md, before DP-17
-- [ ] Sam's yes or no: did Linwood call the cat Floss? The agent's suggestion, to settle with DP-18's script
+- [x] Sam's yes or no: did Linwood call the cat Floss? Yes (2026-12-25)
+- [ ] The finale has Linwood call the cat Floss, which pays off the crates' "not the cat" (DP-18)
 - [ ] The secondhand chair's tape and the buckets in the corners (OPENING.md) aren't drawn: with DP-20's look at everything
 - [x] The almanac's page of eight gaps for the wrappers' words (DP-10a, 2026-12-24); Gumwood's is saved as `wrap:gumwood`
 - [x] Room in the save: its very largest is 30,179 of 31,744 bytes at DP-10a, and the test stops at 31,109 (2026-12-24)
