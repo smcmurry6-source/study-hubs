@@ -1360,12 +1360,15 @@ W.free(r); Object.assign($('shout').style, { left: r.x + 'px', top: r.y + 'px', 
 follow();   // out from under a sheet at once, not when the scene is next drawn
 }
 watch.observe($('panel')); watch.observe($('play')); watch.observe($('home')); watch.observe($('place'));
-let held = 0;
+let held = 0, tapped = 0; const LULL = 350; el.addEventListener('pointerdown', () => { tapped = performance.now(); }, true);
+function settle(p) {
+const n = ++held; let seen = 0; p.style.pointerEvents = 'none';
+const look = () => { if (n !== held) return; const left = Math.max(seen, tapped) + LULL - performance.now(); if (left > 0) setTimeout(look, left); else p.style.pointerEvents = ''; }; requestAnimationFrame(() => { seen = performance.now(); look(); });
+}
 const hold = on => { $('panel').inert = on; el.classList.toggle('dp-held', on); };
 function sheet(html, label) {
 const p = $('panel'); p.hidden = true; p.classList.remove('dp-turn'); hold(false); p.innerHTML = '<div class="dp-sheet">' + html + '</div>'; if (label) p.setAttribute('aria-label', label); else p.removeAttribute('aria-label');
-p.style.pointerEvents = 'none'; clearTimeout(held); held = setTimeout(() => { p.style.pointerEvents = ''; }, 350);
-void p.offsetWidth; p.hidden = false; $('play').hidden = $('home').hidden = $('now').hidden = true; p.focus({ preventScroll: true }); layout(); return p;
+settle(p); void p.offsetWidth; p.hidden = false; $('play').hidden = $('home').hidden = $('now').hidden = true; p.focus({ preventScroll: true }); layout(); return p;
 }
 function home(now, list) {
 $('panel').hidden = $('play').hidden = true; hold(false); $('now').innerHTML = `<span>${esc(now.day)}</span><b>$${now.money.toLocaleString('en-US')}</b>`; const nav = $('home'), had = nav.contains(document.activeElement) && document.activeElement.id;
