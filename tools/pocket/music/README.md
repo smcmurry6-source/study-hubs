@@ -21,6 +21,7 @@ node ../push.mjs                     # puts it on the audio site and turns it on
 | `heights.py` | Enamel Heights' two songs |
 | `canals.py` | The Canals' two songs |
 | `bridges.py` | Bridgeworks' two songs |
+| `meadows.py` | Papilla Meadows' two songs |
 | `others.py` | Gumwood's second song, two more for each time of day at the practice, and the ten radio tunes |
 | `moods.py` | What makes the songs listen: the modes (low health, a boss's last quarter, home, the camp...), the build and season layers, the beds a region grows through, the stories and the opening; and `CYCLES`, which songs share a place |
 | `fx.py` | The effects, each made three times (`EFFECTS`: how loud, which file, how much echo), the air of a place, and what's outside the practice (rain, wind, birds, crickets) |
@@ -32,6 +33,7 @@ node ../push.mjs                     # puts it on the audio site and turns it on
 - **A new region** (from DP-11): two songs and their reacting parts, as the recipe in ART_AND_SOUND.md ("A region's music") says; its
   germs' voices, each with a roar, in a pack of their own in `fx.py` (`fx-<region>`), named by `voice` in `world/looks.js`; its air (`air-<region>`).
   The player asks for each by the region's name. `fx-gumwood` always loads too: the shared moves and the boss are in it.
+- **One render at a time.** Each run writes `list.json` when it ends, from the code it started with. `python3 render.py list` writes it again from what's in `out/`.
 - **Timmy's five notes** are C F G C A over F. Every region has them somewhere.
 - **A new effect** is played as `sound.play('name')`, or `w.sfx('name', x)` from the scene. `tools/ci/game-data.test.js` fails on one that
   is played and not made, and on one that is made and never played.

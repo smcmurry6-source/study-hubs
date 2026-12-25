@@ -32,6 +32,8 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-25 (Boards branch only, Deep Pocket: Papilla Meadows' sound, and how Fern's story ends)** — Papilla Meadows has two songs of its own, voices for its five germs, crickets and frogs, and a short film after Fern's third night: a bath, a bench with nobody on it, five notes the whole meadow knows, and a light across the street.
+  It can be skipped, is told in words if its pictures don't load, and plays again from the almanac.
 - **2026-12-25 (Boards branch only, Deep Pocket: Papilla Meadows)** — A fifth place to go at night, once Gus's story is told: a pink meadow under a big moon, with mushrooms people live in. A mushroom grows beside Timmy and opens every third turn, to heal, Block or dose every germ. Five new germs (Candida, whose white coat wipes off,
   Fever, who sleeps until you're low, Lacework and her webs, the Crater, who mostly hurts itself, and Old Shaggy, who wants a bath), five new people to meet, and three nights with Fern, who prefers plants. Flowers come up as it heals.
 - **2026-12-25 (Boards branch only, Deep Pocket: Bridgeworks' sound, and how Gus's story ends)** — Bridgeworks has two songs of its own, voices for its five germs, gulls and a tug in the distance, a bell on the cable car, and a short film after Gus's third night: who hums to Bruxa, what's in Rosa's bag, and a clock nobody came back for.
