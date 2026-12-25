@@ -28,11 +28,14 @@ baby('screwling','screw',.33);baby('bitling','overbite',.31);baby('elastling','e
 /* Papilla Meadows' */
 own('candida','candida',.8,132,112,68,98);own('fever','fever',.8,140,124,74,108);own('lacework','lacework',.84,138,100,70,88);own('crater','crater',0,226,142,114,116,{neps:.7,aos:.7});own('shaggy','shaggy',0,228,178,116,158,{neps:.7,aos:.7});
 baby('candling','candida',.33);baby('feverling','fever',.29);baby('laceling','lacework',.33);baby('craterling','crater',.24);baby('shagling','shaggy',.24);
+/* Echo Caverns' */
+own('echo','echo',.84,120,122,60,108);own('crack','crack',.84,128,96,64,84);own('crackh','crack',.7,100,84,52,70,{def:'#define HALF'});own('bats','bats',.86,176,124,88,108);own('nerve','nerve',.96,164,142,88,124,{neps:.7,aos:.6});own('wisdom','wisdom',0,176,150,128,132,{neps:.7,aos:.7});own('wparts','wisdom',0,160,136,38,118,{def:'#define PART',neps:.7,aos:.7});
+baby('echoling','echo',.32);baby('crackling','crack',.36);baby('batling','bats',.3);baby('nerveling','nerve',.27);baby('wisling','wisdom',.28);
 baby('mutling','mutans',.32);baby('lactling','lacto',.3);baby('gremling','gremlin',.34);baby('chalkling','whitespot',.24);baby('cavling','cavity',.22);
 /* who comes along with Timmy, one a small germ (a new region adds its three), and what each kit puts on his head: they turn and tip with him, so they're seen from where he is */
 const pal=(name,file,def)=>{J[name]={name,src:['eyes.glsl',file+'.glsl',...(file==='germ'?[]:['size.glsl'])],def,w:48,h:44,ox:24,oy:36,yaw:-.5,pitch:.2,neps:.4,aos:.2,frames:F[name]}};
 pal('palG','germ','#define BABY\n#define BABYK .185');pal('palT','trep','#define SIZE .25');pal('palF','fuso','#define SIZE .25');pal('palM','mutans','#define SIZE .25');pal('palL','lacto','#define SIZE .23');pal('palR','gremlin','#define SIZE .25');
-pal('palW','wisp','#define SIZE .24');pal('palE','faecalis','#define SIZE .26');pal('palO','rafter','#define SIZE .27');pal('palS','screw','#define SIZE .24');pal('palB','overbite','#define SIZE .23');pal('palK','elastic','#define SIZE .22');pal('palC','candida','#define SIZE .24');pal('palV','fever','#define SIZE .22');pal('palY','lacework','#define SIZE .25');
+pal('palW','wisp','#define SIZE .24');pal('palE','faecalis','#define SIZE .26');pal('palO','rafter','#define SIZE .27');pal('palS','screw','#define SIZE .24');pal('palB','overbite','#define SIZE .23');pal('palK','elastic','#define SIZE .22');pal('palC','candida','#define SIZE .24');pal('palV','fever','#define SIZE .22');pal('palY','lacework','#define SIZE .25');pal('palX','echo','#define SIZE .23');pal('palQ','crack','#define SIZE .27');pal('palH','bats','#define SIZE .22');
 J.hats={name:'hats',src:['hats.glsl'],w:52,h:44,ox:26,oy:32,yaw:-.5,pitch:.2,neps:.5,aos:.35,frames:F.hats};
 J.pool={name:'pool',src:['raft.glsl'],def:'#define POOL',w:270,h:80,ox:135,oy:26,yaw:0,pitch:.2,near:260,frames:F.raft};
 J.raft={name:'raft',src:['raft.glsl'],w:240,h:150,ox:110,oy:128,yaw:0,pitch:.2,near:260,frames:F.raft};
@@ -67,8 +70,16 @@ for(let i=0;i<4;i++)J['pvillage'+i]=pa('pvillage'+i,'VILLAGE',{w:180,h:190,ox:36
 J.sprout={name:'sprout',src:['papilla.glsl'],def:'#define SPROUT',w:46,h:48,ox:23,oy:40,yaw:-.3,pitch:.2,neps:.5,aos:.35,frames:F.sprout};
 for(const [i,k,w,h,ox,oy,yaw] of[[41,'fence2',132,92,66,82,.25],[42,'hopeful5',100,90,50,78,.3],[43,'box5',118,84,56,68,.3],[44,'choir',136,72,68,60,.25],[45,'barber',120,84,62,72,.3]])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w,h,ox,oy,yaw,pitch:.2,frames:F.quiet};
 for(const [i,k] of[[46,'papA'],[47,'papB']])J[k]={...J.gumA,name:k,def:'#define WHO '+i};
+/* Echo Caverns' own layers (caverns.glsl) */
+const xx=(name,def,o)=>({...e(name,def,o),src:['caverns.glsl']});
+J.xground=xx('xground','GROUND',{w:760,h:200,ox:380,oy:76});J.xfar=xx('xfar','FAR',{w:640,h:220,ox:320,oy:200,pitch:.08,near:420,z0:-260,z1:80});J.xceil=xx('xceil','CEIL',{w:700,h:158,ox:350,oy:44,pitch:-.12});J.xfore=xx('xfore','FORE',{w:760,h:130,ox:380,oy:90,pitch:.1});
+J.xgarland={...J.garland,name:'xgarland',src:['caverns.glsl'],def:'#define GARLAND',h:48};J.xmappic={...J.mappic,name:'xmappic',src:['caverns.glsl'],def:'#define MAP',oy:50};
+for(let i=0;i<4;i++)J['xvillage'+i]=xx('xvillage'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
+for(const [i,k,w,h,ox,oy,yaw] of[[48,'cavern',136,84,68,72,.2],[49,'hopeful6',96,84,58,72,.3],[50,'box6',124,128,62,116,.25],[51,'optician',132,92,70,80,.2],[52,'jigsaw',128,88,66,76,.2]])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w,h,ox,oy,yaw,pitch:.2,frames:F.quiet};
+for(const [i,k] of[[53,'cavA'],[54,'cavB']])J[k]={...J.gumA,name:k,def:'#define WHO '+i};
 J.captain={name:'captain',src:['cast.glsl'],def:'#define WHO 2',w:88,h:92,ox:44,oy:52,yaw:-.28,pitch:.08,frames:F.captain};
 J.gus={...J.captain,name:'gus',def:'#define WHO 3',frames:F.gus};
+J.quill={...J.captain,name:'quill',def:'#define WHO 5',frames:F.quill};
 J.fern={...J.captain,name:'fern',def:'#define WHO 4',frames:F.fern};
 J.gondola={name:'gondola',src:['canals.glsl'],def:'#define GONDOLA',w:130,h:60,ox:65,oy:44,yaw:.2,pitch:.2,frames:F.raft};
 J.crew={name:'crew',src:['canals.glsl'],def:'#define BOAT',w:240,h:80,ox:120,oy:40,yaw:0,pitch:.2,near:260,frames:F.raft};J.crewb={name:'crewb',src:['canals.glsl'],def:'#define BOAT\n#define BACK',w:240,h:150,ox:120,oy:126,yaw:0,pitch:.2,near:260,frames:F.raft};

@@ -3,5 +3,5 @@
    there is to notice in more.js and talk.json. Its own limit is GAME_REGION_LIMIT in src/boards/config.js. */
 'use strict';
 const PLACES = require('../world/places.js'), ART = require('../world/atlas.js'), { SCENES } = require('../data/scenes.js'), { LOOKS } = require('../world/looks.js');
-PLACES.canals = require('../world/canals.js'); ART.sheets.canals = require('./canals.json'); SCENES.canals = require('./canals-scenes.js'); Object.assign(LOOKS, require('../world/canals-looks.js'));
+PLACES.canals = require('../world/canals.js'); PLACES.canals.film = require('../world/canals-film.js'); ART.sheets.canals = require('./canals.json'); SCENES.canals = require('./canals-scenes.js'); Object.assign(LOOKS, require('../world/canals-looks.js'));
 module.exports = { id: 'canals' };

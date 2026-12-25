@@ -77,12 +77,12 @@
     /* the sheets, two pictures each: what every pixel is made of, exact, and its shape (which way it faces and how near), in gray at half the
        size. There is room for seven at a time. The first three are always here; the others take turns: the burrow or the practice's rooms, a region's own
        sheet or the practice's people, and one season. The last is the decorations', which atlas.js doesn't know: add(name, where its pictures are); tile(name, is it a floor?) is a wallpaper's number for a sprite's map. use(name) says whose turn it is. A sprite of a sheet that isn't in yet, or whose turn it isn't, isn't drawn */
-    const PLACE = { pocket: 0, burrow: 1, rooms: 1, clinic: 2, gumwood: 3, enamel: 3, canals: 3, bridgeworks: 3, papilla: 3, people: 3, yard: 4, winter: 5, spring: 5, summer: 5, fall: 5, decor: 6, opening: 6 }, PLACES = 7;
+    const PLACE = { pocket: 0, burrow: 1, rooms: 1, clinic: 2, gumwood: 3, enamel: 3, canals: 3, bridgeworks: 3, papilla: 3, echo: 3, people: 3, yard: 4, winter: 5, spring: 5, summer: 5, fall: 5, decor: 6, opening: 6 }, PLACES = 7;
     const names = Object.keys(ART.sheets), sheets = names.map(() => null), SPR = {}, turn = [0, 1, 2, 3, names.indexOf('yard'), names.indexOf('winter'), names.indexOf('decor')], picture = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Could not load ' + n)); i.src = url(n + '.webp'); });
     const UNITS = [0, PLACES].map(k => Array.from({ length: PLACES }, (_, i) => i + k)), none = [tex(g.NEAREST, 1, 1), tex(g.LINEAR, 1, 1)];
     async function load(n) {
       const at = names.indexOf(n); if (sheets[at]) return; const [a, b, s] = await Promise.all([picture(n), picture(n + '-shape'), ART.sheets[n].s || fetch(url(n + '.json')).then(r => { if (!r.ok) throw new Error('Could not load ' + n); return r.json(); })]); if (sheets[at] || E.dead) return;
-      ART.sheets[n].s = s;      // a season's frames come with its pictures: a page needs one season's (tools/boards/frames.cjs)
+      ART.sheets[n].s = s;      // a season's frames, and Gumwood's, come with their pictures (tools/boards/frames.cjs)
       sheets[at] = up({ a, b }); learn(at);
     }
     /* on the graphics chip. A region that isn't tonight's is let go of there (free), and put back when it's its turn: its pictures stay, for the page's own */

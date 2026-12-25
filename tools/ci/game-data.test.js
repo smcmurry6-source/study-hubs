@@ -89,7 +89,7 @@ test('every sound the game plays is in the packs, every one in them is played, a
   ok(!voices.has(undefined), 'every look has a voice');
   for (const m of all.matchAll(/\b(?:sound\.play|play|sfx|did)\(([^;]*)/g)) for (const q of m[1].split(/=>|\)[,;]? /)[0].replace(/[!=]== '\w+'/g, '').matchAll(/'([a-z]+)'/g)) played.add(q[1]);
   Object.values(all.match(/const HIT = \{([^}]*)/)[1].matchAll(/'(\w+)'/g).toArray()).forEach(m => played.add(m[1]));
-  for (const B of [data('opening.js'), ...Object.values(require(path.join(src, 'world/ending.js'))).map(e => e.beats)]) for (const b of B) (b.fx || []).forEach(f => played.add(f[1]));      // the films
+  for (const B of [data('opening.js'), ...ALL.map(require(path.join(src, 'world/ending.js'))).filter(Boolean).map(e => e.beats)]) for (const b of B) (b.fx || []).forEach(f => played.add(f[1]));      // the films
   eq([...played].filter(n => !cues[n]), [], 'played, but not made'); eq(keys(cues).filter(n => n !== 'room' && !played.has(n)), [], 'made, but never played');
   for (const n in cues) { ok(cues[n].length % 2 === 1 && cues[n].length >= 3, n); let end = 0; for (let i = 1; i < cues[n].length; i += 2) { ok(cues[n][i] >= end, n); end = cues[n][i] + cues[n][i + 1]; } } eq(cues.right.length, 17, 'eight steps');
   // each section of each song has a bed (a region's, one for each night of its story), and every layer it says it has is there. What stands in for a song is one too

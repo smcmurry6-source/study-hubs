@@ -32,6 +32,8 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-25 (Boards branch only, Deep Pocket: Echo Caverns)** — A sixth place to go at night, once Fern's story is told: a dark cathedral of bone hung with x-ray films. Each right answer in a row lights more of the room, and a wrong one puts it out. Five new germs (Echo hides its move until you light it; Old Wisdom comes apart a piece at a time), five people to meet, Professor Quill's three nights, and the last of the tidy notes. Its own music, sounds and film come next (DP-15b).
+
 - **2026-12-25 (Boards branch only, Deep Pocket: Papilla Meadows' sound, and how Fern's story ends)** — Papilla Meadows has two songs of its own, voices for its five germs, crickets and frogs, and a short film after Fern's third night: a bath, a bench with nobody on it, five notes the whole meadow knows, and a light across the street.
   It can be skipped, is told in words if its pictures don't load, and plays again from the almanac.
 - **2026-12-25 (Boards branch only, Deep Pocket: Papilla Meadows)** — A fifth place to go at night, once Gus's story is told: a pink meadow under a big moon, with mushrooms people live in. A mushroom grows beside Timmy and opens every third turn, to heal, Block or dose every germ. Five new germs (Candida, whose white coat wipes off,

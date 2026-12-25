@@ -4,7 +4,7 @@
 'use strict';
 const { ROOM } = require('../world/plan.js'), T = require('../rules/talk.js'), { first } = require('../rules/memory.js');
 /* the word in each region's wrapper, and where it's caught. All eight, in the end: come and see me I kept your seat (docs/boards/game/OUTLINE.md) */
-const WRAPS = { gumwood: { name: 'Something striped in the fence', word: 'kept', at: [57, 30, 1], needs: 'told1' }, enamel: { name: 'Something striped on a crystal', word: 'your', at: [101, 15, 1], needs: 'dot1' }, canals: { name: 'Something striped on a mooring pole', word: 'see', at: [118, 26, 1], needs: 'juno1' }, bridgeworks: { name: 'Something striped between the rails', word: 'seat', at: [112, 5, 1], needs: 'gus1' }, papilla: { name: 'Something striped in the clover', word: 'and', at: [88, 13, 1], needs: 'fern1' } };
+const WRAPS = { gumwood: { name: 'Something striped in the fence', word: 'kept', at: [57, 30, 1], needs: 'told1' }, enamel: { name: 'Something striped on a crystal', word: 'your', at: [101, 15, 1], needs: 'dot1' }, canals: { name: 'Something striped on a mooring pole', word: 'see', at: [118, 26, 1], needs: 'juno1' }, bridgeworks: { name: 'Something striped between the rails', word: 'seat', at: [112, 5, 1], needs: 'gus1' }, papilla: { name: 'Something striped in the clover', word: 'and', at: [88, 13, 1], needs: 'fern1' }, echo: { name: 'Something striped, by the rail', word: 'come', at: [88, 13, 1], needs: 'quill1' } };
 module.exports = function notice(g) {
   const { page, save, sound } = g, box = page.$('hots'), W = () => g.world(); let list = [], n = 0, up = 0;
   const spot = (o, more = 0) => o.room ? (([x, y]) => ({ x, y }))(W().onPage([ROOM[o.room].x + o.at[0], o.at[1] + more, ROOM[o.room].z + o.at[2]])) : W().at(o.at[0], o.at[1] + more, o.at[2]).page;
@@ -24,7 +24,7 @@ module.exports = function notice(g) {
     for (const o of list) { const p = spot(o), k = Math.hypot(p.x - x, p.y - y); if (k < near) { near = k; hit = o; } } if (hit) says(hit); return !!hit;
   }
   function found(o) {
-    save.mark('wrap:' + g.region(), first(Date.now())); sound.play('page'); page.hush(); W().wrapper(false); show(true);
+    save.mark('wrap:' + g.region(), first(Date.now())); sound.play('page'); page.hush(); W().wrapper(false); show(up);
     page.$('aboutIn').innerHTML = `<div class="dp-word"><h2>A candy wrapper</h2><div class="dp-wrap"><b>${o.word}</b></div><p>Striped, like the ones on the doorsteps. There’s no candy in it. There’s a word, in very small, very careful handwriting.</p><p>Timmy folds it up and puts it in his lunchbox.</p></div>`; page.$('about').showModal(); page.$('about').scrollTop = 0;
   }
   return { show, place, tap, get list() { return list; } };
