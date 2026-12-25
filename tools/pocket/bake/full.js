@@ -28,11 +28,14 @@ baby('screwling','screw',.33);baby('bitling','overbite',.31);baby('elastling','e
 /* Papilla Meadows' */
 own('candida','candida',.8,132,112,68,98);own('fever','fever',.8,140,124,74,108);own('lacework','lacework',.84,138,100,70,88);own('crater','crater',0,226,142,114,116,{neps:.7,aos:.7});own('shaggy','shaggy',0,228,178,116,158,{neps:.7,aos:.7});
 baby('candling','candida',.33);baby('feverling','fever',.29);baby('laceling','lacework',.33);baby('craterling','crater',.24);baby('shagling','shaggy',.24);
+/* Echo Caverns' */
+own('echo','echo',.84,120,122,60,108);own('crack','crack',.84,128,96,64,84);own('crackh','crack',.7,100,84,52,70,{def:'#define HALF'});own('bats','bats',.86,176,124,88,108);own('nerve','nerve',.96,164,142,88,124,{neps:.7,aos:.6});own('wisdom','wisdom',0,176,150,128,132,{neps:.7,aos:.7});own('wparts','wisdom',0,160,136,38,118,{def:'#define PART',neps:.7,aos:.7});
+baby('echoling','echo',.32);baby('crackling','crack',.36);baby('batling','bats',.3);baby('nerveling','nerve',.27);baby('wisling','wisdom',.28);
 baby('mutling','mutans',.32);baby('lactling','lacto',.3);baby('gremling','gremlin',.34);baby('chalkling','whitespot',.24);baby('cavling','cavity',.22);
 /* who comes along with Timmy, one a small germ (a new region adds its three), and what each kit puts on his head: they turn and tip with him, so they're seen from where he is */
 const pal=(name,file,def)=>{J[name]={name,src:['eyes.glsl',file+'.glsl',...(file==='germ'?[]:['size.glsl'])],def,w:48,h:44,ox:24,oy:36,yaw:-.5,pitch:.2,neps:.4,aos:.2,frames:F[name]}};
 pal('palG','germ','#define BABY\n#define BABYK .185');pal('palT','trep','#define SIZE .25');pal('palF','fuso','#define SIZE .25');pal('palM','mutans','#define SIZE .25');pal('palL','lacto','#define SIZE .23');pal('palR','gremlin','#define SIZE .25');
-pal('palW','wisp','#define SIZE .24');pal('palE','faecalis','#define SIZE .26');pal('palO','rafter','#define SIZE .27');pal('palS','screw','#define SIZE .24');pal('palB','overbite','#define SIZE .23');pal('palK','elastic','#define SIZE .22');pal('palC','candida','#define SIZE .24');pal('palV','fever','#define SIZE .22');pal('palY','lacework','#define SIZE .25');
+pal('palW','wisp','#define SIZE .24');pal('palE','faecalis','#define SIZE .26');pal('palO','rafter','#define SIZE .27');pal('palS','screw','#define SIZE .24');pal('palB','overbite','#define SIZE .23');pal('palK','elastic','#define SIZE .22');pal('palC','candida','#define SIZE .24');pal('palV','fever','#define SIZE .22');pal('palY','lacework','#define SIZE .25');pal('palX','echo','#define SIZE .23');pal('palQ','crack','#define SIZE .27');pal('palH','bats','#define SIZE .22');
 J.hats={name:'hats',src:['hats.glsl'],w:52,h:44,ox:26,oy:32,yaw:-.5,pitch:.2,neps:.5,aos:.35,frames:F.hats};
 J.pool={name:'pool',src:['raft.glsl'],def:'#define POOL',w:270,h:80,ox:135,oy:26,yaw:0,pitch:.2,near:260,frames:F.raft};
 J.raft={name:'raft',src:['raft.glsl'],w:240,h:150,ox:110,oy:128,yaw:0,pitch:.2,near:260,frames:F.raft};
