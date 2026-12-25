@@ -11,6 +11,7 @@ import others      # the songs that take turns
 import heights     # Enamel Heights' two
 import canals      # the Canals' two
 import bridges     # Bridgeworks' two
+import meadows     # Papilla Meadows' two
 from songs import SONGS, PAGES
 from band import line, chords, voiced, near, rng
 
@@ -114,6 +115,13 @@ alone('bridgeworks', line('g4:.5 c5:.5 d5:1.5 g5:.5! e5:1 | c5:1.5 b4:.5 a4:1 c5
 fights('bridgeworks2', 'Bm | Bm | Gm/Bb | Gm/Bb | Em/B | Em/B | C/B | F#7sus4', k=-3, who='clarinet', sings='horn', lonely='b3:1.5 f#4:.5 e4:2 | d4:3 r:1 | r:4 | r:2 d4:1 bb3:1 | b3:1.5 f#4:.5 g4:2 | e4:3 r:1 | r:4 | f#3:3 r:1'); heals('bridgeworks2', STEEL); stops('bridgeworks2', ('b', -12), ('d', 0), ('c', 0), SHIFT)
 alone('bridgeworks2', line('d5:1 f#5:1 a5:1.5! g5:.5 | g5:2 d5:1 b4:1 | a4:1 d5:1 f#5:1.5 e5:.5 | e5:3 c#5:1 | d5:1 f#5:1 b5:1.5! a5:.5 | g5:1 b5:1 a5:1 g5:1 | f#5:1 d5:1 e5:1 c#5:1 | d5:4', .66, 8), 'D | G/D | D | A | Bm | G | D/A A7 | D', bpm=88)
 
+# ================================================================ Papilla Meadows
+CAPS = ('recorder', 'koto', 'guitar', 'bottle', 'marimba'); BLOOM = ('kalimba', 'bassoon', 'panflute')
+fights('papilla', 'C#m | C#m | Am/C | Am/C | F#m/C# | F#m/C# | D/C# | G#7sus4', k=-1, who='shakuhachi', sings='flute', lonely='c#4:1.5 g#4:.5 f#4:2 | e4:3 r:1 | r:4 | r:2 e4:1 c4:1 | c#4:1.5 g#4:.5 a4:2 | f#4:3 r:1 | r:4 | g#3:3 r:1'); heals('papilla', BLOOM); stops('papilla', ('b', 0), ('d', -12), ('c', 0), CAPS)
+alone('papilla', line('b4:.5 e5:.5 f#5:1.5 b5:.5! g#5:1 | e5:1.5 d#5:.5 c#5:1 e5:1 | c#5:.5 e5:.5 a5:1.5 c#6:.5 b5:1 | f#5:2 d#5:1 f#5:1 | b4:.5 e5:.5 f#5:1.5 b5:.5! g#5:1 | a5:1.5 g#5:.5 e5:1 c#5:1 | f#5:1 a5:1 d#5:1 f#5:1 | e5:4', .66, 8), 'E | C#m | A | B | E | A | F#m7 B7 | E')
+fights('papilla2', 'Bbm | Bbm | Gbm/A | Gbm/A | Ebm/Bb | Ebm/Bb | B/Bb | F7sus4', k=-4, who='shakuhachi', sings='flute', lonely='bb4:2 f5:1 eb5:3 | db5:4 r:2 | r:6 | r:3 db5:2 a4:1 | bb4:2 f5:1 gb5:3 | eb5:4 r:2 | r:6 | f4:4 r:2'); heals('papilla2', BLOOM); stops('papilla2', ('a', 0), ('d', -12), ('c', 0), CAPS)
+alone('papilla2', line('ab4:1 db5:1 eb5:1 ab5:2! f5:1 | db5:3 f5:2 db5:1 | bb4:1 db5:1 gb5:1 bb5:2 ab5:1 | eb5:3 c5:2 r:1 | ab4:1 db5:1 eb5:1 ab5:2! f5:1 | bb5:2 ab5:1 gb5:3 | eb5:2 gb5:1 c5:2 eb5:1 | db5:6', .66, 8, 6), 'Db | Bbm | Gb | Ab | Db | Gb | Ebm7 Ab7 | Db', bpm=112, beats=6)
+
 # ================================================================ the practice
 TIMES = {t: [t, t + '2', t + '3'] for t in ('morning', 'evening', 'night')}
 for v in TIMES.values(): [colors(id) for id in v]
@@ -147,4 +155,4 @@ song('opening_desk', secs='a', bpm=80, key=0, room='hall', loud=-1, parts=lambda
 SONGS['opening']['modes'] = {k: 'opening_' + k for k in ('mail', 'ferry', 'door', 'desk')}
 
 # which songs take turns, by the name the game asks for. DAY: the practice's, which rest between songs and take in the radio's tunes
-CYCLES = {**TIMES, 'gumwood': ['gumwood', 'gumwood2'], 'enamel': ['enamel', 'enamel2'], 'canals': ['canals', 'canals2'], 'bridgeworks': ['bridgeworks', 'bridgeworks2']}; DAY = list(TIMES)
+CYCLES = {**TIMES, 'gumwood': ['gumwood', 'gumwood2'], 'enamel': ['enamel', 'enamel2'], 'canals': ['canals', 'canals2'], 'bridgeworks': ['bridgeworks', 'bridgeworks2'], 'papilla': ['papilla', 'papilla2']}; DAY = list(TIMES)

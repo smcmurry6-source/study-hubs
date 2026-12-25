@@ -46,7 +46,7 @@ module.exports = function papilla(w) {
   /* the mushroom on the field. at: 0 to 2 as it grows, 3 up, 4 having a sit down after. Returns where it is, and what it will do in words */
   function sprout(at, what) {
     const how = GROWS[what], was = grown; grown = { at, how, pop: at === 3 ? 1 : 0, s: was && was.at !== at ? .7 : 1 };
-    if (at === 3 && was) { w.sfx('grow', HERE.x); w.ring(HERE.x, 34, how[1][1], 60, .5); w.burst(HERE.x, 34, 22, { k: 5, c: how[1], v: 70, up: 34, g: -12, dr: 1.6, s: 2.4, s1: 6, life: 1.1, floor: null, z: 90, a: .8 }); w.glow(HERE.x, 34, how[1][0], 46, .4); }
+    if (at === 3 && was) { w.sfx('opened', HERE.x); w.ring(HERE.x, 34, how[1][1], 60, .5); w.burst(HERE.x, 34, 22, { k: 5, c: how[1], v: 70, up: 34, g: -12, dr: 1.6, s: 2.4, s1: 6, life: 1.1, floor: null, z: 90, a: .8 }); w.glow(HERE.x, 34, how[1][0], 46, .4); }
     return { x: HERE.x, y: at > 1 ? 52 : 34, says: how[2] };
   }
   /* Lacework's threads, from her to Timmy, until they're cut. q0, X and Y: burrow.js's */
