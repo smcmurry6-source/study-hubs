@@ -23,6 +23,6 @@ const REGULARS = {
   fern: { name: 'Fern', about: 'Grows impossible plants in a glasshouse.', room: 'terrarium', own: 'fern', build: 'long', n: 'folk2', map: look(54, 8, 18, 14) },
   quill: { name: 'Professor Quill', about: 'Caves by day, the radio at night.', room: 'xray', own: 'quill', build: 'perm', n: 'folk1', map: look(54, 10, 14, 43) },
   nell: { name: 'Nell', about: 'The night train’s conductor.', room: 'pharmacy', own: 'nell', build: 'curls', n: 'folk1', map: look(55, 47, 56, 9) },
-  pip: { name: 'Pip', about: 'Seven. A dentist one day, or a shark.', room: 'kids', build: 'mop', n: 'kid0', map: look(46, 49, 44, 21) },
+  pip: { name: 'Pip', about: 'Seven. A dentist one day, or a shark.', room: 'kids', own: 'pip', build: 'mop', n: 'kid0', map: look(46, 49, 44, 21) },
 };
 module.exports = { STAFF, REGULARS };

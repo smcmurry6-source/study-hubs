@@ -36,6 +36,11 @@ const TRUE = {
   highlow: { ref: 'DM-3', text: 'Blood sugar under 70 is too low. It can make somebody shaky, sweaty, hungry, muddled or cross.' },
   gauge: { ref: 'BP-3', text: 'If the first blood pressure is high, take it again. If it’s still over 160/100, treatment that can wait should wait.' },
   storm: { ref: 'END-2', text: 'A thyroid storm is rare, and an emergency. It mostly comes to people whose overactive thyroid isn’t being treated.' },
+  toffee: { ref: 'CAR-7', text: 'It’s how often as well as how much. Each sweet thing between meals starts the acid off all over again.' },
+  ticket: { ref: 'MEA-12', text: 'Odds are the chance that something happens over the chance that it doesn’t. Three times in four is three to one.' },
+  firsttooth: { ref: 'FLU-18', text: 'From the very first tooth: a smear of fluoride toothpaste, the size of a grain of rice. From three to six, a pea.' },
+  mirrormaze: { ref: 'COM-4', text: 'Ask somebody to tell it back in their own words. It shows how well you explained it, not how well they remember.' },
+  ringmaster: { ref: 'CAR-5', text: 'After something sugary, plaque turns acid in minutes. Saliva puts it right again in time, if it’s left alone.' },
   wisdom: { ref: 'EXO-5', text: 'A tooth that’s hard to get out can be cut into pieces first. Each piece asks less of the bone than the whole tooth would.' },
 };
 /* which region's wrapper has which word, in the order they read (docs/boards/game/OUTLINE.md). Where each one is hidden is ui/notice.js WRAPS */

@@ -83,15 +83,15 @@ const GERMS = {
   storm: { name: 'The Storm', region: 'redline', role: 'boss', hp: 112, tartar: 4, n: 8, habit: 'An engine and three cars. The engine takes a tenth less for each car. From the eighth turn it hits twice as hard.', hello: 'Can’t stop! Haven’t stopped! What IS a stop?', parts: ['car', 'car', 'car'], extra: m('whistle', 'Whistle', 8, 2),
     moves: [m('steam', 'Steam', 7), m('pistons', 'Pistons', 3, 3), m('ram', 'Ram', 12)] },
   /* ---- The Night Fair ---- */
-  toffee: { name: 'Toffee', region: 'fair', role: 'small', hp: 44, tartar: 0, habit: 'Sticks two of your instruments together: play both or neither.', help: { text: 'Once a fight, your {n} cheapest instruments are free.', n: [1, 2, 2, 3] },
+  toffee: { name: 'Toffee', region: 'fair', role: 'small', hp: 44, tartar: 0, habit: 'Sticks two of your instruments together: play both or neither.', hello: 'Free! It’s all free! Don’t pull that.', help: { text: 'Once a fight, your {n} cheapest instruments are free.', n: [1, 2, 2, 3] },
     moves: [m('stretch', 'Stretch', 6), m('pull', 'Pull', 3, 2), m('snap', 'Snap', 11)] },
-  ticket: { name: 'Ticket Taker', region: 'fair', role: 'small', hp: 38, tartar: 0, n: .75, habit: 'Behind a curtain. Your attacks find it 3 times in 4; the rest do half.', help: { text: 'The peddler has {n} more things.', n: [1, 1, 2, 3] },
+  ticket: { name: 'Ticket Taker', region: 'fair', role: 'small', hp: 38, tartar: 0, n: .75, habit: 'Behind a curtain. Your attacks find it 3 times in 4; the rest do half.', hello: 'Pick a curtain. Three to one. I never lie.', help: { text: 'The peddler has {n} more things.', n: [1, 1, 2, 3] },
     moves: [m('stub', 'Tear a stub', 7), m('shuffle', 'Shuffle', 3, 3), m('reveal', 'Reveal', 11)] },
-  firsttooth: { name: 'First Tooth', region: 'fair', role: 'small', hp: 52, tartar: 0, n: 1.5, habit: 'An instrument it has seen before does half again as much. A new one does a quarter less.', help: { text: 'Camps heal {n} more.', n: [6, 8, 10, 14] },
+  firsttooth: { name: 'First Tooth', region: 'fair', role: 'small', hp: 52, tartar: 0, n: 1.5, habit: 'An instrument it has seen before does half again as much. A new one does a quarter less.', hello: 'Is that one new? I don’t like new ones.', help: { text: 'Camps heal {n} more.', n: [6, 8, 10, 14] },
     moves: [m('wobble', 'Wobble', 5), m('cry', 'Cry', 3, 2), m('kick', 'Kick', 10)] },
-  mirrormaze: { name: 'Mirror Maze', region: 'fair', role: 'tough', hp: 76, tartar: 0, n: .2, habit: 'Gives back a fifth of the damage you did last turn.',
+  mirrormaze: { name: 'Mirror Maze', region: 'fair', role: 'tough', hp: 76, tartar: 0, n: .2, habit: 'Gives back a fifth of the damage you did last turn.', hello: 'I know that face. I’ve got it here somewhere.',
     moves: [m('glint', 'Glint', 6), m('double', 'Double', 3, 2), m('shatter', 'Shatter', 10)] },
-  ringmaster: { name: 'The Ringmaster', region: 'fair', role: 'boss', hp: 170, tartar: 6, n: 2, habit: 'Three acts: grinds like Bruxa, digs in like the Lodger, burns like the Crater.', extra: m('encore', 'Encore', 8, 3),
+  ringmaster: { name: 'The Ringmaster', region: 'fair', role: 'boss', hp: 170, tartar: 6, n: 2, habit: 'Three acts: grinds like Bruxa, digs in like the Lodger, burns like the Crater.', hello: 'Every seat’s free tonight! Not that one.', extra: m('encore', 'Encore', 8, 3),
     moves: [m('whip', 'Crack the whip', 8), m('juggle', 'Juggle', 3, 3), m('finale', 'Big finish', 14)] },
 };
 /* what comes with some of them; never met on their own */
