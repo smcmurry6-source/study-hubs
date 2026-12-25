@@ -103,4 +103,18 @@ module.exports = {
     { id: 'rail', name: 'A rail made of ribs', at: [108, 12, 1], says: ['It’s a whale, say the experts. It’s Grandad, say the bats, and he’d have loved this.', 'Run a stick along it and it plays a tune. Somebody has, a lot. The low end’s worn smooth.'] },
     { id: 'films', name: 'X-rays, pegged out to dry', at: [-72, 92, .8], needs: 'quill2', says: ['One of them’s got a ghost on it. The ghost’s wearing headphones.', 'They bring them in when it rains. It’s a cave. They haven’t had to yet.'] },
   ],
+  redline: [
+    { id: 'map', name: 'The map of the line', at: [-91, 34, 1], says: ['Heart Central, Liver Junction, Kidney Falls. After that there’s a scratch.', 'It’s a misprint, says the driver. It’s bad luck, says the porter. It was never there, says everybody, fast.', 'Somebody scratched that stop off with a coin. Somebody else has been trying to rub it back on.', ['The stop’s back. It’s in crayon. It’s got a flag on it.', 'nell3']] },
+    { id: 'cord', name: 'The bell cord', at: [112, 62, 1], says: ['Pull once to stop. Nobody has for eleven years. It’s been oiled, though.', ['It’s very high up, for somebody.', 'nell2']] },
+    { id: 'cases', name: 'Three suitcases', at: [121, 14, 1], says: ['Three small suitcases, stacked like stairs. They’re nobody’s. They’ve been nobody’s for ages.', 'The top one’s got a footprint on it. It’s about the size of a gumdrop.'] },
+    { id: 'note', name: 'A small tidy note', at: [-9, 24, 1], needs: 'nell1', says: ['“S. wanted the window seat. S. always wants the window seat.” A.L.', '“Slept past our stop. Went all the way round. Nobody minded.” A.L.', ['“Last train tonight. S. waved until the tunnel.” A.L.', 'nell3']] },
+    { id: 'clock', name: 'The station clock', at: [0, 98, .8], says: ['It doesn’t tick. It goes lub, and then it goes dub. Every train on the line leaves on the dub.', 'It runs fast when somebody’s nervous. They’ve stopped mentioning it.'] },
+    { id: 'gates', name: 'Heart Central', at: [-46, 34, .8], says: ['Four platforms: two for coming in, two for going out. The gates only swing the one way, so nobody argues.', 'Everybody changes here. They go off to the lungs for some air, and come straight back.'] },
+    { id: 'sleeper', name: 'Somebody asleep in there', at: [-34, -29, 1], says: ['They’ve got their hat on, and a ticket in it. They’ve missed their stop eleven times. They look so happy about it.', 'It’s somebody with wings, and her shoes off. There’s a sign on the glass. It says SHH.'] },
+    { id: 'cards', name: 'A game of cards', at: [22, -29, 1], says: ['Two red cells, playing snap. They’ve been right round the line a thousand times today, and it’s still her turn.', 'They both have the same card. They both always have the same card.'] },
+    { id: 'trombone', name: 'A trombone', at: [78, -29, 1], says: ['It’s got a window seat and a ticket. Nobody’s asked. How do you not ask?', 'It’s wearing the seat belt.'] },
+    { id: 'seat', name: 'An empty seat', at: [-90, -29, 1], says: ['It’s got a coat on it, folded very small, and a card that says KEPT.', 'Everybody else has tried to sit there once. They all say it was still warm.'] },
+    { id: 'cells', name: 'Red cells, going by', at: [62, 92, .8], says: ['They’re all carrying a bit of air to somebody. Nobody asked them to.', 'If you wave, they wobble. That’s them waving.'] },
+    { id: 'wind', name: 'A bell, a long way off', at: [-70, 100, .25], says: ['It isn’t the train’s. It’s smaller. It’s about the right size for a collar.', 'It goes when you listen for it. It comes back when you don’t.', ['There’s music as well tonight, if you hold your breath. The bell’s walking toward it.', 'nell3']] },
+  ],
 };

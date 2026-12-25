@@ -20,6 +20,9 @@ const PALS = {
   echo: ['It’s warm. It’s warm. Sorry. Habit.', 'You go first. No, really. I’ve always wanted to see what I’d say.', 'I told you their next move before they knew it. That’s the only thing I’ve ever said first.', 'I said something today and nobody’d said it before me. It was “stay.”'],
   crack: ['I’m not broken. I’m two people being very close.', 'If I come apart in the night, just put me back by the feet.', 'When one falls down, I throw a bit of me at the next one. I’ve plenty. You’d be surprised.', 'You can see the light through me, from this side. I used to mind that.'],
   bats: ['There’s nine of us on your hat. Ten. Hold still. Nine.', 'We heard that one coming, so we got in the way. It’s what ears are for.', 'We all sleep in one sock. It’s somebody’s sock. We’re very grateful.', 'We’ve called you something in bat. You can’t hear it. It’s nice, though.'],
+  platelets: ['Block’s up. You’re welcome. Is there tea?', 'We’ve never built anything nobody walked into. This is new for us.', 'If you get a cut, shout. No, don’t shout. We’ll know.', 'We built a very small wall round your bed. It’s only to say we were here.'],
+  mixup: ['Red end up. Or blue end. I’ve written it down. I’ve written it down twice.', 'I read you the label, all of it. You listened to the small print!', 'I used to be in the wrong bottle. It’s a horrible feeling. Everybody’s so polite.', 'I know what I’m for now. It says so on the side. You wrote it.'],
+  highlow: ['I’m up! I’m UP! I’m going to have a lie down.', 'I had a cracker. Then I sat. Then I was just all right. For an HOUR.', 'You don’t mind which one of me turns up. Most people had a favorite.', 'I looked for the middle all this time. It’s about the height of your shoulder.'],
 };
 const EVERYONE = ['It’s warm here. Can we stay a minute?', 'Thanks for bringing me along.', 'I can see a long way from up there.', 'Same time tomorrow?'];
 module.exports = { PALS, EVERYONE };
