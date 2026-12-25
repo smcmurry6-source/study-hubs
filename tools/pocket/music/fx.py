@@ -199,7 +199,7 @@ def cablecar(r, i):
 def tick(r, k, v=1.): return v * fit(ring(r, .05, 1750 if k % 2 == 0 else 1380, WOOD, .008, 3), .3 * ring(r, .08, 4100, METAL, .008, 3))
 def wound(r, i): return fit(*(at(.62 * j + .055 * k, (.5 + .06 * k) * ring(r, .05, 1050 + 40 * k, METAL, .01, 3)) for j in range(3) for k in range(7)), *(at(.62 * j, .16 * squeal(r, 420, .3)) for j in range(3)), *(at(2.05 + .5 * k, tick(r, k, .8)) for k in range(7)))      # three turns of the key, and it goes
 def hummed(r, i):
-    """Timmy's five notes, hummed by five small germs who only half know it, to somebody asleep."""
+    """Timmy's five notes, hummed by small germs who only half know it, to somebody asleep."""
     out = np.zeros(1); r2 = r
     for who, (size, down, loud) in enumerate(((.7, 0, 1), (.8, 0, .7), (.95, 12, .8))):
         t0 = .05 + .03 * who; x = np.zeros(1)

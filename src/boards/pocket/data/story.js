@@ -176,12 +176,12 @@ const STORY = {
       [YOU, 'calm', 'What do you do?'],
       [G, 'away', 'Hold it still a while. Keep it company. It’s mostly that.', 'sad'],
     ], after: [
-      [YOU, 'calm', 'Your bridge is in. And this is a night guard. You may still grind, but it’ll wear down instead of you.'],
+      [YOU, 'calm', 'Your bridge is in. And this is a night guard. It wears out. You don’t.'],
       [G, 'glad', 'I slept. I woke up, and I’d SLEPT.'],
       [null, 'calm', 'Timmy sat with her until she stopped. There was one more note, by her pillow.'],
       [null, 'lost', '“Sleeps badly. We hum to her, and it helps. A.L.” And the tiny S.', 'uneasy'],
       [G, 'lost', 'I know that writing. It’s on the label of a clock at my place.'],
-      [G, 'away', 'It came in to be mended eleven years ago. Nobody came back for it. I wind it anyway.', 'sad'],
+      [G, 'away', 'Nobody’s been back for it in eleven years. I wind it anyway.', 'sad'],
     ] },
   ] },
 };

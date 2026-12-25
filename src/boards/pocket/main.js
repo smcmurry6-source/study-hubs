@@ -150,7 +150,7 @@ module.exports = function open(root, engine, url) {
   /* whatever the night waits for now. back: it was picked up from the save; came: Timmy has just walked here */
   /* the Canals: a stop with ripples by it has a side canal, and what was in it is in his bag by now (rules/night.js cleared) */
   let passed = {}; function ripples() { if (passed.n === n && passed.stops !== n.stops) { const s = n.path.stops[n.at][n.way], charm = n.side || n.stage === 'charm' && n.offer.length === 1; if (s.side) { page.shout('A side canal!', 'gold'); page.popup(W.timPos(3), charm ? 'There’s a charm in it' : 'There’s $40 in it', 'note'); sound.play('ripple'); } } passed = { n, stops: n.stops }; }
-  /* the Bridgeworks: he came by cable car */ const rode = () => { W.car(); page.shout('Up and over!', 'gold'); sound.play('ripple'); };
+  /* the Bridgeworks: he came by cable car */ const rode = () => { W.car(); page.shout('Up and over!', 'gold'); sound.play('cablecar'); };
   async function stop({ back, came } = {}) {
     if (closed) return; now = null; page.quiet(); ripples(); if (came && n.at === 2 && n.story && !save.has('view:' + R + n.story)) { await postcard(); if (closed) return; } if (n.stage === 'over') return ending(); sound.place(n.stage); if (n.stage === 'fight') return fight(back);
     if (back || came) { setPhase('act'); const who = WHO[n.stage]; if (who) sound.play(n.stage === 'camp' ? 'kettle' : 'door', 0, .9, .3); const there = W.arrive(who ? who() : null); bleeds(); await there; if (closed) return; }
