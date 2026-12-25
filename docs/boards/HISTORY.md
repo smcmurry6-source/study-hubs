@@ -3,6 +3,9 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-25 · DP-17b, The Night Fair sounds like itself, and the end of the road.** Two songs (a carousel waltz in A on a calliope, a music box and a fairground organ; the show at eight in C sharp minor, which gallops in a fight), each with its fight, its modes and the four beds it grows through. The calliope plays Timmy's five notes backward until the first night is won, and forward after.
+Five germs' voices, a crowd that isn't there, shutters, a mirror breaking, a whip that's only toffee, a stall won and lost. After Pip's third night a film of 9 beats, 56 seconds: the big tent, five notes whistled the right way round, every light stopping, a mask, Sweet, the seat with the ribbon, and the board of wrappers read out with no gaps left. Next is DP-18, which waits for Sam.
+
 **2026-12-25 · DP-16c, the cat is Mason.** Timmy names the cat in the opening, right after its "Mrow.": he walks over to the broken chair, says "Mason. You look like a Mason.", and the cat slowly shuts its eyes. Every line, card, job and note that called the cat Floss says Mason; the instrument, the brushing jokes and the crates' "not the cat" are as they were.
 The film is still 75 seconds: the ferry and the "Mrow." gave up the time, and the desk's music still comes home on "Well. It's mine."
 
