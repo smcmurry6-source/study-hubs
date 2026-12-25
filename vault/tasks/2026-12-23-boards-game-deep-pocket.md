@@ -94,7 +94,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] The boards hub live with the game
 - [ ] The lore, threads, callbacks and small details of [LORE.md](../../docs/boards/game/LORE.md) (DP-09b, every region, paid off in DP-18; Sam, 2026-12-23)
 - [x] More than one song a place, cycling, and music that reacts to the game ([ART_AND_SOUND.md](../../docs/boards/game/ART_AND_SOUND.md), DP-10c, 2026-12-24; Sam, 2026-12-23)
-- [ ] Two songs with their reacting parts for each of the other seven regions, by ART_AND_SOUND.md's recipe (DP-11 to DP-18). *Enamel Heights (DP-11b) and the Canals (DP-12b) have theirs, 2026-12-24; Bridgeworks borrows Gumwood's until DP-13b; five regions to go*
+- [ ] Two songs with their reacting parts for each of the other seven regions, by ART_AND_SOUND.md's recipe (DP-11 to DP-18). *Enamel Heights (DP-11b), the Canals (DP-12b) and Bridgeworks (DP-13b) have theirs, 2026-12-25; four regions to go*
 - [ ] More room for colors before DP-14 draws a region: five ramps are left, 123 to 127 (BUILD.md, DP-13's note)
 - [ ] Sam's word on the whole of the music, from the recording of 2026-12-24 or by playing: only the first six songs were heard before the rest were written
 - [x] Pan and zoom at the practice, in and out, with buttons to show it's there (Sam, 2026-12-23)
@@ -170,5 +170,7 @@ at the first unticked brief, on `claude/boards-hub`.
   to say. The germs' and Rosa's lines in the film are the agent's writing. **Next: DP-13, Bridgeworks.**
 - 2026-12-25: **DP-13 done**: Bridgeworks, with five germs, five people to meet, cable cars that swap two stops on the map, Gus's three nights and how the harbor heals. Split as the last two were: its songs, sounds and staged ending are DP-13b, and Gumwood's music plays there until then.
   Looked at by script at four sizes, not on a real phone. Gus's, the germs' and everyone else's lines are the agent's writing. **Next: DP-13b.**
+- 2026-12-25: **DP-13b done**: Bridgeworks has two songs of its own that react as the others do, its germs' voices, air and effects, and a film of 12 beats that ends Gus's story. Measured and looked at by script at four sizes, not on a real phone; an agent can't hear, so whether the songs are any good is Sam's to say.
+  The germs' and Rosa's lines in the film, and what the clock's label says, are the agent's writing; two of Gus's last lines got shorter to fit the film. **Next: DP-14, Papilla Meadows, with five color ramps left (123 to 127).**
 
 ## Outcome
