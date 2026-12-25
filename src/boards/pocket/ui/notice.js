@@ -24,7 +24,7 @@ module.exports = function notice(g) {
     for (const o of list) { const p = spot(o), k = Math.hypot(p.x - x, p.y - y); if (k < near) { near = k; hit = o; } } if (hit) says(hit); return !!hit;
   }
   function found(o) {
-    save.mark('wrap:' + g.region(), first(Date.now())); sound.play('page'); page.hush(); W().wrapper(false); show(true);
+    save.mark('wrap:' + g.region(), first(Date.now())); sound.play('page'); page.hush(); W().wrapper(false); show(up);
     page.$('aboutIn').innerHTML = `<div class="dp-word"><h2>A candy wrapper</h2><div class="dp-wrap"><b>${o.word}</b></div><p>Striped, like the ones on the doorsteps. There’s no candy in it. There’s a word, in very small, very careful handwriting.</p><p>Timmy folds it up and puts it in his lunchbox.</p></div>`; page.$('about').showModal(); page.$('about').scrollTop = 0;
   }
   return { show, place, tap, get list() { return list; } };
