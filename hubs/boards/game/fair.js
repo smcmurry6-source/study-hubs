@@ -38,7 +38,9 @@ for (const x of [-262, -131, 0, 131, 262]) E.light(X(x, .62), Y(top - 44, .8), 4
 if (!w.calm) for (let i = 0; i < 9; i++) { const a = -turned * 16 + i * TAU / 9, z = Math.sin(a); if (z < -.2) continue; E.fx(2, X(-83 + Math.cos(a) * 35, P), Y(56 - z * 5, VY), 36, 3.4, 3.4, 0, .1, i % 3 ? GOLD[1] : C.white, .5 + .5 * z, true); }
 if (!w.calm) for (let i = 0; i < 5; i++) { const k0 = (t * .16 + i / 5) % 1, k = spin > 0 ? k0 : 1 - k0, x = X(62 + i * 5 + Math.sin(k * 7 + i) * 9 * k, P), y = Y(68 + k * 58, VY), a = Math.min(1, k * 5, (1 - k) * 3) * .9, c = on > .5 ? PINKS[i] : [.8, .74, .95]; E.fx(0, x + 1.5, y - 3.4, 22, .5, 3.4, 0, 0, c, a, false); E.fx(0, x + 2.6, y - 6.4, 22, 1.4, .8, .4, 0, c, a, false); E.fx(7, x, y, 22, 2, 1.6, 0, 0, c, a, false); }
 LINES.forEach(([x, y, at], i) => { E.spr('fgarland', w.calm ? 0 : (w.time * 2.2 + i | 0) % 4, X(x, .86), Y(y, .9), 30); E.light(X(x, .86), Y(y - 18, .9), 44, 110, (level >= at ? .36 : .2) * fl(i + 20), C.warm, .07); });
+const busy = who && who().length;   // nobody walks through a fight: they watch from the ends of it
 for (const p of FOLK.slice(0, asleep ? 0 : SEEN[level])) {
+if (busy && Math.abs(p.x) < 130) { p.dir = p.x < 0 ? -1 : 1; p.wait = 0; p.x = w.calm ? 134 * p.dir : p.x + p.dir * dt * 30; }
 if (!w.calm) { if (p.wait > 0) p.wait -= dt; else { p.x += p.dir * dt * 9; p.f += dt * 6; if (Math.random() < dt * .14) p.wait = rand(1.5, 5); if (p.x > 270) p.dir = -1; if (p.x < -270) p.dir = 1; } }
 E.spr(p.kind ? 'faiB' : 'faiA', p.wait > 0 ? 0 : (p.f | 0) % 4, X(p.x), Y(2), 3, { sx: -p.dir, bias: .05 }); E.shadow(X(p.x), Y(3), 2, 9);
 }

@@ -119,7 +119,7 @@ module.exports = {
   ],
   fair: [
     { id: 'kept', name: 'A seat in the front row', at: [-10, 18, 1], says: ['There’s a ribbon across it, and a card that says KEPT. It’s been dusted today.', 'It’s taken, says the popcorn. It’s always taken, says the bear. Nobody’s ever seen who by.', ['It’s for somebody with a lamp on their head. Not this lamp.', 'pip3']] },
-    { id: 'post', name: 'A signpost', at: [-101, 40, 1], says: ['FREE CANDY. MORE FREE CANDY. The third arm said WAY OUT, and it’s been painted over.', 'Somebody’s painted WAY OUT back in again, small and low down. You’d have to be about three inches tall to see it.'] },
+    { id: 'post', name: 'A signpost', at: [-101, 40, 1], says: ['FREE CANDY. MORE FREE CANDY. The third arm said WAY OUT, and it’s been painted over.', 'Somebody’s painted WAY OUT back in, small and low down. You’d have to be three inches tall to see it.'] },
     { id: 'barrel', name: 'A barrel of candy', at: [122, 14, 1], says: ['FREE. TAKE ONE. TAKE TWO. Under that, smaller: PLEASE STAY.', 'However much you take out, it’s full again. It doesn’t look very happy about it.'] },
     { id: 'jotting', name: 'A small tidy note', at: [-10, 7, 1], needs: 'pip1', says: ['“S. ate the whole stall. S. says it was the wind.” A.L.', '“S. asked who puts the lights out when everyone’s gone. I said, whoever is last.” A.L.', ['“S. is for Sweet. I should have said so on the first one.” A.L.', 'pip3']] },
     { id: 'bigwheel', name: 'The big wheel', at: [-60, 96, .5], says: ['Twelve seats, and nobody in them. It slows down at the bottom every time anyway, to be polite.', ['There’s somebody in every seat. One of them’s waving with both hands.', 'pip3']] },

@@ -212,7 +212,7 @@ module.exports = [
 
   /* ---------- The Night Fair, and Pip ---------- */
   ['pip', 'pip1', 'It’s STILL wobbly. It’s the wobbliest in my class. I’ve had offers.'],
-  ['pip', 'pip2', 'The fairy left me a note as well. It says “no charge for the bun.” What does that MEAN?'],
+  ['pip', 'pip2', 'There was a note under my pillow as well. It says “no charge for the bun.” What does that MEAN?'],
   ['pip', 'pip3', 'I can’t be a shark now, I’ve got steel in. I’d rust. So it’s dentist. Or robot.'],
   ['pip', 'old:pip3', 'I showed my tooth at school, and four people want to come here. One of them’s a hamster.'],
   ['pip', 'wrap:fair', '“I”? That’s the shortest one there is. That’s what you say when you put your hand up.'],
@@ -227,7 +227,7 @@ module.exports = [
   ['marlo', 'told1 pip3', 'Two a day. And there’s a light up the hill I never logged before. I put it down as “company.”'],
   ['rosa', 'did:hopeful8:polish', 'A résumé came in at the window, at some speed. It’s only a bit on fire. I’ve put it with the others.'],
   ['germ', 'did:box8:bargain', 'You reached over for the box! The bear saw all of it. The bear’s told everybody.'],
-  ['germ', 'did:rider:rest', 'You went round with the fairy! She says you’re the first one who never asked about rates.'],
+  ['germ', 'did:rider:rest', 'You had the horse next to hers! She says you’re the first one who never asked about rates.'],
   ['germ', 'did:teller:swap', 'She told your fortune? She told me I’d meet somebody small in a hat. And here I am. Meeting you.'],
   ['germ', 'beat:ringmaster', 'You saw who’s under that hat? We all knew. We thought it’d be rude to say.'],
   ['letter', 'old:beat:mirrormaze', 'You were the best I ever reflected. I have kept one of you, if you don’t mind. It waves. Yours, and yours, and yours.'],
