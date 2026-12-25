@@ -25,11 +25,14 @@ baby('wispling','wisp',.32);baby('faecling','faecalis',.34);baby('rowling','raft
 /* Bridgeworks' */
 own('screw','screw',.84,132,112,66,102);own('overbite','overbite',.82,150,112,74,102);own('elastic','elastic',.84,150,130,76,120);own('dentures','dentures',0,214,150,108,132,{neps:.7,aos:.7});own('bruxa','bruxa',0,220,160,112,142,{neps:.7,aos:.7});
 baby('screwling','screw',.33);baby('bitling','overbite',.31);baby('elastling','elastic',.31);baby('dentling','dentures',.25);baby('bruxling','bruxa',.25);
+/* Papilla Meadows' */
+own('candida','candida',.8,132,112,68,98);own('fever','fever',.8,140,124,74,108);own('lacework','lacework',.84,138,100,70,88);own('crater','crater',0,226,142,114,116,{neps:.7,aos:.7});own('shaggy','shaggy',0,228,178,116,158,{neps:.7,aos:.7});
+baby('candling','candida',.33);baby('feverling','fever',.29);baby('laceling','lacework',.33);baby('craterling','crater',.24);baby('shagling','shaggy',.24);
 baby('mutling','mutans',.32);baby('lactling','lacto',.3);baby('gremling','gremlin',.34);baby('chalkling','whitespot',.24);baby('cavling','cavity',.22);
 /* who comes along with Timmy, one a small germ (a new region adds its three), and what each kit puts on his head: they turn and tip with him, so they're seen from where he is */
 const pal=(name,file,def)=>{J[name]={name,src:['eyes.glsl',file+'.glsl',...(file==='germ'?[]:['size.glsl'])],def,w:48,h:44,ox:24,oy:36,yaw:-.5,pitch:.2,neps:.4,aos:.2,frames:F[name]}};
 pal('palG','germ','#define BABY\n#define BABYK .185');pal('palT','trep','#define SIZE .25');pal('palF','fuso','#define SIZE .25');pal('palM','mutans','#define SIZE .25');pal('palL','lacto','#define SIZE .23');pal('palR','gremlin','#define SIZE .25');
-pal('palW','wisp','#define SIZE .24');pal('palE','faecalis','#define SIZE .26');pal('palO','rafter','#define SIZE .27');pal('palS','screw','#define SIZE .24');pal('palB','overbite','#define SIZE .23');pal('palK','elastic','#define SIZE .22');
+pal('palW','wisp','#define SIZE .24');pal('palE','faecalis','#define SIZE .26');pal('palO','rafter','#define SIZE .27');pal('palS','screw','#define SIZE .24');pal('palB','overbite','#define SIZE .23');pal('palK','elastic','#define SIZE .22');pal('palC','candida','#define SIZE .24');pal('palV','fever','#define SIZE .22');pal('palY','lacework','#define SIZE .25');
 J.hats={name:'hats',src:['hats.glsl'],w:52,h:44,ox:26,oy:32,yaw:-.5,pitch:.2,neps:.5,aos:.35,frames:F.hats};
 J.pool={name:'pool',src:['raft.glsl'],def:'#define POOL',w:270,h:80,ox:135,oy:26,yaw:0,pitch:.2,near:260,frames:F.raft};
 J.raft={name:'raft',src:['raft.glsl'],w:240,h:150,ox:110,oy:128,yaw:0,pitch:.2,near:260,frames:F.raft};
@@ -56,6 +59,12 @@ for(let i=0;i<4;i++)J['bvillage'+i]=br('bvillage'+i,'VILLAGE',{w:180,h:190,ox:36
 J.cablecar={name:'cablecar',src:['bridgeworks.glsl'],def:'#define CAR',w:52,h:64,ox:26,oy:10,yaw:.3,pitch:.12,frames:F.raft};
 for(const [i,k,w,h,ox,oy,yaw] of[[34,'seesaw',136,92,68,82,.25],[35,'hopeful4',96,90,52,78,.3],[36,'box4',92,116,46,98,.3],[37,'diver',112,94,62,82,.3],[38,'polisher',128,98,46,86,.2]])J[k]={name:k,src:['props.glsl'],def:'#define WHO '+i,w,h,ox,oy,yaw,pitch:.2,frames:F.quiet};
 for(const [i,k] of[[39,'briA'],[40,'briB']])J[k]={...J.gumA,name:k,def:'#define WHO '+i};
+/* Papilla Meadows' own layers (papilla.glsl), and the mushroom that grows on its field */
+const pa=(name,def,o)=>({...e(name,def,o),src:['papilla.glsl']});
+J.pground=pa('pground','GROUND',{w:760,h:200,ox:380,oy:76});J.pfar=pa('pfar','FAR',{w:640,h:220,ox:320,oy:200,pitch:.08,near:420,z0:-260,z1:80});J.pceil=pa('pceil','CEIL',{w:700,h:158,ox:350,oy:44,pitch:-.12});J.pfore=pa('pfore','FORE',{w:760,h:130,ox:380,oy:90,pitch:.1});
+J.pgarland={...J.garland,name:'pgarland',src:['papilla.glsl'],def:'#define GARLAND',h:48};J.pmappic={...J.mappic,name:'pmappic',src:['papilla.glsl'],def:'#define MAP',oy:50};
+for(let i=0;i<4;i++)J['pvillage'+i]=pa('pvillage'+i,'VILLAGE',{w:180,h:190,ox:360-180*i,oy:170});
+J.sprout={name:'sprout',src:['papilla.glsl'],def:'#define SPROUT',w:46,h:48,ox:23,oy:40,yaw:-.3,pitch:.2,neps:.5,aos:.35,frames:F.sprout};
 J.captain={name:'captain',src:['cast.glsl'],def:'#define WHO 2',w:88,h:92,ox:44,oy:52,yaw:-.28,pitch:.08,frames:F.captain};
 J.gus={...J.captain,name:'gus',def:'#define WHO 3',frames:F.gus};
 J.gondola={name:'gondola',src:['canals.glsl'],def:'#define GONDOLA',w:130,h:60,ox:65,oy:44,yaw:.2,pitch:.2,frames:F.raft};
