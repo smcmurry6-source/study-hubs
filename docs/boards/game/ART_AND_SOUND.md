@@ -103,12 +103,14 @@ and the weight, of its pictures and of its script.
 
 **How a region is wired in** (DP-11, Enamel Heights; copy its lines). `main.js` and `burrow.js` name Gumwood only as the first one.
 
-1. **What the game needs before the region is fetched** stays in the first script: its row in `data/regions.js`, its person in `data/patients.js` (`rule` is the box on tonight's sheet that says what's different there), its germs' numbers in `data/germs.js`, their looks in `world/looks.js`, its rule in `rules/fight.js` with an event `act.js` shows, and its `TELLS` in `rules/talk.js`.
-2. **Everything else is the region's own script,** `regions/<id>.js`, built to `game/<id>.js` by itself because it's there: its place (`world/<id>.js`), its frames (`regions/<id>.json`) and its five people (`regions/<id>-scenes.js`). At most 24 KB gzipped (`GAME_REGION_LIMIT`).
+1. **What the game needs before the region is fetched** stays in the first script: its row in `data/regions.js`, its person in `data/patients.js` (`rule` is the box on tonight's sheet that says what's different there), its germs' numbers in `data/germs.js`, the small one who can come along (`PALS` in `world/looks.js`), its rule in `rules/fight.js` with an event `act.js` shows, and its `TELLS` in `rules/talk.js`.
+2. **Everything else is the region's own script,** `regions/<id>.js`, built to `game/<id>.js` by itself because it's there: its place (`world/<id>.js`), how its germs look and move (`world/<id>-looks.js`, since DP-13), its frames (`regions/<id>.json`) and its five people (`regions/<id>-scenes.js`). At most 24 KB gzipped (`GAME_REGION_LIMIT`).
    A place may set `ways` (how its own germs move, beside the shared ones in `burrow.js`) and `glare` (how bright lamps burn there: snow is white, and Gumwood's washed it out).
 3. **Its story, what there is to notice, headlines and callbacks** go in `data/`, which is in `more.js` or `talk.json`.
 4. **Its sheet:** a function in `tools/pocket/bake/pack.py` and a line in its `REGIONS`, which writes `regions/<id>.json`. `engine.js` gives it Gumwood's slot in graphics memory (`PLACE`), so the last region is let go.
 5. **To look at:** `look.js ... --region <id>` and `game-play.js --only region`. The tests load every script in `regions/` by themselves; `game-data.test.js`'s "a region that's built is whole" says what's missing.
+
+What looking caught in Bridgeworks: a sun that read as a Christmas ornament until it was cut into stripes, a cable drawn as broken dashes (`Y()` points down, so a slope's turn is the other way round), a ride in the cable car that nobody would ever have seen, because arriving put everything back first, and notes pinned upside down.
 
 What looking caught in the Canals: a portrait that was a blank square because the picture had another name than the person, lanterns on cords tied to nothing, and dark letters cut in dark stone.
 
@@ -205,7 +207,7 @@ A region has two, and a night picks the one you didn't hear there last time and 
 1. Two songs in `songs.py` or `others.py`, each with bed, tune, fight and spark in four sections, both under 1.6 MB for bed, tune and fight. Not the same key, or pace, or band.
 2. In `moods.py`: `low`, `home`, `camp`, `peddler`, `encounter`, a `build` layer, `five`, and the four beds it grows through, for both songs; they stay under 0.5 MB a song. The boss's act theme has `low` and `last`.
 3. `CYCLES` gets the region's two. Then `render.py`, `check.py` until nothing is surely wrong, `push.mjs`.
-4. Its effects in `fx.py`, a pack `fx-<region>`: each germ's voice and its roar (named by `voice` in `world/looks.js`; list the roars in `BIG` in `player.js`), and what only that place does. Its air, `air-<region>`, a loop with nothing in it you'd notice twice, and
+4. Its effects in `fx.py`, a pack `fx-<region>`: each germ's voice and its roar (named by `voice` in the region's `-looks.js`; list the roars in `BIG` in `player.js`), and what only that place does. Its air, `air-<region>`, a loop with nothing in it you'd notice twice, and
    `air-<region>3` if it's different once all three nights are won (the Heights' wheel stops). Nothing else has to be wired: `below()` in `main.js` asks for whatever has the region's name.
 
 **Enamel Heights'** (DP-11b, `heights.py`): the first in E minor at 108, on glass, harp and a dulcimer; the second in F sharp minor, in six, a music box over a tower bell. A song may set `beats` (6 to a bar), and `fights()`, `stops()` and `heals()` in `moods.py` take the

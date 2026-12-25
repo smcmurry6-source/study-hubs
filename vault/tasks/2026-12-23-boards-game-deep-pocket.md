@@ -94,7 +94,8 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] The boards hub live with the game
 - [ ] The lore, threads, callbacks and small details of [LORE.md](../../docs/boards/game/LORE.md) (DP-09b, every region, paid off in DP-18; Sam, 2026-12-23)
 - [x] More than one song a place, cycling, and music that reacts to the game ([ART_AND_SOUND.md](../../docs/boards/game/ART_AND_SOUND.md), DP-10c, 2026-12-24; Sam, 2026-12-23)
-- [ ] Two songs with their reacting parts for each of the other seven regions, by ART_AND_SOUND.md's recipe (DP-11 to DP-18). *Enamel Heights (DP-11b) and the Canals (DP-12b) have theirs, 2026-12-24; five regions to go*
+- [ ] Two songs with their reacting parts for each of the other seven regions, by ART_AND_SOUND.md's recipe (DP-11 to DP-18). *Enamel Heights (DP-11b) and the Canals (DP-12b) have theirs, 2026-12-24; Bridgeworks borrows Gumwood's until DP-13b; five regions to go*
+- [ ] More room for colors before DP-14 draws a region: five ramps are left, 123 to 127 (BUILD.md, DP-13's note)
 - [ ] Sam's word on the whole of the music, from the recording of 2026-12-24 or by playing: only the first six songs were heard before the rest were written
 - [x] Pan and zoom at the practice, in and out, with buttons to show it's there (Sam, 2026-12-23)
 - [x] The practice starts as a boarded-up wreck, repaired with Timmy's last dollar, and only its two starting rooms are; the rest is lawn, with no markers (Sam, 2026-12-23): both drawn in DP-08b, the wreck in layers; DP-10b plays it (2026-12-24)
@@ -167,5 +168,7 @@ at the first unticked brief, on `claude/boards-hub`.
   Looked at by script at four sizes, not on a real phone. Juno's, the germs' and everyone else's lines are the agent's writing. **Next: DP-12b.**
 - 2026-12-24: **DP-12b done**: the Canals have two songs of their own that react as the others do, their germs' voices, air and effects, and a film of 13 beats that ends Act 1. Measured and looked at by script at four sizes, not on a real phone; an agent can't hear, so whether the songs are any good is Sam's
   to say. The germs' and Rosa's lines in the film are the agent's writing. **Next: DP-13, Bridgeworks.**
+- 2026-12-25: **DP-13 done**: Bridgeworks, with five germs, five people to meet, cable cars that swap two stops on the map, Gus's three nights and how the harbor heals. Split as the last two were: its songs, sounds and staged ending are DP-13b, and Gumwood's music plays there until then.
+  Looked at by script at four sizes, not on a real phone. Gus's, the germs' and everyone else's lines are the agent's writing. **Next: DP-13b.**
 
 ## Outcome

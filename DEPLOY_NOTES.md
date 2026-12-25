@@ -32,6 +32,8 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-25 (Boards branch only, Deep Pocket: Bridgeworks)** — A fourth place to go at night, once Captain Juno's story is told: a harbor of gold crowns at sunset, with cable cars that swap two stops on the map, five new germs (the Loose Screw, the Overbite, the Elastic, the Dentures and Bruxa, who grinds in her sleep), five new people to meet, and three nights with Gus, who mends clocks. The
+  lights come on along the wharf as it heals. Its own songs and film come next (DP-13b).
 - **2026-12-24 (Boards branch only, Deep Pocket: the Canals' sound, and the end of Act 1)** — The Canals have two songs of their own, voices for their five germs, the sound of the water, and a short film after Juno's third night: an arrow in the wall, two sets of initials, and somebody who has been down there before you.
 - **2026-12-24 (Boards branch only, Deep Pocket: the Canals)** — A third place to go at night, once Dot's story is told: a flooded brick city under the tooth, five new germs (the Wisp, which zaps whoever touches it, E. faecalis, which gets up again, the Raft, four in one boat, the Fourth Canal, which hides, and the Old Lodger), five new people
   to meet, a map that bends out of sight with a side canal to look for, and three nights with Captain Juno, who runs the ferry. The water clears as it heals.

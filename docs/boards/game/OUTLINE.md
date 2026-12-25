@@ -22,7 +22,7 @@ open." The waiting-room clock says ten past four. The headlamp on the hook has *
 
 **Act 2: who was A.L.?**
 
-- **Bridgeworks** (Gus; DP-13). Forty years of tidy notes. A.L. made friends with germs too. Gus has now tried a magnet, a hymn and an apology on the stopped clock.
+- **Bridgeworks** (Gus; built, its film in DP-13b). Forty years of tidy notes. A.L. made friends with germs too. Gus has now tried a magnet, a hymn and an apology on the stopped clock. There's another clock at his place, left to be mended eleven years ago and never fetched, and he knows the handwriting on the notes from its label. He can't put a name to it, and he winds it anyway.
 - **Papilla Meadows** (Fern; DP-14). A bench down there with two seats, one very small. Fern has seen a light in the attic across the street, some nights.
 - **Echo Caverns** (Quill; DP-15). The last note: "I can't come tomorrow. I'm sorry. It wasn't you." Quill picks up a calliope at 3 am, five notes, backward.
   **Act 2 ends:** the wrappers found so far say *come and see … kept your seat*. The two words missing are the ones that say who.
@@ -50,7 +50,7 @@ every night you go down.
 | **The unopened letter** | DP-10b: the drift of post. DP-10d: Rosa's drawer | DP-11: Dot asks after old post. DP-14: Rosa moves the envelope to a drier drawer | DP-18: Timmy carries it up the stairs |
 | **The five notes** | DP-06: the title theme's first five. DP-09a: Juno whistles them | DP-10c: Gus's clock chimes four. DP-12b: whistled across the harbor, and it isn't Juno. DP-15: Quill hears them backward | DP-17: played forward, the mask comes off. DP-18: the lighthouse blinks five times |
 | **The candy wrappers** | DP-05: candy on the doorsteps. **DP-09b: the first word, *kept*, in Gumwood's fence** | One a region, any order: *your* DP-11, *see* DP-12, *seat* DP-13, *and* DP-14, *come* DP-15, *me* DP-16, *I* DP-17. DP-10: the almanac's page of eight gaps | DP-17: *come and see me I kept your seat*. DP-18: Maggie's letter says the same thing |
-| **Two sets of initials** | DP-10b: A.L. in the headlamp's band | DP-12: with a tiny S. DP-12b: Timmy asks Rosa, who doesn't say. DP-13 to 15: on every note, and Quill's theories, all wrong | DP-17: S. is Sweet. DP-18: the T. |
+| **Two sets of initials** | DP-10b: A.L. in the headlamp's band | DP-12: with a tiny S. DP-12b: Timmy asks Rosa, who doesn't say. **DP-13: on every note, and in the same hand on a clock nobody came back for.** DP-14 and 15: on every note, and Quill's theories, all wrong | DP-17: S. is Sweet. DP-18: the T. |
 | **The stopped clock** | DP-09a: Gus can't mend it. DP-10b: a shot of it at ten past four | A sillier try each act: DP-12, DP-15, DP-17 | DP-18: Linwood stopped it by hand, and starts it |
 | **Where Floss goes** | DP-09a: out by the same window each evening | DP-10d: fur on the soup bowl. DP-14: the lit attic. DP-16: a bell on the wind | DP-18: Floss walks you to Linwood's door |
 | **Rosa's soup** | DP-09a: she steps out to the front step each evening | DP-13: two bowls in her bag. DP-15: one comes back washed | DP-18: she has fed him for eleven years, and told nobody |
