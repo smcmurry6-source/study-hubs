@@ -3,7 +3,8 @@
      hit      a hit on its way: returns the damage   touched  an attack instrument has hit it
      played   any instrument was played              blocked  its attack was blocked, by b
      end      your turn is over, before the germs move    after  it has moved
-     move     its move as it will be: changes m      fall     its health is gone: true if it gets up */
+     move     its move as it will be: changes m      fall     its health is gone: true if it gets up
+     wear     how it looks, besides its health: 0, or 1 once its coat is off, it's awake, its web is cut (world/burrow.js wear) */
 'use strict';
 const { next } = require('./rng.js');
 const say = (ev, f, i, note, more) => ev.push({ k: 'habit', foe: i, id: f.id, note, ...more });
@@ -28,9 +29,9 @@ const H = {
   elastic: { move(s, f, m) { if (m.grow) m.hits += Math.floor(f.move / 2); } },
   dentures: { after(s, f, ev, i) { if (s.block) { grown(s, f, s.block); s.block = 0; say(ev, f, i, 'wears your Block', { tartar: f.tartar }); } } },
   bruxa: { move(s, f, m) { m.dmg += Math.floor(f.n * Math.max(0, s.turn - 1 - (f.x.calm || 0)) / (m.hits > 1 ? 2 : 1)); }, numbed(s, f, ev, i, F) { f.x.calm = (f.x.calm || 0) + 2; say(ev, f, i, 'calmer'); F.wound(s, f, 10, ev, { pierce: 1, true: 1, family: 'medicine' }); }, blocked(s, f, ev, i, F, b) { F.wound(s, f, b, ev, { pierce: 1, true: 1, family: 'prevention' }); } },
-  candida: { start(s, f) { f.x.coat = f.n; }, hit(s, f, d) { if (!f.x.coat) return d; f.x.coat--; if (!f.x.coat) f.x.back = 3; return d * .5; }, turn(s, f) { if (!f.x.coat && f.x.back-- <= 0) f.x.coat = f.n; } },
-  fever: { move(s, f, m) { if (s.hp < s.max / 2) m.dmg = Math.round(m.dmg * f.n); } },
-  lacework: { start(s, f) { f.x.web = 1; }, played(s, f, ev, i, F, c) { if (f.x.web && c.family === 'scaling') { f.x.web = 0; say(ev, f, i, 'webs cut'); } } },
+  candida: { start(s, f) { f.x.coat = f.n; }, hit(s, f, d) { if (!f.x.coat) return d; f.x.coat--; if (!f.x.coat) f.x.back = 3; return d * .5; }, touched(s, f, ev, i) { if (!f.x.coat && !f.x.bare && f.hp > 0) { f.x.bare = 1; say(ev, f, i, 'coat wiped off'); } }, turn(s, f, ev, i) { if (!f.x.coat && f.x.back-- <= 0) { f.x.coat = f.n; f.x.bare = 0; say(ev, f, i, 'coat grew back'); } }, wear: (s, f) => f.x.coat ? 0 : 1 },
+  fever: { move(s, f, m) { if (s.hp < s.max / 2) m.dmg = Math.round(m.dmg * f.n); }, turn(s, f, ev, i) { const up = s.hp < s.max / 2; if (up !== !!f.x.up) { f.x.up = up; say(ev, f, i, up ? 'wide awake' : 'nodded off'); } }, wear: s => s.hp < s.max / 2 ? 1 : 0 },
+  lacework: { start(s, f) { f.x.web = 1; }, played(s, f, ev, i, F, c) { if (f.x.web && c.family === 'scaling') { f.x.web = 0; say(ev, f, i, 'webs cut'); } }, wear: (s, f) => f.x.web ? 0 : 1 },
   crater: { end(s, f, ev, i, F) { F.wound(s, f, f.n, ev, { pierce: 1, true: 1 }); if (f.hp > 0) F.sting(s, 3, ev); if (f.hp > 0 && s.turn >= 7) { f.hp = 0; f.down = true; say(ev, f, i, 'healed over'); } } },
   shaggy: { broke(s, f) { f.anger--; }, hurt(s, f, ev, i) { const t = third(f); if (t > (f.x.t || 0)) { f.x.t = t; grown(s, f, f.n); say(ev, f, i, 'more fur', { tartar: f.tartar }); } } },
   crack: { fall: () => false, hurt(s, f, ev, i, F) { if (!f.x.split && f.hp > 0 && f.hp <= f.max / 2) { f.x.split = 1; const half = Math.ceil(f.hp / 2) + 2; f.hp = half; F.join(s, 'half', { hp: half, pow: f.pow }); say(ev, f, i, 'split in two', { hp: f.hp }); } } },

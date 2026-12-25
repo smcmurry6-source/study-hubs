@@ -60,7 +60,7 @@ async hollow(F, hits, land) { await frames(F, 'wind', [0, 1, 2], 110); await wai
 };
 }
 return { draw, env, ways, lamps: [[-136, 104], [162, 108], [-262, 98], [284, 104]], dark: -1, glare: .55, props: { ropes: { x: 46, light: [0, 40], w: 52 }, hopeful2: { x: 42, light: [6, 44], w: 34 }, box2: { x: 46, light: [-4, 24], w: 46 }, yeti: { x: 50, light: [-20, 34], w: 52 }, canary: { x: 44, light: [14, 20], w: 46 } }, picture: n => ['emappic', [...HEALED.slice(0, n), ...SORE]],
-ride: () => 0, wrapper(v) { wrap = v; }, ribbon() { /* none */ }, tilt() { /* nothing floats here */ }, reset() { turn = undefined; asleep = false; }, film(a, night) { turn = a; asleep = night; }, cleared() { /* the snow does it, by itself */ }, well(l) { level = clamp(l | 0, 0, 3); }, bleed() { /* only in Gumwood */ } };
+ride: () => 0, wrapper(v) { wrap = v; }, ribbon() { }, tilt() { }, reset() { turn = undefined; asleep = false; }, film(a, night) { turn = a; asleep = night; }, cleared() { }, well(l) { level = clamp(l | 0, 0, 3); }, bleed() { } };
 };
 });
 def("regions/enamel.json", function(module, require){

@@ -239,10 +239,10 @@ $('how').innerHTML = HELP.map(([b, t]) => `<li><b>${b}</b>${t[0] === ',' ? '' : 
 let on = null, film = null, beat = 0, turn = 0, then = null, seen1 = false, hot = null, ready = false;
 const far = () => save.far('open'), mark = n => { if (n > far()) { save.mark('open', n); sync.soon(); } }, wait = (ms, f) => { const n = turn; W.wait(ms).then(() => { if (n === turn && el.isConnected) f(); }); }, any = () => save.fights || save.cases || save.rooms.length || far() > 35, still = W.calm;
 const btn = (id, cls, t) => `<button type="button" class="${cls}" id="dp-${id}">${t}</button>`, tap = (id, f) => { $(id).onclick = e => { e.stopPropagation(); sound.start(); f(); }; };
-function set(mode, html = '') { on = mode; turn++; hot = null; box.innerHTML = html; el.classList.toggle('dp-intro', mode === 'title' || mode === 'film'); el.classList.toggle('dp-film1', mode === 'film'); if (mode) g.to('opening'); if (mode !== 'step') $('panel').hidden = true; /* the last sheet has a Go on of its own */ if (mode && mode !== 'step') $('panel').innerHTML = ''; page.layout(); }
+function set(mode, html = '') { on = mode; turn++; hot = null; box.innerHTML = html; el.classList.toggle('dp-intro', mode === 'title' || mode === 'film'); el.classList.toggle('dp-film1', mode === 'film'); if (mode) g.to('opening'); if (mode !== 'step') $('panel').hidden = true; if (mode && mode !== 'step') $('panel').innerHTML = ''; page.layout(); }
 const fetched = () => W.sheet('opening', SHEET).then(() => { ready = true; }), reel = () => { film = W.film(w => FILM(w, roll === MINE ? null : roll)); W.free({ x: 0, y: 0, w: el.clientWidth, h: el.clientHeight }); }, dip = () => { box.querySelectorAll('.dp-dip').forEach(x => x.remove()); if (!still) { const d = document.createElement('i'); d.className = 'dp-dip'; box.append(d); } };
 async function title() {
-const begun = far() >= 1, mine = any() || begun; if (!mine) { try { await fetched(); } catch (e) { /* the practice as it was, then */ } } if (!el.isConnected || on && on !== 'title') return;
+const begun = far() >= 1, mine = any() || begun; if (!mine) { try { await fetched(); } catch (e) { } } if (!el.isConnected || on && on !== 'title') return;
 if (any() || far() > 34) { g.stand(); W.wide(true); } else if (begun || !ready) { enter(); W.wide(true); } else { if (!film) reel(); film.go(-1); }
 set('title', '<h1 class="dp-name"><span>Deep</span> <span>Pocket</span></h1><nav class="dp-first" aria-label="Deep Pocket"></nav>'); sound.song('theme'); menu(); page.say('Deep Pocket');
 }
@@ -278,21 +278,21 @@ function over() { turn++; if (!seen1) mark(1); const f = then; then = null; f();
 const out = () => { set(null); film = null; g.inside(false); g.home(); };
 function watch() { play(0, out, true); }
 async function staged(r, region) {
-sound.grown(3); sound.air(region); try { await Promise.all([fetched(), g.fetched(region), W.people(), Promise.race([W.rooms(), W.wait(4000)]).catch(() => { /* the first two rooms are here */ })]); } catch (e) { return false; } if (!el.isConnected) return false;
+sound.grown(3); sound.air(region); try { await Promise.all([fetched(), g.fetched(region), W.people(), Promise.race([W.rooms(), W.wait(4000)]).catch(() => { })]); } catch (e) { return false; } if (!el.isConnected) return false;
 g.hour({ hour: EVENING[W.sky.s.name] + 1.4 }); W.showRooms(save.levels, { waiting: [], chair: null }); things.refresh(); roll = r; reel(); const seen = await new Promise(f => play(0, () => f(true), true)); roll = MINE; film = null; g.hour(null); on = null; box.innerHTML = ''; el.classList.remove('dp-intro', 'dp-film1'); return seen;
 }
 const again1 = async (r, region) => { if (await staged(r, region)) out(); };
 const fixed = () => far() > 31 ? 31 : Math.max(0, Math.floor(far()) - 1), left = () => FIX.reduce((n, f, i) => fixed() >> i & 1 ? n : n + f.cost, 0);
 function rooms() { const off = i => !(fixed() >> i & 1), both = [off(1) && 1, off(2) && 2, off(0) && 3, off(2) && 4, off(3) && 9].filter(Boolean); W.wreck(fixed() === 31 ? {} : { op: off(4) ? [0, ...both] : both, wait: off(2) ? [0, ...both] : both }, true); }
 const floor = more => ({ waiting: [], chair: null, staff: far() > 33 ? ['rosa'] : [], regulars: [], ...more });
-function enter() { film = null; g.inside(true); W.wide(false); W.scene('practice'); rooms(); W.showRooms(save.levels, floor()); W.people().then(() => { if (el.isConnected) things.refresh(); }, () => { /* without the small things, then */ }); sound.air('practice'); sound.song(W.sky.part); }
+function enter() { film = null; g.inside(true); W.wide(false); W.scene('practice'); rooms(); W.showRooms(save.levels, floor()); W.people().then(() => { if (el.isConnected) things.refresh(); }, () => { }); sound.air('practice'); sound.song(W.sky.part); }
 function begin() { if (save.fights) { set(null); return g.go(); } enter(); step(); }
 const sheet = (html, foot, label, know = true) => { page.sheet(`<div class="dp-body">${html}</div><div class="dp-foot ${foot ? '' : 'dp-solo'}">${foot}${know ? btn('know', 'dp-plain dp-know', 'I know how this works') : ''}</div>`, label); if (know) tap('know', knows); }, words = s => `<h2>${esc(s[0])}</h2><p class="dp-lead">${esc(s[1])}</p>`;
 function step() { const a = far(); set('step'); (a < 32 ? repairs : a < 33 ? diploma : a < 34 ? sign : a < 35 ? marlo : evening)(); }
 function knows() { sound.play('tap'); mark(35); enter(); step(); }
 const src = (n, f, amb) => ready && W.sprite(n) ? W.still(n, f, { amb }) : '';
 function pic(n, f, amb) {
-const s = src(n, f, amb); if (!s) fetched().then(() => { el.querySelectorAll('#dp-panel [data-pic],#dp-open [data-pic]').forEach(i => { const [n, f, amb] = i.dataset.pic.split(' '); i.src = src(n, +f, +amb); i.hidden = false; delete i.dataset.pic; }); follow(); }, () => { /* the words do */ });
+const s = src(n, f, amb); if (!s) fetched().then(() => { el.querySelectorAll('#dp-panel [data-pic],#dp-open [data-pic]').forEach(i => { const [n, f, amb] = i.dataset.pic.split(' '); i.src = src(n, +f, +amb); i.hidden = false; delete i.dataset.pic; }); follow(); }, () => { });
 return s ? `<img src="${s}" alt="">` : `<img alt="" hidden data-pic="${n} ${f} ${amb}">`;
 }
 const jar = n => { const f = n > 330 ? 0 : n > 160 ? 1 : n > 0 ? 2 : 3, s = pic('jar', f, .5); return `<div class="dp-jar">${s}<h2>${n ? STEPS.fix[0] : STEPS.fixed[0]}</h2><strong class="${n ? '' : 'dp-out'}">$${n}</strong></div>`; };

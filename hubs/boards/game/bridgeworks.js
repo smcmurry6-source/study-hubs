@@ -69,7 +69,7 @@ async gnaw(F, hits, land) { const a = F.x, to = T.home + F.L.reach - 4; pose(F, 
 };
 }
 return { draw, env, ways, wet: SPRAY, ride: () => 0, lamps: [], dark: -1, glare: .5, props: { seesaw: { x: 44, light: [0, 40], w: 62 }, hopeful4: { x: 42, light: [6, 48], w: 34 }, box4: { x: 46, light: [-4, 30], w: 40 }, diver: { x: 46, light: [-14, 40], w: 42 }, polisher: { x: 48, light: [-20, 40], w: 56 } }, picture: n => ['bmappic', n ? HEALED.slice(0, n).concat(SORE.slice(n)) : SORE],
-car() { ridden = 1; }, wrapper(v) { wrap = v; }, ribbon() { /* none */ }, tilt() { /* it only feels like it */ }, reset() { asleep = false; }, film(a, night) { asleep = night; }, cleared() { /* the bulbs see to it */ }, well(l) { level = clamp(l | 0, 0, 3); }, bleed() { /* only in Gumwood */ } };
+car() { ridden = 1; }, wrapper(v) { wrap = v; }, ribbon() { }, tilt() { }, reset() { asleep = false; }, film(a, night) { asleep = night; }, cleared() { }, well(l) { level = clamp(l | 0, 0, 3); }, bleed() { } };
 };
 module.exports.cableAt = cableAt;
 });

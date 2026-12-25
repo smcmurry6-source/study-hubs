@@ -14,6 +14,9 @@ const PALS = {
   screw: ['I’ve come loose from everything I ever held up. You’re still here, though.', 'I like a job where somebody checks on you. Even just a quarter turn.', 'If I rattle, it’s not nerves. It’s joy. They sound the same.', 'I’ve been thinking I might stay put. Not tight. Just put.'],
   overbite: ['Everyone theeth the teeth and thinkth I’m going to bite. I moathtly get cold gumth.', 'I can hold a whole umbrella in here. Athk me when it rainth.', 'When thomething big’th coming, get behind me. There’th plenty of me in front.', 'You thtopped looking at my teeth. You look at my fathe now.'],
   elastic: ['I used to hold a wire to a tooth. All day. We never spoke.', 'If I seem far away, give me a second. I’ll come back all at once.', 'I’ve been stretched for so long I forgot I had a size. This is it! Look!', 'You can go as far as you like tomorrow. I’ll reach.'],
+  candida: ['Can you hold my coat? No. Actually, can I hold it? You can hold a sleeve.', 'I shed. I’m sorry about your shoulder. It’s very soft now, though.', 'I grew back today and nobody minded. That’s a new one for me.', 'You can have the coat tonight. I’ll grow another. You looked cold.'],
+  fever: ['Zzz. I’m listening. Zzz. Go on.', 'I’m a night light, mostly. People only ever meet me on a bad day.', 'When you’re low, I wake up. I can’t help it. I’m told it’s called caring.', 'I dreamed you were all right. Then I woke up, and I checked.'],
+  lacework: ['You’ve a loose thread. I’m not saying anything. I’m looking at it.', 'I made a scarf for the campfire. It didn’t go well. It went quickly.', 'This one’s for you. It’s got six holes. I didn’t know how many you’d need.', 'I used to make webs so things would stay. You just stay.'],
 };
 const EVERYONE = ['It’s warm here. Can we stay a minute?', 'Thanks for bringing me along.', 'I can see a long way from up there.', 'Same time tomorrow?'];
 module.exports = { PALS, EVERYONE };

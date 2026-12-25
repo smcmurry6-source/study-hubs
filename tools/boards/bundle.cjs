@@ -4,8 +4,8 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path');
 
-/* what a page needs of it: without the comments that have lines of their own or end one (after four spaces or more), or the space each line starts with. About a sixth of the download */
-const bare = text => text.replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*\n?/gm, '').replace(/^[ \t]*\/\/.*\n/gm, '').replace(/ {4,}\/\/ .*$/gm, '').replace(/^[ \t]+/gm, '').replace(/\n{2,}/g, '\n');
+/* what a page needs of it: without the comments that have lines of their own sit in one, or end one (after four spaces or more), or the space each line starts with. About a sixth of the download */
+const bare = text => text.replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*\n?/gm, '').replace(/^[ \t]*\/\/.*\n/gm, '').replace(/\/\*[^*\n]*\*\/ ?/g, '').replace(/ {4,}\/\/ .*$/gm, '').replace(/^[ \t]+/gm, '').replace(/\n{2,}/g, '\n');
 
 /* has: a Set that is given the files the script holds. after: { name, has } of a script the page has already run: a file it holds isn't put in this one again, but taken from it. root: where the files' names start from, when the entry isn't at the top of the tree. instead: what goes in for a file, by its name, where a page gets another form of it (frames.cjs) */
 function bundle(entry, name, { has = new Set(), after = null, root = path.dirname(entry), instead = {} } = {}) {

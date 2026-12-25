@@ -13,11 +13,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const guard = require('./no-leaks.js');
 const root = path.resolve(__dirname, '../..'), base = 'http://127.0.0.1/hubs/boards/', GAME = base + '#more/arcade/deep-pocket';
 const shots = process.argv.includes('--shots') && process.argv[process.argv.indexOf('--shots') + 1];
-require('../../src/boards/pocket/regions/enamel.js'); require('../../src/boards/pocket/regions/canals.js'); require('../../src/boards/pocket/regions/bridgeworks.js');
+require('../../src/boards/pocket/regions/enamel.js'); require('../../src/boards/pocket/regions/canals.js'); require('../../src/boards/pocket/regions/bridgeworks.js'); require('../../src/boards/pocket/regions/papilla.js');
 const src = '../../src/boards/pocket/', F = require(src + 'rules/fight.js'), N = require(src + 'rules/night.js'), tonight = require(src + 'rules/tonight.js'), queue = require(src + 'learn/queue.js'), memory = require(src + 'rules/memory.js'), player = require('../pocket/player.js'), { LESSONS } = require(src + 'data/lessons.js'), HARBOR = require(src + 'data/decor.js').harbor, SOUND = require(src + 'sound/list.json'), { FIX, ASKS } = require(src + 'data/firstday.js'), { BEATS: OPENING } = require(src + 'world/film.js'), ENDINGS = require(src + 'world/ending.js');
 const { GERMS, PARTS } = require(src + 'data/germs.js'), { ROOM } = require(src + 'world/plan.js'), { practice } = require(src + 'data/notice.js'), NOTICE = { practice };
 /* Enamel Heights' story is over with too, for a part that wants a night in Gumwood with none of its own: they take turns then, by how many nights there have been */
-const PAST = Object.fromEntries(['enamel', 'canals', 'bridgeworks'].flatMap(r => [[`story:${r}`, 3], ...[1, 2, 3].flatMap(k => ['before', 'after'].map(w => [`told:${r}:${k}:${w}`, 1]))]));
+const PAST = Object.fromEntries(['enamel', 'canals', 'bridgeworks', 'papilla'].flatMap(r => [[`story:${r}`, 3], ...[1, 2, 3].flatMap(k => ['before', 'after'].map(w => [`told:${r}:${k}:${w}`, 1]))]));
 const bank = new Map(require('../../hubs/boards/content/questions.json').map(q => [q.id, q]));
 
 async function open(browser, { width, height, still, dark, before, sounds }) {
@@ -594,6 +594,7 @@ const NEXT = {
   enamel: { name: /Enamel Heights/, tonight: /snow up there[\s\S]*Acid snow[\s\S]*2 of your Block/, first: /Dot[\s\S]*Buns first/, spots: ['mine', 'post', 'snowman', 'hut', 'fizz'], map: [false, 0], end: 'whitespot', better: /That tooth feels better/i, after: /arguing with the spoon/, second: /past the mine/ },
   canals: { name: /The Canals/, tonight: /Wisps on the water[\s\S]*Hidden canal[\s\S]*ripples/, first: /Captain Juno[\s\S]*not a patient/, spots: ['hump', 'signs', 'poles', 'belltower', 'washing'], map: [true, 1], end: 'fourthcanal', better: /gone quiet/i, after: /hear the engine/, second: /Behind the wall/ },
   bridgeworks: { name: /The Bridgeworks/, tonight: /loose at the Bridgeworks[\s\S]*Cable car[\s\S]*other side of the path/, first: /Gus[\s\S]*not tired/, spots: ['pontic', 'clock', 'hook', 'tires', 'braces', 'gauge'], map: [false, 0], car: true, end: 'dentures', better: /jaw’s had a rest/i, after: /It isn’t the clocks/, second: /along the towers/ },
+  papilla: { name: /Papilla Meadows/, tonight: /White coats[\s\S]*The mushroom[\s\S]*every third turn/, first: /Fern[\s\S]*didn’t plant it/, spots: ['hum', 'bench', 'pond', 'basket', 'stairs', 'sign'], map: [false, 0], end: 'crater', better: /growing that shouldn’t be/i, after: /The white is thrush/, second: /through the houses/i },
 };
 async function region(browser, { width, height, still, dark }, E = 'enamel') {
   const O = NEXT[E], done = Object.keys(NEXT).slice(0, Object.keys(NEXT).indexOf(E));

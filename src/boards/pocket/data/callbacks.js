@@ -145,6 +145,23 @@ module.exports = [
   ['germ', 'did:box4:bargain', 'The box went abroad. It’s back. It says they wanted a password there too.'],
   ['letter', 'old:beat:dentures', 'We have been put in a glass by a window, and we can see the harbor. We chatter less. There is more to look at.'],
   ['radio', 'gus3', 'And the time is now. Gus tells me I may say so with confidence. He slept through my entire show, and asked me to thank whoever did it.'],
+  /* ---------- Papilla Meadows, and Fern ---------- */
+  ['fern', 'fern1', 'I rinse after the inhaler now. The yeast is gone. I’d started to think of it as company.'],
+  ['fern', 'fern2', 'My lichen’s still there. I looked. It’s the only one I’ve ever had that doesn’t want misting.'],
+  ['fern', 'fern3', 'I came in on purpose today. Nobody dared me.'],
+  ['fern', 'old:fern3', 'I brush my tongue every morning. I talk to it a little. It’s only polite, it’s listening.'],
+  ['fern', 'did:box5:bargain', 'Somebody’s dug up a perfectly good box. I can always tell a hand from a trowel.'],
+  ['fern', 'wrap:papilla', '“And,” says that wrapper. I like it. Most things ought to stop there.'],
+  ['rosa', 'fern2', 'Fern’s down in the book twice a year, for ever. She asked if she could water something while she waits.'],
+  ['rosa', 'did:hopeful5:rest', 'That résumé’s back, with straw in it. Under “weaknesses” it says “likes everybody.”'],
+  ['dot', 'fern3', 'Fern came round for supper! She brought a mushroom and she didn’t let us eat it.'],
+  ['gus', 'fern2', 'Fern asked me if a light can go on by itself, across the street. I said not without somebody.'],
+  ['pip', 'did:barber:polish', 'A SNAIL cut his hair? How long did it take? Can he do mine on a school day?'],
+  ['quill', 'did:choir:tip', 'You sang bass with the frogs! I know how that one ends. He wakes up, and there’s a rivalry.'],
+  ['juno', 'fern3', 'Fern rode the ferry and spoke. To me! She said “nice water.” I’ve told everyone.'],
+  ['germ', 'beat:shaggy', 'You’re the one who gave him the bath! He smells of soap. We keep not recognizing him.'],
+  ['letter', 'old:beat:crater', 'You sat with me until I stopped. I am a pond now. A frog has moved in, and I am trying not to be proud.'],
+  ['radio', 'fern3', 'A listener asks what that humming is, out past the meadow. It’s the wind, says everyone. I held up a finger. There was no wind.'],
 
   /* ---------- you were gone a while. Nobody minds ---------- */
   ['rosa', 'away', 'There you are. Your mug’s on its hook. I turned it so the handle faces you.'],
