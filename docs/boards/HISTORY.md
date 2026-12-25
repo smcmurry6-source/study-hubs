@@ -3,6 +3,9 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-25 · DP-14b, Papilla Meadows sounds like itself, and how Fern's story ends.** Two songs (a stroll in E major on a flute, a recorder and a marimba, with frogs keeping time; a waltz in D flat on a panflute that a fight turns into a jig), each with its fight, its modes and the four beds it grows through; five germs' voices,
+crickets, frogs and a hum a long way off, and sounds for a coat, a web, a sleeper and the mushroom. After Fern's third night a film of 11 beats, 52 seconds: Old Shaggy after his bath, the whole meadow humming five notes round an empty bench, Fern in the chair, and Fern in her glasshouse waving at an attic.
+
 **2026-12-25 · DP-14, Papilla Meadows.** The fifth region: a pink meadow at night, mushroom houses, a big moon and a tall blue mushroom that hums five notes. Five germs (Candida, Fever, Lacework, the Crater, Old Shaggy), whose rules now show on them (a coat on or off, asleep or awake, webs up or cut), a mushroom that grows beside
 Timmy and opens every third turn, five people to meet, Fern's three nights, and how it heals. No new color ramp: it shares older ones. Its songs, sounds and film are DP-14b.
 

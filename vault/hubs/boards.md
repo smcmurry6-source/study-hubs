@@ -166,7 +166,7 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   **Enamel Heights is in** (DP-11, 2026-12-24), open after Marlo's three nights, with its own songs, sounds and staged ending since DP-11b (same day). A region after the first has a script of its own (`regions/<id>.js`, built to `game/<id>.js`): "How a region is wired in" in the recipe.
   **The Canals are in** (DP-12, 2026-12-24), open after Dot's three nights, with their own songs, sounds and staged ending, the end of Act 1, since DP-12b (same day).
   **Bridgeworks is in** (DP-13, 2026-12-25), open after Juno's three nights, with its own songs, sounds and staged ending since DP-13b (same day). How a region's germs look is `world/<id>-looks.js`, in the region's own script, since then. Only five color ramps are left (123 to 127).
-  **Papilla Meadows is in** (DP-14, 2026-12-25), open after Gus's three nights. It shares older ramps and plays Gumwood's music until DP-14b.
+  **Papilla Meadows is in** (DP-14, 2026-12-25), open after Gus's three nights. It shares older ramps, and has its own songs, sounds and staged ending since DP-14b (same day).
   The art is baked by `tools/pocket/bake/` (its README says how). `node tools/pocket/look.js` takes pictures of every move and screen.
 
   **What Timmy takes down** (DP-10, 2026-12-24): a kit, a befriended germ and a Depth, chosen on tonight's sheet (`ui/pack.js`), worn in the world (`world/wear.js`), with each mood's air (`world/weather.js`). These are in the second script,
