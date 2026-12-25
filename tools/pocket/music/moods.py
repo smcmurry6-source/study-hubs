@@ -10,6 +10,7 @@ from songs import *
 import others      # the songs that take turns
 import heights     # Enamel Heights' two
 import canals      # the Canals' two
+import bridges     # Bridgeworks' two
 from songs import SONGS, PAGES
 from band import line, chords, voiced, near, rng
 
@@ -106,6 +107,13 @@ alone('canals', line('g4:.5 c5:.5 d5:1.5 g5:.5! eb5:1 | c5:1.5 bb4:.5 ab4:1 c5:1
 fights('canals2', 'Fm | Fm | Dbm/E | Dbm/E | Bbm/F | Bbm/F | Gb/F | C7sus4', k=3, who='oboe', sings='whistle', lonely='f4:2 c5:1 bb4:3 | ab4:4 r:2 | r:6 | r:3 ab4:2 e4:1 | f4:2 c5:1 db5:3 | bb4:4 r:2 | r:6 | c4:4 r:2'); heals('canals2', WET); stops('canals2', ('a', 0), ('d', -12), ('c', 12), BOAT)
 alone('canals2', line('c5:1 f5:1 g5:1 c6:2! ab5:1 | ab5:3 f5:2 db5:1 | eb5:1 ab5:1 bb5:1 c6:2 bb5:1 | bb5:3 g5:2 r:1 | c5:1 f5:1 g5:1 c6:2! ab5:1 | db6:2 ab5:1 f5:3 | bb5:2 ab5:1 g5:2 bb5:1 | ab5:6', .66, 8, 6), 'Fm | Db | Ab | Eb | Fm | Db | Bbm7 Eb7 | Ab', bpm=112, beats=6)
 
+# ================================================================ Bridgeworks
+SHIFT = ('clarinet', 'banjo', 'tuba', 'mute', 'vibes'); STEEL = ('steelbell', 'cello', 'violin')
+fights('bridgeworks', 'Am | Am | Fm/Ab | Fm/Ab | Dm/A | Dm/A | Bb/A | E7sus4', k=-5, who='clarinet', sings='horn', lonely='a3:1.5 e4:.5 d4:2 | c4:3 r:1 | r:4 | r:2 c4:1 ab3:1 | a3:1.5 e4:.5 f4:2 | d4:3 r:1 | r:4 | e3:3 r:1'); heals('bridgeworks', STEEL); stops('bridgeworks', ('a', -12), ('d', 0), ('c', 0), SHIFT)
+alone('bridgeworks', line('g4:.5 c5:.5 d5:1.5 g5:.5! e5:1 | c5:1.5 b4:.5 a4:1 c5:1 | a4:.5 c5:.5 f5:1.5 a5:.5 g5:1 | g5:2 d5:1 b4:1 | g4:.5 c5:.5 d5:1.5 g5:.5! e5:1 | a5:1.5 g5:.5 e5:1 c#5:1 | f5:1 d5:1 b4:1 d5:1 | c5:4', .66, 8), 'C | Am | F | G7 | C | A7 | Dm7 G7 | C')
+fights('bridgeworks2', 'Bm | Bm | Gm/Bb | Gm/Bb | Em/B | Em/B | C/B | F#7sus4', k=-3, who='clarinet', sings='horn', lonely='b3:1.5 f#4:.5 e4:2 | d4:3 r:1 | r:4 | r:2 d4:1 bb3:1 | b3:1.5 f#4:.5 g4:2 | e4:3 r:1 | r:4 | f#3:3 r:1'); heals('bridgeworks2', STEEL); stops('bridgeworks2', ('b', -12), ('d', 0), ('c', 0), SHIFT)
+alone('bridgeworks2', line('d5:1 f#5:1 a5:1.5! g5:.5 | g5:2 d5:1 b4:1 | a4:1 d5:1 f#5:1.5 e5:.5 | e5:3 c#5:1 | d5:1 f#5:1 b5:1.5! a5:.5 | g5:1 b5:1 a5:1 g5:1 | f#5:1 d5:1 e5:1 c#5:1 | d5:4', .66, 8), 'D | G/D | D | A | Bm | G | D/A A7 | D', bpm=88)
+
 # ================================================================ the practice
 TIMES = {t: [t, t + '2', t + '3'] for t in ('morning', 'evening', 'night')}
 for v in TIMES.values(): [colors(id) for id in v]
@@ -139,4 +147,4 @@ song('opening_desk', secs='a', bpm=80, key=0, room='hall', loud=-1, parts=lambda
 SONGS['opening']['modes'] = {k: 'opening_' + k for k in ('mail', 'ferry', 'door', 'desk')}
 
 # which songs take turns, by the name the game asks for. DAY: the practice's, which rest between songs and take in the radio's tunes
-CYCLES = {**TIMES, 'gumwood': ['gumwood', 'gumwood2'], 'enamel': ['enamel', 'enamel2'], 'canals': ['canals', 'canals2']}; DAY = list(TIMES)
+CYCLES = {**TIMES, 'gumwood': ['gumwood', 'gumwood2'], 'enamel': ['enamel', 'enamel2'], 'canals': ['canals', 'canals2'], 'bridgeworks': ['bridgeworks', 'bridgeworks2']}; DAY = list(TIMES)

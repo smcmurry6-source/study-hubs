@@ -104,12 +104,12 @@ BAND = {
     'piano': ('m', 0, 0), 'epiano': ('m', 0, 4), 'celesta': ('m', 0, 8), 'glock': ('m', 0, 9), 'musicbox': ('m', 0, 10), 'vibes': ('m', 0, 11), 'marimba': ('m', 0, 12), 'xylo': ('m', 0, 13), 'accordion': ('m', 0, 21), 'bandoneon': ('m', 0, 23), 'harmonium': ('m', 0, 20), 'mandolin': ('m', 16, 25),
     'guitar': ('m', 0, 24), 'bass': ('m', 0, 32), 'violin': ('m', 0, 40), 'viola': ('m', 0, 41), 'cello': ('m', 0, 42), 'contrabass': ('m', 0, 43), 'pizz': ('m', 0, 45), 'harp': ('m', 0, 46), 'timpani': ('m', 0, 47),
     'strings': ('m', 0, 48), 'slowstrings': ('m', 0, 49), 'trumpet': ('m', 0, 56), 'trombone': ('m', 0, 57), 'tuba': ('m', 0, 58), 'mute': ('m', 0, 59), 'horn': ('m', 0, 60), 'oboe': ('m', 0, 68), 'bassoon': ('m', 0, 70),
-    'clarinet': ('m', 0, 71), 'piccolo': ('m', 0, 72), 'flute': ('m', 0, 73), 'recorder': ('m', 0, 74), 'whistle': ('m', 0, 78), 'tubular': ('m', 0, 14), 'dulcimer': ('m', 0, 15), 'tremolo': ('m', 0, 44), 'oohs': ('m', 0, 53), 'englishhorn': ('m', 0, 69), 'panflute': ('m', 0, 75), 'ocarina': ('m', 0, 79), 'bowed': ('m', 0, 92), 'crystal': ('m', 0, 98), 'kalimba': ('m', 0, 108), 'taiko': ('m', 0, 116),
+    'clarinet': ('m', 0, 71), 'piccolo': ('m', 0, 72), 'flute': ('m', 0, 73), 'recorder': ('m', 0, 74), 'whistle': ('m', 0, 78), 'tubular': ('m', 0, 14), 'dulcimer': ('m', 0, 15), 'tremolo': ('m', 0, 44), 'oohs': ('m', 0, 53), 'englishhorn': ('m', 0, 69), 'panflute': ('m', 0, 75), 'ocarina': ('m', 0, 79), 'bowed': ('m', 0, 92), 'crystal': ('m', 0, 98), 'kalimba': ('m', 0, 108), 'taiko': ('m', 0, 116), 'banjo': ('m', 0, 105), 'barisax': ('m', 0, 67), 'brass': ('m', 0, 61), 'steelbell': ('m', 0, 112),
     'kit': ('m', 128, 0), 'brushes': ('m', 128, 40), 'orch': ('m', 128, 48),
 }
-LEGATO = {'violin', 'viola', 'cello', 'strings', 'slowstrings', 'trumpet', 'trombone', 'tuba', 'mute', 'horn', 'oboe', 'bassoon', 'clarinet', 'piccolo', 'flute', 'recorder', 'accordion', 'whistle', 'tremolo', 'oohs', 'englishhorn', 'panflute', 'ocarina', 'bandoneon'}
+LEGATO = {'violin', 'viola', 'cello', 'strings', 'slowstrings', 'trumpet', 'trombone', 'tuba', 'mute', 'horn', 'oboe', 'bassoon', 'clarinet', 'piccolo', 'flute', 'recorder', 'accordion', 'whistle', 'tremolo', 'oohs', 'englishhorn', 'panflute', 'ocarina', 'bandoneon', 'barisax', 'brass'}
 
-EARLY = {'strings': .045, 'slowstrings': .12, 'violin': .04, 'viola': .04, 'cello': .045, 'contrabass': .02, 'flute': .025, 'piccolo': .04, 'accordion': .02, 'trombone': .02, 'whistle': .03, 'horn': .016, 'tuba': .014, 'clarinet': .012, 'recorder': .015, 'tremolo': .09, 'oohs': .05, 'englishhorn': .03, 'panflute': .045, 'ocarina': .013, 'bowed': .15, 'bandoneon': .02, 'harmonium': .03}      # a bow or a breath takes a moment to speak, so they start before the beat
+EARLY = {'strings': .045, 'slowstrings': .12, 'violin': .04, 'viola': .04, 'cello': .045, 'contrabass': .02, 'flute': .025, 'piccolo': .04, 'accordion': .02, 'trombone': .02, 'whistle': .03, 'horn': .016, 'tuba': .014, 'clarinet': .012, 'recorder': .015, 'tremolo': .09, 'oohs': .05, 'englishhorn': .03, 'panflute': .045, 'ocarina': .013, 'bowed': .15, 'bandoneon': .02, 'harmonium': .03, 'barisax': .012, 'brass': .015}      # a bow or a breath takes a moment to speak, so they start before the beat
 
 def rng(*key): return np.random.default_rng(zlib.crc32('/'.join(map(str, key)).encode()))
 def perform(notes, inst, bpm, beats, seed, loose=1., swing=0., lead=.16, short=False):
@@ -139,7 +139,7 @@ def breath(notes, inst):
 @functools.lru_cache(None)
 def room(name):
     """A real place's echo, made of its first reflections and a tail whose top goes first."""
-    rt, size, dark = {'burrow': (1.5, .018, 3200), 'parlor': (.8, .010, 5200), 'hall': (2.2, .026, 5600), 'pit': (1.9, .030, 3600), 'heights': (2.0, .036, 6800), 'canals': (1.8, .024, 4200)}[name]; r = rng('room', name); n = int(rt * 1.15 * SR); t = np.arange(n) / SR; out = np.zeros((2, n))
+    rt, size, dark = {'burrow': (1.5, .018, 3200), 'parlor': (.8, .010, 5200), 'hall': (2.2, .026, 5600), 'pit': (1.9, .030, 3600), 'heights': (2.0, .036, 6800), 'canals': (1.8, .024, 4200), 'bridgeworks': (1.7, .032, 5200)}[name]; r = rng('room', name); n = int(rt * 1.15 * SR); t = np.arange(n) / SR; out = np.zeros((2, n))
     for c in range(2):
         w = r.normal(0, 1, n); tail = np.zeros(n)
         for lo, hi, k in ((120, 500, 1.1), (500, 2000, 1), (2000, dark, .7), (dark, 12000, .38)): tail += signal.sosfilt(signal.butter(2, [lo, hi], 'band', fs=SR, output='sos'), w) * np.exp(-6.9 * t / (rt * k)) * (1 if hi < 12000 else .5)
