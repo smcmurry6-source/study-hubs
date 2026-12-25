@@ -61,7 +61,7 @@ module.exports = { print, CSS };
 def("ui/notice.js", function(module, require){
 'use strict';
 const { ROOM } = require("world/plan.js"), T = require("rules/talk.js"), { first } = require("rules/memory.js");
-const WRAPS = { gumwood: { name: 'Something striped in the fence', word: 'kept', at: [57, 30, 1], needs: 'told1' }, enamel: { name: 'Something striped on a crystal', word: 'your', at: [101, 15, 1], needs: 'dot1' }, canals: { name: 'Something striped on a mooring pole', word: 'see', at: [118, 26, 1], needs: 'juno1' }, bridgeworks: { name: 'Something striped between the rails', word: 'seat', at: [112, 5, 1], needs: 'gus1' }, papilla: { name: 'Something striped in the clover', word: 'and', at: [88, 13, 1], needs: 'fern1' }, echo: { name: 'Something striped, by the rail', word: 'come', at: [88, 13, 1], needs: 'quill1' }, redline: { name: 'Something striped in a strap', word: 'me', at: [104, 19, 1], needs: 'nell1' } };
+const WRAPS = { gumwood: { name: 'Something striped in the fence', word: 'kept', at: [57, 30, 1], needs: 'told1' }, enamel: { name: 'Something striped on a crystal', word: 'your', at: [101, 15, 1], needs: 'dot1' }, canals: { name: 'Something striped on a mooring pole', word: 'see', at: [118, 26, 1], needs: 'juno1' }, bridgeworks: { name: 'Something striped between the rails', word: 'seat', at: [112, 5, 1], needs: 'gus1' }, papilla: { name: 'Something striped in the clover', word: 'and', at: [88, 13, 1], needs: 'fern1' }, echo: { name: 'Something striped, by the rail', word: 'come', at: [88, 13, 1], needs: 'quill1' }, redline: { name: 'Something striped in a strap', word: 'me', at: [104, 19, 1], needs: 'nell1' }, fair: { name: 'Something striped, tied to the rail', word: 'I', at: [100, 16, 1], needs: 'pip1' } };
 module.exports = function notice(g) {
 const { page, save, sound } = g, box = page.$('hots'), W = () => g.world(); let list = [], n = 0, up = 0;
 const spot = (o, more = 0) => o.room ? (([x, y]) => ({ x, y }))(W().onPage([ROOM[o.room].x + o.at[0], o.at[1] + more, ROOM[o.room].z + o.at[2]])) : W().at(o.at[0], o.at[1] + more, o.at[2]).page;
@@ -140,6 +140,9 @@ bats: ['There’s nine of us on your hat. Ten. Hold still. Nine.', 'We heard tha
 platelets: ['Block’s up. You’re welcome. Is there tea?', 'We’ve never built anything nobody walked into. This is new for us.', 'If you get a cut, shout. No, don’t shout. We’ll know.', 'We built a very small wall round your bed. It’s only to say we were here.'],
 mixup: ['Red end up. Or blue end. I’ve written it down. I’ve written it down twice.', 'I read you the label, all of it. You listened to the small print!', 'I used to be in the wrong bottle. It’s a horrible feeling. Everybody’s so polite.', 'I know what I’m for now. It says so on the side. You wrote it.'],
 highlow: ['I’m up! I’m UP! I’m going to have a lie down.', 'I had a cracker. Then I sat. Then I was just all right. For an HOUR.', 'You don’t mind which one of me turns up. Most people had a favorite.', 'I looked for the middle all this time. It’s about the height of your shoulder.'],
+toffee: ['I’ve let go of your ear. No, I haven’t. Give me a minute.', 'I stuck your two cheapest things together. They get on!', 'People only like me till I’m in their teeth. You just sat down.', 'If you have to go, go slowly. I stretch.'],
+ticket: ['Three to one it wants another log. There. I never lie.', 'I had a word with the snail. There’s more under that counter than he lets on.', 'I stood behind that curtain for years, and nobody picked it. You picked it.', 'The odds of a night like this one? I haven’t got a sign for it.'],
+firsttooth: ['Is this the fire? Does it hurt? Oh. It’s only warm.', 'You showed me everything first. So this is my blanket.', 'I was the first one in, so I’ll be the first one out. I’m told there’s money in it.', 'This isn’t shaking. I’m just about ready, that’s all.'],
 };
 const EVERYONE = ['It’s warm here. Can we stay a minute?', 'Thanks for bringing me along.', 'I can see a long way from up there.', 'Same time tomorrow?'];
 module.exports = { PALS, EVERYONE };
@@ -229,7 +232,7 @@ nights: { what: 'learn', n: 3, pay: 80, text: 'Clear 3 nights.', of: 'wins', say
 });
 def("data/story.js", function(module, require){
 'use strict';
-const PATIENTS = require("data/patients.js"), M = 'marlo', D = 'dot', J = 'juno', G = 'gus', F = 'fern', Q = 'quill', N = 'nell', YOU = 'you';
+const PATIENTS = require("data/patients.js"), M = 'marlo', D = 'dot', J = 'juno', G = 'gus', F = 'fern', Q = 'quill', N = 'nell', P = 'pip', YOU = 'you';
 const FACES = { calm: [0, 1], worried: [2, 3], counting: [4, 1], glad: [5, 1], laughing: [6, 6], away: [7, 7] };
 const DOT = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const JUNO = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
@@ -237,6 +240,7 @@ const GUS = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad:
 const FERN = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const QUILL = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const NELL = QUILL;
+const PIP = QUILL;
 const STORY = {
 gumwood: { ...PATIENTS.gumwood, nights: [
 { before: [
@@ -541,6 +545,49 @@ redline: { ...PATIENTS.redline, faces: NELL, nights: [
 [null, 'calm', 'Nobody was on it. But the stop’s back on the map. It’s in crayon.', 'sad'],
 ] },
 ] },
+fair: { ...PATIENTS.fair, faces: PIP, nights: [
+{ before: [
+[P, 'pointing', 'I’ve got a wobbly one. Look. LOOK. I can do it with just my tongue.', 'funny'],
+[YOU, 'calm', 'That’s a very good wobble. It’s meant to go, that one. There’s a bigger one behind it.'],
+[P, 'short', 'Sharks get new ones for EVER. That’s one for shark.'],
+[YOU, 'calm', 'How much candy do you have in a day, Pip?', ''],
+[P, 'sorry', 'None. One. It’s free, at the fair. It’s free ALL DAY.', 'uneasy'],
+[P, 'away', 'You can hear it from my bed. Mom says there isn’t a fair.'],
+], after: [
+[YOU, 'calm', 'All clean. It isn’t only how much, you know. It’s how often. A piece with dinner is better than a piece an hour.'],
+[P, 'glad', 'So eleven at once is GOOD.', 'funny'],
+[YOU, 'calm', 'Let’s start with one.'],
+[P, 'lost', 'The man at the fair’s really tall. But his knees are in the wrong place.', 'uneasy'],
+[P, 'away', 'He asked if I knew anybody with a lamp on their head. I said I’d ask.'],
+] },
+{ before: [
+[P, 'laughing', 'It came OUT! It came out in a BUN! And I’ve got new ones, right at the back.', 'funny'],
+[YOU, 'calm', 'Those are for keeps, and the grooves are deep. I’d like to paint a cover over them. Your mom’s said yes. What do you say?', ''],
+[P, 'lost', 'You’re asking ME?'],
+[YOU, 'calm', 'They’re your teeth.'],
+[P, 'short', 'Then yes. Nobody ever asks a shark.', 'funny'],
+], after: [
+[YOU, 'calm', 'Four covers, set hard with a blue light. You held very still.'],
+[P, 'glad', 'I was being a rock.', 'funny'],
+[P, 'pointing', 'The music up there’s back to front. I can do it the right way round now, through the gap. Listen.', 'uneasy'],
+[null, 'calm', 'Five notes, with some spit in them. Under the front desk, the cat sat straight up.'],
+[P, 'away', 'When I did it for the tall man, he dropped his hat. He had to hold on to a horse.', 'sad'],
+] },
+{ before: [
+[P, 'sorry', 'One at the side hurts when I have candy, and then it stops. I didn’t say. I thought you’d shut the fair.', 'uneasy'],
+[YOU, 'calm', 'Thank you for saying. There’s a hole in it. I can put a steel cap right over the top, and no drill.', ''],
+[P, 'glad', 'STEEL?', 'funny'],
+[P, 'away', 'He isn’t bad, you know. He keeps one seat with a ribbon on. He says it’s taken. Nobody ever comes.', 'sad'],
+[YOU, 'calm', 'If you feel like whistling while I’m in there, I won’t mind.', ''],
+], after: [
+[YOU, 'calm', 'The cap’s on. No sugar gets in now, so the hole stops there.'],
+[P, 'glad', 'I’ve got a METAL one. Sharks haven’t got a metal one.', 'funny'],
+[P, 'lost', 'I whistled, when you were in there. Did he hear me?', 'uneasy'],
+[YOU, 'calm', 'Every light stopped. Then he took off the mask.'],
+[null, 'away', 'It was small, and sugar all through. It said, “You’re not him.”', 'sad'],
+[YOU, 'calm', 'It’s called Sweet. That’s the S. It’s been lonely for eleven years.'],
+] },
+] },
 };
 module.exports = { STORY, FACES };
 });
@@ -658,6 +705,11 @@ mixup: { ref: 'RX-4', text: 'Acetaminophen hides in lots of medicines. The most 
 highlow: { ref: 'DM-3', text: 'Blood sugar under 70 is too low. It can make somebody shaky, sweaty, hungry, muddled or cross.' },
 gauge: { ref: 'BP-3', text: 'If the first blood pressure is high, take it again. If it’s still over 160/100, treatment that can wait should wait.' },
 storm: { ref: 'END-2', text: 'A thyroid storm is rare, and an emergency. It mostly comes to people whose overactive thyroid isn’t being treated.' },
+toffee: { ref: 'CAR-7', text: 'It’s how often as well as how much. Each sweet thing between meals starts the acid off all over again.' },
+ticket: { ref: 'MEA-12', text: 'Odds are the chance that something happens over the chance that it doesn’t. Three times in four is three to one.' },
+firsttooth: { ref: 'FLU-18', text: 'From the very first tooth: a smear of fluoride toothpaste, the size of a grain of rice. From three to six, a pea.' },
+mirrormaze: { ref: 'COM-4', text: 'Ask somebody to tell it back in their own words. It shows how well you explained it, not how well they remember.' },
+ringmaster: { ref: 'CAR-5', text: 'After something sugary, plaque turns acid in minutes. Saliva puts it right again in time, if it’s left alone.' },
 wisdom: { ref: 'EXO-5', text: 'A tooth that’s hard to get out can be cut into pieces first. Each piece asks less of the bone than the whole tooth would.' },
 };
 const WORDS = [['echo', 'come'], ['papilla', 'and'], ['canals', 'see'], ['redline', 'me'], ['fair', 'I'], ['gumwood', 'kept'], ['enamel', 'your'], ['bridgeworks', 'seat']];

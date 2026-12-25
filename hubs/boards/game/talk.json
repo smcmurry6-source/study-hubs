@@ -372,7 +372,7 @@
   ["letter", "old:beat:whitespot", "I was hit forty times before anyone thought to give me something back. I’m nearly see-through. I mean that kindly. Yours, a spot."],
   ["dot", "told1 old:dot1", "Eight tastes yesterday. I’ve put it on the wall in flour, like Marlo with his book. Don’t tell Marlo."],
   ["dot", "dot3", "Cold water, first thing. I stand there and grin at it. Pip thinks I’ve gone wrong."],
-  ["pip", "dot3", "Mum’s got a filling and I’m not allowed to see it any more today. I’ve seen it nine times."],
+  ["pip", "dot3", "Mom’s got a filling and I’m not allowed to see it any more today. I’ve seen it nine times."],
   ["rosa", "old:dot2", "Dot asked me about old post again. I said I’d let her know. I will let her know."],
   ["dot", "wrap:enamel", "“Your.” Your what? That’s neat writing. Whoever it is had somebody to teach them."],
   ["radio", "wrap:gumwood wrap:enamel", "We have a second wrapper. “Kept.” “Your.” I tried them both ways round on the air. Four people rang in, and one of them was crying."],
@@ -465,7 +465,28 @@
   ["marlo", "told1 away", "“Timmy, back soon.” I wrote that every morning. This morning I got to cross it out."],
   ["floss", "away", "Floss has been sleeping on your coat. There is some coat left."],
   ["germ", "away", "You’re back! We thought you’d retired. Some of us cried. I had something in my eye."],
-  ["radio", "away", "There’s a light on again on the harbor road. I did say there would be. For once I don’t mind having given it away."]
+  ["radio", "away", "There’s a light on again on the harbor road. I did say there would be. For once I don’t mind having given it away."],
+  ["pip", "pip1", "It’s STILL wobbly. It’s the wobbliest in my class. I’ve had offers."],
+  ["pip", "pip2", "The fairy left me a note as well. It says “no charge for the bun.” What does that MEAN?"],
+  ["pip", "pip3", "I can’t be a shark now, I’ve got steel in. I’d rust. So it’s dentist. Or robot."],
+  ["pip", "old:pip3", "I showed my tooth at school, and four people want to come here. One of them’s a hamster."],
+  ["pip", "wrap:fair", "“I”? That’s the shortest one there is. That’s what you say when you put your hand up."],
+  ["dot", "pip1", "There’s no fair, I said. Then I took the trash out, and I could smell caramel."],
+  ["dot", "pip2", "A tooth, in one of my buns. I had the health inspector in. She had two."],
+  ["dot", "pip3", "Pip’s stopped asking for candy at bedtime, and started asking for facts. I was ready for candy."],
+  ["nell", "pip3", "I had eleven off at that stop last night, and eleven back on. They were all humming."],
+  ["juno", "pip2", "That child’s got my tune. Better than I do it, if you like it damp."],
+  ["gus", "pip2", "I whistled at your clock. All five. It didn’t move. But I’d swear that it was listening."],
+  ["quill", "pip3", "The mask comes off in act three. I could have told you that. I DID tell you that."],
+  ["fern", "pip3", "Somebody up the hill has ordered flowers. In crayon. I said yes before I’d finished reading it."],
+  ["marlo", "told1 pip3", "Two a day. And there’s a light up the hill I never logged before. I put it down as “company.”"],
+  ["rosa", "did:hopeful8:polish", "A résumé came in at the window, at some speed. It’s only a bit on fire. I’ve put it with the others."],
+  ["germ", "did:box8:bargain", "You reached over for the box! The bear saw all of it. The bear’s told everybody."],
+  ["germ", "did:rider:rest", "You went round with the fairy! She says you’re the first one who never asked about rates."],
+  ["germ", "did:teller:swap", "She told your fortune? She told me I’d meet somebody small in a hat. And here I am. Meeting you."],
+  ["germ", "beat:ringmaster", "You saw who’s under that hat? We all knew. We thought it’d be rude to say."],
+  ["letter", "old:beat:mirrormaze", "You were the best I ever reflected. I have kept one of you, if you don’t mind. It waves. Yours, and yours, and yours."],
+  ["radio", "pip3", "It’s gone three, and there’s music from up the hill. The right way round, tonight. I had something to read you, but I think I’ll just open the window."]
  ],
  "molar": {
   "heads": [
@@ -482,6 +503,8 @@
    ["Oldest resident gets up", "Old Wisdom has moved for the first time since anyone started counting. He has moved to four new places, and is lying down in all of them.", "won quill3 at:echo"],
    ["Night train on time", "It left when it said, and got there when it meant to. Several passengers were asleep in the wrong place and have asked that it not happen again.", "won at:redline"],
    ["Train stops where there isn’t a stop", "The conductor says somebody rang. The timetable has been told, and is sitting down. The platform, readers write in to say, was very clean.", "won nell3 at:redline"],
+   ["Fair found where there isn’t one", "Timmy came home from the Night Fair with clean hands and no candy. This paper went to look for itself, and found a hill, and some music.", "won at:fair"],
+   ["Show ends early, to applause", "The masked gentleman in charge is taking a night off, his first. The audience was one dentist. We hear all of it stood up.", "won pip3 at:fair"],
    ["Quiet night, thanks to someone", "Nothing was heard from below after midnight except, some say, sweeping. The practice had no comment. It had tea.", "won"],
    ["Gums “feeling much more like gums”", "A patient spoke to this paper on the way home. We asked for more detail. They smiled, which we suppose is the detail.", "won"],
    ["Second time does it", "The same pocket, the same Timmy, a different morning. Asked for the secret, he held up his lunchbox.", "won again"],
@@ -547,6 +570,8 @@
    ["PICNICS. Gumwood, by the flowers. Bring something small.", "flowers:3"],
    ["EARS, large, will listen to anything. Ask at any bat.", "quill1"],
    ["COATS, forty, hardly shivered in. The night train has shut its windows.", "nell3"],
+   ["STILTS, one pair, long. Owner finds they’re all right as they are.", "pip3"],
+   ["TOOTH, found in a bun. No need to return it. It has been paid for.", "pip2"],
    ["HATS, three, all the same pill. Ask on the platform. Wear one.", "nell2"],
    ["LOST: the end of a riddle. Began it in about 1911. O. Wisdom, lying down.", "quill3"],
    ["LARGE ROCK seeks somewhere quiet to sit still. Has references.", "beat:calculus"],
@@ -1700,6 +1725,144 @@
      "It goes when you listen for it. It comes back when you don’t.",
      ["There’s music as well tonight, if you hold your breath. The bell’s walking toward it.", "nell3"]
     ]
+   }
+  ],
+  "fair": [
+   {
+    "id": "kept",
+    "name": "A seat in the front row",
+    "at": [
+     -10,
+     18,
+     1
+    ],
+    "says": [
+     "There’s a ribbon across it, and a card that says KEPT. It’s been dusted today.",
+     "It’s taken, says the popcorn. It’s always taken, says the bear. Nobody’s ever seen who by.",
+     ["It’s for somebody with a lamp on their head. Not this lamp.", "pip3"]
+    ]
+   },
+   {
+    "id": "post",
+    "name": "A signpost",
+    "at": [
+     -101,
+     40,
+     1
+    ],
+    "says": ["FREE CANDY. MORE FREE CANDY. The third arm said WAY OUT, and it’s been painted over.", "Somebody’s painted WAY OUT back in again, small and low down. You’d have to be about three inches tall to see it."]
+   },
+   {
+    "id": "barrel",
+    "name": "A barrel of candy",
+    "at": [
+     122,
+     14,
+     1
+    ],
+    "says": ["FREE. TAKE ONE. TAKE TWO. Under that, smaller: PLEASE STAY.", "However much you take out, it’s full again. It doesn’t look very happy about it."]
+   },
+   {
+    "id": "jotting",
+    "name": "A small tidy note",
+    "at": [
+     -10,
+     7,
+     1
+    ],
+    "needs": "pip1",
+    "says": [
+     "“S. ate the whole stall. S. says it was the wind.” A.L.",
+     "“S. asked who puts the lights out when everyone’s gone. I said, whoever is last.” A.L.",
+     ["“S. is for Sweet. I should have said so on the first one.” A.L.", "pip3"]
+    ]
+   },
+   {
+    "id": "bigwheel",
+    "name": "The big wheel",
+    "at": [
+     -60,
+     96,
+     0.5
+    ],
+    "says": [
+     "Twelve seats, and nobody in them. It slows down at the bottom every time anyway, to be polite.",
+     ["There’s somebody in every seat. One of them’s waving with both hands.", "pip3"]
+    ]
+   },
+   {
+    "id": "horses",
+    "name": "The carousel",
+    "at": [
+     -78,
+     44,
+     0.8
+    ],
+    "says": [
+     "It’s going backward. The horses have got used to it.",
+     "Each horse has a name on its saddle. There’s one that just says OURS.",
+     ["It’s going forward! The horses look as if they’ve had some news.", "pip3"]
+    ]
+   },
+   {
+    "id": "organ",
+    "name": "A steam organ",
+    "at": [
+     70,
+     36,
+     0.8
+    ],
+    "says": ["It’s playing by itself, back to front. It stops before the last note, like somebody who’s lost a name.", "The paper roll’s in the wrong way round. Whoever did it did it very neatly."]
+   },
+   {
+    "id": "mint",
+    "name": "The moon",
+    "at": [
+     84,
+     128,
+     0.25
+    ],
+    "says": ["It’s striped. Timmy decides not to wonder who’s been licking it.", "It’s a peppermint. Or it’s the moon, and somebody’s been up there with a brush."]
+   },
+   {
+    "id": "cans",
+    "name": "Some cans, in a stack",
+    "at": [
+     -138,
+     34,
+     0.8
+    ],
+    "says": ["Six cans, three throws. The odds are on a card, and the card’s right. Somebody here is honest.", "There’s a bear for a prize. He’s been up there so long that he’s got a name badge."]
+   },
+   {
+    "id": "bigtop",
+    "name": "The big tent",
+    "at": [
+     8,
+     60,
+     0.8
+    ],
+    "says": ["Row after row of seats, and a show every night at eight. Nobody’s told it that nobody’s coming.", "There’s a pair of stilts leaning on the back. Somebody’s sewn trousers on them."]
+   },
+   {
+    "id": "poster",
+    "name": "A poster",
+    "at": [
+     36,
+     26,
+     0.8
+    ],
+    "says": ["TONIGHT! AND EVERY NIGHT! He’s drawn himself extremely tall.", "There’s an older one under it. It’s the same show, with two names on. One of them’s been folded over."]
+   },
+   {
+    "id": "bulbs",
+    "name": "A string of lamps",
+    "at": [
+     110,
+     84,
+     0.86
+    ],
+    "says": ["They’re all lit. There must be three thousand of them, and there’s one very small ladder.", "The one on the end’s gone out. No, it’s back. That was quick."]
    }
   ]
  }

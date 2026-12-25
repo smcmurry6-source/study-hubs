@@ -36,7 +36,7 @@ own('platelets','platelets',.84,132,122,66,108);own('mixup','mixup',.84,140,112,
 baby('plateling','platelets',.33);baby('mixling','mixup',.33);baby('hiloling','highlow',.28);baby('gaugeling','gauge',.24);baby('stormling','storm',.42,{def:'#define CAR'});
 baby('mutling','mutans',.32);baby('lactling','lacto',.3);baby('gremling','gremlin',.34);baby('chalkling','whitespot',.24);baby('cavling','cavity',.22);
 /* The Night Fair's */
-own('toffee','toffee',.84,176,112,110,98);own('ticket','ticket',.8,128,116,68,104);own('firsttooth','firsttooth',.86,132,102,66,90);own('mirrormaze','mirrormaze',.98,194,142,100,128,{neps:.7,aos:.6});own('ringmaster','ringmaster',0,208,222,108,206,{neps:.7,aos:.7});J.ringmaster.src.splice(1,0,'sweet.glsl');
+own('toffee','toffee',.84,176,112,110,98);own('ticket','ticket',.8,128,116,68,104);own('firsttooth','firsttooth',.86,132,102,66,90);own('mirrormaze','mirrormaze',.98,194,142,100,128,{neps:.7,aos:.6});own('ringmaster','ringmaster',.66,146,152,75,140,{neps:.7,aos:.7});J.ringmaster.src.splice(1,0,'sweet.glsl');
 baby('toffling','toffee',.31);baby('tickling','ticket',.3);baby('toothling','firsttooth',.35);baby('mirrling','mirrormaze',.27);baby('sweetling','sweet',.5,{def:'#define SELF'});
 /* who comes along with Timmy, one a small germ (a new region adds its three), and what each kit puts on his head: they turn and tip with him, so they're seen from where he is */
 const pal=(name,file,def)=>{J[name]={name,src:['eyes.glsl',file+'.glsl',...(file==='germ'?[]:['size.glsl'])],def,w:48,h:44,ox:24,oy:36,yaw:-.5,pitch:.2,neps:.4,aos:.2,frames:F[name]}};
