@@ -61,7 +61,7 @@ module.exports = { print, CSS };
 def("ui/notice.js", function(module, require){
 'use strict';
 const { ROOM } = require("world/plan.js"), T = require("rules/talk.js"), { first } = require("rules/memory.js");
-const WRAPS = { gumwood: { name: 'Something striped in the fence', word: 'kept', at: [57, 30, 1], needs: 'told1' }, enamel: { name: 'Something striped on a crystal', word: 'your', at: [101, 15, 1], needs: 'dot1' }, canals: { name: 'Something striped on a mooring pole', word: 'see', at: [118, 26, 1], needs: 'juno1' }, bridgeworks: { name: 'Something striped between the rails', word: 'seat', at: [112, 5, 1], needs: 'gus1' }, papilla: { name: 'Something striped in the clover', word: 'and', at: [88, 13, 1], needs: 'fern1' }, echo: { name: 'Something striped, by the rail', word: 'come', at: [88, 13, 1], needs: 'quill1' } };
+const WRAPS = { gumwood: { name: 'Something striped in the fence', word: 'kept', at: [57, 30, 1], needs: 'told1' }, enamel: { name: 'Something striped on a crystal', word: 'your', at: [101, 15, 1], needs: 'dot1' }, canals: { name: 'Something striped on a mooring pole', word: 'see', at: [118, 26, 1], needs: 'juno1' }, bridgeworks: { name: 'Something striped between the rails', word: 'seat', at: [112, 5, 1], needs: 'gus1' }, papilla: { name: 'Something striped in the clover', word: 'and', at: [88, 13, 1], needs: 'fern1' }, echo: { name: 'Something striped, by the rail', word: 'come', at: [88, 13, 1], needs: 'quill1' }, redline: { name: 'Something striped in a strap', word: 'me', at: [104, 19, 1], needs: 'nell1' } };
 module.exports = function notice(g) {
 const { page, save, sound } = g, box = page.$('hots'), W = () => g.world(); let list = [], n = 0, up = 0;
 const spot = (o, more = 0) => o.room ? (([x, y]) => ({ x, y }))(W().onPage([ROOM[o.room].x + o.at[0], o.at[1] + more, ROOM[o.room].z + o.at[2]])) : W().at(o.at[0], o.at[1] + more, o.at[2]).page;
@@ -137,6 +137,9 @@ lacework: ['You’ve a loose thread. I’m not saying anything. I’m looking at
 echo: ['It’s warm. It’s warm. Sorry. Habit.', 'You go first. No, really. I’ve always wanted to see what I’d say.', 'I told you their next move before they knew it. That’s the only thing I’ve ever said first.', 'I said something today and nobody’d said it before me. It was “stay.”'],
 crack: ['I’m not broken. I’m two people being very close.', 'If I come apart in the night, just put me back by the feet.', 'When one falls down, I throw a bit of me at the next one. I’ve plenty. You’d be surprised.', 'You can see the light through me, from this side. I used to mind that.'],
 bats: ['There’s nine of us on your hat. Ten. Hold still. Nine.', 'We heard that one coming, so we got in the way. It’s what ears are for.', 'We all sleep in one sock. It’s somebody’s sock. We’re very grateful.', 'We’ve called you something in bat. You can’t hear it. It’s nice, though.'],
+platelets: ['Block’s up. You’re welcome. Is there tea?', 'We’ve never built anything nobody walked into. This is new for us.', 'If you get a cut, shout. No, don’t shout. We’ll know.', 'We built a very small wall round your bed. It’s only to say we were here.'],
+mixup: ['Red end up. Or blue end. I’ve written it down. I’ve written it down twice.', 'I read you the label, all of it. You listened to the small print!', 'I used to be in the wrong bottle. It’s a horrible feeling. Everybody’s so polite.', 'I know what I’m for now. It says so on the side. You wrote it.'],
+highlow: ['I’m up! I’m UP! I’m going to have a lie down.', 'I had a cracker. Then I sat. Then I was just all right. For an HOUR.', 'You don’t mind which one of me turns up. Most people had a favorite.', 'I looked for the middle all this time. It’s about the height of your shoulder.'],
 };
 const EVERYONE = ['It’s warm here. Can we stay a minute?', 'Thanks for bringing me along.', 'I can see a long way from up there.', 'Same time tomorrow?'];
 module.exports = { PALS, EVERYONE };
@@ -226,13 +229,14 @@ nights: { what: 'learn', n: 3, pay: 80, text: 'Clear 3 nights.', of: 'wins', say
 });
 def("data/story.js", function(module, require){
 'use strict';
-const PATIENTS = require("data/patients.js"), M = 'marlo', D = 'dot', J = 'juno', G = 'gus', F = 'fern', Q = 'quill', YOU = 'you';
+const PATIENTS = require("data/patients.js"), M = 'marlo', D = 'dot', J = 'juno', G = 'gus', F = 'fern', Q = 'quill', N = 'nell', YOU = 'you';
 const FACES = { calm: [0, 1], worried: [2, 3], counting: [4, 1], glad: [5, 1], laughing: [6, 6], away: [7, 7] };
 const DOT = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const JUNO = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const GUS = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const FERN = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
 const QUILL = { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] };
+const NELL = QUILL;
 const STORY = {
 gumwood: { ...PATIENTS.gumwood, nights: [
 { before: [
@@ -494,6 +498,49 @@ echo: { ...PATIENTS.echo, faces: QUILL, nights: [
 [null, 'lost', 'Timmy pinned it up again, straight. Then he shook his head.'],
 ] },
 ] },
+redline: { ...PATIENTS.redline, faces: NELL, nights: [
+{ before: [
+[N, 'calm', 'Tickets, please. Sorry. Habit. You said to bring everything I take, so I’ve brought the tackle box.', 'funny'],
+[N, 'sorry', 'It’s my gums. They’ve grown. They’re halfway up my teeth, like a hedge.'],
+[YOU, 'calm', 'The blood pressure one can do that. Top tray. When did you last take it?'],
+[N, 'lost', 'I take it in the morning. I work nights. When’s morning?', 'funny'],
+[YOU, 'calm', 'Let’s have your arm first, then. After that, the hedge.'],
+[N, 'away', 'Mind the map, down there. There’s a stop scratched off it. Nobody ever rings for that one.', 'uneasy'],
+], after: [
+[YOU, 'calm', 'It was too high tonight, twice, so I only cleaned. Ask your doctor about a different pill. Don’t just stop that one.'],
+[N, 'pointing', 'I’ve written “morning” on the tray. It means when I wake up. That’s four in the afternoon.', 'funny'],
+[YOU, 'glad', 'That’s a very good morning.'],
+[N, 'lost', 'Somebody rang the bell last night. For the stop that isn’t there.', 'uneasy'],
+[N, 'away', 'I didn’t stop. You don’t, for a bell like that. I’ve thought about it ever since.', 'sad'],
+] },
+{ before: [
+[N, 'glad', 'New pill, same hook! I can see teeth I haven’t seen since spring.', 'funny'],
+[N, 'short', 'But one at the back’s been throbbing since the coast. So I took the tooth one. And the cold one. And the knee one.'],
+[YOU, 'calm', 'Read me the small print. All three.'],
+[N, 'lost', 'It’s the same. It’s the same pill, in three different hats.', 'uneasy'],
+[YOU, 'calm', 'Too much of that one can hurt your liver. Ring your doctor and say how many. I’ll go and see to the tooth.', ''],
+], after: [
+[YOU, 'calm', 'The tooth’s mended. What did your doctor say?'],
+[N, 'sorry', 'Blood test, and it’s fine. One hat at a time from now on. I’ve labeled the hats.', 'funny'],
+[N, 'lost', 'It rang again. I went and looked at the cord. It’s right up by the ceiling.', 'uneasy'],
+[N, 'away', 'Somebody had stacked three suitcases under it, to reach.'],
+[null, 'lost', 'Timmy asked how big they were. She held out her hands. They weren’t very far apart.', 'sad'],
+] },
+{ before: [
+[N, 'short', 'I’m running hot. I’ve had every window on the train open. The passengers are in blankets.', 'funny'],
+[YOU, 'calm', 'Your pulse is a hundred and thirty, and you’re sitting down. Have you lost weight?', 'uneasy'],
+[N, 'lost', 'Two holes on the belt. I thought it was the stairs.'],
+[YOU, 'calm', 'There’s a small lump in your neck, too. No drilling today. Your doctor’s seeing you in ten minutes. I’ve rung.', ''],
+[N, 'sorry', 'You haven’t even looked at my teeth.'],
+[N, 'pointing', 'If it rings tonight, I’m going to stop. I’ve told the timetable.', 'sad'],
+], after: [
+[YOU, 'calm', 'Your doctor found it: a thyroid stuck on full steam. It has a pill.'],
+[N, 'glad', 'Middle tray. It’s got its own hook.', 'funny'],
+[N, 'lost', 'And it rang. So I stopped.', 'uneasy'],
+[N, 'away', 'There was a platform. It was swept. There was music, up the hill.'],
+[null, 'calm', 'Nobody was on it. But the stop’s back on the map. It’s in crayon.', 'sad'],
+] },
+] },
 };
 module.exports = { STORY, FACES };
 });
@@ -606,6 +653,11 @@ echo: { ref: 'RXQ-27', text: 'One earring can show up twice in a panoramic x-ray
 crack: { ref: 'EN-43', text: 'A cracked tooth can hurt when you bite, or when you let go. It can mind cold and sweets too, and still be alive inside.' },
 bats: { ref: 'EN-51', text: 'A bad upper tooth can upset the sinus above it, most often on one side only. The tooth itself often doesn’t hurt at all.' },
 nerve: { ref: 'LA-68', text: 'The nerve that runs through the lower jaw ends in two branches, the mental and the incisive.' },
+platelets: { ref: 'GHE-1', text: 'When a vessel is cut, platelets stick to what’s underneath it, and then to each other, and plug the hole.' },
+mixup: { ref: 'RX-4', text: 'Acetaminophen hides in lots of medicines. The most for one day, 4,000 mg, counts all of them together.' },
+highlow: { ref: 'DM-3', text: 'Blood sugar under 70 is too low. It can make somebody shaky, sweaty, hungry, muddled or cross.' },
+gauge: { ref: 'BP-3', text: 'If the first blood pressure is high, take it again. If it’s still over 160/100, treatment that can wait should wait.' },
+storm: { ref: 'END-2', text: 'A thyroid storm is rare, and an emergency. It mostly comes to people whose overactive thyroid isn’t being treated.' },
 wisdom: { ref: 'EXO-5', text: 'A tooth that’s hard to get out can be cut into pieces first. Each piece asks less of the bone than the whole tooth would.' },
 };
 const WORDS = [['echo', 'come'], ['papilla', 'and'], ['canals', 'see'], ['redline', 'me'], ['fair', 'I'], ['gumwood', 'kept'], ['enamel', 'your'], ['bridgeworks', 'seat']];

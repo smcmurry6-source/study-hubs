@@ -242,7 +242,7 @@ function endTurn(s) {
 function begin(s, ev) {
   for (const c of s.sets) { if (c.id === 'sealant') guard(s, def(c).n, ev, 'sealant'); if (has(s, 'living')) s.block += num('living'); }
   for (const c of sets(s, 'drip')) { const f = aim(s); if (f) { f.dose += def(c).n + (f.dose ? 0 : start(s)); ev.push({ k: 'dose', card: 'drip', foe: s.foes.indexOf(f), dose: f.dose }); } }
-  const third = s.turn % 3 === 0; guard0(s, aid(s, 'gingi', ev, third), ev); heal(s, aid(s, 'highlow', ev, third && s.hp < s.max), ev);
+  const third = s.turn % 3 === 0; if (third && s.region === 'redline') ev.push({ k: 'station', turn: s.turn }); guard0(s, aid(s, 'gingi', ev, third), ev); heal(s, aid(s, 'highlow', ev, third && s.hp < s.max), ev);
   if (alive(s).some((f, i) => intent(s, 0, s.foes.indexOf(f)).big)) guard0(s, aid(s, 'overbite', ev), ev);
   if (s.region === 'papilla' && third && aim(s)) { const k = (s.turn / 3) % 3; ev.push({ k: 'mushroom', what: ['block', 'heal', 'dose'][k] }); if (k === 1) heal(s, 5, ev); else if (k === 2) alive(s).forEach(f => { f.dose += 4; ev.push({ k: 'dose', card: 'drip', foe: s.foes.indexOf(f), dose: f.dose }); }); else guard(s, 6, ev, 'mushroom'); }
 }

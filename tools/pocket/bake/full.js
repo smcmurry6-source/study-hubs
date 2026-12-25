@@ -32,7 +32,7 @@ baby('candling','candida',.33);baby('feverling','fever',.29);baby('laceling','la
 own('echo','echo',.84,120,122,60,108);own('crack','crack',.84,128,96,64,84);own('crackh','crack',.7,100,84,52,70,{def:'#define HALF'});own('bats','bats',.86,176,124,88,108);own('nerve','nerve',.96,164,142,88,124,{neps:.7,aos:.6});own('wisdom','wisdom',0,176,150,128,132,{neps:.7,aos:.7});own('wparts','wisdom',0,160,136,38,118,{def:'#define PART',neps:.7,aos:.7});
 baby('echoling','echo',.32);baby('crackling','crack',.36);baby('batling','bats',.3);baby('nerveling','nerve',.27);baby('wisling','wisdom',.28);
 /* The Red Line's */
-own('platelets','platelets',.84,132,122,66,108);own('mixup','mixup',.84,140,112,72,98);own('highlow','highlow',.8,128,146,64,132);own('gauge','gauge',0,204,168,102,152,{neps:.7,aos:.7});own('storm','storm',0,236,184,112,162,{neps:.7,aos:.7});own('car','storm',.94,126,94,63,80,{def:'#define CAR'});
+own('platelets','platelets',.84,132,122,66,108);own('mixup','mixup',.84,140,112,72,98);own('highlow','highlow',.8,128,146,64,132);own('gauge','gauge',0,204,168,102,152,{neps:.7,aos:.7});own('storm','storm',0,236,184,112,162,{neps:.7,aos:.7});own('car','storm',.64,88,66,44,56,{def:'#define CAR'});
 baby('plateling','platelets',.33);baby('mixling','mixup',.33);baby('hiloling','highlow',.28);baby('gaugeling','gauge',.24);baby('stormling','storm',.42,{def:'#define CAR'});
 baby('mutling','mutans',.32);baby('lactling','lacto',.3);baby('gremling','gremlin',.34);baby('chalkling','whitespot',.24);baby('cavling','cavity',.22);
 /* who comes along with Timmy, one a small germ (a new region adds its three), and what each kit puts on his head: they turn and tip with him, so they're seen from where he is */
