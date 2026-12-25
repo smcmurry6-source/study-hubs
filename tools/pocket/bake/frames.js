@@ -77,7 +77,7 @@ exports.thanks={letter:[[0]],drawing:[[1]],plant:[[2]]};
 exports.kid0=folk(0);exports.kid1=folk(1);
 
 /* what can't be bought (src/boards/pocket/data/things.js): the Red Complex's flag, a friend in clay, and one thing for each season */
-exports.keep={flag:[[0]],pal:[[1]],winter:[[2]],spring:[[3]],summer:[[4]],fall:[[5]],molar:[[6]],diploma:[[7]],jar:[[8]],crystal:[[9]],buoy:[[10]],car:[[11]],hum:[[12]]};
+exports.keep={flag:[[0]],pal:[[1]],winter:[[2]],spring:[[3]],summer:[[4]],fall:[[5]],molar:[[6]],diploma:[[7]],jar:[[8]],crystal:[[9]],buoy:[[10]],car:[[11]],hum:[[12]],answer:[[13]]};
 /* what the milestones earn, on a shelf (src/boards/pocket/data/milestones.js names them in this order), and the notice board in the front yard */
 exports.award=Object.fromEntries(['lantern','book','anchor','peak','boat','flower','chart','heart','key','brush','candy','paw','hat','glass','pin','cap'].map((k,i)=>[k,[[i]]]));exports.notice={board:[[16]]};
 /* Floss, out of the basket. Sitting: the tail goes, and the last one is a slow blink */
@@ -157,4 +157,5 @@ exports.gus=[[0,.1,0,-.3,-.1,.03,0,.5],[.7,.2,0,-.3,0,.05,0,.42],[.2,-.9,0,.3,.5
 /* Captain Juno: calm, talking, lost, sorry, pointing, glad, laughing, short with you, looking away */
 /* Fern, the same nine: she looks at whatever's growing before she looks at you */
 exports.fern=[[0,-.1,0,-.3,-.2,.02,0,.5],[.55,-.1,0,-.3,-.1,.03,0,.46],[.2,-.8,0,.5,-.6,-.05,0,.3],[.2,-1,0,-.4,-.6,.05,0,.5],[.4,.2,0,-.5,.3,.03,1,.36],[0,.8,0,-.3,0,-.04,0,.3],[.9,1,1,0,0,.07,0,0],[.2,-.6,0,-.4,0,.02,1,.6],[0,0,0,1,.3,.12,0,.5]];
+exports.quill=[[0,.3,0,-.3,0,-.02,0,.34],[.7,.3,0,-.3,.1,.03,0,.3],[.2,-.9,0,.4,-.6,-.06,0,.2],[.2,-1,0,-.4,-.6,.05,0,.5],[.45,.4,0,-.3,.2,.04,1,.26],[0,1,0,-.3,.2,-.05,0,.1],[1,1,1,0,0,.08,0,0],[.2,-.6,0,-.4,0,.02,1,.5],[0,.1,0,1,.4,-.07,0,.4]];
 exports.captain=[[0,.1,0,-.3,0,0,0,.42],[.7,.1,0,-.3,0,.03,0,.38],[.2,-.8,0,.3,.6,-.05,0,.1],[.3,-1,0,-.3,-.5,-.04,0,.45],[.5,.2,0,-.7,.3,.05,1,.3],[0,1,0,-.3,.1,.05,0,.2],[1,1,1,0,0,-.07,0,0],[.2,-.6,0,-.4,0,.02,1,.55],[0,-.3,0,1,-.1,-.06,0,.5]];
