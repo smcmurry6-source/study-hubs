@@ -15,7 +15,9 @@ module.exports = function chat(g) {
   let fresh = true, spoke = false; const could = () => [...save.staff, ...T.known(save.levels, save.data.best), 'floss'];
   function recall(who, all) { const got = L && T.recall(L.back, who, all, facts(), save.said('back'), n++ + new Date().getMinutes()); if (!got) return null; save.say('back', got.heard); return { who: got.who, text: T.fill(got.text, save) }; }
   const back = id => { const got = fresh && recall([id], could()); if (got) fresh = false; return got ? got.text : ''; };
-  const said = id => back(id) || next(id, (L.staff[id] || {}).lines || L.regulars[id]);
+  /* the day before the finale, everybody has one thing to say, and says it first */
+  const early = new Set(), across = id => { if (!L.across[id] || early.has(id) || !facts().has('across')) return ''; early.add(id); return L.across[id]; };
+  const said = id => across(id) || back(id) || next(id, (L.staff[id] || {}).lines || L.regulars[id]);
   /* foes: the ids of who's there. { i: which of them, text }, or null */
   function germ(foes) { if (spoke || !L) return null; const small = foes.map(id => GERM.GERMS[id] && GERM.GERMS[id].role === 'small'), i = small.indexOf(true); if (i < 0) return null; const got = recall(['germ', ...foes.filter((x, k) => small[k])], ['germ', ...Object.keys(GERM.GERMS)]); if (!got) return null; spoke = true; return { i: Math.max(i, foes.indexOf(got.who)), text: got.text }; }
   /* tapped, in the practice. True if there was anyone there */

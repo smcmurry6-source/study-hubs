@@ -131,12 +131,12 @@ function encounter(page, n, { onMeet, onLeave }) {
 }
 
 /* ---------- the story ---------- */
-/* one scene, a line at a time. who: the patient's name; face(kind, talking): their picture; me: Timmy's; onDone: read to the end, or skipped */
+/* one scene, a line at a time. name: the patient's, or everybody's who speaks, each under their own; face(kind, talking): their picture; me: Timmy's; onDone: read to the end, or skipped */
 function talk(page, { name, lines, face, still, onLine, onDone }) {
-  let at = -1, turn = 0; const p = page.sheet(`<div class="dp-body dp-talk"><b class="dp-who" id="dp-who"></b><p id="dp-says" aria-live="polite"></p></div><div class="dp-foot dp-two">${plain('skipTalk', 'Skip')}${go('more', 'Go on')}</div>`, name), pic = document.createElement('img'); pic.className = 'dp-face2'; pic.alt = ''; p.prepend(pic);
+  let at = -1, turn = 0; const one = who => typeof name === 'string' ? name : name[who], p = page.sheet(`<div class="dp-body dp-talk"><b class="dp-who" id="dp-who"></b><p id="dp-says" aria-live="polite"></p></div><div class="dp-foot dp-two">${plain('skipTalk', 'Skip')}${go('more', 'Go on')}</div>`, one(lines[0][0])), pic = document.createElement('img'); pic.className = 'dp-face2'; pic.alt = ''; p.prepend(pic);
   function next() {
     if (++at >= lines.length) return onDone(); const [who, kind, words] = lines[at], mine = who && who !== 'you', n = ++turn; onLine(at);
-    page.$('who').textContent = mine ? name : who ? 'You' : ''; page.$('who').hidden = !who; page.$('says').textContent = words; page.$('says').classList.toggle('dp-told', !who); if (at === lines.length - 1) { page.$('more').textContent = 'Carry on'; page.$('skipTalk').hidden = true; }
+    page.$('who').textContent = mine ? one(who) : who ? 'You' : ''; page.$('who').hidden = !who; page.$('says').textContent = words; page.$('says').classList.toggle('dp-told', !who); if (at === lines.length - 1) { page.$('more').textContent = 'Carry on'; page.$('skipTalk').hidden = true; }
     pic.src = face(kind, false); if (mine && !still) for (let i = 1, k = Math.min(16, 4 + words.length / 9); i <= k; i++) setTimeout(() => { if (n === turn && pic.isConnected) pic.src = face(kind, i < k - 1 && i % 2 === 1); }, i * 135);
   }
   page.$('more').onclick = next; page.$('skipTalk').onclick = onDone; next(); page.layout();

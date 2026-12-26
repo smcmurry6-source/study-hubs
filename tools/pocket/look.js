@@ -6,6 +6,7 @@
 //   node tools/pocket/look.js <out dir> dark --region echo         Echo Caverns, lit by one right answer after another, and Old Wisdom a piece at a time
 //   node tools/pocket/look.js <out dir> ride --region redline      the Red Line pulling out, under way, and into each station, sore and well
 //   node tools/pocket/look.js <out dir> ending [--moments 4] [--beats 9,11]   how the region's story ends: every beat of it, or so many moments of each, or only these beats
+//   node tools/pocket/look.js <out dir> finale [--jobs 0] [--beats 9,11] [--moments 4]   the end of the story: film 1, the talk on the mat, film 2, and the talk in the chair
 //   node tools/pocket/look.js <out dir> rooms                          the rooms before they're bought and at each level, one being built, Build and the Library, and the wreck
 //   node tools/pocket/look.js <out dir> seasons|firsts [spring,fall] [--size ...]   the practice in each season, and in each one's first week, by morning, evening and night
 //   node tools/pocket/look.js <out dir> story                          The Harbor Molar on its table and open, what answers a tap on the way down (each marked), the wrapper, and the postcard frame by frame
@@ -18,10 +19,10 @@
 const fs = require('node:fs'), path = require('node:path'), { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const root = path.resolve(__dirname, '../..'), src = path.join(root, 'src/boards/pocket/'), guard = require(path.join(root, 'tools/ci/no-leaks.js'));
 for (const f of fs.readdirSync(src + 'regions')) if (/^[a-z]+\.js$/.test(f)) require(src + 'regions/' + f);
-const N = require(src + 'rules/night.js'), tonight = require(src + 'rules/tonight.js'), queue = require(src + 'learn/queue.js'), GERM = require(src + 'data/germs.js'), { LESSONS } = require(src + 'data/lessons.js'), { scenes } = require(src + 'data/scenes.js'), ROOMS = require(src + 'data/rooms.js'), { REGIONS } = require(src + 'data/regions.js');
+const N = require(src + 'rules/night.js'), tonight = require(src + 'rules/tonight.js'), queue = require(src + 'learn/queue.js'), GERM = require(src + 'data/germs.js'), { LESSONS } = require(src + 'data/lessons.js'), { scenes } = require(src + 'data/scenes.js'), ROOMS = require(src + 'data/rooms.js'), { REGIONS, ACTS } = require(src + 'data/regions.js');
 const calm = process.argv.includes('--still'), args = process.argv.slice(2).filter(a => a !== '--still'), flag = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; }, sizes = flag('--size', 'phone').split(','), region = flag('--region', 'gumwood'), sharp = +flag('--scale', 1), few = flag('--jobs', ''), moments = +flag('--moments', 1), beats = flag('--beats', ''), only = (flag('--only', '') || 'winter,spring,summer,fall').split(','), out = args.shift(), what = args;
 const SIZE = { phone: [390, 844], small: [320, 568], side: [844, 390], laptop: [1366, 768], scene: [560, 460] };
-if (!out || !what.length) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(0, 16).join('\n')); process.exit(1); } fs.mkdirSync(out, { recursive: true });
+if (!out || !what.length) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(0, 17).join('\n')); process.exit(1); } fs.mkdirSync(out, { recursive: true });
 
 /* a save with everything explained, and a night in it standing at the first stop of this kind */
 const save = (best, night, nights = 6) => ({ v: 2, born: { t: 0 }, purse: { d: { n: 1, earned: 900, fights: nights, wins: 1 } }, bought: { 'steri:1': 200 }, best: { level: 6, ...Object.fromEntries(Object.keys(LESSONS).map(k => ['seen:' + k, 1])), ...best }, last: night ? { night: { at: 1, v: tonight.pack({ night, q: queue.start(), asked: null, given: 0, missed: [] }) } } : {}, clinic: { rooms: {} } });
@@ -35,7 +36,7 @@ function at(kind, story = 0, scene, more = {}) {
   throw new Error(`no ${kind} ${scene || ''}`);
 }
 const go = async p => { await p.click('#dp-tonight'); if (await p.$('#dp-at-' + region)) await p.click('#dp-at-' + region); await p.click('#dp-down'); };      // the region asked for, when there's more than one to choose
-const phase = (p, ...w) => p.waitForFunction(w => w.includes(window.game.phase), w), met = Object.fromEntries(Object.keys(GERM.GERMS).map(id => ['met:' + id, 1])), tale = n => ({ ['story:' + region]: n, ['flowers:' + region]: n * 3, ...(region === 'gumwood' ? {} : { 'story:gumwood': 3, ...Object.fromEntries([1, 2, 3].flatMap(k => ['before', 'after'].map(w => [`told:gumwood:${k}:${w}`, 1]))) }) });
+const phase = (p, ...w) => p.waitForFunction(w => w.includes(window.game.phase), w), met = Object.fromEntries(Object.keys(GERM.GERMS).map(id => ['met:' + id, 1])), tale = n => ({ ['story:' + region]: n, ['flowers:' + region]: n * 3, ...Object.fromEntries(ACTS.slice(0, ACTS.findIndex(a => a.includes(region))).flat().flatMap(r => [[`story:${r}`, 3], ...[1, 2, 3].flatMap(k => ['before', 'after'].map(w => [`told:${r}:${k}:${w}`, 1]))])) });
 const done = n => Object.fromEntries([1, 2, 3].filter(k => k <= n).flatMap(k => ['before', 'after'].map(w => [`told:${region}:${k}:${w}`, 1])));
 const DAYS = { winter: ['2026-12-03', '2027-01-20'], spring: ['2027-03-22', '2027-04-22'], summer: ['2027-06-03', '2027-07-15'], fall: ['2026-09-25', '2026-10-28'] }, HOURS = { morning: 9.5, evening: { winter: 16.4, spring: 18.7, summer: 19.3, fall: 17.6 }, night: 22 };
 /* one page for each season, and the clock is moved in it */
@@ -56,6 +57,12 @@ const JOBS = {
     const E = require(src + 'world/ending.js')(region).beats; await p.evaluate(() => window.game.world.setSpeed(1)); await p.click('#dp-continue'); await p.click('#dp-hush'); await p.waitForSelector('#dp-line', { state: 'attached', timeout: 15000 }).catch(async e => { await shot('ending-stuck'); throw new Error(await p.evaluate(() => [window.game.phase, window.game.intro && window.game.intro.on, JSON.stringify(window.game.save.data.best).slice(0, 1500), document.querySelector('.dp-game').innerText.slice(0, 300)].join(' / '))); }); await p.addStyleTag({ content: '.dp-dip{display:none}' }); await p.waitForTimeout(1300);
     await each(p, shot, 'ending', E);
   } }],
+  /* the end of the story so far, each part from the save it comes in */
+  finale: () => { const F = require(src + 'world/ending.js')('finale'), D = 1e5 - Math.floor(Date.now() / 864e5), all = { ...Object.assign({}, ...REGIONS.map(({ id: r }) => ({ [`story:${r}`]: 3, ['wrap:' + r]: 1, ...Object.fromEntries([1, 2, 3].flatMap(k => ['before', 'after'].map(w => [`told:${r}:${k}:${w}`, D + 9]))) }))), ['season:' + only[0]]: 9999, open: 36 };
+    const job = (more, nights, run) => ({ title: 1, when: { day: DAYS[only[0]][1], hour: 11 }, save: { ...save({ ...all, ...more }, null, nights), bought: { 'steri:1': 200, 'xray:1': 450, 'pharmacy:1': 600, 's:rosa': 400 } }, async run(p, shot) { await p.evaluate(() => window.game.world.setSpeed(1)); await p.click('#dp-continue'); await p.click('#dp-hush'); await run(p, shot); } });
+    const film = n => async (p, shot) => { await phase(p, 'home'); await p.waitForTimeout(500); await shot(`finale-home-${n}`); await p.click('#dp-tonight'); await p.waitForSelector('#dp-line', { state: 'attached', timeout: 15000 }); await p.addStyleTag({ content: '.dp-dip{display:none}' }); await each(p, shot, `finale-${n + 1}`, F[n].beats); };
+    const talk = n => async (p, shot) => { if (n) { await phase(p, 'home'); await p.click('#dp-tonight'); } await phase(p, 'talk'); for (let i = 0; i < 6; i++) { await p.waitForTimeout(500); await shot(`finale-talk-${n}-${i}`); await p.click('#dp-more'); } await p.waitForTimeout(700); await shot(`finale-talk-${n}-end`); };
+    return [job({}, 60, film(0)), job({ home1: D + 1, wait1: 60 }, 60, talk(0)), job({ home1: D + 2, wait1: 60, mat: D + 1 }, 61, film(1)), job({ home1: D + 2, wait1: 60, mat: D + 1, home2: D }, 61, talk(1))]; },
   seasons: () => year(false), firsts: () => year(true),
   /* the screen the game opens on: the first time ever, a new practice, a night left in the middle, its sheets, the harbor, and the weather */
   home: () => { const T = { ...tale(1), ...done(3), 'season:winter': 9999, 'season:summer': 9999, 'season:spring': 9999, 'season:fall': 9999 }, all = { 'steri:1': 200, 'xray:1': 450, 'pharmacy:1': 600 }, summer = { day: '2027-07-15', hour: 9.5 }, still = async p => { await p.waitForTimeout(3000); await p.evaluate(() => window.game.world.setSpeed(1)); await p.waitForTimeout(500); }; return [

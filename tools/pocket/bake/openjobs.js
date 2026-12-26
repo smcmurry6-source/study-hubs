@@ -22,4 +22,4 @@ const gown={stand:[T({}),T({blink:1,t:1})],walk:walk.map((P,i)=>{const q=[...P];
 const flat=o=>{const frames=[],anims={};for(const k in o){anims[k]=[frames.length,o[k].length];frames.push(...o[k])}return{frames,anims}};
 const tim=(name,def,set,o={})=>{J[name]={name,def:'#define FILM\n#define SMALL .76\n'+def,src:['timmy.glsl'],w:104,h:88,ox:52,oy:74,yaw:-.5,pitch:.16,near:200,...flat(set),...o}};
 tim('tplain','',plain);tim('tgown','#define GOWN',gown);
-module.exports=J;if(require.main===module)require('./bake.js')((process.argv[2]?process.argv[2].split(','):Object.keys(J)).map(k=>J[k])).catch(e=>{console.error(e.message);process.exit(1)});
+module.exports=J;for(const [k,v] of[['pose',T],['walk',walk]])Object.defineProperty(J,k,{value:v});if(require.main===module)require('./bake.js')((process.argv[2]?process.argv[2].split(','):Object.keys(J)).map(k=>J[k])).catch(e=>{console.error(e.message);process.exit(1)});

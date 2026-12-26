@@ -1106,14 +1106,14 @@ A proposal, split the way DP-11 to DP-17 were. Each is about a session, and says
 
 - **Tests to change, on purpose.** `game-story.test.js` lets nobody say "Linwood". Let a line say it once it needs `home1` or later. Hold "Floss", said of the cat, to exactly one line. Give `HOW` the five new facts. "Dr. Linwood" and "Sweet" are new people in `data/town.js`.
 - **The save is nearly full:** 30,179 of the 31,109 bytes the test allows. Friendship is one number a person, 0 to 5, and not a key a scene. The films are five short keys, and each one's day comes free, as the other stories' does.
-- **Lines already in the game that the ending makes untrue.** Each needs a "not after": `!home4` for the clock, `!home2` for the letter, `!home3` for Sweet and the initials, `!home5` for the lantern. Otherwise Gus is back up the ladder with a spoon the next morning.
+- **Lines already in the game that the ending makes untrue.** Each needs a "not after": `!home4` for the clock, `!home2` for the letter (done, DP-18a), `!home3` for Sweet and the initials, `!home5` for the lantern. Otherwise Gus is back up the ladder with a spoon the next morning.
   - *The clock.* In `talk.js`: Gus's "Every clock but yours", "Ten past four. Again.", the spoon, and the mantel clock that stops at four notes; Marlo's "one clock that's stopped"; Rosa's "I've got used to ten past four"; Quill and Gus on the fork. In the Molar: "CLOCKS mended. All but one", and the town clock and the dental clock that disagree.
   - *The letter.* In `callbacks.js`: Dot's "No old post turned up, I suppose?" and Rosa's "I will let her know."
   - *Sweet and the initials.* Marlo's "Nobody small has come in by the rocks yet"; Quill's "Theory fourteen" and "I'd like to be wrong about it"; Nell's "I still stop there, every night"; the Molar's "STILL KEPT" serial; the kept seats at the fair and on the Red Line.
   - *The rest.* The Gumwood lantern's "Out of oil" and "Broken". Marlo's "Two a day", once his fifth scene has said "None yesterday".
   - *One plain mistake:* the Molar twice says that the lighthouse has 211 steps. That's the walk from the lighthouse to your door. Inside, it's 104.
 - **Lines here that wait for a scene:** the shark ad for Pip's fifth, the mail ad for "The job", "Candy leaves doorsteps" for "The doorsteps", "Lamp in window" and the list at the bakery for "Lamps". The fairy's ad waits for "Under the pillow". Dr. Linwood's five about old legends come out a week or more apart.
-- **Everything has to open act by act before this is built.** Today finishing Gumwood opens every region at once (BUG-216 in [the bug log](../../../vault/release/bug-log.md)), so somebody can see Sweet unmasked before anybody has asked who S. is.
+- **Everything opens act by act** since DP-18a (BUG-216), and in Act 3 the Red Line comes before the Night Fair, so nobody sees Sweet unmasked before somebody has asked who S. is.
 - **The film at the end of the Night Fair** lights only the wrappers you found, but its description always says all eight. Make the description match.
 - **Film 5's night is Gumwood,** whichever place you'd have picked: the lantern's there.
 - **British phrases in the finished game** ("rang", "post", "mind the"): the script has none now, and the older lines are on the task's list.

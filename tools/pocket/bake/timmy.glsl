@@ -56,9 +56,13 @@ void model0(vec3 p0){
     vec2 mo=vec2(f.x-P[17],f.y+5.2);if(ff<1.5||ff>3.5){float w=ff>.5&&ff<1.5?5.:3.7;if(length(mo/vec2(w,w*1.05))<1.&&mo.y<.4){m=mo.y<-1.7?CORAL:MOUTH;bi=mo.y<-1.7?.2:-.2;}}else if(ff<2.5){if(length(mo/vec2(2.6,2.2))<1.){m=MOUTH;bi=-.2;}}else if(length(mo/vec2(1.7,1.4))<1.){m=MOUTH;bi=-.1;}
   }
   A(d,m,bi,em);
-#ifndef FILM
+#if !defined(FILM)||defined(LAMPON)
   // headband and lamp
   float bn=max(body-1.5,abs(q.y-12.2)-2.);A(bn,LEATHER,abs(abs(q.y-12.2)-1.5)<.5?.12:-.08);vec3 l=q-vec3(P[17]*.6,14.,14.);l.yz=rot(-.25)*l.yz;A(cylZ(l,4.6,2.4)-.5,BRASS,.05);A(cylZ(l-vec3(0,0,2.4),3.6,1.1),AMBERG,.4,1.);A(torZ(l-vec3(0,0,2.8),4.,.8),BRASS,.15);
+#endif
+#ifdef LAMPON
+  // from the side it's small, so it stands a little prouder, with a dark rim: it's his, and he's about to be told whose it was
+  {vec3 u=q-vec3(P[17]*.6,14.6,17.);u.yz=rot(-.2)*u.yz;A(cylZ(u,5.6,2.2)-.4,INK,.1);A(cylZ(u-vec3(0,0,2.6),4.4,.8),AMBERG,.45,1.);A(torZ(u-vec3(0,0,2.6),4.9,.9),BRASS,.1);}
 #endif
 #ifdef GOWN
   gown(p,q);

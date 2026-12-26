@@ -286,4 +286,16 @@ module.exports = {
     ['rosa', 'dot', 'won', 'They had a good night, you know.', 'I can tell. You’ve got the nice cups out.'],
     ['rosa', 'marlo', 'told2 lost', 'Go easy on them this morning.', 'I was going to say well done for going.', 'That’ll do nicely.'],
   ],
+  /* the day before the finale: everybody looks across the street, and nobody says who lives there. One each, said before anything else (chat.js) */
+  across: {
+    marlo: 'There’s one window I never logged, because it’s none of my business. I logged it last night. It’s lit.',
+    dot: 'They call her Maggie Never-Stops. This morning my mother stopped, and looked out of the window.',
+    juno: 'Nobody for the mainland this morning. So I looked at the houses. One of them looked back.',
+    gus: 'Somebody ought to go and knock. I’m not saying where. I’m only looking out of the window.',
+    fern: 'The light was on all night, across the street. I waved with both arms. You’d do it better. You’ve got a lamp.',
+    quill: 'Nobody called last night. Somebody always calls, and says nothing. I read to the dial tone.',
+    nell: 'I sold somebody small a ticket, one way, for tonight’s train. It asked me what street you’re on.',
+    pip: 'I asked who A.L. is, and everybody looked out of the window. Even Gus.',
+    rosa: 'I’ve dusted that drawer twice today. Ask me this evening.',
+  },
 };

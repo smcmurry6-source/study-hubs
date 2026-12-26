@@ -25,4 +25,6 @@ const REGULARS = {
   nell: { name: 'Nell', about: 'The night train’s conductor.', room: 'pharmacy', own: 'nell', build: 'curls', n: 'folk1', map: look(55, 47, 56, 9) },
   pip: { name: 'Pip', about: 'Seven. A dentist one day, or a shark.', room: 'kids', own: 'pip', build: 'mop', n: 'kid0', map: look(46, 49, 44, 21) },
 };
-module.exports = { STAFF, REGULARS };
+/* who only the finale brings (docs/boards/game/FINALE.md): Dr. Linwood, from across the street, and Sweet, who got on the train. They don't come by yet: when they do is DP-18c's */
+const AFTER = { linwood: { name: 'Dr. Linwood', about: 'From across the street. It’s his lamp.' }, sweet: { name: 'Sweet', about: 'A lump of sugar, with a suitcase.' } };
+module.exports = { STAFF, REGULARS, AFTER };

@@ -1,4 +1,4 @@
-// the people Timmy works for, close up, for when they talk. WHO: 0 Marlo, who keeps the lighthouse; 1 Dot, who bakes; 2 Captain Juno, who runs the ferry, and 3 Gus, who mends the clocks (P[7]: how heavy the eyelids are), and 4 Fern, who grows things, and 5 Professor Quill, who's on late, and 6 Nell, who runs the night train, and 7 Pip, who is seven. P: 0 mouth open, 1 brows (-1 worried, 1 glad), 2 eyes shut, 3 look x, 4 look y, 5 head tilt, 6 hand up
+// the people Timmy works for, close up, for when they talk. WHO: 0 Marlo, who keeps the lighthouse; 1 Dot, who bakes; 2 Captain Juno, who runs the ferry, and 3 Gus, who mends the clocks (P[7]: how heavy the eyelids are), and 4 Fern, who grows things, and 5 Professor Quill, who's on late, and 6 Nell, who runs the night train, and 7 Pip, who is seven, and 8 Dr. Linwood, from across the street. P: 0 mouth open, 1 brows (-1 worried, 1 glad), 2 eyes shut, 3 look x, 4 look y, 5 head tilt, 6 hand up
 void eyes1(vec3 h,float gap,float y,float z,float r){for(float i=-1.;i<2.;i+=2.){vec3 e=h-vec3(i*gap,y,z);if(P[2]>.5){A(max(abs(length((e.xy-vec2(0,-r*.7))*vec2(1.,1.1))-r)-.8,max(-(e.y),abs(e.z)-2.5)),INK,-.1);continue;}A(ell(e,vec3(r,r*1.12,r*.7)),EYEW,.16);A(sph(e-vec3(P[3]*r*.36,P[4]*r*.4,r*.52),r*.52),INK,-.3);A(sph(e-vec3(P[3]*r*.36-r*.22,P[4]*r*.4+r*.24,r*.98),r*.17),WHITE,.7,.35);}}
 #if WHO==0
 void model(vec3 p){
@@ -160,4 +160,36 @@ void model(vec3 p){
     vec3 g=p-vec3(-17,-15,24);A(cap(p,vec3(-25,-44,10),vec3(-19.5,-22,21),6.),STEEL,.0);A(torY(p-vec3(-19.,-21,21.6),5.,1.8),CREAM,.05);A(ell(g,vec3(5.4,5.2,4.6)),SKIN1,.12);A(cap(g,vec3(2,3,1.4),vec3(12.,7.4,-1.),1.9),SKIN1,.18);for(float i=0.;i<3.;i++)A(cap(g,vec3(-1.6,2.4-i*2.4,3.),vec3(3.6,1.6-i*2.4,3.6),1.6),SKIN1,.14);}
   else if(P[6]>1.5)for(float i=-1.;i<2.;i+=2.){ // both mittens up for claws, though sharks haven't got any
     vec3 g=p-vec3(i*25.,-13,18);A(cap(p,vec3(i*23.,-44,6),vec3(i*24.6,-21,15),6.),STEEL,.0);A(torY(p-vec3(i*24.8,-20,15.6),5.,1.8),CREAM,.05);A(ell(g,vec3(5.4,5.2,4.6)),SKIN1,.12);for(float j=-1.;j<2.;j++)A(cap(g,vec3(j*3.2,2.,1.),vec3(j*4.6-i*1.4,8.,4.),1.8),SKIN1,.16);}}
+#elif WHO==8
+void model(vec3 p){
+  // Dr. Linwood, seventy-five: long and thin and kind, eleven years indoors. A cardigan with one button that isn't its own, and a tie, because it's a practice
+  vec3 b=p-vec3(0,-38,0);float bd=smin(ell(b,vec3(25,26,14.5)),cap(b,vec3(-15,10,0),vec3(15,9,0),7.6),9.);float v=abs(b.x)-max(0.,b.y+4.)*.52;
+  A(bd,MOSS,.02+.1*sin(b.y*1.5)*(.6+.4*sin(b.x*.9)));A(max(bd-.8,max(v,-(b.z-2.))),WHITE,.02);A(max(bd-1.8,max(abs(v-1.)-1.7,-(b.z-2.)))*.9,MOSS,.24+.12*sin(b.y*1.9));
+  {vec3 k=p-vec3(0,-17.5,14.4);A(ell(k,vec3(3.4,2.8,2.4)),CORAL,.1);A(max(cone(p,vec3(0,-20,14.6),vec3(1.4,-42,17.4),2.4,5.),-1e3),CORAL,mod(p.y*1.+p.x+90.,6.)<2.?.3:.0);}
+  for(float i=0.;i<2.;i++)A(sph(b-vec3(2.4,-9.-i*8.,15.4-i*.6),2.1),i<1.?BRASS:TEAL,.2);
+  for(float i=-1.;i<2.;i+=2.){vec3 c=p-vec3(i*6.4,-16.4,12.);c.xy=rot(i*.6)*c.xy;A(rbox(c,vec3(5.,3.,1.2),.8),WHITE,.14);}
+  A(cone(p,vec3(0,-20,0),vec3(0,-6,2),7.4,7.6),SKIN1,-.14);
+  vec3 h=p-vec3(0,8,2);h.xy=rot(P[5])*h.xy;
+  // a long face, bald on top, with a spot or two; ears that have kept growing
+  float f=smin(rbox(h-vec3(0,2,0),vec3(15.4,17.4,15.),12.6),ell(h-vec3(0,-10.6,3.4),vec3(11.4,9.6,11.6)),8.);float sp=length(h.xy-vec2(6.4,14.6))<1.3||length(h.xy-vec2(9.,12.6))<.9||length(h.xy-vec2(-8.,16.))<1.?-.16:0.;
+  float ln=abs(h.y-10.6-.5*sin(h.x*.4))<.5&&abs(h.x)<7.?-.13:abs(h.y-13.4)<.45&&abs(h.x)<4.6?-.1:0.;A(f,SKIN1,.03+(h.z>0.?sp+ln:0.));
+  for(float i=-1.;i<2.;i+=2.){A(ell(h-vec3(i*16.4,-1.4,-1.),vec3(3.6,6.,4.2)),SKIN1,.02);A(ell(h-vec3(i*17.4,-1.4,1.6),vec3(1.8,3.6,2.2)),CORAL,.1);A(ell(h-vec3(i*9.8,-7.2,12.),vec3(4.,2.8,2.4)),CORAL,.24);
+    // white, and all of it at the sides, none of it asked
+    for(float j=0.;j<6.;j++){float a=-.5+j*.34;vec3 c=vec3(i*(15.6+1.2*sin(j*2.)),1.+sin(a)*11.,-4.-j*.5);A(cone(h,c,c+vec3(i*(4.6+2.*h11(j+i)),1.6+2.4*h11(j*3.),-1.),4.4,1.),WHITE,-.16+.12*mod(j,2.)+.1*sin(h.y*1.6+h.x));}}
+  for(float j=0.;j<3.;j++)A(cap(h,vec3(-3.+j*3.,18.4,0),vec3(-1.+j*4.6,23.5+1.5*h11(j),-3.),.75),WHITE,.1);
+  eyes1(h,6.8,.8,13.8,3.9);if(P[2]<.5)for(float i=-1.;i<2.;i+=2.){vec3 e=h-vec3(i*6.8,.8,13.8);A(max(ell(e,vec3(4.6,5.,3.6)),-(e.y-4.+P[7]*5.2)),SKIN1,-.03);}
+  // half-moon spectacles, a long way down
+  for(float i=-1.;i<2.;i+=2.){vec3 e=h-vec3(i*6.4,-3.4,18.6);A(max(torZ(e*vec3(1.,1.15,1.),4.9,.75),e.y-1.)*.85,BRASS,.12);A(cap(e,vec3(-4.6,1.,0),vec3(4.6,1.,0),.7),BRASS,.24);A(cap(h,vec3(i*11.,-2.4,18.),vec3(i*16.,0.,2.),.6),BRASS,-.05);}
+  A(cap(h,vec3(-1.8,-2.4,19.4),vec3(1.8,-2.4,19.4),.7),BRASS,.2);
+  // eyebrows with a life of their own
+  for(float i=-1.;i<2.;i+=2.){vec3 a=vec3(i*12.4,8.6+P[1]*1.6-max(0.,-P[1])*1.6,12.6),c=vec3(i*3.4,8.8+P[1]*1.2+min(0.,P[1])*-3.4,17.);A(cone(h,a,c,1.6,2.8),WHITE,-.02+.14*sin(h.x*2.2+h.y));A(cone(h,a,a+vec3(i*3.6,2.6,1.),1.7,.5),WHITE,.16);A(cone(h,mix(a,c,.5),mix(a,c,.5)+vec3(i*1.6,4.,1.4),1.7,.5),WHITE,.16);}
+  A(ell(h-vec3(0,-3.4,17.6),vec3(3.,3.8,4.2)),SKIN1,.2);
+  // the mouth's mostly a guess: the mustache does the talking
+  float o=P[0];if(o>.05)A(ell(h-vec3(0,-13.2-o*1.8,13.4),vec3(4.2,1.+3.*o,3.)),MOUTH,-.2);
+  for(float i=-1.;i<2.;i+=2.){float dr=P[1]<0.?-2.2:o>.6?1.6:0.;A(cone(h,vec3(i*1.8,-8.8+o*.8,17.4),vec3(i*8.6,-12.4+dr,13.6),3.5,2.),WHITE,-.04+.13*sin(h.x*1.8+h.y*.7));A(cone(h,vec3(i*8.6,-12.4+dr,13.6),vec3(i*11.,-16.4+dr*1.6,12.),2.,.6),WHITE,.0);}
+  if(P[6]>.5&&P[6]<1.5){ // two fingers up: there's just the one more thing
+    vec3 g=p-vec3(-22,-13,19);A(cap(p,vec3(-26,-46,8),vec3(-23,-21,16),6.),MOSS,.02+.1*sin(p.y*1.5));A(torY(p-vec3(-22.8,-20,16.6),4.8,1.7),WHITE,.05);A(ell(g,vec3(4.8,5.2,4.)),SKIN1,.12);for(float j=0.;j<2.;j++)A(cap(g,vec3(-1.6+j*3.4,3.,1.),vec3(-2.4+j*4.6,12.4,1.),1.7),SKIN1,.18-.04*j);for(float j=0.;j<2.;j++)A(cap(g,vec3(3.6-j*3.,.4,3.),vec3(1.-j*3.,-1.6,4.),1.6),SKIN1,.08);}
+  else if(P[6]>1.5){ // a hand flat on his front, where the breath went
+    vec3 g=p-vec3(3,-29,20);A(cap(p,vec3(25,-46,8),vec3(9,-31,18),6.),MOSS,.02+.1*sin(p.x*1.5));A(ell(g,vec3(5.6,4.6,3.4)),SKIN1,.12);for(float j=0.;j<4.;j++)A(cap(g,vec3(-2.,3.-j*2.2,1.6),vec3(-8.6+abs(j-1.5),4.4-j*2.6,.6),1.4),SKIN1,.16);}
+}
 #endif

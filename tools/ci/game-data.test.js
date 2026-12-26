@@ -6,8 +6,9 @@ const test = require('node:test'), assert = require('node:assert/strict'), fs = 
 const root = path.join(__dirname, '../..'), data = f => require(path.join(root, 'src/boards/pocket/data', f)), { eq, ok } = { eq: assert.deepEqual, ok: assert.ok }, keys = Object.keys;
 const { INSTRUMENTS, DEF, FAMILIES, BAG, say } = data('instruments.js'), CHARMS = data('charms.js'), KITS = data('kits.js'), MOODS = data('moods.js'), TRADES = data('encounters.js'), ROOMS = data('rooms.js'), NIGHT_ROOMS = data('night-rooms.js'), DAY_ROOMS = data('day-rooms.js').DAY, WORDS = data('words.js');
 /* every region has a script of its own (src/boards/pocket/regions/), which puts its people, its place, its looks and (but for Gumwood's, which are the first ones) its pictures with the rest */
-const BUILT = fs.readdirSync(path.join(root, 'src/boards/pocket/regions')).filter(f => /^[a-z]+\.js$/.test(f)).map(f => require(path.join(root, 'src/boards/pocket/regions', f)).id);
-const ALL = BUILT;
+/* the finale's is loaded like one of them, and isn't a region (docs/boards/game/FINALE.md) */
+const BUILT = fs.readdirSync(path.join(root, 'src/boards/pocket/regions')).filter(f => /^[a-z]+\.js$/.test(f) && f !== 'finale.js').map(f => require(path.join(root, 'src/boards/pocket/regions', f)).id);
+const ALL = BUILT; require(path.join(root, 'src/boards/pocket/regions/finale.js'));
 const { GERMS, PARTS, FIRST } = data('germs.js'), { REGIONS } = data('regions.js'), { LESSONS, FOUND } = data('lessons.js'), PICTURES = data('pictures.js'), { SCENES } = data('scenes.js'), { STORY, FACES } = data('story.js'), { SHELVES } = data('milestones.js'), LOOKS = require(path.join(root, 'src/boards/pocket/world/looks.js')).LOOKS, DRAWN = Object.assign({}, ...Object.values(require(path.join(root, 'src/boards/pocket/world/atlas.js')).sheets).map(x => x.s)), pictured = new Set(PICTURES.names);
 /* a new region's songs and sounds come a session after its pictures (DP-11b, DP-12b): until they do, it plays the ones of the region in its `tune` */
 const SUNG = ALL.filter(r => { const { tune } = data('patients.js')[r]; ok(!tune || ALL.includes(tune), r); return !tune; });
@@ -40,6 +41,12 @@ test('charms, moods, kits, trades, rooms and words say what they do', () => {
 test('one new idea a night: the lessons come in order, short, and no two on the same night but the first three stops', () => {
   const at = Object.values(LESSONS).filter(l => !l.follows).map(l => l.from); eq(at, at.slice().sort((a, b) => a - b)); ok(at[0] === 2 && at.at(-1) === 10); for (let n = 4; n <= 10; n++) eq(at.filter(x => x === n).length, 1, `night ${n}`); for (const id in LESSONS) line(LESSONS[id].text, id);
 });
+test('the acts open one after another, and a region that has been begun stays open', () => {
+  const { ACTS, opened } = data('regions.js'), at = (o, more = {}) => opened(r => ({ ...Object.fromEntries(o.map(r => [r, 3])), ...more })[r] || 0); eq(ACTS.flat(), REGIONS.map(r => r.id), 'every region is in one act');
+  eq(at([]), ['gumwood']); eq(at([], { gumwood: 2 }), ['gumwood']); eq(at(['gumwood']), ['gumwood', 'enamel', 'canals']); eq(at(['gumwood', 'canals'], { enamel: 2 }), ['gumwood', 'enamel', 'canals']);
+  eq(at(ACTS.slice(0, 2).flat()), ACTS.slice(0, 3).flat()); eq(at([...ACTS.slice(0, 2).flat(), 'papilla', 'echo']), ACTS.slice(0, 3).flat()); eq(at(ACTS.slice(0, 3).flat()), ACTS.slice(0, 4).flat(), 'The Red Line before The Night Fair'); eq(at(ACTS.slice(0, 4).flat()), ACTS.flat());
+  eq(at(['gumwood'], { fair: 1, echo: 3 }), ['gumwood', 'enamel', 'canals', 'echo', 'fair'], 'a save from when Gumwood opened everything');
+});
 test('every germ is whole, and the five in each region fill its places', () => {
   const all = { ...GERMS, ...PARTS }; for (const id in all) { const g = all[id]; name(g.name, id); if (g.habit) line(g.habit, id); else ok(all[g.of], id); ok(g.hp > 0 && Number.isFinite(g.tartar) && g.moves.length > 1, id); g.moves.forEach(m => { ok(m.id && m.dmg >= 0 && m.hits >= 0, `${id} ${m.id}`); name(m.name, `${id} ${m.id}`); }); (g.parts || []).forEach(p => ok(PARTS[p], p)); }
   for (const r of REGIONS) { const own = Object.values(GERMS).filter(g => g.region === r.id).map(g => g.role).sort(); eq(own, ['boss', 'small', 'small', 'small', 'tough'], r.id); } ok(GERMS[FIRST.id]);
@@ -52,7 +59,7 @@ test('everyone in a region with its own scenes is drawn: the germs, the ones tha
   }
 });
 test('a region that’s built is whole: its place, its patient, its germs’ ways of moving, and both its healings', () => {
-  const PLACES = require(path.join(root, 'src/boards/pocket/world/places.js')), PATIENTS = data('patients.js'), { TELLS } = require(path.join(root, 'src/boards/pocket/rules/talk.js')), { REGULARS } = data('town.js'); eq(keys(PLACES).sort(), BUILT.slice().sort()); eq(keys(PATIENTS).sort(), keys(PLACES).sort()); eq(keys(TELLS).sort(), keys(PLACES).sort()); eq(keys(SCENES).sort(), keys(PLACES).sort()); eq(keys(STORY).sort(), keys(PLACES).sort());
+  const PLACES = require(path.join(root, 'src/boards/pocket/world/places.js')), PATIENTS = data('patients.js'), { TELLS } = require(path.join(root, 'src/boards/pocket/rules/talk.js')), { REGULARS } = data('town.js'); eq(keys(PLACES).filter(r => r !== 'finale').sort(), BUILT.slice().sort()); for (const l of [PATIENTS, TELLS, SCENES, STORY]) eq(keys(l).sort(), BUILT.slice().sort());
   for (const r in PATIENTS) { const p = PATIENTS[r]; ok(REGULARS[p.who], r); eq(p.nights.length, 3, r); [...p.nights, p.again, p.what].forEach(t => line(t, r)); ok(p.name && p.clear, r); if (p.rule) { name(p.rule[0], r); line(p.rule[1], r); } } for (const r of BUILT) ok(keys(LOOKS).some(id => GERMS[id] && GERMS[id].region === r), r);
 });
 test('five people to meet in a region, each with trades of their own words, true to what the trade does', () => {
@@ -89,7 +96,7 @@ test('every sound the game plays is in the packs, every one in them is played, a
   ok(!voices.has(undefined), 'every look has a voice');
   for (const m of all.matchAll(/\b(?:sound\.play|play|sfx|did)\(([^;]*)/g)) for (const q of m[1].split(/=>|\)[,;]? /)[0].replace(/[!=]== '\w+'/g, '').matchAll(/'([a-z]+)'/g)) played.add(q[1]);
   Object.values(all.match(/const HIT = \{([^}]*)/)[1].matchAll(/'(\w+)'/g).toArray()).forEach(m => played.add(m[1]));
-  for (const B of [data('opening.js'), ...ALL.map(require(path.join(src, 'world/ending.js'))).filter(Boolean).map(e => e.beats)]) for (const b of B) (b.fx || []).forEach(f => played.add(f[1]));      // the films
+  for (const B of [data('opening.js'), ...[...ALL, 'finale'].flatMap(require(path.join(src, 'world/ending.js'))).filter(Boolean).map(e => e.beats)]) for (const b of B) (b.fx || []).forEach(f => played.add(f[1]));      // the films
   eq([...played].filter(n => !cues[n]), [], 'played, but not made'); eq(keys(cues).filter(n => n !== 'room' && !played.has(n)), [], 'made, but never played');
   for (const n in cues) { ok(cues[n].length % 2 === 1 && cues[n].length >= 3, n); let end = 0; for (let i = 1; i < cues[n].length; i += 2) { ok(cues[n][i] >= end, n); end = cues[n][i] + cues[n][i + 1]; } } eq(cues.right.length, 17, 'eight steps');
   // each section of each song has a bed (a region's, one for each night of its story), and every layer it says it has is there. What stands in for a song is one too
