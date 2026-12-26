@@ -104,6 +104,7 @@ J.gus={...J.captain,name:'gus',def:'#define WHO 3',frames:F.gus};
 J.nell={...J.captain,name:'nell',def:'#define WHO 6',frames:F.nell};
 J.pip={...J.captain,name:'pip',def:'#define WHO 7',frames:F.pip};
 J.quill={...J.captain,name:'quill',def:'#define WHO 5',frames:F.quill};
+J.linwood={...J.captain,name:'linwood',def:'#define WHO 8',frames:F.linwood};
 J.fern={...J.captain,name:'fern',def:'#define WHO 4',frames:F.fern};
 J.gondola={name:'gondola',src:['canals.glsl'],def:'#define GONDOLA',w:130,h:60,ox:65,oy:44,yaw:.2,pitch:.2,frames:F.raft};
 J.crew={name:'crew',src:['canals.glsl'],def:'#define BOAT',w:240,h:80,ox:120,oy:40,yaw:0,pitch:.2,near:260,frames:F.raft};J.crewb={name:'crewb',src:['canals.glsl'],def:'#define BOAT\n#define BACK',w:240,h:150,ox:120,oy:126,yaw:0,pitch:.2,near:260,frames:F.raft};

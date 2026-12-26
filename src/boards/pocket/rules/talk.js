@@ -11,6 +11,7 @@ function facts(save, sky, who = [], now = Date.now()) {
   if (near) { t.add(near.won ? 'won' : 'lost'); t.add('at:' + (near.r || 'gumwood')); on('again', near.again); on('made', near.friends && near.friends.length); on('bloom', near.bloom); }
   const run = near && near.won ? near.run || 0 : 0;
   for (const r in TELLS) for (const k of [1, 2, 3]) on(TELLS[r] + k, best[`told:${r}:${k}:after`]);
+  /* the day before the finale (rules/finale.js): all eight told, and nobody's been across the street */ on('across', !best.home1 && Object.keys(TELLS).every(r => best[`told:${r}:3:after`]));
   on('friends', any('friend:')); on('gifts', any('thanks:')); on('cases', save.cases); on('decor', Object.keys(save.goods).length); on('pets', save.pets);
   /* what's remembered, each under its own name, and old: once it's a week ago. got: beaten after it had won */
   for (const k in best) { const d = M.ago(best[k], now); if (d === null) continue; const w = k.replace(/^told:(\w+):(\d):after$/, (m, r, n) => (TELLS[r] || r) + n); t.add(w); on('old:' + w, d >= 7); if (k.startsWith('beat:')) on('got:' + k.slice(5), best['lost:' + k.slice(5)] >= best[k]); }

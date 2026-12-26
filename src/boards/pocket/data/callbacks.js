@@ -13,7 +13,7 @@
      words   {friend} is last night's new friend, {first} the first patient who was ever seen. Under 110 characters, or 170 for the two that are printed
 
    To add one: a line here, and if nothing knows the thing yet, a key in rules/memory.js. tools/ci/game-story.test.js plays every line into being, and holds that nobody mentions what hasn't happened.
-   Never a tease about a lost night, never a question or a score, and neither disease nor trying to quit is the joke. Linwood isn't named before his time. */
+   Never a tease about a lost night, never a question or a score, and neither disease nor trying to quit is the joke. Linwood isn't named before his time: only a line that needs `home1` or later may. */
 'use strict';
 module.exports = [
   /* ---------- who you met on the way down, and what you did about them ---------- */
@@ -107,7 +107,7 @@ module.exports = [
   ['dot', 'told1 old:dot1', 'Eight tastes yesterday. I’ve put it on the wall in flour, like Marlo with his book. Don’t tell Marlo.'],
   ['dot', 'dot3', 'Cold water, first thing. I stand there and grin at it. Pip thinks I’ve gone wrong.'],
   ['pip', 'dot3', 'Mom’s got a filling and I’m not allowed to see it any more today. I’ve seen it nine times.'],
-  ['rosa', 'old:dot2', 'Dot asked me about old post again. I said I’d let her know. I will let her know.'],
+  ['rosa', 'old:dot2 !home2', 'Dot asked me about old post again. I said I’d let her know. I will let her know.'],
   ['dot', 'wrap:enamel', '“Your.” Your what? That’s neat writing. Whoever it is had somebody to teach them.'],
   ['radio', 'wrap:gumwood wrap:enamel', 'We have a second wrapper. “Kept.” “Your.” I tried them both ways round on the air. Four people rang in, and one of them was crying.'],
 
@@ -119,7 +119,7 @@ module.exports = [
   ['rosa', 'juno3', 'Captain Juno’s down in my book as “just passing.” Three visits of just passing.'],
   ['rosa', 'did:hopeful3:tip', 'That résumé’s back, and it’s damp. Under “can you swim” it says “we’ll see.”'],
   ['dot', 'juno3', 'Juno came in for a loaf and stayed awake the whole time. I nearly didn’t know what to do.'],
-  ['dot', 'old:dot3 juno3', 'No old post turned up, I suppose? No. Well. My mother asks after the place, that’s all. She never says why.'],
+  ['dot', 'old:dot3 juno3 !home2', 'No old post turned up, I suppose? No. Well. My mother asks after the place, that’s all. She never says why.'],
   ['gus', 'juno3', 'Captain Juno’s on time now. I’ve set three clocks by it, and they all agree. It’s unsettling.'],
   ['gus', 'juno2', 'I held a magnet to your waiting-room clock. It’s still ten past four. My spoons aren’t where I left them.'],
   ['pip', 'did:swan:drawer', 'You met a swan with PEDALS? Does it know? Don’t tell it.'],

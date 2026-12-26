@@ -295,6 +295,17 @@
   ["rosa", "dot", "won", "They had a good night, you know.", "I can tell. You’ve got the nice cups out."],
   ["rosa", "marlo", "told2 lost", "Go easy on them this morning.", "I was going to say well done for going.", "That’ll do nicely."]
  ],
+ "across": {
+  "marlo": "There’s one window I never logged, because it’s none of my business. I logged it last night. It’s lit.",
+  "dot": "They call her Maggie Never-Stops. This morning my mother stopped, and looked out of the window.",
+  "juno": "Nobody for the mainland this morning. So I looked at the houses. One of them looked back.",
+  "gus": "Somebody ought to go and knock. I’m not saying where. I’m only looking out of the window.",
+  "fern": "The light was on all night, across the street. I waved with both arms. You’d do it better. You’ve got a lamp.",
+  "quill": "Nobody called last night. Somebody always calls, and says nothing. I read to the dial tone.",
+  "nell": "I sold somebody small a ticket, one way, for tonight’s train. It asked me what street you’re on.",
+  "pip": "I asked who A.L. is, and everybody looked out of the window. Even Gus.",
+  "rosa": "I’ve dusted that drawer twice today. Ask me this evening."
+ },
  "back": [
   ["rosa", "did:box:tip", "A locked box rang, asking for you. Said you shook it. I said that didn’t sound like you. Did it?"],
   ["germ", "did:box:bargain", "You’re the one who put a hand in the box! It tells everyone."],
@@ -373,7 +384,7 @@
   ["dot", "told1 old:dot1", "Eight tastes yesterday. I’ve put it on the wall in flour, like Marlo with his book. Don’t tell Marlo."],
   ["dot", "dot3", "Cold water, first thing. I stand there and grin at it. Pip thinks I’ve gone wrong."],
   ["pip", "dot3", "Mom’s got a filling and I’m not allowed to see it any more today. I’ve seen it nine times."],
-  ["rosa", "old:dot2", "Dot asked me about old post again. I said I’d let her know. I will let her know."],
+  ["rosa", "old:dot2 !home2", "Dot asked me about old post again. I said I’d let her know. I will let her know."],
   ["dot", "wrap:enamel", "“Your.” Your what? That’s neat writing. Whoever it is had somebody to teach them."],
   ["radio", "wrap:gumwood wrap:enamel", "We have a second wrapper. “Kept.” “Your.” I tried them both ways round on the air. Four people rang in, and one of them was crying."],
   ["juno", "juno3", "I lay down last night, all the way flat. The ceiling’s very nice. I’d never seen it."],
@@ -383,7 +394,7 @@
   ["rosa", "juno3", "Captain Juno’s down in my book as “just passing.” Three visits of just passing."],
   ["rosa", "did:hopeful3:tip", "That résumé’s back, and it’s damp. Under “can you swim” it says “we’ll see.”"],
   ["dot", "juno3", "Juno came in for a loaf and stayed awake the whole time. I nearly didn’t know what to do."],
-  ["dot", "old:dot3 juno3", "No old post turned up, I suppose? No. Well. My mother asks after the place, that’s all. She never says why."],
+  ["dot", "old:dot3 juno3 !home2", "No old post turned up, I suppose? No. Well. My mother asks after the place, that’s all. She never says why."],
   ["gus", "juno3", "Captain Juno’s on time now. I’ve set three clocks by it, and they all agree. It’s unsettling."],
   ["gus", "juno2", "I held a magnet to your waiting-room clock. It’s still ten past four. My spoons aren’t where I left them."],
   ["pip", "did:swan:drawer", "You met a swan with PEDALS? Does it know? Don’t tell it."],
