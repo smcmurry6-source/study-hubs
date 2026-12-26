@@ -20,6 +20,13 @@ test('a real save of every version loads, with everything in it', () => {
   eq(c.things, { 'crate:1': was['at:crate:1'], 'crate:2': was['at:crate:2'] }); ok(!Object.keys(c.data.last).some(k => k.startsWith('at:'))); same(saves.read(clone(c.data)), c.data);
   // 3: nobody had written down who was cured; whoever was beaten for good or made friends was
   const d = box(store({ [saves.KEY]: JSON.stringify(old('v3.json')) })), ids = Object.keys(require(src + 'data/germs.js').GERMS); eq([d.data.v, d.money, d.fights, ids.filter((_, i) => d.met('germ', i)), d.met('charm', 0), d.board, d.tallied('maybe'), d.tallied('jobs')], [saves.V, 450, 7, ['trep'], false, null, 0, 0]); same(saves.read(clone(d.data)), d.data);
+  // 4: the server's copy was the same as the device's
+  const four = old('v4.json'), f = box(store({ [saves.KEY]: JSON.stringify(four) })); eq([f.data.v, f.data.best, f.data.bought, f.data.put, f.data.met, f.data.last], [saves.V, four.best, four.bought, four.put, four.met, four.last]); same(saves.read(clone(saves.packed(f.data))), f.data);
+});
+test('the server’s copy is written closer, and reads back the same whatever is in it', () => {
+  const b = box(); b.shop('crate', 0, 3); b.note({ climb: 1, 'told:gumwood:1:after': 20813, 'told:gumwood:1:before': 1, 'odd name:x y': 3, ':none': 2, 'end:': 4, 'half:x': .5 }); const p = clone(saves.packed(b.data)); same(saves.read(p), b.data); eq(p.best, { 'odd name:x y': 3, ':none': 2 }); eq(p.clinic, b.data.clinic); eq(p.v, saves.V);
+  const more = clone(b.data); more.best.climb = 9; const two = saves.merge(saves.read(p), saves.read(more)); eq([two.best.climb, two.best['told:gumwood:1:after']], [9, 20813]);      // the higher of each, as ever
+  for (const tight of [null, 7, [], { best: 'x' }, { best: { told: 4, seen: 'room', q: ' ', '': 'level' } }]) ok(saves.read({ ...p, tight }).best.level >= 1, 'a broken one loads as far as it can be read');
 });
 test('what was met, on two devices, is met; and a job is paid once', () => {
   const a = box(), b = box(); b.take(clone(a.data)); a.meet('germ', [0, 3]); b.meet('germ', [3, 33]); b.meet('charm', [39]); a.take(clone(b.data)); b.take(clone(a.data)); same(a.data, b.data); eq([0, 1, 3, 33].map(i => a.met('germ', i)), [true, false, true, true]); ok(a.met('charm', 39));
@@ -142,7 +149,7 @@ test('the longest night, with everything owned, is under the limit', () => {
   // and the notice board, everyone cured and every charm carried, every milestone, its keepsake put up
   { const J = require(src + 'data/jobs.js'), M = require(src + 'data/milestones.js').SHELVES; b.setBoard({ jobs: ['use:debridement', 'see:' + 'x'.repeat(8), 'right:' + 'x'.repeat(8)].map(id => ({ id, n: 99999 })), was: Object.keys(J).sort((x, y) => y.length - x.length).slice(0, 5), day: '2027-01-01' }); b.meet('germ', [...Array(40).keys()]); b.meet('charm', [...Array(40).keys()]);
     M.forEach(s => { b.mark('a:' + s.id, 3); (s.tools || []).forEach(t => b.mark('tool:' + t)); if (s.keep) b.place(`a-${s.id}:1`, 'surgery b 10 1 2'); }); }
-  b.night(held(most, q)); const size = saves.size(b.data); ok(size < saves.MOST * .98, `${size} of ${saves.MOST}`); c.take(b.data); console.log(`# the longest night and everything owned: ${size} of ${saves.MOST}`);
+  b.night(held(most, q)); const size = saves.size(saves.packed(b.data)); ok(size < saves.MOST - 2048, `${size} of ${saves.MOST}`); same(saves.read(clone(saves.packed(b.data))), b.data); c.take(b.data); console.log(`# the longest night and everything owned: ${size} of ${saves.MOST}`);
 });
 
 test('a room goes up a level at a time, is paid for once, and says how far along it is', () => {

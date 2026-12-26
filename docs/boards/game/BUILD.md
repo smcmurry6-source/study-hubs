@@ -378,7 +378,9 @@ is being built.
   **The almanac:** People has everybody, a shadow and no name until they're met, five marks each and every scene to read again. Letters has the town's, Maggie's, and the patients' letters that The Harbor Molar has printed on this device.
   *The three lines left by DP-18c are in:* Rosa's wall chart, DENTIST OR SHARK, and Marlo's "Two a day" gone once "None yesterday" is said.
   **To see them:** `node tools/pocket/look.js <dir> friends [--beats marlo:3,ines:5]`, `node tools/ci/game-play.js --only friends`, and on Sam's play link "A friend has something to say" in the story list.
-  **Little room left:** `pocket.js` with its styles is 179.8 KB of 180, after the People sheet and the Build tabs moved to `more.js` (`ui/people.js`, `ui/tabs.js`; 56.3 of 60). The largest save there can be is 14 bytes under where its test stops (31,109): **make room in both before DP-19 adds anything.**
+  **Little room left:** `pocket.js` with its styles is 179.8 KB of 180, after the People sheet and the Build tabs moved to `more.js` (`ui/people.js`, `ui/tabs.js`; 56.3 of 60). The largest save there can be is 14 bytes under where its test stops (31,109).
+  **Room made in both, 2026-12-26** (its own PR; nothing a player would notice). `pocket.js` with its styles is 171.7 KB of 180 (thousands of bytes): the sound's player went to a script of its own, `sound.js` (8.7 of 12), and `sound/later.js` stands in for it until it's here, telling it the last of each thing asked. `more.js` is as it was, 56.1 of 60: **what DP-19 adds can go in either, about 8 KB in the first and 4 in the second**; if `more.js` needs more, the almanac and the board (`ui/board.js`, with `rules/goals.js` and `data/almanac.js`, about 17) are the next to have a script of their own.
+  The largest save is 26,945 bytes of 31,744 (version 5: TECH.md, "Saves"); after `best` and `bought`, what takes the most is `put`, 9.3 KB.
   *For all five:* FINALE.md's "Building it" says what to know first: the tests to change, the save's room, and the lines already in the game that the ending makes untrue.
 
 ## Part 4: together, and out the door

@@ -1087,195 +1087,24 @@ return api;
 def("sound/files.js", function(module, require){
 module.exports = { up: true, base: 'https://smcmurry6-source.github.io/study-hubs-audio/hubs/boards/game/' };
 });
-def("sound/player.js", function(module, require){
+def("sound/later.js", function(module, require){
 'use strict';
-const { up, base: AT } = require("sound/files.js");
-const LAYERS = ['bed', 'tune', 'fight', 'spark', 'build', 'color'], AHEAD = 6, HOLD = 4, MOST = 12, LEVEL = { music: .5, fx: .95, air: .9, room: .9 };
-const PLACES = ['camp', 'peddler', 'encounter'], UNDER = .35;
-const TUNED = new Set(['right', 'built', 'heal', 'friend', 'bloom', 'pay', 'cleared', 'bosscleared', 'numb', 'set', 'shield', 'chord']), STEPS = [0, 2, 4, 7, 9, 12, 14, 16, 19];
-const BIG = { crit: .5, beam: .9, slam: .5, chomp: .4, grumpy: 1.7, calculusroar: 1, gingiroar: .7, fusoroar: .7, treproar: .6, mutansroar: .6, lactoroar: .7, gremlinroar: .6, whitespotroar: .8, cavityroar: 1.1, wisproar: .6, faecalisroar: .7, rafterroar: .6, fourthcanalroar: 1.1, lodgerroar: 1.1, screwroar: .6, overbiteroar: .9, elasticroar: .7, denturesroar: .8, bruxaroar: 1.1, candidaroar: .7, feverroar: .7, laceworkroar: .7, craterroar: 1, shaggyroar: 1.2, echoroar: .8, crackroar: .7, batsroar: .6, nerveroar: .8, wisdomroar: 1.3, plateletsroar: .7, mixuproar: .6, highlowroar: .7, gaugeroar: 1, stormroar: 1.2, carroar: .5, tooted: 1.2, uphill: 5, toffeeroar: .7, ticketroar: .5, firsttoothroar: .6, mirrormazeroar: .9, ringmasterroar: 1.2, smashed: .6, won: 1, gapped: 5.4, darkened: 3.6, readout: 7, whistled: 5, hummed: 4.4, meadowhum: 7, answered: 4, calliope: 8, homehum: 4.9, ticked: 5.8, blinked: 3.8, built: 1.1, friend: 1.4, cleared: 2, bosscleared: 3.8, lose: 2.2, pay: 1.2 };
-module.exports = function player({ on = true, music = 1, effects = 1, list } = {}) {
-const base = window.DP_SOUND || (up ? AT : ''), AC = window.AudioContext || window.webkitAudioContext, here = !!(base && AC && window.fetch);
-let F = null, ac = null, out, songs, sounds, airs, room, low = null, fix = 0, timer = 0, ticks = 0, ready = false, dead = false, wanted = on;
-let song = null, songId = null, airId = null, air = null, outside = null, over = {}, dipped = 0, lost = false;
-const calm = { heat: 0, streak: 0, asking: false, low: false, near: false, last: false, home: false, place: null, mood: null }, st = { ...calm, color: null, grown: 0 };
-const vol = { music, effects }, packs = {}, last = {}; let voices = [];
-const live = () => ac && wanted && !dead, now = () => ac.currentTime, gain = (v, to) => { const g = ac.createGain(); g.gain.value = v; g.connect(to); return g; };
-const to = (g, v, how = .3) => { g.gain.cancelScheduledValues(now()); g.gain.setTargetAtTime(v, now(), how); };
-const decode = (c, b) => new Promise((ok, no) => { const p = c.decodeAudioData(b, ok, no); if (p && p.catch) p.catch(no); });
-const load = async (name, small) => { try { const b = await get(name, small); lost = false; return b; } catch (e) { lost = !dead; throw e; } };
-async function get(name, small) {
-const r = await fetch(`${base}${name}.${F.files[name][0]}.mp3`, { cache: 'force-cache' }); if (!r.ok) throw new Error(`${name}: ${r.status}`); const b = await r.arrayBuffer(); if (dead || !ac) throw new Error('closed');
-if (small && low !== false) { try { low = low || new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 32000); return await decode(low, b.slice(0)); } catch (e) { low = false; } }
-return decode(ac, b);
-}
-async function pack(name) {
-if (packs[name]) return; const p = packs[name] = { buf: null, cues: F.cues[name] };
-try {
-const buf = await load(name, true), d = buf.getChannelData(0); if (dead) return;
-if (name === 'fx') { let i = 0; while (i < 9000 && Math.abs(d[i]) < .25) i++; fix = i < 9000 ? Math.max(0, i / buf.sampleRate - F.click) : 0; }
-p.buf = buf; if (p.cues.room) echo(buf, p.cues.room);
-} catch (e) { delete packs[name]; p.failed = true; if (!dead) setTimeout(() => { if (live()) pack(name); }, 20000); }
-}
-function echo(buf, c) {
-const n = Math.floor(c[2] * buf.sampleRate), ir = ac.createBuffer(2, Math.floor(c[2] * ac.sampleRate), ac.sampleRate), k = buf.sampleRate / ac.sampleRate, d = buf.getChannelData(0);
-for (let s = 0; s < 2; s++) { const from = Math.floor((c[1 + s * 2] + fix) * buf.sampleRate), x = ir.getChannelData(s); for (let i = 0; i < x.length; i++) { const p = i * k, j = Math.floor(p); x[i] = j + 1 < n ? d[from + j] + (d[from + j + 1] - d[from + j]) * (p - j) : 0; } }
-const v = ac.createConvolver(); v.buffer = ir; room.connect(v); v.connect(gain(LEVEL.room, sounds));
-}
-let nth = 0, asked = 0, hold = 0, pending = null, five = null, warm = null, rest = 0, tunes = [], first = null, most = 0, homeBy = 0; const bags = {}, place = {}, log = [], held = new Set(), modes = () => F.songs[song.root].modes || {};
-function face() {
-const m = modes(), s = F.songs[song.root]; if (st.home && m.home) return 'home'; if (!st.heat) return st.place && m[st.place] ? st.place : st.mood && m[st.mood] ? st.mood : 'calm';
-return st.last && m.last && !st.asking ? 'last' : st.low && m.low ? 'low' : (st.near || st.last) && s.layers.build && !st.asking ? 'build' : st.streak >= 4 ? 'run' : st.heat > 1 ? 'grumpy' : 'fight';
-}
-const level = (s, l, f, reading) => l === 'bed' || l === 'color' ? 1 : l === 'tune' ? +!reading : !st.heat ? 0 : l === 'fight' ? (f === 'build' || st.heat >= (s.late ? 2 : 1) ? reading ? UNDER : 1 : 0) : reading ? 0 : +(f === 'build' || l === 'spark' && f === 'run');
-const wants = (id, q, f) => { const s = F.songs[id]; return LAYERS.filter(l => { const x = s.layers[l === 'color' ? st.color : l]; return x && (x === '*' || x.includes(q)) && (l === 'tune' || level(s, l, f, false)); }); };
-const note = (what, at, more) => { log.push({ what, at, ...more }); if (log.length > 80) log.shift(); };
-const size = b => b.length * b.numberOfChannels * 4, weigh = () => { let n = 0; for (const p in packs) if (packs[p].buf) n += size(packs[p].buf); for (const l of [air, ...Object.values(over)]) if (l && l.n) n += size(l.n.buffer); for (const b of held) n += size(b); return n; };
-function Song(id, root, { at: from = 0, bufs = null, q: q0 = null } = {}) {
-const s = F.songs[id], bus = gain(0, songs), layer = {}, bar = s.seconds / 8; let secs = [], at = s.once ? 0 : place[id] || 0, next = from, busy = false, over = false, end = 0, turn = Math.random() < .5 ? 1 : 0;
-const named = l => l === 'color' ? st.color : l === 'bed' && s.grow ? 'bed' + Math.min(s.grow, st.grown) : l, file = (l, q) => `${id}-${named(l)}` + (s.layers[l] === '*' ? '' : '-' + q);
-let once = null; const part = (l, q) => { const small = l !== 'bed' || s.lite || st.heat > 0; if (s.layers[l] !== '*') return load(file(l, q), small); if (!once) { once = load(file(l, q), small); once.catch(() => { once = null; }); } return once; };
-const me = { id, root, key: s.key, bar, token: null, from, end: () => end, stop, tick, begun: () => secs.length > 0, names: LAYERS.filter(l => s.layers[l] || l === 'color' && s.colors) };
-me.names.forEach(l => { layer[l] = gain(l === 'bed' || l === 'color' ? 1 : 0, bus); }); if (from) { bus.gain.setValueAtTime(0, now()); bus.gain.setTargetAtTime(1, Math.max(now(), from - .05), .012); } else bus.gain.setTargetAtTime(1, now(), .25);
-const need = (q, f = me.token) => wants(id, q, f);
-function join(sec, l, buf) {
-if (over || sec.src[l] !== true) return; const n = ac.createBufferSource(), at0 = sec.at - F.lead, t = now() + .03; let to2 = layer[l]; n.buffer = buf;
-if (t > at0 && t - at0 >= buf.duration - fix - .1) return; if (t > sec.at) { to2 = gain(0, layer[l]); to2.gain.setTargetAtTime(1, sec.at + Math.ceil((t - sec.at) / bar) * bar, .02); }
-n.connect(to2); if (t <= at0) n.start(at0, fix); else n.start(t, fix + t - at0); held.add(buf); most = Math.max(most, weigh());
-sec.src[l] = n; n.onended = () => { n.disconnect(); n.buffer = null; held.delete(buf); };
-}
-const nextQ = () => { const f = s.form[at % s.form.length]; return f.length > 1 ? f[turn % f.length] : f; };
-async function more() {
-if (s.once && at >= s.form.length) { end = end || next; return; } if (me.rounds && at >= s.form.length * me.rounds) { end = end || next; return; } const q = q0 || nextQ(), ls = need(q), color = st.color; busy = true; if (s.form[at % s.form.length].length > 1) turn++;
-try {
-const got = bufs || await Promise.all(ls.map(l => part(l, q))); if (over || !ac) return; if (next < now() + F.lead + .05 && !bufs) next = now() + F.lead + .08; if (!me.from) me.from = next;
-const sec = { q, at: next, src: {} }; ls.forEach((l, i) => { sec.src[l] = true; join(sec, l, got[i]); }); bufs = q0 = null; secs.push(sec); if (s.colors && me.color !== color) { if (color || me.color) note('color', next, { color, bar: 0 }); me.color = color; } next += s.seconds; at++; place[id] = F.songs[root].snap ? 0 : at % (s.form.length * 2);
-if (!st.heat && !me.rounds && !s.once && at % (s.form.length * 2) === 0 && id === root) next += F.rest;
-busy = false;
-} catch (e) { setTimeout(() => { busy = false; }, 15000); }
-}
-function tick() {
-if (over) return; const t = now(); secs = secs.filter(x => x.at + s.seconds + 3 > t); if (!busy && next - t < AHEAD) more();
-for (const sec of secs) if (sec.at + s.seconds - 1 > t) me.fill(sec);
-}
-me.fill = (sec, f) => { for (const l of need(sec.q, f)) if (!sec.src[l]) { sec.src[l] = true; part(l, sec.q).then(b => join(sec, l, b)).catch(() => { setTimeout(() => { if (sec.src[l] === true) sec.src[l] = null; }, 8000); }); } };
-me.where = t => { const c = secs.find(x => x.at <= t && t < x.at + s.seconds - .001); return c && { sec: c, bar: Math.floor((t - c.at) / bar + .001) }; };
-me.next = t => { const c = me.where(t); if (c) return c.sec.at + Math.ceil((t - c.sec.at) / bar - .001) * bar; const l = secs.find(x => x.at >= t); return l ? l.at : t; };
-me.ready = f => { const t = now(); let ok = true; for (const sec of secs) if (sec.at + s.seconds > t + .5) { me.fill(sec, f); if (need(sec.q, f).some(l => sec.src[l] === true)) ok = false; } return ok; };
-me.mix = (t, how) => me.names.forEach(l => { const g = layer[l].gain; g.cancelScheduledValues(t || now()); g.setTargetAtTime(level(s, l, me.token, st.asking), t || now(), how || .06); });
-me.hush = () => { for (const l of me.names) { const v = level(s, l, me.token, true); if (v < 1 && l !== 'bed') to(layer[l], Math.min(v, layer[l].gain.value), .3); } };
-me.leave = t => { bus.gain.setTargetAtTime(0, Math.max(t, now()), .14); }; me.stay = () => { bus.gain.cancelScheduledValues(now()); bus.gain.setTargetAtTime(1, now(), .02); };
-me.wake = () => { if (!busy && !secs.some(x => x.at + s.seconds > now())) next = 0; };
-me.fives = t => { const ok = (F.songs[id].five || {}), c = me.where(t); if (!c) return 0; for (const sec of secs) for (const b of ok[sec.q] || []) if (sec.at + b * bar >= t) return sec.at + b * bar; return 0; };
-function stop(how = .35) { if (over) return; over = true; to(bus, 0, how); setTimeout(() => { secs.forEach(x => Object.values(x.src).forEach(n => { if (n && n.stop) try { n.stop(); } catch (e) { } })); bus.disconnect(); secs = []; }, how * 5000); }
-Object.defineProperty(me, 'now', { get() { const t = now(), c = me.where(t); return c ? { id, q: c.sec.q, at: t - c.sec.at, face: me.token, on: Object.keys(c.sec.src).filter(l => c.sec.src[l] && c.sec.src[l] !== true) } : null; } });
-return me;
-}
-function pick(id) {
-if (first) { const f = first; first = null; return f; } const all = (F.cycles[id] || [id]).concat(tunes).filter(k => F.songs[k]); if (all.length < 2) return all[0]; const b = bags[id] || (bags[id] = []);
-if (!b.length) { all.forEach(k => b.splice(Math.random() * (b.length + 1) | 0, 0, k)); if (b[0] === bags.was) b.push(b.shift()); } return b.shift();
-}
-const day = id => !!(F.cycles[id] && F.cycles[id].length && F.day.includes(id));
-function songNow() {
-if (!live() || !F) return; const t = now();
-if (song && song.of !== songId) { if (songId === 'night' && st.home && modes().home && (song.id === modes().home ? !song.end() || t < song.end() + 1 : t < homeBy)) return; drop(); song.stop(); song = null; }
-if (song && song.end() && t > song.end() + 1.5 && !st.home) { song.stop(); song = null; rest = day(songId) ? t + F.rest : 0; }
-if (song || !songId || t < rest) return; const l = F.cycles[songId], id = day(songId) ? pick(songId) : l ? l[nth % l.length] : songId; if (!F.songs[id]) return; if (day(songId)) { bags.was = id; delete place[id]; }
-const s = song = Song(id, id); s.of = songId; if (day(songId)) s.rounds = 2; s.token = 'calm'; const f = face(), own = modes()[f]; if (own) { song = Song(own, id); song.of = songId; } song.token = f; song.mix(); hold = 0; st.home = false; note('begin', t, { song: song.id, face: f });
-}
-function drop() { if (five) { try { five.n.stop(); } catch (e) { } five = null; st.five = true; } if (!pending) return; const p = pending; pending = null; if (p.song !== song) { p.song.stop(.01); if (song) song.stay(); } else song.mix(0, .1); }
-const landed = () => { if (pending && now() >= pending.at) { const p = pending, was = song; pending = null; if (p.song !== was) { was.stop(.14); song = p.song; song.of = was.of; } song.token = p.face; hold = p.at + HOLD * song.bar; note(p.face, p.at, { song: song.id, from: p.was, bar: p.bar, settles: p.settles, reading: st.asking && asked < p.at }); if (st.asking) song.hush(); } if (five && now() >= five.at) { note('five', five.at, { song: song.id, bar: five.bar, reading: st.asking && asked < five.at }); five = null; } };
-function react() {
-if (!song || !ac || !F) return; landed(); const f = face(), t = now();
-if (!song.begun()) { const own = modes()[f] || song.root; if (own !== song.id) { const was = song; drop(); was.stop(.02); song = Song(own, was.root); song.of = was.of; } song.token = f; song.mix(); return; }
-const settles = song.token === 'last' && st.asking; if (pending) { if (pending.face === f && (!st.asking || pending.settles)) return; drop(); } if (f === song.token) return ring(t); if (st.asking && !settles) return;
-const id = modes()[f] || song.root, snap = F.songs[song.root].snap; if (st.heat) song.wake();
-if (id !== song.id) {
-const q = F.songs[id].form[(place[id] || 0) % F.songs[id].form.length][0]; if (!warm || warm.id !== id || warm.face !== f || warm.grown !== st.grown) { warm = { id, q, face: f, grown: st.grown, bufs: null }; const w = warm; Track(id, q, f).then(b => { if (warm === w) { w.bufs = b; react(); } }, () => { setTimeout(() => { if (warm === w) warm = null; }, 8000); }); } if (!warm.bufs) return;
-const at = snap ? t + .06 : song.next(Math.max(t + .12, settles ? 0 : hold)); if (at > t + song.bar + .2) return; const n = Song(id, song.root, { at, bufs: warm.bufs, q: warm.q }), w = song.where(at + .001); warm = null; n.token = f; n.mix(); n.tick(); song.leave(at); pending = { song: n, face: f, at, was: song.token, settles, bar: w ? w.bar % 8 : 0 };
-} else {
-if (!song.ready(f)) return; const at = song.next(Math.max(t + .05, settles ? 0 : hold)); if (at > t + song.bar + .2) return; const w = song.where(at + .001), was = song.token; song.token = f; song.mix(at); song.token = was; pending = { song, face: f, at, was, settles, bar: w ? w.bar : 0 };
-}
-}
-const Track = (id, q, f) => { const s = F.songs[id]; return Promise.all(wants(id, q, f).map(l => load(`${id}-${l === 'bed' && s.grow ? 'bed' + Math.min(s.grow, st.grown) : l === 'color' ? st.color : l}` + (s.layers[l] === '*' ? '' : '-' + q), l !== 'bed' || s.lite))); };
-function ring(t) {
-if (!st.five || five || st.asking || pending || !F.songs[song.id].five) return; const at = song.fives(t + .15); if (!at || at > t + song.bar) return;
-if (st.five === true) { st.five = 'here'; load(song.id + '-five', true).then(b => { st.five = b; }, () => { st.five = false; }); return; } if (st.five === 'here') return; const n = ac.createBufferSource(); n.buffer = st.five; n.connect(songs); n.start(at - F.lead, fix); st.five = false; five = { n, at, bar: song.where(at + .001).bar };
-}
-const early = new Set(); function soon() { const m = modes(), s = F.songs[song.root]; for (const f of [...['low', 'last'].filter(k => m[k]).flatMap(k => Object.entries(F.songs[m[k]].layers).map(([l, q]) => `${m[k]}-${l}-${q[0]}`)), s.layers.build && song.root + '-build', s.five && song.root + '-five']) if (f && F.files[f] && !early.has(f)) { early.add(f); fetch(`${base}${f}.${F.files[f][0]}.mp3`, { cache: 'force-cache' }).catch(() => early.delete(f)); } }
-function end(won, big, kind) {
-if (!live() || !F || !song) return; if (!won) { Object.assign(st, calm, { home: true }); hold = 0; homeBy = now() + 6; return react(); } landed(); drop(); const t = now(); if (!kind) play('chord'); note('win', t, { song: song.id, from: song.token, bar: 0, reading: st.asking }); song.stop(.05); song = null; rest = t + (big ? 5.4 : 3.6); Object.assign(st, { low: false, near: false, last: false, streak: 0, five: false });
-}
-function set1(k, v) { if (st[k] === v) return; st[k] = v; react(); }
-function Loop(id, up, how) {
-const c = F.airs['air-' + id], l = { id, up, g: gain(0, airs), n: null, gone: false,
-turn(v, how = 1.2) { if (Math.abs(v - l.up) < .02 && (v || !l.up)) return; l.up = v; if (l.n) to(l.g, v, how); },
-stop(ms = 2500) { l.gone = true; to(l.g, 0, ms / 5000); setTimeout(() => { if (l.n) try { l.n.stop(); } catch (e) { } l.g.disconnect(); }, ms); } };
-load('air-' + id, true).then(buf => { if (l.gone || dead || !ac) return; const n = l.n = ac.createBufferSource(); n.buffer = buf; n.loop = true; n.loopStart = c.at + fix; n.loopEnd = c.at + fix + c.seconds; n.connect(l.g); n.start(0, c.at + fix); to(l.g, l.up, how); }, () => { if (ac) l.lost = now() + 30; });
-return l;
-}
-function airNow() {
-if (!live() || !F) return; const healed = airId + st.grown, id = F.airs['air-' + healed] ? healed : airId; for (const p of [airId, songId]) if (F.cues['fx-' + p]) pack('fx-' + p);
-if ((air ? air.id : null) === id) return; if (air) air.stop(); air = id && F.airs['air-' + id] ? Loop(id, 1, .8) : null;
-}
-function outNow() {
-const is = outside ? outside() : {}; st.color = is.color || null;
-for (const k of ['rain', 'wind', 'birds', 'crickets']) {
-const v = is[k] > .04 ? is[k] : 0, l = over[k]; if (l && l.lost && l.lost < now()) { l.stop(0); delete over[k]; } else if (l) { l.turn(v, outside ? 1.2 : .5); if (!v && !outside) { l.stop(); delete over[k]; } } else if (v) over[k] = Loop(k, v, 1.5);
-}
-}
-const where = {};
-function play(name, n = 0, delay = 0, x = 0) {
-if (!live() || ac.state !== 'running') return; const p = packs[where[name]]; if (!p || !p.buf) return;
-try {
-const c = p.cues[name], many = (c.length - 1) / 2, t = now() + delay; let i = many > 1 ? Math.floor(Math.random() * (many - 1)) : 0; if (many > 1 && i >= last[name]) i++; if (name === 'right') i = Math.max(0, Math.min(many, n) - 1); else last[name] = i;
-voices = voices.filter(v => v.end > now()); if (voices.length >= MOST) { const v = voices.shift(); to(v.g, 0, .02); v.n.stop(now() + .1); }
-const s = ac.createBufferSource(), g = ac.createGain(), rate = TUNED.has(name) ? 2 ** ((song ? song.key : 0) / 12) : name === 'coin' ? 2 ** (STEPS[n % STEPS.length] / 12) : .97 + Math.random() * .06; s.buffer = p.buf; s.playbackRate.value = rate;
-g.gain.value = name === 'hurt' && n ? Math.min(1.15, .65 + n * .035) : 1; s.connect(g); let to2 = g; if (x && ac.createStereoPanner) { to2 = ac.createStereoPanner(); to2.pan.value = Math.max(-.7, Math.min(.7, x)); g.connect(to2); } to2.connect(sounds);
-if (c[0]) { const e = gain(c[0], room); g.connect(e); }
-s.start(t, c[1 + i * 2] + fix, c[2 + i * 2]); voices.push({ n: s, g, end: t + c[2 + i * 2] / rate, name }); s.onended = () => { s.disconnect(); g.disconnect(); };
-if (BIG[name]) duck(BIG[name] * 1000, delay);
-} catch (e) { }
-}
-function duck(ms, delay = 0) {
-if (!live()) return; const t = now() + delay, g = songs.gain, until = t + ms / 1000; if (until < dipped) return; dipped = until;
-g.cancelScheduledValues(t); g.setTargetAtTime(LEVEL.music * vol.music * (ms > 1500 ? .15 : .4), t, .04); g.setTargetAtTime(LEVEL.music * vol.music, until, .45);
-}
-function start() {
-if (!here || !wanted || dead) return;
-if (!ac) {
-try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) { }
-try { ac = new AC(); } catch (e) { ac = null; return; }
-const lid = ac.createDynamicsCompressor(); lid.threshold.value = -7; lid.knee.value = 4; lid.ratio.value = 14; lid.attack.value = .002; lid.release.value = .16; lid.connect(ac.destination);
-out = gain(1, lid); songs = gain(LEVEL.music * vol.music, out); sounds = gain(LEVEL.fx * vol.effects, out); airs = gain(LEVEL.air * vol.effects, out); room = ac.createGain(); timer = setInterval(tick, 250);
-}
-if (ac.state !== 'running' && !document.hidden) ac.resume().catch(() => { });
-if (out.gain.value < 1) to(out, 1, .05); (async () => { if (!F) { try { const f = await list(); if (!f || dead) return; F = f; for (const p in F.cues) for (const k in F.cues[p]) where[k] = p; } catch (e) { lost = !dead; setTimeout(() => { if (live() && !F) start(); }, 15000); return; } } await pack('fx'); ready = true; if (!live()) return; songNow(); airNow(); outNow(); pack('fx-gumwood'); })();
-}
-function tick() { if (!live() || ac.state !== 'running') return; songNow(); if (song) { song.tick(); react(); if (st.heat && !st.asking) soon(); } if (ready) { airNow(); if (++ticks % 4 === 0) outNow(); } }
-function set(v) {
-wanted = v; if (v) return start(); if (!ac) return; to(out, 0, .03); drop(); if (song) song.stop(); song = null; warm = null; for (const l of [air, ...Object.values(over)]) if (l) l.stop(200); air = null; over = {};
-setTimeout(() => { if (ac && !wanted) ac.suspend().catch(() => {}); }, 250);
-}
-const hush = () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else if (wanted) ac.resume().catch(() => {}); };
-const TAPS = ['pointerup', 'touchend', 'click', 'keydown'];
-const wake = () => { if (wanted && (!ac || ac.state !== 'running')) start(); };
-if (here) { document.addEventListener('visibilitychange', hush); for (const e of TAPS) document.addEventListener(e, wake, true); }
-return {
-here, start, play, duck, set,
-song(id, turn = 0) { if (id === songId) return; songId = id; nth = turn; if (!st.home) Object.assign(st, calm); if (id !== 'night') st.home = false; rest = 0; songNow(); },
-radio(have, now1) { tunes = have; for (const k in bags) if (Array.isArray(bags[k])) bags[k] = []; if (now1 && live() && F && day(songId)) { first = now1; if (song) { drop(); song.stop(1); song = null; } rest = now() + 1.5; } },
-air(id, sky = null) { airId = id; outside = sky; if (live() && ready) { airNow(); outNow(); } },
-heat(h) { if (!h) Object.assign(st, calm, { asking: st.asking, home: st.home, place: st.place }); st.heat = h; if (h) { st.place = null; st.home = false; } react(); },
-streak(n) { if (n < 8) st.five = false; else if (st.streak < 8) st.five = true; set1('streak', n); },
-asking(q) { if (st.asking === q) return; st.asking = q; if (!song || !ac) return; if (q) { asked = now(); landed(); if (five) drop(); note('hush', asked, { hush: true }); song.hush(); } else { const at = song.next(now() + .05); song.mix(at, .08); note('back', at, { bar: (song.where(at + .001) || { bar: 0 }).bar }); } react(); },
-feel(low, near, last) { if (st.low === low && st.near === near && st.last === last) return; Object.assign(st, { low, near, last }); react(); },
-place(p) { set1('place', PLACES.includes(p) ? p : null); }, mood(m) { set1('mood', m); }, grown(n) { st.grown = n; }, end,
-volume(k, v) { vol[k] = v; if (!ac) return; if (k === 'music') to(songs, LEVEL.music * v, .03); else { to(sounds, LEVEL.fx * v, .03); to(airs, LEVEL.air * v, .03); } },
-close() { dead = true; clearInterval(timer); document.removeEventListener('visibilitychange', hush); for (const e of TAPS) document.removeEventListener(e, wake, true); if (ac) ac.close().catch(() => {}); ac = song = air = null; over = {}; for (const k in packs) delete packs[k]; },
-get doing() { return !wanted ? 'off' : !ac ? 'waiting' : ac.state !== 'running' ? 'held' : lost ? 'lost' : !packs.fx || !packs.fx.buf ? 'loading' : 'on'; },
-get state() { return { on: wanted, ctx: ac ? ac.state : null, song: songId, now: song && ac ? song.now : null, log, bytes: ac ? weigh() : 0, most, warm: warm && warm.id, air: air && air.n ? air.id : null, outside: Object.fromEntries(Object.values(over).filter(l => l.n && l.up).map(l => [l.id, l.up])), ...st, five: !!st.five, packs: Object.keys(packs).filter(p => packs[p].buf), voices: ac ? voices.filter(v => v.end > now()).map(v => v.name) : [], fix, node: out, ac }; },
+const { up, base } = require("sound/files.js");
+const KEPT = ['start', 'set', 'song', 'radio', 'air', 'heat', 'streak', 'asking', 'feel', 'place', 'mood', 'grown', 'volume'], MISSED = ['play', 'duck', 'end'], AGAIN = 15000;
+module.exports = function later({ get, ...how }) {
+const here = !!((window.DP_SOUND || up && base) && (window.AudioContext || window.webkitAudioContext) && window.fetch), told = new Map(); let real = null, closed = false, lost = false, wanted = how.on;
+const me = {
+here, close() { closed = true; told.clear(); if (real) real.close(); },
+get doing() { return real ? real.doing : !wanted ? 'off' : lost ? 'lost' : 'loading'; },
+get state() { return real ? real.state : { on: wanted, ctx: null, song: null, now: null, log: [], bytes: 0, air: null, outside: {}, packs: [], voices: [] }; },
 };
+for (const k of KEPT) me[k] = (...a) => { if (real) return real[k](...a); if (closed) return; if (k === 'set') wanted = a[0]; const key = k === 'volume' ? k + a[0] : k; told.delete(key); told.set(key, [k, a]); };
+for (const k of MISSED) me[k] = (...a) => { if (real) real[k](...a); };
+(function ask() {
+if (closed || !here) return;
+get().then(player => { if (closed) return; real = player(how); for (const [k, a] of told.values()) real[k](...a); told.clear(); }, () => { lost = true; setTimeout(ask, AGAIN); });
+})();
+return me;
 };
 });
 def("data/pictures.js", function(module, require){
@@ -3032,7 +2861,7 @@ module.exports = { make, usable, rushed };
 def("save.js", function(module, require){
 'use strict';
 const ROOMS = require("data/rooms.js"), STAFF = require("data/staff.js"), { GERMS } = require("data/germs.js");
-const KEY = 'boards-pocket-v1', V = 4, MOST = 31 * 1024, GAP = 20000;
+const KEY = 'boards-pocket-v1', V = 5, MOST = 31 * 1024, GAP = 20000;
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), num = x => Number.isFinite(x) ? x : 0, count = x => Math.max(0, Math.floor(num(x)));
 const size = x => { const t = JSON.stringify(x); return t.length + (t.match(/":|,/g) || []).length; };
 const text = x => JSON.stringify(x, (k, v) => isObj(v) ? sorted(v) : v);
@@ -3051,7 +2880,18 @@ const last = {}, put = {}; for (const [k, l] of Object.entries(isObj(s.last) ? s
 return { ...s, last, put };
 },
 3(s) { return { ...s, met: { germ: bits(Object.keys(GERMS).flatMap((id, i) => isObj(s.best) && (s.best['beat:' + id] || s.best['friend:' + id]) ? [i] : [])) } }; },
+4(s) { return s; },
 };
+const TIGHT = ['best', 'bought'];
+function packed(s) {
+const to = { ...s, tight: {} };
+for (const part of TIGHT) {
+const by = {}, left = {}; for (const [k, n] of Object.entries(s[part])) { const i = k.indexOf(':'), pre = i < 0 ? '' : k.slice(0, i); if (/\s/.test(k) || i === 0 || !Number.isFinite(n)) left[k] = n; else (by[pre] || (by[pre] = [])).push(k.slice(i + 1) + ' ' + n); }
+delete to[part]; if (Object.keys(left).length) to[part] = left; to.tight[part] = Object.fromEntries(Object.entries(by).map(([k, l]) => [k, l.join(' ')]));
+}
+return to;
+}
+const loose = (s, part) => Object.entries(isObj(s.tight) && isObj(s.tight[part]) ? s.tight[part] : {}).flatMap(([pre, l]) => typeof l !== 'string' ? [] : [...l.matchAll(/(\S*) (\S+)(?: |$)/g)].map(m => [pre ? pre + ':' + m[1] : m[1], Number(m[2])]));
 const bits = l => l.reduce((n, i) => n | 1n << BigInt(i), 0n).toString(16), hex = x => typeof x === 'string' && /^[\da-f]{1,64}$/.test(x) ? BigInt('0x' + x) : 0n, either = (a, b) => (hex(a) | hex(b)).toString(16), isIn = (x, i) => !!(hex(x) >> BigInt(i) & 1n);
 const spot = (v, at) => `${v || ''} ${Math.round(at).toString(36)}`, spotted = x => { const i = x.lastIndexOf(' '); return { at: parseInt(x.slice(i + 1), 36), v: x.slice(0, i) }; };
 const TALLY = ['back', 'sure', 'right', 'pets', 'maybe', 'well', 'jobs'], tallies = f => Object.fromEntries(TALLY.map(k => [k, f(k)]));
@@ -3061,8 +2901,8 @@ for (; v < V; v++) s = STEPS[v](s);
 const to = blank(); to.v = Math.max(V, v);
 for (const [k, n] of Object.entries(isObj(s.born) ? s.born : {})) to.born[k] = count(n);
 for (const [k, p] of Object.entries(isObj(s.purse) ? s.purse : {})) if (isObj(p)) to.purse[k] = { n: count(p.n), earned: Math.round(num(p.earned)), fights: count(p.fights), wins: count(p.wins), cases: count(p.cases), good: count(p.good), ...tallies(k => count(p[k])) };
-for (const [k, n] of Object.entries(isObj(s.bought) ? s.bought : {})) to.bought[k] = count(n);
-for (const [k, n] of Object.entries(isObj(s.best) ? s.best : {})) to.best[k] = Math.max(num(n), to.best[k] || 0);
+for (const [k, n] of [...Object.entries(isObj(s.bought) ? s.bought : {}), ...loose(s, 'bought')]) to.bought[k] = count(n);
+for (const [k, n] of [...Object.entries(isObj(s.best) ? s.best : {}), ...loose(s, 'best')]) to.best[k] = Math.max(num(n), to.best[k] || 0);
 for (const [k, l] of Object.entries(isObj(s.last) ? s.last : {})) if (isObj(l) && l.at > 0 && 'v' in l) to.last[k] = { at: num(l.at), v: l.v };
 for (const [k, x] of Object.entries(isObj(s.put) ? s.put : {})) if (typeof x === 'string' && / [\da-z]{1,9}$/.test(x)) to.put[k] = x;
 for (const [k, x] of Object.entries(isObj(s.met) ? s.met : {})) if (hex(x)) to.met[k] = either(x);
@@ -3130,13 +2970,13 @@ function sync(box, { ask, beacon, busy, who, now = Date.now, later = setTimeout,
 let n = null, sent = -1, at = -Infinity, timer = null, going = null, shut = false, gap = GAP;
 const ahead = () => box.data.v > V;
 function took(r) { const was = text(box.data); [r.save, ...(Array.isArray(r.joined) ? r.joined : [])].forEach(x => { const o = parse(x); if (o) box.take(o); }); n = r.n; if (text(box.data) !== was) onTake(); }
-const fits = () => size(box.data) <= MOST;
+const fits = () => size(packed(box.data)) <= MOST;
 async function go() {
 for (let i = 0; i < 4; i++) {
 if (n === null) { const r = await ask('get_game_save', { p_visitor: who() }); if (!r || !r.ok) return false; took(r); if (r.save && !(r.joined || []).length && text(parse(r.save)) === text(box.data)) { sent = box.rev; return true; } }
 if (sent === box.rev || unused(box.data)) return true;
 if (ahead() || !fits()) return false;
-const rev = box.rev, r = await ask('put_game_save', { p_visitor: who(), p_save: box.data, p_n: n }); at = now();
+const rev = box.rev, r = await ask('put_game_save', { p_visitor: who(), p_save: packed(box.data), p_n: n }); at = now();
 if (!r) { n = null; return false; }
 if (r.ok) { n = r.n; sent = rev; return true; }
 if (r.error !== 'behind') return false; took(r);
@@ -3151,11 +2991,11 @@ function flush() { if (going) return going; at = now(); return going = go().catc
 function back() { if (!shut && !going && !busy() && now() - at >= gap) { n = null; flush(); } }
 function leave() {
 if (n === null || sent === box.rev || going || busy() || ahead() || !fits()) return; at = now(); sent = box.rev;
-beacon('put_game_save', { p_visitor: who(), p_save: box.data, p_n: n }); n = null;
+beacon('put_game_save', { p_visitor: who(), p_save: packed(box.data), p_n: n }); n = null;
 }
 return { start: flush, soon, back, leave, close() { leave(); shut = true; if (timer) stop(timer); timer = null; } };
 }
-module.exports = { text, size, KEY, V, MOST, fresh, read, parse, merge, money, open, sync };
+module.exports = { text, size, packed, KEY, V, MOST, fresh, read, parse, merge, money, open, sync };
 });
 def("data/patients.js", function(module, require){
 'use strict';
@@ -3301,7 +3141,7 @@ try { fetch(c.supabaseUrl + '/rest/v1/rpc/' + fn, { method: 'POST', keepalive: b
 });
 def("main.js", function(module, require){
 'use strict';
-const world = require("world/index.js"), player = require("sound/player.js"), openPage = require("ui/page.js"), acting = require("act.js");
+const world = require("world/index.js"), player = require("sound/later.js"), openPage = require("ui/page.js"), acting = require("act.js");
 const days = require("day.js"), casesOf = require("learn/cases.js"), sheet = require("ui/question.js"), hands = require("ui/hand.js"), screens = require("ui/screens.js"), notes = require("learn/notes.js"), { day: byDay } = require("data/day-rooms.js"), NIGHT = require("data/night-rooms.js"), chatting = require("chat.js"), talking = require("rules/talk.js"), placed = require("rules/place.js"), { person } = require("data/people.js"), STAFF = require("data/staff.js"), looking = require("ui/around.js"), placing = require("ui/things.js"), { icon, apple } = require("ui/kit.js");
 const rules = require("rules/fight.js"), memory = require("rules/memory.js"), nights = require("rules/night.js"), queue = require("learn/queue.js"), bankOf = require("learn/bank.js"), saves = require("save.js"), tonight = require("rules/tonight.js"), finis = require("rules/finale.js"), friends = require("rules/friends.js"), server = require("server.js");
 const { heard, tint } = require("data/seasons.js");
@@ -3319,7 +3159,7 @@ const script = async (r = R) => { if (!PLACES[r]) await engine.loadScript(url(r 
 const tune = () => who1().tune || R, below = () => { sound.grown(save.far(TALE())); sound.air(tune()); sound.song(tune(), save.far(TURN())); };
 function radio(id) { if (!sets || !sound.here) return; const all = Object.keys(sets).filter(k => { const s = sets[k]; return [...s.things, s.paper, s.floor].every(t => save.goods[t[0]]); }).map(k => 'radio_' + k), now = id && all.find(k => !tunes.includes(k)); tunes = all; sound.radio(all, now); if (now) page.shout('A new tune on the radio!', 'gold'); }
 let sets = null, tunes = [];
-let bank = null, W = null, sound = player({ on: hears(), music: save.volume('music'), effects: save.volume('effects'), list: async () => { const r = await fetch(url('sound.json')); return r.ok ? r.json() : Promise.reject(new Error('sound.json')); } }), hand = null, scene = null, closed = false, phase = 'load', now = null;
+let bank = null, W = null, sound = player({ get: () => engine.loadScript(url('sound.js')).then(() => window.BoardsPocketSound), on: hears(), music: save.volume('music'), effects: save.volume('effects'), list: async () => { const r = await fetch(url('sound.json')); return r.ok ? r.json() : Promise.reject(new Error('sound.json')); } }), hand = null, scene = null, closed = false, phase = 'load', now = null;
 let n = null, S = null, Q = null, number = 0, cur = null, since = 0, missed = [], given = 0, e = null, planned = [], later = null, coached = save.fights > 0, pictures = true;
 let intro = null, hour0 = null;
 const setPhase = p => { if (intro && intro.at(p)) return; if (p !== phase && (phase === 'home' || QUIET.includes(phase))) page.hush(); phase = p; $('bagBtn').hidden = !n || !!e; page.phase(p); if (look) look.show(QUIET.includes(p) ? 1 : p === 'home' ? 2 : 0); };

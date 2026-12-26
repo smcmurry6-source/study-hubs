@@ -15,6 +15,7 @@ changes" in the change log (grep `DEPLOY_NOTES*.md`, the monthly archives includ
 
 | Date | Decision | Applies to | Source |
 |---|---|---|---|
+| 2026-12-26 | **Room is made in Deep Pocket before DP-19:** "Lets address the size issue in a new session. I only have 7% of my weekly limit though". The sound's player is its own script and the server's copy of the save is written closer; the limits stay as they were | boards (Deep Pocket) | the DP-18e session |
 | 2026-12-26 | **Deep Pocket's friendship scenes (DP-18e) are a go:** "Start e in a new session". All 70 are built, with the almanac's pages for people and letters, which finishes DP-18. When each scene comes is the agent's pick where FINALE.md leaves it open (one a day at most) | boards, `docs/boards/game/BUILD.md` | Chat, passed on to the DP-18e session |
 | 2026-12-26 | **The songs and sounds of Deep Pocket's ending (DP-18d) are a go:** "Go for d", when asked whether DP-18d or DP-18e should be next. They're built. DP-18e still waits for Sam's go | boards, `docs/boards/game/BUILD.md` | Chat |
 | 2026-12-26 | **The eight wordless pictures (DP-18c2) are a go:** "Start the next session when it merges", said in the DP-18c session, which had named DP-18c2 as next unless Sam would rather have DP-18d or DP-18e. They're built. That go covers nothing else: DP-18d and DP-18e still wait for Sam's go | boards, `docs/boards/game/BUILD.md` | Chat, passed on to the DP-18c2 session |

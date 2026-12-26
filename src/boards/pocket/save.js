@@ -30,11 +30,14 @@
                                                        have both ids. A save from before a start-over loses to the one after it
                                                        (whole, so there the order can matter when three have been apart)
      clinic  { rooms: { steri: 1 } }                   what a visitor sees. Worked out from what's owned
+   The server's copy is written closer, for it has a most (packed()): `best` and `bought` are left out, and their lines are in
+     tight   { best: { '': 'level 4', told: 'gumwood:1:after 20813 gumwood:1:before 1' }, bought: { d: 'crate:1 60' } }
+   by what each name starts with. Nothing else in the game sees that: parse() reads either, and what's on the device is as above.
    A new thing to keep goes in one of these. If the shape itself changes, raise V and add a step to STEPS and a real save of the
    old version to tools/ci/fixtures/game-saves/. */
 'use strict';
 const ROOMS = require('./data/rooms.js'), STAFF = require('./data/staff.js'), { GERMS } = require('./data/germs.js');
-const KEY = 'boards-pocket-v1', V = 4, MOST = 31 * 1024, GAP = 20000;
+const KEY = 'boards-pocket-v1', V = 5, MOST = 31 * 1024, GAP = 20000;
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), num = x => Number.isFinite(x) ? x : 0, count = x => Math.max(0, Math.floor(num(x)));
 /* how long a save is as the server writes it out, a space after each comma and colon: it takes none over 32 KB (put_game_save) */
 const size = x => { const t = JSON.stringify(x); return t.length + (t.match(/":|,/g) || []).length; };
@@ -60,7 +63,21 @@ const STEPS = {
   },
   // 3: nobody wrote down who was cured or what was carried (DP-10a). A tough germ or a boss that was beaten was cured
   3(s) { return { ...s, met: { germ: bits(Object.keys(GERMS).flatMap((id, i) => isObj(s.best) && (s.best['beat:' + id] || s.best['friend:' + id]) ? [i] : [])) } }; },
+  // 4: the server's copy had a line for everything in `best` and `bought` (before DP-19). On the device it's as it was
+  4(s) { return s; },
 };
+/* what goes to the server: the same save, with the lines of these two closer together */
+const TIGHT = ['best', 'bought'];
+function packed(s) {
+  const to = { ...s, tight: {} };
+  for (const part of TIGHT) {
+    const by = {}, left = {}; for (const [k, n] of Object.entries(s[part])) { const i = k.indexOf(':'), pre = i < 0 ? '' : k.slice(0, i); if (/\s/.test(k) || i === 0 || !Number.isFinite(n)) left[k] = n; else (by[pre] || (by[pre] = [])).push(k.slice(i + 1) + ' ' + n); }
+    delete to[part]; if (Object.keys(left).length) to[part] = left; to.tight[part] = Object.fromEntries(Object.entries(by).map(([k, l]) => [k, l.join(' ')]));
+  }
+  return to;
+}
+/* and its lines again: [name, number] */
+const loose = (s, part) => Object.entries(isObj(s.tight) && isObj(s.tight[part]) ? s.tight[part] : {}).flatMap(([pre, l]) => typeof l !== 'string' ? [] : [...l.matchAll(/(\S*) (\S+)(?: |$)/g)].map(m => [pre ? pre + ':' + m[1] : m[1], Number(m[2])]));
 /* a bit for each of these numbers, as hex; what's in either of two; and is this one in it */
 const bits = l => l.reduce((n, i) => n | 1n << BigInt(i), 0n).toString(16), hex = x => typeof x === 'string' && /^[\da-f]{1,64}$/.test(x) ? BigInt('0x' + x) : 0n, either = (a, b) => (hex(a) | hex(b)).toString(16), isIn = (x, i) => !!(hex(x) >> BigInt(i) & 1n);
 /* where a thing was put, as it's kept, and as it's used: { at, v } */
@@ -74,8 +91,8 @@ function parse(raw) {
   const to = blank(); to.v = Math.max(V, v);
   for (const [k, n] of Object.entries(isObj(s.born) ? s.born : {})) to.born[k] = count(n);
   for (const [k, p] of Object.entries(isObj(s.purse) ? s.purse : {})) if (isObj(p)) to.purse[k] = { n: count(p.n), earned: Math.round(num(p.earned)), fights: count(p.fights), wins: count(p.wins), cases: count(p.cases), good: count(p.good), ...tallies(k => count(p[k])) };
-  for (const [k, n] of Object.entries(isObj(s.bought) ? s.bought : {})) to.bought[k] = count(n);
-  for (const [k, n] of Object.entries(isObj(s.best) ? s.best : {})) to.best[k] = Math.max(num(n), to.best[k] || 0);
+  for (const [k, n] of [...Object.entries(isObj(s.bought) ? s.bought : {}), ...loose(s, 'bought')]) to.bought[k] = count(n);
+  for (const [k, n] of [...Object.entries(isObj(s.best) ? s.best : {}), ...loose(s, 'best')]) to.best[k] = Math.max(num(n), to.best[k] || 0);
   for (const [k, l] of Object.entries(isObj(s.last) ? s.last : {})) if (isObj(l) && l.at > 0 && 'v' in l) to.last[k] = { at: num(l.at), v: l.v };
   for (const [k, x] of Object.entries(isObj(s.put) ? s.put : {})) if (typeof x === 'string' && / [\da-z]{1,9}$/.test(x)) to.put[k] = x;
   for (const [k, x] of Object.entries(isObj(s.met) ? s.met : {})) if (hex(x)) to.met[k] = either(x);
@@ -171,13 +188,13 @@ function sync(box, { ask, beacon, busy, who, now = Date.now, later = setTimeout,
   let n = null, sent = -1, at = -Infinity, timer = null, going = null, shut = false, gap = GAP;      // gap: longer after each call that fails, up to 5 minutes
   const ahead = () => box.data.v > V;      // saved by a newer version of the game: this page mustn't write over what it can't read
   function took(r) { const was = text(box.data); [r.save, ...(Array.isArray(r.joined) ? r.joined : [])].forEach(x => { const o = parse(x); if (o) box.take(o); }); n = r.n; if (text(box.data) !== was) onTake(); }
-  const fits = () => size(box.data) <= MOST;
+  const fits = () => size(packed(box.data)) <= MOST;
   async function go() {
     for (let i = 0; i < 4; i++) {
       if (n === null) { const r = await ask('get_game_save', { p_visitor: who() }); if (!r || !r.ok) return false; took(r); if (r.save && !(r.joined || []).length && text(parse(r.save)) === text(box.data)) { sent = box.rev; return true; } }
       if (sent === box.rev || unused(box.data)) return true;      // nothing the server doesn't have
       if (ahead() || !fits()) return false;
-      const rev = box.rev, r = await ask('put_game_save', { p_visitor: who(), p_save: box.data, p_n: n }); at = now();
+      const rev = box.rev, r = await ask('put_game_save', { p_visitor: who(), p_save: packed(box.data), p_n: n }); at = now();
       if (!r) { n = null; return false; }                    // it may have been saved: read again before the next one
       if (r.ok) { n = r.n; sent = rev; return true; }
       if (r.error !== 'behind') return false; took(r);
@@ -196,8 +213,8 @@ function sync(box, { ask, beacon, busy, who, now = Date.now, later = setTimeout,
      row: the next one waits until a save has gone through the ordinary way */
   function leave() {
     if (n === null || sent === box.rev || going || busy() || ahead() || !fits()) return; at = now(); sent = box.rev;
-    beacon('put_game_save', { p_visitor: who(), p_save: box.data, p_n: n }); n = null;
+    beacon('put_game_save', { p_visitor: who(), p_save: packed(box.data), p_n: n }); n = null;
   }
   return { start: flush, soon, back, leave, close() { leave(); shut = true; if (timer) stop(timer); timer = null; } };
 }
-module.exports = { text, size, KEY, V, MOST, fresh, read, parse, merge, money, open, sync };
+module.exports = { text, size, packed, KEY, V, MOST, fresh, read, parse, merge, money, open, sync };
