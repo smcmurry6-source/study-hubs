@@ -34,8 +34,8 @@ module.exports = () => {
       const pane = o => [lerp(.06, 1, o), lerp(.06, .78, o), lerp(.16, .44, o)], [H, T] = [HOUSE, TOP]; box(H, T + 1, -30, 16, 24, pane(up), 1); if (up > .05) { for (const d of [-1, 1]) box(H + d * 10.5, T, -28, 3.6, 24, [lerp(.13, .82, up), lerp(.1, .42, up), lerp(.24, .36, up)], 1); E.fx(1, X(H), Y(T), 30, 34, 36, 0, 0, C.gold, .2 * up, true); light(H, T, 46, 104, .75 * up * flick(2), WARM, .1 * up); }
       [[H - 2, 162], [H - 2, 113]].forEach(([x, y], i) => { const o = clamp(stair - i, 0, 1); box(x, y, -30, 8, 8, pane(o), 1); if (o > .05) { E.fx(1, X(x), Y(y), 30, 18, 18, 0, 0, C.gold, .26 * o, true); light(x, y, 40, 56, .6 * o, WARM, .08 * o); } }); { const o = clamp(stair - 2, 0, 1); box(DOOR, 86, -30, 15, 9, pane(o), 1); if (o > .05) light(DOOR, 86, 40, 62, .6 * o, WARM, .08); }
       put('house', 0, H, 0, 0, { map: snow ? null : g }); if (snow) put('housesnow', 0, H, 0, 1);
-      if (his < 3) put('hdoor', his, DOOR, 0, -2); else { put('hdoor', 3, DOOR, 0, 4); }
-      if (his > 1) { box(DOOR, 38, -44, 16, 40, [.42, .22, .24], 1); for (let q = 0; q < 6; q++) { box(DOOR + 6, 8 + q * 9, -42 - q * .3, 10 - q, .8, [.66, .4, .3], 1); box(DOOR + 6, 4 + q * 9, -42.4 - q * .3, 10 - q, 3.4, [.3, .15, .2], 1); } light(DOOR + 8, 66, 30, 70, .3 * flick(3), WARM, .1); }
+      put('hdoor', his, DOOR, 0, his ? -3 : -2);
+      if (his > 1) { box(DOOR, 38, -44, 16, 40, [.42, .22, .24], 1); for (let q = 0; q < 6; q++) { box(DOOR + 6, 8 + q * 9, -42 - q * .3, 10 - q, .8, [.66, .4, .3], 1); box(DOOR + 6, 4 + q * 9, -42.4 - q * .3, 10 - q, 3.4, [.3, .15, .2], 1); } light(DOOR + 8, 66, 30, 70, .2 * flick(3), WARM, .1); }
       /* ours */
       box(PRAC - 41, 55, -40, 31, 24, [.9, .62, .38], 1); box(PRAC - 41, 44, -38, 31, 12, [.55, .32, .28], 1); box(PRAC - 28, 60, -37, 1, 10, [.5, .3, .2], 1); E.fx(1, X(PRAC - 41), Y(56), 30, 48, 34, 0, 0, C.gold, .16, true); light(PRAC - 41, 52, 52, 110, .62, WARM, .1); light(PRAC + 78, 64, 46, 64, .5 * flick(4), WARM, .3);
       put('prac', 0, PRAC, 0, 0, { map: snow ? null : g }); if (snow) put('pracsnow', 0, PRAC, 0, 1); put('pdoor', ours, OURS, 0, ours > 2 ? 4 : -2); if (ours > 1) { box(OURS, 38, -40, 16, 40, [.8, .5, .32], 1); light(OURS, 40, 24, 70, .5, WARM, .12); }
@@ -56,7 +56,7 @@ module.exports = () => {
     return { at, one, tim, glow, bit, mason, sits, tail, street, lobby, attic, chat };
   };
   const across = k => {
-    const { E, light, walks, idle, ease, NIGHT, INDOORS, put } = k, { at, one, tim, glow, bit, mason, sits, tail, street, lobby, chat } = stage(k);
+    const { E, light, shade, walks, idle, ease, NIGHT, INDOORS, put } = k, { at, one, tim, glow, bit, mason, sits, tail, street, lobby, chat } = stage(k);
     return {
       /* the practice, evening: 0 to 4 */
       desk(t, i) {
@@ -83,20 +83,23 @@ module.exports = () => {
       },
       /* and in it: 10 to 15 */
       door(t, i) {
-        const shut = i === 15 ? t > 2.6 ? 1 : t > 2.1 ? 2 : 3 : i === 13 && t > 1.2 ? 2 : i === 10 && t < .7 ? 1 : i === 10 && t < 2.6 ? 2 : 3; street({ up: 1, stair: 3, his: shut }); const him = (a, n) => { if (shut > 1) put('abe', at('abe', a, n), DOOR - 5 + (shut === 2 ? -3 : 0), 1, -18, { bias: .06 }); }, X0 = DOOR + 34;
-        if (i === 10) { him('down', t > 1.4 ? chat(t, 1.4, 2.8) : 0); if (t < 2.3) mason(DOOR - 36, DOOR + 6, .8, 2.3, t, t < 1.2 ? -4 : 1, t > 1.7 ? -8 : 30); } else if (i === 11) him(t < 1 ? 'up' : 'talk', t < 1 ? 0 : chat(t, 1, 2.4)); else if (i === 13) him('talk', chat(t)); else if (i === 14) him(t > 1.7 ? 'down' : 'stand', 0); else if (i === 15) him(t < .7 ? 'reach' : t < 1.4 ? 'read' : 'smell', 0); else him('stand', idle(t, 1));
-        bit(2, DOOR - 11, 4, 30); const hold = i === 14, given = i === 15 && t > .6; tim(hold || i === 15 && !given ? 'got' : i === 12 ? 'talk' : i === 10 ? 'hide' : 'up', 0, X0, 2, 40, true); if (hold || i === 15 && !given) bit(3, X0 - 20, 34 + (hold ? 4 * ease(0, .4, t) - 4 : 0), 58); glow(X0, 0, true); one('rosaside', i === 15 && t > 2.6 ? 'wry' : 'stand', i < 15 ? idle(t, 2) : 0, X0 + 36, -6, 48, true);
+        /* the door: 1 shut, 2 on its way (nobody's in it yet), 3 ajar, 4 open. It goes in, on the right, so he stands on the left of it, in front, and never in it */
+        const shut = i === 15 ? t > 2.75 ? 1 : t > 2.6 ? 2 : t > 2.3 ? 3 : 4 : i === 13 && t > 1.2 ? 3 : i === 10 && t < 1.15 ? t < .6 ? 1 : t < .75 ? 2 : 3 : 4; street({ up: 1, stair: 3, his: shut }); const him = (a, n) => { if (shut > 2) put('abe', at('abe', a, n), DOOR - 6, 1, -12, { bias: .02 }); }, X0 = DOOR + 34;
+        if (i === 10) { him('down', t > 1.4 ? chat(t, 1.4, 2.8) : 0); /* Mason: along the step, then in past his slippers, and round behind him */
+          if (t < 1.8) mason(DOOR - 38, DOOR + 5, .4, 1.8, t, lerp(-7, 0, ease(.4, 1.7, t)), 36); else if (t < 3.1) { const q = ease(1.8, 2.8, t) , b = ease(2.6, 3.1, t); put('catin', Math.floor(t * 11) % 8, DOOR + lerp(6, 7, q) - 13 * b, lerp(0, 4, q), lerp(30, -27, q), { sx: lerp(1, .88, q), sy: lerp(1, .88, q) }); if (q < .5) shade(DOOR + 6, 0, 28, 9); } }
+        else if (i === 11) him(t < 1 ? 'up' : 'talk', t < 1 ? 0 : chat(t, 1, 2.4)); else if (i === 13) him('talk', chat(t)); else if (i === 14) him(t > 1.7 ? 'down' : 'stand', 0); else if (i === 15) him(t < .9 ? 'reach' : t < 1.5 ? 'read' : 'smell', t > .5 && t < .9 ? 1 : 0); else him('stand', idle(t, 1));
+        bit(2, DOOR - 11, 4, 30); const hold = i === 14, given = i === 15 && t > .5; tim(hold || i === 15 && !given ? 'got' : i === 12 ? 'talk' : i === 10 ? 'hide' : 'up', 0, X0, 2, 40, true); if (hold || i === 15 && !given) bit(3, X0 - 20, 34 + (hold ? 4 * ease(0, .4, t) - 4 : 0), 58); glow(X0, 0, true, .4); one('rosaside', i === 15 && t > 2.6 ? 'wry' : 'stand', i < 15 ? idle(t, 2) : 0, X0 + 36, -6, 48, true);
         const up = i === 15 ? ease(2.8, 4.4, t) : 0; return { who: lerp(DOOR + 14, HOUSE + 6, up), cam: [lerp(DOOR + 18, HOUSE + 16, up), lerp(46, 136, up), lerp(i === 10 ? lerp(124, 112, ease(0, 2, t)) : 112, 270, up)], env: NIGHT };
       },
     };
   };
   const mail = k => {
-    const { w, E, V, X, Y, put, light, shade, box, walks, idle, ease, NIGHT, INDOORS, WARM, MOON } = k, { at, one, tim, bit, sits, tail, street, lobby, attic, chat } = stage(k), abe = i => put('abe', at('abe', 'sit', i), -19, 2, 14, { bias: .05 });
+    const { w, E, V, X, Y, put, light, shade, box, walks, idle, ease, NIGHT, INDOORS, WARM, MOON } = k, { at, one, tim, bit, sits, tail, street, lobby, attic, chat } = stage(k), abe = (a, i) => put('abe', at('abe', a, i), -19, 2, 14, { bias: .05 });
     return {
       /* late, with one lamp lit: 0, 1 and 6 */
       attic(t, i) {
-        attic(); if (i < 6) { abe(i ? chat(t, .4, 4.6) + 1 : 1); bit(3, -4, 24, 34, { rot: -.1 }); sits(i ? t > 4.4 ? 1 : 2 : tail(t), 5, 24, 38); }
-        else { abe(t > 3.6 ? 0 : 1); const turn = k.still ? 1 : t < 3.4 ? Math.cos(Math.PI * (ease(.5, 1.1, t) + ease(2.2, 2.8, t))) : 1; put('oldletter', 0, 1, 38, 44, { sx: .19 * (Math.abs(turn) < .08 ? .08 : turn), sy: .19 }); sits(tail(t), 14, -2, 46); }
+        /* Mason's in the same picture as the lap he's on. He turns the letter over, and there's nothing on the back; over again, and it's from the top */
+        attic(); if (i < 6) abe('lap', i ? chat(t, .4, 4.6) ? 3 : 1 : !k.still && t % 1.9 > 1.5 ? 2 : 0); else { const edge = !k.still && [1, 2.7].some(s => t > s && t < s + .16); abe('sit', edge ? 1 : !k.still && t > 1.16 && t < 2.7 ? 2 : 0); }
         if (i === 0) { const f = 1 + (k.still ? 0 : .3 * Math.sin(w.time * 13) * Math.sin(w.time * 7)); E.fx(1, X(-92.6), Y(40), 40, 12, 9, 0, 0, C.gold, .5 * f, true); }
         const to = i === 1 ? ease(1, 3.4, t) : 0, near = i === 0 ? ease(.6, 3.6, t) : 1; return { who: i === 1 ? lerp(-14, 62, to) : i ? -2 : lerp(-84, -16, near), cam: i === 1 ? [lerp(-10, 44, to), lerp(50, 66, to), lerp(124, 118, to)] : i ? [2, 46, lerp(118, 104, ease(0, 3, t))] : [lerp(-70, -12, near), 50, lerp(112, 126, near)], env: { ...INDOORS, amb: [.15, .08, 0, 0] } };
       },
@@ -108,7 +111,7 @@ module.exports = () => {
       },
       /* the next evening, and it's a narrow street: 7 */
       street(t) {
-        const stop = 2.1, a = walks(DOOR, -36, .7, stop, t), b = walks(-36, OURS - 30, stop + .8, 5.5, t), x = a.x + b.x + 36, on = a.on || b.on; street({ up: 1, his: t < .8 ? 3 : 0, ours: 0, peep: q => k.still ? .8 : clamp(1 - Math.abs(q - x - 20) / 90, 0, 1) });
+        const stop = 2.1, a = walks(DOOR, -36, .7, stop, t), b = walks(-36, OURS - 30, stop + .8, 5.5, t), x = a.x + b.x + 36, on = a.on || b.on; street({ up: 1, his: t < .8 ? 4 : 0, ours: 0, peep: q => k.still ? .8 : clamp(1 - Math.abs(q - x - 20) / 90, 0, 1) });
         one('coat', on ? 'walk' : t > stop && t < stop + .8 ? 'stop' : 'stand', on ? (a.on ? a.f : b.f) : 0, x, t < .7 ? 2 : lerp(2, -8, ease(.7, 1, t)), 48); light(x + 6, 40, 90, 80, .4, WARM, .02);
         return { who: x + 10, cam: [x + 16, 76, 196], env: NIGHT };
       },
@@ -147,12 +150,12 @@ module.exports = () => {
       see('step', 4200, 'Timmy knocks. The knocker comes off in his mitten. Upstairs, the light goes out.', { still: 3.6, fx: [[.2, 'lock'], [.6, 'lock'], [1, 'lock'], [1.5, 'crunch'], [2.5, 'light']] }),
       say('step', 'Rosa', 'Give it a minute.', 'Timmy holds the knocker behind his back.', { still: 1 }),
       see('step', 5200, 'Nothing. The sea. Then the light comes on again, and there are feet on the stairs, a lot of stairs.', { still: 5, fx: [[1.7, 'light'], ...[2.4, 2.8, 3.2, 3.6, 4, 4.4, 4.8].map(s => [s, 'step'])] }),
-      say('door', 'Dr. Linwood', 'There you are, Floss.', 'The door opens as wide as a cat. An old man in a cardigan is looking at the floor, because that’s where his visitors are. Mason walks in as if it were any other evening.', { ms: 3400, still: 1.6, fx: [[.6, 'door'], [1.6, 'cat']] }),
+      say('door', 'Dr. Linwood', 'There you are, Floss.', 'The door opens as wide as a cat. An old man in a cardigan is looking at the floor, because that’s where his visitors are. Mason walks in as if it were any other evening.', { ms: 3400, still: 1.6, fx: [[.6, 'door'], [1.9, 'cat']] }),
       say('door', 'Dr. Linwood', 'Oh. That’s my lamp.', 'He looks up, and sees the rest of them.'),
       say('door', 'Timmy', 'It was on the hook.'),
       say('door', 'Dr. Linwood', 'I don’t see patients.', 'He says it kindly. The door has started to close.', { fx: [[1.2, 'door']] }),
       say('door', 'Timmy', 'No. This came for you.', 'Timmy holds the envelope up as high as he can.'),
-      see('door', 5000, 'Dr. Linwood takes it. He doesn’t read the front. He smells it. Then the door closes, very gently, and the light at the top of the house stays on.', { still: 4.8, fx: [[.6, 'page'], [2.5, 'door']] }),
+      see('door', 5000, 'Dr. Linwood takes it. He doesn’t read the front. He smells it. Then the door closes, very gently, and the light at the top of the house stays on.', { still: 4.8, fx: [[.6, 'page'], [2.6, 'door']] }),
     ],
   }, {
     id: 'home2', song: 'story', heard: { attic: 'sad', letter: 'sad', street: 'uneasy', door: 'funny', desk: null }, air: { attic: null, letter: null, street: null, door: null, desk: 'practice' }, turns: { attic: ON, letter: ON, street: ON, door: ON, desk: ON }, wide: { attic: 232, letter: 232, desk: 236 }, sets: mail,
@@ -163,7 +166,7 @@ module.exports = () => {
       say('letter', 'Maggie', 'It was one tooth. You looked after all the others.'),
       say('letter', 'Maggie', 'Come and see me. I kept your seat, by the oven.'),
       say('letter', 'Maggie', 'You’ll be thin by now. Eat something.'),
-      see('attic', 4800, 'He turns it over. There’s nothing on the back. He turns it over again, and starts from the top.', { still: 4.4, fx: [[.7, 'page'], [2.4, 'page']] }),
+      see('attic', 4800, 'He turns it over. There’s nothing on the back. He turns it over again, and starts from the top.', { still: 4.4, fx: [[1, 'page'], [2.7, 'page']] }),
       see('street', 5600, 'The next evening. Dr. Linwood is on his own front step in a tie, and a coat buttoned up wrong. It’s a narrow street. It takes him a while. Every curtain on it moves, and nobody comes out.', { still: 2.5, fx: [[.7, 'door'], ...[1, 1.5, 2, 3.1, 3.6, 4.1, 4.6, 5.1].map(s => [s, 'step'])] }),
       say('door', 'Dr. Linwood', 'It always did that.', 'He reaches for the practice’s front door, and the handle comes off in his hand.', { fx: [[1, 'crunch']] }),
       see('desk', 3400, 'The front desk. A matchbox is standing open on it, under the lamp. The door swings in, and the matchbox slides shut, from the inside.', { still: 3, fx: [[1.2, 'door'], [2.1, 'lock']] }),

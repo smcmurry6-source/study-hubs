@@ -6,14 +6,23 @@ float bk(vec3 p,float s){return (mod(p.y,5.)<1.||mod(p.x+p.z+floor(p.y/5.)*4.5,9
 float grain(vec2 u){return .09*sin(u.y*1.4+2.*sin(u.x*.13+h11(floor(u.y/9.))*6.));}
 float frame(vec3 p,vec2 r,float w,float d){return max(rbox(p,vec3(r+w,d),.8),-box(p,vec3(r,99.)));}
 void toothy(vec3 p,float s,float m,float b){p/=s;float t=min(length((p.xy-vec2(0,2.4))/vec2(7.,5.)),min(length((p.xy-vec2(3.3,-3.4))/vec2(2.4,5.)),length((p.xy+vec2(3.3,3.4))/vec2(2.4,5.))));A(max((t-1.)*2.4,abs(p.z)-1.)*.7*s,m,b);}
-void envelope(vec3 p){A(rbox(p,vec3(7.4,5.2,.9),.4),PAPER,.06+(abs(p.y-abs(p.x)*.62+1.)<.6?-.3:0.));A(sph(p-vec3(0,-.6,.6),1.6),CORAL,.1);}
+void envelope(vec3 p){A(rbox(p,vec3(7.4,5.2,.9),.4),PAPER,-.16+(abs(p.y-abs(p.x)*.62+1.)<.6?-.5:0.));A(sph(p-vec3(0,-.6,.6),1.6),CORAL,.1);}
 void bowl(vec3 p,float lid){A(max(max(ell(p-vec3(0,7,0),vec3(8.6,7.4,8.6)),p.y-6.6),-ell(p-vec3(0,7.6,0),vec3(7.2,6.4,7.2))),CLOTH2,.08+(abs(p.y-4.6)<.8?.4:0.));A(cylY(p-vec3(0,.7,0),4.,.8),CLOTH2,-.1);if(lid>.5){A(max(ell(p-vec3(0,6.4,0),vec3(9.,3.6,9.)),6.2-p.y),CREAM,.1);A(sph(p-vec3(0,10.4,0),1.5),CREAM,.2);}}
 void trilby(vec3 p){A(ell(p,vec3(13.,1.7,12.)),WOOD,-.1);A(max(ell(p-vec3(0,3.6,0),vec3(8.,7.4,7.4)),-p.y),WOOD,.04-(length((p.xy-vec2(0,11.))/vec2(3.,2.4))<1.?.3:0.));A(max(ell(p-vec3(0,3.6,0),vec3(8.6,7.8,8.)),abs(p.y-2.2)-1.3),INK,.1);}
 void matchbox(vec3 p,float open){A(rbox(p-vec3(0,4,0),vec3(13,4.,7.),.5),CORAL,abs(p.y-4.)<2.6&&abs(p.z)>6.?-.2:.05);A(max(rbox(p-vec3(0,4,0),vec3(9.,4.3,6.),.4),4.-p.y),CREAM,.05);toothy((p-vec3(0,8.2,0)).xzy*vec3(1,-1,1),.42,TEAL,0.);A(max(rbox(p-vec3(-open*11.,4,0),vec3(12.6,3.,6.2),.4),-box(p-vec3(-open*11.,6,0),vec3(11.4,3.,5.2))),PAPER,-.04);}
 
 #ifdef FOLK
 /* WHO: 0 Dr. Linwood in his cardigan, 1 in a tie and a coat done up wrong, 2 Rosa on her way home, 3 Maggie
-   P: 0..2 right hand, 3..5 left hand, 6 mouth, 7 brows (-1 worried, 1 glad), 8 eyes shut, 9 lean, 10 nod, 11 stride, 12 and 13 how high each foot is, 14 what's held (1 the envelope, 2 the knocker's bowl, 3 the handle and his hat, 4 a bread knife), 15 seated */
+   P: 0..2 right hand, 3..5 left hand, 6 mouth, 7 brows (-1 worried, 1 glad), 8 eyes shut, 9 lean, 10 nod, 11 stride, 12 and 13 how high each foot is, 14 what's held (1 the envelope, 2 the knocker's bowl, 3 the handle and his hat, 4 a bread knife, 5 her letter in both hands, 6 the back of it, 7 the letter edge on), 15 seated, 16 the cat in his lap (1 looking about, 2 asleep, 3 with a tail that has opinions) */
+/* the letter, held: what's written is on the side we see, however he's holding it, or nobody'd know what it was */
+void letter(vec3 p,float back){A(rbox(p,vec3(9.6,8.,.5),.3),PAPER,.02+(abs(p.y)<.5||abs(p.x-.4)<.5?-.16:0.)+(max(abs(p.x)-8.6,abs(p.y)-7.)>0.?.2:0.));if(back<.5)for(float i=0.;i<4.;i++){float y=5.4-i*3.;if(p.z>0.)A(max(max(abs(p.y-y)-.55,abs(p.x+.6+i*.3)-(i==3.?4.:6.6)),max(abs(p.z-.5)-.5,.4-abs(mod(p.x+i*1.7,4.2)-2.1))),INK,.0);}}
+/* Mason, all the way on: curled up across both knees, with the envelope under him */
+void lapcat(vec3 p,float c){float br=0.;vec3 q=p-vec3(-1.,30.4,9.);A(smin(ell(q,vec3(11.,6.4,7.6)),ell(q-vec3(-5.4,.6,-.4),vec3(6.8,6.6,7.)),3.),CATF,.05+(mod(q.x+q.y*.35+30.,5.4)<1.6&&q.y>-1.?-.24:0.));
+  A(ell(q-vec3(7.,-3.2,5.6),vec3(4.6,2.2,2.6)),WHITE,.05);A(cap(q,vec3(-10.,-2.6,3.),vec3(-3.,-4.4,7.6),2.1),CATF,mod(q.x+30.,4.)<1.4?-.2:.06);if(c<2.5)A(cap(q,vec3(-3.,-4.4,7.6),vec3(1.4,-4.4,8.),2.1),WHITE,.05);else A(cap(q,vec3(-3.,-4.4,7.6),vec3(-1.4,-.4,9.6),2.1),WHITE,.05);
+  vec3 h=q-(c>1.5&&c<2.5?vec3(9.,.6,5.):vec3(9.6,5.,4.));if(c>1.5&&c<2.5)h.xy=rot(-.35)*h.xy;h.xz=rot(-.15)*h.xz;A(ell(h,vec3(6.8,6.,6.)),CATF,.1+(abs(abs(h.x)-2.)<.6&&h.y>2.6?-.25:0.));
+  for(float s=-1.;s<2.;s+=2.){A(cone(h,vec3(s*4.,4.,0),vec3(s*5.4,9.8,-.4),2.7,.7),CATF);A(cone(h,vec3(s*4.2,4.6,1.4),vec3(s*5.2,8.2,1.),1.4,.4),PINK);vec3 e=h-vec3(s*2.8,.6,5.2);if(c>1.5&&c<2.5)A(cap(e,vec3(-1.3,0,.4),vec3(1.3,0,.4),.5),INK);else{A(ell(e,vec3(1.6,1.8,1.1)),LEAF,.35,.35);A(ell(e-vec3(0,0,.5),vec3(.6,1.4,1.)),INK);}for(float j=0.;j<2.;j++)A(cap(h,vec3(s*3.2,-1.8-j*1.,5.4),vec3(s*8.6,-1.2-j*2.4,4.6),.32),WHITE);}
+  A(ell(h-vec3(0,-2.5,4.6),vec3(2.9,2.1,2.3)),WHITE,.1);A(sph(h-vec3(0,-1.3,6.9),.8),PINK,.1);
+  if(P[14]<4.5){vec3 e=p-vec3(5.,23.4,17.6);e.yz=rot(.35)*e.yz;e.xy=rot(.12)*e.xy;envelope(e);}}
 void head(vec3 h){
   float w=float(WHO),sk=w<1.5?46.:w<2.5?54.:46.;h.yz=rot(P[10])*h.yz;
   if(w<1.5)A(smin(ell(h-vec3(0,1.,0),vec3(9.,10.6,9.4)),ell(h-vec3(0,-6.6,1.6),vec3(6.4,6.,7.)),4.),sk,.1);else A(smin(ell(h,vec3(9.8,10.2,9.6)),ell(h-vec3(0,-5.4,1.6),vec3(7.8,5.6,7.4)),4.),sk,.08);
@@ -54,7 +63,9 @@ void model(vec3 p){
   if(w>2.5)for(float s=-1.;s<2.;s+=2.){vec3 h0=s>0.?hr:hl;A(sph(b-h0,3.7),WHITE,-.06);A(cone(b,vec3(s*7.6,42.4,.6),vec3(s*10.,37,-.4),4.6,4.4),BRICK,.05);}
   float k=P[14];if(k>.5&&k<1.5){vec3 e=b-hr-vec3(3.,2.6,3.4);e.xz=rot(-.35)*e.xz;envelope(e);}if(k>1.5&&k<2.5)bowl(b-hr-vec3(2.,-2.,4.),1.);
   if(k>2.5&&k<3.5){vec3 e=b-hr-vec3(1.6,2.4,3.6);A(cylZ(e,1.9,2.6),BRASS,.1);A(cap(e,vec3(0,0,1.6),vec3(7.,-.8,1.6),1.35),BRASS,.25);vec3 t=b-hl-vec3(-1.,-2.,5.);t.yz=rot(-1.)*t.yz;trilby(t);}
-  if(k>3.5){A(cap(b,hr+vec3(1,0,3),hr+vec3(5,2,4),1.4),WOODD);A(rbox(b-hr-vec3(12.,4.4,4.4),vec3(7.,1.8,.4),.3),STEEL,.2);}
+  if(k>4.5){vec3 e=b-mix(hr,hl,.5)-vec3(0,2.4,2.6);e.yz=rot(.12)*e.yz;if(k>6.5)e.xz=rot(1.35)*e.xz;letter(e,k>5.5?1.:0.);for(float s=-1.;s<2.;s+=2.)A(ell(b-(s>0.?hr:hl)-vec3(-s*.6,.6,4.2),vec3(2.4,1.7,1.3)),sk,.12);}
+  if(sit>.5&&P[16]>.5)lapcat(p,P[16]);
+  if(k>3.5&&k<4.5){A(cap(b,hr+vec3(1,0,3),hr+vec3(5,2,4),1.4),WOODD);A(rbox(b-hr-vec3(12.,4.4,4.4),vec3(7.,1.8,.4),.3),STEEL,.2);}
   A(cone(b,vec3(0,44,0),vec3(0,50,1),4.4,4.),sk,-.12);head(b-vec3(0,w<1.5?57.5:w<2.5?57.:55.,w<1.5?3.:2.));
 }
 #endif
@@ -68,10 +79,10 @@ void model(vec3 p){
 }
 #endif
 #ifdef WALKS
-/* the cat, going somewhere: tail straight up. P[0]: where in the step */
+/* the cat, going somewhere: tail straight up. P[0]: where in the step; P[1]: 1 looking where he's going, for seeing him from behind */
 void model(vec3 p){float t=P[0],bob=.5*abs(sin(t));vec3 q=p-vec3(0,bob,0);float b=smin(ell(q-vec3(-6,12.4,0),vec3(8.4,6.8,6.2)),ell(q-vec3(5,12.8,0),vec3(8.,6.2,5.8)),4.);A(b,CATF,.05+(mod(q.x+q.y*.3+30.,6.)<1.8&&q.y>11.?-.22:0.));A(ell(q-vec3(4.,8.8,0),vec3(8.,3.4,4.6)),WHITE,-.02);
   for(float i=0.;i<4.;i++){float fr=i<2.?1.:-1.,s=mod(i,2.)*2.-1.,ph=t+(fr*s>0.?0.:PI)+(fr<0.?.5:0.);vec3 a=vec3(fr*8.-1.,10,s*3.4),f=vec3(fr*8.-1.+4.6*sin(ph),1.6+max(0.,cos(ph))*2.4,s*3.4);A(cone(q,a,f,2.9,1.9),CATF,s>0.?.05:-.12);A(ell(p-f-vec3(.8,-.2,0),vec3(2.6,1.5,2.)),WHITE,s>0.?.05:-.12);}
-  vec3 h=q-vec3(14,20.5,1);h.xz=rot(.5)*h.xz;A(ell(h,vec3(8.,7.2,7.2)),CATF,.08+(abs(abs(h.x)-2.4)<.7&&h.y>3.?-.25:0.));for(float s=-1.;s<2.;s+=2.){A(cone(h,vec3(s*4.8,5,0),vec3(s*6.6,12.,-.4),3.1,.8),CATF);A(cone(h,vec3(s*5.,5.6,1.6),vec3(s*6.4,10.2,1.2),1.7,.5),PINK);vec3 e=h-vec3(s*3.4,.8,6.2);A(ell(e,vec3(1.8,2.1,1.2)),LEAF,.35,.35);A(ell(e-vec3(0,0,.6),vec3(.7,1.7,1.)),INK);for(float j=0.;j<2.;j++)A(cap(h,vec3(s*4.,-2.-j*1.2,6.2),vec3(s*11.,-1.-j*3.,5.),.35),WHITE);}A(ell(h-vec3(0,-3.,5.6),vec3(3.4,2.5,2.6)),WHITE,.1);A(sph(h-vec3(0,-1.6,8.2),.9),PINK,.1);
+  vec3 h=q-vec3(14,20.5,1);h.xz=rot(P[1]>.5?-1.5:.5)*h.xz;A(ell(h,vec3(8.,7.2,7.2)),CATF,.08+(abs(abs(h.x)-2.4)<.7&&h.y>3.?-.25:0.));for(float s=-1.;s<2.;s+=2.){A(cone(h,vec3(s*4.8,5,0),vec3(s*6.6,12.,-.4),3.1,.8),CATF);A(cone(h,vec3(s*5.,5.6,1.6),vec3(s*6.4,10.2,1.2),1.7,.5),PINK);vec3 e=h-vec3(s*3.4,.8,6.2);A(ell(e,vec3(1.8,2.1,1.2)),LEAF,.35,.35);A(ell(e-vec3(0,0,.6),vec3(.7,1.7,1.)),INK);for(float j=0.;j<2.;j++)A(cap(h,vec3(s*4.,-2.-j*1.2,6.2),vec3(s*11.,-1.-j*3.,5.),.35),WHITE);}A(ell(h-vec3(0,-3.,5.6),vec3(3.4,2.5,2.6)),WHITE,.1);A(sph(h-vec3(0,-1.6,8.2),.9),PINK,.1);
   float s=.9*sin(t*.5);vec3 a=vec3(-13,15,0),c=a+vec3(-3.4,8,0),d=c+vec3(.6+s,10,0),e=d+vec3(2.6+s,4.6,0);A(min(cap(q,a,c,2.3),cap(q,c,d,2.1)),CATF,mod(q.y,6.)<1.8?-.2:.04);A(cap(q,d,e,2.2),WHITE,.05);}
 #endif
 #ifdef HOUSE
