@@ -12,7 +12,7 @@ module.exports = function notice(g) {
   /* on: 1 down in the region, 2 in the practice */
   function show(on) {
     up = on; box.hidden = !on; if (!on) return; const L = g.words(), t = g.facts(), wrap = on === 1 && WRAPS[g.region()]; if (!L) { list = []; return; }
-    const here = L.notice[on === 1 ? g.region() : 'practice'].filter(o => T.fits(o.needs, t)); list = here.map(o => one(o, says)); if (on === 2) list.forEach(o => { o.b.style.pointerEvents = 'none'; }); if (wrap && T.fits(wrap.needs, t) && !save.has('wrap:' + g.region())) list.unshift(one({ id: 'wrap', ...wrap }, found));
+    const here = (L.notice[on === 1 ? g.region() : 'practice'] || []).filter(o => T.fits(o.needs, t)); list = here.map(o => one(o, says)); if (on === 2) list.forEach(o => { o.b.style.pointerEvents = 'none'; }); if (wrap && T.fits(wrap.needs, t) && !save.has('wrap:' + g.region())) list.unshift(one({ id: 'wrap', ...wrap }, found));
     const at = document.activeElement, had = box.contains(at) && at.dataset.hot; box.replaceChildren(...list.map(o => o.b)); place(); const same = had && list.find(o => o.id === had); if (same) same.b.focus({ preventScroll: true });
   }
   /* they stay over what they're about while the camera moves, and are gone while it's off the picture or under a sheet, the buttons or somebody standing there, or (on a small screen) when the one before is right there: the wrapper is first */

@@ -27,7 +27,7 @@ const each = (p, key, f) => p.querySelectorAll(`[data-${key}]`).forEach(b => { b
 function tonight(page, save, t, { pack, onPlace, onTap, onGo, onBack, onRead, ask }) {
   let two = 0; const first = t.night === 1, mood = !t.pair && t.mood && MOODS[t.mood], helps = [...save.rooms.filter(r => NIGHT[r]).map(r => ROOMS[r].text[save.levels[r] - 1]), ...save.staff.map(id => `${STAFF[id].name}: ${STAFF[id].text}`)];
   const p = page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-h">The first night</h1>' + lead('A patient came in with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.')
-    : `<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story ? t.what : `Patient ${save.level} needs you in ${t.where}.`} ${t.nights[t.story - 1] || t.again}`)}
+    : `<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story || t.last ? t.what : `Patient ${save.level} needs you in ${t.where}.`} ${t.nights[t.story - 1] || t.again}`)}
     ${t.places.length > 1 ? `<div class="dp-sets" role="group" aria-label="Where tonight">${t.places.map(r => `<button type="button" id="dp-at-${r.id}" data-at="${r.id}" aria-pressed="${r.id === t.at}">${r.name}</button>`).join('')}</div>` : ''}
     ${t.solace ? '<p class="dp-box">Last night was rough. Someone left Timmy a charm.</p>' : ''}
     ${t.back ? '<p class="dp-box">Good to see you. Somebody swept the paths and left Timmy a charm, and it’s a quiet one tonight.</p>' : ''}
@@ -44,7 +44,7 @@ function tonight(page, save, t, { pack, onPlace, onTap, onGo, onBack, onRead, as
 /* a night was left in the middle */
 function resume(page, night, number, given, { onCarry, onEnd, onBack, ask }) {
   const s = night.fight, on = s && s.foes.filter(f => !f.down).map(f => esc(f.name)), left = night.path.stops.length - 1 - night.at;
-  const where = s ? `Turn ${s.turn} against ${on.length > 1 ? on.slice(0, -1).join(', ') + ' and ' + on.at(-1) : on[0]}.` : night.at < 0 ? 'At the top of the path.' : left ? `${count(left, 'stop')} from the end of the path.` : 'At the end of the path.';
+  const where = s ? `Turn ${s.turn} against ${on.length > 1 ? on.slice(0, -1).join(', ') + ' and ' + on.at(-1) : on[0]}.` : night.region === 'finale' ? 'Halfway, by a fire.' : night.at < 0 ? 'At the top of the path.' : left ? `${count(left, 'stop')} from the end of the path.` : 'At the end of the path.';
   page.sheet(`<div class="dp-body"><h2>Timmy is right where you left him</h2>${lead(`Night ${number}. ${where} He has ${s ? s.hp : night.hp} of ${s ? s.max : night.max} health.${given ? ` You’ve earned $${given} so far.` : ''}`)}</div>
     ${foot(start('carry', 'Carry on', ask), plain('toPrac', 'Look around the practice'), plain('give', 'End this night'))}`, 'Welcome back');
   page.$('toPrac').onclick = onBack;
@@ -79,13 +79,6 @@ function map(page, n, { text, art, sky, onGo, onPolish, onTrim, onStalls }) {
   }
   each(p, 'stop', v => show(...v.split(':').map(Number))); page.$('goThere').onclick = () => pickAt !== null && onGo(pickAt); show(next, ways[0]);
   return { step(d) { const at = Math.max(0, all.indexOf(pickAt)); const k = all[(at + d + all.length) % all.length]; show(next, k); p.querySelector(`[data-stop="${next}:${k}"]`).focus({ preventScroll: true }); } };
-}
-
-/* the Night Fair's stalls (rules/night.js bet): the odds are what's drawn, because they're true */
-const STALL = [['Two cups and a pea', '1 in 2'], ['The six horses', '1 in 6'], ['Four curtains, three bears', '3 in 4']];
-function stalls(page, n, { onBet, onBack }) {
-  const p = page.sheet(`<div class="dp-body"><h2>The stalls</h2>${lead(`One bet a stop, if you want it. You have $${nights.money(n)}.`)}${list(nights.STALLS.map((b, k) => `<button type="button" class="dp-big" data-bet="${k}" ${nights.money(n) < b.stake ? 'disabled' : ''}><div class="dp-odds">${STALL[k][1]}</div><div><b>${STALL[k][0]}</b><span>Win and it pays $${b.pays}. Lose and it keeps the $${b.stake}.</span></div>${price(b.stake)}</button>`))}</div>${foot(plain('noBet', 'Back to the path'))}`, 'The stalls');
-  each(p, 'bet', k => onBet(+k)); page.$('noBet').onclick = onBack;
 }
 
 /* ---------- what you pick up ---------- */
@@ -181,4 +174,4 @@ function waiting(page, people, { onCall, onCarry, onMore, onBack, onPaper }) {
   const p = page.sheet(`<div class="dp-body">${on ? `<h2>In the chair</h2>${list([someone({ at: 'data-carry', g: on, text: on.text, cls: 'dp-built' })])}` : ''}${on && !wait.length ? '' : `<h2>In the waiting room</h2>${sofa}`}<div class="dp-foot dp-inline">${plain('paper', 'Read The Harbor Molar')}</div></div>${foot(plain('toPrac', 'Back to the practice'))}`, 'The waiting room');
   each(p, 'call', onCall); if (on) p.querySelector('[data-carry]').onclick = onCarry; if (page.$('another')) page.$('another').onclick = onMore; page.$('paper').onclick = onPaper; page.$('toPrac').onclick = onBack;
 }
-module.exports = { tonight, resume, talk, map, stalls, pick, charm, choose, camp, peddler, encounter, pay, bag, about, waiting, foot, plain, lesson, twice, each };
+module.exports = { tonight, resume, talk, map, pick, charm, choose, camp, peddler, encounter, pay, bag, about, waiting, foot, plain, lesson, twice, each, lead, list, price };

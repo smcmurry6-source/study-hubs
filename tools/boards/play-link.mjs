@@ -1,7 +1,7 @@
 // Sam's private play link (docs/boards/game/README.md): a sealed copy of the boards hub that opens on Deep Pocket, for publishing as
 // that artifact's files. Nothing in it can reach the class's data: both database addresses are taken out of every script,
 // and the page answers any outside request itself with nothing. Answers and the practice stay in the browser it's opened in.
-// It has one thing the site doesn't: a Season button at the practice (play-switch.js), for any season, hour and weather.
+// It has one thing the site doesn't: a button at the practice (play-switch.js), for any season, hour and weather, and to jump to the end of the story on a copy of the practice.
 // Its sound is beside its files, since the page can't reach the audio site: tools/pocket/music/render.py makes it first.
 //   node tools/boards/play-link.mjs <empty dir>
 import fs from 'node:fs'; import { createHash } from 'node:crypto'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
@@ -40,7 +40,7 @@ const seal = `<script>
 `;
 const page = fs.readFileSync(path.join(root, 'hubs/boards/index.html'), 'utf8').replace(/<link rel="(icon|apple-touch-icon|manifest)".*\n/g, '').replace(/<meta (property="og|name="twitter).*\n/g, '').replaceAll('../../about/', '#home').replaceAll('../../', './')
   .replace('<title>Boards Hub</title>', '<title>Deep Pocket</title>\n<meta name="claude:search" content="Deep Pocket, a cozy pixel-art game inside a study hub for dental boards. Answer a board-style question each turn, play dental instruments to clear a grumpy green germ out of a gum pocket, and spend the pay on rooms for a small dental practice that follows the real seasons. Notes and a question bank sit around it.">').replace('<script>', seal + '<script>');
-put('index.html', page.replace('</body>', '<script src="./switch.js"></script>\n</body>')); put('switch.js', fs.readFileSync(path.join(root, 'tools/boards/play-switch.js')));
+put('index.html', page.replace(seal, seal + '<script src="./switch.js"></script>\n')); put('switch.js', fs.readFileSync(path.join(root, 'tools/boards/play-switch.js')));
 if (!fs.readFileSync(path.join(out, 'index.html'), 'utf8').includes('./switch.js')) { console.error('the season switch found no place in the page'); process.exit(1); }
 const left = fs.readdirSync(out, { recursive: true }).filter(f => /\.(js|html|json|css)$/.test(f) && /supabase\.co\b/.test(fs.readFileSync(path.join(out, f), 'utf8').replace(/https:\/\/supabase\.com\S*/g, '')));
 if (left.length) { console.error('still names the database: ' + left.join(', ')); process.exit(1); }

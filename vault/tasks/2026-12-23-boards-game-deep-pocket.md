@@ -206,5 +206,6 @@ at the first unticked brief, on `claude/boards-hub`.
   had a small fair long before the big one; the clock was stopped with a wooden peg; film 5 comes after six talks, with four after it; plainer lines. Turned down: joining films 1 and 2, no lantern in film 5, cutting "nobody is running". Nothing is built.
 - 2026-12-26: **Ten more changes to DP-18's script**, from Gemini's second review, which had the whole game to go on (Sam: "Sounds good"). They're listed in [decisions](../decisions.md) and are in
   [FINALE.md](../../docs/boards/game/FINALE.md). Nothing is built.
+- 2026-12-26: **DP-18b done**: the last night, its camp and film 3 (BUILD.md has the notes). Found on the way: a layer cleared by a helper as the hand was dealt left a won fight waiting for End turn (fixed, with a test). The hum has no sound yet (DP-18d). **Next: ▲ Sam plays it,** then says go for DP-18c or DP-18e.
 
 ## Outcome

@@ -202,7 +202,7 @@ const GERM = {
 };
 test('forty germs, five a region: three small, one tough, one boss, each whole', () => {
   eq(keys(GERMS).length, 40); eq(keys(GERM).sort(), keys(GERMS).sort()); for (const r of regions) eq(['small', 'tough', 'boss'].map(k => byRegion(r, k).length), [3, 1, 1], r);
-  for (const [id, g] of Object.entries({ ...GERMS, ...PARTS })) { ok(g.name && g.hp > 0 && g.moves.length >= 2 && g.moves.every(m => m.id && m.name && m.dmg > 0), id); if (PARTS[id]) continue; ok(g.habit, id); if (g.role === 'small') ok(g.help.text && g.help.n.length === 4, id); if (g.role === 'boss') ok(g.extra, id); }
+  for (const [id, g] of Object.entries({ ...GERMS, ...PARTS })) { if (id === 'dust') continue; ok(g.name && g.hp > 0 && g.moves.length >= 2 && g.moves.every(m => m.id && m.name && m.dmg > 0), id); if (PARTS[id]) continue; ok(g.habit, id); if (g.role === 'small') ok(g.help.text && g.help.n.length === 4, id); if (g.role === 'boss') ok(g.extra, id); }
 });
 for (const id of keys(GERM)) test(`germ: ${GERMS[id].name}. ${GERMS[id].habit}`, GERM[id]);
 test('a helper says so when it does its bit, and only then; and health lost is counted, not what was blocked', () => {

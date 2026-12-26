@@ -4,13 +4,13 @@
 const { esc } = require('./kit.js');
 
 /* onLock(sure, pick, shown): pick is the authored choice; shown puts the card back exactly as it was drawn. riddle: someone on the
-   way down asks it, so there's nothing to be sure about: one button */
-function ask(page, engine, { q, line, riddle, onPick, onLock }) {
+   way down asks it, so there's nothing to be sure about: one button. risk: what being sure and wrong brings */
+function ask(page, engine, { q, line, riddle, risk = 'double pain', onPick, onLock }) {
   const locks = () => page.all('#dp-panel .dp-lock');
   const card = engine.card(q, { ctx: 'game', hold: true, onPick: () => { locks().forEach(b => { b.disabled = false; }); onPick(); } });
   const p = page.sheet(`<div class="dp-body">${line ? `<div class="dp-tagline">${esc(line)}</div>` : ''}</div>
     ${riddle ? '<div class="dp-foot"><button type="button" class="dp-lock" id="dp-unsure" disabled>Lock it in</button></div>'
-    : '<div class="dp-foot dp-two"><button type="button" class="dp-lock" id="dp-unsure" disabled>Not sure<small>Play it safe</small></button><button type="button" class="dp-lock dp-sure" id="dp-sure" disabled>I’m sure<small>Heal and do double, or double pain</small></button></div>'}`, 'Question');
+    : `<div class="dp-foot dp-two"><button type="button" class="dp-lock" id="dp-unsure" disabled>Not sure<small>Play it safe</small></button><button type="button" class="dp-lock dp-sure" id="dp-sure" disabled>I’m sure<small>Heal and do double, or ${risk}</small></button></div>`}`, 'Question');
   p.querySelector('.dp-body').append(card);
   const lock = sure => { const pick = card.__picks()[0]; if (typeof pick === 'number') onLock(sure && !riddle, pick, card.__fix); };
   page.$('unsure').onclick = () => lock(false); if (!riddle) page.$('sure').onclick = () => lock(true);

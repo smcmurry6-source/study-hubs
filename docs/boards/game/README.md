@@ -15,7 +15,7 @@ Planned with Sam on 2026-12-23. It replaces Chairside. The boards hub launches *
 | Regions, germs, bosses, the cast, the story | [WORLD.md](WORLD.md) |
 | The town's past, clues and payoffs, callbacks, small details | [LORE.md](LORE.md) |
 | The whole story in order, and which brief builds each clue | [OUTLINE.md](OUTLINE.md) |
-| The ending, word for word: DP-18's script, settled 2026-12-26. Films 1 and 2 and the two talks are built (DP-18a) | [FINALE.md](FINALE.md) |
+| The ending, word for word: DP-18's script, settled 2026-12-26. Films 1 to 3, the two talks and the last night are built (DP-18a, DP-18b) | [FINALE.md](FINALE.md) |
 | The practice, daytime cases, staff, decorating, classmates | [CLINIC.md](CLINIC.md) |
 | Which question comes next, what is recorded, **adding questions** | [LEARNING.md](LEARNING.md) |
 | What you earn for Timmy, Timmy's place and the trophy case | [REWARDS.md](REWARDS.md) |
@@ -28,7 +28,7 @@ and the start of the code.
 **Sam's private play link**, https://claude.ai/artifact/USTAaojmsJ4qHvuRdFSsGV, is the game as it is now, inside a sealed copy of the hub (no database;
 answers stay in that browser). Update it with `node tools/boards/play-link.mjs <empty folder>` (`node tools/pocket/sounds.mjs` first, for its sound), then publish what changed in that folder over it with
 mode `patch`. The sound goes up in packs, a file or a few to a song (DP-10c). Compare with
-`list_files` and send only what changed: everything at once is close to what one publish takes, 256 files. *Up to date with DP-18a (2026-12-26): 367 files, 114 MB. Only the 7 that changed went up, with mode `patch`, which keeps the rest; name what's gone in `remove`. All of it at once is now over the 64 MB one publish takes, so never `replace` it in one go. A region's songs are about 22 files: past 256, more than one call.*
+`list_files` and send only what changed: everything at once is close to what one publish takes, 256 files. Its **Season, story** button at the practice jumps to the end of the story on a copy of the practice (`tools/boards/play-switch.js`; "My own practice" puts it back): add a line there for each later part. *Up to date with DP-18b (2026-12-26): 368 files, 114 MB. Only the 10 that changed went up, with mode `patch`, which keeps the rest; name what's gone in `remove`. All of it at once is now over the 64 MB one publish takes, so never `replace` it in one go. A region's songs are about 22 files: past 256, more than one call.*
 
 ## What Sam decided (2026-12-23)
 

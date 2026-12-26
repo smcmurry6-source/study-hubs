@@ -11,7 +11,7 @@ const BACK = { 'got up again': 'rise', 'came back': 'rise', 'found it': 'found' 
 const HIT = { scaler: 'scaler', drill: 'drill', bash: 'bash', beam: 'light', floss: 'floss', throw: 'numb' };
 
 module.exports = function acting(page, W, sound) {
-  let S = null, show = null, boss = false, live = false, chain = Promise.resolve(), waiting = 0;
+  let S = null, own = null, show = null, boss = false, live = false, chain = Promise.resolve(), waiting = 0;
   const shot = f => ({ hp: f.hp, tartar: f.tartar, dose: f.dose, numb: !!f.numb, rage: f.raged, loose: !!f.loose, gone: f.down });
   const last = i => !!S.over && show.foes.every((f, k) => k === i || f.gone), draw = () => { page.hud(show, S); show.foes.forEach((f, i) => { if (!f.gone) W.deep(i, f.hp / S.foes[i].max); }); if (S.region === 'echo') W.sprout(S.streak); feel(); }, at = (h, i) => W.foePos(h, i), play = (name, n, late, i) => sound.play(name, n, late, i === undefined ? 0 : Math.max(-.6, Math.min(.6, (W.foePos(1, i).x - 10) / 170))), aim = () => Math.max(0, S.foes.indexOf(F.aim(S)));
   /* what the music hears of it: hurt (until he's well over it), the last one nearly down, and a boss's last quarter */
@@ -98,7 +98,7 @@ module.exports = function acting(page, W, sound) {
       if (e.k === 'numb' || e.k === 'dose') {
         const list = [e], more = () => events[i + 1] && events[i + 1].k === e.k && events[i + 1].card === e.card && !list.some(o => o.foe === events[i + 1].foe); while (more()) list.push(events[++i]);
         await thrown(list, was === e.card); was = e.card;
-      } else if (e.k === 'draw') { if (plain && live && e.cards.length) await W.gleam(); } else if (DO[e.k]) await DO[e.k](e);
+      } else if (e.k === 'draw') { if (plain && live && e.cards.length) await W.gleam(); } else { const f = own && own[e.k] || DO[e.k]; if (f) await f(e); }
     }
     const up = show.foes.map((f, i) => f.gone ? '' : `${S.foes[i].name} has ${f.hp} health${f.tartar ? ` and ${f.tartar} tartar` : ''}. `).join('');
     if (up && events.some(e => SEEN.has(e.k) || e.k === 'foe')) page.say(`${up}Timmy has ${show.hp}${show.block ? ` and ${show.block} Block` : ''}.`);
@@ -106,9 +106,10 @@ module.exports = function acting(page, W, sound) {
   return {
     get show() { return show; },
     /* a fight as it stands now. end: it's the night's last */
-    begin(fight, end) { S = fight; boss = end; live = false; chain = Promise.resolve(); waiting = 0; show = { most: S.charms.includes('golden') ? CHARMS.golden.n : 4 }; sync(); },
+    begin(fight, end) { S = fight; boss = end; own = S.region === 'finale' ? window.BoardsPocket_finale.last({ page, W, sound, hit, draw, gone, show: () => show, S: () => S }) : null; if (own) own.begin(); live = false; chain = Promise.resolve(); waiting = 0; show = { most: S.charms.includes('golden') ? CHARMS.golden.n : 4 }; sync(); },
     /* the world has just been filled: what isn't said by an event */
     arrive() { wear(true); grow(S.turn, S.turn % 3 || 4, true); },
+    /* what the last night has of its own: last.js */ get own() { return own; },
     act(events) { const s = S; waiting++; chain = chain.then(() => s === S && run(events)).then(() => { if (s === S && !--waiting) sync(); }); return chain; },
     idle: () => chain, draw, intents,
     /* it's the player's turn: what the germs mean to do is kept up to date over their heads */
