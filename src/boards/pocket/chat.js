@@ -2,12 +2,12 @@
    hired. The words are game/talk.json's (data/talk.js), which one comes up is rules/talk.js's, and where everyone is world/people.js's. main.js hands it what it has:
      { engine, page, save, sync, sound, world(), phase(), to(phase), stand(), taught() (can anyone be hired yet?), lesson(id), home(), rooms(), decor(), paper(), board() } */
 'use strict';
-const T = require('./rules/talk.js'), { STAFF: FACE, REGULARS } = require('./data/town.js'), STAFF = require('./data/staff.js'), GERM = require('./data/germs.js'), ROOMS = require('./data/rooms.js'), { esc, tabs } = require('./ui/kit.js');
+const T = require('./rules/talk.js'), { STAFF: FACE, REGULARS: R0, AFTER } = require('./data/town.js'), REGULARS = { ...R0, ...AFTER }, STAFF = require('./data/staff.js'), GERM = require('./data/germs.js'), ROOMS = require('./data/rooms.js'), { esc, tabs } = require('./ui/kit.js');
 module.exports = function chat(g) {
   const { page, save, sync, sound } = g; let L = null, n = 0; const $ = page.$, W = () => g.world(), name = id => (STAFF[id] || REGULARS[id]).name, day = () => g.engine.day(0);
   /* asked for whenever the practice is shown, until it's here. Nobody says anything without it, and nothing else waits for it */
   const load = () => { if (!L) W().lines().then(l => { L = l; }).catch(() => { /* the next time */ }); W().meet = meet; W().talk = talk; };
-  const people = () => ({ staff: save.staff, regulars: T.today(save.levels, save.data.best, day()) }), all = () => { const p = people(); return [...p.staff, ...p.regulars]; };
+  const people = () => ({ staff: save.staff, regulars: [...T.neighbors(save.data.best, new Date().getDay()), ...T.today(save.levels, save.data.best, day())] }), all = () => { const p = people(); return [...p.staff, ...p.regulars]; };
   const facts = () => T.facts(save, W().sky, all()), long = t => 1500 + t.length * 48;
   /* the next thing they have to say: '' when there's nothing */
   function next(id, lines) { const got = L && lines && T.pick(lines, facts(), save.said(id), n++ + new Date().getMinutes()); if (!got) return ''; save.say(id, got.heard); return T.fill(got.text, save); }

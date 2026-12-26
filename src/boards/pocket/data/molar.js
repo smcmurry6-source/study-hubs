@@ -3,8 +3,9 @@
 
    A line is its words, or [words, what has to be true] (data/talk.js and data/callbacks.js have the list).
      heads     [headline, story, what has to be true]: about last night while it's news (two days), else about the town. {friend} as ever
+     leads     the town's big news after the ending: one an issue, in this order, once each, above everything else
      log       the weather, from the lighthouse
-     serials   the small ads that tell a story: a part each time one is printed, two in every issue, so each is back every third night. The last part of one stays its last word
+     serials   the small ads that tell a story: a part each time one is printed, two in every issue, so each is back every third night. The last part of one stays its last word, until what `over` says has happened: then another takes its place
      small     small ads for one day
      fixed     corrections
      radio     what was on at 3 am, when Quill has nothing to say about you (data/callbacks.js `radio`). letters: the same for the post */
@@ -38,16 +39,23 @@ module.exports = {
     ['Kettle on at the practice', 'It was a long night down there. This paper has looked into it and finds that everybody has those.', 'lost'],
     ['Lamp left burning', 'The light over the dental practice stayed on until late. Neighbors say they slept better for it.', 'lost'],
     ['Whole town has toothache', 'It began last week, in every house at once. Nobody has said the word “candy” to this paper, though several had some in their pockets.', '!told1'],
-    ['Candy on the doorsteps again', 'Striped, wrapped, and nobody’s. The bakery wishes it known that it is not the bakery.', 'told1'],
+    ['Candy on the doorsteps again', 'Striped, wrapped, and nobody’s. The bakery wishes it known that it is not the bakery.', 'told1 !steps'],
     ['Old sugar mine heard running', 'It shut years ago. We asked who’d started it. Everyone we asked was looking at somebody else.', 'dot1 !dot3'],
     ['Nothing happened on Tuesday', 'We sent someone to check. They have not come back, but they did send a postcard.'],
     ['Gull', 'It is still here.'],
-    ['Town clock and dental clock disagree', 'One says it is now. The other says ten past four. Gus is standing between them.'],
+    ['Town clock and dental clock disagree', 'One says it is now. The other says ten past four. Gus is standing between them.', '!home4'],
     ['Light on again, harbor road', 'The practice has its lamp lit after some time dark. A mug was seen being moved to the front of a shelf.', 'away'],
     ['Snow; more snow', 'The harbor is open. The hill is closed. The hill has asked to be told when it can be a hill again.', 'snow'],
     ['Blossom early, says blossom', 'The trees on the harbor road came out this week. The committee that decides when had not met yet.', 'spring'],
-    ['Heat reaches lighthouse', 'All two hundred and eleven steps of it. The top one is said to be the worst.', 'summer'],
+    ['Heat reaches lighthouse', 'All one hundred and four steps of it. The top one is said to be the worst.', 'summer'],
     ['Leaves down', 'Asked if they would be going back up, a spokesman for the trees said not this year.', 'fall'],
+  ],
+  leads: [
+    ['Clock starts', 'The clock at the dental practice was seen to move at about ten past four. Gus says that he had nothing to do with it, and has asked us to print that large.', 'home4'],
+    ['Doctor sees dentist', 'It had been eleven years. Asked how it went, Dr. Linwood opened his mouth and showed us. This paper has never been so moved by a molar.', 'home4'],
+    ['Candy leaves doorsteps', 'It is going the same way it came, at night, by hand. This time there was a note with it. The note says sorry, two hundred and six times.', 'steps'],
+    ['This paper apologizes', 'We said for eleven years that the house on the harbor road was empty. We knew that it wasn’t. We never knocked. We have now. He takes two sugars, and he isn’t having them.', 'home4'],
+    ['Lamp in window', 'It’s there every night the dentist goes down. We asked whose idea it was. Everyone pointed at somebody else, and then went to check the oil.', 'lamps'],
   ],
   log: [
     ['Weather, snow. Visibility, one gull.', 'snow'], ['Weather, wet. Sea, also wet.', 'rain'], ['Weather, none that can be seen. Lamp, on.', 'fog'],
@@ -62,17 +70,26 @@ module.exports = {
     ['LOCKED BOX seeks anyone who knows its password. It has not been told either.', 'IT IS NOT “password.” Please stop.', 'IT IS NOT “please” either, though thank you.', 'LOCKED BOX takes flattery, weekdays, two till four.', 'LOCKED BOX wonders what the rest of you do with what’s inside you.', 'LOCKED BOX no longer minds. Come and say hello.'],
     ['NOTICE: floss, then brush. Signed, One Who Knows.', 'NOTICE: brush, then floss. Signed, The Other One.', 'BOTH NOTICES are from the same address. We take no side. The Editor.', 'NOTICE: he started it.', 'NOTICE: Tuesday.', 'WE HAVE RUN OUT of room for notices. The Editor.'],
   ],
+  /* what each of those stops for: its last word is in the small ads by then */
+  over: ['', 'home3', 'job', '', 'home4', 'home4'],
   small: [
-    'FERRY: on time, we think. The captain says Tuesday.', 'WHISTLING taught. Five notes to begin with. Ask on the ferry.', 'CLOCKS mended. All but one.', 'PIANO, free. You carry it.', 'LOST: a word. It was on the tip of my tongue. Ask for Quill.', 'EGGS. Honk at the gate.',
+    'FERRY: on time, we think. The captain says Tuesday.', 'WHISTLING taught. Five notes to begin with. Ask on the ferry.', ['CLOCKS mended. All but one.', '!home4'], 'PIANO, free. You carry it.', 'LOST: a word. It was on the tip of my tongue. Ask for Quill.', 'EGGS. Honk at the gate.',
     'WANTED: person to read this out to my grandfather. He says he wrote it.', 'SEVEN-YEAR-OLD will watch your shark. Has experience. Ask at the bakery.',
     ['SLED for sale. Steers itself. That is also why it’s for sale.', 'snow'], ['ONE MITTEN, red. Its friend is welcome to call.', 'winter'], ['GOSLINGS are crossing the harbor road whenever they feel like it.', 'spring'], ['ICE. We had some.', 'summer'], ['LEAVES, all sizes. Take as many as you like. Please.', 'fall'],
     ['IF YOU CAN READ THIS you are facing the right way. The Harbor Road Committee.', 'fog'], ['UMBRELLA, found inside out. Will swap for one that isn’t.', 'rain'],
     ['DENTIST now seeing patients on the harbor road. Bring your own teeth.', 'cases'], ['TO WHOEVER keeps petting the cat at the dental practice: some of us would like a turn.', 'pets:5'], ['VISITING HOURS at the glass house: whenever they wave.', 'room:terrarium friends'], ['PLANTS cheered up. Ask for Theo.', 'staff:theo'],
     ['CRAB CRATES. We are out. Someone on the harbor road is decorating.', 'decor'], ['PICNICS. Gumwood, by the flowers. Bring something small.', 'flowers:3'], ['EARS, large, will listen to anything. Ask at any bat.', 'quill1'], ['COATS, forty, hardly shivered in. The night train has shut its windows.', 'nell3'], ['STILTS, one pair, long. Owner finds they’re all right as they are.', 'pip3'], ['TOOTH, found in a bun. No need to return it. It has been paid for.', 'pip2'], ['HATS, three, all the same pill. Ask on the platform. Wear one.', 'nell2'], ['LOST: the end of a riddle. Began it in about 1911. O. Wisdom, lying down.', 'quill3'], ['LARGE ROCK seeks somewhere quiet to sit still. Has references.', 'beat:calculus'], ['MITTEN, blue, one. The other one is with its owner, who is tall.', 'did:yeti:rest'], ['WANTED: miners. No, sorry. WANTED: whoever has been doing it.', 'dot2'], ['BRUSHES, all sizes, slightly built into a fence.', 'told2'], ['SMALL BOAT, striped, found adrift with nobody in it. Not for sale. It won’t hold still.', 'juno1'], ['SINGING, loud, under the bridge most nights. Complaints to the troll. He’ll sing them.', 'did:troll:rest'], ['SCREWS, assorted, found loose. Will the owner please say where, before we lean on it.', 'gus1'], ['CROWN, gold, extremely large, nearly clean. Enquiries from extremely large people only.', 'did:polisher:polish'], ['HAIRCUTS. No appointment needed. Bring lunch, and the next day’s lunch.', 'did:barber:polish'], ['CUTTINGS, free, from the glasshouse. Leave the money for nothing and don’t knock.', 'fern1'],
+    /* the last word of what has been running all along (FINALE.md). The one about the shark waits for Pip's fifth scene (DP-18e) */
+    ['LOST PROPERTY: we have one top hat left. It fits nobody. It has never fit anybody. It’s yours, S., if you want it.', 'home3'],
+    ['KEPT: two seats, by the oven. We know who we are.', 'home4'],
+    ['LOCKED BOX has been given its password by Dr. Linwood, who wrote it down eleven years ago and has only just found the drawer. LOCKED BOX isn’t telling.', 'home4'],
+    ['NOTICE: it’s Wednesday. Signed, One Who Knows. NOTICE: it is NOT. Signed, The Other One. BOTH are very happy. The Editor.', 'home4'],
+    ['TOOTH FAIRY: back at work, all hours. Has had a nice long sit.', 'pillow'],
+    ['THE MAIL behind the practice’s front door has been opened, all eleven years of it, by the man it was addressed to. Most of it said “hope you’re all right.”', 'job'],
   ],
   fixed: [
     'We said the clock at the dental practice was wrong. It was right, twice.', 'We said the ferry sank. It was docking. Captain Juno has been to see us about it.', 'A picture of a molar was printed upside down. The molar has been very good about it.', 'We said the moon was full. It had only eaten well.',
-    'The answers to last week’s crossword were wrong. The crossword was right.', 'We wrote “public hearing.” It was a public herring. It has been put back.', 'We called Marlo’s lighthouse “tall.” It is two hundred and eleven steps.', 'Yesterday’s paper said “today.” We regret this every day.',
+    'The answers to last week’s crossword were wrong. The crossword was right.', 'We wrote “public hearing.” It was a public herring. It has been put back.', 'We called Marlo’s lighthouse “tall.” It is one hundred and four steps.', 'Yesterday’s paper said “today.” We regret this every day.',
   ],
   radio: [
     'Tonight on The Night Cave: bats. Also, how the film at the picture house ends.', 'Tonight: a listener asks if a cave can be lonely. The answer is long, and it is yes.', 'Tonight: one hour of dripping, live. Requests welcome.', 'Tonight: Professor Quill reads the last page of nine good books.',

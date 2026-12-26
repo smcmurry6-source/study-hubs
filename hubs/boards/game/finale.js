@@ -171,7 +171,6 @@ const HAND = { a: [0, 0, 6, 1, 7, 9, 7], b: [8, 8, 14, 9, 9, 9, 14], c: [0, 0, 6
 A: [6, 9, 9, 15, 9, 9, 9], C: [6, 9, 8, 8, 8, 9, 6], E: [15, 8, 8, 14, 8, 8, 15], I: [14, 4, 4, 4, 4, 4, 14], M: [9, 15, 15, 9, 9, 9, 9], Y: [9, 9, 9, 7, 1, 1, 6], L: [8, 8, 8, 8, 8, 8, 15], '.': [0, 0, 0, 0, 0, 4, 4], ',': [0, 0, 0, 0, 0, 4, 4, 8], '’': [4, 4, 8] };
 const hand = (k, l, x, y, z, c, o) => { const x0 = Math.round(k.X(x)), y0 = Math.round(k.Y(y)); [...l].forEach((ch, n) => (HAND[ch] || []).forEach((row, q) => { for (let m = 0; m < 4; m++) if (row & 8 >> m) { let e = m; while (e < 3 && row & 8 >> e + 1) e++; k.E.fx(0, x0 + n * 5 + (m + e + 1) / 2, y0 + q + .5, z, (e - m + 1) / 2, .5, 0, 0, c, o, false); m = e; } })); };
 const PAGE = [['I’m fine, Abe.', 0], ['I was never angry.', 0], ['It was one tooth.', 1], ['You looked after', 1], ['all the others.', 1], ['Come and see me.', 2], ['I kept your seat,', 2], ['by the oven.', 2], ['You’ll be thin by', 3], ['now. Eat something.', 3]];
-module.exports = () => {
 const stage = k => {
 const { w, E, V, X, Y, put, light, shade, box, walks, timmy, idle, now, sky, stars, falling, lamp, ease, NIGHT, INDOORS, WARM, MOON } = k;
 const at = (n, a, i = 0) => E.SPR[n].a[a][0] + i, flick = i => k.still ? 1 : 1 + .05 * Math.sin(w.time * 9 + i * 7) * Math.sin(w.time * 5.3 + i * 3), chat = (t, from = .2, to = 2.4) => !k.still && t > from && t < to ? Math.floor(t * 6) % 2 : 1;
@@ -202,6 +201,7 @@ put('attic', 0, 0, 0, 0); light(-46, 92, 0, 170, 1.05 * flick(1), WARM, .12); li
 }
 return { at, one, tim, glow, bit, mason, sits, tail, street, lobby, attic, chat };
 };
+module.exports = () => {
 const across = k => {
 const { E, light, shade, walks, idle, ease, NIGHT, INDOORS, put } = k, { at, one, tim, glow, bit, mason, sits, tail, street, lobby, chat } = stage(k);
 return {
@@ -371,6 +371,7 @@ say('mitt', 'Sweet', 'I kept your seat.', 'Sweet takes hold of the finger with b
 ],
 }];
 };
+module.exports.lend = { stage, say, see, TOP };
 });
 def("regions/finale.json", function(module, require){
 module.exports = {"w":1536,"h":1472}

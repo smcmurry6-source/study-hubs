@@ -2,14 +2,14 @@
    passes through is clinic.js's. Where they stand and the ways there are plan.js's; what they say, and to whom, is the page's (chat.js): this only walks them over and waits.
    c is what clinic.js lends it: { goTo, linger, has, iso, quit, hearts, timmy (Timmy, with who's in the chair) } */
 'use strict';
-const { rand, pick, lerp } = require('./kit.js'), { ROOM, HUB, way, post, RING, ERRANDS, STEP } = require('./plan.js'), { STAFF, REGULARS } = require('../data/town.js'), looks = require('./looks.js'), { NOTICE } = require('./lawn.js');
+const { rand, pick, lerp } = require('./kit.js'), { ROOM, HUB, way, post, RING, ERRANDS, STEP } = require('./plan.js'), { STAFF, REGULARS, AFTER } = require('../data/town.js'), looks = require('./looks.js'), { NOTICE } = require('./lawn.js');
 const TABLE = [45, 9, 165], BASKET = [27, 0, 184], SILL = [[14, 13, 199], [2, 20, 205]], SPOTS = [[8, 7], [-8, 7], [8, -7]];      // the last two are how Mason leaves: the counter, and the window behind it
 module.exports = function people(w, c) {
   const { goTo, linger, has, iso, quit } = c; let all = [], cat = null, sky = null; const by = id => all.find(f => f.id === id);
-  const back = p => [...p.slice(0, -1).reverse(), p.hub], settled = f => { const p = f.home, [x, z] = p.at(-1); Object.assign(f, { x, z, y: 0, set: p.set, dir: p.dir, on: true, in: true }); };
+  const back = p => [...p.slice(0, -1).reverse(), p.hub], settled = f => { const p = f.home, [x, z] = p.at(-1); Object.assign(f, { x, z, y: p.y || 0, set: p.set, dir: p.dir, on: true, in: true }); };
   const face = (f, o) => { const dx = o.x - f.x, dz = o.z - f.z; f.dir = Math.abs(dx) > Math.abs(dz) ? dx > 0 ? 1 : 3 : dz > 0 ? 0 : 2; }, held = async f => { while (f.hush) await linger(f, 200, 200); };
   /* from their place to another room, a while there, and back */
-  async function out(f, to, stay) { f.in = false; await goTo(f, ...back(f.home), ...way(f.home.room, to, has).slice(1)); await stay([ROOM[to].x + HUB[0], ROOM[to].z + HUB[1]]); await goTo(f, ...way(to, f.home.room, has), ...f.home); settled(f); }
+  async function out(f, to, stay) { f.in = false; f.y = 0; await goTo(f, ...back(f.home), ...way(f.home.room, to, has).slice(1)); await stay([ROOM[to].x + HUB[0], ROOM[to].z + HUB[1]]); await goTo(f, ...way(to, f.home.room, has), ...f.home); settled(f); }
   async function works(f, i) {
     try { await linger(f, 2500 + i * 2600, 6000 + i * 2600); for (; ;) {
       await held(f); const go = ERRANDS[f.id].filter(r => has(r) && r !== f.home.room && way(f.home.room, r, has)), patient = c.timmy.busy && c.timmy.busy.set === 'lie';
@@ -30,7 +30,7 @@ module.exports = function people(w, c) {
   /* who's here, afresh. staff: hired; regulars: in today, the last of them only now coming up the path */
   function set({ staff = [], regulars = [] }) {
     all.forEach(f => { f.dead = true; }); const one = (id, k, l, more) => { const home = post(id, has); if (home) { const f = { id, n: k.n, look: k.map, v: 30, p: rand(0, 6), home, ...more }; settled(f); l.push(f); } };
-    all = []; const s = [], r = []; staff.forEach(id => one(id, STAFF[id], s)); regulars.forEach((id, i) => one(id, REGULARS[id], r, { late: i > 0 && i === regulars.length - 1 })); all = [...s, ...r]; s.forEach(works); r.forEach(sits);
+    all = []; const s = [], r = []; staff.forEach(id => one(id, STAFF[id], s)); regulars.forEach((id, i) => one(id, REGULARS[id] || AFTER[id], r, { late: i > 0 && i === regulars.length - 1 })); all = [...s, ...r]; s.forEach(works); r.forEach(sits);
     if (!cat) { cat = { v: 40, x: BASKET[0], z: BASKET[2], y: 0, set: 'bed', dir: 0, p: 0 }; roams(cat); }
   }
   /* ---------- Mason, the cat ---------- */
@@ -55,7 +55,7 @@ module.exports = function people(w, c) {
   }
   /* ---------- for the page ---------- */
   /* where one of them is: the middle of them, and how tall. Mason is 'floss', and 'basket' while it's empty */
-  const where = id => { if (id === 'molar') return { x: TABLE[0], y: TABLE[1], z: TABLE[2], h: 6 }; if (id === 'board') return { x: NOTICE[0], y: 0, z: NOTICE[1], h: 32 }; if (id === 'floss' || id === 'basket') { if (!cat || (id === 'basket') !== (cat.set === 'gone')) return null; const [x, z] = cat.set === 'gone' ? [BASKET[0], BASKET[2]] : flat() && cat.set === 'bed' ? lies() : [cat.x, cat.z]; return { x, y: cat.set === 'gone' ? 0 : cat.y, z, h: 20 }; } const f = by(id); return f && f.on ? { x: f.x, y: f.y, z: f.z, h: f.n[0] === 'k' ? 26 : 34 } : null; };
+  const where = id => { if (id === 'molar') return { x: TABLE[0], y: TABLE[1], z: TABLE[2], h: 6 }; if (id === 'board') return { x: NOTICE[0], y: 0, z: NOTICE[1], h: 32 }; if (id === 'floss' || id === 'basket') { if (!cat || (id === 'basket') !== (cat.set === 'gone')) return null; const [x, z] = cat.set === 'gone' ? [BASKET[0], BASKET[2]] : flat() && cat.set === 'bed' ? lies() : [cat.x, cat.z]; return { x, y: cat.set === 'gone' ? 0 : cat.y, z, h: 20 }; } const f = by(id); return f && f.on ? { x: f.x, y: f.y, z: f.z, h: f.n === 'sweetd' ? 12 : f.n[0] === 'k' ? 26 : 34 } : null; };
   const list = () => [...all.filter(f => f.on).map(f => f.id), cat && cat.set === 'gone' ? 'basket' : 'floss', 'molar', 'board'];
   /* they look up, and wave */
   const greet = id => { const f = by(id); if (f) { f.wave = w.time + 1.6; f.dir = f.set === 'sit' ? f.dir : 0; } else if (id === 'floss') { const p = where(id); if (p) c.hearts({ x: p.x, z: p.z }); } };

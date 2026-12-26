@@ -6,9 +6,9 @@ const test = require('node:test'), assert = require('node:assert/strict'), fs = 
 const root = path.join(__dirname, '../..'), data = f => require(path.join(root, 'src/boards/pocket/data', f)), { eq, ok } = { eq: assert.deepEqual, ok: assert.ok }, keys = Object.keys;
 const { INSTRUMENTS, DEF, FAMILIES, BAG, say } = data('instruments.js'), CHARMS = data('charms.js'), KITS = data('kits.js'), MOODS = data('moods.js'), TRADES = data('encounters.js'), ROOMS = data('rooms.js'), NIGHT_ROOMS = data('night-rooms.js'), DAY_ROOMS = data('day-rooms.js').DAY, WORDS = data('words.js');
 /* every region has a script of its own (src/boards/pocket/regions/), which puts its people, its place, its looks and (but for Gumwood's, which are the first ones) its pictures with the rest */
-/* the finale's is loaded like one of them, and isn't a region (docs/boards/game/FINALE.md) */
-const BUILT = fs.readdirSync(path.join(root, 'src/boards/pocket/regions')).filter(f => /^[a-z]+\.js$/.test(f) && f !== 'finale.js').map(f => require(path.join(root, 'src/boards/pocket/regions', f)).id);
-const ALL = BUILT; require(path.join(root, 'src/boards/pocket/regions/finale.js'));
+/* the finale's two are loaded like one of them, and aren't regions (docs/boards/game/FINALE.md) */
+const BUILT = fs.readdirSync(path.join(root, 'src/boards/pocket/regions')).filter(f => /^[a-z]+\.js$/.test(f) && !['finale.js', 'every.js'].includes(f)).map(f => require(path.join(root, 'src/boards/pocket/regions', f)).id);
+const ALL = BUILT; require(path.join(root, 'src/boards/pocket/regions/finale.js')); require(path.join(root, 'src/boards/pocket/regions/every.js'));
 const { GERMS, PARTS, FIRST } = data('germs.js'), { REGIONS } = data('regions.js'), { LESSONS, FOUND } = data('lessons.js'), PICTURES = data('pictures.js'), { SCENES } = data('scenes.js'), { STORY, FACES } = data('story.js'), { SHELVES } = data('milestones.js'), LOOKS = require(path.join(root, 'src/boards/pocket/world/looks.js')).LOOKS, DRAWN = Object.assign({}, ...Object.values(require(path.join(root, 'src/boards/pocket/world/atlas.js')).sheets).map(x => x.s)), pictured = new Set(PICTURES.names);
 /* a new region's songs and sounds come a session after its pictures (DP-11b, DP-12b): until they do, it plays the ones of the region in its `tune` */
 const SUNG = ALL.filter(r => { const { tune } = data('patients.js')[r]; ok(!tune || ALL.includes(tune), r); return !tune; });
@@ -59,7 +59,7 @@ test('everyone in a region with its own scenes is drawn: the germs, the ones tha
   }
 });
 test('a region that’s built is whole: its place, its patient, its germs’ ways of moving, and both its healings', () => {
-  const PLACES = require(path.join(root, 'src/boards/pocket/world/places.js')), PATIENTS = data('patients.js'), { TELLS } = require(path.join(root, 'src/boards/pocket/rules/talk.js')), { REGULARS } = data('town.js'); eq(keys(PLACES).filter(r => r !== 'finale').sort(), BUILT.slice().sort()); for (const l of [PATIENTS, TELLS, SCENES, STORY]) eq(keys(l).filter(r => r !== 'finale').sort(), BUILT.slice().sort());
+  const PLACES = require(path.join(root, 'src/boards/pocket/world/places.js')), PATIENTS = data('patients.js'), { TELLS } = require(path.join(root, 'src/boards/pocket/rules/talk.js')), { REGULARS } = data('town.js'); eq(keys(PLACES).filter(r => r !== 'finale' && r !== 'every').sort(), BUILT.slice().sort()); for (const l of [PATIENTS, TELLS, SCENES, STORY]) eq(keys(l).filter(r => r !== 'finale').sort(), BUILT.slice().sort());
   for (const r of BUILT) { const p = PATIENTS[r]; ok(REGULARS[p.who], r); eq(p.nights.length, 3, r); [...p.nights, p.again, p.what].forEach(t => line(t, r)); ok(p.name && p.clear, r); if (p.rule) { name(p.rule[0], r); line(p.rule[1], r); } } for (const r of BUILT) ok(keys(LOOKS).some(id => GERMS[id] && GERMS[id].region === r), r);
 });
 test('five people to meet in a region, each with trades of their own words, true to what the trade does', () => {
@@ -205,8 +205,9 @@ test('there is somewhere for every piece from the first day, whichever way round
   const all = Object.fromEntries(keys(THINGS).map(k => [k, 99])); for (let seed = 1; seed < 7; seed++) { const rnd = roll(seed * 31), levels = every(1 + seed % 3), lines = {}; let l = P.settle(all, levels, {}); for (let i = 0; i < 60; i++) { const t = l[rnd() * l.length | 0], open = P.open(l, t.id, levels, rnd() * THINGS[t.kind].turns | 0); if (!open.length) continue; lines[t.id] = { at: 100 + i, v: P.pack(open[rnd() * open.length | 0]) }; l = P.settle(all, levels, lines); } sound(l, levels, `seed ${seed}`); for (const id in lines) ok(l.find(t => t.id === id).spot, id); }
 });
 test('the arrow keys reach everywhere there is room, and never leave it', () => {
+  // with one of everything there is up in two rooms, the last place wide enough for the quilt is the clock's
   for (const [levels, id] of [[two, 'couch:1'], [two, 'quilt:1'], [two, 'runner:1'], [two, 'plant:1'], [every(3), 'plant:1'], [two, 'drawing:1'], [every(3), 'drawing:1']]) {
-    const list = P.settle({ ...full, [id.split(':')[0]]: 1 }, levels, {}), me = list.find(t => t.id === id), all = P.open(list, id, levels, 0); me.spot = me.spot || all[0]; const seen = new Set([P.pack(me.spot)]), line = [me.spot]; ok(all.some(s => P.same(s, me.spot)));
+    const list = P.settle({ ...full, 'k-clock': id === 'quilt:1' ? 0 : 1, [id.split(':')[0]]: 1 }, levels, {}), me = list.find(t => t.id === id), all = P.open(list, id, levels, 0);me.spot = me.spot || all[0]; const seen = new Set([P.pack(me.spot)]), line = [me.spot]; ok(all.some(s => P.same(s, me.spot)));
     while (line.length) { const s = line.shift(); for (const d of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = P.step(all, s, me.kind, d), k = P.pack(n); if (!seen.has(k)) { seen.add(k); line.push(n); } } }
     eq(all.filter(s => !seen.has(P.pack(s))).map(P.pack), [], `${id} can't get there`);
   }

@@ -13,7 +13,7 @@ const unpack = text => {
   const c = text.split(',').map(t => t.split(' ').map(Number)); let p = [0, 0, 0, 0, 0, 0];
   return c[0].map((x, i) => { const y = p[1] + c[1][i], w = p[2] + c[2][i], h = p[3] + c[3][i]; return p = [x + (c[1][i] ? 0 : p[0] + p[2] + 2), y, w, h, w - (c[4][i] + p[2] - p[4]), h - (c[5][i] + p[3] - p[5])]; });
 };
-const LATER = ['winter', 'spring', 'summer', 'fall', 'gumwood'];
+const LATER = ['winter', 'spring', 'summer', 'fall', 'gumwood', 'people'];
 /* the atlas as pocket.js has it, and a file for each of the others */
 function atlas(A) {
   const sheets = {}, files = {};

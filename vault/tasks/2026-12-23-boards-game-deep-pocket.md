@@ -111,7 +111,9 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] **Sam reads the ending's script**, [FINALE.md](../../docs/boards/game/FINALE.md), and answers its six questions: yes to all six, 2026-12-26. Its five briefs, DP-18a to DP-18e, are in BUILD.md
 - [x] Sam says go for DP-18a: "go, fix the Gumwood bug and build DP-18a", 2026-12-26
 - [x] Sam says go for DP-18b, the last night: "go for dp-18b", 2026-12-26
-- [ ] Sam plays the last night (DP-18b's ▲), then says go for DP-18c (or DP-18e, which can go first)
+- [x] Sam plays the last night (DP-18b's ▲), then says go for DP-18c: "Looks good", "Start c in a new session", 2026-12-26
+- [ ] The eight pictures with no words past Depth 6 (DP-18c2 in BUILD.md, split from DP-18c)
+- [ ] Sam says go for DP-18d (its songs and sounds) and DP-18e (the friendship scenes)
 - [x] Before the ending is built: the acts open one after another (BUG-216), and a slow second tap on Collect (BUG-215), both in [the bug log](../release/bug-log.md)
 - [ ] British phrases in the finished game's lines ("rang", "the post", "go round", "the maths"...) put into American English: `src/boards/pocket/data/` and the films. The ending's script has none
 - [ ] Small scenes for each season after the ending ([WORLD.md](../../docs/boards/game/WORLD.md), "After"): not in the script
@@ -207,5 +209,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - 2026-12-26: **Ten more changes to DP-18's script**, from Gemini's second review, which had the whole game to go on (Sam: "Sounds good"). They're listed in [decisions](../decisions.md) and are in
   [FINALE.md](../../docs/boards/game/FINALE.md). Nothing is built.
 - 2026-12-26: **DP-18b done**: the last night, its camp and film 3 (BUILD.md has the notes). Found on the way: a layer cleared by a helper as the hand was dealt left a won fight waiting for End turn (fixed, with a test). The hum has no sound yet (DP-18d). **Next: ▲ Sam plays it,** then says go for DP-18c or DP-18e.
+- 2026-12-26: **DP-18c done**, but for the eight wordless pictures, which are DP-18c2: films 4 and 5, the ten talks and everything after them (BUILD.md has the notes). Found on the way: with film 3 put off to the next day, film 4 would have played straight after it (fixed: it's counted from film 3).
+  Looked at by script, not on a real phone. **Next: Sam says go for DP-18d, DP-18e or DP-18c2.**
 
 ## Outcome
