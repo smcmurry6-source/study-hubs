@@ -194,7 +194,7 @@ The next free ID is `b-pros-0189`. See `verify/pros-r4` through `pros-r8`.
 For the yearly source review, check the adult DC/TMD criteria (2014) and NHS trigeminal neuralgia page (reviewed 2023).
 
 **Endodontics Part B complete** (2026-12-22). All 72 checked, 36 across eight cases.
-Next ID is `b-endo-0178`. Case 0007 again includes 0129 with two new decisions. For Sam's
+Second questions drafted (2026-12-26): 23 new standalones (`b-endo-0178` to `b-endo-0200`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/endo-second-r1/`). Next ID is `b-endo-0201`. Case 0007 again includes 0129 with two new decisions. For Sam's
 spot check, look at 0173 (EN-28 supports localization only), 0174 (EN-49 is a case report)
 and 0176 (hemostasis, no fixed cutoff). Review the bite-test wording in 0173, the distinction
 between seal and coverage in 0136 and the material tag on 0177. Keep EN-37 and EN-89 out

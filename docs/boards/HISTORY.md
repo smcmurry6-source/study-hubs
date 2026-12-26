@@ -3,6 +3,8 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-26 · Endo second questions drafted (b-endo-0178 to b-endo-0200).** Drafted 23 standalone second questions covering every singleton concept in `endo` (0 skipped), with `checked: null`: 2 at `cog` 1, 10 at `cog` 2, 11 at `cog` 3; 3 negatives (2 `except`, 1 `not`; 13.0%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/endo-second-r1/`. Next free ID is `b-endo-0201`.
+
 **2026-12-26 · DP-18, 18a and 18b: the ending written, and as far as the last night.** The script for the whole ending ([FINALE.md](game/FINALE.md)), reviewed by a fresh agent and twice by Gemini, and settled by Sam. Then films 1 and 2 with the two talks, and the last night: The Dust, eight small gray places, who helps, the camp, and film 3.
 A night that can't be lost still needs something to get wrong: a wrong answer leaves the dust on your instruments, and it piles up. Next: Sam plays it, then DP-18c or DP-18e on Sam's go.
 
