@@ -284,7 +284,7 @@ module.exports = function open(root, engine, url) {
     const was = tonight.unpack(save.tonight); if (!was && save.tonight) save.night(null);
     if (was) screens.resume(page, was.night, save.fights, was.given, { onCarry: () => carry(was), onEnd: () => { save.night(null); sync.soon(); sound.play('tap'); lobby(); }, onBack, ask });
     else {
-      const t = plan(), some = t.kits.length > 1 || t.pals.length || t.deep, P = more2(), pack = P && some ? P.packing.pack(W, t, lesson) : null; number = t.teach; t.lessons = { mood: t.mood && (P || !some) ? lesson('mood') : '' }; if (!P && some) more().then(() => { if (!closed && phase === 'title') lobby(); }, () => { /* he goes as he is */ });
+      const t = plan(), some = t.kits.length > 1 || t.pals.length || t.deep, P = more2(), pack = P && some ? P.packing.pack(W, t, lesson) : null; number = t.teach; t.lessons = { mood: t.mood && (P || !some) ? lesson('mood') : '' }; if (!P && some) more().then(() => page.lifted).then(() => { if (!closed && phase === 'title') lobby(); }, () => { /* he goes as he is */ });
       if (t.pair) t.pair.forEach(g => { g.face = day.face(g.p)('calm'); }); screens.tonight(page, save, t, { pack, onPlace: id => { if (phase !== 'title') return; sound.play('page'); picked = id; lobby(); page.$('at-' + id).focus(); }, onTap: () => sound.play('pick'), onGo: i => begin(t.pair ? { ...t, mood: t.pair[i].mood } : t, pack ? pack.choice() : {}), onRead: () => { if (phase !== 'title') return; sound.play('tap'); library(lobby); }, onBack, ask });
     }
     setPhase('title');

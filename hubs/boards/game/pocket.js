@@ -1370,6 +1370,7 @@ follow();   // out from under a sheet at once, not when the scene is next drawn
 }
 watch.observe($('panel')); watch.observe($('play')); watch.observe($('home')); watch.observe($('place'));
 let held = 0, tapped = 0; const LULL = 350; el.addEventListener('pointerdown', () => { tapped = performance.now(); }, true);
+let lifted = Promise.resolve(); el.addEventListener('pointerdown', () => { lifted = new Promise(r => { const up = () => { removeEventListener('pointerup', up, true); removeEventListener('pointercancel', up, true); setTimeout(r, 60); }; addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true); }); }, true);
 function settle(p) {
 const n = ++held; let seen = 0; p.style.pointerEvents = 'none';
 const look = () => { if (n !== held) return; const left = Math.max(seen, tapped) + LULL - performance.now(); if (left > 0) setTimeout(look, left); else p.style.pointerEvents = ''; }; requestAnimationFrame(() => { seen = performance.now(); look(); });
@@ -1440,7 +1441,7 @@ let shouted = 0;
 function shout(t, cls = '') { const n = ++shouted; $('shout').innerHTML = `<span class="${cls && 'dp-' + cls}">${esc(t)}</span>`; setTimeout(() => { if (n === shouted) $('shout').innerHTML = ''; }, 1200); }
 const say = t => { $('said').textContent = t; };
 return {
-el, $, all, wide, layout, clear, also, sheet, home, hold, hud, jolt, intents, quiet, bubble, hush, mine: k => whose === k, get speaking() { return !!voice; }, popup, shout, say, up, told,
+el, $, all, wide, layout, clear, also, sheet, home, hold, hud, jolt, intents, quiet, bubble, hush, mine: k => whose === k, get speaking() { return !!voice; }, get lifted() { return lifted; }, popup, shout, say, up, told,
 set onAim(f) { onAim = f; },
 phase(p) { el.dataset.phase = p; if (p !== 'home') $('home').hidden = $('now').hidden = true; if (p !== 'place') $('place').hidden = true; layout(); },
 world(world) { W = world; W.onresize = layout; W.tick(follow); layout(); },
@@ -3505,7 +3506,7 @@ const ask = sound.here && !save.asked ? hear : null, onBack = () => { if (phase 
 const was = tonight.unpack(save.tonight); if (!was && save.tonight) save.night(null);
 if (was) screens.resume(page, was.night, save.fights, was.given, { onCarry: () => carry(was), onEnd: () => { save.night(null); sync.soon(); sound.play('tap'); lobby(); }, onBack, ask });
 else {
-const t = plan(), some = t.kits.length > 1 || t.pals.length || t.deep, P = more2(), pack = P && some ? P.packing.pack(W, t, lesson) : null; number = t.teach; t.lessons = { mood: t.mood && (P || !some) ? lesson('mood') : '' }; if (!P && some) more().then(() => { if (!closed && phase === 'title') lobby(); }, () => { });
+const t = plan(), some = t.kits.length > 1 || t.pals.length || t.deep, P = more2(), pack = P && some ? P.packing.pack(W, t, lesson) : null; number = t.teach; t.lessons = { mood: t.mood && (P || !some) ? lesson('mood') : '' }; if (!P && some) more().then(() => page.lifted).then(() => { if (!closed && phase === 'title') lobby(); }, () => { });
 if (t.pair) t.pair.forEach(g => { g.face = day.face(g.p)('calm'); }); screens.tonight(page, save, t, { pack, onPlace: id => { if (phase !== 'title') return; sound.play('page'); picked = id; lobby(); page.$('at-' + id).focus(); }, onTap: () => sound.play('pick'), onGo: i => begin(t.pair ? { ...t, mood: t.pair[i].mood } : t, pack ? pack.choice() : {}), onRead: () => { if (phase !== 'title') return; sound.play('tap'); library(lobby); }, onBack, ask });
 }
 setPhase('title');
