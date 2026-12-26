@@ -12,7 +12,7 @@
 'use strict';
 const { DEF, BAG } = require('../data/instruments.js'), { taught } = require('../data/lessons.js'), CHARMS = require('../data/charms.js'), KITS = require('../data/kits.js'), { GERMS, FIRST, byRegion } = require('../data/germs.js');
 const MOODS = require('../data/moods.js'), DEPTHS = require('../data/depths.js'), ROOM = require('../data/night-rooms.js'), TRADES = require('../data/encounters.js'), { scenes } = require('../data/scenes.js'), B = require('../data/balance.js'), STAFF = require('../data/staff.js');
-const fights = require('./fight.js'), path = require('./path.js'), { next, shuffle } = require('./rng.js');
+const fights = require('./fight.js'), path = require('./path.js'), { next, shuffle } = require('./rng.js'), LAST = 'finale';      // the region that isn't one: the night in Linwood's mouth (rules/dust.js). No path to choose, and halfway a camp
 const HEALTH = 60, CAMP = .3, GIFT = 25, PRICE = { instrument: 50, charm: 120, rare: 180, remove: 40 }, PAY = fights.PAY;
 
 /* pool: the instruments found so far (all of them if it isn't said). story: 1, 2 or 3, a region's upper, middle and boss night; 0 later.
@@ -26,7 +26,7 @@ function create({ seed = 1, region = 'gumwood', story = 0, kit = 'student', dept
   };
   if (gentle) n.gentle = true;      // only then: a night saved before there was any such thing has no line for it
   n.max = Math.min(K.health, depth >= 3 ? K.health - (HEALTH - DEPTHS[2].n) : K.health) + room(n, 'break', 'health'); n.hp = n.max;
-  n.bag = (teach === 1 ? BAG : K.bag).map(id => card(n, id)); n.path = teach === 1 ? { stops: [[{ kind: 'boss', to: [] }]] } : path.make(n, { depth, mood, region, garden: rooms.garden || 0, teach });
+  n.bag = (teach === 1 ? BAG : K.bag).map(id => card(n, id)); n.path = teach === 1 ? { stops: [[{ kind: 'boss', to: [] }]] } : region === LAST ? { stops: [[{ kind: 'tough', to: [0] }], [{ kind: 'camp', to: [0] }], [{ kind: 'boss', to: [] }]] } : path.make(n, { depth, mood, region, garden: rooms.garden || 0, teach });
   if (staff.includes('kit')) n.bag.push(card(n, STAFF.kit.tool)); if (staff.includes('amara')) for (const stop of n.path.stops.flat()) if (stop.kind === 'germ') stop.who = group(n);
   if (mood === 'family') n.family = ['scaling', 'handpiece', 'medicine', 'prevention', 'restoration'][Math.floor(next(n) * 5)];
   for (let i = room(n, 'lab', 'upgrade'); i > 0; i--) { const c = ripe(n)[0]; if (c) c.up = 1; }
@@ -84,7 +84,7 @@ function helperN(n, id) { return fights.helped({ helper: n.helper, mood: n.mood 
 function foes(n, kind) {
   const own = id => ({ hp: 1, pow: 1, ...B.germ[id] }), R = B.rested, rested = Math.min(R.most, Math.max(R.least, 1 + (R.usual - n.asked) * R.each)), deep = 1 + B.stop * n.at, tale = (n.story ? B.story[n.story - 1] : 1) * (B.teach[n.teach] || 1) * (n.gentle ? B.gentle : 1), one = (id, role, g = { hp: 1, pow: 1 }) => ({ id, scale: B[role].hp * (role === 'boss' ? rested : 1) * own(id).hp * g.hp * tale * (role === 'boss' ? 1 : deep), pow: B[role].pow * own(id).pow * g.pow * tale * (role === 'boss' ? 1 : deep) });
   const [tough] = byRegion(n.region, 'tough'), [boss] = byRegion(n.region, 'boss');
-  if (n.teach === 1) return [{ ...FIRST }];
+  if (n.teach === 1) return [{ ...FIRST }]; if (n.region === LAST) return [{ id: 'dust', n: kind === 'boss' ? 4 : 0 }];
   if (kind === 'tough') return [one(tough, 'tough')];
   if (kind === 'boss') {
     // a region's first two nights end with its tough germ, grown to a boss's size
@@ -109,7 +109,7 @@ function settle(n) {
   if (s.grew) n.max += s.grew; n.hp = Math.min(n.max, s.hp); n.asked += s.asked; n.right += s.right; n.best = Math.max(n.best, s.best); n.streak = s.streak; n.tally = s.tally; n.coin = s.coin; n.lost += s.stolen; n.earned.tips += s.tips;
   s.friends.forEach(id => { if (!n.friends.includes(id)) n.friends.push(id); }); n.fight = null; n.offer = null;
   if (s.over === 'lose') { n.won = false; n.stage = 'over'; return n; }
-  cleared(n); if (kind === 'boss') { n.won = true; n.stage = 'over'; n.offer = room(n, 'surgery', 'carry') && n.charms.length ? n.charms.slice() : null; return n; }
+  cleared(n); if (n.region === LAST) { n.stops += 3; if (kind !== 'boss') { n.stage = 'path'; return n; } } if (kind === 'boss') { n.won = true; n.stage = 'over'; n.offer = room(n, 'surgery', 'carry') && n.charms.length ? n.charms.slice() : null; return n; }
   if (kind === 'tough' && n.charms.includes('lunchbox')) heal(n, CHARMS.lunchbox.n);
   n.offer = some(n, 3); n.stage = 'pick'; if (kind === 'tough') n.after = Array(n.mood === 'fullmoon' ? 2 : 1).fill('charm');
   return n;

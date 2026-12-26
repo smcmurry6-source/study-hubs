@@ -23,15 +23,150 @@ seat: { names: { linwood: AFTER.linwood.name }, lines: [
 ['linwood', 'linwood:pointing', 'What have you put, on my chart?', 'uneasy'],
 ['you', 'linwood:laughing', '“Weather, poor. Patient, trying.”', ''],
 ] },
-wait: ['He’s in the chair', 'Dr. Linwood says he can wait. That’s as far as the story goes for now: the last night is still being made, and it will carry on from right here. Tonight’s an ordinary night.'],
+NIGHT: {
+NAMES: { sweet: AFTER.sweet.name, timmy: 'Timmy', calculus: 'Old Calculus', wisdom: 'Old Wisdom' },
+FRIENDS: { linwood: AFTER.linwood.name, marlo: 'Marlo', dot: 'Dot', juno: 'Juno', gus: 'Gus', fern: 'Fern', quill: 'Quill', nell: 'Nell', pip: 'Pip', rosa: 'Rosa', theo: 'Theo', ines: 'Ines', wes: 'Wes', amara: 'Amara', kit: 'Kit' },
+DOWN: [['linwood', 'Who’s that in your bag?'], ['timmy', 'A friend. It’s shy.'], ['linwood', 'They usually are.']],
+LAYERS: [
+{ way: [['sweet', 'It smells like him.']], above: 'Nine seconds dark, one bright. I’ll do it the other way around tonight.', below: 'Eleven years? Amateur. Move over. I’ll do this side.' },
+{ way: [['sweet', 'He never could dust.']], above: 'I’ve blown flour off worse than this. Stand back.', after: [['timmy', 'That one’s not coming back.'], ['sweet', 'He’ll want to keep it.']] },
+{ above: 'There’s always a fourth one. Left a bit. Left. There.' },
+{ way: [['sweet', 'He kept all of it. Look. He kept every place we went.']], above: 'Hold it still a while. Keep it company. It’s mostly that.' },
+{ above: 'Don’t pull. It’ll let go when it’s ready.' },
+{ way: [['sweet', 'He got old without telling me.']], above: 'I won’t say how it ends. I honestly don’t know.', below: 'Is it a riddle? No? Pity. I’ll push, then.' },
+{ above: 'It’s a request stop. Somebody’s requesting. Go on.' },
+{ way: [['sweet', 'There’s our seat.']], above: 'You can do it! I’ve SEEN you do it! It was MY tooth!', below: 'I’ll do this one. It’s ours.' },
+],
+DOES: { marlo: 'Everything’s uncovered', dot: 'A third of it, gone', juno: 'Pick one to take now', gus: 'Nothing settles for a while', fern: 'Set instruments work twice', quill: 'Your next right answer counts twice', nell: '1 more energy, now and next turn', pip: 'A little from everybody' },
+CAMP: [['lamplighter', 'I’ve lit one like this. A long time ago. There were two of them.'], ['rosa', 'The kettle’s on. It’ll be on when you come up, too.'], ['theo', 'Little and often.'], ['ines', 'Next one’s already in your hand. Look down.'], ['wes', 'I made you a spare. I made you nine.'], ['amara', 'There’s nothing behind you. I’ve looked. Keep going.'], ['kit', 'Left pocket. No. The other left.']],
+FIRE: ['Halfway', 'They’ve all come. Every one has brought a very small blanket.', 'The bag’s been filled again.'],
+},
+};
+});
+def("last.js", function(module, require){
+'use strict';
+const { NIGHT: { NAMES, FRIENDS, LAYERS, DOWN, CAMP, FIRE, DOES } } = require("data/finale.js");
+const CSS = `.dp-game .dp-card.dp-dusty{--c:#a9a5b2;filter:grayscale(.9) brightness(1.04);opacity:1}
+.dp-game .dp-dusty::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;background:var(--dust) 50% -2px/126% auto no-repeat;image-rendering:pixelated}
+.dp-game .dp-card.dp-dusty b,.dp-game .dp-card.dp-dusty span:not(.dp-cost){position:relative;z-index:2;color:#3b1d3f;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff}
+.dp-game #dp-bubble b{display:block;font:inherit;font-size:19px;color:var(--plum)}.dp-game .dp-voices li{grid-template-columns:1fr}`;
+module.exports = g => {
+const { page, W, sound } = g, el = page.el; looks(page); el.style.setProperty('--dust', `url(${W.still('ldrift', 0)})`);
+async function said(who, text) {
+const from = NAMES[who] ? who : 'above', name = NAMES[who] || FRIENDS[who]; page.quiet(); W.sprout('says', from); let go; const tap = new Promise(r => { go = r; }), t = performance.now(), on = e => { if (performance.now() - t > 300 && !(e.key && e.key.length > 1 && !['Enter', 'ArrowRight'].includes(e.key))) go(); };
+el.addEventListener('pointerdown', on, true); document.addEventListener('keydown', on, true); await Promise.race([page.bubble(() => W.sprout('over', from), text, 1500 + text.length * 44, null, name), tap]);
+el.removeEventListener('pointerdown', on, true); document.removeEventListener('keydown', on, true); page.hush(); W.sprout('says', '');
+}
+const all = async list => { for (const [who, text] of list || []) { if (who === 'sweet') await W.sprout('out'); await said(who, text); } };
+const note = t => page.popup({ x: 8, y: 96 }, t, 'note');
+const DUST = {
+off() { sound.play('throw'); note('Blown off'); },
+on() { sound.play('dose'); },
+async above(e) { sound.play('door', 0, 0, .3); await said(e.who, LAYERS[e.layer].above); if (e.who === 'gus') W.sprout('held', 3); sound.play(e.who === 'pip' ? 'friend' : 'set'); note(DOES[e.who]); await W.wait(200); },
+async below(e) {
+if (e.who === 'sweet') { await W.sprout('out'); await said('sweet', LAYERS[e.layer].below); return W.sprout('sweep'); }
+await W.sprout('come', e.who); if (LAYERS[e.layer].below) await said(e.who, LAYERS[e.layer].below); await W.sprout('push'); W.later(() => W.sprout('leave'), 700);
+},
+async clear(e) { page.quiet(); g.show().foes[e.foe].hp = 0; g.draw(); W.later(() => sound.play(e.layer === 7 ? 'bosscleared' : 'cleared'), 250); await W.sprout('clear', e.layer); W.cheer(2); await all(LAYERS[e.layer].after); await W.wait(200); },
+async next(e) { const f = g.show().foes[e.foe]; f.hp = e.hp; f.dose = 0; f.numb = false; W.dose(e.foe, 0); g.draw(); await W.sprout('walk', e.layer); await all(LAYERS[e.layer].way); },
+};
+return {
+dust: e => DUST[e.what] && DUST[e.what](e),
+async blow(e) { if (e.family === 'heal') sound.play('heal'); else sound.play('throw', 0, .04); W.sprout('blow', e.family); g.hit(e.hit, false, e.family === 'heal' ? 'heal' : ''); await W.wait(260); },
+async down(e) { page.quiet(); g.gone(e.foe); if (g.S().foes[e.foe].x.layer === 7) { sound.duck(4200); await W.wait(900); } },
+async hello() { const s = g.S(); if (s.turn > 1 || s.asked || s.phase !== 'question' || s.foes[0].x.layer) return; await all(DOWN); await all(LAYERS[0].way); },
+begin() { W.sprout('layer', g.S().foes[0].x.layer); },
+};
+};
+const looks = page => { if (page.$('dusty')) return; const s = document.createElement('style'); s.id = 'dp-dusty'; s.textContent = CSS; page.el.append(s); };
+module.exports.camp = (page, { staff, pals }, onRest) => {
+const [title, all, bag] = FIRE, said = CAMP.filter(([who]) => who === 'lamplighter' || staff.includes(who)).map(([who, text]) => `<li><div><b>${who === 'lamplighter' ? 'The Lamplighter' : FRIENDS[who]}</b> ${text}</div></li>`); looks(page);
+page.sheet(`<div class="dp-body"><h2>${title}</h2><ul class="dp-lines dp-voices">${said.join('')}</ul><p class="dp-lead">${pals ? all + ' ' : ''}${bag}</p></div><div class="dp-foot"><button type="button" class="dp-go" id="dp-rest">Rest, and go on</button></div>`, title); page.$('rest').onclick = onRest;
+};
+});
+def("world/linwood.js", function(module, require){
+'use strict';
+const { TAU, PI, clamp, lerp, rand, pick, hex, C } = require("world/kit.js"), LOOK = require("world/looks.js");
+const MODELS = ['lgum', 'lcliffs', 'lcanal', 'lwharf', 'lmeadow', 'lcave', 'lstation', 'lfair'], AT = 50, GAP = 250, GRAY = ['#d9d6de', '#b9b5c2', '#f0eef2', '#9d98a8'].map(hex);
+LOOK.LOOKS.dust = { sheet: 'ldrift', k: .72, w: 1.05, map: [[32, 38]], gray: 1, mute: 1, goo: GRAY, chips: GRAY, glow: [.7, .7, .8], face: [0, 26, 70], reach: 60, moves: { settle: 'settle' } };
+const FOLK = { calculus: { n: 'lcalc', map: [[20, 73]], x: 112, heavy: 1, h: 92 }, bruxa: { n: 'lbruxa', map: [[15, 121], [16, 121], [17, 122]], x: 116, h: 104, asleep: 1 }, wisdom: { n: 'lwise', map: [[15, 107], [16, 24], [17, 41]], x: 114, h: 90 } };
+const LIT = [[[-2, 40, 60]], [], [[-34, 26, 40], [30, 28, 40]], [[41, 44, 50]], [], [[-2, 20, 46]], [[-64, 44, 40], [58, 48, 40]], [[4, 45, 34], [22, 42, 34], [42, 44, 34], [-30, 14, 40]]];
+const RUGS = [[[56, 48]], [[56, 21]], [[56, 7]], [[56, 40]], [[56, 52]], [[56, 11]], [[56, 49]]];
+module.exports = function linwood(w) {
+const { bit, burst, ring, glow, puffs, tween, wait, shake, sfx, calm, V } = w, color = Array(8).fill(0), MOTES = Array.from({ length: 70 }, () => ({ x: rand(0, 460), y: rand(0, 200), z: Math.random() < .3 ? 120 : rand(-60, 60), v: rand(3, 9), p: rand(0, TAU), s: Math.random() < .25 ? 1 : .5 }));
+let at = 0, G = null, who = null, sweet = null, camp = null, above = 0, up = false, held = 0, air = 0, songs = 0;
+const drift = () => G().find(g => g.id === 'dust'), sum = () => color.reduce((a, b) => a + b, 0), spot = i => AT + (i - at) * GAP;
+function along(n, X, Y, p, y, z, need, o) {
+const E = w.E, r = E.SPR[n].f[0], W = r[2] - 1, left = V.x * p - V.ax + r[4] + at * GAP * p, k = clamp(sum() - need, 0, 1);
+for (let i = Math.floor(left / W); i * W - left < E.vw; i++) for (const under of n === 'far' ? [0, 1] : [0]) { const x = Math.round(X(i * W - at * GAP * p + (i % 2 ? r[2] - 2 * r[4] : 0), p)), yy = Math.round(y), q = { ...o, sx: i % 2 ? -1 : 1, ...(under && { sy: -1 }) }, at1 = under ? yy - r[5] * 2 + 1 : yy; if (under && yy - r[5] <= 0) continue; if (k < 1) E.spr(n, 0, x, at1, z - under, { ...q, gray: 1 }); if (k > 0) E.spr(n, 0, x, at1, z - under, { ...q, map: LOOK.HEALED, show: k }); }
+}
+function model(i, X, Y, fl) {
+const E = w.E, x = X(spot(i)), y = Y(-6), k = color[i]; if (x < -100 || x > E.vw + 100) return; const n = MODELS[i], f = n === 'lmeadow' && k > .6 && songs > w.time ? (w.time * 4 | 0) % 2 : 0;
+if (i === 1) E.spr('llost', 0, x, y, -31, { gray: 1 }); if (k < 1) E.spr(n, f, x, y, -30, { gray: 1 }); if (k > 0) { E.spr(n, f, x, y, -30, { show: k }); if (i === 2) E.spr('lwater', calm ? 0 : (w.time * 5 | 0) % 4, x, y, -30, { show: k }); }
+if (k > .3) for (const [a, b, r] of LIT[i]) E.light(x + a, y - b, 0, r * 1.7, .75 * k * fl(i + a), C.warm, .3 * k); if (k > .3 && !camp) E.light(x, y - 50, 70, 130, .32 * k, C.warm, 0);
+}
+function draw({ X, Y, dt, fl }) {
+const E = w.E, all = sum(), t = calm ? 0 : w.time; air += dt * (held > 0 ? .06 : 1); held = Math.max(0, held - dt);
+along('far', X, Y, .35, Y(34, .5), -560, 6); along('village', X, Y, .8, Y(0, .95), -70, 4); along('ground', X, Y, 1, Y(0), 0, 2); along('ceil', X, Y, .62, Y(Math.max(176, V.top - 34), .8), -90, 5); along('fore', X, Y, 1.35, Y(-74, 1.3), 330, 3, { bias: -.16 });
+for (let i = 0; i < 8; i++) model(i, X, Y, fl);
+MOTES.slice(0, Math.round(70 - all * 7)).forEach(m => { const x = ((m.x + Math.sin(air * .5 + m.p) * 7 - at * GAP + 4600) % 460) - 215 + V.x, y = (m.y - air * m.v) % 200; E.fx(0, X(x), Y(y < 0 ? y + 200 : y), m.z, m.s, m.s, 0, 0, GRAY[2], held > 0 ? .95 : .6, false); });
+above = lerp(above, up ? 1 : 0, 1 - Math.exp(-5 * dt)); if (above > .03) { E.light(X(-6), Y(150), 70, 210, .6 * above, C.warm, .1 * above); for (const [a, r] of [[.16, 34], [.12, 58]]) E.fx(1, X(-6), Y(120), 60, r, 128, 0, 0, C.gold, a * above, true); }
+if (who) { const F = FOLK[who.id], y = who.y || 0; E.spr(F.n, who.f, X(who.x), Y(y - 6), 44, { map: F.map, sx: who.back ? -1 : 1, sy: 1 + (calm ? 0 : Math.sin(t * 2.4) * .008), bias: .05 }); E.shadow(X(who.x), Y(-6) + 2, 42, 46); }
+if (sweet) { const S = sweet, [a, n] = E.SPR.sweets.a[S.set], f = S.set === 'stand' ? (t % 3.6 > 3.4 ? 2 : (t * 1.4 | 0) % 2) : S.set === 'talk' ? (t * 6 | 0) % 2 : S.set === 'run' ? (w.time * 11 | 0) % 4 : (t * 5 | 0) % n; E.spr('sweets', a + f, X(S.x), Y(S.y - 11), 66, { sx: S.left ? -1 : 1, bias: .09 }); E.shadow(X(S.x), Y(-11) + 1, 64, 10); }
+if (camp) camp.forEach((p, i) => { const h = calm ? 0 : Math.max(0, Math.sin(t * 2.1 + i * 1.7)) ** 12 * 3; E.spr(LOOK.pal(p.id), (t * 1.6 + i * .7 | 0) % 2, X(p.x), Y(p.y + h), p.z, { map: p.id === 'gingi' ? null : LOOK.worn(p.id), sx: p.x > 30 ? 1 : -1, bias: -.12 }); E.spr('lcosy', 0, X(p.x), Y(p.y + h - 1), p.z + 7, { map: RUGS[i % 7], sx: p.x > 30 ? .72 : -.72, sy: .66, bias: -.06 }); E.shadow(X(p.x), Y(p.y) + 1, p.z - 1, 11); });
+return .1 + all * .09;
+}
+const cloud = (x, y, x1, y1, life, n = 1) => { for (let i = 0; i < n; i++) { const a = rand(-6, 6), b = rand(-6, 6), up1 = rand(30, 70); bit({ k: 5, x: x + a, y: y + b, vx: (x1 - x + rand(-7, 7)) / life, vy: (y1 - y) / life + up1, g: up1 * 2 / life, s: rand(2, 4), s1: rand(4, 7), life, c: pick(GRAY), a: .85, z: 92 }); } };
+const run = async (o, to, ms) => { const a = o.x; o.left = to < a; o.set = 'run'; await tween(ms, k => { o.x = lerp(a, to, k); }, 'lin'); o.left = false; o.set = 'stand'; };
+let T = null, setA = null, rest = null, pose = null;
+const DO = {
+layer(n) { at = n; for (let i = 0; i < 8; i++) color[i] = i < n ? 1 : 0; who = null; camp = null; if (n) sweet = { x: -30, y: 0, set: 'stand' }; },
+camp(pals) { DO.layer(4); at = 3.5; sweet = { x: 47, y: 0, set: 'stand', left: true }; camp = pals.slice(0, 21).map((id, i) => {
+const n = Math.floor((i + 1) / 2) * (i % 2 ? 1 : -1), j = i - 11, m = Math.floor(j / 2); return i < 11 ? { id, x: 30 + n * 19, y: n % 2 ? -21 : -18, z: n % 2 ? 108 : 100 } : j % 2 ? { id, x: -66 - m * 20, y: -6, z: 30 } : { id, x: 106 + m * 20, y: -6, z: 30 };
+}); },
+over: k => k === 'above' ? { x: 0, y: Math.min(128, V.top - 58) } : k === 'sweet' && sweet ? { x: sweet.x, y: Math.abs(sweet.x - T.x) < 40 ? 58 : 26 } : who && k === who.id ? { x: who.x - 8, y: FOLK[k].h } : { x: T.x, y: 66 },
+says(k) { up = k === 'above'; if (sweet && ['stand', 'talk'].includes(sweet.set)) sweet.set = k === 'sweet' ? 'talk' : 'stand'; if (who && !FOLK[who.id].asleep) who.f = k === who.id ? 2 : 0; },
+async out() { if (sweet) return; sweet = { x: T.x - 8, y: 34, set: 'up' }; sfx('page', T.x); const S = sweet; await tween(420, k => { S.x = lerp(T.x - 8, -30, k); S.y = 34 * (1 - k * k) + Math.sin(k * PI) * 12; }, 'lin'); S.set = 'stand'; S.y = 0; sfx('step', S.x); puffs(S.x, -8, 3, { s: 2, s1: 4, z: 60 }); },
+blow(by) { const F = drift(); if (!F) return; const c = by === 'heal' ? C.mint : GRAY; F.flash = .5; F.sx = 1.05; F.sy = .92; shake(2); burst(F.x - 10, 22, 16, { k: 5, c: GRAY, v: 80, up: 34, g: -20, dr: 1.8, s: 3, s1: 7, life: .8, floor: null, z: 90, a: .8 }); if (by === 'heal') burst(F.x - 10, 26, 10, { k: 2, c, v: 60, up: 30, g: -20, s: 4, s1: .5, life: .7, add: true, floor: null, z: 94 }); },
+async come(id) {
+const F = FOLK[id]; w.span = { more: 40, x: 32 }; w.home(); who = { id, x: 236, f: 0 }; const V1 = who; if (F.asleep) sfx('snore', 120); const n = F.asleep ? 5 : 4;
+for (let i = 0; i < n; i++) { const a = V1.x, b = lerp(236, F.x, (i + 1) / n); await tween(F.asleep ? 250 : 210, k => { V1.x = lerp(a, b, k); V1.y = Math.sin(k * PI) * (F.asleep ? 2 : 6); }); if (F.heavy) { sfx('land', 90); shake(4); } else sfx('step', 90); puffs(V1.x, 0, F.heavy ? 6 : 2, { w: 30 }); } V1.y = 0;
+},
+async push() { const V1 = who; if (!V1) return; const F = FOLK[V1.id], d = drift(), x = V1.x; for (const f of F.asleep ? [3, 4] : [3, 4, 5]) { V1.f = f; await wait(F.asleep ? 260 : 110); } if (F.asleep) sfx('snore', V1.x); sfx('land', 60); shake(6); await tween(150, k => { V1.x = x - 16 * k; }, 'in'); if (d) { d.flash = .6; d.sx = .9; d.sy = 1.08; } burst(66, 24, 22, { k: 5, c: GRAY, v: 120, dir: PI * .8, arc: .8, up: 20, g: 10, dr: 1.8, s: 4, s1: 9, life: .9, floor: null, z: 92, a: .85 }); await wait(160); await tween(260, k => { V1.x = lerp(x - 16, x, k); }); V1.f = F.asleep ? 1 : 0; },
+async leave() { const V1 = who; if (!V1) return; V1.back = true; const x = V1.x; await tween(900, k => { V1.x = lerp(x, 270, k); V1.y = Math.abs(Math.sin(k * PI * 4)) * 4; }, 'lin'); if (who === V1) who = null; w.span = null; w.home(); },
+async sweep() { await DO.out(); const S = sweet; await run(S, 4, 380); for (let i = 0; i < 3; i++) { S.set = 'push'; await tween(200, k => { S.x = lerp(4 + i * 7, 11 + i * 7, k); }, 'in'); sfx('set', S.x); DO.blow('sweet'); await wait(110); } S.set = 'stand'; },
+async clear(n) {
+const F = drift(), all = n === 7; if (F) { sfx('throw', F.x); for (let i = 0; i < 26; i++) bit({ k: 5, x: F.x + rand(-56, 56), y: rand(0, 34), vx: rand(20, 120), vy: rand(10, 70), g: -14, dr: 1, s: rand(3, 5), s1: rand(7, 12), life: rand(.7, 1.3), c: pick(GRAY), a: .85, z: rand(20, 95) }); await tween(420, k => { F.sy = 1 - k * .9; F.sx = 1 + k * .14; F.x = F.home + k * 16; }, 'in'); F.on = false; F.x = F.home; }
+sfx('bloom', AT); if (n === 4) songs = w.time + 2.6; if (all) { w.flash = .3; w.flashC = [1, .96, .84]; } for (let i = 0; i < 14; i++) bit({ k: 2, x: AT + rand(-66, 66), y: rand(4, 60), vy: rand(6, 22), s: rand(3, 6), s1: .5, life: rand(.7, 1.6), c: pick(C.spark), add: true, z: 70 }); ring(AT, 30, C.gold, 84, .6); await tween(all ? 1800 : 900, k => { color[n] = k; }); color[n] = 1;
+},
+async walk(n) {
+const from = at, F = drift(); if (F) { F.on = true; F.deep = 0; rest(F); } if (sweet) sweet.set = 'run'; setA(T, 'run', 13); for (let i = 0; i < 9; i++) sfx('step', T.x, i * 170);
+await tween(1600, k => { at = lerp(from, n, k); if (F) { F.home = 56; F.x = 56 + (n - at) * GAP; } if (Math.random() < .25) puffs(T.x - 8, 2, 1, { s: 2.4, s1: 4.5, c: GRAY }); }); at = n; if (F) F.x = F.home; if (sweet) sweet.set = 'stand'; rest(T);
+},
+held(n) { held = n; },
+};
+return {
+draw, still: true, lamps: [], dark: -1, ride: () => 0, picture: () => ['mappic', []], wrapper() { }, ribbon() { }, tilt() { }, bleed() { }, cleared() { }, well() { }, reset() { up = false; who = null; },
+sprout: (k, what) => DO[k] ? DO[k](what) : undefined,
+env(e, well) { const all = sum() / 8; return { ...e, amb: [.23 + all * .07, .12, 0, 0], moon: [.35, .72, -.6, .22 + all * .14], moonC: [lerp(.8, 1.1, all), lerp(.82, .95, all), lerp(1, .85, all), 1], fogC: [lerp(.3, .46, all), lerp(.29, .32, all), lerp(.36, .42, all), 1], fog: [-60, 520, .8, 0], bg0: [.1, .09, .13], bg1: [.09, .08, .12], warm: [1 + all * .05, 1 + all * .03, 1], vig: .5 - all * .2, bloom: .62 }; },
+ways(k) {
+G = () => k.all; ({ T, setA, rest, pose } = k);
+return {
+async settle(F, hits, land, m) {
+const on = m.kept; sfx('throw', F.x); F.sx = 1.05; F.sy = .95; for (let i = 0; i < 5; i++) { if (on === 'numb') cloud(F.x - 20, 30, rand(-30, 60), rand(70, 100), 1, 2); else cloud(F.x - 26, 28, T.x + (on ? 28 : 12), on ? 36 : 46, .55, 3); await wait(90); }
+if (on === 'numb') { held = 2.4; ring(20, 80, C.blue, 60, .6); return wait(420); } await wait(330); if (on) { pose(T, 'dam', 2); ring(T.x + 24, 34, C.mint[0], 40, .35); burst(T.x + 26, 34, 10, { k: 5, c: GRAY, v: 60, up: 20, g: -10, dr: 2, s: 3, s1: 6, life: .6, floor: null, z: 92 }); } else { T.flash = .35; T.sy = .94; T.sx = 1.05; burst(T.x + 10, 46, 9, { k: 5, c: GRAY, v: 40, up: 16, g: -8, dr: 2, s: 3, s1: 6, life: .7, floor: null, z: 92 }); } await wait(260); rest(T);
+},
+};
+},
+};
 };
 });
 def("world/finale-film.js", function(module, require){
 'use strict';
-const { clamp, lerp, C } = require("world/kit.js"), M = require("world/atlas.js").mat, HOUSE = -150, DOOR = HOUSE + 24, TOP = 206, PRAC = 128, OURS = PRAC + 46;
+const { clamp, lerp, C } = require("world/kit.js"), LOOK = require("world/looks.js"), M = require("world/atlas.js").mat, HOUSE = -150, DOOR = HOUSE + 24, TOP = 206, PRAC = 128, OURS = PRAC + 46;
 const INK = [.28, .13, .28];
 const say = (s, who, words, alt, more) => ({ s, who, say: words, ms: Math.ceil((1400 + 260 * words.split(' ').length) / 100) * 100, ...(alt && { alt }), ...more }), see = (s, ms, alt, more) => ({ s, ms, alt, ...more });
-const ON = ['finale', 'opening'];
+const ON = ['finale', 'opening'], DEEP = ['finale', 'burrow', 'opening'];
 const HAND = { a: [0, 0, 6, 1, 7, 9, 7], b: [8, 8, 14, 9, 9, 9, 14], c: [0, 0, 6, 9, 8, 9, 6], d: [1, 1, 7, 9, 9, 9, 7], e: [0, 0, 6, 9, 15, 8, 6], f: [3, 4, 14, 4, 4, 4, 4], g: [0, 0, 7, 9, 9, 7, 1, 1, 6], h: [8, 8, 14, 9, 9, 9, 9], i: [4, 0, 4, 4, 4, 4, 4], k: [8, 8, 9, 10, 12, 10, 9], l: [4, 4, 4, 4, 4, 4, 2], m: [0, 0, 15, 11, 11, 11, 9], n: [0, 0, 14, 9, 9, 9, 9], o: [0, 0, 6, 9, 9, 9, 6], p: [0, 0, 14, 9, 9, 9, 14, 8, 8], r: [0, 0, 11, 12, 8, 8, 8], s: [0, 0, 7, 8, 6, 1, 14], t: [4, 4, 14, 4, 4, 4, 3], u: [0, 0, 9, 9, 9, 9, 7], v: [0, 0, 9, 9, 9, 6, 6], w: [0, 0, 9, 9, 11, 15, 6], y: [0, 0, 9, 9, 9, 7, 1, 1, 6],
 A: [6, 9, 9, 15, 9, 9, 9], C: [6, 9, 8, 8, 8, 9, 6], E: [15, 8, 8, 14, 8, 8, 15], I: [14, 4, 4, 4, 4, 4, 14], M: [9, 15, 15, 9, 9, 9, 9], Y: [9, 9, 9, 7, 1, 1, 6], L: [8, 8, 8, 8, 8, 8, 15], '.': [0, 0, 0, 0, 0, 4, 4], ',': [0, 0, 0, 0, 0, 4, 4, 8], '’': [4, 4, 8] };
 const hand = (k, l, x, y, z, c, o) => { const x0 = Math.round(k.X(x)), y0 = Math.round(k.Y(y)); [...l].forEach((ch, n) => (HAND[ch] || []).forEach((row, q) => { for (let m = 0; m < 4; m++) if (row & 8 >> m) { let e = m; while (e < 3 && row & 8 >> e + 1) e++; k.E.fx(0, x0 + n * 5 + (m + e + 1) / 2, y0 + q + .5, z, (e - m + 1) / 2, .5, 0, 0, c, o, false); m = e; } })); };
@@ -137,6 +272,47 @@ return { who: i === 9 ? 112 : i === 10 ? -96 : 52, cam: i === 9 ? [lerp(118, 106
 },
 };
 };
+const home = k => {
+const { w, E, V, X, Y, put, light, shade, box, walks, idle, ease, rnd, NIGHT, INDOORS, WARM, MOON } = k, { at, one, tim, tail, sits, lobby, chat } = stage(k), WHO = ['marlo', 'dot', 'juno', 'gus', 'fern', 'quill', 'nell', 'pip'];
+const bottom = (lit, all) => { const o = { map: LOOK.HEALED }; put('far', 0, 0, 34, -560, o, .35); put('village', 0, 0, 0, -70, o, .8); put('ground', 0, 0, 0, 0, o); if (E.vh > 180) box(V.x, -170, 40, E.vw, 100, [.05, .03, .08], 1); return { ...NIGHT, amb: [all + lit * .05, all * .5, 0, 0], moon: [.35, .72, -.6, all * 1.4 + lit * .05], moonC: [.55, .85, 1.45, 1], fog: [-60, 520, 1, 0], fogC: [.02 + all * .5, .015 + all * .4, .04 + all * .9, 1], bg0: [.02, .012, .035], bg1: [.02, .012, .035], bloom: .8 }; };
+const small = (f, x, y, z, s, o) => put('sweets', f, x, y, z, { sx: s, sy: s, bias: .1, ...o });
+const surgery = told => {
+box(-150, 84, -160, 30, 28, [.08, .08, .2], 1); for (let n = 0; n < 9; n++) box(-174 + rnd(n) * 48, 62 + rnd(n + 20) * 30, -158, .5, .5, C.snow[1], .8); box(150, 40, -160, 18, 42, [.86, .56, .32], 1); put('rfern', told, 146, -2, -76, { bias: .1 }); put('rpip', told, 138, -3, -70, { bias: .1 }); light(142, 50, -40, 70, 1, WARM);
+put('oper', 0, 0, 0, 0); light(-14, 92, 60, 120, .85, [1.25, 1.1, .85], .1); light(-20, 30, 80, 130, .4, WARM); light(138, 26, 26, 62, .7, WARM, .1); light(-150, 70, 40, 90, .35, MOON, .03);
+}, chair = (a, n) => { put('recl', at('recl', a, n), -8, -5, 24, { bias: .04 }); for (const x of [-22, 0]) shade(x, -5, 24, 26); };
+const NIGHTLY = { ...INDOORS, amb: [.15, .08, 0, 0], moonC: [].concat(MOON, 1) };
+return {
+below(t, i) {
+const on = i ? 0 : t < 2 ? 1 : t < 3.5 ? k.still ? .5 : [1, .2, .7, .1, .5, .05, .3][Math.floor(t * 7) % 7] : 0, env = bottom(on, i ? .004 : .035 * (1 - ease(3.4, 4.2, t))), sx = -6;
+const out = i ? 1 : ease(3.5, 3.9, t); if (out) box(V.x, 20, 290, E.vw, E.vh, [.016, .01, .03], out);
+if (!i) { put('sbench', 0, 40, -8, 6); shade(40, -8, 6, 30); tim(t > 2.2 ? 'up' : 'stand', t > 2.2 ? 0 : idle(t, 0), -40, -8, 44); small(at('sweets', 'stand', 0), sx, -9, 50, .6); } if (on) { light(-16, 26, 70, 84, .95 * on, WARM, .08 * on); light(36, 20, 60, 80, .75 * on, WARM, .02); }
+if (i) { const blink = !k.still && (t + i) % 2.9 < .13, down = i === 3 ? ease(.5, 1.1, t) : 0; for (const d of [-1, 1]) { box(sx + d * 4, 2.6 - down * 2, 300, 1.5, blink ? .5 : 2.5 - down * 1.5, C.white, 1); E.fx(1, X(sx + d * 4), Y(2.6 - down * 2), 299, 7, 8, 0, 0, C.snow[1], .16, true); } }
+if (i === 2) for (const s of [1.1, 3.3]) { const q = t - s; if (q > 0 && q < .5) box(34, 74 - 330 * q * q, 300, .5, 1.5, [.5, .7, 1], .8); else if (q >= .5 && q < 1.1 && !k.still) for (const d of [-1, 1]) box(34 + d * (q - .5) * 16, -8, 300, 1.6, .5, [.5, .7, 1], .7 * (1.1 - q) / .6); }
+return { who: i ? sx : -10, cam: i ? [sx, 12, 96] : [0, lerp(44, 34, ease(0, 3, t)), lerp(150, 126, ease(0, 3.4, t))], env };
+},
+late(t, i) {
+surgery(i || t > 1 ? 1 : 0); one('rosaside', i === 5 ? 'talk' : 'stand', i === 5 ? chat(t, .2, 1.8) : idle(t, 3), -68, -3, 14); const hum = Math.floor((t - .6) / .85);
+if (i === 4) chair('up', t > 1.7 ? 1 - chat(t, 1.7, 3.6) : 0); else if (i === 5) chair('up', 0); else if (i === 6) { if (t < 1.3) chair('up', 2); else chair('shut', 1 - chat(t, 1.5, 2.9)); } else chair('hum', k.still ? 0 : hum < 0 || hum > 4 ? 2 : hum % 2);
+if (i === 7) [0, 4, 2, 7, 5].forEach((up, n) => { const q = t - .6 - n * .85; if (q < 0 || q > 3.2) return; const x = -34 + n * 9 + q * 5, y = 66 + up * 1.6 + q * 9, a = Math.min(1, q * 5) * Math.min(1, (3.2 - q) * 1.2); box(x, y, 200, 1.5, 1, C.gold, a); box(x + 1.5, y + 3.5, 200, .5, 3.5, C.gold, a); box(x + 2.5, y + 6, 200, 1, .5, C.gold, a); E.fx(1, X(x), Y(y + 2), 199, 8, 8, 0, 0, C.gold, .22 * a, true); });
+const pan = i === 4 ? ease(.9, 2.3, t) : 1; return { who: lerp(140, i === 5 ? -56 : -34, pan), cam: i === 4 ? [lerp(118, -8, pan), 48, lerp(110, 132, pan)] : i === 5 ? [-30, 50, 126] : i === 6 ? [-16, 50, 108] : [-10, lerp(52, 62, ease(0, 5, t)), lerp(108, 134, ease(0, 5, t))], env: NIGHTLY };
+},
+run(t) {
+const p = walks(-120, 96, -.4, 3.5, t), f = k.still ? 0 : p.f, env = bottom(0, .07), hop = k.still ? 0 : Math.abs(Math.sin(t * 13)) * 3; put('sbench', 0, -70, -8, 6); tim('led', f, p.x, -8, 44); small(at('sweets', 'lead', k.still ? 0 : Math.floor(t * 13) % 4), p.x + 35, -9 + hop, 50, .6); shade(p.x + 35, -9, 50, 8); light(p.x + 36, 10, 80, 74, .85, [1.3, 1.12, 1.05], .16); light(p.x, 20, 90, 60, .35, WARM);
+return { who: p.x + 20, cam: [p.x + 26, 34, 128], env };
+},
+visit(t, i) {
+surgery(1); const no = i === 12; chair('look', no ? t > .9 && t < 1.3 ? 3 : 2 : t < .8 ? 0 : 3 - chat(t, .9, 2.4)); one('rosaside', 'stand', 0, -68, -3, 14); tim('got', 0, 44, -17, 70, true); small(at('sweets', no ? 'stand' : 'up', 0), 21, 13, 82, .5, { sx: -.5 }); light(24, 36, 110, 60, .5, WARM, .04);
+return { who: no ? -16 : 14, cam: no ? [2, 42, 100] : [lerp(20, 12, ease(0, 2, t)), 44, lerp(104, 116, ease(0, 2, t))], env: NIGHTLY };
+},
+mitt(t, i) {
+put('oper', 0, 30, -70, -170, { sx: 2.2, sy: 2.2, bias: -.1 }); box(V.x, 30, -90, E.vw, E.vh, [.09, .07, .19], .72); const f = i === 10 ? 1 - chat(t, .2, 1.4) : i === 11 ? t > 2.5 ? 2 : (1 - chat(t, .2, 2.4)) * 3 : i === 14 ? t < .9 ? 2 : 4 : t < .9 ? 5 : t < 2.4 ? 6 - chat(t, .9, 2.2) : 7;
+put('palm', f, 0, k.still ? 0 : Math.sin(w.time * 1.5) * .6, 60, { bias: .05 }); light(-30, 70, 170, 190, .8, WARM, .05); light(20, 10, 190, 160, .4, [1.2, 1, .9]); return { who: null, cam: [i > 13 ? -18 : -8, 10, lerp(124, 114, ease(0, 2.4, t))], env: NIGHTLY };
+},
+out(t) {
+lobby(); sits(tail(t), -44, 32, -20); WHO.forEach((n, m) => { const x = -112 + m * 31, z = m % 2 ? 26 : 16; put('r' + n, t < .5 + m * .06 ? 0 : 1, x, m % 2 ? -7 : -3, z, { bias: .05 }); shade(x, m % 2 ? -7 : -3, z, 15); }); light(-60, 60, 90, 130, .4, WARM); light(60, 60, 90, 130, .4, WARM); const x = lerp(-62, 60, ease(.1, 3.3, t)); return { who: x, cam: [x, 44, 122], env: INDOORS };
+},
+};
+};
 return [{
 id: 'home1', song: 'story', heard: { desk: null, street: 'uneasy', step: 'uneasy', door: 'sad' }, air: { desk: 'practice', street: null, step: null, door: null }, turns: { desk: ON, street: ON, step: ON, door: ON }, wide: { desk: 236 }, sets: across,
 beats: [
@@ -173,39 +349,82 @@ see('desk', 3400, 'The front desk. A matchbox is standing open on it, under the 
 say('desk', 'Dr. Linwood', 'I’d like to make an appointment.', 'He’s holding the door handle in one hand and his hat in the other.', { still: 1.6 }),
 say('desk', 'Rosa', 'You’re down for tonight. I’ve put you down for every night.', 'She turns the new book around so he can see. His name is in it, in pencil, on every page since the day Timmy opened.', { ms: 5200, still: 3, fx: [[.7, 'page'], [3.4, 'page'], [4, 'page'], [4.5, 'page']] }),
 ],
+}, {
+id: 'home3', song: 'story', heard: { below: null, late: null, run: 'sad', visit: 'sad', mitt: 'sad', out: 'sad' }, air: { below: null, late: 'practice', run: null, visit: 'practice', mitt: 'practice', out: 'practice' }, turns: { below: DEEP, run: DEEP, late: ON, visit: ON, mitt: ON, out: ON }, wide: { below: 200, run: 200, late: 236, visit: 236, mitt: 158, out: 236 }, sets: home,
+beats: [
+see('below', 4800, 'The very bottom. A bench with two seats, one of them very small, with a step up to it. Both of them are swept. Timmy’s headlamp flickers, and goes out. It’s completely dark.', { still: 1.6, fx: [[2.1, 'light'], [3.5, 'lock']] }),
+say('below', 'Sweet', 'It’s all right. This is when he hums.', 'Two small eyes.'),
+see('below', 4600, 'Nothing. It’s very quiet. Something drips.', { still: .8, fx: [[1.6, 'tap'], [3.8, 'tap']] }),
+say('below', 'Sweet', 'It used to be.', 'The two eyes look down.', { ms: 3000, still: 2 }),
+say('late', 'Dr. Linwood', 'How long have they been down there?', 'The practice, late. He’s in the chair, in a paper bib. The door to the waiting room is open a crack. They’re all out there behind magazines, not reading.', { ms: 4000, still: 3 }),
+say('late', 'Rosa', 'A good while.'),
+say('late', 'Dr. Linwood', 'It’ll be dark by now.', 'He looks at the ceiling. Then he shuts his eyes.', { ms: 3200 }),
+see('late', 5600, 'He hums. Five notes, the right way around, not very well, flat on his back. One piano, a long way off, plays them with him.', { still: 4 }),
+see('run', 3600, 'Down below, somebody very small is already running. It doesn’t need a lamp. It has Timmy by the mitten.', { still: 1.6, fx: [.2, .6, 1, 1.4, 1.8, 2.2, 2.6, 3].map(s => [s, 'step']) }),
+say('visit', 'Dr. Linwood', 'You haven’t grown a bit.', 'Timmy, his usual size again, holds out one mitten. Sweet is standing in it.'),
+say('mitt', 'Sweet', 'I had stilts.', 'Sweet, up close, in a very big coat.'),
+say('mitt', 'Sweet', 'You said you couldn’t come tomorrow.'),
+say('visit', 'Dr. Linwood', 'No.', 'He looks at Sweet for a while.', { ms: 2400 }),
+say('out', 'Sweet', 'What about the day after?', 'Out in the waiting room, nobody turns a page.', { ms: 3600, still: 2 }),
+say('mitt', 'Dr. Linwood', 'I should have come the day after.', 'He puts one finger down on the edge of the mitten, the way you would for a bird.', { ms: 3600 }),
+say('mitt', 'Sweet', 'I kept your seat.', 'Sweet takes hold of the finger with both hands, and doesn’t let go of it.', { ms: 4400, still: 3 }),
+],
 }];
 };
 });
 def("regions/finale.json", function(module, require){
-module.exports = {"w":1536,"h":714,"s":{"lobby":{"f":[[320,0,474,186,237,158]],"z":[-100,100]},
-"attic":{"f":[[796,0,466,186,233,158]],"z":[-100,100]},
-"bakery":{"f":[[0,280,474,186,237,158]],"z":[-100,100]},
-"house":{"f":[[0,0,158,278,76,260]],"z":[-100,100]},
-"housesnow":{"f":[[160,0,158,247,76,244]],"z":[-100,100]},
-"prac":{"f":[[476,280,196,177,98,172]],"z":[-100,100]},
-"pracsnow":{"f":[[674,280,196,171,98,168]],"z":[-100,100]},
-"hdoor":{"f":[[526,468,30,76,15,75],[558,468,30,76,15,75],[338,468,29,77,13,76],[1076,280,22,78,5,77],[1100,280,15,78,-2,77]],"z":[-100,100]},
-"pdoor":{"f":[[1118,280,32,78,16,77],[1152,280,32,78,16,77],[1044,280,30,79,17,78],[1024,280,17,80,18,79]],"z":[-100,100]},
-"armchair":{"f":[[1266,548,54,71,28,66],[198,670,19,29,10,26]],"z":[-100,100]},
-"catwalk":{"f":[[948,624,43,42,19,40],[442,624,42,43,19,41],[994,624,43,42,19,41],[1040,624,42,42,19,41],[1084,624,43,42,19,40],[1130,624,42,42,19,41],[486,624,43,43,19,41],[532,624,42,43,19,41]],"z":[-100,100]},
-"catin":{"f":[[1174,624,28,42,10,39],[576,624,28,43,10,40],[1204,624,28,42,10,40],[1234,624,28,42,10,40],[1264,624,28,42,10,39],[606,624,28,43,10,40],[1294,624,28,42,10,40],[1324,624,28,42,10,40]],"z":[-100,100]},
-"fbits":{"f":[[220,670,12,15,6,8],[386,670,20,11,10,10],[234,670,20,15,10,13],[256,670,16,14,8,7],[274,670,30,14,15,11],[306,670,35,14,20,11],[344,670,40,14,25,11],[162,670,34,33,17,30],[128,670,32,36,16,33],[408,670,48,11,24,7],[458,670,14,8,4,4]],"z":[-100,100]},
-"oldletter":{"f":[[872,280,150,122,75,61]],"z":[-100,100]},
-"mat":{"f":[[624,548,98,73,49,27],[882,468,98,74,49,28],[982,468,98,74,49,28],[724,548,98,73,49,27],[1166,548,98,72,49,26]],"z":[-100,100]},
-"abe":{"f":[[1082,468,32,74,13,72],[1116,468,32,74,13,72],[1150,468,32,74,13,72],[1184,468,32,74,13,72],[824,548,32,73,13,71],[858,548,32,73,13,71],[892,548,32,73,13,71],[1218,468,43,74,13,72],[1264,468,40,74,13,72],[926,548,30,73,10,71],[1306,468,30,74,11,72],[1186,280,36,78,12,74],[1224,280,36,78,12,74],[1262,280,36,78,12,74],[1300,280,37,78,12,74],[1340,280,37,78,12,74],[1380,280,37,78,12,74],[1420,280,37,78,12,74]],"z":[-100,100],"a":{"stand":[0,2],"talk":[2,2],"down":[4,2],"up":[6,1],"reach":[7,2],"read":[9,1],"smell":[10,1],"sit":[11,3],"lap":[14,4]}},
-"coat":{"f":[[1338,468,32,74,13,72],[1372,468,32,74,13,72],[1406,468,38,74,15,72],[1446,468,35,74,14,72],[1484,468,32,74,13,72],[0,548,29,74,12,72],[32,548,31,74,14,72],[958,548,29,73,12,72],[990,548,32,73,13,72],[1024,548,35,73,14,72],[66,548,35,74,12,72],[104,548,44,74,13,72],[1062,548,47,73,16,71],[150,548,47,74,16,72],[200,548,38,74,13,72]],"z":[-100,100],"a":{"stand":[0,2],"walk":[2,8],"stop":[10,1],"reach":[11,1],"handle":[12,2],"talk":[14,1]}},
-"rosaside":{"f":[[1460,280,32,78,13,76],[1494,280,32,78,13,76],[0,468,32,78,13,76],[34,468,38,78,13,76],[74,468,34,78,13,76],[110,468,47,78,13,76],[370,468,49,77,16,75],[160,468,38,78,15,76],[200,468,35,78,14,76],[238,468,32,78,13,76],[272,468,30,78,13,76],[304,468,31,78,14,76],[422,468,30,77,13,76],[454,468,32,77,13,76],[488,468,35,77,14,76]],"z":[-100,100],"a":{"stand":[0,2],"talk":[2,2],"wry":[4,1],"give":[5,1],"bend":[6,1],"walk":[7,8]}},
-"maggie":{"f":[[590,468,33,76,14,74],[626,468,33,76,14,74],[662,468,33,76,14,74],[698,468,40,76,14,74],[740,468,52,76,14,74],[794,468,32,76,14,74]],"z":[-100,100],"a":{"stand":[0,2],"talk":[2,2],"slice":[4,1],"wait":[5,1]}},
-"tlamp":{"f":[[636,624,60,43,38,41],[0,624,60,44,38,41],[62,624,62,44,39,41],[126,624,61,44,39,41],[1322,548,59,46,38,42],[1384,548,59,45,39,41],[190,624,58,44,39,41],[1354,624,59,42,39,41],[698,624,60,43,39,42],[1416,624,61,42,39,41],[250,624,63,44,38,41],[1446,548,65,45,39,41],[760,624,62,43,39,41],[0,670,65,42,38,40],[68,670,58,42,38,40],[824,624,57,43,38,41],[316,624,61,44,37,41],[884,624,62,43,38,41],[380,624,60,44,38,42]],"z":[-100,100],"a":{"stand":[0,2],"walk":[2,8],"talk":[10,1],"knock":[11,2],"got":[13,1],"hide":[14,2],"up":[16,1],"hold":[17,1],"glad":[18,1]}},
-"linwood":{"f":[[240,548,52,74,26,34],[294,548,52,74,26,34],[348,548,52,74,26,34],[402,548,52,74,26,34],[456,548,54,74,28,34],[512,548,52,74,26,34],[828,468,52,75,26,35],[566,548,56,74,26,34],[1112,548,52,73,26,33]],"z":[-100,100]}}}
+module.exports = {"w":1536,"h":1472}
+});
+def("rules/dust.js", function(module, require){
+'use strict';
+const { V } = require("rules/verbs.js");
+const ABOVE = ['marlo', 'dot', 'juno', 'gus', 'fern', 'quill', 'nell', 'pip'], BELOW = { 0: 'calculus', 3: 'bruxa', 5: 'wisdom', 7: 'sweet' }, HP = [58, 58, 60, 60, 62, 64, 66, 70], HALF = 4;
+const clear = (s, f, ev, part, F, by) => { if (f.hp > 0) F.wound(s, f, Math.max(1, f.max * part), ev, { true: 1, pierce: 1, k: 'blow', family: by }); };
+const off = x => { x.n = 0; x.on = []; };
+const early = s => s.phase !== 'play' || !s.hand.length, more = (s, what) => { if (early(s)) s.next[what]++; else if (what === 'energy') s.energy++; else s.next.draw++; };
+const HELP = {
+marlo: (s, f) => off(f.x),
+dot: (s, f, ev, F) => clear(s, f, ev, 1 / 3, F, 'dot'),
+juno(s, f, ev, F) { if (early(s) || s.choose) s.next.draw++; else V.look(s, null, null, ['look', 2]); },
+gus: (s, f) => { off(f.x); f.x.still = 1; },
+fern(s) { if (s.sets.length) s.f.twice = 1; else s.f.set++; },
+quill: (s, f) => { f.x.two = 1; },
+nell(s) { more(s, 'energy'); if (!early(s)) s.next.energy++; },
+pip(s, f, ev, F) { off(f.x); more(s, 'energy'); clear(s, f, ev, 1 / 6, F, 'pip'); },
+calculus: (s, f, ev, F) => clear(s, f, ev, 1 / 4, F, 'calculus'),
+bruxa(s, f, ev, F) { off(f.x); clear(s, f, ev, 1 / 4, F, 'bruxa'); },
+wisdom: (s, f, ev, F) => clear(s, f, ev, 1 / 4, F, 'wisdom'),
+sweet: (s, f, ev, F) => clear(s, f, ev, 1, F, 'sweet'),
+};
+function come(s, f, ev, i, F, who, from) { f.x[from === 'above' ? 'came' : 'under'] = 1; ev.push({ k: 'dust', what: from, who, foe: i, layer: f.x.layer }); HELP[who](s, f, ev, F); }
+const above = (s, f, ev, i, F) => come(s, f, ev, i, F, ABOVE[f.x.layer], 'above'), below = (s, f, ev, i, F) => come(s, f, ev, i, F, BELOW[f.x.layer], 'below');
+const dust = {
+start(s, f) { f.x = { layer: f.n, last: f.n + HALF - 1, n: 0, on: [], kept: 0, still: 0, came: 0, under: 0, two: 0, more: 0, swept: 0, turns: 0 }; f.hp = f.max = HP[f.n]; },
+move(s, f, m) { m.kept = s.block > 0 ? 'block' : f.numb ? 'numb' : ''; },
+turn(s, f, ev, i, F) {
+const x = f.x, right = s.streak > 0, was = x.n; x.swept = 0; s.f.twice = 0;
+x.n = (right ? 0 : was) + (s.turn > 1 && !x.kept && !x.still ? 1 : 0) + (!right && s.exposed ? 1 : 0); if (right && was) ev.push({ k: 'dust', what: 'off', foe: i }); x.kept = 0; if (x.still) x.still--;
+const all = s.hand.map(c => c.u); x.on = []; for (let k = Math.min(x.n, all.length - 2); k > 0; k--) x.on.push(all.splice(Math.floor(F.next(s) * all.length), 1)[0]); if (x.on.length) ev.push({ k: 'dust', what: 'on', n: x.on.length, foe: i });
+if (++x.turns > 2 && x.came) clear(s, f, ev, 1 / 3, F, ABOVE[x.layer]);
+if (!x.came) { if (x.layer || s.turn > 1) above(s, f, ev, i, F); } else if (f.hp > 0 && !x.under && x.layer in BELOW && BELOW[x.layer] !== 'sweet') below(s, f, ev, i, F);
+},
+end(s, f) { f.x.on = []; f.x.kept = s.block > 0 || f.numb > 0 ? 1 : 0; },
+hurt(s, f, ev, i, F) { if (f.hp > 0 && !f.x.came && f.hp <= f.max * .6) above(s, f, ev, i, F); if (f.hp > 0 && !f.down && f.x.came && !f.x.under && f.x.layer in BELOW && f.hp <= f.max * .3) below(s, f, ev, i, F); },
+fall(s, f, ev, i, F) {
+const x = f.x; if (!x.came) above(s, f, ev, i, F); if (!x.under && x.layer in BELOW) below(s, f, ev, i, F); ev.push({ k: 'dust', what: 'clear', layer: x.layer, foe: i }); if (x.layer >= x.last) return false;
+x.layer++; f.hp = f.max = HP[x.layer]; f.dose = f.numb = 0; f.loose = false; x.came = x.under = x.turns = 0; x.swept = 1; off(x); ev.push({ k: 'dust', what: 'next', layer: x.layer, foe: i, hp: f.hp }); return true;
+},
+};
+require("rules/habits.js").dust = dust;
+module.exports = { dust, ABOVE, BELOW, HP, HALF };
 });
 def("regions/finale.js", function(module, require){
 'use strict';
-const PLACES = require("world/places.js"), ART = require("world/atlas.js"), { STAFF } = require("data/town.js"), WORDS = require("data/finale.js");
-PLACES.finale = { film: require("world/finale-film.js") }; ART.sheets.finale = require("regions/finale.json");
+const PLACES = require("world/places.js"), ART = require("world/atlas.js"), { STAFF } = require("data/town.js"), WORDS = require("data/finale.js"), last = require("last.js");
+PLACES.finale = require("world/linwood.js"); PLACES.finale.film = require("world/finale-film.js"); ART.sheets.finale = require("regions/finale.json"); require("rules/dust.js");
 const FACES = { linwood: { calm: [0, 1], lost: [2, 2], sorry: [3, 3], pointing: [0, 4], glad: [5, 1], laughing: [6, 6], short: [7, 7], away: [8, 8] }, sweet: { calm: [0, 1], up: [0, 3], sorry: [2, 2], rest: [4, 4] }, rosa: { calm: [2, 3] } };
 const face = W => (kind, on) => { const [who, how] = kind.split(':'), f = FACES[who][how][on ? 1 : 0]; return who === 'rosa' ? W.still('patients', W.sprite('patients').a[STAFF.rosa.build][0] + f, { map: STAFF.rosa.map, tag: ':rosa' + f, amb: .36 }) : W.still(who === 'sweet' ? 'mat' : who, f); };
-module.exports = { id: 'finale', WORDS, face };
+module.exports = { id: 'finale', WORDS, face, last };
 });
 window.BoardsPocket_finale = require("regions/finale.js");
 })();

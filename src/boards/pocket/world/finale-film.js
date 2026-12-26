@@ -1,11 +1,11 @@
-/* The last of the story, from the side (docs/boards/game/FINALE.md): who lives across the street. Film 1, Across the street, and film 2, The mail. Its pictures are its own sheet, finale (tools/pocket/bake/finjobs.js),
+/* The last of the story, from the side (docs/boards/game/FINALE.md): who lives across the street. Film 1, Across the street, film 2, The mail, and film 3, The way home. Its pictures are its own sheet, finale (tools/pocket/bake/finjobs.js),
    and a few of the opening's. ending.js says what a film is and film.js lends it its tools. In the finale's script (regions/finale.js), so nobody else downloads it.
    The street, in both films: his house on the left, its door at DOOR; the practice on the right, its door at OURS. Everybody's drawn walking to the right, so going to see him is drawn turned round */
 'use strict';
-const { clamp, lerp, C } = require('./kit.js'), M = require('./atlas.js').mat, HOUSE = -150, DOOR = HOUSE + 24, TOP = 206, PRAC = 128, OURS = PRAC + 46;
+const { clamp, lerp, C } = require('./kit.js'), LOOK = require('./looks.js'), M = require('./atlas.js').mat, HOUSE = -150, DOOR = HOUSE + 24, TOP = 206, PRAC = 128, OURS = PRAC + 46;
 const INK = [.28, .13, .28];
 const say = (s, who, words, alt, more) => ({ s, who, say: words, ms: Math.ceil((1400 + 260 * words.split(' ').length) / 100) * 100, ...(alt && { alt }), ...more }), see = (s, ms, alt, more) => ({ s, ms, alt, ...more });
-const ON = ['finale', 'opening'];
+const ON = ['finale', 'opening'], DEEP = ['finale', 'burrow', 'opening'];
 
 /* Maggie's hand: round, and nothing in it higher than it has to be. Seven rows to a letter, the last two for what hangs down; a row is a number, its highest bit on the left of four */
 const HAND = { a: [0, 0, 6, 1, 7, 9, 7], b: [8, 8, 14, 9, 9, 9, 14], c: [0, 0, 6, 9, 8, 9, 6], d: [1, 1, 7, 9, 9, 9, 7], e: [0, 0, 6, 9, 15, 8, 6], f: [3, 4, 14, 4, 4, 4, 4], g: [0, 0, 7, 9, 9, 7, 1, 1, 6], h: [8, 8, 14, 9, 9, 9, 9], i: [4, 0, 4, 4, 4, 4, 4], k: [8, 8, 9, 10, 12, 10, 9], l: [4, 4, 4, 4, 4, 4, 2], m: [0, 0, 15, 11, 11, 11, 9], n: [0, 0, 14, 9, 9, 9, 9], o: [0, 0, 6, 9, 9, 9, 6], p: [0, 0, 14, 9, 9, 9, 14, 8, 8], r: [0, 0, 11, 12, 8, 8, 8], s: [0, 0, 7, 8, 6, 1, 14], t: [4, 4, 14, 4, 4, 4, 3], u: [0, 0, 9, 9, 9, 9, 7], v: [0, 0, 9, 9, 9, 6, 6], w: [0, 0, 9, 9, 11, 15, 6], y: [0, 0, 9, 9, 9, 7, 1, 1, 6],
@@ -16,7 +16,7 @@ const hand = (k, l, x, y, z, c, o) => { const x0 = Math.round(k.X(x)), y0 = Math
 const PAGE = [['I’m fine, Abe.', 0], ['I was never angry.', 0], ['It was one tooth.', 1], ['You looked after', 1], ['all the others.', 1], ['Come and see me.', 2], ['I kept your seat,', 2], ['by the oven.', 2], ['You’ll be thin by', 3], ['now. Eat something.', 3]];
 
 module.exports = () => {
-  /* the places and the people, for both films */
+  /* the places and the people, for all the films */
   const stage = k => {
     const { w, E, V, X, Y, put, light, shade, box, walks, timmy, idle, now, sky, stars, falling, lamp, ease, NIGHT, INDOORS, WARM, MOON } = k;
     const at = (n, a, i = 0) => E.SPR[n].a[a][0] + i, flick = i => k.still ? 1 : 1 + .05 * Math.sin(w.time * 9 + i * 7) * Math.sin(w.time * 5.3 + i * 3), chat = (t, from = .2, to = 2.4) => !k.still && t > from && t < to ? Math.floor(t * 6) % 2 : 1;
@@ -137,6 +137,59 @@ module.exports = () => {
       },
     };
   };
+  /* film 3. Where the way down ends, his surgery with the door open a crack, and Timmy's mitten from near by */
+  const home = k => {
+    const { w, E, V, X, Y, put, light, shade, box, walks, idle, ease, rnd, NIGHT, INDOORS, WARM, MOON } = k, { at, one, tim, tail, sits, lobby, chat } = stage(k), WHO = ['marlo', 'dot', 'juno', 'gus', 'fern', 'quill', 'nell', 'pip'];
+    /* Gumwood, with nothing on it now, and next to no light. lit: how much his headlamp gives */
+    const bottom = (lit, all) => { const o = { map: LOOK.HEALED }; put('far', 0, 0, 34, -560, o, .35); put('village', 0, 0, 0, -70, o, .8); put('ground', 0, 0, 0, 0, o); if (E.vh > 180) box(V.x, -170, 40, E.vw, 100, [.05, .03, .08], 1); return { ...NIGHT, amb: [all + lit * .05, all * .5, 0, 0], moon: [.35, .72, -.6, all * 1.4 + lit * .05], moonC: [.55, .85, 1.45, 1], fog: [-60, 520, 1, 0], fogC: [.02 + all * .5, .015 + all * .4, .04 + all * .9, 1], bg0: [.02, .012, .035], bg1: [.02, .012, .035], bloom: .8 }; };
+    const small = (f, x, y, z, s, o) => put('sweets', f, x, y, z, { sx: s, sy: s, bias: .1, ...o });
+    /* where he worked, at night: the lamp over the chair, a dark window, and out of the crack in the door the light they've left on, with whoever's nearest it. told: they've stopped reading */
+    const surgery = told => {
+      box(-150, 84, -160, 30, 28, [.08, .08, .2], 1); for (let n = 0; n < 9; n++) box(-174 + rnd(n) * 48, 62 + rnd(n + 20) * 30, -158, .5, .5, C.snow[1], .8); box(150, 40, -160, 18, 42, [.86, .56, .32], 1); put('rfern', told, 146, -2, -76, { bias: .1 }); put('rpip', told, 138, -3, -70, { bias: .1 }); light(142, 50, -40, 70, 1, WARM);
+      put('oper', 0, 0, 0, 0); light(-14, 92, 60, 120, .85, [1.25, 1.1, .85], .1); light(-20, 30, 80, 130, .4, WARM); light(138, 26, 26, 62, .7, WARM, .1); light(-150, 70, 40, 90, .35, MOON, .03);
+    }, chair = (a, n) => { put('recl', at('recl', a, n), -8, -5, 24, { bias: .04 }); for (const x of [-22, 0]) shade(x, -5, 24, 26); };
+    const NIGHTLY = { ...INDOORS, amb: [.15, .08, 0, 0], moonC: [].concat(MOON, 1) };
+    return {
+      /* 0 to 3: the lamp goes, and after that there's only who's not afraid of it */
+      below(t, i) {
+        const on = i ? 0 : t < 2 ? 1 : t < 3.5 ? k.still ? .5 : [1, .2, .7, .1, .5, .05, .3][Math.floor(t * 7) % 7] : 0, env = bottom(on, i ? .004 : .035 * (1 - ease(3.4, 4.2, t))), sx = -6;
+        /* and then nothing: not a window, nor him */
+        const out = i ? 1 : ease(3.5, 3.9, t); if (out) box(V.x, 20, 290, E.vw, E.vh, [.016, .01, .03], out);
+        if (!i) { put('sbench', 0, 40, -8, 6); shade(40, -8, 6, 30); tim(t > 2.2 ? 'up' : 'stand', t > 2.2 ? 0 : idle(t, 0), -40, -8, 44); small(at('sweets', 'stand', 0), sx, -9, 50, .6); } if (on) { light(-16, 26, 70, 84, .95 * on, WARM, .08 * on); light(36, 20, 60, 80, .75 * on, WARM, .02); }
+        if (i) { const blink = !k.still && (t + i) % 2.9 < .13, down = i === 3 ? ease(.5, 1.1, t) : 0; for (const d of [-1, 1]) { box(sx + d * 4, 2.6 - down * 2, 300, 1.5, blink ? .5 : 2.5 - down * 1.5, C.white, 1); E.fx(1, X(sx + d * 4), Y(2.6 - down * 2), 299, 7, 8, 0, 0, C.snow[1], .16, true); } }
+        /* something drips */
+        if (i === 2) for (const s of [1.1, 3.3]) { const q = t - s; if (q > 0 && q < .5) box(34, 74 - 330 * q * q, 300, .5, 1.5, [.5, .7, 1], .8); else if (q >= .5 && q < 1.1 && !k.still) for (const d of [-1, 1]) box(34 + d * (q - .5) * 16, -8, 300, 1.6, .5, [.5, .7, 1], .7 * (1.1 - q) / .6); }
+        return { who: i ? sx : -10, cam: i ? [sx, 12, 96] : [0, lerp(44, 34, ease(0, 3, t)), lerp(150, 126, ease(0, 3.4, t))], env };
+      },
+      /* 4 to 7: him, with his eyes shut in the end */
+      late(t, i) {
+        surgery(i || t > 1 ? 1 : 0); one('rosaside', i === 5 ? 'talk' : 'stand', i === 5 ? chat(t, .2, 1.8) : idle(t, 3), -68, -3, 14); const hum = Math.floor((t - .6) / .85);
+        if (i === 4) chair('up', t > 1.7 ? 1 - chat(t, 1.7, 3.6) : 0); else if (i === 5) chair('up', 0); else if (i === 6) { if (t < 1.3) chair('up', 2); else chair('shut', 1 - chat(t, 1.5, 2.9)); } else chair('hum', k.still ? 0 : hum < 0 || hum > 4 ? 2 : hum % 2);
+        /* five of them, the way round they go */
+        if (i === 7) [0, 4, 2, 7, 5].forEach((up, n) => { const q = t - .6 - n * .85; if (q < 0 || q > 3.2) return; const x = -34 + n * 9 + q * 5, y = 66 + up * 1.6 + q * 9, a = Math.min(1, q * 5) * Math.min(1, (3.2 - q) * 1.2); box(x, y, 200, 1.5, 1, C.gold, a); box(x + 1.5, y + 3.5, 200, .5, 3.5, C.gold, a); box(x + 2.5, y + 6, 200, 1, .5, C.gold, a); E.fx(1, X(x), Y(y + 2), 199, 8, 8, 0, 0, C.gold, .22 * a, true); });
+        const pan = i === 4 ? ease(.9, 2.3, t) : 1; return { who: lerp(140, i === 5 ? -56 : -34, pan), cam: i === 4 ? [lerp(118, -8, pan), 48, lerp(110, 132, pan)] : i === 5 ? [-30, 50, 126] : i === 6 ? [-16, 50, 108] : [-10, lerp(52, 62, ease(0, 5, t)), lerp(108, 134, ease(0, 5, t))], env: NIGHTLY };
+      },
+      /* 8: it knows the way */
+      run(t) {
+        const p = walks(-120, 96, -.4, 3.5, t), f = k.still ? 0 : p.f, env = bottom(0, .07), hop = k.still ? 0 : Math.abs(Math.sin(t * 13)) * 3; put('sbench', 0, -70, -8, 6); tim('led', f, p.x, -8, 44); small(at('sweets', 'lead', k.still ? 0 : Math.floor(t * 13) % 4), p.x + 35, -9 + hop, 50, .6); shade(p.x + 35, -9, 50, 8); light(p.x + 36, 10, 80, 74, .85, [1.3, 1.12, 1.05], .16); light(p.x, 20, 90, 60, .35, WARM);
+        return { who: p.x + 20, cam: [p.x + 26, 34, 128], env };
+      },
+      /* 9 and 12: the two of them */
+      visit(t, i) {
+        surgery(1); const no = i === 12; chair('look', no ? t > .9 && t < 1.3 ? 3 : 2 : t < .8 ? 0 : 3 - chat(t, .9, 2.4)); one('rosaside', 'stand', 0, -68, -3, 14); tim('got', 0, 44, -17, 70, true); small(at('sweets', no ? 'stand' : 'up', 0), 21, 13, 82, .5, { sx: -.5 }); light(24, 36, 110, 60, .5, WARM, .04);
+        return { who: no ? -16 : 14, cam: no ? [2, 42, 100] : [lerp(20, 12, ease(0, 2, t)), 44, lerp(104, 116, ease(0, 2, t))], env: NIGHTLY };
+      },
+      /* 10, 11, 14 and 15: as near as it gets */
+      mitt(t, i) {
+        put('oper', 0, 30, -70, -170, { sx: 2.2, sy: 2.2, bias: -.1 }); box(V.x, 30, -90, E.vw, E.vh, [.09, .07, .19], .72); const f = i === 10 ? 1 - chat(t, .2, 1.4) : i === 11 ? t > 2.5 ? 2 : (1 - chat(t, .2, 2.4)) * 3 : i === 14 ? t < .9 ? 2 : 4 : t < .9 ? 5 : t < 2.4 ? 6 - chat(t, .9, 2.2) : 7;
+        put('palm', f, 0, k.still ? 0 : Math.sin(w.time * 1.5) * .6, 60, { bias: .05 }); light(-30, 70, 170, 190, .8, WARM, .05); light(20, 10, 190, 160, .4, [1.2, 1, .9]); return { who: null, cam: [i > 13 ? -18 : -8, 10, lerp(124, 114, ease(0, 2.4, t))], env: NIGHTLY };
+      },
+      /* 13: and all of them */
+      out(t) {
+        lobby(); sits(tail(t), -44, 32, -20); WHO.forEach((n, m) => { const x = -112 + m * 31, z = m % 2 ? 26 : 16; put('r' + n, t < .5 + m * .06 ? 0 : 1, x, m % 2 ? -7 : -3, z, { bias: .05 }); shade(x, m % 2 ? -7 : -3, z, 15); }); light(-60, 60, 90, 130, .4, WARM); light(60, 60, 90, 130, .4, WARM); const x = lerp(-62, 60, ease(.1, 3.3, t)); return { who: x, cam: [x, 44, 122], env: INDOORS };
+      },
+    };
+  };
   return [{
     id: 'home1', song: 'story', heard: { desk: null, street: 'uneasy', step: 'uneasy', door: 'sad' }, air: { desk: 'practice', street: null, step: null, door: null }, turns: { desk: ON, street: ON, step: ON, door: ON }, wide: { desk: 236 }, sets: across,
     beats: [
@@ -172,6 +225,26 @@ module.exports = () => {
       see('desk', 3400, 'The front desk. A matchbox is standing open on it, under the lamp. The door swings in, and the matchbox slides shut, from the inside.', { still: 3, fx: [[1.2, 'door'], [2.1, 'lock']] }),
       say('desk', 'Dr. Linwood', 'I’d like to make an appointment.', 'He’s holding the door handle in one hand and his hat in the other.', { still: 1.6 }),
       say('desk', 'Rosa', 'You’re down for tonight. I’ve put you down for every night.', 'She turns the new book around so he can see. His name is in it, in pencil, on every page since the day Timmy opened.', { ms: 5200, still: 3, fx: [[.7, 'page'], [3.4, 'page'], [4, 'page'], [4.5, 'page']] }),
+    ],
+  }, {
+    id: 'home3', song: 'story', heard: { below: null, late: null, run: 'sad', visit: 'sad', mitt: 'sad', out: 'sad' }, air: { below: null, late: 'practice', run: null, visit: 'practice', mitt: 'practice', out: 'practice' }, turns: { below: DEEP, run: DEEP, late: ON, visit: ON, mitt: ON, out: ON }, wide: { below: 200, run: 200, late: 236, visit: 236, mitt: 158, out: 236 }, sets: home,
+    beats: [
+      see('below', 4800, 'The very bottom. A bench with two seats, one of them very small, with a step up to it. Both of them are swept. Timmy’s headlamp flickers, and goes out. It’s completely dark.', { still: 1.6, fx: [[2.1, 'light'], [3.5, 'lock']] }),
+      say('below', 'Sweet', 'It’s all right. This is when he hums.', 'Two small eyes.'),
+      see('below', 4600, 'Nothing. It’s very quiet. Something drips.', { still: .8, fx: [[1.6, 'tap'], [3.8, 'tap']] }),
+      say('below', 'Sweet', 'It used to be.', 'The two eyes look down.', { ms: 3000, still: 2 }),
+      say('late', 'Dr. Linwood', 'How long have they been down there?', 'The practice, late. He’s in the chair, in a paper bib. The door to the waiting room is open a crack. They’re all out there behind magazines, not reading.', { ms: 4000, still: 3 }),
+      say('late', 'Rosa', 'A good while.'),
+      say('late', 'Dr. Linwood', 'It’ll be dark by now.', 'He looks at the ceiling. Then he shuts his eyes.', { ms: 3200 }),
+      see('late', 5600, 'He hums. Five notes, the right way around, not very well, flat on his back. One piano, a long way off, plays them with him.', { still: 4 }),
+      see('run', 3600, 'Down below, somebody very small is already running. It doesn’t need a lamp. It has Timmy by the mitten.', { still: 1.6, fx: [.2, .6, 1, 1.4, 1.8, 2.2, 2.6, 3].map(s => [s, 'step']) }),
+      say('visit', 'Dr. Linwood', 'You haven’t grown a bit.', 'Timmy, his usual size again, holds out one mitten. Sweet is standing in it.'),
+      say('mitt', 'Sweet', 'I had stilts.', 'Sweet, up close, in a very big coat.'),
+      say('mitt', 'Sweet', 'You said you couldn’t come tomorrow.'),
+      say('visit', 'Dr. Linwood', 'No.', 'He looks at Sweet for a while.', { ms: 2400 }),
+      say('out', 'Sweet', 'What about the day after?', 'Out in the waiting room, nobody turns a page.', { ms: 3600, still: 2 }),
+      say('mitt', 'Dr. Linwood', 'I should have come the day after.', 'He puts one finger down on the edge of the mitten, the way you would for a bird.', { ms: 3600 }),
+      say('mitt', 'Sweet', 'I kept your seat.', 'Sweet takes hold of the finger with both hands, and doesn’t let go of it.', { ms: 4400, still: 3 }),
     ],
   }];
 };

@@ -17,11 +17,11 @@ module.exports = function burrow(w) {
   const setA = (o, n, fps = 8, loop = true) => { if (o.set === n && o.loop && loop) return; o.set = n; o.f = 0; o.fps = fps; o.loop = loop; }, len = (o, n) => o === T ? AN[n][2] : look(o, n)[2]; const rest = o => { if (o === T) setA(T, T.shieldTo ? 'dam' : 'idle', T.shieldTo ? 14 : 8, !T.shieldTo); else setA(o, o.numb ? 'numb' : o.sulky ? 'sulk' : 'idle', o.numb ? 5 : o.sulky ? 3 : o.rage ? 13 : 9); };
   /* a pose, as [sheet, first frame, how many]. One it wasn't drawn in is the nearest it has */
   const NEXT = { hard: 'roar', puff: 'wind', spit: 'bite', bite: 'roar', sulk: 'gidle', dodge: 'ghurt' };
-  function look(g, n) { if (g.baby) return AN.baby; if (n === 'idle') n = 'gidle' + (g.deep || ''); if (!g.L.sheet) { const set = g.k < 1 ? AS : AN; return set[n] || set[NEXT[n]] || set.gidle; } const a = w.E.SPR[g.L.sheet].a; if (n === 'gblink' && a[n + g.deep]) n += g.deep; while (!a[n]) n = NEXT[n] || 'gidle'; return [g.L.sheet, ...a[n]]; }
+  function look(g, n) { if (g.baby) return AN.baby; if (n === 'idle') n = 'gidle' + (g.deep || ''); if (!g.L.sheet) { const set = g.k < 1 ? AS : AN; return set[n] || set[NEXT[n]] || set.gidle; } const a = w.E.SPR[g.L.sheet].a; if (n === 'gblink' && a[n + g.deep]) n += g.deep; while (!a[n]) { n = NEXT[n] || 'gidle'; if (n === 'gidle' && a[n + g.deep]) n += g.deep; } return [g.L.sheet, ...a[n]]; }
   const goo = g => g.rage ? C.hot : g.L.goo;
   const pose = (o, n, i = 0) => { o.set = n; o.f = i; o.fps = 0; o.loop = false; }, foePos = (h, i = 0) => { const g = G[i] || G[0] || { x: 56, k: 1, d: 0 }; return { x: g.x, y: h * 25 * g.k - g.d }; }, timPos = h => ({ x: T.x, y: h * 24 });
   /* its voice: a grumble, or the whole of it when it's cross. And feet on the way somewhere */
-  const says = (F, cross, late) => sfx((F.L.voice || 'gingi') + (cross ? 'roar' : ''), F.x, late), steps = (ms, n) => { for (let i = 0; i < n; i++) sfx('step', T.x, 60 + i * ms / n); };
+  const says = (F, cross, late) => F.L.mute || sfx((F.L.voice || 'gingi') + (cross ? 'roar' : ''), F.x, late), steps = (ms, n) => { for (let i = 0; i < n; i++) sfx('step', T.x, 60 + i * ms / n); };
   function step(o, dt) { if (o.fps) { o.f += dt * o.fps; const n = len(o, o.set); if (o.f >= n) o.f = o.loop ? o.f % n : n - .01; } o.flash = Math.max(0, o.flash - dt * 7); o.sx = lerp(o.sx, 1, 1 - Math.exp(-14 * dt)); o.sy = lerp(o.sy, 1, 1 - Math.exp(-14 * dt)); if ((o.set === 'idle') && (o.blink -= dt) < -.13) o.blink = rand(1.8, 4.6); }
   function hurtFoe(h, crit, F = G[0]) {
     const q = F.k, x = F.x - 24 * F.w, y = rand(38, 62) * q - F.d; if (!h.dmg && !h.tar) return dodge(F); F.flash = 1; F.sx = crit ? .82 : .9; F.sy = crit ? 1.16 : 1.08; if (h.dmg) pose(F, 'ghurt', 0); shake(crit ? 7 : 3); w.punch = Math.max(w.punch, crit ? .09 : .035); if (crit) { w.ab = 2.2; w.flash = .16; w.flashC = [1, .92, .6]; ring(x, y, C.gold, 62, .42); glow(x, y, C.gold, 44, .22); }
@@ -107,7 +107,7 @@ module.exports = function burrow(w) {
   };
   const sparkle = (x, y) => burst(x, y, 8, { k: 2, c: C.spark, v: 60, g: 0, s: 4, s1: .5, life: .5, add: true, floor: null, z: 95 });
   async function foeMove(n, m, hits, onHit, tartar) {
-    const F = G[n], z = F.z, own = (F.L.moves || {})[m.id], way = !m.dmg && !hits.length ? 'sleep' : own || (m.id === 'spit' ? 'spit' : m.tartar ? 'harden' : m.big || m.id === 'chomp' ? 'chomp' : 'bite');
+    const F = G[n], z = F.z, own = (F.L.moves || {})[m.id], way = !m.dmg && !hits.length && !m.does ? 'sleep' : own || (m.id === 'spit' ? 'spit' : m.tartar ? 'harden' : m.big || m.id === 'chomp' ? 'chomp' : 'bite');
     if (way !== 'sleep') says(F, m.big); if (F.numb) F.numb = 0; F.z = Math.max(z, 40); await WAYS[way](F, hits, (h, i, big) => { onHit(h, i); hurtTim(h, big); }, m, tartar, n);
     F.x = F.home; F.d = F.floor; F.z = z; rest(F); setPlates(n, tartar); await wait(on().length > 1 ? 80 : 140);
   }
@@ -149,7 +149,7 @@ module.exports = function burrow(w) {
   function carry(i, rage, numb) { const F = G[i]; F.rage = rage; F.numb = numb ? 1 : 0; rest(F); }
   async function runIn() { T.x = -210; setA(T, 'run', 13); steps(880, 6); V.tx = -30; await tween(880, k => { T.x = lerp(-210, T.home, k); if (Math.random() < .3) puffs(T.x - 8, 2, 1, { s: 2.4, s1: 4.5 }); }, 'lin'); rest(T); }
   async function enter(list) {
-    reset(); cast(list); const come = G.filter(g => g.on); if (w.raft || w.crew || w.train) return aboard(come); come.forEach(g => { g.y = 210; }); await runIn(); await wait(80); w.home();
+    reset(); cast(list); const come = G.filter(g => g.on); if (place.still) { await runIn(); return w.home(); } if (w.raft || w.crew || w.train) return aboard(come); come.forEach(g => { g.y = 210; }); await runIn(); await wait(80); w.home();
     for (const F of come) { const q = F.k; pose(F, 'bite', 0); await tween(q < 1 ? 230 : 300, k => { F.y = 210 * (1 - k); }, 'in'); F.y = 0; F.f = 2; sfx(q < 1 ? 'land' : 'stomp', F.x); F.sx = 1.28; F.sy = .7; shake(11 * q); w.punch = .07 * q; w.flash = .12 * q; puffs(F.x, 3 - F.d, 22 * q, { w: 54 * q, v: 70, s: 5, s1: 10 }); burst(F.x, 3 - F.d, 16 * q, { c: C.rock, v: 130, up: 90, s: 2, spin: true }); if (F === come[0]) hop(T, T.home, 240, 10); await wait(q < 1 ? 110 : 240); setA(F, 'roar', 16); says(F, F === come.at(-1) && q >= 1); ring(F.x, 46 * q, F.L.goo[2], 100 * q, .5); shake(3); if (F === come.at(-1)) await wait(520); }
     come.forEach(rest);
   }
@@ -175,7 +175,7 @@ module.exports = function burrow(w) {
 
   /* ---------- the burrow ---------- */
   /* which region it is: its place (places.js), made once, with what it brings of its own: who you meet there, and how its germs do things */
-  const land = id => { if (!made[id]) { const p = made[id] = PLACES[id](w); Object.assign(PROPS, p.props); if (p.ways) Object.assign(WAYS, p.ways({ T, on, pose, setA, frames, near, back, goo, rest, setPlates, sparkle, falling, WAYS })); } return made[id]; }, go = id => { place = land(id); };
+  const land = id => { if (!made[id]) { const p = made[id] = PLACES[id](w); Object.assign(PROPS, p.props); if (p.ways) Object.assign(WAYS, p.ways({ T, all: G, on, pose, setA, frames, near, back, goo, rest, setPlates, sparkle, falling, WAYS })); } return made[id]; }, go = id => { place = land(id); };
   /* the last of Gumwood's lanterns is the one nobody lights: its legend (LORE.md) */
   const LAMPS = [[-128, 98], [-24, 112], [104, 104], [206, 96], [-236, 92], [306, 104], [62, 90]], DARK = 6, MOTES = Array.from({ length: 54 }, () => ({ x: rand(-300, 300), y: rand(4, 170), z: rand(.6, 1.3), p: rand(0, TAU), v: rand(3, 9), w: Math.random() < .28 }));
   function drawFight(dt) {
@@ -199,7 +199,7 @@ module.exports = function burrow(w) {
     // the germs, the far ones first
     for (const F of [...G].sort((a, b) => a.z - b.z)) { if (!F.on) continue; const q0 = F.k, i0 = G.indexOf(F);
       if (F.baby) { w.E.spr(F.L.small || 'baby', F.y > 1 ? 1 : (w.time * 3 | 0) % 2 ? 0 : 3, X(F.x), Y(F.y - 3 - F.d), Math.max(18, F.z), { sx: -F.sx, sy: F.sy, bias: .08, map: F.map }); w.E.shadow(X(F.x), Y(-3 - F.d) + 2, Math.max(18, F.z), 13); continue; }
-      const ride = (w.raft || w.crew) && F.d < 6 ? place.ride(F.x) : 0, tip = 0; const ff = F.set === 'idle' && F.blink < 0 ? ['gblink', 0] : [F.set, F.f | 0], q = look(F, ff[0]), o = { sx: F.sx, sy: F.sy, flash: F.flash * .8, bias: .05, map: F.numb ? F.L.numb || LOOK.NUMB : F.rage ? F.L.rage || LOOK.RAGE : F.map, rot: tip };  if (F.ghost && !calm) for (let i = 1; i < 4; i++) w.E.fx(1, X(F.x + i * 13), Y(F.y + 42 * q0), 0, 40 * q0, 40 * q0, 0, 0, goo(F)[0], .3, true);
+      const ride = (w.raft || w.crew) && F.d < 6 ? place.ride(F.x) : 0, tip = 0; const ff = F.set === 'idle' && F.blink < 0 ? ['gblink', 0] : [F.set, F.f | 0], q = look(F, ff[0]), o = { sx: F.sx, sy: F.sy, flash: F.flash * .8, bias: .05, gray: F.L.gray, map: F.L.gray ? F.map : F.numb ? F.L.numb || LOOK.NUMB : F.rage ? F.L.rage || LOOK.RAGE : F.map, rot: tip };  if (F.ghost && !calm) for (let i = 1; i < 4; i++) w.E.fx(1, X(F.x + i * 13), Y(F.y + 42 * q0), 0, 40 * q0, 40 * q0, 0, 0, goo(F)[0], .3, true);
       if (i0 === aimed && on().length > 1) w.E.fx(3, X(F.x), Y(-3 - F.d), F.z - 8, 44 * F.w + Math.sin(w.time * 5) * 2, 11 * F.w + 2, 0, .5, C.gold, .95, true);
       w.E.spr(q[0], q[1] + Math.min(q[2] - 1, ff[1]), X(F.x), Y(F.y - 3 - F.d + ride), F.z, o); w.E.shadow(X(F.x), Y(-3 - F.d + ride) + 2, F.z - 2, Math.max(20, 60 - F.y * .2) * F.w);
       const br = Math.sin(w.time * (F.rage ? 8 : 5)) * 1.2; for (let i = 0; i < F.plates; i++) { const r = ROCKS[i]; F.kick[i] = lerp(F.kick[i] || 0, 0, 1 - Math.exp(-10 * dt)); const k = (1 + F.kick[i] * .8) * (q0 < 1 ? .7 : 1), [px, py] = wide(F); w.E.spr('plates', r[3], X(F.x + r[0] * F.sx * px), Y(F.y - F.d + ride + r[1] * F.sy * py + (r[1] > 30 ? br : 0)), F.z + r[2] * q0 + 8, { sx: k, sy: k, flash: Math.max(F.flash * .7, F.kick[i]) }); }

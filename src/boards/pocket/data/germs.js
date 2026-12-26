@@ -100,6 +100,7 @@ const PARTS = {
   redtan: { name: 'Tanny', of: 'redcomplex', hp: 46, tartar: 4, n: 2, moves: [m('poke', 'Poke', 4), m('spit', 'Spit', 2, 2)] },
   rafter: { name: 'Rafter', of: 'raft', hp: 10, tartar: 0, moves: [m('splash', 'Splash', 3), m('row', 'Row', 2)] },
   car: { name: 'Car', of: 'storm', hp: 22, tartar: 0, moves: [m('rattle', 'Rattle', 2), m('sway', 'Sway', 3)] },
+  dust: { name: 'The Dust', hp: 60, tartar: 0, habit: 'Settles on one of your instruments each turn. A right answer blows it off.', moves: [m('settle', 'Settles', 0, 0, { does: 'Covers one instrument' })] },
   half: { name: 'Half a Crack', of: 'crack', hp: 20, tartar: 0, moves: [m('chip', 'Chip', 2, 2), m('snap', 'Snap', 5)] },
 };
 /* the first night's: one Gingi in a deep pocket, the fight the prototype is */

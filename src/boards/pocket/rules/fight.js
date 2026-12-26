@@ -45,7 +45,8 @@ function join(s, id, o = {}) {
 /* ---------- what the rest asks ---------- */
 const has = (s, id) => s.charms.includes(id), num = id => CHARMS[id].n;
 const room = (s, id, what) => s.rooms[id] ? ROOM[id][what][Math.min(3, s.rooms[id]) - 1] : 0;
-const sets = (s, id) => s.sets.filter(c => c.id === id);
+/* the ones that are Set; each of them twice over, the turn Fern helps (dust.js) */
+const there = s => s.f.twice ? s.sets.concat(s.sets) : s.sets, sets = (s, id) => there(s).filter(c => c.id === id);
 const alive = s => s.foes.filter(f => !f.down);
 const aim = s => { const f = s.foes[s.target]; return f && !f.down ? f : alive(s)[0]; };
 const run = s => Math.min(has(s, 'golden') ? num('golden') : RUN, s.streak);
@@ -60,6 +61,8 @@ function helped(s, id, when = true) {
   if (!when || !s.helper || s.helper.id !== id) return 0; const k = s.helper.nights || 0;
   return GERM.of(id).help.n[k >= 25 ? 3 : k >= 10 ? 2 : k >= 3 ? 1 : 0] * (s.mood === 'friends' ? 2 : 1);
 }
+/* the last night's (dust.js, which comes with the finale's script and is a habit from then on): the one there is, and whether it's on this instrument, which can't be played */
+const dusty = s => { const f = s.foes[0]; return f && f.id === 'dust' && !f.down ? f : null; }, covered = (s, c) => { const f = dusty(s); return !!f && f.x.on.includes(c.u); };
 function hook(s, f, name, ev, ...more) { const h = HABITS[f.id]; return h && h[name] ? h[name](s, f, ev, s.foes.indexOf(f), F, ...more) : undefined; }
 const after = (s, fn) => fn();
 
@@ -67,7 +70,7 @@ const after = (s, fn) => fn();
 function intent(s, ahead = 0, i) {
   const f = i === undefined ? aim(s) || s.foes[0] : s.foes[i], moves = f.moves || GERM.of(f.id).moves, m = { hits: 1, tartar: 0, ...moves[(f.move + ahead) % moves.length] };
   if (ahead === 0 && s.mood === 'sleepy' && s.turn === 1) return { ...m, id: 'sleep', name: 'Asleep', dmg: 0, hits: 0, tartar: 0 };
-  m.dmg *= f.pow; const h = HABITS[f.id]; if (h && h.move) h.move(s, f, m);
+  m.dmg *= f.pow; const h = HABITS[f.id]; if (h && h.move) h.move(s, f, m); if (!m.hits) return m;
   m.dmg = Math.round(m.dmg) + (m.hits > 1 ? Math.ceil(f.anger / 2) : f.anger); m.dmg = Math.max(1, m.dmg); m.big = m.dmg * m.hits >= BIG;
   if (ahead === 0) {
     if (s.exposed && f === alive(s)[0]) m.dmg = Math.round(m.dmg * (has(s, 'gum') ? num('gum') : 2));
@@ -91,7 +94,10 @@ function draw(s, n, ev) {
   ev.push({ k: 'draw', cards: got });
 }
 function guard(s, n, ev, card) { s.block += n; ev.push({ k: 'block', card, block: s.block }); }
-function heal(s, n, ev) { const was = s.hp; s.hp = Math.min(s.max, s.hp + n); if (s.hp > was) ev.push({ k: 'heal', n: s.hp - was, hp: s.hp }); }
+function heal(s, n, ev) { if (mend(s, n, ev)) return; const was = s.hp; s.hp = Math.min(s.max, s.hp + n); if (s.hp > was) ev.push({ k: 'heal', n: s.hp - was, hp: s.hp }); }
+/* the last night there's nobody to patch up: healing clears dust instead */
+function mend(s, n, ev) { const f = dusty(s); if (f) wound(s, f, n, ev, { true: 1, pierce: 1, k: 'blow', family: 'heal' }); return !!f; }
+const swept = s => { const f = dusty(s); if (f) f.x.swept = 0; };
 /* damage to Timmy that no Block stops */
 function sting(s, n, ev) { s.f.lost += Math.min(s.hp, n); s.hp = Math.max(0, s.hp - n); ev.push({ k: 'sting', n, hp: s.hp }); stand(s, ev); }
 function stand(s, ev) {
@@ -104,7 +110,7 @@ function broke(s, f, ev) {
 }
 /* one hit on a germ: its habit, Loose, then tartar, then health. pierce: straight through tartar. true: nothing changes the number */
 function wound(s, f, dmg, ev, o = {}) {
-  if (f.down || dmg <= 0) return null; const i = s.foes.indexOf(f), h = { foe: i, tar: 0, dmg: 0, broke: false };
+  if (f.down || dmg <= 0 || f.x.swept) return null; const i = s.foes.indexOf(f), h = { foe: i, tar: 0, dmg: 0, broke: false };
   if (!o.true) { const hab = HABITS[f.id]; if (hab && hab.hit) dmg = hab.hit(s, f, dmg, o); if (f.loose) dmg *= 1.5; }
   dmg = Math.round(dmg);
   if (f.tartar > 0 && !o.pierce && dmg > 0) {
@@ -137,14 +143,15 @@ function check(s, ev) {
 /* ---------- a turn ---------- */
 /* rushed: locked in faster than it can be read. It counts, but it doesn't Charge. */
 function answer(s, correct, sure, { comeback = false, rushed = false } = {}) {
-  if (s.phase !== 'question' || s.over) return []; const ev = []; s.asked++; s.dealing = 0;
+  if (s.phase !== 'question' || s.over) return []; const ev = [], dust = dusty(s), two = correct && dust && dust.x.two ? 2 : 1; s.asked++; s.dealing = 0; swept(s); if (dust && !correct) dust.x.more = 0; if (two > 1) { dust.x.two = 0; dust.x.more = 1; }
   const more = sets(s, 'rehab').reduce((n, c) => n + def(c).n, 0) + s.next.energy + (s.mood === 'sugar' ? MOODS.sugar.n : 0) + (has(s, 'thermos') && s.turn === 1 ? num('thermos') : 0) + (s.region === 'redline' && s.turn % 3 === 0 ? 1 : 0);
+  s.next.energy = 0;
   if (correct) {
-    s.right++; s.streak++; s.best = Math.max(s.best, s.streak);
+    s.right++; s.streak += two; s.best = Math.max(s.best, s.streak - (dust ? dust.x.more : 0));
     s.energy = (has(s, 'pager') ? num('pager') : ENERGY) + (comeback ? 1 + (has(s, 'textbook') ? num('textbook') : 0) : 0) + more;
     if (!rushed && (sure || comeback)) s.charged = s.kit === 'surgeon' && sure ? 2 : 1; else if (!has(s, 'stars')) s.charged = 0;
-    s.hp = Math.min(s.max, s.hp + (sure && !rushed ? HEAL.sure : HEAL.unsure) + (has(s, 'molar') ? num('molar') : 0));
-    ev.push({ k: 'right', sure, comeback, streak: s.streak, energy: s.energy, charged: !!s.charged, hp: s.hp });
+    const well = (sure && !rushed ? HEAL.sure : HEAL.unsure) + (has(s, 'molar') ? num('molar') : 0); if (!dust) s.hp = Math.min(s.max, s.hp + well);
+    ev.push({ k: 'right', sure, comeback, streak: s.streak, energy: s.energy, charged: !!s.charged, hp: s.hp }); if (dust) mend(s, well * two, ev);
     if (!sure && has(s, 'twosided')) guard(s, num('twosided'), ev, 'twosided');
     const melt = aid(s, 'mutans', ev, alive(s).some(f => f.tartar)); if (melt) for (const f of alive(s)) f.tartar = Math.max(0, f.tartar - melt);
     if (sure && !rushed) befriend(s, ev);
@@ -156,12 +163,13 @@ function answer(s, correct, sure, { comeback = false, rushed = false } = {}) {
     s.energy = (has(s, 'pager') ? 0 : s.kit === 'student' && !s.f.missed ? 2 : 1) + more; s.f.missed++;
     ev.push({ k: 'wrong', sure, energy: s.energy, exposed: !!s.exposed });
   }
-  s.next.energy = 0; s.phase = 'play';
+  s.phase = 'play';
   if (!s.over) {
     if (s.turn === 1 && s.f.given) { const all = Object.keys(require('../data/instruments.js').DEF).filter(id => def({ id }).kind === 'set' && def({ id }).cost < 3); s.hand.push({ u: uid(s), id: all[Math.floor(next(s) * all.length)], up: 0, free: 1, once: 1 }); }
     const windy = s.mood === 'windy', n = (has(s, 'tray') ? num('tray') : windy ? 6 : HAND) + s.next.draw + (s.turn === 1 ? (has(s, 'pocketmirror') ? num('pocketmirror') : 0) + aid(s, 'screw', ev) + (s.staff.includes('ines') ? STAFF.ines.n : 0) : 0); s.next.draw = 0;
     draw(s, Math.max(1, n), ev); if (windy && s.hand.length > 1) { const [gone] = s.hand.splice(Math.floor(next(s) * s.hand.length), 1); s.used.push(gone); ev.push({ k: 'blown', card: gone }); }
     for (const f of alive(s)) hook(s, f, 'turn', ev);
+    if (dust) check(s, ev);      // whoever helped just now may have cleared the last of it
   }
   return ev;
 }
@@ -182,10 +190,10 @@ function cost(s, c) {
 /* Toffee's: the other one it's stuck to, still in hand */
 const twin = (s, c) => s.stuck && s.stuck.includes(c.u) && s.foes.some(f => f.id === 'toffee' && !f.down) ? s.hand.find(x => x.u !== c.u && s.stuck.includes(x.u)) : null;
 function canPlay(s, i) {
-  const c = s.hand[i]; if (s.phase !== 'play' || s.over || s.choose || !c) return false; const t = twin(s, c); return cost(s, c) + (t ? def(t).cost : 0) <= s.energy;
+  const c = s.hand[i]; if (s.phase !== 'play' || s.over || s.choose || !c || covered(s, c)) return false; const t = twin(s, c); return cost(s, c) + (t ? def(t).cost : 0) <= s.energy;
 }
 function play(s, i, target) {
-  if (!canPlay(s, i)) return []; if (Number.isInteger(target) && s.foes[target] && !s.foes[target].down) s.target = target;
+  if (!canPlay(s, i)) return []; swept(s); if (Number.isInteger(target) && s.foes[target] && !s.foes[target].down) s.target = target;
   const ev = [], c = s.hand[i], t = twin(s, c); s.stuck = null; one(s, c, ev); if (t && !s.over && !s.choose && s.hand.includes(t)) one(s, t, ev, true); return ev;
 }
 function one(s, c, ev, stuck) {
@@ -215,7 +223,7 @@ function choose(s, k) {
   return ev;
 }
 function endTurn(s) {
-  if (s.phase !== 'play' || s.over) return []; const ev = []; s.choose = null;      // a pick never made is a pick passed up
+  if (s.phase !== 'play' || s.over) return []; const ev = []; s.choose = null; swept(s);      // a pick never made is a pick passed up
   // what stays in hand: brief ones go for good, then the dearest you were allowed to keep
   let hold = s.keep.hold + (has(s, 'sticky') ? num('sticky') : 0); const stay = [], left = s.hand.splice(0).filter(c => !c.brief).map(c => c.free ? { ...c, free: 0 } : c);
   left.sort((a, b) => def(b).cost - def(a).cost).forEach(c => (hold-- > 0 ? stay : s.used).push(c)); ev.push({ k: 'discard' });
@@ -240,7 +248,7 @@ function endTurn(s) {
 }
 /* the start of a turn, before its question */
 function begin(s, ev) {
-  for (const c of s.sets) { if (c.id === 'sealant') guard(s, def(c).n, ev, 'sealant'); if (has(s, 'living')) s.block += num('living'); }
+  for (const c of there(s)) { if (c.id === 'sealant') guard(s, def(c).n, ev, 'sealant'); if (has(s, 'living')) s.block += num('living'); }
   for (const c of sets(s, 'drip')) { const f = aim(s); if (f) { f.dose += def(c).n + (f.dose ? 0 : start(s)); ev.push({ k: 'dose', card: 'drip', foe: s.foes.indexOf(f), dose: f.dose }); } }
   const third = s.turn % 3 === 0; if (third && s.region === 'redline') ev.push({ k: 'station', turn: s.turn }); guard0(s, aid(s, 'gingi', ev, third), ev); heal(s, aid(s, 'highlow', ev, third && s.hp < s.max), ev);
   if (alive(s).some((f, i) => intent(s, 0, s.foes.indexOf(f)).big)) guard0(s, aid(s, 'overbite', ev), ev);
@@ -280,5 +288,5 @@ function pay(s) {
   if (s.over === 'win') lines.push(['Pocket cleared', PAY.boss]);
   return { lines, total: lines.reduce((n, l) => n + l[1], 0) };
 }
-const F = { create, answer, canPlay, twin, play, choose, endTurn, intent, sees, cost, words, spends, pay, PAY, def, has, num, room, sets, alive, aim, run, charge, limit, start, uid, helped, aid, hook, after, draw, guard, heal, sting, broke, wound, apply, join, count };
+const F = { create, answer, canPlay, twin, play, choose, endTurn, intent, sees, cost, words, spends, pay, PAY, def, has, num, room, sets, alive, aim, run, charge, limit, start, uid, helped, aid, hook, after, draw, guard, heal, sting, broke, wound, apply, join, count, next, covered };
 module.exports = F;

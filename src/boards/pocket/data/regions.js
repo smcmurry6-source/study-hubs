@@ -11,7 +11,8 @@ const REGIONS = [
   { id: 'redline', name: 'The Red Line', units: ['pharm', 'medcx', 'physio', 'gpath'] },
   { id: 'fair', name: 'The Night Fair', units: ['peds', 'prof', 'pubh'] },
 ];
-const unitsOf = id => { const r = REGIONS.find(r => r.id === id); return r ? r.units : []; };
+/* the last night (rules/finale.js) is in all of them at once */
+const unitsOf = id => { if (id === 'finale') return REGIONS.flatMap(r => r.units); const r = REGIONS.find(r => r.id === id); return r ? r.units : []; };
 /* what opens after what (docs/boards/game/WORLD.md): the regions of an act in any order, and the next act once they're all well. The Red Line comes before The Night Fair, whose film has the last word in it.
    far(region): how many nights of its story are won. Whatever has been begun stays open, for a save from when Gumwood opened everything */
 const ACTS = [['gumwood'], ['enamel', 'canals'], ['bridgeworks', 'papilla', 'echo'], ['redline'], ['fair']];

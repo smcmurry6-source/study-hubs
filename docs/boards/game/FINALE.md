@@ -165,6 +165,14 @@ What’s said on the way, one line at a time, over their heads:
 - (Echo Caverns) **Sweet:** He got old without telling me.
 - (The Night Fair) **Sweet:** There’s our seat.
 
+**As built (DP-18b),** where it differs from the table or says more:
+
+- A wrong answer leaves what's there, so the dust piles up, and one you were sure of lets one more in. Two instruments are always left to play.
+- Whoever helps from above comes as you start on a layer, or once it's nearly half gone, and always before it's clear. Whoever is down there comes second, and pushes: a quarter of the layer.
+- A layer that takes more than two turns gets a hand every turn from then on, so nobody is stuck in one.
+- Dot clears a third. Juno's two are to pick from now. Fern makes set instruments work twice, or makes your next one free if none is set. Quill's answer counts twice for healing and the run, and is paid for once. Pip blows off what's settled, gives one energy and clears a sixth. Sweet does all that's left.
+- It comes to 14 to 22 questions for most people. A usual night is about as long.
+
 **Halfway, a camp.** Whoever works for you has something to say, and the bag is filled again:
 
 - **The Lamplighter:** I’ve lit one like this. A long time ago. There were two of them.
@@ -178,7 +186,7 @@ What’s said on the way, one line at a time, over their heads:
 
 ### Film 3: The way home
 
-As soon as the last of the dust is gone. 16 beats, 58 words, 51 seconds.
+As soon as the last of the dust is gone. 16 beats, 58 words, 56 seconds as built, with five gold notes and no sound for the hum until DP-18d.
 
 1. *The very bottom. A bench with two seats, one of them very small with a step up to it, both swept. Timmy’s headlamp flickers, and goes out. It’s completely dark.*
 2. *Two small eyes.*<br>**Sweet:** It’s all right. This is when he hums.

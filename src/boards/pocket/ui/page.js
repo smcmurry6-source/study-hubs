@@ -103,14 +103,14 @@ module.exports = function page(root, icons) {
 
   /* what they do next. list: for each germ, { name, moves: [this one, the one after], calm }, or null when it's down; no moves: it can't be seen.
      One germ has a bubble; two or more have a tag each, and tapping one is how you say which you mean */
-  const n = x => !x.hits ? 'Nothing' : x.hits > 1 ? `${x.dmg} × ${x.hits}` : String(x.dmg), told = m => !m ? 'its move is hidden' : !m.hits ? m.name : `${m.name}: ${count(m.hits, 'hit').replace('1 hit', 'one hit')} of ${m.dmg} damage${m.tartar ? `, and grows ${m.tartar} tartar` : ''}`;
+  const n = x => !x.hits ? 'Nothing' : x.hits > 1 ? `${x.dmg} × ${x.hits}` : String(x.dmg), told = m => !m ? 'its move is hidden' : !m.hits ? m.does ? `${m.name}: ${m.does.toLowerCase()}` : m.name : `${m.name}: ${count(m.hits, 'hit').replace('1 hit', 'one hit')} of ${m.dmg} damage${m.tartar ? `, and grows ${m.tartar} tartar` : ''}`;
   let lone = -1;
   /* a tag follows its germ as the scene moves, so it takes the aim as the finger goes down: by the time it's up, the tag can have slid away */
   function intents(list, at) {
     const on = list.map((x, i) => x ? i : -1).filter(i => i > -1), e = $('intent'), box = $('tags'); lone = on.length === 1 ? on[0] : -1;
     if (on.length === 1) {
       const { moves: [m, ...after], calm } = list[lone]; box.hidden = true; box.replaceChildren(); tags = [];
-      e.innerHTML = m ? `${esc(m.name)}<strong>${m.hits ? n(m) + ' damage' : 'Nothing this turn'}</strong>` + (m.tartar ? `<small>and grows ${m.tartar} tartar</small>` : '') + after.map(x => `<small>Then ${esc(x.name.toLowerCase())}, ${n(x)}</small>`).join('') : 'What’s next?<strong>Hidden</strong>';
+      e.innerHTML = m ? `${esc(m.name)}<strong>${m.hits ? n(m) + ' damage' : m.does || 'Nothing this turn'}</strong>` + (m.tartar ? `<small>and grows ${m.tartar} tartar</small>` : '') + after.filter(x => !x.does).map(x => `<small>Then ${esc(x.name.toLowerCase())}, ${n(x)}</small>`).join('') : 'What’s next?<strong>Hidden</strong>';
       e.className = calm ? 'dp-safe' : ''; e.hidden = false; follow(); return;
     }
     e.hidden = true; const focus = tags.find(t => t.el === document.activeElement);
@@ -122,8 +122,8 @@ module.exports = function page(root, icons) {
   }
   /* something said out loud, over whoever says it: gone by itself */
   let voice = null, spoke = 0, whose = null;
-  /* soft: it isn't said to you (two people talking), so it isn't read out. A name for the two, so they stop when somebody else speaks */
-  function bubble(at, text, ms, soft = null) { const n = ++spoke, b = $('bubble'); voice = at; whose = soft; b.textContent = text; b.hidden = false; if (!soft) say(text); follow(); return W.wait(ms).then(() => { if (n === spoke) { b.hidden = true; voice = null; } }); }
+  /* soft: it isn't said to you (two people talking), so it isn't read out. A name for the two, so they stop when somebody else speaks. name: who it is, when they can't be seen (last.js) */
+  function bubble(at, text, ms, soft = null, name = '') { const n = ++spoke, b = $('bubble'); voice = at; whose = soft; b.textContent = text; if (name) { const who = document.createElement('b'); who.textContent = name; b.prepend(who); } b.hidden = false; if (!soft) say(name ? `${name}: ${text}` : text); follow(); return W.wait(ms).then(() => { if (n === spoke) { b.hidden = true; voice = null; } }); }
   const hush = () => { spoke++; $('bubble').hidden = true; voice = whose = null; };
   const quiet = () => { $('intent').hidden = true; $('tags').hidden = true; };
   /* how far right, and how far down, nothing covers the scene */

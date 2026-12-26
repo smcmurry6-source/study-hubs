@@ -227,11 +227,21 @@ mirrormaze: { voice: 'mirrormaze', sheet: 'mirrormaze', small: 'mirrling', k: 1.
 ringmaster: { voice: 'ringmaster', heard: ['firstact', 'secondact', 'thirdact'], sheet: 'ringmaster', small: 'sweetling', k: 1.36, w: .8, hides: 1, map: swap(27, 90, 52), goo: colors(['#f27557', '#ffd36b', '#ffffff', '#a62c42']), glow: [1.6, 1.1, .8], face: [-9, 90, 72], reach: 56, plates: [.66, 1.1], moves: { whip: 'whipping', juggle: 'juggling', finale: 'finishing', encore: 'encoring' } },
 };
 });
+def("ui/stalls.js", function(module, require){
+'use strict';
+const nights = require("rules/night.js"), { each, plain, foot, lead, list, price } = require("ui/screens.js");
+const STALL = [['Two cups and a pea', '1 in 2'], ['The six horses', '1 in 6'], ['Four curtains, three bears', '3 in 4']];
+module.exports = ({ page, n, sound, phase, did, again }) => {
+if (phase() !== 'path') return; sound.play('tap');
+const p = page.sheet(`<div class="dp-body"><h2>The stalls</h2>${lead(`One bet a stop, if you want it. You have $${nights.money(n)}.`)}${list(nights.STALLS.map((b, k) => `<button type="button" class="dp-big" data-bet="${k}" ${nights.money(n) < b.stake ? 'disabled' : ''}><div class="dp-odds">${STALL[k][1]}</div><div><b>${STALL[k][0]}</b><span>Win and it pays $${b.pays}. Lose and it keeps the $${b.stake}.</span></div>${price(b.stake)}</button>`))}</div>${foot(plain('noBet', 'Back to the path'))}`, 'The stalls');
+each(p, 'bet', k => { if (phase() !== 'path' || n.betAt === n.at) return; const b = nights.STALLS[k]; nights.bet(n, +k); did('card'); again(); page.shout(n.bet ? `You won $${b.pays}!` : `Not this time. $${b.stake} gone.`, n.bet ? 'gold' : ''); sound.play(n.bet ? 'won' : 'lost', 0, .2); }); page.$('noBet').onclick = again;
+};
+});
 def("regions/fair.js", function(module, require){
 'use strict';
 const PLACES = require("world/places.js"), ART = require("world/atlas.js"), { SCENES } = require("data/scenes.js"), { LOOKS } = require("world/looks.js");
 PLACES.fair = require("world/fair.js"); PLACES.fair.film = require("world/fair-film.js"); ART.sheets.fair = require("regions/fair.json"); SCENES.fair = require("regions/fair-scenes.js"); Object.assign(LOOKS, require("world/fair-looks.js"));
-module.exports = { id: 'fair' };
+module.exports = { id: 'fair', stalls: require("ui/stalls.js") };
 });
 window.BoardsPocket_fair = require("regions/fair.js");
 })();
