@@ -4,7 +4,7 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict'), eq = assert.deepEqual, ok = assert.ok;
 require('../../src/boards/pocket/regions/gumwood.js'); require('../../src/boards/pocket/regions/enamel.js'); require('../../src/boards/pocket/regions/canals.js'); require('../../src/boards/pocket/regions/bridgeworks.js'); require('../../src/boards/pocket/regions/papilla.js'); require('../../src/boards/pocket/regions/echo.js'); require('../../src/boards/pocket/regions/redline.js'); require('../../src/boards/pocket/regions/fair.js'); require('../../src/boards/pocket/regions/finale.js'); require('../../src/boards/pocket/regions/every.js');
-const src = '../../src/boards/pocket/', data = f => require(src + 'data/' + f), BACK = data('callbacks.js'), MOLAR = data('molar.js'), NOTICE = data('notice.js'), { STAFF, REGULARS, AFTER } = data('town.js'), FINIS = require('../../src/boards/pocket/rules/finale.js'), PAY = data('staff.js'), ROOMS = data('rooms.js'), GERM = data('germs.js'), THINGS = data('things.js'), { scene } = data('scenes.js'), KITS = data('kits.js');
+const src = '../../src/boards/pocket/', data = f => require(src + 'data/' + f), BACK = data('callbacks.js'), MOLAR = data('molar.js'), NOTICE = data('notice.js'), { STAFF, REGULARS, AFTER } = data('town.js'), FINIS = require('../../src/boards/pocket/rules/finale.js'), FRIENDS = require('../../src/boards/pocket/rules/friends.js'), PAY = data('staff.js'), ROOMS = data('rooms.js'), GERM = data('germs.js'), THINGS = data('things.js'), { scene } = data('scenes.js'), KITS = data('kits.js');
 const T = require(src + 'rules/talk.js'), M = require(src + 'rules/memory.js'), P = require(src + 'rules/molar.js'), N = require(src + 'rules/night.js'), saves = require(src + 'save.js'), { WRAPS } = require(src + 'ui/notice.js');
 const DAY = 864e5, NOW = Date.UTC(2027, 3, 20, 15), HOUR = 36e5, clone = x => JSON.parse(JSON.stringify(x)), keys = Object.keys;
 const SEASONS = ['winter', 'spring', 'summer', 'fall'], PARTS = ['morning', 'evening', 'night'], WET = ['snow', 'rain', 'fog'];
@@ -42,6 +42,8 @@ const HOW = {
 const ENDS_IN = [...FINIS.STEPS, 'last', 'home3', ...keys(FINIS.LATER)], ended = new RegExp(`(^|[ :])(${ENDS_IN.join('|')}|weeks:\\d|short)( |$)`);
 ENDS_IN.forEach((k, i) => { HOW[k] = p => { if (!p.save.has('told:fair:3:after')) HOW.pip3(p); ENDS_IN.slice(0, i + 1).forEach(x => { if (!p.save.has(x)) FINIS.mark(p.save, x, p.at); }); }; });
 HOW.weeks = (p, n) => { const at = p.at; p.at -= n * 7 * DAY; HOW.home4(p); p.at = at; }; HOW.short = p => HOW.home4(p);
+/* somebody's friendship scene, that many of theirs: a fifth is after the whole of it */
+HOW.f = (p, id, n) => { ok(FRIENDS.IDS.includes(id) && n > 0 && n < 6, id); if (+n === 5) HOW.home5(p); FRIENDS.mark(p.save, { id, n: +n }, p.at); };
 /* a player for whom all of it is true, and nothing it says isn't. What's `old:` was ten days ago, last night was last night */
 const LAST = ['won', 'lost', 'again', 'made', 'bloom', 'run', 'at'];
 function life(need) {

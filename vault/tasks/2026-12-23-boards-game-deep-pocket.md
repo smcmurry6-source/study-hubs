@@ -79,7 +79,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] The game's code is within about 4 KB of its 180 KB: a second script, `more.js`, is fetched once the game is open (DP-09b), and new code goes there (DP-10, 2026-12-24)
 - [x] Helpers, the Terrarium, all six kits' outfits, moods and Depths on screen (DP-10, 2026-12-24)
 - [x] The almanac, the notice board, the milestones and "When you say you're sure", and a gentle first night after a break (DP-10a, 2026-12-24)
-- [ ] The almanac has no pages yet for people or letters, which [WORLD.md](../../docs/boards/game/WORLD.md) lists: by DP-18. Songs are its Radio page (DP-10c, 2026-12-24)
+- [x] The almanac's pages for people and letters, which [WORLD.md](../../docs/boards/game/WORLD.md) lists (DP-18e, 2026-12-26). Songs are its Radio page (DP-10c, 2026-12-24)
 - [ ] The third "boards" milestone needs the weekly challenge to be counted (DP-19)
 - [x] The opening is a script of its own, `open.js` (DP-10b, 2026-12-24), since `pocket.js` is nearly at its 180 KB: new code goes in `more.js`
 - [ ] All six staff add 11.3 points to the win rate at 60% right, and with every room finished 23.7: look again in DP-20 ([RULES.md](../../docs/boards/game/RULES.md))
@@ -115,7 +115,8 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] The eight pictures with no words past Depth 6 (DP-18c2 in BUILD.md, split from DP-18c)
 - [x] Sam says go for DP-18d (its songs and sounds): "Go for d", 2026-12-26
 - [ ] Sam listens to DP-18d (nobody has: an agent can only measure sound)
-- [ ] Sam says go for DP-18e (the friendship scenes)
+- [x] Sam says go for DP-18e (the friendship scenes): "Start e in a new session", 2026-12-26
+- [ ] Before DP-19 adds anything to the save or to `pocket.js`: make room in both. The largest save is 14 bytes under its test's limit, `pocket.js` about 240 bytes under its own (BUILD.md, DP-18e's note)
 - [x] Before the ending is built: the acts open one after another (BUG-216), and a slow second tap on Collect (BUG-215), both in [the bug log](../release/bug-log.md)
 - [ ] British phrases in the finished game's lines ("rang", "the post", "go round", "the maths"...) put into American English: `src/boards/pocket/data/` and the films. The ending's script has none
 - [ ] Small scenes for each season after the ending ([WORLD.md](../../docs/boards/game/WORLD.md), "After"): not in the script
@@ -215,5 +216,6 @@ at the first unticked brief, on `claude/boards-hub`.
   Looked at by script, not on a real phone.
 - 2026-12-26: **DP-18c2 done**: the eight pictures past Depth 6 (BUILD.md has the notes). Looked at by script at four sizes and with motion reduced, not on a real phone. **Next: Sam says go for DP-18d or DP-18e.**
 - 2026-12-26: **DP-18d done**: the last night's song, the films' music, and the sounds that land with a picture (BUILD.md has the notes). Measured, not listened to. **Next: Sam listens, and says go for DP-18e.**
+- 2026-12-26: **DP-18e done**, and with it DP-18: the 70 friendship scenes, and the almanac's pages for people and letters (BUILD.md has the notes). Looked at by script at four sizes, not on a real phone. **Next: DP-19, Classmates.**
 
 ## Outcome

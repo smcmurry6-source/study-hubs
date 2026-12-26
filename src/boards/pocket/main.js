@@ -6,7 +6,7 @@
 'use strict';
 const world = require('./world/index.js'), player = require('./sound/player.js'), openPage = require('./ui/page.js'), acting = require('./act.js');
 const days = require('./day.js'), casesOf = require('./learn/cases.js'), sheet = require('./ui/question.js'), hands = require('./ui/hand.js'), screens = require('./ui/screens.js'), notes = require('./learn/notes.js'), { day: byDay } = require('./data/day-rooms.js'), NIGHT = require('./data/night-rooms.js'), chatting = require('./chat.js'), talking = require('./rules/talk.js'), placed = require('./rules/place.js'), { person } = require('./data/people.js'), STAFF = require('./data/staff.js'), looking = require('./ui/around.js'), placing = require('./ui/things.js'), { icon, apple } = require('./ui/kit.js');
-const rules = require('./rules/fight.js'), memory = require('./rules/memory.js'), nights = require('./rules/night.js'), queue = require('./learn/queue.js'), bankOf = require('./learn/bank.js'), saves = require('./save.js'), tonight = require('./rules/tonight.js'), finis = require('./rules/finale.js'), server = require('./server.js');
+const rules = require('./rules/fight.js'), memory = require('./rules/memory.js'), nights = require('./rules/night.js'), queue = require('./learn/queue.js'), bankOf = require('./learn/bank.js'), saves = require('./save.js'), tonight = require('./rules/tonight.js'), finis = require('./rules/finale.js'), friends = require('./rules/friends.js'), server = require('./server.js');
 const { heard, tint } = require('./data/seasons.js');
 const { DEF } = require('./data/instruments.js'), { LESSONS, taught, FOUND } = require('./data/lessons.js'), GERM = require('./data/germs.js'), MOODS = require('./data/moods.js'), ROOMS = require('./data/rooms.js'), THINGS = require('./data/things.js'), CHARMS = require('./data/charms.js'), KITS = require('./data/kits.js'), { REGIONS, opened, unitsOf, gaps } = require('./data/regions.js'), { scene: sceneOf } = require('./data/scenes.js'), PATIENTS = require('./data/patients.js'), PLACES = require('./world/places.js');
 const ID = 'deep-pocket', LAST = 'finale', QUIET = ['path', 'pick', 'charm', 'camp', 'peddler', 'encounter'];
@@ -20,8 +20,8 @@ module.exports = function open(root, engine, url) {
   /* where tonight is: the region of the night that's on or was left in the middle; between nights the one that was picked, or else whichever story is under way, then one that hasn't begun, then each in turn.
      The acts open one after another (data/regions.js opened()). tale: how far its story is, and which of its three is told */
   let R = 'gumwood', picked = null; const TALE = () => 'story:' + R, FLOWERS = () => 'flowers:' + R, TURN = () => 'heard:' + R, who1 = () => PATIENTS[R], NAME = () => (REGIONS.find(r => r.id === R) || who1()).name, told = (k, when, r = R) => `told:${r}:${k}:${when}`, far = r => save.far('story:' + r);
-  /* gone: the finale couldn't be fetched, so tonight's an ordinary night */
-  const places = () => opened(far); let gone = false;
+  /* gone: the finale couldn't be fetched, so tonight's an ordinary night. fed: this time home already had some story in it. shy: a friend's scene couldn't be */
+  const places = () => opened(far); let gone = false, fed = false, shy = false;
   function where() { const l = places(), left = ((save.tonight || {}).night || {}).region; R = Object.hasOwn(PATIENTS, left || '') ? left : !gone && finis.night(save) ? LAST : l.includes(picked) ? picked : l.find(r => far(r) % 3) || l.find(r => !far(r)) || l[save.fights % l.length]; }
   /* its own script, where it has one, and its pictures */
   const script = async (r = R) => { if (!PLACES[r]) await engine.loadScript(url(r + '.js')); }, fetched = async (r = R) => { await script(r); await W.region(r); };
@@ -38,7 +38,7 @@ module.exports = function open(root, engine, url) {
   const setPhase = p => { if (intro && intro.at(p)) return; if (p !== phase && (phase === 'home' || QUIET.includes(phase))) page.hush(); phase = p; $('bagBtn').hidden = !n || !!e; page.phase(p); if (look) look.show(QUIET.includes(p) ? 1 : p === 'home' ? 2 : 0); };
   /* the second script (more.js), asked for once the practice is up: the paper, and what there is to notice on the way down. Nothing waits for it but the paper */
   let look = null, goals = null, more1 = null; const more = () => more1 || (more1 = Promise.all([engine.loadScript(url('more.js')), W.lines()]).then(() => { if (!closed && !look) { look = window.BoardsPocketMore.notice({ page, save, sound, world: () => W, words: () => chat.words, facts: () => chat.facts(), region: () => R }); page.also(look.place); look.show(QUIET.includes(phase) ? 1 : phase === 'home' ? 2 : 0);
-    goals = window.BoardsPocketMore.board({ engine, page, save, sync, sound, world: () => W, phase: () => phase, to: setPhase, stand, home: () => { if (phase === 'board') home0(); }, things: () => { things.refresh(); $('look-pot').hidden = !things.any(); }, lesson, day: () => day, units: () => unitsOf(R), fetched, kits: () => plan().kits, pals: () => memory.friends(save), teach: teaching, deep: () => !!plan().deep, unit: unitName, film: () => intro && intro.watch, replay: () => intro && intro.replay }); if (phase === 'home') home(true); } }, e => { more1 = null; throw e; }));
+    goals = window.BoardsPocketMore.board({ chat, engine, page, save, sync, sound, world: () => W, phase: () => phase, to: setPhase, stand, home: () => { if (phase === 'board') home0(); }, things: () => { things.refresh(); $('look-pot').hidden = !things.any(); }, lesson, day: () => day, units: () => unitsOf(R), fetched, kits: () => plan().kits, pals: () => memory.friends(save), teach: teaching, deep: () => !!plan().deep, unit: unitName, film: () => intro && intro.watch, replay: () => intro && intro.replay }); if (phase === 'home') home(true); } }, e => { more1 = null; throw e; }));
 
   /* ---------- the save ---------- */
   /* the night as it stands, after every action, so it can be picked up from here */
@@ -53,7 +53,7 @@ module.exports = function open(root, engine, url) {
       save.won(); if (R === LAST) finis.mark(save, 'last', Date.now()); if (n.story) save.mark(TALE(), n.story); e.tool = FOUND.find(id => !save.has('tool:' + id)) || null; if (e.tool) save.mark('tool:' + e.tool);
       const A = engine.state.arcade; if (A && A.best) { A.best[ID] = Math.max(A.best[ID] || 0, save.wins); engine.save(); }
     } else save.setSolace(true); if (n.won && n.offer) save.setCarry(n.offer[0]);
-    if (n.flowers) save.mark(FLOWERS(), save.far(FLOWERS()) + n.flowers); n.friends.forEach(id => save.mark('friend:' + id, save.far('friend:' + id) + 1)); const again = !!(n.won && eve && !eve.won && eve.who === who), run = memory.slept(save, n, { again, eve, season: W.sky && W.sky.s.name, hour: W.sky ? W.sky.hour : 12, now: at }); save.setEve({ won: !!n.won, run, who, friends: n.friends.slice(0, 3), bloom: !!n.flowers, again, r: R, pal: n.helper ? n.helper.id : undefined }); e.kept = placed.kept(save).filter(k => !had.includes(k)); if (more2()) e.grew = more2().packing.grew(W, n, was, nightsWith(), deep) + goals.night(n, Q.asked, missed.map(q => q.id));
+    if (n.flowers) save.mark(FLOWERS(), save.far(FLOWERS()) + n.flowers); n.friends.forEach(id => save.mark('friend:' + id, save.far('friend:' + id) + 1)); const again = !!(n.won && eve && !eve.won && eve.who === who), run = memory.slept(save, n, { again, eve, season: W.sky && W.sky.s.name, hour: W.sky ? W.sky.hour : 12, now: at }); save.setEve({ won: !!n.won, run, who, friends: n.friends.slice(0, 3), bloom: !!n.flowers, again, r: R, pal: n.helper ? n.helper.id : undefined, late: W.sky && W.sky.hour < 5 ? 1 : undefined, boss: R !== LAST && !n.story && n.path.stops[n.at][n.way].kind === 'boss' ? 1 : undefined }); e.kept = placed.kept(save).filter(k => !had.includes(k)); if (more2()) e.grew = more2().packing.grew(W, n, was, nightsWith(), deep) + goals.night(n, Q.asked, missed.map(q => q.id));
     e.pic = k => things.pic(k); sync.soon();
   }
   /* a new thing is said once, on the thing itself */
@@ -235,7 +235,7 @@ module.exports = function open(root, engine, url) {
   /* ---------- the story ---------- */
   /* a scene of it, in the practice, unless it's been read: k is which night, when is 'before' or 'after'. The very last is a film (world/ending.js), or these words when it can't be fetched. Its words are in the second script: without that, the night goes on, and it's told another time */
   async function tell(k, when) {
-    if (!k || save.has(told(k, when)) || closed) return; try { await more(); } catch (e) { return; } const end = k + when === '3after' && intro; if (end) await fetched().catch(() => { /* its film comes with it: in words, then */ }); if (closed) return; const { STORY, FACES } = more2().tale, T = STORY[R], lines = T.nights[k - 1][when], faces = T.faces || FACES; setting(); const reel = end && more2().endings(R), read = () => { save.mark(told(k, when), when === 'after' ? memory.first(Date.now()) : 1); setPhase('act'); $('panel').hidden = true; page.layout(); if (when === 'after') sound.song(W.sky.part); };
+    if (!k || save.has(told(k, when)) || closed) return; try { await more(); } catch (e) { return; } const end = k + when === '3after' && intro; if (end) await fetched().catch(() => { /* its film comes with it: in words, then */ }); if (closed) return; const { STORY, FACES } = more2().tale, T = STORY[R], lines = T.nights[k - 1][when], faces = T.faces || FACES; setting(); const reel = end && more2().endings(R), read = () => { save.mark(told(k, when), when === 'after' ? memory.first(Date.now()) : 1); setPhase('act'); $('panel').hidden = true; page.layout(); if (when === 'after') { fed = true; sound.song(W.sky.part); } };
     if (reel && await intro.staged(reel, R)) return closed || read(); await speak(T.name, lines, (kind, on) => W.still(T.pic || T.who, faces[kind][on ? 1 : 0])); if (!closed) read();
   }
   /* the practice with nobody waiting, for a scene */
@@ -252,8 +252,15 @@ module.exports = function open(root, engine, url) {
     if (reel) { if (!await intro.staged(reel, id)) { gone = true; return null; } } else await speak(T.names, T.lines, F.face(W)); if (closed) return null;
     finis.mark(save, k, Date.now()); if (k === 'home5') picked = 'gumwood'; sync.soon(); setPhase('act'); $('panel').hidden = true; page.layout(); sound.song(W.sky.part); return k;
   }
+  /* somebody has something to say that isn't about tonight: one of the friendship scenes (rules/friends.js says whose and when). Without its words, another day */
+  async function friend(when) {
+    const d = friends.due(save, when, Date.now(), chat.all()); setPhase('act'); $('panel').hidden = true; page.layout(); let L; try { [, L] = await Promise.all([more(), W.lines(), W.people()]); } catch (e) { shy = true; return; } if (closed) return;
+    setting(); const { m = '', l } = L.friends[d.id][d.n - 1], names = { null: chat.name(d.id) }; l.forEach(([w]) => { if (w && w !== 'you') names[w] = chat.name(w); });
+    await speak(names, l.map(([w, t], i) => [w, w && w !== 'you' ? w : d.id, t, i ? undefined : m]), chat.pic); if (closed) return; friends.mark(save, d, Date.now()); fed = true; sync.soon(); setPhase('act'); $('panel').hidden = true; page.layout(); sound.song(W.sky.part);
+  }
+  const calls = when => !fed && !shy && !save.tonight && friends.due(save, when, Date.now(), chat.all());
   /* on the way down: whatever the story has for this evening, and then tonight */
-  async function evening() { while (!closed && await finale('evening')) { /* there may be another */ } if (!closed) lobby(); }
+  async function evening() { fed = false; if (calls('evening')) await friend('evening'); while (!closed && await finale('evening')) { /* there may be another */ } if (!closed) lobby(); }
   /* the night was won and the game closed before the end of it was told */
   const owed = () => { for (const r of places()) { const k = Math.min(3, far(r)); if (k && save.has(told(k, 'before', r)) && !save.has(told(k, 'after', r))) { R = r; return k; } } return 0; };
   /* everything past the first night is drawn from the region's own sheet, which comes in behind the title. The first needs the place, and none of its pictures */
@@ -324,7 +331,7 @@ module.exports = function open(root, engine, url) {
   const DAYTIME = { morning: 'day', evening: 'evening', night: 'night' };
   /* nothing over it: the three things there are to do. still: it was here already */
   function home(still) {
-    if (!still && finis.due(save, 'day', Date.now()) && intro && !gone) return finale('day').then(() => { if (!closed) home(); }); stand(); W.wide(true); const was = save.tonight && tonight.unpack(save.tonight), t = was ? null : plan(), who = day.list(), wait = who ? who.waiting.length : 0, can = Object.keys(ROOMS).map(k => save.next(k)).filter(Boolean), some = can.filter(x => save.money >= x.cost).length, { s, part } = W.sky;
+    if (!still && finis.due(save, 'day', Date.now()) && intro && !gone) return finale('day').then(() => { if (!closed) home(); }); if (!still) { if (calls('day')) return friend('day').then(() => { if (!closed) home(); }); fed = false; } stand(); if (!still) friends.meet(save, Date.now(), chat.all()); W.wide(true); const was = save.tonight && tonight.unpack(save.tonight), t = was ? null : plan(), who = day.list(), wait = who ? who.waiting.length : 0, can = Object.keys(ROOMS).map(k => save.next(k)).filter(Boolean), some = can.filter(x => save.money >= x.cost).length, { s, part } = W.sky;
     const go = f => () => { if (phase !== 'home') return; sound.start(); sound.play('tap'); f(); };
     page.home({ day: today(), money: save.money }, [
       { id: 'tonight', name: was ? 'Carry on tonight' : 'Go down tonight', more: was ? `Night ${save.fights}, right where you left it` : intro && finis.HINT[finis.due(save, 'evening', Date.now())] || R === LAST && finis.HINT.seat || [t.story ? t.name : `Patient ${save.level}`, t.where, t.pair ? 'Rosa booked two' : t.mood && MOODS[t.mood].name].filter(Boolean).join(' · '), go: go(was ? lobby : evening) },

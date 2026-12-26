@@ -250,7 +250,7 @@ module.exports = {
       ['There’s a germ in the glass house and it WAVED. We’re best friends now.', 'room:terrarium friends'],
       ['I drew you. That’s you, that’s Timmy, that’s a shark. It’s waiting its turn.', 'cases'],
     ],
-    /* from across the street, once film 4 has been seen (docs/boards/game/FINALE.md, "By day, from then on"). weeks:2 is two of them since: the old legends come out a week apart. Rosa's wall chart waits for her fifth scene (DP-18e) */
+    /* from across the street, once film 4 has been seen (docs/boards/game/FINALE.md, "By day, from then on"). weeks:2 is two of them since: the old legends come out a week apart. Rosa's wall chart waits for her fifth scene (f:rosa:5: rules/friends.js) */
     linwood: [
       'I come in on Sundays. And Tuesdays, to get ready for Sundays.',
       'Is that my old chair? No? Good. It was a terrible chair.',
@@ -262,6 +262,7 @@ module.exports = {
       ['The big crown? Sweet had it made for my birthday. Sweet has never been good at sizes.', 'weeks:3'],
       ['People say the mushroom hums because of the wind. It practiced for a whole summer. Give it some credit.', 'weeks:4'],
       ['I sat down in the bakery at four, and it was nine. Nobody had asked me anything. It was wonderful.', 'weeks:5'],
+      ['Rosa’s put me on the wall chart. Every three months. In pen.', 'f:rosa:5'],
     ],
     sweet: [
       'I can see his window from here. He can see mine.',

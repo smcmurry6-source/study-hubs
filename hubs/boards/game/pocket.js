@@ -1302,8 +1302,7 @@ const at = new Map(PICTURES.names.map((n, i) => [n, [i % PICTURES.cols, Math.flo
 const pic = (name, more = '') => { const [x, y] = at.get(name); return `<i class="dp-ico ${more}" style="--x:${x};--y:${y}" aria-hidden="true"></i>`; };
 const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 const nav = typeof navigator === 'undefined' ? { userAgent: '' } : navigator, apple = (/iPhone|iPod|iPad/.exec(nav.userAgent) || [/Macintosh/.test(nav.userAgent) && nav.maxTouchPoints > 1 ? 'iPad' : ''])[0];
-const tabs = on => `<div class="dp-tabs" role="group" aria-label="What to buy">${['Rooms', 'Decor', 'People'].map((t, i) => `<button type="button" id="dp-side${i}" aria-pressed="${i === on}">${t}</button>`).join('')}</div>`;
-module.exports = { tabs, apple, esc, pic, count, icon: k => pix(ICONS[k]), sheet: PICTURES };
+module.exports = { apple, esc, pic, count, icon: k => pix(ICONS[k]), sheet: PICTURES };
 });
 def("data/words.js", function(module, require){
 'use strict';
@@ -2841,6 +2840,7 @@ if (near) { t.add(near.won ? 'won' : 'lost'); t.add('at:' + (near.r || 'gumwood'
 const since = best.home4 ? M.ago(best.home4, now) : null; for (let i = 1; i < 6; i++) on('weeks:' + i, since !== null && since >= i * 7); on('short', since !== null && Object.keys(TELLS).some(r => !best['wrap:' + r]));
 const run = near && near.won ? near.run || 0 : 0;
 for (const r in TELLS) for (const k of [1, 2, 3]) on(TELLS[r] + k, best[`told:${r}:${k}:after`]);
+for (const k in best) if (k.startsWith('f:')) for (let i = 1; i <= best[k] / 1e5; i++) t.add(`${k}:${i}`);
 on('across', !best.home1 && Object.keys(TELLS).every(r => best[`told:${r}:3:after`]));
 on('friends', any('friend:')); on('gifts', any('thanks:')); on('cases', save.cases); on('decor', Object.keys(save.goods).length); on('pets', save.pets);
 for (const k in best) { const d = M.ago(best[k], now); if (d === null) continue; const w = k.replace(/^told:(\w+):(\d):after$/, (m, r, n) => (TELLS[r] || r) + n); t.add(w); on('old:' + w, d >= 7); if (k.startsWith('beat:')) on('got:' + k.slice(5), best['lost:' + k.slice(5)] >= best[k]); }
@@ -2869,9 +2869,9 @@ module.exports = { TELLS, facts, fits, pick, pair, recall, known, today, neighbo
 });
 def("chat.js", function(module, require){
 'use strict';
-const T = require("rules/talk.js"), { STAFF: FACE, REGULARS: R0, AFTER } = require("data/town.js"), REGULARS = { ...R0, ...AFTER }, STAFF = require("data/staff.js"), GERM = require("data/germs.js"), ROOMS = require("data/rooms.js"), { esc, tabs } = require("ui/kit.js");
+const T = require("rules/talk.js"), { STAFF: FACE, REGULARS: R0, AFTER } = require("data/town.js"), REGULARS = { ...R0, ...AFTER }, STAFF = require("data/staff.js"), GERM = require("data/germs.js");
 module.exports = function chat(g) {
-const { page, save, sync, sound } = g; let L = null, n = 0; const $ = page.$, W = () => g.world(), name = id => (STAFF[id] || REGULARS[id]).name, day = () => g.engine.day(0);
+const { page, save, sound } = g; let L = null, n = 0; const W = () => g.world(), name = id => (STAFF[id] || REGULARS[id]).name, day = () => g.engine.day(0);
 const load = () => { if (!L) W().lines().then(l => { L = l; }).catch(() => { }); W().meet = meet; W().talk = talk; };
 const people = () => ({ staff: save.staff, regulars: [...T.neighbors(save.data.best, new Date().getDay()), ...T.today(save.levels, save.data.best, day())] }), all = () => { const p = people(); return [...p.staff, ...p.regulars]; };
 const facts = () => T.facts(save, W().sky, all()), long = t => 1500 + t.length * 48;
@@ -2893,26 +2893,10 @@ async function talk(a, b) {
 const p = L && T.pair(L.pairs, a, b, facts(), heard()), mine = p && g.phase() === 'home' && seen(a) && !page.speaking && back(a); if (mine) return page.bubble(() => W().over(a), mine, long(mine)); if (!p || g.phase() !== 'home' || !seen(a) || page.speaking) return W().wait(2500); told.add(p.at); save.say('pairs', p.heard);
 for (let i = 0; i < p.lines.length; i++) { if (g.phase() !== 'home' || i && !page.mine(a + b)) return; const id = i % 2 ? b : a; await page.bubble(() => W().over(id), p.lines[i], long(p.lines[i]), a + b); }
 }
-const face = (id, k = FACE[id] || REGULARS[id]) => { if (k.own && W().sprite(k.own)) return W().still(k.own, 0); const s = W().here('people') && W().sprite('patients'); return s ? W().still('patients', s.a[k.build][0] + 2, { map: k.map, tag: ':' + id, amb: .36 }) : ''; };
-const card = (at, id, title, more, text, side = '', cls = '') => `<button type="button" class="dp-big dp-person ${cls}" ${at}><div class="dp-pic dp-room">${id && face(id) ? `<img src="${face(id)}" alt="">` : ''}</div><div><b>${esc(title)}</b>${more ? `<em>${esc(more)}</em>` : ''}<span>${esc(text)}</span></div>${side}</button>`;
-const cost = id => `<div class="dp-price">$${STAFF[id].cost.toLocaleString('en-US')}</div>`;
-const not = id => !save.levels[STAFF[id].room] ? `Needs the ${ROOMS[STAFF[id].room].name.toLowerCase().replace('x-ray', 'X-ray')} first.` : id === 'rosa' && save.far('story:gumwood') < 3 ? 'Rosa is keeping every night free for Marlo. Ask again once his pocket is clear.' : '';
-function show(at) {
-g.stand(); W().wide(false); const mine = save.staff, left = Object.keys(STAFF).filter(id => !mine.includes(id)), { regulars } = people(), open = g.taught(), new1 = open && L ? g.lesson('staff') : '';
-const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong>$${save.money.toLocaleString('en-US')}</strong></div>${tabs(2)}${new1 ? `<p class="dp-new"><b>New</b>${esc(new1)}</p>` : ''}
-${open ? left.length ? `<h3>Who you could hire</h3><div class="dp-cards3">${left.map(id => { const no = not(id), ok = !no && save.money >= STAFF[id].cost; return card(`data-hire="${id}" ${ok ? '' : 'disabled'}`, id, STAFF[id].name, STAFF[id].job, no || STAFF[id].text, cost(id), ok ? '' : 'dp-poor'); }).join('')}</div>` : '' : '<p class="dp-lead">A few people in town would like to work here. Give it a few more nights, and they’ll ask.</p>'}
-<h3>Here today</h3><div class="dp-cards3">${[...mine, ...regulars].map(id => card(`data-chat="${id}"`, id, name(id), STAFF[id] ? STAFF[id].job : '', STAFF[id] ? STAFF[id].text : REGULARS[id].about, '<div class="dp-hi">Say hello</div>')).join('')}${W().about.includes('floss') ? card('data-chat="floss"', '', 'Mason', '', 'The cat. Was here before you were. Timmy picked the name.', '<div class="dp-hi">Pet</div>', 'dp-floss') : ''}</div></div>
-<div class="dp-foot"><button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button></div>`, 'People'); g.to('people');
-if (W().sprite('floss') && W().here('people')) { const i = p.querySelector('.dp-floss .dp-pic'), s = W().sprite('floss'); if (i) i.innerHTML = `<img src="${W().still('floss', s.a.sit[0], { amb: .4 })}" alt="">`; }
-$('toPrac').onclick = g.home; $('side0').onclick = g.rooms; $('side1').onclick = g.decor; p.querySelectorAll('[data-hire]').forEach(b => { b.onclick = () => hire(b.dataset.hire); });
-p.querySelectorAll('[data-chat]').forEach(b => { b.onclick = () => { if (g.phase() !== 'people') return; const id = b.dataset.chat; let t; if (id === 'floss') t = pet(); else { sound.play('pick'); W().greet(id); t = L && said(id); } page.hush(); if (!t) return; const s = b.querySelector('span'); s.textContent = id === 'floss' ? t : `“${t}”`; b.classList.add('dp-told2'); page.say((id === 'floss' ? '' : name(id) + ': ') + t); }; });
-const b = at && p.querySelector(`[data-chat="${at}"]`); if (b) { b.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); }
-}
-async function hire(id) {
-if (g.phase() !== 'people' || not(id) || !save.hire(id)) return; sync.soon(); g.to('act'); sound.play('spend'); $('panel').hidden = true; page.layout(); g.refresh(); const at = W().desk(id); if (at) W().closer(at, 2.2);
-await W().wait(500); if (g.phase() !== 'act') return; sound.play('built'); W().greet(id); page.shout(`${name(id)} works here now!`, 'gold'); const t = L && L.staff[id].hello; if (t) await page.bubble(() => W().over(id), t, long(t)); else await W().wait(1300); if (g.phase() !== 'act') return; W().rest(); show(id);
-}
-return { load, people, tap, show, face, facts, germ, get words() { return L; }, visit() { fresh = true; }, night() { spoke = false; } };
+const look = id => FACE[id] || REGULARS[id], pic = (id, on) => { const s = W().here('people') && W().sprite('patients'), k = look(id), f = on ? 3 : 2; return s ? W().still('patients', s.a[k.build][0] + f, { map: k.map, tag: ':' + id + f, amb: .36 }) : ''; };
+const face = id => { const { own } = look(id); return own && W().sprite(own) ? W().still(own, 0) : pic(id); };
+let sheet = null; const show = at => { if (!sheet) sheet = window.BoardsPocketMore.people({ ...g, people, name, face, look, pet, long, said: id => L && said(id), words: () => L }); sheet(at); };
+return { load, people, all, name, look, tap, show, face, pic, facts, germ, get words() { return L; }, visit() { fresh = true; }, night() { spoke = false; } };
 };
 });
 def("ui/around.js", function(module, require){
@@ -3254,18 +3238,6 @@ const mark = (save, k, now) => { if (k === 'home1') save.mark('wait1', save.figh
 const HINT = { home1: 'Rosa has her coat on', home2: 'There’s a light on across the street', seat: 'Dr. Linwood is in the chair', home5: 'Somebody’s been at the headlamp' };
 module.exports = { STEPS, LATER, HINT, told, due, night, mark };
 });
-def("server.js", function(module, require){
-'use strict';
-module.exports = {
-who() { try { return localStorage.getItem('sh_visitor_id') || ''; } catch (e) { return ''; } },
-busy: () => !!(window.shDb && window.shDb.busy()),
-ask: (fn, args) => window.shGame && args.p_visitor ? window.shGame.ask(fn, args) : Promise.resolve(null),
-beacon(fn, args) {
-const c = window.shSupabase; if (!c || !c.supabaseUrl || window.shAutomated || !args.p_visitor) return; const body = JSON.stringify(args);
-try { fetch(c.supabaseUrl + '/rest/v1/rpc/' + fn, { method: 'POST', keepalive: body.length < 60000, headers: { apikey: c.supabaseKey, Authorization: 'Bearer ' + c.supabaseKey, 'Content-Type': 'application/json' }, body }).catch(() => {}); } catch (e) { }
-},
-};
-});
 def("data/regions.js", function(module, require){
 'use strict';
 const REGIONS = [
@@ -3287,11 +3259,51 @@ return { homeless: units.filter(u => !n[u]), twice: Object.keys(n).filter(u => n
 }
 module.exports = { REGIONS, ACTS, opened, unitsOf, gaps };
 });
+def("rules/friends.js", function(module, require){
+'use strict';
+const { TELLS } = require("rules/talk.js"), M = require("rules/memory.js"), END = require("rules/finale.js"), { STAFF, REGULARS } = require("data/town.js"), { ACTS } = require("data/regions.js"), WEEK = 7, STEP = 1e5;
+const IDS = [...Object.keys(REGULARS), ...Object.keys(STAFF)], WHERE = { marlo: 'gumwood', ...Object.fromEntries(Object.entries(TELLS).slice(1).map(([r, id]) => [id, r])) };
+const LOST = { gus: [3, 4], quill: [3, 4], dot: [4], rosa: [4], amara: [4] };
+const NIGHT = { marlo: 'lost', rosa: 'lost', ines: 'lost', wes: 'lost', quill: 'won', theo: 'won', dot: 'late', fern: 'late', amara: 'late', kit: 'late', juno: 'boss', gus: 'boss', nell: 'boss' };
+const step = (save, id) => Math.floor(save.far('f:' + id) / STEP), told = (save, id, n) => save.has(`told:${WHERE[id]}:${n}:after`), before = (id, n) => (LOST[id] || []).includes(n);
+const since = (save, id, now) => M.today(now) - save.far('f:' + id) % STEP, ago = (save, k, now) => save.has(k) ? M.ago(save.far(k), now) ?? 1e3 : -1;
+const kept = (save, id, n) => id === 'pip' && n === 3 ? save.has('asked') || save.has('home1') : step(save, id) >= n || before(id, n) && save.has('home1');
+function next(save, id) { let n = step(save, id) + 1; while (id === 'pip' && n === 3 || before(id, n) && save.has('home1')) n++; return n > 5 ? 0 : n; }
+const ALSO = { marlo: (s, been) => step(s, 'nell') > 1, dot: (s, been, now) => told(s, 'quill', 2) && ago(s, 'told:enamel:3:after', now) >= WEEK, fern: (s, been) => been('pip'), rosa: s => told(s, 'gus', 2), ines: (s, been) => been('pip'), wes: (s, been) => been('gus'), amara: s => told(s, 'nell', 1), pip: (s, been, now) => ago(s, 'asked', now) >= WEEK || !s.has('asked') && s.has('home1') };
+const was = (save, id, now) => { const e = save.eve, k = NIGHT[id]; return !!e && now - e.at < 2 * 864e5 && (k === 'boss' ? !!e.boss && e.r === WHERE[id] : k === 'late' ? !!e.late : !!e.won === (k === 'won')); };
+function ready(save, id, n, now, here) {
+const staff = !!STAFF[id], days = since(save, id, now), been = x => save.has('f:' + x) || here.includes(x); if (!save.has('f:' + id) || days < 1) return false;
+if (n === 5) return save.has('home5') && (id !== 'ines' || save.has('sunday')) && (id !== 'kit' || save.has('steps')); if (n === 1) return staff ? days > 2 : here.includes(id);
+if (n === 2) return staff ? save.cases > 9 : told(save, id, 2) && here.includes(id); if (n === 3) return (staff || told(save, id, 3)) && (days >= WEEK || was(save, id, now));
+return (id === 'pip' || id === 'dot' || days >= WEEK) && (!ALSO[id] || ALSO[id](save, been, now));
+}
+function due(save, when, now, here) {
+if (END.told(save) && !save.has('home1') && !save.has('asked')) return { id: 'pip', n: 3 }; if (save.has('home1') && !save.has('home5')) return null;
+const day = M.today(now), today = k => ago(save, k, now) === 0; if (IDS.some(id => step(save, id) && save.far('f:' + id) % STEP >= day) || ['asked', 'home3', ...END.STEPS, ...Object.keys(END.LATER)].some(today)) return null;
+const can = IDS.map(id => ({ id, n: next(save, id) })).filter(({ id, n }) => n && (id === 'juno' && n === 5 ? 'evening' : 'day') === when && ready(save, id, n, now, here)), soon = !save.has('home1') && ACTS.slice(0, 3).flat().every(r => save.far('story:' + r) > 2);
+const rank = ({ id, n }) => (soon && LOST[id] && n <= Math.max(...LOST[id]) ? 2e4 : 0) + (n === 3 && was(save, id, now) ? 1e4 : 0) + Math.min(9e3, since(save, id, now)); return can.sort((a, b) => rank(b) - rank(a))[0] || null;
+}
+const mark = (save, { id, n }, now) => id === 'pip' && n === 3 ? save.mark('asked', M.first(now)) : save.mark('f:' + id, n * STEP + M.today(now));
+function meet(save, now, here) { const l = [...save.staff.filter(id => STAFF[id]), ...here.filter(id => REGULARS[id] && told(save, id, 1))].filter(id => !save.has('f:' + id)); if (l.length) save.note(Object.fromEntries(l.map(id => ['f:' + id, M.today(now)]))); }
+module.exports = { IDS, LOST, NIGHT, WHERE, step, next, kept, due, mark, meet };
+});
+def("server.js", function(module, require){
+'use strict';
+module.exports = {
+who() { try { return localStorage.getItem('sh_visitor_id') || ''; } catch (e) { return ''; } },
+busy: () => !!(window.shDb && window.shDb.busy()),
+ask: (fn, args) => window.shGame && args.p_visitor ? window.shGame.ask(fn, args) : Promise.resolve(null),
+beacon(fn, args) {
+const c = window.shSupabase; if (!c || !c.supabaseUrl || window.shAutomated || !args.p_visitor) return; const body = JSON.stringify(args);
+try { fetch(c.supabaseUrl + '/rest/v1/rpc/' + fn, { method: 'POST', keepalive: body.length < 60000, headers: { apikey: c.supabaseKey, Authorization: 'Bearer ' + c.supabaseKey, 'Content-Type': 'application/json' }, body }).catch(() => {}); } catch (e) { }
+},
+};
+});
 def("main.js", function(module, require){
 'use strict';
 const world = require("world/index.js"), player = require("sound/player.js"), openPage = require("ui/page.js"), acting = require("act.js");
 const days = require("day.js"), casesOf = require("learn/cases.js"), sheet = require("ui/question.js"), hands = require("ui/hand.js"), screens = require("ui/screens.js"), notes = require("learn/notes.js"), { day: byDay } = require("data/day-rooms.js"), NIGHT = require("data/night-rooms.js"), chatting = require("chat.js"), talking = require("rules/talk.js"), placed = require("rules/place.js"), { person } = require("data/people.js"), STAFF = require("data/staff.js"), looking = require("ui/around.js"), placing = require("ui/things.js"), { icon, apple } = require("ui/kit.js");
-const rules = require("rules/fight.js"), memory = require("rules/memory.js"), nights = require("rules/night.js"), queue = require("learn/queue.js"), bankOf = require("learn/bank.js"), saves = require("save.js"), tonight = require("rules/tonight.js"), finis = require("rules/finale.js"), server = require("server.js");
+const rules = require("rules/fight.js"), memory = require("rules/memory.js"), nights = require("rules/night.js"), queue = require("learn/queue.js"), bankOf = require("learn/bank.js"), saves = require("save.js"), tonight = require("rules/tonight.js"), finis = require("rules/finale.js"), friends = require("rules/friends.js"), server = require("server.js");
 const { heard, tint } = require("data/seasons.js");
 const { DEF } = require("data/instruments.js"), { LESSONS, taught, FOUND } = require("data/lessons.js"), GERM = require("data/germs.js"), MOODS = require("data/moods.js"), ROOMS = require("data/rooms.js"), THINGS = require("data/things.js"), CHARMS = require("data/charms.js"), KITS = require("data/kits.js"), { REGIONS, opened, unitsOf, gaps } = require("data/regions.js"), { scene: sceneOf } = require("data/scenes.js"), PATIENTS = require("data/patients.js"), PLACES = require("world/places.js");
 const ID = 'deep-pocket', LAST = 'finale', QUIET = ['path', 'pick', 'charm', 'camp', 'peddler', 'encounter'];
@@ -3301,7 +3313,7 @@ const save = saves.open(localStorage), sync = saves.sync(save, { ...server, onTa
 const hears = () => save.asked && save.sound;
 const outside = () => W && W.sky ? { ...heard(W.sky), color: tint(W.sky) } : {};
 let R = 'gumwood', picked = null; const TALE = () => 'story:' + R, FLOWERS = () => 'flowers:' + R, TURN = () => 'heard:' + R, who1 = () => PATIENTS[R], NAME = () => (REGIONS.find(r => r.id === R) || who1()).name, told = (k, when, r = R) => `told:${r}:${k}:${when}`, far = r => save.far('story:' + r);
-const places = () => opened(far); let gone = false;
+const places = () => opened(far); let gone = false, fed = false, shy = false;
 function where() { const l = places(), left = ((save.tonight || {}).night || {}).region; R = Object.hasOwn(PATIENTS, left || '') ? left : !gone && finis.night(save) ? LAST : l.includes(picked) ? picked : l.find(r => far(r) % 3) || l.find(r => !far(r)) || l[save.fights % l.length]; }
 const script = async (r = R) => { if (!PLACES[r]) await engine.loadScript(url(r + '.js')); }, fetched = async (r = R) => { await script(r); await W.region(r); };
 const tune = () => who1().tune || R, below = () => { sound.grown(save.far(TALE())); sound.air(tune()); sound.song(tune(), save.far(TURN())); };
@@ -3312,7 +3324,7 @@ let n = null, S = null, Q = null, number = 0, cur = null, since = 0, missed = []
 let intro = null, hour0 = null;
 const setPhase = p => { if (intro && intro.at(p)) return; if (p !== phase && (phase === 'home' || QUIET.includes(phase))) page.hush(); phase = p; $('bagBtn').hidden = !n || !!e; page.phase(p); if (look) look.show(QUIET.includes(p) ? 1 : p === 'home' ? 2 : 0); };
 let look = null, goals = null, more1 = null; const more = () => more1 || (more1 = Promise.all([engine.loadScript(url('more.js')), W.lines()]).then(() => { if (!closed && !look) { look = window.BoardsPocketMore.notice({ page, save, sound, world: () => W, words: () => chat.words, facts: () => chat.facts(), region: () => R }); page.also(look.place); look.show(QUIET.includes(phase) ? 1 : phase === 'home' ? 2 : 0);
-goals = window.BoardsPocketMore.board({ engine, page, save, sync, sound, world: () => W, phase: () => phase, to: setPhase, stand, home: () => { if (phase === 'board') home0(); }, things: () => { things.refresh(); $('look-pot').hidden = !things.any(); }, lesson, day: () => day, units: () => unitsOf(R), fetched, kits: () => plan().kits, pals: () => memory.friends(save), teach: teaching, deep: () => !!plan().deep, unit: unitName, film: () => intro && intro.watch, replay: () => intro && intro.replay }); if (phase === 'home') home(true); } }, e => { more1 = null; throw e; }));
+goals = window.BoardsPocketMore.board({ chat, engine, page, save, sync, sound, world: () => W, phase: () => phase, to: setPhase, stand, home: () => { if (phase === 'board') home0(); }, things: () => { things.refresh(); $('look-pot').hidden = !things.any(); }, lesson, day: () => day, units: () => unitsOf(R), fetched, kits: () => plan().kits, pals: () => memory.friends(save), teach: teaching, deep: () => !!plan().deep, unit: unitName, film: () => intro && intro.watch, replay: () => intro && intro.replay }); if (phase === 'home') home(true); } }, e => { more1 = null; throw e; }));
 const keep = () => { if (n && !e) save.night(tonight.pack({ night: n, q: Q, given, missed: missed.map(q => q.id), asked: cur && (n.stage === 'fight' ? S.phase === 'question' : n.meeting && n.meeting.asked) ? { id: cur.q.id, comeback: cur.comeback, why: cur.why, of: cur.of } : null })); };
 function settle() {
 if (!n || e) return; const at = Date.now(); if (n.stage === 'fight' && n.fight.over) { memory.fought(save, n.fight, at); nights.settle(n); }
@@ -3322,7 +3334,7 @@ if (n.won) {
 save.won(); if (R === LAST) finis.mark(save, 'last', Date.now()); if (n.story) save.mark(TALE(), n.story); e.tool = FOUND.find(id => !save.has('tool:' + id)) || null; if (e.tool) save.mark('tool:' + e.tool);
 const A = engine.state.arcade; if (A && A.best) { A.best[ID] = Math.max(A.best[ID] || 0, save.wins); engine.save(); }
 } else save.setSolace(true); if (n.won && n.offer) save.setCarry(n.offer[0]);
-if (n.flowers) save.mark(FLOWERS(), save.far(FLOWERS()) + n.flowers); n.friends.forEach(id => save.mark('friend:' + id, save.far('friend:' + id) + 1)); const again = !!(n.won && eve && !eve.won && eve.who === who), run = memory.slept(save, n, { again, eve, season: W.sky && W.sky.s.name, hour: W.sky ? W.sky.hour : 12, now: at }); save.setEve({ won: !!n.won, run, who, friends: n.friends.slice(0, 3), bloom: !!n.flowers, again, r: R, pal: n.helper ? n.helper.id : undefined }); e.kept = placed.kept(save).filter(k => !had.includes(k)); if (more2()) e.grew = more2().packing.grew(W, n, was, nightsWith(), deep) + goals.night(n, Q.asked, missed.map(q => q.id));
+if (n.flowers) save.mark(FLOWERS(), save.far(FLOWERS()) + n.flowers); n.friends.forEach(id => save.mark('friend:' + id, save.far('friend:' + id) + 1)); const again = !!(n.won && eve && !eve.won && eve.who === who), run = memory.slept(save, n, { again, eve, season: W.sky && W.sky.s.name, hour: W.sky ? W.sky.hour : 12, now: at }); save.setEve({ won: !!n.won, run, who, friends: n.friends.slice(0, 3), bloom: !!n.flowers, again, r: R, pal: n.helper ? n.helper.id : undefined, late: W.sky && W.sky.hour < 5 ? 1 : undefined, boss: R !== LAST && !n.story && n.path.stops[n.at][n.way].kind === 'boss' ? 1 : undefined }); e.kept = placed.kept(save).filter(k => !had.includes(k)); if (more2()) e.grew = more2().packing.grew(W, n, was, nightsWith(), deep) + goals.night(n, Q.asked, missed.map(q => q.id));
 e.pic = k => things.pic(k); sync.soon();
 }
 const lesson = id => { if (!taught(n ? n.teach : number, id) || save.has('seen:' + id)) return ''; save.mark('seen:' + id); return LESSONS[id].text; };
@@ -3469,7 +3481,7 @@ $('hud').hidden = $('play').hidden = true; if (R === LAST) { await finale('eveni
 screens.pay(page, sound, { e, n, missed, at: { where: NAME(), ...who1() }, onKeep: id => { sound.play('pick'); save.setCarry(id); }, to: 'Back to your practice', onDone: async () => { if (phase !== 'end' || e !== won) return; if (e.story) await tell(e.story, 'after'); if (closed) return; home(); } }); setPhase('end');
 }
 async function tell(k, when) {
-if (!k || save.has(told(k, when)) || closed) return; try { await more(); } catch (e) { return; } const end = k + when === '3after' && intro; if (end) await fetched().catch(() => { }); if (closed) return; const { STORY, FACES } = more2().tale, T = STORY[R], lines = T.nights[k - 1][when], faces = T.faces || FACES; setting(); const reel = end && more2().endings(R), read = () => { save.mark(told(k, when), when === 'after' ? memory.first(Date.now()) : 1); setPhase('act'); $('panel').hidden = true; page.layout(); if (when === 'after') sound.song(W.sky.part); };
+if (!k || save.has(told(k, when)) || closed) return; try { await more(); } catch (e) { return; } const end = k + when === '3after' && intro; if (end) await fetched().catch(() => { }); if (closed) return; const { STORY, FACES } = more2().tale, T = STORY[R], lines = T.nights[k - 1][when], faces = T.faces || FACES; setting(); const reel = end && more2().endings(R), read = () => { save.mark(told(k, when), when === 'after' ? memory.first(Date.now()) : 1); setPhase('act'); $('panel').hidden = true; page.layout(); if (when === 'after') { fed = true; sound.song(W.sky.part); } };
 if (reel && await intro.staged(reel, R)) return closed || read(); await speak(T.name, lines, (kind, on) => W.still(T.pic || T.who, faces[kind][on ? 1 : 0])); if (!closed) read();
 }
 const setting = () => { setPhase('act'); page.quiet(); $('hud').hidden = $('play').hidden = true; W.wide(false); W.scene('practice'); inside = true; day.look(); W.showRooms(save.levels, { ...floor(), waiting: [], chair: null }); things.refresh(); sound.start(); };
@@ -3483,7 +3495,13 @@ try { await Promise.all([more(), fetched(LAST).then(() => id === LAST || fetched
 if (reel) { if (!await intro.staged(reel, id)) { gone = true; return null; } } else await speak(T.names, T.lines, F.face(W)); if (closed) return null;
 finis.mark(save, k, Date.now()); if (k === 'home5') picked = 'gumwood'; sync.soon(); setPhase('act'); $('panel').hidden = true; page.layout(); sound.song(W.sky.part); return k;
 }
-async function evening() { while (!closed && await finale('evening')) { } if (!closed) lobby(); }
+async function friend(when) {
+const d = friends.due(save, when, Date.now(), chat.all()); setPhase('act'); $('panel').hidden = true; page.layout(); let L; try { [, L] = await Promise.all([more(), W.lines(), W.people()]); } catch (e) { shy = true; return; } if (closed) return;
+setting(); const { m = '', l } = L.friends[d.id][d.n - 1], names = { null: chat.name(d.id) }; l.forEach(([w]) => { if (w && w !== 'you') names[w] = chat.name(w); });
+await speak(names, l.map(([w, t], i) => [w, w && w !== 'you' ? w : d.id, t, i ? undefined : m]), chat.pic); if (closed) return; friends.mark(save, d, Date.now()); fed = true; sync.soon(); setPhase('act'); $('panel').hidden = true; page.layout(); sound.song(W.sky.part);
+}
+const calls = when => !fed && !shy && !save.tonight && friends.due(save, when, Date.now(), chat.all());
+async function evening() { fed = false; if (calls('evening')) await friend('evening'); while (!closed && await finale('evening')) { } if (!closed) lobby(); }
 const owed = () => { for (const r of places()) { const k = Math.min(3, far(r)); if (k && save.has(told(k, 'before', r)) && !save.has(told(k, 'after', r))) { R = r; return k; } } return 0; };
 async function arrived(first) {
 let here = false; const slow = setTimeout(() => { if (!here && !closed) page.sheet('<div class="dp-body"><p class="dp-lead" role="status">Walking down to ' + NAME() + '…</p></div>', 'One moment'); }, 500);
@@ -3537,7 +3555,7 @@ if (first) W.people().then(() => { if (closed) return; if (phase === 'waiting') 
 const floor = () => ({ ...day.floor(), ...chat.people() });
 const DAYTIME = { morning: 'day', evening: 'evening', night: 'night' };
 function home(still) {
-if (!still && finis.due(save, 'day', Date.now()) && intro && !gone) return finale('day').then(() => { if (!closed) home(); }); stand(); W.wide(true); const was = save.tonight && tonight.unpack(save.tonight), t = was ? null : plan(), who = day.list(), wait = who ? who.waiting.length : 0, can = Object.keys(ROOMS).map(k => save.next(k)).filter(Boolean), some = can.filter(x => save.money >= x.cost).length, { s, part } = W.sky;
+if (!still && finis.due(save, 'day', Date.now()) && intro && !gone) return finale('day').then(() => { if (!closed) home(); }); if (!still) { if (calls('day')) return friend('day').then(() => { if (!closed) home(); }); fed = false; } stand(); if (!still) friends.meet(save, Date.now(), chat.all()); W.wide(true); const was = save.tonight && tonight.unpack(save.tonight), t = was ? null : plan(), who = day.list(), wait = who ? who.waiting.length : 0, can = Object.keys(ROOMS).map(k => save.next(k)).filter(Boolean), some = can.filter(x => save.money >= x.cost).length, { s, part } = W.sky;
 const go = f => () => { if (phase !== 'home') return; sound.start(); sound.play('tap'); f(); };
 page.home({ day: today(), money: save.money }, [
 { id: 'tonight', name: was ? 'Carry on tonight' : 'Go down tonight', more: was ? `Night ${save.fights}, right where you left it` : intro && finis.HINT[finis.due(save, 'evening', Date.now())] || R === LAST && finis.HINT.seat || [t.story ? t.name : `Patient ${save.level}`, t.where, t.pair ? 'Rosa booked two' : t.mood && MOODS[t.mood].name].filter(Boolean).join(' · '), go: go(was ? lobby : evening) },

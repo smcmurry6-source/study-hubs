@@ -15,6 +15,7 @@ changes" in the change log (grep `DEPLOY_NOTES*.md`, the monthly archives includ
 
 | Date | Decision | Applies to | Source |
 |---|---|---|---|
+| 2026-12-26 | **Deep Pocket's friendship scenes (DP-18e) are a go:** "Start e in a new session". All 70 are built, with the almanac's pages for people and letters, which finishes DP-18. When each scene comes is the agent's pick where FINALE.md leaves it open (one a day at most) | boards, `docs/boards/game/BUILD.md` | Chat, passed on to the DP-18e session |
 | 2026-12-26 | **The songs and sounds of Deep Pocket's ending (DP-18d) are a go:** "Go for d", when asked whether DP-18d or DP-18e should be next. They're built. DP-18e still waits for Sam's go | boards, `docs/boards/game/BUILD.md` | Chat |
 | 2026-12-26 | **The eight wordless pictures (DP-18c2) are a go:** "Start the next session when it merges", said in the DP-18c session, which had named DP-18c2 as next unless Sam would rather have DP-18d or DP-18e. They're built. That go covers nothing else: DP-18d and DP-18e still wait for Sam's go | boards, `docs/boards/game/BUILD.md` | Chat, passed on to the DP-18c2 session |
 | 2026-12-26 | **Deep Pocket's last night is good as it is, and DP-18c is a go:** "Looks good", then "Start c in a new session". Films 4 and 5, the ten talks and the street afterward are built; the eight wordless pictures were split off as DP-18c2 (the agent's call). DP-18d and DP-18e still wait for Sam's go | boards, `docs/boards/game/BUILD.md` | Chat, passed on to the DP-18c session |
