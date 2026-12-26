@@ -96,7 +96,8 @@ For Sam's sample, keep the [source limits](verify/rad-notes/review.md). Review 0
 after implant placement and 0163 for the historical 2012 periodontal example. Figures are on.
 The first three cases and questions 0145, 0147 and 0156 use six licensed radiographs.
 At the next source review, add a direct citation for 0115 on why shape alone cannot identify a granuloma.
-Next free ID is `b-rad-0167`.
+Second questions drafted (2026-12-26): 23 text-only standalones (`b-rad-0167` to `b-rad-0189`, no images, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/rad-second-r1/`).
+Next free ID is `b-rad-0190`.
 
 **Image records built** (T-22). See `src/boards/images/README.md`. Rad supplied a caries bitewing and
 a sharper alternative to `img-rad-0001`. The original remains available. Opath has eleven;
