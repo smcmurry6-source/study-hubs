@@ -43,6 +43,11 @@ test('nobody speaks of what hasn’t happened', () => {
     for (const s in STAFF) if (s !== 'rosa' && s !== id && s !== b && new RegExp(`\\b${STAFF[s].name}\\b`).test(t)) ok(on.includes('staff:' + s), `${id}: "${t}" needs staff:${s}`); if (id !== 'marlo' && b !== 'marlo' && /\bMarlo/.test(t)) ok(/told/.test(need), t); for (const [a, x] of [['pip', /Pip’s about/], ['gus', /Gus has been/], ['quill', /Quill wants/]]) if (x.test(t)) ok(on.includes('in:' + a), t); ok(!/Linwood|question|percent|score|streak/i.test(t), t); }
   for (const [a, b, need] of TALK.pairs) for (const s of [a, b]) { if (STAFF[s] && s !== 'rosa') ok(need.includes('staff:' + s), `${a} and ${b}`); if (s === 'marlo') ok(/told/.test(need), `${a} and ${b}`); }
 });
+test('the day before the end of the story, everybody has one thing to say about the house across the street, and nobody says whose it is', () => {
+  const told = r => [1, 2, 3].map(n => [`told:${r}:${n}:after`, 1]), all = keys(T.TELLS), of = best => { const a = saves.open(store(), () => NOW); for (const k in best) a.mark(k, best[k]); return T.facts(a, sky('spring'), [], NOW).has('across'); }; eq(all.length, 8);
+  eq(keys(TALK.across).sort(), [...all.filter(r => r !== 'gumwood').map(r => T.TELLS[r]), 'marlo', 'rosa'].flat().sort()); for (const [id, t] of Object.entries(TALK.across)) ok(t.length < 111 && !/["']|Linwood|Floss\b/.test(t), `${id}: ${t}`);
+  ok(!of({})); ok(!of(Object.fromEntries(all.slice(1).flatMap(told)))); ok(of(Object.fromEntries(all.flatMap(told)))); ok(!of({ ...Object.fromEntries(all.flatMap(told)), home1: 1 }), 'only until somebody has gone');
+});
 const sky = (name, part = 'morning', wet = {}) => ({ s: { name }, part, wet: { snow: 0, rain: 0, fog: 0, ...wet } }), NOW = Date.UTC(2027, 0, 2);
 test('what is true is read from the save and the sky, and a night is talked about for two days', () => {
   const a = saves.open(store(), () => NOW); eq([...T.facts(a, sky('winter'), [], NOW)].sort(), ['morning', 'room:op', 'room:wait', 'winter']);

@@ -159,7 +159,7 @@ see('door', 5000, 'Dr. Linwood takes it. He doesn’t read the front. He smells 
 }, {
 id: 'home2', song: 'story', heard: { attic: 'sad', letter: 'sad', street: 'uneasy', door: 'funny', desk: null }, air: { attic: null, letter: null, street: null, door: null, desk: 'practice' }, turns: { attic: ON, letter: ON, street: ON, door: ON, desk: ON }, wide: { attic: 232, letter: 232, desk: 236 }, sets: mail,
 beats: [
-say('attic', 'Quill, on the radio', 'It’s gone three. If you’re awake, so am I.', 'An attic, late, lit by one lamp. A small old radio, and a telephone. An armchair, and beside it a very small chair, empty. The envelope is on his knee, still shut. Mason is on the envelope.', { still: 4 }),
+say('attic', 'Quill, on the radio', 'It’s gone three. If you’re awake, so am I.', 'An attic, late, lit by one lamp. A small old radio, and a telephone. An armchair, and beside it a very small chair, empty. The envelope is on his knee, still shut. Mason is on the envelope.', { still: 3.6 }),
 say('attic', 'Dr. Linwood', 'Every letter went in at that door. I thought I knew what they said.', 'He’s telling the cat. Out of the window, across the street, is the practice, and the slot in its front door.', { still: 3.6 }),
 say('letter', 'Maggie', 'I’m fine, Abe. I was never angry.', 'The letter fills the picture. It’s in a round, floury hand, and it’s dated that spring.', { fx: [[.1, 'page']] }),
 say('letter', 'Maggie', 'It was one tooth. You looked after all the others.'),

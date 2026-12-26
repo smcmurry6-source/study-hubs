@@ -3,7 +3,7 @@
 //      node --test tools/ci/game-story.test.js
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict'), eq = assert.deepEqual, ok = assert.ok;
-require('../../src/boards/pocket/regions/gumwood.js'); require('../../src/boards/pocket/regions/enamel.js'); require('../../src/boards/pocket/regions/canals.js'); require('../../src/boards/pocket/regions/bridgeworks.js'); require('../../src/boards/pocket/regions/papilla.js'); require('../../src/boards/pocket/regions/echo.js'); require('../../src/boards/pocket/regions/redline.js'); require('../../src/boards/pocket/regions/fair.js');
+require('../../src/boards/pocket/regions/gumwood.js'); require('../../src/boards/pocket/regions/enamel.js'); require('../../src/boards/pocket/regions/canals.js'); require('../../src/boards/pocket/regions/bridgeworks.js'); require('../../src/boards/pocket/regions/papilla.js'); require('../../src/boards/pocket/regions/echo.js'); require('../../src/boards/pocket/regions/redline.js'); require('../../src/boards/pocket/regions/fair.js'); require('../../src/boards/pocket/regions/finale.js');
 const src = '../../src/boards/pocket/', data = f => require(src + 'data/' + f), BACK = data('callbacks.js'), MOLAR = data('molar.js'), NOTICE = data('notice.js'), { STAFF, REGULARS } = data('town.js'), PAY = data('staff.js'), ROOMS = data('rooms.js'), GERM = data('germs.js'), THINGS = data('things.js'), { scene } = data('scenes.js'), KITS = data('kits.js');
 const T = require(src + 'rules/talk.js'), M = require(src + 'rules/memory.js'), P = require(src + 'rules/molar.js'), N = require(src + 'rules/night.js'), saves = require(src + 'save.js'), { WRAPS } = require(src + 'ui/notice.js');
 const DAY = 864e5, NOW = Date.UTC(2027, 3, 20, 15), HOUR = 36e5, clone = x => JSON.parse(JSON.stringify(x)), keys = Object.keys;
@@ -150,6 +150,26 @@ test('how a region’s story ends: under a minute and 110 words, the story’s o
     for (const s of scenes) { eq(typeof pictures[s], 'function', s); ok(E.heard[s] === null || S.songs[S.songs[E.song].modes[E.heard[s]]], `${s} sounds like nothing there is`); ok(E.air[s] === null || S.airs['air-' + E.air[s]], s); ok(E.turns[s].length && E.turns[s].every(n => sheets[n] || ['opening', 'decor'].includes(n)), s); }
     const spoken = STORY[r].nights[2].after.filter(l => l[0]).map(l => l[2]); eq(said.map(b => b.say).filter(t => spoken.includes(t)), spoken, 'the almanac has the same words');
   }
+});
+/* ---------- and how all of it ends (docs/boards/game/FINALE.md) ---------- */
+const FIN = data('finale.js'), D = require(src + 'rules/finale.js'), EIGHT = keys(T.TELLS);
+test('the finale’s films: each under a minute and 110 words, with pictures, sounds and words for whoever can’t see it; its talks are short, and everybody in them has the face they need', () => {
+  const S = require(src + 'sound/list.json'), { sheets } = require(src + 'world/atlas.js'), made = new Set(Object.values(S.cues).flatMap(c => keys(c))), count = t => t.split(/\s+/).length, films = require(src + 'world/ending.js')('finale'); eq(films.map(f => f.id), ['home1', 'home2']);
+  for (const E of films) { const B = E.beats, said = B.filter(b => b.say), pictures = E.sets({}); ok(said.reduce((n, b) => n + count(b.say), 0) <= 110, E.id); ok(B.reduce((n, b) => n + b.ms, 0) <= 60000, `${E.id}: ${B.reduce((n, b) => n + b.ms, 0)} ms`);
+    B.forEach((b, i) => { if (!i || B[i - 1].s !== b.s || !b.say) ok(b.alt, `${E.id} ${i} is told to whoever can't see it`); if (b.alt) ok(!/["']/.test(b.alt), b.alt); if (b.still) ok(b.still * 1000 <= b.ms, `${E.id} ${i}`); if (b.say) { ok(b.who && b.say.length <= 70 && !/["'—]/.test(b.say), b.say); ok(b.ms >= 1400 + count(b.say) * 260, `time to read "${b.say}"`); } for (const [at, n] of b.fx || []) { ok(made.has(n), n); ok(at * 1000 < b.ms, `${b.s}: ${n}`); } });
+    for (const k of new Set(B.map(b => b.s))) { eq(typeof pictures[k], 'function', k); ok(E.heard[k] === null || S.songs[S.songs[E.song].modes[E.heard[k]]], k); ok(E.air[k] === null || S.airs['air-' + E.air[k]], k); ok(E.turns[k].length && E.turns[k].every(n => sheets[n] || n === 'opening'), k); } }
+  for (const k of ['mat', 'seat']) { const { names, lines } = FIN[k]; ok(lines.length <= 12); for (const [who, face, t, mood] of lines) { ok(who === null || who === 'you' || names[who], who); const [one, look] = face.split(':'); ok(names[one] && look, face); ok(t.length <= 130 && !/["'—]/.test(t), t); ok(!mood || S.songs.story.modes[mood], mood); } }
+  /* the cat has another name, and it's said once, by the one who gave it. Whose lamp it is comes only with him */
+  const all = [...films.flatMap(f => f.beats.map(b => [b.who, b.say || ''])), ...['mat', 'seat'].flatMap(k => FIN[k].lines.map(l => [l[0], l[2]])), ['', FIN.wait.join(' ')]]; eq(all.filter(l => /Floss/.test(l[1])).map(l => l[0]), ['Dr. Linwood']); for (const t of Object.values(D.HINT)) ok(t.length <= 40, t);
+});
+test('each part of it comes in its turn: all eight told first, a night or a day in between, once each, and not twice on another device', () => {
+  const p = player(), { save } = p, due = when => D.due(save, when, p.at), see = (when, k) => { eq(due(when), k); D.mark(save, k, p.at); }; for (const r of EIGHT.slice(1)) save.mark(`told:${r}:3:after`, M.first(p.at)); eq([due('day'), due('evening')], [null, null], 'one still to tell');
+  save.mark(`told:${EIGHT[0]}:3:after`, M.first(p.at)); eq(due('day'), null, 'it starts in the evening'); see('evening', 'home1'); eq([due('day'), due('evening')], [null, null], 'and tonight is a night like any other');
+  /* a night later. Sweet is there by day; until Timmy has seen who it is, nobody comes over */
+  p.night(); eq(due('evening'), null); see('day', 'mat'); eq(due('day'), null); see('evening', 'home2'); eq(due('day'), null); see('evening', 'seat'); eq([due('day'), due('evening')], [null, null], 'as far as it goes for now'); p.night(); p.at += 9 * DAY; eq([due('day'), due('evening')], [null, null]);
+  /* or a day later, with no night played: Sweet still comes, and the letter waits for a night */
+  const q = player(); for (const r of EIGHT) q.save.mark(`told:${r}:3:after`, M.first(q.at)); D.mark(q.save, 'home1', q.at); eq(D.due(q.save, 'day', q.at), null); q.at += DAY; eq(D.due(q.save, 'day', q.at), 'mat'); D.mark(q.save, 'mat', q.at); eq(D.due(q.save, 'evening', q.at), null); q.night({ won: false }); eq(D.due(q.save, 'evening', q.at), 'home2', 'lost or won');
+  /* what's kept of it is a few short keys */ eq(keys(save.data.best).filter(k => /^(home|mat|seat|wait)/.test(k)).sort(), ['home1', 'home2', 'mat', 'seat', 'wait1']);
 });
 test('the repairs take exactly his last five hundred dollars, whatever comes first, and every step is a line or two', () => {
   const { FIX, STEPS, SAY, ASKS } = data('firstday.js'), qs = new Map(require('../../hubs/boards/content/questions.json').map(q => [q.id, q])); eq(FIX.map(f => f.cost).reduce((a, b) => a + b), 500); eq(FIX.length, 5); for (const f of FIX) ok(f.name && f.text.length <= 45 && f.done.length <= 45 && f.at.length === 3, f.name);

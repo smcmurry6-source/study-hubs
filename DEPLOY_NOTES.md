@@ -32,6 +32,8 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-26 (Boards branch only, Deep Pocket: the end of the story begins)** — Once all eight places are healed, the people in the practice start looking across the street, and Rosa has her coat on. Two short films (who lives in the house opposite, and what was in the envelope), somebody small on the mat the day after, and a talk in the chair. The last night comes next (DP-18b). Also: the places to go open an act at a time instead of all seven at once (a save that was further on keeps what it had), and a slow double tap on Collect no longer uses up the notice board's swap. CI plays the game in two jobs, half in each.
+  Files: `rules/finale.js`, `data/finale.js`, `world/finale-film.js`, `regions/finale.js` in `src/boards/pocket/`, `tools/pocket/bake/finale.glsl`.
 - **2026-12-25 (Boards branch only, Deep Pocket: The Night Fair's sound, and how Pip's story ends)** — The Night Fair has two songs of its own on a calliope and a music box, with five notes that go backward until you put the first night right, voices for its five germs, a crowd that isn't there, and a short film after Pip's third night: a show with nobody at it, five notes whistled through a gap, every light stopping, what was behind the mask, and the eight candy wrappers read out at last.
   Files: `tools/pocket/music/fairground.py`, `src/boards/pocket/world/fair-film.js`, `regions/fair.js`.
 - **2026-12-25 (Boards branch only, Deep Pocket: the cat is Mason)** — Timmy names the cat in the opening ("Mason. You look like a Mason."), and the cat has that name everywhere in the game. The film is as long as it was.
