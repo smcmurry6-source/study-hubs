@@ -1834,6 +1834,510 @@ const items = [
       concept: 'maintenance-instruction-and-plaque-removal',
       sec: 'perio-maintenance',
       cc: 'CC22' },
+ {
+   id: 'b-perio-0187',
+   lec: 'perio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 26 years old',
+     cc: '"My gums bleed a little when I floss." (2 weeks)',
+     hx: [
+       'No systemic conditions or medications',
+       'Last bitewing radiographs 6 months ago; low caries risk',
+       'No known drug allergies; nonsmoker'
+     ],
+     findings: [
+       'BP 118/74',
+       'Generalized gingival redness; bleeding on probing at 28% of sites',
+       'Probing depths 2-3 mm; no attachment loss or mobility'
+     ]
+   },
+   stem: 'Per the 2012 ADA/FDA guide, what applies to ordering radiographs for periodontal evaluation today?',
+   choices: [
+     'Nonspecific gingivitis alone does not warrant periodontal images',
+     'Bleeding above 20% requires a full-mouth series',
+     'Recall patients need bitewings solely to screen gums',
+     'Bitewings are required yearly for all gingivitis cases'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Under the 2012 ADA/FDA radiograph selection guide, periodontal images rely on clinical judgment in areas where periodontal disease other than nonspecific gingivitis is identified clinically, with no fixed recall interval. This patient has gingivitis without attachment loss or caries indications. The tempting wrong answer is requiring a full-mouth series based on bleeding above 20%, a threshold the guide does not use.',
+   why: [
+     'Correct. The ADA/FDA guide excludes nonspecific gingivitis as a sole reason for periodontal radiographs, though other indications such as caries are judged separately.',
+     'The guide does not set a bleeding-percentage cutoff requiring a full-mouth series.',
+     'Recall radiographs are based on clinical judgment, not routine screening solely for nonspecific gingivitis.',
+     'The guide sets no fixed yearly interval for periodontal radiographs.'
+   ],
+   cue: "ADA/FDA guide: nonspecific gingivitis alone doesn't trigger periodontal radiographs, and there's no fixed interval.",
+   refs: [
+     'RAD-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC22',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'periodontal-radiograph-selection',
+   sec: 'perio-radiographs',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-perio-0188',
+   lec: 'perio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 53 years old',
+     cc: '"Food traps around my lower back tooth." (2 months)',
+     hx: [
+       'Stage III, grade B periodontitis; steps 1 and 2 completed 4 months ago',
+       'Hypertension; lisinopril 10 mg daily',
+       'No known drug allergies; nonsmoker'
+     ],
+     findings: [
+       'Maintains adequate self-performed plaque control',
+       'Tooth 19: vital, restorable, mobility 0',
+       'Tooth 19 buccal: Class II furcation, 6 mm residual pocket with bleeding'
+     ]
+   },
+   stem: 'Per the EFP S3 guideline, which treatment is recommended for tooth 19?',
+   choices: [
+     'Extract tooth 19 because of the furcation defect',
+     'Monitor the 6 mm pocket during supportive care alone',
+     'Perform periodontal regenerative surgery at tooth 19',
+     'Wait until a plaque cutoff under 10% is reached'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Under the EFP S3 guideline (R3.10), molars with Class II or III furcations and residual pockets should receive periodontal therapy, and furcation involvement is no reason for extraction. Specifically for mandibular molars with Class II furcations and residual pockets (R3.11), periodontal regenerative surgery is recommended. The tempting wrong answer is waiting for a plaque score under 10%, because the EFP hygiene prerequisite sets no fixed numeric plaque cutoff.',
+   why: [
+     'Furcation involvement is no reason for extraction; treated furcation molars survive reasonably well.',
+     'A residual 6 mm pocket with Class II furcation involvement calls for active periodontal therapy, not observation alone.',
+     'Correct. The EFP S3 guideline recommends periodontal regenerative surgery for mandibular molars with residual pockets and Class II furcation involvement.',
+     'Adequate self-performed hygiene is required before surgery, but the guideline sets no fixed numeric plaque-score cutoff.'
+   ],
+   cue: 'Mandibular molar + Class II furcation + residual pocket = regenerative surgery (EFP S3 R3.11).',
+   refs: [
+     'PR-6',
+     'PT-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC22',
+   cc2: [
+     'CC37'
+   ],
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'furcation-treatment-not-extraction',
+   sec: 'perio-surgery',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-perio-0189',
+   lec: 'perio',
+   type: 'mcq',
+   fmt: 'except',
+   stem: 'Each of the following medications is linked to drug-influenced gingival enlargement EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Sodium valproate',
+     'Verapamil',
+     'High-dose oral contraceptives',
+     'Metoprolol'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Drug-influenced gingival enlargement is linked to the antiseizure drugs phenytoin and sodium valproate, calcium channel blockers (such as nifedipine, verapamil, diltiazem, amlodipine, and felodipine), cyclosporine, and high-dose oral contraceptives. The tempting wrong answer is high-dose oral contraceptives or sodium valproate, which students overlook compared with phenytoin. Metoprolol, a beta blocker, is not among the linked drugs.',
+   why: [
+     'Sodium valproate is an antiseizure drug explicitly linked to gingival enlargement alongside phenytoin.',
+     'Verapamil is a calcium channel blocker linked to gingival enlargement.',
+     'High-dose oral contraceptives are listed among the drugs linked to gingival enlargement.',
+     'Correct. Metoprolol is a beta blocker and is not among the drugs linked to gingival enlargement.'
+   ],
+   cue: 'Enlargement list beyond phenytoin: sodium valproate, CCBs (verapamil/diltiazem/amlodipine/felodipine), cyclosporine, high-dose OCs.',
+   refs: [
+     'GE-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC22',
+   fk: 'FK5',
+   cog: 1,
+   diff: 2,
+   concept: 'drug-influenced-gingival-enlargement',
+   sec: 'perio-systemic',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-perio-0190',
+   lec: 'perio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 61 years old',
+     cc: '"My implant feels comfortable now." (8 weeks post-therapy)',
+     hx: [
+       'Implant crown at site 30 placed 5 years ago',
+       'Peri-implantitis treated nonsurgically 8 weeks ago (was 6 mm, 3 BOP sites)',
+       'Adequate oral hygiene; no drug allergies; nonsmoker'
+     ],
+     findings: [
+       'Implant 30: acceptable crown, no mobility',
+       'Probing depth 4 mm maximum; 0 sites bleeding on gentle probing',
+       'No suppuration; bone level stable versus prior radiograph'
+     ]
+   },
+   stem: 'Per the 2023 EFP guideline, what is the next step for implant 30?',
+   choices: [
+     'Perform access flap surgery for past bone loss',
+     'Transition to supportive peri-implant care',
+     'Remove the implant to stop further remodeling',
+     'Repeat weekly submarginal debridement indefinitely'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Under the 2023 EFP S3 guideline, peri-implantitis care starts nonsurgically and is reevaluated before choosing surgery or supportive peri-implant care (SPIC). Surgery is recommended only if probing depth exceeds 5 mm or more than one site bleeds on probing. At 4 mm with zero bleeding sites, implant 30 meets both endpoints and moves to SPIC. The tempting wrong answer is access flap surgery because of historical bone loss.',
+   why: [
+     'Both nonsurgical endpoints (PD 5 mm or less, 1 or fewer bleeding sites) are met, so prior bone loss alone does not warrant surgery.',
+     'Correct. Following reevaluation with met nonsurgical endpoints, the EFP sequence progresses to supportive peri-implant care.',
+     'The implant is acceptable and clinically stable after initial therapy; removal is unwarranted.',
+     'Because endpoints are achieved, care moves to supportive peri-implant care rather than repeated active debridement.'
+   ],
+   cue: 'Nonsurgical peri-implantitis reevaluation: PD <=5 mm and <=1 BOP site -> supportive peri-implant care.',
+   refs: [
+     'PI-3',
+     'PI-8',
+     'PI-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC22',
+   cc2: [
+     'CC36'
+   ],
+   fk: 'FK5',
+   cog: 3,
+   diff: 2,
+   concept: 'peri-implant-treatment-sequence',
+   sec: 'perio-peri-implant',
+   phase: 'fu',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-perio-0191',
+   lec: 'perio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 58 years old',
+     cc: '"Food packs under my implant crown and bleeds." (3 months)',
+     hx: [
+       'Screw-retained implant crown at site 19 (3 years old)',
+       'Hypertension; losartan 50 mg daily',
+       'No known drug allergies; nonsmoker'
+     ],
+     findings: [
+       'BP 128/80',
+       'Implant 19: 6 mm PD, bleeding at 3 sites, 2 mm bone loss',
+       'Overcontoured crown blocks brush and submarginal instrument access; screw accessible'
+     ]
+   },
+   stem: 'Per the 2023 EFP guideline, how should the crown be managed during nonsurgical therapy?',
+   choices: [
+     'Keep the crown intact and clean only above the margin',
+     'Remove or modify the crown for access, since it is feasible',
+     'Remove the implant fixture rather than retrieving the crown',
+     'Postpone crown modification until after access flap surgery'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'During the nonsurgical step for peri-implantitis, the 2023 EFP S3 guideline recommends prosthesis cleaning, removal, or modification—including controlling biofilm-retentive factors—whenever needed and feasible, along with supra- and submarginal instrumentation. Because this crown blocks cleaning and is screw-retained and retrievable, removing or modifying it is appropriate. The tempting wrong answer is leaving it untouched, which misses the exception when access is obstructed.',
+   why: [
+     'Cleaning only above the margin leaves submarginal biofilm untreated and ignores the obstructive crown contour.',
+     'Correct. Because the overcontoured crown blocks access and is retrievable, prosthesis removal or modification is indicated during nonsurgical therapy.',
+     'First-line care aims to retain an acceptable implant; removing the fixture skips nonsurgical therapy.',
+     'Biofilm-retentive prosthesis factors are addressed during the nonsurgical step, before deciding on surgery.'
+   ],
+   cue: 'Implant crown blocks access and is retrievable -> remove or modify it during nonsurgical therapy (EFP R7.2).',
+   refs: [
+     'PI-3',
+     'PI-8',
+     'PI-9'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC22',
+   cc2: [
+     'CC36'
+   ],
+   fk: 'FK5',
+   cog: 2,
+   diff: 2,
+   concept: 'peri-implant-prosthesis-access',
+   sec: 'perio-peri-implant',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-perio-0192',
+   lec: 'perio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 65 years old',
+     cc: `"I'm back to recheck my upper right implant." (10 weeks)`,
+     hx: [
+       'Implant crown at site 3 placed 4 years ago',
+       'Nonsurgical peri-implantitis therapy completed 10 weeks ago',
+       'Hypothyroidism; levothyroxine 75 mcg daily; nonsmoker'
+     ],
+     findings: [
+       'Heavy generalized plaque; poor self-performed oral hygiene',
+       'Implant 3: 6 mm probing depth; bleeding at 3 sites',
+       'No crown mobility; prior 2 mm bone loss unchanged'
+     ]
+   },
+   stem: 'Per the 2023 EFP guidelines, what is the most appropriate next step for implant 3?',
+   choices: [
+     'Proceed immediately to surgical therapy for the 6 mm pocket',
+     'Establish adequate oral hygiene before performing surgery',
+     'Delay surgery strictly until plaque drops below 5%',
+     'Move to supportive care without addressing hygiene'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Although implant 3 fails the nonsurgical endpoints (PD over 5 mm and more than 1 bleeding site), the EFP S3 guideline recommends not performing periodontal or implant surgery in patients who do not achieve and maintain adequate self-performed oral hygiene. The tempting wrong answer is proceeding straight to surgery because the pocket is 6 mm, skipping the hygiene prerequisite.',
+   why: [
+     'Unmet endpoints indicate a need for surgery only when adequate self-performed oral hygiene is achieved and maintained.',
+     'Correct. EFP S3 recommends withholding periodontal and implant surgery until adequate self-performed hygiene is achieved and maintained.',
+     'The guideline sets no fixed numeric plaque-score cutoff such as 5%.',
+     'Active peri-implantitis remains unresolved; supportive care without correcting hygiene skips necessary disease control.'
+   ],
+   cue: 'Unmet peri-implant endpoint + poor hygiene = fix hygiene BEFORE surgery (no fixed plaque % cutoff).',
+   refs: [
+     'PI-3',
+     'PI-10',
+     'PT-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC22',
+   cc2: [
+     'CC37'
+   ],
+   fk: 'FK5',
+   cog: 3,
+   diff: 3,
+   concept: 'peri-implant-surgical-endpoints',
+   sec: 'perio-peri-implant',
+   phase: 'fu',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-perio-0193',
+   lec: 'perio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 34 years old',
+     cc: '"My lower left gum feels puffy." (3 weeks)',
+     hx: [
+       'No systemic conditions or medications',
+       'No known drug allergies; nonsmoker'
+     ],
+     findings: [
+       'Tooth 19 midfacial: gingival margin 2 mm coronal to CEJ',
+       'Tooth 19 midfacial: probing depth 5 mm',
+       'Bleeding on probing present; no mobility'
+     ]
+   },
+   stem: 'What is the commonly calculated estimate of clinical attachment loss midfacially on tooth 19?',
+   choices: [
+     '2 mm',
+     '3 mm',
+     '5 mm',
+     '7 mm'
+   ],
+   answer: 1,
+   fixed: true,
+   ex: 'When the gingival margin lies coronal to the CEJ (no recession), clinical attachment loss is commonly calculated by subtracting the CEJ-to-margin distance from the probing depth: 5 mm minus 2 mm equals 3 mm. The tempting wrong answer is 7 mm, which adds the two distances as if the margin were apical to the CEJ.',
+   why: [
+     'Two millimeters is only the coronal overhang above the CEJ, not the attachment loss.',
+     'Correct. With the margin 2 mm coronal to the CEJ, subtract 2 mm from the 5 mm probing depth to get 3 mm.',
+     'Five millimeters is the probing depth from the swollen margin and ignores that the margin sits coronal to the CEJ.',
+     'Adding 5 mm and 2 mm applies the recession formula used when the margin is apical to the CEJ.'
+   ],
+   cue: 'Margin coronal to CEJ: CAL = PD minus CEJ-to-margin. Margin apical to CEJ: CAL = PD plus recession.',
+   refs: [
+     'MG-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC22',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'indirect-clinical-attachment-loss',
+   sec: 'perio-mucogingival',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-perio-0194',
+   lec: 'perio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 41 years old',
+     cc: '"My lower front teeth feel sensitive." (3 months)',
+     hx: [
+       'Impacted tooth 32 extracted 2 years ago',
+       'No medications; no drug allergies; nonsmoker'
+     ],
+     findings: [
+       'No interdental CAL detected anywhere',
+       'Tooth 31 distal: CAL 4 mm beside extraction site',
+       'Tooth 8 labial: 7 mm CAL with vertical root fracture',
+       'Tooth 11 facial: 3 mm recession, 1 mm PD (brush abrasion)',
+       'Tooth 22 facial: CAL 4 mm, PD 4 mm; tooth 27 facial: CAL 3 mm, PD 4 mm'
+     ]
+   },
+   stem: 'Which pair satisfies the 2017 periodontitis case definition?',
+   choices: [
+     'Tooth 31 distal CAL and tooth 11 facial CAL',
+     'Tooth 8 labial CAL and tooth 31 distal CAL',
+     'Tooth 22 facial CAL and tooth 27 facial CAL',
+     'Tooth 11 facial CAL and tooth 22 facial CAL'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'A patient qualifies as a periodontitis case either by interdental CAL at 2 or more non-adjacent teeth OR by buccal/oral CAL of 3 mm or more with pocketing over 3 mm at 2 or more teeth, excluding non-periodontal causes. Teeth 22 and 27 meet the buccal/oral rule (CAL 4 mm and 3 mm, both with 4 mm pockets). The tempting wrong answer pairs tooth 11 with tooth 22, but tooth 11 reflects traumatic recession with only a 1 mm pocket.',
+   why: [
+     'Both sites are excluded: tooth 31 sits next to a third-molar extraction, and tooth 11 has traumatic recession with a 1 mm pocket.',
+     'Both sites are excluded non-periodontal causes: vertical root fracture at tooth 8 and third-molar extraction at tooth 31.',
+     'Correct. Both teeth show buccal CAL of 3 mm or more with pocketing greater than 3 mm (4 mm) without non-periodontal causes.',
+     'Tooth 11 has traumatic recession and only a 1 mm pocket, so it does not meet the pocketing threshold over 3 mm.'
+   ],
+   cue: 'No interdental CAL? Check buccal/oral CAL >=3 mm WITH PD >3 mm at >=2 teeth, excluding non-periodontal causes.',
+   refs: [
+     'PS-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC22',
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'periodontitis-case-definition',
+   sec: 'perio-exam',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-perio-0195',
+   lec: 'perio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 56 years old',
+     cc: '"My back teeth feel sore when chewing." (2 months)',
+     hx: [
+       'All 4 third molars removed as a teenager',
+       '2 molars lost to periodontitis',
+       'No medications; no drug allergies; nonsmoker'
+     ],
+     findings: [
+       '26 teeth remaining; no bite collapse or mobility >=2',
+       'Subgingival restorations hide posterior CEJs (no CAL)',
+       'Worst site: radiographic bone loss into the middle third; max PD 6 mm'
+     ]
+   },
+   stem: 'Which stage of periodontitis do his findings support?',
+   choices: [
+     'Stage I',
+     'Stage II',
+     'Stage III',
+     'Stage IV'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: 'When interdental CAL is unavailable, staging uses radiographic bone loss. Extension into the middle third of the root places the patient in stage III or IV, and a 6 mm pocket fits stage III complexity. Two teeth lost to periodontitis (4 or fewer) and 26 remaining teeth (not fewer than 20) without bite collapse or mobility of degree 2 or more keep him in stage III. The tempting wrong answer is stage IV, reached by counting the four third-molar extractions toward tooth loss.',
+   why: [
+     'Stage I bone loss stays in the coronal third (under 15%), not the middle third.',
+     'Stage II bone loss stays in the coronal third (15%-33%) with pockets of 5 mm or less.',
+     'Correct. Middle-third bone loss, 6 mm pocket depth, and 4 or fewer teeth lost to periodontitis (2) define stage III without stage IV complexity.',
+     'Stage IV requires 5 or more teeth lost to periodontitis or added complexity such as fewer than 20 teeth, bite collapse, or degree 2+ mobility.'
+   ],
+   cue: 'Middle-third RBL = Stage III or IV; count only periodontitis tooth loss (<=4 = III, >=5 = IV).',
+   refs: [
+     'PS-3',
+     'PS-4',
+     'PS-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC22',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'radiographic-bone-loss-in-classification',
+   sec: 'perio-radiographs',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-perio-0196',
+   lec: 'perio',
+   type: 'mcq',
+   stem: 'Under the 2017 classification, which two tissues compose the supracrestal tissue attachment (formerly biologic width)?',
+   choices: [
+     'Junctional epithelium and supracrestal connective tissue',
+     'Gingival sulcus and junctional epithelium',
+     'Sulcular epithelium and alveolar bone crest',
+     'Alveolar mucosa and periodontal ligament fibers'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'The 2017 periodontal classification renamed biologic width as supracrestal tissue attachment, consisting of the junctional epithelium and the supracrestal connective tissue. Margin placement into the connective-tissue part is linked to inflammation and loss of supporting tissue. The tempting wrong answer pairs the sulcus with the junctional epithelium, adding the sulcus space that lies coronal to the attachment.',
+   why: [
+     'Correct. Supracrestal tissue attachment comprises the junctional epithelium plus supracrestal connective tissue.',
+     'The gingival sulcus is not part of the supracrestal tissue attachment.',
+     'Sulcular epithelium and alveolar bone crest are not the two tissues defining supracrestal tissue attachment.',
+     'Alveolar mucosa and periodontal ligament fibers are distinct tissues outside the renamed supracrestal tissue attachment.'
+   ],
+   cue: 'Supracrestal tissue attachment = junctional epithelium + supracrestal connective tissue.',
+   refs: [
+     'PS-11'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC22',
+   fk: 'FK6',
+   cog: 1,
+   diff: 1,
+   concept: 'supracrestal-tissue-attachment',
+   sec: 'perio-staging-grading',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
 ];
 
 const cases = [
