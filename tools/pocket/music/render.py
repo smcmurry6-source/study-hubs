@@ -57,9 +57,9 @@ def mp3(x, name, q, rate=None):
     subprocess.run(cmd, input=pcm, check=True, stderr=subprocess.DEVNULL); return f
 def kind(s, l, wide):
     """The quality (lame's, 0 the best) and the rate. What a night on the way down may have to fetch is kept small (docs/boards/game/TECH.md, "Budgets"):
-    up to 12 kHz is all a drum or a low string needs. `small`: a song that stands in for a region's. `tight`: one with a lot of shimmer in its bed."""
+    up to 12 kHz is all a drum or a low string needs. `small`: a song that stands in for a region's. `tight`: one with a lot of shimmer in its bed. `dusty`: one with nothing that high in any of it."""
     if s.get('small') or l in ('spark', *ONCE): return 9.9, 24
-    if wide and s.get('tight'): return 8, 24
+    if wide and s.get('tight') or s.get('dusty'): return 8 if wide else 8.5, 24
     if 'fight' in {m[1] for m in s['mix'].values()}: return (8, 24) if l == 'fight' else (7.5 if wide else 8, 32)
     return (6.5 if wide else 7), 32
 def make(song):

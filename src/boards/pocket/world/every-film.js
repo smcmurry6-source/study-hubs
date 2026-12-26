@@ -2,7 +2,8 @@
    places and the people of the first three films are lent by finale-film.js, in the finale's script, which is always here before this one (regions/every.js) */
 'use strict';
 const { clamp, lerp, C } = require('./kit.js'), LOOK = require('./looks.js'), PLACES = require('./places.js');
-const ON = ['finale', 'opening', 'every'], LANE = ['finale', 'burrow', 'opening', 'every'], PEN = [.3, .2, .42], ROPE = [.93, .42, .42], AT = [.9, 1.8, 2.7, 3.6, 4.5];      // when each window lights
+const ON = ['finale', 'opening', 'every'], LANE = ['finale', 'burrow', 'opening', 'every'], PEN = [.3, .2, .42], ROPE = [.93, .42, .42], AT = [.9, 1.8, 2.7, 3.6, 4.5],      // when each window lights
+  BLINKED = [0, .375, .75, 1.875, 2.25], LONG = [.3, .3, .9, .3, 1.5];      // when the lighthouse does, and for how long: his five notes, at the song's own pace (tools/pocket/music/fx.py)
 /* Timmy's hand on a note, small and tidy, and Sweet's under it: a pixel to a dot, five high */
 const TIDY = { B: ['110', '101', '110', '101', '110'], a: ['000', '011', '101', '101', '011'], c: ['00', '11', '10', '10', '11'], k: ['100', '101', '110', '101', '101'], t: ['010', '111', '010', '010', '011'], o: ['000', '111', '101', '101', '111'], m: ['00000', '11110', '10101', '10101', '10101'], r: ['00', '11', '10', '10', '10'], w: ['00000', '10101', '10101', '10101', '01010'], T: ['111', '010', '010', '010', '010'], S: ['011', '100', '010', '001', '110'], '.': ['0', '0', '0', '0', '1'], ' ': ['00', '00', '00', '00', '00'] };
 /* the name of the game, seven high */
@@ -120,7 +121,7 @@ module.exports = () => {
       },
       /* and from over the water: 6. Five times, in time with the tune */
       blink(t) {
-        const s = 1.1, x = -166 + 176 * s, y = 85 * s - 4; let on = 0; for (let q = 0; q < 5; q++) { const u = t - .5 - q * .62; if (u > 0 && u < .5) on = Math.max(on, Math.min(1, u * 14) * Math.min(1, (.5 - u) * 6)); } if (k.still) on = 1; stars(1); put('harbor', 0, -166, -4, -300, { sx: s, sy: s, bias: -.06 }, 1); water(-16);
+        const s = 1.1, x = -166 + 176 * s, y = 85 * s - 4; let on = 0; for (let q = 0; q < 5; q++) { const u = t - .5 - BLINKED[q], d = LONG[q]; if (u > 0 && u < d) on = Math.max(on, Math.min(1, u * 16) * Math.min(1, (d - u) * 8)); } if (k.still) on = 1; stars(1); put('harbor', 0, -166, -4, -300, { sx: s, sy: s, bias: -.06 }, 1); water(-16);
         light(x, y, -270, 90 + 130 * on, .3 + .9 * on, C.warm, .1 + .7 * on); if (on > .02) { E.fx(1, X(x), Y(y), -250, 34, 30, 0, 0, C.gold, .8 * on, true); for (const d of [-1, 1]) for (const [n, h, a] of [[1, 15, .2], [.7, 10, .26], [.42, 6, .34]]) E.fx(1, X(x + d * 92 * n), Y(y), -255, 100 * n, h, 0, 0, C.gold, a * on, true); E.fx(1, X(x), Y(-20), 40, 30, 26, 0, 0, C.gold, .4 * on, true); } falling(sky(), -50);
         return { who: x - 6, cam: [lerp(-20, 6, ease(0, 4, t)), 52, lerp(196, 180, ease(0, 4, t))], env: NIGHT };
       },
@@ -142,7 +143,7 @@ module.exports = () => {
   };
 
   return [{
-    id: 'home4', song: 'story', heard: { room: 'funny', clock: null, bake: null }, air: { room: 'practice', clock: 'practice', bake: null }, turns: { room: ON, clock: ON, bake: ON }, wide: { room: 236, clock: 236, bake: 236 }, sets: four,
+    id: 'home4', song: 'homeward', heard: { room: 'funny', clock: 'story', bake: 'again' }, air: { room: 'practice', clock: 'practice', bake: null }, turns: { room: ON, clock: ON, bake: ON }, wide: { room: 236, clock: 236, bake: 236 }, sets: four,
     beats: [
       see('room', 4000, 'The waiting room, full of people pretending to have appointments. Gus is up a stepladder at the clock, which says ten past four. He has a feather.', { still: 1 }),
       say('room', 'Dr. Linwood', 'There’s nothing wrong with it.', 'He’s in the doorway, with Sweet in his top pocket.', { fx: [[.1, 'door']] }),
@@ -151,8 +152,8 @@ module.exports = () => {
       say('room', 'Gus', 'I said sorry to it.'),
       say('room', 'Dr. Linwood', 'That should have been me.'),
       say('clock', 'Gus', 'I saw that peg. I thought you had a reason.', 'He opens the glass, reaches in behind, and pulls out a wooden peg.', { ms: 4200, still: 2.6, fx: [[.7, 'lock'], [1.9, 'pick']] }),
-      see('clock', 7600, 'He puts one finger on the pendulum, and lets it go. It ticks. Everybody listens to it, all of them, as if it were a very good song.', { still: 6.6, fx: [1.7, 2.7, 3.7, 4.7, 5.7, 6.7].map(s => [s, 'tap']) }),
-      see('bake', 4900, 'The bakery, just before closing. An old woman with flour to the elbows has her back to the door. By the oven there are two chairs. One has a cushion on it, and nobody has sat on that cushion for eleven years.', { still: 3.4, fx: [[3.8, 'door']] }),
+      see('clock', 7600, 'He puts one finger on the pendulum, and lets it go. It ticks. Everybody listens to it, all of them, as if it were a very good song.', { still: 6.6, fx: [[1.7, 'ticked']] }),
+      see('bake', 4900, 'The bakery, just before closing. An old woman with flour to the elbows has her back to the door. By the oven there are two chairs. One has a cushion on it, and nobody has sat on that cushion for eleven years.', { still: 3.4, fx: [[3.8, 'door'], [4, 'shopbell']] }),
       say('bake', 'Dr. Linwood', 'I’m late, Maggie.', 'The bell over the door is still going.', { still: 1 }),
       say('bake', 'Maggie', 'You’re thin. Sit down.', 'She hasn’t turned around. She’s already cutting the bread.'),
       say('bake', 'Maggie', 'And who’s this?', 'He’s in the seat by the oven, with his coat still on. She’s looking at his top pocket.'),
@@ -160,15 +161,15 @@ module.exports = () => {
       see('bake', 6400, 'Maggie thinks about it. Then she turns an eggcup upside down beside his plate, and dusts it off, for a seat.', { still: 6, fx: [[2.7, 'land'], [4.6, 'friend']] }),
     ],
   }, {
-    id: 'home5', song: 'story', heard: { hook: null, pin: 'funny', back: 'funny', desk: null, street: null, top: null, blink: null, lane: null, post: null }, air: { hook: 'practice', pin: 'practice', back: 'practice', desk: 'practice', street: null, top: null, blink: null, lane: 'gumwood', post: 'gumwood' }, turns: { hook: ON, pin: ON, back: ON, desk: ON, street: ON, top: ON, blink: ON, lane: LANE, post: LANE }, wide: { back: 236, desk: 236, street: 700, lane: 186 }, sets: five,
+    id: 'home5', song: 'homeward', heard: { hook: 'story', pin: 'funny', back: 'funny', desk: 'story', street: null, top: null, blink: null, lane: null, post: null }, air: { hook: 'practice', pin: 'practice', back: 'practice', desk: 'practice', street: null, top: null, blink: null, lane: 'gumwood', post: 'gumwood' }, turns: { hook: ON, pin: ON, back: ON, desk: ON, street: ON, top: ON, blink: ON, lane: LANE, post: LANE }, wide: { back: 236, desk: 236, street: 700, lane: 186 }, sets: five,
     beats: [
       see('hook', 4700, 'The headlamp on its hook. Timmy takes it down, and turns it over. A.L., in the band. And beside it, very new and rather wobbly, a tiny S. and a T.', { still: 4, fx: [[1.2, 'pick'], [2.2, 'page']] }),
       say('pin', 'Sweet', 'It was like that when I got here.', 'Sweet is on the desk, holding a pin behind its back.', { ms: 3700, still: 3.4 }),
       say('back', 'Dr. Linwood', 'Mine was crooked, too.', 'He’s in the doorway of the back room, with his glasses on his head, looking for his glasses.', { ms: 3500, still: 1.6 }),
       say('desk', 'Rosa', 'Off you go, Doctor. We’ll leave a light on.', 'She isn’t putting her coat on.'),
       see('street', 5900, 'The street from the very first evening. The same street, the same tune. The windows light, one after another, all the way down to the water: the bakery, the clock shop, the glasshouse, the ferry, the attic with its curtains open.', { still: 5.8, fx: AT.map(s => [s, 'light']) }),
-      say('top', 'Marlo', '“Weather, clear. One small light, going down. Keeper, waiting up.”', 'The top of the lighthouse. He’s writing it down.', { ms: 5200 }),
-      see('blink', 4200, 'The lighthouse blinks. Five times, in time with the tune.', { still: .7 }),
+      say('top', 'Marlo', '“Weather, clear. One small light, going down. Keeper, waiting up.”', 'The top of the lighthouse. He’s writing it down.', { ms: 5600 }),
+      see('blink', 4200, 'The lighthouse blinks. Five times, in time with the tune.', { still: .7, fx: [[.5, 'blinked']] }),
       say('lane', 'Sweet', 'I left it dark, so he’d notice.', 'Gumwood. The lantern nobody lights. Sweet is on a stool beside it, tying the ribbon again. The wick is new.', { ms: 5400, still: 3.4 }),
       say('lane', 'Timmy', 'He noticed. Want to light it?', 'He holds out a match.', { still: 1 }),
       see('lane', 5200, 'It lights. All along the lane, doors open. There are a great many small people out there, and nobody is running.', { still: 5, fx: [[1, 'light'], [1.6, 'door'], [2, 'door'], [2.5, 'door']] }),

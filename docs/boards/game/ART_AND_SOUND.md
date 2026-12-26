@@ -239,6 +239,9 @@ a tenor saxophone, a bass that climbs each chord and comes down again, and a hea
 **The Night Fair's** (DP-17b, `fairground.py`): the first is the carousel, a waltz in A at 162, on a calliope, a music box and a fairground organ. The second is the show at eight, in C sharp minor at 132, on its toes, and off at a gallop in a fight. **The five notes are the point of it:** until the first of Pip's nights is won, the calliope in the bed has Timmy's five notes the wrong way round,
 and the bulbs really are backward, each note swelling up out of nowhere and stopping dead (`flip` in `render.py`, the layer `sore`). After it they're the same notes, forward. New in `band.py`: `calliope`, `clapping` and a room called `fair`. The songs are 1,362 and 1,164 of 1,638 KB, and what reacts 423 and 357 of 512.
 
+**The end of the story's** (DP-18d, `homeward.py`): `linwood`, the last night's, in F at 72 on a piano, a clarinet, a cello and a music box, which has four of the five notes until the last two layers are clean; and `homeward`, the films', whose own face is the title's tune with all eight regions in it. What has to land with a picture
+(the hum, the clock, the lighthouse) is an effect in `fx-homeward`. The last night's song is 1,612 of 1,638 KB (`dusty` in `render.py` keeps it there).
+
 ## Sound effects
 
 About 90, each with three variations so nothing repeats exactly. Built the same way: layered from recorded and modeled

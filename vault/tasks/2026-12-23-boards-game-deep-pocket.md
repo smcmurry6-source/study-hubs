@@ -113,7 +113,9 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Sam says go for DP-18b, the last night: "go for dp-18b", 2026-12-26
 - [x] Sam plays the last night (DP-18b's ▲), then says go for DP-18c: "Looks good", "Start c in a new session", 2026-12-26
 - [x] The eight pictures with no words past Depth 6 (DP-18c2 in BUILD.md, split from DP-18c)
-- [ ] Sam says go for DP-18d (its songs and sounds) and DP-18e (the friendship scenes)
+- [x] Sam says go for DP-18d (its songs and sounds): "Go for d", 2026-12-26
+- [ ] Sam listens to DP-18d (nobody has: an agent can only measure sound)
+- [ ] Sam says go for DP-18e (the friendship scenes)
 - [x] Before the ending is built: the acts open one after another (BUG-216), and a slow second tap on Collect (BUG-215), both in [the bug log](../release/bug-log.md)
 - [ ] British phrases in the finished game's lines ("rang", "the post", "go round", "the maths"...) put into American English: `src/boards/pocket/data/` and the films. The ending's script has none
 - [ ] Small scenes for each season after the ending ([WORLD.md](../../docs/boards/game/WORLD.md), "After"): not in the script
@@ -212,5 +214,6 @@ at the first unticked brief, on `claude/boards-hub`.
 - 2026-12-26: **DP-18c done**, but for the eight wordless pictures, which are DP-18c2: films 4 and 5, the ten talks and everything after them (BUILD.md has the notes). Found on the way: with film 3 put off to the next day, film 4 would have played straight after it (fixed: it's counted from film 3).
   Looked at by script, not on a real phone.
 - 2026-12-26: **DP-18c2 done**: the eight pictures past Depth 6 (BUILD.md has the notes). Looked at by script at four sizes and with motion reduced, not on a real phone. **Next: Sam says go for DP-18d or DP-18e.**
+- 2026-12-26: **DP-18d done**: the last night's song, the films' music, and the sounds that land with a picture (BUILD.md has the notes). Measured, not listened to. **Next: Sam listens, and says go for DP-18e.**
 
 ## Outcome

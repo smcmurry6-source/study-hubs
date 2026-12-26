@@ -18,6 +18,7 @@ module.exports = g => {
   }
   const all = async list => { for (const [who, text] of list || []) { if (who === 'sweet') await W.sprout('out'); await said(who, text); } };
   const note = t => page.popup({ x: 8, y: 96 }, t, 'note');
+  /* what's clean plays again: an instrument or two more in the song for every two layers (tools/pocket/music/homeward.py) */ const heals = l => sound.grown(l >> 1);
   const DUST = {
     off() { sound.play('throw'); note('Blown off'); },
     on() { sound.play('dose'); },
@@ -27,7 +28,7 @@ module.exports = g => {
       await W.sprout('come', e.who); if (LAYERS[e.layer].below) await said(e.who, LAYERS[e.layer].below); await W.sprout('push'); W.later(() => W.sprout('leave'), 700);
     },
     async clear(e) { page.quiet(); g.show().foes[e.foe].hp = 0; g.draw(); W.later(() => sound.play(e.layer === 7 ? 'bosscleared' : 'cleared'), 250); await W.sprout('clear', e.layer); W.cheer(2); await all(LAYERS[e.layer].after); await W.wait(200); },
-    async next(e) { const f = g.show().foes[e.foe]; f.hp = e.hp; f.dose = 0; f.numb = false; W.dose(e.foe, 0); g.draw(); await W.sprout('walk', e.layer); await all(LAYERS[e.layer].way); },
+    async next(e) { const f = g.show().foes[e.foe]; f.hp = e.hp; f.dose = 0; f.numb = false; W.dose(e.foe, 0); g.draw(); heals(e.layer); await W.sprout('walk', e.layer); await all(LAYERS[e.layer].way); },
   };
   return {
     dust: e => DUST[e.what] && DUST[e.what](e),
@@ -37,7 +38,7 @@ module.exports = g => {
     /* on the way down, and at the first one */
     async hello() { const s = g.S(); if (s.turn > 1 || s.asked || s.phase !== 'question' || s.foes[0].x.layer) return; await all(DOWN); await all(LAYERS[0].way); },
     /* a carried night: whose turn it is, and which model */
-    begin() { W.sprout('layer', g.S().foes[0].x.layer); },
+    begin() { const l = g.S().foes[0].x.layer; heals(l); W.sprout('layer', l); },
   };
 };
 const looks = page => { if (page.$('dusty')) return; const s = document.createElement('style'); s.id = 'dp-dusty'; s.textContent = CSS; page.el.append(s); };

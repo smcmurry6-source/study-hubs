@@ -15,6 +15,7 @@ import meadows     # Papilla Meadows' two
 import caverns     # Echo Caverns' two
 import trains      # the Red Line's two
 import fairground  # the Night Fair's two
+import homeward    # the end of the story's: the last night, and films 3 to 5
 from songs import SONGS, PAGES
 from band import line, chords, voiced, near, rng
 
