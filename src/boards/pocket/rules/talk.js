@@ -12,6 +12,7 @@ function facts(save, sky, who = [], now = Date.now()) {
   /* since film 4, in weeks, and whether any of the wrappers never turned up */ const since = best.home4 ? M.ago(best.home4, now) : null; for (let i = 1; i < 6; i++) on('weeks:' + i, since !== null && since >= i * 7); on('short', since !== null && Object.keys(TELLS).some(r => !best['wrap:' + r]));
   const run = near && near.won ? near.run || 0 : 0;
   for (const r in TELLS) for (const k of [1, 2, 3]) on(TELLS[r] + k, best[`told:${r}:${k}:after`]);
+  /* friendship (rules/friends.js): f:rosa:5 once her fifth scene has been */ for (const k in best) if (k.startsWith('f:')) for (let i = 1; i <= best[k] / 1e5; i++) t.add(`${k}:${i}`);
   /* the day before the finale (rules/finale.js): all eight told, and nobody's been across the street */ on('across', !best.home1 && Object.keys(TELLS).every(r => best[`told:${r}:3:after`]));
   on('friends', any('friend:')); on('gifts', any('thanks:')); on('cases', save.cases); on('decor', Object.keys(save.goods).length); on('pets', save.pets);
   /* what's remembered, each under its own name, and old: once it's a week ago. got: beaten after it had won */

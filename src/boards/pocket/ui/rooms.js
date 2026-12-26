@@ -1,6 +1,6 @@
 /* Build's first side: every room, what it costs and what it would do next. The other two are ui/decorate.js and chat.js's (docs/boards/game/CLINIC.md) */
 'use strict';
-const { esc, tabs } = require('./kit.js'), { foot, plain, lesson, twice, each } = require('./screens.js'), ROOMS = require('../data/rooms.js');
+const { esc } = require('./kit.js'), { tabs } = require('./tabs.js'), { foot, plain, lesson, twice, each } = require('./screens.js'), ROOMS = require('../data/rooms.js');
 /* what can be built, then what can be made better. art(id, level): its picture; text: the lesson, the first time; at: the room that was tapped to get here */
 function rooms(page, art, save, { text, at, onBuild, onErase, onDecor, onPeople, onBack }) {
   const on = save.levels, ids = Object.keys(ROOMS), fresh = ids.filter(k => !on[k]), more = ids.filter(k => on[k] && on[k] < 3), done = ids.filter(k => on[k] > 2), can = [...fresh, ...more].some(k => save.money >= save.next(k).cost);

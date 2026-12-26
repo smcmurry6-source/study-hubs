@@ -805,9 +805,10 @@ module.exports = id => made[id] || (PLACES[id] && PLACES[id].film ? made[id] = P
 });
 def("ui/board.js", function(module, require){
 'use strict';
-const { esc, pic, count } = require("ui/kit.js"), G = require("rules/goals.js"), { SHELVES, METAL, METALS, HAD } = require("data/milestones.js"), { TRUE, WORDS } = require("data/almanac.js"), { REGIONS } = require("data/regions.js"), { STORY } = require("data/story.js"), ENDINGS = require("world/ending.js"), { DEF, FAMILIES, say } = require("data/instruments.js"), CHARMS = require("data/charms.js"), GERM = require("data/germs.js"), WEAR = require("world/wear.js"), { does } = require("ui/pack.js");
-const SURE = 'boards-pocket-v1:sure', SIDES = ['Jobs', 'Milestones', 'Almanac'], PAGES = { germs: 'Germs', tools: 'Instruments', charms: 'Charms', ideas: 'Ideas', sure: 'How sure?', stories: 'Stories', wraps: 'Wrappers', radio: 'Radio' };
+const { esc, pic, count } = require("ui/kit.js"), G = require("rules/goals.js"), { SHELVES, METAL, METALS, HAD } = require("data/milestones.js"), { TRUE, WORDS } = require("data/almanac.js"), { REGIONS } = require("data/regions.js"), { STORY } = require("data/story.js"), ENDINGS = require("world/ending.js"), { DEF, FAMILIES, say } = require("data/instruments.js"), CHARMS = require("data/charms.js"), GERM = require("data/germs.js"), WEAR = require("world/wear.js"), { does } = require("ui/pack.js"), T = require("rules/talk.js"), F = require("rules/friends.js"), { STAFF, REGULARS } = require("data/town.js"), JOBS = require("data/staff.js");
+const SURE = 'boards-pocket-v1:sure', SIDES = ['Jobs', 'Milestones', 'Almanac'], PAGES = { germs: 'Germs', people: 'People', tools: 'Instruments', charms: 'Charms', ideas: 'Ideas', sure: 'How sure?', stories: 'Stories', letters: 'Letters', wraps: 'Wrappers', radio: 'Radio' };
 const FILMS = [['home1', 'Across the street', 'finale'], ['home2', 'The mail', 'finale'], ['home3', 'The way home', 'finale'], ['home4', 'Ten past four', 'every'], ['home5', 'Every window', 'every']], NOTE = ['I’m fine, Abe. I was never angry.', 'It was one tooth. You looked after all the others.', 'Come and see me. I kept your seat, by the oven.', 'You’ll be thin by now. Eat something.'];
+const TOWN = ['Dear Doctor.', 'Our dentist locked his door one winter. We all have toothache now. Please come.', 'Love, Crown Harbor (all of it).'];
 const JOBPIC = { charms: 'loupes', healthy: 'ibuprofen', tough: 'tough', meet: 'encounter', buy: 'peddler', deep: 'boss', read: 'textbook', see: 'mirror', seen: 'mirror', well: 'stars', whole: 'perfect', pet: 'duck', right: 'textbook', streak: 'beam', back: 'recall', bloom: 'living', nights: 'thermos' };
 const CSS = `
 @media(max-aspect-ratio:1/1){.dp-game[data-phase=board] #dp-panel{max-height:82%;height:82%}}.dp-game [hidden].dp-new{display:none}
@@ -840,6 +841,8 @@ const CSS = `
 .dp-game .dp-cues{margin:0 0 10px;padding:0;list-style:none;display:grid;gap:8px}.dp-game .dp-cues li{padding-top:8px;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
 .dp-game .dp-tale p{margin:0 0 9px;font-size:15.5px;line-height:1.45}.dp-game .dp-tale b{color:var(--plum)}.dp-game .dp-tale .dp-beat{font-style:italic;color:var(--soft)}
 .dp-game .dp-gaps{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;margin:20px 0 14px;padding:24px 12px;list-style:none;background:repeating-linear-gradient(115deg,#fff6e4 0 26px,#f7c7bd 26px 36px)}.dp-game .dp-gaps li{min-width:62px;padding:2px 10px 7px;background:#fff6e4;box-shadow:inset 0 0 0 2px #cf9a90;text-align:center;font:400 34px/1.05 var(--pix);color:#5b2a3f}.dp-game .dp-gaps .dp-low{translate:0 9px;rotate:-1.4deg}.dp-game .dp-leaf{position:relative}.dp-game .dp-maggie{margin:6px 14px 16px;padding:14px 16px 16px 30px;background:#fffaf0;box-shadow:3px 4px 0 #5d344055;rotate:.5deg}.dp-game .dp-maggie p{margin:4px 0;font:400 23px/1.15 var(--pix);color:#3b3f7a}.dp-game .dp-maggie b{font-weight:400}.dp-game .dp-pencil{position:absolute;left:0;top:0;pointer-events:none}.dp-game .dp-pencil path{fill:none;stroke:#6b6472;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dp-game .dp-gaps .dp-gap{background:#fff6e499;box-shadow:inset 0 -4px 0 #a8776f;color:#8a5a55}
+.dp-game .dp-soul{margin-top:12px;padding:0 0 10px;background:#fffaf0;box-shadow:inset 0 0 0 2px var(--line)}.dp-game .dp-soul>.dp-big{margin:0;background:none;box-shadow:none}.dp-game .dp-soul>.dp-big .dp-pic{overflow:hidden}.dp-game .dp-soul>.dp-big .dp-pic img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}.dp-game .dp-soul .dp-pips{display:flex;margin-top:8px}.dp-game .dp-soul>.dp-big .dp-pic.dp-not img{filter:brightness(0) opacity(.42)}.dp-game .dp-soul .dp-tale{padding-top:9px}.dp-game .dp-soul details{margin:0 12px;padding:0;background:none;box-shadow:none;border-top:1px solid var(--line)}
+.dp-game .dp-post{margin:14px 4px 0;padding:13px 16px 14px;background:#fffaf0;box-shadow:3px 4px 0 #5d344055}.dp-game .dp-post p{margin:4px 0;font-size:15.5px;line-height:1.45}.dp-game .dp-post.dp-hand p{font:400 23px/1.15 var(--pix);color:#3b3f7a}
 .dp-game .dp-says{margin:15px 0 0;font:400 30px/1.1 var(--pix);color:var(--plum)}
 .dp-game .dp-chart2{display:grid;gap:14px;margin:18px 0 6px}.dp-game .dp-sureBar{display:grid;gap:5px}.dp-game .dp-sureBar p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;font-size:15px}.dp-game .dp-sureBar p b{font:400 27px/1 var(--pix);color:var(--ink)}
 .dp-game .dp-track{position:relative;display:block;height:16px;background:#f0d9b2}.dp-game .dp-track i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--k)}.dp-game .dp-track::after{content:"";position:absolute;top:-3px;bottom:-3px;left:85%;width:2px;background:var(--soft)}
@@ -934,6 +937,19 @@ const reels = play && save.has('home1') ? `<h3>Across the street</h3>${FILMS.fil
 const has = (r, k, when) => save.has(`told:${r}:${k}:${when}`), any = G.BUILT.filter(r => has(r, 1, 'before'));
 el.innerHTML = first + (any.length ? any.map(r => { const S = STORY[r]; return `<h3>${esc(S.name)}, of ${REGIONS.find(x => x.id === r).name}</h3>${S.nights.flatMap((n, i) => [['before', 'on the way in'], ['after', 'afterward']].filter(([w]) => has(r, i + 1, w)).map(([w, t]) => `<details><summary>The ${['first', 'second', 'third'][i]} night, ${t}</summary>${lines(S, n[w])}</details>`)).join('')}${has(r, 3, 'after') ? play && !S.tune ? `<button type="button" class="dp-go" data-end="${r}" style="margin:12px 0 18px">Watch how it ended</button>` : '' : '<p class="dp-lead">There’s more of this one to come.</p>'}`; }).join('') : '<p class="dp-lead">Nobody has told you theirs yet. Marlo is on his way up from the lighthouse.</p>') + reels; if (film) page.$('again').onclick = () => { sound.play('page'); film(); }; el.querySelectorAll('[data-end]').forEach(b => { b.onclick = async () => { const k = b.dataset.end, of = FILMS.find(f => f[0] === k), r = of ? of[2] : k; b.disabled = true; sound.play('page'); try { if (of) await g.fetched('finale'); await g.fetched(r); } catch (e) { b.disabled = false; b.textContent = 'It couldn’t load. Try again'; return; } if (b.isConnected) play(of ? ENDINGS(r).find(f => f.id === k) : ENDINGS(r), r); }; });
 },
+people(el) {
+const { chat } = g, L = chat.words, all = [...Object.keys(STAFF), ...Object.keys(REGULARS), ...['linwood', 'sweet'].filter((id, i) => save.has(['seat', 'mat'][i]))], near = T.known(save.levels, save.data.best), knows = id => STAFF[id] ? save.staff.includes(id) : !REGULARS[id] || near.includes(id) || save.has(`told:${F.WHERE[id]}:1:before`), face = id => id === 'sweet' ? chat.face(id) : chat.pic(id);
+const tale = (id, { l }) => `<div class="dp-tale">${l.map(([w, t]) => w ? `<p><b>${esc(w === 'you' ? 'You' : chat.name(w))}</b> ${esc(t)}</p>` : `<p class="dp-beat">${esc(t)}</p>`).join('')}</div>`;
+const one = id => { const met = knows(id), five = met && F.IDS.includes(id), had = five ? [1, 2, 3, 4, 5].filter(n => F.kept(save, id, n)) : [], pic = face(id);
+return `<article class="dp-soul" ${met ? `data-soul="${id}"` : ''}><div class="dp-big dp-show dp-person"><div class="dp-pic dp-room ${met ? '' : 'dp-not'}"><img data-face="${id}" alt="" ${pic ? `src="${pic}"` : 'hidden'}></div><div><b>${met ? esc(chat.name(id)) : 'Not met yet'}</b>${met && STAFF[id] ? `<em>${esc(JOBS[id].job)}</em>` : ''}<span>${met ? esc(STAFF[id] ? JOBS[id].text : chat.look(id).about) : STAFF[id] ? 'Somebody in town who’d like to work here.' : 'Somebody with a sore tooth, further on.'}</span>${five ? `<span class="dp-pips" role="img" aria-label="${had.length} of 5 told">${[1, 2, 3, 4, 5].map(n => `<i ${had.includes(n) ? 'class="dp-on" style="--m:var(--teal)"' : ''}></i>`).join('')}</span>` : ''}</div></div>${L && L.friends ? had.map(n => `<details data-told="${id}:${n}"><summary>${esc(L.friends[id][n - 1].t)}</summary>${tale(id, L.friends[id][n - 1])}</details>`).join('') : ''}</article>`; };
+const n = F.IDS.reduce((n, id) => n + (knows(id) ? [1, 2, 3, 4, 5].filter(k => F.kept(save, id, k)).length : 0), 0), told = all.filter(knows);
+el.innerHTML = `<p class="dp-says">${count(told.length, 'person', 'people')}</p><p class="dp-lead">${n ? `${count(n, 'thing')} they’ve told you, to read again.` : 'They come by when they come by. What they tell you is kept here.'}</p>${[...told, ...all.filter(id => !knows(id))].map(one).join('')}`;
+if (!W().here('people')) W().people().then(() => { if (el.isConnected) el.querySelectorAll('[data-face]').forEach(i => { const x = face(i.dataset.face); if (x) { i.src = x; i.hidden = false; } }); }, () => { });
+},
+letters(el) {
+const L = g.chat.words, l = L ? L.back.filter(x => x[0] === 'letter') : [], had = save.said('m:letter2').filter(i => l[i]), t = g.chat.facts(), more = l.some((x, i) => !had.includes(i) && T.fits(x[1], t)), post = (h, ps, hand) => `<h3>${h}</h3><div class="dp-post ${hand ? 'dp-hand' : ''}">${ps.map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
+el.innerHTML = `<p class="dp-says">${count(had.length + 1 + save.has('home2'), 'letter')}</p><p class="dp-lead">${more ? 'There’s another in the post. The Harbor Molar prints them, one an issue.' : 'When somebody writes, The Harbor Molar prints it, and it’s kept here.'}</p>${post('The one with a key in it', TOWN, true)}${save.has('home2') ? post('Eleven years in the mail', [...NOTE, 'Maggie'], true) : ''}${had.length ? `<h3>To the practice</h3>${had.slice().reverse().map(i => `<div class="dp-post"><p>${esc(T.fill(l[i][2], save))}</p></div>`).join('')}` : ''}`;
+},
 radio(el) {
 el.innerHTML = '<p class="dp-lead">Tuning in…</p>'; W().decor().then(sets => {
 if (!on() || !el.isConnected || leaf !== 'radio') return; const l = Object.keys(sets).map(k => { const all = [...sets[k].things, sets[k].paper, sets[k].floor], n = all.filter(t => save.goods[t[0]]).length; return { id: 'radio_' + k, name: sets[k].name, n, of: all.length }; }), has = l.filter(x => x.n === x.of);
@@ -991,10 +1007,20 @@ page.$('readIt').onclick = onDone; page.$('toBack').onclick = onBack;
 }
 module.exports = { shelves, unit, read, CSS };
 });
+def("ui/tabs.js", function(module, require){
+'use strict';
+const tabs = on => `<div class="dp-tabs" role="group" aria-label="What to buy">${['Rooms', 'Decor', 'People'].map((t, i) => `<button type="button" id="dp-side${i}" aria-pressed="${i === on}">${t}</button>`).join('')}</div>`;
+const CSS = `
+.dp-game .dp-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 3px 4px}
+`;
+module.exports = { tabs, CSS };
+});
 def("ui/decorate.js", function(module, require){
 'use strict';
-const { esc, tabs } = require("ui/kit.js");
+const { esc } = require("ui/kit.js"), { tabs } = require("ui/tabs.js");
 const CSS = `
+.dp-game #dp-setName{margin:18px 0 0;outline:0}
+.dp-game #dp-catalog svg{height:30px}@media(max-width:680px),(max-height:500px){.dp-game #dp-setName{margin-top:10px}}
 .dp-game .dp-goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px;margin:12px 3px 8px}
 .dp-game .dp-goods button{display:grid;align-content:start;justify-items:center;gap:2px;padding:6px 6px 9px;border:0;background:#fffaf0;color:var(--ink);text-align:center;cursor:pointer;--c:var(--line);box-shadow:-3px 0 0 var(--c),3px 0 0 var(--c),0 -3px 0 var(--c),0 3px 0 var(--c)}
 @media(hover:hover){.dp-game .dp-goods button:not(:disabled):hover{--c:var(--dark);background:#fff}}
@@ -1025,7 +1051,7 @@ module.exports = { shop, CSS };
 });
 def("ui/rooms.js", function(module, require){
 'use strict';
-const { esc, tabs } = require("ui/kit.js"), { foot, plain, lesson, twice, each } = require("ui/screens.js"), ROOMS = require("data/rooms.js");
+const { esc } = require("ui/kit.js"), { tabs } = require("ui/tabs.js"), { foot, plain, lesson, twice, each } = require("ui/screens.js"), ROOMS = require("data/rooms.js");
 function rooms(page, art, save, { text, at, onBuild, onErase, onDecor, onPeople, onBack }) {
 const on = save.levels, ids = Object.keys(ROOMS), fresh = ids.filter(k => !on[k]), more = ids.filter(k => on[k] && on[k] < 3), done = ids.filter(k => on[k] > 2), can = [...fresh, ...more].some(k => save.money >= save.next(k).cost);
 const line = !fresh.length && !more.length ? 'Every room, as good as it gets. People come from three towns over.' : !fresh.length ? 'Every room is open. They could all be better.' : save.rooms.length ? 'Word is getting around. What’s next?' : can ? 'One chair, one cat, and room on the lawn for twelve more. You can afford your first one.' : 'One chair, one cat, and room on the lawn for twelve more. Clear a pocket to afford your first one.';
@@ -1038,6 +1064,39 @@ each(p, 'room', k => onBuild(k, save.next(k).to)); page.$('toPrac').onclick = on
 const b = at && p.querySelector(`[data-room="${at}"]`); if (b) { b.scrollIntoView({ block: 'center' }); if (!b.disabled) b.focus({ preventScroll: true }); }
 }
 module.exports = rooms;
+});
+def("ui/people.js", function(module, require){
+'use strict';
+const STAFF = require("data/staff.js"), ROOMS = require("data/rooms.js"), { esc } = require("ui/kit.js"), { tabs } = require("ui/tabs.js");
+const CSS = `
+.dp-game .dp-floss .dp-pic.dp-room img{object-fit:contain;object-position:50% 80%}
+.dp-game .dp-hi{align-self:center;padding:4px 9px 6px;background:var(--plum);color:#fff7e6;font:400 20px/1 var(--pix);white-space:nowrap}
+@media(max-width:350px){.dp-game .dp-hi{white-space:normal;width:48px;box-sizing:border-box;line-height:.9}}
+.dp-game .dp-told2 span{color:var(--ink);font-weight:700}
+`;
+module.exports = function people(g) {
+const { page, save, sync, sound, name, face, long } = g, $ = page.$, W = () => g.world();
+const card = (at, id, title, more, text, side = '', cls = '') => `<button type="button" class="dp-big dp-person ${cls}" ${at}><div class="dp-pic dp-room">${id && face(id) ? `<img src="${face(id)}" alt="">` : ''}</div><div><b>${esc(title)}</b>${more ? `<em>${esc(more)}</em>` : ''}<span>${esc(text)}</span></div>${side}</button>`;
+const cost = id => `<div class="dp-price">$${STAFF[id].cost.toLocaleString('en-US')}</div>`;
+const not = id => !save.levels[STAFF[id].room] ? `Needs the ${ROOMS[STAFF[id].room].name.toLowerCase().replace('x-ray', 'X-ray')} first.` : id === 'rosa' && save.far('story:gumwood') < 3 ? 'Rosa is keeping every night free for Marlo. Ask again once his pocket is clear.' : '';
+function show(at) {
+g.stand(); W().wide(false); const mine = save.staff, left = Object.keys(STAFF).filter(id => !mine.includes(id)), { regulars } = g.people(), open = g.taught(), new1 = open && g.words() ? g.lesson('staff') : '';
+const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong>$${save.money.toLocaleString('en-US')}</strong></div>${tabs(2)}${new1 ? `<p class="dp-new"><b>New</b>${esc(new1)}</p>` : ''}
+${open ? left.length ? `<h3>Who you could hire</h3><div class="dp-cards3">${left.map(id => { const no = not(id), ok = !no && save.money >= STAFF[id].cost; return card(`data-hire="${id}" ${ok ? '' : 'disabled'}`, id, STAFF[id].name, STAFF[id].job, no || STAFF[id].text, cost(id), ok ? '' : 'dp-poor'); }).join('')}</div>` : '' : '<p class="dp-lead">A few people in town would like to work here. Give it a few more nights, and they’ll ask.</p>'}
+<h3>Here today</h3><div class="dp-cards3">${[...mine, ...regulars].map(id => card(`data-chat="${id}"`, id, name(id), STAFF[id] ? STAFF[id].job : '', STAFF[id] ? STAFF[id].text : g.look(id).about, '<div class="dp-hi">Say hello</div>')).join('')}${W().about.includes('floss') ? card('data-chat="floss"', '', 'Mason', '', 'The cat. Was here before you were. Timmy picked the name.', '<div class="dp-hi">Pet</div>', 'dp-floss') : ''}</div></div>
+<div class="dp-foot"><button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button></div>`, 'People'); g.to('people');
+if (W().sprite('floss') && W().here('people')) { const i = p.querySelector('.dp-floss .dp-pic'), s = W().sprite('floss'); if (i) i.innerHTML = `<img src="${W().still('floss', s.a.sit[0], { amb: .4 })}" alt="">`; }
+$('toPrac').onclick = g.home; $('side0').onclick = g.rooms; $('side1').onclick = g.decor; p.querySelectorAll('[data-hire]').forEach(b => { b.onclick = () => hire(b.dataset.hire); });
+p.querySelectorAll('[data-chat]').forEach(b => { b.onclick = () => { if (g.phase() !== 'people') return; const id = b.dataset.chat; let t; if (id === 'floss') t = g.pet(); else { sound.play('pick'); W().greet(id); t = g.said(id); } page.hush(); if (!t) return; const s = b.querySelector('span'); s.textContent = id === 'floss' ? t : `“${t}”`; b.classList.add('dp-told2'); page.say((id === 'floss' ? '' : name(id) + ': ') + t); }; });
+const b = at && p.querySelector(`[data-chat="${at}"]`); if (b) { b.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); }
+}
+async function hire(id) {
+if (g.phase() !== 'people' || not(id) || !save.hire(id)) return; sync.soon(); g.to('act'); sound.play('spend'); $('panel').hidden = true; page.layout(); g.refresh(); const at = W().desk(id); if (at) W().closer(at, 2.2);
+await W().wait(500); if (g.phase() !== 'act') return; sound.play('built'); W().greet(id); page.shout(`${name(id)} works here now!`, 'gold'); const L = g.words(), t = L && L.staff[id].hello; if (t) await page.bubble(() => W().over(id), t, long(t)); else await W().wait(1300); if (g.phase() !== 'act') return; W().rest(); show(id);
+}
+return show;
+};
+module.exports.CSS = CSS;
 });
 def("ui/place.js", function(module, require){
 'use strict';
@@ -1158,9 +1217,9 @@ module.exports = { lamp, CSS };
 });
 def("more.js", function(module, require){
 'use strict';
-const paper = require("rules/molar.js"), molar = require("ui/molar.js"), notice = require("ui/notice.js"), packing = require("ui/pack.js"), board = require("ui/board.js"), books = require("ui/library.js"), decorate = require("ui/decorate.js"), rooms = require("ui/rooms.js"), placing = require("ui/place.js"), { wear, face } = require("world/wear.js"), { weather } = require("world/weather.js"), tale = require("data/story.js"), light = require("ui/lamp.js"), endings = require("world/ending.js");
-{ const s = document.createElement('style'); s.textContent = molar.CSS + packing.CSS + board.CSS + books.CSS + decorate.CSS + light.CSS; document.head.append(s); }
-module.exports = { issue: paper.issue, placing, print: molar.print, notice, packing, board, books, rooms, shop: decorate.shop, wear, face, weather, tale, endings, lamp: light.lamp };
+const paper = require("rules/molar.js"), molar = require("ui/molar.js"), notice = require("ui/notice.js"), packing = require("ui/pack.js"), board = require("ui/board.js"), books = require("ui/library.js"), decorate = require("ui/decorate.js"), rooms = require("ui/rooms.js"), people = require("ui/people.js"), build = require("ui/tabs.js"), placing = require("ui/place.js"), { wear, face } = require("world/wear.js"), { weather } = require("world/weather.js"), tale = require("data/story.js"), light = require("ui/lamp.js"), endings = require("world/ending.js");
+{ const s = document.createElement('style'); s.textContent = molar.CSS + packing.CSS + board.CSS + books.CSS + decorate.CSS + light.CSS + build.CSS + people.CSS; document.head.append(s); }
+module.exports = { issue: paper.issue, placing, print: molar.print, notice, packing, board, books, rooms, people, shop: decorate.shop, wear, face, weather, tale, endings, lamp: light.lamp };
 });
 window.BoardsPocketMore = require("more.js");
 })();

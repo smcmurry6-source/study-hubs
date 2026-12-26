@@ -224,7 +224,7 @@ module.exports = [
   ['gus', 'pip2 !home4', 'I whistled at your clock. All five. It didn’t move. But I’d swear that it was listening.'],
   ['quill', 'pip3', 'The mask comes off in act three. I could have told you that. I DID tell you that.'],
   ['fern', 'pip3', 'Somebody up the hill has ordered flowers. In crayon. I said yes before I’d finished reading it.'],
-  ['marlo', 'told1 pip3', 'Two a day. And there’s a light up the hill I never logged before. I put it down as “company.”'],
+  ['marlo', 'told1 pip3 !f:marlo:5', 'Two a day. And there’s a light up the hill I never logged before. I put it down as “company.”'],
   ['rosa', 'did:hopeful8:polish', 'A résumé came in at the window, at some speed. It’s only a bit on fire. I’ve put it with the others.'],
   ['germ', 'did:box8:bargain', 'You reached over for the box! The bear saw all of it. The bear’s told everybody.'],
   ['germ', 'did:rider:rest', 'You had the horse next to hers! She says you’re the first one who never asked about rates.'],

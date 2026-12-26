@@ -2,8 +2,10 @@
      sets: game/decor.json's, or null while it's on its way (lost: it isn't coming). o: { save, still(name), text, at (which set is open), to (the thing to go back to), onSet(set), onBuy(set, id, part), onRooms, onBack }
    part is 'things', 'paper' or 'floor' */
 'use strict';
-const { esc, tabs } = require('./kit.js');
+const { esc } = require('./kit.js'), { tabs } = require('./tabs.js');
 const CSS = `
+.dp-game #dp-setName{margin:18px 0 0;outline:0}
+.dp-game #dp-catalog svg{height:30px}@media(max-width:680px),(max-height:500px){.dp-game #dp-setName{margin-top:10px}}
 .dp-game .dp-goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px;margin:12px 3px 8px}
 .dp-game .dp-goods button{display:grid;align-content:start;justify-items:center;gap:2px;padding:6px 6px 9px;border:0;background:#fffaf0;color:var(--ink);text-align:center;cursor:pointer;--c:var(--line);box-shadow:-3px 0 0 var(--c),3px 0 0 var(--c),0 -3px 0 var(--c),0 3px 0 var(--c)}
 @media(hover:hover){.dp-game .dp-goods button:not(:disabled):hover{--c:var(--dark);background:#fff}}
