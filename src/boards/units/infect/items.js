@@ -1188,6 +1188,426 @@ const items = [
    added: '2026-12-26',
    checked: null
  },
+ {
+   id: 'b-infect-0147',
+   lec: 'infect',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 29 years old, dental hygienist',
+     cc: '"My hands itch and break out the day after work." (3 weeks)',
+     hx: [
+       'Switched to a new brand of nitrile gloves 1 month ago',
+       'Performs cleanings and radiographs only; steam sterilization only',
+       'No food allergies; takes a daily multivitamin; nonsmoker'
+     ],
+     findings: [
+       'Red, scaly rash confined to hands and wrists at cuff line',
+       'No hives or facial swelling',
+       'Positive skin patch test'
+     ]
+   },
+   stem: 'Which exposure best explains this positive patch-test result?',
+   choices: [
+     'Uncured methacrylate resin during routine scaling',
+     'Glutaraldehyde vapor from the steam autoclave',
+     'Chemical accelerators inside the nitrile gloves',
+     'Latex proteins inside the nitrile gloves'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'A red, scaly rash confined to the glove contact area that begins the next day and produces a positive patch test indicates delayed (type IV) allergic contact dermatitis. Rubber-processing accelerators are used to manufacture nitrile, neoprene, and latex gloves, so switching away from latex does not eliminate them. The tempting wrong answer is latex proteins, which are absent from nitrile gloves and cause immediate, IgE-mediated (type I) reactions rather than delayed patch-test-positive dermatitis.',
+   why: [
+     'Methacrylates cause type IV contact allergy, but her duties involve only cleanings and radiographs rather than uncured resin.',
+     'Glutaraldehyde can cause type IV allergy, but this office uses steam autoclaves rather than liquid chemical sterilants.',
+     'Correct. Type IV allergic contact dermatitis is diagnosed by patch testing and commonly stems from accelerators in nitrile, latex, or neoprene gloves.',
+     'Nitrile and vinyl gloves contain no natural rubber latex proteins, and latex proteins trigger immediate type I allergy rather than delayed patch-test reactions.'
+   ],
+   cue: 'Delayed cuff-line rash + positive patch test = type IV; accelerators hide in nitrile and neoprene too.',
+   refs: [
+     'LX-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 3,
+   diff: 2,
+   concept: 'latex-reaction-types',
+   sec: 'infect-hands-ppe',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0148',
+   lec: 'infect',
+   type: 'mcq',
+   stem: "After a crown preparation, blood soaks through the sleeve of an assistant's reusable clinic lab coat. She plans to wear it to reception to check out the patient before changing. Under OSHA's Bloodborne Pathogens standard, which action is required?",
+   choices: [
+     'Remove it inside the work area for employer laundering',
+     'Remove it before leaving the work area to launder at home',
+     'Wear it to reception, then place it in employer laundering',
+     'Blot the sleeve and wear it until her lunch break'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Protective clothing penetrated by blood must be changed immediately or as soon as feasible, and OSHA requires all PPE to be removed before leaving the work area and cleaned or laundered by the employer at no cost. The tempting wrong answer removes the coat before entering reception but sends it home for laundering; employees must not be tasked with laundering contaminated PPE themselves.',
+   why: [
+     'Correct. Blood-penetrated PPE is removed promptly before exiting the work area, and OSHA places cleaning and laundering on the employer at no cost.',
+     "Removing the coat before leaving the work area is right, but laundering PPE is the employer's legal duty, not the employee's responsibility at home.",
+     'Employer laundering is right, but OSHA forbids wearing PPE outside the work area, including to a patient reception desk.',
+     'Waiting until lunch violates the rule to change protective clothing immediately or as soon as feasible once blood penetrates it.'
+   ],
+   cue: 'Blood through a coat: change now, leave it in the work area, employer launders free.',
+   refs: [
+     'PPE-5',
+     'PPE-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC47',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'ppe-employer-duty',
+   sec: 'infect-hands-ppe',
+   phase: 'prof',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0149',
+   lec: 'infect',
+   type: 'mcq',
+   stem: 'Between two routine visits with no visible blood on any item, an assistant turns over the operatory. Under CDC guidance, which item requires cleaning followed by an EPA-registered hospital disinfectant?',
+   choices: [
+     'Plastic-covered light handle, clean beneath an intact barrier',
+     'Uncovered chairside keyboard touched by gloved hands',
+     'Unsoiled blood pressure cuff used on intact skin',
+     'Painted operatory wall without visible dust or soil'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'An uncovered chairside keyboard is a clinical contact surface touched by gloved hands, so after each patient CDC advises cleaning it first and then applying a low- to intermediate-level EPA-registered hospital disinfectant. The tempting wrong answer is the unsoiled blood pressure cuff; under CDC guidance, a noncritical item that touches only intact skin and is not visibly soiled usually needs only cleaning, whereas visible soil calls for cleaning plus disinfection.',
+   why: [
+     'A surface under an intact barrier needs cleaning and disinfecting between patients only if inadvertent contamination is visible after removal.',
+     'Correct. Clinical contact surfaces without a barrier, including chairside computers, are cleaned and disinfected after each patient with an EPA-registered hospital disinfectant.',
+     'Under CDC guidance, a noncritical intact-skin item without visible soil usually requires only cleaning, unlike a visibly soiled one or blood-contaminated item.',
+     'Housekeeping surfaces such as walls, blinds, and curtains are cleaned only when visibly dusty or soiled rather than after every routine visit.'
+   ],
+   cue: 'Unbarriered clinical contact = clean + disinfect every patient; intact barrier (clean) or unsoiled wall/cuff = skip disinfecting.',
+   refs: [
+     'ES-1',
+     'ES-2',
+     'ES-3',
+     'IP-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 3,
+   diff: 2,
+   concept: 'clinical-contact-surface-disinfection',
+   sec: 'infect-surfaces',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0150',
+   lec: 'infect',
+   type: 'mcq',
+   stem: 'During a prosthodontic visit, an assistant brings a used wax bite registration and a stainless-steel face-bow fork into the laboratory. Under CDC guidance, how should the face-bow fork be processed before its next clinical use?',
+   choices: [
+     'Disinfect immediately with an HIV/HBV hospital wipe',
+     'Clean, then process with high-level liquid disinfection',
+     'Clean, then disinfect with a tuberculocidal product and rinse',
+     'Clean, then heat-sterilize it before reuse'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'A stainless-steel face-bow fork is a heat-tolerant intraoral item, so CDC recommends cleaning and heat-sterilizing it before reuse, just like reusable metal impression trays. The tempting wrong answer is cleaning, tuberculocidal disinfection, and rinsing; that intermediate-level protocol applies to prosthodontic materials such as wax bite registrations and impressions, not to heat-tolerant metal items.',
+   why: [
+     'Wiping alone skips cleaning, and a low-level disinfectant is inadequate for an intraoral heat-tolerant item.',
+     'High-level liquid disinfection is only a minimum fallback for heat-sensitive semicritical items when no heat-tolerant or disposable option exists.',
+     'Cleaning, tuberculocidal (intermediate-level) disinfection, and rinsing apply to the wax bite registration and impressions, not to heat-tolerant metal items.',
+     'Correct. Heat-tolerant items used in the mouth, such as face-bow forks and metal impression trays, are cleaned and heat-sterilized.'
+   ],
+   cue: 'Metal tray or face-bow fork = heat-sterilize; impressions and wax bites = clean, tuberculocidal, rinse.',
+   refs: [
+     'ES-4',
+     'IP-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK3',
+   cog: 2,
+   diff: 2,
+   concept: 'lab-case-disinfection',
+   sec: 'infect-surfaces',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0151',
+   lec: 'infect',
+   type: 'mcq',
+   fmt: 'except',
+   stem: "A city's boil-water advisory is active during clinic hours. Under CDC guidance, each of the following practices is acceptable EXCEPT one. Which is the EXCEPTION?",
+   choices: [
+     'Having patients rinse with bottled or distilled water',
+     'Using equipment fed by an isolated water source',
+     'Using alcohol-based hand rub on hands without visible soil',
+     'Using antimicrobial soap and tap water on soiled hands'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'While a boil-water advisory is active, public water must not be used for dental treatment, patient rinsing, or handwashing, even alongside antimicrobial soap. Visibly soiled hands are washed with bottled water and soap or cleaned with an antiseptic towelette instead. The tempting wrong answer is using equipment fed by an isolated water source, which CDC explicitly allows because it is disconnected from the municipal system.',
+   why: [
+     'Acceptable: bottled or distilled water is recommended for patient rinsing until the advisory is lifted.',
+     'Acceptable: restrictions on public water do not apply to equipment whose water supply is isolated from the municipal system.',
+     'Acceptable: waterless products such as alcohol-based hand rubs are recommended when hands are not visibly soiled.',
+     'Correct. Public tap water cannot be used for handwashing during an active advisory; visibly soiled hands require bottled water with soap or an antiseptic towelette.'
+   ],
+   cue: 'Active boil-water advisory: zero public water for care, rinsing, or hands; isolated sources can still run.',
+   refs: [
+     'WL-8'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'boil-water-advisory',
+   sec: 'infect-waterlines',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0152',
+   lec: 'infect',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 31 years old, dental assistant',
+     cc: '"I poked my thumb on a used scaler during cleanup." (30 minutes ago)',
+     hx: [
+       'Completed hepatitis B vaccine series',
+       'Seasonal allergies; cetirizine (Zyrtec®) 10 mg daily',
+       'Nonsmoker'
+     ],
+     findings: [
+       'Superficial puncture on left thumb pad; wound washed',
+       'Source patient has unknown bloodborne status and consents to testing'
+     ]
+   },
+   stem: "The assistant consents to a baseline blood draw today but declines HIV testing for now. Under OSHA's Bloodborne Pathogens standard, what is the minimum time the employer must keep that sample?",
+   choices: [
+     '72 hours',
+     '10 working days',
+     '90 days',
+     '3 years'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: "Under OSHA's Bloodborne Pathogens standard, if an exposed employee agrees to baseline blood collection but not yet to HIV testing, the sample must be preserved for at least 90 days in case the employee chooses testing later. The tempting wrong answer is 72 hours, which is the window for starting antiretroviral HIV post-exposure prophylaxis rather than storing a baseline blood sample.",
+   why: [
+     '72 hours is the window to start antiretroviral HIV post-exposure prophylaxis (the sooner the better), not the hold period for a baseline blood sample.',
+     "10 working days is OSHA's deadline to offer the hepatitis B vaccine series after an employee's initial assignment, not sample storage.",
+     'Correct. OSHA requires keeping a consented baseline blood sample for at least 90 days if the employee declines HIV testing initially.',
+     "3 years is OSHA's retention period for bloodborne pathogens training records, not for a stored baseline blood sample."
+   ],
+   cue: 'Baseline draw saved without HIV test = hold at least 90 days. HIV PEP = start within 72 hours.',
+   refs: [
+     'BE-5',
+     'HIV-3',
+     'IM-1',
+     'OS-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC47',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'post-exposure-evaluation-duties',
+   sec: 'infect-exposure',
+   phase: 'prof',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0153',
+   lec: 'infect',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 26 years old, dental assistant',
+     cc: '"I declined the hepatitis B shots at hire, but I want them now." (today)',
+     hx: [
+       'Hired 18 months ago; routine blood exposure; completed initial training',
+       'Signed OSHA declination on file; no prior hepatitis B shots or contraindications',
+       'Influenza vaccine last fall'
+     ],
+     findings: [
+       'Continues assisting in restorative operatories'
+     ]
+   },
+   stem: "Under OSHA's Bloodborne Pathogens standard, how must the employer respond?",
+   choices: [
+     "Wait to offer the series until next year's training",
+     'Provide the series to her now at no cost',
+     'Offer the series only if she covers the fee',
+     'Require antibody prescreening before the first dose'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: "Signing OSHA's declination statement does not permanently waive coverage: while the employee remains covered under the standard, an employer must make the hepatitis B series available at no cost when the employee later decides to accept it. The tempting wrong answer is requiring her to cover the fee, assuming her initial refusal forfeited free employer-provided vaccination.",
+   why: [
+     "She has already completed bloodborne pathogens training and should be given the vaccine at that time, not deferred until next year's training.",
+     "Correct. An employee who initially declined and later accepts while still covered under OSHA's standard must receive the series at no cost.",
+     'Initial refusal does not shift the expense to the employee; vaccination remains free while covered by the standard.',
+     'OSHA forbids requiring a prescreening test before giving an employee the hepatitis B vaccine.'
+   ],
+   cue: 'Declined HBV at hire? You can change your mind later — still free while covered, no prescreening.',
+   refs: [
+     'IM-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC47',
+   fk: 'FK7',
+   cog: 2,
+   diff: 1,
+   concept: 'osha-hbv-vaccine-offer',
+   sec: 'infect-vaccination',
+   phase: 'prof',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0154',
+   lec: 'infect',
+   type: 'mcq',
+   stem: `An assistant checks two hazardous chemical bottles in the supply closet: bottle A carries the signal word "Danger" and bottle B carries the signal word "Warning." Under OSHA's Hazard Communication standard, what does this difference mean?`,
+   choices: [
+     'Bottle A poses a more severe hazard than bottle B',
+     'Bottle B poses a more severe hazard than bottle A',
+     'Bottle A requires a safety data sheet; bottle B does not',
+     'Bottle B requires staff training on arrival; bottle A does not'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: `Under OSHA's Hazard Communication standard, the label signal word "Danger" identifies the more severe hazards, while "Warning" identifies the less severe hazards. The tempting wrong answer reverses the two words. Both products are hazardous chemicals, so both require a readily accessible safety data sheet every shift and employee training when a new hazard enters the work area.`,
+   why: [
+     `Correct. Under OSHA's Hazard Communication standard, "Danger" denotes the more severe hazards and "Warning" denotes the less severe ones.`,
+     'This flips the two signal words: "Warning" marks the less severe hazards, whereas "Danger" marks the more severe ones.',
+     'Every hazardous chemical requires a safety data sheet accessible during each work shift, regardless of signal word.',
+     `Training is required for every new chemical hazard entering employees' work areas, regardless of whether its label says "Danger" or "Warning."`
+   ],
+   cue: 'HazCom signal words: Danger = more severe, Warning = less severe; both need SDS and training.',
+   refs: [
+     'OS-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC47',
+   fk: 'FK3',
+   cog: 1,
+   diff: 1,
+   concept: 'hazard-communication',
+   sec: 'infect-osha',
+   phase: 'prof',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0155',
+   lec: 'infect',
+   type: 'mcq',
+   stem: "During a routine inspection in March 2026, a general dental office on the city sewer discovers that its amalgam separator, installed in 2015, is malfunctioning. Under the EPA's dental effluent rule, what must the office do?",
+   choices: [
+     'Leave it unrepaired until June 14, 2027, as grandfathered',
+     'Repair or replace it promptly, within 10 calendar days',
+     'Repair or replace it promptly, within 10 business days',
+     'Wait to replace it until the canister hits maximum fill'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'A separator installed before June 14, 2017 is deemed to meet the ANSI/ADA 108 or ISO 11143 standard until replacement or June 14, 2027, whichever comes first, but it is never exempt from inspection, repair, or replacement rules. Once a malfunction is discovered, the EPA rule requires repair or replacement as soon as possible and no later than 10 business days afterward. The tempting wrong answer keeps the 10-day number but changes business days to calendar days.',
+   why: [
+     'Grandfathered status covers design-standard and sizing compliance until replacement or June 14, 2027, not skipping maintenance or malfunction repair.',
+     'The deadline is counted in business days, not calendar days.',
+     'Correct. A malfunctioning separator must be repaired or replaced as soon as possible, and within 10 business days of discovery, even if grandfathered.',
+     'Replacing the amalgam-retaining unit at maximum fill (or per manufacturer schedule) is routine upkeep, not a reason to defer repairing a broken separator.'
+   ],
+   cue: 'EPA separator broken: fix or replace in 10 BUSINESS days; grandfathered units still need inspection and repair.',
+   refs: [
+     'WA-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC47',
+   fk: 'FK3',
+   cog: 3,
+   diff: 3,
+   concept: 'amalgam-separator-rule',
+   sec: 'infect-waste',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0156',
+   lec: 'infect',
+   type: 'mcq',
+   fmt: 'not',
+   stem: 'After extracting tooth 19, which has a large amalgam restoration, the dentist separates it from gauze and cotton rolls. Under CDC guidance, which action is NOT acceptable?',
+   choices: [
+     'Returning it to the patient upon request',
+     'Putting it in regulated medical waste for incineration',
+     'Sending it to a commercial metal recycler',
+     'Shipping it hydrated in a biohazard-labeled lab container'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Extracted teeth count as regulated medical waste unless given back to the patient, and CDC advises keeping teeth with amalgam out of regulated medical waste destined for incineration. The tempting wrong answer is returning the tooth to the patient, which is permitted on request. Commercial metal recyclers may accept teeth with amalgam, and teeth sent to a dental lab or school travel cleaned and hydrated in a leakproof biohazard-labeled container.',
+   why: [
+     'Acceptable: extracted teeth may be given back to the patient upon request rather than discarded as regulated medical waste.',
+     'Correct. Teeth containing amalgam must not be placed into regulated medical waste destined for incineration.',
+     'Acceptable: commercial metal recyclers may accept extracted teeth containing amalgam.',
+     'Acceptable: teeth transported to a laboratory or educational institution are cleaned and kept hydrated in a leakproof, biohazard-labeled container.'
+   ],
+   cue: 'Extracted tooth with amalgam: never incinerate in medical waste; returning to patient is allowed.',
+   refs: [
+     'WA-5',
+     'WA-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC47',
+   fk: 'FK3',
+   cog: 2,
+   diff: 2,
+   concept: 'regulated-waste-definition',
+   sec: 'infect-waste',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
 ];
 
 const cases = [
