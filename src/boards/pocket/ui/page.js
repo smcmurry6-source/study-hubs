@@ -63,6 +63,8 @@ module.exports = function page(root, icons) {
   /* a sheet takes no taps until it's been on the screen for a moment, and until there's been a moment without one: a double tap's second would land on whatever this
      sheet has there. By the clock alone, a page that stalled let it through (BUG-214) */
   let held = 0, tapped = 0; const LULL = 350; el.addEventListener('pointerdown', () => { tapped = performance.now(); }, true);
+  /* no finger is down, and the tap it made has been heard: what redraws a sheet by itself waits for this, or the button goes from under the finger and the tap is lost */
+  let lifted = Promise.resolve(); el.addEventListener('pointerdown', () => { lifted = new Promise(r => { const up = () => { removeEventListener('pointerup', up, true); removeEventListener('pointercancel', up, true); setTimeout(r, 60); }; addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true); }); }, true);
   function settle(p) {
     const n = ++held; let seen = 0; p.style.pointerEvents = 'none';
     const look = () => { if (n !== held) return; const left = Math.max(seen, tapped) + LULL - performance.now(); if (left > 0) setTimeout(look, left); else p.style.pointerEvents = ''; }; requestAnimationFrame(() => { seen = performance.now(); look(); });
@@ -153,7 +155,7 @@ module.exports = function page(root, icons) {
   const say = t => { $('said').textContent = t; };
 
   return {
-    el, $, all, wide, layout, clear, also, sheet, home, hold, hud, jolt, intents, quiet, bubble, hush, mine: k => whose === k, get speaking() { return !!voice; }, popup, shout, say, up, told,
+    el, $, all, wide, layout, clear, also, sheet, home, hold, hud, jolt, intents, quiet, bubble, hush, mine: k => whose === k, get speaking() { return !!voice; }, get lifted() { return lifted; }, popup, shout, say, up, told,
     set onAim(f) { onAim = f; },
     phase(p) { el.dataset.phase = p; if (p !== 'home') $('home').hidden = $('now').hidden = true; if (p !== 'place') $('place').hidden = true; layout(); },
     world(world) { W = world; W.onresize = layout; W.tick(follow); layout(); },

@@ -1,6 +1,6 @@
 # The story whole: the script for DP-18
 
-Written 2026-12-25, and settled with Sam on 2026-12-26. **Built so far: the five films, the twelve talks, the last night, and everything around them (DP-18a to DP-18c). Not yet: the eight pictures, the songs and sounds, and the friendship scenes ([BUILD.md](BUILD.md)).** It gives the whole ending away.
+Written 2026-12-25, and settled with Sam on 2026-12-26. **Built so far: the five films, the twelve talks, the last night, everything around them, and the eight pictures past Depth 6 (DP-18a to DP-18c2). Not yet: the songs and sounds, and the friendship scenes ([BUILD.md](BUILD.md)).** It gives the whole ending away.
 
 [WORLD.md](WORLD.md), [LORE.md](LORE.md) and [OUTLINE.md](OUTLINE.md) say what the ending has to do. This is every word of it: five films, the last night, twelve talks, 70 friendship scenes,
 39 new things people bring up, and what's on the walls afterward. In a film Timmy is "Timmy". In a talk, as in the rest of the game, the dentist is "You", and lines in italics are told by nobody.

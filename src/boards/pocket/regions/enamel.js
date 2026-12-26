@@ -3,5 +3,5 @@
    there is to notice in more.js and talk.json. Its own limit is GAME_REGION_LIMIT in src/boards/config.js. */
 'use strict';
 const PLACES = require('../world/places.js'), ART = require('../world/atlas.js'), { SCENES } = require('../data/scenes.js'), { LOOKS } = require('../world/looks.js');
-PLACES.enamel = require('../world/enamel.js'); PLACES.enamel.film = require('../world/enamel-film.js'); ART.sheets.enamel = require('./enamel.json'); SCENES.enamel = require('./enamel-scenes.js'); Object.assign(LOOKS, require('../world/enamel-looks.js'));
+PLACES.enamel = require('../world/quiet.js')(require('../world/enamel.js'), require('./enamel-quiet.js')); PLACES.enamel.film = require('../world/enamel-film.js'); ART.sheets.enamel = require('./enamel.json'); SCENES.enamel = require('./enamel-scenes.js'); Object.assign(LOOKS, require('../world/enamel-looks.js'));
 module.exports = { id: 'enamel' };
