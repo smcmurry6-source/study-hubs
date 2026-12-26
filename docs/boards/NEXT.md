@@ -208,8 +208,8 @@ Do not use 220 mg as the adjusted maximum. Keep LA-37, LA-40 and VC-4 within the
 records. At source review recheck LA-29 through LA-31 and LA-40 online and use pypdf for
 the AAPD tables. Do not rank levonordefrin or key the 0.05 mg proposal in VC-5.
 
-**Perio Part B complete** (2026-12-21). All 84 checked, 42 in 12 cases. Next ID is
-`b-perio-0187`. Keep case 0010 in perio. For single-file checks use
+**Perio Part B complete** (2026-12-21). All 84 checked, 42 in 12 cases. Second questions drafted (2026-12-26): 13 new standalones (`b-perio-0187` to `b-perio-0199`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/perio-second-r1/`). Next ID is
+`b-perio-0200`. Keep case 0010 in perio. For single-file checks use
 `--items docs/boards/verify/perio-growth.cjs` to include its two medcx questions.
 For Sam’s spot check, review 0102 on grade modifiers, 0167 on the EFP surgical endpoint
 and 0168 on estimated attachment loss. Keep MG-3 and MG-4 out of answer keys.

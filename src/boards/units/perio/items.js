@@ -1861,7 +1861,7 @@ const items = [
    ],
    answer: 0,
    fixed: false,
-   ex: 'Under the 2012 ADA/FDA radiograph selection guide, periodontal images rely on clinical judgment in areas where periodontal disease other than nonspecific gingivitis is identified clinically, with no fixed recall interval. This patient has gingivitis without attachment loss or caries indications. The tempting wrong answer is requiring a full-mouth series based on bleeding above 20%, a threshold the guide does not use.',
+   ex: 'Under the 2012 ADA/FDA radiograph selection guide, periodontal images depend on clinical judgment at sites with clinical signs of periodontitis beyond nonspecific gingivitis, with no fixed recall interval. This patient has gingivitis without attachment loss or caries indications. The tempting wrong answer is requiring a full-mouth series based on bleeding above 20%, a threshold the guide does not use.',
    why: [
      'Correct. The ADA/FDA guide excludes nonspecific gingivitis as a sole reason for periodontal radiographs, though other indications such as caries are judged separately.',
      'The guide does not set a bleeding-percentage cutoff requiring a full-mouth series.',
@@ -2202,17 +2202,17 @@ const items = [
    type: 'mcq',
    pbox: {
      patient: 'Female, 41 years old',
-     cc: '"My lower front teeth feel sensitive." (3 months)',
+     cc: '"Lower front teeth feel sensitive." (3 months)',
      hx: [
-       'Impacted tooth 32 extracted 2 years ago',
-       'No medications; no drug allergies; nonsmoker'
+       'Impacted tooth 32 extracted (2024)',
+       'No medications; no allergies; nonsmoker'
      ],
      findings: [
-       'No interdental CAL detected anywhere',
-       'Tooth 31 distal: CAL 4 mm beside extraction site',
-       'Tooth 8 labial: 7 mm CAL with vertical root fracture',
-       'Tooth 11 facial: 3 mm recession, 1 mm PD (brush abrasion)',
-       'Tooth 22 facial: CAL 4 mm, PD 4 mm; tooth 27 facial: CAL 3 mm, PD 4 mm'
+       'No interdental CAL',
+       'Tooth 31 distal: CAL 4 mm near extraction',
+       'Tooth 8 labial: 7 mm CAL, vertical root fracture',
+       'Tooth 11 facial: 3 mm recession, 1 mm PD (trauma)',
+       'Teeth 22 (CAL 4, PD 4 mm) and 27 (CAL 3, PD 4 mm), facial'
      ]
    },
    stem: 'Which pair satisfies the 2017 periodontitis case definition?',
@@ -2266,7 +2266,7 @@ const items = [
        'Worst site: radiographic bone loss into the middle third; max PD 6 mm'
      ]
    },
-   stem: 'Which stage of periodontitis do his findings support?',
+   stem: 'Which periodontitis stage matches his findings?',
    choices: [
      'Stage I',
      'Stage II',
@@ -2305,21 +2305,21 @@ const items = [
    id: 'b-perio-0196',
    lec: 'perio',
    type: 'mcq',
-   stem: 'Under the 2017 classification, which two tissues compose the supracrestal tissue attachment (formerly biologic width)?',
+   stem: 'Which two tissues form the structure renamed in 2017 from biologic width?',
    choices: [
      'Junctional epithelium and supracrestal connective tissue',
-     'Gingival sulcus and junctional epithelium',
-     'Sulcular epithelium and alveolar bone crest',
-     'Alveolar mucosa and periodontal ligament fibers'
+     'Sulcular epithelium and gingival connective tissue',
+     'Alveolar bone crest and periodontal ligament fibers',
+     'Gingival sulcus epithelium and alveolar mucosa'
    ],
    answer: 0,
    fixed: false,
    ex: 'The 2017 periodontal classification renamed biologic width as supracrestal tissue attachment, consisting of the junctional epithelium and the supracrestal connective tissue. Margin placement into the connective-tissue part is linked to inflammation and loss of supporting tissue. The tempting wrong answer pairs the sulcus with the junctional epithelium, adding the sulcus space that lies coronal to the attachment.',
    why: [
      'Correct. Supracrestal tissue attachment comprises the junctional epithelium plus supracrestal connective tissue.',
-     'The gingival sulcus is not part of the supracrestal tissue attachment.',
-     'Sulcular epithelium and alveolar bone crest are not the two tissues defining supracrestal tissue attachment.',
-     'Alveolar mucosa and periodontal ligament fibers are distinct tissues outside the renamed supracrestal tissue attachment.'
+     'Sulcular epithelium lines the sulcus and is not part of the renamed attachment.',
+     'Alveolar bone crest and periodontal ligament fibers lie outside the supracrestal tissue attachment.',
+     'Alveolar mucosa and gingival sulcus epithelium are not the two tissues defining supracrestal tissue attachment.'
    ],
    cue: 'Supracrestal tissue attachment = junctional epithelium + supracrestal connective tissue.',
    refs: [
@@ -2334,6 +2334,152 @@ const items = [
    diff: 1,
    concept: 'supracrestal-tissue-attachment',
    sec: 'perio-staging-grading',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-perio-0197',
+   lec: 'perio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 64 years old',
+     cc: '"Two back teeth bother me on opposite sides." (1 month)',
+     hx: [
+       'Stage III periodontitis; currently in Step 2 therapy',
+       'Hyperlipidemia; atorvastatin 10 mg daily',
+       'No known drug allergies; nonsmoker'
+     ],
+     findings: [
+       'Tooth 30: vital, restorable, Class II furcation, 6 mm pocket, mobility 0',
+       'Tooth 15: nonrestorable, severe bone loss, judged hopeless'
+     ]
+   },
+   stem: 'Per the EFP S3 guideline, which extraction approach applies to teeth 15 and 30?',
+   choices: [
+     'Consider extracting tooth 15 only, retaining tooth 30',
+     'Extract both teeth early before completing nonsurgical therapy',
+     'Extract tooth 30 for its furcation and retain tooth 15',
+     'Defer extracting tooth 15 until supportive care begins'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Under the EFP S3 guideline, extraction may be considered at any step of therapy for teeth judged hopeless (tooth 15). By contrast, furcation involvement is no reason for extraction, and treated furcation molars survive reasonably well (tooth 30). The tempting wrong answer extracts both teeth early, ignoring the distinction between hopeless and questionable/furcation-involved teeth.',
+   why: [
+     'Correct. EFP S3 permits extraction of hopeless teeth at any step while stating that furcation involvement alone is no reason to extract.',
+     'Early extraction of a vital, restorable furcation-involved molar is discouraged; only hopeless teeth are considered for extraction.',
+     "This reverses the guideline: hopeless tooth 15 qualifies for extraction, whereas tooth 30's furcation is not a reason to extract.",
+     'EFP S3 allows extraction of hopeless teeth at any step of therapy rather than requiring delay until supportive care.'
+   ],
+   cue: 'EFP S3: hopeless tooth may be extracted at any step; furcation involvement is no reason to extract.',
+   refs: [
+     'PR-5',
+     'PR-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC22',
+   cc2: [
+     'CC37'
+   ],
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'furcation-and-prognosis',
+   sec: 'perio-prognosis',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-perio-0198',
+   lec: 'perio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 58 years old',
+     cc: '"My gums swell when I chew." (4 months)',
+     hx: [
+       'Type 2 diabetes; metformin 1,000 mg twice daily',
+       'Latest A1C 8.4% two weeks ago',
+       'Hyperlipidemia; rosuvastatin 10 mg daily; nonsmoker'
+     ],
+     findings: [
+       'BP 134/82',
+       'Generalized probing depths 5-6 mm; bleeding at 45% of sites',
+       'Generalized supragingival and subgingival calculus'
+     ]
+   },
+   stem: 'Per ADA guidance, how is scaling and root planing expected to affect her A1C?',
+   choices: [
+     'No change, because the link is strictly one-way',
+     'A temporary rise in A1C lasting roughly 6 months',
+     'Normalization of A1C replacing diabetes medications',
+     'Lower A1C at 3 months, with further drop at 6 months'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Diabetes and periodontitis have a bidirectional relationship: periodontitis is linked to higher A1C in type 2 diabetes, and scaling and root planing lowers A1C at 3 months, with even greater reduction at 6 months. The tempting wrong answer claims no change because periodontal disease only results from diabetes rather than also worsening glycemic control.',
+   why: [
+     'The relationship is bidirectional, so treating periodontitis helps lower A1C rather than leaving it unchanged.',
+     'Scaling and root planing reduces A1C rather than raising it.',
+     'Periodontal therapy lowers A1C as an adjunct to medical care; it does not cure diabetes or replace medications.',
+     'Correct. ADA guidance notes scaling and root planing lowers A1C at 3 months, with even more reduction by 6 months.'
+   ],
+   cue: 'SRP and type 2 diabetes: A1C drops at 3 months, and drops even more at 6 months.',
+   refs: [
+     'DM-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC22',
+   fk: 'FK5',
+   cog: 2,
+   diff: 1,
+   concept: 'diabetes-periodontal-relationship',
+   sec: 'perio-systemic',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-perio-0199',
+   lec: 'perio',
+   type: 'mcq',
+   fmt: 'not',
+   stem: 'Which statement about periodontal prognosis systems is NOT supported by the cited studies?',
+   choices: [
+     'They predict kept teeth better than lost teeth',
+     'Specificity and negative predictive value are good',
+     'Questionable ratings fail more often than hopeless ones',
+     'Sensitivity and positive predictive value are high'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Prognosis systems are better at identifying teeth that will be retained than predicting teeth that will be lost. Across supportive-care cohorts, specificity and negative predictive value were good while sensitivity and positive predictive value were low. Older studies also showed higher false-loss prediction rates for questionable teeth (37%-74%) than hopeless teeth (19.6%-38%). The tempting wrong answer confuses good specificity/NPV with high sensitivity/PPV.',
+   why: [
+     'Supported: predictions that a tooth would survive failed only 0.46% to 2% of the time.',
+     'Supported: the 5-year UK supportive-care cohort found good specificity and negative predictive value.',
+     'Supported: loss predictions failed 37%-74% of the time for questionable teeth versus 19.6%-38% for hopeless teeth.',
+     'Correct. Sensitivity and positive predictive value were low across all tested systems, not high.'
+   ],
+   cue: 'Perio prognosis stats: good Spec/NPV (kept teeth), LOW Sens/PPV (lost teeth).',
+   refs: [
+     'PR-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC22',
+   cc2: [
+     'CC37'
+   ],
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'prognosis-prediction-limits',
+   sec: 'perio-prognosis',
    phase: 'dx',
    added: '2026-12-26',
    checked: null
