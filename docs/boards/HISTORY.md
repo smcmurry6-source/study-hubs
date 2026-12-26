@@ -3,6 +3,8 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-26 · Physio second questions drafted (b-physio-0138 to b-physio-0151).** Drafted 14 standalone second questions covering every singleton concept in `physio` (0 skipped), with `checked: null`: 1 at `cog` 1, 8 at `cog` 2, 5 at `cog` 3; 2 negatives (`except`, `not`; 14.3%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/physio-second-r1/`. Next free ID is `b-physio-0152`.
+
 **2026-12-26 · DP-18, 18a and 18b: the ending written, and as far as the last night.** The script for the whole ending ([FINALE.md](game/FINALE.md)), reviewed by a fresh agent and twice by Gemini, and settled by Sam. Then films 1 and 2 with the two talks, and the last night: The Dust, eight small gray places, who helps, the camp, and film 3.
 A night that can't be lost still needs something to get wrong: a wrong answer leaves the dust on your instruments, and it piles up. Next: Sam plays it, then DP-18c or DP-18e on Sam's go.
 

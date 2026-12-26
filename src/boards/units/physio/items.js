@@ -1211,6 +1211,208 @@ const items = [
    added: '2026-12-26',
    checked: null
  },
+ {
+   id: 'b-physio-0148',
+   lec: 'physio',
+   type: 'mcq',
+   fmt: 'not',
+   pbox: {
+     patient: 'Female, 58 years old',
+     cc: '"My gums bleed slightly when I brush." (1 month)',
+     hx: [
+       'Severely impaired intestinal lipid absorption',
+       'Intact stomach and terminal ileum; nonsmoker'
+     ],
+     findings: [
+       'Normal gingiva apart from mild marginal redness',
+       'Balanced diet supplying all vitamins'
+     ]
+   },
+   stem: "Which vitamin's normal intestinal uptake is NOT directly tied to dietary lipid absorption?",
+   choices: [
+     'Vitamin A',
+     'Vitamin D',
+     'Vitamin K',
+     'Vitamin B12'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Vitamins A, D, E, and K are fat soluble and absorbed through the intestine alongside dietary lipids. Vitamin B12 is a water-soluble B vitamin absorbed by binding gastric intrinsic factor and undergoing receptor-mediated endocytosis in the terminal ileum. The tempting wrong answer is vitamin D or K, forgetting which four letters make up the fat-soluble group.',
+   why: [
+     'Vitamin A is fat soluble and absorbed with dietary lipids.',
+     'Vitamin D is fat soluble and absorbed with dietary lipids.',
+     'Vitamin K is fat soluble and absorbed with dietary lipids.',
+     'Correct. Vitamin B12 is water soluble and uses gastric intrinsic factor plus ileal endocytosis rather than lipid uptake.'
+   ],
+   cue: 'Fat-soluble with lipids = A, D, E, K. Water-soluble B12 uses intrinsic factor + terminal ileum.',
+   refs: [
+     'NUT-2',
+     'NUT-7',
+     'NUT-8'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK1',
+   cog: 2,
+   diff: 1,
+   concept: 'vitamin-uptake',
+   sec: 'physio-nutrition',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-physio-0149',
+   lec: 'physio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 29 years old',
+     cc: '"I need a broken filling repaired." (2 days)',
+     hx: [
+       'Family history of autosomal recessive cystic fibrosis',
+       'Couple 1: both partners have genotype Aa',
+       'Couple 2: one partner has Aa and the other has AA',
+       'Each couple already has two unaffected children'
+     ],
+     findings: [
+       'Fractured mesial composite on tooth 12'
+     ]
+   },
+   stem: "Assuming complete penetrance in aa and no disease in heterozygotes, what is the chance each couple's next child is an unaffected carrier (Aa), listing Couple 1 first?",
+   choices: [
+     '25% and 25%',
+     '25% and 50%',
+     '50% and 0%',
+     '50% and 50%'
+   ],
+   answer: 3,
+   fixed: true,
+   ex: 'For Couple 1 (Aa × Aa), equally likely outcomes are AA (25%), Aa (50%), and aa (25%), giving a 50% chance of an unaffected carrier. For Couple 2 (Aa × AA), outcomes are AA (50%) and Aa (50%) with 0% aa—also a 50% chance of a carrier. Prior children do not change per-child probabilities. The tempting wrong answer is 50% and 0%, confusing carrier probability with affected (aa) risk for Couple 2.',
+   why: [
+     'Both values underestimate the heterozygote outcome; Aa occurs in half of children for both crosses.',
+     'Couple 1 has a 25% risk of an affected child (aa), not a carrier (Aa); carrier chance is 50%.',
+     'Couple 2 has a 0% chance of an affected child (aa), not a 0% chance of a carrier (Aa).',
+     'Correct. Both Aa × Aa (25% AA, 50% Aa, 25% aa) and Aa × AA (50% AA, 50% Aa) yield a 50% carrier chance per child.'
+   ],
+   cue: 'Aa × Aa and Aa × AA both give 50% Aa carriers; only aa risk drops from 25% to 0%.',
+   refs: [
+     'GEN-2',
+     'GEN-4',
+     'GEN-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK4',
+   cog: 2,
+   diff: 2,
+   concept: 'recessive-pedigree',
+   sec: 'physio-inheritance',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-physio-0150',
+   lec: 'physio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 35 years old',
+     cc: '"My front tooth is chipped." (4 days)',
+     hx: [
+       'Has an X-linked dominant disorder (genotype X^D Y)',
+       'His partner has two unaffected X chromosomes (X^d X^d)'
+     ],
+     findings: [
+       'Minor incisal enamel chip on tooth 8'
+     ]
+   },
+   stem: 'Under conventional XX/XY transmission, what is the chance he passes the X^D variant to each daughter and each son (daughters first, then sons)?',
+   choices: [
+     '0% and 50%',
+     '50% and 0%',
+     '50% and 50%',
+     '100% and 0%'
+   ],
+   answer: 3,
+   fixed: true,
+   ex: 'A father passes his sole X chromosome to every daughter and his Y chromosome to every son. With genotype X^D Y and an unaffected partner (X^d X^d), every daughter receives X^D (100%) and every son receives Y from him (0%). The tempting wrong answer is 50% and 0%, mistakenly halving transmission from a male who has only one X chromosome.',
+   why: [
+     "Reverses the pattern and assigns 50% to sons, who receive the father's Y chromosome rather than his X.",
+     'A father transmits his only X chromosome to all daughters (100%), not half of them.',
+     "A 50% rate applies to a heterozygous mother's transmission, not an affected father's single X chromosome.",
+     'Correct. An affected father passes his X^D chromosome to 100% of daughters and his Y chromosome to 0% transmission of X^D to sons.'
+   ],
+   cue: 'Father with X-linked dominant trait: 100% of daughters, 0% of sons.',
+   refs: [
+     'GEN-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK4',
+   cog: 2,
+   diff: 1,
+   concept: 'x-linked-transmission',
+   sec: 'physio-inheritance',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-physio-0151',
+   lec: 'physio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 29 years old',
+     cc: '"Now I can tell exactly which tooth hurts." (2 days)',
+     hx: [
+       'Deep decay in tooth 30; poorly localized ache last week',
+       'No medications; no drug allergies; nonsmoker'
+     ],
+     findings: [
+       'Sharp, well-localized pain to palpation and biting on tooth 30',
+       'Adjacent teeth nontender'
+     ]
+   },
+   stem: 'Which mechanism best explains why the pain shifted from poorly localized to precisely located at tooth 30?',
+   choices: [
+     'Inflammation reached proprioceptive fibers in the periodontal ligament',
+     'Pulpal proprioceptive fibers became sensitized by deeper caries',
+     'Transseptal fibers transmitted pain impulses from tooth 31',
+     "Sharpey's fibers transformed into sensory pain receptors"
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Dental pulp contains pain fibers but lacks proprioceptive fibers, so pulpal pain is poorly localized. Once inflammation exits the apex into the surrounding periodontal ligament—which houses mechanoreceptors and proprioceptive nerve fibers—pain to palpation and biting becomes well localized. The tempting wrong answer attributes localization to pulpal proprioceptors, which the pulp lacks.',
+   why: [
+     'Correct. The periodontal ligament contains proprioceptive fibers that enable precise localization once periapical tissue becomes inflamed.',
+     'Dental pulp has pain fibers but lacks proprioceptive fibers.',
+     'Transseptal fibers are collagen bundles connecting adjacent teeth across the crest, not the source of periapical localization.',
+     "Sharpey's fibers are mineralized terminal ends of collagen bundles embedded in cementum and alveolar bone, not sensory receptors."
+   ],
+   cue: 'Pulp = pain only (hard to localize). PDL = proprioceptors (pinpoints the tooth).',
+   refs: [
+     'PDL-6',
+     'PDL-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC9',
+   fk: 'FK1',
+   cog: 2,
+   diff: 1,
+   concept: 'ligament-load',
+   sec: 'physio-collagen',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
 ];
 
 const cases = [
