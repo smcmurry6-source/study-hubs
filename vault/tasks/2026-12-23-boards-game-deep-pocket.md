@@ -110,6 +110,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] The finale has Linwood call the cat Floss, which pays off the crates' "not the cat" (DP-18)
 - [x] **Sam reads the ending's script**, [FINALE.md](../../docs/boards/game/FINALE.md), and answers its six questions: yes to all six, 2026-12-26. Its five briefs, DP-18a to DP-18e, are in BUILD.md
 - [ ] Sam says go for DP-18a (or DP-18e, which can go first)
+- [ ] Before the ending is built: the acts open one after another (BUG-216), and a slow second tap on Collect (BUG-215), both in [the bug log](../release/bug-log.md)
 - [ ] British phrases in the finished game's lines ("rang", "the post", "go round", "the maths"...) put into American English: `src/boards/pocket/data/` and the films. The ending's script has none
 - [ ] Small scenes for each season after the ending ([WORLD.md](../../docs/boards/game/WORLD.md), "After"): not in the script
 - [ ] The secondhand chair's tape and the buckets in the corners (OPENING.md) aren't drawn: with DP-20's look at everything
