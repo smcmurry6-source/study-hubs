@@ -18,7 +18,7 @@
 const fs = require('node:fs'), path = require('node:path'), { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const root = path.resolve(__dirname, '../..'), src = path.join(root, 'src/boards/pocket/'), guard = require(path.join(root, 'tools/ci/no-leaks.js'));
 for (const f of fs.readdirSync(src + 'regions')) if (/^[a-z]+\.js$/.test(f)) require(src + 'regions/' + f);
-const N = require(src + 'rules/night.js'), tonight = require(src + 'rules/tonight.js'), queue = require(src + 'learn/queue.js'), GERM = require(src + 'data/germs.js'), { LESSONS } = require(src + 'data/lessons.js'), { scenes } = require(src + 'data/scenes.js'), ROOMS = require(src + 'data/rooms.js'), { REGIONS } = require(src + 'data/regions.js');
+const N = require(src + 'rules/night.js'), tonight = require(src + 'rules/tonight.js'), queue = require(src + 'learn/queue.js'), GERM = require(src + 'data/germs.js'), { LESSONS } = require(src + 'data/lessons.js'), { scenes } = require(src + 'data/scenes.js'), ROOMS = require(src + 'data/rooms.js'), { REGIONS, ACTS } = require(src + 'data/regions.js');
 const calm = process.argv.includes('--still'), args = process.argv.slice(2).filter(a => a !== '--still'), flag = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; }, sizes = flag('--size', 'phone').split(','), region = flag('--region', 'gumwood'), sharp = +flag('--scale', 1), few = flag('--jobs', ''), moments = +flag('--moments', 1), beats = flag('--beats', ''), only = (flag('--only', '') || 'winter,spring,summer,fall').split(','), out = args.shift(), what = args;
 const SIZE = { phone: [390, 844], small: [320, 568], side: [844, 390], laptop: [1366, 768], scene: [560, 460] };
 if (!out || !what.length) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(0, 16).join('\n')); process.exit(1); } fs.mkdirSync(out, { recursive: true });
@@ -35,7 +35,7 @@ function at(kind, story = 0, scene, more = {}) {
   throw new Error(`no ${kind} ${scene || ''}`);
 }
 const go = async p => { await p.click('#dp-tonight'); if (await p.$('#dp-at-' + region)) await p.click('#dp-at-' + region); await p.click('#dp-down'); };      // the region asked for, when there's more than one to choose
-const phase = (p, ...w) => p.waitForFunction(w => w.includes(window.game.phase), w), met = Object.fromEntries(Object.keys(GERM.GERMS).map(id => ['met:' + id, 1])), tale = n => ({ ['story:' + region]: n, ['flowers:' + region]: n * 3, ...(region === 'gumwood' ? {} : { 'story:gumwood': 3, ...Object.fromEntries([1, 2, 3].flatMap(k => ['before', 'after'].map(w => [`told:gumwood:${k}:${w}`, 1]))) }) });
+const phase = (p, ...w) => p.waitForFunction(w => w.includes(window.game.phase), w), met = Object.fromEntries(Object.keys(GERM.GERMS).map(id => ['met:' + id, 1])), tale = n => ({ ['story:' + region]: n, ['flowers:' + region]: n * 3, ...Object.fromEntries(ACTS.slice(0, ACTS.findIndex(a => a.includes(region))).flat().flatMap(r => [[`story:${r}`, 3], ...[1, 2, 3].flatMap(k => ['before', 'after'].map(w => [`told:${r}:${k}:${w}`, 1]))])) });
 const done = n => Object.fromEntries([1, 2, 3].filter(k => k <= n).flatMap(k => ['before', 'after'].map(w => [`told:${region}:${k}:${w}`, 1])));
 const DAYS = { winter: ['2026-12-03', '2027-01-20'], spring: ['2027-03-22', '2027-04-22'], summer: ['2027-06-03', '2027-07-15'], fall: ['2026-09-25', '2026-10-28'] }, HOURS = { morning: 9.5, evening: { winter: 16.4, spring: 18.7, summer: 19.3, fall: 17.6 }, night: 22 };
 /* one page for each season, and the clock is moved in it */

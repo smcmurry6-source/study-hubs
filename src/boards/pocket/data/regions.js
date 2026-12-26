@@ -12,9 +12,13 @@ const REGIONS = [
   { id: 'fair', name: 'The Night Fair', units: ['peds', 'prof', 'pubh'] },
 ];
 const unitsOf = id => { const r = REGIONS.find(r => r.id === id); return r ? r.units : []; };
+/* what opens after what (docs/boards/game/WORLD.md): the regions of an act in any order, and the next act once they're all well. The Red Line comes before The Night Fair, whose film has the last word in it.
+   far(region): how many nights of its story are won. Whatever has been begun stays open, for a save from when Gumwood opened everything */
+const ACTS = [['gumwood'], ['enamel', 'canals'], ['bridgeworks', 'papilla', 'echo'], ['redline'], ['fair']];
+const opened = far => { const now = ACTS.findIndex(a => a.some(r => far(r) < 3)); return ACTS.flatMap((a, i) => a.filter(r => now < 0 || i <= now || far(r) > 0)); };
 /* the units no region has yet, and the ones two regions claim */
 function gaps(units) {
   const n = {}; REGIONS.forEach(r => r.units.forEach(u => { n[u] = (n[u] || 0) + 1; }));
   return { homeless: units.filter(u => !n[u]), twice: Object.keys(n).filter(u => n[u] > 1) };
 }
-module.exports = { REGIONS, unitsOf, gaps };
+module.exports = { REGIONS, ACTS, opened, unitsOf, gaps };

@@ -3248,11 +3248,13 @@ const REGIONS = [
 { id: 'fair', name: 'The Night Fair', units: ['peds', 'prof', 'pubh'] },
 ];
 const unitsOf = id => { const r = REGIONS.find(r => r.id === id); return r ? r.units : []; };
+const ACTS = [['gumwood'], ['enamel', 'canals'], ['bridgeworks', 'papilla', 'echo'], ['redline'], ['fair']];
+const opened = far => { const now = ACTS.findIndex(a => a.some(r => far(r) < 3)); return ACTS.flatMap((a, i) => a.filter(r => now < 0 || i <= now || far(r) > 0)); };
 function gaps(units) {
 const n = {}; REGIONS.forEach(r => r.units.forEach(u => { n[u] = (n[u] || 0) + 1; }));
 return { homeless: units.filter(u => !n[u]), twice: Object.keys(n).filter(u => n[u] > 1) };
 }
-module.exports = { REGIONS, unitsOf, gaps };
+module.exports = { REGIONS, ACTS, opened, unitsOf, gaps };
 });
 def("main.js", function(module, require){
 'use strict';
@@ -3260,7 +3262,7 @@ const world = require("world/index.js"), player = require("sound/player.js"), op
 const days = require("day.js"), casesOf = require("learn/cases.js"), sheet = require("ui/question.js"), hands = require("ui/hand.js"), screens = require("ui/screens.js"), notes = require("learn/notes.js"), { day: byDay } = require("data/day-rooms.js"), NIGHT = require("data/night-rooms.js"), chatting = require("chat.js"), talking = require("rules/talk.js"), placed = require("rules/place.js"), { person } = require("data/people.js"), STAFF = require("data/staff.js"), looking = require("ui/around.js"), placing = require("ui/things.js"), { icon, apple } = require("ui/kit.js");
 const rules = require("rules/fight.js"), memory = require("rules/memory.js"), nights = require("rules/night.js"), queue = require("learn/queue.js"), bankOf = require("learn/bank.js"), saves = require("save.js"), tonight = require("rules/tonight.js"), server = require("server.js");
 const { heard, tint } = require("data/seasons.js");
-const { DEF } = require("data/instruments.js"), { LESSONS, taught, FOUND } = require("data/lessons.js"), GERM = require("data/germs.js"), MOODS = require("data/moods.js"), ROOMS = require("data/rooms.js"), THINGS = require("data/things.js"), CHARMS = require("data/charms.js"), KITS = require("data/kits.js"), { REGIONS, unitsOf, gaps } = require("data/regions.js"), { scene: sceneOf } = require("data/scenes.js"), PATIENTS = require("data/patients.js"), PLACES = require("world/places.js");
+const { DEF } = require("data/instruments.js"), { LESSONS, taught, FOUND } = require("data/lessons.js"), GERM = require("data/germs.js"), MOODS = require("data/moods.js"), ROOMS = require("data/rooms.js"), THINGS = require("data/things.js"), CHARMS = require("data/charms.js"), KITS = require("data/kits.js"), { REGIONS, opened, unitsOf, gaps } = require("data/regions.js"), { scene: sceneOf } = require("data/scenes.js"), PATIENTS = require("data/patients.js"), PLACES = require("world/places.js");
 const ID = 'deep-pocket', QUIET = ['path', 'pick', 'charm', 'camp', 'peddler', 'encounter'];
 module.exports = function open(root, engine, url) {
 const page = openPage(root, new URL(url('icons.webp'), document.baseURI).href), $ = page.$, tried = id => (engine.state.seen || {})[id], last = id => { const a = tried(id); return a ? !!a.last : null; };
@@ -3268,7 +3270,7 @@ const save = saves.open(localStorage), sync = saves.sync(save, { ...server, onTa
 const hears = () => save.asked && save.sound;
 const outside = () => W && W.sky ? { ...heard(W.sky), color: tint(W.sky) } : {};
 let R = 'gumwood', picked = null; const TALE = () => 'story:' + R, FLOWERS = () => 'flowers:' + R, TURN = () => 'heard:' + R, who1 = () => PATIENTS[R], NAME = () => REGIONS.find(r => r.id === R).name, told = (k, when, r = R) => `told:${r}:${k}:${when}`, far = r => save.far('story:' + r);
-const places = () => Object.keys(PATIENTS).filter(r => r === 'gumwood' || far('gumwood') > 2);
+const places = () => opened(far);
 function where() { const l = places(), left = ((save.tonight || {}).night || {}).region; R = Object.hasOwn(PATIENTS, left || '') ? left : l.includes(picked) ? picked : l.find(r => far(r) % 3) || l.find(r => !far(r)) || l[save.fights % l.length]; }
 const script = async (r = R) => { if (!PLACES[r]) await engine.loadScript(url(r + '.js')); }, fetched = async (r = R) => { await script(r); await W.region(r); };
 const tune = () => who1().tune || R, below = () => { sound.grown(save.far(TALE())); sound.air(tune()); sound.song(tune(), save.far(TURN())); };
