@@ -1,28 +1,28 @@
 # The story whole: the script for DP-18
 
-Written 2026-12-25 for Sam to read. **▲ Nothing here is built, and nothing gets built until Sam has read it.** It gives the whole ending away.
+Written 2026-12-25, and settled with Sam on 2026-12-26. **Nothing here is built yet: a brief starts when Sam says go.** It gives the whole ending away.
 
 [WORLD.md](WORLD.md), [LORE.md](LORE.md) and [OUTLINE.md](OUTLINE.md) say what the ending has to do. This is every word of it: five films, the last night, twelve talks, 70 friendship scenes,
-38 new things people bring up, and what's on the walls afterward. In a film Timmy is "Timmy". In a talk, as in the rest of the game, the dentist is "You", and lines in italics are told by nobody.
+39 new things people bring up, and what's on the walls afterward. In a film Timmy is "Timmy". In a talk, as in the rest of the game, the dentist is "You", and lines in italics are told by nobody.
 
 **If you only read one part, read "The finale".** It's about ten minutes. Then read film 5, which is the end of the story.
 
-## Questions for Sam
+## What Sam decided
 
-Each is marked ▲ where it comes up. The script is written as if the answer were yes.
+Sam read it, had Gemini read it too, and on 2026-12-26 said yes to all six questions and to the changes picked from Gemini's notes. They're in the text below.
 
-1. **▲ Is the second clock at Gus's Sweet's?** DP-13 asked this script to say whose it is. The proposal: Linwood bought it so that Sweet would know when he was coming. It ran slow, so he left it by Gus's elbow, the day before everything went wrong. ("The other clock".)
-2. **▲ Linwood takes Maggie's letter and shuts the door.** The outline has Timmy carry it up the stairs. Here Linwood takes it at the front door, reads it alone in his attic with us looking on, and crosses the street by himself the next evening to ask for an appointment. It means that he's the one who asks for help. Is that all right?
-3. **▲ Can the last night be impossible to lose?** The dust covers things up and never hurts anybody, so it's long and quiet, and it ends when it's done.
-4. **▲ Do we meet Maggie?** Only once, by her oven, with two short lines. The other way is to hear about her and never see her.
-5. **▲ One of Linwood's teeth can't be saved.** It's the honest version of eleven years, and it gives the tooth fairy her last joke. Is it too sad, or right?
-6. **▲ Is the last thing in the story a note that says "Back tomorrow. T."?** Linwood's last note said "I can't come tomorrow". Film 5 comes five days after the clock starts, once the first five talks have played, so that the note really is the end. The five talks after it are small ones.
+1. **The second clock at Gus's is Sweet's.** Linwood bought it so that Sweet would know when he was coming. It ran slow, so he left it by Gus's elbow, the day before everything went wrong. ("The other clock".)
+2. **Linwood takes Maggie's letter and shuts the door.** He reads it alone in his attic with us looking on, and crosses the street by himself the next evening to ask for an appointment. He's the one who asks for help.
+3. **The last night can't be lost.** The dust covers things up and never hurts anybody. Only a right answer clears it, so it's long and quiet, and it ends when it's done.
+4. **We meet Maggie once,** by her oven, with two short lines.
+5. **One of Linwood's teeth can't be saved.** It comes out the day after film 4, once he's had his supper at Maggie's.
+6. **The last thing in the story is the note that says "Back tomorrow. T."** Linwood's last note said "I can't come tomorrow". Film 5 comes six days after the clock starts, once the first six talks have played. The four talks after it are small ones.
 
 ## What there was, and what's new
 
 | | Before | New here | In all |
 |---|---|---|---|
-| Things people bring up later (callbacks) | 191 | 38 | **229** (the plan asked for 200) |
+| Things people bring up later (callbacks) | 191 | 39 | **230** (the plan asked for 200) |
 | Of those, about something more than a week old | 35 | 31 | **66** (the plan asked for 60) |
 | Friendship scenes | 0 | 70 | **70** |
 | Films of the finale and after | 0 | 5 | **5** |
@@ -42,16 +42,16 @@ It starts when all eight regions' stories are finished, in whatever order that w
 |---|---|---|
 | The day after the last region's film | Everybody looks across the street, and nobody says a name. Pip asks what you do **if your lamp goes out** | a line each |
 | That evening | Film 1, **Across the street** | 58 s |
-| The next day | **Somebody on the mat** | 26 s |
+| The next day | **Somebody on the mat** | 27 s |
 | That night | A usual night, anywhere. The attic's light is on all through it | |
-| The next evening | Film 2, **The mail**, then **In the chair** | 44 s and 27 s |
+| The next evening | Film 2, **The mail**, then **In the chair** | 47 s and 27 s |
 | That night | **The last night**, and film 3, **The way home** | a usual night's length, and 51 s |
 | The next day | Film 4, **Ten past four** | 45 s |
-| The five days after | **Polite**, **Under the pillow**, **Soup**, **The other clock**, **Lamps**, one a day | under 45 s each |
-| That fifth night | Film 5, **Every window**: the end of the story | 48 s |
-| Every few days after that | Five more small talks, and the fifth scene with each friend | under 45 s each |
+| The six days after | **Polite**, **Under the pillow**, **Soup**, **The other clock**, **The doorsteps**, **Lamps**, one a day | under 45 s each |
+| That sixth night, in Gumwood | Film 5, **Every window**: the end of the story | 46 s |
+| Every few days after that | Four more small talks, and the fifth scene with each friend | under 45 s each |
 
-Film 2 and the talk after it come to about 71 seconds between questions, which is more than the plan's 45. There's a button to press between them, and all of it can be skipped.
+Film 2 and the talk after it come to about 74 seconds between questions, which is more than the plan's 45. There's a button to press between them, and all of it can be skipped.
 
 ## The finale
 
@@ -60,13 +60,13 @@ Film 2 and the talk after it come to about 71 seconds between questions, which i
 One line each, by day, for whoever's in. Nobody says who lives there.
 
 - **Marlo:** There’s one window I never logged, because it’s none of my business. I logged it last night. It’s lit.
-- **Dot:** My mother had me set two places at the oven today. She says it’s habit. It’s the first I’ve seen of it.
+- **Dot:** My mother stopped kneading this morning, and looked out of the window. She never stops.
 - **Captain Juno:** Nobody for the mainland this morning. So I looked at the houses. One of them looked back.
 - **Gus:** Somebody ought to go and knock. I’m not saying where. I’m only looking out of the window.
 - **Fern:** The light was on all night, across the street. I waved with both arms. You’d do it better. You’ve got a lamp.
-- **Quill:** Nobody rang last night. Somebody always rings, and says nothing. I read to the dial tone.
+- **Quill:** Nobody called last night. Somebody always calls, and says nothing. I read to the dial tone.
 - **Nell:** I had somebody small on the last train, one way. It asked me what street you’re on.
-- **Pip:** So if S. is Sweet, who’s A.L.? Everyone looked out of the window. ALL of them.
+- **Pip:** I asked who A.L. is, and everybody looked out of the window. Even Gus.
 - **Rosa:** I’ve dusted that drawer twice today. Ask me this evening.
 
 ### Film 1: Across the street
@@ -76,7 +76,7 @@ The evening after everybody looked across the street. 16 beats, 76 words, 58 sec
 1. *The practice, evening. Timmy has his headlamp on, ready to go down. The window by the desk is open a crack, as it is every evening. For once Mason hasn’t gone out of it. Mason is sitting under it, looking at Timmy.*
 2. *Rosa has her coat on, and her bag is open.*<br>**Timmy:** Two bowls, Rosa.
 3. *She doesn’t look up from the lids.*<br>**Rosa:** One’s mine. The other goes across the street. It has for eleven years.
-4. *She takes the envelope out from somewhere warm.*<br>**Rosa:** I could have left it with the soup. What if he’d left it there?
+4. *She takes the envelope from inside her coat.*<br>**Rosa:** I never put it in with the soup. What if he’d sent it back?
 5. *She puts it in his mitten.*<br>**Rosa:** It isn’t ours to open. We can carry it, though.
 6. *The street. Mason crosses it, tail straight up, without looking either way. Timmy follows with the envelope. The house opposite is dark but for one window at the very top.*
 7. *On the front step there’s a bowl, upside down, clean. She puts the full one where it was.*<br>**Rosa:** He washes the bowl. I’ve always counted that as talking.
@@ -94,34 +94,35 @@ The evening after everybody looked across the street. 16 beats, 76 words, 58 sec
 
 The day between “Across the street” and “The mail”.
 
-- **Rosa:** There’s somebody here for you. Mind where you step.
+- **Rosa:** There’s somebody here for you. Watch where you step.
 - *It’s Sweet, on the mat, with a suitcase. The suitcase is a matchbox.*
 - **Sweet:** The train stopped, so I got on. Is that his light?
 - **You:** That’s his. I could take you over.
 - **Sweet:** He said he couldn’t come. I’ll wait till he can.
-- *Timmy moves the desk lamp over by the window. Sweet sits under it all evening, and watches.*
+- *Timmy moves the desk lamp over by the window. Sweet sits under it all evening on the matchbox, and watches.*
 
 ### Film 2: The mail
 
-The evening after that, once a usual night has been played in between. 11 beats, 79 words, 44 seconds.
+The evening after that, once a usual night has been played in between. 12 beats, 79 words, 47 seconds.
 
-1. *An attic, late, lit by one lamp. A small old radio, and a telephone. An armchair, and beside it a chair the size of an eggcup, which nobody has ever sat in, and which has been dusted. The envelope is on his knee, still shut. Mason is on the envelope.*<br>**Quill, on the radio:** It’s gone three. If you’re awake, so am I.
+1. *An attic, late, lit by one lamp. A small old radio, and a telephone. An armchair, and beside it a very small chair, empty. The envelope is on his knee, still shut. Mason is on the envelope.*<br>**Quill, on the radio:** It’s gone three. If you’re awake, so am I.
 2. *He’s telling the cat. Out of the window, across the street, is the practice, and the slot in its front door.*<br>**Dr. Linwood:** Every letter went in at that door. I thought I knew what they said.
 3. *The letter fills the picture. It’s in a round, floury hand, and it’s dated that spring.*<br>**Maggie:** I’m fine, Abe. I was never angry.
 4. **Maggie:** It was one tooth. You looked after all the others.
 5. **Maggie:** Come and see me. I kept your seat, by the oven.
 6. **Maggie:** You’ll be thin by now. Eat something.
 7. *He turns it over. There’s nothing on the back. He turns it over again, and starts from the top.*
-8. *The next evening. Dr. Linwood is on his own front step in a coat and a tie, with his laces done up wrong. It’s a narrow street. It takes him a while. Every curtain on it moves, and nobody comes out.*
+8. *The next evening. Dr. Linwood is on his own front step in a tie, and a coat buttoned up wrong. It’s a narrow street. It takes him a while. Every curtain on it moves, and nobody comes out.*
 9. *He reaches for the practice’s front door, and the handle comes off in his hand.*<br>**Dr. Linwood:** It always did that.
-10. *The front desk. He’s holding the door handle in one hand and his hat in the other.*<br>**Dr. Linwood:** I’d like to make an appointment.
-11. *She turns the new book around so he can see. His name is in it, in pencil, on every page since the day Timmy opened.*<br>**Rosa:** You’re down for tonight. I’ve put you down for every night.
+10. *The front desk. A matchbox is standing open on it, under the lamp. The door swings in, and the matchbox slides shut, from the inside.*
+11. *He’s holding the door handle in one hand and his hat in the other.*<br>**Dr. Linwood:** I’d like to make an appointment.
+12. *She turns the new book around so he can see. His name is in it, in pencil, on every page since the day Timmy opened.*<br>**Rosa:** You’re down for tonight. I’ve put you down for every night.
 
 ### In the chair
 
 Right before the night. Its face is Dr. Linwood’s, and he has the eight faces every teller has.
 
-- **Dr. Linwood:** I’ve never sat in it this way round. That light’s very bright. I must apologize to a lot of people.
+- **Dr. Linwood:** I’ve never sat in it this way around. That light’s very bright. I must apologize to a lot of people.
 - **Dr. Linwood:** Maggie had a sore tooth. I told her it could wait. It couldn’t. I haven’t held a mirror since.
 - **You:** I missed a canal this year. It was hiding. I went back the next night, and it was still there.
 - **Dr. Linwood:** You went back.
@@ -134,21 +135,21 @@ Right before the night. Its face is Dr. Linwood’s, and he has the eight faces 
 
 On tonight's sheet: **Dr. Abe Linwood. Last seen: eleven years ago. He knows.** Sweet is in the bag.
 
-- **▲ There's no boss, and it can't be lost** (question 3). What you're up against is **The Dust**. What it does, on its bubble, is "Settles." Each turn it covers one instrument in your hand, and a right answer blows it off again. It has no attack.
+- **There's no boss, and it can't be lost.** What you're up against is **The Dust**. What it does, on its bubble, is "Settles." Each turn it covers one instrument in your hand, and a right answer blows it off again. It has no attack.
 - **One long fight of eight layers,** each a region in miniature, gray until its layer is cleared and then in color again. There's no fork, no peddler and no stranger. It should come to about as many questions as a usual night; the simulator can set the numbers.
-- **Every friend helps for one turn.** The town is standing around the chair, so their voices come from a long way up. Somebody you once fought down here comes too, as themselves.
+- **Every friend helps for one turn.** The town is out in the waiting room. Rosa lets them in one at a time, once he's nodded, so each voice comes from a long way up. Somebody you once fought down here comes too, as themselves.
 - The germs who made friends with you all help at the camp, and tonight's helper still does its own small thing.
 
 | | What you see | Who helps from above | What it does (a proposal) | Who turns up below |
 |---|---|---|---|---|
-| 1 | **Gumwood.** A lane of trees no taller than matches, gray all over. In the middle is a lantern, unlit. | **Marlo:** “Nine seconds dark, one bright. I’ll do it the other way round tonight.” | The light holds: every covered instrument in your hand is uncovered. | **Old Calculus.** “I know about sitting still. You have to be moved. Scoot over.” |
+| 1 | **Gumwood.** A lane of trees no taller than matches, gray all over. In the middle is a lantern, unlit. | **Marlo:** “Nine seconds dark, one bright. I’ll do it the other way around tonight.” | The light holds: every covered instrument in your hand is uncovered. | **Old Calculus.** “Eleven years? That’s nothing. Move over. I’ll do this side.” |
 | 2 | **Enamel Heights.** White cliffs, knee high. The dust has drifted like snow, and it isn’t snow. | **Dot:** “I’ve blown flour off worse than this. Stand back.” | Blows: clears a third of the layer at once. | **White Spot.** “Don’t hit it. Give it something back. It worked on me.” |
 | 3 | **The Canals.** A dry canal, and a gondola the size of a bean, tied up neatly. | **Juno:** “There’s always a fourth one. Left a bit. Left. There.” | Shows the next two instruments you’ll draw, and you pick one now. | **The Old Lodger.** “I don’t live here. I’m only holding the door.” |
 | 4 | **Bridgeworks.** A small wharf with one plank gone. There’s a crown on it, just the right size for nobody. | **Gus:** “Hold it still a while. Keep it company. It’s mostly that.” | Nothing gets covered this turn or next. | **Bruxa.** Doesn’t wake up. She turns over in her sleep, and a whole drift slides off. |
 | 5 | **Papilla Meadows.** A gray meadow with one tall mushroom. It has its mouth open, waiting for a note. | **Fern:** “Don’t pull. It’ll let go when it’s ready.” | Set instruments work twice this turn. | **Old Shaggy.** Lies down in it and rolls, very happily. He’ll want another bath. |
-| 6 | **Echo Caverns.** A cave about as big as a cupboard. Say hello, and nothing says it back. | **Quill:** “I won’t say how it ends. I honestly don’t know.” | The next right answer counts twice. | **Old Wisdom.** “Is it a riddle? No? Pity. I’ll push, then.” |
+| 6 | **Echo Caverns.** A cave about as big as a closet. Say hello, and nothing says it back. | **Quill:** “I won’t say how it ends. I honestly don’t know.” | The next right answer counts twice. | **Old Wisdom.** “Is it a riddle? No? Pity. I’ll push, then.” |
 | 7 | **The Red Line.** A platform as long as a ruler. The timetable’s blank. | **Nell:** “It’s a request stop. Somebody’s requesting. Go on.” | One more energy, this turn and next. | **The Storm.** “I do four miles an hour now. Hop on, if you like.” |
-| 8 | **The Night Fair.** One string of bulbs, all out, over a bench with two seats. | **Pip:** “You can do it! I’ve SEEN you do it! I was the TOOTH!” | Everybody helps at once: each friend from above, a little. | **Sweet.** “I’ll do this one. It’s ours.” |
+| 8 | **The Night Fair.** A very small tent, one string of bulbs, all out, and a bench with two seats. It’s the first fair, from long before the big one. | **Pip:** “You can do it! I’ve SEEN you do it! I was the TOOTH!” | Everybody helps at once: each friend from above, a little. | **Sweet.** “I’ll do this one. It’s ours.” |
 
 What’s said on the way, one line at a time, over their heads:
 
@@ -180,16 +181,16 @@ As soon as the last of the dust is gone. 16 beats, 58 words, 51 seconds.
 2. *Two small eyes.*<br>**Sweet:** It’s all right. This is when he hums.
 3. *Nothing. It’s very quiet. Something drips.*
 4. *The two eyes look down.*<br>**Sweet:** It used to be.
-5. *The practice, late. He’s in the chair with gauze in his cheek. The doorway behind him is full of people being quiet: Marlo, Dot, Juno, Gus, Fern, Quill, Nell, and Pip in pajamas.*<br>**Dr. Linwood:** How long have they been down there?
+5. *The practice, late. He’s in the chair, in a paper bib. The door to the waiting room is open a crack. They’re all out there behind magazines, not reading: Marlo, Dot, Juno, Gus, Fern, Quill, Nell, and Pip in pajamas.*<br>**Dr. Linwood:** How long have they been down there?
 6. **Rosa:** A good while.
 7. *He looks at the ceiling. Then he shuts his eyes.*<br>**Dr. Linwood:** It’ll be dark by now.
-8. *He hums. Five notes, the right way round, not very well, around a piece of gauze. One piano, a long way off, plays them with him.*
+8. *He hums. Five notes, the right way around, not very well, flat on his back. One piano, a long way off, plays them with him.*
 9. *Down below, somebody very small is already running. It doesn’t need a lamp. It has Timmy by the mitten.*
 10. *Timmy, his usual size again, holds out one mitten. Sweet is standing in it.*<br>**Dr. Linwood:** You haven’t grown a bit.
 11. **Sweet:** I had stilts.
 12. **Sweet:** You said you couldn’t come tomorrow.
 13. **Dr. Linwood:** No.
-14. *Nobody in the doorway moves.*<br>**Sweet:** What about the day after?
+14. *Out in the waiting room, nobody turns a page.*<br>**Sweet:** What about the day after?
 15. *He puts one finger down on the edge of the mitten, the way you would for a bird.*<br>**Dr. Linwood:** I should have come the day after.
 16. *Sweet takes hold of the finger with both hands, and doesn’t let go of it.*<br>**Sweet:** I kept your seat.
 
@@ -203,7 +204,7 @@ The next day, the first time you’re at the practice. 14 beats, 55 words, 45 se
 4. *Gus comes down the ladder, one step at a time.*<br>**Dr. Linwood:** I stopped it. The day I locked the door.
 5. **Gus:** I said sorry to it.
 6. **Dr. Linwood:** That should have been me.
-7. *He opens the glass, reaches in behind, and unhooks a very small loop of thread.*<br>**Gus:** I thought that was part of it.
+7. *He opens the glass, reaches in behind, and pulls out a wooden peg.*<br>**Gus:** I thought that was part of it.
 8. *He puts one finger on the pendulum, and lets it go. It ticks. Everybody listens to it, all of them, as if it were a very good song.*
 9. *The bakery, just before closing. An old woman with flour to the elbows has her back to the door. By the oven there are two chairs. One has a cushion on it, and nobody has sat on that cushion for eleven years.*
 10. *The bell over the door is still going.*<br>**Dr. Linwood:** I’m late, Maggie.
@@ -214,7 +215,7 @@ The next day, the first time you’re at the practice. 14 beats, 55 words, 45 se
 
 ## After
 
-Five talks, one a day, and then the film that ends the story. The game goes on after it, with Depths, moods, visits, and something small every few days.
+Six talks, one a day, and then the film that ends the story. The game goes on after it, with Depths, moods, visits, and something small every few days.
 
 ### Polite
 
@@ -231,8 +232,8 @@ Day 1, once “Ten past four” has played.
 
 Day 2.
 
-- **You:** I couldn’t save all of them. One had to come out.
-- **Dr. Linwood:** I know. I’d have taken that one out as well.
+- **You:** I’m sorry about yesterday’s. I couldn’t save that one.
+- **Dr. Linwood:** I know. I’d have taken it out as well.
 - **Dr. Linwood:** I put it under my pillow, for a joke. I’m seventy-five.
 - *There was a coin this morning. The note with it says, “Break’s over. First one back. No charge for the wait.”*
 - **Dr. Linwood:** What’s next, for the rest of them?
@@ -251,7 +252,7 @@ Day 3.
 
 ### The other clock
 
-Day 4. ▲ Whose clock it is: question 1.
+Day 4.
 
 - **Gus:** Nobody came back for this. I’ve kept it wound. It runs slow.
 - **Dr. Linwood:** It’s Sweet’s. I bought it so that Sweet would know when I was coming.
@@ -260,9 +261,20 @@ Day 4. ▲ Whose clock it is: question 1.
 - **Sweet:** It’s still going.
 - **Gus:** Well. Somebody might have come.
 
-### Lamps
+### The doorsteps
 
 Day 5.
+
+- **Sweet:** I thought that if every mouth was sweet, nobody would ever have to leave home.
+- **You:** It hurt a lot of people.
+- **Sweet:** I know. I’ve got a broom.
+- **Pip:** I’m holding the bag. We’ve done nine doorsteps. I’ve only eaten none.
+- **Sweet:** I say sorry at every one. The lady at the bakery said sorry back. I don’t know what for.
+- **You:** Which street’s next?
+
+### Lamps
+
+Day 6.
 
 - *There’s a list up at the bakery. LAMPS, it says. It has every day of the week on it, and somebody’s name by each.*
 - **Dot:** Somebody ought to be up, when you’re down there. It isn’t a fuss. It’s a schedule.
@@ -273,17 +285,17 @@ Day 5.
 
 ### Film 5: Every window
 
-The night after “Lamps”, as you go down, whoever the patient is. It’s the end of the story. 11 beats, 50 words, 48 seconds.
+The night after “Lamps”, as you go down. That night’s path is always Gumwood. It’s the end of the story. 11 beats, 44 words, 46 seconds.
 
 1. *The headlamp on its hook. Timmy takes it down, and turns it over. A.L., in the band. And beside it, very new and rather wobbly, a tiny S. and a T.*
 2. *Sweet is on the desk, holding a pin behind its back.*<br>**Sweet:** It was like that when I got here.
-3. *He’s in the doorway of the back room, with his glasses on his head, looking for his glasses.*<br>**Dr. Linwood:** There was always room for one more.
+3. *He’s in the doorway of the back room, with his glasses on his head, looking for his glasses.*<br>**Dr. Linwood:** Mine was crooked, too.
 4. *She isn’t putting her coat on.*<br>**Rosa:** Off you go, Doctor. We’ll leave a light on.
 5. *The street from the very first evening. The same street, the same tune. The windows light, one after another, all the way down to the water: the bakery, the clock shop, the glasshouse, the ferry, the attic with its curtains open.*
 6. *The top of the lighthouse. He’s writing it down.*<br>**Marlo:** “Weather, clear. One small light, going down. Keeper, waiting up.”
 7. *The lighthouse blinks. Five times, in time with the tune.*
 8. *Gumwood. The lantern nobody lights. Sweet is on a stool beside it, tying the ribbon again. The wick is new.*<br>**Sweet:** I left it dark, so he’d notice.
-9. *He holds out a match.*<br>**Timmy:** We could light it. Somebody else might be looking.
+9. *He holds out a match.*<br>**Timmy:** He noticed. Want to light it?
 10. *It lights. All along the lane, doors open. There are a great many small people out there, and nobody is running.*
 11. *Timmy pins a small, tidy note to the post, low down, and goes on along the path. The picture stays with the note. “Back tomorrow. T.” Under it there’s a tiny S. Then the name of the game, and every window lit.*
 
@@ -294,7 +306,7 @@ A few days later. For somebody who never met the germ with the résumé, the fir
 - *There’s a very small germ at the desk, in a tie, with a very damp piece of paper.*
 - **Rosa:** It says here that you’re punctual, you like everybody, and you’ve been fired once. Out of a cannon.
 - **The germ:** I went very far.
-- **Rosa:** I want somebody to open the mail, the day it comes. And there’s eleven years of his. He says you may.
+- **Rosa:** I want somebody to open the mail, the day it comes. And there’s eleven years of his. He’ll open those. You hand them over.
 - **The germ:** I can start Monday. Is it Monday?
 - **Rosa:** It can be.
 
@@ -309,17 +321,6 @@ The next Sunday. In the Library if it’s built, on the waiting-room sofa if it 
 - **Dr. Linwood:** Then you go and knock.
 - *Sweet is on the shelf behind him, holding the chalk.*
 
-### The doorsteps
-
-A few days after Sunday.
-
-- **Sweet:** I thought that if every mouth was sweet, nobody would ever have to leave home.
-- **You:** It hurt a lot of people.
-- **Sweet:** I know. I’ve got a broom.
-- **Pip:** I’m holding the bag. We’ve done nine doorsteps. I’ve only eaten none.
-- **Sweet:** I say sorry at every one. The lady at the bakery said sorry back. I don’t know what for.
-- **You:** Which street’s next?
-
 ### The new management
 
 Once there’s a Terrarium, or on the window box if there isn’t.
@@ -327,8 +328,8 @@ Once there’s a Terrarium, or on the window box if there isn’t.
 - **Sweet:** I’m in charge of the glass house now. Fern asked me. She said please, to a plant, and I was near it.
 - *There’s a sign by the door, at three inches high. WAY IN, it says. On the back it says WAY OUT, just as big.*
 - **You:** What are the rules?
-- **Sweet:** You can stay. You can go. If you go, say when you’re back.
-- **Sweet:** That’s all of them. I tried it with more.
+- **Sweet:** Take off your boots. Leave a note if you go.
+- **Sweet:** That’s it. I had forty rules yesterday, and nobody came in.
 
 ### Your door
 
@@ -361,7 +362,6 @@ The last one.
 
 - I can see his window from here. He can see mine.
 - I’ve been to all the doorsteps. There were two hundred and six. Marlo checked. *(after “The doorsteps”)*
-- I’m not lonely today. I thought I’d say, in case you wondered.
 - There’s a trick to waiting. You have to do something with your hands.
 - He came at ten to. I had the kettle on by a quarter to. So I was early, too.
 - I had three thousand bulbs and one ladder. Now I’ve got one lamp, and it’s plenty.
@@ -375,8 +375,8 @@ The last one.
 - **Quill** to **Dr. Linwood:** “You’re my fourth listener.” “You read me nine books.” “And?” “I hung up nine times. I’d like to hear the rest.”
 - **Pip** to **Sweet:** “Can I have a turn on your stilts?” “They’re shelves now.” “Can I have a turn on your shelves?”
 - **Dr. Linwood** to **Rosa:** “Is there any soup?” “There’s a table, Abe. You can sit at it.”
-- **Fern** to **Dr. Linwood:** “You’ve a fern in that attic.” “It’s eleven years old. I talk to it.” “I know. It told mine.”
-- **Captain Juno** to **Sweet:** “I had that tune off somebody under this window.” “Which way round?” “The right way. It was a good evening.”
+- **Fern** to **Dr. Linwood:** “There’s a fern in your attic.” “It’s eleven years old. I talk to it.” “I know. It told mine.”
+- **Captain Juno** to **Sweet:** “I had that tune off somebody under this window.” “Which way around?” “The right way. It was a good evening.”
 - **Sweet** to **Marlo:** “Did you see me, up the hill?” “I put you down as ‘company.’” “Is that good?” “It’s the best page in the book.”
 
 ### Things to read, and things that have changed
@@ -410,8 +410,8 @@ Small ads. Each is the last word of something that has been running all along:
 - LOCKED BOX has been given its password by Dr. Linwood, who wrote it down eleven years ago and has only just found the drawer. LOCKED BOX isn’t telling. *(The locked box)*
 - NOTICE: it’s Wednesday. Signed, One Who Knows. NOTICE: it is NOT. Signed, The Other One. BOTH are very happy. The Editor. *(The two papillae)*
 - DENTIST OR SHARK: applications are closed. The successful candidate is seven and a half. The shark was very gracious. *(Pip’s decision)*
-- TOOTH FAIRY: back at work, all hours. Has had a lovely sit-down. *(The fairy’s break)*
-- THE MAIL behind the practice’s front door has been opened, all eleven years of it, with Dr. Linwood’s say-so. Most of it said “hope you’re all right.” *(The drift of old mail)*
+- TOOTH FAIRY: back at work, all hours. Has had a nice long sit. *(The fairy’s break)*
+- THE MAIL behind the practice’s front door has been opened, all eleven years of it, by the man it was addressed to. Most of it said “hope you’re all right.” *(The drift of old mail)*
 
 ## Every thread, and where it closes
 
@@ -420,12 +420,12 @@ Small ads. Each is the last word of something that has been running all along:
 | The unopened letter | In Rosa's drawer, somewhere warmer | Film 1 (carried), film 2 (read) |
 | Dot asking about old post | "I will let her know" | Dot's fourth and fifth scenes: she wrote the envelope. The fifth says why there's never a sore tooth in Maggie's house, too |
 | The five notes | Played forward by Pip; Sweet takes the mask off | Film 3: he hums them, and Sweet runs home. Film 5: the lighthouse blinks them. Juno's fifth scene: where she got them |
-| Gus's fifth note | His mantel clock chimes four and stops | Film 3 plays all five. *The builder: from then on, his clock chimes five* |
+| Gus's fifth note | His mantel clock chimes four and stops | Film 3 plays all five. From then on his clock chimes five, and he says so |
 | The candy wrappers | *Come and see me I kept your seat* | Film 2: Maggie's third line says the same thing. Film 3: Sweet says it. Then the pencil line on the board |
 | A.L. and S. | S. is Sweet; nobody has said who A.L. is | Film 1 ("That's my lamp"), film 4 ("I should have said so years ago"), film 5 (the T.) |
 | "I can't come tomorrow" | The last note, pinned low down | Film 3 ("What about the day after?"), "Polite", and film 5's note |
 | The stopped clock | A spoon, a magnet, a hymn, an apology, a fork, a timetable, a whistle | Film 4. He'd stopped it by hand. (And a feather) |
-| **▲** The second clock | On Gus's shelf, wound for eleven years | "The other clock" (question 1) |
+| The second clock | On Gus's shelf, wound for eleven years | "The other clock" |
 | Where Mason goes | A bell, going up the harbor road | Film 1: "There you are, Floss." It's the only time anybody says it |
 | "Not the cat" | The crates in Gumwood | The same line in film 1. The crates get a third line afterward |
 | Rosa's soup | Two bowls, one washed | Film 1, "Soup", and Rosa's fourth scene |
@@ -443,7 +443,7 @@ Small ads. Each is the last word of something that has been running all along:
 
 **What it's about** is never said out loud: asking for help, making a mistake and going on being good at your job, and opening your mail.
 
-**New lore, made up for this script.** Say if any of it is wrong for the town: Dot wrote Maggie's envelope, and thought she'd got the number wrong. Linwood is the caller on Quill's show who never speaks. Juno learned the tune under the practice's window as a girl. Nell knits Marlo's scarves, and neither of them knows until the fourth scene. Gus has a brother an hour east. Amara has found the picture with the M.
+**New lore, made up for this script:** Dot wrote Maggie's envelope, and thought she'd got the number wrong. Linwood is the caller on Quill's show who never speaks. Juno learned the tune under the practice's window as a girl. Nell knits Marlo's scarves, and neither of them knows until the fourth scene. Gus has a brother an hour east. Amara has found the picture with the M. Linwood and Sweet once had a very small fair of their own, with both their names on the poster (that's the older poster under the big one, already in the game), and Sweet's big one came after.
 
 ## Friendship: 14 people, five scenes each
 
@@ -483,8 +483,8 @@ Small ads. Each is the last word of something that has been running all along:
 
 - **Marlo:** This scarf comes off the night train. There’s one on my railing every winter. There’s never a note.
 - **You:** Somebody’s measured your neck.
-- **Marlo:** I’ve no idea. I blink at the train when it goes by. Twice, so that it knows I’m not the timer.
-- **Nell:** It’s a good scarf. I should think. From over here.
+- **Marlo:** I have no idea. I blink at the train when it goes by. Twice, so that it knows I’m not the timer.
+- **Nell:** It’s a good scarf. I’d say. From over here.
 
 **5. A second cup.** After the finale.
 
@@ -514,7 +514,7 @@ Small ads. Each is the last word of something that has been running all along:
 **3. Ten to five.** The morning after a night that ends past midnight, or a week later.
 
 - *It’s ten to five in the morning, and there’s one window lit on the harbor road.*
-- **Dot:** You as well? Come in. Mind the flour. That’s the floor.
+- **Dot:** You as well? Come in. Watch the flour. That’s the floor.
 - **Dot:** I like it now. Nobody wants anything yet. It’s only me and the dough, getting on with it.
 - **You:** I couldn’t sleep.
 - **Dot:** Then knead that. No. Like you’re sorry, but it wasn’t your fault.
@@ -582,7 +582,7 @@ Small ads. Each is the last word of something that has been running all along:
 
 - **Gus:** My brother does clocks as well. He’s over the far side of the hills. We don’t speak.
 - **You:** What happened?
-- **Gus:** I rang him up at midnight, for New Year. He said that I was an hour late.
+- **Gus:** I called him up at midnight, for New Year. He said that I was an hour late.
 - **Gus:** I said I was NOT. That was twenty-two years ago.
 
 **2. Pickles.** After his second night, on another day.
@@ -590,7 +590,7 @@ Small ads. Each is the last word of something that has been running all along:
 - **Gus:** Have a pickle. It’s what I do when something beats me.
 - *There are a great many jars.*
 - **You:** Does it help?
-- **Gus:** No. But by the time you’ve got the lid off, you’re ready to have another go.
+- **Gus:** No. But by the time you’ve got the lid off, you’re ready to try again.
 
 **3. The one he winds first.** After his third night, on the morning after you meet Bruxa again, or a week later.
 
@@ -612,7 +612,7 @@ Small ads. Each is the last word of something that has been running all along:
 - *Timmy looks at the postmark. Then he looks at the map on the wall, and the line that runs down the hills.*
 - **You:** Gus. It’s an hour later, where he lives.
 - **Gus:** …We were both right.
-- **Gus:** What time is it there? No. Don’t tell me. I’m going to ring and ask.
+- **Gus:** What time is it there? No. Don’t tell me. I’m going to call and ask.
 
 ### Fern
 
@@ -674,7 +674,7 @@ Small ads. Each is the last word of something that has been running all along:
 
 **3. The caller.** After his third night, on the morning after any night you win, or a week later.
 
-- **Quill:** Somebody rings me, most nights. They never say anything. I can hear a chair.
+- **Quill:** Somebody calls me, most nights. They never say anything. I can hear a chair.
 - **You:** I’d have hung up.
 - **Quill:** I read to them. It seemed rude not to.
 - **Quill:** When I get to the last chapter, they hang up. Every time.
@@ -683,7 +683,7 @@ Small ads. Each is the last word of something that has been running all along:
 
 - **Quill:** I tried something. I read to my caller, and I stopped before the end, and I said, “Tomorrow.”
 - **You:** That’s a dirty trick.
-- **Quill:** They rang at three on the dot. I could hear the chair being pulled up.
+- **Quill:** They called at three on the dot. I could hear the chair being pulled up.
 - **Quill:** I don’t know how it ends either. I’ve put a rubber band around the last page. It’s AGONY.
 
 **5. How it ends.** After the finale.
@@ -714,7 +714,7 @@ Small ads. Each is the last word of something that has been running all along:
 
 **3. End of the line.** After her third night, on the morning after you meet The Storm again, or a week later.
 
-- **Nell:** There’s always one who’s still on at the end of the line. I used to tell them, “All change.”
+- **Nell:** There’s always one who’s still on at the end of the line. I used to tell them, “Last stop.”
 - **Nell:** Now I say, “Is there somebody meeting you?”
 - **You:** And if there isn’t?
 - **Nell:** Then I’m in no hurry. That train can’t go anywhere without me.
@@ -774,7 +774,7 @@ Small ads. Each is the last word of something that has been running all along:
 - **Pip:** I’ve decided. Dentist.
 - **You:** What about shark?
 - **Pip:** Weekends.
-- **Pip:** If a shark stops, it sinks. A dentist can stop, and wait for somebody.
+- **Pip:** Sharks don’t sit still. You can’t look inside if they won’t sit still.
 - *Bitey lives in the waiting room now, for whoever doesn’t want to go first.*
 
 ### Rosa
@@ -813,7 +813,7 @@ Small ads. Each is the last word of something that has been running all along:
 **5. In pen.** After the finale.
 
 - *There’s a pen on the desk, still in its box. Somebody gave it to her the year she started.*
-- **Rosa:** I’ve never liked to. You can’t rub it out.
+- **Rosa:** I’ve never liked to. You can’t erase it.
 - *She writes, “Dr. A. Linwood. Every three months.” She blows on it.*
 - **Rosa:** There. Now he’ll have to.
 
@@ -839,7 +839,7 @@ Small ads. Each is the last word of something that has been running all along:
 
 - **Theo:** That man in the big coat. I left some behind. I could see that it was sore, so I stopped.
 - **Theo:** It’s worse now. And he’d thanked me, and everything.
-- **You:** Ring him up. Tell him what you just told me.
+- **You:** Call him up. Tell him what you just told me.
 - *He’s on the telephone for a good while. Then he comes back, and starts to lay out a tray.*
 
 **4. Theo’s eyebrows.** A week after that.
@@ -963,15 +963,15 @@ Small ads. Each is the last word of something that has been running all along:
 
 - *Amara has the whole week’s pictures up on the light box. They’re only the ones with nothing wrong.*
 - **Amara:** Nobody ever asks to see these. That one’s Juno. There’s a gull in it. I’ve stopped asking.
-- **Amara:** My dad had a picture taken, once. He waited two weeks for somebody to ring. It was fine. Nobody thought to say.
+- **Amara:** My dad had a picture taken, once. He waited two weeks for somebody to call. It was fine. Nobody thought to say.
 - **You:** Have you got everybody’s number?
-- *They ring all of them. It takes until lunch. Gus says thank you very much, and asks what time it is.*
+- *They call all of them. It takes until lunch. Gus says thank you very much, and asks what time it is.*
 
 **4. Only an M.** A week after that, once Nell’s first night is won.
 
 - **Amara:** These were in with the old crates. They’re from eleven years ago. There’s no name. Only an M.
 - **You:** I can’t see anything wrong with this one.
-- **Amara:** No. It’s too soon. Bone has to lose a lot before a picture shows it. Now look at this. It’s three weeks later.
+- **Amara:** No. It’s too soon. Bone has to lose a lot before a picture shows it. Now look at this. It’s three weeks later, from the hospital.
 - *It’s easy to see on that one.*
 - **Amara:** Somebody’s written on the back of the first. “Look again.” They pressed so hard that it’s gone through.
 
@@ -1023,7 +1023,7 @@ Small ads. Each is the last word of something that has been running all along:
 - *Kit turns the jar to face front. SUNDAYS. ONE EACH, WITH DINNER. THEN BRUSH.*
 - **Kit:** I kept the old label. You never know.
 
-## What people bring up later: 38 more
+## What people bring up later: 39 more
 
 Written the way `data/callbacks.js` is. `old:` is more than a week ago. Five facts are new, noted when each film has been seen: `home1` Across the street, `home2` The mail, `home3` The way home, `home4` Ten past four, and `home5` Every window. Letters and the radio are printed in the Molar.
 
@@ -1064,7 +1064,8 @@ Written the way `data/callbacks.js` is. `old:` is more than a week ago. Five fac
 | A letter | `old:home4` | dear timmy. i am writing a letter. it is all in one place this time. he helped with the stamp. come and see me. it’s downstairs. yours, S. |
 | Marlo | `told3 home4` | Somebody small did come in by the rocks, in the end. It took the train. I’ve still put it down as mine. |
 | Dot | `home4` | My mother’s singing. At the oven. I’d forgotten that she did. I burned a whole tray, listening. |
-| Gus | `home4` | I tried a spoon, a magnet, a hymn, a fork and a feather. It wanted a finger. I’ve had it put on my sign. |
+| Gus | `home4` | I tried a spoon, a magnet, a hymn, a fork and a feather. It needed a finger. I’ve had it put on my sign. |
+| Gus | `home3` | That mantel clock of mine chimed five last night. It’s only ever managed four. I let it finish. |
 | A germ, as a fight begins | `home4` | You’re the one who went across the street! We can’t do streets. We’ve all been talking about it. |
 | Rosa | `old:home4` | He’s stopped washing the bowl. He leaves it on the table, like everybody else. I had to sit down. |
 
@@ -1081,7 +1082,7 @@ LORE.md promises these, and they aren't built. One a region, on a quiet stop, th
 | Papilla Meadows | He is conducting, with a toothbrush. The tall mushroom has its eyes shut. Sweet is standing on a stone, about to do the high note. |
 | Echo Caverns | Sweet is holding the lamp up with both arms, shaking, so that he can write. He’s writing as slowly as he can. He’s smiling. |
 | The Red Line | A window seat with somebody small asleep against the glass, and his coat over it. He’s gone past his stop. He isn’t getting up. |
-| The Night Fair | Two seats in the front row, and the show about to start. He’s older. He’s looking at Sweet, and not at the stage. |
+| The Night Fair | A very small tent, one string of bulbs, and a bench. There are two names on the poster. The show’s about to start. He’s older. He’s looking at Sweet, and not at the stage. |
 
 ## Building it: five briefs
 
@@ -1089,11 +1090,11 @@ A proposal, split the way DP-11 to DP-17 were. Each is about a session, and says
 
 | Brief | What's in it | Needs |
 |---|---|---|
-| **DP-18a Across the street** | Linwood (eight faces, and small in the attic), Maggie, his front step, the attic and the bakery; the lines of the day before; films 1 and 2; the two talks. The finale's own script and sheet, loaded like a region's | Sam's yes to this script |
+| **DP-18a Across the street** | Linwood (eight faces, and small in the attic), Maggie, his front step, the attic and the bakery; the lines of the day before; films 1 and 2; the two talks. The finale's own script and sheet, loaded like a region's | The script (settled) |
 | **DP-18b The last night** | The Dust, the eight small dusty places (the regions' own art, swapped to gray), who helps and what it does, the camp, film 3, how many questions it takes. ▲ Sam plays it | DP-18a |
-| **DP-18c Every window** | Films 4 and 5, the ten talks, the old lines retired (below), Linwood and Sweet by day, the lamp in a window whenever Timmy's down, the clock running, everything in "Things to read", the paper, the 38 callbacks, and the eight wordless pictures | DP-18b |
+| **DP-18c Every window** | Films 4 and 5, the ten talks, the old lines retired (below), Linwood and Sweet by day, the lamp in a window whenever Timmy's down, the clock running, everything in "Things to read", the paper, the 39 callbacks, and the eight wordless pictures | DP-18b |
 | **DP-18d Its songs and sounds** | The five notes on one piano; the hum; the clock's first tick; the lighthouse; the street's song (the title's, given back whole) and one for the last night | DP-18c, and the audio repo |
-| **DP-18e Friends** | How the scenes open and where they're kept, all 70, and the almanac's pages for people and letters. The first four of each don't need the finale, so this can go first, or alongside | Sam's yes |
+| **DP-18e Friends** | How the scenes open and where they're kept, all 70, and the almanac's pages for people and letters. The first four of each don't need the finale, so this can go first, or alongside | The script (settled) |
 
 **What the builder needs to know**
 
@@ -1106,7 +1107,8 @@ A proposal, split the way DP-11 to DP-17 were. Each is about a session, and says
   - *The rest.* The Gumwood lantern's "Out of oil" and "Broken". Marlo's "Two a day", once his fifth scene has said "None yesterday".
   - *One plain mistake:* the Molar twice says that the lighthouse has 211 steps. That's the walk from the lighthouse to your door. Inside, it's 104.
 - **Lines here that wait for a scene:** the shark ad for Pip's fifth, the mail ad for "The job", "Candy leaves doorsteps" for "The doorsteps", "Lamp in window" and the list at the bakery for "Lamps". Dr. Linwood's five about old legends come out a week or more apart.
-- **If question 2 is a yes,** OUTLINE.md and LORE.md still say that Timmy brings him the letter, "up the stairs".
+- **Film 5's night is Gumwood,** whichever place you'd have picked: the lantern's there.
+- **British phrases in the finished game** ("rang", "post", "mind the"): the script has none now, and the older lines are on the task's list.
 - **Words go in the fetched file** (`game/talk.json`), not in `pocket.js`, which has under 4 KB left.
 - **Every line fits already:** films under 60 seconds, 110 words and 70 characters a line; talks and scenes two to six lines and under 45 seconds; callbacks under 110 characters, or 170 in print. A script checked them all.
 - **Film 3 hangs on its silences.** Don't shorten the one after "This is when he hums."

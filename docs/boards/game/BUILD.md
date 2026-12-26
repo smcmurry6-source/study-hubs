@@ -331,8 +331,16 @@ is being built.
   *Placed.* A show at eight with one ribboned seat in the front row and nobody in the rest; the five notes whistled in under the canvas by somebody who's seven; Pip asking whether he heard; the mask still smiling after it's off; "You're not him."; Sweet under a blanket beside the kept seat; the eight words read once, in the lamp's light, with Mason reading too. The bow on the seat is the fair's own coral. **Who the seat's for isn't said, and nobody is named.**
 - [ ] **DP-18 The story whole.** The finale in Linwood's mouth, after the ending, 70 friendship scenes, letters, the
   radio. **Linwood calls the cat Floss,** the one time anyone does (LORE.md, "Where Mason goes"). Every thread in [LORE.md](LORE.md) paid off, and 200 callbacks in all. Read start to finish by a fresh agent for sense, tone, spelling, and whether they wanted to go on. **▲ Sam reads the script before it is built.**
-  *The script is written and waits for Sam (2026-12-25):* [FINALE.md](FINALE.md). It has six questions for Sam at its top, and at its end the five briefs it suggests, DP-18a to DP-18e. **Build none of it before Sam
-  has answered.** Not in it: the 60 things to tap on in the practice's other twelve rooms, and scenes for the seasons after the ending.
+  *The script is settled (2026-12-26):* [FINALE.md](FINALE.md). Sam said yes to all six of its questions, and to the agent's picks from a review of it by Gemini. It's built in the five briefs below, and DP-18 is ticked
+  when all five are. **Build none of them before Sam says go.** Not in it: the 60 things to tap on in the practice's other twelve rooms, and scenes for the seasons after the ending.
+- [ ] **DP-18a Across the street.** Linwood (eight faces, and small in the attic), Maggie, his front step, the attic and the bakery; the lines of the day before; films 1 and 2; "Somebody on the mat" and "In the chair". The
+  finale's own script and sheet, loaded like a region's. *Needs* Sam's go.
+- [ ] **DP-18b The last night.** The Dust, the eight small dusty places (the regions' own art, swapped to gray), who helps and what it does, the camp, film 3, and how many questions it takes. **▲ Sam plays it.** *Needs* DP-18a.
+- [ ] **DP-18c Every window.** Films 4 and 5, the ten talks, the old lines retired, Linwood and Sweet by day, the lamp in a window whenever Timmy's down, the clock running, everything in "Things to read", the paper, the 39
+  callbacks, and the eight wordless pictures. *Needs* DP-18b.
+- [ ] **DP-18d Its songs and sounds.** The five notes on one piano, the hum, the clock's first tick, the lighthouse, the street's song (the title's, given back whole) and one for the last night. *Needs* DP-18c, and the audio repo.
+- [ ] **DP-18e Friends.** How the scenes open and where they're kept, all 70, and the almanac's pages for people and letters. The first four of each person's don't need the finale, so it can go first, or alongside. *Needs* Sam's go.
+  *For all five:* FINALE.md's "Building it" says what to know first: the tests to change, the save's room, and the lines already in the game that the ending makes untrue.
 
 ## Part 4: together, and out the door
 

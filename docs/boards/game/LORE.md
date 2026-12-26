@@ -22,7 +22,7 @@ that remembers you. **It gives the whole story away.** The history and threads a
 |---|---|
 | Long ago | Ferrymen found the harbor by its cliffs, white and square like teeth. Every founding story disagrees about who bit whom |
 | 51 years ago | Abe Linwood, just graduated, opens the practice with one chair. A tinker leaves a headlamp in payment. That night Linwood finds out what it does |
-| The first year | Deep in a patient's mouth Linwood meets a small, sugary, very lonely germ, and names it Sweet. They go down together for forty years. Linwood hums it a tune of five notes so it can find the way back in the dark |
+| The first year | Deep in a patient's mouth Linwood meets a small, sugary, very lonely germ, and names it Sweet. They go down together for forty years. Linwood hums it a tune of five notes so it can find the way back in the dark. Once they had a very small fair of their own, with both names on the poster: it's the older poster under the Night Fair's |
 | 11 years ago, winter | Linwood tells **Maggie**, Dot's mother and the baker before her, that her sore tooth can wait. It couldn't. She is in the hospital for weeks, and gets better. Linwood never forgives himself. One last night, one goodbye, and the door is locked |
 | That spring | Maggie writes to Linwood. The letter goes through the slot of a locked building, and lies there |
 | Since | The town takes Juno's ferry to a dentist on the mainland, or doesn't go. The roof goes. Linwood is up in his attic, across the street, with the curtains shut. Rosa leaves soup on the step and tells nobody |
@@ -34,7 +34,7 @@ Each is planted early, seen again, and paid off. The brief that builds a stop pl
 
 | Thread | Planted | Seen again | Pays off |
 |---|---|---|---|
-| **The unopened letter** | In the wreck, a drift of old mail behind the door. One envelope smells of bread. Rosa puts it in her drawer: "That one isn't ours to open" | Dot asks if any old post ever turned up, and changes the subject | Before the finale Timmy brings it to Linwood. It is eleven years old and four lines long: she is fine, she isn't angry, his seat by the oven is still his, come and eat something |
+| **The unopened letter** | In the wreck, a drift of old mail behind the door. One envelope smells of bread. Rosa puts it in her drawer: "That one isn't ours to open" | Dot asks if any old post ever turned up, and changes the subject | Before the finale Timmy brings it to Linwood, who takes it at the door, shuts it, and reads it alone. It is eleven years old and four lines long: she is fine, she isn't angry, his seat by the oven is still his, come and eat something |
 | **The five notes** | The first five of the title theme | Juno whistles them. Gus's clock chimes four. Quill picks up a calliope playing them backward at 3 am | They were Sweet's way home. Played the right way around, they get the Ringmaster to take off the mask |
 | **The candy wrappers** | Striped candy on the doorsteps. One wrapper hidden in each region has a word inside | The almanac lines them up as you find them, in any order | All eight: *come and see me I kept your seat*. The same words Maggie used, by accident. Two lonely people wrote to the same man |
 | **Two sets of initials** | A.L. scratched in the headlamp's band | Down below, A.L. on his notes, and always a tiny S. beside it. Quill has theories, all wrong | S. is Sweet. After the ending there is room on the band for a T. |
