@@ -71,7 +71,7 @@ module.exports = function gumwood(w) {
       },
     };
   }
-  return { draw, ride, ways, picture: n => ['mappic', HEALED.slice(0, n)], wrapper(on) { wrap = on; }, ribbon(x, y, a) { w.E.fx(0, x + .5, y + 15.5, 6, 3, 3.6, a, 0, [.17, .12, .24], 1, false); w.E.fx(0, x - 1, y + 14.5, 7, .5, 1.5, a, 0, [.42, .36, .52], 1, false); twist(x + .5, y + 5, -8, .9, a - .2); }, tilt, reset() { sore = open = lean = 0; }, cleared() { if (sore) sore = 2; },
-    /* how well it is for good; and whether this stop bleeds */
-    well(l, n) { level = clamp(l | 0, 0, 3); grown = n || 0; }, bleed(on) { sore = on ? 1 : 0; open = 0; } };
+  const place = { draw, ride, ways, picture: n => ['mappic', HEALED.slice(0, n)], wrapper(on) { wrap = on; }, ribbon(x, y, a) { if (!place.oil) { w.E.fx(0, x + .5, y + 15.5, 6, 3, 3.6, a, 0, [.17, .12, .24], 1, false); w.E.fx(0, x - 1, y + 14.5, 7, .5, 1.5, a, 0, [.42, .36, .52], 1, false); } twist(x + .5, y + 5, -8, .9, a - .2); }, tilt, reset() { sore = open = lean = 0; }, cleared() { if (sore) sore = 2; },
+    /* how well it is for good; and whether this stop bleeds. oil: the lantern nobody lights has been lit (film 5) */
+    well(l, n) { level = clamp(l | 0, 0, 3); grown = n || 0; }, bleed(on) { sore = on ? 1 : 0; open = 0; } }; return place;
 };

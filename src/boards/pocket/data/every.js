@@ -1,0 +1,85 @@
+/* The ten talks after the last night (docs/boards/game/FINALE.md, "After"), as data/finale.js has its two: [who, whose face and how, the words, a mood of the song]. When each comes is rules/finale.js's. In the script `every` */
+'use strict';
+const { AFTER, REGULARS } = require('./town.js');
+const L = 'linwood', S = 'sweet', N = { linwood: AFTER.linwood.name, sweet: AFTER.sweet.name, rosa: 'Rosa', pip: REGULARS.pip.name, dot: REGULARS.dot.name, marlo: REGULARS.marlo.name, gus: REGULARS.gus.name, germ: 'The germ' }, talk = lines => ({ names: N, lines });
+module.exports = {
+  polite: talk([
+    [S, 'sweet:calm', 'Your note said it wasn’t me.'],
+    [L, 'linwood:calm', 'It wasn’t.'],
+    [S, 'sweet:sorry', 'I thought you were being polite. I folded it up small, to keep, and somebody lay down on it.', 'sad'],
+    [L, 'linwood:sorry', 'I’d hurt somebody. I thought I’d better stop before I did it again.'],
+    [S, 'sweet:up', 'Did you do it again?'],
+    [null, 'linwood:glad', 'He looks at Sweet for quite a long time. Then he moves his chair, so that they can both see out.', ''],
+  ]),
+  steps: talk([
+    [S, 'sweet:sorry', 'I thought that if every mouth was sweet, nobody would ever have to leave home.', 'sad'],
+    ['you', 'sweet:sorry', 'It got so sweet that they all had to leave.'],
+    [S, 'sweet:up', 'I know. I’ve got a broom.', 'funny'],
+    ['pip', 'pip:calm', 'I’m holding the bag. We’ve done nine doorsteps. I’ve only eaten none.'],
+    [S, 'sweet:calm', 'I say sorry at every one. The lady at the bakery said sorry back. I don’t know what for.', ''],
+    ['you', 'sweet:calm', 'Which street’s next?'],
+  ]),
+  lamps: talk([
+    [null, 'list', 'There’s a list up at the bakery. LAMPS, it says. It has every day of the week on it, and somebody’s name by each.'],
+    ['dot', 'dot:calm', 'Somebody ought to be up, when you’re down there. It isn’t a fuss. It’s a schedule.'],
+    ['marlo', 'marlo:calm', 'I asked for Mondays. Then I asked for all of them. We settled on Mondays.', 'funny'],
+    ['dot', 'dot:calm', 'My mother’s down for Sundays. Him as well. They bicker. It’s lovely.'],
+    ['you', 'dot:calm', 'You don’t have to do that.', ''],
+    ['dot', 'dot:calm', 'No. We don’t. Eat your bun.'],
+  ]),
+  pillow: talk([
+    ['you', 'linwood:calm', 'I’m sorry about yesterday’s. I couldn’t save that one.'],
+    [L, 'linwood:calm', 'I know. I’d have taken it out as well.'],
+    [L, 'linwood:laughing', 'I put it under my pillow, for a joke. I’m seventy-five.', 'funny'],
+    [null, 'linwood:away', 'There was a coin this morning. The note with it says, “Break’s over. First one back. No charge for the wait.”', ''],
+    [L, 'linwood:pointing', 'What’s next, for the rest of them?'],
+    ['you', 'linwood:glad', 'Three months. I’ll write it down. Then I’ll come and knock.'],
+  ]),
+  soup: talk([
+    [L, 'linwood:calm', 'Four thousand bowls of soup, Rosa. I worked it out.'],
+    ['rosa', 'rosa:calm', 'You washed four thousand bowls. I had the easy half.'],
+    [L, 'linwood:sorry', 'I used to stand behind the door until you’d gone.', 'sad'],
+    ['rosa', 'rosa:calm', 'I know. I used to go around the corner, and count to ten.'],
+    [L, 'linwood:calm', 'It needed salt.', 'funny'],
+    ['rosa', 'rosa:calm', 'Eleven YEARS, Abe.'],
+  ]),
+  wound: talk([
+    ['gus', 'gus:calm', 'Nobody came back for this. I’ve kept it wound. It runs slow.'],
+    [L, 'linwood:calm', 'It’s Sweet’s. I bought it so that Sweet would know when I was coming.'],
+    [L, 'linwood:sorry', 'You were asleep at the bench, Gus, so I left it by your elbow. I was going to take it down the next night.', 'sad'],
+    [null, 'sweet:rest', 'Sweet listens to it, with its whole head.'],
+    [S, 'sweet:up', 'It’s still going.', ''],
+    ['gus', 'gus:calm', 'Well. Somebody might have come.'],
+  ]),
+  job: talk([
+    [null, 'germ:calm', 'There’s a very small germ at the desk, in a tie, with a very damp piece of paper.', 'funny'],
+    ['rosa', 'rosa:calm', 'It says here that you’re punctual, you like everybody, and you’ve been fired once. Out of a cannon.'],
+    ['germ', 'germ:calm', 'I went very far.'],
+    ['rosa', 'rosa:calm', 'I want somebody to open the mail, the day it comes. And there’s eleven years of his. He’ll open those. You hand them over.', ''],
+    ['germ', 'germ:calm', 'I can start Monday. Is it Monday?'],
+    ['rosa', 'rosa:calm', 'It can be.'],
+  ]),
+  sunday: talk([
+    [L, 'linwood:short', 'I was told there’d be three of you. I’ve counted eleven, and a cat.', 'funny'],
+    [L, 'linwood:pointing', 'First lesson. Never say that it can wait. Say when you want to see it again.', ''],
+    [L, 'linwood:pointing', 'Then write it down. Then see it again.'],
+    ['pip', 'pip:calm', 'What if you forget?'],
+    [L, 'linwood:glad', 'Then you go and knock.'],
+    [null, 'sweet:calm', 'Sweet is on the shelf behind him, holding the chalk.'],
+  ]),
+  glass: talk([
+    [S, 'sweet:up', 'I’m in charge of the glass house now. Fern asked me. She said please, to a plant, and I was near it.', 'funny'],
+    [null, 'sweet:calm', 'There’s a sign by the door, at three inches high. WAY IN, it says. On the back it says WAY OUT, just as big.'],
+    ['you', 'sweet:calm', 'What are the rules?'],
+    [S, 'sweet:calm', 'Take off your boots. Leave a note if you go.', ''],
+    [S, 'sweet:up', 'That’s it. I had forty rules yesterday, and nobody came in.'],
+  ]),
+  door: talk([
+    ['you', 'linwood:calm', 'This came off your front door. I’ve been meaning to say.'],
+    [L, 'linwood:calm', 'I wondered. I thought it was the wind.', 'funny'],
+    [L, 'linwood:pointing', 'And I’ve still got your handle. I could fix it. I’ve known how since the week I opened.'],
+    ['you', 'linwood:calm', 'Leave it.', ''],
+    [L, 'linwood:glad', 'It’s your door. I’m only here on Sundays.'],
+    [null, 'linwood:away', 'He puts the handle back the way it was, not quite tight, and pats it.'],
+  ]),
+};

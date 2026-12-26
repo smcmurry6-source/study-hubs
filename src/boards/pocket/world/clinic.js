@@ -20,6 +20,8 @@ module.exports = function clinic(w) {
   const LOOK = () => { const cl = [45, 56, 3, 51, 52, 44, 7, 50, 19, 28], a = pick(cl); return [[45, a], [56, pick([56, 47, 9, 14, 20, 43].filter(c => c !== a))], [47, pick([47, 9, 5, 49, 41, 21, 48])], [46, pick([46, 46, 54, 55])]]; }, SCRUB = c => [[45, c], [56, c], [47, pick([47, 9, 5, 41])], [46, pick([46, 54, 55])]];
   /* the sofa, and where to stand when it's full: only the ones with a case do that. to: the way there from the middle of the room */
   const sofa = x => ({ x, z: 124, y: 2, set: 'sit', dir: 0, by: null, to: [[x, 136], [x, 126]] }), stand = (x, z, dir) => ({ x, z, y: 0, set: 'idle', dir, by: null, to: [[DOOR, z], [x, z]] }), SEATS = [sofa(19), sofa(32), sofa(45), stand(84, 146, 3), stand(50, 180, 1), stand(86, 206, 3)];
+  /* the end of the sofa is somebody's, some days (plan.js SPARE) */
+  const his = s => s === SEATS[2] && known.all.some(f => f.id === 'linwood' && f.home.room === 'wait');
   /* what stands about, and where (rules/place.js): [{ id, kind, spot, at }]. hold: the one in your hand. coming: left by someone who hasn't put it down yet */
   let guests = [], put = [], held = null, popped = null, wears = {}; const coming = new Set();
   /* f.trip: the walk they're on. Being asked in, or shown out, starts another and the one before it stops where it is */
@@ -36,7 +38,7 @@ module.exports = function clinic(w) {
   const some = ids => { const l = ids.filter(has); return l.length ? pick(l) : null; };
   async function visit(f) { // one patient's trip through the practice
     try { for (; ;) {
-      f.x = DOOR; f.z = STREET; f.y = 0; f.on = true; await goTo(f, PAUSE); f.dir = 3; await linger(f, 900, 1700); const s = SEATS.slice(0, 3).find(s => !s.by); if (s) { s.by = f; await goTo(f, [DOOR, 136], ...s.to); Object.assign(f, { z: s.z, y: s.y, set: s.set, dir: s.dir }); await linger(f, 3500, 9000); f.y = 0; f.z = 126; s.by = null; await goTo(f, [s.x, 136], [DOOR, 136]); } else await goTo(f, [DOOR, 136]);
+      f.x = DOOR; f.z = STREET; f.y = 0; f.on = true; await goTo(f, PAUSE); f.dir = 3; await linger(f, 900, 1700); const s = SEATS.slice(0, 3).find(s => !s.by && !his(s)); if (s) { s.by = f; await goTo(f, [DOOR, 136], ...s.to); Object.assign(f, { z: s.z, y: s.y, set: s.set, dir: s.dir }); await linger(f, 3500, 9000); f.y = 0; f.z = 126; s.by = null; await goTo(f, [s.x, 136], [DOOR, 136]); } else await goTo(f, [DOOR, 136]);
       if (has('xray') && Math.random() < .5) await call(f, 'xray'); const other = Math.random() < .6 && some(['hygiene', 'op2']);
       if (!other || !await call(f, other)) { while (PT.busy || PT.next) { if (PT.next || guests.includes(PT.busy)) throw 1; await goTo(f, [DOOR, 90]); f.dir = 2; await linger(f, 1500, 2500); } PT.busy = f; await goTo(f, ...BY); f.x = CHAIR.x; f.z = CHAIR.z; f.y = 3; f.set = 'lie'; f.dir = 0; for (let k = rand(7, 11) * 4; k > 0 && !PT.next; k--) await linger(f, 250, 250); f.y = 0; [f.x, f.z] = BY[1]; f.set = 'idle'; hearts(f); PT.busy = null; await linger(f, 500, 700); await goTo(f, BY[0], [DOOR, 136]); }
       const after = Math.random() < .8 && some(['pharmacy', 'library', 'kids', 'terrarium', 'garden']); if (after) await call(f, after); await goTo(f, [DOOR, STREET]); f.on = false; await linger(f, 800, 4000);
@@ -45,7 +47,7 @@ module.exports = function clinic(w) {
   /* ---------- the ones with a case ---------- */
   const inChair = f => Object.assign(f, { ...CHAIR, y: 3, set: 'lie', dir: 0, on: true }), onSofa = (f, s) => { s.by = f; f.seat = s; Object.assign(f, { x: s.x, z: s.z, y: s.y, set: s.set, dir: s.dir, on: true }); };
   /* a seat on the sofa, even one somebody who's only passing through has, or else somewhere to stand */
-  const seatFor = () => SEATS.find(s => !s.by || !guests.includes(s.by));
+  const seatFor = () => SEATS.find(s => !his(s) && (!s.by || !guests.includes(s.by)));
   const up = f => { if (f.seat) { if (f.seat.by === f) f.seat.by = null; const s = f.seat; f.seat = null; f.y = 0; if (s.set === 'sit') f.z = 126; return [...s.to.slice(0, -1).reverse(), [DOOR, 136]]; } return [[DOOR, f.z], [DOOR, 136]]; };
   /* list: who's waiting, [{ id, n (their sprite), look }]. chair: whoever is in it. now: they were here already, so nobody comes in through the door */
   function setGuests(list, chair, now) {
@@ -122,7 +124,11 @@ module.exports = function clinic(w) {
     return [n, f, side === 'b' || side !== 'l' && turn % 2 ? -1 : 1];
   }
   /* a floor thing's second way round is its mirror; a picture hangs straight, or a little crooked. On the far wall it's the left one's, mirrored */
-  function thing(P, { kind, side, turn, at, metal }, lift, z, o) { const f = frame(kind, side, turn); if (!f) return null; const q = P(...at), wall = side === 'l' || side === 'b'; w.E.spr(f[0], f[1], q[0], q[1] - lift, q[2] + z, { map: THINGS[kind].pal ? tint(THINGS[kind].pal) : metal || null, bias: wall ? -.06 : .08, sx: f[2], rot: wall && turn ? (turn === 1 ? .1 : -.1) : 0, ...o }); return q; }
+  function thing(P, { kind, side, turn, at, metal }, lift, z, o) { const f = frame(kind, side, turn); if (!f) return null; const q = P(...at), wall = side === 'l' || side === 'b'; w.E.spr(f[0], f[1], q[0], q[1] - lift, q[2] + z, { map: THINGS[kind].pal ? tint(THINGS[kind].pal) : metal || null, bias: wall ? -.06 : .08, sx: f[2], rot: wall && turn ? (turn === 1 ? .1 : -.1) : 0, ...o }); if (THINGS[kind].clock) hands(q[0], q[1] - lift, q[2] + z, side === 'b' ? 1 : -1); return q; }
+  /* the right time, on a face that hangs on the left wall (to: -1) or the far one: along it, a step is two across and one down */
+  function hands(x, y, z, to) {
+    const d = new Date(), m = d.getMinutes() / 60; for (const [turn, long] of [[(d.getHours() + m) / 12, 1.7], [m, 2.8]]) for (let r = 0; r <= long; r += .5) { const u = Math.sin(turn * PI * 2) * r * 1.4; w.E.fx(0, x - to * 3 + u, y - 6.6 + u * to / 2 - Math.cos(turn * PI * 2) * r * .87, z + 11, .5, .5, 0, 0, [.16, .08, .22], 1, false); }
+  }
   function stood(P) {
     for (const t of placed()) { const fresh = popped && popped.id === t.id ? Math.max(0, 1 - (w.time - popped.t) * 1.4) : 0; thing(P, { ...t, side: t.spot.side, turn: t.spot.turn, at: t.at }, calm ? 0 : Math.round(Math.sin(fresh * PI) * 5), t.spot.side === 'r' ? .7 : 1.4, { flash: fresh * .7 }); }
     if (!held) return; const flat = held.side === 'f' || held.side === 'r';

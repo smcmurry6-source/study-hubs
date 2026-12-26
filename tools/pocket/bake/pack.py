@@ -54,7 +54,7 @@ def winter():return season('winter',0,'baresnow','snowcap','snowman','sled','ice
 def spring():return season('spring',1,'drift','puddle','tulips','daisies','petals','vase','stand','sash')
 def summer():return season('summer',2,'tulips','sunflowers','parasol','daisies','petals','fan','flatcat','vase')
 def fall():return season('fall',3,'leaves','leafpile','pumpkins','barrow','pumpkin','daisies','lantern')
-def people():return pack('people',[('patients','patients',{})]+[(k,k,{'gap':3}) for k in('kid0','kid1','thanks','keep','floss','award','notice')],1024,bq=16,Q=72)
+def people():return pack('people',[('patients','patients',{})]+[(k,k,{'gap':3}) for k in('kid0','kid1','thanks','keep','floss','award','notice','sweetd')],1024,bq=16,Q=72)
 # what the practice is decorated with (decor/): a sheet that isn't in atlas.js. tools/build-boards.js puts where its pictures are in game/decor.json, with what each costs
 def decor():
     d=json.loads(subprocess.check_output(['node','-e',f'console.log(JSON.stringify(require("{ROOT}/src/boards/pocket/data/decor.js")))']))
@@ -69,10 +69,12 @@ def fair():return pack('fair',[('fground','fground',{'gap':14,'bq':12}),('ffar',
 def finale():return pack('finale',[(k,k,{'gap':g,'bq':14}) for k,g in(('lobby',14),('attic',14),('bakery',14),('house',10),('housesnow',6),('prac',10),('pracsnow',6))]+[(k,k,{}) for k in('hdoor','pdoor','armchair','catwalk','catin','fbits','oldletter','mat','abe','coat','rosaside','maggie','tlamp','linwood')]
     # DP-18b: the eight places Dr. Linwood modeled, the dust on them, who comes up out of it, and the way home
     +[(k,k,{'gap':3}) for k in('lgum','lcliffs','llost','lcanal','lwater','lwharf','lmeadow','lcave','lstation','lfair')]+[(k,k,{}) for k in('ldrift','lcalc','lbruxa','lwise','sweets','lcosy','recl','palm','sbench')]+[('oper','oper',{'gap':14,'bq':14})]+[('r'+k,'r'+k,{}) for k in('marlo','dot','juno','gus','fern','quill','nell','pip')],1536,bq=12,Q=60)
+# films 4 and 5 (DP-18c), up together with the finale's: it takes the season's place in the renderer while they're on
+def every():return pack('every',[(k,k,{}) for k in('coatp','gust','gusf','rosain','abeg','maggieb','maggiec','bclock','band','spin','ebits','mwrite','stool','tlampe','glantern','gnote','ladr','gtrepling','gfusling','gpebble','gkinglet','gtanling','list','hope')]+[('row','row',{'gap':10})],1024,bq=12,Q=62)
 # the first three are always loaded, in this order; the rest have a place in the renderer each kind takes turns in (world/engine.js PLACE)
 P={'pocket':fight,'burrow':bg,'clinic':cl,'rooms':rooms,'gumwood':gumwood,'people':people,'yard':yard,'winter':winter,'spring':spring,'summer':summer,'fall':fall}
 # every region after Gumwood is a sheet of its own that isn't in atlas.js either: its frames go with its script (src/boards/pocket/regions/<id>.js)
-REGIONS={'enamel':enamel,'canals':canals,'bridgeworks':bridgeworks,'papilla':papilla,'echo':echo,'redline':redline,'fair':fair,'finale':finale}
+REGIONS={'enamel':enamel,'canals':canals,'bridgeworks':bridgeworks,'papilla':papilla,'echo':echo,'redline':redline,'fair':fair,'finale':finale,'every':every}
 if __name__=='__main__':
     if sys.argv[1:]==['decor']:open(ROOT+'/src/boards/pocket/world/decor.json','w').write(json.dumps(decor(),separators=(',',':')).replace('},"d_','},\n"d_')+'\n')
     elif sys.argv[1:]==['opening']:open(ROOT+'/src/boards/pocket/world/opening.json','w').write(json.dumps(opening(),separators=(',',':')).replace('},"','},\n"')+'\n')

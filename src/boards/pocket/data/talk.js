@@ -8,6 +8,7 @@
      told1 told2 told3 Marlo's first, second and third night is won, and its scene has been told
      friends cases decor gifts pets      a germ friend at all, a patient seen, something bought for looks, something a patient left, Mason has been petted
      room:lab  staff:theo  in:dot        that room stands, they work here, they're in today
+     home1 to home5    that film of the ending has been seen (rules/finale.js); steps, lamps, job and the rest: that talk after it.  weeks:3: so many since film 4.  short: some of the wrappers were never found
      !won              isn't
    Everything a line says happened has to be in its list (tools/ci/game-people.test.js reads them against it). Nobody mentions a question or a score, nothing said about a lost night is a tease,
    and neither disease nor trying to quit is the joke. Under 110 characters, so it fits over a head on a phone.
@@ -16,6 +17,8 @@
      pairs   two of them, when one stops by the other: [who stops by, whom, what has to be true, ...what they say in turn, the one who stopped by first] */
 'use strict';
 module.exports = {
+  /* the list at the bakery, "LAMPS (for when Timmy's down)", Sunday first: whose lamp is in a window tonight (ui/lamp.js), once "Lamps" has been */
+  lamps: ['SUN: M. and A.L. They’ve been told to share.', 'MON: Marlo, will be exact.', 'TUE: Gus.', 'WED: Juno, if awake. She’ll be awake.', 'THU: Fern, but don’t knock.', 'FRI: Quill, from three.', 'SAT: Nell, in passing: look for a train.'],
   staff: {
     rosa: { hello: 'Full time, then. I’ll need a bigger drawer.', lines: [
       'I’ve sat at this desk so long the chair knows my name.',
@@ -111,7 +114,7 @@ module.exports = {
   regulars: {
     marlo: [
       ['Two hundred and eleven steps, same as last time. I like that about steps.', 'told1'],
-      ['Six windows, one cat, one clock that’s stopped. All present.', 'told1'],
+      ['Six windows, one cat, one clock that’s stopped. All present.', 'told1 !home4'],
       ['The lamp’s on a timer while I’m out. Nine seconds dark, one bright.', 'told1'],
       ['Good chair, this bay. I counted the ceiling tiles. I’ll keep the number to myself.', 'room:hygiene'],
       ['It’s less sore. I notice it by not noticing.', 'told1'],
@@ -164,12 +167,12 @@ module.exports = {
       ['Going dark. My favorite time to pretend I’ll go to bed.', 'evening'],
     ],
     gus: [
-      'I fix every clock in this town. Every clock but yours.',
-      'Ten past four. Again. It’s right twice a day, which beats my brother.',
+      ['I fix every clock in this town. Every clock but yours.', '!home4'],
+      ['Ten past four. Again. It’s right twice a day, which beats my brother.', '!home4'],
       'I sleep eight hours and wake up like I’ve been chewing gravel.',
-      'Hear that? No? That’s the problem with it.',
-      'I had a new idea for your clock. It involves a spoon.',
-      'My mantel clock chimes the first four notes of something, and stops. I’ve looked for the fifth.',
+      ['Hear that? No? That’s the problem with it.', '!home4'],
+      ['I had a new idea for your clock. It involves a spoon.', '!home4'],
+      ['My mantel clock chimes the first four notes of something, and stops. I’ve looked for the fifth.', '!home3'],
       'That lab of yours ticks beautifully. Don’t let anybody oil it.',
       ['Cold slows a pendulum. That’s my excuse all winter.', 'winter'],
       ['I’ve got every clock in town to set for the longer days. I started Tuesday.', 'spring'],
@@ -247,6 +250,29 @@ module.exports = {
       ['There’s a germ in the glass house and it WAVED. We’re best friends now.', 'room:terrarium friends'],
       ['I drew you. That’s you, that’s Timmy, that’s a shark. It’s waiting its turn.', 'cases'],
     ],
+    /* from across the street, once film 4 has been seen (docs/boards/game/FINALE.md, "By day, from then on"). weeks:2 is two of them since: the old legends come out a week apart. Rosa's wall chart waits for her fifth scene (DP-18e) */
+    linwood: [
+      'I come in on Sundays. And Tuesdays, to get ready for Sundays.',
+      'Is that my old chair? No? Good. It was a terrible chair.',
+      'I was Timmy’s age when I opened. I was Timmy’s height, too, on some nights.',
+      'Mason, is it? It suits the cat. I was very tired when I picked the other one.',
+      'You found the third screw along? Still loose? Good. I’d worry, otherwise.',
+      ['The miner with the small boots was Sweet, in a thimble. We only went in for the sugar.', 'weeks:1'],
+      ['We got out of that gondola to look at the moon, and walked home. We never did go back for it.', 'weeks:2'],
+      ['The big crown? Sweet had it made for my birthday. Sweet has never been good at sizes.', 'weeks:3'],
+      ['People say the mushroom hums because of the wind. It practiced for a whole summer. Give it some credit.', 'weeks:4'],
+      ['I sat down in the bakery at four, and it was nine. Nobody had asked me anything. It was wonderful.', 'weeks:5'],
+    ],
+    sweet: [
+      'I can see his window from here. He can see mine.',
+      ['I’ve been to all the doorsteps. There were two hundred and six. Marlo checked.', 'steps'],
+      'There’s a trick to waiting. You have to do something with your hands.',
+      'He came at ten to. I had the kettle on by a quarter to. So I was early, too.',
+      'I had three thousand bulbs and one ladder. Now I’ve got one lamp, and it’s plenty.',
+      'I kept the stilts. For shelves.',
+      ['You were short a few of my wrappers. I had spares. I had a great many spares.', 'steps short'],
+      'Somebody asked for me by name this morning. I went out and came in again, so they’d do it some more.',
+    ],
   },
   /* the cat: Mason, which Timmy named in the opening. In the code it's still floss, a name nobody sees */
   floss: ['Mason allows it.', 'A purr, about as loud as a small boat.', 'Mason turns over. That’s an honor.', 'Prrrt.', 'One eye opens. It closes. You may go on.', 'Mason leans. You are furniture now.',
@@ -262,14 +288,14 @@ module.exports = {
     ['dot', 'juno', '', 'When did you last sleep?', 'What day is it?', 'Never mind. Eat this.'],
     ['juno', 'gus', '', 'What time is it, Gus?', 'Which clock are you asking?', 'The one that says I can sit down.'],
     ['gus', 'quill', '', 'I listened to your show.', 'Ha! And?', 'I was asleep. It was very good.'],
-    ['quill', 'gus', '', 'Any luck with their clock?', 'I tried a spoon.', 'It ends with you trying a fork.'],
+    ['quill', 'gus', '!home4', 'Any luck with their clock?', 'I tried a spoon.', 'It ends with you trying a fork.'],
     ['quill', 'nell', '', 'Your train is the last thing I hear before I go on air.', 'Your show’s the last thing I hear before the tunnel.', 'Then neither of us knows how it ends!'],
     ['nell', 'juno', '', 'Four hundred miles last night.', 'Four hundred yards. Two hundred times.', 'I’d get dizzy.'],
     ['nell', 'fern', '', 'I brought you a seed from the coast.', 'What is it?', 'No idea.', 'Best kind.'],
     ['fern', 'dot', '', 'Your mint is unhappy.', 'It’s a garnish.', 'It knows.'],
     ['dot', 'fern', '', 'You could come round for supper, you know.', 'I could.', 'That’s a yes, from Fern.'],
     ['pip', 'dot', '', 'Can sharks have cake?', 'If they brush.', 'ALL of them?'],
-    ['pip', 'gus', '', 'Why don’t you just draw new hands on it?', '…', 'I have to go and get a pen.'],
+    ['pip', 'gus', '!home4', 'Why don’t you just draw new hands on it?', '…', 'I have to go and get a pen.'],
     ['pip', 'juno', '', 'Have you ever seen a shark?', 'Once. It looked tired.', 'It’s a lot of teeth to brush.'],
     ['marlo', 'fern', 'told1', 'That one had nine leaves on Monday.', 'Ten, now.', 'Good for it.'],
     ['quill', 'fern', 'winter', 'Spring comes, you know. In the end.', 'Shh. They like to be surprised.'],
@@ -277,7 +303,7 @@ module.exports = {
     ['dot', 'nell', 'snow', 'You came through that on a train?', 'Behind a plow. Prettiest night of the year.', 'Take the bun. Take both.'],
     ['nell', 'dot', 'summer', 'Is there anything cold?', 'There’s me, if you ask for the recipe.'],
     ['juno', 'rosa', '', 'I’m only passing.', 'I’ll put you down for never, then. Same as last week.', 'That’s what I like about you, Rosa.'],
-    ['gus', 'rosa', '', 'I’ve had another thought about your clock.', 'Leave it, Gus. I’ve got used to ten past four.'],
+    ['gus', 'rosa', '!home4', 'I’ve had another thought about your clock.', 'Leave it, Gus. I’ve got used to ten past four.'],
     ['theo', 'rosa', 'staff:theo', 'I did the plant by your desk.', 'So did I.', 'It’s going to need a boat.'],
     ['ines', 'theo', 'staff:ines staff:theo', 'Did you take my good mirror?', 'I was cheering up a fern.', 'Did it work?', 'Look at it!'],
     ['wes', 'ines', 'staff:wes staff:ines', 'Crown for the afternoon.', 'It’s smiling, Wes.', 'It’s nervous.'],
@@ -285,6 +311,14 @@ module.exports = {
     ['amara', 'wes', 'staff:amara staff:wes', 'Is that plaster in your hair?', 'It’s mostly plaster now.'],
     ['rosa', 'dot', 'won', 'They had a good night, you know.', 'I can tell. You’ve got the nice cups out.'],
     ['rosa', 'marlo', 'told2 lost', 'Go easy on them this morning.', 'I was going to say well done for going.', 'That’ll do nicely.'],
+    ['linwood', 'sweet', '', 'Would you like the window seat?', 'You ALWAYS ask that.', 'You always want it.'],
+    ['linwood', 'gus', '', 'Is that clock fast?', 'It’s you. You’re slow.', 'Good company, though.'],
+    ['quill', 'linwood', '', 'You’re my fourth listener.', 'You read me nine books.', 'And?', 'I hung up nine times. I’d like to hear the rest.'],
+    ['pip', 'sweet', '', 'Can I have a turn on your stilts?', 'They’re shelves now.', 'Can I have a turn on your shelves?'],
+    ['linwood', 'rosa', '', 'Is there any soup?', 'There’s a table, Abe. You can sit at it.'],
+    ['fern', 'linwood', '', 'There’s a fern in your attic.', 'It’s eleven years old. I talk to it.', 'I know. It told mine.'],
+    ['juno', 'sweet', '', 'I had that tune off somebody under this window.', 'Which way around?', 'The right way. It was a good evening.'],
+    ['sweet', 'marlo', '', 'Did you see me, up the hill?', 'I put you down as ‘company.’', 'Is that good?', 'It’s the best page in the book.'],
   ],
   /* the day before the finale: everybody looks across the street, and nobody says who lives there. One each, said before anything else (chat.js) */
   across: {

@@ -1,7 +1,7 @@
 /* Who says what (data/talk.js). Nobody ever mentions what hasn't happened: a line comes up only while everything in its list is true, and what's true is worked out here from the save and the
    sky. Nobody says the same thing twice until they have said everything that fits. Pure: nothing here draws or saves. */
 'use strict';
-const { REGULARS, STAFF } = require('../data/town.js'), GERM = require('../data/germs.js'), M = require('./memory.js'), DAY = 864e5, LATELY = 2 * DAY, STEPS = [1, 3, 5, 10, 25, 50, 100];
+const { REGULARS, STAFF, AFTER } = require('../data/town.js'), GERM = require('../data/germs.js'), M = require('./memory.js'), DAY = 864e5, LATELY = 2 * DAY, STEPS = [1, 3, 5, 10, 25, 50, 100];
 /* what the nights of a region's story are called, once they've been told: told1 to told3 are Gumwood's */
 const TELLS = { gumwood: 'told', enamel: 'dot', canals: 'juno', bridgeworks: 'gus', papilla: 'fern', echo: 'quill', redline: 'nell', fair: 'pip' };
 /* save: save.js's. sky: world/yard.js look(), { s: the season, part, wet }. who: ids of whoever is in. Gives a Set of words */
@@ -9,6 +9,7 @@ function facts(save, sky, who = [], now = Date.now()) {
   const t = new Set(), on = (k, x) => { if (x) t.add(k); }, best = save.data.best, eve = save.eve, near = eve && now - eve.at < LATELY && now >= eve.at - DAY ? eve : null, any = p => Object.keys(best).some(k => k.startsWith(p) && best[k] > 0);
   if (sky) { t.add(sky.s.name); t.add(sky.part); for (const k of ['snow', 'rain', 'fog']) on(k, sky.wet[k] > .35); }
   if (near) { t.add(near.won ? 'won' : 'lost'); t.add('at:' + (near.r || 'gumwood')); on('again', near.again); on('made', near.friends && near.friends.length); on('bloom', near.bloom); }
+  /* since film 4, in weeks, and whether any of the wrappers never turned up */ const since = best.home4 ? M.ago(best.home4, now) : null; for (let i = 1; i < 6; i++) on('weeks:' + i, since !== null && since >= i * 7); on('short', since !== null && Object.keys(TELLS).some(r => !best['wrap:' + r]));
   const run = near && near.won ? near.run || 0 : 0;
   for (const r in TELLS) for (const k of [1, 2, 3]) on(TELLS[r] + k, best[`told:${r}:${k}:after`]);
   /* the day before the finale (rules/finale.js): all eight told, and nobody's been across the street */ on('across', !best.home1 && Object.keys(TELLS).every(r => best[`told:${r}:3:after`]));
@@ -35,6 +36,8 @@ const dice = (day, k) => { let x = 2166136261; for (const c of day + k) x = Math
 /* which regulars could come by at all, and which three of them are in today */
 const known = (levels, best) => Object.keys(REGULARS).filter(id => id === 'marlo' ? best['told:gumwood:1:after'] : levels[REGULARS[id].room]);
 const today = (levels, best, day) => known(levels, best).sort((a, b) => dice(day, a) - dice(day, b)).slice(0, 3);
+/* and from film 4 on, who came back across the street, and who stayed. weekday: 0 is Sunday */
+const neighbors = (best, weekday) => best.home4 ? !best.home5 || weekday === 0 || weekday === 2 ? ['linwood', 'sweet'] : ['sweet'] : [];
 const fill = (text, save) => text.replace('{friend}', () => save.eve && save.eve.friends && save.eve.friends.length ? GERM.of(save.eve.friends[0]).name : 'somebody').replace('{first}', () => save.first || 'somebody');
 /* ---------- bringing it up ---------- */
 /* something somebody remembers about you, or null: { at, who, text, heard }. list: data/callbacks.js, [who, needs, words]. who: ids that could say it now; could: everyone who ever could, as things are.
@@ -43,4 +46,4 @@ function recall(list, who, could, t, heard, n) {
   const can = ids => list.map((l, i) => i).filter(i => ids.includes(list[i][0]) && fits(list[i][1], t)), all = can(could); if (all.every(i => heard.includes(i))) heard = heard.filter(i => !all.includes(i));
   const left = can(who).filter(i => !heard.includes(i)); if (!left.length) return null; const old = left.filter(i => /\bold:/.test(list[i][1])), from = old.length ? old : left, at = from[n % from.length]; return { at, who: list[at][0], text: list[at][2], heard: [...heard, at] };
 }
-module.exports = { TELLS, facts, fits, pick, pair, recall, known, today, words, needs, fill, IDS: [...Object.keys(STAFF), ...Object.keys(REGULARS)] };
+module.exports = { TELLS, facts, fits, pick, pair, recall, known, today, neighbors, words, needs, fill, IDS: [...Object.keys(STAFF), ...Object.keys(REGULARS), ...Object.keys(AFTER)] };

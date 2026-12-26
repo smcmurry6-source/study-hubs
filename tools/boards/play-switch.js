@@ -1,7 +1,7 @@
 /* Only on Sam's private play link (play-link.mjs puts it there; the site never loads it): any season, hour and weather at the practice.
    It sets window.DP_WHEN, which the game reads as its clock (src/boards/pocket/main.js, world/index.js). It's there while the practice
    has nothing over it, and "As it is" gives the real day back.
-   And three places in the story to jump to, on a copy of the practice: what was played is put by first (KEPT), and "My own practice" brings it back as it was. */
+   And six places in the story to jump to, on a copy of the practice: what was played is put by first (KEPT), and "My own practice" brings it back as it was. */
 (function () {
   var KEY = 'boards-pocket-v1', KEPT = KEY + ':own', GO = 'dps-go', store = function (f) { try { return f(window.localStorage); } catch (e) { return null; } };
   /* the save, as if the story had come this far: all eight places healed, then what's been seen of the finale, long enough ago for the next of it */
@@ -9,7 +9,8 @@
     var D = 1e5 - Math.floor(Date.now() / 864e5), had = s && s.best ? s : { v: 4, born: { t: 0 }, purse: {}, bought: {}, best: {}, last: {}, clinic: { rooms: {} } }, b = had.best;
     ['gumwood', 'enamel', 'canals', 'bridgeworks', 'papilla', 'echo', 'redline', 'fair'].forEach(function (r) { b['story:' + r] = 3; b['wrap:' + r] = b['wrap:' + r] || 1; [1, 2, 3].forEach(function (k) { ['before', 'after'].forEach(function (w) { var t = 'told:' + r + ':' + k + ':' + w; b[t] = b[t] || D + 9; }); }); });
     b.open = Math.max(b.open || 0, 36); b.level = Math.max(b.level || 0, 25); if (!Object.keys(had.purse).length) had.purse = { d: { n: 1, earned: 900, fights: 24, wins: 24 } }; delete had.last.night;
-    ['home1', 'mat', 'home2', 'seat', 'last', 'home3', 'wait1'].forEach(function (k) { delete b[k]; }); if (far !== 'before') { b.home1 = D + 4; b.mat = D + 3; b.home2 = b.seat = D + 2; } if (far === 'after') b.last = D; return had;
+    var all = ['home1', 'mat', 'home2', 'seat', 'last', 'home3', 'home4', 'polite', 'steps', 'lamps', 'home5', 'pillow', 'soup', 'wound', 'job', 'sunday', 'glass', 'door'], upto = { before: 0, last: 4, after: 5, open: 6, up: 10, all: 18 }[far];
+    all.concat('wait1').forEach(function (k) { delete b[k]; }); all.slice(0, upto).forEach(function (k, i) { b[k] = D + 3 * (upto - i); }); if (far === 'after') b.last = D; if (upto > 5) b.wait1 = 1; return had;
   }
   /* before the game reads its save: this runs as the page loads */
   store(function (L) {
@@ -24,7 +25,7 @@
     '#dps div{width:210px;margin-top:6px;padding:10px 12px 12px;border:3px solid #2a1b30;background:#fff1d6}#dps label{display:block;margin-top:6px}#dps select{display:block;width:100%;min-height:44px;margin-top:2px;font:inherit;color:inherit;background:#fff;border:2px solid #b98a55}@media(max-height:500px){#dps div{position:absolute;left:100%;top:-60px;margin:0 0 0 8px;width:380px;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}';
   function start() {
     var el = document.createElement('div'); el.id = 'dps'; el.hidden = true;
-    el.innerHTML = '<style>' + css + '</style><button type="button" aria-expanded="false">Season, story</button><div hidden><label>The story<select data-story><option value="own">My own practice</option><option value="before">Before the ending</option><option value="last">The last night</option><option value="after">After the last night</option></select></label>' + LISTS.map(function (l) { return '<label>' + l[1] + '<select data-k="' + l[0] + '">' + l[2].map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select></label>'; }).join('') + '</div>';
+    el.innerHTML = '<style>' + css + '</style><button type="button" aria-expanded="false">Season, story</button><div hidden><label>The story<select data-story><option value="own">My own practice</option><option value="before">Before the ending</option><option value="last">The last night</option><option value="after">After the last night</option><option value="open">The bakery opens (film 4)</option><option value="up">The way up (film 5, tonight)</option><option value="all">After everything</option></select></label>' + LISTS.map(function (l) { return '<label>' + l[1] + '<select data-k="' + l[0] + '">' + l[2].map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select></label>'; }).join('') + '</div>';
     var b = el.querySelector('button'), box = el.querySelector('div'), get = function (k) { return el.querySelector('[data-k=' + k + ']').value; };
     b.onclick = function () { box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); };
     var story = el.querySelector('[data-story]'), at = store(function (L) { return L.getItem(KEPT) !== null && L.getItem(GO + '-at'); }) || 'own'; story.value = at;

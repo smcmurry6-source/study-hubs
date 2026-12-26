@@ -186,7 +186,7 @@ module.exports = function open(root, engine, url) {
     path() { if (R === LAST) return straight(); now = screens.map(page, n, { sky: more2() ? more2().packing.tonight(n) : n.mood ? MOODS[n.mood].name : '', art: W.map(Math.min(3, save.far(TALE()))), text: lesson('path') || (n.path.stops.flat().some(s => s.kind === 'tough') ? lesson('tough') : ''), onGo: async k => { if (phase !== 'path') return; const by = n.swapped; nights.go(n, k); did(); await off(); if (n.swapped && !by) rode(); stop({ came: true }); },
       onPolish: polishes() ? () => { if (phase !== 'path') return; sound.play('tap'); polish1('Back to the path', again); } : null,
       onTrim: trims() ? () => { if (phase !== 'path') return; sound.play('tap'); trim1('Back to the path', again); } : null,
-      onStalls: R === 'fair' && n.betAt !== n.at && nights.money(n) >= 10 ? () => { now = null; window.BoardsPocket_fair.stalls({ page, n, sound, phase: () => phase, did, again }); } : null }); },
+      onStalls: R === 'fair' && n.betAt !== n.at && nights.money(n) >= 10 ? () => { now = null; window.BoardsPocket_fair.stalls({ page, n, sound, phase: () => phase, did, again }); } : null }); if (more2() && chat.words) more2().lamp($('panel'), k => save.has(k), chat.words.lamps, new Date().getDay()); },
     pick() {
       screens.pick(page, n, { text: lesson('pick'), title: n.at < 0 ? 'From your dental lab' : 'Take one with you', onTake: k => { if (phase !== 'pick') return; nights.take(n, k); did('card'); if (k === null) next(); else got(); }, onReroll: () => { nights.reroll(n); did('deal'); again(); } });
     },
@@ -244,10 +244,10 @@ module.exports = function open(root, engine, url) {
   }
   /* the end of the story, a part at a time (rules/finale.js says when, regions/finale.js has it). Gives the part that was seen, or null. What can't be fetched is told another time: gone, so it isn't asked for again today */
   async function finale(when) {
-    const k = intro && !gone ? finis.due(save, when, Date.now()) : null; if (!k) return null; setPhase('act'); $('panel').hidden = true; page.layout();
-    try { await Promise.all([more(), fetched('finale'), W.people()]); } catch (e) { gone = true; return null; } if (closed) return null; setting(); const F = window.BoardsPocket_finale, T = F.WORDS[k], reel = more2().endings('finale').find(f => f.id === k);
-    if (reel) { if (!await intro.staged(reel, 'finale')) { gone = true; return null; } } else await speak(T.names, T.lines, F.face(W)); if (closed) return null;
-    finis.mark(save, k, Date.now()); sync.soon(); setPhase('act'); $('panel').hidden = true; page.layout(); sound.song(W.sky.part); return k;
+    const k = intro && !gone ? finis.due(save, when, Date.now()) : null; if (!k) return null; const id = finis.LATER[k] === undefined ? LAST : 'every'; setPhase('act'); $('panel').hidden = true; page.layout();
+    try { await Promise.all([more(), fetched(LAST).then(() => id === LAST || fetched(id)), W.people()]); } catch (e) { gone = true; return null; } if (closed) return null; setting(); const F = window['BoardsPocket_' + id], T = F.WORDS[k], reel = more2().endings(id).find(f => f.id === k);
+    if (reel) { if (!await intro.staged(reel, id)) { gone = true; return null; } } else await speak(T.names, T.lines, F.face(W)); if (closed) return null;
+    finis.mark(save, k, Date.now()); if (k === 'home5') picked = 'gumwood'; sync.soon(); setPhase('act'); $('panel').hidden = true; page.layout(); sound.song(W.sky.part); return k;
   }
   /* on the way down: whatever the story has for this evening, and then tonight */
   async function evening() { while (!closed && await finale('evening')) { /* there may be another */ } if (!closed) lobby(); }
@@ -290,7 +290,7 @@ module.exports = function open(root, engine, url) {
   const more2 = () => window.BoardsPocketMore && look && window.BoardsPocketMore;
   function dressed() { const night = n, on = () => { const P = more2(); if (closed || n !== night || !P) return; W.wear(P.wear(n.kit, n.helper && n.helper.id)); W.weather(P.weather(n.mood, n.family)); }; W.wear(null); W.weather(null); if (more2()) on(); else more().then(on, () => { /* he goes as he is */ }); }
   /* down there */
-  function down() { inside = false; chat.night(); more().catch(() => { /* nothing to notice, tonight */ }); W.go(R); if (R === LAST) W.sprout('layer', 0); W.well(save.far(TALE()), save.far(FLOWERS())); W.wrapper(save.has(told(1, 'after')) && !save.has('wrap:' + R)); W.scene('fight'); W.reset(); }
+  function down() { inside = false; chat.night(); more().catch(() => { /* nothing to notice, tonight */ }); W.go(R); W.oil(save.has('home5')); if (R === LAST) W.sprout('layer', 0); W.well(save.far(TALE()), save.far(FLOWERS())); W.wrapper(save.has(told(1, 'after')) && !save.has('wrap:' + R)); W.scene('fight'); W.reset(); }
   const music = () => { sound.start(); sound.play('lock'); below(); $('panel').hidden = true; };
   async function begin(t, { kit = 'student', helper = null, depth = 0 }) {
     if (phase !== 'title') return; if (R !== LAST) save.mark(TURN(), save.far(TURN()) + 1); music(); const pal = helper && t.pals.find(p => p.id === helper); e = null; setPhase('act'); page.layout(); if (!await arrived(t.teach === 1)) return; if (t.teach !== 1) { await tell(t.story, 'before'); if (closed) return; below(); }

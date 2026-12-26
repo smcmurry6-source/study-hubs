@@ -6,6 +6,9 @@ module.exports = ({ said, look, person, tim, BED, note, desk, PIN, PINS }) => {
   const { DARKER, CORAL, WOOD } = PIN, WELL = [[24, 54], [50, 126], [43, 43], [13, 110]], ROSE = [.6, .17, .25], MILK = [.86, .72, .62], CLOTH = [.27, .07, .15], LIT = [1, .86, .5], SAW = [.66, .43, .3], SEATS = [[.36, .13, .27], [.26, .09, .22], [.17, .06, .17], [.1, .04, .12]];
   /* when each of the five is heard, when each row of lamps goes out, and when each of the eight words is lit (tools/pocket/music/fx.py gapped, darkened, readout) */
   const GAPPED = [0, .6, 1.2, 2.4, 3], DARKENED = [.3, .62, .92, 1.2, 1.46, 1.7, 1.92, 2.12, 2.6], READ = [0, .62, 1.24, 2, 2.9, 3.52, 4.14, 4.9];
+  /* the board as it is, for whoever hears it: only the words that were found, and a gap for each that wasn't. Without a gap, it's the beat's own */
+  const ALL = 'The front desk, late. The last word is pinned to the board of candy wrappers, and the light goes over them one at a time: come and see me I kept your seat. Mason, the orange cat, reads it too.';
+  const found = has => { const l = PINS.map(([r, w]) => r === 'fair' || has('wrap:' + r) ? w : 'a gap'); return l.includes('a gap') ? `The front desk, late. Another word is pinned to the board of candy wrappers, and the light goes over them one at a time: ${l.join(', ')}. Mason, the orange cat, reads it too.` : ALL; };
   return {
     song: 'story', heard: { tent: 'uneasy', chair: 'funny', dark: null, small: 'sad', seat: null, board: null }, air: { tent: 'fair', chair: 'practice', dark: null, small: null, seat: 'fair3', board: null },
     turns: { tent: ['fair', 'opening'], chair: ['rooms', 'people', 'decor'], dark: ['fair', 'opening'], small: ['fair', 'opening'], seat: ['burrow', 'fair', 'opening'], board: ['fair', 'opening'] }, wide: { seat: 250 },
@@ -16,7 +19,7 @@ module.exports = ({ said, look, person, tim, BED, note, desk, PIN, PINS }) => {
       { ...said('fair', 3, 7600), s: 'dark', still: 5, fx: [[.2, 'darkened'], [4.2, 'unmasked']], alt: 'The lamps go out, a row at a time, until there’s only the spotlight. The Ringmaster takes off the mask.' },
       { s: 'small', who: 'Somebody small', say: 'You’re not him.', ms: 5200, still: 2.6, fx: [[1.5, 'sweet']], alt: 'An empty coat, a hat and a pair of stilts, in a heap. Beside them is a very small germ, all sugar, looking up at the lamp on Timmy’s head.' },
       { ...said('fair', 5, 7600), s: 'seat', still: 6, alt: 'The Night Fair, put right, with somebody in every seat of the big wheel. Sweet is in the front row under a blanket. The seat beside it has a ribbon on it, and nobody in it.' },
-      { s: 'board', ms: 10600, still: 9, fx: [[1.2, 'lock'], [2.6, 'readout']], alt: 'The front desk, late. The last word is pinned to the board of candy wrappers, and the light goes over them one at a time: come and see me I kept your seat. Mason, the orange cat, reads it too.' },
+      { s: 'board', ms: 10600, still: 9, fx: [[1.2, 'lock'], [2.6, 'readout']], alt: ALL, read: found },
     ],
     sets(k) {
       const { w, E, put, light, shade, box, X, Y, ease, rnd, NIGHT, WARM } = k, inside = (folk, cat) => w.practice(0, { folk, cat }), flick = i => 1 + (k.still ? 0 : .05 * Math.sin(w.time * 9 + i * 7) * Math.sin(w.time * 5.3 + i * 3)), now = () => k.still ? 0 : w.time;
