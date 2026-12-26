@@ -348,7 +348,7 @@ is being built.
   **How long it is,** from the simulator (a middling practice; the middle of 400 nights): 22 questions at 40% right, 17 at 70%, 14 at 100%, and 5 to 95% of nights within five of that. It can't be lost at any rate.
   Look at it with `node tools/pocket/look.js <dir> last` (`--from 0` to `7` for a layer, `4` starts after the camp, `--right 0.7`), and at film 3 with `look.js <dir> finale --jobs 4`. `game-last.test.js` has its rules; `game-play.js --only finale` plays all of it, closed twice on the way.
   **The sheets that share a slot** (`PLACE` in `engine.js`) can't be up at once: `gumwood` and `finale` do, so film 3's street below is Gumwood's own layers from the `burrow` sheet. **Room:** `finale.js` is 21.5 of 24 KB gzipped with its frame table fetched apart (`game/finale.json`),
-  so films 4 and 5 want a second script. `pocket.js` with its CSS is 176 of 180.
+  so films 4 and 5 want a second script. `pocket.js` with its CSS is 178 of 180.
   *Left to DP-18c:* seeing the night's film again from the almanac, and the `!home3` lines (Sweet and the initials) that are now untrue. *Left to DP-18d:* in film 3 the five notes are five gold notes going up with **no sound of their own**; the hum, the piano and the last night's own song.
 - [ ] **DP-18c Every window.** Films 4 and 5, the ten talks, the old lines retired, Linwood and Sweet by day, the lamp in a window whenever Timmy's down, the clock running, everything in "Things to read", the paper, the 39
   callbacks, and the eight wordless pictures. *Needs* DP-18b.
