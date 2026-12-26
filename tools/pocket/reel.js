@@ -1,5 +1,5 @@
-// A recording of how a region's story ends (world/ending.js), or of the opening, with its sound, to send someone. Kept out of the repo: give a path outside it.
-//   node tools/pocket/reel.js <out.mp4> [--region gumwood|opening] [--beats 12-15] [--size phone|laptop] [--day 2027-04-22] [--fps 15]
+// A recording of how a region's story ends (world/ending.js), of the opening, or of one of the finale's films (home1, home2), with its sound, to send someone. Kept out of the repo: give a path outside it.
+//   node tools/pocket/reel.js <out.mp4> [--region gumwood|opening|home1] [--beats 12-15] [--size phone|laptop] [--day 2027-04-22] [--fps 15]
 // It plays twice. Once as it is, for the sound and the second each beat began; then again with the clock stopped, a picture at a time, so nothing in it stutters however slow this machine is.
 // The sound has to be there first: python3 tools/pocket/music/render.py, or, if nothing in it changed, the files the audio site has, into tools/pocket/music/out/ (tools/pocket/sounds.mjs).
 'use strict';
@@ -9,11 +9,12 @@ const args = process.argv.slice(2), flag = (k, d) => { const i = args.indexOf(k)
 if (!out || out.startsWith(root + path.sep)) { console.error('Give a file outside the repo, like /tmp/ending.mp4'); process.exit(1); }
 const { files } = JSON.parse(fs.readFileSync(src + 'sound/list.json', 'utf8')), OUT = path.join(root, 'tools/pocket/music/out/'), gone = Object.keys(files).filter(n => !fs.existsSync(OUT + n + '.mp3')); if (gone.length) { console.error(`${gone.length} sounds aren't in ${OUT}`); process.exit(1); }
 for (const f of fs.readdirSync(src + 'regions')) if (/^[a-z]+\.js$/.test(f)) require(src + 'regions/' + f);      // each brings its own film
-const start = region === 'opening', beats = start ? require(src + 'data/opening.js') : require(src + 'world/ending.js')(region).beats, [first, final] = some ? some.split('-').map(Number) : [0, beats.length - 1], cuts = beats.map((b, i) => i).filter(i => !i || beats[i].s !== beats[i - 1].s), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reel-')), before = Object.keys(require(src + 'data/patients.js')), done = before.slice(0, before.indexOf(region) + 1), told = done.flatMap(r => [1, 2, 3].flatMap(k => ['before', 'after'].map(w => [`told:${r}:${k}:${w}`, 1]))).slice(0, -1);      // the regions before it are over with
+const start = region === 'opening', finale = require(src + 'world/ending.js')('finale'), part = finale.findIndex(f => f.id === region), beats = start ? require(src + 'data/opening.js') : (finale[part] || require(src + 'world/ending.js')(region)).beats, [first, final] = some ? some.split('-').map(Number) : [0, beats.length - 1], cuts = beats.map((b, i) => i).filter(i => !i || beats[i].s !== beats[i - 1].s), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reel-')), before = Object.keys(require(src + 'data/patients.js')), done = part < 0 ? before.slice(0, before.indexOf(region) + 1) : before, told = done.flatMap(r => [1, 2, 3].flatMap(k => ['before', 'after'].map(w => [`told:${r}:${k}:${w}`, 1]))).slice(0, part < 0 ? -1 : undefined);      // the regions before it are over with
 /* the opening is somebody's who has nothing yet, but has said yes to the music */
 const save = () => start ? { v: 4, born: { t: 0 }, last: { sound: { at: Date.UTC(2026, 11, 24), v: true } } } : ({ v: 4, born: { t: 0 }, purse: { d: { n: 1, earned: 900, fights: 9, wins: 6 } }, bought: { 'steri:1': 200, 'xray:1': 450, 'pharmacy:1': 600 }, last: { sound: { at: Date.UTC(2026, 11, 24), v: true } }, clinic: { rooms: {} },
-  best: { level: 6, open: 36, ...Object.fromEntries(done.flatMap(r => [['story:' + r, 3], ['flowers:' + r, 9], ['wrap:' + r, 1]])), ...Object.fromEntries(['winter', 'spring', 'summer', 'fall'].map(s => ['season:' + s, 9999])), ...Object.fromEntries(told), ...Object.fromEntries(Object.keys(LESSONS).map(k => ['seen:' + k, 1])) } });
-const BEGIN = start ? '#dp-new' : '#dp-continue', [width, height] = size === 'laptop' ? [1366, 768] : [390, 844];
+  best: { level: 6, open: 36, ...Object.fromEntries(done.flatMap(r => [['story:' + r, 3], ['flowers:' + r, 9], ['wrap:' + r, 1]])), ...Object.fromEntries(['winter', 'spring', 'summer', 'fall'].map(s => ['season:' + s, 9999])), ...Object.fromEntries(told), ...(part > 0 && { home1: 1, mat: 1, wait1: 1 }), ...Object.fromEntries(Object.keys(LESSONS).map(k => ['seen:' + k, 1])) } });
+/* the finale's begin on the way down */
+const BEGIN = start ? '#dp-new' : part < 0 ? '#dp-continue' : '#dp-tonight', [width, height] = size === 'laptop' ? [1366, 768] : [390, 844];
 
 async function open(b, loud) {
   const ctx = await b.newContext({ viewport: loud ? { width: 320, height: 300 } : { width, height }, deviceScaleFactor: loud || size === 'laptop' ? 1 : 2, serviceWorkers: 'block' }); await guard(ctx); await ctx.routeWebSocket(/.*/, ws => ws.close());
@@ -24,7 +25,7 @@ async function open(b, loud) {
     let made; Object.defineProperty(window, 'BoardsPocket', { get: () => made && ((r, e, u) => window.game = made(r, e, u)), set: f => { made = f; } }); if (!loud) return;
     const to = AudioNode.prototype.connect; window.tapes = new Map(); AudioNode.prototype.connect = function (d, ...a) { if (d instanceof AudioDestinationNode) { let m = window.tapes.get(this.context); if (!m) window.tapes.set(this.context, m = this.context.createMediaStreamDestination()); to.call(this, m); } return to.call(this, d, ...a); };
   }, [save(), { day, hour: 11, weather: { rain: 0, snow: 0, fog: 0 } }, loud]);
-  await p.goto('http://127.0.0.1/hubs/boards/#more/arcade/deep-pocket'); await p.waitForSelector(BEGIN, { timeout: 60000 }); return { ctx, p };
+  await p.goto('http://127.0.0.1/hubs/boards/#more/arcade/deep-pocket'); if (part >= 0) { await p.waitForSelector('#dp-continue', { timeout: 60000 }); await p.click('#dp-continue'); } await p.waitForSelector(BEGIN, { timeout: 60000 }); return { ctx, p };
 }
 /* as it is, for its sound: when each beat began, in seconds since the tape did */
 async function listen(b) {
