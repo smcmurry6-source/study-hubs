@@ -69,7 +69,7 @@ const STEPS = {
 /* what goes to the server: the same save, with the lines of these two closer together */
 const TIGHT = ['best', 'bought'];
 function packed(s) {
-  const to = { ...s, tight: {} };
+  const to = { ...s, clinic: require('./rules/clinic.js').snapshot(s), tight: {} };
   for (const part of TIGHT) {
     const by = {}, left = {}; for (const [k, n] of Object.entries(s[part])) { const i = k.indexOf(':'), pre = i < 0 ? '' : k.slice(0, i); if (/\s/.test(k) || i === 0 || !Number.isFinite(n)) left[k] = n; else (by[pre] || (by[pre] = [])).push(k.slice(i + 1) + ' ' + n); }
     delete to[part]; if (Object.keys(left).length) to[part] = left; to.tight[part] = Object.fromEntries(Object.entries(by).map(([k, l]) => [k, l.join(' ')]));

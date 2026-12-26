@@ -385,7 +385,10 @@ is being built.
 
 ## Part 4: together, and out the door
 
-- [ ] **DP-19 Classmates.** Visiting, gifts, the weekly challenge, the class boss, on the server from DP-03.
+- [x] **DP-19 Classmates.** Visiting, gifts, the weekly challenge, the class boss, on the server from DP-03.
+  *Built 2026-12-26.* Open Classmates at the practice. `ui/classmates.js` uses v111 and `rules/clinic.js` packs only the public look. Append to its two lists.
+  `rules/weekly.js` bookmarks the weekly path on this device. The server scores first answers and supplies the stamps. Ten count toward the boards milestone.
+  Test with `node tools/ci/game-play.js --only classmates` (fixtures). Sam says v111 is pending despite the older DP-03 entry. No migration run here.
 - [ ] **DP-19b The Crown Harbor collection.** Everything in [REWARDS.md](REWARDS.md): 26 pieces for Timmy and Timmy's place, earned by boards
   progress and never sold, and 15 trophies on the boards shelf. It comes here because it needs all eight regions, the story and the weekly
   challenge to exist. May take two sessions, the drawings first. Send Sam the contact sheets, light and dark, and go on building.

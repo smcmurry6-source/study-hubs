@@ -1065,6 +1065,10 @@ w.E = await Engine(cv, ART, o.url, () => { if (!closed) o.onLost(); });
 if (o.gone && o.gone()) { api.close(); return api; }
 B.dress();
 { const r = w.E.SPR.timA.f[0]; art.timmy = w.E.still('timA', 0, { crop: [Math.max(0, r[4] - 24), 1, 46, 38] }); }
+api.statue = id => {
+const L = B.api.look(id);
+return api.still(L.sheet || 'gerA', 0, { map: L.map, tag: 'class-' + id });
+};
 api.face = id => {
 if (art['face:' + id]) return art['face:' + id]; const L = B.api.look(id), n = L.sheet || 'gerA', s = w.E.SPR[n]; if (!s) return art.timmy;
 const r = s.f[0], [dx, dy, wide] = L.face, h = Math.round(wide * .83); return art['face:' + id] = w.E.still(n, 0, { crop: [r[4] + dx - (wide >> 1), r[5] - dy - (h >> 1), wide, h], map: L.map });
@@ -1162,6 +1166,7 @@ const SHELL = `
 <p id="dp-hint"></p>
 <div id="dp-row"><div id="dp-energy"></div><div id="dp-hand"></div><button id="dp-end" type="button">End turn</button></div>
 </section>
+<button type="button" class="dp-choice" id="dp-class">Classmates</button>
 <nav id="dp-home" aria-label="Your practice" hidden></nav>
 <section id="dp-place" aria-label="Your things" hidden></section>
 <p id="dp-now" hidden></p>
@@ -2190,12 +2195,12 @@ return { look, list, floor, face, more, call, seat, carry: show, get busy() { re
 def("ui/question.js", function(module, require){
 'use strict';
 const { esc } = require("ui/kit.js");
-function ask(page, engine, { q, line, riddle, risk = 'double pain', onPick, onLock }) {
+function ask(page, engine, { q, line, riddle, weekly, risk = 'double pain', onPick, onLock }) {
 const locks = () => page.all('#dp-panel .dp-lock');
 const card = engine.card(q, { ctx: 'game', hold: true, onPick: () => { locks().forEach(b => { b.disabled = false; }); onPick(); } });
 const p = page.sheet(`<div class="dp-body">${line ? `<div class="dp-tagline">${esc(line)}</div>` : ''}</div>
 ${riddle ? '<div class="dp-foot"><button type="button" class="dp-lock" id="dp-unsure" disabled>Lock it in</button></div>'
-: `<div class="dp-foot dp-two"><button type="button" class="dp-lock" id="dp-unsure" disabled>Not sure<small>Play it safe</small></button><button type="button" class="dp-lock dp-sure" id="dp-sure" disabled>I’m sure<small>Heal and do double, or ${risk}</small></button></div>`}`, 'Question');
+: `<div class="dp-foot dp-two"><button type="button" class="dp-lock" id="dp-unsure" disabled>Not sure<small>${weekly ? "I’m guessing" : "Play it safe"}</small></button><button type="button" class="dp-lock dp-sure" id="dp-sure" disabled>I’m sure<small>${weekly ? "I know this" : "Heal and do double, or " + risk}</small></button></div>`}`, 'Question');
 p.querySelector('.dp-body').append(card);
 const lock = sure => { const pick = card.__picks()[0]; if (typeof pick === 'number') onLock(sure && !riddle, pick, card.__fix); };
 page.$('unsure').onclick = () => lock(false); if (!riddle) page.$('sure').onclick = () => lock(true);
@@ -2858,6 +2863,57 @@ return ms < Math.max(2000, words * 1000 / 15);
 }
 module.exports = { make, usable, rushed };
 });
+def("rules/clinic.js", function(module, require){
+'use strict';
+const T = require("data/things.js"), R = require("data/rooms.js"), staff = Object.keys(require("data/staff.js")), P = require("rules/place.js");
+const rooms = 'op wait steri hygiene xray pharmacy break op2 library lab terrarium kids surgery garden yard'.split(' ');
+const kinds = 'drawing letter plant k-gumwood k-enamel k-canals k-bridgeworks k-papilla k-echo k-redline k-fair k-winter k-spring k-summer k-fall k-clock k-diploma k-jar pal-gingi pal-trep pal-fuso pal-mutans pal-lacto pal-gremlin pal-wisp pal-faecalis pal-raft pal-screw pal-overbite pal-elastic pal-candida pal-fever pal-lacework pal-echo pal-crack pal-bats pal-platelets pal-mixup pal-highlow pal-toffee pal-ticket pal-firsttooth a-nights a-stories a-deep a-run a-friends a-flowers a-cases a-good a-rooms a-decor a-wrappers a-secrets a-hats a-cured a-jobs a-boards dinghy crate barrel buoy anchor tank wheel oars net ropemat cakes oven cafe cafechair flour racks menu pans pretzel gingham fig bench fountain cacti dome orchid trellis ferns pressed mossrug grandfather geartable rivet musicbox pipelamp robot cuckoo gears gauges clockrug telescope moon orrery daybed charts starlamp starchart comet phases skyrug horse popcorn bigtop drum striker balloons masks marquee bunting bigtoprug stove rocker logs canoe stump bear snowshoes walllamp quilt plaid couch egg glasstable arc snake records ring abstract ledge whiterug oldchair cabinet treadle molar jars banker toothchart shopsign photos runner slide blocks teddy shark train nightlight mural growth kite hopscotch'.split(' ');
+const digit = n => n.toString(36), parts = ['paper', 'floor'];
+function snapshot(s) {
+const clinic = { rooms: s.clinic.rooms }, put = [], skin = [];
+for (const id of Object.keys(R)) for (const part of parts) {
+const v = s.last[part + ':' + id]?.v;
+if (typeof v === 'string' && /^[a-z0-9]+$/.test(v)) skin.push(id + ':' + part + ':' + v);
+}
+const team = staff.filter(id => s.bought['s:' + id] != null);
+if (team.length) clinic.staff = team;
+if (skin.length) clinic.skin = skin.join(' ');
+for (const [i, k] of kinds.entries()) {
+const t = T[k], need = t?.needs, tier = need && s.best[need[0]] || 0;
+const count = !t || t.set ? 0 : need ? +(tier >= need[1]) : Math.min(t.most, s.best['thanks:' + k] || 0);
+for (let n = 1; n <= count || s.bought['d:' + k + ':' + n] != null; n++) {
+const id = k + ':' + n, line = s.put[id], words = (line || t?.start?.[n - 1] || '').split(' ');
+const [room, side, c, r, turn = 0, when] = words;
+if (!rooms.includes(room) || !/^[flbr]$/.test(side) || ![c, r, turn].every(x => /^\d+$/.test(x) && +x < 36)) continue;
+const metal = k.startsWith('a-') ? Math.min(tier, 3) : 0;
+put.push({ id, at: line ? parseInt(when, 36) : Infinity, code: digit(i).padStart(2, '0') + digit(rooms.indexOf(room)) + side + digit(+c) + digit(+r) + digit(+turn) + metal });
+}
+}
+if (put.length) clinic.layout = put.sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1)).map(x => x.code).join('');
+return clinic;
+}
+function visit(c, sets) {
+const levels = {}, dress = {}, counts = {}, lines = {}, metals = {};
+for (const id of Object.keys(R)) {
+const n = c.rooms?.[id];
+if (R[id].own || n) levels[id] = Number.isInteger(n) && n >= 1 && n <= 3 ? n : R[id].own || 1;
+}
+for (const item of typeof c.skin === 'string' ? c.skin.split(' ') : []) {
+const [room, part, v] = item.split(':');
+if (Object.hasOwn(levels, room) && parts.includes(part) && Object.values(sets).some(s => s[part][0] === v)) (dress[room] ||= {})[part] = v;
+}
+let at = 0;
+for (const code of typeof c.layout === 'string' ? c.layout.match(/.{8}/g) || [] : []) {
+const [a, b, room, , x, y, turn, m] = [...code].map(x => parseInt(x, 36)), k = kinds[a * 36 + b];
+if (!T[k] || !rooms[room] || !/^[a-z0-9]{3}[flbr][a-z0-9]{2}[0-3]{2}$/.test(code) || counts[k] >= T[k].most) continue;
+const n = counts[k] = (counts[k] || 0) + 1;
+lines[k + ':' + n] = { at: ++at, v: [rooms[room], code[3], x, y, turn].join(' ') };
+metals[k] = P.metal({ far: () => m }, k);
+}
+return { levels, dress, staff: staff.filter(k => Array.isArray(c.staff) && c.staff.includes(k)), list: P.settle(counts, levels, lines).map(t => ({ ...t, metal: metals[t.kind] })) };
+}
+module.exports = { snapshot, visit, kinds };
+});
 def("save.js", function(module, require){
 'use strict';
 const ROOMS = require("data/rooms.js"), STAFF = require("data/staff.js"), { GERMS } = require("data/germs.js");
@@ -2884,7 +2940,7 @@ return { ...s, last, put };
 };
 const TIGHT = ['best', 'bought'];
 function packed(s) {
-const to = { ...s, tight: {} };
+const to = { ...s, clinic: require("rules/clinic.js").snapshot(s), tight: {} };
 for (const part of TIGHT) {
 const by = {}, left = {}; for (const [k, n] of Object.entries(s[part])) { const i = k.indexOf(':'), pre = i < 0 ? '' : k.slice(0, i); if (/\s/.test(k) || i === 0 || !Number.isFinite(n)) left[k] = n; else (by[pre] || (by[pre] = [])).push(k.slice(i + 1) + ' ' + n); }
 delete to[part]; if (Object.keys(left).length) to[part] = left; to.tight[part] = Object.fromEntries(Object.entries(by).map(([k, l]) => [k, l.join(' ')]));
@@ -3132,12 +3188,71 @@ def("server.js", function(module, require){
 module.exports = {
 who() { try { return localStorage.getItem('sh_visitor_id') || ''; } catch (e) { return ''; } },
 busy: () => !!(window.shDb && window.shDb.busy()),
-ask: (fn, args) => window.shGame && args.p_visitor ? window.shGame.ask(fn, args) : Promise.resolve(null),
+ask: (fn, args) => window.shGame && (args.p_visitor || fn === 'get_game_clinic' && args.p_key) ? window.shGame.ask(fn, args) : Promise.resolve(null),
 beacon(fn, args) {
 const c = window.shSupabase; if (!c || !c.supabaseUrl || window.shAutomated || !args.p_visitor) return; const body = JSON.stringify(args);
 try { fetch(c.supabaseUrl + '/rest/v1/rpc/' + fn, { method: 'POST', keepalive: body.length < 60000, headers: { apikey: c.supabaseKey, Authorization: 'Bearer ' + c.supabaseKey, 'Content-Type': 'application/json' }, body }).catch(() => {}); } catch (e) { }
 },
 };
+});
+def("rules/weekly.js", function(module, require){
+'use strict';
+const tonight = require("rules/tonight.js"), key = 'boards-pocket-v1:week';
+module.exports = function weekly({ you }, store, bank) {
+const ids = you.ids, stamp = you.started, all = ids.map(id => bank.byId.get(id));
+if (!ids.length || all.some(q => !q)) return null;
+let old;
+try { old = JSON.parse(store.getItem(key)); } catch (e) { }
+if (!old || old.stamp !== stamp) old = {};
+const marks = new Map(Array.isArray(old.marks) ? old.marks.filter(a => Array.isArray(a) && ids.includes(a[0])) : []);
+const first = new Map(Array.isArray(old.first) ? old.first.filter(a => Array.isArray(a) && ids.includes(a[0])) : marks);
+const save = run => {
+try { store.setItem(key, JSON.stringify({ stamp, marks: [...marks], first: [...first], run })); } catch (e) { }
+};
+return {
+was: tonight.unpack(old.run), clinic: old.run === false, save,
+next: () => all.find(q => !marks.has(q.id)),
+line: () => `Weekly challenge · ${marks.size + 1} of ${ids.length}`,
+answer(id, sure, ok) { if (!first.has(id)) first.set(id, sure === ok); marks.set(id, first.get(id)); save(false); },
+score: () => Math.round(100 * [...marks.values()].filter(Boolean).length / ids.length),
+reset() { marks.clear(); save(false); },
+};
+};
+});
+def("ui/town.js", function(module, require){
+'use strict';
+const { esc, count } = require("ui/kit.js"), { GERMS } = require("data/germs.js"), { REGIONS } = require("data/regions.js");
+const people = require("data/patients.js"), kits = require("data/kits.js"), moods = require("data/moods.js");
+const giants = 'calculus cavity lodger bruxa shaggy wisdom storm ringmaster crater dentures whitespot redcomplex'.split(' ');
+const patient = w => people[w.region].name;
+function ticket(w) {
+return `<div class="dp-ticket"><b>${patient(w)} · ${REGIONS.find(r => r.id === w.region).name}</b><br>${kits[w.kit].name} kit · ${moods[w.mood].name} · ${count(w.n,'question')}</div>
+<p class="dp-lead">Same path for everyone. Finish any questions left at the clinic for your stamp. Come back here on this device to resume. Your regular night stays put.</p>`;
+}
+function town({ save, sync, world, fetched }) {
+function statues({ boss, last }) {
+for (const b of [boss, last]) if (b?.statue) save.mark('statue:' + b.month.slice(5,7));
+sync.soon();
+}
+function boss({ boss: b, last }, sheet, menu) {
+if (!b) return sheet('Class boss','<p class="dp-lead">Nothing at the edge of town yet.</p>',menu,'Classmates');
+const i = Number(b.month.slice(5,7)) - 1, id = giants[i], hp = b.hp - b.hits;
+const owned = giants.filter((_,j) => save.has('statue:' + String(j + 1).padStart(2,'0')));
+const p = sheet('Class boss', `<div class="dp-giant"><img data-face="${id}" alt=""><b>${esc(GERMS[id].name)}</b>
+<div class="dp-life"><div style="width:${100 * hp / b.hp}%"></div></div>
+${b.fell_at ? b.statue ? 'Down! You earned a statue.' : 'The class won!' : hp.toLocaleString('en-US') + ' of ' + b.hp.toLocaleString('en-US') + ' health left'}</div>
+<div class="dp-score"><b>Class · ${b.hits.toLocaleString('en-US')}</b><span></span><b>You · ${b.mine}</b></div>
+<p class="dp-lead">Every right answer in Boards takes off one health, here or in the bank. The count updates every few minutes. Bring it down this month and everyone who helped gets a statue.</p>
+${last ? '<p class="dp-lead">Last month · ' + (last.statue ? 'You earned a statue!' : last.fell_at ? 'The class won!' : 'It wandered off. It’ll be back.') + '</p>' : ''}
+<h2>Your statues · ${owned.length}/12</h2><div class="dp-statues">${owned.map(k => `<div><img data-face="${k}" alt="">${esc(GERMS[k].name)}</div>`).join('')}</div>`, menu, 'Classmates');
+for (const img of p.querySelectorAll('[data-face]')) {
+const k = img.dataset.face;
+fetched(GERMS[k].region).then(() => { if (img.isConnected) img.src = world.statue(k); }, () => {});
+}
+}
+return { boss, statues, patient, ticket };
+}
+module.exports = town;
 });
 def("main.js", function(module, require){
 'use strict';
@@ -3165,9 +3280,10 @@ let intro = null, hour0 = null;
 const setPhase = p => { if (intro && intro.at(p)) return; if (p !== phase && (phase === 'home' || QUIET.includes(phase))) page.hush(); phase = p; $('bagBtn').hidden = !n || !!e; page.phase(p); if (look) look.show(QUIET.includes(p) ? 1 : p === 'home' ? 2 : 0); };
 let look = null, goals = null, more1 = null; const more = () => more1 || (more1 = Promise.all([engine.loadScript(url('more.js')), W.lines()]).then(() => { if (!closed && !look) { look = window.BoardsPocketMore.notice({ page, save, sound, world: () => W, words: () => chat.words, facts: () => chat.facts(), region: () => R }); page.also(look.place); look.show(QUIET.includes(phase) ? 1 : phase === 'home' ? 2 : 0);
 goals = window.BoardsPocketMore.board({ chat, engine, page, save, sync, sound, world: () => W, phase: () => phase, to: setPhase, stand, home: () => { if (phase === 'board') home0(); }, things: () => { things.refresh(); $('look-pot').hidden = !things.any(); }, lesson, day: () => day, units: () => unitsOf(R), fetched, kits: () => plan().kits, pals: () => memory.friends(save), teach: teaching, deep: () => !!plan().deep, unit: unitName, film: () => intro && intro.watch, replay: () => intro && intro.replay }); if (phase === 'home') home(true); } }, e => { more1 = null; throw e; }));
-const keep = () => { if (n && !e) save.night(tonight.pack({ night: n, q: Q, given, missed: missed.map(q => q.id), asked: cur && (n.stage === 'fight' ? S.phase === 'question' : n.meeting && n.meeting.asked) ? { id: cur.q.id, comeback: cur.comeback, why: cur.why, of: cur.of } : null })); };
+const keep = () => { if (n && !e) (weekly ? weekly.save : save.night)(tonight.pack({ night: n, q: Q, given, missed: missed.map(q => q.id), asked: cur && (n.stage === 'fight' ? S.phase === 'question' : n.meeting && n.meeting.asked) ? { id: cur.q.id, comeback: cur.comeback, why: cur.why, of: cur.of } : null })); };
 function settle() {
-if (!n || e) return; const at = Date.now(); if (n.stage === 'fight' && n.fight.over) { memory.fought(save, n.fight, at); nights.settle(n); }
+if (!n || e) return; const at = Date.now(); if (n.stage === 'fight' && n.fight.over) { if (!weekly) memory.fought(save, n.fight, at); nights.settle(n); }
+if (weekly) { if (n.stage === 'over') weekly.save(false); else keep(); return; }
 const t = nights.soFar(n).total; save.earn(t - given); given = t; if (n.stage !== 'over') return keep();
 e = { won: n.won, pay: nights.pay(n), friends: n.friends, story: n.won ? n.story : 0, tool: null }; save.night(null); const had = placed.kept(save), nightsWith = () => Object.fromEntries(memory.friends(save).map(id => [id, save.far('with:' + id)])), was = nightsWith(), deep = save.far(`depth:${n.region}:${n.kit}`), eve = save.eve, who = n.story ? 'story' + n.story : 'patient' + save.level;
 if (n.won) {
@@ -3187,18 +3303,18 @@ const met = Object.keys(srs).filter(id => srs[id] && srs[id].t === today && trie
 return { bank, today, planned, srs, last, ready, back: !!(n && n.gentle), newLeft: ((engine.plan || {}).newPerDay || 4) - met, home: unitsOf(R).concat(gaps(bank.units).homeless, n && n.read ? n.read.units : []), random: Math.random };
 }
 function nextQuestion() {
-readPlan(); const ctx = context(), back = S.foes.some(f => !f.down && f.raged) || Math.random() < .4; cur = (back && queue.comeback(Q, ctx)) || queue.next(Q, ctx); if (!cur) return none();
+readPlan(); const ctx = context(), back = S.foes.some(f => !f.down && f.raged) || Math.random() < .4; cur = weekly ? { q: weekly.next() } : (back && queue.comeback(Q, ctx)) || queue.next(Q, ctx); if (!cur) return none();
 queue.asked(Q, cur); keep(); sound.play('page'); showQuestion();
 }
 const none = () => stuck('There are no questions to ask yet. Come back once the bank has loaded.');
 function showQuestion() {
-scene.turn(false); scene.draw(); scene.intents(); now = sheet.ask(page, engine, { q: cur.q, line: cur.comeback ? 'You missed one like this. Get even: 4 energy and a charged instrument.' : '', risk: R === LAST ? 'more dust' : undefined, onPick: () => sound.play('pick'), onLock: lock });
+scene.turn(false); scene.draw(); scene.intents(); now = sheet.ask(page, engine, { q: cur.q, line: weekly ? weekly.line() : cur.comeback ? 'You missed one like this. Get even: 4 energy and a charged instrument.' : '', risk: R === LAST ? 'more dust' : undefined, onPick: () => sound.play('pick'), onLock: lock });
 setPhase('question'); sound.asking(true); since = performance.now(); if (closed) return;
 page.say(S.foes.map((f, i) => f.down ? '' : `${f.name}: ${page.told(rules.sees(S, i) ? rules.intent(S, 0, i) : null)}. `).join(''));
 }
 function put(q, pick, sure) { const ok = pick === q.answer; if (sure !== null) { save.tally(sure ? { sure: 1, right: +ok } : { maybe: 1, well: +ok }); if (goals) goals.said(q.lec, sure, ok); } engine.record(q.id, q.lec, ok, 'game', pick, null, { conf: sure ? 'sure' : 'unsure' }); if (window.shDrill) window.shDrill.mark(q.id, ok); return ok; }
 function record(sure, pick) {
-const { q } = cur, ok = put(q, pick, sure); if (ok) nights.studied(n, q.lec); queue.answered(Q, cur, ok); if (!ok && !missed.includes(q)) missed.push(q); return ok;
+const { q } = cur, ok = put(q, pick, sure); if (weekly) weekly.answer(q.id, sure, ok); if (ok) nights.studied(n, q.lec); queue.answered(Q, cur, ok); if (!ok && !missed.includes(q)) missed.push(q); return ok;
 }
 const known = (ok, q) => ok && n.read && n.read.units.includes(q.lec) ? ` You read about this: $${n.read.pay} more.` : '';
 function lock(sure, pick, shown) {
@@ -3207,7 +3323,7 @@ const { q, comeback } = cur, rushed = bankOf.rushed(q, performance.now() - since
 const big = rules.charge(S) > 2 ? `${rules.charge(S)} times as much` : 'double', got = `${S.energy} energy`;
 const [head, sub] = ok ? [comeback ? 'Got it this time!' : S.streak > 2 ? `Right! ${S.streak} in a row` : 'Right!', `${got}${S.charged ? `, and your next instrument does ${big}` : ''}${S.hp > before ? `. Healed ${S.hp - before}` : ''}.${rushed && sure ? ' That was too quick to charge.' : ''}`]
 : ['Not this time', `${got}${!sure ? '' : R === LAST ? ', and more dust gets in' : ', and you’re exposed: its next attack does double'}.`];
-page.quiet(); sheet.tell(page, engine, { q, pick, shown, ok, sure, head, sub: sub + known(ok, q), to: over ? 'Carry on' : 'Pick your instruments', onDone: turn });
+page.quiet(); sheet.tell(page, engine, { q, pick, shown, ok, sure, head, sub: sub + known(ok, q), to: weekly && !weekly.next() ? 'Check my score' : over ? 'Carry on' : 'Pick your instruments', onDone: weekly && !weekly.next() ? endWeek : turn });
 sound.play('lock'); sound.streak(S.streak);
 if (ok) { sound.play('right', S.streak, .09); W.cheer(S.streak); scene.show.hp = ev[0].hp; if (S.hp > before) page.popup(W.timPos(2.2), `+${S.hp - before}`, 'heal'); } else { sound.play('wrong', 0, .09); W.flinch(); W.roarSmall(); }
 scene.draw(); if (R === LAST || ev.some(e => e.k === 'friend')) later = ev; else scene.act(ev);
@@ -3254,7 +3370,7 @@ const WHO = { camp: () => 'camp', peddler: () => 'snail', encounter: () => scene
 let passed = {}; function ripples() { if (passed.n === n && passed.stops !== n.stops) { const s = n.path.stops[n.at][n.way], charm = n.side || n.stage === 'charm' && n.offer.length === 1; if (s.side) { page.shout('A side canal!', 'gold'); page.popup(W.timPos(3), charm ? 'There’s a charm in it' : 'There’s $40 in it', 'note'); sound.play('ripple'); } } passed = { n, stops: n.stops }; }
 const rode = () => { W.car(); page.shout('Up and over!', 'gold'); sound.play('cablecar'); };
 async function stop({ back, came } = {}) {
-if (closed) return; now = null; page.quiet(); ripples(); if (came && n.at === 2 && n.story && !save.has('view:' + R + n.story)) { await postcard(); if (closed) return; } const deep = came && n.depth > 6 && WHO[n.stage] && R !== LAST && !save.has('q:' + R); if (deep) { await quiet(); if (closed) return; } if (n.stage === 'over') return ending(); sound.place(n.stage); if (n.stage === 'fight') return fight(back);
+if (closed) return; now = null; page.quiet(); ripples(); if (came && n.at === 2 && n.story && !save.has('view:' + R + n.story)) { await postcard(); if (closed) return; } const deep = came && n.depth > 6 && WHO[n.stage] && R !== LAST && !save.has('q:' + R); if (deep) { await quiet(); if (closed) return; } if (n.stage === 'over') return weekly ? endWeek() : ending(); sound.place(n.stage); if (n.stage === 'fight') return fight(back);
 if (R === LAST && back) W.sprout('layer', n.at > 0 || n.at === 0 && n.stage !== 'fight' ? 4 : 0); if (back || came) { setPhase('act'); const who = WHO[n.stage]; if (R === LAST && n.stage === 'camp') W.sprout('camp', memory.friends(save)); if (who) sound.play(n.stage === 'camp' ? 'kettle' : 'door', 0, .9, .3); const there = W.arrive(who ? who() : null, deep); bleeds(); await there; if (closed) return; }
 const s = STAGE[n.stage]; setPhase(n.stage); s();
 }
@@ -3300,7 +3416,7 @@ onSell: () => { sound.play('tap'); screens.choose(page, n, { title: 'Take which 
 onLeave: () => { if (phase !== 'peddler') return; nights.leave(n); did(); next(); } });
 },
 encounter() {
-const m = n.meeting, done = async (before, k) => { did('card'); if (n.meeting && (n.meeting.owes || n.meeting.asked)) return again(); memory.chose(save, met, k, Date.now()); if (n.hp > before) page.popup(W.timPos(2.2), `+${n.hp - before}`, 'heal'); sound.play(n.hp > before ? 'heal' : 'set'); W.got(); await bye(k); if (!closed) stop(); }; met = m.scene;
+const m = n.meeting, done = async (before, k) => { did('card'); if (n.meeting && (n.meeting.owes || n.meeting.asked)) return again(); if (!weekly) memory.chose(save, met, k, Date.now()); if (n.hp > before) page.popup(W.timPos(2.2), `+${n.hp - before}`, 'heal'); sound.play(n.hp > before ? 'heal' : 'set'); W.got(); await bye(k); if (!closed) stop(); }; met = m.scene;
 const walk = async () => { did(); await bye('no'); if (!closed) stop(); };
 if (m.owes) return screens.choose(page, n, { title: m.owes.remove ? 'Leave which one?' : 'Which one?', line: m.owes.remove ? m.owes.instrument ? 'Hand one over, and pick a better one.' : 'It stays behind for the rest of tonight.' : 'It stays better for the rest of tonight.', act: m.owes.remove ? 'Hand it over' : 'Polish it', better: !m.owes.remove, back: 'Never mind', onBack: () => { if (phase !== 'encounter') return; nights.offer(n, null); walk(); }, onTake: u => { if (phase !== 'encounter') return; nights.offer(n, u); done(n.hp, m.took); } });
 if (m.asked) return riddle();
@@ -3309,11 +3425,11 @@ screens.encounter(page, n, { onMeet: k => { if (phase !== 'encounter') return; c
 };
 const fire = () => window.BoardsPocket_finale.last.camp(page, { staff: save.staff, pals: memory.friends(save).length }, async () => { if (phase !== 'camp') return; nights.camp(n, 'rest'); did(); setPhase('act'); $('panel').hidden = true; page.layout(); await W.sleep(); if (!closed) stop(); });
 function riddle() {
-if (!cur) { readPlan(); cur = queue.next(Q, context()); if (!cur) return none(); queue.asked(Q, cur); keep(); }
-const who = sceneOf(n.meeting.scene); now = sheet.ask(page, engine, { q: cur.q, riddle: true, line: who.asks || 'A riddle', onPick: () => sound.play('pick'), onLock: answered }); setPhase('question'); sound.asking(true);
+if (!cur) { readPlan(); cur = weekly ? { q: weekly.next() } : queue.next(Q, context()); if (!cur) return none(); queue.asked(Q, cur); keep(); }
+const who = sceneOf(n.meeting.scene); now = sheet.ask(page, engine, { q: cur.q, riddle: !weekly, weekly: !!weekly, line: weekly ? weekly.line() : who.asks || 'A riddle', onPick: () => sound.play('pick'), onLock: answered }); setPhase('question'); sound.asking(true);
 function answered(sure, pick, shown) {
-if (phase !== 'question') return; setPhase('verdict'); const { q } = cur, ok = record(null, pick), was = nights.money(n); nights.reply(n, ok); memory.chose(save, who.id, 'riddle', Date.now()); cur = null; settle(); sound.play(ok ? 'right' : 'wrong', 1); if (ok) W.cheer(2); else W.flinch();
-sheet.tell(page, engine, { q, pick, shown, ok, sure: false, head: ok ? 'Right!' : 'Not this time', sub: `${ok ? 'A charm for you.' : `$${nights.money(n) - was} for trying.`} ${who.bye[ok ? 'right' : 'wrong'] || ''}${known(ok, q)}`, to: 'Carry on', onDone: () => { sound.asking(false); next(); } });
+if (phase !== 'question') return; setPhase('verdict'); const { q } = cur, ok = record(weekly ? sure : null, pick), was = nights.money(n); nights.reply(n, ok); if (!weekly) memory.chose(save, who.id, 'riddle', Date.now()); cur = null; settle(); sound.play(ok ? 'right' : 'wrong', 1); if (ok) W.cheer(2); else W.flinch();
+sheet.tell(page, engine, { q, pick, shown, ok, sure: false, head: ok ? 'Right!' : 'Not this time', sub: `${ok ? 'A charm for you.' : `$${nights.money(n) - was} for trying.`} ${who.bye[ok ? 'right' : 'wrong'] || ''}${known(ok, q)}`, to: 'Carry on', onDone: () => { sound.asking(false); if (weekly && !weekly.next()) endWeek(); else next(); } });
 }
 }
 async function ending() {
@@ -3385,6 +3501,39 @@ async function carry(was) {
 if (phase !== 'title') return; music(); setPhase('act'); if (!await arrived(was.night.teach === 1)) return; down(); ({ night: n, q: Q, given } = was); dressed(); e = null; number = save.fights; missed = was.missed.map(i => bank.byId.get(i)).filter(Boolean); coached = true;
 const q = was.asked && bank.byId.get(was.asked.id); cur = q ? { ...was.asked, q } : null; stop({ back: true });
 }
+let weekly = null, finishWeek = null;
+const leaveText = $('leave').querySelector('p').textContent;
+async function playWeek(data, finish, retry) {
+weekly = require("rules/weekly.js")(data, localStorage, bank);
+if (!weekly) return retry('A question or picture is missing. Reload the hub to get the latest set.');
+finishWeek = finish;
+if (weekly.clinic || !weekly.next()) return endWeek();
+R = data.week.region; setPhase('act'); music();
+if (!await arrived()) return;
+down(); const was = weekly.was;
+n = was ? was.night : nights.create(data.week); Q = was ? was.q : queue.start(); cur = null;
+missed = []; given = 0; number = 0; dressed(); keep(); stop({ back: !!was, came: !was });
+}
+async function endWeek() {
+if (closed || !weekly) return;
+$('panel').hidden = true; setPhase('act'); sound.asking(false); sound.heat(0); scene.turn(false);
+if (S) await scene.idle();
+if (closed) return;
+stand(); W.wide(false); weekly.save(false); rounds();
+}
+function rounds() {
+const q = weekly.next();
+if (!q) {
+const w = weekly; weekly = null; cur = now = null;
+return finishWeek(w.score(), () => { w.reset(); weekly = w; rounds(); });
+}
+cur = { q }; setPhase('question');
+now = sheet.ask(page, engine, { q, weekly: true, line: weekly.line() + ' · Back at the clinic', onPick: () => sound.play('pick'), onLock(sure, pick, shown) {
+if (phase !== 'question') return;
+setPhase('verdict'); const ok = put(q, pick, sure); weekly.answer(q.id, sure, ok); sound.play(ok ? 'right' : 'wrong');
+sheet.tell(page, engine, { q, pick, shown, ok, sure, head: ok ? 'Right!' : 'Not this time', sub: 'Weekly challenge', to: weekly.next() ? 'Next question' : 'Check my score', onDone: rounds });
+} });
+}
 let inside = false;
 function stand() {
 const came = !inside, back = phase !== 'load', first = !W.here('people'); n = S = e = cur = now = later = ready = null; where(); number = save.fights > 10 ? 0 : save.fights; day.look(); shown = looks(); $('hud').hidden = $('play').hidden = true; page.quiet();
@@ -3406,8 +3555,17 @@ $('look-pot').hidden = !things.any(); setPhase('home'); view.show(); if (!still)
 }
 function greet(s) { const k = 'season:' + s.name; if (save.far(k) >= s.year) return; save.mark(k, s.year); page.say(`It’s ${s.name} in Crown Harbor.`); page.shout(`It’s ${s.name}!`, 'gold'); W.glance(); }
 async function soon(f) { const from = phase; try { if (!more2()) await more(); } catch (e) { if (phase === from) page.shout('It won’t open. Try again', ''); return; } if (!closed && phase === from) f(); }
+let townVisit = 0;
+$('class').onclick = () => soon(() => {
+if (phase !== 'home') return;
+sound.play('door'); stand();
+const active = ++townVisit;
+const openTown = more2().classmates({ page, sound, save, sync, goals, world: W, stand, to: setPhase, home: home0, look: view.show,
+on: () => !closed && phase === 'class' && active === townVisit, play: playWeek, ...require("ui/town.js")({ save, sync, world: W, fetched }) });
+openTown();
+});
 const board = () => { if (phase === 'home') soon(() => goals.show()); };
-const home0 = () => { sound.play('tap'); home(true); };
+const home0 = () => { if (phase === 'visit' || phase === 'class') W.rest(); sound.play('tap'); home(true); };
 function waiting() {
 stand(); W.wide(false); const who = day.list(); if (!who) return home(true);
 screens.waiting(page, who, { onCall: id => { if (phase !== 'waiting') return; sound.play('door'); day.call(id); }, onCarry: () => { if (phase !== 'waiting') return; sound.play('page'); day.carry(); }, onMore: () => { if (phase !== 'waiting') return; sound.play('door'); day.more(); waiting(); }, onBack: home0, onPaper: () => paper(waiting) }); setPhase('waiting');
@@ -3432,7 +3590,7 @@ $('panel').hidden = true; if (roll) things.rolls({ part, id, name }, set); else 
 }
 const things = placing({ page, save, sync, sound, world: () => W, phase: () => phase, to: setPhase, leave: from => { W.rest(); if (from) return decor(from); home(true); $('look-pot').focus({ preventScroll: true }); }, shop: from => { W.rest(); decor(from || undefined); } });
 $('look-pot').onclick = () => { if (phase !== 'home') return; if (!more2()) return soon(() => $('look-pot').onclick()); sound.start(); sound.play('tap'); things.start(); view.show(); };
-const view = looking($('view'), { hand: things, buttons: ['closer', 'further', 'house'].map(k => $('look-' + k)), onButton: () => { sound.start(); sound.play('tap'); }, on: () => phase === 'home' || phase === 'place', world: () => W, onTap: (x, y) => { if (phase === 'place') { things.tap(x, y); return view.show(); } if (chat.tap(x, y) || look && look.tap(x, y)) return; const at = W.spot(x, y); if (!at) return; sound.play('tap'); if ((at === 'wait' || at === 'op') && day.list()) waiting(); else if (at === 'library' && save.levels.library && shelves().length) library(home0, true); else rooms(at); } });
+const view = looking($('view'), { hand: things, buttons: ['closer', 'further', 'house'].map(k => $('look-' + k)), onButton: () => { sound.start(); sound.play('tap'); }, on: () => ['home', 'place', 'visit'].includes(phase), world: () => W, onTap: (x, y) => { if (phase === 'visit') return; if (phase === 'place') { things.tap(x, y); return view.show(); } if (chat.tap(x, y) || look && look.tap(x, y)) return; const at = W.spot(x, y); if (!at) return; sound.play('tap'); if ((at === 'wait' || at === 'op') && day.list()) waiting(); else if (at === 'library' && save.levels.library && shelves().length) library(home0, true); else rooms(at); } });
 const day = days({ engine, page, save, sync, sound, world: () => W, context: () => ({ ...context(), cases: casesOf.cases(engine.cases, bank, pictures) }), record: put, seen: (units, rows) => { if (goals) goals.visit(units, rows); }, phase: () => phase, to: setPhase, lesson, home: waiting, things: () => things.refresh() });
 const chat = chatting({ engine, page, save, sync, sound, world: () => W, phase: () => phase, to: setPhase, stand, lesson, taught: () => taught(teaching(), 'staff'), refresh: () => W.showRooms(save.levels, floor(), true),
 home: () => { if (phase === 'people') home0(); }, rooms: () => { if (phase !== 'people') return; sound.play('page'); rooms(); }, decor: () => { if (phase !== 'people') return; sound.play('page'); decor(); }, paper: () => paper(home0), board });
@@ -3464,14 +3622,17 @@ $('helpBtn').onclick = () => { dialog('help'); if (sound.here) doing(); }; $('he
 $('bagBtn').onclick = () => { $('bagIn').innerHTML = screens.bag(n, number, given, more2() ? more2().packing.along(n) : ''); dialog('bag'); }; $('bagClose').onclick = () => $('bag').close();
 $('aboutBtn').onclick = () => { if (!S) return; $('aboutIn').innerHTML = screens.about(S.foes[scene.show.at]); dialog('about'); }; $('aboutClose').onclick = () => $('about').close();
 const back = () => { const b = document.createElement('button'); b.setAttribute('data-back', ''); b.hidden = true; page.el.append(b); b.click(); };
-const leave = () => { if (!n || e) back(); else $('leave').showModal(); };
+const leave = () => { if (!n || e) back(); else {
+$('leave').querySelector('p').textContent = weekly ? 'Open Classmates and continue the weekly challenge on this device. Your regular night is saved separately.' : leaveText;
+$('leave').showModal();
+} };
 $('exit').onclick = leave; $('stay').onclick = () => $('leave').close();
 function keys(ev) {
-if (closed || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.altKey || page.el.querySelector('dialog[open]')) return;
+if (closed || document.querySelector('.sh-name-dlg') || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.altKey || page.el.querySelector('dialog[open]')) return;
 const t = ev.target, mine = page.el.contains(t) || t === document.body || t === document.documentElement; if (!mine || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
 if (ev.key === 'Tab') return trap(ev); if (ev.repeat && !(phase === 'place' && things.holding && /^Arrow/.test(ev.key))) return;
 const k = ev.key.toLowerCase(), d = +k, on = phase === 'question' ? now : phase === 'chart' ? day.sheet : null; let used = true;
-if (phase === 'opening' && intro.key(k)) { } else if (phase === 'place' && things.key(k)) view.show(); else if (k === 'escape') { if (['waiting', 'rooms', 'decor', 'people', 'title', 'library', 'paper', 'board'].includes(phase)) home0(); else if (phase === 'place') { sound.play('tap'); W.rest(); home(true); } else leave(); } else if ((phase === 'home' || phase === 'place') && view.key(k)) { }
+if (phase === 'opening' && intro.key(k)) { } else if (phase === 'place' && things.key(k)) view.show(); else if (k === 'escape') { if (['class', 'visit', 'waiting', 'rooms', 'decor', 'people', 'title', 'library', 'paper', 'board'].includes(phase)) home0(); else if (phase === 'place') { sound.play('tap'); W.rest(); home(true); } else leave(); } else if (['home', 'place', 'visit'].includes(phase) && view.key(k)) { }
 else if (on && d >= 1 && d <= 5) on.pick(d - 1); else if (on && k === 's') on.lock(true); else if (on && k === 'n') on.lock(false); else if (phase === 'chart' && k === 'b') on.box();
 else if (phase === 'play' && d >= 1 && d <= 9) { if (S.choose) takeOne(d - 1); else playCard(d - 1); } else if (phase === 'play' && k === 'e') endTurn();
 else if (['play', 'question'].includes(phase) && /^arrow(left|right)$/.test(k) && page.up().length > 1) point(k === 'arrowleft' ? -1 : 1);

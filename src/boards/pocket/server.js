@@ -3,7 +3,7 @@
 module.exports = {
   who() { try { return localStorage.getItem('sh_visitor_id') || ''; } catch (e) { return ''; } },
   busy: () => !!(window.shDb && window.shDb.busy()),
-  ask: (fn, args) => window.shGame && args.p_visitor ? window.shGame.ask(fn, args) : Promise.resolve(null),
+  ask: (fn, args) => window.shGame && (args.p_visitor || fn === 'get_game_clinic' && args.p_key) ? window.shGame.ask(fn, args) : Promise.resolve(null),
   /* one that goes even as the page closes */
   beacon(fn, args) {
     const c = window.shSupabase; if (!c || !c.supabaseUrl || window.shAutomated || !args.p_visitor) return; const body = JSON.stringify(args);
