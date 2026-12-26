@@ -1653,6 +1653,381 @@ const items = [
   hy: 'Pulpitis and symptomatic apical periodontitis do not become antibiotic indications merely because care is delayed.',
   phase: 'plan',
   checked: { on: '2026-12-21', by: 'verify', round: 1 } },
+ {
+   id: 'b-pharm-0181',
+   lec: 'pharm',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 38 years old',
+     cc: '"My upper filling broke." (5 days)',
+     hx: [
+       'Primary adrenal insufficiency (2021)',
+       'Hydrocortisone 10 mg morning, 5 mg afternoon',
+       'Allergic rhinitis; loratadine as needed',
+       'No drug allergies; nonsmoker'
+     ],
+     findings: [
+       'BP 116/72, pulse 70',
+       'Tooth 14: fractured composite, vital pulp',
+       'Restoration planned under local anesthesia'
+     ]
+   },
+   stem: 'Per the 2016 Endocrine Society guideline, which glucocorticoid plan fits her appointment?',
+   choices: [
+     'Keep her usual morning and afternoon hydrocortisone unchanged',
+     'Double her usual daily oral hydrocortisone dose',
+     'Switch to prednisone 10 mg orally one hour before treatment',
+     'Give hydrocortisone 100 mg intravenously before local anesthesia'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: "For patients with primary adrenal insufficiency on replacement therapy, the 2016 Endocrine Society guideline's sick day rule 1 advises doubling the usual oral glucocorticoid dose before a small outpatient procedure such as dental work. Keeping her baseline dose unchanged is the older dental teaching not supported by this guideline. The tempting wrong answer is prednisone 10 mg one hour before care, which applies to patients at risk of glucocorticoid-induced adrenal insufficiency who already take under 10 mg of prednisone daily under the 2024 guideline, not primary adrenal insufficiency on hydrocortisone.",
+   why: [
+     'The Endocrine Society guideline does not leave baseline replacement unchanged for dental procedures under local anesthesia.',
+     "Correct. Under the 2016 Endocrine Society guideline's sick day rule 1, patients with primary adrenal insufficiency double their routine oral glucocorticoid dose before a small outpatient procedure.",
+     'Raising prednisone to 10 mg one hour before care is the 2024 minor-stress rule for glucocorticoid-induced adrenal insufficiency in patients taking prednisone below 10 mg daily, not hydrocortisone replacement.',
+     'Intravenous hydrocortisone 100 mg at induction is reserved for surgery under general or regional anesthesia in hospital settings, not routine outpatient care under local anesthesia.'
+   ],
+   cue: 'Primary adrenal insufficiency + small outpatient dental procedure: double the routine oral glucocorticoid dose (2016 Endocrine Society).',
+   refs: [
+     'END-11',
+     'END-12'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC26',
+   cc2: [
+     'CC8'
+   ],
+   fk: 'FK8',
+   cog: 2,
+   diff: 2,
+   concept: 'glucocorticoid-adrenal-risk-and-dental-stress',
+   sec: 'pharm-drugs-change-care',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-pharm-0182',
+   lec: 'pharm',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 66 years old',
+     cc: '"My lower molar hurts when I bite." (2 weeks)',
+     hx: [
+       'Left hip replacement (2020); deep infection and revision (2021)',
+       'Hyperlipidemia; atorvastatin 20 mg daily',
+       'Mild osteoarthritis; no drug allergies; nonsmoker'
+     ],
+     findings: [
+       'BP 130/78, pulse 68',
+       'Tooth 19: extraction with mucosal incision planned',
+       'No valve disease or prior endocarditis',
+       'After surgeon consult, prophylaxis is elected'
+     ]
+   },
+   stem: 'Per the ADA Chairside Guide, who should select the regimen and prescribe when reasonable?',
+   choices: [
+     'The orthopedic surgeon',
+     'The treating dentist',
+     'The primary care physician',
+     'The dispensing pharmacist'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Routine prophylaxis is not recommended for prosthetic joints in general, and any decision for patients with prior joint-replacement complications comes from shared decision making among the patient, dentist, and orthopedic surgeon. When prophylaxis is deemed needed, the ADA Chairside Guide states that the orthopedic surgeon should recommend the regimen and, when reasonable, write the prescription. The tempting wrong answer is the treating dentist, who often prescribes cardiac prophylaxis but should defer prosthetic joint regimens to the orthopedic surgeon.',
+   why: [
+     'Correct. Per the ADA Chairside Guide, when prophylaxis is considered appropriate after prior joint complications, the orthopedic surgeon recommends the regimen and writes the prescription when reasonable.',
+     'The dentist coordinates the shared decision with the patient and surgeon, rather than independently setting and prescribing a prosthetic joint regimen.',
+     'The ADA Chairside Guide assigns regimen selection and prescribing to the orthopedic surgeon, not the primary care physician.',
+     'Selecting and prescribing the prophylactic regimen falls to the orthopedic surgeon, not the dispensing pharmacist.'
+   ],
+   cue: 'Joint-replacement exception: shared decision first; if prophylaxis is chosen, the orthopedic surgeon recommends and writes it.',
+   refs: [
+     'PJ-1',
+     'PJ-2',
+     'PJ-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC26',
+   cc2: [
+     'CC8'
+   ],
+   fk: 'FK8',
+   cog: 2,
+   diff: 2,
+   concept: 'prosthetic-joint-prophylaxis-shared-decision',
+   sec: 'pharm-prophylaxis',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-pharm-0183',
+   lec: 'pharm',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 64 years old',
+     cc: '"This back tooth broke off." (1 week)',
+     hx: [
+       'Metastatic breast cancer; monthly IV zoledronate (3 years)',
+       'Type 2 diabetes; metformin 500 mg twice daily',
+       'Ondansetron PRN; no drug allergies; nonsmoker'
+     ],
+     findings: [
+       'BP 126/78, pulse 78',
+       'Tooth 30: nonrestorable, flush with gingiva',
+       'No swelling, purulence, sinus tract, or exposed bone'
+     ]
+   },
+   stem: 'Per AAOMS 2022 guidance, which plan best manages tooth 30 during her therapy?',
+   choices: [
+     'Extract now, since MRONJ risk stays under 0.05%',
+     'Order a serum CTX test before deciding on extraction',
+     'Follow a consensus AAOMS drug holiday before extracting',
+     'Consider root retention instead of extracting the tooth'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Medication-related osteonecrosis of the jaw carries far higher risk during malignancy-dose antiresorptive therapy (under 5%) than osteoporosis-dose therapy (under 0.05%). During cancer-dose therapy, AAOMS 2022 guidance advises avoiding dentoalveolar surgery when possible and considering root retention techniques instead of extracting a nonrestorable tooth without acute infection. The tempting wrong answer is following a consensus drug holiday, but the 2022 working group could not reach consensus on recommending drug holidays.',
+   why: [
+     'Risk under 0.05% describes osteoporosis-dose therapy, whereas cancer-dose antiresorptive therapy carries a much higher risk (under 5%).',
+     'Bone turnover markers such as serum CTX are not validated for deciding whether to perform dentoalveolar surgery.',
+     'The 2022 AAOMS working group could not reach consensus on recommending drug holidays, so no consensus holiday protocol exists.',
+     'Correct. During cancer-dose antiresorptive therapy, avoiding dentoalveolar surgery when possible and considering root retention instead of extraction is recommended.'
+   ],
+   cue: 'Cancer-dose antiresorptive (<5% risk): avoid surgery if possible, consider root retention, implants contraindicated, no CTX or consensus holiday.',
+   refs: [
+     'MR-3',
+     'MR-5',
+     'MR-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC26',
+   cc2: [
+     'CC8'
+   ],
+   fk: 'FK8',
+   cog: 3,
+   diff: 2,
+   concept: 'antiresorptive-mronj-risk',
+   sec: 'pharm-drugs-change-care',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-pharm-0184',
+   lec: 'pharm',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 5 years old, 18 kg',
+     cc: 'Her mother says, "She barely ate breakfast before we came in." (today)',
+     hx: [
+       'Type 1 diabetes; continuous subcutaneous insulin pump',
+       'Mild intermittent asthma; albuterol inhaler rarely used',
+       'Routine preventive dental visits every 6 months',
+       'No known drug allergies'
+     ],
+     findings: [
+       'Became pale, diaphoretic, and unresponsive during sealant placement',
+       'Finger-stick glucose 36 mg/dL; breathing and pulse present',
+       'EMS has been called; emergency kit holds injectable glucagon'
+     ]
+   },
+   stem: 'Which first injectable glucagon dose should be administered to her while waiting for EMS?',
+   choices: [
+     '0.1 mg intramuscularly',
+     '0.5 mg intramuscularly',
+     '1 mg intramuscularly',
+     '3 mg intramuscularly'
+   ],
+   answer: 1,
+   fixed: true,
+   ex: 'For severe hypoglycemia when a patient is unconscious or cannot swallow, give nothing by mouth, call EMS, and administer glucagon. For injectable glucagon, children weighing less than 20 kg receive 0.5 mg (equivalent to 20-30 mcg/kg; at 18 kg that is 0.36-0.54 mg). The tempting wrong answer is 1 mg intramuscularly, which is the injectable dose for adults and children weighing 20 kg or more.',
+   why: [
+     'This dose is well below the recommended 0.5 mg (or 20-30 mcg/kg) injectable dose for an 18 kg child.',
+     'Correct. Injectable glucagon for a child under 20 kg is 0.5 mg subcutaneously, intramuscularly, or intravenously (20-30 mcg/kg = 0.36-0.54 mg at 18 kg).',
+     'One milligram is the injectable dose for adults and children weighing 20 kg or more, not an 18 kg child.',
+     'Three milligrams is the intranasal glucagon device dose, not an intramuscular injection dose.'
+   ],
+   cue: 'Injectable glucagon: >=20 kg gets 1 mg; <20 kg gets 0.5 mg (20-30 mcg/kg). Intranasal is 3 mg.',
+   refs: [
+     'DM-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC26',
+   cc2: [
+     'CC16'
+   ],
+   fk: 'FK8',
+   cog: 2,
+   diff: 2,
+   concept: 'glucagon-for-severe-hypoglycemia',
+   sec: 'pharm-drugs-change-care',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-pharm-0185',
+   lec: 'pharm',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 56 years old',
+     cc: '"The gums around my front teeth look puffy lately." (6 months)',
+     hx: [
+       'Atrial fibrillation; diltiazem (Cardizem CD®) 180 mg daily',
+       'Hypertension; lisinopril 10 mg daily',
+       'Type 2 diabetes; metformin 1,000 mg twice daily',
+       'Hypothyroidism; levothyroxine 75 mcg daily',
+       'No known drug allergies',
+       'Dental hygienist-recommended home care; brushes twice daily and flosses'
+     ],
+     findings: [
+       'BP 124/76, pulse 74',
+       'Firm, fibrotic generalized enlargement of the interdental papillae',
+       'Minimal plaque and mild bleeding; tissue bulk exceeds what inflammation alone explains',
+       'Probing depths 4-5 mm without radiographic bone loss'
+     ]
+   },
+   stem: 'Which medication in her history is most likely contributing to her gingival enlargement?',
+   choices: [
+     'Lisinopril',
+     'Metformin',
+     'Diltiazem',
+     'Levothyroxine'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Drug-influenced gingival enlargement produces tissue volume larger than plaque-induced inflammation alone would explain. It is linked to certain antiseizure drugs (phenytoin, sodium valproate), calcium channel blockers (including nifedipine, verapamil, diltiazem, amlodipine, and felodipine), cyclosporine, and high-dose oral contraceptives. The tempting wrong answer is lisinopril, an antihypertensive that is not among the drugs linked to gingival enlargement.',
+   why: [
+     'Lisinopril is an ACE inhibitor and is not among the drugs linked to gingival enlargement.',
+     'Metformin is not among the drugs linked to gingival enlargement.',
+     'Correct. Diltiazem is a calcium channel blocker, a drug class explicitly linked to gingival enlargement larger than inflammation alone produces.',
+     'Levothyroxine is not among the drugs linked to gingival enlargement.'
+   ],
+   cue: 'Calcium channel blockers beyond nifedipine (verapamil, diltiazem, amlodipine, felodipine) also cause gingival enlargement.',
+   refs: [
+     'GE-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC25',
+   cc2: [
+     'CC22'
+   ],
+   fk: 'FK8',
+   cog: 2,
+   diff: 2,
+   concept: 'drug-associated-gingival-enlargement',
+   sec: 'pharm-oral-effects',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-pharm-0186',
+   lec: 'pharm',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 31 years old',
+     cc: '"My teeth are crumbling; jaw aches." (4 months)',
+     hx: [
+       'Used methamphetamine 6 hours ago',
+       'No prescribed drugs; no drug allergies',
+       'Smokes 1 pack daily'
+     ],
+     findings: [
+       'BP 146/92, pulse 102',
+       'Rampant caries, worn cusps, tender masseters',
+       'No swelling, fever, or acute abscess'
+     ]
+   },
+   stem: "Given methamphetamine's sympathomimetic effects and duration, which plan fits elective care today?",
+   choices: [
+     'Proceed now using lidocaine with 1:100,000 epinephrine',
+     'Prepare crowns today using epinephrine-impregnated retraction cord',
+     'Defer elective care until at least 24 hours after last use',
+     'Wait 2 hours for the drug to wear off, then restore today'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: "Methamphetamine blocks reuptake of dopamine, norepinephrine, and serotonin, producing sympathomimetic effects, and presents orally with rampant caries, bruxism, and temporomandibular disorders. Its average duration of action is 8-12 hours, and elective dental treatment with stimulants is deferred until at least 24 hours after the last drug use while avoiding local anesthetics or retraction cord containing epinephrine. The tempting wrong answer is waiting 2 hours, which leaves him 8 hours after use—still within methamphetamine's active window and well short of 24 hours.",
+   why: [
+     'Epinephrine-containing local anesthetic should be avoided after recent stimulant use because of additive sympathomimetic effects.',
+     'Epinephrine-impregnated retraction cord also delivers a sympathomimetic vasoconstrictor and should be avoided after recent stimulant use.',
+     'Correct. Elective treatment should wait at least 24 hours after the last stimulant use; methamphetamine remains active for an average of 8-12 hours.',
+     "Waiting 2 hours places care 8 hours after use, which is still inside methamphetamine's 8-12 hour duration and short of the 24-hour deferral window."
+   ],
+   cue: 'Methamphetamine: monoamine reuptake block, acts 8-12 h; avoid epi LA and cord; defer elective care >=24 h after last use.',
+   refs: [
+     'SU-1',
+     'VC-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC27',
+   cc2: [
+     'CC26'
+   ],
+   fk: 'FK8',
+   cog: 3,
+   diff: 2,
+   concept: 'methamphetamine-associated-oral-findings',
+   sec: 'pharm-substance-tobacco',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-pharm-0187',
+   lec: 'pharm',
+   type: 'mcq',
+   fmt: 'except',
+   stem: 'Unless benefits outweigh risks in a severe infection, tetracyclines are avoided for permanent tooth discoloration in each of the following patients EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'A woman at 28 weeks of gestation',
+     'A 10-month-old infant',
+     'A 7-year-old child',
+     'A 12-year-old adolescent'
+   ],
+   answer: 3,
+   fixed: true,
+   ex: 'Tetracyclines taken during tooth development can cause permanent yellow-gray-brown tooth discoloration. That risk window spans the last half of pregnancy, infancy, and childhood through age 8, so these drugs are avoided in those groups unless benefits outweigh risks in a severe infection. The tempting wrong answer is a 7-year-old child, who still falls within childhood through age 8.',
+   why: [
+     'Twenty-eight weeks of gestation falls in the last half of pregnancy, inside the tooth-development staining window.',
+     'Infancy is inside the tetracycline tooth-development staining window.',
+     'A 7-year-old child is still 8 years old or younger, so tooth-staining precautions still apply.',
+     'Correct. A 12-year-old is older than age 8 and past the stated tetracycline tooth-discoloration window.'
+   ],
+   cue: 'Tetracycline staining window: last half of pregnancy through age 8.',
+   refs: [
+     'PG-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC25',
+   fk: 'FK8',
+   cog: 2,
+   diff: 1,
+   concept: 'tetracycline-effects-on-developing-teeth',
+   sec: 'pharm-pregnancy',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
 ];
 
 const caseBase = { units: ['pharm'], stim: [], beats: {}, added: ADDED, checked: null };

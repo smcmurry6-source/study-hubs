@@ -262,8 +262,8 @@ have five and four questions respectively. Next free ID is `b-oper-0190`.
   `conditions`, and the fact gaps (amalgam preparation rules, cusp capping, matrices, polishing, hypersensitivity, shade
   terms, the eta phase, shrinkage figures, adhesive generations, peroxide strengths, alloy types, impression materials).
 
-**Pharm Part B complete** (2026-12-21). All 84 checked, 38 in ten cases. Next ID is
-`b-pharm-0181`. RX-5 now has both missing quotes. DI-4 covers repeated acetaminophen
+**Pharm Part B complete** (2026-12-21). All 84 checked, 38 in ten cases. Second questions drafted (2026-12-26): 7 new standalones (`b-pharm-0181` to `b-pharm-0187`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pharm-second-r1/`). Next ID is
+`b-pharm-0188`. RX-5 now has both missing quotes. DI-4 covers repeated acetaminophen
 doses with warfarin. For Sam’s spot check, compare the adult cephalexin dose in 0158
 with the AHA table (IE-5) and review 0163 on naloxone with concurrent lorazepam.
 The [history](HISTORY.md) links all rounds.

@@ -3,6 +3,8 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-26 · Pharm second questions drafted (b-pharm-0181 to b-pharm-0187).** Drafted 7 standalone second questions covering every singleton concept in `pharm` (0 skipped), with `checked: null`: 0 at `cog` 1, 5 at `cog` 2, 2 at `cog` 3; 1 `except` (14.3%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/pharm-second-r1/` (2 batches: `B01`, `P01`). Next free ID is `b-pharm-0188`.
+
 **2026-12-26 · DP-18, 18a and 18b: the ending written, and as far as the last night.** The script for the whole ending ([FINALE.md](game/FINALE.md)), reviewed by a fresh agent and twice by Gemini, and settled by Sam. Then films 1 and 2 with the two talks, and the last night: The Dust, eight small gray places, who helps, the camp, and film 3.
 A night that can't be lost still needs something to get wrong: a wrong answer leaves the dust on your instruments, and it piles up. Next: Sam plays it, then DP-18c or DP-18e on Sam's go.
 
