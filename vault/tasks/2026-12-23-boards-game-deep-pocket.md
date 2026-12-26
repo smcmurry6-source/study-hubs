@@ -108,7 +108,10 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] The cat is named Mason, by Timmy, in the opening (Sam, 2026-12-25): DP-16c, 2026-12-25
 - [x] Sam's yes or no: did Linwood call the cat Floss? Yes (2026-12-25)
 - [ ] The finale has Linwood call the cat Floss, which pays off the crates' "not the cat" (DP-18)
-- [ ] **Sam reads the ending's script**, [FINALE.md](../../docs/boards/game/FINALE.md) (written 2026-12-25), and answers its six questions. Nothing in it is built before that; then its five briefs, DP-18a to DP-18e, go into BUILD.md
+- [x] **Sam reads the ending's script**, [FINALE.md](../../docs/boards/game/FINALE.md), and answers its six questions: yes to all six, 2026-12-26. Its five briefs, DP-18a to DP-18e, are in BUILD.md
+- [ ] Sam says go for DP-18a (or DP-18e, which can go first)
+- [ ] Before the ending is built: the acts open one after another (BUG-216), and a slow second tap on Collect (BUG-215), both in [the bug log](../release/bug-log.md)
+- [ ] British phrases in the finished game's lines ("rang", "the post", "go round", "the maths"...) put into American English: `src/boards/pocket/data/` and the films. The ending's script has none
 - [ ] Small scenes for each season after the ending ([WORLD.md](../../docs/boards/game/WORLD.md), "After"): not in the script
 - [ ] The secondhand chair's tape and the buckets in the corners (OPENING.md) aren't drawn: with DP-20's look at everything
 - [x] The almanac's page of eight gaps for the wrappers' words (DP-10a, 2026-12-24); Gumwood's is saved as `wrap:gumwood`
@@ -197,5 +200,9 @@ at the first unticked brief, on `claude/boards-hub`.
   Sweet's and Pip's lines are the agent's writing. **Next: DP-18, The story whole, which is a ▲: Sam says go, its script is written first, and Sam reads it before anything is built.**
 - 2026-12-25: **DP-18's script is written, and waits for Sam** (Sam, 2026-12-25: "go, write the DP-18 script"): [FINALE.md](../../docs/boards/game/FINALE.md), read start to finish by a fresh agent. Nothing is built.
   DP-18 stays unticked.
+- 2026-12-26: **DP-18's script is settled.** Sam had Gemini read it, then said "Yes to both, put your picks in the script": all six questions are a yes, and the agent's picks from Gemini's review are in. The main ones: Linwood and Sweet
+  had a small fair long before the big one; the clock was stopped with a wooden peg; film 5 comes after six talks, with four after it; plainer lines. Turned down: joining films 1 and 2, no lantern in film 5, cutting "nobody is running". Nothing is built.
+- 2026-12-26: **Ten more changes to DP-18's script**, from Gemini's second review, which had the whole game to go on (Sam: "Sounds good"). They're listed in [decisions](../decisions.md) and are in
+  [FINALE.md](../../docs/boards/game/FINALE.md). Nothing is built.
 
 ## Outcome
