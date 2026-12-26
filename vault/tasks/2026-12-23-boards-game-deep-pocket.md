@@ -116,7 +116,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Sam says go for DP-18d (its songs and sounds): "Go for d", 2026-12-26
 - [ ] Sam listens to DP-18d (nobody has: an agent can only measure sound)
 - [x] Sam says go for DP-18e (the friendship scenes): "Start e in a new session", 2026-12-26
-- [ ] Before DP-19 adds anything to the save or to `pocket.js`: make room in both. The largest save is 14 bytes under its test's limit, `pocket.js` about 240 bytes under its own (BUILD.md, DP-18e's note)
+- [x] Before DP-19 adds anything to the save or to `pocket.js`: make room in both. Done 2026-12-26: 8.3 KB free in `pocket.js`, 4.8 KB in the largest save (BUILD.md, under DP-18e)
 - [x] Before the ending is built: the acts open one after another (BUG-216), and a slow second tap on Collect (BUG-215), both in [the bug log](../release/bug-log.md)
 - [ ] British phrases in the finished game's lines ("rang", "the post", "go round", "the maths"...) put into American English: `src/boards/pocket/data/` and the films. The ending's script has none
 - [ ] Small scenes for each season after the ending ([WORLD.md](../../docs/boards/game/WORLD.md), "After"): not in the script
