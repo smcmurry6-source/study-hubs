@@ -17,7 +17,7 @@ const PLACES = ['camp', 'peddler', 'encounter'], UNDER = .35;      // UNDER: how
 /* in the key of whatever is playing */
 const TUNED = new Set(['right', 'built', 'heal', 'friend', 'bloom', 'pay', 'cleared', 'bosscleared', 'numb', 'set', 'shield', 'chord']), STEPS = [0, 2, 4, 7, 9, 12, 14, 16, 19];
 /* the big ones, and how long the music stands back for them, in seconds */
-const BIG = { crit: .5, beam: .9, slam: .5, chomp: .4, grumpy: 1.7, calculusroar: 1, gingiroar: .7, fusoroar: .7, treproar: .6, mutansroar: .6, lactoroar: .7, gremlinroar: .6, whitespotroar: .8, cavityroar: 1.1, wisproar: .6, faecalisroar: .7, rafterroar: .6, fourthcanalroar: 1.1, lodgerroar: 1.1, screwroar: .6, overbiteroar: .9, elasticroar: .7, denturesroar: .8, bruxaroar: 1.1, candidaroar: .7, feverroar: .7, laceworkroar: .7, craterroar: 1, shaggyroar: 1.2, echoroar: .8, crackroar: .7, batsroar: .6, nerveroar: .8, wisdomroar: 1.3, plateletsroar: .7, mixuproar: .6, highlowroar: .7, gaugeroar: 1, stormroar: 1.2, carroar: .5, tooted: 1.2, uphill: 5, toffeeroar: .7, ticketroar: .5, firsttoothroar: .6, mirrormazeroar: .9, ringmasterroar: 1.2, smashed: .6, won: 1, gapped: 5.4, darkened: 3.6, readout: 7, whistled: 5, hummed: 4.4, meadowhum: 7, answered: 4, calliope: 8, built: 1.1, friend: 1.4, cleared: 2, bosscleared: 3.8, lose: 2.2, pay: 1.2 };
+const BIG = { crit: .5, beam: .9, slam: .5, chomp: .4, grumpy: 1.7, calculusroar: 1, gingiroar: .7, fusoroar: .7, treproar: .6, mutansroar: .6, lactoroar: .7, gremlinroar: .6, whitespotroar: .8, cavityroar: 1.1, wisproar: .6, faecalisroar: .7, rafterroar: .6, fourthcanalroar: 1.1, lodgerroar: 1.1, screwroar: .6, overbiteroar: .9, elasticroar: .7, denturesroar: .8, bruxaroar: 1.1, candidaroar: .7, feverroar: .7, laceworkroar: .7, craterroar: 1, shaggyroar: 1.2, echoroar: .8, crackroar: .7, batsroar: .6, nerveroar: .8, wisdomroar: 1.3, plateletsroar: .7, mixuproar: .6, highlowroar: .7, gaugeroar: 1, stormroar: 1.2, carroar: .5, tooted: 1.2, uphill: 5, toffeeroar: .7, ticketroar: .5, firsttoothroar: .6, mirrormazeroar: .9, ringmasterroar: 1.2, smashed: .6, won: 1, gapped: 5.4, darkened: 3.6, readout: 7, whistled: 5, hummed: 4.4, meadowhum: 7, answered: 4, calliope: 8, homehum: 4.9, ticked: 5.8, blinked: 3.8, built: 1.1, friend: 1.4, cleared: 2, bosscleared: 3.8, lose: 2.2, pay: 1.2 };
 
 module.exports = function player({ on = true, music = 1, effects = 1, list } = {}) {
   const base = window.DP_SOUND || (up ? AT : ''), AC = window.AudioContext || window.webkitAudioContext, here = !!(base && AC && window.fetch);
@@ -83,7 +83,7 @@ module.exports = function player({ on = true, music = 1, effects = 1, list } = {
       if (s.once && at >= s.form.length) { end = end || next; return; } if (me.rounds && at >= s.form.length * me.rounds) { end = end || next; return; } const q = q0 || nextQ(), ls = need(q), color = st.color; busy = true; if (s.form[at % s.form.length].length > 1) turn++;
       try {
         const got = bufs || await Promise.all(ls.map(l => part(l, q))); if (over || !ac) return; if (next < now() + F.lead + .05 && !bufs) next = now() + F.lead + .08; if (!me.from) me.from = next;
-        const sec = { q, at: next, src: {} }; ls.forEach((l, i) => { sec.src[l] = true; join(sec, l, got[i]); }); bufs = q0 = null; secs.push(sec); if (s.colors && me.color !== color) { if (color || me.color) note('color', next, { color, bar: 0 }); me.color = color; } next += s.seconds; at++; place[id] = at % (s.form.length * 2);
+        const sec = { q, at: next, src: {} }; ls.forEach((l, i) => { sec.src[l] = true; join(sec, l, got[i]); }); bufs = q0 = null; secs.push(sec); if (s.colors && me.color !== color) { if (color || me.color) note('color', next, { color, bar: 0 }); me.color = color; } next += s.seconds; at++; place[id] = F.songs[root].snap ? 0 : at % (s.form.length * 2);
         if (!st.heat && !me.rounds && !s.once && at % (s.form.length * 2) === 0 && id === root) next += F.rest;      // twice through is enough for a while: only the place itself
         busy = false;
       } catch (e) { setTimeout(() => { busy = false; }, 15000); }
@@ -160,7 +160,7 @@ module.exports = function player({ on = true, music = 1, effects = 1, list } = {
     return l;
   }
   function airNow() {
-    if (!live() || !F) return; const healed = airId + st.grown, id = F.airs['air-' + healed] ? healed : airId; if (F.cues['fx-' + airId]) pack('fx-' + airId);      // a region's own effects come with its air, and its air can change as it heals
+    if (!live() || !F) return; const healed = airId + st.grown, id = F.airs['air-' + healed] ? healed : airId; for (const p of [airId, songId]) if (F.cues['fx-' + p]) pack('fx-' + p);      // a region's own effects come with its air, and its air can change as it heals. The last films' come with their song
     if ((air ? air.id : null) === id) return; if (air) air.stop(); air = id && F.airs['air-' + id] ? Loop(id, 1, .8) : null;
   }
   /* what's outside, over it: one loop each for the rain, the wind, the birds and the crickets, fetched when there's something of it to hear */

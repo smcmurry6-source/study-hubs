@@ -402,6 +402,29 @@ def readout(r, i):
     """The board, a word at a time, on a music box: his five notes, and for once the three that come after them."""
     return fit(play('musicbox', [(a, n, 1.6, .62) for a, n in zip(READ, (72, 77, 79, 84, 81, 79, 76, 77))], 7.4), .32 * play('celesta', [(a, n - 12, 1.4, .5) for a, n in zip(READ, (72, 77, 79, 84, 81, 79, 76, 77))], 7.4), .34 * play('harp', [(0, 53, 2, .4), (2., 48, 2, .4), (2.9, 53, 1, .4), (4.14, 48, 1, .4), (4.9, 41, 2, .45), (4.9, 57, 2, .4), (4.98, 60, 2, .4)], 7.4))
 
+# the end of the story: what he hums, whatever comes off in your hand, the clock, the bakery's bell, and the lighthouse
+HUMMED = (0, .85, 1.7, 2.55, 3.4)      # when each of the five begins (world/finale-film.js sends the notes up)
+def homehum(r, i):
+    """Timmy's five notes, the right way round, hummed by a man of seventy-five flat on his back: a little under every one of them, and up to the high one from below. A piano plays them with him, a long way off."""
+    five = list(zip(HUMMED, (48, 53, 55, 60, 57), (.76, .76, .78, .8, 1.75), (-.2, -.28, -.12, -.42, -.16))); him = np.zeros(int(7 * SR)); last = 47
+    for a, m, d, off in five: f = 440 * 2 ** ((m + off - 69) / 12); g = f * 2 ** ((last - m) / 12 * .16); x = fit(voice(r, [('m', 'm', g, f, .13), ('m', 'm', f, f * (.992 if d > 1 else 1), d - .1)], 1.3, .1, .16)); k = int((a + .02) * SR); him[k:k + len(x)] += x; last = m
+    far = play('piano', [(a + .015 * (n % 2), m + 24, d + .5, .5) for n, (a, m, d, _) in enumerate(five)] + [(HUMMED[4], 53, 2.4, .34), (HUMMED[4] + .02, 60, 2.4, .32)], 7, 3400); wet = lambda x, name: reverb(np.stack([x] * 2), name).mean(0)
+    him = him / np.abs(him).max(); far = far / np.abs(far).max(); out = cut(.8 * him + .35 * wet(him, 'parlor'), 80, 3600) + .16 * far + .75 * wet(far, 'hall'); k = int(1.2 * SR); out[-k:] *= np.linspace(1, 0, k); return out
+TICKED = (0, 1, 2, 3, 4, 5)      # a second to a side, as the pendulum goes (world/every-film.js)
+def ticked(r, i):
+    """A wall clock with a wooden case, after eleven years. The first one is on its own, and has the whole room to itself."""
+    out = np.zeros(int(6.2 * SR))
+    for n, a in enumerate(TICKED):
+        x = fit(1. * ring(r, .12, 1240 if n % 2 == 0 else 980, WOOD, .016, 3), .5 * ring(r, .22, 2900 if n % 2 == 0 else 2500, METAL, .02, 2), .8 * ring(r, .3, 290 if n % 2 == 0 else 246, WOOD, .06, 2), .35 * thud(r, 130, 80, .12, .03, .2)) * (1.15 if n == 0 else .9); k = int(a * SR); out[k:k + len(x)] += x
+    return out + 1.1 * reverb(np.stack([out] * 2), 'parlor').mean(0)
+def cameoff(r, i): return fit(.5 * squeal(r, 610 + 40 * i, .16), at(.13, fit(.9 * ring(r, .3, 420 * (1 + .05 * i), METAL, .05, 2), .7 * thud(r, 190, 84, .16, .04, .6), .5 * crumbs(r, .25, 9, -.6, 1.4))), at(.34, .3 * ring(r, .25, 510 * (1 + .05 * i), METAL, .035, 2)))      # a knocker, or a door's handle, after eleven years
+def shopbell(r, i): return fit(*(at(a, v * fit(ring(r, 1., f, METAL, .2), .5 * ring(r, .6, f * 1.5, GLASS, .12))) for a, f, v in ((0, 1568, 1), (.09, 1976, .7), (.27, 1568, .75), (.36, 1976, .5), (.62, 1568, .5), (.74, 1976, .32), (1.08, 1568, .28), (1.6, 1568, .14))))      # over the bakery's door, and still going
+BLINKED = (0, .375, .75, 1.875, 2.25)      # the tune at its own pace (world/every-film.js blinks to it)
+def blinked(r, i):
+    """The five notes, as a light says them over water: each a lamp's glass, rung, and the last one long. Under it, very low, the lighthouse."""
+    five = list(zip(BLINKED, (72, 77, 79, 84, 81), (.5, .5, 1.1, .5, 2.4))); x = play('vibes', [(a, m, d, .7) for a, m, d in five], 5.4) + .55 * play('celesta', [(a, m + 12, d, .55) for a, m, d in five], 5.4) + .35 * play('horn', [(a, m - 12, d * .95, .42) for a, m, d in five], 5.4, 2200)
+    x = fit(x, at(BLINKED[4], .3 * play('tuba', [(0, 41, 1.9, .5)], 2.8, 900)))[:int(5.4 * SR)]; x = .7 * x + .9 * reverb(np.stack([x] * 2), 'canals').mean(0); k = int(1.2 * SR); x[-k:] *= np.linspace(1, 0, k); return x
+
 def arp(inst, ns, gap, l=.4, v=.7, t=0): return [(t + k * gap, n, l, v) for k, n in enumerate(ns)]
 def built(r, i): return fit(play('celesta', arp('', (72, 77, 81, 84, 89), .07), 1.5), .7 * play('harp', arp('', (53, 60, 65, 69), .035, 1), 1.6), .5 * play('horn', [(.14, n, .6, .55) for n in (60, 65, 69)], 1.2), .3 * play('glock', [(.35, 89 + (0, 4, 7)[i], .6, .5)], 1.4))
 def grumpy(r, i): return fit(play('timpani', [(k * .055, 38, .06, .35 + .05 * k) for k in range(10)] + [(.56, 38, .5, .95)], 1.7), .8 * play('trombone', [(.56, 38, .55, .85), (.56, 45, .55, .8), (.56, 51, .55, .75)], 1.6), .6 * play('strings', [(0, 62, .55, .5), (0, 63, .55, .5), (.56, 57, .4, .8)], 1.4))
@@ -443,6 +466,7 @@ EFFECTS = {
     'toffee': E(toffee, -21, 'fx-fair'), 'toffeeroar': E(toffeeroar, -16.5, 'fx-fair', .15), 'ticket': E(ticket, -21.5, 'fx-fair'), 'ticketroar': E(ticketroar, -17, 'fx-fair', .15), 'firsttooth': E(firsttooth, -21.5, 'fx-fair'), 'firsttoothroar': E(firsttoothroar, -17, 'fx-fair', .15), 'mirrormaze': E(mirrormaze, -20, 'fx-fair', .2), 'mirrormazeroar': E(mirrormazeroar, -15.5, 'fx-fair', .25), 'ringmaster': E(ringmaster, -18.5, 'fx-fair', .2), 'ringmasterroar': E(ringmasterroar, -14, 'fx-fair', .25),
     'pulled': E(pulled, -20.5, 'fx-fair'), 'twanged': E(twanged, -16, 'fx-fair', .15), 'torn': E(torn, -21, 'fx-fair'), 'shuttered': E(shuttered, -21, 'fx-fair', .15), 'unshuttered': E(unshuttered, -20, 'fx-fair', .15, 2), 'wobbled': E(wobbled, -22, 'fx-fair'), 'wailed': E(wailed, -18, 'fx-fair', .15, 2), 'glinted': E(glinted, -23, 'fx-fair', .25), 'smashed': E(smashed, -15.5, 'fx-fair', .2, 2), 'whipped': E(whipped, -17, 'fx-fair', .15), 'firstact': E(firstact, -19, 'fx-fair', .2, 1), 'secondact': E(secondact, -18.5, 'fx-fair', .2, 1), 'thirdact': E(thirdact, -17.5, 'fx-fair', .2, 1), 'applauded': E(applauded, -22, 'fx-fair', 0, 1), 'won': E(won, -18, 'fx-fair', .1, 1), 'lost': E(lost, -21, 'fx-fair', .1, 1),
     'gapped': E(gapped, -21, 'fx-fair', 0, 1), 'darkened': E(darkened, -18.5, 'fx-fair', 0, 1), 'unmasked': E(unmasked, -22, 'fx-fair', .25, 1), 'sweet': E(sweet, -23, 'fx-fair', .25, 1), 'readout': E(readout, -20, 'fx-fair', .1, 1),
+    'homehum': E(homehum, -22, 'fx-homeward', 0, 1), 'ticked': E(ticked, -22, 'fx-homeward', 0, 1), 'cameoff': E(cameoff, -21, 'fx-homeward', .1, 2), 'shopbell': E(shopbell, -25, 'fx-homeward', .1, 1), 'blinked': E(blinked, -22, 'fx-homeward', 0, 1),
 }
 def effect(name, i):
     f, lufs = EFFECTS[name][:2]; x = cut(f(rng('fx', name, i), i), 28, 15000)
@@ -607,4 +631,4 @@ def pack(name):
         if p == name: [add(k, echo, effect(k, i)) for i in range(n)]
     return np.concatenate(parts), cues, round(CLICK + float(np.argmax(np.abs(click) > .25)) / SR, 5)
 def airs(name): f, d, lufs = AIRS[name]; x = f(d); x = x * 10 ** ((lufs - loud(x)) / 20); return np.concatenate([x[-int(.3 * SR):], x, x[:int(.3 * SR)]]), {'at': .3, 'seconds': d}
-PACKS = ('fx', 'fx-gumwood', 'fx-enamel', 'fx-canals', 'fx-bridgeworks', 'fx-papilla', 'fx-echo', 'fx-redline', 'fx-fair')
+PACKS = ('fx', 'fx-gumwood', 'fx-enamel', 'fx-canals', 'fx-bridgeworks', 'fx-papilla', 'fx-echo', 'fx-redline', 'fx-fair', 'fx-homeward')

@@ -59,6 +59,7 @@ el.removeEventListener('pointerdown', on, true); document.removeEventListener('k
 }
 const all = async list => { for (const [who, text] of list || []) { if (who === 'sweet') await W.sprout('out'); await said(who, text); } };
 const note = t => page.popup({ x: 8, y: 96 }, t, 'note');
+const heals = l => sound.grown(l >> 1);
 const DUST = {
 off() { sound.play('throw'); note('Blown off'); },
 on() { sound.play('dose'); },
@@ -68,14 +69,14 @@ if (e.who === 'sweet') { await W.sprout('out'); await said('sweet', LAYERS[e.lay
 await W.sprout('come', e.who); if (LAYERS[e.layer].below) await said(e.who, LAYERS[e.layer].below); await W.sprout('push'); W.later(() => W.sprout('leave'), 700);
 },
 async clear(e) { page.quiet(); g.show().foes[e.foe].hp = 0; g.draw(); W.later(() => sound.play(e.layer === 7 ? 'bosscleared' : 'cleared'), 250); await W.sprout('clear', e.layer); W.cheer(2); await all(LAYERS[e.layer].after); await W.wait(200); },
-async next(e) { const f = g.show().foes[e.foe]; f.hp = e.hp; f.dose = 0; f.numb = false; W.dose(e.foe, 0); g.draw(); await W.sprout('walk', e.layer); await all(LAYERS[e.layer].way); },
+async next(e) { const f = g.show().foes[e.foe]; f.hp = e.hp; f.dose = 0; f.numb = false; W.dose(e.foe, 0); g.draw(); heals(e.layer); await W.sprout('walk', e.layer); await all(LAYERS[e.layer].way); },
 };
 return {
 dust: e => DUST[e.what] && DUST[e.what](e),
 async blow(e) { if (e.family === 'heal') sound.play('heal'); else sound.play('throw', 0, .04); W.sprout('blow', e.family); g.hit(e.hit, false, e.family === 'heal' ? 'heal' : ''); await W.wait(260); },
 async down(e) { page.quiet(); g.gone(e.foe); if (g.S().foes[e.foe].x.layer === 7) { sound.duck(4200); await W.wait(900); } },
 async hello() { const s = g.S(); if (s.turn > 1 || s.asked || s.phase !== 'question' || s.foes[0].x.layer) return; await all(DOWN); await all(LAYERS[0].way); },
-begin() { W.sprout('layer', g.S().foes[0].x.layer); },
+begin() { const l = g.S().foes[0].x.layer; heals(l); W.sprout('layer', l); },
 };
 };
 const looks = page => { if (page.$('dusty')) return; const s = document.createElement('style'); s.id = 'dp-dusty'; s.textContent = CSS; page.el.append(s); };
@@ -314,7 +315,7 @@ lobby(); sits(tail(t), -44, 32, -20); WHO.forEach((n, m) => { const x = -112 + m
 };
 };
 return [{
-id: 'home1', song: 'story', heard: { desk: null, street: 'uneasy', step: 'uneasy', door: 'sad' }, air: { desk: 'practice', street: null, step: null, door: null }, turns: { desk: ON, street: ON, step: ON, door: ON }, wide: { desk: 236 }, sets: across,
+id: 'home1', song: 'homeward', heard: { desk: 'story', street: 'uneasy', step: 'uneasy', door: 'sad' }, air: { desk: 'practice', street: null, step: null, door: null }, turns: { desk: ON, street: ON, step: ON, door: ON }, wide: { desk: 236 }, sets: across,
 beats: [
 see('desk', 3600, 'The practice, evening. Timmy has his headlamp on, ready to go down. The window by the desk is open a crack, as it is every evening. For once Mason hasn’t gone out of it. Mason is sitting under it, looking at Timmy.', { fx: [[2.6, 'cat']] }),
 say('desk', 'Timmy', 'Two bowls, Rosa.', 'Rosa has her coat on, and her bag is open.'),
@@ -323,7 +324,7 @@ say('desk', 'Rosa', 'I never put it in with the soup. What if he’d sent it bac
 say('desk', 'Rosa', 'It isn’t ours to open. We can carry it, though.', 'She puts it in his mitten.', { fx: [[1.1, 'page']] }),
 see('street', 4600, 'The street. Mason crosses it, tail straight up, without looking either way. Timmy follows with the envelope. The house opposite is dark but for one window at the very top.', { still: 4.4, fx: [[.1, 'door'], ...[.9, 1.6, 2.3, 3, 3.7].map(s => [s, 'step'])] }),
 say('step', 'Rosa', 'He washes the bowl. I’ve always counted that as talking.', 'On the front step there’s a bowl, upside down, clean. She puts the full one where it was.', { still: 3, fx: [[1.4, 'land']] }),
-see('step', 4200, 'Timmy knocks. The knocker comes off in his mitten. Upstairs, the light goes out.', { still: 3.6, fx: [[.2, 'lock'], [.6, 'lock'], [1, 'lock'], [1.5, 'crunch'], [2.5, 'light']] }),
+see('step', 4200, 'Timmy knocks. The knocker comes off in his mitten. Upstairs, the light goes out.', { still: 3.6, fx: [[.2, 'lock'], [.6, 'lock'], [1, 'lock'], [1.5, 'cameoff'], [2.5, 'light']] }),
 say('step', 'Rosa', 'Give it a minute.', 'Timmy holds the knocker behind his back.', { still: 1 }),
 see('step', 5200, 'Nothing. The sea. Then the light comes on again, and there are feet on the stairs, a lot of stairs.', { still: 5, fx: [[1.7, 'light'], ...[2.4, 2.8, 3.2, 3.6, 4, 4.4, 4.8].map(s => [s, 'step'])] }),
 say('door', 'Dr. Linwood', 'There you are, Floss.', 'The door opens as wide as a cat. An old man in a cardigan is looking at the floor, because that’s where his visitors are. Mason walks in as if it were any other evening.', { ms: 3400, still: 1.6, fx: [[.6, 'door'], [1.9, 'cat']] }),
@@ -334,7 +335,7 @@ say('door', 'Timmy', 'No. This came for you.', 'Timmy holds the envelope up as h
 see('door', 5000, 'Dr. Linwood takes it. He doesn’t read the front. He smells it. Then the door closes, very gently, and the light at the top of the house stays on.', { still: 4.8, fx: [[.6, 'page'], [2.6, 'door']] }),
 ],
 }, {
-id: 'home2', song: 'story', heard: { attic: 'sad', letter: 'sad', street: 'uneasy', door: 'funny', desk: null }, air: { attic: null, letter: null, street: null, door: null, desk: 'practice' }, turns: { attic: ON, letter: ON, street: ON, door: ON, desk: ON }, wide: { attic: 232, letter: 232, desk: 236 }, sets: mail,
+id: 'home2', song: 'homeward', heard: { attic: 'sad', letter: 'sad', street: 'uneasy', door: 'funny', desk: 'story' }, air: { attic: null, letter: null, street: null, door: null, desk: 'practice' }, turns: { attic: ON, letter: ON, street: ON, door: ON, desk: ON }, wide: { attic: 232, letter: 232, desk: 236 }, sets: mail,
 beats: [
 say('attic', 'Quill, on the radio', 'It’s gone three. If you’re awake, so am I.', 'An attic, late, lit by one lamp. A small old radio, and a telephone. An armchair, and beside it a very small chair, empty. The envelope is on his knee, still shut. Mason is on the envelope.', { still: 3.6 }),
 say('attic', 'Dr. Linwood', 'Every letter went in at that door. I thought I knew what they said.', 'He’s telling the cat. Out of the window, across the street, is the practice, and the slot in its front door.', { still: 3.6 }),
@@ -344,13 +345,13 @@ say('letter', 'Maggie', 'Come and see me. I kept your seat, by the oven.'),
 say('letter', 'Maggie', 'You’ll be thin by now. Eat something.'),
 see('attic', 4800, 'He turns it over. There’s nothing on the back. He turns it over again, and starts from the top.', { still: 4.4, fx: [[1, 'page'], [2.7, 'page']] }),
 see('street', 5600, 'The next evening. Dr. Linwood is on his own front step in a tie, and a coat buttoned up wrong. It’s a narrow street. It takes him a while. Every curtain on it moves, and nobody comes out.', { still: 2.5, fx: [[.7, 'door'], ...[1, 1.5, 2, 3.1, 3.6, 4.1, 4.6, 5.1].map(s => [s, 'step'])] }),
-say('door', 'Dr. Linwood', 'It always did that.', 'He reaches for the practice’s front door, and the handle comes off in his hand.', { fx: [[1, 'crunch']] }),
+say('door', 'Dr. Linwood', 'It always did that.', 'He reaches for the practice’s front door, and the handle comes off in his hand.', { fx: [[1, 'cameoff']] }),
 see('desk', 3400, 'The front desk. A matchbox is standing open on it, under the lamp. The door swings in, and the matchbox slides shut, from the inside.', { still: 3, fx: [[1.2, 'door'], [2.1, 'lock']] }),
 say('desk', 'Dr. Linwood', 'I’d like to make an appointment.', 'He’s holding the door handle in one hand and his hat in the other.', { still: 1.6 }),
 say('desk', 'Rosa', 'You’re down for tonight. I’ve put you down for every night.', 'She turns the new book around so he can see. His name is in it, in pencil, on every page since the day Timmy opened.', { ms: 5200, still: 3, fx: [[.7, 'page'], [3.4, 'page'], [4, 'page'], [4.5, 'page']] }),
 ],
 }, {
-id: 'home3', song: 'story', heard: { below: null, late: null, run: 'sad', visit: 'sad', mitt: 'sad', out: 'sad' }, air: { below: null, late: 'practice', run: null, visit: 'practice', mitt: 'practice', out: 'practice' }, turns: { below: DEEP, run: DEEP, late: ON, visit: ON, mitt: ON, out: ON }, wide: { below: 200, run: 200, late: 236, visit: 236, mitt: 158, out: 236 }, sets: home,
+id: 'home3', song: 'homeward', heard: { below: 'quiet', late: 'quiet', run: 'again', visit: 'again', mitt: 'again', out: 'again' }, air: { below: null, late: 'practice', run: null, visit: 'practice', mitt: 'practice', out: 'practice' }, turns: { below: DEEP, run: DEEP, late: ON, visit: ON, mitt: ON, out: ON }, wide: { below: 200, run: 200, late: 236, visit: 236, mitt: 158, out: 236 }, sets: home,
 beats: [
 see('below', 4800, 'The very bottom. A bench with two seats, one of them very small, with a step up to it. Both of them are swept. Timmy’s headlamp flickers, and goes out. It’s completely dark.', { still: 1.6, fx: [[2.1, 'light'], [3.5, 'lock']] }),
 say('below', 'Sweet', 'It’s all right. This is when he hums.', 'Two small eyes.'),
@@ -359,7 +360,7 @@ say('below', 'Sweet', 'It used to be.', 'The two eyes look down.', { ms: 3000, s
 say('late', 'Dr. Linwood', 'How long have they been down there?', 'The practice, late. He’s in the chair, in a paper bib. The door to the waiting room is open a crack. They’re all out there behind magazines, not reading.', { ms: 4000, still: 3 }),
 say('late', 'Rosa', 'A good while.'),
 say('late', 'Dr. Linwood', 'It’ll be dark by now.', 'He looks at the ceiling. Then he shuts his eyes.', { ms: 3200 }),
-see('late', 5600, 'He hums. Five notes, the right way around, not very well, flat on his back. One piano, a long way off, plays them with him.', { still: 4 }),
+see('late', 5600, 'He hums. Five notes, the right way around, not very well, flat on his back. One piano, a long way off, plays them with him.', { still: 4, fx: [[.6, 'homehum']] }),
 see('run', 3600, 'Down below, somebody very small is already running. It doesn’t need a lamp. It has Timmy by the mitten.', { still: 1.6, fx: [.2, .6, 1, 1.4, 1.8, 2.2, 2.6, 3].map(s => [s, 'step']) }),
 say('visit', 'Dr. Linwood', 'You haven’t grown a bit.', 'Timmy, his usual size again, holds out one mitten. Sweet is standing in it.'),
 say('mitt', 'Sweet', 'I had stilts.', 'Sweet, up close, in a very big coat.'),
