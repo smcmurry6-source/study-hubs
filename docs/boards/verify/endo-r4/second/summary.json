@@ -1,0 +1,324 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0124",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation ('the root canal treatment of a mature tooth follows replantation') and D's why line ('root canal treatment follows later') tell the student that root canal treatment is planned for tooth 8. That rules out R03's option D ('Only if follow-up shows necrosis') when the items are shown one at a time with feedback in the bank, outside the Cases set.",
+          "suggestion": "Drop the root canal clause from R01's explanation. Make D's why line read 'Extraoral root canal treatment is not done before replanting a tooth kept moist with a short dry time.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0125",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0126",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A ('Not until a periapical radiolucency appears') and D ('Only if follow-up shows necrosis') are two forms of the same wait-for-necrosis plan, since a radiolucency is a sign of necrosis. A test-wise student can drop both and choose between B and C.",
+          "suggestion": "Replace A with a distractor that differs in kind, for example 'At the time of replantation, before the splint is placed' or 'After the splint is removed, once the tooth is no longer mobile, at about 6 weeks'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is high for recalling one timing rule from a single finding in the box (closed apex).",
+          "suggestion": "Tag it cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0127",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The item is built so that tooth 9 loses a response it had at the first visit. A change from responsive to nonresponsive is itself a recognized warning sign, and the key ('temporary loss of response') stays best only if no other sign of necrosis is present (EN-118: two or more signs). The stem does not say whether there is discoloration, swelling or a sinus tract, or what the 2-week radiograph shows, so the facts the reasoning depends on are not stated.",
+          "suggestion": "Add to the stem: 'There is no discoloration, swelling or sinus tract, and the periapical radiograph is unchanged.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D ('A normal pulp; no further testing is needed') is barely plausible for a tooth that has just stopped responding. A ('Irreversible pulpitis... begin treatment') is weak too, and it makes the same 'begin treatment' move as C. In practice the item comes down to B against C.",
+          "suggestion": "Replace D with a plausible wrong interpretation, for example 'Pulp canal obliteration has begun; no further testing is needed'. Alternatively, recast A as 'Pulp necrosis is likely; recheck in 1 week and start root canal treatment if there is still no response'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0128",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation sentence 'A lack of response is not one of them on its own' is muddled: it can be read as saying a negative test is not a sign at all. The sources only say a negative test alone is not conclusive (EN-82, EN-26).",
+          "suggestion": "Reword it: 'A lack of response alone is not conclusive, since a recently injured or calcifying tooth can stop responding while its pulp stays vital.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "After luxation injuries, discoloration and a periapical radiolucency can both be transient (transient apical breakdown). D is still clearly the best of the four, but the explanation presents the two signs as conclusive.",
+          "suggestion": "Optionally add 'especially when they persist or are joined by other signs' to D's why line."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A 'firm' facial swelling with fever reads clinically as cellulitis rather than a fluctuant abscess. Under the AAE diagnostic terms it is still an acute apical abscess, so the key holds, but a student may hesitate.",
+          "suggestion": "Optionally add one line to the explanation: 'In the AAE terms, a diffuse (cellulitic) swelling from a necrotic tooth is still an acute apical abscess.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0112",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "His temperature of 38.6 °C (101.5 °F) is above the 101 °F that Hupp's oral surgery referral criteria list, so a student taught those criteria may look for a referral. No option offers one, so B is still the single best answer, but the box and the teaching are slightly at odds.",
+          "suggestion": "Lower the fever to 38.2 °C (100.8 °F). That keeps systemic involvement and removes the referral question."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and D both give an antibiotic and put off source control, so a test-wise student can drop both and choose between B and C.",
+          "suggestion": "Replace D with a different wrong plan, for example 'Incise and drain the firm facial swelling extraorally today, with no antibiotic'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0113",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line rests only on the guideline's wording. It leaves out the strongest reason cephalexin is a poor choice for him: it shares a side chain with amoxicillin, the drug that gave him hives.",
+          "suggestion": "Optionally add to B's why line: 'and cephalexin shares a side chain with amoxicillin, the drug he reacted to.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0114",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The key is the most alarming option, and the box's 'maximal opening 42 mm; swallowing and breathing normal' points toward it. Difficulty 2 is generous.",
+          "suggestion": "Tag it difficulty 1, or make D a closer competitor, for example 'Swelling now extending below the inferior border of the mandible, with a temperature of 39.2 °C'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0132",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0133",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Distractor C (partial pulpotomy) is wrong only under the named ESE 2023 S3 guideline. The AAE's 2021 vital pulp therapy statement, the US standard an INBDE writer would follow, lists partial or complete pulpotomy for irreversible pulpitis without a split by symptoms, and the item's own why line for C says so. The ESE marks the split as a suggestion on limited evidence. So the item uses as its trap a treatment that is acceptable under the governing US guideline, and students may learn 'partial pulpotomy is wrong with spontaneous pain' as a rule.",
+          "suggestion": "Replace C with an option that is wrong under both the ESE and the AAE for a tooth with spontaneous pain and a radiographic pulp exposure, e.g. 'Stepwise (two-visit) caries excavation'. Then drop the AAE parenthetical from the why line. Alternatively keep C, but reword the explanation so it says plainly that the AAE accepts partial pulpotomy here and that only the ESE draws this line."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and why line A rule out indirect capping because 'her caries already reaches the pulp'. Caries that reaches the pulp on a radiograph is not yet a clinical exposure. The decisive reason is spontaneous pain, which rules out indirect capping under both guidelines.",
+          "suggestion": "Lead with spontaneous pain in A's why line: 'Indirect pulp capping is for a pulp expected to recover (no spontaneous pain); she has spontaneous pain, and the radiograph shows caries reaching the pulp.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0135",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why lines for A, B and D rely on the AAE statement reporting calcium silicate cements 'ahead of' calcium hydroxide, glass ionomer and resin. No verbatim quote shows that comparison; the quotes show only 'MTA is one of many tricalcium silicates' and the 85-100% range, and EN-57's own conditions warn against keying a comparison between materials. EN-55 (pulpotomy definitions) does not bear on this item.",
+          "suggestion": "Add the statement's quote that compares calcium silicates with calcium hydroxide and other materials, or rest the why lines on 'not the contemporary material the statement names'. Drop EN-55 from this item."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Within a few minutes' is vague. 'The exposed pulp' reads like a direct pulp cap, but in this case set R02 keys a full pulpotomy, which leaves pulp stumps at the canal orifices.",
+          "suggestion": "Write 'Bleeding from the remaining pulp tissue stops within 5 minutes under a sodium hypochlorite-soaked pellet.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0136",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0129",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Cracked tooth (A) is a distractor, and her history fits one in part (brief sharp pain, recent restorations replaced without relief). But the box has no bite test, and A's why line rules a crack out because 'no tooth is tender', which rests only on percussion and palpation. Cracked teeth often test normal to percussion. The lip-touch trigger still makes B clearly best.",
+          "suggestion": "Add to the findings: 'Bite test on each upper right tooth: no pain on biting or release.' Reword A's why line to cite the bite test and the lip trigger."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and C's why line contrast burning mouth syndrome as pain 'that goes on for months' with her seconds-long attacks. Her complaint has also lasted 4 months, so the wording muddles the real contrast, which is continuous burning against paroxysmal attacks.",
+          "suggestion": "Write 'a constant, often daily burning of the tongue or mucosa, not seconds-long attacks set off by touch.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0131",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Distractors A and B carry their own faulty reasoning in their wording: 'to see if the pain stops' and 'since that is where the pain is felt'. That marks them as wrong for any test-taker. C is then ruled out by the box's explicit 'no exposed root surfaces or cervical lesions', so D can be reached by elimination with no knowledge of trigeminal neuralgia or nonodontogenic pain.",
+          "suggestion": "Drop the built-in justifications and use actions a dentist might plausibly but wrongly take. Examples: 'Root canal treatment of tooth 4', 'Replace the two new upper right restorations', 'Occlusal adjustment of the upper right teeth', or 'Amoxicillin for 7 days and review'. Keep D."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK6 (body defenses and response to environmental factors) fits poorly with recognizing a neuropathic, nondental pain and stopping treatment. FK1 (systems-level structure and function, the trigeminal nerve) fits better, as used for R05.",
+          "suggestion": "Retag as FK1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

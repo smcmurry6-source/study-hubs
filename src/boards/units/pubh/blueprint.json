@@ -1,0 +1,1143 @@
+{
+ "unit": "pubh",
+ "items_total": 72,
+ "case_items": 18,
+ "plan": {
+  "cog": {
+   "1": 7,
+   "2": 45,
+   "3": 20
+  },
+  "negatives": {
+   "count": 8,
+   "concepts": [
+    "cross-sectional-limits",
+    "causation-criteria",
+    "data-scales",
+    "p-value-meaning",
+    "screening-criteria",
+    "plaque-and-gingival-indices",
+    "epsdt-child-dental",
+    "quality-aims-iom"
+   ]
+  },
+  "notes": [
+   "Level 3 is 20 of 72 (28%) and level 1 is 7 of 72 (10%), so the unit stays at or above 20% level 3 if up to three level-3 items are dropped in stage 4b (17 of 69, 25%). A concept's siblings count all its items, case uses included; its cog is for its standalone items (for a concept used only in cases, the cog most of its case rows carry), a case row's cog for that item. Level 3 sits in 13 standalones (rare-disease-vs-rare-exposure, evidence-hierarchy x2, confounding x2, effect-modification, lead-time-bias, choosing-a-test, snnout-sppin, measure-for-design, age-adjustment, statistical-vs-clinical-significance, forest-plot-reading) and 7 case items; level 1 is causation-criteria, data-scales, screening-criteria, edentulism-by-age, plaque-and-gingival-indices, dental-hpsa, quality-aims-iom.",
+   "Negatives (fmt except, not or least, in capitals): 8 of 72 (11%), all standalones, each on a concept with one item; the concept carrying one has fmt. EXCEPT/NOT/LEAST only, never 'Which statement is false'. No negative in any case item. data-scales uses the sources' own examples (race, country of birth, gender; cancer stage, a severity rating; height, duration of illness), never a dental example presented as sourced (STA-1's dental examples are ours). causation-criteria keys an option that is not one of Bradford Hill's nine viewpoints, never 'temporality is optional'. p-value-meaning keys the probability that H0 is true (or that the result is due to chance) as the EXCEPTION, per CDC's conditional definition (STA-10).",
+   "Calculation concepts (all level 2 or 3, each on a record whose data give the formula; 10 items): risk-and-odds-ratio-calc (RR from a cohort table, OR from a case-control table: MEA-10, MEA-12, DSN-6), incidence-vs-prevalence (one item computes incidence proportion and prevalence from a population: MEA-3, MEA-6; never prevalence = incidence x duration, MEA-7), nnt-and-arr (a standalone ARR or RRR from two event rates, EBD-6; NNT = 20 in c-pubh-0003, MEA-17), sens-spec-from-2x2 (a standalone specificity from its own table; sensitivity 90% in c-pubh-0004), predictive-values (a standalone NPV from its own table; PPV 53% in c-pubh-0004), likelihood-ratio (LR+ 4.5 in c-pubh-0004, SCR-11). Each calculation stem shows its table or names the cells (SCR-1: reference standard in columns, test in rows); options are numbers in ascending order with fixed:true, and the distractors are the specific slips (the other column's rate, the complement, the transposed table). No rounding rule is keyed for NNT (MEA-17); the standalone 2x2 tables must not reuse c-pubh-0004's counts.",
+   "Lessons from earlier units: no key that is the one cautious option among confident ones (c-pubh-0003 item 5 especially: every option is a concrete course, not 'never switch' against three rash ones); no second defensible answer (check every distractor against the fact's conditions); no mirror-pair options (one absolute against one 'case by case'); no hedge ('usually', 'may') only in the key; no case stem or box that names what a later item asks or what an earlier item keyed; INBDE format only (single best answer, 3-5 options, no all/none of the above).",
+   "Key nothing past these partial records' conditions, only within what is quoted: BIA-10 (key the definitions: the effect truly differs across strata, a mediator lies on the causal pathway; never the wording 'effect modification is not a bias' or 'a confounder must not be on the causal pathway'); MEA-7 (prevalence depends on incidence and duration, in words only; no calculation, and 'treatment that prolongs life raises prevalence' is an inference, never the sole basis of a key); IDX-3 (key the cumulative, never-decreasing D+M+F definition and the M component overstating caries; never the label 'irreversible index'); DSN-12 (not cited by any concept; if used, only that blinding withholds the assignment and that CONSORT asks authors to say who was blinded, never a strict definition of single or double blind); IDX-14 (not cited; never the calculus criteria, the 0-6 range or good/fair/poor cut-offs); FLU-16 (not cited; never key the CDC recommendation as rescinded, nor as unchallenged).",
+   "Key nothing past these conditions either (verified records with limits): DSN-5 (a cross-sectional study gives neither incidence nor relative risk: the EXCEPT key); DSN-7 (rare disease to case-control, rare exposure to cohort); DSN-9 (the fluoride-communities example is ours: describe grouped data, not a named study); DSN-10 (randomization balances unknown confounders; never key matching from it); DSN-13 (excluding randomized participants is not strictly ITT); LOE-1 (never a level number: schemes differ); LOE-3 (the design follows the question); LOE-7 (no single I-squared cutoff); BIA-2 (never the name 'Berkson'; misclassification is information bias); BIA-3 (healthy worker effect as selection bias unless the item allows both); BIA-4 (describe unequal losses, don't force a category); BIA-5 (no direction of bias from misclassification); BIA-11 (no size of the Hawthorne effect); BIA-12 (no overdiagnosis percentages); BIA-19 (no viewpoint besides temporality keyed as required); STA-3 (key mean versus median, not the mode's position); STA-7 (don't turn an item on 'repeated samples' versus '95% sure'); STA-8 (1 for ratios, 0 for differences); STA-12 (more subjects for smaller effects is implied, so key it only alongside alpha and beta); STA-14 (never 'Fisher's exact for small samples' as the key; an unpaired t-test on paired data is a named error); STA-15 (key the assumption, continuous and roughly normal); SCR-4 (false positive rate is not 1 - PPV); SCR-5 (sensitivity and specificity don't change with prevalence, but can with spectrum: the c-pubh-0004 item 3 stem keeps the same kind of lesions); SCR-7 (never 'a sensitive test confirms' or 'a positive sensitive test rules in'); SCR-8 (the stem says whether disease raises or lowers the marker); SCR-9 (x-axis is 1 - specificity); SCR-10 (AUC grades only with Nahm named); SCR-11 (no pre-test to post-test odds arithmetic; the 10 and 0.1 thresholds only as Šimundić's rules of thumb); SCR-14 (the 1968 WHO list, named); MEA-12 and MEA-13 (OR approximates RR only for a rare outcome, and moves further from 1 as the outcome becomes common); MEA-14 (a stem defines 'attributable risk' if it uses the term); MEA-17 and EBD-6 (NNT is tied to the comparator and follow-up period: c-pubh-0003's key is 'for 2 years'); OEP-1, OEP-3 to OEP-6 (name NHANES 2017-March 2020 and CDC's 2024 report; never a trend); OEP-11 to OEP-13 (dentate adults 30 and over; risk indicators, not causes; CDC/AAP surveillance definitions, never the 2017 AAP/EFP staging); OEP-7 (all adults, by age band); IDX-2 and OEP-10 (WHO counts 32 teeth, NHANES 28; a tooth counts once); IDX-8 (doubt gives the lower score); IDX-9 (key only mobility and furcation as asterisk examples); IDX-12 (bleeding first at score 2); FLU-1 (no federal mandate; never key a state's own requirement); FLU-3 (the look-alike numbers 0.7, 1.5, 2.0, 4.0 by their bodies); FLU-5 (the systemic, pre-eruptive mechanism is the distractor); FLU-18 (the ADA's split by age, not CDC 2001's pea-sized under 6); FLU-19 (only varnish under 6; prophylaxis paste alone is not effective; at least 2 applications a year); CPG-3 (name the survey years); CPG-4 ('population strategy' is our term; no levels of prevention); FIN-1, FIN-2, FIN-4 (EPSDT under 21; a screening during a physical exam does not replace the dental referral: the EXCEPT key; states set periodicity and medical necessity); FIN-5 (the inpatient exception pays the hospital, not the dentist); FIN-6 (CMS's examples only; no year added; alveoplasty for dentures stays excluded); FIN-7 (no share of plans); FIN-3 (no count of states); FIN-9 (capitation shifts the risk of high use to the dentist is the standard reading); FIN-10 (80% is only the ADA's typical example; the annual maximum caps what the plan pays); ACD-2 (5,000:1, with HRSA named; never the eCFR's misprint); QA-2 and QA-4 (DQA's sealant measure is a process measure; utilization counts use, not quality; prof owns the Donabedian sort, QI-3); QA-1 (the six IOM aims, never STEEEP as the source's word).",
+   "Name the body in the stem as the records' stem_names say: ADA for EBD-1, FIN-9, FIN-10, FLU-11, FLU-18, FLU-19 (and EBD-4, ACD-7, ACD-8, FIN-11 to FIN-13 if used); Bradford Hill for BIA-19; CDC for FLU-1, FLU-6, OEP-1, OEP-3 to OEP-7, CPG-2 (and FLU-8, FLU-16); CDC/AAP for OEP-13; Cochrane for FLU-7, LOE-7; DQA for QA-2, QA-4; Eke and NHANES for OEP-11, OEP-12; FDA for FLU-12 (and DSN-14); HRSA for ACD-2; NHANES for OEP-1, OEP-3 to OEP-7, OEP-10 to OEP-12, CPG-3; Nahm for SCR-10; PHS for FLU-1, FLU-2; EPA for FLU-3; USPSTF for CPG-1; Wilson and Jungner (WHO, 1968) for SCR-14; WHO for IDX-2. Records not cited but carrying stem_names (CEBM LOE-2; Cohen and McHugh BIA-17; WHO BIA-18, IDX-5 to IDX-7, IDX-15; Dean IDX-15; NIDCR OEP-8; Healthy People 2030 OEP-9, OEP-16, OEP-17; SEER OEP-14, OEP-15; NCHS OEP-18; NTP FLU-13; NHIS ACD-9, ACD-10; AHRQ ACD-11; CMS FIN-14; PSR IDX-9) need the same naming if a writer uses them. \"ADA\" in a stem means the American Dental Association; every survey figure carries its survey and years.",
+   "Disputed or changing facts, and how items may use them. Fluoridation status 2025-2026: key only that 0.7 mg/L is the PHS (2015) recommended level, that no federal law mandates fluoridation and that the decision is state or local (FLU-1); never that CDC has withdrawn or still unconditionally backs it (FLU-16), never Utah's or Florida's bans as national (FLU-17), never the TSCA case or EPA's 2025 review as having changed the 4.0 mg/L MCL (FLU-14, FLU-15), never that NTP found 0.7 mg/L lowers IQ (FLU-13). c-pubh-0001's town stopping is the setting, not a keyed fact. CDC versus Cochrane effect size: fluoridation-effect-size names its source; 'about 25%' only with CDC (FLU-6), 'small, low-certainty benefit in primary teeth after 1975' only with Cochrane 2024 (FLU-7); neither is keyed as refuting the other, and no option pairs them as rival answers. Supplements, ADA and USPSTF versus FDA 2025: c-pubh-0001 uses a 4-year-old at high caries risk, whom FDA's October 2025 action does not target, and names the ADA 2010 schedule; no item keys an under-3 dose as current practice or keys FDA as banning supplements (a restriction, FLU-12); CPG-1's supplement grade predates FDA's action. Medicare's dental exceptions: key the statutory exclusion (FIN-5) and CMS's 'inextricably linked' coverage with its listed examples, coordination and Part B cost sharing (FIN-6), as of CMS's page read 2026-12-11; never the year a service was added; re-check the CMS page at each release.",
+   "Siblings: design-identification: one names a case-control study from a description (enrolled by disease, exposure asked back), one a cohort (enrolled by exposure, followed for incidence). evidence-hierarchy: one ranks designs by risk of bias (case series below cohort below RCT, systematic review of RCTs at the top), one picks the best design for a harm or prognosis question (a cohort, LOE-3). bias-type-identification: one recall bias in a case-control study (information), one volunteers, the healthy worker effect or unequal dropouts (selection). confounding: one identifies the confounder in a scenario (a third variable tied to both, as smoking is in BIA-8's coffee-and-heart-attack example; a dental scenario is built the same way and its confounder must be tied to both exposure and outcome in the stem), one the design step that controls unknown confounders (randomization) versus known ones (restriction, matching). confidence-interval-null: the standalone uses a difference whose interval crosses 0; the case a ratio whose interval crosses 1. type-errors-and-power: one names a type II error in a small negative trial, one what raises power. sens-spec-from-2x2 and predictive-values: the standalones each use their own new table (specificity; NPV); the case uses c-pubh-0004's counts. risk-and-odds-ratio-calc: one RR from a cohort table, one OR from a case-control table. incidence-vs-prevalence: one calculation, one in words (duration). nnt-and-arr: the standalone computes ARR or RRR, the case NNT. dmft-scoring: one scores a described mouth, one asks why DMFT cannot fall after treatment. periodontitis-epidemiology: one the Eke prevalence in dentate adults 30 and over, one a risk indicator group. fluoride-products-by-age: toothpaste amount at 4, professional fluoride under 6 (both in c-pubh-0001), varnish frequency for an adult (c-pubh-0002). medicare-dental-coverage: the exclusion, the linked-service exception, Medicare Advantage (all in c-pubh-0002). The two case-only clusters (fluoride-products-by-age, medicare-dental-coverage) and periodontitis-epidemiology carry hy null; the 12 hy concepts are the ones the drill should repeat.",
+   "Overlaps: prof owns the Donabedian sort and root cause analysis (QI-3, QI-5), so pubh's quality items ask the DQA's measures (a sealant measure is a process measure; a utilization measure counts use, not quality), PDSA and the six IOM aims. peds and oper own caries-risk assessment and clinical fluoride use; pubh asks fluoride at the population and guideline level and the case's product choices only as the ADA's recommendations. perio owns the 2017 AAP/EFP classification; pubh cites only the CDC/AAP surveillance definitions (OEP-13). opath owns the workup of a white lesion; c-pubh-0004 asks only the test's numbers.",
+   "Not covered by an item (in the notes only): DSN-1, DSN-12, DSN-14, DSN-15, DSN-16, EBD-4, EBD-5, LOE-2, LOE-5, LOE-8, BIA-1, BIA-13, BIA-14, BIA-15, BIA-16, BIA-17, BIA-18, STA-4, STA-5, STA-6, STA-16, STA-17, SCR-12, SCR-15, MEA-1, MEA-4, MEA-5, MEA-11, MEA-15, MEA-16, MEA-18, OEP-2, OEP-8, OEP-9, OEP-14, OEP-15, OEP-16, OEP-17, OEP-18, IDX-1, IDX-5, IDX-6, IDX-10, IDX-14, IDX-15, IDX-16, FLU-4, FLU-8, FLU-9, FLU-10, FLU-13, FLU-14, FLU-15, FLU-16, FLU-17, CPG-5, ACD-1, ACD-3, ACD-4, ACD-5, ACD-6, ACD-7, ACD-8, ACD-9, ACD-10, ACD-11, FIN-8, FIN-11, FIN-12, FIN-13, FIN-14, QA-3, QA-5. A writer may cite them as supporting refs for a distractor's why-line within their conditions.",
+   "Part B writes ids b-pubh-0101 on; cases c-pubh-0001 on."
+  ]
+ },
+ "sections": [
+  {
+   "sec": "pubh-designs",
+   "standalone": 8,
+   "in_cases": 1,
+   "fk": [
+    "FK10"
+   ],
+   "cc": [
+    "CC41"
+   ]
+  },
+  {
+   "sec": "pubh-bias",
+   "standalone": 8,
+   "in_cases": 0,
+   "fk": [
+    "FK10"
+   ],
+   "cc": [
+    "CC41"
+   ]
+  },
+  {
+   "sec": "pubh-stats",
+   "standalone": 7,
+   "in_cases": 1,
+   "fk": [
+    "FK10"
+   ],
+   "cc": [
+    "CC41"
+   ]
+  },
+  {
+   "sec": "pubh-tests",
+   "standalone": 5,
+   "in_cases": 4,
+   "fk": [
+    "FK10"
+   ],
+   "cc": [
+    "CC41",
+    "CC43"
+   ]
+  },
+  {
+   "sec": "pubh-measures",
+   "standalone": 7,
+   "in_cases": 1,
+   "fk": [
+    "FK10"
+   ],
+   "cc": [
+    "CC41"
+   ]
+  },
+  {
+   "sec": "pubh-oral-epi",
+   "standalone": 4,
+   "in_cases": 0,
+   "fk": [
+    "FK10",
+    "FK7"
+   ],
+   "cc": [
+    "CC40",
+    "CC53"
+   ]
+  },
+  {
+   "sec": "pubh-indices",
+   "standalone": 4,
+   "in_cases": 0,
+   "fk": [
+    "FK10"
+   ],
+   "cc": [
+    "CC53"
+   ]
+  },
+  {
+   "sec": "pubh-fluoride",
+   "standalone": 3,
+   "in_cases": 5,
+   "fk": [
+    "FK7",
+    "FK9"
+   ],
+   "cc": [
+    "CC53",
+    "CC54",
+    "CC39"
+   ]
+  },
+  {
+   "sec": "pubh-access",
+   "standalone": 3,
+   "in_cases": 4,
+   "fk": [
+    "FK9"
+   ],
+   "cc": [
+    "CC40",
+    "CC54"
+   ]
+  },
+  {
+   "sec": "pubh-ebd",
+   "standalone": 2,
+   "in_cases": 2,
+   "fk": [
+    "FK10"
+   ],
+   "cc": [
+    "CC41",
+    "CC43"
+   ]
+  },
+  {
+   "sec": "pubh-quality",
+   "standalone": 3,
+   "in_cases": 0,
+   "fk": [
+    "FK10"
+   ],
+   "cc": [
+    "CC54"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "concept": "design-identification",
+   "sec": "pubh-designs",
+   "refs": [
+    "DSN-2",
+    "DSN-3",
+    "DSN-4",
+    "DSN-5"
+   ],
+   "hy": "Naming the design from a study description (enrolled by exposure and followed forward, enrolled by disease and asked back, or measured once) is the research item the INBDE asks most.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "rare-disease-vs-rare-exposure",
+   "sec": "pubh-designs",
+   "refs": [
+    "DSN-7",
+    "DSN-3",
+    "DSN-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "prof"
+  },
+  {
+   "concept": "cross-sectional-limits",
+   "sec": "pubh-designs",
+   "refs": [
+    "DSN-5",
+    "MEA-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prof",
+   "fmt": "except"
+  },
+  {
+   "concept": "ecological-study",
+   "sec": "pubh-designs",
+   "refs": [
+    "DSN-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "randomization-and-concealment",
+   "sec": "pubh-designs",
+   "refs": [
+    "DSN-10",
+    "DSN-11",
+    "BIA-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "intention-to-treat",
+   "sec": "pubh-designs",
+   "refs": [
+    "DSN-13"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "prof"
+  },
+  {
+   "concept": "evidence-hierarchy",
+   "sec": "pubh-designs",
+   "refs": [
+    "LOE-1",
+    "LOE-3",
+    "LOE-4",
+    "DSN-8"
+   ],
+   "hy": "Ranking designs by risk of bias, and knowing the best design depends on the question (trials for therapy, cohorts for harm and prognosis), is asked every year.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "prof"
+  },
+  {
+   "concept": "bias-type-identification",
+   "sec": "pubh-bias",
+   "refs": [
+    "BIA-2",
+    "BIA-3",
+    "BIA-4",
+    "BIA-5",
+    "BIA-6",
+    "BIA-7"
+   ],
+   "hy": "Telling selection bias from information bias in a described study (recall bias in a case-control study, volunteers or dropouts in a cohort) is the core bias item.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "confounding",
+   "sec": "pubh-bias",
+   "refs": [
+    "BIA-8",
+    "BIA-9",
+    "DSN-10"
+   ],
+   "hy": "Spotting the third variable tied to both exposure and outcome, and how a design or analysis controls it, is the classic reasoning item.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "prof"
+  },
+  {
+   "concept": "effect-modification",
+   "sec": "pubh-bias",
+   "refs": [
+    "BIA-10",
+    "BIA-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "prof"
+  },
+  {
+   "concept": "hawthorne-effect",
+   "sec": "pubh-bias",
+   "refs": [
+    "BIA-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "lead-time-bias",
+   "sec": "pubh-bias",
+   "refs": [
+    "BIA-12"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "prof"
+  },
+  {
+   "concept": "causation-criteria",
+   "sec": "pubh-bias",
+   "refs": [
+    "BIA-19",
+    "BIA-20"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "prof",
+   "fmt": "except"
+  },
+  {
+   "concept": "data-scales",
+   "sec": "pubh-stats",
+   "refs": [
+    "STA-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "prof",
+   "fmt": "except"
+  },
+  {
+   "concept": "skewed-central-tendency",
+   "sec": "pubh-stats",
+   "refs": [
+    "STA-2",
+    "STA-3"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "confidence-interval-null",
+   "sec": "pubh-stats",
+   "refs": [
+    "STA-7",
+    "STA-8",
+    "MEA-10"
+   ],
+   "hy": "Whether a 95% confidence interval crosses the no-effect value (1 for a ratio, 0 for a difference) decides significance in most results the exam shows.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "p-value-meaning",
+   "sec": "pubh-stats",
+   "refs": [
+    "STA-10",
+    "STA-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prof",
+   "fmt": "except"
+  },
+  {
+   "concept": "type-errors-and-power",
+   "sec": "pubh-stats",
+   "refs": [
+    "STA-11",
+    "STA-12"
+   ],
+   "hy": "Type I versus type II error and what raises power (more subjects, a larger effect, a higher alpha) are recall the exam turns into scenarios.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "choosing-a-test",
+   "sec": "pubh-stats",
+   "refs": [
+    "STA-14",
+    "STA-15"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "prof"
+  },
+  {
+   "concept": "sens-spec-from-2x2",
+   "sec": "pubh-tests",
+   "refs": [
+    "SCR-1",
+    "SCR-2",
+    "SCR-4"
+   ],
+   "hy": "Computing sensitivity and specificity from a 2x2 table, with the reference standard in the columns, is a near-certain calculation item.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "predictive-values",
+   "sec": "pubh-tests",
+   "refs": [
+    "SCR-1",
+    "SCR-3",
+    "SCR-5",
+    "SCR-6"
+   ],
+   "hy": "PPV and NPV from a 2x2 table, and PPV falling as prevalence falls while sensitivity and specificity stay put, are the most-missed screening facts.",
+   "siblings": 3,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "likelihood-ratio",
+   "sec": "pubh-tests",
+   "refs": [
+    "SCR-11",
+    "SCR-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "snnout-sppin",
+   "sec": "pubh-tests",
+   "refs": [
+    "SCR-7",
+    "SCR-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "cutoff-and-roc",
+   "sec": "pubh-tests",
+   "refs": [
+    "SCR-8",
+    "SCR-9",
+    "SCR-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "screening-criteria",
+   "sec": "pubh-tests",
+   "refs": [
+    "SCR-13",
+    "SCR-14"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "fmt": "except"
+  },
+  {
+   "concept": "risk-and-odds-ratio-calc",
+   "sec": "pubh-measures",
+   "refs": [
+    "MEA-10",
+    "MEA-12",
+    "DSN-6"
+   ],
+   "hy": "Relative risk from a cohort table and the odds ratio from a case-control table are the standard measure-of-association calculations.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "measure-for-design",
+   "sec": "pubh-measures",
+   "refs": [
+    "DSN-6",
+    "MEA-12",
+    "MEA-13",
+    "DSN-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "prof"
+  },
+  {
+   "concept": "incidence-vs-prevalence",
+   "sec": "pubh-measures",
+   "refs": [
+    "MEA-3",
+    "MEA-6",
+    "MEA-7",
+    "MEA-2"
+   ],
+   "hy": "New cases over the population at risk versus all cases at one time, and prevalence rising with duration, are asked as both a calculation and a concept.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "nnt-and-arr",
+   "sec": "pubh-measures",
+   "refs": [
+    "EBD-6",
+    "MEA-17",
+    "MEA-14"
+   ],
+   "hy": "Absolute risk reduction, relative risk reduction and NNT = 1/ARR from two event rates turn a trial's headline into a clinical number.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "age-adjustment",
+   "sec": "pubh-measures",
+   "refs": [
+    "MEA-9",
+    "MEA-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "prof"
+  },
+  {
+   "concept": "fluoridation-levels",
+   "sec": "pubh-fluoride",
+   "refs": [
+    "FLU-1",
+    "FLU-2",
+    "FLU-3"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "school-sealant-programs",
+   "sec": "pubh-fluoride",
+   "refs": [
+    "CPG-2",
+    "CPG-3",
+    "CPG-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "fluoridation-effect-size",
+   "sec": "pubh-fluoride",
+   "refs": [
+    "FLU-6",
+    "FLU-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "fluoride-mechanism",
+   "sec": "pubh-fluoride",
+   "refs": [
+    "FLU-5"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "fluoride-products-by-age",
+   "sec": "pubh-fluoride",
+   "refs": [
+    "FLU-18",
+    "FLU-19",
+    "CPG-1",
+    "FLU-11"
+   ],
+   "hy": null,
+   "siblings": 3,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "fluoride-supplement-schedule",
+   "sec": "pubh-fluoride",
+   "refs": [
+    "FLU-11",
+    "FLU-12",
+    "CPG-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "prev"
+  },
+  {
+   "concept": "untreated-decay-disparities",
+   "sec": "pubh-oral-epi",
+   "refs": [
+    "OEP-1",
+    "OEP-3",
+    "OEP-4",
+    "OEP-5",
+    "OEP-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "periodontitis-epidemiology",
+   "sec": "pubh-oral-epi",
+   "refs": [
+    "OEP-11",
+    "OEP-12",
+    "OEP-13"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "edentulism-by-age",
+   "sec": "pubh-oral-epi",
+   "refs": [
+    "OEP-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "prev"
+  },
+  {
+   "concept": "dmft-scoring",
+   "sec": "pubh-indices",
+   "refs": [
+    "IDX-2",
+    "IDX-3",
+    "IDX-4",
+    "OEP-10"
+   ],
+   "hy": "Scoring DMFT from a described mouth (each tooth once; filled with caries counts as D) and its cumulative, never-falling nature are the index items most often asked.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "cpi-psr-codes",
+   "sec": "pubh-indices",
+   "refs": [
+    "IDX-8",
+    "IDX-9",
+    "IDX-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "plaque-and-gingival-indices",
+   "sec": "pubh-indices",
+   "refs": [
+    "IDX-11",
+    "IDX-12",
+    "IDX-13"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "prev",
+   "fmt": "except"
+  },
+  {
+   "concept": "medicare-dental-coverage",
+   "sec": "pubh-access",
+   "refs": [
+    "FIN-5",
+    "FIN-6",
+    "FIN-7"
+   ],
+   "hy": null,
+   "siblings": 3,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "medicaid-adult-dental",
+   "sec": "pubh-access",
+   "refs": [
+    "FIN-3"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "epsdt-child-dental",
+   "sec": "pubh-access",
+   "refs": [
+    "FIN-1",
+    "FIN-2",
+    "FIN-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev",
+   "fmt": "except"
+  },
+  {
+   "concept": "dental-hpsa",
+   "sec": "pubh-access",
+   "refs": [
+    "ACD-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "prev"
+  },
+  {
+   "concept": "dental-plan-types",
+   "sec": "pubh-access",
+   "refs": [
+    "FIN-9",
+    "FIN-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "pico-question",
+   "sec": "pubh-ebd",
+   "refs": [
+    "EBD-3",
+    "EBD-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "ebd-definition",
+   "sec": "pubh-ebd",
+   "refs": [
+    "EBD-1",
+    "EBD-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "statistical-vs-clinical-significance",
+   "sec": "pubh-ebd",
+   "refs": [
+    "STA-13",
+    "STA-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "forest-plot-reading",
+   "sec": "pubh-ebd",
+   "refs": [
+    "LOE-6",
+    "LOE-7",
+    "STA-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "dental-quality-measures",
+   "sec": "pubh-quality",
+   "refs": [
+    "QA-2",
+    "QA-4",
+    "QI-3",
+    "QI-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "pdsa-cycle",
+   "sec": "pubh-quality",
+   "refs": [
+    "QI-2",
+    "QI-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "quality-aims-iom",
+   "sec": "pubh-quality",
+   "refs": [
+    "QA-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "prof",
+   "fmt": "except"
+  }
+ ],
+ "cases": [
+  {
+   "id": "c-pubh-0001",
+   "units": [
+    "pubh"
+   ],
+   "outline": "A mother brings her 4-year-old son, at high caries risk, after their town stopped fluoridating its water: whether fluoride has to be swallowed to work, how much toothpaste he should use, the dietary supplement dose by the ADA's 2010 schedule, and which professional topical fluoride fits a child his age. The box gives his age, his caries findings and the town's water fluoride (0.2 mg/L, the natural level the utility reports now) but never names a caries-risk category, a toothpaste amount, a supplement or a dose, and never says 'topical' or 'varnish'. Item 1's stem brings in the mother's question; no later stem says fluoride works topically (item 1's key). Item 3's stem names the ADA 2010 schedule, and its options are doses in ascending order (fixed): none, 0.25, 0.50 and 1.0 mg fluoride ion a day; the key is 0.50 mg (3 to 6 years, water below 0.3 ppm). Because he is over 3 and at high risk, FDA's October 2025 action (FLU-12) does not target him; no option or why-line keys FDA or USPSTF as forbidding it, and no item asks about a child under 3. Item 4's options are professional or home products, with 2.26% fluoride varnish keyed (ADA 2013: only varnish under age 6); no option is a dose. No item keys the effect size of fluoridation or whether the town was right.",
+   "box": {
+    "patient": "Male, 4 years old",
+    "cc": "Mother: \"Our town stopped adding fluoride to the water, and I want to know what to do for his teeth now.\" (since the change 3 months ago)",
+    "hx": [
+     "No medical conditions",
+     "No medications; a children's multivitamin without fluoride most days",
+     "Two primary molars restored at another office 10 months ago; brushes once a day, at bedtime, with a children's toothpaste",
+     "No known drug allergies",
+     "Attends preschool 4 days a week; drinks tap water at home and apple juice from a sippy cup through the afternoon; has an 8-year-old sister",
+     "The family's town ended community water fluoridation 3 months ago by a city council vote; the utility's latest report gives fluoride at 0.2 mg/L"
+    ],
+    "findings": [
+     "Weight 17 kg; afebrile",
+     "White spot lesions on the facial surfaces of teeth E and F; visible plaque on all primary molars",
+     "Tooth S: cavitated occlusal lesion into dentin; restorations on teeth K and T intact",
+     "Bitewing radiographs: no other carious lesions; no interproximal bone loss"
+    ]
+   },
+   "items": [
+    {
+     "phase": "prev",
+     "concept": "fluoride-mechanism",
+     "refs": [
+      "FLU-5"
+     ],
+     "cog": 2,
+     "stem": "The mother asks whether fluoride only helps if he swallows it while his teeth are forming; asks how fluoride mainly prevents caries (key: mainly topically, after the teeth erupt, by inhibiting demineralization and enhancing remineralization, in children and adults alike)."
+    },
+    {
+     "phase": "prev",
+     "concept": "fluoride-products-by-age",
+     "refs": [
+      "FLU-18"
+     ],
+     "cog": 2,
+     "stem": "Asks how much fluoride toothpaste he should use when brushing (key: a pea-sized amount, the ADA's amount for ages 3 to 6)."
+    },
+    {
+     "phase": "prev",
+     "concept": "fluoride-supplement-schedule",
+     "refs": [
+      "FLU-11",
+      "FLU-12"
+     ],
+     "cog": 3,
+     "stem": "Asks the daily dietary fluoride supplement dose for him under the ADA's 2010 schedule (key: 0.50 mg fluoride ion, for 3 to 6 years with water below 0.3 ppm)."
+    },
+    {
+     "phase": "prev",
+     "concept": "fluoride-products-by-age",
+     "refs": [
+      "FLU-19",
+      "CPG-1"
+     ],
+     "cog": 2,
+     "stem": "Asks which professionally applied fluoride is recommended for him at today's visit (key: 2.26% fluoride varnish, the only professional topical fluoride the ADA recommends under age 6)."
+    }
+   ]
+  },
+  {
+   "id": "c-pubh-0002",
+   "units": [
+    "pubh"
+   ],
+   "outline": "A 66-year-old woman who enrolled in Original Medicare last month, and also has her state's Medicaid, with new root caries: whether Original Medicare pays for routine restorations, what changes when her cardiologist schedules a valve replacement and asks for her dental infection to be treated first, what a Medicare Advantage plan might add, what her Medicaid covers for adult dental care, and which preventive fluoride fits an adult at elevated caries risk. The box never names a valve, a cardiologist's request, Medicare Advantage or a fluoride product; it reports her enrollment, the root caries and a tooth with a periapical radiolucency. Item 2's stem brings in the valve replacement and the cardiologist's request; item 3's stem brings in her question about switching to a Medicare Advantage plan; no later stem says Original Medicare excludes routine dental care (item 1's key). Item 2 keys only CMS's 'inextricably linked' coverage for treatment before cardiac valve replacement: never the year a service was added, never the KX modifier, and never that Part A pays the dentist's fee for a routine procedure (FIN-5's inpatient exception pays the hospital, not the dentist). Item 4 keys that adult Medicaid dental benefits are optional and set by each state, with no federal minimum; no option gives a count of states. Item 5's key is 2.26% fluoride varnish at least twice a year; distractors are fluoride prophylaxis paste at each cleaning (not effective alone), dietary fluoride tablets (children only) and varnish once a year; no second recommended product (APF gel, 0.5% prescription paste, 0.09% rinse) appears as an option.",
+   "box": {
+    "patient": "Female, 66 years old",
+    "cc": "\"I keep getting soft spots on my teeth near the gums, and I just went on Medicare. Will it pay to fix them?\" (3 months)",
+    "hx": [
+     "Hypertension; type 2 diabetes; osteoarthritis of both knees",
+     "Lisinopril 20 mg daily; amlodipine 5 mg daily; metformin 1,000 mg twice daily; acetaminophen as needed",
+     "Last dental cleaning 3 years ago, while she still had employer dental insurance; lower partial denture made 9 years ago",
+     "Allergy: penicillin (rash)",
+     "Retired school bus driver; lives alone; enrolled in Original Medicare (Parts A and B) last month and also in her state's Medicaid program; does not smoke"
+    ],
+    "findings": [
+     "BP 138/84, pulse 74; HbA1c 7.4% last month (from her physician)",
+     "Soft, cavitated root caries on the facial surfaces of teeth 22, 27 and 28; generalized facial recession of 2 to 3 mm",
+     "Tooth 30: deep distal restoration with recurrent caries; tender to percussion; periapical radiograph shows a periapical radiolucency",
+     "Reduced salivary pooling; lower partial denture with a fractured clasp on tooth 21"
+    ]
+   },
+   "items": [
+    {
+     "phase": "prev",
+     "concept": "medicare-dental-coverage",
+     "refs": [
+      "FIN-5"
+     ],
+     "cog": 2,
+     "stem": "Asks whether Original Medicare (Parts A and B) pays for restoring her root caries (key: no; the statute excludes routine dental services such as fillings, extractions and dentures)."
+    },
+    {
+     "phase": "prev",
+     "concept": "medicare-dental-coverage",
+     "refs": [
+      "FIN-6",
+      "FIN-5"
+     ],
+     "cog": 3,
+     "stem": "Her cardiologist schedules an aortic valve replacement and asks that her dental infection be eliminated first; asks what Medicare may cover (key: the dental examination and treatment to eliminate the infection, as services inextricably linked to the covered valve surgery, with documented coordination between her providers and Part B cost sharing)."
+    },
+    {
+     "phase": "prev",
+     "concept": "medicare-dental-coverage",
+     "refs": [
+      "FIN-7"
+     ],
+     "cog": 2,
+     "stem": "She asks whether switching to a Medicare Advantage plan would change her dental coverage (key: some Medicare Advantage plans cover routine dental services as an added benefit, and what they cover varies by plan)."
+    },
+    {
+     "phase": "prev",
+     "concept": "medicaid-adult-dental",
+     "refs": [
+      "FIN-3"
+     ],
+     "cog": 2,
+     "stem": "Asks what dental care her state Medicaid enrollment provides (key: adult dental benefits are optional for states, with no federal minimum, so they depend on her state)."
+    },
+    {
+     "phase": "prev",
+     "concept": "fluoride-products-by-age",
+     "refs": [
+      "FLU-19",
+      "FLU-11"
+     ],
+     "cog": 2,
+     "stem": "Asks which in-office preventive measure the ADA's 2013 topical fluoride recommendation supports for her root caries risk (key: 2.26% fluoride varnish applied at least twice a year)."
+    }
+   ]
+  },
+  {
+   "id": "c-pubh-0003",
+   "units": [
+    "pubh"
+   ],
+   "outline": "A 34-year-old patient with dry mouth and new caries brings a news story about a 2-year randomized trial of a new anticaries rinse that 'cut new cavities by a quarter': the number needed to treat from the trial's counts, what its confidence interval shows, what was wrong with leaving out participants who stopped rinsing, how her own question is framed as PICO, and how an evidence-based decision is made with her. The box reports the trial's numbers (440 randomized; 40 who stopped rinsing in the first month left out; new cavitated lesions in 30 of 200 analyzed rinse users and 40 of 200 analyzed placebo users; risk ratio 0.75, 95% CI 0.49 to 1.15; funded by the rinse's maker) but never computes a risk difference or NNT, never says 'significant' or 'not significant', and never names intention-to-treat or PICO. Item 1's options are numbers in ascending order (fixed), key 20 (ARR 0.20 - 0.15 = 0.05). Item 2 keys that the interval includes 1, so the reduction is not statistically significant at the 0.05 level; no option calls it 'clinically significant'. Item 3 keys that excluding randomized participants breaks intention-to-treat (they should be analyzed in the group they were allocated to). Item 4's stem gives her question in words; options name elements and the key is the comparison (her current fluoride toothpaste without the rinse). Item 5 keys combining the evidence with the dentist's judgment and her own needs and preferences (ADA definition); no later stem repeats item 2's key, and item 5's options do not hinge on significance.",
+   "box": {
+    "patient": "Female, 34 years old",
+    "cc": "\"I read that this new rinse cuts cavities by a quarter. Should I switch to it?\" (news story read last week)",
+    "hx": [
+     "Generalized anxiety disorder",
+     "Sertraline 100 mg daily; oral contraceptive",
+     "Three new cavitated lesions restored in the past 18 months; brushes twice daily with a 1,450 ppm fluoride toothpaste",
+     "No known drug allergies",
+     "Graphic designer; drinks 3 or 4 sweetened iced coffees a day; does not smoke"
+    ],
+    "findings": [
+     "BP 118/76, pulse 72",
+     "Salivary flow reduced; patient reports a dry mouth since starting sertraline",
+     "Two white spot lesions on the facial surfaces of teeth 5 and 12; no cavitation",
+     "The news story describes a randomized, placebo-controlled trial in adults at high caries risk, 2 years long: 440 adults randomized; 40 who stopped using their rinse in the first month were left out of the analysis",
+     "Results in the story: new cavitated lesions in 30 of 200 analyzed participants using the new rinse and 40 of 200 analyzed participants using a placebo rinse; risk ratio 0.75 (95% CI 0.49 to 1.15)",
+     "The trial was funded by the rinse's manufacturer; the rinse costs about $25 a month"
+    ]
+   },
+   "items": [
+    {
+     "phase": "plan",
+     "concept": "nnt-and-arr",
+     "refs": [
+      "EBD-6",
+      "MEA-17",
+      "MEA-14"
+     ],
+     "cog": 3,
+     "stem": "Asks how many patients like those analyzed would need to use the new rinse for 2 years to prevent one more person from developing a new cavitated lesion (key: 20)."
+    },
+    {
+     "phase": "plan",
+     "concept": "confidence-interval-null",
+     "refs": [
+      "STA-8",
+      "STA-7",
+      "MEA-10"
+     ],
+     "cog": 2,
+     "stem": "Asks what the reported 95% confidence interval for the risk ratio shows (key: it includes 1, so the reduction is not statistically significant at the 0.05 level)."
+    },
+    {
+     "phase": "plan",
+     "concept": "intention-to-treat",
+     "refs": [
+      "DSN-13"
+     ],
+     "cog": 3,
+     "stem": "Asks what is wrong with leaving the 40 participants who stopped rinsing out of the analysis (key: it departs from intention-to-treat, which analyzes every randomized participant in the group to which they were allocated, and so loses the protection randomization gave)."
+    },
+    {
+     "phase": "plan",
+     "concept": "pico-question",
+     "refs": [
+      "EBD-3"
+     ],
+     "cog": 2,
+     "stem": "The dentist restates her question as: in adults with dry mouth and recent caries, does adding the new rinse, compared with her fluoride toothpaste alone, reduce new cavities? Asks which part of the question is the C of PICO (key: her fluoride toothpaste alone)."
+    },
+    {
+     "phase": "plan",
+     "concept": "ebd-definition",
+     "refs": [
+      "EBD-1",
+      "EBD-2"
+     ],
+     "cog": 3,
+     "stem": "Asks which approach to her decision best fits the ADA's definition of evidence-based dentistry (key: weigh the best available evidence together with the dentist's clinical expertise and her own needs and preferences)."
+    }
+   ]
+  },
+  {
+   "id": "c-pubh-0004",
+   "units": [
+    "pubh"
+   ],
+   "outline": "A 58-year-old smoker with a white patch on the tongue, while the dentist weighs a chairside light-based adjunct test for oral lesions whose validation study is reported in the box as counts only (200 lesions, biopsy as reference: 40 with dysplasia or carcinoma, 36 of them test-positive; 160 without, 32 of them test-positive): the sensitivity, the probability of disease given a positive result in that study, what happens to that probability in a general practice where far fewer lesions are dysplastic, and the positive likelihood ratio. The box never gives a sensitivity, specificity, predictive value, likelihood ratio or prevalence, and never says whether her own test result is positive. Item 1 keys 90% (36/40); its options are percentages in ascending order (fixed) and include the specificity (80%) and PPV (53%) as distractors. Item 2's stem gives no new numbers; key 53% (36/68). Item 3's stem brings in the lower-prevalence setting in words; key: the PPV falls while sensitivity and specificity stay the same; no stem names 53% or 90%. Item 4 keys 4.5 (0.90/0.20). No item keys whether she should be biopsied (that is opath's), and no item keys the device as a recommended screening test (SCR-15 is a 1968 judgment, not current guidance).",
+   "box": {
+    "patient": "Female, 58 years old",
+    "cc": "\"My husband noticed a white patch on the side of my tongue.\" (about 6 weeks)",
+    "hx": [
+     "Hypothyroidism; gastroesophageal reflux disease",
+     "Levothyroxine 75 mcg daily; omeprazole 20 mg daily",
+     "Periodontal maintenance every 4 months; last visit 4 months ago, when no tongue lesion was charted",
+     "No known drug allergies",
+     "Smokes about 15 cigarettes a day for 35 years; drinks 2 glasses of wine most evenings; works as a bank teller"
+    ],
+    "findings": [
+     "BP 132/82, pulse 78",
+     "Left lateral border of the tongue: a 1.2 cm homogeneous white plaque that does not wipe off; nontender; no induration; no cervical lymphadenopathy",
+     "The practice is considering a chairside light-based adjunct test for oral lesions; its validation study examined 200 oral lesions, each also biopsied",
+     "In that study, biopsy showed dysplasia or carcinoma in 40 lesions, of which the test was positive in 36; of the 160 lesions without dysplasia or carcinoma, the test was positive in 32",
+     "The device costs $4,000 plus $15 per use"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "sens-spec-from-2x2",
+     "refs": [
+      "SCR-2",
+      "SCR-1"
+     ],
+     "cog": 2,
+     "stem": "Asks the sensitivity of the test in the validation study (key: 90%)."
+    },
+    {
+     "phase": "dx",
+     "concept": "predictive-values",
+     "refs": [
+      "SCR-3",
+      "SCR-1"
+     ],
+     "cog": 3,
+     "stem": "Asks the probability, in the validation study, that a lesion with a positive test result had dysplasia or carcinoma (key: 53%)."
+    },
+    {
+     "phase": "dx",
+     "concept": "predictive-values",
+     "refs": [
+      "SCR-5",
+      "SCR-6"
+     ],
+     "cog": 3,
+     "stem": "The dentist would use the test on lesions in a general practice, where a much smaller share of white lesions are dysplastic than in the study; asks how the test's performance would differ there (key: the probability that a positive result means disease would be lower; sensitivity and specificity would not change with prevalence)."
+    },
+    {
+     "phase": "dx",
+     "concept": "likelihood-ratio",
+     "refs": [
+      "SCR-11",
+      "SCR-2"
+     ],
+     "cog": 2,
+     "stem": "Asks the positive likelihood ratio of the test in the validation study (key: 4.5)."
+    }
+   ]
+  }
+ ]
+}

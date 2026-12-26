@@ -1,0 +1,134 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem asks for 'information from his health history', but the box says he 'brought no lab results', so a careful student may wonder whether an A1C is available at all. The ADA health-history question ('What was your most recent A1C?') makes the key defensible, but the wording invites a needless second-guess. 'Most recent' is also undefined: an A1C from a year ago would not show recent months.",
+        "suggestion": "Reword the stem: 'Which should the dentist ask him for to best learn how well his diabetes has been controlled over the past few months?' and make B 'His A1C result from the past 3 months'."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A (his own impression) and D (his medication list) are easy to rule out for a dental student, so the item comes down to B against C and tests a single recall fact.",
+        "suggestion": "Swap in a stronger distractor, e.g. 'A random glucose taken at today's visit' or 'His fasting glucose from his last physical'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK5 (host defense) does not fit an item about measuring glycemic control. FK6 (disease-specific pathology to assess patient risk) fits better. The phase 'prev' fits poorly too: this is assessment at the health history.",
+        "suggestion": "Retag as FK6 with a dx or assessment phase."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Grade C appears in two options (A and B) and the key is one of them. A test-wise student can lean toward grade C without knowing the direct-evidence rule.",
+        "suggestion": "Change A to a different grade with flawed reasoning, e.g. 'Grade B, because his destruction is in line with his moderate plaque' (the phenotype argument), so that each grade is offered no more than once, or twice only among the distractors."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "PS-9's % bone loss / age cutoffs, which C's 'why' line relies on, have no verbatim quote ('quote not yet added'). PS-8's quote gives the 5-year thresholds but not the 'direct evidence is used whenever available' precedence that the explanation teaches.",
+        "suggestion": "Add the cutoff quote to PS-9 and a quote stating that direct evidence is used when available (Tonetti 2018 case definition)."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B's 'why' says 'probing depth is not part of the comparison', but buccal attachment loss is recession plus probing depth (3 + 2 = 5 mm), so probing depth does feed into it. The line is slightly misleading.",
+        "suggestion": "Reword: 'probing depth alone is not the comparator; it is only part of the buccal attachment loss (3 + 2 = 5 mm)'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box lists the computed 'buccal attachment loss 5 mm', so students never have to add recession and probing depth. That makes the key comparison easier than it needs to be.",
+        "suggestion": "Optionally drop the computed buccal attachment loss and leave recession 3 mm and probing depth 2 mm."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The history line 'its margin was placed deep below the gingiva' all but names the answer before the findings are read.",
+        "suggestion": "Shorten it to 'Crown on tooth 9 placed 6 months ago after a fracture' and let the radiographic finding carry the clue."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D's 'why' says 'nothing shows attachment loss at tooth 9', but the box gives no CAL or bone-level statement for tooth 9, only a 4 mm probing depth. Also, a margin 'about 1 mm' from the crest sits at the coronal edge of the connective-tissue attachment (about 1.07 mm), which is borderline for the explanation's 'intrudes into its connective-tissue part'. C ('within the supracrestal tissue attachment') is still correct, because the whole attachment is about 2 mm.",
+        "suggestion": "Add 'no clinical attachment loss at tooth 9' to the findings, and consider 'about 0.5 mm from the alveolar crest' (or confirmation by bone sounding)."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The phase is tagged 'plan', but the question asks what best explains the inflammation, which is diagnosis.",
+        "suggestion": "Retag the phase as dx."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "D ('Specificity was good for every system tested') must be true for B to be the only exception, but the cited abstract says 'Although specificity and negative predictive values were good, low sensitivity and positive predictive values were detected for all systems': 'for all systems' attaches to the low sensitivity and PPV, not clearly to specificity. The absolute 'every' also draws test-wise students toward D as the false statement in an EXCEPT item. The explanation repeats the same overreach ('good specificity ... for every system').",
+        "suggestion": "Reword D to what the source supports, e.g. 'Specificity was good, but sensitivity was low', and fix the explanation to match."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "B's 'why' says 'predictions of loss were often wrong, so sensitivity and positive predictive value were low'. Wrong loss predictions (false positives) mean low positive predictive value. Low sensitivity means many teeth that were lost had not been predicted lost (false negatives), which does not follow from the first statement. This teaches the diagnostic-test metrics incorrectly.",
+        "suggestion": "Reword B's 'why': 'predictions of loss were often wrong (low positive predictive value: most teeth labeled hopeless were kept)', and mention low sensitivity separately, if at all."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item hinges on specificity, sensitivity and predictive values, which is research methodology (FK10) more than pathology (FK6).",
+        "suggestion": "Add or replace with FK10."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem's 'tested tooth prognosis systems ... against which teeth were later lost' reads awkwardly.",
+        "suggestion": "Reword: 'Studies have compared tooth prognosis systems with which teeth patients in supportive periodontal care later lost.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem asserts 'her periodontitis', but the box gives only one site with interdental CAL (tooth 14 mesial, 2 mm). The 2017 case definition needs interdental CAL at 2 or more non-adjacent teeth.",
+        "suggestion": "Add a line such as 'Interdental CAL of 1-2 mm at several non-adjacent teeth; worst site tooth 14 mesial'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The key depends on the grade A cutoff (% bone loss / age under 0.25), but PS-9 has no verbatim quote for the cutoffs ('quote not yet added'). The cutoff itself is correct.",
+        "suggestion": "Add the chart's cutoff text to PS-9."
+      }
+    ]
+  }
+]

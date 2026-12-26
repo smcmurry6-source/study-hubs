@@ -53,8 +53,18 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      - name: Boards hub content is built from src/boards (rebuild with node tools/build-boards.js)
+        run: node tools/build-boards.js --check
       - name: Syntax and merge markers
         run: node tools/ci/syntax.js
+      - name: Deep Pocket's rules, its questions as the bank grows and changes, and its save
+        run: node --test --test-concurrency=1 tools/ci/game-data.test.js tools/ci/game-rules.test.js tools/ci/game-bank.test.js tools/ci/game-save.test.js tools/ci/game-people.test.js tools/ci/game-story.test.js tools/ci/game-goals.test.js tools/ci/game-last.test.js      # one at a time: the rules use every core, the bank times how fast a question is picked
+      - name: Boards plan logic
+        if: ${{ !cancelled() }}
+        run: node tools/ci/boards-plan.test.js
+      - name: Boards tools (the checker's batches and verdicts, the item review sheets, the task helper, the image record; no model is called)
+        if: ${{ !cancelled() }}
+        run: node tools/ci/boards-checker-test.js && node tools/ci/item-sheet-fixture.js && node --test tools/boards/task.test.mjs && node tools/ci/boards-images.test.js
       - name: Public-repo check (no secrets, course material or data files)
         if: ${{ !cancelled() }}
         run: node tools/release/secrets.js
@@ -75,6 +85,9 @@ jobs:
       - name: XP and the game layer on fixtures (migration_v54 waiting for its release; a replayed call, a double tap, a linked device)
         if: ${{ !cancelled() }}
         run: node tools/release/xp.js
+      - name: Deep Pocket's server on a throwaway copy (the save, the weekly challenge, the class boss, visits and gifts)
+        if: ${{ !cancelled() }}
+        run: node tools/release/game.js
       - name: The analytics database on fixtures (study-hubs-2's schema; the class database's move to it, migration_v108)
         if: ${{ !cancelled() }}
         run: node tools/release/analytics.js
@@ -119,7 +132,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [desktop, phone]   # the desktop half has the question-bank lint and preview safety; the phone half the top bars
+        part: [desktop, phone, game, game 2]   # the desktop half has the question-bank lint and preview safety; the phone half the top bars; Deep Pocket is played in two jobs of its own, half in each
     steps:
       - uses: actions/checkout@v7
         with:
@@ -138,10 +151,17 @@ jobs:
             npx playwright install chromium
           }
       - name: Click through the hubs this PR changes (every hub on main or when a shared file changes) and lint their question banks
+        if: ${{ !startsWith(matrix.part, 'game') }}
         env:
           SMOKE_CHANGED_FROM: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
           SMOKE_PART: ${{ matrix.part }}
         run: node tools/ci/smoke.js
+      - name: Deep Pocket, played by a script in the hub on a laptop and two phones
+        if: ${{ !cancelled() && startsWith(matrix.part, 'game') }}
+        run: node tools/ci/game-play.js --half ${{ matrix.part == 'game' && 1 || 2 }}
+      - name: Deep Pocket's music, listened to through a scripted night (every change on a bar, none over a question)
+        if: ${{ !cancelled() && matrix.part == 'game' }}
+        run: node tools/ci/game-music.js
       - name: Preview safety (no production requests, noindex, fixtures)
         if: ${{ !cancelled() && matrix.part == 'desktop' }}
         run: node tools/ci/preview.js
@@ -157,6 +177,9 @@ jobs:
       - name: Timed standalone and whole-case exam blocks on desktop and phone
         if: ${{ !cancelled() && matrix.part == 'desktop' }}
         run: node tools/ci/mock-blocks.js
+      - name: The full-length exam on the boards bank (the 500-question paper, then a short one start to results)
+        if: ${{ !cancelled() && matrix.part == 'desktop' }}
+        run: node tools/ci/mock-exam.js
 
   # The one result to read: passes when the fast checks passed and both smoke halves passed (or kept an earlier green
   # result because only notes changed).

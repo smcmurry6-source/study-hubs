@@ -1,0 +1,73 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "A correctly counts three days of symptomatic albuterol use. RES-1 calls this a signal of inadequate control. The only RES-2 quote advising postponement is from a pediatric review. Those sources do not establish that this finding alone warrants postponing a crown preparation in an asymptomatic 37-year-old.",
+        "suggestion": "Ask which assessment of control is supported by the albuterol history. Key three symptomatic days per week suggesting inadequate control and advise reassessment. If retaining the scheduling decision, supply adult dental guidance supporting deferral in these circumstances."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "RES-4 states the correct class-wide contraindication, but the verbatim contraindications excerpt stops at aspirin. The distinction matters for A and C, which involve naproxen, especially A because the other excerpts discuss bronchospasm.",
+        "suggestion": "Include the rest of the label sentence covering other NSAIDs in the contraindications quotation."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "C is the only weekday repeated from the dialysis schedule. A, B and D are each exactly one day after dialysis. The LEAST stem lets a student select the lone exception by matching days without knowing the scheduling advice.",
+        "suggestion": "Ask which appointment best fits the usual day preference and offer Friday afternoon, Saturday afternoon, Sunday afternoon and Monday afternoon. Saturday is the only day immediately after dialysis, and Sunday tests the distinction between a nondialysis day and the preferred day. Retain the evidence caveat."
+      }
+    ]
+  }
+]

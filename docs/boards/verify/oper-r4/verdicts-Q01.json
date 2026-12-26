@@ -1,0 +1,23 @@
+[
+ {"id":"R01","verdict":"pass","issues":[
+  {"check":"distractor","severity":"low","detail":"Option A ('Unassignable without a culture') is not plausible: no student would think the ADA form needs a culture, so the item is really a three-option item.","suggestion":"Replace A with a plausible misreading, e.g. 'Moderate risk, raised to high only if a coronal lesion is present', or 'Low risk, because the bitewings show no coronal lesions'."},
+  {"check":"ambiguity","severity":"low","detail":"The box says she drinks sugared coffee 4 to 5 times a day but not that it is between meals, which is the form's wording. The explanation also treats the measured 0.08 mL/min flow as the form's 'severe dry mouth', which the form leaves to the clinician. The key still stands, because the 3-or-more lesions/restorations item alone gives high risk.","suggestion":"Write 'sips coffee with two teaspoons of sugar between meals, 4 to 5 times a day', and say in the explanation that the measured hyposalivation supports checking 'severe dry mouth'."},
+  {"check":"style","severity":"low","detail":"The options are not in a logical order (culture, moderate, high, low).","suggestion":"Order them Low, Moderate, High, then the fourth option."},
+  {"check":"current","severity":"low","detail":"The ADA forms date from 2009 and 2011 and are partly expert opinion. The stem names the form, so the item is fine, but the explanation could note the dentist's-judgment modifier.","suggestion":"Optional: add one clause on the dentist's judgment modifier."}
+ ]},
+ {"id":"R02","verdict":"fix","issues":[
+  {"check":"giveaway","severity":"medium","detail":"The stem ('why her exposed root surfaces decay more readily') gives away the direction: only A and C put the root's critical pH above enamel's. B is C's mirror image, a test-wise cue that one of the pair is the key. D has the root lower and is out on logic alone. A's numbers (root 7.0-7.5, at or above resting saliva pH) are absurd. A student can pick C without knowing either value.","suggestion":"Make every distractor put the root higher, with plausible but wrong numbers (e.g. root about 6.0 / enamel about 4.5; root about 6.2-6.7 / enamel about 4.0; root about 5.8 / enamel about 5.5). Or make the stem neutral ('Which pair of approximate critical pH values is correct?') and keep one reversed distractor."},
+  {"check":"rationale","severity":"medium","detail":"The explanation says 'The other options keep the right direction but give the wrong numbers', but B reverses the direction (the explanation says so itself) and so does D, whose own why line says the root is lower.","suggestion":"Rewrite it as: 'A has the right direction but impossible values; B and D put the root's critical pH below enamel's.' Or rewrite it to match the new distractors."},
+  {"check":"tags","severity":"low","detail":"Recalling two critical pH values is cognitive level 1 (recall), not 2.","suggestion":"Tag cognitive level 1, or rewrite the stem to apply the values (e.g. what the pH drop after her sugared coffee does to root and to enamel)."}
+ ]},
+ {"id":"R03","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"The box gives the textbook activity signs word for word (plaque-covered, matte, soft against plaque-free, shiny, hard), so the item is easy. That fits its difficulty-1 tag, and the color distractor is a real misconception.","suggestion":"Optional: to make it harder, describe one sign indirectly (e.g. 'a rounded explorer meets a leathery surface')."}
+ ]},
+ {"id":"R04","verdict":"pass","issues":[
+  {"check":"ambiguity","severity":"low","detail":"The guideline's wording is 'at least once per day'; option B says 'daily'. Same meaning, fine.","suggestion":"Optional: write 'at least once daily' to match the guideline."}
+ ]},
+ {"id":"R05","verdict":"pass","issues":[
+  {"check":"distractor","severity":"low","detail":"Option C (pressed ceramic inlay for a small root lesion under the contact on a canine) is implausible and outside the guideline's scope of direct materials, so few students will weigh it.","suggestion":"Replace C with a direct material the guideline compared but did not suggest for root caries, e.g. 'Compomer' or 'Hybrid resin composite'. If hybrid composite, change D to keep the options distinct."},
+  {"check":"ambiguity","severity":"low","detail":"A distal root lesion under the contact of a canine could be read as a Class III cavity, for which the guideline suggests composite. The stem calls it a root lesion, so 'root caries' applies, but a short note would head off the challenge.","suggestion":"In the explanation, add that the lesion is on the root surface below the CEJ, so the guideline's root caries recommendation applies, not its Class III one."}
+ ]}
+]

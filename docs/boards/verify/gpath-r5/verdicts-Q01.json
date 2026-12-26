@@ -1,0 +1,43 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "NEO-4 supports D and the distinction from B. The listed records omit the direct support for the descriptions of intercellular bridges in A and keratin production in C.",
+        "suggestion": "Add NEO-10 from this case set to support A and C. NEO-7 on metastasis can be omitted."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "A is the best interpretation, but it states a definite grade. The biopsy gives no degree of resemblance or extent of keratinization. Moderately differentiated tumors can retain both keratin and intercellular bridges. NEO-10 describes an association, and the explanation appropriately says “favor.” C’s reasoning about invasion is wrong, but that alone does not establish the grade.",
+        "suggestion": "Specify that most tumor cells closely resemble mature squamous cells, with abundant keratinization and minimal nuclear pleomorphism. Ask which interpretation the biopsy most strongly supports."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B correctly limits the inference to two biopsies. “Leave M undetermined” in the explanation could be mistaken for a formal MX designation, which is obsolete in current AJCC staging.",
+        "suggestion": "End with “Neither biopsy assesses distant disease. Clinical staging also considers the history, examination and any available imaging.”"
+      }
+    ]
+  }
+]

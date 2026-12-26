@@ -1,0 +1,1173 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The shared box uses the abbreviation 'EPT' ('no response to cold or EPT') without ever spelling it out; R08 spells out 'electric pulp test' for the other case.",
+          "suggestion": "In the box write 'no response to cold or the electric pulp test (EPT)' the first time, then EPT after that."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0107",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0109",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for D and the explanation say only that fascial-space spread 'calls for an antibiotic with treatment' or 'urgent treatment'. Spread from a maxillary central incisor into a fascial space (the canine or infraorbital space, which drains toward the cavernous sinus) is a progressing infection. It needs same-day drainage and referral to an oral surgeon or the emergency department if it is spreading fast or threatens the eye or airway. AB-4 itself says rapidly spreading swelling or airway risk goes to urgent care or the ED. As written, the item teaches that the general dentist just adds an antibiotic.",
+          "suggestion": "Rewrite D's why as: 'Spread into a fascial space is no longer localized: it calls for an antibiotic with same-day drainage, and for referral to an oral surgeon or the emergency department if it is spreading quickly or threatens the eye or airway.' Add the same clause to the explanation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The ADA 2019 guideline covers the urgent visit (definitive care available or not, with or without systemic involvement). It does not cover a follow-up visit after definitive care. Tying a post-treatment return visit to 'the ADA's 2019 guideline' stretches its scope a little. The key still holds: the AAE guidance (EN-60) covers persistent tenderness after adequate local treatment.",
+          "suggestion": "Change the stem to 'Under current ADA and AAE guidance, each of the following findings at that visit would call for adding a systemic antibiotic EXCEPT one', or say 'signs of systemic involvement as the ADA's 2019 guideline defines them'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0110",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "This is the last item in a five-item case set, and its key (C, 'The necrotic pulp has no blood supply') prints R01's key, pulp necrosis. Its stem premise ('why an antibiotic alone would not have cleared the infection') also undercuts R03's tempting distractor D. This only matters if students can read ahead within the set, as they can on the INBDE.",
+          "suggestion": "Reword C without the diagnosis, e.g. 'The infected canal has no blood supply, so the drug cannot reach the bacteria inside it'. Consider 'She asks how well an antibiotic reaches an infection inside a tooth like hers' for the stem."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged 'phase dx', but the item asks why antibiotics fail and source control is needed, which is a treatment rationale.",
+          "suggestion": "Change phase to tx."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "In option D, 'which' has no clear antecedent: 'Pulp nerve fibers respond, which cannot tell an inflamed pulp from a healthy one' reads as if the fibers do the telling.",
+          "suggestion": "'The pulp's nerve fibers respond, but the response cannot tell an inflamed pulp from a healthy one.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A patient with symptomatic irreversible pulpitis who is kept awake by the pain would normally get an emergency pulpotomy or pulpectomy at the visit. The stem gives no reason that cannot happen today, so a careful student may balk at the premise. No option offers same-day treatment, so the key is not affected.",
+          "suggestion": "Give the reason, e.g. 'His dentist cannot treat the tooth today, and the endodontist's first opening is in 5 days.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Later stems in the same case set name the answer to R01: R02 asks 'whether tooth 14 has a crack', R03 says 'a worsening crack', R04 says 'the crack stops short of the pulp chamber floor'. If the case-set player lets a student see R02-R04 before locking R01, R01 can be answered without the content.",
+          "suggestion": "Make sure the case-set player shows each item only after the previous one is answered, with no going back to change R01; otherwise reword R02's stem to 'the suspected diagnosis'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-14 is cited to support the key, but its own claim ('Percussion/bite tenderness points to the apical diagnosis (symptomatic apical periodontitis)') and its quote ('a painful response to biting') lend support to distractor A, since her pain is reproduced by biting. The why line for A handles it, but the citation cuts both ways.",
+          "suggestion": "Add one clause to the explanation: biting pain that only one cusp reproduces, with normal percussion of the whole tooth, points to a crack rather than to inflamed periapical tissue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Options A-C all end with 'of tooth 14'. D does not, and it is the only option with an added qualifier ('with magnification'), so it stands out a little.",
+          "suggestion": "Write D as 'Transillumination of tooth 14 under magnification', or drop 'of tooth 14' from all four options."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The CBCT why line (C) rests only on EN-46's Conditions note, which is about vertical root fracture. EN-46's quote (deep probing in VRF) supports nothing in this item.",
+          "suggestion": "Cite a record on CBCT's limits for detecting cracks and the artifacts metal causes (for example the AAE/AAOMR position statement on CBCT), or keep C's why line to what the sources support."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "tags",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's key word 'crack' ('the crack had split') shows up again only in the key ('by the crack'). Distractor C (a craze line in the enamel) is too weak to tempt anyone: craze lines are a normal finding.",
+          "suggestion": "Drop 'by the crack' from A ('An isolated, narrow deep probing depth on one surface'), and replace C with a finding that sounds like a worse crack but is not one, e.g. 'A crack line now visible across the marginal ridge'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line says new percussion tenderness 'points to apical inflammation'. A split tooth is often tender on biting and percussion too, so B is not so much wrong as nonspecific. The memory cue adds 'narrow', which is the VRF descriptor from EN-46 and is not in EN-45.",
+          "suggestion": "B: 'New tenderness is nonspecific: apical inflammation or a worsening crack can cause it, so it does not single out a split.' Either add 'narrow' to option A or take it out of the memory cue."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Recognizing which sign marks a split tooth is recall or comprehension, not cognitive level 3, and its phase is closer to dx than to plan.",
+          "suggestion": "Cognitive level 2; phase dx."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The opening sentence 'She asks how a worsening crack would show.' does nothing, and it puts the question in the patient's mouth awkwardly.",
+          "suggestion": "Stem: 'At a recall visit, which finding would most suggest that tooth 14 has split?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "key",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "For a cracked, root-filled molar in a patient who clenches, many texts name a full-coverage crown as the standard restoration. The only crown offered (A) is ruled out by its timing, so D is the best option given, but the item could be read as teaching that an onlay is preferred over a crown here.",
+          "suggestion": "Word D as 'A cuspal-coverage restoration (crown or onlay) placed without delay', or make D the prompt crown and A the onlay after 6 months in a temporary."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says the crack progressed 'over the next months' but never says why the diagnosed cracked tooth got no cuspal coverage first, which is the usual next step. Students may wonder whether the case is teaching that waiting was acceptable.",
+          "suggestion": "Add 'She put off treatment, and over the next months the pain becomes spontaneous...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B ('No apical diagnosis applies once infection spreads past the tooth') is an absolute that no one would pick, so in effect the item has three options.",
+          "suggestion": "Replace B with a real AAE term students confuse, e.g. 'It is asymptomatic apical periodontitis, because the radiolucency shows a long-standing lesion'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0112",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and D say nearly the same thing (start the antibiotic now, put source control off), so they fall together, and B and C are a mirror pair that differ only on the antibiotic. That leaves a simple choice between B and C. Separately, R07's stem ('Which antibiotic ... suggest for him?') tells a student who can see it that an antibiotic is given, which rules out C.",
+          "suggestion": "Replace D with a different, plausible error, e.g. 'Debride the canal, leave the tooth open between visits to drain, and add an antibiotic' (leaving the tooth open is not recommended). Show R07 only after R06 is answered."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box (38.6 °C / 101.5 °F, firm swelling of the lower face beyond the alveolar process, malaise) meets standard oral surgery referral criteria (Hupp: temperature over 101 °F, swelling beyond the alveolar process). The key is still the best of the four options under the ADA guideline, but the explanation never mentions a next-day recheck or referral.",
+          "suggestion": "Add to the explanation: 'Recheck within 24 hours; a fever over 38.3 °C (101 °F) with facial swelling is a common threshold for referral to an oral and maxillofacial surgeon if he does not improve or source control cannot be done today.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation ('a drained, localized abscess would get no antibiotic') and C's why line ('No antibiotic is right for a localized abscess once drained') leave out the AAE exception that EN-61's conditions name (immunocompromised patients or those with predisposing conditions).",
+          "suggestion": "Add 'in a healthy patient' to both sentences."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0113",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A childhood hives history is the kind of penicillin label that allergy evaluation often removes (AB-5: about 10% report a penicillin allergy, under 1% are truly allergic). The stem correctly ties the answer to the ADA 2019 guideline, but the explanation leaves that teaching point out.",
+          "suggestion": "Optionally add one line: suggest he have the penicillin allergy label evaluated (allergy referral), since most such labels are not true allergies."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0114",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The stem asks for a finding that suggests deep space spread 'calling for hospital care'. Option B is a persistent fever of 38.6 °C (101.5 °F) the day after treatment. A temperature above 101 °F is a standard criterion for oral surgery referral and hospital admission (Hupp's referral criteria; Flynn's admission criteria), yet the explanation and B's why line call it something that just 'needs watching' or 'close review'. Taught that way, students may come away thinking a high fever does not warrant referral, and B satisfies the second half of the stem.",
+          "suggestion": "Shorten the stem to 'Which finding would most strongly suggest that the infection has spread into the deep fascial spaces?' Rewrite B's why line: 'A fever over 38.3 °C (101 °F) is itself a common reason to refer, but on its own it does not point to deep space spread the way trismus, dysphagia and dyspnea together do.' Make the explanation's 'needs watching' match."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (tender, enlarged nodes) and B (38.6 °C) repeat yesterday's findings word for word, so a student rules them out simply because nothing changed. D is the only option that describes a worsening, which makes the item easy to answer by test-taking skill alone.",
+          "suggestion": "Replace A and B with new but benign next-day findings, e.g. 'Pus draining from the access opening' and 'Tooth 19 still tender to percussion'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0124",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (air-dry the root) and C (scrub the root) fail for the same reason (both damage the PDL on the root surface), and few students would pick either. In practice that leaves A against D.",
+          "suggestion": "Replace B or C with an outdated protocol that sounds plausible, e.g. 'Soak the root in 2.4% sodium fluoride for 20 minutes, then replant it' (the old delayed-replantation step), with a why line saying that step is not for a tooth kept moist with a short dry time."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0125",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0126",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Option C ('About 6 weeks after replantation, once the splint is off') assumes the splint stays on for about 6 weeks. That contradicts this case set's own R02 (a passive, flexible splint for 2 weeks). C's why line ('Waiting until after the splint comes off is too late') states a rule that is wrong for this case: with a 2-week splint, starting root canal treatment when the splint comes off falls inside the IADT's 2-week window. The 'before splint removal' idea comes from the 2012 guideline. EN-83 (IADT 2020) says only 'within 2 weeks'.",
+          "suggestion": "Drop the splint clause from C: 'About 3 months after replantation, at the first radiographic recall'. New why line: 'By then infection-related (inflammatory) resorption can already be under way; for a mature replanted tooth the IADT starts root canal treatment within 2 weeks.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (wait for a radiolucency) and D (wait for necrosis) both mean 'wait for signs of pulp death', so they overlap and the item has effectively three distinct choices.",
+          "suggestion": "Keep D, the open-apex revascularization trap, and turn A into a different wrong timing or approach, e.g. 'Immediately, as an extraoral root canal treatment before replanting'. If that option stays in R01 as well, use another one, such as 'At the 1-year recall if the tooth is still asymptomatic'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is high for recalling a guideline time window. R02, a recall item of the same kind, is tagged 2.",
+          "suggestion": "Tag cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0127",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Key B says the loss of response is 'temporary', which claims an outcome no one can know at 2 weeks. Tooth 9 responded at the first visit and has now stopped, a change some trauma texts treat as a warning sign. EN-82 supports 'not conclusive' rather than 'temporary'.",
+          "suggestion": "Reword B: 'Not yet conclusive; a loss of response is common after trauma, so retest at each follow-up'. Keep the key."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0128",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C's why line says 'Mobility unchanged since the injury comes from the injury itself'. Mobility that persists 3 months after a subluxation is not simply from the injury: it is an abnormal finding that should have resolved, so this line teaches the wrong idea. The key (D) is still clearly best.",
+          "suggestion": "Reword C's why line: 'Mobility is not one of the signs of pulp necrosis after trauma, and a lack of response alone is not conclusive; neither adds up to two signs like D's.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The case's unfilled MB2 could make a careful student read the earlier treatment as 'incomplete' and pick C (previously initiated therapy). C's why line ('without a completed root filling') does not say how a missed canal is handled.",
+          "suggestion": "Add to C's why line: 'A tooth whose canals were filled is still previously treated, even when a canal was missed.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0121",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The box answers the question. The CBCT line names 'an unfilled second canal in the mesiobuccal root' and 'no sign of a root fracture', and the history says 'crown with intact margins'. Key B restates the CBCT finding, and the box rules out every distractor word for word: A is the wrong root, C is ruled out by the intact margins and D by the CBCT and the probing. A student with no endodontic knowledge can match B to the box. The item never tests the anatomy (MB2 in tooth 3) that its memory cue teaches.",
+          "suggestion": "Take the CBCT line out of the shared box, so R08 rests on the periapical radiograph, probing and crown findings and the student must know that MB2 is the canal most often missed in a maxillary first molar. Put the CBCT result into R09's stem instead ('A small-field CBCT shows an unfilled second mesiobuccal canal and no sign of a root fracture'). If items cannot be revisited, a later stem confirming an earlier answer is acceptable; if they can, word R08 as 'Which cause should the dentist suspect first and look for on a small-field CBCT?'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (an extra canal in the distobuccal root) is a weak distractor, since the lesion is at the mesiobuccal root.",
+          "suggestion": "Replace A with a plausible cause, e.g. 'A root filling that ends short of the apex in the mesiobuccal canal' (the periapical radiograph would then need to show the filling at the right length), or 'Extraradicular infection or a cyst that root canal treatment cannot reach'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0122",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why lines for C and D rest only on the European Society of Endodontology's S3 guideline. D's line gives no clinical reason, and for a US board exam an AAE-based reason would fit better. The explanation also leaves out why retreatment is preferred: it reaches the cause (the untreated MB2) through the existing crown and keeps the root and the tooth.",
+          "suggestion": "Add a clinical reason to C ('removing a root to treat a canal that can be reached through the crown is needlessly invasive') and to D ('intentional replantation risks root fracture and resorption and is kept for when nonsurgical and surgical approaches are not possible'). Add one sentence to the explanation saying MB2 can be located and treated through the crown, with referral to an endodontist if the retreatment is complex (EN-91)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0123",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key B is the only option written as a general factor ('A larger lesion before treatment', with no comparison point); A, C and D are this patient's own traits ('his crown', 'being male', 'his age of 61'). 'Lesion' also appears only in the stem and the key. Both cues point to B.",
+          "suggestion": "Write all four as general factors, or all four about this patient: e.g. 'A. A crown with intact margins after treatment; B. A larger periapical lesion before treatment; C. Male sex; D. Age over 60'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0140",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "In this EXCEPT item the three true statements are all hedged (A 'may give no response', B 'is the usual finding', C 'points to'), and only the keyed false statement D is flat and absolute ('shows how inflamed the pulp is'). A test-wise student can pick D from the wording alone.",
+          "suggestion": "Give D the same hedged register as the others, e.g. 'A lower electric pulp test reading generally means a more inflamed pulp'. Or make one or two true statements as definite as D, e.g. B 'A tooth with pulp necrosis does not respond to cold'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The quotes printed under EN-25 ('false positives were likely') and EN-26 ('no response to a stimulus') do not themselves support the claims the key and option A rest on: that the EPT does not grade inflammation, and that a traumatized vital tooth can fail to respond. The claims are right; the quoted lines are thin.",
+          "suggestion": "Quote the review's line that the relationship between sensory response and histology is weak or inconsistent (for D), and its line on false negatives after trauma (for A)."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "D tests the same fact as R07's key (an EPT or cold response shows only that pulp nerves respond). If both are in the bank, one item's feedback answers the other.",
+          "suggestion": "Accept the overlap knowingly, or change R01's false statement to a misreading that no other item tests, e.g. 'A single negative cold test confirms pulp necrosis' (EN-26). If you do, check that it does not clash with option A."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0132",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0133",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "This item's key is given away by later stems in the same case set (R04 'Suppose the full pulpotomy is done... bleeding from the canal orifices'; R06 'after the pulpotomy'). The edit belongs in those stems and is listed under R04 and R06.",
+          "suggestion": "See R04 and R06."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The key depends on the ESE's split (spontaneous pain: full pulpotomy, not partial). The AAE's 2021 statement, the US body for this exam, lists partial and complete pulpotomy for irreversible pulpitis without that split, and the ESE suggestion rests on limited evidence. The stem's anchor to the ESE keeps D the single best answer, but the item tests one guideline's line more than a general-dentist decision.",
+          "suggestion": "Keep the ESE anchor in the stem, as now. Optionally add 'on limited evidence' to the explanation so students do not take it as a firm rule that partial pulpotomy fails in spontaneous pain."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0134",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Its stem ('Suppose the full pulpotomy is done and bleeding from the canal orifices continues...') states R03's keyed answer outright. In a case set where students can see or return to the other items, R03 can be answered without knowing the ESE guideline.",
+          "suggestion": "Present this hemostasis item only after R03 is answered and locked, or take it out of the case set as a standalone item with its own short stem (e.g. 'A permanent molar with symptomatic irreversible pulpitis is treated by full pulpotomy...'). Do not just write 'a pulpotomy': after a partial pulpotomy, extending to a full pulpotomy would compete with B."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option A's 'then cap the pulp' reads oddly after a full pulpotomy, where the material goes over the radicular pulp at the orifices.",
+          "suggestion": "'Apply ferric sulfate to stop the bleeding, then place the capping material over the radicular pulp'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0135",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The two EN-57 quotes ('MTA is one of many tricalcium silicates'; '85-100% at 1-2 years') support neither 'contemporary choice' nor 'ahead of calcium hydroxide, glass ionomer and resin', which the why lines for A, C and D rely on. EN-57's conditions also warn against keying a comparison between materials.",
+          "suggestion": "Quote the statement's line that names calcium silicate cements as the contemporary VPT materials. Have the why lines for A, C and D say that the statement does not name these as its contemporary pulp-contact material, without leaning on the success-rate comparison."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Recalling which material a named statement describes is cognitive level 1, not 2.",
+          "suggestion": "Tag cognitive level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0136",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Fourteen months after the pulpotomy' tells a student going back to R03 that a pulpotomy, not a pulp cap, was done, which narrows R03 to C or D.",
+          "suggestion": "'Fourteen months after the vital pulp treatment, ...'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0138",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Same fact as R01's key and memory cue ('EPT only says the nerves answer'). Each item is fine alone, but they answer each other.",
+          "suggestion": "Keep one of the two on this fact, or change R01's false statement (see R01)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0129",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The why line for A says 'no tooth is tender', but the box records only percussion and palpation. A cracked tooth is excluded by a bite test, which is not in the findings.",
+          "suggestion": "Add 'no pain on biting a bite stick or on release' to the findings for the upper right teeth."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Each attack is sharp, lasts a few seconds...' is history, but it sits under Current Findings.",
+          "suggestion": "Move the attack description to the History section and keep 'light touch to the right upper lip sets off an attack' as the examined finding."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0130",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, B and C all draw a firm conclusion ('It shows', 'It rules out', 'It shows'). The key D is the only cautious, non-committal option ('It does not show'), so it can be picked by form alone. The absolute wording appears only in the distractors.",
+          "suggestion": "Hedge at least one distractor while keeping it wrong, e.g. C 'It makes one of the restored teeth the likely source' and A 'It suggests the pain is periodontal rather than pulpal'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Option B ('It rules out trigeminal neuralgia as the cause') names the diagnosis that is R08's key. In the case set it tells a student, before or while answering R08, that trigeminal neuralgia is the condition being weighed.",
+          "suggestion": "Reword B without naming the condition, e.g. 'It rules out a neuropathic cause of the pain' (this covers both nondental options in R08). Then update B's why line."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The quote under EN-49 is about triggers. It does not support the claim that the key rests on, that local anesthetic can stop trigeminal neuralgia for a while.",
+          "suggestion": "Quote the case report's sentence on anesthetic or dental treatment giving temporary relief."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "All three distractors are irreversible or invasive dental treatments on teeth that test normal, so B, the only conservative option, stands out. B's 'nondental' also tells a student going back to R08 that the answer there is nondental (C or D).",
+          "suggestion": "Use one more plausible wrong next step, e.g. 'Reassure her that the new restorations will settle and review in 3 months', or 'Adjust the occlusion of the new restorations'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Evaluate for a nondental cause' does not say who does it. For suspected trigeminal neuralgia a general dentist refers the patient, and the workup includes imaging for a secondary cause.",
+          "suggestion": "'No further dental treatment; refer for evaluation of a nondental cause (oral medicine, orofacial pain or neurology)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0146",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's apical findings ('drains now and then, with little discomfort') repeat the AAE definition of chronic apical abscess almost word for word, so the apical half is pure recall. The 2x2 option grid is balanced, so the options give nothing away.",
+          "suggestion": "You could word the finding clinically instead, e.g. 'a sinus tract on the buccal gingiva that the patient says comes and goes; the tooth is only slightly sore', so students have to recognize the picture rather than match the definition."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0162",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In option B, 'dissolves organic tissue as well as sodium hypochlorite does' can be read two ways: 'as effectively as' or 'in addition to'. Both readings are false, so the key holds, but the wording is loose.",
+          "suggestion": "Reword B as 'Chlorhexidine dissolves organic tissue as effectively as sodium hypochlorite.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Options B and D both concern tissue dissolution, and D (sodium hypochlorite dissolves tissue) sets up the comparison in B. A test-wise student will look at that pair first.",
+          "suggestion": "Replace D with a true statement on another topic, e.g. 'Extruding sodium hypochlorite past the apex can injure periapical tissues' (EN-74)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0151",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint is a demand ('Just pull it...'), not a symptom, yet it carries a duration '(1 week)'. The duration matches nothing in the quote, and the tooth is tender to percussion.",
+          "suggestion": "Put the symptom into the patient's words, e.g. '\"This tooth has been sore to bite on for a week. Just pull it and give me an implant; root canals never last.\"'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-91 covers persistent disease after root canal treatment. This tooth has never been treated, so the record adds nothing to the key.",
+          "suggestion": "Drop EN-91, or keep only its patient-preference part (shared decision-making)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0142",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The absolute word 'every' appears in both CBCT distractors (A and D) and nowhere else. Test-wise students can rule both out and are left with B or C, and C is weak.",
+          "suggestion": "Use 'routinely' instead: A 'Periapical radiography with a CBCT added routinely for molars'; D 'CBCT as the routine first image'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem names the guideline and asks what it says, which is recall, but the item is tagged cognitive level 2.",
+          "suggestion": "Retag it as cognitive level 1, or turn it into a short vignette that drops the guideline's name."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-27 (percussion and palpation testing) is not used by the item.",
+          "suggestion": "Remove EN-27 from this item's cited facts."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0155",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-60's own conditions say not to key a prescribing decision from it. The key rests properly on AB-1 and EN-99, so EN-60 only backs them up.",
+          "suggestion": "Keep AB-1 and EN-99 as the main support; EN-60 can stay as a secondary citation or be dropped."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0141",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key (C) is slightly the longest option and the only one naming two kinds of control tooth. The cue is weak.",
+          "suggestion": "Even out the lengths if you like, e.g. D 'Teeth in the opposing arch first as controls, then the suspected tooth'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0152",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Cold pain that lingers would be symptomatic irreversible pulpitis in AAE terms. US-trained students may think direct pulp capping is ruled out for that. The item scopes itself to the ESE's spontaneous/non-spontaneous pain categories, so the key holds, but the explanation never connects the two systems.",
+          "suggestion": "Add a sentence to the explanation: lingering, non-spontaneous cold pain is what AAE terms would call symptomatic irreversible pulpitis; the ESE sorts by spontaneous pain, and with no spontaneous pain and hemostasis by pressure, vital pulp treatment may be considered."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The case shows caries removal carried down to an exposure. For deep caries without spontaneous pain, the ESE favors selective or stepwise removal to avoid exposure. Nothing in the item says so, and students may take routine exposure as the norm.",
+          "suggestion": "Add one clause to the explanation: for deep caries with no spontaneous pain the guideline prefers selective or stepwise caries removal to avoid an exposure (which is when indirect capping applies); once the pulp is exposed, the options are those listed."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Students can answer by knowing that an exposure rules out indirect capping and that direct capping removes no pulp. That makes cognitive level 3 and difficulty 3 look inflated.",
+          "suggestion": "Retag as cognitive level 2, difficulty 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0149",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0161",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Sodium hypochlorite at full strength' in option C does not define the strength (the 5.25% to 6% stock solution?).",
+          "suggestion": "Write 'Sodium hypochlorite at a higher concentration (6%)' or 'More sodium hypochlorite'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0143",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A says CBCT 'is kept for when the diagnosis is in doubt'. A student could argue this pulp's status really is in doubt: it does not respond to tests and the canal is calcified. The AAE/AAOMR joint statement also considers limited-field CBCT for contradictory findings. D is still clearly the best answer, but this reasoning can be turned against the key.",
+          "suggestion": "Reword A's why line: 'Calcification explains the lack of response, so the findings do not conflict; with no symptoms, no caries and normal apical tissues on the periapical, there is no apical diagnosis in doubt and no reason for the extra radiation. Retest and take a radiograph at recalls.' You could also add 'no history of trauma' to the History."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0163",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Convergence cue: the options vary three attributes (loose/bound, short/at working length, gentle/firm), and each distractor differs from the key in exactly one. A shares two features with every other option and is the intersection of the majority value on each attribute, so a test-wise student picks A without knowing anything about hypochlorite extrusion.",
+          "suggestion": "Rebuild the options so the key is not the intersection of the majority values: make each distractor differ from the key in two attributes (e.g. B: needle bound at working length, gentle pressure; C: loose needle at working length, firm pressure; D: needle bound short of working length, firm pressure), or bring in other real variables (open-ended vs side-vented needle, passive placement and back-and-forth movement, 1-2 mm short) so no option is the mode on every dimension."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The verbatim quotes ('periapical tissue damage'; 'NaOCl can dissolve organic components and eliminate bacteria') do not support the keyed technique. The loose needle, gentle pressure and about 2 mm short appear only in the record's conditions note, not in a quoted line.",
+          "suggestion": "Cite the consensus statement's sentence on the loose-fitting needle, gentle pressure and placement about 2 mm short of working length as the supporting quote."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is a straight recall of the safe irrigation technique, with no case to apply it to; cognitive level 2 overstates it.",
+          "suggestion": "Tag it cognitive level 1, or frame it as a short clinical scenario if level 2 is wanted."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0166",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem anchors the item to a document ('Under the AAE's Treatment Standards summary'). Board items ask for the best management, not what a particular summary says, and students won't know which 'summary' is meant.",
+          "suggestion": "Use 'Which is the most appropriate next step?' and keep the AAE source in the explanation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A periapical lesion that is 'unchanged in size' 14 months after retreatment can be read as uncertain healing that may be monitored for up to 4 years (ESE criteria). The mild tenderness to percussion and the uncorrected short MB filling do make it persistent disease, but the box leans on one soft sign for that.",
+          "suggestion": "Make the persistent disease explicit, e.g. 'persistent tenderness to percussion and biting since the retreatment', or 'the radiolucency is slightly larger than at the retreatment'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation's wording 'it prefers referral to extraction' is awkward and can be misread. The chief complaint's '(2 years)' doesn't line up cleanly with a root canal 2.5 years ago and a retreatment 14 months ago.",
+          "suggestion": "Write 'it prefers referral over extraction', and either drop the duration or make it match the timeline (e.g. 'since the root canal')."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0171",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "Option D ('An adhesively luted post reinforces the root') is the source review's sentence ('even adhesively luted posts do not reinforce the root') turned negative, and 'adhesively luted' is the source's British phrasing.",
+          "suggestion": "Reword it in plain American usage, e.g. 'A post bonded with resin cement strengthens the root.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0170",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Comparing four described cavities against a single rule (lost marginal ridges) is application, closer to cognitive level 2 than 3.",
+          "suggestion": "Consider cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0164",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Convergence cue: the options vary level (mid-root, coronal, apical, apical) and size (small, small, small, large). C is the only option that combines the majority size (small, in three options) with the repeated level (apical, in two options), so it shares the most features with the others. A test-wise student can find it without knowing how level affects perforation prognosis. 'Small is better' is also guessable on common sense.",
+          "suggestion": "Hold size and timing constant (all small, all repaired at once) and vary only the level, e.g. A: at the level of the crestal bone; B: in the furcation; C: mid-root; D: in the apical third. Or make each distractor differ from the key in more than one attribute, so the key is no longer the intersection of the majority values."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Coronal third' is loose. In the Fuss and Trope classification, a perforation coronal to the crestal bone and epithelial attachment has a good prognosis, while one at the crestal level has the poorest. A student who learned that scheme could defend B if 'coronal' is read as above the crest.",
+          "suggestion": "Name the critical zone: 'a small perforation at the level of the crestal bone' (or 'near the furcation'), and make the why line say that perforations near the crest have the poorest prognosis."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

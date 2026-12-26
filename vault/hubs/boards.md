@@ -8,17 +8,65 @@ status: building
 # Boards (INBDE)
 
 A hub for the INBDE licensure exam (roughly August 2028; INBDE only since 2026-11-26, Sam: "Lets do inbde only"): notes, a large question bank written for this site,
-and a game built around the questions (Chairside). It is being built on its own branch, `claude/boards-hub`, in draft
-PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on the live site yet. Last worked on
-2026-12-09 (T-21: endo's and anes' facts, notes and blueprints, #631 and #632; endo's items at work).
+and a game built around the questions (Deep Pocket). It is being built on its own branch, `claude/boards-hub`, in draft
+PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on the live site yet. Orthodontics, occlusion and TMD
+(T-21 Part B, 2026-12-15) has 48 checked questions, 19 across five cases. Question 0102 is retired. The screening decision in the first case now uses 0149. See the unit’s blueprint and the [session decision](../decisions.md).
+
+**Endodontics, Anesthesia and Professionalism** (T-21 Part B, 2026-12-22) have
+72, 36 and 72 checked questions respectively. The restored facial pain case uses
+the original 0129 and two new decisions. See the [reviews](../../docs/boards/HISTORY.md)
+and [spot check notes](../../docs/boards/NEXT.md).
+
+**Periodontics** (T-21 Part B, 2026-12-21) has 84 checked questions, including 42 across
+12 cases. The shared case still includes two questions counted under medcx. See the
+[review history](../../docs/boards/HISTORY.md) and [handoff](../../docs/boards/NEXT.md).
+
+**Pharmacology and therapeutics** (T-21 Part B, 2026-12-21) has 84 checked questions,
+including 38 across ten cases. See the [review history](../../docs/boards/HISTORY.md) and
+[spot check notes](../../docs/boards/NEXT.md).
+
+**Pediatric dentistry** (T-21 Parts A and B, 2026-12-15) has 60 checked questions across ten sections,
+including 24 decisions in six cases. The 92 shared records still need an online source recheck.
+See [the handoff](../../docs/boards/NEXT.md) for scope and [history](../../docs/boards/HISTORY.md) for review results.
+
+**Operative dentistry** (2026-12-16) has all 84 questions, including 34 in eight cases.
+The five original retired IDs stay retired. The replacements use 0185–0189.
+See [the handoff](../../docs/boards/NEXT.md) for the source and spot checks.
+
+**Prosthodontics** (2026-12-18) has all 84 checked questions, 42 in nine cases. The four replacements
+use 0185–0188. The original IDs remain retired. See [the handoff](../../docs/boards/NEXT.md) for the spot checks.
+
+**Physiology** (2026-12-18) has both levels of notes and 36 checked questions, 11 in three cases.
+The bone formation question is now 0137. ID 0111 is retired. See the [handoff](../../docs/boards/NEXT.md)
+for the shared source recheck and Sam's spot check.
+
+**Microbiology and immunology** (2026-12-18) has ten sections at both reading levels and 60 checked
+questions, including 18 in five cases. See the [review](../../docs/boards/verify/micro-notes/review.md)
+and [handoff](../../docs/boards/NEXT.md) for the spot check. The [content budget](../decisions.md)
+is 1.5 MB across the individually gzipped content files.
+
+**General and systemic pathology** (T-21 Parts A and B, 2026-12-19) has seven sections, 81 verified
+facts and 36 checked questions. The three cases cover a cheek injury, warfarin and an oral tumor. See the [review](../../docs/boards/verify/gpath-notes/review.md)
+and [Part B handoff](../../docs/boards/NEXT.md).
+
+**Oral radiology and imaging** (U6, 2026-12-20) has ten sections, 60 checked questions and seven cases.
+Six licensed radiographs appear in three cases and three standalones. The hub now loads figures.
+See the [review](../../docs/boards/verify/rad-notes/review.md)
+and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assignments.
 
 ## Before you work on it
 
+- **The game is Deep Pocket** (Sam, 2026-12-23; it replaced Chairside, whose files came out in DP-01), and the hub launches with it. The plan and the build order:
+  [docs/boards/game](../../docs/boards/game/README.md). Adding questions needs
+  nothing extra for the game ([LEARNING.md](../../docs/boards/game/LEARNING.md)).
+- **Any agent can work on it** (Sam, 2026-12-15, using ChatGPT: "Be sure the repo instructions for the boards hub are clear
+  for it to use and contribute"; Codex shipped ortho's part A and Chairside before that). Much of `docs/boards/` was written
+  for Claude Code. `docs/boards/ANY_AGENT.md` on the branch says what its Claude-specific steps mean for another agent. The
+  checking bar stays: code checks, fresh-context checkers that never saw the drafting, and Sam's spot check.
 - **How a boards session runs** (Sam, 2026-12-09, [decisions](../decisions.md)): default effort, one boards session at a time,
   a small main context with helper agents drafting and fixing, and the session merges its own PR into `claude/boards-hub`.
   The rules are in `docs/boards/NEXT.md` on the branch ("How a boards session runs"), now a short handoff; what each session
-  did is in `docs/boards/HISTORY.md` there. Pharm, medcx and perio are taught (175 checked questions); endo and anes have
-  their notes and blueprints.
+  did is in `docs/boards/HISTORY.md` there. Run `node tools/build-boards.js --check` for current counts.
 - **The audit of 2026-12-05 and Sam's answers** ([the task](../tasks/2026-12-05-boards-audit.md), [decisions](../decisions.md)):
   Sam: "launch all at once. yes to all other recomendations", then "launch all 19 at once with chairside". So **the hub
   goes live once, with all 19 units and Chairside** (about 1,200 checked questions; T-12's daily plan and T-14's exam
@@ -93,11 +141,78 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
   notes, since the engine draws its own button (the box in [the task](../tasks/2026-11-22-boards-onto-the-engine.md)).
 - **T-14 in the shared engine** (2026-12-14). The next merge of `main` and rebuild picks up the converter's
   `mock.blocks` settings. The default target is 30, at 63 seconds per standalone question or 95 seconds per
-  case question. Check both on the rebuilt branch and mark the brief done there. The full-length simulation
-  still waits for all 19 units ([launch list](../tasks/2026-12-05-boards-audit.md)).
-- **T-12 in the shared engine** (2026-12-14, #649, [engine task](../tasks/2026-11-22-boards-onto-the-engine.md)). When
-  `main` next comes in, have the converter write `SRS` and `BUDGET` as `core.json`'s `srs` and `plan` and rebuild.
-  [Settings and checks](../how-to/build-a-hub.md). Chairside can use `shDrill.set(cb)` and `shDrill.mark(id, correct)`
+  case question. Checked both on the rebuilt branch on 2026-12-14. **The full-length exam is
+  built** (2026-12-23): `EXAM` in `src/boards/config.js`, the candidate guide's six sections and the three components' shares,
+  drawn by `widget/mock-exam.js`, with
+  Mini (250) and Micro (125) at the same pace and proportions (Sam, 2026-12-23). The build leaves it out unless every unit is taught. A paper uses 500 of the 1,203 questions
+  and about 109 of the 175 in Practice and Profession, so a second exam repeats some of those; more there helps most.
+- **Deep Pocket is in the hub** (DP-01, 2026-12-23), in place of Chairside. More → Arcade → Deep Pocket, or
+  `#more/arcade/deep-pocket`. Its source is `src/boards/pocket/`, small files that `node tools/build-boards.js` puts into one
+  script (`tools/boards/bundle.cjs`), fetched only when the game opens with its picture sheets (two files each since DP-05), the small pictures (`icons.webp`) and two fonts in
+  `hubs/boards/game/`:
+
+  | Folder | What it holds |
+  |---|---|
+  | `data/` | 60 instruments, 40 charms, 40 germs, kits, moods, Depths, rooms; what each of the first ten nights teaches and the order instruments are found in (`lessons.js`); `balance.js`, the tuned numbers; and `regions.js`, the only list that ties units to the game |
+  | `rules/` | a fight (`fight.js`, with `verbs.js` for instruments and `habits.js` for germs) and a night (`night.js`, `path.js`), as plain data with their own seeded chance; no page, so Node tests them. `tonight.js` packs and checks the one in the save |
+  | `save.js`, `server.js` | the one save, on the device and the server; the calls |
+  | `learn/` | which questions the sheet can ask, which comes next, and which patients come in by day (`cases.js`) |
+  | `world/`, `ui/`, `sound/` | the drawn scenes, the panels, the sound |
+  | `day.js` | a patient by day: called in, their questions, Rounds, the goodbye |
+  | `main.js`, `act.js`, `arcade.js` | the night, stop by stop; acting out what the rules say happened; the hub's side, which opens and closes it |
+
+  **Gumwood is finished** (DP-05, 2026-12-23) and is the pattern for the other seven regions: [the recipe](../../docs/boards/game/ART_AND_SOUND.md). Who you meet is
+  `data/scenes.js`, the story `data/story.js`, how each germ looks and moves `world/looks.js`, the place and its healing `world/gumwood.js`.
+  **Enamel Heights is in** (DP-11, 2026-12-24), open after Marlo's three nights, with its own songs, sounds and staged ending since DP-11b (same day). A region after the first has a script of its own (`regions/<id>.js`, built to `game/<id>.js`): "How a region is wired in" in the recipe.
+  **The Canals are in** (DP-12, 2026-12-24), open after Dot's three nights, with their own songs, sounds and staged ending, the end of Act 1, since DP-12b (same day).
+  **Bridgeworks is in** (DP-13, 2026-12-25), open after Juno's three nights, with its own songs, sounds and staged ending since DP-13b (same day). How a region's germs look is `world/<id>-looks.js`, in the region's own script, since then. Only five color ramps are left (123 to 127).
+  **Papilla Meadows is in** (DP-14, 2026-12-25), open after Gus's three nights. It shares older ramps, and has its own songs, sounds and staged ending since DP-14b (same day).
+  **Echo Caverns is in** (DP-15, 2026-12-25), open after Fern's three nights, with its own songs, sounds and staged ending, the end of Act 2, since DP-15b (same day). Since DP-15 each region's film is in the region's own script (`world/<id>-film.js`), and Gumwood's frames are fetched with its pictures.
+  **The Red Line is in** (DP-16, 2026-12-25), open after Quill's three nights, with its own songs, sounds and staged ending since DP-16b (same day). Its place moves, and a station every third turn is the place's `sprout`. The color ramps are all used since then (123 to 127 were the last).
+  **The Night Fair is in** (DP-17, 2026-12-25), open after Nell's three nights, with its own songs, sounds and staged ending since DP-17b (same day). It swaps older ramps, and its stalls are `STALLS` in `rules/night.js`. All eight regions are built. Gumwood is in a script of its own too since then (`regions/gumwood.js`).
+  The art is baked by `tools/pocket/bake/` (its README says how). `node tools/pocket/look.js` takes pictures of every move and screen.
+
+  **What Timmy takes down** (DP-10, 2026-12-24): a kit, a befriended germ and a Depth, chosen on tonight's sheet (`ui/pack.js`), worn in the world (`world/wear.js`), with each mood's air (`world/weather.js`). These are in the second script,
+  `more.js`, which is fetched once the game is open: `pocket.js` is nearly at its 180 KB, so new game code goes there.
+  **What you look back on** (DP-10a, 2026-12-24): the notice board's jobs, the sixty milestones and the almanac are one sheet (`ui/board.js`), and `rules/goals.js` works all of it out from the save. A shelf's id and numbers, a job's id and the order of the germs
+  and charms are in people's saves: never change them.
+
+  **How a new game begins** (DP-10b, 2026-12-24): title, film, repairs, first day, first night, in a third script, `open.js` (`ui/opening.js`, `world/film.js`, `data/opening.js`, `data/firstday.js`): [OPENING.md](../../docs/boards/game/OPENING.md), "As built". The save's
+  `best.open` says how far somebody is. A script that drives the game has to get past the title first (`#dp-continue`, then `#dp-hush`).
+
+  **By day** (DP-07, 2026-12-23) the hub's cases are the patients: two a day in the waiting room, nothing said until the last question, then Rounds with the box beside it. All of a
+  visit's answers are recorded and paid after its last question, in one change to the save, and the hub's own Cases set shows it as done.
+  A case needs a first box line with the sex and age ("Female, 58 years old"): the patient is drawn from it, and `game-data.test.js` fails without one.
+
+  **Its rooms** (DP-08b, 2026-12-23): fourteen at three levels, lawn and wildflowers until they're bought, with no markers (Sam: only the two starting rooms are ever a wreck); what each does is in [CLINIC.md](../../docs/boards/game/CLINIC.md), "Rooms". Words and prices `data/rooms.js`, numbers
+  `data/night-rooms.js` and `data/day-rooms.js`, places `world/plan.js`. The Library shows the hub's own notes by section (`learn/notes.js`, `ui/library.js`), so a unit's notes are there as soon as the build has them:
+  a section is a `<section>` with an `<h2>`, and `game-bank.test.js` fails if one can't be read. Pictures: `node tools/pocket/look.js <out> rooms`; its test: `game-play.js --only rooms`.
+
+  **It opens in the practice** (DP-08, 2026-12-23), in the season and at the hour it really is ([CLINIC.md](../../docs/boards/game/CLINIC.md), "As built"): `data/seasons.js`, `world/yard.js`. To see
+  another day, set `window.DP_WHEN = { day: '2027-07-15', hour: 9.5 }` before or while it runs; `node tools/pocket/look.js <out> seasons firsts home` takes the pictures. Its test keeps the seasons on the
+  same days as `seasonOn()` in `widget/place.js`: change one and change the other.
+
+  **Its sound** (DP-06; the music that listens, DP-10c, 2026-12-24): 44 songs and parts and 69 effects, made from code in [`tools/pocket/music/`](../../tools/pocket/music/README.md) and played by `sound/player.js`. The rendered
+  files are never committed: they are on the audio site, sent with `node tools/pocket/push.mjs` (`up` in `sound/files.js` says they're there; while it's false the game is silent, with no sound button); `node tools/pocket/sounds.mjs` fetches them back in a session that changes none.
+  Sam's play link carries the files itself, and a Season button of its own (`tools/boards/play-switch.js`).
+
+  The question on the sheet is the hub's own card, and an answer goes through `engine.record` once, with `ctx: "game"` (the
+  server's name for it is `arcade`) and the confidence. It reads Today's set again before every question and marks it, so
+  the game and the Question Bank share it. The save (`boards-pocket-v1`) is written after every action
+  and holds the night in progress, so leaving, closing or reloading picks up at the same stop, question or hand (DP-03, DP-04). It goes to the server
+  at the end of a night, after building and on leaving, at most every 20 seconds (`migration_v111.sql`); a call that fails does so quietly and
+  the save stays on the device. Two devices' saves are put together by the page, in `merge()`, never by the server.
+  `migration_v110.sql` (the game id in the arcade's lists) was applied on 2026-12-23. `migration_v111.sql`, the game's server, the same day (Sam: "Merge the
+  migration"): its `sh-game` job runs every 5 minutes.
+  Checks: `node --test --test-concurrency=1 tools/ci/game-data.test.js tools/ci/game-rules.test.js tools/ci/game-bank.test.js tools/ci/game-save.test.js tools/ci/game-people.test.js tools/ci/game-story.test.js` (about a minute; it plays the balance targets),
+  `node tools/release/game.js` (its server on a throwaway database, 10 seconds), after a number changes
+  `node tools/pocket/sim.js` (every core, about a minute; the made-up student is `player.js`), and
+  `node tools/ci/game-play.js --shots <dir>` (a script plays whole nights at three sizes, and opens every kind of stop and sees patients by day at four, a few minutes; `--only opening`, `ending`, `walk`, `home`, `people`, `stops`, `visits`, `quick`, `longest`, `noWebGL` or `sound`, and `--size 390`, run one part. To see what CI
+  sees, run it on Playwright's headless shell, which piles up frames where full Chrome waits, on two cores:
+  `CHROMIUM_PATH=/opt/pw-browsers/chromium_headless_shell taskset -c 0,1 node tools/ci/game-play.js`).
+- **T-12 in the shared engine** (2026-12-14, #649, [engine task](../tasks/2026-11-22-boards-onto-the-engine.md)).
+  The converter writes `SRS` and `BUDGET` as `core.json`'s `srs` and `plan`.
+  [Settings and checks](../how-to/build-a-hub.md). A game can use `shDrill.set(cb)` and `shDrill.mark(id, correct)`
   to share Today's 12. The day’s set, final reviews and monthly refreshers stay on the device. T-13 restores
   the review steps from answer history and folded item state.
 - **Its storage grows with people × items, not with time** (Sam, 2026-11-22, [decisions](../decisions.md); package 3 of

@@ -1,0 +1,502 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pubh",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pubh-0144",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem defines the measure in its parenthesis ('the share of enrolled children younger than 21 with any dental service') and option C restates that definition ('A larger share of enrolled children used dental services'). A student can match words without knowing that a DQA utilization measure is a use-of-services measure and not a quality or outcome measure.",
+          "suggestion": "Drop the parenthetical definition from the stem (name it only as the DQA Utilization of Services measure), or keep it and reword C so it does not echo the stem, e.g. 'More enrolled children had contact with a dentist during the year.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (sealants by age 10) is weak: nothing in the stem connects to sealants, so it is eliminated by anyone who reads the definition.",
+          "suggestion": "Replace D with a more tempting misreading, e.g. 'The program's unmet dental need fell by 7 percentage points.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's parenthetical defines the measure as 'the share of enrolled children ... with any dental service', and C restates that definition almost word for word, so the item can be answered by matching words rather than by knowing utilization vs quality/outcome.",
+          "suggestion": "Drop the parenthetical definition (name only 'the DQA Utilization of Services measure') so students must know what it counts."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A rise in a share can also come from a change in who is enrolled (the denominator); the explanation notes it is a share but the options don't need it. Acceptable as written.",
+          "suggestion": "None needed; optionally add 'with enrollment criteria unchanged' to the stem."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue lists extractions as excluded by statute without qualification, while R03 (next item) teaches that an extraction to clear infection before valve replacement can be covered.",
+          "suggestion": "Write the cue as 'routine fillings, cleanings, extractions, dentures'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is A with a qualifier added ('with no records shared by her providers'), so the pair points to A as the base option. D's 'Only' is an absolute word that appears only in a distractor.",
+          "suggestion": "Reword C so it is not A plus a clause, e.g. 'Tooth 30's treatment, billed by the dentist without the cardiologist's involvement', and replace 'Only' in D with 'The hospital stay, but not the dental treatment, ...'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is B plus a disqualifying clause ('with no records shared'), so the two pair up and the test-wise student picks the unqualified one. Key B is correct per CMS's inextricably-linked policy (cardiac valve replacement example, documented coordination required).",
+          "suggestion": "Replace A with an independent distractor, e.g., 'Tooth 30's treatment only if done in the hospital's outpatient department'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box gives no cardiac history (no murmur or valve disease) before a valve replacement appears two weeks later; valve replacement is usually scheduled by a cardiothoracic surgeon, not the cardiologist.",
+          "suggestion": "Add 'aortic stenosis' to the history, and say 'her cardiac surgeon'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C's wording 'with no records shared by her providers' reads as an obviously self-defeating option, so it is eliminated without knowing the coordination requirement. D carries the only absolute ('Only').",
+          "suggestion": "Reword C to a plausible-sounding version, e.g., 'Tooth 30's treatment, billed by the dentist without any exchange of information with the cardiologist', and drop 'Only' from D (e.g., 'The hospital stay, if she must be admitted, but not the dental treatment')."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "She is dual eligible; the explanation's '20% coinsurance' is true for Part B but Medicaid may pay her cost sharing. Not keyed, so harmless.",
+          "suggestion": "Optionally say 'Part B coinsurance applies (Medicaid may pay it for a dual-eligible patient)'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0107",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only hedged option ('may add'); B, C and D are all categorical statements about every plan. Test-wise students pick the hedged option without knowing Part C.",
+          "suggestion": "Make the options parallel in hedging, e.g. A 'Some plans add routine dental care as an extra benefit', B 'Every plan includes the same federally set dental package', C 'Every plan limits dental care to what is tied to a covered surgery', D 'No plan may cover routine dental care'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D ('Plans keep Original Medicare's exclusion of routine dental care') is true of the MA plans that offer no supplemental dental benefit, so read as a statement about some plans it is defensible. The why line itself concedes it fails only because it 'does not describe them all'.",
+          "suggestion": "Make D explicitly universal ('All plans must keep...' or 'No plan may cover routine dental care') so it is cleanly false."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Only the key is hedged ('may add'); every distractor is an absolute claim about all plans ('one dental package', 'limit dental care', 'keep Original Medicare's exclusion'). A test-wise student picks the hedged option without knowing Part C.",
+          "suggestion": "Hedge the distractors too, e.g., C: 'Plans may add dental benefits only for care tied to a covered surgery'; D: 'Plans may add routine dental care only for enrollees who also have Medicaid'; B: 'Plans may add dental care only from a package CMS defines'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D is literally true for the many MA plans that add no dental benefit; it is wrong only as a statement about all plans.",
+          "suggestion": "Make D clearly false for every plan (see above) or write it as 'Plans are barred from covering routine dental care'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says she is 'enrolled in her state's Medicaid program'; a partial dual (Medicare Savings Program only) gets no Medicaid dental benefits at all. The key still holds, but full-benefit status is assumed.",
+          "suggestion": "Write 'enrolled in full Medicaid benefits in her state' in the box."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged CC54 while the parallel financing items R02-R04 are CC40.",
+          "suggestion": "Align the content-category tag with the other financing items unless the split is deliberate."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged cc CC54 while the sibling coverage items R02-R04 are CC40; check the mapping is intended.",
+          "suggestion": "Align the competency tag with R02-R04 if they test the same competency."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0109",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D are a near-identical pair (same product, once vs at least twice a year), so test-wise students narrow to C/D; D also carries the qualifier 'at least'. The frequency still has to be known, so it is minor.",
+          "suggestion": "Replace C with a different plausible product at the right frequency mismatch, e.g. '0.09% fluoride mouthrinse used once a month', or replace B (dietary tablets for a 66-year-old, an easy discard) with one."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (dietary fluoride tablets) is implausible for a 66-year-old and adds little.",
+          "suggestion": "Replace with an over-the-counter 0.05% sodium fluoride rinse, which is not among the ADA 2013 professional/prescription options."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and C are easily dismissed, leaving A vs D, which differ only in frequency; D is the longer option and has 'at least'. Key D is correct (ADA 2013: varnish for elevated-risk patients, at least 2 applications a year). R05 in this batch teaches the same frequency.",
+          "suggestion": "Replace C with a stronger distractor such as '0.05% sodium fluoride over-the-counter rinse as her only added measure', and keep R05 and R12 out of the same session."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C and D are the same product differing only in frequency, while A (prophy paste) and B (dietary tablets for a 66-year-old) are weak, so the item collapses to a two-option guess between the pair, and 'at least twice' is the natural pick.",
+          "suggestion": "Replace B with a plausible adult option outside the 2013 list, e.g., 'Over-the-counter 0.05% sodium fluoride rinse daily', and/or change C to a different product at an adequate frequency that is not recommended (keep only one varnish option)."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "For root caries in older adults, prescription 1.1% NaF (5,000 ppm) toothpaste is a well-supported first-line option; the stem correctly scopes the question to the ADA 2013 topical fluoride recommendations, and the explanation names the 0.5% home paste, so the key holds.",
+          "suggestion": "None required; keep the named source in the stem."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0101",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The key D is clearly the longest and most specific option (about 85 characters, with two mechanisms named) against roughly 60 for A-C. C's 'Only' is an absolute word that appears only in a distractor.",
+          "suggestion": "Shorten D to 'Mainly after eruption, acting topically on the enamel surface' and give A-C similar length; change C to 'Mainly in children, by hardening enamel still forming'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The key D is by far the longest and most specific option (about 84 characters vs about 61-64 for the others), and it is the only option that lists mechanisms.",
+          "suggestion": "Shorten D, e.g., 'Mainly after eruption, at the enamel surface', or lengthen the distractors to match."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B and C express the same pre-eruptive idea (C adds 'Only'), so eliminating one eliminates both; C also carries the only absolute word.",
+          "suggestion": "Replace C with a different misconception, e.g., 'Mainly by killing Streptococcus mutans so plaque cannot form' or 'Mainly by being absorbed into the pulp and dentin from the bloodstream'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says he brushes with 'a children's toothpaste' without saying whether it has fluoride; many children's toothpastes are fluoride-free. The stem's 'fluoride toothpaste' makes the item answerable, but the box hides a teachable point. The 0.25 mg per pea figure (0.25 g at 1,000 ppm) checks out.",
+          "suggestion": "Write 'a fluoride-free children's toothpaste' in the box, which also strengthens the case."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says only 'a children's toothpaste' without saying whether it has fluoride; the stem says 'fluoride toothpaste', so the item still works. Numbers check: 0.25 g x ~1,000 ppm = 0.25 mg F; 0.1 g smear = 0.1 mg F.",
+          "suggestion": "Optionally state in the box whether the current toothpaste contains fluoride."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Computed independently: age 4 falls in the 3-6 row, 0.2 ppm falls in the <0.3 column, so the dose is 0.50 mg fluoride ion a day (about 1.1 mg sodium fluoride). The key and every why line agree. One gap: before prescribing, all of the child's water sources should be considered, and he spends 4 days a week at preschool, whose water source is not stated.",
+          "suggestion": "Add to the box 'preschool is in the same town, on the same water supply' (or 'all his drinking water is the town supply')."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Computed independently: age 4 = 3-6 years row; water 0.2 ppm = <0.3 ppm column; ADA 2010 schedule gives 0.50 mg F/day. Key C is correct; B, D and A why lines also check out, as does the memory cue (each step up in water halves or zeroes the dose). Minor gap: CDC/ADA tell the prescriber to account for all water sources, and he attends preschool 4 days a week with no water source stated for it.",
+          "suggestion": "Add to the box: 'his preschool is in the same town and uses city water' (or similar)."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The explanation says the FDA October 2025 action 'does not reach a high-risk 4-year-old'; the cited record says FDA acted to restrict unapproved ingestible products, which could affect availability regardless of age.",
+          "suggestion": "Soften to 'FDA's October 2025 action is aimed at children under 3 and older children not at high risk'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Dose checked: age 4 = 3-6 row; 0.2 ppm = <0.3 column; ADA 2010 gives 0.50 mg F ion/day. Key C correct; B (0.25) and D (1.0) why lines are correct. Minor: he spends 4 days a week at preschool and drinks juice all afternoon, and guidance says to account for all fluoride sources before prescribing; the stem says the decision is made and 'drinks tap water at home' identifies the primary source, so this does not change the key.",
+          "suggestion": "Optionally add that his preschool's water is also unfluoridated, or that all water sources were checked."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged CC39 while the rest of this case set is CC54 (and R06, the same topical-fluoride fact, is CC53).",
+          "suggestion": "Align the content-category tag with R06."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R06's explanation (another case set) says 1.23% APF gel and the home products are for patients 6 or older, which gives away this item if seen first.",
+          "suggestion": "Keep R06 and R10 apart in the bank's order, or drop the age clause from R06's explanation."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'At today's visit' excludes B (a home-use rinse) on wording alone, leaving three options.",
+          "suggestion": "Drop 'at today's visit' or make B an in-office product not recommended under 6 (e.g., '2% neutral sodium fluoride gel in trays')."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0170",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option B echoes the statute's 'relief of pain and infections, restoration of teeth' almost verbatim; harmless (it is statutory language), but it is the only option phrased in source wording.",
+          "suggestion": "Optionally paraphrase B, e.g. 'Care that at minimum relieves pain and infection and restores teeth'."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "R07 sits under the case-set box for a 4-year-old boy (who has an 8-year-old sister) but its stem introduces a different patient, 'A 7-year-old boy enrolled in Medicaid'. Students will not know which child is meant, and the box says nothing about Medicaid.",
+          "suggestion": "Make R07 a standalone item outside the case set (or, if kept in the set, rewrite as 'If he were enrolled in Medicaid...' and add Medicaid enrollment to the box)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B's 'in place of' signals substitution, which test-wise students read as the odd one out. Content is otherwise correct: A, C and D are all statutory EPSDT elements (42 USC 1396d(r)(3), (r)(5)) and B is the medicaid.gov exception.",
+          "suggestion": "Optional: phrase B neutrally, e.g., 'A pediatrician's oral screening counted as his dental examination'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option D's 'in place of a dentist's exam' is the only option phrased as a substitution, which hints that it is the exception even without knowing EPSDT.",
+          "suggestion": "Optionally reword D more neutrally, e.g. 'An oral screening at a medical checkup counted as the dental exam', or give another option a similar 'instead of' frame."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option B paraphrases the statute's minimum but drops 'maintenance of dental health', while the explanation and why line include it.",
+          "suggestion": "Make B read 'Treatment that at least relieves pain and infection, restores teeth and maintains dental health' so the option matches the cited statute."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0163",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Recomputed: age 24 (<30) so M counts only teeth lost to caries. D = teeth 3, 14 (code 1) + tooth 19 (filled with caries, code 2) = 3; M = tooth 30 = 1; F = teeth 4, 12, 20 = 3; sealed teeth 2 and 15 excluded; sound third molars add 0. DMFT = 7, matching key B. Distractors compute as stated (6 = no M; 8 = tooth 19 counted twice; 9 = sealants counted as F). Only polish: the memory cue mentions bridge abutments, which play no part in this item.",
+          "suggestion": "Optionally trim the cue to 'Each tooth once: filled + caries = D; sealants are not counted.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "I recomputed it: D = teeth 3, 14 and 19 (19 is filled with recurrent caries, WHO code 2) = 3; M = tooth 30, lost to caries at age 20 in a patient under 30 (code 4) = 1; F = teeth 4, 12 and 20 = 3; sealed teeth 2 and 15 (code 6) and sound third molars are not counted. DMFT = 7, which matches the key. Each distractor's arithmetic is right (6 = no M; 8 = tooth 19 counted twice; 9 = sealants counted as F). The memory cue brings in bridge abutments, which play no part in this case.",
+          "suggestion": "Optionally trim the cue to 'Each tooth once: filled + caries = D; sealed teeth are not counted.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0168",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "This community-program item sits under the 4-year-old's case-set patient box but uses nothing from it; students will see a patient box above an unrelated program-planning question. Content is sound: CDC 2016 Vital Signs supports targeting high-risk (free/reduced-price meal) schools, and the $11.70 per sealed tooth over 4 years matches the quote.",
+          "suggestion": "Move R06 out of the case set as a standalone item."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation's 'That is why they usually run in schools with many children in the free or reduced-price meal program' puts a causal link on two separate CDC statements (where programs typically run, and when they pay off). The inference is reasonable, but CDC does not state it.",
+          "suggestion": "Reword to 'They usually run in schools with many children in the free or reduced-price meal program, a marker of high caries risk.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0159",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Three options (women, higher income, more education) are advantaged/reference-type groups and only the key is a disadvantaged group, so a student who knows the general disparity pattern can answer without the report's figures. Content is correct (smokers 41.4% vs reference; men, lower-poverty and lower-education groups higher), so this matches the intended learning point.",
+          "suggestion": "Acceptable as is; to raise difficulty, swap one distractor for another disadvantaged-sounding group that was not reported higher (or ask which group was the reference group)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only disadvantaged group among the options; A, B and C are all the better-off or reference-type groups, so a student who knows only the general 'decay tracks disadvantage' pattern (which the memory cue states) can pick D without knowing the report. All percentages in the why lines (22.8, 39.6, 30.9, 30.2, 39.1, 41.4) match the cited quote, and 'at least twice the poverty level' correctly equals the report's low-poverty group (200% FPL or more).",
+          "suggestion": "Optionally replace one advantaged distractor with a disadvantaged-sounding group that was NOT higher, or rest on the pattern on purpose and lower the difficulty tag to 1."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "All three distractors (women, income at least 200% FPL, more than high school) are the report's lower-prevalence or reference groups, and the key is the only disadvantaged group, so a student who knows only the general disparity pattern can answer without the report. That pattern is arguably the point being tested, and the key is correct (current smokers 41.4%).",
+          "suggestion": "Acceptable as is. To test the report itself, swap one distractor for a disadvantaged group that was NOT reported higher, or ask which group had the highest prevalence among several disadvantaged groups."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is recall of a surveillance finding (the general disparity pattern), closer to cognitive level 1 than 2.",
+          "suggestion": "Consider tagging it cognitive level 1."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

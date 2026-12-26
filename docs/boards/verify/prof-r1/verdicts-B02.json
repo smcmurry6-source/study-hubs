@@ -1,0 +1,31 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The stem says 'the ADA Code and the Americans with Disabilities Act', so 'ADA' could mean either one. The cited records warn about this collision.", "suggestion": "Write 'the American Dental Association Code' (or 'the ADA (American Dental Association) Code') in the stem, and spell out the Americans with Disabilities Act."},
+    {"check": "ambiguity", "severity": "low", "detail": "The box finding 'He wrote his HIV status on the health history form and asks who will see it' is used by no item in this set. It reads as a lead-in to a confidentiality question that never comes (R04 is about an employer request, not about who sees the form).", "suggestion": "Drop the line or add an item that uses it."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The options are in no logical order (Contemplation, Action, Preparation, Precontemplation). Stages are usually listed in sequence.", "suggestion": "Order them Precontemplation, Contemplation, Preparation, Action and rekey."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "In option C, 'disclose the dentist's status' does not say to whom. Code 2.E requires disclosure to the evaluating health care practitioner, not to the patient. As written, C can be read as telling the patient the dentist's status, which the Code does not require. A careful student could reject the key for that reason.", "suggestion": "Reword C: 'Tell him now, refer him, give the dentist's status to the evaluating practitioner, and submit to testing'. Change the why line for B to match."},
+    {"check": "giveaway", "severity": "low", "detail": "C is B plus more (the superset, and the longest option), so 'pick the most complete' finds the key without knowing Code 2.E.", "suggestion": "Even out the option lengths. For example, make A or D just as complete but wrong in one element (e.g., 'tell him now, refer him to his own physician at his next routine visit, and get tested')."},
+    {"check": "ambiguity", "severity": "low", "detail": "With a torn glove and a cut finger during SRP on an HIV-positive patient, the dentist is also exposed to the patient's blood. Students may wonder whether the item is asking about the dentist's own postexposure care (OSHA).", "suggestion": "Add 'Regarding the patient's exposure,' to the stem."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation reasons 'not TPO, therefore authorization'. HPA-5's conditions warn against keying that everything beyond TPO needs authorization (164.510/164.512 permit many disclosures). The key is right here because no other permission applies to a personal leave form, but the reasoning as written overgeneralizes. The memory cue 'Treatment, payment, operations: no form' overgeneralizes in the same way.", "suggestion": "Add: 'and no other HIPAA permission (such as workers' compensation or a disclosure required by law) covers a personal leave form, so...'"}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The box says the chief complaint was 'as translated by her grandson'. That quietly models the practice the item calls wrong.", "suggestion": "Write 'in Spanish' or 'as interpreted by a qualified interpreter' for the chief complaint."}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "B is the longest option and the union of the others: A is B minus the diagnosis, C swaps out 'no treatment', and D drops the risks and benefits of the alternatives. 'Pick the most complete list' gets the key without knowing the consent elements.", "suggestion": "Make the options equally long and none a superset. For example, add a plausible element that is not required (e.g., 'the dentist's personal complication rate' or 'the names of other dentists who could do it') to one distractor that is otherwise complete, or give each option a different single omission or wrong element."},
+    {"check": "citation", "severity": "medium", "detail": "Option A is wrong only because it leaves out the diagnosis, but no verbatim quote under ICR-2 mentions the diagnosis. The AAPD quote lists nature, risks and benefits, and alternatives, including no treatment. The AMA quote is about options. Only the claim adds 'the diagnosis'. As cited, A is as well supported by the quoted text as B.", "suggestion": "Add a quote that names the diagnosis (e.g., AMA Opinion 2.1.1: 'The diagnosis (when known)'). Or make A wrong for a reason the quotes already support."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": []},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "B, C and D are weak (match the recommendation, speak English, let the daughter decide), and A alone names a four-part list, so the item is easy to answer by elimination. Difficulty 2 may be high.", "suggestion": "Add a more tempting distractor, e.g., 'Her level of formal education and health literacy' (the box says fourth grade) or 'A formal court ruling on her competence'. Otherwise, set difficulty to 1."}
+  ]},
+  {"id": "R09", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "The why lines for C and D depend on her being 'a competent adult', but neither the stem nor the box says the dentist found she has decision-making capacity. R08 has just raised the daughter's claim that she cannot decide. If capacity is in doubt, a surrogate (option C) becomes arguable.", "suggestion": "Add to the stem: 'The dentist finds that she understands, appreciates and reasons through her options, and she...'. Or put the capacity finding in the box."}
+  ]}
+]

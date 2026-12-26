@@ -1,0 +1,109 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "B (condensing osteitis) and D (idiopathic osteosclerosis) are radiopaque lesions, but the box describes radiolucencies. A student who knows only that both are opaque drops them, leaving a two-way choice between A and C. The single small opaque spot in one lesion does not make either plausible.",
+        "suggestion": "Replace B and D with lesions that are lucent at root apices, e.g. 'Periapical granulomas' and 'Simple (traumatic) bone cavity', and rewrite their why lines (granuloma needs a necrotic pulp; a simple bone cavity is usually one lucency scalloping between roots in a young person). The new options need fact support."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem does not say the areas are left untreated, so B (filled in with normal bone) depends on an assumed management. Saying 'untreated' here would hint at the answer to R03, which follows.",
+        "suggestion": "Move the management item (R03) before this one, then add 'If left untreated' to this stem."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box's 'small opaque spot in its center' points straight at C for a student who does not know the diagnosis.",
+        "suggestion": "Acceptable as a clinical clue; consider removing it if the item should test the natural history alone."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A (several separate apical areas) and D (normal response to cold) restate findings already in her box, so by logic neither can point 'instead' to a different diagnosis. Both can be struck without knowing anything about cementoblastoma, and C is weak, so B is nearly free. The why line for D says this itself.",
+        "suggestion": "Replace A and D with findings she does not have that sound tumor-like but are not specific, e.g. 'An opaque area surrounded by a thin radiolucent rim, separate from the root' and 'An opaque mass over the crown of an unerupted tooth' (odontoma). Rewrite the why lines and the last sentence of the explanation to match."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged cc CC4 while the other items in the same case set on the same lesion group are CC23.",
+        "suggestion": "Check the intended content code."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "C (mumps parotitis, for 2 years of symptoms) and D (parotid duct stones, with dry eyes and bilateral painless enlargement) are implausible filler. Only A competes with B, and the stem's 'long-standing' plus the 4-month sertraline date removes it.",
+        "suggestion": "Replace C and D with causes a student might weigh, e.g. 'Hypothyroidism' and 'Sialadenosis' (neither explains the eye symptoms together with the dry mouth as well as B does), with matching why lines and fact support."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'A total of 4 or more meets the criteria, so 5 points is the tempting error of counting every test' is a non sequitur.",
+        "suggestion": "Write: 'A total of 4 or more meets the criteria. Reaching 5 is the tempting error of counting the Schirmer test, which was normal.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The stem supplies the weights and cutoffs, so the task is addition plus recall of the threshold; cognitive level 3 is generous.",
+        "suggestion": "Consider cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The item recommends pilocarpine without mentioning its main contraindications (uncontrolled asthma, narrow-angle glaucoma, acute iritis). None is listed in the box, so the key stands.",
+        "suggestion": "Add one sentence to the explanation naming these checks before prescribing (needs fact support)."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A is the only malignancy among the options and the stem asks what is most important to exclude, so a test-wise student picks it without knowing the Sjogren-lymphoma link. The stem (half a year, no fever, no change with meals) also plainly rules out B and D.",
+        "suggestion": "Replace B and D with other serious or slow parotid masses, e.g. 'Mucoepidermoid carcinoma' and 'Pleomorphic adenoma', keeping B-cell lymphoma as the best answer because of her disease. Update why lines and fact support."
+      }
+    ]
+  }
+]

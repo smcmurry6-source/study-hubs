@@ -1,0 +1,164 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "infect",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-infect-0104",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Case-set leak: R02's stem opens with \"Autoclave B's repeat spore test also grows\", which tells a student reading ahead that the first step was a retest (C), not an immediate recall and repair (A) or keeping it in use (D). R03's \"Once autoclave B is back in service\" also implies it was taken out of service.",
+          "suggestion": "Reword R02's stem so it does not name the first step (e.g. \"After the steps for a first positive, autoclave B's spore test grows again...\" still leaks; better: present R02's second positive inside R02 only as a new finding without saying 'repeat', or make sure the case-set UI reveals R02's stem only after R01 is answered)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Recall after a single positive is optional for non-implantable items only; the box does not say whether any load from autoclave B that week contained an implantable device, which would change the answer toward recall.",
+          "suggestion": "Add to the box: \"No implantable devices were processed in autoclave B this week.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Memory cue \"Recall waits for a second positive\" overstates CDC: after a first positive with normal mechanical/chemical results recall is not required for steam, but the conservative approach (treat as nonsterile) remains an acceptable option.",
+          "suggestion": "\"Recall is required after a second positive (optional after the first, for steam).\""
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "CDC's 'no recall needed after a single positive' applies only to items other than implantables. The box does not say whether any implantable device went through autoclave B since its last negative test. If one did, recalling that load (part of C) would be required.",
+          "suggestion": "Add to the box: 'No implantable devices were processed in autoclave B this week.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box line 'Pouches are stacked flat in the trays on busy days' points straight at operator error, which leads to B. It also mirrors the explanation's own example ('pouches stacked so steam cannot reach them').",
+          "suggestion": "This is acceptable as a clue. To make it subtler, give one or two other neutral workflow details so the stacking detail is not the only one that matters."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 'CDC does not require a recall.' CDC's wording is that items other than implantables 'need not necessarily be recalled,' and CDC still allows the conservative approach (treat everything since the last negative test as nonsterile) for steam.",
+          "suggestion": "Reword to: 'CDC does not require a recall of non-implant items at this point, though a more conservative recall is allowed.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The 'Patient' is the infection-control coordinator, and the Chief Complaint is a staff report, not a patient's words. This is a stretch of the Patient / Chief Complaint format for an office-management case.",
+          "suggestion": "Keep it if the case-set format allows non-patient scenarios. Otherwise label the box 'Scenario' or 'Staff member'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option that echoes the box's \"last negative test\" wording together with \"three\" and \"empty-chamber\"; a test-wise student can lean on the specific-sounding option. Option lengths are otherwise balanced (A and D are as long).",
+          "suggestion": "Optional: let B or D borrow \"since its last negative test\" wording with a different wrong element (e.g. one full-load spore test) to blunt the echo."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "R02's stem ('repeat spore test also grows') shows that a retest was the step taken after the first positive. That confirms R01's key (B). Students who can go back to R01 while working on R02 could change their R01 answer.",
+          "suggestion": "Lock R01's answer before R02 is shown, or reword R02 so it does not state that a retest was done (for example, 'A second spore test from autoclave B grows')."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option D says 'have it repaired or the exact cause corrected.' CDC's wording is 'inspected or repaired or the exact reason ... determined.' D leaves out inspection. The why line for D does include it.",
+          "suggestion": "Make D read 'have it inspected or repaired, or the exact cause found and corrected' so it matches CDC and the why line."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'What must happen' is stronger than CDC's category II recommendations support.",
+          "suggestion": "Use 'Under CDC guidance, what should happen before ...'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "giveaway",
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is generous: the item is direct recall of CDC VI.F.7 (biological indicator in every implant load, hold until result) with little case reasoning.",
+          "suggestion": "Tag cognitive level 2 (or 1)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C's \"then store it until surgery\" after an unwrapped flash cycle is an easy eliminator for anyone who knows unwrapped items are for immediate use.",
+          "suggestion": "Optional: make C a wrapped cycle with a chemical indicator released at once, so it is wrong only for lacking the load's biological indicator."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem asks how 'that load' should be monitored, and only B places a test 'in that same load.' The wording echoes the stem.",
+          "suggestion": "Change the stem to 'how should the device be monitored and released?', or have one distractor also refer to the load (for example, 'a chemical indicator in that same load')."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D says implants are 'never' sterilized unwrapped. CDC says flash sterilization of implantable items 'is not recommended.'",
+          "suggestion": "Reword to 'CDC does not recommend unwrapped (flash) sterilization of implantable devices ...'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Key B says 'hold the device until the spore test result is known.' The memory cue says 'until it reads negative.' A positive result also counts as 'known.'",
+          "suggestion": "Change B to 'hold the device until the spore test reads negative.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item is close to direct recall of one CDC recommendation, so cognitive level 3 is probably too high.",
+          "suggestion": "Consider cognitive level 2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

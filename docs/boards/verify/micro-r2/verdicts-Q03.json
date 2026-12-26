@@ -1,0 +1,19 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The history gives away impaired defense through 'Recurrent bacterial infections.' A is the only option describing a deficit. B and C suggest increased cell availability, and D suggests compensation. A student can pick A from the history alone without interpreting the differential or knowing what blasts do.",
+        "suggestion": "Make B a competing explanation for impaired defense, such as 'Mature neutrophils are abundant but fail to enter infected tissues.' Update its rationale to explain that the low absolute neutrophil count contradicts abundance and the findings do not establish a migration defect."
+      }
+    ]
+  }
+]

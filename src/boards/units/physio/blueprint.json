@@ -1,0 +1,716 @@
+{
+ "unit": "physio",
+ "items_total": 36,
+ "case_items": 11,
+ "plan": {
+  "cog": {
+   "1": 3,
+   "2": 23,
+   "3": 10
+  },
+  "negatives": {
+   "count": 4,
+   "concepts": [
+    "alveolar-exchange",
+    "calcitriol-activation",
+    "tubular-transport",
+    "saliva-protection"
+   ]
+  },
+  "notes": [
+   "Draft cases first, then one standalone per concept using its focus. Each sibling count includes its case slot. Concept refs pool both slots. Use the subset supporting each answer and its distractors.",
+   "Use clinical stems, b-physio-0101 onward. Negative forms belong only to the designated standalones. Keep case explanations independent.",
+   "Assess mechanisms only. Leave drug selection, emergency management, supplements and genetic counseling to their own clinical contexts. Do not infer an inheritance pattern for every form of osteogenesis imperfecta."
+  ]
+ },
+ "sections": [
+  {
+   "sec": "physio-energy",
+   "standalone": 3,
+   "in_cases": 1,
+   "fk": [
+    "FK1"
+   ],
+   "cc": [
+    "CC5",
+    "CC8"
+   ]
+  },
+  {
+   "sec": "physio-flow",
+   "standalone": 3,
+   "in_cases": 2,
+   "fk": [
+    "FK1",
+    "FK2"
+   ],
+   "cc": [
+    "CC5",
+    "CC8"
+   ]
+  },
+  {
+   "sec": "physio-minerals",
+   "standalone": 3,
+   "in_cases": 1,
+   "fk": [
+    "FK1"
+   ],
+   "cc": [
+    "CC8",
+    "CC9"
+   ]
+  },
+  {
+   "sec": "physio-glucose",
+   "standalone": 3,
+   "in_cases": 1,
+   "fk": [
+    "FK1"
+   ],
+   "cc": [
+    "CC5",
+    "CC8"
+   ]
+  },
+  {
+   "sec": "physio-handling",
+   "standalone": 3,
+   "in_cases": 0,
+   "fk": [
+    "FK1"
+   ],
+   "cc": [
+    "CC8",
+    "CC9"
+   ]
+  },
+  {
+   "sec": "physio-nutrition",
+   "standalone": 3,
+   "in_cases": 2,
+   "fk": [
+    "FK1"
+   ],
+   "cc": [
+    "CC8",
+    "CC9"
+   ]
+  },
+  {
+   "sec": "physio-saliva",
+   "standalone": 2,
+   "in_cases": 2,
+   "fk": [
+    "FK1",
+    "FK2"
+   ],
+   "cc": [
+    "CC9",
+    "CC21"
+   ]
+  },
+  {
+   "sec": "physio-inheritance",
+   "standalone": 3,
+   "in_cases": 1,
+   "fk": [
+    "FK4"
+   ],
+   "cc": [
+    "CC5",
+    "CC9"
+   ]
+  },
+  {
+   "sec": "physio-collagen",
+   "standalone": 2,
+   "in_cases": 1,
+   "fk": [
+    "FK1"
+   ],
+   "cc": [
+    "CC5",
+    "CC9"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "concept": "muscle-atp",
+   "sec": "physio-energy",
+   "refs": [
+    "ATP-1",
+    "ATP-2",
+    "ATP-3"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "Identify what ATP binding does to attached myosin in a closing muscle."
+  },
+  {
+   "concept": "glycolysis-redox",
+   "sec": "physio-energy",
+   "refs": [
+    "ATP-4",
+    "ATP-5",
+    "ATP-6",
+    "ATP-9",
+    "ATP-3"
+   ],
+   "hy": "Separate oxygen delivery from a cell’s ability to use oxygen.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Explain lactate formation in a mature red cell despite oxygen carriage."
+  },
+  {
+   "concept": "oxidative-phosphorylation",
+   "sec": "physio-energy",
+   "refs": [
+    "ATP-7",
+    "ATP-8",
+    "ATP-9",
+    "ATP-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Predict how loss of the proton gradient affects ATP generation when oxygen remains available."
+  },
+  {
+   "concept": "cardiac-output",
+   "sec": "physio-flow",
+   "refs": [
+    "CVO-1",
+    "CVO-2",
+    "CVO-3"
+   ],
+   "hy": "A faster pulse can accompany a smaller stroke volume.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Calculate flow per minute from a measured pulse and stroke volume."
+  },
+  {
+   "concept": "carbon-dioxide-ph",
+   "sec": "physio-flow",
+   "refs": [
+    "CVO-9",
+    "CVO-10",
+    "CVO-11",
+    "CVO-12",
+    "CVO-8"
+   ],
+   "hy": "Ventilation changes the acid load even when oxygen saturation looks reassuring.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Trace CO₂ retention through carbonic acid to the direction of pH change."
+  },
+  {
+   "concept": "alveolar-exchange",
+   "sec": "physio-flow",
+   "refs": [
+    "CVO-5",
+    "CVO-6",
+    "CVO-7",
+    "CVO-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Identify the exception among processes contributing to gas exchange in a perfused alveolus."
+  },
+  {
+   "concept": "parathyroid-response",
+   "sec": "physio-minerals",
+   "refs": [
+    "BCM-1",
+    "BCM-2",
+    "BCM-3",
+    "BCM-4",
+    "BCM-5",
+    "BCM-6",
+    "BCM-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Predict the divergent renal responses of calcium and phosphate to falling blood calcium with intact kidneys."
+  },
+  {
+   "concept": "calcitriol-activation",
+   "sec": "physio-minerals",
+   "refs": [
+    "BCM-3",
+    "BCM-7",
+    "BCM-8",
+    "BCM-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Distinguish the renal activation step from the intestinal effects of active vitamin D."
+  },
+  {
+   "concept": "bone-remodeling",
+   "sec": "physio-minerals",
+   "refs": [
+    "BCM-1",
+    "BCM-2",
+    "BCM-4",
+    "COL-6"
+   ],
+   "hy": "Separate matrix production from resorption.",
+   "siblings": 2,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "Name the cell that resorbs alveolar bone."
+  },
+  {
+   "concept": "fed-fasting",
+   "sec": "physio-glucose",
+   "refs": [
+    "GLU-1",
+    "GLU-2",
+    "GLU-3",
+    "GLU-4",
+    "GLU-5",
+    "GLU-6",
+    "GLU-7"
+   ],
+   "hy": "Connect meal timing with hormone release and the organ responding.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Follow a postmeal glucose rise to increased muscle glucose entry."
+  },
+  {
+   "concept": "hepatic-glucose",
+   "sec": "physio-glucose",
+   "refs": [
+    "GLU-4",
+    "GLU-5",
+    "GLU-6",
+    "GLU-7",
+    "GLU-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Distinguish making glucose from lactate from releasing it from liver glycogen."
+  },
+  {
+   "concept": "insulin-failure",
+   "sec": "physio-glucose",
+   "refs": [
+    "GLU-2",
+    "GLU-3",
+    "GLU-9",
+    "GLU-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Use history, urinary glucose and thirst to connect impaired insulin action to water loss."
+  },
+  {
+   "concept": "first-pass",
+   "sec": "physio-handling",
+   "refs": [
+    "RCL-8",
+    "PK-4",
+    "PK-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan",
+   "focus": "Trace an absorbed oral drug to the liver before systemic delivery. Compare with IV delivery."
+  },
+  {
+   "concept": "tubular-transport",
+   "sec": "physio-handling",
+   "refs": [
+    "RCL-1",
+    "RCL-2",
+    "RCL-3",
+    "RCL-4",
+    "RCL-5"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Identify the process least likely to increase excretion of unchanged drug under stated fixed conditions."
+  },
+  {
+   "concept": "clearance-markers",
+   "sec": "physio-handling",
+   "refs": [
+    "RCL-1",
+    "RCL-5",
+    "RCL-6",
+    "RCL-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Infer the direction of the difference between measured creatinine and inulin clearances from net transport."
+  },
+  {
+   "concept": "repair-nutrients",
+   "sec": "physio-nutrition",
+   "refs": [
+    "NUT-2",
+    "NUT-3",
+    "NUT-6",
+    "NUT-9",
+    "NUT-1"
+   ],
+   "hy": "Use extraoral findings to interpret gingival bleeding.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Distinguish the fat-soluble clotting vitamin from nutrients involved in tissue repair."
+  },
+  {
+   "concept": "vitamin-uptake",
+   "sec": "physio-nutrition",
+   "refs": [
+    "NUT-2",
+    "NUT-7",
+    "NUT-8",
+    "NUT-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Locate the impaired step in dietary B12 uptake after terminal ileum resection despite adequate intake."
+  },
+  {
+   "concept": "b-vitamin-products",
+   "sec": "physio-nutrition",
+   "refs": [
+    "NUT-4",
+    "NUT-5",
+    "NUT-6"
+   ],
+   "hy": "Link an oral or skin clue with the biochemical product.",
+   "siblings": 2,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "Match niacin with the coenzyme affected in pellagra."
+  },
+  {
+   "concept": "saliva-protection",
+   "sec": "physio-saliva",
+   "refs": [
+    "SFL-7",
+    "SFL-8",
+    "SFL-9",
+    "CAR-1",
+    "CAR-5",
+    "CAR-6"
+   ],
+   "hy": "Distinguish direct acid buffering from mechanical clearance and antimicrobial defenses.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "prev",
+   "focus": "Distinguish direct acid buffering from mechanical clearance and antimicrobial defenses."
+  },
+  {
+   "concept": "saliva-secretion",
+   "sec": "physio-saliva",
+   "refs": [
+    "SFL-1",
+    "SFL-2",
+    "SFL-3",
+    "SFL-4",
+    "SFL-5",
+    "SFL-6"
+   ],
+   "hy": "Match a meal cue to its salivatory reflex pathway.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Match a meal cue to its salivatory reflex pathway."
+  },
+  {
+   "concept": "dominant-transmission",
+   "sec": "physio-inheritance",
+   "refs": [
+    "GEN-1",
+    "GEN-2",
+    "GEN-3",
+    "EMB-10"
+   ],
+   "hy": "Separate the chance of transmission from variable expression.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Distinguish an inherited variant from the specific cleft phenotype in a family with lower lip pits."
+  },
+  {
+   "concept": "recessive-pedigree",
+   "sec": "physio-inheritance",
+   "refs": [
+    "GEN-1",
+    "GEN-2",
+    "GEN-4",
+    "GEN-5"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Compare the next-child risk under two specified parental genotypes after a previous unaffected child."
+  },
+  {
+   "concept": "x-linked-transmission",
+   "sec": "physio-inheritance",
+   "refs": [
+    "GEN-2",
+    "GEN-6",
+    "GEN-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Distinguish father-to-daughter transmission from carrier mother to son in a dental family history."
+  },
+  {
+   "concept": "matrix-mechanics",
+   "sec": "physio-collagen",
+   "refs": [
+    "COL-1",
+    "COL-2",
+    "COL-3",
+    "COL-4",
+    "COL-5",
+    "GEN-8",
+    "COL-6",
+    "BCM-1"
+   ],
+   "hy": "Connect a material’s organization to its job.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Choose the fiber arrangement suited to traction along a single axis."
+  },
+  {
+   "concept": "ligament-load",
+   "sec": "physio-collagen",
+   "refs": [
+    "PDL-5",
+    "PDL-6",
+    "PDL-7",
+    "PDL-8",
+    "PDL-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Trace bite force from root to socket through the attachments of the periodontal ligament."
+  }
+ ],
+ "cases": [
+  {
+   "id": "c-physio-0001",
+   "units": [
+    "physio"
+   ],
+   "box": {
+    "patient": "Female, 24 years old",
+    "cc": "“My filling broke yesterday.”",
+    "hx": [
+     "No chronic conditions or regular medications.",
+     "Previous dental anxiety. Last meal 12 hours ago."
+    ],
+    "findings": [
+     "Fractured restoration on tooth 30.",
+     "Pulse rises from 72 to 106/min during examination. Breaths become rapid and deep. Oxygen saturation 99%."
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "fed-fasting",
+     "refs": [
+      "GLU-2",
+      "GLU-5",
+      "GLU-6",
+      "GLU-7"
+     ],
+     "cog": 2,
+     "focus": "Identify the normal pancreatic response to a small fall in glucose before breakfast."
+    },
+    {
+     "phase": "dx",
+     "concept": "carbon-dioxide-ph",
+     "refs": [
+      "CVO-8",
+      "CVO-11",
+      "CVO-12"
+     ],
+     "cog": 3,
+     "focus": "Given documented excess ventilation, predict the paired CO₂ and pH shifts despite the saturation reading."
+    },
+    {
+     "phase": "dx",
+     "concept": "cardiac-output",
+     "refs": [
+      "CVO-1",
+      "CVO-2"
+     ],
+     "cog": 3,
+     "focus": "Supply a fall in stroke volume from 75 to 50 mL in the stem. Compare minute outputs using both pulse readings."
+    },
+    {
+     "phase": "dx",
+     "concept": "glycolysis-redox",
+     "refs": [
+      "ATP-3",
+      "ATP-4",
+      "ATP-5"
+     ],
+     "cog": 2,
+     "focus": "For sustained jaw clenching with locally limited oxygen delivery, explain how muscle glycolysis can continue."
+    }
+   ]
+  },
+  {
+   "id": "c-physio-0002",
+   "units": [
+    "physio"
+   ],
+   "box": {
+    "patient": "Male, 68 years old",
+    "cc": "“My mouth has felt dry for six months.”",
+    "hx": [
+     "Partial dentures. Eats mostly eggs, milk and white bread, with very little produce.",
+     "Reports easy bruising and slow healing of small cuts."
+    ],
+    "findings": [
+     "Scant pooled saliva, new cervical caries and gingival bleeding.",
+     "Fissures at both corners of the mouth."
+    ]
+   },
+   "items": [
+    {
+     "phase": "prev",
+     "concept": "saliva-protection",
+     "refs": [
+      "CAR-5",
+      "CAR-6",
+      "SFL-7",
+      "SFL-9"
+     ],
+     "cog": 3,
+     "focus": "Predict the direction of plaque pH recovery after sugar when both clearance and buffer delivery fall."
+    },
+    {
+     "phase": "dx",
+     "concept": "repair-nutrients",
+     "refs": [
+      "NUT-1",
+      "NUT-3",
+      "NUT-6",
+      "NUT-9"
+     ],
+     "cog": 3,
+     "focus": "Use the diet, skin and gingival findings to select the impaired tissue process. Avoid diagnosing from bleeding alone."
+    },
+    {
+     "phase": "dx",
+     "concept": "b-vitamin-products",
+     "refs": [
+      "NUT-4",
+      "NUT-5",
+      "NUT-6"
+     ],
+     "cog": 2,
+     "focus": "Add laboratory evidence of low FAD synthesis to distinguish possible explanations for the lip lesions."
+    },
+    {
+     "phase": "dx",
+     "concept": "saliva-secretion",
+     "refs": [
+      "SFL-1",
+      "SFL-2",
+      "SFL-5",
+      "SFL-6"
+     ],
+     "cog": 2,
+     "focus": "Identify the thickest major gland secretion when comparing residual duct samples during stimulation."
+    }
+   ]
+  },
+  {
+   "id": "c-physio-0003",
+   "units": [
+    "physio"
+   ],
+   "box": {
+    "patient": "Female, 9 years old",
+    "cc": "Mother reports, “Her teeth keep chipping.” (One year)",
+    "hx": [
+     "Several fractures after minor falls. Father has a similar fracture history.",
+     "No regular medications."
+    ],
+    "findings": [
+     "Blue sclerae. Multiple chipped teeth and intact oral mucosa."
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "matrix-mechanics",
+     "refs": [
+      "GEN-8",
+      "COL-2",
+      "COL-3",
+      "COL-6",
+      "BCM-1"
+     ],
+     "cog": 3,
+     "focus": "Integrate the dental, skeletal and eye findings to distinguish a collagen disorder from isolated loss of mineral."
+    },
+    {
+     "phase": "dx",
+     "concept": "dominant-transmission",
+     "refs": [
+      "GEN-1",
+      "GEN-2",
+      "GEN-3"
+     ],
+     "cog": 2,
+     "focus": "Specify a heterozygous autosomal dominant variant in the father and absence in the mother. Estimate transmission to the next child without inferring the genotype from the features."
+    },
+    {
+     "phase": "dx",
+     "concept": "bone-remodeling",
+     "refs": [
+      "BCM-2",
+      "COL-6"
+     ],
+     "cog": 3,
+     "focus": "Given preserved mineral availability but impaired organic scaffold production, link the affected cell product to a change in bone flexibility."
+    }
+   ]
+  }
+ ]
+}

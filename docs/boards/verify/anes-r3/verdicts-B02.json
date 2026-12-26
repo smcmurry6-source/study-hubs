@@ -1,0 +1,67 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation and the why lines for A, B, C and D all rest on the symptoms starting 'before any solution was deposited', but the box only says 'as the needle went in for a dental injection'. Most readers will take that as needle insertion, but the box never says that no anesthetic had been injected yet. The key (vasovagal prodrome: pallor, sweating, nausea, recovery lying flat with no treatment and no allergic signs) still holds without it, so this does not create a second defensible answer.",
+        "suggestion": "Either word the history as 'as the needle went in, before the anesthetic was injected' or soften the rationale to 'at needle insertion' so the explanation claims only what the box states."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Two of the three distractors are 'more epinephrine' plans that no cautious clinician would pick: B goes up to the lidocaine maximum and D doubles the concentration. Key A is the only cautious-sounding lidocaine plan, and 'keep epinephrine to a minimum' is a generic safe rule. A student who has never heard of the TCA-epinephrine interaction can drop B and D on test-wiseness and is left with A vs C. That leaves only C (the levonordefrin switch) actually testing the content.",
+        "suggestion": "Replace B and/or D with plausible wrong plans that need the content to reject. Examples: 'Defer the crown preparation until her physician has tapered off the nortriptyline' (over-cautious: a tricyclic calls for minimal epinephrine, not stopping the drug), or 'Articaine with epinephrine 1:100,000, since the tricyclic interaction is with lidocaine rather than the vasoconstrictor' (wrong mechanism). Do not use 'usual dose because 25 mg is too low to interact': for one molar that dose is also small, so it could be argued."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the only option that names nortriptyline. That points students to the medication that matters and away from lisinopril, which was meant to compete for their attention.",
+        "suggestion": "Remove the drug name from D (or replace D as above). Name the drug in all options or in none."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Students may pick A because they reason that the palatal side needs a palatal injection. The why line for A says the PSA covers the whole molar but never explains why that reasoning fails: the PSA block covers the pulp and buccal tissues, while the palatal gingiva at the fractured mesiopalatal cusp needs a greater palatine block. The stem's 'the tooth itself' is what makes A wrong, and the rationale does not say so.",
+        "suggestion": "Add a sentence to the why line for A or to the explanation: 'The PSA block anesthetizes the pulp of all three roots; the palatal gingiva around the fracture needs a greater palatine block, but that is soft tissue, not the tooth itself.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The key is the only hedged statement, and every distractor is an overconfident or absurd claim. A ('reached the nerve') is a non sequitur. B ('safe to deposit at a rapid rate') pairs an absolute 'safe' with rapid injection, which every student knows is wrong. D ('a wasted step') dismisses a universally taught step. A student who knows nothing about false-negative aspiration can still pick C by elimination, so the item does not test its point.",
+        "suggestion": "Keep C and replace A, B and D with plausible misconceptions of equal length and tone. Examples: 'The needle tip lies outside any blood vessel' (the direct misreading of a clear cartridge); 'Reaspirating after rotating the needle would add nothing' (wrong: a bevel against the vessel wall is a cause of false negatives, and the source calls for at minimum one aspiration); 'None of the solution will reach her systemic circulation' (wrong: deposited anesthetic is absorbed systemically anyway)."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The item sits in the case set but uses nothing from the patient box. The aspiration point is generic, and her tricyclic, which makes an intravascular epinephrine injection more consequential, goes unused.",
+        "suggestion": "Optionally tie the stem or the explanation to the case, e.g., 'Given her nortriptyline, an unrecognized intravascular injection of epinephrine matters more...', or move the item out of the case set as a standalone."
+      }
+    ]
+  }
+]

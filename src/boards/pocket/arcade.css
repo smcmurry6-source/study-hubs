@@ -1,0 +1,5 @@
+/* Deep Pocket's card in the arcade (its own drawing comes with DP-05). The game's look is game/pocket.css, fetched when it opens. */
+[data-hub="boards"] .game.is-first{background:linear-gradient(115deg,#241430,#6a2a4e);color:#fff7e6;align-items:center}
+[data-hub="boards"] .game.is-first .note{color:#ecd3e0}
+[data-hub="boards"] .game.is-first .btn{color:#2e1a36;background:#ffc861}
+[data-hub="boards"] .game-art{color:#ffc861}

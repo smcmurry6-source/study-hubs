@@ -1,0 +1,18 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "Option A ('Unassignable without a culture') is implausible: no current risk tool asks for a culture, so nearly everyone can rule it out and the item works as a three-option item.", "suggestion": "Replace A with something believable, e.g. 'Moderate risk, raised to high only if a new lesion appears at recall', or 'Low risk, because she brushes twice daily and her HbA1c is controlled'."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation treats measured hyposalivation (0.08 mL/min, below the ADA's 0.1 mL/min line) as the form's 'severe dry mouth (xerostomia)' box. The two are not the same, and the cited facts separate them (xerostomia can occur with normal flow). The key still stands on the lesions-or-restorations count and the frequent sugar.", "suggestion": "Say 'severe dry mouth, here confirmed by an unstimulated flow below the ADA's 0.1 mL/min hyposalivation line', and put the 3-in-36-months count first as the deciding condition."},
+    {"check": "ambiguity", "severity": "low", "detail": "The count of '3 or more lesions or restorations in 36 months' leans on the new lesions. The box gives no age for the arrested lesion on tooth 22, so only teeth 27 and 11 plus the two restorations clearly count. The total is still 4, so the key holds.", "suggestion": "Optionally add 'all three lesions are new since her last exam 2 years ago' to the findings."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "The explanation says 'The other options keep the right direction but give the wrong numbers.' That is true of A but not of D: D (root 4.5, enamel 5.0) puts the root LOWER, which is the wrong direction, as D's own why line says. The explanation and D's why line contradict each other.", "suggestion": "Rewrite the explanation's last sentence: 'A keeps the right direction with impossible numbers (roots would dissolve in normal saliva); D makes roots harder to dissolve than enamel.'"},
+    {"check": "tags", "severity": "low", "detail": "This is pure recall of two numbers. The case adds nothing a student needs, so it doesn't use the case set.", "suggestion": "Keep cognitive level 2, or tie the stem to her sugared coffee (e.g. which drop in plaque pH after each cup starts root demineralization but not enamel demineralization)."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The box describes each lesion with the textbook activity words (plaque-covered, matte, soft vs plaque-free, shiny, hard), so the item tests vocabulary matching. That is acceptable for difficulty 1.", "suggestion": "For more depth, describe tooth 27 as 'leathery on gentle probing with a rounded explorer' and tooth 22 as 'hard, glossy', leaving the student to infer activity."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": []},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "Amalgam on the distal root of a canine (tooth 11) is a weak distractor on esthetic grounds alone, so students can drop it without knowing the guideline.", "suggestion": "Consider 'Hybrid resin composite', which the guideline suggests for Class III and Class V but not for root caries, in place of amalgam or microfilled composite."}
+  ]}
+]

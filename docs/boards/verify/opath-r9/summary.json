@@ -1,0 +1,133 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box supplies one explicit exclusion for each distractor (nothing touches the area; does not fade on stretching; smear negative and no change with nystatin), and 'working clinical name' in the stem also points toward C.",
+          "suggestion": "Acceptable for level 2. To make it harder, trim the wording to neutral findings or ask 'Which clinical term best fits?'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In the photograph the mucosa next to the white patch looks red in places, notably where it notches into the right side. A student could wonder whether this is a mixed red-and-white lesion. The key is unaffected, but R05 relies on the patch being evenly white.",
+          "suggestion": "Optionally add to Findings: 'The patch is uniformly white; the surrounding mucosa is normal.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and D share a 'would have made the patch ...' construction that test-wise students can discard, and C is the only option that commits to no finding.",
+          "suggestion": "Give B and D a second clause that is not a causal claim, for example B: 'Dysplasia is possible; invasion is excluded while the patch stays soft'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option D links a red area to dysplasia, which slightly primes the key of R05 (new red areas) later in the same set.",
+          "suggestion": "Optionally change D's second clause so it does not mention red, for example 'dysplasia is excluded while the surface stays flat'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D both end in 'take tissue if ...', so the options converge on taking tissue and A is easy to pick without knowing the ADA adjunct recommendations. A is also a two-path option ('take ... or refer').",
+          "suggestion": "Optionally recast C and D so the adjunct decides something else, for example 'Stain the patch with toluidine blue and recheck in 2 weeks if no dye is held'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item is closer to direct recall or simple application than the tagged level 3.",
+          "suggestion": "Consider cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Lower the chance of trouble from the patch' is vague about the outcome being asked for.",
+          "suggestion": "'He asks what he can do himself to lower the chance that the patch turns into cancer. Which advice is best?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The meta-analysis figures (non-homogeneous RR 4.23, larger size RR 2.08) compare lesions by their features, not changes seen over follow-up, and are not a head-to-head comparison. The explanation presents them as ranking a new red area above growth. The conclusion is clinically sound.",
+          "suggestion": "Soften to 'mixed red and white carries a higher risk than large size in a 2025 meta-analysis', and drop the author name from the student-facing text."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "'Slightly' in A plays down growth, which by itself would justify another biopsy, so A is weaker than it needs to be.",
+          "suggestion": "Change A to 'A wider area, with the same flat surface and white color'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

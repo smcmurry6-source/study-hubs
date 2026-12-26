@@ -1,0 +1,364 @@
+[
+ {
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Claim says a VRF 'often makes the tooth nonrestorable'; the AAE booklet (aae-cracks-2022 lines 284-286, 333-334) says single-rooted teeth 'will generally need to be extracted' and that no successful treatment has been developed. 'Nonrestorable' is not in the source.",
+   "'Selected multirooted teeth may be considered for root resection' is supported only by the booklet lines 306-308 and 335-337 (root resection, amputation, hemisection; removal of the fractured root 'should be an option offered'), not by the quoted sentence. The review endo-vrf-2022 (line 3, 314) agrees extraction is usual and lists root amputation and hemisection, and notes tooth-saving repairs for single-rooted teeth exist only as reported cases and need long-term study."
+  ],
+  "claim": "A vertical root fracture in a single-rooted tooth generally means the tooth has to be extracted; the AAE says no successful treatment has been developed for these teeth. In a multirooted tooth, removing the fractured root (root resection, root amputation or hemisection) may be offered, and this may need referral to a specialist.",
+  "conditions": "Read in the AAE cracks booklet (2022) and a 2022 review. The booklet is an educational publication, not a guideline, and its survival figures for amputation and hemisection come from older studies: do not key the numbers. The review notes repairs of the fracture reported for single-rooted teeth are case reports and need long-term study: do not key them as accepted treatment. Do not key 'nonrestorable'. Prognosis depends on fracture location, anatomy and periodontal support. Risk stays high (extraction decision).",
+  "quote_fixes": [],
+  "id": "EN-47",
+  "status": "verified",
+  "risk": "high",
+  "add_cites": [
+   {
+    "src": "aae-cracks-2022",
+    "loc": "Conclusions, Vertical Root Fractures",
+    "quote": "Single rooted teeth will need to be extracted, as no successful treatment options have been developed for these teeth."
+   },
+   {
+    "src": "aae-cracks-2022",
+    "loc": "Treatment Options for Vertical Root Fractures",
+    "quote": "multi-rooted teeth have been saved with either a root resection, root amputation, or hemisection procedure"
+   },
+   {
+    "src": "endo-vrf-2022",
+    "loc": "Abstract",
+    "quote": "A vertical root fracture (VRF) is a complex complication that usually leads to tooth extraction."
+   }
+  ]
+ },
+ {
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Source line 25-28 says VPT techniques 'have traditionally included indirect or direct pulp capping, and partial or complete pulpotomy' after injury from trauma, caries or restorative procedures; claim matches. Quote spans a line break; confirmed."
+  ],
+  "claim": "AAE describes vital pulp therapy as preserving pulp vitality and function after injury from trauma, caries or restorative procedures; its techniques have traditionally included indirect or direct pulp capping and partial or complete pulpotomy.",
+  "conditions": "Read in the full AAE position statement (2021). It adds that VPT can now be considered in mature teeth, including some with irreversible pulpitis, so do not key that VPT is limited to reversible pulpitis or immature teeth. Eligibility depends on diagnosis, exposure assessment, hemorrhage control and restorability; do not key case-selection rules from this record.",
+  "quote_fixes": [],
+  "id": "EN-52",
+  "status": "verified",
+  "risk": "medium"
+ },
+ {
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Glossary (aae-glossary-2020 lines 1659-1660): 'A procedure in which a material is placed on a thin partition of remaining carious dentin that, if removed, might expose the pulp in immature permanent teeth.' The claim's 'over deep dentin', 'aims to maintain pulp vitality' and 'under a sealed restoration' are not in that definition, and the claim drops 'remaining carious dentin' and 'immature permanent teeth'. (The general 'pulp cap' entry, lines 1655-1657, speaks of maintaining a vital pulp but for an exposed pulp.)"
+  ],
+  "claim": "The AAE glossary defines an indirect pulp cap as a procedure in which a material is placed on a thin partition of remaining carious dentin that, if removed, might expose the pulp; the glossary words it for immature permanent teeth. The pulp is not uncovered.",
+  "conditions": "Compared word by word with the glossary (10th edition, 2020). The glossary limits the definition to immature permanent teeth; do not key an age limit either way, and do not key 'sealed restoration' or 'deep dentin' from this record. Use current caries-management guidance before keying treatment selection (stepwise or selective caries removal).",
+  "quote_fixes": [],
+  "id": "EN-53",
+  "status": "verified",
+  "risk": "medium"
+ },
+ {
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Glossary (line 1658): 'A dental material placed directly on a mechanical or traumatic vital pulp exposure.' Claim adds 'biocompatible', 'small' exposure and 'when the pulp is suitable for preservation', none in the definition; the glossary's definition names mechanical or traumatic exposures only (carious exposure is defined separately, line 1665 on).",
+   "General 'pulp cap' entry (lines 1655-1657) gives the aim: seal the wound to facilitate reparative dentin and maintenance of a vital pulp."
+  ],
+  "claim": "The AAE glossary defines a direct pulp cap as a dental material placed directly on a mechanical or traumatic vital pulp exposure; capping a pulp aims to seal the wound so reparative dentin forms and the pulp stays vital.",
+  "conditions": "Compared word by word with the glossary (10th edition, 2020). The glossary names mechanical or traumatic exposure only; do not key that carious exposures are or are not suitable, or exposure size, contamination or hemostasis, from this record. Case selection and restoration affect prognosis.",
+  "quote_fixes": [],
+  "id": "EN-54",
+  "status": "verified",
+  "risk": "medium",
+  "add_cites": [
+   {
+    "src": "aae-glossary-2020",
+    "loc": "pulp cap",
+    "quote": "to facilitate the formation of reparative dentin and maintenance of a vital pulp"
+   }
+  ]
+ },
+ {
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "The cited VPT sentence (aae-vpt-2021 line 28) only lists 'partial or complete pulpotomy'; it defines neither. The definitions are in the glossary (lines 1720-1725): pulpotomy removes the coronal portion of a vital pulp to preserve the remaining radicular portion; partial pulpotomy removes a small portion of the vital coronal pulp, preserving remaining coronal and radicular pulp. The glossary has no entry named 'complete pulpotomy' (its 'pulpotomy' is the coronal removal)."
+  ],
+  "claim": "A pulpotomy removes the coronal portion of a vital pulp to preserve the vitality of the radicular pulp; a partial (shallow or Cvek) pulpotomy removes only a small portion of the vital coronal pulp and preserves the rest of the coronal and radicular pulp. The AAE vital pulp therapy statement lists partial or complete pulpotomy among its techniques.",
+  "conditions": "Definitions are from the AAE glossary (10th edition, 2020); the VPT statement (2021) names the techniques but does not define them. The glossary does not define 'complete pulpotomy' by that name: treat it as the glossary's pulpotomy. Do not key how much pulp to remove; the VPT statement says that depends on tissue assessment.",
+  "quote_fixes": [],
+  "id": "EN-55",
+  "status": "verified",
+  "risk": "medium",
+  "add_cites": [
+   {
+    "src": "aae-glossary-2020",
+    "loc": "pulpotomy",
+    "quote": "The removal of the coronal portion of a vital pulp as a means of preserving the vitality of the remaining radicular portion"
+   },
+   {
+    "src": "aae-glossary-2020",
+    "loc": "partial pulpotomy",
+    "quote": "The removal of a small portion of the vital coronal pulp as a means of preserving the remaining coronal and radicular pulp tissues."
+   }
+  ]
+ },
+ {
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Cited quote (aae-vpt-2021 line 205) supports only the hemostasis sentence. The source (lines 205-208) says hemostasis is 'typically achieved by bathing the resected pulp tissue in sodium hypochlorite for 5 to 10 minutes, although recommended durations may vary'; claim says 'commonly' and omits that durations vary.",
+   "The antimicrobial, hemostasis and disinfection-of-the-dentin-pulp-interface part is at lines 172-174, not covered by the cite (added)."
+  ],
+  "claim": "The AAE VPT statement describes sodium hypochlorite as an antimicrobial solution that provides hemostasis and disinfects the dentin-pulp interface; hemostasis is typically achieved by bathing the resected pulp in it for 5 to 10 minutes, though recommended durations vary.",
+  "conditions": "Read in the full AAE position statement (2021). The statement says sodium hypochlorite can contact the pulp at concentrations from dilute to full strength: do not key a concentration. Key the 5 to 10 minutes only as 'typical, varies'.",
+  "quote_fixes": [],
+  "id": "EN-56",
+  "status": "verified",
+  "risk": "medium",
+  "add_cites": [
+   {
+    "src": "aae-vpt-2021",
+    "loc": "Use of Sodium Hypochlorite",
+    "quote": "Sodium hypochlorite is an antimicrobial solution that provides hemostasis, disinfection of the dentin- pulp interface"
+   },
+   {
+    "src": "aae-vpt-2021",
+    "loc": "Use of Sodium Hypochlorite",
+    "quote": "in sodium hypochlorite for 5 to 10 minutes, although recommended durations may vary"
+   }
+  ]
+ },
+ {
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Cited quote (line 187) only says MTA is one of many tricalcium silicates. The outcome statement is at lines 189-192: success rates 85-100% at 1-2 years for CSC/MTA in permanent teeth with symptomatic or asymptomatic irreversible pulpitis; calcium hydroxide, GIC and resin materials 43%-92% (lines 192-195). Claim says 'favorable short-term results in selected teeth', which fits but is not carried by the cited quote."
+  ],
+  "claim": "Calcium silicate cements, including MTA, are contemporary vital pulp therapy materials; the AAE statement reports success rates of 85 to 100 percent at 1 to 2 years in permanent teeth with irreversible pulpitis, ahead of calcium hydroxide, glass ionomer and resin materials.",
+  "conditions": "Read in the full AAE position statement (2021), a position statement summarizing studies, not a trial. The figures are 1 to 2 year ranges for selected cases: do not key a rate, a comparison between named materials, or long-term success.",
+  "quote_fixes": [],
+  "id": "EN-57",
+  "status": "verified",
+  "risk": "medium",
+  "add_cites": [
+   {
+    "src": "aae-vpt-2021",
+    "loc": "Use of Contemporary Materials in VPT",
+    "quote": "success rates range from 85-100% at 1-2 years"
+   }
+  ]
+ },
+ {
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Cited 2013 newsletter (aae-diagnosis-2013 lines 103-104) only says symptomatic irreversible pulpitis is a vital inflamed pulp incapable of healing 'and that root canal treatment is indicated'. It does not list pulpotomy, VPT, pulpectomy or extraction, and says nothing on antibiotics.",
+   "The 2021 VPT statement (aae-vpt-2021 lines 286-288) says irreversible pulpitis 'is not necessarily an indication for pulpectomy, as more conservative treatment could be considered', so the 2013 wording is dated. Antibiotics are covered by aae-antibiotics-2017 lines 91-96. 'Extraction based on restorability' is not in any of these sources."
+  ],
+  "claim": "By AAE's 2013 diagnostic terminology, symptomatic irreversible pulpitis is a vital inflamed pulp that cannot heal, with root canal treatment indicated. The 2021 AAE vital pulp therapy statement adds that this diagnosis is not necessarily an indication for pulpectomy, since more conservative treatment could be considered. AAE also says adjunctive antibiotics are not effective for it once adequate local treatment is done.",
+  "conditions": "Read in the 2013 newsletter, the 2021 VPT statement and the 2017 antibiotic guidance. The newsletter is old and the VPT statement softens it: do not key 'root canal treatment is the only treatment' for irreversible pulpitis. Do not key extraction criteria from these sources. High risk (antibiotic statement).",
+  "quote_fixes": [],
+  "id": "EN-58",
+  "status": "verified",
+  "risk": "high",
+  "add_cites": [
+   {
+    "src": "aae-vpt-2021",
+    "loc": "Pulp management",
+    "quote": "A pretreatment diagnosis of irreversible pulpitis is not necessarily an indication for pulpectomy, as more conservative treatment could be considered."
+   },
+   {
+    "src": "aae-antibiotics-2017",
+    "loc": "Use of adjunctive antibiotics",
+    "quote": "are not effective in preventing or ameliorating signs and symptoms in cases with irreversible pulpitis"
+   }
+  ]
+ },
+ {
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Source (aae-antibiotics-2017 lines 81-83, 87-90) says the key to managing infection of endodontic origin is adequate debridement of the canal and drainage; localized soft tissue swelling of endodontic origin should be incised and drained. It does not say 'urgent', and 'systemic antibiotics are not a substitute' is not stated in those words; lines 93-96 say adjunctive antibiotics are not effective in localized acute apical abscess once adequate local treatment is achieved, and lines 117-122 say the evidence is unclear when local treatment cannot be done."
+  ],
+  "claim": "AAE says the key to managing an infection of endodontic origin, such as a localized acute apical abscess, is adequate debridement of the infected canal and drainage, with incision and drainage of localized swelling; adjunctive antibiotics are not effective in a localized abscess once adequate local treatment has been done.",
+  "conditions": "Read in the AAE guidance (2017, about nine years old). The guidance does not say what to do when local debridement and drainage cannot be done at the visit: the evidence is unclear. Spreading infections and systemic involvement are handled differently (see the antibiotic records). Do not key antibiotic choice or dose. High risk.",
+  "quote_fixes": [],
+  "id": "EN-59",
+  "status": "verified",
+  "risk": "high"
+ },
+ {
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Source lines 91-96: 'Studies have shown that adjunctive antibiotics are not effective in preventing or ameliorating signs and symptoms in cases with irreversible pulpitis, symptomatic apical periodontitis, or localized acute apical abscess, when adequate local debridement, medication and incision for drainage, if indicated, have been achieved.' Claim omits 'in preventing or ameliorating signs and symptoms' but is otherwise faithful."
+  ],
+  "claim": "AAE says studies show adjunctive antibiotics are not effective in preventing or easing signs and symptoms of irreversible pulpitis, symptomatic apical periodontitis or a localized acute apical abscess once adequate local debridement, medication and drainage (if indicated) have been achieved.",
+  "conditions": "Read in the AAE guidance (2017, about nine years old). Applies only after adequate local treatment, to these three localized diagnoses. It does not cover spreading infection, systemic involvement, immunocompromise or cases where local treatment cannot be done (see EN-61). Do not key a prescribing decision from this record. High risk.",
+  "quote_fixes": [],
+  "id": "EN-60",
+  "status": "verified",
+  "risk": "high"
+ },
+ {
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Source lines 177-180: 'antibiotics should only be used as adjuvant therapies in cases with evidence of systemic involvement (fever, malaise, cellulitis and/or lymphadenopathies) following adequate endodontic disinfection and abscess drainage if swelling is present.' Claim matches. The same passage (lines 181-184) says immunocompromised patients or those with predisposing conditions such as previous endocarditis should be medicated prophylactically, and lines 107-111 call antibiotics with local treatment the standard of care for spreading infections; the claim omits these."
+  ],
+  "claim": "AAE says antibiotics should only be used as adjuncts in cases with evidence of systemic involvement (fever, malaise, cellulitis or lymphadenopathy), after adequate endodontic disinfection and drainage of swelling if present. Spreading infections and immunocompromised patients or those with predisposing conditions are handled separately.",
+  "conditions": "Read in the AAE guidance (2017, about nine years old). The guidance separately says immunocompromised patients or those with predisposing conditions (for example previous endocarditis) should be medicated prophylactically, and that antibiotics with local treatment are the standard of care for spreading infection: do not key 'only with systemic involvement' without these. Do not key a drug, dose or duration. High risk.",
+  "quote_fixes": [],
+  "id": "EN-61",
+  "status": "verified",
+  "risk": "high"
+ },
+ {
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Table (aae-antibiotics-2017 lines 397-408, layout confirmed in sequence): signs 'Trismus, dyspnea and dysphagia' correspond to 'Spread to poorly vascularized fascial spaces such as submandibular, sublingual, masseteric, parapharyngeal and retropharyngeal spaces', managed by 'Hospitalization, culture and sensitivity, together with IV antibiotics'. Claim says 'or' (source says 'and'), and 'urgent escalation for airway and medical assessment' is not in the source; airway is never mentioned."
+  ],
+  "claim": "AAE's table pairs trismus, dyspnea and dysphagia with possible spread of infection to poorly vascularized fascial spaces (submandibular, sublingual, masseteric, parapharyngeal, retropharyngeal) and lists hospitalization, culture and sensitivity, and IV antibiotics as management.",
+  "conditions": "Read in the AAE guidance (2017, about nine years old), from a table of signs, possible conditions and management strategies. The table lists the three signs together; do not key that any single sign alone means deep space spread, and do not key 'airway' wording, which the source does not use. Emergency recognition: high risk.",
+  "quote_fixes": [],
+  "id": "EN-62",
+  "status": "verified",
+  "risk": "high"
+ },
+ {
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Source lines 97-100: 'When using adjunctive antibiotics in addition to adequate debridement and surgical drainage, such as in cases with spreading infections, the practitioner should use the shortest effective course of antibiotics, minimize the use of broadspectrum antibiotics and monitor the patient closely.' Claim matches; 'advises' is fair for 'should'."
+  ],
+  "claim": null,
+  "conditions": "Read in the AAE guidance (2017, about nine years old). The guidance gives no course length or drug here (it lists penicillin VK and amoxicillin as first line elsewhere, penicillin-allergic alternatives later): do not key length, drug or dose from this record. High risk (prescribing).",
+  "quote_fixes": [],
+  "id": "EN-63",
+  "status": "verified",
+  "risk": "high"
+ },
+ {
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "The cited paper (endo-working-length-2016 lines 28-31) quotes the glossary definition exactly; it is a 2010 clinical study on extracted teeth, not a review. The AAE glossary (line 2032-2033) gives the same definition directly.",
+   "'Usually near the apical constriction': endo-imaging-2025 line 41 says working length is measured from the coronal reference point to the apical constriction with an electronic apex locator, but the AAE Treatment Standards summary (lines on canal preparation, standard 1) says the ideal termination was 'established empirically' at 0.5 to 1.0 mm from the anatomical apex. The 2010 study places the minor diameter (apical constriction) 0.5 to 1.0 mm from the external foramen (lines 40-42). The claim is acceptable only as a general statement; add the 0.5 to 1.0 mm figure as sourced."
+  ],
+  "claim": "Working length is the distance from a coronal reference point to the point where canal preparation and obturation should end. It is usually set at or near the apical constriction, about 0.5 to 1.0 mm from the anatomical apex, and an electronic apex locator is used with verifying radiographs.",
+  "conditions": "The definition is the AAE glossary's, repeated in a 2010 study on extracted teeth (a small laboratory-type study, not a guideline; its own findings are not needed here). The 0.5 to 1.0 mm figure is from the AAE Treatment Standards executive summary (2019), which says it was established empirically, and the apical constriction is not found reliably on a radiograph (2010 study; imaging review 2025). The apical constriction is not the radiographic apex; with open apices or resorption it may be lost, so a radiograph is used. Do not key a single millimeter distance as exact.",
+  "quote_fixes": [],
+  "id": "EN-72",
+  "status": "verified",
+  "risk": "medium",
+  "add_cites": [
+   {
+    "src": "endo-imaging-2025",
+    "loc": "Working length",
+    "quote": "The working length is determined by measuring the distance from the coronal reference point to the apical constriction using an electronic apex locator (EAL)."
+   },
+   {
+    "src": "aae-treatment-standards-summary-2019",
+    "loc": "Standards in Canal Preparation",
+    "quote": "has been established empirically to be 0.5 to 1.0mm from the anatomical apex"
+   }
+  ]
+ },
+ {
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Summary (aae-treatment-standards-summary-2019, Retreatment standard 2) says 'Incomplete treatment, missed canals, poor obturation, and coronal leakage are common causes of root canal failure that can be corrected with retreatment procedures.' It does not say a missed canal 'may retain pulp tissue or infection'; that mechanism is not in the summary."
+  ],
+  "claim": "AAE lists missed canals, with incomplete treatment, poor obturation and coronal leakage, among the common causes of root canal failure that can be corrected with retreatment.",
+  "conditions": "Only the AAE Treatment Standards executive summary (2019) was read, not the full Treatment Standards. Do not key why a missed canal causes failure (retained tissue or infection) or how common it is from this record.",
+  "quote_fixes": [],
+  "id": "EN-86",
+  "status": "verified",
+  "risk": "medium"
+ },
+ {
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Summary, Retreatment standard 3: 'Procedural errors that are not correctable with a non-surgical retreatment approach such as perforation, apical transportation, ledging, loss of length, or removal of separated instruments, are best treated surgically by an endodontic specialist.' Standard 5: for complex retreats, referral to a specialist is preferred over extraction. The summary does not say these errors 'compromise cleaning and sealing', and it does not say all of them are referral reasons, only those uncorrectable by nonsurgical retreatment."
+  ],
+  "claim": "AAE says procedural errors that nonsurgical retreatment cannot correct, such as perforation, apical transportation, ledging, loss of length or removal of separated instruments, are best treated surgically by an endodontic specialist; for complex retreatment, referral is preferred over extraction.",
+  "conditions": "Only the AAE Treatment Standards executive summary (2019) was read, not the full Treatment Standards. Do not key that every ledge or transportation needs referral, or how these errors affect cleaning and sealing. The canal-preparation standard only says to avoid such mishaps.",
+  "quote_fixes": [],
+  "id": "EN-87",
+  "status": "verified",
+  "risk": "medium"
+ },
+ {
+  "quotes": "problem",
+  "supported": "no",
+  "problems": [
+   "Cited quote 'remaining necrotic tissues, and microbes' (Retreatment standard 4) is about the complexity of removing restorative and obturation materials, not separated instruments.",
+   "Nothing in the summary says a separated instrument does not make a tooth hopeless, or lists infection, anatomy, fragment location or bypass risk. The only separated-instrument text is in standard 3: 'removal of separated instruments' is one of the errors that, if not correctable nonsurgically, are 'best treated surgically by an endodontic specialist'."
+  ],
+  "claim": "AAE lists removal of separated instruments among procedural errors that, when nonsurgical retreatment cannot correct them, are best treated surgically by an endodontic specialist; the summary does not call such a tooth hopeless.",
+  "conditions": "Only the AAE Treatment Standards executive summary (2019) was read, not the full Treatment Standards. The original claim (management factors: infection, anatomy, fragment location, bypass or removal risk, prognosis) is not supported by anything read: do not key those factors or any 'not hopeless' rule. Key only the specialist-surgery statement.",
+  "quote_fixes": [
+   {
+    "cite": 0,
+    "quote": "loss of length, or removal of separated instruments, are best treated surgically by an endodontic specialist"
+   }
+  ],
+  "id": "EN-88",
+  "status": "partial",
+  "risk": "medium"
+ },
+ {
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "The cited line (aae-competency-2017 line 868) only says the dentist should 'Evaluate post-treatment healing and recognize situations where referral for possible treatment revision and/or surgery is indicated'.",
+   "The claim's list (sinus tract, percussion/palpation, function, restoration integrity, serial healing) is not in the white paper. Lines 806-812 list what is assessed one year and beyond: clinical signs and symptoms, test results and clinical findings, radiographic evidence of pathosis and of osseous regeneration, procedural errors and coronal leakage. Line 727-731: outcome assessed by clinical and radiographic measures. 'An asymptomatic tooth can still require radiographic review' is not stated; the imaging review (endo-imaging-2025 line 50) cites ESE guidelines for an intraoral radiograph annually until complete healing, up to four years where lesions persist (a European guideline)."
+  ],
+  "claim": "After root canal treatment the dentist assesses healing with clinical measures (signs and symptoms, test results, clinical findings) and radiographic measures (evidence of pathosis, bone regeneration, procedural errors, coronal leakage), and recognizes when referral for retreatment or surgery is indicated. European guidelines, as summarized in a 2025 review, call for an intraoral radiograph each year until periapical healing is complete, or up to four years where lesions persist.",
+  "conditions": "The white paper (2017) lists competencies and what the dentist must understand, not a follow-up protocol. The yearly radiograph schedule is a European (ESE) recommendation reported in a 2025 review: US practice may differ, so do not key the schedule. Do not key sinus tract, percussion, palpation or function as the AAE's required follow-up items.",
+  "quote_fixes": [],
+  "id": "EN-90",
+  "status": "verified",
+  "risk": "medium",
+  "add_cites": [
+   {
+    "src": "aae-competency-2017",
+    "loc": "Outcome assessment",
+    "quote": "radiographic evidence of pathosis; radiographic evidence of osseous regeneration"
+   },
+   {
+    "src": "endo-imaging-2025",
+    "loc": "Follow-up imaging",
+    "quote": "The ESE guidelines 25 recommend that an IOPA is taken annually until complete healing of the periapical tissues, or up to four years where persistent lesions are considered to be associated with post-treatment disease"
+   }
+  ]
+ },
+ {
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Summary, Retreatment standard 1: 'Persistent disease following root canal treatment does not necessitate tooth extraction. Clinical assessment and enhanced imaging may reveal the etiology of failure.' Standards 2, 3 and 5 support nonsurgical retreatment, surgery by a specialist and referral preferred over extraction for complex retreats. 'Based on prognosis and patient preference' is not in the summary; it is in the competency white paper (lines 874-875, treatment options list lines 817-822)."
+  ],
+  "claim": "Persistent disease after root canal treatment does not necessitate extraction. Find the cause through clinical assessment and imaging; nonsurgical retreatment, surgery or referral to an endodontic specialist (preferred over extraction for complex retreatment) are options, with extraction among them, chosen with the patient's preferences and the prognosis in mind.",
+  "conditions": "The retreatment standards come from the AAE Treatment Standards executive summary (2019); the full Treatment Standards were not read. The list of options and the patient-preference point come from the AAE competency white paper (2017). Do not key decision rules for extraction versus retreatment.",
+  "quote_fixes": [],
+  "id": "EN-91",
+  "status": "verified",
+  "risk": "medium",
+  "add_cites": [
+   {
+    "src": "aae-competency-2017",
+    "loc": "Outcome assessment",
+    "quote": "hemi-section and root amputation, intentional replantation, extraction, and no treatment"
+   },
+   {
+    "src": "aae-competency-2017",
+    "loc": "Measuring Competence",
+    "quote": "Determine patient preferences for treatment options"
+   }
+  ]
+ }
+]

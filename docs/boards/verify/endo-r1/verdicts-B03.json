@@ -1,0 +1,182 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option B gives 30 minutes as its cutoff, but its why line answers with the 60-minute dry-time line and never addresses the 30. B is also a weak distractor: it is the only option that does not replant, and the stem's own facts (milk within 5 minutes) knock it out at once.",
+        "suggestion": "Either make B read 'since more than 60 minutes have passed since the injury' so the why line answers it directly, or add to B's why line that 30 minutes is not the line at all and that time in milk does not count as dry time."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The box says the socket holds a clot, but neither the explanation nor A's why line says what to do with it. IADT 2020 for a closed-apex tooth with under 60 minutes dry time also includes local anesthesia, irrigating the socket with saline to remove the coagulum, replanting with slight digital pressure and checking the position on a radiograph. Option A also puts the rinse before 'hold it by the crown', which reads out of order.",
+        "suggestion": "Reword A as 'Hold it by the crown, rinse the root gently with saline, and replant it', and add one clause to the explanation: under local anesthesia, irrigate the clot from the socket, replant with gentle pressure, and confirm the position radiographically."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Case-set leak: the stem 'Tooth 8 is replanted' confirms that replantation was right in R01, which rules out R01's option B for anyone who can go back. It also states the standard of care that R01 is testing.",
+        "suggestion": "Accept this if the case-set player does not allow going back. Otherwise reword the stem as 'After tooth 8 is back in its socket, how should it be stabilized?', or put R01 last in the set."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "IADT 2020 says 'a more rigid splint' for an avulsion with an alveolar or jaw fracture. A's why line says plainly that 'a rigid splint' is right for that case, which overstates a rigidity that current guidance generally discourages.",
+        "suggestion": "In A's why line and the explanation, write 'a more rigid splint, for about 4 weeks, is kept for an avulsion with an alveolar or jaw fracture'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem never says tooth 8 was replanted. That fact comes only from R02's stem, and C's why line relies on it ('has been replanted'). Shown alone with the box, as on a bank card, the item does not state the premise behind C's rationale.",
+        "suggestion": "Make the stem 'Tooth 8 was replanted and splinted. When should its root canal treatment begin?'"
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Options A (wait for a radiolucency) and D (wait for signs of necrosis) are the same 'wait and see' strategy, and a radiolucency is one sign of necrosis. A student can drop both as a pair without knowing the 2-week rule.",
+        "suggestion": "Replace A with a different timing, for example 'At the time of replantation, by extraoral root canal treatment through the apex', or 'After the splint has been off for 3 months'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is high for recalling one guideline timing once the closed apex is noticed, and FK7 (microbiology) is a stretch for a question about treatment timing.",
+        "suggestion": "Use cognitive level 2 and FK6, or keep FK7 only if the explanation adds the reason: an infected necrotic pulp drives inflammatory resorption."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's why line defines irreversible pulpitis as 'a vital pulp with lingering pain', which describes only symptomatic irreversible pulpitis. R06, the next case set, offers 'Asymptomatic irreversible pulpitis', so the two items teach slightly different definitions.",
+        "suggestion": "Reword A's why line: 'Irreversible pulpitis is an inflamed but vital pulp that still responds to testing (with lingering pain when symptomatic); a tooth that does not respond at all does not fit it.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box does not give tooth 9's pulp test result at the first visit, so the student cannot tell whether this is a first negative or a response that has been lost. C's why line says 'one negative test', which assumes there was no earlier test. Option B's 'temporary' also predicts an outcome that is not yet known.",
+        "suggestion": "Add to the box 'Tooth 9: no response to cold or EPT' at the first visit, or write 'no response, as at the first visit' in the stem. Consider making B 'An inconclusive result, often temporary after trauma; retest at each follow-up'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Absolute wording appears only in the distractor D ('no further testing is needed'), and B is the only cautious, middle-ground option, while A and C both start treatment.",
+        "suggestion": "Soften D, for example 'A normal pulp response for 2 weeks after trauma', so that it does not eliminate itself on its wording."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem asks for a 'set of findings', and the teaching point (memory cue and explanation) is 'two or more signs'. Only D is actually a set of two abnormal findings: A, B and C each give one finding or none. A test-wise student picks the only option that has two positive signs, one of them radiographic, without knowing which signs mean necrosis.",
+        "suggestion": "Make every option a pair, with one plausible-but-wrong pair. For example: A 'No response to cold or EPT and pulp canal obliteration on the radiograph'; B 'Slight mobility unchanged since the injury and no response to cold'; C 'A brief response to cold that fades and a normal PDL space'; D 'Gray discoloration and a new apical radiolucency'. Then explain why canal obliteration and an unchanged lack of response are not necrosis."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue 'Trauma necrosis takes two or more signs' states as a rule what the source calls 'common practice' (EN-118). The explanation also skips transient apical breakdown, in which discoloration and an apical radiolucency after a luxation injury can resolve.",
+        "suggestion": "Write the cue as 'Trauma necrosis: look for two or more signs...', and add one line saying that discoloration and a radiolucency together, at 3 months and persisting, outweigh a transient change."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Which pulpal diagnosis is recorded' reads as if asking what is already in the chart. Option D (asymptomatic irreversible pulpitis) is a very weak distractor for a root-filled tooth.",
+        "suggestion": "Use 'Which pulpal diagnosis should be recorded for tooth 3?' Consider replacing D with 'Normal pulp' (a plausible pick for someone who confuses pulpal and apical categories)."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D (condensing osteitis) is a radiopacity and is eliminated at once by 'radiolucency' in the box. 'Normal apical tissues' would be a stronger fourth option: a student might pick it thinking a long-standing radiolucency is a healed scar.",
+        "suggestion": "Replace D with 'Normal apical tissues', and give a why line saying that a persistent periapical radiolucency at a root-filled tooth is apical periodontitis, not normal tissue."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The box reports a small-field CBCT but gives only its fracture finding. Detecting an untreated MB2 is the main reason to take a CBCT of a failed maxillary molar, so the missing canal finding leaves the student unsure: if the scan had shown an unfilled MB2 canal it would say so, and if it showed none, the key is undercut. The 'most likely' reasoning rests on facts the box leaves out.",
+        "suggestion": "Either state the CBCT canal finding (for example 'CBCT: an unfilled canal space palatal to the filled mesiobuccal canal; no sign of a root fracture'), which makes the item a reading-and-reasoning item at level 3, or drop the CBCT and rule out fracture with the probing alone, accepting a less certain key."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option A (an extra canal in the distobuccal root) eliminates itself: the stem puts the lesion at the mesiobuccal root. 'Mesiobuccal' from the stem also appears only in B and D, which leaves the real choice between those two.",
+        "suggestion": "Replace A with a plausible cause for the same root, for example 'A periapical true cyst that cannot heal after canal treatment' or 'Persistent biofilm in the filled mesiobuccal canal from inadequate irrigation'. Check that the box (one canal filled in the mesiobuccal root) still makes B the better answer."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "B's why line gives a mechanism ('a canal left untreated keeps the infection going'), but EN-86 says not to key the mechanism from that record. The explanation also says a vertical root fracture 'often' shows a deep pocket or J-shaped radiolucency, where EN-46 says only 'may'.",
+        "suggestion": "Cite EN-95 (persistent intracanal biofilm) for the mechanism, and change 'often shows' to 'may show' in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why lines for C and D rest only on authority ('The ESE does not suggest...') and give no clinical reason. EN-113 also notes that intentional replantation 'could be considered as a clinical option', so D's why line gives only half of that record. For a US board item, an AAE-based or clinical reason would serve better.",
+        "suggestion": "D: 'Intentional replantation is kept for when nonsurgical retreatment and apical surgery are impractical; extraction risks root fracture and resorption.' C: 'Root resection removes a root that can still be saved by finding and treating the missed canal.'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The lead-in 'what most affects whether the lesion will heal' does not match the question asked ('Which factor is associated with a less favorable outcome?'). Option B is also a general principle ('a larger lesion'), while A, C and D are this patient's own attributes, and his lesion is only 4 mm, so 'larger' has no reference point.",
+        "suggestion": "Change the stem to 'He asks what could make healing less likely. Which factor is associated with a less favorable outcome of treatment?' and make B 'A larger periapical lesion before treatment' (or give each option the same general form)."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The box lists type 2 diabetes, which some outcome studies link with poorer periapical healing. The explanation says only that age and sex do not matter, so a student may wonder whether diabetes counts.",
+        "suggestion": "Add one clause to the explanation: diabetes has been linked with less periapical healing in some studies, though his is well controlled. Do not add it as an option."
+      }
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Option B ('Prescribing a controlled substance while holding a DEA registration') is not a plausible distractor: it is self-evidently permitted, since holding the registration is the very thing that allows prescribing. Any student can strike it without knowing DEA refill rules, which turns the item into a three-option question that tests only C versus D (and A).",
+        "suggestion": "Replace B with a parallel refill/quantity rule that is permitted but sounds restricted, e.g. 'Refilling a Schedule IV prescription for the fifth time within six months of issue' (supported by RM-19), and update its why line."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option D is correct as permitted only if fewer than five refills have already been used; 'authorized' covers this loosely but a careful reader may wonder whether the authorized refills remain.",
+        "suggestion": "Word D as 'Filling the second authorized refill of a Schedule III prescription four months after issue'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Options C and D are the only two that begin 'Refilling', which draws attention to the refill contrast and narrows the field to those two.",
+        "suggestion": "With B replaced by a refill-based option (above), three options share the refill framing and the cue disappears."
+      }
+    ]
+  }
+]

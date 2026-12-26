@@ -1,0 +1,1460 @@
+{
+ "unit": "oper",
+ "items_total": 84,
+ "case_items": 34,
+ "plan": {
+  "cog": {
+   "1": 8,
+   "2": 52,
+   "3": 24
+  },
+  "negatives": {
+   "count": 9,
+   "concepts": [
+    "saliva-functions",
+    "explorer-use",
+    "cpp-acp-not-first-line",
+    "minimal-intervention-prep",
+    "mercury-hygiene",
+    "bpa-resins",
+    "gic-weakness",
+    "luting-cement-bond",
+    "brittle-tensile"
+   ]
+  },
+  "notes": [
+   "Level 3 is 24 of 84 (29%) and level 1 is 8 of 84 (10%), so the unit stays at or above 20% level 3 if up to 7 level-3 items are dropped (17 of 84 is 20%). A concept's siblings count all its items, case uses included; its cog is for its standalone items (for a concept used only in cases, the cog most of its case rows carry), a case row's cog for that item. Level 3 sits in 16 case items and 8 standalones (radiograph-accuracy-early-caries, fluoride-toxicity, when-to-restore x2, liners-deep-caries, radiant-exposure, art-and-itr, white-spot-resin-infiltration); level 1 is saliva-functions, explorer-use, professional-fluoride-products, black-classification, gamma2-high-copper, composite-composition x2, gic-setting-and-bond. Level 2: 52.",
+   "Negatives (fmt except or least, in capitals): 9 of 84 (11%), all standalones, each on a concept with one standalone item and no case use: saliva-functions (except), explorer-use (except), cpp-acp-not-first-line (least), minimal-intervention-prep (except), mercury-hygiene (except), bpa-resins (except), gic-weakness (except), luting-cement-bond (except), brittle-tensile (least). None in any case item. Keys: saliva-functions keys something saliva does not do (it never 'supplies fluoride ions from the gland as its main defense'; carrying topical fluoride is a true function, CAR-6); explorer-use keys forcibly probing fissures with a sharp explorer (CDX-2); cpp-acp-not-first-line keys 10% CPP-ACP paste as LEAST recommended when fluoride, sealants or resin infiltration are accessible (NRT-6, a conditional recommendation against); minimal-intervention-prep keys extension for prevention (PRP-2); mercury-hygiene keys heat-sterilizing instruments with amalgam still on them (AMG-11); bpa-resins keys 'avoid sealants in children because of BPA' (CMP-15's condition: never key avoidance); gic-weakness keys high wear resistance or high flexural strength as the EXCEPTION among GIC advantages (GIC-6); luting-cement-bond keys zinc phosphate as the cement that does not bond chemically (IND-10, IND-11); brittle-tensile keys tensile (or shear) loading as what feldspathic porcelain and amalgam resist LEAST (MAT-2, AMG-5). Never 'Which statement is false'.",
+   "Calculation and number items (fixed:true, options ascending): fluoride-toxicity (NRT-15: probably toxic dose 5 mg F/kg; the stem gives the child's weight and the product's fluoride content, and the key is the management tier for the dose, e.g. milk and observation below 5 mg/kg; no lethal-dose number keyed), radiant-exposure (CMP-8: irradiance x time, e.g. 1,000 mW/cm2 for 20 s = 20 J/cm2; never key reciprocity as always true), c-oper-0003 item 1 (about 3.5% hydrogen peroxide from 10% carbamide peroxide, worded 'about'), c-oper-0005 item 5 (about 2 mm), c-oper-0007 item 3 (3 months). The standalone toxicity case must not reuse NRT-15's 10 kg worked example.",
+   "Partial records cited, and how: RST-7 (c-oper-0005 item 3 only, with RST-2): key only that the margins and peripheral dentin are made hard and sound (the peripheral seal); never key the pulpal-wall end point for deep lesions (soft dentin), which is the record's unsupported point. IND-15 (a supporting ref of luting-cement-bond only): no item keys the 25 micrometer film thickness; if a why-line uses it, it names ADA and gives the figure as ADA's maximum, never as a 'type 1' or ISO 9917 rule. Partial records not cited, with their limits for any writer who uses them as a why-line ref: CDX-5 (never the CCS category names or radiographic depth descriptors), PRP-8 (never an isthmus ratio for capping cusps), EST-7 (never FDA's classification of whiteners), AMG-6 (never creep as the cause of marginal breakdown), GIC-3 (never the conditioner's concentration), GIC-11 (GIC sealants for high-risk patients only as a review's view; sealant guidance is NRT-8, NRT-9).",
+   "Key nothing past these verified records' conditions: CAR-2 (key 'a shift in the community', not 'S. mutans infection'), CAR-3 (no root-caries organism), CAR-4 (enamel about 5.5; root 'higher, about 6.2-6.7', no single value), CAR-5 (no minutes), CAR-7 ('both' amount and frequency; >3 a day is AAPD's), CAR-10 and CAR-11 (name ADA or AAPD; their age bands differ: ADA 0-6 and over 6, AAPD 0-5 and 6 and older), CAR-12 (AAPD pediatric pathways only), CAR-14 ('about an hour', no minutes), CDX-4 (enamel lesions only; name Cochrane), CDX-6 (color alone never decides activity), NRT-2 (strong for primary, conditional for permanent teeth: the standalone on permanent teeth must not say 'strong'), NRT-4 (the listed order is the panel's priority), NRT-5 (SDF annual for roots, biannual for coronal), NRT-7 (5% NaF = 2.26% F is our arithmetic; key 2.26% fluoride or 22,600 ppm), NRT-9 (retention loss is not caries), NRT-10 (check FDA before keying 'off-label'), NRT-12 (ulcers never an absolute contraindication), NRT-15 (no lethal number without its source), RST-2 (ADA's definitions, ADA named), RST-5 and RST-6 (conditional; name ADA 2023), RST-10 (no guideline recommendation on repair), PRP-1 (Class I only as pits and fissures of posterior occlusal and anterior lingual surfaces), PRP-6 (1 mm only, 'generally considered'), PRP-7 (never 'a calcium hydroxide liner is required'), ISO-1 ('low-certainty evidence of better 6-month survival' of NCCL composites, never 'proven'), ISO-5 (one trial in children; never 'rubber dam is unnecessary'), EST-1 ('about', never exact), EST-4 (pretreatment unproven), EST-6 (no number for vital bleaching; 1-3 weeks only for nonvital), EST-8 (resorption risk with 30-35% HP, no incidence), AMG-1 and AMG-2 (ranges, not one percentage), AMG-3 (no eta phase), AMG-8 (a recommendation, not a ban, except metal allergy), AMG-10 (name the agency; EPA's figure is a methylmercury value), AMG-12 (never 'amalgam is banned in the US'; the 2034 phase-out is a 2025 amendment), AMG-13 (EU law), CMP-2 (about 470 nm, blue), CMP-3 (only the microfill 40-50 nm boundary), CMP-5 (key only <1-6%), CMP-6 (no classic numeric C-factors beyond Class I's five bonded surfaces), CMP-7 (2 mm; the stress benefit of layering is debated), CMP-14 and CMP-15 (name ADA or Fleisch/Pediatrics; 'small and transient'), ADH-9 (never moist bonding as clinically superior), ADH-11 (chlorhexidine lab support only), ADH-14 (never 'self-etch prevents postoperative sensitivity'), GIC-4 (recharge not a lifelong reservoir), GIC-6 and GIC-7 (no numbers or durations), IND-2 (the ranking, not MPa), IND-5 (no thickness unless source and material are named), MAT-6 (no clinical symptoms keyed), MAT-9 (prefer the female > male direction, source named), MAT-10 (no glove minutes), EN-52, EN-54, EN-57 (c-oper-0005 item 4 keys the definition of a direct pulp cap for a mechanical exposure, never case-selection rules, materials compared or success rates).",
+   "Name the body in the stem as the records' stem_names say: ADA for CAR-10, NRT-1 to NRT-8, RST-1 to RST-6, EST-1, EST-3, EST-4, CMP-2, CMP-11, CMP-14, CMP-15, AMG-14, IND-15; AAPD for CAR-11, CAR-12, NRT-10 to NRT-14 (and CAR-7, CAR-8 where AAPD's numbers are used); ADA and AAPD for NRT-8, NRT-9; FDA for AMG-8, AMG-9, MAT-8, MAT-9; Cochrane for CDX-4, CDX-7, CDX-10, ISO-1, AMG-16, GIC-12; Minamata Convention for AMG-12; European Union for AMG-13; EPA or ATSDR with any AMG-10 figure; Pediatrics (Fleisch 2010) for CMP-14's saliva-BPA timing. 'ADA' means the American Dental Association. ICDAS codes come from pubh IDX-10 and are described in words in boxes.",
+   "Siblings: caries-risk-and-recall: c-oper-0001 item 1 (ADA over-6 form, high), c-oper-0007 item 3 (AAPD recall, 3 months), and a standalone on the ADA 0-6 form (a bedtime sippy cup with juice, or WIC eligibility, makes high risk). lesion-activity: the case picks the active root lesion; the standalone an inactive, shiny, hard enamel lesion that needs no treatment except for esthetics. sdf-arrest-cavitated: the case keys the interval for primary teeth; the standalone an adult's advanced cavitated lesion (conditional for permanent teeth) against 5% NaF varnish weekly for 3 weeks. nonrestorative-by-surface: root (c-oper-0001), occlusal and approximal (c-oper-0007). sealant-materials: one 'no sealant type shown superior', one a partially erupted molar that can't be kept dry (glass ionomer). direct-material-choice-permanent: root caries (c-oper-0001), anterior Class III and a Class V without isolation (c-oper-0006). repair-vs-replace: the case's localized ditch; the standalone why replacement harms (sound tissue removed, the restoration death spiral). selective-removal: the case's permanent molar; the standalone a primary molar where sealing under a preformed crown without removal (Hall) is an ADA 2023 option. when-to-restore: one a cavitated, non-cleansable lesion (restore), one a cleansable, inactive cavitated lesion (no restoration needed). fda-amalgam-2020: a nursing mother (c-oper-0006), intact amalgam (c-oper-0004) and a standalone naming the group (children under 6). isolation-evidence-and-contamination: one on what the Cochrane review found, one on saliva contamination lowering bond strength. incremental-curing: 2 mm in c-oper-0005; the standalone bulk-fill's 4-5 mm. c-factor-shrinkage: one names the highest C-factor (a Class I filled in one increment), one how to lower stress (incremental placement). composite-composition: TEGDMA as the diluent; camphorquinone absorbs blue light near 470 nm. adhesive-strategies: one the three-step etch-and-rinse sequence and its track record, one universal adhesives' modes (and lower enamel bonds in self-etch mode). ceramic-surface-treatment: glass ceramic and zirconia in c-oper-0008. vital-whitening: c-oper-0003 items 1 to 3. restoration-failure-causes: c-oper-0004 items 1 and 3. white-spot-resin-infiltration: the case; the standalone microabrasion's limits (superficial only, less masking). The 13 hy concepts are the ones the drill should repeat; the three case-only clusters (sdf-selection-and-follow-up, vital-whitening, restoration-failure-causes) carry hy null.",
+   "Lessons from earlier units: no key that is the one cautious option among confident ones (liners-deep-caries's options are four concrete steps, and the key 'no liner; bond directly' must sit beside other concrete steps, not 'it depends'); no second defensible answer (each case outline says which top-tier option is left out: RMGI in c-oper-0006 item 1, conventional GIC in item 3, resin infiltration and sealants in c-oper-0007 item 2, restored surfaces in c-oper-0004 item 3); no hedge only in the key; no box or stem that names a later item's key or an earlier item's key; INBDE format only.",
+   "Overlaps: endo owns pulpal diagnosis and pulp-capping materials (EN-52 to EN-57); c-oper-0005 asks only the definition of a direct pulp cap after a mechanical exposure. peds owns caries-risk assessment of young children and behavior; oper uses the ADA and AAPD forms and SDF as caries management. pubh owns fluoride at the population level and the sealant program figures (CPG-2, CPG-3, FLU-5, FLU-9, FLU-19); oper cites FLU-19 only for the professional product. infect owns latex (LX-1 to LX-3), aerosol work practices (AR-2) and amalgam waste and separators (WA-1 to WA-10): oper's latex item asks the isolation choice, and no oper item asks the EPA rule. pros owns crown design, impressions and casting alloys; oper's indirect items ask ceramic and cement choice and surface treatment.",
+   "Not covered by an item (in the notes only; a writer may cite them as supporting refs for a distractor's why-line within their conditions): CAR-8, CAR-13, CDX-5, CDX-7, CDX-8, CDX-10, CDX-11, RST-1, RST-6, PRP-4, PRP-8, ISO-3, EST-7, AMG-1, AMG-2, AMG-4, AMG-6, AMG-15, AMG-16, GIC-3, GIC-8, GIC-9, GIC-11, GIC-13, CMP-11, CMP-12, ADH-1, ADH-4, ADH-8, ADH-9, ADH-10, ADH-11, ADH-14, IND-6, IND-7, IND-14, MAT-1, MAT-3, MAT-4, MAT-7, MAT-8. Cross-unit records offered by the brief and not cited: pubh FLU-5, FLU-9, CPG-2, CPG-3, IDX-10; infect LX-2, AR-2, WA-1 to WA-10; endo EN-53, EN-55, EN-56.",
+   "Fact gaps (INBDE topics no record covers, so no item asks them): classic amalgam preparation form (outline, resistance and retention form, 90-degree cavosurface, minimum thickness, pins and slots); the isthmus rule for capping cusps; matrix bands, wedges and contacts; finishing and polishing; dentin hypersensitivity treatment; the ADA Caries Classification System's categories; how far radiographs underestimate lesion depth; creep and marginal ditching; the eta phase; liner and base thresholds other than 1 mm of remaining dentin; textbook C-factor values; the exact percentage of hydrogen peroxide in carbamide peroxide; amalgam tattoo; cast gold inlays and onlays; xylitol dosing (CAR-8: retired AAPD policy).",
+   "Part B writes ids b-oper-0101 on; cases c-oper-0001 on.",
+   "For part B (the session lead, 2026-12-12): c-oper-0006 is a pregnant patient, and CMP-15 carries Fleisch 2010 advising that resin materials be minimized during pregnancy whenever possible, next to FDA 2020 (AMG-8) encouraging non-amalgam materials in pregnancy. Item 1 must not key composite as if the pregnancy settled it: either put RMGI or a glass ionomer among the options and key on the ADA 2023 ranking with the pregnancy stated as FDA advice only, or drop the pregnancy from the box. Part B took the second way (2026-12-12): she is now nursing a 4-month-old, a group FDA 2020 names (AMG-8), and the pregnancy is out of the box."
+  ]
+ },
+ "sections": [
+  {
+   "sec": "oper-caries",
+   "standalone": 4,
+   "in_cases": 3,
+   "fk": [
+    "FK7",
+    "FK2"
+   ],
+   "cc": [
+    "CC21"
+   ]
+  },
+  {
+   "sec": "oper-detection",
+   "standalone": 3,
+   "in_cases": 1,
+   "fk": [
+    "FK2",
+    "FK3"
+   ],
+   "cc": [
+    "CC21"
+   ]
+  },
+  {
+   "sec": "oper-prevention",
+   "standalone": 6,
+   "in_cases": 7,
+   "fk": [
+    "FK2",
+    "FK7"
+   ],
+   "cc": [
+    "CC52",
+    "CC21"
+   ]
+  },
+  {
+   "sec": "oper-restore",
+   "standalone": 4,
+   "in_cases": 8,
+   "fk": [
+    "FK3",
+    "FK7"
+   ],
+   "cc": [
+    "CC21",
+    "CC30"
+   ]
+  },
+  {
+   "sec": "oper-prep",
+   "standalone": 3,
+   "in_cases": 2,
+   "fk": [
+    "FK3"
+   ],
+   "cc": [
+    "CC30"
+   ]
+  },
+  {
+   "sec": "oper-isolation",
+   "standalone": 3,
+   "in_cases": 0,
+   "fk": [
+    "FK3"
+   ],
+   "cc": [
+    "CC30"
+   ]
+  },
+  {
+   "sec": "oper-amalgam",
+   "standalone": 4,
+   "in_cases": 2,
+   "fk": [
+    "FK3"
+   ],
+   "cc": [
+    "CC30"
+   ]
+  },
+  {
+   "sec": "oper-composite",
+   "standalone": 10,
+   "in_cases": 2,
+   "fk": [
+    "FK3",
+    "FK2"
+   ],
+   "cc": [
+    "CC30"
+   ]
+  },
+  {
+   "sec": "oper-glass-ionomer",
+   "standalone": 5,
+   "in_cases": 0,
+   "fk": [
+    "FK3"
+   ],
+   "cc": [
+    "CC30"
+   ]
+  },
+  {
+   "sec": "oper-indirect",
+   "standalone": 2,
+   "in_cases": 4,
+   "fk": [
+    "FK3"
+   ],
+   "cc": [
+    "CC30",
+    "CC38"
+   ]
+  },
+  {
+   "sec": "oper-materials",
+   "standalone": 3,
+   "in_cases": 0,
+   "fk": [
+    "FK3",
+    "FK2"
+   ],
+   "cc": [
+    "CC30"
+   ]
+  },
+  {
+   "sec": "oper-esthetics",
+   "standalone": 3,
+   "in_cases": 5,
+   "fk": [
+    "FK2",
+    "FK3"
+   ],
+   "cc": [
+    "CC38"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "concept": "caries-risk-and-recall",
+   "sec": "oper-caries",
+   "refs": [
+    "CAR-10",
+    "CAR-12",
+    "CAR-11",
+    "CAR-7",
+    "CAR-9"
+   ],
+   "hy": "Sorting a patient into low, moderate or high risk (ADA form: one high-risk condition makes high risk) and setting recall by that risk (AAPD) drive every caries plan.",
+   "siblings": 3,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "root-caries-susceptibility",
+   "sec": "oper-caries",
+   "refs": [
+    "CAR-4",
+    "CAR-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "caries-ecology",
+   "sec": "oper-caries",
+   "refs": [
+    "CAR-2",
+    "CAR-3",
+    "CAR-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "sugar-frequency-stephan",
+   "sec": "oper-caries",
+   "refs": [
+    "CAR-5",
+    "CAR-7",
+    "CAR-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "saliva-functions",
+   "sec": "oper-caries",
+   "refs": [
+    "CAR-6",
+    "CAR-14"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "prev",
+   "fmt": "except"
+  },
+  {
+   "concept": "lesion-activity",
+   "sec": "oper-detection",
+   "refs": [
+    "CDX-6"
+   ],
+   "hy": "Activity (plaque, matte or shiny surface, soft or hard dentin), not depth or color, decides whether a lesion needs treatment.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "explorer-use",
+   "sec": "oper-detection",
+   "refs": [
+    "CDX-2",
+    "CDX-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "fmt": "except"
+  },
+  {
+   "concept": "radiograph-accuracy-early-caries",
+   "sec": "oper-detection",
+   "refs": [
+    "CDX-4",
+    "CDX-3"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "sdf-arrest-cavitated",
+   "sec": "oper-prevention",
+   "refs": [
+    "NRT-2",
+    "NRT-14",
+    "NRT-10"
+   ],
+   "hy": "38% SDF twice a year to arrest advanced cavitated lesions is the ADA 2018 guideline's top nonrestorative choice; the strength differs by dentition.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "sdf-selection-and-follow-up",
+   "sec": "oper-prevention",
+   "refs": [
+    "NRT-12",
+    "NRT-11",
+    "NRT-13",
+    "NRT-2"
+   ],
+   "hy": null,
+   "siblings": 3,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "nonrestorative-by-surface",
+   "sec": "oper-prevention",
+   "refs": [
+    "NRT-3",
+    "NRT-4",
+    "NRT-5",
+    "NRT-8",
+    "NRT-1"
+   ],
+   "hy": "The ADA 2018 nonrestorative choice depends on the lesion's surface: sealants on noncavitated occlusal lesions, 5% NaF varnish first on approximal ones, 5,000 ppm fluoride toothpaste on root surfaces.",
+   "siblings": 3,
+   "cog": 3,
+   "phase": "prev"
+  },
+  {
+   "concept": "sealant-materials",
+   "sec": "oper-prevention",
+   "refs": [
+    "NRT-9",
+    "NRT-8"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "cpp-acp-not-first-line",
+   "sec": "oper-prevention",
+   "refs": [
+    "NRT-6",
+    "NRT-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev",
+   "fmt": "least"
+  },
+  {
+   "concept": "professional-fluoride-products",
+   "sec": "oper-prevention",
+   "refs": [
+    "NRT-7",
+    "FLU-19"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "prev"
+  },
+  {
+   "concept": "fluoride-toxicity",
+   "sec": "oper-prevention",
+   "refs": [
+    "NRT-15"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "tx"
+  },
+  {
+   "concept": "direct-material-choice-permanent",
+   "sec": "oper-restore",
+   "refs": [
+    "RST-5",
+    "GIC-10"
+   ],
+   "hy": "The ADA 2023 direct-material rankings by cavity class (and glass ionomer where isolation fails or for root caries) are the materials-choice item the INBDE asks most.",
+   "siblings": 3,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "repair-vs-replace",
+   "sec": "oper-restore",
+   "refs": [
+    "RST-10"
+   ],
+   "hy": "Repairing a localized defect instead of replacing a sound restoration is the signature minimal-intervention decision.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "restoration-failure-causes",
+   "sec": "oper-restore",
+   "refs": [
+    "CMP-13",
+    "CDX-9"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "selective-removal",
+   "sec": "oper-restore",
+   "refs": [
+    "RST-3",
+    "RST-4",
+    "RST-2",
+    "RST-8",
+    "RST-11"
+   ],
+   "hy": "ADA 2023 prioritizes selective carious tissue removal in vital teeth (and no removal under a preformed crown as an option in primary teeth).",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "peripheral-seal",
+   "sec": "oper-restore",
+   "refs": [
+    "RST-7",
+    "RST-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "when-to-restore",
+   "sec": "oper-restore",
+   "refs": [
+    "RST-9",
+    "CDX-6",
+    "RST-13"
+   ],
+   "hy": "Activity, cavitation and cleansability decide whether a lesion is restored or managed without drilling.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "residual-dentin-thickness",
+   "sec": "oper-prep",
+   "refs": [
+    "PRP-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "direct-pulp-cap-mechanical",
+   "sec": "oper-prep",
+   "refs": [
+    "EN-54",
+    "EN-52",
+    "EN-57"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "tx"
+  },
+  {
+   "concept": "black-classification",
+   "sec": "oper-prep",
+   "refs": [
+    "PRP-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx"
+  },
+  {
+   "concept": "minimal-intervention-prep",
+   "sec": "oper-prep",
+   "refs": [
+    "PRP-2",
+    "PRP-3",
+    "PRP-5"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx",
+   "fmt": "except"
+  },
+  {
+   "concept": "liners-deep-caries",
+   "sec": "oper-prep",
+   "refs": [
+    "PRP-7",
+    "MAT-5",
+    "MAT-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "tx"
+  },
+  {
+   "concept": "isolation-evidence-and-contamination",
+   "sec": "oper-isolation",
+   "refs": [
+    "ISO-1",
+    "ISO-5",
+    "ISO-6",
+    "ISO-2"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "latex-allergy-isolation",
+   "sec": "oper-isolation",
+   "refs": [
+    "ISO-4",
+    "LX-3",
+    "ISO-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "fda-amalgam-2020",
+   "sec": "oper-amalgam",
+   "refs": [
+    "AMG-8",
+    "AMG-14",
+    "RST-5"
+   ],
+   "hy": "FDA's 2020 higher-risk groups (non-amalgam strongly encouraged) and its advice not to remove intact amalgam are tested often, and differ from the ADA's position.",
+   "siblings": 3,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "gamma2-high-copper",
+   "sec": "oper-amalgam",
+   "refs": [
+    "AMG-3"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "tx"
+  },
+  {
+   "concept": "mercury-hygiene",
+   "sec": "oper-amalgam",
+   "refs": [
+    "AMG-11",
+    "AMG-10",
+    "AMG-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prof",
+   "fmt": "except"
+  },
+  {
+   "concept": "amalgam-regulation-status",
+   "sec": "oper-amalgam",
+   "refs": [
+    "AMG-12",
+    "AMG-13",
+    "AMG-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "incremental-curing",
+   "sec": "oper-composite",
+   "refs": [
+    "CMP-7",
+    "CMP-4",
+    "CMP-9"
+   ],
+   "hy": "Increment thickness is the biggest single factor in a composite's degree of conversion: about 2 mm, or 4-5 mm for bulk-fill.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "sclerotic-dentin-bonding",
+   "sec": "oper-composite",
+   "refs": [
+    "ADH-12",
+    "ADH-13"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "tx"
+  },
+  {
+   "concept": "c-factor-shrinkage",
+   "sec": "oper-composite",
+   "refs": [
+    "CMP-6",
+    "CMP-5",
+    "CMP-7"
+   ],
+   "hy": "Polymerization shrinkage stress rises with the ratio of bonded to free surfaces, highest in a Class I filled in one increment.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "composite-composition",
+   "sec": "oper-composite",
+   "refs": [
+    "CMP-1",
+    "CMP-2",
+    "CMP-10"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 1,
+   "phase": "tx"
+  },
+  {
+   "concept": "filler-classification",
+   "sec": "oper-composite",
+   "refs": [
+    "CMP-3"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "radiant-exposure",
+   "sec": "oper-composite",
+   "refs": [
+    "CMP-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "tx"
+  },
+  {
+   "concept": "adhesive-strategies",
+   "sec": "oper-composite",
+   "refs": [
+    "ADH-5",
+    "ADH-6",
+    "ADH-7",
+    "ADH-3",
+    "ADH-2"
+   ],
+   "hy": "Etch-and-rinse, self-etch and universal adhesives differ in how they treat the smear layer and enamel; three-step etch-and-rinse is the longest-proven.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "bpa-resins",
+   "sec": "oper-composite",
+   "refs": [
+    "CMP-15",
+    "CMP-14"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prof",
+   "fmt": "except"
+  },
+  {
+   "concept": "gic-setting-and-bond",
+   "sec": "oper-glass-ionomer",
+   "refs": [
+    "GIC-1",
+    "GIC-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "tx"
+  },
+  {
+   "concept": "gic-fluoride-release",
+   "sec": "oper-glass-ionomer",
+   "refs": [
+    "GIC-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "gic-moisture-sensitivity",
+   "sec": "oper-glass-ionomer",
+   "refs": [
+    "GIC-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "art-and-itr",
+   "sec": "oper-glass-ionomer",
+   "refs": [
+    "RST-12",
+    "GIC-12"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "gic-weakness",
+   "sec": "oper-glass-ionomer",
+   "refs": [
+    "GIC-6",
+    "GIC-5",
+    "GIC-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan",
+   "fmt": "except"
+  },
+  {
+   "concept": "ceramic-surface-treatment",
+   "sec": "oper-indirect",
+   "refs": [
+    "IND-8",
+    "IND-9",
+    "IND-1"
+   ],
+   "hy": "HF etch plus silane for glass ceramics, air abrasion plus an MDP primer or cement for zirconia, which HF cannot etch.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "eugenol-provisional-cement",
+   "sec": "oper-indirect",
+   "refs": [
+    "IND-16"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "monolithic-zirconia",
+   "sec": "oper-indirect",
+   "refs": [
+    "IND-5",
+    "IND-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "ceramic-strength-ranking",
+   "sec": "oper-indirect",
+   "refs": [
+    "IND-2",
+    "IND-3",
+    "IND-4",
+    "IND-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "luting-cement-bond",
+   "sec": "oper-indirect",
+   "refs": [
+    "IND-10",
+    "IND-11",
+    "IND-12",
+    "IND-13",
+    "IND-15"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx",
+   "fmt": "except"
+  },
+  {
+   "concept": "brittle-tensile",
+   "sec": "oper-materials",
+   "refs": [
+    "MAT-2",
+    "AMG-5",
+    "IND-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx",
+   "fmt": "least"
+  },
+  {
+   "concept": "galvanic-and-thermal",
+   "sec": "oper-materials",
+   "refs": [
+    "MAT-6",
+    "MAT-5"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "resin-and-nickel-allergy",
+   "sec": "oper-materials",
+   "refs": [
+    "MAT-10",
+    "MAT-9",
+    "LX-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "vital-whitening",
+   "sec": "oper-esthetics",
+   "refs": [
+    "EST-1",
+    "EST-3",
+    "EST-4",
+    "EST-5"
+   ],
+   "hy": null,
+   "siblings": 3,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "bonding-after-bleaching",
+   "sec": "oper-esthetics",
+   "refs": [
+    "EST-6",
+    "EST-5"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "tx"
+  },
+  {
+   "concept": "white-spot-resin-infiltration",
+   "sec": "oper-esthetics",
+   "refs": [
+    "EST-9",
+    "EST-10"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 3,
+   "phase": "tx"
+  },
+  {
+   "concept": "bleaching-mechanism-stains",
+   "sec": "oper-esthetics",
+   "refs": [
+    "EST-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "nonvital-walking-bleach",
+   "sec": "oper-esthetics",
+   "refs": [
+    "EST-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx"
+  }
+ ],
+ "cases": [
+  {
+   "id": "c-oper-0001",
+   "units": [
+    "oper"
+   ],
+   "outline": "A 76-year-old woman on several saliva-reducing drugs with recession and recurrent root caries: her caries-risk category on the ADA over-6 form, why her exposed roots decay readily, which of two root lesions is active, the home fluoride product the ADA 2018 guideline puts first for root surfaces, and the direct material the ADA 2023 guideline favors for a cavitated root lesion. The box gives a measured unstimulated flow (0.08 mL/min, at or below the ADA's 0.1 mL/min hyposalivation line), two root restorations 20 months ago plus new lesions, sweetened coffee through the day, and two root lesions described by surface (tooth 27: plaque-covered, matte, soft; tooth 22: plaque-free, shiny, hard, dark brown); it never names a risk category, an activity label, a fluoride product or a material, and says she brushes with an over-the-counter toothpaste. Item 1's key (high: three or more lesions or restorations in 36 months, severe dry mouth, frequent between-meal sugar) rests on CAR-10's one-high-condition rule; options are the three ADA categories plus 'cannot be assessed without a culture'. Item 2 keys that root dentin and cementum demineralize at a higher pH (about 6.2-6.7) than enamel (about 5.5), never one exact root value (CAR-4). Item 3 keys tooth 27 (CDX-6); color alone is never the basis. Item 4 keys 5,000 ppm (1.1% NaF) toothpaste or gel daily (NRT-5: conditional, low certainty), with 5% NaF varnish, annual 38% SDF and chlorhexidine-thymol varnish as the lower-ranked distractors. Item 5 is tooth 11's cavitated distal root lesion (a food trap, not cleansable): key resin-modified or conventional glass ionomer (RST-5, the one 'low certainty' ADA 2023 material recommendation); only one glass ionomer appears among the options, beside amalgam, microfilled composite and a ceramic inlay. No later stem names an earlier key; item 5 uses a different tooth from item 3.",
+   "box": {
+    "patient": "Female, 76 years old",
+    "cc": "\"My teeth keep getting cavities right at the gumline, and my mouth is always dry.\" (2 years)",
+    "hx": [
+     "Overactive bladder; depression; hypertension; type 2 diabetes (last HbA1c 6.9%)",
+     "Oxybutynin 5 mg twice daily; amitriptyline 25 mg at bedtime; lisinopril 20 mg daily; metformin 500 mg twice daily",
+     "Two root-surface restorations (teeth 6 and 27) placed 20 months ago at another office; brushes twice daily with an over-the-counter toothpaste; no flossing",
+     "No known drug allergies",
+     "Widowed, lives alone; drinks coffee with two teaspoons of sugar 4 to 5 times a day; nonsmoker"
+    ],
+    "findings": [
+     "BP 138/84 mm Hg; pulse 76/min",
+     "Unstimulated whole saliva 0.08 mL/min over 10 minutes; mucosa dry, tongue lightly fissured",
+     "Generalized facial recession of 2 to 4 mm; probing depths 2 to 3 mm; no mobility",
+     "Tooth 27 facial root surface: plaque-covered, matte, soft lesion 3 mm wide; root restoration on tooth 27 intact elsewhere",
+     "Tooth 22 facial root surface: plaque-free, shiny, hard, dark brown lesion 2 mm wide",
+     "Tooth 11 distal root surface: cavitated lesion under the contact, food packed in it; tooth vital, no symptoms",
+     "Bitewing radiographs: no coronal carious lesions; generalized mild horizontal bone loss"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "caries-risk-and-recall",
+     "refs": [
+      "CAR-10",
+      "CAR-9"
+     ],
+     "cog": 3,
+     "stem": "Asks her caries-risk category on the ADA caries risk assessment form for patients over 6 (key: high, because one or more high-risk conditions are present)."
+    },
+    {
+     "phase": "dx",
+     "concept": "root-caries-susceptibility",
+     "refs": [
+      "CAR-4",
+      "CAR-9"
+     ],
+     "cog": 2,
+     "stem": "Asks which property of her exposed root surfaces best explains why they decay readily (key: root dentin and cementum demineralize at a higher pH than enamel, about 6.2-6.7 versus about 5.5)."
+    },
+    {
+     "phase": "dx",
+     "concept": "lesion-activity",
+     "refs": [
+      "CDX-6"
+     ],
+     "cog": 2,
+     "stem": "Asks which of the two facial root lesions is active (key: tooth 27, plaque-covered, matte and soft)."
+    },
+    {
+     "phase": "prev",
+     "concept": "nonrestorative-by-surface",
+     "refs": [
+      "NRT-5"
+     ],
+     "cog": 3,
+     "stem": "Asks which home-use product the ADA 2018 nonrestorative guideline prioritizes for her root lesions (key: 5,000 ppm fluoride toothpaste or gel at least once a day)."
+    },
+    {
+     "phase": "tx",
+     "concept": "direct-material-choice-permanent",
+     "refs": [
+      "RST-5"
+     ],
+     "cog": 3,
+     "stem": "Tooth 11's cavitated distal root lesion is to be restored; asks the direct material the ADA 2023 guideline favors for it (key: resin-modified glass ionomer)."
+    }
+   ]
+  },
+  {
+   "id": "c-oper-0002",
+   "units": [
+    "oper"
+   ],
+   "outline": "A 3-year-old with early childhood caries who could not cooperate for restorations; his parents decline general anesthesia and the dentist plans 38% silver diamine fluoride (named in item 1's stem, never a key). Items: the application interval in the ADA 2018 guideline, the finding that makes one tooth a poor candidate, the side effect the parents must be warned about, and what to do at a follow-up visit when one lesion has not arrested. The box gives weight, behavior, diet, cavitated lesions on teeth E, F, K and L, and a deep lesion on tooth T with pain that wakes him at night; it never names SDF, an interval, pulpitis, a stain or an arrest. Item 1 keys twice a year (NRT-2: strong for primary teeth), with 5% NaF varnish once a week for 3 weeks as the tempting distractor (that is varnish's regimen, not SDF's). Item 2 keys tooth T's spontaneous pain at night (NRT-12: SDF is for lesions with no signs or symptoms of pulpal involvement); distractors are other true box facts (his age, lesion depth into dentin, cotton-roll isolation). Item 3 keys permanent black staining of the treated lesions (NRT-11, NRT-2). Item 4 moves the story on (at 3 weeks E and F are dark and hard, K is light brown and soft): key reapply SDF to K (NRT-13: reapplication may be indicated when a lesion is not dark and hard); no option keys excavation as required before reapplication. No negative wording in any stem; no item asks the drop limit or keys 'off-label'.",
+   "box": {
+    "patient": "Male, 3 years old",
+    "cc": "Mother: \"His front teeth are turning brown and breaking, and he cries when he eats on the right side.\" (4 months)",
+    "hx": [
+     "No medical conditions; immunizations up to date",
+     "No medications",
+     "First dental visit 2 months ago at another office: examination attempted, child refused; no treatment",
+     "No known drug allergies; no known metal allergies",
+     "Attends day care; drinks apple juice from a sippy cup through the day and milk in a bottle at bedtime; parents decline treatment under general anesthesia"
+    ],
+    "findings": [
+     "Weight 15 kg; afebrile",
+     "Knee-to-knee examination; cries but allows examination with cotton-roll isolation",
+     "Teeth E and F: cavitated facial and mesial lesions into dentin, soft, no pulp exposure",
+     "Teeth K and L: cavitated occlusal lesions into dentin, no pulp exposure",
+     "Tooth T: large cavitated occlusal-distal lesion; mother reports pain that wakes him at night twice last week, without any trigger",
+     "No swelling, fistula or mobility; gingiva normal"
+    ]
+   },
+   "items": [
+    {
+     "phase": "tx",
+     "concept": "sdf-arrest-cavitated",
+     "refs": [
+      "NRT-2"
+     ],
+     "cog": 3,
+     "stem": "The dentist plans 38% silver diamine fluoride for his cavitated lesions; asks how often the ADA 2018 guideline applies it to arrest them (key: twice a year)."
+    },
+    {
+     "phase": "plan",
+     "concept": "sdf-selection-and-follow-up",
+     "refs": [
+      "NRT-12"
+     ],
+     "cog": 3,
+     "stem": "Asks which finding makes tooth T a poor candidate for silver diamine fluoride (key: pain that wakes him at night without a trigger, a sign of pulpal involvement)."
+    },
+    {
+     "phase": "prof",
+     "concept": "sdf-selection-and-follow-up",
+     "refs": [
+      "NRT-11",
+      "NRT-2"
+     ],
+     "cog": 2,
+     "stem": "Asks which change in the treated lesions the parents must be told to expect (key: permanent black staining)."
+    },
+    {
+     "phase": "fu",
+     "concept": "sdf-selection-and-follow-up",
+     "refs": [
+      "NRT-13"
+     ],
+     "cog": 2,
+     "stem": "At a visit 3 weeks later teeth E and F are dark and hard but tooth K's lesion is light brown and soft; asks the next step for tooth K (key: reapply silver diamine fluoride)."
+    }
+   ]
+  },
+  {
+   "id": "c-oper-0003",
+   "units": [
+    "oper"
+   ],
+   "outline": "A 34-year-old woman wants whiter teeth before her wedding: the hydrogen peroxide released by 10% carbamide peroxide, what bleaching will do to her existing composite on tooth 8, the likely course of sensitivity she reports on day 3, and when to restore tooth 9's chipped incisal edge relative to whitening. The box gives her shade (A3), coffee drinking, a 4-year-old composite on tooth 8 that matches her current shade, a small enamel chip on tooth 9, vital teeth and healthy gingiva; it never names a whitening method, an outcome, an adverse effect or a timing. Item 1's stem brings in her choice of dentist-supplied tray whitening with 10% carbamide peroxide; options are concentrations in ascending order (fixed): about 1%, about 3.5%, 10% and about 30% hydrogen peroxide; key about 3.5% (about one-third, EST-1), never an exact equivalence. Item 2 keys that the composite will not change color (EST-5). Item 3 keys transient sensitivity that resolves within days of stopping, the most common adverse effect (EST-4); no option keys NSAID or potassium nitrate pretreatment as established. Item 4 keys restoring after whitening is finished, with bonding delayed because residual oxygen weakens the bond (EST-6, EST-5); no number of days or weeks is keyed for vital bleaching. Item 4's stem names only tooth 9, never what happens to tooth 8.",
+   "box": {
+    "patient": "Female, 34 years old",
+    "cc": "\"I want my teeth whiter for my wedding in three months.\" (1 year)",
+    "hx": [
+     "No medical conditions",
+     "Norethindrone and ethinyl estradiol (oral contraceptive) daily",
+     "Composite restoration on the mesial-incisal of tooth 8 placed 4 years ago; last cleaning 6 months ago",
+     "Allergic to sulfa drugs (rash)",
+     "Drinks 3 cups of coffee a day; nonsmoker; runs marathons"
+    ],
+    "findings": [
+     "BP 108/68 mm Hg",
+     "Generalized yellow shade, A3 on the shade guide; restoration on tooth 8 matches the adjacent teeth",
+     "Tooth 9: small enamel chip at the mesial-incisal edge from a fork last month; no sensitivity; responds normally to cold",
+     "No carious lesions; no exposed root surfaces; gingiva pink and firm",
+     "Radiographs: no periapical radiolucencies"
+    ]
+   },
+   "items": [
+    {
+     "phase": "plan",
+     "concept": "vital-whitening",
+     "refs": [
+      "EST-1"
+     ],
+     "cog": 2,
+     "stem": "She chooses dentist-supplied tray whitening with 10% carbamide peroxide; asks about how much hydrogen peroxide that gel releases (key: about 3.5%, roughly one-third)."
+    },
+    {
+     "phase": "plan",
+     "concept": "vital-whitening",
+     "refs": [
+      "EST-5"
+     ],
+     "cog": 2,
+     "stem": "Asks what whitening will do to the color of the composite restoration on tooth 8 (key: it will not change)."
+    },
+    {
+     "phase": "fu",
+     "concept": "vital-whitening",
+     "refs": [
+      "EST-4"
+     ],
+     "cog": 2,
+     "stem": "On day 3 she reports sensitivity to cold; asks its most likely course (key: temporary, resolving within days after whitening ends)."
+    },
+    {
+     "phase": "tx",
+     "concept": "bonding-after-bleaching",
+     "refs": [
+      "EST-6",
+      "EST-5"
+     ],
+     "cog": 3,
+     "stem": "Asks when tooth 9's chipped edge should be restored relative to whitening (key: after whitening is finished, delaying bonding because residual oxygen weakens the resin bond)."
+    }
+   ]
+  },
+  {
+   "id": "c-oper-0004",
+   "units": [
+    "oper"
+   ],
+   "outline": "A 58-year-old man with a darkening margin on a 6-year-old composite and an old intact amalgam: the most likely cause of the defect, repair versus replacement, which patient factor most raises his posterior composites' failure risk, and his request to replace the amalgam for mercury. The box gives a 1 mm ditch at one margin with soft dentin at its base, the rest of the restoration and its contacts intact, a bitewing showing no radiolucency except at that margin, frequent soda and three new lesions in 2 years, and an intact, caries-free MOD amalgam on tooth 19; it never names secondary caries, repair or a risk category. Item 1 keys secondary caries (CDX-9, CMP-13), against extrinsic stain, marginal fracture and wear; 'stain alone' is never keyed as a rule. Item 2 keys repairing the localized defect (RST-10: most of the restoration is sound, replacement removes healthy tissue); options are concrete courses (repair, replace with composite, replace with a crown, monitor and polish). Item 3 keys his high caries risk (CMP-13); the number of restored surfaces is also a CMP-13 predictor, so it is not an option, and options are patient factors (age, former smoking, GERD, caries risk). Item 4 keys that FDA does not recommend removing intact amalgam in good condition (AMG-8), naming FDA in the stem; he is not in an FDA higher-risk group. No later stem names 'repair' or 'secondary caries'.",
+   "box": {
+    "patient": "Male, 58 years old",
+    "cc": "\"The filling on my lower right back tooth looks dark at the edge.\" (2 months)",
+    "hx": [
+     "Hypertension; gastroesophageal reflux disease",
+     "Amlodipine 5 mg daily; omeprazole 20 mg daily",
+     "MO composite on tooth 30 placed 6 years ago at another office; MOD amalgam on tooth 19 placed about 15 years ago; three new carious lesions restored in the last 2 years",
+     "No known drug allergies",
+     "Drinks 3 to 4 regular sodas a day; quit smoking 10 years ago; asks whether his \"silver filling\" should come out because of mercury"
+    ],
+    "findings": [
+     "BP 132/82 mm Hg",
+     "Tooth 30: brown, 1 mm ditch at the mesio-occlusal margin with soft dentin at its base; rest of the restoration intact, proximal contact tight, no sensitivity",
+     "Tooth 19: MOD amalgam with smooth, closed margins; no caries; no cracks",
+     "Bitewing radiographs: radiolucency only at the mesio-occlusal margin of tooth 30; no other radiolucencies; bone levels normal",
+     "Generalized light plaque; probing depths 2 to 3 mm"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "restoration-failure-causes",
+     "refs": [
+      "CDX-9",
+      "CMP-13"
+     ],
+     "cog": 2,
+     "stem": "Asks the most likely cause of the defect at tooth 30's margin (key: secondary caries)."
+    },
+    {
+     "phase": "plan",
+     "concept": "repair-vs-replace",
+     "refs": [
+      "RST-10"
+     ],
+     "cog": 3,
+     "stem": "Asks the most appropriate management of tooth 30's restoration (key: repair the localized defect and keep the rest)."
+    },
+    {
+     "phase": "dx",
+     "concept": "restoration-failure-causes",
+     "refs": [
+      "CMP-13"
+     ],
+     "cog": 3,
+     "stem": "Asks which patient factor in the box most raises the failure risk of his posterior composite restorations (key: his high caries risk)."
+    },
+    {
+     "phase": "plan",
+     "concept": "fda-amalgam-2020",
+     "refs": [
+      "AMG-8"
+     ],
+     "cog": 2,
+     "stem": "Asks what FDA's 2020 recommendations say about replacing tooth 19's amalgam (key: intact amalgam in good condition should not be removed unless medically necessary)."
+    }
+   ]
+  },
+  {
+   "id": "c-oper-0005",
+   "units": [
+    "oper"
+   ],
+   "outline": "A 27-year-old man with a deep cavitated lesion on a vital lower molar (brief cold pain that does not linger): what a remaining dentin thickness of about 0.8 mm means, the carious tissue removal approach the ADA 2023 guideline prioritizes, the end point at the cavity periphery, the pulp therapy after a pinpoint mechanical exposure, and the increment thickness for a conventional composite. The box gives the cold test (sharp, gone within 2 seconds, like tooth 18), normal percussion and palpation, and the radiograph's estimate of remaining dentin; it never names a pulpal diagnosis, removal strategy, end point or material. Item 1 keys that 1 mm or less is generally considered critical, tied to pulpal inflammation and exposure risk (PRP-6), never the 0.5 or 2 mm thresholds. Item 2 keys selective removal (RST-3: prioritized over stepwise and non-selective for advanced lesions in vital permanent teeth). Item 3 keys removal to hard, sound dentin at the margins and periphery for the seal (RST-7, within its conditions: the peripheral end point only; never a pulpal-wall end point for deep lesions). Item 4's stem moves the story on: the bur exposes a 0.5 mm point of bleeding vital pulp at the mesial horn, in sound dentin away from the lesion (a mechanical exposure); key direct pulp capping (EN-54); no option or why-line keys a material comparison, a success rate or carious-exposure eligibility (EN-54, EN-57 conditions). Item 5 keys about 2 mm increments (CMP-7: more than 2 mm significantly lowers conversion); options in ascending order (fixed): 1, 2, 4 and 6 mm; the stem says 'conventional' so bulk-fill's 4-5 mm is not a second answer. No later stem names 'selective'.",
+   "box": {
+    "patient": "Male, 27 years old",
+    "cc": "\"I get a quick, sharp pain in my lower left back tooth when I drink something cold.\" (3 weeks)",
+    "hx": [
+     "Mild intermittent asthma",
+     "Albuterol inhaler as needed (last used a month ago)",
+     "Last dental visit 4 years ago; no restorations",
+     "Penicillin (hives)",
+     "Drinks two energy drinks a day; vapes nicotine daily; works night shifts"
+    ],
+    "findings": [
+     "BP 124/78 mm Hg; pulse 82/min; SpO2 98%",
+     "Tooth 19: cavitated occlusal-distal lesion with soft, dark dentin; no swelling or sinus tract",
+     "Cold test on tooth 19: sharp response that disappears within 2 seconds after removal, like tooth 18; percussion and palpation normal",
+     "Periapical radiograph: radiolucency into the inner third of dentin, estimated remaining dentin over the distal pulp horn about 0.8 mm; periapex normal",
+     "Teeth 3 and 14: noncavitated occlusal lesions"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "residual-dentin-thickness",
+     "refs": [
+      "PRP-6"
+     ],
+     "cog": 2,
+     "stem": "Asks what the estimated 0.8 mm of remaining dentin over the pulp indicates (key: a critical thickness, generally 1 mm or less, associated with pulpal inflammation and risk of exposure)."
+    },
+    {
+     "phase": "plan",
+     "concept": "selective-removal",
+     "refs": [
+      "RST-3",
+      "RST-2"
+     ],
+     "cog": 3,
+     "stem": "Asks which carious tissue removal approach the ADA 2023 guideline prioritizes for tooth 19 (key: selective removal)."
+    },
+    {
+     "phase": "tx",
+     "concept": "peripheral-seal",
+     "refs": [
+      "RST-7",
+      "RST-2"
+     ],
+     "cog": 2,
+     "stem": "Asks the end point of carious tissue removal at the cavity margins and peripheral walls (key: hard, sound dentin)."
+    },
+    {
+     "phase": "tx",
+     "concept": "direct-pulp-cap-mechanical",
+     "refs": [
+      "EN-54",
+      "EN-52"
+     ],
+     "cog": 3,
+     "stem": "While the cavity is shaped, the bur exposes a 0.5 mm point of bleeding vital pulp at the mesial horn in sound dentin; asks the pulp therapy this describes (key: direct pulp capping)."
+    },
+    {
+     "phase": "tx",
+     "concept": "incremental-curing",
+     "refs": [
+      "CMP-7"
+     ],
+     "cog": 2,
+     "stem": "The tooth is restored with a conventional (not bulk-fill) light-cured resin composite; asks the maximum thickness of each increment (key: about 2 mm)."
+    }
+   ]
+  },
+  {
+   "id": "c-oper-0006",
+   "units": [
+    "oper"
+   ],
+   "outline": "A 29-year-old woman nursing her 4-month-old (changed from 22 weeks pregnant in part B, 2026-12-12: CMP-15 carries Fleisch 2010 advising that resin materials be minimized in pregnancy, which made a composite key arguable; FDA 2020 lists nursing women among the groups for non-amalgam materials, and nothing on record cautions against resins while nursing), with three carious lesions and a sensitive noncarious cervical lesion: the material for a posterior Class II lesion given FDA's 2020 advice, the material for an anterior Class III lesion, the material for a Class V lesion whose margin cannot be kept dry, and how to treat the sclerotic dentin of the noncarious lesion before bonding. The box gives that she is breastfeeding, each lesion's site and extent (tooth 3 MO; tooth 7 distal, facial and lingual walls intact; tooth 12 facial cervical, 1 mm subgingival, bleeding on touch), and tooth 13's glossy, hard, wedge-shaped lesion; it never names a material, an isolation verdict or a surface treatment. Item 1 keys resin composite (AMG-8: non-amalgam strongly encouraged in pregnancy; RST-5: top tier for posterior Class II, above conventional GIC); options are amalgam, conventional glass ionomer, resin composite and an interim zinc oxide-eugenol restoration; RMGI (also top tier) is never an option. Item 2 keys a nanocomposite or hybrid resin composite (RST-5, the only materials ranked for anterior Class III). Item 3 keys resin-modified glass ionomer (RST-5, GIC-10: GIC preferable when isolation can't be achieved); hybrid composite is the tempting distractor and its why-line cites the isolation note; conventional GIC is not an option. Item 4 keys roughening the hypermineralized dentin surface (ADH-12), against a longer phosphoric acid etch, a desensitizer alone or a calcium hydroxide liner; the stem avoids naming the material, since 'composite' is item 1's key. No negative wording.",
+   "box": {
+    "patient": "Female, 29 years old",
+    "cc": "\"My last dentist found some cavities while I was pregnant, and I put off fixing them until after the baby came.\" (6 months)",
+    "hx": [
+     "Delivered a healthy son 4 months ago (uncomplicated pregnancy); breastfeeding him",
+     "Prenatal vitamin daily, continued while breastfeeding; ondansetron for nausea in the first trimester, none since",
+     "Sealants as a child; last dental visit 8 months ago",
+     "No known drug allergies; no metal allergies",
+     "Nonsmoker; drinks lemon water several times a day; brushes hard with a medium-bristle brush"
+    ],
+    "findings": [
+     "BP 112/70 mm Hg; pulse 88/min",
+     "Tooth 3: cavitated mesio-occlusal lesion into the middle third of dentin; tooth responds normally to cold",
+     "Tooth 7: cavitated distal lesion; facial and lingual walls and incisal angle intact",
+     "Tooth 12: cavitated facial cervical lesion extending 1 mm below the gingival margin; gingiva there red and bleeds on light touch",
+     "Tooth 13: noncarious, wedge-shaped facial cervical lesion with glossy, hard dentin; sharp, brief sensitivity to air",
+     "Bitewing radiographs: radiolucency in dentin on the mesial of tooth 3; no other lesions"
+    ]
+   },
+   "items": [
+    {
+     "phase": "plan",
+     "concept": "fda-amalgam-2020",
+     "refs": [
+      "AMG-8",
+      "RST-5"
+     ],
+     "cog": 3,
+     "stem": "Asks the most appropriate direct material for tooth 3 (key: resin composite)."
+    },
+    {
+     "phase": "plan",
+     "concept": "direct-material-choice-permanent",
+     "refs": [
+      "RST-5"
+     ],
+     "cog": 2,
+     "stem": "Asks which material the ADA 2023 guideline ranks for tooth 7's lesion (key: a nanocomposite or hybrid resin composite)."
+    },
+    {
+     "phase": "plan",
+     "concept": "direct-material-choice-permanent",
+     "refs": [
+      "RST-5",
+      "GIC-10"
+     ],
+     "cog": 3,
+     "stem": "Asks the most appropriate material for tooth 12's lesion (key: resin-modified glass ionomer)."
+    },
+    {
+     "phase": "tx",
+     "concept": "sclerotic-dentin-bonding",
+     "refs": [
+      "ADH-12"
+     ],
+     "cog": 3,
+     "stem": "Tooth 13's lesion is to be restored with a bonded restoration; asks how its dentin surface should be prepared to improve retention (key: roughen the hypermineralized dentin)."
+    }
+   ]
+  },
+  {
+   "id": "c-oper-0007",
+   "units": [
+    "oper"
+   ],
+   "outline": "A 15-year-old boy whose braces came off two months ago: management of a noncavitated occlusal lesion, management of a noncavitated approximal enamel lesion, his recall interval once he is assessed at high risk by the AAPD form, and the most effective esthetic treatment for his facial white spot lesions. The box gives each lesion as seen (tooth 30: distinct white opacity in the fissures visible wet, no cavitation; tooth 14 distal: radiolucency in the outer half of enamel, no cavitation on tooth separation; teeth 7 to 10: chalky, matte, plaque-covered facial lesions), sports drinks and snacks, and his mother's recent restorations; it never names a sealant, varnish, interval or infiltration. Item 1 keys a sealant (with or without 5% NaF varnish) (NRT-3, NRT-8: strong), against varnish alone, APF gel and 0.2% NaF rinse. Item 2 keys 5% NaF varnish every 3-6 months, the ADA 2018 panel's first choice for approximal noncavitated lesions (NRT-4); resin infiltration and a sealant are lower-ranked choices of the same recommendation and are never options; distractors are a Class II composite, CPP-ACP paste and 0.2% NaF rinse. Item 3's stem states the AAPD high-risk result (the risk itself is not keyed, CAR-11's weighing being a judgment); key recall every 3 months (CAR-12); options are intervals in ascending order (fixed): 1, 3, 6 and 12 months. Item 4 keys resin infiltration (EST-9, EST-10: most effective and stable for esthetics; microabrasion masks less and suits only superficial defects), against microabrasion, bleaching and composite veneers. No later stem names a sealant or varnish.",
+   "box": {
+    "patient": "Male, 15 years old",
+    "cc": "\"My braces came off and now there are white marks on my front teeth.\" (2 months)",
+    "hx": [
+     "Attention-deficit/hyperactivity disorder",
+     "Methylphenidate extended-release 36 mg every morning",
+     "Orthodontic treatment completed 2 months ago; two occlusal restorations placed last year; brushes once a day",
+     "Allergic to amoxicillin (rash)",
+     "Plays high school soccer and drinks sports drinks at practice daily; snacks on chips and candy after school; lives with his mother, who had two cavities filled this year"
+    ],
+    "findings": [
+     "Weight 58 kg; BP 116/72 mm Hg",
+     "Teeth 7, 8, 9 and 10: chalky, matte, rough white lesions on the facial surfaces outlining where brackets were, covered with plaque; no cavitation",
+     "Tooth 30: distinct white opacity in the occlusal fissures visible when wet; no cavitation",
+     "Tooth 14 distal: radiolucency in the outer half of enamel on the bitewing; no cavitation when the teeth are separated",
+     "Gingiva red and swollen along the facial margins of the anterior teeth"
+    ]
+   },
+   "items": [
+    {
+     "phase": "prev",
+     "concept": "nonrestorative-by-surface",
+     "refs": [
+      "NRT-3",
+      "NRT-8"
+     ],
+     "cog": 2,
+     "stem": "Asks the ADA-preferred management of tooth 30's occlusal lesion (key: a pit-and-fissure sealant, with or without 5% sodium fluoride varnish)."
+    },
+    {
+     "phase": "prev",
+     "concept": "nonrestorative-by-surface",
+     "refs": [
+      "NRT-4"
+     ],
+     "cog": 3,
+     "stem": "Asks the management the ADA 2018 guideline lists first for the lesion on the distal of tooth 14 (key: 5% sodium fluoride varnish every 3 to 6 months)."
+    },
+    {
+     "phase": "fu",
+     "concept": "caries-risk-and-recall",
+     "refs": [
+      "CAR-12"
+     ],
+     "cog": 2,
+     "stem": "His AAPD caries-risk assessment places him at high risk; asks his recall interval under the AAPD pathway (key: every 3 months)."
+    },
+    {
+     "phase": "tx",
+     "concept": "white-spot-resin-infiltration",
+     "refs": [
+      "EST-9",
+      "EST-10"
+     ],
+     "cog": 3,
+     "stem": "He wants the facial white marks on teeth 7 to 10 masked without drilling; asks the most effective treatment (key: resin infiltration)."
+    }
+   ]
+  },
+  {
+   "id": "c-oper-0008",
+   "units": [
+    "oper"
+   ],
+   "outline": "A 47-year-old woman who clenches, having a lithium disilicate veneer on tooth 9 and a monolithic zirconia crown on tooth 30 (both named in the box as the agreed plan, so neither material is a key): the treatment of the veneer's fitting surface, the treatment of the zirconia crown's fitting surface, the provisional cement before adhesive cementation, and why monolithic rather than layered zirconia was chosen for tooth 30. The box never names an etchant, silane, air abrasion, a provisional cement or chipping. Item 1 keys hydrofluoric acid etching then silane (IND-8), no concentration keyed. Item 2 keys airborne-particle abrasion with alumina and an MDP-containing primer or cement (IND-9), with HF plus silane as the tempting distractor (zirconia has no glass phase). Item 3 keys a eugenol-free provisional cement (IND-16: eugenol inhibits resin polymerization), against zinc oxide-eugenol, zinc phosphate and polycarboxylate. Item 4 keys that monolithic zirconia avoids chipping of veneering porcelain (IND-5), against higher translucency, chemical bonding to tooth and HF etchability; no thickness is keyed. No later stem names an earlier key.",
+   "box": {
+    "patient": "Female, 47 years old",
+    "cc": "\"I want my front tooth to look better and my back tooth fixed properly.\" (6 months)",
+    "hx": [
+     "Hypothyroidism",
+     "Levothyroxine 75 micrograms daily",
+     "Clenches at night; wears an occlusal guard occasionally; tooth 9 has had an irregular, pitted facial surface since childhood; MOD amalgam on tooth 30 placed 12 years ago",
+     "No known drug allergies",
+     "Teacher; drinks two glasses of wine a week; nonsmoker"
+    ],
+    "findings": [
+     "BP 122/76 mm Hg",
+     "Tooth 9: vital; enamel hypoplasia with pits on the facial surface; no caries",
+     "Tooth 30: lingual cusp fractured at the gingival third under the amalgam; tooth vital, no caries on radiograph",
+     "Wear facets on the canines and molars; masseters firm on palpation",
+     "Plan agreed today: lithium disilicate veneer for tooth 9 and monolithic zirconia crown for tooth 30, both cemented with resin cement; provisional restorations for 2 weeks"
+    ]
+   },
+   "items": [
+    {
+     "phase": "tx",
+     "concept": "ceramic-surface-treatment",
+     "refs": [
+      "IND-8"
+     ],
+     "cog": 2,
+     "stem": "Asks how the fitting surface of tooth 9's veneer is treated before resin cementation (key: hydrofluoric acid etching, then silane)."
+    },
+    {
+     "phase": "tx",
+     "concept": "ceramic-surface-treatment",
+     "refs": [
+      "IND-9"
+     ],
+     "cog": 3,
+     "stem": "Asks how the fitting surface of tooth 30's crown is treated before resin cementation (key: airborne-particle abrasion with alumina and an MDP-containing primer)."
+    },
+    {
+     "phase": "tx",
+     "concept": "eugenol-provisional-cement",
+     "refs": [
+      "IND-16"
+     ],
+     "cog": 2,
+     "stem": "Asks which provisional cement suits both teeth for the 2 weeks before resin cementation (key: a eugenol-free provisional cement)."
+    },
+    {
+     "phase": "plan",
+     "concept": "monolithic-zirconia",
+     "refs": [
+      "IND-5"
+     ],
+     "cog": 2,
+     "stem": "Asks the main advantage of a monolithic rather than a layered zirconia crown for tooth 30 (key: no veneering porcelain to chip)."
+    }
+   ]
+  }
+ ]
+}

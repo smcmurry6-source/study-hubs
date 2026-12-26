@@ -1,0 +1,21 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"pass","issues":[]},
+  {"id":"R04","verdict":"fix","issues":[
+    {"check":"citation","severity":"medium","detail":"B matches the quoted CH-2 interval of 24 hours before surgery. The explanation and C and D rationales turn that instruction into a window that explicitly permits draws 18 or 2 hours before surgery. The CH-2 summary says 'within,' but the quoted guide does not.","suggestion":"Ask which draw matches the guide's stated 24-hour timing, leaving the number out of the stem. Retain B, give the actual intervals for C and D, and use '24 hours before' in the cue."}
+  ]},
+  {"id":"R05","verdict":"pass","issues":[]},
+  {"id":"R06","verdict":"pass","issues":[
+    {"check":"citation","severity":"low","detail":"AC-3's summary supports A, but its excerpts cover changing a dose or continuing treatment. They omit the specific scheduling recommendation tested here.","suggestion":"Include the ADA passage on scheduling as late as possible after the last dose."}
+  ]},
+  {"id":"R07","verdict":"fix","issues":[
+    {"check":"rationale","severity":"medium","detail":"A is appropriate for this simple extraction. The explanation and cue extend the recommendation to all dental surgery and risk implying that AC-4 establishes similar bleeding rates for this patient's combination. Apixaban plus clopidogrel is an anticoagulant plus an antiplatelet. AC-4 compares dual, single and no antiplatelet therapy.","suggestion":"Limit the conclusion to continuing clopidogrel for this minor procedure, with local hemostasis and cardiologist involvement before any change. Identify the groups in the bleeding study or omit that comparison."},
+    {"check":"ambiguity","severity":"low","detail":"A's rationale says her cardiologist advised no change. The box says only that the cardiologist has not advised stopping either medicine. R06's physician recommendation concerns apixaban timing.","suggestion":"Say that the cardiologist has not recommended stopping clopidogrel."}
+  ]},
+  {"id":"R08","verdict":"fix","issues":[
+    {"check":"rationale","severity":"medium","detail":"D's rationale promises that stopping clopidogrel 'would lower her bleeding.' The interval before extraction is unspecified, platelet inhibition persists after stopping, and AC-4 reports clinically similar bleeding rates across antiplatelet groups. The claim could encourage a patient to skip doses for an uncertain benefit.","suggestion":"Explain that stopping clopidogrel does not increase socket bleeding and may provide little immediate bleeding benefit. Emphasize local hemostasis and the risk of stent thrombosis."},
+    {"check":"ambiguity","severity":"low","detail":"The stem asks students to rank seriousness, although A and C can both be fatal. The intended distinction is which risk rises specifically with clopidogrel interruption.","suggestion":"Ask which complication is most directly associated with stopping clopidogrel while continuing apixaban."}
+  ]},
+  {"id":"R09","verdict":"pass","issues":[]}
+]

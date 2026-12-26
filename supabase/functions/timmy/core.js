@@ -299,8 +299,10 @@ export function buildCorpus(hub, data, prefix){
   };
   /* a hub of courses (core.json's groups, Review of Systems): each lecture's course, and every lecture of some courses,
      for course() below */
-  const groupOf = new Map();
-  if (Array.isArray(core.groups) && core.groups.length) for (const l of core.lectures || []) if (l && l.group) groupOf.set(l.id, String(l.group));
+  /* core.json's timmyParts "lecture" (Boards, Sam 2026-12-16: a group of nine units passed the 95,000-token prompt): each
+     lecture is its own course here, so a question reads one unit's notes first; the groups still order Notes */
+  const groupOf = new Map(), byLec = core.timmyParts === "lecture";
+  if (Array.isArray(core.groups) && core.groups.length) for (const l of core.lectures || []) if (l && l.group) groupOf.set(l.id, byLec ? String(l.id) : String(l.group));
   const course = gs => lectures.filter(l => (gs || []).includes(groupOf.get(l.id))).map(l => l.id);
   return { hub, title: core.title || hub, prefix, lectures, units, text, part, groupOf, course };
 }

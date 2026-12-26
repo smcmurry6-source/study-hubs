@@ -1,0 +1,193 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Options A (4% articaine with epinephrine 1:100,000) and C (2% lidocaine with epinephrine 1:100,000) carry the same epinephrine concentration in the same 1.7-mL cartridge, so for the variable being tested (the vasoconstrictor's interaction with a tricyclic) they are interchangeable. Neither can be the single best answer, so a test-wise student strikes both, drops D as the weaker epinephrine, and is left with B without knowing the levonordefrin fact. The explanation calls C 'the tempting wrong answer' although A is identical for this purpose.",
+        "suggestion": "Replace A with an option that differs in the variable tested, e.g. '3% mepivacaine with no vasoconstrictor' (it tests that the interaction comes from the vasoconstrictor, not the anesthetic, and pairs with B's mepivacaine). Rewrite A's why line to match."
+      },
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The key rests entirely on a tricyclic exaggerating levonordefrin more than epinephrine. VC-5's printed quotes only say TCAs 'may prolong and exaggerate epinephrine activity', and VC-3's label quotes are about epinephrine; no quoted source mentions levonordefrin or its mainly alpha action. The claim fits standard teaching (TCAs potentiate norepinephrine and levonordefrin more than epinephrine), but the record as printed does not support the key or the B, C and D why lines.",
+        "suggestion": "Add the source sentence on levonordefrin (e.g. from the antidepressant article or a local-anesthesia text on TCA potentiation of norepinephrine and levonordefrin) to VC-5, or re-verify the record before release."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Which of these solutions would be expected to raise her blood pressure the most?' does not say per what amount; A to C are 1.7-mL cartridges and D is 1.8 mL, and the comparison only holds cartridge for cartridge.",
+        "suggestion": "Ask 'Cartridge for cartridge, which of these solutions...' or 'One cartridge of which solution...'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "LA-5's quotes show the AAPD's mepivacaine and bupivacaine rows, but no quote shows the lidocaine row (4.4 mg/kg, 2 mg/lb) or the AAPD's note that the label maximum is 7 mg/kg, which are the two numbers the key (B) and the main distractor (D) turn on. The values themselves are correct.",
+        "suggestion": "Add the AAPD table's lidocaine row and the footnote on the manufacturer's 7 mg/kg to LA-5's quotes."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "There is no patient box or age, yet the stem invokes the AAPD (a pediatric guideline) for 'a patient', and 'may explain' is weak wording for a single-best-answer stem (several properties 'may' contribute).",
+        "suggestion": "Either make the patient a child ('A 12-year-old says...') or drop 'According to the AAPD' (the pH fact is general pharmacology), and ask 'which property most likely explains the difference?'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and C are a mirror-image pair (acidity set to prolong shelf life vs alkalinity set to speed onset), which cues that one of the two is keyed; the key also repeats 'epinephrine' from the stem.",
+        "suggestion": "Optional: recast C so it is not the exact opposite of A, e.g. 'Its higher osmolality than the plain solution' or another plausible but wrong property."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 2 is generous for what is a recall item (the AAPD's pH statement).",
+        "suggestion": "Tag cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Based on the label maximum for patients under 70 kg' tells the student the label has a separate rule below 70 kg, which disarms D (the 600-mg, 8-cartridge limit for 70 kg or more) without the student having to know the weight cutoff.",
+        "suggestion": "Say 'Based on the prilocaine label maximum' and let the stated weight of 55 kg do the work."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "A pounding heart right after the injection, with sweating and faintness, is the classic picture of an epinephrine response (an intravascular deposit or simple sensitivity), which the AAPD quote in VC-11 lists as a common reason patients report an 'allergy'. It is not among the options, so C survives as the best choice offered, but the explanation, the C why line and the memory cue ('Pounding heart and faintness... fear, not allergy') teach that palpitations after an injection mean a psychogenic reaction and never mention the vasoconstrictor. That will mislead students on items that do offer an epinephrine reaction.",
+        "suggestion": "Either rewrite the 1998 episode as clearly vasovagal/psychogenic (she felt lightheaded, pale, nauseated and sweaty as the needle went in, her pulse was slow, and she recovered lying back) or keep 'heart pounded' and add to the explanation that an epinephrine response is the other common non-allergic cause. Ideally, once the vignette separates the two, add 'a response to the epinephrine in the cartridge' as a distractor."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A, B and D are all allergy or sensitivity options, and the box's explicit 'no rash, hives, swelling or wheezing' removes all three at once, leaving C as the only non-allergic choice.",
+        "suggestion": "Replace one allergy distractor with a non-allergic cause that the vignette rules out on other grounds (e.g. an epinephrine response, excluded by a slow pulse and pallor in the rewritten episode)."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D's why line rests only on the 1984 methylparaben date (the box's 'in Ohio in 1998' looks placed just for it) and does not say that D, like A and B, is excluded by the absence of any allergic sign. A's why line speaks of amide allergy, though she named 'Novocaine' (procaine, an ester) and the item never says that patients use that name for any dental anesthetic.",
+        "suggestion": "Add 'and she had no allergic signs' to D's line; in A's line, note that 'Novocaine' is a lay name for any dental injection and a 1998 cartridge was almost surely an amide."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Case set: R06 to R08 go on to plan an epinephrine-containing (sulfite-containing) anesthetic and a PSA block, which tells a student who reads ahead that the dentist has ruled out a drug or sulfite allergy, giving away A and B here.",
+        "suggestion": "Fine if the case set shows R05 before the later stems and does not allow going back; otherwise keep R06 to R08 neutral about the anesthetic until R05 is answered."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A to C are an ordered concentration series, so a student who only knows 'less epinephrine is safer' picks the extreme (C) without knowing the tricyclic interaction; only D tests the content.",
+        "suggestion": "Acceptable as written; if revised, replace A or B with a distractor outside the series."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B's why line says 'with a tricyclic the aim is the smallest epinephrine dose', but dose is total milligrams, not concentration: two cartridges of 1:200,000 equal one of 1:100,000. The point is that the needed volume carries half the epinephrine.",
+        "suggestion": "Reword: 'the same volume of 1:200,000 delivers half the epinephrine and anesthetizes about as well for a crown preparation.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "VC-5's quotes support 'exaggerate epinephrine activity' but not 'minimize the epinephrine dose' or 'especially levonordefrin', on which D's why line rests (same gap as R01).",
+        "suggestion": "Add the source sentences for both to VC-5."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Overlaps R01: both teach that a tricyclic exaggerates levonordefrin most, with nearly the same memory cue.",
+        "suggestion": "Accept as deliberate reinforcement, or refocus one item (e.g. this one on the total epinephrine limit for a tricyclic patient)."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the only hedged option ('could still be') and A the only absolute one ('reveals nothing... positive or negative'), a pattern test-wise students exploit.",
+        "suggestion": "Optional: reword A without the absolute, e.g. 'A negative aspiration is less reliable on the PSA block than elsewhere', or another plausible but wrong conclusion."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The box gives a brand name with a registered mark ('Spironolactone (Aldactone®)'); the bank otherwise uses generic names only.",
+        "suggestion": "Drop '(Aldactone®)'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Carboxyesterase' follows the label's spelling; the usual term is 'carboxylesterase', and texts often say 'plasma esterases'.",
+        "suggestion": "Optional: use 'plasma carboxylesterase' (or 'plasma esterases') in option B and the rationale."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why line says only that levonordefrin is a vasoconstrictor; the actual reason it fails is that the mepivacaine-levonordefrin cartridge also carries a bisulfite antioxidant, and no cited quote states that for this product (LA-10 quotes only articaine's metabisulfite and plain 3% mepivacaine being sulfite free).",
+        "suggestion": "Add 'and its cartridge contains a bisulfite antioxidant as well' to C's line, with a label quote for mepivacaine 2% with levonordefrin."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Each of the following is an amide EXCEPT one. Which is the EXCEPTION?' is wordy and repeats itself.",
+        "suggestion": "'Each of these local anesthetics is an amide EXCEPT which one?'"
+      }
+    ]
+  }
+]

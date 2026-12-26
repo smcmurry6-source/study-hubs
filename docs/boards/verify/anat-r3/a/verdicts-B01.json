@@ -1,0 +1,152 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem opens by restating the box findings and justifying the intubation ('Because the tense, enlarging ... already warrant immediate endotracheal intubation'), none of which is needed to answer the anatomy question.",
+        "suggestion": "Shorten: 'After the airway is secured, the surgical team prepares to expose the lingual artery in Lesser's triangle. Which pairing correctly describes the artery's plane and the ischemic or bleeding risk of ligation?'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "INR is 3.4 with active arterial bleeding, but the explanation goes straight to intubation and ligation and never mentions reversing warfarin.",
+        "suggestion": "Add one clause saying anticoagulation reversal proceeds in parallel with airway and surgical control, if a fact record supports it."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "The distractors do not test the mylohyoid rule. C (beyond the buccinator, lateral buccal space) is excluded by the stem's own words 'lingual cortex'. B puts a molar's cortical perforation 'beneath the lingual frenulum mucosa', a midline soft-tissue site that is not a perforation route for tooth 18. The real competitor, perforation above the mylohyoid attachment into the sublingual space, is never offered although the explanation and D's why line treat it as the main contrast.",
+        "suggestion": "Rewrite B as 'Perforation above the mylohyoid muscle attachment, routing pus into the sublingual space' and revise its why line: exit above the attachment collects beneath the oral floor mucosa, not primarily below the mandibular border."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem says pus collects 'below the left inferior mandibular border', and only D contains 'below' and 'submandibular', so it can be matched by wording alone.",
+        "suggestion": "Offering the 'above the mylohyoid' option removes most of the cue; also consider dropping the space names from all options so they state only the anatomical relationship."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "The auriculotemporal nerve in B arises from V3 just below the foramen ovale, so its proximal part does lie in the masticator space (CNV-8's own quote). The why line covers only its terminal branches. B is still wrong because of CN VII and the superficial temporal artery.",
+        "suggestion": "Replace the auriculotemporal nerve in B with the retromandibular vein or intraparotid lymph nodes, or acknowledge the nerve's proximal origin in the why line."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A, B and D all begin with 'Inferiorly'; the key alone begins with 'Through', so it stands out as the odd option.",
+        "suggestion": "Make openings parallel, e.g. C: 'Inferiorly through the posterior mediastinum to the diaphragm, risking descending necrotizing mediastinitis'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem goes from 'medially past the medial pterygoid' directly to breaching the alar fascia, skipping the parapharyngeal and retropharyngeal spaces that the explanation supplies.",
+        "suggestion": "Say 'extends medially through the parapharyngeal and retropharyngeal spaces and breaches the alar fascia ...'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D (ascending pharyngeal artery) is a weak distractor: it is a deep pharyngeal vessel with no relationship to the submandibular region or the mandibular border.",
+        "suggestion": "Consider the transverse facial artery, which is associated with a different major salivary gland (SAL-1)."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation's instruction to stop dental treatment and activate EMS for suspected stroke is correct, but the cited records support only the localization and the need not to misdiagnose stroke as Bell palsy.",
+        "suggestion": "Cite a stroke or medical-emergency fact record for the EMS step."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's why line says the sublingual gland accounts for only about 2% of stones; the source gives 2% for the sublingual and other minor salivary glands combined.",
+        "suggestion": "Change to 'which, together with the minor glands, accounts for only about 2% of salivary stones'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'High in calcium and phosphate' appears only in the key and is an intuitive match for 'stones', so the item can be partly guessed without knowing the duct anatomy.",
+        "suggestion": "Give another option a mineral-rich description with the wrong duct course, e.g. D: 'A narrow, downward-sloping duct draining acidic, viscous saliva high in calcium and phosphate', and adjust its why line."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "In the explanation, 'including crossing superior to the duct or the duct running deep without lingual nerve contact in 7.7% to 11.8% of cadaveric specimens' can be read as applying the percentage to both variants; the source gives it only for the no-contact variant.",
+        "suggestion": "Split it: 'The nerve occasionally crosses superior to the duct, and in 7.7% to 11.8% of cadaveric specimens the duct runs deep with no nerve contact.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem's opening modifier dangles ('Before transoral mucosal dissection ..., how does the lingual nerve typically course'), as if the course changes with surgery.",
+        "suggestion": "Reword: 'Transoral dissection along the right floor of the mouth is planned to retrieve the calculus. How does the lingual nerve typically course relative to the submandibular duct?'"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem names the injured nerve ('following injury to the lingual nerve in the oral floor'), removing the localization step and lowering the item below its tagged level 3, difficulty 3.",
+        "suggestion": "End the stem with 'Which neural pathway best accounts for the loss of taste?' or retag to cognitive level 2, difficulty 2."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Isolated bedside testing of bitter taste and touch on the circumvallate row is not a routine postoperative examination, so the vignette is somewhat contrived.",
+        "suggestion": "Simplify to 'taste and touch remain intact over the row of large papillae just anterior to the sulcus terminalis'."
+      }
+    ]
+  }
+]

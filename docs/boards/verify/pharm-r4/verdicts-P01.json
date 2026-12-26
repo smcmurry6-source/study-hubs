@@ -1,0 +1,6 @@
+[
+{"id":"R01","verdict":"pass","issues":[]},
+{"id":"R02","verdict":"pass","issues":[{"check":"rationale","severity":"low","detail":"Explanation states her fluconazole 'is already raising her INR' as fact; the box gives no new INR. Also regular-dose acetaminophen can modestly raise INR on warfarin, which is not acknowledged.","suggestion":"Say 'fluconazole can raise her INR' and optionally note that the dose is short-term and INR monitoring continues."}]},
+{"id":"R03","verdict":"pass","issues":[]},
+{"id":"R04","verdict":"pass","issues":[{"check":"ambiguity","severity":"low","detail":"Hives from 2015 is remote and many allergists would now allow cephalexin; the key depends on following the 2019 ADA table exactly. The stem does say 'under the 2019 ADA guideline', so this is acceptable.","suggestion":"Optional: note in the explanation that the guideline is conservative about any hives history."}]}
+]

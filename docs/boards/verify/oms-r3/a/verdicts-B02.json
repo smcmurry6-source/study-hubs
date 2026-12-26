@@ -1,0 +1,11 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "Options A and D are both neurapraxia (conduction block / focal demyelination with axons intact); the why lines label both 'Neurapraxia'. A student who sees they are the same class can drop both, leaving a two-way choice between B and C, and the obvious 'cut through' wording of B decides it.", "suggestion": "Replace D with a distinct grade, e.g. Sunderland III: 'Axons and endoneurium disrupted, perineurium and epineurium intact' (partial spontaneous recovery, often incomplete), with its own why line; keep A as the single neurapraxia option."},
+    {"check": "giveaway", "severity": "low", "detail": "The key alone carries the absolute 'every connective tissue layer' and the lay phrase 'Cut through', which makes it the most obviously severe option at a glance.", "suggestion": "Word options in parallel by structure affected, e.g. B: 'Transected: axons, endoneurium, perineurium and epineurium all divided'."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "tags", "severity": "medium", "detail": "The item tests a UK guideline (NICE TA1, 2000) on an exam for US dentists; the INBDE frames third molar decisions on the US AAOMS position. As a scored item it teaches a non-US, 25-year-old rule set as if it were board content.", "suggestion": "Either recast as an AAOMS item (e.g. which finding AAOMS treats as disease warranting surgical management) or keep the NICE contrast but tag it as enrichment/low-yield rather than core board content."},
+    {"check": "giveaway", "severity": "low", "detail": "The stem's opening sentence ('narrower than the US AAOMS position') tells the student to pick the most pathology-based option, which steers away from B, C and D without knowing the NICE list.", "suggestion": "Drop the first sentence; 'Under the UK NICE guidance (2000), which finding is an indication...' is enough to name the body."},
+    {"check": "current", "severity": "low", "detail": "The fact record itself says not to key NICE TA1 as current without checking the NICE page; the stem dates it to 2000, which is adequate, but the explanation speaks of it in the present tense.", "suggestion": "Confirm TA1 is still listed by NICE and keep the year in the stem."}
+  ]}
+]

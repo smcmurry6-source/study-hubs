@@ -1,0 +1,30 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The key A is worded as a minimal requirement ('Only a suspicion...'), while B, C and D each add a burden. Test-wise students can pick the option that asks the least.","suggestion":"Optionally phrase A as 'A good-faith suspicion based on what was observed' so it reads less like the odd one out."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"key","severity":"low","detail":"D reflects only the sustain talk. In MI a simple reflection of sustain talk can reinforce it, and the stronger move here is a double-sided reflection that also picks up the change talk the patient gave ('I know I should floss'). D is still clearly the best of the four.","suggestion":"Consider making D double-sided, e.g. \"You know flossing matters, and after a night shift it feels like one thing too many.\" Mention double-sided reflection in the explanation."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The stem's 'universal' points straight at the key's 'every patient, at every visit'. That is acceptable for a difficulty-1 recall item, but students can answer it from the word alone.","suggestion":"Optional: name the program without the word 'universal' (e.g. 'AHRQ's health literacy toolkit approach'), or accept it as an easy item."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The explanation says 'AAPD stresses', but the cited source is the joint AAPD/AAP clinical report. The stem correctly says AAPD/AAP.","suggestion":"Change it to 'The AAPD/AAP report stresses...'."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"Option C names her 'Ms. Lopez', but the stem never gives her name.","suggestion":"Give the name in the stem ('A 78-year-old woman, Ms. Lopez, ...') or say 'Addressing her as Ms. plus her last name...'."}
+]},
+{"id":"R06","verdict":"pass","issues":[]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"D's support is NIA's 'Talking With Your Older Patients' tip for hearing loss (face at eye level so the patient can lip-read). The patient is 52 and is watching an interpreter, so the cited advice fits only loosely. The usual interpreter guidance is to speak to the patient directly, not to the interpreter.","suggestion":"Reword D to 'Speak directly to him, not to the interpreter, while facing him', and tie the why line to that practice. Or drop 'NIA's advice' from the stem."},
+ {"check":"rationale","severity":"low","detail":"The explanation calls B the 'tempting wrong answer', but B is an obviously appropriate step, so the line adds little.","suggestion":"Name the wife as the subtle point instead: an adult companion may interpret at his request, but a minor may not."}
+]},
+{"id":"R08","verdict":"pass","issues":[]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"The options are in a scrambled order (Contemplation, Precontemplation, Action, Preparation). Stages have a natural sequence.","suggestion":"List them in model order (Precontemplation, Contemplation, Preparation, Action) and re-key to C, or keep the shuffle if the site randomizes the options."}
+]},
+{"id":"R10","verdict":"fix","issues":[
+ {"check":"ambiguity","severity":"medium","detail":"The box says 'No previous dental visits', but key D says the mother was 'told last year of the care and how to get it' without saying who told her. Read against the box, D looks contradictory. AAPD's test requires that a health care provider properly alerted the parent.","suggestion":"Make D explicit: 'A covered mother whose pediatrician explained last year the decay, the treatment needed and where to get it, and who never made an appointment.'"},
+ {"check":"ambiguity","severity":"low","detail":"B is offered as an 'added fact', but the box already shows caries in all four quadrants (A, J, K, T) and swelling by S. B therefore adds almost nothing new, which makes it a weak distractor.","suggestion":"Reword B to add genuinely new severity, e.g. 'Radiographs showing pulp involvement of every primary molar and a second abscess.'"}
+]}
+]

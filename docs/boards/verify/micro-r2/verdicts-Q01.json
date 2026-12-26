@@ -1,0 +1,78 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C is the only pair made from the most frequent first component (chitin in A and C) and the most frequent second component (peptidoglycan in C and D). B also mirrors C in reverse. These patterns point to C independently of the biology.",
+        "suggestion": "Use all four pairings of chitin or ergosterol first with lipopolysaccharide or peptidoglycan second. Replace A with chitin and lipopolysaccharide and B with ergosterol and lipopolysaccharide. Update their explanations and cite the bacterial outer membrane distinction."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "C is correct, but OMI-2 says only that bacteria use glucose to make dextran. It does not establish the exclusive glucose repeat asserted in the explanation and D rationale or describe direct enzymatic transfer to a growing chain with release of fructose. OMI-3 covers fermentation.",
+        "suggestion": "Add a source defining dextran as a glucose polymer and describing glucosyl transfer from sucrose with fructose release. Alternatively, ask which portion of sucrose plaque bacteria use to make dextran and limit the explanation to that relationship and fructose fermentation."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D describes the acquired pellicle. Removing plaque alone can leave an existing pellicle on tooth 30, so the starting surface for the first coating is slightly underspecified.",
+        "suggestion": "Start with a freshly polished enamel surface free of plaque and pellicle. Name the acquired pellicle in the explanation."
+      }
+    ]
+  }
+]

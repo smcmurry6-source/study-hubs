@@ -1,0 +1,176 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks what 'a 5-year cohort study' found without naming it, so the student has to recall one unnamed paper rather than a clinical principle. Other studies (the older hopeless and questionable false-positive data in PR-2) support the same direction, but the item as written is research trivia that a student cannot tie to a specific source.",
+        "suggestion": "Reframe as the general evidence: 'Studies of periodontal prognosis systems in patients on supportive care show which pattern?' or put it in a clinical frame (a tooth labeled hopeless in a compliant maintenance patient: what does the evidence say about its likely outcome?)."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and C are exact mirror images, which cues that the answer is one of the pair. B and D are then easy to eliminate.",
+        "suggestion": "Replace A with a non-mirror distractor, e.g. 'They predicted loss of questionable teeth better than loss of hopeless teeth' or 'Their accuracy was similar for teeth kept and teeth lost'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "As written this is a recall of a study finding (cognitive level 1), not application.",
+        "suggestion": "Tag cognitive level 1, or raise it to level 2 with the clinical reframe above."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B is the only option that 'replaces' standard care with a technology. A, C and D are all ordinary hygiene care, so a test-wise student picks B without knowing the EFP S3 supportive-care recommendations. A and D also overlap (interdental instruction is part of tailored instruction), so the three 'fits' options read as one idea.",
+        "suggestion": "Use 'fits' options that sound less certain, e.g. 'A powered toothbrush as an alternative to a manual one' (may be considered, PT-11) in place of D. Or key 'Adding sub-antimicrobial-dose doxycycline to her plaque removal' (suggests not) so the exception is not the only odd-sounding option."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation calls interdental instruction 'the tempting wrong answer', which is implausible: it is the most obviously appropriate option.",
+        "suggestion": "Name a genuinely tempting option, or drop the sentence."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The PT-4 quote that supports the key is cut off ('we suggest repe').",
+        "suggestion": "Quote R3.1 in full: 'In the presence of moderately deep residual pockets (4–5 mm), we suggest repeating subgingival instrumentation.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The only verbatim quote under PI-6 is about the 0.5 mm bone-loss reporting threshold. Nothing quoted supports the keyed point that baseline probing and radiographs are taken once the prosthesis is completed.",
+        "suggestion": "Add the workgroup 4 sentence recommending baseline radiographic and probing measurements after the implant-supported prosthesis is completed."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A (first yearly recall) has some defensibility: some guidance adds a radiograph about 1 year after loading as the reference once physiologic remodeling ends. The A why line does not acknowledge this.",
+        "suggestion": "In the A why, say that a later radiograph may be added after remodeling, but the baseline probing and radiograph are taken when the prosthesis is completed."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box says 'today' twice (chief complaint and findings), which points to 'Now'. C ('Only once bleeding is first noticed') is a weak, absolute distractor.",
+        "suggestion": "Replace C with a plausible timing, e.g. 'At the 2-week cement check' or 'After 3 months of function'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the only hedged option. C ('contraindicated') and D ('safe') are absolutes, which cues A.",
+        "suggestion": "Give one distractor a hedge too, e.g. 'Avoid them only in the first trimester, when organs form'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The box uses the brand name with a registered mark ('Arestin®'). D's 'at 1 mg a site' introduces a per-site dosing idea that the D why line never corrects (the 1 mg is per cartridge).",
+        "suggestion": "Use 'minocycline microspheres' alone, or drop the ®. Either drop the dose from D or add to its why line that 1 mg is per cartridge."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The key is the longest and most specific option ('in a non-linear, accelerating pattern'). D does not answer the question asked (it is about sequence, not rate) and is implausible ('only after ... fully resolved'), so the item is really a three-option same/slower/faster guess. A student who knows only that peri-implantitis is 'worse' gets it.",
+        "suggestion": "Make all four options parallel rate-and-pattern statements, e.g. A 'Slower, at a steady linear rate'; B 'At the same rate, in bursts'; C 'Faster, accelerating over time' (key); D 'Faster at first, then leveling off at a plateau'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The memory cue lists 'doxycycline' among the 'no' adjuncts while saying local antibiotics 'may be considered'. Locally delivered sustained-release doxycycline gel is one of those local antibiotics, so the cue teaches a wrong rule. The EFP 'no' is for systemic sub-antimicrobial-dose doxycycline. 'Antibiotic chips' is also inaccurate: the chip is the chlorhexidine product, and local antibiotics are gels, fibers or microspheres.",
+        "suggestion": "Reword: 'EFP adjuncts: local sustained-release chlorhexidine or local antibiotics \"may be considered\"; systemic low-dose doxycycline, probiotics, lasers, statin gels, NSAIDs: no.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "US-trained students may know that the 2015 ADA guideline graded sub-antimicrobial-dose doxycycline favorably. The stem names EFP S3, which handles this, but the A why line could make the contrast explicit.",
+        "suggestion": "Add to the A why line: 'other bodies have graded it differently; this item asks about EFP S3.'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B and D are mirror images, cueing the answer as one of the pair. Mobility degree 1 is listed only at tooth 30, which favors tooth 19 without any furcation knowledge.",
+        "suggestion": "Give both teeth the same mobility (or none), and replace B with a non-mirror distractor, e.g. 'Both will do equally well if regenerative surgery is done'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The C why line asserts that neither tooth is hopeless, but the box assigns no prognosis.",
+        "suggestion": "Say 'neither is described as hopeless', or add an assigned prognosis to the box."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only option with an intrabony defect and has the deepest pocket. B (horizontal) and C (Class I) are easy eliminations, so D is the only real competitor.",
+        "suggestion": "Make C a stronger distractor, e.g. 'Tooth 3: residual 6 mm pocket, Class II buccal furcation' (only 'suggested', weaker than A's 'recommended'), so it tests the strength of the recommendation."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key echoes the box's 'unchanged from baseline' wording. D (CBCT) is a weak distractor.",
+        "suggestion": "Rephrase C as 'Peri-implant health', and replace D with something plausible, e.g. 'Peri-implant mucositis, because plaque is present'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The PI-6 quote (the 0.5 mm threshold) does not support the baseline point. Nothing quoted defines mucositis or peri-implantitis for the A and B why lines.",
+        "suggestion": "Cite the workgroup 4 case definitions for mucositis and peri-implantitis, and the baseline-after-prosthesis sentence."
+      }
+    ]
+  }
+]

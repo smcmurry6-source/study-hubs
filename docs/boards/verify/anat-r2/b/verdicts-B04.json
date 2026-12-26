@@ -1,0 +1,126 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged fk FK2 (physics and chemistry explaining normal biology and pathobiology), which does not match a genetic/congenital syndrome and pharyngeal pouch embryology item.",
+        "suggestion": "Change fk tag from FK2 to FK4 (genetic, congenital, and developmental diseases and conditions) or FK1."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem asks 'Which genetic locus explains this syndrome', whereas the options name specific genetic alterations ('IRF6 loss-of-function variant' and '22q11.2 microdeletion') rather than purely chromosomal loci.",
+        "suggestion": "Replace 'Which genetic locus' with 'Which genetic alteration' or 'Which genetic etiology'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The chief complaint states milk has come out his nose 'since starting school 6 months ago' in a 6-year-old, which is slightly unusual onset wording for a congenital submucous cleft palate unless newly noticed or unmasked by adenoid involution.",
+        "suggestion": "Reword to 'His teacher noticed his speech sounds nasal since starting school 6 months ago, and milk sometimes comes out his nose.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Structural convergence cue across options A, C, and D: Key A is the only option combining both the basal lamina/type IV collagen axis (contrasted in D) and the Type I hemidesmosome/apical distribution axis (contrasted in C), whereas C mentions only hemidesmosomes and D mentions only basal lamina composition. A test-wise student can identify A as the composite answer without knowing the histology.",
+        "suggestion": "Make all four options structurally parallel by having each specify both the basal lamina composition and the epithelial/hemidesmosome attachment pattern (for example, pair C with a basal lamina description and pair D with a hemidesmosome distribution)."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged fk FK4 (genetic, congenital, and developmental diseases and conditions), which does not match an acquired pulpal hypoxia and neurobiology item.",
+        "suggestion": "Change fk tag from FK4 to FK1 (systems-level structure and function) or FK6 (disease-specific pathology)."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Options A and D use the abbreviation 'EPT', while the patient box writes 'electric pulp testing' without introducing the acronym.",
+        "suggestion": "Write 'electric pulp testing (EPT)' in Current Findings or spell out 'electric pulp testing' in options A and D."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged fk FK4 (genetic, congenital, and developmental diseases and conditions), which does not fit acquired submandibular sialolithiasis and diagnostic imaging.",
+        "suggestion": "Change fk tag from FK4 to FK6 (disease-specific pathology) or FK3 (characteristics and use of diagnostic technologies)."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The 19-year-old patient's chief complaint states his upper front teeth have had white bands 'since they came in 12 years ago' (age 7), whereas Current Findings specify teeth 6 through 11—including maxillary canines (teeth 6 and 11), which normally erupt around ages 11 to 12.",
+        "suggestion": "Change 'since they came in 12 years ago' to 'ever since my adult front teeth came in' (or restrict the clinical findings to incisors 7 through 10)."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged fk FK1 (development, structure, and function), which is plausible, though FK4 (genetic, congenital, and developmental diseases and conditions) maps more directly to a congenital thyroglossal duct cyst.",
+        "suggestion": "Consider updating fk tag to FK4."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Key C and the explanation describe reparative dentin categorically as atubular; while this aligns verbatim with the cited source (EDP-6) and C remains unambiguously the single best answer, standard oral histology texts note reparative dentin can range from atubular to sparsely and irregularly tubular (non-continuous with primary/secondary tubules).",
+        "suggestion": "Add a brief parenthetical in the explanation noting that reparative dentin is atubular or contains only sparse, irregular, non-continuous tubules."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Current Findings report clear serous flow from the unaffected right parotid papilla opposite tooth 2 without mentioning findings on the operated left side, which reads slightly tangentially.",
+        "suggestion": "Note clear serous flow bilaterally (or note mildly reduced clear flow from the left parotid papilla opposite tooth 15 with normal flow on the right opposite tooth 2)."
+      }
+    ]
+  }
+]

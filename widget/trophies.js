@@ -133,7 +133,7 @@
       '<p class="sht-show-d">' + esc(secret ? t.clue : retired ? "You filled all 32 teeth of the arch. The chart is gone; the trophy stays yours." : t.d + ".") + "</p>" +
       (sh ? '<div class="sht-meter"><p><b class="num">' + esc(sh.label) + "</b>" + (sh.n ? " of the class " + (secret ? "has found it" : "has it") : "") + "</p>" +
         '<span class="sht-mbar" aria-hidden="true"><i style="width:' + Math.max(sh.n ? 2 : 0, Math.min(100, sh.p)).toFixed(1) + '%"></i></span></div>'
-        : k === "bowling" && s === "won" ? '<div class="sht-meter"><p>Won on this device.</p></div>' : "") +
+        : t.device && s === "won" ? '<div class="sht-meter"><p>Won on this device.</p></div>' : "") +
       "</div></div>";
   }
   /* what the showcase opens on: your rarest trophy, or the next one to win */

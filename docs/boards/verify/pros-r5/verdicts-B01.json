@@ -1,0 +1,87 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue says less than 40%. The auxiliary-retention criterion in TPR-6 also includes exactly 40%. None of the choices is on that boundary.",
+        "suggestion": "Use '40% or less of its diameter' in the cue to match the cited criterion."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "B says to keep the planned margin, but the case and stem never specify that margin. The 18 mm in the box is bone height. Keeping a preexisting 2 mm margin, for example, would conflict with the review's 4 mm recommendation. The explanation silently assumes the plan already follows that recommendation.",
+        "suggestion": "State that the provisional plan allows 4 mm anterior to the most anterior point of the mental foramen. Ask whether the negative panoramic finding alone justifies changing that allowance."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A pairs 'self-aligning' with 'accommodate implant angulation,' which makes its rationale especially easy to infer from the wording. The important qualification about insert range appears only in the feedback.",
+        "suggestion": "Use 'Locator studs with extended-range inserts to accommodate implant angulation' for A. Retain the explanation about checking the actual range and insertion path."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The reference to McLean's limit adds a named threshold that students never use. The patient box already describes the open margin, soft dentin and radiolucency.",
+        "suggestion": "Ask 'What most likely explains the distal findings at the crown margin on tooth 12?' Leave the historical fit limit for an item that assesses it."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Identifying B requires direct recall of the first step in a named sequence. No finding about tooth 11 changes the answer.",
+        "suggestion": "Use cognitive level 1 for recall, or keep level 2 and ask which property to compare first using descriptions of the tabs."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

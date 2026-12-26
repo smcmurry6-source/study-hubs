@@ -1,0 +1,140 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Case-set cue: R02's stem opens 'At a later visit, nitrous oxide/oxygen is started', which tells a student who can see the next item that something in the box argued against the gas at this visit. It does not name the reason, so the key is not given away.",
+        "suggestion": "Show the set one item at a time with no look-ahead, or open R02 with a neutral 'Nitrous oxide/oxygen is started for the two restorations' so it does not hint at R01."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Case-set cue: later stems say the blocks are given under the gas (R03 'Both mandibular blocks will use 2% lidocaine ... under the gas', R05, R06). A student who reads ahead learns that local anesthesia is still needed with nitrous oxide, which rules out D and points to A.",
+        "suggestion": "Present the set strictly in order with no going back or ahead, or move R02 so it is answered before any stem that mentions the blocks."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Options C and D overlap. D ('Use the lidocaine label maximum of 7 mg/kg as his limit') is itself a way of calculating his maximum total dose from his body weight, which is what the key C says. D is wrong only because of its number, while C gives no number. A test-wise student picks the broad option over the specific one without knowing the AAPD's 4.4 mg/kg.",
+        "suggestion": "Make the options parallel and separate. One way: C 'Calculate his maximum from his weight at 4.4 mg/kg (220 mg)', D 'Calculate his maximum from his weight at 7 mg/kg (350 mg)', B 'Use the adult total of 500 mg', with A kept as the documentation option. Another way: keep C as written and replace D with a step that is wrong and does not use his weight, such as 'Skip a weight-based limit, since he is over 45 kg'."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A ('Chart the gas only as on or off, with no concentration or times') is not a believable plan, and it is a charting step rather than something done 'before the first injection', so students drop it at once.",
+        "suggestion": "Replace it with a believable wrong step, such as 'Use the same cartridge count as for an adult, since he is 15', or reword it as 'Record only the local anesthetic dose; the gas needs no dose record'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says the AAPD's advice applies to 'young or sedated patients, and he is both'. At 15 years and 50 kg he is hardly 'young' in the sense the AAPD means (small children close to the dose ceiling). He qualifies as sedated (nitrous oxide/oxygen), and that is enough.",
+        "suggestion": "Say 'he is sedated with nitrous oxide/oxygen' rather than 'he is both'. You could also add the AAPD's advice to lower the calculated maximum when other CNS depressants are given (LA-25)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Many textbooks teach 100% oxygen for '3 to 5 minutes' after nitrous oxide. A ('about 2 to 3 minutes') shares the 3 with that range, so a student taught 3 to 5 minutes may hesitate between A and B. The stem's 'Following the AAPD' does settle it on B.",
+        "suggestion": "Move A clear of the 3-5 minute range, for example '100% oxygen for about 1 minute', and keep the why line's point about the 2-3 minute recovery time."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "In this 2x2 design, the 'at 15 he is old enough not to need precautions' half is hard to believe, so A and D go at once and the item becomes a 50/50 between B and C on which numbness lasts longer.",
+        "suggestion": "Make the second half more believable, for example 'he only needs to avoid hot drinks' versus 'he should take precautions against biting his lip and cheek', so both halves need knowledge."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "B ('Despite the shock, numbness without tingling is a different problem from paresthesia') reads awkwardly: 'Despite the shock' does not connect to the rest of the claim, and the option tests a point of vocabulary where other sources really do use 'paresthesia' differently. The stem's 'agrees with the AAPD's guidance' saves the key.",
+        "suggestion": "Reword B as 'Numbness without tingling is not paresthesia, so the shock is unrelated to it', so it states one clear claim the AAPD's definition contradicts."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key (500 mg) is the only round number, and a student who has only memorized '500 mg' picks it without doing the weight calculation. Knowing the 500 mg total is part of what the item tests, so this is minor.",
+        "suggestion": "You could add a round-number distractor, such as 300 mg (the older 4.4 mg/kg teaching total), in place of 262 mg, so the key is not the only round figure."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says the 0.2 mg epinephrine ceiling is reached 'at about 20 mL (roughly 11 cartridges)'. 20 mL divided by 1.7 mL cartridges is about 11.8, so nearly 12 cartridges, and 11 cartridges hold about 0.19 mg.",
+        "suggestion": "Write 'at about 20 mL (11 to 12 cartridges of 1.7 mL)'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A's reason 'since it outperforms 2% lidocaine for this' is vague ('for this'). The cited review's comparison was against 2% lidocaine with 1:80,000 epinephrine, the UK cartridge, not the 1:100,000 used in the stem.",
+        "suggestion": "Write 'Add a 4% articaine buccal infiltration, which is more effective than 2% lidocaine as a supplement in a painful mandibular molar'. You could note the 1:80,000 comparator in the citation's conditions."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D's why line rests only on the review's 'second-line' tier. It leaves out the clinical reason: his lip and tongue are already numb, so the block has taken, and repeating it adds little pulpal anesthesia compared with a supplemental infiltration or an intraosseous injection.",
+        "suggestion": "Add to D's why line: 'His numb lip and tongue show the block has already taken; repeating it does little for the pulp.'"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem does not say why the visit ended before the pulp was removed while the tooth still throbs (anesthesia still failing after R08's supplement? no time?). Emergency care for symptomatic irreversible pulpitis is pulpal debridement, so a student may read the scenario as poor care.",
+        "suggestion": "Give the reason, for example 'Pulpal anesthesia cannot be achieved despite supplemental injections; the tooth is temporized and he is rebooked', so the premedication question follows naturally."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "C's why line says 'pulp treatment, not an antibiotic, is its emergency care', where 'its' refers to the ADA, but the cited support for that clause is EN-99 (the ESE S3 guideline), not the ADA record AB-1.",
+        "suggestion": "Attribute that clause to the ESE (or write 'and pulp treatment, not an antibiotic, is the emergency care'), or cite the ADA guideline's definitive conservative dental treatment wording."
+      }
+    ]
+  }
+]

@@ -32,6 +32,131 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-26 (Boards branch only, Deep Pocket: every window)** — How the story ends. The day after the last night, the clock is mended and somebody goes home ("Ten past four"). Then a talk a day, and on the third evening the whole street has a lamp lit ("Every window"). Seven more talks follow, one every few days. Dr. Linwood and Sweet come by the practice, the wrappers on the notice board spell out the whole message with Maggie's letter under it, whoever's turn it is has a light on while you're down, and all five films can be watched again from the almanac. Lines, notices and the paper catch up with what has happened.
+  Files: `rules/finale.js`, `regions/every.js`, `data/every.js`, `world/every-film.js`, `ui/lamp.js`, `ui/board.js` in `src/boards/pocket/`, `tools/pocket/bake/every.glsl`.
+- **2026-12-26 (Boards branch only, Deep Pocket: the last night)** — The night in Dr. Linwood's mouth. What you're up against is The Dust: it has no attack and can't be lost to, it settles on an instrument in your hand each turn, and a right answer blows it off. Eight small gray places, one for every region, each back in color once it's clear, with everybody you've met helping from above and three old germs pushing from below. A camp halfway, and a short film on the way home. After it, nights are nights again.
+  Files: `rules/dust.js`, `last.js`, `world/linwood.js`, `regions/finale.js`, `data/finale.js` in `src/boards/pocket/`, `tools/pocket/bake/linwood.glsl`, `hums.glsl`, `tools/ci/game-last.test.js`.
+- **2026-12-26 (Boards branch only, Deep Pocket: the end of the story begins)** — Once all eight places are healed, the people in the practice start looking across the street, and Rosa has her coat on. Two short films (who lives in the house opposite, and what was in the envelope), somebody small on the mat the day after, and a talk in the chair. The last night comes next (DP-18b). Also: the places to go open an act at a time instead of all seven at once (a save that was further on keeps what it had), and a slow double tap on Collect no longer uses up the notice board's swap. CI plays the game in two jobs, half in each.
+  Files: `rules/finale.js`, `data/finale.js`, `world/finale-film.js`, `regions/finale.js` in `src/boards/pocket/`, `tools/pocket/bake/finale.glsl`.
+- **2026-12-25 (Boards branch only, Deep Pocket: The Night Fair's sound, and how Pip's story ends)** — The Night Fair has two songs of its own on a calliope and a music box, with five notes that go backward until you put the first night right, voices for its five germs, a crowd that isn't there, and a short film after Pip's third night: a show with nobody at it, five notes whistled through a gap, every light stopping, what was behind the mask, and the eight candy wrappers read out at last.
+  Files: `tools/pocket/music/fairground.py`, `src/boards/pocket/world/fair-film.js`, `regions/fair.js`.
+- **2026-12-25 (Boards branch only, Deep Pocket: the cat is Mason)** — Timmy names the cat in the opening ("Mason. You look like a Mason."), and the cat has that name everywhere in the game. The film is as long as it was.
+- **2026-12-25 (Boards branch only, Deep Pocket: The Night Fair)** — The eighth and last place to go at night, once Nell's story is told: a fair with every light on and nobody there. Five new germs (Toffee sticks two of your instruments together; the Mirror Maze gives back a fifth of what you did last turn; the Ringmaster has three acts, each a trick from a boss you've met), five people to meet, stalls that take one small bet a stop at the odds painted on the sign, Pip's three nights, and who has been leaving the candy. Its own music, sounds and film come next (DP-17b).
+- **2026-12-25 (Boards branch only, Deep Pocket: The Red Line's sound, and how Nell's story ends)** — The Red Line has two songs of its own, voices for its six germs, wheels over the joints and a heartbeat, a train you can hear brake, whistle and leave, and a short film after Nell's third night: a runaway engine that has stopped, a bell, a swept platform with nobody on it, music up the hill, and a stop back on the map in crayon.
+  Files: `tools/pocket/music/trains.py`, `src/boards/pocket/world/redline-film.js`, `regions/redline.js`.
+- **2026-12-25 (Boards branch only, Deep Pocket: The Red Line)** — A seventh place to go at night, once Professor Quill's story is told: a night train through the bloodstream that keeps moving. Every third turn it pulls into a station, which gives you 1 more energy and makes each germ hit 1 harder. Five new germs (The Gauge minds how hard you hit it; The Storm is a runaway engine with three cars), five passengers to meet, Nell's three nights, and a stop somebody scratched off the map. Its own music, sounds and film come next (DP-16b).
+
+- **2026-12-25 (Boards branch only, Deep Pocket: Echo Caverns' sound, and the end of Act 2)** — Echo Caverns has two songs of its own, voices for its five germs, drips and wings in the dark, a sound for the room lighting up and one for it going out, and a short film after Professor Quill's third night: a riddle in four pieces, somebody who says good night first, the last of A.L.'s notes, and a board with a pin for every candy wrapper.
+  Files: `tools/pocket/music/caverns.py`, `src/boards/pocket/world/echo-film.js`, `regions/echo.js`.
+- **2026-12-25 (Boards branch only, Deep Pocket: Echo Caverns)** — A sixth place to go at night, once Fern's story is told: a dark cathedral of bone hung with x-ray films. Each right answer in a row lights more of the room, and a wrong one puts it out. Five new germs (Echo hides its move until you light it; Old Wisdom comes apart a piece at a time), five people to meet, Professor Quill's three nights, and the last of the tidy notes. Its own music, sounds and film come next (DP-15b).
+
+- **2026-12-25 (Boards branch only, Deep Pocket: Papilla Meadows' sound, and how Fern's story ends)** — Papilla Meadows has two songs of its own, voices for its five germs, crickets and frogs, and a short film after Fern's third night: a bath, a bench with nobody on it, five notes the whole meadow knows, and a light across the street.
+  It can be skipped, is told in words if its pictures don't load, and plays again from the almanac.
+- **2026-12-25 (Boards branch only, Deep Pocket: Papilla Meadows)** — A fifth place to go at night, once Gus's story is told: a pink meadow under a big moon, with mushrooms people live in. A mushroom grows beside Timmy and opens every third turn, to heal, Block or dose every germ. Five new germs (Candida, whose white coat wipes off,
+  Fever, who sleeps until you're low, Lacework and her webs, the Crater, who mostly hurts itself, and Old Shaggy, who wants a bath), five new people to meet, and three nights with Fern, who prefers plants. Flowers come up as it heals.
+- **2026-12-25 (Boards branch only, Deep Pocket: Bridgeworks' sound, and how Gus's story ends)** — Bridgeworks has two songs of its own, voices for its five germs, gulls and a tug in the distance, a bell on the cable car, and a short film after Gus's third night: who hums to Bruxa, what's in Rosa's bag, and a clock nobody came back for.
+- **2026-12-25 (Boards branch only, Deep Pocket: Bridgeworks)** — A fourth place to go at night, once Captain Juno's story is told: a harbor of gold crowns at sunset, with cable cars that swap two stops on the map, five new germs (the Loose Screw, the Overbite, the Elastic, the Dentures and Bruxa, who grinds in her sleep), five new people to meet, and three nights with Gus, who mends clocks. The
+  lights come on along the wharf as it heals.
+- **2026-12-24 (Boards branch only, Deep Pocket: the Canals' sound, and the end of Act 1)** — The Canals have two songs of their own, voices for their five germs, the sound of the water, and a short film after Juno's third night: an arrow in the wall, two sets of initials, and somebody who has been down there before you.
+- **2026-12-24 (Boards branch only, Deep Pocket: the Canals)** — A third place to go at night, once Dot's story is told: a flooded brick city under the tooth, five new germs (the Wisp, which zaps whoever touches it, E. faecalis, which gets up again, the Raft, four in one boat, the Fourth Canal, which hides, and the Old Lodger), five new people
+  to meet, a map that bends out of sight with a side canal to look for, and three nights with Captain Juno, who runs the ferry. The water clears as it heals.
+- **2026-12-24 (Boards branch only, Deep Pocket: Enamel Heights)** — A second place to go at night, once Marlo's story is told: a snowy mountain with an old sugar mine, five new germs (Mutans, Lacto, the Gremlin, White Spot and The Cavity), five new people to meet, snow that melts 2 of your
+  Block a turn unless a Sealant is set, and three nights with Dot, the baker. It heals as Gumwood does, and tonight's sheet asks which of the two to go to. Its own songs and film come next (DP-11b). A region has its own script and pictures, fetched the first time a night goes there.
+- **2026-12-24 (Boards branch only, Deep Pocket: how Marlo's story ends)** — After Gumwood's third night the story ends in a short film, not a talk: the raft goes, Marlo's last visit, Rosa's drawer, and the lighthouse. It can be skipped, is told in words if its pictures don't
+  come, and can be watched again from the almanac's Stories page. Closing the game before a night's closing scene no longer leaves Continue stuck. `tools/pocket/reel.js` records such a film with its sound; `tools/pocket/sounds.mjs` fetches the game's sound from the audio site.
+- **2026-12-24 (Boards branch only, Deep Pocket: music that listens)** — The music follows what's going on: it steps back while you read, builds as the last germ goes down, thins out when you're low, speeds up for a boss's last quarter, and plays you home after a loss. Camps,
+  the peddler, strangers, stories and seasons each have their own version, a region gains an instrument as it heals, and there are two songs for Gumwood and three for each time of day. Finish a set of decorations and its tune joins the practice's radio, which has a page in the
+  almanac. For agents: what sound there is moved to `sound/list.json`, served as `game/sound.json`; new test `tools/ci/game-music.js` ([ART_AND_SOUND.md](docs/boards/game/ART_AND_SOUND.md), DP-10c).
+- **2026-12-24 (Boards branch only, Deep Pocket: the notice board and the almanac)** — A notice board out in front of the practice has three small jobs that pay a little and never run out, sixty milestones that give keepsakes and new
+  instruments, and an almanac of the germs, instruments, charms, ideas and stories you've met, with how often you're right when you say you're sure. The first night after a week or more away is a gentle one. For agents: the save is
+  version 4 (`met`); the Library's sheets, Build and the catalog are in `more.js` now ([BUILD.md](docs/boards/game/BUILD.md), DP-10a).
+- **2026-12-24 (Boards branch only, Deep Pocket: what you take down with you)** — A small germ you've befriended can come along at night: it rides on Timmy, does one small thing, says something by the fire, and gets better with nights together. Friends
+  live in the Terrarium. The kits have outfits, each of the sixteen moods has its own weather in the pocket, and once Gumwood's story is done you can go down deeper for more money, a step at a time. For agents: the save is version 3 (`put`); new game code goes
+  in `more.js` ([BUILD.md](docs/boards/game/BUILD.md), DP-10).
+- **2026-12-24 (Boards branch only, Deep Pocket: room to move)** — The practice's rooms are a third bigger each way, with people and furniture the same size. The letters, plants and drawings patients leave can be moved: "Move your
+  things", then tap, drag or use the arrow keys, and turn them, put them in the yard or back in the box. Outside you can hear rain, wind, birds and, on summer nights, crickets, with the day's own weather.
+- **2026-12-23 (Boards branch only, Deep Pocket's rooms)** — The practice has fourteen rooms, each at three levels. One you haven't bought is lawn with a few wildflowers, and buying it plays a short build. Every room changes the night or
+  the day: more patients, a sharper bag, a charm kept for next time, and a Library where reading a section of the hub's notes makes that unit's right answers pay more that night.
+  (`src/boards/pocket/{data/{rooms,day-rooms}.js,world/plan.js,learn/notes.js,ui/library.js}`, the `rooms` sheet; checks in `game-data`, `game-bank`, `game-rules`, `game-save` and `game-play.js --only rooms`)
+- **2026-12-23 (Boards branch only, Deep Pocket by day)** — Patients come to the practice by day: the boards hub's cases, each with a face, a name and the patient box in the exam's
+  layout. Answer all their questions with nothing said until the last, then go over them one by one (Rounds). $25 for each right answer, $60 more and a small thank-you for the
+  wall when 60% or more are right; otherwise they come back in a few days. Two a day, more if you want them. (`src/boards/pocket/{day.js,ui/day.js,learn/cases.js,data/people.js}`,
+  the `people` sheet; checks in `game-bank`, `game-save`, `game-data` and `game-play.js --only visits`)
+- **2026-12-23 (Boards branch only, why Deep Pocket is quiet)** — On an iPhone or iPad, "Play with sound" says to turn off silent mode, which mutes the game, and the help's Sound part
+  says what the sound is doing. A mute from before the game had real sound no longer counts as the answer to "Play with sound".
+- **2026-12-23 (Boards branch only, Deep Pocket's sound)** — Deep Pocket has music and sound effects: a main theme, Gumwood's calm and fight music, the
+  clinic in the morning, evening and at night, a boss theme, and 68 effects (every instrument, every germ's voice, footsteps, the right-answer note that climbs). The title asks "Play with
+  sound" or "Play quietly", the speaker button is always on screen, and the help has a slider each for music and effects. Made from code in `tools/pocket/music/` and never committed: the
+  files are on the audio site (study-hubs-audio #3, merged the same day). (`src/boards/pocket/sound/`, `tools/pocket/push.mjs`,
+  `hubs/boards/content/game.json`; checks in `game-data`, `game-save` and `game-play.js --only sound`)
+- **2026-12-23 (Boards branch only, Deep Pocket's Gumwood finished)** — Every germ in Gumwood now has its own look and moves, up to Old Calculus and The Red
+  Complex on their raft. There are five people to meet on the way down, Marlo has a story over three nights, and the village heals for good as you clear it, with a
+  flower wherever it used to bleed. The map has a picture of the way down. The game's pictures are about half the size they were (a sheet is two files,
+  `<name>.webp` and `<name>-shape.webp`). `node tools/pocket/look.js` takes pictures of every move and screen; the recipe for the next seven regions is in
+  `docs/boards/game/ART_AND_SOUND.md`.
+- **2026-12-23 (Boards branch only, Deep Pocket's whole night)** — A night in Deep Pocket is now a path you choose: fights with one to three
+  germs, an instrument to take after each, charms, a camp to sleep or polish at, a peddler, someone to meet, and a tough one at the end. It teaches
+  one new thing a night for the first ten, finds you a new instrument for every night you clear, and picks up from any stop. All 60 instruments and 40
+  charms have a picture. New checks: `tools/ci/game-data.test.js`, and `tools/ci/game-play.js` plays whole nights and opens every kind of stop at four sizes.
+  **`migration_v111.sql` applied** (Sam: "Merge the migration"): the game's save now also goes to the server, with the weekly challenge, class boss, visits and
+  gifts ready for their pages (DP-19). A job, `sh-game`, runs every 5 minutes. No existing function changed.
+- **2026-12-23 (Boards branch only, Deep Pocket keeps your fight)** — Leave, close or reload Deep Pocket in the middle of a fight and
+  it picks up at the same question or hand, with every answer and dollar kept. Two devices' saves are put together without losing
+  money or rooms. `migration_v111.sql` (the save on the server, the weekly challenge, the class boss, visits and gifts; **not applied**), its suite
+  `tools/release/game.js`, and `tools/ci/game-save.test.js`.
+- **2026-12-23 (Boards branch only, Deep Pocket moves in)** — The boards hub's arcade now has Deep Pocket: Timmy fights a grumpy
+  germ in a gum pocket, every turn starts with a question from the hub's whole bank, and the pay builds a small practice. Answers
+  count toward progress and Today's set, once each. It replaces Chairside, whose code, tests and two trophies are gone (the site
+  has 27 again). Source `src/boards/pocket/`, built by `tools/build-boards.js`; tests `tools/ci/game-{rules,bank}.test.js` and
+  `game-play.js`. `migration_v110.sql` (still not applied) now names `deep-pocket` and no longer adds `get_today_reach`.
+- **2026-12-23 (Boards branch only, the full-length exam)** — The mock's page on Boards now has the whole INBDE: 500 questions in
+  six 105-minute sections, in the real proportions, taken a section at a time with scores held until the end; Mini (250) and Micro (125) are the same
+  exam at half and a quarter the length. New engine files
+  `widget/mock-exam.js` and `.css`, fetched only on a hub with `mock.exam` in its `core.json`; other hubs' mocks are unchanged.
+- **2026-12-22 (Boards branch only, head and neck anatomy)** — Added 60 checked questions with explanations for every choice,
+  including 18 in five patient cases. All 19 boards units now have their checked questions. The public site is unchanged.
+- **2026-12-22 (Boards branch only, oral surgery)** — Added the last 3 checked questions (which biopsy to take, a third molar
+  blocking the second molar, axonotmesis), so oral surgery has all 48. Reworded the explanations of one biopsy question.
+- **2026-12-22 (Boards branch only, oral pathology and oral medicine)** — Added 87 checked questions with explanations for
+  every choice, including 42 in ten patient cases, and eleven licensed images. The public site is unchanged.
+  [Review history](docs/boards/HISTORY.md).
+
+- **2026-12-22 (Boards branch only, T-21)** — Added 12 checked questions. Endodontics now has
+  72, Anesthesia 36 and Professionalism 72. Restored a three-question facial pain case and
+  clarified drug precautions, consent and interpreter access. [Review history](docs/boards/HISTORY.md).
+
+- **2026-12-21 (Boards branch only, Periodontics)** — Added 26 checked questions for a total of 84.
+  Two new cases cover implant care and recession. The notes explain how to estimate attachment loss
+  and reassess implant treatment. [Review history](docs/boards/HISTORY.md).
+
+- **2026-12-20 (Boards branch only, oral radiology and imaging)** — Added 60 checked questions,
+  including 30 in seven patient cases. Six licensed radiographs appear with credits.
+  Corrected the ADA caries source date. [Boards](vault/hubs/boards.md).
+
+- **2026-12-19 (Boards branch only, oral radiology and imaging)** — Added U6 as upcoming with
+  two levels of notes, five licensed radiographs and a plan for 60 questions. [Boards](vault/hubs/boards.md).
+
+- **2026-12-19 (Boards branch only, general and systemic pathology)** — Added 36 checked questions
+  with explanations for every option, including 11 in three cases. [Boards](vault/hubs/boards.md).
+
+- **2026-12-19 (Boards branch only, general and systemic pathology)** — Added U4 as upcoming with Core
+  and Deep dive notes for seven sections and a plan for 36 questions. [Boards](vault/hubs/boards.md).
+
+- **2026-12-18 (Boards branch only, microbiology and immunology)** — Added U3 as upcoming with two levels
+  of notes and a plan for 60 questions. The public site is unchanged. [Boards](vault/hubs/boards.md).
+- **2026-12-18 (Boards branch only, physiology)** — Added 36 checked questions with explanations,
+  including three patient cases. The public site is unchanged. [Boards](vault/hubs/boards.md).
+- **2026-12-15 (Boards branch only, pediatric dentistry)** — Added U12 as upcoming with Core and Deep dive notes
+  and a plan for six cases and 36 standalone questions. The public site is unchanged. [Boards](vault/hubs/boards.md).
+- **2026-12-15 (Boards branch only, Chairside)** — The clinic now fills the viewport. Choose a shift in the
+  treatment room, see the same illustrated patient from the day sheet through Rounds and review one question
+  at a time. Practice record holds the weekly goal and unit windows. [Boards](vault/hubs/boards.md).
+- **2026-12-14 (Boards branch only, Chairside T-17)** — Half and Full shifts end with an attending’s case.
+  Added six protocols, unit windows, practice weeks, optional sound and two on-device trophies. Migration v110
+  is pending. [First audit](vault/hubs/boards.md).
+- **2026-12-14 (Boards branch only, Chairside T-16)** — Today's shift shares the drill. Quick visits give
+  immediate feedback and booked cases end in Rounds. Added same-day resume and confidence scoring. The converter
+  enables spaced review and both exam blocks. No launch or live database changes. [Boards](vault/hubs/boards.md).
 - **2026-12-14 (Boards T-14, shared engine, Codex)** — Hubs can offer timed standalone and case blocks alongside
   the usual mock. Each case stays together. The countdown continues across a reload and submits at zero.
   Updated About and Ask Timmy's help. [Boards integration](vault/tasks/2026-11-22-boards-onto-the-engine.md)

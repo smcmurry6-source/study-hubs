@@ -1,0 +1,60 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A, B and D all assert a directional difference in an unreported measurement. C alone makes a general inference from the one reported observation. A student can pick C by rejecting every 'more' or 'higher' comparison without knowing oral ecology.",
+        "suggestion": "Give site-specific species data and use four parallel interpretations of those data. For example, show reversed proportions of the same two species across sites and ask whether the pattern supports site-specific enrichment, uniform mixing, complete separation of species or dominance of one species at both sites."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "B is best for attachment to enamel, but 'involved in colonization' is broader than direct adhesion. Soluble salivary agglutinin can also aggregate cells, which may bring A to mind.",
+        "suggestion": "Ask where to draw the P1–agglutinin bond during direct attachment of S. mutans to the tooth surface."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Selecting C requires direct recall of the sugar incorporated into dextran. The case adds no reasoning step to justify cognitive level 2.",
+        "suggestion": "Use cognitive level 1 for the current stem."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A is the only coating candidate independent of bacteria. B explicitly requires attached bacteria, C is on the cells themselves, and D consists of cells. The request for a coating that enables attachment makes A easy to identify by elimination.",
+        "suggestion": "Replace at least one bacterial distractor with a plausible nonbacterial deposit, such as precipitated calcium phosphate salts. Explain why mineral precipitation differs from initial pellicle formation and support that distinction with a citation."
+      }
+    ]
+  }
+]

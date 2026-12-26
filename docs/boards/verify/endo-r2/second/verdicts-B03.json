@@ -1,0 +1,138 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The key matches IADT 2020 for a closed-apex tooth kept in a physiologic medium with under 60 minutes dry: rinse the root with a stream of saline and replant. It leaves out the other steps of that visit (local anesthesia, irrigating the socket and checking it, confirming the position clinically and on a radiograph). That is acceptable because the stem asks about 'tooth 8' itself, but a careful student may wonder whether 'next step' means the whole visit.",
+        "suggestion": "Optionally reword the stem to 'How should tooth 8 be handled before it goes back in its socket?' or add 'after local anesthesia and irrigation of the socket' to the stem."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The explanation ('the root canal treatment of a mature tooth follows replantation') and D's why line ('root canal treatment follows later') tell the student that this tooth will get root canal treatment, which rules out R03's A and D if they see R01's feedback first (single-card mode).",
+        "suggestion": "In R01's explanation and D's why line, say only that root canal treatment outside the mouth is for teeth dry for more than 60 minutes, and leave out when this tooth's treatment happens."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box rules out an alveolar fracture only clinically ('felt or seen'). The rigid splint for about 4 weeks depends on a fracture, which IADT expects to be ruled out on radiographs too.",
+        "suggestion": "Change the box line to 'no alveolar fracture on palpation or on the radiographs'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C ('About 6 weeks after replantation, once the splint is off') contradicts R02, where the splint comes off at 2 weeks, so it is weak and a little confusing. The real misconception to target is waiting until the splint is removed or the PDL has healed.",
+        "suggestion": "Change C to 'At about 4 weeks, after the splint is removed and the PDL has had time to heal', and change its why line to match."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A ('Not until a periapical radiolucency appears') is a narrower version of D ('Only if follow-up shows necrosis'). Both mean 'wait and watch', so a test-wise student can drop both together. Also, R02's key is '2 weeks', which a student can match to this key's '2 weeks'.",
+        "suggestion": "Change A to a different misconception, for example 'At the first visit, before the tooth is replanted', which is the plan for a dry time over 60 minutes."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is high for recalling one guideline time applied to a closed apex.",
+        "suggestion": "Consider cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "key",
+        "severity": "low",
+        "detail": "The key states as fact that the loss is 'temporary', which cannot be known at 2 weeks. The source says only that a lack of response is 'not conclusive for pulp necrosis', and a response present at first and lost later can also be the first sign of necrosis. B is still the best answer, but its wording claims more than the evidence supports.",
+        "suggestion": "Change B to 'Not conclusive; possibly a temporary loss of response. Retest at each follow-up.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why line ('Mobility unchanged since the injury comes from the injury itself') suggests that slight mobility still there at 3 months after a subluxation is harmless. Mobility from a subluxation usually settles within weeks, and mobility that persists calls for a look for apical periodontitis or resorption. It is still not a sign of necrosis on its own, so the key stands.",
+        "suggestion": "Rewrite C's why line: 'Mobility alone is not a sign of pulp necrosis, and a lack of response alone is not conclusive after trauma; this pair does not reach two signs.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The box answers the item outright. The CBCT line 'an unfilled second canal in the mesiobuccal root' reappears almost word for word in key B. Every distractor is ruled out by its own line in the box: A by 'mesiobuccal', C by 'crown with intact margins', and D by 'no sign of a root fracture' plus 'probing depths 2-3 mm'. A student who knows nothing about why root canal treatments fail, or about MB2 anatomy, can pick B by matching the box. Difficulty 1 is accurate, but the item tests reading, not content.",
+        "suggestion": "Take the CBCT line out of the shared box. Ask R08 from the periapical radiograph alone ('three canals filled, one in each root; lesion at the mesiobuccal root'), so the student must know that the mesiobuccal root of a maxillary first molar often has a second canal. Then give the CBCT finding in R09's stem ('A small-field CBCT shows an unfilled second canal in the mesiobuccal root and no sign of a fracture'). Keep D's why line based on normal probing and the lack of a J-shaped or halo lesion."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem's 'persists' assumes the lesion was there before the first treatment, but the history never says so. It could also be a new lesion that formed after treatment.",
+        "suggestion": "Add to the history 'a periapical lesion at the mesiobuccal root was present before the first treatment', or change the stem to 'the most likely cause of the lesion'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's and D's why lines rest only on the ESE saying it 'does not suggest' these options, which appeals to a European guideline instead of the clinical reasoning. D's line also leaves out that the ESE says intentional replantation 'could be considered as a clinical option'.",
+        "suggestion": "C: 'Root resection gives up a root and its support; it is for a problem limited to one root that retreatment cannot fix (a fracture, severe bone loss), and a missed canal can be retreated.' D: 'Intentional replantation is a last option, for when retreatment and apical surgery are impractical.'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A, C and D are all this patient's own traits ('his crown', 'being male', 'his age'), while B is a general factor and the only one without 'his'. The odd one out can cue the key.",
+        "suggestion": "Make B specific to him as well, for example 'The size of his 4 mm lesion (larger lesions heal less often)', or make A, C and D general too ('Intact crown margins', 'Male sex', 'Older age')."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The box makes his type 2 diabetes stand out, and some outcome studies link diabetes with poorer periapical healing. The explanation does not address it, so a student may conclude that no patient factor matters.",
+        "suggestion": "Add one sentence to the explanation: diabetes has been linked with poorer healing in some studies, but well controlled diabetes (HbA1c 6.9%) is not a reason to avoid retreatment. Keep the memory cue limited to age and sex."
+      }
+    ]
+  }
+]

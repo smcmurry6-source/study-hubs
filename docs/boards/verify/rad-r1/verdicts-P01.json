@@ -1,0 +1,209 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem asks which interpretation integrates the findings. Only A says it uses the combined findings. B and C each cite a single sign, and D explicitly relies on tests alone and switches from apical to pulpal diagnosis. A student can select A by sentence structure.",
+        "suggestion": "Ask for the most likely working apical diagnosis. Give four unqualified AAE apical diagnoses, replacing D with chronic apical abscess and specifying that no drainage or sinus tract is present. Keep the reasons in the feedback."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "B describes a useful alternative pattern. The actual film shows marked displacement, and the two incisors have already been repeatedly unresponsive. The reference to follow-up imaging could be read as a plan to watch this undiagnosed lesion for mineralization.",
+        "suggestion": "Frame this as a comparison with a different mandibular incisor lesion and ask which pattern would favor dysplasia. Keep the current case's need for prompt investigation clear."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The supplied film cuts through the inferior part of the radiolucency near the incisor tips, as R02 notes. The stem invokes adequate views without saying that further images have since captured the full lesion. Students may infer the displayed crop provides adequate coverage before proceeding to C.",
+        "suggestion": "Specify that additional properly positioned periapical views now include the full lesion and surrounding bone, yet its relationship to the incisor apices remains uncertain."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem says cross sections could change care. C is the only option to obtain them for the current diagnostic question. A and B change the timing and D repeats the same views already declared inadequate to answer the question. This weakens the level 3 task.",
+        "suggestion": "Describe the unresolved clinical question and how its answer would affect treatment, omitting the hint about cross sections. Retain the information that appropriate lower-dose views have been exhausted."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The term 'heat-tolerant' echoes A alone. Compatibility matters here, but this makes the keyed process especially easy to spot.",
+        "suggestion": "Keep the compatibility information. Replace C with a second heat-based protocol that skips cleaning, then explain why sterilization requires prior cleaning."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The rationale rejects B for using the adult setting by default. B leaves that assumption implicit. An individually selected time could coincide with the adult setting for a larger adolescent.",
+        "suggestion": "Write B as 'Use the adult exposure preset as the pediatric default.'"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A and C propose different actions with the same decisive shortcoming. Both rely on a bitewing that the box explicitly says excludes the apices.",
+        "suggestion": "Replace A with a panoramic survey to test the value of a targeted periapical view against a broader alternative. Update its feedback."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R13",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R14",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The opening reference to Cochrane implies that CDX-4 informs the threshold for restoring this visible lesion. The review addresses detection of early enamel caries. Its false-negative rate does not establish whether a visible proximal lesion is cavitated or needs restoration. The clinical criteria in B come from RST-9.",
+        "suggestion": "Drop the Cochrane lead-in and the sentence about missed early lesions. Ask which site-specific findings best guide restorative management and attribute activity, cavitation and cleansability to the management consensus in RST-9."
+      }
+    ]
+  },
+  {
+    "id": "R15",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem says the receptor is level, which directly counters A, and centered between arches, which counters both B and C. D is the sole option about contacts, echoing the remaining clue. Elimination requires no understanding of horizontal projection.",
+        "suggestion": "State that the beam is directed obliquely across the proximal surfaces with all other settings correct. Replace the two opposite arch-coverage distractors with other projection errors such as elongation and foreshortening."
+      }
+    ]
+  },
+  {
+    "id": "R16",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "R07's explanation explicitly gives A, the high-risk 3-month recall and 6-month imaging schedule. This creates a cue if the two separate cases are served together with immediate feedback.",
+        "suggestion": "Keep the two schedules in different practice forms or release explanations after both questions."
+      }
+    ]
+  },
+  {
+    "id": "R17",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem singles out high-level disinfection as permitted and heat as prohibited. A repeats the only positively named method. A learner can match words without knowing when CDC allows intermediate-level disinfection in B.",
+        "suggestion": "Say the sensor tolerates both intermediate- and high-level disinfection under the manufacturer's instructions but cannot be heat sterilized. Ask which is the minimum acceptable process for this sensor under CDC guidance."
+      }
+    ]
+  },
+  {
+    "id": "R18",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The first sentence announces the answer to the shielding portion of R09 if both cases appear together. The patient shielding policy is unnecessary to decide D.",
+        "suggestion": "Ask directly about the pregnant operator after written notification and reserve the contrast with patient shielding for the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R19",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R20",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The rationale for B treats even width as proof against widening. A space can be uniformly wide. C remains favored by the total findings.",
+        "suggestion": "Specify that a focused periapical view confirms an intact lamina dura and a space of uniform, normal width compared with adjacent teeth. Explain that no widening is demonstrated."
+      }
+    ]
+  },
+  {
+    "id": "R21",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R22",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A identifies the right imaging priority. The explanation could better convey the urgency of a new postoperative sensory deficit near a premolar implant.",
+        "suggestion": "Add that numbness persisting beyond expected anesthesia warrants prompt clinical assessment and contact with the treating surgeon while the implant's relationship to the canal and mental foramen is investigated."
+      }
+    ]
+  }
+]

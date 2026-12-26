@@ -83,6 +83,8 @@ tags: [map]
   six questions, no feedback until the last; 2026-11-30, the boards brief T-10) is `widget/case-sets.js` +
   `widget/case-sets.css` (`window.SH_CASESETS`), fetched by `hub-bank.js` the first time the set opens; a case's box on a
   card anywhere else is `pboxHTML()` in `hub-bank.js` ([build-a-hub](../how-to/build-a-hub.md) has the format).
+  The mock's **full-length exam** (on a hub whose `core.json` has `mock.exam`; boards' INBDE, 2026-12-23) is `widget/mock-exam.js`
+  + `widget/mock-exam.css` (`window.SH_MOCKEXAM`), fetched by `hub-bank.js` when the mock's page opens on such a hub.
   A professor's study guide (`#notes/guide`, first in the notes' list) is `widget/guide.js` + `widget/guide.css`
   (`window.SH_GUIDE`), fetched by `hub.js` the first time Notes opens on a hub whose `content/study.json` has a `guide`, so
   no other hub downloads it (its search entries stay in `hub.js`; the first was Heme & Endo Exam 3's, whose page came down 2026-11-20: [the hub note](../hubs/heme-endo-exam3.md)).
@@ -100,6 +102,8 @@ tags: [map]
   celebration cards' look), with its drawings in `widget/hub-art/trophies.js`
   (`window.SH_TROPHY_ART`, built by `tools/figures/site/build.mjs` from `medals.mjs`): `widget/ranks.js` fetches all
   three on first use (`trophyCase`, `trophyCss`), from More, Stats and trophies, the dashboard's "you" card, or a card.
+- `src/boards/pocket/` — Deep Pocket, the boards hub's game (on `claude/boards-hub`), bundled by `node tools/build-boards.js` (`tools/boards/bundle.cjs`)
+  into `hubs/boards/game/`, fetched when the game opens ([the hub note](../hubs/boards.md); the plan: [docs/boards/game](../../docs/boards/game/README.md)).
 - `widget/v3.js` + `widget/v3.css` (+ `widget/eggs.js`, the easter eggs, `widget/clicks.js`, click analytics and feature events (`window.shTrack`), `widget/replies.js`, report replies and notices, `widget/ranks.js`, handpiece ranks (its hub widget, the rank card and trophy case in Stats, is `widget/ranks-hub.js`, which v3.js loads after it on a hub only), `widget/prize.js`, the gold reward card (`window.shPrize`, in a hub's engine bundle; the dashboard fetches it when a prize first pays), `widget/rankup.js`, the rank-up, level-up, trophy and mock-results cards, `widget/drill.js`, the Daily Drill, and `widget/fx.js`, the motion layer: answer feedback, the streak flame, bar fills, tab fades, and `widget/podcast.js`, the Timmy Time player with its likes, dislikes and comments; `widget/tour.js`, the guided tours of the dashboard and of a hub, loaded by `index.html` and v3.js; `widget/qhealth.js`, question health: per-question timing, retries and the "Good question?" thumbs, [question-health](question-health.md); `widget/cases.js` + `widget/cases.css`, the dental case kit behind every hub's drawn Patient Box cases, loaded by the hubs that have them, after `widget/teeth.js`, the tooth library (all 32 teeth; the figure builds import it too; examples in `tools/cases/examples.json`), [how-to](../how-to/draw-a-patient-box-case.md); `widget/ideas.js` + `widget/ideas.css`, the idea board (a section on the dashboard, a page in a hub's More, and the "Also post it on the idea board" tick under the check-in and the Suggest box; [task](../tasks/done/2026-11-06-idea-board.md), [server](game-server.md)); `widget/archive.js`, which hubs
   are live, archived or hidden: the dates and Sam's overrides, loaded by the dashboard and `review/`) — shared cross-hub layer (search, class stats,
   streaks, leaderboard, analytics, `shTTS`, `shMindMap`). Cross-hub features go

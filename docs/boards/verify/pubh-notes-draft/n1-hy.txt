@@ -1,0 +1,4 @@
+Rare disease, case-control (odds ratio = ad / bc); rare exposure, cohort (relative risk from incidence); cross-sectional gives prevalence only. <span class="ref" data-ref="DSN-7"></span><span class="ref" data-ref="DSN-6"></span><span class="ref" data-ref="DSN-5"></span>
+Allocation concealment hides the next assignment and stops selection bias; blinding hides the treatment afterward and stops performance and detection bias. <span class="ref" data-ref="DSN-11"></span>
+Only randomization balances confounders nobody measured; a crude estimate that differs from the adjusted one signals confounding. <span class="ref" data-ref="BIA-9"></span>
+NNT = 1 / ARR, rounded up: a drop in event rate from 20% to 16% gives ARR 0.04 and NNT 25. <span class="ref" data-ref="EBD-6"></span>

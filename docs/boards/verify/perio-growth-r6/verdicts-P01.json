@@ -1,0 +1,14 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The rationale for D says crestal bone levels help guide crown margin placement. PR-3 supports bone loss as a predictor of tooth loss, but the supplied records do not address margin placement.",
+        "suggestion": "Use the supported distinction in D instead. Crestal bone levels help assess periodontal support but cannot establish pulpal status."
+      }
+    ]
+  }
+]

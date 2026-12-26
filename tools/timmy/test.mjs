@@ -99,7 +99,10 @@ for (const c of corpora) {
   const nHints = ((DATA[c.hub].study || {}).hints || []).length;
   /* a hub on the engine with nothing published yet (Boards, until its first unit is taught) has only its exams to send */
   if (!list.length) { notes.push(`${c.hub}: nothing published yet, so only its exams (${JSON.stringify(kinds)})`); continue; }
-  ok(kinds.notes > 100 && kinds.review > 10 && kinds.cram > 50 && (kinds.hint || 0) >= Math.min(21, nHints) && kinds.likely > 10 && kinds.exam >= 1, `${c.hub}: every kind of content is there (${JSON.stringify(kinds)})`);
+  /* a hub with "hy": false (Boards since its first unit, 2026-12-06: Core and Deep dive notes, no High yield, likely
+     topics, review tables or cram sheet) has only its notes and exams to send */
+  if (DATA[c.hub].core.hy === false) ok(kinds.notes > 0 && kinds.exam >= 1 && !kinds.likely, `${c.hub} ("hy": false): its notes and exams are there, and no likely topics (${JSON.stringify(kinds)})`);
+  else ok(kinds.notes > 100 && kinds.review > 10 && kinds.cram > 50 && (kinds.hint || 0) >= Math.min(21, nHints) && kinds.likely > 10 && kinds.exam >= 1, `${c.hub}: every kind of content is there (${JSON.stringify(kinds)})`);
   ok([...c.units.keys()].every(id => /^(N\d+\.\d+|N\d+t\d+|R\d+\.\d+|C\d+\.\d+|H\d+|K\d+|X\d+)$/.test(id)), `${c.hub}: every unit id has the documented shape`);
   /* a guard against content that runs away, not the model's limit (1M tokens). 110,000 until 2026-11-20, when the Review of
      Systems hub (14 courses, about 180k) came in and Timmy moved to Haiku 5.5, where a cache write costs a quarter of Sonnet's.
@@ -131,10 +134,12 @@ const siteText = JSON.stringify(SITE);
 ok(!/class="spoil"/.test(siteText), "no spoiler markup in the site help");
 
 /* ====================================================================== 3. one turn, with fakes */
-/* a hub with published notes and questions (Boards is on the engine with nothing published until its first unit is) */
-const published = h => { const c = corpora.find(x => x.hub === h), q = read(h, "questions");
-  return [...c.units.values()].some(u => u.kind === "notes" && u.text.split(" ").length > 30) && (Array.isArray(q) ? q : q.questions).length > 0; };
-const HUB = HUBS.includes("perio") ? "perio" : HUBS.find(published);
+/* a hub with published notes and questions, the one with the most questions: Boards published its first unit on 2026-12-06
+   (T-18, pharm) and comes first by name, but it has one course of questions, and the course tests below need two */
+const qn = h => { const q = read(h, "questions"); return (Array.isArray(q) ? q : q.questions).length; };
+const published = h => { const c = corpora.find(x => x.hub === h);
+  return [...c.units.values()].some(u => u.kind === "notes" && u.text.split(" ").length > 30) && qn(h) > 0; };
+const HUB = HUBS.includes("perio") ? "perio" : HUBS.filter(published).sort((a, b) => qn(b) - qn(a))[0];
 const C = corpora.find(c => c.hub === HUB);
 const realUnit = [...C.units.values()].find(u => u.kind === "notes" && u.text.split(" ").length > 30);
 const words = realUnit.text.split(" ");

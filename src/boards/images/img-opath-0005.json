@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0005",
+  "file": "img-opath-0005.webp",
+  "kind": "photo",
+  "label": "Clinical photograph",
+  "alt": "View into the open mouth of the soft palate and back of the tongue, upper front teeth at the top edge. Several raised, creamy white, curd-like patches with irregular edges sit scattered over a reddened soft palate; the tongue below is coated and fissured.",
+  "shows": "Oral pseudomembranous candidiasis of the soft palate in a cancer patient (article's own caption).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9634540/",
+  "figure": "Figure 1: \"Oral pseudomembranous candidiasis of the soft palate in a cancer patient.\"",
+  "title": "Oral infections in oral cancer survivors: A mini-review",
+  "author": "Pispero A, Lombardi N, Manfredi M, et al.",
+  "date": "2022",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "No crop needed; no text or labels present; not resized (600 x 401 px); converted to WebP.",
+  "credit": "Pispero A et al., CC BY 4.0",
+  "sha256": "13d60208616cfd6c9d696d3eaae56218af6abbe5bdc334f22040dcee1d12e589",
+  "width": 600,
+  "height": 401
+}

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "key",
+        "severity": "low",
+        "detail": "Under the Fuss and Trope scheme many students learn (coronal / crestal / apical to the crestal bone), a small fresh mid-root perforation (A) and a small fresh apical-third one (C) both fall in the 'apical' good-prognosis group, so a student could see A and C as tied. The cited BDJ 2025 review, which singles out the coronal and mid-root levels, supports C as most favorable, so the key stands.",
+        "suggestion": "Optionally add a line to the explanation: the crestal level is the worst because it lets the periodontal pocket reach the defect, and the apical third is the most favorable."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue ('Spontaneous pain: full pulpotomy or root canal treatment; no or provoked pain: capping or partial pulpotomy too') drops the ESE qualifier and reads as a general rule. The US AAE 2021 statement, the more relevant source for the INBDE, does not split partial and full pulpotomy by symptoms. The stem and explanation name the ESE correctly. Only the cue overstates it.",
+        "suggestion": "Start the cue with 'ESE S3:' (e.g. 'ESE S3: spontaneous pain = full pulpotomy or root canal treatment; no or provoked pain = capping or partial pulpotomy too')."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is high for an item that applies one named guideline recommendation to a given symptom. It reads as level 2.",
+        "suggestion": "Retag as cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem says only 'during vital pulp treatment' and doesn't say how far the pulp has been taken. If hemostasis failed after a direct cap or a partial pulpotomy, the accepted next step is to remove more coronal pulp (a full pulpotomy to the canal orifices) and try again, not to go straight to a pulpectomy. The explanation itself says hemostasis must be reached 'after a partial or full pulpotomy'. No option offers the deeper pulpotomy, so C is still the best of the four, but the item teaches skipping a step.",
+        "suggestion": "Reword the stem to 'Suppose that after a full pulpotomy of tooth 19 to the canal orifices, bleeding cannot be controlled after 10 minutes under a pellet soaked in sodium hypochlorite.' Change C's why line to match: 'When hemostasis cannot be achieved after a full pulpotomy, ...'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The quotes printed under EN-57 ('MTA is one of many tricalcium silicates', '85-100% at 1-2 years') don't show the comparison with calcium hydroxide, glass ionomer and resin that the explanation and the A, B and C why lines rely on. The claim states it, but the record's condition warns against keying comparisons between materials.",
+        "suggestion": "Add the AAE statement's sentence that compares calcium silicates with calcium hydroxide as a quote. Or soften the why lines to 'the statement names calcium silicate cements as its contemporary materials' and leave out 'reports them ahead of'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "One calcified canal (tooth 24) while teeth 23 and 25 respond normally is unusual for age alone, and the history doesn't explain it. Some students may wonder about past trauma or hidden necrosis. The key is still right: no symptoms, no caries or restorations, normal color and normal apical tissues.",
+        "suggestion": "Optionally add 'struck in the mouth playing softball decades ago' to the history, which makes pulp canal obliteration the expected finding."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The quote printed under EN-26 ('no response to a stimulus') is too short to support, on its own, the point that calcified teeth can be vital without responding.",
+        "suggestion": "Quote the review's sentence on calcified or traumatized teeth giving false negatives."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "R07's option D and its why line ('CBCT ... is kept for when the diagnosis is in doubt') state R08's key almost word for word. If both items can appear in the same session, a student who has just done R07 gets R08 handed to them.",
+        "suggestion": "Shorten R07's D why line to 'With no symptoms and normal apical tissues, nothing calls for advanced imaging', or keep the two items apart in mock sets."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

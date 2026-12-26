@@ -1,0 +1,143 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "ortho",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-ortho-0147",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0127",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0139",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation for C says the retainer 'holds them' immediately after discussing arch width. The teeth have no explicit antecedent in this option's explanation.",
+          "suggestion": "Use 'Her retainer holds the teeth in their corrected positions.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation for D says the retainer holds ‘them’ in place, but the preceding sentence refers only to arch width.",
+          "suggestion": "Write ‘Her retainer holds the teeth in their corrected positions.’"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem refers to an 'existing record' although the box never identifies which records are available. B remains the best record for the stated task.",
+          "suggestion": "Drop 'existing' or start with 'Which type of diagnostic record best shows arch asymmetry...?' "
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "‘Existing record’ implies an inventory of records that the shared box does not provide. A is still the best record for the measurement.",
+          "suggestion": "Ask ‘Which type of record best shows arch asymmetry and allows direct measurement of available space?’"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0102",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem asks for the 'earliest opportunity' for each assessment. B is the only schedule that does both now. A, C and D each explicitly defer at least one assessment until premolar eruption. A student can pick the earliest schedule by comparing the options alone, without knowing the AAPD guidance.",
+          "suggestion": "Ask 'Which assessments does the AAPD include in the early mixed dentition evaluation as the incisors erupt?' Keep the four combinations of palpation and space analysis, with B including both. Remove the instruction to optimize for earliness."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem asks for the ‘earliest opportunity’ for both procedures. C is the only choice that schedules both now. A, B and D all repeat the later milestone ‘at premolar eruption’. A student can select the earliest plan by inspection without identifying the dentition stage or knowing the AAPD recommendations.",
+          "suggestion": "Ask ‘Which plan is consistent with AAPD guidance for her current stage of dental development?’ Keep the timing combinations, with parallel wording such as ‘Palpate now and assess space now’ for C."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box says the lower midline 'shifts right' and only A uses 'shift' as a diagnostic label. The timing decision still requires clinical judgment.",
+          "suggestion": "Describe the observation as 'At full closure, the lower midline lies to the right of the upper midline.' This leaves the learner to name the change."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

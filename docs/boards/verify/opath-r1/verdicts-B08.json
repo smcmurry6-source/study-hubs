@@ -1,0 +1,176 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box states 'without tobacco', 'no raised plaque and no white lines', which removes A, C and D one by one, so the item is mostly elimination by stated negatives.",
+    "suggestion": "Acceptable at difficulty 1; optionally drop 'without tobacco' from the areca nut line or merge the negatives into a plainer description."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "high",
+    "detail": "The radiograph shows the radiolucency reaching up to the roots and furcation of the retained primary molar(s) above the displaced premolar. A radicular cyst of a nonvital primary molar (option D) is the main differential in this setting. The box says nothing about that molar's presence, caries, restorations or vitality (only tooth 19 is tested), so D cannot be excluded from the box. The why for D argues only from 'surrounds the crown', which a large cyst from a primary molar can mimic on a panoramic film.",
+    "suggestion": "Check the image and its source diagnosis, then add the state of the primary second molar to the findings (for example 'Primary second molar: intact, no caries or restoration, not tender') only if the image supports it. If the primary molar is carious or pulp-treated on the film or in the source, use a different image or rewrite the item around that differential."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The mandibular second premolar normally erupts at about 11 to 12 years, so a 10-year-old whose tooth 20 'has not erupted' after 'about a year' of waiting is not abnormal. The film also appears to show the other side still in the mixed dentition, so the stated reason for the radiograph is implausible.",
+    "suggestion": "Raise the age to fit a true delay if the dentition on the film allows it, or give another reason for the film (for example a painless swelling, or an incidental finding)."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem does not tell the student to look at the radiograph shown.",
+    "suggestion": "Start the stem with 'A panoramic radiograph is shown.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "AJCC has been moving head and neck sites to Version 9 staging, and HPV-associated oropharyngeal cancer has its own Version 9 protocol (to my knowledge effective 2026; not in the cited facts). The item's wording stays true because HPV status still selects the staging system.",
+    "suggestion": "Keep the item free of an edition number; confirm the edition before adding one."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option naming HPV, so a student who links tonsil with HPV gets it at once.",
+    "suggestion": "Acceptable for this level."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "key",
+    "severity": "medium",
+    "detail": "The patch already has biopsy-proven mild dysplasia and persists as a homogeneous white patch after Candida cleared. The best answer is that it is now a leukoplakia with dysplasia that needs definitive management (referral, repeat biopsy or excision, and surveillance). B only says 'reassess it until the diagnosis is certain', which is vague and implies no diagnosis or dysplasia is yet established.",
+    "suggestion": "Rewrite B, for example: 'It is now a homogeneous leukoplakia with known dysplasia, so it needs specialist follow-up and repeat biopsy.' Align the explanation, why line and memory cue."
+   },
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the only cautious, noncommittal option. A, C and D each assert a firm conclusion that dismisses a finding, and C is refuted outright by 'no Candida seen'. The item can be answered without knowing anything about mixed lesions.",
+    "suggestion": "Make the distractors plausible, for example 'It is now homogeneous, so its cancer risk is low enough for yearly recall' and 'The dysplasia was a reaction to Candida, so re-biopsy only if red areas return'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem asks how to interpret the appearance, but the options answer with management plans.",
+    "suggestion": "Ask 'Which is the best interpretation and next step?'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The memory cue 'Smoke plus drink is worse than smoke times drink' is garbled. 'Plus' reads as an additive effect and 'times' as a multiplicative one, so it says adding is worse than multiplying, which is nonsense and can teach the wrong relationship.",
+    "suggestion": "Use 'Tobacco with alcohol: more than multiplied' or 'Together they do worse than multiply'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is the only option with both exposures, so the answer is near common knowledge.",
+    "suggestion": "Acceptable at difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Stays in one spot' in A mirrors 'change place' in D, and floor of mouth is a well-known high-risk site.",
+    "suggestion": "Optionally drop 'that stays in one spot'; the stem already says the finding has been present for months."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The explanation and why lines omit that the FDA gave Gardasil 9 an accelerated approval (2020) for prevention of HPV-related oropharyngeal and other head and neck cancers, pending confirmatory trials. The key ('not yet proven') is still consistent with this, but a student could think there is no such indication.",
+    "suggestion": "Add one sentence to the explanation: the FDA indication is an accelerated approval that awaits confirmatory evidence. Verify against the current label."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only measured, hedged reply; A overclaims and B and D are easy to reject.",
+    "suggestion": "Optionally make B more plausible."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "This is prevention counseling, but it is tagged phase dx.",
+    "suggestion": "Tag phase prev."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Sun-exposed' history (roofer 38 years) plus the blurred vermilion border makes the answer immediate; the findings list negatives that dismiss A and C.",
+    "suggestion": "Acceptable at difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option that both looks and feels on both sides without a condition, so it can be picked from general exam sense.",
+    "suggestion": "Acceptable at difficulty 1; optionally make B 'Pull the tongue forward with gauze and view each side with a mirror', which tests palpation."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C is the only option that keeps watching appropriately: B and D end close follow-up, and A is refuted by 'No sharp teeth or appliances'. A student can pick C without recognizing proliferative verrucous leukoplakia, which does not fit cognitive level 3, difficulty 3.",
+    "suggestion": "Make distractors compete with C, for example 'Recheck yearly and biopsy only if ulcer or induration appears' and 'Ablate all plaques with laser and follow for 2 years'; replace the frictional option. Update the why lines to match."
+   },
+   {
+    "check": "key",
+    "severity": "low",
+    "detail": "C does not mention referral to an oral medicine or oral surgery specialist, which a general dentist would normally arrange for this condition.",
+    "suggestion": "Word C as 'Refer for close lifelong surveillance, with new biopsies where areas change'."
+   }
+  ]
+ }
+]

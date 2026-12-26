@@ -1,0 +1,538 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "medcx",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 12,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0113",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The physician’s instruction to use “appointment timing alone” can be read as the entire bleeding-control plan. That wording endorses the very strategy rejected in R02 option D. The 8 a.m. key is correct for unchanged dosing.",
+          "suggestion": "Limit the instruction to the drug schedule. For example, “Her physician recommends keeping both medications on schedule and timing the extraction to minimize apixaban’s effect. Which slot best fits that plan?”"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "A gives the longest interval, but the physician's instruction to use 'appointment timing alone' to reduce bleeding risk can be read as ruling out local measures. That reading directly supports the wording of R06 D in the same case, where relying on timing alone is correctly rejected.",
+          "suggestion": "Limit the instruction to medication management. For example, 'Her physician advises keeping both drug schedules unchanged and timing the extraction to minimize apixaban's effect. Which appointment best fits this advice?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0114",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0115",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The box explicitly pairs each drug with its indication, and R02 reinforces the link between clopidogrel and the stent. Identifying D is a fairly direct application for difficulty 3.",
+          "suggestion": "Consider difficulty 2 unless performance data suggest otherwise."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0164",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "A correctly uses ≥140 or ≥90. The BP-1 claim agrees, but the printed Table 1 excerpt uses >140 or >90, which excludes the boundary values. This does not affect 172/98.",
+          "suggestion": "Keep A and add the original ACC/AHA table showing the inclusive cutoffs to support its rationale."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0163",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "IE-4 lists the exceptions supporting A, C and D, but its quotation only gives the general rule. The exception for C matters because the needle perforates mucosa and the explanation specifically cites AHA Table 4.",
+          "suggestion": "Include the Table 4 exception for routine injections through noninfected tissue in the source excerpts."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C omits the qualifier 'routine' used in its rationale. Some injection techniques, such as intraligamentary injection, involve the periodontal tissues.",
+          "suggestion": "Specify a routine local anesthetic infiltration through noninfected tissue in C."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0112",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue treats past events as automatic ASA assignments. The rationale correctly describes them as examples, and B and D assume there is no current unstable disease.",
+          "suggestion": "Phrase the cue as “ASA examples for MI, stroke, TIA or coronary stenting are IV if less than 3 months ago and III if more than 3 months ago and otherwise stable.”"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0161",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0162",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "IE-3 names coronary stents and pacemakers, but the quoted footnote concerns congenital heart disease and does not substantiate B or D directly.",
+          "suggestion": "Add the AHA exclusion list covering coronary stents and implantable electronic devices to the supporting excerpts."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue for D generalizes beyond this patient. Someone already taking amoxicillin for another infection may need a different antibiotic class for endocarditis prophylaxis despite having no allergy.",
+          "suggestion": "Keep the cue specific to the case or qualify the usual first-line choice with “if she is not already taking amoxicillin.”"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "C is the recommended oral choice for this patient. The phrase 'fits her history' is less precise than the distinction being tested because B and D are alternatives without a stated contraindication in her history.",
+          "suggestion": "Ask which drug the AHA recommends as first-line oral prophylaxis for her extraction."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0167",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0168",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0169",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0126",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B says only 'prilocaine.' The explanation assumes the team chose it to avoid epinephrine, but injectable prilocaine also comes with epinephrine.",
+          "suggestion": "Specify plain prilocaine in B or remove the inferred motive from the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0127",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Selecting D requires only recall of the order of the ADA mnemonic. The clinical details play no role in that decision.",
+          "suggestion": "Use cognitive level 1 for direct recall."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "A requires only recalling the next letter of an explicitly named mnemonic. The injection history does not affect the answer.",
+          "suggestion": "Use cognitive level 1 for recall, or ask for application in a clinical scenario if level 2 is intended."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0128",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue categorically excludes a seizure. The history favors C over D, but brief jerks and prompt recovery alone cannot rule out every seizure.",
+          "suggestion": "End the cue with 'favors vasovagal syncope over a generalized seizure.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem relies on R02 to establish loss of consciousness and says there was no weakness afterward, although R05 introduces weakness minutes later. The immediate recovery is what supports C.",
+          "suggestion": "Specify that he briefly lost consciousness and had no confusion or weakness on awakening."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0166",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0130",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is conspicuously shorter than A–C, which all describe a delay. Its visual prominence makes an already straightforward decision easier.",
+          "suggestion": "Use comparable action phrases, for example 'Activate EMS immediately for suspected stroke' for D."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0165",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A says “latest blood counts,” which could mean the three-day-old results already in the box. The explanation depends on assessing present hematologic status during myelosuppression.",
+          "suggestion": "Use “His current blood counts and clinical status” for A and specify that oncology should assess whether the existing results still reflect his status."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0118",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "high",
+          "detail": "B matches the archived quote literally, but CH-2 summarizes the recommendation as within 24 hours. C (18 hours) and D (2 hours) also fall within that window. Calling both 'short' teaches an unsupported minimum wait between the draw and surgery. The quote addresses asking oncology to order blood work and does not establish that fresher results are unacceptable.",
+          "suggestion": "Keep the archived attribution and B. Replace C and D with draws more than 24 hours before surgery, such as Wednesday at 4 p.m. and Thursday at 8 a.m. Explain that B matches the cited timing without implying that more recent blood work requires delaying surgery."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B matches the literal 24-hour wording in the archived quotation, but CH-2 summarizes the guidance as “within 24 hours.” C (18 hours) and D (2 hours) fall within that window too. The explanations treat 24 hours as a minimum lead time and imply that fresher results are too late, which the quotation does not establish.",
+          "suggestion": "Keep B and the archived source attribution. Replace C and D with draws more than 24 hours before surgery, such as Tuesday at 4 p.m. and Wednesday at 4 p.m. Explain that those results would be older than the guide specifies. Avoid implying a minimum wait after drawing blood."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0186",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0182",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Both the complaint and the extraction history mention two days, the exact duration in C. Time since extraction has no bearing on monitoring a proposed course.",
+          "suggestion": "Use a different postoperative interval and mention it only once."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0184",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D is a genuine AAPD scheduling milestone, though she has already passed it. Asking which milestone 'should guide' scheduling is broader than asking what is still required at day 120.",
+          "suggestion": "Ask which additional milestone the team should confirm before proceeding now that 120 days have elapsed."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0173",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem places “each week” immediately after the two preventive days. C assumes the three days of wheezing also recur every week.",
+          "suggestion": "Use “Each week for the past month, he has used albuterol on two days before running to prevent symptoms and on three other days to relieve wheezing.”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0174",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RES-4 correctly summarizes the contraindication for C and D, but its quoted Contraindications sentence stops at aspirin. The quoted warning mentions other NSAIDs for bronchospasm without explicitly covering naproxen-associated lip swelling.",
+          "suggestion": "Extend the Contraindications quotation through the label's reference to other NSAIDs so it directly supports C as well."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RES-4 states the class-wide contraindication, but the quoted Contraindications excerpt ends at “aspirin.” It omits the part most directly supporting C and D, which involve naproxen.",
+          "suggestion": "Extend the quotation through the reference to other NSAIDs so the full scope is visible."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0175",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0176",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

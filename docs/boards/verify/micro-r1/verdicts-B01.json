@@ -1,0 +1,85 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D correctly identifies the acquired defect, but “AIDS causes profound loss” blurs the causal sequence. HIV depletes CD4 cells, and AIDS is the advanced stage of HIV infection. IDF-8 describes the depletion as a feature of AIDS.",
+        "suggestion": "Reword D’s explanation to say that advanced HIV infection has depleted her CD4 helper T cells despite the normal measured immunoglobulins."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A alone combines the most frequently offered first component (chitin in A and C) with the most frequently offered second component (peptidoglycan in A and D). This gives test-wise students a cue.",
+        "suggestion": "Use a balanced set of pairings, for example chitin or ergosterol first and peptidoglycan or a bacterial wall distractor such as teichoic acid second. Update the explanations and supporting facts accordingly."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C is best for the inflammatory surface LPS described in BCT-5. The verb “supply” could also suggest biosynthesis, which involves the inner membrane in D before LPS reaches the surface.",
+        "suggestion": "Ask which cell fraction normally contains the lipid A of surface LPS in these bacteria."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "high",
+        "detail": "“Supplies the repeating units” makes C defensible alongside A. Intact sucrose is the substrate that donates glucosyl units during dextran synthesis. As the explanation for C acknowledges, sucrose supplies the starting material. A identifies the sugar incorporated in the polymer, but the stem asks about its source.",
+        "suggestion": "Ask “Which sugar forms the repeating units of the dextran that plaque bacteria make from her drink’s sucrose?” Keep A and explain that the enzyme transfers the glucose portion of sucrose to dextran and releases fructose."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  }
+]

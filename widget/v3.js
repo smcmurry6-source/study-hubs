@@ -1800,7 +1800,8 @@
       p_picks: order || (Array.isArray(d.picks) && d.picks.length ? d.picks : null),
       p_self: d.self ? isCorrect : null,
       p_v: (window.shQH && window.shQH.version && window.shQH.version(qid)) || null,
-      p_ctx: d.ctx || null, p_request: gameId(), p_session: d.session || null, p_claim: isCorrect
+      // The boards game says game on the page. The server's name for any game is arcade.
+      p_ctx: d.ctx === "game" ? "arcade" : d.ctx || null, p_request: gameId(), p_session: d.session || null, p_claim: isCorrect
     };
     var slim = { qid: qid, ctx: d.ctx || "", choice: args.p_choice, picks: Array.isArray(d.picks) && d.picks.length ? d.picks : null };
     /* a mock's or a game's answers hold up its results, so they don't wait in the line: they go straight away, a few at

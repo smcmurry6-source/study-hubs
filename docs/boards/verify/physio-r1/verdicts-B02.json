@@ -1,0 +1,93 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The explanation describes saturation as how much hemoglobin carries oxygen. That can be read as a count of hemoglobin molecules with any oxygen bound. C's rationale gives the more precise definition.",
+        "suggestion": "Use 'Oxygen saturation reports the percentage of available hemoglobin binding sites occupied by oxygen' in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A and D overlap somewhat because reticular fibers contain type III collagen. D remains the best explanation of the phenotype, but it names a broad class of defects.",
+        "suggestion": "Specify 'Altered type I collagen production' in D and add a supporting fact for the collagen type, or replace A with a distinct noncollagen defect."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "In A–D, 'flexibility' can mean ease of bending under a load. The explanation and COL-6 address how much bending bone tolerates before fracture, which is a different mechanical property.",
+        "suggestion": "Use 'more brittle' and 'less brittle' throughout the choices, retaining B as 'Osteoblasts, less brittle.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A is the only prediction of a fall and the only option describing loss of function. The combination of weakness and a leak that 'abolishes' a gradient points to A even if the student cannot distinguish ATP synthase from the respiratory chain.",
+        "suggestion": "Replace C with a competing explanation for a fall, such as 'It falls because ATP synthase receives fewer electrons from NADH.' Explain that NADH supplies electrons to the respiratory chain and proton flow powers ATP synthase."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A refers to the entire driving force. 'Proton gradient' alone can be read narrowly as the pH difference across the membrane.",
+        "suggestion": "Call it the 'electrochemical proton gradient' in the findings to include membrane potential."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Each option starts with 'It' and the grammatical subject of the stem's binding clause is ATP. The intended subject of A–D is the myosin head.",
+        "suggestion": "Ask 'What does a masseter myosin head attached to actin do first when ATP binds to it?'"
+      }
+    ]
+  }
+]

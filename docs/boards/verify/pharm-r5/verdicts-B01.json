@@ -1,0 +1,10 @@
+[
+{"id":"R01","verdict":"pass","issues":[]},
+{"id":"R02","verdict":"pass","issues":[]},
+{"id":"R03","verdict":"pass","issues":[{"check":"style","severity":"low","detail":"Stem asks about quitting aids in a case where the chief complaint is a fractured tooth; fine as a prevention item, but nortriptyline is a recognized second-line agent, and the explanation only says it is 'not first-line'.","suggestion":"Optionally say nortriptyline is a second-line option."}]},
+{"id":"R04","verdict":"pass","issues":[{"check":"ambiguity","severity":"low","detail":"Last denosumab dose was 2 months ago; AAOMS says surgery can be timed 3-4 months after the last dose if held. No option tests this, so key C stays best, but the explanation does not acknowledge the timing nuance. Option A's 'contraindicated' is an absolute-word cue.","suggestion":"Soften A to 'discouraged' and optionally mention timing in the explanation."}]},
+{"id":"R05","verdict":"pass","issues":[{"check":"giveaway","severity":"low","detail":"R05's explanation and memory cue state metronidazole + warfarin raises INR, which tips off R08 option C later in the set.","suggestion":"Drop the metronidazole mention from the memory cue."}]},
+{"id":"R06","verdict":"pass","issues":[{"check":"ambiguity","severity":"low","detail":"Acetaminophen can itself raise INR with sustained higher doses on warfarin; the stem gives no duration or daily maximum.","suggestion":"Optionally note a short course and 3 g/day maximum."}]},
+{"id":"R07","verdict":"pass","issues":[]},
+{"id":"R08","verdict":"pass","issues":[]}
+]

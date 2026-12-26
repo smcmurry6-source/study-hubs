@@ -1,0 +1,104 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "Convergence cue. Each distractor changes exactly one feature of the key: B changes the fit (bound), C changes the pressure (firm), D changes the depth (at working length). A is therefore the only option that takes the majority value on all three features: loose (A, C, D), short of working length (A, B, C), gentle (A, B, D). A test-wise student can pick A without knowing anything about extruding hypochlorite.",
+        "suggestion": "Balance the features so the key is not the center of the set, e.g. A loose / short / gentle (key); B bound / at working length / gentle; C loose / at working length / firm; D bound / short / firm. Each feature then splits 2-2. Another option is to swap one distractor for a different dimension (an open-ended needle wedged short versus a side-vented needle moved up and down)."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and A's why line credit the needle being 'moved back and forth', but option A never says this. The key is still right without it, but the rationale credits a feature the option doesn't contain.",
+        "suggestion": "Add 'moved up and down' to A (and to any rebalanced distractors so it is not a key-only detail), or take it out of A's why line."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is a straight recall of a prevention technique with no case to apply it to, so it reads as cognitive level 1, not 2.",
+        "suggestion": "Tag it cognitive level 1, or add a short clinical scenario."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem names a specific document, 'the AAE's Treatment Standards summary'. That reads as a citation hook. Students know the AAE's position, not the name of an executive summary.",
+        "suggestion": "Use 'According to AAE guidance, which is the most appropriate next step?' or just 'Which is the most appropriate next step?'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The chief complaint's duration ('2 years') doesn't clearly match the timeline: the first root canal was about 2.5 years ago and the retreatment 14 months ago.",
+        "suggestion": "Change the duration to match the timeline (e.g. '(since the first root canal, about 2.5 years)'), or drop it."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "Options C and D follow the source's wording closely ('removing tooth tissue to retain a post weakens the remaining structure'; 'even adhesively luted posts do not reinforce the root'). 'Adhesively luted' is the British review's phrasing.",
+        "suggestion": "Reword in your own American phrasing, e.g. D 'A bonded fiber post strengthens the root' and C 'Enlarging the canal for a post leaves the root weaker'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "In A, 'is linked with prognosis' is vague. It doesn't say which direction (more remaining structure, better prognosis).",
+        "suggestion": "Use 'More remaining coronal tooth structure is associated with a better prognosis'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is a single-factor comparison (how many marginal ridges are lost), closer to cognitive level 2 than 3.",
+        "suggestion": "Tag it cognitive level 2."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B (heavy occlusion from bruxism) is the strongest distractor. Some sources list parafunction as an indication for cuspal coverage in its own right. The key holds because losing both marginal ridges costs far more stiffness than an access cavity alone. Still, B's why line could say why structure loss outweighs force here.",
+        "suggestion": "Add to B's why line that an access cavity with intact ridges removes little stiffness, while an MOD removes most of it, so structure loss is the stronger indication."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "B says 'coronal third' without saying of the root or where it sits relative to the crestal bone. In the widely taught Fuss and Trope classification, a 'coronal' perforation above the crestal bone and epithelial attachment has a good prognosis. The poor one is the crestal perforation, and mid-root counts as 'apical' to the crest. A student who learned that scheme could defend B, or treat A and C as equal.",
+        "suggestion": "Name the level in root terms: B 'a small perforation in the coronal third of the root, at the level of the crestal bone'; A 'a small perforation at the mid-root level'; C 'a small perforation in the apical third of the root'. Add to the explanation that a perforation near the crest risks breakdown from the sulcus."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Convergence cue. 'Small' is in three options (A, B, C) and 'apical third' in two (C, D). The key is the only option with both majority values. D is the only option that changes size, and it pairs with the key's level, which points straight at C.",
+        "suggestion": "Change D to a large perforation at another level, e.g. 'A large perforation at the mid-root level'. Then no single option is the intersection of the majority values."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why line credits timing ('repaired at once ... timing all count in its favor'), but the stem says every perforation was repaired at once. Timing doesn't tell the options apart.",
+        "suggestion": "Drop timing from C's why line, or note that timing is held equal across the options."
+      }
+    ]
+  }
+]

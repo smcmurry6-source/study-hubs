@@ -1,0 +1,182 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B ('has been shown to cause') and C ('has no link') are opposite absolute claims, and A answers a different question (it reverses the direction and calls diabetes the cause). D is the only hedged option, sitting between two extremes, so a test-wise student picks it without knowing the evidence.",
+        "suggestion": "Replace the absolute distractors with plausible, non-absolute overreaches, e.g. 'Periodontitis is linked to both, and treating it has been shown to lower his risk of a heart attack' and 'Periodontitis is linked to his diabetes but not to heart disease'. Keep one simple extreme at most."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C ('in place of smoking cessation') and D ('a proven periodontal intervention') carry qualifiers that make them false on their face, and A is the only option naming both risk factors the box flags (12 cigarettes a day, HbA1c 8.1%). The item can be answered by matching the box, without knowing what EFP S3 says.",
+        "suggestion": "Write C and D as plain, tempting interventions with no self-refuting qualifier, e.g. 'Dietary counseling and an exercise program' and 'Smoking cessation support only; diabetes control is left to his physician'. Keep B."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Which risk-factor step' collides with EFP S3's numbered steps of therapy (supportive care is itself step 4).",
+        "suggestion": "Use 'Which risk-factor intervention does the EFP S3 guideline recommend in his supportive care?'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Phase 'dx' does not fit a supportive-care intervention; R04 in the same set, also about supportive care, is tagged 'fu'.",
+        "suggestion": "Tag phase 'fu' (or 'tx')."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The thresholds the key rests on (health in a treated stable periodontitis patient: all depths 4 mm or less, no bleeding 4 mm site, BOP under 10%; gingivitis in such a patient: BOP 10% or more at depths of 3 mm or less) appear only in PH-5's claim, not in any verbatim quote. PH-4 describes a different category (a non-periodontitis patient on a reduced periodontium, depths 3 mm or less) and its quote is garbled table extraction. The key is correct, but the cited quotes do not support it or the A why line.",
+        "suggestion": "Quote the Table 1 rows (Chapple et al. 2018, p. S74) for the successfully treated stable periodontitis patient, health and gingivitis columns, and the sentence that a periodontitis patient remains one for life; drop PH-4 or cite it only for D."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "PT-7's quotes concern systemic antibiotics as an adjunct to subgingival instrumentation (step 2), not supportive care; D's why line extrapolates them to step 4.",
+        "suggestion": "Reword D's why: 'EFP S3 does not recommend routine systemic antibiotics; it reserves them for specific patient categories during active therapy, not as periodic supportive care.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem says 'a medicine could be added', but B (photodynamic therapy) is a procedure, not a medicine.",
+        "suggestion": "Use 'He asks whether something could be added to protect his gums.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The chief complaint says 'worse since I got pregnant' with a duration of 3 months, but she is 24 weeks (about 5.5 months) pregnant.",
+        "suggestion": "Change to '\"My gums have gotten worse over the last few months.\" (3 months)' or set the duration to match the pregnancy."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The box gives the brand name 'Arestin®'; items should use generic names only.",
+        "suggestion": "Write 'minocycline microspheres' alone."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A-C are statements about 'They'; D is an imperative ('Avoid them...'), which sets the key apart.",
+        "suggestion": "Make D parallel: 'They should not be used unless the benefits outweigh the risks.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A ('Skip diabetes questions'), C ('Accept his report') and D ('Hold periodontal care until ... a glucose log') are implausible to any dental student, and the box line 'Brought no lab results; says his diabetes is \"under control\"' points straight at B. The item is answerable by common sense.",
+        "suggestion": "Use plausible distractors that are not what the ADA suggests, e.g. 'Ask for his fasting glucose from his last physician visit', 'Check a chairside fingerstick glucose in place of an A1C', 'Ask only how long he has had diabetes and which medicines he takes'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "In a diabetes item, 'ADA' can be read as the American Diabetes Association; the source is the American Dental Association.",
+        "suggestion": "Spell out 'the American Dental Association'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D's why line ('Nothing makes periodontal care wait for a glucose log') is absolute: very poor control, symptoms or planned surgery can warrant medical consultation first.",
+        "suggestion": "Use 'A glucose log is not required before nonsurgical periodontal care; the A1C value guides planning.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Phase 'prev' for a health-history assessment step.",
+        "suggestion": "Tag phase 'dx'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says the 'necrosis, bleeding and pain of necrotizing disease are absent', but he does have pain ('very sore'). What rules necrotizing disease out is the intact papillae.",
+        "suggestion": "Use 'His papillae are intact, so the papilla necrosis that defines necrotizing disease is absent; pain alone does not make a lesion necrotizing.'"
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C (periodontitis as a manifestation of systemic disease) is weak: hypothyroidism is not one of those conditions, and the option does not describe a localized acute lesion, so few will choose it.",
+        "suggestion": "Replace C with 'Gingival abscess', which tests the difference between a lesion confined to the marginal gingiva and one in a deep pre-existing pocket."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "Convergence cue: degree II appears in two options (A, D) and subclass B in two (C, D); every other value appears once. Choosing the most frequent value on each axis gives D, the key, with no knowledge of either classification.",
+        "suggestion": "Balance the options so each value appears equally often, e.g. a 2x2 grid: 'Degree I, subclass B', 'Degree I, subclass C', 'Degree II, subclass C', 'Degree II, subclass B' (key)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Furcation and pocket measurements are taken during an acute abscess, when swelling and inflammation make them unreliable; clinicians classify after the acute phase.",
+        "suggestion": "Optionally put the furcation numbers in the stem as found at reevaluation after the abscess resolved."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Odd one out: A, C and D all say 'Place it today'; B is the only 'hold off' option and the only one that mentions the box's most obvious finding (pus in the pocket). A student can pick it without knowing the label's precaution.",
+        "suggestion": "Add a second 'hold off' option with a false reason and drop one 'place it' option, e.g. 'Hold off: the label limits the chip to pockets of 5 to 7 mm' or 'Hold off: chlorhexidine is not to be used with levothyroxine'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B's wording 'an abscessed pocket' names the diagnosis that R07 asks for; if students can go back within the case set, R09 answers R07.",
+        "suggestion": "Use 'Hold off: the label does not recommend it in an acutely infected pocket', or show R09 only after R07 is answered."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue says 'never into an acute abscess', but the label says only that its use there 'has not been studied and therefore is not recommended'.",
+        "suggestion": "Use 'not recommended in an acute abscess (not studied)'."
+      }
+    ]
+  }
+]

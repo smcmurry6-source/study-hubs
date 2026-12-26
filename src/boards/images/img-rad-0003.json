@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0003",
+  "file": "img-rad-0003.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph",
+  "alt": "Lower front teeth with a gap between the two central incisors. Their roots spread apart toward the tips. A broad, darker area between and around the root tips extends to the lower edge of the film.",
+  "shows": "Periapical radiolucency spanning the mandibular incisors, with displacement of both central incisor roots. The case report identifies a periapical granuloma. The lower extent is outside this view, and the image alone does not establish the tissue diagnosis.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10777889/",
+  "figure": "Figure 1, preoperative intraoral periapical radiograph showing displacement of the mandibular incisor roots.",
+  "title": "Healing and Spontaneous Realignment of Displaced Roots With Periapical Granuloma After Microsurgical Endodontic Treatment (Three Years’ Follow-up): A Case Report",
+  "author": "Alzahrani O, Komo H, Howait M.",
+  "date": "2024",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped away the white right border and a small imprint in the lower margin. No resizing. Exported as WebP at quality 85.",
+  "credit": "Alzahrani O et al., CC BY 4.0",
+  "sha256": "4b8df928bbc2c7fa0ae0b1f4c84072fb7fbd33fc3c61e2787718b821b25680f8",
+  "width": 740,
+  "height": 966
+}

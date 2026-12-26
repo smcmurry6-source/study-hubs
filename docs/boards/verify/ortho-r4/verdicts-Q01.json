@@ -1,0 +1,43 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The word “existing” implies that records have already been obtained, but the box gives no record inventory. C is still the best type of record for both tasks.",
+        "suggestion": "Ask “Which type of record best shows arch asymmetry and allows direct measurement of available space?”"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The box explicitly lists permanent incisors and first molars as already present. A, C and D each repeat at least one of those groups. B is the only pair left after crossing out those words, so students can bypass the late mixed dentition screening recommendation in DEV-2.",
+        "suggestion": "Keep the shared box and ask which three groups the AAPD especially emphasizes at a later visit in late mixed dentition. Use combinations of canines, premolars, second molars and third molars so every option names teeth absent from the initial list. Key canines, premolars and second molars and revise the explanations to address the omitted groups."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B alone echoes “shifts” in the finding “the lower midline shifts right.” That verb gives a small cue to the diagnostic term being tested.",
+        "suggestion": "Describe the observation as “At full closure, the lower midline lies to the right of the upper midline.” Keep the first-contact finding."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  }
+]

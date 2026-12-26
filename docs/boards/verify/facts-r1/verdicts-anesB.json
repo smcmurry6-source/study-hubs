@@ -1,0 +1,346 @@
+[
+ {
+  "id": "LA-40",
+  "quotes": "ok",
+  "supported": "unreadable",
+  "problems": [
+   "Both cites are abstract-only (facial-palsy-dental.txt is the abstract and metadata only, line 1-2); neither quote ('too posterior ... parotid gland', 'paralysis would be expected to last as long as the local anaesthetic agent') appears in it, so the mechanism and duration are unconfirmed. The abstract only says facial nerve palsy after an inferior alveolar block is rare, known, probably transient.",
+   "Single case report, 2020; conditions do not say the full text could not be read.",
+   "Risk: a rare transient complication, not a dose or emergency; medium fits better than high."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source is a single case report (BMJ Case Reports, 2020) that could be read only as an abstract; the quoted statements about too-posterior placement into the parotid and the palsy lasting as long as the anesthetic are not confirmed in it. The abstract confirms only that facial nerve palsy after an inferior alveolar block is rare, known and probably transient. Do not key an item on the mechanism or duration; incidence is unknown, and a new facial deficit still needs assessment for other causes.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-41",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Claim says an electric shock 'may precede persistent altered sensation'; AAPD says 'persistent anesthesia' (aapd-la.txt 602-604). 'Altered sensation' is added wording.",
+   "AAPD's definition equates paresthesia with persistent anesthesia, which is narrower than the usual meaning (altered sensation); say it is AAPD's definition."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "AAPD defines paresthesia as persistent anesthesia beyond the expected duration. Nerve trauma, including from the needle during injection, can cause it, and a patient who feels an electric-shock sensation during injection may have persistent anesthesia.",
+  "conditions": "This is AAPD's definition and wording; other sources use paresthesia for any abnormal sensation. The source names possible causes and a warning sign and gives no individual prognosis.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-42",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-43",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Dose table (dm-oraverse.txt 17-44) lists 1/2, 1 and 2 cartridges of local anesthetic matched to 0.2, 0.4, 0.8 mg; the claim does not give numbers, which is fine."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "This is the product-label dosing for 1/2, 1 and 2 cartridges of local anesthetic (0.2, 0.4 and 0.8 mg); it does not authorize use outside the label population (see LA-44 for children).",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-44",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-45",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-46",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Overstated: the label says tachycardia and arrhythmias may occur with phentolamine or other alpha-blockers and that such effects are 'uncommon after administration of OraVerse' (dm-oraverse.txt 61); the claim says OraVerse may cause them and omits 'uncommon'."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": "The OraVerse label warns that tachycardia and cardiac arrhythmias may occur with phentolamine or other alpha-adrenergic blockers, though they are uncommon after OraVerse; clinicians should watch for these events, especially in patients with prior cardiovascular disease.",
+  "conditions": "The label calls these effects uncommon after OraVerse; do not key that OraVerse commonly causes them. The label's warnings also list myocardial infarction and cerebrovascular events after parenteral phentolamine, which is not part of this record.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-47",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Claim says 'continuously assess' oxygen saturation; the minimal-sedation text lists 'Oxygen saturation by pulse oximetry' without 'continuous' (ada-sedation-2025.txt 410-412). Level of sedation is 'continually assessed'; the dentist or trained individual must monitor the patient continuously.",
+   "Blood pressure and heart rate 'should' be evaluated (not must), pre-op, post-op and intraoperatively as necessary, unless the patient cannot tolerate it."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": "During ADA minimal sedation, a qualified dentist or trained individual must monitor the patient continuously. Monitoring includes continual assessment of level of consciousness, pulse-oximetry oxygen saturation, and observing chest excursions and verifying respirations. Blood pressure and heart rate should be checked before and after treatment and during it as necessary.",
+  "conditions": "The ADA minimal-sedation section does not require end-tidal CO2 (compare the moderate-sedation section, LA-49); circulation checks are 'should', and can be skipped if the patient cannot tolerate them. Based on the October 2025 ADA guideline.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-48",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-49",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Claim says 'continuously assess consciousness'; the text says level of sedation 'continually' assessed, pulse oximetry 'continuously' (ada-sedation-2025.txt 521-533). Minor.",
+   "Condition 'local regulations may impose additional requirements' is not in the source."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": "For ADA moderate sedation, the qualified dentist must stay in the operatory to monitor the patient continuously, continually assess level of sedation, evaluate oxygen saturation by pulse oximetry continuously, and monitor ventilation with end-tidal CO2 unless the patient, procedure or equipment precludes or invalidates it.",
+  "conditions": "The end-tidal CO2 exception is explicit in the guideline. The same section also asks for continual chest-excursion observation, respiratory-rate monitoring and (unless precluded) continuous ECG, which this record does not cover.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-50",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-51",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "AAPD offers titration as one of two techniques; the other is rapid induction with a fixed percentage and no titration (aapd-n2o-2023.txt 313-316). The claim reads as the only method.",
+   "Source says 'usually' for 30-40% and 'should not routinely exceed 50%' to decrease adverse events (324-326); claim matches."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": "AAPD describes standard titration of nitrous oxide as 100% oxygen for 1 to 2 minutes, then increases in 10% steps; 30 to 40% nitrous oxide usually gives analgesia/anxiolysis, and the concentration should not routinely exceed 50%.",
+  "conditions": "These are AAPD pediatric dental recommendations; AAPD also lists rapid induction (a fixed percentage without titration) as an accepted technique. Not a direct conversion to an ADA sedation depth or an adult dose.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-52",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-53",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Claim says conditions that 'prevent' nasal breathing; AAPD says 'inhibit' (aapd-n2o-2023.txt 271-273). Also 'upper respiratory illness' is 'current upper respiratory tract infections (eg, cold, cough, tonsillitis), sinusitis'.",
+   "Only COPD and B12 deficiency are quoted; the middle-ear, first-trimester pregnancy and bleomycin items are present in the source (274-290) but not in a cite. Quote text for them can be added."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": "AAPD says contraindications to nitrous oxide/oxygen inhalation may include chronic obstructive pulmonary disease, current upper respiratory infection, sinusitis or other conditions that inhibit nasal breathing, recent middle ear disturbance or infection, first trimester of pregnancy, bleomycin treatment, and untreated vitamin B12 deficiency.",
+  "conditions": "AAPD says contraindications 'may include' these; the list also has other items (recent ENT surgery, raised intraocular pressure, severe emotional disturbance or drug dependency) not in this record. It is a pediatric dental source, not an automatic rule for every patient.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-54",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Source scope is ages 12 and older (adolescents 12-<17); claim and conditions say so (ada-pain-2024.txt 22). Quote is present (joined across a line break)."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-55",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-56",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Claim says nitrous oxide 'raises the pain-reaction threshold'; the source says it 'increases reaction time and reduces pressure-induced pain but does not affect pulpal sensitivity' (aapd-n2o-2023.txt 64-65). Threshold wording is not in the source.",
+   "The pulpal-sensitivity statement rests on one double-blind crossover study cited by AAPD (ref 9)."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "AAPD lists a fearful or anxious patient and a patient whose strong or hypersensitive gag reflex interferes with care as indications for nitrous oxide/oxygen analgesia/anxiolysis. It says nitrous oxide increases reaction time and reduces pressure-induced pain but does not affect pulpal sensitivity.",
+  "conditions": "This summarizes AAPD pediatric dental guidance. The pulpal-sensitivity statement rests on one crossover study AAPD cites, so do not key an item on how strong the effect is. Nitrous analgesia/anxiolysis does not replace local anesthesia when pulpal anesthesia is needed.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-57",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Third element (ventilatory and cardiovascular functions unaffected) has no cite but is in the source (ada-sedation-2025.txt 71-76); text also says cognitive function and coordination may be modestly impaired."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "This is the ADA definition of minimal sedation; it describes the patient's actual response, not a drug or dose. The definition also says cognitive function and coordination may be modestly impaired.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-58",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "'Cardiovascular function usually maintained' and 'drug-induced depression of consciousness' have no cite but are in the source (ada-sedation-2025.txt 98-102)."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-59",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-60",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Claim adds 'classify and monitor according to the actual depth reached'; the sentence says only that nitrous oxide with sedatives may produce those levels (ada-sedation-2025.txt 84-85). The advice is an inference."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": "In the ADA definitions, nitrous oxide/oxygen used together with sedative agents may produce minimal, moderate or deep sedation, or general anesthesia.",
+  "conditions": "The ADA statement does not assign a fixed sedation level to nitrous oxide alone and gives no concentration-to-level conversion. Do not key an item on a level being fixed by the drug combination.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-61",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Definition applies to moderate or deeper levels, but the 'previous dose has taken full effect' sentence is worded for when the intent is moderate sedation (ada-sedation-2025.txt 110-114)."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": "ADA defines titration, for moderate or deeper sedation, as giving incremental intravenous or inhaled doses until the desired effect is reached. Knowing each drug's onset, peak and duration is essential to avoid over-sedation, and when moderate sedation is intended, the dentist must know the previous dose has taken full effect before adding more.",
+  "conditions": "The guideline gives no fixed waiting period; timing depends on the drug and route.",
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-62",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "The quoted passage's ASA III-IV consultation sentence has no cite but is in the source (ada-sedation-2025.txt 366-372): 'may require consultation'."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ },
+ {
+  "id": "LA-63",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Claim says the extra BLS-trained person and positive-pressure oxygen 'must be immediately available'; the guideline says the person must be 'present' and the oxygen system 'immediately available' (ada-sedation-2025.txt 380-390). The 'unless invalidated' qualifier is at line 376-377 and is outside the quote."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": "ADA minimal-sedation preparation includes baseline weight, height, BMI, blood pressure, pulse and respiratory rate unless invalidated by the patient, procedure or equipment. At least one additional person trained in BLS must be present besides the dentist, and a positive-pressure oxygen delivery system must be immediately available.",
+  "conditions": "The guideline lists the minimum equipment separately (bag-valve-mask, portable oxygen with regulator, oral airways); requirements differ by sedation depth.",
+  "quote_fixes": []
+ },
+ {
+  "id": "VC-9",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Source is a narrative review (Decloux and Ouanounou, Int Dent J 2021), not a guideline; conditions do not say so.",
+   "The condition about product labels governing maximum dose is not in the review text (local-anesthesia-review.txt 22), which instead says LA with vasoconstrictors should be used carefully in hypertension or cardiac irritability."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source is a 2021 narrative review, not a guideline. It describes a general local effect; it also says local anesthetics with vasoconstrictors should be used carefully in patients with hypertension or cardiac irritability.",
+  "quote_fixes": []
+ },
+ {
+  "id": "VC-10",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Source text spells 'approxmate' (aapd-la.txt 239); quote matches in meaning."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "AAPD says the acidity may activate nociceptors and 'may' slow onset; it does not quantify either effect, and the pH of 4.5 is approximate.",
+  "quote_fixes": []
+ },
+ {
+  "id": "VC-11",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "The 'because' is AAPD's context: the earlier sentence names metabisulfite preservative in epinephrine-containing agents as a cause of reported 'allergy' (aapd-la.txt 541-546). Supported."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": null,
+  "conditions": null,
+  "quote_fixes": []
+ }
+]

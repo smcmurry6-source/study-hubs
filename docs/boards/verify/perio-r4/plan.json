@@ -1,0 +1,21 @@
+{
+  "kind": "unit",
+  "unit": "perio",
+  "itemsFile": "/tmp/claude-0/s/750829045302/scratchpad/perio-combined.js",
+  "highRisk": [],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 10,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 10,
+  "prepared": "2026-12-08"
+}

@@ -1,0 +1,22 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "A, B and D are plainly false statements of fact (surgical masks filter >95% of wearer-generated bacteria; TB is airborne, not bloodborne; CDC calls for N95s in dental settings), while C is the only true statement and simply restates the premise that standard precautions fail. A student who knows any one basic fact can eliminate down to C without understanding why active TB means postponing care.", "suggestion": "Replace the false-fact distractors with true-but-not-sufficient statements that compete with C, e.g. 'He has completed 10 days of four-drug therapy, so he is no longer infectious' (tempting but wrong: infectiousness is not assumed gone this early), 'An N95 worn by the hygienist would make the visit safe in a standard operatory' (wrong: needs airborne isolation and a respiratory protection program), 'Ultrasonic scaling is contraindicated with rifampin' (wrong rationale)."},
+    {"check": "ambiguity", "severity": "low", "detail": "The box does not say whether he is still symptomatic or sputum-smear positive; the reasoning relies on 'active TB diagnosed 10 days ago' implying presumed infectiousness.", "suggestion": "Add 'still coughing; sputum smear positive last week' to the history so the infectiousness premise is explicit."},
+    {"check": "style", "severity": "low", "detail": "Box headings read 'Background and/or Patient History' and 'Current Findings' rather than the house 'History' / 'Findings'.", "suggestion": "Use the house headings consistently."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Convergence cue: D shares 'Training: 3 years from the session' with A and 'employment plus' with B and C, so the option combining the most-repeated elements is the key.", "suggestion": "Vary the elements, e.g. change A to 'Training: 5 years from the session; medical: employment plus 30 years' so the correct pieces are not each repeated exactly once more than the wrong ones."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "Option A ('A needle removed from a used anesthetic syringe') could be read as modeling needle removal by hand, which OSHA restricts to one-handed or mechanical techniques.", "suggestion": "Reword to 'A used anesthetic needle' or 'A used anesthetic needle removed with a one-handed technique'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "Cognitive level 3 is high for applying a list of exemptions; this is application (level 2).", "suggestion": "Tag cognitive level 2."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "R01's why lines and explanation (surgical masks filter >95%; the issue is that they are not certified respirators) teach this item's answer outright; if both appear in the same set or session, R01 gives R05 away.", "suggestion": "Keep R01 and R05 out of the same mock or drill, or trim R01's why line for A so it does not state the certification distinction."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The standard ties training to a new chemical hazard, not a new product; a product 'never handled' may carry a hazard the assistants were already trained on, in which case no new training is required. Key A says 'when the product is brought in'.", "suggestion": "Reword the stem to 'a surface disinfectant with a chemical hazard its assistants have not been trained on' and option A to 'When the new hazard is introduced into their work area'."}
+  ]}
+]

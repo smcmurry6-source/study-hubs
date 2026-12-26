@@ -1,0 +1,280 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 20,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0123",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box says the swelling is 'not bony hard' and 1 cm off the midline, which rules out option A (torus palatinus) before the stem is read; normal cold tests on teeth 2-4 likewise remove D.",
+          "suggestion": "Drop 'not bony hard' and let 'firm, rubbery' carry that point."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Batch-wide: the key's 'why' line starts with 'Correct.' here and in every other item. The repo rule (every-choice-gets-a-why) says not to open a why with Correct/Wrong because the list draws its own marks.",
+          "suggestion": "Remove the leading 'Correct.' from each key's why, unless the boards hub deliberately uses it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0124",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is recall of an NCI percentage, tagged cognitive level 2. The stem's reliance on a source figure is also unlike typical INBDE phrasing.",
+          "suggestion": "Retag as cognitive level 1."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls it a 'firm, painless lump', but the box reports 3 months of tingling and reduced light touch and never says it is painless.",
+          "suggestion": "Say 'firm lump' or 'firm, persistent lump'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'No mucous or squamous cells are seen' removes option C (mucoepidermoid carcinoma) outright. Cribriform pattern plus nerve wrapping already identifies the key.",
+          "suggestion": "Consider deleting that sentence so that C has to be rejected from knowledge."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0126",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem asks why checkups must continue after 5 years, which by itself argues against option A ('mostly within the first 2 years') and favors the options that say 'late'.",
+          "suggestion": "Ask only which pattern after treatment is typical, without the reason-for-checkups framing, or make A read as a plausible later window."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box says the tongue erosions are 'edged by fine white lines' and that the cheek changes neither rub off nor fade. A student can reach B and discard C and D without looking at the photograph.",
+          "suggestion": "Change to 'two shallow, tender erosions with whitish margins' and keep the lace pattern for the photograph to show."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key carries its own reasoning ('with no restoration next to it') and is the longest option, while the other three are bare findings.",
+          "suggestion": "Shorten A to 'The left cheek has the same changes'; the box already says the left side has no restorations."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The 'why' lines for B (systemic steroid kept for severe or widespread disease) and D (tacrolimus is second-line) are sound standard teaching, but no cited fact supports them. WRL-14 supports only topical corticosteroid with an antifungal.",
+          "suggestion": "Add a fact record for second-line calcineurin inhibitors and systemic steroid use."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0110",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box pre-excludes each distractor in turn: does not fade when stretched (A), nothing touches the area (B), negative smear and no change with nystatin (D).",
+          "suggestion": "Acceptable for a working-name item. If it should be harder, drop 'does not fade when the tissue is stretched' and let the photograph and 'flat' description carry it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D both rest on a confident causal claim ('would have made the patch ...'), which test-wise students can discard.",
+          "suggestion": "Soften to parallel wording, for example 'Extra keratin is expected; dysplasia is unlikely in an all-white patch'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem and box remove every exception (accepts testing, surgeon next door), so this is close to direct application of 'biopsy now'. Cognitive level 3 is generous.",
+          "suggestion": "Retag as cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The patient also drinks on weekends, and tobacco and alcohol together raise risk, but the explanation speaks only of smoking. Alcohol appears only in the why for A.",
+          "suggestion": "Add one sentence to the explanation advising that he also limit alcohol."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation calls the baseline 'an even white patch', but the box never says the patch is evenly or uniformly white, and the photograph shows red mucosa bordering and indenting the patch.",
+          "suggestion": "Add 'evenly white' to the box findings or to the stem ('the patch, evenly white today, ...')."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Neither the explanation nor the why lines says what to do when red areas appear; the memory cue only says 'take a new look'.",
+          "suggestion": "State that new red areas call for a repeat biopsy."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "In this EXCEPT item the three true statements are all hedged (A 'may give', B 'is the usual finding', C 'points to'), and the false one, D, is the only flat claim ('shows how inflamed'). A test-wise student can spot the exception from the wording alone.",
+        "suggestion": "Word one true statement firmly too, e.g. C 'A cold response that lingers is a descriptor of symptomatic irreversible pulpitis', or replace B with 'Cold and electric pulp tests measure nerve response, not blood flow'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The quote printed for EN-25 ('false positives were likely') does not support D's why line (that the EPT reading does not grade inflammation). The support is only in the record's conditions ('relationship between sensory response and histology is weak and inconsistent').",
+        "suggestion": "Cite the review's sentence on the weak link between EPT response and pulp histology as the verbatim quote for D."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The key depends on one European guideline's split (full pulpotomy, not partial, for spontaneous pain). The explanation admits that the AAE 2021 statement, the US reference, does not make this split. Naming the ESE in the stem keeps D the single best answer, but for a US board item this tests which guideline says what more than clinical judgment, and a student working from the AAE could reasonably pick C.",
+        "suggestion": "Keep the ESE anchor in the stem (it is needed). Consider adding 'for a mature permanent tooth with spontaneous pain' to the stem so the reason for the split is explicit, or reframe the item around the shared AAE/ESE point (pulpotomy rather than direct capping once there is spontaneous pain)."
+      },
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "'suggest could be effective' copies the guideline's phrasing ('we suggested either root canal treatment or full pulpotomy could be effective') and reads awkwardly in the stem.",
+        "suggestion": "Reword it, e.g. 'Which vital pulp treatment does the ESE's 2023 S3 guideline offer as an option for this tooth?'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem opens 'Suppose the full pulpotomy is done' and mentions bleeding 'from the canal orifices', which states R03's key outright. R03 is a difficulty-3 item whose whole point is choosing full over partial pulpotomy. Any student who sees R04 first (a standalone bank card shown with the patient box, or a case view that lets them read ahead) gets R03 for free. R06's 'Fourteen months after the pulpotomy' leaks the same answer in part (it rules out capping).",
+        "suggestion": "Remove the procedure name: 'Suppose vital pulp therapy is started on tooth 19 and bleeding from the exposed pulp continues after 10 minutes under a pellet soaked in sodium hypochlorite.' In R06, write 'Fourteen months after vital pulp therapy'. Make sure R03 is always shown before R04 to R06."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'In fact the bleeding stops within a few minutes' refers back to R04's hypothetical. On a standalone card the box mentions no procedure and no bleeding, so the opening has nothing to refer to.",
+        "suggestion": "Make it self-contained without naming the procedure, e.g. 'During vital pulp therapy on tooth 19, hemostasis is reached within a few minutes under sodium hypochlorite.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem's word 'contemporary' signals the newest material, against calcium hydroxide, which is widely known as the traditional choice. The item is close to pure recall of one statement's label.",
+        "suggestion": "Ask clinically instead: 'Which material is most appropriate to place over the pulp?' The AAE statement still supports B."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged cognitive level 2, but as written it is recall of a named statement's recommendation (level 1).",
+        "suggestion": "Retag it as level 1, or reword the stem clinically as suggested above."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Fourteen months after the pulpotomy' tells a student who sees this card first that R03's answer is a pulpotomy (see R04).",
+        "suggestion": "Write 'Fourteen months after vital pulp therapy'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "In the batch, R07 sits under the first case set's patient box (after R06, before the next box), but its stem is a generic question about 'a tooth' that responds normally, which contradicts tooth 19's lingering cold pain. If it is meant to be part of the case set, it does not use the box and will confuse students who see it under the box.",
+        "suggestion": "Make sure R07 is stored as a standalone item, not as part of the tooth-19 case set. If it has to stay in the set, tie it to the patient, e.g. 'Her tooth 18 responds normally to cold and to the electric pulp test...'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the longest and most specific option. R01's explanation and its D why line say almost the same sentence ('shows only that nerve fibers in the pulp respond'), so the two items cue each other in the bank.",
+        "suggestion": "Lengthen one distractor, e.g. B 'The pulp has an intact blood supply reaching the coronal tissue'. Consider shortening the wording R01 shares with R07."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A's why line rules out a cracked tooth because 'no tooth is tender', but the box reports only percussion and palpation, not a bite test. Pain on biting or on release is the finding that rules out a crack.",
+        "suggestion": "Add 'bite test on each upper right tooth: no pain on biting or release' to Current Findings."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Burning mouth syndrome (D) is a weak distractor for brief, brushing-triggered jolts. Dentin hypersensitivity is the real competing diagnosis for 'pain when I brush' and is missing.",
+        "suggestion": "Consider replacing D with 'Dentin hypersensitivity', and add 'no exposed root surfaces or cervical lesions' to the findings so the lip trigger and normal teeth keep C the single best answer."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A, B and C all state a firm conclusion ('shows', 'rules out', 'shows'), while the key D is the only cautious, negative one ('does not show'). Firm wording only in the distractors lets a test-wise student pick D without knowing that local anesthetic can relieve trigeminal neuralgia.",
+        "suggestion": "Hedge the distractors to match the key: A 'It suggests a periodontal rather than pulpal source', B 'It makes trigeminal neuralgia unlikely', C 'It points to one of the restored teeth as the source'. Or word all four as positive conclusions, e.g. D 'It fits trigeminal neuralgia as well as a dental cause'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "On a standalone card, option B names trigeminal neuralgia, which cues R08's key if R09 is seen first. R10's option C ('trigger zone') does the same.",
+        "suggestion": "Keep R08 first in the case order. In R10, write 'nearest where the attacks start' instead of 'trigger zone'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "All three distractors are irreversible or invasive treatments (new restorations, root canal treatment, extraction) of teeth the box says test normally. The only noninvasive option is the key, so a student can answer by 'do no harm' alone without recognizing the neuralgia pattern.",
+        "suggestion": "Replace A with a plausible noninvasive wrong step that follows from misreading the brushing trigger, e.g. 'Desensitizing toothpaste and review in 4 weeks', and add 'no exposed root surfaces or cervical lesions' to the box so B stays the single best answer. Avoid 'start carbamazepine' as a distractor, since it is partly defensible."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "B is a two-part instruction ('No further dental treatment; evaluate...'), while A, C and D are single noun phrases, which makes the key stand out by form.",
+        "suggestion": "Make the options parallel, e.g. B 'Referral to evaluate a nondental cause, with no further dental treatment'."
+      }
+    ]
+  }
+]

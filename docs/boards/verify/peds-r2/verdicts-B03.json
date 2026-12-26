@@ -1,0 +1,71 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "D and its rationale assume there are no signs of pulpal disease in tooth A. Being asymptomatic addresses symptoms only. An advanced lesion can still approach the pulp through a thin band of dentin, and a painless primary molar can have furcation pathology. NRT-12 requires both absence of signs or symptoms and a lesion that does not encroach on the pulp.",
+        "suggestion": "State that tooth A is asymptomatic, clinical and radiographic evaluation shows no signs of pulpal disease, and the lesion is clearly separated from the pulp by sound dentin. Keep D."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation for B correctly rejects five minutes as excessive dry time, but the phrase “viability window” could leave students thinking that exceeding 60 minutes would by itself rule out replantation of a permanent incisor.",
+        "suggestion": "Clarify in B’s feedback that dry time predicts periodontal ligament prognosis and that even after prolonged dry time, replantation of a permanent tooth is generally indicated. Keep the primary-tooth distinction central."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  }
+]

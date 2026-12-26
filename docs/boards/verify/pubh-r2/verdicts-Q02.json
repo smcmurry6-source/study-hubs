@@ -1,0 +1,16 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Option D's 'in place of a dentist's exam' is the only option phrased as a substitution, which hints that it is the exception even without knowing EPSDT.", "suggestion": "Optionally reword D more neutrally, e.g. 'An oral screening at a medical checkup counted as the dental exam', or give another option a similar 'instead of' frame."},
+    {"check": "style", "severity": "low", "detail": "Option B paraphrases the statute's minimum but drops 'maintenance of dental health', while the explanation and why line include it.", "suggestion": "Make B read 'Treatment that at least relieves pain and infection, restores teeth and maintains dental health' so the option matches the cited statute."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "I recomputed it: D = teeth 3, 14 and 19 (19 is filled with recurrent caries, WHO code 2) = 3; M = tooth 30, lost to caries at age 20 in a patient under 30 (code 4) = 1; F = teeth 4, 12 and 20 = 3; sealed teeth 2 and 15 (code 6) and sound third molars are not counted. DMFT = 7, which matches the key. Each distractor's arithmetic is right (6 = no M; 8 = tooth 19 counted twice; 9 = sealants counted as F). The memory cue brings in bridge abutments, which play no part in this case.", "suggestion": "Optionally trim the cue to 'Each tooth once: filled + caries = D; sealed teeth are not counted.'"}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation's 'That is why they usually run in schools with many children in the free or reduced-price meal program' puts a causal link on two separate CDC statements (where programs typically run, and when they pay off). The inference is reasonable, but CDC does not state it.", "suggestion": "Reword to 'They usually run in schools with many children in the free or reduced-price meal program, a marker of high caries risk.'"}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "All three distractors (women, income at least 200% FPL, more than high school) are the report's lower-prevalence or reference groups, and the key is the only disadvantaged group, so a student who knows only the general disparity pattern can answer without the report. That pattern is arguably the point being tested, and the key is correct (current smokers 41.4%).", "suggestion": "Acceptable as is. To test the report itself, swap one distractor for a disadvantaged group that was NOT reported higher, or ask which group had the highest prevalence among several disadvantaged groups."},
+    {"check": "tags", "severity": "low", "detail": "This is recall of a surveillance finding (the general disparity pattern), closer to cognitive level 1 than 2.", "suggestion": "Consider tagging it cognitive level 1."}
+  ]}
+]

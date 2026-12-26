@@ -1,0 +1,207 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0188",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue says less than 40%. The auxiliary-retention criterion in TPR-6 also includes exactly 40%. None of the choices is on that boundary.",
+          "suggestion": "Use '40% or less of its diameter' in the cue to match the cited criterion."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The first case heading applies to R05, but the patient has been edentulous for 25 years. A–D describe four other patients with prepared molars. This item cannot use the shared patient box.",
+          "suggestion": "End the first case set after R04 and present R05 as a standalone question. Keep C as the key."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue says less than 40%, omitting the equality case in TPR-6 (ratio ≤0.40). This does not change C or the rationale for D at 0.38.",
+          "suggestion": "Change ‘less than 40%’ to ‘40% or less’ in the memory cue."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0185",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0140",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B says to keep the planned margin, but the case and stem never specify that margin. The 18 mm in the box is bone height. Keeping a preexisting 2 mm margin, for example, would conflict with the review's 4 mm recommendation. The explanation silently assumes the plan already follows that recommendation.",
+          "suggestion": "State that the provisional plan allows 4 mm anterior to the most anterior point of the mental foramen. Ask whether the negative panoramic finding alone justifies changing that allowance."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "C says to keep the planned margin, but the plan in the box specifies no distance from the foramen. If the original plan allowed only 2 mm, the cited review would support increasing it. The 18 mm in the box is bone height.",
+          "suggestion": "State that the dentist initially planned 4 mm of clearance anterior to the most anterior point of the mental foramen, then ask whether the negative panoramic finding warrants changing it."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0141",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A pairs 'self-aligning' with 'accommodate implant angulation,' which makes its rationale especially easy to infer from the wording. The important qualification about insert range appears only in the feedback.",
+          "suggestion": "Use 'Locator studs with extended-range inserts to accommodate implant angulation' for A. Retain the explanation about checking the actual range and insertion path."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "C leaves the insert range implicit. At 25 degrees of total divergence, the explanation correctly qualifies the choice by insert rating and insertion path.",
+          "suggestion": "Use ‘Extended-range Locator inserts to accommodate implant divergence’ for C to carry the clinical qualification into the option."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0186",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0126",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The reference to McLean's limit adds a named threshold that students never use. The patient box already describes the open margin, soft dentin and radiolucency.",
+          "suggestion": "Ask 'What most likely explains the distal findings at the crown margin on tooth 12?' Leave the historical fit limit for an item that assesses it."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0127",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The rationale for D groups metoprolol with all beta blockers. Metoprolol is relatively beta-1 selective. The classic exaggerated pressor interaction with epinephrine is chiefly a concern with nonselective beta blockers.",
+          "suggestion": "Emphasize his elevated blood pressure and the potentially large, variable dose absorbed from epinephrine cord. Keep the advice specific to retraction cord."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0187",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0129",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Identifying B requires direct recall of the first step in a named sequence. No finding about tooth 11 changes the answer.",
+          "suggestion": "Use cognitive level 1 for recall, or keep level 2 and ask which property to compare first using descriptions of the tabs."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Choosing D only requires recalling the first step of a named sequence. No patient finding affects the answer.",
+          "suggestion": "Use the recall level for this item if level 2 is reserved for application."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0130",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "D is the guideline's preferred procedure for this defect, but the stem asks for treatment for this patient without establishing surgical readiness. His single plaque score and reported brushing routine do not establish sustained effective self-care, the very point tested in R03. The rationale for C says the pocket calls for regeneration without this qualification.",
+        "suggestion": "Ask which procedure the guideline recommends for this defect assuming the patient meets the prerequisites for surgery. Keep D and make the recommendation conditional in the explanation. This preserves R03 without disclosing the hygiene criterion."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "PT-4 supports the rationale for C in its summary, but the quoted recommendation for 4–5 mm pockets ends at ‘we suggest repe’.",
+        "suggestion": "Complete the R3.1 quotation through the recommendation for repeated subgingival instrumentation."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The PT-5 quotation supporting D stops at ‘after active’. The fact summary supplies the missing context.",
+        "suggestion": "Complete the R4.1 quotation through the end of the sentence."
+      }
+    ]
+  }
+]

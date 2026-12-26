@@ -1,0 +1,126 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B (air-dry the root) and C (scrub the root) fail for the same reason (both damage the PDL on the root surface), and few students would pick either. In practice that leaves A against D.",
+        "suggestion": "Replace B or C with an outdated protocol that sounds plausible, e.g. 'Soak the root in 2.4% sodium fluoride for 20 minutes, then replant it' (the old delayed-replantation step), with a why line saying that step is not for a tooth kept moist with a short dry time."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "Option C ('About 6 weeks after replantation, once the splint is off') assumes the splint stays on for about 6 weeks. That contradicts this case set's own R02 (a passive, flexible splint for 2 weeks). C's why line ('Waiting until after the splint comes off is too late') states a rule that is wrong for this case: with a 2-week splint, starting root canal treatment when the splint comes off falls inside the IADT's 2-week window. The 'before splint removal' idea comes from the 2012 guideline. EN-83 (IADT 2020) says only 'within 2 weeks'.",
+        "suggestion": "Drop the splint clause from C: 'About 3 months after replantation, at the first radiographic recall'. New why line: 'By then infection-related (inflammatory) resorption can already be under way; for a mature replanted tooth the IADT starts root canal treatment within 2 weeks.'"
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A (wait for a radiolucency) and D (wait for necrosis) both mean 'wait for signs of pulp death', so they overlap and the item has effectively three distinct choices.",
+        "suggestion": "Keep D, the open-apex revascularization trap, and turn A into a different wrong timing or approach, e.g. 'Immediately, as an extraoral root canal treatment before replanting'. If that option stays in R01 as well, use another one, such as 'At the 1-year recall if the tooth is still asymptomatic'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is high for recalling a guideline time window. R02, a recall item of the same kind, is tagged 2.",
+        "suggestion": "Tag cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Key B says the loss of response is 'temporary', which claims an outcome no one can know at 2 weeks. Tooth 9 responded at the first visit and has now stopped, a change some trauma texts treat as a warning sign. EN-82 supports 'not conclusive' rather than 'temporary'.",
+        "suggestion": "Reword B: 'Not yet conclusive; a loss of response is common after trauma, so retest at each follow-up'. Keep the key."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why line says 'Mobility unchanged since the injury comes from the injury itself'. Mobility that persists 3 months after a subluxation is not simply from the injury: it is an abnormal finding that should have resolved, so this line teaches the wrong idea. The key (D) is still clearly best.",
+        "suggestion": "Reword C's why line: 'Mobility is not one of the signs of pulp necrosis after trauma, and a lack of response alone is not conclusive; neither adds up to two signs like D's.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The case's unfilled MB2 could make a careful student read the earlier treatment as 'incomplete' and pick C (previously initiated therapy). C's why line ('without a completed root filling') does not say how a missed canal is handled.",
+        "suggestion": "Add to C's why line: 'A tooth whose canals were filled is still previously treated, even when a canal was missed.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The box answers the question. The CBCT line names 'an unfilled second canal in the mesiobuccal root' and 'no sign of a root fracture', and the history says 'crown with intact margins'. Key B restates the CBCT finding, and the box rules out every distractor word for word: A is the wrong root, C is ruled out by the intact margins and D by the CBCT and the probing. A student with no endodontic knowledge can match B to the box. The item never tests the anatomy (MB2 in tooth 3) that its memory cue teaches.",
+        "suggestion": "Take the CBCT line out of the shared box, so R08 rests on the periapical radiograph, probing and crown findings and the student must know that MB2 is the canal most often missed in a maxillary first molar. Put the CBCT result into R09's stem instead ('A small-field CBCT shows an unfilled second mesiobuccal canal and no sign of a root fracture'). If items cannot be revisited, a later stem confirming an earlier answer is acceptable; if they can, word R08 as 'Which cause should the dentist suspect first and look for on a small-field CBCT?'"
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A (an extra canal in the distobuccal root) is a weak distractor, since the lesion is at the mesiobuccal root.",
+        "suggestion": "Replace A with a plausible cause, e.g. 'A root filling that ends short of the apex in the mesiobuccal canal' (the periapical radiograph would then need to show the filling at the right length), or 'Extraradicular infection or a cyst that root canal treatment cannot reach'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why lines for C and D rest only on the European Society of Endodontology's S3 guideline. D's line gives no clinical reason, and for a US board exam an AAE-based reason would fit better. The explanation also leaves out why retreatment is preferred: it reaches the cause (the untreated MB2) through the existing crown and keeps the root and the tooth.",
+        "suggestion": "Add a clinical reason to C ('removing a root to treat a canal that can be reached through the crown is needlessly invasive') and to D ('intentional replantation risks root fracture and resorption and is kept for when nonsurgical and surgical approaches are not possible'). Add one sentence to the explanation saying MB2 can be located and treated through the crown, with referral to an endodontist if the retreatment is complex (EN-91)."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Key B is the only option written as a general factor ('A larger lesion before treatment', with no comparison point); A, C and D are this patient's own traits ('his crown', 'being male', 'his age of 61'). 'Lesion' also appears only in the stem and the key. Both cues point to B.",
+        "suggestion": "Write all four as general factors, or all four about this patient: e.g. 'A. A crown with intact margins after treatment; B. A larger periapical lesion before treatment; C. Male sex; D. Age over 60'."
+      }
+    ]
+  }
+]

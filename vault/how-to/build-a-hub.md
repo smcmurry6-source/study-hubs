@@ -54,6 +54,12 @@ Since the redesign's release (2026-11) every hub runs on the shared engine (`wid
   exam lectures. The case block includes only complete cases in their original question order and stops after the
   case that reaches the target. Time is based on the actual count. A hub without `blocks` keeps its usual mock.
   Test both sizes of screen with `node tools/ci/mock-blocks.js`.
+- **A full-length exam** (2026-12-23, optional): `core.json`'s `mock.exam`, `{ final, mix, sizes }`. Each of
+  `sizes` is an exam to pick (boards: Full, Mini, Micro), `{ id, name, label, sections }`. `sections` run in order, each `{ kind: "standalone" | "cases", n, min, day, brk }` (`day` and `brk`, the break in minutes, are only words on the
+  page); `mix` is each content area's `{ label, share, cc: [first, last] }`, matched to a question's `cc`; `final` is a line under
+  the score. The build fails when the bank can't fill one paper of each size without a repeat. `widget/mock-exam.js` (fetched only on a hub
+  that has one) draws the paper, runs each section as a timed block and holds the scores until the last. Boards writes it
+  from `EXAM` in `src/boards/config.js`. Test: `node tools/ci/mock-exam.js`.
 - **Long-term review and the daily plan** (T-12, optional in `core.json`). Set
   `"srs": {"steps":[1,3,7,14,30,60,120],"fuzz":0.1,"examCap":false}` for longer gaps. The variation is repeatable
   for each question and answer date. Without `srs`, the usual gaps are 1, 2, 4 and 7 days with an exam-eve cap.

@@ -85,6 +85,9 @@ taken down or brought back without a push (by hand): add or delete its row by ha
 | Ask Timmy (migration_v55, from the release): `timmy_chats`, `timmy_messages` | the school year, with the visitor id | **proposed, not approved**: delete with the end-of-year job (or keep counts by day, hub and kind with no ids); ask Sam then. Until then kept whole, as Sam asked ("store all chat logs with timmy") | not built | The whole chat is read on the admin page's Timmy tab and its not-covered list points at gaps in the content. A Timmy report is a `question_flags` row and follows its line above |
 | Ask Timmy's cache marks (migration_v85): `timmy_cache_marks` | a week | when a hub's whole content was last read, by a key made of the hub and a hash; no visitor, no text | built: `timmy_cache` clears rows over a week old each time it marks one | The function sends a part of the content when the whole one hasn't been read for 55 minutes |
 | `timmy_config` | keep | | | No visitor ids |
+| Deep Pocket (migration_v111): `game_saves` | keep, one row each, overwritten | revisit when the class graduates |  | The player's own save, at most 32 KB. A linked device's row is joined in |
+| `game_week_scores`, `game_gifts` (migration_v111) | a year; 90 days | delete; `game_weeks` keeps how many finished and their mean | `sh_game_sweep`, nightly in the `sh-game` job | Rows with a visitor id |
+| `game_weeks`, `game_bosses` (migration_v111) | keep |  |  | No visitor ids |
 
 A student who asks for their data to be deleted: there is no self-serve way yet, and a student can't see their own id.
 Until there is, Sam deletes by the id from the student's own browser, never by guessing from a name.

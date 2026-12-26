@@ -1,0 +1,94 @@
+[
+ {
+  "id": "LA-29",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-30",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-31",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-37",
+  "verdict": "fix",
+  "problems": [
+   "Claim says a negative aspiration 'lowers' the risk of intravascular injection. local-anesthesia-review lines 86-87 only say aspiration should be done at the endpoint, blood in the cartridge alerts to a vessel, and false negatives occur; nothing says it lowers the risk. Remove the unsupported 'lowers' wording."
+  ],
+  "claim": "Aspirate before depositing anesthetic. Blood visible in the cartridge means the needle tip may be in a vessel. A negative aspiration can be a false negative, so it does not rule out an intravascular injection.",
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "LA-40",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "PI-7",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "PI-8",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "PI-9",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "PI-10",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "MG-5",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ }
+]

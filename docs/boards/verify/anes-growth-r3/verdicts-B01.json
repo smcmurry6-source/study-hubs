@@ -1,0 +1,22 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"pass","issues":[
+    {"check":"distractor","severity":"low","detail":"A and C name different crown aspects but depend on the same palatal root for the pulpal coverage discussed in the explanation. They test the same misconception twice.","suggestion":"Ask which root's pulp may be spared and offer the palatal, distobuccal and mesiobuccal roots of tooth 14 plus a root of another molar normally covered by the block, such as the mesiobuccal root of tooth 15. Broaden the stem to the maxillary left molars."}
+  ]},
+  {"id":"R04","verdict":"pass","issues":[]},
+  {"id":"R05","verdict":"pass","issues":[]},
+  {"id":"R06","verdict":"pass","issues":[
+    {"check":"distractor","severity":"low","detail":"The stem asks about effects during the restorations, while A distinguishes itself by an effect hours after the visit. This makes A easier to discard on timing alone.","suggestion":"Ask which statement best describes the effects of nitrous oxide/oxygen in this patient, omitting the restriction to the restorative procedure."}
+  ]},
+  {"id":"R07","verdict":"pass","issues":[]},
+  {"id":"R08","verdict":"pass","issues":[
+    {"check":"ambiguity","severity":"low","detail":"The later reassessment establishing eligibility for nitrous oxide appears only in R06. Read with the shared box alone, R08 can sound as if the dentist proceeded during the recent middle ear infection flagged in R05.","suggestion":"Open with 'At the later visit, after reassessment confirms eligibility, the dentist finishes the restorations and turns off the nitrous oxide.'"}
+  ]},
+  {"id":"R09","verdict":"pass","issues":[
+    {"check":"ambiguity","severity":"low","detail":"The explanation invokes the bilateral block risk from LA-73, but the stem says 'both mandibular blocks' without explicitly naming the sides. The intended bilateral treatment can be inferred from teeth 19 and 30.","suggestion":"State that he received a mandibular block on each side at this visit."}
+  ]},
+  {"id":"R10","verdict":"pass","issues":[
+    {"check":"ambiguity","severity":"low","detail":"The opening phrase 'The afternoon after treatment' could initially be read as later on the treatment day. The following sentence resolves the timing, which matters to B because the numbness must have outlasted the expected block.","suggestion":"Begin with 'The next afternoon, a day after his restorations, the left side of his tongue is still numb.'"}
+  ]}
+]

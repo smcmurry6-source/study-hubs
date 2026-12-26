@@ -1,0 +1,68 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C and its explanation specify pain on loading. The cusp test localizes the pain but does not explicitly distinguish loading from release, and the patient reports both phases. EN-28 allows either.",
+        "suggestion": "Use 'Pain reproduced by testing the mesiopalatal cusp alone' in C and keep the explanation focused on which cusp reproduces the pain."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation for rejecting B refers to pus as if directly observed. Fluctuance strongly suggests a collection, but the case reports no drainage or aspiration.",
+        "suggestion": "Say that percussion tenderness fits B, while the rapid onset of painful fluctuant swelling suggests a collection of pus and favors C."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A says bone blocks delivery, B says IV dosing bypasses the need for blood flow, and C makes resistance necessary. D alone uses a qualified effect ('limits'), so the wording of all three distractors favors D. B also describes a hypothetical alternative treatment instead of directly explaining oral treatment failure.",
+        "suggestion": "Frame the options as parallel proposed mechanisms. For example, use 'Reduced diffusion across apical bone limits delivery to the periodontal ligament' for A, 'Low oral absorption of amoxicillin limits levels in perfused periapical tissues' for B, and 'Persistence in the canal demonstrates resistance to amoxicillin' for C. Retain D and update the explanations and source support for any new claims."
+      }
+    ]
+  }
+]

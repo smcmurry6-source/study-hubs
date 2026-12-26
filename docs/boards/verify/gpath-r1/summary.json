@@ -1,0 +1,648 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0108",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The biopsy explicitly says 'arising from squamous epithelium.' Only D contains 'squamous,' so a student can match the word without distinguishing carcinoma from sarcoma or even interpreting the microscopic findings.",
+          "suggestion": "Describe malignant nests continuous with the stratified surface lining and extending into the underlying connective tissue. Keep the keratin and intercellular bridges for R03. Remove 'squamous' from the box and explain the inferred lineage in the rationale."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B is best, but the extent of resemblance and keratinization is unspecified. Moderately differentiated tumors can retain some of both features. Invasion itself gives no support to C.",
+          "suggestion": "Say that most tumor cells closely resemble mature surface cells and that keratin formation is abundant, or ask which degree of differentiation the findings most strongly favor."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem already identifies the deposit as regional and nodal. Selecting N in B requires a direct mapping to the TNM definition, making cognitive level 3 unusually high.",
+          "suggestion": "Use cognitive level 2 for this application of a definition. Consider the diagnosis phase for a staging question that asks for no treatment decision."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B calls the aorta the wrong route for a venous embolus. The usual pulmonary route is correct here, but a right-to-left shunt can permit paradoxical embolism.",
+          "suggestion": "Say that a leg clot ordinarily travels to the lungs and does not explain embolism from atrial fibrillation in this case."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0107",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The phrase 'Despite the platelet count' draws attention to a three-against-one option pattern. A, C and D all name platelets, and B is the only alternative without them. This cues B even though a normal count is compatible with impaired platelet function.",
+          "suggestion": "Ask which mechanism explains warfarin's contribution to the bleeding. Replace D with a second nonplatelet mechanism such as 'By accelerating breakdown of the fibrin clot.' Explain why reduced production of functional factors differs from increased fibrinolysis and cite a fact for that distinction."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Selecting B requires only recall of warfarin's mechanism. Neither the INR trend nor the clinical findings are needed for the answer, so level 3 and difficulty 3 overstate the task.",
+          "suggestion": "Use a lower cognitive level and difficulty, or require students to interpret the INR trend and normal count together."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only option without the word “platelet.” Opening with “Despite the platelet count” draws attention to that split, especially after the PT question in R03. A normal count alone cannot exclude A or C.",
+          "suggestion": "Ask which mechanism of warfarin could prolong bleeding. Replace D with a second coagulation mechanism such as enhanced antithrombin-mediated inhibition of factor Xa, and cite the heparin mechanism in GHE-10."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Identifying B requires direct recall of warfarin’s target. The INR trend and local findings are unnecessary for choosing it, so level 3 and difficulty 3 appear high.",
+          "suggestion": "Consider level 2 and difficulty 2 if the drug is still named in the stem."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem gives the definition of angiogenesis and asks students to name it. B can be selected without interpreting the case or the timing of repair.",
+          "suggestion": "Consider cognitive level 1 and difficulty 1 for direct terminology recall."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0122",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The finding 'Platelet count 68,000/µL (low)' supplies C in plain language. C alone describes fewer platelets. Students can match the parenthetical to C without distinguishing marrow suppression from aspirin's effect.",
+          "suggestion": "Omit the count in this mechanism question. Keep chemotherapy, documented marrow suppression and aspirin, ask which change is expected from the suppression, and revise the explanation and why lines to describe predicted effects instead of a measured count."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The history adds a brand name to aspirin without a formulation-specific reason.",
+          "suggestion": "Use 'Aspirin daily' in the history."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The box labels the platelet count “low,” and C alone restates that result as “fewer platelets.” This lets a reader select C without connecting marrow suppression to platelet production or distinguishing it from aspirin’s effect.",
+          "suggestion": "Omit the platelet count from the findings and ask which laboratory finding would reflect marrow suppression. Contrast a decreased platelet count with impaired platelet function, prolonged PT and prolonged aPTT. Update the explanations and citations."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The medication history adds the brand and trademark “Bayer®” to aspirin.",
+          "suggestion": "Use “Aspirin daily” in the box."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "D can be identified from the usual function of interleukin-10 alone. The changing clinical findings play little role in choosing among these statements.",
+          "suggestion": "Consider cognitive level 1 for direct recall or ask the learner to infer a mediator from the shift toward resolution."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0115",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B and D represent consecutive steps in the same explanation of redness and warmth. Along with A, they leave C as the only sensory option for a question about heightened sensitivity to touch.",
+          "suggestion": "Replace D with a plausible competing neural mechanism, such as reduced conduction in local sensory fibers. Explain why reduced conduction would tend to blunt perception and support that distinction with a citation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The two findings juxtapose the original node specimen and microscopic features of the healing biopsy wound without indicating when or how the latter were assessed.",
+          "suggestion": "Identify the node finding as the pathology report and describe visible red granular tissue at a later wound check. Adjust B's rationale to match the observation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0119",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "B alone describes a narrow gap, directly restating the observed apposition and minimal tissue loss. Students can choose B by matching wound geometry without knowing what primary or secondary union means.",
+          "suggestion": "Cross primary versus secondary union with two balanced predictions, such as little versus substantial wound contraction. Keep the initial wound geometry in the findings only."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "A's explanation discusses the amount of tissue needed to fill a broad defect but leaves the incorrect pairing of primary union with a gaping wound uncorrected.",
+          "suggestion": "Explain that widely separated margins left open favor secondary union with more filling and contraction, then relate the apposed margins to primary union."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0117",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem stipulates persistence after six weeks and A, B and D all emphasize clearance, resolution or improvement. C is the only continuing adverse course, so the item can be answered from the time course and option wording alone.",
+          "suggestion": "Keep the persistent infection but ask which tissue changes are expected. Offer parallel combinations of inflammatory infiltrate, tissue injury and matrix remodeling, with more than one option describing ongoing inflammation."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "D assumes residual pus, which the case never documents. Macrophage cleanup and repair can also coexist with the injury and fibrosis in C. D's why line acknowledges coexistence without explaining why progressive repair is a poorer prediction.",
+          "suggestion": "Replace D with a distinct predicted tissue pattern, such as restoration of normal tissue architecture with scant inflammatory infiltrate, and explain why the persistent infectious stimulus argues against that pattern."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Explicit confirmation of persistent infection reduces the task to applying a single association. Cognitive level 3 and difficulty 3 appear overstated.",
+          "suggestion": "Consider level 2 and difficulty 1–2 for the present version, then reassess after changing the options."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A is best for the granulation tissue described. 'In the healing socket' also encompasses later deposition of collagenous osteoid by osteoblasts.",
+          "suggestion": "Ask which cell chiefly deposits new collagen in the socket's granulation tissue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0114",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "In a NOT-supported question, B alone claims certainty ('identifies') while A, C and D each use 'could'. The repeated modal verb flags the answer without requiring knowledge of oxidative injury.",
+          "suggestion": "Use parallel statements of mechanism with comparable certainty. For example, ask which interpretation is incorrect and phrase B as 'DNA damage distinguishes necrosis from apoptosis' alongside affirmative statements of established mechanisms."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks for support from the culture findings. D introduces antioxidant protection without any antioxidant exposure or comparison in the culture. A student applying the stem literally could reasonably question D even though GPJ-1 supports the general mechanism.",
+          "suggestion": "Ask which statement is inconsistent with established mechanisms of oxidative injury in this setting, or supply an antioxidant-treated comparison group with less DNA injury."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0133",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "GFL-5 describes plasma leakage but its quoted wording blurs the cause. It does not explicitly establish the increased vascular permeability named in B.",
+          "suggestion": "Add GPI-2 and GPI-4 to support the causal link between histamine, permeability and fluid escape in B and C."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0127",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "D is the best general term offered, but the explanation treats minor salivary gland epithelial origin alone as establishing adenocarcinoma. Other carcinomas, including mucoepidermoid carcinoma, arise from salivary gland epithelium. NEO-5 gives broad terminology without resolving salivary histology.",
+          "suggestion": "Describe invasive malignant epithelial cells forming glands and producing mucin. Ground D in that differentiation and avoid assigning a specific salivary subtype."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0126",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B says the cerebral route assumes a source such as a left atrial thrombus. The stem asks about the likely route of a known leg thrombus. An unusual venous-to-arterial passage is possible.",
+          "suggestion": "Explain that a detached leg clot ordinarily travels through the right heart to the pulmonary arteries. The atrial fibrillation would raise concern for a separate source of emboli."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0129",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0124",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0131",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0123",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B is the best answer, but the finding of normal fibrinolysis and D's reference to a normal rate of breakdown conflate plasmin activity with clot susceptibility to lysis. Deficient factor XIII can leave fibrin more susceptible to breakdown even when plasmin activity is normal. GHE-17 supports impaired stabilization without establishing a normal lysis rate.",
+          "suggestion": "Specify normal initial fibrin formation and normal plasmin activity with poor fibrin stabilization. In D and the explanation, rule out excess plasmin on the measured activity alone."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0130",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0128",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0132",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0125",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Only C repeats the drug name from the infusion. A student can match 'heparin' to 'Heparin anti-Xa assay' without knowing how to monitor unfractionated heparin.",
+          "suggestion": "Use 'Anti–factor Xa activity' for C and specify calibration for unfractionated heparin in the explanation."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and B are closely linked because INR is a standardized expression of PT. They test essentially the same warfarin-monitoring misconception.",
+          "suggestion": "Keep INR and replace B with a distinct test such as a platelet count. Explain that platelet counts can help detect heparin-induced thrombocytopenia but do not measure anticoagulant intensity, with a supporting reference."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "C is the only test whose name repeats “heparin” from the medication history. A student can match that word without knowing how the infusion is monitored. A and D also both point to the same PT measurement.",
+          "suggestion": "Label C “Anti-Xa activity assay” and specify calibration for unfractionated heparin in the explanation. Replace D with a distinct test such as a fibrinogen assay and update its rationale and support."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The transfer record and explanation use PTT for routine infusion monitoring. Many laboratories use PTT as shorthand for the activated assay, but GHE-9 distinguishes the terms.",
+          "suggestion": "Use “activated partial thromboplastin time (aPTT)” consistently for the clinical assay, with a matching citation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0136",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0135",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation for D correctly identifies hemoglobin as a red cell protein. GPS-4 describes the blood count in iron deficiency anemia but does not directly establish that fact.",
+          "suggestion": "Cite a definition of hemoglobin or revise D to say that bleeding may suggest anemia, but vitamin C deficiency directly impairs collagen formation during wound repair."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0134",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

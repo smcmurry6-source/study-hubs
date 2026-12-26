@@ -1,0 +1,134 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "perio",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-perio-0179",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "A is the best pair for caries approaching the pulp, but 'deep under the crown margin' can describe apical extension along the root instead of depth toward the pulp. In that reading, B directly addresses whether a new margin and ferrule are feasible relative to the bone crest. The explanation for B discusses only periodontal support.",
+          "suggestion": "Specify that the lesion extends through dentin toward the pulp and that the apical margin is clear of the alveolar crest with adequate space for the supracrestal tissue attachment. Acknowledge in B that bone levels inform margin placement but do not assess the pulp."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0164",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0166",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0167",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0162",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R08 asks what else to verify. The shared history already says he has kept every appointment, so students can dismiss B on attendance alone.",
+          "suggestion": "Change B to 'He has little plaque immediately after professional cleaning' and explain why that observation cannot establish sustained self-care."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C asks the dentist to verify attendance, although the shared history already says he has kept every appointment. The words 'what else' let students eliminate C without considering the hygiene requirement.",
+          "suggestion": "Replace C with a distinct unreported measure, such as whether his plaque score falls immediately after professional cleaning, and explain why that does not demonstrate sustained home care."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0163",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

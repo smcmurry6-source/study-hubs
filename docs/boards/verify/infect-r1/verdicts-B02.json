@@ -1,0 +1,25 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Option D (one pair a day, washed between patients) is implausible enough that test-wise students drop it without knowing the standard, which leaves effectively three options.","suggestion":"Make D more plausible, e.g. 'Provide nonlatex gloves but deduct their extra cost from her pay'."},
+ {"check":"copy","severity":"low","detail":"Key B uses the regulation's own wording ('readily accessible', 'at no cost'). That is acceptable for a regulatory fact, but it can cue students who recognize the phrasing.","suggestion":"Optional: paraphrase slightly, e.g. 'Stock nonlatex gloves where she can reach them, paid for by the practice'."}]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"A and D are identical except weekly versus monthly, which steers students to that pair. Each is still discriminating on the content.","suggestion":"None required; optionally vary D (e.g. mechanical every load, chemical in every pack, spores monthly) so the pair is less obvious."}]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"A and D are a mirrored pair (with versus without a tuberculocidal claim), so students can narrow to two by form. The blood cue then decides it, which is the content being tested.","suggestion":"Optional: make A 'An EPA-registered hospital disinfectant, no tuberculocidal claim needed' or swap in a sterilant distractor."},
+ {"check":"ambiguity","severity":"low","detail":"ADA's page asks for intermediate-level disinfection of noncritical items regardless of blood. The stem correctly names CDC, so the key holds, but the explanation could note the difference between the sources.","suggestion":"Add a clause to the explanation: 'ADA advises a tuberculocidal disinfectant between patients for noncritical items anyway.'"}]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"A (wait until the session ends) and C (glove over the blood) are weak distractors that students reject at once, so it is effectively a two-option item (B versus D). That is acceptable at difficulty 1.","suggestion":"Optional: replace A with 'Wipe the wrist with a chlorhexidine-impregnated towelette, then use alcohol rub'."}]},
+{"id":"R05","verdict":"pass","issues":[]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"The lead-in is wordy ('Each of the following is consistent with them EXCEPT one. Which is the EXCEPTION?').","suggestion":"'Each of the following is consistent with CDC's safe injection practices EXCEPT:'"}]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The stem asserts the handpiece 'contacts only the oral mucosa'. In practice a handpiece with a bur can enter soft tissue or bone, and ADA lists rotary cutting instruments as critical. The stem's premise rules out C, so the key is safe, but the premise is slightly artificial.","suggestion":"'CDC classes a high-speed handpiece as semicritical. Why does CDC still require heat sterilization between patients rather than disinfection?'"},
+ {"check":"tags","severity":"low","detail":"This is recall of CDC's stated rationale, closer to cognitive level 1 than 2.","suggestion":"Tag cognitive level 1."}]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The stem's 'other models of the same device are on the market' is needed to make C correct over D, but it also points straight at C.","suggestion":"Keep it, since it is a necessary qualifier; optionally phrase it more neutrally, e.g. 'the supplier also sells autoclavable and single-use versions'."}]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The stem's 'tests directly whether the cycle killed microorganisms' practically defines a biological indicator, so the item is easy recall (difficulty 1 is appropriate).","suggestion":"None required."}]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"The patient box uses a brand name, 'Loratadine (Claritin®)'. The style asks for generic names; INBDE boxes do sometimes add brands, but they are unnecessary here.","suggestion":"'Loratadine 10 mg daily in spring'."},
+ {"check":"ambiguity","severity":"low","detail":"Nothing says the other office used latex gloves, and other type I triggers at a cleaning (a latex prophy cup, a flavoring in the prophy paste, chlorhexidine) are possible. No option offers them, so C is still the best fit, but the latex attribution rests on the glove-contact timing and the kiwi allergy alone.","suggestion":"Optional: add to the history 'The office used latex exam gloves', or to the explanation that a medical referral confirms the allergen (LX-3)."}]}
+]

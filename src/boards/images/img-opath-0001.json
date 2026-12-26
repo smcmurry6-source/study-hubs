@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0001",
+  "file": "img-opath-0001.webp",
+  "kind": "photo",
+  "label": "Clinical photograph",
+  "alt": "Underside of the tongue and floor of the mouth seen from the front, with the lower front teeth along the bottom edge. A thin, flat, white to gray-white patch with irregular but sharp edges spreads over both sides of the midline, on each side of the tongue's central fold; its surface is smooth to faintly wrinkled, with pink-red mucosa around it.",
+  "shows": "Homogeneous oral leukoplakia, thin flat type, on the ventral tongue / floor of mouth (article's own caption).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6901141/",
+  "figure": "Figure 1: \"Homogeneous leukoplakia (thin, flat type).\"",
+  "title": "Oral leukoplakia; a proposal for simplification and consistency of the clinical classification and terminology",
+  "author": "van der Waal I",
+  "date": "2019",
+  "license": {
+    "name": "CC BY 2.5",
+    "url": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  "changes": "Cropped about 15 px of white border from each edge; no text or labels present; not resized (680 x 451 px); converted to WebP.",
+  "credit": "van der Waal I, CC BY 2.5",
+  "sha256": "5d8bc6283c78b2e378bc09b3b298acb27946939a997d4f0509a4d4cdec4d63d6",
+  "width": 680,
+  "height": 451
+}

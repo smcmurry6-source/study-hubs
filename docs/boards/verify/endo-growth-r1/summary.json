@@ -1,0 +1,428 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0173",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "C is the only option mentioning pain and repeats the box's exact pairing of reproduced pain and the mesiopalatal cusp. A student can match the stem's 'chewing pain' to that line without understanding which test localizes a crack.",
+          "suggestion": "Ask which finding best localizes the suspected defect. Include the patient's left-sided pain on release among the distractors and phrase C as a positive bite test confined to one cusp."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style",
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation's 'A pulp test says nothing about a crack' is broader than A's accurate why line. Sensibility testing can help assess pulpal involvement in a cracked tooth.",
+          "suggestion": "Say that EPT assesses nerve response and cannot visualize the fracture."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A, B and C all repeat 'tooth 14' from the stem, making D visually distinct.",
+          "suggestion": "Remove the repeated tooth number from A through C."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and C all repeat ‘of tooth 14’ from the stem. D is the only option without that ending.",
+          "suggestion": "Remove ‘of tooth 14’ from A through C. The stem already identifies the tooth."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The imaging limitations in EN-46 concern vertical root fractures. B applies them to a fine coronal crack beside an amalgam. The artifact concern is reasonable, but the record provides indirect support for this application.",
+          "suggestion": "Cite a source on CBCT detection of coronal cracks in restored teeth or focus B on the potential for metal artifacts to obscure detail."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0117",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "tags",
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The task is recognizing a diagnostic sign of a possible split, with no treatment planning decision.",
+          "suggestion": "Use phase dx and consider cognitive level 2."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "B's link between percussion tenderness and apical inflammation is not directly covered by the cited facts. EN-4 also notes that percussion pain can accompany pulpitis.",
+          "suggestion": "Add EN-14 for the apical interpretation of percussion tenderness."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B alone explicitly places the finding ‘by the crack.’ That wording supplies the connection the student is asked to infer and makes B stand out from the three unlocalized changes.",
+          "suggestion": "Use ‘An isolated 8-mm probing depth on the palatal surface’ for B. The baseline 2–3 mm measurements already establish the change."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item asks the student to interpret a diagnostic finding. No management decision is requested, despite the ‘phase plan’ tag.",
+          "suggestion": "Change the phase to dx."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation generalizes from B and C to the materials themselves. Composite and amalgam can be used for cusp replacement. The conventional intracoronal MOD designs are the concern here.",
+          "suggestion": "Specify intracoronal MOD restorations in B and C and refer to those designs in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation drops the MOD qualifier from A and B when it says a bonded composite or new amalgam does not cover the cusps. Cuspal coverage depends on restoration design, and a bonded composite can also be used for cusp coverage.",
+          "suggestion": "Describe A and B as intracoronal MOD restorations in the options and refer to ‘the two intracoronal MOD restorations’ in the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0106",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The memory cue and B equate negative sensibility tests against normal controls with necrosis. C also treats a detectable response as mandatory in a vital inflamed pulp. EN-26 and EN-34 allow false negatives in a calcified tooth even when its neighbors respond. The explanation acknowledges this, then the cue drops the corroborating evidence.",
+          "suggestion": "Say that repeated nonresponse raises suspicion and that the apical radiolucency and fluctuant swelling strongly support necrosis here. Describe lingering thermal pain as typical of C and avoid requiring a positive sensibility test."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "D's claim about the usual cold response in asymptomatic irreversible pulpitis is absent from EN-13 and the other listed records.",
+          "suggestion": "Cite a record describing that diagnosis or contrast a vital inflamed pulp with the combined findings favoring necrosis here."
+        },
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "The cue equates negative cold or electric testing against responsive controls with necrosis. The C rationale also omits the apical evidence, and D says a vital inflamed pulp must respond. As EN-26 and EN-34 caution, calcification after trauma can suppress sensibility responses despite retained vitality. Normal control responses do not exclude this problem in tooth 8.",
+          "suggestion": "Base C and the cue on absent responses to both tests plus the apical radiolucency and fluctuant swelling. Describe a lingering response as typical of D and explain that this combination of findings strongly favors an infected necrotic pulp."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "B asserts a usually normal cold response in asymptomatic irreversible pulpitis. None of the four listed records describes that diagnosis.",
+          "suggestion": "Cite a record on asymptomatic irreversible pulpitis or focus B on why the combined sensibility and apical findings favor necrosis."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0107",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0172",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D correctly addresses prescribing, but the explanation leaves the plan for obtaining source control implicit when immediate care is unavailable.",
+          "suggestion": "Add that the patient still needs urgent referral for definitive treatment and should not wait for the antibiotic course to end."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0110",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "B's explanation says 'no route' reaches the necrotic canal, and the cue says 'no antibiotic inside it.' EN-20 concerns bloodborne delivery in advanced necrosis. Direct intracanal delivery does not rely on pulp perfusion.",
+          "suggestion": "Specify a systemic antibiotic in the stem and cue. Explain that changing from oral to IV delivery cannot restore perfusion or reliably disinfect necrotic canal contents."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The question asks for a patient explanation of treatment efficacy, with no diagnosis to make.",
+          "suggestion": "Use phase tx."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The B rationale says 'what no route reaches is the inside of the necrotic canal.' EN-20 addresses delivery through the bloodstream in advanced necrosis. Direct intracanal delivery is possible, so the claim about every route is too broad.",
+          "suggestion": "Explain that oral and intravenous antibiotics reach perfused periapical tissues, but neither reliably delivers therapeutic concentrations into an avascular necrotic pulp. Keep D and the cue specific to systemic therapy."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0132",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The supplied facts support C, but none defines symptomatic apical periodontitis for A and D or asymptomatic irreversible pulpitis for B. EN-8 defines normal apical tissues, which does not establish the positive criteria for A.",
+          "suggestion": "Add the AAE diagnostic records for both distractor diagnoses, including pain on biting, percussion or palpation for symptomatic apical periodontitis."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation for B and C describes the criteria for symptomatic apical periodontitis. EN-8 describes normal apical tissues, but the cited set lacks the positive criteria for the competing diagnosis.",
+          "suggestion": "Add EN-14, printed under R07, for the biting, percussion and palpation criteria."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0133",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "The memory cue puts root canal treatment alongside B as a way to keep the pulp vital. EN-100 lists both treatments for spontaneous pain, but only full pulpotomy preserves vital radicular pulp.",
+          "suggestion": "Use 'To preserve vital radicular pulp, consider full pulpotomy if tissue assessment and bleeding control permit.' Keep root canal treatment as a separate alternative in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "D is dismissed as though radiographic extension to the pulp establishes an actual exposure. The box reports no operative finding. EN-53 defines indirect capping and expressly limits its use for treatment selection.",
+          "suggestion": "Explain that EN-100 suggests full pulpotomy or root canal treatment for this spontaneous pain presentation. If exposure is intended to rule out D, say that caries removal has exposed vital pulp."
+        },
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "The memory cue includes root canal treatment as a way to keep tooth 19 vital. Conventional root canal treatment removes the radicular pulp. Only C among these choices meets the patient's goal and the stated guideline criteria.",
+          "suggestion": "Use 'With spontaneous pain, full pulpotomy can preserve vital radicular pulp if the tissue is suitable and bleeding can be controlled.' Keep root canal treatment in the explanation as an alternative that sacrifices pulp vitality."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The reason for excluding B assumes that the radiograph establishes an existing pulp exposure. The box gives no operative confirmation. EN-53 defines indirect capping and explicitly cautions against using that definition to select treatment.",
+          "suggestion": "Explain that the ESE options for spontaneous pain in EN-100 are full pulpotomy or root canal treatment. Indirect capping is outside those options. Avoid inferring an open exposure from the radiograph alone."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0176",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0177",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0136",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem jumps from new biting tenderness to completed root canal treatment. The choice of D is sound after treatment, but the sequence could imply that biting tenderness alone established the indication.",
+          "suggestion": "Omit the symptom and say that root canal treatment has since been completed through the MOD composite, or give a confirmed indication."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0129",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says the pulp in D 'would give lingering pain to cold.' EN-4 lists lingering thermal pain as a descriptor, not a required finding. A brief response by itself cannot exclude symptomatic irreversible pulpitis.",
+          "suggestion": "Explain that symmetric brief cold responses, a reproducible lip trigger and seconds-long paroxysms collectively favor B over D."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation for B says that the pulp ‘would give lingering pain to cold.’ EN-4 lists lingering thermal pain as a descriptor, and the B rationale itself allows spontaneous pain. A brief response alone cannot exclude symptomatic irreversible pulpitis.",
+          "suggestion": "Say that the symmetric brief cold responses and seconds-long attacks triggered by touching the lip favor C over B. Describe lingering thermal pain as a common finding in B."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0174",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A alone uses the tentative 'also fits' while B, C and D each infer a specific source. Its wording signals the cautious answer before the student evaluates the anesthetic response.",
+          "suggestion": "Use parallel statements about how the response affects the differential. For example, pair A, 'A nondental cause remains plausible,' with B, 'A restored tooth becomes the likely source,' C, 'A lesion of the lip becomes more likely,' and D, 'Referred dental pain becomes more likely.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-49's claim supports A and B, but the printed quotation addresses triggers only. It does not document temporary suppression by local anesthesia, the central point of the item.",
+          "suggestion": "Include the passage about transient anesthetic relief alongside the trigger quotation."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C alone offers a qualified possibility (‘also fits’). A, B and D each try to localize the source from the same nonspecific observation. The unmatched ‘also’ cues the cautious answer even without knowing how anesthesia affects neuralgic attacks.",
+          "suggestion": "Ask which mechanism could account for relief given the lip trigger and normal dental tests. Use parallel mechanisms for all four options, including temporary blockade of sensory input from the trigger zone for C."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0175",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

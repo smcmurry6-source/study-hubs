@@ -1,0 +1,73 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B and D name different cusp regions, but both test coverage of the same palatal root in a typical maxillary first molar. The explanation correctly identifies C as the exception.",
+        "suggestion": "Ask which root may escape pulpal anesthesia. Offer the three usual roots and a fourth option such as “All three roots are equally likely to escape.”"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B describes hours of pain relief after the visit, while the stem asks about effects during the restorations. The timing makes B easy to dismiss without knowing the recovery profile.",
+        "suggestion": "Ask which effect to expect from nitrous oxide/oxygen for this visit, leaving the timing open so B tests knowledge of postoperative analgesia."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "“The afternoon after treatment” can initially read as the same afternoon. The next sentence resolves the chronology, but the interval is important to distinguishing prolonged numbness from the expected block duration.",
+        "suggestion": "Open with “The afternoon of the day after treatment, the left side of his tongue is still numb” or “The next afternoon, the left side of his tongue is still numb.”"
+      }
+    ]
+  }
+]
