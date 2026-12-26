@@ -6,7 +6,7 @@
 // what patients left, moved by hand and by key and still there after a reload; the catalog, with a sofa bought, a rug under it, a wallpaper and a floor; somebody hired, and everyone who works there by day and by night; the newspaper, what answers a tap on the way down, the wrapper and the postcard; the longest
 // question in the bank and one half as long again, both timed blocks, opening it ten times, a browser with no WebGL, and the sound: asked about once,
 // nothing downloaded without it, the right song in the right place, and files that never come. The music's own night is in game-music.js.
-//   node tools/ci/game-play.js [--shots <dir>] [--only opening|ending|finale|after|walk|home|place|decor|people|packing|story|region|board|rooms|stops|visits|longest|quick|noWebGL|sound] [--size 1366|844|390|320] [--region echo, with region or ending] [--half 1|2, every other one of them: CI plays the two at once]
+//   node tools/ci/game-play.js [--shots <dir>] [--only opening|ending|finale|after|walk|home|place|decor|people|packing|story|region|board|classmates|rooms|stops|visits|longest|quick|noWebGL|sound] [--size 1366|844|390|320] [--region echo, with region or ending] [--half 1|2, every other one of them: CI plays the two at once]
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
@@ -754,6 +754,67 @@ async function region(browser, { width, height, still, dark }, E = 'enamel') {
 
 /* the notice board: from its button, by finger and by key, and from the yard. A job collected and one swapped, the milestones that were reached while nobody was looking, every page of the almanac, what "I'm sure" is worth with
    too few answers and then with enough, its keepsake put up, and the first night after a while away. more: the second script never comes, once, and is asked for again */
+/* No database, even for reads. open() blocks external traffic and the only server here is this page's fixture. */
+async function classmates(browser, size) {
+  const { width } = size, { ctx, p, errors, events } = await open(browser, size);
+  const ids = [...bank.values()].filter(q => !q.fig && !q.img && q.type === 'mcq').slice(0,16).map(q => q.id);
+  const look = async name => {
+    await settled(p);
+    if (shots) await p.screenshot({ path: path.join(shots, name + '-' + width + '.png') });
+    assert.deepEqual(errors, [], name); assert.deepEqual(await wrong(p), [], name);
+  };
+  try {
+    await p.addInitScript(ids => {
+      window.DP_WHEN = { day: '2027-04-22', hour: 10.5 };
+      localStorage['boards-pocket-v1'] = JSON.stringify({ v: 4, born: { t: 0 }, purse: { d: { n: 1, earned: 2600, fights: 9, wins: 5 } }, bought: { 'steri:1': 200, 'hygiene:1': 300, 'xray:1': 450 }, best: { level: 6, 'story:gumwood': 1, 'told:gumwood:1:after': 1 }, last: {} });
+      window.stubTown = () => {
+        const guest = { name: 'Poppy', visit: 'a'.repeat(24) }, calls = window.calls = [];
+        const week = { ok:true, week:{ week:'2026-12-21', seed:43, kit:'student', mood:'fog', region:'gumwood', n:ids.length, people:1 }, stamps:9, board:[{ rank:1, name:'<Poppy>', pct:88 }] };
+        window.shGame.ask = async (fn,args) => {
+          calls.push([fn,args]);
+          switch (fn) {
+            case 'get_game_town': return { ok:true, named:!!window.named, tonight:6, doors:[guest] };
+            case 'get_game_gifts': return { ok:true, gifts:[{ ...guest, id:9, gift:1, d:'2026-12-22' }] };
+            case 'get_game_clinic': return { ok:true, name:guest.name, clinic:{ rooms:{ wait:2, op:2, library:1, garden:2, lab:1, steri:2, hygiene:1 }, staff:['theo'] } };
+            case 'leave_game_gift': return { ok:true, left:calls.filter(([k]) => k === fn).length === 1 };
+            case 'get_game_boss': return { ok:true, boss:{ month:'2026-12-01', hp:4800, hits:3126, mine:82 }, last:{ month:'2026-11-01', hp:1000, hits:1000, mine:7, statue:true } };
+            case 'start_game_week': week.you = { ids, started:'2026-12-22', done:false }; return week;
+            case 'get_game_week': return week;
+            case 'finish_game_week':
+              if (calls.filter(([k]) => k === fn).length === 1) return { ok:false, error:'left', left:1 };
+              week.stamps++; Object.assign(week.you, { done:true, right:4, of:16, pct:25 }); return { ok:true, ...week.you };
+            default: return null;
+          }
+        };
+      };
+    }, ids);
+    await p.goto(GAME); await phase(p,'home');
+    await p.evaluate(() => { window.stubTown(); window.game.world.setSpeed(8); });
+    await p.click('#dp-class'); await p.waitForSelector('#dp-name');
+    assert.deepEqual(await p.evaluate(() => calls.map(x => x[0]).filter(x => !x.includes('save'))), ['get_game_town']);
+    await p.evaluate(() => window.named = true); await p.click('#dp-retry'); await p.waitForSelector('#dp-round'); await look('town');
+    await p.click('#dp-giant'); await p.waitForSelector('.dp-giant img[src]'); await p.waitForSelector('.dp-statues img[src]'); await look('boss');
+    await p.click('#dp-return'); await p.click('#dp-mail'); await p.click('#dp-door0'); await phase(p,'visit'); await p.keyboard.press('+'); await look('clinic');
+    await p.click('#dp-gift'); await look('gifts'); assert.equal(await p.locator('.dp-gifts button').count(),12);
+    await p.click('#dp-gift4'); await p.waitForSelector('#dp-gift:disabled'); assert.deepEqual(await p.evaluate(() => calls.find(x => x[0] === 'get_game_clinic')[1]), { p_key:'a'.repeat(24) });
+    assert.equal(await p.evaluate(() => calls.find(x => x[0] === 'leave_game_gift')[1].p_gift),5);
+    await p.click('#dp-townBack'); await p.click('#dp-doors'); await p.click('#dp-door0'); await p.click('#dp-gift'); await p.click('#dp-gift0'); await p.waitForSelector('#dp-gift:disabled'); assert.match(await p.innerText('#dp-gift'), /Already/);
+    await p.click('#dp-townBack'); await p.click('#dp-round'); await look('weekly'); assert.match(await p.innerText('#dp-panel'), /<Poppy>/);
+    if (width !== 390) return;
+    const normal = () => p.evaluate(() => { const s = window.game.save; return [s.money,s.fights,s.wins,s.tonight,s.levels]; }), before = await normal();
+    await p.click('#dp-startWeek'); await phase(p,'path');
+    assert.deepEqual(await p.evaluate(() => window.game.night.path), N.create({ seed:43, kit:'student', mood:'fog', region:'gumwood' }).path);
+    const h = hands(p, events, async () => {});
+    await h.night(i => i < 4);
+    await p.click('#dp-check'); await p.waitForFunction(() => window.game.save.far('stamps') === 10);
+    assert.deepEqual(events.map(a => a.qid),ids); assert.deepEqual(await normal(),before);
+    const score = Math.round(100 * events.filter(a => a.correct === (a.conf === 'sure')).length / 16);
+    assert.deepEqual(await p.evaluate(() => calls.find(x => x[0] === 'finish_game_week')[1].p_sure),score);
+    assert.match(await p.innerText('#dp-panel'), /4 of 16 right/); assert.deepEqual(errors,[]);
+  } catch (e) { console.error(errors, await p.evaluate(() => [window.game?.phase, document.body.innerText.slice(-350)])); throw e; }
+  finally { await ctx.close(); }
+}
+
 async function board(browser, { width, height, still, dark }) {
   const { ctx, p, errors } = await open(browser, { width, height, still, dark, before: () => { window.DP_WHEN = { day: '2026-12-23', hour: 10.5 }; } }), at = `${width}px`, bad = [], get = (f, a) => p.evaluate(f, a); let lost = width === 320;
   await p.route('**/more.js*', r => lost ? r.abort() : r.fallback()); const look = async name => { await settled(p); if (shots) { await p.waitForTimeout(400); await p.screenshot({ path: path.join(shots, `board-${name}-${width}.png`) }); } bad.push(...(await wrong(p)).map(w => `${name}: ${w}`)); assert.deepEqual(errors, [], name); };
@@ -875,7 +936,7 @@ async function quiet(browser, { width, height, still, dark }) {
 const arg = k => process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : null, SIZES = [{ width: 1366, height: 768 }, { width: 844, height: 390 }, { width: 390, height: 844 }, { width: 320, height: 568, still: true, dark: true }];      // --only and --size: one part, while working on it
 (async () => {
   const browser = await guard.launch(chromium, { executablePath: process.env.CHROMIUM_PATH, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const jobs = [...SIZES.map(s => ['opening', s.width, () => opening(browser, s)]), ...SIZES.map(s => ['ending', s.width, () => ending(browser, s)]), ...['enamel', 'canals', 'bridgeworks', 'papilla', 'echo', 'redline', 'fair'].flatMap(R => SIZES.filter(s => s.width < 800).map(s => ['ending', s.width, () => ending(browser, s, R), R])), ...SIZES.filter(s => s.width !== 844).map(s => ['finale', s.width, () => finale(browser, s)]), ...SIZES.filter(s => s.width !== 844).map(s => ['after', s.width, () => finale(browser, s, true)]), ...SIZES.filter(s => s.width !== 844).map(s => ['walk', s.width, () => walk(browser, s)]), ...SIZES.map(s => ['stops', s.width, () => stops(browser, s)]), ...SIZES.map(s => ['visits', s.width, () => visits(browser, s)]), ...SIZES.map(s => ['home', s.width, () => home(browser, s)]), ...SIZES.map(s => ['decor', s.width, () => decor(browser, s)]), ...SIZES.map(s => ['people', s.width, () => people(browser, s)]), ...SIZES.map(s => ['friends', s.width, () => friends(browser, s)]), ...SIZES.map(s => ['packing', s.width, () => packing(browser, s)]), ...SIZES.map(s => ['story', s.width, () => story(browser, s)]), ...SIZES.map(s => ['region', s.width, () => region(browser, s)]), ...Object.keys(NEXT).slice(1).flatMap(R => SIZES.filter(s => s.width !== 844).map(s => ['region', s.width, () => region(browser, s, R), R])), ...SIZES.map(s => ['board', s.width, () => board(browser, s)]), ...SIZES.map(s => ['place', s.width, () => place(browser, s)]), ...SIZES.map(s => ['rooms', s.width, () => rooms(browser, s)]), ...SIZES.map(s => ['quiet', s.width, () => quiet(browser, s)]), ['longest', 320, () => longest(browser)], ['noWebGL', 390, () => noWebGL(browser)], ['quick', 390, () => quick(browser)], ['sound', 320, () => sound(browser)]].filter(([k, w, , r]) => (!arg('--only') || k === arg('--only')) && (!arg('--region') || r === arg('--region')) && (!arg('--size') || w === +arg('--size'))).filter((j, i) => !arg('--half') || i % 2 === arg('--half') % 2);
+  const jobs = [...SIZES.map(s => ['classmates', s.width, () => classmates(browser, s)]), ...SIZES.map(s => ['opening', s.width, () => opening(browser, s)]), ...SIZES.map(s => ['ending', s.width, () => ending(browser, s)]), ...['enamel', 'canals', 'bridgeworks', 'papilla', 'echo', 'redline', 'fair'].flatMap(R => SIZES.filter(s => s.width < 800).map(s => ['ending', s.width, () => ending(browser, s, R), R])), ...SIZES.filter(s => s.width !== 844).map(s => ['finale', s.width, () => finale(browser, s)]), ...SIZES.filter(s => s.width !== 844).map(s => ['after', s.width, () => finale(browser, s, true)]), ...SIZES.filter(s => s.width !== 844).map(s => ['walk', s.width, () => walk(browser, s)]), ...SIZES.map(s => ['stops', s.width, () => stops(browser, s)]), ...SIZES.map(s => ['visits', s.width, () => visits(browser, s)]), ...SIZES.map(s => ['home', s.width, () => home(browser, s)]), ...SIZES.map(s => ['decor', s.width, () => decor(browser, s)]), ...SIZES.map(s => ['people', s.width, () => people(browser, s)]), ...SIZES.map(s => ['friends', s.width, () => friends(browser, s)]), ...SIZES.map(s => ['packing', s.width, () => packing(browser, s)]), ...SIZES.map(s => ['story', s.width, () => story(browser, s)]), ...SIZES.map(s => ['region', s.width, () => region(browser, s)]), ...Object.keys(NEXT).slice(1).flatMap(R => SIZES.filter(s => s.width !== 844).map(s => ['region', s.width, () => region(browser, s, R), R])), ...SIZES.map(s => ['board', s.width, () => board(browser, s)]), ...SIZES.map(s => ['place', s.width, () => place(browser, s)]), ...SIZES.map(s => ['rooms', s.width, () => rooms(browser, s)]), ...SIZES.map(s => ['quiet', s.width, () => quiet(browser, s)]), ['longest', 320, () => longest(browser)], ['noWebGL', 390, () => noWebGL(browser)], ['quick', 390, () => quick(browser)], ['sound', 320, () => sound(browser)]].filter(([k, w, , r]) => (!arg('--only') || k === arg('--only')) && (!arg('--region') || r === arg('--region')) && (!arg('--size') || w === +arg('--size'))).filter((j, i) => !arg('--half') || i % 2 === arg('--half') % 2);
   // three or so at a time: each draws its scene without a graphics card
   let bad = 0; const line = async () => { while (jobs.length) { const [k, w, job] = jobs.shift(), t = Date.now(); try { await job(); console.log(`  ${k} ${w}: ${Math.round((Date.now() - t) / 1000)} s`); } catch (e) { bad++; console.error(`${k} ${w} failed:`, e); } } };
   try { await Promise.all([line(), line(), line(), line()]); if (bad) process.exitCode = 1; } finally { await browser.close(); }

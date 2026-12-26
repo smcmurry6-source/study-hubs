@@ -149,7 +149,7 @@ test('the longest night, with everything owned, is under the limit', () => {
   // and the notice board, everyone cured and every charm carried, every milestone, its keepsake put up
   { const J = require(src + 'data/jobs.js'), M = require(src + 'data/milestones.js').SHELVES; b.setBoard({ jobs: ['use:debridement', 'see:' + 'x'.repeat(8), 'right:' + 'x'.repeat(8)].map(id => ({ id, n: 99999 })), was: Object.keys(J).sort((x, y) => y.length - x.length).slice(0, 5), day: '2027-01-01' }); b.meet('germ', [...Array(40).keys()]); b.meet('charm', [...Array(40).keys()]);
     M.forEach(s => { b.mark('a:' + s.id, 3); (s.tools || []).forEach(t => b.mark('tool:' + t)); if (s.keep) b.place(`a-${s.id}:1`, 'surgery b 10 1 2'); }); }
-  b.night(held(most, q)); const size = saves.size(saves.packed(b.data)); ok(size < saves.MOST - 2048, `${size} of ${saves.MOST}`); same(saves.read(clone(saves.packed(b.data))), b.data); c.take(b.data); console.log(`# the longest night and everything owned: ${size} of ${saves.MOST}`);
+  b.mark('stamps', 999); for (let i = 1; i <= 12; i++) b.mark('statue:' + String(i).padStart(2,'0')); b.night(held(most, q)); const size = saves.size(saves.packed(b.data)); ok(size < saves.MOST - 2048, `${size} of ${saves.MOST}`); same(saves.read(clone(saves.packed(b.data))), b.data); c.take(b.data); console.log(`# the longest night and everything owned: ${size} of ${saves.MOST}`);
 });
 
 test('a room goes up a level at a time, is paid for once, and says how far along it is', () => {
@@ -206,4 +206,30 @@ test('each thing put down is a line of its own: moves made on two devices go tog
   put(a, 'plant:1', 'wait f 12 9 0', { 'plant:2': 'op f 14 8 0' }); put(b, 'letter:1', 'op b 0 1 2', { 'plant:1': 'wait f 5 7 0', 'plant:2': 'op f 14 8 0' }); put(b, 'plant:2', 'box'); const ab = saves.merge(clone(a.data), clone(b.data)); eq(ab, saves.merge(clone(b.data), clone(a.data)));
   a.take(ab); eq(at(a), { 'letter:1': 'op b 0 1 2', 'plant:1': 'wait f 12 9 0', 'plant:2': 'box' }, 'what was only written down as it stood gives way to a move'); put(a, 'plant:2', 'yard f 2 9 1', { 'letter:1': 'nowhere' }); b.take(clone(a.data)); eq(at(b)['plant:2'], 'yard f 2 9 1'); eq(at(b)['letter:1'], 'op b 0 1 2');
   for (const k in T) for (let i = 1; i <= T[k].most; i++) put(a, `${k}:${i}`, 'surgery b 10 1 2'); ok(JSON.stringify(a.data).length < saves.MOST / 4, `${JSON.stringify(a.data).length} bytes`); a.erase(); eq(at(a), {}, 'starting over clears them');
+});
+
+test('a public clinic keeps the layout and finishes, without a private save or free text', () => {
+  const P = require(src + 'rules/place.js'), D = require(src + 'data/decor.js'), C = require(src + 'rules/clinic.js');
+  P.stock(D);
+  eq([...C.kinds].sort(), Object.keys(require(src + 'data/things.js')).sort());
+  const s = box(); s.earn(99999); s.mark('thanks:letter', 2); s.mark('stamps', 10);
+  s.shop('crate',1,1); s.place('crate:1','yard f 4 5 1'); s.place('letter:1','op b 2 1 0'); s.place('letter:2','box');
+  s.dress('paper','wait',D.harbor.paper[0]); s.dress('floor','op','<bad>'); s.night({ private: 'never' });
+  const c = saves.packed(s.data).clinic;
+  eq(Object.keys(c).sort(),['layout','rooms','skin']); ok(!JSON.stringify(c).includes('bad'));
+  const v = C.visit(c,D);
+  eq(v.levels,s.levels); eq(v.dress.wait.paper,D.harbor.paper[0]); eq(v.list.length,2);
+  const at = l => l.filter(t => t.spot).map(t => [t.kind,t.spot]);
+  eq(at(v.list),at(P.settle(P.counts(s),s.levels,s.things)));
+  eq(C.visit({ rooms:{ wait:999, xray:2 }, staff:['bogus'], layout:'xxxxxxxx' },D), { levels:{ op:1, wait:1, xray:2 }, staff:[], dress:{}, list:[] });
+});
+
+test('weekly bookmarks follow IDs through retirement, never swap in a question or score another try', () => {
+  const weekly = require(src + 'rules/weekly.js'), st = store(), bank = { byId: new Map(['a','b','c'].map(id => [id,{id}])) };
+  const read = (ids, started = 'Monday') => weekly({ week:{}, you:{ started, ids } },st,bank);
+  eq(read(['missing']),null);
+  const w = read(['a','b','c']); w.answer('a',true,true); w.answer('b',true,false); w.answer('b',true,true);
+  const resumed = read(['a','b','c']); eq(resumed.next().id,'c'); resumed.answer('c',false,false); eq(resumed.score(),67);
+  const retired = read(['a','c']); eq(retired.next(),undefined); eq(retired.score(),100);
+  eq(read(['b'],'Next Monday').next().id,'b');
 });

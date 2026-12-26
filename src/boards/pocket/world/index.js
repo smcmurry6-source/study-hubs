@@ -133,6 +133,10 @@ module.exports = async function open(o) {
   B.dress();
   { const r = w.E.SPR.timA.f[0]; art.timmy = w.E.still('timA', 0, { crop: [Math.max(0, r[4] - 24), 1, 46, 38] }); }
   /* a germ's portrait: cut round its face, wherever that is in its first frame */
+  api.statue = id => {
+    const L = B.api.look(id);
+    return api.still(L.sheet || 'gerA', 0, { map: L.map, tag: 'class-' + id });
+  };
   api.face = id => {
     if (art['face:' + id]) return art['face:' + id]; const L = B.api.look(id), n = L.sheet || 'gerA', s = w.E.SPR[n]; if (!s) return art.timmy;
     const r = s.f[0], [dx, dy, wide] = L.face, h = Math.round(wide * .83); return art['face:' + id] = w.E.still(n, 0, { crop: [r[4] + dx - (wide >> 1), r[5] - dy - (h >> 1), wide, h], map: L.map });

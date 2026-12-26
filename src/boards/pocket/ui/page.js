@@ -20,6 +20,7 @@ const SHELL = `
   <p id="dp-hint"></p>
   <div id="dp-row"><div id="dp-energy"></div><div id="dp-hand"></div><button id="dp-end" type="button">End turn</button></div>
 </section>
+<button type="button" class="dp-choice" id="dp-class">Classmates</button>
 <nav id="dp-home" aria-label="Your practice" hidden></nav>
 <section id="dp-place" aria-label="Your things" hidden></section>
 <p id="dp-now" hidden></p>

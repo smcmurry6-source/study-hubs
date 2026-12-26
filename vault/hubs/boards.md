@@ -204,6 +204,8 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
   the save stays on the device. Two devices' saves are put together by the page, in `merge()`, never by the server.
   `migration_v110.sql` (the game id in the arcade's lists) was applied on 2026-12-23. `migration_v111.sql`, the game's server, the same day (Sam: "Merge the
   migration"): its `sh-game` job runs every 5 minutes.
+  **Classmates (DP-19, 2026-12-26).** Sam reports v111 pending despite the earlier entry above. No migration in this change. Use `node tools/ci/game-play.js --only classmates` with its made-up server.
+  The public layout is only in the packed server copy. Keep the room and item lists in `rules/clinic.js` in order. The weekly night has its own local bookmark, separate from regular nights.
   Checks: `node --test --test-concurrency=1 tools/ci/game-data.test.js tools/ci/game-rules.test.js tools/ci/game-bank.test.js tools/ci/game-save.test.js tools/ci/game-people.test.js tools/ci/game-story.test.js` (about a minute; it plays the balance targets),
   `node tools/release/game.js` (its server on a throwaway database, 10 seconds), after a number changes
   `node tools/pocket/sim.js` (every core, about a minute; the made-up student is `player.js`), and

@@ -42,11 +42,12 @@ module.exports = function open(root, engine, url) {
 
   /* ---------- the save ---------- */
   /* the night as it stands, after every action, so it can be picked up from here */
-  const keep = () => { if (n && !e) save.night(tonight.pack({ night: n, q: Q, given, missed: missed.map(q => q.id), asked: cur && (n.stage === 'fight' ? S.phase === 'question' : n.meeting && n.meeting.asked) ? { id: cur.q.id, comeback: cur.comeback, why: cur.why, of: cur.of } : null })); };
+  const keep = () => { if (n && !e) (weekly ? weekly.save : save.night)(tonight.pack({ night: n, q: Q, given, missed: missed.map(q => q.id), asked: cur && (n.stage === 'fight' ? S.phase === 'question' : n.meeting && n.meeting.asked) ? { id: cur.q.id, comeback: cur.comeback, why: cur.why, of: cur.of } : null })); };
   /* after every action: what it earned goes in the save as it's earned, and so does the night, so closing the page then loses
      nothing. A fight that's over is already the next stop in the save, and a night that's over is gone from it, before either is acted out */
   function settle() {
-    if (!n || e) return; const at = Date.now(); if (n.stage === 'fight' && n.fight.over) { memory.fought(save, n.fight, at); nights.settle(n); }
+    if (!n || e) return; const at = Date.now(); if (n.stage === 'fight' && n.fight.over) { if (!weekly) memory.fought(save, n.fight, at); nights.settle(n); }
+    if (weekly) { if (n.stage === 'over') weekly.save(false); else keep(); return; }
     const t = nights.soFar(n).total; save.earn(t - given); given = t; if (n.stage !== 'over') return keep();
     e = { won: n.won, pay: nights.pay(n), friends: n.friends, story: n.won ? n.story : 0, tool: null }; save.night(null); const had = placed.kept(save), nightsWith = () => Object.fromEntries(memory.friends(save).map(id => [id, save.far('with:' + id)])), was = nightsWith(), deep = save.far(`depth:${n.region}:${n.kit}`), eve = save.eve, who = n.story ? 'story' + n.story : 'patient' + save.level;
     if (n.won) {
@@ -71,12 +72,12 @@ module.exports = function open(root, engine, url) {
   }
   /* its own question, or one that was missed coming back: always when a boss is angry, else now and then */
   function nextQuestion() {
-    readPlan(); const ctx = context(), back = S.foes.some(f => !f.down && f.raged) || Math.random() < .4; cur = (back && queue.comeback(Q, ctx)) || queue.next(Q, ctx); if (!cur) return none();
+    readPlan(); const ctx = context(), back = S.foes.some(f => !f.down && f.raged) || Math.random() < .4; cur = weekly ? { q: weekly.next() } : (back && queue.comeback(Q, ctx)) || queue.next(Q, ctx); if (!cur) return none();
     queue.asked(Q, cur); keep(); sound.play('page'); showQuestion();
   }
   const none = () => stuck('There are no questions to ask yet. Come back once the bank has loaded.');
   function showQuestion() {
-    scene.turn(false); scene.draw(); scene.intents(); now = sheet.ask(page, engine, { q: cur.q, line: cur.comeback ? 'You missed one like this. Get even: 4 energy and a charged instrument.' : '', risk: R === LAST ? 'more dust' : undefined, onPick: () => sound.play('pick'), onLock: lock });
+    scene.turn(false); scene.draw(); scene.intents(); now = sheet.ask(page, engine, { q: cur.q, line: weekly ? weekly.line() : cur.comeback ? 'You missed one like this. Get even: 4 energy and a charged instrument.' : '', risk: R === LAST ? 'more dust' : undefined, onPick: () => sound.play('pick'), onLock: lock });
     setPhase('question'); sound.asking(true); since = performance.now(); if (closed) return;
     page.say(S.foes.map((f, i) => f.down ? '' : `${f.name}: ${page.told(rules.sees(S, i) ? rules.intent(S, 0, i) : null)}. `).join(''));
   }
@@ -84,7 +85,7 @@ module.exports = function open(root, engine, url) {
   /* sure: null when it couldn't be said, as with a riddle */
   function put(q, pick, sure) { const ok = pick === q.answer; if (sure !== null) { save.tally(sure ? { sure: 1, right: +ok } : { maybe: 1, well: +ok }); if (goals) goals.said(q.lec, sure, ok); } engine.record(q.id, q.lec, ok, 'game', pick, null, { conf: sure ? 'sure' : 'unsure' }); if (window.shDrill) window.shDrill.mark(q.id, ok); return ok; }
   function record(sure, pick) {
-    const { q } = cur, ok = put(q, pick, sure); if (ok) nights.studied(n, q.lec); queue.answered(Q, cur, ok); if (!ok && !missed.includes(q)) missed.push(q); return ok;
+    const { q } = cur, ok = put(q, pick, sure); if (weekly) weekly.answer(q.id, sure, ok); if (ok) nights.studied(n, q.lec); queue.answered(Q, cur, ok); if (!ok && !missed.includes(q)) missed.push(q); return ok;
   }
   /* a right answer in a unit that was read about before the way down */
   const known = (ok, q) => ok && n.read && n.read.units.includes(q.lec) ? ` You read about this: $${n.read.pay} more.` : '';
@@ -94,7 +95,7 @@ module.exports = function open(root, engine, url) {
     const big = rules.charge(S) > 2 ? `${rules.charge(S)} times as much` : 'double', got = `${S.energy} energy`;
     const [head, sub] = ok ? [comeback ? 'Got it this time!' : S.streak > 2 ? `Right! ${S.streak} in a row` : 'Right!', `${got}${S.charged ? `, and your next instrument does ${big}` : ''}${S.hp > before ? `. Healed ${S.hp - before}` : ''}.${rushed && sure ? ' That was too quick to charge.' : ''}`]
       : ['Not this time', `${got}${!sure ? '' : R === LAST ? ', and more dust gets in' : ', and you’re exposed: its next attack does double'}.`];
-    page.quiet(); sheet.tell(page, engine, { q, pick, shown, ok, sure, head, sub: sub + known(ok, q), to: over ? 'Carry on' : 'Pick your instruments', onDone: turn });
+    page.quiet(); sheet.tell(page, engine, { q, pick, shown, ok, sure, head, sub: sub + known(ok, q), to: weekly && !weekly.next() ? 'Check my score' : over ? 'Carry on' : 'Pick your instruments', onDone: weekly && !weekly.next() ? endWeek : turn });
     sound.play('lock'); sound.streak(S.streak);
     if (ok) { sound.play('right', S.streak, .09); W.cheer(S.streak); scene.show.hp = ev[0].hp; if (S.hp > before) page.popup(W.timPos(2.2), `+${S.hp - before}`, 'heal'); } else { sound.play('wrong', 0, .09); W.flinch(); W.roarSmall(); }
     scene.draw(); if (R === LAST || ev.some(e => e.k === 'friend')) later = ev; else scene.act(ev);      // a new friend, and whoever helps with the dust, wait until the sheet is out of the way
@@ -153,7 +154,7 @@ module.exports = function open(root, engine, url) {
   let passed = {}; function ripples() { if (passed.n === n && passed.stops !== n.stops) { const s = n.path.stops[n.at][n.way], charm = n.side || n.stage === 'charm' && n.offer.length === 1; if (s.side) { page.shout('A side canal!', 'gold'); page.popup(W.timPos(3), charm ? 'There’s a charm in it' : 'There’s $40 in it', 'note'); sound.play('ripple'); } } passed = { n, stops: n.stops }; }
   /* the Bridgeworks: he came by cable car */ const rode = () => { W.car(); page.shout('Up and over!', 'gold'); sound.play('cablecar'); };
   async function stop({ back, came } = {}) {
-    if (closed) return; now = null; page.quiet(); ripples(); if (came && n.at === 2 && n.story && !save.has('view:' + R + n.story)) { await postcard(); if (closed) return; } const deep = came && n.depth > 6 && WHO[n.stage] && R !== LAST && !save.has('q:' + R); if (deep) { await quiet(); if (closed) return; } if (n.stage === 'over') return ending(); sound.place(n.stage); if (n.stage === 'fight') return fight(back);
+    if (closed) return; now = null; page.quiet(); ripples(); if (came && n.at === 2 && n.story && !save.has('view:' + R + n.story)) { await postcard(); if (closed) return; } const deep = came && n.depth > 6 && WHO[n.stage] && R !== LAST && !save.has('q:' + R); if (deep) { await quiet(); if (closed) return; } if (n.stage === 'over') return weekly ? endWeek() : ending(); sound.place(n.stage); if (n.stage === 'fight') return fight(back);
     if (R === LAST && back) W.sprout('layer', n.at > 0 || n.at === 0 && n.stage !== 'fight' ? 4 : 0); if (back || came) { setPhase('act'); const who = WHO[n.stage]; if (R === LAST && n.stage === 'camp') W.sprout('camp', memory.friends(save)); if (who) sound.play(n.stage === 'camp' ? 'kettle' : 'door', 0, .9, .3); const there = W.arrive(who ? who() : null, deep); bleeds(); await there; if (closed) return; }
     const s = STAGE[n.stage]; setPhase(n.stage); s();
   }
@@ -208,7 +209,7 @@ module.exports = function open(root, engine, url) {
         onLeave: () => { if (phase !== 'peddler') return; nights.leave(n); did(); next(); } });
     },
     encounter() {
-      const m = n.meeting, done = async (before, k) => { did('card'); if (n.meeting && (n.meeting.owes || n.meeting.asked)) return again(); memory.chose(save, met, k, Date.now()); if (n.hp > before) page.popup(W.timPos(2.2), `+${n.hp - before}`, 'heal'); sound.play(n.hp > before ? 'heal' : 'set'); W.got(); await bye(k); if (!closed) stop(); }; met = m.scene;
+      const m = n.meeting, done = async (before, k) => { did('card'); if (n.meeting && (n.meeting.owes || n.meeting.asked)) return again(); if (!weekly) memory.chose(save, met, k, Date.now()); if (n.hp > before) page.popup(W.timPos(2.2), `+${n.hp - before}`, 'heal'); sound.play(n.hp > before ? 'heal' : 'set'); W.got(); await bye(k); if (!closed) stop(); }; met = m.scene;
       const walk = async () => { did(); await bye('no'); if (!closed) stop(); };
       if (m.owes) return screens.choose(page, n, { title: m.owes.remove ? 'Leave which one?' : 'Which one?', line: m.owes.remove ? m.owes.instrument ? 'Hand one over, and pick a better one.' : 'It stays behind for the rest of tonight.' : 'It stays better for the rest of tonight.', act: m.owes.remove ? 'Hand it over' : 'Polish it', better: !m.owes.remove, back: 'Never mind', onBack: () => { if (phase !== 'encounter') return; nights.offer(n, null); walk(); }, onTake: u => { if (phase !== 'encounter') return; nights.offer(n, u); done(n.hp, m.took); } });
       if (m.asked) return riddle();
@@ -219,11 +220,11 @@ module.exports = function open(root, engine, url) {
   const fire = () => window.BoardsPocket_finale.last.camp(page, { staff: save.staff, pals: memory.friends(save).length }, async () => { if (phase !== 'camp') return; nights.camp(n, 'rest'); did(); setPhase('act'); $('panel').hidden = true; page.layout(); await W.sleep(); if (!closed) stop(); });
   /* someone on the way down asks one */
   function riddle() {
-    if (!cur) { readPlan(); cur = queue.next(Q, context()); if (!cur) return none(); queue.asked(Q, cur); keep(); }
-    const who = sceneOf(n.meeting.scene); now = sheet.ask(page, engine, { q: cur.q, riddle: true, line: who.asks || 'A riddle', onPick: () => sound.play('pick'), onLock: answered }); setPhase('question'); sound.asking(true);
+    if (!cur) { readPlan(); cur = weekly ? { q: weekly.next() } : queue.next(Q, context()); if (!cur) return none(); queue.asked(Q, cur); keep(); }
+    const who = sceneOf(n.meeting.scene); now = sheet.ask(page, engine, { q: cur.q, riddle: !weekly, weekly: !!weekly, line: weekly ? weekly.line() : who.asks || 'A riddle', onPick: () => sound.play('pick'), onLock: answered }); setPhase('question'); sound.asking(true);
     function answered(sure, pick, shown) {
-      if (phase !== 'question') return; setPhase('verdict'); const { q } = cur, ok = record(null, pick), was = nights.money(n); nights.reply(n, ok); memory.chose(save, who.id, 'riddle', Date.now()); cur = null; settle(); sound.play(ok ? 'right' : 'wrong', 1); if (ok) W.cheer(2); else W.flinch();
-      sheet.tell(page, engine, { q, pick, shown, ok, sure: false, head: ok ? 'Right!' : 'Not this time', sub: `${ok ? 'A charm for you.' : `$${nights.money(n) - was} for trying.`} ${who.bye[ok ? 'right' : 'wrong'] || ''}${known(ok, q)}`, to: 'Carry on', onDone: () => { sound.asking(false); next(); } });
+      if (phase !== 'question') return; setPhase('verdict'); const { q } = cur, ok = record(weekly ? sure : null, pick), was = nights.money(n); nights.reply(n, ok); if (!weekly) memory.chose(save, who.id, 'riddle', Date.now()); cur = null; settle(); sound.play(ok ? 'right' : 'wrong', 1); if (ok) W.cheer(2); else W.flinch();
+      sheet.tell(page, engine, { q, pick, shown, ok, sure: false, head: ok ? 'Right!' : 'Not this time', sub: `${ok ? 'A charm for you.' : `$${nights.money(n) - was} for trying.`} ${who.bye[ok ? 'right' : 'wrong'] || ''}${known(ok, q)}`, to: 'Carry on', onDone: () => { sound.asking(false); if (weekly && !weekly.next()) endWeek(); else next(); } });
     }
   }
   /* the pay, and what the night brought */
@@ -316,6 +317,41 @@ module.exports = function open(root, engine, url) {
     const q = was.asked && bank.byId.get(was.asked.id); cur = q ? { ...was.asked, q } : null; stop({ back: true });      // no question: it was between two, or that one left the bank since
   }
 
+  /* The weekly path uses the ordinary fight rules and recorder, but no rooms, story, pay or ordinary night slot.
+     Stop at the last question. A short run leaves the rest of the same set to answer back upstairs. */
+  let weekly = null, finishWeek = null;
+  const leaveText = $('leave').querySelector('p').textContent;
+  async function playWeek(data, finish, retry) {
+    weekly = require('./rules/weekly.js')(data, localStorage, bank);
+    if (!weekly) return retry('A question or picture is missing. Reload the hub to get the latest set.');
+    finishWeek = finish;
+    if (weekly.clinic || !weekly.next()) return endWeek();
+    R = data.week.region; setPhase('act'); music();
+    if (!await arrived()) return;
+    down(); const was = weekly.was;
+    n = was ? was.night : nights.create(data.week); Q = was ? was.q : queue.start(); cur = null;
+    missed = []; given = 0; number = 0; dressed(); keep(); stop({ back: !!was, came: !was });
+  }
+  async function endWeek() {
+    if (closed || !weekly) return;
+    $('panel').hidden = true; setPhase('act'); sound.asking(false); sound.heat(0); scene.turn(false);
+    if (S) await scene.idle();
+    if (closed) return;
+    stand(); W.wide(false); weekly.save(false); rounds();
+  }
+  function rounds() {
+    const q = weekly.next();
+    if (!q) {
+      const w = weekly; weekly = null; cur = now = null;
+      return finishWeek(w.score(), () => { w.reset(); weekly = w; rounds(); });
+    }
+    cur = { q }; setPhase('question');
+    now = sheet.ask(page, engine, { q, weekly: true, line: weekly.line() + ' · Back at the clinic', onPick: () => sound.play('pick'), onLock(sure, pick, shown) {
+      if (phase !== 'question') return;
+      setPhase('verdict'); const ok = put(q, pick, sure); weekly.answer(q.id, sure, ok); sound.play(ok ? 'right' : 'wrong');
+      sheet.tell(page, engine, { q, pick, shown, ok, sure, head: ok ? 'Right!' : 'Not this time', sub: 'Weekly challenge', to: weekly.next() ? 'Next question' : 'Check my score', onDone: rounds });
+    } });
+  }
   /* ---------- the practice ---------- */
   let inside = false;
   /* everything is over, and Timmy is here: who's in, and which rooms stand. Coming in from the night or the door, it's all set out afresh */
@@ -344,9 +380,18 @@ module.exports = function open(root, engine, url) {
   function greet(s) { const k = 'season:' + s.name; if (save.far(k) >= s.year) return; save.mark(k, s.year); page.say(`It’s ${s.name} in Crown Harbor.`); page.shout(`It’s ${s.name}!`, 'gold'); W.glance(); }
   /* a sheet the second script draws: at once when it's here, else as soon as it is */
   async function soon(f) { const from = phase; try { if (!more2()) await more(); } catch (e) { if (phase === from) page.shout('It won’t open. Try again', ''); return; } if (!closed && phase === from) f(); }
+  let townVisit = 0;
+  $('class').onclick = () => soon(() => {
+    if (phase !== 'home') return;
+    sound.play('door'); stand();
+    const active = ++townVisit;
+    const openTown = more2().classmates({ page, sound, save, sync, goals, world: W, stand, to: setPhase, home: home0, look: view.show,
+      on: () => !closed && phase === 'class' && active === townVisit, play: playWeek, ...require('./ui/town.js')({ save, sync, world: W, fetched }) });
+    openTown();
+  });
   /* jobs, milestones and the almanac (ui/board.js): from the button, or the board out in front */
   const board = () => { if (phase === 'home') soon(() => goals.show()); };
-  const home0 = () => { sound.play('tap'); home(true); };
+  const home0 = () => { if (phase === 'visit' || phase === 'class') W.rest(); sound.play('tap'); home(true); };
   function waiting() {
     stand(); W.wide(false); const who = day.list(); if (!who) return home(true);
     screens.waiting(page, who, { onCall: id => { if (phase !== 'waiting') return; sound.play('door'); day.call(id); }, onCarry: () => { if (phase !== 'waiting') return; sound.play('page'); day.carry(); }, onMore: () => { if (phase !== 'waiting') return; sound.play('door'); day.more(); waiting(); }, onBack: home0, onPaper: () => paper(waiting) }); setPhase('waiting');
@@ -374,7 +419,7 @@ module.exports = function open(root, engine, url) {
   /* ---------- putting things down ---------- */
   const things = placing({ page, save, sync, sound, world: () => W, phase: () => phase, to: setPhase, leave: from => { W.rest(); if (from) return decor(from); home(true); $('look-pot').focus({ preventScroll: true }); }, shop: from => { W.rest(); decor(from || undefined); } });
   $('look-pot').onclick = () => { if (phase !== 'home') return; if (!more2()) return soon(() => $('look-pot').onclick()); sound.start(); sound.play('tap'); things.start(); view.show(); };
-  const view = looking($('view'), { hand: things, buttons: ['closer', 'further', 'house'].map(k => $('look-' + k)), onButton: () => { sound.start(); sound.play('tap'); }, on: () => phase === 'home' || phase === 'place', world: () => W, onTap: (x, y) => { if (phase === 'place') { things.tap(x, y); return view.show(); } if (chat.tap(x, y) || look && look.tap(x, y)) return; const at = W.spot(x, y); if (!at) return; sound.play('tap'); if ((at === 'wait' || at === 'op') && day.list()) waiting(); else if (at === 'library' && save.levels.library && shelves().length) library(home0, true); else rooms(at); } });
+  const view = looking($('view'), { hand: things, buttons: ['closer', 'further', 'house'].map(k => $('look-' + k)), onButton: () => { sound.start(); sound.play('tap'); }, on: () => ['home', 'place', 'visit'].includes(phase), world: () => W, onTap: (x, y) => { if (phase === 'visit') return; if (phase === 'place') { things.tap(x, y); return view.show(); } if (chat.tap(x, y) || look && look.tap(x, y)) return; const at = W.spot(x, y); if (!at) return; sound.play('tap'); if ((at === 'wait' || at === 'op') && day.list()) waiting(); else if (at === 'library' && save.levels.library && shelves().length) library(home0, true); else rooms(at); } });
   const day = days({ engine, page, save, sync, sound, world: () => W, context: () => ({ ...context(), cases: casesOf.cases(engine.cases, bank, pictures) }), record: put, seen: (units, rows) => { if (goals) goals.visit(units, rows); }, phase: () => phase, to: setPhase, lesson, home: waiting, things: () => things.refresh() });
   const chat = chatting({ engine, page, save, sync, sound, world: () => W, phase: () => phase, to: setPhase, stand, lesson, taught: () => taught(teaching(), 'staff'), refresh: () => W.showRooms(save.levels, floor(), true),
     home: () => { if (phase === 'people') home0(); }, rooms: () => { if (phase !== 'people') return; sound.play('page'); rooms(); }, decor: () => { if (phase !== 'people') return; sound.play('page'); decor(); }, paper: () => paper(home0), board });
@@ -416,14 +461,17 @@ module.exports = function open(root, engine, url) {
   $('aboutBtn').onclick = () => { if (!S) return; $('aboutIn').innerHTML = screens.about(S.foes[scene.show.at]); dialog('about'); }; $('aboutClose').onclick = () => $('about').close();
   /* a [data-back] tap is the hub's: it closes the game and shows the arcade again */
   const back = () => { const b = document.createElement('button'); b.setAttribute('data-back', ''); b.hidden = true; page.el.append(b); b.click(); };
-  const leave = () => { if (!n || e) back(); else $('leave').showModal(); };
+  const leave = () => { if (!n || e) back(); else {
+    $('leave').querySelector('p').textContent = weekly ? 'Open Classmates and continue the weekly challenge on this device. Your regular night is saved separately.' : leaveText;
+    $('leave').showModal();
+  } };
   $('exit').onclick = leave; $('stay').onclick = () => $('leave').close();
   function keys(ev) {
-    if (closed || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.altKey || page.el.querySelector('dialog[open]')) return;
+    if (closed || document.querySelector('.sh-name-dlg') || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.altKey || page.el.querySelector('dialog[open]')) return;
     const t = ev.target, mine = page.el.contains(t) || t === document.body || t === document.documentElement; if (!mine || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
     if (ev.key === 'Tab') return trap(ev); if (ev.repeat && !(phase === 'place' && things.holding && /^Arrow/.test(ev.key))) return;
     const k = ev.key.toLowerCase(), d = +k, on = phase === 'question' ? now : phase === 'chart' ? day.sheet : null; let used = true;
-    if (phase === 'opening' && intro.key(k)) { /* the film's */ } else if (phase === 'place' && things.key(k)) view.show(); else if (k === 'escape') { if (['waiting', 'rooms', 'decor', 'people', 'title', 'library', 'paper', 'board'].includes(phase)) home0(); else if (phase === 'place') { sound.play('tap'); W.rest(); home(true); } else leave(); } else if ((phase === 'home' || phase === 'place') && view.key(k)) { /* looked around */ }
+    if (phase === 'opening' && intro.key(k)) { /* the film's */ } else if (phase === 'place' && things.key(k)) view.show(); else if (k === 'escape') { if (['class', 'visit', 'waiting', 'rooms', 'decor', 'people', 'title', 'library', 'paper', 'board'].includes(phase)) home0(); else if (phase === 'place') { sound.play('tap'); W.rest(); home(true); } else leave(); } else if (['home', 'place', 'visit'].includes(phase) && view.key(k)) { /* looked around */ }
     else if (on && d >= 1 && d <= 5) on.pick(d - 1); else if (on && k === 's') on.lock(true); else if (on && k === 'n') on.lock(false); else if (phase === 'chart' && k === 'b') on.box();
     else if (phase === 'play' && d >= 1 && d <= 9) { if (S.choose) takeOne(d - 1); else playCard(d - 1); } else if (phase === 'play' && k === 'e') endTurn();
     else if (['play', 'question'].includes(phase) && /^arrow(left|right)$/.test(k) && page.up().length > 1) point(k === 'arrowleft' ? -1 : 1);

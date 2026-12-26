@@ -17,7 +17,7 @@ const COUNT = {
   wins: s => s.wins, cases: s => s.cases, good: s => s.good, pets: s => s.pets, back: s => s.tallied('back'), jobs: s => s.tallied('jobs'), climb: s => s.far('climb'),
   regions: s => ORDER.filter(id => s.far('story:' + id) > 2).length, depth: s => Math.max(0, ...best(s, 'depth:').map(k => s.far(k))), friends: s => germs.filter(id => small(id) && s.has('friend:' + id)).length, flowers: s => sum(s, 'flowers:'),
   rooms: s => s.rooms.length, staff: s => s.staff.length, decor: s => Object.values(s.goods).reduce((a, b) => a + b, 0), wraps: s => ORDER.filter(id => s.has('wrap:' + id)).length, kits: s => Object.keys(KITS).filter(k => s.has('kit:' + k)).length, cured: s => germs.filter(id => cured(s, id)).length,
-  secrets: s => +s.has('clean') + +s.has('again') + +(s.pets >= PETS), ideas: (s, hub) => hub.ideas, boards: (s, hub) => +!!hub.inbde + +!!hub.round,
+  secrets: s => +s.has('clean') + +s.has('again') + +(s.pets >= PETS), ideas: (s, hub) => hub.ideas, boards: (s, hub) => +!!hub.inbde + +!!hub.round + +(s.far('stamps') >= 10),
   honest: s => s.tallied('sure'),
 };
 /* a number that isn't enough by itself: right 85% of the time, too. Slipping under it later takes nothing back */
@@ -26,9 +26,9 @@ const ALSO = { honest: s => s.tallied('right') >= s.tallied('sure') * SURE };
 const MOST = {
   regions: b => b.length, wraps: b => b.length, friends: b => germs.filter(id => small(id) && b.includes(GERMS[id].region)).length, cured: b => germs.filter(id => b.includes(GERMS[id].region)).length, kits: b => Object.values(KITS).filter(k => !k.region || b.includes(k.region)).length,
 };
-/* why it can't be reached yet: a region's name, or 'weekly'; null when it can */
+/* why it can't be reached yet: a region’s name. Null when it can */
 function waits(shelf, i, built = BUILT) {
-  if (shelf.of === 'boards') return i > 1 ? 'the weekly challenge' : null; const most = MOST[shelf.of], n = shelf.at[i]; if (!most || most(built) >= n) return null; const b = built.slice();
+  const most = MOST[shelf.of], n = shelf.at[i]; if (!most || most(built) >= n) return null; const b = built.slice();
   for (const r of REGIONS) { if (b.includes(r.id)) continue; b.push(r.id); if (most(b) >= n) return r.name; } return null;
 }
 const words = (shelf, i) => shelf.at[i] === 1 && shelf.one ? shelf.one : shelf.text.replace('{n}', shelf.at[i]);

@@ -32,6 +32,7 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-26 (Boards branch only, Deep Pocket, DP-19)** — Classmates opens visits, twelve doorstep gifts, a shared weekly challenge and the monthly class boss for players with leaderboard names. Ten stamps count toward the boards milestone. Tested with fixtures. No migration applied.
 - **2026-12-26 (Boards branch only, Deep Pocket: room for what's next)** — Nothing a player would notice. What plays the sound is a script of its own (`game/sound.js`), fetched as the game opens, so the main one has 8.3 KB free of its 180; and the server's copy of a save is written closer (version 5), so the largest there can be is 26.9 KB of 31.7. Older saves load as before.
 
 - **2026-12-26 (Boards branch only, Deep Pocket: friends)** — The eight regulars and six staff each have five short scenes of their own now, 70 in all: the first once you know them a little, the last after the story has ended. One comes up a day at most, when you open the practice. The almanac on the notice board has two new pages: People, with everyone you've met, how well you know them and every scene to read again, and Letters. This finishes the story's part of the plan (DP-18).

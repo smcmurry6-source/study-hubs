@@ -80,7 +80,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Helpers, the Terrarium, all six kits' outfits, moods and Depths on screen (DP-10, 2026-12-24)
 - [x] The almanac, the notice board, the milestones and "When you say you're sure", and a gentle first night after a break (DP-10a, 2026-12-24)
 - [x] The almanac's pages for people and letters, which [WORLD.md](../../docs/boards/game/WORLD.md) lists (DP-18e, 2026-12-26). Songs are its Radio page (DP-10c, 2026-12-24)
-- [ ] The third "boards" milestone needs the weekly challenge to be counted (DP-19)
+- [x] Ten weekly challenge stamps count toward the third "boards" milestone (DP-19)
 - [x] The opening is a script of its own, `open.js` (DP-10b, 2026-12-24), since `pocket.js` is nearly at its 180 KB: new code goes in `more.js`
 - [ ] All six staff add 11.3 points to the win rate at 60% right, and with every room finished 23.7: look again in DP-20 ([RULES.md](../../docs/boards/game/RULES.md))
 - [x] The ten radio tunes for finished sets of decorations (DP-10c, 2026-12-24)
@@ -217,5 +217,8 @@ at the first unticked brief, on `claude/boards-hub`.
 - 2026-12-26: **DP-18c2 done**: the eight pictures past Depth 6 (BUILD.md has the notes). Looked at by script at four sizes and with motion reduced, not on a real phone. **Next: Sam says go for DP-18d or DP-18e.**
 - 2026-12-26: **DP-18d done**: the last night's song, the films' music, and the sounds that land with a picture (BUILD.md has the notes). Measured, not listened to. **Next: Sam listens, and says go for DP-18e.**
 - 2026-12-26: **DP-18e done**, and with it DP-18: the 70 friendship scenes, and the almanac's pages for people and letters (BUILD.md has the notes). Looked at by script at four sizes, not on a real phone. **Next: DP-19, Classmates.**
+
+- 2026-12-26: **DP-19 built.** Visits, gifts, the weekly path and the class boss use the v111 calls. Browser tests use made-up classmates. Sam says v111 is pending, despite the older entry here. No database work in DP-19.
+- [ ] Confirm v111 deployment status with Sam before launch. The private Claude play link still needs the DP-19 update.
 
 ## Outcome
