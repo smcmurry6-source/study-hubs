@@ -202,5 +202,7 @@ at the first unticked brief, on `claude/boards-hub`.
   DP-18 stays unticked.
 - 2026-12-26: **DP-18's script is settled.** Sam had Gemini read it, then said "Yes to both, put your picks in the script": all six questions are a yes, and the agent's picks from Gemini's review are in. The main ones: Linwood and Sweet
   had a small fair long before the big one; the clock was stopped with a wooden peg; film 5 comes after six talks, with four after it; plainer lines. Turned down: joining films 1 and 2, no lantern in film 5, cutting "nobody is running". Nothing is built.
+- 2026-12-26: **Ten more changes to DP-18's script**, from Gemini's second review, which had the whole game to go on (Sam: "Sounds good"). They're listed in [decisions](../decisions.md) and are in
+  [FINALE.md](../../docs/boards/game/FINALE.md). Nothing is built.
 
 ## Outcome
