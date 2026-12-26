@@ -3,6 +3,23 @@
 var made = {};
 function require(k){ return made[k] || window.BoardsPocketParts(k); }
 function def(k, f){ var m = { exports: {} }; f(m, require); made[k] = m.exports; }
+def("world/quiet.js", function(module, require){
+'use strict';
+const { clamp } = require("world/kit.js"), DIM = .42;
+module.exports = (make, Q) => w => {
+const p = make(w), { draw, env, reset } = p; let on = false, since = 0;
+p.draw = o => {
+if (!on) return draw(o); const E = w.E, { light, spr } = E, near = o.X(Q.x), y0 = Q.y || 0, t = w.calm ? 0 : w.time - since; 
+E.light = (x, y, z, r, k, c, h) => light(x, y, z, r, k * .3, c, h * .4); E.spr = (n, f, x, y, z, o) => { if (!/[a-z](A|B)$/.test(n) || Math.abs(x - near) > 105) spr(n, f, x, y, z, o); }; let well; try { well = draw(o); } finally { Object.assign(E, { light, spr }); }
+const X = x => o.X(Q.x + x), Y = y => o.Y(y0 + y), of = Q.order, k = w.calm ? 0 : Math.floor(t * (Q.fps || 0)), n = of ? of[k % of.length] : k % E.SPR[Q.key].f.length;
+E.spr(Q.key, n, X(0), Y(0), Q.z || 34, { bias: .04 }); E.shadow(X(0), Y(-2), 30, 60); Q.light.forEach(([x, y, z, r, a, c, h], i) => E.light(X(x), Y(y), z, r, a * (i ? 1 : o.fl(40)), c, h)); if (Q.more && !w.calm) Q.more(E, X, Y, t); return well;
+};
+p.env = (e, ...more) => { const v = env ? env(e, ...more) : e, dim = a => a.map(n => n * DIM); return on ? { ...v, amb: [v.amb[0] * .8, v.amb[1], v.amb[2], v.amb[3]], moon: [...v.moon.slice(0, 3), v.moon[3] * .6], bg0: dim(v.bg0), bg1: dim(v.bg1), fog: [v.fog[0], v.fog[1], clamp(v.fog[2] + .12, 0, 1), v.fog[3]], fogC: [...dim(v.fogC.slice(0, 3)), 1], vig: v.vig + .22 } : v; };
+p.reset = (...a) => { on = false; return reset(...a); };
+p.quiet = yes => { on = yes; since = w.time; return yes ? Q.say : ''; };
+return p;
+};
+});
 def("world/candy.js", function(module, require){
 'use strict';
 const { hex } = require("world/kit.js");
@@ -74,6 +91,13 @@ const place = { draw, ride, ways, picture: n => ['mappic', HEALED.slice(0, n)], 
 well(l, n) { level = clamp(l | 0, 0, 3); grown = n || 0; }, bleed(on) { sore = on ? 1 : 0; open = 0; } }; return place;
 };
 });
+def("regions/gumwood-quiet.js", function(module, require){
+'use strict';
+const { C, hex } = require("world/kit.js"), WET = hex('#8fc9e4'), RAIN = Array.from({ length: 64 }, (_, i) => [i * 61 % 97 / 97, i * 37 % 89 / 89, .7 + i % 5 * .12]);
+const cover = x => x > 7 && x < 73 ? 98 - Math.abs(x - 26) * .5 : 0;
+module.exports = { key: 'q_gum', x: 40, z: 64, fps: 3, light: [[30, 74, 70, 150, .55, C.cool, 0], [44, 30, 60, 80, .6, C.warm, .06]], say: 'Somebody young, with a mustache, is holding a very large umbrella over a very small germ. All of him is getting wet, and none of it is.',
+more(E, X, Y, t) { for (const [a, b, v] of RAIN) { const x = -56 + a * 138, y = 128 - (b * 128 + t * 190 * v) % 128, on = cover(x); if (y > on) E.fx(0, X(x), Y(y), 40, .5, 3.4, 0, 0, WET, .75, false); } for (const [a, b] of RAIN.slice(0, 14)) { const k = (t * 1.6 + b) % 1, x = -56 + a * 138; if (!cover(x)) E.fx(3, X(x), Y(-2 - a * 5), 44, 2 + 5 * k, 1 + 1.4 * k, 0, .4, WET, .7 * (1 - k), false); } } };
+});
 def("regions/gumwood-scenes.js", function(module, require){
 'use strict';
 module.exports = [
@@ -111,7 +135,7 @@ redtan: TANNY,
 def("regions/gumwood.js", function(module, require){
 'use strict';
 const PLACES = require("world/places.js"), { SCENES } = require("data/scenes.js"), { LOOKS } = require("world/looks.js");
-PLACES.gumwood = require("world/gumwood.js"); SCENES.gumwood = require("regions/gumwood-scenes.js"); Object.assign(LOOKS, require("world/gumwood-looks.js"));
+PLACES.gumwood = require("world/quiet.js")(require("world/gumwood.js"), require("regions/gumwood-quiet.js")); SCENES.gumwood = require("regions/gumwood-scenes.js"); Object.assign(LOOKS, require("world/gumwood-looks.js"));
 module.exports = { id: 'gumwood' };
 });
 window.BoardsPocket_gumwood = require("regions/gumwood.js");

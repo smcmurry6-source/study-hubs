@@ -4,7 +4,7 @@
 // It has one thing the site doesn't: a button at the practice (play-switch.js), for any season, hour and weather, and to jump to the end of the story on a copy of the practice.
 // Its sound is beside its files, since the page can't reach the audio site: tools/pocket/music/render.py makes it first.
 //   node tools/boards/play-link.mjs <empty dir>
-import fs from 'node:fs'; import { createHash } from 'node:crypto'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import fs from 'node:fs'; import { createHash } from 'node:crypto'; import { createRequire } from 'node:module'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), out = process.argv[2] && path.resolve(process.argv[2]);
 if (!out || out.startsWith(root + path.sep) || (fs.existsSync(out) && fs.readdirSync(out).length)) { console.error('Give an empty folder outside the repo.'); process.exit(1); }
 
@@ -40,7 +40,11 @@ const seal = `<script>
 `;
 const page = fs.readFileSync(path.join(root, 'hubs/boards/index.html'), 'utf8').replace(/<link rel="(icon|apple-touch-icon|manifest)".*\n/g, '').replace(/<meta (property="og|name="twitter).*\n/g, '').replaceAll('../../about/', '#home').replaceAll('../../', './')
   .replace('<title>Boards Hub</title>', '<title>Deep Pocket</title>\n<meta name="claude:search" content="Deep Pocket, a cozy pixel-art game inside a study hub for dental boards. Answer a board-style question each turn, play dental instruments to clear a grumpy green germ out of a gum pocket, and spend the pay on rooms for a small dental practice that follows the real seasons. Notes and a question bank sit around it.">').replace('<script>', seal + '<script>');
-put('index.html', page.replace(seal, seal + '<script src="./switch.js"></script>\n')); put('switch.js', fs.readFileSync(path.join(root, 'tools/boards/play-switch.js')));
+put('index.html', page.replace(seal, seal + '<script src="./switch.js"></script>\n')); 
+// the eight pictures past Depth 6: a night at Depth 7 for each, with a quiet stop next
+const need = createRequire(import.meta.url), deep = need('../pocket/deep.js'), { pack } = need('../../src/boards/pocket/rules/tonight.js'), N = need('../../src/boards/pocket/rules/night.js'), queue = need('../../src/boards/pocket/learn/queue.js'), { REGIONS } = need('../../src/boards/pocket/data/regions.js');
+const nights = Object.fromEntries(REGIONS.map(({ id }) => { const { night } = deep(id); return [id, pack({ night, q: queue.start(), asked: null, given: N.soFar(night).total, missed: [] })]; })), sw = fs.readFileSync(path.join(root, 'tools/boards/play-switch.js'), 'utf8');
+if (!sw.includes('var DEEP = {};')) { console.error('the switch has no place for the nights past Depth 6'); process.exit(1); } put('switch.js', sw.replace('var DEEP = {};', () => `var DEEP = ${JSON.stringify(nights)};`));
 if (!fs.readFileSync(path.join(out, 'index.html'), 'utf8').includes('./switch.js')) { console.error('the season switch found no place in the page'); process.exit(1); }
 const left = fs.readdirSync(out, { recursive: true }).filter(f => /\.(js|html|json|css)$/.test(f) && /supabase\.co\b/.test(fs.readFileSync(path.join(out, f), 'utf8').replace(/https:\/\/supabase\.com\S*/g, '')));
 if (left.length) { console.error('still names the database: ' + left.join(', ')); process.exit(1); }

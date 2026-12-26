@@ -153,15 +153,18 @@ module.exports = function open(root, engine, url) {
   let passed = {}; function ripples() { if (passed.n === n && passed.stops !== n.stops) { const s = n.path.stops[n.at][n.way], charm = n.side || n.stage === 'charm' && n.offer.length === 1; if (s.side) { page.shout('A side canal!', 'gold'); page.popup(W.timPos(3), charm ? 'There’s a charm in it' : 'There’s $40 in it', 'note'); sound.play('ripple'); } } passed = { n, stops: n.stops }; }
   /* the Bridgeworks: he came by cable car */ const rode = () => { W.car(); page.shout('Up and over!', 'gold'); sound.play('cablecar'); };
   async function stop({ back, came } = {}) {
-    if (closed) return; now = null; page.quiet(); ripples(); if (came && n.at === 2 && n.story && !save.has('view:' + R + n.story)) { await postcard(); if (closed) return; } if (n.stage === 'over') return ending(); sound.place(n.stage); if (n.stage === 'fight') return fight(back);
-    if (R === LAST && back) W.sprout('layer', n.at > 0 || n.at === 0 && n.stage !== 'fight' ? 4 : 0); if (back || came) { setPhase('act'); const who = WHO[n.stage]; if (R === LAST && n.stage === 'camp') W.sprout('camp', memory.friends(save)); if (who) sound.play(n.stage === 'camp' ? 'kettle' : 'door', 0, .9, .3); const there = W.arrive(who ? who() : null); bleeds(); await there; if (closed) return; }
+    if (closed) return; now = null; page.quiet(); ripples(); if (came && n.at === 2 && n.story && !save.has('view:' + R + n.story)) { await postcard(); if (closed) return; } const deep = came && n.depth > 6 && WHO[n.stage] && R !== LAST && !save.has('q:' + R); if (deep) { await quiet(); if (closed) return; } if (n.stage === 'over') return ending(); sound.place(n.stage); if (n.stage === 'fight') return fight(back);
+    if (R === LAST && back) W.sprout('layer', n.at > 0 || n.at === 0 && n.stage !== 'fight' ? 4 : 0); if (back || came) { setPhase('act'); const who = WHO[n.stage]; if (R === LAST && n.stage === 'camp') W.sprout('camp', memory.friends(save)); if (who) sound.play(n.stage === 'camp' ? 'kettle' : 'door', 0, .9, .3); const there = W.arrive(who ? who() : null, deep); bleeds(); await there; if (closed) return; }
     const s = STAGE[n.stage]; setPhase(n.stage); s();
   }
   /* halfway down on a night of the story: the path opens out, and the camera goes back for one look at all of it. A tap goes on */
   async function postcard() {
-    save.mark('view:' + R + n.story); setPhase('act'); W.postcard(true); page.el.dataset.post = NAME(); page.el.classList.add('dp-post'); page.layout(); page.say(`The path opens out, and there is all of ${NAME()}.`); let go; const tap = new Promise(r => { go = r; }); page.el.addEventListener('pointerdown', go); document.addEventListener('keydown', go);
-    await Promise.race([W.wait(3600), tap]); page.el.removeEventListener('pointerdown', go); document.removeEventListener('keydown', go); page.el.classList.remove('dp-post'); if (!closed) W.postcard(false);
+    save.mark('view:' + R + n.story); setPhase('act'); W.postcard(true); page.el.dataset.post = NAME(); page.el.classList.add('dp-post'); page.layout(); page.say(`The path opens out, and there is all of ${NAME()}.`); await watch(3600); page.el.classList.remove('dp-post'); if (!closed) W.postcard(false);
   }
+  /* so long to look at something, or until a tap or a key */
+  async function watch(ms) { let go; const tap = new Promise(r => { go = r; }); page.el.addEventListener('pointerdown', go); document.addEventListener('keydown', go); await Promise.race([W.wait(ms), tap]); page.el.removeEventListener('pointerdown', go); document.removeEventListener('keydown', go); }
+  /* the first quiet stop past Depth 6 in a region: a picture with no words, that's gone when he looks again (world/quiet.js) */
+  async function quiet() { save.mark('q:' + R); setPhase('act'); const said = await W.quiet(true); if (closed) return; page.el.dataset.quiet = R; page.say(said); await watch(7000); if (closed) return; delete page.el.dataset.quiet; W.quiet(false); }
   /* something was chosen: keep it, then go on */
   function did(name = 'tap', i) { sound.play(name, i); settle(); if (n.flowers && !['fight', 'camp', 'peddler', 'encounter'].includes(n.stage)) { W.bloom(); sound.play('bloom', 0, .15); } }
   /* the same stop, again: something on its sheet has changed */
