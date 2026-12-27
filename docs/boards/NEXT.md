@@ -119,7 +119,7 @@ Second questions drafted (2026-12-26): 24 new standalones (`b-micro-0165` to `b-
 Sam's ten-question spot check. The build now measures the combined gzip size of the content files (1.5 MB limit).
 
 **Physio Parts A and B complete** (U2, 2026-12-18). All 36 checked, 11 across three cases.
-The third case uses 0137 in place of retired 0111. Next free ID is `b-physio-0138`.
+The third case uses 0137 in place of retired 0111. Second questions drafted (2026-12-26): 14 new standalones (`b-physio-0138` to `b-physio-0151`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/physio-second-r1/`). Next free ID is `b-physio-0152`.
 - Recheck 12 shared records online. Both sessions found all 74 citations unread across 19 endpoints.
   Run `node tools/boards/check-quotes.mjs --fact PK-3,PK-4,PK-6,EMB-10,PDL-5,PDL-6,PDL-7,PDL-8,PDL-9,CAR-1,CAR-5,CAR-6`.
   PK-6 and EMB-10 are high risk. Only 0132 cites a high-risk record (EMB-10). See
