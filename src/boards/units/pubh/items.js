@@ -1359,7 +1359,1587 @@ const items = [
     cog: 2,
     diff: 2,
     concept: "dental-plan-types",
-    sec: "pubh-access" }
+    sec: "pubh-access" },
+ {
+   id: 'b-pubh-0173',
+   lec: 'pubh',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 7 years old',
+     cc: '"Should she swallow these fluoride tablets whole?" (1 week)',
+     hx: [
+       'Weight 23 kg; no medical conditions; no drug allergies',
+       'Well water 0.1 ppm fluoride; prescribed 1.0 mg fluoride ion tablet daily'
+     ],
+     findings: [
+       'Two restored primary molars intact; mild plaque on teeth 3 and 14'
+     ]
+   },
+   stem: 'According to the ADA, how should this child take the chewable tablet to maximize its topical effect on erupted teeth?',
+   choices: [
+     'Swallow it whole with water right after dinner',
+     'Chew or suck it 1 to 2 minutes, then swallow',
+     'Dissolve it in water and drink it right away',
+     'Hold it briefly in the mouth, then spit it out'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: "Although the ADA classifies ingested fluoride supplements as systemic delivery, fluoride's caries protection occurs mainly after eruption through topical action at the tooth surface. Chewing or sucking a tablet for 1 to 2 minutes before swallowing keeps fluoride bathing erupted enamel so it slows demineralization, aids calcium fluorapatite formation, and dampens plaque bacteria. The most tempting wrong answer is swallowing it whole with water, which bypasses prolonged surface contact and reflects the outdated pre-eruptive model.",
+   why: [
+     'Swallowing the tablet whole skips direct surface contact; fluoride protects erupted teeth mainly through post-eruptive topical action.',
+     'Correct. The ADA intends tablets and lozenges to be chewed or sucked for 1 to 2 minutes before swallowing to maximize topical benefit.',
+     'Dissolving the tablet and drinking it quickly limits the 1 to 2 minutes of direct enamel bathing before swallowing.',
+     'The ADA directs patients to chew or suck the tablet for 1 to 2 minutes and then swallow it, not spit it out.'
+   ],
+   cue: 'Chew or suck NaF tablets 1 to 2 minutes before swallowing so topical fluoride bathes erupted enamel.',
+   refs: [
+     'FLU-5',
+     'FLU-11'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC53',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'fluoride-mechanism',
+   sec: 'pubh-fluoride',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0174',
+   lec: 'pubh',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 9 years old',
+     cc: 'Parent: "Our well has low fluoride, so how much sodium fluoride is in his daily tablet?" (today)',
+     hx: [
+       'Seasonal allergies; cetirizine 10 mg as needed; no known drug allergies',
+       'High caries risk; two interproximal restorations placed 6 months ago; wears fixed braces',
+       'Private well water tested at 0.4 mg/L (0.4 ppm) fluoride'
+     ],
+     findings: [
+       'Weight 29 kg; afebrile; mixed dentition',
+       'White spot lesions near brackets on teeth 7 and 10; no cavitation'
+     ]
+   },
+   stem: 'Under the ADA 2010 supplement schedule, how many milligrams of sodium fluoride (NaF) equal the daily fluoride ion dose for this high-risk child?',
+   choices: [
+     '0.50 mg',
+     '0.55 mg',
+     '1.1 mg',
+     '2.2 mg'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: "On the ADA 2010 schedule, a 9-year-old falls in the 6-to-16-year row, and 0.4 ppm water falls in the 0.3-to-0.6 ppm column, giving 0.50 mg of fluoride ion per day. Because 2.2 mg of NaF contains 1 mg of fluoride ion, 0.50 mg × 2.2 equals 1.1 mg of NaF daily. (FDA's October 2025 restriction focuses on children younger than 3 and older patients outside the high-risk group, so this 9-year-old is not affected.) The most tempting wrong answer is 0.50 mg, which forgets the NaF conversion factor.",
+   why: [
+     '0.50 mg is the daily fluoride ion dose, not the sodium fluoride mass; multiply by 2.2 mg NaF per 1 mg fluoride ion.',
+     '0.55 mg converts 0.25 mg fluoride ion (0.25 × 2.2), which is the 3-to-6-year dose at 0.3 to 0.6 ppm rather than the 6-to-16-year dose.',
+     'Correct. Ages 6 to 16 at 0.3 to 0.6 ppm require 0.50 mg fluoride ion daily, and 0.50 × 2.2 equals 1.1 mg NaF.',
+     '2.2 mg converts 1.0 mg fluoride ion (1.0 × 2.2), which applies when drinking water is below 0.3 ppm rather than 0.4 ppm.'
+   ],
+   cue: 'Look up F ion first (6-16 y, 0.3-0.6 ppm = 0.50 mg), then multiply by 2.2 for NaF.',
+   refs: [
+     'FLU-11'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC54',
+   fk: 'FK9',
+   cog: 3,
+   diff: 3,
+   concept: 'fluoride-supplement-schedule',
+   sec: 'pubh-fluoride',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0175',
+   lec: 'pubh',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 19 years old',
+     cc: '"My tooth hurts with cold, and Medicaid drops adults." (3 weeks)',
+     hx: [
+       'Mild asthma; albuterol inhaler as needed; penicillin allergy (hives)',
+       'State Medicaid; state offers no adult dental benefits'
+     ],
+     findings: [
+       'BP 114/70, pulse 68; caries into dentin on tooth 19'
+     ]
+   },
+   stem: 'Under federal Medicaid rules, must the state cover a restoration for tooth 19 and dental maintenance?',
+   choices: [
+     'Yes; mandatory EPSDT benefits apply under age 21',
+     'No; optional adult dental starts at age 18',
+     'Only emergency care; fillings stay optional after 18',
+     'Only after a physician finds it during a physical'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'States choose whether to offer dental benefits to adult Medicaid enrollees, with no federal minimum for adults. However, mandatory Early and Periodic Screening, Diagnostic and Treatment (EPSDT) dental coverage applies to all Medicaid enrollees under age 21—not under 18—and cannot be limited to emergency services; it must at least cover pain and infection relief, tooth restoration, and dental maintenance. The most tempting wrong answer is age 18, which confuses legal adulthood with the Medicaid EPSDT age cutoff.',
+   why: [
+     'Correct. Federal Medicaid rules require EPSDT dental benefits for enrollees under age 21, covering pain and infection relief, restorations, and maintenance.',
+     'Optional state-chosen adult dental coverage begins at age 21, not age 18; a 19-year-old still qualifies for mandatory EPSDT dental care.',
+     'EPSDT dental services may not be restricted to emergencies only; restorations and maintenance are required minimum components.',
+     "An oral screening during a medical exam cannot replace a dentist's exam, and every EPSDT enrollee must be referred on the state's separate dental schedule."
+   ],
+   cue: 'Medicaid adult dental is optional, but mandatory EPSDT runs until age 21 (not 18).',
+   refs: [
+     'FIN-3',
+     'FIN-1',
+     'FIN-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC54',
+   fk: 'FK9',
+   cog: 2,
+   diff: 2,
+   concept: 'medicaid-adult-dental',
+   sec: 'pubh-access',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0176',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: 'A randomized trial tests a prescription remineralizing paste against placebo for preventing root caries. During follow-up, 25% of paste users stop applying it and several placebo users switch to an active paste. Which outcome of analyzing all participants by original assignment is expected?',
+   choices: [
+     "It exaggerates the paste's potential benefit by retaining non-adherent paste users",
+     "It may underestimate the paste's potential benefit, yet avoids bias from non-random loss",
+     'It removes the effect of non-adherence so a secondary per-protocol check is unnecessary',
+     'It turns the trial into a per-protocol analysis because crossover occurred after allocation'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: "Analyzing every randomized participant in the originally assigned group is intention-to-treat (ITT), which preserves the original random allocation and prevents bias caused by selective participant dropout. When some participants stop therapy or cross over, ITT may underestimate the treatment's potential benefit, so investigators may add a per-protocol analysis as a secondary check. The most tempting wrong answer is that ITT removes the impact of non-adherence, which confuses keeping randomization intact with measuring full protocol adherence.",
+   why: [
+     "Non-adherence and crossover can dilute group differences and cause ITT to underestimate, not exaggerate, the treatment's potential benefit.",
+     'Correct. Non-compliance can make ITT underestimate potential benefit, yet ITT stays preferred as primary because it avoids bias from non-random loss.',
+     'ITT does not undo non-adherence; a secondary per-protocol analysis is sometimes added precisely because non-adherence can understate potential benefit.',
+     'Retaining every participant in the originally assigned arm defines ITT; per-protocol keeps only those who followed the assigned protocol.'
+   ],
+   cue: 'ITT keeps randomization intact against biased loss, though non-adherence can understate the potential effect.',
+   refs: [
+     'DSN-13'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 3,
+   diff: 2,
+   concept: 'intention-to-treat',
+   sec: 'pubh-designs',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0177',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: 'A dentist preparing a literature search on resin versus glass ionomer sealants structures the question using the PICOS format instead of the standard four-part PICO format. What element does the added letter S represent?',
+   choices: [
+     'Sample size',
+     'Setting of care',
+     'Severity grade',
+     'Study type'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'The standard four-part clinical question covers Patient or population (P), Intervention (I), Comparison (C), and Outcome (O). Common extensions add T for time frame (PICOT) or S for type of studies (PICOS) to narrow search results to suitable designs. The most tempting wrong answer is setting of care, which is useful context for applying evidence but is not what the S stands for in PICOS.',
+   why: [
+     'Sample size affects precision during appraisal, not the S component added to PICO.',
+     'Setting of care is a practical clinic detail, not what S represents in the PICOS acronym.',
+     'Severity grade may describe the patient group (P), rather than the added S element.',
+     'Correct. In the PICOS format, S stands for the type of studies sought to answer the clinical question.'
+   ],
+   cue: 'PICOT adds Time frame; PICOS adds Study type.',
+   refs: [
+     'EBD-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 1,
+   diff: 1,
+   concept: 'pico-question',
+   sec: 'pubh-ebd',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0178',
+   lec: 'pubh',
+   type: 'mcq',
+   fmt: 'except',
+   stem: 'During a journal club reviewing a systematic review on dental sealants, a dentist completes the Appraise step of the five-step evidence-based practice cycle (Ask, Acquire, Appraise, Apply, Assess). Each of the following belongs to the Appraise step EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Checking actual care against the best literature',
+     'Checking validity and bias risk of the review',
+     "Checking the size of the review's effect estimate",
+     "Checking the precision of the review's effect estimate"
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'In the five-step evidence-based practice cycle, Appraise examines the evidence itself for validity (risk of bias), magnitude of effect, and precision. Comparing actual clinic practice against best evidence-based practice is the final step, Assess. The most tempting wrong answer is checking the precision of the estimate, which belongs squarely inside Appraise alongside validity and effect size.',
+   why: [
+     'Correct. Comparing actual practice against best evidence is the Assess step (step 5), not the Appraise step (step 3).',
+     'Validity, including risk of bias, is one of the three core elements checked during Appraise.',
+     'Magnitude (size) of the treatment effect is directly evaluated during the Appraise step.',
+     'Precision of the effect estimate is one of the three core elements evaluated during Appraise.'
+   ],
+   cue: 'Appraise checks the paper (validity, effect size, precision); Assess checks YOUR practice against the evidence.',
+   refs: [
+     'EBD-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC43',
+   fk: 'FK10',
+   cog: 2,
+   diff: 2,
+   concept: 'ebd-definition',
+   sec: 'pubh-ebd',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0179',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: 'A laser fluorescence device is tested for occlusal dentin caries against histologic examination (reference standard) on 300 extracted teeth. In the 2×2 table (test in rows, reference standard in columns), caries is present in 100 teeth (85 test positive, 15 test negative) and absent in 200 teeth (50 test positive, 150 test negative). What is the negative likelihood ratio (LR−) of this device?',
+   choices: [
+     '0.15',
+     '0.20',
+     '0.60',
+     '3.40'
+   ],
+   answer: 1,
+   fixed: true,
+   ex: 'Sensitivity is 85/100 = 0.85, so 1 − sensitivity (false negative rate) is 0.15. Specificity is 150/200 = 0.75. Therefore LR− = (1 − sensitivity)/specificity = 0.15/0.75 = 0.20, meaning a negative result is one-fifth as likely in carious teeth as in sound teeth (short of the < 0.1 benchmark for a strong rule-out test). The most tempting wrong answer is 0.60, which divides the false negative rate by the false positive rate (0.25) instead of specificity.',
+   why: [
+     '0.15 is only the false negative rate (1 − sensitivity = 15/100), forgetting to divide by specificity (0.75).',
+     'Correct. LR− = (1 − sensitivity)/specificity = (15/100)/(150/200) = 0.15/0.75 = 0.20.',
+     '0.60 divides the false negative rate (0.15) by 1 − specificity (0.25) rather than by specificity (0.75).',
+     '3.40 is the positive likelihood ratio (LR+), calculated as sensitivity/(1 − specificity) = 0.85/0.25.'
+   ],
+   cue: 'LR− = (1 − sens) / spec: false negative rate over true negative rate.',
+   refs: [
+     'SCR-11',
+     'SCR-2',
+     'SCR-4',
+     'SCR-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 3,
+   diff: 2,
+   concept: 'likelihood-ratio',
+   sec: 'pubh-tests',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0180',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: 'Occupational records identify a defined group of dental laboratory technicians exposed 25 years ago to an uncommon chemical binder, plus unexposed coworkers from the same era. Complete health records already exist to examine links between the binder and mucosal lesions, salivary gland tumors, and kidney disease. Which design best fits this study?',
+   choices: [
+     'A case-control study, because an uncommon exposure is best studied by enrolling diseased workers',
+     'A prospective cohort study, because it avoids follow-up losses while waiting for future outcomes',
+     'A retrospective cohort study, because it enrolls by exposure and tracks past history to outcome',
+     'A cross-sectional study, because it tracks disease rates among exposed workers over 25 years'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'A cohort study fits best because participants are selected by a rare exposure and multiple outcomes can be evaluated together. Since both the exposure and the outcomes already occurred and complete records exist, a retrospective (historical) cohort compares exposed and unexposed disease rates without waiting decades. The most tempting wrong answer is a prospective cohort, which takes years for delayed diseases to appear and risks participant attrition over time.',
+   why: [
+     'Case-control studies suit rare outcomes with multiple exposures; selecting by disease status is inefficient for a rare exposure and multiple outcomes.',
+     'Right broad family, wrong timing and claim: prospective cohorts follow forward, are slow for long-latency outcomes, and remain vulnerable to loss to follow-up.',
+     'Correct. A retrospective cohort enrolls by the rare exposure, tracks several outcomes using past records, and compares exposed versus unexposed rates.',
+     'A cross-sectional study captures exposure and disease simultaneously at one time point, not incidence over 25 years.'
+   ],
+   cue: 'Rare exposure + past records + multiple outcomes = retrospective (historical) cohort.',
+   refs: [
+     'DSN-7',
+     'DSN-3',
+     'DSN-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 3,
+   diff: 2,
+   concept: 'rare-disease-vs-rare-exposure',
+   sec: 'pubh-designs',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0181',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: 'A one-time national oral health survey records current oral squamous cell carcinoma status and current dietary supplement use at the same visit. Higher supplement use appears more common among adults living with the cancer than among adults without it. Even aside from uncertain time order, which limitation of a cross-sectional study prevents concluding that the supplement increases cancer risk?',
+   choices: [
+     'It cannot estimate how common supplement use is across the population',
+     'It leaves out pre-existing cancer cases and counts only newly found ones',
+     'It enrolls equal numbers of diseased and healthy adults to look backward',
+     'It cannot separate risk factors for getting cancer from surviving longer'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'A cross-sectional survey captures existing cases (prevalence) at one visit, so it mixes newly developed disease with longer survival. Even apart from unknown time order, it usually cannot separate risk factors for developing the disease (incidence) from factors linked to surviving with it. The most tempting wrong answer is that it cannot estimate how common supplement use is, when describing prevalence of behaviors is actually a main strength of cross-sectional surveys.',
+   why: [
+     'Describing how common a behavior or chronic condition is in a population is an appropriate descriptive use of a cross-sectional survey.',
+     'Counting only newly found cases describes incidence; a cross-sectional prevalence survey includes both new and pre-existing cases.',
+     'Selecting participants by disease status and looking backward describes a case-control study, not a cross-sectional survey.',
+     'Correct. Cross-sectional surveys measure existing cases at one point and usually cannot disentangle incidence risk factors from survival factors.'
+   ],
+   cue: "Snapshot surveys count survivors too—can't separate getting the disease from living longer with it.",
+   refs: [
+     'DSN-5',
+     'MEA-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 2,
+   diff: 3,
+   concept: 'cross-sectional-limits',
+   sec: 'pubh-designs',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0182',
+   lec: 'pubh',
+   type: 'mcq',
+   fmt: 'not',
+   stem: 'A public health team compares average annual fluoride concentration with mean DMFT scores across 40 U.S. counties, with no individual-level data collected. Which of the following is NOT an accurate statement about this ecological study?',
+   choices: [
+     'It analyzes population-level averages rather than individual records',
+     'It relies on grouped exposure estimates instead of personal doses',
+     'It controls confounding well because averages cancel differences',
+     'It ranks low in evidence hierarchies for evaluating interventions'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Ecological studies analyze grouped population data and rely on grouped exposure doses, leaving poor control over confounding across counties and placing them low in therapeutic evidence hierarchies. Claiming that county averages cancel differences and control confounding well reverses this key limitation. The most tempting wrong answer is that it ranks low in evidence hierarchies, which is accurate for grouped outcomes research.',
+   why: [
+     'Ecological studies examine population-level data such as county averages rather than observations on individual people.',
+     'Using grouped doses instead of individual exposure measurements is a recognized limitation of ecological analyses.',
+     'Correct. Ecological studies have poor control of confounding; averaging across counties does not cancel out confounding differences.',
+     'Because they use grouped data and poorly control confounding, ecological studies rank low in evidence hierarchies.'
+   ],
+   cue: 'Ecological = grouped data, grouped doses, poor confounding control, low hierarchy rank.',
+   refs: [
+     'DSN-9'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 2,
+   diff: 2,
+   concept: 'ecological-study',
+   sec: 'pubh-designs',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0183',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: 'A clinical center designs a randomized trial comparing periodontal flap surgery with nonsurgical scaling and root planing for 6-mm pockets. Because patients and surgeons will know which procedure was performed, an investigator proposes skipping both allocation concealment and blinding. Which design choice best limits bias?',
+   choices: [
+     'Assign treatments by clinic arrival day to keep both groups equal',
+     'Let patients select their treatment arm and adjust statistically for measured traits',
+     'Use central randomization with separate unaware examiners scoring pockets',
+     'Skip concealment and restrict enrollment to patients of one age and sex'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Allocation concealment protects the sequence before enrollment and can always be done, even when surgical and nonsurgical care cannot be masked afterward; central randomization stops enrolling staff from steering assignments. Separate examiners unaware of treatment assignment still prevent observer bias when measuring probing depths. The tempting wrong answer replaces randomization with patient choice and statistical adjustment, which drops the balance of unknown confounders and invites selection bias.',
+   why: [
+     'Alternating or arrival-day assignment is predictable, violating the need for an unpredictable sequence and letting selection bias enter at enrollment.',
+     'Letting patients choose removes randomization, allowing selection bias, and statistical analysis can adjust only for known, measured confounders, never unknown ones.',
+     'Correct. Central randomization conceals upcoming assignments to prevent selection bias, and masked outcome examiners limit observer and ascertainment bias after allocation.',
+     'Skipping concealment leaves even a random list vulnerable to subversion, and restriction controls only the specified known confounders rather than selection bias or unknown factors.'
+   ],
+   cue: "Surgery can't blind patients or surgeons, but it can still conceal allocation and mask outcome examiners.",
+   refs: [
+     'DSN-11',
+     'DSN-10',
+     'BIA-7',
+     'BIA-9'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 2,
+   diff: 2,
+   concept: 'randomization-and-concealment',
+   sec: 'pubh-designs',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0184',
+   lec: 'pubh',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 68 years old',
+     cc: '"Is that new prescription rinse worth the cost for my receding gums?" (6 months)',
+     hx: [
+       'Hypertension, controlled on lisinopril',
+       'Brushes twice daily with fluoride toothpaste',
+       'Retired high school teacher'
+     ],
+     findings: [
+       'Buccal recession on teeth 21 and 22',
+       'No active root caries'
+     ]
+   },
+   stem: 'A 2-year trial reports the rinse cut root caries by 25% in relative terms (P = 0.02): 4.0% of 1,000 controls and 3.0% of 1,000 treated adults developed root caries. Over 2 years, how many patients must use the rinse to prevent one case?',
+   choices: [
+     '4',
+     '25',
+     '100',
+     '400'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: 'Although P = 0.02 and a 25% relative risk reduction sound impressive, clinical value depends on absolute risk reduction (ARR). Here ARR = 4.0% minus 3.0% = 1.0 percentage point (0.01), so the number needed to treat (NNT) = 1 / 0.01 = 100 patients over 2 years. The tempting wrong answer is 4, which takes the reciprocal of the relative risk reduction (1 / 0.25) instead of the ARR.',
+   why: [
+     'This wrongly divides 1 by the relative risk reduction (0.25) rather than the absolute risk reduction (0.01), vastly overstating clinical impact.',
+     'This takes the reciprocal of the control group risk (1 / 0.04) instead of the difference between control and treated risks.',
+     'Correct. ARR is 0.04 minus 0.03 = 0.01, so NNT = 1 / 0.01 = 100 patients treated for 2 years to prevent one additional case.',
+     'This misplaces a decimal when converting percent to proportion, treating 0.01 as 0.0025 or misreading the 25% relative change.'
+   ],
+   cue: 'Relative cuts flatter small wins: compute ARR (control minus treated), then NNT = 1 / ARR.',
+   refs: [
+     'STA-13',
+     'MEA-14',
+     'MEA-17'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC43',
+   fk: 'FK10',
+   cog: 3,
+   diff: 3,
+   concept: 'statistical-vs-clinical-significance',
+   sec: 'pubh-ebd',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0185',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: 'A Cochrane forest plot pools four trials comparing plaque scores between two toothbrushes as a mean difference (new minus control). Study B has the largest square (-0.20; 95% CI -0.45 to 0.05). The diamond sits at -0.30 (95% CI -0.70 to 0.10), with I² = 82%. Which interpretation is best?',
+   choices: [
+     "Pooled effect is significant because the diamond's interval excludes 1",
+     'Trials agree closely because I² = 82% reflects mostly random chance',
+     'Study B holds least weight because its estimate is near zero',
+     'Pooled result is not significant, and heterogeneity is high'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: "For a mean difference, the line of no effect is 0 rather than 1, and the diamond's 95% CI (-0.70 to 0.10) includes 0, so the pooled result is not statistically significant at P < 0.05. Meanwhile, I² = 82% means most variability in effect estimates reflects heterogeneity beyond chance, falling in Cochrane's substantial-to-considerable range. The tempting wrong answer treats 1 as the null value, which applies to ratios such as risk ratios or odds ratios rather than differences.",
+   why: [
+     'The null value of 1 applies to ratio measures (risk ratio or odds ratio); for a mean difference, no effect is 0, which this CI includes.',
+     "I² measures variability due to heterogeneity rather than chance; under Cochrane's guide, 82% sits in the substantial-to-considerable bands, not low variation.",
+     "A square's area represents study weight (precision); because Study B has the largest square, it carries the most weight regardless of its effect size.",
+     'Correct. The pooled 95% CI crosses 0 (not significant for a difference), and I² = 82% indicates substantial-to-considerable heterogeneity beyond chance.'
+   ],
+   cue: 'Difference null = 0; ratio null = 1. High I² means real between-study variation, not chance.',
+   refs: [
+     'LOE-6',
+     'LOE-7',
+     'STA-8'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC43',
+   fk: 'FK10',
+   cog: 3,
+   diff: 3,
+   concept: 'forest-plot-reading',
+   sec: 'pubh-ebd',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0186',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: 'In a cohort study of coffee drinking and periodontitis, the crude risk ratio is 2.0. When stratified by smoking status, the risk ratio for coffee drinking is 1.1 among nonsmokers and 1.1 among smokers. Smoking is linked to both coffee use and periodontitis, and does not result from coffee use. What best explains these findings?',
+   choices: [
+     'Confounding, because the estimate shifts while strata stay alike',
+     "Effect modification, because smoking changes coffee's apparent effect size",
+     "Mediation, because smoking sits directly along coffee's causal pathway",
+     'Recall bias, because cases overreport their prior coffee intake'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: "Both smoking strata yield the same risk ratio (1.1), far below the crude estimate of 2.0; when crude and stratum-adjusted estimates differ markedly while strata agree, confounding is likely. Smoking is associated with both coffee use and periodontitis and distorts the apparent link. The tempting wrong answer is effect modification, which would require coffee's risk ratio to differ between nonsmokers and smokers rather than stay equal at 1.1 in both groups.",
+   why: [
+     'Correct. The crude risk ratio (2.0) shifts markedly after stratifying by smoking, yet both strata show an identical 1.1 estimate, indicating confounding.',
+     "Effect modification requires the exposure's impact to vary between smoking subgroups; here both strata share an identical risk ratio (1.1).",
+     'A mediator is a step in the chain between exposure and outcome; smoking does not develop as a result of drinking coffee here.',
+     'Recall bias happens when disease status colors memory of past exposures; in a cohort study, exposure is grouped before periodontitis develops.'
+   ],
+   cue: 'Strata equal each other but differ from crude = confounding. Strata differ from each other = effect modification.',
+   refs: [
+     'BIA-10',
+     'BIA-8',
+     'BIA-9',
+     'BIA-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 3,
+   diff: 3,
+   concept: 'effect-modification',
+   sec: 'pubh-bias',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0187',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: 'A 6-month trial of a behavioral brushing program uses monthly plaque checks and finds plaque drops 28% in the control arm and 32% in the program arm. A reviewer suggests subtracting a flat 20% from both arms to remove the Hawthorne effect. Which response best reflects systematic review evidence?',
+   choices: [
+     'Apply the deduction because plaque-trial reviews verify its typical size',
+     'Use blinded examiners so participants stop noticing ongoing observation',
+     'Apply the deduction only to controls using their usual brushing',
+     'Omit any deduction because its true magnitude remains uncertain'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: "A 2014 systematic review confirmed that awareness of being studied can change investigated behaviors, including oral plaque outcomes, yet reviewers found weak certainty regarding its triggers, pathways, or typical size. Subtracting an arbitrary 20% assumes a precision that the evidence does not support. The tempting wrong answer relies on blinded examiners, which prevent observer bias rather than changing participants' own awareness of being monitored.",
+   why: [
+     'The 2014 systematic review found no dependable standard magnitude for the Hawthorne effect across studies, so a preset 20% deduction is unsupported.',
+     'Blinding examiners limits observer bias during scoring, but participants still know they are enrolled and monitored, so behavior change can persist.',
+     'Research participation can affect anyone who knows they are being studied, not solely the control group, so singling out controls lacks support.',
+     'Correct. Although Hawthorne effects do occur, review evidence shows their conditions, mechanisms, and magnitudes are uncertain, ruling out any fixed subtraction.'
+   ],
+   cue: 'Hawthorne effect is real, but its size is unpredictable; never plug in a fixed percent.',
+   refs: [
+     'BIA-11',
+     'BIA-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 2,
+   diff: 2,
+   concept: 'hawthorne-effect',
+   sec: 'pubh-bias',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0188',
+   lec: 'pubh',
+   type: 'mcq',
+   fmt: 'except',
+   stem: 'A county reviews data from a community oral cancer screening program. Each of the following represents a screening bias or limitation rather than reliable proof of saving lives EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Fewer oral cancer deaths in a screened randomized-trial arm',
+     'Longer survival from diagnosis without any change in death age',
+     'More slow-growing tumors found before any clinical symptoms appear',
+     'Detection of silent cancers never causing harm during life'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Lead-time bias, length bias, and overdiagnosis all make screening metrics look better without proving lives are saved. The only reliable evidence that cancer screening reduces mortality is a randomized trial showing fewer cancer deaths in the screened group compared with usual care. The tempting option to misclassify is longer survival from diagnosis, which sounds like benefit but reflects lead-time bias when age at death stays the same.',
+   why: [
+     'Correct. This is the exception: a randomized trial showing fewer disease-specific deaths in the screened arm is the reliable test of screening benefit.',
+     'Earlier diagnosis without shifting the time of death lengthens measured survival via lead-time bias rather than changing the disease course.',
+     'Preferentially catching slower-growing, less aggressive cancers that remain asymptomatic longer produces length bias, inflating apparent survival.',
+     'Identifying slow-growing cancers that would never cause harm or require treatment during life is overdiagnosis, the extreme form of length bias.'
+   ],
+   cue: 'Survival time lies (lead time, length, overdiagnosis); randomized-trial deaths tell the truth.',
+   refs: [
+     'BIA-12'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 2,
+   diff: 2,
+   concept: 'lead-time-bias',
+   sec: 'pubh-bias',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0189',
+   lec: 'pubh',
+   type: 'mcq',
+   fmt: 'least',
+   stem: "Observational studies link daily use of an antiplaque mouthrinse with lower periodontitis rates. When applying Bradford Hill's nine viewpoints to judge whether this association is causal, which observation provides the LEAST compelling support?",
+   choices: [
+     'Lower periodontitis appears only after regular mouthrinse use begins',
+     'The association involves only periodontitis, not other oral diseases',
+     'Higher daily rinse frequency matches greater reductions in periodontitis',
+     'Independent cohorts in varied populations report similar periodontitis reductions'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Bradford Hill proposed nine viewpoints rather than a rigid checklist, and specificity—claiming one exposure relates only to one outcome—is widely regarded as weak or irrelevant in epidemiology, making it the least compelling observation here. Temporality is the only viewpoint universally agreed to be essential, and both dose-response and consistency strengthen causal judgment. The tempting wrong answer is biological gradient, which students sometimes distrust when nonlinear, yet it still supports causation.',
+   why: [
+     'Temporality (exposure precedes outcome) is the sole Bradford Hill viewpoint universally agreed to be essential for causal inference.',
+     'Correct. This describes specificity, which is widely considered weak or irrelevant epidemiologically when judging whether an association is causal.',
+     'This reflects biological gradient (dose-response); while it need not be strictly linear, its presence supports a causal interpretation.',
+     'This illustrates consistency across independent studies and populations, a classic Bradford Hill viewpoint supporting causation.'
+   ],
+   cue: "Hill's strongest anchor = temporality (must come first). Weakest viewpoint = specificity.",
+   refs: [
+     'BIA-19',
+     'BIA-20'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 2,
+   diff: 2,
+   concept: 'causation-criteria',
+   sec: 'pubh-bias',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0190',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: 'A clinical trial compares a four-level gingivitis severity score (0 = normal, 1 = mild, 2 = moderate, 3 = severe inflammation) between two independent groups of adults receiving different rinses. Which measurement scale and hypothesis test are most appropriate?',
+   choices: [
+     'Interval scale; independent t-test',
+     'Ordinal scale; Mann-Whitney U test',
+     'Nominal scale; Pearson chi-square test',
+     'Ratio scale; Wilcoxon signed-rank test'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'A gingivitis severity rating has a clear order from normal to severe but no equal numerical distance between adjacent grades, making it an ordinal scale. Because ordinal data do not meet parametric assumptions of continuous normal distributions, comparing two independent groups calls for the Mann-Whitney U test rather than an independent t-test. The tempting wrong answer treats the 0-to-3 numerals as an interval scale and applies a parametric t-test.',
+   why: [
+     'Severity grades do not have equally spaced numerical intervals, so the scale is not interval, and t-tests require continuous, roughly normal data.',
+     'Correct. Ordered categories lacking equal numerical gaps define an ordinal scale, and Mann-Whitney U is the nonparametric test for two independent groups.',
+     'Nominal scales have no inherent order; treating ordered severity grades purely as unordered categories discards their ranking.',
+     'A severity score lacks equal units and a true numerical zero (not ratio), and Wilcoxon signed-rank is for paired rather than independent groups.'
+   ],
+   cue: 'Severity ratings = ordinal (ordered, unequal gaps). Two independent ordinal groups = Mann-Whitney U.',
+   refs: [
+     'STA-1',
+     'STA-14',
+     'STA-15'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 2,
+   diff: 2,
+   concept: 'data-scales',
+   sec: 'pubh-stats',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0191',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: 'In a clinic survey of 300 adults aged 45 to 60, the number of remaining natural teeth has a mean of 19.4 and a median of 26. Which distribution shape and summary pair best describe these data?',
+   choices: [
+     'Skewed to the left; median and interquartile range',
+     'Skewed to the left; mean and standard deviation',
+     'Skewed to the right; median and interquartile range',
+     'Skewed to the right; mean and standard deviation'
+   ],
+   answer: 0,
+   fixed: true,
+   ex: 'The mean (19.4) sits well below the median (26), showing that a smaller group with very few remaining teeth pulls the arithmetic mean downward into a long left tail—a left-skewed distribution. For skewed data, the median describes central location and the interquartile range describes spread better than the mean and standard deviation. The tempting wrong answer gets the left skew right but pairs it with mean and standard deviation, which outliers distort.',
+   why: [
+     'Correct. A mean lower than the median indicates left skew, and skewed distributions are summarized with median and interquartile range.',
+     'The direction of skew is correct here, yet extreme low values pull both the mean and standard deviation, making them poor summaries of skewed data.',
+     'A right skew would place the mean above the median, whereas 19.4 is well below 26.',
+     'This gets both parts wrong: mean below median signals left skew, and skewed data call for median and interquartile range rather than mean and SD.'
+   ],
+   cue: 'Mean chases the tail: mean < median = left skew. Pair skewed data with median and IQR.',
+   refs: [
+     'STA-2',
+     'STA-3',
+     'STA-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 2,
+   diff: 2,
+   concept: 'skewed-central-tendency',
+   sec: 'pubh-stats',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0192',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: 'A pilot trial of 24 patients compares crown debonding rates for a new resin cement versus a standard cement and finds a difference of 8 percentage points (95% CI -5 to 21; P = 0.24; alpha = 0.05). The authors conclude that both cements perform identically. Which critique is best?',
+   choices: [
+     'Authors committed a type I error by failing to reject H0',
+     'The trial shows a 76% chance that the new cement works',
+     "Contrasting P = 0.24 with larger trials' P values proves equivalence",
+     'The small sample risks a type II error, missing real differences'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'A nonsignificant P value (0.24 > 0.05) and a wide 95% CI crossing 0 (-5 to 21 percentage points) do not show that two cements perform identically; they show the observed data could arise by chance and remain compatible with a meaningful difference. With only 24 patients, low statistical power creates a serious risk of type II error—failing to reject a false null. The tempting wrong answer labels this a type I error, which instead occurs when a true null is rejected.',
+   why: [
+     'A type I error (alpha, false positive) means rejecting a null hypothesis that is actually true; failing to reject a false null is a type II error.',
+     'Because P values presuppose a true null hypothesis, 1 minus P never represents the chance that the new cement outperforms standard care.',
+     'Comparing P values across trials of different sample sizes is inappropriate, and nonsignificant results never establish equivalence.',
+     'Correct. With only 24 participants and a wide CI crossing 0, nonsignificance cannot prove no effect and risks a false-negative type II error.'
+   ],
+   cue: 'P > 0.05 is not proof of equal effect; small trials risk missing real differences (type II error).',
+   refs: [
+     'STA-10',
+     'STA-11',
+     'STA-12',
+     'STA-7',
+     'STA-8'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 3,
+   diff: 3,
+   concept: 'p-value-meaning',
+   sec: 'pubh-stats',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0193',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: 'In 80 adults attending a clinic tobacco-cessation program, investigators record whether each participant currently uses cigarettes (yes or no) at baseline and again 6 months later. Which statistical test best evaluates the change in smoking proportion?',
+   choices: [
+     "Fisher's exact test",
+     'Paired-samples t-test',
+     'McNemar test',
+     'Pearson chi-square test'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'The same 80 adults are evaluated twice, so the observations are paired, and the outcome is a binary proportion (current smoker yes or no) rather than a continuous measurement. The test designed to compare proportions between two paired groups is the McNemar test. Pearson chi-square is the tempting distractor because it fits categorical counts in a sample of this size, yet it assumes two independent groups rather than repeated measurements on the same people.',
+   why: [
+     "Fisher's exact test compares proportions between independent groups (and is used for small samples), whereas these 80 participants are measured twice as paired data.",
+     'Although it handles paired observations, a paired-samples t-test compares means of a continuous, approximately normally distributed variable rather than binary proportions.',
+     'Correct. McNemar test compares paired binary outcomes from the same 80 adults assessed before and after the program.',
+     'Pearson chi-square test compares proportions between two or more independent groups; applying it here ignores the pairing of baseline and 6-month responses within the same participants.'
+   ],
+   cue: 'Paired + skewed continuous = Wilcoxon signed-rank. Paired + binary proportion = McNemar.',
+   refs: [
+     'STA-14',
+     'STA-15'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 3,
+   diff: 2,
+   concept: 'choosing-a-test',
+   sec: 'pubh-stats',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0194',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: "Under the Dental Quality Alliance (DQA) 2026 specifications for Sealant Receipt on Permanent First Molars, which enrolled child turning 10 during the reporting year is excluded from the measure's denominator?",
+   choices: [
+     'Child with sealants on teeth 3 and 14 and two unsealed first molars',
+     'Child with tooth 19 extracted and three unsealed first molars',
+     'Child with four sound, unsealed permanent first molars',
+     'Child with restorations on all four permanent first molars'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'The DQA denominator includes children enrolled who turn 10 during the reporting year and excludes only those who have received treatment—such as restorations, extractions, endodontic, or prosthodontic care—on all four permanent first molars. The child with restorations on all four permanent first molars meets that exclusion. The most tempting wrong answer is the child with tooth 19 extracted, because an extraction sounds disqualifying, yet three untreated first molars remain eligible for sealants.',
+   why: [
+     'This child stays in the denominator and counts in the numerator for receiving at least one sealant, though not in the separate all-four-sealed rate.',
+     'Only one permanent first molar has been extracted; because exclusions require treatment on all four permanent first molars, this child remains in the denominator.',
+     'Four sound, unsealed permanent first molars represent children eligible for sealant placement, so this child stays in the denominator.',
+     'Correct. Prior restorative, extraction, endodontic, prosthodontic, or other care involving all four permanent first molars removes the child from the denominator.'
+   ],
+   cue: 'DQA sealant exclusion: all four first molars treated—partial treatment keeps the child in.',
+   refs: [
+     'QA-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC54',
+   fk: 'FK10',
+   cog: 2,
+   diff: 2,
+   concept: 'dental-quality-measures',
+   sec: 'pubh-quality',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0195',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: 'A dental clinic wants to add a short teach-back checklist for home-care instructions across its 12 operatories. Following Plan-Do-Study-Act (PDSA) principles, which testing approach best fits a first cycle?',
+   choices: [
+     'Test it with two providers for 1 week and review results',
+     'Deploy it in all 12 operatories for a full 6-month trial',
+     'Set measurable targets only after permanent clinic adoption',
+     'Adopt it clinic-wide after one staff briefing without data'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'PDSA cycles test a change on a small scale and stay as brief as possible so the team learns quickly whether it works before repeating the cycle or spreading it practice-wide. Testing with two providers for 1 week and reviewing the results fits that design. The most tempting wrong answer is deploying across all 12 operatories for 6 months, which skips small-scale learning and makes fixing flaws slow and costly.',
+   why: [
+     'Correct. A first PDSA cycle should be short and small—just a few clinicians—so the team can evaluate results quickly before deciding to adapt, adopt, abandon, or spread.',
+     "Rolling out to every operatory for 6 months violates PDSA's focus on brief, small-scale trials before spreading a change across the whole practice.",
+     'The Plan step defines the expected measurable result up front so Study can compare actual performance against the goal; waiting until after adoption breaks that loop.',
+     'PDSA requires carrying out the change, observing results, and studying them against the goal before adopting or spreading it clinic-wide.'
+   ],
+   cue: 'First PDSA cycle: keep it small, brief, and measurable—spread only after it works.',
+   refs: [
+     'QI-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC54',
+   fk: 'FK10',
+   cog: 2,
+   diff: 2,
+   concept: 'pdsa-cycle',
+   sec: 'pubh-quality',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0196',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: 'A state dental program finds that preventive care rates differ sharply by race, household income, and rural versus urban residence despite similar clinical need. Redesigning outreach to close those gaps targets which Institute of Medicine aim from Crossing the Quality Chasm (2001)?',
+   choices: [
+     'Effective',
+     'Equitable',
+     'Patient-centered',
+     'Timely'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Equitable care means quality does not vary because of personal characteristics such as race, ethnicity, gender, geographic location, or socioeconomic status. Closing gaps tied to race, income, and rural versus urban residence directly targets equity. The most tempting wrong answer is effective care, which focuses on evidence-based care without underuse or overuse overall rather than eliminating disparities across groups.',
+   why: [
+     'Effective care requires evidence-based services that avoid both underuse and overuse in general, whereas this problem centers on unequal quality across demographic and geographic groups.',
+     'Correct. Equity calls for care whose quality does not vary by personal characteristics such as race, socioeconomic status, or geographic location.',
+     "Patient-centered care honors an individual patient's culture, values, preferences, and needs; it does not specifically define eliminating population-level gaps across groups.",
+     'Timely care reduces waits and harmful delays in receiving services rather than differences tied to race, income, or rural residence.'
+   ],
+   cue: 'Equitable = same quality regardless of race, income, gender, or ZIP code.',
+   refs: [
+     'QA-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC54',
+   fk: 'FK10',
+   cog: 2,
+   diff: 1,
+   concept: 'quality-aims-iom',
+   sec: 'pubh-quality',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0197',
+   lec: 'pubh',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 54 years old',
+     cc: '"My mouth feels dry and a test came back positive." (4 months)',
+     hx: [
+       'Hypertension; seasonal rhinitis',
+       'Amlodipine 5 mg daily; no drug allergies',
+       'Nonsmoker; 6-month recall'
+     ],
+     findings: [
+       'BP 126/78; mild dry buccal mucosa',
+       'Screening test: 96% sensitivity, 68% specificity'
+     ]
+   },
+   stem: 'A colleague concludes the positive result gives a 96% chance of the condition. Which response is most accurate?',
+   choices: [
+     'Sensitivity equals disease probability after a positive screening result',
+     'A highly sensitive test rules disease in when positive',
+     'High sensitivity yields few false positives in screening groups',
+     'Positive predictive value estimates disease chance after a positive test'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Equating 96% sensitivity with a 96% probability of disease after a positive result is confusion of the inverse: sensitivity describes how often truly diseased people test positive, not the chance a positive person has disease. Positive predictive value (PPV) estimates disease probability given a positive result, and with 68% specificity (a 32% false-positive rate) positive results can include many false positives. The most tempting wrong answer is that a highly sensitive test rules disease in when positive, reversing SnNout (high sensitivity, negative rules out).',
+   why: [
+     'This commits confusion of the inverse by reversing the conditional probability; sensitivity measures positive tests among diseased people, not disease among positive results.',
+     'High sensitivity supports ruling a condition out when the result is negative (SnNout); ruling in with a positive result relies on high specificity (SpPin).',
+     'False positives depend on specificity, not sensitivity; at 68% specificity, 32% of disease-free people test positive (1 - specificity).',
+     'Correct. For an individual patient with a positive screening result, PPV is the metric that estimates the probability that disease is truly present.'
+   ],
+   cue: 'Sensitivity ≠ chance you have it. Positive result asks for PPV; SnNout needs a negative.',
+   refs: [
+     'SCR-6',
+     'SCR-7',
+     'SCR-3',
+     'SCR-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC43',
+   fk: 'FK10',
+   cog: 3,
+   diff: 3,
+   concept: 'snnout-sppin',
+   sec: 'pubh-tests',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0198',
+   lec: 'pubh',
+   type: 'mcq',
+   fmt: 'not',
+   stem: "In Nahm's (2022) receiver operating characteristic (ROC) framework, two diagnostic assays for periodontitis each have an area under the curve (AUC) of 0.84. Which statement is NOT supported by that finding?",
+   choices: [
+     'Both assays outperform chance, located at 0.5 on the diagonal',
+     'Both assays share identical sensitivity at a given cutoff',
+     'Both assays fall in the good range of 0.8 to under 0.9',
+     'Both AUCs summarize performance globally across all cutoffs'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: "AUC is a global summary across all possible cutoffs, so it says nothing about sensitivity or specificity at an individual cutoff; two assays with the same AUC can still differ sharply, with one more sensitive and the other more specific. Under Nahm's grading scale, 0.84 falls in the good range (0.8 to under 0.9), and both outperform the 0.5 diagonal. The most tempting wrong pick is the good-range statement if someone forgets whether Nahm sets that lower boundary at 0.8 or 0.85.",
+   why: [
+     'True: a nondiscriminating test sits on the 45-degree diagonal with AUC 0.5, so 0.84 indicates clear discrimination above chance.',
+     'Correct. AUC does not describe sensitivity or specificity at any particular cutoff; two tests with identical AUCs can trade off higher sensitivity for lower specificity.',
+     "True: Nahm's (2022) grading table defines 0.8 ≤ AUC < 0.9 as good discrimination (with ≥ 0.8 generally acceptable).",
+     'True: an ROC curve plots sensitivity against 1 - specificity across every cutoff, and AUC summarizes that overall discriminating power.'
+   ],
+   cue: 'Same AUC = same global score, NOT same sensitivity and specificity at a cutoff.',
+   refs: [
+     'SCR-10',
+     'SCR-9'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC43',
+   fk: 'FK10',
+   cog: 2,
+   diff: 2,
+   concept: 'cutoff-and-roc',
+   sec: 'pubh-tests',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0199',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: "A county considers routine universal screening of all adults at dental checkups using a rapid test for an asymptomatic oral condition. The condition is important, has a detectable early stage, and has accepted treatment, but screening everyone yields very few cases at high total cost relative to overall care spending. Using WHO's Wilson and Jungner screening framework (1968), which change best addresses this shortfall?",
+   choices: [
+     'Target selected high-risk adults instead of everyone',
+     'Treat a positive screening result as the final diagnosis',
+     'Run the universal campaign once rather than continuously',
+     'Offer the test only after advanced symptoms appear'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: "Wilson and Jungner's ninth principle holds that case-finding expenses—diagnosis and treatment included—must stay proportionate to overall medical spending. Shifting from universal testing to selective screening of high-risk groups directly addresses low yield and excessive cost while keeping early detection intact. The most tempting wrong answer is running the campaign once, which might cut short-term expense yet violates the tenth principle that case-finding must be a continuing process.",
+   why: [
+     'Correct. Selective screening focuses rapid testing on high-risk groups, responding to the economic-balance principle when universal screening has very low yield relative to cost.',
+     'Screening sorts apparently well people who probably have disease from those who do not; it is not diagnostic, so positive or suspicious results require referral for diagnosis.',
+     "A single campaign violates Wilson and Jungner's tenth principle, which requires ongoing case-finding instead of a single standalone effort.",
+     "Waiting for advanced symptoms defeats screening's purpose of identifying unrecognized disease in apparently well people during a latent or early symptomatic stage (principle 4)."
+   ],
+   cue: 'Low yield + high cost? Narrow to high-risk (selective screening)—never drop referral or continuity.',
+   refs: [
+     'SCR-13',
+     'SCR-14'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 3,
+   diff: 2,
+   concept: 'screening-criteria',
+   sec: 'pubh-tests',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0200',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: 'In a case-control study of severe enamel erosion, investigators enroll 80 adults with severe erosion (cases) and 100 adults without erosion (controls). Daily intake of acidic drinks is reported by 60 of the 80 cases and 60 of the 100 controls. What is the value of the appropriate measure of association for this study design?',
+   choices: [
+     '1.25',
+     '1.5',
+     '2.0',
+     '3.0'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: 'Because investigators enrolled participants by disease status (cases and controls), risks and risk ratios cannot be computed; the odds ratio (ad/bc) is the measure of choice. With a = 60 exposed cases, b = 60 exposed controls, c = 20 unexposed cases, and d = 40 unexposed controls, OR = (60 × 40) / (60 × 20) = 2,400 / 1,200 = 2.0. The most tempting wrong answer is 1.5, which comes from applying the invalid risk-ratio formula (60/120) / (20/60) to case-control counts.',
+   why: [
+     'This divides the proportion exposed in cases (60/80 = 0.75) by the proportion exposed in controls (60/100 = 0.60), comparing proportions rather than odds.',
+     'This equals both the invalid risk-ratio formula, (60/120) / (20/60), and the exposure odds among controls alone (60/40); risk ratios cannot be calculated in a typical case-control study.',
+     'Correct. Odds ratio is the valid metric for case-control studies: (60 × 40) / (60 × 20) = 2.0, which also equals the exposure odds in cases (3.0) divided by controls (1.5).',
+     'This is only the odds of exposure among the cases (60/20 = 3.0), without dividing by the exposure odds in the control group (60/40 = 1.5).'
+   ],
+   cue: 'Case-control = odds ratio (ad/bc), never risk ratio. Check both odds: (a/c) ÷ (b/d).',
+   refs: [
+     'DSN-4',
+     'MEA-12',
+     'DSN-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 3,
+   diff: 3,
+   concept: 'measure-for-design',
+   sec: 'pubh-measures',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0201',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: "A county records an oral cancer mortality rate of 2 per 100,000 among residents under 65 years (90% of its population) and 20 per 100,000 among residents 65 years or older (10% of its population). Using a standard population that is 80% under 65 years and 20% aged 65 years or older, what is the county's age-adjusted mortality rate per 100,000?",
+   choices: [
+     '3.8',
+     '5.6',
+     '11.0',
+     '16.4'
+   ],
+   answer: 1,
+   fixed: true,
+   ex: "Standardization weights each age-specific county rate using the standard population's age distribution, removing the county's own age structure. Applying the standard weights gives (0.80 × 2) + (0.20 × 20) = 1.6 + 4.0 = 5.6 per 100,000. The most tempting wrong answer is 3.8, which weights by the county's own 90%/10% distribution and produces the crude rate instead of the standardized rate.",
+   why: [
+     "Using the county's own weights—(0.90 × 2) + (0.10 × 20) = 3.8—calculates the crude mortality rate, not an age-adjusted rate.",
+     'Correct. Weighting each age-specific rate by the standard population shares gives (0.80 × 2) + (0.20 × 20) = 1.6 + 4.0 = 5.6 per 100,000.',
+     "Averaging the two rates equally—(2 + 20) / 2 = 11.0—ignores the standard population's age weights.",
+     'This swaps the standard population weights—(0.20 × 2) + (0.80 × 20) = 16.4—applying the older share to the younger group and vice versa.'
+   ],
+   cue: "Age-adjusted = county's age-specific rates × standard population's weights (not the county's).",
+   refs: [
+     'MEA-9',
+     'MEA-8'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC41',
+   fk: 'FK10',
+   cog: 2,
+   diff: 2,
+   concept: 'age-adjustment',
+   sec: 'pubh-measures',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0202',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: "Using NHANES data (2017–March 2020) from the CDC's 2024 surveillance report, which statement accurately describes untreated tooth decay?",
+   choices: [
+     'Untreated decay in primary teeth is higher at ages 2-5 than ages 6-8',
+     'Untreated decay in permanent teeth is higher at ages 12-15 than ages 16-19',
+     'Untreated decay is present in roughly half of 6- to 9-year-olds',
+     'Untreated decay in permanent teeth is lower at ages 65+ than ages 20-34'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'For 2017–March 2020, permanent-tooth untreated cavities affected roughly 22% of 20- to 34-year-olds versus nearly 13% of dentate adults 65 and older, so prevalence was lower in the 65+ group. The most tempting wrong answer is the 6-9 age-group claim, because about 50% of children aged 6-9 did have caries experience (treated or untreated combined), whereas untreated decay alone affected nearly 17%. Edentulism—not untreated decay—rose steadily across older age bands, reaching 19.7% at 75 years or older.',
+   why: [
+     'Reversed: in primary teeth, untreated decay was more common in 6- to 8-year-olds (18%) than in 2- to 5-year-olds (11%).',
+     'Reversed: among adolescents, untreated decay in permanent teeth was higher at ages 16-19 years (12.1%) than at ages 12-15 years (8.6%).',
+     'This confuses caries experience with untreated decay: about half of children aged 6-9 had caries experience (decayed, filled, or missing), while untreated decay was nearly 17%.',
+     'Correct. Untreated decay in permanent teeth was nearly 13% at ages 65 years or older compared with about 22% at ages 20-34 years.'
+   ],
+   cue: 'NHANES 2017–2020: edentulism keeps climbing past 65, but untreated decay is lower at 65+ than 20-34 (13% vs ~22%).',
+   refs: [
+     'OEP-6',
+     'OEP-5',
+     'OEP-3',
+     'OEP-2',
+     'OEP-1',
+     'OEP-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC40',
+   fk: 'FK10',
+   cog: 2,
+   diff: 2,
+   concept: 'untreated-decay-disparities',
+   sec: 'pubh-oral-epi',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0203',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: "An epidemiologist notes that Healthy People 2030 Objective OH-05 (NHANES 2013–2016 baseline: 9.1%) is lower than the 65–74 age-group edentulism rate in CDC's 2024 surveillance report (NHANES, 2017–March 2020) and concludes tooth loss jumped sharply. Which flaw invalidates that conclusion?",
+   choices: [
+     'OH-05 tracks adults aged 45 and older, not 65–74',
+     'OH-05 measures untreated root decay, not tooth loss',
+     'OH-05 counts only adults aged 75 years and older',
+     'OH-05 reports mean teeth lost, not full edentulism'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Healthy People 2030 Objective OH-05 combines all adults aged 45 years and older, whereas the CDC 2024 report breaks edentulism into narrower bands. Because younger middle-aged adults have far less edentulism (5.9% at 50–64 and 1.2% at 35–49 in NHANES 2017–March 2020), pooling from age 45 pulls OH-05 below the 65–74 rate of 11.4%. The tempting wrong choice is untreated root decay, which confuses OH-05 with Objective OH-04.',
+   why: [
+     'Correct. OH-05 pools adults 45 and older, mixing lower-prevalence middle-aged groups with older adults, so it cannot be compared directly to the 65–74 band.',
+     'This confuses OH-05 with OH-04, which tracks untreated root surface decay in adults aged 75 and older (baseline 21.4% in 2015–2016).',
+     'This also mixes up OH-05 with OH-04; OH-05 starts at age 45 rather than age 75, which lowers rather than raises the reported percentage.',
+     'OH-05 reports the percentage who lost all natural teeth, not a tooth count; mean permanent teeth remaining is a separate measure in the CDC report.'
+   ],
+   cue: 'Compare like age bands: HP2030 OH-05 = 45+, whereas CDC 2024 splits 35–49, 50–64, 65–74, 75+.',
+   refs: [
+     'OEP-7',
+     'OEP-17'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC40',
+   fk: 'FK10',
+   cog: 2,
+   diff: 2,
+   concept: 'edentulism-by-age',
+   sec: 'pubh-oral-epi',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0204',
+   lec: 'pubh',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 52 years old',
+     cc: '"A back tooth feels loose when chewing." (3 months)',
+     hx: [
+       'Hypertension; lisinopril 10 mg daily',
+       'Former smoker',
+       'Penicillin: rash'
+     ],
+     findings: [
+       'BP 124/78 mm Hg',
+       'UR: 2; UA: 1; UL: 3 (4.5 mm)',
+       'LL: X (tooth 19 only); LA: 2',
+       'LR: 3* (5 mm, tooth 30 furcation)'
+     ]
+   },
+   stem: 'Using PSR codes and the Indian Health Service (IHS) standard, which next step is indicated?',
+   choices: [
+     'Defer a full exam because no sextant reached code 4',
+     'Rescore the lower left sextant as code 0 first',
+     'Ignore the asterisk because mobility is not scored',
+     'Complete a comprehensive periodontal examination'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Under the IHS standard, a full periodontal examination is recommended when at least two sextants score code 3 or at least one sextant scores code 4. Here both the upper left (4.5 mm) and lower right (5 mm) sextants score code 3, so a comprehensive exam is warranted even without a code 4. The tempting wrong answer is waiting for a code 4, which overlooks the two-sextants-of-3 trigger.',
+   why: [
+     'Waiting for a code 4 misses half of the IHS threshold: two or more sextants with code 3 also warrant a full periodontal exam.',
+     'A sextant with fewer than two teeth (only tooth 19 remains) is properly coded X, not 0; code 0 means healthy sites with no pocket over 3.5 mm.',
+     'Unlike the basic CPI codes alone, PSR adds an asterisk specifically to flag findings such as tooth mobility and furcation involvement.',
+     'Correct. Two sextants scored code 3 (UL and LR), meeting the IHS threshold for a comprehensive periodontal examination.'
+   ],
+   cue: 'CPI/PSR full exam trigger (IHS): 2 sextants of 3 OR 1 sextant of 4; X = <2 teeth; * = furcation/mobility.',
+   refs: [
+     'IDX-8',
+     'IDX-9'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC53',
+   fk: 'FK10',
+   cog: 3,
+   diff: 2,
+   concept: 'cpi-psr-codes',
+   sec: 'pubh-indices',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0205',
+   lec: 'pubh',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 58 years old',
+     cc: '"I want to know if my brushing is improving." (6 weeks)',
+     hx: [
+       'Treated mild periodontitis',
+       'Type 2 diabetes; metformin 500 mg twice daily',
+       'No known drug allergies'
+     ],
+     findings: [
+       'BP 122/76 mm Hg',
+       '22 permanent teeth present',
+       '33 tooth surfaces show plaque'
+     ]
+   },
+   stem: "Rounded to the nearest tenth, what is the O'Leary Plaque Control Record score at this recall visit?",
+   choices: [
+     '25.0%',
+     '29.5%',
+     '37.5%',
+     '75.0%'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: "The O'Leary Plaque Control Record is dichotomous and scores four surfaces (mesial, distal, facial, and lingual) on every tooth present. With 22 teeth present, 22 × 4 = 88 surfaces are examined, giving 33 ÷ 88 × 100 = 37.5%. The tempting wrong answer is 29.5%, which comes from dividing by a full 28-tooth arch (112 surfaces) instead of only the teeth actually present.",
+   why: [
+     "25.0% results from using 6 sites per tooth (33 ÷ 132 = 25.0%), mixing up periodontal probing sites with O'Leary's 4 scored surfaces.",
+     '29.5% comes from dividing 33 by 112 surfaces (28 × 4), ignoring that only 22 teeth are present in the mouth.',
+     'Correct. With 22 teeth × 4 surfaces = 88 surfaces examined, 33 ÷ 88 × 100 = 37.5%.',
+     '75.0% uses only 2 surfaces per tooth (33 ÷ 44 = 75.0%), omitting the two interproximal surfaces from the denominator.'
+   ],
+   cue: "O'Leary PCR: 4 surfaces (M, D, F, L) × teeth actually present; plaque surfaces ÷ total × 100.",
+   refs: [
+     'IDX-13'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC53',
+   fk: 'FK10',
+   cog: 2,
+   diff: 2,
+   concept: 'plaque-and-gingival-indices',
+   sec: 'pubh-indices',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0206',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: "Routine testing finds naturally occurring fluoride at 2.6 mg/L in a town's public drinking water. Under EPA rules in effect as of August 2026, alongside PHS (2015) and CDC guidance, which action is legally required?",
+   choices: [
+     "Enforce treatment because 2.6 mg/L exceeds EPA's MCL",
+     "Notify customers of children's dental fluorosis risk",
+     'Adjust water to 0.7 mg/L under a federal water mandate',
+     'Defer all steps until EPA finishes its 2026 assessment'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: "A concentration of 2.6 mg/L exceeds EPA's secondary maximum contaminant level (SMCL) of 2.0 mg/L, which is non-enforceable as a treatment limit yet requires water systems to notify customers about the risk of dental fluorosis in children. It remains below EPA's enforceable MCL of 4.0 mg/L, which protects against crippling skeletal fluorosis. The tempting wrong answer is enforcing treatment for an MCL breach, which confuses the 2.0 mg/L SMCL with the 4.0 mg/L MCL.",
+   why: [
+     "EPA's enforceable MCL is 4.0 mg/L (set in 1986, unchanged as of August 2026); 2.6 mg/L is below it, so MCL enforcement is not triggered.",
+     "Correct. Exceeding EPA's 2.0 mg/L SMCL requires alerting customers about children's risk for dental fluorosis.",
+     'The PHS 2015 optimal level of 0.7 mg/L is a non-enforceable recommendation; CDC does not mandate fluoridation and no federal law requires adjusting to it.',
+     "EPA's January 2026 assessment plan draws no conclusions about harm, and the August 2026 step is a protocol; existing rules stay in force."
+   ],
+   cue: '2.6 mg/L sits between SMCL (2.0: must notify) and MCL (4.0: enforceable); 0.7 PHS = advice, not law.',
+   refs: [
+     'FLU-1',
+     'FLU-3',
+     'FLU-15'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC53',
+   fk: 'FK7',
+   cog: 3,
+   diff: 3,
+   concept: 'fluoridation-levels',
+   sec: 'pubh-fluoride',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0207',
+   lec: 'pubh',
+   type: 'mcq',
+   fmt: 'except',
+   stem: "A state dental director briefs lawmakers on school-based sealant programs using CDC's 2016 Vital Signs report (NHANES 2011–2014 data). Each of the following claims fits that report EXCEPT one. Which is the EXCEPTION?",
+   choices: [
+     'Sealants prevent over 80% of permanent molar cavities after 2 years',
+     'Programs save $11.70 for each sealed tooth in 4 years',
+     'About 60% of low-income children aged 6–11 had no sealants',
+     'Low-income children aged 6–11 were 50% less likely to have sealants'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: "In NHANES 2011–2014, low-income children aged 6–11 (38.7%) were 20% less likely—not 50% less likely—than higher-income peers (47.8%) to have dental sealants. That tempting 50% figure mirrors the separate finding that low-income children are twice as likely to have untreated tooth decay. The other three statements accurately cite CDC's 2016 Vital Signs effectiveness, 4-year savings, and unmet-need figures.",
+   why: [
+     'True: CDC reports that two years after placement, sealants prevent more than 80% of cavities in permanent molars.',
+     'True: school-based sealant programs turn cost-saving at 2 years, yielding $11.70 in savings for each sealed tooth across 4 years.',
+     'True: roughly 60% of low-income children aged 6–11 (about 6.5 million) lacked sealants in NHANES 2011–2014.',
+     'Correct. This is the exception: low-income children were 20% less likely (38.7% vs 47.8%), not 50% less likely, to have sealants.'
+   ],
+   cue: 'CDC sealants (NHANES 2011–14): >80% at 2 yr, $11.70 saved at 4 yr, ~60% unsealed, 20% less likely (2× decay).',
+   refs: [
+     'CPG-2',
+     'CPG-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC54',
+   fk: 'FK9',
+   cog: 2,
+   diff: 2,
+   concept: 'school-sealant-programs',
+   sec: 'pubh-fluoride',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0208',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: "At a city council hearing on water fluoridation, one speaker cites CDC's ~25% cavity-reduction estimate while another cites the Cochrane 2024 review showing smaller, low-certainty post-1975 effects in primary teeth. How should the council interpret both summaries?",
+   choices: [
+     'They draw on different evidence; toothpaste may narrow gains',
+     "Cochrane's randomized trials refute CDC's observational data",
+     "CDC counts only children's teeth; Cochrane tracks only adults",
+     'Cochrane proved fluoridation yields zero benefit after 1975'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: "CDC's ~25% estimate and Cochrane's 2024 update come from different evidence sets rather than one directly refuting the other. Cochrane noted that benefits after 1975 may be smaller than before fluoride toothpaste became widespread, and processed foods and drinks can also diffuse fluoride across town lines (the halo effect). The tempting wrong answer claims Cochrane used randomized trials, but all 157 included studies were non-randomized.",
+   why: [
+     'Correct. The two summaries rely on different bodies of evidence, and Cochrane notes smaller post-1975 gains may reflect widespread fluoride toothpaste use.',
+     "Every one of the 157 studies in Cochrane's 2024 review used a non-randomized design, so it cannot be contrasted as randomized trials overturning CDC.",
+     "CDC's ~25% estimate covers both children and adults, while Cochrane's post-1975 findings focused on children's primary and permanent teeth.",
+     "Cochrane's primary-tooth estimate (about a quarter of a dmft) included both benefit and no benefit, and permanent-tooth findings were very uncertain—not proof of zero effect."
+   ],
+   cue: 'CDC (~25%) vs Cochrane 2024 (all 157 non-randomized): different evidence sets; post-1975 toothpaste narrows gains.',
+   refs: [
+     'FLU-6',
+     'FLU-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC53',
+   fk: 'FK9',
+   cog: 3,
+   diff: 3,
+   concept: 'fluoridation-effect-size',
+   sec: 'pubh-fluoride',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   lec: 'pubh',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   checked: null,
+   id: 'b-pubh-0209',
+   pbox: {
+     patient: 'Female, 10 years old',
+     cc: '"My new state plan covers my kids, right?" (routine recall)',
+     hx: [
+       'Enrolled in a separate CHIP plan (not Medicaid-expansion CHIP)',
+       'Mild seasonal allergies; no medications',
+       'Parent works part time; household above Medicaid threshold'
+     ],
+     findings: [
+       'Mixed dentition; no cavitated caries',
+       'Two newly erupted permanent first molars need sealants'
+     ]
+   },
+   stem: 'Under federal law, what dental coverage must her state provide in this separate CHIP program?',
+   choices: [
+     'Required dental services or a benchmark plan',
+     'Mandatory EPSDT benefits as in Medicaid only',
+     'Emergency extractions and pain control only',
+     'Optional benefits with no federal minimum'
+   ],
+   answer: 0,
+   ex: 'Under CHIPRA, every CHIP plan must include dental coverage. States operating a Medicaid-expansion CHIP must provide the full EPSDT benefit, whereas a separate CHIP must cover preventive, restorative, and emergency dental services either directly or through a benchmark dental package equal to the most popular federal employee dependent plan, state employee dependent plan, or commercial dental plan in the state. The most tempting wrong answer is mandatory EPSDT benefits, which applies to Medicaid enrollees under 21 and Medicaid-expansion CHIP rather than a separate CHIP.',
+   why: [
+     'Correct. A separate CHIP must cover preventive, restorative, and emergency dental care directly or through an approved benchmark package.',
+     'Full EPSDT benefits are required for Medicaid enrollees under 21 and Medicaid-expansion CHIP, not for a separate CHIP.',
+     'Federal law requires preventive, restorative, and emergency services in CHIP, not emergency-only care.',
+     "No federal minimum describes optional adult Medicaid dental benefits, not children's CHIP coverage."
+   ],
+   cue: 'Medicaid-expansion CHIP = EPSDT; separate CHIP = preventive/restorative/emergency or benchmark plan.',
+   refs: [
+     'FIN-4',
+     'FIN-1',
+     'FIN-3'
+   ],
+   cc: 'CC40',
+   fk: 'FK9',
+   cog: 2,
+   diff: 2,
+   concept: 'epsdt-child-dental',
+   sec: 'pubh-access'
+ },
+ {
+   id: 'b-pubh-0210',
+   lec: 'pubh',
+   type: 'mcq',
+   stem: "Under HRSA criteria, a rational rural service area has 20,000 residents and 3 full-time-equivalent (FTE) dentists. Only 14% of households live below the poverty level, 65% of residents lack fluoridated water, and contiguous dentists are 55 minutes away. Using HRSA's shortage formula, how many FTE dentists is the area short?",
+   choices: [
+     '1.0 FTE',
+     '2.0 FTE',
+     '4.0 FTE',
+     '5.0 FTE'
+   ],
+   answer: 1,
+   fixed: true,
+   ex: 'Although poverty (14%) does not exceed the 20% threshold, the majority of residents (65%) lack a fluoridated water supply, qualifying the area as having unusually high needs. That lowers the HRSA geographic ratio threshold from 5,000:1 to 4,000:1, and contiguous dentists exceed 40 minutes away (55 minutes), so shortage = 20,000 ÷ 4,000 − 3 = 2.0 FTE. The tempting wrong answer is 1.0 FTE from missing the non-fluoridated trigger and dividing by 5,000.',
+   why: [
+     '1.0 FTE comes from applying the standard 5,000:1 threshold (20,000 ÷ 5,000 − 3), overlooking that lacking fluoridated water for a majority triggers high-need status.',
+     'Correct. Because most residents lack fluoridated water (unusually high needs), the 4,000:1 threshold applies: 20,000 ÷ 4,000 − 3 = 2.0 FTE.',
+     '4.0 FTE uses the 5,000:1 ratio (20,000 ÷ 5,000) and forgets both high-need status and subtracting the 3 existing FTE dentists.',
+     '5.0 FTE computes the total FTE required at 4,000:1 (20,000 ÷ 4,000) but forgets to subtract the 3 FTE dentists already practicing there.'
+   ],
+   cue: 'HPSA high need = >20% poverty OR majority unfluoridated → use 4,000:1; always subtract existing FTE.',
+   refs: [
+     'ACD-2',
+     'ACD-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC54',
+   fk: 'FK9',
+   cog: 2,
+   diff: 3,
+   concept: 'dental-hpsa',
+   sec: 'pubh-access',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-pubh-0211',
+   lec: 'pubh',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 41 years old',
+     cc: '"I chipped my upper front tooth biting an almond." (2 days)',
+     hx: [
+       'PPO plan: $50 unmet annual deductible',
+       '80% plan coinsurance; $1,000 annual maximum ($800 used)',
+       'Seasonal allergies; cetirizine daily',
+       'No known drug allergies'
+     ],
+     findings: [
+       'BP 118/76 mm Hg',
+       'Incisal enamel-dentin fracture on tooth 8',
+       'Contracted allowed fee: $450'
+     ]
+   },
+   stem: "Under the ADA's description of dental plan cost sharing, how much will the patient pay out of pocket for today's repair?",
+   choices: [
+     '$130',
+     '$200',
+     '$250',
+     '$320'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: "After the $50 unmet deductible, $400 remains, so 80% coinsurance would make the plan pay $320 (leaving the patient $130). However, dental plans' annual maximums cap what the plan pays: with $800 of $1,000 already used, only $200 remains for the plan to pay, so the patient owes $450 − $200 = $250. The tempting wrong answer is $130, which forgets to apply the annual maximum cap.",
+   why: [
+     "$130 ($50 deductible plus 20% of $400 = $80) ignores that only $200 remains under the plan's $1,000 annual maximum.",
+     "$200 is the remaining amount the plan can pay ($1,000 − $800), not the patient's out-of-pocket share.",
+     'Correct. With the plan capped at $200 remaining, the patient pays $450 − $200 = $250 ($50 deductible, $80 coinsurance, and $120 above the cap).',
+     '$320 is what the plan would have paid at 80% × ($450 − $50) if no annual maximum had been reached.'
+   ],
+   cue: 'Plan pays min(pct × (allowed − deductible), remaining annual max); patient pays allowed − plan pays.',
+   refs: [
+     'FIN-9',
+     'FIN-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC40',
+   fk: 'FK9',
+   cog: 2,
+   diff: 2,
+   concept: 'dental-plan-types',
+   sec: 'pubh-access',
+   added: '2026-12-27',
+   checked: null
+ },
 ];
 
 const cases = [

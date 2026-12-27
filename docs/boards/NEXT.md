@@ -230,7 +230,7 @@ blueprint's `plan.notes` still hold its limits; five items lean on a fact beyond
 EXTRA-REF lines: 0104 SM-2, 0117 OS-1, 0125 IM-3, 0130 IM-2 and OS-4, 0132 IM-1): add them to the rows or leave them. The
 readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
 
-**Pubh is complete at 72** (T-21 part B, 2026-12-12: every blueprint item checked, nothing dropped). If it grows:
+**Pubh is complete at 72** (T-21 part B, 2026-12-12: every blueprint item checked, nothing dropped). Second questions drafted (2026-12-27): 39 new standalones (`b-pubh-0173` to `b-pubh-0211`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pubh-second-r1/`). Next free ID is `b-pubh-0212`. If it grows:
 - The blueprint's `plan.notes` still hold the limits (partial records, `stem_names`, the 2025-26 fluoridation and Medicare
   facts, CDC's 25% against Cochrane 2024). The lint doesn't recompute calculations: a drafter and a checker each work every
   number.
