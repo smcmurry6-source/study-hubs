@@ -26,14 +26,14 @@
    "hello": "I’ve alphabetized the shelves already. Then by color. Then back.",
    "lines": [
     "Every bottle faces front. It’s not a rule. It’s a feeling.",
-    "I put a gel in Timmy’s bag. Left pocket. He always looks in the right one.",
+    "I put a gel in your bag. Left pocket. You always look in the right one.",
     "Please don’t shake that one. Or do, but tell me first.",
     "I label things. Then I label the label maker.",
     "If a pill has a story, I want to hear it before anyone swallows it.",
     ["Cold hands? Warm them on the kettle, not on my scale.", "winter"],
     ["Pollen everywhere. I dusted the shelves twice and sneezed three times.", "spring"],
     ["The shelf by the window gets the sun now, so I moved eleven bottles. Good morning.", "summer morning"],
-    ["Timmy came back up with the bag half full. That’s the sign of a good night.", "won"],
+    ["You came back up with the bag half full. That’s the sign of a good night.", "won"],
     ["I’ve packed tonight’s bag myself. Same bag. Tidier.", "lost"],
     ["Nell’s tackle box is better organized than my first pharmacy.", "in:nell"],
     ["One of the patients left a note. I’ve filed it under Good.", "gifts"]
@@ -45,7 +45,7 @@
     "I can tell you what’s down there before you go. You still have to go.",
     "Shadows are only light being polite about something.",
     "Hold still is my favorite thing to say. Nobody at home listens to it.",
-    "I drew Timmy a map. I drew the germs smiling. Some of them do.",
+    "I drew you a map. I drew the germs smiling. Some of them do.",
     "The best picture is the one you don’t have to take twice.",
     ["Fog out there. I feel right at home.", "fog"],
     ["Dark by five. Good. Better contrast.", "winter evening"],
@@ -70,7 +70,7 @@
     ["I raked the path. The trees took it personally.", "fall"],
     ["It rained on the garden. I feel slightly unemployed.", "rain room:garden"],
     ["Flowers came up down there last night. I’d love to see what soil that is.", "bloom"],
-    ["Timmy’s scarf is drying by the stove. He hung it up himself. Good sign.", "won"],
+    ["Your scarf is drying by the stove. You hung it up yourself. Good sign.", "won"],
     ["I put your bag by the door, one thing lighter. Whenever you like.", "lost"],
     ["A patient left us a plant or a note, I can’t always tell. I watered it.", "gifts"]
    ]
@@ -79,14 +79,14 @@
    "hello": "Show me where everything goes. Never mind, I’ve moved it.",
    "lines": [
     "Mirror. Explorer. Coffee. In that order, please.",
-    "I hand it over before he asks. He thinks it’s magic. It’s watching.",
+    "I hand it over before you ask. You think it’s magic. It’s watching.",
     "Six on the tray tonight. Five is for people without me.",
-    "There’s a right way to fold a bib. There’s also Timmy’s way.",
+    "There’s a right way to fold a bib. There’s also your way.",
     "I can hear a drawer that isn’t quite shut from two rooms away.",
     ["I warmed the mirror. Nobody likes a cold mirror, least of all this month.", "winter"],
     ["Gloves off, window open. Five minutes. Then back to it.", "summer"],
     ["A leaf on my tray. Sterile it is not.", "fall"],
-    ["He came back grinning. I’ve restocked the tray. You’re welcome.", "won"],
+    ["You came back grinning. I’ve restocked the tray. You’re welcome.", "won"],
     ["I laid the tray out again. Fresh tray, fresh start.", "lost"],
     ["The last one in the chair waved at me on the way out. Both hands.", "cases"],
     ["New furniture? I walked into it at seven this morning. It’s lovely.", "decor"]
@@ -106,7 +106,7 @@
     ["It held, then. The one I gave him. I knew it would.", "won"],
     ["Nothing I make is one try. That’s what the shelf of old ones is for.", "lost"],
     ["Gus has been staring at my furnace for an hour. I think he’s in love.", "in:gus"],
-    ["Won the second time at the same patient. That’s how I do every crown.", "again"]
+    ["Took two tries on that patient, and it held. Same way I do every crown.", "again"]
    ]
   }
  },
@@ -179,7 +179,7 @@
    ["Leaf in the clock tower. One leaf. It took me an afternoon.", "fall"],
    ["You’re walking in time today. Good night’s work does that.", "won"],
    ["When a clock beats me I put it down, have a pickle, and pick it up again.", "lost"],
-   ["Second try at the same patient, and there it went. Same with springs.", "again"],
+   ["Second try on the same patient, and there it went. Same with springs.", "again"],
    ["Wes and I shared a bench for an hour and said nine words. Grand afternoon.", "staff:wes"]
   ],
   "fern": [
@@ -201,7 +201,7 @@
   ],
   "quill": [
    "It ends with the lamp going out. Oh, had you not got to that part?",
-   "I’ve mapped forty caves. Thirty-nine are holes. One is a mystery. One is also a hole.",
+   "I’ve mapped forty caves. Thirty-nine are holes. One is a mystery. That one is also a hole.",
    "You were listening last night? No? Then I was magnificent.",
    "Look at that film. Stalactites! Ah. Molars. Even better.",
    "I’ll tell you how the book ends if you tell me where I left it.",
@@ -243,17 +243,17 @@
    ["There’s a worm by the gate and I named it Mason Two.", "rain"],
    ["It stays light till bedtime. That’s a trick to make bedtime longer.", "summer"],
    ["I jumped in the leaves and there was a shoe in there. Not mine.", "fall"],
-   ["Did Timmy win? I knew it. I did the dance already.", "won"],
+   ["Did you win? I knew it. I did the dance already.", "won"],
    ["{friend} is on our side now! I’m telling EVERYONE.", "made"],
-   ["Timmy can borrow my lucky rock. It’s only a bit sticky.", "lost"],
-   ["There’s a germ in the glass house and it WAVED. We’re best friends now.", "room:terrarium friends"],
-   ["I drew you. That’s you, that’s Timmy, that’s a shark. It’s waiting its turn.", "cases"]
+   ["You can borrow my lucky rock. It’s only a bit sticky.", "lost"],
+   ["There’s a germ in the terrarium and it WAVED. We’re best friends now.", "room:terrarium friends"],
+   ["I drew you. That’s you, that’s me, that’s a shark. It’s waiting its turn.", "cases"]
   ],
   "linwood": [
    "I come in on Sundays. And Tuesdays, to get ready for Sundays.",
    "Is that my old chair? No? Good. It was a terrible chair.",
-   "I was Timmy’s age when I opened. I was Timmy’s height, too, on some nights.",
-   "Mason, is it? It suits the cat. I was very tired when I picked the other one.",
+   "I was your age when I opened. I was your height, too, on some nights.",
+   "Mason, is it? It suits the cat. I was very tired when I picked Floss.",
    "You found the third screw along? Still loose? Good. I’d worry, otherwise.",
    ["The miner with the small boots was Sweet, in a thimble. We only went in for the sugar.", "weeks:1"],
    ["We got out of that gondola to look at the moon, and walked home. We never did go back for it.", "weeks:2"],
@@ -441,7 +441,7 @@
   ["gus", "old:gus3", "I still grind. The guard’s got a groove in it now, and I haven’t. That’s good engineering, that is."],
   ["gus", "wrap:bridgeworks", "“Seat,” it says, on a candy wrapper. I turned it over, in case there was a chair."],
   ["pip", "gus2", "Rosa’s got TWO bowls in her bag. I asked who the other one’s for. She said “soup.”"],
-  ["pip", "did:diver:swap", "You got him back! He’s been in the SEA. That’s two for shark now, and only one for dentist."],
+  ["pip", "did:diver:swap", "You got the diver’s shark back! He’s been in the SEA. That’s two for shark now, and only one for dentist."],
   ["juno", "gus3", "Gus fell asleep on the crossing. Not a sound out of him. I turned the engine down so as not to spoil it."],
   ["dot", "gus3", "Gus is having the seeded loaf again. He used to say it fought back."],
   ["rosa", "did:hopeful4:tip", "I’ve had a time sheet in from a germ. You’ve signed it. It says “hours: all of them.”"],
@@ -470,10 +470,10 @@
   ["quill", "quill1", "My sinus has cleared. I said so on air. Somebody called in and wept. It may have been a wrong number."],
   ["quill", "quill2", "I bite on pencils with the other side now. The crown’s for special occasions. Toast."],
   ["quill", "quill3 !home3", "I keep that last note of theirs in my head. I’d like to be wrong about it. I’m out of practice."],
-  ["quill", "old:quill3 !home3", "Theory fourteen. A.L. is A Lantern, and S. is Somebody’s. I can feel I’m getting close."],
+  ["quill", "old:quill3 !home3", "Theory fourteen. A.L. is A Lantern, and S. is Somebody’s. I like it far better than the truth."],
   ["quill", "did:optician:polish", "You’ve been to my optician! Eight eyes, and not one of them can find her keys."],
   ["quill", "wrap:echo", "“Come,” says that wrapper. Come WHERE? It’s the best first line I’ve read in years."],
-  ["quill", "gus3 quill2 !home4", "Gus has moved on to a fork, for your clock. I did say he would. He’s stopped speaking to me until spoons."],
+  ["quill", "gus3 quill2 !home4", "Gus has moved on to a fork, for your clock. I did say he would. He’s stopped speaking to me over spoons."],
   ["rosa", "did:hopeful6:tip", "That résumé’s back, twice. It says everything on it twice. I’ve filed it twice."],
   ["pip", "quill2", "Rosa’s other bowl comes back CLEAN. I asked if it was a dog. She said dogs don’t dry up after."],
   ["nell", "quill3", "I heard about that note. People do come back, you know. I’ve a whole train of them, most nights."],
@@ -562,7 +562,7 @@
   ["radio", "home4", "A correction. I told you all that he never comes back. He came back. I have never enjoyed being wrong before. I may take it up."],
   ["radio", "old:home4", "Tonight we have a guest. He’s been listening for eleven years. I asked him for a few words, and he hummed. So that’s what that was."],
   ["letter", "home5", "Dear Doctor, I see there’s a T. in the band now. It always looked unfinished to me. I’m only across the street, if you should want anybody. Yours, A.L."],
-  ["letter", "old:home4", "dear timmy. i am writing a letter. it is all in one place this time. he helped with the stamp. come and see me. it’s downstairs. yours, S."],
+  ["letter", "old:home4", "dear timmy. i am writing a letter. it is all in one place this time. he helped with the stamp. come and see me. i’m downstairs. yours, S."],
   ["marlo", "told3 home4", "Somebody small did come in by the rocks, in the end. It took the train. I’ve still put it down as mine."],
   ["dot", "home4", "My mother’s singing. At the oven. I’d forgotten that she did. I burned a whole tray, listening."],
   ["gus", "home4", "I tried a spoon, a magnet, a hymn, a fork and a feather. It needed a finger. I’ve had it put on my sign."],
@@ -654,26 +654,26 @@
    ["UMBRELLA, found inside out. Will swap for one that isn’t.", "rain"],
    ["DENTIST now seeing patients on the harbor road. Bring your own teeth.", "cases"],
    ["TO WHOEVER keeps petting the cat at the dental practice: some of us would like a turn.", "pets:5"],
-   ["VISITING HOURS at the glass house: whenever they wave.", "room:terrarium friends"],
+   ["VISITING HOURS at the terrarium: whenever they wave.", "room:terrarium friends"],
    ["PLANTS cheered up. Ask for Theo.", "staff:theo"],
    ["CRAB CRATES. We are out. Someone on the harbor road is decorating.", "decor"],
    ["PICNICS. Gumwood, by the flowers. Bring something small.", "flowers:3"],
    ["EARS, large, will listen to anything. Ask at any bat.", "quill1"],
    ["COATS, forty, hardly shivered in. The night train has shut its windows.", "nell3"],
-   ["STILTS, one pair, long. Owner finds they’re all right as they are.", "pip3"],
+   ["STILTS, one pair, long. Owner finds it’s tall enough as it is.", "pip3"],
    ["TOOTH, found in a bun. No need to return it. It has been paid for.", "pip2"],
    ["HATS, three, all the same pill. Ask on the platform. Wear one.", "nell2"],
    ["LOST: the end of a riddle. Began it in about 1911. O. Wisdom, lying down.", "quill3"],
    ["LARGE ROCK seeks somewhere quiet to sit still. Has references.", "beat:calculus"],
    ["MITTEN, blue, one. The other one is with its owner, who is tall.", "did:yeti:rest"],
-   ["WANTED: miners. No, sorry. WANTED: whoever has been doing it.", "dot2"],
+   ["WANTED: miners. No, sorry. WANTED: whoever’s been running the mine.", "dot2"],
    ["BRUSHES, all sizes, slightly built into a fence.", "told2"],
    ["SMALL BOAT, striped, found adrift with nobody in it. Not for sale. It won’t hold still.", "juno1"],
    ["SINGING, loud, under the bridge most nights. Complaints to the troll. He’ll sing them.", "did:troll:rest"],
    ["SCREWS, assorted, found loose. Will the owner please say where, before we lean on it.", "gus1"],
    ["CROWN, gold, extremely large, nearly clean. Enquiries from extremely large people only.", "did:polisher:polish"],
    ["HAIRCUTS. No appointment needed. Bring lunch, and the next day’s lunch.", "did:barber:polish"],
-   ["CUTTINGS, free, from the glasshouse. Leave the money for nothing and don’t knock.", "fern1"],
+   ["CUTTINGS, free, from the glasshouse. Leave nothing in the tin and don’t knock.", "fern1"],
    ["LOST PROPERTY: we have one top hat left. It fits nobody. It has never fit anybody. It’s yours, S., if you want it.", "home3"],
    ["KEPT: two seats, by the oven. We know who we are.", "home4"],
    ["LOCKED BOX has been given its password by Dr. Linwood, who wrote it down eleven years ago and has only just found the drawer. LOCKED BOX isn’t telling.", "home4"],
@@ -835,7 +835,7 @@
      24,
      108
     ],
-    "says": ["T. TOOTH, DENTIST. Under it, on a new board, in a tidy hand: A. LINWOOD, SUNDAYS. Under that, at three inches high: S., GLASS HOUSE. KNOCK LOW DOWN."]
+    "says": ["T. TOOTH, DENTIST. Under it, on a new board, in a tidy hand: A. LINWOOD, SUNDAYS. Under that, at three inches high: S., TERRARIUM. KNOCK LOW DOWN."]
    },
    {
     "id": "step",
@@ -1049,7 +1049,7 @@
     ],
     "says": [
      "UP. FURTHER UP. COOKIES.",
-     "“Mine closed,” says one arm. Somebody has crossed out the d, and then the c.",
+     "“Mine closed,” says one arm. Somebody has crossed out “closed” and written “mostly open” underneath.",
      ["It used to point at the snow and say DON’T. Now it says GO ON, THEN.", "dot1"]
     ]
    },
@@ -1584,7 +1584,7 @@
     "says": [
      "They’re asleep. They’ve got a plan for later.",
      "There’s a blue thread from each one to the next, so none of them has to wake up first.",
-     ["One’s been planted very shallow, with a very small hand.", "fern2"]
+     ["One’s been planted very shallow, by a very small hand.", "fern2"]
     ]
    }
   ],
@@ -2050,7 +2050,7 @@
      ["marlo", "I thought I’d rather not be seen by a dentist."],
      ["you", "Did you light the lamp last night?"],
      ["marlo", "Every night."],
-     ["you", "Then put the kettle on. I’ve had those."]
+     ["you", "Then put the kettle on. I’ve had days like that."]
     ]
    },
    {
@@ -2425,7 +2425,7 @@
     "t": "All the way around",
     "l": [
      ["nell", "I had two on the last train. One had a tie on, and the other one was in his top pocket. They sat in the one marked KEPT."],
-     ["nell", "I’ve dusted around that little coat for years. It still fits. They were asleep before the tunnel."],
+     ["nell", "I’ve dusted around a little coat on that seat for years. It still fits its owner. They were asleep before the tunnel."],
      ["you", "Did you wake them up for their stop?"],
      ["nell", "I did not. They went all the way around. Nobody minded."]
     ]
@@ -2462,7 +2462,7 @@
    {
     "t": "If your lamp goes out",
     "l": [
-     ["pip", "What do you do if your lamp goes out? I’m asking for Bitey."],
+     ["pip", "What do you do if your lamp goes out? I’m asking for Bitey. He’s my sock shark."],
      ["you", "I stand still for a minute. Then I listen."],
      ["pip", "What for?"],
      ["you", "Somebody. There’s nearly always somebody."],
@@ -2588,7 +2588,7 @@
     "t": "The big coat",
     "m": "sad",
     "l": [
-     ["theo", "That man in the big coat. I left some behind. I could see that it was sore, so I stopped."],
+     ["theo", "That man in the big coat. I left some tartar under there. It was sore, so I stopped."],
      ["theo", "It’s worse now. And he’d thanked me, and everything."],
      ["you", "Call him up. Tell him what you just told me."],
      [
@@ -2722,7 +2722,7 @@
       "Timmy turns the crown over for quite some time. It’s perfect."
      ],
      ["wes", "There’s a dent. Left side. The tooth next door’s got one just like it."],
-     ["wes", "It’s new. I thought they’d want something to talk about."]
+     ["wes", "The crown’s new. I thought they’d want something to talk about."]
     ]
    },
    {
@@ -2818,7 +2818,7 @@
     "l": [
      ["amara", "These were in with the old crates. They’re from eleven years ago. There’s no name. Only an M."],
      ["you", "I can’t see anything wrong with this one."],
-     ["amara", "No. It’s too soon. Bone has to lose a lot before a picture shows it. Now look at this. It’s three weeks later, from the hospital."],
+     ["amara", "No. It’s too soon. A lot of bone has to go before a picture shows it. Now look at this. It’s three weeks later, from the hospital."],
      [
       null,
       "It’s easy to see on that one."

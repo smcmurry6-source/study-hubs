@@ -128,7 +128,7 @@ mutans: ['I used to brew for a whole molar. Now it’s cocoa, and nobody melts.'
 lacto: ['Sorry. Have I missed the fire?', 'I do my best work after the fourth turn. Some of us are evening people.', 'I was late to my own culture. They’d already taken the photograph.', 'I came early today. I sat outside until it felt right.'],
 gremlin: ['I put your money back. Count it. There’s more. Don’t ask.', 'This is my good hat. It was somebody’s thimble.', 'I only take things to see if anyone notices. You noticed.', 'I found a button today and I LEFT it. I’ve been thinking about it ever since.'],
 wisp: ['Is it all right if I sit here? I won’t touch anything. I won’t touch ANYTHING.', 'It isn’t that I’m mad. It’s that everything’s so loud. It’s quieter on your shoulder.', 'If something hits you I’ll zap it. I don’t mean to. It’s more of a sneeze.', 'You held my hand today, and nothing happened. I’ve told everyone nothing happened.'],
-faecalis: ['I’m resting my eyes. It’s a professional sort of resting.', 'People step over me. You stopped. I nearly got up.', 'If you go down, stay down a second. Then get up. Nobody ever expects the getting up.', 'I got up early today. There’s a whole other half to it.'],
+faecalis: ['I’m resting my eyes. It’s a professional sort of resting.', 'People step over me. You stopped. I nearly got up.', 'If you go down, stay down a second. Then get up. Nobody ever expects the getting up.', 'I got up early today. Turns out there’s a whole other half to the day.'],
 raft: ['There are four of us. We’ve voted, and we like you, three to one. He’ll come around.', 'We’re not lost. We’re between two places we’ve been.', 'We used to all row different ways. Then you came, and we had somewhere to go.', 'He’s come around.'],
 screw: ['I’ve come loose from everything I ever held up. You’re still here, though.', 'I like a job where somebody checks on you. Even just a quarter turn.', 'If I rattle, it’s not nerves. It’s joy. They sound the same.', 'I’ve been thinking I might stay put. Not tight. Just put.'],
 overbite: ['Everyone sees the teeth and thinks I’m going to bite. I mostly get cold gums.', 'I can hold a whole umbrella in here. Ask me when it rains.', 'When something big’s coming, get behind me. There’s plenty of me in front.', 'You stopped looking at my teeth. You look at my face now.'],
@@ -493,8 +493,8 @@ echo: { ...PATIENTS.echo, faces: QUILL, nights: [
 [YOU, 'calm', 'It’s a wisdom tooth, lying on its side. It isn’t ever going to come up.'],
 [Q, 'calm', 'Ah. It’s retired.', 'funny'],
 [YOU, 'calm', 'The nerve to your lip runs close by. I’ll take it out in pieces, so I don’t have to push.', ''],
-[Q, 'pointing', 'Those notes down there. A.L., and a little S. A Lobster, and his Sister. That’s theory nine.', 'funny'],
-[Q, 'away', 'You’ll find the last one tonight. There’s always a last one. I’ve never been glad to.', 'sad'],
+[Q, 'pointing', 'Those notes down there. A.L., and a little S. A Lobster, and his Sister. That’s theory nine. I like it better than the true one.', 'funny'],
+[Q, 'away', 'You’ll find the last one tonight. There’s always a last one. I’ve never once been glad to find it.', 'sad'],
 ], after: [
 [YOU, 'calm', 'It came out in four pieces. Go gently for a week, and no straws.'],
 [Q, 'laughing', 'My lip’th athleep. I’m on the air in an hour.', 'funny'],
@@ -513,7 +513,7 @@ redline: { ...PATIENTS.redline, faces: NELL, nights: [
 [YOU, 'calm', 'Let’s have your arm first, then. After that, the hedge.'],
 [N, 'away', 'Watch the map, down there. There’s a stop scratched off it. Nobody ever rings for that one.', 'uneasy'],
 ], after: [
-[YOU, 'calm', 'Too high twice tonight, so the cleaning can wait. See your doctor about the pressure and the pill. Don’t stop it on your own.'],
+[YOU, 'calm', 'Your pressure was too high twice tonight, so cleaning can wait. See your doctor about it and the pill. Don’t stop it on your own.'],
 [N, 'pointing', 'I’ve written “morning” on the tray. It means when I wake up. That’s four in the afternoon.', 'funny'],
 [YOU, 'glad', 'That’s a very good morning.'],
 [N, 'lost', 'Somebody rang the bell last night. For the stop that isn’t there.', 'uneasy'],
@@ -540,7 +540,7 @@ redline: { ...PATIENTS.redline, faces: NELL, nights: [
 [N, 'sorry', 'You haven’t even looked at my teeth.'],
 [N, 'pointing', 'If it rings tonight, I’m going to stop. I’ve told the schedule.', 'sad'],
 ], after: [
-[YOU, 'calm', 'Your doctor found it: a thyroid stuck on full steam. It has a pill.'],
+[YOU, 'calm', 'Your doctor found it: a thyroid stuck on full steam. There’s a pill.'],
 [N, 'glad', 'Middle tray. It’s got its own hook.', 'funny'],
 [N, 'lost', 'And it rang. So I stopped.', 'uneasy'],
 [N, 'away', 'There was a platform. It was swept. There was music, up the hill.'],
@@ -560,6 +560,7 @@ fair: { ...PATIENTS.fair, faces: PIP, nights: [
 [P, 'glad', 'So eleven at once is GOOD.', 'funny'],
 [YOU, 'calm', 'Let’s start with one.'],
 [P, 'lost', 'The man at the fair’s really tall. But his knees are in the wrong place.', 'uneasy'],
+[P, 'away', 'He says the fair was here before me. It all joins up, down there.'],
 [P, 'away', 'He asked if I knew anybody with a lamp on their head. I said I’d ask.'],
 ] },
 { before: [

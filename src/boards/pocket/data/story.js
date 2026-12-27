@@ -275,8 +275,8 @@ const STORY = {
       [YOU, 'calm', 'It’s a wisdom tooth, lying on its side. It isn’t ever going to come up.'],
       [Q, 'calm', 'Ah. It’s retired.', 'funny'],
       [YOU, 'calm', 'The nerve to your lip runs close by. I’ll take it out in pieces, so I don’t have to push.', ''],
-      [Q, 'pointing', 'Those notes down there. A.L., and a little S. A Lobster, and his Sister. That’s theory nine.', 'funny'],
-      [Q, 'away', 'You’ll find the last one tonight. There’s always a last one. I’ve never been glad to.', 'sad'],
+      [Q, 'pointing', 'Those notes down there. A.L., and a little S. A Lobster, and his Sister. That’s theory nine. I like it better than the true one.', 'funny'],
+      [Q, 'away', 'You’ll find the last one tonight. There’s always a last one. I’ve never once been glad to find it.', 'sad'],
     ], after: [
       [YOU, 'calm', 'It came out in four pieces. Go gently for a week, and no straws.'],
       [Q, 'laughing', 'My lip’th athleep. I’m on the air in an hour.', 'funny'],
@@ -297,7 +297,7 @@ const STORY = {
       [YOU, 'calm', 'Let’s have your arm first, then. After that, the hedge.'],
       [N, 'away', 'Watch the map, down there. There’s a stop scratched off it. Nobody ever rings for that one.', 'uneasy'],
     ], after: [
-      [YOU, 'calm', 'Too high twice tonight, so the cleaning can wait. See your doctor about the pressure and the pill. Don’t stop it on your own.'],
+      [YOU, 'calm', 'Your pressure was too high twice tonight, so cleaning can wait. See your doctor about it and the pill. Don’t stop it on your own.'],
       [N, 'pointing', 'I’ve written “morning” on the tray. It means when I wake up. That’s four in the afternoon.', 'funny'],
       [YOU, 'glad', 'That’s a very good morning.'],
       [N, 'lost', 'Somebody rang the bell last night. For the stop that isn’t there.', 'uneasy'],
@@ -324,7 +324,7 @@ const STORY = {
       [N, 'sorry', 'You haven’t even looked at my teeth.'],
       [N, 'pointing', 'If it rings tonight, I’m going to stop. I’ve told the schedule.', 'sad'],
     ], after: [
-      [YOU, 'calm', 'Your doctor found it: a thyroid stuck on full steam. It has a pill.'],
+      [YOU, 'calm', 'Your doctor found it: a thyroid stuck on full steam. There’s a pill.'],
       [N, 'glad', 'Middle tray. It’s got its own hook.', 'funny'],
       [N, 'lost', 'And it rang. So I stopped.', 'uneasy'],
       [N, 'away', 'There was a platform. It was swept. There was music, up the hill.'],
@@ -345,6 +345,7 @@ const STORY = {
       [P, 'glad', 'So eleven at once is GOOD.', 'funny'],
       [YOU, 'calm', 'Let’s start with one.'],
       [P, 'lost', 'The man at the fair’s really tall. But his knees are in the wrong place.', 'uneasy'],
+      [P, 'away', 'He says the fair was here before me. It all joins up, down there.'],
       [P, 'away', 'He asked if I knew anybody with a lamp on their head. I said I’d ask.'],
     ] },
     { before: [

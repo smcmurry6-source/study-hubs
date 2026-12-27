@@ -68,7 +68,7 @@ module.exports = {
     [null, 'sweet:calm', 'Sweet is on the shelf behind him, holding the chalk.'],
   ]),
   glass: talk([
-    [S, 'sweet:up', 'I’m in charge of the glass house now. Fern asked me. She said please, to a plant, and I was near it.', 'funny'],
+    [S, 'sweet:up', 'I’m in charge of the terrarium now. Fern asked me. She said please, to a plant, and I was near it.', 'funny'],
     [null, 'sweet:calm', 'There’s a sign by the door, at three inches high. WAY IN, it says. On the back it says WAY OUT, just as big.'],
     ['you', 'sweet:calm', 'What are the rules?'],
     [S, 'sweet:calm', 'Take off your boots. Leave a note if you go.', ''],

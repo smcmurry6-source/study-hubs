@@ -9,7 +9,7 @@ module.exports = ({ said, look, person, tim, BED, word, ROSA, SEA }) => {
     turns: { quay: ['burrow', 'canals', 'opening'], chair: ['rooms', 'people', 'decor'], wall: ['burrow', 'canals', 'opening'], desk: ['rooms', 'people', 'decor'], ferry: ['canals', 'opening'] }, wide: { quay: 250, wall: 250 },
     beats: [
       { s: 'quay', ms: 4200, fx: [[.4, 'oar'], [2.4, 'oar']], alt: 'The Canals at night. The water is clear, and there are lamps lit under it. Five small germs sit in one boat with everything they own. Timmy is on the quay.' },
-      { s: 'quay', who: 'The Old Lodger', say: 'I’d have stayed. It’s all gone sweet down here.', ms: 4200 },
+      { s: 'quay', who: 'The Old Lodger', say: 'I’d have stayed, but it’s all gone sweet down here.', ms: 4200 },
       { s: 'quay', who: 'Timmy', say: 'Did you cut that arrow in the wall?', ms: 3600 },
       { s: 'quay', who: 'The Old Lodger', say: 'That? It was here when I moved in.', ms: 4600, fx: [[2.5, 'oar']] },
       said('canals', 0, 4000, { alt: 'The practice, in the evening. Captain Juno is in the chair, lying down, and Timmy is beside her.' }), said('canals', 1, 5000), said('canals', 2, 4200),
