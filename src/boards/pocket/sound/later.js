@@ -12,11 +12,13 @@ module.exports = function later({ get, ...how }) {
     get doing() { return real ? real.doing : !wanted ? 'off' : lost ? 'lost' : 'loading'; },
     get state() { return real ? real.state : { on: wanted, ctx: null, song: null, now: null, log: [], bytes: 0, air: null, outside: {}, packs: [], voices: [] }; },
   };
-  for (const k of KEPT) me[k] = (...a) => { if (real) return real[k](...a); if (closed) return; if (k === 'set') wanted = a[0]; const key = k === 'volume' ? k + a[0] : k; told.delete(key); told.set(key, [k, a]); };
+  for (const k of KEPT) me[k] = (...a) => { if (real) return real[k](...a); if (closed) return; if (k === 'set') { wanted = a[0]; return; } if (k === 'start') return; const key = k === 'volume' ? k + a[0] : k; told.delete(key); told.set(key, [k, a]); };
   for (const k of MISSED) me[k] = (...a) => { if (real) real[k](...a); };
   (function ask() {
     if (closed || !here) return;
-    get().then(player => { if (closed) return; real = player(how); for (const [k, a] of told.values()) real[k](...a); told.clear(); }, () => { lost = true; setTimeout(ask, AGAIN); });
+    get().then(player => { if (closed) return; // A promise callback is no longer the iPhone tap. Carry consent forward and
+      // let the player's gesture listeners create the context on the next tap.
+      real = player({ ...how, on: wanted }); for (const [k, a] of told.values()) real[k](...a); told.clear(); }, () => { lost = true; setTimeout(ask, AGAIN); });
   })();
   return me;
 };

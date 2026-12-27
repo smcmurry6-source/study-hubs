@@ -231,3 +231,6 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] DP-21 check the wide harbor view on real hardware and listen to the effects and music in the review.
 
 ## Outcome
+
+- 2026-12-27. DP-21 browser pass and [phone guide](../../docs/boards/verify/dp-21/README.md). The hosted fixture preview is the trial build. The separate Claude artifact update remains pending.
+- [ ] Sam and friends play for seven days. Record dates, real screen-reader and iPhone results, issues and retests here. Fix findings before checking DP-21 or starting DP-21b.

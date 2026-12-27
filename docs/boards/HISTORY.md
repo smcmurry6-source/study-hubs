@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-27 · DP-21, preparing the phone week.** Added a Canvas fallback, keyboard Skip, an accessible game dialog,
+a local save warning with retry and gesture-based startup for delayed sound. [Trial guide and screenshots](verify/dp-21/README.md).
+The week and follow-up fixes remain open.
+
 **2026-12-27 · DP-20, balance and feel.** Ran 20 careers over 200 nights apiece and measured staff and rooms separately.
 Adjusted boss health by route at Depth 0. Fixed Rosa’s missing position in two endings, drew the chair tape and pails,
 revised the dialogue and reduced the cost of wide practice views. A fresh checker reviewed the game’s dental lines

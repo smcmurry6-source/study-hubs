@@ -69,27 +69,27 @@ precision highp float;uniform sampler2D uX,uY;uniform vec2 uRatio,uC,uO,uTs,uYs,
 vec3 px(vec2 q){vec2 w=max(fwidth(q),vec2(1e-4));vec2 i=floor(q+.5);vec2 s=i+clamp((q-i)/w,-.5,.5);return texture(uX,s*uTs).rgb;}
 void main(){vec2 s=vec2(gl_FragCoord.x,gl_FragCoord.y);vec2 q=(s-uZc)/uZ+uZc;q=(q/uSc+uO)*uRatio;vec3 c=px(q);if(uAb>0.){c.r=px(q+vec2(uAb,0)).r;c.b=px(q-vec2(uAb,0)).b;}
 vec3 b=texture(uY,q*.5*uYs).rgb;c=c+b*uBl*(1.-c*.45);vec2 v=s/uC-.5;c*=1.-uVg*smoothstep(.32,.95,length(v*vec2(1.05,1.15)));c=mix(c,c*c*(3.-2.*c),.22);c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.08);c=mix(c,uFc,uFl);o=vec4(c,1);}`;
-module.exports = async function Engine(canvas, ART, url, onLost) {
-const g = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' }); if (!g) throw new Error('This browser has no WebGL 2');
+module.exports = async function Engine(canvas, ART, url, onLost, simple) {
+const g = !simple && canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' });
 const prog = (v, f) => { const p = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, v], [g.FRAGMENT_SHADER, f]]) { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(o)); g.attachShader(p, o); } g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(p)); const u = {}, n = g.getProgramParameter(p, g.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const k = g.getActiveUniform(p, i).name.replace('[0]', ''); u[k] = g.getUniformLocation(p, k); } return { p, u }; };
-const P = { spr: prog(VS_SPR, FS_SPR), lit: prog(VS_FULL, FS_LIT), fx: prog(VS_FX, FS_FX), down: prog(VS_FULL, FS_DOWN), up: prog(VS_FULL, FS_UP), out: prog(VS_FULL, FS_OUT) };
-g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.pixelStorei(g.UNPACK_ALIGNMENT, 1);
+const P = g && { spr: prog(VS_SPR, FS_SPR), lit: prog(VS_FULL, FS_LIT), fx: prog(VS_FX, FS_FX), down: prog(VS_FULL, FS_DOWN), up: prog(VS_FULL, FS_UP), out: prog(VS_FULL, FS_OUT) };
+if (g) { g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.pixelStorei(g.UNPACK_ALIGNMENT, 1); }
 const tex = (f, w, h) => { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, f], [g.TEXTURE_MAG_FILTER, f], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v); if (w) g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, null); return t; };
 const PLACE = { pocket: 0, burrow: 1, rooms: 1, clinic: 2, gumwood: 3, enamel: 3, canals: 3, bridgeworks: 3, papilla: 3, echo: 3, redline: 3, fair: 3, finale: 3, people: 3, yard: 4, winter: 5, spring: 5, summer: 5, fall: 5, every: 5, decor: 6, opening: 6 }, PLACES = 7;
 const names = Object.keys(ART.sheets), sheets = names.map(() => null), SPR = {}, turn = [0, 1, 2, 3, names.indexOf('yard'), names.indexOf('winter'), names.indexOf('decor')], picture = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Could not load ' + n)); i.src = url(n + '.webp'); });
-const UNITS = [0, PLACES].map(k => Array.from({ length: PLACES }, (_, i) => i + k)), none = [tex(g.NEAREST, 1, 1), tex(g.LINEAR, 1, 1)];
+const UNITS = [0, PLACES].map(k => Array.from({ length: PLACES }, (_, i) => i + k)), none = g && [tex(g.NEAREST, 1, 1), tex(g.LINEAR, 1, 1)];
 async function load(n) {
 const at = names.indexOf(n); if (sheets[at]) return; const [a, b, s] = await Promise.all([picture(n), picture(n + '-shape'), ART.sheets[n].s || fetch(url(n + '.json')).then(r => { if (!r.ok) throw new Error('Could not load ' + n); return r.json(); })]); if (sheets[at] || E.dead) return;
 ART.sheets[n].s = s;
 sheets[at] = up({ a, b }); learn(at);
 }
-const up = s => { s.t = tex(g.NEAREST); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, g.RGBA, g.UNSIGNED_BYTE, s.a); s.u = tex(g.LINEAR); g.texImage2D(g.TEXTURE_2D, 0, g.R8, g.RED, g.UNSIGNED_BYTE, s.b); return s; };
+const up = s => { if (!g) return s; s.t = tex(g.NEAREST); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, g.RGBA, g.UNSIGNED_BYTE, s.a); s.u = tex(g.LINEAR); g.texImage2D(g.TEXTURE_2D, 0, g.R8, g.RED, g.UNSIGNED_BYTE, s.b); return s; };
 const learn = at => { if (!sheets[at]) return; const s = ART.sheets[names[at]].s; for (const k in s) if (!SPR[k] || turn.includes(at)) SPR[k] = { sheet: at, place: PLACE[names[at]], ...s[k] }; };
 const RAMPS = 128, ramp = new Uint8Array(8 * RAMPS * 4); ART.ramps.forEach((r, i) => { for (let j = 0; j < r.length / 6; j++) { const v = parseInt(r.substr(j * 6, 6), 16); ramp.set([v >> 16, v >> 8 & 255, v & 255, 255], (i * 8 + j) * 4); } });
-const pal = tex(g.NEAREST); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, 8, RAMPS, 0, g.RGBA, g.UNSIGNED_BYTE, ramp);
+const pal = g && tex(g.NEAREST); if (g) g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, 8, RAMPS, 0, g.RGBA, g.UNSIGNED_BYTE, ramp);
 const NI = 27, NF = 13, ib = new Float32Array(640 * NI), fb = new Float32Array(1400 * NF); let ni = 0, nf = 0;
 const inst = (n, spec) => { const v = g.createVertexArray(), b = g.createBuffer(); g.bindVertexArray(v); g.bindBuffer(g.ARRAY_BUFFER, b); let o = 0; spec.forEach((s, i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, s, g.FLOAT, false, n * 4, o * 4); g.vertexAttribDivisor(i, 1); o += s; }); return { v, b }; };
-const vs = inst(NI, [3, 4, 2, 4, 2, 4, 4, 4]), vf = inst(NF, [4, 4, 4, 1]), v0 = g.createVertexArray();
+const vs = g && inst(NI, [3, 4, 2, 4, 2, 4, 4, 4]), vf = g && inst(NF, [4, 4, 4, 1]), v0 = g && g.createVertexArray();
 let W = 0, H = 0, R = null; const fbo = (ts, d) => { const f = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, f); ts.forEach((t, i) => g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0 + i, g.TEXTURE_2D, t, 0)); if (d) g.framebufferRenderbuffer(g.FRAMEBUFFER, g.DEPTH_ATTACHMENT, g.RENDERBUFFER, d); g.drawBuffers(ts.map((_, i) => g.COLOR_ATTACHMENT0 + i)); return f; };
 function alloc(w, h) { if (R) { R.t.forEach(t => g.deleteTexture(t)); R.f.forEach(f => g.deleteFramebuffer(f)); g.deleteRenderbuffer(R.d); } W = Math.ceil(w / 32) * 32; H = Math.ceil(h / 32) * 32; const d = g.createRenderbuffer(); g.bindRenderbuffer(g.RENDERBUFFER, d); g.renderbufferStorage(g.RENDERBUFFER, g.DEPTH_COMPONENT24, W, H); const a = tex(g.NEAREST, W, H), b = tex(g.NEAREST, W, H), l = tex(g.LINEAR, W, H), m = [1, 2, 3, 4].map(k => tex(g.LINEAR, W >> k, H >> k)); R = { t: [a, b, l, ...m], d, a, b, l, m, gf: fbo([a, b], d), lf: fbo([l], d), mf: m.map(t => fbo([t])) }; R.f = [R.gf, R.lf, ...R.mf]; }
 const bind = (i, t) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, t); };
@@ -118,9 +118,50 @@ g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, cw, ch); g.useProgram(P
 still(n, f, o = {}) { // one frame, lit once on the page's side: card art and portraits
 const s = SPR[n], r = s.f[f], S = sheets[s.sheet], hw = ART.sheets[names[s.sheet]].w / 2, c = document.createElement('canvas'), pad = o.pad || 0, q = o.crop || [0, 0, r[2], r[3]]; c.width = q[2] + pad * 2; c.height = q[3] + pad * 2; const t = document.createElement('canvas'); t.width = r[2]; t.height = r[3] * 4; const tg = t.getContext('2d', { willReadFrequently: true }); tg.drawImage(S.a, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]); for (let k = 0; k < 3; k++) tg.drawImage(S.b, hw * k + r[0] / 2, r[1] / 2, r[2] / 2, r[3] / 2, 0, r[3] * (k + 1), r[2], r[3]); const d = tg.getImageData(0, 0, r[2], r[3] * 4).data, cx = c.getContext('2d'), out = cx.createImageData(q[2], q[3]);
 for (let y = 0; y < q[3]; y++) for (let x = 0; x < q[2]; x++) { const X = x + q[0], Y = y + q[1], i = (Y * r[2] + X) * 4, j = i + r[2] * r[3] * 4, j2 = j + r[2] * r[3] * 4, m0 = Math.round(d[i] / 4), m = o.map ? (o.map.find(p => p[0] === m0) || [0, m0])[1] : m0; if (!m || X < 0 || Y < 0 || X >= r[2] || Y >= r[3]) continue; const nx = d[j] / 127.5 - 1, ny = d[j2] / 127.5 - 1, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)), L = (o.amb || .3) + .16 * ny + (d[i + 1] / 127.5 - 1) * .95 + .62 * (o.key || 1) * Math.max(0, (-nx * .5 + ny * .62 + nz * .6) * .8 + .2), lv = d[i + 1] < 2 ? 0 : Math.max(0, Math.min(7, Math.floor(L * 8))), k = (m * 8 + lv) * 4, e = 1 + d[i + 2] / 400, p = (y * q[2] + x) * 4; out.data[p] = Math.min(255, ramp[k] * e); out.data[p + 1] = Math.min(255, ramp[k + 1] * e); out.data[p + 2] = Math.min(255, ramp[k + 2] * e); out.data[p + 3] = 255; }
-cx.putImageData(out, pad, pad); return c.toDataURL(); }
+cx.putImageData(out, pad, pad); return o.canvas ? c : c.toDataURL(); }
 };
 await Promise.all(names.slice(0, 3).map(load));
+if (!g) {
+const ctx = canvas.getContext('2d'), cache = new Map(), list = [];
+let pixels = 0;
+const skip = () => {};
+return Object.assign(E, {
+simple: true, cost: 0, waiting: () => 0, sent: skip, free: () => cache.clear(),
+light: skip, shadow: skip, fx: skip,
+begin(vw, vh) { list.length = 0; E.vw = vw; E.vh = vh; },
+spr(n, f, x, y, z, o = {}) {
+if (!E.on(n)) return;
+const s = SPR[n], r = s.f[f]; if (!r || o && o.show === 0) return;
+list.push({ n, f, x, y, z: o && o.show === 2 ? -Infinity : z, o: o || {}, r, sheet: s.sheet });
+},
+end({ scale, ox, oy, practice }) {
+ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#302344'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+ctx.imageSmoothingEnabled = false;
+for (const { n, f, x, y, o, r, sheet } of list.sort((a, b) => a.z - b.z)) {
+const map = o.map && o.map.filter(pair => pair[1] < 128);
+const key = [sheet, n, f, map].join(':');
+let pic = cache.get(key);
+if (!pic) {
+pic = E.still(n, f, { map, canvas: true });
+pixels += pic.width * pic.height;
+} else cache.delete(key);
+cache.set(key, pic);
+while (pixels > 4000000 && cache.size > 1) {
+const id = cache.keys().next().value, old = cache.get(id);
+pixels -= old.width * old.height; cache.delete(id);
+}
+ctx.setTransform(scale, 0, 0, scale, (Math.round(x) - ox) * scale, (Math.round(y) - oy) * scale);
+if (o.rot) ctx.rotate(o.rot);
+ctx.scale(o.sx || 1, o.sy || 1);
+ctx.drawImage(pic, -r[4], -r[5]);
+}
+if (practice) {
+ctx.setTransform(1, 0, 0, 1, 0, 0);
+ctx.fillStyle = 'rgba(43,31,67,.18)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+},
+});
+}
 const due = []; let freeAt = 0; E.cost = 0;
 E.sent = now => { const s = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0); g.flush(); if (s) due.push({ s, at: now }); };
 E.waiting = now => {
@@ -974,7 +1015,7 @@ const Engine = require("world/engine.js"), ART = require("world/atlas.js");
 const { clamp, lerp, rand, EASE } = require("world/kit.js");
 const sparks = require("world/sparks.js"), burrow = require("world/burrow.js"), clinic = require("world/clinic.js"), { stock } = require("rules/place.js"), seasons = require("data/seasons.js");
 module.exports = async function open(o) {
-const cv = o.canvas, root = o.root, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv = o.canvas, root = o.root; let calm = o.simple || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const V = { s: 3, ax: 160, ay: 160, x: 10, y: 0, ts: 3, tax: 160, tay: 160, tx: 10, ty: 0, dpr: 1, snap: true, near: 1, wide: false };
 const w = { E: null, V, calm, area: null, pace: 1, stopT: 0, shakeK: 0, flash: 0, flashC: [1, .97, .85], ab: 0, punch: 0, time: 0, span: null };
 let mode = 'fight', where = 'gumwood', last = 0, drawn = 0, owed = 0, tweens = [], raf = 0, closed = false, W = 1, H = 1;
@@ -1002,7 +1043,7 @@ const lookAt = (x, y, s) => { V.tx = clamp(x, -200, 410); V.ty = clamp(y, -60, c
 const onPage = at => { const p = K.foot(at); return [(p[0] + V.ax - V.x) * V.s, (p[1] - 4 + V.ay - V.y) * V.s]; };
 const view = (p, t) => mode === 'fight' ? { x: ((t ? V.tax : V.ax) + p.x - (t ? V.tx : V.x)) * (t ? V.ts : V.s), y: ((t ? V.tay : V.ay) - p.y + (t ? V.ty : V.y)) * (t ? V.ts : V.s) } : { x: 0, y: 0 };
 function resize() {
-W = Math.max(1, root.clientWidth); H = Math.max(1, root.clientHeight); V.dpr = Math.min(3, devicePixelRatio || 1);
+W = Math.max(1, root.clientWidth); H = Math.max(1, root.clientHeight); V.dpr = w.E && w.E.simple ? 1 : Math.min(3, devicePixelRatio || 1);
 cv.width = Math.round(W * V.dpr); cv.height = Math.round(H * V.dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
 if (api.onresize) api.onresize(); frameUp(true);
 }
@@ -1017,7 +1058,7 @@ frameUp(V.snap); V.snap = false;
 const e = 1 - Math.exp(-7 * real * Math.max(1, w.pace * .6)); for (const [k, t] of [['s', 'ts'], ['ax', 'tax'], ['ay', 'tay'], ['x', 'tx'], ['y', 'ty']]) V[k] = lerp(V[k], V[t], e);
 w.shakeK = Math.max(0, w.shakeK - real * 26 * Math.max(1, w.pace)); w.flash = Math.max(0, w.flash - real * 2.6 * w.pace); w.ab = Math.max(0, w.ab - real * 9); w.punch = lerp(w.punch, 0, 1 - Math.exp(-7 * real));
 V.jx = w.shakeK > .3 ? rand(-1, 1) * w.shakeK * .6 : 0; V.jy = w.shakeK > .3 ? rand(-1, 1) * w.shakeK * .6 : 0;
-const left = w.E.waiting(now), slow = w.E.cost > 30; if (left > (slow ? 0 : 2) || (slow && now - drawn < w.E.cost * 2)) return;
+const left = w.E.waiting(now), slow = w.E.cost > 30; if (w.E.simple && now - drawn < 80) return; if (left > (slow ? 0 : 2) || (slow && now - drawn < w.E.cost * 2)) return;
 drawn = now; dt = owed; owed = 0;
 const fx = V.ax - V.x, fy = mode === 'fight' ? V.ay + V.y : V.ay - V.y, rx = Math.floor(fx) - fx, ry = Math.floor(fy) - fy, k0 = [V.ax, V.ay, V.y];
 V.ax += rx + 1; V.ay += ry + 1; V.top = V.ay; w.E.begin(Math.ceil(W / V.s) + 3, Math.ceil(H / V.s) + 3);
@@ -1065,7 +1106,9 @@ if (closed) return; closed = true; cancelAnimationFrame(raf); timers.forEach(cle
 const E = w.E; if (E) { const lost = E.dead; E.dead = true; if (!lost) E.free(); }
 },
 };
-w.E = await Engine(cv, ART, o.url, () => { if (!closed) o.onLost(); });
+w.E = await Engine(cv, ART, o.url, () => { if (!closed) o.onLost(); }, o.simple);
+if (w.E.simple) w.calm = calm = true;
+api.simple = !!w.E.simple;
 if (o.gone && o.gone()) { api.close(); return api; }
 B.dress();
 { const r = w.E.SPR.timA.f[0]; art.timmy = w.E.still('timA', 0, { crop: [Math.max(0, r[4] - 24), 1, 46, 38] }); }
@@ -1106,11 +1149,12 @@ here, close() { closed = true; told.clear(); if (real) real.close(); },
 get doing() { return real ? real.doing : !wanted ? 'off' : lost ? 'lost' : 'loading'; },
 get state() { return real ? real.state : { on: wanted, ctx: null, song: null, now: null, log: [], bytes: 0, air: null, outside: {}, packs: [], voices: [] }; },
 };
-for (const k of KEPT) me[k] = (...a) => { if (real) return real[k](...a); if (closed) return; if (k === 'set') wanted = a[0]; const key = k === 'volume' ? k + a[0] : k; told.delete(key); told.set(key, [k, a]); };
+for (const k of KEPT) me[k] = (...a) => { if (real) return real[k](...a); if (closed) return; if (k === 'set') { wanted = a[0]; return; } if (k === 'start') return; const key = k === 'volume' ? k + a[0] : k; told.delete(key); told.set(key, [k, a]); };
 for (const k of MISSED) me[k] = (...a) => { if (real) real[k](...a); };
 (function ask() {
 if (closed || !here) return;
-get().then(player => { if (closed) return; real = player(how); for (const [k, a] of told.values()) real[k](...a); told.clear(); }, () => { lost = true; setTimeout(ask, AGAIN); });
+get().then(player => { if (closed) return; // A promise callback is no longer the iPhone tap. Carry consent forward and
+real = player({ ...how, on: wanted }); for (const [k, a] of told.values()) real[k](...a); told.clear(); }, () => { lost = true; setTimeout(ask, AGAIN); });
 })();
 return me;
 };
@@ -1177,11 +1221,16 @@ const SHELL = `
 <div id="dp-tools"><button id="dp-bagBtn" type="button" aria-label="Your bag" hidden>${icon('bag')}</button><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-helpBtn" type="button" aria-label="How to play">?</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('close')}</button></div>
 <div id="dp-look" role="group" aria-label="Look around">${[['closer', 'Closer'], ['further', 'Further away'], ['pot', 'Move your things'], ['house', 'Back to how it was']].map(([k, t]) => `<button type="button" id="dp-look-${k}" aria-label="${t}">${icon(k)}</button>`).join('')}</div>
 <dialog id="dp-help" aria-labelledby="dp-helpH"><h2 id="dp-helpH">How to play</h2>
+<label><input id="dp-simple" type="checkbox"> Simple graphics next time you open the game</label>
 <ul id="dp-how"></ul>
 <h3>Eight words</h3><dl>${Object.entries(WORDS).map(([w, t]) => `<div><dt>${w}</dt><dd>${t}</dd></div>`).join('')}</dl>
 <div id="dp-mix" hidden><h3>Sound</h3>${[['music', 'Music'], ['effects', 'Effects']].map(([k, t]) => `<label class="dp-vol"><span>${t}</span><input type="range" id="dp-${k}" min="0" max="100" step="5"></label>`).join('')}<p id="dp-doing"></p></div>
 <p class="dp-keys">Keys: 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 8 play an instrument, left and right pick a germ, E end turn, B the patient box, arrows look around the practice, + and − come closer and go further, 0 goes back. With something in your hand: arrows move it, R turns it, Enter puts it down, Delete puts it in the box, Escape puts it back.</p>
 <button type="button" class="dp-go" id="dp-helpClose">Got it</button></dialog>
+<dialog id="dp-storage" aria-labelledby="dp-storageH" aria-describedby="dp-storageText"><h2 id="dp-storageH">Progress at risk</h2>
+<p id="dp-storageText">This device couldn’t save your game. Keep this tab open, free up space and try again.</p>
+<button type="button" class="dp-go" id="dp-retry">Try again</button>
+<button type="button" class="dp-go" id="dp-risk">Keep playing anyway</button></dialog>
 <dialog id="dp-leave" aria-labelledby="dp-leaveH"><h2 id="dp-leaveH">Stop here for now?</h2>
 <p class="dp-lead">Timmy will wait right here. Open the game again and you carry on from this very moment. Every answer and every dollar is saved.</p>
 <div class="dp-foot dp-two dp-quit"><button type="button" class="dp-go" id="dp-stay">Keep playing</button><button type="button" class="dp-lock dp-sure" data-back>Leave</button></div></dialog>
@@ -1189,7 +1238,7 @@ const SHELL = `
 <dialog id="dp-bag" aria-labelledby="dp-bagH"><div id="dp-bagIn"></div><button type="button" class="dp-go" id="dp-bagClose">Close the bag</button></dialog>
 <div id="dp-load" role="status"><p>Lighting the lanterns…</p></div>`;
 module.exports = function page(root, icons) {
-const el = document.createElement('div'); el.className = 'dp-game'; el.tabIndex = -1; el.dataset.phase = 'load'; el.innerHTML = SHELL; el.style.setProperty('--icons', `url("${icons}")`); root.replaceChildren(el);
+const el = document.createElement('div'); el.className = 'dp-game'; el.tabIndex = -1; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Deep Pocket'); el.dataset.phase = 'load'; el.innerHTML = SHELL; el.style.setProperty('--icons', `url("${icons}")`); root.replaceChildren(el);
 const $ = id => el.querySelector('#dp-' + id), all = s => [...el.querySelectorAll(s)], watch = new ResizeObserver(() => layout());
 let W = null;
 const wide = () => el.clientWidth > el.clientHeight && (el.clientWidth > 820 || (el.clientWidth > 560 && el.clientHeight <= 500));
@@ -2987,15 +3036,23 @@ return look({ v, born, purse: join(a.purse, b.purse, newer('n')), bought: join(a
 const total = (s, k) => Object.values(s.purse).reduce((n, p) => n + p[k], 0), spent = s => Object.values(s.bought).reduce((n, p) => n + p, 0);
 const money = s => Math.max(0, total(s, 'earned') - spent(s));
 const SOUND = Date.UTC(2026, 11, 23, 18);
-function open(store, now = Date.now) {
+function open(store, now = Date.now, onFailure = () => {}) {
 const at = k => { try { return JSON.parse(store.getItem(k)); } catch (e) { return null; } }, put = (k, v) => { try { store.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
-let s = read(at(KEY)), dev = at(KEY + ':me'), rev = 0; if (typeof dev !== 'string' || !dev) put(KEY + ':me', dev = code()); put(KEY, s);
-function change(f) { const was = parse(at(KEY)); if (was) s = merge(s, was); if (f) f(s); look(s); rev++; put(KEY, s); return s; }
+let s = read(at(KEY)), dev = at(KEY + ':me'), rev = 0; let saved = true, identified = typeof dev === 'string' && !!dev;
+if (!identified) dev = code();
+function persist() {
+if (!identified) identified = put(KEY + ':me', dev);
+const ok = identified && put(KEY, s);
+if (!ok && saved) onFailure();
+return saved = ok;
+}
+persist();
+function change(f) { const was = parse(at(KEY)); if (was) s = merge(s, was); if (f) f(s); look(s); rev++; persist(); return s; }
 const mine = f => change(s => { const p = s.purse[dev] || (s.purse[dev] = { n: 0, earned: 0, fights: 0, wins: 0, cases: 0, good: 0, ...tallies(() => 0) }); p.n++; f(p, s); });
 const last = (k, v) => change(s => { s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v }; });
 const get = (k, d) => s.last[k] && s.last[k].v !== null ? s.last[k].v : d;
 return {
-get data() { return s; }, get rev() { return rev; }, take(other) { s = merge(s, other); return change(); },
+get data() { return s; }, get rev() { return rev; }, get saved() { return saved; }, retry() { change(); return saved; }, take(other) { s = merge(s, other); return change(); },
 get money() { return money(s); }, get level() { return s.best.level; }, get fights() { return total(s, 'fights'); }, get wins() { return total(s, 'wins'); }, get cases() { return total(s, 'cases'); }, get good() { return total(s, 'good'); },
 get levels() { const at = s.clinic.rooms; return Object.fromEntries(Object.keys(ROOMS).map(r => [r, Math.min(3, Math.max(at[r] || 0, ROOMS[r].own || 0))]).filter(x => x[1])); },
 get rooms() { return Object.keys(ROOMS).filter(r => !ROOMS[r].own && s.clinic.rooms[r]); }, get sound() { return get('sound', true) !== false; }, get asked() { return get('sound', null) !== null && s.last.sound.at > SOUND; }, volume(k) { const v = get(k, 1); return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; }, get tonight() { return get('night', null); },
@@ -3273,7 +3330,19 @@ const { DEF } = require("data/instruments.js"), { LESSONS, taught, FOUND } = req
 const ID = 'deep-pocket', LAST = 'finale', QUIET = ['path', 'pick', 'charm', 'camp', 'peddler', 'encounter'];
 module.exports = function open(root, engine, url) {
 const page = openPage(root, new URL(url('icons.webp'), document.baseURI).href), $ = page.$, tried = id => (engine.state.seen || {})[id], last = id => { const a = tried(id); return a ? !!a.last : null; };
-const save = saves.open(localStorage), sync = saves.sync(save, { ...server, onTake: () => refresh() });
+const warn = () => { if (page.el.isConnected && !$('storage').open) $('storage').showModal(); };
+const save = saves.open(localStorage, Date.now, warn), sync = saves.sync(save, { ...server, onTake: () => refresh() });
+$('risk').onclick = () => $('storage').close();
+$('retry').onclick = () => {
+if (save.retry()) $('storage').close();
+else { $('storageText').setAttribute('role', 'alert'); $('storageText').textContent = 'Still unable to save. Keep this tab open and check your storage.'; }
+};
+const simpleKey = 'boards-pocket-simple';
+try { $('simple').checked = localStorage.getItem(simpleKey) === '1'; } catch (e) { }
+$('simple').onchange = () => {
+try { localStorage.setItem(simpleKey, $('simple').checked ? '1' : '0'); }
+catch (e) { $('simple').checked = !$('simple').checked; page.say('Could not save graphics preference.'); }
+};
 const hears = () => save.asked && save.sound;
 const outside = () => W && W.sky ? { ...heard(W.sky), color: tint(W.sky) } : {};
 let R = 'gumwood', picked = null; const TALE = () => 'story:' + R, FLOWERS = () => 'flowers:' + R, TURN = () => 'heard:' + R, who1 = () => PATIENTS[R], NAME = () => (REGIONS.find(r => r.id === R) || who1()).name, told = (k, when, r = R) => `told:${r}:${k}:${when}`, far = r => save.far('story:' + r);
@@ -3632,7 +3701,7 @@ $('bagBtn').onclick = () => { $('bagIn').innerHTML = screens.bag(n, number, give
 $('aboutBtn').onclick = () => { if (!S) return; $('aboutIn').innerHTML = screens.about(S.foes[scene.show.at]); dialog('about'); }; $('aboutClose').onclick = () => $('about').close();
 const back = () => { const b = document.createElement('button'); b.setAttribute('data-back', ''); b.hidden = true; page.el.append(b); b.click(); };
 const leave = () => { if (!n || e) back(); else {
-$('leave').querySelector('p').textContent = weekly ? 'Open Classmates and continue the weekly challenge on this device. Your regular night is saved separately.' : leaveText;
+$('leave').querySelector('p').textContent = !save.saved ? 'This device couldn’t save your progress. Leaving may lose it.' : weekly ? 'Open Classmates and continue the weekly challenge on this device. Your regular night is saved separately.' : leaveText;
 $('leave').showModal();
 } };
 $('exit').onclick = leave; $('stay').onclick = () => $('leave').close();
@@ -3641,6 +3710,7 @@ if (closed || document.querySelector('.sh-name-dlg') || ev.defaultPrevented || e
 const t = ev.target, mine = page.el.contains(t) || t === document.body || t === document.documentElement; if (!mine || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
 if (ev.key === 'Tab') return trap(ev); if (ev.repeat && !(phase === 'place' && things.holding && /^Arrow/.test(ev.key))) return;
 const k = ev.key.toLowerCase(), d = +k, on = phase === 'question' ? now : phase === 'chart' ? day.sheet : null; let used = true;
+if (phase === 'opening' && (k === 'enter' || k === ' ') && t.closest?.('button')) return;
 if (phase === 'opening' && intro.key(k)) { } else if (phase === 'place' && things.key(k)) view.show(); else if (k === 'escape') { if (['class', 'visit', 'waiting', 'rooms', 'decor', 'people', 'title', 'library', 'paper', 'board'].includes(phase)) home0(); else if (phase === 'place') { sound.play('tap'); W.rest(); home(true); } else leave(); } else if (['home', 'place', 'visit'].includes(phase) && view.key(k)) { }
 else if (on && d >= 1 && d <= 5) on.pick(d - 1); else if (on && k === 's') on.lock(true); else if (on && k === 'n') on.lock(false); else if (phase === 'chart' && k === 'b') on.box();
 else if (phase === 'play' && d >= 1 && d <= 9) { if (S.choose) takeOne(d - 1); else playCard(d - 1); } else if (phase === 'play' && k === 'e') endTurn();
@@ -3652,7 +3722,7 @@ else used = false;
 if (used) { ev.preventDefault(); ev.stopPropagation(); }
 }
 function trap(ev) {
-const f = page.all('button:not(:disabled),summary,a[href]').filter(b => b.getClientRects().length); if (!f.length) return;
+const f = page.all('button:not(:disabled),summary,a[href]').filter(b => b.tabIndex >= 0 && !b.closest('[inert]') && b.getClientRects().length); if (!f.length) return;
 const at = f.indexOf(document.activeElement); if (ev.shiftKey ? at <= 0 : at === f.length - 1 || !page.el.contains(document.activeElement)) { ev.preventDefault(); f[ev.shiftKey ? f.length - 1 : 0].focus(); }
 }
 document.addEventListener('keydown', keys, true);
@@ -3663,7 +3733,9 @@ if (closed) return; closed = true; sync.close(); document.removeEventListener('k
 page.close(); sound.close(); if (W) W.close();
 }
 function stuck(text) {
-n = S = null; if (W) W.close(); sound.song(null); sound.air(null); const l = $('load') || document.createElement('div'); l.id = 'dp-load'; l.className = ''; l.innerHTML = '<div><p></p><button type="button" class="dp-go" data-back>Back to the arcade</button></div>'; l.querySelector('p').textContent = text; page.el.append(l); setPhase('stuck'); l.querySelector('button').focus();
+n = S = null; if (W) W.close(); sound.song(null); sound.air(null); const l = $('load') || document.createElement('div'); l.id = 'dp-load'; l.className = ''; l.innerHTML = '<div><p></p><button type="button" class="dp-go" data-back>Back to the arcade</button></div>'; l.querySelector('p').id = 'dp-error'; l.querySelector('button').setAttribute('aria-describedby', 'dp-error');
+l.querySelector('p').textContent = save.saved ? text : 'The game stopped and this device couldn’t save your progress.';
+for (const child of page.el.children) if (child !== l && child !== $('storage')) child.inert = true; page.el.append(l); setPhase('stuck'); l.querySelector('button').focus();
 }
 const titles = engine.loadScript(url('open.js')); titles.catch(() => { });
 (async () => {
@@ -3672,7 +3744,7 @@ if (closed) return;
 let pictures = true; try { await engine.figures(); } catch (e) { pictures = false; }
 if (closed) return; bank = bankOf.make(engine.questions, pictures);
 try {
-const w = await world({ canvas: $('view'), root: page.el, url, when: () => ({ ...window.DP_WHEN, ...hour0 }), gone: () => closed, onLost: () => stuck('The graphics stopped on this device. Your answers and money are saved. Open the game again to carry on.') });
+const w = await world({ simple: $('simple').checked, canvas: $('view'), root: page.el, url, when: () => ({ ...window.DP_WHEN, ...hour0 }), gone: () => closed, onLost: () => stuck('The graphics stopped on this device. Your answers and money are saved. Open the game again to carry on.') });
 if (closed) { w.close(); return; } W = w; fetched('gumwood').catch(() => { });
 } catch (e) { if (!closed) { console.error(e); stuck('The game couldn’t start in this browser. Try another browser or device. Your questions are all in the Question Bank.'); } return; }
 try { await W.season(); } catch (e) { } if (closed) return;
@@ -3681,6 +3753,7 @@ page.world(W); { let hour = ''; W.tick(() => { const k = W.sky && W.sky.part + W
 { const i = new Image(); i.src = url('icons.webp'); try { await i.decode(); } catch (e) { } if (closed) return; }
 const go = async () => { const o = owed(); if (o) { if (!await arrived()) return; const l = $('load'); if (l) l.classList.add('dp-off'); await tell(o, 'after'); if (closed) return; } if (save.tonight || !intro && !save.fights) { stand(); lobby(); } else home(); };
 try { await titles; intro = window.BoardsPocketOpen.opening({ engine, page, save, sync, sound, world: W, fetched, more, phase: () => phase, to: setPhase, day, things, plan, begin, stand, home: () => home(), go, hear, inside: on => { inside = on; }, hour: h => { hour0 = h; }, outside, context }); await intro.title(); } catch (e) { console.error(e); intro = null; await go(); } if (closed) return;
+if (W.simple) $('simple').checked = true;
 sync.start(); more().catch(() => { });
 const l = $('load'); l.classList.add('dp-off'); setTimeout(() => { if (phase !== 'stuck') l.remove(); }, 600);
 })();

@@ -27,11 +27,16 @@ const SHELL = `
 <div id="dp-tools"><button id="dp-bagBtn" type="button" aria-label="Your bag" hidden>${icon('bag')}</button><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-helpBtn" type="button" aria-label="How to play">?</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('close')}</button></div>
 <div id="dp-look" role="group" aria-label="Look around">${[['closer', 'Closer'], ['further', 'Further away'], ['pot', 'Move your things'], ['house', 'Back to how it was']].map(([k, t]) => `<button type="button" id="dp-look-${k}" aria-label="${t}">${icon(k)}</button>`).join('')}</div>
 <dialog id="dp-help" aria-labelledby="dp-helpH"><h2 id="dp-helpH">How to play</h2>
+  <label><input id="dp-simple" type="checkbox"> Simple graphics next time you open the game</label>
   <ul id="dp-how"></ul>
   <h3>Eight words</h3><dl>${Object.entries(WORDS).map(([w, t]) => `<div><dt>${w}</dt><dd>${t}</dd></div>`).join('')}</dl>
   <div id="dp-mix" hidden><h3>Sound</h3>${[['music', 'Music'], ['effects', 'Effects']].map(([k, t]) => `<label class="dp-vol"><span>${t}</span><input type="range" id="dp-${k}" min="0" max="100" step="5"></label>`).join('')}<p id="dp-doing"></p></div>
   <p class="dp-keys">Keys: 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 8 play an instrument, left and right pick a germ, E end turn, B the patient box, arrows look around the practice, + and − come closer and go further, 0 goes back. With something in your hand: arrows move it, R turns it, Enter puts it down, Delete puts it in the box, Escape puts it back.</p>
   <button type="button" class="dp-go" id="dp-helpClose">Got it</button></dialog>
+<dialog id="dp-storage" aria-labelledby="dp-storageH" aria-describedby="dp-storageText"><h2 id="dp-storageH">Progress at risk</h2>
+  <p id="dp-storageText">This device couldn’t save your game. Keep this tab open, free up space and try again.</p>
+  <button type="button" class="dp-go" id="dp-retry">Try again</button>
+  <button type="button" class="dp-go" id="dp-risk">Keep playing anyway</button></dialog>
 <dialog id="dp-leave" aria-labelledby="dp-leaveH"><h2 id="dp-leaveH">Stop here for now?</h2>
   <p class="dp-lead">Timmy will wait right here. Open the game again and you carry on from this very moment. Every answer and every dollar is saved.</p>
   <div class="dp-foot dp-two dp-quit"><button type="button" class="dp-go" id="dp-stay">Keep playing</button><button type="button" class="dp-lock dp-sure" data-back>Leave</button></div></dialog>
@@ -40,7 +45,7 @@ const SHELL = `
 <div id="dp-load" role="status"><p>Lighting the lanterns…</p></div>`;
 
 module.exports = function page(root, icons) {
-  const el = document.createElement('div'); el.className = 'dp-game'; el.tabIndex = -1; el.dataset.phase = 'load'; el.innerHTML = SHELL; el.style.setProperty('--icons', `url("${icons}")`); root.replaceChildren(el);
+  const el = document.createElement('div'); el.className = 'dp-game'; el.tabIndex = -1; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Deep Pocket'); el.dataset.phase = 'load'; el.innerHTML = SHELL; el.style.setProperty('--icons', `url("${icons}")`); root.replaceChildren(el);
   const $ = id => el.querySelector('#dp-' + id), all = s => [...el.querySelectorAll(s)], watch = new ResizeObserver(() => layout());
   let W = null;
   /* the sheet sits beside the scene, not under it: a laptop, or a phone on its side */

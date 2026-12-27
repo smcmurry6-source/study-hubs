@@ -32,6 +32,7 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-27 (Boards branch only, Deep Pocket, DP-21)** — Simple graphics lets older phones play. Skip works from the keyboard, sound can start on the next tap, and the game warns you if your device cannot save.
 - **2026-12-27 (Boards branch only, Deep Pocket, DP-20)** — Short routes now lead to a stronger boss and long routes to a weaker one at the usual depth. The harbor takes less work to draw on slow devices. Fixed two endings, revised dental advice and dialogue, and added the tape and buckets to Timmy’s first room.
 
 - **2026-12-26 (Boards branch only, Deep Pocket, DP-19b)** — Earn 26 Crown Harbor pieces through Boards study and play. Your collections shows how. The Boards shelf gains 15 trophies and the main case gains two. Keep migration_v112.sql pending until main serves the drawings at launch.
