@@ -3,6 +3,8 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-26 · Perio second questions drafted (b-perio-0187 to b-perio-0199).** Drafted 13 standalone second questions covering every singleton concept in `perio` (0 skipped), with `checked: null`: 2 at `cog` 1, 7 at `cog` 2, 4 at `cog` 3; 2 negatives (`except`, `not`; 15.4%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/perio-second-r1/`. Next free ID is `b-perio-0200`.
+
 **2026-12-26 · Physio second questions drafted (b-physio-0138 to b-physio-0151).** Drafted 14 standalone second questions covering every singleton concept in `physio` (0 skipped), with `checked: null`: 1 at `cog` 1, 8 at `cog` 2, 5 at `cog` 3; 2 negatives (`except`, `not`; 14.3%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/physio-second-r1/`. Next free ID is `b-physio-0152`.
 
 **2026-12-26 · Infect second questions drafted (b-infect-0137 to b-infect-0156).** Drafted 20 standalone second questions covering every singleton concept in `infect` (0 skipped), with `checked: null`: 2 at `cog` 1, 10 at `cog` 2, 8 at `cog` 3; 4 negatives (3 `except`, 1 `not`; 20.0%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/infect-second-r1/`. Next free ID is `b-infect-0157`.
