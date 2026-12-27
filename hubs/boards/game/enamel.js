@@ -103,7 +103,7 @@ beats: [
 { s: 'mine', ms: 3600, fx: [[.7, 'crunch'], [1.3, 'crunch'], [1.9, 'crunch']], alt: 'Enamel Heights at night, with clean snow and green light in the sky. The wheel over the mine is still turning. Five small germs have come out, one behind the other. Timmy is waiting for them.' },
 { s: 'mine', who: 'Timmy', say: 'So who’s been running it?', ms: 3200 },
 { s: 'mine', who: 'All five', say: 'We never saw anyone. We heard humming.', ms: 4200 },
-{ s: 'lamp', ms: 5600, still: 4.4, fx: [[.2, 'wheel']], alt: 'The wheel goes round once more, and stops. In the way into the mine a lamp is still lit, hung very low.' },
+{ s: 'lamp', ms: 5600, still: 4.4, fx: [[.2, 'wheel']], alt: 'The wheel goes around once more, and stops. In the way into the mine a lamp is still lit, hung very low.' },
 said('enamel', 0, 5000, { alt: 'The practice, in the evening. Dot is in the chair, and Timmy is beside her.' }), said('enamel', 1, 4700), said('enamel', 2, 5000),
 { ...said('enamel', 4, 5200), s: 'street', alt: 'The street by the harbor, late. Dot has stopped on her way home, and looks back.' },
 { s: 'desk', ms: 4800, still: 2.4, fx: [[1.2, 'page'], [3.6, 'lock']], alt: 'The front desk. Rosa opens a drawer, looks at the old envelope in it, and shuts it again. She doesn’t say anything.' },

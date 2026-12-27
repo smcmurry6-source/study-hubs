@@ -10,7 +10,7 @@ module.exports = {
   teach: { 2: .9, 3: .84 },                                             // the nights before charms, with less to help you: more gently
   guest: [{ hp: 2.4, pow: 1.75 }, { hp: 2.6, pow: 1.98 }],              // the tough germ that ends the first two, grown to a boss's size
   gentle: .8,                                                          // the first night after a week or more away (rules/memory.js returned())
-  rested: { usual: 9, each: .06, least: .75, most: 1.5 },               // the boss's health: more for each question under the usual that the way down took, less for each over
+  rested: { usual: 9, each: .095, depth: .06, least: .75, most: 1.5 },               // the boss's health: more for each question under the usual that the way down took, less for each over
   germ: {
     redcomplex: { hp: 1.46, pow: 1.20 }, cavity: { hp: 1.56, pow: 0.67 }, lodger: { hp: 0.44, pow: 0.95 }, bruxa: { hp: 1.87, pow: 1.74 },
     shaggy: { hp: 1.58, pow: 1.44 }, wisdom: { hp: 1.00, pow: 1.57 }, storm: { hp: 1.34, pow: 1.06 }, ringmaster: { hp: 1.28, pow: 1.20 },

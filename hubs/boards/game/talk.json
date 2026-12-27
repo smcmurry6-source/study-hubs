@@ -51,7 +51,7 @@
     ["Dark by five. Good. Better contrast.", "winter evening"],
     ["Too much sun. I had to hang a second curtain over the first.", "summer"],
     ["Every stop was right where I said. I’m not gloating. I’m framing it.", "won"],
-    ["I looked at the map again. There’s always another way round.", "lost"],
+    ["I looked at the map again. There’s always another way around.", "lost"],
     ["Quill wants to borrow the machine for a rock. I said the rock needs an appointment.", "in:quill"],
     ["I took a picture of the terrarium. Somebody in there waved.", "room:terrarium friends"]
    ]
@@ -126,7 +126,7 @@
    ["Have you seen my toothbrush? No, wait. We know about the toothbrush.", "told2"],
    ["I’m still counting. Some days the number’s lower. I write down both kinds.", "told2"],
    ["I leave the small window lit now, near the rocks. For the raft.", "told3"],
-   ["See you in three months, you said. I put a ring round it.", "told3"],
+   ["See you in three months, you said. I put a circle around it.", "told3"],
    ["Your light was on late. I can see it from the gallery. It went out happy.", "won"],
    ["Some nights the sea wins. I put it in the book and light the lamp again.", "lost"]
   ],
@@ -143,7 +143,7 @@
    ["Pumpkin in everything till Pip begs me to stop.", "fall"],
    ["You’ve a spring in your step. Good night, was it? Take two.", "won"],
    ["You take the end piece, love. It’s the best bit and you’ve earned it.", "lost"],
-   ["Striped candy on my doorstep, and I sell sweets! The cheek of it.", "told1"],
+   ["Striped candy on my doorstep, and I sell candy! The nerve!", "told1"],
    ["Marlo bought a loaf and counted the slices. In front of me.", "told1"],
    ["Theo waters that plant more than I water the dough.", "staff:theo"],
    ["You’ve done the place up. My mother would have moved that chair, mind.", "decor"]
@@ -152,7 +152,7 @@
    "I’m not here for the chair. I like the view of the chair.",
    "Tooth? What tooth? I’m chewing on this side for variety.",
    "I’ve been up since yesterday. Which yesterday, I couldn’t say.",
-   "The ferry’s tied up for twenty minutes. That’s a holiday, at sea.",
+   "The ferry’s tied up for twenty minutes. That’s a vacation at sea.",
    "I whistle when I’m steering. Same five notes. Couldn’t tell you where I got them.",
    "I’ll have that seen to when the tide’s right. The tide’s never right.",
    ["Ice on the rails this morning. I took the corner sideways, very slowly.", "winter"],
@@ -225,7 +225,7 @@
    "I read my labels out loud on the platform. Saves trouble. Draws a crowd.",
    ["Snow on the line. We sat outside a tunnel an hour and somebody started a song.", "snow"],
    ["Windows down all the way to the coast. The whole train smelled of hay.", "summer"],
-   ["Red hills both sides, this week. I slow down for it. Don’t tell the timetable.", "fall"],
+   ["Red hills both sides, this week. I slow down for it. Don’t tell the schedule.", "fall"],
    ["Lambs at mile sixty. The whole left side of the train stood up.", "spring"],
    ["On time last night, were you? I can always tell. It’s in the shoulders.", "won"],
    ["We’ve all missed a connection. There’s another one tonight.", "lost"],
@@ -291,7 +291,7 @@
   ["marlo", "dot", "told1", "Seven raisins in this one, Dot.", "You’re meant to eat it, Marlo.", "I will. Now that I know."],
   ["dot", "marlo", "told1", "You’re looking better.", "I walked here in nine minutes. It was eleven.", "That’ll be the buns."],
   ["juno", "marlo", "told1", "Your lamp was slow last night.", "It was not. I timed it.", "Then I was fast. Huh."],
-  ["marlo", "juno", "told3", "If you see a small raft, go round it.", "How small?", "About one tooth."],
+  ["marlo", "juno", "told3", "If you see a small raft, go around it.", "How small?", "About one tooth."],
   ["dot", "juno", "", "When did you last sleep?", "What day is it?", "Never mind. Eat this."],
   ["juno", "gus", "", "What time is it, Gus?", "Which clock are you asking?", "The one that says I can sit down."],
   ["gus", "quill", "", "I listened to your show.", "Ha! And?", "I was asleep. It was very good."],
@@ -300,7 +300,7 @@
   ["nell", "juno", "", "Four hundred miles last night.", "Four hundred yards. Two hundred times.", "I’d get dizzy."],
   ["nell", "fern", "", "I brought you a seed from the coast.", "What is it?", "No idea.", "Best kind."],
   ["fern", "dot", "", "Your mint is unhappy.", "It’s a garnish.", "It knows."],
-  ["dot", "fern", "", "You could come round for supper, you know.", "I could.", "That’s a yes, from Fern."],
+  ["dot", "fern", "", "You could come over for supper, you know.", "I could.", "That’s a yes, from Fern."],
   ["pip", "dot", "", "Can sharks have cake?", "If they brush.", "ALL of them?"],
   ["pip", "gus", "!home4", "Why don’t you just draw new hands on it?", "…", "I have to go and get a pen."],
   ["pip", "juno", "", "Have you ever seen a shark?", "Once. It looked tired.", "It’s a lot of teeth to brush."],
@@ -339,7 +339,7 @@
   "rosa": "I’ve dusted that drawer twice today. Ask me this evening."
  },
  "back": [
-  ["rosa", "did:box:tip", "A locked box rang, asking for you. Said you shook it. I said that didn’t sound like you. Did it?"],
+  ["rosa", "did:box:tip", "A locked box called, asking for you. Said you shook it. I said that didn’t sound like you. Did it?"],
   ["germ", "did:box:bargain", "You’re the one who put a hand in the box! It tells everyone."],
   ["pip", "did:box:bargain", "You put your WHOLE HAND in a box that talks? Did it bite? Did you bite it back?"],
   ["letter", "old:did:box:tip", "I have been shaken. I won’t say by whom. The password is still none of your business. Yours, a box."],
@@ -348,7 +348,7 @@
   ["pip", "old:did:fairy:tip", "The fairy left me the right money AND a note. The note says “ask your dentist, they know my rates.”"],
   ["radio", "did:debate:swap", "For those following the great brushing debate: it was settled, I’m told, by a trade. It has since come unsettled. I said it would."],
   ["fern", "did:picker:drawer", "I write to a man who picks mushrooms. He says someone filled his basket. He underlined it."],
-  ["rosa", "old:did:hopeful:polish", "A résumé came for me in the post. Small. Damp. It’s put you down as a reference."],
+  ["rosa", "old:did:hopeful:polish", "A résumé came for me in the mail. Small. Damp. It’s put you down as a reference."],
   ["germ", "did:hopeful:riddle", "My cousin practiced for an interview with you. Hasn’t stopped talking about it. Hasn’t got the job, either."],
   ["letter", "old:did:hopeful:polish", "To whom it may concern: I can start Monday. I could also have started last Monday. Yours, hopefully."],
   ["wes", "got:calculus", "That old rock sent you home once. Didn’t the second time. I cut a notch in the bench for it."],
@@ -377,7 +377,7 @@
   ["fern", "old:pal:trep", "The wriggly one has drawn a spiral in my gravel. I’ve decided it was always like that."],
   ["kit", "room:terrarium old:pal:gingi", "Gingi wanted a blanket. A small one. I labeled it. Then a label for the label. We’re very happy."],
   ["theo", "room:terrarium old:pal:fuso", "Fuso was holding hands with the watering can this morning. I watered around them."],
-  ["pip", "room:terrarium friend:fuso:3", "I held hands with Fuso for an HOUR. We were a bridge. People went round."],
+  ["pip", "room:terrarium friend:fuso:3", "I held hands with Fuso for an HOUR. We were a bridge. People went around."],
   ["germ", "friend:gingi:3", "Gingi talks about you all the time. It’s mostly grumbling. That’s how you know."],
   ["trep", "pal:trep", "My brother went home with you! Is he eating? He never writes."],
   ["gingi", "pal:gingi", "My cousin likes you. I don’t see it. Yet."],
@@ -416,9 +416,9 @@
   ["dot", "told1 old:dot1", "Eight tastes yesterday. I’ve put it on the wall in flour, like Marlo with his book. Don’t tell Marlo."],
   ["dot", "dot3", "Cold water, first thing. I stand there and grin at it. Pip thinks I’ve gone wrong."],
   ["pip", "dot3", "Mom’s got a filling and I’m not allowed to see it any more today. I’ve seen it nine times."],
-  ["rosa", "old:dot2 !home2", "Dot asked me about old post again. I said I’d let her know. I will let her know."],
+  ["rosa", "old:dot2 !home2", "Dot asked me about old mail again. I said I’d let her know. I will let her know."],
   ["dot", "wrap:enamel", "“Your.” Your what? That’s neat writing. Whoever it is had somebody to teach them."],
-  ["radio", "wrap:gumwood wrap:enamel", "We have a second wrapper. “Kept.” “Your.” I tried them both ways round on the air. Four people rang in, and one of them was crying."],
+  ["radio", "wrap:gumwood wrap:enamel", "We have a second wrapper. “Kept.” “Your.” I tried them both ways on the air. Four people called in, and one of them was crying."],
   ["juno", "juno3", "I lay down last night, all the way flat. The ceiling’s very nice. I’d never seen it."],
   ["juno", "old:juno3", "I bring people to this dock now, and they get off here. Saves me the trip to the mainland."],
   ["juno", "wrap:canals", "“See,” it says. One word, on a candy wrapper. I’ve had longer letters from the harbor board."],
@@ -426,7 +426,7 @@
   ["rosa", "juno3", "Captain Juno’s down in my book as “just passing.” Three visits of just passing."],
   ["rosa", "did:hopeful3:tip", "That résumé’s back, and it’s damp. Under “can you swim” it says “we’ll see.”"],
   ["dot", "juno3", "Juno came in for a loaf and stayed awake the whole time. I nearly didn’t know what to do."],
-  ["dot", "old:dot3 juno3 !home2", "No old post turned up, I suppose? No. Well. My mother asks after the place, that’s all. She never says why."],
+  ["dot", "old:dot3 juno3 !home2", "No old mail turned up, I suppose? No. Well. My mother asks after the place, that’s all. She never says why."],
   ["gus", "juno3", "Captain Juno’s on time now. I’ve set three clocks by it, and they all agree. It’s unsettling."],
   ["gus", "juno2 !home4", "I held a magnet to your waiting-room clock. It’s still ten past four. My spoons aren’t where I left them."],
   ["pip", "did:swan:drawer", "You met a swan with PEDALS? Does it know? Don’t tell it."],
@@ -459,7 +459,7 @@
   ["fern", "wrap:papilla", "“And,” says that wrapper. I like it. Most things ought to stop there."],
   ["rosa", "fern2", "Fern’s down in the book twice a year, for ever. She asked if she could water something while she waits."],
   ["rosa", "did:hopeful5:rest", "That résumé’s back, with straw in it. Under “weaknesses” it says “likes everybody.”"],
-  ["dot", "fern3", "Fern came round for supper! She brought a mushroom and she didn’t let us eat it."],
+  ["dot", "fern3", "Fern came over for supper! She brought a mushroom and she didn’t let us eat it."],
   ["gus", "fern2", "Fern asked me if a light can go on by itself, across the street. I said not without somebody."],
   ["pip", "did:barber:polish", "A SNAIL cut his hair? How long did it take? Can he do mine on a school day?"],
   ["quill", "did:choir:tip", "You sang bass with the frogs! I know how that one ends. He wakes up, and there’s a rivalry."],
@@ -467,7 +467,7 @@
   ["germ", "beat:shaggy", "You’re the one who gave him the bath! He smells of soap. We keep not recognizing him."],
   ["letter", "old:beat:crater", "You sat with me until I stopped. I am a pond now. A frog has moved in, and I am trying not to be proud."],
   ["radio", "fern3", "A listener asks what that humming is, out past the meadow. It’s the wind, says everyone. I held up a finger. There was no wind."],
-  ["quill", "quill1", "My sinus has cleared. I said so on air. Somebody rang in and wept. It may have been a wrong number."],
+  ["quill", "quill1", "My sinus has cleared. I said so on air. Somebody called in and wept. It may have been a wrong number."],
   ["quill", "quill2", "I bite on pencils with the other side now. The crown’s for special occasions. Toast."],
   ["quill", "quill3 !home3", "I keep that last note of theirs in my head. I’d like to be wrong about it. I’m out of practice."],
   ["quill", "old:quill3 !home3", "Theory fourteen. A.L. is A Lantern, and S. is Somebody’s. I can feel I’m getting close."],
@@ -477,7 +477,7 @@
   ["rosa", "did:hopeful6:tip", "That résumé’s back, twice. It says everything on it twice. I’ve filed it twice."],
   ["pip", "quill2", "Rosa’s other bowl comes back CLEAN. I asked if it was a dog. She said dogs don’t dry up after."],
   ["nell", "quill3", "I heard about that note. People do come back, you know. I’ve a whole train of them, most nights."],
-  ["fern", "quill2", "Quill rang me at three to ask if I’d hummed something. I said it wasn’t me. I was up, though."],
+  ["fern", "quill2", "Quill called me at three to ask if I’d hummed something. I said it wasn’t me. I was up, though."],
   ["juno", "quill3", "Quill did a whole show with a numb lip. I understood it better than usual."],
   ["germ", "beat:wisdom", "You’re the one who got the old man up! He’s in four places now, and he’s asleep in all of them."],
   ["germ", "did:jigsaw:tip", "You found where the bone goes! That was MY bone. No, keep it. He looks so happy."],
@@ -494,13 +494,13 @@
   ["rosa", "did:hopeful7:tip", "That résumé came by train. There’s tea on it, in a perfect ring. It’s the neatest thing on there."],
   ["pip", "nell2", "Nell says you can ring a train to stop. Sharks can’t stop. That’s one more for dentist."],
   ["quill", "nell3", "A platform nobody’s on, swept. I know how that ends. No. Do you know, I don’t."],
-  ["gus", "nell2 !home4", "I read your clock Nell’s timetable, for the shame of it. Ten past four. It didn’t even blink."],
+  ["gus", "nell2 !home4", "I read your clock Nell’s schedule, for the shame of it. Ten past four. It didn’t even blink."],
   ["juno", "nell1", "Nell’s train is four minutes late, and she says it’s the sea’s fault. The sea says it was on time."],
   ["dot", "nell3", "Nell had two buns. Then she had two more. I stood there and I nearly cried on the tray."],
   ["marlo", "told1 nell2", "Three a day. Nell’s given me a ticket for every one I don’t have. I’ve enough to get to the moon."],
   ["fern", "nell3", "Your cat went past my gate at dusk, ringing. Straight up the harbor road, like something with an appointment."],
   ["germ", "beat:storm", "You stopped the runaway! I was ON that. I’d like to say thank you, and also I’m going to lie down."],
-  ["germ", "did:box7:bargain", "You opened somebody’s luggage! It says it was going on holiday. It’s going to go anyway."],
+  ["germ", "did:box7:bargain", "You opened somebody’s luggage! It says it was going on vacation. It’s going to go anyway."],
   ["letter", "old:beat:storm", "Dear Timmy, I have been stood still for a week. There is so much to look at. Did you know about hedges? Yours, in the siding."],
   ["letter", "old:beat:gauge", "I am at a hundred and eighteen. I sat in a deck chair and nobody hit me. I am writing to everyone I know."],
   ["radio", "nell3", "And the night train’s late, for the best of reasons: it stopped. If you were on the platform, and it’s you we think it is, it’ll stop tomorrow, too."],
@@ -529,7 +529,7 @@
   ["germ", "did:teller:swap", "She told your fortune? She told me I’d meet somebody small in a hat. And here I am. Meeting you."],
   ["germ", "beat:ringmaster", "You saw who’s under that hat? We all knew. We thought it’d be rude to say."],
   ["letter", "old:beat:mirrormaze", "You were the best I ever reflected. I have kept one of you, if you don’t mind. It waves. Yours, and yours, and yours."],
-  ["radio", "pip3", "It’s gone three, and there’s music from up the hill. The right way round, tonight. I had something to read you, but I think I’ll just open the window."],
+  ["radio", "pip3", "It’s past three, and there’s music from up the hill. The right way around, tonight. I had something to read you, but I think I’ll just open the window."],
   ["wes", "old:beat:bruxa", "I think about the one who grinds. I’ve made her a small guard. I don’t know where you’d send it."],
   ["wes", "old:did:polisher:polish", "You helped shine that big crown, didn’t you? I’d have liked to see the seam. I bet there’s no seam."],
   ["wes", "old:kit:hygienist", "They tell me you went down in the other hat once, and nobody knew you until you dropped something."],
@@ -579,12 +579,12 @@
    ["Ferry leaves on time", "Passengers were not ready for it. Captain Juno was seen to yawn, once, for pleasure.", "won juno3 at:canals"],
    ["Bridgeworks holds", "Timmy walked the whole wharf last night and nothing fell off it. Engineers are asking what was different.", "won at:bridgeworks"],
    ["Clockmaker rested", "Gus was seen before nine, awake, on purpose. He set the harbor clock right and told it a joke. It’s still running.", "won gus3 at:bridgeworks"],
-   ["Meadow in flower", "Timmy walked back through Papilla Meadows last night and had to be asked not to step on it. He went round. It took an hour.", "won at:papilla"],
+   ["Meadow in flower", "Timmy walked back through Papilla Meadows last night and had to be asked not to step on it. He went around. It took an hour.", "won at:papilla"],
    ["Beast found to be mostly mud", "The terror of the meadow has had a bath. Neighbors who ran from him for years have started to run back.", "won fern3 at:papilla"],
    ["Lights on in Echo Caverns", "Every window in the place was lit when Timmy came up last night. The bats have asked if it could be turned down a little.", "won at:echo"],
    ["Oldest resident gets up", "Old Wisdom has moved for the first time since anyone started counting. He has moved to four new places, and is lying down in all of them.", "won quill3 at:echo"],
    ["Night train on time", "It left when it said, and got there when it meant to. Several passengers were asleep in the wrong place and have asked that it not happen again.", "won at:redline"],
-   ["Train stops where there isn’t a stop", "The conductor says somebody rang. The timetable has been told, and is sitting down. The platform, readers write in to say, was very clean.", "won nell3 at:redline"],
+   ["Train stops where there isn’t a stop", "The conductor says somebody rang. The schedule has been told, and is sitting down. The platform, readers write in to say, was very clean.", "won nell3 at:redline"],
    ["Fair found where there isn’t one", "Timmy came home from the Night Fair with clean hands and no candy. This paper went to look for itself, and found a hill, and some music.", "won at:fair"],
    ["Show ends early, to applause", "The masked gentleman in charge is taking a night off, his first. The audience was one dentist. We hear all of it stood up.", "won pip3 at:fair"],
    ["Quiet night, thanks to someone", "Nothing was heard from below after midnight except, some say, sweeping. The practice had no comment. It had tea.", "won"],
@@ -631,7 +631,7 @@
    ["LOST: left boot, size nine, off the harbor wall.", "FOUND: left boot, size nine. Has a crab in it.", "THE CRAB would like it known that it is paying rent.", "WANTED: right boot, size nine, for a friend of the crab.", "THANK YOU to whoever left the right boot. Both tenants are well.", "FOR SALE: one pair of boots, lived in."],
    ["KEPT: one seat, front row. You’ll know who you are.", "STILL KEPT.", "STILL KEPT. Bring a coat. It gets cold on the way.", "STILL KEPT. No hurry at all.", "STILL KEPT. It’s a good seat.", "STILL KEPT. Of course it is."],
    ["GERM, hard-working, lived in plaque all its life, would like to work with people.", "GERM still looking. Owns a tie.", "DID NOT GET the lighthouse job. Too many stairs for the legs supplied.", "DID NOT GET the bakery job. Ate some of the bakery.", "GERM would like to thank everyone who said “we’ll keep it on file.” How big is the file?", "GERM, very hopeful. Has bought a calendar."],
-   ["LEFT ON THE 11:40: one trombone.", "TROMBONE, still here. Nobody has asked. We ask why.", "TO THE PERSON who rang about a trumpet: no.", "CONDUCTOR seeks trombone lessons, mornings.", "SORRY to everybody on the 11:40.", "TROMBONE, with conductor. Weddings, tunnels."],
+   ["LEFT ON THE 11:40: one trombone.", "TROMBONE, still here. Nobody has asked. We ask why.", "TO THE PERSON who called about a trumpet: no.", "CONDUCTOR seeks trombone lessons, mornings.", "SORRY to everybody on the 11:40.", "TROMBONE, with conductor. Weddings, tunnels."],
    ["LOCKED BOX seeks anyone who knows its password. It has not been told either.", "IT IS NOT “password.” Please stop.", "IT IS NOT “please” either, though thank you.", "LOCKED BOX takes flattery, weekdays, two till four.", "LOCKED BOX wonders what the rest of you do with what’s inside you.", "LOCKED BOX no longer minds. Come and say hello."],
    ["NOTICE: floss, then brush. Signed, One Who Knows.", "NOTICE: brush, then floss. Signed, The Other One.", "BOTH NOTICES are from the same address. We take no side. The Editor.", "NOTICE: he started it.", "NOTICE: Tuesday.", "WE HAVE RUN OUT of room for notices. The Editor."]
   ],
@@ -1024,7 +1024,7 @@
      0.8
     ],
     "says": [
-     "It’s going round. It isn’t lifting anyone.",
+     "It’s spinning. It isn’t lifting anyone.",
      "It squeaks on the same note every time. The canary says it’s flat.",
      ["It’s stopped. The whole hill is quieter, and nobody can sleep.", "dot3"]
     ]
@@ -1282,7 +1282,7 @@
      1
     ],
     "needs": "juno2",
-    "says": ["It’s made from a page of the Molar. It’s the best thing that’s ever been done with it.", "There’s a very small passenger drawn on it, in very neat pencil. A top hat? It’s gone round the corner."]
+    "says": ["It’s made from a page of the Molar. It’s the best thing that’s ever been done with it.", "There’s a very small passenger drawn on it, in very neat pencil. A top hat? It’s gone around the corner."]
    },
    {
     "id": "arrow",
@@ -1457,7 +1457,7 @@
      "It hums, some nights. It’s the wind in the cap, everyone says. There isn’t any wind.",
      "Five notes, and then it waits, as if it’s somebody else’s turn.",
      "It learned that from a bird, they’ll tell you. No bird stays on one song for that long.",
-     ["There’s a ring of stones round it, worn smooth on two sides. One side’s much lower down.", "fern2"]
+     ["There’s a ring of stones around it, worn smooth on two sides. One side’s much lower down.", "fern2"]
     ]
    },
    {
@@ -1509,7 +1509,7 @@
     ],
     "says": [
      "It’s nearer than it was. Hills aren’t supposed to be.",
-     "There’s a path that goes most of the way there, and then turns round in a hurry.",
+     "There’s a path that goes most of the way there, and then turns around in a hurry.",
      ["It’s only a hill, now. The other one’s down by the pond, being dried.", "fern3"]
     ]
    },
@@ -1777,7 +1777,7 @@
     "needs": "nell1",
     "says": [
      "“S. wanted the window seat. S. always wants the window seat.” A.L.",
-     "“Slept past our stop. Went all the way round. Nobody minded.” A.L.",
+     "“Slept past our stop. Went all the way around. Nobody minded.” A.L.",
      ["“Last train tonight. S. waved until the tunnel.” A.L.", "nell3"]
     ]
    },
@@ -1819,7 +1819,7 @@
      -29,
      1
     ],
-    "says": ["Two red cells, playing snap. A thousand times round the line today, and it’s still her turn.", "They both have the same card. They both always have the same card."]
+    "says": ["Two red cells, playing snap. A thousand times around the line today, and it’s still her turn.", "They both have the same card. They both always have the same card."]
    },
    {
     "id": "trombone",
@@ -1953,7 +1953,7 @@
      36,
      0.8
     ],
-    "says": ["It’s playing by itself, back to front. It stops before the last note, like somebody who’s lost a name.", "The paper roll’s in the wrong way round. Whoever did it did it very neatly."]
+    "says": ["It’s playing by itself, backward. It stops before the last note, like somebody who’s lost a name.", "The paper roll’s in backward. Whoever did it did it very neatly."]
    },
    {
     "id": "mint",
@@ -1983,7 +1983,7 @@
      60,
      0.8
     ],
-    "says": ["Row after row of seats, and a show every night at eight. Nobody’s told it that nobody’s coming.", "There’s a pair of stilts leaning on the back. Somebody’s sewn trousers on them."]
+    "says": ["Row after row of seats, and a show every night at eight. Nobody’s told it that nobody’s coming.", "There’s a pair of stilts leaning on the back. Somebody’s sewn pants on them."]
    },
    {
     "id": "poster",

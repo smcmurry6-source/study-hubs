@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-27 · DP-20, balance and feel.** Ran 20 careers over 200 nights apiece and measured staff and rooms separately.
+Adjusted boss health by route at Depth 0. Fixed Rosa’s missing position in two endings, drew the chair tape and pails,
+revised the dialogue and reduced the cost of wide practice views. A fresh checker reviewed the game’s dental lines
+and rechecked the corrections. See the [results and listening list](verify/dp-20/README.md).
+
 **2026-12-26 · DP-19b, Crown Harbor.** Redrew the 26 pieces against Railroad and Safari after Sam saw the first sheets.
 Collections shows three groups and the server's progress. A paid night or case offers to equip new pieces. Study awards
 use the gold card. Boards has 15 extra trophies and the main case has two. On a throwaway database, `xp.js` exercised

@@ -96,7 +96,7 @@ module.exports = function yard(w) {
   function light(c, far) {
     const { light: k, gold, dull, dir, s, high } = look(), day = DAY[s.name], was = DAY[s.was], tone = f => mix(was[f], day[f], s.turned), v = [(dir[0] - dir[2]) * Math.SQRT1_2, dir[1] * .866 - (dir[0] + dir[2]) * .3536, (dir[0] + dir[2]) * .6124 + dir[1] * .5], sunny = .47 * step(-4, 11, high) * (1 - .62 * dull), byDay = sunny > .12;
     const bg = mix(mix(NIGHT, tone('bg'), k), DUSK, gold * .55), warm = mix([1, 1, 1], tone('warm'), k), grade = mix(warm, [1.17, .97, .84], gold * .8), gray = dull * k * .5;
-    return { up: [0, .866, .5], amb: [lerp(.13, .25 + gray * .16, k) + gold * .035, .07, 0, 0], moon: byDay ? [...v, sunny] : [-.45, .72, .53, .13 + .06 * gold], moonC: byDay ? [...mix([1.1, 1.02, .86], [1.6, .92, .5], gold), 1] : [...mix([.6, .8, 1.35], [1.3, .75, .8], gold), 1], sun: byDay ? [.72 * (1 - dull * .8), 70, 0, 0] : [0, 0, 0, 0],
+    return { practice: true, up: [0, .866, .5], amb: [lerp(.13, .25 + gray * .16, k) + gold * .035, .07, 0, 0], moon: byDay ? [...v, sunny] : [-.45, .72, .53, .13 + .06 * gold], moonC: byDay ? [...mix([1.1, 1.02, .86], [1.6, .92, .5], gold), 1] : [...mix([.6, .8, 1.35], [1.3, .75, .8], gold), 1], sun: byDay ? [.72 * (1 - dull * .8), 70, 0, 0] : [0, 0, 0, 0],
       fog: [-1000, 1, 0, 0], fogC: [0, 0, 0, 1], bg0: bg, bg1: bg, edge: [c[0] + 8, w.E.vh - c[1] + 4, far, 1], warm: mix(grade, [.93, .97, 1.02], gray), vig: lerp(.42, .16, k), bloom: lerp(.55, .3, k) };
   }
   return { look, greens, draw, weather, light, dressed, brolly, ground };

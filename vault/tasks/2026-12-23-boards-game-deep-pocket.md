@@ -56,8 +56,8 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Sam has played it and said what to keep and change ("I like it"; "Clinic looks good"; "1mb is good")
 - [x] Sam's call on the launch: "Boards hub should launch with the game", with all 8 regions finished
 - [x] The full plan, with Sam's answers
-- [ ] Night length: 14 to 18 questions in only a bit over half of cleared nights, against a target of 90% (DP-02). In DP-04 the middle night is about 10 to 15
-      minutes (worked out, not timed on a person: see the log). Sam's nights at the first ▲ say whether the long ones matter; if they do, the path has to be a fixed length
+- [x] DP-20 settled the route adjustment and kept branching. [Results](../../docs/boards/game/RULES.md#dp-20-on-the-finished-game).
+- [ ] DP-21 time actual nights on phones. The 90% length goal is still open. Record whether the tails get in the way.
 - [ ] A finished night pays XP and the arcade's crowns, now that `migration_v110.sql` is applied (since DP-04 only its answers pay, as they always did)
 - [x] `migration_v110.sql` applied (2026-12-23)
 - [x] `migration_v111.sql` applied (2026-12-23, Sam in chat: "Merge the migration"), in `supabase/schema.sql` here; its job, `sh-game`, runs every 5 minutes
@@ -82,10 +82,10 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] The almanac's pages for people and letters, which [WORLD.md](../../docs/boards/game/WORLD.md) lists (DP-18e, 2026-12-26). Songs are its Radio page (DP-10c, 2026-12-24)
 - [x] Ten weekly challenge stamps count toward the third "boards" milestone (DP-19)
 - [x] The opening is a script of its own, `open.js` (DP-10b, 2026-12-24), since `pocket.js` is nearly at its 180 KB: new code goes in `more.js`
-- [ ] All six staff add 11.3 points to the win rate at 60% right, and with every room finished 23.7: look again in DP-20 ([RULES.md](../../docs/boards/game/RULES.md))
+- [x] Kept the six staff perks after measuring all six together. (Reviewed in DP-20.)
 - [x] The ten radio tunes for finished sets of decorations (DP-10c, 2026-12-24)
 - [ ] Someone listens to the rain, wind, birds and crickets: they were measured, not heard
-- [ ] The rooms at level 3 add 15.7 points to the win rate at 60% right, against 8 planned for level 1: look again in DP-20 ([RULES.md](../../docs/boards/game/RULES.md))
+- [x] Kept the level 3 perks after checking the full practice. (Reviewed in DP-20.)
 - [ ] A practice with every room at level 3 was very full to look at: Sam called it "a bit cramped" (2026-12-24) and every room is a third bigger each way now (DP-08c). Sam's word on the new size
 - [x] Build the Crown Harbor collection and Boards trophies ([REWARDS.md](../../docs/boards/game/REWARDS.md), DP-19b, 2026-12-26).
 - [ ] At launch, once main serves the Crown Harbor drawings, apply migration_v112.sql and update the pending list.
@@ -108,7 +108,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] The opening's theme arranged to its five scenes ([OPENING.md](../../docs/boards/game/OPENING.md)): done in DP-10c, 2026-12-24
 - [x] The cat is named Mason, by Timmy, in the opening (Sam, 2026-12-25): DP-16c, 2026-12-25
 - [x] Sam's yes or no: did Linwood call the cat Floss? Yes (2026-12-25)
-- [ ] The finale has Linwood call the cat Floss, which pays off the crates' "not the cat" (DP-18)
+- [x] Linwood calls the cat Floss in the finale (DP-18). (Reviewed in DP-20.)
 - [x] **Sam reads the ending's script**, [FINALE.md](../../docs/boards/game/FINALE.md), and answers its six questions: yes to all six, 2026-12-26. Its five briefs, DP-18a to DP-18e, are in BUILD.md
 - [x] Sam says go for DP-18a: "go, fix the Gumwood bug and build DP-18a", 2026-12-26
 - [x] Sam says go for DP-18b, the last night: "go for dp-18b", 2026-12-26
@@ -119,9 +119,9 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Sam says go for DP-18e (the friendship scenes): "Start e in a new session", 2026-12-26
 - [x] Before DP-19 adds anything to the save or to `pocket.js`: make room in both. Done 2026-12-26: 8.3 KB free in `pocket.js`, 4.8 KB in the largest save (BUILD.md, under DP-18e)
 - [x] Before the ending is built: the acts open one after another (BUG-216), and a slow second tap on Collect (BUG-215), both in [the bug log](../release/bug-log.md)
-- [ ] British phrases in the finished game's lines ("rang", "the post", "go round", "the maths"...) put into American English: `src/boards/pocket/data/` and the films. The ending's script has none
+- [x] American English pass through dialogue, encounters and films. (Reviewed in DP-20.)
 - [ ] Small scenes for each season after the ending ([WORLD.md](../../docs/boards/game/WORLD.md), "After"): not in the script
-- [ ] The secondhand chair's tape and the buckets in the corners (OPENING.md) aren't drawn: with DP-20's look at everything
+- [x] Tape on the chair and buckets in the corners, level 1 only. (Reviewed in DP-20.)
 - [x] The almanac's page of eight gaps for the wrappers' words (DP-10a, 2026-12-24); Gumwood's is saved as `wrap:gumwood`
 - [x] Room in the save: its very largest is 30,179 of 31,744 bytes at DP-10a, and the test stops at 31,109 (2026-12-24)
 - [ ] Sam's word on the story's outline ([OUTLINE.md](../../docs/boards/game/OUTLINE.md), sent 2026-12-24): nothing waits for it
@@ -224,5 +224,10 @@ at the first unticked brief, on `claude/boards-hub`.
 
 - 2026-12-26. **DP-19b built.** Sent both contact sheets and redrew the set to match the others. Tested the migration on a copy.
   The first-night browser test puts the headlamp on from the pay sheet. The private Claude play link still needs the rewards update.
+
+- 2026-12-27. **DP-20 built.** [Review, measurements and listening list](../../docs/boards/verify/dp-20/README.md).
+  Rechecked the corrected clinical lines independently. Keep the private Claude play link update pending through DP-20.
+- [ ] The 60 instrument cards have no real-world backs. Add the planned sourced explanations and get a fresh check before calling them verified.
+- [ ] DP-21 check the wide harbor view on real hardware and listen to the effects and music in the review.
 
 ## Outcome

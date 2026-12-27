@@ -1,4 +1,4 @@
-/* How the story ends there: a show at eight with nobody at it, Pip's last visit, five notes the right way round, every light stopping, a mask, the seat in the front row, and a sentence with no gaps left in it.
+/* How the story ends there: a show at eight with nobody at it, Pip's last visit, five notes the right way around, every light stopping, a mask, the seat in the front row, and a sentence with no gaps left in it.
    ending.js says what a film is, and lends this one its tools; it's in the region's own script (regions/fair.js). It doesn't say who the seat is for: the finale does */
 'use strict';
 const { PI, clamp, lerp, C } = require('./kit.js'), looks = require('./looks.js'), { REGULARS } = require('../data/town.js');
@@ -15,7 +15,7 @@ module.exports = ({ said, look, person, tim, BED, note, desk, PIN, PINS }) => {
     beats: [
       { s: 'tent', ms: 4400, still: 2, fx: [[.7, 'applauded']], alt: 'Inside the big tent, with every lamp lit and one spotlight. The Ringmaster, very tall, bows to row after row of empty seats. One seat in the front row has a ribbon on it.' },
       said('fair', 0, 5200, { alt: 'The practice, in the evening. Pip is in the chair, and Timmy is beside the chair.' }), said('fair', 1, 4400), said('fair', 2, 4300),
-      { s: 'tent', ms: 6800, still: 4.4, fx: [[.7, 'gapped']], alt: 'The big tent again. Five notes come in under the canvas, whistled, and the right way round. The Ringmaster stops with one arm in the air.' },
+      { s: 'tent', ms: 6800, still: 4.4, fx: [[.7, 'gapped']], alt: 'The big tent again. Five notes come in under the canvas, whistled, and the right way around. The Ringmaster stops with one arm in the air.' },
       { ...said('fair', 3, 7600), s: 'dark', still: 5, fx: [[.2, 'darkened'], [4.2, 'unmasked']], alt: 'The lamps go out, a row at a time, until there’s only the spotlight. The Ringmaster takes off the mask.' },
       { s: 'small', who: 'Somebody small', say: 'You’re not him.', ms: 5200, still: 2.6, fx: [[1.5, 'sweet']], alt: 'An empty coat, a hat and a pair of stilts, in a heap. Beside them is a very small germ, all sugar, looking up at the lamp on Timmy’s head.' },
       { ...said('fair', 5, 7600), s: 'seat', still: 6, alt: 'The Night Fair, put right, with somebody in every seat of the big wheel. Sweet is in the front row under a blanket. The seat beside it has a ribbon on it, and nobody in it.' },

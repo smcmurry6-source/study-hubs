@@ -91,13 +91,13 @@ wrapper(v) { wrap = v; }, ribbon() { }, tilt() { }, reset() { asleep = false; },
 def("regions/canals-quiet.js", function(module, require){
 'use strict';
 const { TAU, C, hex } = require("world/kit.js"), SNOW = hex('#e8f1fc');
-module.exports = { key: 'q_can', x: 42, y: 11, fps: 2, light: [[0, 40, 80, 130, .65, C.warm, .06]], say: 'Two of them in a gondola, asleep: somebody with a mustache, and a lump of sugar on his front. The gondola is going round and round.',
+module.exports = { key: 'q_can', x: 42, y: 11, fps: 2, light: [[0, 40, 80, 130, .65, C.warm, .06]], say: 'Two of them in a gondola, asleep: somebody with a mustache, and a lump of sugar on his front. The gondola is spinning around.',
 more(E, X, Y, t) { for (let i = 0; i < 5; i++) { const a = i * TAU / 5 + t * .5, k = .5 + .5 * Math.sin(t * 2 + i * 2); E.fx(2, X(50 * Math.cos(a)), Y(-5 + 13 * Math.sin(a)), 70, 1 + 2 * k, 1 + 2 * k, 0, 0, SNOW, .7 * k, true); } } };
 });
 def("world/canals-film.js", function(module, require){
 'use strict';
 const { PI, clamp, lerp, C } = require("world/kit.js"), M = require("world/atlas.js").mat, looks = require("world/looks.js"), { STAFF, REGULARS } = require("data/town.js");
-module.exports = ({ said, look, person, tim, BED, word, SEA }) => {
+module.exports = ({ said, look, person, tim, BED, word, ROSA, SEA }) => {
 const CREW = [['lodger', -52, 0], ['fourthcanal', -26, 2], ['wisp', 0, 1], ['faecalis', 28, 3], ['rafter', 56, 1]], CARVED = [-24, -26];
 return {
 song: 'story', heard: { quay: null, chair: 'funny', wall: 'uneasy', desk: 'sad', ferry: null }, air: { quay: 'canals', chair: 'practice', wall: 'canals', desk: 'practice', ferry: null },
@@ -196,9 +196,9 @@ as: { riddle: { name: 'Help it study' }, tip: { name: 'Be its first passenger', 
 bye: { tip: 'And did you enjoy the not moving?', drawer: 'I looked just like one, didn’t I?', right: 'It writes that on the oar.', wrong: 'It writes that on the oar as well.', no: 'Mind the gap. It’s all gap.' } },
 { id: 'box3', sprite: 'box3', name: 'A locked box, floating by', says: '“Password,” says the box, going past. “Quickly.”', offers: ['bargain', 'riddle', 'rest'], keep: ['bargain'], asks: 'The box is nearly under the bridge',
 as: { riddle: { name: 'Shout one' }, bargain: { name: 'Grab the handle' }, rest: { name: 'Float along with it' } },
-bye: { bargain: 'You’re in now, aren’t you?', rest: 'We went nowhere. It was perfect.', right: 'It says something. It’s mostly bubbles.', wrong: 'No. And there’s a crab on me.', no: 'I’ll be round again at ten!' } },
+bye: { bargain: 'You’re in now, aren’t you?', rest: 'We went nowhere. It was perfect.', right: 'It says something. It’s mostly bubbles.', wrong: 'No. And there’s a crab on me.', no: 'I’ll be back again at ten!' } },
 { id: 'troll', sprite: 'troll', name: 'A troll, under his bridge', says: '“Toll,” says the troll. “It’s one song. I do the singing.”', offers: ['rest', 'tip', 'bargain'], keep: ['rest'],
-as: { rest: { name: 'Hear all nine verses' }, tip: { name: 'Hold the hat round', text: 'There’s $40 in it. He says you’ve earned that.' }, bargain: { name: 'Join in' } },
+as: { rest: { name: 'Hear all nine verses' }, tip: { name: 'Pass the hat', text: 'There’s $40 in it. He says you’ve earned that.' }, bargain: { name: 'Join in' } },
 bye: { rest: 'Nobody’s ever stayed for the goat.', tip: 'They paid me to stop. Same money!', bargain: 'You were flat. I was moved.', no: 'I’ll sing it after you, then.' } },
 { id: 'swan', sprite: 'swan', name: 'A swan, number seven', says: '“I’m a swan,” it says. It has pedals. Nobody’s said anything.', offers: ['drawer', 'swap', 'polish'], keep: ['drawer'],
 as: { drawer: { name: 'Say what a fine swan' }, swap: { name: 'Look under the seat' }, polish: { name: 'Oil its “feet”' } },

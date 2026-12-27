@@ -166,7 +166,7 @@ module.exports = () => {
       late(t, i) {
         surgery(i || t > 1 ? 1 : 0); one('rosaside', i === 5 ? 'talk' : 'stand', i === 5 ? chat(t, .2, 1.8) : idle(t, 3), -68, -3, 14); const hum = Math.floor((t - .6) / .85);
         if (i === 4) chair('up', t > 1.7 ? 1 - chat(t, 1.7, 3.6) : 0); else if (i === 5) chair('up', 0); else if (i === 6) { if (t < 1.3) chair('up', 2); else chair('shut', 1 - chat(t, 1.5, 2.9)); } else chair('hum', k.still ? 0 : hum < 0 || hum > 4 ? 2 : hum % 2);
-        /* five of them, the way round they go */
+        /* five of them, the way around they go */
         if (i === 7) [0, 4, 2, 7, 5].forEach((up, n) => { const q = t - .6 - n * .85; if (q < 0 || q > 3.2) return; const x = -34 + n * 9 + q * 5, y = 66 + up * 1.6 + q * 9, a = Math.min(1, q * 5) * Math.min(1, (3.2 - q) * 1.2); box(x, y, 200, 1.5, 1, C.gold, a); box(x + 1.5, y + 3.5, 200, .5, 3.5, C.gold, a); box(x + 2.5, y + 6, 200, 1, .5, C.gold, a); E.fx(1, X(x), Y(y + 2), 199, 8, 8, 0, 0, C.gold, .22 * a, true); });
         const pan = i === 4 ? ease(.9, 2.3, t) : 1; return { who: lerp(140, i === 5 ? -56 : -34, pan), cam: i === 4 ? [lerp(118, -8, pan), 48, lerp(110, 132, pan)] : i === 5 ? [-30, 50, 126] : i === 6 ? [-16, 50, 108] : [-10, lerp(52, 62, ease(0, 5, t)), lerp(108, 134, ease(0, 5, t))], env: NIGHTLY };
       },
@@ -214,7 +214,7 @@ module.exports = () => {
   }, {
     id: 'home2', song: 'homeward', heard: { attic: 'sad', letter: 'sad', street: 'uneasy', door: 'funny', desk: 'story' }, air: { attic: null, letter: null, street: null, door: null, desk: 'practice' }, turns: { attic: ON, letter: ON, street: ON, door: ON, desk: ON }, wide: { attic: 232, letter: 232, desk: 236 }, sets: mail,
     beats: [
-      say('attic', 'Quill, on the radio', 'It’s gone three. If you’re awake, so am I.', 'An attic, late, lit by one lamp. A small old radio, and a telephone. An armchair, and beside it a very small chair, empty. The envelope is on his knee, still shut. Mason is on the envelope.', { still: 3.6 }),
+      say('attic', 'Quill, on the radio', 'It’s past three. If you’re awake, so am I.', 'An attic, late, lit by one lamp. A small old radio, and a telephone. An armchair, and beside it a very small chair, empty. The envelope is on his knee, still shut. Mason is on the envelope.', { still: 3.6 }),
       say('attic', 'Dr. Linwood', 'Every letter went in at that door. I thought I knew what they said.', 'He’s telling the cat. Out of the window, across the street, is the practice, and the slot in its front door.', { still: 3.6 }),
       say('letter', 'Maggie', 'I’m fine, Abe. I was never angry.', 'The letter fills the picture. It’s in a round, floury hand, and it’s dated that spring.', { fx: [[.1, 'page']] }),
       say('letter', 'Maggie', 'It was one tooth. You looked after all the others.'),

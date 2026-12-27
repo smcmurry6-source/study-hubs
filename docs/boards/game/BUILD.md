@@ -398,8 +398,10 @@ is being built.
   *Done 2026-12-26.* The collection uses the site drawings and the three groups in `sets.mjs`. The pay and case sheets wait for the save.
   The bank and exam use the same claim. For the next session, keep the save keys in [REWARDS.md](REWARDS.md) and retest with `xp.js`.
   **Leave v112 pending through DP-21. Apply at launch only after main serves the art.**
-- [ ] **DP-20 Balance and feel.** The simulator on the finished game, 20 scripted long-term players over 200 nights, every animation and
+- [x] **DP-20 Balance and feel.** The simulator on the finished game, 20 scripted long-term players over 200 nights, every animation and
   sound looked at again, the slowest screen made fast, dental facts on cards and germs checked by a fresh-context checker.
+  *2026-12-27.* [Balance results](RULES.md#dp-20-on-the-finished-game) and [review](../verify/dp-20/README.md). The standard night adapts more to the route. The 90% length target remains unmet.
+  DP-21 should check zoomed-out lighting on phones, time real nights and listen to the listed sounds. The instrument cards only have game effects.
 - [ ] **DP-21 Everyone and every phone.** Keyboard, screen reader, reduced motion, 320 px, landscape, simple graphics, a slow phone, a lost
   connection, a full device. **▲ Sam and a few friends play it on their own phones** for a week, on a preview.
 - [ ] **DP-21b The showcase video.** Sam, 2026-12-24: "When deep pocket is done, make a roughly 5-10 minute video showcasing the game, art, and vibes". It comes here because the game is
