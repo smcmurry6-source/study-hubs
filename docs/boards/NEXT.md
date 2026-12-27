@@ -114,7 +114,7 @@ For coagulation, distinguish factor II (prothrombin) from IIa (thrombin). One ex
 conflates them. The record's claim distinguishes them and the questions avoid the source's wording.
 
 **Micro Parts A and B complete** (U3, 2026-12-18). All 60 checked, including 18 across five cases.
-The next available ID is `b-micro-0165`. Keep the [source limits](verify/micro-notes/review.md) in mind for
+Second questions drafted (2026-12-26): 24 new standalones (`b-micro-0165` to `b-micro-0188`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/micro-second-r1/`). The next available ID is `b-micro-0189`. Keep the [source limits](verify/micro-notes/review.md) in mind for
 Sam's ten-question spot check. The build now measures the combined gzip size of the content files (1.5 MB limit).
 
 **Physio Parts A and B complete** (U2, 2026-12-18). All 36 checked, 11 across three cases.

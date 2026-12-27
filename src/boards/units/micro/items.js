@@ -1215,7 +1215,1125 @@ const items = [
     diff: 2,
     concept: "prion-distinction",
     sec: "micro-sterility",
-    checked: R2 }
+    checked: R2 },
+ {
+   id: 'b-micro-0165',
+   lec: 'micro',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 42 years old',
+     cc: '"My back gums feel swollen when I floss." (3 weeks)',
+     hx: [
+       'Brushes once daily with manual brush',
+       'Seasonal allergies'
+     ],
+     findings: [
+       'Heavy plaque obstructing gingival crevice at tooth 30',
+       'No cavitated lesions noted'
+     ]
+   },
+   stem: 'Despite airflow through the open mouth, anaerobic bacteria expand inside the thickened deposit. Which factor best explains this shift?',
+   choices: [
+     'Salivary clearance pushes anaerobes deep into the crevice',
+     'Crevicular fluid lacks phagocytes and protective antibodies',
+     'Aerobes deplete local oxygen inside the blocked crevice',
+     'Chewing traps fresh oxygen beneath the outer biofilm'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'As heavy plaque blocks the gingival crevice, conditions shift toward anaerobiosis because aerobic members of the mixed biofilm consume available oxygen locally. That allows anaerobes such as Porphyromonas to grow alongside Streptococcus and Actinomyces. The chewing option is the most tempting distractor to misread, but chewing mixes organisms into saliva to help clear them rather than packing oxygen underneath plaque.',
+   why: [
+     'Chewing and saliva help suspend microbes so swallowing or spitting clears them; they do not drive anaerobes into the sulcus.',
+     'Gingival crevicular fluid actually contains both immunoglobulins and phagocytic cells, so absent defenses do not explain this shift.',
+     'Correct. Crevicular obstruction limits exchange while aerobes consume oxygen in the mixed biofilm, creating anaerobic niches.',
+     'Trapping oxygen beneath the biofilm would discourage strict anaerobes, and chewing promotes salivary clearance instead.'
+   ],
+   cue: 'Blocked crevice plus hungry aerobes leaves anaerobes room to grow.',
+   refs: [
+     'OBF-1',
+     'OBF-2',
+     'OBF-4',
+     'OBF-9',
+     'OMI-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK7',
+   cog: 3,
+   diff: 2,
+   concept: 'oral-niches',
+   sec: 'micro-biofilm',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0166',
+   lec: 'micro',
+   type: 'mcq',
+   stem: 'Free-floating bacteria die rapidly when exposed to a chemical disinfectant, whereas identical bacteria inside a mature surface biofilm survive longer under the same exposure. Which feature of the biofilm matrix primarily accounts for this difference?',
+   choices: [
+     'The extracellular gel limits direct agent contact',
+     'Calcified mineral deposits replace the entire organic gel',
+     'Water channels enzymatically inactivate chemical agents on entry',
+     'Quorum signals convert attached cells into dormant endospores'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Sessile bacteria embedded in extracellular polymeric substances are harder to reach than planktonic cells because the hydrated matrix physically restricts contact between a disinfectant and the microbes. Mineral hardening describes calculus rather than an intrinsic trait of every mature biofilm gel. Water channels are a tempting choice because they cross the matrix, yet they transport nutrients, gases, and waste rather than degrading chemical agents.',
+   why: [
+     'Correct. The polysaccharide-rich gel surrounds cell clusters and restricts disinfectant contact, though protection is only relative.',
+     'Heavy plaque can calcify into calculus, but an uncalcified biofilm matrix still consists of a hydrated organic gel.',
+     'Open channels allow circulation of nutrients, gases, and wastes throughout the matrix; they do not enzymatically destroy disinfectants.',
+     'Autoinducers trigger density-dependent gene changes during quorum sensing, whereas dormant endospores form only in specific genera like Bacillus and Clostridium.'
+   ],
+   cue: 'EPS shields sessile cells by limiting direct contact.',
+   refs: [
+     'OBF-6',
+     'OBF-7',
+     'OBF-8',
+     'OBF-10',
+     'OBF-12',
+     'SPO-4',
+     'SPO-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC22',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'matrix-function',
+   sec: 'micro-biofilm',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0167',
+   lec: 'micro',
+   type: 'mcq',
+   stem: 'A researcher tests a Streptococcus mutans strain lacking surface protein P1 on a saliva-coated enamel slab in sucrose broth. Which process is most directly impaired by this mutation?',
+   choices: [
+     'Initial formation of the salivary protein layer',
+     'Conversion of dietary glucose into plaque dextran',
+     'Fermentation of fructose into organic lactic acid',
+     'Adhesion of the bacterium to salivary agglutinin'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Protein P1 is a surface adhesin of Streptococcus mutans that attaches to salivary agglutinin coating the tooth surface, representing one key adhesion mechanism in plaque. Removing P1 directly weakens that attachment step rather than host-driven coating of enamel. Glucose-derived dextran formation is the most tempting wrong answer because it also builds plaque structure, yet it stems from sucrose breakdown rather than P1 binding.',
+   why: [
+     'Saliva deposits proteins and carbohydrates onto clean enamel before bacteria arrive, so a bacterial P1 defect does not block it.',
+     'Plaque bacteria cleave sucrose and use glucose to assemble dextran independently of the P1 surface adhesin.',
+     'Lactic acid comes from fermenting fructose cleaved from sucrose, a metabolic pathway separate from P1-mediated attachment.',
+     'Correct. Losing adhesin P1 directly disrupts binding between Streptococcus mutans and salivary agglutinin on the coated enamel.'
+   ],
+   cue: 'Missing P1 breaks the link to salivary agglutinin.',
+   refs: [
+     'OMI-1',
+     'OMI-2',
+     'OMI-3',
+     'OBF-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC22',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'mutans-adhesion',
+   sec: 'micro-pathogens',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0168',
+   lec: 'micro',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 58 years old',
+     cc: '"I started feeling hot and shaky yesterday." (1 day)',
+     hx: [
+       'Hospitalized with confirmed gram-negative bloodstream infection',
+       'Controlled hypertension'
+     ],
+     findings: [
+       'Oral mucosa intact with mild plaque',
+       'Temperature 101.6 °F'
+     ]
+   },
+   stem: 'Follow-up blood cultures show no surviving bacteria, yet fever and generalized inflammation persist. Which bacterial component most directly explains this ongoing response?',
+   choices: [
+     'Glycine-blocking exotoxin secreted by living cells',
+     'Lipid A released from lysed outer membranes',
+     'Teichoic acid released from thick cell walls',
+     'Peptide bridges lost during active binary fission'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Gram-negative outer membranes contain lipopolysaccharide (endotoxin), which can be shed during binary fission or when dying bacteria break apart. Its lipid A moiety triggers fever and generalized inflammation even after viable cells are cleared in this confirmed infection. Teichoic acid is tempting because it is another wall component, but it belongs to typical gram-positive envelopes rather than gram-negative outer membranes.',
+   why: [
+     'Exotoxins such as the glycine-blocking tetanus neurotoxin are proteins released by living pathogens and cause specific host effects rather than generalized fever after gram-negative lysis.',
+     'Correct. Disintegrating gram-negative outer membranes release endotoxin whose toxic lipid A portion drives inflammation and fever.',
+     'Embedded teichoic acids characterize thick gram-positive peptidoglycan walls, not the outer membrane of gram-negative pathogens.',
+     'Peptide bridges cross-link alternating sugars to provide tensile wall strength rather than acting as a fever-inducing toxin.'
+   ],
+   cue: 'Dead gram-negative shells still shed fever-triggering lipid A.',
+   refs: [
+     'BCT-1',
+     'BCT-2',
+     'BCT-3',
+     'BCT-5',
+     'BCT-6',
+     'BCT-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK7',
+   cog: 3,
+   diff: 2,
+   concept: 'toxin-origin',
+   sec: 'micro-bacteria',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0169',
+   lec: 'micro',
+   type: 'mcq',
+   stem: 'In susceptibility testing, vancomycin weakens a bacterium that stains purple on Gram stain but has no effect on one that stains pink. Both build peptidoglycan walls. Which feature of the pink-staining organism best explains this result?',
+   choices: [
+     'Outer membrane blocks access to wall precursors',
+     'Chitin replaces peptidoglycan inside the cell wall',
+     'Thick teichoic acids hide the peptide ends',
+     'Cytoplasmic 80S ribosomes resist drug target binding'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'A pink appearance after safranin counterstaining indicates a typical gram-negative organism with thin peptidoglycan beneath an outer membrane. Large vancomycin molecules cannot penetrate that outer membrane to bind peptide ends on wall precursors. Thick teichoic acids are the most tempting distractor because they relate to wall architecture, but they are a feature of purple-staining gram-positive bacteria that lack an outer membrane.',
+   why: [
+     'Correct. The typical gram-negative outer membrane prevents large vancomycin molecules from reaching peptidoglycan precursor peptide ends.',
+     'Chitin belongs to fungal cell walls, whereas the stem notes both tested bacteria synthesize peptidoglycan.',
+     'Thick peptidoglycan containing teichoic acids retains crystal violet and characterizes purple gram-positive cells, not pink gram-negative ones.',
+     'Animal cells possess cytoplasmic 80S ribosomes; bacteria use 70S ribosomes, and vancomycin targets wall precursors anyway.'
+   ],
+   cue: 'Pink means outer membrane, keeping bulky vancomycin out.',
+   refs: [
+     'BCT-1',
+     'BCT-2',
+     'BCT-3',
+     'BCT-10',
+     'BCT-11',
+     'MYC-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK7',
+   cog: 3,
+   diff: 2,
+   concept: 'wall-crosslinks',
+   sec: 'micro-bacteria',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0170',
+   lec: 'micro',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 29 years old',
+     cc: '"My gums bleed when I floss." (3 weeks)',
+     hx: [
+       'Completed a past course of doxycycline for acne',
+       'Drinks coffee daily'
+     ],
+     findings: [
+       'Plaque along lingual surfaces of lower incisors',
+       'No pockets over 3 mm'
+     ]
+   },
+   stem: 'In susceptible bacteria exposed to doxycycline, which immediate molecular step is blocked?',
+   choices: [
+     'Cross-linking of peptide chains in peptidoglycan',
+     'Binding of peptide ends on wall precursors',
+     'Transfer RNA docking on the 30S subunit',
+     'Peptide bond formation at the 50S subunit'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Doxycycline is a semisynthetic tetracycline that targets the small 30S subunit of bacterial ribosomes. By impeding transfer RNA attachment, it stops amino acids from joining the growing polypeptide chain. Peptide bond formation at the 50S subunit is the most tempting distractor because it also disrupts protein synthesis, yet that site is targeted by macrolides like azithromycin and lincosamides like clindamycin.',
+   why: [
+     'Beta-lactams such as amoxicillin and cephalosporins inhibit penicillin-binding proteins that cross-link peptidoglycan peptides.',
+     'Vancomycin binds the peptide ends of peptidoglycan precursors, physically blocking wall incorporation rather than translation.',
+     'Correct. Tetracyclines such as doxycycline bind the 30S subunit to prevent transfer RNA from associating with the ribosome.',
+     'Interfering with peptide bond formation at the large 50S subunit describes macrolides and lincosamides, not tetracyclines.'
+   ],
+   cue: 'Doxycycline blocks tRNA arrival at 30S.',
+   refs: [
+     'BCT-9',
+     'BCT-10',
+     'BCT-12',
+     'BCT-13'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'ribosomal-target',
+   sec: 'micro-bacteria',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0171',
+   lec: 'micro',
+   type: 'mcq',
+   stem: 'Human cells and bacterial cells both synthesize proteins using cytoplasmic ribosomes, yet drugs such as doxycycline still target bacterial translation selectively. Which difference best explains this selectivity?',
+   choices: [
+     'Bacterial translation relies on peptidoglycan absent from humans',
+     'Bacterial 70S and animal 80S ribosomes differ structurally',
+     'Human cells perform translation without using cytoplasmic ribosomes',
+     'Human ribosomes lack the outer membrane containing LPS'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Selective toxicity for protein-synthesis inhibitors relies on structural differences between bacterial 70S cytoplasmic ribosomes (30S and 50S subunits) and animal 80S cytoplasmic ribosomes. Because both cell types translate proteins, complete absence of the pathway is not required, though selectivity does not guarantee drug safety. The peptidoglycan option is tempting because humans lack that structure, yet peptidoglycan accounts for selectivity of cell-wall drugs rather than doxycycline.',
+   why: [
+     'Humans do lack peptidoglycan, which explains cell-wall inhibitor selectivity, but peptidoglycan does not participate in ribosomal translation.',
+     'Correct. Structural differences between prokaryotic 70S ribosomes and animal cytoplasmic 80S ribosomes allow selective inhibition.',
+     'Animal cells clearly rely on cytoplasmic 80S ribosomes to synthesize proteins, contradicting the claim that they lack them.',
+     'Lipopolysaccharide resides in gram-negative bacterial outer membranes, not around bacterial or human ribosomes.'
+   ],
+   cue: 'Same job, different shape: 70S versus 80S.',
+   refs: [
+     'BCT-3',
+     'BCT-8',
+     'BCT-11',
+     'BCT-12'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'selective-toxicity',
+   sec: 'micro-bacteria',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0172',
+   lec: 'micro',
+   type: 'mcq',
+   fmt: 'except',
+   pbox: {
+     patient: 'Male, 68 years old',
+     cc: '"Half my cheek has burned and blistered." (4 days)',
+     hx: [
+       'History of chickenpox in childhood',
+       'Controlled osteoarthritis'
+     ],
+     findings: [
+       'Unilateral painful vesicles along one side of the face',
+       'No facial paralysis'
+     ]
+   },
+   stem: 'Reactivation of varicella-zoster virus explains this eruption. Each of the following statements about this infection is accurate EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'The virus can remain dormant in nerve cells for decades',
+     'Nerve pain may persist long after skin lesions subside',
+     'An infected nonimmune contact would develop chickenpox first',
+     'An immune contact would develop shingles after exposure'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: "Shingles arises from reactivation of a person's own latent varicella-zoster virus, not from catching shingles directly off another person's rash. A susceptible contact who acquires virus from these vesicles develops chickenpox as the primary illness, so assuming an immune contact catches shingles is incorrect. Postherpetic neuralgia is a tempting distractor to doubt, yet damaged sensory nerves can keep signaling pain long after lesions resolve.",
+   why: [
+     'After primary chickenpox, varicella-zoster virus can lie latent in nerve cells for decades before reactivating along sensory nerves.',
+     'Postherpetic neuralgia causes persistent pain from damaged nerves long after the acute rash and other symptoms subside.',
+     'Nonimmune individuals who acquire varicella-zoster virus from shingles lesions experience chickenpox as their primary infection.',
+     'Correct. This is the exception because shingles requires endogenous viral reactivation; direct exposure does not transmit shingles to an immune contact.'
+   ],
+   cue: 'Shingles reactivates from within; it never passes as shingles.',
+   refs: [
+     'VRL-3',
+     'VRL-4',
+     'ULV-11'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 2,
+   diff: 1,
+   concept: 'varicella-contact',
+   sec: 'micro-viruses',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0173',
+   lec: 'micro',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 38 years old',
+     cc: '"I noticed painless white lines on my tongue." (2 months)',
+     hx: [
+       'No documented immunodeficiency or chronic illness',
+       'Takes no daily medications'
+     ],
+     findings: [
+       'Corrugated, non-scrapable white plaques on both lateral tongue borders',
+       'No palatal nodules'
+     ]
+   },
+   stem: 'Biopsy confirms Epstein-Barr virus consistent with oral hairy leukoplakia. Which conclusion is best supported?',
+   choices: [
+     'This plaque occurs exclusively in people with AIDS',
+     'The causative virus resides mainly in CD4 T cells',
+     'This finding alone cannot establish an HIV diagnosis',
+     'Human herpesvirus 8 typically causes this tongue plaque'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Although oral hairy leukoplakia occurs in some people with AIDS and indicates progression in known HIV infection, the oral lesion alone never establishes HIV status. It can also appear in other immunodeficiencies and rarely in immunocompetent individuals, who still warrant evaluation for underlying causes. Linking the virus to CD4 T cells is the most tempting error because HIV depletes them, whereas Epstein-Barr virus mainly persists in B lymphocytes.',
+   why: [
+     'Besides AIDS, oral hairy leukoplakia can occur in other immune deficiencies and, rarely, in immunocompetent people.',
+     'HIV persistently infects CD4 T cells, whereas Epstein-Barr virus primarily persists and remains latent in B lymphocytes.',
+     'Correct. Oral hairy leukoplakia is associated with AIDS in some patients, but this single oral finding cannot establish HIV status.',
+     'Human herpesvirus 8 is strongly linked to Kaposi sarcoma, typically red-purple lesions on the posterior hard palate, gingiva, or dorsal tongue.'
+   ],
+   cue: 'EBV hides in B cells, and hairy leukoplakia alone cannot prove HIV.',
+   refs: [
+     'VRL-5',
+     'VRL-6',
+     'VRL-9',
+     'WRL-6',
+     'PGL-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK7',
+   cog: 3,
+   diff: 2,
+   concept: 'ebv-reservoir',
+   sec: 'micro-viruses',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0174',
+   lec: 'micro',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 57 years old',
+     cc: '"I noticed a tiny painless bump on my palate." (3 months)',
+     hx: [
+       'History of seasonal rhinitis',
+       'Annual dental cleanings'
+     ],
+     findings: [
+       'Solitary exophytic lesion with finger-like projections on the soft palate',
+       'Normal tonsillar pillars'
+     ]
+   },
+   stem: 'The clinical appearance suggests a benign squamous papilloma. How does its typical viral association differ from HPV-16 oropharyngeal carcinoma?',
+   choices: [
+     'It is caused by an enveloped RNA virus',
+     'It is attributed to low-risk HPV 6 or 11',
+     'It is linked to malignant HPV 13 or 32',
+     'It stems from HPV-16 tumor-suppressor loss'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Oral squamous papilloma is a benign epithelial neoplasm attributed to low-risk HPV types 6 and 11, though viral DNA is not detected in every case and causality for all lesions remains unsettled. By contrast, oncogenic HPV-16 can cause oropharyngeal cancer through E6 and E7 inactivation of tumor suppressors. Naming HPV 13 or 32 is the most tempting distractor because those types also cause benign oral lesions, yet they are linked to focal epithelial hyperplasia with no reported malignant transformation.',
+   why: [
+     'Human papillomavirus is a small, non-enveloped virus containing a circular double-stranded DNA genome, not an enveloped RNA virus.',
+     'Correct. Benign oral squamous papilloma is attributed to low-risk HPV 6 and 11, though DNA is not detectable in every lesion.',
+     'HPV 13 and 32 are low-risk, non-oncogenic types linked to benign focal epithelial hyperplasia with no described malignant transformation.',
+     'Oncogenic HPV-16 uses E6 and E7 to disable tumor suppressors and promote uncontrolled division in cancer, not benign squamous papilloma.'
+   ],
+   cue: 'Low-risk 6/11 for papilloma; oncogenic 16 for E6/E7 cancer.',
+   refs: [
+     'VRL-7',
+     'VRL-8',
+     'STM-6',
+     'STM-7',
+     'STM-8'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK5',
+   cog: 2,
+   diff: 2,
+   concept: 'hpv-control',
+   sec: 'micro-viruses',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0175',
+   lec: 'micro',
+   type: 'mcq',
+   stem: 'After HIV enters a CD4 T cell, the virus establishes a provirus in the host chromosome. Which nucleic acid molecule is synthesized directly from the viral +ssRNA genome, and which form integrates into host DNA?',
+   choices: [
+     'Double-stranded DNA; integrated dsDNA',
+     'Complementary ssDNA; integrated dsDNA',
+     'Complementary ssDNA; integrated ssRNA',
+     'Double-stranded RNA; integrated dsDNA'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'HIV carries reverse transcriptase, which reads the +ssRNA genome to build a complementary ssDNA (cDNA) copy. That ssDNA is then converted into dsDNA before integrating into a host chromosome as a provirus. Choosing double-stranded DNA directly skips the obligate cDNA intermediate.',
+   why: [
+     'Reverse transcriptase does not jump directly from +ssRNA to dsDNA; it first builds a complementary ssDNA copy before dsDNA is made.',
+     'Correct. HIV reverse transcriptase produces complementary ssDNA from the +ssRNA genome, and the resulting dsDNA integrates as a provirus.',
+     'Complementary ssDNA is the first product, but single-stranded RNA does not integrate into the host chromosome; dsDNA does.',
+     'HIV reverse transcriptase copies the +ssRNA template into complementary ssDNA rather than forming double-stranded RNA before dsDNA integration.'
+   ],
+   cue: 'HIV path: +ssRNA to cDNA (ssDNA), then dsDNA, then provirus.',
+   refs: [
+     'VRL-9',
+     'VRL-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'retroviral-template',
+   sec: 'micro-viruses',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0176',
+   lec: 'micro',
+   type: 'mcq',
+   stem: 'During instrument cleanup, a dental hygienist punctures skin through a glove with a blood-contaminated scaler. According to CDC guidance (including the 2020 hepatitis C update), which infected source profile carries a 1% to 6% risk of clinical hepatitis and a 23% to 37% risk of serologic infection?',
+   choices: [
+     'Hepatitis A virus-positive blood',
+     'Hepatitis C virus-positive blood',
+     'HBsAg-positive, HBeAg-negative blood',
+     'HBsAg-positive, HBeAg-positive blood'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'In hepatitis B exposures, HBeAg status separates higher-risk and lower-risk sources rather than HBsAg alone. An HBsAg-positive, HBeAg-negative source carries a 1% to 6% risk of clinical hepatitis and a 23% to 37% risk of serologic infection. An HBeAg-positive source is the most tempting trap, yet its risk is substantially higher (22%–31% for clinical hepatitis and 37%–62% for serologic evidence of infection).',
+   why: [
+     'Hepatitis A typically spreads through ingestion rather than occupational blood exposure, and no percutaneous risk range applies here.',
+     'Under CDC 2020 guidance, percutaneous exposure to HCV-infected blood carries an approximate 0.2% transmission risk, far below these ranges.',
+     'Correct. CDC guidance gives 1% to 6% clinical hepatitis and 23% to 37% serologic infection for HBsAg-positive, HBeAg-negative blood.',
+     'Blood positive for both HBsAg and HBeAg carries much higher risks: 22% to 31% clinical hepatitis and 37% to 62% serologic infection.'
+   ],
+   cue: 'HBeAg drives HBV needlestick risk: negative is 1-6% clinical, positive is 22-31%.',
+   refs: [
+     'VRL-11',
+     'BE-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 3,
+   diff: 3,
+   concept: 'hepatitis-routes',
+   sec: 'micro-viruses',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0177',
+   lec: 'micro',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 53 years old',
+     cc: '"My gums bleed when I brush." (3 months)',
+     hx: [
+       'Chronic hepatitis C virus (HCV) infection',
+       'No hepatitis B virus (HBV) infection on record',
+       'Hypertension; takes lisinopril 10 mg daily'
+     ],
+     findings: [
+       'Generalized marginal gingival erythema',
+       'Moderate calculus on mandibular anterior teeth'
+     ]
+   },
+   stem: 'If host cells harbor only HCV with no HBV present, what happens to introduced HDV, and which genome does HDV carry?',
+   choices: [
+     'HDV cannot propagate; circular negative-sense ssRNA',
+     'HDV cannot propagate; positive-sense ssRNA',
+     'HDV propagates via HCV; circular negative-sense ssRNA',
+     'HDV propagates via HCV; double-stranded DNA'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: "Although HCV and HDV are both enveloped, bloodborne RNA viruses, HDV can propagate only when HBV is present. HCV cannot fulfill that helper requirement. HDV carries a circular negative-sense ssRNA genome, unlike HCV's positive-sense ssRNA genome or HBV's dsDNA genome.",
+   why: [
+     'Correct. HDV requires HBV to complete its infectious cycle and carries a circular negative-sense ssRNA genome.',
+     "HDV cannot propagate with HCV alone, but positive-sense ssRNA describes HCV rather than HDV's circular negative-sense ssRNA.",
+     "This gives HDV's correct genome, yet HCV cannot substitute for HBV even though both viruses spread through blood.",
+     'HCV cannot support HDV propagation, and double-stranded DNA is the genome of HBV rather than HDV.'
+   ],
+   cue: 'HDV: bloodborne, needs HBV, circular ssRNA(−).',
+   refs: [
+     'VRL-11',
+     'VRL-12'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'delta-dependence',
+   sec: 'micro-viruses',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0178',
+   lec: 'micro',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 36 years old',
+     cc: '"My back tooth feels rough." (1 week)',
+     hx: [
+       'Past lung infection with Histoplasma capsulatum',
+       'Seasonal allergic rhinitis'
+     ],
+     findings: [
+       'Chipped enamel on tooth 18',
+       'Prior environmental isolate showed a tangled mat of filaments with cross-walls'
+     ]
+   },
+   stem: 'Which terms correctly describe the environmental network of filaments and the growth form expected inside human tissue for Histoplasma capsulatum?',
+   choices: [
+     'Pseudohyphal chain; multicellular mold',
+     'Mycelium of nonseptate hyphae; budding yeast',
+     'Mycelium of septate hyphae; multicellular mold',
+     'Mycelium of septate hyphae; budding yeast'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'A tangled network of mold filaments is a mycelium, and internal walls separating hyphal cells identify septate hyphae. Because Histoplasma capsulatum is dimorphic, it forms filamentous mold in the environment but converts to budding yeast during human infection. Choosing multicellular mold for the tissue form misses that dimorphic shift.',
+   why: [
+     'A pseudohypha is a chain of attached yeast buds, and Histoplasma shifts from mold to yeast inside human tissue.',
+     'The dimorphic tissue form is correct, but hyphae containing cross-walls are septate rather than nonseptate.',
+     'The environmental mycelium and septate hyphae fit, yet Histoplasma appears as a budding yeast rather than mold during human infection.',
+     'Correct. A mat of partitioned filaments is a mycelium of septate hyphae, and Histoplasma occurs as budding yeast in tissue.'
+   ],
+   cue: 'Histoplasma: mold outside (mycelium), yeast inside (budding); cross-walls = septate.',
+   refs: [
+     'MYC-6',
+     'MYC-7',
+     'MYC-8'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK7',
+   cog: 3,
+   diff: 2,
+   concept: 'fungal-forms',
+   sec: 'micro-fungi',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0179',
+   lec: 'micro',
+   type: 'mcq',
+   stem: "A plaque smear shows two dominant bacteria: organism 1 retains crystal violet and stains purple, whereas organism 2 loses crystal violet and stains pink with safranin. Which peptidoglycan linkage is cut by salivary lysozyme, and which organism's outer membrane hinders both lysozyme and vancomycin?",
+   choices: [
+     'Beta-1,4 bond between NAG and NAM; organism 1',
+     'Beta-1,4 bond between NAG and NAM; organism 2',
+     'Peptide bridges linking NAM units; organism 1',
+     'Peptide bridges linking NAM units; organism 2'
+   ],
+   answer: 1,
+   fixed: true,
+   ex: 'Organism 1 is gram-positive (thick peptidoglycan retaining crystal violet, no outer membrane), whereas organism 2 is gram-negative (thin peptidoglycan beneath an outer membrane, staining pink). Salivary lysozyme cleaves the beta-1,4 glycosidic bond joining NAG and NAM, and the outer membrane of organism 2 limits access of both lysozyme and vancomycin to the wall. Picking organism 1 confuses thick wall mass with an outer membrane barrier.',
+   why: [
+     'The lysozyme target is right, but purple staining marks a gram-positive cell that lacks an outer membrane barrier.',
+     'Correct. Lysozyme cuts beta-1,4 bonds between NAG and NAM, and the pink gram-negative outer membrane hinders lysozyme and vancomycin.',
+     "Peptide bridges cross-link NAM chains rather than serving as lysozyme's target, and organism 1 lacks an outer membrane.",
+     'Organism 2 carries the outer membrane, but salivary lysozyme cleaves the NAG-to-NAM sugar bond rather than the peptide bridge.'
+   ],
+   cue: 'Purple G+ exposes wall; pink G− outer membrane blocks access; lysozyme cuts NAG–NAM.',
+   refs: [
+     'BCT-1',
+     'BCT-2',
+     'BCT-3',
+     'BCT-10',
+     'OBF-3',
+     'INN-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK5',
+   cog: 3,
+   diff: 3,
+   concept: 'saliva-wall',
+   sec: 'micro-innate',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0180',
+   lec: 'micro',
+   type: 'mcq',
+   fmt: 'except',
+   stem: 'Complement activation during gingival inflammation produces distinct fragments with overlapping and specialized roles. Each of the following describes an accurate role of a complement fragment EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'C3b coats bacteria to promote phagocytic uptake',
+     'C5a draws neutrophils toward the infection site',
+     'C5b recruits C6 through C9 to form pores',
+     'C3a binds the surface to help cleave C5'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Surface-bound C3b—not C3a—joins additional complement factors to split C5, generating C5a and C5b. C3a is a soluble anaphylatoxin that activates mast cells to drive inflammation. C5b recruiting C6 through C9 can seem unfamiliar, yet that accurately describes membrane attack complex assembly.',
+   why: [
+     'C3b functions as an opsonin that coats microbes so phagocytes can engulf them more readily.',
+     'C5a is a potent chemoattractant that guides neutrophils to the site of infection and also activates mast cells.',
+     'C5b binds the target surface and recruits C6 through C9 to build the membrane attack complex pore.',
+     'Correct. C3a activates mast cells as an anaphylatoxin; surface C3b helps cleave C5 into C5a and C5b.'
+   ],
+   cue: "Small 'a' activates/attracts (C3a, C5a); big 'b' binds surfaces (C3b coats/cleaves C5, C5b builds MAC).",
+   refs: [
+     'INN-10',
+     'INN-11'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK5',
+   cog: 2,
+   diff: 2,
+   concept: 'complement-outcomes',
+   sec: 'micro-innate',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0181',
+   lec: 'micro',
+   type: 'mcq',
+   stem: 'A B cell clone responding to an oral bacterial antigen switches from secreting IgM to secreting IgG. During class switching, which antibody region undergoes genetic rearrangement, and what happens to epitope binding at the Fab tip?',
+   choices: [
+     'Constant region rearranges; epitope binding persists',
+     'Constant region rearranges; epitope binding shifts',
+     'Variable region rearranges; epitope binding persists',
+     'Variable region rearranges; epitope binding shifts'
+   ],
+   answer: 0,
+   fixed: true,
+   ex: "Class switching rearranges gene segments encoding the constant region, shifting the antibody's class and effector roles—such as IgG's ability to bind phagocyte receptors and cross the placenta. Because the variable region at the Fab tips stays unchanged, the new IgG still recognizes the same epitope. Selecting a variable-region shift confuses class switching with generating a brand-new antigen specificity.",
+   why: [
+     'Correct. Rearranging the constant region changes antibody class while preserving the variable Fab tip and original epitope recognition.',
+     'Constant-region rearrangement is accurate, but switching class does not alter the variable tip or shift epitope specificity.',
+     'Epitope binding does remain unchanged, yet genetic rearrangement during class switching targets the constant region rather than the variable region.',
+     "Class switching changes the antibody's constant region and class rather than rearranging the variable region to recognize a new epitope."
+   ],
+   cue: 'Class switch changes the constant stem (role), keeps the variable tip (target).',
+   refs: [
+     'ADP-2',
+     'ADP-7',
+     'ADP-8'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK5',
+   cog: 2,
+   diff: 2,
+   concept: 'antibody-domains',
+   sec: 'micro-adaptive',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0182',
+   lec: 'micro',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 24 years old',
+     cc: '"My back gum feels sore." (4 days)',
+     hx: [
+       'Selective IgA deficiency',
+       'History of recurrent lung infections'
+     ],
+     findings: [
+       'Mildly tender tissue over tooth 17',
+       'Normal serum IgG and IgM levels'
+     ]
+   },
+   stem: 'Given the documented deficiency, which mucosal antibody structure is missing in saliva, and which intact class crosses the placenta?',
+   choices: [
+     'Dimeric antibody; IgG',
+     'Dimeric antibody; IgM',
+     'Pentameric antibody; IgG',
+     'Pentameric antibody; IgM'
+   ],
+   answer: 0,
+   fixed: true,
+   ex: 'In selective IgA deficiency, secretory IgA is absent while IgG and IgM remain normal. Secretory IgA is assembled as a dimer of two monomers and helps trap microbes in mucus, including in saliva. IgG is the only antibody class that crosses the placenta for passive fetal immunity, making IgM the main distractor despite its normal level.',
+   why: [
+     'Correct. Secretory IgA is normally a dimer protecting mucosal secretions like saliva, and normal IgG crosses the placenta.',
+     'Dimeric describes secretory IgA accurately, but secreted IgM is a large pentamer and does not cross the placenta.',
+     'IgG crosses the placenta, but pentameric describes secreted IgM rather than the dimeric secretory IgA missing in this deficiency.',
+     'This swaps both structures and roles: missing secretory IgA is dimeric, and placental transfer belongs uniquely to IgG.'
+   ],
+   cue: 'Secretory IgA = dimer in secretions; IgG = sole placental traveler; IgM = pentamer.',
+   refs: [
+     'ADP-6',
+     'ADP-8',
+     'ADP-9',
+     'IDF-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC23',
+   fk: 'FK5',
+   cog: 3,
+   diff: 2,
+   concept: 'mucosal-antibody',
+   sec: 'micro-adaptive',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0183',
+   lec: 'micro',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 62 years old',
+     cc: '"My gums feel raw and sore." (3 weeks)',
+     hx: [
+       'Hypertension; takes amlodipine 5 mg daily',
+       'No history of transfusion'
+     ],
+     findings: [
+       'Redness of attached gingiva',
+       'Biopsy: IgG bound along the basement membrane with complement'
+     ]
+   },
+   stem: 'Which hypersensitivity class and immune mechanism best explain the biopsy finding?',
+   choices: [
+     'Type I involving cross-linked IgE on mast cells',
+     'Type III involving deposited soluble-antigen complexes',
+     'Type II involving antibody on fixed matrix targets',
+     'Type IV involving granzymes from CD8 T cells'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Type II (cytotoxic) hypersensitivity occurs when IgG or IgM binds directly to fixed antigens on cell surfaces or the matrix of a basement membrane, often activating complement. Type III is the closest distractor because it also involves IgG and complement, yet those complexes form first with soluble antigens before lodging in tissues.',
+   why: [
+     'Type I is an immediate reaction mediated by allergen cross-linking IgE on mast cells, not IgG binding a basement membrane.',
+     'Type III also recruits complement via IgG, but it forms complexes with soluble antigens rather than targeting fixed basement-membrane matrix.',
+     'Correct. IgG or IgM recognizing fixed cell-surface or basement-membrane matrix antigens defines type II hypersensitivity.',
+     'Type IV is regulated by T cells—such as CD8 cytotoxic T cells releasing granzymes—rather than antibody and complement binding.'
+   ],
+   cue: 'Fixed target (cell or basement membrane) = type II; soluble complex = type III.',
+   refs: [
+     'HYS-3',
+     'HYS-6',
+     'HYS-8',
+     'HYS-11'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK5',
+   cog: 2,
+   diff: 2,
+   concept: 'fixed-target',
+   sec: 'micro-hypersensitivity',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0184',
+   lec: 'micro',
+   type: 'mcq',
+   fmt: 'not',
+   pbox: {
+     patient: 'Female, 34 years old',
+     cc: '"My back filling feels loose." (1 week)',
+     hx: [
+       'Prior localized Arthus reaction to foreign serum proteins',
+       'Takes no regular medications'
+     ],
+     findings: [
+       'Defective composite on tooth 31',
+       'Healthy oral mucosa'
+     ]
+   },
+   stem: 'Which step is NOT part of the tissue-injury pathway in the recorded Arthus reaction?',
+   choices: [
+     'Soluble antigens bind IgG to form complexes',
+     'Complement activation recruits neutrophils to tissue',
+     'Neutrophil degranulation releases lysosomal enzymes',
+     'Memory Th1 cytokines activate tissue macrophages'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'A localized Arthus reaction is a type III hypersensitivity in which soluble antigens bind IgG, immune complexes deposit in tissue, complement attracts neutrophils, and neutrophil lysosomal enzymes injure nearby cells. Macrophage activation by memory Th1 cytokines is a delayed-type (type IV) pathway, making it the main distractor because both reactions can cause localized tissue inflammation.',
+   why: [
+     'In an Arthus reaction, soluble antigens bind IgG to produce the immune complexes that deposit locally in tissue.',
+     'Deposited immune complexes trigger complement activation, which promotes inflammation and recruits neutrophils to the site.',
+     'Recruited neutrophils degranulate and release lysosomal enzymes that damage adjacent tissue cells while breaking down complexes.',
+     'Correct. Memory Th1 cytokines activating macrophages describe delayed-type IV hypersensitivity rather than a type III Arthus reaction.'
+   ],
+   cue: 'Arthus (type III) = IgG complexes + complement + neutrophils; Th1 + macrophages = type IV.',
+   refs: [
+     'HYS-8',
+     'HYS-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK5',
+   cog: 2,
+   diff: 2,
+   concept: 'complex-injury',
+   sec: 'micro-hypersensitivity',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0185',
+   lec: 'micro',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 58 years old',
+     cc: '"My tongue feels sore." (10 days)',
+     hx: [
+       'Chronic myelogenous leukemia',
+       'Receiving cytotoxic chemotherapy',
+       'Controlled hypertension'
+     ],
+     findings: [
+       'High WBC count per physician',
+       'White patches on dorsal tongue',
+       'Intact crown on tooth 30'
+     ]
+   },
+   stem: 'The physician notes elevated WBCs yet warns of heightened risk for opportunistic Candida infection. Which defense defect best explains this susceptibility?',
+   choices: [
+     'Selective deficiency of secretory IgA',
+     'Impaired superoxide production in phagocytes',
+     'Reduced pool of effective leukocytes',
+     'Pre-B-cell arrest limiting antibody output'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Chronic myelogenous leukemia produces excessive abnormal white cells that crowd out healthy ones, and cytotoxic chemotherapy reduces the remaining functional population. That secondary immunodeficiency raises risk for opportunistic infections such as Candida, which can cause white patches on the tongue. Phagosomal superoxide failure occurs in chronic granulomatous disease, an inherited defect causing persistent bacterial infections and granulomas rather than a leukemia-associated excess of abnormal leukocytes.',
+   why: [
+     'Selective IgA deficiency leaves IgG and IgM normal and primarily predisposes to lung and gastrointestinal infections. It does not account for an excess of abnormal white blood cells during chemotherapy.',
+     'Impaired superoxide generation reflects chronic granulomatous disease, an inherited NADPH oxidase defect in phagolysosomes. It causes persistent bacterial infections with granulomas rather than an acquired leukocyte-crowding state from leukemia and chemotherapy.',
+     'Correct. In chronic myelogenous leukemia, nonfunctional malignant white cells crowd out healthy ones, and cytotoxic chemotherapy further reduces effective leukocytes. This secondary immunodeficiency increases susceptibility to opportunistic organisms such as Candida.',
+     'Pre-B-cell arrest stems from Bruton tyrosine kinase deficiency in X-linked agammaglobulinemia. Cellular immunity stays intact while antibody loss causes recurrent extracellular bacterial infections, which does not explain elevated leukemic white cells.'
+   ],
+   cue: 'Count alone does not guarantee functional leukocytes.',
+   refs: [
+     'IDF-1',
+     'IDF-2',
+     'IDF-3',
+     'IDF-4',
+     'IDF-7',
+     'IDF-10',
+     'IDF-11',
+     'MYC-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK5',
+   cog: 3,
+   diff: 2,
+   concept: 'defense-defect',
+   sec: 'micro-deficiency',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0186',
+   lec: 'micro',
+   type: 'mcq',
+   stem: 'Surgical forceps complete an effective moist-heat autoclave cycle, then are unwrapped onto a bracket table disinfected with a tuberculocidal product. Which conclusion about the forceps is most accurate?',
+   choices: [
+     'Sterility is no longer assured after losing aseptic handling.',
+     'Sterility failed only if tissue remnants blocked contact.',
+     'Sterility remains intact because the product is tuberculocidal.',
+     'Sterility is restored by applying a tissue-safe antiseptic.'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'An effective moist-heat autoclave cycle eliminates vegetative cells, viruses, and endospores, so the forceps exit sterile. Placing them unwrapped onto a disinfected table breaks aseptic technique and prevents assurance of sterility. Even a tuberculocidal product is only an intermediate-level disinfectant, which leaves surfaces nonsterile and does not reliably eliminate bacterial endospores.',
+   why: [
+     'Correct. Clinical sterilization eliminates vegetative cells, viruses, and endospores, but aseptic technique is required afterward to prevent contamination. Placing unwrapped forceps on a disinfected surface breaks that protection.',
+     'Body fluids, tissue remnants, and biofilms can block disinfectant contact, and cleaning must precede disinfection. However, sterility can also be lost after an autoclave cycle through contact with a nonsterile surface.',
+     'A tuberculocidal label indicates an intermediate-level disinfectant, not sterilization or high-level disinfection. Disinfection inactivates most microbes on a clinical surface but does not reliably eliminate bacterial endospores.',
+     'Antiseptics are antimicrobial chemicals formulated for living skin or tissues. Applying an antiseptic to surgical forceps does not achieve sterilization or eliminate all vegetative cells, viruses, and endospores.'
+   ],
+   cue: 'Effective sterilization ends if aseptic handling is broken afterward.',
+   refs: [
+     'SPO-1',
+     'SPO-2',
+     'SPO-6',
+     'SPO-7',
+     'ES-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'sterility-endpoint',
+   sec: 'micro-sterility',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0187',
+   lec: 'micro',
+   type: 'mcq',
+   stem: 'Following CDC guidance, a dental office uses biological indicators containing Bacillus or Geobacillus endospores to monitor its autoclave. Why are these structures preferred over vegetative cells or fungal spores for testing sterilization?',
+   choices: [
+     'They act as reproductive spores matching those of fungi.',
+     'They stay metabolically active so heat halts their growth.',
+     'They undergo germination while building a protective cortex.',
+     'They preserve bacterial genomes in heat-resistant dormancy.'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Biological indicators use resistant Bacillus or Geobacillus endospores because destroying them tests sterilization killing directly, alongside an unprocessed same-lot control expected to grow. Endospores are dehydrated, dormant bacterial survival forms with a cortex and protein coat that withstand extreme temperatures and some chemicals. Confusing the process with germination reverses dormancy, since germination returns an endospore to the active vegetative state.',
+   why: [
+     'Bacterial endospores are survival structures formed by genera such as Bacillus and Clostridium. They are distinct from the reproductive spores produced by fungi.',
+     'Vegetative cells carry out active growth and metabolism. Endospores are dehydrated and metabolically inactive, which contributes to their resistance to heat and chemicals.',
+     'A cortex and protein coat are built around the developing core during sporulation, not germination. Germination marks the transition back into an active vegetative cell capable of dividing.',
+     'Correct. Dormant endospores protect the bacterial genome with a cortex and protein coat, resisting extreme temperatures and certain chemicals. Using them as biological indicators tests autoclave killing directly.'
+   ],
+   cue: 'Sporulation builds resistance; germination returns to active growth.',
+   refs: [
+     'SM-2',
+     'SPO-4',
+     'SPO-5',
+     'SPO-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'endospore-state',
+   sec: 'micro-sterility',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-micro-0188',
+   lec: 'micro',
+   type: 'mcq',
+   stem: 'An infectious agent linked to sponge-like holes in brain tissue contains neither DNA nor RNA and resists heat, chemicals, and radiation. By which mechanism does this agent produce additional disease-causing particles in a host?',
+   choices: [
+     'Using reverse transcriptase to make proviral DNA',
+     'Converting normal host protein into an abnormal shape',
+     'Germinating from a dormant cortex into dividing cells',
+     'Disabling host tumor suppressors to drive cell division'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'The findings describe a prion, an acellular misfolded protein linked to sponge-like neural lesions in Creutzfeldt-Jakob disease that resists heat, chemicals, and radiation. With no DNA or RNA, it expands by inducing normal endogenous prion protein to adopt the abnormal shape and accumulate in plaques. Choosing reverse transcriptase mistakes this nucleic-acid-free agent for a virus such as HIV, which synthesizes proviral DNA from single-stranded RNA.',
+   why: [
+     'Reverse transcriptase is used by viruses such as HIV to copy single-stranded RNA into DNA that can become double-stranded and integrate as a provirus. Prions are acellular proteins containing neither DNA nor RNA.',
+     'Correct. A prion induces normal endogenous prion protein to misfold into the abnormal disease-causing shape. Accumulating misfolded protein can form plaques and cause sponge-like brain tissue damage.',
+     'Germination returns a bacterial endospore with a cortex and protein coat back into an active vegetative cell. Endospores preserve a bacterial genome, whereas prions lack cells and nucleic acid.',
+     'Oncogenic HPV types carry circular double-stranded DNA and make E6 and E7 proteins that disable tumor suppressors to drive uncontrolled cell division. They do not match a nucleic-acid-free agent causing sponge-like neural lesions.'
+   ],
+   cue: 'Prions carry no genome and convert normal host protein to the misfolded form.',
+   refs: [
+     'SPO-8',
+     'SPO-9',
+     'SPO-10',
+     'SPO-4',
+     'SPO-5',
+     'VRL-7',
+     'VRL-8',
+     'VRL-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 3,
+   diff: 2,
+   concept: 'prion-distinction',
+   sec: 'micro-sterility',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
 ];
 
 const cases = [
