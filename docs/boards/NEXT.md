@@ -226,7 +226,7 @@ placement in the explanation for 0179. See the [review history](HISTORY.md).
 `--items docs/boards/verify/medcx-growth.cjs`. Retired 0113, 0115 and 0118. Second questions drafted (2026-12-27): 39 new standalones (`b-medcx-0191` to `b-medcx-0229`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/medcx-second-r1/`). Next free ID is `b-medcx-0230`. See the
 [review history](HISTORY.md) and use `node tools/boards/item-sheet.js medcx --sample 10` for Sam’s spot check.
 
-**Infect is complete at 36** (#641, 2026-12-11: every blueprint item checked, nothing dropped). If it grows, the
+**Infect is complete at 36** (#641, 2026-12-11: every blueprint item checked, nothing dropped). Second questions drafted (2026-12-26): 20 new standalones (`b-infect-0137` to `b-infect-0156`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/infect-second-r1/`). Next free ID is `b-infect-0157`. If it grows, the
 blueprint's `plan.notes` still hold its limits; five items lean on a fact beyond their blueprint row (the count check's
 EXTRA-REF lines: 0104 SM-2, 0117 OS-1, 0125 IM-3, 0130 IM-2 and OS-4, 0132 IM-1): add them to the rows or leave them. The
 readers' low notes (polish only) are in `verify/infect-r1/summary.json`.

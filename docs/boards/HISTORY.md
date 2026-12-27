@@ -3,6 +3,8 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-26 · Infect second questions drafted (b-infect-0137 to b-infect-0156).** Drafted 20 standalone second questions covering every singleton concept in `infect` (0 skipped), with `checked: null`: 2 at `cog` 1, 10 at `cog` 2, 8 at `cog` 3; 4 negatives (3 `except`, 1 `not`; 20.0%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/infect-second-r1/`. Next free ID is `b-infect-0157`.
+
 **2026-12-26 · Endo second questions drafted (b-endo-0178 to b-endo-0200).** Drafted 23 standalone second questions covering every singleton concept in `endo` (0 skipped), with `checked: null`: 2 at `cog` 1, 10 at `cog` 2, 11 at `cog` 3; 3 negatives (2 `except`, 1 `not`; 13.0%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/endo-second-r1/`. Next free ID is `b-endo-0201`.
 
 **2026-12-26 · Rad second questions drafted (b-rad-0167 to b-rad-0189).** Drafted 23 text-only standalone second questions (no images) covering every singleton concept in `rad` (0 skipped), with `checked: null`: 2 at `cog` 1, 11 at `cog` 2, 10 at `cog` 3; 4 negatives (3 `except`, 1 `not`; 17.4%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/rad-second-r1/`. Next free ID is `b-rad-0190`.
