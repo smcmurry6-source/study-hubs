@@ -193,7 +193,7 @@ Second questions drafted (2026-12-26): 30 new standalones (`b-pros-0189` to `b-p
   2 mm only as the traditional standard, and the fact gaps in the blueprint's plan notes. Sources a cloud session couldn't
   read: Felton 2011 (ACP denture care), McGill 2002, Albrektsson 1986, Tarnow 1992 (cited through later papers).
 
-**Ortho is complete at 48** (2026-12-15). The first case uses 0149 in place of retired 0102. The next free ID is `b-ortho-0150`.
+**Ortho is complete at 48** (2026-12-15). The first case uses 0149 in place of retired 0102. Second questions drafted (2026-12-26): 30 new standalones (`b-ortho-0150` to `b-ortho-0179`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/ortho-second-r1/`). The next free ID is `b-ortho-0180`.
 For the yearly source review, check the adult DC/TMD criteria (2014) and NHS trigeminal neuralgia page (reviewed 2023).
 
 **Endodontics Part B complete** (2026-12-22). All 72 checked, 36 across eight cases.

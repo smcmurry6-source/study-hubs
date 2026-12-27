@@ -32,6 +32,8 @@ use the gold card. Boards has 15 extra trophies and the main case has two. On a 
 the cutoffs, folded answers, six exam sections at zero correct, ownership across devices, the one bonus and all 26 visits.
 `rls.js` checked access. Leave v112 in `supabase/pending-migrations.txt` until the art is on main.
 
+**2026-12-26 · Ortho second questions drafted (b-ortho-0150 to b-ortho-0179).** Drafted 30 standalone second questions covering every singleton concept in `ortho` (0 skipped), with `checked: null`: 2 at `cog` 1, 13 at `cog` 2, 15 at `cog` 3; 5 negatives (3 `except`, 2 `not`; 16.7%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/ortho-second-r1/`. Next free ID is `b-ortho-0180`.
+
 **2026-12-26 · DP-18, 18a and 18b: the ending written, and as far as the last night.** The script for the whole ending ([FINALE.md](game/FINALE.md)), reviewed by a fresh agent and twice by Gemini, and settled by Sam. Then films 1 and 2 with the two talks, and the last night: The Dust, eight small gray places, who helps, the camp, and film 3.
 A night that can't be lost still needs something to get wrong: a wrong answer leaves the dust on your instruments, and it piles up. Next: Sam plays it, then DP-18c or DP-18e on Sam's go.
 
