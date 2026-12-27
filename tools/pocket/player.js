@@ -2,7 +2,7 @@
    perfect hand with the instruments. It looks one instrument ahead and no further. Used by sim.js and tools/ci/game-rules.test.js. */
 'use strict';
 const path = require('node:path'), src = path.join(__dirname, '../../src/boards/pocket');
-require(src + '/regions/gumwood.js');      // who you meet there: its own script brings them
+for (const { id } of require(src + '/data/regions.js').REGIONS) require(src + '/regions/' + id + '.js');
 const F = require(src + '/rules/fight.js'), N = require(src + '/rules/night.js'), { next } = require(src + '/rules/rng.js');
 const { DEF } = require(src + '/data/instruments.js'), CHARMS = require(src + '/data/charms.js'), { of } = require(src + '/data/germs.js'), KITS = require(src + '/data/kits.js');
 let RATING = { instruments: {}, charms: {} }; try { RATING = require('./ratings.json'); } catch (e) { /* sim.js --rate writes it */ }
@@ -61,7 +61,7 @@ const EASY = { fog: 0, payday: -10, sugar: 6, lowtide: 0, fullmoon: 9, tangled: 
    the night as a save would */
 function night(opts, who, log) {
   // with Rosa there are two patients to pick from, each with a mood of their own: the likelier win, by what the simulator found each mood is worth
-  if (opts.staff && opts.staff.includes('rosa') && !opts.mood) { const m = Object.keys(EASY), a = opts.seed % 16, b = (a + 1 + (opts.seed >> 4) % 15) % 16; opts = { ...opts, mood: EASY[m[a]] >= EASY[m[b]] ? m[a] : m[b] }; }
+  if (opts.staff && opts.staff.includes('rosa') && !opts.mood && !who.planned) { const m = Object.keys(EASY), a = opts.seed % 16, b = (a + 1 + (opts.seed >> 4) % 15) % 16; opts = { ...opts, mood: EASY[m[a]] >= EASY[m[b]] ? m[a] : m[b] }; }
   const n = N.create({ carried: carry(opts), ...opts }), r = { seed: (opts.seed * 7919 + 13) | 0 }, dumb = who.picks === 'random' || who.wits === 0 && who.picks !== 'sensible'; who = { ...who, missed: [], n: 0 };
   const any = list => Math.floor(next(r) * list.length); let asks = 0, guard = 0; if (opts.wear) n.charms.push(...opts.wear);
   if (n.teach === 1) N.go(n, 0);      // the first night has no path
@@ -83,4 +83,4 @@ function night(opts, who, log) {
   }
   if (guard >= 200) throw new Error('a night that never ends: ' + JSON.stringify(opts)); return n;
 }
-module.exports = { night, fight, hand, ask, worth, rate, RATING };
+module.exports = { night, fight, hand, ask, worth, rate, RATING, EASY };

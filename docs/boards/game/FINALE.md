@@ -105,7 +105,7 @@ The day between “Across the street” and “The mail”.
 
 The evening after that, once a usual night has been played in between. 12 beats, 79 words, 47 seconds.
 
-1. *An attic, late, lit by one lamp. A small old radio, and a telephone. An armchair, and beside it a very small chair, empty. The envelope is on his knee, still shut. Mason is on the envelope.*<br>**Quill, on the radio:** It’s gone three. If you’re awake, so am I.
+1. *An attic, late, lit by one lamp. A small old radio, and a telephone. An armchair, and beside it a very small chair, empty. The envelope is on his knee, still shut. Mason is on the envelope.*<br>**Quill, on the radio:** It’s past three. If you’re awake, so am I.
 2. *He’s telling the cat. Out of the window, across the street, is the practice, and the slot in its front door.*<br>**Dr. Linwood:** Every letter went in at that door. I thought I knew what they said.
 3. *The letter fills the picture. It’s in a round, floury hand, and it’s dated that spring.*<br>**Maggie:** I’m fine, Abe. I was never angry.
 4. **Maggie:** It was one tooth. You looked after all the others.

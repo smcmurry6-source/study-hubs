@@ -116,7 +116,7 @@ turns: { tent: ['fair', 'opening'], chair: ['rooms', 'people', 'decor'], dark: [
 beats: [
 { s: 'tent', ms: 4400, still: 2, fx: [[.7, 'applauded']], alt: 'Inside the big tent, with every lamp lit and one spotlight. The Ringmaster, very tall, bows to row after row of empty seats. One seat in the front row has a ribbon on it.' },
 said('fair', 0, 5200, { alt: 'The practice, in the evening. Pip is in the chair, and Timmy is beside the chair.' }), said('fair', 1, 4400), said('fair', 2, 4300),
-{ s: 'tent', ms: 6800, still: 4.4, fx: [[.7, 'gapped']], alt: 'The big tent again. Five notes come in under the canvas, whistled, and the right way round. The Ringmaster stops with one arm in the air.' },
+{ s: 'tent', ms: 6800, still: 4.4, fx: [[.7, 'gapped']], alt: 'The big tent again. Five notes come in under the canvas, whistled, and the right way around. The Ringmaster stops with one arm in the air.' },
 { ...said('fair', 3, 7600), s: 'dark', still: 5, fx: [[.2, 'darkened'], [4.2, 'unmasked']], alt: 'The lamps go out, a row at a time, until there’s only the spotlight. The Ringmaster takes off the mask.' },
 { s: 'small', who: 'Somebody small', say: 'You’re not him.', ms: 5200, still: 2.6, fx: [[1.5, 'sweet']], alt: 'An empty coat, a hat and a pair of stilts, in a heap. Beside them is a very small germ, all sugar, looking up at the lamp on Timmy’s head.' },
 { ...said('fair', 5, 7600), s: 'seat', still: 6, alt: 'The Night Fair, put right, with somebody in every seat of the big wheel. Sweet is in the front row under a blanket. The seat beside it has a ribbon on it, and nobody in it.' },
@@ -233,7 +233,7 @@ bye: { polish: 'Can I put you down as a referenceeeee?', tip: 'Keep it somewhere
 { id: 'box8', sprite: 'box8', name: 'A locked box, top prize', says: '“I’m first prize,” says the box, next to a bear. “Nobody’s ever won me. I’m very hard to win.”', offers: ['bargain', 'riddle', 'tip'], keep: ['bargain'], asks: 'One right answer wins the box',
 as: { bargain: { name: 'Reach over the counter' }, riddle: { name: 'Win it fair and square' }, tip: { name: 'Turn the bear around', text: 'There’s $40 tucked in the bow at the back.' } },
 bye: { bargain: 'HANDS! That was a mitten. I know a mitten.', tip: 'He’s been hiding that from me for YEARS.', right: 'It’s been won. It has to sit down.', wrong: 'It says the bear was hoping for that one.', no: 'They all say next time. Even the bear.' } },
-{ id: 'rider', sprite: 'rider', name: 'A tooth fairy, on a horse', says: '“I’m on my break,” she says, going past. The next time round she says it again.', offers: ['rest', 'drawer', 'tip'], keep: ['rest'],
+{ id: 'rider', sprite: 'rider', name: 'A tooth fairy, on a horse', says: '“I’m on my break,” she says, going past. The next time around she says it again.', offers: ['rest', 'drawer', 'tip'], keep: ['rest'],
 as: { rest: { name: 'Get on the next horse' }, drawer: { name: 'Hand her something' }, tip: { name: 'Catch her bag', text: 'It’s mostly change. She gives you $40 of it.' } },
 bye: { rest: 'This is the best break I’ve ever had.', drawer: 'I’ll put it under somebody.', tip: 'You wouldn’t believe what a molar costs.', no: 'See you in a minute! And in another one.' } },
 { id: 'teller', sprite: 'teller', name: 'A fortune teller', says: '“I see a tall stranger,” she says to the glass ball. “Give or take. Medium to tall.”', offers: ['swap', 'bargain', 'drawer'], keep: ['swap'],

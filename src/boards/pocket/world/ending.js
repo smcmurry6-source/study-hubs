@@ -52,12 +52,12 @@ const gumwood = {
     { s: 'raft', who: 'All three', say: 'Away from the sweet.', ms: 3400, fx: [[2.1, 'rocks']] },
     { s: 'away', ms: 4600, fx: [[.3, 'splash']], alt: 'The raft slides away over dark water, with its lantern lit. The smallest one waves.' },
     said('gumwood', 0, 4800, { alt: 'The practice, in the evening. Marlo is in the chair, and Timmy is beside him.' }), said('gumwood', 1, 3000), said('gumwood', 2, 4800), said('gumwood', 3, 5000),
-    { s: 'desk', who: 'Rosa', say: 'This was in with the old post. It smells of bread.', ms: 4600, fx: [[.5, 'page']], alt: 'The front desk. Rosa holds an old envelope that nobody has opened.' },
+    { s: 'desk', who: 'Rosa', say: 'This was in with the old mail. It smells of bread.', ms: 4600, fx: [[.5, 'page']], alt: 'The front desk. Rosa holds an old envelope that nobody has opened.' },
     { s: 'desk', who: 'Rosa', say: 'That one isn’t ours to open.', ms: 4000, fx: [[2.2, 'lock']] },
     { s: 'desk', who: 'Timmy', say: 'Is that fur on your soup bowl?', ms: 3600 },
     { s: 'desk', who: 'Rosa', say: 'Good night, Doctor.', ms: 3400, still: 1, fx: [[1.4, 'cat']] },
     { ...said('gumwood', 5, 5200), s: 'rail', alt: 'Marlo is at the rail of the lighthouse, over the sea.' },
-    { s: 'lamp', ms: 5600, still: 3.1, fx: [[.4, 'light']], alt: 'The light goes round over the water, and passes a very small raft.' },
+    { s: 'lamp', ms: 5600, still: 3.1, fx: [[.4, 'light']], alt: 'The light goes around over the water, and passes a very small raft.' },
   ],
   sets(k) {
     const { w, E, put, light, X, Y, ease, now, stars, NIGHT, WARM, MOON } = k, inside = (folk, cat) => w.practice(0, { folk, cat }), flick = i => 1 + (k.still ? 0 : .07 * Math.sin(w.time * 9 + i * 7) * Math.sin(w.time * 5.3 + i * 3)), bob = p => k.still ? 0 : Math.round(Math.sin(w.time * 1.35 + p) * 1.4);

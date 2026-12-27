@@ -201,3 +201,17 @@ test('each region that’s built has ten things to notice, each says all it has,
     for (const t of [was, lit]) { if (!T.fits(o.needs || '', t)) continue; const can = o.says.filter(l => T.fits(T.needs(l), t)); ok(can.length, `${o.id}: something to say`); let heard = []; const said = new Set(); for (let n = 0; n < can.length; n++) { const got = T.pick(o.says, t, heard, n); heard = got.heard; said.add(got.text); ever.add(got.text); } eq(said.size, can.length, o.id); } ok(o.says.length - ever.size <= 1, `${o.id}: only what is over with goes unsaid`); if (T.fits(o.needs || '', player().facts())) ok(T.pick(o.says, player().facts(), [], 0), 'something for somebody new'); } }
   eq(keys(WRAPS), downs); for (const r in WRAPS) { ok(!T.fits(WRAPS[r].needs, player().facts())); ok(T.fits(WRAPS[r].needs, life({ gumwood: 'told1', enamel: 'dot1', canals: 'juno1', bridgeworks: 'gus1', papilla: 'fern1', echo: 'quill1', redline: 'nell1', fair: 'pip1' }[r]).facts())); ok(/^([a-z]+|I)$/.test(WRAPS[r].word)); }
 });
+
+test('the Canals and Bridgeworks put Rosa at the front desk on every desk beat', () => {
+  const ending = require(src + 'world/ending.js'), { STAFF } = data('town.js');
+  for (const id of ['canals', 'bridgeworks']) {
+    const film = ending(id), beats = film.beats.flatMap((b, i) => b.s === 'desk' ? [i] : []);
+    ok(beats.length, id);
+    const same = x => x;
+    const scene = film.sets({ w: { practice: (_, cast) => cast }, E: { fx() {} }, light() {}, X: same, Y: same, ease: () => 0 });
+    for (const i of beats) {
+      const { folk } = scene.desk(1, i).env;
+      ok(folk.some(f => f.n === STAFF.rosa.n && Number.isFinite(f.x) && Number.isFinite(f.z)), id);
+    }
+  }
+});

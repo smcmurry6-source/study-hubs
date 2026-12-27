@@ -202,7 +202,7 @@ def("regions/papilla-scenes.js", function(module, require){
 module.exports = [
 { id: 'fence2', sprite: 'fence2', name: 'Two papillae, painting', says: '“Pink,” says one. “ROSE,” says the other. There’s one board left, and neither of them will do it.', offers: ['polish', 'swap', 'tip'], keep: [],
 as: { polish: { name: 'Paint the last board' }, swap: { name: 'Trade them a color' }, tip: { name: 'Judge the fence', text: 'You say it’s very even. They pay you $40 between them.' } },
-bye: { polish: 'I like it. So do I. Oh no.', swap: 'Green! On a FENCE!', tip: 'Even, he said. He meant mine.', no: 'He went round by MY end. You saw.' } },
+bye: { polish: 'I like it. So do I. Oh no.', swap: 'Green! On a FENCE!', tip: 'Even, he said. He meant mine.', no: 'He went around by MY end. You saw.' } },
 { id: 'hopeful5', sprite: 'hopeful5', name: 'A germ in a field', says: '“I’m meant to scare things,” it says. There’s a firefly on its arm. “It’s going badly.”', offers: ['riddle', 'rest', 'drawer'], keep: ['rest'], asks: 'It wants to sound like it knows something',
 as: { riddle: { name: 'Teach it to be scary' }, rest: { name: 'Keep it company' }, drawer: { name: 'Look in its pockets' } },
 bye: { rest: 'That’s two of you I haven’t scared.', drawer: 'That was in there when I got the coat.', right: 'It says that in a low voice. The firefly claps.', wrong: 'It says that anyway. Nothing leaves.', no: 'Boo. Sorry. Good night.' } },

@@ -39,8 +39,24 @@ void rug(vec3 q,vec3 c,vec2 s,float m){vec3 r=q-c;float d=max(length(r.xz/s)-1.,
 void frame(vec3 q,float x,float y,float w,float h,float m){rb(q,vec3(x-w-1.2,y-1.2,-1),vec3(x+w+1.2,y+h+1.2,1.2),.4,WOODD,.1);bx(q,vec3(x-w,y,0),vec3(x+w,y+h,1.5),PAPER,.05);vec2 u=q.xy-vec2(x,y+h*.52);float t=min(length((u-vec2(0,h*.1))/vec2(w*.6,h*.22)),min(length((u-vec2(w*.3,-h*.15))/vec2(w*.2,h*.25)),length((u+vec2(w*.3,h*.15))/vec2(w*.2,h*.25))));if(t<1.)A(inBox(q,vec3(x-w,y,0),vec3(x+w,y+h,1.6)),m,.05);}
 void bulbs(vec3 q,float y){float s=mod(q.x,13.)-6.5;float yy=y-1.6*(1.-s*s/42.);A(max(length(q.yz-vec2(yy,2.4))-.45,-q.x),INK,.1);float i=floor(q.x/6.5);vec3 b=vec3(mod(q.x,6.5)-3.25,q.y-yy+1.4,q.z-2.8);float m=mod(i,4.);A(max(sph(b,1.25),-q.x)*.8,m<1.?AMBERG:m<2.?CORAL:m<3.?LEAF:BLUEG,.4,.9);}
 #ifdef OPR
+#ifndef MORE
+// Enamel pails for the leaking roof. The rim catches the light above the water.
+void pail(vec3 p,float color){
+  float r=length(p.xz);
+  A(max(abs(r-4.3-.13*p.y)-.65,abs(p.y-5.)-5.)*.95,color);
+  A(length(vec2(r-5.6,p.y-10.))-.8,STEEL,.3);
+  A(cylY(p-vec3(0,3,0),4.7,3.),TEAL,-.24);
+  A(max(abs(length(p.xy-vec2(0,9))-6.)-.55,abs(p.z)-.55),STEEL,.24);
+}
+#endif
 void model(vec3 p){vec3 q=p;vec3 z=q.zyx;shell(q,WALLG,FLOORW,vec2(1,1),vec2(DZ,DX));if(q.y>50.)return;
   rug(q,vec3(45,0,50),vec2(33,20),RUG);chairD(q-vec3(46,0,50));stool(q-vec3(21,0,69),CORAL);
+#ifndef MORE
+  // Silver tape across the split in the seat, only on the secondhand chair.
+  vec3 tapeStrip=q-vec3(45,12.5,0);
+  A(max(abs(tapeStrip.x+.32*(q.z-50.))-2.,length(vec2(tapeStrip.y,(q.z-50.)*.42))-3.)*.4,STEEL,.32);
+  pail(q-vec3(102,0,20),CORAL);pail(q-vec3(22,0,101),TEAL);
+#endif
   counter(q-vec3(4,0,1),44.,15.,WOOD);screen(q-vec3(14,15.5,7),BLUEG);vec3 k=q-vec3(33,15.5,7);A(max(rbox(k-vec3(0,-.6,0),vec3(6,1.4,4),1.),-rbox(k-vec3(0,1.,0),vec3(4.6,1.6,2.8),1.)),STEEL,.15);A(min(cap(k,vec3(0,0,-4.4),vec3(0,5,-4.4),.7),cap(k,vec3(0,5,-4.4),vec3(0,4.6,-1.),.7)),STEEL,.3);A(cylY(q-vec3(24,17.6,5),1.3,2.),TEAL,.1);
   winn(q,90.,20.,8.,17.);frame(q,26.,27.,5.,11.,ENAMEL);frame(q,41.,29.,3.4,8.,CORAL);winn(z,42.,20.,9.,17.);frame(z,86.,25.,6.,12.,TEAL);bulbs(q,43.);
   shelf(q,vec3(82,0,1),24.,2.,2.,3.);plant(q-vec3(8,0,102),2.);plant((q-vec3(87,19.5,5))/.55,5.);R.x*=1.;}

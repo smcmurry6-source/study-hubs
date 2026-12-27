@@ -79,7 +79,7 @@ const STORY = {
       [D, 'calm', 'Nine a day now. I put the spoon on the high shelf. I’m not tall.'],
       [D, 'sorry', 'But there’s another one, at the back. I can feel a hole in it with my tongue.', 'sad'],
       [YOU, 'calm', 'Then we’ll clean it out and fill it, and leave you as much tooth as we can.'],
-      [D, 'away', 'That practice of yours. It was shut up a long time. Did any old post ever turn up?', 'uneasy'],
+      [D, 'away', 'That practice of yours. It was shut up a long time. Did any old mail ever turn up?', 'uneasy'],
       [D, 'short', 'Never mind. Are those buns yours or mine? They’re yours. Eat them.', ''],
     ], after: [
       [D, 'laughing', 'A ghost made of chalk? You hit him, and he said thank you?', 'funny'],
@@ -100,7 +100,7 @@ const STORY = {
       [YOU, 'calm', 'It’s filled, and it’s still yours. Keep sweet things to mealtimes.'],
       [D, 'laughing', 'So I’m to have pudding. I’ll tell everyone a dentist said so.', 'funny'],
       [null, 'lost', 'Timmy says the mine has stopped. Somebody left a lamp lit down there, hung very low.', 'uneasy'],
-      [D, 'away', 'That post. If it ever does turn up, it’d smell of bread.', 'sad'],
+      [D, 'away', 'That mail. If it ever does turn up, it’d smell of bread.', 'sad'],
       [null, 'away', 'At her desk, Rosa looks at a drawer, and doesn’t say anything.'],
     ] },
   ] },
@@ -202,7 +202,7 @@ const STORY = {
       [YOU, 'calm', 'That helps. I’ll go down and look.'],
       [F, 'away', 'Mind where you tread. Things may be asleep.', 'uneasy'],
     ], after: [
-      [YOU, 'calm', 'The white is thrush. It’s a yeast, and it likes your inhaler. These drops clear it. Rinse and spit after every puff.'],
+      [YOU, 'calm', 'It’s thrush. Your steroid inhaler can help yeast grow. Try these drops. Rinse and spit after using the inhaler.'],
       [F, 'sorry', 'I’ve been feeding it.', 'funny'],
       [YOU, 'calm', 'The sore should heal by itself. If it’s still there in two weeks, I want to see it.'],
       [F, 'glad', 'So I do nothing. I’m excellent at that.'],
@@ -230,7 +230,7 @@ const STORY = {
       [YOU, 'calm', 'There’s somebody very big at the end of the meadow. Everyone runs from him.'],
       [F, 'away', 'And he doesn’t chase them? Then he’s shy. Take a brush.', 'sad'],
     ], after: [
-      [YOU, 'calm', 'That wasn’t fur. It’s your tongue, grown long. Brush it every day.'],
+      [YOU, 'calm', 'No fur. Tiny bumps on your tongue grew long. Brush it daily.'],
       [F, 'glad', 'And him?'],
       [YOU, 'calm', 'He wanted a bath. Nobody had ever stayed long enough to ask.'],
       [null, 'lost', 'Then the tall mushroom hummed, and the whole meadow joined in. Five notes. Timmy knew them.', 'uneasy'],
@@ -295,9 +295,9 @@ const STORY = {
       [YOU, 'calm', 'The blood pressure one can do that. Top tray. When did you last take it?'],
       [N, 'lost', 'I take it in the morning. I work nights. When’s morning?', 'funny'],
       [YOU, 'calm', 'Let’s have your arm first, then. After that, the hedge.'],
-      [N, 'away', 'Mind the map, down there. There’s a stop scratched off it. Nobody ever rings for that one.', 'uneasy'],
+      [N, 'away', 'Watch the map, down there. There’s a stop scratched off it. Nobody ever rings for that one.', 'uneasy'],
     ], after: [
-      [YOU, 'calm', 'It was too high tonight, twice, so I only cleaned. Ask your doctor about a different pill. Don’t just stop that one.'],
+      [YOU, 'calm', 'Too high twice tonight, so the cleaning can wait. See your doctor about the pressure and the pill. Don’t stop it on your own.'],
       [N, 'pointing', 'I’ve written “morning” on the tray. It means when I wake up. That’s four in the afternoon.', 'funny'],
       [YOU, 'glad', 'That’s a very good morning.'],
       [N, 'lost', 'Somebody rang the bell last night. For the stop that isn’t there.', 'uneasy'],
@@ -308,9 +308,9 @@ const STORY = {
       [N, 'short', 'But one at the back’s been throbbing since the coast. So I took the tooth one. And the cold one. And the knee one.'],
       [YOU, 'calm', 'Read me the small print. All three.'],
       [N, 'lost', 'It’s the same. It’s the same pill, in three different hats.', 'uneasy'],
-      [YOU, 'calm', 'Too much of that one can hurt your liver. Ring your doctor and say how many. I’ll go and see to the tooth.', ''],
+      [YOU, 'calm', 'Too much acetaminophen can hurt your liver. Let’s call Poison Control now. We’ll take care of the tooth once we know you’re safe.', ''],
     ], after: [
-      [YOU, 'calm', 'The tooth’s mended. What did your doctor say?'],
+      [YOU, 'calm', 'You’re back. What did your doctor say?'],
       [N, 'sorry', 'Blood test, and it’s fine. One hat at a time from now on. I’ve labeled the hats.', 'funny'],
       [N, 'lost', 'It rang again. I went and looked at the cord. It’s right up by the ceiling.', 'uneasy'],
       [N, 'away', 'Somebody had stacked three suitcases under it, to reach.'],
@@ -322,7 +322,7 @@ const STORY = {
       [N, 'lost', 'Two holes on the belt. I thought it was the stairs.'],
       [YOU, 'calm', 'There’s a small lump in your neck, too. No drilling today. Your doctor’s seeing you in ten minutes. I’ve rung.', ''],
       [N, 'sorry', 'You haven’t even looked at my teeth.'],
-      [N, 'pointing', 'If it rings tonight, I’m going to stop. I’ve told the timetable.', 'sad'],
+      [N, 'pointing', 'If it rings tonight, I’m going to stop. I’ve told the schedule.', 'sad'],
     ], after: [
       [YOU, 'calm', 'Your doctor found it: a thyroid stuck on full steam. It has a pill.'],
       [N, 'glad', 'Middle tray. It’s got its own hook.', 'funny'],
@@ -334,7 +334,7 @@ const STORY = {
   /* a child's teeth: one that's meant to come out, grooves worth covering and who gets to say yes, and a hole under a steel cap. Act 3 ends: who S. is, and why there's a fair */
   fair: { ...PATIENTS.fair, faces: PIP, nights: [
     { before: [
-      [P, 'pointing', 'I’ve got a wobbly one. Look. LOOK. I can do it with just my tongue.', 'funny'],
+      [P, 'pointing', 'I’ve got a loose tooth. Look. LOOK. I can do it with just my tongue.', 'funny'],
       [YOU, 'calm', 'That’s a very good wobble. It’s meant to go, that one. There’s a bigger one behind it.'],
       [P, 'short', 'Sharks get new ones for EVER. That’s one for shark.'],
       [YOU, 'calm', 'How much candy do you have in a day, Pip?', ''],
@@ -356,7 +356,7 @@ const STORY = {
     ], after: [
       [YOU, 'calm', 'Four covers, set hard with a blue light. You held very still.'],
       [P, 'glad', 'I was being a rock.', 'funny'],
-      [P, 'pointing', 'The music up there’s back to front. I can do it the right way round now, through the gap. Listen.', 'uneasy'],
+      [P, 'pointing', 'The music up there’s backward. I can do it the right way around now, through the gap. Listen.', 'uneasy'],
       [null, 'calm', 'Five notes, with some spit in them. Under the front desk, Mason sat straight up.'],
       [P, 'away', 'When I did it for the tall man, he dropped his hat. He had to hold on to a horse.', 'sad'],
     ] },

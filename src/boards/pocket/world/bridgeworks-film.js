@@ -2,7 +2,7 @@
    ending.js says what a film is, and lends this one its tools; it's in the region's own script (regions/bridgeworks.js), so the second one isn't full of films */
 'use strict';
 const { PI, clamp, lerp, C } = require('./kit.js'), looks = require('./looks.js'), { STAFF, REGULARS } = require('../data/town.js');
-module.exports = ({ said, look, person, tim, BED, word, note, IRON }) => {
+module.exports = ({ said, look, person, tim, BED, word, note, ROSA, IRON }) => {
   const CHOIR = [['screw', -62, 0], ['overbite', -36, 2], ['elastic', -12, 1], ['dentures', 14, 3]], HUM = [[.05, 0], [.58, 5], [1.11, 7], [2.24, 12], [2.77, 9]];      // when each of the five notes is hummed, and how high (tools/pocket/music/fx.py hummed)
   const DARKER = [.05, .03, .1], mix3 = (a, b, q) => a.map((v, i) => lerp(v, b[i], q)), PAPER = [.97, .94, .85], PEN = [.33, .29, .47], CORAL = [.93, .42, .42], WOOD = [[.2, .11, .14], [.3, .17, .17], [.42, .25, .2], [.58, .37, .26]], BRASS = [[.5, .3, .16], [.86, .58, .24], [1, .83, .46], [1, .96, .78]];
   return {
@@ -58,7 +58,7 @@ module.exports = ({ said, look, person, tim, BED, word, note, IRON }) => {
         /* his workshop. He winds it from .4 seconds in, and it goes from 2.45 (tools/pocket/music/fx.py wound) */
         shelf(t, i) {
           const last = i === 11, go = last ? t - 2.45 : -1, swing = a => k.still ? .5 : a < 0 ? 0 : Math.sin(a * 2 * PI) * Math.min(1, .4 + a), SHELF = 44;
-          /* the window, with the harbor in it, and the wall round that */
+          /* the window, with the harbor in it, and the wall around that */
           stars(.8); put('harbor', 0, -40, 44, -300, { bias: -.1, sx: .6, sy: .6 }, .7); lamp(-96, 96, .7, .9); for (const [x, y, a, b] of [[-240, 60, 118, 160], [170, 60, 210, 160], [-81, -70, 42, 120], [-81, 176, 42, 60]]) box(x, y, -60, a, b, WOOD[0], 1); for (let x = -300; x < 340; x += 26) if (x < -128 || x > -44) box(x, 60, -59, .5, 160, [.14, .07, .11], 1); else { box(x, -70, -59, .5, 120, [.14, .07, .11], 1); box(x, 176, -59, .5, 60, [.14, .07, .11], 1); }
           for (const x of [-123, -81, -39]) box(x, 83, -58, 1.5, 34, WOOD[2], 1); for (const y of [50, 83, 116]) box(-81, y, -57, 43, 1.5, WOOD[2], 1); box(-81, 48, -56, 47, 2, WOOD[3], 1);
           /* the shelf, and everything on it that has somewhere to be. x, how big, what shape, and how far round its hands are */

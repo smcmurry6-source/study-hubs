@@ -82,7 +82,7 @@ const RARE = w => w.charm || w.instrument ? 1 : 0;
 function helperN(n, id) { return fights.helped({ helper: n.helper, mood: n.mood }, id); }
 /* which germs, and how strong */
 function foes(n, kind) {
-  const own = id => ({ hp: 1, pow: 1, ...B.germ[id] }), R = B.rested, rested = Math.min(R.most, Math.max(R.least, 1 + (R.usual - n.asked) * R.each)), deep = 1 + B.stop * n.at, tale = (n.story ? B.story[n.story - 1] : 1) * (B.teach[n.teach] || 1) * (n.gentle ? B.gentle : 1), one = (id, role, g = { hp: 1, pow: 1 }) => ({ id, scale: B[role].hp * (role === 'boss' ? rested : 1) * own(id).hp * g.hp * tale * (role === 'boss' ? 1 : deep), pow: B[role].pow * own(id).pow * g.pow * tale * (role === 'boss' ? 1 : deep) });
+  const own = id => ({ hp: 1, pow: 1, ...B.germ[id] }), R = B.rested, rested = Math.min(R.most, Math.max(R.least, 1 + (R.usual - n.asked) * (n.depth ? R.depth : R.each))), deep = 1 + B.stop * n.at, tale = (n.story ? B.story[n.story - 1] : 1) * (B.teach[n.teach] || 1) * (n.gentle ? B.gentle : 1), one = (id, role, g = { hp: 1, pow: 1 }) => ({ id, scale: B[role].hp * (role === 'boss' ? rested : 1) * own(id).hp * g.hp * tale * (role === 'boss' ? 1 : deep), pow: B[role].pow * own(id).pow * g.pow * tale * (role === 'boss' ? 1 : deep) });
   const [tough] = byRegion(n.region, 'tough'), [boss] = byRegion(n.region, 'boss');
   if (n.teach === 1) return [{ ...FIRST }]; if (n.region === LAST) return [{ id: 'dust', n: kind === 'boss' ? 4 : 0 }];
   if (kind === 'tough') return [one(tough, 'tough')];

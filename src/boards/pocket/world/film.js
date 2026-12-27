@@ -50,7 +50,7 @@ module.exports = { BEATS, SHEET, film: (w, reel) => {
     for (const x of [-112, 118]) { const f = still ? 1 : 1 + .06 * Math.sin(t * 11 + x) * Math.sin(t * 7); put('bits', 5, x, 0, 40); light(x, 83, 56, 128, .8 * f, WARM, .3 * f); } light(-240, 40, 20, 80, .3, WARM, .08); light(236, 44, 20, 80, .3, WARM, .08);
     lamp(216, 131, .35, dusk ? .45 : .8);
   }
-  /* the lighthouse, wherever it's drawn: its light goes round */
+  /* the lighthouse, wherever it's drawn: its light goes around */
   function lamp(x, y, p, k) { const a = still ? .8 : Math.sin(w.time * .8), on = Math.max(0, a); light(x, y, -280, 130, .5 * k, C.warm, (.2 + .5 * on) * k, p); const far = 120 * Math.abs(a), to = still || Math.cos(w.time * .8) > 0 ? -1 : 1; for (const [n, h] of [[1, 9], [.7, 6], [.45, 4]]) E.fx(1, X(x + to * far * n, p), Y(y, p), -310, Math.max(6, far * n), h, 0, 0, C.gold, .3 * k, true); }
   function inside() { put('inside', 0, 0, 0, -20); const f = still ? 1 : 1 + .03 * Math.sin(now() * 1.1); light(44, 150, 50, 170, .8 * f, MOON, .2); light(44, 40, 60, 100, .5 * f, MOON, .05); light(-62, 92, 30, 60, .35, WARM, .12); for (let i = 0; i < 16; i++) { const y = (rnd(i) * 150 - now() * (2 + rnd(i + 4) * 3)) % 150; E.fx(0, X(18 + rnd(i + 8) * 54 + Math.sin(now() * .5 + i) * 4), Y(y < 0 ? y + 150 : y), 50, .5, .5, 0, 0, MOON, .5, true); } }
   const cat = (f, x, y, left) => { put('catside', f, x, y, 34, { bias: .08, sx: left ? -1 : 1 }); }, tail = t => still ? 0 : (t * .9) % 4 > 3.7 ? 2 : Math.floor(t * 1.4) % 2;

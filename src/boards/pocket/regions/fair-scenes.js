@@ -11,7 +11,7 @@ module.exports = [
   { id: 'box8', sprite: 'box8', name: 'A locked box, top prize', says: '“I’m first prize,” says the box, next to a bear. “Nobody’s ever won me. I’m very hard to win.”', offers: ['bargain', 'riddle', 'tip'], keep: ['bargain'], asks: 'One right answer wins the box',
     as: { bargain: { name: 'Reach over the counter' }, riddle: { name: 'Win it fair and square' }, tip: { name: 'Turn the bear around', text: 'There’s $40 tucked in the bow at the back.' } },
     bye: { bargain: 'HANDS! That was a mitten. I know a mitten.', tip: 'He’s been hiding that from me for YEARS.', right: 'It’s been won. It has to sit down.', wrong: 'It says the bear was hoping for that one.', no: 'They all say next time. Even the bear.' } },
-  { id: 'rider', sprite: 'rider', name: 'A tooth fairy, on a horse', says: '“I’m on my break,” she says, going past. The next time round she says it again.', offers: ['rest', 'drawer', 'tip'], keep: ['rest'],
+  { id: 'rider', sprite: 'rider', name: 'A tooth fairy, on a horse', says: '“I’m on my break,” she says, going past. The next time around she says it again.', offers: ['rest', 'drawer', 'tip'], keep: ['rest'],
     as: { rest: { name: 'Get on the next horse' }, drawer: { name: 'Hand her something' }, tip: { name: 'Catch her bag', text: 'It’s mostly change. She gives you $40 of it.' } },
     bye: { rest: 'This is the best break I’ve ever had.', drawer: 'I’ll put it under somebody.', tip: 'You wouldn’t believe what a molar costs.', no: 'See you in a minute! And in another one.' } },
   { id: 'teller', sprite: 'teller', name: 'A fortune teller', says: '“I see a tall stranger,” she says to the glass ball. “Give or take. Medium to tall.”', offers: ['swap', 'bargain', 'drawer'], keep: ['swap'],

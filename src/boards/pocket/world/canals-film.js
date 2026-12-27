@@ -2,7 +2,7 @@
    ending.js says what a film is, and lends this one its tools; it's in the region's own script (regions/canals.js), so the second one isn't full of films */
 'use strict';
 const { PI, clamp, lerp, C } = require('./kit.js'), M = require('./atlas.js').mat, looks = require('./looks.js'), { STAFF, REGULARS } = require('../data/town.js');
-module.exports = ({ said, look, person, tim, BED, word, SEA }) => {
+module.exports = ({ said, look, person, tim, BED, word, ROSA, SEA }) => {
   const CREW = [['lodger', -52, 0], ['fourthcanal', -26, 2], ['wisp', 0, 1], ['faecalis', 28, 3], ['rafter', 56, 1]], CARVED = [-24, -26];
   return {
     song: 'story', heard: { quay: null, chair: 'funny', wall: 'uneasy', desk: 'sad', ferry: null }, air: { quay: 'canals', chair: 'practice', wall: 'canals', desk: 'practice', ferry: null },

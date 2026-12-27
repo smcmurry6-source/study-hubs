@@ -105,7 +105,7 @@ more(E, X, Y, t) { for (const [x, d] of [[17, 0], [2, .4]]) for (let i = 0; i < 
 def("world/bridgeworks-film.js", function(module, require){
 'use strict';
 const { PI, clamp, lerp, C } = require("world/kit.js"), looks = require("world/looks.js"), { STAFF, REGULARS } = require("data/town.js");
-module.exports = ({ said, look, person, tim, BED, word, note, IRON }) => {
+module.exports = ({ said, look, person, tim, BED, word, note, ROSA, IRON }) => {
 const CHOIR = [['screw', -62, 0], ['overbite', -36, 2], ['elastic', -12, 1], ['dentures', 14, 3]], HUM = [[.05, 0], [.58, 5], [1.11, 7], [2.24, 12], [2.77, 9]];
 const DARKER = [.05, .03, .1], mix3 = (a, b, q) => a.map((v, i) => lerp(v, b[i], q)), PAPER = [.97, .94, .85], PEN = [.33, .29, .47], CORAL = [.93, .42, .42], WOOD = [[.2, .11, .14], [.3, .17, .17], [.42, .25, .2], [.58, .37, .26]], BRASS = [[.5, .3, .16], [.86, .58, .24], [1, .83, .46], [1, .96, .78]];
 return {

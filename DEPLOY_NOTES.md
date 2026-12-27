@@ -32,6 +32,8 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-27 (Boards branch only, Deep Pocket, DP-20)** — Short routes now lead to a stronger boss and long routes to a weaker one at the usual depth. The harbor takes less work to draw on slow devices. Fixed two endings, revised dental advice and dialogue, and added the tape and buckets to Timmy’s first room.
+
 - **2026-12-26 (Boards branch only, Deep Pocket, DP-19b)** — Earn 26 Crown Harbor pieces through Boards study and play. Your collections shows how. The Boards shelf gains 15 trophies and the main case gains two. Keep migration_v112.sql pending until main serves the drawings at launch.
 - **2026-12-26 (Boards branch only, Deep Pocket, DP-19)** — Classmates opens visits, twelve doorstep gifts, a shared weekly challenge and the monthly class boss for players with leaderboard names. Ten stamps count toward the boards milestone. Tested with fixtures. No migration applied.
 - **2026-12-26 (Boards branch only, Deep Pocket: room for what's next)** — Nothing a player would notice. What plays the sound is a script of its own (`game/sound.js`), fetched as the game opens, so the main one has 8.3 KB free of its 180; and the server's copy of a save is written closer (version 5), so the largest there can be is 26.9 KB of 31.7. Older saves load as before.

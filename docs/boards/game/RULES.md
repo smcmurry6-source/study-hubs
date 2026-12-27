@@ -49,7 +49,7 @@ Six stops, two or three ways to go at each fork, and you can see the whole path 
 | **Encounter** | A short scene with a choice (40 at launch, five a region). Some ask a question | 0 to 1 |
 | **Boss** | Each region's own | 5 to 6 |
 
-A night is always 2 or 3 fights, 2 or 3 quiet stops, then the boss: about 16 questions, and 14 to 18 in a bit over half of cleared nights. The boss has a little
+A night is always 2 or 3 fights, 2 or 3 quiet stops, then the boss: about 16 questions, and 14 to 18 in about 62% of cleared boss nights at 70% right. The boss has a little
 more health after a quick way down, and less after a long one. A region's first two nights end with its tough germ, grown to a boss's size. Timmy starts with 60 health and
 carries it from stop to stop.
 
@@ -62,8 +62,7 @@ facts most worth remembering. The next night on that patient starts with one fre
 ## Instruments: five families, sixty in all
 
 Each family is a way to play. Mixing two is where good builds come from. ★ is in the starting kit. Every instrument can be
-upgraded once (about 40% stronger, or 1 cheaper). The back of each card says what the real one is for, in one line, from the
-hub's own checked facts.
+upgraded once (about 40% stronger, or 1 cheaper). The planned real-world lines on card backs are still missing. The 60 instruments describe game effects only.
 
 **Scaling.** Many cheap instruments in one turn. Breaks tartar.
 
@@ -303,3 +302,34 @@ And, checked in CI on every rules change:
   pharmacy 0.7, x-ray room 0 (the made-up student doesn't plan ahead; a person can). The test holds the total under 16. Look at it again in DP-20.
 - **The staff** (DP-09a, 6,000 story nights at 60% right, 69.9% with nobody): Kit 3.1, Rosa 3.0 (when the better of her two is picked), Theo and Wes 2.4, Amara 1.2, Ines 0.8. All six 11.3; every room finished 17.0 in the same run; both together 23.7,
   which makes a late practice win about 94% of story nights at 60% right. Depths are what's hard by then. The test holds the staff without Rosa under 13. Look at it again in DP-20.
+
+## DP-20 on the finished game
+
+Measured December 27, 2026. The old simulator registered only Gumwood, so other regions borrowed its encounters. Both columns below use all eight regions and the same seeds. The first column uses the original game settings.
+
+**Keep the forks.** At Depth 0, each question short of nine before the boss adds 9.5% to its starting health, up from 6%. Each extra question subtracts the same amount. The 75% floor and 150% ceiling stay. Depths keep 6% because they add fights. Nothing changes health during the fight. The tutorial and finale still have their own rules.
+
+| Right | Story boss clears before → after | Clears with 14–18 questions before → after | Questions after, 5th / median / 95th percentile |
+|---|---|---|---|
+| 40% | 49.1% → 50.5% | 32.8% → 33.8% | 15 / 20 / 27 |
+| 55% | 64.7% → 64.5% | 51.4% → 53.0% | 13 / 18 / 24 |
+| 70% | 80.6% → 78.8% | 57.7% → 61.7% | 12 / 16 / 21 |
+| 85% | 92.3% → 90.7% | 44.0% → 52.0% | 10 / 14 / 19 |
+
+2,000 nights per row with the regular simulator. The trade is a tighter spread at 70% and 85% for slightly fewer wins, within the existing tolerance. **The 90% length goal is still unmet.** Keep the choice of route and let strong builds finish early. Time the long nights with people in DP-21 before considering changes to the path.
+
+**Keep the six staff jobs and the level 3 benefits.** The historical `--staff` benchmark at 60% right, 6,000 seeds per condition, starts at 70.3% before and 69.9% after. All six add 10.9 → 11.1 percentage points, level 3 rooms add 17.0 → 16.6 and both together add 23.3 → 23.0. This benchmark gives Rosa her pick of two moods and estimates the Surgery suite's carryover. The actual game offers moods only on replays. The rooms are still slightly above the original 16-point aim. A complete practice is intentionally forgiving at the usual depth. The price and time to build it, plus optional Depths, make that a reasonable reward. Keep the tests and their existing tolerances.
+
+**Long play.** `node tools/pocket/sim.js --careers` plays 200 consecutive nights for each of 20 students. Five at each accuracy aim for Depth 0, 3, 6, 9 or 12 with different kits. They finish the acts in order, then rotate regions. They buy the least expensive eligible rooms and hires from actual night pay, keep the first available charm, take the first helper and use win unlocks. The model excludes daytime income, calendar bonuses and milestone claims. It simulates answers, not study time.
+
+| Across 4,000 starts | Before | After |
+|---|---:|---:|
+| Clears | 3,124 | 3,136 |
+| Clears in 14–18 questions | 1,300 (41.6%) | 1,333 (42.5%) |
+| Questions on clears, 5th / median / 95th percentile | 10 / 16 / 25 | 10 / 16 / 25 |
+| Players reaching the finale | 20 | 20 |
+| Median night of finale | 30 | 30 |
+| Median night with all six staff | 47 | 46 |
+| Wins over the last 50 nights per player, pooled | 754 / 1,000 | 740 / 1,000 |
+
+The careers mix tutorial, story, finale and Depth runs. The small change in wins is descriptive. They branch after a different result, so later nights can differ in more than boss health.
