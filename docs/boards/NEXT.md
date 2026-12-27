@@ -13,6 +13,9 @@ in [game/](game/README.md); a game session does the next unticked one in [game/B
 in `BUILD_SPEC.md` 6, `design/` or briefs T-15 to T-17 says Chairside, that plan wins: its code came out in DP-01 (2026-12-23). Unit work, the hub's art, Sam's spot
 checks and the backup don't wait for it. **Most useful content now:** a second question for the 543 concepts that have one.
 
+DP-19b is built. Next game brief is DP-20. Keep `migration_v112.sql` pending until the launch serves the Crown Harbor
+drawings on main. Applying it earlier would give people pieces the live site cannot draw.
+
 ## One launch with all 19 units and the game (2026-12-05)
 
 Sam, on the audit (`vault/tasks/2026-12-05-boards-audit.md` on `main`, which keeps the launch's twelve steps and ticks

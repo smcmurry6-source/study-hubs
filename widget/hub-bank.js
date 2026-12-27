@@ -1092,7 +1092,8 @@
   function mockSession(){
     var m = STATE.mock, G = window.shGame;
     if (!m || !G || !G.startSession) return;
-    G.startSession("mock").then(function(id){ if (id && STATE.mock === m && !m.submitted) { m.sid = id; saveState(); } });
+    var full = HX.HUB === "boards" && m.exam === "full" && (STATE.exams || {}).full;
+    G.startSession("mock", full ? "full-" + full.t0 + "-" + (full.done.length + 1) : null).then(function(id){ if (id && STATE.mock === m && !m.submitted) { m.sid = id; saveState(); } });
   }
   function mockSid(m){ return m.sid && window.shGame && window.shGame.finishSession && Date.now() - m.t0 < 5.9 * 3600e3 ? m.sid : null; }
   var mockTimer = 0;

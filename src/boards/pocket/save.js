@@ -215,6 +215,12 @@ function sync(box, { ask, beacon, busy, who, now = Date.now, later = setTimeout,
     if (n === null || sent === box.rev || going || busy() || ahead() || !fits()) return; at = now(); sent = box.rev;
     beacon('put_game_save', { p_visitor: who(), p_save: packed(box.data), p_n: n }); n = null;
   }
-  return { start: flush, soon, back, leave, close() { leave(); shut = true; if (timer) stop(timer); timer = null; } };
+  // Wait for a save already in flight, then send the completed night or case.
+  async function rewards(page) {
+    const pay = page.el.querySelector('.dp-pay');
+    if (going) await going;
+    if (!shut && !busy() && await flush()) window.shBoardsRewards?.(pay);
+  }
+  return { start: flush, soon, back, leave, rewards, close() { leave(); shut = true; if (timer) stop(timer); timer = null; } };
 }
 module.exports = { text, size, packed, KEY, V, MOST, fresh, read, parse, merge, money, open, sync };

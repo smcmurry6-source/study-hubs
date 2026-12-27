@@ -155,7 +155,7 @@
     function hubCases(badges, m){
       var byHub = {}, here = H.hub;
       badges.forEach(function(b){ var i = String(b).indexOf(":"); if (i < 0) return; var k = b.slice(0, i), hb = b.slice(i + 1);
-        if (HUB_TROPHIES.some(function(t){ return t.k === k; }) || TROPHIES.some(function(t){ return t.k === k; })) (byHub[hb] = byHub[hb] || {})[k] = 1; });
+        if (R.hubTrophies(hb).some(function(t){ return t.k === k; }) || TROPHIES.some(function(t){ return t.k === k; })) (byHub[hb] = byHub[hb] || {})[k] = 1; });
       /* the current hub's mastery and coverage count right away, before the server has the badge */
       var mine = byHub[here] = byHub[here] || {};
       for (var i = 0; i <= m.lvl; i++) mine[MASTERY[i].k] = 1;
@@ -164,10 +164,10 @@
       (mastery || []).forEach(function(r){ if (r.seen > 0 && /^[a-z0-9-]+$/.test(r.hub) && HUB_NAMES[r.hub]) byHub[r.hub] = byHub[r.hub] || {}; });
       var hubs = Object.keys(byHub).filter(function(hb){ return hb === here || HUB_NAMES[hb]; }).sort(function(a, b){ return (a === here ? -1 : b === here ? 1 : 0) || (a < b ? -1 : 1); });
       return '<div class="sh-trophies-h"><span>Hub trophies</span></div>' + hubs.map(function(hb){
-        var got = byHub[hb], n = HUB_TROPHIES.filter(function(t){ return got[t.k]; }).length;
-        var found = TROPHIES.filter(function(t){ return t.secret && got[t.k] && !HUB_TROPHIES.some(function(x){ return x.k === t.k; }); });
-        return '<details class="sh-hubcase"' + (hb === here ? ' open' : '') + '><summary><span>' + esc(hubName(hb)) + (hb === here ? ' <em>this hub</em>' : '') + '</span><b>' + n + ' / ' + HUB_TROPHIES.length + '</b></summary>' +
-          '<div class="sh-trophies">' + HUB_TROPHIES.map(function(t){
+        var got = byHub[hb], n = R.hubTrophies(hb).filter(function(t){ return got[t.k]; }).length;
+        var found = TROPHIES.filter(function(t){ return t.secret && got[t.k] && !R.hubTrophies(hb).some(function(x){ return x.k === t.k; }); });
+        return '<details class="sh-hubcase"' + (hb === here ? ' open' : '') + '><summary><span>' + esc(hubName(hb)) + (hb === here ? ' <em>this hub</em>' : '') + '</span><b>' + n + ' / ' + R.hubTrophies(hb).length + '</b></summary>' +
+          '<div class="sh-trophies">' + R.hubTrophies(hb).map(function(t){
             var e = !!got[t.k], hidden = t.secret && !e;
             return '<button type="button" class="sh-trophy' + (e ? ' is-earned' : '') + '" data-htrophy="' + t.k + '" data-hub="' + esc(hb) + '" title="' + esc(hidden ? "Secret: tap for a clue" : t.d) + '">' +
               '<span class="sh-trophy-medal"' + (e && t.c ? ' style="color:' + t.c + '"' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +

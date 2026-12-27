@@ -9,7 +9,7 @@
      and, on the game layer, the road ahead (shJourneys.road, fetched by shRanks.journeys);
    - the showcase: one trophy on a gold stand, with its name, what it was for and the class's share. It opens on your
      rarest trophy (or the next one to win) and shows whichever you tap;
-   - the cabinet: Won by studying, The journeys, Secrets (27 trophies, 16 of them secret: shRanks.TROPHIES on the
+   - the cabinet: Won by studying, The journeys, Secrets (29 trophies, 16 of them secret: shRanks.TROPHIES on the
      redesign) and, only for someone who earned it, Full Arch on a shelf of its own, "Full Arch (retired)".
    A trophy won: its drawing, lit. Not won: dimmed, with what earns it. A secret not found: its silhouette and its
    riddle, never its name (not in the page, not in a label). Bowling is won on a device (sh_bowl_trophy), counted here at once,
@@ -38,7 +38,7 @@
   /* a hub's own trophy (Sam, 2026-11-13: "each hub should get a shelf") is keyed "<trophy>:<hub>", as its badge is */
   function hubOf(k){ var i = String(k).indexOf(":"); return i > 0 ? String(k).slice(i + 1) : ""; }
   function base(k){ return String(k).split(":")[0]; }
-  function hubMeta(k){ return hubOf(k) ? (R.HUB_TROPHIES || []).filter(function(t){ return t.k === base(k); })[0] || null : null; }
+  function hubMeta(k){ return hubOf(k) ? R.hubTrophies(hubOf(k)).filter(function(t){ return t.k === base(k); })[0] || null : null; }
   function hubName(h){ var D = window.SH_DASH_DATA; return (D && D.labels && D.labels[h]) || (R.hubName ? R.hubName(h) : h); }
   function meta(k){ return hubMeta(k) || R.TROPHIES.concat(R.RETIRED || []).filter(function(t){ return t.k === k; })[0] || null; }
   function isRetired(k){ return (R.RETIRED || []).some(function(t){ return t.k === k; }); }
@@ -182,7 +182,7 @@
       '<div class="sht-cab"><div class="sht-crown"><span class="sht-plaque" aria-hidden="true"><b>Trophy case</b><span class="num">' + won + " of " + all.length + " · " + found + " of " + g.secrets.length + " secrets</span></span></div>" +
       '<div class="sht-bay"><i class="sht-glint g1" aria-hidden="true"></i><i class="sht-glint g2" aria-hidden="true"></i>' +
       shelf(st, "Won by studying", g.study) + shelf(st, "The journeys", g.journeys, "is-journeys") + shelf(st, "Secrets", g.secrets) +
-      hubShelves(st).map(function(h){ return shelf(st, hubName(h), (R.HUB_TROPHIES || []).map(function(t){ return { k: t.k + ":" + h }; }), "is-hub"); }).join("") +
+      hubShelves(st).map(function(h){ return shelf(st, hubName(h), R.hubTrophies(h).map(function(t){ return { k: t.k + ":" + h }; }), "is-hub"); }).join("") +
       (kept.length ? shelf(st, "Retired", kept, "is-retired") : "") +
       '</div><div class="sht-base" aria-hidden="true"></div></div></section>';
   }

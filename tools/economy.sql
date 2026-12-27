@@ -21,7 +21,7 @@
 --     "earned :=" line: the share of study XP that becomes crowns)
 select sh_prizes() prizes,
   (select json_agg(x order by x.lo) from (select rarity, count(*) n, min(price) lo, max(price) hi, round(avg(price)) avg
-     from shop_items where active and not coalesce(gift, false) and rank_tier is null and kind not in ('snack', 'boost')
+     from shop_items where active and not coalesce(gift, false) and rank_tier is null and price > 0 and kind not in ('snack', 'boost')
      group by 1) x) bands,
   (select json_agg(x) from (select id, rarity, price, boost_minutes, hp from shop_items where kind in ('snack', 'boost') and active order by price) x) consumables,
   substring(pg_get_functiondef('public.sh_wallet(text)'::regprocedure) from 'earned := [^;]+;') wallet_formula;
@@ -78,7 +78,7 @@ from w;
 -- E4. The price ladder in study days: each band's price against E1's median and 75th-percentile day (paste E1's two
 --     numbers in place of 700 and 1350). Compare with the targets in vault/rules/earn-rates-stay-enjoyable.md.
 with b as (select rarity, min(price) lo, max(price) hi from shop_items
-           where active and not coalesce(gift, false) and rank_tier is null and kind not in ('snack', 'boost') group by 1)
+           where active and not coalesce(gift, false) and rank_tier is null and price > 0 and kind not in ('snack', 'boost') group by 1)
 select rarity, lo, hi, round(lo / 700.0, 1) lo_median_days, round(hi / 700.0, 1) hi_median_days,
   round(lo / 1350.0, 1) lo_heavy_days, round(hi / 1350.0, 1) hi_heavy_days
 from b order by lo;

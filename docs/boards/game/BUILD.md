@@ -389,12 +389,15 @@ is being built.
   *Built 2026-12-26.* Open Classmates at the practice. `ui/classmates.js` uses v111 and `rules/clinic.js` packs only the public look. Append to its two lists.
   `rules/weekly.js` bookmarks the weekly path on this device. The server scores first answers and supplies the stamps. Ten count toward the boards milestone.
   Test with `node tools/ci/game-play.js --only classmates` (fixtures). Sam says v111 is pending despite the older DP-03 entry. No migration run here.
-- [ ] **DP-19b The Crown Harbor collection.** Everything in [REWARDS.md](REWARDS.md): 26 pieces for Timmy and Timmy's place, earned by boards
+- [x] **DP-19b The Crown Harbor collection.** Everything in [REWARDS.md](REWARDS.md): 26 pieces for Timmy and Timmy's place, earned by boards
   progress and never sold, and 15 trophies on the boards shelf. It comes here because it needs all eight regions, the story and the weekly
   challenge to exist. May take two sessions, the drawings first. Send Sam the contact sheets, light and dark, and go on building.
   *Done when:* each piece and trophy is earned at its number in a test and can't be bought; a piece stays after progress drops, a new game
   or a device link; Timmy wears and places all of them, on a visit too; someone who only uses the bank earns the studying ones. **Its
   migration is not applied after the PR merges: it waits for the launch** (REWARDS.md says why).
+  *Done 2026-12-26.* The collection uses the site drawings and the three groups in `sets.mjs`. The pay and case sheets wait for the save.
+  The bank and exam use the same claim. For the next session, keep the save keys in [REWARDS.md](REWARDS.md) and retest with `xp.js`.
+  **Leave v112 pending through DP-21. Apply at launch only after main serves the art.**
 - [ ] **DP-20 Balance and feel.** The simulator on the finished game, 20 scripted long-term players over 200 nights, every animation and
   sound looked at again, the slowest screen made fast, dental facts on cards and germs checked by a fresh-context checker.
 - [ ] **DP-21 Everyone and every phone.** Keyboard, screen reader, reduced motion, 320 px, landscape, simple graphics, a slow phone, a lost

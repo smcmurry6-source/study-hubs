@@ -588,6 +588,7 @@
     var it = w.cat[item];
     if (!it) return { ok: false, error: "unknown" };
     if (it.kind !== "snack" && it.kind !== "boost" && w.owns(item)) return { ok: false, error: "owned" };
+    if (it.earned) return { ok: false, error: "earned" };
     if (it.rank_tier != null) return { ok: false, error: "rank", rank_tier: it.rank_tier };
     if (w.sale.indexOf(item) < 0) return { ok: false, error: "not-today" };
     if (it.kind === "snack" && w.log.some(function(p){ return p.v === v && p.item === item && p.day === w.day; })) return { ok: false, error: "today" };

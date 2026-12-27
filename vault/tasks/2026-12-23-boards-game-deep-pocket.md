@@ -87,7 +87,8 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] Someone listens to the rain, wind, birds and crickets: they were measured, not heard
 - [ ] The rooms at level 3 add 15.7 points to the win rate at 60% right, against 8 planned for level 1: look again in DP-20 ([RULES.md](../../docs/boards/game/RULES.md))
 - [ ] A practice with every room at level 3 was very full to look at: Sam called it "a bit cramped" (2026-12-24) and every room is a third bigger each way now (DP-08c). Sam's word on the new size
-- [ ] The Crown Harbor collection and the boards trophies ([REWARDS.md](../../docs/boards/game/REWARDS.md), DP-19b; Sam, 2026-12-23), its migration applied only at the launch
+- [x] Build the Crown Harbor collection and Boards trophies ([REWARDS.md](../../docs/boards/game/REWARDS.md), DP-19b, 2026-12-26).
+- [ ] At launch, once main serves the Crown Harbor drawings, apply migration_v112.sql and update the pending list.
 - [ ] How smoothly the practice runs on a real phone: only tried on a computer without a graphics chip, where it can't be told (Sam's play link, or DP-21)
 - [ ] The briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
 - [ ] The showcase video, 5 to 10 minutes on "the game, art, and vibes", filmed once the game is finished (DP-21b; Sam, 2026-12-24)
@@ -220,5 +221,8 @@ at the first unticked brief, on `claude/boards-hub`.
 
 - 2026-12-26: **DP-19 built.** Visits, gifts, the weekly path and the class boss use the v111 calls. Browser tests use made-up classmates. Sam says v111 is pending, despite the older entry here. No database work in DP-19.
 - [ ] Confirm v111 deployment status with Sam before launch. The private Claude play link still needs the DP-19 update.
+
+- 2026-12-26. **DP-19b built.** Sent both contact sheets and redrew the set to match the others. Tested the migration on a copy.
+  The first-night browser test puts the headlamp on from the pay sheet. The private Claude play link still needs the rewards update.
 
 ## Outcome

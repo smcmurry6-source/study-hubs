@@ -72,11 +72,11 @@ const { stageKit } = await import("./stage.mjs");
 const { recapKit } = await import("./recap.mjs");
 /* the sets of Timmy's place: sets.mjs lists every piece (the shop's catalog has the same rows), and each set's drawings
    are one pack in packs/<set>.mjs (a function handed the kit's tools). A set with no pack yet isn't drawn; --strict fails on one. */
-const { SEASONS, RANKS, COLLECTIONS, COSTUMES } = await import("./sets.mjs");
+const { SEASONS, RANKS, CROWN_HARBOR, COLLECTIONS, COSTUMES } = await import("./sets.mjs");
 const SETS = { seasons: SEASONS.map((s) => ({ k: s.k, n: s.n, when: s.when, gift: !!s.gift, items: s.items })), ranks: RANKS,
-  collections: COLLECTIONS.map((s) => ({ k: s.k, n: s.n, note: s.note, items: s.items })) };
+  collections: [CROWN_HARBOR, ...COLLECTIONS.map((s) => ({ k: s.k, n: s.n, note: s.note, items: s.items }))] };
 const PACKS = [], onlyPack = process.argv.includes("--pack") ? process.argv[process.argv.indexOf("--pack") + 1] : "";   // --pack <set> --dry: check one set while drawing it, write nothing
-for (const k of SEASONS.map((s) => s.k).concat(["ranks"], COLLECTIONS.map((s) => s.k)).filter((k) => !onlyPack || k === onlyPack)) {
+for (const k of SEASONS.map((s) => s.k).concat(["ranks", CROWN_HARBOR.k], COLLECTIONS.map((s) => s.k)).filter((k) => !onlyPack || k === onlyPack)) {
   const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "packs", k + ".mjs");
   if (fs.existsSync(file)) PACKS.push({ k, pack: (await import(pathToFileURL(file).href)).pack });
 }
@@ -176,7 +176,7 @@ if (placeKit) {
   const want = {}, kinds = { home: K.HOMES, scene: K.SCENES, yard: K.YARD, outfit: K.OUTFITS };
   for (const se of SEASONS) for (const it of se.items) want[it.id] = { kind: it.kind, set: se.k };
   for (const r of RANKS) { want[r.outfit[0]] = { kind: "outfit", set: "ranks" }; want[r.yard[0]] = { kind: "yard", set: "ranks" }; }
-  for (const co of COLLECTIONS) for (const it of co.items) want[it.id] = { kind: it.kind, set: co.k };
+  for (const co of SETS.collections) for (const it of co.items) want[it.id] = { kind: it.kind, set: co.k };
   const drawnSets = new Set(PACKS.map((x) => x.k)), missing = [...new Set(Object.values(want).map((w) => w.set))].filter((k) => !drawnSets.has(k));
   for (const [id, w] of Object.entries(want)) if (drawnSets.has(w.set) && !kinds[w.kind].some((x) => x.k === id)) bad.push("set " + w.set + ": " + w.kind + " " + id + " isn't drawn (packs/" + w.set + ".mjs)");
   for (const [kind, list] of Object.entries(kinds)) for (const x of list) if (x.set && !(want[x.k] && want[x.k].kind === kind)) bad.push("pack piece " + x.k + " (" + kind + ") isn't in sets.mjs");

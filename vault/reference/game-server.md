@@ -16,6 +16,14 @@ of the switch on made-up history). What each part should do and why:
 [Timmy's place](../tasks/done/2026-11-06-redesign-timmys-place.md), [the idea board](../tasks/done/2026-11-06-idea-board.md). The code is
 the home of the details: read `migration_v54.sql` (its sections are numbered as below).
 
+## Crown Harbor (v112, pending for the Boards launch)
+
+`claim_boards_rewards` reads the finished game save and both stores of Boards answers. It writes permanent
+`boards_rewards` rows and achievements. Linking devices combines ownership and keeps the earliest earning date.
+The weekly leaderboard expires, so `boards_stamps` keeps up to ten distinct completed weeks per visitor without scores.
+For a full INBDE, `xp_sessions.game` groups the six numbered mock sections by start time. Each needs a matching
+section size and at least one recorded answer, which can be wrong. No score cutoff. See the [reward list](../../docs/boards/game/REWARDS.md).
+
 ## Beside today's, not instead
 
 - Today's functions keep today's rules for every page that still calls them: `record_personal_answer` (the 600-a-day cap

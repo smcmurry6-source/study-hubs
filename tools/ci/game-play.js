@@ -579,12 +579,34 @@ async function finale(browser, { width, height, still, dark }, late) {
 async function quick(browser) {
   const { ctx, p, errors } = await open(browser, { width: 390, height: 844 });
   try {
-    await p.goto(GAME); await anew(p); await p.evaluate(() => window.game.world.setSpeed(8)); await p.click('#dp-down'); await phase(p, 'question');
+    await p.goto(GAME); await anew(p);
+    // The first win has to reach the server before the pay sheet asks for its prize.
+    await p.evaluate(() => {
+      localStorage.setItem('sh_visitor_id', 'harbor-fixture');
+      let won = false;
+      window.shGame.ask = async (fn, args) => {
+        if (fn === 'get_game_save') return { ok: true, n: 0 };
+        if (fn === 'put_game_save') {
+          won = Object.values(args.p_save.purse).some(d => d.wins === 1);
+          return { ok: true, n: args.p_n + 1 };
+        }
+        if (fn === 'claim_boards_rewards' && won) return { ok: true, pieces: [{ id: 'ch-lamp', kind: 'outfit', name: 'Linwood’s headlamp' }], badges: ['dp-first:boards'], crowns: 25 };
+        if (fn === 'get_my_shop') return { inventory: [{ id: 'ch-lamp', how: 'earned' }], equipped: {} };
+        if (fn === 'equip_item') return { ok: true, equipped: window.worn = { [args.p_slot]: args.p_item } };
+        return null;
+      };
+    });
+    await p.evaluate(() => window.game.world.setSpeed(8)); await p.click('#dp-down'); await phase(p, 'question');
     const q = bank.get(await p.evaluate(() => window.game.question.id)); await p.click(`#dp-panel [data-i="${q.answer}"]`); await p.click('#dp-unsure'); await phase(p, 'verdict'); await p.waitForSelector('#dp-fight');
     await p.evaluate(() => { const f = window.game.fight; Object.assign(f, { hand: [1, 2].map(u => ({ u, id: 'scaler', up: 0 })), energy: 9 }); Object.assign(f.foes[0], { hp: 8, tartar: 0, raged: true }); });
     await p.click('#dp-fight'); await phase(p, 'play'); await p.evaluate(() => { const w = window.game.world, falls = w.foeDies; window.falls = []; w.foeDies = (...a) => { window.falls.push(document.querySelector('#dp-foeHp').textContent); return falls(...a); }; for (let i = 0; i < 2; i++) document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true })); });
     assert.equal(await p.evaluate(() => window.game.fight.over), 'win'); await phase(p, 'end'); assert.deepEqual((await p.evaluate(() => window.falls)).map(t => t.split(' ')[0]), ['0'], 'the last hit lands, then the germ falls, once');
-    await p.waitForTimeout(400); await p.locator('#dp-panel .dp-go').click(); await phase(p, 'home', 'opening'); await p.waitForTimeout(1500); assert.ok(await p.evaluate(() => window.game.phase !== 'end'), 'the pay comes up once'); assert.deepEqual(errors, []); console.log('two quick instruments: the fight ends once, after the last hit');
+    const wear = p.getByRole('button', { name: 'Put it on' });
+    await wear.waitFor();
+    assert.match(await p.locator('#dp-panel').innerText(), /Linwood.s headlamp/i);
+    if (shots) await p.screenshot({ path: path.join(shots, 'headlamp.png') });
+    await wear.click(); await p.waitForFunction(() => window.worn?.outfit === 'ch-lamp');
+    await p.click('#dp-on'); await phase(p, 'home', 'opening'); await p.waitForTimeout(1500); assert.ok(await p.evaluate(() => window.game.phase !== 'end'), 'the pay comes up once'); assert.deepEqual(errors, []); console.log('two quick instruments: the fight ends once, after the last hit');
   } finally { await ctx.close(); }
 }
 
