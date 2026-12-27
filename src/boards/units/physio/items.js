@@ -724,7 +724,695 @@ const items = [
     diff: 2,
     concept: "ligament-load",
     sec: "physio-collagen",
-    checked: R2 }
+    checked: R2 },
+ {
+   id: 'b-physio-0138',
+   lec: 'physio',
+   type: 'mcq',
+   stem: 'During sustained chewing in a skeletal muscle cell, what does hydrolyzing bound ATP to ADP and phosphate do to a detached myosin head?',
+   choices: [
+     'It breaks the attachment between myosin and actin',
+     'It pulls the actin filament toward the center',
+     'It resets the myosin head to the cocked position',
+     "It refills the muscle's long-term ATP storage pool"
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'In the skeletal muscle cross-bridge cycle, ATP binding detaches myosin from actin, whereas ATP hydrolysis to ADP and phosphate returns the myosin head to its cocked position for the next pull. Stored ATP in muscle is very low and supports only a few seconds of contraction. The tempting wrong answer is detaching myosin from actin, which happens on ATP binding before hydrolysis.',
+   why: [
+     'Binding fresh ATP causes detachment from actin; hydrolysis occurs after the head releases.',
+     'The power stroke happens while myosin is bound to actin, not during hydrolysis of a detached head.',
+     'Correct. Hydrolyzing ATP to ADP and phosphate returns the myosin head to its cocked position.',
+     "Hydrolysis spends ATP rather than replenishing it; muscles store only seconds' worth of ATP."
+   ],
+   cue: 'ATP binding releases myosin; ATP hydrolysis re-cocks it.',
+   refs: [
+     'ATP-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK1',
+   cog: 1,
+   diff: 1,
+   concept: 'muscle-atp',
+   sec: 'physio-energy',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-physio-0139',
+   lec: 'physio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 34 years old',
+     cc: '"My jaw aches after chewing tough bread." (3 weeks)',
+     hx: [
+       'Volunteered in a skeletal muscle lab study',
+       'No medications; nonsmoker'
+     ],
+     findings: [
+       'Isolated mitochondria have intact inner membranes (no proton leak)',
+       'Abundant NADH and FADH2 supplied; oxygen removed from the chamber'
+     ]
+   },
+   stem: 'What happens to mitochondrial electron flow and ATP synthase activity once oxygen is removed?',
+   choices: [
+     'Electron flow accelerates to compensate without oxygen',
+     'Electron flow stops, halting proton pumping and ATP synthase',
+     'Proton pumping continues, driving normal ATP synthase output',
+     'ATP synthase runs directly from NADH without a proton gradient'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Molecular oxygen acts as the terminal electron acceptor at the end of the electron transport chain. Without oxygen, electron flow stops, removing the energy used to pump protons across the inner membrane and halting the proton-driven rotation of ATP synthase. The tempting wrong answer keeps proton pumping active because NADH and FADH2 remain abundant, overlooking that electron transfer requires oxygen at the end of the chain.',
+   why: [
+     'Without oxygen as the terminal electron acceptor, electron transfer ceases rather than accelerating.',
+     'Correct. Absence of oxygen halts electron flow, ending proton pumping and ATP synthase activity.',
+     'Proton pumping relies on energy released by ongoing electron transfer, which stops without oxygen.',
+     'ATP synthase is powered by proton movement down a gradient, not directly by electrons from NADH.'
+   ],
+   cue: 'No O2 -> ETC stops -> no H+ pumping -> no gradient -> ATP synthase stops.',
+   refs: [
+     'ATP-8',
+     'ATP-9',
+     'ATP-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK1',
+   cog: 3,
+   diff: 2,
+   concept: 'oxidative-phosphorylation',
+   sec: 'physio-energy',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-physio-0140',
+   lec: 'physio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 44 years old',
+     cc: '"I chipped a front tooth last week." (7 days)',
+     hx: [
+       'Mild asthma; well controlled on daily inhaler',
+       'No known drug allergies; nonsmoker'
+     ],
+     findings: [
+       'Localized narrowing reduces airflow to one lung segment',
+       'Neighboring lung segments remain well ventilated'
+     ]
+   },
+   stem: 'How do pulmonary arterioles serving the poorly ventilated segment respond to preserve exchange efficiency?',
+   choices: [
+     'They constrict, diverting blood to better-ventilated alveoli',
+     'They dilate, pulling extra blood into the blocked segment',
+     'They collapse, turning the segment into anatomical dead space',
+     'They stay unchanged, matching blood flow solely to air entry'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Efficient gas exchange requires matching ventilation with perfusion. When a lung region is poorly ventilated, local pulmonary arterioles constrict to redirect blood flow away from that dysfunctional segment toward well-ventilated alveoli. The tempting wrong answer is arteriole dilation, confusing pulmonary matching with systemic tissue beds that dilate when oxygen is low.',
+   why: [
+     'Correct. Local pulmonary arterioles constrict around poorly ventilated alveoli, shifting perfusion to better-ventilated regions.',
+     'Dilating vessels serving poorly ventilated alveoli would worsen the mismatch between airflow and perfusion.',
+     'Anatomical dead space refers to air in conducting airways that never reaches alveoli, not vascular changes.',
+     'Unchanged flow would leave blood passing through poorly ventilated regions instead of matching ventilation.'
+   ],
+   cue: 'Poorly ventilated alveolus -> local pulmonary arteriole CONSTRICTS to shunt blood to good alveoli.',
+   refs: [
+     'CVO-5',
+     'CVO-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK1',
+   cog: 3,
+   diff: 2,
+   concept: 'alveolar-exchange',
+   sec: 'physio-flow',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-physio-0141',
+   lec: 'physio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 62 years old',
+     cc: '"My partial denture feels loose." (2 months)',
+     hx: [
+       'Sustained excess parathyroid hormone (PTH) secretion',
+       'Normal kidney function; no dental infections'
+     ],
+     findings: [
+       'Elevated blood calcium on repeat testing',
+       'No other endocrine abnormalities'
+     ]
+   },
+   stem: 'Compared with normal baseline values, how do urinary phosphate loss and bone density typically change?',
+   choices: [
+     'Lower urinary phosphate loss and higher bone density',
+     'Lower urinary phosphate loss and lower bone density',
+     'Higher urinary phosphate loss and higher bone density',
+     'Higher urinary phosphate loss and lower bone density'
+   ],
+   answer: 3,
+   fixed: true,
+   ex: 'Parathyroid hormone blocks phosphate reabsorption in the proximal convoluted tubule, increasing phosphate loss in urine. At the same time, sustained excess PTH promotes osteoclast-mediated bone resorption, releasing calcium and phosphate from matrix and reducing bone density. The tempting wrong answer keeps bone density higher by mistaking calcium conservation for net bone buildup.',
+   why: [
+     'Both directions are reversed: PTH wastes phosphate in urine and reduces bone density.',
+     'Bone density falls as expected, but PTH increases rather than reduces urinary phosphate excretion.',
+     'Urinary phosphate rises as expected, but excess PTH drives bone resorption and decreases bone density.',
+     'Correct. Excess PTH increases renal phosphate loss in urine and reduces bone density through resorption.'
+   ],
+   cue: 'Excess PTH: bone resorption (density DOWN) + PCT phosphate block (urine phosphate UP).',
+   refs: [
+     'BCM-4',
+     'BCM-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'parathyroid-response',
+   sec: 'physio-minerals',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-physio-0142',
+   lec: 'physio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 67 years old',
+     cc: '"My lower crown feels rough." (2 weeks)',
+     hx: [
+       'Chronic kidney disease impairing proximal tubule function',
+       'Parathyroid glands intact'
+     ],
+     findings: [
+       'Elevated PTH; low calcitriol (active vitamin D)',
+       'Adequate dietary calcium and phosphate intake'
+     ]
+   },
+   stem: 'Which downstream process is most directly reduced because renal calcitriol production fails?',
+   choices: [
+     'Release of PTH from parathyroid chief cells',
+     'Suppression of osteoclasts by thyroid calcitonin',
+     'Intestinal uptake of dietary calcium and phosphate',
+     'Direct binding of PTH to distal tubule channels'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Normally PTH acts on the renal proximal tubule to convert calcidiol into calcitriol, active vitamin D. Calcitriol then stimulates absorption of both dietary calcium and phosphate in the intestine. With proximal tubule failure and low calcitriol, intestinal uptake falls directly. The tempting wrong answer is chief-cell PTH release, which is elevated in this patient.',
+   why: [
+     'Low blood calcium still stimulates chief cells to release PTH, and PTH is elevated here.',
+     'Calcitonin is secreted by thyroid parafollicular cells in response to high calcium, not driven by calcitriol production.',
+     'Correct. Calcitriol promotes intestinal absorption of dietary calcium and phosphate, so failing to produce it directly lowers uptake.',
+     'PTH acts on distal tubule calcium channels independently of calcitriol activation.'
+   ],
+   cue: 'Failed kidney PCT -> low calcitriol -> low gut absorption of Ca and phosphate.',
+   refs: [
+     'BCM-3',
+     'BCM-5',
+     'BCM-7',
+     'BCM-8',
+     'BCM-9'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'calcitriol-activation',
+   sec: 'physio-minerals',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-physio-0143',
+   lec: 'physio',
+   type: 'mcq',
+   fmt: 'except',
+   stem: 'After a carbohydrate-rich meal when blood glucose and insulin rise, insulin promotes each hepatic process EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Stimulating glycolysis to generate ATP',
+     'Storing excess glucose as hepatic glycogen',
+     'Inhibiting enzymes that break down glycogen',
+     'Converting amino acids like alanine into glucose'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'In the fed state, insulin lowers blood glucose by favoring glycolysis, promoting glycogen storage in the liver and muscle, and inhibiting enzymes for glycogenolysis and gluconeogenesis. Making new glucose from amino acids such as alanine is gluconeogenesis, which glucagon stimulates during fasting. The tempting wrong answer confuses inhibiting glycogen breakdown with stimulating amino acid conversion.',
+   why: [
+     'Insulin stimulates glycolysis to consume glucose for ATP production.',
+     'Insulin directs excess glucose into glycogen storage in the liver and muscle.',
+     'Insulin inhibits glycogenolysis enzymes to prevent releasing stored glucose in the fed state.',
+     'Correct. Converting amino acids like alanine into glucose is gluconeogenesis, which insulin inhibits and glucagon promotes.'
+   ],
+   cue: 'Insulin (fed): burn glucose (glycolysis) and store it (glycogen). Glucagon (fasted): release and make glucose.',
+   refs: [
+     'GLU-4',
+     'GLU-7',
+     'GLU-8'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK1',
+   cog: 2,
+   diff: 1,
+   concept: 'hepatic-glucose',
+   sec: 'physio-glucose',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-physio-0144',
+   lec: 'physio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 19 years old',
+     cc: `"I'm always thirsty and urinating constantly." (2 weeks)`,
+     hx: [
+       'No prior medical diagnoses; no medications',
+       'Last dental exam 1 year ago; nonsmoker'
+     ],
+     findings: [
+       'High fasting blood glucose; glucose present in urine',
+       'Very low circulating insulin; autoimmune beta-cell loss suspected'
+     ]
+   },
+   stem: 'Which cellular change best explains why skeletal muscle and fat fail to clear glucose after meals?',
+   choices: [
+     'Fewer glucose transporter vesicles fuse with cell membranes',
+     'Facilitated diffusion flips to pump glucose out of cells',
+     'Beta cells keep releasing insulin despite falling glucose',
+     'Urinary glucose drags excess water back into the bloodstream'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Autoimmune beta-cell damage in type 1 diabetes prevents insulin production. Without insulin, skeletal muscle and adipose cells do not trigger glucose transporter vesicles to fuse with the plasma membrane, blocking facilitated diffusion into cells. Glucose then stays elevated in blood and spills into urine, drawing water with it and causing thirst. The tempting wrong answer reverses the gradient of facilitated diffusion.',
+   why: [
+     'Correct. Without insulin, transporter vesicles fail to fuse with muscle and fat membranes, limiting glucose uptake.',
+     'Facilitated diffusion moves glucose passively down its gradient from higher blood levels into cells, not outward against it.',
+     'Very low insulin reflects beta-cell loss in type 1 diabetes, not persistent secretion.',
+     'Glucose in urine draws water into urine, causing dehydration and thirst rather than returning water to blood.'
+   ],
+   cue: 'Type 1 diabetes: beta cells lost -> no insulin -> transporter vesicles stay inside -> high glucose -> osmotic urine.',
+   refs: [
+     'GLU-2',
+     'GLU-3',
+     'GLU-9',
+     'GLU-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK1',
+   cog: 3,
+   diff: 2,
+   concept: 'insulin-failure',
+   sec: 'physio-glucose',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-physio-0145',
+   lec: 'physio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 51 years old',
+     cc: '"My wisdom tooth hurts." (3 days)',
+     hx: [
+       'Scheduled for outpatient extraction',
+       'Drug under study is completely absorbed in the small intestine'
+     ],
+     findings: [
+       'Hepatocytes break down nearly all oral drug in liver sinusoids',
+       'Very little active drug enters systemic blood after oral dosing'
+     ]
+   },
+   stem: 'Which statement accurately compares intravenous (IV) and oral dosing of this drug?',
+   choices: [
+     'Oral dosing is 100% bioavailable because absorption is complete',
+     'IV dosing reaches 100% bioavailability without initial liver pass',
+     'IV drug traverses liver sinusoids before reaching systemic blood',
+     'First-pass inactivation never prevents oral drug administration'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Bioavailability measures the unaltered active fraction reaching systemic circulation. IV drugs enter systemic blood immediately at 100% bioavailability, bypassing hepatic first-pass metabolism. Oral drugs enter portal blood and pass hepatocytes in liver sinusoids first, which can drastically reduce—or completely eliminate—oral bioavailability. The tempting wrong answer equates complete intestinal absorption with 100% bioavailability.',
+   why: [
+     'Absorption does not equal bioavailability; hepatic first-pass metabolism can destroy drug after it is absorbed.',
+     'Correct. IV administration delivers drug directly into systemic circulation at 100% bioavailability, bypassing first-pass metabolism.',
+     'Intestinal portal blood, not systemic IV dosing, passes hepatocytes in liver sinusoids before entering systemic veins.',
+     'Complete inactivation by hepatic first-pass metabolism can make a drug unusable by the oral route.'
+   ],
+   cue: 'IV = 100% bioavailable (skips first pass). Complete oral absorption can still give low bioavailability.',
+   refs: [
+     'PK-4',
+     'RCL-8'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'first-pass',
+   sec: 'physio-handling',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-physio-0146',
+   lec: 'physio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 46 years old',
+     cc: '"I need a crown check." (routine visit)',
+     hx: [
+       'Enrolled in a renal drug-handling study',
+       'Water-soluble drug excreted unchanged at steady flow'
+     ],
+     findings: [
+       'Over 1 hour: 120 mg filtered, 35 mg secreted, 55 mg reabsorbed',
+       'No tubular drug production, breakdown, or net accumulation'
+     ]
+   },
+   stem: 'How much unchanged drug is excreted in urine during that hour?',
+   choices: [
+     '30 mg',
+     '100 mg',
+     '140 mg',
+     '210 mg'
+   ],
+   answer: 1,
+   fixed: true,
+   ex: 'For a water-soluble drug passing unchanged through the nephron at steady flow, urinary excretion equals amount filtered plus amount secreted minus amount reabsorbed: 120 + 35 - 55 = 100 mg. The tempting wrong answer is 140 mg, reached by flipping the signs of secretion and reabsorption (120 - 35 + 55).',
+   why: [
+     'Subtracting both secretion and reabsorption (120 - 35 - 55 = 30 mg) treats secretion as returning drug to blood.',
+     'Correct. Urinary excretion = filtered (120 mg) + secreted (35 mg) - reabsorbed (55 mg) = 100 mg.',
+     'Computing 120 - 35 + 55 = 140 mg reverses secretion and reabsorption.',
+     'Adding all three values (210 mg) fails to subtract the 55 mg returned to circulation by reabsorption.'
+   ],
+   cue: 'Excreted = Filtered + Secreted - Reabsorbed.',
+   refs: [
+     'RCL-3',
+     'RCL-4',
+     'RCL-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'tubular-transport',
+   sec: 'physio-handling',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-physio-0147',
+   lec: 'physio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 55 years old',
+     cc: '"My lower molar aches with cold." (1 week)',
+     hx: [
+       'Enrolled in a timed renal-clearance study',
+       'True GFR by inulin clearance is 100 mL/min'
+     ],
+     findings: [
+       'Freely filtered marker X: plasma level 1 mg/mL (stable)',
+       'Urinary excretion rate of marker X: 90 mg/min',
+       'Clearance = urinary excretion rate / plasma concentration'
+     ]
+   },
+   stem: "What is marker X's clearance, and what tubular handling does it indicate?",
+   choices: [
+     '90 mL/min, indicating net tubular secretion',
+     '100 mL/min, indicating no tubular transport',
+     '90 mL/min, indicating net tubular reabsorption',
+     '110 mL/min, indicating both filtration and secretion'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Clearance equals urinary excretion rate divided by plasma concentration: 90 mg/min divided by 1 mg/mL equals 90 mL/min. Because inulin clearance (100 mL/min) represents GFR with no tubular transport, a clearance below 100 mL/min indicates net tubular reabsorption returning marker X to blood. The tempting wrong answer keeps 90 mL/min but attributes it to secretion, which would push clearance above GFR.',
+   why: [
+     'Clearance is 90 mL/min, but tubular secretion would raise clearance above GFR (100 mL/min), not below it.',
+     "One hundred milliliters per minute is inulin's clearance, not 90 mg/min divided by 1 mg/mL.",
+     'Correct. Clearance is 90 mL/min, below the 100 mL/min inulin GFR, showing net tubular reabsorption.',
+     'Neither the division (90/1 = 90) nor the comparison supports 110 mL/min.'
+   ],
+   cue: 'Compare clearance to inulin (GFR): below GFR = net reabsorption; above GFR = net secretion.',
+   refs: [
+     'RCL-4',
+     'RCL-5',
+     'RCL-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK1',
+   cog: 3,
+   diff: 3,
+   concept: 'clearance-markers',
+   sec: 'physio-handling',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-physio-0148',
+   lec: 'physio',
+   type: 'mcq',
+   fmt: 'not',
+   pbox: {
+     patient: 'Female, 58 years old',
+     cc: '"My gums bleed slightly when I brush." (1 month)',
+     hx: [
+       'Severely impaired intestinal lipid absorption',
+       'Intact stomach and terminal ileum; nonsmoker'
+     ],
+     findings: [
+       'Normal gingiva apart from mild marginal redness',
+       'Balanced diet supplying all vitamins'
+     ]
+   },
+   stem: "Which vitamin's normal intestinal uptake is NOT directly tied to dietary lipid absorption?",
+   choices: [
+     'Vitamin A',
+     'Vitamin D',
+     'Vitamin K',
+     'Vitamin B12'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Vitamins A, D, E, and K are fat soluble and absorbed through the intestine alongside dietary lipids. Vitamin B12 is a water-soluble B vitamin absorbed by binding gastric intrinsic factor and undergoing receptor-mediated endocytosis in the terminal ileum. The tempting wrong answer is vitamin D or K, forgetting which four letters make up the fat-soluble group.',
+   why: [
+     'Vitamin A is fat soluble and absorbed with dietary lipids.',
+     'Vitamin D is fat soluble and absorbed with dietary lipids.',
+     'Vitamin K is fat soluble and absorbed with dietary lipids.',
+     'Correct. Vitamin B12 is water soluble and uses gastric intrinsic factor plus ileal endocytosis rather than lipid uptake.'
+   ],
+   cue: 'Fat-soluble with lipids = A, D, E, K. Water-soluble B12 uses intrinsic factor + terminal ileum.',
+   refs: [
+     'NUT-2',
+     'NUT-7',
+     'NUT-8'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK1',
+   cog: 2,
+   diff: 1,
+   concept: 'vitamin-uptake',
+   sec: 'physio-nutrition',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-physio-0149',
+   lec: 'physio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 29 years old',
+     cc: '"I need a broken filling repaired." (2 days)',
+     hx: [
+       'Family history of autosomal recessive cystic fibrosis',
+       'Couple 1: both partners have genotype Aa',
+       'Couple 2: one partner has Aa and the other has AA',
+       'Each couple already has two unaffected children'
+     ],
+     findings: [
+       'Fractured mesial composite on tooth 12'
+     ]
+   },
+   stem: "Assuming complete penetrance in aa and no disease in heterozygotes, what is the chance each couple's next child is an unaffected carrier (Aa), listing Couple 1 first?",
+   choices: [
+     '25% and 25%',
+     '25% and 50%',
+     '50% and 0%',
+     '50% and 50%'
+   ],
+   answer: 3,
+   fixed: true,
+   ex: 'For Couple 1 (Aa × Aa), equally likely outcomes are AA (25%), Aa (50%), and aa (25%), giving a 50% chance of an unaffected carrier. For Couple 2 (Aa × AA), outcomes are AA (50%) and Aa (50%) with 0% aa—also a 50% chance of a carrier. Prior children do not change per-child probabilities. The tempting wrong answer is 50% and 0%, confusing carrier probability with affected (aa) risk for Couple 2.',
+   why: [
+     'Both values underestimate the heterozygote outcome; Aa occurs in half of children for both crosses.',
+     'Couple 1 has a 25% risk of an affected child (aa), not a carrier (Aa); carrier chance is 50%.',
+     'Couple 2 has a 0% chance of an affected child (aa), not a 0% chance of a carrier (Aa).',
+     'Correct. Both Aa × Aa (25% AA, 50% Aa, 25% aa) and Aa × AA (50% AA, 50% Aa) yield a 50% carrier chance per child.'
+   ],
+   cue: 'Aa × Aa and Aa × AA both give 50% Aa carriers; only aa risk drops from 25% to 0%.',
+   refs: [
+     'GEN-2',
+     'GEN-4',
+     'GEN-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK4',
+   cog: 2,
+   diff: 2,
+   concept: 'recessive-pedigree',
+   sec: 'physio-inheritance',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-physio-0150',
+   lec: 'physio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 35 years old',
+     cc: '"My front tooth is chipped." (4 days)',
+     hx: [
+       'Has an X-linked dominant disorder (genotype X^D Y)',
+       'His partner has two unaffected X chromosomes (X^d X^d)'
+     ],
+     findings: [
+       'Minor incisal enamel chip on tooth 8'
+     ]
+   },
+   stem: 'Under conventional XX/XY transmission, what is the chance he passes the X^D variant to each daughter and each son (daughters first, then sons)?',
+   choices: [
+     '0% and 50%',
+     '50% and 0%',
+     '50% and 50%',
+     '100% and 0%'
+   ],
+   answer: 3,
+   fixed: true,
+   ex: 'A father passes his sole X chromosome to every daughter and his Y chromosome to every son. With genotype X^D Y and an unaffected partner (X^d X^d), every daughter receives X^D (100%) and every son receives Y from him (0%). The tempting wrong answer is 50% and 0%, mistakenly halving transmission from a male who has only one X chromosome.',
+   why: [
+     "Reverses the pattern and assigns 50% to sons, who receive the father's Y chromosome rather than his X.",
+     'A father transmits his only X chromosome to all daughters (100%), not half of them.',
+     "A 50% rate applies to a heterozygous mother's transmission, not an affected father's single X chromosome.",
+     'Correct. An affected father passes his X^D chromosome to 100% of daughters and his Y chromosome to 0% transmission of X^D to sons.'
+   ],
+   cue: 'Father with X-linked dominant trait: 100% of daughters, 0% of sons.',
+   refs: [
+     'GEN-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK4',
+   cog: 2,
+   diff: 1,
+   concept: 'x-linked-transmission',
+   sec: 'physio-inheritance',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-physio-0151',
+   lec: 'physio',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 29 years old',
+     cc: '"Now I can tell exactly which tooth hurts." (2 days)',
+     hx: [
+       'Deep decay in tooth 30; poorly localized ache last week',
+       'No medications; no drug allergies; nonsmoker'
+     ],
+     findings: [
+       'Sharp, well-localized pain to palpation and biting on tooth 30',
+       'Adjacent teeth nontender'
+     ]
+   },
+   stem: 'Which mechanism best explains why the pain shifted from poorly localized to precisely located at tooth 30?',
+   choices: [
+     'Inflammation reached proprioceptive fibers in the periodontal ligament',
+     'Pulpal proprioceptive fibers became sensitized by deeper caries',
+     'Transseptal fibers transmitted pain impulses from tooth 31',
+     "Sharpey's fibers transformed into sensory pain receptors"
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Dental pulp contains pain fibers but lacks proprioceptive fibers, so pulpal pain is poorly localized. Once inflammation exits the apex into the surrounding periodontal ligament—which houses mechanoreceptors and proprioceptive nerve fibers—pain to palpation and biting becomes well localized. The tempting wrong answer attributes localization to pulpal proprioceptors, which the pulp lacks.',
+   why: [
+     'Correct. The periodontal ligament contains proprioceptive fibers that enable precise localization once periapical tissue becomes inflamed.',
+     'Dental pulp has pain fibers but lacks proprioceptive fibers.',
+     'Transseptal fibers are collagen bundles connecting adjacent teeth across the crest, not the source of periapical localization.',
+     "Sharpey's fibers are mineralized terminal ends of collagen bundles embedded in cementum and alveolar bone, not sensory receptors."
+   ],
+   cue: 'Pulp = pain only (hard to localize). PDL = proprioceptors (pinpoints the tooth).',
+   refs: [
+     'PDL-6',
+     'PDL-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC9',
+   fk: 'FK1',
+   cog: 2,
+   diff: 1,
+   concept: 'ligament-load',
+   sec: 'physio-collagen',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
 ];
 
 const cases = [

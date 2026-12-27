@@ -1238,6 +1238,1254 @@ const items = [
     cue: 'Posts hold cores; they do not strengthen roots.',
     refs: ['EN-116'], cc: 'CC28', fk: 'FK1', cog: 1, diff: 1,
     concept: 'posts-do-not-reinforce', sec: 'endo-restoration' },
+ {
+   id: 'b-endo-0178',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 58 years old',
+     cc: '"My lower left tooth throbs at night." (2 days)',
+     hx: [
+       'History of peptic ulcer; physician advised avoiding all NSAIDs',
+       'Hypertension; lisinopril 10 mg daily',
+       'No known drug allergies',
+       'Librarian; never smoked'
+     ],
+     findings: [
+       'BP 128/80, pulse 74; temperature 36.7 °C (98.1 °F)',
+       'Tooth 20: lingering cold pain; no swelling; deep mesio-occlusal caries',
+       'Scheduled for endodontic care in 2 days; no analgesics taken yet'
+     ]
+   },
+   stem: 'Until the endodontic appointment, which temporary analgesic regimen best fits the ADA guideline?',
+   choices: [
+     'Naproxen sodium 440 mg alone, starting now',
+     'Acetaminophen 1,000 mg alone, starting now',
+     'Oxycodone 5 mg with acetaminophen 325 mg, 5-day supply',
+     'Hydrocodone 5 mg with acetaminophen 325 mg, delayed prescription'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'When an NSAID is contraindicated for acute toothache before definitive care, the ADA guideline advises full-dose acetaminophen alone, such as 1,000 mg. Naproxen sodium is an NSAID and must be avoided here. Opioids are kept for rare cases where nonopioid options fail, rarely exceed 3 days, and delayed "just-in-case" prescriptions should be avoided. The tempting wrong answer is naproxen sodium, picked by overlooking that it belongs to the NSAID class.',
+   why: [
+     'Naproxen sodium is an NSAID, which her physician instructed her to avoid due to her ulcer history.',
+     'Correct. When NSAIDs are contraindicated for toothache, full-dose acetaminophen alone is the recommended initial analgesic.',
+     'Opioids are reserved for rare refractory cases at the shortest course (rarely over 3 days); nonopioid acetaminophen has not been tried yet.',
+     'The guideline advises against writing delayed "just-in-case" opioid prescriptions; full-dose acetaminophen should be started instead.'
+   ],
+   cue: 'NSAID contraindicated in toothache: full-dose acetaminophen alone; avoid delayed opioid prescriptions.',
+   refs: [
+     'RX-1',
+     'RX-2',
+     'RX-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC17',
+   cc2: [
+     'CC27'
+   ],
+   fk: 'FK8',
+   cog: 2,
+   diff: 2,
+   concept: 'dental-pain-analgesic',
+   sec: 'endo-emergency',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0179',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 38 years old',
+     cc: '"My upper gum swelled and hurts to bite." (2 days)',
+     hx: [
+       'Healthy; no medications or drug allergies',
+       'Mail carrier; never smoked'
+     ],
+     findings: [
+       'BP 120/76, pulse 72; temperature 36.9 °C (98.4 °F)',
+       'Localized fluctuant swelling over tooth 14; no lymphadenopathy',
+       'Tooth 14: restorable, cold-negative, percussion-tender; MB apical radiolucency'
+     ]
+   },
+   stem: 'He asks for pills instead of opening tooth 14. Per endodontic principles and the ADA guideline, why is drainage and debridement required first?',
+   choices: [
+     'Oral antibiotics fail to reach surrounding periapical tissues',
+     'Amoxicillin is ineffective against apical abscess bacteria',
+     'Oral drugs cannot enter the avascular necrotic pulp canal',
+     'Drainage works only to speed absorption of oral penicillins'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'In an advanced endodontic infection, the necrotic pulp lacks a blood supply, so oral antibiotics cannot enter the canal and reach only the surrounding tissues. Pus further limits local blood supply, so source control through canal debridement and incision and drainage must come first; adjunctive antibiotics add no benefit for an immunocompetent patient with a localized abscess once adequate local care is done. The tempting wrong answer is blaming bacterial resistance to amoxicillin, which is actually a first-line agent when systemic signs require antibiotics.',
+   why: [
+     'Oral antibiotics do reach surrounding tissues; the barrier is the bloodless necrotic canal space itself, not periapical tissue perfusion.',
+     'Amoxicillin is a first-line ADA choice when antibiotics are indicated for acute apical abscess, so lack of spectrum is not why drainage comes first.',
+     'Correct. Because the necrotic pulp has no blood supply, oral antibiotics cannot reach inside the canal, making local debridement and drainage primary.',
+     'Drainage removes pus and relieves the source to prevent spread as cellulitis; it does not function to improve drug absorption.'
+   ],
+   cue: 'No blood in a necrotic canal = no oral drug inside it; drain and debride the source first.',
+   refs: [
+     'EN-20',
+     'EN-59',
+     'AB-3',
+     'ODI-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC17',
+   cc2: [
+     'CC20'
+   ],
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'abscess-drainage-first',
+   sec: 'endo-emergency',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0180',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 52 years old',
+     cc: '"My back tooth aches and I feel feverish." (2 days)',
+     hx: [
+       'Hypothyroidism; levothyroxine 50 mcg daily',
+       'Penicillin allergy: flat rash (no hives, angioedema, or anaphylaxis)',
+       'Nurse; never smoked'
+     ],
+     findings: [
+       'Temperature 38.5 °C (101.3 °F); pulse 94; BP 130/82',
+       'Tender left submandibular nodes; swallowing, breathing normal',
+       'Tooth 31: carious exposure, cold-negative, percussion-tender, localized swelling'
+     ]
+   },
+   stem: 'Alongside urgent debridement and drainage, which antibiotic regimen does the ADA guideline suggest?',
+   choices: [
+     'Cephalexin 500 mg four times daily, 3 to 7 days',
+     'Azithromycin 500 mg load, then 250 mg for 4 days',
+     'Clindamycin 300 mg four times daily, 3 to 7 days',
+     'Amoxicillin 500 mg three times daily, 3 to 7 days'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Fever and lymphadenopathy indicate systemic involvement requiring urgent local care plus an adjunctive antibiotic. Because her reported penicillin reaction involved no anaphylaxis, angioedema, or hives, the ADA guideline suggests oral cephalexin 500 mg four times daily for 3 to 7 days. Azithromycin and clindamycin are kept for reactions with those three severe features due to higher resistance and Clostridioides difficile risk, respectively. The tempting wrong answer is azithromycin, recalled as the default penicillin-allergy drug regardless of reaction type.',
+   why: [
+     'Correct. Without anaphylaxis, angioedema, or hives, the ADA guideline suggests cephalexin 500 mg four times daily for 3 to 7 days.',
+     'Azithromycin is reserved for penicillin allergy with anaphylaxis, angioedema, or hives and carries higher bacterial resistance.',
+     'Clindamycin is reserved for severe allergy histories (anaphylaxis, angioedema, or hives) and elevates Clostridioides difficile risk even after one dose.',
+     'Amoxicillin is first-line only when there is no reported penicillin allergy; her history directs use of a non-penicillin alternative.'
+   ],
+   cue: 'Mild penicillin rash (no hives, angioedema, or anaphylaxis): ADA suggests cephalexin.',
+   refs: [
+     'AB-4',
+     'AB-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC17',
+   cc2: [
+     'CC26'
+   ],
+   fk: 'FK8',
+   cog: 2,
+   diff: 2,
+   concept: 'penicillin-allergy-alternatives',
+   sec: 'endo-emergency',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0181',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 41 years old',
+     cc: `"My jaw tightened up and it's hard to swallow." (1 day)`,
+     hx: [
+       'No medical conditions; takes no medications',
+       'Unrestored fractured tooth 18 for several months',
+       'No known drug allergies; welder; smokes occasionally'
+     ],
+     findings: [
+       'Temperature 39.0 °C (102.2 °F); pulse 108; BP 136/86',
+       'Firm swelling below the left mandibular border',
+       'Maximal opening 16 mm; dysphagia and mild dyspnea present',
+       'Tooth 18: necrotic, severely tender to percussion'
+     ]
+   },
+   stem: 'Which immediate management plan is most appropriate?',
+   choices: [
+     'In-office canal debridement, oral amoxicillin, and next-day review',
+     'In-office drainage, oral amoxicillin/clavulanate, and 3-day review',
+     'Hospital admission for IV antibiotics with culture and sensitivity',
+     'Oral metronidazole added to penicillin VK until opening improves'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Trismus, dysphagia, and dyspnea occurring together point to possible spread into poorly vascularized deep fascial spaces such as the submandibular, sublingual, masseteric, parapharyngeal, or retropharyngeal spaces. The AAE lists hospitalization, culture and sensitivity testing, and IV antibiotics as the management for this triad. In-office oral therapy is insufficient here, and adding metronidazole or switching to amoxicillin/clavulanate applies only when an outpatient infection fails to respond to first-line therapy. The tempting wrong answer is urgent in-office drainage with broadened oral antibiotics.',
+   why: [
+     'Outpatient debridement with oral amoxicillin fits systemic abscess signs without deep fascial space spread, not the triad seen here.',
+     'Amoxicillin/clavulanate is an outpatient step-up when first-line therapy fails; this presentation requires hospital-level care.',
+     'Correct. Together, trismus, dysphagia, and dyspnea signal possible deep fascial space spread needing hospitalization, culture and sensitivity, and IV antibiotics.',
+     'Adding metronidazole to penicillin VK is used for poor response to first-line outpatient therapy and delays urgent hospital care.'
+   ],
+   cue: 'Trismus + dysphagia + dyspnea already present: admit for IV antibiotics and cultures.',
+   refs: [
+     'EN-62',
+     'EN-59',
+     'AB-4',
+     'AB-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC17',
+   fk: 'FK7',
+   cog: 3,
+   diff: 2,
+   concept: 'deep-space-spread-signs',
+   sec: 'endo-emergency',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0182',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 44 years old',
+     cc: '"Just here for my routine cleaning; nothing hurts." (recall visit)',
+     hx: [
+       'Mild asthma; albuterol inhaler as needed',
+       'Deep amalgam restoration on tooth 19, placed 10 years ago',
+       'No known drug allergies; graphic designer; never smoked'
+     ],
+     findings: [
+       'BP 118/74, pulse 68; no cortical expansion',
+       'Tooth 19: no cold or EPT response; nontender; probing 2-3 mm',
+       'Teeth 18 and 20: brief cold response that fades',
+       'Periapical radiograph: poorly marginated radiopacity at tooth 19 distal apex; root outline intact and separate'
+     ]
+   },
+   stem: 'Which diagnosis best explains the periapical radiopacity at tooth 19?',
+   choices: [
+     'Idiopathic osteosclerosis',
+     'Cementoblastoma',
+     'Focal cemento-osseous dysplasia',
+     'Condensing osteitis'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'A poorly marginated, nonexpansile radiopacity in the posterior mandible at the apex of a nonvital tooth with a deep restoration fits condensing osteitis, a localized bone reaction to low-grade inflammation that does not fuse to the root. Idiopathic osteosclerosis is well-defined with no evident inflammatory cause and a vital tooth. Cementoblastoma fuses to the root and typically affects younger patients, while cemento-osseous dysplasia occurs at vital teeth. The tempting wrong answer is idiopathic osteosclerosis, overlooking the pulp necrosis and indistinct margins.',
+   why: [
+     'Idiopathic osteosclerosis presents as a well-defined radiopacity with no evident cause at a vital tooth; tooth 19 has a deep restoration and no sensibility response.',
+     "Cementoblastoma is a dense mass fused to the root that can expand bone, obscure the root outline, and usually occurs before age 30; tooth 19's root outline stays separate.",
+     'Cemento-osseous dysplasia involves vital teeth and often shows a radiolucent rim with a thin sclerotic border; tooth 19 fails to respond to cold or EPT.',
+     'Correct. Condensing osteitis is a poorly marginated, nonexpansile posterior mandibular radiopacity separate from the root, triggered by low-grade inflammation from an inflamed or necrotic pulp.'
+   ],
+   cue: 'Indistinct posterior mandibular opacity + nonvital tooth + intact root outline = condensing osteitis.',
+   refs: [
+     'EN-12',
+     'EN-42',
+     'FOB-10',
+     'FOB-2',
+     'OTU-11'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC20',
+   cc2: [
+     'CC6'
+   ],
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'asymptomatic-ap-and-condensing-osteitis',
+   sec: 'endo-apical-dx',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0183',
+   lec: 'endo',
+   type: 'mcq',
+   fmt: 'except',
+   stem: 'According to the AAE Treatment Standards summary, each of the following is a frequent cause of root canal failure correctable by retreatment EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Poor obturation of a filled canal',
+     'Vertical fracture of a single root',
+     'Coronal leakage past a restoration',
+     'Incomplete treatment of a canal'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'The AAE Treatment Standards summary names four frequent, retreatable causes of endodontic failure: leaking coronal restorations, inadequate obturation, canals left unlocated, and incomplete therapy. By contrast, no successful treatment has been developed for a vertical root fracture in a single-rooted tooth, so those teeth generally require extraction. The tempting wrong answer is coronal leakage, sometimes thought to require extraction rather than retreatment.',
+   why: [
+     'Poor obturation is explicitly named in the AAE summary as a frequent cause of failure that retreatment can correct.',
+     'Correct. A vertical root fracture in a single-rooted tooth has no developed successful treatment and generally requires extraction, not retreatment.',
+     'Coronal leakage is explicitly named in the AAE summary as a frequent failure cause correctable by retreatment.',
+     'Incomplete treatment is explicitly named in the AAE summary as a frequent failure cause correctable by retreatment.'
+   ],
+   cue: 'Retreatable quartet: incomplete treatment, missed canals, poor obturation, coronal leakage; single-root VRF = extract.',
+   refs: [
+     'EN-86',
+     'EN-47'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC28',
+   fk: 'FK6',
+   cog: 1,
+   diff: 1,
+   concept: 'retreatment-or-apical-surgery',
+   sec: 'endo-planning',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0184',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 8 years old',
+     cc: '"My front tooth feels fine." (4-week follow-up)',
+     hx: [
+       'Tooth 8 avulsed; stored in milk within 5 minutes',
+       'Replanted at 25 minutes; flexible splint removed at 2 weeks',
+       'Healthy; tetanus current'
+     ],
+     findings: [
+       'Normal color; nontender; no swelling or sinus tract',
+       'No response to cold or EPT',
+       'Radiograph: open apex, intact PDL, no radiolucency'
+     ]
+   },
+   stem: 'What is the most appropriate next step for tooth 8?',
+   choices: [
+     'Continue periodic clinical and radiographic follow-up',
+     'Start root canal treatment because cold is negative',
+     'Begin apexification while the root apex stays open',
+     'End follow-up visits since the tooth feels comfortable'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'In an avulsed permanent tooth with an open apex, spontaneous pulp-space revascularization may occur, so endodontic intervention is avoided unless follow-up shows pulp necrosis and infection. Temporary loss of sensibility is common after trauma, and a negative test alone does not confirm necrosis when pain, discoloration, swelling, sinus tract, tenderness, and radiographic changes are all absent. Because inflammatory resorption can progress rapidly in children, follow-up cannot be stopped early. The tempting wrong answer is starting root canal treatment from the negative cold test alone.',
+   why: [
+     'Correct. Open-apex replanted teeth can revascularize, and isolated negative sensibility without signs of necrosis calls for repeat testing and radiographic monitoring.',
+     'Temporary loss of sensibility is common after trauma; a lack of cold or EPT response alone is not conclusive for necrosis.',
+     'Apexification is reserved for open-apex teeth only after pulp necrosis and infection are confirmed during follow-up, not prophylactically.',
+     'Stopping monitoring risks missing rapid infection-related resorption; IADT advises repeat sensibility testing and radiographs at each follow-up.'
+   ],
+   cue: 'Open apex, isolated negative test, no necrosis signs: keep watching, do not rush into the canal.',
+   refs: [
+     'EN-82',
+     'EN-26',
+     'EN-84',
+     'EN-118',
+     'EN-120'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC20',
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'trauma-necrosis-signs',
+   sec: 'endo-emergency',
+   phase: 'fu',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0185',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 18 years old',
+     cc: '"I chipped my front tooth playing soccer." (2 hours ago)',
+     hx: [
+       'No medical conditions; takes no medications',
+       'No known drug allergies; college freshman; never smoked'
+     ],
+     findings: [
+       'BP 118/72, pulse 70; no soft-tissue lacerations',
+       'Tooth 9: restorable complicated crown fracture; exposed pulp bleeds brightly',
+       'Radiograph: mature root with closed apex; no root fracture',
+       'After partial then full pulpotomy, brisk bleeding persists despite extended sodium hypochlorite soaking'
+     ]
+   },
+   stem: 'What is the most appropriate next step for tooth 9?',
+   choices: [
+     'Cap the bleeding pulp directly with calcium silicate',
+     'Extract the tooth because vital therapy failed',
+     'Place a temporary filling and re-evaluate next week',
+     'Proceed with pulpectomy and root canal treatment'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'In vital pulp therapy, pulpal bleeding serves as a marker of inflammation, and hemostasis must be achieved before covering the cut pulp. When brisk bleeding persists and cannot be controlled even after extended sodium hypochlorite soaking during an attempted pulpotomy for a complicated crown fracture, pulpectomy and root canal treatment are indicated. Capping over active bleeding omits required hemostasis, and extraction is inappropriate for a restorable tooth with pulpitis. The tempting wrong answer is placing calcium silicate directly over the bleeding pulp to finish the visit.',
+   why: [
+     'Bleeding must stop completely after pulpotomy before placing a capping material; covering an actively bleeding exposure skips that required step.',
+     'For a restorable tooth with pulpitis, root canal treatment with restoration is preferable to extraction.',
+     'Sealing a temporary restoration over a still-bleeding exposed pulp leaves the inflamed exposure untreated without achieving hemostasis.',
+     'Correct. When hemostasis cannot be achieved during an attempted pulpotomy on a complicated crown fracture, pulpectomy and root canal treatment are indicated.'
+   ],
+   cue: 'Uncontrollable pulpotomy bleeding = deeper inflammation: pivot to pulpectomy and RCT.',
+   refs: [
+     'EN-101',
+     'EN-117',
+     'EN-55',
+     'EN-56',
+     'EN-98'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC28',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'pulpotomy-hemostasis',
+   sec: 'endo-planning',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0186',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 49 years old',
+     cc: '"My upper molar feels slightly tender when biting." (3 weeks)',
+     hx: [
+       'Hypertension; hydrochlorothiazide 25 mg daily',
+       'Tooth 3 RCT 3 years ago; crown never placed',
+       'No drug allergies; former smoker'
+     ],
+     findings: [
+       'Fractured temporary with open marginal gaps',
+       'Mild percussion tenderness; probing 2-3 mm; no crack',
+       'Radiograph: dense, full-length fillings; new 4 mm radiolucency'
+     ]
+   },
+   stem: 'Which factor most likely accounts for the new periapical radiolucency at tooth 3?',
+   choices: [
+     'Canal recontamination through coronal leakage',
+     'Absence of a metal post to reinforce the root',
+     'Patient age impairing apical bone regeneration',
+     'Normal bone remodeling before a 5-year review'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'A good coronal seal is as important as the root canal filling for treatment success, and temporary restorations left in place are linked with more failures because a leaking restoration can undermine an otherwise adequate canal treatment. Posts do not reinforce roots, patient age has not been shown to significantly alter outcome, and a new 4 mm radiolucency represents disease rather than healing. The tempting wrong answer is blaming normal remodeling before 5 years, misreading a new lesion as expected healing.',
+   why: [
+     'Correct. Open margins in a fractured long-term temporary allow coronal leakage, undermining an otherwise adequate canal filling.',
+     'Posts retain a core when coronal structure is lacking; even bonded posts do not reinforce root-filled teeth.',
+     'Prospective outcome data show patient age and sex do not significantly affect endodontic treatment outcomes.',
+     'Radiographic success means resolution or reduction of an existing lesion; a new 4 mm radiolucency indicates post-treatment disease, not normal healing.'
+   ],
+   cue: 'Good root filling + fractured long-term temporary = coronal leakage can undo the seal.',
+   refs: [
+     'EN-92',
+     'EN-95',
+     'EN-114',
+     'EN-116',
+     'EN-111',
+     'EN-110'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC28',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'coronal-seal-and-timing',
+   sec: 'endo-restoration',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0187',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 36 years old',
+     cc: '"My lower back tooth aches deeply when chewing." (1 week)',
+     hx: [
+       'Seasonal allergies; cetirizine 10 mg as needed',
+       'Deep composite on tooth 30, 6 years ago',
+       'No drug allergies; bus driver; never smoked'
+     ],
+     findings: [
+       'BP 122/78, pulse 72; no swelling or sinus tract',
+       'Tooth 30: cold-negative; percussion-tender; probing 2-3 mm',
+       'Accessing deeper pulp evokes intense dull, aching pain'
+     ]
+   },
+   stem: 'Which explanation best accounts for the pain despite the negative cold test?',
+   choices: [
+     'Cold testing detects blood flow rather than nerves',
+     'A-delta fibers outlast deeper central pulp hypoxia',
+     'Laser Doppler flowmetry checks C-fiber conduction',
+     'C fibers resist hypoxia longer than A-delta fibers'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Cold testing is a sensibility test that relies on superficial myelinated A-delta fibers rather than measuring blood supply. Because thick A-delta axons have higher oxygen demand, they fail early during pulpal hypoxia, yielding a falsely negative cold test while deeper unmyelinated C fibers remain viable and cause intense dull, aching pain on instrumentation. Laser Doppler flowmetry aims to assess blood flow, not nerve conduction. The tempting wrong answer reverses the survival order, assuming A-delta fibers outlast deeper C fibers.',
+   why: [
+     'Cold testing is a sensibility test that checks sensory nerve conduction, not blood flow; vitality tests target blood flow.',
+     'This reverses pulpal neurobiology: higher-oxygen-demand A-delta fibers lose function earlier than C fibers under hypoxic conditions.',
+     'Laser Doppler flowmetry attempts to measure pulpal blood flow (vitality) and has practical limits; it does not evaluate C-fiber conduction.',
+     'Correct. Unmyelinated C fibers tolerate hypoxia far longer than A-delta fibers, explaining intense dull pain during deeper access after a negative cold test.'
+   ],
+   cue: 'Cold test silent, deep pulp hurts: A-delta quits first in hypoxia; C fibers hold on.',
+   refs: [
+     'EDP-9',
+     'EDP-8',
+     'EN-18',
+     'EN-19',
+     'EN-24'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC20',
+   fk: 'FK1',
+   cog: 3,
+   diff: 2,
+   concept: 'sensibility-versus-vitality',
+   sec: 'endo-biology',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0188',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 28 years old',
+     cc: '"My top front tooth has turned gray lately." (2 months)',
+     hx: [
+       'Healthy; no medications or drug allergies',
+       'Struck tooth 8 in a bike fall 2 years ago',
+       'Graphic designer; nonsmoker'
+     ],
+     findings: [
+       'Tooth 8: gray, percussion-tender; no cold/EPT response',
+       'Periapical radiographs: intact canal; mid-root defect shifts off canal on angled view; apical radiolucency'
+     ]
+   },
+   stem: 'Which mechanism best explains the progressing mid-root defect on tooth 8?',
+   choices: [
+     'Loss of predentin protection inside the canal wall',
+     'Canal wall perforation from advanced cervical resorption',
+     'Root-surface injury driven by an infected necrotic pulp',
+     'Transient apical resorption resolving within one year'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'A defect that shifts away from an intact canal outline on an angled radiograph is external resorption. Combined with discoloration, percussion tenderness, an apical radiolucency, and absent sensibility responses indicating pulp necrosis, this mid-root lesion represents external inflammatory resorption, which starts on the root surface and continues while the pulp remains necrotic and infected. The most tempting wrong answer is loss of predentin protection, which initiates internal rather than external inflammatory resorption.',
+   why: [
+     'Damage to predentin and odontoblasts initiates internal inflammatory resorption inside the canal, but this defect shifts off an intact canal outline.',
+     'Advanced external cervical resorption can perforate the canal wall, whereas this lesion lies mid-root and leaves the canal outline intact.',
+     'Correct. External inflammatory resorption starts at the root surface and persists because an infected, necrotic pulp sustains the inflammatory process.',
+     'Transient apical resorption sits at the apex and typically resolves spontaneously within a year, unlike a mid-root defect with necrotic pulp signs.'
+   ],
+   cue: 'Shifts off canal + necrotic signs = external inflammatory resorption sustained by infection.',
+   refs: [
+     'EN-80',
+     'EN-81',
+     'EN-79',
+     'EN-118'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC20',
+   cc2: [
+     'CC6'
+   ],
+   fk: 'FK1',
+   cog: 3,
+   diff: 2,
+   concept: 'resorption-internal-external',
+   sec: 'endo-biology',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0189',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 22 years old',
+     cc: '"I bumped my front tooth playing soccer." (10 days)',
+     hx: [
+       'Healthy; no medications or drug allergies',
+       'No displacement, swelling, or bleeding at injury',
+       'Graduate student; nonsmoker'
+     ],
+     findings: [
+       'Teeth 7, 9: brief cold response; normal percussion',
+       'Tooth 8: normal color, firm; no cold/EPT response; normal percussion and palpation',
+       'Periapical image: normal PDL, no fracture or lesion'
+     ]
+   },
+   stem: 'With adjacent control teeth tested first, which conclusion fits tooth 8?',
+   choices: [
+     'Pulp necrosis is confirmed; start root canal therapy soon',
+     'Negative cold testing proves absent pulpal blood supply',
+     'Laser Doppler flowmetry replaces routine sensibility testing',
+     'Results are inconclusive; retest at follow-up appointments'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Testing adjacent and contralateral teeth establishes a baseline, yet temporary loss of nerve response is common after dental trauma, so negative sensibility tests alone do not prove pulp necrosis. Clinicians combine history, exam, and radiographs and repeat testing at follow-up visits to track change. The most tempting wrong answer is confirming pulp necrosis right away, which ignores post-trauma sensibility shock.',
+   why: [
+     'A single negative cold or EPT finding in a recently traumatized tooth cannot establish necrosis, especially with no other clinical or radiographic signs.',
+     'Cold and electric tests are sensibility tests measuring sensory nerve response; they do not directly detect or measure pulp blood flow.',
+     'Laser Doppler flowmetry assesses blood flow but carries practical limitations, such as signal contamination, and has not displaced sensibility tests routinely.',
+     'Correct. Because temporary loss of sensibility is common after trauma, findings remain inconclusive and require repeat clinical and radiographic follow-up.'
+   ],
+   cue: 'Recent trauma + lone negative test = retest later; sensibility is not blood flow.',
+   refs: [
+     'EN-23',
+     'EN-26',
+     'EN-82',
+     'EN-18',
+     'EN-19',
+     'EN-17'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC20',
+   cc2: [
+     'CC6'
+   ],
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'test-sequence-and-controls',
+   sec: 'endo-tests',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0190',
+   lec: 'endo',
+   type: 'mcq',
+   fmt: 'except',
+   stem: 'Each of the following statements about apical testing and imaging for suspected apical periodontitis is accurate EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Radiopaque canal or apical materials can reduce CBCT accuracy',
+     'Normal PDL width rules out symptomatic apical periodontitis',
+     'Percussion and palpation test apical tissues, not pulp sensibility',
+     'CBCT may be added when periapical imaging leaves diagnostic doubt'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Symptomatic apical periodontitis produces pain on biting, percussion, or palpation, yet early stages may show a normal-width periodontal ligament space with no radiolucency, so normal imaging does not exclude it. The other statements match AAE diagnostic terms and ESE S3 imaging guidance. The most tempting wrong answer is that radiopaque materials reduce CBCT accuracy, which is true under the ESE S3 summary.',
+   why: [
+     'True statement. Under the ESE S3 summary, radiopaque materials in the root canal or periapical area can lower CBCT accuracy.',
+     'Correct. This is the exception because symptomatic apical periodontitis can appear early with a normal-width PDL space and no apical radiolucency.',
+     'True statement. AAE terminology specifies that percussion and palpation assess the apical tissues rather than sensory pulp sensibility.',
+     'True statement. Periapical radiography is routine first-line imaging, and CBCT may be added case by case when diagnosis remains in doubt.'
+   ],
+   cue: 'Early symptomatic apical periodontitis can still have a normal-width PDL space.',
+   refs: [
+     'EN-97',
+     'EN-29',
+     'EN-27',
+     'EN-21',
+     'EN-38'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC20',
+   cc2: [
+     'CC6'
+   ],
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'apical-tests-and-imaging',
+   sec: 'endo-tests',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0191',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 34 years old',
+     cc: '"Cold water gives my upper tooth a quick twinge." (3 weeks)',
+     hx: [
+       'No medical conditions; takes no medications',
+       'No spontaneous pain or sleep disruption',
+       'No known drug allergies',
+       'High school teacher; does not smoke'
+     ],
+     findings: [
+       'Tooth 13: cold gives brief pain fading in seconds; normal percussion and palpation',
+       'Bitewing radiograph: defective amalgam margin with moderate caries well short of the pulp; normal apical tissues'
+     ]
+   },
+   stem: 'Under ADA 2023 guidance, which management plan best fits tooth 13?',
+   choices: [
+     'Non-selective removal to hard dentin with final restoration',
+     'Selective removal, restoration, and follow-up reassessment',
+     'Root canal treatment followed by a definitive restoration',
+     'Observation only, with repeat cold testing at recall'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: "Stimulus-evoked cold pain that fades within seconds, without spontaneous pain, percussion tenderness, or radiographic apical change, indicates reversible pulpitis rather than asymptomatic irreversible pulpitis, because the moderate lesion is well short of the pulp. Management removes the cause—using ADA 2023's preferred selective carious tissue removal for moderate vital lesions—restores the tooth, and reassesses to confirm return to normal. The most tempting wrong answer is non-selective removal, which removes more dentin than ADA recommends for a moderate lesion.",
+   why: [
+     'For moderate carious lesions in vital permanent teeth, ADA 2023 suggests prioritizing selective carious tissue removal over non-selective removal to hard dentin.',
+     'Correct. Reversible pulpitis calls for conservative removal of the cause—selective caries removal and restoration—followed by reassessment to confirm resolution.',
+     'Root canal treatment targets irreversible pulpitis or necrosis, not reversible pulpitis with a moderate lesion well short of the pulp.',
+     'Dentinal sensitivity can mimic reversible pulpitis, yet active moderate caries under a defective margin requires restorative removal of the cause rather than watching alone.'
+   ],
+   cue: 'Quick cold fade + moderate caries = reversible pulpitis: selective removal, restore, reassess.',
+   refs: [
+     'EN-3',
+     'EN-31',
+     'EN-33',
+     'RST-3',
+     'RST-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC28',
+   cc2: [
+     'CC20'
+   ],
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'reversible-versus-asymptomatic-irreversible',
+   sec: 'endo-pulpal-dx',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0192',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 52 years old',
+     cc: '"It hurts when I chew on my lower right molar." (5 days)',
+     hx: [
+       'Hypertension; lisinopril 10 mg daily',
+       'Root canal and crown on tooth 30 done 6 years ago',
+       'No known drug allergies',
+       'Accountant; does not smoke'
+     ],
+     findings: [
+       'Tooth 30: no cold or EPT response; moderate pain to percussion and biting; no swelling or sinus tract',
+       'Periapical radiograph: obturated canals; normal-width PDL space; no radiolucency'
+     ]
+   },
+   stem: 'Which pair of AAE diagnoses best describes tooth 30?',
+   choices: [
+     'Previously treated; symptomatic apical periodontitis',
+     'Previously treated; normal apical tissues',
+     'Pulp necrosis; symptomatic apical periodontitis',
+     'Previously initiated therapy; acute apical abscess'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Each tooth receives both a pulpal and an apical AAE diagnosis. Obturated canals classify the tooth as previously treated regardless of nonresponsive sensibility tests, while painful percussion and biting confirm symptomatic apical periodontitis even when an early radiograph still shows a normal-width PDL space. The most tempting wrong answer is previously treated with normal apical tissues, chosen by relying on the normal radiograph while overlooking percussion tenderness.',
+   why: [
+     'Correct. Obturated canals indicate previously treated, and biting plus percussion pain indicate symptomatic apical periodontitis even without a radiolucency.',
+     'Normal apical tissues must not be tender to percussion or palpation; early symptomatic apical periodontitis can still display a normal-width PDL space.',
+     'Pulp necrosis applies to untreated teeth with dead pulp, whereas these canals are already obturated with root filling material.',
+     'Previously initiated therapy means partial treatment without obturation, and acute apical abscess presents with rapid onset, swelling, and pus formation.'
+   ],
+   cue: 'Obturated = previously treated; percussion pain = symptomatic apical periodontitis even with normal PDL.',
+   refs: [
+     'EN-15',
+     'EN-35',
+     'EN-34',
+     'EN-36',
+     'EN-7',
+     'EN-8',
+     'EN-21',
+     'EN-38',
+     'EN-40'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC20',
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'diagnosis-pair-pulpal-apical',
+   sec: 'endo-pulpal-dx',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0193',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 42 years old',
+     cc: '"I heard root canals mostly fail—what are my real odds?" (1 week)',
+     hx: [
+       'No medical conditions; takes no medications',
+       'No known drug allergies',
+       'School bus driver; does not smoke'
+     ],
+     findings: [
+       'Tooth 19: restorable crown; no cold or EPT response; mild percussion tenderness',
+       'Periapical radiograph: 6 mm apical radiolucency; probing depths 2-3 mm'
+     ]
+   },
+   stem: 'When counseling with Ng et al. outcome reviews, which statement about primary root canal treatment is accurate?',
+   choices: [
+     'Tooth survival exceeds strict clinical-radiographic success',
+     'Strict radiographic success exceeds long-term tooth survival',
+     'Larger preoperative lesions improve expected success rates',
+     'Older patient age significantly lowers treatment outcome'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Saving a restorable tooth with apical periodontitis via root canal therapy and restoration beats extraction, so patients deserve accurate outcome definitions. In the Ng et al. reviews, tooth survival is higher than strict success because survival counts any retained tooth without further intervention regardless of disease status, whereas strict success demands complete resolution of the periapical radiolucency. The most tempting wrong answer is assuming older age lowers outcome, which has not been demonstrated.',
+   why: [
+     'Correct. Tooth survival (retention without further intervention) consistently exceeds strict success, which requires complete radiolucency resolution and no signs of disease.',
+     'This reverses the relationship: strict criteria are the hardest threshold to meet, so strict radiographic success is lower than tooth survival.',
+     'A larger preoperative periapical lesion predicts a less favorable outcome, not an improved chance of success.',
+     'Neither patient age nor sex significantly changes treatment outcome.'
+   ],
+   cue: 'Survival beats loose beats strict; big lesion hurts odds, age and sex do not.',
+   refs: [
+     'EN-109',
+     'EN-110',
+     'EN-111',
+     'EN-98'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC28',
+   cc2: [
+     'CC20'
+   ],
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'keep-restorable-tooth',
+   sec: 'endo-planning',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0194',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 8 years old',
+     cc: '"His front tooth was knocked out on grass." (30 minutes)',
+     hx: [
+       'Healthy; no medications or drug allergies',
+       'Dry 10 minutes; milk-rinsed, replanted; third grader'
+     ],
+     findings: [
+       'Tooth 9 (permanent): seated; 2-week passive flexible splint',
+       'No cold/EPT response today; no swelling or sinus tract',
+       'Periapical image: wide-open apex, thin walls'
+     ]
+   },
+   stem: 'Under IADT 2020, which endodontic plan is best for tooth 9?',
+   choices: [
+     'Initiate root canal treatment within two weeks of replantation',
+     'Place a calcium silicate apical plug at the next visit',
+     'Extract tooth 9 instead of maintaining a replanted tooth',
+     'Monitor closely; treat only if necrosis and infection develop'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'A freshly replanted permanent tooth with an open apex and short extra-oral dry time (under 60 minutes) may undergo spontaneous pulp-space revascularization, so IADT advises avoiding root canal treatment unless follow-up shows pulp necrosis and infection. Early negative sensibility tests are unreliable after trauma and in immature teeth with incomplete Raschkow plexus maturation, while close follow-up catches rapid inflammatory resorption in children. The most tempting wrong answer is starting root canal treatment within two weeks, which applies to closed-apex avulsions.',
+   why: [
+     'Starting root canal treatment within two weeks is the IADT recommendation for a replanted avulsed permanent tooth with a closed apex, not an open apex.',
+     'A calcium silicate apical plug is considered after pulp necrosis is diagnosed in an immature tooth, not acutely after rapid replantation with 10 minutes dry.',
+     'Primary teeth are not replanted, but tooth 9 is a permanent tooth replanted quickly where spontaneous revascularization may occur.',
+     'Correct. With an open apex and dry time under 60 minutes, avoid root canal treatment unless follow-up demonstrates pulp necrosis and infection.'
+   ],
+   cue: 'Avulsed open apex (<60 min dry): wait and watch closely; closed apex: RCT within 2 weeks.',
+   refs: [
+     'EN-84',
+     'EN-83',
+     'EN-117',
+     'EN-119',
+     'EN-102',
+     'EN-82',
+     'ERP-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC28',
+   cc2: [
+     'CC17'
+   ],
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'necrotic-immature-tooth',
+   sec: 'endo-planning',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0195',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 36 years old',
+     cc: '"My front tooth darkened and aches when I bite." (3 weeks)',
+     hx: [
+       'Healthy; no medications or drug allergies',
+       'Bumped tooth 8 on a doorframe 10 years ago',
+       'Florist; nonsmoker'
+     ],
+     findings: [
+       'Tooth 8: percussion-tender; no cold/EPT response',
+       'Periapical image: blunted apex, apical resorption, radiolucency',
+       'Apex locator readings jump erratically during access'
+     ]
+   },
+   stem: 'Which working length approach is most appropriate for tooth 8?',
+   choices: [
+     'Use a radiograph; resorption may erase the constriction',
+     'Advance past the apex until the locator stabilizes',
+     'Instrument directly to the visible radiographic apex',
+     'Rely solely on the locator without verifying radiographs'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: "Although an electronic apex locator usually finds the apical constriction more accurately than a radiograph, open apices and apical resorption can eliminate that constriction and produce erratic readings. In that situation, a verifying working length radiograph guides stopping roughly half to one millimeter short of the anatomical apex, AAE's empirical target. The most tempting wrong answer is preparing to the radiographic apex, which ignores that the intended end point lies short of the apex.",
+   why: [
+     'Correct. With apical resorption or an open apex, the apical constriction may be lost, so a radiograph is needed alongside erratic apex locator readings.',
+     'Advancing past the apex extends beyond the intended termination and does not restore a lost constriction; preparation ends short of the anatomical apex.',
+     'The ideal end of canal preparation sits empirically 0.5-1.0 mm shy of the anatomical apex, not directly at the radiographic apex.',
+     'Verifying radiographs are still used with electronic apex locators, especially when resorption or inconsistent readings compromise accuracy.'
+   ],
+   cue: 'Open apex or resorption can erase the constriction -> verify working length with a radiograph.',
+   refs: [
+     'EN-72',
+     'EN-73'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC28',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'working-length-and-apex-locator',
+   sec: 'endo-access',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0196',
+   lec: 'endo',
+   type: 'mcq',
+   fmt: 'not',
+   stem: 'A clinician considers switching irrigants to lower the risk of sodium hypochlorite extrusion injury. Which statement about endodontic irrigants is NOT accurate?',
+   choices: [
+     'EDTA chelates calcium to clear the smear layer without tissue dissolution',
+     'Chlorhexidine kills bacteria without dissolving tissue or removing smear layer',
+     'Higher sodium hypochlorite concentration increases both dissolution and toxicity',
+     'Chlorhexidine alone replaces both sodium hypochlorite and EDTA safely'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Extrusion toxicity is managed by controlled delivery—rubber dam, loose needle kept about 2 mm short of working length, back-and-forth motion, and gentle pressure—rather than substituting chlorhexidine alone. Chlorhexidine provides antimicrobial action but cannot dissolve organic tissue or remove the smear layer, so it cannot replace sodium hypochlorite and EDTA. The most tempting wrong answer is that higher sodium hypochlorite concentration raises toxicity, which is true because concentration increases both tissue dissolution and toxicity.',
+   why: [
+     "True statement. EDTA acts as a calcium chelator that removes inorganic debris and the smear layer but lacks sodium hypochlorite's organic tissue dissolution.",
+     'True statement. Chlorhexidine is antimicrobial but neither dissolves organic tissue nor removes the smear layer.',
+     'True statement. Higher concentration, temperature, volume, and exposure time all increase both organic tissue dissolution and toxicity of sodium hypochlorite.',
+     'Correct. Because chlorhexidine cannot dissolve tissue or clear the smear layer, it cannot replace sodium hypochlorite and EDTA.'
+   ],
+   cue: 'Prevent NaOCl extrusion with technique—CHX cannot dissolve tissue or clear the smear layer.',
+   refs: [
+     'EN-74',
+     'EN-77',
+     'EN-76',
+     'EN-75'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC28',
+   fk: 'FK1',
+   cog: 1,
+   diff: 2,
+   concept: 'hypochlorite-extrusion-prevention',
+   sec: 'endo-access',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0197',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 38 years old',
+     cc: '"A file broke during my root canal, and I feel fine." (2 weeks)',
+     hx: [
+       'No medical conditions; takes no medications',
+       'No known drug allergies',
+       'Public librarian; does not smoke'
+     ],
+     findings: [
+       'Tooth 20: asymptomatic; normal percussion and palpation; probing depths 2-3 mm',
+       'Periapical radiograph: small separated fragment completely bypassed; canal filled to working length; baseline apical radiolucency present'
+     ]
+   },
+   stem: 'How does the bypassed fragment affect the expected prognosis and immediate plan for tooth 20?',
+   choices: [
+     'Less predictable outcome; refer now for apical surgery',
+     'Poor prognosis; extract tooth 20 and place an implant',
+     'No negative effect on outcome; monitor at recalls',
+     'Same risk as mid-root perforation; operate immediately'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'A separated instrument that is successfully removed or bypassed has no negative effect on treatment outcome, even when a baseline apical radiolucency is present; outcome becomes less predictable only when the fragment can be neither removed nor bypassed alongside a lesion. Surgical treatment by an endodontic specialist is reserved for procedural errors that nonsurgical care cannot correct. The most tempting wrong answer is referring for apical surgery right away, confusing a bypassed fragment with an uncorrectable obstruction.',
+   why: [
+     'Outcome becomes less predictable and specialist surgery may be indicated when a separated instrument cannot be removed or bypassed, not after complete bypassing.',
+     'Neither a bypassed fragment nor persistent disease automatically necessitates extraction; monitoring is appropriate when obturation reached working length.',
+     'Correct. Removing or bypassing a separated instrument eliminates its negative outcome effect, so standard clinical and radiographic recall follows.',
+     'Mid-root and coronal perforations significantly reduce treatment success, unlike a separated instrument that was successfully bypassed.'
+   ],
+   cue: 'Removed or bypassed = no outcome penalty; uncorrectable + lesion = specialist surgery.',
+   refs: [
+     'EN-108',
+     'EN-88',
+     'EN-107',
+     'EN-112',
+     'EN-91'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC28',
+   cc2: [
+     'CC20'
+   ],
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'uncorrectable-error-referral',
+   sec: 'endo-errors',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0198',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 39 years old',
+     cc: '"How likely are these root canals to work?" (consult)',
+     hx: [
+       'Hypothyroidism; levothyroxine 50 mcg daily',
+       'Tooth 14: pulp necrosis, 4 mm periapical lesion',
+       'Tooth 30: prior root canal, persistent lesion; considering retreatment',
+       'No drug allergies; accountant'
+     ],
+     findings: [
+       'Tooth 14: no cold response; tender to percussion',
+       'Tooth 30: intact crown; probing 2-3 mm'
+     ]
+   },
+   stem: 'Based on systematic reviews by Ng et al., which statement accurately compares expected outcomes?',
+   choices: [
+     'Primary treatment shows higher strict than loose success',
+     'Tooth survival falls below strict radiographic success',
+     'Nonsurgical retreatment nears strict primary success',
+     'Primary treatment stays under half by strict criteria'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'In systematic reviews by Ng et al., primary root canal treatment achieves roughly 75% success under strict criteria and 85% under loose criteria, while nonsurgical retreatment achieves about 77%—nearly matching strict primary success. Loose criteria yield higher rates than strict criteria because shrinking lesions count alongside resolved ones, and tooth survival exceeds strict success because retained teeth count whether or not disease has healed. The tempting wrong choice claims survival falls below strict success, confusing persistent radiographic lesions with tooth loss.',
+   why: [
+     'Strict criteria require full resolution of the lesion, whereas loose criteria also accept reduction, so loose success exceeds strict success (about 85% versus 75% in Ng et al.).',
+     'Tooth survival counts any retained tooth with no further intervention regardless of disease status, so survival exceeds strict success in Ng et al. rather than falling below it.',
+     'Correct. Ng et al. report roughly 77% success for nonsurgical retreatment and about 75% strict success for primary root canal treatment, placing both near the same rate.',
+     'Ng et al. report roughly 75% success for primary root canal treatment under strict criteria, well above half.'
+   ],
+   cue: 'Strict (~75%) and retreatment (~77%) sit close; loose (~85%) and survival sit higher.',
+   refs: [
+     'EN-109',
+     'EN-110'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC28',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'outcome-measures-and-rates',
+   sec: 'endo-outcomes',
+   phase: 'fu',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0199',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 62 years old',
+     cc: `"It doesn't hurt, so I guess we're done." (recall)`,
+     hx: [
+       'Hyperlipidemia; atorvastatin 20 mg daily',
+       'Root canal on tooth 18 four years ago; baseline lesion 4 mm',
+       'Crown placed promptly; no drug allergies',
+       'Retired plumber; never smoked'
+     ],
+     findings: [
+       'Tooth 18: no pain or swelling; intact crown',
+       'Probing depths 2-3 mm; no mobility',
+       'Periapical radiograph: radiolucency now measures 6 mm'
+     ]
+   },
+   stem: 'What is the most appropriate next step?',
+   choices: [
+     'Assess the cause and discuss options with the patient',
+     'Extract tooth 18 promptly since the lesion grew larger',
+     'Discharge from follow-up since the tooth causes no pain',
+     'Continue periodic radiographs since healing can be slow'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: "A periapical lesion that has enlarged from 4 mm to 6 mm four years after treatment signals progressing post-treatment disease, not slow or uncertain healing. Even without pain, discharge or passive watching is inappropriate; the dentist should evaluate clinically and with imaging to find the cause, then discuss options such as nonsurgical retreatment, apical surgery, specialist referral, or extraction with the patient's preferences and prognosis in mind. The tempting wrong answer is continued periodic radiographs, which fits a shrinking lesion at one year rather than a lesion growing larger at four years.",
+   why: [
+     'Correct. Persistent or enlarging disease calls for clinical and radiographic evaluation of the cause and shared discussion of retreatment, surgery, specialist referral, or extraction.',
+     'Ongoing post-treatment disease does not mandate tooth removal; investigate the cause and review tooth-saving options and patient preferences first.',
+     'Absence of pain does not equal radiographic healing; the enlarged lesion indicates persistent disease that cannot be discharged.',
+     'Extended monitoring fits uncertain healing or a shrinking lesion, not a radiolucency that has clearly grown larger at four years.'
+   ],
+   cue: 'Shrinking lesion: watch longer; growing lesion: find the cause and review options.',
+   refs: [
+     'EN-112',
+     'EN-90',
+     'EN-91',
+     'EN-110'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC28',
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'follow-up-schedule',
+   sec: 'endo-outcomes',
+   phase: 'fu',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-endo-0200',
+   lec: 'endo',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 47 years old',
+     cc: '"I want this tooth crowned before it splits." (restoration)',
+     hx: [
+       'Seasonal allergies; cetirizine 10 mg daily',
+       'Root canal on tooth 3 completed two weeks ago',
+       'Prior MOD composite; both marginal ridges lost',
+       'No drug allergies; engineer'
+     ],
+     findings: [
+       'Tooth 3: no symptoms; probing depths 2-3 mm',
+       'Deep pulp chamber; intact buccal and palatal walls',
+       'Radiograph: dense root fillings to length, three roots'
+     ]
+   },
+   stem: 'Which restorative plan is most appropriate for tooth 3?',
+   choices: [
+     'Bonded fiber post to reinforce root, with cuspal coverage',
+     'Pulp-chamber bonded core, no post, with cuspal coverage',
+     'Pulp-chamber bonded core, no post, no cuspal coverage',
+     'Metal post past two-thirds of root, with cuspal coverage'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Posts do not reinforce root-filled teeth—even adhesively luted fiber posts cannot strengthen dentin, and cutting a post space weakens the root. A post is indicated only when coronal loss leaves the core needing canal retention; in a molar with a deep pulp chamber and intact buccal and palatal walls, an adhesive core retained in the chamber avoids unnecessary dentin removal, and loss of both marginal ridges strongly calls for cuspal coverage. The tempting wrong answer is the bonded fiber post, chosen under the misconception that bonding a flexible post strengthens the tooth.',
+   why: [
+     'Even an adhesively bonded fiber post fails to strengthen a root; drilling a post space sacrifices radicular dentin and reduces structural strength.',
+     'Correct. The deep pulp chamber can retain a bonded core without a post, preserving dentin, while cuspal coverage addresses the lost marginal ridges.',
+     'Skipping a post preserves dentin, but leaving a root-filled molar without cuspal coverage after losing both marginal ridges raises fracture and failure risk.',
+     'A metal post does not reinforce the root, is roughly ten times stiffer than dentin (raising fracture risk), and extending past two-thirds of the root increases apical stress.'
+   ],
+   cue: 'Chamber holds the core? Skip the post, save the dentin, cover the cusps.',
+   refs: [
+     'EN-116',
+     'PCR-1',
+     'PCR-2',
+     'PCR-3',
+     'PCR-4',
+     'EN-115'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC28',
+   fk: 'FK1',
+   cog: 3,
+   diff: 2,
+   concept: 'posts-do-not-reinforce',
+   sec: 'endo-restoration',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
 ];
 
 const cases = [

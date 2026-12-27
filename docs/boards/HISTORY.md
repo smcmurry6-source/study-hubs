@@ -8,6 +8,34 @@ reserved both legs of room visits, and gave Simple graphics per-pixel clinic dep
 reused the scrolling hand on short phones. [Screenshots and checks](verify/dp-21/README.md#motion-and-clipping).
 The real phone week remains open.
 
+**2026-12-24 · Gpath second questions drafted (b-gpath-0140 to b-gpath-0153).** Wrote 14 standalone draft items (`checked: null`) covering every single-question concept in `gpath` (0 skipped; cog 1/9/4, two `except` negatives). Lint, build, syntax and vault checks pass with zero errors; stage 4 checker batches are prepared in `docs/boards/verify/gpath-second-r1/`.
+
+**2026-12-26 · Pharm second questions drafted (b-pharm-0181 to b-pharm-0187).** Drafted 7 standalone second questions covering every singleton concept in `pharm` (0 skipped), with `checked: null`: 0 at `cog` 1, 5 at `cog` 2, 2 at `cog` 3; 1 `except` (14.3%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/pharm-second-r1/` (2 batches: `B01`, `P01`). Next free ID is `b-pharm-0188`.
+
+**2026-12-26 · Perio second questions drafted (b-perio-0187 to b-perio-0199).** Drafted 13 standalone second questions covering every singleton concept in `perio` (0 skipped), with `checked: null`: 2 at `cog` 1, 7 at `cog` 2, 4 at `cog` 3; 2 negatives (`except`, `not`; 15.4%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/perio-second-r1/`. Next free ID is `b-perio-0200`.
+
+**2026-12-26 · Physio second questions drafted (b-physio-0138 to b-physio-0151).** Drafted 14 standalone second questions covering every singleton concept in `physio` (0 skipped), with `checked: null`: 1 at `cog` 1, 8 at `cog` 2, 5 at `cog` 3; 2 negatives (`except`, `not`; 14.3%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/physio-second-r1/`. Next free ID is `b-physio-0152`.
+
+**2026-12-26 · Infect second questions drafted (b-infect-0137 to b-infect-0156).** Drafted 20 standalone second questions covering every singleton concept in `infect` (0 skipped), with `checked: null`: 2 at `cog` 1, 10 at `cog` 2, 8 at `cog` 3; 4 negatives (3 `except`, 1 `not`; 20.0%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/infect-second-r1/`. Next free ID is `b-infect-0157`.
+
+**2026-12-26 · Endo second questions drafted (b-endo-0178 to b-endo-0200).** Drafted 23 standalone second questions covering every singleton concept in `endo` (0 skipped), with `checked: null`: 2 at `cog` 1, 10 at `cog` 2, 11 at `cog` 3; 3 negatives (2 `except`, 1 `not`; 13.0%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/endo-second-r1/`. Next free ID is `b-endo-0201`.
+
+**2026-12-26 · Rad second questions drafted (b-rad-0167 to b-rad-0189).** Drafted 23 text-only standalone second questions (no images) covering every singleton concept in `rad` (0 skipped), with `checked: null`: 2 at `cog` 1, 11 at `cog` 2, 10 at `cog` 3; 4 negatives (3 `except`, 1 `not`; 17.4%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/rad-second-r1/`. Next free ID is `b-rad-0190`.
+
+**2026-12-26 · Micro second questions drafted (b-micro-0165 to b-micro-0188).** Drafted 24 standalone second questions covering every singleton concept in `micro` (0 skipped), with `checked: null`: 0 at `cog` 1, 14 at `cog` 2, 10 at `cog` 3; 3 negatives (2 `except`, 1 `not`; 12.5%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/micro-second-r1/`. Next free ID is `b-micro-0189`.
+
+**2026-12-26 · Peds second questions drafted (b-peds-0161 to b-peds-0190).** Drafted 30 standalone second questions covering every singleton concept in `peds` (0 skipped), with `checked: null`: 0 at `cog` 1, 16 at `cog` 2, 14 at `cog` 3; 5 negatives (2 `except`, 2 `not`, 1 `least`; 16.7%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/peds-second-r1/`. Next free ID is `b-peds-0191`.
+
+**2026-12-26 · Pros second questions drafted (b-pros-0189 to b-pros-0218).** Drafted 30 standalone second questions covering every singleton concept in `pros` (0 skipped), with `checked: null`: 3 at `cog` 1, 15 at `cog` 2, 12 at `cog` 3; 5 negatives (2 `except`, 2 `not`, 1 `least`; 16.7%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/pros-second-r1/`. Next free ID is `b-pros-0219`.
+
+**2026-12-26 · Anes second questions drafted (b-anes-0139 to b-anes-0170).** Drafted 32 standalone second questions covering every singleton concept in `anes` (0 skipped), with `checked: null`: 1 at `cog` 1, 18 at `cog` 2, 13 at `cog` 3; 5 negatives (2 `except`, 2 `not`, 1 `least`; 15.6%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/anes-second-r1/`. Next free ID is `b-anes-0171`.
+
+**2026-12-27 · Oms second questions drafted (b-oms-0152 to b-oms-0183).** Drafted 32 standalone second questions covering every singleton concept in `oms` (0 skipped), with `checked: null`: 1 at `cog` 1, 18 at `cog` 2, 13 at `cog` 3; 5 negatives (2 `except`, 2 `not`, 1 `least`; 15.6%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/oms-second-r1/`. Next free ID is `b-oms-0184`.
+
+**2026-12-27 · Oper second questions drafted (b-oper-0190 to b-oper-0227).** Drafted 38 standalone second questions covering every singleton concept in `oper` (0 skipped), with `checked: null`: 2 at `cog` 1, 21 at `cog` 2, 15 at `cog` 3; 6 negatives (3 `except`, 2 `not`, 1 `least`; 15.8%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/oper-second-r1/`. Next free ID is `b-oper-0228`.
+
+**2026-12-27 · Medcx second questions drafted (b-medcx-0191 to b-medcx-0229).** Drafted 39 standalone second questions covering every singleton concept in `medcx` (0 skipped), with `checked: null`: 2 at `cog` 1, 23 at `cog` 2, 14 at `cog` 3; 6 negatives (3 `except`, 2 `not`, 1 `least`; 15.4%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/medcx-second-r1/`. Next free ID is `b-medcx-0230`.
+
 **2026-12-27 · Pubh second questions drafted (b-pubh-0173 to b-pubh-0211).** Drafted 39 standalone second questions covering every singleton concept in `pubh` (0 skipped), with `checked: null`: 1 at `cog` 1, 23 at `cog` 2, 15 at `cog` 3; 6 negatives (3 `except`, 2 `not`, 1 `least`; 15.4%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/pubh-second-r1/`. Next free ID is `b-pubh-0212`.
 
 **2026-12-27 · DP-21, preparing the phone week.** Added a Canvas fallback, keyboard Skip, an accessible game dialog,
@@ -24,6 +52,8 @@ Collections shows three groups and the server's progress. A paid night or case o
 use the gold card. Boards has 15 extra trophies and the main case has two. On a throwaway database, `xp.js` exercised
 the cutoffs, folded answers, six exam sections at zero correct, ownership across devices, the one bonus and all 26 visits.
 `rls.js` checked access. Leave v112 in `supabase/pending-migrations.txt` until the art is on main.
+
+**2026-12-26 · Ortho second questions drafted (b-ortho-0150 to b-ortho-0179).** Drafted 30 standalone second questions covering every singleton concept in `ortho` (0 skipped), with `checked: null`: 2 at `cog` 1, 13 at `cog` 2, 15 at `cog` 3; 5 negatives (3 `except`, 2 `not`; 16.7%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/ortho-second-r1/`. Next free ID is `b-ortho-0180`.
 
 **2026-12-26 · DP-18, 18a and 18b: the ending written, and as far as the last night.** The script for the whole ending ([FINALE.md](game/FINALE.md)), reviewed by a fresh agent and twice by Gemini, and settled by Sam. Then films 1 and 2 with the two talks, and the last night: The Dust, eight small gray places, who helps, the camp, and film 3.
 A night that can't be lost still needs something to get wrong: a wrong answer leaves the dust on your instruments, and it piles up. Next: Sam plays it, then DP-18c or DP-18e on Sam's go.

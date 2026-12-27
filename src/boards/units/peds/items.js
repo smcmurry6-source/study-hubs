@@ -1216,7 +1216,1549 @@ const items = [
     sec: "peds-anesthesia",
     hy: null,
     checked: {"on": "2026-12-15", "by": "verify", "round": 1}
-  }
+  },
+ {
+   id: 'b-peds-0161',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 2 years old',
+     cc: 'Mother says, “He swallows his toothpaste every time.” (3 months)',
+     hx: [
+       'Healthy, no medications or allergies',
+       'Brushes twice daily with a pea-sized portion of fluoride toothpaste',
+       'Drinks fluoridated tap water'
+     ],
+     findings: [
+       'Primary incisors and first molars erupted',
+       'No cavitated lesions or enamel defects'
+     ]
+   },
+   stem: 'Using ADA estimates for fluoride toothpaste, about how much extra fluoride does he swallow each day beyond the recommended portion for his age?',
+   choices: [
+     '0.15 mg',
+     '0.20 mg',
+     '0.30 mg',
+     '0.50 mg'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: 'Under age 3, the ADA recommends a rice-grain smear (about 0.1 mg fluoride) per brushing, which totals 0.20 mg per day with twice-daily brushing. Swallowing a pea-sized portion (about 0.25 mg fluoride) twice daily supplies 0.50 mg per day, exceeding the recommended amount by 0.30 mg daily. The most tempting trap is 0.15 mg, which is the excess from one brushing rather than a full day.',
+   why: [
+     'This subtracts one smear (0.1 mg) from one pea-sized portion (0.25 mg), giving the excess per brushing instead of per day.',
+     'This is the daily total from two recommended rice-grain smears (0.1 mg times 2), not the excess swallowed.',
+     'Correct. Two pea-sized portions deliver 0.50 mg daily versus 0.20 mg for two smears, an excess of 0.30 mg per day.',
+     'This represents the total daily fluoride from two pea-sized brushings without subtracting the recommended smear amount.'
+   ],
+   cue: 'Smear 0.1 mg, pea 0.25 mg: double the 0.15 mg gap for twice-daily brushing.',
+   refs: [
+     'FLU-18',
+     'FLU-9'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC14',
+   fk: 'FK9',
+   cog: 3,
+   diff: 2,
+   concept: 'home-fluoride',
+   sec: 'peds-prevention',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0162',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 7 years old',
+     cc: 'Mother says, “New rooms upset her a lot.” (1 year)',
+     hx: [
+       'Autism; communicates using picture cards',
+       'No medications or allergies',
+       'Enjoys swimming lessons',
+       'Previously seen at another clinic with rotating chairs'
+     ],
+     findings: [
+       'Cooperative briefly in reception area',
+       'No acute pain or swelling'
+     ]
+   },
+   stem: 'Which scheduling and preparation strategy best aligns with NIDCR and AAPD guidance for her ongoing care?',
+   choices: [
+     'Alternate operatories each visit to build flexibility',
+     'Book the same staff, room, and appointment time',
+     'Omit caregiver input and use standard phrases',
+     'Combine orientation and full treatment in one visit'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Children with autism benefit from predictability, so NIDCR advises scheduling the same room, familiar team, and consistent time of day across visits. Step-by-step desensitization across sessions, supported by AAPD guidance, helps build relaxation before procedures. Combining orientation and full care into one visit may seem efficient, yet it removes gradual adjustment.',
+   why: [
+     'Changing rooms disrupts consistency and undermines the familiarity NIDCR recommends for patients with autism.',
+     'Correct. Consistent personnel, operatory, and scheduling time sustain familiarity alongside gradual, staged exposure.',
+     'Skipping caregiver consultation misses insight into her communication level; staff should learn her abilities and tailor phrasing accordingly.',
+     'Packing everything into a single session conflicts with AAPD systematic desensitization, which uses gradual exposure over multiple visits.'
+   ],
+   cue: 'Consistency covers three things: same people, same room, same time.',
+   refs: [
+     'COM-18',
+     'BEH-16'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC14',
+   fk: 'FK9',
+   cog: 2,
+   diff: 1,
+   concept: 'familiar-visit',
+   sec: 'peds-access',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0163',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 7 years old',
+     cc: 'Mother says, “She is here for her routine checkup.” (6 months)',
+     hx: [
+       'Healthy, no medications or allergies',
+       'Speaks fluently in full sentences',
+       'Plays violin after school'
+     ],
+     findings: [
+       'Relaxed and smiling in reception area',
+       'Light plaque on primary molars'
+     ]
+   },
+   stem: 'Before any exam begins, the dentist immediately rehearses a raised-hand stop signal for pain. According to AAPD guidance, what unintended effect may follow?',
+   choices: [
+     'Increased fear by implying discomfort lies ahead',
+     'Delayed awareness of anxiety-related pain sensitivity',
+     'Invalidation of behavioral cues during assessment',
+     'Permanent inability to use control signals later'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Under AAPD behavior guidance, a stop signal has no contraindications, yet introducing it prematurely can raise fear by suggesting the upcoming procedure will hurt. That distinction matters because the child arrived calm for a routine checkup. Delayed awareness of anxiety-related pain sensitivity is a tempting wrong choice, but AAPD notes anxiety may predict heightened pain perception rather than delayed recognition.',
+   why: [
+     'Correct. Premature introduction of a stop signal can create fear by implying an uncomfortable procedure is coming.',
+     'Anxiety may predict increased pain perception, not delayed clinician awareness of it.',
+     'Pain evaluation integrates self-report alongside behavioral and biological measures; an early signal does not invalidate behavioral cues.',
+     'AAPD lists no contraindications to stop signals, so early rehearsal does not permanently block future use.'
+   ],
+   cue: 'A stop signal offered too soon warns of pain not yet expected.',
+   refs: [
+     'BEH-14',
+     'BEH-18'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC14',
+   fk: 'FK9',
+   cog: 2,
+   diff: 2,
+   concept: 'pause-and-listen',
+   sec: 'peds-behavior',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0164',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 4 years old',
+     cc: 'Father says, “He knocked out his front baby tooth.” (15 minutes)',
+     hx: [
+       'Healthy, no medications or allergies',
+       'No loss of consciousness',
+       'Tooth brought in cold milk'
+     ],
+     findings: [
+       'Tooth E completely avulsed; empty socket',
+       'No alveolar bone fracture',
+       'Intact crown and root of tooth E'
+     ]
+   },
+   stem: 'Under IADT 2020 guidance, which action is appropriate for tooth E?',
+   choices: [
+     'Rinse gently in saline and replant promptly',
+     'Transfer to balanced salt solution for storage',
+     'Replant and place a 2-week flexible splint',
+     'Do not replant the avulsed primary tooth'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Tooth E is a primary maxillary central incisor. IADT 2020 guidance states that avulsed primary teeth should not be replanted, even when kept briefly in milk. Rinsing and replanting promptly is the most tempting error because it applies to permanent teeth, not primary teeth.',
+   why: [
+     'Immediate replantation after gentle rinsing is the emergency protocol for permanent teeth, not primary teeth.',
+     "Storage media such as milk or Hank's balanced salt solution are used to preserve permanent teeth awaiting replantation.",
+     'Replantation followed by a 2-week passive flexible splint applies to isolated avulsions of permanent teeth.',
+     'Correct. IADT 2020 directs clinicians not to replant avulsed primary teeth regardless of brief storage time.'
+   ],
+   cue: 'Permanent avulsion: replant fast. Primary avulsion: leave it out.',
+   refs: [
+     'EN-119',
+     'EN-120'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC17',
+   fk: 'FK4',
+   cog: 2,
+   diff: 1,
+   concept: 'avulsion-transport',
+   sec: 'peds-trauma',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0165',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 14 years old',
+     cc: '“My front tooth popped out during basketball.” (85 minutes)',
+     hx: [
+       'No medical conditions or medications',
+       'Dry on court 35 minutes, milk 20 minutes',
+       'Wrapped in dry towel 30 minutes en route'
+     ],
+     findings: [
+       'Tooth 9 avulsed, closed apex',
+       'No alveolar or jaw fracture'
+     ]
+   },
+   stem: 'Under IADT 2020 guidance, what is the total extra-oral dry time for tooth 9, and how does it compare with the nonviability cutoff?',
+   choices: [
+     '30 minutes; below the 60-minute cutoff',
+     '35 minutes; below the 60-minute cutoff',
+     '65 minutes; above the 60-minute cutoff',
+     '85 minutes; above the 60-minute cutoff'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: 'Cumulative extra-oral dry time includes both dry intervals: 35 minutes on the court plus 30 minutes in the dry towel equals 65 minutes. That surpasses the 60-minute IADT 2020 threshold, making periodontal ligament cells likely nonviable despite the milk interval. Counting 85 minutes wrongly adds the 20 minutes in milk to the dry total.',
+   why: [
+     'This counts only the final dry period and ignores the earlier 35 minutes spent dry on the court.',
+     'This counts only the initial dry period and overlooks the second 30-minute dry interval during transport.',
+     'Correct. Adding both dry periods (35 plus 30 minutes) yields 65 minutes, exceeding the 60-minute nonviability threshold.',
+     'This sums total extra-oral time (35 plus 20 plus 30 minutes), mistakenly treating milk storage as dry time.'
+   ],
+   cue: 'Add every dry spell together; milk pauses the clock without erasing prior minutes.',
+   refs: [
+     'EN-119'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC17',
+   fk: 'FK4',
+   cog: 3,
+   diff: 2,
+   concept: 'dry-time',
+   sec: 'peds-trauma',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0166',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 13 years old',
+     cc: '“A baseball knocked out my front tooth.” (40 minutes)',
+     hx: [
+       'Mild asthma; no allergies',
+       'Stored in milk after 10 minutes dry'
+     ],
+     findings: [
+       'Tooth 8 avulsed, closed apex, replanted',
+       'Alveolar segment mobile, fracture on radiograph'
+     ]
+   },
+   stem: 'Under IADT 2020 guidance, which stabilization protocol fits tooth 8?',
+   choices: [
+     'Passive 0.016-inch wire splint for 2 weeks',
+     'Passive 0.016-inch wire splint for 4 weeks',
+     'More rigid splint for about 2 weeks',
+     'More rigid splint for about 4 weeks'
+   ],
+   answer: 3,
+   fixed: true,
+   ex: 'When an avulsed tooth is accompanied by an alveolar or jawbone fracture, IADT 2020 recommends a more rigid splint left for about 4 weeks. A passive flexible wire up to 0.016 inch (0.4 mm) for 2 weeks applies to an isolated avulsion without bone fracture. Leaving that flexible wire on for 4 weeks borrows the fracture duration without supplying the needed rigidity.',
+   why: [
+     'A passive flexible wire up to 0.016 inch (0.4 mm) for 2 weeks fits an isolated avulsion lacking bone fracture.',
+     'Four weeks matches fracture healing, but a flexible 0.016-inch wire does not supply the added rigidity indicated here.',
+     'Increased rigidity addresses the bone fracture, yet 2 weeks falls short of the recommended 4-week stabilization.',
+     'Correct. An associated alveolar bone fracture warrants a more rigid splint maintained for roughly 4 weeks.'
+   ],
+   cue: 'Isolated avulsion: flexible wire, 2 weeks. Add bone fracture: more rigid, 4 weeks.',
+   refs: [
+     'EN-120'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC17',
+   fk: 'FK4',
+   cog: 2,
+   diff: 2,
+   concept: 'splint-injury',
+   sec: 'peds-trauma',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0167',
+   lec: 'peds',
+   type: 'mcq',
+   fmt: 'least',
+   pbox: {
+     patient: 'Male, 10 years old',
+     cc: '“My tooth feels fine since the fall.” (4 weeks)',
+     hx: [
+       'Lateral luxation of tooth 8 treated previously',
+       'No medications or allergies'
+     ],
+     findings: [
+       'Scheduled trauma follow-up examination',
+       'Soft tissues healed'
+     ]
+   },
+   stem: 'During follow-up evaluation under current trauma guidance, which finding is LEAST conclusive for diagnosing pulp necrosis in tooth 8?',
+   choices: [
+     'Negative cold sensibility test result',
+     'Localized sinus tract over the root',
+     'Widened ligament space and apical radiolucency',
+     'Crown discoloration with percussion tenderness'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Temporary loss of sensibility response occurs frequently after trauma, particularly luxation injuries, so a negative cold test is not conclusive for pulp necrosis. Clinical and radiographic signs such as a sinus tract, discoloration, tenderness, widened ligament space, and apical radiolucency guide diagnosis, commonly requiring two or more signs. Crown discoloration with percussion tenderness is tempting to discount, yet both are recognized indicators of necrosis.',
+   why: [
+     'Correct. Trauma can transiently suppress nerve response, so lacking cold sensibility does not conclusively prove necrosis.',
+     'A localized sinus tract over the root is a classic clinical sign of post-trauma pulp necrosis.',
+     'Radiographic widening of the periodontal ligament space and an apical radiolucency directly point toward pulp necrosis.',
+     'Both crown discoloration and tenderness to percussion are recognized clinical signs recorded when diagnosing necrosis.'
+   ],
+   cue: 'Cold tests nerves that can go temporarily quiet after luxation.',
+   refs: [
+     'EN-82',
+     'EN-118'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC17',
+   fk: 'FK4',
+   cog: 2,
+   diff: 2,
+   concept: 'pulp-after-trauma',
+   sec: 'peds-trauma',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0168',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 6 years old',
+     cc: 'Mother says, “His back tooth hurts when chewing.” (2 weeks)',
+     hx: [
+       'Healthy, no medications or allergies',
+       'First dental visit; no car, clinic 40 miles away',
+       'Asks about ride assistance'
+     ],
+     findings: [
+       'Six cavitated primary molars, no swelling',
+       'Mother surprised lesions need urgent care',
+       'No bruises or conflicting injury stories'
+     ]
+   },
+   stem: "Under AAPD guidance, which factor distinguishes this caregiver's situation from willful dental neglect?",
+   choices: [
+     'Absence of facial swelling or drainage',
+     'Lack of prior alert and care access',
+     'Involvement of primary over permanent teeth',
+     "Mother's promise to brush more often"
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'AAPD defines dental neglect as willful failure, despite adequate access, to pursue treatment needed for function and freedom from pain and infection. Caregivers must first be alerted to the condition, required care, and how to access it, and barriers like transportation or lack of awareness must be separated from willful refusal. Absence of swelling is tempting, but chewing pain already signals compromised oral health.',
+   why: [
+     'Swelling or drainage is not required; untreated decay causing chewing pain already impairs freedom from pain and function.',
+     'Correct. Without adequate access and prior provider notification of needed care and resources, willful failure is not established.',
+     'AAPD guidance covers essential oral health regardless of dentition, not exclusively permanent teeth.',
+     'Brushing promises do not determine neglect; the distinction hinges on prior awareness, adequate access, and willful inaction.'
+   ],
+   cue: 'Neglect requires three things: informed parent, adequate access, willful inaction.',
+   refs: [
+     'ABU-7',
+     'ABU-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC24',
+   fk: 'FK9',
+   cog: 3,
+   diff: 2,
+   concept: 'report-threshold',
+   sec: 'peds-protection',
+   phase: 'prof',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0169',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 4 years old',
+     cc: 'Father says, “He hit the tub yesterday.” (1 day)',
+     hx: [
+       'Healthy, no medications',
+       'Legal father; child in his sole care',
+       'Conflicting injury explanations'
+     ],
+     findings: [
+       'Facial bruises in different healing stages',
+       'Fresh lip laceration'
+     ]
+   },
+   stem: 'The dentist plans an abuse report to child protective services. The father demands the notes and report. Under the HIPAA Privacy Rule, what may the practice do?',
+   choices: [
+     'Elect not to treat the father as personal representative',
+     'Release all records because parental authority is absolute',
+     "Obtain the father's authorization before contacting state intake",
+     'Hold the report until the mother verifies the history'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: "Although a parent with legal authority normally acts as an unemancipated minor's personal representative, the HIPAA Privacy Rule permits declining that status when the practice reasonably believes the person may have abused or neglected the child and treating them as representative is not in the child's best interest. Obtaining parental authorization before contacting state intake is a frequent misconception, yet HIPAA explicitly allows child abuse reports to authorized government agencies without authorization.",
+   why: [
+     "Correct. HIPAA allows declining personal-representative status when abuse by that person is reasonably believed and access risks the child's best interest.",
+     'Parental personal-representative authority is not absolute; HIPAA includes a specific abuse, neglect, and best-interest exception.',
+     'HIPAA permits covered entities to disclose suspected child abuse to legally authorized government authorities without parental authorization.',
+     "Mandatory reporting statutes and HIPAA do not require another parent's verification before submitting a suspected abuse report."
+   ],
+   cue: 'HIPAA lets you decline representative status when the caregiver may be the abuser.',
+   refs: [
+     'HPA-22',
+     'HPA-10',
+     'ABU-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC24',
+   fk: 'FK9',
+   cog: 3,
+   diff: 3,
+   concept: 'permitted-disclosure',
+   sec: 'peds-protection',
+   phase: 'prof',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0170',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 14 years old',
+     cc: '“My back tooth hurts with sweets.” (2 weeks)',
+     hx: [
+       'Healthy, no medications or allergies',
+       'Unemancipated; lives with mother; brought by grandmother',
+       'No written proxy on file'
+     ],
+     findings: [
+       'Deep occlusal caries on tooth 19',
+       'Vital pulp; elective restoration planned'
+     ]
+   },
+   stem: 'The mother cannot attend today but can speak now. Under AAPD guidance, which step properly obtains authorization to proceed?',
+   choices: [
+     'Have the grandmother sign the office consent form',
+     "Proceed on the adolescent's signed assent alone",
+     'Obtain full phone consent, documented with a witness',
+     'Save a brief text message approving the filling'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: "A grandparent accompanying a child may lack legal consent authority, and no written proxy is on file. AAPD recognizes telephone consent from a parent when every element of informed consent is covered, charted, and ideally confirmed by a witness. Accepting the adolescent's assent alone is tempting because she is 14, yet assent is ethical agreement and cannot legally replace parental consent.",
+   why: [
+     'Without a proxy, power of attorney, or court order, a grandparent may lack legal authority to authorize elective care.',
+     'Assent from an adolescent should be sought when possible, but it does not legally substitute for parental permission.',
+     'Correct. A parent telephone conversation delivering full informed-consent disclosure, charted and ideally witnessed, is an accepted option.',
+     'A brief approving text omits the complete disclosure of diagnosis, risks, benefits, and alternatives including no treatment.'
+   ],
+   cue: 'No proxy on file? Phone the parent, cover every element, chart it, witness it.',
+   refs: [
+     'ICR-18',
+     'ICR-19',
+     'ICR-17',
+     'ICR-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC14',
+   fk: 'FK9',
+   cog: 2,
+   diff: 2,
+   concept: 'proxy-permission',
+   sec: 'peds-adolescents',
+   phase: 'clear',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0171',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 14 years old',
+     cc: '"My back tooth has been catching food." (3 weeks)',
+     hx: [
+       'Mild intermittent asthma; no medications',
+       'Parents divorced; mother has sole legal custody',
+       'No self-consent exception applies in this state'
+     ],
+     findings: [
+       'Cavitated occlusal caries on tooth 19',
+       'Teen understands the restoration and gives assent',
+       'Brought by noncustodial father without written proxy',
+       'Mother is reachable by phone'
+     ]
+   },
+   stem: 'Under AAPD guidance, what is the best next step before nonemergency restoration?',
+   choices: [
+     "Accept the noncustodial father's written consent",
+     "Rely on the adolescent's signed assent alone",
+     'Obtain witnessed phone consent from her mother',
+     'Rule out phone consent under AAPD policy'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: "A divorce custody order can restrict which parent holds legal authority to consent, so a noncustodial father who accompanies the child may lack authority. Under AAPD guidance, telephone consent from the custodial mother is acceptable when all informed consent elements are presented, charted, and ideally confirmed by a witness. Relying on the adolescent's assent alone fails because assent is an ethical goal rather than a legal substitute for parental consent.",
+   why: [
+     'Incorrect belief that either biological parent can always consent. Divorce court orders may restrict authority, so a noncustodial parent may lack legal standing.',
+     "Confuses assent with informed consent. Because no self-consent exception applies, the teen's agreement cannot replace permission from a legally authorized parent.",
+     'Correct. AAPD recognizes telephone authorization from the parent with legal custody when consent elements are reviewed, documented, and ideally witnessed.',
+     'Assumes verbal authorization is always barred. AAPD specifically permits telephone consent from a parent as an alternative when the authorized adult is absent.'
+   ],
+   cue: 'Custody orders decide who consents; witnessed phone consent bridges an absent custodial parent.',
+   refs: [
+     'ICR-17',
+     'ICR-18',
+     'ICR-19',
+     'ICR-20'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC14',
+   fk: 'FK9',
+   cog: 3,
+   diff: 2,
+   concept: 'assent-and-authority',
+   sec: 'peds-adolescents',
+   phase: 'prof',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0172',
+   lec: 'peds',
+   type: 'mcq',
+   fmt: 'except',
+   pbox: {
+     patient: 'Female, 16 years old',
+     cc: '"I want a checkup before soccer tryouts." (1 week)',
+     hx: [
+       'Seasonal rhinitis; no medications',
+       'Brushes once nightly with fluoride toothpaste',
+       'Smokes cigarettes on weekends and feels conflicted about quitting'
+     ],
+     findings: [
+       'Vital signs normal',
+       'Generalized plaque along mandibular incisors',
+       'Two noncavitated molar occlusal lesions'
+     ]
+   },
+   stem: 'The dentist plans motivational interviewing for smoking cessation and brushing. Each of the following reflects this approach EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Assign a quit date before she agrees',
+     'Respect her freedom to decide about quitting',
+     'Build her confidence to manage a change',
+     'Help explore her mixed feelings about smoking'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: "Motivational interviewing is a collaborative guiding approach that elicits a patient's own reasons for change and helps resolve ambivalence. Assigning a quit date before she has decided to stop imposes the clinician's plan rather than supporting autonomy and collaboration. Respecting her decision, reinforcing confidence, and exploring mixed feelings all align with the method.",
+   why: [
+     'Correct. Setting a quit date before the teen commits is directive and bypasses collaborative guiding and her own reasons for changing.',
+     'This fits motivational interviewing. Supporting patient autonomy is a core feature of the approach.',
+     'This fits motivational interviewing. The method aims to support self-efficacy alongside autonomy during counseling.',
+     'This fits motivational interviewing. Exploring and resolving ambivalence helps hesitant patients strengthen internal motivation.'
+   ],
+   cue: "Motivational interviewing guides the teen's own reasons rather than prescribing a deadline.",
+   refs: [
+     'BEH-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC14',
+   fk: 'FK9',
+   cog: 2,
+   diff: 2,
+   concept: 'teen-motivation',
+   sec: 'peds-adolescents',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0173',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 7 years old',
+     cc: 'Mother reports, "She gets nervous before cleanings." (6 months)',
+     hx: [
+       'Allergic to penicillin',
+       'Wears a removable orthodontic retainer'
+     ],
+     findings: [
+       'Restless when seated',
+       'Stayed wide open during the mirror exam on tooth 19',
+       'Dentist hears student say, "You are such a good patient."'
+     ]
+   },
+   stem: 'Under AAPD guidance, which adjustment best replaces this generic remark with descriptive praise?',
+   choices: [
+     'Divert her attention by asking about games',
+     'Thank her for keeping her mouth open',
+     'Adopt a firmer tone to direct focus',
+     'Demonstrate the mirror before repeating the check'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'AAPD descriptive praise reinforces a specific cooperative behavior rather than offering broad approval. Praising her for keeping her mouth open identifies the exact action to repeat. Asking about games uses distraction instead, which shifts attention away from unpleasant stimuli rather than reinforcing the completed behavior.',
+   why: [
+     'Confuses descriptive praise with distraction. Discussing games diverts attention to lower perceived unpleasantness without naming her cooperative action.',
+     'Correct. Calling out that she kept her mouth open highlights a specific cooperative behavior.',
+     'Confuses praise with voice control. Deliberately altering volume, tone, or pace directs behavior rather than reinforcing cooperation.',
+     'Confuses praise with tell-show-do. Demonstrating the mirror prepares expectations before an exam rather than praising behavior already shown.'
+   ],
+   cue: 'Descriptive praise names the exact cooperative behavior; distraction shifts attention away.',
+   refs: [
+     'BEH-15',
+     'BEH-13',
+     'COM-21'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC14',
+   fk: 'FK9',
+   cog: 2,
+   diff: 1,
+   concept: 'specific-praise',
+   sec: 'peds-behavior',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0174',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 9 years old',
+     cc: '"My bottom tooth hurts with cold juice." (1 week)',
+     hx: [
+       'Wears a mouthguard for soccer',
+       'No known allergies'
+     ],
+     findings: [
+       'Deep occlusal caries on tooth 30',
+       'Mother looks anxious during discussion',
+       'Dentist asked her concerns and briefly explained the filling simply'
+     ]
+   },
+   stem: 'Using AAPD ask-tell-ask and AHRQ teach-back principles, what should the dentist say next?',
+   choices: [
+     '"Does that filling plan make sense to you now?"',
+     '"Let me explain the steps and risks once more."',
+     `"In your words, what's next and any worries?"`,
+     '"Can you repeat every technical term I just used?"'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'After sharing small amounts of simple information, the final ask in AAPD ask-tell-ask checks understanding, emotional reactions, and remaining concerns. AHRQ teach-back verifies comprehension by inviting the parent to state the plan in their own words without shaming them. Asking whether it makes sense often draws a polite yes even when confusion remains.',
+   why: [
+     'Mistakes a closed yes-or-no check for teach-back. AHRQ notes that patients often answer yes whether or not they understand.',
+     'Falls into Tell-Tell-Tell (doctor babble). Adding more explanation skips assessing how well the mother understood and how she feels.',
+     'Correct. It invites her own-words summary of the plan (teach-back) while checking emotional reactions and remaining worries.',
+     "Treats comprehension like a memory quiz. Teach-back checks the clinician's clarity in a non-shaming way, not recall of jargon."
+   ],
+   cue: 'Own-words summary plus feelings beats yes-or-no checks and doctor babble.',
+   refs: [
+     'COM-19',
+     'COM-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC14',
+   fk: 'FK9',
+   cog: 3,
+   diff: 2,
+   concept: 'ask-tell-ask',
+   sec: 'peds-behavior',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0175',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 6 years old',
+     cc: 'Mother reports, "He needs a school checkup." (2 weeks)',
+     hx: [
+       'Turned 6 years old today',
+       'Drinks fluoridated tap water',
+       'No known allergies'
+     ],
+     findings: [
+       'All 20 primary teeth present',
+       'No erupted permanent teeth',
+       'No cavitated lesions'
+     ]
+   },
+   stem: 'Which pair of ADA and AAPD caries risk assessment forms applies at this visit?',
+   choices: [
+     'ADA 0 to 6; AAPD 0 to 5',
+     'ADA 0 to 6; AAPD 6 and older',
+     'ADA over 6; AAPD 0 to 5',
+     'ADA over 6; AAPD 6 and older'
+   ],
+   answer: 1,
+   fixed: true,
+   ex: "Both organizations assign forms by chronological age rather than permanent tooth eruption, but their cutoffs differ at age 6. On a child's sixth birthday, the ADA keeps him on its 0 to 6 form because the older form begins over age 6. The AAPD advances him to its 6 and older form because its younger form stops at age 5.",
+   why: [
+     'Applies the ADA upper bound correctly but leaves him on the AAPD 0 to 5 form, which ends before the sixth birthday.',
+     'Correct. Exact age 6 falls within ADA 0 to 6 and already qualifies for AAPD 6 and older regardless of eruption status.',
+     'Reverses both cutoffs at once, treating age 6 as over 6 for the ADA while missing the AAPD shift at age 6.',
+     'Applies the AAPD threshold correctly but mistakenly moves him to the ADA over 6 form on his sixth birthday.'
+   ],
+   cue: 'At exact age 6: ADA stays younger (0 to 6); AAPD moves older (6+).',
+   refs: [
+     'CAR-10',
+     'CAR-11'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC21',
+   fk: 'FK4',
+   cog: 2,
+   diff: 2,
+   concept: 'risk-form-age',
+   sec: 'peds-prevention',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0176',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 5 years old',
+     cc: 'Father reports, "We want to prevent new cavities." (1 month)',
+     hx: [
+       'Turns 6 in 5 months',
+       'Can rinse and spit reliably',
+       'Brushes twice daily with fluoride toothpaste'
+     ],
+     findings: [
+       'Two new cavitated primary molar lesions',
+       'Elevated caries risk',
+       'No known allergies'
+     ]
+   },
+   stem: 'Which professional topical fluoride product and minimum frequency does the ADA recommend today?',
+   choices: [
+     '1.23% acidulated phosphate fluoride gel, once yearly',
+     '1.23% acidulated phosphate fluoride gel, at least twice yearly',
+     '2.26% fluoride varnish, once yearly',
+     '2.26% fluoride varnish, at least twice yearly'
+   ],
+   answer: 3,
+   fixed: true,
+   ex: 'Despite his ability to spit and upcoming birthday, this child is still younger than 6 years. For elevated-risk children under 6, the ADA recommends only 2.26% fluoride varnish (22,600 ppm fluoride), reserving 1.23% acidulated phosphate fluoride gel for patients 6 or older. Varnish requires at least 2 applications per year to sustain benefit, making once yearly insufficient.',
+   why: [
+     'Mistakenly applies gel under age 6 based on spitting skill and omits the minimum twice-yearly varnish frequency.',
+     'Matches a common semiannual habit but picks 1.23% APF gel, which the ADA limits to patients aged 6 or older.',
+     'Selects the right product for age 5 but provides only one annual visit, below the minimum needed for sustained benefit.',
+     'Correct. The ADA advises only 2.26% fluoride varnish below age 6, reapplied at least twice yearly for sustained benefit.'
+   ],
+   cue: 'Under 6: varnish only (2.26% F), at least twice a year.',
+   refs: [
+     'FLU-19',
+     'NRT-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC21',
+   fk: 'FK4',
+   cog: 3,
+   diff: 2,
+   concept: 'office-fluoride',
+   sec: 'peds-prevention',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0177',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 8 years old',
+     cc: 'Mother reports, "She chipped a front tooth at recess." (2 hours)',
+     hx: [
+       'No loss of consciousness',
+       'No medications',
+       'No known allergies'
+     ],
+     findings: [
+       'Tooth 8 has a crown fracture exposing vital pulp',
+       'Periapical radiograph shows an immature root with open apex',
+       'Plan is conservative therapy without excising any coronal pulp'
+     ]
+   },
+   stem: 'Under AAE definitions, which vital pulp therapy and primary aim match this plan?',
+   choices: [
+     'Direct pulp cap; promote reparative dentin',
+     'Indirect pulp cap; cover retained carious dentin',
+     'Partial pulpotomy; preserve remaining coronal pulp',
+     'Pulpotomy; preserve remaining radicular pulp'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Placing dental material directly onto a traumatic vital pulp exposure without removing pulp tissue defines a direct pulp cap in the AAE glossary. Its goal is to seal the wound, support reparative dentin formation, and maintain vitality so the immature root can continue developing. Partial pulpotomy also treats traumatic exposures in immature teeth, but it removes a small amount of coronal pulp rather than leaving all coronal tissue intact.',
+   why: [
+     'Correct. A direct pulp cap contacts a mechanical or traumatic vital pulp exposure to promote reparative dentin and preserve vitality.',
+     'Confuses trauma with deep caries management. An indirect pulp cap covers retained carious dentin without exposing the pulp.',
+     'Misses that no tissue will be excised. A partial pulpotomy removes a small portion of vital coronal pulp before dressing.',
+     'Describes removal of the coronal pulp. A pulpotomy sacrifices coronal tissue to preserve the radicular pulp alone.'
+   ],
+   cue: 'No pulp removed on a traumatic exposure = direct cap for reparative dentin.',
+   refs: [
+     'EN-52',
+     'EN-53',
+     'EN-54',
+     'EN-55',
+     'EN-85'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC21',
+   fk: 'FK4',
+   cog: 2,
+   diff: 2,
+   concept: 'cap-location',
+   sec: 'peds-pulp',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0178',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 6 years old',
+     cc: 'Father reports, "Her back tooth hurts at night." (4 days)',
+     hx: [
+       'Mild eczema; no medications',
+       'Signed consent for pulp therapy on tooth L plus "any needed treatment"'
+     ],
+     findings: [
+       'Tooth L is nonrestorable',
+       'No facial swelling or fever',
+       'Father declines newly proposed extraction after hearing options'
+     ]
+   },
+   stem: 'Under AAPD guidance, which action is most appropriate regarding consent and refusal?',
+   choices: [
+     'Proceed with extraction using the broad form clause',
+     'Record refusal without discussing risks of no care',
+     'Treat signed refusal as ending standard-of-care duties',
+     'Explain risks of declining and document his refusal'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Switching from pulp therapy to extraction changes the agreed procedure and requires updated consent, which a blanket "any needed treatment" clause cannot supply because courts view overly broad statements as invalid. When a parent declines the new recommendation, the dentist must explain the consequences of forgoing treatment and document the informed refusal, ideally on a signed form. A signed refusal never releases the dentist from maintaining the standard of care.',
+   why: [
+     'Overrelies on blanket consent wording. Consent covers only discussed procedures, and courts reject overly broad authorizations.',
+     'Omits a required disclosure element. Informed refusal requires explaining the consequences of declining the recommended care.',
+     'Misstates the legal protection of refusal forms. Signing a refusal form leaves the clinician bound by the standard of care.',
+     'Correct. Explaining consequences of no care and documenting the refusal (ideally signed) satisfies AAPD informed refusal guidance.'
+   ],
+   cue: 'Blanket clauses fail; changed plans need new consent, and refusals need consequences documented.',
+   refs: [
+     'ICR-6',
+     'ICR-9',
+     'ICR-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC14',
+   fk: 'FK4',
+   cog: 3,
+   diff: 2,
+   concept: 'changed-treatment',
+   sec: 'peds-pulp',
+   phase: 'prof',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0179',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 3 years old',
+     cc: 'Mother reports, "We returned for her cavity check." (6 weeks)',
+     hx: [
+       '38% silver diamine fluoride applied 6 weeks ago',
+       'No known allergies'
+     ],
+     findings: [
+       'Tooth A: black, hard, asymptomatic',
+       'Tooth J: soft, asymptomatic, no pulp exposure',
+       'Teeth E and F: noncavitated white spots'
+     ]
+   },
+   stem: 'Under AAPD chairside guidance, what is the best next step?',
+   choices: [
+     'Count tooth A as failed due to black staining',
+     'Reapply SDF on J; place 5% sodium fluoride varnish',
+     'Excavate all decay on tooth J before reapplying SDF',
+     'Wait a full year before reevaluating soft tooth J'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: "At this 6-week review inside the 2-week to 4-month window, tooth A's black, hard surface signals lesion arrest, whereas soft tooth J does not appear arrested. Reapplying SDF may be indicated for lesions that have not arrested, and 5% NaF varnish as often as four times per year is advised to prevent new cavities and arrest untreated noncavitated enamel lesions. Excavating soft dentin before SDF is unnecessary unless done for esthetics.",
+   why: [
+     'Misreads the expected side effect as progression. Permanent black, hard dentin is the typical sign of an arrested SDF-treated lesion.',
+     'Correct. Soft tooth J may warrant SDF reapplication, while 5% sodium fluoride varnish helps address new and noncavitated white-spot lesions.',
+     'Adds an unnecessary invasive step. AAPD notes carious dentin excavation before SDF is not necessary (only optional for esthetics).',
+     'Delays managing an active lesion. Single applications arrest 47% to 90% of lesions, so a soft lesion warrants consideration of reapplication.'
+   ],
+   cue: 'Black and hard = arrested; soft = consider reapplying SDF, plus 5% NaF varnish for white spots.',
+   refs: [
+     'NRT-11',
+     'NRT-13'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC21',
+   fk: 'FK4',
+   cog: 3,
+   diff: 2,
+   concept: 'silver-review',
+   sec: 'peds-restoration',
+   phase: 'fu',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0180',
+   lec: 'peds',
+   type: 'mcq',
+   fmt: 'not',
+   pbox: {
+     patient: 'Female, 4 years old',
+     cc: 'Mother reports, "There is a dark spot on her molar." (3 weeks)',
+     hx: [
+       'Mild asthma, well controlled',
+       'No known allergies'
+     ],
+     findings: [
+       'Tooth A has an advanced cavitated vital lesion',
+       'No spontaneous pain or swelling',
+       'Hall crown planned'
+     ]
+   },
+   stem: 'Under ADA 2023 guidance and Hall technique evidence, which statement does NOT apply?',
+   choices: [
+     'Local anesthesia is avoided when placing the crown',
+     'Biofilm activity is managed by sealing the lesion',
+     'Stepwise removal is chosen before crown sealing',
+     'Limited data suggest less risk of major failure'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'For advanced lesions in vital primary teeth, ADA 2023 recommends choosing selective excavation or covering the cavity beneath a preformed metal crown ahead of complete or two-step excavation. The Hall technique cements a preformed metal crown without local anesthesia, caries removal, or tooth preparation to control biofilm activity. Limited data suggest lower discomfort, pain, and major failure requiring pulp therapy or extraction compared with conventional fillings.',
+   why: [
+     'This accurately describes the Hall technique, which cements the preformed metal crown without local anesthesia or tooth preparation.',
+     'This accurately explains the mechanism: sealing the lesion controls caries by managing biofilm activity.',
+     'Correct. ADA 2023 prioritizes crown sealing or selective removal over stepwise (two-step) or non-selective removal for advanced primary lesions.',
+     'This accurately reflects limited umbrella-review data showing reduced major failure (pulp treatment or extraction) versus conventional restorations.'
+   ],
+   cue: 'Advanced primary lesions: seal or selectively remove before reaching for stepwise or complete removal.',
+   refs: [
+     'RST-2',
+     'RST-4',
+     'RST-11'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC21',
+   fk: 'FK4',
+   cog: 2,
+   diff: 2,
+   concept: 'hall-procedure',
+   sec: 'peds-restoration',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0181',
+   lec: 'peds',
+   type: 'mcq',
+   fmt: 'except',
+   pbox: {
+     patient: 'Male, 8 years old',
+     cc: 'Father reports, "Cold water bothers his lower right back tooth." (1 week)',
+     hx: [
+       'Brushes twice daily with fluoride toothpaste',
+       'No systemic conditions or allergies'
+     ],
+     findings: [
+       'Tooth T has a cavitated occlusal pit-and-fissure lesion',
+       'Marginal ridges are intact; pulp is vital; isolation is adequate'
+     ]
+   },
+   stem: "Under the 2023 ADA guideline, each of the following direct restorative materials is prioritized for tooth T's lesion EXCEPT one. Which is the EXCEPTION?",
+   choices: [
+     'Conventional glass ionomer',
+     'Resin-modified glass ionomer',
+     'Compomer',
+     'Hybrid resin composite'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Intact marginal ridges limit this cavity to a posterior Class I lesion on a vital primary molar. For primary Class I restorations, the 2023 ADA guideline prioritizes conventional glass ionomer, resin-modified glass ionomer, resin composites, and preformed crowns over compomer and dental amalgam. Unlike Class II restorations, where conventional glass ionomer drops in priority, it remains a preferred option for Class I cavities.',
+   why: [
+     'Conventional glass ionomer ranks lower for primary Class II restorations, but it stays in the prioritized tier for Class I lesions.',
+     'Resin-modified glass ionomer is prioritized for vital primary posterior Class I restorations under the 2023 ADA guideline.',
+     'Correct. The 2023 ADA guideline ranks compomer, along with dental amalgam, below the prioritized materials for vital primary Class I lesions.',
+     'Hybrid resin composite belongs to the resin composite group prioritized for vital primary posterior Class I lesions.'
+   ],
+   cue: 'Class I keeps conventional glass ionomer in the top tier; compomer and amalgam sit lower.',
+   refs: [
+     'RST-6',
+     'PRP-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC21',
+   fk: 'FK4',
+   cog: 2,
+   diff: 2,
+   concept: 'primary-materials',
+   sec: 'peds-restoration',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0182',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 5 years old',
+     cc: 'Mother reports, "She cries whenever she hears the drill." (6 months)',
+     hx: [
+       'High caries risk',
+       'Definitive restorative care postponed for several months'
+     ],
+     findings: [
+       'Single-surface occlusal cavities on teeth A, I, L, and T; vital pulps; tolerates hand instruments'
+     ]
+   },
+   stem: 'AAPD compares interim therapeutic restorations with atraumatic restorative treatment (ART). Per the 2017 Cochrane review, how does primary-tooth ART compare with conventional high-viscosity glass ionomer placement?',
+   choices: [
+     'May lower restoration failure and raise procedural pain',
+     'May lower restoration failure and lower procedural pain',
+     'May raise restoration failure and raise procedural pain',
+     'May raise restoration failure and lower procedural pain'
+   ],
+   answer: 3,
+   fixed: true,
+   ex: 'Interim therapeutic restorations and ART both rely on hand excavation and fluoride-releasing high-viscosity glass ionomer, although their therapeutic goals differ. The 2017 Cochrane review reported low-quality evidence that ART in primary teeth carries higher failure odds over 12 to 24 months (OR 1.60) than conventional placement of the same material, yet it may lessen pain during treatment. Counseling should note both potentially higher failure odds and improved comfort during hand-instrument care.',
+   why: [
+     'This reverses both low-quality Cochrane findings: ART carried higher failure odds and possibly less procedural pain.',
+     'Hand excavation improves comfort during treatment, but primary-tooth failure odds were higher (OR 1.60), not lower.',
+     'Primary-tooth failure odds were higher with ART, yet comfort favors hand instruments rather than increasing procedural pain.',
+     'Correct. Low-quality Cochrane evidence found higher failure risk (OR 1.60 over 12 to 24 months) and possibly reduced procedural pain.'
+   ],
+   cue: 'Hand-instrument glass ionomer trades higher failure odds for potentially less procedural pain.',
+   refs: [
+     'RST-12',
+     'GIC-12'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC21',
+   fk: 'FK4',
+   cog: 2,
+   diff: 3,
+   concept: 'interim-restoration',
+   sec: 'peds-restoration',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0183',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 11 years old',
+     cc: 'Mother reports, "New teeth are coming in at the very back." (2 months)',
+     hx: [
+       'Brushes twice daily with fluoride toothpaste',
+       'Sealants placed on first permanent molars'
+     ],
+     findings: [
+       'No primary teeth remain in either arch',
+       'Teeth 2, 15, 18, and 31 are erupting; third molars are unerupted'
+     ]
+   },
+   stem: 'Under AAPD developmental stages, which dentition stage should be recorded?',
+   choices: [
+     'Predentate stage',
+     'Primary dentition',
+     'Mixed dentition',
+     'Adolescent dentition'
+   ],
+   answer: 3,
+   fixed: true,
+   ex: 'Age 11 sits where approximate mixed and adolescent ranges overlap, so staging relies on the teeth actually present. Mixed dentition requires teeth from both generations, whereas here no primary teeth remain. Because all permanent teeth except the third molars are erupted or erupting, the adolescent stage fits best.',
+   why: [
+     'The predentate stage applies before the first primary tooth appears.',
+     'Primary dentition contains only primary teeth, none of which remain here.',
+     'Age 11 overlaps the approximate mixed range (6 to 11 years), but mixed dentition requires primary and permanent teeth together.',
+     'Correct. Beginning around ages 11 to 12, permanent teeth through the second molars are erupting or present without primary teeth.'
+   ],
+   cue: 'Ages overlap around 11; let the remaining primary teeth decide the stage.',
+   refs: [
+     'DEV-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC34',
+   fk: 'FK4',
+   cog: 2,
+   diff: 2,
+   concept: 'dentition-stage',
+   sec: 'peds-space',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0184',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 5 years old',
+     cc: `Mother reports, "I've wondered how his adult back teeth will fit." (2 weeks)`,
+     hx: [
+       'Healthy; no prior restorations',
+       'Uses a pea-sized amount of fluoride toothpaste'
+     ],
+     findings: [
+       'All 20 primary teeth are present without caries',
+       'Distal surfaces of teeth A and T align vertically; teeth J and K also align vertically'
+     ]
+   },
+   stem: 'Based on longitudinal evidence for this bilateral molar relationship, how should the dentist counsel the mother regarding the permanent first molars?',
+   choices: [
+     'Will reliably develop into a Class I relationship',
+     'May develop into a Class I or Class II relationship',
+     'Will reliably develop into a Class II relationship',
+     'May develop into a Class II or Class III relationship'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Vertical alignment of the distal surfaces of the upper and lower second primary molars indicates bilateral flush terminal planes. Treating a flush plane as a guarantee of Class I occlusion overstates what primary occlusion predicts. Longitudinal data show that a flush terminal plane can lead to either Class I or half-cusp Class II permanent first molars.',
+   why: [
+     'Longitudinal evidence shows a flush terminal plane does not guarantee a single Class I outcome.',
+     'Correct. Children with a flush terminal plane evolved into either Class I or half-cusp Class II permanent first molars.',
+     'A half-cusp Class II outcome occurred in some children, yet a flush plane does not reliably predict Class II alone.',
+     'The longitudinal cohort linked flush terminal planes to Class I and half-cusp Class II relationships, not Class III.'
+   ],
+   cue: 'Flush today leaves Class I and half-cusp Class II both open later.',
+   refs: [
+     'DEV-3',
+     'DEV-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC34',
+   fk: 'FK4',
+   cog: 3,
+   diff: 2,
+   concept: 'terminal-plane',
+   sec: 'peds-space',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0185',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 6 years old',
+     cc: 'Father reports, "She gags badly whenever sensors go inside her mouth." (6 months)',
+     hx: [
+       'Medical and dental history completed',
+       'No dental pain or swelling'
+     ],
+     findings: [
+       'Tooth 30 is erupted; only distal cusps of tooth 19 show behind intact tooth K',
+       'Lower permanent incisors are erupting alongside primary teeth'
+     ]
+   },
+   stem: 'Because posterior intraoral sensors cannot be tolerated, which step is best supported for diagnosing suspected ectopic eruption of tooth 19?',
+   choices: [
+     'Obtain a panoramic radiograph at this visit',
+     'Wait until intraoral bitewing sensors are tolerated',
+     'Wait until the adolescent dentition stage begins',
+     'Rely on visual inspection of tooth 19 alone'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Erupted permanent incisors alongside primary teeth place this child in early mixed dentition, and the partially visible distal cusps behind tooth K raise concern for mesioangular impaction of tooth 19. Ectopic eruption of permanent first molars can be diagnosed from either bitewing or panoramic radiographs during early mixed dentition. Waiting for bitewing tolerance is unnecessary because a completed history and exam justify a panoramic radiograph now.',
+   why: [
+     'Correct. After history and clinical exam, a panoramic radiograph is an accepted option alongside bitewings in early mixed dentition.',
+     'Delaying for intraoral bitewings is unnecessary because panoramic imaging also diagnoses ectopic eruption of permanent first molars.',
+     'Ectopic eruption is diagnosed during early mixed dentition; waiting for adolescence delays recognition.',
+     "Visual inspection sees only the exposed distal cusps and cannot confirm impaction under tooth K's distal contour."
+   ],
+   cue: 'Early mixed dentition ectopic molars: bitewing or panoramic both diagnose.',
+   refs: [
+     'OSC-6',
+     'CDX-3',
+     'DEV-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC34',
+   fk: 'FK4',
+   cog: 3,
+   diff: 2,
+   concept: 'ectopic-molar',
+   sec: 'peds-space',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0186',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 6 years old',
+     cc: 'Mother reports, "We are here for his regular spacer checkup." (6 months)',
+     hx: [
+       'Crown and loop placed six months ago after early loss of tooth L',
+       'No discomfort or loose fit reported'
+     ],
+     findings: [
+       'Appliance cemented on tooth K with loop contacting tooth M',
+       'Mild plaque along the margin; tooth 21 is unerupted'
+     ]
+   },
+   stem: 'How should the dentist classify this space maintainer and manage it at recall?',
+   choices: [
+     'Fixed unilateral; check retention, cement seal, and tooth 21',
+     'Fixed unilateral; remove today because six months elapsed',
+     'Fixed bilateral; check retention, cement seal, and tooth 21',
+     'Fixed bilateral; remove today because six months elapsed'
+   ],
+   answer: 0,
+   fixed: true,
+   ex: 'A crown and loop is cemented on one side of the arch, making it a fixed unilateral appliance rather than a fixed bilateral design like a lower lingual holding arch. Periodic recall checks integrity, retention, cement seal against leakage, and eruption of tooth 21, while mild plaque raises caries concern. The appliance should stay in service until tooth 21 erupts into its correct position, not be removed at six months.',
+   why: [
+     'Correct. A crown and loop is fixed unilateral, requires retention and cement-seal checks, and stays until tooth 21 erupts properly.',
+     'The classification is right, but space maintainers remain active until the permanent successor erupts rather than stopping at six months.',
+     'Monitoring fit, seal, and eruption is correct, yet a crown and loop serves one side rather than both sides of the arch.',
+     'This misclassifies a single-sided cemented appliance as bilateral and removes it prematurely before tooth 21 erupts.'
+   ],
+   cue: 'Cemented on one side stays under watch until the successor arrives.',
+   refs: [
+     'OSP-4',
+     'OSP-5',
+     'OSP-6',
+     'OSP-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC34',
+   fk: 'FK4',
+   cog: 2,
+   diff: 2,
+   concept: 'appliance-type',
+   sec: 'peds-space',
+   phase: 'fu',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0187',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 6 years old',
+     cc: 'Mother indicates, "Her front tooth hurts with cold drinks." (1 week)',
+     hx: [
+       'Office accepts Medicaid; mother prefers Spanish and has limited English',
+       'Accompanied by bilingual 15-year-old son who offers to translate'
+     ],
+     findings: [
+       'Cavitated lesion on tooth E; vitality testing planned',
+       'Mother asks whether language assistance carries a fee'
+     ]
+   },
+   stem: 'Under AAPD guidance and Section 1557 rules for this clinic, how should the dentist handle the informed consent discussion?',
+   choices: [
+     'Allow the bilingual 15-year-old son to interpret during consent',
+     'Provide a qualified interpreter and collect a scheduling fee',
+     'Offer a qualified interpreter at no cost and verify comprehension',
+     'Use a smartphone translation app before collecting the written signature'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Because this practice accepts Medicaid, it is a covered entity under Section 1557 and must offer free, accurate, timely language assistance from a qualified interpreter, even though the mother is not required to accept it. Charging a fee violates the free-of-charge requirement. Relying on a minor sibling or substituting a smartphone translation app fails to satisfy AAPD informed consent guidance and risks inaccurate comprehension.',
+   why: [
+     'A minor family member is not a qualified interpreter and compromises accuracy, privacy, and independent decision-making.',
+     'Using a qualified interpreter is right, but Section 1557 prohibits charging the family for required language assistance.',
+     'Correct. Section 1557 requires covered offices to offer a qualified interpreter free of charge, supporting comprehension for AAPD consent.',
+     'AAPD specifically advises that translation apps cannot substitute for professional interpreters during informed consent.'
+   ],
+   cue: 'Covered clinic: offer a qualified interpreter free—no minor, no app, no fee.',
+   refs: [
+     'ICR-23',
+     'COM-12'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC14',
+   fk: 'FK9',
+   cog: 3,
+   diff: 2,
+   concept: 'accessible-consent',
+   sec: 'peds-access',
+   phase: 'prof',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0188',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 7 years old',
+     cc: 'Mother reports, "He has cavities on both lower sides." (2 months)',
+     hx: [
+       'Mild intellectual disability; no drug allergies',
+       'No previous local anesthetic injections'
+     ],
+     findings: [
+       'Cavitated lesions on teeth K and T; no swelling',
+       'Cooperative behavior; 2% lidocaine selected'
+     ]
+   },
+   stem: 'Under AAPD guidance, which injection plan and counseling point best reduce self-inflicted soft-tissue injury?',
+   choices: [
+     'Unilateral blocks at separate visits; dentinal and osseous anesthesia lasts longer',
+     'Unilateral blocks at separate visits; soft-tissue anesthesia lasts longer',
+     'Bilateral blocks at one visit; dentinal and osseous anesthesia lasts longer',
+     'Bilateral blocks at one visit; soft-tissue anesthesia lasts longer'
+   ],
+   answer: 1,
+   fixed: true,
+   ex: 'Children and patients with intellectual disability face heightened risk of biting numb oral mucosa, especially when numbness affects both sides at once. AAPD notes that bilateral mandibular blocks may increase soft-tissue trauma compared with a unilateral mandibular block, so staging treatment helps limit risk. Caregivers must also know that soft-tissue numbness always outlasts dentinal or osseous anesthesia, so watching for biting must continue past the procedure.',
+   why: [
+     'Staging unilateral blocks lowers bilateral injury risk, but claiming dentinal and osseous numbness lasts longer reverses anesthetic physiology.',
+     'Correct. Staging unilateral mandibular blocks reduces trauma risk, and soft-tissue anesthesia always persists beyond dentinal or osseous anesthesia.',
+     'This combines the higher-risk bilateral block approach with an inverted statement about which tissue stays numb longer.',
+     'Counseling on prolonged soft-tissue numbness is right, yet bilateral mandibular blocks may raise self-inflicted biting risk.'
+   ],
+   cue: 'Avoid numbing both lower sides together; soft tissue stays numb longest.',
+   refs: [
+     'LA-73',
+     'LA-24'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC17',
+   fk: 'FK8',
+   cog: 3,
+   diff: 2,
+   concept: 'soft-tissue-risk',
+   sec: 'peds-anesthesia',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0189',
+   lec: 'peds',
+   type: 'mcq',
+   fmt: 'not',
+   pbox: {
+     patient: 'Female, 18 months old',
+     cc: 'Father asks, "Can I rub teething gel on her sore gums?" (3 days)',
+     hx: [
+       'Healthy; no medication allergies',
+       'First dental visit'
+     ],
+     findings: [
+       'Primary incisors erupting with mild localized gingival redness',
+       'No caries or facial swelling'
+     ]
+   },
+   stem: 'To counsel the father accurately, which statement about pediatric local anesthetic age limits under FDA and AAPD guidance is NOT supported?',
+   choices: [
+     'FDA warns against over-the-counter benzocaine gels under age 2',
+     'AAPD lowers amide maximum doses by 30% under 6 months',
+     'FDA benzocaine guidance bars all local anesthetics under age 2',
+     'AAPD recommends avoiding articaine in children under age 4'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'The FDA warning summarized by AAPD specifically addresses benzocaine-containing topical gels and over-the-counter teething remedies for children under age 2. Treating that warning as a ban on every local anesthetic under age 2 confuses a single topical warning with injectable agents that carry separate pediatric dose limits and age rules. AAPD separately advises a 30% amide reduction under 6 months and cautions against articaine before age 4.',
+   why: [
+     'This accurately reflects the AAPD summary of the FDA warning against topical benzocaine products younger than 2 years.',
+     'AAPD states that maximum amide local anesthetic doses should be reduced by 30% in infants younger than 6 months.',
+     'Correct. The FDA benzocaine warning covers topical benzocaine products only; it is not a blanket age limit on all local anesthetics.',
+     'AAPD guidance advises that articaine is not recommended in pediatric patients younger than 4 years.'
+   ],
+   cue: 'Benzocaine under 2 is product-specific, not a ban on every anesthetic.',
+   refs: [
+     'LA-23',
+     'LA-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC17',
+   fk: 'FK8',
+   cog: 2,
+   diff: 2,
+   concept: 'teething-warning',
+   sec: 'peds-anesthesia',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-peds-0190',
+   lec: 'peds',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 9 years old',
+     cc: `"I'm really scared of getting my tooth fixed." (2 weeks)`,
+     hx: [
+       'Healthy; no daily medications',
+       'Previous composite fillings tolerated well'
+     ],
+     findings: [
+       'Restoration finished with nitrous oxide and oxygen alone',
+       'Receiving 100% oxygen for 6 minutes after nitrous stopped; sluggish and less responsive than before treatment'
+     ]
+   },
+   stem: 'Under AAPD guidance, what is the best next action and primary physiologic reason for giving 100% oxygen after stopping nitrous oxide?',
+   choices: [
+     'Continue 100% oxygen until baseline returns; provide postoperative analgesia',
+     'Continue 100% oxygen until baseline returns; prevent diffusion hypoxia',
+     'Discharge now after 6 minutes; provide postoperative analgesia',
+     'Discharge now after 6 minutes; prevent diffusion hypoxia'
+   ],
+   answer: 1,
+   fixed: true,
+   ex: 'Safe discharge after nitrous oxide demands two conditions: delivering 100% oxygen for a 5-minute minimum and confirming full return to baseline responsiveness. Although 6 minutes have passed, her sluggishness means the clinician must keep delivering 100% oxygen rather than dismissing her early. When nitrous oxide stops, it leaves blood quickly into the alveoli and dilutes oxygen, causing diffusion hypoxia; rapid clearance also leaves no postoperative analgesia.',
+   why: [
+     'Continuing 100% oxygen is correct until baseline returns, but nitrous oxide clears rapidly and provides no postoperative analgesia.',
+     'Correct. Five minutes is only the minimum floor; 100% oxygen continues until pretreatment responsiveness returns while preventing diffusion hypoxia.',
+     'Discharging ignores incomplete responsiveness, and nitrous oxide provides no postoperative pain relief once cleared.',
+     'Preventing diffusion hypoxia is the right rationale, yet passing 5 minutes alone cannot justify discharge while still sluggish.'
+   ],
+   cue: 'Five minutes is the floor, baseline is the gate; oxygen fights diffusion hypoxia.',
+   refs: [
+     'LA-52',
+     'LA-75',
+     'LA-74'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC17',
+   fk: 'FK8',
+   cog: 3,
+   diff: 2,
+   concept: 'nitrous-recovery',
+   sec: 'peds-anesthesia',
+   phase: 'fu',
+   added: '2026-12-26',
+   checked: null
+ },
 ];
 
 const cases = [

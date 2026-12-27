@@ -2364,7 +2364,2076 @@ const items = [
     diff: 2,
     concept: 'antiplatelet-and-coronary-stent',
     sec: 'medcx-bleeding'
-  }
+  },
+ {
+   id: 'b-medcx-0191',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 52 years old',
+     cc: '"My back tooth chipped while eating." (3 days)',
+     hx: [
+       'Type 2 diabetes, well controlled with metformin',
+       'Smokes half a pack of cigarettes daily',
+       'Drinks alcohol socially on weekends',
+       'Latex allergy; works as an accountant'
+     ],
+     findings: [
+       'BMI 42 kg/m²; BP 128/76 mm Hg; pulse 74/min',
+       'No chest pain or shortness of breath at rest',
+       'Tooth 18 fractured; no fever or swelling'
+     ]
+   },
+   stem: 'Under the ASA Physical Status Classification, which class best fits this routine extraction visit?',
+   choices: [
+     'ASA II',
+     'ASA III',
+     'ASA IIIE',
+     'ASA IV'
+   ],
+   answer: 1,
+   fixed: true,
+   ex: 'Well-controlled diabetes, current smoking, and social alcohol use all fit ASA II, making ASA II the most tempting wrong answer. However, a BMI of 42 kg/m² meets the ASA III threshold for morbid obesity (BMI ≥40), which outweighs those milder findings. No life- or limb-threatening emergency is present, so the E modifier does not apply.',
+   why: [
+     'Smoking, social drinking, well-controlled diabetes, and obesity with BMI 30–40 are ASA II, but his BMI of 42 kg/m² crosses into ASA III.',
+     'Correct. Morbid obesity (BMI ≥40) is an explicit ASA III example, placing him above ASA II even with otherwise mild conditions.',
+     'The E modifier is added only when postponing care poses serious risk to survival or bodily integrity, which is absent here.',
+     'ASA IV is reserved for severe systemic disease posing a constant threat to life, such as an MI or stroke within 3 months.'
+   ],
+   cue: 'BMI over 30 to under 40 is ASA II; BMI 40 or more bumps the class to ASA III.',
+   refs: [
+     'ASA-2',
+     'ASA-3',
+     'ASA-4',
+     'ASA-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'asa-status-and-functional-limitation',
+   sec: 'medcx-history-asa',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0192',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 54 years old',
+     cc: '"My gums bleed when I brush." (2 months)',
+     hx: [
+       'Hypertension treated with losartan',
+       'No prior diabetes diagnosis',
+       'No excessive thirst or frequent urination',
+       'No drug allergies; former smoker'
+     ],
+     findings: [
+       'BP 132/82 mm Hg; pulse 76/min',
+       'Generalized gingival inflammation',
+       'Referred to her physician for diabetes screening'
+     ]
+   },
+   stem: 'Which laboratory result from the physician meets a diagnostic criterion for diabetes?',
+   choices: [
+     'Hemoglobin A1C of 6.3%',
+     'Fasting plasma glucose of 124 mg/dL',
+     '2-hour OGTT glucose of 204 mg/dL',
+     'Random plasma glucose of 190 mg/dL'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'A 2-hour oral glucose tolerance test (OGTT) plasma glucose of 200 mg/dL or higher meets the diagnostic criterion for diabetes, so 204 mg/dL qualifies. The most tempting wrong answer is a fasting plasma glucose of 124 mg/dL, which sits just below the 126 mg/dL diabetes cutoff and falls in prediabetes.',
+   why: [
+     'An A1C of 5.7% to 6.4% indicates prediabetes; diabetes requires 6.5% or higher.',
+     'A fasting plasma glucose of 100 to 125 mg/dL falls in the prediabetes range, just below the 126 mg/dL diabetes cutoff.',
+     'Correct. A 2-hour OGTT plasma glucose of 200 mg/dL or above diagnoses diabetes.',
+     'Random plasma glucose must be 200 mg/dL or higher with symptoms to diagnose diabetes; 190 mg/dL is below that threshold.'
+   ],
+   cue: 'Diabetes thresholds: A1C ≥6.5%, fasting ≥126, 2-hour OGTT ≥200, or random ≥200 with symptoms.',
+   refs: [
+     'DM-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC9',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'diabetes-diagnostic-cutoffs',
+   sec: 'medcx-diabetes',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0193',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 3 years old, weight 15 kg',
+     cc: '"She got drowsy and cannot swallow." (2 minutes)',
+     hx: [
+       'Type 1 diabetes managed with insulin',
+       'No known drug or food allergies',
+       'Mother is present in the operatory'
+     ],
+     findings: [
+       'Point-of-care blood glucose 44 mg/dL',
+       'Unresponsive and unable to swallow safely',
+       'Pulse present; breathing; EMS called'
+     ]
+   },
+   stem: 'Using the labeled weight-based range for injectable glucagon, which dose falls within the recommended pediatric range?',
+   choices: [
+     '150 mcg intramuscularly',
+     '375 mcg intramuscularly',
+     '600 mcg intramuscularly',
+     '1,000 mcg intramuscularly'
+   ],
+   answer: 1,
+   fixed: true,
+   ex: 'For a child weighing under 20 kg, the injectable glucagon label allows either a fixed 0.5 mg dose or 20 to 30 mcg/kg. At 15 kg, the weight-based range is 300 to 450 mcg, making 375 mcg (25 mcg/kg) the only option inside that range. The most tempting wrong answer is 1,000 mcg (1 mg), which is the standard dose for patients weighing 20 kg or more.',
+   why: [
+     '150 mcg equals 10 mcg/kg for a 15 kg child, falling below the 20 to 30 mcg/kg range (and resembling the 0.15 mg pediatric epinephrine auto-injector dose).',
+     'Correct. 20 to 30 mcg/kg multiplied by 15 kg gives 300 to 450 mcg, and 375 mcg equals 25 mcg/kg.',
+     '600 mcg equals 40 mcg/kg, exceeding both the 30 mcg/kg ceiling and the 0.5 mg fixed dose for children under 20 kg.',
+     '1,000 mcg (1 mg) is the injectable glucagon dose for adults and children weighing 20 kg or more.'
+   ],
+   cue: 'Under 20 kg: glucagon 0.5 mg or 20–30 mcg/kg (15 kg → 300–450 mcg).',
+   refs: [
+     'DM-3',
+     'DM-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC9',
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'severe-hypoglycemia-glucagon',
+   sec: 'medcx-diabetes',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0194',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 38 years old',
+     cc: '"I feel dizzy and confused." (2 minutes)',
+     hx: [
+       'Type 1 diabetes using an insulin pump',
+       'Hypothyroidism treated with levothyroxine',
+       'No medication allergies; nonsmoker'
+     ],
+     findings: [
+       'Initial glucose 46 mg/dL; became unresponsive',
+       'EMS called; 3 mg intranasal glucagon given',
+       'At 15 minutes, still unresponsive on her side',
+       'EMS not yet arrived; breathing normally'
+     ]
+   },
+   stem: 'What is the best immediate step while waiting for EMS?',
+   choices: [
+     'Repeat 3 mg of intranasal glucagon',
+     'Place oral glucose gel in the cheek',
+     'Give 1 mg of intranasal glucagon',
+     'Wait 15 more minutes to redose'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'If an unresponsive hypoglycemic patient has no response 15 minutes after the initial intranasal glucagon dose, a second equal 3 mg dose may be given while awaiting EMS. The most tempting wrong answer is 1 mg intranasal glucagon, which confuses the 1 mg adult injection dose with the 3 mg intranasal dose. Nothing may be placed in the mouth while she cannot swallow safely.',
+   why: [
+     'Correct. With no response at 15 minutes, a repeat equal dose of 3 mg intranasal glucagon is appropriate while waiting for EMS.',
+     'Placing gel inside the mouth violates the nothing-by-mouth rule for a patient who is unresponsive and cannot swallow safely.',
+     '1 mg is the injectable glucagon dose for patients 20 kg or more, not the intranasal dose (3 mg).',
+     'Redosing is indicated after 15 minutes without response; waiting an extra 15 minutes delays rescue treatment.'
+   ],
+   cue: 'No response 15 min after glucagon: repeat an equal dose (3 mg nasal; 1 mg IM/SC if ≥20 kg).',
+   refs: [
+     'DM-3',
+     'DM-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC9',
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'hypoglycemia-emergency-escalation',
+   sec: 'medcx-emergencies',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0195',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 46 years old',
+     cc: '"Cold drinks hurt my back tooth." (3 weeks)',
+     hx: [
+       'No prior hypertension diagnosis',
+       'Occasional ibuprofen for tension headaches',
+       'No drug allergies; works as a nurse'
+     ],
+     findings: [
+       'BP 126/84 mm Hg after 5 minutes seated rest',
+       'Pulse 70/min, regular',
+       'Small occlusal caries on tooth 14'
+     ]
+   },
+   stem: 'Under the 2017 ACC/AHA adult blood pressure categories, how is the confirmed reading of 126/84 mm Hg classified?',
+   choices: [
+     'Normal blood pressure',
+     'Elevated blood pressure',
+     'Stage 1 hypertension',
+     'Stage 2 hypertension'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: 'Under 2017 ACC/AHA criteria, Stage 1 hypertension is 130–139 mm Hg systolic OR 80–89 mm Hg diastolic, so a diastolic pressure of 84 mm Hg places this reading in Stage 1. The most tempting wrong answer is elevated blood pressure, because 126 systolic fits 120–129; however, the elevated category requires diastolic pressure below 80 mm Hg.',
+   why: [
+     'Normal blood pressure requires systolic below 120 mm Hg AND diastolic below 80 mm Hg; both numbers exceed those limits.',
+     'Elevated requires systolic 120–129 mm Hg AND diastolic below 80 mm Hg; a diastolic of 84 mm Hg exceeds that ceiling.',
+     'Correct. A diastolic pressure of 80–89 mm Hg meets Stage 1 hypertension even when systolic pressure is below 130 mm Hg.',
+     'Stage 2 hypertension begins at 140 mm Hg systolic or 90 mm Hg diastolic.'
+   ],
+   cue: 'Elevated needs systolic 120–129 AND diastolic <80; Stage 1 uses OR (130–139 OR 80–89).',
+   refs: [
+     'BP-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'blood-pressure-categories',
+   sec: 'medcx-vitals-bp',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0196',
+   lec: 'medcx',
+   type: 'mcq',
+   fmt: 'except',
+   pbox: {
+     patient: 'Female, 16 years old',
+     cc: '"I need several dental treatments checked." (routine visit)',
+     hx: [
+       'Congenital heart defect repaired with a prosthetic patch 4 months ago',
+       'Takes low-dose aspirin daily',
+       'No penicillin allergy; plays varsity soccer'
+     ],
+     findings: [
+       'BP 114/70 mm Hg; pulse 68/min',
+       'Loose bracket on tooth 12; plaque present',
+       'Tooth 30 nonrestorable; small buccal white patch'
+     ]
+   },
+   stem: 'Under the 2021 AHA recommendations, antibiotic prophylaxis is suggested for each of the following procedures EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Extracting a nonrestorable molar',
+     'Performing an oral mucosal biopsy',
+     'Performing periapical curettage',
+     'Placing orthodontic brackets'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'A congenital heart defect completely repaired with prosthetic material remains a high-risk condition during the first 6 months after repair, so procedures that manipulate gingival tissue, manipulate the periapical region, or perforate oral mucosa call for prophylaxis. The AHA explicitly exempts placing orthodontic brackets. The most tempting wrong answer is an oral mucosal biopsy, which involves small soft-tissue sampling yet still perforates oral mucosa.',
+   why: [
+     'Tooth extraction manipulates gingival tissue and perforates oral mucosa, so prophylaxis is suggested for a high-risk patient.',
+     'An oral mucosal biopsy perforates the oral mucosa, which meets the AHA criterion for prophylaxis.',
+     'Periapical curettage manipulates the periapical region of the tooth and perforates mucosa, warranting prophylaxis.',
+     'Correct. The AHA specifically states that antibiotic prophylaxis is not suggested when placing orthodontic brackets.'
+   ],
+   cue: 'CHD repaired with prosthetic material: high risk for 6 months; bracket placement is exempt.',
+   refs: [
+     'IE-2',
+     'IE-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC1',
+   fk: 'FK8',
+   cog: 2,
+   diff: 2,
+   concept: 'ie-prophylaxis-procedure-indication',
+   sec: 'medcx-cardio-ie',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0197',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 64 years old',
+     cc: '"My lower jaw is swollen and throbbing." (3 days)',
+     hx: [
+       'Chronic kidney disease, not on dialysis',
+       'Hypertension treated with amlodipine',
+       'No penicillin or other drug allergies'
+     ],
+     findings: [
+       'Weight 68 kg; BP 138/84 mm Hg; temp 37.9°C',
+       'Latest lab shows GFR 22 mL/min/1.73 m²',
+       'Vestibular swelling at tooth 30; no trismus'
+     ]
+   },
+   stem: 'After drainage of the infection, which therapeutic oral amoxicillin regimen follows the FDA label for this level of kidney function?',
+   choices: [
+     '875 mg every 12 hours',
+     '500 mg every 8 hours',
+     '500 mg every 12 hours',
+     '500 mg every 24 hours'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: 'A GFR of 22 mL/min/1.73 m² falls in KDIGO category G4 (15–29 mL/min/1.73 m²), which lies within the FDA amoxicillin label bracket of 10 to 30 mL/min. For adults over 40 kg in that bracket, the label advises 500 or 250 mg every 12 hours (based on severity) and forbids the 875 mg dose when GFR is below 30 mL/min. The most tempting wrong answer is 500 mg every 24 hours, which applies only below 10 mL/min or on hemodialysis.',
+   why: [
+     'The FDA label directs that patients with a GFR below 30 mL/min must not receive the 875 mg amoxicillin dose.',
+     'Dosing every 8 hours is too frequent for a GFR of 10–30 mL/min, where reduced kidney clearance requires extending the interval to every 12 hours.',
+     'Correct. For a GFR of 10 to 30 mL/min in adults weighing over 40 kg, the FDA label recommends 250 mg or 500 mg twice daily (every 12 hours).',
+     'Every-24-hour dosing applies to patients with a GFR below 10 mL/min or those receiving hemodialysis (with supplemental dialysis doses).'
+   ],
+   cue: 'Amoxicillin renal label: GFR <30 = no 875 mg; 10–30 = q12h; <10 or HD = q24h.',
+   refs: [
+     'CKD-1',
+     'CKD-2',
+     'CKD-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK8',
+   cog: 3,
+   diff: 3,
+   concept: 'ckd-medication-and-analgesic-choice',
+   sec: 'medcx-kidney-liver-endocrine',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0198',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 24 years old',
+     cc: '"My knees hurt from a crisis, and I want my crown done." (2 days)',
+     hx: [
+       'Sickle cell disease with an active pain crisis',
+       'Takes hydroxyurea daily',
+       'No medication allergies; college student'
+     ],
+     findings: [
+       'Temp 37.0°C; BP 116/72 mm Hg; pulse 88/min',
+       'No chest pain, cough, or shortness of breath',
+       'Tooth 19 defective crown; no swelling or pain'
+     ]
+   },
+   stem: 'What is the most appropriate dental management plan for the crown on tooth 19?',
+   choices: [
+     'Complete the crown in a short morning visit',
+     'Prepare the crown using articaine without epinephrine',
+     'Refer for general anesthesia to place the crown',
+     'Delay the crown until the crisis resolves'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'During an active sickle cell crisis, dental treatment is limited to acute infections or trauma, and elective procedures are postponed until the crisis resolves. The most tempting wrong answer is completing the crown in a short morning visit, which applies to stable sickle cell disease after physician confirmation, not during an active crisis.',
+   why: [
+     'Short, low-stress morning appointments are recommended when sickle cell disease is confirmed stable, not during an active pain crisis.',
+     'Changing the anesthetic choice does not override the rule to postpone elective care during a crisis; furthermore, epinephrine is not barred in stable disease.',
+     'General anesthesia is reserved for highly anxious patients needing extensive procedures, not to proceed with an elective crown during a crisis.',
+     'Correct. Because tooth 19 has no acute infection or trauma, elective crown treatment waits until the sickle cell crisis resolves.'
+   ],
+   cue: 'Active sickle cell crisis: treat acute infection or trauma only; postpone elective dentistry.',
+   refs: [
+     'SCD-3',
+     'SCD-4',
+     'SCD-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'sickle-cell-dental-planning',
+   sec: 'medcx-sickle-transplant',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0199',
+   lec: 'medcx',
+   type: 'mcq',
+   fmt: 'not',
+   stem: 'During a dental team review of CDC stroke guidance, which sudden symptom is NOT listed as a warning sign of stroke?',
+   choices: [
+     'Sudden shakiness and strong hunger',
+     'Sudden trouble with clear vision',
+     'Sudden loss of walking balance',
+     'Sudden severe unexplained headache'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Shakiness and hunger are classic hypoglycemia symptoms rather than CDC stroke warning signs. The CDC list covers sudden trouble seeing, sudden dizziness or loss of balance, and sudden severe headache with no known cause, alongside unilateral numbness or weakness and confusion or speech difficulty. The most tempting wrong answer is a sudden severe unexplained headache, which people often overlook because it is less widely recalled than face droop or slurred speech.',
+   why: [
+     'Correct. Shakiness and hunger indicate hypoglycemia, not a CDC stroke warning sign.',
+     'Sudden trouble seeing is one of the CDC warning signs of stroke.',
+     'Sudden dizziness, impaired walking, or balance loss is a CDC warning sign of stroke.',
+     'Sudden severe headache with no known cause is included among the CDC warning signs of stroke.'
+   ],
+   cue: 'CDC stroke signs: one-sided weakness, speech/confusion, vision, balance, or sudden unexplained severe headache.',
+   refs: [
+     'EM-6',
+     'DM-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC1',
+   fk: 'FK6',
+   cog: 1,
+   diff: 1,
+   concept: 'stroke-recognition',
+   sec: 'medcx-emergencies',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0200',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 69 years old',
+     cc: '"I am here for my routine deep cleaning." (recall visit)',
+     hx: [
+       'Permanent cardiac pacemaker placed 2 years ago',
+       'Hypertension treated with amlodipine',
+       'No medication allergies; retired librarian'
+     ],
+     findings: [
+       'BP 124/76 mm Hg; pulse 64/min, regular',
+       'Moderate posterior subgingival calculus',
+       'No pain, swelling, or acute infection'
+     ]
+   },
+   stem: 'According to ADA guidance on cardiac implanted devices, which approach best reduces the risk of electromagnetic interference during periodontal debridement?',
+   choices: [
+     'Select an electrosurgery unit for soft-tissue contouring',
+     'Favor a piezoelectric over a magnetostrictive scaler',
+     'Hold the powered handpiece cord directly over the chest',
+     'Rely on modern shielding to make precautions unnecessary'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'The ADA indicates that compared with magnetostrictive units, piezoelectric ultrasonic scalers may carry less interference risk around implanted cardiac devices. The most tempting wrong answer is relying on modern shielding alone: newer devices are better shielded and may be less susceptible, but precautions such as correct use and keeping distance still apply. Electrosurgery carries the highest risk of electromagnetic interference.',
+   why: [
+     'Electrosurgery units carry the highest risk of electromagnetic interference with implanted cardiac devices.',
+     'Correct. Compared with magnetostrictive units, piezoelectric scalers may pose less interference risk when used properly.',
+     'Keeping distance reduces interference risk, so placing a powered cord across the chest works against that precaution.',
+     'Modern devices are better shielded and may be less susceptible, but they are not immune to interference.'
+   ],
+   cue: 'Pacemaker/ICD: piezo may be safer than magnetostrictive; keep distance; shielding reduces but does not end risk.',
+   refs: [
+     'CD-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'cardiac-device-interference',
+   sec: 'medcx-cardio-ie',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0201',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 41 years old',
+     cc: '"This back tooth hurts when I bite." (2 weeks)',
+     hx: [
+       'Type 2B von Willebrand disease; prior extraction bleeding',
+       'Baseline VWF activity 0.20 IU/mL',
+       'Seasonal rhinitis; no drug allergies; accountant'
+     ],
+     findings: [
+       'Tooth 19: vertical root fracture; nonrestorable',
+       'Simple extraction planned with hematologist',
+       'BP 124/78; pulse 70'
+     ]
+   },
+   stem: 'Per the 2021 ASH/ISTH/NHF/WFH guideline for minor procedures, which hemostasis plan is suggested for this extraction?',
+   choices: [
+     'Tranexamic acid alone, without raising VWF levels',
+     'Desmopressin plus tranexamic acid, targeting ≥0.50 IU/mL',
+     'Factor concentrate plus tranexamic acid (≥0.50 IU/mL)',
+     'Factor concentrate alone, targeting ≥0.50 IU/mL'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'In minor surgery or invasive dental care, the 2021 panel generally favors boosting VWF activity to at least 0.50 IU/mL using factor concentrate or desmopressin alongside tranexamic acid. Here, type 2B disease, baseline activity below 0.30 IU/mL, and prior bleeding rule out tranexamic acid alone, and desmopressin is contraindicated because it promotes platelet binding and thrombocytopenia. Desmopressin plus tranexamic acid is the tempting wrong choice because it misses the type 2B contraindication. These are conditional suggestions based on very low certainty evidence.',
+   why: [
+     'Tranexamic acid alone applies only to mild-phenotype type 1 disease whose baseline VWF exceeds 0.30 IU/mL undergoing minor mucosal care, not type 2B with baseline 0.20 IU/mL.',
+     'Desmopressin is contraindicated in type 2B disease because enhanced platelet binding can cause thrombocytopenia.',
+     'Correct. Combining factor concentrate (target ≥0.50 IU/mL) with tranexamic acid matches the guideline while avoiding contraindicated desmopressin.',
+     'Using factor concentrate without tranexamic acid omits the suggested antifibrinolytic adjunct.'
+   ],
+   cue: 'Type 2B VWD extraction: skip desmopressin; give factor concentrate + tranexamic acid.',
+   refs: [
+     'BLD-10',
+     'BLD-11',
+     'BLD-8'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK6',
+   fk2: [
+     'FK8'
+   ],
+   cog: 3,
+   diff: 3,
+   concept: 'von-willebrand-minor-procedure-plan',
+   sec: 'medcx-bleeding',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0202',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 62 years old',
+     cc: '"When might my A1C drop after this cleaning?" (today)',
+     hx: [
+       'Type 2 diabetes on metformin',
+       'Last A1C 7.8% (2 months ago)',
+       'Never smoked; retired librarian'
+     ],
+     findings: [
+       'Generalized 5 mm pockets; bleeding on probing',
+       'BP 128/82; pulse 76',
+       'Scaling and root planing done today'
+     ]
+   },
+   stem: 'When discussing follow-up after scaling and root planing, which A1C pattern should be expected?',
+   choices: [
+     'Unchanged at 3 months; lower only at 6 months',
+     'Lower at 3 months; rebounds to baseline by 6 months',
+     'Lower at 3 months; greater drop by 6 months',
+     'Higher at 3 months; lower than baseline by 6 months'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Diabetes and periodontitis influence each other in type 2 diabetes: periodontal therapy reduces A1C within 3 months, followed by an even larger decrease by 6 months. Since A1C reflects roughly 3 months of average glucose, a 3-month test can already capture improvement. The tempting wrong answer postpones any measurable decrease until 6 months, overlooking the earlier 3-month improvement.',
+   why: [
+     'Evidence shows a significant A1C drop is already seen at 3 months, not delayed until 6 months.',
+     'Rather than rebounding, the decrease becomes larger by 6 months after therapy.',
+     'Correct. Nonsurgical periodontal therapy decreases A1C at 3 months, with further reduction at 6 months.',
+     'Nonsurgical periodontal therapy reduces A1C instead of raising it at 3 months.'
+   ],
+   cue: 'SRP in type 2 diabetes: A1C drops at 3 months, drops further at 6.',
+   refs: [
+     'DM-7',
+     'DM-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC9',
+   fk: 'FK5',
+   cog: 1,
+   diff: 1,
+   concept: 'diabetes-periodontal-relationship',
+   sec: 'medcx-diabetes',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0203',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 66 years old',
+     cc: '"I suddenly feel short of breath." (20 minutes)',
+     hx: [
+       'COPD; prior hypercapnic respiratory failure needing noninvasive ventilation',
+       'Hypertension on lisinopril 10 mg daily',
+       'No allergies; retired machinist'
+     ],
+     findings: [
+       'Transferred from dental office to emergency department',
+       'SpO2 90% on low-flow oxygen; upright',
+       'Blood gas: normal PCO2; BP 134/82'
+     ]
+   },
+   stem: 'Under British Thoracic Society (BTS) guidance, which oxygen target applies now that the blood gas PCO2 is normal?',
+   choices: [
+     'Maintain the 88-92% saturation target',
+     'Raise the target to 94-98%',
+     'Cap inspired oxygen at a fixed 40% maximum',
+     'Withhold oxygen while the patient remains awake'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'BTS normally shifts the oxygen target from 88-92% up to 94-98% once arterial PCO2 proves normal, unless prior hypercapnic respiratory failure required noninvasive or invasive mechanical ventilation. Because he previously needed noninvasive ventilation, he stays at 88-92% and should carry an oxygen alert card. The tempting wrong answer raises the goal to 94-98%, ignoring the exception for prior ventilatory support.',
+   why: [
+     'Correct. Prior hypercapnic respiratory failure requiring noninvasive or invasive ventilation overrides a normal PCO2, keeping the BTS goal at 88-92%.',
+     'Shifting to 94-98% after a normal PCO2 applies only without prior hypercapnic failure requiring ventilatory support.',
+     'The older fixed 40% ceiling for COPD has been retired in favor of titrating oxygen to a saturation target.',
+     'Oxygen should be titrated carefully, not withheld from hypoxemic patients; apnea risk increases during sleep or unconsciousness.'
+   ],
+   cue: 'BTS exception: normal PCO2 stays 88-92% if prior hypercapnia needed NIV/IMV.',
+   refs: [
+     'RES-15',
+     'RES-16'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC9',
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'copd-oxygen-titration',
+   sec: 'medcx-asthma-copd',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0204',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 70 years old',
+     cc: '"My lower left jaw has a dull ache radiating to my ear." (6 weeks)',
+     hx: [
+       'Osteoporosis; oral alendronate for 5 years',
+       'No cancer, jaw metastasis, or jaw radiation',
+       'Hypothyroidism on levothyroxine; never smoked'
+     ],
+     findings: [
+       'No exposed bone; no fistula probing to bone',
+       'Tooth 30: no caries or periodontitis; BP 122/76',
+       'Radiograph: thickened lamina dura, osteosclerosis, persistent socket at tooth 29'
+     ]
+   },
+   stem: 'Which AAOMS 2022 MRONJ classification best matches these findings?',
+   choices: [
+     'At risk',
+     'Stage 0',
+     'Stage 1',
+     'Stage 2'
+   ],
+   answer: 1,
+   fixed: true,
+   ex: 'Stage 0 represents the nonexposed variant of MRONJ: no necrotic bone is clinically exposed, yet unexplained jaw ache radiating toward the TMJ and radiographic findings such as osteosclerosis, thickened lamina dura, and absent socket remodeling are present. Up to half of stage 0 cases advance to stage 1. The tempting wrong answer is at risk, which applies only when patients lack symptoms and radiographic changes.',
+   why: [
+     'The at-risk category applies to antiresorptive users who are asymptomatic and show no apparent necrotic bone or suspicious findings.',
+     'Correct. Stage 0 captures nonexposed cases with dull jaw pain plus radiographic sclerosis, thickened lamina dura, or persistent socket defects.',
+     'Stage 1 requires visible necrotic bone or a probing sinus tract while remaining asymptomatic and free of infection.',
+     'Stage 2 adds symptoms and signs of infection or inflammation alongside exposed bone or a probing fistula.'
+   ],
+   cue: 'Antiresorptive + unexplained jaw pain or sclerosis, no exposed bone = stage 0.',
+   refs: [
+     'MR-1',
+     'MR-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC1',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'mronj-definition-and-staging',
+   sec: 'medcx-cancer-mronj',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0205',
+   lec: 'medcx',
+   type: 'mcq',
+   fmt: 'except',
+   pbox: {
+     patient: 'Male, 59 years old',
+     cc: '"How should I clean my mouth between infusions?" (today)',
+     hx: [
+       'Cyclic chemotherapy for colon cancer',
+       'Hypertension on amlodipine 5 mg daily',
+       'No drug allergies; high school teacher'
+     ],
+     findings: [
+       'Recent CBC shows pancytopenia',
+       'Oral mucosa dry, mildly tender; no ulcers',
+       'Temperature 36.7°C; BP 122/74'
+     ]
+   },
+   stem: 'Each of the following home oral-care recommendations is appropriate during cancer therapy EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Use a soft nylon-bristled toothbrush twice daily',
+     'Rinse every 2 to 4 hours with saline or bicarbonate',
+     'Apply 1.1% neutral sodium fluoride gel once daily',
+     'Use a water irrigator for interdental cleaning'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Home oral care during cancer treatment includes brushing two times a day using a soft nylon toothbrush and mild-flavored fluoride toothpaste, bland saline or sodium bicarbonate rinses every 2 to 4 hours as needed, and daily fluoride gel (1.1% neutral sodium or 0.4% unflavored stannous) for 2 to 3 minutes. Water irrigators and toothpicks are avoided during pancytopenia to prevent mucosal injury. The tempting wrong answer is the 1.1% neutral sodium fluoride gel, which remains recommended daily.',
+   why: [
+     'Soft nylon brushing two times a day with mild-flavored fluoride toothpaste is recommended; foam swabs are not a routine replacement.',
+     'Bland 0.9% saline, sodium bicarbonate, or mixed rinses every 2 to 4 hours help soothe oral discomfort.',
+     'Daily application of 1.1% neutral sodium fluoride gel (or 0.4% unflavored stannous fluoride gel) for 2 to 3 minutes is recommended home care.',
+     'Correct. Water irrigators and toothpicks should be avoided in pancytopenic patients to prevent tissue trauma.'
+   ],
+   cue: 'Pancytopenia home care: soft brush, bland rinse, fluoride gel; skip water irrigators and toothpicks.',
+   refs: [
+     'CH-13'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC1',
+   fk: 'FK5',
+   cog: 2,
+   diff: 2,
+   concept: 'cancer-oral-care-and-mucositis',
+   sec: 'medcx-cancer-mronj',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0206',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 56 years old',
+     cc: '"Can I take an anti-inflammatory after this extraction?" (1 day)',
+     hx: [
+       'Kidney transplant 4 years ago; takes cyclosporine',
+       'Dyslipidemia on atorvastatin; no allergies',
+       'Commercial pilot; quit smoking 15 years ago'
+     ],
+     findings: [
+       'Tooth 3: fractured crown; simple extraction planned',
+       'Mildly dehydrated from poor intake yesterday',
+       'BP 138/84; temperature 36.9°C'
+     ]
+   },
+   stem: 'Which statement accurately reflects the interaction between cyclosporine and nonsteroidal anti-inflammatory drugs (NSAIDs)?',
+   choices: [
+     'Naproxen adds further kidney decline with cyclosporine',
+     'Sulindac avoids the kidney decline seen with naproxen',
+     'Diclofenac blood levels fall roughly in half with cyclosporine',
+     'Cyclosporine lowers blood pressure, offsetting NSAID kidney risk'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: "Cyclosporine can cause nephrotoxicity and systemic hypertension, and adding NSAIDs—especially during dehydration—may worsen kidney dysfunction, calling for close serum creatinine monitoring. Both naproxen and sulindac cause additive kidney decline alongside cyclosporine, whereas diclofenac blood concentrations roughly double. The tempting wrong answer claims sulindac avoids naproxen's renal interaction, yet the cyclosporine label attributes the same additive kidney risk to both.",
+   why: [
+     'Correct. Concurrent naproxen and cyclosporine cause additive loss of renal function, particularly during dehydration; serum creatinine requires close monitoring.',
+     'The cyclosporine label links both sulindac and naproxen to additive reductions in kidney function.',
+     'Co-administering cyclosporine approximately doubles diclofenac blood levels rather than halving them.',
+     'Cyclosporine causes systemic hypertension rather than hypotension and provides no protection against NSAID renal injury.'
+   ],
+   cue: 'Cyclosporine + NSAIDs: hypertension + nephrotoxicity; naproxen/sulindac add renal decline, diclofenac doubles.',
+   refs: [
+     'TX-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'transplant-drug-interactions',
+   sec: 'medcx-sickle-transplant',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0207',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 64 years old',
+     cc: '"My chest feels tight—not like my usual spells." (5 minutes)',
+     hx: [
+       'Stable angina; carries sublingual nitroglycerin',
+       'Hypertension on amlodipine; took tadalafil earlier today',
+       'Mild knee osteoarthritis; no drug allergies'
+     ],
+     findings: [
+       'Discomfort started during crown preparation',
+       'Diaphoretic; alert and speaking in short sentences',
+       'BP 124/78; pulse 96'
+     ]
+   },
+   stem: 'Which immediate office action is most appropriate under sublingual nitroglycerin guidance?',
+   choices: [
+     'Give one 0.3 mg sublingual nitroglycerin tablet now',
+     'Administer three tablets over 15 minutes before calling 911',
+     'Have him swallow a 0.4 mg tablet with water',
+     'Withhold nitroglycerin and call 911 immediately'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: "Sublingual nitroglycerin is contraindicated alongside PDE-5 inhibitors (avanafil, sildenafil, tadalafil, or vardenafil), so no strength—not even 0.3 mg—may be given. Chest discomfort that feels different from a patient's usual angina also requires prompt medical evaluation. The tempting wrong answer gives a single 0.3 mg tablet, mistaking the lowest dose strength for a safe option.",
+   why: [
+     'All sublingual nitroglycerin strengths (0.3 mg, 0.4 mg, and 0.6 mg) are contraindicated during concurrent PDE-5 inhibitor therapy.',
+     'Giving three tablets violates the tadalafil contraindication and delays emergency evaluation for atypical chest discomfort.',
+     'Tadalafil contraindicates nitroglycerin by any route, and sublingual tablets should dissolve rather than be swallowed.',
+     'Correct. Concurrent tadalafil contraindicates nitroglycerin, and pain differing from his usual angina calls for immediate EMS activation.'
+   ],
+   cue: 'PDE-5 inhibitor + atypical chest pain: skip nitroglycerin, call 911.',
+   refs: [
+     'EM-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC1',
+   fk: 'FK8',
+   cog: 3,
+   diff: 3,
+   concept: 'angina-nitroglycerin-and-ems',
+   sec: 'medcx-emergencies',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0208',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 64 years old',
+     cc: '"There is a small opening on my gum." (11 weeks)',
+     hx: [
+       'Osteoporosis; stopped denosumab 1 year ago',
+       'Hyperlipidemia on simvastatin; no allergies',
+       'No jaw radiation or jaw metastasis'
+     ],
+     findings: [
+       'Fistula probes to bone at tooth 31 socket',
+       'No visible bone; no pain, erythema, or pus',
+       'BP 120/74; pulse 68'
+     ]
+   },
+   stem: 'Under the AAOMS 2022 case definition, which conclusion best fits this presentation?',
+   choices: [
+     'Meets MRONJ criteria and fits stage 1 disease',
+     'Meets MRONJ criteria only if bone is visible',
+     'Fails MRONJ criteria; drug stopped 1 year ago',
+     'Fails MRONJ criteria; 11 weeks is under 3 months'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: "AAOMS defines MRONJ using three elements: current or previous antiresorptive therapy, exposed bone or a fistula probing to bone persisting past 8 weeks, and absence of jaw radiation or jaw metastasis. Prior denosumab plus an 11-week probing fistula with no symptoms or infection fulfills all three elements and represents stage 1 disease. The tempting wrong answer demands 3 months, confusing MRONJ's >8-week rule with the classic 3-month osteoradionecrosis definition.",
+   why: [
+     'Correct. Prior antiresorptive therapy, a probing fistula lasting 11 weeks (>8 weeks), and no jaw radiation or metastasis satisfy MRONJ criteria; absent symptoms and infection indicate stage 1.',
+     'Bone probing through an intraoral or extraoral fistula fulfills the criterion without visibly exposed surface bone.',
+     'Past as well as current antiresorptive treatment meets the medication criterion.',
+     'Three months belongs to the classic osteoradionecrosis definition; MRONJ requires persistence beyond 8 weeks.'
+   ],
+   cue: 'MRONJ counts past drugs and probing fistulas at >8 weeks (classic ORN = 3 months).',
+   refs: [
+     'MR-1',
+     'MR-2',
+     'ORN-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   cc2: [
+     'CC33'
+   ],
+   fk: 'FK6',
+   fk2: [
+     'FK8'
+   ],
+   cog: 3,
+   diff: 3,
+   concept: 'mronj-definition',
+   sec: 'medcx-cancer-mronj',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0209',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 54 years old',
+     cc: '"My upper tooth throbbed all night." (1 day)',
+     hx: [
+       'Hypertension on losartan 50 mg daily',
+       'Mild asthma; carries albuterol inhaler',
+       'No allergies; postal carrier'
+     ],
+     findings: [
+       'BP 188/96 on arrival; 186/94 after 5 minutes',
+       'No headache, chest pain, dyspnea, or vision changes',
+       'Tooth 12: deep caries; lingering cold pain; tender'
+     ]
+   },
+   stem: 'According to the ADA guide for adult outpatient hypertension, which next step is most appropriate?',
+   choices: [
+     'Start emergency care; recheck BP every 10-15 minutes',
+     'Consult physician before proceeding; refer promptly',
+     'Give sublingual nitroglycerin to drop systolic <160',
+     'Proceed routinely because diastolic is below 100'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Per the ADA guide, confirmed systolic readings above 180 mm Hg and/or diastolic readings above 109 mm Hg require physician consultation before care, plus prompt referral (or urgent medical evaluation if symptomatic). A systolic pressure of 186 mm Hg crosses that threshold even though diastolic pressure is 94 mm Hg. The tempting wrong answer initiates emergency care with 10-to-15-minute cuff checks, which fits the lower confirmed systolic 160-180 and/or diastolic 100-109 mm Hg band.',
+   why: [
+     'Initiating emergency care with 10-to-15-minute BP checks and anxiety reduction applies to confirmed 160-180/100-109 readings, not systolic above 180.',
+     'Correct. Confirmed systolic pressure above 180 mm Hg triggers physician consultation before proceeding and prompt referral when asymptomatic, even with diastolic under 100.',
+     'Sublingual nitroglycerin is indicated for angina, not for acutely lowering outpatient blood pressure before dental care.',
+     'The ADA cutoff uses an and/or rule, so systolic pressure above 180 mm Hg activates it regardless of diastolic pressure.'
+   ],
+   cue: 'ADA >180 systolic (even DBP <100): consult MD before dental care, refer ASAP.',
+   refs: [
+     'BP-3',
+     'EM-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   cc2: [
+     'CC16'
+   ],
+   fk: 'FK6',
+   fk2: [
+     'FK8'
+   ],
+   cog: 2,
+   diff: 2,
+   concept: 'bp-emergency-care-threshold',
+   sec: 'medcx-vitals-bp',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0210',
+   lec: 'medcx',
+   type: 'mcq',
+   fmt: 'least',
+   pbox: {
+     patient: 'Female, 72 years old',
+     cc: '"My top front teeth are loose and breaking." (4 months)',
+     hx: [
+       'Nonvalvular atrial fibrillation; takes dabigatran',
+       'Hypertension on hydrochlorothiazide; no allergies',
+       'Retired teacher; former smoker'
+     ],
+     findings: [
+       'Teeth 6 through 11: severe bone loss; nonrestorable',
+       'Planned: 6 extractions with alveoloplasty',
+       'BP 126/78; pulse 76, irregular'
+     ]
+   },
+   stem: 'After consulting her physician about dabigatran for this higher-bleeding-risk surgery, which strategy is LEAST supported?',
+   choices: [
+     'Scheduling surgery late after the previous dose',
+     'Delaying the scheduled dose until after surgery',
+     'Pausing dabigatran for 24 to 48 hours around surgery',
+     'Holding dabigatran for 7 days before the extractions'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Dabigatran is a direct thrombin inhibitor (DOAC) with a short half-life and no routine INR monitoring. For higher-bleeding-risk procedures, physician-guided options include scheduling late after the last dose, delaying the dose until afterward, or interrupting therapy for 24 to 48 hours. The tempting wrong answer is pausing for 24 to 48 hours, which is actually supported; holding for 7 days exceeds that window and raises thromboembolic, stroke, and MI risks.',
+   why: [
+     'Timing surgery as late as possible after the last DOAC dose is one physician-guided option for higher bleeding risk.',
+     "Postponing the scheduled dose until after surgery is supported when coordinated with the patient's physician.",
+     'A 24-to-48-hour interruption is the listed temporary pause window for higher-bleeding-risk care under physician advice.',
+     'Correct. Withholding a DOAC for 7 days far exceeds the 24-to-48-hour window and elevates thromboembolism, stroke, and MI risks.'
+   ],
+   cue: 'High-bleed-risk DOAC (with MD): late after dose, delay dose, or pause 24-48h—never 7 days.',
+   refs: [
+     'AC-3',
+     'AC-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK8',
+   fk2: [
+     'FK6'
+   ],
+   cog: 2,
+   diff: 2,
+   concept: 'doac-dental-mgmt',
+   sec: 'medcx-bleeding',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0211',
+   lec: 'medcx',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   checked: null,
+   pbox: {
+     patient: 'Female, 68 years old',
+     cc: '"My lower right molar cracked." (2 days)',
+     hx: [
+       'Osteoporosis; denosumab (Prolia®) 60 mg every 6 months',
+       'Last denosumab injection: March 1',
+       'Hypertension; lisinopril 10 mg daily',
+       'No known drug allergies; never smoked'
+     ],
+     findings: [
+       'BP 124/76, pulse 72',
+       'Tooth 30: nonrestorable root fracture, asymptomatic',
+       'No exposed bone or swelling'
+     ]
+   },
+   stem: 'After physician consultation, her dentist plans extraction at the earliest date allowed by AAOMS 2022 denosumab timing. Which schedule applies?',
+   choices: [
+     'Extract April 12; restart May 24–June 7',
+     'Extract April 12; restart July 12–August 12',
+     'Extract June 1; restart July 13–27',
+     'Extract June 1; restart September 1–October 1'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: "AAOMS 2022 advises doing dentoalveolar surgery 3 to 4 months after a patient's last denosumab injection, then resuming therapy 6 to 8 weeks postsurgery. Counting from March 1 puts the earliest extraction at June 1, with resumption 6 to 8 weeks later (July 13–27). The tempting wrong answer reverses both windows (extracting April 12 and restarting July 12–August 12), missing the period when osteoclast inhibition is waning.",
+   why: [
+     'April 12 is only 6 weeks after March 1, before osteoclast inhibition begins waning; restarting May 24–June 7 puts the right postsurgery interval on the wrong surgery date.',
+     'This swaps the AAOMS intervals by extracting 6 weeks after March 1 (April 12) and waiting 3–4 months postsurgery to resume.',
+     'Correct. June 1 is 3 months after March 1 (start of the 3–4 month window), and July 13–27 is 6–8 weeks after June 1.',
+     'June 1 matches the 3-month extraction point, but restarting September 1–October 1 waits 3–4 months postsurgery instead of 6–8 weeks, risking rebound bone loss and vertebral fractures.'
+   ],
+   cue: 'Dose to surgery = 3–4 months; surgery to next dose = 6–8 weeks.',
+   refs: [
+     'MR-5'
+   ],
+   cc: 'CC8',
+   cc2: [
+     'CC33'
+   ],
+   fk: 'FK8',
+   cog: 3,
+   diff: 3,
+   concept: 'denosumab-surgery-timing',
+   sec: 'medcx-cancer-mronj'
+ },
+ {
+   id: 'b-medcx-0212',
+   lec: 'medcx',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   checked: null,
+   pbox: {
+     patient: 'Female, 52 years old',
+     cc: '"Here to cement my crown." (2 weeks)',
+     hx: [
+       'Type 2 diabetes; insulin glargine and mealtime aspart',
+       'Hypothyroidism; levothyroxine 75 mcg daily',
+       'No known drug allergies; bus driver'
+     ],
+     findings: [
+       'BP 128/80, pulse 86; shaky, diaphoretic mid-visit',
+       'Glucose 52 mg/dL; 15 g glucose gel given 15 min ago',
+       'Awake, swallows safely; repeat glucose 66 mg/dL'
+     ]
+   },
+   stem: 'Which is the most appropriate next step?',
+   choices: [
+     'Give glucagon 1 mg IM and summon emergency help',
+     'Repeat 15–20 g oral sugar and recheck in 15 min',
+     'Resume cementing since glucose climbed 14 mg/dL',
+     'Wait 15 more min without sugar, then recheck'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'A repeat reading of 66 mg/dL remains hypoglycemic (70 mg/dL or less). Since she is alert and swallows safely, the 15-15 rule calls for another 15 to 20 g of fast oral carbohydrate and a recheck in 15 minutes until levels exceed 70 mg/dL. Glucagon is the tempting wrong option, but it is saved for patients who cannot safely swallow.',
+   why: [
+     'Adult IM glucagon (1 mg) treats severe hypoglycemia when oral intake is unsafe; she remains alert and swallows easily.',
+     'Correct. Repeat glucose of 66 mg/dL stays below 70 mg/dL, so repeat 15–20 g fast oral carbohydrate and recheck after 15 minutes.',
+     'Although glucose climbed from 52 to 66 mg/dL, 66 mg/dL still defines hypoglycemia, so dental care should remain paused.',
+     'Waiting without extra carbohydrate risks prolonged low blood glucose; another 15–20 g dose is required while repeat levels stay at or below 70 mg/dL.'
+   ],
+   cue: 'Still 70 or below and swallowing safely? Repeat 15 g sugar, wait 15 minutes.',
+   refs: [
+     'DM-3',
+     'DM-4',
+     'DM-5'
+   ],
+   cc: 'CC16',
+   cc2: [
+     'CC8'
+   ],
+   fk: 'FK6',
+   fk2: [
+     'FK8'
+   ],
+   cog: 2,
+   diff: 2,
+   concept: 'hypoglycemia-conscious',
+   sec: 'medcx-emergencies'
+ },
+ {
+   id: 'b-medcx-0213',
+   lec: 'medcx',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   checked: null,
+   pbox: {
+     patient: 'Male, 57 years old',
+     cc: '"My gums bleed when brushing." (6 months)',
+     hx: [
+       'Type 2 diabetes; metformin 1,000 mg twice daily',
+       'Hyperlipidemia; atorvastatin 20 mg daily',
+       'Smokes 0.5 pack/day; auto mechanic'
+     ],
+     findings: [
+       'BP 126/78, pulse 74; 5–6 mm pockets',
+       'Last A1C: 8.2% (4 months ago)',
+       'Scaling and root planing completed 3 months ago'
+     ]
+   },
+   stem: 'Which ADA summary statement describes his 6-month A1C outlook and disease relationship?',
+   choices: [
+     'Gum disease directly causes diabetes; SRP replaces metformin',
+     'A1C gains peak at 3 months, reversing by 6 months',
+     'High A1C occurs apart from shared tobacco risk factors',
+     'A1C drops more by 6 months; causality stays unproven'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'ADA summaries report that nonsurgical periodontal therapy drops A1C by 3 months, with larger declines after 6 months. They also emphasize shared contributors like tobacco use and diet, cautioning that direct causation has not been demonstrated. The tempting wrong answer claims the A1C drop peaks at 3 months and rebounds, conflicting with the 6-month evidence.',
+   why: [
+     'Direct causation has not been shown, and periodontal treatment complements rather than replaces prescribed diabetes medication.',
+     'Evidence documents larger A1C declines after 6 months than at 3 months, not a rebound by 6 months.',
+     'Periodontal disease and systemic conditions share several contributors, such as tobacco use and suboptimal diet, rather than acting independently.',
+     'Correct. Larger A1C reductions appear after 6 months post-SRP, yet direct causation remains unestablished.'
+   ],
+   cue: 'Lower A1C at 3 months, more at 6—still linked, not proven causal.',
+   refs: [
+     'DM-7',
+     'PSY-2'
+   ],
+   cc: 'CC9',
+   cc2: [
+     'CC22'
+   ],
+   fk: 'FK5',
+   fk2: [
+     'FK6'
+   ],
+   cog: 2,
+   diff: 2,
+   concept: 'diabetes-perio-bidirectional',
+   sec: 'medcx-diabetes'
+ },
+ {
+   id: 'b-medcx-0214',
+   lec: 'medcx',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   checked: null,
+   pbox: {
+     patient: 'Female, 64 years old',
+     cc: '"Here for my crown prep." (3 weeks)',
+     hx: [
+       'Hypertension; amlodipine 5 mg, hydrochlorothiazide 25 mg daily',
+       'Physician letter clears elective care at BP ≤170/98',
+       'Osteoarthritis; no drug allergies'
+     ],
+     findings: [
+       'Asymptomatic; no headache or chest pain',
+       'Initial BP 168/94 mm Hg; pulse 76',
+       'Repeat BP (5 min): 164/92 mm Hg'
+     ]
+   },
+   stem: 'According to the ADA outpatient hypertension guide, what is the best action?',
+   choices: [
+     "Proceed; BP fits physician's written limit",
+     'Postpone care and refer back to her physician',
+     'Proceed while checking BP every 10–15 minutes',
+     'Reschedule until BP stays below 140/90 mm Hg'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: "Per the ADA guide, an initial blood pressure above 160/100 warrants a repeat check; elective dentistry may continue if the second measurement drops lower or falls inside a physician's written guidance. Her asymptomatic repeat of 164/92 mm Hg stays beneath her 170/98 mm Hg clearance, so treatment proceeds. The tempting wrong choice defers care solely because 164/92 exceeds 160/100, missing that written-guidance exception.",
+   why: [
+     'Correct. ADA guidance lets elective care continue when a confirmed reading over 160/100 remains within written physician parameters (164/92 ≤ 170/98).',
+     'Deferral and referral apply when readings stay over 160/100 without written physician permission.',
+     'Checking BP every 10–15 minutes is advised for urgent care at confirmed 160–180/100–109 mm Hg, not cleared elective care.',
+     'A threshold of 140/90 marks stage 2 hypertension, not the ADA deferral cutoff for elective dentistry.'
+   ],
+   cue: 'Over 160/100 repeated: lowered OR within written physician limits means proceed.',
+   refs: [
+     'BP-3',
+     'BP-1'
+   ],
+   cc: 'CC8',
+   cc2: [
+     'CC9'
+   ],
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'bp-elective-deferral',
+   sec: 'medcx-vitals-bp'
+ },
+ {
+   id: 'b-medcx-0215',
+   lec: 'medcx',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   checked: null,
+   pbox: {
+     patient: 'Female, 12 years old',
+     cc: '"Here for her routine cleaning." (6 months)',
+     hx: [
+       'Acute lymphoblastic leukemia; chemo cycle day 11',
+       'No central venous catheter',
+       'Ondansetron PRN; no drug allergies'
+     ],
+     findings: [
+       'Temp 36.8 °C; pulse 86; no swelling',
+       'No caries; elective cleaning and sealants planned',
+       'Labs today: platelets 95,000/mm³; ANC 820/mm³'
+     ]
+   },
+   stem: 'Following AAPD 2022 best practices, which plan is most appropriate today?',
+   choices: [
+     'Complete cleaning and sealants since platelets exceed 60,000/mm³',
+     'Give one amoxicillin dose and finish the cleaning today',
+     'Schedule the cleaning in a hospital with platelet support',
+     'Defer elective cleaning and sealants until blood counts recover'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Under AAPD 2022 best practices, an ANC below 1,000/mm³ calls for deferring elective dental care, even when platelets exceed 60,000/mm³. Cycle day 11 falls within the typical nadir period (counts drop days 5–7 and stay low 14–21 days), and she has no emergency. The tempting wrong answer gives single-dose amoxicillin, confusing elective deferral with emergency antibiotic discussions.',
+   why: [
+     'Platelets of 95,000/mm³ clear the 60,000/mm³ AAPD floor, yet an ANC of 820/mm³ still requires deferring elective care.',
+     'Single-dose prophylaxis discussions apply to dental emergencies when ANC is under 1,000/mm³, and IDSA/ASCO limit antibacterial prophylaxis to expected ANC below 500/µL lasting 7 days or more.',
+     'Hospital-based care with platelet support targets medically necessary treatment when platelets fall below 60,000/mm³, not elective hygiene at 95,000/mm³.',
+     'Correct. With ANC below 1,000/mm³ and no emergency, AAPD defers elective treatment until counts recover.'
+   ],
+   cue: 'AAPD chemo: ANC under 1,000 defers elective care even if platelets look fine.',
+   refs: [
+     'CH-5',
+     'CH-6',
+     'CH-9',
+     'CH-4'
+   ],
+   cc: 'CC8',
+   cc2: [
+     'CC9'
+   ],
+   fk: 'FK6',
+   fk2: [
+     'FK5'
+   ],
+   cog: 3,
+   diff: 3,
+   concept: 'chemo-dental-thresholds',
+   sec: 'medcx-cancer-mronj'
+ },
+ {
+   id: 'b-medcx-0216',
+   lec: 'medcx',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   checked: null,
+   pbox: {
+     patient: 'Female, 33 years old',
+     cc: '"My upper left tooth broke and hurts." (4 days)',
+     hx: [
+       'Pregnant, 33 weeks; prenatal vitamin daily',
+       'Gestational diabetes, diet-controlled',
+       'No drug allergies; never smoked'
+     ],
+     findings: [
+       'BP 118/74, pulse 82',
+       'Tooth 14: vertical fracture, buccal swelling, percussion-tender',
+       'Periapical radiograph needed prior to extraction'
+     ]
+   },
+   stem: 'Which plan follows ADA guidance and drug labeling for tooth 14?',
+   choices: [
+     'Delay extraction until delivery to avoid radiographs and anesthesia',
+     'Extract today using nitrous oxide sedation and prescribe ibuprofen',
+     'Extract today with lidocaine and epinephrine; ask her obstetrician',
+     'Extract today using plain mepivacaine and prescribe doxycycline'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Urgent dental treatment, dental imaging, and local anesthetics with or without epinephrine remain safe throughout pregnancy. For pain relievers, ADA suggests consulting the obstetrician because FDA deemed published data too limited to issue recommendations. At 33 weeks, nitrous oxide and ibuprofen are avoided (ductus arteriosus closure), and doxycycline can permanently stain fetal teeth. The tempting wrong choice pairs safe plain mepivacaine with doxycycline.',
+   why: [
+     'ADA and ACOG agree urgent extractions, radiographs, and local anesthesia remain safe throughout pregnancy, whereas delaying care risks worsening problems.',
+     'ADA advises avoiding nitrous oxide during pregnancy, and ibuprofen labeling avoids NSAIDs from about 30 weeks onward because of premature closure of the fetal ductus arteriosus.',
+     'Correct. Urgent extraction using lidocaine with epinephrine is safe at 33 weeks, and analgesic choice should be coordinated with her obstetrician.',
+     'Plain mepivacaine is safe, yet tetracyclines such as doxycycline during the last half of pregnancy cause permanent yellow-gray-brown tooth discoloration.'
+   ],
+   cue: '33 weeks emergency: extract now with epi; no nitrous, no ibuprofen, no doxycycline.',
+   refs: [
+     'PG-1',
+     'PG-4',
+     'PG-5',
+     'PG-6',
+     'PG-7'
+   ],
+   cc: 'CC1',
+   cc2: [
+     'CC20'
+   ],
+   fk: 'FK6',
+   fk2: [
+     'FK8'
+   ],
+   cog: 2,
+   diff: 2,
+   concept: 'pregnancy-emergency-timing',
+   sec: 'medcx-pregnancy'
+ },
+ {
+   id: 'b-medcx-0217',
+   lec: 'medcx',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   checked: null,
+   pbox: {
+     patient: 'Male, 69 years old',
+     cc: '"My lower right tooth cracked." (3 weeks)',
+     hx: [
+       'Atrial fibrillation; warfarin 4 mg daily (INR 2.4 yesterday)',
+       'Hypertension; lisinopril 10 mg daily',
+       'No drug allergies; never smoked'
+     ],
+     findings: [
+       'BP 130/80, pulse 74; no abscess',
+       'Tooth 31: gross caries, nonrestorable',
+       'Asks if tranexamic acid rinse replaces gauze and sutures'
+     ]
+   },
+   stem: 'If his physician prescribes tranexamic acid rinse, which plan follows SDCEP and ADA guidance?',
+   choices: [
+     'Hold warfarin beforehand and use tranexamic acid rinse alone',
+     'Continue warfarin; add the rinse to standard local measures',
+     'Continue warfarin; replace pressure and sutures with the rinse',
+     'Postpone until INR drops below 1.5, then suture'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'At an INR of 2.4 (within therapeutic range, well below 3.5), warfarin continues without interruption because thromboembolic risks outweigh prolonged bleeding. SDCEP states that if a physician prescribes tranexamic acid mouthwash, it serves as an adjunct alongside local measures—never a substitute for pressure, hemostatic agents, or sutures. The tempting wrong answer keeps warfarin going but replaces physical hemostasis with the rinse.',
+   why: [
+     'Stopping warfarin elevates thromboembolism, stroke, and MI risks, and tranexamic acid rinse does not replace local hemostatic measures.',
+     'Correct. Warfarin stays active at INR 2.4, and physician-prescribed tranexamic acid mouthwash complements standard local hemostatic measures.',
+     'SDCEP specifies that tranexamic acid mouthwash is an adjunct and must not replace mechanical pressure, dressings, or sutures.',
+     'Uncomplicated extraction is safe at an INR of 3.0 or less (and up to 3.5 per AAOM); postponing to reach 1.5 adds unnecessary thrombotic risk.'
+   ],
+   cue: 'Keep warfarin at INR 2.4; TXA rinse joins local measures, never replaces them.',
+   refs: [
+     'AC-1',
+     'AC-5',
+     'PXB-6'
+   ],
+   cc: 'CC8',
+   cc2: [
+     'CC9'
+   ],
+   fk: 'FK8',
+   fk2: [
+     'FK6'
+   ],
+   cog: 2,
+   diff: 2,
+   concept: 'local-hemostasis',
+   sec: 'medcx-bleeding'
+ },
+ {
+   id: 'b-medcx-0218',
+   lec: 'medcx',
+   type: 'mcq',
+   fmt: 'not',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   checked: null,
+   pbox: {
+     patient: 'Male, 34 years old',
+     cc: '"He fell off his chair and started jerking." (1 minute)',
+     hx: [
+       'Epilepsy; levetiracetam 500 mg twice daily',
+       'Mild asthma; albuterol inhaler as needed',
+       'Allergy: sulfa drugs (rash); restaurant manager'
+     ],
+     findings: [
+       'Generalized seizure on the carpeted waiting-room floor',
+       'Nearby tables cleared; staff started timing the event',
+       'No head trauma observed; collar loosened'
+     ]
+   },
+   stem: 'Which action is NOT recommended by CDC bystander seizure first aid while he is actively seizing?',
+   choices: [
+     'Give mouth-to-mouth rescue breaths if breathing briefly pauses',
+     'Turn him gently onto one side with his mouth downward',
+     'Time the episode to check whether it exceeds 5 minutes',
+     'Call emergency services if another seizure follows soon afterward'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'During an active seizure, CDC bystander guidance advises against giving mouth-to-mouth breaths because breathing usually restarts spontaneously afterward. Rolling him gently onto his side with his mouth facing downward protects the airway, while timing tracks the 5-minute threshold and watches for rapid recurrence. The tempting wrong choice is questioning the side-lying position, which actually helps keep the airway clear.',
+   why: [
+     'Correct. CDC instructs bystanders not to perform mouth-to-mouth breaths during a seizure since breathing normally resumes on its own.',
+     'Placing someone gently on their side, mouth facing the floor, is CDC guidance for protecting the airway.',
+     'Timing the seizure is recommended by CDC so emergency help is called if it runs longer than 5 minutes.',
+     'CDC advises calling 911 when a second seizure starts soon after the first.'
+   ],
+   cue: 'During a seizure: time it, side-lie, clear space—no rescue breaths.',
+   refs: [
+     'EM-11',
+     'EM-7'
+   ],
+   cc: 'CC9',
+   cc2: [
+     'CC16'
+   ],
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'seizure-first-aid',
+   sec: 'medcx-emergencies'
+ },
+ {
+   id: 'b-medcx-0219',
+   lec: 'medcx',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   checked: null,
+   pbox: {
+     patient: 'Male, 61 years old',
+     cc: '"I want to be asleep for these teeth." (3 weeks)',
+     hx: [
+       'Kidney failure; dialysis via chest catheter',
+       'Left forearm AV fistula placed 3 weeks ago',
+       'Hypertension; losartan 50 mg daily'
+     ],
+     findings: [
+       'Pulse 78; no swelling or infection',
+       'Right arm veins faint; prefers left arm',
+       'Teeth 18 and 19: nonrestorable caries'
+     ]
+   },
+   stem: 'Which decision best governs IV sedation access?',
+   choices: [
+     'Use left arm; dialysis runs via chest catheter',
+     'Use left upper arm above the healing fistula',
+     'Use left arm once the patient signs consent',
+     'Use left arm only with dialysis-team approval'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Hemodialysis arm-protection guidance applies to any access limb, including a newly placed, healing arteriovenous fistula while a catheter serves temporarily. Do not place an IV, draw blood, or inflate a blood pressure cuff on that arm unless the dialysis team says it is acceptable. The tempting wrong answer treats the healing fistula as fair game because dialysis currently runs through the chest catheter.',
+   why: [
+     'A healing AV fistula must still be protected even when a temporary chest catheter handles dialysis sessions.',
+     'The entire access arm—both proximal and distal to the fistula—should be spared from IV lines and cuff compression.',
+     'Approval must come from the dialysis team rather than patient preference or consent alone.',
+     'Correct. NKF advises against IV placement in an access arm unless the dialysis team approves it.'
+   ],
+   cue: 'Healing fistula still counts: hands off the access arm without dialysis-team approval.',
+   refs: [
+     'CKD-8'
+   ],
+   cc: 'CC8',
+   cc2: [
+     'CC9'
+   ],
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'hemodialysis-access-arm-protection',
+   sec: 'medcx-kidney-liver-endocrine'
+ },
+ {
+   id: 'b-medcx-0220',
+   lec: 'medcx',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   checked: null,
+   pbox: {
+     patient: 'Male, 54 years old',
+     cc: '"My back tooth hurts when I bite." (1 week)',
+     hx: [
+       'Kidney failure; hemodialysis Monday, Wednesday, Friday mornings',
+       'Receives heparin during every dialysis session',
+       'Hypertension; amlodipine 10 mg daily; penicillin allergy'
+     ],
+     findings: [
+       'BP 134/82, pulse 76; no facial swelling',
+       'Tooth 30: vertical fracture, nonrestorable',
+       "Last month's labs: platelets 210,000/mm³; hemoglobin 10.6 g/dL"
+     ]
+   },
+   stem: 'Which scheduling day and preoperative plan is most appropriate for extracting tooth 30?',
+   choices: [
+     'Monday afternoon; no added tests because platelets are normal',
+     'Tuesday; consult nephrologist and add bleeding-time screening',
+     'Wednesday morning; defer tests until after the socket heals',
+     'Friday morning; extract before dialysis without nephrologist review'
+   ],
+   answer: 1,
+   fixed: true,
+   ex: 'Although strong trial evidence is lacking, reviews favor booking invasive procedures off dialysis days—ideally the following day—to limit bleeding from dialysis heparin. Because CKD causes qualitative platelet dysfunction despite normal counts, confer with the nephrologist and obtain bleeding screening (hemoglobin, hematocrit, platelets, and bleeding time) beforehand. The tempting wrong choice picks Monday afternoon based on normal platelets, overlooking same-day heparin and poor platelet function.',
+   why: [
+     'Monday is a dialysis day carrying residual heparin exposure, and a normal platelet count does not rule out CKD-induced platelet dysfunction.',
+     'Correct. Tuesday is the day after Monday dialysis, and nephrologist consultation plus bleeding-time screening addresses impaired platelet function.',
+     'Wednesday is a dialysis day rather than the preferred day after treatment, and bleeding-risk screening belongs before surgery.',
+     'Friday is a dialysis day, and skipping nephrologist consultation overlooks anemia, platelet dysfunction, and heightened infection susceptibility.'
+   ],
+   cue: 'MWF dialysis: extract Tue (day after); count looks normal, check function and consult.',
+   refs: [
+     'CKD-7',
+     'CKD-9'
+   ],
+   cc: 'CC8',
+   cc2: [
+     'CC9'
+   ],
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'ckd-platelet-function-and-bleeding',
+   sec: 'medcx-kidney-liver-endocrine'
+ },
+ {
+   id: 'b-medcx-0221',
+   lec: 'medcx',
+   type: 'mcq',
+   fmt: 'except',
+   pbox: {
+     patient: 'Male, 64 years old',
+     cc: '"My lower right tooth broke." (2 weeks)',
+     hx: [
+       'Kidney failure on Tuesday, Thursday, and Saturday morning hemodialysis',
+       'Arteriovenous fistula in left forearm',
+       'Hypertension taking lisinopril daily',
+       'Wears reading glasses'
+     ],
+     findings: [
+       'Today is Wednesday morning',
+       'BP 134/80 mm Hg (right arm)',
+       'Nonrestorable tooth 30 without swelling'
+     ]
+   },
+   stem: 'Each of the following is appropriate when planning elective extraction of tooth 30 EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Consult his nephrologist before performing surgery',
+     'Avoid placing pressure cuffs on the left arm',
+     'Prefer acetaminophen over routine ibuprofen',
+     'Reschedule for Thursday after morning dialysis'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Thursday is a dialysis day, so extracting right after morning hemodialysis risks residual bleeding from heparin infused during treatment. Dental reviews favor a non-dialysis day, preferably the day after dialysis (Wednesday here), though high-quality evidence for this timing is limited. Consulting his nephrologist may feel unnecessary once scheduling looks right, yet coordinating the surgical plan beforehand remains advisable.',
+   why: [
+     'Reviews advise checking with the nephrologist prior to invasive procedures in hemodialysis patients.',
+     'The left forearm houses his arteriovenous fistula, so cuffs, IVs, and blood draws should stay off that arm unless cleared by the dialysis team.',
+     'NSAIDs lower kidney blood flow and risk kidney injury; KDIGO favors avoiding routine NSAIDs in CKD and lists acetaminophen as an alternative.',
+     'Correct. Thursday afternoon follows a dialysis session, exposing him to residual heparin; the day after dialysis (Wednesday) is preferred.'
+   ],
+   cue: 'Avoid dialysis day; protect the fistula arm; ask the nephrologist.',
+   refs: [
+     'CKD-3',
+     'CKD-7',
+     'CKD-8'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'hemodialysis-invasive-care-timing',
+   sec: 'medcx-kidney-liver-endocrine',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0222',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 32 years old (70 kg)',
+     cc: '"My lower right molar split." (1 week)',
+     hx: [
+       'Moderate hemophilia B (factor IX 3%)',
+       'Receiving prothrombin complex concentrates for surgery',
+       'Mild seasonal rhinitis',
+       'No drug allergies'
+     ],
+     findings: [
+       'BP 122/78 mm Hg',
+       'Nonrestorable tooth 30 without swelling',
+       'Healthy surrounding gingiva'
+     ]
+   },
+   stem: 'Under WFH guidance, which adjunct is most appropriate to add for bleeding control during extraction of tooth 30?',
+   choices: [
+     'Local fibrin sealant and oxidized cellulose',
+     'Oral tranexamic acid tablets started preoperatively',
+     'Intravenous tranexamic acid infused slowly preoperatively',
+     'Intravenous desmopressin infused before the procedure'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Although oral tranexamic acid is usually helpful around extractions in hemophilia, WFH contraindicates this antifibrinolytic whenever prothrombin complex concentrates are given in hemophilia B, owing to thromboembolism risk. Oral tranexamic acid is the most tempting choice because it reduces factor replacement needs in most extractions, but that rule flips here. Local hemostatic measures such as fibrin sealant, oxidized cellulose, and sutures remain safe socket adjuncts.',
+   why: [
+     'Correct. Fibrin sealant and oxidized cellulose support local clot control at the extraction site without the thromboembolic risk of combining tranexamic acid with prothrombin complex concentrates.',
+     'Oral tranexamic acid (typically 25 mg/kg, or 1,750 mg for 70 kg, 3-4 times daily under WFH) is contraindicated during prothrombin complex concentrate therapy in hemophilia B due to thromboembolism risk.',
+     'Slow IV tranexamic acid (10 mg/kg, or 700 mg for 70 kg, 2-3 times daily under WFH) carries the same contraindication with prothrombin complex concentrates in hemophilia B.',
+     'Desmopressin boosts factor VIII and von Willebrand factor but does not raise factor IX, so it offers no hemostatic benefit in hemophilia B.'
+   ],
+   cue: 'Hemophilia B plus PCC: skip tranexamic acid to avoid clots.',
+   refs: [
+     'BLD-1',
+     'BLD-4',
+     'BLD-5',
+     'BLD-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK8',
+   cog: 3,
+   diff: 3,
+   concept: 'hemophilia-b-hemostatic-adjuncts',
+   sec: 'medcx-bleeding',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0223',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 54 years old',
+     cc: '"The socket still throbs badly." (1 day)',
+     hx: [
+       'Mild hemophilia A',
+       'Hypertension taking lisinopril daily',
+       'Chronic kidney disease (eGFR 48 mL/min per 1.73 m²)',
+       'No respiratory disease or drug allergies'
+     ],
+     findings: [
+       'BP 146/88 mm Hg',
+       'Intact clot at tooth 19 socket',
+       'Acetaminophen alone gives minimal relief'
+     ]
+   },
+   stem: 'Which additional analgesic option is most appropriate for this acute severe postoperative pain?',
+   choices: [
+     'Scheduled oral ibuprofen with meals every six hours',
+     'Short-course oral hydrocodone with acetaminophen',
+     'Intramuscular tramadol administered in the office',
+     'Routine oral selective COX-2 inhibitor therapy'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'When pain in hemophilia exceeds acetaminophen relief, WFH advises short-term oral opioids such as hydrocodone, tramadol, or codeine, tapering back to acetaminophen as pain eases. A selective COX-2 inhibitor is the most tempting alternative because it is the lone NSAID exception in hemophilia, yet WFH advises caution in patients with hypertension and renal dysfunction. Both comorbidities are present here, and KDIGO also discourages routine NSAIDs in CKD.',
+   why: [
+     'Nonselective NSAIDs like ibuprofen should not be used in hemophilia and can lower GFR through reduced prostaglandin-dependent kidney perfusion in CKD.',
+     'Correct. Oral hydrocodone is an endorsed option for severe pain in hemophilia when combined with acetaminophen and stepped down as pain improves, avoiding NSAIDs and intramuscular injections.',
+     'Although tramadol is an acceptable oral opioid in hemophilia, WFH advises against giving analgesics by the intramuscular route.',
+     'Selective COX-2 inhibitors are excepted from the general hemophilia NSAID ban, but WFH cautions against them in hypertension and renal dysfunction; he has both.'
+   ],
+   cue: 'Hemophilia pain: avoid IM shots and watch COX-2 with HTN or CKD.',
+   refs: [
+     'BLD-9',
+     'CKD-1',
+     'CKD-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK8',
+   cog: 2,
+   diff: 2,
+   concept: 'hemophilia-analgesic-selection',
+   sec: 'medcx-bleeding',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0224',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 44 years old',
+     cc: '"My molar aches after a deep filling." (1 day)',
+     hx: [
+       'Severe persistent asthma',
+       'Chronic rhinitis with nasal polyps',
+       'Inhaled fluticasone propionate, albuterol as needed',
+       'Wheezing after aspirin 5 years ago'
+     ],
+     findings: [
+       'BP 120/76 mm Hg',
+       'Lungs clear to auscultation',
+       'Tooth 14 tender to biting, no swelling'
+     ]
+   },
+   stem: 'She reports never taking ibuprofen before and asks for it today. Which plan is most appropriate?',
+   choices: [
+     'Give low-dose ibuprofen since aspirin was the trigger',
+     'Give naproxen since nasal polyps lower NSAID risk',
+     'Give acetaminophen noting small cross-sensitivity',
+     'Give aspirin alongside extra albuterol before discharge'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Her asthma, chronic rhinitis with nasal polyps, and aspirin-triggered wheezing fit the aspirin triad and cross-reactive NSAID sensitivity. Low-dose ibuprofen is the most tempting mistake because she has never reacted to ibuprofen specifically, yet all NSAIDs can provoke severe or fatal bronchospasm in aspirin-sensitive patients. Acetaminophen is the preferred alternative because it rarely causes acute bronchoconstriction, although roughly 7% cross-sensitivity is reported.',
+   why: [
+     'Ibuprofen labeling contraindicates its use after aspirin-induced asthma or in the aspirin triad, regardless of dose or prior ibuprofen exposure.',
+     'Nasal polyps and severe persistent asthma raise the risk of NSAID sensitivity rather than lowering it, and naproxen shares cross-reactivity.',
+     'Correct. Acetaminophen usually avoids acute bronchoconstriction in aspirin-sensitive asthma, though patients should be aware of about 7% cross-sensitivity.',
+     'Re-exposing an aspirin-sensitive patient to aspirin can trigger severe, potentially fatal bronchospasm even with bronchodilator coverage.'
+   ],
+   cue: 'One NSAID reaction bans the class; acetaminophen carries ~7% risk.',
+   refs: [
+     'RES-3',
+     'RES-4',
+     'RES-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC9',
+   fk: 'FK8',
+   cog: 2,
+   diff: 2,
+   concept: 'asthma-nsaid-cross-reactivity',
+   sec: 'medcx-asthma-copd',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0225',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 31 years old',
+     cc: '"I am here for a routine cleaning." (6 months)',
+     hx: [
+       'Persistent asthma',
+       'Non-breath-activated fluticasone propionate inhaler twice daily',
+       'Albuterol inhaler as needed',
+       'Oral contraceptive daily'
+     ],
+     findings: [
+       'BP 116/72 mm Hg',
+       'Lungs clear bilaterally',
+       'Pink intact mucosa without white plaques'
+     ]
+   },
+   stem: 'Which counseling point best helps prevent oral candidiasis linked to her daily controller inhaler?',
+   choices: [
+     'Use a spacer and rinse without swallowing',
+     'Swallow plain water right after each puff',
+     'Save fluticasone strictly for acute wheezing',
+     'Replace daily fluticasone with albuterol puffs'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Inhaled corticosteroids commonly cause oral thrush when medication deposits in the mouth and throat. Attaching a spacer or valved holding chamber to a non-breath-activated metered-dose inhaler and rinsing with water then spitting lowers that risk. Swallowing water is the most tempting error because it seems to clear the mouth, yet labeling specifically advises rinsing without swallowing.',
+   why: [
+     'Correct. A spacer reduces oropharyngeal deposition from a non-breath-activated metered-dose inhaler, and rinsing with water and spitting clears residual steroid.',
+     'Swallowing water does not follow labeling instructions to rinse and spit without swallowing after each inhalation.',
+     'Fluticasone is strictly a maintenance controller; it cannot reverse sudden airway narrowing and should not serve as primary acute therapy.',
+     'Albuterol is a short-acting bronchodilator for acute symptoms, not a substitute for daily anti-inflammatory controller maintenance.'
+   ],
+   cue: 'Spacer plus rinse-and-spit keeps steroid thrush away.',
+   refs: [
+     'RES-6',
+     'RES-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC9',
+   fk: 'FK8',
+   cog: 2,
+   diff: 2,
+   concept: 'inhaled-steroid-oral-candidiasis',
+   sec: 'medcx-asthma-copd',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0226',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 38 years old (64 kg)',
+     cc: '"I suddenly cannot catch my breath." (5 minutes)',
+     hx: [
+       'Asthma using fluticasone and albuterol',
+       'No drug or latex allergies',
+       'Sudden wheezing during crown preparation'
+     ],
+     findings: [
+       'Upright, oxygen started, EMS already activated',
+       'Too distressed to inhale albuterol even with spacer',
+       'Pulse 128/min; no hives or throat swelling'
+     ]
+   },
+   stem: 'Which medication should the dental team administer now while awaiting emergency medical services?',
+   choices: [
+     'Fluticasone propionate metered-dose inhaler puffs',
+     'Systemic corticosteroid injection given initially',
+     'Intravenous aminophylline as initial rescue',
+     'Epinephrine 0.3 mg intramuscularly (1:1,000)'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Albuterol is normally preferred over epinephrine in acute asthma because it causes less cardiac beta-1 stimulation. However, when a severely distressed adult cannot cooperate to inhale albuterol even with a spacer, dental emergency reviews advise intramuscular epinephrine (0.3 mg of a 1:1,000 solution) while awaiting EMS. A systemic corticosteroid injection is tempting for inflammation, yet its onset takes several hours, making it ineffective for immediate rescue. (If laryngeal edema also appeared, the event would be anaphylaxis, where epinephrine is the immediate drug of choice.)',
+   why: [
+     'Fluticasone serves only as daily maintenance; it cannot reverse sudden bronchospasm and is unsuitable as primary rescue for severe attacks.',
+     'Corticosteroids take several hours to act and are not recommended as initial acute rescue medication.',
+     'Aminophylline has weak efficacy and substantial toxicity, so emergency reviews advise against using it initially during acute attacks.',
+     'Correct. When an adult in severe bronchospasm cannot use an inhaled beta-2 agonist, giving 0.3 mg of 1:1,000 epinephrine by the intramuscular route provides urgent bronchodilation until EMS delivers oxygen and inhaled therapy.'
+   ],
+   cue: 'Cannot use the inhaler? Give adult epinephrine 0.3 mg IM.',
+   refs: [
+     'RES-7',
+     'RES-8',
+     'RES-9',
+     'RES-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC1',
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'asthma-emergency-transfer',
+   sec: 'medcx-emergencies',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0227',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 68 years old',
+     cc: '"I am here for my checkup." (1 year)',
+     hx: [
+       'End-stage renal disease not on scheduled dialysis',
+       'Ischemic stroke 16 months ago',
+       'Implanted cardiac pacemaker',
+       'Hypertension taking amlodipine daily'
+     ],
+     findings: [
+       'Alert and comfortable at rest',
+       'BP 136/82 mm Hg',
+       'No acute swelling or dental infection'
+     ]
+   },
+   stem: 'Which ASA physical status classification best describes his status for elective dental care?',
+   choices: [
+     'ASA II',
+     'ASA III',
+     'ASA IV',
+     'ASA IV-E'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: 'Under ASA definitions, end-stage renal disease not undergoing regularly scheduled dialysis is severe systemic disease representing a constant threat to life, placing him in ASA IV. ASA III is the most tempting choice because his pacemaker, remote stroke (>3 months ago), and ESRD if he were on regular dialysis all belong there. The emergency modifier "E" does not apply to a routine elective checkup.',
+   why: [
+     'ASA II covers mild systemic disease without substantive limitation, such as well-controlled hypertension alone.',
+     'ASA III includes an implanted pacemaker, stroke more than 3 months ago, and ESRD on regularly scheduled dialysis, not unscheduled ESRD.',
+     'Correct. ESRD not undergoing regularly scheduled dialysis is explicitly listed as an ASA IV condition.',
+     'The "E" suffix applies only to emergencies where delay would markedly raise danger to survival or limb, not elective visits.'
+   ],
+   cue: 'Regular dialysis is ASA III; ESRD without dialysis is ASA IV.',
+   refs: [
+     'ASA-2',
+     'ASA-3',
+     'ASA-4',
+     'ASA-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'history-conditions-and-current-function',
+   sec: 'medcx-history-asa',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-medcx-0228',
+   lec: 'medcx',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 58 years old',
+     cc: '"My lower left tooth broke." (1 week)',
+     hx: [
+       'Decompensated cirrhosis',
+       'Spironolactone daily',
+       'No anticoagulant therapy',
+       'No prior bleeding after dental work'
+     ],
+     findings: [
+       'Platelet count 42,000/µL; INR 1.8',
+       'BP 122/78 mm Hg',
+       'Nonrestorable tooth 19, no spontaneous oozing'
+     ]
+   },
+   stem: 'Which conclusion best guides extraction planning based on his platelet count of 42,000/µL?',
+   choices: [
+     'Individualized physician-guided risk planning is needed',
+     'Platelets below 50,000/µL strictly contraindicate surgery',
+     'Routine platelet transfusion is required before surgery',
+     'Platelet count alone reliably predicts surgical bleeding'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'A 2026 systematic review across causes of thrombocytopenia reported higher postoperative bleeding below 50,000/µL (12.9% vs 4.9%, pooled risk ratio 2.95), yet found no evidence that counts below 50,000/µL strictly contraindicate dental care. Routine platelet transfusion is the most tempting choice because 50,000/µL is traditionally quoted, but international cirrhosis guidelines advise case-by-case decisions rather than routine correction. Elevated von Willebrand factor helps rebalance primary hemostasis in cirrhosis, leaving balance unstable and requiring physician coordination.',
+   why: [
+     'Correct. Elevated bleeding rates below 50,000/µL warrant individualized risk assessment and physician consultation rather than rigid cutoff-driven bans or automatic transfusions.',
+     'Available systematic review evidence does not support treating a platelet count below 50,000/µL as an absolute contraindication to dental surgery.',
+     'International guidance advises against routine lab-triggered correction of hemostatic factors before invasive procedures in cirrhosis; cirrhosis experts also disagreed on whether dental extractions are low-risk or high-risk.',
+     'Prospective data on decompensated cirrhosis showed that bleeding after procedures was not predicted by either PT or platelets, reflecting unstable rebalanced hemostasis.'
+   ],
+   cue: 'Below 50k raises risk, not a blanket ban or automatic transfusion.',
+   refs: [
+     'LIV-1',
+     'LIV-2',
+     'LIV-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC8',
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'cirrhosis-hemostasis-and-labs',
+   sec: 'medcx-kidney-liver-endocrine',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   lec: 'medcx',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   checked: null,
+   id: 'b-medcx-0229',
+   pbox: {
+     patient: 'Female, 66 years old',
+     cc: '"My lower left molar cracked." (4 days)',
+     hx: [
+       'Osteoporosis without prior vertebral fracture',
+       'Oral alendronate 70 mg weekly for 5 years',
+       'No cancer history; takes amlodipine 5 mg daily'
+     ],
+     findings: [
+       'BP 128/76 mm Hg; pulse 70/min',
+       'Nonrestorable tooth 19',
+       'Intact mucosa without exposed bone'
+     ]
+   },
+   stem: 'Her dentist counsels her about medication-related osteonecrosis of the jaw (MRONJ) risk and drug holidays. Per the 2022 AAOMS paper, which statement is accurate?',
+   choices: [
+     'Risk approaches malignancy dosing (up to 5%)',
+     'Risk is below 0.05%; holidays lack consensus',
+     'A 4-year oral drug holiday is now recommended',
+     'Serum CTX testing reliably guides drug holds'
+   ],
+   answer: 1,
+   ex: 'In the 2022 AAOMS position paper, MRONJ risk is much lower in osteoporosis (under 0.05%) than in malignancy (under 5%), and the working group could not reach consensus on recommending routine drug holidays. The most tempting wrong answer is the 4-year oral drug holiday, which came from the older 2014 paper and is no longer a 2022 recommendation. Serum CTX testing has no validated role in guiding dental surgery timing.',
+   why: [
+     'Malignancy-dose antiresorptives carry a much higher risk (under 5%) than osteoporosis regimens (under 0.05%).',
+     'Correct. Osteoporosis-level risk stays under 0.05%, and the 2022 AAOMS group reached no consensus on routine drug holidays.',
+     'The 4-year oral bisphosphonate holiday trigger came from the 2014 paper and is absent from 2022 recommendations.',
+     'Bone turnover markers such as serum CTX are not validated for deciding whether to hold antiresorptive therapy.'
+   ],
+   cue: 'Osteoporosis <0.05% vs cancer <5%; AAOMS 2022 has no holiday consensus, no 4-year rule, no CTX.',
+   refs: [
+     'MR-3',
+     'MR-5'
+   ],
+   cc: 'CC8',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'antiresorptive-risk-and-drug-holiday',
+   sec: 'medcx-cancer-mronj'
+ },
 ];
 
 const cases = [
