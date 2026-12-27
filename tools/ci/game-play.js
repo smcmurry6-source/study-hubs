@@ -871,10 +871,25 @@ async function board(browser, { width, height, still, dark }) {
   } catch (e) { if (shots) await p.screenshot({ path: path.join(shots, `failed-board-${width}.png`) }).catch(() => {}); console.error(at, 'board', bad, errors); throw e; } finally { await ctx.close(); }
 }
 
-/* no WebGL: it says so, and the way back works */
+/* no WebGL: play through the opening with the Canvas renderer */
 async function noWebGL(browser) {
   const { ctx, p } = await open(browser, { width: 390, height: 844, before: () => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : get.call(this, k, ...a); }; } });
-  try { await p.goto(GAME); await phase(p, 'stuck'); if (shots) await p.screenshot({ path: path.join(shots, 'no-webgl.png') }); await p.click('.dp-game #dp-load [data-back]'); await p.waitForSelector('[data-game="deep-pocket"]'); console.log('no WebGL: it says so and goes back to the arcade'); } finally { await ctx.close(); }
+  try {
+    await p.goto(GAME); await p.waitForSelector('#dp-new');
+    assert.ok(await p.isChecked('#dp-simple'));
+    assert.ok(await p.locator('#dp-view').evaluate(c => !!c.getContext('2d')));
+    await p.keyboard.press('Enter'); await p.waitForSelector('#dp-loud');
+    await p.keyboard.press('Tab'); await p.keyboard.press('Enter');
+    await p.waitForFunction(() => document.activeElement.id === 'dp-on');
+    await p.keyboard.press('Shift+Tab');
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'dp-skip');
+    await p.keyboard.press('Enter');
+    await p.waitForSelector('#dp-know'); await p.click('#dp-know');
+    await p.click('#dp-around'); await phase(p, 'home');
+    if (shots) await p.screenshot({ path: path.join(shots, 'no-webgl.png') });
+    await p.click('#dp-tonight'); await phase(p, 'title');
+    console.log('no WebGL: simple graphics through the first day');
+  } finally { await ctx.close(); }
 }
 
 /* a sound file of the right length with next to nothing in it: a click where the player looks for one, then a hum */
@@ -886,6 +901,22 @@ function hum(seconds) {
 async function sound(browser) {
   const size = { width: 320, height: 568 }, asked = [], ends = p => Math.max(...Object.values(SOUND.cues[p]).map(c => c.at(-2) + c.at(-1))) + .2, files = {}; let broken = '';
   const sounds = (route, f) => { const name = f.split('.')[0]; assert.equal(f, `${name}.${SOUND.files[name][0]}.mp3`); asked.push(name); if (broken && name.startsWith(broken)) return route.fulfill({ status: 404 }); return route.fulfill({ body: files[name] || (files[name] = hum(SOUND.cues[name] ? ends(name) : SOUND.airs[name] ? SOUND.airs[name].seconds + .6 : SOUND.songs[name.split('-')[0]].seconds + 2)), contentType: 'audio/wav' }); };
+  {
+    const { ctx, p } = await open(browser, { ...size, sounds, before: () => { window.DP_SOUND = '/sounds/'; } });
+    try {
+      // Delay the script past consent. A fresh gesture must start the player in the film.
+      let release;
+      const gate = new Promise(resolve => { release = resolve; });
+      await p.route('**/game/sound.js*', async route => { await gate; await route.fulfill({ path: path.join(root, 'hubs/boards/game/sound.js') }); }, { times: 1 });
+      await p.goto(GAME); await p.click('#dp-new'); await p.click('#dp-loud');
+      release();
+      await p.waitForFunction(() => window.BoardsPocketSound && window.game.sound.doing === 'waiting');
+      assert.equal(await p.evaluate(() => window.game.sound.state.ctx), null);
+      await p.click('#dp-on');
+      await p.waitForFunction( () => window.game.sound.state.ctx === 'running');
+    } finally { await ctx.close(); }
+    asked.length = 0;
+  }
   const { ctx, p, errors, events } = await open(browser, { ...size, sounds, before: () => { window.DP_SOUND = '/sounds/'; } }), { answer } = hands(p, events, async () => {});
   const now = () => p.evaluate(() => { const { node, ac, ...s } = window.game.sound.state; return s; }), until = (what, f, ...a) => p.waitForFunction(f, a, { timeout: 15000 }).catch(async () => { throw new Error(`${what}: ${JSON.stringify(await now())}`); }), start = async () => { await phase(p, 'title'); await p.evaluate(() => window.game.world.setSpeed(8)); await p.waitForTimeout(400); };
   try {

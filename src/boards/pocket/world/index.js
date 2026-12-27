@@ -8,7 +8,7 @@ const sparks = require('./sparks.js'), burrow = require('./burrow.js'), clinic =
 
 /* o: { canvas, root (the box the game fills), url(file), onLost() } */
 module.exports = async function open(o) {
-  const cv = o.canvas, root = o.root, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv = o.canvas, root = o.root; let calm = o.simple || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const V = { s: 3, ax: 160, ay: 160, x: 10, y: 0, ts: 3, tax: 160, tay: 160, tx: 10, ty: 0, dpr: 1, snap: true, near: 1, wide: false };
   const w = { E: null, V, calm, area: null, pace: 1, stopT: 0, shakeK: 0, flash: 0, flashC: [1, .97, .85], ab: 0, punch: 0, time: 0, span: null };
   let mode = 'fight', where = 'gumwood', last = 0, drawn = 0, owed = 0, tweens = [], raf = 0, closed = false, W = 1, H = 1;
@@ -45,7 +45,7 @@ module.exports = async function open(o) {
   /* a point in the burrow, in page pixels: where it is now, or (t) where the camera is heading */
   const view = (p, t) => mode === 'fight' ? { x: ((t ? V.tax : V.ax) + p.x - (t ? V.tx : V.x)) * (t ? V.ts : V.s), y: ((t ? V.tay : V.ay) - p.y + (t ? V.ty : V.y)) * (t ? V.ts : V.s) } : { x: 0, y: 0 };
   function resize() {
-    W = Math.max(1, root.clientWidth); H = Math.max(1, root.clientHeight); V.dpr = Math.min(3, devicePixelRatio || 1);
+    W = Math.max(1, root.clientWidth); H = Math.max(1, root.clientHeight); V.dpr = w.E && w.E.simple ? 1 : Math.min(3, devicePixelRatio || 1);
     cv.width = Math.round(W * V.dpr); cv.height = Math.round(H * V.dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
     if (api.onresize) api.onresize(); frameUp(true);
   }
@@ -65,7 +65,7 @@ module.exports = async function open(o) {
     // The fight's clock runs on; only the drawing waits for a slow machine. Never more than three frames waiting to be drawn;
     // and where one takes over 30 ms (no graphics chip, an old phone), the next waits as long again, so taps, sheets and
     // text always get half the time
-    const left = w.E.waiting(now), slow = w.E.cost > 30; if (left > (slow ? 0 : 2) || (slow && now - drawn < w.E.cost * 2)) return;
+    const left = w.E.waiting(now), slow = w.E.cost > 30; if (w.E.simple && now - drawn < 80) return; if (left > (slow ? 0 : 2) || (slow && now - drawn < w.E.cost * 2)) return;
     drawn = now; dt = owed; owed = 0;
     // whole-pixel drawing, with the leftover fraction of the camera handled when it's scaled up, so scrolling stays smooth
     const fx = V.ax - V.x, fy = mode === 'fight' ? V.ay + V.y : V.ay - V.y, rx = Math.floor(fx) - fx, ry = Math.floor(fy) - fy, k0 = [V.ax, V.ay, V.y];
@@ -128,7 +128,9 @@ module.exports = async function open(o) {
     },
   };
 
-  w.E = await Engine(cv, ART, o.url, () => { if (!closed) o.onLost(); });
+  w.E = await Engine(cv, ART, o.url, () => { if (!closed) o.onLost(); }, o.simple);
+  if (w.E.simple) w.calm = calm = true;
+  api.simple = !!w.E.simple;
   if (o.gone && o.gone()) { api.close(); return api; }
   B.dress();
   { const r = w.E.SPR.timA.f[0]; art.timmy = w.E.still('timA', 0, { crop: [Math.max(0, r[4] - 24), 1, 46, 38] }); }

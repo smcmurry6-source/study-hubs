@@ -1,0 +1,16 @@
+# Deep Pocket phone week
+
+Use the PR's Cloudflare Preview link with `/hubs/boards/#more/arcade/deep-pocket`. Look for the Preview badge. Use the same browser and the same link each day. Switching test accounts or adding a persona to the link clears browser storage. Use only made-up names. No class account is needed.
+
+- Play a day and time a night from choosing the path through pay. Pause during a fight, close and reopen, then check your answers, money and place.
+- Turn the phone sideways. Zoom out over the harbor and check the lighting and responsiveness. In **?**, choose **Simple graphics**, then reopen the game. Compare readability and speed. Try Reduce Motion and VoiceOver or TalkBack.
+- On iPhone, turn off silent mode, choose sound promptly and tap again. Try headphones and the phone speaker. Listen for missing, harsh or looping sounds, especially coins, bells and the train. See the [listening list](../dp-20/README.md#listen-on-headphones-and-a-phone).
+- After loading, briefly disconnect and reconnect. No need to fill your phone. If saving fails, keep the tab open, free space and retry.
+
+Report phone, OS, browser, orientation, settings, screen, steps, expected and actual result, night duration and whether it happened twice. Include a cropped screenshot if useful. Tell Sam right away if the preview reports a blocked production request or progress disappears.
+
+## Before the week
+
+Chromium with WebGL disabled, reduced motion and 4× CPU throttling reached the practice on preview fixtures. Inspected the accessibility tree and tried keyboard navigation, delayed sound activation, simulated quota failure and retry, and opening Tonight after going offline. Checked 320 × 568, 568 × 320, [390 × 844](phone.png) and [1280 × 800](laptop.png). The screenshots show the storage warning. The simple renderer uses the portrait painter and sprite depth order. It omits dynamic lighting, particle effects and custom floor and wall patterns. Check overlap on furnished practices.
+
+Record the seven days and anonymized findings in the game task. Leave DP-21 open until the week and fixes are complete. Real device speed, spoken feedback, Safari sound and night lengths remain unverified.

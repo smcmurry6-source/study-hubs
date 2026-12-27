@@ -14,7 +14,19 @@ const ID = 'deep-pocket', LAST = 'finale', QUIET = ['path', 'pick', 'charm', 'ca
 /* root: the hub's arcade stage. url(file): a file next to this one. Returns { close, phase, and what the tests read } */
 module.exports = function open(root, engine, url) {
   const page = openPage(root, new URL(url('icons.webp'), document.baseURI).href), $ = page.$, tried = id => (engine.state.seen || {})[id], last = id => { const a = tried(id); return a ? !!a.last : null; };      // the hub's record: { n, c, last }
-  const save = saves.open(localStorage), sync = saves.sync(save, { ...server, onTake: () => refresh() });
+  const warn = () => { if (page.el.isConnected && !$('storage').open) $('storage').showModal(); };
+  const save = saves.open(localStorage, Date.now, warn), sync = saves.sync(save, { ...server, onTake: () => refresh() });
+  $('risk').onclick = () => $('storage').close();
+  $('retry').onclick = () => {
+    if (save.retry()) $('storage').close();
+    else { $('storageText').setAttribute('role', 'alert'); $('storageText').textContent = 'Still unable to save. Keep this tab open and check your storage.'; }
+  };
+  const simpleKey = 'boards-pocket-simple';
+  try { $('simple').checked = localStorage.getItem(simpleKey) === '1'; } catch (e) { /* default */ }
+  $('simple').onchange = () => {
+    try { localStorage.setItem(simpleKey, $('simple').checked ? '1' : '0'); }
+    catch (e) { $('simple').checked = !$('simple').checked; page.say('Could not save graphics preference.'); }
+  };
   const hears = () => save.asked && save.sound;
   const outside = () => W && W.sky ? { ...heard(W.sky), color: tint(W.sky) } : {};
   /* where tonight is: the region of the night that's on or was left in the middle; between nights the one that was picked, or else whichever story is under way, then one that hasn't begun, then each in turn.
@@ -462,7 +474,7 @@ module.exports = function open(root, engine, url) {
   /* a [data-back] tap is the hub's: it closes the game and shows the arcade again */
   const back = () => { const b = document.createElement('button'); b.setAttribute('data-back', ''); b.hidden = true; page.el.append(b); b.click(); };
   const leave = () => { if (!n || e) back(); else {
-    $('leave').querySelector('p').textContent = weekly ? 'Open Classmates and continue the weekly challenge on this device. Your regular night is saved separately.' : leaveText;
+    $('leave').querySelector('p').textContent = !save.saved ? 'This device couldn’t save your progress. Leaving may lose it.' : weekly ? 'Open Classmates and continue the weekly challenge on this device. Your regular night is saved separately.' : leaveText;
     $('leave').showModal();
   } };
   $('exit').onclick = leave; $('stay').onclick = () => $('leave').close();
@@ -471,6 +483,7 @@ module.exports = function open(root, engine, url) {
     const t = ev.target, mine = page.el.contains(t) || t === document.body || t === document.documentElement; if (!mine || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
     if (ev.key === 'Tab') return trap(ev); if (ev.repeat && !(phase === 'place' && things.holding && /^Arrow/.test(ev.key))) return;
     const k = ev.key.toLowerCase(), d = +k, on = phase === 'question' ? now : phase === 'chart' ? day.sheet : null; let used = true;
+    if (phase === 'opening' && (k === 'enter' || k === ' ') && t.closest?.('button')) return;
     if (phase === 'opening' && intro.key(k)) { /* the film's */ } else if (phase === 'place' && things.key(k)) view.show(); else if (k === 'escape') { if (['class', 'visit', 'waiting', 'rooms', 'decor', 'people', 'title', 'library', 'paper', 'board'].includes(phase)) home0(); else if (phase === 'place') { sound.play('tap'); W.rest(); home(true); } else leave(); } else if (['home', 'place', 'visit'].includes(phase) && view.key(k)) { /* looked around */ }
     else if (on && d >= 1 && d <= 5) on.pick(d - 1); else if (on && k === 's') on.lock(true); else if (on && k === 'n') on.lock(false); else if (phase === 'chart' && k === 'b') on.box();
     else if (phase === 'play' && d >= 1 && d <= 9) { if (S.choose) takeOne(d - 1); else playCard(d - 1); } else if (phase === 'play' && k === 'e') endTurn();
@@ -483,7 +496,7 @@ module.exports = function open(root, engine, url) {
   }
   /* the hub's page is still behind the game: Tab goes round inside it */
   function trap(ev) {
-    const f = page.all('button:not(:disabled),summary,a[href]').filter(b => b.getClientRects().length); if (!f.length) return;
+    const f = page.all('button:not(:disabled),summary,a[href]').filter(b => b.tabIndex >= 0 && !b.closest('[inert]') && b.getClientRects().length); if (!f.length) return;
     const at = f.indexOf(document.activeElement); if (ev.shiftKey ? at <= 0 : at === f.length - 1 || !page.el.contains(document.activeElement)) { ev.preventDefault(); f[ev.shiftKey ? f.length - 1 : 0].focus(); }
   }
   document.addEventListener('keydown', keys, true);
@@ -495,7 +508,9 @@ module.exports = function open(root, engine, url) {
     page.close(); sound.close(); if (W) W.close();
   }
   function stuck(text) {
-    n = S = null; if (W) W.close(); sound.song(null); sound.air(null); const l = $('load') || document.createElement('div'); l.id = 'dp-load'; l.className = ''; l.innerHTML = '<div><p></p><button type="button" class="dp-go" data-back>Back to the arcade</button></div>'; l.querySelector('p').textContent = text; page.el.append(l); setPhase('stuck'); l.querySelector('button').focus();
+    n = S = null; if (W) W.close(); sound.song(null); sound.air(null); const l = $('load') || document.createElement('div'); l.id = 'dp-load'; l.className = ''; l.innerHTML = '<div><p></p><button type="button" class="dp-go" data-back>Back to the arcade</button></div>'; l.querySelector('p').id = 'dp-error'; l.querySelector('button').setAttribute('aria-describedby', 'dp-error');
+    l.querySelector('p').textContent = save.saved ? text : 'The game stopped and this device couldn’t save your progress.';
+    for (const child of page.el.children) if (child !== l && child !== $('storage')) child.inert = true; page.el.append(l); setPhase('stuck'); l.querySelector('button').focus();
   }
 
   const titles = engine.loadScript(url('open.js')); titles.catch(() => { /* it opens as it did before there was a title */ });
@@ -506,7 +521,7 @@ module.exports = function open(root, engine, url) {
     let pictures = true; try { await engine.figures(); } catch (e) { pictures = false; }
     if (closed) return; bank = bankOf.make(engine.questions, pictures);
     try {
-      const w = await world({ canvas: $('view'), root: page.el, url, when: () => ({ ...window.DP_WHEN, ...hour0 }), gone: () => closed, onLost: () => stuck('The graphics stopped on this device. Your answers and money are saved. Open the game again to carry on.') });
+      const w = await world({ simple: $('simple').checked, canvas: $('view'), root: page.el, url, when: () => ({ ...window.DP_WHEN, ...hour0 }), gone: () => closed, onLost: () => stuck('The graphics stopped on this device. Your answers and money are saved. Open the game again to carry on.') });
       if (closed) { w.close(); return; } W = w; fetched('gumwood').catch(() => { /* asked for again when a night begins */ });
     } catch (e) { if (!closed) { console.error(e); stuck('The game couldn’t start in this browser. Try another browser or device. Your questions are all in the Question Bank.'); } return; }
     try { await W.season(); } catch (e) { /* on a plain lawn, then */ } if (closed) return;
@@ -517,6 +532,7 @@ module.exports = function open(root, engine, url) {
     // a night left in the middle comes first. Everyone else lands in the practice
     const go = async () => { const o = owed(); if (o) { if (!await arrived()) return; const l = $('load'); if (l) l.classList.add('dp-off'); await tell(o, 'after'); if (closed) return; } if (save.tonight || !intro && !save.fights) { stand(); lobby(); } else home(); };
     try { await titles; intro = window.BoardsPocketOpen.opening({ engine, page, save, sync, sound, world: W, fetched, more, phase: () => phase, to: setPhase, day, things, plan, begin, stand, home: () => home(), go, hear, inside: on => { inside = on; }, hour: h => { hour0 = h; }, outside, context }); await intro.title(); } catch (e) { console.error(e); intro = null; await go(); } if (closed) return;
+    if (W.simple) $('simple').checked = true;
     sync.start(); more().catch(() => { /* the paper asks again */ });
     const l = $('load'); l.classList.add('dp-off'); setTimeout(() => { if (phase !== 'stuck') l.remove(); }, 600);
   })();

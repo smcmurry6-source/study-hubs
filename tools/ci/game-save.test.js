@@ -233,3 +233,17 @@ test('weekly bookmarks follow IDs through retirement, never swap in a question o
   const retired = read(['a','c']); eq(retired.next(),undefined); eq(retired.score(),100);
   eq(read(['b'],'Next Monday').next().id,'b');
 });
+
+test('a full device warns once and retry writes the entire pending balance', () => {
+  const device = store(), write = device.setItem;
+  let warnings = 0;
+  const game = saves.open(device, Date.now, () => warnings++);
+  game.earn(10);
+  device.setItem = () => { throw new Error('quota'); };
+  game.earn(20); game.earn(30);
+  assert.equal(game.retry(), false);
+  assert.equal(warnings, 1);
+  device.setItem = write;
+  assert.ok(game.retry());
+  assert.equal(saves.open(device).money, 60);
+});

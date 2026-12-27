@@ -126,15 +126,23 @@ const money = s => Math.max(0, total(s, 'earned') - spent(s));
 const SOUND = Date.UTC(2026, 11, 23, 18);
 /* the save as the game uses it. store: localStorage. Every change starts from what the device holds now, so two tabs of the
    game don't undo each other. dev: this device's line in the purse, kept beside the save */
-function open(store, now = Date.now) {
+function open(store, now = Date.now, onFailure = () => {}) {
   const at = k => { try { return JSON.parse(store.getItem(k)); } catch (e) { return null; } }, put = (k, v) => { try { store.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
-  let s = read(at(KEY)), dev = at(KEY + ':me'), rev = 0; if (typeof dev !== 'string' || !dev) put(KEY + ':me', dev = code()); put(KEY, s);
-  function change(f) { const was = parse(at(KEY)); if (was) s = merge(s, was); if (f) f(s); look(s); rev++; put(KEY, s); return s; }
+  let s = read(at(KEY)), dev = at(KEY + ':me'), rev = 0; let saved = true, identified = typeof dev === 'string' && !!dev;
+  if (!identified) dev = code();
+  function persist() {
+    if (!identified) identified = put(KEY + ':me', dev);
+    const ok = identified && put(KEY, s);
+    if (!ok && saved) onFailure();
+    return saved = ok;
+  }
+  persist();
+  function change(f) { const was = parse(at(KEY)); if (was) s = merge(s, was); if (f) f(s); look(s); rev++; persist(); return s; }
   const mine = f => change(s => { const p = s.purse[dev] || (s.purse[dev] = { n: 0, earned: 0, fights: 0, wins: 0, cases: 0, good: 0, ...tallies(() => 0) }); p.n++; f(p, s); });
   const last = (k, v) => change(s => { s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v }; });
   const get = (k, d) => s.last[k] && s.last[k].v !== null ? s.last[k].v : d;
   return {
-    get data() { return s; }, get rev() { return rev; }, take(other) { s = merge(s, other); return change(); },
+    get data() { return s; }, get rev() { return rev; }, get saved() { return saved; }, retry() { change(); return saved; }, take(other) { s = merge(s, other); return change(); },
     get money() { return money(s); }, get level() { return s.best.level; }, get fights() { return total(s, 'fights'); }, get wins() { return total(s, 'wins'); }, get cases() { return total(s, 'cases'); }, get good() { return total(s, 'good'); },
     /* levels: every room that stands and how far along it is, { op: 1, wait: 1, steri: 2 }; rooms: the ones that were bought */
     get levels() { const at = s.clinic.rooms; return Object.fromEntries(Object.keys(ROOMS).map(r => [r, Math.min(3, Math.max(at[r] || 0, ROOMS[r].own || 0))]).filter(x => x[1])); },

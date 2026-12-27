@@ -70,32 +70,32 @@
   void main(){vec2 s=vec2(gl_FragCoord.x,gl_FragCoord.y);vec2 q=(s-uZc)/uZ+uZc;q=(q/uSc+uO)*uRatio;vec3 c=px(q);if(uAb>0.){c.r=px(q+vec2(uAb,0)).r;c.b=px(q-vec2(uAb,0)).b;}
    vec3 b=texture(uY,q*.5*uYs).rgb;c=c+b*uBl*(1.-c*.45);vec2 v=s/uC-.5;c*=1.-uVg*smoothstep(.32,.95,length(v*vec2(1.05,1.15)));c=mix(c,c*c*(3.-2.*c),.22);c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.08);c=mix(c,uFc,uFl);o=vec4(c,1);}`;
 
-  module.exports = async function Engine(canvas, ART, url, onLost) {
-    const g = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' }); if (!g) throw new Error('This browser has no WebGL 2');
+  module.exports = async function Engine(canvas, ART, url, onLost, simple) {
+    const g = !simple && canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' });
     const prog = (v, f) => { const p = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, v], [g.FRAGMENT_SHADER, f]]) { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(o)); g.attachShader(p, o); } g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(p)); const u = {}, n = g.getProgramParameter(p, g.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const k = g.getActiveUniform(p, i).name.replace('[0]', ''); u[k] = g.getUniformLocation(p, k); } return { p, u }; };
-    const P = { spr: prog(VS_SPR, FS_SPR), lit: prog(VS_FULL, FS_LIT), fx: prog(VS_FX, FS_FX), down: prog(VS_FULL, FS_DOWN), up: prog(VS_FULL, FS_UP), out: prog(VS_FULL, FS_OUT) };
-    g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.pixelStorei(g.UNPACK_ALIGNMENT, 1);
+    const P = g && { spr: prog(VS_SPR, FS_SPR), lit: prog(VS_FULL, FS_LIT), fx: prog(VS_FX, FS_FX), down: prog(VS_FULL, FS_DOWN), up: prog(VS_FULL, FS_UP), out: prog(VS_FULL, FS_OUT) };
+    if (g) { g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.pixelStorei(g.UNPACK_ALIGNMENT, 1); }
     const tex = (f, w, h) => { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, f], [g.TEXTURE_MAG_FILTER, f], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v); if (w) g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, null); return t; };
     /* the sheets, two pictures each: what every pixel is made of, exact, and its shape (which way it faces and how near), in gray at half the
        size. There is room for seven at a time. The first three are always here; the others take turns: the burrow or the practice's rooms, a region's own
        sheet or the practice's people, and one season. The last is the decorations', which atlas.js doesn't know: add(name, where its pictures are); tile(name, is it a floor?) is a wallpaper's number for a sprite's map. use(name) says whose turn it is. A sprite of a sheet that isn't in yet, or whose turn it isn't, isn't drawn */
     const PLACE = { pocket: 0, burrow: 1, rooms: 1, clinic: 2, gumwood: 3, enamel: 3, canals: 3, bridgeworks: 3, papilla: 3, echo: 3, redline: 3, fair: 3, finale: 3, people: 3, yard: 4, winter: 5, spring: 5, summer: 5, fall: 5, every: 5, decor: 6, opening: 6 }, PLACES = 7;
     const names = Object.keys(ART.sheets), sheets = names.map(() => null), SPR = {}, turn = [0, 1, 2, 3, names.indexOf('yard'), names.indexOf('winter'), names.indexOf('decor')], picture = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Could not load ' + n)); i.src = url(n + '.webp'); });
-    const UNITS = [0, PLACES].map(k => Array.from({ length: PLACES }, (_, i) => i + k)), none = [tex(g.NEAREST, 1, 1), tex(g.LINEAR, 1, 1)];
+    const UNITS = [0, PLACES].map(k => Array.from({ length: PLACES }, (_, i) => i + k)), none = g && [tex(g.NEAREST, 1, 1), tex(g.LINEAR, 1, 1)];
     async function load(n) {
       const at = names.indexOf(n); if (sheets[at]) return; const [a, b, s] = await Promise.all([picture(n), picture(n + '-shape'), ART.sheets[n].s || fetch(url(n + '.json')).then(r => { if (!r.ok) throw new Error('Could not load ' + n); return r.json(); })]); if (sheets[at] || E.dead) return;
       ART.sheets[n].s = s;      // a season's frames, Gumwood's and the people's come with their pictures (tools/boards/frames.cjs)
       sheets[at] = up({ a, b }); learn(at);
     }
     /* on the graphics chip. A region that isn't tonight's is let go of there (free), and put back when it's its turn: its pictures stay, for the page's own */
-    const up = s => { s.t = tex(g.NEAREST); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, g.RGBA, g.UNSIGNED_BYTE, s.a); s.u = tex(g.LINEAR); g.texImage2D(g.TEXTURE_2D, 0, g.R8, g.RED, g.UNSIGNED_BYTE, s.b); return s; };
+    const up = s => { if (!g) return s; s.t = tex(g.NEAREST); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, g.RGBA, g.UNSIGNED_BYTE, s.a); s.u = tex(g.LINEAR); g.texImage2D(g.TEXTURE_2D, 0, g.R8, g.RED, g.UNSIGNED_BYTE, s.b); return s; };
     /* its sprites by name. Seasons share some names, and then it's the one whose turn it is */
     const learn = at => { if (!sheets[at]) return; const s = ART.sheets[names[at]].s; for (const k in s) if (!SPR[k] || turn.includes(at)) SPR[k] = { sheet: at, place: PLACE[names[at]], ...s[k] }; };
     const RAMPS = 128, ramp = new Uint8Array(8 * RAMPS * 4); ART.ramps.forEach((r, i) => { for (let j = 0; j < r.length / 6; j++) { const v = parseInt(r.substr(j * 6, 6), 16); ramp.set([v >> 16, v >> 8 & 255, v & 255, 255], (i * 8 + j) * 4); } });
-    const pal = tex(g.NEAREST); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, 8, RAMPS, 0, g.RGBA, g.UNSIGNED_BYTE, ramp);
+    const pal = g && tex(g.NEAREST); if (g) g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, 8, RAMPS, 0, g.RGBA, g.UNSIGNED_BYTE, ramp);
     const NI = 27, NF = 13, ib = new Float32Array(640 * NI), fb = new Float32Array(1400 * NF); let ni = 0, nf = 0;
     const inst = (n, spec) => { const v = g.createVertexArray(), b = g.createBuffer(); g.bindVertexArray(v); g.bindBuffer(g.ARRAY_BUFFER, b); let o = 0; spec.forEach((s, i) => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, s, g.FLOAT, false, n * 4, o * 4); g.vertexAttribDivisor(i, 1); o += s; }); return { v, b }; };
-    const vs = inst(NI, [3, 4, 2, 4, 2, 4, 4, 4]), vf = inst(NF, [4, 4, 4, 1]), v0 = g.createVertexArray();
+    const vs = g && inst(NI, [3, 4, 2, 4, 2, 4, 4, 4]), vf = g && inst(NF, [4, 4, 4, 1]), v0 = g && g.createVertexArray();
     let W = 0, H = 0, R = null; const fbo = (ts, d) => { const f = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, f); ts.forEach((t, i) => g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0 + i, g.TEXTURE_2D, t, 0)); if (d) g.framebufferRenderbuffer(g.FRAMEBUFFER, g.DEPTH_ATTACHMENT, g.RENDERBUFFER, d); g.drawBuffers(ts.map((_, i) => g.COLOR_ATTACHMENT0 + i)); return f; };
     function alloc(w, h) { if (R) { R.t.forEach(t => g.deleteTexture(t)); R.f.forEach(f => g.deleteFramebuffer(f)); g.deleteRenderbuffer(R.d); } W = Math.ceil(w / 32) * 32; H = Math.ceil(h / 32) * 32; const d = g.createRenderbuffer(); g.bindRenderbuffer(g.RENDERBUFFER, d); g.renderbufferStorage(g.RENDERBUFFER, g.DEPTH_COMPONENT24, W, H); const a = tex(g.NEAREST, W, H), b = tex(g.NEAREST, W, H), l = tex(g.LINEAR, W, H), m = [1, 2, 3, 4].map(k => tex(g.LINEAR, W >> k, H >> k)); R = { t: [a, b, l, ...m], d, a, b, l, m, gf: fbo([a, b], d), lf: fbo([l], d), mf: m.map(t => fbo([t])) }; R.f = [R.gf, R.lf, ...R.mf]; }
     const bind = (i, t) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, t); };
@@ -128,11 +128,53 @@
       still(n, f, o = {}) { // one frame, lit once on the page's side: card art and portraits
         const s = SPR[n], r = s.f[f], S = sheets[s.sheet], hw = ART.sheets[names[s.sheet]].w / 2, c = document.createElement('canvas'), pad = o.pad || 0, q = o.crop || [0, 0, r[2], r[3]]; c.width = q[2] + pad * 2; c.height = q[3] + pad * 2; const t = document.createElement('canvas'); t.width = r[2]; t.height = r[3] * 4; const tg = t.getContext('2d', { willReadFrequently: true }); tg.drawImage(S.a, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]); for (let k = 0; k < 3; k++) tg.drawImage(S.b, hw * k + r[0] / 2, r[1] / 2, r[2] / 2, r[3] / 2, 0, r[3] * (k + 1), r[2], r[3]); const d = tg.getImageData(0, 0, r[2], r[3] * 4).data, cx = c.getContext('2d'), out = cx.createImageData(q[2], q[3]);
         for (let y = 0; y < q[3]; y++) for (let x = 0; x < q[2]; x++) { const X = x + q[0], Y = y + q[1], i = (Y * r[2] + X) * 4, j = i + r[2] * r[3] * 4, j2 = j + r[2] * r[3] * 4, m0 = Math.round(d[i] / 4), m = o.map ? (o.map.find(p => p[0] === m0) || [0, m0])[1] : m0; if (!m || X < 0 || Y < 0 || X >= r[2] || Y >= r[3]) continue; const nx = d[j] / 127.5 - 1, ny = d[j2] / 127.5 - 1, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)), L = (o.amb || .3) + .16 * ny + (d[i + 1] / 127.5 - 1) * .95 + .62 * (o.key || 1) * Math.max(0, (-nx * .5 + ny * .62 + nz * .6) * .8 + .2), lv = d[i + 1] < 2 ? 0 : Math.max(0, Math.min(7, Math.floor(L * 8))), k = (m * 8 + lv) * 4, e = 1 + d[i + 2] / 400, p = (y * q[2] + x) * 4; out.data[p] = Math.min(255, ramp[k] * e); out.data[p + 1] = Math.min(255, ramp[k + 1] * e); out.data[p + 2] = Math.min(255, ramp[k + 2] * e); out.data[p + 3] = 255; }
-        cx.putImageData(out, pad, pad); return c.toDataURL(); }
+        cx.putImageData(out, pad, pad); return o.canvas ? c : c.toDataURL(); }
     };
     /* frames handed over but not drawn yet, and how long one really takes: the page's own clock can't tell, since a slow
        machine lets it run ahead while frames pile up. waiting(now) is how many are left; E.cost is in ms */
     await Promise.all(names.slice(0, 3).map(load));
+    if (!g) {
+      // Reuse the portrait painter. Cache only a few megapixels, even after a long film.
+      const ctx = canvas.getContext('2d'), cache = new Map(), list = [];
+      let pixels = 0;
+      const skip = () => {};
+      return Object.assign(E, {
+        simple: true, cost: 0, waiting: () => 0, sent: skip, free: () => cache.clear(),
+        light: skip, shadow: skip, fx: skip,
+        begin(vw, vh) { list.length = 0; E.vw = vw; E.vh = vh; },
+        spr(n, f, x, y, z, o = {}) {
+          if (!E.on(n)) return;
+          const s = SPR[n], r = s.f[f]; if (!r || o && o.show === 0) return;
+          list.push({ n, f, x, y, z: o && o.show === 2 ? -Infinity : z, o: o || {}, r, sheet: s.sheet });
+        },
+        end({ scale, ox, oy, practice }) {
+          ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#302344'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.imageSmoothingEnabled = false;
+          for (const { n, f, x, y, o, r, sheet } of list.sort((a, b) => a.z - b.z)) {
+            const map = o.map && o.map.filter(pair => pair[1] < 128);
+            const key = [sheet, n, f, map].join(':');
+            let pic = cache.get(key);
+            if (!pic) {
+              pic = E.still(n, f, { map, canvas: true });
+              pixels += pic.width * pic.height;
+            } else cache.delete(key);
+            cache.set(key, pic);
+            while (pixels > 4000000 && cache.size > 1) {
+              const id = cache.keys().next().value, old = cache.get(id);
+              pixels -= old.width * old.height; cache.delete(id);
+            }
+            ctx.setTransform(scale, 0, 0, scale, (Math.round(x) - ox) * scale, (Math.round(y) - oy) * scale);
+            if (o.rot) ctx.rotate(o.rot);
+            ctx.scale(o.sx || 1, o.sy || 1);
+            ctx.drawImage(pic, -r[4], -r[5]);
+          }
+          if (practice) {
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.fillStyle = 'rgba(43,31,67,.18)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+          }
+        },
+      });
+    }
     const due = []; let freeAt = 0; E.cost = 0;
     E.sent = now => { const s = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0); g.flush(); if (s) due.push({ s, at: now }); };
     E.waiting = now => {
