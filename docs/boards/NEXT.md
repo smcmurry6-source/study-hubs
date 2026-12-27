@@ -247,7 +247,7 @@ readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
   lean on the Part A hospital-stay rule three times. Re-check the CMS dental page (FIN-6, FIN-7) at each release.
 
 **Professionalism Part B complete** (2026-12-22). All 72 checked, 22 across five cases.
-Next ID is `b-prof-0176`. For Sam's sample, review 0103 on assent, the cognitive level of
+Second questions drafted (2026-12-27): 42 new standalones (`b-prof-0176` to `b-prof-0217`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/prof-second-r1/`). Next ID is `b-prof-0218`. For Sam's sample, review 0103 on assent, the cognitive level of
 0112, the distinction between capacity and competence in 0113 and access to care in 0175.
 At yearly review, recheck the HIPAA access deadlines in HPA-12 and the status of Section 1557.
 Keep the disability law written out and state-specific limits out of keys.
