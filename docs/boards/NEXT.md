@@ -170,7 +170,7 @@ replace the retired 0123, 0133 and 0137 ([history](HISTORY.md); `verify/oms-r1` 
 - Sam's spot check is due: `node tools/boards/item-sheet.js oms --sample 10`.
 
 **Peds is complete at 60** (2026-12-15). Six cases of four, 36 standalones and eight negatives.
-The next free ID is `b-peds-0161`. See `verify/peds-r1` through `peds-r3` for the checks.
+Second questions drafted (2026-12-26): 30 new standalones (`b-peds-0161` to `b-peds-0190`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/peds-second-r1/`). The next free ID is `b-peds-0191`. See `verify/peds-r1` through `peds-r3` for the checks.
 - Recheck all 92 records with `node tools/boards/check-quotes.mjs` on a network that reaches the 45 sources.
   All 347 citations were still unread in Part B. Review the AAPD mepivacaine table (LA-5, 0155–0157),
   the 2018 ADA arrest priorities and AAPD guidance. Read full EN-84 and LA-75 passages before using their exceptions.
