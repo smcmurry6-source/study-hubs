@@ -23,6 +23,7 @@ tool*, this page wins. On *what* the step requires, the other doc wins.
      `outside-sources-for-figures.md`, and `BUILD_SPEC.md` 4.8 (a license record per real image). `diagrams-anima.md`
      describes a Claude skill (`.claude/skills/anima/`). Its rules still apply, and you can read and follow the skill's
      `SKILL.md` as plain instructions.
+   - **Anything drawn**, in the game or out of it: section 6 below, first.
 4. `vault/hubs/boards.md`, then `docs/boards/NEXT.md` (the handoff), then **your brief** (`docs/boards/tasks/T-NN.md`) and
    what it links. Do not read `BUILD_SPEC.md`, `HISTORY.md`, a unit's `items.js` or `src/boards/facts/*.json` whole. Use
    grep or line ranges: `NEXT.md` rule 4 has the commands.
@@ -105,3 +106,25 @@ item 1). So when ChatGPT drafts and a Claude session checks, or the reverse, tha
 **A prompt to start a session** (ChatGPT, Codex or any agent with the repo): "Work on the study-hubs repo, branch
 `claude/boards-hub`. Read `AGENTS.md`, `docs/boards/NEXT.md` and `docs/boards/ANY_AGENT.md`, then do T-21 part B for
 `<unit>` as `docs/boards/tasks/T-21.md` says. Open one PR into `claude/boards-hub`."
+
+## 6. Making art that matches
+
+There are three styles, and a piece in the wrong one gets redone. Work out which one yours is, then read its instructions in full:
+
+| What you're drawing | Style | Read |
+|---|---|---|
+| Anything inside Deep Pocket: germs, people, rooms, props, regions, films | The game's: 3D models in code, baked into lit pixel sprites | [ART_AND_SOUND.md](game/ART_AND_SOUND.md), "How the art is made" and the recipe for what you're making; [the sprite baker](../../tools/pocket/bake/README.md), which says which file to edit and what to run |
+| Timmy's outfits, his place and the trophies, the Crown Harbor collection included | The site's: drawn shapes in code, **not** the game's pixels | [draw-a-seasonal-set](../../vault/how-to/draw-a-seasonal-set.md); [REWARDS.md](game/REWARDS.md) for Crown Harbor |
+| The hub's emblem, masthead and medals | The site's | [every-hub-gets-its-own-art](../../vault/rules/every-hub-gets-its-own-art.md) |
+| Study figures and diagrams | The hubs' figures | [diagram-review](../../vault/rules/diagram-review.md), [diagrams-anima](../../vault/rules/diagrams-anima.md), [figures-teach-the-lecture](../../vault/rules/figures-teach-the-lecture.md) |
+
+Then, for the first three:
+
+1. **Make it in code, with the repo's own tools.** No image generators, and no bought or downloaded art. (Real clinical images in
+   questions are a different thing: `BUILD_SPEC.md` 4.8 and [outside-sources-for-figures](../../vault/rules/outside-sources-for-figures.md).)
+2. **Start from the nearest finished piece.** Reuse its shapes, helpers, palette and light before you write new ones.
+3. **Put it on one sheet beside two or three finished pieces of the same kind**, at the size it's seen, in light and dark where the
+   site has both. Written rules only go so far: the sheet is what shows a mismatch.
+4. **Look at the picture yourself** and fix what doesn't belong, each round. A build that passes can't tell. If your tool can't look
+   at pictures, say so in the PR and don't call the art done.
+5. **Show Sam the sheet**, and keep building meanwhile unless the brief says to wait.
