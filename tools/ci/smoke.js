@@ -1311,7 +1311,7 @@ function lintBoards(A){
       /* Collections (migration_v75): Desert ranch is finished and its bonus not taken yet; claiming it pays (stubbed) */
       const desert = paid => ({ k: 'desert', kind: 'collection', n: 8, have: 8, done: true, pays: true, paid });
       let claimed = 0;
-      await page.route(/supabase\.co\/rest\/v1\/rpc\/get_my_collections/, route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, pays: 1000, collections: [desert(claimed > 0)] }) }));
+      await page.route(/supabase\.co\/rest\/v1\/rpc\/get_my_collections/, route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, pays: 1000, boards: { "ch-pack": 186 }, collections: [desert(claimed > 0)] }) }));
       await page.route(/supabase\.co\/rest\/v1\/rpc\/claim_collections_v2/, route => { claimed++;
         return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, src: 'collection', xp: claimed > 1 ? 0 : 1000, won: claimed > 1 ? [] : ['desert'], crowns: 1000, pays: 1000, collections: [desert(true)] }) }); });
       /* Studying now (migration_v99): two named classmates and one with a bad key (dropped), 4 others */
@@ -1433,11 +1433,11 @@ function lintBoards(A){
             else {
               await page.waitForTimeout(1200);
               const cv = await page.evaluate(() => { const ov = document.querySelector('dialog.tpv .tpv-over'), box = ov.querySelector('.tpv-overin'), d = ov.querySelector('.tco[data-k="desert"]');
-                return { n: ov.querySelectorAll('.tco').length, kinds: [...ov.querySelectorAll('.tco-gh')].map(h => h.textContent.replace(/\s*\d+ of \d+$/, '')),
+                return { progress: ov.querySelector('.tco-group [data-id="ch-pack"] b')?.textContent, harbor: ov.querySelectorAll('.tco-group .tco-p small + b').length, link: !!ov.querySelector('.tco a[href$="/hubs/boards/"]'), n: ov.querySelectorAll('.tco').length, kinds: [...ov.querySelectorAll('.tco-gh')].map(h => h.textContent.replace(/\s*\d+ of \d+$/, '')),
                   desert: d ? d.querySelector('.tco-prog').textContent : '', own: d ? d.querySelectorAll('.tco-p.is-own').length : 0, claim: !!(d && d.querySelector('[data-tp="coll-claim"]')),
                   art: !!(d && d.querySelector('.tco-pic img')), w: box.scrollWidth - box.clientWidth, x: (document.querySelector('[data-tp="over-close"]') || {}).getAttribute && document.querySelector('[data-tp="over-close"]').getAttribute('aria-label'),
                   names: [...ov.querySelectorAll('button')].filter(b => !(b.getAttribute('aria-label') || b.textContent || '').trim()).length }; });
-              if (cv.n !== 35 || cv.kinds.join('|') !== 'Holidays and seasons|Year-round collections|Rare costumes') problems.push(`${name} (${label}): Collections should list 35 (14 sets, 20 year-round, the costumes) under three headings (${JSON.stringify(cv)})`);
+              if (cv.n !== 36 || cv.harbor !== 26 || cv.progress !== "186 of 250" || !cv.link || cv.kinds.join('|') !== 'Boards rewards|Holidays and seasons|Year-round collections|Rare costumes') problems.push(`${name} (${label}): Collections should list 36 (Crown Harbor, 14 sets, 20 year-round, the costumes) under four headings (${JSON.stringify(cv)})`);
               if (!/8 of 8/.test(cv.desert) || cv.own !== 8 || !cv.claim) problems.push(`${name} (${label}): a finished collection should show 8 of 8 and offer its bonus (${JSON.stringify(cv)})`);
               if (cv.w > 1) problems.push(`${name} (${label}): Collections scrolls sideways by ${cv.w}px`);
               if (cv.names) problems.push(`${name} (${label}): ${cv.names} button(s) in Collections have no name`);
@@ -2443,12 +2443,12 @@ function lintBoards(A){
     /* The trophy case and the cards on the design system (phase 4, session 6; vault/tasks/2026-11-12-redesign-trophy-case-and-cards.md).
        A new hub on the game layer whose profile won First Hundred, a run of 25, the Tooth Fairy, the Golden Probe and Full
        Arch in this hub: none of the case's files (widget/trophies.js and .css, widget/hub-art/trophies.js) load with the
-       page; a right answer grows no Full Arch chart and Settings has no Full Arch switch; More, Stats and trophies shows 27
+       page; a right answer grows no Full Arch chart and Settings has no Full Arch switch; More, Stats and trophies shows 29
        trophies, 16 on the Secrets shelf, no Full Arch among them, and Full Arch alone on the Retired shelf as "Full Arch
        (retired)"; a secret not found is its silhouette, its name nowhere in the page or a label; a won trophy is its
        drawing; every button has a fixed data-sht; the scoreboard, a card per lecture and the achievements are under it.
        Without Full Arch won there is no Retired shelf. A trophy the device hasn't seen plays the new card (drawn, "New
-       trophy", in the rank's metal, "... of 27 in your case") and a tap skips it. On the new dashboard the "you" card opens
+       trophy", in the rank's metal, "... of 29 in your case") and a tap skips it. On the new dashboard the "you" card opens
        the case. A card after a level-up card still plays (BUG-116). */
     {
       const json = (route, body) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
@@ -2471,7 +2471,7 @@ function lintBoards(A){
       /* n right answers, as the hub's widget hears them */
       const answer = (page, n) => page.evaluate(n => { const t = document.querySelector('script[data-answered-event]'), e = t && t.getAttribute('data-answered-event');
         for (let i = 0; e && i < n; i++) document.dispatchEvent(new CustomEvent(e, { detail: { correct: true, qid: 'smoke-' + i } })); return !!e; }, n);
-      for (const hub of firstHub) {
+      for (const hub of new Set(firstHub.concat(engineHubs.includes('boards') ? ['boards'] : []))) {
         const name = `${hub}, the trophy case`;
         let { page, got, errs } = await tpage(['answers-100', 'run-25', 'fairy', 'golden', 'fullarch:' + hub], null);
         await page.goto(BASE() + `hubs/${hub}/index.html`); await page.waitForTimeout(3000);
@@ -2490,9 +2490,9 @@ function lintBoards(A){
         else {
           const c = await page.evaluate(() => {
             const q = s => [...document.querySelectorAll(s)], k = b => b.getAttribute('data-k');
-            /* the 27 are the first three shelves; each hub's own eight sit on a shelf of their own under them (Sam, 2026-11-13) */
+            /* the 29 are the first three shelves; each hub's own eight sit on a shelf of their own under them (Sam, 2026-11-13) */
             const main = q('.sht-shelf:not(.is-retired):not(.is-hub) [data-sht="trophy"]'), ret = q('.sht-shelf.is-retired [data-sht="trophy"]');
-            const hubShelves = q('.sht-shelf.is-hub').map(s => ({ h: ((s.querySelector('h3') || {}).textContent || '').trim(), n: s.querySelectorAll('[data-sht="trophy"]').length, keys: [...s.querySelectorAll('[data-sht="trophy"]')].every(b => /:/.test(k(b))),
+            const hubShelves = q('.sht-shelf.is-hub').map(s => ({ boards: !!s.querySelector('[data-k$=":boards"]'), dp: s.querySelectorAll('[data-k^="dp-"] .sht-obj svg').length, h: ((s.querySelector('h3') || {}).textContent || '').trim(), n: s.querySelectorAll('[data-sht="trophy"]').length, keys: [...s.querySelectorAll('[data-sht="trophy"]')].every(b => /:/.test(k(b))),
               medals: s.querySelectorAll('[data-k^="mastery-"] .sht-obj svg').length }));
             const secrets = q('.sht-shelf').filter(s => /^Secrets/.test((s.querySelector('h3') || {}).textContent || ''))[0];
             const boss = document.querySelector('[data-sht="trophy"][data-k="boss"]'), first = document.querySelector('[data-sht="trophy"][data-k="answers-100"]');
@@ -2504,8 +2504,8 @@ function lintBoards(A){
               board: !!document.querySelector('.stx-board .stx-gauge, .stx-board .stx-tiles'), lecs: q('.stx-lec').length, ach: !!document.querySelector('.stx-ach .stx-badges') };
           });
           const lecs = await page.evaluate(() => (window.SH_EXPORT && window.SH_EXPORT.lectures || []).length);
-          if (c.n !== 27 || c.secrets !== 16) problems.push(`${name} (${label}): the case should hold 27 trophies, 16 of them secret (${c.n}, ${c.secrets})`);
-          if (!c.hubShelves.length || c.hubShelves.some(s => s.n !== 8 || !s.keys || s.medals !== 4)) problems.push(`${name} (${label}): the case should have a shelf for this hub with its 8 trophies, each keyed "<trophy>:<hub>", the four mastery medals drawn (${JSON.stringify(c.hubShelves)})`);
+          if (c.n !== 29 || c.secrets !== 16) problems.push(`${name} (${label}): the case should hold 29 trophies, 16 of them secret (${c.n}, ${c.secrets})`);
+          if (!c.hubShelves.length || c.hubShelves.some(s => s.n !== (s.boards ? 23 : 8) || s.dp !== (s.boards ? 15 : 0) || !s.keys || s.medals !== 4)) problems.push(`${name} (${label}): the case should have a shelf for this hub with its 8 trophies and 15 more on Boards, each keyed "<trophy>:<hub>", the four mastery medals drawn (${JSON.stringify(c.hubShelves)})`);
           if (c.arch) problems.push(`${name} (${label}): Full Arch is among the case's trophies (it is retired: only on the Retired shelf, for those who won it)`);
           if (c.ret !== 'fullarch:Full Arch (retired)') problems.push(`${name} (${label}): Full Arch, won here, should sit alone on the Retired shelf as "Full Arch (retired)" (${c.ret || 'none'})`);
           if (!c.boss || c.named) problems.push(`${name} (${label}): a secret not found should be its silhouette, announced as a secret, its name nowhere in the page (${JSON.stringify({ boss: c.boss, named: c.named })})`);
@@ -2542,14 +2542,14 @@ function lintBoards(A){
           const t = await page.evaluate(() => { const el = document.querySelector('.sh-ru-tr');
             return { metal: el.getAttribute('data-metal'), eye: el.querySelector('.sh-ru-lv-eye').textContent, drawn: !!el.querySelector('.sh-ru-lv-coin svg[viewBox="0 0 64 64"]'),
               rare: (el.querySelector('.sh-ru-tr-rare') || {}).textContent || '', css: !!document.getElementById('sh-trophies-css'), frame: getComputedStyle(el).borderTopWidth }; });
-          if (t.metal !== 'gold' || t.eye !== 'New trophy' || !t.drawn || !/3 of 27 in your case/.test(t.rare) || !t.css || t.frame !== '3px')
-            problems.push(`${name} (${label}): the new trophy card should be drawn on the design system ("New trophy", the drawing, "3 of 27 in your case", widget/trophies.css): ${JSON.stringify(t)}`);
+          if (t.metal !== 'gold' || t.eye !== 'New trophy' || !t.drawn || !/3 of 29 in your case/.test(t.rare) || !t.css || t.frame !== '3px')
+            problems.push(`${name} (${label}): the new trophy card should be drawn on the design system ("New trophy", the drawing, "3 of 29 in your case", widget/trophies.css): ${JSON.stringify(t)}`);
           await card.click(); await page.waitForTimeout(800);
           if (await page.$('.sh-ru-tr')) problems.push(`${name} (${label}): a tap didn't skip the trophy card`);
         }
         errs.forEach(e => problems.push(`${name}, the card (${label}): JavaScript error: ${e}`));
         await page.close();
-        notes.push(`${name} (${label}): 27 trophies (16 secret), Full Arch only as retired, the stats under the case, and the new trophy card`);
+        notes.push(`${name} (${label}): 29 trophies (16 secret), Full Arch only as retired, the stats under the case, and the new trophy card`);
       }
       {
         const name = 'dashboard, the trophy case', { page, got, errs } = await tpage(['answers-100', 'fairy'], null);
@@ -2562,7 +2562,7 @@ function lintBoards(A){
           await btn.click();
           const ok = await page.waitForSelector('.dx-dlg .sht-cab', { timeout: 20000 }).catch(() => null); await page.waitForTimeout(600);
           const n = await page.$$eval('.dx-dlg .sht-shelf:not(.is-retired):not(.is-hub) [data-sht="trophy"]', b => b.length);
-          if (!ok || n !== 27) problems.push(`${name} (${label}): the "you" card should open the case with 27 trophies (${n})`);
+          if (!ok || n !== 29) problems.push(`${name} (${label}): the "you" card should open the case with 29 trophies (${n})`);
           const hs = await page.$$eval('.dx-dlg .sht-shelf.is-hub', ss => ss.map(s => s.querySelectorAll('[data-sht="trophy"]').length));
           if (hs.length !== LIVE_HUBS.length || hs.some(x => x !== 8)) problems.push(`${name} (${label}): the case on the dashboard should have a shelf of 8 for each of the ${LIVE_HUBS.length} live hub(s) (${hs.join(', ') || 'none'})`);
           await page.keyboard.press('Escape');

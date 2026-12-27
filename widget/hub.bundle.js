@@ -921,7 +921,7 @@ prizeCard([{ t: "Today's goal met", xp: d.xp, c: d.xp, src: "ring" }], { sub: go
 var wr = d.res || {}, wc = wr["class"] >= 5 ? " · " + fmt(wr["class"]) + " in the class have theirs" : "";
 prizeCard([{ t: "This week’s pennant", xp: d.xp, c: d.xp, src: "week", sub: fmt(wr.n || 100) + " questions since Monday. It’s flying at Timmy’s place" + wc }]);
 HX.say("A new pennant for my place!", "do-hop");
-} else prizeCard([{ t: prizeName(d.src, d.res || {}), xp: d.xp, c: d.xp, src: d.src }]);
+} else if (!d.harbor) prizeCard([{ t: prizeName(d.src, d.res || {}), xp: d.xp, c: d.xp, src: d.src }]);
 if (d.src === "nuke" || d.src === "boss" || d.src === "eve" || d.src === "top") HX.say(d.src === "nuke" ? "Ten thousand! Go spend it." : "Nice hit!", "do-hop");
 paintMeters();
 });
@@ -948,6 +948,90 @@ function drawPrize(lines, opts){
 var toasts = $("#hxToast"); if (!lines.length || !toasts || !window.shPrize) return;
 window.shPrize.show(lines, opts, { star: starSvg, coin: coinSvg, badge: badgeArt, calm: calmNow, after: toasts,
 target: function(){ return [$("#hxRank"), $("#hxXp")].filter(visible)[0]; } });
+}
+if (HX.HUB === "boards") {
+var harborQueue = [], harborTimer, harborStudy;
+function nextHarborCard(){
+clearTimeout(harborTimer);
+if (!harborQueue.length) return;
+if (!document.hidden && window.shPrize && !prizeBatch && !$(".dp-game, .hx-prize, .mock-bar [data-submit]") &&
+!$$(".qcard:not(.is-answered)").some(visible)) {
+var card = harborQueue.shift();
+drawPrize([card], { kind: "collection" });
+}
+if (harborQueue.length) harborTimer = setTimeout(nextHarborCard, 800);
+}
+function updatePlace(sh){
+if (!sh || !sh.inventory) return;
+var boot = window.shBootstrap;
+if (boot && boot.data) boot.data.shop = sh;
+if (window.shPlace) window.shPlace.setup({ shop: sh });
+document.dispatchEvent(new CustomEvent("sh:shop", { detail: { shop: sh } }));
+}
+function putPiece(piece, btn){
+var G = window.shGame, v = ls("sh_visitor_id"), slot = piece.kind, shop;
+btn.disabled = true;
+G.ask("get_my_shop", { p_visitor: v }).then(function(sh){
+if (!sh || !sh.inventory) return null;
+shop = sh;
+if (slot === "yard") {
+var spots = ["left", "front", "corner", "side", "right"].map(function(s){ return "yard-" + s; });
+slot = spots.filter(function(k){ return !sh.equipped[k] || sh.equipped[k] === piece.id; })[0];
+if (!slot) {
+btn.textContent = "Replace left piece";
+if (!btn.dataset.replace) { btn.dataset.replace = "1"; btn.disabled = false; return null; }
+slot = spots[0];
+}
+}
+return G.ask("equip_item", { p_visitor: v, p_slot: slot, p_item: piece.id });
+}).then(function(d){
+if (!btn.disabled) return;
+if (!d || !d.ok) { btn.disabled = false; btn.textContent = "Try again"; return; }
+shop.equipped = d.equipped;
+updatePlace(shop);
+if (slot === "outfit" && window.shPet) window.shPet.setOutfit(piece.id);
+btn.textContent = slot === "outfit" ? "Wearing it" : "In place";
+});
+}
+function harborClaim(pay){
+var G = window.shGame, v = ls("sh_visitor_id");
+if (!G || !v) return;
+return G.ask("claim_boards_rewards", { p_visitor: v }).then(function(r){
+if (!r || !r.ok || !(r.pieces.length || r.badges.length || r.xp)) return;
+if (G.setCrowns) G.setCrowns(r.crowns);
+var sheet = pay && pay.isConnected && pay.closest('.dp-game[data-phase="end"], .dp-game[data-phase="bye"]');
+var slot = sheet && h('<div class="dp-box" role="status"></div>');
+if (slot) pay.before(slot);
+r.pieces.forEach(function(it){
+if (!slot) { harborQueue.push({ t: it.name, sub: "Crown Harbor · In your collection" }); return; }
+var row = h('<p class="dp-reward"><b>' + esc(it.name) + '</b><button type="button" class="dp-go">' + (it.kind === "outfit" ? "Put it on" : "Put it out") + '</button></p>');
+$("button", row).onclick = function(){ putPiece(it, this); };
+slot.appendChild(row);
+});
+if (r.pieces.length) G.ask("get_my_shop", { p_visitor: v }).then(updatePlace);
+r.badges.forEach(function(key){
+if (RANK.p && RANK.p.badges && RANK.p.badges.indexOf(key) < 0) RANK.p.badges.push(key);
+var R = window.shRanks, t = R && R.TROPHIES.concat(R.hubTrophies("boards")).filter(function(x){ return x.k === key.split(":")[0]; })[0];
+var title = t ? t.n : "New trophy";
+if (slot) slot.appendChild(h('<p>' + esc(title) + ' · Trophy · +25 crowns</p>'));
+else harborQueue.push({ t: title, c: 25, sub: "New trophy" });
+});
+if (r.xp) {
+document.dispatchEvent(new CustomEvent("sh:prize", { detail: { src: "collection", xp: r.xp, res: r, harbor: true } }));
+if (slot) slot.appendChild(h('<p>Crown Harbor complete · +' + fmt(r.xp) + ' XP and crowns</p>'));
+else harborQueue.push({ t: "Crown Harbor complete", xp: r.xp, c: r.xp });
+}
+nextHarborCard();
+});
+}
+window.shBoardsRewards = harborClaim;
+HX.whenWidget("shBootstrap", function(boot){ if (boot && boot.ready) boot.ready.then(function(){ harborClaim(); }); });
+document.addEventListener("sh:session-paid", function(e){ if (e.detail.kind === "mock") harborClaim(); });
+document.addEventListener("sh:answer-paid", function(e){
+if (/^(mock|arcade|game)$/.test(e.detail.ctx)) return;
+clearTimeout(harborStudy);
+harborStudy = setTimeout(function(){ if (!$(".dp-game")) harborClaim(); }, 8000);
+});
 }
 function goalSub(){ var n = streakDays(), what = todayRec().k ? " questions and flashcards" : " questions"; return goal() + what + (n > 1 ? " · " + pl(n, "day") + " in a row" : ""); }
 function ringDue(){ var G = window.shGame; return v2() && !!(G && G.claim) && ls("sh_ring_" + HX.HUB) !== day(0); }
@@ -2442,7 +2526,8 @@ return { ids: shuffled(ids), picks: {}, order: order, res: {} };
 function mockSession(){
 var m = STATE.mock, G = window.shGame;
 if (!m || !G || !G.startSession) return;
-G.startSession("mock").then(function(id){ if (id && STATE.mock === m && !m.submitted) { m.sid = id; saveState(); } });
+var full = HX.HUB === "boards" && m.exam === "full" && (STATE.exams || {}).full;
+G.startSession("mock", full ? "full-" + full.t0 + "-" + (full.done.length + 1) : null).then(function(id){ if (id && STATE.mock === m && !m.submitted) { m.sid = id; saveState(); } });
 }
 function mockSid(m){ return m.sid && window.shGame && window.shGame.finishSession && Date.now() - m.t0 < 5.9 * 3600e3 ? m.sid : null; }
 var mockTimer = 0;

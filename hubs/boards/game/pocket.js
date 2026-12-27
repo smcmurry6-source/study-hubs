@@ -2187,7 +2187,7 @@ sheets.rounds(page, engine, { g: who, c, row, num: at + 1, of: rows.length, pay:
 function bye(who) {
 const p = people.get(v.case), { end: e, case: id } = v, W = g.world(), s = e.gift && W.here('people') && W.sprite('thanks');
 sheets.bye(page, { g: who, e, says: e.well ? p.thanks : p.later, right: e.each, well: e.pay - e.right * e.each, art: s ? W.still('thanks', s.a[e.gift][0], { amb: .5 }) : '', boxed: !!e.gift && save.far('thanks:' + e.gift) > THINGS[e.gift].start.length, still: W.calm, onDone: () => { if (g.phase() !== 'bye') return; v = null; save.setChair(null); sync.soon(); sound.play('door'); g.things(); W.out(id, { gift: e.gift && `${e.gift}:${save.far('thanks:' + e.gift)}`, glad: e.well }); g.home(); } });
-sound.play(e.well ? 'heal' : 'set'); sound.play('pay', 0, .3); g.to('bye');
+sound.play(e.well ? 'heal' : 'set'); sound.play('pay', 0, .3); g.to('bye'); sync.rewards(page);
 }
 return { look, list, floor, face, more, call, seat, carry: show, get busy() { return !!v; }, get sheet() { return now; }, get visit() { return v; }, get asking() { const next = v && cases.next(v, ctx); return next && next.q; }, get today() { return d; }, get units() { return d ? [...new Set(waiting().flatMap(c => c.units))] : []; } };
 };
@@ -3049,7 +3049,12 @@ function leave() {
 if (n === null || sent === box.rev || going || busy() || ahead() || !fits()) return; at = now(); sent = box.rev;
 beacon('put_game_save', { p_visitor: who(), p_save: packed(box.data), p_n: n }); n = null;
 }
-return { start: flush, soon, back, leave, close() { leave(); shut = true; if (timer) stop(timer); timer = null; } };
+async function rewards(page) {
+const pay = page.el.querySelector('.dp-pay');
+if (going) await going;
+if (!shut && !busy() && await flush()) window.shBoardsRewards?.(pay);
+}
+return { start: flush, soon, back, leave, rewards, close() { leave(); shut = true; if (timer) stop(timer); timer = null; } };
 }
 module.exports = { text, size, packed, KEY, V, MOST, fresh, read, parse, merge, money, open, sync };
 });
@@ -3290,7 +3295,7 @@ if (n.won) {
 save.won(); if (R === LAST) finis.mark(save, 'last', Date.now()); if (n.story) save.mark(TALE(), n.story); e.tool = FOUND.find(id => !save.has('tool:' + id)) || null; if (e.tool) save.mark('tool:' + e.tool);
 const A = engine.state.arcade; if (A && A.best) { A.best[ID] = Math.max(A.best[ID] || 0, save.wins); engine.save(); }
 } else save.setSolace(true); if (n.won && n.offer) save.setCarry(n.offer[0]);
-if (n.flowers) save.mark(FLOWERS(), save.far(FLOWERS()) + n.flowers); n.friends.forEach(id => save.mark('friend:' + id, save.far('friend:' + id) + 1)); const again = !!(n.won && eve && !eve.won && eve.who === who), run = memory.slept(save, n, { again, eve, season: W.sky && W.sky.s.name, hour: W.sky ? W.sky.hour : 12, now: at }); save.setEve({ won: !!n.won, run, who, friends: n.friends.slice(0, 3), bloom: !!n.flowers, again, r: R, pal: n.helper ? n.helper.id : undefined, late: W.sky && W.sky.hour < 5 ? 1 : undefined, boss: R !== LAST && !n.story && n.path.stops[n.at][n.way].kind === 'boss' ? 1 : undefined }); e.kept = placed.kept(save).filter(k => !had.includes(k)); if (more2()) e.grew = more2().packing.grew(W, n, was, nightsWith(), deep) + goals.night(n, Q.asked, missed.map(q => q.id));
+if (n.flowers) save.mark(FLOWERS(), save.far(FLOWERS()) + n.flowers); n.friends.forEach(id => save.mark('friend:' + id, save.far('friend:' + id) + 1)); const again = !!(n.won && eve && !eve.won && eve.r === R && eve.who === who), run = memory.slept(save, n, { again, eve, season: W.sky && W.sky.s.name, hour: W.sky ? W.sky.hour : 12, now: at }); save.setEve({ won: !!n.won, run, who, friends: n.friends.slice(0, 3), bloom: !!n.flowers, again, r: R, pal: n.helper ? n.helper.id : undefined, late: W.sky && W.sky.hour < 5 ? 1 : undefined, boss: R !== LAST && !n.story && n.path.stops[n.at][n.way].kind === 'boss' ? 1 : undefined }); e.kept = placed.kept(save).filter(k => !had.includes(k)); if (more2()) e.grew = more2().packing.grew(W, n, was, nightsWith(), deep) + goals.night(n, Q.asked, missed.map(q => q.id));
 e.pic = k => things.pic(k); sync.soon();
 }
 const lesson = id => { if (!taught(n ? n.teach : number, id) || save.has('seen:' + id)) return ''; save.mark('seen:' + id); return LESSONS[id].text; };
@@ -3434,7 +3439,7 @@ sheet.tell(page, engine, { q, pick, shown, ok, sure: false, head: ok ? 'Right!' 
 }
 async function ending() {
 $('hud').hidden = $('play').hidden = true; if (R === LAST) { await finale('evening'); if (closed) return; } sound.song(e.won ? 'theme' : 'night'); const won = e;
-screens.pay(page, sound, { e, n, missed, at: { where: NAME(), ...who1() }, onKeep: id => { sound.play('pick'); save.setCarry(id); }, to: 'Back to your practice', onDone: async () => { if (phase !== 'end' || e !== won) return; if (e.story) await tell(e.story, 'after'); if (closed) return; home(); } }); setPhase('end');
+screens.pay(page, sound, { e, n, missed, at: { where: NAME(), ...who1() }, onKeep: id => { sound.play('pick'); save.setCarry(id); }, to: 'Back to your practice', onDone: async () => { if (phase !== 'end' || e !== won) return; if (e.story) await tell(e.story, 'after'); if (closed) return; home(); } }); setPhase('end'); sync.rewards(page);
 }
 async function tell(k, when) {
 if (!k || save.has(told(k, when)) || closed) return; try { await more(); } catch (e) { return; } const end = k + when === '3after' && intro; if (end) await fetched().catch(() => { }); if (closed) return; const { STORY, FACES } = more2().tale, T = STORY[R], lines = T.nights[k - 1][when], faces = T.faces || FACES; setting(); const reel = end && more2().endings(R), read = () => { save.mark(told(k, when), when === 'after' ? memory.first(Date.now()) : 1); setPhase('act'); $('panel').hidden = true; page.layout(); if (when === 'after') { fed = true; sound.song(W.sky.part); } };

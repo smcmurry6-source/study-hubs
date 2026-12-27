@@ -261,7 +261,7 @@ export const CROWN_HARBOR = {
     harbor("pack", "Backpack of review books", "outfit", "uncommon", 2, 250, "Get different questions right"),
     harbor("books", "Leaning stack of textbooks", "yard", "rare", 2, 3, "Strong units"),
     harbor("coat", "Short white coat", "outfit", "epic", 2, 8, "Strong units"),
-    harbor("desk", "Test-day desk", "yard", "epic", 2, 1, "Finish the full-length INBDE"),
+    harbor("desk", "Test-day desk", "yard", "epic", 2, 6, "Finish the full-length INBDE · Sections"),
     harbor("gown", "Doctoral gown and hood", "outfit", "legendary", 2, 15, "Strong units")
   ]
 };

@@ -125,6 +125,7 @@ module.exports = function classmates(g) {
       if (left) $('replay').onclick = replay;
       return;
     }
+    window.shBoardsRewards?.();
     const fresh = await ask('get_game_week');
     if (!live(t)) return;
     week = fresh?.week?.week === w && fresh.you?.done ? fresh : { ...week, stamps: week.stamps + 1, you: { ...r, done: true } };
