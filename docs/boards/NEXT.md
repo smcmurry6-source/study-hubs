@@ -205,7 +205,7 @@ of keys. Use EN-2, EN-28, EN-70, EN-86 to EN-88 and EN-93 within their condition
 a proposal. Name ADA for AB-3 and AB-5 and Ng for EN-109.
 
 **Anesthesia Part B complete** (2026-12-22). All 36 checked, 13 across three cases.
-Next ID is `b-anes-0139`. For Sam's spot check, review the low-dose tricyclic caveat in
+Second questions drafted (2026-12-26): 32 new standalones (`b-anes-0139` to `b-anes-0170`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/anes-second-r1/`). Next ID is `b-anes-0171`. For Sam's spot check, review the low-dose tricyclic caveat in
 0111, the two palatal distractors in 0112 and the 220 mg starting calculation in 0136.
 Do not use 220 mg as the adjusted maximum. Keep LA-37, LA-40 and VC-4 within their partial
 records. At source review recheck LA-29 through LA-31 and LA-40 online and use pypdf for
