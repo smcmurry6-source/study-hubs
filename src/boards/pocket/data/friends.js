@@ -25,7 +25,7 @@ module.exports = {
       ['marlo', 'I thought I’d rather not be seen by a dentist.'],
       ['you', 'Did you light the lamp last night?'],
       ['marlo', 'Every night.'],
-      ['you', 'Then put the kettle on. I’ve had those.'],
+      ['you', 'Then put the kettle on. I’ve had days like that.'],
     ] },
     { t: 'The scarf', l: [
       ['marlo', 'This scarf comes off the night train. There’s one on my railing every winter. There’s never a note.'],
@@ -64,7 +64,7 @@ module.exports = {
     { t: 'The envelope', m: 'sad', l: [
       ['dot', 'My mother wrote to somebody, once. It took her all day. So I did the envelope.'],
       ['dot', 'Nobody wrote back. She asks after the place, now and then. She’s never once said why.'],
-      ['dot', 'I’ve always thought that I got the number wrong.'],
+      ['dot', 'I’ve always thought that was my fault. I put the wrong house number on it.'],
       [null, 'At the front desk, Rosa has stopped writing.'],
     ] },
     { t: 'The right number', l: [
@@ -240,7 +240,7 @@ module.exports = {
     ] },
     { t: 'All the way around', l: [
       ['nell', 'I had two on the last train. One had a tie on, and the other one was in his top pocket. They sat in the one marked KEPT.'],
-      ['nell', 'I’ve dusted around that little coat for years. It still fits. They were asleep before the tunnel.'],
+      ['nell', 'I’ve dusted around a little coat on that seat for years. It still fits its owner. They were asleep before the tunnel.'],
       ['you', 'Did you wake them up for their stop?'],
       ['nell', 'I did not. They went all the way around. Nobody minded.'],
     ] },
@@ -261,7 +261,7 @@ module.exports = {
       [null, 'Timmy asks if he can write that down.'],
     ] },
     { t: 'If your lamp goes out', l: [
-      ['pip', 'What do you do if your lamp goes out? I’m asking for Bitey.'],
+      ['pip', 'What do you do if your lamp goes out? I’m asking for Bitey. He’s my sock shark.'],
       ['you', 'I stand still for a minute. Then I listen.'],
       ['pip', 'What for?'],
       ['you', 'Somebody. There’s nearly always somebody.'],
@@ -331,7 +331,7 @@ module.exports = {
       ['theo', 'She’s made another appointment. She asked what I’d like, plum or cherry.'],
     ] },
     { t: 'The big coat', m: 'sad', l: [
-      ['theo', 'That man in the big coat. I left some behind. I could see that it was sore, so I stopped.'],
+      ['theo', 'That man in the big coat. I left some tartar under there. It was sore, so I stopped.'],
       ['theo', 'It’s worse now. And he’d thanked me, and everything.'],
       ['you', 'Call him up. Tell him what you just told me.'],
       [null, 'He’s on the telephone for a good while. Then he comes back, and starts to lay out a tray.'],
@@ -397,7 +397,7 @@ module.exports = {
       ['wes', 'Found the mistake in this one?'],
       [null, 'Timmy turns the crown over for quite some time. It’s perfect.'],
       ['wes', 'There’s a dent. Left side. The tooth next door’s got one just like it.'],
-      ['wes', 'It’s new. I thought they’d want something to talk about.'],
+      ['wes', 'The crown’s new. I thought they’d want something to talk about.'],
     ] },
     { t: 'It came back', m: 'sad', l: [
       ['wes', 'That big molar came back. It’s cracked right across.'],
@@ -446,7 +446,7 @@ module.exports = {
     { t: 'Only an M', m: 'uneasy', l: [
       ['amara', 'These were in with the old crates. They’re from eleven years ago. There’s no name. Only an M.'],
       ['you', 'I can’t see anything wrong with this one.'],
-      ['amara', 'No. It’s too soon. Bone has to lose a lot before a picture shows it. Now look at this. It’s three weeks later, from the hospital.'],
+      ['amara', 'No. It’s too soon. A lot of bone has to go before a picture shows it. Now look at this. It’s three weeks later, from the hospital.'],
       [null, 'It’s easy to see on that one.'],
       ['amara', 'Somebody’s written on the back of the first. “Look again.” They pressed so hard that it’s gone through.'],
     ] },

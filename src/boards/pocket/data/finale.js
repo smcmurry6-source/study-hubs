@@ -26,7 +26,7 @@ module.exports = {
     DOWN: [['linwood', 'Who’s that in your bag?'], ['timmy', 'A friend. It’s shy.'], ['linwood', 'They usually are.']],
     LAYERS: [
       { way: [['sweet', 'It smells like him.']], above: 'Nine seconds dark, one bright. I’ll do it the other way around tonight.', below: 'Eleven years? Amateur. Move over. I’ll do this side.' },
-      { way: [['sweet', 'He never could dust.']], above: 'I’ve blown flour off worse than this. Stand back.', after: [['timmy', 'That one’s not coming back.'], ['sweet', 'He’ll want to keep it.']] },
+      { way: [['sweet', 'He never could dust.']], above: 'I’ve blown flour off worse than this. Stand back.', after: [['timmy', 'That tooth’s not coming back.'], ['sweet', 'He’ll want to keep it.']] },
       { above: 'There’s always a fourth one. Left a bit. Left. There.' },
       { way: [['sweet', 'He kept all of it. Look. He kept every place we went.']], above: 'Hold it still a while. Keep it company. It’s mostly that.' },
       { above: 'Don’t pull. It’ll let go when it’s ready.' },

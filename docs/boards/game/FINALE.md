@@ -107,7 +107,7 @@ The evening after that, once a usual night has been played in between. 12 beats,
 
 1. *An attic, late, lit by one lamp. A small old radio, and a telephone. An armchair, and beside it a very small chair, empty. The envelope is on his knee, still shut. Mason is on the envelope.*<br>**Quill, on the radio:** It’s past three. If you’re awake, so am I.
 2. *He’s telling the cat. Out of the window, across the street, is the practice, and the slot in its front door.*<br>**Dr. Linwood:** Every letter went in at that door. I thought I knew what they said.
-3. *The letter fills the picture. It’s in a round, floury hand, and it’s dated that spring.*<br>**Maggie:** I’m fine, Abe. I was never angry.
+3. *The letter fills the picture. It’s in a round, floury hand, and it’s dated the spring after he closed.*<br>**Maggie:** I’m fine, Abe. I was never angry.
 4. **Maggie:** It was one tooth. You looked after all the others.
 5. **Maggie:** Come and see me. I kept your seat, by the oven.
 6. **Maggie:** You’ll be thin by now. Eat something.
@@ -159,7 +159,7 @@ What’s said on the way, one line at a time, over their heads:
 - **Dr. Linwood:** They usually are.
 - (Gumwood) **Sweet:** It smells like him.
 - (Enamel Heights) **Sweet:** He never could dust.
-- (Enamel Heights, by the gray one) **Timmy:** That one’s not coming back.
+- (Enamel Heights, by the gray one) **Timmy:** That tooth’s not coming back.
 - **Sweet:** He’ll want to keep it.
 - (Bridgeworks) **Sweet:** He kept all of it. Look. He kept every place we went.
 - (Echo Caverns) **Sweet:** He got old without telling me.
@@ -338,7 +338,7 @@ The next Sunday. In the Library if it’s built, on the waiting-room sofa if it 
 
 Once there’s a Terrarium, or on the window box if there isn’t.
 
-- **Sweet:** I’m in charge of the glass house now. Fern asked me. She said please, to a plant, and I was near it.
+- **Sweet:** I’m in charge of the terrarium now. Fern asked me. She said please, to a plant, and I was near it.
 - *There’s a sign by the door, at three inches high. WAY IN, it says. On the back it says WAY OUT, just as big.*
 - **You:** What are the rules?
 - **Sweet:** Take off your boots. Leave a note if you go.
@@ -361,8 +361,8 @@ The last one.
 
 - I come in on Sundays. And Tuesdays, to get ready for Sundays.
 - Is that my old chair? No? Good. It was a terrible chair.
-- I was Timmy’s age when I opened. I was Timmy’s height, too, on some nights.
-- Mason, is it? It suits the cat. I was very tired when I picked the other one.
+- I was your age when I opened. I was your height, too, on some nights.
+- Mason, is it? It suits the cat. I was very tired when I picked Floss.
 - You found the third screw along? Still loose? Good. I’d worry, otherwise.
 - The miner with the small boots was Sweet, in a thimble. We only went in for the sugar.
 - We got out of that gondola to look at the moon, and walked home. We never did go back for it.
@@ -398,7 +398,7 @@ The last one.
 | Where | What |
 |---|---|
 | The list at the bakery | LAMPS (for when Timmy’s down). MON: Marlo, will be exact. TUE: Gus. WED: Juno, if awake. She’ll be awake. THU: Fern, but don’t knock. FRI: Quill, from three. SAT: Nell, in passing: look for a train. SUN: M. and A.L. They’ve been told to share. |
-| The practice’s front door | T. TOOTH, DENTIST. Under it, on a new board, in a tidy hand: A. LINWOOD, SUNDAYS. Under that, at three inches high: S., GLASS HOUSE. KNOCK LOW DOWN. |
+| The practice’s front door | T. TOOTH, DENTIST. Under it, on a new board, in a tidy hand: A. LINWOOD, SUNDAYS. Under that, at three inches high: S., TERRARIUM. KNOCK LOW DOWN. |
 | The board of wrappers | The morning after “The doorsteps”, Sweet has pinned up any you never found, very neatly, and a little too low. So the message is whole for everybody. The almanac still counts only the ones you found. The four-line letter is pinned beside it. Somebody has drawn a line, in pencil, from “come and see me” to “come and see me”. |
 | The step across the street | A pot of something green, with a label: FROM FERN. NO NEED TO SAY ANYTHING. |
 | The seat at the Night Fair | The ribbon’s gone. The card says OURS. |
@@ -491,7 +491,7 @@ Small ads. Each is the last word of something that has been running all along:
 - **Marlo:** I thought I’d rather not be seen by a dentist.
 - **You:** Did you light the lamp last night?
 - **Marlo:** Every night.
-- **You:** Then put the kettle on. I’ve had those.
+- **You:** Then put the kettle on. I’ve had days like that.
 
 **4. The scarf.** A week after that, once Nell’s second scene has played.
 
@@ -537,7 +537,7 @@ Small ads. Each is the last word of something that has been running all along:
 
 - **Dot:** My mother wrote to somebody, once. It took her all day. So I did the envelope.
 - **Dot:** Nobody wrote back. She asks after the place, now and then. She’s never once said why.
-- **Dot:** I’ve always thought that I got the number wrong.
+- **Dot:** I’ve always thought that was my fault. I put the wrong house number on it.
 - *At the front desk, Rosa has stopped writing.*
 
 **5. The right number.** After the finale.
@@ -744,7 +744,7 @@ Small ads. Each is the last word of something that has been running all along:
 **5. All the way around.** After the finale.
 
 - **Nell:** I had two on the last train. One had a tie on, and the other one was in his top pocket. They sat in the one marked KEPT.
-- **Nell:** I’ve dusted around that little coat for years. It still fits. They were asleep before the tunnel.
+- **Nell:** I’ve dusted around a little coat on that seat for years. It still fits its owner. They were asleep before the tunnel.
 - **You:** Did you wake them up for their stop?
 - **Nell:** I did not. They went all the way around. Nobody minded.
 
@@ -769,7 +769,7 @@ Small ads. Each is the last word of something that has been running all along:
 
 **3. If your lamp goes out.** The day everybody looks across the street, before you go down. It’s the one scene that can’t be missed, because film 3 leans on it.
 
-- **Pip:** What do you do if your lamp goes out? I’m asking for Bitey.
+- **Pip:** What do you do if your lamp goes out? I’m asking for Bitey. He’s my sock shark.
 - **You:** I stand still for a minute. Then I listen.
 - **Pip:** What for?
 - **You:** Somebody. There’s nearly always somebody.
@@ -851,7 +851,7 @@ Small ads. Each is the last word of something that has been running all along:
 
 **3. The big coat.** The morning after any night you win, or a week later.
 
-- **Theo:** That man in the big coat. I left some behind. I could see that it was sore, so I stopped.
+- **Theo:** That man in the big coat. I left some tartar under there. It was sore, so I stopped.
 - **Theo:** It’s worse now. And he’d thanked me, and everything.
 - **You:** Call him up. Tell him what you just told me.
 - *He’s on the telephone for a good while. Then he comes back, and starts to lay out a tray.*
@@ -928,7 +928,7 @@ Small ads. Each is the last word of something that has been running all along:
 - **Wes:** Found the mistake in this one?
 - *Timmy turns the crown over for quite some time. It’s perfect.*
 - **Wes:** There’s a dent. Left side. The tooth next door’s got one just like it.
-- **Wes:** It’s new. I thought they’d want something to talk about.
+- **Wes:** The crown’s new. I thought they’d want something to talk about.
 
 **3. It came back.** The morning after a night you lose, or a week later.
 
@@ -985,7 +985,7 @@ Small ads. Each is the last word of something that has been running all along:
 
 - **Amara:** These were in with the old crates. They’re from eleven years ago. There’s no name. Only an M.
 - **You:** I can’t see anything wrong with this one.
-- **Amara:** No. It’s too soon. Bone has to lose a lot before a picture shows it. Now look at this. It’s three weeks later, from the hospital.
+- **Amara:** No. It’s too soon. A lot of bone has to go before a picture shows it. Now look at this. It’s three weeks later, from the hospital.
 - *It’s easy to see on that one.*
 - **Amara:** Somebody’s written on the back of the first. “Look again.” They pressed so hard that it’s gone through.
 
@@ -1075,7 +1075,7 @@ Written the way `data/callbacks.js` is. `old:` is more than a week ago. Five fac
 | Quill’s radio show | `home4` | A correction. I told you all that he never comes back. He came back. I have never enjoyed being wrong before. I may take it up. |
 | Quill’s radio show | `old:home4` | Tonight we have a guest. He’s been listening for eleven years. I asked him for a few words, and he hummed. So that’s what that was. |
 | A letter | `home5` | Dear Doctor, I see there’s a T. in the band now. It always looked unfinished to me. I’m only across the street, if you should want anybody. Yours, A.L. |
-| A letter | `old:home4` | dear timmy. i am writing a letter. it is all in one place this time. he helped with the stamp. come and see me. it’s downstairs. yours, S. |
+| A letter | `old:home4` | dear timmy. i am writing a letter. it is all in one place this time. he helped with the stamp. come and see me. i’m downstairs. yours, S. |
 | Marlo | `told3 home4` | Somebody small did come in by the rocks, in the end. It took the train. I’ve still put it down as mine. |
 | Dot | `home4` | My mother’s singing. At the oven. I’d forgotten that she did. I burned a whole tray, listening. |
 | Gus | `home4` | I tried a spoon, a magnet, a hymn, a fork and a feather. It needed a finger. I’ve had it put on my sign. |

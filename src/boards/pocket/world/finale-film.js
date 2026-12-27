@@ -216,7 +216,7 @@ module.exports = () => {
     beats: [
       say('attic', 'Quill, on the radio', 'It’s past three. If you’re awake, so am I.', 'An attic, late, lit by one lamp. A small old radio, and a telephone. An armchair, and beside it a very small chair, empty. The envelope is on his knee, still shut. Mason is on the envelope.', { still: 3.6 }),
       say('attic', 'Dr. Linwood', 'Every letter went in at that door. I thought I knew what they said.', 'He’s telling the cat. Out of the window, across the street, is the practice, and the slot in its front door.', { still: 3.6 }),
-      say('letter', 'Maggie', 'I’m fine, Abe. I was never angry.', 'The letter fills the picture. It’s in a round, floury hand, and it’s dated that spring.', { fx: [[.1, 'page']] }),
+      say('letter', 'Maggie', 'I’m fine, Abe. I was never angry.', 'The letter fills the picture. It’s in a round, floury hand, and it’s dated the spring after he closed.', { fx: [[.1, 'page']] }),
       say('letter', 'Maggie', 'It was one tooth. You looked after all the others.'),
       say('letter', 'Maggie', 'Come and see me. I kept your seat, by the oven.'),
       say('letter', 'Maggie', 'You’ll be thin by now. Eat something.'),

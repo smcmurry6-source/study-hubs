@@ -29,7 +29,7 @@ FRIENDS: { linwood: AFTER.linwood.name, marlo: 'Marlo', dot: 'Dot', juno: 'Juno'
 DOWN: [['linwood', 'Who’s that in your bag?'], ['timmy', 'A friend. It’s shy.'], ['linwood', 'They usually are.']],
 LAYERS: [
 { way: [['sweet', 'It smells like him.']], above: 'Nine seconds dark, one bright. I’ll do it the other way around tonight.', below: 'Eleven years? Amateur. Move over. I’ll do this side.' },
-{ way: [['sweet', 'He never could dust.']], above: 'I’ve blown flour off worse than this. Stand back.', after: [['timmy', 'That one’s not coming back.'], ['sweet', 'He’ll want to keep it.']] },
+{ way: [['sweet', 'He never could dust.']], above: 'I’ve blown flour off worse than this. Stand back.', after: [['timmy', 'That tooth’s not coming back.'], ['sweet', 'He’ll want to keep it.']] },
 { above: 'There’s always a fourth one. Left a bit. Left. There.' },
 { way: [['sweet', 'He kept all of it. Look. He kept every place we went.']], above: 'Hold it still a while. Keep it company. It’s mostly that.' },
 { above: 'Don’t pull. It’ll let go when it’s ready.' },
@@ -339,7 +339,7 @@ id: 'home2', song: 'homeward', heard: { attic: 'sad', letter: 'sad', street: 'un
 beats: [
 say('attic', 'Quill, on the radio', 'It’s past three. If you’re awake, so am I.', 'An attic, late, lit by one lamp. A small old radio, and a telephone. An armchair, and beside it a very small chair, empty. The envelope is on his knee, still shut. Mason is on the envelope.', { still: 3.6 }),
 say('attic', 'Dr. Linwood', 'Every letter went in at that door. I thought I knew what they said.', 'He’s telling the cat. Out of the window, across the street, is the practice, and the slot in its front door.', { still: 3.6 }),
-say('letter', 'Maggie', 'I’m fine, Abe. I was never angry.', 'The letter fills the picture. It’s in a round, floury hand, and it’s dated that spring.', { fx: [[.1, 'page']] }),
+say('letter', 'Maggie', 'I’m fine, Abe. I was never angry.', 'The letter fills the picture. It’s in a round, floury hand, and it’s dated the spring after he closed.', { fx: [[.1, 'page']] }),
 say('letter', 'Maggie', 'It was one tooth. You looked after all the others.'),
 say('letter', 'Maggie', 'Come and see me. I kept your seat, by the oven.'),
 say('letter', 'Maggie', 'You’ll be thin by now. Eat something.'),
