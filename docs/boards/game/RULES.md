@@ -320,6 +320,17 @@ Measured December 27, 2026. The old simulator registered only Gumwood, so other 
 
 **Keep the six staff jobs and the level 3 benefits.** The historical `--staff` benchmark at 60% right, 6,000 seeds per condition, starts at 70.3% before and 69.9% after. All six add 10.9 → 11.1 percentage points, level 3 rooms add 17.0 → 16.6 and both together add 23.3 → 23.0. This benchmark gives Rosa her pick of two moods and estimates the Surgery suite's carryover. The actual game offers moods only on replays. The rooms are still slightly above the original 16-point aim. A complete practice is intentionally forgiving at the usual depth. The price and time to build it, plus optional Depths, make that a reasonable reward. Keep the tests and their existing tolerances.
 
+**Story nights without mood choices.** On the same 6,000 seeds at 60% right, `--staff --story` leaves out replay moods. The Surgery suite still uses the same carryover estimate.
+
+| Story condition | Before | After |
+|---|---:|---:|
+| No staff or rooms | 70.3% | 69.9% |
+| Six staff | +9.1 points | +9.7 points |
+| All level 3 rooms | +17.0 points | +16.6 points |
+| Both | +22.2 points | +22.0 points |
+
+One result to follow with players in DP-21 is Ines on her own. Giving the scripted player a sixth instrument on the first turn went from −0.5 to −1.8 points. Check how people use that extra choice.
+
 **Long play.** `node tools/pocket/sim.js --careers` plays 200 consecutive nights for each of 20 students. Five at each accuracy aim for Depth 0, 3, 6, 9 or 12 with different kits. They finish the acts in order, then rotate regions. They buy the least expensive eligible rooms and hires from actual night pay, keep the first available charm, take the first helper and use win unlocks. The model excludes daytime income, calendar bonuses and milestone claims. It simulates answers, not study time.
 
 | Across 4,000 starts | Before | After |

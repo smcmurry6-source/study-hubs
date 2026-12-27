@@ -4,11 +4,19 @@ See the [balance results](../../game/RULES.md#dp-20-on-the-finished-game), [phon
 
 ## Motion and the practice
 
-Sampled sequences at multiple points in each animation using the game's own scene functions and sprite sheets. Reviewed 272 combat sequences including entrances, moves, falls, friendships, revivals and instrument actions. Also sampled all 178 beats of the opening, eight region endings and five finale films, plus 124 sequences including the 40 encounters, all six kits, 16 moods, building, camp, travel and the eight final layers. These contact sheets checked staging and motion. They omit shader lighting and some particle and text overlays. Only selected views were checked in the browser. Check the feel on real phones in DP-21.
+Sampled sequences at multiple points in each animation using the game's own scene functions and sprite sheets. Reviewed 272 combat sequences including entrances, moves, falls, friendships, revivals and instrument actions. Also sampled all 178 beats of the opening, eight region endings and five finale films, plus 124 sequences including the 40 encounters, all six kits, 16 moods, building, camp, travel and the eight final layers. These contact sheets checked staging and motion. They omit shader lighting and some particle and text overlays. Also inspected all ten CSS animations on isolated elements at five points in Chromium. Only selected views were checked in the browser. Check the feel on real phones in DP-21.
 
 The Canals and Bridgeworks both used Rosa's position without taking it from the film tools. Both now draw the desk and have a regression test. In the opening, two pails and silver tape on the secondhand chair disappear with the first upgrade. Ines stops four units earlier to avoid a pail. Rebuilt the operatory's placement grid.
 
 The costliest view was the full practice zoomed out over the harbor. When the GPU fence averages over 30 ms, practice rendering now targets 150,000 internal pixels, uses the first 12 prioritized lights and skips cast shadows. Full quality returns below 18 ms. Camera coordinates, taps and CSS text stay at the original scale.
+
+| Median draw on software WebGL | Before | After |
+|---|---:|---:|
+| Starter practice | 400 ms | 203 ms |
+| Fully built practice | 1,738 ms | 323 ms |
+| Wide harbor | 4,315 ms | 267 ms |
+
+I replayed identical captured draw calls in Chromium with SwiftShader on a 390 × 844 canvas. One warmup draw, then seven draws per view, each synchronized by reading one pixel. I set the GPU cost estimate to 100 ms to exercise the slow-device path. The idle-machine harbor time fell 93.8%. Under concurrent test load it fell 89.8% (13,693 → 1,395 ms). Software rendering is still slow. Phone frame rates and the appearance of reduced lighting need a hardware check.
 
 The main script and CSS grew from 177,300 to 177,491 bytes gzipped against 180,000. The second script grew from 59,418 to 59,506 against 60,000. No size limits changed.
 
