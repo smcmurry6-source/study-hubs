@@ -3,6 +3,8 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-26 · Rad second questions drafted (b-rad-0167 to b-rad-0189).** Drafted 23 text-only standalone second questions (no images) covering every singleton concept in `rad` (0 skipped), with `checked: null`: 2 at `cog` 1, 11 at `cog` 2, 10 at `cog` 3; 4 negatives (3 `except`, 1 `not`; 17.4%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/rad-second-r1/`. Next free ID is `b-rad-0190`.
+
 **2026-12-26 · Micro second questions drafted (b-micro-0165 to b-micro-0188).** Drafted 24 standalone second questions covering every singleton concept in `micro` (0 skipped), with `checked: null`: 0 at `cog` 1, 14 at `cog` 2, 10 at `cog` 3; 3 negatives (2 `except`, 1 `not`; 12.5%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/micro-second-r1/`. Next free ID is `b-micro-0189`.
 
 **2026-12-26 · Peds second questions drafted (b-peds-0161 to b-peds-0190).** Drafted 30 standalone second questions covering every singleton concept in `peds` (0 skipped), with `checked: null`: 0 at `cog` 1, 16 at `cog` 2, 14 at `cog` 3; 5 negatives (2 `except`, 2 `not`, 1 `least`; 16.7%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/peds-second-r1/`. Next free ID is `b-peds-0191`.
