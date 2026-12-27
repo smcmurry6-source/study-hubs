@@ -151,7 +151,7 @@ negatives, nothing short ([history](HISTORY.md); `verify/anat-r1` to `anat-r7`).
   tooth-by-tooth canine-to-canine palatal boundary (`CNV-4`), and morphodifferentiation stage anomalies (`TDV-11`).
 
 **Oms Parts A and B complete** (U13, 2026-12-22). All 48 checked, 24 in seven cases, levels 4/32/12, six negatives. 0149 to 0151
-replace the retired 0123, 0133 and 0137 ([history](HISTORY.md); `verify/oms-r1` to `oms-r5`). Next free ID is `b-oms-0152`.
+replace the retired 0123, 0133 and 0137 ([history](HISTORY.md); `verify/oms-r1` to `oms-r5`). Second questions drafted (2026-12-27): 32 new standalones (`b-oms-0152` to `b-oms-0183`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/oms-second-r1/`). Next free ID is `b-oms-0184`.
 - **For Sam's spot check:** 0149 (its stem names the ADA, whose guidance covers prompt biopsy; incisional over excisional rests on
   BX-5's two reviews) and 0122 (readers' low note: some brushes reach deeper epithelium than "only surface cells" says; the
   key, lost tissue architecture, holds).
