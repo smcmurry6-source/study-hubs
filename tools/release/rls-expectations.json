@@ -32,6 +32,7 @@
     "eve_bosses",
     "crown_gifts",
     "analytics_moves",
+    "boards_rewards", "boards_stamps",
     "game_saves", "game_weeks", "game_week_scores", "game_bosses", "game_gifts"
   ],
   "anonNoRun": [
