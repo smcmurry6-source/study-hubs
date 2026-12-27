@@ -537,7 +537,7 @@ Small ads. Each is the last word of something that has been running all along:
 
 - **Dot:** My mother wrote to somebody, once. It took her all day. So I did the envelope.
 - **Dot:** Nobody wrote back. She asks after the place, now and then. She’s never once said why.
-- **Dot:** I’ve always thought that I got the number wrong.
+- **Dot:** I’ve always thought that was my fault. I put the wrong house number on it.
 - *At the front desk, Rosa has stopped writing.*
 
 **5. The right number.** After the finale.

@@ -383,7 +383,7 @@
   ["gingi", "pal:gingi", "My cousin likes you. I don’t see it. Yet."],
   ["fuso", "pal:fuso", "I’ve heard about your handshake. After work, maybe."],
   ["rosa", "old:first", "Remember {first}? First name in the new book. I went over the pencil twice, so it won’t fade."],
-  ["letter", "old:first", "I was your first patient. I tell people that. Nobody asks. I tell them anyway. Yours, {first}."],
+  ["letter", "old:first", "I was the first one in your new book. I tell people that. Nobody asks. I tell them anyway. Yours, {first}."],
   ["rosa", "cases:10", "That’s ten patients in the book. I’ve had to sharpen the pencil."],
   ["marlo", "told1 cases:25", "Twenty-five people through that door. I counted from the gallery. Twenty-six, with me."],
   ["letter", "cases:10", "I ate an apple. A whole one, on both sides. I’m writing to say there is nothing left of it."],
@@ -2111,7 +2111,7 @@
     "l": [
      ["dot", "My mother wrote to somebody, once. It took her all day. So I did the envelope."],
      ["dot", "Nobody wrote back. She asks after the place, now and then. She’s never once said why."],
-     ["dot", "I’ve always thought that I got the number wrong."],
+     ["dot", "I’ve always thought that was my fault. I put the wrong house number on it."],
      [
       null,
       "At the front desk, Rosa has stopped writing."

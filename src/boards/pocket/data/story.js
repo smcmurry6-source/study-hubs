@@ -34,6 +34,7 @@ const STORY = {
       [null, 'calm', 'Timmy says the germs weren’t marching in. They were running.'],
       [M, 'worried', 'Running? From what?', 'uneasy'],
       [null, 'away', 'Timmy doesn’t know yet. He polishes his headlamp and thinks about it.'],
+      [null, 'calm', 'At the desk, Rosa says to look out for striped wrappers. People write on the funniest things, she says.'],
     ] },
     { before: [
       [M, 'counting', 'Eight a day now. It’s in the logbook. Eight is less than eleven.'],
@@ -366,6 +367,7 @@ const STORY = {
       [YOU, 'calm', 'Thank you for saying. There’s a hole in it. I can put a steel cap right over the top, and no drill.', ''],
       [P, 'glad', 'STEEL?', 'funny'],
       [P, 'away', 'He isn’t bad, you know. He keeps one seat with a ribbon on. He says it’s taken. Nobody ever comes.', 'sad'],
+      [P, 'lost', 'He says if the candy’s good, nobody goes home. He doesn’t want anybody else to go.', 'uneasy'],
       [YOU, 'calm', 'If you feel like whistling while I’m in there, I won’t mind.', ''],
     ], after: [
       [YOU, 'calm', 'The cap’s on. No sugar gets in now, so the hole stops there.'],

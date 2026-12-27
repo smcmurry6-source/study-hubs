@@ -69,7 +69,7 @@ module.exports = [
 
   /* ---------- by day ---------- */
   ['rosa', 'old:first', 'Remember {first}? First name in the new book. I went over the pencil twice, so it won’t fade.'],
-  ['letter', 'old:first', 'I was your first patient. I tell people that. Nobody asks. I tell them anyway. Yours, {first}.'],
+  ['letter', 'old:first', 'I was the first one in your new book. I tell people that. Nobody asks. I tell them anyway. Yours, {first}.'],
   ['rosa', 'cases:10', 'That’s ten patients in the book. I’ve had to sharpen the pencil.'],
   ['marlo', 'told1 cases:25', 'Twenty-five people through that door. I counted from the gallery. Twenty-six, with me.'],
   ['letter', 'cases:10', 'I ate an apple. A whole one, on both sides. I’m writing to say there is nothing left of it.'],
