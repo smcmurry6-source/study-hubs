@@ -3,6 +3,8 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-26 · Pros second questions drafted (b-pros-0189 to b-pros-0218).** Drafted 30 standalone second questions covering every singleton concept in `pros` (0 skipped), with `checked: null`: 3 at `cog` 1, 15 at `cog` 2, 12 at `cog` 3; 5 negatives (2 `except`, 2 `not`, 1 `least`; 16.7%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/pros-second-r1/`. Next free ID is `b-pros-0219`.
+
 **2026-12-26 · Anes second questions drafted (b-anes-0139 to b-anes-0170).** Drafted 32 standalone second questions covering every singleton concept in `anes` (0 skipped), with `checked: null`: 1 at `cog` 1, 18 at `cog` 2, 13 at `cog` 3; 5 negatives (2 `except`, 2 `not`, 1 `least`; 15.6%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/anes-second-r1/`. Next free ID is `b-anes-0171`.
 
 **2026-12-27 · Oms second questions drafted (b-oms-0152 to b-oms-0183).** Drafted 32 standalone second questions covering every singleton concept in `oms` (0 skipped), with `checked: null`: 1 at `cog` 1, 18 at `cog` 2, 13 at `cog` 3; 5 negatives (2 `except`, 2 `not`, 1 `least`; 15.6%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/oms-second-r1/`. Next free ID is `b-oms-0184`.
