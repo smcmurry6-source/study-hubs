@@ -23,15 +23,15 @@
   const VS_FULL = `#version 300 es
   void main(){vec2 p=vec2(gl_VertexID%2,gl_VertexID/2)*4.-1.;gl_Position=vec4(p,0,1);}`;
   const FS_LIT = `#version 300 es
-  precision highp float;precision highp int;uniform highp sampler2D uG0,uG1,uP;uniform vec2 uV,uPixel;uniform int uN,uK;uniform vec4 uL[40],uD[40];uniform float uHa[40];uniform vec4 uS[24];uniform vec3 uUp;uniform vec4 uAmb;uniform vec4 uMoon,uMoonC,uSun,uFog,uFogC,uEdge,uRay;uniform vec3 uBg0,uBg1,uWarm;uniform float uT;out vec4 o;
+  precision highp float;precision highp int;uniform highp sampler2D uG0,uG1,uP;uniform vec2 uV,uPixel,uGrid;uniform int uN,uK;uniform vec4 uL[40],uD[40];uniform float uHa[40];uniform vec4 uS[24];uniform vec3 uUp;uniform vec4 uAmb;uniform vec4 uMoon,uMoonC,uSun,uFog,uFogC,uEdge,uRay;uniform vec3 uBg0,uBg1,uWarm;uniform float uT;out vec4 o;
   const float B[16]=float[16](0.,8.,2.,10.,12.,4.,14.,6.,3.,11.,1.,9.,15.,7.,13.,5.);
-  void main(){ivec2 f=ivec2(gl_FragCoord.xy);vec4 a=texelFetch(uG0,f,0),b=texelFetch(uG1,f,0);float by=(B[(f.x&3)+(f.y&3)*4]+.5)/16.-.5;int m=int(a.r*255.+.5);bool dusty=m>127;if(dusty)m-=128;vec2 pos=gl_FragCoord.xy*uPixel;float y=pos.y/uV.y;vec3 c;float glow=0.;float z=-900.;
+  void main(){ivec2 f=ivec2(gl_FragCoord.xy);vec4 a=texelFetch(uG0,f,0),b=texelFetch(uG1,f,0);ivec2 d=ivec2(floor(gl_FragCoord.xy*uPixel-uGrid));float by=(B[(d.x&3)+(d.y&3)*4]+.5)/16.-.5;int m=int(a.r*255.+.5);bool dusty=m>127;if(dusty)m-=128;vec2 pos=gl_FragCoord.xy*uPixel;float y=pos.y/uV.y;vec3 c;float glow=0.;float z=-900.;
    if(m==0){c=mix(uBg0,uBg1,floor(clamp(y+by*.05,0.,1.)*18.)/18.);}
    else{vec2 n2=b.xy*2.-1.;vec3 n=vec3(n2,sqrt(max(0.,1.-dot(n2,n2))));z=(b.z*65280.+b.w*255.)/65535.*2048.-1024.;vec3 P=vec3(pos,z);float bi=a.g*2.-1.;float L=uAmb.x+uAmb.y*n.y+bi*.95,K=0.;vec3 T=vec3(0);
     float md=max(0.,dot(n,uMoon.xyz)*.8+.2)*uMoon.w;
-    if(uSun.x>0.&&md>0.){float s=2.5+by;for(int i=0;i<16;i++){vec3 q=P+uMoon.xyz*s;ivec2 g=ivec2(q.xy/uPixel);if(g.x<0||g.y<0||q.x>uV.x||q.y>uV.y)break;vec4 e=texelFetch(uG1,g,0);if(texelFetch(uG0,g,0).r>0.){float h=(e.z*65280.+e.w*255.)/65535.*2048.-1024.-q.z;if(h>1.6&&h<uSun.y){md*=1.-uSun.x;break;}}s*=1.24;s+=1.;}}L+=md;T+=md*(uMoonC.rgb-1.)*uMoonC.a;
+    if(uSun.x>0.&&md>0.){float s=2.5+by;for(int i=0;i<16;i++){vec3 q=P+uMoon.xyz*s;ivec2 g=ivec2(q.xy/uPixel);if(q.x<0.||q.y<0.||q.x>=uV.x||q.y>=uV.y)break;vec4 e=texelFetch(uG1,g,0);if(texelFetch(uG0,g,0).r>0.){float h=(e.z*65280.+e.w*255.)/65535.*2048.-1024.-q.z;if(h>1.6&&h<uSun.y){md*=1.-uSun.x;break;}}s*=1.24;s+=1.;}}L+=md;T+=md*(uMoonC.rgb-1.)*uMoonC.a;
     for(int i=0;i<uN;i++){vec3 d=uL[i].xyz-P;float l=length(d);if(l>uL[i].w)continue;float at=pow(1.-l/uL[i].w,1.3)*uD[i].w*max(0.,dot(n,d)/(l+.001)*.8+.2);K+=at;T+=at*(uD[i].rgb-1.);}L+=K/(1.+.62*K);
-    for(int i=0;i<uK;i++){vec3 r=P-uS[i].xyz;float h=dot(r,uUp);r-=h*uUp;float k=length(r)/uS[i].w;if(k<1.&&h<7.&&h>-26.)L-=(1.-k*k)*.34*smoothstep(7.,1.,h);}
+    for(int i=0;i<uK;i++){vec3 r=P-uS[i].xyz;float h=dot(r,uUp);r-=h*uUp;float k=length(r)/uS[i].w;if(k<1.&&h<7.&&h>-26.)L-=(1.-k*k)*.34*(1.-smoothstep(1.,7.,h));}
     float lf=a.g<.002?0.:clamp(L*8.+by*.05,0.,7.);int lv=int(floor(lf));c=texelFetch(uP,ivec2(lv,m),0).rgb;if((m==32||m==25||m==2||m==24||m==75||m==76||(m>79&&m<86)||m==95)&&lv<7)c=mix(c,texelFetch(uP,ivec2(lv+1,m),0).rgb,floor(fract(lf)*4.)/4.);
    // under dust (spr's gray): how light it is, and none of its color
    if(dusty)c=(.09+.8*dot(c,vec3(.34,.5,.16)))*vec3(1.02,.97,1.01);c*=1.+clamp(T,-.6,.85)*(dusty?.3:.6);float em=dusty?a.b*.2:a.b;c+=em*c*.85;glow=em;c=mix(c,vec3(1.,.97,.86)*(.72+.28*float(lv)/7.),a.a*.72);glow=max(glow,a.a*.12);
@@ -84,7 +84,7 @@
     const UNITS = [0, PLACES].map(k => Array.from({ length: PLACES }, (_, i) => i + k)), none = g && [tex(g.NEAREST, 1, 1), tex(g.LINEAR, 1, 1)];
     async function load(n) {
       const at = names.indexOf(n); if (sheets[at]) return; const [a, b, s] = await Promise.all([picture(n), picture(n + '-shape'), ART.sheets[n].s || fetch(url(n + '.json')).then(r => { if (!r.ok) throw new Error('Could not load ' + n); return r.json(); })]); if (sheets[at] || E.dead) return;
-      ART.sheets[n].s = s;      // a season's frames, Gumwood's and the people's come with their pictures (tools/boards/frames.cjs)
+      ART.sheets[n].s = s;      // frames in LATER come with their pictures (tools/boards/frames.cjs)
       sheets[at] = up({ a, b }); learn(at);
     }
     /* on the graphics chip. A region that isn't tonight's is let go of there (free), and put back when it's its turn: its pictures stay, for the page's own */
@@ -101,7 +101,29 @@
     const bind = (i, t) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, t); };
     const li = new Float32Array(160), ld = new Float32Array(160), lh = new Float32Array(40), sh = new Float32Array(96); let nl = 0, ns = 0, VH = 0;
     let economy = false;
+    // Only read a small frame on the first tap near it. The material index, unlike the
+    // alpha of the sheet, is zero in transparent corners. Cache by frame, including mirrors.
+    const masks = new WeakMap();
     const E = {
+      distance(n, f, x, y, reach) {
+        const s = SPR[n], r = s.f[f], [a, b, w, h] = r;
+        if (x < -reach || y < -reach || x > w + reach || y > h + reach) return Infinity;
+        let mask = masks.get(r);
+        if (!mask) {
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(sheets[s.sheet].a, a, b, w, h, 0, 0, w, h);
+          mask = ctx.getImageData(0, 0, w, h).data; masks.set(r, mask);
+        }
+        let d = Infinity;
+        for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+          if (!mask[(j * w + i) * 4]) continue;
+          const dx = Math.max(0, i - x, x - i - 1), dy = Math.max(0, j - y, y - j - 1);
+          d = Math.min(d, dx * dx + dy * dy);
+          if (!d) return 0;
+        }
+        return Math.sqrt(d);
+      },
       SPR, load, tile(n, floor) { const s = SPR[n], r = s && E.on(n) && s.f[0]; return r ? 128 + r[0] / 2 + r[1] * 256 + (floor ? 131072 : 0) : 0; }, add(n, sheet) { if (names.includes(n)) return; ART.sheets[n] = sheet; names.push(n); sheets.push(null); }, use(n) { const at = names.indexOf(n), s = sheets[at]; turn[PLACE[n]] = at; if (s && !s.t) up(s); learn(at); }, rest(n) { const s = sheets[names.indexOf(n)]; if (s && s.t) { g.deleteTexture(s.t); g.deleteTexture(s.u); s.t = s.u = null; } }, has: n => !!sheets[names.indexOf(n)], on: n => !!SPR[n] && turn[SPR[n].place] === SPR[n].sheet,
       begin(vw, vh) { ni = nf = nl = ns = 0; VH = vh; if (vw > W || vh > H) alloc(Math.max(vw, W), Math.max(vh, H)); E.vw = vw; E.vh = vh; },
       spr(n, f, x, y, z, o) { const s = SPR[n], r = s && s.f[f]; if (!r || ni >= 640 || turn[s.place] !== s.sheet) return; const sx = o && o.sx || 1, sy = o && o.sy || 1, a = o && o.rot || 0, c = Math.cos(a), q = Math.sin(a), i = ni++ * NI, m = o && o.map; if (!a && !(o && o.free)) { x = Math.round(x); y = Math.round(y); } ib.set([x, y, z, r[0], r[1], r[2], r[3], r[4], r[5], c * sx, -q * sy, q * sx, c * sy, s.z[0], s.z[1], s.place, o && o.flash || 0, o && o.bias || 0, o && o.show != null ? o.show : 1], i); for (let k = 0; k < 4; k++) { ib[i + 19 + k] = m && m[k] ? m[k][0] : 0; ib[i + 23 + k] = m && m[k] ? m[k][1] : 0; } if (o && o.gray) ib[i + 22] = -1; },
@@ -119,7 +141,7 @@
         const vw = Math.ceil(E.vw * ratio), vh = Math.ceil(E.vh * ratio), cw = canvas.width, ch = canvas.height; g.disable(g.BLEND); g.enable(g.DEPTH_TEST); g.depthMask(true); g.depthFunc(g.LEQUAL);
         g.bindFramebuffer(g.FRAMEBUFFER, R.gf); g.viewport(0, 0, vw, vh); g.clearColor(0, 0, 0, 0); g.clearDepth(1); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
         g.useProgram(P.spr.p); let u = P.spr.u; for (let i = 0; i < PLACES; i++) { const s = sheets[turn[i]]; bind(i, s && s.t || none[0]); bind(PLACES + i, s && s.u || none[1]); } g.uniform1iv(u.uA, UNITS[0]); g.uniform1iv(u.uB, UNITS[1]); g.uniform2fv(u.uS, turn.flatMap(i => names[i] ? [ART.sheets[names[i]].w, ART.sheets[names[i]].h] : [2, 2])); g.uniform2f(u.uV, E.vw, E.vh); g.bindVertexArray(vs.v); g.bindBuffer(g.ARRAY_BUFFER, vs.b); g.bufferData(g.ARRAY_BUFFER, ib.subarray(0, ni * NI), g.STREAM_DRAW); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, ni);
-        g.bindFramebuffer(g.FRAMEBUFFER, R.lf); g.disable(g.DEPTH_TEST); g.useProgram(P.lit.p); u = P.lit.u; bind(0, R.a); bind(1, R.b); bind(2, pal); g.uniform1i(u.uG0, 0); g.uniform1i(u.uG1, 1); g.uniform1i(u.uP, 2); g.uniform2f(u.uV, E.vw, E.vh); g.uniform2f(u.uPixel, E.vw / vw, E.vh / vh); g.uniform1i(u.uN, cheap ? Math.min(nl, 12) : nl); g.uniform1i(u.uK, cheap ? 0 : ns); g.uniform4fv(u.uL, li); g.uniform4fv(u.uD, ld); g.uniform1fv(u.uHa, lh); g.uniform4fv(u.uS, sh); g.uniform3fv(u.uUp, e.up); g.uniform4fv(u.uAmb, e.amb); g.uniform4fv(u.uMoon, e.moon); g.uniform4fv(u.uMoonC, e.moonC); g.uniform4fv(u.uSun, !cheap && e.sun || [0, 0, 0, 0]); g.uniform4fv(u.uFog, e.fog); g.uniform4fv(u.uFogC, e.fogC); g.uniform4fv(u.uEdge, e.edge || [0, 0, 1, 0]); g.uniform4fv(u.uRay, e.ray || [0, 0, 0, 1]); g.uniform3fv(u.uBg0, e.bg0); g.uniform3fv(u.uBg1, e.bg1); g.uniform3fv(u.uWarm, e.warm || [1, 1, 1]); g.uniform1f(u.uT, e.t); g.bindVertexArray(v0); g.drawArrays(g.TRIANGLES, 0, 3);
+        g.bindFramebuffer(g.FRAMEBUFFER, R.lf); g.disable(g.DEPTH_TEST); g.useProgram(P.lit.p); u = P.lit.u; bind(0, R.a); bind(1, R.b); bind(2, pal); g.uniform1i(u.uG0, 0); g.uniform1i(u.uG1, 1); g.uniform1i(u.uP, 2); g.uniform2f(u.uV, E.vw, E.vh); g.uniform2f(u.uPixel, E.vw / vw, E.vh / vh); g.uniform2f(u.uGrid, e.gx, E.vh - e.gy); g.uniform1i(u.uN, cheap ? Math.min(nl, 12) : nl); g.uniform1i(u.uK, cheap ? 0 : ns); g.uniform4fv(u.uL, li); g.uniform4fv(u.uD, ld); g.uniform1fv(u.uHa, lh); g.uniform4fv(u.uS, sh); g.uniform3fv(u.uUp, e.up); g.uniform4fv(u.uAmb, e.amb); g.uniform4fv(u.uMoon, e.moon); g.uniform4fv(u.uMoonC, e.moonC); g.uniform4fv(u.uSun, !cheap && e.sun || [0, 0, 0, 0]); g.uniform4fv(u.uFog, e.fog); g.uniform4fv(u.uFogC, e.fogC); g.uniform4fv(u.uEdge, e.edge || [0, 0, 1, 0]); g.uniform4fv(u.uRay, e.ray || [0, 0, 0, 1]); g.uniform3fv(u.uBg0, e.bg0); g.uniform3fv(u.uBg1, e.bg1); g.uniform3fv(u.uWarm, e.warm || [1, 1, 1]); g.uniform1f(u.uT, e.t); g.bindVertexArray(v0); g.drawArrays(g.TRIANGLES, 0, 3);
         if (nf) { g.enable(g.DEPTH_TEST); g.depthMask(false); g.enable(g.BLEND); g.blendFuncSeparate(g.ONE, g.ONE_MINUS_SRC_ALPHA, g.ZERO, g.ONE); g.useProgram(P.fx.p); g.uniform2f(P.fx.u.uV, E.vw, E.vh); g.bindVertexArray(vf.v); g.bindBuffer(g.ARRAY_BUFFER, vf.b); g.bufferData(g.ARRAY_BUFFER, fb.subarray(0, nf * NF), g.STREAM_DRAW); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, nf); g.disable(g.DEPTH_TEST); g.disable(g.BLEND); g.depthMask(true); g.bindVertexArray(v0); }
         g.useProgram(P.down.p); u = P.down.u; g.uniform1i(u.uX, 0); let src = R.l, w = W, h = H, aw = vw, ah = vh; for (let k = 0; k < 4; k++) { g.bindFramebuffer(g.FRAMEBUFFER, R.mf[k]); g.viewport(0, 0, Math.ceil(aw / 2), Math.ceil(ah / 2)); bind(0, src); g.uniform2f(u.uD, 1 / w, 1 / h); g.uniform2f(u.uM, (aw - .5) / w, (ah - .5) / h); g.uniform1f(u.uFirst, k ? 0 : 1); g.drawArrays(g.TRIANGLES, 0, 3); src = R.m[k]; w = W >> k + 1; h = H >> k + 1; aw = Math.ceil(aw / 2); ah = Math.ceil(ah / 2); }
         g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE); g.useProgram(P.up.p); u = P.up.u; g.uniform1i(u.uX, 0); for (let k = 3; k > 0; k--) { const d = 2 ** (k + 1), d2 = 2 ** k; g.bindFramebuffer(g.FRAMEBUFFER, R.mf[k - 1]); g.viewport(0, 0, Math.ceil(vw / d2), Math.ceil(vh / d2)); bind(0, R.m[k]); g.uniform2f(u.uD, 1 / (W >> k + 1), 1 / (H >> k + 1)); g.uniform2f(u.uM, (vw / d - .5) / (W >> k + 1), (vh / d - .5) / (H >> k + 1)); g.uniform1f(u.uK, .85); g.drawArrays(g.TRIANGLES, 0, 3); } g.disable(g.BLEND);
@@ -128,6 +150,11 @@
       still(n, f, o = {}) { // one frame, lit once on the page's side: card art and portraits
         const s = SPR[n], r = s.f[f], S = sheets[s.sheet], hw = ART.sheets[names[s.sheet]].w / 2, c = document.createElement('canvas'), pad = o.pad || 0, q = o.crop || [0, 0, r[2], r[3]]; c.width = q[2] + pad * 2; c.height = q[3] + pad * 2; const t = document.createElement('canvas'); t.width = r[2]; t.height = r[3] * 4; const tg = t.getContext('2d', { willReadFrequently: true }); tg.drawImage(S.a, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]); for (let k = 0; k < 3; k++) tg.drawImage(S.b, hw * k + r[0] / 2, r[1] / 2, r[2] / 2, r[3] / 2, 0, r[3] * (k + 1), r[2], r[3]); const d = tg.getImageData(0, 0, r[2], r[3] * 4).data, cx = c.getContext('2d'), out = cx.createImageData(q[2], q[3]);
         for (let y = 0; y < q[3]; y++) for (let x = 0; x < q[2]; x++) { const X = x + q[0], Y = y + q[1], i = (Y * r[2] + X) * 4, j = i + r[2] * r[3] * 4, j2 = j + r[2] * r[3] * 4, m0 = Math.round(d[i] / 4), m = o.map ? (o.map.find(p => p[0] === m0) || [0, m0])[1] : m0; if (!m || X < 0 || Y < 0 || X >= r[2] || Y >= r[3]) continue; const nx = d[j] / 127.5 - 1, ny = d[j2] / 127.5 - 1, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)), L = (o.amb || .3) + .16 * ny + (d[i + 1] / 127.5 - 1) * .95 + .62 * (o.key || 1) * Math.max(0, (-nx * .5 + ny * .62 + nz * .6) * .8 + .2), lv = d[i + 1] < 2 ? 0 : Math.max(0, Math.min(7, Math.floor(L * 8))), k = (m * 8 + lv) * 4, e = 1 + d[i + 2] / 400, p = (y * q[2] + x) * 4; out.data[p] = Math.min(255, ramp[k] * e); out.data[p + 1] = Math.min(255, ramp[k + 1] * e); out.data[p + 2] = Math.min(255, ramp[k + 2] * e); out.data[p + 3] = 255; }
+        if (o.layer) {
+          const depth = new Uint8Array(r[2] * r[3]);
+          for (let i = 0; i < depth.length; i++) depth[i] = d[(i + depth.length * 3) * 4];
+          return { width: r[2], height: r[3], colors: new Uint32Array(out.data.buffer), depth, range: s.z };
+        }
         cx.putImageData(out, pad, pad); return o.canvas ? c : c.toDataURL(); }
     };
     /* frames handed over but not drawn yet, and how long one really takes: the page's own clock can't tell, since a slow
@@ -137,9 +164,29 @@
       // Reuse the portrait painter. Cache only a few megapixels, even after a long film.
       const ctx = canvas.getContext('2d'), cache = new Map(), list = [];
       let pixels = 0;
+      // A whole room has a single foot but its furniture can be both in front of and
+      // behind the patient. Compare the baked depths at native resolution before scaling.
+      const layer = document.createElement('canvas'), paint = layer.getContext('2d');
+      let colors, depth, buffer;
+      function compose(pic, r, x, y, z, o) {
+        const { width: w, height: h, range } = pic, stride = layer.width;
+        const c = Math.cos(o.rot || 0), s = Math.sin(o.rot || 0), sx = o.sx || 1, sy = o.sy || 1;
+        const W = Math.max(r[4], w - r[4]) * Math.abs(sx), H = Math.max(r[5], h - r[5]) * Math.abs(sy);
+        const dx = Math.ceil(Math.abs(c) * W + Math.abs(s) * H), dy = Math.ceil(Math.abs(s) * W + Math.abs(c) * H);
+        const right = Math.min(E.vw, x + dx), bottom = Math.min(E.vh, y + dy);
+        for (let j = Math.max(0, y - dy); j < bottom; j++) for (let i = Math.max(0, x - dx); i < right; i++) {
+          const a = i - x + .5, b = j - y + .5;
+          const u = Math.floor(r[4] + (a * c + b * s) / sx), v = Math.floor(r[5] + (b * c - a * s) / sy);
+          if (u < 0 || v < 0 || u >= w || v >= h || o.show < 1 && v < h * (1 - o.show)) continue;
+          const src = v * w + u, dst = j * stride + i;
+          if (!pic.colors[src]) continue;
+          const d = z + range[0] + pic.depth[src] * (range[1] - range[0]) / 255;
+          if (d >= depth[dst]) { depth[dst] = d; colors[dst] = pic.colors[src]; }
+        }
+      }
       const skip = () => {};
       return Object.assign(E, {
-        simple: true, cost: 0, waiting: () => 0, sent: skip, free: () => cache.clear(),
+        simple: true, cost: 0, waiting: () => 0, sent: skip, free() { cache.clear(); pixels = 0; },
         light: skip, shadow: skip, fx: skip,
         begin(vw, vh) { list.length = 0; E.vw = vw; E.vh = vh; },
         spr(n, f, x, y, z, o = {}) {
@@ -150,12 +197,20 @@
         end({ scale, ox, oy, practice }) {
           ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#302344'; ctx.fillRect(0, 0, canvas.width, canvas.height);
           ctx.imageSmoothingEnabled = false;
-          for (const { n, f, x, y, o, r, sheet } of list.sort((a, b) => a.z - b.z)) {
+          if (practice) {
+            if (!colors || layer.width < E.vw || layer.height < E.vh) {
+              layer.width = Math.max(layer.width, E.vw); layer.height = Math.max(layer.height, E.vh);
+              buffer = paint.createImageData(layer.width, layer.height);
+              colors = new Uint32Array(buffer.data.buffer); depth = new Float32Array(colors.length);
+            }
+            colors.fill(0); depth.fill(-Infinity);
+          }
+          for (const { n, f, x, y, z, o, r, sheet } of list.sort((a, b) => a.z - b.z)) {
             const map = o.map && o.map.filter(pair => pair[1] < 128);
-            const key = [sheet, n, f, map].join(':');
+            const stack = practice && o.show !== 2, key = [!!stack, sheet, n, f, map].join(':');
             let pic = cache.get(key);
             if (!pic) {
-              pic = E.still(n, f, { map, canvas: true });
+              pic = E.still(n, f, { map, canvas: true, layer: stack });
               pixels += pic.width * pic.height;
             } else cache.delete(key);
             cache.set(key, pic);
@@ -163,12 +218,16 @@
               const id = cache.keys().next().value, old = cache.get(id);
               pixels -= old.width * old.height; cache.delete(id);
             }
+            if (stack) { compose(pic, r, Math.round(x), Math.round(y), z, o); continue; }
             ctx.setTransform(scale, 0, 0, scale, (Math.round(x) - ox) * scale, (Math.round(y) - oy) * scale);
             if (o.rot) ctx.rotate(o.rot);
             ctx.scale(o.sx || 1, o.sy || 1);
             ctx.drawImage(pic, -r[4], -r[5]);
           }
           if (practice) {
+            paint.putImageData(buffer, 0, 0);
+            ctx.setTransform(scale, 0, 0, scale, -ox * scale, -oy * scale);
+            ctx.drawImage(layer, 0, 0);
             ctx.setTransform(1, 0, 0, 1, 0, 0);
             ctx.fillStyle = 'rgba(43,31,67,.18)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
           }
@@ -178,7 +237,10 @@
     const due = []; let freeAt = 0; E.cost = 0;
     E.sent = now => { const s = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0); g.flush(); if (s) due.push({ s, at: now }); };
     E.waiting = now => {
-      while (due.length && g.clientWaitSync(due[0].s, 0, 0) !== g.TIMEOUT_EXPIRED) { const d = due.shift(); g.deleteSync(d.s); E.cost += (Math.min(500, now - Math.max(d.at, freeAt)) - E.cost) * .2; freeAt = now; }
+      while (due.length && g.clientWaitSync(due[0].s, 0, 0) !== g.TIMEOUT_EXPIRED) { const d = due.shift(); g.deleteSync(d.s); E.cost += (Math.min(!d.waited && now - d.at < 40 ? 17 : 500, now - Math.max(d.at, freeAt)) - E.cost) * .2; freeAt = now; }
+      // A fence that passed on the very next poll only tells us the display cadence.
+      // At 30 Hz, treating that as 33 ms of GPU work cuts a healthy device down to 10 fps.
+      if (due.length) due[0].waited = true;
       return due.length;
     };
     E.free = () => { const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); };

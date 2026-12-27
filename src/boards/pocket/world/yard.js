@@ -75,7 +75,7 @@ module.exports = function yard(w) {
   /* people on their way past */
   function passers(dt, put) {
     const E = w.E; if (walkers.length < 2 && Math.random() < dt * .25) { const d = Math.random() < .5 ? 1 : -1; walkers.push({ n: pick([0, 1, 2]), x: d > 0 ? -290 : 640, z: d > 0 ? 408 : 394, d, v: rand(20, 28), look: w.someone(), p: rand(0, 6) }); }
-    for (const f of walkers) { f.x += f.d * f.v * dt; const n = dressed('folk' + f.n), a = E.SPR[n].a[f.d > 0 ? 'walkF' : 'walkB']; put(n, f.x, f.z, a[0] + Math.floor((w.time + f.p) * 9) % a[1], { sx: f.d > 0 ? -1 : -1, map: f.look, bias: .06 }, ground(f.z).y, ground(f.z).near); brolly(put, f, ground(f.z).y); } walkers = walkers.filter(f => f.x > -310 && f.x < 660);
+    for (const f of walkers) { f.x += f.d * f.v * dt; const n = dressed('folk' + f.n), a = E.SPR[n].a[f.d > 0 ? 'walkF' : 'walkB']; put(n, f.x, f.z, a[0] + Math.floor((f.d * f.x + 700) * .3 + f.p) % a[1], { sx: -1, map: f.look, bias: .06 }, ground(f.z).y, ground(f.z).near); brolly(put, f, ground(f.z).y); } walkers = walkers.filter(f => f.x > -310 && f.x < 660);
   }
   /* someone outdoors: dressed for the season, where it has clothes of its own; under an umbrella when it rains */
   const dressed = n => { const o = 'out' + n.replace('folk', '').replace('kid', 'k'); return w.E.on(o) ? o : n; };

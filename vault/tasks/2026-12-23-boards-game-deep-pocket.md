@@ -234,3 +234,6 @@ at the first unticked brief, on `claude/boards-hub`.
 
 - 2026-12-27. DP-21 browser pass and [phone guide](../../docs/boards/verify/dp-21/README.md). The hosted fixture preview is the trial build. The separate Claude artifact update remains pending.
 - [ ] Sam and friends play for seven days. Record dates, real screen-reader and iPhone results, issues and retests here. Fix findings before checking DP-21 or starting DP-21b.
+
+- [x] 2026-12-27. Deep Pocket motion and clipping pass on synthetic saves. Fixed clinic paths and depth, camera drift, combat framing and timing.
+  [Pictures, regression tests and remaining phone checks](../../docs/boards/verify/dp-21/README.md#motion-and-clipping). Keep DP-21 and DP-21b open.

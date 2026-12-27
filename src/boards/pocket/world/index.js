@@ -2,6 +2,7 @@
    This file has what they share: time, tweens, the camera and the frame. open() draws until close(), which stops every
    loop and timer and gives the graphics memory back, so the game can be opened again on the same page. */
 'use strict';
+const { follow, advance } = require('./motion.js');
 const Engine = require('./engine.js'), ART = require('./atlas.js');
 const { clamp, lerp, rand, EASE } = require('./kit.js');
 const sparks = require('./sparks.js'), burrow = require('./burrow.js'), clinic = require('./clinic.js'), { stock } = require('../rules/place.js'), seasons = require('../data/seasons.js');
@@ -35,9 +36,16 @@ module.exports = async function open(o) {
   function home() { if (mode === 'fight') { V.tx = w.span ? w.span.x : 10; V.ty = 0; } else [V.tx, V.ty] = middle(); V.near = 1; }
   function frameUp(hard) {
     const a = box(), fight = mode === 'fight', f = w.film && w.film.lens(W, H); if (f) { V.s = V.ts = f.s; V.ax = V.tax = f.ax; V.ay = V.tay = f.ay; V.x = V.tx = f.x; V.y = V.ty = 0; return; }
-    let s = fight ? clamp(Math.min(a.w / ((a.w < 500 ? 212 : 238) + (w.span ? w.span.more : 0)), a.h / 156), 1.15, 3.4) : opens(); if (!fight) { base = s; s = clamp(s * V.near, FAR(), 5); } if (!fight && V.close) s = Math.min(4, s * V.close); s = Math.max(s, W / 900);
-    V.ts = s; V.tax = (a.x + a.w / 2) / s; V.tay = fight ? Math.min((a.y + a.h) / s - 17, (a.y + a.h / 2) / s + 66) : (a.y + a.h / 2) / s;
-    if (hard) { V.s = V.ts; V.ax = V.tax; V.ay = V.tay; V.x = V.tx; V.y = V.ty; }
+    const span = w.span || {}, feet = span.feet || 17, high = span.high || 0;
+    const width = Math.max((a.w < 500 ? 212 : 238) + (span.more || 0), span.width || 0);
+    let s = fight ? clamp(Math.min(a.w / width, a.h / Math.max(156, high + feet + 26)), 1, 3.4) : opens();
+    if (!fight) { base = s; s = clamp(s * V.near, FAR(), 5); }
+    if (!fight && V.close) s = Math.min(4, s * V.close);
+    s = Math.max(s, W / 900);
+    V.ts = s; V.tax = (a.x + a.w / 2) / s;
+    V.tay = (a.y + a.h / 2) / s;
+    if (fight) V.tay = Math.min((a.y + a.h) / s - feet, V.tay + Math.max(66, (high - feet) / 2 + 13));
+    if (hard) follow(V, 1);
   }
   const lookAt = (x, y, s) => { V.tx = clamp(x, -200, 410); V.ty = clamp(y, -60, clamp(430 - H / s / 2, 80, 310)); };
   /* a place in the practice, on the page: where the middle of what stands there is */
@@ -54,12 +62,13 @@ module.exports = async function open(o) {
   function frame(now) {
     if (closed || w.E.dead) return;
     raf = requestAnimationFrame(frame);
-    const real = Math.min(.12, (now - last) / 1000 || .016); last = now;
-    let dt = real * w.pace; if (w.stopT > 0) { w.stopT -= real * 1000 * w.pace; dt *= .04; } w.time += dt; owed += dt;
+    const real = clamp((now - last) / 1000, 0, .12); last = now;
+    let dt = advance(w, real * w.pace); w.time += dt; owed += dt;
+    if (mode === 'fight' && !w.film) B.advance(dt);
     for (let i = 0; i < tweens.length; i++) { const t = tweens[i]; t.t += dt * 1000; const k = t.d ? Math.min(1, t.t / t.d) : 1; if (t.f) t.f(k); if (k >= 1) { t.done = true; t.r(); } }
     tweens = tweens.filter(t => !t.done); w.moveBits(dt);
-    frameUp(V.snap); V.snap = false;
-    const e = 1 - Math.exp(-7 * real * Math.max(1, w.pace * .6)); for (const [k, t] of [['s', 'ts'], ['ax', 'tax'], ['ay', 'tay'], ['x', 'tx'], ['y', 'ty']]) V[k] = lerp(V[k], V[t], e);
+    frameUp(V.snap || calm); V.snap = false;
+    if (!calm) follow(V, 1 - Math.exp(-7 * real * Math.max(1, w.pace * .6)));
     w.shakeK = Math.max(0, w.shakeK - real * 26 * Math.max(1, w.pace)); w.flash = Math.max(0, w.flash - real * 2.6 * w.pace); w.ab = Math.max(0, w.ab - real * 9); w.punch = lerp(w.punch, 0, 1 - Math.exp(-7 * real));
     V.jx = w.shakeK > .3 ? rand(-1, 1) * w.shakeK * .6 : 0; V.jy = w.shakeK > .3 ? rand(-1, 1) * w.shakeK * .6 : 0;
     // The fight's clock runs on; only the drawing waits for a slow machine. Never more than three frames waiting to be drawn;
@@ -74,7 +83,7 @@ module.exports = async function open(o) {
     let env; if (mode === 'fight') env = w.film ? w.film.draw(dt) : B.drawFight(dt); else { const y = V.y; V.y = -y; env = K.drawPractice(dt); V.y = y; }
     [V.ax, V.ay, V.y] = k0;
     const c = mode === 'fight' ? view({ x: B.middle(), y: 40 }) : { x: V.ax * V.s, y: V.ay * V.s };
-    w.E.end({ ...env, t: w.time, scale: V.s * V.dpr, ox: 1 + rx, oy: 1 + ry, zoom: 1 + w.punch, zx: c.x * V.dpr, zy: c.y * V.dpr, ab: w.ab, flash: calm ? 0 : w.flash, flashC: w.flashC });
+    w.E.end({ ...env, gx: Math.floor(fx), gy: Math.floor(fy), t: w.time, scale: V.s * V.dpr, ox: 1 + rx, oy: 1 + ry, zoom: calm ? 1 : 1 + w.punch, zx: c.x * V.dpr, zy: c.y * V.dpr, ab: calm ? 0 : w.ab, flash: calm ? 0 : w.flash, flashC: w.flashC });
     w.E.sent(now); for (const f of ticks) f();
   }
 
@@ -82,6 +91,11 @@ module.exports = async function open(o) {
   /* the season's own sheet, and the yard's: only the one it is. Without them the practice is still there, on a plain lawn */
   let dressing = null, glance = 0;
   function season() { const n = K.sky().s.name; if (dressing !== n) { dressing = n; w.E.use(n); } return Promise.all(['yard', n].map(x => w.E.load(x))).then(() => { if (dressing === n) w.E.use(n); }, () => { dressing = null; }); }
+  // Take over a button glide at the view currently on screen. Pinch events may share one animation frame.
+  function grab() {
+    glance = 0;
+    if (!V.snap) { V.tx = V.x; V.ty = V.y; V.near = V.s / base; }
+  }
   const api = {
     season, get sky() { return K.sky(); }, get film0() { return w.film; }, art, ...B.api,
     showRooms: K.showRooms, build: K.build, wreck: K.wreck, mended: K.mended, dress: K.dress, things: K.things, land: K.land, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
@@ -90,9 +104,9 @@ module.exports = async function open(o) {
     project: p => p.page || view(p), settle: p => view(p, true), free(r) { const [x, y] = middle(), still = mode !== 'fight' && V.near === 1 && V.tx === x && V.ty === y; w.area = r; if (still) home(); },      // nobody has looked around yet: the middle of what's free now
     /* looking around the practice: by so many of the page's pixels; so much closer, holding still what's at x, y there (two fingers, the wheel),
        or gliding to it (a button); and what's there. A tap or a drag ends the look at the street */
-    pan(dx, dy) { glance = 0; const s = base * V.near; lookAt(V.tx - dx / s, V.ty - dy / s, s); V.x = V.tx; V.y = V.ty; },
+    pan(dx, dy) { grab(); const s = base * V.near; lookAt(V.tx - dx / s, V.ty - dy / s, s); V.x = V.tx; V.y = V.ty; },
     zoom(k, x, y) {
-      glance = 0; const was = base * V.near, s = clamp(was * k, FAR(), Math.max(CLOSE, base)), a = box(), held = x !== undefined, d = held ? 1 / was - 1 / s : 0; V.near = s / base;
+      if (x !== undefined) grab(); glance = 0; const was = base * V.near, s = clamp(was * k, FAR(), Math.max(CLOSE, base)), a = box(), held = x !== undefined, d = held ? 1 / was - 1 / s : 0; V.near = s / base;
       lookAt(V.tx + (held ? x - a.x - a.w / 2 : 0) * d, V.ty + (held ? y - a.y - a.h / 2 : 0) * d, s); if (held || calm) V.snap = true;
     },
     /* back to how it opens. looked: can it come closer, go further, and has it been moved at all? */
@@ -101,8 +115,18 @@ module.exports = async function open(o) {
     hold: K.hold, near(pts, x, y) { let i = -1, far = Infinity; pts.forEach((p, k) => { const [a, b] = onPage(p), d = Math.hypot(a - x, b - y); if (d < far) { far = d; i = k; } }); return { i, far }; },
     /* which of these things is at x, y on the page: [{ kind, side, turn, at }]. The smallest one whose picture is there, else the nearest, and how far off */
     hit(list, x, y) {
-      let i = -1, far = Infinity, least = Infinity; list.forEach((t, k) => { const f = K.frame(t.kind, t.side, t.turn); if (!f) return; const r = w.E.SPR[f[0]].f[f[1]], p = K.foot(t.at), a = (p[0] + V.ax - V.x) * V.s, b = (p[1] + V.ay - V.y) * V.s, x0 = a - (f[2] < 0 ? r[2] - r[4] : r[4]) * V.s, y0 = b - r[5] * V.s;
-        const d = Math.hypot(Math.max(0, x0 - x, x - x0 - r[2] * V.s), Math.max(0, y0 - y, y - y0 - r[3] * V.s)), size = r[2] * r[3] + (t.side === 'r' ? 1e5 : 0); if (d < far - .5 || d < far + .5 && size < least) { far = d; least = size; i = k; } }); return { i, far };
+      let i = -1, far = Infinity, least = Infinity;
+      list.forEach((t, k) => {
+        const f = K.frame(t.kind, t.side, t.turn);
+        if (!f) return;
+        const r = w.E.SPR[f[0]].f[f[1]], p = K.foot(t.at);
+        const dx = x / V.s - V.ax + V.x - Math.round(p[0]), dy = y / V.s - V.ay + V.y - Math.round(p[1]);
+        const c = Math.cos(f[3]), s = Math.sin(f[3]);
+        const d = V.s * w.E.distance(f[0], f[1], r[4] + (dx * c + dy * s) * f[2], r[5] + dy * c - dx * s, Math.min(27, far + .5) / V.s);
+        const size = r[2] * r[3] + (t.side === 'r' ? 1e5 : 0);
+        if (d < far - .5 || d < far + .5 && size < least) { far = d; least = size; i = k; }
+      });
+      return { i, far };
     },
     onPage, middle(pts) { const a = box(); return this.near(pts, a.x + a.w / 2, a.y + a.h / 2).i; }, nearest(pts, at) { const [x, y] = onPage(at); return this.near(pts, x, y).i; },
     /* come closer to it, as close as a finger needs; and keep it in the picture, clear of the buttons, while it's moved by key */
@@ -119,8 +143,8 @@ module.exports = async function open(o) {
     /* what Timmy has on and who came along (wear.js), and tonight's mood (weather.js): each is given the world, or null. help: whoever came along does its bit */
     wear(f) { w.fit = f && f(w); }, weather(f) { w.air = f && f(w); }, help() { if (w.fit) w.fit.hop(); },
     /* the opening, or the end of a region's story, in place of both (film.js, from open.js): f makes it. Nothing: it's over, and a scene() comes next */
-    film(f) { mode = 'fight'; w.clearBits(); w.film = null; w.film = f(w); w.E.use('opening'); return w.film; }, sheet(n, s) { w.E.add(n, s); return w.E.load(n); },
-    scene(m) { if (m === mode && !w.film) return; if (w.film) { w.film = null; if (w.E.has('decor')) w.E.use('decor'); } mode = m; w.E.use(m === 'fight' ? where : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') season(); w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
+    film(f) { mode = 'fight'; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.clearBits(); w.film = null; w.film = f(w); w.E.use('opening'); return w.film; }, sheet(n, s) { w.E.add(n, s); return w.E.load(n); },
+    scene(m) { if (m === mode && !w.film) return; if (w.film) { w.film = null; if (w.E.has('decor')) w.E.use('decor'); } mode = m; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.E.use(m === 'fight' ? where : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') season(); w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
     tick(f) { ticks.push(f); }, setSpeed(s) { w.pace = s; },
     close() {
       if (closed) return; closed = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers.clear(); tweens = []; sized.disconnect();
@@ -161,7 +185,7 @@ module.exports = async function open(o) {
   /* a room at one of its levels (0: before it's bought), as a picture for the page */
   api.room = (id, l) => { const k = 'room:' + id + l; return art[k] && art[k].in === w.E.has('rooms') ? art[k].src : (art[k] = { in: w.E.has('rooms'), src: K.picture(id, l) }).src; };
   // the stage's own size, not the window's: opened from inside the hub, it isn't full height yet when this runs
-  const sized = new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H || V.dpr !== Math.min(3, devicePixelRatio || 1)) resize(); });
+  const sized = new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H || !w.E.simple && V.dpr !== Math.min(3, devicePixelRatio || 1)) resize(); });
   resize(); B.api.reset(); sized.observe(root);
   raf = requestAnimationFrame(t => { last = t; frame(t); });
   return api;

@@ -36,6 +36,17 @@ const ROOM = {
   garden: { art: 'gard', cell: [4, 2], lamps: [[56, 30, 56, 100, .55, C.warm, .05], [12, 20, 46, 60, .7, C.fire, .22, 3]], staff: [['folk2', 34, 68, 'work', 2, 9]], visit: { x: 58, z: 46, set: 'idle', dir: 3, ms: [3000, 6000] } },
 };
 for (const id in ROOM) { const r = ROOM[id]; r.x = r.cell[0] * SIZE; r.z = r.cell[1] * SIZE; }
+/* A visitor retraces these same corners to get out. Taking x first in both directions
+   cuts through furniture beside the aisle. Use this route to reserve the floor, too. */
+function visitPath(v) {
+  const path = [HUB];
+  for (const [x, z] of v.by || [[v.x, v.z]]) {
+    const [a, b] = path.at(-1);
+    if (x !== a && z !== b) path.push([x, b]);
+    path.push([x, z]);
+  }
+  return path;
+}
 /* the middle of a room's two ways, in the practice */
 const hub = id => [ROOM[id].x + HUB[0], ROOM[id].z + HUB[1]];
 /* the way from one room to another, through the ones that stand: [[x, z]], hub to hub. null: there isn't one */
@@ -56,4 +67,4 @@ function post(id, stands) {
 }
 /* the staff's errands: rooms they look in on, each with a corner of the way through to stand in (RING). And the front step */
 const ERRANDS = { rosa: ['op', 'break', 'kids'], kit: ['op', 'hygiene', 'surgery'], amara: ['op', 'op2', 'surgery'], theo: ['wait', 'library', 'terrarium', 'garden'], ines: ['steri', 'wait', 'xray'], wes: ['op', 'op2', 'kids'] }, STEP = [[68, 240], [74, 240]];
-module.exports = { ROOM, SIZE, HUB, way, post, RING, ERRANDS, STEP };
+module.exports = { visitPath, ROOM, SIZE, HUB, way, post, RING, ERRANDS, STEP };

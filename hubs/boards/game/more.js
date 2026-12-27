@@ -101,12 +101,12 @@ const K = KITS[kit], S = pal && sheet(pal), map = S && LOOK.of(pal).map; let up 
 return {
 map: color(kit),
 hop() { from = w.time; up = 1; },
-draw(X, Y, T, set, i) {
+draw(x, y, T, set, i) {
 const at = HEADS[set] || HEADS.idle, h = at[Math.min(at.length - 1, i)], rot = h[5] / 100, o = { sx: T.sx, sy: T.sy, rot, free: 1, flash: T.flash * .85 };
-if (K) w.E.spr('hats', K.hat, X(T.x + h[0] * T.sx), Y(T.y - 3 + h[1] * T.sy), T.z + h[2], { ...o, bias: .1 });
+if (K) w.E.spr('hats', K.hat, x + h[0] * T.sx, y - h[1] * T.sy, T.z + h[2], { ...o, bias: .1 });
 if (!S) return; const t = (w.time - from) / .7; if (up && t > 1) up = 0; const k = up ? Math.abs(Math.sin(t * Math.PI * 2)) * (1 - t * .5) : 0, busy = set !== 'idle' && set !== 'blink' && set !== 'nap', still = w.calm && !up;
-w.E.spr(S, k > .25 || set === 'cheer' ? 2 : still ? 0 : Math.floor(w.time * (busy ? 7 : 1.8)) % 2, X(T.x + h[3] * T.sx), Y(T.y - 3 + h[4] * T.sy + k * 13), T.z + 18, { ...o, map, bias: .14 });
-if (up) w.E.light(X(T.x + h[3]), Y(T.y + h[4] + 10), 90, 60, .5 * (1 - t), LOOK.of(pal).glow, .2);
+w.E.spr(S, k > .25 || set === 'cheer' ? 2 : still ? 0 : Math.floor(w.time * (busy ? 7 : 1.8)) % 2, x + h[3] * T.sx, y - h[4] * T.sy - k * 13, T.z + 18, { ...o, map, bias: .14 });
+if (up) w.E.light(x + h[3] * T.sx, y - h[4] * T.sy - 13, 90, 60, .5 * (1 - t), LOOK.of(pal).glow, .2);
 },
 };
 };

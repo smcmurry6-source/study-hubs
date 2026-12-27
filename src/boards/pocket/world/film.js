@@ -112,16 +112,19 @@ module.exports = { BEATS, SHEET, film: (w, reel) => {
     },
   };
   /* how far each place goes, for the edges of the picture */
-  const WIDE = reel ? reel.wide : { hall: 278, empty: 278, letter: 278, ferry: 9999, inside: 249, desk: 249, street: 278, door: 278 }; const wide = () => WIDE[set] || 9999; let shot = [0, 60, 200], who = null, env = NIGHT;
+  const WIDE = reel ? reel.wide : { hall: 278, empty: 278, letter: 278, ferry: 9999, inside: 249, desk: 249, street: 278, door: 278 }; const wide = () => WIDE[set] || 9999; let cut = true, shot = [0, 60, 200], who = null, env = NIGHT;
   const api = {
     /* the camera: as much as it was told to show, never past the end of the place, and on a narrow screen it goes with whoever it's about */
     lens(W, H) {
+      // A set returns its lens with its drawing. On a cut, measure the new shot before the
+      // engine clears the queue and draws it, so the first frame never uses the previous lens.
+      if (cut && E.vw) { cut = false; api.draw(0); }
       const tall = H - low, [x, mid, h] = shot, s = Math.max(Math.min(tall / h, W / Math.min(h * .84, 176), 5), W / (wide() * 1.96)), half = W / s / 2, e = wide() - 2, at = who == null ? x : clamp(x, who + 30 - half, who - 30 + half);
       return { s, x: half > e ? 0 : clamp(at, half - e, e - half), ax: half, ay: tall / 2 / s + mid };
     },
     draw(dt) { void dt; const t = still ? list[beat] && list[beat].still || 99 : w.time - since; const r = SETS[set](t, beat); shot = r.cam; who = r.who; env = r.env; return env; },
     /* i: which beat, or -1: the title's street. quiet: for whoever asked for less motion, the picture as it ends */
-    go(i) { beat = i; set = i < 0 ? 'street' : list[i].s; if (reel) reel.turns[set].forEach(n => { if (E.has(n)) E.use(n); }); since = w.time; still = calm; w.clearBits(); },
+    go(i) { cut = true; beat = i; set = i < 0 ? 'street' : list[i].s; if (reel) reel.turns[set].forEach(n => { if (E.has(n)) E.use(n); }); since = w.time; still = calm; w.clearBits(); },
     /* one second of it, for the tests and for looking at it */
     at(i, t) { this.go(i); since = w.time - t; }, set low(v) { low = v; }, get beat() { return beat; }, get set() { return set; },
   };

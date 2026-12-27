@@ -2,7 +2,7 @@
    guests: they wait on the sofa until they're asked in, lie back in the chair for as long as the visit takes, and leave something behind.
    Where the rooms stand, what lights them and who works there is plan.js. One that hasn't been bought is lawn, with whatever grows there. */
 'use strict';
-const { PI, lerp, rand, pick, hex, C } = require('./kit.js'), outside = require('./yard.js'), people = require('./people.js'), M = require('./atlas.js').mat, { ROOM, SIZE, HUB, way } = require('./plan.js'), looks = require('./looks.js'), THINGS = require('../data/things.js'), footing = require('../rules/place.js').at;
+const { PI, lerp, rand, pick, hex, C } = require('./kit.js'), outside = require('./yard.js'), people = require('./people.js'), M = require('./atlas.js').mat, { ROOM, SIZE, HUB, way, visitPath } = require('./plan.js'), looks = require('./looks.js'), THINGS = require('../data/things.js'), footing = require('../rules/place.js').at;
 module.exports = function clinic(w) {
   const { V, calm, bit, burst, ring, puffs, drawBits, tween, wait, shake, later, home } = w;
   /* ---------- the practice, from above ---------- */
@@ -26,10 +26,26 @@ module.exports = function clinic(w) {
   let guests = [], put = [], held = null, popped = null, wears = {}; const coming = new Set();
   /* f.trip: the walk they're on. Being asked in, or shown out, starts another and the one before it stops where it is */
   const off = (f, trip) => f.dead || f.trip !== trip;
-  const goTo = async (f, ...pts) => { const trip = f.trip; for (const [x, z] of pts) { for (const ax of ['x', 'z']) { const to = ax === 'x' ? x : z, d = to - f[ax]; if (Math.abs(d) < .5) continue; f.set = 'walk'; f.dir = ax === 'x' ? (d > 0 ? 1 : 3) : d > 0 ? 0 : 2; const a = f[ax]; await tween(Math.abs(d) / f.v * 1000 / w.pace, k => { if (!off(f, trip)) f[ax] = lerp(a, to, k); }, 'lin'); if (off(f, trip)) throw 0; } } f.set = 'idle'; }, linger = async (f, a, b) => { const trip = f.trip; await wait(rand(a, b) / w.pace); if (off(f, trip)) throw 0; };
-  /* off to another room and back, if there's a way there. The chairs in the other bays take one at a time */
+  async function goTo(f, ...pts) {
+    const trip = f.trip;
+    for (const [x, z] of pts) for (const ax of ['x', 'z']) {
+      const to = ax === 'x' ? x : z, a = f[ax], d = to - a, start = f.walk || 0;
+      if (Math.abs(d) < .5) continue;
+      f.set = 'walk'; f.dir = ax === 'x' ? (d > 0 ? 1 : 3) : d > 0 ? 0 : 2;
+      // The world already advances tweens at w.pace. One six-frame gait takes 20 units.
+      await tween(Math.abs(d) / f.v * 1000, k => {
+        if (off(f, trip)) return;
+        f[ax] = lerp(a, to, k);
+        f.walk = start + Math.abs(d) * k;
+      }, 'lin');
+      if (off(f, trip)) throw 0;
+    }
+    f.set = 'idle';
+  }
+  const linger = async (f, a, b) => { const trip = f.trip; await wait(rand(a, b)); if (off(f, trip)) throw 0; };
+  /* off to another room and back, if there's a way there. Each destination has a single position for a patient */
   async function call(f, id) {
-    const r = ROOM[id], v = r.visit, to = way('wait', id, has); if (!to || (v.one && busy[id])) return false; if (v.one) busy[id] = f; const at = ([x, z]) => [r.x + x, r.z + z], by = (v.by || [[v.x, v.z]]).map(at);
+    const r = ROOM[id], v = r.visit, to = way('wait', id, has); if (!to || busy[id]) return false; busy[id] = f; const at = ([x, z]) => [r.x + x, r.z + z], by = visitPath(v).map(at);
     try { await goTo(f, ...to, ...by); if (v.by) { f.x = r.x + v.x; f.z = r.z + v.z; } f.y = v.y || 0; f.set = v.set; f.dir = v.dir; if (v.zap) { await linger(f, 900, 1200); zapAt = [r.x + v.zap[0], v.zap[1], r.z + v.zap[2]]; zap = 1; } await linger(f, ...v.ms); if (v.by) { [f.x, f.z] = by.at(-1); if (v.set === 'lie') hearts(f); } f.y = 0; } finally { if (busy[id] === f) busy[id] = null; }
     await goTo(f, ...by.reverse(), ...way('wait', id, has).reverse()); return true;
   }
@@ -40,9 +56,9 @@ module.exports = function clinic(w) {
     try { for (; ;) {
       f.x = DOOR; f.z = STREET; f.y = 0; f.on = true; await goTo(f, PAUSE); f.dir = 3; await linger(f, 900, 1700); const s = SEATS.slice(0, 3).find(s => !s.by && !his(s)); if (s) { s.by = f; await goTo(f, [DOOR, 136], ...s.to); Object.assign(f, { z: s.z, y: s.y, set: s.set, dir: s.dir }); await linger(f, 3500, 9000); f.y = 0; f.z = 126; s.by = null; await goTo(f, [s.x, 136], [DOOR, 136]); } else await goTo(f, [DOOR, 136]);
       if (has('xray') && Math.random() < .5) await call(f, 'xray'); const other = Math.random() < .6 && some(['hygiene', 'op2']);
-      if (!other || !await call(f, other)) { while (PT.busy || PT.next) { if (PT.next || guests.includes(PT.busy)) throw 1; await goTo(f, [DOOR, 90]); f.dir = 2; await linger(f, 1500, 2500); } PT.busy = f; await goTo(f, ...BY); f.x = CHAIR.x; f.z = CHAIR.z; f.y = 3; f.set = 'lie'; f.dir = 0; for (let k = rand(7, 11) * 4; k > 0 && !PT.next; k--) await linger(f, 250, 250); f.y = 0; [f.x, f.z] = BY[1]; f.set = 'idle'; hearts(f); PT.busy = null; await linger(f, 500, 700); await goTo(f, BY[0], [DOOR, 136]); }
+      if (!other || !await call(f, other)) { while (PT.busy || PT.next) { if (PT.next || guests.includes(PT.busy) || busy.op && busy.op !== f) throw 1; busy.op = f; await goTo(f, [DOOR, 90]); f.dir = 2; await linger(f, 1500, 2500); } busy.op = null; PT.busy = f; await goTo(f, ...BY); f.x = CHAIR.x; f.z = CHAIR.z; f.y = 3; f.set = 'lie'; f.dir = 0; for (let k = rand(7, 11) * 4; k > 0 && !PT.next; k--) await linger(f, 250, 250); f.y = 0; [f.x, f.z] = BY[1]; f.set = 'idle'; hearts(f); PT.busy = null; await linger(f, 500, 700); await goTo(f, BY[0], [DOOR, 136]); }
       const after = Math.random() < .8 && some(['pharmacy', 'library', 'kids', 'terrarium', 'garden']); if (after) await call(f, after); await goTo(f, [DOOR, STREET]); f.on = false; await linger(f, 800, 4000);
-    } } catch (e) { if (e === 1) { await goTo(f, [DOOR, f.z], [DOOR, STREET]).catch(quit); f.on = false; if (!f.dead) later(() => { if (!f.dead) visit(f); }, 9000); } else quit(e); } }
+    } } catch (e) { if (e === 1) { if (busy.op === f) busy.op = null; await goTo(f, [DOOR, f.z], [DOOR, STREET]).catch(quit); f.on = false; if (!f.dead) later(() => { if (!f.dead) visit(f); }, 9000); } else quit(e); } }
   async function timmyWorks() { try { for (; ;) { if (PT.busy && PT.busy.set === 'lie') { await goTo(PT, [DOOR, REST[1]], [DOOR, 78], [32, 78], [32, 69]); PT.set = 'work'; PT.dir = 2; while (PT.busy) { await linger(PT, 300, 400); if (Math.random() < .3) { const p = iso(27, 26, 52); bit({ k: 2, x: p[0], y: -p[1], s: 4, s1: .5, life: .5, c: C.spark[0], add: true, z: 400 }); } } PT.set = 'wave'; PT.dir = 0; await linger(PT, 900, 1100); await goTo(PT, [32, 78], [DOOR, 78], [DOOR, REST[1]], REST); PT.set = 'wave'; PT.dir = 0; } await linger(PT, 400, 600); if (PT.set === 'idle' && Math.random() < .2) PT.set = 'wave'; else if (PT.set === 'wave' && Math.random() < .4) PT.set = 'idle'; } } catch (e) { if (e) throw e; } }
   /* ---------- the ones with a case ---------- */
   const inChair = f => Object.assign(f, { ...CHAIR, y: 3, set: 'lie', dir: 0, on: true }), onSofa = (f, s) => { s.by = f; f.seat = s; Object.assign(f, { x: s.x, z: s.z, y: s.y, set: s.set, dir: s.dir, on: true }); };
@@ -88,7 +104,7 @@ module.exports = function clinic(w) {
   const FR = { walk: ['walkF', 'walkB'], idle: ['idleF', 'idleB'], sit: ['sit', 'sit'], work: ['workF', 'workB'], lie: ['lie', 'lie'], wave: ['wave', 'wave'] };
   /* cast: a film's own people, in place of whoever is in: { folk: [{ n, look, x, y, z, set, dir, room }], cat: { x, y, z, set, dir } } */
   function drawPractice(dt, cast) {
-    const X = (x, z) => V.ax - V.x + (x - z) * R2 + V.jx, P = (x, y, z) => { const p = iso(x, y, z); return [V.ax - V.x + p[0] + V.jx, V.ay + V.y + p[1] + V.jy, p[2]]; }, fk = () => 1 + .14 * Math.sin(w.time * 11) * Math.sin(w.time * 7.3) + .05 * Math.sin(w.time * 23); zap = Math.max(0, zap - dt * 2.2);
+    const P = (x, y, z) => { const p = iso(x, y, z); return [V.ax - V.x + p[0] + V.jx, V.ay + V.y + p[1] + V.jy, p[2]]; }, fk = () => 1 + .14 * Math.sin(w.time * 11) * Math.sin(w.time * 7.3) + .05 * Math.sin(w.time * 23); zap = Math.max(0, zap - dt * 2.2);
     const sky = Y.look(), { s } = sky, warmth = 1 - .84 * sky.light, cold = s.name !== 'summer', glass = sky.light < .3 ? null : [[M.BLUEG, sky.gold > .45 ? 98 : 97]], green = Y.greens(), shade = -.05 * sky.light, on = n => w.E.on(n), put = (n, x, y, z, f = 0, o) => { const q = P(x, y, z); w.E.spr(n, f, q[0], q[1], q[2], o); };
     Y.draw(P, dt, IDS.some(id => !ROOM[id].more && (has(id) || rising && rising.id === id)));
     const lamps = [], soft = warmth / (1 + .04 * IDS.filter(has).length);      // next door's light comes over the low walls, so a full house needs less of it in each room
@@ -106,7 +122,7 @@ module.exports = function clinic(w) {
     lamps.sort((a, b) => a[0] - b[0]).forEach(l => w.E.light(...l.slice(1)));
     indoors(put, on, s, sky, cast);
     if (zap > 0) { const q = P(...zapAt); w.E.light(q[0], q[1], q[2], 90, zap, C.cool, zap * .5); }
-    const draw = (n, f, look, k) => { if (!w.E.SPR[n]) n = 'folk0'; const out = f.z > SIZE * 2 && !f.room && n !== 'tims'; if (out && (f.set === 'walk' || f.set === 'idle')) n = Y.dressed(n); const back = f.dir > 1, a = w.E.SPR[n].a[FR[f.wave > w.time && f.set !== 'walk' && f.set !== 'sit' ? 'wave' : f.set][back ? 1 : 0]] || w.E.SPR[n].a.idleF, fps = f.set === 'walk' ? 9 : f.set === 'work' ? 5 : f.set === 'wave' ? 6 : 1.4, g = out ? Y.ground(f.z) : { y: 0, near: 0 }, q = P(f.x, f.y + g.y, f.z), fr = a[0] + Math.floor((w.time + (f.p || 0)) * fps) % a[1]; w.E.spr(n, fr, q[0], q[1], q[2] + g.near + 1.5, { sx: f.dir % 2 && f.set !== 'lie' ? -1 : 1, map: look, bias: .06, flash: k }); if (out) Y.brolly((n, x, z, i, o, y) => put(n, x, y, z, i, o), f, g.y); if (f.set !== 'lie' && f.set !== 'sit') { const s = P(f.x, g.y, f.z); feet.push([f.room ? 1 : 0, s[0], s[1], s[2] + g.near]); } }, feet = [];
+    const draw = (n, f, look, k) => { if (!w.E.SPR[n]) n = 'folk0'; const out = f.z > SIZE * 2 && (f.x < SIZE || f.z >= SIZE * 3) && !f.room && n !== 'tims'; if (out && (f.set === 'walk' || f.set === 'idle')) n = Y.dressed(n); const back = f.dir > 1, a = w.E.SPR[n].a[FR[f.wave > w.time && f.set !== 'walk' && f.set !== 'sit' ? 'wave' : f.set][back ? 1 : 0]] || w.E.SPR[n].a.idleF, fps = f.set === 'walk' ? 9 : f.set === 'work' ? 5 : f.set === 'wave' ? 6 : 1.4, g = out ? Y.ground(f.z) : { y: 0, near: 0 }, q = P(f.x, f.y + g.y, f.z), fr = a[0] + Math.floor(f.set === 'walk' && f.walk != null ? f.walk * .3 : (w.time + (f.p || 0)) * fps) % a[1]; w.E.spr(n, fr, q[0], q[1], q[2] + g.near + 1.5, { sx: f.dir % 2 && f.set !== 'lie' ? -1 : 1, map: look, bias: .06, flash: k }); if (out) Y.brolly((n, x, z, i, o, y) => put(n, x, y, z, i, o), f, g.y); if (f.set !== 'lie' && f.set !== 'sit') { const s = P(f.x, g.y, f.z); feet.push([f.room ? 1 : 0, s[0], s[1], s[2] + g.near]); } }, feet = [];
     if (cast) cast.folk.forEach(f => draw(f.n, f, f.look, 0)); else { for (const f of folks) if (f.on && (!f.room || !wrecked[f.room] && !(rising && rising.id === f.room)) && (f.n[0] !== 'k' || on(f.n))) draw(f.n, f, f.look, 0); for (const f of known.all) if (f.on && !wrecked[f.home.room] && !(rising && rising.id === f.home.room) && (f.n[0] !== 'k' || on(f.n))) draw(f.n, f, f.look, 0); for (const g of guests) if (g.on) draw(g.n, g, g.look, 0); draw('tims', PT, null, 0); } feet.sort((a, b) => a[0] - b[0]).forEach(f => w.E.shadow(f[1], f[2], f[3], 8));
     if (has('terrarium') && !(rising && rising.id === 'terrarium')) friends.slice(0, levels.terrarium * 2).forEach((id, i) => { const [x, z] = HOMES[i], h = calm ? 0 : Math.max(0, Math.sin(w.time * 3.1 + i * 2.2)) ** 3 * (Math.sin(w.time * .9 + i * 1.7) > 0 ? 5 : 0); put(looks.pal(id), ROOM.terrarium.x + x, h, ROOM.terrarium.z + z, h > 1 ? 2 : Math.floor(w.time * 1.8 + i) % 2, { sx: i % 2 ? .65 : -.65, sy: .65, map: looks.of(id).map, bias: .05 }); });
     stood(P);
@@ -118,13 +134,13 @@ module.exports = function clinic(w) {
   }
   /* what's out and in the picture: not what a patient is still carrying, what's in your hand, or what's in a room that's being built */
   const placed = () => put.filter(t => !(coming.has(t.id) || held && held.id === t.id || wrecked[t.spot.room] || rising && rising.id === t.spot.room));
-  /* which picture of it: [sprite, frame, 1 or -1 for the mirror]. A quarter turn is the mirror, a half is its back */
+  /* which picture of it: [sprite, frame, 1 or -1 for the mirror, rotation]. A quarter turn is the mirror, a half is its back */
   function frame(kind, side, turn) {
     const t = THINGS[kind], [n, a] = t.art, s = w.E.SPR[n]; if (!s || !w.E.on(n)) return null; const f = (a ? s.a[a][0] : 0) + (t.back && turn > 1 ? t.back : 0) + (t.move && !calm ? Math.floor(w.time * t.move[1]) % t.move[0] : 0);
-    return [n, f, side === 'b' || side !== 'l' && turn % 2 ? -1 : 1];
+    return [n, f, side === 'b' || side !== 'l' && turn % 2 ? -1 : 1, (side === 'l' || side === 'b') && turn ? (turn === 1 ? .1 : -.1) : 0];
   }
   /* a floor thing's second way round is its mirror; a picture hangs straight, or a little crooked. On the far wall it's the left one's, mirrored */
-  function thing(P, { kind, side, turn, at, metal }, lift, z, o) { const f = frame(kind, side, turn); if (!f) return null; const q = P(...at), wall = side === 'l' || side === 'b'; w.E.spr(f[0], f[1], q[0], q[1] - lift, q[2] + z, { map: THINGS[kind].pal ? tint(THINGS[kind].pal) : metal || null, bias: wall ? -.06 : .08, sx: f[2], rot: wall && turn ? (turn === 1 ? .1 : -.1) : 0, ...o }); if (THINGS[kind].clock) hands(q[0], q[1] - lift, q[2] + z, side === 'b' ? 1 : -1); return q; }
+  function thing(P, { kind, side, turn, at, metal }, lift, z, o) { const f = frame(kind, side, turn); if (!f) return null; const q = P(...at), wall = side === 'l' || side === 'b'; w.E.spr(f[0], f[1], q[0], q[1] - lift, q[2] + z, { map: THINGS[kind].pal ? tint(THINGS[kind].pal) : metal || null, bias: wall ? -.06 : .08, sx: f[2], rot: f[3], ...o }); if (THINGS[kind].clock) hands(q[0], q[1] - lift, q[2] + z, side === 'b' ? 1 : -1); return q; }
   /* the right time, on a face that hangs on the left wall (to: -1) or the far one: along it, a step is two across and one down */
   function hands(x, y, z, to) {
     const d = new Date(), m = d.getMinutes() / 60; for (const [turn, long] of [[(d.getHours() + m) / 12, 1.7], [m, 2.8]]) for (let r = 0; r <= long; r += .5) { const u = Math.sin(turn * PI * 2) * r * 1.4; w.E.fx(0, x - to * 3 + u, y - 6.6 + u * to / 2 - Math.cos(turn * PI * 2) * r * .87, z + 11, .5, .5, 0, 0, [.16, .08, .22], 1, false); }

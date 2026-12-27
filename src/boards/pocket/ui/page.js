@@ -51,13 +51,23 @@ module.exports = function page(root, icons) {
   /* the sheet sits beside the scene, not under it: a laptop, or a phone on its side */
   const wide = () => el.clientWidth > el.clientHeight && (el.clientWidth > 820 || (el.clientWidth > 560 && el.clientHeight <= 500));
 
+  const handInset = () => wide() && el.clientHeight > 500 ? 26 : 0;
   /* tell the world which part of the screen nothing covers */
   function layout() {
     if (!W) return;
     const w = el.clientWidth, h = el.clientHeight, hd = $('hud'), pn = $('panel'), pl = $('play');
+    if (!pl.hidden) {
+      // Reuse the long-hand scroller on small phones so a second row cannot cover the fight.
+      const hand = $('hand');
+      const limit = h <= 670 && w <= 820 ? 3 : wide() && h <= 500 && w < 920 ? 5 : 6;
+      hand.classList.toggle('dp-lots', hand.childElementCount > limit);
+    }
     const top = hd.hidden ? (wide() ? 0 : 56) : hd.getBoundingClientRect().bottom - el.getBoundingClientRect().top - (wide() ? 40 : 0), r = { x: 0, y: top, w, h: h - top };
     if (!pn.hidden) { if (wide()) r.w = Math.max(260, w - pn.offsetWidth - 16); else r.h = Math.max(120, h - pn.offsetHeight - 8 - top); }
-    else if (!pl.hidden) r.h = Math.max(150, h - pl.offsetHeight - top + (wide() ? 26 : 0));
+    else if (!pl.hidden) {
+      r.h = Math.max(150, h - pl.offsetHeight - top + handInset());
+      if (wide() && h <= 500) r.w -= $('hint').offsetWidth;
+    }
     if (!$('place').hidden) r.h = Math.max(150, h - $('place').offsetHeight - top);
     if (!$('home').hidden) r.h = Math.max(150, h - $('home').offsetHeight - top - (wide() ? 0 : 6));
     const name = !W.film0 && el.querySelector('.dp-name'); if (name) { r.y = name.offsetTop + name.offsetHeight; r.h = Math.max(150, h - r.y - name.nextSibling.offsetHeight); }      // between the title and its buttons
@@ -135,7 +145,7 @@ module.exports = function page(root, icons) {
   const hush = () => { spoke++; $('bubble').hidden = true; voice = whose = null; };
   const quiet = () => { $('intent').hidden = true; $('tags').hidden = true; };
   /* how far right, and how far down, nothing covers the scene */
-  const clear = () => ({ right: wide() && !$('panel').hidden ? el.clientWidth - $('panel').offsetWidth - 20 : el.clientWidth, low: !$('panel').hidden ? wide() ? Infinity : $('panel').offsetTop : $('play').hidden ? Infinity : $('play').offsetTop + (wide() ? 26 : 0) });
+  const clear = () => ({ right: wide() && !$('panel').hidden ? el.clientWidth - $('panel').offsetWidth - 20 : el.clientWidth, low: !$('panel').hidden ? wide() ? Infinity : $('panel').offsetTop : $('play').hidden ? Infinity : $('play').offsetTop + handInset() });
   /* f: something else that has a place over the scene, moved whenever these are (ui/notice.js) */
   let more = null; const also = f => { more = f; };
   function follow() {
@@ -146,14 +156,32 @@ module.exports = function page(root, icons) {
     if (!e.hidden) { const p = W.project(W.foePos(4.15, lone)), w = e.offsetWidth / 2 + 8; e.style.transform = `translate(${Math.round(Math.max(w, Math.min(right - w, p.x)) - w + 8)}px,${over(p.y, e.offsetHeight)}px)`; }
     if (voice) { const b = $('bubble'), p = W.project(voice()), w = b.offsetWidth / 2 + 8, x = Math.max(w, Math.min(right - w, p.x)), t = $('tools'), top = t.offsetTop < 60 && x + w > t.offsetLeft ? t.offsetTop + t.offsetHeight + 8 : 8; b.style.transform = `translate(${Math.round(x - w + 8)}px,${Math.round(Math.max(top, p.y - b.offsetHeight))}px)`; b.style.visibility = voice().page && (p.x < 0 || p.y < 0 || p.x > el.clientWidth || p.y > el.clientHeight) ? 'hidden' : ''; }
     if ($('tags').hidden) return;
-    // side by side over their germs, never on top of each other
-    const at = tags.filter(t => !t.el.hidden).map(t => { const p = W.project(W.foePos(4.3, t.i)); return { t, x: p.x, y: p.y, w: t.el.offsetWidth }; }).sort((a, b) => a.x - b.x); let edge = right - 5;
-    for (const a of at.reverse()) { a.x = Math.min(a.x, edge - a.w / 2); edge = a.x - a.w / 2 - 6; } edge = 5; for (const a of at.reverse()) { a.x = Math.max(a.x, edge + a.w / 2); edge = a.x + a.w / 2 + 6; a.t.el.style.transform = `translate(${Math.round(a.x - a.w / 2)}px,${over(a.y, a.t.el.offsetHeight)}px)`; }
+    // Only separate tags whose vertical ranges overlap. The Storm can sit above
+    // the cars without pushing the first car's target off the train and onto Timmy.
+    const at = tags.filter(t => !t.el.hidden).map(t => {
+      const p = W.project(W.foePos(4.3, t.i)), h = t.el.offsetHeight;
+      return { t, x: p.x, y: over(p.y, h), h, w: t.el.offsetWidth };
+    }).sort((a, b) => a.x - b.x);
+    const overlaps = (a, b) => a.y < b.y + b.h + 6 && b.y < a.y + a.h + 6;
+    for (let i = at.length - 1; i >= 0; i--) {
+      const a = at[i];
+      a.x = Math.min(a.x, right - 5 - a.w / 2);
+      for (const b of at.slice(i + 1)) if (overlaps(a, b)) a.x = Math.min(a.x, b.x - (a.w + b.w) / 2 - 6);
+    }
+    for (const [i, a] of at.entries()) {
+      a.x = Math.max(a.x, 5 + a.w / 2);
+      for (const b of at.slice(0, i)) if (overlaps(a, b)) a.x = Math.max(a.x, b.x + (a.w + b.w) / 2 + 6);
+      a.t.el.style.transform = `translate(${Math.round(a.x - a.w / 2)}px,${a.y}px)`;
+    }
   }
   function popup(at, text, cls = '') {
     const p = W.settle(at), b = document.createElement('b'); b.className = cls && 'dp-' + cls; b.textContent = text;
-    b.style.left = p.x + (Math.random() * 70 - 35) + 'px'; b.style.top = p.y + (Math.random() * 30 - 15) + 'px'; b.style.setProperty('--dx', (Math.random() * 90 - 45) + 'px');
-    $('pops').append(b); setTimeout(() => b.remove(), 1000);
+    $('pops').append(b);
+    const pad = b.offsetWidth * .625 + 5, right = clear().right - pad;
+    const x = Math.max(pad, Math.min(right, p.x + Math.random() * 70 - 35));
+    b.style.left = x + 'px'; b.style.top = Math.max(b.offsetHeight, p.y + Math.random() * 30 - 15) + 'px';
+    b.style.setProperty('--dx', Math.max(pad - x, Math.min(right - x, Math.random() * 90 - 45)) + 'px');
+    setTimeout(() => b.remove(), 1000);
   }
   let shouted = 0;
   function shout(t, cls = '') { const n = ++shouted; $('shout').innerHTML = `<span class="${cls && 'dp-' + cls}">${esc(t)}</span>`; setTimeout(() => { if (n === shouted) $('shout').innerHTML = ''; }, 1200); }

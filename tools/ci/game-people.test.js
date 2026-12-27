@@ -90,3 +90,50 @@ test('a keepsake is there once it’s earned, never before, once, and can be put
   const none = box(); eq(P.kept(none), []); ok(kept.every(k => !P.counts(none)[k])); for (const k of kept) { const a = box(), [what, far] = THINGS[k].needs; if (far > 1) { a.mark(what, far - 1); eq(P.kept(a), [], k); } a.mark(what, far); eq(P.kept(a), kept.filter(x => THINGS[x].needs[0] === what && THINGS[x].needs[1] <= far)); eq(P.counts(a)[k], 1); a.mark(what, far + 4); eq(P.counts(a)[k], 1, 'one of it');
     for (const l of [1, 2, 3]) { const list = P.settle(P.counts(a), every(l), {}); ok(P.open(list, k + ':1', every(l), 0).length > 20, `${k} at level ${l}`); } const two = P.settle(P.counts(a), { op: 1, wait: 1 }, {}); eq(!!two[0].spot, THINGS[k].start.length > 0, k); ok(P.open(two, k + ':1', { op: 1, wait: 1 }, 0).length > 5, k); ok(ART.sheets.people.s[THINGS[k].art[0]].a[THINGS[k].art[1]], k); }
 });
+
+test('each visit retraces the reserved aisle instead of cutting across movable furniture', () => {
+  for (const [id, room] of Object.entries(PLAN.ROOM)) {
+    if (!room.visit) continue;
+    const route = PLAN.visitPath(room.visit);
+    eq(route.at(-1), room.visit.by?.at(-1) || [room.visit.x, room.visit.z]);
+    for (const level of [1, 2, 3]) {
+      const floor = P.board(every(level));
+      for (const [x, z] of points(route.concat(route.slice().reverse()))) {
+        const s = { room: id, side: 'f', turn: 0, c: Math.floor(x / S), r: Math.floor(z / S) };
+        ok(!floor.fits(s, 'plant'), id + ' level ' + level + ' at ' + x + ', ' + z);
+      }
+    }
+  }
+});
+
+test('a changing zoom keeps its anchor and the camera covers the same ground at 30, 60 and 120 Hz', () => {
+  const { follow } = require(src + 'world/motion.js');
+  for (const hz of [30, 60, 120]) {
+    const v = { s: .6, ts: 4, ax: 325, tax: 48.75, ay: 500, tay: 75, x: -50, tx: 130, y: 20, ty: 200 };
+    for (let i = 1; i <= hz; i++) {
+      follow(v, 1 - Math.exp(-7 / hz));
+      const t = 1 - Math.exp(-7 * i / hz);
+      ok(Math.abs(v.ax * v.s - 195) < 1e-9 && Math.abs(v.ay * v.s - 300) < 1e-9, 'center at ' + hz);
+      ok(Math.abs((v.x + 50) * v.s - 720 * t) < 1e-9 && Math.abs((v.y - 20) * v.s - 720 * t) < 1e-9, 'pan at ' + hz);
+    }
+  }
+});
+
+test('a contact pause ends inside the frame and sparks bounce consistently even after a dropped frame', () => {
+  const { advance } = require(src + 'world/motion.js'), sparks = require(src + 'world/sparks.js');
+  for (const hz of [10, 30, 60, 120]) {
+    const w = { stopT: 55 }; let time = 0;
+    for (let i = 0; i < hz; i++) time += advance(w, 1 / hz);
+    ok(Math.abs(time - .9472) < 1e-10 && w.stopT === 0);
+  }
+  function at(hz) {
+    let pos;
+    const world = sparks({ E: { fx(k, x, y) { pos = [x, y]; } } });
+    world.bit({ x: 1, y: 14, vx: 90, vy: -250, floor: 0, g: 200, dr: 1 });
+    for (let i = 0; i < hz / 10; i++) world.moveBits(1 / hz);
+    world.drawBits(b => b.x, b => b.y);
+    ok(pos[1] > 0 && pos[1] < 14);
+    return pos;
+  }
+  for (const hz of [10, 30, 60]) eq(at(hz), at(120));
+});

@@ -2,7 +2,7 @@
 // sits in its sheet as [x, y, w, h, foot x, foot y], one after another. A page gets each sprite's six columns, each number as
 // how far it is from what the frame before it would suggest (the next place along, the same size, the same foot): mostly
 // zeros, which is a sixth of the download less. unpack() goes with it and puts them back. The frames in LATER aren't in it at all: a page
-// needs one season, and Gumwood only on a night there, and fetches them with their pictures (engine.js load).
+// fetches the main cast with its two sprite sheets, one season, and Gumwood only on a night there, and fetches them with their pictures (engine.js load).
 'use strict';
 const pack = frames => {
   let p = [0, 0, 0, 0, 0, 0]; const cols = [[], [], [], [], [], []];
@@ -13,7 +13,7 @@ const unpack = text => {
   const c = text.split(',').map(t => t.split(' ').map(Number)); let p = [0, 0, 0, 0, 0, 0];
   return c[0].map((x, i) => { const y = p[1] + c[1][i], w = p[2] + c[2][i], h = p[3] + c[3][i]; return p = [x + (c[1][i] ? 0 : p[0] + p[2] + 2), y, w, h, w - (c[4][i] + p[2] - p[4]), h - (c[5][i] + p[3] - p[5])]; });
 };
-const LATER = ['winter', 'spring', 'summer', 'fall', 'gumwood', 'people'];
+const LATER = ['winter', 'spring', 'summer', 'fall', 'gumwood', 'people', 'pocket'];
 /* the atlas as pocket.js has it, and a file for each of the others */
 function atlas(A) {
   const sheets = {}, files = {};

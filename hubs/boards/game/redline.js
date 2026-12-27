@@ -39,7 +39,12 @@ const FLOWERS = Array.from({ length: 60 }, (_, i) => ({ x: -300 + i * 10.2 + ran
 const POSTS = [-300, -188, -52, 64, 186, 308], FOLK = [[-150, 1, 0], [120, -1, 1], [226, -1, 0], [-34, 1, 1]].map(([x, dir, kind]) => ({ x, dir, kind, wait: 0, f: rand(0, 4) })), SEEN = [0, 1, 2, 4];
 let level = 0, wrap = false, asleep = false, gone = 0, v = 0, mode = 'stand', at = [{ n: 0, x: 0 }], t0 = 0;
 function roll(dt) {
-if (mode === 'go') v = Math.min(CRUISE, v + 150 * dt); let by = v * dt;
+let by = v * dt;
+if (mode === 'go') {
+const t = Math.min(dt, (CRUISE - v) / 150);
+by += 75 * t * (2 * dt - t);
+v += 150 * t;
+}
 if (mode === 'brake') { t0 = Math.min(BRAKE, t0 + dt); const s = at.at(-1), x = FROM * (1 - t0 / BRAKE) ** 1.6; by = (s.x - x) / .85; v = dt ? by / dt : v; if (t0 >= BRAKE) { by = s.x / .85; v = 0; mode = 'stand'; hiss(); } }
 gone += by; for (const s of at) s.x -= by * .85; at = at.filter(s => s.x > -FROM);
 }

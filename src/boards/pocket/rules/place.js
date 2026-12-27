@@ -7,7 +7,7 @@
    settle() is the same on every device, whatever order it hears of things in: the one put down first keeps its square, and one that finds its square taken, by another thing or by new
    furniture, stands on the nearest free one in the same room. The save isn't touched by that, so it goes back when there's room again. Nothing here draws anything */
 'use strict';
-const THINGS = require('../data/things.js'), { METAL } = require('../data/milestones.js'), FREE = require('../world/free.js'), { ROOM, SIZE, HUB } = require('../world/plan.js'), { taken: yardTaken, YARD } = require('../world/lawn.js');
+const THINGS = require('../data/things.js'), { METAL } = require('../data/milestones.js'), FREE = require('../world/free.js'), { ROOM, SIZE, HUB, visitPath } = require('../world/plan.js'), { taken: yardTaken, YARD } = require('../world/lawn.js');
 const N = 16, S = SIZE / N, SIDE = { f: [0, N], r: [0, N], l: [1, 2], b: [2, 2] }, ON = { floor: ['f'], rug: ['r'], wall: ['l', 'b'] }, HANG = [18, 31], OVER = 2, ORDER = { f: 0, l: 1, b: 2, r: 3 };
 const across = s => s.room === 'yard' ? YARD.w : N, down = s => s.room === 'yard' ? YARD.d : SIDE[s.side][1];
 /* OVER: a square of wall with one of the room's own pictures on it. What was bought for a wall, or earned, may be hung over it; a letter goes beside it */
@@ -28,7 +28,7 @@ function base(room, level, side) {
     on = Uint8Array.from(bits(at[n]), (x, i) => x && n && !bare[i] ? OVER : x);
     if (side === 'f') {
       const [x, z] = HUB, top = !r.cell[1], last = r.cell[0] === 4, first = !r.cell[0], v = r.visit; walked(on, [[x, top ? z : 0], [x, SIZE]], 12); walked(on, [[first ? x : 0, z], [last ? x : SIZE, z]], 12);
-      for (const w of r.keep || []) walked(on, w, 8); for (const [, a, b] of r.staff || []) walked(on, [[a, b]], 6); for (const at of [r.desk, r.seat]) if (at) walked(on, [HUB, ...at[1]], 6); if (v) walked(on, [HUB, ...(v.by || [[v.x, v.z]])], 6);
+      for (const w of r.keep || []) walked(on, w, 8); for (const [, a, b] of r.staff || []) walked(on, [[a, b]], 6); for (const at of [r.desk, r.seat, r.guest]) if (at) walked(on, [HUB, ...at[1]], 6); if (v) walked(on, visitPath(v), 6);
     }
   }
   memo.set(key, on); return on;

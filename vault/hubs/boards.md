@@ -155,6 +155,8 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
   script (`tools/boards/bundle.cjs`), fetched only when the game opens with its picture sheets (two files each since DP-05), the small pictures (`icons.webp`) and two fonts in
   `hubs/boards/game/`:
 
+  Check zoom, the short phone card tray and furnished rooms in both graphics modes during the [phone trial](../../docs/boards/verify/dp-21/README.md#motion-and-clipping).
+
   | Folder | What it holds |
   |---|---|
   | `data/` | 60 instruments, 40 charms, 40 germs, kits, moods, Depths, rooms; what each of the first ten nights teaches and the order instruments are found in (`lessons.js`); `balance.js`, the tuned numbers; and `regions.js`, the only list that ties units to the game |

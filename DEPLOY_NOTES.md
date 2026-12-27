@@ -32,6 +32,7 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-27 (Boards branch only, Deep Pocket)** — Zoom stays on the spot you picked. Patients put their umbrellas away indoors, and large bosses fit more comfortably above the cards. On short phones, swipe sideways through the hand.
 - **2026-12-27 (Boards branch only, Deep Pocket, DP-21)** — Simple graphics lets older phones play. Skip works from the keyboard, sound can start on the next tap, and the game warns you if your device cannot save.
 - **2026-12-27 (Boards branch only, Deep Pocket, DP-20)** — Short routes now lead to a stronger boss and long routes to a weaker one at the usual depth. The harbor takes less work to draw on slow devices. Fixed two endings, revised dental advice and dialogue, and added the tape and buckets to Timmy’s first room.
 
