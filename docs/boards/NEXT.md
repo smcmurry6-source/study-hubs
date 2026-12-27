@@ -252,7 +252,7 @@ At yearly review, recheck the HIPAA access deadlines in HPA-12 and the status of
 Keep the disability law written out and state-specific limits out of keys.
 
 **Oper is complete at 84** (2026-12-16). The five replacements use 0185–0189. Cases 0001 and 0007
-have five and four questions respectively. Next free ID is `b-oper-0190`.
+have five and four questions respectively. Second questions drafted (2026-12-27): 38 new standalones (`b-oper-0190` to `b-oper-0227`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/oper-second-r1/`). Next free ID is `b-oper-0228`.
 - When updating sources, add excerpts for glutaraldehyde contact allergy in LX-1 (0188) and the adolescent
   recall table in CAR-12 (0129). Both claims are in the records but the saved excerpts are incomplete.
 - **For Sam's spot check:** b-oper-0150 (the fluoride dose tiers rest on one 2017 review, NRT-15; a checker asked for a

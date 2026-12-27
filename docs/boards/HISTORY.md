@@ -3,6 +3,8 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-27 · Oper second questions drafted (b-oper-0190 to b-oper-0227).** Drafted 38 standalone second questions covering every singleton concept in `oper` (0 skipped), with `checked: null`: 2 at `cog` 1, 21 at `cog` 2, 15 at `cog` 3; 6 negatives (3 `except`, 2 `not`, 1 `least`; 15.8%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/oper-second-r1/`. Next free ID is `b-oper-0228`.
+
 **2026-12-27 · DP-21, preparing the phone week.** Added a Canvas fallback, keyboard Skip, an accessible game dialog,
 a local save warning with retry and gesture-based startup for delayed sound. [Trial guide and screenshots](verify/dp-21/README.md).
 The week and follow-up fixes remain open.
