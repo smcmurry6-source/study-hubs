@@ -146,3 +146,8 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
 ## 2026-12-21
 
 - Sam requested Endodontics to 72, Anesthesia to 36 and Professionalism to 72 in one session with independent review and separate unit checkpoints.
+
+## 2026-12-26
+
+- Sam approved DP-19b, asked for a closer match to Timmy’s existing collections after the first contact sheets,
+  and held v112 for the Boards launch. The PR goes only to `claude/boards-hub`.
