@@ -697,7 +697,917 @@ const items = [
     diff: 2,
     concept: "mask-vs-respirator",
     sec: "infect-aerosols",
-    hy: "A surgical mask stops spatter, not TB; airborne precautions need a fit-tested NIOSH-certified respirator such as an N95." }
+    hy: "A surgical mask stops spatter, not TB; airborne precautions need a fit-tested NIOSH-certified respirator such as an N95." },
+ {
+   id: 'b-infect-0137',
+   lec: 'infect',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 34 years old, dental hygienist',
+     cc: '"Bloody spray splashed into my left eye while scaling." (just now)',
+     hx: [
+       'Allergic rhinitis; loratadine 10 mg daily',
+       'Hepatitis B series complete; anti-HBs 74 mIU/mL',
+       'No known drug allergies'
+     ],
+     findings: [
+       'Left conjunctiva mildly reddened after bloody spatter',
+       'Source: healthy 49-year-old woman; unknown bloodborne status'
+     ]
+   },
+   stem: 'Per CDC guidance, which immediate action is indicated for his left eye before reporting?',
+   choices: [
+     'Wash the exposed eye with soap and water',
+     'Rinse the exposed eye with dilute bleach',
+     'Flush the exposed eye with water',
+     'Wait until the visit ends to flush the eye'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'CDC advises flushing exposed mucous membranes, such as the conjunctiva, with water immediately and then reporting the exposure at once to the infection-control coordinator for referral. The most tempting wrong answer is washing with soap and water, which is the first-aid rule for punctures and other skin injuries rather than mucous membranes. Bleach and other caustic agents are not recommended on exposure sites, and flushing should not be postponed until the visit ends.',
+   why: [
+     'Mixes up skin and mucous membrane first aid: CDC reserves soap and water for punctures and skin wounds, while mucous membranes are flushed with water.',
+     'Treats an exposure site like an environmental surface; CDC advises against applying bleach or other caustic agents to exposure injuries.',
+     'Correct. CDC recommends flushing exposed mucous membranes with water right away before reporting the incident to the designated coordinator.',
+     'Delays immediate decontamination; CDC advises immediate first aid followed by prompt reporting to the infection-control coordinator for evaluation.'
+   ],
+   cue: 'Skin stick: soap and water. Eye or mouth splash: flush with water right away, then report.',
+   refs: [
+     'BE-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC47',
+   fk: 'FK7',
+   cog: 2,
+   diff: 1,
+   concept: 'needlestick-first-aid',
+   sec: 'infect-exposure',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0138',
+   lec: 'infect',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 32 years old, general dentist',
+     cc: '"I nicked my right thumb on an explorer used on a patient." (yesterday)',
+     hx: [
+       'Mild asthma; albuterol inhaler as needed',
+       'Hepatitis B immune',
+       'No known drug allergies'
+     ],
+     findings: [
+       'Shallow thumb puncture; washed right away',
+       'Source: man, 58, hepatitis C history',
+       'Source labs: anti-HCV positive, HCV RNA negative',
+       'Dentist baseline: anti-HCV negative'
+     ]
+   },
+   stem: 'Under CDC 2020 guidance, what hepatitis C management does she now require?',
+   choices: [
+     'Direct-acting antiviral prophylaxis with no follow-up testing',
+     'No prophylaxis and no further testing',
+     '3- to 6-week HCV RNA test, then later antibody check',
+     'One anti-HCV check 4 to 6 months later'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: "CDC's 2020 guidance does not recommend hepatitis C post-exposure prophylaxis with direct-acting antivirals; those drugs are used only to treat confirmed infection. Although the source is antibody positive, his HCV RNA test is negative, indicating no circulating virus, so follow-up testing is unnecessary after the worker's negative baseline test. The most tempting wrong answer is the 3- to 6-week nucleic acid test with later antibody screening, which applies only when the source has circulating virus or cannot be tested.",
+   why: [
+     'CDC 2020 guidance does not recommend direct-acting antivirals as post-exposure prophylaxis; the strategy is testing and treating only if infection occurs.',
+     'Correct. PEP is not recommended, and under CDC 2020 guidance no follow-up testing is recommended when the source is anti-HCV positive but HCV RNA negative.',
+     "Applies when the source carries HCV RNA or cannot be tested; here the source's negative HCV RNA eliminates both early RNA and later antibody follow-up.",
+     'The 4- to 6-month anti-HCV screen is the concluding step only when follow-up is indicated, not after exposure to an HCV RNA-negative source.'
+   ],
+   cue: 'Source anti-HCV+ but HCV RNA−: no active virus, no PEP, no follow-up testing (CDC 2020).',
+   refs: [
+     'BE-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC47',
+   fk: 'FK7',
+   cog: 3,
+   diff: 2,
+   concept: 'hcv-followup-timing',
+   sec: 'infect-exposure',
+   phase: 'fu',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0139',
+   lec: 'infect',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 46 years old, practice coordinator',
+     cc: '"Our dry-heat sterilizer just had a first positive spore test." (today)',
+     hx: [
+       'Restorative office; weekly spore testing',
+       'Last negative dry-heat test: 7 days ago',
+       'Packs dated; steam autoclave also present'
+     ],
+     findings: [
+       'Spore test: positive; unprocessed control grew',
+       'Time and temperature logs: normal',
+       'Internal chemical indicators: changed properly'
+     ]
+   },
+   stem: 'Under CDC guidance, how should items run since the last negative test be managed?',
+   choices: [
+     'Consider them nonsterile; retrieve and reprocess or hold pending retest',
+     'Wait for a second positive result before retrieving prior loads',
+     'Keep them in circulation since time, temperature, and indicators passed',
+     'Recall only packs processed on the day the test grew'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Unlike steam autoclaves, CDC always handles non-steam sterilizers—including dry heat, unsaturated chemical vapor, ethylene oxide, and hydrogen peroxide gas plasma—the conservative way after even a first positive spore test. Everything run since the last negative biological indicator is treated as nonsterile, retrieved where possible, and reprocessed or quarantined until the repeat spore test returns. The most tempting wrong answer is waiting for a second positive result, which applies only to steam sterilizers with normal mechanical and chemical indicators.',
+   why: [
+     'Correct. For non-steam methods like dry heat, CDC always treats items run since the last negative spore test as nonsterile—retrieving and reprocessing or quarantining them until retest results return.',
+     'Applies the steam-autoclave rule to dry heat; CDC reserves deferral of recall after a first positive for steam units with normal mechanical and chemical results.',
+     'Mechanical logs and chemical indicators do not confirm spore killing; for dry heat, normal readings do not keep prior loads in patient use after a positive spore test.',
+     'Understates the recall window; the affected interval reaches all the way back to the last negative biological indicator, 7 days earlier, not just one day.'
+   ],
+   cue: 'Non-steam positive spore test (dry heat, chemical vapor, ETO): always recall and quarantine on the first positive.',
+   refs: [
+     'SM-4',
+     'SM-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 3,
+   diff: 2,
+   concept: 'positive-spore-test-first-step',
+   sec: 'infect-monitoring',
+   phase: 'tx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0140',
+   lec: 'infect',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 39 years old, dental hygienist',
+     cc: '"The gasket is fixed and one recheck passed—can we resume?" (today)',
+     hx: [
+       'Two consecutive positive spore tests on steam autoclave last week',
+       'Packs since last negative test recalled and reprocessed',
+       'Gasket replaced by technician'
+     ],
+     findings: [
+       'Post-repair empty-chamber spore test 1: negative; control grew',
+       'Printout and chemical indicator: normal'
+     ]
+   },
+   stem: 'Under CDC guidance, what else should happen before using this sterilizer for patient instruments?',
+   choices: [
+     'Nothing else, because printouts and the first retest passed',
+     'One more negative spore test using a full load',
+     'Three consecutive negative spore tests using full loads',
+     'Two more consecutive negative empty-chamber spore tests'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'After a repeat positive spore test, CDC recommends recalling items since the last negative test, repairing the unit or correcting the exact cause, and passing biological indicators in three consecutive empty-chamber cycles before reuse. With one negative empty-chamber cycle already completed after gasket replacement, two more consecutive empty-chamber passes are still needed (1 + 2 = 3). The most tempting wrong answer is stopping now, which confuses repeat-positive recovery with a single-positive retest.',
+   why: [
+     'Confuses repeat-positive recovery with a single-positive retest; after two consecutive positives, one negative retest does not clear the sterilizer for patient care.',
+     'Falls short on both count and chamber state: CDC advises three consecutive empty-chamber cycles, not two total tests or a loaded chamber.',
+     'Uses the right count of three but the wrong chamber condition; CDC specifies empty-chamber sterilization cycles, not full instrument loads, for post-repair rechallenging.',
+     "Correct. One empty-chamber cycle has passed after repair, so two more consecutive negative empty-chamber spore tests are needed to reach CDC's three-cycle protocol."
+   ],
+   cue: 'After repair for repeat positive: 3 straight empty-chamber spore tests (1 done + 2 to go).',
+   refs: [
+     'SM-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 3,
+   diff: 3,
+   concept: 'repeat-positive-recall',
+   sec: 'infect-monitoring',
+   phase: 'fu',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0141',
+   lec: 'infect',
+   type: 'mcq',
+   fmt: 'except',
+   stem: 'An oral surgery practice audits its unwrapped (flash) steam sterilization procedures against CDC guidance. Each of the following follows CDC recommendations EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Sterilizing a titanium dental implant unwrapped right before surgical placement',
+     'Cleaning and drying a surgical elevator before the unwrapped cycle',
+     'Checking mechanical monitors and adding a chemical indicator each cycle',
+     'Transporting the unwrapped instrument aseptically straight to the treatment site'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'CDC states that unwrapped (flash) sterilization is only for immediate use of non-implantable items and recommends against flash-sterilizing implantable devices because every implant should be quarantined until its biological indicator result is known. The most tempting wrong answer is the surgical elevator, which is critical, yet unwrapped immediate-use processing is acceptable when it is cleaned, dried, monitored, and carried aseptically—it just must never be stored unwrapped.',
+   why: [
+     'Correct. This is the exception: CDC advises against unwrapped (flash) sterilization of implantable devices, which call for a biological indicator and quarantine until results return.',
+     'Consistent with CDC guidance: items entering an unwrapped cycle are cleaned and dried beforehand, and non-implantable instruments may be flash-sterilized if used immediately.',
+     'Consistent with CDC guidance: mechanical monitors are checked and a chemical indicator is included during every unwrapped sterilization cycle.',
+     'Consistent with CDC guidance: unwrapped sterilized items are transported aseptically directly to the point of use, never stored unwrapped.'
+   ],
+   cue: 'Unwrapped (flash): immediate use only, cleaned/dried/monitored/carried aseptically—never store criticals, never flash implants.',
+   refs: [
+     'SM-2',
+     'IP-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'implant-load-monitoring',
+   sec: 'infect-monitoring',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0142',
+   lec: 'infect',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 56 years old, periodontist',
+     cc: `"Why can't we use sterile water in the chair's reservoir for implants?" (today)`,
+     hx: [
+       '6-operatory clinic; independent bottle reservoirs',
+       'Anti-retraction valves installed; chemical waterline treatment used',
+       'Upcoming implant surgery at site 19'
+     ],
+     findings: [
+       'Latest waterline test: 60 CFU/mL heterotrophic bacteria',
+       'Reservoir filled fresh with sterile water each morning'
+     ]
+   },
+   stem: 'Under CDC guidance, why is this setup unsuitable for implant surgery at site 19?',
+   choices: [
+     'Only sterile saline, not sterile water, may cool bone',
+     "The unit's water pathway cannot be reliably sterilized",
+     'Lines must first be flushed each morning to sterilize water',
+     'Independent bottles cannot hold water under 500 CFU/mL'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: "CDC defines implant surgery as an oral surgical procedure calling for sterile saline or sterile water delivered via sterile bypass tubing or a sterile bulb syringe. Even when an independent bottle starts sterile and output counts stay low at 60 CFU/mL, a conventional dental unit's internal water pathway cannot be reliably sterilized. The most tempting wrong answer is limiting surgery to sterile saline, yet CDC accepts either sterile solution.",
+   why: [
+     'Overstates the solution rule: CDC accepts either sterile saline or sterile water for oral surgical procedures, not saline exclusively.',
+     "Correct. Because a conventional dental unit's internal water-bearing pathway cannot be reliably sterilized, even sterile water poured into its reservoir loses sterility before reaching the site.",
+     'Overstates flushing: CDC found start-of-day flushing does not affect biofilm or even reliably reach 500 CFU/mL, so it cannot sterilize treatment water.',
+     'Contradicted by both the 60 CFU/mL reading and CDC guidance; independent reservoirs fail alone against biofilm, but chemically treated systems can meet the 500 CFU/mL nonsurgical limit.'
+   ],
+   cue: "Surgery needs sterile fluid AND sterile delivery—even sterile water loses sterility inside a unit's lines.",
+   refs: [
+     'WL-7',
+     'WL-6',
+     'WL-4',
+     'WL-2',
+     'WL-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 3,
+   diff: 2,
+   concept: 'surgical-irrigant-delivery',
+   sec: 'infect-waterlines',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0143',
+   lec: 'infect',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 36 years old, dental office manager',
+     cc: '"Our waterlines passed after treatment—how do we monitor them now?" (today)',
+     hx: [
+       '5-operatory general practice; independent reservoir bottles',
+       'Chemical germicide started 2 weeks ago after high counts',
+       'No suspected patient infections or outbreaks'
+     ],
+     findings: [
+       'Post-treatment heterotrophic output water: 180 to 260 CFU/mL',
+       'Municipal faucet water: under 10 CFU/mL'
+     ]
+   },
+   stem: 'Under CDC guidance, which ongoing waterline monitoring plan is appropriate?',
+   choices: [
+     'Test output water every month under a fixed CDC interval',
+     'Culture lines every quarter for Legionella and Pseudomonas species',
+     "Follow the unit or treatment maker's testing schedule",
+     'Stop testing once independent bottles hold distilled water'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'CDC sets no fixed weekly, monthly, or quarterly testing interval; instead, it advises consulting the manufacturer of the dental unit or waterline treatment product for the maintenance method and monitoring frequency. The most tempting wrong answer is monthly output testing under a CDC interval, which confuses manufacturer-set schedules (or state rules) with CDC guidance. Outside a suspected waterborne outbreak, routine cultures for Legionella or Pseudomonas are unnecessary, and distilled water alone does not eliminate biofilm.',
+   why: [
+     "Invents a federal schedule: CDC specifies no fixed testing frequency (monthly or otherwise), directing practices to follow the manufacturer's instructions.",
+     'Confuses outbreak investigation with routine monitoring; CDC finds no rationale for routinely culturing Legionella or Pseudomonas outside a suspected waterborne outbreak.',
+     'Correct. CDC directs dentists to follow the monitoring frequency recommended by the manufacturer of the dental unit or waterline treatment product.',
+     'Source water quality does not control biofilm; CDC notes that filling an independent bottle with clean or distilled water alone will not stop biofilm contamination.'
+   ],
+   cue: 'Waterline monitoring: no fixed CDC interval—ask the unit or treatment maker; no routine Legionella testing.',
+   refs: [
+     'WL-3',
+     'WL-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'biofilm-remediation',
+   sec: 'infect-waterlines',
+   phase: 'fu',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0144',
+   lec: 'infect',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 29 years old',
+     cc: `"I'm here for my routine cleaning, even with these itchy blisters." (2 days)`,
+     hx: [
+       'Diagnosed with chickenpox 2 days ago at urgent care',
+       'No dental pain or swelling',
+       'Hypertension; amlodipine 5 mg daily',
+       'No known drug allergies'
+     ],
+     findings: [
+       'Scattered vesicular lesions on face, neck, and arms',
+       'Temperature 37.4°C, BP 126/80, pulse 78',
+       'Routine prophylaxis and bitewings scheduled'
+     ]
+   },
+   stem: 'Under CDC guidance, how should this appointment be managed?',
+   choices: [
+     'Proceed using Standard Precautions alone for routine care',
+     'Replace Standard Precautions with Airborne Precautions during care',
+     'Proceed under Contact Precautions alone in a side room',
+     'Reschedule routine care after he is no longer contagious'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Chickenpox (varicella) calls for Airborne Precautions in addition to Standard Precautions because Standard Precautions alone cannot stop airborne spread. Since most dental offices are not equipped for Airborne Precautions, CDC advises postponing elective visits until the person stops being contagious (and referring urgent care to an equipped setting). The most tempting wrong answer is replacing Standard Precautions with Airborne Precautions, yet Transmission-Based Precautions are always added to Standard Precautions, never substituted for them.',
+   why: [
+     'Underestimates transmission risk: CDC uses Transmission-Based Precautions precisely when Standard Precautions alone cannot prevent spread, as with airborne infections like chickenpox.',
+     'Misunderstands the two-tier model: Transmission-Based Precautions always supplement Standard Precautions and are never used instead of them.',
+     'Selects the wrong tier and fails to reschedule: chickenpox calls for Airborne Precautions, which routine dental offices are generally not built to provide.',
+     'Correct. Because this visit is non-urgent and dental offices typically lack Airborne Precautions capability, CDC advises rescheduling until the patient is no longer infectious.'
+   ],
+   cue: 'Transmission-Based Precautions add to (never replace) Standard; airborne non-urgent visit = reschedule until noninfectious.',
+   refs: [
+     'SP-5',
+     'SP-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 3,
+   diff: 2,
+   concept: 'standard-precautions-elements',
+   sec: 'infect-chain',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0145',
+   lec: 'infect',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 38 years old, dental office manager',
+     cc: '"Can we return this opened multidose vial to the medication room?" (just now)',
+     hx: [
+       'Dated 5 days ago; no manufacturer date specified',
+       "Kept inside operatory 2 during one patient's visit",
+       'Each dose used a fresh needle, syringe, and alcohol wipe'
+     ],
+     findings: [
+       'Half the vial remains; clear, no debris',
+       'Next patient in 10 minutes'
+     ]
+   },
+   stem: 'Under CDC safe injection practices, how should this vial be handled?',
+   choices: [
+     "Discard it immediately after that patient's visit ends",
+     'Return it to central storage for 23 more days',
+     "Keep it in operatory 2 for today's remaining patients",
+     "Label and save it for that patient's next appointment"
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Although an opened multidose vial kept in a centralized medication area is discarded within 28 days (leaving 28 − 5 = 23 days here), entering the immediate patient treatment area changes the rule. Under CDC safe injection practices, a multidose vial brought into an operatory becomes single-patient only and should be discarded right after use. The most tempting wrong answer is returning it to central storage for the remaining 23 days, which applies the 28-day clock without accounting for operatory exposure.',
+   why: [
+     'Correct. Bringing a multidose vial into the operatory limits it to that one patient and calls for discarding it right after use, regardless of remaining days or clean draw technique.',
+     'Applies the 28-day clock (28 − 5 = 23 days left) incorrectly; that window applies only to shared vials kept strictly inside a centralized medication area, outside operatories.',
+     'Violates both practices: shared multidose vials belong outside operatories in a central area, and one brought into a treatment room should not be used on subsequent patients.',
+     'Goes beyond single-visit use: CDC directs that a multidose vial entering the immediate treatment area be discarded right after use rather than stored for a later appointment.'
+   ],
+   cue: 'Multidose vial enters operatory = single patient, toss right after the visit (even before day 28).',
+   refs: [
+     'SP-7',
+     'SP-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'safe-injection-practices',
+   sec: 'infect-chain',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0146',
+   lec: 'infect',
+   type: 'mcq',
+   fmt: 'except',
+   stem: 'A dental clinic reviews its hand-hygiene habits for staff wearing latex gloves. Each of the following agrees with CDC guidance EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Trimming fingernails short and filing their edges smooth',
+     'Adding fresh soap to a half-empty dispenser',
+     'Avoiding artificial nails when caring for high-risk patients',
+     'Saving petroleum-based hand lotions until the workday ends'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'CDC advises against adding soap or lotion to a partially empty dispenser—known as topping off—as a Category IA recommendation. The most tempting wrong answer is saving petroleum-based lotion until the end of the workday, which sounds overly cautious yet follows CDC guidance because petroleum and other oil emollients weaken latex gloves and raise their permeability. Short, smooth nails and avoiding artificial nails with high-risk patients are also recommended.',
+   why: [
+     'Agrees with CDC guidance: keeping fingernails short with smooth, filed edges supports thorough cleaning and helps prevent glove tears.',
+     'Correct. This is the exception: CDC advises never topping off a partially empty soap or lotion dispenser.',
+     'Agrees with CDC guidance: artificial nails or extenders are not worn when treating high-risk patients and are generally discouraged.',
+     'Agrees with CDC guidance: petroleum- or oil-based lotions weaken latex gloves and raise permeability, so they are restricted to the end of the workday.'
+   ],
+   cue: "Hands & gloves: short smooth nails, no fake nails for high-risk, oil lotions at day's end, never top off soap.",
+   refs: [
+     'HH-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 1,
+   diff: 1,
+   concept: 'hand-hygiene-method',
+   sec: 'infect-hands-ppe',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0147',
+   lec: 'infect',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 29 years old, dental hygienist',
+     cc: '"My hands itch and break out the day after work." (3 weeks)',
+     hx: [
+       'Switched to a new brand of nitrile gloves 1 month ago',
+       'Performs cleanings and radiographs only; steam sterilization only',
+       'No food allergies; takes a daily multivitamin; nonsmoker'
+     ],
+     findings: [
+       'Red, scaly rash confined to hands and wrists at cuff line',
+       'No hives or facial swelling',
+       'Positive skin patch test'
+     ]
+   },
+   stem: 'Which exposure best explains this positive patch-test result?',
+   choices: [
+     'Uncured methacrylate resin during routine scaling',
+     'Glutaraldehyde vapor from the steam autoclave',
+     'Chemical accelerators inside the nitrile gloves',
+     'Latex proteins inside the nitrile gloves'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'A red, scaly rash confined to the glove contact area that begins the next day and produces a positive patch test indicates delayed (type IV) allergic contact dermatitis. Rubber-processing accelerators are used to manufacture nitrile, neoprene, and latex gloves, so switching away from latex does not eliminate them. The tempting wrong answer is latex proteins, which are absent from nitrile gloves and cause immediate, IgE-mediated (type I) reactions rather than delayed patch-test-positive dermatitis.',
+   why: [
+     'Methacrylates cause type IV contact allergy, but her duties involve only cleanings and radiographs rather than uncured resin.',
+     'Glutaraldehyde can cause type IV allergy, but this office uses steam autoclaves rather than liquid chemical sterilants.',
+     'Correct. Type IV allergic contact dermatitis is diagnosed by patch testing and commonly stems from accelerators in nitrile, latex, or neoprene gloves.',
+     'Nitrile and vinyl gloves contain no natural rubber latex proteins, and latex proteins trigger immediate type I allergy rather than delayed patch-test reactions.'
+   ],
+   cue: 'Delayed cuff-line rash + positive patch test = type IV; accelerators hide in nitrile and neoprene too.',
+   refs: [
+     'LX-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 3,
+   diff: 2,
+   concept: 'latex-reaction-types',
+   sec: 'infect-hands-ppe',
+   phase: 'dx',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0148',
+   lec: 'infect',
+   type: 'mcq',
+   stem: "After a crown preparation, blood soaks through the sleeve of an assistant's reusable clinic lab coat. She plans to wear it to reception to check out the patient before changing. Under OSHA's Bloodborne Pathogens standard, which action is required?",
+   choices: [
+     'Remove it inside the work area for employer laundering',
+     'Remove it before leaving the work area to launder at home',
+     'Wear it to reception, then place it in employer laundering',
+     'Blot the sleeve and wear it until her lunch break'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Protective clothing penetrated by blood must be changed immediately or as soon as feasible, and OSHA requires all PPE to be removed before leaving the work area and cleaned or laundered by the employer at no cost. The tempting wrong answer removes the coat before entering reception but sends it home for laundering; employees must not be tasked with laundering contaminated PPE themselves.',
+   why: [
+     'Correct. Blood-penetrated PPE is removed promptly before exiting the work area, and OSHA places cleaning and laundering on the employer at no cost.',
+     "Removing the coat before leaving the work area is right, but laundering PPE is the employer's legal duty, not the employee's responsibility at home.",
+     'Employer laundering is right, but OSHA forbids wearing PPE outside the work area, including to a patient reception desk.',
+     'Waiting until lunch violates the rule to change protective clothing immediately or as soon as feasible once blood penetrates it.'
+   ],
+   cue: 'Blood through a coat: change now, leave it in the work area, employer launders free.',
+   refs: [
+     'PPE-5',
+     'PPE-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC47',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'ppe-employer-duty',
+   sec: 'infect-hands-ppe',
+   phase: 'prof',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0149',
+   lec: 'infect',
+   type: 'mcq',
+   stem: 'Between two routine visits with no visible blood on any item, an assistant turns over the operatory. Under CDC guidance, which item requires cleaning followed by an EPA-registered hospital disinfectant?',
+   choices: [
+     'Plastic-covered light handle, clean beneath an intact barrier',
+     'Uncovered chairside keyboard touched by gloved hands',
+     'Unsoiled blood pressure cuff used on intact skin',
+     'Painted operatory wall without visible dust or soil'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'An uncovered chairside keyboard is a clinical contact surface touched by gloved hands, so after each patient CDC advises cleaning it first and then applying a low- to intermediate-level EPA-registered hospital disinfectant. The tempting wrong answer is the unsoiled blood pressure cuff; under CDC guidance, a noncritical item that touches only intact skin and is not visibly soiled usually needs only cleaning, whereas visible soil calls for cleaning plus disinfection.',
+   why: [
+     'A surface under an intact barrier needs cleaning and disinfecting between patients only if inadvertent contamination is visible after removal.',
+     'Correct. Clinical contact surfaces without a barrier, including chairside computers, are cleaned and disinfected after each patient with an EPA-registered hospital disinfectant.',
+     'Under CDC guidance, a noncritical intact-skin item without visible soil usually requires only cleaning, unlike a visibly soiled one or blood-contaminated item.',
+     'Housekeeping surfaces such as walls, blinds, and curtains are cleaned only when visibly dusty or soiled rather than after every routine visit.'
+   ],
+   cue: 'Unbarriered clinical contact = clean + disinfect every patient; intact barrier (clean) or unsoiled wall/cuff = skip disinfecting.',
+   refs: [
+     'ES-1',
+     'ES-2',
+     'ES-3',
+     'IP-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 3,
+   diff: 2,
+   concept: 'clinical-contact-surface-disinfection',
+   sec: 'infect-surfaces',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0150',
+   lec: 'infect',
+   type: 'mcq',
+   stem: 'During a prosthodontic visit, an assistant brings a used wax bite registration and a stainless-steel face-bow fork into the laboratory. Under CDC guidance, how should the face-bow fork be processed before its next clinical use?',
+   choices: [
+     'Disinfect immediately with an HIV/HBV hospital wipe',
+     'Clean, then process with high-level liquid disinfection',
+     'Clean, then disinfect with a tuberculocidal product and rinse',
+     'Clean, then heat-sterilize it before reuse'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'A stainless-steel face-bow fork is a heat-tolerant intraoral item, so CDC recommends cleaning and heat-sterilizing it before reuse, just like reusable metal impression trays. The tempting wrong answer is cleaning, tuberculocidal disinfection, and rinsing; that intermediate-level protocol applies to prosthodontic materials such as wax bite registrations and impressions, not to heat-tolerant metal items.',
+   why: [
+     'Wiping alone skips cleaning, and a low-level disinfectant is inadequate for an intraoral heat-tolerant item.',
+     'High-level liquid disinfection is only a minimum fallback for heat-sensitive semicritical items when no heat-tolerant or disposable option exists.',
+     'Cleaning, tuberculocidal (intermediate-level) disinfection, and rinsing apply to the wax bite registration and impressions, not to heat-tolerant metal items.',
+     'Correct. Heat-tolerant items used in the mouth, such as face-bow forks and metal impression trays, are cleaned and heat-sterilized.'
+   ],
+   cue: 'Metal tray or face-bow fork = heat-sterilize; impressions and wax bites = clean, tuberculocidal, rinse.',
+   refs: [
+     'ES-4',
+     'IP-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK3',
+   cog: 2,
+   diff: 2,
+   concept: 'lab-case-disinfection',
+   sec: 'infect-surfaces',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0151',
+   lec: 'infect',
+   type: 'mcq',
+   fmt: 'except',
+   stem: "A city's boil-water advisory is active during clinic hours. Under CDC guidance, each of the following practices is acceptable EXCEPT one. Which is the EXCEPTION?",
+   choices: [
+     'Having patients rinse with bottled or distilled water',
+     'Using equipment fed by an isolated water source',
+     'Using alcohol-based hand rub on hands without visible soil',
+     'Using antimicrobial soap and tap water on soiled hands'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'While a boil-water advisory is active, public water must not be used for dental treatment, patient rinsing, or handwashing, even alongside antimicrobial soap. Visibly soiled hands are washed with bottled water and soap or cleaned with an antiseptic towelette instead. The tempting wrong answer is using equipment fed by an isolated water source, which CDC explicitly allows because it is disconnected from the municipal system.',
+   why: [
+     'Acceptable: bottled or distilled water is recommended for patient rinsing until the advisory is lifted.',
+     'Acceptable: restrictions on public water do not apply to equipment whose water supply is isolated from the municipal system.',
+     'Acceptable: waterless products such as alcohol-based hand rubs are recommended when hands are not visibly soiled.',
+     'Correct. Public tap water cannot be used for handwashing during an active advisory; visibly soiled hands require bottled water with soap or an antiseptic towelette.'
+   ],
+   cue: 'Active boil-water advisory: zero public water for care, rinsing, or hands; isolated sources can still run.',
+   refs: [
+     'WL-8'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC51',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'boil-water-advisory',
+   sec: 'infect-waterlines',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0152',
+   lec: 'infect',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 31 years old, dental assistant',
+     cc: '"I poked my thumb on a used scaler during cleanup." (30 minutes ago)',
+     hx: [
+       'Completed hepatitis B vaccine series',
+       'Seasonal allergies; cetirizine (Zyrtec®) 10 mg daily',
+       'Nonsmoker'
+     ],
+     findings: [
+       'Superficial puncture on left thumb pad; wound washed',
+       'Source patient has unknown bloodborne status and consents to testing'
+     ]
+   },
+   stem: "The assistant consents to a baseline blood draw today but declines HIV testing for now. Under OSHA's Bloodborne Pathogens standard, what is the minimum time the employer must keep that sample?",
+   choices: [
+     '72 hours',
+     '10 working days',
+     '90 days',
+     '3 years'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: "Under OSHA's Bloodborne Pathogens standard, if an exposed employee agrees to baseline blood collection but not yet to HIV testing, the sample must be preserved for at least 90 days in case the employee chooses testing later. The tempting wrong answer is 72 hours, which is the window for starting antiretroviral HIV post-exposure prophylaxis rather than storing a baseline blood sample.",
+   why: [
+     '72 hours is the window to start antiretroviral HIV post-exposure prophylaxis (the sooner the better), not the hold period for a baseline blood sample.',
+     "10 working days is OSHA's deadline to offer the hepatitis B vaccine series after an employee's initial assignment, not sample storage.",
+     'Correct. OSHA requires keeping a consented baseline blood sample for at least 90 days if the employee declines HIV testing initially.',
+     "3 years is OSHA's retention period for bloodborne pathogens training records, not for a stored baseline blood sample."
+   ],
+   cue: 'Baseline draw saved without HIV test = hold at least 90 days. HIV PEP = start within 72 hours.',
+   refs: [
+     'BE-5',
+     'HIV-3',
+     'IM-1',
+     'OS-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC47',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'post-exposure-evaluation-duties',
+   sec: 'infect-exposure',
+   phase: 'prof',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0153',
+   lec: 'infect',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 26 years old, dental assistant',
+     cc: '"I declined the hepatitis B shots at hire, but I want them now." (today)',
+     hx: [
+       'Hired 18 months ago; routine blood exposure; completed initial training',
+       'Signed OSHA declination on file; no prior hepatitis B shots or contraindications',
+       'Influenza vaccine last fall'
+     ],
+     findings: [
+       'Continues assisting in restorative operatories'
+     ]
+   },
+   stem: "Under OSHA's Bloodborne Pathogens standard, how must the employer respond?",
+   choices: [
+     "Wait to offer the series until next year's training",
+     'Provide the series to her now at no cost',
+     'Offer the series only if she covers the fee',
+     'Require antibody prescreening before the first dose'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: "Signing OSHA's declination statement does not permanently waive coverage: while the employee remains covered under the standard, an employer must make the hepatitis B series available at no cost when the employee later decides to accept it. The tempting wrong answer is requiring her to cover the fee, assuming her initial refusal forfeited free employer-provided vaccination.",
+   why: [
+     "She has already completed bloodborne pathogens training and should be given the vaccine at that time, not deferred until next year's training.",
+     "Correct. An employee who initially declined and later accepts while still covered under OSHA's standard must receive the series at no cost.",
+     'Initial refusal does not shift the expense to the employee; vaccination remains free while covered by the standard.',
+     'OSHA forbids requiring a prescreening test before giving an employee the hepatitis B vaccine.'
+   ],
+   cue: 'Declined HBV at hire? You can change your mind later — still free while covered, no prescreening.',
+   refs: [
+     'IM-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC47',
+   fk: 'FK7',
+   cog: 2,
+   diff: 1,
+   concept: 'osha-hbv-vaccine-offer',
+   sec: 'infect-vaccination',
+   phase: 'prof',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0154',
+   lec: 'infect',
+   type: 'mcq',
+   stem: `An assistant checks two hazardous chemical bottles in the supply closet: bottle A carries the signal word "Danger" and bottle B carries the signal word "Warning." Under OSHA's Hazard Communication standard, what does this difference mean?`,
+   choices: [
+     'Bottle A poses a more severe hazard than bottle B',
+     'Bottle B poses a more severe hazard than bottle A',
+     'Bottle A requires a safety data sheet; bottle B does not',
+     'Bottle B requires staff training on arrival; bottle A does not'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: `Under OSHA's Hazard Communication standard, the label signal word "Danger" identifies the more severe hazards, while "Warning" identifies the less severe hazards. The tempting wrong answer reverses the two words. Both products are hazardous chemicals, so both require a readily accessible safety data sheet every shift and employee training when a new hazard enters the work area.`,
+   why: [
+     `Correct. Under OSHA's Hazard Communication standard, "Danger" denotes the more severe hazards and "Warning" denotes the less severe ones.`,
+     'This flips the two signal words: "Warning" marks the less severe hazards, whereas "Danger" marks the more severe ones.',
+     'Every hazardous chemical requires a safety data sheet accessible during each work shift, regardless of signal word.',
+     `Training is required for every new chemical hazard entering employees' work areas, regardless of whether its label says "Danger" or "Warning."`
+   ],
+   cue: 'HazCom signal words: Danger = more severe, Warning = less severe; both need SDS and training.',
+   refs: [
+     'OS-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC47',
+   fk: 'FK3',
+   cog: 1,
+   diff: 1,
+   concept: 'hazard-communication',
+   sec: 'infect-osha',
+   phase: 'prof',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0155',
+   lec: 'infect',
+   type: 'mcq',
+   stem: "During a routine inspection in March 2026, a general dental office on the city sewer discovers that its amalgam separator, installed in 2015, is malfunctioning. Under the EPA's dental effluent rule, what must the office do?",
+   choices: [
+     'Leave it unrepaired until June 14, 2027, as grandfathered',
+     'Repair or replace it promptly, within 10 calendar days',
+     'Repair or replace it promptly, within 10 business days',
+     'Wait to replace it until the canister hits maximum fill'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'A separator installed before June 14, 2017 is deemed to meet the ANSI/ADA 108 or ISO 11143 standard until replacement or June 14, 2027, whichever comes first, but it is never exempt from inspection, repair, or replacement rules. Once a malfunction is discovered, the EPA rule requires repair or replacement as soon as possible and no later than 10 business days afterward. The tempting wrong answer keeps the 10-day number but changes business days to calendar days.',
+   why: [
+     'Grandfathered status covers design-standard and sizing compliance until replacement or June 14, 2027, not skipping maintenance or malfunction repair.',
+     'The deadline is counted in business days, not calendar days.',
+     'Correct. A malfunctioning separator must be repaired or replaced as soon as possible, and within 10 business days of discovery, even if grandfathered.',
+     'Replacing the amalgam-retaining unit at maximum fill (or per manufacturer schedule) is routine upkeep, not a reason to defer repairing a broken separator.'
+   ],
+   cue: 'EPA separator broken: fix or replace in 10 BUSINESS days; grandfathered units still need inspection and repair.',
+   refs: [
+     'WA-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC47',
+   fk: 'FK3',
+   cog: 3,
+   diff: 3,
+   concept: 'amalgam-separator-rule',
+   sec: 'infect-waste',
+   phase: 'plan',
+   added: '2026-12-26',
+   checked: null
+ },
+ {
+   id: 'b-infect-0156',
+   lec: 'infect',
+   type: 'mcq',
+   fmt: 'not',
+   stem: 'After extracting tooth 19, which has a large amalgam restoration, the dentist separates it from gauze and cotton rolls. Under CDC guidance, which action is NOT acceptable?',
+   choices: [
+     'Returning it to the patient upon request',
+     'Putting it in regulated medical waste for incineration',
+     'Sending it to a commercial metal recycler',
+     'Shipping it hydrated in a biohazard-labeled lab container'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Extracted teeth count as regulated medical waste unless given back to the patient, and CDC advises keeping teeth with amalgam out of regulated medical waste destined for incineration. The tempting wrong answer is returning the tooth to the patient, which is permitted on request. Commercial metal recyclers may accept teeth with amalgam, and teeth sent to a dental lab or school travel cleaned and hydrated in a leakproof biohazard-labeled container.',
+   why: [
+     'Acceptable: extracted teeth may be given back to the patient upon request rather than discarded as regulated medical waste.',
+     'Correct. Teeth containing amalgam must not be placed into regulated medical waste destined for incineration.',
+     'Acceptable: commercial metal recyclers may accept extracted teeth containing amalgam.',
+     'Acceptable: teeth transported to a laboratory or educational institution are cleaned and kept hydrated in a leakproof, biohazard-labeled container.'
+   ],
+   cue: 'Extracted tooth with amalgam: never incinerate in medical waste; returning to patient is allowed.',
+   refs: [
+     'WA-5',
+     'WA-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC47',
+   fk: 'FK3',
+   cog: 2,
+   diff: 2,
+   concept: 'regulated-waste-definition',
+   sec: 'infect-waste',
+   phase: 'prev',
+   added: '2026-12-26',
+   checked: null
+ },
 ];
 
 const cases = [

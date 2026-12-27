@@ -973,7 +973,1533 @@ const items = [
     diff: 2,
     concept: "implant-nerve-distance",
     sec: "oms-implants"
-  }
+  },
+ {
+   id: 'b-oms-0152',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 29 years old',
+     cc: '"My referral says my lower right wisdom tooth is impacted." (1 week)',
+     hx: [
+       'Seasonal allergies; loratadine 10 mg daily',
+       'Oral surgeon referral notes tooth 32 is Pell and Gregory position C, class I',
+       'No drug allergies; graphic designer; nonsmoker'
+     ],
+     findings: [
+       'BP 116/72 mmHg, pulse 68/min',
+       'Tooth 32 unerupted; mucosa intact; opening 45 mm'
+     ]
+   },
+   stem: 'Which panoramic radiograph description of tooth 32 matches that classification relative to tooth 31?',
+   choices: [
+     'Below occlusal plane; ramus space narrower than crown',
+     'Below cervical line; most of crown inside ramus',
+     'Below cervical line; ramus space fits entire crown',
+     'At occlusal plane; ramus space fits entire crown'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: "In the Pell and Gregory classification, position C places tooth 32's highest point beneath tooth 31's cervical line, while class I means anterior-ramus space accommodates the entire crown. The most tempting wrong answer is position C, class III (crown inside the ramus), which gets depth right but confuses class I with the most restricted ramus space.",
+   why: [
+     'Matches position B, class II: below the occlusal plane but not below the cervical line, with less space than the crown width.',
+     'Gets position C right but misreads class I as class III, where most or all of the crown sits inside the ramus.',
+     "Correct. Position C locates tooth 32 below tooth 31's cervical line, and class I provides clearance in front of the ramus for the whole crown.",
+     "Matches position A, class I: ramus clearance is adequate, yet tooth 32 sits level with or higher than tooth 31's occlusal plane."
+   ],
+   cue: 'Pell and Gregory: C = below cervical line (deepest); I = whole crown fits ahead of the ramus.',
+   refs: [
+     'TMX-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC32',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'pell-gregory-classification',
+   sec: 'oms-third-molars',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0153',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 34 years old',
+     cc: '"My lower left lip feels slightly numb, though much better now." (3 months)',
+     hx: [
+       'Surgical extraction of tooth 17 three months ago',
+       'Migraine; sumatriptan as needed; nonsmoker',
+       'Mild hypoesthesia is steadily improving and well tolerated'
+     ],
+     findings: [
+       'BP 120/76 mmHg, pulse 70/min',
+       'Socket healed; normal tongue sensation; no pain or dysesthesia',
+       'Two-point discrimination mildly reduced but improved since baseline'
+     ]
+   },
+   stem: 'According to Tank 2025 and Sarikov 2014, what is the best management now?',
+   choices: [
+     'Monitor with periodic neurosensory testing',
+     'Refer immediately for microsurgical nerve repair',
+     'Declare the deficit permanent and end follow-up',
+     'Explore the canal surgically for decompression'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Although persistent lack of recovery around 3 months generally prompts consideration of microsurgery, Tank 2025 specifically notes that microsurgical repair is contraindicated when sensory function is improving or hypoesthesia is well tolerated. Because her sensation has steadily improved without dysesthesia or worsening symptoms, continued monitoring is best. The most tempting wrong answer is immediate referral for microsurgery, triggered by the 3-month mark while overlooking her recovery.',
+   why: [
+     'Correct. Tank 2025 advises against microsurgery when sensation is improving or hypoesthesia is well tolerated, favoring continued observation and testing.',
+     'Applies the 3-month surgery benchmark mechanically; Tank 2025 lists improving sensation and well-tolerated hypoesthesia as contraindications to microsurgical repair.',
+     'Confuses 3 months with the definition of permanence; Sarikov 2014 states a deficit is considered permanent only past 6 months.',
+     'Proposes unnecessary invasive surgery despite steady recovery and absent dysesthesia or worsening hypoesthesia, which Tank 2025 advises against.'
+   ],
+   cue: '3 months with no recovery = weigh repair; improving or well-tolerated = keep watching; permanent = past 6 months.',
+   refs: [
+     'NVI-6',
+     'NVI-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK1',
+   cog: 3,
+   diff: 3,
+   concept: 'nerve-injury-followup',
+   sec: 'oms-complications',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0154',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 8 years old (24 kg)',
+     cc: '"My lower left baby tooth hurts when I bite." (2 weeks)',
+     hx: [
+       'Cyanotic heart defect repaired with prosthetic patch 4 months ago',
+       'Amoxicillin: widespread hives and lip swelling 2 years ago',
+       'Seasonal allergies; cetirizine 5 mg as needed'
+     ],
+     findings: [
+       'BP 102/64 mmHg, pulse 88/min, temperature 36.7 °C',
+       'Primary tooth K: nonrestorable caries; extraction planned'
+     ]
+   },
+   stem: 'Under AHA prophylaxis guidance, which oral dose should be given 30 to 60 minutes before extraction?',
+   choices: [
+     'Clarithromycin 1,200 mg',
+     'Azithromycin 360 mg',
+     'Cephalexin 1,200 mg',
+     'Azithromycin 500 mg'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'A congenital heart defect completely repaired with prosthetic material requires prophylaxis during the first 6 months after repair. Because penicillin caused hives and lip swelling (urticaria and angioedema), cephalosporins must be avoided, leaving a macrolide at the pediatric dose of 15 mg/kg: 24 kg x 15 mg/kg = 360 mg of azithromycin. The most tempting wrong answer is cephalexin 1,200 mg (50 mg/kg), which violates the allergy restriction.',
+   why: [
+     'Applies the 50 mg/kg penicillin/cephalosporin multiplier instead of the 15 mg/kg macrolide pediatric dose (24 x 15 = 360 mg, not 1,200 mg).',
+     'Correct. Within 6 months of prosthetic patch repair and with urticaria/angioedema to amoxicillin, azithromycin at 15 mg/kg gives 24 x 15 = 360 mg.',
+     'Contraindicated by the allergy history; cephalosporins are avoided when penicillin caused anaphylaxis, angioedema, or urticaria.',
+     'Gives the fixed adult dose without weight-adjusting; at 24 kg, the 15 mg/kg pediatric dose is 360 mg rather than 500 mg.'
+   ],
+   cue: 'Repaired CHD with prosthetic material: cover for 6 months. Hives/swelling: no cephalexin. Macrolide child dose = 15 mg/kg.',
+   refs: [
+     'IE-2',
+     'IE-5',
+     'IE-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC32',
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'ie-prophylaxis-regimen',
+   sec: 'oms-preop',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0155',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 39 years old',
+     cc: '"The tooth socket is still slowly oozing blood." (4 hours post-extraction)',
+     hx: [
+       'Routine extraction of tooth 14 earlier today',
+       'Hypothyroidism; levothyroxine 50 mcg daily; no blood thinners',
+       'Bit firmly on moistened gauze for 20 minutes once; oozing persists'
+     ],
+     findings: [
+       'Alert, no dizziness, speaks normally',
+       'Slow ooze described; no pulsatile bleeding or swelling'
+     ]
+   },
+   stem: 'Following SDCEP guidance, what should he be advised to do next?',
+   choices: [
+     'Rinse gently with warm salt water to clear blood',
+     'Go straight to the emergency department for packing',
+     'Lie flat and hold ice firmly against his cheek',
+     'Repeat 20 minutes of firm biting on moist gauze'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Persistent oozing a few hours after extraction represents reactionary bleeding. Under SDCEP guidance, a patient who is not taking anticoagulant or antiplatelet medication may repeat firm biting on a moistened rolled gauze pad for 20 minutes once before seeking emergency care. The most tempting wrong answer is going straight to the emergency department, which applies immediately when bleeding fails to stop in a patient on antithrombotic drugs.',
+   why: [
+     'Rinsing disturbs clot formation and fails to deliver socket compression, so it should be avoided.',
+     'Skips the extra home trial; immediate emergency care after one failed attempt applies to patients taking anticoagulants or antiplatelets.',
+     'Lying flat is discouraged (keep the head raised), and external ice does not replace direct pressure on the socket.',
+     'Correct. Without anticoagulant or antiplatelet use, SDCEP allows repeating firm pressure with moistened gauze for 20 minutes once before emergency care.'
+   ],
+   cue: 'No blood thinners: failed 20-minute gauze bite can be repeated once before going to the ER.',
+   refs: [
+     'PXB-2',
+     'PXB-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'post-extraction-bleeding-first-step',
+   sec: 'oms-complications',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0156',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 68 years old',
+     cc: '"My oncologist wants my teeth cleared before IV bone medication." (1 week)',
+     hx: [
+       'Prostate cancer with bone metastases; no prior jaw radiation',
+       'Scheduled to begin IV zoledronic acid; brief delay approved by oncologist',
+       'Hypertension; amlodipine 5 mg daily; former smoker'
+     ],
+     findings: [
+       'BP 132/78 mmHg, pulse 74/min',
+       'Tooth 31: gross caries into furcation; poor prognosis; apical radiolucency'
+     ]
+   },
+   stem: 'According to AAOMS 2022, what is the preferred management of tooth 31?',
+   choices: [
+     'Start zoledronic acid first, then retain the roots',
+     'Extract tooth 31 now and delay therapy until healing',
+     'Place on antimicrobial rinses and observe during therapy',
+     'Perform root canal treatment later once therapy starts'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Before starting cancer-dose antiresorptive therapy, AAOMS 2022 advises completing a full dental exam with radiographs, extracting nonrestorable or poor-prognosis teeth first, and delaying the medication if the systemic condition permits until mucosalization or bone healing occurs. Because his oncologist cleared a brief delay, extracting tooth 31 now avoids surgery during therapy. The most tempting wrong answer is starting therapy and retaining the roots, which is reserved for teeth managed during ongoing cancer-dose therapy.',
+   why: [
+     'Confuses active-therapy management with pre-therapy optimization; root retention is weighed during therapy, not before starting when delay is safe.',
+     'Correct. Before cancer-dose antiresorptives, poor-prognosis teeth should be extracted first, delaying therapy until healing when medically permitted.',
+     'Leaves a hopeless infected tooth in place during high-risk therapy instead of eliminating the source beforehand.',
+     'Defers invasive care into the higher-risk treatment window despite the oncologist approving a brief delay for pre-therapy clearance.'
+   ],
+   cue: 'Cancer antiresorptive NOT started yet: pull hopeless teeth first and let heal; ALREADY running: consider keeping roots.',
+   refs: [
+     'MR-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC32',
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'mronj-tooth-during-therapy',
+   sec: 'oms-mronj-orn',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0157',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 70 years old',
+     cc: '"My back implant feels loose and the gum looks raw." (10 weeks)',
+     hx: [
+       'Osteoporosis; alendronate (Fosamax®) 70 mg weekly for 6 years',
+       'Implant 19 placed 8 years ago; no jaw radiation',
+       'No cancer; nonsmoker'
+     ],
+     findings: [
+       'BP 126/74 mmHg, pulse 72/min',
+       'Exposed bone at site 19 for 10 weeks; no jaw metastasis',
+       'Implant 19 moves inside loose bone; threads flush to bone'
+     ]
+   },
+   stem: 'According to AAOMS 2022, which description best fits this complication?',
+   choices: [
+     'Peri-implantitis with gradual crestal bone loss',
+     'Early failure from poor stability at placement',
+     'Late en bloc failure within a bone sequestrum',
+     'Unrelated event since placement preceded therapy'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Exposed bone persisting longer than 8 weeks with antiresorptive exposure and no jaw radiation or metastasis meets the MRONJ case definition. AAOMS 2022 notes that most bisphosphonate-related implant necrosis occurs late (more than 12 months), often at implants placed before therapy began, and presents as en bloc failure with osseointegration preserved inside the sequestrum. The most tempting wrong answer is dismissing it as unrelated because placement came before alendronate.',
+   why: [
+     'Expects classic thread-surface bone loss with a loosening implant, whereas this implant stays tightly attached inside a detached necrotic block.',
+     'Early surgical failure occurs near initial placement; this implant functioned for 8 years before failing late.',
+     'Correct. AAOMS 2022 reports most implant-related necrosis is late (>12 months), often at pre-therapy implants, presenting as en bloc failure inside the sequestrum.',
+     'Assumes pre-therapy placement protects the implant; AAOMS 2022 specifically notes necrosis often affects implants placed before bisphosphonates began.'
+   ],
+   cue: 'Implant + bisphosphonate: late (>12 mo), even if placed first, fails en bloc still fused to dead bone.',
+   refs: [
+     'IMP-19',
+     'MR-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC36',
+   fk: 'FK1',
+   cog: 2,
+   diff: 3,
+   concept: 'implants-antiresorptives',
+   sec: 'oms-implants',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0158',
+   lec: 'oms',
+   type: 'mcq',
+   fmt: 'not',
+   pbox: {
+     patient: 'Female, 54 years old',
+     cc: '"My tongue feels pushed up and it hurts to swallow." (2 days)',
+     hx: [
+       'Type 2 diabetes; metformin 500 mg twice daily',
+       'Hypertension; lisinopril 10 mg daily; no drug allergies',
+       'Necrotic tooth 31 untreated for 6 months'
+     ],
+     findings: [
+       'Temperature 38.9 °C, pulse 108/min, BP 134/86 mmHg',
+       "Clinical exam and CT confirm Ludwig's angina"
+     ]
+   },
+   stem: "Which fascial space is NOT part of the classic definition of Ludwig's angina?",
+   choices: [
+     'Pterygomandibular space',
+     'Right submandibular space',
+     'Left sublingual space',
+     'Submental space'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: "Ludwig's angina is classically defined by bilateral involvement of both submandibular spaces, both sublingual spaces, and the submental space. The pterygomandibular space is not part of that classic definition, making it the correct answer. It is the most tempting wrong choice to overlook because infections from mandibular third molars can spread directly into the pterygomandibular space, though doing so falls outside the defining triad.",
+   why: [
+     "Correct. Classic Ludwig's angina involves the submental and bilateral submandibular and sublingual spaces, not the pterygomandibular space.",
+     "Part of the defining involvement; Ludwig's angina always involves both submandibular spaces bilaterally.",
+     'Part of the defining involvement; both sublingual spaces are included, elevating the floor of the mouth and tongue.',
+     'Part of the defining involvement; the unpaired submental space is involved along with the bilateral floor-of-mouth spaces.'
+   ],
+   cue: "Ludwig's 5-space classic set: 1 submental + 2 submandibular + 2 sublingual (no pterygomandibular).",
+   refs: [
+     'ODI-9',
+     'ODI-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'ludwig-angina',
+   sec: 'oms-infections',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0159',
+   lec: 'oms',
+   type: 'mcq',
+   fmt: 'except',
+   stem: 'A patient is admitted with a severe spreading odontogenic infection arising from a necrotic mandibular molar. According to the 2022 Biology review, each of the following bacterial genera is among the five most common in severe odontogenic infections EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Peptostreptococcus',
+     'Fusobacterium',
+     'Porphyromonas',
+     'Staphylococcus'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'The 2022 Biology review lists five most common genera in severe odontogenic infections: Prevotella, Peptostreptococcus, Fusobacterium, Porphyromonas, and Streptococcus. Staphylococcus is not among those five genera, though it is easily confused with Streptococcus.',
+   why: [
+     'Peptostreptococcus is one of the five most common genera listed for severe odontogenic infections in the 2022 Biology review.',
+     'Fusobacterium is one of the five most common genera listed for severe odontogenic infections in the 2022 Biology review.',
+     'Porphyromonas is one of the five most common genera listed for severe odontogenic infections in the 2022 Biology review.',
+     'Correct. Staphylococcus is absent from the five most common genera listed in the 2022 Biology review and is easily confused with Streptococcus.'
+   ],
+   cue: 'Top 5 severe tooth-infection genera: 4 anaerobes (Prevotella, Peptostreptococcus, Fusobacterium, Porphyromonas) + Streptococcus.',
+   refs: [
+     'ODI-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK7',
+   cog: 1,
+   diff: 2,
+   concept: 'odontogenic-flora',
+   sec: 'oms-infections',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0160',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 44 years old',
+     cc: '"My cheek swelled shut and I feel dizzy." (2 days)',
+     hx: [
+       'Hypertension; lisinopril 10 mg daily; immunocompetent',
+       'Broken tooth 11 untreated; no allergies; nonsmoker'
+     ],
+     findings: [
+       'Temperature 39.7 °C, pulse 116/min, BP 102/68 mmHg',
+       'Infraorbital swelling closing left eye; lethargic',
+       'Opening 42 mm; floor of mouth soft; swallows easily'
+     ]
+   },
+   stem: 'Under FGDP(UK)/FDS RCS England 2020 guidance, what is the best next step?',
+   choices: [
+     'Extract tooth 11 now with oral amoxicillin',
+     'Refer urgently to a hospital specialist',
+     'Start oral antibiotics and recheck in 48 hours',
+     'Incise and drain chairside, then send home'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Normal mouth opening and easy swallowing do not make this a localized outpatient case. Under FGDP(UK)/FDS RCS England 2020 guidance, a temperature above 39.5 °C, tachycardia, lethargy, dizziness suggesting dehydration, and swelling closing the eye are each urgent hospital-specialist referral criteria. The strongest distractor is chairside drainage with discharge, an option limited to localized disease lacking signs suggesting septicemia or orbital closure.',
+   why: [
+     'Source control alone in the office leaves signs suggesting septicemia (>39.5 °C, tachycardia, lethargy) and eye-closing swelling untreated.',
+     'Correct. RCS 2020 calls for urgent referral to a hospital specialist for fever above 39.5 °C, lethargy, tachycardia, dehydration, or swelling closing the eye.',
+     'Oral antibiotics with delayed review dangerously postpones hospital care despite signs suggesting septicemia and eye closure.',
+     'Chairside drainage suits localized infections without systemic spread; RCS 2020 directs patients with these red flags to hospital care.'
+   ],
+   cue: "Normal opening doesn't clear red flags: RCS temp >39.5 °C, tachycardia, lethargy, or eye closure = urgent hospital referral.",
+   refs: [
+     'ODI-11',
+     'ODI-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK7',
+   cog: 3,
+   diff: 2,
+   concept: 'infection-emergency-referral',
+   sec: 'oms-infections',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0161',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 36 years old',
+     cc: '"My extraction site aches worse and tastes bad." (3 days post-extraction)',
+     hx: [
+       'Surgical removal of tooth 32 three days ago',
+       'Mild asthma; albuterol as needed; nonsmoker'
+     ],
+     findings: [
+       'Temperature 38.5 °C; mild right cheek swelling',
+       'Tender right submandibular lymph node; opening 34 mm',
+       'Tooth 32 socket: pus draining, red margins; no retained root on radiograph'
+     ]
+   },
+   stem: 'Which is the most likely diagnosis for the painful tooth 32 site?',
+   choices: [
+     'Alveolar osteitis of tooth 32',
+     'Normal day-3 healing pain',
+     'Bacterial socket infection',
+     'Retained root fragment'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Although worsening pain and bad taste at day 3 mimic alveolar osteitis, dry socket is diagnosed only after other causes are excluded and lacks systemic or spreading infection signs. Fever (38.5 °C), facial swelling, tender lymphadenopathy, and purulent drainage point to a bacterial infection requiring source drainage and adjunct antibiotics. The most tempting wrong answer is alveolar osteitis, triggered solely by the day-3 timing and bad taste.',
+   why: [
+     'Anchors on day-3 timing and foul taste while ignoring fever, cheek swelling, tender lymphadenopathy, and pus, which indicate infection rather than dry socket.',
+     'Underestimates pathology; fever, lymph node tenderness, swelling, and purulent discharge are not normal day-3 healing findings.',
+     'Correct. Fever, cheek swelling, tender lymph node, and draining pus identify bacterial infection rather than alveolar osteitis.',
+     'Excluded directly by the periapical radiograph showing no retained root fragment in the socket.'
+   ],
+   cue: 'Day 3 + bad taste looks like dry socket, but fever + swelling + tender node + pus = infection.',
+   refs: [
+     'DSO-1',
+     'ODI-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'dry-socket-diagnosis',
+   sec: 'oms-complications',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0162',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 23 years old',
+     cc: '"How do I avoid dry socket?" (surgery next week)',
+     hx: [
+       'Healthy; no medications or allergies',
+       'Planned surgical removal of impacted tooth 17'
+     ],
+     findings: [
+       'BP 118/72 mmHg, pulse 68/min; afebrile',
+       'Tooth 17: full bony impaction, no swelling or pus'
+     ]
+   },
+   stem: 'He asks about intrasocket 0.2% chlorhexidine gel instead of rinsing. Based on Cochrane 2022 and Ghosh 2022, which statement is accurate?',
+   choices: [
+     'Intrasocket 0.2% chlorhexidine gel outperforms 0.12% rinse',
+     'Routine extractions exceed 30% dry socket rates',
+     'Chlorhexidine rinse yields lower NNT than routine care',
+     'Intra-alveolar chlorhexidine carries no fatal allergy risk'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: "Cochrane 2022 reports dry socket rates above 30% for surgical third molar removals versus 1% to 5% for routine extractions, lowering chlorhexidine rinse's number needed to treat (NNT) from 162 (at 1%) and 33 (at 5%) to 7 (at 30%). The most tempting wrong choice is gel outperforming rinse, but Cochrane found low-certainty evidence with no superiority (relative risk 0.74; confidence interval crosses 1). Ghosh 2022 notes two fatal allergic reactions linked to intra-alveolar chlorhexidine.",
+   why: [
+     'Assuming a concentrated local gel beats a rinse leads here, yet Cochrane 2022 found 0.2% gel was not superior to 0.12% rinse (relative risk 0.74, P = 0.22; low-certainty evidence).',
+     'Routine extractions cause dry socket in roughly 1% to 5% of cases; rates above 30% occur after surgical removal of impacted mandibular third molars.',
+     'Correct. With baseline risk of 30% or more in impacted mandibular third molar surgery (versus 1% to 5% routine), chlorhexidine rinse NNT falls to about 7 rather than 33 or 162.',
+     'Assuming topical antiseptics lack severe systemic risk leads here, yet Ghosh 2022 reports two fatal hypersensitivity cases associated with intra-alveolar chlorhexidine.'
+   ],
+   cue: 'Higher baseline risk drops CHX rinse NNT to 7; gel does not beat rinse; skip antibiotics without infection.',
+   refs: [
+     'DSO-4',
+     'DSO-5',
+     'DSO-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK1',
+   cog: 3,
+   diff: 2,
+   concept: 'dry-socket-prevention',
+   sec: 'oms-complications',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0163',
+   lec: 'oms',
+   type: 'mcq',
+   fmt: 'least',
+   pbox: {
+     patient: 'Male, 34 years old',
+     cc: `"I can't... breathe right..." (40 min after bike crash)`,
+     hx: [
+       'Face-first guardrail impact; no helmet',
+       'No medical problems, medications, or allergies'
+     ],
+     findings: [
+       'Agitated, 28 breaths/min, cannot finish sentences',
+       'BP 134/82 mmHg, pulse 112/min, SpO2 93%',
+       'Mobile maxilla, intraoral blood; missing lower partial',
+       'Bilateral anterior mandibular steps; mild neck tenderness'
+     ]
+   },
+   stem: 'During the ATLS primary survey, which step is LEAST appropriate for managing or monitoring the airway?',
+   choices: [
+     'Restricting neck motion throughout the survey',
+     'Advancing a nasal endotracheal tube',
+     'Clearing blood and dislodged appliances',
+     'Watching breathing rate and full sentences'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'He has midface instability and a bilateral anterior mandible fracture, risking nasopharyngeal obstruction and posterior tongue fall; nasal endotracheal intubation must be avoided in facial and midface injury. The most tempting wrong pick is watching breathing rate and sentences as supposedly too passive, yet tachypnea and inability to speak sentences are the early signs of airway compromise, and agitation points to hypercarbia. Cervical spine restriction and clearing debris remain core primary-survey priorities.',
+   why: [
+     'Trauma patients are treated for possible cervical spine injury until excluded, so flexing, extending, or rotating the neck must be prevented during airway care.',
+     'Correct. The nasal route for intubation should not be used in facial and midface injury; tracheotomy may be required if airway control cannot otherwise be secured.',
+     'Blood, secretions, avulsed teeth, and dislodged dentures can obstruct airflow and should be cleared promptly during the primary survey.',
+     'Mistaking monitoring for delay leads here, yet rapid breathing and broken speech are classic early signs of airway compromise, while agitation flags hypercarbia.'
+   ],
+   cue: 'Midface injury: skip the nasal tube, protect the C-spine, clear debris, watch rate and speech.',
+   refs: [
+     'MFX-1',
+     'MFX-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'trauma-primary-survey',
+   sec: 'oms-trauma',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0164',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 8 years old',
+     cc: '"I landed on my chin on the steps." (2 hours ago)',
+     hx: [
+       'Fell forward onto concrete; no loss of consciousness',
+       'Healthy; no allergies; mixed dentition'
+     ],
+     findings: [
+       'Submental laceration; neck nontender; clear speech',
+       'Step between teeth 24 and 25; sublingual bruising',
+       'Early molar contacts; anterior open bite',
+       'Opening 20 mm; clear retromolar trigones bilaterally'
+     ]
+   },
+   stem: 'Given the symphyseal injury, occlusal pattern, and pediatric site frequency in Pickrell 2017, which additional fracture pattern is most likely?',
+   choices: [
+     'Bilateral condylar fractures',
+     'Bilateral mandibular angle fractures',
+     'Unilateral left condylar fracture',
+     'Unilateral right body fracture'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Force from a chin impact travels around the mandibular ring, and early molar contact plus an anterior open bite reflects bilateral breaks of either the condyles or the angles. The most tempting wrong choice is bilateral mandibular angle fractures, which share that bite change, but retromolar bruising is absent on both sides and Pickrell 2017 reports that pediatric mandible fractures involve the condyle in 40% to 70% of cases. Closed care with early mobilization helps avoid hemarthrosis and ankylosis.',
+   why: [
+     'Correct. Early posterior contact and open anterior bite point to bilateral condyle or angle breaks; clear retromolar trigones and 40% to 70% pediatric condyle frequency favor both condyles.',
+     'Matches the same open-bite pattern, yet retromolar trigone bruising (the clue to angle breaks) is absent bilaterally, and the condyle dominates in children.',
+     'Overlooks the symmetric midline impact and bilateral bite change, which a unilateral break does not explain as well as bilateral fractures.',
+     'Fails to account for early posterior contact with an open anterior bite, and no lateral body step is noted.'
+   ],
+   cue: 'Kid chin blow + anterior open bite + clear retromolar trigones = bilateral condyles.',
+   refs: [
+     'MFX-5',
+     'MFX-6',
+     'MFX-18'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK1',
+   cog: 3,
+   diff: 2,
+   concept: 'mandible-fracture-second-site',
+   sec: 'oms-trauma',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0165',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 41 years old',
+     cc: '"My left jaw aches after a fall." (3 hours ago)',
+     hx: [
+       'Hypertension on lisinopril 10 mg daily; no allergies',
+       'Rural clinic: panoramic and plain units only; no CT'
+     ],
+     findings: [
+       'BP 138/86 mmHg, pulse 80/min; neck nontender',
+       'Left angle swelling; left retromolar trigone bruising',
+       'Mild malocclusion; maximal opening 28 mm',
+       'Panoramic radiograph shows no clear displacement'
+     ]
+   },
+   stem: 'Given the negative panoramic view and limitations cited by Pickrell 2017, which radiographic step comes next?',
+   choices: [
+     'Rule out a fracture with routine follow-up visits',
+     'Order facial MRI for cortical mandibular breaks',
+     'Repeat the panoramic radiograph with teeth closed',
+     'Add a second plain radiograph at right angles'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Pickrell 2017 contrasts 86% panoramic sensitivity with 100% helical CT sensitivity (roughly a 14% miss rate, about 1 in 7 fractures), highlighting that posterior mandible breaks can be overlooked. Panoramic images also depict displacement in just one plane, so plain-radiograph assessment adds a second projection at right angles. The most tempting wrong pick is ruling out fracture after a negative panoramic image, despite classic retromolar bruising, malocclusion, and trismus.',
+   why: [
+     'Overtrusting the negative panoramic leads here, yet its cited sensitivity is only 86% (missing about 14%), and posterior mandible fractures are often missed.',
+     'Substituting soft-tissue imaging leads here; CT, rather than MRI, is the primary study for facial trauma when available.',
+     'Repeating the identical projection keeps the same single-plane blind spot and still risks missing an angle break.',
+     'Correct. Without CT, adding a second plain radiograph at right angles offsets the panoramic image showing displacement in one plane only.'
+   ],
+   cue: 'Negative panoramic and no CT? It misses ~14% (posterior mandible); add a right-angle view.',
+   refs: [
+     'MFX-9'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'facial-fracture-imaging',
+   sec: 'oms-trauma',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0166',
+   lec: 'oms',
+   type: 'mcq',
+   fmt: 'except',
+   stem: 'Each of the following findings, by itself, warrants removal of a tooth located in a mandibular fracture line EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Mobility caused by periodontal disease',
+     'Drainage with periapical radiolucency',
+     'Interference with bony segment reduction',
+     'Lower-lip paresthesia on the same side'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Teeth in a mandibular fracture line are extracted when they block segment alignment, sit in infected bone, show mobility from fracture or periodontal disease, exhibit drainage or periapical radiolucency, or are themselves broken. Same-side lower-lip paresthesia reflects inferior alveolar nerve injury distal to the mandibular foramen from the jaw break itself, not grounds to pull a healthy tooth. The most tempting wrong choice is periodontal mobility, yet the rule covers mobility from either trauma or periodontal disease.',
+   why: [
+     'Mobility from either fracture or periodontal disease is an explicit reason to extract a tooth in the fracture line.',
+     'Drainage and periapical radiolucency signal infection and apical pathology, both clear indications for removal.',
+     'A tooth that blocks adequate alignment of the fractured segments should be removed so the bone can be reduced.',
+     'Correct. Ipsilateral lower-lip paresthesia signals inferior alveolar nerve injury distal to the mandibular foramen and does not by itself require removing an otherwise healthy tooth.'
+   ],
+   cue: 'Pull in fracture line for block, break, bug, or wobble; numb lip alone comes from the jaw break.',
+   refs: [
+     'MFX-8',
+     'MFX-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'tooth-in-fracture-line',
+   sec: 'oms-trauma',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0167',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 59 years old',
+     cc: `"This rough cheek patch won't heal." (5 months)`,
+     hx: [
+       'Two prior incisional biopsies: benign hyperkeratosis only',
+       'Diabetes on metformin 500 mg twice daily; former smoker'
+     ],
+     findings: [
+       'BP 126/78 mmHg, pulse 72/min; no neck nodes',
+       'Left buccal mucosa: firm white plaque with red areas',
+       'Teeth 18 and 19 have smooth, intact restorations'
+     ]
+   },
+   stem: 'Given two discordant incisional biopsies and the ADA 2026 living guideline, which step is most appropriate?',
+   choices: [
+     'Excisional biopsy removing the entire lesion',
+     'Brush cytology of superficial epithelial cells',
+     'Toluidine blue stain with six-month follow-up',
+     'Reassurance from two benign biopsy results'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Incisional biopsy is usually chosen first for possibly malignant lesions to preserve borders, yet repeated incisional biopsies that are nondiagnostic or conflict with clinical suspicion call for considering excision to sample the whole lesion and cut sampling error. The most tempting wrong answer is brush cytology, but the ADA 2026 living guideline conditionally advises against cytology adjuncts, and brushes gather only superficial cells without architecture to grade dysplasia or invasion. Vital staining is similarly not advised as a biopsy substitute.',
+   why: [
+     'Correct. When multiple incisional biopsies fail to reach a diagnosis or disagree with a suspicious clinical picture, excisional biopsy should be considered to minimize sampling error.',
+     'Seeking a noninvasive tie-breaker leads here, yet ADA 2026 conditionally advises against cytology adjuncts, and brush samples lack the tissue architecture needed to diagnose invasion or grade dysplasia.',
+     'Favoring chairside staining leads here, yet ADA 2026 conditionally recommends against toluidine blue on very low certainty evidence, and observation risks delay.',
+     'Accepting benign pathology uncritically leads here, but two reports conflicting with a persistent, firm red-and-white plaque should not halt further diagnosis.'
+   ],
+   cue: 'Repeat discordant incisional biopsies? Consider excision; adjuncts lack tissue architecture.',
+   refs: [
+     'BX-5',
+     'BX-2',
+     'BX-3',
+     'BX-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC32',
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'incisional-vs-excisional',
+   sec: 'oms-biopsy',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0168',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 48 years old',
+     cc: '"This lip bump bothers me." (4 months)',
+     hx: [
+       'Healthy; takes a daily multivitamin; no allergies',
+       'Nonsmoker; occasional lip biting'
+     ],
+     findings: [
+       'BP 122/76 mmHg, pulse 70/min; no neck nodes',
+       'Lower labial mucosa at tooth 23: soft movable nodule',
+       'Intact overlying mucosa; no bleeding or ulcer'
+     ]
+   },
+   stem: 'Before scalpel biopsy, which anesthesia or stabilization step best preserves specimen histology?',
+   choices: [
+     'Injecting local anesthetic into the lesion center',
+     'Tying a retraction suture tightly on the surface',
+     'Tying a retraction suture loosely nearby',
+     'Grasping the edge with toothed tissue forceps'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Placing a deep retraction suture with a loose knot beside the margin holds tissue steady without crushing it and also helps the pathologist orient the sample. The most tempting wrong answer is tying the retraction suture tightly, which seems more secure during cutting yet crushes superficial tissue and introduces artifact. Direct intralesional anesthetic injection and toothed forceps likewise distort, puncture, or compress the sample.',
+   why: [
+     'Targeting the lesion directly leads here, but local anesthetic (typically with vasoconstrictor) should not be injected straight into lesional tissue.',
+     'Snugging a knot for firmer traction leads here, yet a tight knot crushes superficial tissue and impairs histologic reading.',
+     'Correct. A loose retraction suture near the specimen avoids crush damage while stabilizing tissue and aiding orientation for the pathologist.',
+     'Trying to steady slippery mucosa leads here, but toothed forceps puncture, tear, void, and compress the specimen.'
+   ],
+   cue: 'Keep the needle out of the lesion; loose suture nearby, never tight or toothed.',
+   refs: [
+     'BX-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC32',
+   fk: 'FK6',
+   cog: 2,
+   diff: 1,
+   concept: 'biopsy-technique',
+   sec: 'oms-biopsy',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0169',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 57 years old',
+     cc: '"My lower molar aches and I want it pulled." (3 weeks)',
+     hx: [
+       'End-stage renal disease on regular hemodialysis (Mon/Wed/Fri)',
+       'Ischemic stroke 8 months ago; mild left-hand weakness',
+       'Implanted pacemaker; controlled hypertension on lisinopril 20 mg',
+       'Aspirin 81 mg daily; no drug allergies'
+     ],
+     findings: [
+       'BP 134/82 mmHg, pulse 72/min; afebrile, comfortable',
+       'Tooth 19: deep caries, mild percussion tenderness, no swelling',
+       'Maximal opening 44 mm; no airway compromise'
+     ]
+   },
+   stem: 'Using 2020 ASA physical status criteria, which class fits before elective extraction of tooth 19?',
+   choices: [
+     'ASA II',
+     'ASA III',
+     'ASA IV',
+     'ASA IV-E'
+   ],
+   answer: 1,
+   fixed: true,
+   ex: 'The 2020 ASA examples group an implanted pacemaker, end-stage renal disease (ESRD) on regularly scheduled dialysis, and a stroke more than 3 months ago in ASA III (marked systemic illness causing substantive limitation). The most tempting wrong pick is ASA IV, which holds a stroke under 3 months ago or ESRD not on regularly scheduled dialysis; hers is 8 months out and on regular dialysis. Controlled hypertension alone is ASA II, and E applies only to emergencies.',
+   why: [
+     'Controlled hypertension alone fits ASA II, but her pacemaker, scheduled dialysis, and past stroke each meet ASA III.',
+     'Correct. An implanted pacemaker, ESRD on regularly scheduled dialysis, and a stroke over 3 months ago are all 2020 ASA III examples.',
+     'Overrating dialysis or older stroke leads here; ASA IV reserves those for stroke under 3 months or ESRD without regularly scheduled dialysis.',
+     'E is added solely when delay raises danger to life or limb, and her chronic conditions do not reach ASA IV.'
+   ],
+   cue: 'Regular dialysis, pacemaker, stroke >3 months = ASA III; no regular dialysis or <3 months = ASA IV.',
+   refs: [
+     'ASA-2',
+     'ASA-3',
+     'ASA-4',
+     'ASA-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC32',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'asa-classification',
+   sec: 'oms-preop',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0170',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 49 years old',
+     cc: '"This tooth kept me awake throbbing." (2 days)',
+     hx: [
+       'Hypertension on hydrochlorothiazide 25 mg daily',
+       'Diabetes on metformin 1000 mg daily; nonsmoker',
+       'No headache, chest pain, vision changes, or dyspnea'
+     ],
+     findings: [
+       'BP 174/96 mmHg; repeated 5 min later: 172/96 mmHg',
+       'Pulse 88/min, afebrile; alert, visibly uncomfortable',
+       'Tooth 30: necrotic, fluctuant buccal swelling, severe pain'
+     ]
+   },
+   stem: 'Under the ADA Practical Guide, which step is most appropriate for tooth 30 today?',
+   choices: [
+     'Defer care and refer to his physician',
+     'Send for urgent hospital evaluation',
+     'Consult physician before emergency care',
+     'Proceed now; check BP every 10–15 min'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'For emergency care at confirmed 160 to 180 systolic and/or 100 to 109 diastolic when pain drives BP, the ADA Practical Guide advises initiating care while checking BP every 10 to 15 minutes and considering anxiety reduction. The most tempting wrong pick is consulting his physician first, which applies to confirmed systolic above 180 or diastolic above 109. Deferral is for elective care over 160/100, and urgent medical evaluation applies to symptomatic readings above 180 systolic or 100 diastolic.',
+   why: [
+     'Applying the elective threshold leads here: confirmed readings above 160/100 stop elective procedures, not urgent pain-driven infection care.',
+     'Reacting to elevated BP as a crisis leads here; urgent evaluation is for symptomatic patients over 180 systolic or 100 diastolic, whereas he has no systemic symptoms at 172/96.',
+     'Using the higher cutoff leads here: consulting a physician beforehand is for confirmed systolic over 180 or diastolic over 109, not 172/96.',
+     'Correct. For emergency care driven by pain at confirmed 160 to 180 systolic (here 172/96), treat with BP checks every 10 to 15 minutes and consider anxiety reduction.'
+   ],
+   cue: 'ADA emergency + pain at confirmed 160–180/100–109: treat, check q10–15 min, reduce anxiety.',
+   refs: [
+     'BP-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC32',
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'bp-thresholds-ada',
+   sec: 'oms-preop',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0171',
+   lec: 'oms',
+   type: 'mcq',
+   stem: 'An adult with no drug allergies is scheduled for extraction of tooth 19. Under the 2021 AHA guidance, which cardiac history warrants antibiotic prophylaxis against infective endocarditis?',
+   choices: [
+     'Repaired congenital defect with persistent leak at prosthetic patch',
+     'Congenital defect fully repaired with prosthetic patch 14 months ago',
+     'Hemodialysis arteriovenous vascular graft placed 3 months ago',
+     'Bicuspid aortic valve with native disease on routine cardiology care'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Extraction manipulates gingival tissue, so highest-risk adults under 2021 AHA guidance receive prophylaxis; repaired congenital heart disease with persistent defects adjacent to prosthetic patches or devices remains covered with no time limit. The most tempting wrong answer is complete repair 14 months ago, which qualifies only during the first 6 months post-procedure. Peripheral vascular grafts (including hemodialysis grafts) and native valve conditions like bicuspid aortic valve do not warrant prophylaxis.',
+   why: [
+     'Correct. Repaired congenital heart disease with persistent defects adjacent to prosthetic patches or devices stays on the prophylaxis list beyond 6 months.',
+     'Forgetting the 6-month window leads here: complete repair using prosthetic material qualifies only for the first 6 months, not at 14 months.',
+     'Assuming recent hardware needs coverage leads here, yet peripheral vascular grafts and hemodialysis grafts are excluded from AHA prophylaxis.',
+     'Assuming any abnormal valve qualifies leads here; bicuspid aortic valve and other native valve diseases were reviewed and not added.'
+   ],
+   cue: 'Repaired CHD: 6 months if complete, no cutoff if persistent defect at patch; grafts and bicuspid valve = no.',
+   refs: [
+     'IE-2',
+     'IE-3',
+     'IE-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC32',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'ie-prophylaxis-who',
+   sec: 'oms-preop',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0172',
+   lec: 'oms',
+   type: 'mcq',
+   fmt: 'not',
+   stem: 'A 42-year-old woman needs tooth 14 extracted for nonrestorable caries; periapical radiographs show three widely divergent roots. During simple forceps extraction, which motion is NOT suited to its root anatomy?',
+   choices: [
+     'Buccal force',
+     'Palatal force',
+     'Tractional force',
+     'Rotational force'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Rotational force works best for single-rooted teeth with conical roots, not multirooted teeth such as tooth 14 with three divergent roots. Buccal and palatal forces wedge the forceps beaks to expand the socket walls before delivery. The most tempting wrong answer is tractional force, which may sound aggressive for divergent roots, but traction is properly applied at the end to deliver the tooth after adequate bone expansion.',
+   why: [
+     'Buccal force expands the buccal cortical plate at the crest, so it is appropriate when removing tooth 14.',
+     'Palatal force complements buccal force to wedge and widen the socket, making it suitable for a maxillary molar.',
+     'Choosing tractional force is a common mistake; once the socket is expanded, traction is the final motion used to deliver the tooth.',
+     'Correct. Rotational force is intended mainly for conical single-rooted teeth rather than multirooted teeth with divergent roots like tooth 14.'
+   ],
+   cue: 'Rotate a cone, never a tripod.',
+   refs: [
+     'EXO-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC33',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'forceps-motions',
+   sec: 'oms-exodontia',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0173',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 54 years old',
+     cc: '"My lower right molar broke off." (3 days)',
+     hx: [
+       'Hypertension; lisinopril 10 mg daily',
+       'No drug allergies'
+     ],
+     findings: [
+       'Retained root of tooth 30; surrounding bone septum absent',
+       'Tooth 29 healthy and nonmobile',
+       'BP 126/78 mm Hg'
+     ]
+   },
+   stem: 'If healthy tooth 29 cannot be avoided as the dorsal contact point for a straight elevator, how should the elevator be applied?',
+   choices: [
+     'With firm apical pressure straight down along the crown',
+     'With small force while adjusting the leverage angle',
+     'With heavy rapid force to shorten contact time',
+     'With both blade surfaces seated against tooth 29'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'An elevator leverages a root only when its tip touches two hard points at once: the ventral surface on the target root and the dorsal surface on alveolar bone. Resting against a healthy neighbor is generally discouraged, and when there is no alternative, limit force to a light load while altering the leverage angle so tooth 29 stays immobile. The most tempting wrong answer is heavy rapid force to minimize contact time, which risks loosening the healthy neighbor instead of protecting it.',
+   why: [
+     'Expecting straight-line force to spare the neighbor fails because firm force exceeds the light load allowed when a healthy tooth must serve as the fulcrum.',
+     'Correct. When tooth 29 is the sole available dorsal contact, use minimal force and alter the leverage angle to keep it from moving.',
+     'Assuming a quick burst reduces trauma leads here, yet heavy force risks luxating tooth 29 rather than keeping it still.',
+     'Pressing both surfaces onto tooth 29 violates the two-point rule: the ventral surface must contact the retained root while the dorsal surface contacts the fulcrum.'
+   ],
+   cue: 'Forced onto a neighbor: light force, shift the angle.',
+   refs: [
+     'EXO-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC33',
+   fk: 'FK1',
+   cog: 3,
+   diff: 2,
+   concept: 'elevator-fulcrum',
+   sec: 'oms-exodontia',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0174',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 37 years old',
+     cc: '"The back gum stitches opened up." (10 days)',
+     hx: [
+       'Allergic rhinitis; cetirizine daily',
+       'Tooth 19 root removed 10 days ago'
+     ],
+     findings: [
+       'Breakdown along buccal releasing incision at tooth 19',
+       'Vertical cut crossed osteotomy window',
+       'Gentle closure, 4 mm bites, slight eversion',
+       'No lip or chin paresthesia'
+     ]
+   },
+   stem: 'Which flap-design error best explains this postoperative complication?',
+   choices: [
+     'Wound margins lacked support on sound bone',
+     'Relieving incision risked the mental bundle',
+     'Suture bites were placed too close together',
+     'Wound margins were closed with excess tension'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Vertical relieving incisions must be placed over sound bone and well lateral to the bony defect created by surgery; otherwise the wound margins lose support and risk breakdown and poor healing. Because the vertical cut ran across the tooth 19 osteotomy window, healing failed along the incision line. The most tempting wrong answer is excess suture tension, which causes pain and potential tissue necrosis, but the documented gentle closure with slightly everted 4 mm bites rules that out.',
+   why: [
+     'Correct. Wound margins positioned over removed bone rather than sound, uncompromised bone lose support and are prone to breakdown and poor healing.',
+     'Confusing mandibular flap rules leads here, but the mental neurovascular bundle sits between the premolars, not at tooth 19, and no paresthesia occurred.',
+     'Intraoral relieving incisions typically use 3 to 5 mm suture bites, so the documented 4 mm bites were appropriately spaced.',
+     'Excessive suture tension is tempting because it harms healing by causing pain and potential necrosis, yet gentle closure with slight eversion is documented here.'
+   ],
+   cue: 'Flap edges sit on solid bone, not over the hole.',
+   refs: [
+     'EXO-6',
+     'EXO-9'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC33',
+   fk: 'FK1',
+   cog: 3,
+   diff: 2,
+   concept: 'relieving-incision-mental-nerve',
+   sec: 'oms-exodontia',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0175',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 24 years old',
+     cc: '"My lower jaw hurts and swallowing is hard." (4 days)',
+     hx: [
+       'No medical conditions or drug allergies',
+       'Last dental visit 2 years ago'
+     ],
+     findings: [
+       'Temperature 101.8 °F (38.8 °C); pulse 108/min',
+       'Swollen operculum over tooth 17',
+       'Bilateral lymphadenopathy; facial asymmetry',
+       'Trismus; elevated floor of mouth'
+     ]
+   },
+   stem: 'What is the most appropriate next step in management?',
+   choices: [
+     'Irrigate under the operculum and review in 2 days',
+     'Prescribe oral antibiotics and chlorhexidine rinse',
+     'Transfer immediately to a hospital for care',
+     'Perform operculectomy under local anesthesia today'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: "Fever, bilateral lymphadenopathy, facial asymmetry, dysphagia, and trismus are warning signs of pericoronitis spreading into deep head and neck spaces. With an elevated floor of mouth, Ludwig's angina and rapid airway obstruction are real risks, so emergency hospital treatment is required. The most tempting wrong answer is outpatient oral antibiotics with chlorhexidine rinse, which fails to address the acute airway risk of deep-space spread.",
+   why: [
+     'Local irrigation and follow-up are for mild, localized pericoronitis, not severe infection with systemic signs and deep-space involvement.',
+     'Oral antibiotics and chlorhexidine are tempting because systemic signs warrant antibiotics, yet floor-of-mouth elevation, dysphagia, and trismus require emergency hospital management.',
+     "Correct. Signs of spreading pericoronitis and possible Ludwig's angina threaten the airway and must be treated urgently in a hospital.",
+     'Operculectomy is a definitive alternative to extraction after local stabilization; acute surgical intervention is controversial and unsafe during potential airway compromise.'
+   ],
+   cue: 'Fever, trismus, hard swallow, raised floor: send to the hospital door.',
+   refs: [
+     'TMX-13',
+     'TMX-14'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC32',
+   fk: 'FK1',
+   cog: 3,
+   diff: 2,
+   concept: 'pericoronitis-management',
+   sec: 'oms-third-molars',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0176',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 57 years old',
+     cc: '"Air rushed through when I rinsed." (today)',
+     hx: [
+       'Hyperlipidemia; atorvastatin 20 mg daily',
+       'Tooth 14 extracted today',
+       'No drug allergies'
+     ],
+     findings: [
+       'Temperature 98.4 °F (36.9 °C)',
+       'Bubbles on gentle nose-blowing test',
+       'Socket defect measures 6 mm',
+       'Panoramic radiograph: no sinus root fragment',
+       'No nasal discharge or sinus tenderness'
+     ]
+   },
+   stem: 'Under Khandelwal 2017, how should this opening be managed?',
+   choices: [
+     'Monitor healing until the blood clot organizes',
+     'Close surgically with a flap within 24 hours',
+     'Defer surgical flap closure for 2 to 3 weeks',
+     'Open a lateral antrostomy to inspect the antrum'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: "A 6 mm opening exceeds Khandelwal 2017's 4 mm threshold at which spontaneous closure is put at risk, so prompt surgical flap closure is indicated within 24 hours to prevent sinusitis and a chronic oroantral fistula. The most tempting wrong answer is deferring closure for 2 to 3 weeks, which increases the chance of sinus infection and fistula formation instead of preventing them. Observation suits uninfected defects under 2 mm, and the panoramic radiograph shows no displaced root requiring a lateral antrostomy.",
+   why: [
+     'Applying the rule for small defects leads here, but healing via clot organization applies to uninfected communications under 2 mm, not a 6 mm opening.',
+     'Correct. Because a 6 mm defect puts spontaneous closure at risk under Khandelwal 2017, surgical flap closure is recommended within 24 hours.',
+     'Waiting weeks to let soft tissue thicken is tempting, yet delaying closure past 24 hours raises the risk of sinusitis and a chronic oroantral fistula.',
+     'A lateral antrostomy (Caldwell-Luc) serves to retrieve a displaced sinus fragment, yet the panoramic radiograph shows no root inside the antrum.'
+   ],
+   cue: "Over 4 mm: don't wait on the clot; close it within a day.",
+   refs: [
+     'OAC-3',
+     'OAC-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK1',
+   cog: 3,
+   diff: 2,
+   concept: 'oac-size-management',
+   sec: 'oms-complications',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0177',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 49 years old',
+     cc: '"My nose bled right after the root broke." (today)',
+     hx: [
+       'Hypothyroidism; levothyroxine 75 mcg daily',
+       'Tooth 3 palatal root vanished during extraction'
+     ],
+     findings: [
+       'Light right-sided epistaxis; altered voice resonance',
+       'Muffled sounds noted during socket suction',
+       'Palatal root tip absent from socket',
+       'Panoramic radiograph: inconclusive for root location'
+     ]
+   },
+   stem: 'What is the most appropriate next diagnostic step?',
+   choices: [
+     'Probe the socket into the maxillary sinus',
+     'Ask her to blow firmly to expel the root',
+     'Wait 2 weeks unless sinus pain develops',
+     'Order CBCT imaging to locate the root'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Right-sided epistaxis, altered voice resonance, and muffled suction sounds point to an oroantral communication, and maxillary first molars are a common source of sinus root displacement. When plain radiography is inconclusive, CT or CBCT is used to accurately locate the fragment before retrieval. The most tempting wrong answer is waiting unless pain develops, but displaced roots should be removed even when asymptomatic to avoid sinus disease.',
+   why: [
+     'Wanting to feel the lost fragment leads here, yet probing into the antrum through the communication should never be attempted.',
+     'Nose-blowing is a gentle diagnostic test for air bubbles, not a forceful maneuver to push out a root; displaced roots need imaging and surgical retrieval.',
+     'Deferring care when pain is absent is tempting, but a displaced root should be located and retrieved even in asymptomatic patients to prevent sinus pathology.',
+     'Correct. Because the panoramic radiograph was inconclusive and OAC signs are present, CBCT is indicated to pinpoint the missing root for retrieval.'
+   ],
+   cue: 'Missing sinus root and fuzzy radiograph: get CBCT, never probe.',
+   refs: [
+     'OAC-2',
+     'OAC-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'oac-diagnosis',
+   sec: 'oms-complications',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0178',
+   lec: 'oms',
+   type: 'mcq',
+   stem: 'A mandibular fracture causes an inferior alveolar nerve injury with disrupted axons and damage to the perineurium, while the outer nerve trunk remains continuous. Which Sunderland grade and Seddon class apply?',
+   choices: [
+     'Grade II (axonotmesis)',
+     'Grade III (axonotmesis)',
+     'Grade IV (axonotmesis)',
+     'Grade V (neurotmesis)'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: "Sunderland expanded Seddon's axonotmesis into grades II through IV according to progressively greater connective-tissue damage while nerve continuity is preserved. Grade III damages the endoneurium, whereas grade IV damages the perineurium. The most tempting wrong answer is grade III, which is one level milder and spares the perineurium; grade V reflects complete transection (neurotmesis).",
+   why: [
+     'Grade II represents axonal disruption without damage to the connective-tissue sheaths, so perineurial involvement places the injury higher.',
+     'Mixing up the middle sheath layers leads here: grade III involves the endoneurium, not the perineurium.',
+     'Correct. Grades II to IV are all forms of axonotmesis, and grade IV specifically includes damage to the perineurium while the nerve stays continuous.',
+     'Grade V equals neurotmesis, a complete transection of axons and all connective-tissue layers with loss of continuity, which is not present here.'
+   ],
+   cue: 'Sunderland II-IV: axon, endo (III), peri (IV); V cuts the whole nerve.',
+   refs: [
+     'NVI-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'nerve-injury-classes',
+   sec: 'oms-complications',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0179',
+   lec: 'oms',
+   type: 'mcq',
+   stem: 'Imaging in a patient with a mandibular odontogenic infection shows pus has perforated the lateral cortex past the attachment of the buccinator muscle, away from the oral vestibule. Into which space does it spread?',
+   choices: [
+     'Buccal space',
+     'Vestibular space',
+     'Sublingual space',
+     'Submandibular space'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'For lateral cortical perforations, the buccinator muscle attachment determines the route: pus exiting on the vestibular side forms a vestibular abscess, while pus exiting beyond it enters the buccal space. The most tempting wrong answer is the vestibular space, which applies only when perforation stays on the vestibular side of the attachment. The sublingual and submandibular spaces are reached by lingual cortical perforations judged against the mylohyoid muscle.',
+   why: [
+     'Correct. Perforation of the lateral cortex beyond the buccinator attachment, away from the oral vestibule, spreads into the buccal space.',
+     'Mixing up the two sides of the buccinator attachment leads here; the vestibular space is entered when perforation stays on the vestibular side.',
+     'Confusing lateral and medial cortex pathways leads here; the sublingual space results from a lingual perforation above the mylohyoid muscle.',
+     'Confusing the buccinator and mylohyoid principles leads here; the submandibular space results from a lingual perforation below the mylohyoid muscle.'
+   ],
+   cue: 'Medial = mylohyoid (sublingual vs submandibular); lateral = buccinator (vestibular vs buccal).',
+   refs: [
+     'ODI-5',
+     'ODI-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'fascial-space-perforation',
+   sec: 'oms-infections',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0180',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 63 years old',
+     cc: '"These lower bumps block a denture." (3 years)',
+     hx: [
+       'Osteoarthritis; acetaminophen daily',
+       'Lower teeth extracted 6 months ago',
+       'Planned lower denture and anterior augmentation'
+     ],
+     findings: [
+       'Bilateral bony nodules, lingual canine-premolar ridge',
+       'Deep undercuts; normal overlying mucosa',
+       'No ulceration'
+     ]
+   },
+   stem: 'Once these mandibular tori are removed for denture seating, how can the excised bone best support the planned care?',
+   choices: [
+     'Reimplant it to prevent jaw fracture',
+     'Store it as an allograft for others',
+     'Test it routinely for malignant change',
+     'Use it as an autogenous graft'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Bilateral lingual mandibular tori with deep undercuts that block complete denture seating require removal beforehand. Because tori are benign bony outgrowths, the excised bone can serve as an autogenous donor source for intraoral grafting procedures such as the planned anterior augmentation. The most tempting wrong answer is storing it as an allograft, which confuses bone transplanted between different people with autogenous bone reused in the same patient.',
+   why: [
+     'Assuming tori reinforce mandibular strength leads here, but they are benign excess outgrowths rather than structural bone needing reimplantation.',
+     'Confusing graft terms leads here: an allograft comes from a different human donor, whereas torus bone placed in the same patient is autogenous.',
+     'Worrying about cancer leads here, but tori are innocuous benign bony outgrowths under normal mucosa, not high-risk lesions requiring routine testing.',
+     'Correct. Removed tori can serve as a donor source of autogenous bone for intraoral grafting procedures in the same patient.'
+   ],
+   cue: 'Removed torus = bonus self-graft (autogenous), not waste.',
+   refs: [
+     'PPS-1',
+     'PPS-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC36',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'torus-removal-indications',
+   sec: 'oms-preprosthetic',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0181',
+   lec: 'oms',
+   type: 'mcq',
+   stem: 'A dentist plans socket grafting for tooth 7 and reviews the Avila-Ortiz meta-analysis of nonmolar ridge preservation. Subgroup analyses linked flap elevation, a membrane, and a xenograft or allograft most notably to superior preservation of which dimension?',
+   choices: [
+     'Buccolingual width of the ridge',
+     'Midbuccal and midlingual height',
+     'Thickness of the palatal cortex',
+     'Density of radiographic bone fill'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'In the Avila-Ortiz meta-analysis of randomized trials at nonmolar sites, socket grafting overall saved roughly 1.89 mm of width and 2.07 mm of midbuccal height compared with leaving the socket ungrafted. Subgroup analyses associated flap elevation, a barrier membrane, and a xenograft or allograft with superior results particularly for midbuccal and midlingual height. The most tempting wrong answer is buccolingual width, which benefited overall (unassisted sockets can resorb up to half their width, more buccally than palatally) but was not the standout subgroup finding.',
+   why: [
+     'Recalling the 1.89 mm overall width gain makes this tempting, but the subgroup advantage was noted particularly for vertical height rather than width.',
+     'Correct. Avila-Ortiz subgroup analyses linked flap elevation, a membrane, and a xenograft or allograft most notably to midbuccal and midlingual height preservation.',
+     'After extraction, resorption is greater buccally than palatally; this subgroup analysis reported height outcomes, not thickness of the palatal cortex.',
+     'Radiographic bone fill appears roughly 3 to 6 months after extraction, whereas the cited subgroup finding measured vertical ridge height, not density.'
+   ],
+   cue: 'Avila-Ortiz subgroup bonus: flap + membrane + xeno/allo = height, not width.',
+   refs: [
+     'PPS-12',
+     'EXO-12'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC36',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'ridge-preservation',
+   sec: 'oms-preprosthetic',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0182',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 11 years old',
+     cc: '"A soccer ball hit my eye and I see double" (2 hours)',
+     hx: [
+       'Mild asthma; albuterol inhaler as needed',
+       'Tetanus booster current'
+     ],
+     findings: [
+       'Alert; intact orbital rim',
+       'Quiet white eye without eyelid bruising or bleeding',
+       'Coronal CT: aligned floor; inferior rectus protruding into maxillary sinus'
+     ]
+   },
+   stem: 'Which gaze restriction and potential autonomic heart-rate change best characterize this fracture?',
+   choices: [
+     'Restricted downward gaze and bradycardia',
+     'Restricted downward gaze and tachycardia',
+     'Restricted upward gaze and bradycardia',
+     'Restricted upward gaze and tachycardia'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: 'A child with blunt globe trauma, an intact orbital rim, no bruising or hemorrhage, and an aligned floor with the inferior rectus protruding into the maxillary sinus on coronal CT has a white-eyed (trapdoor) orbital blowout fracture. Because the fractured floor fragment recoils into place and incarcerates the inferior rectus, it severely restricts upward (superior) gaze and can trigger the oculocardiac reflex, slowing heart rate (bradycardia). The most tempting wrong answer is restricted upward gaze with tachycardia, assuming pain or stress speeds the pulse; however, trapdoor incarceration of the inferior rectus is the leading traumatic cause of the oculocardiac reflex, producing bradycardia rather than tachycardia. Downward-gaze choices mismatch the superior-gaze limitation characteristic of this injury.',
+   why: [
+     'Although bradycardia matches the oculocardiac reflex from inferior rectus incarceration, trapdoor orbital floor fractures restrict upward (superior) gaze, not downward gaze.',
+     'Both findings are reversed: inferior rectus entrapment restricts upward (superior) gaze, and the associated oculo-vagal response slows the pulse rather than accelerating it.',
+     'Correct. A quiet white eye in a child with an aligned floor and inferior rectus displaced into the maxillary sinus indicates a trapdoor blowout fracture, which restricts superior (upward) gaze and can cause bradycardia through the oculocardiac reflex.',
+     'Restricted upward gaze fits inferior rectus entrapment, but expecting tachycardia from trauma pain or anxiety misses the oculocardiac reflex, the vagal response that produces bradycardia.'
+   ],
+   cue: "Quiet eye + muscle below aligned floor on CT = trapdoor: can't look up, pulse drops.",
+   refs: [
+     'MFX-16',
+     'MFX-15'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC18',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'orbital-blowout-trapdoor',
+   sec: 'oms-trauma',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-oms-0183',
+   lec: 'oms',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 62 years old',
+     cc: '"My lower denture keeps shifting" (2 years)',
+     hx: [
+       'Hyperlipidemia; atorvastatin 20 mg daily',
+       'Nonsmoker; no allergies'
+     ],
+     findings: [
+       'Edentulous mandible; 4 interforaminal implants planned',
+       'Panoramic radiograph: foramina seen, no anterior loop'
+     ]
+   },
+   stem: "A colleague plans the distal surface of the posterior-most implant 2 mm anterior to the mental foramen's most anterior point. Per the Juodzbalys 2010 review, which change is best?",
+   choices: [
+     'Move to about 4 mm anterior; panoramic views are unreliable',
+     'Keep at 2 mm anterior; it is the conventional nerve margin',
+     'Reduce to 1 mm anterior; 1–2 mm from canal had 0% injury',
+     'Place at the foramen edge; panoramic showed no anterior loop'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: "The mental nerve can curve forward inside bone as an intraosseous anterior loop before exiting the mental foramen, and panoramic radiographs carry high false-positive and false-negative rates for identifying it. Per the Juodzbalys 2010 review, clinicians should not rely on a panoramic image to exclude a loop and should plan about 4 mm anterior to the foramen's most anterior point. The most tempting wrong answer is keeping 2 mm anterior to the foramen, which misapplies the conventional vertical margin above the inferior alveolar canal (Misch and Crawford, corroborated by Bartling) to the horizontal zone ahead of the foramen. Choosing 1 mm also fails because the 2025 meta-analysis's 0% neurosensory-alteration rate at 1–2 mm measured distance from the mandibular canal across few pooled studies, not panoramic-based planning ahead of the mental foramen.",
+   why: [
+     "Correct. Because an intraosseous anterior loop may extend ahead of the mental foramen and panoramic radiographs are unreliable for identifying it, the Juodzbalys 2010 review advises planning about 4 mm anterior to the foramen's most anterior point.",
+     'This confuses the horizontal mental-foramen zone with the mandibular canal: 2 mm is the conventional vertical safety margin above the inferior alveolar canal, still referenced in the CBCT era, not the recommended buffer in front of the foramen.',
+     "The 2025 meta-analysis's 0% rate at 1–2 mm applied to distance from the mandibular canal (from few pooled studies) and concluded 1 mm only might be safe; although one other source cited 1 mm anterior to the foramen, Juodzbalys 2010 recommends about 4 mm.",
+     'Trusting a negative panoramic image ignores its high false-negative rate for the anterior loop; placing the implant flush with the foramen leaves no buffer if the mental nerve loops forward inside bone.'
+   ],
+   cue: 'Negative panoramic misses loops: plan about 4 mm in front of the foramen, 2 mm above the canal.',
+   refs: [
+     'IMP-10',
+     'IMP-9'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC36',
+   fk: 'FK1',
+   cog: 3,
+   diff: 3,
+   concept: 'implant-nerve-distance',
+   sec: 'oms-implants',
+   added: '2026-12-27',
+   checked: null
+ },
 ];
 
 const cases = [

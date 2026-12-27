@@ -99,26 +99,27 @@ For Sam's sample, keep the [source limits](verify/rad-notes/review.md). Review 0
 after implant placement and 0163 for the historical 2012 periodontal example. Figures are on.
 The first three cases and questions 0145, 0147 and 0156 use six licensed radiographs.
 At the next source review, add a direct citation for 0115 on why shape alone cannot identify a granuloma.
-Next free ID is `b-rad-0167`.
+Second questions drafted (2026-12-26): 23 text-only standalones (`b-rad-0167` to `b-rad-0189`, no images, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/rad-second-r1/`).
+Next free ID is `b-rad-0190`.
 
 **Image records built** (T-22). See `src/boards/images/README.md`. Rad supplied a caries bitewing and
 a sharper alternative to `img-rad-0001`. The original remains available. Opath has eleven;
 `img-opath-0002` is still small (374 px; no sharper one found). Images in notes are not supported.
 T-15 writes the About page's `#image-credits` list.
 
-**Gpath Parts A and B complete** (U4, 2026-12-19). All 36 checked, including 11 across three cases.
-Next free ID is `b-gpath-0140`. Keep the [source limits](verify/gpath-notes/review.md) for Sam's sample.
+**Gpath Parts A and B complete** (U4, 2026-12-19). All 36 checked, including 11 across three cases; 14 second questions drafted (`b-gpath-0140` to `b-gpath-0153`), stage 4 not run (prompts in `docs/boards/verify/gpath-second-r1/`).
+Next free ID is `b-gpath-0154`. Keep the [source limits](verify/gpath-notes/review.md) for Sam's sample.
 Keep assay questions in their monitoring contexts. Avoid drug changes, clearance thresholds and
 diagnoses from isolated oral signs. Separate grade from spread and use TNM components without assigning a stage group.
 For coagulation, distinguish factor II (prothrombin) from IIa (thrombin). One excerpt in GHE-4
 conflates them. The record's claim distinguishes them and the questions avoid the source's wording.
 
 **Micro Parts A and B complete** (U3, 2026-12-18). All 60 checked, including 18 across five cases.
-The next available ID is `b-micro-0165`. Keep the [source limits](verify/micro-notes/review.md) in mind for
+Second questions drafted (2026-12-26): 24 new standalones (`b-micro-0165` to `b-micro-0188`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/micro-second-r1/`). The next available ID is `b-micro-0189`. Keep the [source limits](verify/micro-notes/review.md) in mind for
 Sam's ten-question spot check. The build now measures the combined gzip size of the content files (1.5 MB limit).
 
 **Physio Parts A and B complete** (U2, 2026-12-18). All 36 checked, 11 across three cases.
-The third case uses 0137 in place of retired 0111. Next free ID is `b-physio-0138`.
+The third case uses 0137 in place of retired 0111. Second questions drafted (2026-12-26): 14 new standalones (`b-physio-0138` to `b-physio-0151`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/physio-second-r1/`). Next free ID is `b-physio-0152`.
 - Recheck 12 shared records online. Both sessions found all 74 citations unread across 19 endpoints.
   Run `node tools/boards/check-quotes.mjs --fact PK-3,PK-4,PK-6,EMB-10,PDL-5,PDL-6,PDL-7,PDL-8,PDL-9,CAR-1,CAR-5,CAR-6`.
   PK-6 and EMB-10 are high risk. Only 0132 cites a high-risk record (EMB-10). See
@@ -151,7 +152,7 @@ negatives, nothing short ([history](HISTORY.md); `verify/anat-r1` to `anat-r7`).
   tooth-by-tooth canine-to-canine palatal boundary (`CNV-4`), and morphodifferentiation stage anomalies (`TDV-11`).
 
 **Oms Parts A and B complete** (U13, 2026-12-22). All 48 checked, 24 in seven cases, levels 4/32/12, six negatives. 0149 to 0151
-replace the retired 0123, 0133 and 0137 ([history](HISTORY.md); `verify/oms-r1` to `oms-r5`). Next free ID is `b-oms-0152`.
+replace the retired 0123, 0133 and 0137 ([history](HISTORY.md); `verify/oms-r1` to `oms-r5`). Second questions drafted (2026-12-27): 32 new standalones (`b-oms-0152` to `b-oms-0183`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/oms-second-r1/`). Next free ID is `b-oms-0184`.
 - **For Sam's spot check:** 0149 (its stem names the ADA, whose guidance covers prompt biopsy; incisional over excisional rests on
   BX-5's two reviews) and 0122 (readers' low note: some brushes reach deeper epithelium than "only surface cells" says; the
   key, lost tissue architecture, holds).
@@ -170,7 +171,7 @@ replace the retired 0123, 0133 and 0137 ([history](HISTORY.md); `verify/oms-r1` 
 - Sam's spot check is due: `node tools/boards/item-sheet.js oms --sample 10`.
 
 **Peds is complete at 60** (2026-12-15). Six cases of four, 36 standalones and eight negatives.
-The next free ID is `b-peds-0161`. See `verify/peds-r1` through `peds-r3` for the checks.
+Second questions drafted (2026-12-26): 30 new standalones (`b-peds-0161` to `b-peds-0190`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/peds-second-r1/`). The next free ID is `b-peds-0191`. See `verify/peds-r1` through `peds-r3` for the checks.
 - Recheck all 92 records with `node tools/boards/check-quotes.mjs` on a network that reaches the 45 sources.
   All 347 citations were still unread in Part B. Review the AAPD mepivacaine table (LA-5, 0155–0157),
   the 2018 ADA arrest priorities and AAPD guidance. Read full EN-84 and LA-75 passages before using their exceptions.
@@ -179,7 +180,7 @@ The next free ID is `b-peds-0161`. See `verify/peds-r1` through `peds-r3` for th
 - Sam's spot check is still due. Use `node tools/boards/item-sheet.js peds --sample 10`.
 
 **Pros is complete at 84** (2026-12-18). Nine cases cover 42 decisions. The new items are 0185–0188.
-The next free ID is `b-pros-0189`. See `verify/pros-r4` through `pros-r8`.
+Second questions drafted (2026-12-26): 30 new standalones (`b-pros-0189` to `b-pros-0218`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pros-second-r1/`). The next free ID is `b-pros-0219`. See `verify/pros-r4` through `pros-r8`.
 - At the source review, keep 0141 about attachment design. IMP-27 does not give individual insert ratings.
   Keep 0188 away from the disputed boundary of 0.40. For 0127, distinguish the patient’s hypertension
   from drug interactions specific to nonselective beta blockers. Review 0129’s cognitive level with Sam.
@@ -193,11 +194,11 @@ The next free ID is `b-pros-0189`. See `verify/pros-r4` through `pros-r8`.
   2 mm only as the traditional standard, and the fact gaps in the blueprint's plan notes. Sources a cloud session couldn't
   read: Felton 2011 (ACP denture care), McGill 2002, Albrektsson 1986, Tarnow 1992 (cited through later papers).
 
-**Ortho is complete at 48** (2026-12-15). The first case uses 0149 in place of retired 0102. The next free ID is `b-ortho-0150`.
+**Ortho is complete at 48** (2026-12-15). The first case uses 0149 in place of retired 0102. Second questions drafted (2026-12-26): 30 new standalones (`b-ortho-0150` to `b-ortho-0179`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/ortho-second-r1/`). The next free ID is `b-ortho-0180`.
 For the yearly source review, check the adult DC/TMD criteria (2014) and NHS trigeminal neuralgia page (reviewed 2023).
 
 **Endodontics Part B complete** (2026-12-22). All 72 checked, 36 across eight cases.
-Next ID is `b-endo-0178`. Case 0007 again includes 0129 with two new decisions. For Sam's
+Second questions drafted (2026-12-26): 23 new standalones (`b-endo-0178` to `b-endo-0200`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/endo-second-r1/`). Next ID is `b-endo-0201`. Case 0007 again includes 0129 with two new decisions. For Sam's
 spot check, look at 0173 (EN-28 supports localization only), 0174 (EN-49 is a case report)
 and 0176 (hemostasis, no fixed cutoff). Review the bite-test wording in 0173, the distinction
 between seal and coverage in 0136 and the material tag on 0177. Keep EN-37 and EN-89 out
@@ -205,14 +206,14 @@ of keys. Use EN-2, EN-28, EN-70, EN-86 to EN-88 and EN-93 within their condition
 a proposal. Name ADA for AB-3 and AB-5 and Ng for EN-109.
 
 **Anesthesia Part B complete** (2026-12-22). All 36 checked, 13 across three cases.
-Next ID is `b-anes-0139`. For Sam's spot check, review the low-dose tricyclic caveat in
+Second questions drafted (2026-12-26): 32 new standalones (`b-anes-0139` to `b-anes-0170`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/anes-second-r1/`). Next ID is `b-anes-0171`. For Sam's spot check, review the low-dose tricyclic caveat in
 0111, the two palatal distractors in 0112 and the 220 mg starting calculation in 0136.
 Do not use 220 mg as the adjusted maximum. Keep LA-37, LA-40 and VC-4 within their partial
 records. At source review recheck LA-29 through LA-31 and LA-40 online and use pypdf for
 the AAPD tables. Do not rank levonordefrin or key the 0.05 mg proposal in VC-5.
 
-**Perio Part B complete** (2026-12-21). All 84 checked, 42 in 12 cases. Next ID is
-`b-perio-0187`. Keep case 0010 in perio. For single-file checks use
+**Perio Part B complete** (2026-12-21). All 84 checked, 42 in 12 cases. Second questions drafted (2026-12-26): 13 new standalones (`b-perio-0187` to `b-perio-0199`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/perio-second-r1/`). Next ID is
+`b-perio-0200`. Keep case 0010 in perio. For single-file checks use
 `--items docs/boards/verify/perio-growth.cjs` to include its two medcx questions.
 For Sam’s spot check, review 0102 on grade modifiers, 0167 on the EFP surgical endpoint
 and 0168 on estimated attachment loss. Keep MG-3 and MG-4 out of answer keys.
@@ -222,10 +223,10 @@ placement in the explanation for 0179. See the [review history](HISTORY.md).
 
 **Medcx Part B complete** (2026-12-20). All 84 checked, 42 in cases including the two shared with
 `c-perio-0010`. Keep the shared case in perio. For single-file review of medcx’s own cases use
-`--items docs/boards/verify/medcx-growth.cjs`. Retired 0113, 0115 and 0118. See the
+`--items docs/boards/verify/medcx-growth.cjs`. Retired 0113, 0115 and 0118. Second questions drafted (2026-12-27): 39 new standalones (`b-medcx-0191` to `b-medcx-0229`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/medcx-second-r1/`). Next free ID is `b-medcx-0230`. See the
 [review history](HISTORY.md) and use `node tools/boards/item-sheet.js medcx --sample 10` for Sam’s spot check.
 
-**Infect is complete at 36** (#641, 2026-12-11: every blueprint item checked, nothing dropped). If it grows, the
+**Infect is complete at 36** (#641, 2026-12-11: every blueprint item checked, nothing dropped). Second questions drafted (2026-12-26): 20 new standalones (`b-infect-0137` to `b-infect-0156`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/infect-second-r1/`). Next free ID is `b-infect-0157`. If it grows, the
 blueprint's `plan.notes` still hold its limits; five items lean on a fact beyond their blueprint row (the count check's
 EXTRA-REF lines: 0104 SM-2, 0117 OS-1, 0125 IM-3, 0130 IM-2 and OS-4, 0132 IM-1): add them to the rows or leave them. The
 readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
@@ -252,7 +253,7 @@ At yearly review, recheck the HIPAA access deadlines in HPA-12 and the status of
 Keep the disability law written out and state-specific limits out of keys.
 
 **Oper is complete at 84** (2026-12-16). The five replacements use 0185–0189. Cases 0001 and 0007
-have five and four questions respectively. Next free ID is `b-oper-0190`.
+have five and four questions respectively. Second questions drafted (2026-12-27): 38 new standalones (`b-oper-0190` to `b-oper-0227`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/oper-second-r1/`). Next free ID is `b-oper-0228`.
 - When updating sources, add excerpts for glutaraldehyde contact allergy in LX-1 (0188) and the adolescent
   recall table in CAR-12 (0129). Both claims are in the records but the saved excerpts are incomplete.
 - **For Sam's spot check:** b-oper-0150 (the fluoride dose tiers rest on one 2017 review, NRT-15; a checker asked for a
@@ -265,8 +266,8 @@ have five and four questions respectively. Next free ID is `b-oper-0190`.
   `conditions`, and the fact gaps (amalgam preparation rules, cusp capping, matrices, polishing, hypersensitivity, shade
   terms, the eta phase, shrinkage figures, adhesive generations, peroxide strengths, alloy types, impression materials).
 
-**Pharm Part B complete** (2026-12-21). All 84 checked, 38 in ten cases. Next ID is
-`b-pharm-0181`. RX-5 now has both missing quotes. DI-4 covers repeated acetaminophen
+**Pharm Part B complete** (2026-12-21). All 84 checked, 38 in ten cases. Second questions drafted (2026-12-26): 7 new standalones (`b-pharm-0181` to `b-pharm-0187`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pharm-second-r1/`). Next ID is
+`b-pharm-0188`. RX-5 now has both missing quotes. DI-4 covers repeated acetaminophen
 doses with warfarin. For Sam’s spot check, compare the adult cephalexin dose in 0158
 with the AHA table (IE-5) and review 0163 on naloxone with concurrent lorazepam.
 The [history](HISTORY.md) links all rounds.
