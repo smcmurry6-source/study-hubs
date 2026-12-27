@@ -3,6 +3,8 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-26 · Endo second questions drafted (b-endo-0178 to b-endo-0200).** Drafted 23 standalone second questions covering every singleton concept in `endo` (0 skipped), with `checked: null`: 2 at `cog` 1, 10 at `cog` 2, 11 at `cog` 3; 3 negatives (2 `except`, 1 `not`; 13.0%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/endo-second-r1/`. Next free ID is `b-endo-0201`.
+
 **2026-12-26 · Rad second questions drafted (b-rad-0167 to b-rad-0189).** Drafted 23 text-only standalone second questions (no images) covering every singleton concept in `rad` (0 skipped), with `checked: null`: 2 at `cog` 1, 11 at `cog` 2, 10 at `cog` 3; 4 negatives (3 `except`, 1 `not`; 17.4%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/rad-second-r1/`. Next free ID is `b-rad-0190`.
 
 **2026-12-26 · Micro second questions drafted (b-micro-0165 to b-micro-0188).** Drafted 24 standalone second questions covering every singleton concept in `micro` (0 skipped), with `checked: null`: 0 at `cog` 1, 14 at `cog` 2, 10 at `cog` 3; 3 negatives (2 `except`, 1 `not`; 12.5%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/micro-second-r1/`. Next free ID is `b-micro-0189`.
