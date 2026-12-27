@@ -3,6 +3,8 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-26 · Peds second questions drafted (b-peds-0161 to b-peds-0190).** Drafted 30 standalone second questions covering every singleton concept in `peds` (0 skipped), with `checked: null`: 0 at `cog` 1, 16 at `cog` 2, 14 at `cog` 3; 5 negatives (2 `except`, 2 `not`, 1 `least`; 16.7%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/peds-second-r1/`. Next free ID is `b-peds-0191`.
+
 **2026-12-26 · DP-19b, Crown Harbor.** Redrew the 26 pieces against Railroad and Safari after Sam saw the first sheets.
 Collections shows three groups and the server's progress. A paid night or case offers to equip new pieces. Study awards
 use the gold card. Boards has 15 extra trophies and the main case has two. On a throwaway database, `xp.js` exercised
