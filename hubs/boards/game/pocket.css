@@ -433,7 +433,7 @@ box-shadow:calc(var(--px)*-1) 0 0 var(--c),var(--px) 0 0 var(--c),0 calc(var(--p
 .dp-game:is([data-phase=chart],[data-phase=rounds]) #dp-panel:has(.dp-side){width:min(1180px,68vw)}
 .dp-game .dp-chart .dp-side{flex-basis:38%}
 .dp-game .dp-chart :is(.dp-body,.dp-side){scrollbar-gutter:stable;scrollbar-width:auto;scrollbar-color:var(--wood) var(--paper2)}
-.dp-game #dp-scrollMore:not([hidden]){display:block;flex:none;padding:6px;background:var(--paper2);border-top:2px solid var(--line);color:var(--plum);font:800 14px/1.2 var(--read)}
+.dp-game #dp-scrollMore:not([hidden]){display:block;flex:none;min-height:44px;padding:6px;background:var(--paper2);border-top:2px solid var(--line);color:var(--plum);font:800 14px/1.2 var(--read)}
 .dp-game #dp-scrollMore:hover{background:var(--amber)}
 .dp-game .dp-tag.dp-car{display:grid;grid-template-columns:auto auto;gap:1px 6px;align-items:center;padding:4px 7px;min-width:74px}
 .dp-game .dp-car .dp-tagbar{grid-column:1/-1;margin:0}
