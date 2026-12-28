@@ -4,7 +4,7 @@
 // day at the same sizes, from the sofa to the goodbye, with nothing said or recorded until the last question; the screen it opens on,
 // the practice, looked around by hand and by key, in every season; its rooms: a plot tapped and built, one made better, a book read for the night, and a charm kept;
 // what patients left, moved by hand and by key and still there after a reload; the catalog, with a sofa bought, a rug under it, a wallpaper and a floor; somebody hired, and everyone who works there by day and by night; the newspaper, what answers a tap on the way down, the wrapper and the postcard; the longest
-// question in the bank and one half as long again, both timed blocks, opening it ten times, a browser with no WebGL, and the sound: asked about once,
+// question in the bank and one half as long again, both timed blocks, opening it ten times, a browser with no WebGL, and the sound: on by default,
 // nothing downloaded without it, the right song in the right place, and files that never come. The music's own night is in game-music.js.
 //   node tools/ci/game-play.js [--shots <dir>] [--only entrance|opening|ending|finale|after|walk|home|place|decor|people|packing|story|region|board|classmates|rooms|stops|visits|longest|quick|noWebGL|sound] [--size 1366|844|390|320] [--region echo, with region or ending] [--half 1|2, every other one of them: CI plays the two at once]
 'use strict';
@@ -51,13 +51,13 @@ async function open(browser, { width, height, still, dark, before, sounds }) {
     };
   }, NOTICE.practice.filter(o => o.room).map(({ room, at: [x,y,z] }) => [ROOM[room].x+x,y,ROOM[room].z+z]));
   if (before) await p.addInitScript(before);
-  await p.addInitScript(() => { let went = 0; if (!window.keepTitle) setInterval(() => { const b = document.querySelector('#dp-continue') || went && document.querySelector('#dp-hush'); if (b) { went = 1; b.click(); } }, 60); });      // past the title and its one question, which have their own test (opening)
+  await p.addInitScript(() => { if (!window.keepTitle) setInterval(() => { const b = document.querySelector('#dp-continue'); if (b) { b.click(); } }, 60); });      // past the title, which have their own test (opening)
   await p.clock.setFixedTime(new Date(2026, 11, 23, 18, 15));
   return { ctx, p, errors, events };
 }
 /* a new practice, the quick way: no film, no first day, and home before the first night. Then its sheet */
 async function anew(p, loud = false) {
-  await p.waitForSelector('#dp-new'); await p.click('#dp-new'); await p.click(loud ? '#dp-loud' : '#dp-hush'); await p.click('#dp-skip'); await p.click('#dp-know', { timeout: 30000 }); await p.click('#dp-around'); await phase(p, 'home'); await p.click('#dp-tonight'); await phase(p, 'title');
+  await p.waitForSelector('#dp-new'); if (!loud && await p.getAttribute('#dp-mute', 'aria-pressed') === 'true') await p.click('#dp-mute'); await p.click('#dp-new'); await p.click('#dp-skip'); await p.click('#dp-know', { timeout: 30000 }); await p.click('#dp-around'); await phase(p, 'home'); await p.click('#dp-tonight'); await phase(p, 'title');
 }
 const phase = (p, ...want) => p.waitForFunction(w => window.game && w.includes(window.game.phase), want);
 
@@ -454,8 +454,15 @@ async function opening(browser, { width, height, still, dark }) {
   const back = async (first = '#dp-continue') => { await p.reload(); await p.waitForSelector(first); await fast(); }, resume = async want => { const was = await far(), m = await get(() => window.game.save.money); await back(); await tap('#dp-continue', true); await p.waitForSelector(want); assert.deepEqual([await far(), await get(() => window.game.save.money)], [was, m], `carries on at ${want}`); };
   try {
     // somebody new: New game, and nothing else to choose
-    await p.goto(GAME); await p.waitForSelector('#dp-new'); await look('title'); assert.equal(await p.locator('.dp-first button').count(), 1); assert.equal(await p.locator('.dp-name').innerText(), 'Crown Harbor'); await fast();
-    await tap('#dp-new', true); await p.waitForSelector('#dp-hush'); await look('sound'); await tap('#dp-hush');
+    await p.goto(GAME); await p.waitForSelector('#dp-new'); await p.waitForSelector('#dp-tour[data-region]'); await look('title');
+    assert.equal(await p.locator('#dp-stops i').count(), 8);
+    assert.equal(await p.getAttribute('#dp-pauseTour', 'aria-label'), still ? 'Play arena tour' : 'Pause arena tour');
+    if (width === 320) {
+      await p.click('#dp-prevArena'); await p.waitForSelector('#dp-tour[data-region=fair]');
+      await p.click('#dp-nextArena'); await p.waitForSelector('#dp-tour[data-region=gumwood]');
+    }
+    assert.equal(await p.locator('.dp-first button').count(), 1); assert.equal(await p.locator('.dp-name').innerText(), 'Crown Harbor'); await fast();
+    assert.equal(await p.getAttribute('#dp-mute', 'aria-pressed'), 'true'); await tap('#dp-new', true);
     // the film: every line fits, is read out, and a scene is where it's picked up again
     await p.waitForSelector('#dp-line', { state: 'attached' }); const beats = OPENING.length, slow = () => get(() => window.game.world.setSpeed(.3)); let words = 0, closed = false; await slow();      // slowly, so a beat is still there while it's looked at
     for (let i = 0; i < beats; i++) {
@@ -482,7 +489,7 @@ async function opening(browser, { width, height, still, dark }) {
     await p.waitForSelector('#dp-lamp'); await look('headlamp'); assert.equal(await far(), 35); await resume('#dp-lamp img[src]'); await look('headlamp-again'); await tap('#dp-lamp', true); await phase(p, 'question'); assert.deepEqual(await get(() => [window.game.night.lessons !== undefined, window.game.night.path === undefined || !window.game.night.path]).then(l => l.length), 2); await look('first-night'); assert.equal(await get(() => window.game.save.money), money);
     // an older practice: home, never through any of it. Then it can be watched again
     const save = { v: 4, born: { t: 0 }, purse: { d: { n: 1, earned: 900, fights: 6, wins: 3 } }, bought: { 'steri:1': 200 }, best: { level: 4, 'story:gumwood': 1, 'told:gumwood:1:after': 1, ...Object.fromEntries(Object.keys(LESSONS).map(k => ['seen:' + k, 1])) }, last: {}, clinic: { rooms: {} } };
-    await get(s => { window.game.close(); localStorage['boards-pocket-v1'] = s; }, JSON.stringify(save)); await p.evaluate(url => { location.href = url; location.reload(); }, GAME).catch(() => {}); await p.waitForSelector('#dp-continue'); await look('returning'); assert.equal(await p.locator('.dp-first button').count(), 3); await tap('#dp-continue', true); await tap('#dp-hush'); await phase(p, 'home'); await p.waitForTimeout(300); assert.equal(await get(() => window.game.phase), 'home'); assert.equal(await far(), 36);
+    await get(s => { window.game.close(); localStorage['boards-pocket-v1'] = s; }, JSON.stringify(save)); await p.evaluate(url => { location.href = url; location.reload(); }, GAME).catch(() => {}); await p.waitForSelector('#dp-continue'); await look('returning'); assert.equal(await p.locator('.dp-first button').count(), 3); await tap('#dp-continue', true); await phase(p, 'home'); await p.waitForTimeout(300); assert.equal(await get(() => window.game.phase), 'home'); assert.equal(await far(), 36);
     await p.click('#dp-goals'); await phase(p, 'board'); const again = p.locator('#dp-again'); await p.click('#dp-side2'); await p.click('[data-leaf="stories"]'); await again.scrollIntoViewIfNeeded(); await look('almanac'); await slow(); await again.click(); await p.waitForSelector('#dp-line', { state: 'attached' }); assert.equal(await beat(), 0); await fast(); await p.click('#dp-skip'); await phase(p, 'home'); assert.equal(await get(() => window.game.save.money), 700, 'nothing changes for having watched it');
     // a new practice asks first, and takes the place of the old one everywhere; answers are the hub's and stay
     await p.reload(); await p.waitForSelector('#dp-new'); const seen = await get(() => JSON.stringify(JSON.parse(localStorage['boards-state-v1']).seen)); await tap('#dp-new'); await p.waitForSelector('#dp-fresh'); await look('start-again'); await tap('#dp-keep', true); await p.waitForSelector('#dp-continue'); await tap('#dp-new'); await tap('#dp-fresh'); await p.waitForSelector('#dp-line', { state: 'attached' }); assert.deepEqual(await get(() => { const s = window.game.save; return [s.money, s.fights, s.rooms.length, s.far('story:gumwood')]; }), [0, 0, 0, 0]); assert.ok(await get(() => JSON.parse(localStorage['boards-pocket-v1']).born.t > 0), 'newer than the old one'); assert.equal(await get(() => JSON.stringify(JSON.parse(localStorage['boards-state-v1']).seen)), seen);
@@ -672,7 +679,7 @@ async function packing(browser, { width, height, still, dark }) {
     assert.deepEqual([await on('[data-kit="student"]'), await on('[data-pal="gingi"]'), await on('[data-pal="trep"]')], ['true', 'true', 'false'], 'the friend made most often is the one who comes, until another is chosen'); assert.match(await p.innerText('#dp-deep'), /usual depth/i);
     // the student hasn't cleared a Depth, so only the first is open; the hygienist has, and may go one deeper
     await tap('#dp-deeper'); assert.match(await p.innerText('#dp-deep'), /Depth 1\b[^]*Clear it with this kit to open Depth 2/i); assert.ok(await p.isDisabled('#dp-deeper')); await tap('[data-kit="hygienist"]'); await tap('#dp-deeper'); assert.match(await p.innerText('#dp-deep'), /Depth 2\b/i); assert.equal(await p.locator('#dp-deepAll li').count(), 2); await tap('[data-pal="trep"]'); await tap('[data-pal="trep"]'); assert.deepEqual([await on('[data-pal="trep"]'), await on('[data-pal="gingi"]')], ['false', 'false'], 'tapped again, nobody comes'); await tap('[data-pal="trep"]'); await look('chosen');
-    await tap(await p.locator('#dp-hush').count() ? '#dp-hush' : '#dp-down'); await phase(p, 'path', 'pick'); const night = () => get(() => { const { kit, depth, helper } = window.game.night; return { kit, depth, helper }; }), want = { kit: 'hygienist', depth: 2, helper: { id: 'trep', nights: 0 } }; assert.deepEqual(await night(), want); assert.match(await p.innerText('.dp-sky'), /Depth 2/i); await look('map'); await p.click('#dp-bagBtn'); assert.match(await p.innerText('#dp-bagIn'), /Along with you[^]*Trep[^]*Depth 2/i); await look('bag'); await p.click('#dp-bagClose');
+    await tap('#dp-down'); await phase(p, 'path', 'pick'); const night = () => get(() => { const { kit, depth, helper } = window.game.night; return { kit, depth, helper }; }), want = { kit: 'hygienist', depth: 2, helper: { id: 'trep', nights: 0 } }; assert.deepEqual(await night(), want); assert.match(await p.innerText('.dp-sky'), /Depth 2/i); await look('map'); await p.click('#dp-bagBtn'); assert.match(await p.innerText('#dp-bagIn'), /Along with you[^]*Trep[^]*Depth 2/i); await look('bag'); await p.click('#dp-bagClose');
     await p.reload(); await phase(p, 'title'); await tap('#dp-carry'); await phase(p, 'path'); assert.deepEqual(await night(), want, 'the same after a reload');
     // by the fire, with somebody to sit with
     let camp = null; for (let seed = 1; !camp && seed < 400; seed++) player.night({ seed, region: 'gumwood', helper: { id: 'gingi', nights: 9 }, kit: 'hygienist', depth: 2 }, { p: .9 }, { step(n) { if (!camp && n.stage === 'camp') camp = JSON.parse(JSON.stringify(n)); return n; } });
@@ -928,8 +935,7 @@ async function noWebGL(browser) {
     await p.goto(GAME); await p.waitForSelector('#dp-new');
     assert.ok(await p.isChecked('#dp-simple'));
     assert.ok(await p.locator('#dp-view').evaluate(c => !!c.getContext('2d')));
-    await p.keyboard.press('Enter'); await p.waitForSelector('#dp-loud');
-    await p.keyboard.press('Tab'); await p.keyboard.press('Enter');
+    await p.keyboard.press('Enter');
     await p.waitForFunction(() => document.activeElement.id === 'dp-on');
     await p.keyboard.press('Shift+Tab');
     assert.equal(await p.evaluate(() => document.activeElement.id), 'dp-skip');
@@ -954,11 +960,11 @@ async function sound(browser) {
   {
     const { ctx, p } = await open(browser, { ...size, sounds, before: () => { window.DP_SOUND = '/sounds/'; } });
     try {
-      // Delay the script past consent. A fresh gesture must start the player in the film.
+      // Delay the script past the first tap. A fresh gesture must start the player in the film.
       let release;
       const gate = new Promise(resolve => { release = resolve; });
       await p.route('**/game/sound.js*', async route => { await gate; await route.fulfill({ path: path.join(root, 'hubs/boards/game/sound.js') }); }, { times: 1 });
-      await p.goto(GAME); await p.click('#dp-new'); await p.click('#dp-loud');
+      await p.goto(GAME); await p.click('#dp-new');
       release();
       await p.waitForFunction(() => window.BoardsPocketSound && window.game.sound.doing === 'waiting');
       assert.equal(await p.evaluate(() => window.game.sound.state.ctx), null);
@@ -970,10 +976,10 @@ async function sound(browser) {
   const { ctx, p, errors, events } = await open(browser, { ...size, sounds, before: () => { window.DP_SOUND = '/sounds/'; } }), { answer } = hands(p, events, async () => {});
   const now = () => p.evaluate(() => { const { node, ac, ...s } = window.game.sound.state; return s; }), until = (what, f, ...a) => p.waitForFunction(f, a, { timeout: 15000 }).catch(async () => { throw new Error(`${what}: ${JSON.stringify(await now())}`); }), start = async () => { await phase(p, 'title'); await p.evaluate(() => window.game.world.setSpeed(8)); await p.waitForTimeout(400); };
   try {
-    // quietly: nothing is downloaded, and it isn't asked twice
-    await p.goto(GAME); await p.waitForSelector('#dp-new'); await p.click('#dp-new'); await p.waitForSelector('#dp-hush'); await settled(p); assert.deepEqual(await wrong(p), []); if (shots) await p.screenshot({ path: path.join(shots, 'sound-title.png') });
-    await p.click('#dp-hush'); await p.click('#dp-skip'); await p.click('#dp-know', { timeout: 30000 }); assert.equal(await p.locator('#dp-hush').count(), 0); await p.click('#dp-lamp'); await phase(p, 'question'); assert.deepEqual(asked, [], 'nothing is downloaded with sound off'); assert.equal(await p.getAttribute('#dp-mute', 'aria-pressed'), 'false');
-    await p.reload(); await phase(p, 'title'); assert.equal(await p.locator('#dp-hush').count(), 0, 'asked once'); await start(); await p.click('#dp-carry'); await phase(p, 'question'); assert.equal((await now()).ctx, null);
+    // Muting before starting persists across reloads.
+    await p.goto(GAME); await p.waitForSelector('#dp-new'); assert.equal(await p.getAttribute('#dp-mute', 'aria-pressed'), 'true'); await p.click('#dp-mute'); await p.click('#dp-new'); await p.waitForSelector('#dp-skip'); await settled(p); assert.deepEqual(await wrong(p), []); if (shots) await p.screenshot({ path: path.join(shots, 'sound-title.png') });
+    await p.click('#dp-skip'); await p.click('#dp-know', { timeout: 30000 }); assert.equal(await p.locator('#dp-hush').count(), 0); await p.click('#dp-lamp'); await phase(p, 'question'); assert.deepEqual(asked, [], 'nothing is downloaded with sound off'); assert.equal(await p.getAttribute('#dp-mute', 'aria-pressed'), 'false');
+    await p.reload(); await phase(p, 'title'); assert.equal(await p.getAttribute('#dp-mute', 'aria-pressed'), 'false', 'mute survives reload'); await start(); await p.click('#dp-carry'); await phase(p, 'question'); assert.equal((await now()).ctx, null);
     // the speaker turns it on where you are: the region's song, with its tune out of the way of the question
     await p.click('#dp-mute'); await until('it plays', () => { const s = window.game.sound.state; return s.ctx === 'running' && s.song === 'gumwood' && s.now && s.now.on.includes('fight') && s.air === 'gumwood' && s.packs.length === 2; }); assert.equal((await now()).asking, true); assert.equal(asked[0], 'fx', 'what a tap needs comes first'); assert.ok(!asked.some(f => /spark|theme|boss|rain|wind|birds|crickets/.test(f)), 'only what is playing');
     await answer(true, true, true); const s = await now(); assert.deepEqual([s.asking, s.streak, s.heat], [true, 1, 1], 'it waits while he reads why, too'); assert.ok(s.voices.length <= 12);
@@ -1009,7 +1015,7 @@ async function sound(browser) {
     // and the Night Fair
     await p.addInitScript(() => { const told = r => Object.fromEntries([1, 2, 3].flatMap(k => ['before', 'after'].map(w => [`told:${r}:${k}:${w}`, 1]))), s = JSON.parse(localStorage.getItem('boards-pocket-v1')); s.best = { ...s.best, level: 27, 'story:redline': 3, 'wrap:redline': 1, ...told('redline'), 'told:fair:1:before': 1 }; s.last = { sound: { at: Date.now(), v: true } }; localStorage.setItem('boards-pocket-v1', JSON.stringify(s)); }); asked.length = 0; await p.reload(); await phase(p, 'home'); await p.click('#dp-tonight'); await p.click('#dp-at-fair'); await p.click('#dp-down'); await phase(p, 'path');
     await heard('the Night Fair', () => { const s = window.game.sound.state; return /^fair2?$/.test(s.song) && s.now && s.air === 'fair' && s.packs.includes('fx-fair'); }); assert.ok(!asked.some(f => /^gumwood|^enamel|^canals|^bridgeworks|^papilla|^echo|^redline|air-gumwood|air-enamel|air-canals|air-bridgeworks|air-papilla|air-echo|air-redline|air-fair3/.test(f)), `${asked}`);
-    assert.deepEqual(errors, []); await p.evaluate(() => window.game.close()); assert.equal((await now()).ctx, null); console.log('sound: asked once, silent until then, and the right song in the right place');
+    assert.deepEqual(errors, []); await p.evaluate(() => window.game.close()); assert.equal((await now()).ctx, null); console.log('sound: sound on by default, silent until then, and the right song in the right place');
   } finally { await ctx.close(); }
 }
 

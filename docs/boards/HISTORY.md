@@ -5,7 +5,7 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-28 · Crown Harbor title screen
 
-The opening menu frames the live practice with two swinging lamps and a jeweled crown. Reduced motion keeps both still. The gold button starts or resumes the game. The save format, link and opening sequence are unchanged. Check the [title captures](verify/dp-21/README.md) during phone week.
+The live camera tours the eight arenas behind the title. Pause and arrow controls work independently of the save. New game and Continue go straight into play with sound enabled by default. The speaker remembers a mute. Check the [title captures](verify/dp-21/README.md) during phone week.
 
 ### 2026-12-28 · Deep Pocket follow-up
 

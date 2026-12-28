@@ -8,10 +8,10 @@
    g is what main.js has: { engine, page, save, sync, sound, world, phase(), to(phase), day, things, more() (fetches more.js), plan(), begin(plan, kit), stand(), home(), go() (into the game: whatever comes first), hear(on), inside(is he?),
      hour(at): another time of day, or nothing for the real one, outside: what's heard from in there, context() }. fetched(region): its script and its pictures. staged(reel, region): the end of a region's story (world/ending.js), in the same frame, with the same band. at(phase) is asked before every change of phase: true, and the opening takes it from there. key(k): the same for a key */
 'use strict';
-const { esc } = require('./kit.js'), HELP = require('../data/help.js'), { film: FILM, BEATS, SHEET } = require('../world/film.js'), queue = require('../learn/queue.js'), cases = require('../learn/cases.js'), { STEPS, FIX, SAY, ASKS } = require('../data/firstday.js'), { ROOM } = require('../world/plan.js'), ROOMS = require('../data/rooms.js'), { REGULARS } = require('../data/town.js'), { unitsOf } = require('../data/regions.js');
+const { esc } = require('./kit.js'), HELP = require('../data/help.js'), { film: FILM, BEATS, SHEET } = require('../world/film.js'), queue = require('../learn/queue.js'), cases = require('../learn/cases.js'), { STEPS, FIX, SAY, ASKS } = require('../data/firstday.js'), { ROOM } = require('../world/plan.js'), ROOMS = require('../data/rooms.js'), { REGULARS } = require('../data/town.js'), { unitsOf, REGIONS } = require('../data/regions.js');
 const SCENES = [...new Set(BEATS.map(b => b.s))], EVENING = { winter: 16.4, spring: 18.7, summer: 19.3, fall: 17.6 };
 const EDGE = c => `3px 0 0 ${c},-3px 0 0 ${c},0 -3px 0 ${c},3px 3px 0 ${c},-3px 3px 0 ${c},3px 6px 0 ${c},-3px 6px 0 ${c},0 9px 0 ${c},3px 9px 0 ${c},-3px 9px 0 ${c}`;
-/* The crest and signal lamps are part of the menu frame, above the live street. */
+/* The crest stays fixed while the camera moves through the arenas. */
 const crest = `<svg class="dp-crest" aria-hidden="true" viewBox="0 0 84 20" shape-rendering="crispEdges">
   <path fill="#ffcf69" d="M4 12h22v1H4zm8 3h15v1H12zm46-3h22v1H58zm-1 3h15v1H57zM1 11h2v3H1zm80 0h2v3h-2z"/>
   <path fill="#ffdc72" stroke="#301837" stroke-width="2" d="M29 5h4v2h3v2h2V6h2V2h4v4h2v3h2V7h3V5h4v5h-2v5h-1v4H32v-4h-1v-5h-2z"/>
@@ -21,57 +21,72 @@ const crest = `<svg class="dp-crest" aria-hidden="true" viewBox="0 0 84 20" shap
   <path fill="#35d6c2" d="M41 11h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/>
   <path fill="white" d="M40 12h2v2h-2zM22 4h1v5h-1zm-2 2h5v1h-5zm41-2h1v5h-1zm-2 2h5v1h-5z"/>
 </svg>`;
-const lamp = `<svg aria-hidden="true" viewBox="0 0 16 22" shape-rendering="crispEdges">
-  <path fill="#251737" d="M6 0h4v3h2v2h2v2h2v3h-2v8h-2v2H9v2H7v-2H4v-2H2v-8H0V7h2V5h2V3h2z"/>
-  <path fill="#aa5050" d="M5 4h6v2h2v2H3V6h2zM4 17h8v2H4z"/>
-  <path fill="#ff9a37" d="M3 10h10v6H3zM6 3h4v1H6z"/>
-  <path fill="#ffda69" d="M4 10h8v5H4zM1 8h14v1H1z"/>
-  <path fill="#fffdd0" d="M6 10h4v5H6zM4 6h3v1H4z"/>
-</svg>`;
-const titleFrame = `<div class="dp-dusk" aria-hidden="true"><i>${lamp}</i><i>${lamp}</i></div>
-<h1 class="dp-name">${crest}<span>Crown</span> <span>Harbor</span></h1><nav class="dp-first" aria-label="Crown Harbor"></nav>`;
+const titleFrame = `<div id="dp-shade"></div><div class="dp-dusk"></div>
+<div class="dp-brand"><h1 class="dp-name">${crest}<span>Crown</span> <span>Harbor</span></h1><nav class="dp-first" aria-label="Crown Harbor"></nav></div>
+<div id="dp-tour" role="group" aria-label="Arena tour">
+<button id="dp-prevArena" aria-label="Previous arena">‹</button>
+<div><span id="dp-arena">Crown Harbor</span><div id="dp-stops" aria-hidden="true">${REGIONS.map(() => '<i></i>').join('')}</div></div>
+<button id="dp-nextArena" aria-label="Next arena">›</button><button id="dp-pauseTour" aria-label="Pause arena tour"></button></div>`;
 const CSS = `
 .dp-game #dp-open{position:absolute;inset:0;z-index:5;pointer-events:none}.dp-game #dp-open>*{pointer-events:auto}
 .dp-game.dp-intro #dp-tools{top:13px!important;right:13px!important;left:auto!important;bottom:auto!important}.dp-game.dp-film1 #dp-helpBtn{display:none}
-.dp-game #dp-open .dp-dusk{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#100d32bb,transparent 36%,transparent 63%,#100d32ed),radial-gradient(ellipse,transparent 53%,#21133694)}
-.dp-game .dp-dusk i{position:absolute;top:0;left:7%;width:clamp(26px,4vw,74px);padding-top:clamp(82px,16vh,190px)}
-.dp-game .dp-dusk i+i{left:auto;right:7%}
-.dp-game .dp-dusk i:before{content:"";position:absolute;top:0;bottom:0;left:46%;width:8%;background:#261634;border-left:2px solid #935452}
-.dp-game .dp-dusk svg{position:relative;display:block;width:100%;filter:drop-shadow(0 0 12px #ff973bcc)}
-.dp-game .dp-name{position:absolute;left:0;right:0;top:2.5vh;margin:0;text-align:center;font:400 min(12.5vw,14vh,170px)/.82 var(--pix);color:#fff8df;pointer-events:none!important;text-shadow:0 3px #f5cebf,0 6px #be8898,${EDGE('#301737')},0 13px #933b53}
-.dp-game .dp-crest{display:block;width:1.94em;margin:0 auto .04em;filter:drop-shadow(0 3px #572744)}
-.dp-game .dp-name span{display:inline-block;filter:drop-shadow(0 5px 0 #241533)}
-.dp-game .dp-name span+span{color:#ffdf77;text-shadow:0 3px #ffac42,0 6px #d76933,${EDGE('#301737')},0 13px #9f3943}
-.dp-game .dp-first{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(410px,100%);padding:0 22px clamp(24px,6vh,68px);display:grid;gap:16px}
-.dp-game .dp-first p{padding:9px 13px 11px;background:#211735f5;color:#fff7e6;text-align:center;font:400 23px/1.12 var(--pix)}
-.dp-game .dp-first button.dp-go,.dp-game .dp-first button.dp-lock{position:relative;font:400 26px/1 var(--pix);color:#fff1cf;background:linear-gradient(#463056,#291d42);border:3px solid #ad7880;box-shadow:0 4px #170f2d,0 -4px #170f2d,4px 0 #170f2d,-4px 0 #170f2d,0 8px #110921,inset 0 3px #ffffff26}
-.dp-game .dp-first button.dp-go{min-height:65px;font-size:36px;letter-spacing:1px;background:linear-gradient(#ffdf77 48%,#ffc456 49%);border-color:#fff5b5 #e69a36 #bf582e #ffdc6a;color:#361939;text-shadow:0 2px #ffef9c;box-shadow:0 4px #853b37,0 -4px #311835,4px 0 #311835,-4px 0 #311835,0 9px #160e2a,inset 0 3px #fff5b5}
-.dp-game .dp-first .dp-go:first-child:before,.dp-game .dp-first .dp-go:first-child:after{content:"";position:absolute;top:50%;left:6%;width:9px;height:9px;background:#127979;box-shadow:0 0 0 2px #643044,2px 2px 0 2px #fff4a4;transform:translateY(-50%) rotate(45deg)}
-.dp-game .dp-first .dp-go:after{right:6%;left:auto}
-.dp-game .dp-first button:focus-visible{outline:3px solid #8affea;outline-offset:8px}
-.dp-game .dp-first button:active{transform:translateY(4px);margin-bottom:0}
-.dp-game .dp-first>div{display:grid;grid-template-columns:2fr 3fr;gap:16px}.dp-game .dp-first>div>:only-child{grid-column:1/-1}
-@media(prefers-reduced-motion:no-preference){
-  .dp-game .dp-dusk i{transform-origin:top;animation:dp-sway 5s ease-in-out infinite alternate}
-  .dp-game .dp-dusk i+i{animation-delay:-3s}
-  .dp-game .dp-crest{animation:dp-floatCrown 3s steps(4) infinite alternate}
-  @keyframes dp-sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
-  @keyframes dp-floatCrown{to{transform:translateY(-5px)}}
+.dp-game #dp-open :is(#dp-shade,.dp-dusk){position:absolute;inset:0;pointer-events:none}
+.dp-game #dp-shade{background:#100b25;transition:opacity .36s}
+.dp-game .dp-dusk{background:linear-gradient(90deg,#110b27e6,#130d2c80 36%,transparent 69%),linear-gradient(#0f092e69,transparent 30%,transparent 72%,#0d0826d9)}
+.dp-game .dp-brand{position:absolute;left:4%;width:41%;top:48%;transform:translateY(-50%);text-align:center}
+.dp-game .dp-name{margin:0 0 .35em;font:400 min(13vw,19vh)/.78 var(--pix);color:#fff7d6;text-shadow:0 4px #f2c5a9,0 7px #b5798d,${EDGE('#241235')},0 14px #8a354c;filter:drop-shadow(0 5px #180e30)}
+.dp-game .dp-crest{display:block;width:2.85em;margin:0 auto .02em}
+.dp-game .dp-name span{display:inline-block}
+.dp-game .dp-name span+span{color:#ffe385;text-shadow:0 4px #ffb443,0 7px #df7032,${EDGE('#241235')},0 14px #94354c}
+.dp-game .dp-first{display:grid;justify-items:center;gap:9px;margin:auto;width:min(340px,95%)}
+.dp-game .dp-first p{padding:9px;background:#170e2afa;color:#fff7e6;font:400 22px/1.06 var(--pix)}
+.dp-game .dp-first button.dp-go,.dp-game .dp-first button.dp-lock{font:400 clamp(25px,4vh,34px)/1 var(--pix);min-height:44px;margin:0;padding:5px 16px 8px;background:none;color:#ffefc7;box-shadow:none;border:none;text-shadow:2px 3px #190e2a,-2px -2px #190e2a}
+.dp-game .dp-first button.dp-go{position:relative;width:100%;font-size:clamp(30px,5vh,46px);color:#321831;background:linear-gradient(#ffed9b 50%,#ffd665 50%);text-shadow:0 2px #fff1b5;border:3px solid;border-color:#fff9c0 #e89b43 #b95835 #ffca67;box-shadow:0 4px #713244,4px 0 #291332,-4px 0 #291332,0 -4px #291332,0 8px #170d2a}
+.dp-game .dp-first .dp-go:first-child:before,.dp-game .dp-first .dp-go:first-child:after{content:"";position:absolute;top:42%;left:7%;width:9px;height:9px;transform:rotate(45deg);background:#0d8f86;box-shadow:0 0 0 2px #59263a}
+.dp-game .dp-first .dp-go:first-child:after{left:auto;right:7%}
+.dp-game .dp-first>div{display:grid;margin-top:6px;background:#150e2bc9;width:100%}
+.dp-game .dp-first .dp-lock:hover{color:#73ffe2}
+.dp-game #dp-tour{position:absolute;right:4%;bottom:6%;display:flex;align-items:center;text-align:center;background:#110c26df;color:#fff3cf;padding:5px;box-shadow:0 3px #a56854,0 -2px #ffe0a6}
+.dp-game #dp-tour button{width:44px;height:48px;background:none;color:#ffe49b;font:400 38px/1 var(--pix)}
+.dp-game #dp-tour button:hover{background:#402c54}
+.dp-game #dp-tour #dp-pauseTour{border-left:2px solid #735068}
+.dp-game #dp-pauseTour:before{content:"";display:block;margin:auto;width:5px;height:15px;border-inline:4px solid;box-sizing:content-box}
+.dp-game #dp-pauseTour.dp-paused:before{width:0;height:0;border:8px solid transparent;border-left:13px solid currentColor;border-right:0}
+.dp-game #dp-arena{font:400 24px/1 var(--pix)}
+.dp-game #dp-stops{display:flex;gap:7px;justify-content:center;margin:6px 0 3px}
+.dp-game #dp-stops i{width:12px;height:4px;background:#756080}
+.dp-game #dp-stops .dp-here{background:#ffda73;box-shadow:0 0 7px #ffb745}
+@media(max-aspect-ratio:1/1){
+ .dp-game .dp-dusk{background:linear-gradient(#110b27ed,transparent 45%,transparent 58%,#110b27ed)}
+ .dp-game .dp-brand{inset:0;width:auto;transform:none;pointer-events:none!important}
+ .dp-game .dp-name{margin:0;position:absolute;top:max(64px,9%);width:100%;font-size:min(24vw,12vh)}
+ .dp-game .dp-first{position:absolute;bottom:max(104px,15%);left:50%;transform:translateX(-50%);width:min(78%,340px);pointer-events:auto}
+ .dp-game #dp-tour{right:50%;bottom:3%;transform:translateX(50%);white-space:nowrap}
+ .dp-game .dp-first:has(p){background:#160c29eb}
 }
-@media(max-width:950px){.dp-game .dp-name{top:72px;font-size:min(13vw,12vh)}}
-@media(max-width:580px) and (min-height:560px){
-  .dp-game .dp-name{font-size:min(23vw,11vh);padding:0 16vw}
-  .dp-game .dp-dusk i{padding-top:19vh;width:8vw}
-  .dp-game .dp-first button.dp-lock{font-size:22px;padding-inline:4px}
+@media(max-height:650px){
+ .dp-game .dp-first{gap:6px}
+ .dp-game .dp-first button.dp-lock{font-size:22px}
+ .dp-game .dp-first p{font-size:19px}
+ .dp-game .dp-brand:has(.dp-first p) .dp-name{visibility:hidden}
 }
-@media(max-height:559px){
-  .dp-game .dp-name{top:12px;font-size:min(12vh,9vw);right:clamp(0px,680px - 100vw,170px)}
-  .dp-game .dp-dusk i,.dp-game .dp-crest{display:none}
-  .dp-game .dp-first button.dp-go{min-height:50px;font-size:25px;letter-spacing:0}
-  .dp-game .dp-first button.dp-lock{font-size:21px;padding-inline:4px}
-  .dp-game .dp-first{gap:12px;padding-bottom:20px}
-  .dp-game .dp-first p{font-size:19px}
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+ .dp-game .dp-name{font-size:min(12vw,16vh)}
+ .dp-game .dp-first>div{display:flex;justify-content:center}
+ .dp-game .dp-first .dp-lock{flex:1}
+ .dp-game .dp-first button.dp-lock{padding:3px 7px}
+ .dp-game .dp-brand:has(.dp-first p) .dp-name{display:none}
+ .dp-game #dp-tour{right:2%;bottom:5%}
 }
+@media(max-width:680px) and (min-aspect-ratio:1/1){
+ .dp-game #dp-tour{right:1%;padding:2px}
+ .dp-game #dp-arena{font-size:20px}
+ .dp-game #dp-stops{gap:4px}
+ .dp-game #dp-stops i{width:8px}
+ .dp-game .dp-first button.dp-lock{font-size:19px}
+ .dp-game .dp-first button.dp-go{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){.dp-game #dp-shade{transition:none}}
 .dp-game .dp-reel{position:absolute;inset:0;cursor:pointer}
 .dp-game .dp-band{position:absolute;left:0;right:0;bottom:0;height:var(--band);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;padding:10px max(16px,calc(50vw - 470px)) 14px;background:#170c22;box-shadow:0 -3px 0 #48243a,0 -6px 0 #170c22;color:#fff7e6}
 .dp-game .dp-band p{font:400 31px/1.06 var(--pix);text-wrap:balance}.dp-game .dp-band p b{display:block;margin-bottom:4px;font:400 22px/1 var(--pix);color:var(--amber)}.dp-game .dp-band p.dp-told{color:#f3d9c0}
@@ -81,15 +96,7 @@ const CSS = `
 .dp-game .dp-dip{position:absolute;inset:0;background:#0d0615;pointer-events:none!important;opacity:0;animation:dp-dip .7s linear}@keyframes dp-dip{0%,20%{opacity:1}100%{opacity:0}}
 @media(max-aspect-ratio:1/1){.dp-game .dp-band{grid-template-columns:1fr;grid-template-rows:1fr auto;padding:12px 16px 14px}.dp-game .dp-band p{font-size:29px}.dp-game .dp-band div{justify-content:space-between}}
 @media(max-width:379px){.dp-game .dp-band p{font-size:25px}.dp-game .dp-band{padding:10px 13px 12px}}
-@media(max-height:500px) and (min-aspect-ratio:1/1){.dp-game .dp-band p{font-size:25px}.dp-game .dp-band p b{font-size:19px;margin-bottom:1px}.dp-game .dp-first{width:min(700px,calc(100% - 24px));grid-auto-flow:column;grid-auto-columns:1fr;align-items:end;padding-bottom:16px}.dp-game .dp-first p{grid-column:1/-1;grid-row:1;font-size:21px}.dp-game .dp-first .dp-go{min-height:52px;font-size:26px}.dp-game .dp-first .dp-lock{font-size:22px}}
-@media(max-height:559px){
-  .dp-game .dp-first:has(>button:only-child){width:min(380px,95%)}
-  .dp-game .dp-first>div{gap:10px}
-  .dp-game .dp-first:has(>div){grid-auto-columns:2fr 3fr}
-}
-@media(max-height:559px) and (max-width:510px){
-  .dp-game .dp-name{top:70px;right:0;font-size:12vw}
-}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.dp-game .dp-band p{font-size:25px}.dp-game .dp-band p b{font-size:19px;margin-bottom:1px}}
 /* a thing to tap in the scene: the one that's lit */
 .dp-game .dp-hot1{position:absolute;left:0;top:0;min-width:64px;min-height:60px;padding:6px 8px;display:grid;justify-items:center;align-content:end;gap:2px;background:none;color:#fff7e6;font:400 23px/1 var(--pix)!important}
 .dp-game .dp-hot1 span{padding:3px 9px 5px;background:var(--dark)}.dp-game .dp-hot1::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:150px;height:150px;margin:-82px 0 0 -75px;background:radial-gradient(circle,rgba(255,214,120,.85),rgba(255,190,90,.34) 42%,transparent 68%);animation:dp-glow 1.5s ease-in-out infinite}
@@ -112,24 +119,79 @@ module.exports = function opening(g) {
   const far = () => save.far('open'), mark = n => { if (n > far()) { save.mark('open', n); sync.soon(); } }, wait = (ms, f) => { const n = turn; W.wait(ms).then(() => { if (n === turn && el.isConnected) f(); }); }, any = () => save.fights || save.cases || save.rooms.length || far() > 35, still = W.calm;
   const btn = (id, cls, t) => `<button type="button" class="${cls}" id="dp-${id}">${t}</button>`, tap = (id, f) => { $(id).onclick = e => { e.stopPropagation(); sound.start(); f(); }; };
   function set(mode, html = '') { on = mode; turn++; hot = null; box.innerHTML = html; el.classList.toggle('dp-intro', mode === 'title' || mode === 'film'); el.classList.toggle('dp-film1', mode === 'film'); if (mode) g.to('opening'); if (mode !== 'step') $('panel').hidden = true; /* the last sheet has a Go on of its own */ if (mode && mode !== 'step') $('panel').innerHTML = ''; page.layout(); }
-  const fetched = () => W.sheet('opening', SHEET).then(() => { ready = true; }), reel = () => { film = W.film(w => FILM(w, roll === MINE ? null : roll)); W.free({ x: 0, y: 0, w: el.clientWidth, h: el.clientHeight }); }, dip = () => { box.querySelectorAll('.dp-dip').forEach(x => x.remove()); if (!still) { const d = document.createElement('i'); d.className = 'dp-dip'; box.append(d); } };
+  let openingSheet;
+  const fetched = () => openingSheet ||= W.sheet('opening', SHEET).then(() => { ready = true; }, e => { openingSheet = null; throw e; });
+  const reel = () => { film = W.film(w => FILM(w, roll === MINE ? null : roll)); W.free({ x: 0, y: 0, w: el.clientWidth, h: el.clientHeight }); }, dip = () => { box.querySelectorAll('.dp-dip').forEach(x => x.remove()); if (!still) { const d = document.createElement('i'); d.className = 'dp-dip'; box.append(d); } };
 
   /* ---------- the title ---------- */
-  /* nobody has been here: the practice from the street, at dusk. Somebody has: their own, as they left it */
-  async function title() {
-    const begun = far() >= 1, mine = any() || begun; if (!mine) { try { await fetched(); } catch (e) { /* the practice as it was, then */ } } if (!el.isConnected || on && on !== 'title') return;
-    if (any() || far() > 34) { g.stand(); W.wide(true); } else if (begun || !ready) { enter(); W.wide(true); } else { if (!film) reel(); film.go(-1); }
+  /* The title uses the real stages and camera. Load only the next stop, and leave the
+     current panorama on screen if a sheet is slow or offline. Never change the save. */
+  function title() {
     set('title', titleFrame); sound.song('theme'); menu(); page.say('Crown Harbor');
+    const active = () => on === 'title' && tour.isConnected;
+    const tour = $('tour'), shade = $('shade'), pause = $('pauseTour');
+    let paused = still || !!navigator.connection?.saveData, index = -1, request = 0, elapsed = 0, waiting = false, previous = null;
+    const update = () => {
+      pause.classList.toggle('dp-paused', paused);
+      pause.setAttribute('aria-label', paused ? 'Play arena tour' : 'Pause arena tour');
+    };
+    update();
+    tap('pauseTour', () => { paused = !paused; update(); });
+    tap('prevArena', () => visit(index - 1));
+    tap('nextArena', () => visit(index + 1));
+    async function visit(i, failures = 0) {
+      const ticket = ++request, next = (i + REGIONS.length) % REGIONS.length, { id, name } = REGIONS[next];
+      waiting = true;
+      try { await g.fetched(id); } catch (e) {
+        if (!active() || ticket !== request) return;
+        if (failures + 1 < REGIONS.length) return visit(next + 1, failures + 1);
+        if (index < 0) { g.stand(); W.wide(true); }
+        shade.style.opacity = '0';
+        $('arena').textContent = 'Tour unavailable'; paused = true; update(); waiting = false; return;
+      }
+      if (!active() || ticket !== request) return;
+      if (!paused && index >= 0) {
+        shade.style.opacity = '1'; await W.wait(360);
+        if (!active() || ticket !== request) return;
+      }
+      index = next; elapsed = 0; waiting = false;
+      $('arena').textContent = name; tour.dataset.region = id;
+      Array.from($('stops').children).forEach((dot, n) => dot.classList.toggle('dp-here', n === index));
+      W.film(w => {
+        const { E, V } = w, stage = w.land(id), centered = paused;
+        if (previous && previous !== id) E.rest(previous);
+        previous = id; E.use(id); E.use('burrow'); stage.reset(); stage.well(3, 24);
+        const X = (x, p = 1) => V.ax + x - V.x * p, Y = y => V.ay - y;
+        const fl = i => still ? 1 : 1 + .07 * Math.sin(w.time * 3 + i);
+        return {
+          lens(width, height) {
+            const s = Math.max(height / 225, width / 405), ax = width / (2 * s);
+            const t = Math.min(1, elapsed / 10), pan = (centered ? Math.sin(Math.PI * t / 2) : -Math.cos(Math.PI * t)) * (index % 2 ? -1 : 1);
+            return { s, ax, ay: height / s * .69, x: pan * Math.min(132, 264 - ax) };
+          },
+          draw(dt) {
+            if (!paused && active() && !document.hidden) {
+              elapsed += dt;
+              if (elapsed >= 9 && !waiting) visit(index + 1);
+            }
+            const well = stage.draw({ X, Y, dt: paused ? 0 : dt, heal: 0, fl });
+            const env = { up: [0,.98,.2], amb: [.33,.12,0,0], moon: [.35,.72,-.6,.36], moonC: [.7,.9,1.4,1], fog: [-60,520,.41,0], fogC: [.43,.24,.46,1], bg0: [.13,.055,.16], bg1: [.12,.05,.15], ray: [.22,X(-60,.6),E.vh-Y(40),E.vh-Y(210)], warm: [1.08,1.04,1], vig: .26, bloom: .65 };
+            return stage.env ? stage.env(env, well, false) : env;
+          }
+        };
+      });
+      shade.style.opacity = '0';
+    }
+    visit(0);
+    if (!any() && far() < 1) fetched().catch(() => { /* retry when starting */ });
   }
-  const nav = html => { box.querySelector('.dp-first').innerHTML = html; if (film && W.film0) film.low = box.querySelector('.dp-first').offsetHeight * .55; else page.layout(); const b = box.querySelector('.dp-first button'); if (b) b.focus({ preventScroll: true }); };
+  const nav = html => { box.querySelector('.dp-first').innerHTML = html; page.layout(); const b = box.querySelector('.dp-first button'); if (b) b.focus({ preventScroll: true }); };
   function menu() {
     const mine = any() || far() >= 1, some = mine || far() > 0;
     nav(some ? btn('continue', 'dp-go', 'Continue') + `<div>${btn('new', 'dp-lock', 'New game')}${mine ? btn('watch', 'dp-lock', 'Watch the opening') : ''}</div>` : btn('new', 'dp-go', 'New game'));
-    if (some) tap('continue', () => { sound.play('tap'); ask(carry); }); tap('new', () => { sound.play('tap'); if (some) sure(); else ask(() => play(0, begin)); }); if (mine) tap('watch', () => { sound.play('tap'); ask(watch); });
+    if (some) tap('continue', () => { sound.play('tap'); carry(); }); tap('new', () => { sound.play('tap'); if (some) sure(); else play(0, begin); }); if (mine) tap('watch', () => { sound.play('tap'); watch(); });
   }
-  function sure() { nav(`<p>${any() || far() >= 1 ? 'A new practice takes the place of this one, with its money and everything in it. Your answers stay.' : 'Start again from the beginning?'}</p>${btn('keep', 'dp-go', 'Keep this one')}${btn('fresh', 'dp-lock', 'Start a new one')}`); tap('keep', () => { sound.play('tap'); menu(); }); tap('fresh', () => { sound.play('lock'); save.erase(); sync.soon(); ask(fresh); }); }
-  /* once, before the first thing there is to hear */
-  function ask(f) { if (!sound.here || save.asked) return f(); nav(`<p>This game has music.</p>${btn('loud', 'dp-go', 'Play with sound')}${btn('hush', 'dp-lock', 'Play quietly')}`); for (const [id, yes] of [['loud', true], ['hush', false]]) tap(id, () => { g.hear(yes); sound.play('lock'); f(); }); }
+  function sure() { nav(`<p>${any() || far() >= 1 ? 'A new practice takes the place of this one, with its money and everything in it. Your answers stay.' : 'Start again from the beginning?'}</p>${btn('keep', 'dp-go', 'Keep this one')}${btn('fresh', 'dp-lock', 'Start a new one')}`); tap('keep', () => { sound.play('tap'); menu(); }); tap('fresh', () => { sound.play('lock'); save.erase(); sync.soon(); fresh(); }); }
   const fresh = () => { g.inside(false); play(0, begin); };
   /* back to wherever they were. A practice from before there was an opening isn't sent through it */
   function carry() {
@@ -145,7 +207,13 @@ module.exports = function opening(g) {
   /* from: which beat. done: what comes after it. A film that can't be fetched is skipped, not waited for */
   async function play(from, done, again) {
     set('film', `<div class="dp-reel" id="dp-reel"></div><div class="dp-band"><p id="dp-line"></p><div>${btn('skip', '', 'Skip')}<button type="button" id="dp-on" aria-label="Go on">▸</button></div></div>`); then = done; seen1 = !!again;
-    if (!ready) { try { await fetched(); } catch (e) { return done(); } if (on !== 'film' || !el.isConnected) return; } if (!W.film0) reel(); size(); tap('reel', next); tap('on', next); tap('skip', skip); $('on').focus({ preventScroll: true }); sound.air(null); show(from, true);
+    if (!ready) {
+      $('skip').disabled = $('on').disabled = true;
+      try { await fetched(); } catch (e) { if (el.isConnected) return done(); return; }
+      if (on !== 'film' || !el.isConnected) return;
+      $('skip').disabled = $('on').disabled = false;
+    }
+    if (!film || film !== W.film0) reel(); size(); tap('reel', next); tap('on', next); tap('skip', skip); $('on').focus({ preventScroll: true }); sound.air(null); show(from, true);
   }
   /* the band the words are in: as tall as the longest of them needs, the whole way through, so the picture never jumps */
   function size() { const w = el.clientWidth, h = el.clientHeight, tall = h > w, b = tall ? w < 380 ? 176 : 172 : h < 500 ? 84 : 118; el.style.setProperty('--band', b + 'px'); if (film) film.low = b; }
@@ -243,6 +311,6 @@ module.exports = function opening(g) {
       if (on === 'step' && p === 'waiting') { paid(); return true; } if (on === 'step' && p === 'home') { hung(); return true; }
       if (on === 'step' && p === 'chart') { const t = el.querySelector('#dp-panel .dp-pat p'); if (t) t.textContent = STEPS.asks; } if (!on && p === 'home') Promise.resolve().then(days); return false;
     },
-    key(k) { if (on === 'film') { if (k === 'escape') skip(); else if (['enter', ' ', 'arrowright'].includes(k)) next(); else return false; return true; } return false; },
+    key(k) { if (on === 'film' && ready) { if (k === 'escape') skip(); else if (['enter', ' ', 'arrowright'].includes(k)) next(); else return false; return true; } return false; },
   };
 };

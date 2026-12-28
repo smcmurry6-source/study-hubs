@@ -31,7 +31,7 @@ module.exports = function open(root, engine, url) {
     try { localStorage.setItem(simpleKey, $('simple').checked ? '1' : '0'); }
     catch (e) { $('simple').checked = !$('simple').checked; page.say('Could not save graphics preference.'); }
   };
-  const hears = () => save.asked && save.sound;
+  const hears = () => save.sound;
   const outside = () => W && W.sky ? { ...heard(W.sky), color: tint(W.sky) } : {};
   /* where tonight is: the region of the night that's on or was left in the middle; between nights the one that was picked, or else whichever story is under way, then one that hasn't begun, then each in turn.
      The acts open one after another (data/regions.js opened()). tale: how far its story is, and which of its three is told */
@@ -316,12 +316,12 @@ module.exports = function open(root, engine, url) {
   /* tonight, or the night that was left in the middle: a sheet over the practice */
   function lobby() {
     stand(); W.wide(false);
-    const ask = sound.here && !save.asked ? hear : null, onBack = () => { if (phase !== 'title') return; sound.play('tap'); home(true); };      // ask: once, on the first button that starts something
+    const onBack = () => { if (phase !== 'title') return; sound.play('tap'); home(true); };
     const was = tonight.unpack(save.tonight); if (!was && save.tonight) save.night(null);
-    if (was) screens.resume(page, was.night, save.fights, was.given, { onCarry: () => carry(was), onEnd: () => { save.night(null); sync.soon(); sound.play('tap'); lobby(); }, onBack, ask });
+    if (was) screens.resume(page, was.night, save.fights, was.given, { onCarry: () => carry(was), onEnd: () => { save.night(null); sync.soon(); sound.play('tap'); lobby(); }, onBack });
     else {
       const t = plan(), some = t.kits.length > 1 || t.pals.length || t.deep, P = more2(), pack = P && some ? P.packing.pack(W, t, lesson) : null; number = t.teach; t.lessons = { mood: t.mood && (P || !some) ? lesson('mood') : '' }; if (!P && some) more().then(() => page.lifted).then(() => { if (!closed && phase === 'title') lobby(); }, () => { /* he goes as he is */ });
-      if (t.pair) t.pair.forEach(g => { g.face = day.face(g.p)('calm'); }); screens.tonight(page, save, t, { pack, onPlace: id => { if (phase !== 'title') return; sound.play('page'); picked = id; lobby(); page.$('at-' + id).focus(); }, onTap: () => sound.play('pick'), onGo: i => begin(t.pair ? { ...t, mood: t.pair[i].mood } : t, pack ? pack.choice() : {}), onRead: () => { if (phase !== 'title') return; sound.play('tap'); library(lobby); }, onBack, ask });
+      if (t.pair) t.pair.forEach(g => { g.face = day.face(g.p)('calm'); }); screens.tonight(page, save, t, { pack, onPlace: id => { if (phase !== 'title') return; sound.play('page'); picked = id; lobby(); page.$('at-' + id).focus(); }, onTap: () => sound.play('pick'), onGo: i => begin(t.pair ? { ...t, mood: t.pair[i].mood } : t, pack ? pack.choice() : {}), onRead: () => { if (phase !== 'title') return; sound.play('tap'); library(lobby); }, onBack });
     }
     setPhase('title');
   }
@@ -476,7 +476,7 @@ module.exports = function open(root, engine, url) {
   /* no files to play yet (sound/files.js `up`): nothing to turn on, so nothing to tap */
   const drawMute = () => { const on = hears(); $('mute').hidden = $('mix').hidden = !sound.here; $('mute').innerHTML = icon(on ? 'on' : 'off'); $('mute').setAttribute('aria-pressed', on); }; drawMute();
   function hear(on) { save.setSound(on); sound.set(on); drawMute(); }
-  $('mute').onclick = () => { const first = !save.asked; hear(!hears()); if (first && phase === 'title') lobby(); };
+  $('mute').onclick = () => hear(!hears());
   for (const k of ['music', 'effects']) { $(k).value = save.volume(k) * 100; $(k).oninput = () => sound.volume(k, $(k).value / 100); $(k).onchange = () => { save.setVolume(k, $(k).value / 100); sound.play('right', 1); }; }
   /* from its top: the button it would open on is at the end */
   const dialog = id => { $(id).showModal(); $(id).scrollTop = 0; };
