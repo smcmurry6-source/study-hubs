@@ -194,7 +194,7 @@ day: ['So that’s the job', 'Every day has the same three things in it. Do them
 };
 const SAY = {
 rosa: 'There you are. I never left, you know. It’s my own broom.',
-day: ({ money, next, can }) => [['Go down at night.', 'It pays the most, and Marlo’s pocket heals a little every time.'], ['See a patient.', 'Two come in every day. Each right answer pays.'], ['Build.', can ? `You have $${money}. That’s enough for your first new room.` : `You have $${money}. The first new room is $${next}, and the catalog has smaller things.`]],
+day: ({ money, next, can }) => [['Light the lamp at night.', 'It pays the most, and Marlo’s pocket heals a little every time.'], ['See a patient.', 'Two come in every day. Each right answer pays.'], ['Build.', can ? `You have $${money}. That’s enough for your first new room.` : `You have $${money}. The first new room is $${next}, and the catalog has smaller things.`]],
 };
 const ASKS = ['b-endo-0141', 'b-endo-0138', 'b-endo-0159'];
 module.exports = { FIX, STEPS, SAY, ASKS };
