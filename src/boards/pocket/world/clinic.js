@@ -26,14 +26,28 @@ module.exports = function clinic(w) {
   let guests = [], put = [], held = null, popped = null, wears = {}; const coming = new Set();
   /* f.trip: the walk they're on. Being asked in, or shown out, starts another and the one before it stops where it is */
   const off = (f, trip) => f.dead || f.trip !== trip;
+  // Timers may fire together after a stall. Regulars and walk-ins share one
+  // entrance. Queue them offscreen on the game clock, never delay a case.
+  let nextArrival = 0;
   async function goTo(f, ...pts) {
     const trip = f.trip;
     for (const [x, z] of pts) for (const ax of ['x', 'z']) {
       const to = ax === 'x' ? x : z, a = f[ax], d = to - a, start = f.walk || 0;
       if (Math.abs(d) < .5) continue;
+      const street = ax === 'z' && f.x === DOOR && Math.max(a, to) === STREET && !guests.includes(f);
+      if (street && a === STREET) {
+        f.on = false;
+        while (w.time < nextArrival) {
+          await wait((nextArrival - w.time) * 1000 + 1);
+          if (off(f, trip)) throw 0;
+        }
+        nextArrival = w.time + 2.4;
+        f.on = true;
+      }
       f.set = 'walk'; f.dir = ax === 'x' ? (d > 0 ? 1 : 3) : d > 0 ? 0 : 2;
       // The world already advances tweens at w.pace. One six-frame gait takes 20 units.
-      await tween(Math.abs(d) / f.v * 1000, k => {
+      const speed = street ? 32 : f.v;
+      await tween(Math.abs(d) / speed * 1000, k => {
         if (off(f, trip)) return;
         f[ax] = lerp(a, to, k);
         f.walk = start + Math.abs(d) * k;
@@ -96,7 +110,7 @@ module.exports = function clinic(w) {
   const land = id => { popped = { id, t: w.time }; };
 
   /* everyone who's only here to be here: patients on their way through, who works in each room, and the germs in the terrarium */
-  function crowd() { known.set(who); for (const f of folks) f.dead = true; for (const k in busy) busy[k] = null; SEATS.forEach(s => { if (!guests.includes(s.by)) s.by = null; }); folks = []; if (!guests.includes(PT.busy)) PT.busy = null; const n = alone ? 0 : 2 + Math.min(7, IDS.filter(id => !ROOM[id].more && has(id)).length); for (let i = 0; i < n; i++) { const f = { n: 'folk' + i % 3, look: LOOK(), v: rand(28, 36), x: DOOR, z: STREET, y: 0, set: 'idle', dir: 0, on: false, p: rand(0, 6) }; folks.push(f); later(() => { if (!f.dead) visit(f); }, i * 2300 / w.pace); } // someone is already here
+  function crowd() { nextArrival = 0; known.set(who); for (const f of folks) f.dead = true; for (const k in busy) busy[k] = null; SEATS.forEach(s => { if (!guests.includes(s.by)) s.by = null; }); folks = []; if (!guests.includes(PT.busy)) PT.busy = null; const n = alone ? 0 : 2 + Math.min(7, IDS.filter(id => !ROOM[id].more && has(id)).length); for (let i = 0; i < n; i++) { const f = { n: 'folk' + i % 3, look: LOOK(), v: rand(28, 36), x: DOOR, z: STREET, y: 0, set: 'idle', dir: 0, on: false, p: rand(0, 6) }; folks.push(f); later(() => { if (!f.dead) visit(f); }, i * 2300 / w.pace); } // someone is already here
     for (const id of IDS) for (const [n, x, z, set, dir, c] of has(id) && !known.posted(id) && ROOM[id].staff || []) folks.push({ n, look: c ? SCRUB(c) : LOOK(), x: ROOM[id].x + x, z: ROOM[id].z + z, y: 0, set, dir, on: true, room: id, p: rand(0, 6), v: 26 }); }
   /* where the germs who made friends live, and which: theirs is the color they had in the burrow */
   const HOMES = [[45, 33], [14, 70], [91, 36], [92, 69], [55, 55], [98, 101]], tint = id => { const m = looks.of(id).map; return !m || m[0][0] === M.SLIME ? m : [[M.SLIME, m[0][1]], [M.BELLY, 74], [M.SPOT, 9]]; };

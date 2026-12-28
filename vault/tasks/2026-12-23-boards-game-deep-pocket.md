@@ -237,3 +237,6 @@ at the first unticked brief, on `claude/boards-hub`.
 
 - [x] 2026-12-27. Deep Pocket motion and clipping pass on synthetic saves. Fixed clinic paths and depth, camera drift, combat framing and timing.
   [Pictures, regression tests and remaining phone checks](../../docs/boards/verify/dp-21/README.md#motion-and-clipping). Keep DP-21 and DP-21b open.
+
+- [x] 2026-12-28. Stress test rotation and crowded fights on short browser screens. [Test steps](../../docs/boards/verify/dp-21/README.md#short-screen-stress-test). Physical devices remain in DP-21.
+- [ ] DP-21 phone week. Check opposing walkers at reception and on shared aisles, including when the clinic is full. Check for a blank frame after rotation and for achievement messages covering health bars.

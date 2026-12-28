@@ -1,4 +1,5 @@
 // Pictures of the game to look at, from the built hub behind the CI guard: nothing here reaches the class's data.
+//   node tools/pocket/look.js <out dir> tight --region redline    rotate between short phones with four targets and a full hand
 //   node tools/pocket/look.js <out dir> moves <germ id>...            every move, a fall and a new friend, frame by frame, one sheet a germ
 //   node tools/pocket/look.js <out dir> <home|talk|map|meet|hello|boss|day>...  the screen it opens on, the story, the map at three levels, everyone you meet, a first hello, the bosses, a patient by day
 //   node tools/pocket/look.js <out dir> opening [--only winter]        the title, every beat of the film, and each step of the first day. With --beats 13,14 [--moments 6], only those beats of the film
@@ -165,6 +166,31 @@ const JOBS = {
   /* the Red Line: pulling out of Heart Central, under way, and into each station, by how much of it is well */
   ride: () => [0, 3].map(k => ({ save: save({ ...tale(k), ...done(3), ...met }, at('germ', Math.min(k, 2))), async run(p, shot) {
     await p.click('#dp-carry'); await phase(p, 'question'); await p.evaluate(() => { document.querySelector('#dp-panel').style.visibility = 'hidden'; window.game.world.setSpeed(1); }); for (const [turn, waits] of [[1, [300, 900, 1500]], [3, [700, 700, 1900]], [4, [1500, 3000]], [6, [3400]], [7, [4200]], [9, [1300, 2200]]]) { await p.evaluate(n => window.game.world.sprout(n), turn); for (const [i, ms] of waits.entries()) { await p.waitForTimeout(ms); await shot(`ride-${k}-${turn}-${i}`); } } } })),
+  // Rotate during a real question and again with a full hand, without reloading the fight.
+  tight: () => JOBS.boss().slice(-1).map(job => ({ ...job, async run(p, shot) {
+    await job.run(p, async name => {
+      for (const [width, height] of [[320, 480], [480, 320], [560, 320], [561, 320], [320, 568], [844, 390], [390, 844]]) {
+        await p.setViewportSize({ width, height });
+        // Wait for ResizeObserver and the following paint even on software WebGL.
+        await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+        await p.waitForTimeout(700);
+        const problems = await p.evaluate(() => {
+          const issues = [], hand = document.querySelector('#dp-hand'), last = hand.lastElementChild;
+          if (last && last.offsetWidth) hand.scrollLeft = hand.scrollWidth;
+          const tags = [...document.querySelectorAll('.dp-tag')].filter(t => t.offsetWidth);
+          for (const el of [...tags, last].filter(t => t && t.offsetWidth)) {
+            const r = el.getBoundingClientRect();
+            if (r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight ||
+                !el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))) issues.push([el.innerText, r.x, r.y, r.width, r.height, document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.outerHTML.slice(0, 80)]);
+          }
+          if (!tags.length && !document.querySelector('#dp-intent').offsetWidth) issues.push('missing enemy intent');
+          return issues;
+        });
+        await shot(name + '-' + width + 'x' + height);
+        if (problems.length) throw new Error(name + ' at ' + width + 'x' + height + ' covered ' + problems.join(', '));
+      }
+    });
+  } })),
   boss: () => [1, 3].map(k => ({ save: save({ ...tale(k - 1), ...done(3), ...met }, at('boss', k)), async run(p, shot) {
     await p.click('#dp-carry'); await phase(p, 'question'); await p.waitForTimeout(600); await shot(`boss-${k}-question`); await p.click(`#dp-panel [data-i="${await p.evaluate(() => window.game.question.answer)}"]`); await p.click('#dp-sure'); await p.waitForSelector('#dp-fight'); await p.waitForTimeout(500); await p.click('#dp-fight'); await phase(p, 'play'); await p.waitForTimeout(1200); await shot(`boss-${k}-cards`); } })),
 };

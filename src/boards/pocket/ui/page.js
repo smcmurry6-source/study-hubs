@@ -49,7 +49,7 @@ module.exports = function page(root, icons) {
   const $ = id => el.querySelector('#dp-' + id), all = s => [...el.querySelectorAll(s)], watch = new ResizeObserver(() => layout());
   let W = null;
   /* the sheet sits beside the scene, not under it: a laptop, or a phone on its side */
-  const wide = () => el.clientWidth > el.clientHeight && (el.clientWidth > 820 || (el.clientWidth > 560 && el.clientHeight <= 500));
+  const wide = () => el.clientWidth > el.clientHeight && (el.clientWidth > 820 || (el.clientWidth >= 480 && el.clientHeight <= 500));
 
   const handInset = () => wide() && el.clientHeight > 500 ? 26 : 0;
   /* tell the world which part of the screen nothing covers */

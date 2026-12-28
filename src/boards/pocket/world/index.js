@@ -54,7 +54,7 @@ module.exports = async function open(o) {
   const view = (p, t) => mode === 'fight' ? { x: ((t ? V.tax : V.ax) + p.x - (t ? V.tx : V.x)) * (t ? V.ts : V.s), y: ((t ? V.tay : V.ay) - p.y + (t ? V.ty : V.y)) * (t ? V.ts : V.s) } : { x: 0, y: 0 };
   function resize() {
     W = Math.max(1, root.clientWidth); H = Math.max(1, root.clientHeight); V.dpr = w.E && w.E.simple ? 1 : Math.min(3, devicePixelRatio || 1);
-    cv.width = Math.round(W * V.dpr); cv.height = Math.round(H * V.dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
     if (api.onresize) api.onresize(); frameUp(true);
   }
 
@@ -75,6 +75,11 @@ module.exports = async function open(o) {
     // and where one takes over 30 ms (no graphics chip, an old phone), the next waits as long again, so taps, sheets and
     // text always get half the time
     const left = w.E.waiting(now), slow = w.E.cost > 30; if (w.E.simple && now - drawn < 80) return; if (left > (slow ? 0 : 2) || (slow && now - drawn < w.E.cost * 2)) return;
+    // Resizing the backing store clears it. Keep the previous frame visible until
+    // the renderer can replace it, especially while waiting for a slow GPU.
+    const width = Math.round(W * V.dpr), height = Math.round(H * V.dpr);
+    if (cv.width !== width) cv.width = width;
+    if (cv.height !== height) cv.height = height;
     drawn = now; dt = owed; owed = 0;
     // whole-pixel drawing, with the leftover fraction of the camera handled when it's scaled up, so scrolling stays smooth
     const fx = V.ax - V.x, fy = mode === 'fight' ? V.ay + V.y : V.ay - V.y, rx = Math.floor(fx) - fx, ry = Math.floor(fy) - fy, k0 = [V.ax, V.ay, V.y];

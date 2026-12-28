@@ -1012,13 +1012,25 @@ const sofa = x => ({ x, z: 124, y: 2, set: 'sit', dir: 0, by: null, to: [[x, 136
 const his = s => s === SEATS[2] && known.all.some(f => f.id === 'linwood' && f.home.room === 'wait');
 let guests = [], put = [], held = null, popped = null, wears = {}; const coming = new Set();
 const off = (f, trip) => f.dead || f.trip !== trip;
+let nextArrival = 0;
 async function goTo(f, ...pts) {
 const trip = f.trip;
 for (const [x, z] of pts) for (const ax of ['x', 'z']) {
 const to = ax === 'x' ? x : z, a = f[ax], d = to - a, start = f.walk || 0;
 if (Math.abs(d) < .5) continue;
+const street = ax === 'z' && f.x === DOOR && Math.max(a, to) === STREET && !guests.includes(f);
+if (street && a === STREET) {
+f.on = false;
+while (w.time < nextArrival) {
+await wait((nextArrival - w.time) * 1000 + 1);
+if (off(f, trip)) throw 0;
+}
+nextArrival = w.time + 2.4;
+f.on = true;
+}
 f.set = 'walk'; f.dir = ax === 'x' ? (d > 0 ? 1 : 3) : d > 0 ? 0 : 2;
-await tween(Math.abs(d) / f.v * 1000, k => {
+const speed = street ? 32 : f.v;
+await tween(Math.abs(d) / speed * 1000, k => {
 if (off(f, trip)) return;
 f[ax] = lerp(a, to, k);
 f.walk = start + Math.abs(d) * k;
@@ -1071,7 +1083,7 @@ try { Object.assign(g, { x: BY[1][0], z: BY[1][1], y: 0, set: 'idle', on: true }
 }
 function leave(id) { if (!coming.delete(id)) return; land(id); const t = put.find(t => t.id === id); if (!t) return; const p = iso(...t.at); ring(p[0], -p[1] + 6, C.gold, 34, .5, 600); burst(p[0], -p[1] + 6, 14, { k: 2, c: C.spark, v: 60, up: 30, g: 90, s: 4, s1: .5, life: .7, add: true, floor: null, z: 600 }); w.sfx('set'); }
 const land = id => { popped = { id, t: w.time }; };
-function crowd() { known.set(who); for (const f of folks) f.dead = true; for (const k in busy) busy[k] = null; SEATS.forEach(s => { if (!guests.includes(s.by)) s.by = null; }); folks = []; if (!guests.includes(PT.busy)) PT.busy = null; const n = alone ? 0 : 2 + Math.min(7, IDS.filter(id => !ROOM[id].more && has(id)).length); for (let i = 0; i < n; i++) { const f = { n: 'folk' + i % 3, look: LOOK(), v: rand(28, 36), x: DOOR, z: STREET, y: 0, set: 'idle', dir: 0, on: false, p: rand(0, 6) }; folks.push(f); later(() => { if (!f.dead) visit(f); }, i * 2300 / w.pace); } // someone is already here
+function crowd() { nextArrival = 0; known.set(who); for (const f of folks) f.dead = true; for (const k in busy) busy[k] = null; SEATS.forEach(s => { if (!guests.includes(s.by)) s.by = null; }); folks = []; if (!guests.includes(PT.busy)) PT.busy = null; const n = alone ? 0 : 2 + Math.min(7, IDS.filter(id => !ROOM[id].more && has(id)).length); for (let i = 0; i < n; i++) { const f = { n: 'folk' + i % 3, look: LOOK(), v: rand(28, 36), x: DOOR, z: STREET, y: 0, set: 'idle', dir: 0, on: false, p: rand(0, 6) }; folks.push(f); later(() => { if (!f.dead) visit(f); }, i * 2300 / w.pace); } // someone is already here
 for (const id of IDS) for (const [n, x, z, set, dir, c] of has(id) && !known.posted(id) && ROOM[id].staff || []) folks.push({ n, look: c ? SCRUB(c) : LOOK(), x: ROOM[id].x + x, z: ROOM[id].z + z, y: 0, set, dir, on: true, room: id, p: rand(0, 6), v: 26 }); }
 const HOMES = [[45, 33], [14, 70], [91, 36], [92, 69], [55, 55], [98, 101]], tint = id => { const m = looks.of(id).map; return !m || m[0][0] === M.SLIME ? m : [[M.SLIME, m[0][1]], [M.BELLY, 74], [M.SPOT, 9]]; };
 const PLANK = ['#8a5a3c', '#6b4430', '#a87848'].map(hex);
@@ -1182,7 +1194,7 @@ const onPage = at => { const p = K.foot(at); return [(p[0] + V.ax - V.x) * V.s, 
 const view = (p, t) => mode === 'fight' ? { x: ((t ? V.tax : V.ax) + p.x - (t ? V.tx : V.x)) * (t ? V.ts : V.s), y: ((t ? V.tay : V.ay) - p.y + (t ? V.ty : V.y)) * (t ? V.ts : V.s) } : { x: 0, y: 0 };
 function resize() {
 W = Math.max(1, root.clientWidth); H = Math.max(1, root.clientHeight); V.dpr = w.E && w.E.simple ? 1 : Math.min(3, devicePixelRatio || 1);
-cv.width = Math.round(W * V.dpr); cv.height = Math.round(H * V.dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+cv.style.width = W + 'px'; cv.style.height = H + 'px';
 if (api.onresize) api.onresize(); frameUp(true);
 }
 function frame(now) {
@@ -1198,6 +1210,9 @@ if (!calm) follow(V, 1 - Math.exp(-7 * real * Math.max(1, w.pace * .6)));
 w.shakeK = Math.max(0, w.shakeK - real * 26 * Math.max(1, w.pace)); w.flash = Math.max(0, w.flash - real * 2.6 * w.pace); w.ab = Math.max(0, w.ab - real * 9); w.punch = lerp(w.punch, 0, 1 - Math.exp(-7 * real));
 V.jx = w.shakeK > .3 ? rand(-1, 1) * w.shakeK * .6 : 0; V.jy = w.shakeK > .3 ? rand(-1, 1) * w.shakeK * .6 : 0;
 const left = w.E.waiting(now), slow = w.E.cost > 30; if (w.E.simple && now - drawn < 80) return; if (left > (slow ? 0 : 2) || (slow && now - drawn < w.E.cost * 2)) return;
+const width = Math.round(W * V.dpr), height = Math.round(H * V.dpr);
+if (cv.width !== width) cv.width = width;
+if (cv.height !== height) cv.height = height;
 drawn = now; dt = owed; owed = 0;
 const fx = V.ax - V.x, fy = mode === 'fight' ? V.ay + V.y : V.ay - V.y, rx = Math.floor(fx) - fx, ry = Math.floor(fy) - fy, k0 = [V.ax, V.ay, V.y];
 V.ax += rx + 1; V.ay += ry + 1; V.top = V.ay; w.E.begin(Math.ceil(W / V.s) + 3, Math.ceil(H / V.s) + 3);
@@ -1394,7 +1409,7 @@ module.exports = function page(root, icons) {
 const el = document.createElement('div'); el.className = 'dp-game'; el.tabIndex = -1; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Deep Pocket'); el.dataset.phase = 'load'; el.innerHTML = SHELL; el.style.setProperty('--icons', `url("${icons}")`); root.replaceChildren(el);
 const $ = id => el.querySelector('#dp-' + id), all = s => [...el.querySelectorAll(s)], watch = new ResizeObserver(() => layout());
 let W = null;
-const wide = () => el.clientWidth > el.clientHeight && (el.clientWidth > 820 || (el.clientWidth > 560 && el.clientHeight <= 500));
+const wide = () => el.clientWidth > el.clientHeight && (el.clientWidth > 820 || (el.clientWidth >= 480 && el.clientHeight <= 500));
 const handInset = () => wide() && el.clientHeight > 500 ? 26 : 0;
 function layout() {
 if (!W) return;
