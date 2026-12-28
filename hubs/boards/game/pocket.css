@@ -244,6 +244,7 @@ html:has(.dp-game) :is(.ska-fab,.shpet-home,.shpet-say,.sh-egg-parade){display:n
 .dp-game #dp-tools a,.dp-game #dp-tools button{text-decoration:none}
 .dp-game .dp-foot.dp-quit{padding:0;margin-top:16px}.dp-game dialog .dp-quit>*{width:auto;margin:0 3px}
 .dp-game #dp-load .dp-go{margin-top:18px;padding:12px 22px}
+html:has(.dp-game #dp-hud:not([hidden])) .hx-toasts{top:auto;bottom:max(6px,env(safe-area-inset-bottom))}
 html:has(.dp-game) .hx-toast{pointer-events:none}html:has(.dp-game) .hx-toast :is(.hxt-act,.hxt-x){pointer-events:auto}html:has(.dp-game) .hx-toast.is-streak{display:none}
 .dp-game .dp-sheet h3{margin:16px 0 0;font:400 26px/1 var(--pix);color:var(--plum)}
 .dp-game .dp-sheet h3+.dp-cards3{margin-top:11px}

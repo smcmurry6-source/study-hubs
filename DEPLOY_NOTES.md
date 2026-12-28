@@ -32,6 +32,7 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-28 (Boards branch only, Deep Pocket)** — Walkers step aside in shared aisles. Hub notifications move below the health bars during fights.
 - **2026-12-28 (Boards branch only, Deep Pocket)** — Simple graphics draws more often on devices with spare time. Heavy scenes can lower canvas resolution while keeping buttons and text sharp.
 - **2026-12-28 (Boards branch only, Deep Pocket)** — Short phone screens leave room for enemy targets. Rotating keeps the last frame until the next draw. Background visitors arrive farther apart.
 - **2026-12-27 (Boards branch only, Deep Pocket)** — Zoom stays on the spot you picked. Patients put their umbrellas away indoors, and large bosses fit more comfortably above the cards. On short phones, swipe sideways through the hand.

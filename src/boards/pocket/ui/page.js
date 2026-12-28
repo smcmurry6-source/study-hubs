@@ -72,7 +72,7 @@ module.exports = function page(root, icons) {
     if (!$('home').hidden) r.h = Math.max(150, h - $('home').offsetHeight - top - (wide() ? 0 : 6));
     const name = !W.film0 && el.querySelector('.dp-name'); if (name) { r.y = name.offsetTop + name.offsetHeight; r.h = Math.max(150, h - r.y - name.nextSibling.offsetHeight); }      // between the title and its buttons
     W.free(r); Object.assign($('shout').style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h * .7 + 'px' });
-    follow();   // out from under a sheet at once, not when the scene is next drawn
+    follow();    // out from under a sheet at once, not when the scene is next drawn
   }
   watch.observe($('panel')); watch.observe($('play')); watch.observe($('home')); watch.observe($('place'));
 
@@ -136,7 +136,7 @@ module.exports = function page(root, icons) {
       tags = on.map(i => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dp-tag'; b.dataset.foe = i; b.innerHTML = '<b></b><strong></strong><i class="dp-tagbar"><i></i><span></span></i>'; b.onpointerdown = e => { if (!e.button) onAim(i); }; b.onclick = () => { if (b.getAttribute('aria-pressed') !== 'true') onAim(i); }; return { i, el: b, hp: b.querySelector('span') }; }); box.replaceChildren(...tags.map(t => t.el)); if (focus) (tags.find(t => t.i === at) || tags[0]).el.focus();
     }
     for (const t of tags) { const { name, moves: [m, after], calm } = list[t.i]; t.el.querySelector('b').textContent = name.replace('The ', ''); t.el.querySelector('strong').innerHTML = (m ? n(m) : '?') + (m && m.tartar ? '<u></u>' : '') + (after ? `<small>${n(after)}</small>` : ''); t.el.classList.toggle('dp-safe', !!calm); t.el.setAttribute('aria-label', `${name}, ${here[t.i] ? here[t.i].hp + ' health, ' : ''}${told(m)}`); t.el.setAttribute('aria-pressed', t.i === at); left(t); }
-    box.hidden = false; follow();   // in place at once: a slow machine may not draw for a while
+    box.hidden = false; follow();    // in place at once: a slow machine may not draw for a while
   }
   /* something said out loud, over whoever says it: gone by itself */
   let voice = null, spoke = 0, whose = null;
