@@ -26,6 +26,15 @@ const crest = `<svg class="dp-crest" aria-hidden="true" viewBox="0 0 84 24" shap
 const titleFrame = `<div id="dp-shade"></div><div class="dp-dusk"></div>
 <div class="dp-brand"><h1 class="dp-name">${crest}<span>Crown</span> <span>Harbor</span></h1><nav class="dp-first" aria-label="Crown Harbor"></nav></div>`;
 const CSS = `
+/* Keep the hit area fixed while the button is held. */
+.dp-game button:enabled:not([aria-disabled=true]):active{filter:brightness(.84) saturate(1.3)}
+.dp-game .dp-first button.dp-go:active{border-color:#b75832 #eea342 #fff1a4;box-shadow:inset 0 5px #e39b40,4px 0 #291332,-4px 0 #291332,0 -4px #291332,0 4px #170d2a}
+.dp-game .dp-glint{position:absolute;z-index:10;pointer-events:none;width:13px;height:13px;margin:-6px;background:#fff7aa;clip-path:polygon(40% 0,60% 0,60% 32%,100% 32%,100% 65%,60% 65%,60% 100%,40% 100%,40% 65%,0 65%,0 32%,40% 32%)}
+@media(prefers-reduced-motion:no-preference){
+ .dp-game .dp-first .dp-go:first-child:before,.dp-game .dp-first .dp-go:first-child:after{transition:translate .14s ease-out}
+ .dp-game .dp-first .dp-go:first-child:is(:hover,:active):before{translate:5px 0}
+ .dp-game .dp-first .dp-go:first-child:is(:hover,:active):after{translate:-5px 0}
+}
 .dp-game #dp-open{position:absolute;inset:0;z-index:5;pointer-events:none}.dp-game #dp-open>*{pointer-events:auto}
 .dp-game.dp-intro #dp-tools{top:13px!important;right:13px!important;left:auto!important;bottom:auto!important}.dp-game.dp-film1 #dp-helpBtn{display:none}
 .dp-game #dp-open :is(#dp-shade,.dp-dusk){position:absolute;inset:0;pointer-events:none}
@@ -91,8 +100,44 @@ const CSS = `
 .dp-game[data-phase=opening] #dp-panel{max-height:68%}@media(min-aspect-ratio:1/1){.dp-game[data-phase=opening] #dp-panel{max-height:none}}
 .dp-game #dp-home button.dp-lit{outline:4px solid var(--amber);outline-offset:4px;animation:dp-nudge 1s steps(2) infinite}`;
 
+/* Capture clicks before an action replaces the menu. Native buttons handle touch,
+   mouse and keyboard activation. Never wait for the feedback to finish. */
+function buttonFeedback(el) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const rebounds = new WeakMap();
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || reduced.matches || !b.animate || b.matches(':disabled,[aria-disabled=true],.dp-tag,.dp-card,.qcard *')) return;
+    const r = b.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    rebounds.get(b)?.cancel();
+    rebounds.set(b, b.animate([
+      { scale: '.96 .91', translate: '0 2px' },
+      { scale: '1.015 1.045', translate: '0 -1px', offset: .52 },
+      { scale: '1', translate: '0 0' }
+    ], { duration: 175, easing: 'ease-out' }));
+    if (!b.matches('.dp-first button,.dp-go,#dp-home button,#dp-end') || b.closest('dialog')) return;
+    const root = el.getBoundingClientRect();
+    for (const x of [-1, 1]) for (const y of [-1, 1]) {
+      const star = document.createElement('i');
+      star.className = 'dp-glint'; star.setAttribute('aria-hidden', 'true');
+      star.style.left = (r.left - root.left + r.width * (.5 + .41 * x)) + 'px';
+      star.style.top = (r.top - root.top + r.height * (.5 + .36 * y)) + 'px';
+      if (x === y) star.style.background = '#ffbc44';
+      el.append(star);
+      const flight = star.animate([
+        { transform: 'scale(.45)' },
+        { transform: 'translate(' + x * 10 + 'px,' + y * 9 + 'px)', opacity: 1, offset: .34 },
+        { transform: 'translate(' + x * 20 + 'px,' + (y * 16 - 6) + 'px) scale(.25)', opacity: 0 }
+      ], { duration: x === y ? 230 : 290, easing: 'steps(8)', fill: 'forwards' });
+      flight.finished.then(() => star.remove(), () => star.remove());
+    }
+  }, true);
+}
+
 module.exports = function opening(g) {
   const { page, save, sync, sound, world: W, engine, day, things } = g, { el, $ } = page, style = document.createElement('style'), box = document.createElement('section');
+  buttonFeedback(el);
   style.textContent = CSS; el.append(style); box.id = 'dp-open'; box.setAttribute('aria-label', 'Crown Harbor'); el.insertBefore(box, $('tools'));
   $('how').innerHTML = HELP.map(([b, t]) => `<li><b>${b}</b>${t[0] === ',' ? '' : ' '}${t}</li>`).join('');
   /* on: 'title', 'film', 'step' (the first day) or null, when the game is main.js's. turn: counts up at every beat and step, so what an old one was waiting for is dropped */

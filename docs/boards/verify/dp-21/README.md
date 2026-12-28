@@ -4,6 +4,7 @@ Check the title against the [phone](crown-harbor-390.png) and [desktop](crown-ha
 
 Use the PR's Cloudflare Preview link with `/hubs/boards/#more/arcade/deep-pocket`. Look for the Preview badge. Use the same browser and the same link each day. Switching test accounts or adding a persona to the link clears browser storage. Use only made-up names. No class account is needed.
 
+- Hold a menu button, drag off it and release. The menu should stay put. Try a quick tap and keyboard activation. Check that the sparks disappear and that Reduce Motion skips them.
 - Play a day and time a night from choosing the path through pay. Pause during a fight, close and reopen, then check your answers, money and place.
 - Turn the phone sideways. Zoom out over the harbor and check the lighting and responsiveness. In **?**, choose **Simple graphics**, then reopen the game. Compare readability and speed. Try Reduce Motion and VoiceOver or TalkBack.
 - On iPhone, turn off silent mode, tap New game and check that the film starts with sound. Mute, reload and check that the speaker stays off. Try headphones and the phone speaker. Listen for missing, harsh or looping sounds, especially coins, bells and the train. See the [listening list](../dp-20/README.md#listen-on-headphones-and-a-phone).
