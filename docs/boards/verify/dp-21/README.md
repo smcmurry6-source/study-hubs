@@ -1,4 +1,6 @@
-# Deep Pocket phone week
+# Crown Harbor phone week
+
+Check the title against the [phone](crown-harbor-390.png) and [desktop](crown-harbor-1366.png) captures. Both words should clear the controls.
 
 Use the PR's Cloudflare Preview link with `/hubs/boards/#more/arcade/deep-pocket`. Look for the Preview badge. Use the same browser and the same link each day. Switching test accounts or adding a persona to the link clears browser storage. Use only made-up names. No class account is needed.
 

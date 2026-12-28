@@ -1,4 +1,4 @@
-/* The hub's side of Deep Pocket: the arcade opens this, and it fetches the game the first time it's played. */
+/* The hub's side of Crown Harbor: the arcade opens this, and it fetches the game the first time it's played. */
 window.SH_ARCADE = function(engine){
   var FILES = @files, active = null, ready = null;
   function url(f){ return 'game/' + f + '?v=' + FILES[f]; }

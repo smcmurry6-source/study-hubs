@@ -9,6 +9,8 @@ Calls Sam made that an agent would otherwise get wrong: what was approved, skipp
 one line each, with where it applies and where it came from. Standing rules have their own notes in
 `vault/rules/` (listed in [home](home.md)); a call that becomes a rule moves there.
 
+- 2026-12-28. Sam chose Crown Harbor as the name of the Boards game formerly called Deep Pocket (chat).
+
 **Add a line whenever Sam decides something** in a task, a PR or a chat ([repo-is-the-vault](rules/repo-is-the-vault.md)).
 This log was started on 2026-11-03 from the change log; older calls not listed here may still be in "Recent major
 changes" in the change log (grep `DEPLOY_NOTES*.md`, the monthly archives included, before re-proposing something).

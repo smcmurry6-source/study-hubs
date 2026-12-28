@@ -1,4 +1,4 @@
-/* Deep Pocket's renderer. Sprites are stored as material, shade, glow, surface direction and depth, not as finished
+/* Crown Harbor's renderer. Sprites are stored as material, shade, glow, surface direction and depth, not as finished
    colors, so every lantern, spark and headlamp lights them pixel by pixel. Everything is drawn small and scaled up. */
 'use strict';
 {

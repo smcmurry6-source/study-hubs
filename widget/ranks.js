@@ -344,7 +344,7 @@
     { k: "run-100",      n: "Tactical",             d: "100 right answers in a row",           ic: "M12 3v6M12 15v6M3 12h6M15 12h6M12 12m-3 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0" },
     { k: "mock90",       n: "Mock Ace",             d: "90%+ on a mock exam of 20+ questions", ic: "M12 4a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM12 8v4l3 2" },
     { k: "arcade-25",    n: "Arcade Regular",       d: "Play 25 arcade games",                 ic: "M6 9h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3zM8 11v4M6 13h4M15 12h.01M17 14h.01" },
-    { k: "night-shift", n: "Night Shift", d: "Finish the Deep Pocket story", ic: "M17 15A9 9 0 0 1 9 3a9 9 0 1 0 8 12z" },
+    { k: "night-shift", n: "Night Shift", d: "Finish the Crown Harbor story", ic: "M17 15A9 9 0 0 1 9 3a9 9 0 1 0 8 12z" },
     { k: "lights-on", n: "Lights On", d: "Heal all eight regions of Crown Harbor", ic: "M8 16Q-1 4 12 3Q25 4 16 16ZM9 19h6M11 22h2" },
     { k: "golden",       n: "Golden Probe",         d: "Find the day's golden question first", ic: "M3 21l9-9M12 12l3-3c1-1 1-3 3-4l2-1", secret: true, clue: "One question in every hub turns gold each day. Be the first to get it right." },
     { k: "fairy",        n: "Tooth Fairy",          d: "Catch the Tooth Fairy",                ic: "M7 5c-2 0-3 1.5-3 3.5 0 2.5 1.2 3.5 1.6 5.5.4 2.5.8 5 2 5s1.5-2.4 1.8-4c.2-.8.5-1.2 1.6-1.2s1.4.4 1.6 1.2c.3 1.6.6 4 1.8 4s1.6-2.5 2-5c.4-2 1.6-3 1.6-5.5C20 6.5 19 5 17 5c-1.6 0-2.4.8-5 .8S8.6 5 7 5z", secret: true, clue: "Keep answering questions. Something small with wings is out there." },
