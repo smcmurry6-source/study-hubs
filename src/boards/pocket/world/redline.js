@@ -29,11 +29,19 @@ module.exports = function redline(w) {
   function draw({ X, Y, dt, heal, fl }) {
     const E = w.E, V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time, top = Math.max(186, V.top - 16), run = v / CRUISE; roll(dt);
     const layer = (n, on, x, y, z, o) => { if (level >= on) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - on * .15, 0, 1) }); };
-    /* one that comes round again: drawn twice, end to end */
-    const loop = (n, on, p, y, z, o) => { const x = round(-gone * p); layer(n, on, X(x, p), y, z, o); layer(n, on, X(x + (x > 0 ? -W : W), p), y, z, o); }, past = (x, p) => X(round(x - gone * p), p);
+    // Start with the tile at the left edge, even when the camera is off center.
+    const loop = (n, on, p, y, z, o) => {
+      const center = X(round(-gone * p), p);
+      for (let x = round(center); x < V.right + W / 2; x += W) layer(n, on, x, y, z, o);
+    }, past = (x, p) => X(round(x - gone * p), p);
     loop('rfar', 3, .35, Y(18, .5), -560); if (V.top > 180) loop('rfar', 3, .35, Y(18, .5) - 331, -561, { sy: -1 });
-    for (const s of at) { const [n, , on] = STOPS[s.n]; layer(n, on, X(s.x, .85), Y(0, .95), -70); if (level >= on && s.n) E.spr('rgarland', w.calm ? 0 : (t * 2 | 0) % 4, X(s.x, .85), Y(150, .95), -40); for (const d of [-96, 0, 96]) E.light(X(s.x + d, .85), Y(d ? 78 : 104, .95), 10, d ? 86 : 110, (d ? .3 : .42) * fl(d + s.n), C.warm, .07); }
-    loop('rceil', 3, .62, Y(top, .8), -90); loop('rtrack', 1, 1, Y(0), 0); layer('rground', 1, X(0), Y(0), 0); loop('rfore', 1, 1.35, Y(-78, 1.3), 330, { bias: -.16 });
+    for (const s of at) { const [n, , on] = STOPS[s.n]; layer(n, on, X(s.x, .85), Y(0, .95), -70); if (level >= on && s.n) E.spr('rgarland', w.calm ? 0 : (t * 2 | 0) % 4, X(s.x, .85), Y(150, .95), -40); for (const d of [-96, 0, 96]) E.light(X(s.x + d, .85), Y(d ? 78 : 104, .95), 10, d ? 86 : 110, (d ? .23 : .25) * fl(d + s.n), C.warm, .07); }
+    loop('rceil', 3, .62, Y(top, .8), -90); loop('rtrack', 1, 1, Y(0), 0); layer('rground', 1, X(0), Y(0), 0);
+    // Mirror at the ends of the 760-unit train. The tunnel scrolls independently.
+    const half = 380;
+    if (X(-half) > 0) layer('rground', 1, X(-2 * half), Y(0), 0, { sx: -1 });
+    if (X(half) < V.right) layer('rground', 1, X(2 * half), Y(0), 0, { sx: -1 });
+    loop('rfore', 1, 1.35, Y(-78, 1.3), 330, { bias: -.16 });
     { const f = w.calm ? 0 : (gone / 9 | 0) % 4; for (let k = -3; k < 4; k++) for (const s of [-11, 11]) { const x = -6 + 112 * k + s; if (Math.abs(Math.abs(x) - 218) > 16) E.spr('rwheel', f, X(x), Y(-66), 6, { bias: .02 }); } }
     // the lamps: the ones along the train stay with it; the tunnel's go by, over everything and everybody
     for (const x of POSTS) E.light(X(x), Y(52), 40, 92, .34 * fl(x), C.warm, .08); for (const x of [-150, -40, 70, 180]) E.light(X(x), Y(-40), 60, 78, .3 * fl(x + 9), [1.5, 1.1, .5], .05);

@@ -93,3 +93,19 @@ same room before and after zooming out, especially on a high-density phone.
 A separate input check sent 60 synthetic mouse presses during WebGL zooms. All 60 reached a capture listener
 in each build. At the 95th percentile, event timestamp to listener increased from 3.4 to 7.4 ms. This measures
 browser dispatch only. It excludes physical touch and time until the resulting picture appears.
+
+## Desktop layout
+
+Use the guarded runner on synthetic saves. Run each command on its own.
+
+```sh
+node tools/pocket/look.js /tmp/desktop desktop --region redline --size laptop
+node tools/pocket/look.js /tmp/practice home day --size laptop --jobs 0,1
+node tools/pocket/look.js /tmp/mobile tight --region redline
+```
+
+Compare the question and the hand at 1366 × 768, 1920 × 1080 and 2560 × 1080.
+Check the right edge of the train during motion. Each numbered control should point up at its car.
+The number in gold is the cost. The dark key at the right plays the card.
+In the clinic, check that the starter rooms fit above the buttons and that panning still works.
+On an image question with more choices below the fold, use Scroll for more, then Back to top.

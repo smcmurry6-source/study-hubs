@@ -25,9 +25,9 @@ module.exports = function echo(w) {
     layer('xfar', 3, X(0, .35), Y(18, .5), -560); layer('xfar', 3, X(0, .35), Y(18, .5) - 398, -561, { sy: -1 }); layer('xvillage', 2, X(0, P), Y(0, VY), 0); layer('xground', 1, X(0), Y(0), 0); layer('xceil', 3, X(0, .62), Y(top, .8), -90); layer('xfore', 1, X(0, 1.35), Y(-78, 1.3), 330, { bias: -.16 });
     for (const [x, y, r, kind, at] of LIT) { const k = on(at); if (k > .02) E.light(X(x), Y(y), kind ? 70 : 88, r, (kind ? .4 * fl(x) : .3 + .22 * well) * k, kind ? C.warm : [.6, 1.05, 1.5], .06 * k); }
     { const d = dim(); if (d > .02) { for (const [x, y, , at, r] of PANES) { const k = (1 - on(at)) * .92; if (k > .02) { E.fx(1, X(x, P), Y(y, VY), 34, r, r * 1.1, 0, 0, NIGHT, k, false); if (r > 30) E.fx(1, X(x, P), Y(y - 26, VY), 34, r * 1.5, r * .8, 0, 0, NIGHT, k, false); } } } }
-    for (const [x, y, n, at] of PANES) { const k = on(at) * (level >= n || clear > .4 ? 1 : .55); if (k > .02) E.light(X(x, P), Y(y, VY), 30, 58, (n === 1 && x > 110 && x < 180 ? .16 : .36) * fl(x) * k, C.warm, .09 * k); }
+    for (const [x, y, n, at] of PANES) { const k = on(at) * (level >= n || clear > .4 ? 1 : .55); if (k > .02) E.light(X(x, P), Y(y, VY), 30, 58, (n === 1 && x > 110 && x < 180 ? .14 : .23) * fl(x) * k, C.warm, .09 * k); }
     E.light(X(-34), Y(-40), 90, 56, .5 * fl(3), C.warm, .06); E.light(X(30, .35), Y(70, .5), -380, 190, .1 + .3 * lit * (.5 + well), [.6, .95, 1.5], .05 * lit);
-    LINES.forEach(([x, y, at], i) => { if (level < at) return; E.spr('xgarland', w.calm ? 0 : (w.time * 2 + i | 0) % 4, X(x, P), Y(y, VY), 21); E.light(X(x, P), Y(y - 20, VY), 40, 120, .3 * fl(i + 20), C.warm, .08); });
+    LINES.forEach(([x, y, at], i) => { if (level < at) return; E.spr('xgarland', w.calm ? 0 : (w.time * 2 + i | 0) % 4, X(x, P), Y(y, VY), 21); E.light(X(x, P), Y(y - 20, VY), 40, 120, .18 * fl(i + 20), C.warm, .08); });
     for (const p of FOLK.slice(0, asleep ? 0 : SEEN[level])) {
       if (!w.calm) { if (p.wait > 0) p.wait -= dt; else { p.x += p.dir * dt * 8; p.f += dt * 6; if (Math.random() < dt * .12) p.wait = rand(1.5, 5); if (p.x > 270) p.dir = -1; if (p.x < -270) p.dir = 1; } }
       E.spr(p.kind ? 'cavB' : 'cavA', p.wait > 0 ? 0 : (p.f | 0) % 4, X(p.x), Y(1), 4, { sx: p.dir, bias: .05 }); E.shadow(X(p.x), Y(2), 3, 9); E.light(X(p.x - 6 * p.dir), Y(10), 40, 34, .3 * fl(p.x), C.warm, .06);

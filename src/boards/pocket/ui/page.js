@@ -18,7 +18,7 @@ const SHELL = `
 <div id="dp-hots" role="group" aria-label="Things to look at" hidden></div>
 <section id="dp-play" hidden aria-label="Your turn">
   <p id="dp-hint"></p>
-  <div id="dp-row"><div id="dp-energy"></div><div id="dp-hand"></div><button id="dp-end" type="button">End turn</button></div>
+  <div id="dp-row"><div id="dp-energy"></div><div id="dp-hand"></div><button id="dp-end" type="button">End turn<kbd class="dp-key" aria-hidden="true">E</kbd></button></div>
 </section>
 <button type="button" class="dp-choice" id="dp-class">Classmates</button>
 <nav id="dp-home" aria-label="Your practice" hidden></nav>
@@ -51,6 +51,7 @@ module.exports = function page(root, icons) {
   /* the sheet sits beside the scene, not under it: a laptop, or a phone on its side */
   const wide = () => el.clientWidth > el.clientHeight && (el.clientWidth > 820 || (el.clientWidth >= 480 && el.clientHeight <= 500));
 
+  const carsBelow = () => el.clientWidth >= 1100 && el.clientHeight >= 690 && wide() && !$('tags').hidden && tags.some(t => t.car);
   const handInset = () => wide() && el.clientHeight > 500 ? 26 : 0;
   /* tell the world which part of the screen nothing covers */
   function layout() {
@@ -62,12 +63,13 @@ module.exports = function page(root, icons) {
       const limit = h <= 670 && w <= 820 ? 3 : wide() && h <= 500 && w < 920 ? 5 : 6;
       hand.classList.toggle('dp-lots', hand.childElementCount > limit);
     }
-    const top = hd.hidden ? (wide() ? 0 : 56) : hd.getBoundingClientRect().bottom - el.getBoundingClientRect().top - (wide() ? 40 : 0), r = { x: 0, y: top, w, h: h - top };
-    if (!pn.hidden) { if (wide()) r.w = Math.max(260, w - pn.offsetWidth - 16); else r.h = Math.max(120, h - pn.offsetHeight - 8 - top); }
+    const top = hd.hidden ? (wide() ? 0 : 56) : hd.getBoundingClientRect().bottom - el.getBoundingClientRect().top - (wide() ? 40 : 0), r = { x: 0, y: top, w, h: h - top, home: !$('home').hidden && wide() };
+    if (!pn.hidden) { if (wide()) r.w = Math.max(260, pn.offsetLeft + 4); else r.h = Math.max(120, h - pn.offsetHeight - 8 - top); }
     else if (!pl.hidden) {
       r.h = Math.max(150, h - pl.offsetHeight - top + handInset());
       if (wide() && h <= 500) r.w -= $('hint').offsetWidth;
     }
+    if (carsBelow()) r.h -= 96;
     if (!$('place').hidden) r.h = Math.max(150, h - $('place').offsetHeight - top);
     if (!$('home').hidden) r.h = Math.max(150, h - $('home').offsetHeight - top - (wide() ? 0 : 6));
     const name = !W.film0 && el.querySelector('.dp-name'); if (name) { r.y = name.offsetTop + name.offsetHeight; r.h = Math.max(150, h - r.y - name.nextSibling.offsetHeight); }      // between the title and its buttons
@@ -87,8 +89,35 @@ module.exports = function page(root, icons) {
   }
   /* the sheet stays up, but it's done with: nothing on it can be tapped */
   const hold = on => { $('panel').inert = on; el.classList.toggle('dp-held', on); };
+  // Keep the cue outside the scrollport so it never hides an answer.
+  const scrollWatch = new ResizeObserver(refreshCue);
+  function refreshCue() {
+    const b = $('scrollMore');
+    if (!b) return;
+    const area = b.previousElementSibling;
+    b.hidden = area.scrollHeight <= area.clientHeight + b.offsetHeight + 1;
+    b.dataset.up = area.scrollHeight - area.clientHeight - area.scrollTop < 3;
+    b.textContent = b.dataset.up === 'true' ? 'Back to top ↑' : 'Scroll for more ↓';
+  }
   function sheet(html, label) {
+    scrollWatch.disconnect();
     const p = $('panel'); p.hidden = true; p.classList.remove('dp-turn'); hold(false); p.innerHTML = '<div class="dp-sheet">' + html + '</div>'; if (label) p.setAttribute('aria-label', label); else p.removeAttribute('aria-label');
+    if ($('sure')) for (const [id, key] of [['sure', 'S'], ['unsure', 'N']]) {
+      const button = $(id);
+      button.firstChild.after(Object.assign(document.createElement('kbd'), { className: 'dp-key', textContent: key, ariaHidden: 'true' }));
+      button.setAttribute('aria-keyshortcuts', key);
+    }
+    const area = p.querySelector('.dp-chart .dp-body');
+    if (area) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.id = 'dp-scrollMore'; b.hidden = true; b.textContent = 'Scroll for more ↓';
+      area.after(b);
+      b.onclick = () => { area.scrollTop = b.dataset.up === 'true' ? 0 : area.scrollTop + area.clientHeight * .75; };
+      area.tabIndex = 0;
+      area.onscroll = refreshCue;
+      scrollWatch.observe(area);
+      area.addEventListener('load', refreshCue, true);
+    }
     settle(p); void p.offsetWidth; p.hidden = false; $('play').hidden = $('home').hidden = $('now').hidden = true; p.focus({ preventScroll: true }); layout(); return p;
   }
 
@@ -129,14 +158,14 @@ module.exports = function page(root, icons) {
     if (on.length === 1) {
       const { moves: [m, ...after], calm } = list[lone]; box.hidden = true; box.replaceChildren(); tags = [];
       e.innerHTML = m ? `${esc(m.name)}<strong>${m.hits ? n(m) + ' damage' : m.does || 'Nothing this turn'}</strong>` + (m.tartar ? `<small>and grows ${m.tartar} tartar</small>` : '') + after.filter(x => !x.does).map(x => `<small>Then ${esc(x.name.toLowerCase())}, ${n(x)}</small>`).join('') : 'What’s next?<strong>Hidden</strong>';
-      e.className = calm ? 'dp-safe' : ''; e.hidden = false; follow(); return;
+      e.className = calm ? 'dp-safe' : ''; e.hidden = false; layout(); return;
     }
     e.hidden = true; const focus = tags.find(t => t.el === document.activeElement);
     if (tags.length !== on.length || tags.some((t, k) => t.i !== on[k])) {
       tags = on.map(i => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dp-tag'; b.dataset.foe = i; b.innerHTML = '<b></b><strong></strong><i class="dp-tagbar"><i></i><span></span></i>'; b.onpointerdown = e => { if (!e.button) onAim(i); }; b.onclick = () => { if (b.getAttribute('aria-pressed') !== 'true') onAim(i); }; return { i, el: b, hp: b.querySelector('span') }; }); box.replaceChildren(...tags.map(t => t.el)); if (focus) (tags.find(t => t.i === at) || tags[0]).el.focus();
     }
-    for (const t of tags) { const { name, moves: [m, after], calm } = list[t.i]; t.el.querySelector('b').textContent = name.replace('The ', ''); t.el.querySelector('strong').innerHTML = (m ? n(m) : '?') + (m && m.tartar ? '<u></u>' : '') + (after ? `<small>${n(after)}</small>` : ''); t.el.classList.toggle('dp-safe', !!calm); t.el.setAttribute('aria-label', `${name}, ${here[t.i] ? here[t.i].hp + ' health, ' : ''}${told(m)}`); t.el.setAttribute('aria-pressed', t.i === at); left(t); }
-    box.hidden = false; follow();    // in place at once: a slow machine may not draw for a while
+    for (const t of tags) { const { name, moves: [m, after], calm } = list[t.i]; t.car = name === 'Car'; t.el.classList.toggle('dp-car', t.car); t.el.querySelector('b').textContent = t.car ? name + ' ' + t.i : name.replace('The ', ''); t.el.querySelector('strong').innerHTML = (m ? n(m) : '?') + (m && m.tartar ? '<u></u>' : '') + (after ? `<small>${n(after)}</small>` : ''); t.el.classList.toggle('dp-safe', !!calm); t.el.setAttribute('aria-label', `${name}, ${here[t.i] ? here[t.i].hp + ' health, ' : ''}${told(m)}`); t.el.setAttribute('aria-pressed', t.i === at); left(t); }
+    box.hidden = false; layout();    // in place at once: a slow machine may not draw for a while
   }
   /* something said out loud, over whoever says it: gone by itself */
   let voice = null, spoke = 0, whose = null;
@@ -145,7 +174,7 @@ module.exports = function page(root, icons) {
   const hush = () => { spoke++; $('bubble').hidden = true; voice = whose = null; };
   const quiet = () => { $('intent').hidden = true; $('tags').hidden = true; };
   /* how far right, and how far down, nothing covers the scene */
-  const clear = () => ({ right: wide() && !$('panel').hidden ? el.clientWidth - $('panel').offsetWidth - 20 : el.clientWidth, low: !$('panel').hidden ? wide() ? Infinity : $('panel').offsetTop : $('play').hidden ? Infinity : $('play').offsetTop + handInset() });
+  const clear = () => ({ right: wide() && !$('panel').hidden ? $('panel').offsetLeft : el.clientWidth, low: !$('panel').hidden ? wide() ? Infinity : $('panel').offsetTop : $('play').hidden ? Infinity : $('play').offsetTop + handInset() });
   /* f: something else that has a place over the scene, moved whenever these are (ui/notice.js) */
   let more = null; const also = f => { more = f; };
   function follow() {
@@ -159,7 +188,8 @@ module.exports = function page(root, icons) {
     // Only separate tags whose vertical ranges overlap. The Storm can sit above
     // the cars without pushing the first car's target off the train and onto Timmy.
     const at = tags.filter(t => !t.el.hidden).map(t => {
-      const p = W.project(W.foePos(4.3, t.i)), h = t.el.offsetHeight;
+      const below = t.car && carsBelow(), p = W.project(W.foePos(below ? 0 : 4.3, t.i)), h = t.el.offsetHeight;
+      if (below) p.y = Math.min(p.y + h + 14, $('play').hidden ? el.clientHeight - 12 : $('play').offsetTop - 10);
       return { t, x: p.x, y: over(p.y, h), h, w: t.el.offsetWidth };
     }).sort((a, b) => a.x - b.x);
     const overlaps = (a, b) => a.y < b.y + b.h + 6 && b.y < a.y + a.h + 6;
@@ -193,6 +223,6 @@ module.exports = function page(root, icons) {
     set onAim(f) { onAim = f; },
     phase(p) { el.dataset.phase = p; if (p !== 'home') $('home').hidden = $('now').hidden = true; if (p !== 'place') $('place').hidden = true; layout(); },
     world(world) { W = world; W.onresize = layout; W.tick(follow); layout(); },
-    close() { watch.disconnect(); all('dialog[open]').forEach(d => d.close()); },
+    close() { scrollWatch.disconnect(); watch.disconnect(); all('dialog[open]').forEach(d => d.close()); },
   };
 };

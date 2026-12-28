@@ -23,7 +23,7 @@ module.exports = function papilla(w) {
     layer('pfar', 3, X(0, .35), Y(26, .5), -560); layer('pvillage', 2, X(0, P), Y(0, VY), 0); layer('pground', 1, X(0), Y(0), 0); layer('pceil', 3, X(0, .62), Y(top, .8), -90); layer('pfore', 1, X(0, 1.35), Y(-78, 1.3), 330, { bias: -.16 });
     for (const [x, y, at] of PANES) if (level >= at || clear > .5 && at < 2) E.light(X(x, P), Y(y, VY), 30, 58, .34 * fl(x), C.warm, .08);
     for (const [x, y] of [[-110, 22], [-126, 16], [225, 24], [-262, 22]]) E.light(X(x), Y(y), 92, 62, (.2 + .3 * clear) * fl(x), [.7, 1.1, 1.4], .05 * clear); E.light(X(-34), Y(-40), 90, 54, .5 * fl(3), C.warm, .06); E.light(X(6, P), Y(84, VY), 40, 96, (.14 + .3 * clear) * (1 + .12 * Math.sin(t * 1.4)), [.7, 1.1, 1.4], .06);
-    LINES.forEach(([x, y, at], i) => { if (level < at) return; E.spr('pgarland', w.calm ? 0 : (w.time * 2.2 + i | 0) % 4, X(x, P), Y(y, VY), 21); E.light(X(x, P), Y(y - 20, VY), 40, 120, .32 * fl(i + 20), C.warm, .08); });
+    LINES.forEach(([x, y, at], i) => { if (level < at) return; E.spr('pgarland', w.calm ? 0 : (w.time * 2.2 + i | 0) % 4, X(x, P), Y(y, VY), 21); E.light(X(x, P), Y(y - 20, VY), 40, 120, .18 * fl(i + 20), C.warm, .08); });
     for (const p of FOLK.slice(0, asleep ? 0 : SEEN[level])) {
       if (!w.calm) { if (p.wait > 0) p.wait -= dt; else { p.x += p.dir * dt * 8; p.f += dt * 6; if (Math.random() < dt * .12) p.wait = rand(1.5, 5); if (p.x > 270) p.dir = -1; if (p.x < -270) p.dir = 1; } }
       E.spr(p.kind ? 'papB' : 'papA', p.wait > 0 ? 0 : (p.f | 0) % 4, X(p.x), Y(1), 4, { sx: p.dir, bias: .05 }); E.shadow(X(p.x), Y(2), 3, 9);

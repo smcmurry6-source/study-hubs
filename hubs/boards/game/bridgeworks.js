@@ -54,7 +54,7 @@ E.light(X(-130), Y(62), 84, 130, .42 * fl(1), C.warm, 0); E.light(X(150), Y(62),
 E.light(X(158, P), Y(78, VY), 40, 70, .36 * fl(8), C.warm, .08); E.light(X(42, P), Y(34, VY), 34, 90, .34 * fl(9), C.warm, .08); E.light(X(-76, P), Y(92, VY), 34, 46, .16 * fl(10), C.warm, .03); E.light(X(-172, P), Y(120, VY), 34, 56, .26 * fl(12), C.warm, .05);
 if (level > 1) for (const [x, y] of [[-312, 60], [-248, 60], [-76, 48], [236, 60], [312, 60]]) E.light(X(x, P), Y(y, VY), 34, 90, .32 * fl(x), C.warm, .06);
 E.light(X(318, P), Y(14, VY), 30, 80, .6 * fl(14), C.fire, .16); for (const x of [-285, -95, 95, 285]) E.light(X(x, .62), Y(top - 97, .8), -60, 90, .26 * fl(x), C.warm, .08);
-LINES.forEach(([x, y, at], i) => { if (level < at) return; E.spr('bgarland', w.calm ? 0 : (w.time * 2.2 + i | 0) % 4, X(x, P), Y(y, VY), 21); E.light(X(x, P), Y(y - 20, VY), 40, 120, .3 * fl(i + 20), C.warm, .08); });
+LINES.forEach(([x, y, at], i) => { if (level < at) return; E.spr('bgarland', w.calm ? 0 : (w.time * 2.2 + i | 0) % 4, X(x, P), Y(y, VY), 21); E.light(X(x, P), Y(y - 20, VY), 40, 120, .18 * fl(i + 20), C.warm, .08); });
 for (const p of FOLK.slice(0, asleep ? 0 : SEEN[level])) {
 if (!w.calm) { if (p.wait > 0) p.wait -= dt; else { p.x += p.dir * dt * 8; p.f += dt * 6; if (Math.random() < dt * .12) p.wait = rand(1.5, 5); if (p.x > 270) p.dir = -1; if (p.x < -270) p.dir = 1; } }
 E.spr(p.kind ? 'briB' : 'briA', p.wait > 0 ? 0 : (p.f | 0) % 4, X(p.x, .97), Y(4), -22, { sx: p.dir }); E.shadow(X(p.x, .97), Y(2), -22, 9);

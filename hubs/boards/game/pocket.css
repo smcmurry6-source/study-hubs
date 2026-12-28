@@ -424,3 +424,37 @@ box-shadow:calc(var(--px)*-1) 0 0 var(--c),var(--px) 0 0 var(--c),0 calc(var(--p
 @media(max-aspect-ratio:1/1){.dp-game[data-phase=class] #dp-panel{max-height:82%}}
 @media(max-width:379px){.dp-game .dp-gifts{grid-template-columns:1fr 1fr}}
 @media(max-height:420px){.dp-game[data-phase=visit] #dp-tools{top:13px;left:auto;bottom:auto;right:13px}}
+.dp-game #dp-scrollMore,.dp-game kbd.dp-key{display:none}
+@media(min-width:1100px) and (min-height:690px) and (aspect-ratio > 1/1){
+.dp-game{--desk-panel:clamp(480px,33vw,670px);--desk-edge:max(24px,(100vw - 2020px)/2)}
+.dp-game #dp-panel{right:var(--desk-edge);width:var(--desk-panel);bottom:24px}
+.dp-game #dp-hud{width:min(940px,calc(100vw - var(--desk-panel) - var(--desk-edge) - 60px))}
+.dp-game:is([data-phase=question],[data-phase=verdict],[data-phase=chart],[data-phase=rounds]) #dp-panel{justify-content:center}
+.dp-game:is([data-phase=chart],[data-phase=rounds]) #dp-panel:has(.dp-side){width:min(1180px,68vw)}
+.dp-game .dp-chart .dp-side{flex-basis:38%}
+.dp-game .dp-chart :is(.dp-body,.dp-side){scrollbar-gutter:stable;scrollbar-width:auto;scrollbar-color:var(--wood) var(--paper2)}
+.dp-game #dp-scrollMore:not([hidden]){display:block;flex:none;padding:6px;background:var(--paper2);border-top:2px solid var(--line);color:var(--plum);font:800 14px/1.2 var(--read)}
+.dp-game #dp-scrollMore:hover{background:var(--amber)}
+.dp-game .dp-tag.dp-car{display:grid;grid-template-columns:auto auto;gap:1px 6px;align-items:center;padding:4px 7px;min-width:74px}
+.dp-game .dp-car .dp-tagbar{grid-column:1/-1;margin:0}
+.dp-game .dp-car::before{content:"";position:absolute;top:-15px;left:calc(50% - 8px);border:8px solid transparent;border-top:0;border-bottom:11px solid var(--dark)}
+.dp-game .dp-car:is(:hover,:focus-visible,[aria-pressed=true])::before{border-bottom-color:var(--amber)}
+.dp-game .dp-car:is(:hover,:focus-visible){background:#fff2ad}
+.dp-game #dp-hand .dp-card > span:last-child{font-size:14px}
+.dp-game .dp-chart .qcard figure img{max-height:28vh;object-fit:contain}
+.dp-game :is(#dp-end,.dp-lock,.dp-card) kbd{display:inline-block;font:700 13px/18px var(--read);min-width:20px;border:1px solid;border-radius:4px;vertical-align:middle;margin-left:6px}
+.dp-game #dp-hand kbd{position:absolute;right:8px;top:8px;color:var(--paper);background:var(--dark);border:1px solid var(--paper)}
+.dp-game #dp-hand button:focus-visible{outline:4px solid var(--amber);outline-offset:3px}
+}
+@media(min-width:1500px) and (min-height:900px) and (aspect-ratio > 1/1){
+.dp-game .qcard{--fs-stem:21px;--fs-body:18px}
+.dp-game .dp-body{padding:21px 23px 18px}
+.dp-game .dp-case dd{font-size:17px}
+.dp-game #dp-hint{font-size:17px;max-width:950px}
+.dp-game #dp-hand .dp-card{width:164px;padding:9px}
+.dp-game #dp-hand .dp-card b{font-size:27px}
+.dp-game #dp-hand .dp-card > span:last-child{font-size:16px;min-height:60px}
+.dp-game #dp-home:has(:nth-child(4)){grid-template-columns:340px repeat(3,252px)}
+.dp-game #dp-home button{min-height:80px;font-size:32px}
+.dp-game #dp-home small{font-size:16px}
+}
