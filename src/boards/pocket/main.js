@@ -14,6 +14,9 @@ const ID = 'deep-pocket', LAST = 'finale', QUIET = ['path', 'pick', 'charm', 'ca
 /* root: the hub's arcade stage. url(file): a file next to this one. Returns { close, phase, and what the tests read } */
 module.exports = function open(root, engine, url) {
   const page = openPage(root, new URL(url('icons.webp'), document.baseURI).href), $ = page.$, tried = id => (engine.state.seen || {})[id], last = id => { const a = tried(id); return a ? !!a.last : null; };      // the hub's record: { n, c, last }
+  for (const name of ['desk', 'desk-navy', 'desk-jade', 'desk-ivory']) {
+    page.el.style.setProperty('--' + name, `url("${new URL(url(name + '.webp'), document.baseURI).href}")`);
+  }
   const warn = () => { if (page.el.isConnected && !$('storage').open) $('storage').showModal(); };
   const save = saves.open(localStorage, Date.now, warn), sync = saves.sync(save, { ...server, onTake: () => refresh() });
   $('risk').onclick = () => $('storage').close();
@@ -485,6 +488,7 @@ module.exports = function open(root, engine, url) {
     const k = ev.key.toLowerCase(), d = +k, on = phase === 'question' ? now : phase === 'chart' ? day.sheet : null; let used = true;
     if (phase === 'opening' && (k === 'enter' || k === ' ') && t.closest?.('button')) return;
     if (phase === 'opening' && intro.key(k)) { /* the film's */ } else if (phase === 'place' && things.key(k)) view.show(); else if (k === 'escape') { if (['class', 'visit', 'waiting', 'rooms', 'decor', 'people', 'title', 'library', 'paper', 'board'].includes(phase)) home0(); else if (phase === 'place') { sound.play('tap'); W.rest(); home(true); } else leave(); } else if (['home', 'place', 'visit'].includes(phase) && view.key(k)) { /* looked around */ }
+    else if (phase === 'home' && d >= 1 && d <= 4 && !ev.altKey && !ev.ctrlKey && !ev.metaKey) page.all('#dp-home button')[d - 1]?.click();
     else if (on && d >= 1 && d <= 5) on.pick(d - 1); else if (on && k === 's') on.lock(true); else if (on && k === 'n') on.lock(false); else if (phase === 'chart' && k === 'b') on.box();
     else if (phase === 'play' && d >= 1 && d <= 9) { if (S.choose) takeOne(d - 1); else playCard(d - 1); } else if (phase === 'play' && k === 'e') endTurn();
     else if (['play', 'question'].includes(phase) && /^arrow(left|right)$/.test(k) && page.up().length > 1) point(k === 'arrowleft' ? -1 : 1);
