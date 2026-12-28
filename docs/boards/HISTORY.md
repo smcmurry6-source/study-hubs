@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-28 · Deep Pocket performance.** Timed the full clinic in both graphics modes. Adjusted frame pacing, clipped sprite drawing and added a high-density fallback. [Profile and results](verify/dp-21/README.md#rendering-performance).
+
+**2026-12-28 · Deep Pocket on short phones.** Rotated the Storm fight with four targets. Reserved room above questions and used the side panel from 480 pixels in landscape. Deferred canvas clearing until the next draw. Spaced background visitors on the street path. [Test steps](verify/dp-21/README.md#short-screen-stress-test).
+
 **2026-12-27 · Deep Pocket motion and clipping.** Kept the zoom center steady, fixed rainy indoor visitors,
 reserved both legs of room visits, and gave Simple graphics per-pixel clinic depth. Reframed large fights and
 reused the scrolling hand on short phones. [Screenshots and checks](verify/dp-21/README.md#motion-and-clipping).

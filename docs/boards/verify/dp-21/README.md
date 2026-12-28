@@ -25,3 +25,71 @@ Compare the right edge of each boss and the umbrella that used to cover a seated
 - `node --test tools/ci/game-people.test.js tools/ci/game-data.test.js` checks visit paths at all three levels, the camera anchor, hit pause, bouncing sparks and atlas bounds. The timing checks feed 30, 60 and 120 Hz steps, plus a 100 ms stall for sparks and hit pause. These are simulated frame intervals. Measure real frame pacing and input lag during the phone week.
 - Checked 3,527 sprite rectangles on 22 sheets. Every pair has at least two pixels of separation. A separate read of the lossless material images found no nonzero material indices outside the frames. Kept the existing outlines, lighting ramps and pixel density. The dither pattern follows the scene during pans.
 - The fights resolve by card and target. Attacks and thrown items have scripted contact times. Spark bounces use small movement steps. No changes to damage, timing rules or saves.
+
+## Short screen stress test
+
+[Question at 480 × 320](storm-landscape.png) · [Cards at 320 × 568](storm-portrait.png)
+
+Run `node tools/pocket/look.js /tmp/storm tight --region redline` with Chromium. A synthetic save starts the Storm fight.
+The test rotates the same question and hand through seven layouts. It checks the center of each target and the last
+card after scrolling. The screenshots also catch blank frames after a resize. Look at the area behind the labels.
+
+Before the fix, the question covered all four targets at 320 × 480 and 480 × 320. In landscape the hint also
+covered the targets when the hand arrived. Now the panel moves beside the fight at 480 pixels in short landscape
+windows, with smaller answer buttons and no portraits through 560 pixels. On short portrait screens the question
+scrolls below the target row. The canvas keeps its previous frame until a new one can be drawn.
+
+The browser uses software graphics. On a phone, repeat with touch, a long question, large text, and both graphics modes.
+Check the last card and the four targets after each turn of the phone. Include the shortest screen with browser controls visible.
+
+### Clinic traffic
+
+The stress scene used a rainy 390 × 844 practice with 14 level-three rooms, staff, regulars, two waiting patients,
+decorations and three friends. With the game clock at 3×, alternate between the waiting room and the back rooms
+every 2.5 seconds for ten seconds, then repeat with 4× CPU throttling. Measure intervals between world ticks after
+drawing, excluding the first interval. Traffic is randomized, so these short samples help find stalls and cannot
+predict phone performance.
+
+Walk-ins used to catch up to one another before reaching reception. Incoming regulars and walk-ins now share
+a 2.4-second spacing on the game clock and a common pace on the street. Cases keep their own timing.
+Instruments used for the check sampled walking positions before drawing. Check the shared aisles during the phone week.
+People going opposite ways can still cross at the same point, especially near reception.
+
+| Chromium graphics | CPU | Median interval | 95th percentile |
+|---|---|---|---|
+| Simple | Normal | 83 ms | 92 ms |
+| Simple | 4× slowdown | 85 ms | 120 ms |
+| WebGL on SwiftShader | Normal | 116 ms | 233 ms |
+| WebGL on SwiftShader | 4× slowdown | 139 ms | 168 ms |
+
+Across 385 sampled frames no two walkers heading in on the street at x = 68 beyond z = 200 were within six world
+units. Elsewhere 12 frames included a walker within one unit of another character. These counts include offscreen
+people and repeated frames. They measure proximity, not distinct visible collisions.
+
+### Rendering performance
+
+Run the guarded browser alone. Use `node tools/pocket/look.js /tmp/clinic profile` from the repository root.
+Add `--simple` for the canvas renderer or `--scale 2` for a double-density viewport. Each run visits the same
+two rooms four times in total and reports frame intervals for normal and throttled CPU speed. Check the
+reported mode and canvas width. Capture cost is outside the timing windows.
+
+In a before-and-after run on the two-core cloud computer, the rainy clinic had all rooms at level three,
+visitors and staff, and the game clock at 3×. Each row covers approximately ten seconds per version.
+Lower times mean smoother motion. These are intervals between submitted frames, not phone display measurements.
+
+| Renderer | CPU | Median before → after | 95th percentile before → after |
+|---|---|---|---|
+| Simple | Normal | 83 → 33 ms | 91 → 46 ms |
+| Simple | 4× slowdown | 87 → 40 ms | 151 → 79 ms |
+| WebGL via SwiftShader | Normal | 134 → 81 ms | 349 → 91 ms |
+| WebGL via SwiftShader | 4× slowdown | 249 → 102 ms | 417 → 142 ms |
+| WebGL via SwiftShader, 2× density | Normal | 201 → 79 ms | 366 → 91 ms |
+
+The old build was efe55a1a. Timing varies with CPU availability, scene motion and GPU emulation.
+Simple graphics now targets 30 frames per second where CPU time permits. WebGL still runs slowly on
+software graphics. Check touch, thermal behavior and display sharpness during the phone week. Compare the
+same room before and after zooming out, especially on a high-density phone.
+
+A separate input check sent 60 synthetic mouse presses during WebGL zooms. All 60 reached a capture listener
+in each build. At the 95th percentile, event timestamp to listener increased from 3.4 to 7.4 ms. This measures
+browser dispatch only. It excludes physical touch and time until the resulting picture appears.

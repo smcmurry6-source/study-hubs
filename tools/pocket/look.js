@@ -1,4 +1,6 @@
 // Pictures of the game to look at, from the built hub behind the CI guard: nothing here reaches the class's data.
+//   node tools/pocket/look.js <out dir> profile [--simple] [--scale 2]   run alone to measure crowded clinic frame intervals
+//   node tools/pocket/look.js <out dir> tight --region redline    rotate between short phones with four targets and a full hand
 //   node tools/pocket/look.js <out dir> moves <germ id>...            every move, a fall and a new friend, frame by frame, one sheet a germ
 //   node tools/pocket/look.js <out dir> <home|talk|map|meet|hello|boss|day>...  the screen it opens on, the story, the map at three levels, everyone you meet, a first hello, the bosses, a patient by day
 //   node tools/pocket/look.js <out dir> opening [--only winter]        the title, every beat of the film, and each step of the first day. With --beats 13,14 [--moments 6], only those beats of the film
@@ -24,7 +26,7 @@ const fs = require('node:fs'), path = require('node:path'), { chromium } = requi
 const root = path.resolve(__dirname, '../..'), src = path.join(root, 'src/boards/pocket/'), guard = require(path.join(root, 'tools/ci/no-leaks.js'));
 for (const f of fs.readdirSync(src + 'regions')) if (/^[a-z]+\.js$/.test(f)) require(src + 'regions/' + f);
 const N = require(src + 'rules/night.js'), tonight = require(src + 'rules/tonight.js'), queue = require(src + 'learn/queue.js'), GERM = require(src + 'data/germs.js'), { LESSONS } = require(src + 'data/lessons.js'), { scenes } = require(src + 'data/scenes.js'), ROOMS = require(src + 'data/rooms.js'), { REGIONS, ACTS } = require(src + 'data/regions.js');
-const calm = process.argv.includes('--still'), args = process.argv.slice(2).filter(a => a !== '--still'), flag = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; }, sizes = flag('--size', 'phone').split(','), asked = flag('--region', ''), region = asked || 'gumwood', sharp = +flag('--scale', 1), few = flag('--jobs', ''), moments = +flag('--moments', 1), beats = flag('--beats', ''), play = { from: +flag('--from', 0), right: +flag('--right', .7), every: +flag('--every', 900), stop: +flag('--stop', 40) }, only = (flag('--only', '') || 'winter,spring,summer,fall').split(','), out = args.shift(), what = args;
+const calm = process.argv.includes('--still'), args = process.argv.slice(2).filter(a => a !== '--still' && a !== '--simple'), flag = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; }, sizes = flag('--size', 'phone').split(','), asked = flag('--region', ''), region = asked || 'gumwood', sharp = +flag('--scale', 1), few = flag('--jobs', ''), moments = +flag('--moments', 1), beats = flag('--beats', ''), play = { from: +flag('--from', 0), right: +flag('--right', .7), every: +flag('--every', 900), stop: +flag('--stop', 40) }, only = (flag('--only', '') || 'winter,spring,summer,fall').split(','), out = args.shift(), what = args;
 const SIZE = { phone: [390, 844], small: [320, 568], side: [844, 390], laptop: [1366, 768], scene: [560, 460] };
 if (!out || !what.length) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(0, 20).join('\n')); process.exit(1); } fs.mkdirSync(out, { recursive: true });
 
@@ -52,6 +54,44 @@ const each = async (p, shot, name, E) => { for (let i = 0; i < E.length; i++) if
 const FRIENDLY = { asked: 1, ...Object.fromEntries(require(src + 'rules/friends.js').IDS.map(id => ['f:' + id, 5e5 + 1])) };      // nobody has a scene of their own to come
 const LASTNIGHT = (D => ({ ...Object.assign({}, ...REGIONS.map(({ id: r }) => ({ [`story:${r}`]: 3, ['wrap:' + r]: 1, ...Object.fromEntries([1, 2, 3].flatMap(k => ['before', 'after'].map(w => [`told:${r}:${k}:${w}`, D + 9]))) }))), ['season:' + only[0]]: 9999, open: 36, home1: D + 4, wait1: 60, mat: D + 3, home2: D + 2, seat: D + 2 }))(1e5 - Math.floor(Date.now() / 864e5));
 const JOBS = {
+  // Keep this single-page run separate from the concurrent screenshot jobs.
+  profile: () => [{ ...JOBS.place()[1], when: { day: '2027-04-22', hour: 10, weather: { rain: 1 } }, async run(p, shot) {
+    await phase(p, 'home');
+    await p.evaluate(async () => {
+      const w = window.game.world, get = window.BoardsPocketParts;
+      await Promise.all([w.people(), w.rooms(), w.decor()]);
+      const levels = Object.fromEntries(Object.keys(get('world/plan.js').ROOM).map(id => [id, 3]));
+      const { STAFF, REGULARS } = get('data/town.js');
+      w.showRooms(levels, {
+        staff: Object.keys(STAFF), regulars: Object.keys(REGULARS),
+        waiting: [{ id: 'a', n: 'folk0' }, { id: 'b', n: 'folk1' }], friends: ['gingi', 'trep', 'fuso']
+      });
+      w.things(get('rules/place.js').settle({ plant: 7, letter: 5, drawing: 4 }, levels, {}));
+      w.rest(); w.setSpeed(1);
+      window.framesMs = [];
+      let last = performance.now();
+      w.tick(() => { const now = performance.now(); window.framesMs.push(now - last); last = now; });
+    });
+    await p.waitForTimeout(1800);
+    await shot('crowd');
+    const client = await p.context().newCDPSession(p);
+    for (const rate of [1, 4]) {
+      await client.send('Emulation.setCPUThrottlingRate', { rate });
+      await p.evaluate(() => { window.framesMs.length = 0; window.game.world.setSpeed(3); });
+      for (let i = 0; i < 4; i++) {
+        await p.evaluate(at => window.game.world.closer(at, 4), i % 2 ? [65, 0, 160] : [180, 0, 260]);
+        await p.waitForTimeout(2500);
+      }
+      console.log(await p.evaluate(rate => {
+        const intervals = window.framesMs.slice(1).sort((a, b) => a - b);
+        if (!intervals.length) throw new Error('No frames rendered during the clinic run');
+        const ms = fraction => Math.round(intervals[Math.floor(intervals.length * fraction)]);
+        return { rate, simple: window.game.world.simple, frames: intervals.length, medianMs: ms(.5), p95Ms: ms(.95),
+          canvasWidth: document.querySelector('#dp-view').width };
+      }, rate));
+      await shot('clinic-' + rate);
+    }
+  } }],
   /* the opening: the title, new and with a practice behind it, every beat of the film, and each step of the first day, in the season --only says */
   opening: () => { const when = { day: DAYS[only[0]][1], hour: 11 }, go = async (p, k) => { while (await p.evaluate(() => window.game.intro.beat) < k) await p.keyboard.press('ArrowRight'); }; if (beats) return [{ title: 1, when, async run(p, shot) { await p.evaluate(() => window.game.world.setSpeed(1)); await p.click('#dp-new'); await p.click('#dp-hush'); await p.waitForSelector('#dp-line', { state: 'attached' }); await p.addStyleTag({ content: '.dp-dip{display:none}' }); await each(p, shot, 'opening-film', require(src + 'data/opening.js')); } }]; return [
     { title: 1, when, async run(p, shot) { await p.evaluate(() => window.game.world.setSpeed(1)); await p.waitForTimeout(500); await shot('opening-title'); await p.click('#dp-new'); await p.waitForTimeout(400); await shot('opening-title-sound'); await p.click('#dp-hush'); await p.waitForSelector('#dp-line', { state: 'attached' }); for (let i = 0; i < require(src + 'data/opening.js').length; i++) { await go(p, i); await p.waitForTimeout(1500); await shot(`opening-film-${String(i).padStart(2, '0')}`); } } },
@@ -165,6 +205,31 @@ const JOBS = {
   /* the Red Line: pulling out of Heart Central, under way, and into each station, by how much of it is well */
   ride: () => [0, 3].map(k => ({ save: save({ ...tale(k), ...done(3), ...met }, at('germ', Math.min(k, 2))), async run(p, shot) {
     await p.click('#dp-carry'); await phase(p, 'question'); await p.evaluate(() => { document.querySelector('#dp-panel').style.visibility = 'hidden'; window.game.world.setSpeed(1); }); for (const [turn, waits] of [[1, [300, 900, 1500]], [3, [700, 700, 1900]], [4, [1500, 3000]], [6, [3400]], [7, [4200]], [9, [1300, 2200]]]) { await p.evaluate(n => window.game.world.sprout(n), turn); for (const [i, ms] of waits.entries()) { await p.waitForTimeout(ms); await shot(`ride-${k}-${turn}-${i}`); } } } })),
+  // Rotate during a real question and again with a full hand, without reloading the fight.
+  tight: () => JOBS.boss().slice(-1).map(job => ({ ...job, async run(p, shot) {
+    await job.run(p, async name => {
+      for (const [width, height] of [[320, 480], [480, 320], [560, 320], [561, 320], [320, 568], [844, 390], [390, 844]]) {
+        await p.setViewportSize({ width, height });
+        // Wait for ResizeObserver and the following paint even on software WebGL.
+        await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+        await p.waitForTimeout(700);
+        const problems = await p.evaluate(() => {
+          const issues = [], hand = document.querySelector('#dp-hand'), last = hand.lastElementChild;
+          if (last && last.offsetWidth) hand.scrollLeft = hand.scrollWidth;
+          const tags = [...document.querySelectorAll('.dp-tag')].filter(t => t.offsetWidth);
+          for (const el of [...tags, last].filter(t => t && t.offsetWidth)) {
+            const r = el.getBoundingClientRect();
+            if (r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight ||
+                !el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))) issues.push([el.innerText, r.x, r.y, r.width, r.height, document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.outerHTML.slice(0, 80)]);
+          }
+          if (!tags.length && !document.querySelector('#dp-intent').offsetWidth) issues.push('missing enemy intent');
+          return issues;
+        });
+        await shot(name + '-' + width + 'x' + height);
+        if (problems.length) throw new Error(name + ' at ' + width + 'x' + height + ' covered ' + problems.join(', '));
+      }
+    });
+  } })),
   boss: () => [1, 3].map(k => ({ save: save({ ...tale(k - 1), ...done(3), ...met }, at('boss', k)), async run(p, shot) {
     await p.click('#dp-carry'); await phase(p, 'question'); await p.waitForTimeout(600); await shot(`boss-${k}-question`); await p.click(`#dp-panel [data-i="${await p.evaluate(() => window.game.question.answer)}"]`); await p.click('#dp-sure'); await p.waitForSelector('#dp-fight'); await p.waitForTimeout(500); await p.click('#dp-fight'); await phase(p, 'play'); await p.waitForTimeout(1200); await shot(`boss-${k}-cards`); } })),
 };
@@ -187,6 +252,7 @@ const moves = id => ({ size: 'scene', save: save({ ...tale(0), ...done(3), ...me
     const [width, height] = SIZE[j.size], ctx = await b.newContext({ viewport: { width, height }, deviceScaleFactor: sharp, reducedMotion: calm ? 'reduce' : 'no-preference', serviceWorkers: 'block' }); await guard(ctx); await ctx.routeWebSocket(/.*/, ws => ws.close());
     await ctx.route('**/*', r => { const u = new URL(r.request().url()); if (u.hostname !== '127.0.0.1') return r.fulfill({ json: [] }); const f = path.join(root, decodeURIComponent(u.pathname), u.pathname.endsWith('/') ? 'index.html' : ''); return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404 }); });
     const p = await ctx.newPage(); const told = new Set(); p.on('pageerror', e => { process.exitCode = 1; if (!told.has(e.message)) console.error(e.stack.split('\n').slice(0, 3).join(' ')); told.add(e.message); }); p.on('console', m => { if (m.type() === 'error') console.error(m.text().slice(0, 300)); });
+    if (process.argv.includes('--simple')) await p.addInitScript(() => localStorage.setItem('boards-pocket-simple', '1'));
     await p.addInitScript(w => { if (w) window.DP_WHEN = w; }, j.when); if (!j.title) await p.addInitScript(() => { let went = 0; setInterval(() => { const b = document.querySelector('#dp-continue') || went && document.querySelector('#dp-hush'); if (b) { went = 1; b.click(); } }, 60); });      // past the title
     await p.addInitScript(s => { localStorage.setItem('sh_pref_celebrate', 'off'); localStorage.setItem('sh_pref_pet', 'off'); if (s) localStorage.setItem('boards-pocket-v1', JSON.stringify(s)); let made; Object.defineProperty(window, 'BoardsPocket', { get: () => made && ((r, e, u) => window.game = made(r, e, u)), set: f => { made = f; } }); }, j.save);
     await p.goto('http://127.0.0.1/hubs/boards/#more/arcade/deep-pocket'); await p.waitForFunction(t => window.game && window.game.phase !== 'load' && (t || window.game.phase !== 'opening'), !!j.title, { timeout: 60000 }); await p.waitForTimeout(900); await p.evaluate(() => window.game.world.setSpeed(3));
