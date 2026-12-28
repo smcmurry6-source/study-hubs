@@ -292,6 +292,11 @@ async function home(browser, { width, height, still, dark }) {
     await phase(p, 'home'); await says('Summer day'); await p.evaluate(() => window.game.world.setSpeed(3)); assert.equal(await p.evaluate(() => window.game.save.far('season:summer')), 2027, 'summer is said hello to, once'); assert.equal(await p.innerText('#dp-now b'), '$700'); await look('summer');
     // its three ways on, each there and back, by tap and by Escape
     for (const [id, to] of [['tonight', 'title'], ['see', 'waiting'], ['build', 'rooms']]) { await p.click('#dp-' + id); await phase(p, to); assert.ok(!await p.isVisible('#dp-home')); await look(to); await p.waitForTimeout(400); if (id === 'see') await p.keyboard.press('Escape'); else await p.click('#dp-toPrac'); await phase(p, 'home'); assert.ok(await p.isVisible('#dp-home')); }
+    for (const [i, to] of ['title', 'waiting', 'rooms', 'board'].entries()) {
+      const key = String(i + 1);
+      assert.equal(await p.locator('#dp-home button').nth(i).getAttribute('aria-keyshortcuts'), key);
+      await p.keyboard.press(key); await phase(p, to); await p.keyboard.press('Escape'); await phase(p, 'home');
+    }
     // a tap on a room opens what's in it; a drag, the arrow keys and the wheel look around, and are never a tap
     let a = await steady('steri'); await p.mouse.click(a.x, a.y); await phase(p, 'rooms'); await p.waitForTimeout(400); await p.click('#dp-toPrac'); await phase(p, 'home'); a = await steady('wait'); await p.mouse.click(a.x, a.y); await phase(p, 'waiting'); await p.waitForTimeout(400); await p.click('#dp-toPrac'); await phase(p, 'home');
     a = await steady('steri'); await p.mouse.move(a.x, a.y); await p.mouse.down(); await p.mouse.move(a.x - 40, a.y - 10, { steps: 4 }); await p.mouse.up(); assert.equal(await p.evaluate(() => window.game.phase), 'home', 'a drag is not a tap'); let b = await steady('steri'); assert.ok(moved(a, b) > 12, 'a drag moves the practice');

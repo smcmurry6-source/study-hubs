@@ -1434,7 +1434,7 @@ const SHELL=`
 <ul id="dp-how"></ul>
 <h3>Eight words</h3><dl>${Object.entries(WORDS).map(([w,t])=>`<div><dt>${w}</dt><dd>${t}</dd></div>`).join('')}</dl>
 <div id="dp-mix" hidden><h3>Sound</h3>${[['music','Music'],['effects','Effects']].map(([k,t])=>`<label class="dp-vol"><span>${t}</span><input type="range" id="dp-${k}" min="0" max="100" step="5"></label>`).join('')}<p id="dp-doing"></p></div>
-<p class="dp-keys">Keys: 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 8 play an instrument, left and right pick a germ, E end turn, B the patient box, arrows look around the practice, + and − come closer and go further, 0 goes back. With something in your hand: arrows move it, R turns it, Enter puts it down, Delete puts it in the box, Escape puts it back.</p>
+<p class="dp-keys">Keys: 1 to 4 choose a practice action, 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 9 play an instrument, left and right pick a germ, E end turn, B the patient box, arrows look around the practice, + and − come closer and go further, 0 goes back. With something in your hand: arrows move it, R turns it, Enter puts it down, Delete puts it in the box, Escape puts it back.</p>
 <button type="button" class="dp-go" id="dp-helpClose">Got it</button></dialog>
 <dialog id="dp-storage" aria-labelledby="dp-storageH" aria-describedby="dp-storageText"><h2 id="dp-storageH">Progress at risk</h2>
 <p id="dp-storageText">This device couldn’t save your game. Keep this tab open, free up space and try again.</p>
@@ -1450,6 +1450,7 @@ module.exports=function page(root,icons) {
 const el=document.createElement('div');el.className='dp-game';el.tabIndex=-1;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Deep Pocket');el.dataset.phase='load';el.innerHTML=SHELL;el.style.setProperty('--icons',`url("${icons}")`);root.replaceChildren(el);
 const $=id=>el.querySelector('#dp-' + id),all=s=>[...el.querySelectorAll(s)],watch=new ResizeObserver(()=>layout());
 let W=null;
+for (const b of all('#dp-tools button,#dp-look button')) b.title=b.getAttribute('aria-label');
 const wide=()=>el.clientWidth > el.clientHeight && (el.clientWidth > 820 || (el.clientWidth >= 480 && el.clientHeight <= 500));
 const carsBelow=()=>el.clientWidth >= 1100 && el.clientHeight >= 690 && wide() && !$('tags').hidden && tags.some(t=>t.car);
 const handInset=()=>wide() && el.clientHeight > 500 ? 26 :0;
@@ -1458,7 +1459,7 @@ if (!W) return;
 const w=el.clientWidth,h=el.clientHeight,hd=$('hud'),pn=$('panel'),pl=$('play');
 if (!pl.hidden) {
 const hand=$('hand');
-const limit=h <= 670 && w <= 820 ? 3 :wide() && h <= 500 && w < 920 ? 5 :6;
+const limit=w <= 560 || h <= 670 && w <= 820 ? 3 :wide() && h <= 500 && w < 920 ? 5 :6;
 hand.classList.toggle('dp-lots',hand.childElementCount > limit);
 }
 const top=hd.hidden ? (wide() ? 0 :56) :hd.getBoundingClientRect().bottom - el.getBoundingClientRect().top - (wide() ? 40 :0),r={x:0,y:top,w,h:h - top,home:!$('home').hidden && wide()};
@@ -1514,7 +1515,7 @@ settle(p);void p.offsetWidth;p.hidden=false;$('play').hidden=$('home').hidden=$(
 }
 function home(now,list) {
 $('panel').hidden=$('play').hidden=true;hold(false);$('now').innerHTML=`<span>${esc(now.day)}</span><b>$${now.money.toLocaleString('en-US')}</b>`;const nav=$('home'),had=nav.contains(document.activeElement) && document.activeElement.id;
-nav.innerHTML=list.map((b,i)=>`<button type="button" id="dp-${b.id}" class="${i ? 'dp-plain' :'dp-go'}"><span>${esc(b.name)}</span><small>${esc(b.more)}</small>${b.n ? `<i>${b.n}</i>` :''}</button>`).join('');list.forEach(b=>{$(b.id).onclick=b.go;});
+nav.innerHTML=list.map((b,i)=>`<button type="button" id="dp-${b.id}" aria-keyshortcuts="${i + 1}" class="${i ? 'dp-plain' :'dp-go'}"><span>${esc(b.name)}</span><small>${esc(b.more)}</small>${b.n ? `<i>${b.n}</i>` :''}</button>`).join('');list.forEach(b=>{$(b.id).onclick=b.go;});
 nav.hidden=$('now').hidden=false;if (had && $(had.slice(3))) $(had.slice(3)).focus({preventScroll:true});else if (!nav.contains(document.activeElement)) el.focus({preventScroll:true});layout();
 }
 function bar(sel,v,max) {all(sel + ' i').forEach(i=>{i.style.transform=`scaleX(${Math.max(0,v / max)})`;});}
@@ -3594,6 +3595,9 @@ const {DEF}=require("data/instruments.js"),{LESSONS,taught,FOUND}=require("data/
 const ID='deep-pocket',LAST='finale',QUIET=['path','pick','charm','camp','peddler','encounter'];
 module.exports=function open(root,engine,url) {
 const page=openPage(root,new URL(url('icons.webp'),document.baseURI).href),$=page.$,tried=id=>(engine.state.seen || {})[id],last=id=>{const a=tried(id);return a ? !!a.last :null;};
+for (const name of ['desk','desk-navy','desk-jade','desk-ivory']) {
+page.el.style.setProperty('--' + name,`url("${new URL(url(name + '.webp'),document.baseURI).href}")`);
+}
 const warn=()=>{if (page.el.isConnected && !$('storage').open) $('storage').showModal();};
 const save=saves.open(localStorage,Date.now,warn),sync=saves.sync(save,{...server,onTake:()=>refresh()});
 $('risk').onclick=()=>$('storage').close();
@@ -3976,6 +3980,7 @@ if (ev.key === 'Tab') return trap(ev);if (ev.repeat && !(phase === 'place' && th
 const k=ev.key.toLowerCase(),d=+k,on=phase === 'question' ? now :phase === 'chart' ? day.sheet :null;let used=true;
 if (phase === 'opening' && (k === 'enter' || k === ' ') && t.closest?.('button')) return;
 if (phase === 'opening' && intro.key(k)) {} else if (phase === 'place' && things.key(k)) view.show();else if (k === 'escape') {if (['class','visit','waiting','rooms','decor','people','title','library','paper','board'].includes(phase)) home0();else if (phase === 'place') {sound.play('tap');W.rest();home(true);} else leave();} else if (['home','place','visit'].includes(phase) && view.key(k)) {}
+else if (phase === 'home' && d >= 1 && d <= 4 && !ev.altKey && !ev.ctrlKey && !ev.metaKey) page.all('#dp-home button')[d - 1]?.click();
 else if (on && d >= 1 && d <= 5) on.pick(d - 1);else if (on && k === 's') on.lock(true);else if (on && k === 'n') on.lock(false);else if (phase === 'chart' && k === 'b') on.box();
 else if (phase === 'play' && d >= 1 && d <= 9) {if (S.choose) takeOne(d - 1);else playCard(d - 1);} else if (phase === 'play' && k === 'e') endTurn();
 else if (['play','question'].includes(phase) && /^arrow(left|right)$/.test(k) && page.up().length > 1) point(k === 'arrowleft' ? -1 :1);

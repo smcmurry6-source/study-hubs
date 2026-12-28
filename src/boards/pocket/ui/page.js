@@ -31,7 +31,7 @@ const SHELL = `
   <ul id="dp-how"></ul>
   <h3>Eight words</h3><dl>${Object.entries(WORDS).map(([w, t]) => `<div><dt>${w}</dt><dd>${t}</dd></div>`).join('')}</dl>
   <div id="dp-mix" hidden><h3>Sound</h3>${[['music', 'Music'], ['effects', 'Effects']].map(([k, t]) => `<label class="dp-vol"><span>${t}</span><input type="range" id="dp-${k}" min="0" max="100" step="5"></label>`).join('')}<p id="dp-doing"></p></div>
-  <p class="dp-keys">Keys: 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 8 play an instrument, left and right pick a germ, E end turn, B the patient box, arrows look around the practice, + and − come closer and go further, 0 goes back. With something in your hand: arrows move it, R turns it, Enter puts it down, Delete puts it in the box, Escape puts it back.</p>
+  <p class="dp-keys">Keys: 1 to 4 choose a practice action, 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 9 play an instrument, left and right pick a germ, E end turn, B the patient box, arrows look around the practice, + and − come closer and go further, 0 goes back. With something in your hand: arrows move it, R turns it, Enter puts it down, Delete puts it in the box, Escape puts it back.</p>
   <button type="button" class="dp-go" id="dp-helpClose">Got it</button></dialog>
 <dialog id="dp-storage" aria-labelledby="dp-storageH" aria-describedby="dp-storageText"><h2 id="dp-storageH">Progress at risk</h2>
   <p id="dp-storageText">This device couldn’t save your game. Keep this tab open, free up space and try again.</p>
@@ -49,6 +49,7 @@ module.exports = function page(root, icons) {
   const $ = id => el.querySelector('#dp-' + id), all = s => [...el.querySelectorAll(s)], watch = new ResizeObserver(() => layout());
   let W = null;
   /* the sheet sits beside the scene, not under it: a laptop, or a phone on its side */
+  for (const b of all('#dp-tools button,#dp-look button')) b.title = b.getAttribute('aria-label');
   const wide = () => el.clientWidth > el.clientHeight && (el.clientWidth > 820 || (el.clientWidth >= 480 && el.clientHeight <= 500));
 
   const carsBelow = () => el.clientWidth >= 1100 && el.clientHeight >= 690 && wide() && !$('tags').hidden && tags.some(t => t.car);
@@ -58,9 +59,9 @@ module.exports = function page(root, icons) {
     if (!W) return;
     const w = el.clientWidth, h = el.clientHeight, hd = $('hud'), pn = $('panel'), pl = $('play');
     if (!pl.hidden) {
-      // Reuse the long-hand scroller on small phones so a second row cannot cover the fight.
+      // Leave room for the scene on narrow phones. The next card peeks in from the right.
       const hand = $('hand');
-      const limit = h <= 670 && w <= 820 ? 3 : wide() && h <= 500 && w < 920 ? 5 : 6;
+      const limit = w <= 560 || h <= 670 && w <= 820 ? 3 : wide() && h <= 500 && w < 920 ? 5 : 6;
       hand.classList.toggle('dp-lots', hand.childElementCount > limit);
     }
     const top = hd.hidden ? (wide() ? 0 : 56) : hd.getBoundingClientRect().bottom - el.getBoundingClientRect().top - (wide() ? 40 : 0), r = { x: 0, y: top, w, h: h - top, home: !$('home').hidden && wide() };
@@ -124,7 +125,7 @@ module.exports = function page(root, icons) {
   /* the practice with nothing over it. now: the day and the money. list: [{ id, name, more, n (how many wait), go }], the first one big */
   function home(now, list) {
     $('panel').hidden = $('play').hidden = true; hold(false); $('now').innerHTML = `<span>${esc(now.day)}</span><b>$${now.money.toLocaleString('en-US')}</b>`; const nav = $('home'), had = nav.contains(document.activeElement) && document.activeElement.id;
-    nav.innerHTML = list.map((b, i) => `<button type="button" id="dp-${b.id}" class="${i ? 'dp-plain' : 'dp-go'}"><span>${esc(b.name)}</span><small>${esc(b.more)}</small>${b.n ? `<i>${b.n}</i>` : ''}</button>`).join(''); list.forEach(b => { $(b.id).onclick = b.go; });
+    nav.innerHTML = list.map((b, i) => `<button type="button" id="dp-${b.id}" aria-keyshortcuts="${i + 1}" class="${i ? 'dp-plain' : 'dp-go'}"><span>${esc(b.name)}</span><small>${esc(b.more)}</small>${b.n ? `<i>${b.n}</i>` : ''}</button>`).join(''); list.forEach(b => { $(b.id).onclick = b.go; });
     nav.hidden = $('now').hidden = false; if (had && $(had.slice(3))) $(had.slice(3)).focus({ preventScroll: true }); else if (!nav.contains(document.activeElement)) el.focus({ preventScroll: true }); layout();
   }
 
