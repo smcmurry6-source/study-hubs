@@ -137,3 +137,32 @@ test('a contact pause ends inside the frame and sparks bounce consistently even 
   }
   for (const hz of [10, 30, 60]) eq(at(hz), at(120));
 });
+
+test('drawing follows main-thread load and GPU completion without slowing the game clock', () => {
+  const { canDraw } = require(src + 'world/motion.js');
+  for (const hz of [30, 60, 90, 120]) {
+    let frames = 0, last = 0;
+    for (let i = 1; i <= hz; i++) {
+      const now = i * 1000 / hz;
+      if (canDraw(now - last, 4, true, 0, 0)) { frames++; last = now; }
+    }
+    eq(frames, 30);
+    ok(canDraw(1000 / hz, 2, false, 1, 12));
+  }
+  ok(!canDraw(40, 25, true, 0, 0));
+  ok(canDraw(50, 25, true, 0, 0));
+  ok(!canDraw(120, 4, false, 1, 80));
+  ok(canDraw(81, 4, false, 0, 80));
+  ok(!canDraw(100, 4, false, 3, 12));
+});
+
+test('output density changes only after sustained GPU pressure or recovery', () => {
+  const output = require(src + 'world/motion.js').density();
+  for (let i = 0; i < 7; i++) eq(output(3, 80), 3);
+  eq(output(3, 20), 3);
+  for (let i = 0; i < 8; i++) output(3, 50);
+  eq(output(3, 25), 1);
+  eq(output(.8, 25), .8);
+  for (let i = 0; i < 179; i++) eq(output(2, 15), 1);
+  eq(output(2, 15), 2);
+});

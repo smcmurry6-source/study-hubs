@@ -77,6 +77,7 @@ and is the same origin:
 - **A sheet is two pictures** (DP-05): `<name>.webp` (material, shade, glow, exact) and `<name>-shape.webp` (surface direction and depth, half size, squeezed), so
   `game.json` names both. `pocket`, `burrow` and `clinic` load when the game opens, `gumwood` and the practice's `rooms` behind them; a night waits for its region.
   Every region has a script of its own, Gumwood too since DP-17 (`game/<id>.js`, at most 24 KB gzipped, from `src/boards/pocket/regions/`), run once when it's first needed. It has the region's film in it too (`world/<id>-film.js`, DP-15). A place can have things that happen by the turn (`sprout`: Papilla Meadows' mushroom, the Red Line's stations, DP-16). The main cast, people, Gumwood and the four seasons have their frames in `game/pocket.json`, `game/people.json`, `game/gumwood.json` and `game/<season>.json`, fetched with their pictures (`LATER` in `tools/boards/frames.cjs`).
+- The frame loop estimates main-thread drawing time separately from GPU completion. On slow WebGL devices it waits for outstanding work to finish. After eight submitted frames above 38 ms estimated GPU cost it caps the canvas at one backing pixel per CSS pixel. It restores native density after 180 consecutive frames below 18 ms. The HUD, camera coordinates and hit tests stay in CSS pixels. [Profile the clinic](../verify/dp-21/README.md#rendering-performance).
 - Simple graphics paints the clinic at scene resolution, comparing each visible pixel against the baked depth of furniture, rooms and people before nearest-neighbor scaling. It caches up to four megapixels of frames. Battle scenes keep the cheaper draw order.
 - `prototype/` holds the first sheets (1 MB, once). It is deleted from the branch at launch.
 
@@ -125,7 +126,7 @@ suite is `tools/release/game.js`, and `rls.js` checks what is closed).
 | Graphics memory / decoded sound | 96 MB / 60 MB. A region is let go when you leave it. *Sound at its most, measured with the real files at DP-10c: 48 MB in a boss's fight, 55 in Gumwood with everything on, 58 at the practice. To fit, everything but a bed outside a fight is decoded at 32 kHz* |
 | Battery | 30 frames a second when nothing moves for 5 seconds; stops when the page is hidden |
 
-Old phones without WebGL2, and anyone who chooses **Simple graphics**, get still scenes and the same game.
+Old phones without WebGL2, and anyone who chooses **Simple graphics**, get reduced motion and simpler lighting, with drawing capped near 30 frames per second.
 
 ## For everyone
 

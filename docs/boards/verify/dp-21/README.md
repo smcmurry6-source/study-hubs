@@ -65,3 +65,31 @@ People going opposite ways can still cross at the same point, especially near re
 Across 385 sampled frames no two walkers heading in on the street at x = 68 beyond z = 200 were within six world
 units. Elsewhere 12 frames included a walker within one unit of another character. These counts include offscreen
 people and repeated frames. They measure proximity, not distinct visible collisions.
+
+### Rendering performance
+
+Run the guarded browser alone. Use `node tools/pocket/look.js /tmp/clinic profile` from the repository root.
+Add `--simple` for the canvas renderer or `--scale 2` for a double-density viewport. Each run visits the same
+two rooms four times in total and reports frame intervals for normal and throttled CPU speed. Check the
+reported mode and canvas width. Capture cost is outside the timing windows.
+
+In a before-and-after run on the two-core cloud computer, the rainy clinic had all rooms at level three,
+visitors and staff, and the game clock at 3×. Each row covers approximately ten seconds per version.
+Lower times mean smoother motion. These are intervals between submitted frames, not phone display measurements.
+
+| Renderer | CPU | Median before → after | 95th percentile before → after |
+|---|---|---|---|
+| Simple | Normal | 83 → 33 ms | 91 → 46 ms |
+| Simple | 4× slowdown | 87 → 40 ms | 151 → 79 ms |
+| WebGL via SwiftShader | Normal | 134 → 81 ms | 349 → 91 ms |
+| WebGL via SwiftShader | 4× slowdown | 249 → 102 ms | 417 → 142 ms |
+| WebGL via SwiftShader, 2× density | Normal | 201 → 79 ms | 366 → 91 ms |
+
+The old build was efe55a1a. Timing varies with CPU availability, scene motion and GPU emulation.
+Simple graphics now targets 30 frames per second where CPU time permits. WebGL still runs slowly on
+software graphics. Check touch, thermal behavior and display sharpness during the phone week. Compare the
+same room before and after zooming out, especially on a high-density phone.
+
+A separate input check sent 60 synthetic mouse presses during WebGL zooms. All 60 reached a capture listener
+in each build. At the 95th percentile, event timestamp to listener increased from 3.4 to 7.4 ms. This measures
+browser dispatch only. It excludes physical touch and time until the resulting picture appears.

@@ -240,3 +240,4 @@ at the first unticked brief, on `claude/boards-hub`.
 
 - [x] 2026-12-28. Stress test rotation and crowded fights on short browser screens. [Test steps](../../docs/boards/verify/dp-21/README.md#short-screen-stress-test). Physical devices remain in DP-21.
 - [ ] DP-21 phone week. Check opposing walkers at reception and on shared aisles, including when the clinic is full. Check for a blank frame after rotation and for achievement messages covering health bars.
+- [x] 2026-12-28. Measured and improved frame pacing in the crowded practice. [Results and repeatable test](../../docs/boards/verify/dp-21/README.md#rendering-performance). Check touch and display quality on hardware during DP-21.

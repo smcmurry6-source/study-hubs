@@ -170,18 +170,29 @@
       let colors, depth, buffer;
       function compose(pic, r, x, y, z, o) {
         const { width: w, height: h, range } = pic, stride = layer.width;
-        const c = Math.cos(o.rot || 0), s = Math.sin(o.rot || 0), sx = o.sx || 1, sy = o.sy || 1;
+        const sx = o.sx || 1, sy = o.sy || 1;
+        // Clip axis-aligned frames once, including mirrors. Only transformed
+        // sprites need the inverse rotation and scale at each pixel.
+        const plain = !o.rot && Math.abs(sx) === 1 && sy === 1 && Number.isInteger(r[4]) && Number.isInteger(r[5]);
+        const c = Math.cos(o.rot || 0), s = Math.sin(o.rot || 0);
         const W = Math.max(r[4], w - r[4]) * Math.abs(sx), H = Math.max(r[5], h - r[5]) * Math.abs(sy);
         const dx = Math.ceil(Math.abs(c) * W + Math.abs(s) * H), dy = Math.ceil(Math.abs(s) * W + Math.abs(c) * H);
-        const right = Math.min(E.vw, x + dx), bottom = Math.min(E.vh, y + dy);
-        for (let j = Math.max(0, y - dy); j < bottom; j++) for (let i = Math.max(0, x - dx); i < right; i++) {
-          const a = i - x + .5, b = j - y + .5;
-          const u = Math.floor(r[4] + (a * c + b * s) / sx), v = Math.floor(r[5] + (b * c - a * s) / sy);
-          if (u < 0 || v < 0 || u >= w || v >= h || o.show < 1 && v < h * (1 - o.show)) continue;
-          const src = v * w + u, dst = j * stride + i;
-          if (!pic.colors[src]) continue;
-          const d = z + range[0] + pic.depth[src] * (range[1] - range[0]) / 255;
-          if (d >= depth[dst]) { depth[dst] = d; colors[dst] = pic.colors[src]; }
+        const left = x - (plain ? sx < 0 ? w - r[4] : r[4] : dx), top = y - (plain ? r[5] : dy);
+        const right = Math.min(E.vw, plain ? left + w : x + dx), bottom = Math.min(E.vh, plain ? top + h : y + dy);
+        const start = Math.max(0, left), cut = o.show < 1 ? Math.ceil(h * (1 - o.show)) : 0;
+        for (let j = Math.max(0, plain ? top + cut : top); j < bottom; j++) {
+          let src = (j - top) * w + (sx < 0 ? w - 1 - (start - left) : start - left);
+          for (let i = start, dst = j * stride + start; i < right; i++, dst++, src += sx) {
+            if (!plain) {
+              const a = i - x + .5, b = j - y + .5;
+              const u = Math.floor(r[4] + (a * c + b * s) / sx), v = Math.floor(r[5] + (b * c - a * s) / sy);
+              if (u < 0 || v < cut || u >= w || v >= h) continue;
+              src = v * w + u;
+            }
+            if (!pic.colors[src]) continue;
+            const d = z + range[0] + pic.depth[src] * (range[1] - range[0]) / 255;
+            if (d >= depth[dst]) { depth[dst] = d; colors[dst] = pic.colors[src]; }
+          }
         }
       }
       const skip = () => {};
@@ -192,6 +203,9 @@
         spr(n, f, x, y, z, o = {}) {
           if (!E.on(n)) return;
           const s = SPR[n], r = s.f[f]; if (!r || o && o.show === 0) return;
+          // Skip offscreen frames before decoding them into the portrait cache.
+          if (o && !o.rot && !o.sx && !o.sy &&
+              (x + r[2] < r[4] || x - r[4] > E.vw || y + r[3] < r[5] || y - r[5] > E.vh)) return;
           list.push({ n, f, x, y, z: o && o.show === 2 ? -Infinity : z, o: o || {}, r, sheet: s.sheet });
         },
         end({ scale, ox, oy, practice }) {
@@ -225,9 +239,9 @@
             ctx.drawImage(pic, -r[4], -r[5]);
           }
           if (practice) {
-            paint.putImageData(buffer, 0, 0);
+            paint.putImageData(buffer, 0, 0, 0, 0, E.vw, E.vh);
             ctx.setTransform(scale, 0, 0, scale, -ox * scale, -oy * scale);
-            ctx.drawImage(layer, 0, 0);
+            ctx.drawImage(layer, 0, 0, E.vw, E.vh, 0, 0, E.vw, E.vh);
             ctx.setTransform(1, 0, 0, 1, 0, 0);
             ctx.fillStyle = 'rgba(43,31,67,.18)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
           }

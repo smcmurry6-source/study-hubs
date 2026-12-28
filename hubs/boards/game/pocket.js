@@ -36,7 +36,20 @@ const paused = Math.min(dt, w.stopT / 1000);
 w.stopT = Math.max(0, w.stopT - paused * 1000);
 return dt - paused * .96;
 }
-module.exports = { follow, advance };
+function canDraw(elapsed, cpu, simple, pending, cost) {
+if (pending > (cost > 30 ? 0 : 2)) return false;
+return elapsed >= Math.max(simple ? 32 : 0, Math.min(80, 2 * cpu));
+}
+function density() {
+let count = 0, reduced = false;
+return (native, cost) => {
+const change = reduced ? cost > 0 && cost < 18 : cost > 38;
+count = change ? count + 1 : 0;
+if (count >= (reduced ? 180 : 8)) { reduced = !reduced; count = 0; }
+return reduced ? Math.min(native, 1) : native;
+};
+}
+module.exports = { follow, advance, canDraw, density };
 });
 def("world/engine.js", function(module, require){
 'use strict';
@@ -188,18 +201,27 @@ const layer = document.createElement('canvas'), paint = layer.getContext('2d');
 let colors, depth, buffer;
 function compose(pic, r, x, y, z, o) {
 const { width: w, height: h, range } = pic, stride = layer.width;
-const c = Math.cos(o.rot || 0), s = Math.sin(o.rot || 0), sx = o.sx || 1, sy = o.sy || 1;
+const sx = o.sx || 1, sy = o.sy || 1;
+const plain = !o.rot && Math.abs(sx) === 1 && sy === 1 && Number.isInteger(r[4]) && Number.isInteger(r[5]);
+const c = Math.cos(o.rot || 0), s = Math.sin(o.rot || 0);
 const W = Math.max(r[4], w - r[4]) * Math.abs(sx), H = Math.max(r[5], h - r[5]) * Math.abs(sy);
 const dx = Math.ceil(Math.abs(c) * W + Math.abs(s) * H), dy = Math.ceil(Math.abs(s) * W + Math.abs(c) * H);
-const right = Math.min(E.vw, x + dx), bottom = Math.min(E.vh, y + dy);
-for (let j = Math.max(0, y - dy); j < bottom; j++) for (let i = Math.max(0, x - dx); i < right; i++) {
+const left = x - (plain ? sx < 0 ? w - r[4] : r[4] : dx), top = y - (plain ? r[5] : dy);
+const right = Math.min(E.vw, plain ? left + w : x + dx), bottom = Math.min(E.vh, plain ? top + h : y + dy);
+const start = Math.max(0, left), cut = o.show < 1 ? Math.ceil(h * (1 - o.show)) : 0;
+for (let j = Math.max(0, plain ? top + cut : top); j < bottom; j++) {
+let src = (j - top) * w + (sx < 0 ? w - 1 - (start - left) : start - left);
+for (let i = start, dst = j * stride + start; i < right; i++, dst++, src += sx) {
+if (!plain) {
 const a = i - x + .5, b = j - y + .5;
 const u = Math.floor(r[4] + (a * c + b * s) / sx), v = Math.floor(r[5] + (b * c - a * s) / sy);
-if (u < 0 || v < 0 || u >= w || v >= h || o.show < 1 && v < h * (1 - o.show)) continue;
-const src = v * w + u, dst = j * stride + i;
+if (u < 0 || v < cut || u >= w || v >= h) continue;
+src = v * w + u;
+}
 if (!pic.colors[src]) continue;
 const d = z + range[0] + pic.depth[src] * (range[1] - range[0]) / 255;
 if (d >= depth[dst]) { depth[dst] = d; colors[dst] = pic.colors[src]; }
+}
 }
 }
 const skip = () => {};
@@ -210,6 +232,8 @@ begin(vw, vh) { list.length = 0; E.vw = vw; E.vh = vh; },
 spr(n, f, x, y, z, o = {}) {
 if (!E.on(n)) return;
 const s = SPR[n], r = s.f[f]; if (!r || o && o.show === 0) return;
+if (o && !o.rot && !o.sx && !o.sy &&
+(x + r[2] < r[4] || x - r[4] > E.vw || y + r[3] < r[5] || y - r[5] > E.vh)) return;
 list.push({ n, f, x, y, z: o && o.show === 2 ? -Infinity : z, o: o || {}, r, sheet: s.sheet });
 },
 end({ scale, ox, oy, practice }) {
@@ -243,9 +267,9 @@ ctx.scale(o.sx || 1, o.sy || 1);
 ctx.drawImage(pic, -r[4], -r[5]);
 }
 if (practice) {
-paint.putImageData(buffer, 0, 0);
+paint.putImageData(buffer, 0, 0, 0, 0, E.vw, E.vh);
 ctx.setTransform(scale, 0, 0, scale, -ox * scale, -oy * scale);
-ctx.drawImage(layer, 0, 0);
+ctx.drawImage(layer, 0, 0, E.vw, E.vh, 0, 0, E.vw, E.vh);
 ctx.setTransform(1, 0, 0, 1, 0, 0);
 ctx.fillStyle = 'rgba(43,31,67,.18)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
 }
@@ -1153,7 +1177,7 @@ return { spot, frame, tint, known, foot: at => iso(...at), dress(o) { wears = o;
 });
 def("world/index.js", function(module, require){
 'use strict';
-const { follow, advance } = require("world/motion.js");
+const { follow, advance, canDraw, density } = require("world/motion.js");
 const Engine = require("world/engine.js"), ART = require("world/atlas.js");
 const { clamp, lerp, rand, EASE } = require("world/kit.js");
 const sparks = require("world/sparks.js"), burrow = require("world/burrow.js"), clinic = require("world/clinic.js"), { stock } = require("rules/place.js"), seasons = require("data/seasons.js");
@@ -1161,7 +1185,8 @@ module.exports = async function open(o) {
 const cv = o.canvas, root = o.root; let calm = o.simple || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const V = { s: 3, ax: 160, ay: 160, x: 10, y: 0, ts: 3, tax: 160, tay: 160, tx: 10, ty: 0, dpr: 1, snap: true, near: 1, wide: false };
 const w = { E: null, V, calm, area: null, pace: 1, stopT: 0, shakeK: 0, flash: 0, flashC: [1, .97, .85], ab: 0, punch: 0, time: 0, span: null };
-let mode = 'fight', where = 'gumwood', last = 0, drawn = 0, owed = 0, tweens = [], raf = 0, closed = false, W = 1, H = 1;
+let mode = 'fight', where = 'gumwood', last = 0, drawn = -Infinity, cpu = 0, owed = 0, tweens = [], raf = 0, closed = false, W = 1, H = 1;
+const scale = density();
 const ticks = [], timers = new Set(), art = {};
 w.wait = ms => new Promise(r => { tweens.push({ t: 0, d: ms, f: null, r }); });
 w.tween = (ms, f, e = 'io') => new Promise(r => { f(0); tweens.push({ t: 0, d: ms, f: k => f(EASE[e](k)), r }); });
@@ -1209,8 +1234,11 @@ frameUp(V.snap || calm); V.snap = false;
 if (!calm) follow(V, 1 - Math.exp(-7 * real * Math.max(1, w.pace * .6)));
 w.shakeK = Math.max(0, w.shakeK - real * 26 * Math.max(1, w.pace)); w.flash = Math.max(0, w.flash - real * 2.6 * w.pace); w.ab = Math.max(0, w.ab - real * 9); w.punch = lerp(w.punch, 0, 1 - Math.exp(-7 * real));
 V.jx = w.shakeK > .3 ? rand(-1, 1) * w.shakeK * .6 : 0; V.jy = w.shakeK > .3 ? rand(-1, 1) * w.shakeK * .6 : 0;
-const left = w.E.waiting(now), slow = w.E.cost > 30; if (w.E.simple && now - drawn < 80) return; if (left > (slow ? 0 : 2) || (slow && now - drawn < w.E.cost * 2)) return;
-const width = Math.round(W * V.dpr), height = Math.round(H * V.dpr);
+const left = w.E.waiting(now);
+if (!canDraw(now - drawn, cpu, w.E.simple, left, w.E.cost)) return;
+const started = performance.now();
+const dpr = scale(V.dpr, w.E.cost);
+const width = Math.round(W * dpr), height = Math.round(H * dpr);
 if (cv.width !== width) cv.width = width;
 if (cv.height !== height) cv.height = height;
 drawn = now; dt = owed; owed = 0;
@@ -1220,8 +1248,9 @@ if (mode !== 'fight' && K.sky().s.name !== dressing) season();
 let env; if (mode === 'fight') env = w.film ? w.film.draw(dt) : B.drawFight(dt); else { const y = V.y; V.y = -y; env = K.drawPractice(dt); V.y = y; }
 [V.ax, V.ay, V.y] = k0;
 const c = mode === 'fight' ? view({ x: B.middle(), y: 40 }) : { x: V.ax * V.s, y: V.ay * V.s };
-w.E.end({ ...env, gx: Math.floor(fx), gy: Math.floor(fy), t: w.time, scale: V.s * V.dpr, ox: 1 + rx, oy: 1 + ry, zoom: calm ? 1 : 1 + w.punch, zx: c.x * V.dpr, zy: c.y * V.dpr, ab: calm ? 0 : w.ab, flash: calm ? 0 : w.flash, flashC: w.flashC });
+w.E.end({ ...env, gx: Math.floor(fx), gy: Math.floor(fy), t: w.time, scale: V.s * dpr, ox: 1 + rx, oy: 1 + ry, zoom: calm ? 1 : 1 + w.punch, zx: c.x * dpr, zy: c.y * dpr, ab: calm ? 0 : w.ab, flash: calm ? 0 : w.flash, flashC: w.flashC });
 w.E.sent(now); for (const f of ticks) f();
+cpu += (Math.min(80, performance.now() - started) - cpu) * .25;
 }
 const B = burrow(w), K = clinic(w); w.sky = K.sky; w.land = B.land; w.practice = K.drawPractice;
 let dressing = null, glance = 0;

@@ -2,7 +2,7 @@
    This file has what they share: time, tweens, the camera and the frame. open() draws until close(), which stops every
    loop and timer and gives the graphics memory back, so the game can be opened again on the same page. */
 'use strict';
-const { follow, advance } = require('./motion.js');
+const { follow, advance, canDraw, density } = require('./motion.js');
 const Engine = require('./engine.js'), ART = require('./atlas.js');
 const { clamp, lerp, rand, EASE } = require('./kit.js');
 const sparks = require('./sparks.js'), burrow = require('./burrow.js'), clinic = require('./clinic.js'), { stock } = require('../rules/place.js'), seasons = require('../data/seasons.js');
@@ -12,7 +12,8 @@ module.exports = async function open(o) {
   const cv = o.canvas, root = o.root; let calm = o.simple || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const V = { s: 3, ax: 160, ay: 160, x: 10, y: 0, ts: 3, tax: 160, tay: 160, tx: 10, ty: 0, dpr: 1, snap: true, near: 1, wide: false };
   const w = { E: null, V, calm, area: null, pace: 1, stopT: 0, shakeK: 0, flash: 0, flashC: [1, .97, .85], ab: 0, punch: 0, time: 0, span: null };
-  let mode = 'fight', where = 'gumwood', last = 0, drawn = 0, owed = 0, tweens = [], raf = 0, closed = false, W = 1, H = 1;
+  let mode = 'fight', where = 'gumwood', last = 0, drawn = -Infinity, cpu = 0, owed = 0, tweens = [], raf = 0, closed = false, W = 1, H = 1;
+  const scale = density();
   const ticks = [], timers = new Set(), art = {};
 
   w.wait = ms => new Promise(r => { tweens.push({ t: 0, d: ms, f: null, r }); });
@@ -71,13 +72,15 @@ module.exports = async function open(o) {
     if (!calm) follow(V, 1 - Math.exp(-7 * real * Math.max(1, w.pace * .6)));
     w.shakeK = Math.max(0, w.shakeK - real * 26 * Math.max(1, w.pace)); w.flash = Math.max(0, w.flash - real * 2.6 * w.pace); w.ab = Math.max(0, w.ab - real * 9); w.punch = lerp(w.punch, 0, 1 - Math.exp(-7 * real));
     V.jx = w.shakeK > .3 ? rand(-1, 1) * w.shakeK * .6 : 0; V.jy = w.shakeK > .3 ? rand(-1, 1) * w.shakeK * .6 : 0;
-    // The fight's clock runs on; only the drawing waits for a slow machine. Never more than three frames waiting to be drawn;
-    // and where one takes over 30 ms (no graphics chip, an old phone), the next waits as long again, so taps, sheets and
-    // text always get half the time
-    const left = w.E.waiting(now), slow = w.E.cost > 30; if (w.E.simple && now - drawn < 80) return; if (left > (slow ? 0 : 2) || (slow && now - drawn < w.E.cost * 2)) return;
+    // Simulation continues even when drawing is backlogged. Poll before reading
+    // cost so a newly completed GPU frame counts toward this decision.
+    const left = w.E.waiting(now);
+    if (!canDraw(now - drawn, cpu, w.E.simple, left, w.E.cost)) return;
+    const started = performance.now();
     // Resizing the backing store clears it. Keep the previous frame visible until
     // the renderer can replace it, especially while waiting for a slow GPU.
-    const width = Math.round(W * V.dpr), height = Math.round(H * V.dpr);
+    const dpr = scale(V.dpr, w.E.cost);
+    const width = Math.round(W * dpr), height = Math.round(H * dpr);
     if (cv.width !== width) cv.width = width;
     if (cv.height !== height) cv.height = height;
     drawn = now; dt = owed; owed = 0;
@@ -88,8 +91,9 @@ module.exports = async function open(o) {
     let env; if (mode === 'fight') env = w.film ? w.film.draw(dt) : B.drawFight(dt); else { const y = V.y; V.y = -y; env = K.drawPractice(dt); V.y = y; }
     [V.ax, V.ay, V.y] = k0;
     const c = mode === 'fight' ? view({ x: B.middle(), y: 40 }) : { x: V.ax * V.s, y: V.ay * V.s };
-    w.E.end({ ...env, gx: Math.floor(fx), gy: Math.floor(fy), t: w.time, scale: V.s * V.dpr, ox: 1 + rx, oy: 1 + ry, zoom: calm ? 1 : 1 + w.punch, zx: c.x * V.dpr, zy: c.y * V.dpr, ab: calm ? 0 : w.ab, flash: calm ? 0 : w.flash, flashC: w.flashC });
+    w.E.end({ ...env, gx: Math.floor(fx), gy: Math.floor(fy), t: w.time, scale: V.s * dpr, ox: 1 + rx, oy: 1 + ry, zoom: calm ? 1 : 1 + w.punch, zx: c.x * dpr, zy: c.y * dpr, ab: calm ? 0 : w.ab, flash: calm ? 0 : w.flash, flashC: w.flashC });
     w.E.sent(now); for (const f of ticks) f();
+    cpu += (Math.min(80, performance.now() - started) - cpu) * .25;
   }
 
   const B = burrow(w), K = clinic(w); w.sky = K.sky; w.land = B.land; w.practice = K.drawPractice;      // the last two are for a film (ending.js)
