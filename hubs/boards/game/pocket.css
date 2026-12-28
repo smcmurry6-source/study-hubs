@@ -536,3 +536,7 @@ box-shadow:calc(var(--px)*-1) 0 0 var(--c),var(--px) 0 0 var(--c),0 calc(var(--p
 .dp-game #dp-hand .dp-card{--s:60px}
 .dp-game #dp-hand.dp-lots{padding-bottom:12px}
 }
+@media(max-width:370px){
+.dp-game #dp-hand:not(.dp-lots) .dp-card{padding-inline:4px;overflow-wrap:anywhere}
+.dp-game #dp-hand:not(.dp-lots) .dp-card b{letter-spacing:-.3px}
+}
