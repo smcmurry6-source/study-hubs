@@ -11,15 +11,67 @@
 const { esc } = require('./kit.js'), HELP = require('../data/help.js'), { film: FILM, BEATS, SHEET } = require('../world/film.js'), queue = require('../learn/queue.js'), cases = require('../learn/cases.js'), { STEPS, FIX, SAY, ASKS } = require('../data/firstday.js'), { ROOM } = require('../world/plan.js'), ROOMS = require('../data/rooms.js'), { REGULARS } = require('../data/town.js'), { unitsOf } = require('../data/regions.js');
 const SCENES = [...new Set(BEATS.map(b => b.s))], EVENING = { winter: 16.4, spring: 18.7, summer: 19.3, fall: 17.6 };
 const EDGE = c => `3px 0 0 ${c},-3px 0 0 ${c},0 -3px 0 ${c},3px 3px 0 ${c},-3px 3px 0 ${c},3px 6px 0 ${c},-3px 6px 0 ${c},0 9px 0 ${c},3px 9px 0 ${c},-3px 9px 0 ${c}`;
+/* The crest and signal lamps are part of the menu frame, above the live street. */
+const crest = `<svg class="dp-crest" aria-hidden="true" viewBox="0 0 84 20" shape-rendering="crispEdges">
+  <path fill="#ffcf69" d="M4 12h22v1H4zm8 3h15v1H12zm46-3h22v1H58zm-1 3h15v1H57zM1 11h2v3H1zm80 0h2v3h-2z"/>
+  <path fill="#ffdc72" stroke="#301837" stroke-width="2" d="M29 5h4v2h3v2h2V6h2V2h4v4h2v3h2V7h3V5h4v5h-2v5h-1v4H32v-4h-1v-5h-2z"/>
+  <path fill="#e78239" d="M31 8h2v4h18V8h2v6H31zm2 9h18v2H33z"/>
+  <path fill="#fff8cb" d="M30 5h3v2h-3zm21 0h3v2h-3zM41 1h2v4h-2zm-8 13h18v1H33z"/>
+  <path fill="#833950" d="M40 10h4v2h2v4h-2v2h-4v-2h-2v-4h2z"/>
+  <path fill="#35d6c2" d="M41 11h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/>
+  <path fill="white" d="M40 12h2v2h-2zM22 4h1v5h-1zm-2 2h5v1h-5zm41-2h1v5h-1zm-2 2h5v1h-5z"/>
+</svg>`;
+const lamp = `<svg aria-hidden="true" viewBox="0 0 16 22" shape-rendering="crispEdges">
+  <path fill="#251737" d="M6 0h4v3h2v2h2v2h2v3h-2v8h-2v2H9v2H7v-2H4v-2H2v-8H0V7h2V5h2V3h2z"/>
+  <path fill="#aa5050" d="M5 4h6v2h2v2H3V6h2zM4 17h8v2H4z"/>
+  <path fill="#ff9a37" d="M3 10h10v6H3zM6 3h4v1H6z"/>
+  <path fill="#ffda69" d="M4 10h8v5H4zM1 8h14v1H1z"/>
+  <path fill="#fffdd0" d="M6 10h4v5H6zM4 6h3v1H4z"/>
+</svg>`;
+const titleFrame = `<div class="dp-dusk" aria-hidden="true"><i>${lamp}</i><i>${lamp}</i></div>
+<h1 class="dp-name">${crest}<span>Crown</span> <span>Harbor</span></h1><nav class="dp-first" aria-label="Crown Harbor"></nav>`;
 const CSS = `
 .dp-game #dp-open{position:absolute;inset:0;z-index:5;pointer-events:none}.dp-game #dp-open>*{pointer-events:auto}
 .dp-game.dp-intro #dp-tools{top:13px!important;right:13px!important;left:auto!important;bottom:auto!important}.dp-game.dp-film1 #dp-helpBtn{display:none}
-.dp-game .dp-name{position:absolute;left:0;right:0;top:clamp(20px,7.5vh,84px);margin:0;text-align:center;font:400 clamp(76px,15vmin,150px)/.78 var(--pix);letter-spacing:1px;color:#fff7e2;pointer-events:none!important;text-shadow:0 3px 0 #ead9cc,0 6px 0 #c9a6b8,${EDGE('#48243a')},0 14px 0 #cd6777,4px 12px 0 #cd6777,-4px 12px 0 #cd6777}
-.dp-game .dp-name span{display:inline-block}.dp-game .dp-name span+span{color:#ffd977;text-shadow:0 3px 0 #ee9238,0 6px 0 #c2632f,${EDGE('#48243a')},0 14px 0 #cd6777,4px 12px 0 #cd6777,-4px 12px 0 #cd6777}
-.dp-game .dp-first{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(440px,100%);padding:0 17px clamp(18px,5vh,46px);display:grid;gap:14px}
-.dp-game .dp-first p{padding:9px 13px 11px;background:var(--dark);color:#fff7e6;text-align:center;font:400 23px/1.15 var(--pix)}
-.dp-game .dp-first .dp-go{min-height:58px;font-size:31px}.dp-game .dp-first .dp-lock{font-size:25px;--c:var(--dark)}.dp-game .dp-first .dp-lock:not(.dp-sure){background:var(--paper);color:var(--plum);border-color:var(--line)}
-.dp-game .dp-first>div{display:grid;grid-template-columns:1fr 1fr;gap:16px}.dp-game .dp-first>div>:only-child{grid-column:1/-1}
+.dp-game #dp-open .dp-dusk{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#100d32bb,transparent 36%,transparent 63%,#100d32ed),radial-gradient(ellipse,transparent 53%,#21133694)}
+.dp-game .dp-dusk i{position:absolute;top:0;left:7%;width:clamp(26px,4vw,74px);padding-top:clamp(82px,16vh,190px)}
+.dp-game .dp-dusk i+i{left:auto;right:7%}
+.dp-game .dp-dusk i:before{content:"";position:absolute;top:0;bottom:0;left:46%;width:8%;background:#261634;border-left:2px solid #935452}
+.dp-game .dp-dusk svg{position:relative;display:block;width:100%;filter:drop-shadow(0 0 12px #ff973bcc)}
+.dp-game .dp-name{position:absolute;left:0;right:0;top:2.5vh;margin:0;text-align:center;font:400 min(12.5vw,14vh,170px)/.82 var(--pix);color:#fff8df;pointer-events:none!important;text-shadow:0 3px #f5cebf,0 6px #be8898,${EDGE('#301737')},0 13px #933b53}
+.dp-game .dp-crest{display:block;width:1.94em;margin:0 auto .04em;filter:drop-shadow(0 3px #572744)}
+.dp-game .dp-name span{display:inline-block;filter:drop-shadow(0 5px 0 #241533)}
+.dp-game .dp-name span+span{color:#ffdf77;text-shadow:0 3px #ffac42,0 6px #d76933,${EDGE('#301737')},0 13px #9f3943}
+.dp-game .dp-first{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(410px,100%);padding:0 22px clamp(24px,6vh,68px);display:grid;gap:16px}
+.dp-game .dp-first p{padding:9px 13px 11px;background:#211735f5;color:#fff7e6;text-align:center;font:400 23px/1.12 var(--pix)}
+.dp-game .dp-first button.dp-go,.dp-game .dp-first button.dp-lock{position:relative;font:400 26px/1 var(--pix);color:#fff1cf;background:linear-gradient(#463056,#291d42);border:3px solid #ad7880;box-shadow:0 4px #170f2d,0 -4px #170f2d,4px 0 #170f2d,-4px 0 #170f2d,0 8px #110921,inset 0 3px #ffffff26}
+.dp-game .dp-first button.dp-go{min-height:65px;font-size:36px;letter-spacing:1px;background:linear-gradient(#ffdf77 48%,#ffc456 49%);border-color:#fff5b5 #e69a36 #bf582e #ffdc6a;color:#361939;text-shadow:0 2px #ffef9c;box-shadow:0 4px #853b37,0 -4px #311835,4px 0 #311835,-4px 0 #311835,0 9px #160e2a,inset 0 3px #fff5b5}
+.dp-game .dp-first .dp-go:first-child:before,.dp-game .dp-first .dp-go:first-child:after{content:"";position:absolute;top:50%;left:6%;width:9px;height:9px;background:#127979;box-shadow:0 0 0 2px #643044,2px 2px 0 2px #fff4a4;transform:translateY(-50%) rotate(45deg)}
+.dp-game .dp-first .dp-go:after{right:6%;left:auto}
+.dp-game .dp-first button:focus-visible{outline:3px solid #8affea;outline-offset:8px}
+.dp-game .dp-first button:active{transform:translateY(4px);margin-bottom:0}
+.dp-game .dp-first>div{display:grid;grid-template-columns:2fr 3fr;gap:16px}.dp-game .dp-first>div>:only-child{grid-column:1/-1}
+@media(prefers-reduced-motion:no-preference){
+  .dp-game .dp-dusk i{transform-origin:top;animation:dp-sway 5s ease-in-out infinite alternate}
+  .dp-game .dp-dusk i+i{animation-delay:-3s}
+  .dp-game .dp-crest{animation:dp-floatCrown 3s steps(4) infinite alternate}
+  @keyframes dp-sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+  @keyframes dp-floatCrown{to{transform:translateY(-5px)}}
+}
+@media(max-width:950px){.dp-game .dp-name{top:72px;font-size:min(13vw,12vh)}}
+@media(max-width:580px) and (min-height:560px){
+  .dp-game .dp-name{font-size:min(23vw,11vh);padding:0 16vw}
+  .dp-game .dp-dusk i{padding-top:19vh;width:8vw}
+  .dp-game .dp-first button.dp-lock{font-size:22px;padding-inline:4px}
+}
+@media(max-height:559px){
+  .dp-game .dp-name{top:12px;font-size:min(12vh,9vw);right:clamp(0px,680px - 100vw,170px)}
+  .dp-game .dp-dusk i,.dp-game .dp-crest{display:none}
+  .dp-game .dp-first button.dp-go{min-height:50px;font-size:25px;letter-spacing:0}
+  .dp-game .dp-first button.dp-lock{font-size:21px;padding-inline:4px}
+  .dp-game .dp-first{gap:12px;padding-bottom:20px}
+  .dp-game .dp-first p{font-size:19px}
+}
 .dp-game .dp-reel{position:absolute;inset:0;cursor:pointer}
 .dp-game .dp-band{position:absolute;left:0;right:0;bottom:0;height:var(--band);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;padding:10px max(16px,calc(50vw - 470px)) 14px;background:#170c22;box-shadow:0 -3px 0 #48243a,0 -6px 0 #170c22;color:#fff7e6}
 .dp-game .dp-band p{font:400 31px/1.06 var(--pix);text-wrap:balance}.dp-game .dp-band p b{display:block;margin-bottom:4px;font:400 22px/1 var(--pix);color:var(--amber)}.dp-game .dp-band p.dp-told{color:#f3d9c0}
@@ -29,14 +81,20 @@ const CSS = `
 .dp-game .dp-dip{position:absolute;inset:0;background:#0d0615;pointer-events:none!important;opacity:0;animation:dp-dip .7s linear}@keyframes dp-dip{0%,20%{opacity:1}100%{opacity:0}}
 @media(max-aspect-ratio:1/1){.dp-game .dp-band{grid-template-columns:1fr;grid-template-rows:1fr auto;padding:12px 16px 14px}.dp-game .dp-band p{font-size:29px}.dp-game .dp-band div{justify-content:space-between}}
 @media(max-width:379px){.dp-game .dp-band p{font-size:25px}.dp-game .dp-band{padding:10px 13px 12px}}
-@media(max-height:500px) and (min-aspect-ratio:1/1){.dp-game .dp-name{top:14px;font-size:66px}.dp-game .dp-band p{font-size:25px}.dp-game .dp-band p b{font-size:19px;margin-bottom:1px}.dp-game .dp-first{width:min(700px,calc(100% - 24px));grid-auto-flow:column;grid-auto-columns:1fr;align-items:end;padding-bottom:16px}.dp-game .dp-first p{grid-column:1/-1;grid-row:1;font-size:21px}.dp-game .dp-first .dp-go{min-height:52px;font-size:26px}.dp-game .dp-first .dp-lock{font-size:22px}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.dp-game .dp-band p{font-size:25px}.dp-game .dp-band p b{font-size:19px;margin-bottom:1px}.dp-game .dp-first{width:min(700px,calc(100% - 24px));grid-auto-flow:column;grid-auto-columns:1fr;align-items:end;padding-bottom:16px}.dp-game .dp-first p{grid-column:1/-1;grid-row:1;font-size:21px}.dp-game .dp-first .dp-go{min-height:52px;font-size:26px}.dp-game .dp-first .dp-lock{font-size:22px}}
+@media(max-height:559px){
+  .dp-game .dp-first:has(>button:only-child){width:min(380px,95%)}
+  .dp-game .dp-first>div{gap:10px}
+  .dp-game .dp-first:has(>div){grid-auto-columns:2fr 3fr}
+}
+@media(max-height:559px) and (max-width:510px){
+  .dp-game .dp-name{top:70px;right:0;font-size:12vw}
+}
 /* a thing to tap in the scene: the one that's lit */
 .dp-game .dp-hot1{position:absolute;left:0;top:0;min-width:64px;min-height:60px;padding:6px 8px;display:grid;justify-items:center;align-content:end;gap:2px;background:none;color:#fff7e6;font:400 23px/1 var(--pix)!important}
 .dp-game .dp-hot1 span{padding:3px 9px 5px;background:var(--dark)}.dp-game .dp-hot1::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:150px;height:150px;margin:-82px 0 0 -75px;background:radial-gradient(circle,rgba(255,214,120,.85),rgba(255,190,90,.34) 42%,transparent 68%);animation:dp-glow 1.5s ease-in-out infinite}
 @keyframes dp-glow{50%{transform:scale(.72);opacity:.62}}.dp-game .dp-hot1 img{height:78px;filter:drop-shadow(3px 0 0 #48243a) drop-shadow(-3px 0 0 #48243a) drop-shadow(0 3px 0 #48243a) drop-shadow(0 -3px 0 #48243a)}
 @media(max-aspect-ratio:1/1){.dp-game .dp-jar{gap:10px}.dp-game .dp-jar img{width:46px;height:56px}.dp-game .dp-jar h2{font-size:28px}.dp-game .dp-jar strong{font-size:40px}.dp-game .dp-fix{padding:6px 11px 8px!important}.dp-game[data-phase=opening] .dp-cards3{gap:11px;margin-top:10px}}
-@media(max-width:740px){.dp-game .dp-name{top:max(63px,7.5vh)}}
-@media(max-width:430px){.dp-game .dp-name{padding:0 24px}}
 @media(max-width:359px){.dp-game .dp-jar h2{font-size:23px}.dp-game .dp-jar strong{font-size:34px}}
 .dp-game .dp-sign{display:block;padding:8px 13px 10px;background:#b2303f;color:#fff7e6;font:400 31px/1 var(--pix);border:4px solid;border-color:#f4c98a #b47953 #6d3a45 #d79d6d;box-shadow:-3px 0 0 var(--dark),3px 0 0 var(--dark),0 -3px 0 var(--dark),0 3px 0 var(--dark)}.dp-game .dp-sign.dp-yes{background:var(--teal);animation:dp-turn .4s steps(6)}@keyframes dp-turn{0%{transform:scaleX(1)}50%{transform:scaleX(0)}}
 .dp-game .dp-jar{display:flex;align-items:center;gap:14px}.dp-game .dp-jar img{width:64px;height:76px;object-fit:contain}.dp-game .dp-jar strong{flex:none;margin-left:auto;font:400 46px/1 var(--pix);color:var(--teal)}.dp-game .dp-jar strong.dp-out{color:var(--coral)}
@@ -61,7 +119,7 @@ module.exports = function opening(g) {
   async function title() {
     const begun = far() >= 1, mine = any() || begun; if (!mine) { try { await fetched(); } catch (e) { /* the practice as it was, then */ } } if (!el.isConnected || on && on !== 'title') return;
     if (any() || far() > 34) { g.stand(); W.wide(true); } else if (begun || !ready) { enter(); W.wide(true); } else { if (!film) reel(); film.go(-1); }
-    set('title', '<h1 class="dp-name"><span>Crown</span> <span>Harbor</span></h1><nav class="dp-first" aria-label="Crown Harbor"></nav>'); sound.song('theme'); menu(); page.say('Crown Harbor');
+    set('title', titleFrame); sound.song('theme'); menu(); page.say('Crown Harbor');
   }
   const nav = html => { box.querySelector('.dp-first').innerHTML = html; if (film && W.film0) film.low = box.querySelector('.dp-first').offsetHeight * .55; else page.layout(); const b = box.querySelector('.dp-first button'); if (b) b.focus({ preventScroll: true }); };
   function menu() {

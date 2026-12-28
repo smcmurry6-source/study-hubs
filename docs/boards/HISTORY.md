@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-28 · Crown Harbor title screen
+
+The opening menu frames the live practice with two swinging lamps and a jeweled crown. Reduced motion keeps both still. The gold button starts or resumes the game. The save format, link and opening sequence are unchanged. Check the [title captures](verify/dp-21/README.md) during phone week.
+
 ### 2026-12-28 · Deep Pocket follow-up
 
 Added reviewed study notes to all 60 instruments, private arcade bonuses on ordinary nights, 60 room details and four seasonal scenes after Door. Boards Home links directly to the game. About and Ask Timmy cover play, privacy and credits. [Checks and hosting](verify/dp-21/README.md#boards-home-and-hosting-december-28). The schema snapshot for v110 and v111 is in PR #768. Keep v112 pending until main serves the art. Phone week and listening remain open.
