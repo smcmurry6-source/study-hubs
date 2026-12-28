@@ -16,7 +16,7 @@ module.exports = function later({ get, ...how }) {
   for (const k of MISSED) me[k] = (...a) => { if (real) real[k](...a); };
   (function ask() {
     if (closed || !here) return;
-    get().then(player => { if (closed) return; // A promise callback is no longer the iPhone tap. Carry consent forward and
+    get().then(player => { if (closed) return;    // A promise callback is no longer the iPhone tap. Carry consent forward and
       // let the player's gesture listeners create the context on the next tap.
       real = player({ ...how, on: wanted }); for (const [k, a] of told.values()) real[k](...a); told.clear(); }, () => { lost = true; setTimeout(ask, AGAIN); });
   })();

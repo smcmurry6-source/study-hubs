@@ -233,7 +233,8 @@ at the first unticked brief, on `claude/boards-hub`.
 ## Outcome
 
 - 2026-12-27. DP-21 browser pass and [phone guide](../../docs/boards/verify/dp-21/README.md). The hosted fixture preview is the trial build. The separate Claude artifact update remains pending.
-- [ ] Sam and friends play for seven days. Record dates, real screen-reader and iPhone results, issues and retests here. Fix findings before checking DP-21 or starting DP-21b.
+- [x] Sam completed the playtest and reported “Looks good.” No issues reported.
+- [ ] Confirm friend coverage for the seven-day trial. Record dates, real screen-reader and iPhone results, issues and retests here. Fix findings before checking DP-21 or starting DP-21b.
 
 - [x] 2026-12-27. Deep Pocket motion and clipping pass on synthetic saves. Fixed clinic paths and depth, camera drift, combat framing and timing.
   [Pictures, regression tests and remaining phone checks](../../docs/boards/verify/dp-21/README.md#motion-and-clipping). Keep DP-21 and DP-21b open.
@@ -241,3 +242,4 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] 2026-12-28. Stress test rotation and crowded fights on short browser screens. [Test steps](../../docs/boards/verify/dp-21/README.md#short-screen-stress-test). Physical devices remain in DP-21.
 - [ ] DP-21 phone week. Check opposing walkers at reception and on shared aisles, including when the clinic is full. Check for a blank frame after rotation and for achievement messages covering health bars.
 - [x] 2026-12-28. Measured and improved frame pacing in the crowded practice. [Results and repeatable test](../../docs/boards/verify/dp-21/README.md#rendering-performance). Check touch and display quality on hardware during DP-21.
+- [x] Walkers step aside on shared paths. Hub messages move below the health bars during fights. Check the revised behavior on hardware with the other DP-21 retests.

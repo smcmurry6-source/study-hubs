@@ -215,6 +215,14 @@ const JOBS = {
         await p.waitForTimeout(700);
         const problems = await p.evaluate(() => {
           const issues = [], hand = document.querySelector('#dp-hand'), last = hand.lastElementChild;
+          const toast = document.createElement('div');
+          toast.className = 'hx-toast is-party';
+          toast.textContent = 'Achievement unlocked';
+          document.querySelector('.hx-toasts').append(toast);
+          toast.style.animation = 'none';
+          const hud = document.querySelector('#dp-hud').getBoundingClientRect();
+          if (!hud.height || toast.getBoundingClientRect().top < hud.bottom) issues.push('achievement over health bars');
+          toast.remove();
           if (last && last.offsetWidth) hand.scrollLeft = hand.scrollWidth;
           const tags = [...document.querySelectorAll('.dp-tag')].filter(t => t.offsetWidth);
           for (const el of [...tags, last].filter(t => t && t.offsetWidth)) {
