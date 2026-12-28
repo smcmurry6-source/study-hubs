@@ -203,7 +203,15 @@ async function stops(browser, { width, height, still, dark }) {
       await p.evaluate(s => { localStorage['boards-pocket-v1'] = s; }, JSON.stringify({ v: 2, born: { t: 0 }, purse: { d: { n: 1, earned: 5000, fights: 12, wins: 8 } }, bought: { 'steri:1': 200 }, best, last: { night: { at: 1, v } }, clinic: { rooms: {} } })); await p.evaluate(url => { location.href = url; location.reload(); }, GAME).catch(() => {});
       const carry = async () => { await phase(p, 'title'); await p.evaluate(() => window.game.world.setSpeed(8)); await p.waitForSelector('#dp-carry'); await p.waitForTimeout(400);
         // the germs' tags are in their places as they appear, not once the scene is next drawn, which a slow machine puts off
-        await p.evaluate(() => { window.piled = 0; new MutationObserver(() => { const t = [...document.querySelectorAll('.dp-tag')].map(b => b.getBoundingClientRect()).filter(r => r.width); if (t.some((r, i) => t.some((q, k) => k > i && Math.abs(r.left - q.left) < r.width / 2))) window.piled++; }).observe(document.querySelector('#dp-tags'), { childList: true });
+        await p.evaluate(() => {
+          window.piled = 0;
+          // A boss can be above a minion. Check actual rectangles in both axes, including
+          // four pixels of clearance for the target border. Left edges alone miss wide tags.
+          new MutationObserver(() => {
+            const tags = [...document.querySelectorAll('.dp-tag')].map(b => b.getBoundingClientRect()).filter(r => r.width);
+            const close = (a, b) => a.left < b.right + 4 && b.left < a.right + 4 && a.top < b.bottom + 4 && b.top < a.bottom + 4;
+            if (tags.some((a, i) => tags.slice(i + 1).some(b => close(a, b)))) window.piled++;
+          }).observe(document.querySelector('#dp-tags'), { childList: true });
           // and out from under a sheet that opens beside them, or below them on a phone, or a hand that's dealt, as it comes (on the smallest, with the tallest sheet, only a tag's foot is behind it)
           window.under = 0; const panel = document.querySelector('#dp-panel'), play = document.querySelector('#dp-play'), middles = () => [...document.querySelectorAll('.dp-tag')].map(b => b.getBoundingClientRect()).filter(r => r.width).map(r => r.top + r.height / 2);
           new MutationObserver(() => { if (play.offsetHeight && middles().some(y => y > play.offsetTop + (innerWidth > innerHeight ? 26 : -4))) window.under++; }).observe(play, { attributes: true, attributeFilter: ['hidden'], childList: true, subtree: true });

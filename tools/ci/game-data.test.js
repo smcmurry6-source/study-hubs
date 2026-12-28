@@ -136,6 +136,25 @@ test('every day of four years: the practice is in the season the site says, it t
   }
   eq(seen.size, 4); ok(Math.min(...hot) > 75, 'the sun is high in June'); eq(S.season('2027-02-01').year, 2026, 'one winter, over New Year');
 });
+test('every frame fits its sheet with two pixels between neighboring frames', () => {
+  const pocket = path.join(root, 'src/boards/pocket');
+  const sheets = { ...require(path.join(pocket, 'world/atlas.js')).sheets };
+  for (const dir of ['regions', 'world']) {
+    for (const f of fs.readdirSync(path.join(pocket, dir)).filter(name => name.endsWith('.json'))) {
+      const sheet = require(path.join(pocket, dir, f));
+      if (sheet.s) sheets[f] = sheet;
+    }
+  }
+  for (const [name, sheet] of Object.entries(sheets)) {
+    const seen = [];
+    for (const [sprite, spriteData] of Object.entries(sheet.s)) for (const [x, y, w, h] of spriteData.f) {
+      ok(x >= 0 && y >= 0 && w > 0 && h > 0 && x + w <= sheet.w && y + h <= sheet.h, name + ' ' + sprite);
+      ok(seen.every(([a, b, c, d]) => x >= c || y >= d || x + w + 2 <= a || y + h + 2 <= b), name + ' ' + sprite);
+      seen.push([x, y, x + w + 2, y + h + 2]);
+    }
+  }
+});
+
 test('no two sheets have a sprite by the same name, or the wrong one is drawn; the seasons may, since only one is ever out', () => {
   const S = require(path.join(root, 'src/boards/pocket/world/atlas.js')).sheets, seasons = ['winter', 'spring', 'summer', 'fall'], where = {}; for (const k in S) for (const n in S[k].s) (where[n] = where[n] || []).push(k);
   eq(keys(where).filter(n => where[n].length > 1 && !where[n].every(k => seasons.includes(k))), []);

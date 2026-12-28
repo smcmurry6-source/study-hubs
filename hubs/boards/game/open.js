@@ -141,14 +141,15 @@ cat(i > 16 && t > .8 ? 3 : tail(t), 38, 26);
 const back = i === 18 ? ease(.4, 3.8, t) : 0; return { who: i === 15 ? p.x : i === 17 ? 112 : 128, cam: i === 15 ? [lerp(112, 152, ease(0, 1.8, t)), 52, lerp(166, 134, ease(.6, 2, t))] : i === 16 ? [154, 48, lerp(134, 112, ease(0, 2, t))] : i === 17 ? [lerp(152, 82, ease(.4, 1.6, t)), lerp(48, 74, ease(.4, 1.6, t)), lerp(112, 168, ease(.4, 1.6, t))] : [lerp(82, 30, back), lerp(70, 62, back), lerp(168, 250, back)], env: { ...INDOORS, moonC: [...MOON, 1] } };
 },
 };
-const WIDE = reel ? reel.wide : { hall: 278, empty: 278, letter: 278, ferry: 9999, inside: 249, desk: 249, street: 278, door: 278 }; const wide = () => WIDE[set] || 9999; let shot = [0, 60, 200], who = null, env = NIGHT;
+const WIDE = reel ? reel.wide : { hall: 278, empty: 278, letter: 278, ferry: 9999, inside: 249, desk: 249, street: 278, door: 278 }; const wide = () => WIDE[set] || 9999; let cut = true, shot = [0, 60, 200], who = null, env = NIGHT;
 const api = {
 lens(W, H) {
+if (cut && E.vw) { cut = false; api.draw(0); }
 const tall = H - low, [x, mid, h] = shot, s = Math.max(Math.min(tall / h, W / Math.min(h * .84, 176), 5), W / (wide() * 1.96)), half = W / s / 2, e = wide() - 2, at = who == null ? x : clamp(x, who + 30 - half, who - 30 + half);
 return { s, x: half > e ? 0 : clamp(at, half - e, e - half), ax: half, ay: tall / 2 / s + mid };
 },
 draw(dt) { void dt; const t = still ? list[beat] && list[beat].still || 99 : w.time - since; const r = SETS[set](t, beat); shot = r.cam; who = r.who; env = r.env; return env; },
-go(i) { beat = i; set = i < 0 ? 'street' : list[i].s; if (reel) reel.turns[set].forEach(n => { if (E.has(n)) E.use(n); }); since = w.time; still = calm; w.clearBits(); },
+go(i) { cut = true; beat = i; set = i < 0 ? 'street' : list[i].s; if (reel) reel.turns[set].forEach(n => { if (E.has(n)) E.use(n); }); since = w.time; still = calm; w.clearBits(); },
 at(i, t) { this.go(i); since = w.time - t; }, set low(v) { low = v; }, get beat() { return beat; }, get set() { return set; },
 };
 return api;

@@ -13,7 +13,7 @@ module.exports = function gumwood(w) {
   const twist = candy(w);
   const rise = x => 3 * Math.sin(x * .021 + 1) + 1.6 * Math.sin(x * .06 - 1.6);
   /* the water moves it, all the time, and rock() a lot */
-  const ride = x => Math.sin(w.time * 1.35) * 1.4 - (x - 60) * Math.sin(lean + Math.sin(w.time * .9) * .006);
+  const ride = x => w.calm ? 0 : Math.sin(w.time * 1.35) * 1.4 - (x - 60) * Math.sin(lean + Math.sin(w.time * .9) * .006);
   function draw({ X, Y, dt, heal, fl }) {
     const E = w.E, V = w.V, well = Math.max(heal, level * .24);
     const layer = (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, o); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); };

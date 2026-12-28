@@ -76,7 +76,8 @@ and is the same origin:
 - Files are named by their content, so they're cached for good and an update downloads only what changed.
 - **A sheet is two pictures** (DP-05): `<name>.webp` (material, shade, glow, exact) and `<name>-shape.webp` (surface direction and depth, half size, squeezed), so
   `game.json` names both. `pocket`, `burrow` and `clinic` load when the game opens, `gumwood` and the practice's `rooms` behind them; a night waits for its region.
-  Every region has a script of its own, Gumwood too since DP-17 (`game/<id>.js`, at most 24 KB gzipped, from `src/boards/pocket/regions/`), run once when it's first needed. It has the region's film in it too (`world/<id>-film.js`, DP-15). A place can have things that happen by the turn (`sprout`: Papilla Meadows' mushroom, the Red Line's stations, DP-16). Gumwood's frames and the four seasons' are `game/gumwood.json` and `game/<season>.json`, fetched with their pictures (`LATER` in `tools/boards/frames.cjs`).
+  Every region has a script of its own, Gumwood too since DP-17 (`game/<id>.js`, at most 24 KB gzipped, from `src/boards/pocket/regions/`), run once when it's first needed. It has the region's film in it too (`world/<id>-film.js`, DP-15). A place can have things that happen by the turn (`sprout`: Papilla Meadows' mushroom, the Red Line's stations, DP-16). The main cast, people, Gumwood and the four seasons have their frames in `game/pocket.json`, `game/people.json`, `game/gumwood.json` and `game/<season>.json`, fetched with their pictures (`LATER` in `tools/boards/frames.cjs`).
+- Simple graphics paints the clinic at scene resolution, comparing each visible pixel against the baked depth of furniture, rooms and people before nearest-neighbor scaling. It caches up to four megapixels of frames. Battle scenes keep the cheaper draw order.
 - `prototype/` holds the first sheets (1 MB, once). It is deleted from the branch at launch.
 
 ## Saves

@@ -34,7 +34,7 @@ module.exports = function people(w, c) {
     if (!cat) { cat = { v: 40, x: BASKET[0], z: BASKET[2], y: 0, set: 'bed', dir: 0, p: 0 }; roams(cat); }
   }
   /* ---------- Mason, the cat ---------- */
-  const hop = (f, [x, y, z], ms) => { const a = [f.x, f.y, f.z]; f.dir = 3; f.set = 'walk'; return w.tween(ms / w.pace, k => { f.x = lerp(a[0], x, k); f.z = lerp(a[2], z, k); f.y = lerp(a[1], y, k) + Math.sin(k * Math.PI) * 9; }, 'lin'); }, bed = f => Object.assign(f, { x: BASKET[0], y: 0, z: BASKET[2], set: 'bed' });
+  const hop = (f, [x, y, z], ms) => { const a = [f.x, f.y, f.z]; f.dir = 3; f.set = 'walk'; return w.tween(ms, k => { f.x = lerp(a[0], x, k); f.z = lerp(a[2], z, k); f.y = lerp(a[1], y, k) + Math.sin(k * Math.PI) * 9; }, 'lin'); }, bed = f => Object.assign(f, { x: BASKET[0], y: 0, z: BASKET[2], set: 'bed' });
   /* asleep, mostly. By day a turn round the rooms, and a sit in one of them. Out by the window every evening, and back for the night: nobody says where (LORE.md) */
   async function roams(f) {
     let first = true; const hub = [HUB[0], ROOM.wait.z + HUB[1]], evening = () => sky && sky.part === 'evening';
@@ -51,7 +51,7 @@ module.exports = function people(w, c) {
   function drawCat(put, f = cat) {
     if (!f || !w.E.on('floss')) return put('cat', BASKET[0], 0, BASKET[2], Math.floor(w.time * 1.6) % 4); if (flat() && f.set === 'bed') { const [x, z] = lies(); return put('flatcat', x, 0, z, Math.floor(w.time * 1.1) % 4); } const { set, x, y, z, dir } = f;
     if (set === 'bed') { put('cat', BASKET[0], 0, BASKET[2], Math.floor(w.time * 1.6) % 4); if (w.nap) put(looks.pal(w.nap), BASKET[0] - 2, 9, BASKET[2], Math.floor(w.time * .8) % 2, { sx: .6, sy: .6, map: looks.of(w.nap).map, bias: .12 }); return; } put('floss', BASKET[0], 0, BASKET[2], w.E.SPR.floss.a.basket[0]); if (set === 'gone') return;
-    const a = w.E.SPR.floss.a[set === 'sit' ? 'sit' : dir > 1 ? 'walkB' : 'walkF']; put('floss', x, y, z, a[0] + Math.floor(w.time * (set === 'sit' ? 1.3 : 9)) % a[1], { sx: dir % 2 ? -1 : 1, bias: .06 });
+    const a = w.E.SPR.floss.a[set === 'sit' ? 'sit' : dir > 1 ? 'walkB' : 'walkF']; put('floss', x, y, z, a[0] + Math.floor(set === 'sit' ? w.time * 1.3 : y > 0 ? w.time * 9 : (f.walk || 0) * .225) % a[1], { sx: dir % 2 ? -1 : 1, bias: .06 });
   }
   /* ---------- for the page ---------- */
   /* where one of them is: the middle of them, and how tall. Mason is 'floss', and 'basket' while it's empty */

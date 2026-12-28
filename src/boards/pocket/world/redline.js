@@ -16,7 +16,12 @@ module.exports = function redline(w) {
   let level = 0, wrap = false, asleep = false, gone = 0, v = 0, mode = 'stand', at = [{ n: 0, x: 0 }], t0 = 0;
   /* the train, a frame on: how fast, how far, and where that leaves the stations */
   function roll(dt) {
-    if (mode === 'go') v = Math.min(CRUISE, v + 150 * dt); let by = v * dt;
+    let by = v * dt;
+    if (mode === 'go') {
+      const t = Math.min(dt, (CRUISE - v) / 150);
+      by += 75 * t * (2 * dt - t);
+      v += 150 * t;
+    }
     if (mode === 'brake') { t0 = Math.min(BRAKE, t0 + dt); const s = at.at(-1), x = FROM * (1 - t0 / BRAKE) ** 1.6; by = (s.x - x) / .85; v = dt ? by / dt : v; if (t0 >= BRAKE) { by = s.x / .85; v = 0; mode = 'stand'; hiss(); } }
     gone += by; for (const s of at) s.x -= by * .85; at = at.filter(s => s.x > -FROM);
   }
