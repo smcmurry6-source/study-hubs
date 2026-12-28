@@ -10,7 +10,7 @@ agent: Claude Code
 pr: https://github.com/smcmurry6-source/study-hubs/pull/684
 ---
 
-# Deep Pocket: the boards hub's game, in place of Chairside
+# Crown Harbor: the boards hub's game, in place of Chairside
 
 ## Goal
 
@@ -245,6 +245,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] 2026-12-28. Measured and improved frame pacing in the crowded practice. [Results and repeatable test](../../docs/boards/verify/dp-21/README.md#rendering-performance). Check touch and display quality on hardware during DP-21.
 - [x] Walkers step aside on shared paths. Hub messages move below the health bars during fights. Check the revised behavior on hardware with the other DP-21 retests.
 - [x] Desktop audit pass. Address the train edges, car targets, question panels, clinic framing, regional lights and scrolling. See the [desktop checks](../../docs/boards/verify/dp-21/README.md#desktop-layout).
+- [x] 2026-12-28. Renamed the game Crown Harbor. Keep the deep-pocket route, save keys and DP task numbers.
 - [x] Redraw clinic actions and panels for desktop and touch. Add clinic keys 1–4 and swipe through longer hands on narrow phones. Hardware follow-up remains in DP-21.
 
 - [x] Boards Home entrance, About, Ask Timmy, sound bank credits, privacy and event notes.

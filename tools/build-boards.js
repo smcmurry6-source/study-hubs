@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Boards hub converter (docs/boards/ENGINE_PLAN.md section 4): src/boards/ -> hubs/boards/content/, the hub's content for
-// the engine (widget/hub.js), plus hubs/boards/game/pocket.js and .css, its game Deep Pocket from src/boards/pocket/ (tools/boards/bundle.cjs).
+// the engine (widget/hub.js), plus hubs/boards/game/pocket.js and .css, its game Crown Harbor from src/boards/pocket/ (tools/boards/bundle.cjs).
 // Dependency-free Node 22; works with Windows paths and CRLF checkouts.
 //
 //   node tools/build-boards.js                    validate, then write hubs/boards/content/ (core, questions, notes,
@@ -296,7 +296,7 @@ function build(opt) {
     'study.json': { hints: [], cram: {}, review: [], sequences: [], sortSets: [] },
   };
 
-  // 5. the game, Deep Pocket: src/boards/pocket/ -> game/pocket.js and pocket.css, fetched when it's opened, and the
+  // 5. the game, Crown Harbor: src/boards/pocket/ -> game/pocket.js and pocket.css, fetched when it's opened, and the
   // arcade's small side of it, content/arcade.js and .css. The sheets and fonts beside pocket.js are committed there.
   const outDir = opt.out || path.join(ROOT, 'hubs', 'boards');
   const contentDir = path.join(outDir, 'content'), gameOut = path.join(outDir, 'game');
@@ -337,7 +337,7 @@ function build(opt) {
   outputs.set(path.join(contentDir, 'arcade.css'), banner + readText(path.join(gameSrc, 'arcade.css')));
   // a unit with no region still plays (its questions turn up everywhere); this is the reminder to give it a home
   const homes = require(path.join(gameSrc, 'data', 'regions.js')).gaps(config.UNITS);
-  homes.homeless.forEach(u => notices.push(`${u}: no region in src/boards/pocket/data/regions.js yet. Its questions turn up in every region of Deep Pocket until it has one`));
+  homes.homeless.forEach(u => notices.push(`${u}: no region in src/boards/pocket/data/regions.js yet. Its questions turn up in every region of Crown Harbor until it has one`));
   homes.twice.forEach(u => fail('src/boards/pocket/data/regions.js', `${u} is in two regions`));
   if (figJS) { outputs.set(path.join(contentDir, 'figures.js'), figJS); outputs.set(path.join(contentDir, 'figures.css'), img.FIGURES_CSS); }
   return { images, usedFigs, imgDir, config, units, scope, counts, findings: L.findings, lintErrors, lintWarns, lintItems: res.items, problems, notices, outputs,

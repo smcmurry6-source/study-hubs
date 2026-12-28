@@ -43,9 +43,9 @@ function compact(source) {
   out += source.slice(last);
   let i = 0;
   for (const t of acorn.tokenizer(out, { ecmaVersion: 'latest' })) {
-    if (out.slice(t.start, t.end) !== tokens[i++]) throw new Error('Deep Pocket: compact changed token ' + i);
+    if (out.slice(t.start, t.end) !== tokens[i++]) throw new Error('Crown Harbor: compact changed token ' + i);
   }
-  if (i !== tokens.length) throw new Error('Deep Pocket: compact dropped tokens');
+  if (i !== tokens.length) throw new Error('Crown Harbor: compact dropped tokens');
   return out;
 }
 module.exports = { bundle, bare, compact };

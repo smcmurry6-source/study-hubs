@@ -1,4 +1,4 @@
-// Plays Deep Pocket in the real boards hub, behind the CI guard: the title, the film and the first day, picked up again at every step; whole nights to the pay at three sizes at once, with reloads in
+// Plays Crown Harbor in the real boards hub, behind the CI guard: the title, the film and the first day, picked up again at every step; whole nights to the pay at three sizes at once, with reloads in
 // the middle that carry on from the same moment, how Marlo's story ends, the practice, and Today's set shared with the Question Bank; every kind of stop
 // opened from a save at four sizes, checked for anything off the screen or covered, and left and picked up again; two patients by
 // day at the same sizes, from the sofa to the goodbye, with nothing said or recorded until the last question; the screen it opens on,
@@ -454,7 +454,7 @@ async function opening(browser, { width, height, still, dark }) {
   const back = async (first = '#dp-continue') => { await p.reload(); await p.waitForSelector(first); await fast(); }, resume = async want => { const was = await far(), m = await get(() => window.game.save.money); await back(); await tap('#dp-continue', true); await p.waitForSelector(want); assert.deepEqual([await far(), await get(() => window.game.save.money)], [was, m], `carries on at ${want}`); };
   try {
     // somebody new: New game, and nothing else to choose
-    await p.goto(GAME); await p.waitForSelector('#dp-new'); await look('title'); assert.equal(await p.locator('.dp-first button').count(), 1); assert.equal(await p.locator('.dp-name').innerText(), 'Deep Pocket'); await fast();
+    await p.goto(GAME); await p.waitForSelector('#dp-new'); await look('title'); assert.equal(await p.locator('.dp-first button').count(), 1); assert.equal(await p.locator('.dp-name').innerText(), 'Crown Harbor'); await fast();
     await tap('#dp-new', true); await p.waitForSelector('#dp-hush'); await look('sound'); await tap('#dp-hush');
     // the film: every line fits, is read out, and a scene is where it's picked up again
     await p.waitForSelector('#dp-line', { state: 'attached' }); const beats = OPENING.length, slow = () => get(() => window.game.world.setSpeed(.3)); let words = 0, closed = false; await slow();      // slowly, so a beat is still there while it's looked at

@@ -1,4 +1,4 @@
-/* Deep Pocket, the boards hub's game (docs/boards/game/). This file ties it together: it opens the world, plays a night from the
+/* Crown Harbor, the boards hub's game (docs/boards/game/). This file ties it together: it opens the world, plays a night from the
    rules, asks the hub's questions, and has each thing that happens acted out (act.js) and drawn (ui/).
 
    content/arcade.js loads it the first time the game opens and calls open(). `engine` is what the hub's arcade hands a

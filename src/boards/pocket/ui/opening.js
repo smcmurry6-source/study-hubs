@@ -35,6 +35,8 @@ const CSS = `
 .dp-game .dp-hot1 span{padding:3px 9px 5px;background:var(--dark)}.dp-game .dp-hot1::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:150px;height:150px;margin:-82px 0 0 -75px;background:radial-gradient(circle,rgba(255,214,120,.85),rgba(255,190,90,.34) 42%,transparent 68%);animation:dp-glow 1.5s ease-in-out infinite}
 @keyframes dp-glow{50%{transform:scale(.72);opacity:.62}}.dp-game .dp-hot1 img{height:78px;filter:drop-shadow(3px 0 0 #48243a) drop-shadow(-3px 0 0 #48243a) drop-shadow(0 3px 0 #48243a) drop-shadow(0 -3px 0 #48243a)}
 @media(max-aspect-ratio:1/1){.dp-game .dp-jar{gap:10px}.dp-game .dp-jar img{width:46px;height:56px}.dp-game .dp-jar h2{font-size:28px}.dp-game .dp-jar strong{font-size:40px}.dp-game .dp-fix{padding:6px 11px 8px!important}.dp-game[data-phase=opening] .dp-cards3{gap:11px;margin-top:10px}}
+@media(max-width:740px){.dp-game .dp-name{top:max(63px,7.5vh)}}
+@media(max-width:430px){.dp-game .dp-name{padding:0 24px}}
 @media(max-width:359px){.dp-game .dp-jar h2{font-size:23px}.dp-game .dp-jar strong{font-size:34px}}
 .dp-game .dp-sign{display:block;padding:8px 13px 10px;background:#b2303f;color:#fff7e6;font:400 31px/1 var(--pix);border:4px solid;border-color:#f4c98a #b47953 #6d3a45 #d79d6d;box-shadow:-3px 0 0 var(--dark),3px 0 0 var(--dark),0 -3px 0 var(--dark),0 3px 0 var(--dark)}.dp-game .dp-sign.dp-yes{background:var(--teal);animation:dp-turn .4s steps(6)}@keyframes dp-turn{0%{transform:scaleX(1)}50%{transform:scaleX(0)}}
 .dp-game .dp-jar{display:flex;align-items:center;gap:14px}.dp-game .dp-jar img{width:64px;height:76px;object-fit:contain}.dp-game .dp-jar strong{flex:none;margin-left:auto;font:400 46px/1 var(--pix);color:var(--teal)}.dp-game .dp-jar strong.dp-out{color:var(--coral)}
@@ -45,7 +47,7 @@ const CSS = `
 
 module.exports = function opening(g) {
   const { page, save, sync, sound, world: W, engine, day, things } = g, { el, $ } = page, style = document.createElement('style'), box = document.createElement('section');
-  style.textContent = CSS; el.append(style); box.id = 'dp-open'; box.setAttribute('aria-label', 'Deep Pocket'); el.insertBefore(box, $('tools'));
+  style.textContent = CSS; el.append(style); box.id = 'dp-open'; box.setAttribute('aria-label', 'Crown Harbor'); el.insertBefore(box, $('tools'));
   $('how').innerHTML = HELP.map(([b, t]) => `<li><b>${b}</b>${t[0] === ',' ? '' : ' '}${t}</li>`).join('');
   /* on: 'title', 'film', 'step' (the first day) or null, when the game is main.js's. turn: counts up at every beat and step, so what an old one was waiting for is dropped */
   let on = null, film = null, beat = 0, turn = 0, then = null, seen1 = false, hot = null, ready = false;
@@ -59,7 +61,7 @@ module.exports = function opening(g) {
   async function title() {
     const begun = far() >= 1, mine = any() || begun; if (!mine) { try { await fetched(); } catch (e) { /* the practice as it was, then */ } } if (!el.isConnected || on && on !== 'title') return;
     if (any() || far() > 34) { g.stand(); W.wide(true); } else if (begun || !ready) { enter(); W.wide(true); } else { if (!film) reel(); film.go(-1); }
-    set('title', '<h1 class="dp-name"><span>Deep</span> <span>Pocket</span></h1><nav class="dp-first" aria-label="Deep Pocket"></nav>'); sound.song('theme'); menu(); page.say('Deep Pocket');
+    set('title', '<h1 class="dp-name"><span>Crown</span> <span>Harbor</span></h1><nav class="dp-first" aria-label="Crown Harbor"></nav>'); sound.song('theme'); menu(); page.say('Crown Harbor');
   }
   const nav = html => { box.querySelector('.dp-first').innerHTML = html; if (film && W.film0) film.low = box.querySelector('.dp-first').offsetHeight * .55; else page.layout(); const b = box.querySelector('.dp-first button'); if (b) b.focus({ preventScroll: true }); };
   function menu() {

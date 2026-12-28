@@ -1447,7 +1447,7 @@ const SHELL=`
 <dialog id="dp-bag" aria-labelledby="dp-bagH"><div id="dp-bagIn"></div><button type="button" class="dp-go" id="dp-bagClose">Close the bag</button></dialog>
 <div id="dp-load" role="status"><p>Lighting the lanterns…</p></div>`;
 module.exports=function page(root,icons) {
-const el=document.createElement('div');el.className='dp-game';el.tabIndex=-1;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Deep Pocket');el.dataset.phase='load';el.innerHTML=SHELL;el.style.setProperty('--icons',`url("${icons}")`);root.replaceChildren(el);
+const el=document.createElement('div');el.className='dp-game';el.tabIndex=-1;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Crown Harbor');el.dataset.phase='load';el.innerHTML=SHELL;el.style.setProperty('--icons',`url("${icons}")`);root.replaceChildren(el);
 const $=id=>el.querySelector('#dp-' + id),all=s=>[...el.querySelectorAll(s)],watch=new ResizeObserver(()=>layout());
 let W=null;
 for (const b of all('#dp-tools button,#dp-look button')) b.title=b.getAttribute('aria-label');

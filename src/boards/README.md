@@ -50,7 +50,7 @@ node tools/boards/lint-items.mjs          # item and fact checks on their own (a
 | `facts/` | The fact records questions cite in `refs` (`facts/README.md`). A cited fact must exist and must not be `unverified`. Only each cited fact's sources (name, publisher, link, date) reach `content/facts.json`; claims and quotes stay here |
 | `units/<unit>/` | One folder per unit (added as units are written): `unit.js`, `items.js`, `notes.core.html`, `notes.deep.html`, `blueprint.json` |
 | `figures/<key>.js` | Code-drawn SVG figures (`module.exports = {key, alt, svg(opts)}`), when the first ones are drawn (the build fails on a published one until it writes `content/figures.js`) |
-| `pocket/` | Deep Pocket, the hub's game, built into `hubs/boards/game/pocket.js` and `pocket.css` ([the hub note](../../vault/hubs/boards.md) has its folders). A new unit goes in `pocket/data/regions.js` too; until it does, its questions turn up in every region and the build says so |
+| `pocket/` | Crown Harbor, the hub's game, built into `hubs/boards/game/pocket.js` and `pocket.css` ([the hub note](../../vault/hubs/boards.md) has its folders). A new unit goes in `pocket/data/regions.js` too; until it does, its questions turn up in every region and the build says so |
 
 ## Units and publishing
 

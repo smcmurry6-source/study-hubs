@@ -17,7 +17,7 @@ tool*, this page wins. On *what* the step requires, the other doc wins.
      `question-health-flags-are-leads.md`. **Not** the true/false, two-statement, numbered or "which statement" minimums:
      boards is INBDE-only (`"itemStyle": "inbde"`), and the lint *fails* those formats. **Not** `high-likelihood-topics.md`:
      boards has none (`"hy": false`).
-   - The game (Deep Pocket, `docs/boards/game/`) or the arcade skin: `vault/rules/arcade-skins.md`. Anything that pays XP or crowns:
+   - The game (Crown Harbor, `docs/boards/game/`) or the arcade skin: `vault/rules/arcade-skins.md`. Anything that pays XP or crowns:
      `earn-rates-stay-enjoyable.md`.
    - Any figure or image (opath and rad especially): `diagram-review.md`, `figures-teach-the-lecture.md`,
      `outside-sources-for-figures.md`, and `BUILD_SPEC.md` 4.8 (a license record per real image). `diagrams-anima.md`
@@ -113,7 +113,7 @@ There are three styles, and a piece in the wrong one gets redone. Work out which
 
 | What you're drawing | Style | Read |
 |---|---|---|
-| Anything inside Deep Pocket: germs, people, rooms, props, regions, films | The game's: 3D models in code, baked into lit pixel sprites | [ART_AND_SOUND.md](game/ART_AND_SOUND.md), "How the art is made" and the recipe for what you're making; [the sprite baker](../../tools/pocket/bake/README.md), which says which file to edit and what to run |
+| Anything inside Crown Harbor: germs, people, rooms, props, regions, films | The game's: 3D models in code, baked into lit pixel sprites | [ART_AND_SOUND.md](game/ART_AND_SOUND.md), "How the art is made" and the recipe for what you're making; [the sprite baker](../../tools/pocket/bake/README.md), which says which file to edit and what to run |
 | Timmy's outfits, his place and the trophies, the Crown Harbor collection included | The site's: drawn shapes in code, **not** the game's pixels | [draw-a-seasonal-set](../../vault/how-to/draw-a-seasonal-set.md); [REWARDS.md](game/REWARDS.md) for Crown Harbor |
 | The hub's emblem, masthead and medals | The site's | [every-hub-gets-its-own-art](../../vault/rules/every-hub-gets-its-own-art.md) |
 | Study figures and diagrams | The hubs' figures | [diagram-review](../../vault/rules/diagram-review.md), [diagrams-anima](../../vault/rules/diagrams-anima.md), [figures-teach-the-lecture](../../vault/rules/figures-teach-the-lecture.md) |

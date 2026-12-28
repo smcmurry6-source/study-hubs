@@ -1,4 +1,4 @@
-/* Deep Pocket's two places on one canvas: the burrow in the gums (burrow.js) and the practice from above (clinic.js).
+/* Crown Harbor's two places on one canvas: the burrow in the gums (burrow.js) and the practice from above (clinic.js).
    This file has what they share: time, tweens, the camera and the frame. open() draws until close(), which stops every
    loop and timer and gives the graphics memory back, so the game can be opened again on the same page. */
 'use strict';

@@ -8,11 +8,11 @@ status: building
 # Boards (INBDE)
 
 A hub for the INBDE licensure exam (roughly August 2028; INBDE only since 2026-11-26, Sam: "Lets do inbde only"): notes, a large question bank written for this site,
-and a game built around the questions (Deep Pocket). It is being built on its own branch, `claude/boards-hub`, in draft
+and a game built around the questions (Crown Harbor). It is being built on its own branch, `claude/boards-hub`, in draft
 PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on the live site yet. Orthodontics, occlusion and TMD
 (T-21 Part B, 2026-12-15) has 48 checked questions, 19 across five cases. Question 0102 is retired. The screening decision in the first case now uses 0149. See the unit’s blueprint and the [session decision](../decisions.md).
 
-Deep Pocket (DP-21). Review desktop pictures first at 1366 × 768, 1920 × 1080 and 2560 × 1080. See the [desktop checks](../../docs/boards/verify/dp-21/README.md#desktop-layout). Check the four clinic shortcuts on desktop and the swiping hand on short and tall phones. Sam finished playtesting and reported no issues. The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks hardware and accessibility checks.
+Crown Harbor (DP-21). Review desktop pictures first at 1366 × 768, 1920 × 1080 and 2560 × 1080. See the [desktop checks](../../docs/boards/verify/dp-21/README.md#desktop-layout). Check the four clinic shortcuts on desktop and the swiping hand on short and tall phones. Sam finished playtesting and reported no issues. The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks hardware and accessibility checks.
 
 **Endodontics, Anesthesia and Professionalism** (T-21 Part B, 2026-12-22) have
 72, 36 and 72 checked questions respectively. The restored facial pain case uses
@@ -62,7 +62,7 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
 
 ## Before you work on it
 
-- **The game is Deep Pocket** (Sam, 2026-12-23; it replaced Chairside, whose files came out in DP-01), and the hub launches with it. The plan and the build order:
+- **The game is Crown Harbor** (named 2026-12-28; it replaced Chairside, whose files came out in DP-01), and the hub launches with it. The plan and the build order:
   [docs/boards/game](../../docs/boards/game/README.md). Adding questions needs
   nothing extra for the game ([LEARNING.md](../../docs/boards/game/LEARNING.md)).
 - **Any agent can work on it** (Sam, 2026-12-15, using ChatGPT: "Be sure the repo instructions for the boards hub are clear
@@ -152,7 +152,7 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
   drawn by `widget/mock-exam.js`, with
   Mini (250) and Micro (125) at the same pace and proportions (Sam, 2026-12-23). The build leaves it out unless every unit is taught. A paper uses 500 of the 1,203 questions
   and about 109 of the 175 in Practice and Profession, so a second exam repeats some of those; more there helps most.
-- **Deep Pocket is in the hub** (DP-01, 2026-12-23), in place of Chairside. More → Arcade → Deep Pocket, or
+- **Crown Harbor is in the hub** (DP-01, 2026-12-23), in place of Chairside. More → Arcade → Crown Harbor, or
   `#more/arcade/deep-pocket`. Its source is `src/boards/pocket/`, small files that `node tools/build-boards.js` puts into one
   script (`tools/boards/bundle.cjs`), fetched only when the game opens with its picture sheets (two files each since DP-05), the small pictures (`icons.webp`) and two fonts in
   `hubs/boards/game/`:

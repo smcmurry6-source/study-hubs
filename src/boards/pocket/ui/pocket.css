@@ -1,4 +1,4 @@
-/* Deep Pocket's look: pixel frames over the canvas. Everything is inside .dp-game and every id and class starts dp-, so
+/* Crown Harbor's look: pixel frames over the canvas. Everything is inside .dp-game and every id and class starts dp-, so
    nothing here reaches the hub, and only the hub's own question card (.qcard) comes in from outside. */
 @font-face{font-family:"Pocket Pixel";src:url("jersey-10.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Pocket Read";src:url("nunito.woff2") format("woff2");font-weight:200 1000;font-display:swap}
