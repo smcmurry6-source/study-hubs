@@ -14,7 +14,14 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../.."), LIST = j
 const die = m => { console.error(m); process.exit(1); }, run = (c, a, o = {}) => (execFileSync(c, a, { encoding: "utf8", maxBuffer: 64 << 20, ...o }) || "").trim(), attempt = (c, a) => { try { return run(c, a, { stdio: ["ignore", "pipe", "pipe"] }); } catch (e) { return null; } };
 
 const { files } = JSON.parse(readFileSync(join(dirname(LIST), "list.json"), "utf8")), all = Object.entries(files).map(([n, [hash, bytes]]) => ({ from: join(OUT, n + ".mp3"), name: `${n}.${hash}.mp3`, hash, bytes }));
-for (const f of all) { let b; try { b = readFileSync(f.from); } catch (e) { die(`${f.from} isn't there: python3 tools/pocket/music/render.py`); } if (createHash("sha1").update(b).digest("hex").slice(0, 10) !== f.hash) die(`${f.from} isn't the one sound/list.json names: render again, and commit list.json`); }
+// Picture sheets are built locally, including each companion shape map.
+for (const [key, { file, bytes }] of Object.entries(JSON.parse(readFileSync(join(ROOT, 'hubs/boards/content/game.json'), 'utf8')).files)) {
+  if (!key.endsWith('.webp')) continue;
+  const from = join(ROOT, 'hubs/boards/game', key), data = readFileSync(from);
+  if (data.length !== bytes || file !== key.replace('.webp', '.' + createHash('sha256').update(data).digest('hex').slice(0, 10) + '.webp')) die('Rebuild Boards before publishing ' + key);
+  all.push({ from, name: file, bytes });
+}
+for (const f of all) { if (!f.hash) continue; let b; try { b = readFileSync(f.from); } catch (e) { die(`${f.from} isn't there: python3 tools/pocket/music/render.py`); } if (createHash("sha1").update(b).digest("hex").slice(0, 10) !== f.hash) die(`${f.from} isn't the one sound/list.json names: render again, and commit list.json`); }
 const site = () => { const t = attempt("curl", ["-fsS", "--max-time", "30", `${AUDIO_SITE}manifest.json?t=${Date.now()}`]); return t ? JSON.parse(t).files : null; }, lacks = s => all.filter(f => s[`hubs/boards/game/${f.name}`] !== f.bytes);
 const there = site(); if (!there) die(`${AUDIO_SITE}manifest.json can't be read`);
 const up = lacks(there); console.log(`${all.length - up.length} of ${all.length} files are on the site; ${up.length} to upload (${(up.reduce((n, f) => n + f.bytes, 0) / 2 ** 20).toFixed(1)} MB)`); if (DRY) process.exit(0);

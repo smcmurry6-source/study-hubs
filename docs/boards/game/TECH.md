@@ -112,7 +112,10 @@ suite is `tools/release/game.js`, and `rls.js` checks what is closed).
 - Weekly scores are worked out on the server from the recorded answers, so they can't be typed in. Only the tiebreak (how
   well "I'm sure" matched) comes from the page, since the answer save doesn't keep it.
 - What the game gives the rest of the site (pieces for Timmy's place, trophies) is a later migration that waits for the launch: [REWARDS.md](REWARDS.md).
-- Game id `deep-pocket` replaces `chairside` in the arcade's lists.
+- Ordinary nights start a private `deep-pocket` arcade session and keep its ID in the night save. A resumed night reuses it
+  for up to six hours. Win or lose, finish once with a null score. The server decides whether the night lasted 20 seconds
+  and earned the daily 50 XP and 25 crowns, plus 100 of each for the first qualifying arcade game that day. Boosts double
+  only the 50 XP. The pay sheet uses the server's receipt. Weekly challenges have their own scoring path.
 
 ## Budgets
 

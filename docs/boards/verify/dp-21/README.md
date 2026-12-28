@@ -111,3 +111,15 @@ Check the right edge of the train during motion. Each numbered control should po
 The number in gold is the cost. The dark key at the right plays the card.
 In the clinic, check that the starter rooms fit above the buttons and that panning still works.
 On an image question with more choices below the fold, use Scroll for more, then Back to top.
+
+### Boards Home and hosting, December 28
+
+Run `node tools/ci/game-play.js --only entrance --shots /tmp/entrance` with the same Chromium setup. Check the keyboard route from Boards Home at 320 and 1366 pixels. The small screen requests reduced motion. Home uses a still from the practice with a short CSS camera move.
+
+The audio site's Publish run 52357311277 served 22 pairs of sheets. The live manifest matched the sizes of all 44 images and 883 sound files. All audio hashes matched the attached library at 18976a9. FFmpeg decoded the files without errors. Update sheets with the Boards build and tools/pocket/push.mjs. The hosted site requests the hashed sheets with CORS and retries locally on failure. Local and preview builds retain their own sheets.
+
+The synthetic crowded 390 px clinic at normal speed measured 1099 ms median frames on software WebGL and 72 ms in Simple graphics on this two-core worker. Both are slow. On first launch the browser can now refuse WebGL if it reports a major performance caveat. A saved explicit graphics choice still wins. Check real hardware, including low-power phones, and listen on speakers before launch.
+
+[Phone entrance](entrance-320.png) · [Laptop entrance](entrance-1366.png)
+
+The guarded keyboard entrance passed at both widths. The separate music test measured 14 transitions in each of eight regions, including Red Line, after a timeout on the loaded worker. The 320 px sound check passed consent, mute and recovery. All 60 entries in the generated talk file resolve to sources in the published fact index.

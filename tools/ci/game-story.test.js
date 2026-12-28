@@ -135,10 +135,10 @@ test('the small ads that tell a story tell it in order, to the end, and stay the
   const p = player(), print = press(p), at = MOLAR.serials.map(() => -1); for (let night = 0; night < 60; night++) print(night + 1, night).ads.slice(0, 2).forEach(ad => { const s = MOLAR.serials.findIndex(l => l.includes(ad)), k = MOLAR.serials[s].indexOf(ad); ok(k === at[s] || k === at[s] + 1, `${ad}: part ${k} after ${at[s]}`); at[s] = k; }); eq(at, MOLAR.serials.map(s => s.length - 1));
 });
 
-test('the two rooms everyone starts with have five things each to tap, clear of each other, and something new to say in every season', () => {
-  const l = NOTICE.practice.filter(o => !o.needs); eq(l.map(o => o.room).sort().join(' '), 'op op op op op wait wait wait wait wait'); eq(NOTICE.practice.filter(o => o.needs).map(o => [o.id, o.needs]), [['plate', 'home4'], ['step', 'home4']]); eq(new Set([...l, ...NOTICE.gumwood].map(o => o.id)).size, l.length + NOTICE.gumwood.length, 'each remembers for itself');
+test('all fourteen rooms have five things each to tap, clear of each other, and something new to say in every season', () => {
+  const l = NOTICE.practice.filter(o => !o.needs); eq(l.map(o => o.room).sort(), keys(data('rooms.js')).flatMap(k => Array(5).fill(k)).sort()); eq(NOTICE.practice.filter(o => o.needs).map(o => [o.id, o.needs]), [['plate', 'home4'], ['step', 'home4']]); eq(new Set([...l, ...NOTICE.gumwood].map(o => o.id)).size, l.length + NOTICE.gumwood.length, 'each remembers for itself');
   for (const o of l) { ok(o.name && o.at.every(n => n >= 0 && n <= 112), o.id); ok(o.says.filter(s => !T.needs(s)).length > 1 || o.says.length > 3, o.id); for (const s of SEASONS) { const t = player().facts(); t.delete('spring'); t.add(s); ok(T.pick(o.says, t, [], 0), `${o.id} in ${s}`); } }
-  const foot = o => [o.at[0] - o.at[2], (o.at[0] + o.at[2]) / 2 - o.at[1] * 1.2]; for (const r of ['op', 'wait']) for (const a of l) for (const b of l) if (a !== b && a.room === r && b.room === r) ok(Math.hypot(foot(a)[0] - foot(b)[0], foot(a)[1] - foot(b)[1]) > 6, `${a.id} and ${b.id}`);
+  const foot = o => [o.at[0] - o.at[2], (o.at[0] + o.at[2]) / 2 - o.at[1] * 1.2]; for (const r of keys(data('rooms.js'))) for (const a of l) for (const b of l) if (a !== b && a.room === r && b.room === r) ok(Math.hypot(foot(a)[0] - foot(b)[0], foot(a)[1] - foot(b)[1]) > 6, `${a.id} and ${b.id}`);
 });
 
 /* ---------- how it starts (docs/boards/game/OPENING.md) ---------- */
@@ -161,7 +161,7 @@ test('how a region’s story ends: under a minute and 110 words, the story’s o
 /* ---------- and how all of it ends (docs/boards/game/FINALE.md) ---------- */
 const FIN = data('finale.js'), D = require(src + 'rules/finale.js'), EIGHT = keys(T.TELLS);
 test('the finale’s films: each under a minute and 110 words, with pictures, sounds and words for whoever can’t see it; its talks are short, and everybody in them has the face they need', () => {
-  const S = require(src + 'sound/list.json'), { sheets } = require(src + 'world/atlas.js'), made = new Set(Object.values(S.cues).flatMap(c => keys(c))), count = t => t.split(/\s+/).length, films = ['finale', 'every'].flatMap(id => require(src + 'world/ending.js')(id)), TALKS = data('every.js'), talks = { mat: FIN.mat, seat: FIN.seat, ...TALKS }; eq(films.map(f => f.id), ['home1', 'home2', 'home3', 'home4', 'home5']); eq(keys(TALKS).sort(), keys(D.LATER).filter(k => !/^home/.test(k)).sort());
+  const S = require(src + 'sound/list.json'), { sheets } = require(src + 'world/atlas.js'), made = new Set(Object.values(S.cues).flatMap(c => keys(c))), count = t => t.split(/\s+/).length, films = ['finale', 'every'].flatMap(id => require(src + 'world/ending.js')(id)), TALKS = data('every.js'), talks = { mat: FIN.mat, seat: FIN.seat, ...TALKS }; eq(films.map(f => f.id), ['home1', 'home2', 'home3', 'home4', 'home5']); eq(keys(TALKS).sort(), keys(D.LATER).filter(k => !/^home/.test(k)).concat(Object.values(D.SEASONAL)).sort());
   for (const E of films) { const B = E.beats, said = B.filter(b => b.say), pictures = E.sets({}); ok(said.reduce((n, b) => n + count(b.say), 0) <= 110, E.id); ok(B.reduce((n, b) => n + b.ms, 0) <= 60000, `${E.id}: ${B.reduce((n, b) => n + b.ms, 0)} ms`);
     B.forEach((b, i) => { if (!i || B[i - 1].s !== b.s || !b.say) ok(b.alt, `${E.id} ${i} is told to whoever can't see it`); if (b.alt) ok(!/["']/.test(b.alt), b.alt); if (b.still) ok(b.still * 1000 <= b.ms, `${E.id} ${i}`); if (b.say) { ok(b.who && b.say.length <= 70 && !/["'—]/.test(b.say), b.say); ok(b.ms >= 1400 + count(b.say) * 260, `time to read "${b.say}"`); } for (const [at, n] of b.fx || []) { ok(made.has(n), n); ok(at * 1000 < b.ms, `${b.s}: ${n}`); } });
     for (const k of new Set(B.map(b => b.s))) { eq(typeof pictures[k], 'function', k); ok(E.heard[k] === null || S.songs[S.songs[E.song].modes[E.heard[k]]], k); ok(E.air[k] === null || S.airs['air-' + E.air[k]], k); ok(E.turns[k].length && E.turns[k].every(n => sheets[n] || n === 'opening'), k); } }
@@ -182,7 +182,7 @@ test('each part of it comes in its turn: all eight told first, a night or a day 
 test('and after the last night, in their order: film 4 the next day, a talk a day, film 5 the evening of the third, and seven more talks with days between, the one on Sunday on a Sunday', () => {
   const p = player(), { save } = p, due = when => D.due(save, when, p.at), ORDER = keys(D.LATER), seen = []; for (const r of EIGHT) save.mark(`told:${r}:3:after`, M.first(p.at)); for (const k of [...D.STEPS, 'last', 'home3']) D.mark(save, k, p.at);
   eq([due('day'), due('evening')], [null, null], 'nothing more that day'); for (let d = 0; d < 60; d++) { p.at += DAY; let n = 0; for (const when of ['day', 'evening']) { const k = due(when); if (!k) continue; eq(due(when === 'day' ? 'evening' : 'day'), null); eq(/^home5/.test(k), when === 'evening', k); if (k === 'sunday') eq(new Date(p.at).getDay(), 0); D.mark(save, k, p.at); seen.push([k, d]); n++; } ok(n < 3); }
-  eq(seen.map(s => s[0]), ORDER); const at = Object.fromEntries(seen); eq([at.home4, at.polite, at.steps, at.lamps, at.home5], [0, 1, 2, 3, 3]); ORDER.forEach((k, i) => { if (i) ok(at[k] - at[ORDER[i - 1]] >= D.LATER[k], k); }); ok(at.door < 35, `all of it by the ${at.door}th day`);
+  eq(seen.slice(0, ORDER.length).map(s => s[0]), ORDER); const at = Object.fromEntries(seen); eq([at.home4, at.polite, at.steps, at.lamps, at.home5], [0, 1, 2, 3, 3]); ORDER.forEach((k, i) => { if (i) ok(at[k] - at[ORDER[i - 1]] >= D.LATER[k], k); }); ok(at.door < 35, `all of it by the ${at.door}th day`);
 });
 test('by day after film 4 Sweet is always in, and Dr. Linwood every day until film 5, and then on Sundays and Tuesdays; a lamp for every night of the week', () => {
   const who = need => [0, 1, 2, 3, 4, 5, 6].map(d => T.neighbors(life(need).save.data.best, d)); eq(who('home3').flat(), []); ok(who('home4').every(l => l.length === 2)); eq(who('home5').map(l => l.includes('linwood')), [true, false, true, false, false, false, false]); ok(who('home5').every(l => l.includes('sweet'))); for (const id of who('home4')[0]) ok(AFTER[id], id);
@@ -213,5 +213,20 @@ test('the Canals and Bridgeworks put Rosa at the front desk on every desk beat',
       const { folk } = scene.desk(1, i).env;
       ok(folk.some(f => f.n === STAFF.rosa.n && Number.isFinite(f.x) && Number.isFinite(f.z)), id);
     }
+  }
+});
+
+test('after the door, each season brings one day scene even across visits and years', () => {
+  const p = player(), { save } = p;
+  for (const r of EIGHT) save.mark(`told:${r}:3:after`, M.first(p.at));
+  for (const k of [...D.STEPS, 'last', 'home3', ...keys(D.LATER)]) D.mark(save, k, p.at);
+  eq(D.due(save, 'day', p.at), null);
+  for (const [month, id] of [[0, 'tracks'], [3, 'bud'], [6, 'shade'], [9, 'drift']]) {
+    const at = Date.UTC(new Date(p.at).getFullYear() + 1, month, 15);
+    eq(D.due(save, 'evening', at), null);
+    eq(D.due(save, 'day', at), id);
+    D.mark(save, id, at);
+    eq(D.due(save, 'day', at + DAY), null);
+    eq(D.due(save, 'day', at + 365 * DAY), null);
   }
 });

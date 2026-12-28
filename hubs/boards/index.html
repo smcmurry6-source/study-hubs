@@ -22,6 +22,36 @@
 <link rel="preload" href="../../assets/fonts/nunito-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="content/core.json" as="fetch" type="application/json" crossorigin>
 <link rel="stylesheet" href="../../widget/site.bundle.css">
+<style>
+.quick-more a[href="#more/arcade/deep-pocket"] {
+  scroll-margin-block:110px; position:relative; isolation:isolate; overflow:hidden; min-height:clamp(155px,20vw,226px);
+  padding:20px 5%; color:#fff4d9; background:#261735; border:2px solid #6c4051;
+}
+.quick-more .ql::before {
+  content:""; position:absolute; inset:0; z-index:-2;
+  background:url(game/practice.webp) right 42% / 64% auto no-repeat;
+}
+.quick-more .ql::after {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,#261735 36%,#261735cc 45%,transparent 68%);
+}
+.quick-more .ql .ic {display:none}
+.quick-more .ql span {max-width:43%}
+.quick-more .ql b {font-size:clamp(23px,4vw,40px); color:#ffc861}
+.quick-more .ql small {color:inherit; margin-top:5px}
+.quick-more .ql small::after {content:"Play  →"; display:block; color:#ffc861; margin-top:12px; font-weight:800}
+@media(max-width:540px){
+  .quick-more .ql::before {background-size:auto 100%; background-position:145% center}
+  .quick-more .ql::after {background:linear-gradient(90deg,#261735 24%,#261735ee 45%,transparent 85%)}
+  .quick-more .ql span {max-width:54%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .quick-more .ql::before {animation:harbor 4.8s ease-in-out both; transform-origin:75% center}
+  @keyframes harbor {from{transform:scale(1.1)}}
+  .dp-stage,.arcade-lobby:not([hidden]) {animation:lantern .22s ease-out}
+  @keyframes lantern {from{opacity:0}}
+}
+</style>
 <script>
 /* This hub's settings for the engine (widget/hub.js). Its content in content/ is generated: tools/build-boards.js
    writes it from src/boards/ (the units, their notes and items, the fact records), so edit those and rebuild, never the
@@ -48,6 +78,7 @@ window.SH_HUB = {
     how: "Your answers count toward your progress and Today’s set, the same as in the Question Bank. No clock: take all the time you need."
   },
   home: {
+    links: [{ href: "#more/arcade/deep-pocket", title: "Crown Harbor", sub: "Run the clinic by day. Take Timmy underground at night." }],
     title: "INBDE",
     chips: ["Written from primary sources", "Grows unit by unit"],
     prof: "the board outlines",

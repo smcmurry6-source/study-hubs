@@ -256,6 +256,7 @@ function build(opt) {
     for (const k of facts.facts[id]) if (!facts.sources[k]) { const s = db.sources[k] || {}; facts.sources[k] = pick({ name: s.title, org: s.org, url: s.url, date: s.date }, ['name', 'org', 'url', 'date']); }
   };
   for (const q of questions) (q.refs || []).forEach(cite);
+  for (const card of Object.values(require('../src/boards/pocket/data/backs.js'))) cite(card.ref);
   for (const u of pubUnits) if (full[u.id]) for (const r of notesByUnit[u.id].refs) cite(r);
   // figures: the engine draws a hub's from content/figures.js (T-22), written below when a published question or case
   // shows one. Placing figures inside the notes isn't built yet (the engine places them by FIG_PLACE anchors)
@@ -319,13 +320,20 @@ function build(opt) {
   { const line = o => `{\n${Object.entries(o).map(([k, v]) => ` ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}`, sheet = JSON.parse(readText(path.join(gameSrc, 'world', 'decor.json')));
     const text = `{ "sheet": { "w": ${sheet.w}, "h": ${sheet.h}, "s": ${line(sheet.s)} },\n"sets": ${line(freshRequire(path.join(gameSrc, 'data', 'decor.js')))} }\n`; outputs.set(path.join(gameOut, 'decor.json'), text); stamps['decor.json'] = stamp(text); }
   // and what the people there say, what they bring up later, the newspaper, and what there is to notice on the way down
-  { const data = f => freshRequire(path.join(gameSrc, 'data', f + '.js')), text = JSON.stringify({ ...data('talk'), back: data('callbacks'), molar: data('molar'), notice: data('notice'), friends: data('friends') }, null, 1).replace(/\[\n\s+("(?:[^"\\]|\\.)*"(?:,\n\s+"(?:[^"\\]|\\.)*")*)\n\s+\]/g, (m, l) => `[${l.replace(/,\n\s+/g, ', ')}]`) + '\n'; outputs.set(path.join(gameOut, 'talk.json'), text); stamps['talk.json'] = stamp(text); }
+  { const data = f => freshRequire(path.join(gameSrc, 'data', f + '.js')), text = JSON.stringify({ ...data('talk'), backs: data('backs'), back: data('callbacks'), molar: data('molar'), notice: data('notice'), friends: data('friends') }, null, 1).replace(/\[\n\s+("(?:[^"\\]|\\.)*"(?:,\n\s+"(?:[^"\\]|\\.)*")*)\n\s+\]/g, (m, l) => `[${l.replace(/,\n\s+/g, ', ')}]`) + '\n'; outputs.set(path.join(gameOut, 'talk.json'), text); stamps['talk.json'] = stamp(text); }
   // and what there is to hear: fetched with the game's first sound
   const heard = readText(path.join(gameSrc, 'sound', 'list.json')); outputs.set(path.join(gameOut, 'sound.json'), heard); stamps['sound.json'] = stamp(heard);
   for (const f of fs.readdirSync(gameFiles).filter(f => f.endsWith('.webp')).sort()) stamps[f] = stamp(fs.readFileSync(path.join(gameFiles, f)));
-  outputs.set(path.join(contentDir, 'arcade.js'), banner + readText(path.join(gameSrc, 'arcade.js')).replace('@files', JSON.stringify(stamps)));
+  const sheets = {};
+  for (const f of Object.keys(stamps).filter(f => f.endsWith('-shape.webp'))) {
+    for (const name of [f, f.replace('-shape.webp', '.webp')]) {
+      const bytes = fs.statSync(path.join(gameFiles, name)).size;
+      sheets[name] = { file: name.replace('.webp', '.' + stamps[name] + '.webp'), bytes };
+    }
+  }
+  outputs.set(path.join(contentDir, 'arcade.js'), banner + readText(path.join(gameSrc, 'arcade.js')).replace('@files', JSON.stringify(stamps)).replace('@sheets', JSON.stringify(Object.fromEntries(Object.entries(sheets).map(([k,v]) => [k,v.file])))));
   // what the game has on the audio site, for the site to know what's still in use (its tools/publish.mjs) and for tools/audio/check.mjs
-  { const { up } = freshRequire(path.join(gameSrc, 'sound', 'files.js')), { files } = JSON.parse(heard); outputs.set(path.join(contentDir, 'game.json'), `{ "v": 1, "up": ${up}, "files": {\n${Object.entries(files).map(([n, [hash, bytes]]) => ` "${n}": { "file": "${n}.${hash}.mp3", "bytes": ${bytes} }`).join(',\n')}\n} }\n`); }
+  { const { up } = freshRequire(path.join(gameSrc, 'sound', 'files.js')), { files } = JSON.parse(heard); outputs.set(path.join(contentDir, 'game.json'), `{ "v": 1, "up": ${up}, "files": {\n${Object.entries(sheets).map(([name, row]) => ` "${name}": ${JSON.stringify(row)}`).join(',\n')},\n${Object.entries(files).map(([n, [hash, bytes]]) => ` "${n}": { "file": "${n}.${hash}.mp3", "bytes": ${bytes} }`).join(',\n')}\n} }\n`); }
   outputs.set(path.join(contentDir, 'arcade.css'), banner + readText(path.join(gameSrc, 'arcade.css')));
   // a unit with no region still plays (its questions turn up everywhere); this is the reminder to give it a home
   const homes = require(path.join(gameSrc, 'data', 'regions.js')).gaps(config.UNITS);

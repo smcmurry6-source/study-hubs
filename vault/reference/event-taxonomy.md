@@ -140,6 +140,12 @@ more people, never for anything about a person.
 | `prize_seen` | visitor × trophy kind held when migration_v68 ran | yes | the migration, once | Why trophies held before the prizes don't pay 200 |
 | `crowns_board` (migration_v99) | one person's crowns on hand, XP and spending when last worked out, and when | yes | `sh_crowns_refresh` (pg_cron `sh-crowns-board`) | A cache for the Crowns board (`get_crowns_board_v2`, [game-server](game-server.md)), rebuilt from `xp_awards` and `pet_purchases`; nothing new is collected |
 
+### Deep Pocket (Boards)
+
+- Ordinary nights use an arcade XP session named `deep-pocket`. Each answer uses the Boards question history. Finishing submits a null score, so the regular arcade leaderboard does not receive a score.
+- In migration v111, `game_saves` stores the versioned practice per visitor. Clinic visits expose a public projection. `game_gifts` records gifts. `game_weeks` and `game_week_scores` track the optional challenge separately. `game_bosses` holds the monthly boss.
+- At launch, v112 adds `boards_rewards` and `boards_stamps` for Crown Harbor progress. Wait until the drawings are live.
+
 ### Learn and Flashcards (migration_v56, from the redesign's release; [game-server](game-server.md))
 
 A flashcard's rating is not an answer: it never reaches `personal_answers`, `question_stats`, the class's picks or question

@@ -58,18 +58,18 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] The full plan, with Sam's answers
 - [x] DP-20 settled the route adjustment and kept branching. [Results](../../docs/boards/game/RULES.md#dp-20-on-the-finished-game).
 - [ ] DP-21 time actual nights on phones. The 90% length goal is still open. Record whether the tails get in the way.
-- [ ] A finished night pays XP and the arcade's crowns, now that `migration_v110.sql` is applied (since DP-04 only its answers pay, as they always did)
+- [x] Ordinary nights now finish a private arcade session for XP and crowns. Checked repeat claims and the first daily game in a disposable database.
 - [x] `migration_v110.sql` applied (2026-12-23)
 - [x] `migration_v111.sql` applied (2026-12-23, Sam in chat: "Merge the migration"), in `supabase/schema.sql` here; its job, `sh-game`, runs every 5 minutes
-- [ ] v110's and v111's lines in `supabase/schema.sql` on `main` too (they're on `claude/boards-hub` only): until then a migration written from `main`'s copy of
+- [ ] Merge [schema PR #768](https://github.com/smcmurry6-source/study-hubs/pull/768) for v110's and v111's lines in `supabase/schema.sql` on `main` too (they're on `claude/boards-hub` only): until then a migration written from `main`'s copy of
       `submit_arcade_score` or `sh_session_start` would undo v110
 - [x] Nights in a region other than Gumwood: `main.js`, `world/burrow.js` and `world/index.js` still name Gumwood (DP-11; the list is in ART_AND_SOUND.md). *Done in DP-11, 2026-12-24*
 - [x] **Sam merges the audio site's pull request** ([study-hubs-audio #3](https://github.com/smcmurry6-source/study-hubs-audio/pull/3)), which lets it carry the game's sound (DP-06)
 - [x] After that: `node tools/pocket/push.mjs`, and what it changes committed: the sound is on in the hub (2026-12-23)
-- [ ] The picture sheets move from `hubs/boards/game/` to the audio site too, both files of each named in `content/game.json`
+- [x] The picture sheets are served from the audio site with a local fallback in `hubs/boards/game/` with both files of each named in `content/game.json`
 - [x] Sam heard no sound on the play link at first, and does now (2026-12-23), after the update that says to turn silent mode off and asks again after an old mute. Which of the two
       it was isn't known
-- [ ] The two instrument libraries (FluidR3 GM, MuseScore General, both MIT) credited on the About page (DP-22; the names are in `tools/pocket/music/README.md`)
+- [x] The two instrument libraries (FluidR3 GM, MuseScore General, both MIT) credited on the About page (DP-22; the names are in `tools/pocket/music/README.md`)
 - [x] The game begins with the opening and at the practice, for a new player and a returning one ([OPENING.md](../../docs/boards/game/OPENING.md), DP-10b, 2026-12-24; Sam, 2026-12-23)
 - [x] The practice is in the real world's season, all year (DP-08; Sam, 2026-12-23)
 - [x] The other nine rooms, three levels and what each room does (DP-08b, 2026-12-23)
@@ -104,7 +104,7 @@ at the first unticked brief, on `claude/boards-hub`.
 
 - [x] Gumwood's staged ending, done 2026-12-24, with the real characters and the camera moving ([LORE.md](../../docs/boards/game/LORE.md), "One staged moment"): its own brief since 2026-12-24, DP-10d, with Rosa's drawer and the fur on the soup bowl
 - [x] Five things to tap in each of the two first rooms (LORE.md; DP-10b, 2026-12-24)
-- [ ] Five in each of the other twelve rooms: `practice` in `data/notice.js`, by DP-18
+- [x] Five in each of the other twelve rooms in `data/notice.js`, available once built
 - [x] The opening's theme arranged to its five scenes ([OPENING.md](../../docs/boards/game/OPENING.md)): done in DP-10c, 2026-12-24
 - [x] The cat is named Mason, by Timmy, in the opening (Sam, 2026-12-25): DP-16c, 2026-12-25
 - [x] Sam's yes or no: did Linwood call the cat Floss? Yes (2026-12-25)
@@ -120,7 +120,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Before DP-19 adds anything to the save or to `pocket.js`: make room in both. Done 2026-12-26: 8.3 KB free in `pocket.js`, 4.8 KB in the largest save (BUILD.md, under DP-18e)
 - [x] Before the ending is built: the acts open one after another (BUG-216), and a slow second tap on Collect (BUG-215), both in [the bug log](../release/bug-log.md)
 - [x] American English pass through dialogue, encounters and films. (Reviewed in DP-20.)
-- [ ] Small scenes for each season after the ending ([WORLD.md](../../docs/boards/game/WORLD.md), "After"): not in the script
+- [x] Small scenes for each season after the ending in `data/every.js`, after Door
 - [x] Tape on the chair and buckets in the corners, level 1 only. (Reviewed in DP-20.)
 - [x] The almanac's page of eight gaps for the wrappers' words (DP-10a, 2026-12-24); Gumwood's is saved as `wrap:gumwood`
 - [x] Room in the save: its very largest is 30,179 of 31,744 bytes at DP-10a, and the test stops at 31,109 (2026-12-24)
@@ -227,7 +227,8 @@ at the first unticked brief, on `claude/boards-hub`.
 
 - 2026-12-27. **DP-20 built.** [Review, measurements and listening list](../../docs/boards/verify/dp-20/README.md).
   Rechecked the corrected clinical lines independently. Keep the private Claude play link update pending through DP-20.
-- [ ] The 60 instrument cards have no real-world backs. Add the planned sourced explanations and get a fresh check before calling them verified.
+- [x] Add sourced explanations to all 60 instrument cards. “In the clinic” opens in the bag and Almanac. The game-goals test checks the fact references.
+- [x] Independent review checked all 60 instrument notes against their cited records. Tightened six explanations and rounded the blue light wavelength.
 - [ ] DP-21 check the wide harbor view on real hardware and listen to the effects and music in the review.
 
 ## Outcome
@@ -245,3 +246,6 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Walkers step aside on shared paths. Hub messages move below the health bars during fights. Check the revised behavior on hardware with the other DP-21 retests.
 - [x] Desktop audit pass. Address the train edges, car targets, question panels, clinic framing, regional lights and scrolling. See the [desktop checks](../../docs/boards/verify/dp-21/README.md#desktop-layout).
 - [x] 2026-12-28. Renamed the game Crown Harbor. Keep the deep-pocket route, save keys and DP task numbers.
+- [x] Redraw clinic actions and panels for desktop and touch. Add clinic keys 1–4 and swipe through longer hands on narrow phones. Hardware follow-up remains in DP-21.
+
+- [x] Boards Home entrance, About, Ask Timmy, sound bank credits, privacy and event notes.

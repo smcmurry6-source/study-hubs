@@ -32,7 +32,7 @@ Sam read it, had Gemini read it too, and on 2026-12-26 said yes to all six quest
 
 There were nearly 200 callbacks already. What was short was the older ones, which land hardest, so most of the new ones are those. Nine would have made 200.
 
-**Not written here:** the 60 things to tap on in the practice's other twelve rooms (five a room), which [the task](../../../vault/tasks/2026-12-23-boards-game-deep-pocket.md) wants by DP-18, and small scenes for each season after the ending. The story closes without either.
+The other twelve rooms each have five details in `data/notice.js`. After Door, one short scene per season plays in the practice by day, starting the next day. See `data/every.js` and `rules/finale.js` for the four scenes and their save keys.
 
 ## How it runs, evening by evening
 

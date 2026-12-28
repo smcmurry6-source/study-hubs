@@ -1,4 +1,4 @@
-/* The end of the end, the second script of the finale (game/every.js): films 4 and 5, and the ten talks after the last night. It comes after game/finale.js, whose places, people and faces it borrows. rules/finale.js
+/* The end of the end, the second script of the finale (game/every.js): films 4 and 5, and the talks after the last night. It comes after game/finale.js, whose places, people and faces it borrows. rules/finale.js
    LATER says when each part comes, and main.js finale() plays it */
 'use strict';
 const PLACES = require('../world/places.js'), ART = require('../world/atlas.js'), { REGULARS } = require('../data/town.js'), WORDS = require('../data/every.js');

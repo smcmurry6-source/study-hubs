@@ -32,6 +32,7 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-28 (Boards branch only, Deep Pocket)** — New pixel art, clinic shortcuts 1–4 and separate layouts for desktop and touch. Swipe through longer hands on narrow phones.
 - **2026-12-28 (Boards branch only, Deep Pocket)** — Wider desktop questions, keyboard hints, a centered starter practice and car targets below the train. Extended the Red Line on ultrawide monitors and softened background lights in five regions.
 - **2026-12-28 (Boards branch only, Deep Pocket)** — Walkers step aside in shared aisles. Hub notifications move below the health bars during fights.
 - **2026-12-28 (Boards branch only, Deep Pocket)** — Simple graphics draws more often on devices with spare time. Heavy scenes can lower canvas resolution while keeping buttons and text sharp.

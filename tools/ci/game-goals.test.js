@@ -85,6 +85,13 @@ test('“When you say you’re sure”: right for made-up answers, and it says s
 
 test('the almanac: every region that’s built has a true line for each of its germs, from a checked record, and the wrappers agree', () => {
   const records = new Map(fs.readdirSync(path.join(root, 'src/boards/facts')).filter(f => f.endsWith('.json') && f !== 'sources.json').flatMap(f => { const d = JSON.parse(fs.readFileSync(path.join(root, 'src/boards/facts', f))), l = Array.isArray(d) ? d : d.facts || Object.values(d).find(Array.isArray); return (l || []).map(x => [x.id, x]); }));
+  const backs = require(src + 'data/backs.js'), back = require(src + 'ui/back.js');
+  eq(keys(backs).sort(), keys(DEF).sort());
+  for (const [id, { ref, text }] of Object.entries(backs)) {
+    const fact = records.get(ref);
+    eq(fact.status, 'verified', ref); ok(fact.cites.length, ref); line(text);
+    ok(back(id, refs => '<a>' + refs.join() + '</a>', { backs }).includes('<a>' + ref + '</a>'), id);
+  }
   eq(keys(TRUE).sort(), germs.filter(id => G.BUILT.includes(GERMS[id].region)).sort()); for (const id in TRUE) { const r = records.get(TRUE[id].ref); ok(r, `${TRUE[id].ref} is a record`); eq(r.status, 'verified', TRUE[id].ref); line(TRUE[id].text); }
   eq(WORDS.map(x => x[1]).join(' '), 'come and see me I kept your seat'); eq(WORDS.map(x => x[0]).sort(), REGIONS.map(r => r.id).sort()); for (const r in WRAPS) eq(WORDS.find(x => x[0] === r)[1], WRAPS[r].word, r); eq(keys(WRAPS).sort(), G.BUILT.slice().sort(), 'every region that’s built has its wrapper');
   // a bit each in the save, by their order here: a new one goes at the end
