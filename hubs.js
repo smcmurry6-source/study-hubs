@@ -482,7 +482,7 @@ window.SH_DASH_DATA = {
    "points": [
     ["questions", "About 1,200 questions written for this site, in the INBDE's own style: one best answer from 3 to 5 choices"],
     ["notes", "Notes for all 19 units"],
-    ["arcade", "Chairside, a new game played with the questions"],
+    ["arcade", "Deep Pocket, a game where Boards answers power your instruments and help you build a clinic"],
     ["calendar", "A daily plan to exam day, and timed exam blocks"]
    ],
    "foot": "It opens right here when it's ready. Same link, nothing new to bookmark."

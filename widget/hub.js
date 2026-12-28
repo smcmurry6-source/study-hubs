@@ -1752,7 +1752,7 @@
           var items = QBL[id] || [];
           return window.shPlan.readiness(id, { items: items, history: planHistory(items), stats: planStats, day: day(0) });
         },
-        card: HX.card, cases: CORE.cases, parts: HX.qParts, day: day, whenWidget: whenWidget, loadScript: loadScript,
+        card: HX.card, refsHTML: refsHTML, cases: CORE.cases, parts: HX.qParts, day: day, whenWidget: whenWidget, loadScript: loadScript,
         record: HX.recordAnswer, worded: worded, lecLabel: lecLabel, lc: lc, sortSets: STUDY.sortSets || [], readings: NOTES.full, review: STUDY.review || [], figures: needFigures });
       /* Perio's arcade names them start / stop (Occlusion's and Heme & Endo's: startGame / stopAll) */
       var A0 = ARC && ARC.arcade;

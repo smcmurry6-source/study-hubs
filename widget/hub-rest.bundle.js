@@ -4426,10 +4426,10 @@ return id;
 }, function(){ return null; });
 } catch (e) { return Promise.resolve(null); }
 },
-finishSession: function(id, score, total){
+finishSession: function(id, score, total, resumed){
 if (!supabase || AUTOMATED || !id) return Promise.resolve(null);
 var wait = gamePending[id] || []; delete gamePending[id];
-var info = sessionInfo[id] || {};
+var info = sessionInfo[id] || resumed || {};
 var args = { p_visitor: VISITOR_ID, p_session: id, p_score: score == null ? null : score, p_total: total == null ? null : total };
 return Promise.all(wait).then(function(){
 if (sessionWaiting(id)) { sessionHold(args, info); return { ok: true, held: true }; }

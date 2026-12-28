@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-28 · Deep Pocket follow-up
+
+Added reviewed study notes to all 60 instruments, private arcade bonuses on ordinary nights, 60 room details and four seasonal scenes after Door. Boards Home links directly to the game. About and Ask Timmy cover play, privacy and credits. [Checks and hosting](verify/dp-21/README.md#boards-home-and-hosting-december-28). The schema snapshot for v110 and v111 is in PR #768. Keep v112 pending until main serves the art. Phone week and listening remain open.
+
 **2026-12-28 · Deep Pocket performance.** Timed the full clinic in both graphics modes. Adjusted frame pacing, clipped sprite drawing and added a high-density fallback. [Profile and results](verify/dp-21/README.md#rendering-performance).
 
 **2026-12-28 · Deep Pocket on short phones.** Rotated the Storm fight with four targets. Reserved room above questions and used the side panel from 480 pixels in landscape. Deferred canvas clearing until the next draw. Spaced background visitors on the street path. [Test steps](verify/dp-21/README.md#short-screen-stress-test).

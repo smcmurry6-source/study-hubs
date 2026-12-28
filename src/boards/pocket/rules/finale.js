@@ -8,10 +8,18 @@
    Pure. when: 'day', at the practice, or 'evening', on the way down */
 'use strict';
 const { TELLS } = require('./talk.js'), M = require('./memory.js'), STEPS = ['home1', 'mat', 'home2', 'seat'];
+const calendar = require('../data/seasons.js'), SEASONAL = { spring: 'bud', summer: 'shade', fall: 'drift', winter: 'tracks' };
 const LATER = { home4: 1, polite: 1, steps: 1, lamps: 1, home5: 0, pillow: 3, soup: 3, wound: 3, job: 3, sunday: 1, glass: 3, door: 3 }, ORDER = Object.keys(LATER);
 const told = save => Object.keys(TELLS).every(r => save.has(`told:${r}:3:after`));
 /* the first of LATER that hasn't been: `sunday` waits for one, by the player's own calendar */
-function after(save, day, now) { const i = ORDER.findIndex(k => !save.has(k)), k = ORDER[i]; return k && day === (k !== 'home5') && (k !== 'sunday' || !new Date(now).getDay()) && M.ago(save.far(ORDER[i - 1] || 'home3'), now) >= LATER[k] ? k : null; }
+function after(save, day, now) {
+  const i = ORDER.findIndex(k => !save.has(k)), k = ORDER[i];
+  // Each coda comes once, in the same Central season as the yard. Leave a day after the last talk.
+  if (!k && day && M.ago(save.far('door'), now) >= 1) {
+    const scene = SEASONAL[calendar.seasonOn(calendar.now(new Date(now)).day)];
+    return save.has(scene) ? null : scene;
+  }
+  return k && day === (k !== 'home5') && (k !== 'sunday' || !new Date(now).getDay()) && M.ago(save.far(ORDER[i - 1] || 'home3'), now) >= LATER[k] ? k : null; }
 function due(save, when, now) {
   const day = when === 'day'; if (!told(save)) return null; if (save.has('last')) return save.has('home3') ? after(save, day, now) : 'home3'; const k = STEPS.find(s => !save.has(s)), night = save.fights > save.far('wait1');
   if (k === 'home1' || k === 'seat') return day ? null : k; if (k === 'mat') return day && (night || M.ago(save.far('home1'), now) > 0) ? k : null; return k && !day && night ? k : null;
@@ -21,4 +29,4 @@ const night = save => save.has('seat') && !save.has('last') && told(save);
 const mark = (save, k, now) => { if (k === 'home1') save.mark('wait1', save.fights); save.mark(k, M.first(now)); };
 /* what the button down says when the evening has something else in it first */
 const HINT = { home1: 'Rosa has her coat on', home2: 'There’s a light on across the street', seat: 'Dr. Linwood is in the chair', home5: 'Somebody’s been at the headlamp' };
-module.exports = { STEPS, LATER, HINT, told, due, night, mark };
+module.exports = { STEPS, LATER, SEASONAL, HINT, told, due, night, mark };

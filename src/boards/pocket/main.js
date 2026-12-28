@@ -9,6 +9,7 @@ const days = require('./day.js'), casesOf = require('./learn/cases.js'), sheet =
 const rules = require('./rules/fight.js'), memory = require('./rules/memory.js'), nights = require('./rules/night.js'), queue = require('./learn/queue.js'), bankOf = require('./learn/bank.js'), saves = require('./save.js'), tonight = require('./rules/tonight.js'), finis = require('./rules/finale.js'), friends = require('./rules/friends.js'), server = require('./server.js');
 const { heard, tint } = require('./data/seasons.js');
 const { DEF } = require('./data/instruments.js'), { LESSONS, taught, FOUND } = require('./data/lessons.js'), GERM = require('./data/germs.js'), MOODS = require('./data/moods.js'), ROOMS = require('./data/rooms.js'), THINGS = require('./data/things.js'), CHARMS = require('./data/charms.js'), KITS = require('./data/kits.js'), { REGIONS, opened, unitsOf, gaps } = require('./data/regions.js'), { scene: sceneOf } = require('./data/scenes.js'), PATIENTS = require('./data/patients.js'), PLACES = require('./world/places.js');
+const rewards = require('./night-rewards.js');
 const ID = 'deep-pocket', LAST = 'finale', QUIET = ['path', 'pick', 'charm', 'camp', 'peddler', 'encounter'];
 
 /* root: the hub's arcade stage. url(file): a file next to this one. Returns { close, phase, and what the tests read } */
@@ -25,7 +26,7 @@ module.exports = function open(root, engine, url) {
     else { $('storageText').setAttribute('role', 'alert'); $('storageText').textContent = 'Still unable to save. Keep this tab open and check your storage.'; }
   };
   const simpleKey = 'boards-pocket-simple';
-  try { $('simple').checked = localStorage.getItem(simpleKey) === '1'; } catch (e) { /* default */ }
+  let pref; try { pref = localStorage.getItem(simpleKey); $('simple').checked = pref === '1'; } catch (e) { /* default */ }
   $('simple').onchange = () => {
     try { localStorage.setItem(simpleKey, $('simple').checked ? '1' : '0'); }
     catch (e) { $('simple').checked = !$('simple').checked; page.say('Could not save graphics preference.'); }
@@ -60,6 +61,12 @@ module.exports = function open(root, engine, url) {
   const keep = () => { if (n && !e) (weekly ? weekly.save : save.night)(tonight.pack({ night: n, q: Q, given, missed: missed.map(q => q.id), asked: cur && (n.stage === 'fight' ? S.phase === 'question' : n.meeting && n.meeting.asked) ? { id: cur.q.id, comeback: cur.comeback, why: cur.why, of: cur.of } : null })); };
   /* after every action: what it earned goes in the save as it's earned, and so does the night, so closing the page then loses
      nothing. A fight that's over is already the next stop in the save, and a night that's over is gone from it, before either is acted out */
+  let finishNight;
+  function startNight(night) {
+    finishNight = rewards.start(night, window.shGame, () => {
+      if (!closed && n === night && !e) keep();
+    });
+  }
   function settle() {
     if (!n || e) return; const at = Date.now(); if (n.stage === 'fight' && n.fight.over) { if (!weekly) memory.fought(save, n.fight, at); nights.settle(n); }
     if (weekly) { if (n.stage === 'over') weekly.save(false); else keep(); return; }
@@ -70,7 +77,7 @@ module.exports = function open(root, engine, url) {
       const A = engine.state.arcade; if (A && A.best) { A.best[ID] = Math.max(A.best[ID] || 0, save.wins); engine.save(); }
     } else save.setSolace(true); if (n.won && n.offer) save.setCarry(n.offer[0]);
     if (n.flowers) save.mark(FLOWERS(), save.far(FLOWERS()) + n.flowers); n.friends.forEach(id => save.mark('friend:' + id, save.far('friend:' + id) + 1)); const again = !!(n.won && eve && !eve.won && eve.r === R && eve.who === who), run = memory.slept(save, n, { again, eve, season: W.sky && W.sky.s.name, hour: W.sky ? W.sky.hour : 12, now: at }); save.setEve({ won: !!n.won, run, who, friends: n.friends.slice(0, 3), bloom: !!n.flowers, again, r: R, pal: n.helper ? n.helper.id : undefined, late: W.sky && W.sky.hour < 5 ? 1 : undefined, boss: R !== LAST && !n.story && n.path.stops[n.at][n.way].kind === 'boss' ? 1 : undefined }); e.kept = placed.kept(save).filter(k => !had.includes(k)); if (more2()) e.grew = more2().packing.grew(W, n, was, nightsWith(), deep) + goals.night(n, Q.asked, missed.map(q => q.id));
-    e.pic = k => things.pic(k); sync.soon();
+    e.pic = k => things.pic(k); e.bonus = finishNight(); sync.soon();
   }
   /* a new thing is said once, on the thing itself */
   const lesson = id => { if (!taught(n ? n.teach : number, id) || save.has('seen:' + id)) return ''; save.mark('seen:' + id); return LESSONS[id].text; };
@@ -98,7 +105,7 @@ module.exports = function open(root, engine, url) {
   }
   /* one answer, recorded by the hub's one path, once */
   /* sure: null when it couldn't be said, as with a riddle */
-  function put(q, pick, sure) { const ok = pick === q.answer; if (sure !== null) { save.tally(sure ? { sure: 1, right: +ok } : { maybe: 1, well: +ok }); if (goals) goals.said(q.lec, sure, ok); } engine.record(q.id, q.lec, ok, 'game', pick, null, { conf: sure ? 'sure' : 'unsure' }); if (window.shDrill) window.shDrill.mark(q.id, ok); return ok; }
+  function put(q, pick, sure) { const ok = pick === q.answer; if (sure !== null) { save.tally(sure ? { sure: 1, right: +ok } : { maybe: 1, well: +ok }); if (goals) goals.said(q.lec, sure, ok); } engine.record(q.id, q.lec, ok, 'game', pick, null, { conf: sure ? 'sure' : 'unsure', session: n?.session || null }); if (window.shDrill) window.shDrill.mark(q.id, ok); return ok; }
   function record(sure, pick) {
     const { q } = cur, ok = put(q, pick, sure); if (weekly) weekly.answer(q.id, sure, ok); if (ok) nights.studied(n, q.lec); queue.answered(Q, cur, ok); if (!ok && !missed.includes(q)) missed.push(q); return ok;
   }
@@ -246,6 +253,12 @@ module.exports = function open(root, engine, url) {
   async function ending() {
     $('hud').hidden = $('play').hidden = true; if (R === LAST) { await finale('evening'); if (closed) return; } sound.song(e.won ? 'theme' : 'night'); const won = e;
     screens.pay(page, sound, { e, n, missed, at: { where: NAME(), ...who1() }, onKeep: id => { sound.play('pick'); save.setCarry(id); }, to: 'Back to your practice', onDone: async () => { if (phase !== 'end' || e !== won) return; if (e.story) await tell(e.story, 'after'); if (closed) return; home(); } }); setPhase('end'); sync.rewards(page);
+    const pay = page.el.querySelector('.dp-pay');
+    won.bonus.then(r => {
+      const text = rewards.receipt(r);
+      if (!text || !pay?.isConnected || closed || e !== won) return;
+      const line = document.createElement('p'); line.setAttribute('role', 'status'); line.textContent = text; pay.after(line);
+    });
   }
 
   /* ---------- the story ---------- */
@@ -263,7 +276,7 @@ module.exports = function open(root, engine, url) {
   }
   /* the end of the story, a part at a time (rules/finale.js says when, regions/finale.js has it). Gives the part that was seen, or null. What can't be fetched is told another time: gone, so it isn't asked for again today */
   async function finale(when) {
-    const k = intro && !gone ? finis.due(save, when, Date.now()) : null; if (!k) return null; const id = finis.LATER[k] === undefined ? LAST : 'every'; setPhase('act'); $('panel').hidden = true; page.layout();
+    const k = intro && !gone ? finis.due(save, when, Date.now()) : null; if (!k) return null; const id = k in finis.LATER || Object.values(finis.SEASONAL).includes(k) ? 'every' : LAST; setPhase('act'); $('panel').hidden = true; page.layout();
     try { await Promise.all([more(), fetched(LAST).then(() => id === LAST || fetched(id)), W.people()]); } catch (e) { gone = true; return null; } if (closed) return null; setting(); const F = window['BoardsPocket_' + id], T = F.WORDS[k], reel = more2().endings(id).find(f => f.id === k);
     if (reel) { if (!await intro.staged(reel, id)) { gone = true; return null; } } else await speak(T.names, T.lines, F.face(W)); if (closed) return null;
     finis.mark(save, k, Date.now()); if (k === 'home5') picked = 'gumwood'; sync.soon(); setPhase('act'); $('panel').hidden = true; page.layout(); sound.song(W.sky.part); return k;
@@ -324,11 +337,11 @@ module.exports = function open(root, engine, url) {
     { const r = notes.forNight(save.read, t.night), more = byDay(save.levels, 'library', 'pay'); if (r && more) n.read = { units: r.units.slice(), pay: more, sum: 0 }; } save.setCarry(null);
     if (t.solace) save.setSolace(false); save.began(); number = save.fights; const A = engine.state.arcade; if (A && A.plays) { A.plays[ID] = (A.plays[ID] || 0) + 1; engine.save(); }
     Q = queue.start(); missed = []; given = 0; cur = null; if (t.teach === 1 || R === LAST && n.stage === 'path' && !polishes() && !trims()) nights.go(n, 0);      // the first night has no path: one germ, and that's the night. Nor has the last one
-    settle(); setPhase('act'); page.layout(); if (n.stage === 'fight') return stop(); stop({ came: true });
+    startNight(n); settle(); setPhase('act'); page.layout(); if (n.stage === 'fight') return stop(); stop({ came: true });
   }
   /* a night from the save: the same stop, and in a fight the same foes, the same hand, the same question */
   async function carry(was) {
-    if (phase !== 'title') return; music(); setPhase('act'); if (!await arrived(was.night.teach === 1)) return; down(); ({ night: n, q: Q, given } = was); dressed(); e = null; number = save.fights; missed = was.missed.map(i => bank.byId.get(i)).filter(Boolean); coached = true;
+    if (phase !== 'title') return; music(); setPhase('act'); if (!await arrived(was.night.teach === 1)) return; down(); ({ night: n, q: Q, given } = was); startNight(n); dressed(); e = null; number = save.fights; missed = was.missed.map(i => bank.byId.get(i)).filter(Boolean); coached = true;
     const q = was.asked && bank.byId.get(was.asked.id); cur = q ? { ...was.asked, q } : null; stop({ back: true });      // no question: it was between two, or that one left the bank since
   }
 
@@ -472,7 +485,11 @@ module.exports = function open(root, engine, url) {
     on: `Sound is playing. Hear nothing? ${apple ? `Turn off silent mode on your ${apple}, and turn` : 'Check that this tab isn’t muted, and turn'} the volume up.` };
   const doing = () => { const t = DOING[sound.doing]; if ($('doing').textContent !== t) $('doing').textContent = t; if ($('help').open && !closed) setTimeout(doing, 500); };
   $('helpBtn').onclick = () => { dialog('help'); if (sound.here) doing(); }; $('helpClose').onclick = () => $('help').close(); $('end').onclick = endTurn; page.onAim = aim;
-  $('bagBtn').onclick = () => { $('bagIn').innerHTML = screens.bag(n, number, given, more2() ? more2().packing.along(n) : ''); dialog('bag'); }; $('bagClose').onclick = () => $('bag').close();
+  $('bagBtn').onclick = () => {
+    const draw = words => { $('bagIn').innerHTML = screens.bag(n, number, given, more2() ? more2().packing.along(n) : '', engine.refsHTML, words); };
+    draw(chat.words); dialog('bag');
+    if (!chat.words) W.lines().then(words => { if (!closed && $('bag').open) draw(words); }).catch(() => {});
+  }; $('bagClose').onclick = () => $('bag').close();
   $('aboutBtn').onclick = () => { if (!S) return; $('aboutIn').innerHTML = screens.about(S.foes[scene.show.at]); dialog('about'); }; $('aboutClose').onclick = () => $('about').close();
   /* a [data-back] tap is the hub's: it closes the game and shows the arcade again */
   const back = () => { const b = document.createElement('button'); b.setAttribute('data-back', ''); b.hidden = true; page.el.append(b); b.click(); };
@@ -525,7 +542,7 @@ module.exports = function open(root, engine, url) {
     let pictures = true; try { await engine.figures(); } catch (e) { pictures = false; }
     if (closed) return; bank = bankOf.make(engine.questions, pictures);
     try {
-      const w = await world({ simple: $('simple').checked, canvas: $('view'), root: page.el, url, when: () => ({ ...window.DP_WHEN, ...hour0 }), gone: () => closed, onLost: () => stuck('The graphics stopped on this device. Your answers and money are saved. Open the game again to carry on.') });
+      const w = await world({ simple: pref == null ? null : $('simple').checked, canvas: $('view'), root: page.el, url, when: () => ({ ...window.DP_WHEN, ...hour0 }), gone: () => closed, onLost: () => stuck('The graphics stopped on this device. Your answers and money are saved. Open the game again to carry on.') });
       if (closed) { w.close(); return; } W = w; fetched('gumwood').catch(() => { /* asked for again when a night begins */ });
     } catch (e) { if (!closed) { console.error(e); stuck('The game couldn’t start in this browser. Try another browser or device. Your questions are all in the Question Bank.'); } return; }
     try { await W.season(); } catch (e) { /* on a plain lawn, then */ } if (closed) return;

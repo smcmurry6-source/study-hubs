@@ -30,7 +30,7 @@ function ready(save, id, n, now, here) {
 /* the one that comes now, { id, n }, or null. when: 'day', at the practice, or 'evening', on the way down */
 function due(save, when, now, here) {
   if (END.told(save) && !save.has('home1') && !save.has('asked')) return { id: 'pip', n: 3 }; if (save.has('home1') && !save.has('home5')) return null;
-  const day = M.today(now), today = k => ago(save, k, now) === 0; if (IDS.some(id => step(save, id) && save.far('f:' + id) % STEP >= day) || ['asked', 'home3', ...END.STEPS, ...Object.keys(END.LATER)].some(today)) return null;
+  const day = M.today(now), today = k => ago(save, k, now) === 0; if (IDS.some(id => step(save, id) && save.far('f:' + id) % STEP >= day) || ['asked', 'home3', ...END.STEPS, ...Object.keys(END.LATER), ...Object.values(END.SEASONAL)].some(today)) return null;
   const can = IDS.map(id => ({ id, n: next(save, id) })).filter(({ id, n }) => n && (id === 'juno' && n === 5 ? 'evening' : 'day') === when && ready(save, id, n, now, here)), soon = !save.has('home1') && ACTS.slice(0, 3).flat().every(r => save.far('story:' + r) > 2);
   const rank = ({ id, n }) => (soon && LOST[id] && n <= Math.max(...LOST[id]) ? 2e4 : 0) + (n === 3 && was(save, id, now) ? 1e4 : 0) + Math.min(9e3, since(save, id, now)); return can.sort((a, b) => rank(b) - rank(a))[0] || null;
 }

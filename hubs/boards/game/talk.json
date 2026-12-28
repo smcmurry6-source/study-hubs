@@ -338,6 +338,248 @@
   "pip": "I asked who A.L. is, and everybody looked out of the window. Even Gus.",
   "rosa": "I’ve dusted that drawer twice today. Ask me this evening."
  },
+ "backs": {
+  "scaler": {
+   "ref": "BF-5",
+   "text": "Calculus forms when plaque mineralizes. Its rough surface gives fresh plaque a place to collect."
+  },
+  "curette": {
+   "ref": "PT-2",
+   "text": "Below the gumline, hand instruments remove both bacterial biofilm and mineralized deposits."
+  },
+  "sickle": {
+   "ref": "IP-1",
+   "text": "Periodontal scalers can penetrate soft tissue. That makes them critical instruments requiring cleaning and heat sterilization before use."
+  },
+  "ultrasonic": {
+   "ref": "AR-1",
+   "text": "Most visible spray from an ultrasonic scaler settles quickly. Smaller airborne particles can linger and be inhaled."
+  },
+  "explorer": {
+   "ref": "CDX-2",
+   "text": "Forcing a sharp explorer into a fissure can break through weakened enamel. A rounded tip allows a gentler exam."
+  },
+  "probe": {
+   "ref": "EN-45",
+   "text": "One unusually deep probing site can be a clue to a crack extending below the gumline."
+  },
+  "planing": {
+   "ref": "PT-7",
+   "text": "Systemic antibiotics are not routinely recommended with subgingival instrumentation. Unnecessary use carries risks for the whole community."
+  },
+  "gracey": {
+   "ref": "PT-2",
+   "text": "Hand instruments and powered scalers can work together. Both are recommended options for cleaning below the gumline."
+  },
+  "polisher": {
+   "ref": "PT-8",
+   "text": "Early periodontal care pairs professional plaque removal above the gumline with correcting features that trap plaque."
+  },
+  "quick": {
+   "ref": "HH-1",
+   "text": "Even on a busy day, clean your hands before putting on gloves and immediately after removing them."
+  },
+  "hoe": {
+   "ref": "IP-4",
+   "text": "Clean the blade before sterilizing it. Dried blood and debris can shield microbes from the sterilization process."
+  },
+  "debridement": {
+   "ref": "EN-59",
+   "text": "For a localized acute apical abscess, controlling the source means cleaning the infected canal and establishing drainage."
+  },
+  "drill": {
+   "ref": "IP-3",
+   "text": "A handpiece can trap patient material inside. Wiping the outside misses it, so clean and heat-sterilize between patients."
+  },
+  "roundbur": {
+   "ref": "RST-8",
+   "text": "In deep decay with a healthy or reversibly inflamed pulp, selective excavation reduces the risk of exposing the pulp."
+  },
+  "diamond": {
+   "ref": "PRP-4",
+   "text": "An enamel bevel on a visible anterior composite preparation adds surface for etching and helps the color blend at the edge."
+  },
+  "finishing": {
+   "ref": "CMP-3",
+   "text": "Microfilled composites take and keep a high gloss. They can wear faster than conventional composites under heavy biting forces."
+  },
+  "spray": {
+   "ref": "WL-4",
+   "text": "Flushing handpiece lines alone leaves biofilm in place. Dental unit water still needs treatment."
+  },
+  "highspeed": {
+   "ref": "AR-2",
+   "text": "High-volume suction and a dental dam help limit the spread of droplets and aerosols during treatment."
+  },
+  "handfile": {
+   "ref": "EN-73",
+   "text": "When setting working length, an electronic apex locator finds the apical constriction more accurately than a radiograph alone."
+  },
+  "rotary": {
+   "ref": "EN-106",
+   "text": "Mechanical shaping can leave nearly half the canal walls untouched. Irrigation helps disinfect those missed surfaces."
+  },
+  "steady": {
+   "ref": "PRP-6",
+   "text": "The dentin left between a preparation and the pulp matters. A millimeter or less is generally considered critically thin."
+  },
+  "implant": {
+   "ref": "WL-6",
+   "text": "Oral surgery exposes normally sterile tissue. For surgical cooling and irrigation, use sterile water or sterile saline."
+  },
+  "slow": {
+   "ref": "IP-3",
+   "text": "A reusable low-speed motor needs heat sterilization between patients, just like the handpiece it drives."
+  },
+  "carbide": {
+   "ref": "ADH-3",
+   "text": "Cutting dentin spreads debris across the surface. This smear layer can plug tubules and lower permeability."
+  },
+  "lido": {
+   "ref": "LA-13",
+   "text": "Local anesthetics block sodium channels. Without the inward sodium current, a pain signal cannot travel down the nerve."
+  },
+  "abx": {
+   "ref": "MYC-2",
+   "text": "Antibiotics can remove bacteria that normally keep Candida in check. The yeast can then multiply and cause thrush."
+  },
+  "rinse": {
+   "ref": "AR-3",
+   "text": "An antimicrobial rinse before treatment can reduce microbes in spray. Whether it prevents infections remains uncertain."
+  },
+  "articaine": {
+   "ref": "LA-64",
+   "text": "Most articaine breaks down in the blood. A plasma enzyme converts it to inactive articainic acid."
+  },
+  "epi": {
+   "ref": "VC-9",
+   "text": "Epinephrine constricts blood vessels. This slows absorption of local anesthetic into the blood and can prolong numbness."
+  },
+  "ibuprofen": {
+   "ref": "CKD-3",
+   "text": "Ibuprofen can reduce prostaglandin-dependent blood flow to the kidneys. That can lower their filtration rate."
+  },
+  "loading": {
+   "ref": "PK-3",
+   "text": "After a dose, one half-life is the time it takes the drug concentration in serum to fall by half. This helps guide dosing intervals."
+  },
+  "gel": {
+   "ref": "LA-20",
+   "text": "Topical anesthetic acts only about 2 to 3 mm deep. That can ease the sting as a needle enters the mucosa."
+  },
+  "drip": {
+   "ref": "PK-4",
+   "text": "An intravenous drug enters the systemic circulation directly, so its bioavailability is 100%."
+  },
+  "opinion": {
+   "ref": "ETH-12",
+   "text": "When an insurer requests a second opinion, the reviewing dentist should have no vested interest in the recommendation."
+  },
+  "nitrous": {
+   "ref": "LA-56",
+   "text": "Nitrous oxide with oxygen can help an anxious child or one whose gag reflex gets in the way of dental care."
+  },
+  "antifungal": {
+   "ref": "MYC-1",
+   "text": "Candida can live in a healthy mouth. Finding this yeast alone does not establish that it has overgrown."
+  },
+  "dam": {
+   "ref": "ISO-2",
+   "text": "Isolation keeps saliva from interfering with bonding and helps prevent patients from swallowing instruments."
+  },
+  "varnish": {
+   "ref": "NRT-7",
+   "text": "Fluoride varnish sets on contact with saliva. It keeps fluoride concentrated against the teeth for hours."
+  },
+  "sealant": {
+   "ref": "NRT-8",
+   "text": "In children and teens, even a molar with early decay on its chewing surface can benefit from sealing if the surface is still intact."
+  },
+  "floss": {
+   "ref": "OAP-3",
+   "text": "With fixed braces, clean between teeth daily under the appliance. Fluoride toothpaste and limiting sugar also help prevent decay."
+  },
+  "mouthguard": {
+   "ref": "EN-82",
+   "text": "After a sports injury, a permanent tooth can temporarily stop responding to a pulp sensibility test. A single negative test cannot prove pulp death."
+  },
+  "biteblock": {
+   "ref": "RXQ-25",
+   "text": "During panoramic imaging, keep the tongue against the palate while biting the block. An air gap can hide upper root tips."
+  },
+  "toothbrush": {
+   "ref": "CAR-13",
+   "text": "Wear from an outside object such as a toothbrush is abrasion. Wear from tooth contact is attrition."
+  },
+  "recall": {
+   "ref": "PT-5",
+   "text": "After active periodontal treatment, maintenance visits can be 3 to 12 months apart depending on risk and periodontal health."
+  },
+  "enamel": {
+   "ref": "CAR-6",
+   "text": "Saliva helps rebuild early enamel lesions by supplying calcium and phosphate. It also buffers acid."
+  },
+  "homecare": {
+   "ref": "FLU-5",
+   "text": "Fluoride works mainly on erupted teeth. It slows mineral loss and helps replace lost mineral with a more acid-resistant form."
+  },
+  "nightguard": {
+   "ref": "TMD-1",
+   "text": "A painless jaw click on its own needs no treatment. Ask about pain, locking and limited movement."
+  },
+  "checkup": {
+   "ref": "CDX-1",
+   "text": "Good light and a clean surface help reveal early decay. Air drying can make early enamel lesions easier to see."
+  },
+  "mirror": {
+   "ref": "IP-1",
+   "text": "A mouth mirror touches mucous membranes, making it semicritical. Heat-sterilize reusable heat-tolerant mirrors between patients."
+  },
+  "light": {
+   "ref": "CMP-2",
+   "text": "Camphorquinone absorbs blue light to start composite curing. Its absorption peaks around 470 nm."
+  },
+  "etch": {
+   "ref": "ADH-1",
+   "text": "Acid creates microscopic pores in enamel. Resin flows into them and hardens, giving it a mechanical grip."
+  },
+  "bond": {
+   "ref": "ADH-4",
+   "text": "Resin infiltrates the exposed collagen of demineralized dentin and hardens there. The resulting bond zone is the hybrid layer."
+  },
+  "composite": {
+   "ref": "CMP-5",
+   "text": "Composite shrinks as it cures. Inorganic filler helps reduce shrinkage."
+  },
+  "crown": {
+   "ref": "TPR-15",
+   "text": "A crown can encircle a band of sound tooth structure above its margin. That band, typically 1.5 to 2 mm tall, is the ferrule."
+  },
+  "bridge": {
+   "ref": "FXP-1",
+   "text": "The pontic replaces a missing tooth. The abutment supports the bridge, and a connector joins the pontic to a retainer."
+  },
+  "veneer": {
+   "ref": "EST-5",
+   "text": "Bleaching lightens natural teeth. Existing tooth-colored restorations keep their shade, so a color mismatch can appear."
+  },
+  "matrix": {
+   "ref": "PRP-1",
+   "text": "A cavity on the proximal surface of a molar or premolar belongs to Black’s Class II, even if it spares the chewing surface."
+  },
+  "rehab": {
+   "ref": "PRV-1",
+   "text": "Provisional restorations let the dentist test the planned shape and function before the final restorations are made."
+  },
+  "impression": {
+   "ref": "IMR-1",
+   "text": "Condensation silicone gives off alcohol as it sets. Losing that by-product shrinks the impression."
+  },
+  "postcore": {
+   "ref": "EN-116",
+   "text": "A post holds the core in place. It cannot strengthen the root, and preparing space for it removes tooth structure."
+  }
+ },
  "back": [
   ["rosa", "did:box:tip", "A locked box called, asking for you. Said you shook it. I said that didn’t sound like you. Did it?"],
   ["germ", "did:box:bargain", "You’re the one who put a hand in the box! It tells everyone."],
@@ -824,6 +1066,666 @@
      80
     ],
     "says": ["It’s plastic. Rosa waters it anyway. It has grown.", "It leans toward whoever has had the most cavities."]
+   },
+   {
+    "id": "steri1",
+    "room": "steri",
+    "name": "The sterilizer",
+    "at": [
+     20,
+     23,
+     12
+    ],
+    "says": ["At the end it gives a little sigh. Everyone sighs with it.", "The round door has a lovely view of your nose."]
+   },
+   {
+    "id": "steri2",
+    "room": "steri",
+    "name": "The drying table",
+    "at": [
+     56,
+     12,
+     50
+    ],
+    "says": ["A sunbeam has booked the whole table.", "The legs are numbered. Number three wobbles."]
+   },
+   {
+    "id": "steri3",
+    "room": "steri",
+    "name": "The cart",
+    "at": [
+     97,
+     15,
+     42
+    ],
+    "says": ["Three wheels go straight. One wants to see the garden.", "You can hear it coming from the bakery."]
+   },
+   {
+    "id": "steri4",
+    "room": "steri",
+    "name": "The blue stool",
+    "at": [
+     32,
+     9,
+     62
+    ],
+    "says": ["It rolls neatly under the table. So does whoever’s on it.", "Rosa put her name under the seat. There were six names there already."]
+   },
+   {
+    "id": "steri5",
+    "room": "steri",
+    "name": "The plant by the counter",
+    "at": [
+     9,
+     10,
+     27
+    ],
+    "says": ["One new leaf. Someone has put the date on the pot.", "Timmy turns it a little every morning so everybody gets a look out."]
+   },
+   {
+    "id": "hygiene1",
+    "room": "hygiene",
+    "name": "The coral chair",
+    "at": [
+     31,
+     15,
+     46
+    ],
+    "says": ["A little smaller than yours. It still eats loose change.", "If you lean back far enough you can see the underside of your eyebrows."]
+   },
+   {
+    "id": "hygiene2",
+    "room": "hygiene",
+    "name": "The basin",
+    "at": [
+     16,
+     16,
+     7
+    ],
+    "says": ["The water goes round twice on its way out.", "Someone has polished a perfect circle around the plug."]
+   },
+   {
+    "id": "hygiene3",
+    "room": "hygiene",
+    "name": "A cup of brushes",
+    "at": [
+     29,
+     21,
+     6
+    ],
+    "says": ["Four little heads leaning together. They stop talking when you come over.", "One has a price tag from the hardware store."]
+   },
+   {
+    "id": "hygiene4",
+    "room": "hygiene",
+    "name": "A giant tooth",
+    "at": [
+     91,
+     16,
+     54
+    ],
+    "says": ["The brush is almost as tall as Timmy. He takes a running start.", "There’s a tiny one drawn on the back, for scale."]
+   },
+   {
+    "id": "hygiene5",
+    "room": "hygiene",
+    "name": "The polisher",
+    "at": [
+     98,
+     14,
+     33
+    ],
+    "says": ["It hums a low note. The window joins in.", "It’s standing very still for something that goes around that fast."]
+   },
+   {
+    "id": "xray1",
+    "room": "xray",
+    "name": "The panoramic machine",
+    "at": [
+     42,
+     23,
+     42
+    ],
+    "says": ["It goes all the way round you and comes back looking surprised.", "A star on the wall says LOOK HERE. Timmy does."]
+   },
+   {
+    "id": "xray2",
+    "room": "xray",
+    "name": "The films",
+    "at": [
+     99,
+     31,
+     2
+    ],
+    "says": ["A whole row of little ghosts, shoulder to shoulder.", "One tooth looks like a rabbit. Now they all do."]
+   },
+   {
+    "id": "xray3",
+    "room": "xray",
+    "name": "The harbor window",
+    "at": [
+     22,
+     27,
+     2
+    ],
+    "says": ["A gull has been watching for half an hour. It hasn’t got a single tooth.", "The ferry fits exactly between the curtains."]
+   },
+   {
+    "id": "xray4",
+    "room": "xray",
+    "name": "The apron rack",
+    "at": [
+     98,
+     20,
+     48
+    ],
+    "says": ["From the door it looks as though somebody’s waiting.", "The coat hook has a much better posture than Timmy."]
+   },
+   {
+    "id": "xray5",
+    "room": "xray",
+    "name": "The corner plant",
+    "at": [
+     8,
+     11,
+     103
+    ],
+    "says": ["It’s getting to know the neighbors through the glass.", "One leaf has a perfect bite out of it. The cat looks away."]
+   },
+   {
+    "id": "pharmacy1",
+    "room": "pharmacy",
+    "name": "The mortar",
+    "at": [
+     19,
+     19,
+     47
+    ],
+    "says": ["It weighs as much as a small dog and has a much quieter bark.", "The pestle fits so well you’d think they were related."]
+   },
+   {
+    "id": "pharmacy2",
+    "room": "pharmacy",
+    "name": "The back shelves",
+    "at": [
+     28,
+     21,
+     5
+    ],
+    "says": ["The labels get smaller as the shelf gets higher.", "One jar says LABELS. It’s empty."]
+   },
+   {
+    "id": "pharmacy3",
+    "room": "pharmacy",
+    "name": "The side shelves",
+    "at": [
+     5,
+     22,
+     20
+    ],
+    "says": ["Someone sorted these by color. Someone else is halfway through undoing it.", "The top shelf belongs to people with ladders."]
+   },
+   {
+    "id": "pharmacy4",
+    "room": "pharmacy",
+    "name": "The green cross",
+    "at": [
+     100,
+     30,
+     101
+    ],
+    "says": ["The corner of the street glows green when the fog comes in.", "A moth is doing laps."]
+   },
+   {
+    "id": "pharmacy5",
+    "room": "pharmacy",
+    "name": "A wooden crate",
+    "at": [
+     12,
+     6,
+     101
+    ],
+    "says": ["THIS END UP. The writing is upside down.", "It came by ferry. There’s a little salt in the seams."]
+   },
+   {
+    "id": "break1",
+    "room": "break",
+    "name": "The kettle",
+    "at": [
+     27,
+     20,
+     7
+    ],
+    "says": ["It whistles in the same key as the ferry. People run.", "Somebody has knitted it a hat."]
+   },
+   {
+    "id": "break2",
+    "room": "break",
+    "name": "The mugs",
+    "at": [
+     43,
+     18,
+     7
+    ],
+    "says": ["Three say BEST DENTIST. The fourth says ALSO GOOD.", "A little ring of tea tells you where each one goes."]
+   },
+   {
+    "id": "break3",
+    "room": "break",
+    "name": "The refrigerator",
+    "at": [
+     95,
+     21,
+     12
+    ],
+    "says": ["A note says DON’T EAT THIS. The note is all that’s left.", "The light goes out when you shut it. Timmy has been trying to catch it."]
+   },
+   {
+    "id": "break4",
+    "room": "break",
+    "name": "The lunch table",
+    "at": [
+     38,
+     13,
+     50
+    ],
+    "says": ["There’s always room for one more elbow.", "On the underside, in pencil, the last move of a very long game."]
+   },
+   {
+    "id": "break5",
+    "room": "break",
+    "name": "The sofa",
+    "at": [
+     8,
+     10,
+     42
+    ],
+    "says": ["One cushion is shaped exactly like the back of Timmy’s head.", "You find two buttons and the remote for something nobody owns."]
+   },
+   {
+    "id": "op21",
+    "room": "op2",
+    "name": "The second chair",
+    "at": [
+     31,
+     15,
+     46
+    ],
+    "says": ["Its footrest still squeaks in a new sort of way.", "Timmy keeps trying both to see which one is softer."]
+   },
+   {
+    "id": "op22",
+    "room": "op2",
+    "name": "The screen",
+    "at": [
+     14,
+     21,
+     7
+    ],
+    "says": ["A little boat sails across when nobody’s working.", "There’s a clean spot where somebody pointed."]
+   },
+   {
+    "id": "op23",
+    "room": "op2",
+    "name": "The tall drawers",
+    "at": [
+     95,
+     16,
+     14
+    ],
+    "says": ["The one that won’t shut is full of instructions for shutting it.", "The bottom one is labeled TOP in very small letters."]
+   },
+   {
+    "id": "op24",
+    "room": "op2",
+    "name": "The purple pot",
+    "at": [
+     28,
+     10,
+     102
+    ],
+    "says": ["A little white root has found its way out.", "The pot used to be a very large cup."]
+   },
+   {
+    "id": "op25",
+    "room": "op2",
+    "name": "The plant by the wall",
+    "at": [
+     99,
+     10,
+     64
+    ],
+    "says": ["It leans into the aisle to hear how things went.", "There’s a marble in the soil. No sign of a marble tree yet."]
+   },
+   {
+    "id": "library1",
+    "room": "library",
+    "name": "The bookcase",
+    "at": [
+     17,
+     22,
+     5
+    ],
+    "says": ["Volume Four has been out since before Timmy was born.", "The little ladder marks in the dust stop at SEA MONSTERS."]
+   },
+   {
+    "id": "library2",
+    "room": "library",
+    "name": "The window seat",
+    "at": [
+     43,
+     9,
+     8
+    ],
+    "says": ["The best light in the house for the first three pages. Then you fall asleep.", "There’s a bookmark down the side. It says WAKE ME AT TWO."]
+   },
+   {
+    "id": "library3",
+    "room": "library",
+    "name": "The reading table",
+    "at": [
+     38,
+     14,
+     46
+    ],
+    "says": ["The lamp leaves just enough dark around the edges for secrets.", "An open book. Someone has corrected the map of the harbor in pencil."]
+   },
+   {
+    "id": "library4",
+    "room": "library",
+    "name": "The deep chair",
+    "at": [
+     84,
+     9,
+     49
+    ],
+    "says": ["It takes a minute to get all the way down.", "There’s a library card tucked into the seam. It belongs to the chair."]
+   },
+   {
+    "id": "library5",
+    "room": "library",
+    "name": "The globe",
+    "at": [
+     11,
+     15,
+     38
+    ],
+    "says": ["The harbor is under a thumbprint.", "Give it a turn. Anywhere you stop, it’s breakfast somewhere."]
+   },
+   {
+    "id": "lab1",
+    "room": "lab",
+    "name": "A pink model",
+    "at": [
+     14,
+     19,
+     8
+    ],
+    "says": ["Only half a smile so far.", "The little teeth are waiting for the rest of the face."]
+   },
+   {
+    "id": "lab2",
+    "room": "lab",
+    "name": "The shelves of teeth",
+    "at": [
+     94,
+     17,
+     5
+    ],
+    "says": ["Everybody smiles when you come in.", "At closing time Timmy says good night to the whole shelf."]
+   },
+   {
+    "id": "lab3",
+    "room": "lab",
+    "name": "The worktable",
+    "at": [
+     38,
+     14,
+     46
+    ],
+    "says": ["The plaster has set around somebody’s pencil.", "There’s a white handprint on the edge. Timmy’s hand fits."]
+   },
+   {
+    "id": "lab4",
+    "room": "lab",
+    "name": "The yellow stool",
+    "at": [
+     24,
+     9,
+     64
+    ],
+    "says": ["It’s the only thing in here that’s still the color it started.", "A name scratched in the seat has been carefully filled in."]
+   },
+   {
+    "id": "lab5",
+    "room": "lab",
+    "name": "Sacks of plaster",
+    "at": [
+     98,
+     7,
+     74
+    ],
+    "says": ["Small white tracks lead away from the bags.", "Someone wrote FLOUR on one and then underlined NO twice."]
+   },
+   {
+    "id": "terrarium1",
+    "room": "terrarium",
+    "name": "The little hillside door",
+    "at": [
+     46,
+     9,
+     26
+    ],
+    "says": ["There’s a brass knocker on the inside too.", "The mat is the size of a postage stamp. It used to be one."]
+   },
+   {
+    "id": "terrarium2",
+    "room": "terrarium",
+    "name": "The round bush",
+    "at": [
+     9,
+     6,
+     62
+    ],
+    "says": ["Somebody inside is practicing the bass part.", "You count three pairs of eyes. One pair counts you back."]
+   },
+   {
+    "id": "terrarium3",
+    "room": "terrarium",
+    "name": "A small shrub",
+    "at": [
+     28,
+     6,
+     9
+    ],
+    "says": ["It’s grown a little path underneath.", "There’s a clothesline between two twigs."]
+   },
+   {
+    "id": "terrarium4",
+    "room": "terrarium",
+    "name": "A patch of flowers",
+    "at": [
+     14,
+     5,
+     101
+    ],
+    "says": ["The flowers are looking down at something very funny.", "A petal floats away with a passenger."]
+   },
+   {
+    "id": "terrarium5",
+    "room": "terrarium",
+    "name": "The stepping stones",
+    "at": [
+     68,
+     1,
+     56
+    ],
+    "says": ["A chalk arrow points both ways.", "One stone says TOWN SQUARE. It’s round."]
+   },
+   {
+    "id": "kids1",
+    "room": "kids",
+    "name": "A drawing",
+    "at": [
+     27,
+     9,
+     66
+    ],
+    "says": ["The dentist has eleven fingers. That explains a few things.", "The artist has signed it twice, once for the cat."]
+   },
+   {
+    "id": "kids2",
+    "room": "kids",
+    "name": "The bear",
+    "at": [
+     13,
+     10,
+     32
+    ],
+    "says": ["He came for a checkup. He stayed for the company.", "The little patch on his elbow is shaped like a heart."]
+   },
+   {
+    "id": "kids3",
+    "room": "kids",
+    "name": "The toy box",
+    "at": [
+     95,
+     7,
+     9
+    ],
+    "says": ["There’s a long queue of animals waiting to get out.", "A tiny stethoscope. The box has a very strong heartbeat."]
+   },
+   {
+    "id": "kids4",
+    "room": "kids",
+    "name": "The train",
+    "at": [
+     35,
+     4,
+     99
+    ],
+    "says": ["Next stop, the other end of the rug.", "Everybody on board has a window seat."]
+   },
+   {
+    "id": "kids5",
+    "room": "kids",
+    "name": "The soft floor",
+    "at": [
+     18,
+     1,
+     48
+    ],
+    "says": ["A sign on the wall says WALK. The floor says BOUNCE.", "Somebody has invented a game where you can’t step on yellow."]
+   },
+   {
+    "id": "surgery1",
+    "room": "surgery",
+    "name": "The operating table",
+    "at": [
+     48,
+     16,
+     46
+    ],
+    "says": ["Timmy checks that it’s level with a marble. Rosa catches it.", "There’s a little pedal that makes everybody taller."]
+   },
+   {
+    "id": "surgery2",
+    "room": "surgery",
+    "name": "The monitor",
+    "at": [
+     86,
+     20,
+     38
+    ],
+    "says": ["A single bright dot runs home and starts again.", "Timmy hears the beeping all the way to the bus stop."]
+   },
+   {
+    "id": "surgery3",
+    "room": "surgery",
+    "name": "The scrub sink",
+    "at": [
+     13,
+     16,
+     7
+    ],
+    "says": ["The taps are shinier than the mirror at home.", "The first splash always finds a sleeve."]
+   },
+   {
+    "id": "surgery4",
+    "room": "surgery",
+    "name": "The glass cabinet",
+    "at": [
+     95,
+     24,
+     6
+    ],
+    "says": ["You can see exactly what you need and your own worried face behind it.", "There’s a spare key taped to the inside."]
+   },
+   {
+    "id": "surgery5",
+    "room": "surgery",
+    "name": "The tray",
+    "at": [
+     22,
+     14,
+     65
+    ],
+    "says": ["Everything lines up by height for the class picture.", "You can see the ceiling in every handle."]
+   },
+   {
+    "id": "garden1",
+    "room": "garden",
+    "name": "The first bed",
+    "at": [
+     30,
+     7,
+     18
+    ],
+    "says": ["Three neat rows and one that goes off to visit the next bed.", "A snail is reading the seed packet."]
+   },
+   {
+    "id": "garden2",
+    "room": "garden",
+    "name": "The herbs",
+    "at": [
+     38,
+     6,
+     52
+    ],
+    "says": ["Rub a leaf between your fingers. Mint all the way home.", "Something smells like supper."]
+   },
+   {
+    "id": "garden3",
+    "room": "garden",
+    "name": "The garden bench",
+    "at": [
+     91,
+     7,
+     56
+    ],
+    "says": ["The middle plank is warm. Somebody just left.", "Two little notches mark where to sit to see the sea."]
+   },
+   {
+    "id": "garden4",
+    "room": "garden",
+    "name": "The border flowers",
+    "at": [
+     16,
+     5,
+     99
+    ],
+    "says": ["A bee has fallen asleep face first.", "One flower is facing the wrong way to see who’s coming."]
+   },
+   {
+    "id": "garden5",
+    "room": "garden",
+    "name": "The gatepost",
+    "at": [
+     56,
+     9,
+     108
+    ],
+    "says": ["A robin claims this post before breakfast.", "Someone has been measuring a sunflower against it."]
    },
    {
     "id": "plate",

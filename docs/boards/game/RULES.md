@@ -62,7 +62,7 @@ facts most worth remembering. The next night on that patient starts with one fre
 ## Instruments: five families, sixty in all
 
 Each family is a way to play. Mixing two is where good builds come from. ★ is in the starting kit. Every instrument can be
-upgraded once (about 40% stronger, or 1 cheaper). The planned real-world lines on card backs are still missing. The 60 instruments describe game effects only.
+upgraded once (about 40% stronger, or 1 cheaper). All 60 instruments have a study note in the bag and Almanac. Open “In the clinic” to read it and follow its sources. Both levels share the same note.
 
 **Scaling.** Many cheap instruments in one turn. Breaks tartar.
 
