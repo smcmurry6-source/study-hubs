@@ -216,6 +216,12 @@ const JOBS = {
         await p.setViewportSize({ width, height });
         // Wait for ResizeObserver and the following paint even on software WebGL.
         await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+        // A slow renderer may still be dealing when the viewport changes.
+        // Measure the resting hand, including the delayed last card.
+        if (name.endsWith('-cards')) await p.waitForFunction(() => {
+          const cards = [...document.querySelectorAll('#dp-hand .dp-card')];
+          return cards.length && cards.every(c => c.offsetWidth && !c.getAnimations().some(a => a.animationName === 'dp-deal'));
+        });
         await p.waitForTimeout(700);
         const problems = await p.evaluate(() => {
           const issues = [], hand = document.querySelector('#dp-hand'), last = hand.lastElementChild;
