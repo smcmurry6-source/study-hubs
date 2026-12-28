@@ -401,7 +401,7 @@ is being built.
 - [x] **DP-20 Balance and feel.** The simulator on the finished game, 20 scripted long-term players over 200 nights, every animation and
   sound looked at again, the slowest screen made fast, dental facts on cards and germs checked by a fresh-context checker.
   *2026-12-27.* [Balance results](RULES.md#dp-20-on-the-finished-game) and [review](../verify/dp-20/README.md). The standard night adapts more to the route. The 90% length target remains unmet.
-  DP-21 should check zoomed-out lighting on phones, time real nights and listen to the listed sounds. The instrument cards only have game effects.
+  DP-21 should check zoomed-out lighting on phones, time real nights and listen to the listed sounds. All 60 instruments now have “In the clinic” explanations in the bag and Almanac. The references in `data/backs.js` use the same source links as questions. See the vault task for independent review.
 - [ ] **DP-21 Everyone and every phone.** Keyboard, screen reader, reduced motion, 320 px, landscape, simple graphics, a slow phone, a lost
   connection, a full device. **▲ Sam and a few friends play it on their own phones** for a week, on a preview.
   [Phone week and browser checks](../verify/dp-21/README.md). Simple graphics works without WebGL. Check sound on the next tap and retry after storage fills.

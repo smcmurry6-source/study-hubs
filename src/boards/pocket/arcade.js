@@ -2,6 +2,16 @@
 window.SH_ARCADE = function(engine){
   var FILES = @files, active = null, ready = null;
   function url(f){ return 'game/' + f + '?v=' + FILES[f]; }
+  // Only the published site uses the asset host. A missing sheet falls back to this build.
+  var sheets = @sheets;
+  url.sheet = function(i, f){
+    var local = url(f);
+    if (location.hostname !== 'smcmurry6-source.github.io' || !sheets[f]) { i.src = local; return; }
+    var fail = i.onerror;
+    i.crossOrigin = 'anonymous';
+    i.onerror = function(){ i.onerror = fail; i.src = local; };
+    i.src = 'https://smcmurry6-source.github.io/study-hubs-audio/hubs/boards/game/' + sheets[f];
+  };
   function css(){
     return ready || (ready = new Promise(function(ok, no){
       var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = url('pocket.css');

@@ -118,13 +118,13 @@ vec3 px(vec2 q){vec2 w=max(fwidth(q),vec2(1e-4));vec2 i=floor(q+.5);vec2 s=i+cla
 void main(){vec2 s=vec2(gl_FragCoord.x,gl_FragCoord.y);vec2 q=(s-uZc)/uZ+uZc;q=(q/uSc+uO)*uRatio;vec3 c=px(q);if(uAb>0.){c.r=px(q+vec2(uAb,0)).r;c.b=px(q-vec2(uAb,0)).b;}
 vec3 b=texture(uY,q*.5*uYs).rgb;c=c+b*uBl*(1.-c*.45);vec2 v=s/uC-.5;c*=1.-uVg*smoothstep(.32,.95,length(v*vec2(1.05,1.15)));c=mix(c,c*c*(3.-2.*c),.22);c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.08);c=mix(c,uFc,uFl);o=vec4(c,1);}`;
 module.exports=async function Engine(canvas,ART,url,onLost,simple) {
-const g=!simple && canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance'});
+const g=!simple && canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:simple == null});
 const prog=(v,f)=>{const p=g.createProgram();for (const [t,s] of [[g.VERTEX_SHADER,v],[g.FRAGMENT_SHADER,f]]) {const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if (!g.getShaderParameter(o,g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(o));g.attachShader(p,o);} g.linkProgram(p);if (!g.getProgramParameter(p,g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(p));const u={},n=g.getProgramParameter(p,g.ACTIVE_UNIFORMS);for (let i=0;i < n;i++) {const k=g.getActiveUniform(p,i).name.replace('[0]','');u[k]=g.getUniformLocation(p,k);} return {p,u};};
 const P=g && {spr:prog(VS_SPR,FS_SPR),lit:prog(VS_FULL,FS_LIT),fx:prog(VS_FX,FS_FX),down:prog(VS_FULL,FS_DOWN),up:prog(VS_FULL,FS_UP),out:prog(VS_FULL,FS_OUT)};
 if (g) {g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);g.pixelStorei(g.UNPACK_ALIGNMENT,1);}
 const tex=(f,w,h)=>{const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);for (const [k,v] of [[g.TEXTURE_MIN_FILTER,f],[g.TEXTURE_MAG_FILTER,f],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D,k,v);if (w) g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,w,h,0,g.RGBA,g.UNSIGNED_BYTE,null);return t;};
 const PLACE={pocket:0,burrow:1,rooms:1,clinic:2,gumwood:3,enamel:3,canals:3,bridgeworks:3,papilla:3,echo:3,redline:3,fair:3,finale:3,people:3,yard:4,winter:5,spring:5,summer:5,fall:5,every:5,decor:6,opening:6},PLACES=7;
-const names=Object.keys(ART.sheets),sheets=names.map(()=>null),SPR={},turn=[0,1,2,3,names.indexOf('yard'),names.indexOf('winter'),names.indexOf('decor')],picture=n=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('Could not load ' + n));i.src=url(n + '.webp');});
+const names=Object.keys(ART.sheets),sheets=names.map(()=>null),SPR={},turn=[0,1,2,3,names.indexOf('yard'),names.indexOf('winter'),names.indexOf('decor')],picture=n=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('Could not load ' + n));url.sheet(i,n + '.webp');});
 const UNITS=[0,PLACES].map(k=>Array.from({length:PLACES},(_,i)=>i + k)),none=g && [tex(g.NEAREST,1,1),tex(g.LINEAR,1,1)];
 async function load(n) {
 const at=names.indexOf(n);if (sheets[at]) return;const [a,b,s]=await Promise.all([picture(n),picture(n + '-shape'),ART.sheets[n].s || fetch(url(n + '.json')).then(r=>{if (!r.ok) throw new Error('Could not load ' + n);return r.json();})]);if (sheets[at] || E.dead) return;
@@ -2564,6 +2564,16 @@ from.forEach((_,i)=>sound.play('deal',0,i * .06));[...el.children].forEach(b=>{b
 return {draw,deal(S) {page.$('hand').scrollLeft=0;dealt=0;draw(S);},played(S) {dealt=Math.max(0,S.hand.length - 1);}};
 };
 });
+def("ui/back.js",function(module,require){
+'use strict';
+const {esc}=require("ui/kit.js");
+module.exports=function back(id,refsHTML,words) {
+if (!words || !words.backs) return '';
+const backs=words.backs;
+const {text,ref}=backs[id];
+return `<details class="dp-study"><summary>In the clinic</summary>${esc(text)} <small>Boards · ${esc(ref)}</small>${refsHTML ? refsHTML([ref],'card') :''}</details>`;
+};
+});
 def("data/rooms.js",function(module,require){
 'use strict';
 const at=first=>[first,first * 2,first * 3.5];
@@ -2821,6 +2831,7 @@ module.exports={soFar,some,create,ways,cable,go,settle,take,reroll,polish,trim,s
 });
 def("ui/screens.js",function(module,require){
 'use strict';
+const back=require("ui/back.js");
 const {esc,pic,count,apple}=require("ui/kit.js"),{DEF,say}=require("data/instruments.js"),STAFF=require("data/staff.js"),THINGS=require("data/things.js"),CHARMS=require("data/charms.js"),ROOMS=require("data/rooms.js"),WORDS=require("data/words.js");
 const TRADES=require("data/encounters.js"),KITS=require("data/kits.js"),MOODS=require("data/moods.js"),GERM=require("data/germs.js"),{scene}=require("data/scenes.js"),nights=require("rules/night.js"),NIGHT=require("data/night-rooms.js");
 const def=c=>DEF[c.id][c.up ? 1 :0];
@@ -2944,9 +2955,9 @@ page.$('on').onclick=onDone;each(p,'keep',id=>{onKeep(id);p.querySelectorAll('[d
 const el=page.$('sum');let k=0;sound.play('pay');
 (function tick() {if (!el.isConnected) return;const f=Math.min(1,++k / 16);el.textContent='$' + Math.round(e.pay.total * f);if (k % 2) sound.play('coin',k >> 1);if (f < 1) setTimeout(tick,45);})();
 }
-const bag=(n,number,money,along='')=>`<h2 id="dp-bagH">Your bag</h2><p class="dp-lead">Night ${number}, ${esc(KITS[n.kit].name.toLowerCase())}’s kit. ${esc(KITS[n.kit].text)} You’ve earned $${money} tonight.</p>${n.mood ? `<p class="dp-lead"><b>${esc(MOODS[n.mood].name)}.</b> ${esc(MOODS[n.mood].text)}</p>` :''}
+const bag=(n,number,money,along='',refsHTML,words)=>`<h2 id="dp-bagH">Your bag</h2><p class="dp-lead">Night ${number}, ${esc(KITS[n.kit].name.toLowerCase())}’s kit. ${esc(KITS[n.kit].text)} You’ve earned $${money} tonight.</p>${n.mood ? `<p class="dp-lead"><b>${esc(MOODS[n.mood].name)}.</b> ${esc(MOODS[n.mood].text)}</p>` :''}
 ${along}${n.charms.length ? `<h3>Charms</h3><ul class="dp-lines">${n.charms.map(id=>`<li>${pic(id)}<div><b>${esc(CHARMS[id].name)}</b> ${esc(CHARMS[id].text)}</div></li>`).join('')}</ul>` :''}
-<h3>${count(n.bag.length,'instrument')}</h3><ul class="dp-lines">${kinds(n.bag).map(({c,n})=>`<li>${pic(c.id)}<div><b>${esc(def(c).name)}${n > 1 ? ` ×${n}` :''}</b> ${esc(say(c.id,c.up))} <i>Costs ${def(c).cost}.</i></div></li>`).join('')}</ul>`;
+<h3>${count(n.bag.length,'instrument')}</h3><ul class="dp-lines">${kinds(n.bag).map(({c,n})=>`<li>${pic(c.id)}<div><b>${esc(def(c).name)}${n > 1 ? ` ×${n}` :''}</b> ${esc(say(c.id,c.up))} <i>Costs ${def(c).cost}.</i>${back(c.id,refsHTML,words)}</div></li>`).join('')}</ul>`;
 function about(f) {
 const g=GERM.of(f.id),habit=g.habit || GERM.of(g.of).habit,moves=f.moves || g.moves;
 return `<h2 id="dp-aboutH">${esc(f.name)}</h2>${g.latin && f.name !== 'Gingivalis' ? `<p class="dp-latin"><i>${esc(g.latin)}</i></p>` :''}<p class="dp-lead">${esc(habit)}</p><h3>Its moves, in order</h3><ol class="dp-moves">${moves.map((m,i)=>`<li class="${i === f.move % moves.length ? 'dp-next' :''}">${esc(m.name)}</li>`).join('')}</ol>`;
@@ -3453,9 +3464,16 @@ module.exports={pack,unpack};
 def("rules/finale.js",function(module,require){
 'use strict';
 const {TELLS}=require("rules/talk.js"),M=require("rules/memory.js"),STEPS=['home1','mat','home2','seat'];
+const calendar=require("data/seasons.js"),SEASONAL={spring:'bud',summer:'shade',fall:'drift',winter:'tracks'};
 const LATER={home4:1,polite:1,steps:1,lamps:1,home5:0,pillow:3,soup:3,wound:3,job:3,sunday:1,glass:3,door:3},ORDER=Object.keys(LATER);
 const told=save=>Object.keys(TELLS).every(r=>save.has(`told:${r}:3:after`));
-function after(save,day,now) {const i=ORDER.findIndex(k=>!save.has(k)),k=ORDER[i];return k && day === (k !== 'home5') && (k !== 'sunday' || !new Date(now).getDay()) && M.ago(save.far(ORDER[i - 1] || 'home3'),now) >= LATER[k] ? k :null;}
+function after(save,day,now) {
+const i=ORDER.findIndex(k=>!save.has(k)),k=ORDER[i];
+if (!k && day && M.ago(save.far('door'),now) >= 1) {
+const scene=SEASONAL[calendar.seasonOn(calendar.now(new Date(now)).day)];
+return save.has(scene) ? null :scene;
+}
+return k && day === (k !== 'home5') && (k !== 'sunday' || !new Date(now).getDay()) && M.ago(save.far(ORDER[i - 1] || 'home3'),now) >= LATER[k] ? k :null;}
 function due(save,when,now) {
 const day=when === 'day';if (!told(save)) return null;if (save.has('last')) return save.has('home3') ? after(save,day,now) :'home3';const k=STEPS.find(s=>!save.has(s)),night=save.fights > save.far('wait1');
 if (k === 'home1' || k === 'seat') return day ? null :k;if (k === 'mat') return day && (night || M.ago(save.far('home1'),now) > 0) ? k :null;return k && !day && night ? k :null;
@@ -3463,7 +3481,7 @@ if (k === 'home1' || k === 'seat') return day ? null :k;if (k === 'mat') return 
 const night=save=>save.has('seat') && !save.has('last') && told(save);
 const mark=(save,k,now)=>{if (k === 'home1') save.mark('wait1',save.fights);save.mark(k,M.first(now));};
 const HINT={home1:'Rosa has her coat on',home2:'There’s a light on across the street',seat:'Dr. Linwood is in the chair',home5:'Somebody’s been at the headlamp'};
-module.exports={STEPS,LATER,HINT,told,due,night,mark};
+module.exports={STEPS,LATER,SEASONAL,HINT,told,due,night,mark};
 });
 def("data/regions.js",function(module,require){
 'use strict';
@@ -3506,7 +3524,7 @@ return (id === 'pip' || id === 'dot' || days >= WEEK) && (!ALSO[id] || ALSO[id](
 }
 function due(save,when,now,here) {
 if (END.told(save) && !save.has('home1') && !save.has('asked')) return {id:'pip',n:3};if (save.has('home1') && !save.has('home5')) return null;
-const day=M.today(now),today=k=>ago(save,k,now) === 0;if (IDS.some(id=>step(save,id) && save.far('f:' + id) % STEP >= day) || ['asked','home3',...END.STEPS,...Object.keys(END.LATER)].some(today)) return null;
+const day=M.today(now),today=k=>ago(save,k,now) === 0;if (IDS.some(id=>step(save,id) && save.far('f:' + id) % STEP >= day) || ['asked','home3',...END.STEPS,...Object.keys(END.LATER),...Object.values(END.SEASONAL)].some(today)) return null;
 const can=IDS.map(id=>({id,n:next(save,id)})).filter(({id,n})=>n && (id === 'juno' && n === 5 ? 'evening' :'day') === when && ready(save,id,n,now,here)),soon=!save.has('home1') && ACTS.slice(0,3).flat().every(r=>save.far('story:' + r) > 2);
 const rank=({id,n})=>(soon && LOST[id] && n <= Math.max(...LOST[id]) ? 2e4 :0) + (n === 3 && was(save,id,now) ? 1e4 :0) + Math.min(9e3,since(save,id,now));return can.sort((a,b)=>rank(b) - rank(a))[0] || null;
 }
@@ -3525,6 +3543,38 @@ const c=window.shSupabase;if (!c || !c.supabaseUrl || window.shAutomated || !arg
 try {fetch(c.supabaseUrl + '/rest/v1/rpc/' + fn,{method:'POST',keepalive:body.length < 60000,headers:{apikey:c.supabaseKey,Authorization:'Bearer ' + c.supabaseKey,'Content-Type':'application/json'},body}).catch(()=>{});} catch (e) {}
 },
 };
+});
+def("night-rewards.js",function(module,require){
+'use strict';
+const game='deep-pocket';
+function start(night,hub,remember,now=Date.now()) {
+const valid=typeof night.session === 'string' && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(night.session)
+&& Number.isFinite(night.started) && night.started <= now && now - night.started < 6 * 3600000;
+if (!valid) {delete night.session;delete night.started;}
+const ready=(async ()=>{
+try {
+if (!valid && hub?.startSession) {
+const id=await hub.startSession('arcade',game);
+if (id) {night.session=id;night.started=now;remember();}
+}
+return night.session;
+} catch {return null;}
+})();
+return async ()=>{
+try {
+const id=await ready;
+if (id) return await hub.finishSession(id,null,null,{kind:'arcade',game});
+} catch {}
+return null;
+};
+}
+function receipt(r) {
+if (!r?.ok || r.held || r.repeat) return '';
+const xp=(r.xp || 0) + (r.game || 0);
+const crowns=(r.xp || 0) / (r.mult || 1) / 2 + (r.game || 0);
+return xp ? 'Arcade bonus · +' + xp + ' XP · +' + crowns + ' crowns' :'';
+}
+module.exports={start,receipt};
 });
 def("rules/weekly.js",function(module,require){
 'use strict';
@@ -3592,6 +3642,7 @@ const days=require("day.js"),casesOf=require("learn/cases.js"),sheet=require("ui
 const rules=require("rules/fight.js"),memory=require("rules/memory.js"),nights=require("rules/night.js"),queue=require("learn/queue.js"),bankOf=require("learn/bank.js"),saves=require("save.js"),tonight=require("rules/tonight.js"),finis=require("rules/finale.js"),friends=require("rules/friends.js"),server=require("server.js");
 const {heard,tint}=require("data/seasons.js");
 const {DEF}=require("data/instruments.js"),{LESSONS,taught,FOUND}=require("data/lessons.js"),GERM=require("data/germs.js"),MOODS=require("data/moods.js"),ROOMS=require("data/rooms.js"),THINGS=require("data/things.js"),CHARMS=require("data/charms.js"),KITS=require("data/kits.js"),{REGIONS,opened,unitsOf,gaps}=require("data/regions.js"),{scene:sceneOf}=require("data/scenes.js"),PATIENTS=require("data/patients.js"),PLACES=require("world/places.js");
+const rewards=require("night-rewards.js");
 const ID='deep-pocket',LAST='finale',QUIET=['path','pick','charm','camp','peddler','encounter'];
 module.exports=function open(root,engine,url) {
 const page=openPage(root,new URL(url('icons.webp'),document.baseURI).href),$=page.$,tried=id=>(engine.state.seen || {})[id],last=id=>{const a=tried(id);return a ? !!a.last :null;};
@@ -3606,7 +3657,7 @@ if (save.retry()) $('storage').close();
 else {$('storageText').setAttribute('role','alert');$('storageText').textContent='Still unable to save. Keep this tab open and check your storage.';}
 };
 const simpleKey='boards-pocket-simple';
-try {$('simple').checked=localStorage.getItem(simpleKey) === '1';} catch (e) {}
+let pref;try {pref=localStorage.getItem(simpleKey);$('simple').checked=pref === '1';} catch (e) {}
 $('simple').onchange=()=>{
 try {localStorage.setItem(simpleKey,$('simple').checked ? '1' :'0');}
 catch (e) {$('simple').checked=!$('simple').checked;page.say('Could not save graphics preference.');}
@@ -3627,6 +3678,12 @@ const setPhase=p=>{if (intro && intro.at(p)) return;if (p !== phase && (phase ==
 let look=null,goals=null,more1=null;const more=()=>more1 || (more1=Promise.all([engine.loadScript(url('more.js')),W.lines()]).then(()=>{if (!closed && !look) {look=window.BoardsPocketMore.notice({page,save,sound,world:()=>W,words:()=>chat.words,facts:()=>chat.facts(),region:()=>R});page.also(look.place);look.show(QUIET.includes(phase) ? 1 :phase === 'home' ? 2 :0);
 goals=window.BoardsPocketMore.board({chat,engine,page,save,sync,sound,world:()=>W,phase:()=>phase,to:setPhase,stand,home:()=>{if (phase === 'board') home0();},things:()=>{things.refresh();$('look-pot').hidden=!things.any();},lesson,day:()=>day,units:()=>unitsOf(R),fetched,kits:()=>plan().kits,pals:()=>memory.friends(save),teach:teaching,deep:()=>!!plan().deep,unit:unitName,film:()=>intro && intro.watch,replay:()=>intro && intro.replay});if (phase === 'home') home(true);}},e=>{more1=null;throw e;}));
 const keep=()=>{if (n && !e) (weekly ? weekly.save :save.night)(tonight.pack({night:n,q:Q,given,missed:missed.map(q=>q.id),asked:cur && (n.stage === 'fight' ? S.phase === 'question' :n.meeting && n.meeting.asked) ? {id:cur.q.id,comeback:cur.comeback,why:cur.why,of:cur.of} :null}));};
+let finishNight;
+function startNight(night) {
+finishNight=rewards.start(night,window.shGame,()=>{
+if (!closed && n === night && !e) keep();
+});
+}
 function settle() {
 if (!n || e) return;const at=Date.now();if (n.stage === 'fight' && n.fight.over) {if (!weekly) memory.fought(save,n.fight,at);nights.settle(n);}
 if (weekly) {if (n.stage === 'over') weekly.save(false);else keep();return;}
@@ -3637,7 +3694,7 @@ save.won();if (R === LAST) finis.mark(save,'last',Date.now());if (n.story) save.
 const A=engine.state.arcade;if (A && A.best) {A.best[ID]=Math.max(A.best[ID] || 0,save.wins);engine.save();}
 } else save.setSolace(true);if (n.won && n.offer) save.setCarry(n.offer[0]);
 if (n.flowers) save.mark(FLOWERS(),save.far(FLOWERS()) + n.flowers);n.friends.forEach(id=>save.mark('friend:' + id,save.far('friend:' + id) + 1));const again=!!(n.won && eve && !eve.won && eve.r === R && eve.who === who),run=memory.slept(save,n,{again,eve,season:W.sky && W.sky.s.name,hour:W.sky ? W.sky.hour :12,now:at});save.setEve({won:!!n.won,run,who,friends:n.friends.slice(0,3),bloom:!!n.flowers,again,r:R,pal:n.helper ? n.helper.id :undefined,late:W.sky && W.sky.hour < 5 ? 1 :undefined,boss:R !== LAST && !n.story && n.path.stops[n.at][n.way].kind === 'boss' ? 1 :undefined});e.kept=placed.kept(save).filter(k=>!had.includes(k));if (more2()) e.grew=more2().packing.grew(W,n,was,nightsWith(),deep) + goals.night(n,Q.asked,missed.map(q=>q.id));
-e.pic=k=>things.pic(k);sync.soon();
+e.pic=k=>things.pic(k);e.bonus=finishNight();sync.soon();
 }
 const lesson=id=>{if (!taught(n ? n.teach :number,id) || save.has('seen:' + id)) return '';save.mark('seen:' + id);return LESSONS[id].text;};
 function readPlan() {if (window.shDrill) window.shDrill.set(s=>{planned=s ? s.items.slice(s.start || 0).filter(i=>!(i.id in (s.res || {}))).map(i=>i.id) :[];});}
@@ -3658,7 +3715,7 @@ scene.turn(false);scene.draw();scene.intents();now=sheet.ask(page,engine,{q:cur.
 setPhase('question');sound.asking(true);since=performance.now();if (closed) return;
 page.say(S.foes.map((f,i)=>f.down ? '' :`${f.name}: ${page.told(rules.sees(S,i) ? rules.intent(S,0,i) :null)}. `).join(''));
 }
-function put(q,pick,sure) {const ok=pick === q.answer;if (sure !== null) {save.tally(sure ? {sure:1,right:+ok} :{maybe:1,well:+ok});if (goals) goals.said(q.lec,sure,ok);} engine.record(q.id,q.lec,ok,'game',pick,null,{conf:sure ? 'sure' :'unsure'});if (window.shDrill) window.shDrill.mark(q.id,ok);return ok;}
+function put(q,pick,sure) {const ok=pick === q.answer;if (sure !== null) {save.tally(sure ? {sure:1,right:+ok} :{maybe:1,well:+ok});if (goals) goals.said(q.lec,sure,ok);} engine.record(q.id,q.lec,ok,'game',pick,null,{conf:sure ? 'sure' :'unsure',session:n?.session || null});if (window.shDrill) window.shDrill.mark(q.id,ok);return ok;}
 function record(sure,pick) {
 const {q}=cur,ok=put(q,pick,sure);if (weekly) weekly.answer(q.id,sure,ok);if (ok) nights.studied(n,q.lec);queue.answered(Q,cur,ok);if (!ok && !missed.includes(q)) missed.push(q);return ok;
 }
@@ -3781,6 +3838,12 @@ sheet.tell(page,engine,{q,pick,shown,ok,sure:false,head:ok ? 'Right!' :'Not this
 async function ending() {
 $('hud').hidden=$('play').hidden=true;if (R === LAST) {await finale('evening');if (closed) return;} sound.song(e.won ? 'theme' :'night');const won=e;
 screens.pay(page,sound,{e,n,missed,at:{where:NAME(),...who1()},onKeep:id=>{sound.play('pick');save.setCarry(id);},to:'Back to your practice',onDone:async ()=>{if (phase !== 'end' || e !== won) return;if (e.story) await tell(e.story,'after');if (closed) return;home();}});setPhase('end');sync.rewards(page);
+const pay=page.el.querySelector('.dp-pay');
+won.bonus.then(r=>{
+const text=rewards.receipt(r);
+if (!text || !pay?.isConnected || closed || e !== won) return;
+const line=document.createElement('p');line.setAttribute('role','status');line.textContent=text;pay.after(line);
+});
 }
 async function tell(k,when) {
 if (!k || save.has(told(k,when)) || closed) return;try {await more();} catch (e) {return;} const end=k + when === '3after' && intro;if (end) await fetched().catch(()=>{});if (closed) return;const {STORY,FACES}=more2().tale,T=STORY[R],lines=T.nights[k - 1][when],faces=T.faces || FACES;setting();const reel=end && more2().endings(R),read=()=>{save.mark(told(k,when),when === 'after' ? memory.first(Date.now()) :1);setPhase('act');$('panel').hidden=true;page.layout();if (when === 'after') {fed=true;sound.song(W.sky.part);}};
@@ -3792,7 +3855,7 @@ W.scene('practice');sound.air('practice',outside);sound.song('story');
 return new Promise(done=>{screens.talk(page,{name,lines,face,still:W.calm,onLine:i=>{if (i) sound.play('page');const m=lines[i][3];if (m !== undefined) sound.mood(m);},onDone:()=>{if (phase === 'talk') done();}});setPhase('talk');});
 }
 async function finale(when) {
-const k=intro && !gone ? finis.due(save,when,Date.now()) :null;if (!k) return null;const id=finis.LATER[k] === undefined ? LAST :'every';setPhase('act');$('panel').hidden=true;page.layout();
+const k=intro && !gone ? finis.due(save,when,Date.now()) :null;if (!k) return null;const id=k in finis.LATER || Object.values(finis.SEASONAL).includes(k) ? 'every' :LAST;setPhase('act');$('panel').hidden=true;page.layout();
 try {await Promise.all([more(),fetched(LAST).then(()=>id === LAST || fetched(id)),W.people()]);} catch (e) {gone=true;return null;} if (closed) return null;setting();const F=window['BoardsPocket_' + id],T=F.WORDS[k],reel=more2().endings(id).find(f=>f.id === k);
 if (reel) {if (!await intro.staged(reel,id)) {gone=true;return null;}} else await speak(T.names,T.lines,F.face(W));if (closed) return null;
 finis.mark(save,k,Date.now());if (k === 'home5') picked='gumwood';sync.soon();setPhase('act');$('panel').hidden=true;page.layout();sound.song(W.sky.part);return k;
@@ -3841,10 +3904,10 @@ down();picked=null;n=nights.create({seed:Math.floor(Math.random() * 1e9),region:
 {const r=notes.forNight(save.read,t.night),more=byDay(save.levels,'library','pay');if (r && more) n.read={units:r.units.slice(),pay:more,sum:0};} save.setCarry(null);
 if (t.solace) save.setSolace(false);save.began();number=save.fights;const A=engine.state.arcade;if (A && A.plays) {A.plays[ID]=(A.plays[ID] || 0) + 1;engine.save();}
 Q=queue.start();missed=[];given=0;cur=null;if (t.teach === 1 || R === LAST && n.stage === 'path' && !polishes() && !trims()) nights.go(n,0);
-settle();setPhase('act');page.layout();if (n.stage === 'fight') return stop();stop({came:true});
+startNight(n);settle();setPhase('act');page.layout();if (n.stage === 'fight') return stop();stop({came:true});
 }
 async function carry(was) {
-if (phase !== 'title') return;music();setPhase('act');if (!await arrived(was.night.teach === 1)) return;down();({night:n,q:Q,given}=was);dressed();e=null;number=save.fights;missed=was.missed.map(i=>bank.byId.get(i)).filter(Boolean);coached=true;
+if (phase !== 'title') return;music();setPhase('act');if (!await arrived(was.night.teach === 1)) return;down();({night:n,q:Q,given}=was);startNight(n);dressed();e=null;number=save.fights;missed=was.missed.map(i=>bank.byId.get(i)).filter(Boolean);coached=true;
 const q=was.asked && bank.byId.get(was.asked.id);cur=q ? {...was.asked,q} :null;stop({back:true});
 }
 let weekly=null,finishWeek=null;
@@ -3965,7 +4028,11 @@ const DOING={off:'Sound is off. The speaker button at the top turns it on.',wait
 on:`Sound is playing. Hear nothing? ${apple ? `Turn off silent mode on your ${apple}, and turn` :'Check that this tab isn’t muted, and turn'} the volume up.`};
 const doing=()=>{const t=DOING[sound.doing];if ($('doing').textContent !== t) $('doing').textContent=t;if ($('help').open && !closed) setTimeout(doing,500);};
 $('helpBtn').onclick=()=>{dialog('help');if (sound.here) doing();};$('helpClose').onclick=()=>$('help').close();$('end').onclick=endTurn;page.onAim=aim;
-$('bagBtn').onclick=()=>{$('bagIn').innerHTML=screens.bag(n,number,given,more2() ? more2().packing.along(n) :'');dialog('bag');};$('bagClose').onclick=()=>$('bag').close();
+$('bagBtn').onclick=()=>{
+const draw=words=>{$('bagIn').innerHTML=screens.bag(n,number,given,more2() ? more2().packing.along(n) :'',engine.refsHTML,words);};
+draw(chat.words);dialog('bag');
+if (!chat.words) W.lines().then(words=>{if (!closed && $('bag').open) draw(words);}).catch(()=>{});
+};$('bagClose').onclick=()=>$('bag').close();
 $('aboutBtn').onclick=()=>{if (!S) return;$('aboutIn').innerHTML=screens.about(S.foes[scene.show.at]);dialog('about');};$('aboutClose').onclick=()=>$('about').close();
 const back=()=>{const b=document.createElement('button');b.setAttribute('data-back','');b.hidden=true;page.el.append(b);b.click();};
 const leave=()=>{if (!n || e) back();else {
@@ -4013,7 +4080,7 @@ if (closed) return;
 let pictures=true;try {await engine.figures();} catch (e) {pictures=false;}
 if (closed) return;bank=bankOf.make(engine.questions,pictures);
 try {
-const w=await world({simple:$('simple').checked,canvas:$('view'),root:page.el,url,when:()=>({...window.DP_WHEN,...hour0}),gone:()=>closed,onLost:()=>stuck('The graphics stopped on this device. Your answers and money are saved. Open the game again to carry on.')});
+const w=await world({simple:pref == null ? null :$('simple').checked,canvas:$('view'),root:page.el,url,when:()=>({...window.DP_WHEN,...hour0}),gone:()=>closed,onLost:()=>stuck('The graphics stopped on this device. Your answers and money are saved. Open the game again to carry on.')});
 if (closed) {w.close();return;} W=w;fetched('gumwood').catch(()=>{});
 } catch (e) {if (!closed) {console.error(e);stuck('The game couldn’t start in this browser. Try another browser or device. Your questions are all in the Question Bank.');} return;}
 try {await W.season();} catch (e) {} if (closed) return;

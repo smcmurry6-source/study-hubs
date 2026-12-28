@@ -1,4 +1,4 @@
-/* Things to notice, on the quiet stops of a night and in the practice's two first rooms (data/notice.js): a button over each, with nothing to see but what is in the picture, that says something when it's tapped. And the region's
+/* Things to notice, on the quiet stops of a night and in the practice (data/notice.js): a button over each, with nothing to see but what is in the picture, that says something when it's tapped. And the region's
    candy wrapper, which is found once. In the practice the picture is dragged about, so there a tap on it is asked for what it hit (tap), and the buttons are only for whoever has a keyboard.
    g: { page, save, sound, world(), words() (talk.json), facts(), region() } */
 'use strict';
@@ -12,7 +12,7 @@ module.exports = function notice(g) {
   /* on: 1 down in the region, 2 in the practice */
   function show(on) {
     up = on; box.hidden = !on; if (!on) return; const L = g.words(), t = g.facts(), wrap = on === 1 && WRAPS[g.region()]; if (!L) { list = []; return; }
-    const here = (L.notice[on === 1 ? g.region() : 'practice'] || []).filter(o => T.fits(o.needs, t)); list = here.map(o => one(o, says)); if (on === 2) list.forEach(o => { o.b.style.pointerEvents = 'none'; }); if (wrap && T.fits(wrap.needs, t) && !save.has('wrap:' + g.region())) list.unshift(one({ id: 'wrap', ...wrap }, found));
+    const levels = on === 2 && save.levels, here = (L.notice[on === 1 ? g.region() : 'practice'] || []).filter(o => (!o.room || levels[o.room]) && T.fits(o.needs, t)); list = here.map(o => one(o, says)); if (on === 2) list.forEach(o => { o.b.style.pointerEvents = 'none'; }); if (wrap && T.fits(wrap.needs, t) && !save.has('wrap:' + g.region())) list.unshift(one({ id: 'wrap', ...wrap }, found));
     const at = document.activeElement, had = box.contains(at) && at.dataset.hot; box.replaceChildren(...list.map(o => o.b)); place(); const same = had && list.find(o => o.id === had); if (same) same.b.focus({ preventScroll: true });
   }
   /* they stay over what they're about while the camera moves, and are gone while it's off the picture or under a sheet, the buttons or somebody standing there, or (on a small screen) when the one before is right there: the wrapper is first */

@@ -22,6 +22,15 @@ let req = 0;
 const answer = (v, qid, choice, at, ctx = 'arcade') => json(`sh_answer(${at}, ${q(v)}, 'boards', ${q(qid)}, ${choice}, null, null, null, ${q(ctx)}, 'game-req-${String(++req).padStart(6, '0')}', null, null)`);
 
 try {
+  // Ordinary nights use the daily arcade bonus, without submitting a public score.
+  const beginNight = t => one(`select sh_session_start(${T(t)}, 'night-test', 'boards', 'arcade', 'deep-pocket')`);
+  const finishNight = (id, t) => json(`sh_session_finish(${T(t)}, 'night-test', ${q(id)}, null, null)`);
+  const balance = num("select sh_crowns('night-test')"), session = beginNight(0), paid = finishNight(session, 20);
+  eq([paid.xp, paid.game, paid.crowns - balance], [50, 100, 125], 'first qualifying night pays the arcade and first game bonuses');
+  eq(finishNight(session, 21).repeat, true, 'retrying a finish pays nothing');
+  const later = finishNight(beginNight(60), 90);
+  eq([later.xp, later.game, later.crowns], [0, 0, paid.crowns], 'another night today pays no extra bonus');
+  eq(num("select count(*) from arcade_scores where visitor_id='night-test'"), 0, 'ordinary nights are private');
   // 19 units of 5 questions, the right choice always 1; one unit's are retired and one question isn't a one-choice question
   sql(`insert into question_keys (hub, qid, v, kind, answer) select 'boards', 'b-u' || lpad(u::text, 2, '0') || '-' || lpad(k::text, 4, '0'), 'v1', 'one', '{1}' from generate_series(1, 19) u, generate_series(1, 5) k;
        update question_keys set retired = true where qid like 'b-u19-%'; update question_keys set kind = 'all' where qid = 'b-u01-0001';

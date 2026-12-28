@@ -79,6 +79,33 @@ glass: talk([
 [S, 'sweet:calm', 'Take off your boots. Leave a note if you go.', ''],
 [S, 'sweet:up', 'That’s it. I had forty rules yesterday, and nobody came in.'],
 ]),
+bud: talk([
+[S, 'sweet:up', 'It’s come up!'],
+[null, 'sweet:calm', 'A green hook has pushed through the soil on the step. Beside it is a second, much smaller hook.'],
+[L, 'linwood:calm', 'I thought you planted one seed.'],
+[S, 'sweet:calm', 'I did. Then I thought about the first night in the dark.'],
+[null, 'linwood:glad', 'Dr. Linwood moves the pot a little way out of the rain.'],
+]),
+shade: talk([
+[L, 'linwood:pointing', 'Eleven inches.'],
+['you', 'linwood:calm', 'What are we measuring?'],
+[L, 'linwood:glad', 'The shade. In another minute it’ll reach the bench.'],
+[null, 'sweet:calm', 'Sweet comes out with three glasses of lemonade. One of them is a thimble.'],
+[S, 'sweet:up', 'I’ll have the big one.'],
+]),
+drift: talk([
+[null, 'sweet:calm', 'A red leaf sails in under the door. Sweet climbs aboard.'],
+[S, 'sweet:up', 'All the way to the harbor, please.'],
+[L, 'linwood:short', 'I’ve only just swept you out of here.'],
+[null, 'linwood:glad', 'He opens the door again and takes the broom all the way down to the water.'],
+]),
+tracks: talk([
+[null, 'linwood:calm', 'In the first snow there are two sets of boot prints and a very thin line between them.'],
+['you', 'linwood:calm', 'Did you walk him home?'],
+[L, 'linwood:glad', 'He walked me.'],
+[S, 'sweet:up', 'Then he walked me back.'],
+[null, 'sweet:calm', 'There’s a small road between the two houses by breakfast.'],
+]),
 door: talk([
 ['you', 'linwood:calm', 'This came off your front door. I’ve been meaning to say.'],
 [L, 'linwood:calm', 'I wondered. I thought it was the wind.', 'funny'],
