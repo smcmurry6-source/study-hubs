@@ -9,7 +9,7 @@ Built in **DP-10b** ([BUILD.md](BUILD.md)), once the practice, days and people i
 
 ## The title
 
-The camera tours all eight arenas behind the title, starting in Gumwood. The arrows step between regions and the pause button holds the camera. Reduced motion and data saver start paused. New players see **New game** and returning players see **Continue** first. Sound defaults on at the first gesture. The speaker button remembers mute across visits.
+The camera tours all eight arenas behind the title, starting in Gumwood. A molar with a gold crown sits above the title. The camera moves automatically without a scene selector. Reduced motion and data saver start paused. New players see **New game** and returning players see **Continue** first. Sound defaults on at the first gesture. The speaker button remembers mute across visits.
 
 ## The cutscene
 

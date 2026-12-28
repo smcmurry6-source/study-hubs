@@ -454,13 +454,8 @@ async function opening(browser, { width, height, still, dark }) {
   const back = async (first = '#dp-continue') => { await p.reload(); await p.waitForSelector(first); await fast(); }, resume = async want => { const was = await far(), m = await get(() => window.game.save.money); await back(); await tap('#dp-continue', true); await p.waitForSelector(want); assert.deepEqual([await far(), await get(() => window.game.save.money)], [was, m], `carries on at ${want}`); };
   try {
     // somebody new: New game, and nothing else to choose
-    await p.goto(GAME); await p.waitForSelector('#dp-new'); await p.waitForSelector('#dp-tour[data-region]'); await look('title');
-    assert.equal(await p.locator('#dp-stops i').count(), 8);
-    assert.equal(await p.getAttribute('#dp-pauseTour', 'aria-label'), still ? 'Play arena tour' : 'Pause arena tour');
-    if (width === 320) {
-      await p.click('#dp-prevArena'); await p.waitForSelector('#dp-tour[data-region=fair]');
-      await p.click('#dp-nextArena'); await p.waitForSelector('#dp-tour[data-region=gumwood]');
-    }
+    await p.goto(GAME); await p.waitForSelector('#dp-new'); await p.waitForSelector('#dp-shade[data-region]'); await look('title');
+    assert.equal(await p.locator('#dp-tour, #dp-prevArena, #dp-nextArena').count(), 0);
     assert.equal(await p.locator('.dp-first button').count(), 1); assert.equal(await p.locator('.dp-name').innerText(), 'Crown Harbor'); await fast();
     assert.equal(await p.getAttribute('#dp-mute', 'aria-pressed'), 'true'); await tap('#dp-new', true);
     // the film: every line fits, is read out, and a scene is where it's picked up again

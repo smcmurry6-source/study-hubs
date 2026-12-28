@@ -204,21 +204,19 @@ def("ui/opening.js", function(module, require){
 const { esc } = require("ui/kit.js"), HELP = require("data/help.js"), { film: FILM, BEATS, SHEET } = require("world/film.js"), queue = require("learn/queue.js"), cases = require("learn/cases.js"), { STEPS, FIX, SAY, ASKS } = require("data/firstday.js"), { ROOM } = require("world/plan.js"), ROOMS = require("data/rooms.js"), { REGULARS } = require("data/town.js"), { unitsOf, REGIONS } = require("data/regions.js");
 const SCENES = [...new Set(BEATS.map(b => b.s))], EVENING = { winter: 16.4, spring: 18.7, summer: 19.3, fall: 17.6 };
 const EDGE = c => `3px 0 0 ${c},-3px 0 0 ${c},0 -3px 0 ${c},3px 3px 0 ${c},-3px 3px 0 ${c},3px 6px 0 ${c},-3px 6px 0 ${c},0 9px 0 ${c},3px 9px 0 ${c},-3px 9px 0 ${c}`;
-const crest = `<svg class="dp-crest" aria-hidden="true" viewBox="0 0 84 20" shape-rendering="crispEdges">
-<path fill="#ffcf69" d="M4 12h22v1H4zm8 3h15v1H12zm46-3h22v1H58zm-1 3h15v1H57zM1 11h2v3H1zm80 0h2v3h-2z"/>
-<path fill="#ffdc72" stroke="#301837" stroke-width="2" d="M29 5h4v2h3v2h2V6h2V2h4v4h2v3h2V7h3V5h4v5h-2v5h-1v4H32v-4h-1v-5h-2z"/>
-<path fill="#e78239" d="M31 8h2v4h18V8h2v6H31zm2 9h18v2H33z"/>
-<path fill="#fff8cb" d="M30 5h3v2h-3zm21 0h3v2h-3zM41 1h2v4h-2zm-8 13h18v1H33z"/>
-<path fill="#833950" d="M40 10h4v2h2v4h-2v2h-4v-2h-2v-4h2z"/>
-<path fill="#35d6c2" d="M41 11h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/>
-<path fill="white" d="M40 12h2v2h-2zM22 4h1v5h-1zm-2 2h5v1h-5zm41-2h1v5h-1zm-2 2h5v1h-5z"/>
+const crest = `<svg class="dp-crest" aria-hidden="true" viewBox="0 0 84 24" shape-rendering="crispEdges">
+<path fill="#ffcf69" d="M4 12h24v1H4zm8 3h17v1H12zm44-3h24v1H56zm-1 3h17v1H55zM1 11h2v3H1zm80 0h2v3h-2z"/>
+<path fill="#291532" d="M35 0h5v1h4V0h5v1h2v2h2v8h-1v3h-1v4h-1v3h-1v2h-2v1h-3v-2h-1v-4h-2v4h-1v2h-3v-1h-2v-2h-1v-3h-1v-4h-1v-3h-1V3h2V1h2z"/>
+<path fill="#c498ac" d="M34 11h16v5h-1v4h-1v2h-3v-5h-1v-2h-4v2h-1v5h-3v-2h-1v-4h-1z"/>
+<path fill="#fff7dc" d="M35 12h14v3h-1v4h-1v2h-1v-5h-1v-2h-6v2h-1v5h-1v-2h-1v-4h-1z"/>
+<path fill="#ac4923" d="M33 4h18v8h-3v1H36v-1h-3z"/>
+<path fill="#f09422" d="M34 3h2V2h4v1h4V2h4v1h2v2h1v5h-2v1H35v-1h-2V5h1z"/>
+<path fill="#ffda49" d="M34 4h2V2h4v1h5V2h3v2h1v4h-2v2H35V9h-1z"/>
+<path fill="#fff7a0" d="M36 3h4v1h5v1h-6v2h-2v2h-2V5h1zM46 3h2v2h-2zM34 10h5v1h-5zm10 0h5v1h-5z"/>
+<path fill="white" d="M37 2h1v6h-1zm-2 2h5v1h-5zM25 4h1v5h-1zm-2 2h5v1h-5zm33 1h1v5h-1zm-2 2h5v1h-5z"/>
 </svg>`;
 const titleFrame = `<div id="dp-shade"></div><div class="dp-dusk"></div>
-<div class="dp-brand"><h1 class="dp-name">${crest}<span>Crown</span> <span>Harbor</span></h1><nav class="dp-first" aria-label="Crown Harbor"></nav></div>
-<div id="dp-tour" role="group" aria-label="Arena tour">
-<button id="dp-prevArena" aria-label="Previous arena">‹</button>
-<div><span id="dp-arena">Crown Harbor</span><div id="dp-stops" aria-hidden="true">${REGIONS.map(() => '<i></i>').join('')}</div></div>
-<button id="dp-nextArena" aria-label="Next arena">›</button><button id="dp-pauseTour" aria-label="Pause arena tour"></button></div>`;
+<div class="dp-brand"><h1 class="dp-name">${crest}<span>Crown</span> <span>Harbor</span></h1><nav class="dp-first" aria-label="Crown Harbor"></nav></div>`;
 const CSS = `
 .dp-game #dp-open{position:absolute;inset:0;z-index:5;pointer-events:none}.dp-game #dp-open>*{pointer-events:auto}
 .dp-game.dp-intro #dp-tools{top:13px!important;right:13px!important;left:auto!important;bottom:auto!important}.dp-game.dp-film1 #dp-helpBtn{display:none}
@@ -238,22 +236,11 @@ const CSS = `
 .dp-game .dp-first .dp-go:first-child:after{left:auto;right:7%}
 .dp-game .dp-first>div{display:grid;margin-top:6px;background:#150e2bc9;width:100%}
 .dp-game .dp-first .dp-lock:hover{color:#73ffe2}
-.dp-game #dp-tour{position:absolute;right:4%;bottom:6%;display:flex;align-items:center;text-align:center;background:#110c26df;color:#fff3cf;padding:5px;box-shadow:0 3px #a56854,0 -2px #ffe0a6}
-.dp-game #dp-tour button{width:44px;height:48px;background:none;color:#ffe49b;font:400 38px/1 var(--pix)}
-.dp-game #dp-tour button:hover{background:#402c54}
-.dp-game #dp-tour #dp-pauseTour{border-left:2px solid #735068}
-.dp-game #dp-pauseTour:before{content:"";display:block;margin:auto;width:5px;height:15px;border-inline:4px solid;box-sizing:content-box}
-.dp-game #dp-pauseTour.dp-paused:before{width:0;height:0;border:8px solid transparent;border-left:13px solid currentColor;border-right:0}
-.dp-game #dp-arena{font:400 24px/1 var(--pix)}
-.dp-game #dp-stops{display:flex;gap:7px;justify-content:center;margin:6px 0 3px}
-.dp-game #dp-stops i{width:12px;height:4px;background:#756080}
-.dp-game #dp-stops .dp-here{background:#ffda73;box-shadow:0 0 7px #ffb745}
 @media(max-aspect-ratio:1/1){
 .dp-game .dp-dusk{background:linear-gradient(#110b27ed,transparent 45%,transparent 58%,#110b27ed)}
 .dp-game .dp-brand{inset:0;width:auto;transform:none;pointer-events:none!important}
 .dp-game .dp-name{margin:0;position:absolute;top:max(64px,9%);width:100%;font-size:min(24vw,12vh)}
-.dp-game .dp-first{position:absolute;bottom:max(104px,15%);left:50%;transform:translateX(-50%);width:min(78%,340px);pointer-events:auto}
-.dp-game #dp-tour{right:50%;bottom:3%;transform:translateX(50%);white-space:nowrap}
+.dp-game .dp-first{position:absolute;bottom:max(36px,8%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(78%,340px);pointer-events:auto}
 .dp-game .dp-first:has(p){background:#160c29eb}
 }
 @media(max-height:650px){
@@ -268,13 +255,8 @@ const CSS = `
 .dp-game .dp-first .dp-lock{flex:1}
 .dp-game .dp-first button.dp-lock{padding:3px 7px}
 .dp-game .dp-brand:has(.dp-first p) .dp-name{display:none}
-.dp-game #dp-tour{right:2%;bottom:5%}
 }
 @media(max-width:680px) and (min-aspect-ratio:1/1){
-.dp-game #dp-tour{right:1%;padding:2px}
-.dp-game #dp-arena{font-size:20px}
-.dp-game #dp-stops{gap:4px}
-.dp-game #dp-stops i{width:8px}
 .dp-game .dp-first button.dp-lock{font-size:19px}
 .dp-game .dp-first button.dp-go{font-size:26px}
 }
@@ -313,37 +295,27 @@ const fetched = () => openingSheet ||= W.sheet('opening', SHEET).then(() => { re
 const reel = () => { film = W.film(w => FILM(w, roll === MINE ? null : roll)); W.free({ x: 0, y: 0, w: el.clientWidth, h: el.clientHeight }); }, dip = () => { box.querySelectorAll('.dp-dip').forEach(x => x.remove()); if (!still) { const d = document.createElement('i'); d.className = 'dp-dip'; box.append(d); } };
 function title() {
 set('title', titleFrame); sound.song('theme'); menu(); page.say('Crown Harbor');
-const active = () => on === 'title' && tour.isConnected;
-const tour = $('tour'), shade = $('shade'), pause = $('pauseTour');
-let paused = still || !!navigator.connection?.saveData, index = -1, request = 0, elapsed = 0, waiting = false, previous = null;
-const update = () => {
-pause.classList.toggle('dp-paused', paused);
-pause.setAttribute('aria-label', paused ? 'Play arena tour' : 'Pause arena tour');
-};
-update();
-tap('pauseTour', () => { paused = !paused; update(); });
-tap('prevArena', () => visit(index - 1));
-tap('nextArena', () => visit(index + 1));
+const shade = $('shade'), active = () => on === 'title' && shade.isConnected;
+let paused = still || !!navigator.connection?.saveData, index = -1, elapsed = 0, waiting = false, previous = null;
 async function visit(i, failures = 0) {
-const ticket = ++request, next = (i + REGIONS.length) % REGIONS.length, { id, name } = REGIONS[next];
+const next = i % REGIONS.length, { id } = REGIONS[next];
 waiting = true;
 try { await g.fetched(id); } catch (e) {
-if (!active() || ticket !== request) return;
+if (!active()) return;
 if (failures + 1 < REGIONS.length) return visit(next + 1, failures + 1);
 if (index < 0) { g.stand(); W.wide(true); }
 shade.style.opacity = '0';
-$('arena').textContent = 'Tour unavailable'; paused = true; update(); waiting = false; return;
+paused = true; return;
 }
-if (!active() || ticket !== request) return;
+if (!active()) return;
 if (!paused && index >= 0) {
 shade.style.opacity = '1'; await W.wait(360);
-if (!active() || ticket !== request) return;
+if (!active()) return;
 }
 index = next; elapsed = 0; waiting = false;
-$('arena').textContent = name; tour.dataset.region = id;
-Array.from($('stops').children).forEach((dot, n) => dot.classList.toggle('dp-here', n === index));
+shade.dataset.region = id;
 W.film(w => {
-const { E, V } = w, stage = w.land(id), centered = paused;
+const { E, V } = w, stage = w.land(id);
 if (previous && previous !== id) E.rest(previous);
 previous = id; E.use(id); E.use('burrow'); stage.reset(); stage.well(3, 24);
 const X = (x, p = 1) => V.ax + x - V.x * p, Y = y => V.ay - y;
@@ -351,7 +323,7 @@ const fl = i => still ? 1 : 1 + .07 * Math.sin(w.time * 3 + i);
 return {
 lens(width, height) {
 const s = Math.max(height / 225, width / 405), ax = width / (2 * s);
-const t = Math.min(1, elapsed / 10), pan = (centered ? Math.sin(Math.PI * t / 2) : -Math.cos(Math.PI * t)) * (index % 2 ? -1 : 1);
+const t = Math.min(1, elapsed / 10), pan = (paused ? 0 : -Math.cos(Math.PI * t)) * (index % 2 ? -1 : 1);
 return { s, ax, ay: height / s * .69, x: pan * Math.min(132, 264 - ax) };
 },
 draw(dt) {
