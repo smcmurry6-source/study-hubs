@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-28 · Deep Pocket follow-up
+
+Added reviewed study notes to all 60 instruments, private arcade bonuses on ordinary nights, 60 room details and four seasonal scenes after Door. Boards Home links directly to the game. About and Ask Timmy cover play, privacy and credits. [Checks and hosting](verify/dp-21/README.md#boards-home-and-hosting-december-28). The schema snapshot for v110 and v111 is in PR #768. Keep v112 pending until main serves the art. Phone week and listening remain open.
+
 **2026-12-28 · Deep Pocket performance.** Timed the full clinic in both graphics modes. Adjusted frame pacing, clipped sprite drawing and added a high-density fallback. [Profile and results](verify/dp-21/README.md#rendering-performance).
 
 **2026-12-28 · Deep Pocket on short phones.** Rotated the Storm fight with four targets. Reserved room above questions and used the side panel from 480 pixels in landscape. Deferred canvas clearing until the next draw. Spaced background visitors on the street path. [Test steps](verify/dp-21/README.md#short-screen-stress-test).
@@ -999,7 +1003,3 @@ R1a, R1b, R1c as in `BUILD_SPEC.md` 8.2, with the `PLAN_V2.md` changes (local-fi
 review page for Sam, risk-tiered checking, item provenance). Before shipping each drop: About page entry, dashboard
 card (`exams: []` plus the "~Aug 2028" note, no auto-archive), DEPLOY_NOTES line, PR description in student-facing
 words, CI green, then PR #70 out of draft for Sam to merge.
-
-### 2026-12-28 · Deep Pocket follow-up
-
-Added reviewed study notes to all 60 instruments, private arcade bonuses on ordinary nights, 60 room details and four seasonal scenes after Door. Boards Home links directly to the game. About and Ask Timmy cover play, privacy and credits. [Checks and hosting](verify/dp-21/README.md#boards-home-and-hosting-december-28). The schema snapshot for v110 and v111 is in PR #768. Keep v112 pending until main serves the art. Phone week and listening remain open.
