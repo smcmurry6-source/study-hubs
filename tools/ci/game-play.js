@@ -457,6 +457,21 @@ async function opening(browser, { width, height, still, dark }) {
     await p.goto(GAME); await p.waitForSelector('#dp-new'); await p.waitForSelector('#dp-shade[data-region]'); await look('title');
     assert.equal(await p.locator('#dp-tour, #dp-prevArena, #dp-nextArena').count(), 0);
     assert.equal(await p.locator('.dp-first button').count(), 1); assert.equal(await p.locator('.dp-name').innerText(), 'Crown Harbor'); await fast();
+    if (width === 390 && !still && !await get(() => window.game.world.calm || navigator.connection?.saveData)) {
+      // A real outgoing frame covers the swap. It should disappear once the incoming scene is visible.
+      const result = await get(() => new Promise(resolve => {
+        const shade = document.querySelector('#dp-shade'), from = shade.dataset.region;
+        const observer = new MutationObserver(() => {
+          const frame = shade.querySelector('canvas'), fade = shade.getAnimations()[0];
+          if (!frame || !fade) return;
+          observer.disconnect();
+          fade.finished.then(() => resolve(from !== shade.dataset.region && !frame.isConnected));
+        });
+        observer.observe(shade, { attributes: true, attributeFilter: ['data-region'] });
+        setTimeout(() => { observer.disconnect(); resolve(false); }, 20000);
+      }));
+      assert.ok(result, 'arena crossfade completed and released the outgoing frame');
+    }
     assert.equal(await p.getAttribute('#dp-mute', 'aria-pressed'), 'true'); await tap('#dp-new', true);
     // the film: every line fits, is read out, and a scene is where it's picked up again
     await p.waitForSelector('#dp-line', { state: 'attached' }); const beats = OPENING.length, slow = () => get(() => window.game.world.setSpeed(.3)); let words = 0, closed = false; await slow();      // slowly, so a beat is still there while it's looked at

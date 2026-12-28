@@ -1,6 +1,6 @@
 # Crown Harbor phone week
 
-Check the title against the [phone](crown-harbor-390.png) and [desktop](crown-harbor-1366.png) captures. Check that the gold-crowned molar clears the controls. Watch the camera advance through all eight arenas and return to Gumwood. Check that reduced motion starts paused. On a [return visit](crown-harbor-return.png), choose New game and then Keep this one to check that Continue comes back.
+Check the title against the [phone](crown-harbor-390.png) and [desktop](crown-harbor-1366.png) captures. Check that the gold-crowned molar clears the controls. Watch the camera advance through all eight arenas and return to Gumwood. Check for a smooth dissolve without a dark frame or a jump. Start the game during a transition. Check that reduced motion starts paused. On a [return visit](crown-harbor-return.png), choose New game and then Keep this one to check that Continue comes back.
 
 Use the PR's Cloudflare Preview link with `/hubs/boards/#more/arcade/deep-pocket`. Look for the Preview badge. Use the same browser and the same link each day. Switching test accounts or adding a persona to the link clears browser storage. Use only made-up names. No class account is needed.
 

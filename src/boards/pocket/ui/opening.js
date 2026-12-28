@@ -29,7 +29,7 @@ const CSS = `
 .dp-game #dp-open{position:absolute;inset:0;z-index:5;pointer-events:none}.dp-game #dp-open>*{pointer-events:auto}
 .dp-game.dp-intro #dp-tools{top:13px!important;right:13px!important;left:auto!important;bottom:auto!important}.dp-game.dp-film1 #dp-helpBtn{display:none}
 .dp-game #dp-open :is(#dp-shade,.dp-dusk){position:absolute;inset:0;pointer-events:none}
-.dp-game #dp-shade{background:#100b25;transition:opacity .36s}
+.dp-game #dp-shade{background:#100b25}.dp-game #dp-shade canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
 .dp-game .dp-dusk{background:linear-gradient(90deg,#110b27e6,#130d2c80 36%,transparent 69%),linear-gradient(#0f092e69,transparent 30%,transparent 72%,#0d0826d9)}
 .dp-game .dp-brand{position:absolute;left:4%;width:41%;top:48%;transform:translateY(-50%);text-align:center}
 .dp-game .dp-name{margin:0 0 .35em;font:400 min(13vw,19vh)/.78 var(--pix);color:#fff7d6;text-shadow:0 4px #f2c5a9,0 7px #b5798d,${EDGE('#241235')},0 14px #8a354c;filter:drop-shadow(0 5px #180e30)}
@@ -68,7 +68,6 @@ const CSS = `
  .dp-game .dp-first button.dp-lock{font-size:19px}
  .dp-game .dp-first button.dp-go{font-size:26px}
 }
-@media(prefers-reduced-motion:reduce){.dp-game #dp-shade{transition:none}}
 .dp-game .dp-reel{position:absolute;inset:0;cursor:pointer}
 .dp-game .dp-band{position:absolute;left:0;right:0;bottom:0;height:var(--band);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;padding:10px max(16px,calc(50vw - 470px)) 14px;background:#170c22;box-shadow:0 -3px 0 #48243a,0 -6px 0 #170c22;color:#fff7e6}
 .dp-game .dp-band p{font:400 31px/1.06 var(--pix);text-wrap:balance}.dp-game .dp-band p b{display:block;margin-bottom:4px;font:400 22px/1 var(--pix);color:var(--amber)}.dp-game .dp-band p.dp-told{color:#f3d9c0}
@@ -100,35 +99,63 @@ module.exports = function opening(g) {
   let on = null, film = null, beat = 0, turn = 0, then = null, seen1 = false, hot = null, ready = false;
   const far = () => save.far('open'), mark = n => { if (n > far()) { save.mark('open', n); sync.soon(); } }, wait = (ms, f) => { const n = turn; W.wait(ms).then(() => { if (n === turn && el.isConnected) f(); }); }, any = () => save.fights || save.cases || save.rooms.length || far() > 35, still = W.calm;
   const btn = (id, cls, t) => `<button type="button" class="${cls}" id="dp-${id}">${t}</button>`, tap = (id, f) => { $(id).onclick = e => { e.stopPropagation(); sound.start(); f(); }; };
-  function set(mode, html = '') { on = mode; turn++; hot = null; box.innerHTML = html; el.classList.toggle('dp-intro', mode === 'title' || mode === 'film'); el.classList.toggle('dp-film1', mode === 'film'); if (mode) g.to('opening'); if (mode !== 'step') $('panel').hidden = true; /* the last sheet has a Go on of its own */ if (mode && mode !== 'step') $('panel').innerHTML = ''; page.layout(); }
+  function set(mode, html = '') { afterFrame = null; on = mode; turn++; hot = null; box.innerHTML = html; el.classList.toggle('dp-intro', mode === 'title' || mode === 'film'); el.classList.toggle('dp-film1', mode === 'film'); if (mode) g.to('opening'); if (mode !== 'step') $('panel').hidden = true; /* the last sheet has a Go on of its own */ if (mode && mode !== 'step') $('panel').innerHTML = ''; page.layout(); }
   let openingSheet;
   const fetched = () => openingSheet ||= W.sheet('opening', SHEET).then(() => { ready = true; }, e => { openingSheet = null; throw e; });
   const reel = () => { film = W.film(w => FILM(w, roll === MINE ? null : roll)); W.free({ x: 0, y: 0, w: el.clientWidth, h: el.clientHeight }); }, dip = () => { box.querySelectorAll('.dp-dip').forEach(x => x.remove()); if (!still) { const d = document.createElement('i'); d.className = 'dp-dip'; box.append(d); } };
 
   /* ---------- the title ---------- */
-  /* The title uses the real stages and camera. Load only the next stop, and leave the
-     current panorama on screen if a sheet is slow or offline. Never change the save. */
+  /* The renderer calls tick after submitting a frame. Capture the outgoing canvas
+     there, before WebGL discards it, and reveal the new scene only after it draws. */
+  let afterFrame = null;
+  W.tick(() => {
+    if (!afterFrame) return;
+    const run = afterFrame; afterFrame = null;
+    if (on === 'title') run();
+  });
   function title() {
     set('title', titleFrame); sound.song('theme'); menu(); page.say('Crown Harbor');
     const shade = $('shade'), active = () => on === 'title' && shade.isConnected;
-    let paused = still || !!navigator.connection?.saveData, index = -1, elapsed = 0, waiting = false, previous = null;
-    async function visit(i, failures = 0) {
-      const next = i % REGIONS.length, { id } = REGIONS[next];
-      waiting = true;
+    const paused = still || !!navigator.connection?.saveData, duration = 10;
+    let elapsed = 0, loading = false, queued = null, previous = null;
+    async function prepare(i, failures = 0) {
+      const index = i % REGIONS.length, { id } = REGIONS[index];
+      loading = true;
       try { await g.fetched(id); } catch (e) {
         if (!active()) return;
-        if (failures + 1 < REGIONS.length) return visit(next + 1, failures + 1);
-        if (index < 0) { g.stand(); W.wide(true); }
-        shade.style.opacity = '0';
-        paused = true; return;
+        if (failures + 1 < REGIONS.length) return prepare(index + 1, failures + 1);
+        if (!previous) { g.stand(); W.wide(true); shade.style.opacity = '0'; }
+        return;
       }
       if (!active()) return;
-      if (!paused && index >= 0) {
-        shade.style.opacity = '1'; await W.wait(360);
-        if (!active()) return;
+      if (!previous) show(index, id);
+      else queued = () => show(index, id);
+    }
+    function show(index, id) {
+      if (!active()) return;
+      if (previous) {
+        const view = $('view'), frame = document.createElement('canvas');
+        const scale = Math.min(1, 1600 / Math.max(view.width, view.height));
+        frame.width = Math.round(view.width * scale); frame.height = Math.round(view.height * scale);
+        const ctx = frame.getContext('2d');
+        if (ctx) {
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(view, 0, 0, frame.width, frame.height);
+          shade.replaceChildren(frame);
+        }
+        shade.style.opacity = '1';
       }
-      index = next; elapsed = 0; waiting = false;
-      shade.dataset.region = id;
+      afterFrame = () => {
+        if (!active()) return;
+        shade.dataset.region = id;
+        shade.style.opacity = '0';
+        if (shade.firstChild) {
+          const frame = shade.firstChild;
+          shade.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 950, easing: 'ease-in-out' })
+            .finished.then(() => frame.remove(), () => frame.remove());
+        }
+      };
+      elapsed = 0; loading = false; queued = null;
       W.film(w => {
         const { E, V } = w, stage = w.land(id);
         if (previous && previous !== id) E.rest(previous);
@@ -138,13 +165,15 @@ module.exports = function opening(g) {
         return {
           lens(width, height) {
             const s = Math.max(height / 225, width / 405), ax = width / (2 * s);
-            const t = Math.min(1, elapsed / 10), pan = (paused ? 0 : -Math.cos(Math.PI * t)) * (index % 2 ? -1 : 1);
+            const t = elapsed / duration, pan = (paused ? 0 : -Math.cos(Math.PI * t)) * (index % 2 ? -1 : 1);
             return { s, ax, ay: height / s * .69, x: pan * Math.min(132, 264 - ax) };
           },
           draw(dt) {
             if (!paused && active() && !document.hidden) {
               elapsed += dt;
-              if (elapsed >= 9 && !waiting) visit(index + 1);
+              // A slow download leaves the camera gently sweeping the current stage.
+              if (elapsed >= duration / 2 && !loading) prepare(index + 1);
+              if (elapsed >= duration && queued) afterFrame = queued;
             }
             const well = stage.draw({ X, Y, dt: paused ? 0 : dt, heal: 0, fl });
             const env = { up: [0,.98,.2], amb: [.33,.12,0,0], moon: [.35,.72,-.6,.36], moonC: [.7,.9,1.4,1], fog: [-60,520,.41,0], fogC: [.43,.24,.46,1], bg0: [.13,.055,.16], bg1: [.12,.05,.15], ray: [.22,X(-60,.6),E.vh-Y(40),E.vh-Y(210)], warm: [1.08,1.04,1], vig: .26, bloom: .65 };
@@ -152,9 +181,8 @@ module.exports = function opening(g) {
           }
         };
       });
-      shade.style.opacity = '0';
     }
-    visit(0);
+    prepare(0);
     if (!any() && far() < 1) fetched().catch(() => { /* retry when starting */ });
   }
   const nav = html => { box.querySelector('.dp-first').innerHTML = html; page.layout(); const b = box.querySelector('.dp-first button'); if (b) b.focus({ preventScroll: true }); };
