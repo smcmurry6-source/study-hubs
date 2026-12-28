@@ -15,6 +15,7 @@ changes" in the change log (grep `DEPLOY_NOTES*.md`, the monthly archives includ
 
 | Date | Decision | Applies to | Source |
 |---|---|---|---|
+| 2026-12-28 | Desktop is the primary way to play Deep Pocket. Prioritize computer screenshots and controls while keeping phones playable. | Boards | Sam in chat |
 | 2026-12-26 | **Codex takes over building Deep Pocket from DP-19 on** ("I'm going to let Codex take over from here"), one brief a session. How any agent makes art that matches is in `docs/boards/ANY_AGENT.md`, section 6 ("Yes", when asked whether to add it) | boards | Sam, in a Claude Code session |
 | 2026-12-26 | **DP-19b is approved.** Sam requested a closer match to the other collections after the first sheets. Test v112 on a copy only and leave it pending until the art ships at launch. | [Deep Pocket](tasks/2026-12-23-boards-game-deep-pocket.md) | Sam in chat |
 | 2026-12-26 | **Room is made in Deep Pocket before DP-19:** "Lets address the size issue in a new session. I only have 7% of my weekly limit though". The sound's player is its own script and the server's copy of the save is written closer; the limits stay as they were | boards (Deep Pocket) | the DP-18e session |

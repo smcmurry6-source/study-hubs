@@ -138,3 +138,4 @@ boards | In Deep Pocket, zoom stays on the spot you picked. Large bosses fit bet
 boards | Deep Pocket leaves more room for enemy targets on short phones and keeps the last picture visible while the screen turns. Visitors walk into the practice farther apart.
 boards | Simple graphics can show smoother motion in Deep Pocket. The game adjusts drawing detail when your device is busy.
 boards | In Deep Pocket, visitors step aside when passing each other and achievement messages leave the health bars visible.
+boards | Deep Pocket has bigger question panels on large screens and keyboard hints for answers and instruments. On desktop, pick a train car using the numbered button below it.

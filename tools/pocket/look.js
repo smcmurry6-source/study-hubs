@@ -1,5 +1,6 @@
 // Pictures of the game to look at, from the built hub behind the CI guard: nothing here reaches the class's data.
 //   node tools/pocket/look.js <out dir> profile [--simple] [--scale 2]   run alone to measure crowded clinic frame intervals
+//   node tools/pocket/look.js <out dir> desktop --region redline   check targets, hand and desktop question sizes
 //   node tools/pocket/look.js <out dir> tight --region redline    rotate between short phones with four targets and a full hand
 //   node tools/pocket/look.js <out dir> moves <germ id>...            every move, a fall and a new friend, frame by frame, one sheet a germ
 //   node tools/pocket/look.js <out dir> <home|talk|map|meet|hello|boss|day>...  the screen it opens on, the story, the map at three levels, everyone you meet, a first hello, the bosses, a patient by day
@@ -206,15 +207,34 @@ const JOBS = {
   ride: () => [0, 3].map(k => ({ save: save({ ...tale(k), ...done(3), ...met }, at('germ', Math.min(k, 2))), async run(p, shot) {
     await p.click('#dp-carry'); await phase(p, 'question'); await p.evaluate(() => { document.querySelector('#dp-panel').style.visibility = 'hidden'; window.game.world.setSpeed(1); }); for (const [turn, waits] of [[1, [300, 900, 1500]], [3, [700, 700, 1900]], [4, [1500, 3000]], [6, [3400]], [7, [4200]], [9, [1300, 2200]]]) { await p.evaluate(n => window.game.world.sprout(n), turn); for (const [i, ms] of waits.entries()) { await p.waitForTimeout(ms); await shot(`ride-${k}-${turn}-${i}`); } } } })),
   // Rotate during a real question and again with a full hand, without reloading the fight.
-  tight: () => JOBS.boss().slice(-1).map(job => ({ ...job, async run(p, shot) {
+  desktop: () => JOBS.tight(true),
+  tight: (desktop = false) => JOBS.boss().slice(-1).map(job => ({ ...job, async run(p, shot) {
     await job.run(p, async name => {
-      for (const [width, height] of [[320, 480], [480, 320], [560, 320], [561, 320], [320, 568], [844, 390], [390, 844]]) {
+      const screens = desktop ? [[1366, 768], [1920, 1080], [2560, 1080]] :
+        [[320, 480], [480, 320], [560, 320], [561, 320], [320, 568], [844, 390], [390, 844]];
+      for (const [width, height] of screens) {
         await p.setViewportSize({ width, height });
         // Wait for ResizeObserver and the following paint even on software WebGL.
         await p.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+        // A slow renderer may still be dealing when the viewport changes.
+        // Measure the resting hand, including the delayed last card.
+        if (name.endsWith('-cards')) await p.waitForFunction(() => {
+          const cards = [...document.querySelectorAll('#dp-hand .dp-card')];
+          return cards.length && cards.every(c => c.offsetWidth && !c.getAnimations().some(a => a.animationName === 'dp-deal'));
+        });
         await p.waitForTimeout(700);
         const problems = await p.evaluate(() => {
           const issues = [], hand = document.querySelector('#dp-hand'), last = hand.lastElementChild;
+          if (innerWidth >= 1100) {
+            const panel = document.querySelector('#dp-panel');
+            if (panel.offsetWidth && panel.offsetWidth < Math.min(660, innerWidth * .32)) issues.push('narrow question');
+            const cars = [...document.querySelectorAll('.dp-car')];
+            if (cars.length) {
+              const engine = document.querySelector('.dp-tag:not(.dp-car)').getBoundingClientRect();
+              if (cars.some(c => c.getBoundingClientRect().top < engine.bottom + 100)) issues.push('car targets too high');
+            }
+            if (last?.offsetWidth && !last.querySelector('kbd')?.offsetWidth) issues.push('missing keyboard hint');
+          }
           const toast = document.createElement('div');
           toast.className = 'hx-toast is-party';
           toast.textContent = 'Achievement unlocked';

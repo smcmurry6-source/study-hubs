@@ -26,4 +26,26 @@ function bundle(entry, name, { has = new Set(), after = null, root = path.dirnam
   })(entry);
   return `(function(){\nvar made = {};\nfunction require(k){ return made[k]${after ? ` || window.${after.name}Parts(k)` : ''}; }\nfunction def(k, f){ var m = { exports: {} }; f(m, require); made[k] = m.exports; }\n${out.join('\n')}\nwindow.${name} = require(${JSON.stringify(key(entry))});${after ? '' : `\nwindow.${name}Parts = require;`}\n})();\n`;
 }
-module.exports = { bundle, bare };
+// Strip horizontal padding at punctuation in the initial download. Use token
+// boundaries so dialogue, regular expressions and template text stay intact.
+function compact(source) {
+  const acorn = require('../bundle/vendor/acorn.cjs');
+  const tokens = [];
+  let out = '', last = 0, prev = '';
+  for (const t of acorn.tokenizer(source, { ecmaVersion: 'latest' })) {
+    const gap = source.slice(last, t.start), word = source.slice(t.start, t.end);
+    if (gap !== ' ' || ![',', ':', '=', '{', ';', '=>'].includes(prev) && !['=', '}', '=>'].includes(word)) out += gap;
+    tokens.push(word);
+    out += word;
+    last = t.end;
+    prev = word;
+  }
+  out += source.slice(last);
+  let i = 0;
+  for (const t of acorn.tokenizer(out, { ecmaVersion: 'latest' })) {
+    if (out.slice(t.start, t.end) !== tokens[i++]) throw new Error('Deep Pocket: compact changed token ' + i);
+  }
+  if (i !== tokens.length) throw new Error('Deep Pocket: compact dropped tokens');
+  return out;
+}
+module.exports = { bundle, bare, compact };

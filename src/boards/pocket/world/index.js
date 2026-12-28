@@ -32,8 +32,9 @@ module.exports = async function open(o) {
   /* how small and how big the practice can be looked at, in page pixels to one of its own: all of it to the harbor, and one patient's face. base: as it opens */
   const FAR = () => Math.max(W / 900, .54), CLOSE = 4.5; let base = 1;
   /* how close it opens: all that's built, but nobody smaller than this. And where: the middle of it, with lawn to its right while there are only a few rooms, as long as the first ones' left wall is in the picture */
-  const box = () => w.area || { x: 0, y: 0, w: W, h: H }, opens = () => { const a = box(), r = K.reach(); return clamp(Math.min(a.w / Math.max(326, r.w + 34), a.h / Math.max(V.wide ? 232 : 186, r.h + 34)), .95, 3.4); };
-  const middle = () => { const r = K.reach(); return [Math.max(r.x, Math.min(38, r.x + (box().w / opens() - r.w) / 2 - 10)), Math.max(54, r.y)]; };
+  const starter = (a, r) => a.home && a.w >= 1100 && r.w < 300;
+  const box = () => w.area || { x: 0, y: 0, w: W, h: H }, opens = () => { const a = box(), r = K.reach(); return clamp(Math.min(a.w / Math.max(326, r.w + 34), a.h / Math.max(V.wide ? 232 : 186, r.h + 34)), .95, starter(a, r) ? 4.2 : 3.4); };
+  const middle = () => { const r = K.reach(); if (starter(box(), r)) return [r.x, r.y]; return [Math.max(r.x, Math.min(38, r.x + (box().w / opens() - r.w) / 2 - 10)), Math.max(54, r.y)]; };
   function home() { if (mode === 'fight') { V.tx = w.span ? w.span.x : 10; V.ty = 0; } else [V.tx, V.ty] = middle(); V.near = 1; }
   function frameUp(hard) {
     const a = box(), fight = mode === 'fight', f = w.film && w.film.lens(W, H); if (f) { V.s = V.ts = f.s; V.ax = V.tax = f.ax; V.ay = V.tay = f.ay; V.x = V.tx = f.x; V.y = V.ty = 0; return; }
@@ -86,7 +87,7 @@ module.exports = async function open(o) {
     drawn = now; dt = owed; owed = 0;
     // whole-pixel drawing, with the leftover fraction of the camera handled when it's scaled up, so scrolling stays smooth
     const fx = V.ax - V.x, fy = mode === 'fight' ? V.ay + V.y : V.ay - V.y, rx = Math.floor(fx) - fx, ry = Math.floor(fy) - fy, k0 = [V.ax, V.ay, V.y];
-    V.ax += rx + 1; V.ay += ry + 1; V.top = V.ay; w.E.begin(Math.ceil(W / V.s) + 3, Math.ceil(H / V.s) + 3);
+    V.ax += rx + 1; V.ay += ry + 1; V.top = V.ay; V.right = Math.ceil(W / V.s) + 3; w.E.begin(V.right, Math.ceil(H / V.s) + 3);
     if (mode !== 'fight' && K.sky().s.name !== dressing) season();
     let env; if (mode === 'fight') env = w.film ? w.film.draw(dt) : B.drawFight(dt); else { const y = V.y; V.y = -y; env = K.drawPractice(dt); V.y = y; }
     [V.ax, V.ay, V.y] = k0;
@@ -110,7 +111,7 @@ module.exports = async function open(o) {
     showRooms: K.showRooms, build: K.build, wreck: K.wreck, mended: K.mended, dress: K.dress, things: K.things, land: K.land, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
     /* a place in the burrow on the page, back: how far behind Timmy it is drawn (1 is where he stands) */
     at: (x, y, back = 1) => ({ page: view({ x: x + V.x * (1 - back), y: y - V.y * (1 - back) }) }),
-    project: p => p.page || view(p), settle: p => view(p, true), free(r) { const [x, y] = middle(), still = mode !== 'fight' && V.near === 1 && V.tx === x && V.ty === y; w.area = r; if (still) home(); },      // nobody has looked around yet: the middle of what's free now
+    project: p => p.page || view(p), settle: p => view(p, true), free(r) { const [x, y] = middle(), still = mode !== 'fight' && V.near === 1 && (V.tx === x && V.ty === y || !box().home && starter(r, K.reach())); w.area = r; if (still) home(); },      // nobody has looked around yet: the middle of what's free now
     /* looking around the practice: by so many of the page's pixels; so much closer, holding still what's at x, y there (two fingers, the wheel),
        or gliding to it (a button); and what's there. A tap or a drag ends the look at the street */
     pan(dx, dy) { grab(); const s = base * V.near; lookAt(V.tx - dx / s, V.ty - dy / s, s); V.x = V.tx; V.y = V.ty; },

@@ -12,7 +12,7 @@ and a game built around the questions (Deep Pocket). It is being built on its ow
 PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on the live site yet. Orthodontics, occlusion and TMD
 (T-21 Part B, 2026-12-15) has 48 checked questions, 19 across five cases. Question 0102 is retired. The screening decision in the first case now uses 0149. See the unit’s blueprint and the [session decision](../decisions.md).
 
-Deep Pocket (DP-21). Sam finished playtesting and reported no issues. The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks hardware and accessibility checks.
+Deep Pocket (DP-21). Review desktop pictures first at 1366 × 768, 1920 × 1080 and 2560 × 1080. See the [desktop checks](../../docs/boards/verify/dp-21/README.md#desktop-layout). Sam finished playtesting and reported no issues. The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks hardware and accessibility checks.
 
 **Endodontics, Anesthesia and Professionalism** (T-21 Part B, 2026-12-22) have
 72, 36 and 72 checked questions respectively. The restored facial pain case uses
