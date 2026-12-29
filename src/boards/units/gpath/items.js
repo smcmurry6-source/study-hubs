@@ -12,7 +12,7 @@ const items = [
     case: "c-gpath-0001",
     phase: "clear",
     stem: "Given the recent symptoms and periodontal findings, which concern about healing of the cheek wound is best supported?",
-    choices: ["Vitamin C deficiency may impair collagen formation.", "His elevated blood glucose may slow repair of the wound.", "Periodontal disease suggests the wound is infected.", "Pain on day three suggests repair has stalled."],
+    choices: ["Vitamin C deficiency may impair collagen formation.", "Her elevated blood glucose may slow repair of the wound.", "Periodontal disease suggests the wound is infected.", "Pain on day three suggests repair has stalled."],
     answer: 1,
     ex: "Thirst and frequent urination began before the bite and suggest elevated blood glucose. Diabetes can contribute to periodontal disease and slow repair, although the course of this wound is still uncertain. Vitamin C deficiency can impair collagen formation but fits the recent symptoms less well.",
     why: ["Focusing on the gingiva alone misses the thirst and frequent urination, which point more strongly to high blood glucose.", "Correct. The recent symptoms suggest hyperglycemia, and diabetes can increase the risk of delayed healing.", "Diabetes can increase susceptibility to infection, but periodontal disease does not establish infection at the bite site.", "A risk of slow healing does not establish that repair has stalled. There is no record of how the wound has changed."],

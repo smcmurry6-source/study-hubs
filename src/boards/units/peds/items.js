@@ -410,7 +410,7 @@ const items = [
     case: "c-peds-0006",
     phase: "clear",
     stem: "With no proxy paperwork on file, what does the AAPD advise before accepting permission for the elective filling?",
-    choices: ["Have a witness confirm the aunt’s signature", "Verify who may authorize her care under state law", "Require signatures from both parents in person", "Confirm the aunt is an emergency contact"],
+    choices: ["Have a witness confirm the aunt’s signature", "Verify who may authorize his care under state law", "Require signatures from both parents in person", "Confirm the aunt is an emergency contact"],
     answer: 1,
     ex: "Bringing a nephew to the office does not establish the aunt’s right to authorize treatment. Check who holds that right under state law and any applicable court order. Witnessing the aunt’s signature would confirm who signed but would leave her authority unresolved.",
     why: ["A witness can verify a signature even when the signer lacks authority to make dental decisions.", "Correct. Check the legal basis for permission before relying on a relative’s consent.", "Requiring both parents in person goes too far. One parent generally can consent, subject to applicable law and court orders.", "An emergency contact listing tells staff whom to call. It does not establish permission to make treatment decisions."],
