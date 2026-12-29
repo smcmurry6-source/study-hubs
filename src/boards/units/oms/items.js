@@ -2,6 +2,10 @@
 // 2026-12-16), drafted by helper agents from the fact records and checked by fresh checker agents
 // (docs/boards/verify/oms-r1 on). Every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-16';
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/oms-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/oms-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/oms-second-r3)', round: 3 };
 const R1x1 = {"on":"2026-12-16","by":"claude checker x1, stage 4 (verify/oms-r1; not high-risk)","round":1};
 const R1x2 = {"on":"2026-12-16","by":"claude checker x2, stage 4 (verify/oms-r1)","round":1};
 const R2 = {"on":"2026-12-16","by":"claude checker x2, stage 4b (verify/oms-r2)","round":2};
@@ -1011,7 +1015,7 @@ const items = [
    concept: 'pell-gregory-classification',
    sec: 'oms-third-molars',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oms-0153',
@@ -1039,7 +1043,7 @@ const items = [
    concept: 'nerve-injury-followup',
    sec: 'oms-complications',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oms-0154',
@@ -1090,7 +1094,7 @@ const items = [
    concept: 'ie-prophylaxis-regimen',
    sec: 'oms-preop',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oms-0155',
@@ -1140,7 +1144,7 @@ const items = [
    concept: 'post-extraction-bleeding-first-step',
    sec: 'oms-complications',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oms-0156',
@@ -1167,7 +1171,7 @@ const items = [
    concept: 'mronj-tooth-during-therapy',
    sec: 'oms-mronj-orn',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oms-0157',
@@ -1195,7 +1199,7 @@ const items = [
    concept: 'implants-antiresorptives',
    sec: 'oms-implants',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oms-0158',
@@ -1236,7 +1240,7 @@ const items = [
    concept: 'ludwig-angina',
    sec: 'oms-infections',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oms-0159',
@@ -1263,7 +1267,7 @@ const items = [
    concept: 'odontogenic-flora',
    sec: 'oms-infections',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oms-0160',
@@ -1303,7 +1307,7 @@ const items = [
    concept: 'infection-emergency-referral',
    sec: 'oms-infections',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-oms-0161',
@@ -1331,7 +1335,7 @@ const items = [
    concept: 'dry-socket-diagnosis',
    sec: 'oms-complications',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oms-0162',
@@ -1414,7 +1418,7 @@ const items = [
    concept: 'trauma-primary-survey',
    sec: 'oms-trauma',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-oms-0164',
@@ -1483,7 +1487,7 @@ const items = [
    concept: 'facial-fracture-imaging',
    sec: 'oms-trauma',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-oms-0166',
@@ -1577,7 +1581,7 @@ const items = [
    concept: 'biopsy-technique',
    sec: 'oms-biopsy',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oms-0169',
@@ -1631,7 +1635,7 @@ const items = [
    concept: 'asa-classification',
    sec: 'oms-preop',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oms-0170',
@@ -1681,7 +1685,7 @@ const items = [
    concept: 'bp-thresholds-ada',
    sec: 'oms-preop',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oms-0171',
@@ -1719,7 +1723,7 @@ const items = [
    concept: 'ie-prophylaxis-who',
    sec: 'oms-preop',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oms-0172',
@@ -1756,7 +1760,7 @@ const items = [
    concept: 'forceps-motions',
    sec: 'oms-exodontia',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oms-0173',
@@ -1795,7 +1799,7 @@ const items = [
    concept: 'elevator-fulcrum',
    sec: 'oms-exodontia',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-oms-0174',
@@ -1820,7 +1824,7 @@ const items = [
    concept: 'relieving-incision-mental-nerve',
    sec: 'oms-exodontia',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-oms-0175',
@@ -1871,7 +1875,7 @@ const items = [
    concept: 'pericoronitis-management',
    sec: 'oms-third-molars',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oms-0176',
@@ -1965,7 +1969,7 @@ const items = [
    concept: 'oac-diagnosis',
    sec: 'oms-complications',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oms-0178',
@@ -2001,7 +2005,7 @@ const items = [
    concept: 'nerve-injury-classes',
    sec: 'oms-complications',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oms-0179',
@@ -2028,7 +2032,7 @@ const items = [
    concept: 'fascial-space-perforation',
    sec: 'oms-infections',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oms-0180',
@@ -2069,7 +2073,7 @@ const items = [
    concept: 'torus-removal-indications',
    sec: 'oms-preprosthetic',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oms-0181',
@@ -2146,7 +2150,7 @@ const items = [
    concept: 'orbital-blowout-trapdoor',
    sec: 'oms-trauma',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oms-0183',
@@ -2185,7 +2189,7 @@ const items = [
    concept: 'implant-nerve-distance',
    sec: 'oms-implants',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
 ];
 

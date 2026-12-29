@@ -1,5 +1,9 @@
 // Pediatric dentistry (U12). See blueprint.json and docs/boards/verify/peds-r1.
 const BASE = { lec: 'peds', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-15' };
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/peds-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/peds-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/peds-second-r3)', round: 3 };
 
 const items = [
   { ...BASE,
@@ -1265,7 +1269,7 @@ const items = [
    sec: 'peds-prevention',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-peds-0162',
@@ -1294,7 +1298,7 @@ const items = [
    sec: 'peds-access',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0163',
@@ -1335,7 +1339,7 @@ const items = [
    sec: 'peds-behavior',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0164',
@@ -1387,7 +1391,7 @@ const items = [
    sec: 'peds-trauma',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-peds-0165',
@@ -1427,7 +1431,7 @@ const items = [
    sec: 'peds-trauma',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0166',
@@ -1466,7 +1470,7 @@ const items = [
    sec: 'peds-trauma',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0167',
@@ -1517,7 +1521,7 @@ const items = [
    sec: 'peds-trauma',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-peds-0168',
@@ -1559,7 +1563,7 @@ const items = [
    sec: 'peds-protection',
    phase: 'prof',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0169',
@@ -1601,7 +1605,7 @@ const items = [
    sec: 'peds-protection',
    phase: 'prof',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0170',
@@ -1644,7 +1648,7 @@ const items = [
    sec: 'peds-adolescents',
    phase: 'clear',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-peds-0171',
@@ -1689,7 +1693,7 @@ const items = [
    sec: 'peds-adolescents',
    phase: 'prof',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0172',
@@ -1731,7 +1735,7 @@ const items = [
    sec: 'peds-adolescents',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0173',
@@ -1769,7 +1773,7 @@ const items = [
    sec: 'peds-behavior',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0174',
@@ -1820,7 +1824,7 @@ const items = [
    sec: 'peds-behavior',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-peds-0175',
@@ -1846,7 +1850,7 @@ const items = [
    sec: 'peds-prevention',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0176',
@@ -1898,7 +1902,7 @@ const items = [
    sec: 'peds-prevention',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-peds-0177',
@@ -1953,7 +1957,7 @@ const items = [
    sec: 'peds-pulp',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-peds-0178',
@@ -1995,7 +1999,7 @@ const items = [
    sec: 'peds-pulp',
    phase: 'prof',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0179',
@@ -2036,7 +2040,7 @@ const items = [
    sec: 'peds-restoration',
    phase: 'fu',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0180',
@@ -2067,7 +2071,7 @@ const items = [
    sec: 'peds-restoration',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0181',
@@ -2118,7 +2122,7 @@ const items = [
    sec: 'peds-restoration',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-peds-0182',
@@ -2157,7 +2161,7 @@ const items = [
    sec: 'peds-restoration',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0183',
@@ -2196,7 +2200,7 @@ const items = [
    sec: 'peds-space',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0184',
@@ -2236,7 +2240,7 @@ const items = [
    sec: 'peds-space',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-peds-0185',
@@ -2277,7 +2281,7 @@ const items = [
    sec: 'peds-space',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0186',
@@ -2308,7 +2312,7 @@ const items = [
    sec: 'peds-space',
    phase: 'fu',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0187',
@@ -2337,7 +2341,7 @@ const items = [
    sec: 'peds-access',
    phase: 'prof',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0188',
@@ -2377,7 +2381,7 @@ const items = [
    sec: 'peds-anesthesia',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-peds-0189',
@@ -2407,7 +2411,7 @@ const items = [
    sec: 'peds-anesthesia',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-peds-0190',
@@ -2437,7 +2441,7 @@ const items = [
    sec: 'peds-anesthesia',
    phase: 'fu',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
 ];
 

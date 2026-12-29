@@ -1,5 +1,9 @@
 // Oral pathology and oral medicine (U5).
 const BASE = { lec: 'opath', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-22' };
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/opath-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/opath-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/opath-second-r3)', round: 3 };
 
 const items = [
   { ...BASE,
@@ -1647,7 +1651,7 @@ const items = [
    diff: 2,
    concept: 'leukoplakia-remove-cause',
    sec: 'opath-cancer',
-   checked: null
+   checked: SECOND2
  },
  {
    lec: 'opath',
@@ -1727,7 +1731,7 @@ const items = [
    diff: 2,
    concept: 'olp-recognition',
    sec: 'opath-white-red',
-   checked: null
+   checked: SECOND1
  },
  {
    lec: 'opath',
@@ -1778,7 +1782,7 @@ const items = [
    diff: 2,
    concept: 'lichenoid-contact-vs-olp',
    sec: 'opath-white-red',
-   checked: null
+   checked: SECOND1
  },
  {
    lec: 'opath',
@@ -1817,7 +1821,7 @@ const items = [
    diff: 2,
    concept: 'olp-histology',
    sec: 'opath-white-red',
-   checked: null
+   checked: SECOND1
  },
  {
    lec: 'opath',
@@ -1871,7 +1875,7 @@ const items = [
    diff: 2,
    concept: 'pemphigus-vs-pemphigoid',
    sec: 'opath-ulcer',
-   checked: null
+   checked: SECOND1
  },
  {
    lec: 'opath',
@@ -1914,7 +1918,7 @@ const items = [
    diff: 2,
    concept: 'dif-pattern',
    sec: 'opath-ulcer',
-   checked: null
+   checked: SECOND2
  },
  {
    lec: 'opath',
@@ -1938,7 +1942,7 @@ const items = [
    diff: 1,
    concept: 'pemphigus-antigen',
    sec: 'opath-ulcer',
-   checked: null
+   checked: SECOND2
  },
  {
    lec: 'opath',
@@ -1966,7 +1970,7 @@ const items = [
    diff: 2,
    concept: 'tongue-cancer-node-drainage',
    sec: 'opath-cancer',
-   checked: null
+   checked: SECOND2
  },
  {
    lec: 'opath',
@@ -2017,7 +2021,7 @@ const items = [
    diff: 3,
    concept: 'oscc-depth-of-invasion',
    sec: 'opath-cancer',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0198',
@@ -2070,7 +2074,7 @@ const items = [
    concept: 'second-primary-tumor',
    sec: 'opath-cancer',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0199',
@@ -2125,7 +2129,7 @@ const items = [
    concept: 'ameloblastoma-histology',
    sec: 'opath-odontogenic',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0200',
@@ -2167,7 +2171,7 @@ const items = [
    concept: 'ameloblastoma-recurrence',
    sec: 'opath-odontogenic',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-opath-0201',
@@ -2192,7 +2196,7 @@ const items = [
    concept: 'malignant-jaw-lucency-signs',
    sec: 'opath-bone',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-opath-0202',
@@ -2247,7 +2251,7 @@ const items = [
    concept: 'palatal-salivary-swelling',
    sec: 'opath-salivary',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0203',
@@ -2285,7 +2289,7 @@ const items = [
    concept: 'salivary-malignancy-by-site',
    sec: 'opath-salivary',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0204',
@@ -2329,7 +2333,7 @@ const items = [
    concept: 'sjogren-dry-mouth-care',
    sec: 'opath-salivary',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-opath-0205',
@@ -2430,7 +2434,7 @@ const items = [
    concept: 'cementoblastoma-vs-look-alikes',
    sec: 'opath-odontogenic',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0207',
@@ -2473,7 +2477,7 @@ const items = [
    concept: 'candidiasis-drug-choice',
    sec: 'opath-white-red',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-opath-0208',
@@ -2529,7 +2533,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-28',
-   checked: null,
+   checked: SECOND3,
    pbox: {"patient":"Male, 3 years old","cc":"\"He has fever and won't drink.\" (3 days)","hx":["Healthy; vaccines up to date","No drug allergies"],"findings":["Temperature 38.8 °C; tender submandibular nodes","Small ulcers on soft palate and tonsillar pillars","Examination limited; child resisting","Hands, feet, and trunk clear"]},
    stem: 'Which additional finding would most favor primary herpes simplex infection over herpangina?',
    choices: ["Swollen, bleeding gums and ulcers on the front of the tongue","More small ulcers spreading over the uvula and both tonsils","Larger and more tender lymph nodes under both sides of the jaw","Dry, cracked lips with a thick white coating on the tongue"],
@@ -2557,7 +2561,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-28',
-   checked: null,
+   checked: SECOND2,
    pbox: {
      patient: 'Female, 29 years old',
      cc: '"Can I stop my daily antiviral now?"',
@@ -2599,7 +2603,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-28',
-   checked: null,
+   checked: SECOND1,
    stem: 'A clinician sorts exophytic oral growths by surface texture as a guide to their tissue of origin. Each of the following typically exhibits a smooth, non-projecting surface EXCEPT one. Which is the EXCEPTION?',
    choices: [
      'Reactive fibrous hyperplasia',
@@ -2640,7 +2644,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-28',
-   checked: null,
+   checked: SECOND1,
    pbox: {
      patient: 'Male, 64 years old',
      cc: '"I noticed soft white stuff on my gums." (1 week)',
@@ -2695,7 +2699,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-28',
-   checked: null,
+   checked: SECOND1,
    pbox: {
      patient: 'Female, 34 years old',
      cc: '"Are these cloudy patches inside my cheeks cancer?" (6 months)',
@@ -2748,7 +2752,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-28',
-   checked: null,
+   checked: SECOND1,
    pbox: {
      patient: 'Male, 8 years old',
      cc: '"These spots move around his tongue and lip." (mother; 2 months)',
@@ -2802,7 +2806,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-28',
-   checked: null,
+   checked: SECOND2,
    pbox: {"patient":"Male, 31 years old","cc":"\"I feel fullness when swallowing.\" (4 months)","hx":["Healthy; no medications","Never smoked; no drug allergies"],"findings":["Posterior midline tongue base near foramen cecum: 1.8 cm smooth solid mass","Intact overlying mucosa; no neck swelling","No thyroid imaging or blood tests yet"]},
    stem: 'If the mass is ectopic thyroid, about how likely is it that he has no thyroid tissue in the normal neck position?',
    choices: [
@@ -2834,7 +2838,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-28',
-   checked: null,
+   checked: SECOND1,
    pbox: {
      patient: 'Male, 69 years old',
      cc: '"I noticed purple bumps under my tongue." (2 months)',
@@ -2887,7 +2891,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-28',
-   checked: null,
+   checked: SECOND1,
    pbox: {
      patient: 'Female, 53 years old',
      cc: '"White ridges showed up on both sides of my tongue." (3 months)',
@@ -2938,7 +2942,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-28',
-   checked: null,
+   checked: SECOND2,
    id: 'b-opath-0218',
    pbox: {"patient":"Male, 62 years old","cc":"\"My roof of mouth looks pale and bumpy.\" (unknown duration)","hx":["Smokes a pipe daily for 25 years","Hypertension; amlodipine 5 mg daily","No pain, bleeding, or drug allergies"],"findings":["BP 132/80 mm Hg; pulse 70/min","Hard palate: diffuse gray-white thickened mucosa with multiple papules","Each papule shows a small punctate red center","Remainder of oral mucosa intact; no ulcers or neck nodes"]},
    stem: 'Which statement best describes the malignant risk and management of this palatal finding?',
@@ -2984,7 +2988,7 @@ const items = [
    concept: 'systemic-aphthous-like-ulcers',
    sec: 'opath-ulcer',
    added: '2026-12-28',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-opath-0220',
@@ -3014,7 +3018,7 @@ const items = [
    concept: 'addison-pigmentation',
    sec: 'opath-pigmented',
    added: '2026-12-28',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-opath-0221',
@@ -3042,7 +3046,7 @@ const items = [
    concept: 'oral-melanoma-sites',
    sec: 'opath-pigmented',
    added: '2026-12-28',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-opath-0222',
@@ -3080,7 +3084,7 @@ const items = [
    concept: 'diascopy-blanching',
    sec: 'opath-pigmented',
    added: '2026-12-28',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-opath-0223',
@@ -3112,7 +3116,7 @@ const items = [
    concept: 'irritation-fibroma',
    sec: 'opath-soft-tissue',
    added: '2026-12-28',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-opath-0224',
@@ -3150,7 +3154,7 @@ const items = [
    concept: 'pyogenic-granuloma',
    sec: 'opath-soft-tissue',
    added: '2026-12-28',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0225',
@@ -3203,7 +3207,7 @@ const items = [
    concept: 'hpv-oral-lesions',
    sec: 'opath-soft-tissue',
    added: '2026-12-28',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0226',
@@ -3238,7 +3242,7 @@ const items = [
    concept: 'men2b-mucosal-neuromas',
    sec: 'opath-soft-tissue',
    added: '2026-12-28',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-opath-0227',
@@ -3290,7 +3294,7 @@ const items = [
    concept: 'granular-cell-tumor-pitfall',
    sec: 'opath-soft-tissue',
    added: '2026-12-28',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0228',
@@ -3344,7 +3348,7 @@ const items = [
    concept: 'proliferative-verrucous-leukoplakia',
    sec: 'opath-cancer',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0229',
@@ -3385,7 +3389,7 @@ const items = [
    concept: 'submucous-fibrosis',
    sec: 'opath-cancer',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-opath-0230',
@@ -3423,7 +3427,7 @@ const items = [
    concept: 'actinic-cheilitis',
    sec: 'opath-cancer',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-opath-0231',
@@ -3462,7 +3466,7 @@ const items = [
    concept: 'oral-cancer-risk-factors',
    sec: 'opath-cancer',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-opath-0232',
@@ -3494,7 +3498,7 @@ const items = [
    concept: 'visual-tactile-exam',
    sec: 'opath-cancer',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-opath-0233',
@@ -3547,7 +3551,7 @@ const items = [
    concept: 'dentigerous-cyst',
    sec: 'opath-odontogenic',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0234',
@@ -3599,7 +3603,7 @@ const items = [
    concept: 'gorlin-syndrome',
    sec: 'opath-odontogenic',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0235',
@@ -3636,7 +3640,7 @@ const items = [
    concept: 'compound-odontoma',
    sec: 'opath-odontogenic',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-opath-0236',
@@ -3690,7 +3694,7 @@ const items = [
    concept: 'fibrous-dysplasia',
    sec: 'opath-bone',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0237',
@@ -3744,7 +3748,7 @@ const items = [
    concept: 'numb-chin',
    sec: 'opath-bone',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0238',
@@ -3798,7 +3802,7 @@ const items = [
    concept: 'giant-cell-lesion-workup',
    sec: 'opath-bone',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0239',
@@ -3852,7 +3856,7 @@ const items = [
    concept: 'mucocele',
    sec: 'opath-salivary',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0240',
@@ -3890,7 +3894,7 @@ const items = [
    concept: 'sialolithiasis',
    sec: 'opath-salivary',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-opath-0241',
@@ -3943,7 +3947,7 @@ const items = [
    concept: 'salivary-malignancy-signs',
    sec: 'opath-salivary',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0242',
@@ -3994,7 +3998,7 @@ const items = [
    concept: 'biopsy-specimen-care',
    sec: 'opath-biopsy',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0243',
@@ -4046,7 +4050,7 @@ const items = [
    concept: 'vital-tooth-radiolucencies',
    sec: 'opath-lookalikes',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-opath-0244',
@@ -4101,7 +4105,7 @@ const items = [
    concept: 'multilocular-radiolucencies',
    sec: 'opath-lookalikes',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
 ];
 

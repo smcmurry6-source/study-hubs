@@ -5,6 +5,10 @@
 // traces to the fact ids in `refs`. All 72 drafted items passed (none dropped): 65 in stage 4, six more after one fix
 // round and four after a second (docs/boards/verify/pubh-r2, pubh-r3).
 const ADDED = '2026-12-11';
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/pubh-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pubh-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pubh-second-r3)', round: 3 };
 const CHECKED_ON = '2026-12-12';
 const R1x1 = { on: CHECKED_ON, by: 'claude checker x1, stage 4 (verify/pubh-r1; not high-risk)', round: 1 };
 const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/pubh-r1)', round: 1 };
@@ -1386,7 +1390,7 @@ const items = [
    concept: 'fluoride-mechanism',
    sec: 'pubh-fluoride',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0174',
@@ -1435,7 +1439,7 @@ const items = [
    concept: 'fluoride-supplement-schedule',
    sec: 'pubh-fluoride',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0175',
@@ -1474,7 +1478,7 @@ const items = [
    concept: 'medicaid-adult-dental',
    sec: 'pubh-access',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0176',
@@ -1500,7 +1504,7 @@ const items = [
    concept: 'intention-to-treat',
    sec: 'pubh-designs',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0177',
@@ -1536,7 +1540,7 @@ const items = [
    concept: 'pico-question',
    sec: 'pubh-ebd',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0178',
@@ -1563,7 +1567,7 @@ const items = [
    concept: 'ebd-definition',
    sec: 'pubh-ebd',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-pubh-0179',
@@ -1602,7 +1606,7 @@ const items = [
    concept: 'likelihood-ratio',
    sec: 'pubh-tests',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0180',
@@ -1630,7 +1634,7 @@ const items = [
    concept: 'rare-disease-vs-rare-exposure',
    sec: 'pubh-designs',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0181',
@@ -1657,7 +1661,7 @@ const items = [
    concept: 'cross-sectional-limits',
    sec: 'pubh-designs',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0182',
@@ -1682,7 +1686,7 @@ const items = [
    concept: 'ecological-study',
    sec: 'pubh-designs',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0183',
@@ -1711,7 +1715,7 @@ const items = [
    concept: 'randomization-and-concealment',
    sec: 'pubh-designs',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0184',
@@ -1752,7 +1756,7 @@ const items = [
    concept: 'statistical-vs-clinical-significance',
    sec: 'pubh-ebd',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0185',
@@ -1780,7 +1784,7 @@ const items = [
    concept: 'forest-plot-reading',
    sec: 'pubh-ebd',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0186',
@@ -1819,7 +1823,7 @@ const items = [
    concept: 'effect-modification',
    sec: 'pubh-bias',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0187',
@@ -1846,7 +1850,7 @@ const items = [
    concept: 'hawthorne-effect',
    sec: 'pubh-bias',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0188',
@@ -1873,7 +1877,7 @@ const items = [
    concept: 'lead-time-bias',
    sec: 'pubh-bias',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-pubh-0189',
@@ -1911,7 +1915,7 @@ const items = [
    concept: 'causation-criteria',
    sec: 'pubh-bias',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0190',
@@ -1949,7 +1953,7 @@ const items = [
    concept: 'data-scales',
    sec: 'pubh-stats',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0191',
@@ -1987,7 +1991,7 @@ const items = [
    concept: 'skewed-central-tendency',
    sec: 'pubh-stats',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0192',
@@ -2017,7 +2021,7 @@ const items = [
    concept: 'p-value-meaning',
    sec: 'pubh-stats',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0193',
@@ -2054,7 +2058,7 @@ const items = [
    concept: 'choosing-a-test',
    sec: 'pubh-stats',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0194',
@@ -2090,7 +2094,7 @@ const items = [
    concept: 'dental-quality-measures',
    sec: 'pubh-quality',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0195',
@@ -2116,7 +2120,7 @@ const items = [
    concept: 'pdsa-cycle',
    sec: 'pubh-quality',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0196',
@@ -2152,7 +2156,7 @@ const items = [
    concept: 'quality-aims-iom',
    sec: 'pubh-quality',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0197',
@@ -2194,7 +2198,7 @@ const items = [
    concept: 'snnout-sppin',
    sec: 'pubh-tests',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0198',
@@ -2249,7 +2253,7 @@ const items = [
    concept: 'screening-criteria',
    sec: 'pubh-tests',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0200',
@@ -2287,7 +2291,7 @@ const items = [
    concept: 'measure-for-design',
    sec: 'pubh-measures',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0201',
@@ -2324,7 +2328,7 @@ const items = [
    concept: 'age-adjustment',
    sec: 'pubh-measures',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0202',
@@ -2365,7 +2369,7 @@ const items = [
    concept: 'untreated-decay-disparities',
    sec: 'pubh-oral-epi',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0203',
@@ -2392,7 +2396,7 @@ const items = [
    concept: 'edentulism-by-age',
    sec: 'pubh-oral-epi',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-pubh-0204',
@@ -2420,7 +2424,7 @@ const items = [
    concept: 'cpi-psr-codes',
    sec: 'pubh-indices',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0205',
@@ -2470,7 +2474,7 @@ const items = [
    concept: 'plaque-and-gingival-indices',
    sec: 'pubh-indices',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0206',
@@ -2508,7 +2512,7 @@ const items = [
    concept: 'fluoridation-levels',
    sec: 'pubh-fluoride',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0207',
@@ -2546,7 +2550,7 @@ const items = [
    concept: 'school-sealant-programs',
    sec: 'pubh-fluoride',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0208',
@@ -2573,7 +2577,7 @@ const items = [
    concept: 'fluoridation-effect-size',
    sec: 'pubh-fluoride',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    lec: 'pubh',
@@ -2582,7 +2586,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-27',
-   checked: null,
+   checked: SECOND2,
    id: 'b-pubh-0209',
    pbox: {"patient":"Female, 10 years old","cc":"Parent: \"Does our new state plan cover her teeth?\" (routine recall)","hx":["Enrolled in a separate CHIP plan (not Medicaid-expansion CHIP)","Mild seasonal allergies; no medications","Parent works part time; household above Medicaid threshold"],"findings":["Mixed dentition; no cavitated caries","Sound, unsealed permanent first molars with deep grooves"]},
    stem: 'Under federal law, what dental coverage must her state provide in this separate CHIP program?',
@@ -2638,7 +2642,7 @@ const items = [
    concept: 'dental-hpsa',
    sec: 'pubh-access',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0211',
@@ -2690,7 +2694,7 @@ const items = [
    concept: 'dental-plan-types',
    sec: 'pubh-access',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
 ];
 

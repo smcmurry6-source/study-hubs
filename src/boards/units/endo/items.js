@@ -2,6 +2,10 @@
 // follow the AAE diagnostic terms, the ESE S3 guideline (2023), the IADT trauma guidelines (2020), the AAE antibiotic
 // guidance (2017) and the ADA's antibiotic (2019) and analgesic guidelines; every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-09';
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/endo-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/endo-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/endo-second-r3)', round: 3 };
 const CHECKED_ON = '2026-12-09';
 const R1x1 = { on: CHECKED_ON, by: 'claude checker x1, stage 4 (verify/endo-r1; not high-risk)', round: 1 };
 const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/endo-r1)', round: 1 };
@@ -1273,7 +1277,7 @@ const items = [
    sec: 'endo-emergency',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-endo-0179',
@@ -1361,7 +1365,7 @@ const items = [
    sec: 'endo-emergency',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-endo-0181',
@@ -1401,7 +1405,7 @@ const items = [
    sec: 'endo-emergency',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-endo-0182',
@@ -1460,7 +1464,7 @@ const items = [
    sec: 'endo-apical-dx',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-endo-0183',
@@ -1499,7 +1503,7 @@ const items = [
    sec: 'endo-planning',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-endo-0184',
@@ -1544,7 +1548,7 @@ const items = [
    sec: 'endo-emergency',
    phase: 'fu',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-endo-0185',
@@ -1599,7 +1603,7 @@ const items = [
    sec: 'endo-planning',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-endo-0186',
@@ -1638,7 +1642,7 @@ const items = [
    sec: 'endo-restoration',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-endo-0187',
@@ -1683,7 +1687,7 @@ const items = [
    sec: 'endo-biology',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-endo-0188',
@@ -1729,7 +1733,7 @@ const items = [
    sec: 'endo-biology',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-endo-0189',
@@ -1778,7 +1782,7 @@ const items = [
    sec: 'endo-tests',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-endo-0190',
@@ -1813,7 +1817,7 @@ const items = [
    sec: 'endo-tests',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-endo-0191',
@@ -1853,7 +1857,7 @@ const items = [
    sec: 'endo-pulpal-dx',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-endo-0192',
@@ -1912,7 +1916,7 @@ const items = [
    sec: 'endo-pulpal-dx',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-endo-0193',
@@ -1958,7 +1962,7 @@ const items = [
    sec: 'endo-planning',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-endo-0194',
@@ -2007,7 +2011,7 @@ const items = [
    sec: 'endo-planning',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-endo-0195',
@@ -2049,7 +2053,7 @@ const items = [
    sec: 'endo-access',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-endo-0196',
@@ -2080,7 +2084,7 @@ const items = [
    sec: 'endo-access',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-endo-0197',
@@ -2127,7 +2131,7 @@ const items = [
    sec: 'endo-errors',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-endo-0198',
@@ -2169,7 +2173,7 @@ const items = [
    sec: 'endo-outcomes',
    phase: 'fu',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-endo-0199',
@@ -2214,7 +2218,7 @@ const items = [
    sec: 'endo-outcomes',
    phase: 'fu',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-endo-0200',
@@ -2247,7 +2251,7 @@ const items = [
    sec: 'endo-restoration',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
 ];
 

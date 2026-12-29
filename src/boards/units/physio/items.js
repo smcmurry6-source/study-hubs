@@ -1,5 +1,8 @@
 // Physiology, biochemistry, nutrition and genetics (U2).
 const BASE = { lec: 'physio', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-18' };
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/physio-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/physio-second-r2)', round: 2 };
 
 const R1 = { on: '2026-12-18', by: 'verify', round: 1 };
 const R2 = { on: '2026-12-18', by: 'verify', round: 2 };
@@ -750,7 +753,7 @@ const items = [
    sec: 'physio-energy',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-physio-0139',
@@ -841,7 +844,7 @@ const items = [
    sec: 'physio-flow',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-physio-0141',
@@ -891,7 +894,7 @@ const items = [
    sec: 'physio-minerals',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-physio-0142',
@@ -944,7 +947,7 @@ const items = [
    sec: 'physio-minerals',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-physio-0143',
@@ -974,7 +977,7 @@ const items = [
    sec: 'physio-glucose',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-physio-0144',
@@ -1016,7 +1019,7 @@ const items = [
    sec: 'physio-glucose',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-physio-0145',
@@ -1096,7 +1099,7 @@ const items = [
    sec: 'physio-handling',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-physio-0147',
@@ -1148,7 +1151,7 @@ const items = [
    sec: 'physio-handling',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-physio-0148',
@@ -1200,7 +1203,7 @@ const items = [
    sec: 'physio-nutrition',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-physio-0149',
@@ -1240,7 +1243,7 @@ const items = [
    sec: 'physio-inheritance',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-physio-0150',
@@ -1283,7 +1286,7 @@ const items = [
    sec: 'physio-inheritance',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-physio-0151',
@@ -1333,7 +1336,7 @@ const items = [
    sec: 'physio-collagen',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
 ];
 

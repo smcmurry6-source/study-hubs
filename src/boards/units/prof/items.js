@@ -6,6 +6,10 @@
 // items, three failed stage 4b after their one more round and were dropped, their ids retired: b-prof-0104, 0110 and
 // 0150 (docs/boards/verify/prof-r3).
 const ADDED = '2026-12-11';
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/prof-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/prof-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/prof-second-r3)', round: 3 };
 const CHECKED_ON = '2026-12-11';
 const R1x1 = { on: CHECKED_ON, by: 'claude checker x1, stage 4 (verify/prof-r1; not high-risk)', round: 1 };
 const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/prof-r1)', round: 1 };
@@ -1446,7 +1450,7 @@ const items = [
    concept: 'third-party-adult-authority',
    sec: 'prof-capacity',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0177',
@@ -1483,7 +1487,7 @@ const items = [
    concept: 'blanket-consent-form',
    sec: 'prof-consent',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0178',
@@ -1522,7 +1526,7 @@ const items = [
    concept: 'minor-assent',
    sec: 'prof-capacity',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0179',
@@ -1561,7 +1565,7 @@ const items = [
    concept: 'bite-mark-assessment',
    sec: 'prof-abuse',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0180',
@@ -1611,7 +1615,7 @@ const items = [
    concept: 'report-on-suspicion',
    sec: 'prof-abuse',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0181',
@@ -1651,7 +1655,7 @@ const items = [
    concept: 'abuse-report-hipaa',
    sec: 'prof-privacy',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0182',
@@ -1691,7 +1695,7 @@ const items = [
    concept: 'qualified-interpreter',
    sec: 'prof-communication',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0183',
@@ -1742,7 +1746,7 @@ const items = [
    concept: 'disclosure-elements',
    sec: 'prof-consent',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0184',
@@ -1770,7 +1774,7 @@ const items = [
    concept: 'capacity-four-abilities',
    sec: 'prof-capacity',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-prof-0185',
@@ -1821,7 +1825,7 @@ const items = [
    concept: 'informed-refusal',
    sec: 'prof-consent',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0186',
@@ -1860,7 +1864,7 @@ const items = [
    concept: 'hiv-patient-treatment',
    sec: 'prof-ethics',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0187',
@@ -1898,7 +1902,7 @@ const items = [
    concept: 'patient-exposure-duty',
    sec: 'prof-ethics',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0188',
@@ -1926,7 +1930,7 @@ const items = [
    concept: 'employer-request-authorization',
    sec: 'prof-privacy',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0189',
@@ -1964,7 +1968,7 @@ const items = [
    concept: 'records-copy-unpaid-balance',
    sec: 'prof-records',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0190',
@@ -2002,7 +2006,7 @@ const items = [
    concept: 'access-request-deadline',
    sec: 'prof-privacy',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0191',
@@ -2027,7 +2031,7 @@ const items = [
    concept: 'secure-chart-after-claim',
    sec: 'prof-risk',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0192',
@@ -2076,7 +2080,7 @@ const items = [
    concept: 'patient-selection-discrimination',
    sec: 'prof-ethics',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0193',
@@ -2124,7 +2128,7 @@ const items = [
    concept: 'emergency-care-arrangements',
    sec: 'prof-ethics',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0194',
@@ -2173,7 +2177,7 @@ const items = [
    concept: 'referral-and-return',
    sec: 'prof-referral',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0195',
@@ -2200,7 +2204,7 @@ const items = [
    concept: 'impaired-colleague',
    sec: 'prof-referral',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0196',
@@ -2237,7 +2241,7 @@ const items = [
    concept: 'consent-is-a-process',
    sec: 'prof-consent',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0197',
@@ -2289,7 +2293,7 @@ const items = [
    concept: 'consent-scope-change',
    sec: 'prof-consent',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0198',
@@ -2338,7 +2342,7 @@ const items = [
    concept: 'emergency-exception',
    sec: 'prof-consent',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0199',
@@ -2389,7 +2393,7 @@ const items = [
    concept: 'surrogate-substituted-judgment',
    sec: 'prof-capacity',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0200',
@@ -2416,7 +2420,7 @@ const items = [
    concept: 'emancipated-minor',
    sec: 'prof-capacity',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0201',
@@ -2465,7 +2469,7 @@ const items = [
    concept: 'behavior-guidance-consent',
    sec: 'prof-capacity',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0202',
@@ -2502,7 +2506,7 @@ const items = [
    concept: 'record-correction',
    sec: 'prof-records',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0203',
@@ -2528,7 +2532,7 @@ const items = [
    concept: 'record-components',
    sec: 'prof-records',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0204',
@@ -2565,7 +2569,7 @@ const items = [
    concept: 'record-retention',
    sec: 'prof-records',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0205',
@@ -2592,7 +2596,7 @@ const items = [
    concept: 'business-associate',
    sec: 'prof-privacy',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0206',
@@ -2641,7 +2645,7 @@ const items = [
    concept: 'family-involvement',
    sec: 'prof-privacy',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0207',
@@ -2669,7 +2673,7 @@ const items = [
    concept: 'dental-neglect-definition',
    sec: 'prof-abuse',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-prof-0208',
@@ -2711,7 +2715,7 @@ const items = [
    concept: 'elder-abuse-reporting',
    sec: 'prof-abuse',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0209',
@@ -2751,7 +2755,7 @@ const items = [
    concept: 'deaf-patient-interpreter',
    sec: 'prof-communication',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0210',
@@ -2779,7 +2783,7 @@ const items = [
    concept: 'older-patient-communication',
    sec: 'prof-communication',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0211',
@@ -2818,7 +2822,7 @@ const items = [
    concept: 'tobacco-5as-5rs',
    sec: 'prof-behavior',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0212',
@@ -2857,7 +2861,7 @@ const items = [
    concept: 'res-ipsa-loquitur',
    sec: 'prof-risk',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0213',
@@ -2884,7 +2888,7 @@ const items = [
    concept: 'statute-of-limitations-discovery',
    sec: 'prof-risk',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0214',
@@ -2925,7 +2929,7 @@ const items = [
    concept: 'npdb-queries',
    sec: 'prof-risk',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0215',
@@ -2955,7 +2959,7 @@ const items = [
    concept: 'dea-prescription-rules',
    sec: 'prof-risk',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0216',
@@ -3023,7 +3027,7 @@ const items = [
    concept: 'fee-splitting-advertising',
    sec: 'prof-practice',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
 ];
 

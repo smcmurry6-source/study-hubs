@@ -2,6 +2,10 @@
 // 2026-12-15), drafted by helper agents from the fact records and checked by fresh checker agents
 // (docs/boards/verify/pros-r1 on). Every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-15';
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/pros-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pros-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pros-second-r3)', round: 3 };
 const CHECKED_ON = "2026-12-15";
 const R1x1 = {"on":"2026-12-15","by":"claude checker x1, stage 4 (verify/pros-r1; not high-risk)","round":1};
 const R1x2 = {"on":"2026-12-15","by":"claude checker x2, stage 4 (verify/pros-r1)","round":1};
@@ -1721,7 +1725,7 @@ const items = [
    concept: 'anterior-tooth-position',
    sec: 'pros-complete',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0190',
@@ -1750,7 +1754,7 @@ const items = [
    concept: 'altered-cast',
    sec: 'pros-rpd',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-pros-0191',
@@ -1815,7 +1819,7 @@ const items = [
    concept: 'implant-site-imaging',
    sec: 'pros-implants',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0193',
@@ -1840,7 +1844,7 @@ const items = [
    concept: 'implant-failure-risk-factors',
    sec: 'pros-implants',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0194',
@@ -1867,7 +1871,7 @@ const items = [
    concept: 'crown-marginal-fit',
    sec: 'pros-lab',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0195',
@@ -1908,7 +1912,7 @@ const items = [
    concept: 'gingival-displacement',
    sec: 'pros-fixed-clinical',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0196',
@@ -1945,7 +1949,7 @@ const items = [
    concept: 'shade-selection',
    sec: 'pros-lab',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0197',
@@ -2011,7 +2015,7 @@ const items = [
    concept: 'combination-syndrome',
    sec: 'pros-rpd',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0199',
@@ -2062,7 +2066,7 @@ const items = [
    concept: 'denture-care',
    sec: 'pros-complete',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0200',
@@ -2100,7 +2104,7 @@ const items = [
    concept: 'pdi-partial-edentulism',
    sec: 'pros-planning',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0201',
@@ -2151,7 +2155,7 @@ const items = [
    concept: 'pdi-complete-edentulism',
    sec: 'pros-planning',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0202',
@@ -2201,7 +2205,7 @@ const items = [
    concept: 'abutment-crown-root-ratio',
    sec: 'pros-planning',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0203',
@@ -2241,7 +2245,7 @@ const items = [
    concept: 'antes-law',
    sec: 'pros-planning',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0204',
@@ -2268,7 +2272,7 @@ const items = [
    concept: 'pier-abutment-nonrigid-connector',
    sec: 'pros-planning',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0205',
@@ -2299,7 +2303,7 @@ const items = [
    concept: 'casting-alloy-classification',
    sec: 'pros-lab',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0206',
@@ -2335,7 +2339,7 @@ const items = [
    concept: 'metal-ceramic-bond',
    sec: 'pros-lab',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0207',
@@ -2361,7 +2365,7 @@ const items = [
    concept: 'fpd-connector-design',
    sec: 'pros-lab',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-pros-0208',
@@ -2410,7 +2414,7 @@ const items = [
    concept: 'selective-grinding-bull',
    sec: 'pros-occlusion',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0209',
@@ -2439,7 +2443,7 @@ const items = [
    concept: 'retention-stability-support',
    sec: 'pros-complete',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0210',
@@ -2529,7 +2533,7 @@ const items = [
    concept: 'finish-line-design',
    sec: 'pros-fixed-prep',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0212',
@@ -2568,7 +2572,7 @@ const items = [
    concept: 'provisional-materials',
    sec: 'pros-fixed-clinical',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0213',
@@ -2617,7 +2621,7 @@ const items = [
    concept: 'pontic-design',
    sec: 'pros-fixed-clinical',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0214',
@@ -2662,7 +2666,7 @@ const items = [
    concept: 'resin-bonded-cantilever',
    sec: 'pros-fixed-clinical',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0215',
@@ -2699,7 +2703,7 @@ const items = [
    concept: 'surveying-and-guide-planes',
    sec: 'pros-rpd',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0216',
@@ -2735,7 +2739,7 @@ const items = [
    concept: 'osseointegration-success-criteria',
    sec: 'pros-implants',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0217',
@@ -2785,7 +2789,7 @@ const items = [
    concept: 'implant-placement-timing',
    sec: 'pros-implants',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0218',
@@ -2825,7 +2829,7 @@ const items = [
    concept: 'sinus-augmentation',
    sec: 'pros-implants',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
 ];
 

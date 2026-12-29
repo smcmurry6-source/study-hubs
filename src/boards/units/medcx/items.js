@@ -1,4 +1,8 @@
 const ADDED = '2026-10-13';
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/medcx-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/medcx-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/medcx-second-r3)', round: 3 };
 const BASE = {
   lec: 'medcx', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -2370,7 +2374,7 @@ const items = [
    concept: 'asa-status-and-functional-limitation',
    sec: 'medcx-history-asa',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-medcx-0192',
@@ -2421,7 +2425,7 @@ const items = [
    concept: 'diabetes-diagnostic-cutoffs',
    sec: 'medcx-diabetes',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-medcx-0193',
@@ -2472,7 +2476,7 @@ const items = [
    concept: 'severe-hypoglycemia-glucagon',
    sec: 'medcx-diabetes',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-medcx-0194',
@@ -2510,7 +2514,7 @@ const items = [
    concept: 'hypoglycemia-emergency-escalation',
    sec: 'medcx-emergencies',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-medcx-0195',
@@ -2560,7 +2564,7 @@ const items = [
    concept: 'blood-pressure-categories',
    sec: 'medcx-vitals-bp',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-medcx-0196',
@@ -2612,7 +2616,7 @@ const items = [
    concept: 'ie-prophylaxis-procedure-indication',
    sec: 'medcx-cardio-ie',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-medcx-0197',
@@ -2664,7 +2668,7 @@ const items = [
    concept: 'ckd-medication-and-analgesic-choice',
    sec: 'medcx-kidney-liver-endocrine',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-medcx-0198',
@@ -2706,7 +2710,7 @@ const items = [
    concept: 'sickle-cell-dental-planning',
    sec: 'medcx-sickle-transplant',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-medcx-0199',
@@ -2744,7 +2748,7 @@ const items = [
    concept: 'stroke-recognition',
    sec: 'medcx-emergencies',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-medcx-0200',
@@ -2784,7 +2788,7 @@ const items = [
    concept: 'cardiac-device-interference',
    sec: 'medcx-cardio-ie',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-medcx-0201',
@@ -2839,7 +2843,7 @@ const items = [
    concept: 'von-willebrand-minor-procedure-plan',
    sec: 'medcx-bleeding',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-medcx-0202',
@@ -2880,7 +2884,7 @@ const items = [
    concept: 'diabetes-periodontal-relationship',
    sec: 'medcx-diabetes',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-medcx-0203',
@@ -2908,7 +2912,7 @@ const items = [
    concept: 'copd-oxygen-titration',
    sec: 'medcx-asthma-copd',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-medcx-0204',
@@ -2946,7 +2950,7 @@ const items = [
    concept: 'mronj-definition-and-staging',
    sec: 'medcx-cancer-mronj',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-medcx-0205',
@@ -2997,7 +3001,7 @@ const items = [
    concept: 'cancer-oral-care-and-mucositis',
    sec: 'medcx-cancer-mronj',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-medcx-0206',
@@ -3035,7 +3039,7 @@ const items = [
    concept: 'transplant-drug-interactions',
    sec: 'medcx-sickle-transplant',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-medcx-0207',
@@ -3075,7 +3079,7 @@ const items = [
    concept: 'angina-nitroglycerin-and-ems',
    sec: 'medcx-emergencies',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-medcx-0208',
@@ -3133,7 +3137,7 @@ const items = [
    concept: 'mronj-definition',
    sec: 'medcx-cancer-mronj',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-medcx-0209',
@@ -3190,7 +3194,7 @@ const items = [
    concept: 'bp-emergency-care-threshold',
    sec: 'medcx-vitals-bp',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-medcx-0210',
@@ -3235,7 +3239,7 @@ const items = [
    concept: 'doac-dental-mgmt',
    sec: 'medcx-bleeding',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-medcx-0211',
@@ -3245,7 +3249,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-27',
-   checked: null,
+   checked: SECOND2,
    pbox: {
      patient: 'Female, 68 years old',
      cc: '"My lower right molar cracked." (2 days)',
@@ -3289,7 +3293,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-27',
-   checked: null,
+   checked: SECOND1,
    pbox: {
      patient: 'Female, 52 years old',
      cc: '"Here to cement my crown." (2 weeks)',
@@ -3347,7 +3351,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-27',
-   checked: null,
+   checked: SECOND3,
    pbox: {
      patient: 'Male, 57 years old',
      cc: '"My gums bleed when brushing." (6 months)',
@@ -3425,7 +3429,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-27',
-   checked: null,
+   checked: SECOND2,
    pbox: {
      patient: 'Female, 12 years old',
      cc: '"Here for her routine cleaning." (6 months)',
@@ -3474,7 +3478,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-27',
-   checked: null,
+   checked: SECOND2,
    pbox: {
      patient: 'Female, 33 years old',
      cc: '"My upper left tooth broke and hurts." (4 days)',
@@ -3518,7 +3522,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-27',
-   checked: null,
+   checked: SECOND2,
    pbox: {"patient":"Male, 69 years old","cc":"\"My lower right tooth cracked.\" (3 weeks)","hx":["Atrial fibrillation; warfarin 4 mg daily (INR 2.4 yesterday)","Hypertension; lisinopril 10 mg daily","No drug allergies; never smoked"],"findings":["BP 130/80, pulse 74; no abscess","Tooth 31: gross caries, nonrestorable","Uncomplicated extraction anticipated"]},
    stem: 'If his physician prescribes tranexamic acid rinse, which plan follows SDCEP and ADA guidance?',
    choices: ["Extract today on warfarin; add the rinse to pressure, packing, and suturing","Extract today on warfarin; use the rinse in place of sutures and packing","Hold warfarin for two days, then extract using the rinse and sutures","Delay until the INR is below 2.0, then extract using the rinse and sutures"],
@@ -3554,7 +3558,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-27',
-   checked: null,
+   checked: SECOND1,
    pbox: {
      patient: 'Male, 34 years old',
      cc: '"He fell off his chair and started jerking." (1 minute)',
@@ -3608,7 +3612,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-27',
-   checked: null,
+   checked: SECOND2,
    pbox: {
      patient: 'Male, 61 years old',
      cc: '"I want to be asleep for these teeth." (3 weeks)',
@@ -3651,7 +3655,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-27',
-   checked: null,
+   checked: SECOND2,
    pbox: {
      patient: 'Male, 54 years old',
      cc: '"My back tooth hurts when I bite." (1 week)',
@@ -3739,7 +3743,7 @@ const items = [
    concept: 'hemodialysis-invasive-care-timing',
    sec: 'medcx-kidney-liver-endocrine',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-medcx-0222',
@@ -3769,7 +3773,7 @@ const items = [
    concept: 'hemophilia-b-hemostatic-adjuncts',
    sec: 'medcx-bleeding',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-medcx-0223',
@@ -3812,7 +3816,7 @@ const items = [
    concept: 'hemophilia-analgesic-selection',
    sec: 'medcx-bleeding',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-medcx-0224',
@@ -3855,7 +3859,7 @@ const items = [
    concept: 'asthma-nsaid-cross-reactivity',
    sec: 'medcx-asthma-copd',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-medcx-0225',
@@ -3897,7 +3901,7 @@ const items = [
    concept: 'inhaled-steroid-oral-candidiasis',
    sec: 'medcx-asthma-copd',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-medcx-0226',
@@ -3940,7 +3944,7 @@ const items = [
    concept: 'asthma-emergency-transfer',
    sec: 'medcx-emergencies',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-medcx-0227',
@@ -3994,7 +3998,7 @@ const items = [
    concept: 'history-conditions-and-current-function',
    sec: 'medcx-history-asa',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-medcx-0228',
@@ -4046,7 +4050,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-27',
-   checked: null,
+   checked: SECOND3,
    id: 'b-medcx-0229',
    pbox: {
      patient: 'Female, 66 years old',

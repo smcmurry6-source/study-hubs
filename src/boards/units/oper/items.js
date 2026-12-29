@@ -5,6 +5,10 @@
 // (0102, 0127, 0157, 0164, 0182: verify/oper-r3 and oper-r4).
 // Five new items (0185–0189) complete the blueprint. See verify/oper-r5 onward.
 const ADDED = '2026-12-12';
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/oper-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/oper-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/oper-second-r3)', round: 3 };
 const CHECKED_ON = "2026-12-13";
 const R1x1 = {"on":"2026-12-13","by":"claude checker x1, stage 4 (verify/oper-r1; not high-risk)","round":1};
 const R1x2 = {"on":"2026-12-13","by":"claude checker x2, stage 4 (verify/oper-r1)","round":1};
@@ -1753,7 +1757,7 @@ const items = [
    concept: 'root-caries-susceptibility',
    sec: 'oper-caries',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oper-0191',
@@ -1805,7 +1809,7 @@ const items = [
    concept: 'bonding-after-bleaching',
    sec: 'oper-esthetics',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oper-0192',
@@ -1832,7 +1836,7 @@ const items = [
    concept: 'residual-dentin-thickness',
    sec: 'oper-prep',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-oper-0193',
@@ -1930,7 +1934,7 @@ const items = [
    concept: 'direct-pulp-cap-mechanical',
    sec: 'oper-prep',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oper-0195',
@@ -1960,7 +1964,7 @@ const items = [
    concept: 'sclerotic-dentin-bonding',
    sec: 'oper-composite',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oper-0196',
@@ -2024,7 +2028,7 @@ const items = [
    concept: 'monolithic-zirconia',
    sec: 'oper-indirect',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-oper-0198',
@@ -2075,7 +2079,7 @@ const items = [
    concept: 'caries-ecology',
    sec: 'oper-caries',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oper-0199',
@@ -2124,7 +2128,7 @@ const items = [
    concept: 'sugar-frequency-stephan',
    sec: 'oper-caries',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oper-0200',
@@ -2165,7 +2169,7 @@ const items = [
    concept: 'saliva-functions',
    sec: 'oper-caries',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oper-0201',
@@ -2203,7 +2207,7 @@ const items = [
    concept: 'explorer-use',
    sec: 'oper-detection',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-oper-0202',
@@ -2240,7 +2244,7 @@ const items = [
    concept: 'radiograph-accuracy-early-caries',
    sec: 'oper-detection',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oper-0203',
@@ -2292,7 +2296,7 @@ const items = [
    concept: 'latex-allergy-isolation',
    sec: 'oper-isolation',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oper-0204',
@@ -2320,7 +2324,7 @@ const items = [
    concept: 'cpp-acp-not-first-line',
    sec: 'oper-prevention',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-oper-0205',
@@ -2362,7 +2366,7 @@ const items = [
    concept: 'professional-fluoride-products',
    sec: 'oper-prevention',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oper-0206',
@@ -2440,7 +2444,7 @@ const items = [
    concept: 'black-classification',
    sec: 'oper-prep',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oper-0208',
@@ -2491,7 +2495,7 @@ const items = [
    concept: 'minimal-intervention-prep',
    sec: 'oper-prep',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oper-0209',
@@ -2516,7 +2520,7 @@ const items = [
    concept: 'liners-deep-caries',
    sec: 'oper-prep',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oper-0210',
@@ -2543,7 +2547,7 @@ const items = [
    concept: 'gamma2-high-copper',
    sec: 'oper-amalgam',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oper-0211',
@@ -2582,7 +2586,7 @@ const items = [
    concept: 'mercury-hygiene',
    sec: 'oper-amalgam',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oper-0212',
@@ -2622,7 +2626,7 @@ const items = [
    concept: 'amalgam-regulation-status',
    sec: 'oper-amalgam',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oper-0213',
@@ -2651,7 +2655,7 @@ const items = [
    concept: 'brittle-tensile',
    sec: 'oper-materials',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oper-0214',
@@ -2676,7 +2680,7 @@ const items = [
    concept: 'galvanic-and-thermal',
    sec: 'oper-materials',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-oper-0215',
@@ -2716,7 +2720,7 @@ const items = [
    concept: 'resin-and-nickel-allergy',
    sec: 'oper-materials',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oper-0216',
@@ -2767,7 +2771,7 @@ const items = [
    concept: 'filler-classification',
    sec: 'oper-composite',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oper-0217',
@@ -2804,7 +2808,7 @@ const items = [
    concept: 'radiant-exposure',
    sec: 'oper-composite',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oper-0218',
@@ -2832,7 +2836,7 @@ const items = [
    concept: 'bpa-resins',
    sec: 'oper-composite',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oper-0219',
@@ -2861,7 +2865,7 @@ const items = [
    concept: 'gic-setting-and-bond',
    sec: 'oper-glass-ionomer',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oper-0220',
@@ -2910,7 +2914,7 @@ const items = [
    concept: 'gic-fluoride-release',
    sec: 'oper-glass-ionomer',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oper-0221',
@@ -2961,7 +2965,7 @@ const items = [
    concept: 'gic-moisture-sensitivity',
    sec: 'oper-glass-ionomer',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oper-0222',
@@ -2997,7 +3001,7 @@ const items = [
    concept: 'art-and-itr',
    sec: 'oper-glass-ionomer',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oper-0223',
@@ -3049,7 +3053,7 @@ const items = [
    concept: 'gic-weakness',
    sec: 'oper-glass-ionomer',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oper-0224',
@@ -3104,7 +3108,7 @@ const items = [
    concept: 'ceramic-strength-ranking',
    sec: 'oper-indirect',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-oper-0225',
@@ -3148,7 +3152,7 @@ const items = [
    concept: 'luting-cement-bond',
    sec: 'oper-indirect',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oper-0226',
@@ -3188,7 +3192,7 @@ const items = [
    concept: 'bleaching-mechanism-stains',
    sec: 'oper-esthetics',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-oper-0227',
@@ -3239,7 +3243,7 @@ const items = [
    concept: 'nonvital-walking-bleach',
    sec: 'oper-esthetics',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
 ];
 

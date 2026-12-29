@@ -1,5 +1,9 @@
 // General and systemic pathology (U4).
 const BASE = { lec: 'gpath', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-19' };
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/gpath-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/gpath-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/gpath-second-r3)', round: 3 };
 const R1 = { on: '2026-12-19', by: 'verify', round: 1 };
 const R2 = { on: '2026-12-19', by: 'verify', round: 2 };
 const R3 = { on: '2026-12-19', by: 'verify', round: 3 };
@@ -736,7 +740,7 @@ const items = [
     diff: 2,
     concept: "death-response",
     sec: "gpath-injury",
-    checked: null },
+    checked: SECOND1 },
 
   { ...BASE,
     added: "2026-12-24",
@@ -756,7 +760,7 @@ const items = [
     diff: 2,
     concept: "nk-effector",
     sec: "gpath-injury",
-    checked: null },
+    checked: SECOND1 },
 
   { ...BASE,
     added: "2026-12-24",
@@ -776,7 +780,7 @@ const items = [
     diff: 2,
     concept: "oxidative-injury",
     sec: "gpath-injury",
-    checked: null },
+    checked: SECOND2 },
 
   { ...BASE,
     added: "2026-12-24",
@@ -796,7 +800,7 @@ const items = [
     diff: 2,
     concept: "resolution-signals",
     sec: "gpath-inflammation",
-    checked: null },
+    checked: SECOND1 },
 
   { ...BASE,
     added: "2026-12-24",
@@ -816,7 +820,7 @@ const items = [
     diff: 2,
     concept: "persistent-trigger",
     sec: "gpath-inflammation",
-    checked: null },
+    checked: SECOND3 },
 
   { ...BASE,
     added: "2026-12-24",
@@ -836,7 +840,7 @@ const items = [
     diff: 2,
     concept: "granuloma-repair",
     sec: "gpath-inflammation",
-    checked: null },
+    checked: SECOND2 },
 
   { ...BASE,
     added: "2026-12-24",
@@ -856,7 +860,7 @@ const items = [
     diff: 1,
     concept: "repair-matrix",
     sec: "gpath-repair",
-    checked: null },
+    checked: SECOND1 },
 
   { ...BASE,
     added: "2026-12-24",
@@ -876,7 +880,7 @@ const items = [
     diff: 2,
     concept: "clot-stability",
     sec: "gpath-hemostasis",
-    checked: null },
+    checked: SECOND3 },
 
   { ...BASE,
     added: "2026-12-24",
@@ -897,7 +901,7 @@ const items = [
     diff: 2,
     concept: "factor-deficit",
     sec: "gpath-hemostasis",
-    checked: null },
+    checked: SECOND1 },
 
   { ...BASE,
     added: "2026-12-24",
@@ -917,7 +921,7 @@ const items = [
     diff: 2,
     concept: "edema-forces",
     sec: "gpath-flow",
-    checked: null },
+    checked: SECOND2 },
 
   { ...BASE,
     added: "2026-12-24",
@@ -937,7 +941,7 @@ const items = [
     diff: 2,
     concept: "shock-mechanism",
     sec: "gpath-flow",
-    checked: null },
+    checked: SECOND3 },
 
   { ...BASE,
     added: "2026-12-24",
@@ -957,7 +961,7 @@ const items = [
     diff: 2,
     concept: "distributive-shock",
     sec: "gpath-flow",
-    checked: null },
+    checked: SECOND2 },
 
   { ...BASE,
     added: "2026-12-24",
@@ -977,7 +981,7 @@ const items = [
     diff: 3,
     concept: "anemia-pattern",
     sec: "gpath-systemic",
-    checked: null },
+    checked: SECOND3 },
 
   { ...BASE,
     added: "2026-12-24",
@@ -998,7 +1002,7 @@ const items = [
     diff: 2,
     concept: "collagen-deficiency",
     sec: "gpath-systemic",
-    checked: null },
+    checked: SECOND3 },
 
 ];
 

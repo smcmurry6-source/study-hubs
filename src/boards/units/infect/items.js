@@ -4,6 +4,10 @@
 // standards, EPA's dental effluent rule, CDC's HBV and HCV guidance for health care personnel and ACIP (named in the stem
 // where the record says so); every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-11';
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/infect-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/infect-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/infect-second-r3)', round: 3 };
 const CHECKED_ON = '2026-12-11';
 const R1x1 = { on: CHECKED_ON, by: 'claude checker x1, stage 4 (verify/infect-r1; not high-risk)', round: 1 };
 const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/infect-r1)', round: 1 };
@@ -736,7 +740,7 @@ const items = [
    sec: 'infect-exposure',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-infect-0138',
@@ -788,7 +792,7 @@ const items = [
    sec: 'infect-exposure',
    phase: 'fu',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-infect-0139',
@@ -840,7 +844,7 @@ const items = [
    sec: 'infect-monitoring',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-infect-0140',
@@ -868,7 +872,7 @@ const items = [
    sec: 'infect-monitoring',
    phase: 'fu',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-infect-0141',
@@ -907,7 +911,7 @@ const items = [
    sec: 'infect-monitoring',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-infect-0142',
@@ -951,7 +955,7 @@ const items = [
    sec: 'infect-waterlines',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-infect-0143',
@@ -1002,7 +1006,7 @@ const items = [
    sec: 'infect-waterlines',
    phase: 'fu',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-infect-0144',
@@ -1045,7 +1049,7 @@ const items = [
    sec: 'infect-chain',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-infect-0145',
@@ -1073,7 +1077,7 @@ const items = [
    sec: 'infect-chain',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-infect-0146',
@@ -1111,7 +1115,7 @@ const items = [
    sec: 'infect-hands-ppe',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-infect-0147',
@@ -1139,7 +1143,7 @@ const items = [
    sec: 'infect-hands-ppe',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-infect-0148',
@@ -1177,7 +1181,7 @@ const items = [
    sec: 'infect-hands-ppe',
    phase: 'prof',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-infect-0149',
@@ -1207,7 +1211,7 @@ const items = [
    sec: 'infect-surfaces',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-infect-0150',
@@ -1245,7 +1249,7 @@ const items = [
    sec: 'infect-surfaces',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-infect-0151',
@@ -1273,7 +1277,7 @@ const items = [
    sec: 'infect-waterlines',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-infect-0152',
@@ -1326,7 +1330,7 @@ const items = [
    sec: 'infect-exposure',
    phase: 'prof',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-infect-0153',
@@ -1375,7 +1379,7 @@ const items = [
    sec: 'infect-vaccination',
    phase: 'prof',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-infect-0154',
@@ -1412,7 +1416,7 @@ const items = [
    sec: 'infect-osha',
    phase: 'prof',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-infect-0155',
@@ -1439,7 +1443,7 @@ const items = [
    sec: 'infect-waste',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-infect-0156',
@@ -1478,7 +1482,7 @@ const items = [
    sec: 'infect-waste',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
 ];
 

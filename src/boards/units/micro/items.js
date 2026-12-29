@@ -1,5 +1,9 @@
 // Microbiology and immunology (U3).
 const BASE = { lec: 'micro', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-18' };
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/micro-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/micro-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/micro-second-r3)', round: 3 };
 const R1 = { on: '2026-12-18', by: 'verify', round: 1 };
 const R2 = { on: '2026-12-18', by: 'verify', round: 2 };
 const R3 = { on: '2026-12-18', by: 'verify', round: 3 };
@@ -1251,7 +1255,7 @@ const items = [
    sec: 'micro-biofilm',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-micro-0166',
@@ -1276,7 +1280,7 @@ const items = [
    sec: 'micro-biofilm',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-micro-0167',
@@ -1316,7 +1320,7 @@ const items = [
    sec: 'micro-pathogens',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0168',
@@ -1360,7 +1364,7 @@ const items = [
    sec: 'micro-bacteria',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0169',
@@ -1392,7 +1396,7 @@ const items = [
    sec: 'micro-bacteria',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0170',
@@ -1444,7 +1448,7 @@ const items = [
    sec: 'micro-bacteria',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0171',
@@ -1474,7 +1478,7 @@ const items = [
    sec: 'micro-bacteria',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0172',
@@ -1526,7 +1530,7 @@ const items = [
    sec: 'micro-viruses',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0173',
@@ -1563,7 +1567,7 @@ const items = [
    sec: 'micro-viruses',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0174',
@@ -1600,7 +1604,7 @@ const items = [
    sec: 'micro-viruses',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0175',
@@ -1628,7 +1632,7 @@ const items = [
    sec: 'micro-viruses',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0176',
@@ -1666,7 +1670,7 @@ const items = [
    sec: 'micro-viruses',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0177',
@@ -1717,7 +1721,7 @@ const items = [
    sec: 'micro-viruses',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0178',
@@ -1747,7 +1751,7 @@ const items = [
    sec: 'micro-fungi',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-micro-0179',
@@ -1789,7 +1793,7 @@ const items = [
    sec: 'micro-innate',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0180',
@@ -1828,7 +1832,7 @@ const items = [
    sec: 'micro-innate',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0181',
@@ -1867,7 +1871,7 @@ const items = [
    sec: 'micro-adaptive',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0182',
@@ -1919,7 +1923,7 @@ const items = [
    sec: 'micro-adaptive',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0183',
@@ -1955,7 +1959,7 @@ const items = [
    sec: 'micro-hypersensitivity',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0184',
@@ -2006,7 +2010,7 @@ const items = [
    sec: 'micro-hypersensitivity',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0185',
@@ -2032,7 +2036,7 @@ const items = [
    sec: 'micro-deficiency',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-micro-0186',
@@ -2063,7 +2067,7 @@ const items = [
    sec: 'micro-sterility',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0187',
@@ -2118,7 +2122,7 @@ const items = [
    sec: 'micro-sterility',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
 ];
 

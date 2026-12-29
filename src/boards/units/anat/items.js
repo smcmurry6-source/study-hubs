@@ -2,6 +2,10 @@
 // 2026-12-17), drafted by helper agents from the fact records and checked by fresh checker agents
 // (docs/boards/verify/anat-r1 on). Every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-16';
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/anat-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/anat-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/anat-second-r3)', round: 3 };
 const R1x1 = {"on":"2026-12-17","by":"checker x1, stage 4 (verify/anat-r1; not high-risk)","round":1};
 const R1x2 = {"on":"2026-12-17","by":"checker x2, stage 4 (verify/anat-r1)","round":1};
 const R2 = {"on":"2026-12-17","by":"checker x2, stage 4b (verify/anat-r2)","round":2};
@@ -1298,7 +1302,7 @@ const items = [
    concept: 'chorda-tympani-hitchhike',
    sec: 'anat-cn-v-vii',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anat-0163',
@@ -1350,7 +1354,7 @@ const items = [
    concept: 'masticator-space-contents',
    sec: 'anat-mastication-tmj',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0164',
@@ -1392,7 +1396,7 @@ const items = [
    concept: 'parapharyngeal-danger-spread',
    sec: 'anat-fascial-spaces',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0165',
@@ -1434,7 +1438,7 @@ const items = [
    concept: 'dentin-tubule-permeability',
    sec: 'anat-tooth-dev-hist',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0166',
@@ -1485,7 +1489,7 @@ const items = [
    concept: 'tmj-sensory-innervation',
    sec: 'anat-mastication-tmj',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anat-0167',
@@ -1537,7 +1541,7 @@ const items = [
    concept: 'trigeminal-proprioception-nuclei',
    sec: 'anat-cn-v-vii',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anat-0168',
@@ -1579,7 +1583,7 @@ const items = [
    concept: 'primary-molar-furcation-pulp',
    sec: 'anat-eruption-morph',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0169',
@@ -1609,7 +1613,7 @@ const items = [
    concept: 'hers-root-open-apex',
    sec: 'anat-tooth-dev-hist',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0170',
@@ -1662,7 +1666,7 @@ const items = [
    concept: 'trigeminal-divisions-foramina',
    sec: 'anat-cn-v-vii',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anat-0171',
@@ -1701,7 +1705,7 @@ const items = [
    concept: 'v3-motor-and-branching',
    sec: 'anat-cn-v-vii',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0172',
@@ -1743,7 +1747,7 @@ const items = [
    concept: 'maxillary-ian-block-anatomy',
    sec: 'anat-cn-v-vii',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0173',
@@ -1790,7 +1794,7 @@ const items = [
    concept: 'umn-vs-lmn-facial-palsy',
    sec: 'anat-cn-v-vii',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0174',
@@ -1829,7 +1833,7 @@ const items = [
    concept: 'trigeminal-anastomoses-tn-reflex',
    sec: 'anat-cn-v-vii',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-anat-0175',
@@ -1864,7 +1868,7 @@ const items = [
    concept: 'vagus-motor-and-gag',
    sec: 'anat-cn-ix-xii-taste',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0176',
@@ -1917,7 +1921,7 @@ const items = [
    concept: 'hypoglossal-lmn-lesion',
    sec: 'anat-cn-ix-xii-taste',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anat-0177',
@@ -1961,7 +1965,7 @@ const items = [
    concept: 'jugular-foramen-syndromes',
    sec: 'anat-cn-ix-xii-taste',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0178',
@@ -2012,7 +2016,7 @@ const items = [
    concept: 'mastication-muscle-actions',
    sec: 'anat-mastication-tmj',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anat-0179',
@@ -2052,7 +2056,7 @@ const items = [
    concept: 'tmj-compartments-and-ligaments',
    sec: 'anat-mastication-tmj',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0180',
@@ -2099,7 +2103,7 @@ const items = [
    concept: 'maxillary-artery-course-ppf',
    sec: 'anat-vessels-lymph',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-anat-0181',
@@ -2137,7 +2141,7 @@ const items = [
    concept: 'cavernous-sinus-venous-spread',
    sec: 'anat-vessels-lymph',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0182',
@@ -2167,7 +2171,7 @@ const items = [
    concept: 'tongue-lymphatic-drainage',
    sec: 'anat-vessels-lymph',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0183',
@@ -2196,7 +2200,7 @@ const items = [
    concept: 'ludwig-angina-bilateral-spaces',
    sec: 'anat-fascial-spaces',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0184',
@@ -2227,7 +2231,7 @@ const items = [
    concept: 'parapharyngeal-fascia-compartments',
    sec: 'anat-fascial-spaces',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0185',
@@ -2259,7 +2263,7 @@ const items = [
    concept: 'parotid-anatomy-and-otic-frey',
    sec: 'anat-salivary',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0186',
@@ -2301,7 +2305,7 @@ const items = [
    concept: 'salivary-glands-autonomic-histology',
    sec: 'anat-salivary',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0187',
@@ -2342,7 +2346,7 @@ const items = [
    concept: 'neural-crest-vs-non-crest-origins',
    sec: 'anat-embryo-clefts',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0188',
@@ -2395,7 +2399,7 @@ const items = [
    concept: 'pharyngeal-arches-derivatives',
    sec: 'anat-embryo-clefts',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anat-0189',
@@ -2429,7 +2433,7 @@ const items = [
    concept: 'pharyngeal-pouches-and-syndromes',
    sec: 'anat-embryo-clefts',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0190',
@@ -2480,7 +2484,7 @@ const items = [
    concept: 'congenital-neck-cysts',
    sec: 'anat-embryo-clefts',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anat-0191',
@@ -2532,7 +2536,7 @@ const items = [
    concept: 'odontogenesis-stages-and-primordia',
    sec: 'anat-tooth-dev-hist',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anat-0192',
@@ -2584,7 +2588,7 @@ const items = [
    concept: 'reciprocal-induction-and-hers-erm',
    sec: 'anat-tooth-dev-hist',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anat-0193',
@@ -2633,7 +2637,7 @@ const items = [
    concept: 'enamel-amelogenesis-structure',
    sec: 'anat-tooth-dev-hist',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anat-0194',
@@ -2684,7 +2688,7 @@ const items = [
    concept: 'dentin-types-and-hybrid-layer',
    sec: 'anat-tooth-dev-hist',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anat-0195',
@@ -2714,7 +2718,7 @@ const items = [
    concept: 'junctional-epithelium-attachment',
    sec: 'anat-perio-mucosa',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0196',
@@ -2747,7 +2751,7 @@ const items = [
    concept: 'cementum-and-alveolar-bone',
    sec: 'anat-perio-mucosa',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0197',
@@ -2776,7 +2780,7 @@ const items = [
    concept: 'oral-mucosa-types-and-permeability',
    sec: 'anat-perio-mucosa',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-anat-0198',
@@ -2804,7 +2808,7 @@ const items = [
    concept: 'eruption-follicle-and-sequence',
    sec: 'anat-eruption-morph',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0199',
@@ -2854,7 +2858,7 @@ const items = [
    concept: 'eruption-anomalies-natal-ectopic',
    sec: 'anat-eruption-morph',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anat-0200',
@@ -2882,7 +2886,7 @@ const items = [
    concept: 'premolar-canal-morphology',
    sec: 'anat-eruption-morph',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anat-0201',
@@ -2910,7 +2914,7 @@ const items = [
    concept: 'developmental-tooth-anomalies',
    sec: 'anat-eruption-morph',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
 ];
 

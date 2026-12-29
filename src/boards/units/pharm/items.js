@@ -5,6 +5,10 @@
 'use strict';
 
 const OV = { inbde: 'DoD2018/CG2026' }, ADDED = '2026-12-05';
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/pharm-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pharm-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pharm-second-r3)', round: 3 };
 const base = { lec: 'pharm', type: 'mcq', ov: OV, fk: 'FK8', added: ADDED, checked: null };
 const HY = {
   cyp3a: 'CYP3A inhibitors can raise the levels of several medicines used in dentistry and medical care.',
@@ -1694,7 +1698,7 @@ const items = [
    sec: 'pharm-drugs-change-care',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pharm-0182',
@@ -1727,7 +1731,7 @@ const items = [
    sec: 'pharm-prophylaxis',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pharm-0183',
@@ -1760,7 +1764,7 @@ const items = [
    sec: 'pharm-drugs-change-care',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pharm-0184',
@@ -1815,7 +1819,7 @@ const items = [
    sec: 'pharm-drugs-change-care',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pharm-0185',
@@ -1873,7 +1877,7 @@ const items = [
    sec: 'pharm-oral-effects',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pharm-0186',
@@ -1918,7 +1922,7 @@ const items = [
    sec: 'pharm-substance-tobacco',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pharm-0187',
@@ -1946,7 +1950,7 @@ const items = [
    sec: 'pharm-pregnancy',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
 ];
 

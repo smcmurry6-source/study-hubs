@@ -1,5 +1,9 @@
 // Oral radiology and imaging (U6).
 const BASE = { lec: 'rad', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-20' };
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/rad-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/rad-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/rad-second-r3)', round: 3 };
 const R1 = { on: '2026-12-20', by: 'verify', round: 1 };
 const R2 = { on: '2026-12-20', by: 'verify', round: 2 };
 const R3 = { on: '2026-12-20', by: 'verify', round: 3 };
@@ -1249,7 +1253,7 @@ const items = [
    sec: 'rad-reading',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0169',
@@ -1279,7 +1283,7 @@ const items = [
    sec: 'rad-cbct',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0170',
@@ -1334,7 +1338,7 @@ const items = [
    sec: 'rad-safety',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-rad-0171',
@@ -1389,7 +1393,7 @@ const items = [
    sec: 'rad-pano',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-rad-0172',
@@ -1470,7 +1474,7 @@ const items = [
    sec: 'rad-intraoral',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-rad-0174',
@@ -1523,7 +1527,7 @@ const items = [
    sec: 'rad-landmarks',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-rad-0175',
@@ -1566,7 +1570,7 @@ const items = [
    sec: 'rad-reading',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0176',
@@ -1609,7 +1613,7 @@ const items = [
    sec: 'rad-cbct',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0177',
@@ -1650,7 +1654,7 @@ const items = [
    sec: 'rad-physics',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-rad-0178',
@@ -1689,7 +1693,7 @@ const items = [
    sec: 'rad-physics',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0179',
@@ -1718,7 +1722,7 @@ const items = [
    sec: 'rad-physics',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-rad-0180',
@@ -1757,7 +1761,7 @@ const items = [
    sec: 'rad-receptors',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-rad-0181',
@@ -1798,7 +1802,7 @@ const items = [
    sec: 'rad-receptors',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-rad-0182',
@@ -1833,7 +1837,7 @@ const items = [
    sec: 'rad-intraoral',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0183',
@@ -1859,7 +1863,7 @@ const items = [
    sec: 'rad-pano',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0184',
@@ -1911,7 +1915,7 @@ const items = [
    sec: 'rad-pano',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-rad-0185',
@@ -1950,7 +1954,7 @@ const items = [
    sec: 'rad-pano',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-rad-0186',
@@ -1990,7 +1994,7 @@ const items = [
    sec: 'rad-landmarks',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0187',
@@ -2024,7 +2028,7 @@ const items = [
    sec: 'rad-lesions',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0188',
@@ -2082,7 +2086,7 @@ const items = [
    sec: 'rad-lesions',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-rad-0189',
@@ -2125,7 +2129,7 @@ const items = [
    sec: 'rad-safety',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
 ];
 

@@ -2,6 +2,10 @@
 // Keys follow the FDA labels on DailyMed, the ADA's 2025 sedation guideline, the AAPD's local anesthesia
 // and nitrous oxide best practices (named in the stem) and the cited reviews; every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-10';
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/anes-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/anes-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/anes-second-r3)', round: 3 };
 const CHECKED_ON = '2026-12-10';
 const R1x1 = { on: CHECKED_ON, by: 'claude checker x1, stage 4 (verify/anes-r1; not high-risk)', round: 1 };
 const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/anes-r1)', round: 1 };
@@ -699,7 +703,7 @@ const items = [
    concept: 'supplemental-anesthesia-hot-tooth',
    sec: 'anes-techniques',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0140',
@@ -740,7 +744,7 @@ const items = [
    concept: 'preemptive-nsaid-in-pulpitis',
    sec: 'anes-anxiety-pain',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-anes-0141',
@@ -769,7 +773,7 @@ const items = [
    concept: 'nitrous-contraindication-screen',
    sec: 'anes-nitrous-sedation',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anes-0142',
@@ -811,7 +815,7 @@ const items = [
    concept: 'nitrous-is-not-local-anesthesia',
    sec: 'anes-nitrous-sedation',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anes-0143',
@@ -851,7 +855,7 @@ const items = [
    concept: 'dose-planning-with-sedation',
    sec: 'anes-max-doses',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-anes-0144',
@@ -904,7 +908,7 @@ const items = [
    concept: 'post-nitrous-oxygen',
    sec: 'anes-nitrous-sedation',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0145',
@@ -946,7 +950,7 @@ const items = [
    concept: 'soft-tissue-self-injury',
    sec: 'anes-complications',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anes-0146',
@@ -988,7 +992,7 @@ const items = [
    concept: 'paresthesia-definition-and-warning',
    sec: 'anes-complications',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0147',
@@ -1026,7 +1030,7 @@ const items = [
    concept: 'allergy-versus-psychogenic-reaction',
    sec: 'anes-complications',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anes-0148',
@@ -1063,7 +1067,7 @@ const items = [
    concept: 'psa-msa-first-molar',
    sec: 'anes-techniques',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-anes-0149',
@@ -1142,7 +1146,7 @@ const items = [
    concept: 'sodium-channel-block',
    sec: 'anes-mechanism',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0151',
@@ -1195,7 +1199,7 @@ const items = [
    concept: 'infected-tissue-and-ionization',
    sec: 'anes-mechanism',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0152',
@@ -1249,7 +1253,7 @@ const items = [
    concept: 'onset-and-duration-factors',
    sec: 'anes-mechanism',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0153',
@@ -1302,7 +1306,7 @@ const items = [
    concept: 'amide-ester-classes',
    sec: 'anes-amides-esters',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0154',
@@ -1345,7 +1349,7 @@ const items = [
    concept: 'articaine-plasma-metabolism',
    sec: 'anes-amides-esters',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anes-0155',
@@ -1396,7 +1400,7 @@ const items = [
    concept: 'ester-topical-sensitivity',
    sec: 'anes-amides-esters',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0156',
@@ -1450,7 +1454,7 @@ const items = [
    concept: 'epinephrine-solution-acidity',
    sec: 'anes-vasoconstrictors',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0157',
@@ -1502,7 +1506,7 @@ const items = [
    concept: 'pediatric-aapd-max-dose',
    sec: 'anes-max-doses',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0158',
@@ -1608,7 +1612,7 @@ const items = [
    concept: 'ianb-failure-accessory-innervation',
    sec: 'anes-techniques',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0161',
@@ -1638,7 +1642,7 @@ const items = [
    concept: 'limited-opening-mandibular-block',
    sec: 'anes-techniques',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-anes-0162',
@@ -1691,7 +1695,7 @@ const items = [
    concept: 'palatal-approach-anterior-blocks',
    sec: 'anes-techniques',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0163',
@@ -1746,7 +1750,7 @@ const items = [
    concept: 'systemic-toxicity-recognition-and-response',
    sec: 'anes-complications',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0164',
@@ -1784,7 +1788,7 @@ const items = [
    concept: 'methemoglobinemia-risk-and-signs',
    sec: 'anes-complications',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anes-0165',
@@ -1837,7 +1841,7 @@ const items = [
    concept: 'oraverse-reversal-limits',
    sec: 'anes-complications',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0166',
@@ -1892,7 +1896,7 @@ const items = [
    concept: 'sedation-level-drift',
    sec: 'anes-nitrous-sedation',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0167',
@@ -1945,7 +1949,7 @@ const items = [
    concept: 'minimal-sedation-monitoring',
    sec: 'anes-nitrous-sedation',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0168',
@@ -2025,7 +2029,7 @@ const items = [
    concept: 'anxiety-assessment-and-behavioral-plan',
    sec: 'anes-anxiety-pain',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0170',
@@ -2055,7 +2059,7 @@ const items = [
    concept: 'when-to-choose-pharmacologic-anxiety-control',
    sec: 'anes-anxiety-pain',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
 ];
 
