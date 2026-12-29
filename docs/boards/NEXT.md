@@ -13,7 +13,8 @@ The 19 original units are built. Most second questions are published ([report](r
 39 wait for room (QB-02) and 32 did not pass. The [bank plan](bank/BUILD.md) separates checked questions from
 projections. The original launch checklist still applies.
 
-**Next is QB-02.** Run `node tools/boards/bank-report.mjs` for current counts. Compare with the
+**Next is QB-02.** The plan was revised on 2026-12-29: follow [its order](bank/BUILD.md#the-order), and choose content from the
+[topic map](bank/TOPICS.md). Run `node tools/boards/bank-report.mjs` for current counts. Compare with the
 [QB-01 report](bank/reports/QB-01.md), check #776 for changes to the budget or output, then repeat both
 [size measurements](bank/REVIEW.md#size-check) before modeling 2,500 questions. Keep the size guard.
 
@@ -33,6 +34,8 @@ Sam, on the audit (`vault/tasks/2026-12-05-boards-audit.md` on `main`, which kee
 them): **"merge, launch all at once. yes to all other recomendations"**, then **"launch all 19 at once with chairside"**
 (`DECISIONS.md`, 2026-12-05). So:
 
+- **Since 2026-12-29 the launch waits for the whole bank, about 2,500** (Sam: "I want to launch once like all the questions are ready";
+  [the plan](bank/README.md)). The sizes below are the earlier ones.
 - The hub goes live **once**, when **all 19 units** have their notes and checked questions and cases (`BUILD_SPEC.md` 3.1's
   sizes, about 1,200) and **the game** (Crown Harbor now) works on T-12's daily plan, with T-14's exam blocks. Not one unit at a time.
   The estimate is counted in 5-hour usage windows since 2026-12-09 (`BUILD_SPEC.md` 8.3).

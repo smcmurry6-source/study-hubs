@@ -3,6 +3,13 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-29 · The bank plan revised
+
+Sam asked for a review of the bank plan, then set its direction ([DECISIONS](DECISIONS.md)). Unit goals now follow Bootcamp's
+proportions at 2,500 from the 1,717 questions that have passed. New: a [topic map](bank/TOPICS.md) from the exam's own content
+document, a batch audit in [REVIEW](bank/REVIEW.md), images before text, a checkpoint at 2,000 (QB-28) and a work order.
+No question changed.
+
 ### 2026-12-29 · The second questions checked and published (#776)
 
 Sam: "yes, check the drafts after this PR", then "yes, rewrite the ten and fix the answer lengths too". 475 of the 547

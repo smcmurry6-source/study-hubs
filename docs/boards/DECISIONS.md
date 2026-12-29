@@ -158,3 +158,15 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
 
 - Sam asked for the [question bank plan](bank/README.md) to follow Crown Harbor's format so any agent can work
   through it. The proposed counts are planning estimates. The launch remains a separate decision.
+
+- **The bank plan's direction** (Sam, asked for a review of that plan; [revised plan](bank/README.md)):
+  - Size and shape: "I want to aim closer to 2,500 and also be closer to bootcamps estimates. It doesnt have to be exact, but it
+    seems like they have a good feel for the test given their positive feedback". Only Bootcamp's counts are used.
+  - "Dont take questions out to reach the estimates unless they are not good questions or not needed/out of scope".
+  - "Lets still plan things as if they wont change and we can adjust in the future. For now, lets just make the best possible
+    questions that we can", about the outline changes the JCNDE has scheduled.
+  - On making room for more questions: "make sure you're not deleting anything super important". QB-02 shrinks or defers
+    loading, and asks before deleting content.
+  - The launch: "I want to launch once like all the questions are ready". One launch with the whole bank (about 2,500) and the
+    game, with no early launch and no waves. This replaces the 1,200-question launch size of 2026-12-05.
+  - "Dont worry about any information of my past courses": the [topic map](bank/TOPICS.md) uses the exam's own documents.

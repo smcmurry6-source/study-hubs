@@ -631,6 +631,9 @@ Why these shares (in short):
 - INBDE + DLOSCE bundle ($1,080, CG p. 22) after the DLOSCE moved to ADEX (UPD p. 3): status unclear.
 - Typical timing in dental school and UAB's own rule for when students sit the INBDE: not in JCNDE documents; confirm
   with UAB. Sam's estimate is about August 2028 (DECISIONS.md).
-- A new practice analysis or revised test specifications before 2028: none announced as of 2026-10-04; JCNDE's own
-  description implies roughly five-year cycles (TR p. 2) and the current specs date from 2017-2018. Re-check the UPD
+- **A revised outline is scheduled, with no effective date** (corrected 2026-12-29; this line said none was announced). The
+  [JCNDE's 2026 annual report](https://www.ada.org/-/media/project/ada-organization/ada/ada-org/files/about/annual-reports/ar_jcnde.pdf)
+  (strategic roadmap) plans a dental practice analysis in 2026 and 2027, panels in 2027 to recommend changes to the INBDE's
+  test specifications, and panels in 2028 to recommend a new performance standard. It is also considering multi-stage adaptive
+  testing to shorten the INBDE. Sam, 2026-12-29: plan as if nothing changes and adjust later. Re-check the UPD
   list, the candidate guide and the INBDE pages at every hub release and at least yearly.
