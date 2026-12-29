@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-29 · Crown Harbor dialogue edition (DP-21b)
+
+Sam asked for the dialogue boxes and the sounds of talking and actions. The [second cut](../../tools/pocket/showcase/README.md#dialogue-edition)
+keeps the title, all eight regions and the ending. It uses the game’s film panels, original sound cues and new
+nonverbal replies made with its creature voice model. Only the offline tools and shot list changed. The film stays private.
+
 ### 2026-12-28 · Crown Harbor title screen
 
 The live camera tours the eight arenas behind the title. It loads the next arena halfway through each pan and crossfades once the first new frame renders. A gold-crowned molar sits above the title and the arena tour runs without a selector. New game and Continue go straight into play with sound enabled by default. The speaker remembers a mute. Buttons darken while held and rebound on activation. Gold sparks mark primary actions. Reduced motion keeps only the pressed color. Check the [title captures](verify/dp-21/README.md) during phone week.
