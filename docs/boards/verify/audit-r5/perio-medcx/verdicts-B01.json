@@ -1,0 +1,115 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B is the only escalation option; A and C delay and D is private transport, so the item is very easy and leans on common first-aid knowledge.",
+        "suggestion": "For more discrimination, make one distractor a plausible clinical action such as activating EMS only after a further dose."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'What should the team do now under the nitroglycerin guidance?' is awkward and reads like an internal note.",
+        "suggestion": "'What should the dental team do now?'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C (raises A1C) and D (type 1 only) are weak, so the item is really a two-way choice between A and B.",
+        "suggestion": "Acceptable for a difficulty 1 counseling item; C could become 'It can replace a change in his glucose-lowering drug'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The why lines for C and D say 'the cited evidence' and 'the cited A1C reductions', which reads as author language to a student.",
+        "suggestion": "Say 'Studies show...' instead."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation calls 6 mm at tooth 14 his worst interdental CAL, but the box never says tooth 14 is the worst site. The stage IV key is unaffected.",
+        "suggestion": "Label tooth 14 mesial as the worst site in the box."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem says no earlier charts or radiographs exist, while the box says only that none exist from the past five years. The box also does not say that the 46% is the worst site.",
+        "suggestion": "Align the two sentences and label 46% as the greatest bone loss."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is both the deepest pocket offered and the only bleeding pocket, so it looks worst without knowing the endpoint thresholds.",
+        "suggestion": "Replace C or D with 'A 5 mm pocket that does not bleed' (meets the endpoint), which tests the bleeding qualifier."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A, B and D are all findings of tooth 14 (vertical defect, root concavity, mobility), and C is the only whole-mouth finding. A student who knows nothing about Kwok and Caton can pick C from the words 'general' versus 'local'.",
+        "suggestion": "Replace the general-versus-local recall stem, which cannot discriminate with these findings. For example, keep all four options as tooth 14 findings and ask a prognosis judgment with one defensible answer."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 with difficulty 1 does not fit a recall-of-a-category item.",
+        "suggestion": "Retag after the rewrite (as written it is level 1)."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "Under the 2017 classification, extent is the share of teeth involved at the stage-defining severity (here CAL 5 mm or more: 8 of 17, 47%). Option B, the why lines for B and D ('teeth present that have attachment loss') and the memory cue teach counting every tooth with any attachment loss (13 of 17). The answer is generalized either way, but the method would misclassify a mouth with widespread mild loss and few severely involved teeth. (The cited record PS-6 says only 'teeth involved'; the stage-defining qualifier comes from the reviewer's knowledge of the 2017 classification guidance.)",
+        "suggestion": "Change B to 'Generalized, because 8 of his 17 teeth have CAL of 5 mm or more'. State in the explanation, the why lines and the cue that extent counts teeth at the stage-defining severity."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'13 of 17 teeth, so generalized' can be chosen from the everyday meaning of 'generalized' without knowing the 30% cutoff.",
+        "suggestion": "Using 8 of 17 (above) makes the 30% threshold matter."
+      }
+    ]
+  }
+]

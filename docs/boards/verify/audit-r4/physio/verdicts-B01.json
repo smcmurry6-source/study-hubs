@@ -1,0 +1,38 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tendon equals parallel collagen is one-step recall; difficulty 2 and cognitive level 2 overstate it, and the patient box plays no part.",
+        "suggestion": "Tag it difficulty 1, cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The box is contrived: 'Current Findings' holds no findings, only the study design and a definition ('The study defines clearance as ...'), attached to an unrelated denture complaint.",
+        "suggestion": "Drop the box and ask it as a plain stem, or move the definition into the stem."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation's opening is muddled ('This predicts inulin clearance because ...').",
+        "suggestion": "'For a freely filtered marker that the tubules neither secrete nor reabsorb, clearance equals GFR; inulin is such a marker.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Difficulty 3 and cognitive level 3 are high for the standard creatinine-versus-inulin comparison.",
+        "suggestion": "Tag difficulty 2, cognitive level 2."
+      }
+    ]
+  }
+]

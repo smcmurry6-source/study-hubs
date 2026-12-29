@@ -1,0 +1,16 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The box supplies a pertinent negative aimed at each distractor (no white lines, no ring-shaped spots, gingiva only slightly red, eyes normal).", "suggestion": "Optional: trim one, for example 'eyes normal', or leave as is."},
+    {"check": "rationale", "severity": "low", "detail": "'Highly specific for pemphigus' is true among the autoimmune blistering diseases, but rubbing also peels skin in Stevens-Johnson syndrome and toxic epidermal necrolysis.", "suggestion": "'...highly specific for pemphigus among the chronic blistering diseases'."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B is the only option that describes usable tissue ('intact'); scraped cells, an ulcer center and a crust are easy to discard.", "suggestion": "Make one distractor closer, for example 'A piece of intact mucosa beside a sore, placed in formalin'."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "A, B and C all end 'along the basement membrane'; only the key is around the cell surfaces, so D can be picked as the odd one out without knowing the patterns.", "suggestion": "Replace A with 'IgA alone around the surfaces of the epithelial cells' (the IgA pemphigus pattern), giving two cell-surface and two basement-membrane options, and rewrite the A why to match."},
+    {"check": "citation", "severity": "low", "detail": "None of the cited records supports the current A why line that fibrinogen along the basement membrane is the usual lichen planus finding.", "suggestion": "Cite a record for it if A is kept; otherwise it goes with the replacement."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "R03's key (IgG on the cell surfaces) and its explanation point straight to a cell-to-cell junction protein, and this stem in turn confirms the answers to R01 and R03 if seen early.", "suggestion": "Acceptable if the set is answered in order with no feedback until the end."}
+  ]}
+]

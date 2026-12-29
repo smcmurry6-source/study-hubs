@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A, C and D all end 'on the right side only' and B alone says 'on both sides', so B is picked by odd-one-out, especially with the midline measurement in the box.",
+        "suggestion": "Balance laterality two and two, for example: A. Submandibular and jugulodigastric, right only; B. Submandibular and jugulodigastric, both sides; C. Submental, right only; D. Submental, both sides."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The right-sided nodes in D are also at risk (the highest risk), so 'Which lymph nodes are at risk' does not clearly ask for the full set; the explanation also turns surface extension toward the midline into 'reaching deep', and the box gives no depth of invasion.",
+        "suggestion": "Ask 'Which is the most complete set of first-echelon nodes at risk?' and say 'extending toward the midline' in the explanation, or add a depth of invasion to the box."
+      }
+    ]
+  }
+]

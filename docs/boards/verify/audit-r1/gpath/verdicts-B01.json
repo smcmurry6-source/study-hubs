@@ -1,0 +1,14 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'Growth pattern' in pathology can mean architecture or the pattern of invasion, while the options are about speed of growth.", "suggestion": "Write 'the usual growth rate of such tumors'."},
+    {"check": "rationale", "severity": "low", "detail": "'So slower growth is the less likely tendency' is awkward, and the memory cue covers only half of the key.", "suggestion": "Say that poorly differentiated tumors generally grow and spread faster; cue: 'Less resemblance = poorer differentiation = usually faster growth.'"},
+    {"check": "tags", "severity": "low", "detail": "The box all but defines poor differentiation, so difficulty 2 is high.", "suggestion": "Tag difficulty 1."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "The box reports 'a later sample from the healing biopsy wound'. A healing biopsy wound is not re-sampled in practice; the line is implausible and is there only to set up option B.", "suggestion": "Delete that finding and keep granulation tissue as a plain distractor (change why B and the explanation to match), or give the second sample a real reason, such as an extraction socket or an excised lesion at another site."},
+    {"check": "rationale", "severity": "low", "detail": "'Compact clusters of macrophages and other leukocytes' is thin for a granuloma; the usual description names epithelioid macrophages, often with giant cells and a rim of lymphocytes.", "suggestion": "Use that description in the finding."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem and box supply both halves of C. 'In contrast with the normal loss of tissue between developing fingers' rules out apoptosis (A and D), and 'inflamed margins' rules out B.", "suggestion": "Stem: 'Which pattern of cell death and tissue response best explains the heel lesion?'. Change the finding to 'black, dead skin over the heel bone' without 'inflamed margins' or 'poor local perfusion', and move the finger-development contrast to the explanation."}
+  ]}
+]

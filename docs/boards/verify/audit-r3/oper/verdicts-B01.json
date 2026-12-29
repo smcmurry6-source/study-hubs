@@ -1,0 +1,43 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A is 'hydrofluoric acid etching alone, with no silane' and B is 'silane alone, with no etching', so C is visibly the sum of the two. The 'alone, with no ...' wording tells a test-wise student that both steps are needed without knowing anything about glass ceramics.",
+        "suggestion": "Replace A and B with other complete protocols, for example 'Phosphoric acid etching, then silane' and 'Alumina air abrasion, then a 10-MDP primer', keeping C and D. Rewrite the why lines and 'the most tempting wrong answer' sentence to match."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why B says zinc polycarboxylate is 'likewise' a final cement, but the line before it (A) is about a provisional cement, so 'likewise' points at nothing. Why D says zinc phosphate is 'the kind contrasted with adhesive resin cementation', which tells a student nothing.",
+        "suggestion": "For B and D write 'A definitive luting cement, not meant to be removed after 2 weeks; use a weaker, easily cleaned, eugenol-free provisional cement instead.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'No veneering porcelain' is close to the definition of 'monolithic', so the item is very easy. It is tagged difficulty 1, which fits.",
+        "suggestion": "Optional: ask which problem of layered zirconia the monolithic design avoids in a patient who clenches."
+      }
+    ]
+  }
+]

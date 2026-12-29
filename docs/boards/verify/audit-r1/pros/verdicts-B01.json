@@ -1,0 +1,33 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "D is the longest and most specific option (the only one with three components and a proximal plate), so it reads as the textbook RPI set. B and C die on one box line ('no distofacial undercut'), leaving only A against D.", "suggestion": "Make the four options parallel: give each a rest, a proximal plate and a named arm, e.g. A 'Distal rest, proximal plate and circumferential arm in the midfacial undercut', D 'Mesial rest, proximal plate and I-bar in the midfacial undercut'. Replace B or C with a live alternative that does not rely on a distofacial undercut, e.g. 'Distal rest, proximal plate and I-bar in the midfacial undercut'; if that is used, its why line must say the rest position is what makes it less preferred."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "C and D are mirror-image options and A and B are weak, so a test-wise student is down to two choices. A also says 'midfacial undercuts on the facial', which is redundant.", "suggestion": "Consider concrete placements (for example, rests on anterior teeth as far in front of the fulcrum line as practical, versus rests beside the clasped premolars, versus a distal extension of the base). At least shorten A to 'In the midfacial undercuts of teeth 21 and 28'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "D ('two one-sided frameworks, since 6 mm fits no major connector') is implausible and no prepared student would choose it.", "suggestion": "Replace with a more tempting choice, e.g. 'Labial bar, since her 6 mm leaves no lingual room for a connector'."},
+    {"check": "rationale", "severity": "low", "detail": "C says 6 mm is 'too little room for a bar'. The threshold supported is for a conventional lingual bar; a sublingual bar is taught for limited depth.", "suggestion": "Write 'too little room for a lingual bar' in option C and in the explanation."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem asks how the edentulous ridges should be RECORDED, but A and B do not record the ridges at all (they are about processing and relining). Both can be discarded on grammar and logic alone, and C has no reason to be chosen once the framework seats, so D is nearly free.", "suggestion": "Change the stem to 'What is the best next step before her extension bases are processed?', or rewrite all four options as ways of recording the ridges (e.g. irreversible hydrocolloid in a stock tray over the framework; border-molded trays attached to the framework; new full-arch custom-tray impression without the framework; wax record of the ridges in occlusion)."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation says distal-extension bases 'should' be made on an altered cast. It is the classic technique, but evidence that it gives better clinical outcomes than a well-made one-piece cast is limited.", "suggestion": "Say it is the classic technique for distal-extension bases, especially in the mandible."}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "style", "severity": "medium", "detail": "The item has only three options (A to C); the format requires four.", "suggestion": "Ask 'Which diagnosis best fits the findings under her maxillary denture?' with: A 'Denture stomatitis, Newton type II', B 'Denture stomatitis, Newton type I', C 'Denture stomatitis, Newton type III', D 'Contact allergy to the denture base resin'. Add a why line for D (long, uneventful wear and a lesion confined to the palate under an unclean denture worn day and night favor stomatitis)."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "She has type 2 diabetes, and nystatin oral suspension and pastilles contain a lot of sugar. The key names no formulation.", "suggestion": "Add to the explanation that a sugar-free option, or nystatin cream or ointment applied to the denture's fitting surface, is preferable for her."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "A describes a normal speaking space although the stem says the teeth touch, so it is a throwaway; C and D are mirror images.", "suggestion": "Optionally replace A with another real cause to weigh, e.g. 'Anterior teeth set with too much vertical overlap, with a normal rest distance'."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'ACP' is not expanded in the stem.", "suggestion": "Write 'According to the American College of Prosthodontists (ACP)'."}
+  ]},
+  {"id": "R10", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "C is the only option that says to stop the cream; A, B and D all say to keep using it. The key is the odd one out and can be picked with no knowledge of the FDA advice.", "suggestion": "Balance two 'stop' and two 'keep using' options, e.g. replace A or D with 'Stop using it and call her physician only if the symptoms persist', with a why line saying new neurologic symptoms need evaluation now."},
+    {"check": "rationale", "severity": "low", "detail": "Why A is garbled: 'The FDA found no conclusive evidence of harm only for use as labeled'.", "suggestion": "'The FDA's finding of no conclusive evidence applies only to use as labeled; her two tubes a week is the chronic overuse seen in the case reports.'"}
+  ]}
+]

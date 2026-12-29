@@ -1,0 +1,18 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The options are a 2x2 grid (keep or rotate the assistant; one session or several visits) with an obvious right value on each axis. The box says he is comfortable with a familiar assistant, so C can be picked by common sense without knowing NIDCR or AAPD guidance.", "suggestion": "Keep C and use real management alternatives, e.g. A 'Keep his assistant and show every instrument and sound at one long visit', B 'Plan nitrous oxide at the next visit and run suction as usual', D 'Keep his assistant and leave suction out at every future visit'; rewrite the why lines."},
+    {"check": "tags", "severity": "low", "detail": "Cognitive level 3 overstates what the item asks.", "suggestion": "Tag level 2, or keep level 3 only with stronger distractors."},
+    {"check": "style", "severity": "low", "detail": "Case box: 'Plays soccer.' is unrelated filler with a stray period, and allergy status is missing.", "suggestion": "Delete the soccer line (or give it a purpose) and add 'No known drug allergies'."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem names the 'show' step and only C shows him anything ('watch and hear'); A is telling, B asking, D doing. It can be answered from the ordinary meaning of 'show'.", "suggestion": "Stem: 'The suction has been explained in short phrases. What should the team do next?' Make the distractors closer, e.g. 'Place the quiet suction tip in his mouth, then switch it on' and 'Run the suction behind the chair, out of his sight'."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation says 'Drawing water from a cup', but option C mentions no cup.", "suggestion": "C: 'Let him watch and hear suction draw water from a cup'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A is the only option that repeats 'hurts', and B and C ignore a stop signal, so the item is very easy for its tags (level 3, difficulty 2).", "suggestion": "Tag difficulty 1, and consider a distractor that pauses and reassures without assessing, e.g. 'Pause, praise him for signaling and then resume'."},
+    {"check": "ambiguity", "severity": "low", "detail": "The stem does not say what was being done when he signaled, and R04 then goes on to preventive care without returning to the pain.", "suggestion": "Add the step, e.g. 'While air is blown across tooth 30, he gives the agreed stop signal'."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "C is labeled 'hydrophobic resin sealant' in a case where dry isolation is difficult. The adjective states why C is wrong and points to B without any knowledge of the materials.", "suggestion": "C: 'Place a resin-based sealant'; keep the moisture reasoning in the why line."}
+  ]}
+]

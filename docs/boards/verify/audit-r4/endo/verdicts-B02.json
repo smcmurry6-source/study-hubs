@@ -1,0 +1,86 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Once the box says the attacks are set off by touching the lip and the previous item has established trigeminal neuralgia, key C ('lip trigger zone') needs no further knowledge. A, B and D each posit a diseased or restored tooth or a lip lesion that the box has already excluded. The teaching point in the memory cue (relief under anesthesia does not prove a dental source) is never actually tested.",
+        "suggestion": "Test the interpretation instead. For example, stem: 'Her pain stopped for a few hours after the local anesthetic at last month's restoration visit. How should this relief be interpreted?' Options: A. It confirms that a restored tooth was the source; B. It confirms that some tooth in the numbed area is the source; C. It does not separate a dental source from a trigger zone in the numbed area; D. It excludes trigeminal neuralgia."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'At the restoration visit, brushing was painless while her upper right teeth and lip were numb' is an implausible scene, since patients do not usually brush during a restorative visit.",
+        "suggestion": "Say that after the restoration visit she could brush without pain until the numbness wore off."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "With the findings pointing to trigeminal neuralgia, the plan and explanation stop at 'investigate other pain sources' and never say that she should be referred for medical evaluation.",
+        "suggestion": "Add to the explanation, and ideally to option C, referral to a neurologist or orofacial pain specialist."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says the small mid-root perforation is tempting because it is 'chosen for its size', but A, B and C are all small, so size cannot draw a student to C over A.",
+        "suggestion": "Say instead that a student who judges by size alone cannot separate A, B and C; level decides among them."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue 'replant now; 60 minutes dry is the line' can be read as 'do not replant after 60 minutes dry'. The IADT still replants such teeth, with a poorer prognosis.",
+        "suggestion": "'Hold the crown, rinse, replant now; past 60 minutes dry the PDL cells are likely nonviable and the prognosis is worse.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

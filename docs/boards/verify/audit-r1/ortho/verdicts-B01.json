@@ -1,0 +1,92 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only sweeping claim ('Evidence shows ... prevents'), while A and D are a matched pair and C is hedged with 'helps'.",
+    "suggestion": "Soften the wording, for example B 'Space maintenance reliably reduces later malocclusion'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box does not say which primary mandibular second molar was lost.",
+    "suggestion": "Add the tooth letter (K or T)."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Which additional radiographic features' does not say additional to what.",
+    "suggestion": "'Besides confirming that tooth 20 is present, which two radiographic features does the AAPD recommend assessing?'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C is the only hedged option ('Consider ...'); A, B and D are flat commands, and B contradicts itself (passive maintenance to reverse drift). C can be picked without space analysis.",
+    "suggestion": "Write all options as parallel actions, for example: 'Regain 2 mm, then retain it' (key); 'Regain 2 mm, then remove the appliance'; 'Hold the 6 mm site with a passive maintainer'; 'Observe until tooth 20 erupts'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "A, 'Regain 2 mm and stop treatment at 8 mm', can be read as ending active regaining once 8 mm is reached, which is correct practice, so A is partly defensible.",
+    "suggestion": "Say what is wrong explicitly: 'Regain 2 mm, then remove the appliance without retention'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "D's 'given the space elsewhere' implies spare space, but the stem says only that there is no shortage elsewhere.",
+    "suggestion": "Drop 'given the space elsewhere'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem says 'mandibular' and only the key says 'Lower'; 'holding arch' also signals a design spanning both sides.",
+    "suggestion": "Remove 'mandibular' from the stem and call A 'Lingual holding arch', or ask which design suits a described bilateral loss."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "A standalone classification recall item inside the case uses nothing from the box.",
+    "suggestion": "Tie it to her findings (for example, loss of the opposite second primary molar as well) or move it out of the set."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Convergence cue: 'band seal' appears in A and C and 'track eruption' in C and D, so C is the only option combining the two repeated elements. 'Still erupting' in the stem also points to 'track eruption'.",
+    "suggestion": "Use four non-overlapping pairs, or one check per option."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Which pair of checks matters most' is a soft ranking, since caries, integrity, soft tissue and eruption are all routine checks.",
+    "suggestion": "Ask which checks address the risks of cement failure and of blocking tooth 20."
+   }
+  ]
+ }
+]

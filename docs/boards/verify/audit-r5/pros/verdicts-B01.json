@@ -1,0 +1,115 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'According to a 2021 review' names a source a student cannot identify.",
+    "suggestion": "Ask 'Based on current evidence, which fixed prosthesis...'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'How does the York consensus classify her planned lower prosthesis for adults with an edentulous mandible?' is tangled.",
+    "suggestion": "'Under the York consensus, what is a two-implant mandibular overdenture for an edentulous patient?'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and why D cite 'the review', which the item never introduces.",
+    "suggestion": "Say 'a 2010 anatomical review'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Why D says magnetic attachments do not guide the denture into place. That is inaccurate: magnetic attraction is a recognized aid to self-seating, and magnets also tolerate nonparallel implants. The real reason to prefer Locators for her floating denture, the lower retention of magnets, is missing.",
+    "suggestion": "Rewrite why D: 'Magnets tolerate divergence and help seat the denture, but they give less retention than Locators, a poor match for a denture that floats.' Mention retention in the explanation."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D also refers to 'the review', which the item never introduces.",
+    "suggestion": "Name it or drop the reference."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Pound's specific cusp-angle cutoffs are a niche detail for an INBDE item.",
+    "suggestion": "Raise the difficulty tag or ask about the general upper-steeper-than-lower principle."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem asks how the base adapts to the tissues and only B concerns the tissue surface. C (esthetics) and D (speech) are non sequiturs and A happens off the mouth, so no prosthodontic knowledge is needed.",
+    "suggestion": "Use in-mouth fit or adjustment distractors: 'Articulating paper on the occlusal surfaces', 'Pressure-indicating paste on the polished cameo surface', 'Disclosing wax along the borders' (word it so only the paste on the intaglio answers base adaptation), or ask what to do with a paste burn-through area."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Fresh extraction of 6 to 11 will itself cause anterior resorption; the explanation credits only the prosthesis combination.",
+    "suggestion": "Add that normal post-extraction remodeling adds to the anterior loss."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D combines the soaking and brushing of B and C and reads as the most thorough option.",
+    "suggestion": "Make one distractor also combine soaking and brushing but with a wrong agent, e.g. 'Soak in diluted bleach and brush'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'A nonabrasive denture cleanser that works' is awkward; 'his denture' could mean either of his two prostheses.",
+    "suggestion": "Say 'an effective, nonabrasive denture cleanser' and 'his dentures'."
+   }
+  ]
+ }
+]

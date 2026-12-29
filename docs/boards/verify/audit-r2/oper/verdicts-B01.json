@@ -1,0 +1,17 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "B (pulp horn already exposed) and D (pulp already necrotic) can be ruled out from the box alone (about 0.8 mm dentin remains and the tooth responds normally to cold), so the item is close to a choice between A and C.", "suggestion": "Replace one of B or D with a threshold-based distractor the box does not rule out, e.g. 'critical only once it is under 0.25 mm'."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The stem opens with 'In the ADA's terms', but the hard-dentin end point at the margins and periphery comes from the clinical guide in RST-7 (ICCC and ESE lineage), not from the ADA definitions in RST-2.", "suggestion": "Drop 'In the ADA's terms of soft, firm and hard dentin' and ask 'to what end point should carious tissue be removed at the margins and peripheral walls'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": []},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": []},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B is the only option that does not commit to deferring (A, C and D each postpone to a later review), so 'assess first' can be picked on test-taking sense. The box also gives no radiograph for tooth T, which is what the assessment would add.", "suggestion": "Consider a treatment distractor such as 'Perform a pulpotomy today' in place of D, and word B as 'Take a radiograph and determine its pulp status'."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": []},
+  {"id": "R09", "verdict": "pass", "issues": []}
+]

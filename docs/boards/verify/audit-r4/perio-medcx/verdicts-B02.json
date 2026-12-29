@@ -1,0 +1,132 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "Keyed C ('Prescribe prophylaxis... based on the joint prosthesis alone') is the word-for-word negation of D ('Do not prescribe... for a prosthetic joint alone'), and A and B are hedged conditional statements. C can be picked with no knowledge of ADA guidance.",
+        "suggestion": "Rewrite as a positive item, e.g. 'Which plan is best for today's cleaning?': key 'Proceed without antibiotic prophylaxis'; distractors 'Give amoxicillin 2 g 30 to 60 minutes before', 'Give azithromycin 500 mg before', 'Defer the cleaning until the orthopedic surgeon sends written clearance'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The negative stem asks about a 'plan for her joint prosthesis', but A, B and D are conditional rules, two of which do not apply to her (no prior complications, routine cleaning).",
+        "suggestion": "Make every option a plan for this patient today."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue adds 'or a fixed delay', which the item never addresses.",
+        "suggestion": "Drop 'or a fixed delay' or mention timing in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem asks for information 'from his health history', but the box says he brought no lab results, so no A1C is in the history; a 'most recent' A1C could also be stale.",
+        "suggestion": "'Which information should you obtain to best judge his glucose control over the past few months?' with B 'An A1C result from the past 3 months'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is one-step recall and very easy; cognitive level 2 and difficulty 2 look high.",
+        "suggestion": "Tag level 1, difficulty 1."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The reasons in B (probing depth) and D (bone loss) are plainly not how mobility is graded, leaving an easy choice between A and C.",
+        "suggestion": "Replace one with a near-miss such as 'Grade 2, because depressibility counts only toward grade 4' or a buccolingual-amount reason."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B and C ('can wait... since it drains') are implausible for a 1-day painful swelling with pus, so the item is effectively A versus D.",
+        "suggestion": "Make the timing distractors more plausible, or ask for diagnosis only with four lesion types."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the longest option, carries the guideline's own wording ('furcation involvement is no reason to extract'), and the other three are sweeping or passive claims.",
+        "suggestion": "Shorten C to 'No: treat the pocket; the furcations alone do not justify extraction' and make D a more plausible conservative plan."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'So the question here is whether to treat, not which technique to use' is item-writer commentary rather than teaching.",
+        "suggestion": "Delete that sentence."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B, C and D are all visibly poor (18 to 24 months, symptom-only, stop visits), so the item is very easy for difficulty 2. It also does not use her high-risk features.",
+        "suggestion": "Use closer distractors, e.g. 'every 12 months for all treated patients' and 'every 6 months, fixed', and tag difficulty 1 if left as is."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why C says implant 30 'has 4 mm of bone loss'; the finding is a bone level 4 mm apical to the top of the intraosseous portion, and without baseline records the amount of loss is not known.",
+        "suggestion": "Say 'bone level 4 mm apical to the top of the intraosseous portion'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The history gives only the surgery, with no medicines, allergies or social history, so the box holds little beyond what the key needs.",
+        "suggestion": "Add neutral history lines (medicines, allergies, tobacco use)."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

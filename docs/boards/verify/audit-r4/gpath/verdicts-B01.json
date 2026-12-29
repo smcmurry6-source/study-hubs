@@ -1,0 +1,31 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The options use 'primary/secondary union'; boards material usually says 'primary/secondary intention', which appears nowhere in the item.",
+    "suggestion": "Write 'primary intention (union)' and 'secondary intention (union)'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The findings nearly state the answer (sutured edges held together, minimal tissue loss), and B and D pair terms that contradict each other, so this is recall level despite the cognitive level 2 tag.",
+    "suggestion": "Tag it cognitive level 1."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue ('Judge the initial gap before interpreting movement of the edges') is hard to parse.",
+    "suggestion": "Use 'Edges together: primary intention, little contraction. Gap left open: secondary intention, more contraction.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ }
+]

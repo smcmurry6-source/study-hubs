@@ -16,6 +16,15 @@ ending, and the opening, finale, rides, camp and last night, on a laptop. Two mo
 
 The showcase video was cut before this: shoot its Canals and Red Complex shots again if it's shared again.
 
+### 2026-12-29 · Audit of the published questions
+
+Sam: "Audit all boards hub questions, answer options, and explanations for quality and correctness". All 1,203
+published questions were read against their facts and 222 changed: wrong or outdated teaching points, second defensible
+answers and choices guessable without the material. None was added, removed or renumbered. The changed questions went to
+fresh checkers in five rounds. The [report](reviews/audit-2026-12-29.md) lists what was fixed and what is left for Sam
+(ten questions still guessable, and the answer-length and answer-position patterns). The 547 unpublished drafts are next
+([task](../../vault/tasks/2026-12-29-boards-check-drafts.md)).
+
 ### 2026-12-29 · Crown Harbor dialogue edition (DP-21b)
 
 Sam asked for the dialogue boxes and the sounds of talking and actions. The [second cut](../../tools/pocket/showcase/README.md#dialogue-edition)

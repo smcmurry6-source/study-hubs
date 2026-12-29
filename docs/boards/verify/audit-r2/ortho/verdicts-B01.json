@@ -1,0 +1,14 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The options are recombined pairs, so C (two of the recurring components, root development and bone thickness) can be guessed by convergence.", "suggestion": "Use four distinct pairs or four single features."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "A ('remove the appliance without retention') is a strawman, and A and D share 'Regain 2 mm', so subtracting 6 from 8 leaves almost nothing to decide.", "suggestion": "Replace A with a real alternative, e.g. 'Reduce the mesial and distal of tooth 20 after it erupts' or 'Extract the primary canine to gain room'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "A (crown and loop) and C (band and loop) are equivalent unilateral fixed designs, so both drop out together.", "suggestion": "Replace A with a distinct design, e.g. 'Distal shoe'."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem ends its setup with 'while tooth 20 is still erupting' and B is the only option that mentions eruption, so the key is picked by word matching.", "suggestion": "Drop 'while tooth 20 is still erupting' from the stem ('...could go wrong with the cemented maintainer') and put eruption tracking into at least one distractor, e.g. C 'Check for tissue injury and track eruption'; keep B as the only pair with both the cement seal and eruption."}
+  ]}
+]

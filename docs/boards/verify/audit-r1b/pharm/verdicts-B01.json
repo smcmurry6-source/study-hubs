@@ -1,0 +1,20 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "D is the convergence option: 'ibuprofen 400 mg' is shared with C, and 'acetaminophen ... in place of the hydrocodone' with A, so a test-wise student can assemble it.", "suggestion": "Vary the frames, e.g. make one distractor 'Naproxen sodium 440 mg added to the hydrocodone/acetaminophen' or reword A so it does not mirror D's ending."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "D is the only option of four without an opioid, in a patient with COPD, clonazepam and clarithromycin, right after R01 (acute dental pain, nonopioids first). A student can pick D as the odd one out without knowing what the ADA guideline says about simple extractions.", "suggestion": "Offer two nonopioid options and two opioid options, e.g. A 'No opioid; ibuprofen with acetaminophen' (key), B 'No opioid; acetaminophen 1,000 mg alone' (wrong because nothing rules out an NSAID), C 'Hydrocodone/acetaminophen for up to 3 days', D 'A delayed opioid prescription, filled only if pain persists'. Ask for 'which postoperative analgesic plan', and update the why lines."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation, why line C and the memory cue present 3 days as a hard limit ('3 days or less', 'the 3-day limit'); RX-3 says the duration 'rarely exceeds 3 days'.", "suggestion": "Say 'for the shortest time, rarely more than 3 days'."},
+    {"check": "rationale", "severity": "low", "detail": "Why line A misses the most dangerous part of 'at bedtime only': the hydrocodone would coincide with his bedtime clonazepam.", "suggestion": "Add 'and at bedtime it overlaps his clonazepam'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "B ('His COPD adds little') is weak; few students would choose it.", "suggestion": "Use a more plausible error, e.g. 'The warning is lifted if both drugs are taken at their lowest doses'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation names the simvastatin and hydrocodone interactions but omits tamsulosin, also in the box: the tamsulosin label says 0.4 mg should not be combined with a strong CYP3A4 inhibitor (hypotension). Clonazepam, a CYP3A substrate, may also rise.", "suggestion": "Add one sentence: 'It can also raise tamsulosin (not to be combined with strong CYP3A4 inhibitors) and clonazepam levels.'"},
+    {"check": "distractor", "severity": "low", "detail": "C says he takes 'the clarithromycin by day', but the box says twice daily, so one dose is normally in the evening.", "suggestion": "'No interaction, as long as he takes the simvastatin several hours apart from the clarithromycin'."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "Tagged cognitive level 1, but the item needs a factor recalled and a daily dose calculated from the box.", "suggestion": "Tag cognitive level 2."}
+  ]}
+]

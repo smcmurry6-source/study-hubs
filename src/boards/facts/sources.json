@@ -1606,12 +1606,12 @@
     "date": "2020"
   },
   "dm-oraverse": {
-    "title": "OraVerse (phentolamine mesylate) injection, solution for submucosal use",
+    "title": "OraVerse (phentolamine mesylate) injection, Septodont",
     "org": "FDA label (DailyMed)",
-    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=38be9414-87c4-4a8a-9f17-99be0d0a33fa",
-    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/38be9414-87c4-4a8a-9f17-99be0d0a33fa.xml",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4025cf98-ea87-4531-b0fc-6283c84f63f3",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4025cf98-ea87-4531-b0fc-6283c84f63f3.xml",
     "kind": "spl",
-    "date": "2008-05-23"
+    "date": "2018-12-05"
   },
   "ada-sedation-2025": {
     "title": "Guidelines for the Use of Sedation and General Anesthesia by Dentists",
@@ -8639,5 +8639,75 @@
     "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10657479/fullTextXML",
     "kind": "xml",
     "date": "2023-10"
+  },
+  "settipane-apap-1995": {
+    "title": "Prevalence of cross-sensitivity with acetaminophen in aspirin-sensitive asthmatic subjects",
+    "org": "Journal of Allergy and Clinical Immunology",
+    "citation": "Settipane RA et al. J Allergy Clin Immunol. 1995;96(4):480-485. doi:10.1016/s0091-6749(95)70290-3",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7560658/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:7560658%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "1995-10-01"
+  },
+  "cochrane-perio-diabetes-2022": {
+    "title": "Treatment of periodontitis for glycaemic control in people with diabetes mellitus",
+    "org": "Cochrane",
+    "citation": "Simpson TC et al. Cochrane Database Syst Rev. 2022;4:CD004714",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9009294/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:35420698%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2022-04-14"
+  },
+  "medlineplus-angina": {
+    "title": "Angina - when you have chest pain",
+    "org": "MedlinePlus (U.S. National Library of Medicine)",
+    "url": "https://medlineplus.gov/ency/patientinstructions/000088.htm",
+    "kind": "html",
+    "date": "2024-08-05"
+  },
+  "hipaa-final-rule-2026": {
+    "title": "HIPAA Privacy Rule: Changes To Support Coordinated Care and Individual Engagement (final rule, November 19, 2026)",
+    "org": "HHS, Federal Register",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23429.htm",
+    "kind": "html",
+    "date": "2026-11-19"
+  },
+  "acs-atls11": {
+    "title": "ATLS 11",
+    "org": "American College of Surgeons",
+    "citation": "American College of Surgeons. ATLS 11 (program page)",
+    "url": "https://www.facs.org/quality-programs/trauma/education/advanced-trauma-life-support/atls-11/",
+    "kind": "html",
+    "date": "2025"
+  },
+  "gu-wsl-rct-2019": {
+    "title": "Esthetic improvements of postorthodontic white-spot lesions treated with resin infiltration and microabrasion: A split-mouth, randomized clinical trial",
+    "org": "Angle Orthodontist",
+    "citation": "Gu X, Yang L, Yang D, et al. Angle Orthod. 2019;89(3):372-377",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8117680/",
+    "kind": "html",
+    "date": "2019-05-01"
+  },
+  "dm-oxybutynin": {
+    "title": "Oxybutynin chloride tablets, prescribing information (Teva)",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=cb7aba8d-6913-4f57-8eb4-c6d6ff0b2a29",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/cb7aba8d-6913-4f57-8eb4-c6d6ff0b2a29.xml",
+    "kind": "spl",
+    "date": "2026-12-04"
+  },
+  "lii-res-ipsa": {
+    "title": "Res ipsa loquitur (Wex)",
+    "org": "Legal Information Institute, Cornell Law School",
+    "url": "https://www.law.cornell.edu/wex/res_ipsa_loquitur",
+    "kind": "html",
+    "date": "2026-12-29"
+  },
+  "lii-statute-of-repose": {
+    "title": "Statute of repose (Wex)",
+    "org": "Legal Information Institute, Cornell Law School",
+    "url": "https://www.law.cornell.edu/wex/statute_of_repose",
+    "kind": "html",
+    "date": "2026-12-29"
   }
 }

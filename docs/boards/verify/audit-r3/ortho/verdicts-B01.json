@@ -1,0 +1,56 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Additional' does not say additional to what. It is meant to be beyond confirming that tooth 20 is present.",
+        "suggestion": "'Besides confirming that tooth 20 is present, which two radiographic features does the AAPD recommend assessing?'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A ('remove the appliance without retention') is not a plan anyone would choose, and it is the key with the protective step taken out, which makes D stand out as the complete version.",
+        "suggestion": "Replace A with a plausible wrong plan, for example 'Reduce the mesial surface of tooth 19 to widen the site', and rewrite why A."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "This is a classification recall item that uses nothing from the patient box. 'Arch' also hints at 'bilateral', and crown and loop and band and loop fall together.",
+        "suggestion": "Optional: ask which fixed bilateral design would suit this patient's mandibular arch, or move the item out of the case set."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Neither the box nor the earlier items say that a maintainer was placed or which design, and the key assumes it has a band.",
+        "suggestion": "Open the stem with 'After space is regained, a cemented band-retained maintainer is placed. At recall ...'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Cemented' in the stem points to the only option that mentions a seal, and 'track eruption' appears in both B and C.",
+        "suggestion": "Drop 'cemented' from the stem and say 'the fixed maintainer'."
+      }
+    ]
+  }
+]

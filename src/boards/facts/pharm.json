@@ -586,12 +586,22 @@
    "id": "AB-2",
    "status": "verified",
    "risk": "high",
-   "claim": "Pulp necrosis with symptomatic apical periodontitis: no antibiotics (conditional) when definitive care is not immediately available; refer for definitive conservative treatment.",
+   "claim": "Pulp necrosis with symptomatic apical periodontitis: no antibiotics (conditional) when definitive care is not immediately available; refer for definitive conservative treatment with interim monitoring. If definitive care is not feasible, give a delayed prescription for amoxicillin or penicillin VK, to be filled if symptoms worsen with swelling or pus.",
    "cites": [
     {
      "src": "ada-abx-2019",
      "loc": "Recommendation 2A",
      "quote": "The expert panel suggests dentists do not prescribe oral systemic antibiotics for immunocompetent * adults with pulp necrosis and symptomatic apical periodontitis"
+    },
+    {
+     "src": "ada-abx-2019",
+     "loc": "Recommendation 2A remarks",
+     "quote": "If definitive, conservative dental treatment is not feasible, a delayed prescription"
+    },
+    {
+     "src": "ada-abx-2019",
+     "loc": "Table footnote",
+     "quote": "if their symptoms worsen and they experience swelling or pus formation, the delayed prescription should be filled"
     }
    ],
    "units": [
@@ -603,13 +613,16 @@
     "inbde",
     "adex"
    ],
-   "recorded": "2026-10-04"
+   "recorded": "2026-10-04",
+   "errata": [
+    "2026-12-29: added the guideline's delayed prescription when definitive care is not feasible."
+   ]
   },
   {
    "id": "AB-3",
    "status": "verified",
    "risk": "high",
-   "claim": "Pulp necrosis with localized acute apical abscess (no fascial space spread, fever or malaise): if definitive care is not immediately available, give amoxicillin 500 mg three times a day, 3-7 days, or penicillin VK 500 mg four times a day, 3-7 days (conditional, possibly delayed prescription). As an adjunct when definitive care (pulpectomy, RCT, incision and drainage) is done: no antibiotics (strong).",
+   "claim": "Pulp necrosis with localized acute apical abscess (no fascial space spread, fever or malaise): if definitive care is not immediately available, prescribe amoxicillin 500 mg three times a day, 3-7 days, or penicillin VK 500 mg four times a day, 3-7 days (conditional), with urgent referral so definitive care is not delayed. As an adjunct when definitive care (pulpectomy, RCT, incision and drainage) is done: no antibiotics (strong).",
    "stem_names": [
     "ADA"
    ],
@@ -629,7 +642,10 @@
     "inbde",
     "adex"
    ],
-   "recorded": "2026-10-04"
+   "recorded": "2026-10-04",
+   "errata": [
+    "2026-12-29: took out 'possibly delayed prescription': the guideline's delayed prescription belongs to pulp necrosis with symptomatic apical periodontitis (recommendation 2A), not to the localized abscess (2B)."
+   ]
   },
   {
    "id": "AB-4",
@@ -1076,6 +1092,36 @@
     "adex"
    ],
    "recorded": "2026-10-11"
+  },
+  {
+   "id": "XE-2",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Oxybutynin is an anticholinergic (antimuscarinic) drug, and dry mouth is a dose-related adverse effect of it.",
+   "cites": [
+    {
+     "src": "dm-oxybutynin",
+     "loc": "Description",
+     "quote": "Therapeutic Category: Antispasmodic, anticholinergic."
+    },
+    {
+     "src": "dm-oxybutynin",
+     "loc": "Adverse Reactions",
+     "quote": "The incidence of dry mouth was dose-related."
+    }
+   ],
+   "units": [
+    "pharm",
+    "opath"
+   ],
+   "topic": "xerostomia",
+   "exam": [
+    "inbde",
+    "adex"
+   ],
+   "recorded": "2026-12-29",
+   "conditions": "From the immediate-release tablet label. Don't key an incidence figure.",
+   "errata": []
   },
   {
    "id": "ST-1",
@@ -2778,6 +2824,33 @@
     "adex"
    ],
    "recorded": "2026-10-13"
+  },
+  {
+   "id": "DI-5",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Hydrocodone labels (boxed warning): CYP3A4 inhibitors, such as macrolide antibiotics and azole antifungals, may raise hydrocodone plasma levels, which can increase or prolong opioid adverse effects including potentially fatal respiratory depression.",
+   "cites": [
+    {
+     "src": "dm-hydrocodone-apap",
+     "loc": "Boxed warning, cytochrome P450 3A4 interaction",
+     "quote": "Concomitant use of hydrocodone bitartrate and acetaminophen tablets with a CYP3A4 inhibitor, such as macrolide antibiotics (e.g., erythromycin), azole-antifungal agents (e.g., ketoconazole)"
+    },
+    {
+     "src": "dm-hydrocodone-apap",
+     "loc": "Boxed warning, cytochrome P450 3A4 interaction",
+     "quote": "may increase plasma concentrations of hydrocodone"
+    }
+   ],
+   "see": [
+    "PK-1",
+    "OPI-6"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "drug-interactions",
+   "recorded": "2026-12-29"
   }
  ]
 }
