@@ -91,7 +91,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] At launch, once main serves the Crown Harbor drawings, apply migration_v112.sql and update the pending list.
 - [ ] How smoothly the practice runs on a real phone: only tried on a computer without a graphics chip, where it can't be told (Sam's play link, or DP-21)
 - [ ] The briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
-- [ ] The showcase video, 5 to 10 minutes on "the game, art, and vibes", filmed once the game is finished (DP-21b; Sam, 2026-12-24)
+- [x] DP-21b. [Crown Harbor showcase](../../tools/pocket/showcase/README.md), eight minutes with the new start screen, all eight regions and the ending. The film stays off the site.
 - [ ] The boards hub live with the game
 - [ ] The lore, threads, callbacks and small details of [LORE.md](../../docs/boards/game/LORE.md) (DP-09b, every region, paid off in DP-18; Sam, 2026-12-23)
 - [x] More than one song a place, cycling, and music that reacts to the game ([ART_AND_SOUND.md](../../docs/boards/game/ART_AND_SOUND.md), DP-10c, 2026-12-24; Sam, 2026-12-23)
@@ -235,10 +235,10 @@ at the first unticked brief, on `claude/boards-hub`.
 
 - 2026-12-27. DP-21 browser pass and [phone guide](../../docs/boards/verify/dp-21/README.md). The hosted fixture preview is the trial build. The separate Claude artifact update remains pending.
 - [x] Sam completed the playtest and reported “Looks good.” No issues reported.
-- [ ] Confirm friend coverage for the seven-day trial. Record dates, real screen-reader and iPhone results, issues and retests here. Fix findings before checking DP-21 or starting DP-21b.
+- [ ] Confirm friend coverage for the seven-day trial. Record dates, real screen-reader and iPhone results, issues and retests here. Fix findings before checking DP-21. Sam requested DP-21b during testing.
 
 - [x] 2026-12-27. Deep Pocket motion and clipping pass on synthetic saves. Fixed clinic paths and depth, camera drift, combat framing and timing.
-  [Pictures, regression tests and remaining phone checks](../../docs/boards/verify/dp-21/README.md#motion-and-clipping). Keep DP-21 and DP-21b open.
+  [Pictures, regression tests and remaining phone checks](../../docs/boards/verify/dp-21/README.md#motion-and-clipping). Keep DP-21 open.
 
 - [x] 2026-12-28. Stress test rotation and crowded fights on short browser screens. [Test steps](../../docs/boards/verify/dp-21/README.md#short-screen-stress-test). Physical devices remain in DP-21.
 - [ ] DP-21 phone week. Check opposing walkers at reception and on shared aisles, including when the clinic is full. Check for a blank frame after rotation and for achievement messages covering health bars.
@@ -249,3 +249,5 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Redraw clinic actions and panels for desktop and touch. Add clinic keys 1–4 and swipe through longer hands on narrow phones. Hardware follow-up remains in DP-21.
 
 - [x] Boards Home entrance, About, Ask Timmy, sound bank credits, privacy and event notes.
+
+- [ ] Replace the old title drawn at the end of the fifth film in `world/every-film.js` with Crown Harbor before launch. The private showcase handles it in the edit.

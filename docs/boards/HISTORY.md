@@ -9,6 +9,13 @@ The live camera tours the eight arenas behind the title. It loads the next arena
 
 **2026-12-28 · Opath second questions drafted (b-opath-0188 to b-opath-0244).** Drafted 57 text-only standalone second questions (no images) covering every singleton concept in `opath` (0 skipped), with `checked: null`: 3 at `cog` 1, 32 at `cog` 2, 22 at `cog` 3; 9 negatives (5 `except`, 4 `least`, 0 `not`; 15.8%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/opath-second-r1/`. Next free ID is `b-opath-0245`.
 
+### 2026-12-29 · Crown Harbor showcase (DP-21b)
+
+Sam asked to make the film now. [Shot list and tools](../../tools/pocket/showcase/README.md) for a private eight-minute cut
+with all eight regions and the ending. The new title shot includes the crowned molar and first arena transition. Menus use fictional saves. The camera runs the game's scenes with its own clock.
+The closing scene still draws the old name in the game. The video replaces that title in the edit. No player code,
+recordings or movie files in this change. DP-21 still needs the phone week.
+
 ### 2026-12-28 · Deep Pocket follow-up
 
 Added reviewed study notes to all 60 instruments, private arcade bonuses on ordinary nights, 60 room details and four seasonal scenes after Door. Boards Home links directly to the game. About and Ask Timmy cover play, privacy and credits. [Checks and hosting](verify/dp-21/README.md#boards-home-and-hosting-december-28). The schema snapshot for v110 and v111 is in PR #768. Keep v112 pending until main serves the art. Phone week and listening remain open.
