@@ -1631,22 +1631,12 @@ const items = [
      ]
    },
    stem: 'Biopsy shows hyperkeratosis without dysplasia. Because his mixture no longer contains tobacco, he asks how to lower his oral cancer risk. Which advice is best?',
-   choices: [
-     'Continue chewing the mixture now that the tobacco is gone',
-     'Remove only the lime while keeping the leaf and areca nut',
-     'Start a chemopreventive drug instead of changing the habit',
-     'Stop the entire mixture and attend scheduled follow-ups'
-   ],
-   answer: 3,
+   choices: ["Stop chewing areca nut and keep scheduled follow-up visits","Stop adding the lime and keep scheduled follow-up visits","Have the plaque excised, after which chewing can resume","Stop chewing the mixture; no follow-up is needed without dysplasia"],
+   answer: 0,
    fixed: false,
-   ex: 'Chewing betel quid raises oral cancer risk even without tobacco because areca nut is the carcinogenic component. Removing the cause comes first in managing leukoplakia, paired with close follow-up even when dysplasia is absent. Dropping only the lime is the most tempting wrong answer, since patients may blame the additive, yet neither betel leaf nor lime is the carcinogenic ingredient.',
-   why: [
-     'Dropping tobacco removes only one hazard; chewing betel quid still elevates cancer risk even in tobacco-free mixtures.',
-     'Of the three main ingredients, areca nut alone is considered carcinogenic, so leaving it in keeps the cancer risk.',
-     'A 2016 Cochrane review found no preventive medication with lasting benefit free of side effects, so drugs do not replace stopping the cause.',
-     'Correct. Stopping areca-nut exposure removes the known driver of risk, and leukoplakia still calls for ongoing follow-up.'
-   ],
-   cue: 'Tobacco-free quid still has the nut: areca nut drives the cancer risk.',
+   ex: 'Betel quid raises oral cancer risk even without tobacco, and of its components only the areca nut is considered carcinogenic. Care for leukoplakia starts with stopping the cause and continues with close follow-up. Removing only the lime is the most tempting wrong answer, but the lime is not the carcinogenic ingredient.',
+   why: ["Correct. Areca nut is the carcinogenic ingredient, stopping the cause comes first, and leukoplakia needs close follow-up.","Lime is not considered carcinogenic, so removing it leaves the areca nut exposure that drives the risk.","Excision does not abolish the risk, and going back to chewing puts the cause back in place.","Stopping is right, but a leukoplakia still needs close follow-up even when no dysplasia is found."],
+   cue: 'Tobacco-free quid still has the nut: stop the areca and keep watching.',
    refs: [
      'OCA-2',
      'OPM-20'
@@ -1667,23 +1657,13 @@ const items = [
    },
    added: '2026-12-27',
    id: 'b-opath-0189',
-   stem: 'Four patients each have an evenly white, flat leukoplakia of identical size showing no dysplasia on biopsy, with matching smoking histories. According to the 2025 Pimenta-Barros meta-analysis, which patient carries the highest risk of malignant transformation?',
-   choices: [
-     'Man with a plaque on the lateral border of the tongue',
-     'Man with a plaque on the floor of the mouth',
-     'Woman with a plaque on the lateral border of the tongue',
-     'Woman with a plaque on the floor of the mouth'
-   ],
-   answer: 2,
-   fixed: true,
-   ex: 'In the 2025 Pimenta-Barros meta-analysis, tongue leukoplakia had the highest transformation proportion (12.71%, with lateral border RR 2.09), above the floor of the mouth (5.32%), and female sex also carried higher risk (RR 1.39). A woman with a floor-of-mouth plaque is the most tempting wrong choice because older teaching emphasizes that site, yet pooled subgroup numbers placed the tongue higher. These figures come from separate pooled subgroup analyses rather than a combined sex-by-site model.',
-   why: [
-     'Lateral tongue carries higher risk than the floor of the mouth, yet male sex lacked the higher risk seen in females (RR 1.39).',
-     'Floor of the mouth (5.32%) fell below the tongue (12.71%) in Pimenta-Barros, and male sex was lower risk than female sex.',
-     'Correct. Lateral tongue location (12.71%; RR 2.09) and female sex (RR 1.39) were both higher-risk features in Pimenta-Barros.',
-     'Female sex raises risk (RR 1.39), but the floor of the mouth (5.32%) ranked below the tongue (12.71%) in this meta-analysis.'
-   ],
-   cue: 'Pimenta-Barros 2025: lateral tongue and female sex beat floor of mouth and male sex.',
+   stem: 'An evenly white leukoplakia shows no dysplasia on biopsy. In Pimenta-Barros\'s data, at which of these sites would it carry the highest risk of malignant transformation?',
+   choices: ["Buccal mucosa along the occlusal plane","Lateral border of the tongue","Attached gingiva of the mandible","Midline of the hard palate"],
+   answer: 1,
+   fixed: false,
+   ex: 'In the 2025 Pimenta-Barros meta-analysis, leukoplakia on the tongue had the highest malignant transformation proportion of any site (12.71%), and the lateral border carried about twice the risk (RR 2.09). A plaque without dysplasia can still sit at a higher-risk site. The cheek is a tempting wrong choice, but it was not among the sites singled out for high figures.',
+   why: ["A cheek plaque still needs follow-up, but the tongue had the highest transformation proportion of any site.","Correct. The tongue had the highest transformation proportion (12.71%), and its lateral border about doubled the risk (RR 2.09).","Gingival plaques were not the high-risk group; the tongue ranked first among sites in the pooled analysis.","The hard palate was not singled out for high risk; the tongue led, ahead of the lips and floor of the mouth."],
+   cue: 'Leukoplakia sites: the tongue, above all its lateral border, carries the most risk.',
    refs: [
      'OPM-6',
      'OPM-4'
@@ -1916,22 +1896,12 @@ const items = [
      ]
    },
    stem: 'Histopathology shows a subepithelial split. Direct immunofluorescence of one intact non-lesional buccal mucosa sample stored in 0.9% saline for 12 hours is negative. What is the best next step?',
-   choices: [
-     'Rule out mucous membrane pemphigoid; treat as gingivitis',
-     'Diagnose pemphigus vulgaris without additional testing',
-     'Repeat immunofluorescence or sample additional sites',
-     'Confirm oral lichen planus since pemphigoid is excluded'
-   ],
-   answer: 2,
+   choices: ["Repeat DIF, sampling additional intact mucosal sites","Repeat DIF, sampling the center of a gingival erosion","Repeat DIF, fixing the new buccal sample in formalin","Replace DIF with a blood test for circulating antibodies"],
+   answer: 0,
    fixed: false,
-   ex: 'The biopsy site (non-lesional buccal mucosa for isolated desquamative gingivitis) and transport (0.9% saline under 24 hours) were both appropriate, yet a single direct immunofluorescence test detects mucous membrane pemphigoid in only 69% to 83% of cases. Repeating the test or sampling multiple intact sites increases sensitivity, so a negative first result does not clear the disease. Confirming oral lichen planus is the most tempting wrong choice, but it relies on falsely excluding pemphigoid despite the subepithelial split and absent reticular striae.',
-   why: [
-     'Single-sample direct immunofluorescence misses some cases of mucous membrane pemphigoid (sensitivity 69% to 83%), so the disease cannot be ruled out.',
-     'Direct immunofluorescence is the reference standard for pemphigus, and pemphigus vulgaris splits intraepithelially rather than beneath the epithelium.',
-     'Correct. Taking repeat or multiple intact biopsies improves detection when clinical and histologic findings still favor pemphigoid.',
-     'Although lichen planus can cause desquamative gingivitis, a subepithelial split fits blistering disease rather than its basal degeneration and lymphocytic band.'
-   ],
-   cue: 'One negative DIF does not clear MMP: repeat or add intact sites.',
+   ex: 'With a subepithelial split and raw gingiva, mucous membrane pemphigoid is still possible after one negative result, because a single DIF detects only 69% to 83% of cases. The next step is to repeat DIF or sample more than one intact site. Sampling the erosion is the most tempting wrong choice, but DIF needs intact mucosa.',
+   why: ["Correct. One DIF sample picks up only 69% to 83% of mucous membrane pemphigoid, so more intact sites are sampled.","DIF is taken from intact mucosa; an eroded area is the wrong place to sample.","Formalin is for routine histology and is not used to carry an immunofluorescence specimen.","A negative single DIF calls for further tissue sampling, which a blood test does not provide."],
+   cue: 'One negative DIF does not clear pemphigoid: repeat it on intact mucosa.',
    refs: [
      'ULV-16',
      'ULV-14',
@@ -1954,27 +1924,14 @@ const items = [
    },
    added: '2026-12-27',
    id: 'b-opath-0195',
-   stem: 'A patient is diagnosed with pemphigus foliaceus rather than pemphigus vulgaris. Which target antigen do the autoantibodies recognize in this autoimmune blistering variant?',
-   choices: [
-     'Desmoglein 1 only',
-     'Desmoglein 3 and desmoglein 1',
-     'BP180 and BP230',
-     'Laminin 332 only'
-   ],
+   stem: 'Autoantibodies from a patient with painful oral erosions react with desmoglein 3 and desmoglein 1. Which diagnosis does this profile fit?',
+   choices: ["Pemphigus vulgaris","Mucous membrane pemphigoid","Linear IgA disease","Oral lichen planus"],
    answer: 0,
    fixed: false,
-   ex: 'The two main pemphigus variants differ by their desmoglein targets: pemphigus vulgaris targets desmoglein 3 (and sometimes desmoglein 1), whereas pemphigus foliaceus targets desmoglein 1 only. Choosing both desmoglein 3 and desmoglein 1 is the most tempting mistake because both belong to pemphigus, yet that dual pattern belongs to pemphigus vulgaris. BP180, BP230, and laminin 332 are basement-membrane targets of mucous membrane pemphigoid.',
-   why: [
-     'Correct. Autoantibodies in pemphigus foliaceus react with desmoglein 1 alone.',
-     'Antibodies to desmoglein 3, sometimes paired with desmoglein 1, define pemphigus vulgaris rather than foliaceus.',
-     'BP180 and BP230 are hemidesmosomal targets in mucous membrane pemphigoid, causing subepithelial blistering.',
-     'Laminin 332 is the target in a rare scarring subtype of mucous membrane pemphigoid, not pemphigus.'
-   ],
-   cue: 'Foliaceus hits DSG1 only; Vulgaris hits DSG3 (sometimes DSG1 too).',
-   refs: [
-     'ULV-12',
-     'ULV-14'
-   ],
+   ex: 'Antibodies to desmoglein 3, sometimes with desmoglein 1, are those of pemphigus vulgaris, and the blister forms within the epithelium. Mucous membrane pemphigoid is the most tempting wrong choice because it also blisters the mouth, but it targets hemidesmosome proteins and splits beneath the epithelium.',
+   why: ["Correct. Pemphigus vulgaris antibodies target desmoglein 3 and sometimes also desmoglein 1.","Its antibodies attack hemidesmosome components, chiefly BP180 and BP230, rather than desmogleins.","It is marked by a linear band of IgA alone along the basement membrane, not by desmoglein antibodies.","Its picture is a band of T lymphocytes with basal cell degeneration, not desmoglein antibodies."],
+   cue: 'Desmoglein points to pemphigus; BP180 and BP230 point to pemphigoid.',
+   refs: ["ULV-12","ULV-14","ULV-16","WRL-12"],
    cc: 'CC4',
    fk: 'FK5',
    cog: 1,
@@ -1991,37 +1948,14 @@ const items = [
    },
    added: '2026-12-27',
    id: 'b-opath-0196',
-   pbox: {
-     patient: 'Male, 58 years old',
-     cc: `"This sore on my tongue won't heal." (2 months)`,
-     hx: [
-       'Hypertension; lisinopril 20 mg daily',
-       'Smokes 1 pack daily for 30 years',
-       'Drinks 3 beers nightly; truck driver'
-     ],
-     findings: [
-       'BP 138/86 mmHg, pulse 78/min',
-       'Right lateral tongue, middle third: 1.6 cm ulcer extending 8 mm medially',
-       'Raised border; barely tender; no palpable neck nodes'
-     ]
-   },
-   stem: 'Biopsy confirms squamous cell carcinoma. Which first-station lymph node groups are at risk for metastatic spread?',
-   choices: [
-     'Right submandibular and jugulodigastric nodes only',
-     'Bilateral submandibular and jugulodigastric nodes',
-     'Bilateral submental lymph nodes exclusively',
-     'Bilateral lower posterior cervical nodes first'
-   ],
+   pbox: {"patient":"Male, 58 years old","cc":"\"This sore on my tongue won't heal.\" (2 months)","hx":["Hypertension; lisinopril 20 mg daily","Smokes 1 pack daily for 30 years","Drinks 3 beers nightly; truck driver"],"findings":["BP 138/86 mmHg, pulse 78/min","Right side of tongue, middle third: 2.2 cm ulcer running from the lateral border to the midline","Raised border; barely tender; no palpable neck nodes"]},
+   stem: 'Biopsy confirms squamous cell carcinoma. Which first-station lymph nodes need to be considered at risk of spread?',
+   choices: ["Submandibular and jugulodigastric nodes on the right side","Submandibular and jugulodigastric nodes on both sides","Lower posterior cervical nodes on the right side","Submental nodes on both sides"],
    answer: 1,
    fixed: false,
-   ex: 'Marginal lymphatics of the outer tongue third drain to same-side submandibular and jugulodigastric first-echelon nodes, while central lymphatics of the inner two-thirds connect to both sides of the neck. Because this ulcer extends 8 mm medially from the lateral margin—past the 5 mm clinical guide—it carries increased risk for bilateral spread. Ipsilateral nodes alone are the most tempting wrong pick, missing the medial extension into bilateral central channels.',
-   why: [
-     'This fits a lesion confined within 5 mm of the right margin, but 8 mm medial extension increases bilateral nodal risk.',
-     'Correct. First-echelon submandibular and jugulodigastric nodes on both sides are at risk once medial extension exceeds 5 mm.',
-     'Submental nodes mainly drain the tip of the tongue, so involvement from a middle lateral ulcer is uncommon.',
-     'Lower posterior cervical nodes are second-station nodes reached after first-station submandibular and jugulodigastric drainage.'
-   ],
-   cue: 'Past 5 mm from the tongue edge: check both sides of the neck.',
+   ex: 'Lymphatics at the tongue margin drain to same-side submandibular and jugulodigastric nodes, while central lymphatics drain to both sides of the neck. This cancer runs from the lateral border to the midline, well past the 5 mm mark linked to bilateral spread. The right-sided pair alone is the most tempting wrong answer because it would fit a tumor confined to the margin.',
+   why: ["These are at risk, but a tumor reaching the midline also involves central lymphatics that drain to the left side.","Correct. The tumor runs far past 5 mm medial to the lateral border and reaches the midline, so both sides are at risk.","Posterior cervical nodes are second-station nodes, not the first-station groups.","Submental nodes mainly drain the tongue tip, not a tumor of the middle third."],
+   cue: 'Tongue cancer reaching toward the midline: think of both sides of the neck.',
    refs: [
      'LYM-4',
      'OCA-6'
@@ -2213,23 +2147,13 @@ const items = [
        'Lower lip sensation normal'
      ]
    },
-   stem: 'According to the Front Oncol 2021 meta-analysis, what is the pooled recurrence rate after conservative treatment (enucleation, curettage, or marsupialization) for intraosseous ameloblastoma?',
-   choices: [
-     '5%',
-     '12%',
-     '30%',
-     '60%'
-   ],
-   answer: 2,
-   fixed: true,
-   ex: 'In the Front Oncol 2021 meta-analysis of 20 studies and 942 cases, conservative surgery had a pooled recurrence rate of 30% (95% CI 23% to 39%), compared with 12% (95% CI 9% to 16%) for aggressive treatment, mainly resection. Choosing 12% is the most tempting error because it comes from the same study, but it reflects aggressive resection rather than conservative procedures. That 18-percentage-point gap—2.5 times higher conservatively—helps counsel patients weighing smaller surgery against recurrence.',
-   why: [
-     'Far below the pooled estimate and outside the confidence interval for either conservative or aggressive surgery.',
-     'This is the pooled recurrence rate after aggressive treatment (mainly resection), not conservative surgery, in the same meta-analysis.',
-     'Correct. Pooled recurrence after conservative treatment (enucleation, curettage, or marsupialization) was 30% (95% CI 23% to 39%).',
-     'Too high; this doubles the pooled 30% estimate and sits well above its 39% upper confidence bound.'
-   ],
-   cue: 'Front Oncol 2021: conservative surgery recurs at 30%, aggressive resection at 12%.',
+   stem: 'He asks how enucleation and curettage compare with resection in a meta-analysis. Which answer is most accurate?',
+   choices: ["It recurs considerably more often, so he would need follow-up for many years","It recurs as often as after resection, because the tumor is benign","It recurs more often, but follow-up can end once the bone has filled in","It recurs no more often, as long as the cavity is thoroughly curetted"],
+   answer: 0,
+   fixed: false,
+   ex: 'In a 2021 Front Oncol meta-analysis of 942 intraosseous ameloblastomas, recurrence was 30% after enucleation, curettage, or marsupialization and 12% after aggressive treatment, mainly resection. He can weigh the smaller surgery, but he should know it recurs more often and needs long follow-up. Expecting equal results because the tumor is benign is the most tempting error.',
+   why: ["Correct. Pooled recurrence was 30% after conservative surgery versus 12% after mainly resection, and long follow-up is needed.","A benign label does not mean equal results; conservative surgery was followed by recurrence far more often.","Recurrence is higher, but bone healing does not end the need for long follow-up.","Curettage was part of the conservative group, which recurred more often than the resection group."],
+   cue: 'Ameloblastoma: the smaller surgery recurs more, so follow for a long time.',
    refs: [
      'OTU-3'
    ],
@@ -2249,45 +2173,15 @@ const items = [
    id: 'b-opath-0201',
    lec: 'opath',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 34 years old',
-     cc: '"My lower left jaw aches and tingles." (6 weeks)',
-     hx: [
-       'Head and neck radiation 9 years ago',
-       'Allergies; cetirizine 10 mg daily',
-       'No known drug allergies',
-       'Never smoked'
-     ],
-     findings: [
-       'BP 124/78 mmHg, pulse 74/min',
-       'Tender, firm left posterior mandibular swelling',
-       'Left lower lip paresthesia',
-       'Ulceration over intact teeth 18 and 19'
-     ]
-   },
-   stem: 'Imaging is ordered for suspected jaw malignancy. Which radiographic finding may be the earliest sign of the leading diagnosis?',
-   choices: [
-     'Multiple punched-out radiolucencies lacking a rim',
-     'Poorly marginated sclerosis at a carious root apex',
-     'Dense opacity fused to a root with a thin halo',
-     'Symmetric widening of the periodontal ligament space'
-   ],
-   answer: 3,
+   pbox: {"patient":"Male, 34 years old","cc":"\"My lower left jaw aches and tingles.\" (6 weeks)","hx":["Head and neck radiation 9 years ago","Allergies; cetirizine 10 mg daily","No known drug allergies","Never smoked"],"findings":["BP 124/78 mmHg, pulse 74/min","Tender, firm left posterior mandibular swelling","Left lower lip paresthesia","Gingival ulceration beside teeth 18 and 19"]},
+   stem: 'Imaging is ordered for suspected osteosarcoma. Which radiographic finding may be its earliest sign?',
+   choices: ["Symmetric widening of the periodontal ligament space","Sunburst pattern of new bone beyond the cortex","Small punched-out radiolucency with no sclerotic rim","Ragged destruction of the inferior border of the mandible"],
+   answer: 0,
    fixed: false,
-   ex: 'Age in the fourth decade, prior head and neck radiation, posterior mandibular swelling, pain, paresthesia, and mucosal ulceration point strongly to osteosarcoma of the jaw. Symmetric widening of the periodontal ligament space may be its earliest radiographic sign, preceding obvious destructive or sunburst changes. Punched-out radiolucencies without a rim are the most tempting distractor because they represent another malignancy, multiple myeloma, rather than the early feature of osteosarcoma.',
-   why: [
-     'Multiple punched-out radiolucencies with no sclerotic rim suggest multiple myeloma, not an early sign of osteosarcoma.',
-     'Poorly marginated periapical sclerosis at a carious tooth describes condensing osteitis, a benign reaction to pulpal inflammation.',
-     'A dense radiopaque mass fused to the root with a thin radiolucent halo describes cementoblastoma, a benign odontogenic tumor.',
-     'Correct. Symmetric periodontal ligament space widening can be the earliest radiographic finding in jaw osteosarcoma.'
-   ],
-   cue: 'Early jaw osteosarcoma: look for evenly widened PDL space before sunburst bone.',
-   refs: [
-     'FOB-12',
-     'FOB-14',
-     'FOB-10',
-     'OTU-11'
-   ],
+   ex: 'Jaw osteosarcoma favors the posterior mandible, peaks in the third and fourth decades, can follow head and neck radiation, and presents with pain, swelling, paresthesia, and ulceration. Its earliest radiographic sign may be symmetric widening of the periodontal ligament space. The sunburst pattern is the most tempting wrong answer because it is the best-known image, yet it is not pathognomonic in the jaws.',
+   why: ["Correct. Even widening of the periodontal ligament space can be the first radiographic sign of jaw osteosarcoma.","A sunburst reaction may occur, but it is not specific in the jaws and is not the change described as earliest.","Punched-out radiolucencies without a rim are described with multiple myeloma of the jaws.","Cortical destruction is seen in jaw osteosarcoma, but it is not the change described as earliest."],
+   cue: 'Jaw osteosarcoma: an evenly widened ligament space may come before any sunburst.',
+   refs: ["FOB-12","FOB-14"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -2414,23 +2308,13 @@ const items = [
        'Symmetric parotids; normal facial motion'
      ]
    },
-   stem: 'Each of the following is recommended by the NIDCR for managing her dry mouth and protecting her teeth EXCEPT one. Which is the EXCEPTION?',
-   choices: [
-     'Brushing with fluoride toothpaste and nightly gel',
-     'Sipping small amounts of water throughout the day',
-     'Selecting sugar-free gum, candy, and soda',
-     'Scheduling dental exams and cleanings once yearly'
-   ],
+   stem: 'Each of the following is appropriate advice for her dry mouth and teeth EXCEPT one. Which is the EXCEPTION?',
+   choices: ["Brushing with fluoride toothpaste and adding a fluoride gel","Sipping small amounts of water throughout the day","Chewing sugar-free gum to keep the mouth moist","Sucking on regular lemon drops to stimulate saliva"],
    answer: 3,
    fixed: false,
-   ex: 'Reduced saliva diminishes acid buffering, carbohydrate clearance, and remineralization, markedly raising caries risk in Sjogren disease. The NIDCR advises dental exams and cleanings at least twice a year—not once yearly—along with fluoride toothpaste, asking about fluoride rinse, nightly gel, or varnish, sipping water regularly, and choosing sugar-free products. Once-yearly recall fails because dry mouth accelerates decay and requires closer preventive monitoring; selecting sugar-free candy is tempting to misread as harmful, yet sugar-free choices avoid cariogenic sugars.',
-   why: [
-     'Recommended by the NIDCR; fluoride toothpaste and discussing nightly fluoride gel, rinse, or varnish protect against decay.',
-     'Recommended by the NIDCR; frequent small sips of water throughout the day help relieve oral dryness.',
-     'Recommended by the NIDCR; sugar-free gum, candy, and soda avoid added sugars in a decay-prone dry mouth.',
-     'Correct. The NIDCR advises visiting a dentist at least twice a year, so once-yearly exams fall short.'
-   ],
-   cue: 'Sjogren home care (NIDCR): water, fluoride, sugar-free, and dentist twice a year or more.',
+   ex: 'Low saliva flow weakens acid buffering, carbohydrate clearance, and remineralization, which raises caries and erosion risk in Sjogren disease. Care includes fluoride, sips of water, sugar-free products, and dental visits at least twice a year. Regular lemon drops are the trap: they may seem a handy way to get saliva going, but they add sugar and acid.',
+   why: ["Appropriate; fluoride toothpaste and gel help protect teeth that are at high risk of decay.","Appropriate; frequent sips of water are advised to ease a dry mouth.","Appropriate; sugar-free products avoid adding sugar in a mouth prone to decay.","Correct. Regular lemon drops bring sugar and acid to a mouth that cannot clear or buffer them well."],
+   cue: 'Dry mouth care: water, fluoride, and sugar-free; skip sour sugared candy.',
    refs: [
      'SGL-4',
      'CAR-6'
@@ -2467,7 +2351,7 @@ const items = [
        'No palpable cervical lymph nodes'
      ]
    },
-   stem: 'According to a Medicine 2016 review, about what percentage of patients with Sjogren syndrome develop non-Hodgkin lymphoma?',
+   stem: 'According to a 2016 report (Medicine 2016), about what percentage of patients with Sjogren disease develop non-Hodgkin lymphoma?',
    choices: [
      'About 0.5%',
      'About 5%',
@@ -2476,14 +2360,9 @@ const items = [
    ],
    answer: 1,
    fixed: true,
-   ex: 'A Medicine 2016 review reports that B-cell non-Hodgkin lymphoma—predominantly MALT lymphoma of the salivary glands—develops in roughly 5% of patients with Sjogren syndrome, representing a 7- to 19-fold increase over the general population and the highest lymphoma risk among systemic autoimmune diseases. About 20% is the most tempting wrong choice because it overstates the population lymphoma risk fourfold.',
-   why: [
-     'Too low; this understates the cited lymphoma incidence by roughly a factor of ten.',
-     'Correct. Roughly 5% of patients with Sjogren syndrome develop B-cell non-Hodgkin lymphoma per the Medicine 2016 review.',
-     'Too high; this overstates the overall Sjogren lymphoma incidence roughly fourfold.',
-     'Too high; this overstates the overall Sjogren lymphoma incidence roughly tenfold.'
-   ],
-   cue: 'Sjogren lymphoma: roughly 5% overall, which is 7 to 19 times population risk.',
+   ex: 'About 5% of people with Sjogren disease develop B-cell non-Hodgkin lymphoma, mostly as MALT lymphoma of the salivary glands. That is 7 to 19 times the general population risk, the highest among systemic autoimmune diseases. About 20% is the most tempting wrong choice, but it is roughly four times the risk in Sjogren disease.',
+   why: ["Too low; the risk is about ten times higher than this.","Correct. About 5% develop B-cell non-Hodgkin lymphoma, mostly MALT lymphoma of the salivary glands.","Too high; this is about four times the risk in Sjogren disease.","Too high; this is about ten times the risk in Sjogren disease."],
+   cue: 'Sjogren and lymphoma: about 5%, which is 7 to 19 times the usual risk.',
    refs: [
      'SGL-6'
    ],
@@ -2572,23 +2451,13 @@ const items = [
        'Fair hygiene; no cervical nodes'
      ]
    },
-   stem: 'She prefers an oral tablet and takes no interacting drugs. What is the recommended fluconazole regimen?',
-   choices: [
-     '200 mg day 1, then 100 mg daily, at least 14 days',
-     '200 mg day 1, then 100 mg daily, at least 7 days',
-     '100 mg day 1, then 50 mg daily, at least 14 days',
-     '200 mg day 1, then 200 mg daily, at least 14 days'
-   ],
+   stem: 'She prefers an oral tablet and takes no interacting drugs. Which fluconazole regimen is appropriate?',
+   choices: ["200 mg the first day, then 100 mg daily for at least 14 days","200 mg the first day, then 100 mg daily for a total of 5 days","400 mg once daily for at least 14 days","400 mg once daily for a total of 5 days"],
    answer: 0,
    fixed: false,
-   ex: 'Wipeable white palatal plaques leaving a red base in an inhaled-corticosteroid user represent pseudomembranous candidiasis. Without warfarin or other interacting drugs, oral fluconazole may be used at 200 mg on day 1, then 100 mg once daily for at least 2 weeks (14 days; 1,500 mg total over 14 days) to lower relapse risk. The 7-day option is the most tempting wrong answer because the doses match, but stopping before 2 weeks increases the risk of relapse.',
-   why: [
-     'Correct. Fluconazole for oropharyngeal candidiasis is 200 mg on day 1 followed by 100 mg daily for at least 2 weeks (14 days).',
-     'The day-1 and daily doses are right, but stopping at 7 days falls short of the 2-week minimum advised to cut relapse risk.',
-     'Both the day-1 loading dose and the daily maintenance dose are half of the recommended regimen.',
-     'The day-1 loading dose is correct, but continuing 200 mg daily doubles the recommended 100 mg maintenance dose.'
-   ],
-   cue: 'Fluconazole for thrush: 200 load, 100 daily, at least 14 days (1,500 mg total).',
+   ex: 'Wipeable white plaques leaving red mucosa in an inhaled-corticosteroid user fit pseudomembranous candidiasis. With no interacting drug, oral fluconazole can be given as a 200 mg first dose, then 100 mg daily, continued for 2 weeks or more to reduce relapse. Stopping at 5 days is the most tempting wrong answer because the doses match.',
+   why: ["Correct. A 200 mg first dose, then 100 mg daily for at least 2 weeks, is the regimen that reduces relapse.","The doses are right, but the course stops well short of the 2 weeks advised to reduce relapse.","The 2-week course is right, but 400 mg daily is four times the 100 mg maintenance dose.","This pairs four times the usual maintenance dose with a course too short to reduce relapse."],
+   cue: 'Fluconazole for thrush: 200 mg, then 100 mg daily, for at least 2 weeks.',
    refs: [
      'AF-2',
      'WRL-7',
@@ -2630,23 +2499,13 @@ const items = [
        'No cervical lymphadenopathy'
      ]
    },
-   stem: 'According to Lu 2021 and NIDCR guidance, what is the most appropriate next step?',
-   choices: [
-     'Discharge because the smear confirms candidiasis',
-     'Biopsy the plaque to confirm the diagnosis',
-     'Reassure because reduced redness shows full cure',
-     'Observe as harmless healed frictional keratosis'
-   ],
-   answer: 1,
+   stem: 'Based on Lu 2021, what is the most appropriate next step?',
+   choices: ["Obtain a biopsy of the remaining plaque","Repeat the Candida smear in 3 months","Remove the plaque by laser ablation","Stop smoking and reassess in 6 months"],
+   answer: 0,
    fixed: false,
-   ex: 'Chronic hyperplastic candidiasis is confirmed only when Candida hyphae are found in tissue and the plaque disappears completely after antifungal therapy. Here, treatment turned a speckled red-and-white plaque into a persistent uniform white plaque, which is how a Candida-colonized erythroleukoplakia can behave. The most tempting wrong answer is discharging based on the positive smear, because Candida is a normal commensal and its presence alone does not rule out underlying dysplasia. Biopsy is required because Lu 2021 reports a 9–40% malignant transformation rate for Candida-infected speckled leukoplakia.',
-   why: [
-     'Relying on the smear ignores that Candida is a common commensal; hyphae alone cannot prove pure fungal infection when a plaque fails to vanish after therapy.',
-     'Correct. Because the lesion did not clear completely after antifungal therapy, it must be treated as a persistent leukoplakia and biopsied to exclude dysplasia or carcinoma.',
-     'Assuming fading redness means cure overlooks that antifungals can convert an erythroleukoplakia into a homogeneous white plaque while leaving abnormal epithelium behind.',
-     'Calling this frictional keratosis misses that no source of mechanical rubbing was found, and persistent unexplained white plaques require diagnosis rather than dismissal.'
-   ],
-   cue: "White plaque still there after antifungals? Don't trust the smear—biopsy it.",
+   ex: 'Chronic hyperplastic candidiasis is confirmed only when hyphae are present and the plaque resolves completely with antifungals, so a remaining plaque is unexplained. A red-and-white lesion that turns uniformly white after treatment may still be a Candida-colonized potentially malignant lesion, and it needs biopsy. Stopping smoking and rechecking later is the most tempting wrong choice, but suspicious lesions are biopsied when recognized.',
+   why: ["Correct. A plaque that persists after antifungal therapy is not confirmed as candidiasis and needs histology.","Candida is a commensal, and another smear cannot show what the epithelium is doing; waiting delays diagnosis.","Ablation destroys the tissue without showing what it is, and a leukoplakia's meaning depends on the biopsy.","Stopping smoking is worthwhile, but a suspicious plaque is biopsied when recognized, not watched for months."],
+   cue: "Plaque still there after antifungals: biopsy it.",
    refs: [
      'WRL-9',
      'WRL-8',
@@ -2671,37 +2530,14 @@ const items = [
    },
    added: '2026-12-28',
    checked: null,
-   pbox: {
-     patient: 'Male, 3 years old',
-     cc: `"He has fever and won't drink." (3 days)`,
-     hx: [
-       'Healthy; vaccines up to date',
-       'No drug allergies'
-     ],
-     findings: [
-       'Temperature 38.8 °C; tender submandibular nodes',
-       'Small ulcers on soft palate and tonsillar pillars',
-       'Gingiva pale pink, no swelling or bleeding',
-       'Hands, feet, and trunk clear'
-     ]
-   },
-   stem: 'A clinician excludes primary herpetic gingivostomatitis (PHGS). Based on the Huang 2020 inpatient series, which evaluation is most accurate?',
-   choices: [
-     'Supported; PHGS ulcers occur mainly in the anterior mouth',
-     'Supported; PHGS consistently produces swollen, bleeding gums',
-     'Unsupported; PHGS can lack anterior ulcers or gingivitis',
-     'Unsupported; herpangina produces blisters on palms and soles'
-   ],
-   answer: 2,
-   fixed: true,
-   ex: 'Although generalized gingivitis and anterior ulcers are key diagnostic clues when present, their absence does not rule out PHGS. In the Huang 2020 series of 185 hospitalized children with PHGS, ulcers appeared at similar rates anteriorly (65.4%) and posteriorly (63.2%), and gum swelling or bleeding occurred in 67.6%—so roughly one-third lacked gingival signs. Claiming PHGS always causes swollen, bleeding gums is the most tempting error because acute marginal gingivitis is the classic bedside clue. In that same cohort, half of unrecognized PHGS cases were first mislabeled as herpangina or hand-foot-and-mouth disease.',
-   why: [
-     'This relies on an overstated rule; Huang 2020 found anterior (65.4%) and posterior (63.2%) ulcers occurred at nearly equal frequency in hospitalized PHGS.',
-     'This treats a classic clue as universal; gingival swelling or bleeding appeared in 67.6% of Huang 2020 inpatients, meaning nearly one-third did not show it.',
-     'Correct. Because absent anterior ulcers and absent gingival swelling both occurred in the Huang 2020 inpatient series, neither feature reliably excludes PHGS.',
-     'This confuses herpangina with hand-foot-and-mouth disease, the enterovirus illness that adds blisters on the extremities.'
-   ],
-   cue: 'Gingivitis flags PHGS, yet missing it never rules it out.',
+   pbox: {"patient":"Male, 3 years old","cc":"\"He has fever and won't drink.\" (3 days)","hx":["Healthy; vaccines up to date","No drug allergies"],"findings":["Temperature 38.8 °C; tender submandibular nodes","Small ulcers on soft palate and tonsillar pillars","Front of mouth not yet examined; child resisting","Hands, feet, and trunk clear"]},
+   stem: 'Which finding on closer examination would most favor primary herpes simplex infection over herpangina?',
+   choices: ["Swollen, bleeding gums and ulcers on the front of the tongue","More small ulcers spreading over the uvula and both tonsils","Larger and more tender lymph nodes under both sides of the jaw","Dry, cracked lips with a thick white coating on the tongue"],
+   answer: 0,
+   fixed: false,
+   ex: 'So far, fever with ulcers on the soft palate and tonsillar pillars fits herpangina best. Primary herpetic gingivostomatitis adds gum swelling, bleeding, and anterior ulcers, so finding them would shift the diagnosis. Their absence would not exclude it, since in one inpatient series about a third had no gum signs. More ulcers at the back is the tempting wrong answer, yet that is herpangina\'s usual site.',
+   why: ["Correct. Primary herpes adds generalized marginal gingivitis and anterior ulcers, while herpangina typically stays posterior.","The back of the mouth is the typical site of herpangina, so more ulcers there do not point to herpes.","Enlarged nodes can accompany primary herpes, but the gum and anterior mouth findings are what set it apart.","These may reflect poor fluid intake and do not show which virus is responsible."],
+   cue: 'Gums and front of the mouth point to herpes; the back points to herpangina.',
    refs: [
      'ULV-8',
      'ULV-10'
@@ -2736,22 +2572,12 @@ const items = [
      ]
    },
    stem: 'Which counseling statement about discontinuing continuous antiviral therapy is most accurate?',
-   choices: [
-     'Stopping often triggers toxic epidermal necrolysis',
-     'A clear year establishes lasting immunity to flares',
-     'Daily antibiotics block the viral trigger afterward',
-     'Episodes often return after stopping the drug'
-   ],
-   answer: 3,
+   choices: ["Flares often return once the daily drug is stopped","A flare-free year makes later flares unlikely off the drug","Antiviral cream at each lip tingle works as well as tablets","Short courses begun when the rash appears work as well"],
+   answer: 0,
    fixed: false,
-   ex: 'Continuous oral antiviral prophylaxis is first-line for preventing recurrent erythema multiforme (EM), particularly when herpes simplex virus (HSV) triggers attacks. However, suppression controls recurrences only while taken, so episodes frequently return after stopping the drug. A clear year establishing lasting immunity is the most tempting wrong answer, because a long symptom-free stretch feels like a permanent cure. Patients should decide on stopping with the understanding that flares commonly resume.',
-   why: [
-     'EM is generally considered distinct from drug-triggered SJS and toxic epidermal necrolysis, and stopping an antiviral is not reported to convert EM into TEN.',
-     'This mistakes prolonged suppression for permanent resolution; recurrent EM frequently flares again once continuous antiviral therapy ends.',
-     'This matches an antibacterial agent against a viral trigger; cold sores are caused by HSV, so antibiotics do not suppress them.',
-     'Correct. Continuous oral antivirals lower recurrence frequency while used, but attacks commonly come back after discontinuation.'
-   ],
-   cue: 'Antivirals press pause on recurrent EM—they rarely hit delete.',
+   ex: 'Continuous oral antiviral prophylaxis is first-line for recurrent erythema multiforme, especially when herpes simplex triggers it. It reduces recurrences while taken, but they are frequent once it is stopped, so she should stop knowing flares may resume. A flare-free year is the most tempting reason to expect lasting freedom, yet it does not show the tendency has gone.',
+   why: ["Correct. Continuous antiviral prophylaxis lowers recurrences while it is taken, and flares are frequent once it stops.","A quiet year on treatment does not show the tendency has gone; recurrence is frequent after stopping.","Topical acyclovir is used early for cold sores; it is not the preventive regimen for recurrent erythema multiforme.","Continuous prophylaxis is first-line for prevention; a course started at the rash begins after the attack has."],
+   cue: 'Antivirals hold recurrent erythema multiforme back; stopping often lets it return.',
    refs: [
      'ULV-17',
      'ULV-18',
@@ -2977,20 +2803,8 @@ const items = [
    },
    added: '2026-12-28',
    checked: null,
-   pbox: {
-     patient: 'Male, 31 years old',
-     cc: '"I feel fullness when swallowing." (4 months)',
-     hx: [
-       'Healthy; no medications',
-       'Never smoked; no drug allergies'
-     ],
-     findings: [
-       'Posterior midline tongue base near foramen cecum: 1.8 cm smooth solid mass',
-       'Intact overlying mucosa; no neck swelling',
-       'Radionuclide imaging confirms lingual thyroid; neck bed not yet assessed'
-     ]
-   },
-   stem: 'Approximately what proportion of patients with lingual thyroid lack orthotopic thyroid tissue in the normal neck bed?',
+   pbox: {"patient":"Male, 31 years old","cc":"\"I feel fullness when swallowing.\" (4 months)","hx":["Healthy; no medications","Never smoked; no drug allergies"],"findings":["Posterior midline tongue base near foramen cecum: 1.8 cm smooth solid mass","Intact overlying mucosa; no neck swelling","No thyroid imaging or blood tests yet"]},
+   stem: 'If the mass is ectopic thyroid, about how likely is it that he has no thyroid tissue in the normal neck position?',
    choices: [
      '20–30%',
      '45–55%',
@@ -2999,14 +2813,9 @@ const items = [
    ],
    answer: 2,
    fixed: true,
-   ex: 'About 70–80% of patients with a lingual thyroid have no orthotopic thyroid tissue in the neck, which is why the expected thyroid bed must be assessed before surgical excision; patients with little or no neck tissue require supplemental thyroid hormone afterward. The most tempting wrong answer is 20–30%, which flips the figure to the minority who still retain normal thyroid tissue. Do not confuse this with the roughly 90% of ectopic thyroid cases that occur at the base of the tongue.',
-   why: [
-     'This is the inverse complement (100% minus 70–80%): only about 20–30% still have orthotopic thyroid tissue in the expected neck bed.',
-     'This underestimates how often normal thyroid tissue fails to descend; absence occurs in the clear majority of lingual thyroid cases.',
-     'Correct. Roughly 70–80% of patients with lingual thyroid lack orthotopic thyroid tissue, making preoperative neck evaluation essential.',
-     'This confuses the proportion lacking normal neck tissue with the approximately 90% of reported ectopic thyroid cases located at the tongue base.'
-   ],
-   cue: '90% ectopic at tongue base; 70–80% have NO thyroid in the neck.',
+   ex: 'Thyroid tissue is absent from its normal neck position in about 70% to 80% of people with a lingual thyroid, so the tongue mass may be their only thyroid. The neck is therefore assessed before any removal, and a person left with little or no tissue needs thyroid hormone. The 20% to 30% option is the most tempting wrong answer because it is the share who still have tissue in the neck.',
+   why: ["Too low; this is roughly the share who still have thyroid tissue in the neck, not the share who lack it.","Too low; thyroid tissue is missing from the neck in a much clearer majority.","Correct. Most people with a lingual thyroid have no thyroid tissue in the normal position.","Too high; a sizable minority, about 20% to 30%, do have thyroid tissue in the neck."],
+   cue: 'Lingual thyroid: 70% to 80% have no thyroid in the neck.',
    refs: [
      'DVC-11'
    ],
@@ -3131,37 +2940,13 @@ const items = [
    added: '2026-12-28',
    checked: null,
    id: 'b-opath-0218',
-   pbox: {
-     patient: 'Male, 62 years old',
-     cc: '"My roof of mouth looks pale and bumpy." (unknown duration)',
-     hx: [
-       'Smokes a tobacco pipe daily for 25 years (conventional, never reverse)',
-       'Hypertension; amlodipine 5 mg daily',
-       'No pain, bleeding, or drug allergies'
-     ],
-     findings: [
-       'BP 132/80 mm Hg; pulse 70/min',
-       'Hard palate: diffuse gray-white thickened mucosa with multiple papules',
-       'Each papule shows a small punctate red center',
-       'Remainder of oral mucosa intact; no ulcers or neck nodes'
-     ]
-   },
+   pbox: {"patient":"Male, 62 years old","cc":"\"My roof of mouth looks pale and bumpy.\" (unknown duration)","hx":["Smokes a pipe daily for 25 years","Hypertension; amlodipine 5 mg daily","No pain, bleeding, or drug allergies"],"findings":["BP 132/80 mm Hg; pulse 70/min","Hard palate: diffuse gray-white thickened mucosa with multiple papules","Each papule shows a small punctate red center","Remainder of oral mucosa intact; no ulcers or neck nodes"]},
    stem: 'Which statement best describes the malignant risk and management of this palatal finding?',
-   choices: [
-     'High malignant risk; perform incisional biopsy today',
-     'Premalignant fungal plaque; prescribe oral antifungals',
-     'Low risk; quit pipe smoking and examine whole mouth',
-     'Same cancer risk as reverse smoking; excise completely'
-   ],
-   answer: 2,
-   ex: "Conventional pipe smoking produces nicotine stomatitis (smoker's palate): a heat- and chemical-driven hyperkeratosis with inflamed minor salivary gland duct openings appearing as red-centered papules. It is reversible once smoking stops and is generally not linked to dysplasia or malignancy—unlike reverse smoking, which concentrates heat and chemicals and raises cancer risk. Still, it signals heavy tobacco exposure, so the rest of the mouth requires a thorough examination. The most tempting wrong choice equates conventional pipe smoking with reverse smoking, ignoring that only reverse smoking carries the elevated malignant risk.",
-   why: [
-     'Conventional nicotine stomatitis is generally not associated with dysplasia or malignancy and is reversible after removing the irritant.',
-     'This pattern reflects heat- and chemical-induced keratinization around minor salivary ducts, not a fungal infection.',
-     "Correct. Conventional smoker's palate has low malignant risk and resolves with cessation, yet signals heavy tobacco exposure requiring full oral inspection.",
-     'Reverse smoking concentrates heat and chemicals and increases malignant risk, whereas conventional pipe smoking does not carry that same risk.'
-   ],
-   cue: 'Gray-white palate + red dots (conventional pipe) = benign reversible nicotine stomatitis; still check the whole mouth (reverse smoking raises cancer risk).',
+   choices: ["Low risk; stop the pipe and examine the whole mouth","Low risk; reassure and review at the next routine recall","High risk; stop the pipe and biopsy the palate today","Moderate risk; stop the pipe and send a cytology brushing"],
+   answer: 0,
+   ex: "Gray-white thickened palatal mucosa with red-centered papules in a pipe smoker is nicotine stomatitis, a response to heat and chemicals involving the minor salivary ducts. It reverses when smoking stops and is generally not linked to dysplasia or cancer, although reverse smoking does raise that risk. Because it marks heavy tobacco use, all other oral mucosa is examined carefully. A same-day biopsy is the most tempting overreaction.",
+   why: ["Correct. Smoker's palate is reversible and generally not linked to cancer, but tobacco use calls for a full oral exam.","The palate change is low risk, but reassurance alone ignores the tobacco exposure and the rest of the mouth.","Pipe-related nicotine stomatitis is generally not associated with cancer, so urgent biopsy is not the first step.","This is not a moderate-risk lesion needing cytology; it is expected to reverse once the irritant is removed."],
+   cue: 'Red dots on a gray-white palate in a pipe smoker: reversible, but check the whole mouth.',
    refs: [
      'WRL-4'
    ],
@@ -3176,37 +2961,14 @@ const items = [
    id: 'b-opath-0219',
    lec: 'opath',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 3 years old',
-     cc: '"He gets fevers and mouth sores almost every month." (8 months)',
-     hx: [
-       'Fevers last 4 days, recurring every 3.5 weeks on schedule',
-       'Completely healthy and playful between episodes',
-       'No genital sores, eye redness, or chronic diarrhea'
-     ],
-     findings: [
-       'Three 4 mm gray-yellow ulcers with red halos on lower lip mucosa',
-       'Tender cervical lymphadenopathy and erythematous pharynx',
-       'No skin rash or upper respiratory congestion'
-     ]
-   },
-   stem: 'Which condition must be excluded before diagnosing PFAPA syndrome?',
-   choices: [
-     'Cyclic neutropenia',
-     'Behcet syndrome',
-     'Crohn disease',
-     'Celiac disease'
-   ],
+   pbox: {"patient":"Male, 3 years old","cc":"\"He gets fevers and mouth sores almost every month.\" (8 months)","hx":["Fevers last 4 days and return about every 3.5 weeks","Completely healthy and playful between episodes","Vaccines up to date; no daily medicines"],"findings":["Three 4 mm gray-yellow ulcers with red halos on lower lip mucosa","Tender cervical lymphadenopathy and erythematous pharynx","No cough or nasal congestion"]},
+   stem: 'Which condition most needs to be excluded before settling on the likely diagnosis?',
+   choices: ["Cyclic neutropenia","Behcet syndrome","Inflammatory bowel disease","Celiac disease"],
    answer: 0,
    fixed: false,
-   ex: 'Abrupt 4-day fevers starting before age 5 with clockwork periodicity, small aphthous ulcers, pharyngitis, and cervical adenitis without respiratory infection fit PFAPA syndrome. Clinical diagnostic criteria for PFAPA require excluding cyclic neutropenia first, because that hematologic disorder also produces recurrent aphthous-like ulcers on a regular cycle. Behcet syndrome is the most tempting wrong choice among systemic mimics, yet it classically brings genital ulcers, uveitis, and skin or joint signs that are absent here.',
-   why: [
-     'Correct. PFAPA diagnostic criteria specifically require ruling out cyclic neutropenia and upper respiratory tract infections.',
-     'Behcet syndrome is a systemic vasculitis presenting with recurrent genital ulcers, eye inflammation, skin lesions, and arthritis.',
-     'Crohn disease is an inflammatory bowel disease associated with aphthous-like ulcers, typically accompanied by gastrointestinal complaints.',
-     'Celiac disease is gluten-sensitive enteropathy that can accompany oral ulcers, not a clockwork childhood fever-and-pharyngitis syndrome.'
-   ],
-   cue: 'Clockwork kid fever plus mouth sores (PFAPA): rule out cyclic neutropenia first.',
+   ex: 'Fevers beginning before age 5 that return with clockwork regularity, with small aphthae, pharyngitis, and cervical adenopathy, fit PFAPA syndrome. Cyclic neutropenia must be excluded because it can also cause recurring aphthous-like ulcers. Behcet syndrome is the tempting systemic mimic, but it brings genital ulcers, uveitis, and skin or joint disease.',
+   why: ["Correct. It can also cause recurring aphthous-like ulcers, and it must be excluded before PFAPA is diagnosed.","This vasculitis brings recurrent oral and genital ulcers, uveitis, and skin or joint disease.","It can come with aphthous-like ulcers, but it is not the condition PFAPA requires excluding.","Gluten-sensitive enteropathy can accompany oral ulcers, but it is not the required exclusion for PFAPA."],
+   cue: 'Clockwork childhood fever with mouth sores: exclude cyclic neutropenia.',
    refs: [
      'ULV-7',
      'ULV-6',
@@ -3228,37 +2990,14 @@ const items = [
    id: 'b-opath-0220',
    lec: 'opath',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 38 years old',
-     cc: '"Brown spots came up inside my mouth, and I feel exhausted." (5 months)',
-     hx: [
-       'Weakness, low mood, and easy bruising over several months',
-       'Uses only occasional acetaminophen; never used tobacco',
-       'Skin has darkened gradually; no childhood freckling'
-     ],
-     findings: [
-       'BP 90/58 mm Hg, pulse 86 bpm',
-       'Diffuse brown macules on buccal mucosa, gingiva, tongue, and hard palate',
-       'No lip or perioral macules; no amalgam restorations'
-     ]
-   },
+   pbox: {"patient":"Male, 38 years old","cc":"\"Brown spots came up inside my mouth, and I feel exhausted.\" (5 months)","hx":["Weakness, low mood, and dizziness on standing for several months","Smokes a few cigarettes most weekends; takes ibuprofen occasionally","Skin has darkened gradually despite little sun"],"findings":["BP 90/58 mm Hg, pulse 86 bpm","Diffuse brown macules on buccal mucosa, gingiva, tongue, and hard palate","Teeth and periodontium otherwise unremarkable"]},
    stem: 'Which mechanism best explains the diffuse oral pigmentation?',
-   choices: [
-     'Submucosal deposition of drug precipitates after prolonged exposure',
-     'Tobacco-induced melanin release along the anterior facial gingiva',
-     'Germline STK11 mutation producing early perioral melanin deposits',
-     'Elevated pituitary ACTH and alpha-MSH after lost cortisol feedback'
-   ],
-   answer: 3,
+   choices: ["Pituitary ACTH and alpha-MSH overstimulating melanocytes","Drug and melanin complexes depositing in the oral tissues","Tobacco smoke provoking extra melanin in the basal layer","Inherited STK11 mutation producing freckle-like spots"],
+   answer: 0,
    fixed: false,
-   ex: 'New diffuse oral brown macules paired with skin darkening, hypotension, fatigue, weakness, low mood, and easy bruising point to Addison disease (primary adrenal insufficiency). Without cortisol negative feedback, the pituitary oversecretes ACTH and alpha-MSH from the same precursor, directly driving melanocytes to produce excess melanin. Drug-precipitate deposition is the most tempting wrong option because several medications darken the palate or mucosa, yet only occasional acetaminophen is reported here.',
-   why: [
-     'Drugs such as tetracyclines and minocycline deposit precipitates in the submucosa, but this history includes no implicated medication.',
-     "Smoker's melanosis affects chronic tobacco users, mainly on the anterior facial gingiva, and fades after stopping; no tobacco is used.",
-     'Peutz-Jeghers syndrome (STK11 mutation) causes early labial and perioral freckle-like macules with intestinal polyps, not adult hypotension.',
-     'Correct. Lost cortisol feedback increases pituitary ACTH and alpha-MSH, stimulating melanocytes across both skin and oral mucosa.'
-   ],
-   cue: 'Addison brown spots: no cortisol brake means excess ACTH and alpha-MSH.',
+   ex: 'New diffuse oral macules with skin darkening, low blood pressure, and weakness point to Addison disease, or primary adrenal insufficiency. With cortisol feedback lost, the pituitary puts out excess ACTH and alpha-MSH from one precursor, and melanocytes make more melanin. Tobacco is the tempting distraction because he smokes, but smoker\'s melanosis does not explain the systemic findings.',
+   why: ["Correct. With cortisol feedback lost, the pituitary puts out excess ACTH and alpha-MSH, which drive melanocytes.","Some drugs pigment the mouth this way, such as antimalarials and minocycline, but none appears in his history.","Smoker's melanosis favors the anterior facial gingiva and does not account for low blood pressure and weakness.","Peutz-Jeghers macules appear early in life, mainly on the lips and perioral skin, with intestinal polyps."],
+   cue: 'Addison: no cortisol brake, so ACTH and alpha-MSH darken skin and mouth.',
    refs: [
      'PGL-6',
      'PGL-5',
@@ -3282,23 +3021,13 @@ const items = [
    lec: 'opath',
    type: 'mcq',
    fmt: 'least',
-   stem: 'Based on site and distribution, which pigmented oral finding is LEAST likely to be primary mucosal melanoma?',
-   choices: [
-     'Diffuse contiguous brown patch across the hard palate',
-     'Non-contiguous brown bands sparing marginal gingiva',
-     'Unexplained solitary brown macule on maxillary gingiva',
-     'Persistent amelanotic mass on the maxillary gingiva'
-   ],
-   answer: 1,
+   stem: 'Each finding below has persisted for several months. Which is LEAST concerning for mucosal melanoma?',
+   choices: ["Separate brown bands along the facial gingiva of both arches","A solitary flat brown macule on the maxillary gingiva","A broad continuous brown patch covering the hard palate","A pink ulcerated nodule on the maxillary gingiva"],
+   answer: 0,
    fixed: false,
-   ex: 'Non-contiguous brown bands on the attached gingiva that spare the marginal border are classic for physiologic pigmentation, and non-contiguous diffuse pigment warrants less concern for melanoma than contiguous diffuse pigment. The amelanotic mass on the maxillary gingiva is the most tempting wrong answer because learners expect melanoma to be dark, yet amelanotic oral melanoma predominantly involves the maxillary gingiva and palate. Any persistent, unexplained solitary pigmented lesion still warrants biopsy regardless of site.',
-   why: [
-     'The hard palate is a top site for oral melanoma, and diffuse contiguous pigment is more concerning than non-contiguous spread.',
-     'Correct. Attached-gingiva pigment sparing the marginal border typifies physiologic pigmentation, and non-contiguous spread is less worrisome.',
-     'Maxillary gingiva is a primary site for mucosal melanoma, and persistent unexplained solitary pigment requires biopsy.',
-     'Amelanotic oral melanoma lacks dark color yet favors the maxillary gingiva and palate, so it remains high concern.'
-   ],
-   cue: 'Contiguous palate or upper gum raises alarm; non-contiguous bands sparing margins are usually physiologic.',
+   ex: 'Separate brown bands on the gingiva fit physiologic pigmentation, and noncontiguous diffuse pigment is less worrying than contiguous pigment. Oral melanoma is found most often on the hard palate and maxillary gingiva, has no single look, and may be amelanotic. The pink nodule is the most tempting wrong answer for learners who expect melanoma to be dark.',
+   why: ["Correct. Noncontiguous brown pigment on the gingiva fits physiologic pigmentation, the usual cause of multifocal oral pigment.","The maxillary gingiva is a top melanoma site, and a persistent unexplained solitary pigmented lesion is biopsied.","The hard palate is a top melanoma site, and contiguous diffuse pigment is more worrying than noncontiguous pigment.","Melanoma can be amelanotic and form a mass, so lack of color does not clear a lesion at this site."],
+   cue: 'Oral melanoma can be any look, even pink; separate gum bands are usually physiologic.',
    refs: [
      'PGL-9',
      'PGL-1'
@@ -3333,30 +3062,14 @@ const items = [
        'Pressing firmly with a glass slide causes no color change'
      ]
    },
-   stem: 'Which explanation best accounts for the absence of blanching?',
-   choices: [
-     'Congested blood trapped within dilated submucosal veins',
-     'Proliferating vessels of a benign vascular neoplasm',
-     'Pigment or extravasated blood lying outside vessels',
-     'Angiomatous gingival hyperplasia of Sturge-Weber syndrome'
-   ],
-   answer: 2,
+   stem: 'What is the most appropriate next step?',
+   choices: ["Biopsy it to exclude mucosal melanoma","Reassure him that it is a venous varix","Photograph it and recheck in 6 months","Record it as physiologic pigmentation"],
+   answer: 0,
    fixed: false,
-   ex: 'Diascopy displaces blood inside intact vessels, turning vascular lesions pale. When pressure fails to fade the color, the discoloration arises from extravasated blood (such as a hematoma) or non-vascular pigment (such as melanin) outside vessels. A dilated vein (varix) is the closest distractor because it shares the bluish-black hue, yet its blood stays intravascular and empties on pressure. Because this solitary maxillary gingival macule is persistent and unexplained, biopsy is still needed to rule out melanoma.',
-   why: [
-     'A varix contains blood inside a dilated, tortuous vein, so glass-slide pressure empties it and blanches the color.',
-     'Infantile hemangioma is a vascular tumor whose blood lies within vessels and blanches on diascopy; it also arises in infancy.',
-     'Correct. Only extravasated blood or pigment outside vessels fails to clear under glass-slide pressure.',
-     'Sturge-Weber gingival angiomatous enlargement is composed of blood-filled vessels that visibly blanch when pressed.'
-   ],
-   cue: 'No blanch on the slide means blood or pigment sits outside the vessels.',
-   refs: [
-     'PGL-12',
-     'DVC-18',
-     'STM-16',
-     'STM-17',
-     'PGL-9'
-   ],
+   ex: 'No color change on diascopy means the color is not from blood inside a vessel, so it is pigment or blood outside vessels. With no recent injury and no nearby amalgam, a solitary persistent macule is unexplained and is biopsied, and the maxillary gingiva is a common melanoma site. Calling it a varix is tempting because of the blue-black color, but a varix blanches.',
+   why: ["Correct. A persistent, unexplained solitary dark macule that does not blanch is biopsied to exclude melanoma.","A varix holds blood inside a dilated vein, so it would be expected to blanch under the slide.","Melanoma has no distinctive look, and a persistent unexplained solitary pigmented lesion is biopsied, not watched.","Physiologic pigmentation is a cause of multifocal or diffuse color and should not be assumed for a lone new spot."],
+   cue: 'A dark spot that will not blanch and has no clear cause gets a biopsy.',
+   refs: ["PGL-12","PGL-9","PGL-1","DVC-18","STM-16"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -3373,37 +3086,14 @@ const items = [
    id: 'b-opath-0223',
    lec: 'opath',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 49 years old',
-     cc: '"The firm bump inside my right cheek came back." (3 months)',
-     hx: [
-       'Same cheek bump was excised 9 months ago',
-       'Occasionally bites the right inner cheek during stressful weeks',
-       'Takes levothyroxine daily; never smoked'
-     ],
-     findings: [
-       'Firm, smooth, pink, sessile 8 mm nodule on right buccal mucosa',
-       'No ulceration, bleeding, drainage, or blanching on pressure',
-       'Fractured, sharp buccal edge on tooth 30'
-     ]
-   },
+   pbox: {"patient":"Female, 49 years old","cc":"\"The firm bump inside my right cheek came back.\" (3 months)","hx":["Same cheek bump was excised 9 months ago","Takes levothyroxine daily; never smoked"],"findings":["Firm, smooth, pink, sessile 8 mm nodule on right buccal mucosa","No ulceration, bleeding, drainage, or blanching on pressure","Fractured buccal cusp on tooth 30"]},
    stem: 'Which step paired with re-excision is most important to prevent another recurrence?',
-   choices: [
-     'Removing the source of chronic mechanical irritation',
-     'Excising the underlying minor salivary gland lobules',
-     'Taking wider margins for unencapsulated adipose tissue',
-     'Extending the margin to clear latent papillomavirus'
-   ],
+   choices: ["Restoring the broken buccal cusp on tooth 30","Widening the excision margin into normal mucosa","Removing the nearby minor salivary glands","Treating latent papillomavirus at the site"],
    answer: 0,
    fixed: false,
-   ex: 'A firm, smooth, pink, sessile cheek nodule points to an irritation fibroma, a reactive fibrous hyperplasia rather than a neoplasm. Reactive hyperplastic lesions usually do not return after excision, but frequent recurrence occurs if the ongoing trauma persists, so eliminating the offending mechanical irritant accompanies re-excision. Removing minor salivary glands is the most tempting wrong answer because cheek biting causes both lesions, yet a mucocele is soft, fluctuant, and bluish rather than firm and pink.',
-   why: [
-     'Correct. Reactive hyperplasias can recur repeatedly until the trauma source—here the fractured tooth edge and biting habit—is addressed.',
-     'Excising associated minor salivary glands prevents mucocele recurrence; mucoceles are translucent, bluish, soft swellings prone to rupturing and refilling.',
-     'Infiltrating lipomas are non-encapsulated tumors of mature adipocytes that can recur after inadequate excision, but lipomas are soft and yellowish.',
-     'Squamous papilloma is attributed to HPV 6 and 11 and presents with rough finger-like projections, not a smooth, firm fibrous nodule.'
-   ],
-   cue: 'Smooth firm cheek fibroma keeps returning: fix what rubs it, not just the bump.',
+   ex: 'A firm, smooth, pink, sessile cheek nodule beside a fractured cusp fits an irritation fibroma, a reactive lesion. These mostly do not return after excision, but recurrence can be frequent when the irritant remains, so the tooth is restored along with re-excision. Removing minor salivary glands is the most tempting wrong answer, but a mucocele is soft, fluctuant, and bluish.',
+   why: ["Correct. Irritation lesions can recur often when the trauma persists, so removing the irritant is part of treatment.","A wider margin does nothing to stop the broken cusp from injuring the cheek again.","Removing minor glands suits a mucocele, which is soft and bluish, not a firm pink nodule.","Papillomavirus is linked to squamous papilloma, which has finger-like projections, not a smooth nodule."],
+   cue: 'Fibroma back again: fix what rubs it.',
    refs: [
      'STM-5',
      'LSN-2',
@@ -3519,20 +3209,7 @@ const items = [
    id: 'b-opath-0226',
    lec: 'opath',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 8 years old',
-     cc: '"She has bumpy lips and small tongue bumps." (3 years)',
-     hx: [
-       'Normal height and weight; no marfanoid habitus',
-       'No nosebleeds, fatigue, or abdominal pain',
-       'No diagnosed conditions or daily medications'
-     ],
-     findings: [
-       'No skin darkening or diffuse oral brown macules',
-       'Thick, bumpy lips; smooth nodules on tongue and inner eyelids',
-       'Biopsy: mucosal neuromas; early prophylactic thyroidectomy planned'
-     ]
-   },
+   pbox: {"patient":"Female, 8 years old","cc":"\"She has bumpy lips and small tongue bumps.\" (3 years)","hx":["Normal height and weight; no marfanoid habitus","Vaccines up to date","No diagnosed conditions or daily medications"],"findings":["Thick, bumpy lips; smooth nodules on tongue and inner eyelids","Biopsy: mucosal neuromas","Referred physician plans thyroidectomy"]},
    stem: 'Which associated condition must be ruled out before the thyroidectomy?',
    choices: [
      'Adrenal insufficiency',
@@ -3542,14 +3219,9 @@ const items = [
    ],
    answer: 1,
    fixed: false,
-   ex: 'Bumpy lips with mucosal neuromas on the tongue and inner eyelids point to multiple endocrine neoplasia type 2B (MEN2B), even when marfanoid habitus has not appeared yet. Alongside aggressive, early-onset medullary thyroid carcinoma, MEN2B includes pheochromocytoma, which must be ruled out before prophylactic thyroidectomy is performed. Adrenal insufficiency tempts readers because both conditions affect the adrenal gland, yet Addison disease presents with diffuse hyperpigmentation and hypotension instead of mucosal neuromas.',
-   why: [
-     'Addison disease (primary adrenal insufficiency) produces diffuse brown pigmentation, fatigue, and hypotension, not neuromas or MEN2B.',
-     'Correct. Pheochromocytoma is part of MEN2B and must be ruled out before performing prophylactic thyroidectomy.',
-     'Colonic adenomatous polyposis characterizes Gardner syndrome (APC gene), which presents jaw osteomas and extra or impacted teeth.',
-     'Visceral arteriovenous malformations characterize Osler-Weber-Rendu syndrome (HHT), accompanied by frequent nosebleeds and red mucocutaneous telangiectases.'
-   ],
-   cue: 'MEN2B thyroid surgery prep: clear pheochromocytoma first.',
+   ex: 'Bumpy lips with mucosal neuromas of the tongue and inner eyelids point to multiple endocrine neoplasia type 2B, even without a marfanoid habitus. The syndrome carries early, aggressive medullary thyroid carcinoma, so the thyroid should be removed preventively very early in life, and pheochromocytoma must be ruled out before surgery. Adrenal insufficiency is the tempting wrong choice for those who link the syndrome with the adrenal gland, but it is not part of MEN2B.',
+   why: ["Primary adrenal insufficiency causes diffuse hyperpigmentation and is not a component of MEN2B.","Correct. Pheochromocytoma is part of MEN2B and is ruled out before the thyroid is removed.","Colonic polyposis belongs to Gardner syndrome, with jaw osteomas and dental anomalies, not mucosal neuromas.","Arteriovenous malformations belong to hereditary hemorrhagic telangiectasia, with telangiectases and nosebleeds."],
+   cue: 'MEN2B: clear pheochromocytoma before the thyroid comes out.',
    refs: [
      'STM-15',
      'PGL-6',
@@ -3693,22 +3365,12 @@ const items = [
      ]
    },
    stem: 'He asks if his tobacco-free quid can still cause oral submucous fibrosis or cancer. Which statement is most accurate?',
-   choices: [
-     'Lime drives cancer risk; chewing leaf and nut avoids it.',
-     'Areca nut is carcinogenic; abstaining is the best prevention.',
-     'Added tobacco drives risk; tobacco-free quid is harmless.',
-     'Betel leaf causes fibrosis; chewing nut alone is safe.'
-   ],
-   answer: 1,
+   choices: ["Areca nut by itself can cause both, so he should give up chewing it","Slaked lime carries the risk, so he should stop adding lime","Fibrosis is possible but cancer is not, so he should chew less","Betel leaf carries the risk, so he should chew the nut without it"],
+   answer: 0,
    fixed: false,
-   ex: 'Areca nut is classified as an independent Group I human carcinogen and is the only component of betel quid considered carcinogenic, whether tobacco is added or not. Stopping areca nut chewing is therefore the best strategy to prevent oral submucous fibrosis and lower risk. The most tempting wrong answer blames added tobacco, a common misconception that leaves tobacco-free chewers thinking their habit is safe.',
-   why: [
-     'Lime is one of the three main quid ingredients, but it is not the component classified as carcinogenic; removing it does not eliminate risk.',
-     'Correct. Areca nut itself causes cancer even without tobacco and is closely tied to oral submucous fibrosis, so stopping is best.',
-     'Patients often assume only tobacco causes oral cancer, yet betel quid raises cancer risk even when completely tobacco-free.',
-     'Betel leaf is not considered carcinogenic, and chewing areca nut alone still carries oral submucous fibrosis and cancer risk.'
-   ],
-   cue: 'No tobacco does not mean safe: areca nut itself is the Group I carcinogen.',
+   ex: 'Areca nut is the main accepted cause of oral submucous fibrosis and a Group I human carcinogen, and it is the quid component considered carcinogenic whether or not tobacco is added. Stopping areca chewing is the best prevention. Thinking a tobacco-free quid can scar but not cause cancer is the most tempting error.',
+   why: ["Correct. Areca nut is a Group I carcinogen closely tied to submucous fibrosis, and stopping it is the best prevention.","Lime is a quid ingredient, but areca nut, not lime, is the component considered carcinogenic.","Tobacco-free areca chewing still carries cancer risk, and cutting down does not remove the cause.","Betel leaf is not considered carcinogenic, and chewing the nut without it keeps the harmful exposure."],
+   cue: 'No tobacco is not safe: areca nut drives both fibrosis and cancer.',
    refs: [
      'OPM-13',
      'OCA-2'
@@ -3744,29 +3406,13 @@ const items = [
      ]
    },
    stem: 'Given the clinical impression of actinic cheilitis, what is the best next step?',
-   choices: [
-     'Prescribe oral valacyclovir and recheck in 1 month',
-     'Start photodynamic therapy without sampling lip tissue',
-     'Perform a biopsy for histologic evaluation of tissue',
-     'Reassure and recheck yearly since no ulcer exists'
-   ],
-   answer: 2,
+   choices: ["Obtain a biopsy from the affected lower lip","Start a course of topical fluorouracil","Advise sunscreen balm and recheck yearly","Try a topical corticosteroid for 1 month"],
+   answer: 0,
    fixed: false,
-   ex: 'Clinically apparent actinic cheilitis requires biopsy for histologic evaluation even when no ulcer, lump, or induration is visible. In a Brazilian biopsy series, about 81% of clinically diagnosed actinic cheilitis cases already showed epithelial dysplasia, and 8 lesions thought to be actinic cheilitis were already lip squamous cell carcinoma. Reassuring and rechecking yearly is the most tempting wrong choice because no mass is present, but waiting risks missing existing dysplasia or early cancer.',
-   why: [
-     'Valacyclovir treats episodic herpes labialis flares started at early prodrome; steady 2-year sun damage without blisters does not match viral recurrence.',
-     'Treating without histology misses dysplasia or hidden carcinoma, and a systematic review found photodynamic therapy carried more relapses than surgical excision or laser ablation.',
-     'Correct. Most clinically diagnosed actinic cheilitis already harbors epithelial dysplasia and some cases are already carcinoma, so biopsy is warranted at recognition.',
-     'Absence of an ulcer or lump can tempt clinicians to delay, yet actinic cheilitis is an oral potentially malignant disorder needing biopsy rather than yearly observation.'
-   ],
-   cue: 'Blurred sunny lip? Biopsy anyway—most already show dysplasia, and some are already cancer.',
-   refs: [
-     'OPM-14',
-     'OPM-15',
-     'OBR-2',
-     'AV-1',
-     'ULV-9'
-   ],
+   ex: 'Actinic cheilitis is a potentially malignant disorder of the lip, and it is biopsied when recognized even without an ulcer or lump. In a Brazilian biopsy series, about 81% of actinic cheilitis cases showed dysplasia, and some lesions called actinic cheilitis were already carcinoma. Sunscreen with a yearly recheck is the most tempting wrong choice because nothing looks like a mass.',
+   why: ["Correct. Clinically diagnosed actinic cheilitis often shows dysplasia and is sometimes already carcinoma.","A potentially malignant lesion is biopsied when recognized; treating first leaves dysplasia or cancer unassessed.","Sun protection does not show whether dysplasia or early cancer is present, and a yearly recheck delays that answer.","A steroid trial does not examine the epithelium of a potentially malignant lesion that needs biopsy."],
+   cue: 'Scaly, blurred sunny lip: biopsy it, even with no lump.',
+   refs: ["OPM-14","OPM-15","OBR-2"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -3797,22 +3443,12 @@ const items = [
      ]
    },
    stem: 'Which counseling statement accurately reflects his oral cavity cancer risk?',
-   choices: [
-     "Risk from past smoking equals a nonsmoker's within 3 years.",
-     'Stopping cigarettes cancels the cancer risk from heavy drinking.',
-     'Past smoking risk stays permanently unchanged regardless of quitting.',
-     'Risk may near nonsmokers after 10+ years; alcohol adds risk.'
-   ],
-   answer: 3,
+   choices: ["Smoking risk may near a nonsmoker's by 3 years; alcohol remains a major risk","Smoking risk may near a nonsmoker's after 10 or more years; alcohol remains a major risk","Smoking risk may near a nonsmoker's by 3 years; alcohol now adds little risk","Smoking risk may near a nonsmoker's after 10 or more years; alcohol now adds little risk"],
+   answer: 1,
    fixed: false,
-   ex: 'After smoking cessation, oral cavity and oropharyngeal cancer risk declines gradually and may approach that of nonsmokers after 10 or more years, not 3 years. Meanwhile, alcohol independently remains a major risk factor, accounting for nearly 37% of oral cavity and pharyngeal cancers in a 2016 study cited by the ADA. Expecting baseline risk after 3 smoke-free years is the most tempting wrong answer, because early health gains happen quickly, but cancer risk falls over a decade or more.',
-   why: [
-     "Early cessation improves health, yet tobacco-related oral cancer risk declines slowly and takes 10 or more years before it may approach a nonsmoker's level.",
-     'Alcohol is an independent major risk factor for oral cavity cancer; quitting cigarettes removes the combined synergy but leaves substantial alcohol-driven risk.',
-     'This discourages quitting needlessly; smoking risk is dose dependent and does decline over time after cessation.',
-     'Correct. Smoking risk falls slowly and may approach nonsmoker levels after 10 or more years, while continued heavy drinking keeps elevating oral cancer risk.'
-   ],
-   cue: 'Ten-plus years smoke-free may near baseline—and alcohol stays its own risk.',
+   ex: 'Risk from smoking is dose dependent, falls after quitting, and may approach a nonsmoker\'s after 10 or more years. Alcohol is a separate major risk factor, so his heavy drinking keeps his risk raised. Expecting baseline risk after 3 smoke-free years is the most tempting error.',
+   why: ["Smoking risk falls over a much longer span; 3 smoke-free years are not enough to expect a nonsmoker's risk.","Correct. Smoking risk falls after quitting and may near a nonsmoker's after 10 or more years, and alcohol still counts.","Both parts are wrong: the decline takes longer, and alcohol is a major risk factor of its own.","The timing is right, but alcohol is a major risk factor, tied to nearly 37% of oral and pharyngeal cancers in one study."],
+   cue: 'After quitting smoking, think 10 or more years, and alcohol still counts.',
    refs: [
      'OCA-2'
    ],
@@ -3832,20 +3468,7 @@ const items = [
    id: 'b-opath-0232',
    lec: 'opath',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 61 years old',
-     cc: `"This white spot under my tongue hasn't healed." (5 weeks)`,
-     hx: [
-       'Smokes 1 pack daily for 35 years',
-       'Hypertension, takes amlodipine',
-       'Sharp tooth 22 smoothed 4 weeks ago'
-     ],
-     findings: [
-       'Flat, non-wipeable 1 cm white patch, right ventral tongue',
-       'Mildly firm border; no neck nodes',
-       'Negative autofluorescence scan last visit'
-     ]
-   },
+   pbox: {"patient":"Female, 61 years old","cc":"\"This white spot under my tongue hasn't healed.\" (5 weeks)","hx":["Smokes 1 pack daily for 35 years","Hypertension, takes amlodipine","Sharp tooth 27 smoothed 4 weeks ago"],"findings":["Flat, non-wipeable 1 cm white patch, right ventral tongue","Mildly firm border; no neck nodes","Negative autofluorescence scan last visit"]},
    stem: 'According to the ADA, what is the best next step?',
    choices: [
      'Perform a biopsy or refer for specialist biopsy',
@@ -4005,30 +3628,14 @@ const items = [
        'Cluster of tiny toothlike radiopacities between roots, blocking tooth 8'
      ]
    },
-   stem: 'His mother worries this compound odontoma is an aggressive tumor. Which description is most accurate?',
-   choices: [
-     'A locally infiltrative epithelial neoplasm that recurs often',
-     'A developmental hamartoma composed of normal dental tissues',
-     'A malignant tumor that destroys surrounding cortical bone',
-     'A mesenchymal tumor fused to an erupted root'
-   ],
-   answer: 1,
+   stem: 'Which best describes the nature of the lesion blocking tooth 8?',
+   choices: ["A hamartoma arising as a developmental anomaly","A reactive overgrowth caused by chronic inflammation","An epithelial neoplasm that infiltrates nearby bone","A mesenchymal neoplasm that grows fused to a root"],
+   answer: 0,
    fixed: false,
-   ex: 'Although grouped among odontogenic tumors, an odontoma is actually a developmental anomaly (hamartoma) formed from enamel, dentin, cementum, and pulp rather than a true neoplasm. A compound odontoma forms multiple small toothlike denticles, commonly in the anterior maxilla, and often blocks eruption. Describing it as a locally infiltrative epithelial neoplasm is the most tempting wrong choice, because it reflects the word tumor and actually describes conventional ameloblastoma.',
-   why: [
-     'That describes conventional ameloblastoma, a true benign but locally infiltrative epithelial neoplasm with a high recurrence rate after conservative treatment.',
-     'Correct. Odontomas are hamartomas made of enamel, dentin, cementum, and pulp—not aggressive neoplasms—even though they can obstruct tooth eruption.',
-     'Rare malignant odontogenic tumors cause irregular ill-defined destruction of cortical bone with soft-tissue spread, unlike well-defined denticles of a compound odontoma.',
-     'That describes cementoblastoma, a benign mesenchymal tumor fused directly to the root of an erupted tooth, usually in the posterior mandible.'
-   ],
-   cue: 'Odontoma says -oma, yet behaves as a hamartoma of all four tooth tissues.',
-   refs: [
-     'OTU-9',
-     'OTU-1',
-     'OTU-3',
-     'OTU-11',
-     'OTU-12'
-   ],
+   ex: 'A cluster of tiny toothlike bodies blocking an incisor is typical of a compound odontoma. Odontomas are grouped with odontogenic tumors but are hamartomas, developmental anomalies made of enamel, dentin, cementum, and pulp. An infiltrating epithelial neoplasm is the tempting answer for those who hear the word tumor, but that describes ameloblastoma.',
+   why: ["Correct. The cluster of denticles is a compound odontoma, a hamartoma of the dental tissues rather than a true neoplasm.","An odontoma is a developmental anomaly, not tissue laid down in response to inflammation.","This describes conventional ameloblastoma, which arises from odontogenic epithelium and is locally infiltrative.","This describes cementoblastoma, a dense mass attached to the root of a tooth that has erupted."],
+   cue: 'Odontoma: a tumor by name, a hamartoma by nature.',
+   refs: ["OTU-9","OTU-1","OTU-11"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -4275,29 +3882,14 @@ const items = [
        'Plain radiograph of the left cheek shows no radiopacity'
      ]
    },
-   stem: 'Considering CDC mumps guidance and salivary imaging limits, what is the most appropriate next step?',
-   choices: [
-     'Check serum calcium and parathyroid hormone',
-     'Order diagnostic sialography of the gland',
-     'Recommend home isolation for likely mumps',
-     'Schedule a superficial parotidectomy'
-   ],
-   answer: 1,
+   stem: 'What is the most appropriate next step?',
+   choices: ["Obtain ultrasonography of the left parotid gland","Repeat the plain radiograph in 3 months","Perform fine-needle aspiration of the parotid","Start antibiotics for bacterial sialadenitis"],
+   answer: 0,
    fixed: false,
-   ex: 'Recurrent painful parotid swelling triggered by eating and resolving afterward is classic meal-time syndrome from a salivary stone, even though only about 6% of stones occur in the parotid gland. About 40% of parotid stones (versus 20% of submandibular stones) are radiolucent on plain radiographs, so a negative image does not rule out a stone and diagnostic sialography is needed; ultrasound is also effective for stones larger than 2 mm. Checking serum calcium and parathyroid hormone is the most tempting wrong step, but systemic calcium metabolism disorders are unrelated to salivary stone formation.',
-   why: [
-     'Systemic abnormalities in calcium metabolism are not linked to salivary stone formation, even though the stones contain calcium and phosphate.',
-     'Correct. Roughly 40% of parotid stones are not radiopaque on plain radiographs, so contrast sialography helps identify a hidden obstructive calculus.',
-     'Mumps presents with fever and painful parotid swelling lasting days rather than repeated meal-time swelling over 5 weeks in an afebrile vaccinated adult.',
-     'This surgery treats a confirmed superficial-lobe tumor such as pleomorphic adenoma, whereas no persistent mass or nerve deficit is present here.'
-   ],
-   cue: 'Negative plain radiograph does not clear a parotid stone: 40% stay hidden.',
-   refs: [
-     'SAL-7',
-     'SGL-3',
-     'SGL-8',
-     'SGL-13'
-   ],
+   ex: 'Painful parotid swelling that starts with meals and settles afterward suggests a salivary stone, although most stones are submandibular. About 40% of parotid stones are radiolucent, so a negative plain radiograph does not exclude one, and ultrasound is the next test. Repeating the radiograph is the most tempting wrong step, yet a radiolucent stone would be missed again.',
+   why: ["Correct. About 40% of parotid stones do not show on plain radiographs, and ultrasound detects over 90% of stones above 2 mm.","A radiolucent stone would stay hidden on a repeat radiograph, and waiting leaves the swelling unexplained.","The pattern points to duct obstruction, and no persistent mass is present to sample.","Antibiotics treat infection, but she is afebrile and the swelling settles after meals, which suggests obstruction."],
+   cue: 'Meal-time parotid swelling with a clear radiograph: look with ultrasound.',
+   refs: ["SAL-7"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },

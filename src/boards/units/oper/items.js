@@ -1811,36 +1811,14 @@ const items = [
    id: 'b-oper-0192',
    lec: 'oper',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 36 years old',
-     cc: '"I want my back teeth checked before starting a new job." (2 weeks)',
-     hx: [
-       'Seasonal allergies; cetirizine as needed',
-       'No drug allergies; drinks sparkling water daily'
-     ],
-     findings: [
-       'BP 114/72 mm Hg; pulse 70/min',
-       'Four unrestored occlusal dentin lesions with brief cold response and normal periapices',
-       'Estimated remaining dentin thickness: tooth 2 (2.2 mm), tooth 15 (1.5 mm), tooth 18 (1.0 mm), tooth 31 (1.8 mm)'
-     ]
-   },
-   stem: 'Based on the radiographic estimates, which tooth has reached the remaining dentin thickness generally considered critical for pulpal inflammation and exposure risk?',
-   choices: [
-     'Tooth 2',
-     'Tooth 15',
-     'Tooth 18',
-     'Tooth 31'
-   ],
-   answer: 2,
+   pbox: {"patient":"Female, 36 years old","cc":"\"I want my back teeth checked before starting a new job.\" (2 weeks)","hx":["Seasonal allergies; cetirizine as needed","No drug allergies; drinks sparkling water daily"],"findings":["BP 114/72 mm Hg; pulse 70/min","Five unrestored occlusal dentin lesions with brief cold response and normal periapices","Estimated remaining dentin thickness: tooth 2 (2.2 mm), tooth 3 (1.4 mm), tooth 15 (1.7 mm), tooth 18 (1.0 mm), tooth 31 (0.7 mm)"]},
+   stem: 'Based on the estimates, how many of the five teeth have reached the remaining dentin thickness generally considered critical for pulpal inflammation and exposure risk?',
+   choices: ["1","2","3","4"],
+   answer: 1,
    fixed: true,
-   ex: 'Remaining dentin thickness measures how close a deep carious lesion or preparation lies to the pulp. A thickness of 1 mm or less is generally considered critical because it correlates strongly with pulpitis and exposure risk, so tooth 18 at 1.0 mm sits right on that critical boundary. The most tempting wrong answer is tooth 15 at 1.5 mm, chosen by overestimating the critical cutoff above 1 mm.',
-   why: [
-     'At 2.2 mm, tooth 2 has more than twice the 1 mm threshold generally considered critical for pulpal inflammation and exposure risk.',
-     'Tooth 15 at 1.5 mm is the thinnest noncritical tooth shown, but it remains above the 1 mm or less boundary generally considered critical.',
-     'Correct. A remaining dentin thickness of 1 mm or less is generally considered critical for pulpitis and risk of exposure, so tooth 18 at 1.0 mm reaches that threshold.',
-     'At 1.8 mm, tooth 31 sits well above the 1 mm or less threshold generally considered critical.'
-   ],
-   cue: 'Critical remaining dentin thickness includes 1.0 mm (<= 1 mm).',
+   ex: 'Clinicians generally treat 1 mm or less of remaining dentin as critical because it is strongly associated with pulpitis and exposure risk. Tooth 31 (0.7 mm) and tooth 18 (1.0 mm) meet that cutoff, while the teeth at 1.4, 1.7 and 2.2 mm do not. The most tempting wrong count is one, which leaves out the tooth sitting exactly at 1.0 mm.',
+   why: ["Counting one tooth treats the cutoff as below 1 mm and leaves out tooth 18 at exactly 1.0 mm.","Correct. Tooth 31 (0.7 mm) and tooth 18 (1.0 mm) are at or below the 1 mm generally considered critical.","Counting three adds tooth 3 at 1.4 mm, which is above the 1 mm cutoff.","Counting four also takes in the 1.4 and 1.7 mm teeth, which assumes a cutoff near 2 mm."],
+   cue: 'Critical remaining dentin thickness: 1 mm or less, so 1.0 mm counts.',
    refs: [
      'PRP-6'
    ],
@@ -1873,7 +1851,7 @@ const items = [
        'Excavation check: both pulpal wall and mesial gingival margin are slightly tacky without deforming'
      ]
    },
-   stem: 'Under American Dental Association (ADA) selective removal terms for a moderately deep lesion, what is the best next step?',
+   stem: 'Following current ADA selective caries removal principles for a moderately deep lesion, what is the best next step?',
    choices: [
      'Restore now over both tacky walls',
      'Excavate the pulpal wall until hard',
@@ -1934,12 +1912,7 @@ const items = [
    answer: 0,
    fixed: false,
    ex: 'By the American Association of Endodontists glossary definition, a direct pulp cap sets a restorative material straight onto vital pulp exposed through trauma or mechanical injury, aiming to sustain vitality and promote reparative dentin. Histologically, reparative dentin is atubular tertiary dentin produced by newly differentiated odontoblast-like cells after death of the original odontoblasts. The most tempting wrong answer is reactionary dentin, the tubular tertiary dentin laid down when original odontoblasts survive without dying.',
-   why: [
-     'Correct. The AAE glossary states that capping a vital pulp seals the wound to facilitate reparative dentin formation (atubular dentin from newly differentiated odontoblast-like cells) and preserve vitality.',
-     'Reactionary dentin is tubular tertiary dentin formed by surviving original odontoblasts in response to injury, not the dentin named in the AAE glossary objective for a direct pulp cap.',
-     'Secondary dentin is physiological dentin deposited slowly throughout life after eruption and occlusal contact, rather than a wound-sealing response to pulp exposure.',
-     'Mantle dentin is the first-formed peripheral layer of coronal primary dentin lacking tubules, not dentin triggered by pulp capping.'
-   ],
+   why: ["Correct. The AAE glossary states that capping a vital pulp seals the wound to facilitate reparative dentin formation (atubular dentin from newly differentiated odontoblast-like cells) and preserve vitality.","Reactionary dentin is tubular tertiary dentin formed by surviving original odontoblasts in response to injury, not the dentin named in the AAE glossary objective for a direct pulp cap.","Secondary dentin is the physiological dentin laid down slowly over a lifetime once a tooth is in function, not a response that seals a pulp exposure.","Mantle dentin is the first-formed outer layer of coronal primary dentin, laid down during tooth development, not in response to pulp capping."],
    cue: 'Direct pulp cap goal (AAE): seal exposure -> reparative dentin (new cells) + vital pulp.',
    refs: [
      'EN-54',
@@ -1963,36 +1936,13 @@ const items = [
    id: 'b-oper-0195',
    lec: 'oper',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 58 years old',
-     cc: '"The white filling near my lower gum popped out again." (1 week)',
-     hx: [
-       'Osteoarthritis; occasional ibuprofen',
-       'Tooth 28 composite placed 14 months ago without surface roughening',
-       'No drug allergies; brushes horizontally'
-     ],
-     findings: [
-       'BP 128/82 mm Hg; pulse 72/min',
-       'Tooth 28: wedge-shaped facial cervical defect with glossy, hard dentin',
-       'No caries; cold response sharp and brief'
-     ]
-   },
-   stem: "Why did phosphoric acid etching fail to adequately prepare tooth 28's cervical dentin for resin bonding?",
-   choices: [
-     'Cutting-debris smear plugs completely block etching acids',
-     'A hypermineralized layer and tubule casts resist etching',
-     'Wide pulpal-scale tubules flood the surface with water',
-     'Mineral loss leaves collapsed type I collagen behind'
-   ],
+   pbox: {"patient":"Male, 58 years old","cc":"\"The white filling near my lower gum popped out again.\" (1 week)","hx":["Osteoarthritis; occasional ibuprofen","Tooth 28 composite bonded 14 months ago with an etch-and-rinse adhesive; no surface roughening","No drug allergies; brushes horizontally"],"findings":["BP 128/82 mm Hg; pulse 72/min","Tooth 28: wedge-shaped facial cervical defect with glossy, hard dentin","No caries; cold response sharp and brief"]},
+   stem: "Which feature of tooth 28's cervical dentin most likely limited the effect of phosphoric acid etching?",
+   choices: ["A smear layer with debris plugs in the tubules","A hypermineralized layer with casts in the tubules","Widened tubules with fluid flooding the surface","A demineralized zone with collapsed collagen"],
    answer: 1,
    fixed: false,
-   ex: 'A wedge-shaped noncarious cervical lesion with glossy, hard dentin typically exposes sclerotic dentin. Phosphoric acid cannot etch underneath its hypermineralized surface layer and cannot dissolve the sclerotic casts blocking the tubules, which is why unroughened cervical composites fail more often. The most tempting wrong answer blames smear plugs, yet phosphoric acid in etch-and-rinse bonding removes the smear layer completely.',
-   why: [
-     'Blaming ordinary preparation debris misses the difference: phosphoric acid completely removes the smear layer and smear plugs in etch-and-rinse bonding, whereas sclerotic mineral resists acid.',
-     'Correct. Sclerotic dentin in noncarious cervical lesions has a hypermineralized surface layer and sclerotic casts inside its tubules that phosphoric acid cannot etch through or dissolve.',
-     'Dentinal tubules are widest near the pulp (2.5–3.5 micrometers) and narrow peripherally (0.6–1.5 micrometers); furthermore, sclerotic cervical tubules are plugged by mineralized casts rather than wide open.',
-     'Exposed type I collagen appears only after acid demineralizes dentin to form a hybrid layer; intact sclerotic dentin is hypermineralized, not depleted of mineral.'
-   ],
+   ex: 'A wedge-shaped noncarious cervical lesion with glossy, hard dentin is a typical site of sclerotic dentin. Its hypermineralized outer layer keeps phosphoric acid from etching underneath, and the acid leaves the casts in its tubules undissolved, so restorations there fail more often and benefit from roughening. The most tempting wrong answer blames the smear layer, which etch-and-rinse phosphoric acid removes completely.',
+   why: ["Phosphoric acid in etch-and-rinse bonding removes the smear layer completely, so it would not explain a failed etch.","Correct. Sclerotic dentin has a hypermineralized surface that phosphoric acid does not etch beneath, and tubule casts that it does not dissolve.","Tubules are widest near the pulp and narrow toward the periphery, and in sclerotic dentin they hold casts rather than standing open.","Collagen is exposed when dentin is demineralized; the problem in sclerotic dentin is extra mineral that resists the acid."],
    cue: 'Glossy cervical dentin = sclerotic shield + plugged tubule casts block phosphoric acid.',
    refs: [
      'ADH-12',
@@ -2016,37 +1966,14 @@ const items = [
    id: 'b-oper-0196',
    lec: 'oper',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 52 years old',
-     cc: `"I'm back to get my permanent molar crown bonded." (2 weeks)`,
-     hx: [
-       'Hyperlipidemia; atorvastatin 20 mg daily',
-       'Tooth 19 prepared 2 weeks ago; eugenol-free provisional placed',
-       'No drug allergies; nonsmoker'
-     ],
-     findings: [
-       'BP 124/76 mm Hg; pulse 70/min',
-       'Provisional removed cleanly; thin layer of eugenol-free cement remains on dentin',
-       'Gingiva healthy; ceramic crown seats with closed margins'
-     ]
-   },
-   stem: "What is the best step before cementing tooth 19's ceramic crown with an adhesive resin cement?",
-   choices: [
-     'Bond over the layer because no eugenol is present',
-     'Leave the layer to give a sedative pulpal effect',
-     'Etch over the layer with hydrofluoric acid first',
-     'Clean all provisional residue from dentin'
-   ],
-   answer: 3,
+   pbox: {"patient":"Male, 52 years old","cc":"\"I'm back to get my permanent molar crown bonded.\" (2 weeks)","hx":["Hyperlipidemia; atorvastatin 20 mg daily","Tooth 19 prepared 2 weeks ago; eugenol-free provisional placed","No drug allergies; nonsmoker"],"findings":["BP 124/76 mm Hg; pulse 70/min","Provisional crown removed intact; a thin layer of eugenol-free cement remains on dentin","Gingiva healthy; ceramic crown seats with closed margins"]},
+   stem: "Before tooth 19's ceramic crown is cemented with resin, how should the layer on the dentin be handled?",
+   choices: ["Scrub the adhesive firmly into the layer","Etch through the layer with phosphoric acid","Clean the layer completely off the dentin","Coat the layer with silane before bonding"],
+   answer: 2,
    fixed: false,
-   ex: "Although eugenol-free provisional cement avoids eugenol's inhibition of resin polymerization, residual provisional cement still lowers adhesive resin bond strength whenever dentin remains contaminated. The preparation therefore must be cleaned thoroughly before applying final resin cement. The most tempting wrong answer is bonding directly over the residual layer on the assumption that removing eugenol makes cleanup unnecessary.",
-   why: [
-     'Avoiding eugenol prevents direct polymerization inhibition, but studies still show eugenol-free temporary cement residue decreases adhesive cement bonding on contaminated dentin.',
-     'This mixes up materials: the sedative (obtunding) pulpal effect belongs to zinc oxide-eugenol cement, not leftover eugenol-free residue beneath a bonded crown.',
-     'Hydrofluoric acid is used to etch silica-based ceramic intaglio surfaces before silanization, not to dissolve provisional cement off cut dentin.',
-     'Correct. Even eugenol-free provisional cement residue lowers the bond strength of adhesive resin cements on dentin, so thorough cleaning of the preparation is required before final cementation.'
-   ],
-   cue: 'Eugenol-free avoids polymerization block, NOT cleanup—scrub off all temp cement.',
+   ex: "Eugenol-free provisional cement avoids the polymerization block that eugenol causes, but its residue can still lower the bond of resin cement to dentin. The preparation is therefore cleaned before any bonding step. The most tempting wrong answer is scrubbing adhesive into the layer, which bonds over the contamination instead of removing it.",
+   why: ["Adhesive worked into the residue still bonds to a contaminated surface, and even eugenol-free residue can lower the bond.","Etching is not a substitute for cleaning: the provisional cement has to be removed from the preparation before adhesive cementation.","Correct. Even eugenol-free provisional cement residue can lower the resin bond, so the preparation is cleaned before cementation.","Silane is applied to glass ceramic after hydrofluoric acid etching, not to cement residue on dentin."],
+   cue: 'Eugenol-free spares the polymerization, not the cleanup: remove all temporary cement.',
    refs: [
      'IND-16',
      'IND-8'
@@ -2067,20 +1994,8 @@ const items = [
    id: 'b-oper-0197',
    lec: 'oper',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 56 years old',
-     cc: '"I want a strong crown on my last bottom tooth." (3 weeks)',
-     hx: [
-       'Mild nocturnal clenching; inconsistent nightguard wear',
-       'Osteopenia; vitamin D daily; no drug allergies'
-     ],
-     findings: [
-       'BP 120/76 mm Hg; pulse 72/min',
-       'Tooth 31: short clinical crown with 0.8 mm occlusal clearance',
-       'Tooth 31 vital; posterior wear facets present'
-     ]
-   },
-   stem: 'Using manufacturer recommendations for posterior zirconia and 2021 Dent J paper reduction values, which ceramic crown best suits tooth 31?',
+   pbox: {"patient":"Female, 56 years old","cc":"\"I need a crown on my last bottom tooth.\" (3 weeks)","hx":["Mild nocturnal clenching; inconsistent nightguard wear","Osteopenia; vitamin D daily; no drug allergies"],"findings":["BP 120/76 mm Hg; pulse 72/min","Tooth 31: short clinical crown with 0.8 mm occlusal clearance","Tooth 31 vital; posterior wear facets present"]},
+   stem: 'Given a manufacturer\'s reduction guidance, which ceramic crown is most appropriate for tooth 31?',
    choices: [
      'Monolithic zirconia crown',
      'Layered zirconia crown',
@@ -2089,14 +2004,9 @@ const items = [
    ],
    answer: 0,
    fixed: false,
-   ex: 'With only 0.8 mm of posterior occlusal clearance and nocturnal clenching, tooth 31 needs the strongest ceramic that fits in minimal space without veneer porcelain to chip. Manufacturers recommend 0.6 mm or more of reduction for posterior monolithic zirconia (and 0.5 mm minimum Y-TZP thickness is cited), whereas layered zirconia needs 1.0 to 1.5 mm total thickness and the 2021 Dent J paper suggests 1.5 to 2 mm for monolithic lithium disilicate. Layered zirconia is the most tempting wrong answer, but 0.8 mm is too thin and its veneering porcelain is prone to chipping.',
-   why: [
-     'Correct. Posterior monolithic zirconia fits within 0.8 mm under manufacturer recommendations of 0.6 mm or more (flexural strength 900–1600 MPa) and lacks veneering porcelain that can chip.',
-     'Layered zirconia generally requires 1.0 to 1.5 mm total thickness, exceeding the 0.8 mm clearance, and its veneering porcelain frequently suffers cohesive chipping.',
-     "The 2021 Dent J paper gives a suggested reduction of 1.5 to 2 mm for monolithic lithium disilicate crowns, well above 0.8 mm, and its flexural strength is lower than zirconia's.",
-     'Feldspathic porcelain is the weakest dental ceramic (mainly amorphous glass) and fractures easily under shear loads, making it poorly suited for a tight-clearance clenching molar.'
-   ],
-   cue: '0.8 mm posterior clearance + clenching = monolithic zirconia (manufacturer >= 0.6 mm).',
+   ex: 'With only 0.8 mm of posterior clearance and a clenching habit, tooth 31 needs a ceramic that stays strong when thin and has no veneer to chip. For posterior monolithic zirconia, manufacturers advise at least 0.6 mm of reduction, while layered zirconia needs 1.0 to 1.5 mm in total and a 2021 Dent J paper suggests 1.5 to 2 mm for monolithic lithium disilicate. Layered zirconia is the most tempting wrong answer, but the space is too small for a core plus veneer.',
+   why: ["Correct. Manufacturers advise at least 0.6 mm for a posterior crown of this kind, so 0.8 mm is enough, and there is no veneering porcelain to chip.","Layered zirconia generally requires 1.0 to 1.5 mm total thickness, more than the 0.8 mm available, and its veneering porcelain is prone to chipping.","Monolithic lithium disilicate is suggested to need 1.5 to 2 mm, well above 0.8 mm, and is less strong than zirconia.","Feldspathic porcelain has the lowest strength and fractures easily under shear, a poor choice for a clenching patient's molar."],
+   cue: 'Tight posterior clearance with clenching: monolithic zirconia (manufacturers: 0.6 mm or more).',
    refs: [
      'IND-5',
      'TPR-8',
@@ -2235,21 +2145,11 @@ const items = [
      ]
    },
    stem: 'According to ADA hyposalivation criteria, which conclusion best fits her salivary flow results?',
-   choices: [
-     'Hyposalivation is absent; stimulated flow exceeds 0.7 mL/min',
-     'Hyposalivation is present; caries and erosion risks rise',
-     'Salivary flow is normal; cutoff rests below 0.05 mL/min',
-     'Caries risk rises; erosion risk stays largely unaffected'
-   ],
-   answer: 1,
+   choices: ["No hyposalivation, as both rates exceed their cutoffs","No hyposalivation, as the stimulated rate is adequate","Hyposalivation, as the stimulated rate meets its cutoff","Hyposalivation, as the unstimulated rate meets its cutoff"],
+   answer: 3,
    fixed: false,
-   ex: 'Dividing volume by time gives an unstimulated rate of 0.1 mL/min (1.0 mL in 10 minutes) and a stimulated rate of 1.1 mL/min (5.5 mL in 5 minutes). Under ADA criteria, meeting either cutoff qualifies as hyposalivation: unstimulated flow of 0.1 mL/min or less, or chewing-stimulated flow of 0.7 mL/min or less. Because reduced flow weakens buffering, clearance, pellicle protection, and remineralization, both caries and erosion risks increase. The most tempting trap concludes hyposalivation is absent because her stimulated rate exceeds 0.7 mL/min, which wrongly requires both values to fall below cutoff.',
-   why: [
-     'This wrongly requires both cutoffs to be met; ADA criteria diagnose hyposalivation when resting output is at or below 0.1 mL/min or chewing-stimulated output is at or below 0.7 mL/min.',
-     'Correct. Resting flow of 1.0 mL / 10 min = 0.1 mL/min meets the 0.1 mL/min or less cutoff, confirming hyposalivation and elevating risk for both caries and erosion.',
-     'This understates the ADA unstimulated cutoff; the threshold is 0.1 mL/min or less, not below 0.05 mL/min, and her resting flow reaches that mark.',
-     'Saliva is a key defense against both processes through buffering, clearance, and the pellicle, so low flow raises erosion risk as well as caries risk.'
-   ],
+   ex: 'Her unstimulated rate is 0.1 mL/min (1.0 mL in 10 minutes) and her stimulated rate is 1.1 mL/min (5.5 mL in 5 minutes). ADA criteria count hyposalivation when unstimulated flow is 0.1 mL/min or less or chewing-stimulated flow is 0.7 mL/min or less, and the reduced flow raises caries and erosion risk. The most tempting wrong answer stops at the reassuring stimulated rate.',
+   why: ["Her unstimulated rate is 0.1 mL/min, and a value at or below 0.1 meets the cutoff, so not both rates exceed it.","An adequate stimulated rate does not cancel a low unstimulated rate; meeting either cutoff is enough.","Her stimulated rate is 1.1 mL/min, which is above the 0.7 mL/min cutoff.","Correct. Her unstimulated rate of 0.1 mL/min meets the cutoff of 0.1 mL/min or less."],
    cue: 'ADA hyposalivation = resting ≤ 0.1 OR stimulated ≤ 0.7 mL/min; low flow raises caries and erosion risk.',
    refs: [
      'CAR-6',
@@ -2286,26 +2186,13 @@ const items = [
      ]
    },
    stem: 'Which tactile approach best assesses the root surface on tooth 28 while avoiding tooth damage?',
-   choices: [
-     'Dragging a ball-ended probe gently across the surface',
-     'Pressing a sharp explorer firmly into the root surface',
-     'Penetrating gently with a sharp explorer to test depth',
-     'Skipping tactile exam and ordering bitewing radiographs'
-   ],
+   choices: ["Dragging a ball-ended probe gently across the root","Pressing a ball-ended probe gently into the root","Dragging a sharp explorer gently across the root","Pressing a sharp explorer gently to seek a catch"],
    answer: 0,
    fixed: false,
-   ex: 'For exposed root lesions, tactile examination is an adjunct for checking enamel roughness and dentin softening, and it should be done gently with a ball-ended explorer or periodontal probe dragged across the surface rather than pushed into it. The most tempting wrong answer is penetrating gently with a sharp explorer to test depth, because even light penetration uses the wrong motion and sharp tip, risking iatrogenic surface damage. Bitewings target contacting proximal surfaces rather than exposed facial root surfaces.',
-   why: [
-     'Correct. A rounded or ball-ended probe dragged gently across the root assesses roughness and softness without puncturing or damaging the lesion.',
-     'Forcible probing with a sharp explorer risks fracturing or damaging weakened enamel and dentin, encouraging progression.',
-     'Even gentle penetration runs counter to root-caries tactile guidance, which calls for dragging across the surface rather than piercing it.',
-     'Bitewing radiographs are recommended for contacting proximal surfaces; buccal and lingual surfaces rely on visual examination with gentle tactile assessment.'
-   ],
+   ex: 'On an exposed root, tactile examination is an adjunct for judging surface roughness and dentin hardness, done by gently dragging a ball-ended explorer or periodontal probe across the surface rather than pushing into it. The most tempting wrong answer keeps the gentle drag but uses a sharp explorer, which current guidance cautions against.',
+   why: ["Correct. A rounded probe dragged gently across the surface gives information on roughness and hardness without penetrating it.","The instrument is suitable, but pushing into the surface instead of dragging across it risks damaging softened dentin.","The motion is suitable, but a sharp tip is cautioned against; a rounded instrument is preferred.","Current systems do not accept a sticky explorer as a sign of caries, and pushing the tip in can damage the surface."],
    cue: 'Root tactile exam: ball-ended probe, gentle drag across — never poke or penetrate.',
-   refs: [
-     'CDX-2',
-     'CDX-3'
-   ],
+   refs: ["CDX-2"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -2411,36 +2298,13 @@ const items = [
    id: 'b-oper-0204',
    lec: 'oper',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 9 years old',
-     cc: `"There's a chalky spot on her front tooth." (2 months)`,
-     hx: [
-       'No medical conditions or drug allergies',
-       'Brushes twice daily with regular toothpaste',
-       'Plays youth soccer'
-     ],
-     findings: [
-       'BP 104/66 mm Hg',
-       'Tooth 8: noncavitated facial white spot',
-       'Fluoride, sealants, and infiltration all accessible'
-     ]
-   },
-   stem: 'Her parent requests 10% CPP-ACP paste alone instead of office fluoride. Which best reflects the ADA 2018 guideline position on 10% CPP-ACP paste for tooth 8?',
-   choices: [
-     'Conditional suggestion against if alternatives exist',
-     'Strong recommendation against it for safety concerns',
-     'Conditional suggestion ahead of APF gel on this tooth',
-     'Conditional suggestion once frank cavitation develops'
-   ],
+   pbox: {"patient":"Female, 9 years old","cc":"\"There's a chalky spot on her front tooth.\" (2 months)","hx":["No medical conditions or drug allergies","Brushes twice daily with regular toothpaste","Plays youth soccer"],"findings":["BP 104/66 mm Hg","Tooth 8: noncavitated facial white spot"]},
+   stem: 'Her parent asks for 10% CPP-ACP paste instead of office fluoride. What is the ADA 2018 guideline position on this paste for the lesion on tooth 8?',
+   choices: ["A conditional suggestion not to use it","A conditional suggestion to use it alone","A strong recommendation not to use it","A strong recommendation to use it first"],
    answer: 0,
    fixed: false,
-   ex: 'For noncavitated coronal lesions in primary and permanent teeth, the ADA 2018 panel makes a conditional, low-certainty suggestion not to use 10% CPP-ACP paste when other fluoride treatments, sealants, or resin infiltration are accessible. On facial or lingual smooth surfaces, the guideline instead suggests 1.23% APF gel or 5% sodium fluoride varnish every 3 to 6 months. The most tempting wrong answer calls it a strong recommendation against for safety concerns, overstating both the strength of recommendation and a toxicity rationale that the guideline does not cite.',
-   why: [
-     'Correct. ADA 2018 gives a conditional, low-certainty suggestion against using this paste for noncavitated lesions of the crown provided standard fluoride, sealant, or infiltration options remain available.',
-     'The recommendation against CPP-ACP is conditional with low certainty, not a strong ban driven by safety or toxicity concerns.',
-     'For facial smooth surfaces, ADA 2018 lists 1.23% APF gel first and 5% NaF varnish second, not 10% CPP-ACP ahead of APF gel.',
-     'This CPP-ACP recommendation addresses noncavitated coronal lesions; advanced cavitated lesions are handled under separate recommendations.'
-   ],
+   ex: 'For noncavitated coronal lesions, the ADA 2018 panel conditionally suggests, with low certainty, not using 10% CPP-ACP paste if other fluoride treatments, sealants or resin infiltration are accessible. For a facial lesion like the one on tooth 8, it suggests APF gel (1.23%) or a varnish with 5% sodium fluoride, applied every 3 to 6 months. The most tempting wrong answer calls it a strong recommendation against, which overstates the strength.',
+   why: ["Correct. The panel conditionally suggests not using it on noncavitated coronal lesions when fluoride, sealants or resin infiltration are accessible.","The direction is reversed: the guideline suggests against the paste when other options are accessible.","The direction is right but the strength is overstated; the suggestion is conditional with low certainty.","The paste is not a recommended first-line treatment; APF gel or 5% sodium fluoride varnish is suggested for facial lesions."],
    cue: "ADA 2018 CPP-ACP: conditional, low-certainty 'no' when fluoride, sealants, or infiltration are reachable.",
    refs: [
      'NRT-6',
@@ -2478,22 +2342,12 @@ const items = [
      ]
    },
    stem: 'Which option does the ADA LEAST support as an effective standalone caries-prevention measure for his elevated caries risk?',
-   choices: [
-     '2.26% fluoride varnish applied twice yearly',
-     '1.23% APF gel applied for 1 to 4 minutes',
-     '0.5% fluoride prescription gel used at home',
-     'Fluoride prophylaxis paste used at recall'
-   ],
+   choices: ["Fluoride varnish applied twice yearly","APF gel applied in the dental office","Prescription fluoride gel used at home","Fluoride prophylaxis paste used at recall"],
    answer: 3,
    fixed: false,
-   ex: 'For patients aged 6 years or older at elevated caries risk, the ADA 2013 topical fluoride recommendations include 2.26% fluoride varnish (at least twice yearly), 1.23% acidulated phosphate fluoride gel (applied 1 to 4 minutes in-office), or prescription 0.5% fluoride paste or gel for home use (1.1% sodium fluoride, 5,000 ppm). In contrast, neither the ADA nor the FDA considers fluoride prophylaxis paste alone an effective caries-prevention method. The most tempting wrong answer is 0.5% fluoride prescription gel because 0.5% sounds lower than 1.23%, yet 0.5% fluoride ion equals 5,000 ppm prescription-strength gel.',
-   why: [
-     '2.26% fluoride varnish with at least two applications annually is recommended by the ADA for elevated-risk patients of all ages.',
-     'Because the child is 8 years old (6 or older), 1.23% APF gel applied for 1 to 4 minutes is an ADA-recommended office option.',
-     'Prescription home-use 0.5% fluoride gel (equivalent to 1.1% sodium fluoride, 5,000 ppm) is ADA-recommended for elevated-risk patients 6 or older.',
-     'Correct. Fluoride prophylaxis paste alone is not considered an effective caries-prevention method by either the ADA or the FDA.'
-   ],
-   cue: 'Prophy paste alone ≠ prevention; ages 6+ qualify for varnish, 1.23% APF gel, or 0.5% F (5,000 ppm) Rx gel.',
+   ex: 'For patients 6 or older at elevated caries risk, the ADA 2013 recommendations include 2.26% fluoride varnish at least twice a year, 1.23% APF gel in the office, or a prescription 0.5% fluoride gel or paste at home. Prophylaxis paste with fluoride does not count as effective prevention by itself. The most tempting wrong answer is the home gel, since a student may think only office products count.',
+   why: ["Fluoride varnish (2.26% fluoride) at least twice a year is recommended by the ADA for elevated-risk patients of all ages.","Because he is 8 (6 or older), 1.23% APF gel is a recommended office option.","A prescription 0.5% fluoride gel (5,000 ppm) for home use is recommended for elevated-risk patients 6 or older.","Correct. A fluoride prophy paste used by itself is not regarded as an effective way to prevent caries."],
+   cue: 'Prophy paste alone is not prevention. Varnish: any age. APF gel and 5,000 ppm Rx gel: 6 and older.',
    refs: [
      'FLU-19',
      'NRT-7'
@@ -2514,37 +2368,14 @@ const items = [
    id: 'b-oper-0206',
    lec: 'oper',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 3 years old',
-     cc: 'Mother: "Will varnish poison him if he swallows it?" (today)',
-     hx: [
-       'No medical conditions or drug allergies',
-       'Attends preschool three days weekly',
-       'Spits toothpaste inconsistently'
-     ],
-     findings: [
-       'Weight 14 kg; active and cooperative',
-       'Elevated caries risk',
-       'Planned dose: 0.5 mL of 2.26% fluoride varnish (about 11 mg fluoride ion)'
-     ]
-   },
-   stem: 'Using the ADA varnish dose and a 5 mg/kg probably toxic dose, if the child swallowed all 0.5 mL, roughly what percentage of his probably toxic dose is delivered?',
-   choices: [
-     '5%',
-     '16%',
-     '31%',
-     '79%'
-   ],
+   pbox: {"patient":"Male, 3 years old","cc":"Mother: \"Will varnish poison him if he swallows it?\" (today)","hx":["No medical conditions or drug allergies","Attends preschool three days weekly","Spits toothpaste inconsistently"],"findings":["Weight 14 kg; active and cooperative","Elevated caries risk","Planned dose: 0.5 mL of 2.26% fluoride varnish"]},
+   stem: 'Using the ADA figure for a probably toxic dose: if the child swallowed all of the planned varnish, about what percentage of his probably toxic fluoride dose would he receive?',
+   choices: ["5%","16%","32%","79%"],
    answer: 1,
    fixed: true,
-   ex: 'For a 14 kg child, the probably toxic dose at 5 mg/kg is 70 mg fluoride (14 × 5 = 70 mg). Swallowing the entire 0.5 mL dose delivers about 11 mg fluoride ion, which is 11 / 70 = 15.7%, or roughly 16% of the probably toxic dose (about 0.79 mg/kg, far below 5 mg/kg). The most tempting wrong answer is 79%, which results from dividing 11 mg by 14 kg (0.79 mg/kg) and reading that figure directly as a percentage without dividing by 5 mg/kg.',
-   why: [
-     'Using 15 mg/kg (the higher hospital-emergency threshold) gives 210 mg, and 11 / 210 is about 5% rather than the share of the 5 mg/kg probably toxic dose.',
-     'Correct. The probably toxic dose is 14 kg × 5 mg/kg = 70 mg fluoride; 11 mg / 70 mg = 15.7%, or roughly 16%.',
-     'Doubling the 0.5 mL dose to 1 mL (about 22 mg) yields 22 / 70 = 31.4%, twice the fluoride delivered in a typical 0.5 mL application.',
-     'Dividing 11 mg by 14 kg gives 0.79 mg/kg; reading 0.79 directly as 79% omits the step of dividing by the 5 mg/kg threshold.'
-   ],
-   cue: 'Varnish safety check: 0.5 mL ≈ 11 mg F; compare to 5 mg/kg × weight (kg), not to weight alone.',
+   ex: 'A 0.5 mL application of 2.26% fluoride varnish delivers about 11 mg of fluoride ion. The probably toxic dose is 5 mg/kg, or 70 mg for a 14 kg child, so swallowing it all would be about 16% of that. The most tempting wrong answer reads 0.79 mg/kg as 79%.',
+   why: ["This compares the dose with 15 mg/kg (210 mg), the level for immediate admission, not the 5 mg/kg probably toxic dose.","Correct. The varnish holds about 11 mg fluoride; 14 kg × 5 mg/kg is 70 mg, and 11 / 70 is about 16%.","This counts about 22.6 mg, the fluoride in a full 1 mL, although only 0.5 mL is planned.","11 mg / 14 kg is 0.79 mg/kg, not a percentage; it still has to be compared with 5 mg/kg."],
+   cue: 'Probably toxic dose 5 mg F/kg; 0.5 mL of 2.26% varnish is about 11 mg.',
    refs: [
      'NRT-15',
      'NRT-7'
@@ -2666,43 +2497,15 @@ const items = [
    id: 'b-oper-0209',
    lec: 'oper',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 28 years old',
-     cc: '"Cold drinks zing my lower right molar briefly." (2 weeks)',
-     hx: [
-       'No medical conditions or drug allergies',
-       'No spontaneous or night pain',
-       'Routine dental visits every 6 months'
-     ],
-     findings: [
-       'BP 118/76 mm Hg',
-       'Tooth 30: normal cold test; no percussion tenderness',
-       'Remaining dentin thickness 0.8 mm with pinpoint vital exposure'
-     ]
-   },
-   stem: 'Unlike ADA 2023 guidance for deep caries without pulp therapy, which step is preferred for the exposed pulp on tooth 30?',
-   choices: [
-     'Omit a cap and bond the composite directly',
-     'Place a resin-modified glass ionomer liner alone',
-     'Cap with MTA, Biodentine, or calcium hydroxide',
-     'Seal temporarily for two-step stepwise removal'
-   ],
-   answer: 2,
+   pbox: {"patient":"Female, 28 years old","cc":"\"Cold drinks zing my lower right molar briefly.\" (2 weeks)","hx":["No medical conditions or drug allergies","No spontaneous or night pain","Routine dental visits every 6 months"],"findings":["BP 118/76 mm Hg","Tooth 30: normal cold test; no percussion tenderness","Pinpoint vital exposure during caries removal; bleeding stops with light pressure"]},
+   stem: 'The pulp of tooth 30 is exposed during caries removal. Which material is most appropriate to place on the exposure?',
+   choices: ["Mineral trioxide aggregate","Resin-modified glass ionomer","Zinc oxide-eugenol cement","Dentin adhesive resin"],
+   answer: 0,
    fixed: false,
-   ex: 'A remaining dentin thickness of 1 mm or less is generally considered critical because it correlates strongly with pulpal inflammation and exposure risk. Once a vital pulp exposure actually occurs, options such as calcium hydroxide, Biodentine, or mineral trioxide aggregate (MTA) are preferred for direct pulp capping or pulpotomy. The most tempting wrong answer omits a cap and bonds directly, which misapplies the 2025 systematic review showing liners are not essential when intact dentin still covers an unexposed pulp.',
-   why: [
-     'The 2025 systematic review concluding liners are not clinically essential applies to deep caries without pulp exposure, not to a frank exposure.',
-     'Resin-modified glass ionomer is cited for biocompatibility as a cavity liner, whereas MTA, Biodentine, or calcium hydroxide is preferred when the pulp is exposed.',
-     'Correct. For vital pulp exposures, MTA, Biodentine, or calcium hydroxide is preferred for direct pulp capping or pulpotomy.',
-     'ADA 2023 stepwise removal is a two-step approach for vital permanent teeth without pulp therapy, leaving soft dentin initially rather than leaving an exposure uncapped.'
-   ],
-   cue: 'RDT ≤ 1 mm = critical zone; unexposed → liner optional; exposed → MTA, Biodentine, or calcium hydroxide.',
-   refs: [
-     'PRP-6',
-     'PRP-7',
-     'RST-2',
-     'RST-3'
-   ],
+   ex: 'Once a vital pulp is exposed, mineral trioxide aggregate, Biodentine or calcium hydroxide is used for direct pulp capping or pulpotomy. Resin-modified glass ionomer is the most tempting wrong answer because it is a familiar liner for deep cavities, but lining dentin is a different job from capping exposed pulp.',
+   why: ["Correct. Mineral trioxide aggregate is one of the materials used for direct pulp capping or pulpotomy, along with Biodentine and calcium hydroxide.","Resin-modified glass ionomer is a liner for deep cavities, not one of the materials used to cap an exposed pulp.","Zinc oxide-eugenol is valued for a sedative effect under temporaries, but it is not one of the materials used for direct capping.","A dentin adhesive is not one of the materials used to cap an exposed pulp."],
+   cue: 'Exposed pulp: cap with MTA, Biodentine or calcium hydroxide.',
+   refs: ["PRP-7","IND-16"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -2719,22 +2522,12 @@ const items = [
    id: 'b-oper-0210',
    lec: 'oper',
    type: 'mcq',
-   stem: 'A clinic transitions to precapsulated amalgam alloys. According to the ADA, what minimum copper content by weight in an alloy leaves little or no gamma-2 phase upon setting?',
-   choices: [
-     '5.0%',
-     '6.0%',
-     '11.8%',
-     '24.0%'
-   ],
+   stem: 'A clinic switches to precapsulated amalgam. According to the ADA, about what minimum copper content by weight does an alloy need to leave little or no gamma-2 phase?',
+   choices: ["3%","6%","12%","24%"],
    answer: 2,
    fixed: true,
-   ex: 'The ADA reports that an alloy containing at least 11.8% copper by weight forms little or no gamma-2 (tin-mercury) phase. The tempting choice is 6.0%, which is the threshold for classifying an alloy as high-copper, not the higher level cited for virtually eliminating gamma-2.',
-   why: [
-     'Confusing the low-copper ceiling with the gamma-2 threshold: alloys below about 5% copper are classified as low-copper.',
-     'Picking the classification cutoff: 6% copper by weight defines high-copper alloys generally, whereas the ADA specifies 11.8% for forming little or no gamma-2.',
-     'Correct. At 11.8% copper or more by weight, little or no weak, corrosion-prone gamma-2 phase forms.',
-     'Mistaking a typical upper bound for the minimum: current alloys are reported around 12–24% copper, so 24% is the upper end rather than the minimum.'
-   ],
+   ex: 'Little or no gamma-2 (tin-mercury) phase forms once an alloy holds at least 11.8% copper by weight, or about 12%. The most tempting wrong answer is 6%, the cutoff for calling an alloy high-copper.',
+   why: ["3% is in the low-copper range (below about 5%), where gamma-2 forms and weakens the amalgam.","6% is the cutoff that defines a high-copper alloy, below the level at which little or no gamma-2 forms.","Correct. With at least 11.8% copper by weight, little or no weak, corrosion-prone gamma-2 forms.","24% is about the upper end of copper content in current alloys, not the minimum needed."],
    cue: 'Cu cutoffs: <5% low-Cu, >=6% high-Cu, >=11.8% minimal gamma-2.',
    refs: [
      'AMG-3',
@@ -2768,23 +2561,13 @@ const items = [
        'Office uses precapsulated alloy, high-volume suction, and exhaust'
      ]
    },
-   stem: 'Using the ADA summary (comparing vapor release to the EPA methylmercury reference dose), which statement best describes her exposure?',
-   choices: [
-     'Release of 0.2–0.4 µg/day total stays below the EPA dose',
-     'Release of 1.6–3.2 µg/day stays below the 6.0 µg/day dose',
-     'Release of 16–32 µg/day exceeds the 6.0 µg/day reference',
-     'Dental practice typically leaves blood mercury above US adults'
-   ],
+   stem: 'Based on the estimates the ADA cites, about how much mercury vapor do her 8 amalgam-filled surfaces release each day?',
+   choices: ["0.2–0.4 µg","1.6–3.2 µg","16–32 µg","160–320 µg"],
    answer: 1,
-   fixed: false,
-   ex: 'Studies cited by the ADA estimate 0.2–0.4 µg/day of mercury vapor per amalgam-filled surface, so 8 surfaces release 1.6–3.2 µg/day. For a 60-kg adult, the EPA methylmercury reference dose (0.1 µg/kg/day, used by the ADA for comparison) equals 6.0 µg/day, so the release stays below it; the tempting error is citing 0.2–0.4 µg/day without multiplying by 8 surfaces. Note that the EPA figure is an oral methylmercury value rather than a vapor limit.',
-   why: [
-     'Forgetting to multiply by surface count: 0.2–0.4 µg/day is the estimate per amalgam-filled surface, not the total for all 8 surfaces.',
-     'Correct. 8 × 0.2–0.4 µg/day = 1.6–3.2 µg/day, below 60 kg × 0.1 µg/kg/day = 6.0 µg/day.',
-     'Shifting the decimal point tenfold: 8 surfaces × 0.2–0.4 µg/day yields 1.6–3.2 µg/day, not 16–32 µg/day.',
-     'Overstating occupational blood levels: a sampled group of dentists had blood mercury similar to the US general population.'
-   ],
-   cue: 'Amalgam vapor: 0.2–0.4 µg/surface/day; EPA MeHg RfD = 0.1 µg/kg/day.',
+   fixed: true,
+   ex: 'Studies cited by the ADA put mercury vapor release at roughly 0.2 to 0.4 µg per amalgam-filled surface per day, so eight surfaces release about 1.6 to 3.2 µg. The EPA reference dose that the ADA sets beside such figures is a methylmercury value, not a vapor exposure limit. The most tempting wrong answer gives the per-surface figure without multiplying by eight.',
+   why: ["This is the estimate for a single filled surface, not for all eight.","Correct. Eight surfaces at roughly 0.2–0.4 µg each per day give about 1.6–3.2 µg.","This is ten times the estimate: 8 × 0.2–0.4 µg is 1.6–3.2 µg.","This is a hundred times the estimate of roughly 0.2–0.4 µg per surface per day."],
+   cue: 'Amalgam vapor: about 0.2–0.4 µg per surface per day, then multiply by the surfaces.',
    refs: [
      'AMG-10',
      'AMG-11'
@@ -2820,21 +2603,11 @@ const items = [
      ]
    },
    stem: 'Following FDA recommendations for higher-risk groups, what is the most appropriate management for these existing restorations?',
-   choices: [
-     'Leave them intact and monitor during routine care',
-     'Replace all three with composite in the second trimester',
-     'Remove them now under rubber dam using glass ionomer',
-     'Replace tooth 19 first and delay the other two'
-   ],
+   choices: ["Keep them in place and monitor at routine visits","Replace all three with composite in the second trimester","Keep them until after delivery, then replace all three","Replace all three now with glass ionomer under rubber dam"],
    answer: 0,
    fixed: false,
-   ex: "Although pregnancy places someone in the FDA's 2020 group where non-amalgam materials are strongly encouraged for new fillings, the FDA does not recommend removing or replacing intact, caries-free amalgams unless medically necessary (such as documented hypersensitivity). The tempting wrong choice is replacing them with composite in the second trimester, which misapplies placement guidance to sound restorations and unnecessarily removes healthy tooth structure while briefly raising vapor exposure.",
-   why: [
-     'Correct. Without decay or a medically necessary reason like documented allergy, FDA advises keeping intact amalgams in place.',
-     'Misapplying placement guidance to existing fillings: removing sound amalgam sacrifices healthy tooth structure and temporarily elevates mercury vapor.',
-     'Overreacting to pregnancy status: rubber dam does not justify replacing intact, decay-free amalgam restorations without medical necessity.',
-     'Phased replacement is still unnecessary intervention for intact, asymptomatic restorations with no recurrent caries or metal allergy.'
-   ],
+   ex: "Pregnancy places her in a group for which FDA strongly encourages non-amalgam materials for new fillings. For fillings already in place, FDA advises leaving intact, decay-free amalgams unless removal is medically necessary, because removal loses healthy tooth structure and briefly raises vapor exposure. The most tempting wrong answer waits for delivery and then replaces them, which still removes sound restorations without a reason.",
+   why: ["Correct. FDA does not recommend removing intact, decay-free amalgams, even in higher-risk groups, unless medically necessary.","The second trimester gives no reason to remove sound amalgams; removal sacrifices tooth structure and briefly raises vapor exposure.","Delivery does not change the advice: intact amalgams without decay or a medical need are left in place.","Rubber dam and glass ionomer do not justify removing sound fillings without medical necessity."],
    cue: 'FDA 2020: avoid new amalgam in risk groups; keep intact fillings.',
    refs: [
      'AMG-8'
@@ -2855,22 +2628,12 @@ const items = [
    id: 'b-oper-0213',
    lec: 'oper',
    type: 'mcq',
-   stem: 'A dentist assumes a ceramic crown with higher surface hardness will always wear opposing enamel faster, like metals do. Why does hardness fail to reliably predict enamel wear for brittle ceramics?',
-   choices: [
-     'Brittle ceramics resist shear via their amorphous glass phase',
-     'Hardness measures rigidity instead of local indentation resistance',
-     'Polished ceramics wear enamel less than type III gold',
-     'Brittle ceramics wear by fracture rather than plastic deformation'
-   ],
-   answer: 3,
+   stem: 'A dentist expects the ceramic with the highest surface hardness to wear opposing enamel the most. Why is hardness alone an unreliable predictor of that wear?',
+   choices: ["Ceramics wear by tiny surface fractures during sliding","Ceramics wear by plastic deformation, like alloys","Ceramics wear by corrosion of their outer layer","Ceramics wear by slow viscous flow under loading"],
+   answer: 0,
    fixed: false,
-   ex: "For brittle materials sliding against enamel or ceramic, wear proceeds by fracture rather than plastic deformation (unlike metals), so hardness does not reliably predict opposing enamel wear. The tempting distractor is confusing hardness with rigidity, which actually describes elastic (Young's) modulus.",
-   why: [
-     'Reversing feldspathic behavior: an amorphous glass phase offers top optics yet fractures easily under shear because tensile strength is very low.',
-     'Swapping definitions: elastic modulus measures rigidity (stress-to-strain ratio), whereas hardness characterizes resistance to local indentation, deformation, and fracture.',
-     'Overlooking the gold benchmark: type III gold alloy produces the least opposing enamel wear of all restorative materials.',
-     'Correct. Because brittle ceramics wear by fracture instead of plastic deformation, hardness cannot predict enamel wear as it does for metals.'
-   ],
+   ex: "Ceramics are brittle, so they wear by fracture instead of deforming plastically as metals do. Their indentation hardness therefore does not reliably tell how much they will wear enamel. The most tempting wrong answer assumes ceramics deform like alloys.",
+   why: ["Correct. Brittle materials sliding on ceramic or enamel wear by fracture, so hardness does not reliably predict enamel wear.","Plastic deformation is how metals wear; brittle ceramics do not wear that way.","Corrosion is not how brittle ceramics wear against enamel; fracture is.","Viscous flow is viscoelastic behavior; brittle ceramics wear by fracture instead."],
    cue: 'Brittle ceramic wear = fracture, not plastic flow; hardness ≠ wear.',
    refs: [
      'MAT-2',
@@ -2908,27 +2671,14 @@ const items = [
        'No periapical radiolucency on radiograph'
      ]
    },
-   stem: 'Based on current thermal-transfer evidence, which decision best addresses placing a cavity base beneath this amalgam solely for thermal insulation?',
-   choices: [
-     'Place a base; metals conduct heat far better than ceramics',
-     'Place a base; composite conducts heat faster than metals',
-     'Skip a base; amalgam acts as a thermal insulator',
-     'Skip a base; only prolonged extreme temperatures harm pulp'
-   ],
+   stem: 'Based on current thermal-transfer evidence, which decision about a base under the amalgam on tooth 30, used solely for insulation, is best supported?',
+   choices: ["Place it, as metals conduct heat far better than ceramics","Place it, as hot drinks through metal readily harm the pulp","Omit it, as amalgam insulates the pulp as composite does","Omit it, as everyday hot drinks are unlikely to harm the pulp"],
    answer: 3,
    fixed: false,
-   ex: 'Although metals conduct heat much faster than ceramics (gold alloy about 200 W/mK, base metal 40, zirconia under 2), heat-transfer studies indicate that only extreme temperatures held for long periods harm the pulp. Therefore, thermal insulation is not a major criterion for selecting a base or liner, and randomized trials show liners are not clinically essential for routine deep preparations. The tempting wrong choice pairs a true fact—metals conduct heat better—with an outdated conclusion.',
-   why: [
-     'True premise, outdated conclusion: metals do conduct heat well, yet prolonged extreme temperatures rarely occur, making routine thermal bases low priority.',
-     'Reversing material properties: resin composite is a thermal insulator, whereas metallic alloys are strong thermal conductors.',
-     'Right decision, false mechanism: metallic alloys conduct heat far better than tooth-colored materials; the rationale rests on pulp heat-transfer thresholds.',
-     'Correct. Only extreme temperatures applied for long times injure the pulp, so insulation alone does not justify placing a routine base.'
-   ],
-   cue: 'Metals conduct heat, yet only prolonged extremes harm pulp.',
-   refs: [
-     'MAT-5',
-     'PRP-7'
-   ],
+   ex: 'Metals are much better heat conductors than tooth-colored materials, which is why bases were traditionally placed under amalgam. Heat-transfer studies found that the pulp is harmed only by extreme temperatures held for a long time, so insulating ability is no longer a major reason to place a base. The most tempting wrong answer pairs the true conductivity fact with the older conclusion.',
+   why: ["The premise is true and is why bases were traditionally placed, but insulation is no longer a major reason to choose one.","Heat-transfer studies found that harm took extreme temperatures applied for long times, not everyday hot drinks.","Amalgam is a metal and conducts heat well; resin composite is the thermal insulator.","Correct. Only extreme temperatures held for long periods were found to harm the pulp, so insulation alone does not justify a base."],
+   cue: 'Metals conduct heat, but insulation alone no longer justifies a base.',
+   refs: ["MAT-5"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -2959,23 +2709,13 @@ const items = [
        'Adjacent gingiva appears healthy'
      ]
    },
-   stem: 'Under FDA special-controls guidance for base metal alloys, which labeling rule applies to this alloy?',
-   choices: [
-     'No caution statement needed until nickel exceeds 5% by weight',
-     'Caution statement recommended because nickel exceeds 1% by weight',
-     'No caution statement needed because FDA deems nickel biocompatible',
-     'Caution statement applies only after patch testing confirms allergy'
-   ],
+   stem: 'Her history suggests nickel allergy, so a nickel-free material will be chosen. Under FDA guidance, above what nickel content by weight should a base-metal alloy carry a caution for such patients?',
+   choices: ["0.1%","1%","5%","10%"],
    answer: 1,
-   fixed: false,
-   ex: 'FDA special-controls guidance for base metal alloys recommends a caution statement for nickel-hypersensitive patients whenever the alloy contains more than 1% nickel, so 1.5% nickel crosses that threshold. The tempting distractor relies on FDA classifying nickel as biocompatible, overlooking that nickel remains a known sensitizer and the leading cause of metal-induced allergic contact dermatitis (far more common in women than men in a 1979 study cited in a 2021 review).',
-   why: [
-     'Using the wrong threshold: 5% approximates the low-copper amalgam boundary, whereas FDA nickel-caution guidance triggers above 1%.',
-     'Correct. FDA recommends including a caution statement for nickel-hypersensitive individuals when a base-metal alloy contains over 1% nickel.',
-     'Equating biocompatibility with non-allergenicity: FDA regards nickel as biocompatible yet still recognizes it as a sensitizer requiring labeling above 1%.',
-     'Confusing product labeling with diagnosis: alloy labeling depends on nickel concentration over 1%, not individual patient patch-test confirmation.'
-   ],
-   cue: 'FDA base-metal alloy caution: >1% nickel (females > males).',
+   fixed: true,
+   ex: 'A rash from costume jewelry suggests nickel sensitivity, so a material without nickel is the sensible choice. FDA special-controls guidance recommends a caution for nickel-sensitive people once a base-metal alloy holds more than 1% nickel, even though FDA considers nickel biocompatible. The most tempting wrong answer is 5%, which would wrongly clear her 1.5% alloy.',
+   why: ["This is too low; the guidance applies to alloys with more than 1% nickel.","Correct. FDA guidance recommends a caution for nickel-sensitive people once a base-metal alloy holds more than 1% nickel.","This is too high; it would leave a 1.5% nickel alloy such as this one without the caution.","This is ten times the level in the guidance, which is more than 1% nickel."],
+   cue: 'Base-metal alloy caution: more than 1% nickel; likely allergy means choose another material.',
    refs: [
      'MAT-9'
    ],
@@ -3084,23 +2824,13 @@ const items = [
    lec: 'oper',
    type: 'mcq',
    fmt: 'not',
-   stem: 'Based on statements from the ADA and Fleisch et al. (Pediatrics, 2010) on BPA and dental resins, which of the following is NOT accurate?',
-   choices: [
-     'Pure BPA is intentionally added as an ingredient in dental resins',
-     'The ADA reports sealant-related BPA changes typically resolve in 24–48 hours',
-     'Follow-up studies cited by the ADA found baseline levels in 2–4 weeks',
-     'Fleisch et al. advise minimizing resin use during pregnancy whenever possible'
-   ],
+   stem: 'According to the ADA, which statement about BPA and dental resins is NOT accurate?',
+   choices: ["BPA is a routine ingredient of dental composites","Salivary enzymes hydrolyze Bis-DMA to BPA","The BPA rise after sealant placement is transient","Pumicing a new sealant surface lowers BPA exposure"],
    answer: 0,
    fixed: false,
-   ex: "BPA itself is not used as an ingredient in manufacturing dental resins; instead, it is used to synthesize monomers such as Bis-GMA, Bis-DMA, Bis-EMA, and BADGE, leaving only possible trace residual BPA as a contaminant. The tempting false-alarm distractor is the 24–48-hour sealant resolution window, which actually matches the ADA statement (contrasted with Fleisch et al.'s finding of BPA detectable in saliva up to 3 hours).",
-   why: [
-     'Correct. BPA is not added directly as a resin ingredient; trace amounts may remain from synthesizing BPA-derived monomers, or form via Bis-DMA hydrolysis.',
-     'Matches the ADA page: small, transient BPA changes after dental sealant placement typically resolve within 24–48 hours.',
-     'Matches the ADA page: longer follow-up showed salivary or urinary BPA back to pretreatment baseline 2–4 weeks after sealants or composites.',
-     'Matches Fleisch et al. (Pediatrics, 2010), who favor continued resin use with precautions while minimizing use during pregnancy when possible.'
-   ],
-   cue: "BPA isn't a resin ingredient; ADA: 24–48 h / 2–4 wk; Pediatrics: 3 h saliva.",
+   ex: "BPA is not added to dental resins as an ingredient; it is used to make monomers such as Bis-GMA and Bis-DMA, and trace BPA can be present. The rise after a sealant is small and transient, and removing the unpolymerized surface layer reduces exposure. The most tempting wrong pick is the Bis-DMA statement, which is true even though Bis-GMA does not break down the same way.",
+   why: ["Correct. This is not accurate: BPA itself is not a resin ingredient, although monomers such as Bis-GMA are made from it and traces can remain.","Accurate: salivary esterases can hydrolyze Bis-DMA to BPA, a reaction Bis-GMA does not undergo.","Accurate: a small rise in salivary and urinary BPA follows sealant placement and then resolves.","Accurate: removing the unpolymerized surface layer with pumice is an ADA step for reducing exposure."],
+   cue: "BPA is a precursor, not an ingredient; Bis-DMA (not Bis-GMA) hydrolyzes to it.",
    refs: [
      'CMP-14',
      'CMP-15'
@@ -3121,36 +2851,13 @@ const items = [
    id: 'b-oper-0219',
    lec: 'oper',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 58 years old',
-     cc: '"My new gumline filling already looks cloudy and cracked." (1 week)',
-     hx: [
-       'Mild dry mouth; takes hydrochlorothiazide',
-       'No tooth pain',
-       'Uses fluoridated toothpaste'
-     ],
-     findings: [
-       'Tooth 22 Class V conventional GIC shows crazing and opacity',
-       'Prolonged air drying occurred during adjacent work',
-       'No surface coat was applied after placement'
-     ]
-   },
-   stem: 'During early setting and maturation, what best explains this damaged surface appearance?',
-   choices: [
-     'Aluminum crosslinking continuing past the initial 3-minute set',
-     'Unpolymerized HEMA leaching out during the first 24 hours',
-     'Unreacted fluoroaluminosilicate glass acting as an acid etchant',
-     'Early dehydration disrupting water balance during maturation'
-   ],
-   answer: 3,
+   pbox: {"patient":"Female, 58 years old","cc":"\"My new gumline filling already looks cloudy and cracked.\" (1 week)","hx":["Mild dry mouth; takes hydrochlorothiazide","No tooth pain","Uses fluoridated toothpaste"],"findings":["Tooth 22 Class V conventional GIC shows surface crazing and opacity","Margins closed; no recurrent caries","Gingiva beside tooth 22 is healthy"]},
+   stem: 'Which step at placement would most likely have prevented the crazing and opacity on tooth 22?',
+   choices: ["Light-curing the cement for a longer time","Etching the cavity with phosphoric acid first","Coating the fresh surface with resin or varnish","Mixing it at a lower powder-to-liquid ratio"],
+   answer: 2,
    fixed: false,
-   ex: 'Water plays a central role in glass ionomer maturation, so early dehydration causes surface crazing, loss of translucency, and reduced strength; protecting the fresh surface with varnish, a light-cured resin coat, or petroleum jelly prevents it. The tempting wrong answer is continued aluminum crosslinking, which is normal maturation that actually increases strength and translucency. Resin-modified GIC remains susceptible to dehydration as well.',
-   why: [
-     'Misinterpreting normal maturation: aluminum crosslinking continues for about a day after the 2–3-minute acid-base set and raises strength and translucency.',
-     'Confusing conventional GIC with RMGI: HEMA is added in resin-modified GIC, where leaching lowers biocompatibility rather than causing drying-related crazing.',
-     'Misstating the filler role: unreacted glass particles remain inside set GIC as reinforcing filler, not as an etching agent.',
-     'Correct. Both dehydration and moisture contamination during early setting compromise GIC, causing crazing, opacity, and lower strength.'
-   ],
+   ex: 'Conventional glass ionomer is sensitive to water balance early on: drying causes crazing and loss of translucency, and moisture contamination weakens the surface. Covering the fresh restoration with a varnish, resin coat or petroleum jelly protects it. The most tempting wrong answer is longer light curing, which confuses conventional with resin-modified glass ionomer.',
+   why: ["Conventional glass ionomer sets by an acid-base reaction, so curing light does not protect its water balance.","Etching concerns the tooth under the filling; it does not protect the cement surface from drying or moisture.","Correct. A varnish, light-cured resin coat or petroleum jelly protects the fresh cement while it is sensitive to water loss or gain.","A low powder-to-liquid ratio suits luting cements and liners; restorative cement uses a high ratio for strength."],
    cue: 'Early GIC: protect water balance (varnish/resin/jelly) or it crazes.',
    refs: [
      'GIC-7',
@@ -3285,28 +2992,14 @@ const items = [
        'No swelling, mobility, or sinus tract'
      ]
    },
-   stem: 'Atraumatic restorative treatment (ART) is planned. Based on Cochrane (2017) evidence, compared with conventional treatment using the same material, which choice is most accurate?',
-   choices: [
-     'High-viscosity GIC; may hurt less but fail more often',
-     'High-viscosity GIC; strong evidence of equal survival',
-     'Resin-modified GIC; preferred without a curing lamp',
-     'Standard-ratio GIC; better seal and longer survival'
-   ],
+   stem: 'ART with high-viscosity glass ionomer is planned. By Cochrane (2017) evidence in primary teeth, how may it compare with conventional treatment using the same material?',
+   choices: ["It may hurt less and may fail more often","It may hurt less and may fail less often","It may hurt more and may fail less often","It may hurt more and may fail more often"],
    answer: 0,
    fixed: false,
-   ex: "ART uses hand instruments without electricity or rotary gear and pairs best with high-viscosity conventional glass ionomer (HVGIC), whose high powder-to-liquid ratio provides stronger mechanical properties, seal, and durability. For primary teeth, Cochrane's 2017 analysis rated the evidence as low quality, indicating ART with HVGIC may lessen procedural discomfort yet raise failure risk (odds ratio 1.60; 95% CI, 1.13–2.27) across 12 to 24 months. The most tempting wrong pick is equal survival backed by strong evidence, which misstates both the direction and the low certainty of the Cochrane findings.",
-   why: [
-     'Correct. High-viscosity GIC requires no curing light, and Cochrane (2017) reported low-quality evidence of possibly less procedural pain alongside higher failure risk (OR 1.60 over 12 to 24 months) in primary teeth.',
-     'This misrepresents both certainty and effect: the 2017 Cochrane evidence is low quality, not strong, and points toward more failures—not equal survival—versus conventional HVGIC treatment.',
-     'Resin-modified GIC is not recommended for ART precisely because its light-activated curing relies on electrically powered cure lamps.',
-     'A lower powder-to-liquid ratio is suited to luting cements or liners; high-viscosity GIC uses a high powder-to-liquid ratio specifically for stronger durability and a better marginal seal.'
-   ],
-   cue: 'ART = hand tools + HVGIC (no light); Cochrane: may hurt less, may fail more (OR 1.60).',
-   refs: [
-     'GIC-12',
-     'GIC-8',
-     'GIC-9'
-   ],
+   ex: "ART removes carious tissue with hand instruments, without electricity, and restores with high-viscosity glass ionomer. For primary teeth, Cochrane (2017) rated the evidence as low quality: ART may hurt less but may fail more often than conventional care using the same material (odds ratio 1.60 at 12 to 24 months). The most tempting wrong answer assumes that a gentler technique also lasts longer.",
+   why: ["Correct. The review found low-quality evidence of possibly less procedural pain and a higher failure risk over 12 to 24 months.","The pain part fits, but the failure finding points the other way: ART may fail more often.","Both parts are reversed: the review suggested less pain and more failures.","The failure part fits, but ART may reduce rather than increase pain during the procedure."],
+   cue: 'ART in primary teeth (Cochrane, low quality): may hurt less, may fail more.',
+   refs: ["GIC-12"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -3443,22 +3136,12 @@ const items = [
        'Eugenol-free temporary cement cleaned off'
      ]
    },
-   stem: 'Which definitive luting agent is best indicated, and why?',
-   choices: [
-     'Resin-modified GI; adds fluoride with no expansion',
-     'Zinc phosphate; bonds chemically and spares the pulp',
-     'Zinc polycarboxylate; retains better than zinc phosphate',
-     'Resin cement; bonds well to HF-etched glass ceramic'
-   ],
-   answer: 3,
+   stem: 'Which definitive luting agent is best for the crown on tooth 9?',
+   choices: ["Resin cement","Resin-modified glass ionomer","Zinc polycarboxylate","Zinc phosphate"],
+   answer: 0,
    fixed: false,
-   ex: 'Silica-based glass-matrix ceramics are etched with hydrofluoric acid (HF, about 5% to 9.6%) and silanized before bonding with resin cement, which is the primary luting choice for etchable glass ceramics. The most tempting wrong answer is zinc polycarboxylate because it is gentle on the pulp and fits a history of sensitivity—yet it actually provides less retention than zinc phosphate, not more. Resin-modified glass ionomer is also ruled out here because water sorption causes expansion that can fracture fragile all-ceramic crowns.',
-   why: [
-     'Although RMGI releases fluoride and bonds chemically, it absorbs water and expands, making it contraindicated for luting fragile all-ceramic restorations.',
-     'Zinc phosphate relies purely on mechanical retention without chemically bonding to tooth tissue, and it is the least biocompatible option, with an initially low pH that can irritate the pulp.',
-     'Zinc polycarboxylate is relatively gentle on the pulp because bulky polyacrylic acid chains cannot pass through dentinal tubules, yet laboratory data show lower retention than zinc phosphate.',
-     'Correct. Resin luting cement is the main choice for etchable glass-matrix ceramics, achieving durable bonding after HF etching and silanization of the ceramic.'
-   ],
+   ex: 'A glass-matrix ceramic can be etched with hydrofluoric acid and silanized, so resin cement bonds to it durably and is the main choice for such crowns. The most tempting wrong answer is zinc polycarboxylate, which is kind to the pulp and suits a history of sensitivity, but it gives less retention and is not the cement of choice for an etchable ceramic.',
+   why: ["Correct. Resin cement is the main choice for etchable glass-matrix ceramics, bonding durably after hydrofluoric acid etching and silanization.","Resin-modified glass ionomer swells as it takes up water, so it is avoided under fragile all-ceramic crowns.","Polycarboxylate is gentle on the pulp, which may appeal with her history, but it retains less and is not the main choice for etchable ceramic.","Zinc phosphate has no chemical bond and relies on mechanical retention; its low pH at cementation can also irritate the pulp."],
    cue: 'Fragile glass ceramic: resin + HF/silane; skip expanding RMGI and mechanical zinc phosphate.',
    refs: [
      'IND-8',
@@ -3501,7 +3184,7 @@ const items = [
      'Accurate ADA guidance: hydrogen peroxide diffuses through interprismatic enamel and can reach the pulp within 15 minutes, underlying transient sensitivity.',
      'Correct. This is the exception: Only natural teeth lighten during bleaching; tooth-colored restorations do not change color and esthetic-zone work may later need replacement to match.'
    ],
-   cue: 'Peroxide = 1/3 of CP, reaches pulp in 15 min, bleaches enamel only—never restorations.',
+   cue: 'Peroxide lightens natural enamel and dentin, never restorations, and can reach the pulp in 15 minutes.',
    refs: [
      'EST-1',
      'EST-2',

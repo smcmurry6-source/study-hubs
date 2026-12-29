@@ -715,23 +715,13 @@ const items = [
        'Source: healthy 49-year-old woman; unknown bloodborne status'
      ]
    },
-   stem: 'Per CDC guidance, which immediate action is indicated for his left eye before reporting?',
-   choices: [
-     'Wash the exposed eye with soap and water',
-     'Rinse the exposed eye with dilute bleach',
-     'Flush the exposed eye with water',
-     'Wait until the visit ends to flush the eye'
-   ],
-   answer: 2,
+   stem: 'Under CDC guidance, what should he do about the splash?',
+   choices: ["Flush the eye with water, then notify the infection-control coordinator","Flush the eye with water, then arrange a visit with his own physician","Flush the eye with water, then notify the coordinator if symptoms develop","Wash around the eye with soap and water, then notify the coordinator"],
+   answer: 0,
    fixed: false,
-   ex: 'CDC advises flushing exposed mucous membranes, such as the conjunctiva, with water immediately and then reporting the exposure at once to the infection-control coordinator for referral. The most tempting wrong answer is washing with soap and water, which is the first-aid rule for punctures and other skin injuries rather than mucous membranes. Bleach and other caustic agents are not recommended on exposure sites, and flushing should not be postponed until the visit ends.',
-   why: [
-     'Mixes up skin and mucous membrane first aid: CDC reserves soap and water for punctures and skin wounds, while mucous membranes are flushed with water.',
-     'Treats an exposure site like an environmental surface; CDC advises against applying bleach or other caustic agents to exposure injuries.',
-     'Correct. CDC recommends flushing exposed mucous membranes with water right away before reporting the incident to the designated coordinator.',
-     'Delays immediate decontamination; CDC advises immediate first aid followed by prompt reporting to the infection-control coordinator for evaluation.'
-   ],
-   cue: 'Skin stick: soap and water. Eye or mouth splash: flush with water right away, then report.',
+   ex: 'First aid for an eye splash is to flush the exposed mucous membrane with water, then report the exposure right away to the infection-control coordinator, who refers the worker to a qualified professional. The most tempting wrong answer is washing with soap and water, which is the rule for skin wounds.',
+   why: ["Correct. Exposed mucous membranes are flushed with water, and the exposure is reported right away to the designated person, who refers him for care.","The flush is right, but he reports first to the designated person at work, who then makes the referral.","The flush is right, but the exposure is reported right away, whether or not the eye develops symptoms.","Soap and water is the step for needlesticks and other skin wounds; an exposed mucous membrane is flushed with water."],
+   cue: 'Skin stick: soap and water. Eye splash: water flush. Then report right away.',
    refs: [
      'BE-1'
    ],
@@ -856,36 +846,14 @@ const items = [
    id: 'b-infect-0140',
    lec: 'infect',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 39 years old, dental hygienist',
-     cc: '"The gasket is fixed and one recheck passed—can we resume?" (today)',
-     hx: [
-       'Two consecutive positive spore tests on steam autoclave last week',
-       'Packs since last negative test recalled and reprocessed',
-       'Gasket replaced by technician'
-     ],
-     findings: [
-       'Post-repair empty-chamber spore test 1: negative; control grew',
-       'Printout and chemical indicator: normal'
-     ]
-   },
+   pbox: {"patient":"Female, 39 years old, dental hygienist","cc":"\"The gasket is fixed and one recheck passed—can we resume?\" (today)","hx":["Two consecutive positive spore tests on steam autoclave last week","Packs since last negative test recalled and reprocessed","Gasket replaced by technician"],"findings":["Post-repair spore test (empty chamber): negative; control grew","Printout and chemical indicator: normal"]},
    stem: 'Under CDC guidance, what else should happen before using this sterilizer for patient instruments?',
-   choices: [
-     'Nothing else, because printouts and the first retest passed',
-     'One more negative spore test using a full load',
-     'Three consecutive negative spore tests using full loads',
-     'Two more consecutive negative empty-chamber spore tests'
-   ],
-   answer: 3,
-   fixed: false,
-   ex: 'After a repeat positive spore test, CDC recommends recalling items since the last negative test, repairing the unit or correcting the exact cause, and passing biological indicators in three consecutive empty-chamber cycles before reuse. With one negative empty-chamber cycle already completed after gasket replacement, two more consecutive empty-chamber passes are still needed (1 + 2 = 3). The most tempting wrong answer is stopping now, which confuses repeat-positive recovery with a single-positive retest.',
-   why: [
-     'Confuses repeat-positive recovery with a single-positive retest; after two consecutive positives, one negative retest does not clear the sterilizer for patient care.',
-     'Falls short on both count and chamber state: CDC advises three consecutive empty-chamber cycles, not two total tests or a loaded chamber.',
-     'Uses the right count of three but the wrong chamber condition; CDC specifies empty-chamber sterilization cycles, not full instrument loads, for post-repair rechallenging.',
-     "Correct. One empty-chamber cycle has passed after repair, so two more consecutive negative empty-chamber spore tests are needed to reach CDC's three-cycle protocol."
-   ],
-   cue: 'After repair for repeat positive: 3 straight empty-chamber spore tests (1 done + 2 to go).',
+   choices: ["No further spore tests before reuse","One more negative empty-chamber spore test","Two more consecutive negative empty-chamber spore tests","Three more consecutive negative empty-chamber spore tests"],
+   answer: 2,
+   fixed: true,
+   ex: 'After a repeat positive spore test, the sterilizer stays out of service until it is repaired or the cause is corrected and it passes three consecutive empty-chamber spore tests. One has passed since the gasket was replaced, so two more are needed. The most tempting wrong answer is stopping now, which applies the single-positive rule to a repeat positive.',
+   why: ["After a repeat positive test, one passing retest and a normal printout do not return the sterilizer to service.","This would give only two consecutive passes in all, short of the three empty-chamber cycles CDC calls for.","Correct. One empty-chamber cycle has passed since the repair, so two more consecutive passes complete the required three.","This would give four passes; the empty-chamber test run after the repair already counts toward the three."],
+   cue: 'Repeat positive: three straight empty-chamber passes after the fix (1 done, 2 to go).',
    refs: [
      'SM-3'
    ],
@@ -959,21 +927,11 @@ const items = [
      ]
    },
    stem: 'Under CDC guidance, why is this setup unsuitable for implant surgery at site 19?',
-   choices: [
-     'Only sterile saline, not sterile water, may cool bone',
-     "The unit's water pathway cannot be reliably sterilized",
-     'Lines must first be flushed each morning to sterilize water',
-     'Independent bottles cannot hold water under 500 CFU/mL'
-   ],
+   choices: ["Surgery calls for sterile saline rather than sterile water","The unit's water pathway cannot be reliably sterilized","Surgical water must first test below 10 CFU/mL","The lines need a longer flush on the morning of surgery"],
    answer: 1,
    fixed: false,
-   ex: "CDC defines implant surgery as an oral surgical procedure calling for sterile saline or sterile water delivered via sterile bypass tubing or a sterile bulb syringe. Even when an independent bottle starts sterile and output counts stay low at 60 CFU/mL, a conventional dental unit's internal water pathway cannot be reliably sterilized. The most tempting wrong answer is limiting surgery to sterile saline, yet CDC accepts either sterile solution.",
-   why: [
-     'Overstates the solution rule: CDC accepts either sterile saline or sterile water for oral surgical procedures, not saline exclusively.',
-     "Correct. Because a conventional dental unit's internal water-bearing pathway cannot be reliably sterilized, even sterile water poured into its reservoir loses sterility before reaching the site.",
-     'Overstates flushing: CDC found start-of-day flushing does not affect biofilm or even reliably reach 500 CFU/mL, so it cannot sterilize treatment water.',
-     'Contradicted by both the 60 CFU/mL reading and CDC guidance; independent reservoirs fail alone against biofilm, but chemically treated systems can meet the 500 CFU/mL nonsurgical limit.'
-   ],
+   ex: "Implant surgery calls for sterile saline or sterile water from a sterile bulb syringe, a sterile disposable device or sterile bypass tubing. Even with an independent reservoir, a standard dental unit can't be counted on to deliver sterile water, since its pathway cannot be reliably sterilized. The most tempting wrong answer is insisting on saline, but sterile water is also acceptable.",
+   why: ["CDC accepts either sterile saline or sterile water for oral surgery; the delivery route is the problem.","Correct. A conventional unit's water pathway cannot be reliably sterilized, so sterile water in its reservoir may not arrive sterile.","The 500 CFU/mL standard is for nonsurgical water; surgery needs a sterile solution and sterile delivery, not a lower count.","Flushing at the start of the day does not control biofilm and cannot make unit water sterile."],
    cue: "Surgery needs sterile fluid AND sterile delivery—even sterile water loses sterility inside a unit's lines.",
    refs: [
      'WL-7',
@@ -1065,23 +1023,13 @@ const items = [
        'Routine prophylaxis and bitewings scheduled'
      ]
    },
-   stem: 'Under CDC guidance, how should this appointment be managed?',
-   choices: [
-     'Proceed using Standard Precautions alone for routine care',
-     'Replace Standard Precautions with Airborne Precautions during care',
-     'Proceed under Contact Precautions alone in a side room',
-     'Reschedule routine care after he is no longer contagious'
-   ],
+   stem: 'Under CDC guidance, how should a general dental office manage the appointment?',
+   choices: ["Treat him today under Airborne Precautions in a closed operatory","Treat him today with Standard and Contact Precautions","Postpone the visit until 24 hours after starting antivirals","Postpone the visit until he is no longer infectious"],
    answer: 3,
    fixed: false,
-   ex: 'Chickenpox (varicella) calls for Airborne Precautions in addition to Standard Precautions because Standard Precautions alone cannot stop airborne spread. Since most dental offices are not equipped for Airborne Precautions, CDC advises postponing elective visits until the person stops being contagious (and referring urgent care to an equipped setting). The most tempting wrong answer is replacing Standard Precautions with Airborne Precautions, yet Transmission-Based Precautions are always added to Standard Precautions, never substituted for them.',
-   why: [
-     'Underestimates transmission risk: CDC uses Transmission-Based Precautions precisely when Standard Precautions alone cannot prevent spread, as with airborne infections like chickenpox.',
-     'Misunderstands the two-tier model: Transmission-Based Precautions always supplement Standard Precautions and are never used instead of them.',
-     'Selects the wrong tier and fails to reschedule: chickenpox calls for Airborne Precautions, which routine dental offices are generally not built to provide.',
-     'Correct. Because this visit is non-urgent and dental offices typically lack Airborne Precautions capability, CDC advises rescheduling until the patient is no longer infectious.'
-   ],
-   cue: 'Transmission-Based Precautions add to (never replace) Standard; airborne non-urgent visit = reschedule until noninfectious.',
+   ex: 'Chickenpox calls for Airborne Precautions on top of Standard Precautions, and dental offices are not usually equipped for them. CDC\'s approach is to screen patients at entry and delay elective care until they are no longer infectious. The most tempting wrong answer is treating him today under Airborne Precautions, which a routine operatory cannot provide.',
+   why: ["A closed operatory does not provide Airborne Precautions, which dental offices are not usually built for, and a routine visit can wait.","These do not address airborne spread, which is why care that is not urgent should be put off for chickenpox.","The measure is when the patient stops being infectious, not a set number of hours after medication starts.","Correct. The visit is not urgent and the office is not usually equipped for Airborne Precautions, so care waits until he cannot spread it."],
+   cue: 'Airborne infection plus a routine visit: postpone until no longer infectious.',
    refs: [
      'SP-5',
      'SP-3'
@@ -1117,22 +1065,12 @@ const items = [
      ]
    },
    stem: 'Under CDC safe injection practices, how should this vial be handled?',
-   choices: [
-     "Discard it immediately after that patient's visit ends",
-     'Return it to central storage for 23 more days',
-     "Keep it in operatory 2 for today's remaining patients",
-     "Label and save it for that patient's next appointment"
-   ],
+   choices: ["Discard it now, before the next patient","Discard it on day 28, wherever it has been kept","Return it to central storage for the remaining 23 days","Keep it in operatory 2 for today's other patients"],
    answer: 0,
    fixed: false,
-   ex: 'Although an opened multidose vial kept in a centralized medication area is discarded within 28 days (leaving 28 − 5 = 23 days here), entering the immediate patient treatment area changes the rule. Under CDC safe injection practices, a multidose vial brought into an operatory becomes single-patient only and should be discarded right after use. The most tempting wrong answer is returning it to central storage for the remaining 23 days, which applies the 28-day clock without accounting for operatory exposure.',
-   why: [
-     'Correct. Bringing a multidose vial into the operatory limits it to that one patient and calls for discarding it right after use, regardless of remaining days or clean draw technique.',
-     'Applies the 28-day clock (28 − 5 = 23 days left) incorrectly; that window applies only to shared vials kept strictly inside a centralized medication area, outside operatories.',
-     'Violates both practices: shared multidose vials belong outside operatories in a central area, and one brought into a treatment room should not be used on subsequent patients.',
-     'Goes beyond single-visit use: CDC directs that a multidose vial entering the immediate treatment area be discarded right after use rather than stored for a later appointment.'
-   ],
-   cue: 'Multidose vial enters operatory = single patient, toss right after the visit (even before day 28).',
+   ex: 'An opened multidose vial is otherwise discarded within 28 days, but taking one into the operatory limits it to that one patient, and it is thrown out right after use. Using a fresh needle and syringe for every entry does not change that. The most tempting wrong answer is returning it to central storage for the remaining 23 days.',
+   why: ["Correct. Once a multidose vial has been inside an operatory, it belongs to that one patient and is discarded after that use, however many days remain.","Day 28 is the usual outer limit for an opened vial, but entering the operatory ends its use much sooner.","A vial is shared only if it stays in a centralized medication area, and this one entered an operatory.","A vial that entered the operatory is limited to that one patient and is not used on later patients."],
+   cue: 'Multidose vial enters the operatory: single patient, discard after that use.',
    refs: [
      'SP-7',
      'SP-6'
@@ -1192,37 +1130,14 @@ const items = [
    id: 'b-infect-0147',
    lec: 'infect',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 29 years old, dental hygienist',
-     cc: '"My hands itch and break out the day after work." (3 weeks)',
-     hx: [
-       'Switched to a new brand of nitrile gloves 1 month ago',
-       'Performs cleanings and radiographs only; steam sterilization only',
-       'No food allergies; takes a daily multivitamin; nonsmoker'
-     ],
-     findings: [
-       'Red, scaly rash confined to hands and wrists at cuff line',
-       'No hives or facial swelling',
-       'Positive skin patch test'
-     ]
-   },
-   stem: 'Which exposure best explains this positive patch-test result?',
-   choices: [
-     'Uncured methacrylate resin during routine scaling',
-     'Glutaraldehyde vapor from the steam autoclave',
-     'Chemical accelerators inside the nitrile gloves',
-     'Latex proteins inside the nitrile gloves'
-   ],
+   pbox: {"patient":"Female, 29 years old, dental hygienist","cc":"\"My hands itch and break out the day after work.\" (3 weeks)","hx":["Switched to a new brand of nitrile gloves 1 month ago","Performs cleanings and radiographs only; steam sterilization only","No food allergies; takes a daily multivitamin; nonsmoker"],"findings":["Red, scaly rash confined to hands and wrists at cuff line","No hives or facial swelling","Skin patch test with a sample of the new glove material: positive"]},
+   stem: 'What most likely caused the rash?',
+   choices: ["Proteins found in natural rubber latex","Methacrylate monomers from restorative resins","Accelerator chemicals used in rubber processing","Irritation from frequent handwashing and sweating"],
    answer: 2,
    fixed: false,
-   ex: 'A red, scaly rash confined to the glove contact area that begins the next day and produces a positive patch test indicates delayed (type IV) allergic contact dermatitis. Rubber-processing accelerators are used to manufacture nitrile, neoprene, and latex gloves, so switching away from latex does not eliminate them. The tempting wrong answer is latex proteins, which are absent from nitrile gloves and cause immediate, IgE-mediated (type I) reactions rather than delayed patch-test-positive dermatitis.',
-   why: [
-     'Methacrylates cause type IV contact allergy, but her duties involve only cleanings and radiographs rather than uncured resin.',
-     'Glutaraldehyde can cause type IV allergy, but this office uses steam autoclaves rather than liquid chemical sterilants.',
-     'Correct. Type IV allergic contact dermatitis is diagnosed by patch testing and commonly stems from accelerators in nitrile, latex, or neoprene gloves.',
-     'Nitrile and vinyl gloves contain no natural rubber latex proteins, and latex proteins trigger immediate type I allergy rather than delayed patch-test reactions.'
-   ],
-   cue: 'Delayed cuff-line rash + positive patch test = type IV; accelerators hide in nitrile and neoprene too.',
+   ex: 'A delayed rash limited to the glove area, with a positive patch test to the glove material, is allergic contact dermatitis (type IV). Rubber-processing accelerators are the likely culprit and are used in nitrile and neoprene gloves as well as latex ones. The most tempting wrong answer is latex protein, which nitrile gloves lack and which causes immediate type I reactions.',
+   why: ["Nitrile gloves lack latex protein, and allergy to that protein is an immediate type I reaction, usually within minutes.","Methacrylates can cause type IV contact allergy, but she does no resin work and the positive patch was to glove material.","Correct. Accelerators used in making latex, nitrile and neoprene gloves cause delayed type IV dermatitis, which patch testing detects.","Irritant dermatitis is common but nonallergic, so it does not explain a positive patch test."],
+   cue: 'Delayed glove rash with a positive patch test: think accelerators, even in nitrile.',
    refs: [
      'LX-1'
    ],
@@ -1281,23 +1196,13 @@ const items = [
    id: 'b-infect-0149',
    lec: 'infect',
    type: 'mcq',
-   stem: 'Between two routine visits with no visible blood on any item, an assistant turns over the operatory. Under CDC guidance, which item requires cleaning followed by an EPA-registered hospital disinfectant?',
-   choices: [
-     'Plastic-covered light handle, clean beneath an intact barrier',
-     'Uncovered chairside keyboard touched by gloved hands',
-     'Unsoiled blood pressure cuff used on intact skin',
-     'Painted operatory wall without visible dust or soil'
-   ],
+   stem: 'Between two routine visits, an assistant turns over the operatory and finds nothing visibly soiled. Under CDC guidance, which item must be cleaned and then treated with an EPA-registered hospital disinfectant?',
+   choices: ["Light handle whose barrier stayed intact","Chairside keyboard used without a barrier","Blood pressure cuff wrapped over intact skin","Painted operatory wall beside the chair"],
    answer: 1,
    fixed: false,
-   ex: 'An uncovered chairside keyboard is a clinical contact surface touched by gloved hands, so after each patient CDC advises cleaning it first and then applying a low- to intermediate-level EPA-registered hospital disinfectant. The tempting wrong answer is the unsoiled blood pressure cuff; under CDC guidance, a noncritical item that touches only intact skin and is not visibly soiled usually needs only cleaning, whereas visible soil calls for cleaning plus disinfection.',
-   why: [
-     'A surface under an intact barrier needs cleaning and disinfecting between patients only if inadvertent contamination is visible after removal.',
-     'Correct. Clinical contact surfaces without a barrier, including chairside computers, are cleaned and disinfected after each patient with an EPA-registered hospital disinfectant.',
-     'Under CDC guidance, a noncritical intact-skin item without visible soil usually requires only cleaning, unlike a visibly soiled one or blood-contaminated item.',
-     'Housekeeping surfaces such as walls, blinds, and curtains are cleaned only when visibly dusty or soiled rather than after every routine visit.'
-   ],
-   cue: 'Unbarriered clinical contact = clean + disinfect every patient; intact barrier (clean) or unsoiled wall/cuff = skip disinfecting.',
+   ex: 'A clinical contact surface without a barrier, such as a chairside keyboard, is cleaned and then disinfected with an EPA-registered hospital disinfectant after each patient. Surfaces under intact barriers, walls and unsoiled intact-skin items do not require that step. The most tempting wrong answer is the blood pressure cuff, which usually needs only cleaning.',
+   why: ["Beneath an intact barrier, the handle is cleaned and disinfected only if it was visibly contaminated; the barrier is simply replaced.","Correct. A chairside computer is a clinical contact surface, so without a barrier it is cleaned and then disinfected after each patient.","A noncritical item that touches only intact skin and is not visibly soiled usually needs only cleaning.","Walls are housekeeping surfaces and are cleaned when they are visibly dusty or soiled."],
+   cue: 'Clinical contact surface with no barrier: clean and disinfect after every patient.',
    refs: [
      'ES-1',
      'ES-2',
@@ -1361,22 +1266,12 @@ const items = [
    type: 'mcq',
    fmt: 'except',
    stem: "A city's boil-water advisory is active during clinic hours. Under CDC guidance, each of the following practices is acceptable EXCEPT one. Which is the EXCEPTION?",
-   choices: [
-     'Having patients rinse with bottled or distilled water',
-     'Using equipment fed by an isolated water source',
-     'Using alcohol-based hand rub on hands without visible soil',
-     'Using antimicrobial soap and tap water on soiled hands'
-   ],
+   choices: ["Having patients rinse with bottled or distilled water","Using equipment fed by an isolated water source","Cleaning visibly soiled hands with an antiseptic towelette","Supplying the dental unit with filtered municipal water"],
    answer: 3,
    fixed: false,
-   ex: 'While a boil-water advisory is active, public water must not be used for dental treatment, patient rinsing, or handwashing, even alongside antimicrobial soap. Visibly soiled hands are washed with bottled water and soap or cleaned with an antiseptic towelette instead. The tempting wrong answer is using equipment fed by an isolated water source, which CDC explicitly allows because it is disconnected from the municipal system.',
-   why: [
-     'Acceptable: bottled or distilled water is recommended for patient rinsing until the advisory is lifted.',
-     'Acceptable: restrictions on public water do not apply to equipment whose water supply is isolated from the municipal system.',
-     'Acceptable: waterless products such as alcohol-based hand rubs are recommended when hands are not visibly soiled.',
-     'Correct. Public tap water cannot be used for handwashing during an active advisory; visibly soiled hands require bottled water with soap or an antiseptic towelette.'
-   ],
-   cue: 'Active boil-water advisory: zero public water for care, rinsing, or hands; isolated sources can still run.',
+   ex: 'During a boil-water advisory, public water must not reach patients through the dental unit or other equipment, even after filtering. Bottled or distilled rinses, isolated water sources and antiseptic towelettes for soiled hands are all allowed. The most tempting wrong pick is the isolated source, which stays usable.',
+   why: ["Acceptable: bottled or distilled water is used for patient rinsing while the advisory lasts.","Acceptable: equipment with its own water source, separate from the city system, can keep running.","Acceptable: visibly soiled hands can be cleaned with an antiseptic towelette or with bottled water and soap.","Correct. No public-system water may reach patients through the dental unit, and filtering it does not change where it came from."],
+   cue: 'Boil-water advisory: no public water to patients, filtered or not; isolated sources can run.',
    refs: [
      'WL-8'
    ],
@@ -1537,22 +1432,12 @@ const items = [
    lec: 'infect',
    type: 'mcq',
    stem: "During a routine inspection in March 2026, a general dental office on the city sewer discovers that its amalgam separator, installed in 2015, is malfunctioning. Under the EPA's dental effluent rule, what must the office do?",
-   choices: [
-     'Leave it unrepaired until June 14, 2027, as grandfathered',
-     'Repair or replace it promptly, within 10 calendar days',
-     'Repair or replace it promptly, within 10 business days',
-     'Wait to replace it until the canister hits maximum fill'
-   ],
-   answer: 2,
+   choices: ["Repair or replace it within 10 business days of discovery","Repair or replace it within 30 calendar days of the inspection","Replace it at the next scheduled retaining-unit change","Replace it by June 14, 2027, when its grandfathering ends"],
+   answer: 0,
    fixed: false,
-   ex: 'A separator installed before June 14, 2017 is deemed to meet the ANSI/ADA 108 or ISO 11143 standard until replacement or June 14, 2027, whichever comes first, but it is never exempt from inspection, repair, or replacement rules. Once a malfunction is discovered, the EPA rule requires repair or replacement as soon as possible and no later than 10 business days afterward. The tempting wrong answer keeps the 10-day number but changes business days to calendar days.',
-   why: [
-     'Grandfathered status covers design-standard and sizing compliance until replacement or June 14, 2027, not skipping maintenance or malfunction repair.',
-     'The deadline is counted in business days, not calendar days.',
-     'Correct. A malfunctioning separator must be repaired or replaced as soon as possible, and within 10 business days of discovery, even if grandfathered.',
-     'Replacing the amalgam-retaining unit at maximum fill (or per manufacturer schedule) is routine upkeep, not a reason to defer repairing a broken separator.'
-   ],
-   cue: 'EPA separator broken: fix or replace in 10 BUSINESS days; grandfathered units still need inspection and repair.',
+   ex: 'A malfunctioning separator has to be repaired or replaced as soon as possible, and no later than 10 business days after discovery. One installed before June 14, 2017 is grandfathered only on the design standard and sizing. The most tempting wrong answer waits until June 14, 2027, as if grandfathering delayed repairs.',
+   why: ["Correct. A malfunctioning separator is repaired or replaced as soon as possible, within 10 business days of discovery, even if grandfathered.","The outer limit is 10 business days from discovering the problem, not 30 calendar days.","The retaining unit follows the manufacturer's schedule or its fill level, but a malfunction has its own 10-business-day deadline.","Grandfathering covers the design standard and sizing; the repair and replacement rules still apply now."],
+   cue: 'Broken separator: fix or replace within 10 business days, grandfathered or not.',
    refs: [
      'WA-10'
    ],

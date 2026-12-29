@@ -1271,37 +1271,14 @@ const items = [
    id: 'b-peds-0162',
    lec: 'peds',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 7 years old',
-     cc: 'Mother says, “New rooms upset her a lot.” (1 year)',
-     hx: [
-       'Autism; communicates using picture cards',
-       'No medications or allergies',
-       'Enjoys swimming lessons',
-       'Previously seen at another clinic with rotating chairs'
-     ],
-     findings: [
-       'Cooperative briefly in reception area',
-       'No acute pain or swelling'
-     ]
-   },
-   stem: 'Which scheduling and preparation strategy best aligns with NIDCR and AAPD guidance for her ongoing care?',
-   choices: [
-     'Alternate operatories each visit to build flexibility',
-     'Book the same staff, room, and appointment time',
-     'Omit caregiver input and use standard phrases',
-     'Combine orientation and full treatment in one visit'
-   ],
-   answer: 1,
+   pbox: {"patient":"Female, 7 years old","cc":"Mother says, “Dental visits have been really hard for her.” (1 year)","hx":["Autism; communicates using picture cards","No medications or allergies","Enjoys swimming lessons","Previously seen at another clinic"],"findings":["Cooperative briefly in reception area","No acute pain or swelling"]},
+   stem: 'Which plan for her ongoing care best fits NIDCR and AAPD guidance?',
+   choices: ["Same team, room, and time slot, with new steps added over short visits","Same team, room, and time slot, with care finished in one longer visit","Any free team at the quietest hour, with new steps added over short visits","Any free team at the quietest hour, with care finished in one longer visit"],
+   answer: 0,
    fixed: false,
-   ex: 'Children with autism benefit from predictability, so NIDCR advises scheduling the same room, familiar team, and consistent time of day across visits. Step-by-step desensitization across sessions, supported by AAPD guidance, helps build relaxation before procedures. Combining orientation and full care into one visit may seem efficient, yet it removes gradual adjustment.',
-   why: [
-     'Changing rooms disrupts consistency and undermines the familiarity NIDCR recommends for patients with autism.',
-     'Correct. Consistent personnel, operatory, and scheduling time sustain familiarity alongside gradual, staged exposure.',
-     'Skipping caregiver consultation misses insight into her communication level; staff should learn her abilities and tailor phrasing accordingly.',
-     'Packing everything into a single session conflicts with AAPD systematic desensitization, which uses gradual exposure over multiple visits.'
-   ],
-   cue: 'Consistency covers three things: same people, same room, same time.',
+   ex: 'People with autism need consistency, so NIDCR advises keeping the staff, operatory, and appointment time stable. Desensitization, also supported by AAPD, introduces the parts of a dental visit little by little across several sessions. Finishing care in one longer visit with a familiar team is the most tempting error, because it keeps consistency but drops gradual exposure.',
+   why: ["Correct. A consistent team, operatory, and time sustain familiarity, while desensitization adds new elements gradually across sessions.","The consistent setting is right, but one long visit removes the step-by-step exposure that helps her adjust.","Gradual exposure is right, but a changing team and room undermine the familiarity she needs.","This gives up both the consistent setting and the staged, gradual exposure."],
+   cue: 'Autism: keep team, room, and time constant; add new things one step at a time.',
    refs: [
      'COM-18',
      'BEH-16'
@@ -1336,23 +1313,13 @@ const items = [
        'Light plaque on primary molars'
      ]
    },
-   stem: 'Before any exam begins, the dentist immediately rehearses a raised-hand stop signal for pain. According to AAPD guidance, what unintended effect may follow?',
-   choices: [
-     'Increased fear by implying discomfort lies ahead',
-     'Delayed awareness of anxiety-related pain sensitivity',
-     'Invalidation of behavioral cues during assessment',
-     'Permanent inability to use control signals later'
-   ],
+   stem: 'The dentist rehearses a raised-hand stop signal as soon as she sits down. Under AAPD guidance, what risk comes with introducing it prematurely?',
+   choices: ["Greater fear about the care that follows","Frequent signaling that stalls the exam","Less willingness to describe pain aloud","Weaker attention to tell-show-do steps"],
    answer: 0,
    fixed: false,
-   ex: 'Under AAPD behavior guidance, a stop signal has no contraindications, yet introducing it prematurely can raise fear by suggesting the upcoming procedure will hurt. That distinction matters because the child arrived calm for a routine checkup. Delayed awareness of anxiety-related pain sensitivity is a tempting wrong choice, but AAPD notes anxiety may predict heightened pain perception rather than delayed recognition.',
-   why: [
-     'Correct. Premature introduction of a stop signal can create fear by implying an uncomfortable procedure is coming.',
-     'Anxiety may predict increased pain perception, not delayed clinician awareness of it.',
-     'Pain evaluation integrates self-report alongside behavioral and biological measures; an early signal does not invalidate behavioral cues.',
-     'AAPD lists no contraindications to stop signals, so early rehearsal does not permanently block future use.'
-   ],
-   cue: 'A stop signal offered too soon warns of pain not yet expected.',
+   ex: 'A stop signal gives the child some control and can lessen pain during treatment, but AAPD notes that introducing it prematurely may increase fear. That matters for a child who arrives relaxed for a routine visit. Frequent signaling to stall is the most tempting alternative, yet it is not the caution AAPD describes.',
+   why: ["Correct. AAPD cautions that a stop signal brought in too early may increase the child's fear.","Stalling is a plausible worry, but it is not the drawback AAPD names for introducing the signal too early.","AAPD values the child's own description of pain and does not link an early signal to less reporting.","AAPD does not tie an early stop signal to weaker attention during tell-show-do."],
+   cue: 'Stop signal: useful control, but offered too early it can raise fear.',
    refs: [
      'BEH-14',
      'BEH-18'
@@ -1439,23 +1406,13 @@ const items = [
        'No alveolar or jaw fracture'
      ]
    },
-   stem: 'Under IADT 2020 guidance, what is the total extra-oral dry time for tooth 9, and how does it compare with the nonviability cutoff?',
-   choices: [
-     '30 minutes; below the 60-minute cutoff',
-     '35 minutes; below the 60-minute cutoff',
-     '65 minutes; above the 60-minute cutoff',
-     '85 minutes; above the 60-minute cutoff'
-   ],
+   stem: 'Under IADT 2020 guidance, which figure should be used to judge periodontal ligament viability on tooth 9?',
+   choices: ["Last dry period, 30 minutes","Longest dry period, 35 minutes","Total dry time, 65 minutes","Total extra-oral time, 85 minutes"],
    answer: 2,
    fixed: true,
-   ex: 'Cumulative extra-oral dry time includes both dry intervals: 35 minutes on the court plus 30 minutes in the dry towel equals 65 minutes. That surpasses the 60-minute IADT 2020 threshold, making periodontal ligament cells likely nonviable despite the milk interval. Counting 85 minutes wrongly adds the 20 minutes in milk to the dry total.',
-   why: [
-     'This counts only the final dry period and ignores the earlier 35 minutes spent dry on the court.',
-     'This counts only the initial dry period and overlooks the second 30-minute dry interval during transport.',
-     'Correct. Adding both dry periods (35 plus 30 minutes) yields 65 minutes, exceeding the 60-minute nonviability threshold.',
-     'This sums total extra-oral time (35 plus 20 plus 30 minutes), mistakenly treating milk storage as dry time.'
-   ],
-   cue: 'Add every dry spell together; milk pauses the clock without erasing prior minutes.',
+   ex: 'IADT 2020 judges ligament survival by total extra-oral dry time, so 35 minutes on the court and 30 minutes in the towel add to 65. Beyond 60 minutes the cells are likely nonviable, even though milk was used in between. Using the full 85 minutes out of the mouth is the most tempting error, since it counts the milk period as dry.',
+   why: ["The earlier 35 minutes on the court still count; time in milk does not erase them.","Viability is judged on all the dry time together, not on the longest single stretch.","Correct. The court and towel intervals add to 65 minutes, past the 60-minute point after which ligament cells are likely nonviable.","This includes the 20 minutes in milk, which was not dry time."],
+   cue: 'Add every dry spell; storage in between neither counts nor resets.',
    refs: [
      'EN-119'
    ],
@@ -1488,23 +1445,13 @@ const items = [
        'Alveolar segment mobile, fracture on radiograph'
      ]
    },
-   stem: 'Under IADT 2020 guidance, which stabilization protocol fits tooth 8?',
-   choices: [
-     'Passive 0.016-inch wire splint for 2 weeks',
-     'Passive 0.016-inch wire splint for 4 weeks',
-     'More rigid splint for about 2 weeks',
-     'More rigid splint for about 4 weeks'
-   ],
+   stem: 'Under the IADT 2020 avulsion guideline, which stabilization fits tooth 8?',
+   choices: ["Passive flexible splint for about 2 weeks","Passive flexible splint for about 8 weeks","More rigid splint for about 2 weeks","More rigid splint for about 4 weeks"],
    answer: 3,
    fixed: true,
-   ex: 'When an avulsed tooth is accompanied by an alveolar or jawbone fracture, IADT 2020 recommends a more rigid splint left for about 4 weeks. A passive flexible wire up to 0.016 inch (0.4 mm) for 2 weeks applies to an isolated avulsion without bone fracture. Leaving that flexible wire on for 4 weeks borrows the fracture duration without supplying the needed rigidity.',
-   why: [
-     'A passive flexible wire up to 0.016 inch (0.4 mm) for 2 weeks fits an isolated avulsion lacking bone fracture.',
-     'Four weeks matches fracture healing, but a flexible 0.016-inch wire does not supply the added rigidity indicated here.',
-     'Increased rigidity addresses the bone fracture, yet 2 weeks falls short of the recommended 4-week stabilization.',
-     'Correct. An associated alveolar bone fracture warrants a more rigid splint maintained for roughly 4 weeks.'
-   ],
-   cue: 'Isolated avulsion: flexible wire, 2 weeks. Add bone fracture: more rigid, 4 weeks.',
+   ex: 'Tooth 8 is avulsed and the surrounding alveolar segment is also fractured. The IADT 2020 avulsion guideline uses a passive, flexible splint for 2 weeks after an isolated avulsion, but a more rigid one for about 4 weeks when alveolar or jaw bone is broken too. The 2-week flexible splint is the most tempting wrong choice; other injury types have their own splint schedules.',
+   why: ["This is the plan for an isolated avulsion; the bone fracture on the radiograph changes it.","A longer flexible splint does not supply the added rigidity called for with a bone fracture, and 8 weeks is not the guideline's duration.","The added rigidity suits the bone fracture, but 2 weeks is the duration used for an isolated avulsion.","Correct. With an associated alveolar fracture, the avulsion guideline calls for a more rigid splint kept for about 4 weeks."],
+   cue: 'Avulsion alone: flexible, 2 weeks. Avulsion plus bone fracture: more rigid, 4 weeks.',
    refs: [
      'EN-120'
    ],
@@ -1590,23 +1537,13 @@ const items = [
        'No bruises or conflicting injury stories'
      ]
    },
-   stem: "Under AAPD guidance, which factor distinguishes this caregiver's situation from willful dental neglect?",
-   choices: [
-     'Absence of facial swelling or drainage',
-     'Lack of prior alert and care access',
-     'Involvement of primary over permanent teeth',
-     "Mother's promise to brush more often"
-   ],
-   answer: 1,
+   stem: "Under AAPD guidance, which fact most clearly separates the mother's situation from willful dental neglect?",
+   choices: ["The lesions have not yet caused any facial swelling or drainage","The child shows no bruises or injuries suggesting physical abuse","She had not been informed of the need and faces access barriers","She has not signed a written refusal of the recommended treatment"],
+   answer: 2,
    fixed: false,
-   ex: 'AAPD defines dental neglect as willful failure, despite adequate access, to pursue treatment needed for function and freedom from pain and infection. Caregivers must first be alerted to the condition, required care, and how to access it, and barriers like transportation or lack of awareness must be separated from willful refusal. Absence of swelling is tempting, but chewing pain already signals compromised oral health.',
-   why: [
-     'Swelling or drainage is not required; untreated decay causing chewing pain already impairs freedom from pain and function.',
-     'Correct. Without adequate access and prior provider notification of needed care and resources, willful failure is not established.',
-     'AAPD guidance covers essential oral health regardless of dentition, not exclusively permanent teeth.',
-     'Brushing promises do not determine neglect; the distinction hinges on prior awareness, adequate access, and willful inaction.'
-   ],
-   cue: 'Neglect requires three things: informed parent, adequate access, willful inaction.',
+   ex: 'AAPD describes dental neglect as a willful failure to seek and complete needed care despite adequate access, once the parent has been told what is wrong and how to get it treated. The mother did not know the lesions were urgent, has no car, and is asking about rides. The lack of swelling is the most tempting alternative, but painful untreated decay matters without it.',
+   why: ["Neglect concerns failing to obtain care needed for function and freedom from pain and infection; swelling is not required, and he already hurts.","Dental neglect is defined apart from physical abuse, so injuries do not need to be present.","Correct. Negligence presumes a parent told of the condition, the care needed, and how to get it, and barriers are separated from willful failure.","A signed refusal is not part of the definition; informed awareness, access, and willful inaction are what matter."],
+   cue: 'A parent not yet informed and lacking access is not yet willfully neglectful.',
    refs: [
      'ABU-7',
      'ABU-5'
@@ -1642,22 +1579,12 @@ const items = [
      ]
    },
    stem: 'The dentist plans an abuse report to child protective services. The father demands the notes and report. Under the HIPAA Privacy Rule, what may the practice do?',
-   choices: [
-     'Elect not to treat the father as personal representative',
-     'Release all records because parental authority is absolute',
-     "Obtain the father's authorization before contacting state intake",
-     'Hold the report until the mother verifies the history'
-   ],
-   answer: 0,
+   choices: ["Give him the records, as a parent's access serves the child's best interest","Give him redacted records, as HIPAA requires sharing records with a legal parent","Deny him access, as filing an abuse report ends his representative status","Refuse him representative status, given suspected abuse and the child's best interest"],
+   answer: 3,
    fixed: false,
-   ex: "Although a parent with legal authority normally acts as an unemancipated minor's personal representative, the HIPAA Privacy Rule permits declining that status when the practice reasonably believes the person may have abused or neglected the child and treating them as representative is not in the child's best interest. Obtaining parental authorization before contacting state intake is a frequent misconception, yet HIPAA explicitly allows child abuse reports to authorized government agencies without authorization.",
-   why: [
-     "Correct. HIPAA allows declining personal-representative status when abuse by that person is reasonably believed and access risks the child's best interest.",
-     'Parental personal-representative authority is not absolute; HIPAA includes a specific abuse, neglect, and best-interest exception.',
-     'HIPAA permits covered entities to disclose suspected child abuse to legally authorized government authorities without parental authorization.',
-     "Mandatory reporting statutes and HIPAA do not require another parent's verification before submitting a suspected abuse report."
-   ],
-   cue: 'HIPAA lets you decline representative status when the caregiver may be the abuser.',
+   ex: "A parent with authority over a minor's health care is normally the child's personal representative under HIPAA. The practice may decline to treat him that way when it reasonably believes the child has been or may be abused by him and that doing otherwise would not serve the child. Denying access simply because a report was filed is the tempting error, since the exception is a case-specific judgment rather than an automatic effect of reporting.",
+   why: ["Parental access is the usual rule, but HIPAA lets the practice set it aside when abuse by that parent is reasonably suspected and access would not serve the child.","HIPAA does not require treating a possibly abusive parent as the child's representative, so redacting the records does not settle the issue.","Filing a report does not by itself end representative status; the exception rests on the practice's reasonable belief and the child's best interest.","Correct. The practice may decline if it reasonably believes he has abused or may abuse the child and that treating him as representative is not in the child's best interest."],
+   cue: 'Suspected abuser wants records: the practice may decline to treat that parent as representative.',
    refs: [
      'HPA-22',
      'HPA-10',
@@ -1694,22 +1621,12 @@ const items = [
      ]
    },
    stem: 'The mother cannot attend today but can speak now. Under AAPD guidance, which step properly obtains authorization to proceed?',
-   choices: [
-     'Have the grandmother sign the office consent form',
-     "Proceed on the adolescent's signed assent alone",
-     'Obtain full phone consent, documented with a witness',
-     'Save a brief text message approving the filling'
-   ],
+   choices: ["Review the plan with the grandmother and chart her signed consent","Record the mother's verbal approval by phone, then begin the filling","Review the consent elements with the mother by phone, then chart them","Review the plan with the patient and chart her signed assent"],
    answer: 2,
    fixed: false,
-   ex: "A grandparent accompanying a child may lack legal consent authority, and no written proxy is on file. AAPD recognizes telephone consent from a parent when every element of informed consent is covered, charted, and ideally confirmed by a witness. Accepting the adolescent's assent alone is tempting because she is 14, yet assent is ethical agreement and cannot legally replace parental consent.",
-   why: [
-     'Without a proxy, power of attorney, or court order, a grandparent may lack legal authority to authorize elective care.',
-     'Assent from an adolescent should be sought when possible, but it does not legally substitute for parental permission.',
-     'Correct. A parent telephone conversation delivering full informed-consent disclosure, charted and ideally witnessed, is an accepted option.',
-     'A brief approving text omits the complete disclosure of diagnosis, risks, benefits, and alternatives including no treatment.'
-   ],
-   cue: 'No proxy on file? Phone the parent, cover every element, chart it, witness it.',
+   ex: "The grandmother may lack authority to consent, and no written proxy is on file. AAPD accepts telephone consent from a parent when every element of informed consent is covered, the discussion is charted, and ideally a witness confirms it. Recording a simple verbal approval is the most tempting shortcut, but it skips the disclosure that makes consent informed.",
+   why: ["A grandparent who brings a child may lack legal authority to consent, and no written proxy from the mother is on file.","A bare approval is not informed consent: diagnosis, treatment, risks, benefits, and alternatives, including no treatment, still have to be presented.","Correct. Parental consent by telephone is an accepted option when every element of informed consent is presented and charted, ideally with a witness.","Assent should be sought from an adolescent, but it does not replace a parent's consent."],
+   cue: 'No written proxy: cover every consent element with the parent by phone and chart it.',
    refs: [
      'ICR-18',
      'ICR-19',
@@ -1748,23 +1665,13 @@ const items = [
        'Mother is reachable by phone'
      ]
    },
-   stem: 'Under AAPD guidance, what is the best next step before nonemergency restoration?',
-   choices: [
-     "Accept the noncustodial father's written consent",
-     "Rely on the adolescent's signed assent alone",
-     'Obtain witnessed phone consent from her mother',
-     'Rule out phone consent under AAPD policy'
-   ],
+   stem: 'Under AAPD guidance, whose permission is needed for the restoration, and why?',
+   choices: ["Her father's, since either parent alone may consent for a child","Her father's, since he brought her in and she has already given assent","Her mother's, since a custody order can settle which parent may consent","Her mother's, since the parent a child lives with is the legal custodian"],
    answer: 2,
    fixed: false,
-   ex: "A divorce custody order can restrict which parent holds legal authority to consent, so a noncustodial father who accompanies the child may lack authority. Under AAPD guidance, telephone consent from the custodial mother is acceptable when all informed consent elements are presented, charted, and ideally confirmed by a witness. Relying on the adolescent's assent alone fails because assent is an ethical goal rather than a legal substitute for parental consent.",
-   why: [
-     'Incorrect belief that either biological parent can always consent. Divorce court orders may restrict authority, so a noncustodial parent may lack legal standing.',
-     "Confuses assent with informed consent. Because no self-consent exception applies, the teen's agreement cannot replace permission from a legally authorized parent.",
-     'Correct. AAPD recognizes telephone authorization from the parent with legal custody when consent elements are reviewed, documented, and ideally witnessed.',
-     'Assumes verbal authorization is always barred. AAPD specifically permits telephone consent from a parent as an alternative when the authorized adult is absent.'
-   ],
-   cue: 'Custody orders decide who consents; witnessed phone consent bridges an absent custodial parent.',
+   ex: "A parent or legal guardian, not the minor, gives consent, and although either parent alone generally may, a court order can dictate otherwise. Her mother has sole legal custody, so her father may lack authority even though he brought her; the mother's consent can be taken by phone with every element presented and charted. The either-parent rule is the most tempting error. The teen's assent is still valuable but does not replace that consent.",
+   why: ["Either parent alone generally may consent, but a court order can change that, and here the mother holds sole legal custody.","Her assent is welcome but is not consent, and bringing her in does not give a noncustodial father authority.","Correct. A court order may override the general either-parent rule, and the parent awarded legal custody holds the authority.","Where the child lives is not what settles it; legal custody and any court order do."],
+   cue: 'Either parent usually may consent, unless a court order says otherwise.',
    refs: [
      'ICR-17',
      'ICR-18',
@@ -1803,23 +1710,13 @@ const items = [
        'Two noncavitated molar occlusal lesions'
      ]
    },
-   stem: 'The dentist plans motivational interviewing for smoking cessation and brushing. Each of the following reflects this approach EXCEPT one. Which is the EXCEPTION?',
-   choices: [
-     'Assign a quit date before she agrees',
-     'Respect her freedom to decide about quitting',
-     'Build her confidence to manage a change',
-     'Help explore her mixed feelings about smoking'
-   ],
-   answer: 0,
+   stem: 'Each of the following fits motivational interviewing about her smoking EXCEPT one. Which is the EXCEPTION?',
+   choices: ["Ask what she enjoys about smoking and what bothers her about it","Ask how smoking fits with what she hopes to do on the soccer team","Tell her that whether and when to quit remains her own decision","Explain why quitting now would be the best choice for her soccer"],
+   answer: 3,
    fixed: false,
-   ex: "Motivational interviewing is a collaborative guiding approach that elicits a patient's own reasons for change and helps resolve ambivalence. Assigning a quit date before she has decided to stop imposes the clinician's plan rather than supporting autonomy and collaboration. Respecting her decision, reinforcing confidence, and exploring mixed feelings all align with the method.",
-   why: [
-     'Correct. Setting a quit date before the teen commits is directive and bypasses collaborative guiding and her own reasons for changing.',
-     'This fits motivational interviewing. Supporting patient autonomy is a core feature of the approach.',
-     'This fits motivational interviewing. The method aims to support self-efficacy alongside autonomy during counseling.',
-     'This fits motivational interviewing. Exploring and resolving ambivalence helps hesitant patients strengthen internal motivation.'
-   ],
-   cue: "Motivational interviewing guides the teen's own reasons rather than prescribing a deadline.",
+   ex: "Motivational interviewing guides a patient to voice personal reasons for change and to work through ambivalence while the choice stays with the patient. Explaining why she should quit puts the dentist's argument and conclusion in place of her own reasons. Asking how smoking fits her soccer hopes is the closest look-alike, but it leaves her to draw the link herself.",
+   why: ["This fits. Looking at both sides helps her work through mixed feelings.","This fits. She connects smoking with her own goals, so any reasons for change come from her.","This fits. It supports her autonomy.","Correct. This hands her the dentist's reasons and conclusion rather than drawing out hers, even though it uses her soccer goal."],
+   cue: "Motivational interviewing draws out her reasons; it does not argue the dentist's.",
    refs: [
      'BEH-1'
    ],
@@ -1853,28 +1750,14 @@ const items = [
        'Dentist hears student say, "You are such a good patient."'
      ]
    },
-   stem: 'Under AAPD guidance, which adjustment best replaces this generic remark with descriptive praise?',
-   choices: [
-     'Divert her attention by asking about games',
-     'Thank her for keeping her mouth open',
-     'Adopt a firmer tone to direct focus',
-     'Demonstrate the mirror before repeating the check'
-   ],
-   answer: 1,
+   stem: 'Under AAPD guidance, which reply best turns the student\'s remark into descriptive praise?',
+   choices: ["“You did a really great job during the mirror check today.”","“You were such a brave girl while we used the little mirror.”","“Thank you for keeping your mouth wide open for my mirror.”","“Be good for my mirror next time and you may pick a sticker.”"],
+   answer: 2,
    fixed: false,
-   ex: 'AAPD descriptive praise reinforces a specific cooperative behavior rather than offering broad approval. Praising her for keeping her mouth open identifies the exact action to repeat. Asking about games uses distraction instead, which shifts attention away from unpleasant stimuli rather than reinforcing the completed behavior.',
-   why: [
-     'Confuses descriptive praise with distraction. Discussing games diverts attention to lower perceived unpleasantness without naming her cooperative action.',
-     'Correct. Calling out that she kept her mouth open highlights a specific cooperative behavior.',
-     'Confuses praise with voice control. Deliberately altering volume, tone, or pace directs behavior rather than reinforcing cooperation.',
-     'Confuses praise with tell-show-do. Demonstrating the mirror prepares expectations before an exam rather than praising behavior already shown.'
-   ],
-   cue: 'Descriptive praise names the exact cooperative behavior; distraction shifts attention away.',
-   refs: [
-     'BEH-15',
-     'BEH-13',
-     'COM-21'
-   ],
+   ex: 'Descriptive praise names a specific cooperative behavior instead of giving general approval. She held her mouth open for the mirror exam, so thanking her for exactly that reinforces it. Saying she did a great job at the mirror check is the most tempting wrong reply: it names the event but never says what she did.',
+   why: ["This is still general approval: it names the event but not what she did well.","This labels her character rather than naming a cooperative behavior she can repeat.","Correct. It names the specific cooperative behavior she showed, keeping her mouth open.","This offers a future reward for vaguely being good instead of praising the cooperation she just showed."],
+   cue: 'Praise the action, not the child: name exactly what she did.',
+   refs: ["BEH-15"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -1943,41 +1826,15 @@ const items = [
    id: 'b-peds-0175',
    lec: 'peds',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 6 years old',
-     cc: 'Mother reports, "He needs a school checkup." (2 weeks)',
-     hx: [
-       'Turned 6 years old today',
-       'Drinks fluoridated tap water',
-       'No known allergies'
-     ],
-     findings: [
-       'All 20 primary teeth present',
-       'No erupted permanent teeth',
-       'No cavitated lesions'
-     ]
-   },
-   stem: 'Which pair of ADA and AAPD caries risk assessment forms applies at this visit?',
-   choices: [
-     'ADA 0 to 6; AAPD 0 to 5',
-     'ADA 0 to 6; AAPD 6 and older',
-     'ADA over 6; AAPD 0 to 5',
-     'ADA over 6; AAPD 6 and older'
-   ],
+   pbox: {"patient":"Male, 4 years old","cc":"Mother reports, \"We are overdue for his checkup.\" (2 weeks)","hx":["No known allergies","No daily medications","No special health care needs"],"findings":["All 20 primary teeth present","No cavitated or incipient lesions","No restorations or teeth missing from caries"]},
+   stem: 'On the ADA caries risk form for his age, which additional detail would by itself place him at high risk?',
+   choices: ["He has had no exposure to fluoride from any source","He is eligible for the Head Start program","His sibling had a carious lesion 18 months ago","He takes a bottle of plain water to bed nightly"],
    answer: 1,
-   fixed: true,
-   ex: "Both organizations assign forms by chronological age rather than permanent tooth eruption, but their cutoffs differ at age 6. On a child's sixth birthday, the ADA keeps him on its 0 to 6 form because the older form begins over age 6. The AAPD advances him to its 6 and older form because its younger form stops at age 5.",
-   why: [
-     'Applies the ADA upper bound correctly but leaves him on the AAPD 0 to 5 form, which ends before the sixth birthday.',
-     'Correct. Exact age 6 falls within ADA 0 to 6 and already qualifies for AAPD 6 and older regardless of eruption status.',
-     'Reverses both cutoffs at once, treating age 6 as over 6 for the ADA while missing the AAPD shift at age 6.',
-     'Applies the AAPD threshold correctly but mistakenly moves him to the ADA over 6 form on his sixth birthday.'
-   ],
-   cue: 'At exact age 6: ADA stays younger (0 to 6); AAPD moves older (6+).',
-   refs: [
-     'CAR-10',
-     'CAR-11'
-   ],
+   fixed: false,
+   ex: "A 4-year-old is assessed on the ADA form for ages 0 to 6, where a single high-risk condition makes the overall rating high. Head Start eligibility is on that high-risk list. Having no fluoride exposure is the most tempting wrong choice, but the form rates it as moderate, although the dentist's judgment may still adjust a final rating.",
+   why: ["The ADA form counts a lack of fluoride exposure as moderate risk, not high.","Correct. Eligibility for Head Start, like WIC or Medicaid, is a high-risk condition on the form for ages 0 to 6.","Caries in a sibling counts as high risk when it occurred within the past 6 months, so 18 months ago does not.","A bedtime bottle counts as high risk when it holds something other than water."],
+   cue: 'ADA 0 to 6: WIC, Head Start, or Medicaid eligibility alone means high risk.',
+   refs: ["CAR-10"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -2115,23 +1972,13 @@ const items = [
        'Father declines newly proposed extraction after hearing options'
      ]
    },
-   stem: 'Under AAPD guidance, which action is most appropriate regarding consent and refusal?',
-   choices: [
-     'Proceed with extraction using the broad form clause',
-     'Record refusal without discussing risks of no care',
-     'Treat signed refusal as ending standard-of-care duties',
-     'Explain risks of declining and document his refusal'
-   ],
-   answer: 3,
+   stem: 'Under AAPD guidance, what should the dentist do next?',
+   choices: ["Have him sign a refusal form that ends the practice's further duty","Dismiss the family from the practice now and chart the reason","Explain the risks of no treatment and document his informed refusal","Report suspected dental neglect to child protective services today"],
+   answer: 2,
    fixed: false,
-   ex: 'Switching from pulp therapy to extraction changes the agreed procedure and requires updated consent, which a blanket "any needed treatment" clause cannot supply because courts view overly broad statements as invalid. When a parent declines the new recommendation, the dentist must explain the consequences of forgoing treatment and document the informed refusal, ideally on a signed form. A signed refusal never releases the dentist from maintaining the standard of care.',
-   why: [
-     'Overrelies on blanket consent wording. Consent covers only discussed procedures, and courts reject overly broad authorizations.',
-     'Omits a required disclosure element. Informed refusal requires explaining the consequences of declining the recommended care.',
-     'Misstates the legal protection of refusal forms. Signing a refusal form leaves the clinician bound by the standard of care.',
-     'Correct. Explaining consequences of no care and documenting the refusal (ideally signed) satisfies AAPD informed refusal guidance.'
-   ],
-   cue: 'Blanket clauses fail; changed plans need new consent, and refusals need consequences documented.',
+   ex: 'The plan changed from pulp therapy to extraction, so consent has to be discussed anew, and a blanket clause cannot stand in for it. When the father declines, the dentist explains what may happen without treatment and documents the informed refusal. Treating his signature as the end of the dentist\'s duty is the tempting error, because the obligation to meet the standard of care remains.',
+   why: ["A signed refusal does not free the dentist to fall below the standard of care.","Dismissal may be considered if the refusal would breach the standard of care, but not before he is told the consequences.","Correct. When a parent declines, the dentist explains the consequences and documents the refusal, ideally on a form the parent signs.","Suspected neglect must be reported, but the father has yet to be told the consequences of declining, so that step comes first."],
+   cue: 'Refusal: explain the consequences, document it, and remember the duty of care remains.',
    refs: [
      'ICR-6',
      'ICR-9',
@@ -2168,22 +2015,12 @@ const items = [
      ]
    },
    stem: 'Under AAPD chairside guidance, what is the best next step?',
-   choices: [
-     'Count tooth A as failed due to black staining',
-     'Reapply SDF on J; place 5% sodium fluoride varnish',
-     'Excavate all decay on tooth J before reapplying SDF',
-     'Wait a full year before reevaluating soft tooth J'
-   ],
-   answer: 1,
+   choices: ["Reapply SDF to tooth J and use 5% NaF varnish for the white spots","Use 5% NaF varnish on the white spots and recheck tooth J in 6 months","Excavate tooth J to firm dentin first, then reapply SDF and varnish","Apply SDF to the white spots and use 5% NaF varnish on tooth J"],
+   answer: 0,
    fixed: false,
-   ex: "At this 6-week review inside the 2-week to 4-month window, tooth A's black, hard surface signals lesion arrest, whereas soft tooth J does not appear arrested. Reapplying SDF may be indicated for lesions that have not arrested, and 5% NaF varnish as often as four times per year is advised to prevent new cavities and arrest untreated noncavitated enamel lesions. Excavating soft dentin before SDF is unnecessary unless done for esthetics.",
-   why: [
-     'Misreads the expected side effect as progression. Permanent black, hard dentin is the typical sign of an arrested SDF-treated lesion.',
-     'Correct. Soft tooth J may warrant SDF reapplication, while 5% sodium fluoride varnish helps address new and noncavitated white-spot lesions.',
-     'Adds an unnecessary invasive step. AAPD notes carious dentin excavation before SDF is not necessary (only optional for esthetics).',
-     'Delays managing an active lesion. Single applications arrest 47% to 90% of lesions, so a soft lesion warrants consideration of reapplication.'
-   ],
-   cue: 'Black and hard = arrested; soft = consider reapplying SDF, plus 5% NaF varnish for white spots.',
+   ex: "At 6 weeks, inside the 2-week to 4-month follow-up window, tooth A is black and hard, which signals arrest, while tooth J is still soft. Reapplying SDF may be indicated for J, and 5% sodium fluoride varnish helps the noncavitated white spots. Excavating J first is the most tempting alternative, but removing carious dentin is not required before SDF.",
+   why: ["Correct. A lesion that is not dark and hard may warrant more SDF, and 5% sodium fluoride varnish suits the untreated white spots.","Soft tooth J does not appear arrested, so leaving it for months without further treatment lets an active lesion wait.","Removing carious dentin before SDF is not necessary and is mainly an esthetic choice.","This swaps the agents: SDF would permanently blacken demineralized enamel on the white spots, while soft J is the lesion that calls for it."],
+   cue: 'Black and hard: arrested. Still soft: consider more SDF. White spots: varnish.',
    refs: [
      'NRT-11',
      'NRT-13'
@@ -2206,36 +2043,14 @@ const items = [
    lec: 'peds',
    type: 'mcq',
    fmt: 'not',
-   pbox: {
-     patient: 'Female, 4 years old',
-     cc: 'Mother reports, "There is a dark spot on her molar." (3 weeks)',
-     hx: [
-       'Mild asthma, well controlled',
-       'No known allergies'
-     ],
-     findings: [
-       'Tooth A has an advanced cavitated vital lesion',
-       'No spontaneous pain or swelling',
-       'Hall crown planned'
-     ]
-   },
-   stem: 'Under ADA 2023 guidance and Hall technique evidence, which statement does NOT apply?',
-   choices: [
-     'Local anesthesia is avoided when placing the crown',
-     'Biofilm activity is managed by sealing the lesion',
-     'Stepwise removal is chosen before crown sealing',
-     'Limited data suggest less risk of major failure'
-   ],
-   answer: 2,
+   pbox: {"patient":"Female, 4 years old","cc":"Mother reports, \"There is a dark spot on her molar.\" (3 weeks)","hx":["Mild asthma, well controlled","No known allergies"],"findings":["Tooth A has an advanced cavitated vital lesion","No spontaneous pain or swelling","Radiograph: dentin remains over pulp; no furcation radiolucency","Hall crown planned"]},
+   stem: 'Under ADA 2023 guidance, which statement about the planned Hall crown is NOT accurate?',
+   choices: ["It is cemented without local anesthesia or tooth preparation","ADA 2023 favors stepwise removal over it for an advanced lesion","ADA 2023 classifies it as involving no carious tissue removal","Limited data suggest it has fewer major failures than fillings"],
+   answer: 1,
    fixed: false,
-   ex: 'For advanced lesions in vital primary teeth, ADA 2023 recommends choosing selective excavation or covering the cavity beneath a preformed metal crown ahead of complete or two-step excavation. The Hall technique cements a preformed metal crown without local anesthesia, caries removal, or tooth preparation to control biofilm activity. Limited data suggest lower discomfort, pain, and major failure requiring pulp therapy or extraction compared with conventional fillings.',
-   why: [
-     'This accurately describes the Hall technique, which cements the preformed metal crown without local anesthesia or tooth preparation.',
-     'This accurately explains the mechanism: sealing the lesion controls caries by managing biofilm activity.',
-     'Correct. ADA 2023 prioritizes crown sealing or selective removal over stepwise (two-step) or non-selective removal for advanced primary lesions.',
-     'This accurately reflects limited umbrella-review data showing reduced major failure (pulp treatment or extraction) versus conventional restorations.'
-   ],
-   cue: 'Advanced primary lesions: seal or selectively remove before reaching for stepwise or complete removal.',
+   ex: 'For advanced lesions in vital primary teeth, ADA 2023 prioritizes selective removal or sealing under a preformed crown, so stepwise removal is not favored over the Hall crown. The Hall technique seals the lesion without injection, excavation, or preparation, and ADA counts it as leaving the carious tissue in place. The failure statement may seem doubtful, but limited data do suggest fewer major failures than with conventional fillings.',
+   why: ["This is accurate: the crown is seated with no injection, no excavation of caries, and no preparation of the tooth.","Correct. This is not accurate: for advanced lesions, ADA 2023 puts selective removal or sealing under a crown ahead of stepwise removal.","This is accurate: in primary teeth, ADA 2023 places the Hall technique in its no-removal category.","This is accurate: limited data suggest less major failure, meaning pulp treatment or extraction, than with conventional restorations."],
+   cue: 'Advanced primary lesion: seal or selectively remove; stepwise is not preferred.',
    refs: [
      'RST-2',
      'RST-4',
@@ -2320,23 +2135,13 @@ const items = [
        'Single-surface occlusal cavities on teeth A, I, L, and T; vital pulps; tolerates hand instruments'
      ]
    },
-   stem: 'AAPD compares interim therapeutic restorations with atraumatic restorative treatment (ART). Per the 2017 Cochrane review, how does primary-tooth ART compare with conventional high-viscosity glass ionomer placement?',
-   choices: [
-     'May lower restoration failure and raise procedural pain',
-     'May lower restoration failure and lower procedural pain',
-     'May raise restoration failure and raise procedural pain',
-     'May raise restoration failure and lower procedural pain'
-   ],
-   answer: 3,
+   stem: 'Per a 2017 Cochrane review, how does ART in primary teeth compare with conventional preparation restored with the same glass ionomer?',
+   choices: ["May lower restoration failure and lower procedural pain","May lower restoration failure and raise procedural pain","May raise restoration failure and lower procedural pain","May raise restoration failure and raise procedural pain"],
+   answer: 2,
    fixed: true,
-   ex: 'Interim therapeutic restorations and ART both rely on hand excavation and fluoride-releasing high-viscosity glass ionomer, although their therapeutic goals differ. The 2017 Cochrane review reported low-quality evidence that ART in primary teeth carries higher failure odds over 12 to 24 months (OR 1.60) than conventional placement of the same material, yet it may lessen pain during treatment. Counseling should note both potentially higher failure odds and improved comfort during hand-instrument care.',
-   why: [
-     'This reverses both low-quality Cochrane findings: ART carried higher failure odds and possibly less procedural pain.',
-     'Hand excavation improves comfort during treatment, but primary-tooth failure odds were higher (OR 1.60), not lower.',
-     'Primary-tooth failure odds were higher with ART, yet comfort favors hand instruments rather than increasing procedural pain.',
-     'Correct. Low-quality Cochrane evidence found higher failure risk (OR 1.60 over 12 to 24 months) and possibly reduced procedural pain.'
-   ],
-   cue: 'Hand-instrument glass ionomer trades higher failure odds for potentially less procedural pain.',
+   ex: 'Low-certainty data reviewed by Cochrane in 2017 suggest that, in primary teeth, ART may fail more often yet cause less procedural pain than conventional treatment using the same high-viscosity glass ionomer. ART and interim therapeutic restorations share a material and much of their technique but serve different aims. Expecting both less failure and less pain is the tempting error, since gentler treatment is easy to equate with a better restoration.',
+   why: ["Less pain is possible, but the review suggests failure may be more likely with ART, not less.","This reverses both of the review's findings.","Correct. Low-quality evidence suggests ART may fail more often (odds ratio 1.60 over 12 to 24 months) and may hurt less during treatment.","Higher failure is right, but the review suggests ART may reduce pain during the procedure."],
+   cue: 'ART in primary teeth: possibly less pain, possibly more failure.',
    refs: [
      'RST-12',
      'GIC-12'
@@ -2371,22 +2176,12 @@ const items = [
      ]
    },
    stem: 'Under AAPD developmental stages, which dentition stage should be recorded?',
-   choices: [
-     'Predentate stage',
-     'Primary dentition',
-     'Mixed dentition',
-     'Adolescent dentition'
-   ],
-   answer: 3,
+   choices: ["Early mixed dentition","Late mixed dentition","Adolescent dentition","Adult dentition"],
+   answer: 2,
    fixed: true,
-   ex: 'Age 11 sits where approximate mixed and adolescent ranges overlap, so staging relies on the teeth actually present. Mixed dentition requires teeth from both generations, whereas here no primary teeth remain. Because all permanent teeth except the third molars are erupted or erupting, the adolescent stage fits best.',
-   why: [
-     'The predentate stage applies before the first primary tooth appears.',
-     'Primary dentition contains only primary teeth, none of which remain here.',
-     'Age 11 overlaps the approximate mixed range (6 to 11 years), but mixed dentition requires primary and permanent teeth together.',
-     'Correct. Beginning around ages 11 to 12, permanent teeth through the second molars are erupting or present without primary teeth.'
-   ],
-   cue: 'Ages overlap around 11; let the remaining primary teeth decide the stage.',
+   ex: 'Age 11 sits where the approximate mixed and adolescent ranges meet, so the teeth present decide. No primary teeth remain, which rules out a mixed stage, and the arrival of second molars fits the adolescent stage. Late mixed dentition is the most tempting wrong choice because newly erupting molars can look like an unfinished transition.',
+   why: ["Mixed dentition needs primary and permanent teeth together, and no primary teeth remain.","New second molars can suggest a transition, but with no primary tooth left the mixed stage has ended.","Correct. Only permanent teeth are present and the second molars are coming in, which fits the adolescent stage starting around 11 to 12.","At 11, with second molars still erupting, she fits the adolescent stage rather than an adult one."],
+   cue: 'No primary teeth left and second molars arriving: adolescent stage.',
    refs: [
      'DEV-1'
    ],
@@ -2419,23 +2214,13 @@ const items = [
        'Distal surfaces of teeth A and T align vertically; teeth J and K also align vertically'
      ]
    },
-   stem: 'Based on longitudinal evidence for this bilateral molar relationship, how should the dentist counsel the mother regarding the permanent first molars?',
-   choices: [
-     'Will reliably develop into a Class I relationship',
-     'May develop into a Class I or Class II relationship',
-     'Will reliably develop into a Class II relationship',
-     'May develop into a Class II or Class III relationship'
-   ],
-   answer: 1,
+   stem: 'Based on longitudinal evidence, what should the mother be told about the permanent first molars?',
+   choices: ["Either Class I or Class II may develop","Either Class I or Class III may develop","Either Class II or Class III may develop"],
+   answer: 0,
    fixed: false,
-   ex: 'Vertical alignment of the distal surfaces of the upper and lower second primary molars indicates bilateral flush terminal planes. Treating a flush plane as a guarantee of Class I occlusion overstates what primary occlusion predicts. Longitudinal data show that a flush terminal plane can lead to either Class I or half-cusp Class II permanent first molars.',
-   why: [
-     'Longitudinal evidence shows a flush terminal plane does not guarantee a single Class I outcome.',
-     'Correct. Children with a flush terminal plane evolved into either Class I or half-cusp Class II permanent first molars.',
-     'A half-cusp Class II outcome occurred in some children, yet a flush plane does not reliably predict Class II alone.',
-     'The longitudinal cohort linked flush terminal planes to Class I and half-cusp Class II relationships, not Class III.'
-   ],
-   cue: 'Flush today leaves Class I and half-cusp Class II both open later.',
+   ex: 'The distal surfaces of the upper and lower second primary molars line up on both sides, which is a flush terminal plane. Longitudinal follow-up shows this can be followed by either Class I or Class II permanent first molars, so no single result should be promised. Class I or Class III is the most tempting wrong choice because it keeps the familiar Class I, but the evidence pairs it with Class II.',
+   why: ["Correct. Cohort follow-up shows children with flush planes going on to develop either Class I or Class II permanent molars.","Class I is possible, but the other outcome linked to a flush plane in the follow-up is Class II, not Class III.","This leaves out Class I, which a flush plane can still precede, and the follow-up does not link the plane with Class III."],
+   cue: 'Flush plane now: Class I and Class II both stay possible.',
    refs: [
      'DEV-3',
      'DEV-4'
@@ -2469,23 +2254,13 @@ const items = [
        'Lower permanent incisors are erupting alongside primary teeth'
      ]
    },
-   stem: 'Because posterior intraoral sensors cannot be tolerated, which step is best supported for diagnosing suspected ectopic eruption of tooth 19?',
-   choices: [
-     'Obtain a panoramic radiograph at this visit',
-     'Wait until intraoral bitewing sensors are tolerated',
-     'Wait until the adolescent dentition stage begins',
-     'Rely on visual inspection of tooth 19 alone'
-   ],
-   answer: 0,
+   stem: 'Posterior intraoral sensors are not tolerated. Which image is best supported for confirming suspected ectopic eruption of tooth 19?',
+   choices: ["Lateral cephalometric radiograph","Limited-field cone beam CT scan","Mandibular occlusal radiograph","Panoramic radiograph"],
+   answer: 3,
    fixed: false,
-   ex: 'Erupted permanent incisors alongside primary teeth place this child in early mixed dentition, and the partially visible distal cusps behind tooth K raise concern for mesioangular impaction of tooth 19. Ectopic eruption of permanent first molars can be diagnosed from either bitewing or panoramic radiographs during early mixed dentition. Waiting for bitewing tolerance is unnecessary because a completed history and exam justify a panoramic radiograph now.',
-   why: [
-     'Correct. After history and clinical exam, a panoramic radiograph is an accepted option alongside bitewings in early mixed dentition.',
-     'Delaying for intraoral bitewings is unnecessary because panoramic imaging also diagnoses ectopic eruption of permanent first molars.',
-     'Ectopic eruption is diagnosed during early mixed dentition; waiting for adolescence delays recognition.',
-     "Visual inspection sees only the exposed distal cusps and cannot confirm impaction under tooth K's distal contour."
-   ],
-   cue: 'Early mixed dentition ectopic molars: bitewing or panoramic both diagnose.',
+   ex: 'A first permanent molar that erupts mesially can become locked beneath the distal contour of the primary second molar, and a bitewing or panoramic radiograph can confirm it at this stage. With posterior sensors not tolerated, the panoramic radiograph is the practical choice. A cone beam scan is the most tempting alternative because it shows more, but a panoramic radiograph is enough to confirm this problem.',
+   why: ["A cephalogram is not one of the radiographs supported for confirming an ectopically erupting first permanent molar.","Three-dimensional imaging is not the supported choice here when a panoramic radiograph can confirm the problem.","An occlusal radiograph still goes inside the mouth and is not a supported view for this diagnosis.","Correct. In early mixed dentition, a panoramic radiograph, like a bitewing, can confirm a first molar caught under the primary second molar."],
+   cue: 'Suspected trapped first molar and no sensors: confirm with a panoramic radiograph.',
    refs: [
      'OSC-6',
      'CDX-3',
@@ -2508,35 +2283,14 @@ const items = [
    id: 'b-peds-0186',
    lec: 'peds',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 6 years old',
-     cc: 'Mother reports, "We are here for his regular spacer checkup." (6 months)',
-     hx: [
-       'Crown and loop placed six months ago after early loss of tooth L',
-       'No discomfort or loose fit reported'
-     ],
-     findings: [
-       'Appliance cemented on tooth K with loop contacting tooth M',
-       'Mild plaque along the margin; tooth 21 is unerupted'
-     ]
-   },
-   stem: 'How should the dentist classify this space maintainer and manage it at recall?',
-   choices: [
-     'Fixed unilateral; check retention, cement seal, and tooth 21',
-     'Fixed unilateral; remove today because six months elapsed',
-     'Fixed bilateral; check retention, cement seal, and tooth 21',
-     'Fixed bilateral; remove today because six months elapsed'
-   ],
-   answer: 0,
+   pbox: {"patient":"Male, 6 years old","cc":"Mother reports, \"We are here for his regular spacer checkup.\" (6 months)","hx":["Crown and loop placed six months ago after early loss of tooth L","No discomfort or loose fit reported"],"findings":["Appliance cemented on tooth K with loop contacting tooth M","Mild plaque along the margin","Tooth 19 partially erupted; tooth 21 unerupted"]},
+   stem: 'How should the dentist classify the appliance, and how long should it be kept?',
+   choices: ["Fixed bilateral; keep until tooth 19 reaches its correct position","Fixed bilateral; keep until tooth 21 reaches its correct position","Fixed unilateral; keep until tooth 19 reaches its correct position","Fixed unilateral; keep until tooth 21 reaches its correct position"],
+   answer: 3,
    fixed: true,
-   ex: 'A crown and loop is cemented on one side of the arch, making it a fixed unilateral appliance rather than a fixed bilateral design like a lower lingual holding arch. Periodic recall checks integrity, retention, cement seal against leakage, and eruption of tooth 21, while mild plaque raises caries concern. The appliance should stay in service until tooth 21 erupts into its correct position, not be removed at six months.',
-   why: [
-     'Correct. A crown and loop is fixed unilateral, requires retention and cement-seal checks, and stays until tooth 21 erupts properly.',
-     'The classification is right, but space maintainers remain active until the permanent successor erupts rather than stopping at six months.',
-     'Monitoring fit, seal, and eruption is correct, yet a crown and loop serves one side rather than both sides of the arch.',
-     'This misclassifies a single-sided cemented appliance as bilateral and removes it prematurely before tooth 21 erupts.'
-   ],
-   cue: 'Cemented on one side stays under watch until the successor arrives.',
+   ex: 'A crown and loop sits on one side of the arch, so it is a fixed unilateral design, unlike a lingual holding arch or Nance appliance. It is checked for retention and cement seal and stays until tooth 21, the successor to L, reaches its proper position. Waiting for tooth 19 is the tempting error, because that molar is also still erupting but does not replace the lost tooth.',
+   why: ["A crown and loop serves one side of the arch, and tooth 19 is not the tooth that replaces L.","The endpoint is right, but a crown and loop is a unilateral design.","The classification is right, but tooth 19 does not replace tooth L; the space is being held for tooth 21.","Correct. A crown and loop is fixed unilateral and stays in function until the successor, tooth 21, is properly in place."],
+   cue: 'Crown and loop: one side, kept until the successor is in place.',
    refs: [
      'OSP-4',
      'OSP-5',
@@ -2560,35 +2314,14 @@ const items = [
    id: 'b-peds-0187',
    lec: 'peds',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 6 years old',
-     cc: 'Mother indicates, "Her front tooth hurts with cold drinks." (1 week)',
-     hx: [
-       'Office accepts Medicaid; mother prefers Spanish and has limited English',
-       'Accompanied by bilingual 15-year-old son who offers to translate'
-     ],
-     findings: [
-       'Cavitated lesion on tooth E; vitality testing planned',
-       'Mother asks whether language assistance carries a fee'
-     ]
-   },
+   pbox: {"patient":"Female, 6 years old","cc":"Mother indicates, \"Her front tooth hurts with cold drinks.\" (1 week)","hx":["Office accepts Medicaid; mother prefers Spanish and has limited English","Accompanied by bilingual 15-year-old son who offers to translate"],"findings":["Cavitated lesion on tooth E; vitality testing planned","Mother asks a question about the plan in Spanish"]},
    stem: 'Under AAPD guidance and Section 1557 rules for this clinic, how should the dentist handle the informed consent discussion?',
-   choices: [
-     'Allow the bilingual 15-year-old son to interpret during consent',
-     'Provide a qualified interpreter and collect a scheduling fee',
-     'Offer a qualified interpreter at no cost and verify comprehension',
-     'Use a smartphone translation app before collecting the written signature'
-   ],
-   answer: 2,
+   choices: ["Offer free help from her son as interpreter, then check her understanding","Offer a free Spanish consent form to read, then check her understanding","Offer a free Spanish translation app, then check her understanding","Offer a free qualified interpreter, then check her understanding"],
+   answer: 3,
    fixed: false,
-   ex: 'Because this practice accepts Medicaid, it is a covered entity under Section 1557 and must offer free, accurate, timely language assistance from a qualified interpreter, even though the mother is not required to accept it. Charging a fee violates the free-of-charge requirement. Relying on a minor sibling or substituting a smartphone translation app fails to satisfy AAPD informed consent guidance and risks inaccurate comprehension.',
-   why: [
-     'A minor family member is not a qualified interpreter and compromises accuracy, privacy, and independent decision-making.',
-     'Using a qualified interpreter is right, but Section 1557 prohibits charging the family for required language assistance.',
-     'Correct. Section 1557 requires covered offices to offer a qualified interpreter free of charge, supporting comprehension for AAPD consent.',
-     'AAPD specifically advises that translation apps cannot substitute for professional interpreters during informed consent.'
-   ],
-   cue: 'Covered clinic: offer a qualified interpreter free—no minor, no app, no fee.',
+   ex: 'Because the practice accepts Medicaid, Section 1557 applies: it must offer language help free of charge, with a qualified interpreter when interpretation is needed, although she may decline. AAPD likewise expects consent to be discussed in the family\'s preferred language so understanding can be verified. Using her bilingual son is the most tempting shortcut, but a minor relative is not a qualified interpreter.',
+   why: ["A 15-year-old relative is not a qualified interpreter, and relying on him risks accuracy, privacy, and her independent decision-making.","A translated form does not replace a spoken discussion in which her questions are answered and comprehension is verified.","AAPD does not accept translation apps in place of a professional interpreter for informed consent.","Correct. A covered practice offers a qualified interpreter at no charge, which supports comprehension and valid consent."],
+   cue: 'Limited English at consent: offer a qualified interpreter free, not family or an app.',
    refs: [
      'ICR-23',
      'COM-12'
@@ -2622,23 +2355,13 @@ const items = [
        'Cooperative behavior; 2% lidocaine selected'
      ]
    },
-   stem: 'Under AAPD guidance, which injection plan and counseling point best reduce self-inflicted soft-tissue injury?',
-   choices: [
-     'Unilateral blocks at separate visits; dentinal and osseous anesthesia lasts longer',
-     'Unilateral blocks at separate visits; soft-tissue anesthesia lasts longer',
-     'Bilateral blocks at one visit; dentinal and osseous anesthesia lasts longer',
-     'Bilateral blocks at one visit; soft-tissue anesthesia lasts longer'
-   ],
-   answer: 1,
-   fixed: true,
-   ex: 'Children and patients with intellectual disability face heightened risk of biting numb oral mucosa, especially when numbness affects both sides at once. AAPD notes that bilateral mandibular blocks may increase soft-tissue trauma compared with a unilateral mandibular block, so staging treatment helps limit risk. Caregivers must also know that soft-tissue numbness always outlasts dentinal or osseous anesthesia, so watching for biting must continue past the procedure.',
-   why: [
-     'Staging unilateral blocks lowers bilateral injury risk, but claiming dentinal and osseous numbness lasts longer reverses anesthetic physiology.',
-     'Correct. Staging unilateral mandibular blocks reduces trauma risk, and soft-tissue anesthesia always persists beyond dentinal or osseous anesthesia.',
-     'This combines the higher-risk bilateral block approach with an inverted statement about which tissue stays numb longer.',
-     'Counseling on prolonged soft-tissue numbness is right, yet bilateral mandibular blocks may raise self-inflicted biting risk.'
-   ],
-   cue: 'Avoid numbing both lower sides together; soft tissue stays numb longest.',
+   stem: 'Under AAPD guidance, which injection plan and caregiver advice best guard against self-inflicted soft-tissue injury?',
+   choices: ["Block one side per visit; lip-biting risk outlasts the tooth numbness","Block one side per visit; lip-biting risk ends with the tooth numbness","Block both sides in one visit; lip-biting risk outlasts the tooth numbness","Block both sides in one visit; lip-biting risk ends with the tooth numbness"],
+   answer: 0,
+   fixed: false,
+   ex: 'Children and patients with intellectual disability are especially prone to chewing numb tissue, and blocking both mandibular sides at once may add to that risk. Soft-tissue anesthesia also outlasts dentinal and osseous anesthesia, so the caregiver should keep watching after the teeth have recovered. Numbing both sides to finish in one visit is the most tempting choice, but it trades convenience for possible injury.',
+   why: ["Correct. A unilateral block may carry less trauma risk than bilateral blocks, and soft tissue stays numb longer than teeth and bone.","The plan is sound, but soft-tissue anesthesia lasts beyond dentinal anesthesia, so watching has to continue longer.","The advice is right, but numbing both lower sides at once may raise the risk of biting.","Both parts fail: bilateral blocks may add risk, and soft tissue stays numb after the teeth recover."],
+   cue: 'One lower side at a time; the lip stays numb after the tooth wakes up.',
    refs: [
      'LA-73',
      'LA-24'
@@ -2673,23 +2396,13 @@ const items = [
        'No caries or facial swelling'
      ]
    },
-   stem: 'To counsel the father accurately, which statement about pediatric local anesthetic age limits under FDA and AAPD guidance is NOT supported?',
-   choices: [
-     'FDA warns against over-the-counter benzocaine gels under age 2',
-     'AAPD lowers amide maximum doses by 30% under 6 months',
-     'FDA benzocaine guidance bars all local anesthetics under age 2',
-     'AAPD recommends avoiding articaine in children under age 4'
-   ],
-   answer: 2,
+   stem: 'Which statement about anesthetic age limits for young children is NOT accurate under FDA and AAPD guidance?',
+   choices: ["Articaine is not recommended for children younger than 4 years","Bupivacaine is not recommended for children younger than 12 years","Amide maximum doses are reduced by 30% for infants under 6 months","Benzocaine teething gels are warned against for children under 6 years"],
+   answer: 3,
    fixed: false,
-   ex: 'The FDA warning summarized by AAPD specifically addresses benzocaine-containing topical gels and over-the-counter teething remedies for children under age 2. Treating that warning as a ban on every local anesthetic under age 2 confuses a single topical warning with injectable agents that carry separate pediatric dose limits and age rules. AAPD separately advises a 30% amide reduction under 6 months and cautions against articaine before age 4.',
-   why: [
-     'This accurately reflects the AAPD summary of the FDA warning against topical benzocaine products younger than 2 years.',
-     'AAPD states that maximum amide local anesthetic doses should be reduced by 30% in infants younger than 6 months.',
-     'Correct. The FDA benzocaine warning covers topical benzocaine products only; it is not a blanket age limit on all local anesthetics.',
-     'AAPD guidance advises that articaine is not recommended in pediatric patients younger than 4 years.'
-   ],
-   cue: 'Benzocaine under 2 is product-specific, not a ban on every anesthetic.',
+   ex: 'The FDA warning on topical benzocaine, teething products included, applies under age 2, not age 6, and at 18 months she falls within it. The other statements match AAPD limits for articaine, bupivacaine, and amide dosing in young infants. The articaine limit is the most tempting one to doubt, because its age of 4 is easy to confuse with the benzocaine cutoff.',
+   why: ["This is accurate: AAPD does not recommend articaine below age 4.","This is accurate: AAPD does not recommend bupivacaine below age 12.","This is accurate: AAPD lowers amide maximums by 30% in the youngest infants.","Correct. This is not accurate: the FDA warning, as AAPD summarizes it, applies to children younger than 2 years."],
+   cue: 'Benzocaine gel: under 2. Articaine: under 4. Bupivacaine: under 12.',
    refs: [
      'LA-23',
      'LA-5'
@@ -2711,35 +2424,14 @@ const items = [
    id: 'b-peds-0190',
    lec: 'peds',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 9 years old',
-     cc: `"I'm really scared of getting my tooth fixed." (2 weeks)`,
-     hx: [
-       'Healthy; no daily medications',
-       'Previous composite fillings tolerated well'
-     ],
-     findings: [
-       'Restoration finished with nitrous oxide and oxygen alone',
-       'Receiving 100% oxygen for 6 minutes after nitrous stopped; sluggish and less responsive than before treatment'
-     ]
-   },
-   stem: 'Under AAPD guidance, what is the best next action and primary physiologic reason for giving 100% oxygen after stopping nitrous oxide?',
-   choices: [
-     'Continue 100% oxygen until baseline returns; provide postoperative analgesia',
-     'Continue 100% oxygen until baseline returns; prevent diffusion hypoxia',
-     'Discharge now after 6 minutes; provide postoperative analgesia',
-     'Discharge now after 6 minutes; prevent diffusion hypoxia'
-   ],
-   answer: 1,
-   fixed: true,
-   ex: 'Safe discharge after nitrous oxide demands two conditions: delivering 100% oxygen for a 5-minute minimum and confirming full return to baseline responsiveness. Although 6 minutes have passed, her sluggishness means the clinician must keep delivering 100% oxygen rather than dismissing her early. When nitrous oxide stops, it leaves blood quickly into the alveoli and dilutes oxygen, causing diffusion hypoxia; rapid clearance also leaves no postoperative analgesia.',
-   why: [
-     'Continuing 100% oxygen is correct until baseline returns, but nitrous oxide clears rapidly and provides no postoperative analgesia.',
-     'Correct. Five minutes is only the minimum floor; 100% oxygen continues until pretreatment responsiveness returns while preventing diffusion hypoxia.',
-     'Discharging ignores incomplete responsiveness, and nitrous oxide provides no postoperative pain relief once cleared.',
-     'Preventing diffusion hypoxia is the right rationale, yet passing 5 minutes alone cannot justify discharge while still sluggish.'
-   ],
-   cue: 'Five minutes is the floor, baseline is the gate; oxygen fights diffusion hypoxia.',
+   pbox: {"patient":"Female, 9 years old","cc":"\"I'm really scared of getting my tooth fixed.\" (2 weeks)","hx":["Healthy; no daily medications","Previous composite fillings tolerated well"],"findings":["Restoration finished with nitrous oxide and oxygen alone","On 100% oxygen 6 minutes since nitrous stopped; still slightly lightheaded and slower to answer than before treatment"]},
+   stem: 'Under AAPD guidance, which next step and main reason for the 100% oxygen are correct?',
+   choices: ["Continue 100% oxygen until baseline returns, to offset diffusion hypoxia","Continue 100% oxygen until baseline returns, to prevent recovery nausea","Stop the oxygen and observe on room air, having offset diffusion hypoxia","Stop the oxygen and observe on room air, having prevented recovery nausea"],
+   answer: 0,
+   fixed: false,
+   ex: 'After nitrous oxide, AAPD wants 100% oxygen for a minimum of 5 minutes and until the child is back to her pretreatment status. Nitrous oxide leaving the blood floods the alveoli and dilutes the oxygen there, which is why oxygen is given. Stopping because 6 minutes have passed is the most tempting error, since she has not recovered and cannot yet be discharged.',
+   why: ["Correct. Five minutes is a minimum; oxygen continues until she is back to pretreatment status, and it counters the dilution of alveolar oxygen.","The action is right, but the oxygen is given to counter diffusion hypoxia, not to prevent nausea.","The reason is right, but she is not yet back to her pretreatment status, so meeting 5 minutes is not enough.","Both parts fail: she is not back to baseline, and preventing nausea is not why the oxygen is given."],
+   cue: 'Five minutes of oxygen is the floor; return to baseline decides when it stops.',
    refs: [
      'LA-52',
      'LA-75',
