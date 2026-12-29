@@ -91,7 +91,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] At launch, once main serves the Crown Harbor drawings, apply migration_v112.sql and update the pending list.
 - [ ] How smoothly the practice runs on a real phone: only tried on a computer without a graphics chip, where it can't be told (Sam's play link, or DP-21)
 - [ ] The briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
-- [ ] The showcase video, 5 to 10 minutes on "the game, art, and vibes", filmed once the game is finished (DP-21b; Sam, 2026-12-24)
+- [x] DP-21b. [Crown Harbor showcase](../../tools/pocket/showcase/README.md), eight minutes with the new start screen, all eight regions and the ending. The film stays off the site.
 - [ ] The boards hub live with the game
 - [ ] The lore, threads, callbacks and small details of [LORE.md](../../docs/boards/game/LORE.md) (DP-09b, every region, paid off in DP-18; Sam, 2026-12-23)
 - [x] More than one song a place, cycling, and music that reacts to the game ([ART_AND_SOUND.md](../../docs/boards/game/ART_AND_SOUND.md), DP-10c, 2026-12-24; Sam, 2026-12-23)

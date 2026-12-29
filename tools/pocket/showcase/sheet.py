@@ -40,7 +40,7 @@ def sheet(stills, filename):
 
 if __name__ == "__main__":
     names = [
-        "The boarded-up practice",
+        "The new start screen",
         "The dean calls Timmy",
         "A letter from the town",
         "Juno’s ferry",
@@ -66,7 +66,7 @@ if __name__ == "__main__":
         "Maggie’s bakery",
         "The lamps come on",
     ]
-    choices = "opening-1 opening1 opening5 opening7 opening11 @day-2-meet gingi @boss-1-cards gumwood3 day0 cavity canals8 bridgeworks0 shaggy echo7 storm ringmaster fair6 home110 home21 finale home37 home47 home49 home59".split()
+    choices = "title opening1 opening5 opening7 opening11 @day-2-meet gingi @boss-1-cards gumwood3 day0 cavity canals8 bridgeworks0 shaggy echo7 storm ringmaster fair6 home110 home21 finale home37 home47 home49 home59".split()
     stills = []
     lines = [
         "# Crown Harbor · shot list",
@@ -79,7 +79,9 @@ if __name__ == "__main__":
             lines += ["", f"## {tc(a)}  {title}", ""]
         lines.append(f"- {tc(a)}  `{id}`  " + (text or label or "Hold for the music.").replace("\n", " "))
         if id in choices:
-            if id.startswith("@"):
+            if id == "title":
+                file = root / "title" / "title_58.jpg"
+            elif id.startswith("@"):
                 file = root / "ui" / (id[1:] + "-laptop.png")
             else:
                 file = root / "board" / (id + ".jpg")

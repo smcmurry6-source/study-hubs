@@ -18,6 +18,7 @@ work=$(mktemp -d)
 export CHROMIUM_PATH=/usr/bin/chromium
 tool=tools/pocket/showcase
 python "$tool/fonts.py" "$work"
+node "$tool/title.js" "$work/title"
 node tools/pocket/look.js "$work/ui" day pack boss --size laptop --jobs 0,7
 node tools/pocket/look.js "$work/ui" pack --size laptop --jobs 8 --still
 node "$tool/shoot.js" "$work/rush" gingi redcomplex cavity lodger bruxa shaggy wisdom storm ringmaster finale day0 day1 day2 day3 day4
@@ -30,6 +31,7 @@ python "$tool/edit.py" "$work"
 python "$tool/finish.py" "$work" "$work"
 ```
 
+The title shot uses the first automatic transition from Gumwood to Enamel Heights on the New game screen.
 The menus are actual screens from look.js on fictional saves. The selected patient, question, loadout and rewards can
 change. Check those pictures against the captions before encoding. The night is a montage of separate game states.
 The boss payout fixture starts near the end of a fight. The story, fights and practice use the game's scene functions,

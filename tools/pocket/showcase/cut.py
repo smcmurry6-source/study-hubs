@@ -25,7 +25,7 @@ def ui(name):
     return "@" + name
 
 
-section("Crown Harbor", "theme", 2, ("opening-1", 1, "", "Crown Harbor"), air="rain")
+section("Crown Harbor", "theme", 2, ("title", 1, "", "Crowned molar and automatic arena tour"), air="rain")
 section(
     "Graduation",
     "opening",

@@ -14,24 +14,28 @@ info = {name + str(i): b for name, bs in beats.items() for i, b in enumerate(bs)
 
 
 def footage(clip):
+    if clip == "title":
+        return [base / "title" / f"title_{i}.jpg" for i in range(72)]
     if clip.startswith("@"):
         return [base / "ui" / (clip[1:] + "-laptop.png")]
     count = (
         math.ceil(info[clip]["ms"] * 0.012)
         if clip in info
-        else (108 if clip == "opening-1" else 72 if clip.startswith("day") else 120 if clip == "finale" else 96)
+        else (72 if clip.startswith("day") else 120 if clip == "finale" else 96)
     )
     folder = base / "pick" if (base / "pick" / (clip + "_0.jpg")).exists() else rush
-    return [folder / f"{clip}_{i}.jpg" for i in range(count)]
+    pics = [folder / f"{clip}_{i}.jpg" for i in range(count)]
+    # The first pullback frame uses the clock lens on the whole waiting room.
+    if clip == "home47":
+        pics[55] = pics[56]
+    if clip == "home510":
+        pics[38], pics[83] = pics[39], pics[84]
+    return pics
 
 
 def stamp(t):
     h = round(t * 100)
     return f"0:{h//6000:02}:{h//100%60:02}.{h%100:02}"
-
-
-def markers(name):
-    return name in ["home510", "opening-1"]
 
 
 def encode(i, group):
@@ -73,9 +77,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
         if text:
             sub += line(begin + 0.05, end - 0.05, "Text", text)
-        if markers(clip):
-            sub += line(begin + 0.52 if clip == "opening-1" else end - 3.55, end - 0.32, "Title", "Crown Harbor")
-        elif label:
+        if clip == "home510":
+            sub += line(end - 3.55, end - 0.32, "Title", "Crown Harbor")
+        elif label and clip != "title":
             sub += line(begin + 0.18, min(begin + 3.8, end - 0.1), "Sign", label)
         if clip.startswith("@"):
             # Keep each entire game panel in frame, with a separate caption margin.
