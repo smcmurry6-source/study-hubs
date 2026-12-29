@@ -76,7 +76,7 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
   [docs/boards/game](../../docs/boards/game/README.md). Adding questions needs
   nothing extra for the game ([LEARNING.md](../../docs/boards/game/LEARNING.md)).
 - **The questions were audited and the second questions checked on 2026-12-29**: 1,678 published. 39 more passed
-  (orthodontics, periodontics) and wait for room under the content size guard; 32 drafts did not pass. See
+  (orthodontics, periodontics) and fit since QB-02 ([sizes and growth](../../docs/boards/bank/reports/QB-02.md)), so QB-03 publishes them; 32 drafts did not pass. See
   `docs/boards/reviews/` on the branch (`audit-2026-12-29.md`, `second-questions-2026-12-29.md`,
   [task](../tasks/done/2026-12-29-boards-check-drafts.md)).
 - **Any agent can work on it** (Sam, 2026-12-15, using ChatGPT: "Be sure the repo instructions for the boards hub are clear

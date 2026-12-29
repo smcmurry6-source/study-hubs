@@ -107,10 +107,10 @@ test('1,000 days: two patients a day, the same all day, with new cases, the ones
     const me = student(s * 31), last = new Map(); let saved = null;
     for (let n = 0; n < 200; n++, days++) {
       me.setDay(n); const ctx = () => ({ ...me.ctx(bank), cases: visits.cases(all, bank) }); let d = visits.day(saved, ctx()); assert.equal(d.ids.length, 2); assert.equal(new Set(d.ids).size, 2);
-      assert.deepEqual(visits.day(null, ctx()), d, 'any device works out the same day'); if (n % 5 === 0) play(me, bank, 6);
+      assert.deepEqual(visits.day(null, ctx()), d, 'any device works out the same day'); const stood = new Map(ctx().cases.map(c => [c.id, visits.stands(c, ctx()).right])); if (n % 5 === 0) play(me, bank, 6);
       for (const id of d.ids.slice()) {
         d = visits.day(JSON.parse(JSON.stringify(d)), ctx()); if (!visits.waiting(d, ctx()).some(c => c.id === id)) continue; const c = ctx().cases.find(c => c.id === id), was = last.get(id);
-        if (was) { const gap = n - was.n; if (visits.stands(c, ctx()).right >= visits.PASS) {      // by the record, which a miss at night can change since
+        if (was) { const gap = n - was.n; if (stood.get(id) >= visits.PASS) {      // by the record the day was picked from, which that day's night can change since
           assert.ok(gap > 14, `${id} came back after ${gap} days`); again++; } else { assert.ok(gap >= visits.AGAIN, `${id}, sent on, was back after ${gap}`); back++; } }
         const { v, rows } = see(me, all, bank, c, () => me.random() < .7); assert.equal(rows.length, c.items.length); assert.equal(v.end.pay, v.end.right * 25 + (v.end.well ? 60 : 0)); assert.equal(v.end.well, v.end.right / v.end.of >= .6); assert.equal(v.end.gift, v.end.well ? 'letter' : null);
         d.seen.push(id); last.set(id, { n }); met.add(id); seen++; assert.ok(!visits.waiting(d, ctx()).some(c => c.id === id), 'and they go home');

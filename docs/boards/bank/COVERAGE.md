@@ -23,7 +23,7 @@ For the subjects, give each **standalone** one row by its home unit, and count e
 row only. For the exam's targets, count **all** questions once by their primary clinical content (`cc`) and foundation
 knowledge (`fk`) tags. A patient box alone does not make a question part of a case.
 
-"Passed" is 1,678 published questions and 39 that passed and wait for room (26 ortho, 13 perio). Another 32 drafts did
+"Passed" is 1,678 published questions and 39 that passed and wait for QB-03 (26 ortho, 13 perio). Another 32 drafts did
 not pass; a repaired one counts toward its unit's new questions.
 
 | Subject | Units | Bootcamp | Scaled to 2,500 | Passed | Goal | To add |

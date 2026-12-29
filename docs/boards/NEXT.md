@@ -10,13 +10,12 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
 The 19 original units are built. Most second questions are published ([report](reviews/second-questions-2026-12-29.md)):
-39 wait for room (QB-02) and 32 did not pass. The [bank plan](bank/BUILD.md) separates checked questions from
+39 passed and wait to be published (QB-03) and 32 did not pass. The [bank plan](bank/BUILD.md) separates checked questions from
 projections. The original launch checklist still applies.
 
-**Next is QB-02.** The plan was revised on 2026-12-29: follow [its order](bank/BUILD.md#the-order), and choose content from the
-[topic map](bank/TOPICS.md). Run `node tools/boards/bank-report.mjs` for current counts. Compare with the
-[QB-01 report](bank/reports/QB-01.md), check #776 for changes to the budget or output, then repeat both
-[size measurements](bank/REVIEW.md#size-check) before modeling 2,500 questions. Keep the size guard.
+**Next is QB-03.** QB-02 made room for the 39 ([report](bank/reports/QB-02.md)) and waits on Sam for the size limit at 2,500. The plan was revised on 2026-12-29: follow [its order](bank/BUILD.md#the-order), and choose content from the
+[topic map](bank/TOPICS.md). Run `node tools/boards/bank-report.mjs` for current counts. Run
+`node tools/boards/bank-size.mjs --notes-pct 10` for the space left. Keep the size guard.
 
 ## The game is Crown Harbor now (2026-12-28)
 

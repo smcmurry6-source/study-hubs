@@ -96,6 +96,9 @@ node tools/build-boards.js --check
 node tools/build-boards.js --include-drafts --out ../boards-bank-size-preview
 ```
 
+Then see the space left today and at the goal: `node tools/boards/bank-size.mjs --notes-pct 10`. Before changing how the build
+writes content, note the commit, and afterwards run `node tools/boards/bank-size.mjs --compare <commit>` ([QB-02](reports/QB-02.md)).
+
 At `eacaec4` the checked build used 1,228,418 bytes. The local all-drafts measurement failed at 1,558,221,
 58,221 over the 1,500,000-byte content limit. The builder sums separately gzipped content files. Measure image and
 game transfers separately. Check the actual current limit and repeat after every batch. Never edit generated files

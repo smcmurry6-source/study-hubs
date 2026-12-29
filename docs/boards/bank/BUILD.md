@@ -71,6 +71,9 @@ their first check, and 33 never passed. No one has measured what a batch costs y
   Sam the figures and tradeoffs.
   *Done when* a before-and-after comparison shows no content missing, the agreed approach is tested, today's 1,717 fit, and a repeatable growth test reports the space left at
   2,500. Keep the guard. Record any shared engine work in its own PR per [the hub note](../../../vault/hubs/boards.md).
+  *December 29, 2026, handoff.* [The report](reports/QB-02.md): 1,451,540 bytes with nothing missing, and the 39 fit (1,468,996). 2,500 takes
+  about 1.9 to 2.0 MB. **Waiting on Sam:** the size limit, recommended 2,200,000 with loading as it is. QB-03 doesn't need the answer. Once
+  Sam answers, set the limit, run the growth test again and tick this.
 - [ ] **QB-03 · Finish the drafts.** #776 gave every draft a result. Publish the 39 that wait once QB-02 makes room.
   Fix each of the 32 that did not pass and check it again (two passes), or drop it with a reason and retire its ID. A
   repaired one counts toward its unit's new questions.

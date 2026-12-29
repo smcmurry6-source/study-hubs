@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-29 · Room for the waiting questions (QB-02)
+
+The build is 44,135 gzipped bytes smaller (1,451,540) with nothing missing: questions are published in the order of the notes, and
+`facts.json` joins facts to sources with short keys. The 39 waiting questions fit. A [growth test](bank/reports/QB-02.md) says
+2,500 takes about 1.9 to 2.0 MB, so the size limit is with Sam. The guard and the questions are unchanged.
+
 ### 2026-12-29 · The bank plan revised
 
 Sam asked for a review of the bank plan, then set its direction ([DECISIONS](DECISIONS.md)). Unit goals now follow Bootcamp's

@@ -36,7 +36,8 @@ exams and Crown Harbor.
 These are recommendations until Sam decides. Work doesn't wait for them.
 
 - **A dentist or faculty reader** for the 14 pilot questions (QB-07), then a sample of finished units (QB-26).
-- **A bigger download limit,** if QB-02 finds no other way to fit 2,500.
+- **A bigger download limit.** 2,500 takes about 1.9 to 2.0 MB and the limit is 1.5 MB. Recommended: 2.2 MB, loading as it does now
+  ([the options, measured](reports/QB-02.md#sams-call-how-to-fit-2500)). There is room for about 90 more questions before it matters, the 39 included.
 
 ## What counts as progress
 
