@@ -1,0 +1,699 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0181",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "With dyspnea, dysphagia and 16 mm opening, the immediate priorities are emergency transfer, airway assessment and surgical drainage with removal of the source. The keyed option, explanation and memory cue offer only admission for IV antibiotics with cultures, which teaches an incomplete and potentially unsafe plan for a threatened airway. A general dentist also does not admit the patient.",
+          "suggestion": "Key 'Emergency hospital transfer for airway assessment, IV antibiotics, and surgical drainage', and say in the explanation and memory cue that the airway comes first. Add a source for airway and drainage (AB-4 already says airway risk goes to the ED; ODI-3 covers prompt incision and drainage)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only hospital option; the other three are oral outpatient regimens.",
+          "suggestion": "Make one distractor hospital-related but wrong, for example 'Routine oral surgery referral within 48 hours with oral antibiotics'."
+        },
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "Fever, trismus, dysphagia and dyspnea with submandibular swelling is a possible airway-threatening deep space infection. The keyed 'immediate management plan' (B) is admission for IV antibiotics with culture only. It omits emergency transfer, airway assessment/protection and surgical drainage with source removal, and the explanation, why lines and memory cue repeat the omission. Students would learn that admission plus IV antibiotics is enough.",
+          "suggestion": "Reword B to 'Emergency hospital referral: airway care, drainage, IV antibiotics' and update the explanation and memory cue to put airway first, then drainage/source control, IV antibiotics and culture (support with ODI-3 and AB-4)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only hospital option; A, C and D are all outpatient oral-antibiotic plans (A and D nearly duplicates). With dyspnea and dysphagia in the box, the key can be picked without knowing the content.",
+          "suggestion": "Make at least one distractor hospital-level or urgent-surgical, e.g. 'Hospital admission, IV antibiotics, drainage only after culture results' or 'Same-day extraction under local anesthesia and discharge on oral clindamycin'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C says metronidazole is 'added to penicillin VK', but the box says he takes no medications, so there is nothing to add it to; 'until opening improves' is odd.",
+          "suggestion": "'Oral penicillin VK plus metronidazole and review in 3 days'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0187",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (laser Doppler flowmetry checks C-fiber conduction) does not explain the pain and no such test is in the case; C and D are mirror images.",
+          "suggestion": "Replace B with 'Periodontal ligament fibers respond to cold only after the pulp dies' or another real attempt at an explanation."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "D ('Laser Doppler flowmetry checks C-fiber conduction') does not answer the question: no LDF was done and it cannot explain the pain. It is eliminated on sight.",
+          "suggestion": "Replace with a relevant misconception, e.g. 'A-beta fibers take over pain conduction once the pulp dies' or 'Periapical nerves alone produce pain from the empty pulp chamber'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "C ('A-delta fibers outlast deeper central pulp hypoxia') is garbled: it is unclear what outlasts what, and A-delta fibers are peripheral, not central. It reads as a broken mirror image of A, which also signals that A or C is the answer.",
+          "suggestion": "Replace C with a clearly worded, non-mirrored idea, e.g. 'Reparative dentin blocks cold but lets instruments stimulate A-delta fibers'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box implies access into vital tissue but says nothing about local anesthesia, so a reader may wonder why access is causing pain at all.",
+          "suggestion": "Add 'despite local anesthesia' or 'access begun without anesthesia'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0183",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The only quote under EN-86 (marked partial) is 'missed canals', which is not one of the options; no quote shows poor obturation, coronal leakage or incomplete treatment.",
+          "suggestion": "Add the full AAE summary sentence that names all four causes."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only fracture among three treatment-quality problems, so it can be spotted as the odd one out. Acceptable for a recall item.",
+          "suggestion": "Optional: word D as 'Vertical root fracture' and keep the other options equally short."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The only verbatim quote under EN-86 is 'missed canals', which is not one of the options; no shown quote supports incomplete treatment, poor obturation, coronal leakage or correction by retreatment (record is marked partial).",
+          "suggestion": "Add the AAE summary sentence that lists the four causes and retreatment."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0179",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A ('Drainage works only to speed absorption of oral penicillins') is implausible and carries an absolute.",
+          "suggestion": "Replace with 'Antibiotics are inactivated by the acidic pus before they can be absorbed' or 'Drainage is needed only to obtain a culture first'."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option B ('Drainage works only to speed absorption of oral penicillins') is nonsense that no prepared student would choose, and it carries the absolute word 'only'; A is a blanket 'is ineffective' claim. The item collapses to C versus D, which can be picked by matching 'debridement' in the stem to 'canal' in C.",
+          "suggestion": "Replace B with a plausible misconception, e.g. 'Acidic pus permanently inactivates all oral penicillins' rewritten without absolutes: 'Bacteria in the canal are usually resistant to oral penicillins' (then change A to a different idea, such as 'Oral antibiotics would raise pressure in the periapical tissues' or 'Blood levels take several days to become active')."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The stem attributes the reason to 'endodontic principles and the ADA guideline', but the avascular-canal mechanism comes from the AAE 2017 guidance (EN-20); the ADA records cited do not state it. Stem wording is also awkward ('asks for pills instead of opening tooth 14'; 'why is drainage and debridement required').",
+          "suggestion": "'He asks for pills instead of having tooth 14 opened. Why must debridement and drainage come first?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0185",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "After the box states that partial and full pulpotomy have failed to control bleeding, A is the only natural next step; the item is easy.",
+          "suggestion": "Optional: make D a stronger competitor, e.g. 'Place calcium hydroxide, temporize, and repeat pulpotomy later'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0178",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The key is called a 'regimen' but gives no dosing interval or daily maximum for acetaminophen.",
+          "suggestion": "Write 'Acetaminophen 1,000 mg every 8 hours, not over 3,000 mg a day', or ask for the 'analgesic choice' and put the daily limit in the explanation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asks for a 'regimen', but C gives no interval or daily maximum, and the box does not exclude liver disease or heavy alcohol use before full-dose acetaminophen.",
+          "suggestion": "Add 'no liver disease; does not drink alcohol' to the history and state an interval and daily maximum in the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0184",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The three distractors each carry a flawed reason clause ('because cold is negative', 'since the tooth feels comfortable', 'while the root apex stays open') and the key is the only clean option. C is a throwaway: no one ends follow-up 4 weeks after an avulsion.",
+          "suggestion": "Make the options parallel without reason clauses, e.g. 'Start root canal treatment with calcium hydroxide now', 'Continue clinical and radiographic follow-up', 'Re-splint for 4 more weeks and retest', 'Begin apexification with an MTA apical plug'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0182",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0186",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box states 'crown never placed' and 'fractured temporary with open marginal gaps', and the distractors (no metal post, normal remodeling, patient age) are all weak, so B is picked without endodontic reasoning.",
+          "suggestion": "Use real causes that the box rules out or makes less likely, for example 'Vertical root fracture', 'Persistent true radicular cyst', 'Overextended filling material causing a foreign body reaction'. Avoid 'missed canal', which would compete in a maxillary first molar."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0180",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Tooth 31 is the mandibular RIGHT second molar, but the findings report tender LEFT submandibular nodes. The sides contradict each other.",
+          "suggestion": "Change to 'Tender right submandibular nodes', or change the tooth to 18."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says azithromycin and clindamycin are kept for severe reaction histories 'due to higher resistance and C. difficile risk'. Those drawbacks are why they are not preferred; they are used after severe reactions because cephalexin is avoided then.",
+          "suggestion": "Say 'They replace cephalexin only after those severe reactions, and they carry drawbacks: resistance with azithromycin and C. difficile risk with clindamycin.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Laterality contradiction: tooth 31 is the mandibular RIGHT second molar, but the box reports tender LEFT submandibular nodes.",
+          "suggestion": "Change to 'Tender right submandibular nodes' (or change the tooth to 18)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0191",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Findings say a bitewing radiograph shows 'normal apical tissues'. A bitewing does not image the apices, so the fact used to exclude apical disease cannot come from this film.",
+          "suggestion": "Write 'Bitewing: defective amalgam margin with moderate caries well short of the pulp' and add 'Periapical radiograph: normal apical tissues'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation contrasts reversible pulpitis with ASYMPTOMATIC irreversible pulpitis. That category has no symptoms by definition, so it is not the differential for a tooth with cold pain. The relevant contrast is symptomatic irreversible pulpitis (lingering thermal pain, often spontaneous pain).",
+          "suggestion": "Change to 'reversible pulpitis rather than symptomatic irreversible pulpitis, because the cold pain fades in seconds and there is no spontaneous or lingering pain.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D calls the lesion 'active' caries; the box gives no activity finding.",
+          "suggestion": "Delete 'active'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box reads 'Bitewing radiograph: ... normal apical tissues'. A bitewing does not show the apices, so it cannot establish normal apical tissues, a finding the reasoning relies on.",
+          "suggestion": "'Bitewing: defective amalgam margin with moderate caries well short of the pulp. Periapical radiograph: normal apical tissues.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation contrasts reversible with asymptomatic irreversible pulpitis, although this patient has symptoms; the useful contrast is symptomatic irreversible pulpitis (lingering or spontaneous pain).",
+          "suggestion": "'...indicates reversible pulpitis rather than symptomatic irreversible pulpitis.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0197",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The patient is asymptomatic and B is the only option that does not demand immediate surgery or extraction (A, C, D). C ('Same risk as mid-root perforation; operate immediately') and D (extract and implant) are implausible, so the item can be answered without knowing the bypass rule.",
+          "suggestion": "Use parallel prognosis/plan pairs, e.g. A 'Less predictable outcome; refer now for apical surgery', C 'No negative effect; retreat now to retrieve the fragment', D 'Less predictable outcome; monitor at shorter recalls'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asks for the immediate plan, but the box does not say whether the tooth has a definitive coronal restoration, which would normally be the next step before recall.",
+          "suggestion": "Add 'definitive coronal restoration placed' to the findings."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Even when a baseline apical radiolucency is present' could be read as saying the lesion itself does not lower the odds. The cited record only says the bypassed fragment adds no penalty.",
+          "suggestion": "Add 'the fragment adds no further penalty, although the preexisting lesion still affects prognosis'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0193",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A and B are exact reversals of each other, which signals that one of the pair is the key, and C ('Larger preoperative lesions improve expected success rates') is absurd. Guessing between A and B is very easy.",
+          "suggestion": "Replace A with a non-mirror false statement such as 'Nonsurgical retreatment succeeds far less often than half the time', and replace C with 'Loose and strict radiographic criteria give the same primary success rate'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Nothing in the patient box is needed to answer; it is a pure recall item with a decorative case.",
+          "suggestion": "Tie the stem to the case (e.g. ask what to tell him given the 6 mm lesion) or drop the box."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue 'Survival beats loose beats strict' overstates the first step: pooled survival at 2-3 years (86%) and loose success (85%) come from different reviews and are not comparable. The cited record says to key only the success-versus-survival contrast.",
+          "suggestion": "Use 'Survival is higher than strict success; a big lesion lowers the odds, age and sex do not.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0189",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only hedged option; B ('confirmed'), C ('replaces') and D ('proves') are all absolute. C and D are also general statements about tests, not conclusions about tooth 8 as the stem asks, so A is the only option that fits.",
+          "suggestion": "Make all four conclusions about tooth 8, e.g. C 'Pulp is healthy; no further follow-up is needed', D 'Pulpal blood supply is lost; schedule revitalization'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0195",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The key is the only option that echoes 'resorption' from the findings and the only one that carries its own justification. B ('solely... without verifying') and D ('advance past the apex') are self-evidently wrong.",
+          "suggestion": "Make the options parallel and unjustified, e.g. A 'Stop at the radiographic apex on a film', B 'Accept the most frequent apex locator reading', C 'Set length with a working length radiograph', D 'Use tactile detection of the apical constriction'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Apex locator readings are taken after access, with a file in the canal, not 'during access'.",
+          "suggestion": "Write 'Apex locator readings jump erratically during length determination'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No verbatim quote supports the step 'resorption may remove the constriction, so use a radiograph'; it appears only in the record's conditions note.",
+          "suggestion": "Attach a source quote for resorption or open apex and working length determination."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0188",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Keyed option A, 'Root-surface injury driven by an infected necrotic pulp', says the pulp drives the injury. The injury came from the trauma; the infected necrotic pulp sustains the resorption that follows it. The key as worded teaches a muddled mechanism.",
+          "suggestion": "Reword A to 'Root-surface damage with resorption sustained by an infected necrotic pulp'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem calls the defect 'progressing', but the box has no earlier image showing progression.",
+          "suggestion": "Delete 'progressing' or add a prior radiograph finding."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (transient apical resorption) is ruled out by the words 'mid-root' alone.",
+          "suggestion": "Replace with 'Replacement of root dentin by bone after ankylosis'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0194",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B ('Extract tooth 9 instead of maintaining a replanted tooth') is implausible and wordy, and its why line argues about primary teeth, which the option never raises.",
+          "suggestion": "Replace B with 'Start a revitalization procedure at splint removal' and write a matching why line."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "D ('Extract tooth 9 instead of maintaining a replanted tooth') is a throwaway and is not an endodontic plan, which is what the stem asks for. Its why line argues about primary teeth, which D never mentions.",
+          "suggestion": "Replace with a plausible endodontic option, e.g. 'Begin a revitalization procedure when the splint is removed', and rewrite the why line."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Timing is muddled: the chief complaint reads as an acute visit at 30 minutes, while the findings list 'today' and a '2-week passive flexible splint' without saying whether it was just placed or has been worn.",
+          "suggestion": "'Tooth 9 replanted and seated; passive flexible splint placed today.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0192",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Electric pulp testing is not meaningful through a full crown, so reporting 'no cold or EPT response' on a crowned tooth is unrealistic.",
+          "suggestion": "Write 'no response to cold'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A root-filled, crowned tooth with biting pain calls for probing depths to screen for root fracture; none are given.",
+          "suggestion": "Add 'probing depths 2-3 mm'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C combines the two most repeated option parts ('previously treated' in C and D, 'symptomatic apical periodontitis' in B and C).",
+          "suggestion": "Use a 2x2 design or give A one of the repeated parts."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D joins the two terms that each appear twice ('previously treated' in C and D, symptomatic apical periodontitis in B and D), so a test-wise student can find it by convergence.",
+          "suggestion": "Optional: vary A, e.g. 'Previously initiated therapy; asymptomatic apical periodontitis'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0196",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "C is answerable from the other options: A states that chlorhexidine neither dissolves tissue nor removes the smear layer, which directly contradicts C ('Chlorhexidine alone replaces both sodium hypochlorite and EDTA safely'), and B reinforces it. 'Alone', 'both' and 'safely' also make C stand out as the false statement.",
+          "suggestion": "Replace A with a true statement that does not decide C (e.g. 'Mixing chlorhexidine with sodium hypochlorite forms a precipitate') and make the false statement a subtler one on another point (e.g. 'EDTA dissolves residual pulp tissue while removing the smear layer'), rewording B to match."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation lists rubber dam among measures against extrusion toxicity; a rubber dam protects the mouth from leakage but does not prevent apical extrusion.",
+          "suggestion": "Limit the extrusion measures to loose side-vented needle, short of working length, constant motion and gentle pressure."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "D (chlorhexidine kills bacteria without dissolving tissue or removing the smear layer) directly contradicts C (chlorhexidine alone replaces NaOCl and EDTA). Only one of the two can be true, so in a NOT question the key is found by logic alone. B reinforces it, and C's sweeping 'alone ... safely' wording also stands out.",
+          "suggestion": "Replace D with a true statement on another topic, e.g. 'Sodium hypochlorite and chlorhexidine form a precipitate if not rinsed between' (EN-76), and reword C without 'safely', e.g. 'Chlorhexidine dissolves necrotic tissue about as well as sodium hypochlorite'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The opening sentence about switching irrigants to lower extrusion risk plays no part in answering the question.",
+          "suggestion": "Drop it or ask which irrigant claim the clinician should reject."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0190",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "In this EXCEPT item the key is the only absolute statement ('rules out'); B, C and D are hedged or definitional ('can', 'may'). Test-wise students pick A without content knowledge.",
+          "suggestion": "Reword A without the absolute, e.g. 'Symptomatic apical periodontitis is diagnosed only after PDL widening appears', or 'A normal-width PDL space indicates normal apical tissues despite percussion pain', and give another option equally firm wording."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R08 in this batch teaches the same point (normal-width PDL with symptomatic apical periodontitis).",
+          "suggestion": "Vary the tested point or keep the two items apart in a session."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0200",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The key can be assembled by test strategy: three options say 'with cuspal coverage' and two say 'pulp-chamber bonded core, no post', so A is the overlap. B and C build their own errors into the wording ('to reinforce root', 'past two-thirds of root'), and D is ruled out by the chief complaint asking for a crown.",
+          "suggestion": "Make the options parallel without embedded justifications (e.g. 'Fiber post, composite core, crown'; 'Cast post and core, crown'; 'Chamber-retained composite core, onlay or crown'; 'Composite restoration without cuspal coverage') and reword the chief complaint so it does not ask for a crown."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint's parenthetical is '(restoration)', not a duration or visit type.",
+          "suggestion": "Use '(today)' or '(2 weeks)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0199",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "All three distractors carry a 'since ...' justification (A, C, D) and only the key does not. The key is also the generic 'assess and discuss' option, so it can be picked on form alone.",
+          "suggestion": "Give all four parallel plain actions, e.g. A 'Discharge from routine follow-up', B 'Investigate the cause and review treatment options', C 'Schedule extraction of tooth 18', D 'Repeat the radiograph in 1 year'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0198",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is logically impossible (strict success is a subset of loose success), and A ('under half') and B (survival below strict success) are implausible, so C is the only believable statement without knowing the Ng et al. figures. A also compares nothing, although the stem asks for a comparison.",
+          "suggestion": "Use plausible comparisons, e.g. A 'Retreatment success is about half that of primary treatment', B 'Retreatment matches loose primary success of about 85%', D 'Primary and retreatment success are both above 95% by strict criteria'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Both of her teeth have periapical lesions, which lower success; the pooled 77% and 75% figures are not her own odds, and the explanation does not say so.",
+          "suggestion": "Add one sentence that a preoperative lesion lowers the expected success below or at the lower end of pooled figures."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Closely duplicates the B02 item on Ng et al. (survival versus strict success), whose key answers option B here.",
+          "suggestion": "Drop the survival option here or keep the two items apart."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "perio",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-perio-0190",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "C (remove a stable, healthy-probing implant) and D (weekly debridement 'indefinitely') are strawmen. With a box showing full resolution, the item is nearly answerable by common sense.",
+          "suggestion": "Use near misses, e.g. 'Repeat nonsurgical therapy with a local antimicrobial' and 'Return to routine annual recall without peri-implant care'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Surgery is recommended only if...' overstates R8.5, which says surgery is recommended when endpoints are not achieved.",
+          "suggestion": "Drop 'only'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The memory cue shows ASCII '<=' and '->' to students.",
+          "suggestion": "Use the proper less-than-or-equal and arrow characters or words."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0196",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says the tempting wrong answer 'pairs the sulcus with the junctional epithelium', but no option pairs those. D pairs sulcular epithelium with gingival connective tissue.",
+          "suggestion": "Say the tempting error is D, which puts sulcular epithelium in place of junctional epithelium; or rewrite D to 'Gingival sulcus and junctional epithelium'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C is implausible and repeats D's sulcular epithelium under another name.",
+          "suggestion": "C: 'Junctional epithelium and periodontal ligament'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0192",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D ('without addressing hygiene') and C ('strictly... below 5%') are obviously wrong, and the box stresses heavy plaque. A is evident without knowing the guideline.",
+          "suggestion": "Use plausible options, e.g. 'Perform access flap surgery and start hygiene instruction the same week', 'Add systemic antibiotics and reevaluate', 'Start supportive care every 3 months and defer further treatment'."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The stem says 'Per the 2023 EFP guidelines', but the only support for the hygiene prerequisite is the stage I-III periodontitis S3 guideline, which is not the 2023 peri-implant document.",
+          "suggestion": "Say 'Per EFP S3 guidance' or cite the matching 2023 peri-implant statement."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0188",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A is not a treatment and contradicts the box (plaque control already adequate). B extracts a vital, restorable, nonmobile molar, and D is observation 'alone'. C wins without knowing the furcation recommendation.",
+          "suggestion": "Use real alternatives: 'Repeat subgingival instrumentation only', 'Open flap debridement without regenerative material', 'Resective surgery with tunnel preparation'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0194",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Every excluded tooth is labeled with its cause, while 22 and 27 are unlabeled and already grouped on one line. A can be picked from the box layout alone.",
+          "suggestion": "List 22 and 27 on separate lines and add an unlabeled non-qualifying tooth (facial CAL 3 mm with PD 2 mm) as a distractor."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'No interdental CAL' is followed by CAL on the distal of tooth 31, and CAL values for 22 and 27 lack 'mm'.",
+          "suggestion": "'No other interproximal CAL'; 'CAL 4 mm'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "D's why line is garbled: 'Both sites are excluded non-periodontal causes'.",
+          "suggestion": "'Both sites have non-periodontal causes and are excluded'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0187",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the longest and only hedged statement; A ('solely'), C ('requires') and D ('required yearly for all') carry absolute wording.",
+          "suggestion": "Make all options similarly measured, e.g. 'Bleeding over 20% supports a full-mouth series', 'Gingivitis supports bitewings at each recall'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'What applies to ordering radiographs... today?' is hard to parse, and A ('need bitewings solely to screen gums') is also unclear.",
+          "suggestion": "'Per the 2012 ADA/FDA guide, which statement about periodontal radiographs for this patient is correct?'"
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The stem presents the 2012 guide as applying 'today'. Newer ADA/AAOMR patient selection recommendations may have been published (not verified here).",
+          "suggestion": "Check before release and drop 'today'; update the anchor if the 2012 guide is superseded."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0193",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Commonly calculated estimate of clinical attachment loss' is wordy.",
+          "suggestion": "'What is the clinical attachment loss at the midfacial of tooth 19?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0191",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The key carries its own justification ('since it is feasible') and the box says the crown blocks access. B, C ('only') and D are implausible, so common sense gives A.",
+          "suggestion": "A: 'Remove or modify the crown to gain access'. Distractors: 'Keep the crown and add a local antimicrobial', 'Keep the crown and use submarginal air polishing', 'Remake the crown only after reevaluation'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0195",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'(no CAL)' reads as 'no clinical attachment loss', which contradicts periodontitis. The intended meaning is that CAL cannot be measured.",
+          "suggestion": "'Subgingival restorations hide posterior CEJs; CAL cannot be measured'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The complaint of back teeth sore on chewing invites the stage IV factor of masticatory dysfunction.",
+          "suggestion": "Use a neutral complaint, such as bleeding gums."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0189",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0199",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "D ('Questionable ratings fail more often than hopeless ones') reads naturally as questionable teeth being lost more often than hopeless teeth, which is false. The intended meaning is that predictions of loss are wrong more often. C and D are therefore both defensible answers to the NOT stem.",
+          "suggestion": "D: 'Predicted loss is wrong more often for questionable than for hopeless teeth'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'NOT supported by the cited studies' refers to studies the student never sees.",
+          "suggestion": "'Which statement about current periodontal prognosis systems is NOT accurate?'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A and B both say the systems do better with retained teeth, and C is the mirror image of A, so C can be picked by internal consistency.",
+          "suggestion": "Replace A or B with an independent true statement, e.g. 'Many teeth rated hopeless are retained with maintenance'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0198",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (treatment 'can then replace her metformin') is a strawman, and only the key is hedged ('may help').",
+          "suggestion": "A: 'No, but expect no effect on her A1C either way'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'My gums swell when I chew' is an odd complaint.",
+          "suggestion": "'My gums are swollen and bleed when I chew.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (gum treatment replacing metformin) is very unlikely to tempt anyone, which leaves C as the only reasonable 'No' answer, and C is also the only hedged one ('may help').",
+          "suggestion": "Replace B with a more tempting wrong 'No', e.g. 'No, but only scale above the gumline until her A1C is under 7%' or 'No, but systemic antibiotics must be added because her A1C is over 8%'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0197",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The box labels tooth 15 'nonrestorable... judged hopeless' and tooth 30 'vital, restorable'. Extracting only 15 is common sense, so D needs no knowledge of the guideline. It is also the only softly worded option ('Consider').",
+          "suggestion": "Remove the verdict labels and give findings to judge, or test a real decision (timing of a hopeless tooth vs management of a questionable one) with options that each fit a plausible plan."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
