@@ -3,6 +3,8 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+**2026-12-28 · Opath second questions drafted (b-opath-0188 to b-opath-0244).** Drafted 57 text-only standalone second questions (no images) covering every singleton concept in `opath` (0 skipped), with `checked: null`: 3 at `cog` 1, 32 at `cog` 2, 22 at `cog` 3; 9 negatives (5 `except`, 4 `least`, 0 `not`; 15.8%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/opath-second-r1/`. Next free ID is `b-opath-0245`.
+
 ### 2026-12-28 · Deep Pocket follow-up
 
 Added reviewed study notes to all 60 instruments, private arcade bonuses on ordinary nights, 60 room details and four seasonal scenes after Door. Boards Home links directly to the game. About and Ask Timmy cover play, privacy and credits. [Checks and hosting](verify/dp-21/README.md#boards-home-and-hosting-december-28). The schema snapshot for v110 and v111 is in PR #768. Keep v112 pending until main serves the art. Phone week and listening remain open.

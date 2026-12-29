@@ -1608,6 +1608,2919 @@ const items = [
     concept: "multilocular-radiolucencies",
     sec: "opath-lookalikes",
     checked: {"on":"2026-12-22","by":"verify","round":2} },
+ {
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   id: 'b-opath-0188',
+   pbox: {
+     patient: 'Male, 54 years old',
+     cc: '"My dentist found a white spot inside my cheek." (3 months)',
+     hx: [
+       'Hypertension; lisinopril 10 mg daily',
+       'Chews betel leaf, areca nut, and lime daily; dropped tobacco 2 years ago',
+       'Never smoked cigarettes; warehouse supervisor'
+     ],
+     findings: [
+       'BP 128/78 mmHg, pulse 72/min',
+       'Right cheek: 1.5 cm flat, even white plaque; does not wipe off or fade on stretching',
+       'No sharp teeth opposite the plaque; no neck nodes'
+     ]
+   },
+   stem: 'Biopsy shows hyperkeratosis without dysplasia. Because his mixture no longer contains tobacco, he asks how to lower his oral cancer risk. Which advice is best?',
+   choices: [
+     'Continue chewing the mixture now that the tobacco is gone',
+     'Remove only the lime while keeping the leaf and areca nut',
+     'Start a chemopreventive drug instead of changing the habit',
+     'Stop the entire mixture and attend scheduled follow-ups'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Chewing betel quid raises oral cancer risk even without tobacco because areca nut is the carcinogenic component. Removing the cause comes first in managing leukoplakia, paired with close follow-up even when dysplasia is absent. Dropping only the lime is the most tempting wrong answer, since patients may blame the additive, yet neither betel leaf nor lime is the carcinogenic ingredient.',
+   why: [
+     'Dropping tobacco removes only one hazard; chewing betel quid still elevates cancer risk even in tobacco-free mixtures.',
+     'Of the three main ingredients, areca nut alone is considered carcinogenic, so leaving it in keeps the cancer risk.',
+     'A 2016 Cochrane review found no preventive medication with lasting benefit free of side effects, so drugs do not replace stopping the cause.',
+     'Correct. Stopping areca-nut exposure removes the known driver of risk, and leukoplakia still calls for ongoing follow-up.'
+   ],
+   cue: 'Tobacco-free quid still has the nut: areca nut drives the cancer risk.',
+   refs: [
+     'OCA-2',
+     'OPM-20'
+   ],
+   cc: 'CC14',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'leukoplakia-remove-cause',
+   sec: 'opath-cancer',
+   checked: null
+ },
+ {
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   id: 'b-opath-0189',
+   stem: 'Four patients each have an evenly white, flat leukoplakia of identical size showing no dysplasia on biopsy, with matching smoking histories. According to the 2025 Pimenta-Barros meta-analysis, which patient carries the highest risk of malignant transformation?',
+   choices: [
+     'Man with a plaque on the lateral border of the tongue',
+     'Man with a plaque on the floor of the mouth',
+     'Woman with a plaque on the lateral border of the tongue',
+     'Woman with a plaque on the floor of the mouth'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: 'In the 2025 Pimenta-Barros meta-analysis, tongue leukoplakia had the highest transformation proportion (12.71%, with lateral border RR 2.09), above the floor of the mouth (5.32%), and female sex also carried higher risk (RR 1.39). A woman with a floor-of-mouth plaque is the most tempting wrong choice because older teaching emphasizes that site, yet pooled subgroup numbers placed the tongue higher. These figures come from separate pooled subgroup analyses rather than a combined sex-by-site model.',
+   why: [
+     'Lateral tongue carries higher risk than the floor of the mouth, yet male sex lacked the higher risk seen in females (RR 1.39).',
+     'Floor of the mouth (5.32%) fell below the tongue (12.71%) in Pimenta-Barros, and male sex was lower risk than female sex.',
+     'Correct. Lateral tongue location (12.71%; RR 2.09) and female sex (RR 1.39) were both higher-risk features in Pimenta-Barros.',
+     'Female sex raises risk (RR 1.39), but the floor of the mouth (5.32%) ranked below the tongue (12.71%) in this meta-analysis.'
+   ],
+   cue: 'Pimenta-Barros 2025: lateral tongue and female sex beat floor of mouth and male sex.',
+   refs: [
+     'OPM-6',
+     'OPM-4'
+   ],
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'leukoplakia-risk-features',
+   sec: 'opath-cancer',
+   checked: null
+ },
+ {
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   id: 'b-opath-0190',
+   pbox: {
+     patient: 'Female, 59 years old',
+     cc: '"My gums stay red and burn when I brush." (4 months)',
+     hx: [
+       'Type 2 diabetes; metformin 500 mg twice daily',
+       'No new drugs; no skin or genital spots',
+       'Never smoked; retired teacher'
+     ],
+     findings: [
+       'BP 126/78 mmHg, pulse 72/min',
+       'Facial attached gingiva: red, glazed, tender',
+       'Cheeks, tongue, palate: normal',
+       'Light plaque; shallow pockets; no neck nodes'
+     ]
+   },
+   stem: 'Under the modified WHO (2003) criteria, which additional clinical finding is required to accept these gingival lesions as oral lichen planus?',
+   choices: [
+     'A unilateral white plaque touching a buccal amalgam',
+     'Burning discomfort worsened by spicy or acidic food',
+     'Bilateral fine white lace-like cheek networks',
+     'Red gingiva persisting after improved plaque control'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Under the modified WHO (2003) criteria, erythematous, erosive, bullous, and plaque-like forms qualify as oral lichen planus only alongside bilateral, roughly symmetrical reticular lesions elsewhere in the mouth. Without visible striae or papules, gingival erythema requires biopsy to confirm the diagnosis and satisfy the histologic criteria. Pain from spicy food is the most tempting wrong choice because erythematous lesions commonly burn, yet discomfort does not distinguish lichen planus from other causes of red, sore mucosa.',
+   why: [
+     'A single white plaque touching a filling points to a contact reaction, not the bilateral reticular pattern required by modified WHO criteria.',
+     'Spicy or acidic foods irritate any thinned or eroded lining, so pain does not fulfill the clinical diagnostic requirement.',
+     'Correct. Modified WHO (2003) criteria accept erythematous lesions only when reticular lace-like lines also appear bilaterally elsewhere.',
+     'Persistent redness rules out simple plaque inflammation alone, but it still lacks the required reticular network and cannot stand alone.'
+   ],
+   cue: 'No lace elsewhere, not full OLP: erythematous gums need reticular company.',
+   refs: [
+     'WRL-11',
+     'WRL-13',
+     'WRL-15'
+   ],
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'olp-recognition',
+   sec: 'opath-white-red',
+   checked: null
+ },
+ {
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   id: 'b-opath-0191',
+   pbox: {
+     patient: 'Male, 46 years old',
+     cc: '"My left cheek feels rough." (5 months)',
+     hx: [
+       'No illnesses or daily drugs; never smoked',
+       'Amalgams in teeth 18, 19, and 30'
+     ],
+     findings: [
+       'BP 122/76 mmHg; no neck nodes',
+       'Left cheek touching tooth 19 facial amalgam: white lines, red patch',
+       'Other oral mucosa normal',
+       'Tooth 18 occlusal only; 30 right side'
+     ]
+   },
+   stem: 'Biopsy shows lichenoid inflammation without dysplasia, and patch testing is positive for mercury. Which treatment plan is best?',
+   choices: [
+     'Replace only tooth 19 amalgam; reassess in 1 to 2 months',
+     'Replace teeth 18, 19, and 30 amalgams at the same visit',
+     'Repeat the biopsy to separate contact allergy from lichen planus',
+     'Leave all fillings intact and monitor annually for regression'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'A unilateral lesion confined to mucosa touching a restoration, plus positive mercury patch testing, points to an oral lichenoid contact reaction. Replacing the contacting material cures or markedly improves at least 90% of cases within 1 to 2 months, whereas non-contacting restorations do not require replacement. Replacing all three amalgams is the most tempting wrong choice, but neither tooth 18 nor tooth 30 touches the lesion, so removing them adds unnecessary treatment.',
+   why: [
+     'Correct. Only the tooth 19 restoration touches the affected mucosa, and replacement improves at least 90% within 1 to 2 months.',
+     'Teeth 18 and 30 do not contact the left cheek lesion, and restorations away from the reaction do not need replacement.',
+     'Neither clinical appearance nor microscopy reliably distinguishes contact reactions from oral lichen planus, so another biopsy will not settle it.',
+     'Delayed hypersensitivity persists while contact continues; monitoring without removing the contacting restoration leaves a treatable cause in place.'
+   ],
+   cue: 'Swap only what touches, then give it 1 to 2 months.',
+   refs: [
+     'WRL-15',
+     'WRL-11'
+   ],
+   cc: 'CC4',
+   fk: 'FK5',
+   cog: 3,
+   diff: 2,
+   concept: 'lichenoid-contact-vs-olp',
+   sec: 'opath-white-red',
+   checked: null
+ },
+ {
+   lec: 'opath',
+   type: 'mcq',
+   fmt: 'except',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   id: 'b-opath-0192',
+   stem: 'A biopsy is taken from bilateral lace-like white cheek lesions suspected to be oral lichen planus. Each of the following microscopic findings supports that diagnosis EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Sawtooth-shaped rete ridges',
+     'Drop-shaped rete ridges',
+     'Apoptotic basal Civatte bodies',
+     'Band-like lymphocytic infiltrate'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Oral lichen planus shows basal cell degeneration with apoptotic Civatte bodies, a superficial band-like lymphocytic infiltrate, and sometimes sawtooth-shaped rete ridges, with no epithelial dysplasia. Drop-shaped rete pegs (ridges) belong to the WHO list of epithelial dysplasia features, which exclude oral lichen planus under the modified 2003 criteria. Sawtooth-shaped rete ridges are the most tempting wrong pick because both terms describe rete shape, yet sawtooth ridges fit lichen planus while drop-shaped pegs point toward dysplasia.',
+   why: [
+     'Sawtooth-shaped rete ridges are an accepted microscopic feature that may accompany oral lichen planus.',
+     'Correct. Drop-shaped rete pegs are a WHO feature of epithelial dysplasia, and dysplasia excludes oral lichen planus.',
+     'Civatte bodies are degenerating basal keratinocytes commonly present at the epithelial-connective tissue junction in oral lichen planus.',
+     'A well-defined superficial band of mainly lymphocytes is a core criterion for diagnosing oral lichen planus.'
+   ],
+   cue: 'Sawtooth fits lichen planus; drop-shaped drops into dysplasia.',
+   refs: [
+     'WRL-12',
+     'WRL-13',
+     'OPM-17'
+   ],
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'olp-histology',
+   sec: 'opath-white-red',
+   checked: null
+ },
+ {
+   lec: 'opath',
+   type: 'mcq',
+   fmt: 'least',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   id: 'b-opath-0193',
+   pbox: {
+     patient: 'Female, 67 years old',
+     cc: '"My gums peel and hurt when I brush." (6 months)',
+     hx: [
+       'Hypertension; amlodipine 5 mg daily',
+       'Eyes normal; no skin blisters',
+       'Never smoked; retired clerk'
+     ],
+     findings: [
+       'BP 134/82 mmHg, pulse 74/min',
+       'Attached gingiva: red, eroded, tender',
+       'No white cheek streaks; palate normal'
+     ]
+   },
+   stem: 'Both pemphigus vulgaris and mucous membrane pemphigoid are suspected for these oral-only lesions. Which finding would be LEAST useful for distinguishing between them?',
+   choices: [
+     'Cell-surface IgG binding seen on direct immunofluorescence',
+     'A split beneath the full-thickness epithelium on histology',
+     'Peeling from sideways rubbing of uninvolved skin',
+     'Peeling from sideways rubbing of uninvolved gingiva'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'A direct Nikolsky sign on the gingiva is often positive in both mucous membrane pemphigoid and pemphigus vulgaris, so it does not separate the two in oral-only disease (and testing it can injure the mucosa). Sideways rubbing on uninvolved skin is the most tempting wrong choice because students recall Nikolsky testing as nonspecific, yet on skin it carries very high specificity for pemphigus. Histology and immunofluorescence reliably distinguish intraepithelial cell-surface antibody binding from subepithelial blistering.',
+   why: [
+     'IgG around epithelial cell surfaces identifies pemphigus vulgaris, whereas pemphigoid produces a linear basement membrane band.',
+     'A subepithelial split points to mucous membrane pemphigoid, while pemphigus vulgaris blisters intraepithelially above the basal layer.',
+     'On healthy-looking skin, a positive direct Nikolsky sign has very high specificity for pemphigus diseases.',
+     'Correct. Gingival peeling with sideways friction is frequently positive in both diseases, so it cannot separate them orally.'
+   ],
+   cue: 'Skin Nikolsky points to pemphigus; gingival Nikolsky flips a coin.',
+   refs: [
+     'ULV-13',
+     'ULV-12',
+     'ULV-14',
+     'ULV-16'
+   ],
+   cc: 'CC23',
+   fk: 'FK5',
+   cog: 2,
+   diff: 2,
+   concept: 'pemphigus-vs-pemphigoid',
+   sec: 'opath-ulcer',
+   checked: null
+ },
+ {
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   id: 'b-opath-0194',
+   pbox: {
+     patient: 'Female, 68 years old',
+     cc: '"My gums stay sore and raw." (8 months)',
+     hx: [
+       'Hypothyroidism; levothyroxine 50 mcg daily',
+       'No skin blisters; eyes comfortable',
+       'Never smoked; no drug allergies'
+     ],
+     findings: [
+       'BP 130/78 mmHg, pulse 72/min',
+       'Attached gingiva: red, eroded',
+       'No white lines; palate, tongue normal'
+     ]
+   },
+   stem: 'Histopathology shows a subepithelial split. Direct immunofluorescence of one intact non-lesional buccal mucosa sample stored in 0.9% saline for 12 hours is negative. What is the best next step?',
+   choices: [
+     'Rule out mucous membrane pemphigoid; treat as gingivitis',
+     'Diagnose pemphigus vulgaris without additional testing',
+     'Repeat immunofluorescence or sample additional sites',
+     'Confirm oral lichen planus since pemphigoid is excluded'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'The biopsy site (non-lesional buccal mucosa for isolated desquamative gingivitis) and transport (0.9% saline under 24 hours) were both appropriate, yet a single direct immunofluorescence test detects mucous membrane pemphigoid in only 69% to 83% of cases. Repeating the test or sampling multiple intact sites increases sensitivity, so a negative first result does not clear the disease. Confirming oral lichen planus is the most tempting wrong choice, but it relies on falsely excluding pemphigoid despite the subepithelial split and absent reticular striae.',
+   why: [
+     'Single-sample direct immunofluorescence misses some cases of mucous membrane pemphigoid (sensitivity 69% to 83%), so the disease cannot be ruled out.',
+     'Direct immunofluorescence is the reference standard for pemphigus, and pemphigus vulgaris splits intraepithelially rather than beneath the epithelium.',
+     'Correct. Taking repeat or multiple intact biopsies improves detection when clinical and histologic findings still favor pemphigoid.',
+     'Although lichen planus can cause desquamative gingivitis, a subepithelial split fits blistering disease rather than its basal degeneration and lymphocytic band.'
+   ],
+   cue: 'One negative DIF does not clear MMP: repeat or add intact sites.',
+   refs: [
+     'ULV-16',
+     'ULV-14',
+     'ULV-12',
+     'WRL-12'
+   ],
+   cc: 'CC23',
+   fk: 'FK5',
+   cog: 3,
+   diff: 2,
+   concept: 'dif-pattern',
+   sec: 'opath-ulcer',
+   checked: null
+ },
+ {
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   id: 'b-opath-0195',
+   stem: 'A patient is diagnosed with pemphigus foliaceus rather than pemphigus vulgaris. Which target antigen do the autoantibodies recognize in this autoimmune blistering variant?',
+   choices: [
+     'Desmoglein 1 only',
+     'Desmoglein 3 and desmoglein 1',
+     'BP180 and BP230',
+     'Laminin 332 only'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'The two main pemphigus variants differ by their desmoglein targets: pemphigus vulgaris targets desmoglein 3 (and sometimes desmoglein 1), whereas pemphigus foliaceus targets desmoglein 1 only. Choosing both desmoglein 3 and desmoglein 1 is the most tempting mistake because both belong to pemphigus, yet that dual pattern belongs to pemphigus vulgaris. BP180, BP230, and laminin 332 are basement-membrane targets of mucous membrane pemphigoid.',
+   why: [
+     'Correct. Autoantibodies in pemphigus foliaceus react with desmoglein 1 alone.',
+     'Antibodies to desmoglein 3, sometimes paired with desmoglein 1, define pemphigus vulgaris rather than foliaceus.',
+     'BP180 and BP230 are hemidesmosomal targets in mucous membrane pemphigoid, causing subepithelial blistering.',
+     'Laminin 332 is the target in a rare scarring subtype of mucous membrane pemphigoid, not pemphigus.'
+   ],
+   cue: 'Foliaceus hits DSG1 only; Vulgaris hits DSG3 (sometimes DSG1 too).',
+   refs: [
+     'ULV-12',
+     'ULV-14'
+   ],
+   cc: 'CC4',
+   fk: 'FK5',
+   cog: 1,
+   diff: 1,
+   concept: 'pemphigus-antigen',
+   sec: 'opath-ulcer',
+   checked: null
+ },
+ {
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   id: 'b-opath-0196',
+   pbox: {
+     patient: 'Male, 58 years old',
+     cc: `"This sore on my tongue won't heal." (2 months)`,
+     hx: [
+       'Hypertension; lisinopril 20 mg daily',
+       'Smokes 1 pack daily for 30 years',
+       'Drinks 3 beers nightly; truck driver'
+     ],
+     findings: [
+       'BP 138/86 mmHg, pulse 78/min',
+       'Right lateral tongue, middle third: 1.6 cm ulcer extending 8 mm medially',
+       'Raised border; barely tender; no palpable neck nodes'
+     ]
+   },
+   stem: 'Biopsy confirms squamous cell carcinoma. Which first-station lymph node groups are at risk for metastatic spread?',
+   choices: [
+     'Right submandibular and jugulodigastric nodes only',
+     'Bilateral submandibular and jugulodigastric nodes',
+     'Bilateral submental lymph nodes exclusively',
+     'Bilateral lower posterior cervical nodes first'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Marginal lymphatics of the outer tongue third drain to same-side submandibular and jugulodigastric first-echelon nodes, while central lymphatics of the inner two-thirds connect to both sides of the neck. Because this ulcer extends 8 mm medially from the lateral margin—past the 5 mm clinical guide—it carries increased risk for bilateral spread. Ipsilateral nodes alone are the most tempting wrong pick, missing the medial extension into bilateral central channels.',
+   why: [
+     'This fits a lesion confined within 5 mm of the right margin, but 8 mm medial extension increases bilateral nodal risk.',
+     'Correct. First-echelon submandibular and jugulodigastric nodes on both sides are at risk once medial extension exceeds 5 mm.',
+     'Submental nodes mainly drain the tip of the tongue, so involvement from a middle lateral ulcer is uncommon.',
+     'Lower posterior cervical nodes are second-station nodes reached after first-station submandibular and jugulodigastric drainage.'
+   ],
+   cue: 'Past 5 mm from the tongue edge: check both sides of the neck.',
+   refs: [
+     'LYM-4',
+     'OCA-6'
+   ],
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'tongue-cancer-node-drainage',
+   sec: 'opath-cancer',
+   checked: null
+ },
+ {
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-27',
+   id: 'b-opath-0197',
+   pbox: {
+     patient: 'Female, 64 years old',
+     cc: '"The side of my tongue feels raw." (6 weeks)',
+     hx: [
+       'Hyperlipidemia; atorvastatin 10 mg daily',
+       'Former smoker (20 pack-years); quit 4 years ago',
+       'No drug allergies; librarian'
+     ],
+     findings: [
+       'BP 128/76 mmHg, pulse 72/min',
+       'Left lateral tongue: 3.2 cm exophytic mass',
+       'No palpable neck nodes; imaging negative for distant spread'
+     ]
+   },
+   stem: 'Final pathology shows squamous cell carcinoma, 3.2 cm wide, tumor thickness 12 mm, depth of invasion 9 mm, with no invasion of adjacent structures. Under the AJCC 8th edition, what is the T category?',
+   choices: [
+     'T1',
+     'T2',
+     'T3',
+     'T4a'
+   ],
+   answer: 1,
+   fixed: true,
+   ex: 'AJCC 8th edition assigns oral cavity T category using tumor size together with depth of invasion (DOI), not tumor thickness. A 3.2 cm tumor (>2 to 4 cm) with 9 mm DOI (10 mm or less) meets T2 criteria. T3 is the most tempting wrong answer because substituting the 12 mm thickness (>10 mm)—or applying the 5 mm cutoff meant for tumors 2 cm or smaller—incorrectly upstages this lesion.',
+   why: [
+     'T1 requires both size 2 cm or smaller and DOI 5 mm or less; this tumor exceeds both limits.',
+     'Correct. Under AJCC 8th edition, size over 2 to 4 cm paired with DOI 10 mm or less is T2, using DOI rather than thickness.',
+     'T3 requires either size over 2 to 4 cm with DOI over 10 mm or size over 4 cm with DOI 10 mm or less; using thickness (12 mm) causes this error.',
+     'T4a requires size over 4 cm with DOI over 10 mm or invasion of adjacent structures such as cortical bone, sinus, or skin.'
+   ],
+   cue: 'AJCC 8th uses DOI, not thickness: >2–4 cm with DOI ≤10 mm stays T2.',
+   refs: [
+     'OCA-8',
+     'OCA-7'
+   ],
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'oscc-depth-of-invasion',
+   sec: 'opath-cancer',
+   checked: null
+ },
+ {
+   id: 'b-opath-0198',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 59 years old',
+     cc: '"I want to know my yearly odds of another cancer." (follow-up)',
+     hx: [
+       'Stage I floor-of-mouth squamous cell carcinoma treated 3 years ago',
+       'Quit cigarettes 2 years ago; drinks 3 beers most nights',
+       'Hypertension; amlodipine 5 mg daily',
+       'No known drug allergies'
+     ],
+     findings: [
+       'BP 128/78 mmHg, pulse 72/min',
+       'Oral mucosa clear; no ulcer or mass',
+       'No palpable cervical lymph nodes',
+       'Moderate gingival inflammation'
+     ]
+   },
+   stem: 'Based on National Cancer Institute estimates, what is his yearly risk of developing a second primary tumor of the upper aerodigestive tract?',
+   choices: [
+     '0.1% to 0.5%',
+     '1% to 2%',
+     '3% to 7%',
+     '15% to 20%'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: 'The National Cancer Institute estimates a 3% to 7% annual risk of a second primary tumor in the upper aerodigestive tract after head and neck cancer treatment, so lifelong surveillance and counseling to stop drinking and smoking are important. The 1% to 2% range is the most tempting wrong answer, but it understates the ongoing yearly hazard, which is linked to continued alcohol and tobacco exposure. His regular beer intake warrants cessation counseling even though he quit cigarettes.',
+   why: [
+     'Far too low; this substantially understates the ongoing yearly risk of a second primary tumor after head and neck cancer.',
+     'Understates the estimate; the annual risk after head and neck cancer treatment is higher than 1% to 2%.',
+     'Correct. The National Cancer Institute places the yearly risk of a second primary tumor at 3% to 7%, supporting lifelong surveillance.',
+     'Too high; the estimated annual risk of a second primary tumor stays well below 15%.'
+   ],
+   cue: 'After head and neck cancer, figure 3% to 7% per year for a new primary tumor.',
+   refs: [
+     'OBR-6',
+     'OCA-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'second-primary-tumor',
+   sec: 'opath-cancer',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0199',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 47 years old',
+     cc: '"My lower left jaw feels fuller when I chew." (8 months)',
+     hx: [
+       'Hypertension; lisinopril 10 mg daily',
+       'No prior jaw surgery or radiation',
+       'No known drug allergies',
+       'Never smoked'
+     ],
+     findings: [
+       'BP 126/78 mmHg, pulse 70/min',
+       'Hard, painless buccolingual swelling, left mandibular molar-ramus region',
+       'Normal lip sensation; intact mucosa',
+       'Biopsy: epithelial islands rimmed by palisaded columnar cells, reverse nuclear polarity, loose central tissue'
+     ]
+   },
+   stem: 'In the WHO 2022 summary, mutations in which gene most commonly drive this lesion?',
+   choices: [
+     'BRAF',
+     'PTCH1',
+     'CTNNB1',
+     'GNAS'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'A painless expanding mass in the posterior mandible with epithelial islands showing peripheral palisading, reverse nuclear polarity, and loose central tissue identifies conventional ameloblastoma. Per the WHO 2022 summary, BRAF (specifically p.V600E, activating the MAPK pathway) is its most common mutation. PTCH1 is the most tempting wrong choice because odontogenic keratocyst shares the posterior mandible site and palisaded basal cells, but PTCH1 is a tumor suppressor mutated in that cyst rather than in ameloblastoma.',
+   why: [
+     'Correct. Conventional ameloblastoma most commonly harbors an activating BRAF p.V600E mutation affecting the MAPK pathway.',
+     'PTCH1 mutations drive most odontogenic keratocysts and Gorlin syndrome; keratocysts have a thin parakeratinized cyst lining, not ameloblastoma islands.',
+     'CTNNB1 (beta-catenin) mutations characterize the calcifying odontogenic cyst, defined histologically by ghost cells.',
+     'GNAS mutations cause McCune-Albright syndrome with polyostotic fibrous dysplasia, not odontogenic epithelial tumors.'
+   ],
+   cue: 'Ameloblastoma runs on BRAF; keratocyst loses PTCH1; ghost-cell cyst changes CTNNB1.',
+   refs: [
+     'OTU-1',
+     'OCY-8',
+     'OCY-12',
+     'FOB-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK4',
+   cog: 3,
+   diff: 3,
+   concept: 'ameloblastoma-histology',
+   sec: 'opath-odontogenic',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0200',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 43 years old',
+     cc: '"I want the smaller surgery if it works well." (1 month)',
+     hx: [
+       'Mild asthma; albuterol inhaler as needed',
+       'Tooth 19 extracted 6 years ago',
+       'No known drug allergies',
+       'Former smoker'
+     ],
+     findings: [
+       'BP 124/76 mmHg, pulse 68/min',
+       'Biopsy-confirmed intraosseous ameloblastoma, right posterior mandible',
+       'Firm buccolingual expansion; intact mucosa',
+       'Lower lip sensation normal'
+     ]
+   },
+   stem: 'According to the Front Oncol 2021 meta-analysis, what is the pooled recurrence rate after conservative treatment (enucleation, curettage, or marsupialization) for intraosseous ameloblastoma?',
+   choices: [
+     '5%',
+     '12%',
+     '30%',
+     '60%'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: 'In the Front Oncol 2021 meta-analysis of 20 studies and 942 cases, conservative surgery had a pooled recurrence rate of 30% (95% CI 23% to 39%), compared with 12% (95% CI 9% to 16%) for aggressive treatment, mainly resection. Choosing 12% is the most tempting error because it comes from the same study, but it reflects aggressive resection rather than conservative procedures. That 18-percentage-point gap—2.5 times higher conservatively—helps counsel patients weighing smaller surgery against recurrence.',
+   why: [
+     'Far below the pooled estimate and outside the confidence interval for either conservative or aggressive surgery.',
+     'This is the pooled recurrence rate after aggressive treatment (mainly resection), not conservative surgery, in the same meta-analysis.',
+     'Correct. Pooled recurrence after conservative treatment (enucleation, curettage, or marsupialization) was 30% (95% CI 23% to 39%).',
+     'Too high; this doubles the pooled 30% estimate and sits well above its 39% upper confidence bound.'
+   ],
+   cue: 'Front Oncol 2021: conservative surgery recurs at 30%, aggressive resection at 12%.',
+   refs: [
+     'OTU-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'ameloblastoma-recurrence',
+   sec: 'opath-odontogenic',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0201',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 34 years old',
+     cc: '"My lower left jaw aches and tingles." (6 weeks)',
+     hx: [
+       'Head and neck radiation 9 years ago',
+       'Allergies; cetirizine 10 mg daily',
+       'No known drug allergies',
+       'Never smoked'
+     ],
+     findings: [
+       'BP 124/78 mmHg, pulse 74/min',
+       'Tender, firm left posterior mandibular swelling',
+       'Left lower lip paresthesia',
+       'Ulceration over intact teeth 18 and 19'
+     ]
+   },
+   stem: 'Imaging is ordered for suspected jaw malignancy. Which radiographic finding may be the earliest sign of the leading diagnosis?',
+   choices: [
+     'Multiple punched-out radiolucencies lacking a rim',
+     'Poorly marginated sclerosis at a carious root apex',
+     'Dense opacity fused to a root with a thin halo',
+     'Symmetric widening of the periodontal ligament space'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Age in the fourth decade, prior head and neck radiation, posterior mandibular swelling, pain, paresthesia, and mucosal ulceration point strongly to osteosarcoma of the jaw. Symmetric widening of the periodontal ligament space may be its earliest radiographic sign, preceding obvious destructive or sunburst changes. Punched-out radiolucencies without a rim are the most tempting distractor because they represent another malignancy, multiple myeloma, rather than the early feature of osteosarcoma.',
+   why: [
+     'Multiple punched-out radiolucencies with no sclerotic rim suggest multiple myeloma, not an early sign of osteosarcoma.',
+     'Poorly marginated periapical sclerosis at a carious tooth describes condensing osteitis, a benign reaction to pulpal inflammation.',
+     'A dense radiopaque mass fused to the root with a thin radiolucent halo describes cementoblastoma, a benign odontogenic tumor.',
+     'Correct. Symmetric periodontal ligament space widening can be the earliest radiographic finding in jaw osteosarcoma.'
+   ],
+   cue: 'Early jaw osteosarcoma: look for evenly widened PDL space before sunburst bone.',
+   refs: [
+     'FOB-12',
+     'FOB-14',
+     'FOB-10',
+     'OTU-11'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC23',
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'malignant-jaw-lucency-signs',
+   sec: 'opath-bone',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0202',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 58 years old',
+     cc: '"There is a firm bump on my palate." (10 months)',
+     hx: [
+       'Osteoarthritis; acetaminophen as needed',
+       'Root canal on tooth 3 ten years ago',
+       'No dentures; never smoked',
+       'No known drug allergies'
+     ],
+     findings: [
+       'BP 120/74 mmHg, pulse 68/min',
+       'Left posterior palate, off midline at hard-soft junction: 1.6 cm firm, painless swelling',
+       'Teeth 13 to 15 sound and vital',
+       'Intact mucosa; no sinus tract or nodes'
+     ]
+   },
+   stem: 'Which of the following is the most appropriate next step?',
+   choices: [
+     'Incisional biopsy of the mass',
+     'Excisional biopsy of the mass',
+     'Root canal therapy on tooth 14',
+     'Empiric oral antibiotic for 10 days'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'A persistent, firm, painless swelling off the midline at the hard-soft palate junction with vital adjacent teeth should be managed as a possible minor salivary gland tumor, about half of which are malignant in the palate (NCI). An incisional biopsy is indicated when malignancy is possible because it preserves intact lesion borders for definitive resection. Excisional biopsy is the most tempting wrong choice, but removing the entire lesion up front disrupts margins needed if cancer is found.',
+   why: [
+     'Correct. An incisional biopsy samples a possible malignant minor salivary gland tumor while keeping borders intact for definitive surgery.',
+     'Excisional biopsy should be avoided when malignancy is a concern so that lesion margins remain intact for definitive resection.',
+     'Teeth 13 to 15 are intact and vital, and the previous root canal was on tooth 3 on the opposite side, so endodontic therapy is not indicated.',
+     'No signs of acute infection are present (vital teeth, intact mucosa, no sinus tract, 10 months duration); antibiotics only delay diagnosis.'
+   ],
+   cue: 'Firm off-midline palatal mass: incise first to spare borders for resection.',
+   refs: [
+     'SGL-14',
+     'SGL-7',
+     'BX-5',
+     'LSN-8'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'palatal-salivary-swelling',
+   sec: 'opath-salivary',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0203',
+   lec: 'opath',
+   type: 'mcq',
+   fmt: 'least',
+   stem: 'Four adults each present with a firm, painless, persistent swelling in a different salivary gland. Based on National Cancer Institute (NCI) figures, a tumor arising at which site is LEAST likely to be malignant?',
+   choices: [
+     'Submandibular gland',
+     'Parotid gland',
+     'Sublingual gland',
+     'Palatal minor gland'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: "In National Cancer Institute figures, malignancy risk increases inversely with gland size: roughly 20% to 25% of parotid tumors, 35% to 40% of submandibular tumors, 50% of palatal tumors, and more than 90% of sublingual tumors are malignant. Thus a parotid mass carries the lowest probability of malignancy and also has the most favorable prognosis. Submandibular gland is the most tempting wrong choice because it is the second-largest major gland, yet its malignancy rate is still higher than the parotid's.",
+   why: [
+     'About 35% to 40% of submandibular gland tumors are malignant in NCI figures, higher than the parotid rate.',
+     'Correct. Only about 20% to 25% of parotid tumors are malignant in NCI figures, the lowest share of the four sites.',
+     'More than 90% of sublingual gland tumors are malignant, making it the most likely—not the least likely—to be cancer.',
+     'About 50% of palatal salivary gland tumors are malignant, roughly double the parotid rate.'
+   ],
+   cue: 'Bigger gland, better odds: parotid is least likely to be malignant.',
+   refs: [
+     'SGL-7',
+     'SGL-13'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 1,
+   diff: 1,
+   concept: 'salivary-malignancy-by-site',
+   sec: 'opath-salivary',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0204',
+   lec: 'opath',
+   type: 'mcq',
+   fmt: 'except',
+   pbox: {
+     patient: 'Female, 59 years old',
+     cc: '"My mouth stays parched and I get cavities." (3 years)',
+     hx: [
+       'Sjogren disease (2 years)',
+       'Hypertension; lisinopril 10 mg daily',
+       'No head and neck radiation',
+       'No drug allergies'
+     ],
+     findings: [
+       'BP 122/76 mmHg, pulse 70/min',
+       'Dry mucosa; scant saliva pooling',
+       'Cervical caries on teeth 19 and 30',
+       'Symmetric parotids; normal facial motion'
+     ]
+   },
+   stem: 'Each of the following is recommended by the NIDCR for managing her dry mouth and protecting her teeth EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Brushing with fluoride toothpaste and nightly gel',
+     'Sipping small amounts of water throughout the day',
+     'Selecting sugar-free gum, candy, and soda',
+     'Scheduling dental exams and cleanings once yearly'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Reduced saliva diminishes acid buffering, carbohydrate clearance, and remineralization, markedly raising caries risk in Sjogren disease. The NIDCR advises dental exams and cleanings at least twice a year—not once yearly—along with fluoride toothpaste, asking about fluoride rinse, nightly gel, or varnish, sipping water regularly, and choosing sugar-free products. Once-yearly recall fails because dry mouth accelerates decay and requires closer preventive monitoring; selecting sugar-free candy is tempting to misread as harmful, yet sugar-free choices avoid cariogenic sugars.',
+   why: [
+     'Recommended by the NIDCR; fluoride toothpaste and discussing nightly fluoride gel, rinse, or varnish protect against decay.',
+     'Recommended by the NIDCR; frequent small sips of water throughout the day help relieve oral dryness.',
+     'Recommended by the NIDCR; sugar-free gum, candy, and soda avoid added sugars in a decay-prone dry mouth.',
+     'Correct. The NIDCR advises visiting a dentist at least twice a year, so once-yearly exams fall short.'
+   ],
+   cue: 'Sjogren home care (NIDCR): water, fluoride, sugar-free, and dentist twice a year or more.',
+   refs: [
+     'SGL-4',
+     'CAR-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'sjogren-dry-mouth-care',
+   sec: 'opath-salivary',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0205',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 52 years old',
+     cc: '"How likely am I to get lymphoma?" (newly diagnosed)',
+     hx: [
+       'Sjogren disease; knee osteoarthritis',
+       'Acetaminophen as needed',
+       'No prior radiation; never smoked',
+       'No known drug allergies'
+     ],
+     findings: [
+       'BP 118/72 mmHg, pulse 68/min',
+       'Dry oral mucosa and eyes',
+       'No parotid or submandibular swelling',
+       'No palpable cervical lymph nodes'
+     ]
+   },
+   stem: 'According to a Medicine 2016 review, about what percentage of patients with Sjogren syndrome develop non-Hodgkin lymphoma?',
+   choices: [
+     'About 0.5%',
+     'About 5%',
+     'About 20%',
+     'About 50%'
+   ],
+   answer: 1,
+   fixed: true,
+   ex: 'A Medicine 2016 review reports that B-cell non-Hodgkin lymphoma—predominantly MALT lymphoma of the salivary glands—develops in roughly 5% of patients with Sjogren syndrome, representing a 7- to 19-fold increase over the general population and the highest lymphoma risk among systemic autoimmune diseases. About 20% is the most tempting wrong choice because it overstates the population lymphoma risk fourfold.',
+   why: [
+     'Too low; this understates the cited lymphoma incidence by roughly a factor of ten.',
+     'Correct. Roughly 5% of patients with Sjogren syndrome develop B-cell non-Hodgkin lymphoma per the Medicine 2016 review.',
+     'Too high; this overstates the overall Sjogren lymphoma incidence roughly fourfold.',
+     'Too high; this overstates the overall Sjogren lymphoma incidence roughly tenfold.'
+   ],
+   cue: 'Sjogren lymphoma: roughly 5% overall, which is 7 to 19 times population risk.',
+   refs: [
+     'SGL-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'sjogren-lymphoma',
+   sec: 'opath-salivary',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0206',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 19 years old',
+     cc: '"My lower right tooth throbs and swells." (4 months)',
+     hx: [
+       'No medical conditions',
+       'Ibuprofen as needed',
+       'No dental trauma or root canals',
+       'No drug allergies'
+     ],
+     findings: [
+       'BP 116/72 mmHg, pulse 66/min',
+       'Mild buccal expansion at tooth 30',
+       'Tooth 30 erupted, intact, caries-free',
+       'Radiograph: dense opacity with thin lucent halo fused to tooth 30 root, obscuring root outline'
+     ]
+   },
+   stem: 'Which of the following is the most appropriate definitive treatment?',
+   choices: [
+     'Periodic radiographic follow-up alone',
+     'Root canal treatment on tooth 30',
+     'Biopsy with a course of antibiotics',
+     'Excision with extraction of tooth 30'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'A young adult with a painful, expanding, dense radiopacity bordered by a thin radiolucent halo and fused directly to the root of a mandibular first molar has a cementoblastoma. Because this benign odontogenic tumor fuses to the tooth root, definitive care is surgical excision together with extraction of tooth 30. Periodic follow-up alone is the most tempting wrong option because it is right for asymptomatic cemento-osseous dysplasia, which stays separate from the root and does not behave like this tumor.',
+   why: [
+     'Observation suits asymptomatic cemento-osseous dysplasia, not a painful, expanding cementoblastoma fused to the root.',
+     'Endodontic therapy addresses an inflamed or necrotic pulp causing condensing osteitis, which lacks root fusion and occurs at carious or previously treated teeth.',
+     'Antibiotics and biopsy alone do not remove this benign neoplasm; the caution against unnecessary biopsy applies to asymptomatic florid cemento-osseous dysplasia.',
+     'Correct. Cementoblastoma directly fuses to the root, so surgical excision with extraction of the involved tooth is warranted.'
+   ],
+   cue: 'Cementoblastoma fuses to the root, so the tumor and tooth leave together.',
+   refs: [
+     'OTU-11',
+     'FOB-2',
+     'FOB-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'cementoblastoma-vs-look-alikes',
+   sec: 'opath-odontogenic',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0207',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 52 years old',
+     cc: '"My mouth burns with white patches." (2 weeks)',
+     hx: [
+       'Asthma; fluticasone inhaler twice daily',
+       'Cetirizine 10 mg daily',
+       'No anticoagulants or dentures',
+       'No drug allergies'
+     ],
+     findings: [
+       'BP 122/74 mmHg',
+       'Wipeable white palatal plaques leave erythema',
+       'Fair hygiene; no cervical nodes'
+     ]
+   },
+   stem: 'She prefers an oral tablet and takes no interacting drugs. What is the recommended fluconazole regimen?',
+   choices: [
+     '200 mg day 1, then 100 mg daily, at least 14 days',
+     '200 mg day 1, then 100 mg daily, at least 7 days',
+     '100 mg day 1, then 50 mg daily, at least 14 days',
+     '200 mg day 1, then 200 mg daily, at least 14 days'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Wipeable white palatal plaques leaving a red base in an inhaled-corticosteroid user represent pseudomembranous candidiasis. Without warfarin or other interacting drugs, oral fluconazole may be used at 200 mg on day 1, then 100 mg once daily for at least 2 weeks (14 days; 1,500 mg total over 14 days) to lower relapse risk. The 7-day option is the most tempting wrong answer because the doses match, but stopping before 2 weeks increases the risk of relapse.',
+   why: [
+     'Correct. Fluconazole for oropharyngeal candidiasis is 200 mg on day 1 followed by 100 mg daily for at least 2 weeks (14 days).',
+     'The day-1 and daily doses are right, but stopping at 7 days falls short of the 2-week minimum advised to cut relapse risk.',
+     'Both the day-1 loading dose and the daily maintenance dose are half of the recommended regimen.',
+     'The day-1 loading dose is correct, but continuing 200 mg daily doubles the recommended 100 mg maintenance dose.'
+   ],
+   cue: 'Fluconazole for thrush: 200 load, 100 daily, at least 14 days (1,500 mg total).',
+   refs: [
+     'AF-2',
+     'WRL-7',
+     'CDN-23'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC23',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'candidiasis-drug-choice',
+   sec: 'opath-white-red',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0208',
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-28',
+   checked: null,
+   pbox: {
+     patient: 'Female, 58 years old',
+     cc: `"This corner spot won't go away." (3 months)`,
+     hx: [
+       'Hypertension; takes lisinopril',
+       'Smokes half a pack daily',
+       'No sharp teeth, dentures, or drug allergies'
+     ],
+     findings: [
+       'Left commissure: adherent red-and-white plaque, non-scrapable',
+       'PAS smear positive for Candida hyphae',
+       '3 weeks post-antifungal: uniform white plaque remains',
+       'No cervical lymphadenopathy'
+     ]
+   },
+   stem: 'According to Lu 2021 and NIDCR guidance, what is the most appropriate next step?',
+   choices: [
+     'Discharge because the smear confirms candidiasis',
+     'Biopsy the plaque to confirm the diagnosis',
+     'Reassure because reduced redness shows full cure',
+     'Observe as harmless healed frictional keratosis'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Chronic hyperplastic candidiasis is confirmed only when Candida hyphae are found in tissue and the plaque disappears completely after antifungal therapy. Here, treatment turned a speckled red-and-white plaque into a persistent uniform white plaque, which is how a Candida-colonized erythroleukoplakia can behave. The most tempting wrong answer is discharging based on the positive smear, because Candida is a normal commensal and its presence alone does not rule out underlying dysplasia. Biopsy is required because Lu 2021 reports a 9–40% malignant transformation rate for Candida-infected speckled leukoplakia.',
+   why: [
+     'Relying on the smear ignores that Candida is a common commensal; hyphae alone cannot prove pure fungal infection when a plaque fails to vanish after therapy.',
+     'Correct. Because the lesion did not clear completely after antifungal therapy, it must be treated as a persistent leukoplakia and biopsied to exclude dysplasia or carcinoma.',
+     'Assuming fading redness means cure overlooks that antifungals can convert an erythroleukoplakia into a homogeneous white plaque while leaving abnormal epithelium behind.',
+     'Calling this frictional keratosis misses that no source of mechanical rubbing was found, and persistent unexplained white plaques require diagnosis rather than dismissal.'
+   ],
+   cue: "White plaque still there after antifungals? Don't trust the smear—biopsy it.",
+   refs: [
+     'WRL-9',
+     'WRL-8',
+     'OPM-12',
+     'OPM-3',
+     'WRL-1',
+     'OBR-2'
+   ],
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'hyperplastic-candidiasis',
+   sec: 'opath-white-red'
+ },
+ {
+   id: 'b-opath-0209',
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-28',
+   checked: null,
+   pbox: {
+     patient: 'Male, 3 years old',
+     cc: `"He has fever and won't drink." (3 days)`,
+     hx: [
+       'Healthy; vaccines up to date',
+       'No drug allergies'
+     ],
+     findings: [
+       'Temperature 38.8 °C; tender submandibular nodes',
+       'Small ulcers on soft palate and tonsillar pillars',
+       'Gingiva pale pink, no swelling or bleeding',
+       'Hands, feet, and trunk clear'
+     ]
+   },
+   stem: 'A clinician excludes primary herpetic gingivostomatitis (PHGS). Based on the Huang 2020 inpatient series, which evaluation is most accurate?',
+   choices: [
+     'Supported; PHGS ulcers occur mainly in the anterior mouth',
+     'Supported; PHGS consistently produces swollen, bleeding gums',
+     'Unsupported; PHGS can lack anterior ulcers or gingivitis',
+     'Unsupported; herpangina produces blisters on palms and soles'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: 'Although generalized gingivitis and anterior ulcers are key diagnostic clues when present, their absence does not rule out PHGS. In the Huang 2020 series of 185 hospitalized children with PHGS, ulcers appeared at similar rates anteriorly (65.4%) and posteriorly (63.2%), and gum swelling or bleeding occurred in 67.6%—so roughly one-third lacked gingival signs. Claiming PHGS always causes swollen, bleeding gums is the most tempting error because acute marginal gingivitis is the classic bedside clue. In that same cohort, half of unrecognized PHGS cases were first mislabeled as herpangina or hand-foot-and-mouth disease.',
+   why: [
+     'This relies on an overstated rule; Huang 2020 found anterior (65.4%) and posterior (63.2%) ulcers occurred at nearly equal frequency in hospitalized PHGS.',
+     'This treats a classic clue as universal; gingival swelling or bleeding appeared in 67.6% of Huang 2020 inpatients, meaning nearly one-third did not show it.',
+     'Correct. Because absent anterior ulcers and absent gingival swelling both occurred in the Huang 2020 inpatient series, neither feature reliably excludes PHGS.',
+     'This confuses herpangina with hand-foot-and-mouth disease, the enterovirus illness that adds blisters on the extremities.'
+   ],
+   cue: 'Gingivitis flags PHGS, yet missing it never rules it out.',
+   refs: [
+     'ULV-8',
+     'ULV-10'
+   ],
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'primary-herpetic-gingivostomatitis',
+   sec: 'opath-ulcer'
+ },
+ {
+   id: 'b-opath-0210',
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-28',
+   checked: null,
+   pbox: {
+     patient: 'Female, 29 years old',
+     cc: '"Can I stop my daily antiviral now?"',
+     hx: [
+       'Recurrent target skin lesions and bloodstained lip crusts after cold sores',
+       'No flares during 12 months of continuous oral antiviral',
+       'Takes oral contraceptive; no drug allergies'
+     ],
+     findings: [
+       'Lips, oral mucosa, and extremities clear',
+       'No cervical lymphadenopathy'
+     ]
+   },
+   stem: 'Which counseling statement about discontinuing continuous antiviral therapy is most accurate?',
+   choices: [
+     'Stopping often triggers toxic epidermal necrolysis',
+     'A clear year establishes lasting immunity to flares',
+     'Daily antibiotics block the viral trigger afterward',
+     'Episodes often return after stopping the drug'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Continuous oral antiviral prophylaxis is first-line for preventing recurrent erythema multiforme (EM), particularly when herpes simplex virus (HSV) triggers attacks. However, suppression controls recurrences only while taken, so episodes frequently return after stopping the drug. A clear year establishing lasting immunity is the most tempting wrong answer, because a long symptom-free stretch feels like a permanent cure. Patients should decide on stopping with the understanding that flares commonly resume.',
+   why: [
+     'EM is generally considered distinct from drug-triggered SJS and toxic epidermal necrolysis, and stopping an antiviral is not reported to convert EM into TEN.',
+     'This mistakes prolonged suppression for permanent resolution; recurrent EM frequently flares again once continuous antiviral therapy ends.',
+     'This matches an antibacterial agent against a viral trigger; cold sores are caused by HSV, so antibiotics do not suppress them.',
+     'Correct. Continuous oral antivirals lower recurrence frequency while used, but attacks commonly come back after discontinuation.'
+   ],
+   cue: 'Antivirals press pause on recurrent EM—they rarely hit delete.',
+   refs: [
+     'ULV-17',
+     'ULV-18',
+     'ULV-9'
+   ],
+   cc: 'CC23',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'em-antiviral-prophylaxis',
+   sec: 'opath-ulcer'
+ },
+ {
+   id: 'b-opath-0211',
+   lec: 'opath',
+   type: 'mcq',
+   fmt: 'except',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-28',
+   checked: null,
+   stem: 'A clinician sorts exophytic oral growths by surface texture as a guide to their tissue of origin. Each of the following typically exhibits a smooth, non-projecting surface EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Reactive fibrous hyperplasia',
+     'Oral lipoma',
+     'Minor salivary gland neoplasm',
+     'Squamous papilloma'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'In the exophytic-lesion decision tree, a smooth surface points toward mesenchymal or non-squamous origins, including reactive hyperplasias, lipomas, and salivary gland lesions. A rough, projecting surface points toward squamous surface epithelium, which matches squamous papilloma with its finger-like or cauliflower-like projections. Minor salivary gland neoplasm is the most tempting wrong answer because clinicians often associate epithelial gland tumors with irregular growth, yet they classically present as smooth, dome-shaped or nodular swellings under intact mucosa.',
+   why: [
+     'As a common reactive hyperplasia of non-squamous connective tissue, fibrous hyperplasia typically presents with a smooth overlying surface unless secondarily ulcerated.',
+     'Oral lipoma is a benign mesenchymal tumor of mature adipocytes beneath the mucosa, giving a soft, smooth-surfaced mass.',
+     'Salivary gland tumors originate from non-squamous glandular tissue and characteristically appear as smooth, dome-shaped or nodular swellings.',
+     'Correct. Squamous papilloma arises from squamous epithelium and produces a rough surface with finger-like or cauliflower-like projections.'
+   ],
+   cue: 'Smooth covers what lies beneath; rough projections mean squamous epithelium.',
+   refs: [
+     'LSN-2',
+     'LSN-3',
+     'LSN-8',
+     'STM-2',
+     'STM-6',
+     'STM-9'
+   ],
+   cc: 'CC3',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'lesion-base-and-surface',
+   sec: 'opath-describe'
+ },
+ {
+   id: 'b-opath-0212',
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-28',
+   checked: null,
+   pbox: {
+     patient: 'Male, 64 years old',
+     cc: '"I noticed soft white stuff on my gums." (1 week)',
+     hx: [
+       'Osteoarthritis limiting manual dexterity',
+       'Hypertension; takes amlodipine 5 mg daily',
+       'No recent antibiotics or steroid inhalers',
+       'Never smoked; no drug allergies'
+     ],
+     findings: [
+       'Calculus and food accumulation on mandibular incisors',
+       'Creamy white patches along labial vestibule and gingiva',
+       'Dry gauze wipes patches off completely',
+       'Underlying mucosa pink, intact, painless, and non-bleeding'
+     ]
+   },
+   stem: 'Which finding best accounts for these wipeable white patches?',
+   choices: [
+     'Oral lichen planus',
+     'Materia alba',
+     'Pseudomembranous candidiasis',
+     'Ulcer fibrin pseudomembrane'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'A positive wipe test narrows the diagnosis to a superficial non-keratotic layer, and inspecting what remains underneath tells those layers apart. Healthy pink, intact, painless mucosa underneath points to materia alba from poor hygiene, consistent with limited dexterity and no fungal risk factors. Pseudomembranous candidiasis is the most tempting wrong answer because both look creamy white and wipe off, yet removing thrush exposes a red, sometimes bleeding surface. Even when wiping removes white material, clinicians still check carefully so a separate underlying lesion is not missed.',
+   why: [
+     'Lichen planus is a keratotic, immunologic white lesion that does not wipe off with dry gauze.',
+     'Correct. Materia alba wipes away easily and leaves normal, painless, non-bleeding mucosa underneath.',
+     'Thrush also wipes away, but it leaves behind an erythematous surface that may bleed; no predisposing factors are present either.',
+     'Wiping the fibrin pseudomembrane off an ulcer uncovers a raw, painful, bleeding base rather than intact pink mucosa.'
+   ],
+   cue: 'Wipes off cleanly to pink = debris; red = thrush; raw and painful = ulcer.',
+   refs: [
+     'LSN-6',
+     'LSN-5',
+     'WRL-7',
+     'WRL-11'
+   ],
+   cc: 'CC3',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'wipe-test',
+   sec: 'opath-describe'
+ },
+ {
+   id: 'b-opath-0213',
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-28',
+   checked: null,
+   pbox: {
+     patient: 'Female, 34 years old',
+     cc: '"Are these cloudy patches inside my cheeks cancer?" (6 months)',
+     hx: [
+       'Smokes one pack daily',
+       'Asthma; uses albuterol as needed',
+       'No family mucosal history or drug allergies'
+     ],
+     findings: [
+       'Bilateral buccal mucosa: diffuse, smooth, milky gray-white veil',
+       'Does not wipe off with dry gauze',
+       'Disappears temporarily when gently stretched; returns on release',
+       'No firm areas or enlarged neck nodes'
+     ]
+   },
+   stem: 'Which counseling statement is most appropriate?',
+   choices: [
+     'Harmless; no treatment, and quitting makes it less obvious',
+     'Harmless; no treatment, and quitting leaves it unchanged',
+     'Premalignant; biopsy is needed given tobacco use',
+     'Fungal; give antifungals before advising smoking cessation'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'A bilateral milky gray-white buccal veil that cannot be wiped off yet fades temporarily on stretching is leukoedema, a harmless normal variation with no malignant potential. It appears more distinct in smokers and becomes less obvious after smoking cessation, so reassuring counseling plus tobacco cessation fits best. Calling it harmless yet unchanged after quitting is the most tempting wrong answer, because students recognize leukoedema as benign and forget smoking accentuates it. Tobacco history alone does not turn leukoedema into leukoplakia, which is diagnosed only after excluding known benign conditions.',
+   why: [
+     'Correct. Leukoedema is benign, needs no treatment, and becomes less prominent once a patient stops smoking.',
+     'This gets the benign nature and lack of treatment right, but misses that leukoedema looks more distinct in smokers and fades in prominence after quitting.',
+     'This confuses leukoedema with leukoplakia; smoking raises risk for leukoplakia, but leukoedema must be excluded first and carries no cancer risk.',
+     'This mistakes a non-scrapable normal variation for pseudomembranous candidiasis, which wipes off with gauze.'
+   ],
+   cue: 'Leukoedema fades on stretch—and fades in prominence if you quit smoking.',
+   refs: [
+     'DVC-2',
+     'OPM-3',
+     'WRL-7'
+   ],
+   cc: 'CC5',
+   fk: 'FK4',
+   cog: 2,
+   diff: 2,
+   concept: 'leukoedema-stretch',
+   sec: 'opath-developmental'
+ },
+ {
+   id: 'b-opath-0214',
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-28',
+   checked: null,
+   pbox: {
+     patient: 'Male, 8 years old',
+     cc: '"These spots move around his tongue and lip." (mother; 2 months)',
+     hx: [
+       'Healthy; no medications',
+       'Mild stinging with orange juice',
+       'No drug allergies'
+     ],
+     findings: [
+       'Dorsal tongue: depapillated red patches; similar patches on labial mucosa',
+       'Borders slightly raised and yellowish',
+       'Patterns shift daily; nothing wipes off',
+       'No cervical lymphadenopathy'
+     ]
+   },
+   stem: "A prior biopsy sampled one raised yellowish border before migration was recognized. Which condition's histopathology does that border most resemble?",
+   choices: [
+     'Lichen planus',
+     'Psoriasis',
+     'Pemphigus vulgaris',
+     'Mucous membrane pemphigoid'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Daily-shifting red patches with slightly raised yellowish keratotic borders—affecting the tongue and sometimes ectopic sites such as the labial mucosa, including in children—describe geographic tongue. Microscopically, those hyperkeratotic borders resemble psoriasis. Lichen planus is the most tempting wrong answer because it is a common benign mucosal condition biopsied for white-and-red change, yet its histology shows sawtooth rete ridges, basal-cell degeneration, and a band-like lymphocytic infiltrate.',
+   why: [
+     'Oral lichen planus is recognized microscopically by basal-cell liquefaction, Civatte bodies, and a band-like superficial T-lymphocyte infiltrate, not psoriasiform features.',
+     'Correct. The thickened yellowish borders of geographic tongue share histologic features resembling psoriasis.',
+     'Pemphigus vulgaris shows intraepithelial suprabasilar acantholysis with rounded keratinocytes caused by desmoglein autoantibodies.',
+     'Mucous membrane pemphigoid shows subepithelial blistering from antibodies against hemidesmosome proteins such as BP180 and BP230.'
+   ],
+   cue: 'Geographic tongue borders migrate on the mucosa and mirror psoriasis on the slide.',
+   refs: [
+     'DVC-5',
+     'WRL-12',
+     'ULV-12',
+     'ULV-14'
+   ],
+   cc: 'CC5',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'geographic-tongue',
+   sec: 'opath-developmental'
+ },
+ {
+   id: 'b-opath-0215',
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-28',
+   checked: null,
+   pbox: {
+     patient: 'Male, 31 years old',
+     cc: '"I feel fullness when swallowing." (4 months)',
+     hx: [
+       'Healthy; no medications',
+       'Never smoked; no drug allergies'
+     ],
+     findings: [
+       'Posterior midline tongue base near foramen cecum: 1.8 cm smooth solid mass',
+       'Intact overlying mucosa; no neck swelling',
+       'Radionuclide imaging confirms lingual thyroid; neck bed not yet assessed'
+     ]
+   },
+   stem: 'Approximately what proportion of patients with lingual thyroid lack orthotopic thyroid tissue in the normal neck bed?',
+   choices: [
+     '20–30%',
+     '45–55%',
+     '70–80%',
+     '90–95%'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: 'About 70–80% of patients with a lingual thyroid have no orthotopic thyroid tissue in the neck, which is why the expected thyroid bed must be assessed before surgical excision; patients with little or no neck tissue require supplemental thyroid hormone afterward. The most tempting wrong answer is 20–30%, which flips the figure to the minority who still retain normal thyroid tissue. Do not confuse this with the roughly 90% of ectopic thyroid cases that occur at the base of the tongue.',
+   why: [
+     'This is the inverse complement (100% minus 70–80%): only about 20–30% still have orthotopic thyroid tissue in the expected neck bed.',
+     'This underestimates how often normal thyroid tissue fails to descend; absence occurs in the clear majority of lingual thyroid cases.',
+     'Correct. Roughly 70–80% of patients with lingual thyroid lack orthotopic thyroid tissue, making preoperative neck evaluation essential.',
+     'This confuses the proportion lacking normal neck tissue with the approximately 90% of reported ectopic thyroid cases located at the tongue base.'
+   ],
+   cue: '90% ectopic at tongue base; 70–80% have NO thyroid in the neck.',
+   refs: [
+     'DVC-11'
+   ],
+   cc: 'CC5',
+   fk: 'FK4',
+   cog: 1,
+   diff: 2,
+   concept: 'lingual-thyroid',
+   sec: 'opath-developmental'
+ },
+ {
+   id: 'b-opath-0216',
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-28',
+   checked: null,
+   pbox: {
+     patient: 'Male, 69 years old',
+     cc: '"I noticed purple bumps under my tongue." (2 months)',
+     hx: [
+       'Well-controlled hypertension; takes losartan',
+       'No bleeding disorders or trauma',
+       'Never smoked; no drug allergies'
+     ],
+     findings: [
+       'Ventral tongue: multiple painless bluish-purple tortuous elevations',
+       'Overlying mucosa smooth and intact',
+       'No firm nodules or cervical lymphadenopathy'
+     ]
+   },
+   stem: 'Which chairside maneuver and expected finding best distinguish these elevations from a hematoma or melanin pigmentation?',
+   choices: [
+     'Gauze wipe test; the purple color lifts away easily',
+     'Gentle mucosal stretch; the elevations flatten and vanish',
+     'Glass-slide pressure; the lesions retain their purple color',
+     'Glass-slide pressure; the lesions blanch temporarily'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Multiple painless bluish-purple tortuous elevations on the ventral tongue of an older adult fit lingual varices, an age-related vascular variant estimated in two-thirds of people over 60 and unrelated to systemic disease. Diascopy—pressing a glass slide onto the tissue—pushes blood out of dilated vessels, so varices blanch temporarily while extravasated blood (hematoma) and melanin do not. Choosing glass-slide pressure with retained color is the most tempting error, confusing intravascular lesions with extravasated blood or pigment.',
+   why: [
+     'Wiping with gauze separates removable surface pseudomembranes or debris from fixed tissue; varices lie beneath intact mucosa and will not rub off.',
+     'Gentle stretching is used to identify leukoedema, a gray-white buccal veil that fades on traction, not bluish-purple dilated veins.',
+     'Non-blanching under diascopy characterizes extravasated blood (such as a hematoma or petechiae) or melanin, not blood inside dilated vessels.',
+     'Correct. Diascopy compresses intravascular blood inside lingual varices, causing temporary blanching that differentiates them from hematomas and melanin.'
+   ],
+   cue: 'Press a slide on purple bumps: blood in vessels blanches, bruises and melanin stay.',
+   refs: [
+     'DVC-18',
+     'PGL-12',
+     'DVC-2',
+     'LSN-5'
+   ],
+   cc: 'CC5',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'normal-variants',
+   sec: 'opath-developmental'
+ },
+ {
+   id: 'b-opath-0217',
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-28',
+   checked: null,
+   pbox: {
+     patient: 'Female, 53 years old',
+     cc: '"White ridges showed up on both sides of my tongue." (3 months)',
+     hx: [
+       'Reports feeling healthy; takes only atorvastatin',
+       'No known HIV, transplant, or immunosuppressant use',
+       'Never smoked; no drug allergies'
+     ],
+     findings: [
+       'Bilateral lateral tongue: painless, corrugated, non-scrapable white plaques',
+       'Biopsy confirms Epstein-Barr virus without dysplasia',
+       'No ulcers or cervical lymphadenopathy'
+     ]
+   },
+   stem: 'Which is the most appropriate next step in management?',
+   choices: [
+     'Work up for an occult underlying condition',
+     'Excise both plaques to prevent malignant change',
+     'Give prolonged antifungals until plaques clear',
+     'Screen the oropharynx for HPV-16-linked cancer'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Bilateral, non-scrapable, corrugated white plaques on the lateral tongue with Epstein-Barr virus (EBV) on biopsy confirm oral hairy leukoplakia (OHL). OHL typically affects immunosuppressed hosts—and signals progression toward AIDS in HIV infection—so finding it in an apparently healthy person warrants a thorough medical workup for occult systemic disease or contributing factors. Excising the plaques to prevent malignancy is the most tempting wrong answer because of the word leukoplakia, yet OHL has no established malignant potential and generally needs no local treatment.',
+   why: [
+     'Correct. When EBV-confirmed OHL appears in an apparently healthy patient, investigating for insidious systemic disease or unrecognized immunodeficiency is essential.',
+     'This reacts to the word leukoplakia; OHL carries no established malignant potential and normally requires no excision or direct lesion therapy.',
+     'Prolonged antifungals evaluate suspected chronic hyperplastic candidiasis, whereas EBV-confirmed OHL is viral and will not clear with antifungal drugs.',
+     'This confuses EBV-driven lateral oral-tongue OHL with oncogenic HPV-16, which causes oropharyngeal cancer of the tongue base and tonsils.'
+   ],
+   cue: "Hairy leukoplakia in a 'healthy' adult: leave the tongue, look for the hidden cause.",
+   refs: [
+     'WRL-6',
+     'WRL-9',
+     'OCA-11'
+   ],
+   cc: 'CC23',
+   fk: 'FK7',
+   cog: 3,
+   diff: 3,
+   concept: 'hairy-leukoplakia-virus',
+   sec: 'opath-white-red'
+ },
+ {
+   lec: 'opath',
+   type: 'mcq',
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   added: '2026-12-28',
+   checked: null,
+   id: 'b-opath-0218',
+   pbox: {
+     patient: 'Male, 62 years old',
+     cc: '"My roof of mouth looks pale and bumpy." (unknown duration)',
+     hx: [
+       'Smokes a tobacco pipe daily for 25 years (conventional, never reverse)',
+       'Hypertension; amlodipine 5 mg daily',
+       'No pain, bleeding, or drug allergies'
+     ],
+     findings: [
+       'BP 132/80 mm Hg; pulse 70/min',
+       'Hard palate: diffuse gray-white thickened mucosa with multiple papules',
+       'Each papule shows a small punctate red center',
+       'Remainder of oral mucosa intact; no ulcers or neck nodes'
+     ]
+   },
+   stem: 'Which statement best describes the malignant risk and management of this palatal finding?',
+   choices: [
+     'High malignant risk; perform incisional biopsy today',
+     'Premalignant fungal plaque; prescribe oral antifungals',
+     'Low risk; quit pipe smoking and examine whole mouth',
+     'Same cancer risk as reverse smoking; excise completely'
+   ],
+   answer: 2,
+   ex: "Conventional pipe smoking produces nicotine stomatitis (smoker's palate): a heat- and chemical-driven hyperkeratosis with inflamed minor salivary gland duct openings appearing as red-centered papules. It is reversible once smoking stops and is generally not linked to dysplasia or malignancy—unlike reverse smoking, which concentrates heat and chemicals and raises cancer risk. Still, it signals heavy tobacco exposure, so the rest of the mouth requires a thorough examination. The most tempting wrong choice equates conventional pipe smoking with reverse smoking, ignoring that only reverse smoking carries the elevated malignant risk.",
+   why: [
+     'Conventional nicotine stomatitis is generally not associated with dysplasia or malignancy and is reversible after removing the irritant.',
+     'This pattern reflects heat- and chemical-induced keratinization around minor salivary ducts, not a fungal infection.',
+     "Correct. Conventional smoker's palate has low malignant risk and resolves with cessation, yet signals heavy tobacco exposure requiring full oral inspection.",
+     'Reverse smoking concentrates heat and chemicals and increases malignant risk, whereas conventional pipe smoking does not carry that same risk.'
+   ],
+   cue: 'Gray-white palate + red dots (conventional pipe) = benign reversible nicotine stomatitis; still check the whole mouth (reverse smoking raises cancer risk).',
+   refs: [
+     'WRL-4'
+   ],
+   cc: 'CC23',
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'lowest-cancer-risk-white-lesion',
+   sec: 'opath-white-red'
+ },
+ {
+   id: 'b-opath-0219',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 3 years old',
+     cc: '"He gets fevers and mouth sores almost every month." (8 months)',
+     hx: [
+       'Fevers last 4 days, recurring every 3.5 weeks on schedule',
+       'Completely healthy and playful between episodes',
+       'No genital sores, eye redness, or chronic diarrhea'
+     ],
+     findings: [
+       'Three 4 mm gray-yellow ulcers with red halos on lower lip mucosa',
+       'Tender cervical lymphadenopathy and erythematous pharynx',
+       'No skin rash or upper respiratory congestion'
+     ]
+   },
+   stem: 'Which condition must be excluded before diagnosing PFAPA syndrome?',
+   choices: [
+     'Cyclic neutropenia',
+     'Behcet syndrome',
+     'Crohn disease',
+     'Celiac disease'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Abrupt 4-day fevers starting before age 5 with clockwork periodicity, small aphthous ulcers, pharyngitis, and cervical adenitis without respiratory infection fit PFAPA syndrome. Clinical diagnostic criteria for PFAPA require excluding cyclic neutropenia first, because that hematologic disorder also produces recurrent aphthous-like ulcers on a regular cycle. Behcet syndrome is the most tempting wrong choice among systemic mimics, yet it classically brings genital ulcers, uveitis, and skin or joint signs that are absent here.',
+   why: [
+     'Correct. PFAPA diagnostic criteria specifically require ruling out cyclic neutropenia and upper respiratory tract infections.',
+     'Behcet syndrome is a systemic vasculitis presenting with recurrent genital ulcers, eye inflammation, skin lesions, and arthritis.',
+     'Crohn disease is an inflammatory bowel disease associated with aphthous-like ulcers, typically accompanied by gastrointestinal complaints.',
+     'Celiac disease is gluten-sensitive enteropathy that can accompany oral ulcers, not a clockwork childhood fever-and-pharyngitis syndrome.'
+   ],
+   cue: 'Clockwork kid fever plus mouth sores (PFAPA): rule out cyclic neutropenia first.',
+   refs: [
+     'ULV-7',
+     'ULV-6',
+     'ULV-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'systemic-aphthous-like-ulcers',
+   sec: 'opath-ulcer',
+   added: '2026-12-28',
+   checked: null
+ },
+ {
+   id: 'b-opath-0220',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 38 years old',
+     cc: '"Brown spots came up inside my mouth, and I feel exhausted." (5 months)',
+     hx: [
+       'Weakness, low mood, and easy bruising over several months',
+       'Uses only occasional acetaminophen; never used tobacco',
+       'Skin has darkened gradually; no childhood freckling'
+     ],
+     findings: [
+       'BP 90/58 mm Hg, pulse 86 bpm',
+       'Diffuse brown macules on buccal mucosa, gingiva, tongue, and hard palate',
+       'No lip or perioral macules; no amalgam restorations'
+     ]
+   },
+   stem: 'Which mechanism best explains the diffuse oral pigmentation?',
+   choices: [
+     'Submucosal deposition of drug precipitates after prolonged exposure',
+     'Tobacco-induced melanin release along the anterior facial gingiva',
+     'Germline STK11 mutation producing early perioral melanin deposits',
+     'Elevated pituitary ACTH and alpha-MSH after lost cortisol feedback'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'New diffuse oral brown macules paired with skin darkening, hypotension, fatigue, weakness, low mood, and easy bruising point to Addison disease (primary adrenal insufficiency). Without cortisol negative feedback, the pituitary oversecretes ACTH and alpha-MSH from the same precursor, directly driving melanocytes to produce excess melanin. Drug-precipitate deposition is the most tempting wrong option because several medications darken the palate or mucosa, yet only occasional acetaminophen is reported here.',
+   why: [
+     'Drugs such as tetracyclines and minocycline deposit precipitates in the submucosa, but this history includes no implicated medication.',
+     "Smoker's melanosis affects chronic tobacco users, mainly on the anterior facial gingiva, and fades after stopping; no tobacco is used.",
+     'Peutz-Jeghers syndrome (STK11 mutation) causes early labial and perioral freckle-like macules with intestinal polyps, not adult hypotension.',
+     'Correct. Lost cortisol feedback increases pituitary ACTH and alpha-MSH, stimulating melanocytes across both skin and oral mucosa.'
+   ],
+   cue: 'Addison brown spots: no cortisol brake means excess ACTH and alpha-MSH.',
+   refs: [
+     'PGL-6',
+     'PGL-5',
+     'PGL-4',
+     'PGL-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC10',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'addison-pigmentation',
+   sec: 'opath-pigmented',
+   added: '2026-12-28',
+   checked: null
+ },
+ {
+   id: 'b-opath-0221',
+   lec: 'opath',
+   type: 'mcq',
+   fmt: 'least',
+   stem: 'Based on site and distribution, which pigmented oral finding is LEAST likely to be primary mucosal melanoma?',
+   choices: [
+     'Diffuse contiguous brown patch across the hard palate',
+     'Non-contiguous brown bands sparing marginal gingiva',
+     'Unexplained solitary brown macule on maxillary gingiva',
+     'Persistent amelanotic mass on the maxillary gingiva'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Non-contiguous brown bands on the attached gingiva that spare the marginal border are classic for physiologic pigmentation, and non-contiguous diffuse pigment warrants less concern for melanoma than contiguous diffuse pigment. The amelanotic mass on the maxillary gingiva is the most tempting wrong answer because learners expect melanoma to be dark, yet amelanotic oral melanoma predominantly involves the maxillary gingiva and palate. Any persistent, unexplained solitary pigmented lesion still warrants biopsy regardless of site.',
+   why: [
+     'The hard palate is a top site for oral melanoma, and diffuse contiguous pigment is more concerning than non-contiguous spread.',
+     'Correct. Attached-gingiva pigment sparing the marginal border typifies physiologic pigmentation, and non-contiguous spread is less worrisome.',
+     'Maxillary gingiva is a primary site for mucosal melanoma, and persistent unexplained solitary pigment requires biopsy.',
+     'Amelanotic oral melanoma lacks dark color yet favors the maxillary gingiva and palate, so it remains high concern.'
+   ],
+   cue: 'Contiguous palate or upper gum raises alarm; non-contiguous bands sparing margins are usually physiologic.',
+   refs: [
+     'PGL-9',
+     'PGL-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'oral-melanoma-sites',
+   sec: 'opath-pigmented',
+   added: '2026-12-28',
+   checked: null
+ },
+ {
+   id: 'b-opath-0222',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 61 years old',
+     cc: '"I spotted a dark bluish-black mark on my upper gum." (2 months)',
+     hx: [
+       'Mild osteoarthritis; takes ibuprofen as needed',
+       'No recent biting injury or dental work in that region',
+       'Never smoked; no known drug allergies'
+     ],
+     findings: [
+       'Solitary, flat, 5 mm bluish-black macule on maxillary facial gingiva',
+       'No amalgam restorations near the area',
+       'Pressing firmly with a glass slide causes no color change'
+     ]
+   },
+   stem: 'Which explanation best accounts for the absence of blanching?',
+   choices: [
+     'Congested blood trapped within dilated submucosal veins',
+     'Proliferating vessels of a benign vascular neoplasm',
+     'Pigment or extravasated blood lying outside vessels',
+     'Angiomatous gingival hyperplasia of Sturge-Weber syndrome'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Diascopy displaces blood inside intact vessels, turning vascular lesions pale. When pressure fails to fade the color, the discoloration arises from extravasated blood (such as a hematoma) or non-vascular pigment (such as melanin) outside vessels. A dilated vein (varix) is the closest distractor because it shares the bluish-black hue, yet its blood stays intravascular and empties on pressure. Because this solitary maxillary gingival macule is persistent and unexplained, biopsy is still needed to rule out melanoma.',
+   why: [
+     'A varix contains blood inside a dilated, tortuous vein, so glass-slide pressure empties it and blanches the color.',
+     'Infantile hemangioma is a vascular tumor whose blood lies within vessels and blanches on diascopy; it also arises in infancy.',
+     'Correct. Only extravasated blood or pigment outside vessels fails to clear under glass-slide pressure.',
+     'Sturge-Weber gingival angiomatous enlargement is composed of blood-filled vessels that visibly blanch when pressed.'
+   ],
+   cue: 'No blanch on the slide means blood or pigment sits outside the vessels.',
+   refs: [
+     'PGL-12',
+     'DVC-18',
+     'STM-16',
+     'STM-17',
+     'PGL-9'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC10',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'diascopy-blanching',
+   sec: 'opath-pigmented',
+   added: '2026-12-28',
+   checked: null
+ },
+ {
+   id: 'b-opath-0223',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 49 years old',
+     cc: '"The firm bump inside my right cheek came back." (3 months)',
+     hx: [
+       'Same cheek bump was excised 9 months ago',
+       'Occasionally bites the right inner cheek during stressful weeks',
+       'Takes levothyroxine daily; never smoked'
+     ],
+     findings: [
+       'Firm, smooth, pink, sessile 8 mm nodule on right buccal mucosa',
+       'No ulceration, bleeding, drainage, or blanching on pressure',
+       'Fractured, sharp buccal edge on tooth 30'
+     ]
+   },
+   stem: 'Which step paired with re-excision is most important to prevent another recurrence?',
+   choices: [
+     'Removing the source of chronic mechanical irritation',
+     'Excising the underlying minor salivary gland lobules',
+     'Taking wider margins for unencapsulated adipose tissue',
+     'Extending the margin to clear latent papillomavirus'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'A firm, smooth, pink, sessile cheek nodule points to an irritation fibroma, a reactive fibrous hyperplasia rather than a neoplasm. Reactive hyperplastic lesions usually do not return after excision, but frequent recurrence occurs if the ongoing trauma persists, so eliminating the offending mechanical irritant accompanies re-excision. Removing minor salivary glands is the most tempting wrong answer because cheek biting causes both lesions, yet a mucocele is soft, fluctuant, and bluish rather than firm and pink.',
+   why: [
+     'Correct. Reactive hyperplasias can recur repeatedly until the trauma source—here the fractured tooth edge and biting habit—is addressed.',
+     'Excising associated minor salivary glands prevents mucocele recurrence; mucoceles are translucent, bluish, soft swellings prone to rupturing and refilling.',
+     'Infiltrating lipomas are non-encapsulated tumors of mature adipocytes that can recur after inadequate excision, but lipomas are soft and yellowish.',
+     'Squamous papilloma is attributed to HPV 6 and 11 and presents with rough finger-like projections, not a smooth, firm fibrous nodule.'
+   ],
+   cue: 'Smooth firm cheek fibroma keeps returning: fix what rubs it, not just the bump.',
+   refs: [
+     'STM-5',
+     'LSN-2',
+     'LSN-3',
+     'SGL-1',
+     'STM-9',
+     'STM-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'irritation-fibroma',
+   sec: 'opath-soft-tissue',
+   added: '2026-12-28',
+   checked: null
+ },
+ {
+   id: 'b-opath-0224',
+   lec: 'opath',
+   type: 'mcq',
+   fmt: 'except',
+   stem: 'Each of the following features characterizes pyogenic granuloma EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Reactive vascular proliferation linked to irritation or hormones',
+     'Ulcerated surface over granulation tissue rich in small vessels',
+     'Tendency to recur when local plaque or calculus persists',
+     'Purulent bacterial infection producing true tissue granulomas'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Pyogenic granuloma is a classic misnomer: it is neither caused by bacterial infection with pus nor a true granuloma microscopically. Instead, it is a vascular proliferation driven by low-grade irritation, trauma, or elevated estrogen and progesterone in pregnancy, showing an ulcerated surface over granulation tissue packed with small vessels. The recurrence option is the most tempting wrong answer, but lesions can indeed return after excision if plaque, calculus, or trauma stays behind.',
+   why: [
+     'True of pyogenic granuloma; low-grade irritation, trauma, and rising pregnancy estrogen and progesterone drive this vascular proliferation.',
+     'True of pyogenic granuloma; microscopy characteristically shows ulceration over granulation tissue with proliferating small vessels.',
+     'True of pyogenic granuloma; excision must be paired with removing local irritants to reduce recurrence risk.',
+     'Correct. Pyogenic granuloma is a misnomer involving neither pus-forming infection nor a true granuloma.'
+   ],
+   cue: 'Pyogenic granuloma lies twice: no pus, no true granuloma.',
+   refs: [
+     'STM-3',
+     'STM-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'pyogenic-granuloma',
+   sec: 'opath-soft-tissue',
+   added: '2026-12-28',
+   checked: null
+ },
+ {
+   id: 'b-opath-0225',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 9 years old',
+     cc: '"I have soft little bumps inside my mouth." (7 months)',
+     hx: [
+       'Bumps are painless and occasionally caught while chewing',
+       'No fever, weight loss, or persistent hoarseness',
+       'No daily medications or known allergies'
+     ],
+     findings: [
+       'Multiple soft, mucosa-colored to whitish papules on oral mucosa',
+       'Papules flatten and disappear when mucosa is gently stretched',
+       'Biopsy: acanthosis, koilocytes, and scattered mitosoid bodies'
+     ]
+   },
+   stem: 'Which human papillomavirus genotypes are most closely associated with this lesion?',
+   choices: [
+     'HPV 2 and 4',
+     'HPV 6 and 11',
+     'HPV 13 and 32',
+     'HPV 16'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: 'Multiple soft, whitish to mucosa-colored papules in a child that disappear on stretching, with acanthosis, koilocytes, and mitosoid bodies on biopsy, identify focal epithelial hyperplasia (Heck disease). It is a benign, non-oncogenic lesion linked to HPV 13 and 32, with no reported malignant transformation. HPV 6 and 11 are the most tempting wrong answer because they are the most common low-risk oral types overall, but they cause squamous papilloma and condyloma acuminatum instead.',
+   why: [
+     'HPV 2, 4, 40, and 57 are linked to verruca vulgaris (common wart), which presents thick orthokeratin and prominent keratohyaline granules.',
+     'Low-risk HPV 6 and 11 are linked to squamous papilloma and condyloma acuminatum, not multifocal lesions with mitosoid bodies.',
+     'Correct. Focal epithelial hyperplasia (Heck disease) is caused by low-risk, non-oncogenic HPV 13 and/or 32.',
+     'Oncogenic HPV 16 causes most HPV-positive oropharyngeal cancers (base of tongue and tonsils), not benign childhood oral papules.'
+   ],
+   cue: 'Heck disease (kids, vanish on stretch, mitosoid bodies): HPV 13 and 32.',
+   refs: [
+     'STM-8',
+     'STM-7',
+     'STM-6',
+     'OCA-11'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK7',
+   cog: 2,
+   diff: 2,
+   concept: 'hpv-oral-lesions',
+   sec: 'opath-soft-tissue',
+   added: '2026-12-28',
+   checked: null
+ },
+ {
+   id: 'b-opath-0226',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 8 years old',
+     cc: '"She has bumpy lips and small tongue bumps." (3 years)',
+     hx: [
+       'Normal height and weight; no marfanoid habitus',
+       'No nosebleeds, fatigue, or abdominal pain',
+       'No diagnosed conditions or daily medications'
+     ],
+     findings: [
+       'No skin darkening or diffuse oral brown macules',
+       'Thick, bumpy lips; smooth nodules on tongue and inner eyelids',
+       'Biopsy: mucosal neuromas; early prophylactic thyroidectomy planned'
+     ]
+   },
+   stem: 'Which associated condition must be ruled out before the thyroidectomy?',
+   choices: [
+     'Adrenal insufficiency',
+     'Pheochromocytoma',
+     'Colonic polyposis',
+     'Arteriovenous malformations'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Bumpy lips with mucosal neuromas on the tongue and inner eyelids point to multiple endocrine neoplasia type 2B (MEN2B), even when marfanoid habitus has not appeared yet. Alongside aggressive, early-onset medullary thyroid carcinoma, MEN2B includes pheochromocytoma, which must be ruled out before prophylactic thyroidectomy is performed. Adrenal insufficiency tempts readers because both conditions affect the adrenal gland, yet Addison disease presents with diffuse hyperpigmentation and hypotension instead of mucosal neuromas.',
+   why: [
+     'Addison disease (primary adrenal insufficiency) produces diffuse brown pigmentation, fatigue, and hypotension, not neuromas or MEN2B.',
+     'Correct. Pheochromocytoma is part of MEN2B and must be ruled out before performing prophylactic thyroidectomy.',
+     'Colonic adenomatous polyposis characterizes Gardner syndrome (APC gene), which presents jaw osteomas and extra or impacted teeth.',
+     'Visceral arteriovenous malformations characterize Osler-Weber-Rendu syndrome (HHT), accompanied by frequent nosebleeds and red mucocutaneous telangiectases.'
+   ],
+   cue: 'MEN2B thyroid surgery prep: clear pheochromocytoma first.',
+   refs: [
+     'STM-15',
+     'PGL-6',
+     'FOB-17',
+     'DVC-17'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC14',
+   fk: 'FK4',
+   cog: 3,
+   diff: 3,
+   concept: 'men2b-mucosal-neuromas',
+   sec: 'opath-soft-tissue',
+   added: '2026-12-28',
+   checked: null
+ },
+ {
+   id: 'b-opath-0227',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 2 days old',
+     cc: '"She has a gum bump making feeding hard." (since birth)',
+     hx: [
+       'Full-term delivery without complications',
+       'No medications or systemic abnormalities',
+       'Breathing remains comfortable at rest'
+     ],
+     findings: [
+       'Smooth, painless, 1.5 cm pink mass on maxillary alveolar ridge',
+       'Lateral to midline near future primary lateral incisor-canine region',
+       'Biopsy: sheets of large granular cells resembling granular cell tumor'
+     ]
+   },
+   stem: 'Which finding favors congenital epulis over an adult granular cell tumor?',
+   choices: [
+     'Absence of S-100 immunoreactivity',
+     'Presence of GLUT-1 immunoreactivity',
+     'Pseudoepitheliomatous hyperplasia of epithelium',
+     'Prominent nerve bundles among granular cells'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: "A newborn's maxillary alveolar ridge mass lateral to the midline composed of granular cells is a congenital epulis (congenital granular cell lesion). Although it closely mimics an adult granular cell tumor under routine microscopy, congenital epulis is negative for S-100 protein, whereas granular cell tumors are characteristically S-100 positive (with only rare oral exceptions). Pseudoepitheliomatous hyperplasia is the most tempting wrong option because it is a classic biopsy pitfall of granular cell lesions, but it occurs in the adult tumor rather than congenital epulis.",
+   why: [
+     'Correct. Congenital epulis shows no S-100 reactivity, whereas adult granular cell tumors are typically S-100 positive.',
+     'GLUT-1 positivity supports infantile hemangioma, a proliferative vascular neoplasm of the first year of life, not congenital epulis.',
+     'Pseudoepitheliomatous hyperplasia occurs over adult granular cell tumors—where it can mimic carcinoma—not over congenital epulis.',
+     'Prominent nerve bundles and reduced vascularity are features seen in adult granular cell tumor rather than congenital epulis.'
+   ],
+   cue: 'Baby ridge, granular cells, no S-100: congenital epulis (unlike S-100+ adult GCT).',
+   refs: [
+     'STM-11',
+     'STM-10',
+     'STM-16'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'granular-cell-tumor-pitfall',
+   sec: 'opath-soft-tissue',
+   added: '2026-12-28',
+   checked: null
+ },
+ {
+   id: 'b-opath-0228',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 64 years old',
+     cc: '"My dentist wants me to watch these rough white spots." (4 years)',
+     hx: [
+       'Hypothyroidism, takes levothyroxine daily',
+       'Former smoker, quit 18 years ago',
+       'Prior biopsies showed verrucous hyperplasia without dysplasia'
+     ],
+     findings: [
+       'Warty white plaques on both buccal mucosae, mandibular gingiva, and right lateral tongue',
+       'Mild generalized plaque; no ulceration or induration',
+       'No enlarged cervical lymph nodes'
+     ]
+   },
+   stem: 'Given her diagnosis of proliferative verrucous leukoplakia, which oral site is most likely to develop squamous cell carcinoma?',
+   choices: [
+     'Gingiva',
+     'Buccal mucosa',
+     'Lateral border of the tongue',
+     'Floor of the mouth'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'In proliferative verrucous leukoplakia, squamous cell carcinoma develops most often on the gingiva, followed by the buccal mucosa and then the lateral border of the tongue. The lateral border of the tongue is the most tempting wrong choice because it is the highest-risk site in ordinary leukoplakia, and the tongue leads oral cavity cancer overall. Recognizing this shift helps clinicians prioritize gingival changes during ongoing exams, even though the entire mouth still needs lifelong surveillance.',
+   why: [
+     'Correct. The gingiva is the leading site where squamous cell carcinoma arises in pre-existing proliferative verrucous leukoplakia.',
+     'This is the second most frequent site for carcinoma in proliferative verrucous leukoplakia, ranking behind the gingiva.',
+     'Students pick this from ordinary leukoplakia and general oral cancer statistics, where the tongue ranks highest, yet it sits third in proliferative verrucous leukoplakia.',
+     'Although this is a major oral cancer site and the top site for malignant change in erythroplakia, it does not lead in proliferative verrucous leukoplakia.'
+   ],
+   cue: 'Ordinary leukoplakia targets the tongue; PVL turns malignant on the gingiva first.',
+   refs: [
+     'OPM-9',
+     'OPM-8',
+     'OPM-6',
+     'OCA-4',
+     'OPM-11'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC23',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'proliferative-verrucous-leukoplakia',
+   sec: 'opath-cancer',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0229',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 36 years old',
+     cc: '"My cheeks burn with spicy food." (6 months)',
+     hx: [
+       'Chews betel leaf, areca nut, and lime daily without tobacco',
+       'Seasonal allergies, takes cetirizine',
+       'Never smoked; rarely drinks alcohol'
+     ],
+     findings: [
+       'Faint marbled blanching of both buccal mucosae',
+       'Maximum mouth opening 38 mm; no ulcer',
+       'Two occlusal amalgam restorations'
+     ]
+   },
+   stem: 'He asks if his tobacco-free quid can still cause oral submucous fibrosis or cancer. Which statement is most accurate?',
+   choices: [
+     'Lime drives cancer risk; chewing leaf and nut avoids it.',
+     'Areca nut is carcinogenic; abstaining is the best prevention.',
+     'Added tobacco drives risk; tobacco-free quid is harmless.',
+     'Betel leaf causes fibrosis; chewing nut alone is safe.'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Areca nut is classified as an independent Group I human carcinogen and is the only component of betel quid considered carcinogenic, whether tobacco is added or not. Stopping areca nut chewing is therefore the best strategy to prevent oral submucous fibrosis and lower risk. The most tempting wrong answer blames added tobacco, a common misconception that leaves tobacco-free chewers thinking their habit is safe.',
+   why: [
+     'Lime is one of the three main quid ingredients, but it is not the component classified as carcinogenic; removing it does not eliminate risk.',
+     'Correct. Areca nut itself causes cancer even without tobacco and is closely tied to oral submucous fibrosis, so stopping is best.',
+     'Patients often assume only tobacco causes oral cancer, yet betel quid raises cancer risk even when completely tobacco-free.',
+     'Betel leaf is not considered carcinogenic, and chewing areca nut alone still carries oral submucous fibrosis and cancer risk.'
+   ],
+   cue: 'No tobacco does not mean safe: areca nut itself is the Group I carcinogen.',
+   refs: [
+     'OPM-13',
+     'OCA-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC23',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'submucous-fibrosis',
+   sec: 'opath-cancer',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0230',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 68 years old',
+     cc: '"My lower lip stays chapped and flaky." (2 years)',
+     hx: [
+       'Retired farmer; fair skin',
+       'Hypertension, takes lisinopril daily',
+       'No smoking or lip blister history'
+     ],
+     findings: [
+       'Dry, thin, scaly lower lip with blurred vermilion border',
+       'No ulcer, lump, crust, or induration',
+       'Mouth corners normal'
+     ]
+   },
+   stem: 'Given the clinical impression of actinic cheilitis, what is the best next step?',
+   choices: [
+     'Prescribe oral valacyclovir and recheck in 1 month',
+     'Start photodynamic therapy without sampling lip tissue',
+     'Perform a biopsy for histologic evaluation of tissue',
+     'Reassure and recheck yearly since no ulcer exists'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Clinically apparent actinic cheilitis requires biopsy for histologic evaluation even when no ulcer, lump, or induration is visible. In a Brazilian biopsy series, about 81% of clinically diagnosed actinic cheilitis cases already showed epithelial dysplasia, and 8 lesions thought to be actinic cheilitis were already lip squamous cell carcinoma. Reassuring and rechecking yearly is the most tempting wrong choice because no mass is present, but waiting risks missing existing dysplasia or early cancer.',
+   why: [
+     'Valacyclovir treats episodic herpes labialis flares started at early prodrome; steady 2-year sun damage without blisters does not match viral recurrence.',
+     'Treating without histology misses dysplasia or hidden carcinoma, and a systematic review found photodynamic therapy carried more relapses than surgical excision or laser ablation.',
+     'Correct. Most clinically diagnosed actinic cheilitis already harbors epithelial dysplasia and some cases are already carcinoma, so biopsy is warranted at recognition.',
+     'Absence of an ulcer or lump can tempt clinicians to delay, yet actinic cheilitis is an oral potentially malignant disorder needing biopsy rather than yearly observation.'
+   ],
+   cue: 'Blurred sunny lip? Biopsy anyway—most already show dysplasia, and some are already cancer.',
+   refs: [
+     'OPM-14',
+     'OPM-15',
+     'OBR-2',
+     'AV-1',
+     'ULV-9'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC23',
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'actinic-cheilitis',
+   sec: 'opath-cancer',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0231',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 54 years old',
+     cc: '"I quit smoking 3 years ago—am I back to normal risk?" (3 years)',
+     hx: [
+       'Smoked 1 pack daily for 25 years; quit 3 years ago',
+       'High daily alcohol intake',
+       'Type 2 diabetes, takes metformin'
+     ],
+     findings: [
+       'No mucosal lesions or enlarged neck nodes',
+       'Moderate calculus on mandibular incisors'
+     ]
+   },
+   stem: 'Which counseling statement accurately reflects his oral cavity cancer risk?',
+   choices: [
+     "Risk from past smoking equals a nonsmoker's within 3 years.",
+     'Stopping cigarettes cancels the cancer risk from heavy drinking.',
+     'Past smoking risk stays permanently unchanged regardless of quitting.',
+     'Risk may near nonsmokers after 10+ years; alcohol adds risk.'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'After smoking cessation, oral cavity and oropharyngeal cancer risk declines gradually and may approach that of nonsmokers after 10 or more years, not 3 years. Meanwhile, alcohol independently remains a major risk factor, accounting for nearly 37% of oral cavity and pharyngeal cancers in a 2016 study cited by the ADA. Expecting baseline risk after 3 smoke-free years is the most tempting wrong answer, because early health gains happen quickly, but cancer risk falls over a decade or more.',
+   why: [
+     "Early cessation improves health, yet tobacco-related oral cancer risk declines slowly and takes 10 or more years before it may approach a nonsmoker's level.",
+     'Alcohol is an independent major risk factor for oral cavity cancer; quitting cigarettes removes the combined synergy but leaves substantial alcohol-driven risk.',
+     'This discourages quitting needlessly; smoking risk is dose dependent and does decline over time after cessation.',
+     'Correct. Smoking risk falls slowly and may approach nonsmoker levels after 10 or more years, while continued heavy drinking keeps elevating oral cancer risk.'
+   ],
+   cue: 'Ten-plus years smoke-free may near baseline—and alcohol stays its own risk.',
+   refs: [
+     'OCA-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC23',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'oral-cancer-risk-factors',
+   sec: 'opath-cancer',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0232',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 61 years old',
+     cc: `"This white spot under my tongue hasn't healed." (5 weeks)`,
+     hx: [
+       'Smokes 1 pack daily for 35 years',
+       'Hypertension, takes amlodipine',
+       'Sharp tooth 22 smoothed 4 weeks ago'
+     ],
+     findings: [
+       'Flat, non-wipeable 1 cm white patch, right ventral tongue',
+       'Mildly firm border; no neck nodes',
+       'Negative autofluorescence scan last visit'
+     ]
+   },
+   stem: 'According to the ADA, what is the best next step?',
+   choices: [
+     'Perform a biopsy or refer for specialist biopsy',
+     'Reassure and recheck at her next 6-month recall',
+     'Order a salivary adjunct test to determine referral',
+     'Collect brush cytology cells instead of tissue biopsy'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'A white lesion persisting beyond 2 weeks—especially in a heavy smoker with a firm border—must be biopsied or referred for biopsy immediately. Per NIDCR and ADA guidance, light-based adjuncts such as autofluorescence depend on operator skill and cannot clear a suspicious lesion when negative. Collecting brush cytology is the most tempting wrong answer because it feels less invasive, but it lacks tissue architecture and is conditionally recommended against when a biopsy can be performed.',
+   why: [
+     'Correct. Biopsy remains the reference standard for definitive diagnosis, and a negative autofluorescence result never clears a persistent suspicious mucosal lesion.',
+     'Relying on a negative light-based adjunct risks a missed malignancy and delayed care; a lesion lasting past 2 weeks warrants biopsy evaluation.',
+     'The 2026 ADA living guideline summary states that salivary adjunct tests belong only in research settings, not routine triage for biopsy or referral.',
+     'The 2026 ADA living guideline advises against brush cytology when a biopsy is possible; it gathers only surface cells without architecture needed to grade dysplasia or invasion.'
+   ],
+   cue: 'Negative light never clears a lingering lesion: biopsy stays the gold standard.',
+   refs: [
+     'OCA-17',
+     'BX-2',
+     'BX-3',
+     'BX-4',
+     'OBR-1',
+     'OBR-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC23',
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'visual-tactile-exam',
+   sec: 'opath-cancer',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0233',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 23 years old',
+     cc: '"My lower right wisdom tooth feels sore when chewing." (2 weeks)',
+     hx: [
+       'Mild asthma, uses albuterol inhaler',
+       'Routine cleaning 6 months ago'
+     ],
+     findings: [
+       'Tooth 32 unerupted; tooth 31 vital',
+       'Well-defined unilocular radiolucency around crown of tooth 32',
+       'Attaches at cementoenamel junction; roots outside lesion'
+     ]
+   },
+   stem: 'Tooth 32 is extracted and the lining enucleated. Which histologic feature confirms a dentigerous cyst?',
+   choices: [
+     'Orthokeratinized epithelium with a prominent granular cell layer',
+     'Corrugated parakeratinized epithelium with palisaded hyperchromatic basal cells',
+     'Nonkeratinized stratified squamous epithelium without palisaded basal cells',
+     'Epithelial islands with reverse-polarized columnar cells and loose centers'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'A dentigerous cyst attaches at the cementoenamel junction around an unerupted crown—most commonly a mandibular third molar—and is confirmed by thin nonkeratinized stratified squamous epithelium lacking palisaded basal cells. Corrugated parakeratinized epithelium with palisaded basal cells is the most tempting wrong answer, but that describes an odontogenic keratocyst, which behaves far more aggressively and tends to recur. Histologic confirmation also rules out rare mural ameloblastoma arising in the cyst wall.',
+   why: [
+     'That lining defines an orthokeratinized odontogenic cyst, a separate entity from both the dentigerous cyst and the odontogenic keratocyst.',
+     'Those classic microscopic features identify an odontogenic keratocyst, which arises from dental lamina and recurs more often than a dentigerous cyst.',
+     'Correct. Dentigerous cysts show a thin nonkeratinized stratified squamous lining with no palisading of the basal cell layer.',
+     'Reverse-polarized columnar cells surrounding loose stellate-reticulum-like centers characterize ameloblastoma, a locally infiltrative neoplasm rather than a dentigerous cyst.'
+   ],
+   cue: 'Dentigerous lining is plain and quiet: nonkeratinized, no palisading.',
+   refs: [
+     'OCY-4',
+     'OCY-5',
+     'OCY-6',
+     'OCY-9',
+     'OTU-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'dentigerous-cyst',
+   sec: 'opath-odontogenic',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0234',
+   lec: 'opath',
+   type: 'mcq',
+   fmt: 'except',
+   pbox: {
+     patient: 'Female, 16 years old',
+     cc: '"My lower jaw feels swollen on both sides." (4 months)',
+     hx: [
+       'Iron-deficiency anemia, takes oral iron',
+       'Wears contact lenses; no drug allergies'
+     ],
+     findings: [
+       'Two well-defined radiolucencies, bilateral posterior mandible',
+       'Biopsies show parakeratinized cysts with palisaded basal cells',
+       'No enlarged cervical lymph nodes'
+     ]
+   },
+   stem: 'Each of the following findings supports Gorlin (nevoid basal cell carcinoma) syndrome EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Calcification of the falx cerebri',
+     'Skeletal anomalies of the ribs',
+     'Small pits on the soles',
+     'Multiple osteomas of the jaws'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Multiple odontogenic keratocysts in a teenager suggest Gorlin (nevoid basal cell carcinoma) syndrome, caused mainly by PTCH1 tumor-suppressor mutations. Its classic features include palmar and plantar pits, rib, spine, or skull anomalies, macrocephaly, and falx cerebri calcification, along with a small risk of childhood medulloblastoma. Multiple osteomas of the jaws belong to Gardner syndrome (APC gene), not Gorlin syndrome. Calcification of the falx cerebri is the most tempting wrong choice, because students forget it is a classic skull finding of Gorlin syndrome.',
+   why: [
+     'Falx cerebri calcification is a recognized cranial radiographic feature of Gorlin syndrome, so it supports the diagnosis rather than serving as the exception.',
+     'Skeletal abnormalities of the ribs, spine, or skull belong to the classic spectrum of Gorlin syndrome.',
+     'Small depressions (pits) on the palms and soles are characteristic skin findings seen in Gorlin syndrome.',
+     'Correct. Multiple jaw osteomas are characteristic of Gardner syndrome (with colon polyps and supernumerary teeth), not Gorlin syndrome.'
+   ],
+   cue: 'Gorlin brings pits, ribs, and a calcified falx; osteomas belong to Gardner.',
+   refs: [
+     'OCY-17',
+     'OCY-6',
+     'FOB-17'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK4',
+   cog: 2,
+   diff: 2,
+   concept: 'gorlin-syndrome',
+   sec: 'opath-odontogenic',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0235',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 10 years old',
+     cc: '"His front tooth never came in." (1 year)',
+     hx: [
+       'Healthy; no medications or trauma history',
+       'Sulfa allergy (hives)'
+     ],
+     findings: [
+       'Tooth 8 unerupted; primary predecessor retained',
+       'Teeth 7 and 9 vital',
+       'Cluster of tiny toothlike radiopacities between roots, blocking tooth 8'
+     ]
+   },
+   stem: 'His mother worries this compound odontoma is an aggressive tumor. Which description is most accurate?',
+   choices: [
+     'A locally infiltrative epithelial neoplasm that recurs often',
+     'A developmental hamartoma composed of normal dental tissues',
+     'A malignant tumor that destroys surrounding cortical bone',
+     'A mesenchymal tumor fused to an erupted root'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Although grouped among odontogenic tumors, an odontoma is actually a developmental anomaly (hamartoma) formed from enamel, dentin, cementum, and pulp rather than a true neoplasm. A compound odontoma forms multiple small toothlike denticles, commonly in the anterior maxilla, and often blocks eruption. Describing it as a locally infiltrative epithelial neoplasm is the most tempting wrong choice, because it reflects the word tumor and actually describes conventional ameloblastoma.',
+   why: [
+     'That describes conventional ameloblastoma, a true benign but locally infiltrative epithelial neoplasm with a high recurrence rate after conservative treatment.',
+     'Correct. Odontomas are hamartomas made of enamel, dentin, cementum, and pulp—not aggressive neoplasms—even though they can obstruct tooth eruption.',
+     'Rare malignant odontogenic tumors cause irregular ill-defined destruction of cortical bone with soft-tissue spread, unlike well-defined denticles of a compound odontoma.',
+     'That describes cementoblastoma, a benign mesenchymal tumor fused directly to the root of an erupted tooth, usually in the posterior mandible.'
+   ],
+   cue: 'Odontoma says -oma, yet behaves as a hamartoma of all four tooth tissues.',
+   refs: [
+     'OTU-9',
+     'OTU-1',
+     'OTU-3',
+     'OTU-11',
+     'OTU-12'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'compound-odontoma',
+   sec: 'opath-odontogenic',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0236',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 8 years old',
+     cc: '"Her left cheek looks bigger than the right." (2 years)',
+     hx: [
+       'Fibrous dysplasia of right femur diagnosed previously',
+       'Early puberty began at age 6',
+       'No medications; seasonal rhinitis'
+     ],
+     findings: [
+       'Painless enlargement of left maxilla',
+       'Ground-glass opacity crossing sutures; teeth undisplaced',
+       'Irregularly bordered cafe-au-lait macules on back'
+     ]
+   },
+   stem: 'Which other condition and mutated gene are most strongly linked to her syndrome?',
+   choices: [
+     'Colonic polyps and APC gene mutation',
+     'Basal cell carcinomas and PTCH1 gene mutation',
+     'Hyperthyroidism and GNAS gene mutation',
+     'Medullary thyroid carcinoma and RET gene mutation'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Polyostotic fibrous dysplasia, irregular coast-of-Maine cafe-au-lait macules, and early puberty identify McCune-Albright syndrome, which is caused by a mutation in the GNAS gene. Endocrine overactivity can also include hyperthyroidism (about half of patients) and excess growth hormone; malignant transformation of bone lesions occurs in fewer than 1%. Basal cell carcinomas with PTCH1 is the most tempting wrong choice because it is another craniofacial syndrome seen in youth, but Gorlin syndrome produces jaw keratocysts and palmar pits, not ground-glass bone.',
+   why: [
+     'Gardner syndrome links APC mutations to colonic polyps, jaw osteomas, and supernumerary teeth rather than polyostotic fibrous dysplasia or early puberty.',
+     'Gorlin syndrome links PTCH1 mutations to multiple odontogenic keratocysts, basal cell carcinomas, and palmar pits, not ground-glass jaw lesions or cafe-au-lait macules.',
+     'Correct. McCune-Albright syndrome stems from GNAS mutations and pairs polyostotic fibrous dysplasia, irregular cafe-au-lait macules, and endocrine excess such as early puberty and hyperthyroidism.',
+     'MEN2B typically involves RET mutations with mucosal neuromas of the tongue and lips, pheochromocytoma, and early medullary thyroid carcinoma, not fibrous dysplasia.'
+   ],
+   cue: 'McCune-Albright: GNAS sparks G-protein excess—bone, jagged spots, and hormones in overdrive.',
+   refs: [
+     'FOB-4',
+     'FOB-5',
+     'FOB-17',
+     'OCY-17',
+     'STM-15'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK4',
+   cog: 3,
+   diff: 2,
+   concept: 'fibrous-dysplasia',
+   sec: 'opath-bone',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0237',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 62 years old',
+     cc: '"My right lip and chin feel numb." (4 weeks)',
+     hx: [
+       'No cancer history; takes losartan',
+       'No facial trauma; last visit was a cleaning 1 year ago'
+     ],
+     findings: [
+       'Loss of light touch over right chin and lip',
+       'Right mandibular teeth sound and vital; no swelling or pus',
+       'No electric-shock pain; mild generalized plaque',
+       'Well-defined sclerotic area, right mandibular angle'
+     ]
+   },
+   stem: 'What is the best next step in management?',
+   choices: [
+     'Observe at recall as benign idiopathic osteosclerosis',
+     'Refer for medical workup of occult malignancy',
+     'Prescribe carbamazepine to treat classical trigeminal neuralgia',
+     'Give antibiotics and debride for mandibular osteomyelitis'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Unexplained numbness in the mental nerve area is numb chin syndrome, a purely sensory neuropathy that can be the very first sign of an occult malignancy even with no known cancer history. Jaw metastases strongly favor the posterior mandible and angle, and prostate or breast primaries can produce sclerotic lesions that look well defined or ill defined. Observing as benign idiopathic osteosclerosis is the most tempting wrong choice because the opacity looks sharp and the teeth are vital, but idiopathic osteosclerosis does not cause sensory loss.',
+   why: [
+     'Idiopathic osteosclerosis is a well-defined, nonexpansile radiopacity needing no treatment, but it has no cause and does not produce mental nerve numbness.',
+     'Correct. Numb chin syndrome with sound vital teeth and a posterior mandibular lesion requires urgent investigation for an occult primary malignancy.',
+     'Classical trigeminal neuralgia presents with brief, electric-shock facial pain provoked by light touch, not persistent painless loss of sensation.',
+     'Osteomyelitis usually follows pulpal or periodontal infection, trauma, or surgery and shows destructive lytic change with indistinct cortex, none of which fit this presentation.'
+   ],
+   cue: 'Numb chin with no cancer history is still a red flag—even if the jaw spot looks white.',
+   refs: [
+     'FOB-16',
+     'FOB-15',
+     'FOB-10',
+     'CNV-14',
+     'FOB-11'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC23',
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'numb-chin',
+   sec: 'opath-bone',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0238',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 22 years old',
+     cc: '"My lower front jaw feels fuller." (5 months)',
+     hx: [
+       'No kidney stones or bone disease',
+       'No family history of jaw swelling',
+       'Takes a daily multivitamin'
+     ],
+     findings: [
+       'Firm, painless anterior mandibular swelling crossing the midline; overlying mucosa appears normal',
+       'Solitary, well-defined multilocular radiolucency; normal lamina dura elsewhere',
+       'Biopsy: multinucleated osteoclast-like cells in a hemorrhagic fibrovascular stroma',
+       'Normal serum calcium and parathyroid hormone'
+     ]
+   },
+   stem: 'Which condition best explains these findings?',
+   choices: [
+     'Central giant cell granuloma',
+     'Brown tumor of hyperparathyroidism',
+     'Cherubism',
+     'Peripheral giant cell granuloma'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'A solitary, well-defined multilocular radiolucency in the anterior mandible that crosses the midline in a young adult woman, with osteoclast-like cells in a hemorrhagic fibrous stroma, fits central giant cell granuloma. Normal serum calcium and parathyroid hormone levels exclude a brown tumor of hyperparathyroidism, which is the most tempting wrong answer because it looks identical under the microscope. Cherubism starts in early childhood with bilateral, fairly symmetric jaw swelling, and a peripheral giant cell granuloma sits on the gingiva or alveolar mucosa rather than inside bone.',
+   why: [
+     'Correct. Age, anterior midline-crossing location, multilocular intraosseous radiolucency, classic histology, and normal parathyroid labs all point to central giant cell granuloma.',
+     'This lesion shares the same microscopic appearance, but hyperparathyroidism raises serum calcium and parathyroid hormone and often causes multiple lesions with loss of lamina dura.',
+     'This inherited disorder produces giant cells in fibrous stroma too, but it begins in early childhood as bilateral, fairly symmetric enlargement of the posterior jaws.',
+     'This reactive lesion occurs on the gingiva or alveolar mucosa as a red or purple soft-tissue growth, not as an intraosseous jaw radiolucency beneath normal mucosa.'
+   ],
+   cue: 'Giant cells + normal calcium and PTH + single anterior midline lesion = CGCG.',
+   refs: [
+     'FOB-6',
+     'FOB-7',
+     'FOB-8',
+     'STM-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC23',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'giant-cell-lesion-workup',
+   sec: 'opath-bone',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0239',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 51 years old',
+     cc: '"There is a small smooth bump inside my upper lip." (9 months)',
+     hx: [
+       'No history of lip biting or local trauma',
+       'Swelling has never popped or released fluid',
+       'Seasonal rhinitis, uses a nasal steroid spray'
+     ],
+     findings: [
+       'Firm, painless, dome-shaped nodule on the upper lip mucosa',
+       'Overlying mucosa is smooth and normal in color',
+       'No facial weakness or regional numbness'
+     ]
+   },
+   stem: 'Based on the site and firmness, which diagnosis should be suspected first?',
+   choices: [
+     'Extravasation mucocele',
+     'Lipoma of the oral mucosa',
+     'Sublingual gland ranula',
+     'Minor salivary neoplasm'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'While a dome-shaped swelling on the lower lip usually points to a mucocele, the same smooth lesion on the upper lip—especially when firm, slow-growing, and never draining—should raise suspicion for a minor salivary neoplasm such as pleomorphic adenoma. Extravasation mucocele is the most tempting wrong choice because it is a common lip lump, but it typically occurs on the lower lip after trauma as a soft, fluctuant, bluish swelling that pops and refills. Lipomas are soft and yellowish (usually buccal mucosa), and ranulas occur in the floor of the mouth.',
+   why: [
+     'This common lesion usually affects the lower lip after trauma such as biting, presenting as a soft, fluctuant, bluish swelling that may burst and refill.',
+     'Oral lipomas are soft, slow-growing, yellowish masses that occur most often on the buccal mucosa rather than as a firm, normal-colored upper lip nodule.',
+     'A ranula is a mucocele located in the floor of the mouth arising mainly from the sublingual gland, not in the upper lip.',
+     'Correct. A firm, painless, dome-shaped swelling of the upper lip should be worked up as a salivary gland neoplasm, most often pleomorphic adenoma.'
+   ],
+   cue: 'Lower lip bump: think mucocele. Upper lip firm bump: think salivary tumor.',
+   refs: [
+     'LSN-8',
+     'SGL-1',
+     'SGL-8',
+     'SGL-2',
+     'STM-9'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'mucocele',
+   sec: 'opath-salivary',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0240',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 54 years old',
+     cc: '"My left cheek swells and aches whenever I eat." (5 weeks)',
+     hx: [
+       'Swelling starts during meals and settles within 90 minutes',
+       'Type 2 diabetes, takes metformin',
+       'Childhood vaccines complete; no sick contacts'
+     ],
+     findings: [
+       'Temperature 98.6 F',
+       'Between meals, no parotid mass is palpable and facial movement is normal',
+       'Plain radiograph of the left cheek shows no radiopacity'
+     ]
+   },
+   stem: 'Considering CDC mumps guidance and salivary imaging limits, what is the most appropriate next step?',
+   choices: [
+     'Check serum calcium and parathyroid hormone',
+     'Order diagnostic sialography of the gland',
+     'Recommend home isolation for likely mumps',
+     'Schedule a superficial parotidectomy'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Recurrent painful parotid swelling triggered by eating and resolving afterward is classic meal-time syndrome from a salivary stone, even though only about 6% of stones occur in the parotid gland. About 40% of parotid stones (versus 20% of submandibular stones) are radiolucent on plain radiographs, so a negative image does not rule out a stone and diagnostic sialography is needed; ultrasound is also effective for stones larger than 2 mm. Checking serum calcium and parathyroid hormone is the most tempting wrong step, but systemic calcium metabolism disorders are unrelated to salivary stone formation.',
+   why: [
+     'Systemic abnormalities in calcium metabolism are not linked to salivary stone formation, even though the stones contain calcium and phosphate.',
+     'Correct. Roughly 40% of parotid stones are not radiopaque on plain radiographs, so contrast sialography helps identify a hidden obstructive calculus.',
+     'Mumps presents with fever and painful parotid swelling lasting days rather than repeated meal-time swelling over 5 weeks in an afebrile vaccinated adult.',
+     'This surgery treats a confirmed superficial-lobe tumor such as pleomorphic adenoma, whereas no persistent mass or nerve deficit is present here.'
+   ],
+   cue: 'Negative plain radiograph does not clear a parotid stone: 40% stay hidden.',
+   refs: [
+     'SAL-7',
+     'SGL-3',
+     'SGL-8',
+     'SGL-13'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'sialolithiasis',
+   sec: 'opath-salivary',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0241',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 62 years old',
+     cc: '"I noticed a firm lump under my tongue." (3 months)',
+     hx: [
+       'Hypertension, takes amlodipine',
+       'Former smoker, quit 15 years ago',
+       'No swelling changes during meals'
+     ],
+     findings: [
+       'Firm, painless 1.5 cm swelling in the anterior floor of the mouth',
+       'Mild numbness of the adjacent lingual mucosa',
+       'Mandibular anterior teeth respond normally to cold'
+     ]
+   },
+   stem: 'According to NCI data, which conclusion about this sublingual gland mass is most accurate?',
+   choices: [
+     'A benign neoplasm is far more likely',
+     'This site carries the best prognosis',
+     'A malignant tumor is strongly favored',
+     'A salivary stone is the usual diagnosis'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'The smaller the salivary gland, the greater the chance a tumor is malignant: NCI data indicate that more than 90% of sublingual gland tumors are malignant, and mucosal numbness reflects nerve involvement that typically signals cancer. A benign neoplasm is the most tempting wrong choice because the mass is painless, yet absence of pain does not rule out malignancy. Sublingual and minor salivary gland primaries carry the least favorable prognosis (parotid is best), and stones rarely form in the sublingual gland or cause numbness.',
+   why: [
+     'Although benign tumors make up over half of salivary neoplasms overall and are usually painless, NCI data show more than 90% of sublingual gland tumors are malignant.',
+     'NCI ranks parotid tumors as having the most favorable prognosis and submandibular second; sublingual and minor salivary glands have the least favorable outlook.',
+     'Correct. Sublingual tumors are overwhelmingly malignant per NCI data, and numbness indicates nerve involvement even without pain.',
+     'Only about 2% of salivary stones arise in the sublingual or minor glands, and stones cause meal-time swelling rather than a persistent numb mass.'
+   ],
+   cue: 'Smaller gland, higher cancer risk: sublingual tumors are over 90% malignant.',
+   refs: [
+     'SGL-7',
+     'SGL-13',
+     'SAL-7',
+     'SGL-8'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'salivary-malignancy-signs',
+   sec: 'opath-salivary',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0242',
+   lec: 'opath',
+   type: 'mcq',
+   fmt: 'least',
+   pbox: {
+     patient: 'Male, 56 years old',
+     cc: '"This firm white patch on my cheek has not gone away." (6 weeks)',
+     hx: [
+       'Smokes 1 pack of cigarettes daily',
+       'Controlled hypertension, takes hydrochlorothiazide',
+       'No trauma from adjacent restorations'
+     ],
+     findings: [
+       '2 cm firm, non-wipeable white plaque on the right buccal mucosa',
+       'No cervical lymphadenopathy or surface ulceration'
+     ]
+   },
+   stem: 'During an incisional scalpel biopsy of this lesion, which technique is LEAST appropriate for stabilizing or removing the specimen?',
+   choices: [
+     'Stabilizing the cheek mucosa with fingers and gauze',
+     'Grasping the specimen edge with toothed forceps',
+     'Stabilizing the tissue with chalazion forceps',
+     'Cutting the margin using a sharp surgical blade'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Toothed tissue forceps should never grasp the biopsy specimen itself because the teeth puncture the tissue and cause tears, empty spaces, and crush artifacts that interfere with microscopic reading. Chalazion forceps are the most tempting wrong answer because they are also forceps, yet they are recommended for safely stabilizing oral tissue during biopsy alongside fingers with gauze or a loosely tied retraction suture. A sharp scalpel blade avoids the tissue crushing and distortion caused by electrosurgery or lasers.',
+   why: [
+     'Holding surrounding mucosa with fingers and gauze is a recommended way to steady the biopsy site without crushing the sample.',
+     'Correct. Grasping a specimen with toothed forceps pierces and compresses the tissue, producing voids and tears that hinder histologic evaluation.',
+     'Chalazion forceps are an accepted stabilizing tool during oral biopsy and do not puncture the specimen the way toothed forceps do.',
+     'A sharp surgical scalpel gives clean margins and avoids crush or thermal artifacts caused by forceps compression, electrosurgery, or laser excision.'
+   ],
+   cue: 'Fingers, gauze, chalazion, or loose suture—never teeth on the specimen.',
+   refs: [
+     'BX-7',
+     'BX-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC10',
+   fk: 'FK6',
+   cog: 2,
+   diff: 1,
+   concept: 'biopsy-specimen-care',
+   sec: 'opath-biopsy',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0243',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 45 years old',
+     cc: '"I have no tooth pain; just here for a cleaning." (routine visit)',
+     hx: [
+       'Hypothyroidism, takes levothyroxine daily',
+       'No anterior trauma or prior root canals',
+       'Mild bruxism noted years ago'
+     ],
+     findings: [
+       'Teeth 23 and 24: unrestored, no caries, normal cold response',
+       'No swelling or percussion tenderness; overlying gingiva appears normal',
+       'Periapical radiograph: well-defined apical radiolucencies at teeth 23 and 24'
+     ]
+   },
+   stem: 'What is the most appropriate management for these apical findings?',
+   choices: [
+     'Initiate root canal therapy on both teeth',
+     'Perform an incisional biopsy of the bone',
+     'Prescribe oral antibiotics and re-evaluate',
+     'Monitor with periodic follow-up visits'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Well-defined radiolucencies at the apices of vital, unrestored mandibular incisors in a middle-aged woman fit early periapical cemento-osseous dysplasia, which matures from radiolucent to mixed to radiopaque and needs only periodic monitoring. Root canal therapy is the most tempting wrong choice because early lesions mimic radicular cysts or apical periodontitis, yet vital pulps need no endodontic care. As lesions mature into densely mineralized tissue, biopsy risks infection and antibiotics diffuse poorly (noted in florid cases), and no infection exists here to treat.',
+   why: [
+     'Endodontic treatment targets nonvital teeth such as those with a radicular cyst; here teeth 23 and 24 are unrestored and respond normally to cold.',
+     'Asymptomatic cemento-osseous dysplasia needs no surgery, and biopsy risks infection once densely mineralized tissue develops, as reported in florid disease.',
+     'Vital, non-tender teeth without swelling show no pulpal infection, and antibiotics diffuse poorly into densely mineralized cemento-osseous dysplasia.',
+     'Correct. Asymptomatic periapical cemento-osseous dysplasia requires no surgery or endodontic treatment, only regular follow-up to observe radiographic maturation.'
+   ],
+   cue: "Vital unrestored lower incisors + apical lucency = early COD: follow, don't drill.",
+   refs: [
+     'FOB-1',
+     'FOB-2',
+     'OCY-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'vital-tooth-radiolucencies',
+   sec: 'opath-lookalikes',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-opath-0244',
+   lec: 'opath',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 44 years old',
+     cc: '"My lower right jaw looks wider on this side." (10 months)',
+     hx: [
+       'No jaw swelling during childhood',
+       'Hyperlipidemia, takes atorvastatin',
+       'No pain or lower-lip numbness'
+     ],
+     findings: [
+       'Firm, unilateral expansion of right posterior mandible and ramus',
+       'Panoramic radiograph: multilocular radiolucency primarily above the inferior alveolar canal',
+       'Contrast CT: marked buccolingual expansion, cortical thinning, enhancing solid component'
+     ]
+   },
+   stem: 'Which diagnosis does this imaging pattern most strongly favor?',
+   choices: [
+     'Ameloblastoma',
+     'Odontogenic keratocyst',
+     'Cherubism',
+     'Stafne bone defect'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'A multilocular posterior mandibular radiolucency above the canal in an adult showing marked buccolingual expansion, cortical thinning, and an enhancing solid component favors ameloblastoma. Odontogenic keratocyst is the most tempting wrong answer because it also forms a multilocular lesion in the posterior mandible and ramus, but it characteristically grows lengthwise along the jaw with little buccolingual expansion and lacks an enhancing solid component. Cherubism causes bilateral symmetric jaw swelling beginning in early childhood, and a Stafne defect is a single unilocular lingual depression below the canal.',
+   why: [
+     'Correct. Posterior mandibular location in an adult, marked buccolingual expansion with cortical thinning, and an enhancing solid component distinguish ameloblastoma from odontogenic keratocyst.',
+     'This cyst also occurs in the posterior mandible and ramus and may be multilocular, but it typically enlarges anteroposteriorly with minimal buccolingual expansion.',
+     'This autosomal dominant condition produces bilateral, fairly symmetric multilocular radiolucencies starting in early childhood, not a unilateral mass first noticed at age 44.',
+     'This pseudocyst is an incidental, unilocular lingual cortical depression lying below the inferior alveolar canal with no jaw expansion or solid enhancement.'
+   ],
+   cue: 'Ameloblastoma expands wide and enhances solid; OKC runs lengthwise and stays flat.',
+   refs: [
+     'OTU-2',
+     'OTU-1',
+     'OCY-7',
+     'FOB-8',
+     'OCY-16',
+     'OCY-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC4',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'multilocular-radiolucencies',
+   sec: 'opath-lookalikes',
+   added: '2026-12-27',
+   checked: null
+ },
 ];
 
 const cases = [
