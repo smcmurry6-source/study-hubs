@@ -298,10 +298,15 @@ if (!b || reduced.matches || !b.animate || b.matches(':disabled,[aria-disabled=t
 const r = b.getBoundingClientRect();
 if (!r.width || !r.height) return;
 rebounds.get(b)?.cancel();
-rebounds.set(b, b.animate([
+const art = b.querySelector(':scope > svg, :scope > img, :scope > .dp-ico');
+rebounds.set(b, (art || b).animate(art ? [
 { scale: '.96 .91', translate: '0 2px' },
 { scale: '1.015 1.045', translate: '0 -1px', offset: .52 },
 { scale: '1', translate: '0 0' }
+] : [
+{ filter: 'brightness(.84) saturate(1.3)' },
+{ filter: 'brightness(1.18)', offset: .52 },
+{ filter: 'brightness(1)' }
 ], { duration: 175, easing: 'ease-out' }));
 if (!b.matches('.dp-first button,.dp-go,#dp-home button,#dp-end') || b.closest('dialog')) return;
 const root = el.getBoundingClientRect();
