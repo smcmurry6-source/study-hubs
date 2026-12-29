@@ -1,0 +1,43 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "D (clarithromycin 1,200 mg) is far above the adult dose and easy to discard.", "suggestion": "Replace with a tempting option such as 'Doxycycline 100 mg' (wrong for a 24 kg child, who needs 2.2 mg/kg)."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "'Implant 19 moves inside loose bone; threads flush to bone' reads as the implant moving within the bone, which means lost osseointegration, and contradicts why A ('stays tightly attached inside a detached necrotic block').", "suggestion": "'Implant 19 and the surrounding bone move together as one block; radiograph shows intact bone-implant contact within a sequestrum.'"},
+    {"check": "giveaway", "severity": "medium", "detail": "C and D are weak (an 8-year-old implant is not an early failure), and B is the only option that accounts for the loose, exposed bone.", "suggestion": "Use competing MRONJ-type descriptions, e.g. 'Late loss of osseointegration with the surrounding bone staying vital', 'Early MRONJ triggered by implant surgery'."},
+    {"check": "style", "severity": "low", "detail": "Brand name and registered mark 'Fosamax®'.", "suggestion": "Use 'alendronate' only."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "key", "severity": "high", "detail": "The keyed statement, 'Chlorhexidine rinse yields lower NNT than routine care', is meaningless: NNT compares a treatment with its control, so routine care has no NNT of its own. No option is a true statement as written.", "suggestion": "D: 'Chlorhexidine's number needed to treat is lower after impacted mandibular third molar surgery than after routine extraction'."},
+    {"check": "ambiguity", "severity": "medium", "detail": "The patient asks about gel versus rinse, but the key does not answer that; only the wrong option B does.", "suggestion": "Make the key the gel answer: 'Gel has not been shown to work better than rinse, and intra-socket use carries a rare risk of severe allergy'."},
+    {"check": "giveaway", "severity": "medium", "detail": "A ('no fatal allergy risk') is an absolute claim and C (over 30% after routine extraction) is plainly false.", "suggestion": "Write plausible claims about efficacy and safety in all four."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "The box rules A out in so many words ('no retained root on radiograph') and C is absurd with fever and pus, leaving only B versus D, with 'pus draining' settling it.", "suggestion": "Drop the radiograph line and use closer alternatives, e.g. subperiosteal abscess is too similar, so prefer 'acute pericoronitis of tooth 31' or 'osteomyelitis of the mandible', plus alveolar osteitis."},
+    {"check": "tags", "severity": "low", "detail": "Difficulty 2 is generous for a pus-and-fever recognition item.", "suggestion": "Difficulty 1."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "A is the only option that refers; B, C and D all keep him in office care, so the dramatic box answers itself.", "suggestion": "Include a wrong-urgency referral, e.g. 'Start oral antibiotics and refer to an oral surgeon for next week'."},
+    {"check": "ambiguity", "severity": "low", "detail": "With fever 39.7 °C, pulse 116, low-for-him blood pressure and lethargy this may be sepsis; the explanation does not say he needs immediate transfer and should not drive himself.", "suggestion": "Add 'same-day emergency transfer, by ambulance if sepsis is suspected'."}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "Three options are 'sub-' floor-of-mouth spaces and the key is the only one that is not, so the odd word out is the answer. The patient box plays no part.", "suggestion": "Ask something that needs the anatomy, e.g. which space infection from tooth 31 would enter next on the way to the airway and mediastinum, or include a distractor such as 'lateral pharyngeal' alongside non-'sub' wording."},
+    {"check": "rationale", "severity": "medium", "detail": "The explanation calls the keyed answer 'the most tempting wrong choice to overlook', which is garbled and contradicts the key.", "suggestion": "'The pterygomandibular space is easy to include by mistake because mandibular third molar infections can spread into it, but it is not part of the definition.'"}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The box states the source's own exclusion criteria ('steadily improving and well tolerated'), D is the only conservative option that keeps follow-up, and A and C are both surgery.", "suggestion": "Show improvement through serial test values instead of the words 'improving and well tolerated'."},
+    {"check": "rationale", "severity": "medium", "detail": "The cited fact says altered sensation beyond about 4-6 weeks warrants specialist evaluation. At 3 months the item teaches monitoring and never mentions referral, so a general dentist may think none is needed.", "suggestion": "Key 'Continue neurosensory monitoring with an oral surgeon's evaluation' and say so in the explanation."},
+    {"check": "style", "severity": "low", "detail": "Author-year sources in the stem ('Tank 2025 and Sarikov 2014') are not board style and mean nothing to students.", "suggestion": "'What is the best management now?'"}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B is the only invasive procedure among three basic measures.", "suggestion": "Make one distractor another maneuver, e.g. 'Performing a jaw thrust with the neck held neutral'."}
+  ]},
+  {"id": "R09", "verdict": "fix", "issues": [
+    {"check": "key", "severity": "high", "detail": "A firm red-and-white plaque persisting 5 months in a former smoker is suspicious for carcinoma, and the cited record says excisional biopsy should be avoided when malignancy is a concern. No lesion size is given, and the key teaches a general dentist to remove the whole lesion. Safe care is referral to an oral surgeon or oral pathologist for further biopsy.", "suggestion": "Key 'Refer to an oral and maxillofacial surgeon for repeat or excisional biopsy', with a lesion size in the box; or remove 'firm' and 'red areas', give a small size and keep excision."},
+    {"check": "ambiguity", "severity": "medium", "detail": "The two biopsies are not discordant with each other (both showed hyperkeratosis); they disagree with the clinical picture. The stem and memory cue say 'discordant incisional biopsies'.", "suggestion": "'Given two benign biopsies that do not fit the clinical appearance...'"},
+    {"check": "giveaway", "severity": "medium", "detail": "D is the only option that obtains proper tissue.", "suggestion": "Add a tempting tissue option such as 'Third incisional punch from the same white area'."}
+  ]},
+  {"id": "R10", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "The chief complaint says the oncologist wants the teeth cleared before the drug and history says a delay is approved; B is the only option that does anything before therapy starts. No MRONJ knowledge is needed.", "suggestion": "Make all options pre-therapy, e.g. extract and start zoledronic acid the same day; root canal and crown before therapy; extract and delay until mucosal healing (key); rinses and observe before starting. Reword the complaint to 'My oncologist sent me before my bone medicine'."}
+  ]}
+]
