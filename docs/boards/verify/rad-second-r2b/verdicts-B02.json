@@ -1,0 +1,143 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the only cautious option ('may be a false positive and should not alone guide'); A, C and D all assert 'likely', so B can be picked from wording alone.",
+    "suggestion": "Word all four with the same certainty, e.g., 'Restore tooth 3 on the strength of the shadow', 'Recheck tooth 3 clinically before any operative decision', 'Record 13-14 as sound', 'Record 13-14 as sound from its facial surfaces'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D (stable, asymptomatic, routine follow-up) is recognizable as needing no CBCT from ALARA common sense.",
+    "suggestion": "Use a subtler exception, e.g., routine check of an asymptomatic implant one year after loading, set beside less obvious indications."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'ACP guidance summarizing the historical 2012 AAOMR recommendations' is wordy and 'historical' suggests the advice is outdated.",
+    "suggestion": "Write 'According to the ACP position statement'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem depends on 'this panoramic radiograph', but no image or image reference appears in the batch, so the key could not be checked against it and the item is unanswerable without it.",
+    "suggestion": "Confirm the image is attached with a reference and alt text, shows the exaggerated V-shaped curve, and carries no caption or label that names the error."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Raise the chin to the level of the alignment guide' is unclear and is the most specific option.",
+    "suggestion": "Write 'Raise the chin so the Frankfort plane is level'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue 'Follow the curve to its lowest point at the incisors' does not state the error or the correction.",
+    "suggestion": "Use 'Deep V smile = chin too low: raise the chin'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem cites a '2025 periodontal imaging review' that a candidate would not know by that name, and 'interdental attachment levels recorded' gives no values.",
+    "suggestion": "Ask which decision about CBCT is best supported, and give the values or drop the line."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C (lower the furcation class because the film change is faint) is hardly plausible.",
+    "suggestion": "Replace it with 'Obtain a periapical image and record no furcation involvement if it looks normal'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C is the only option that adds no exposure; A, B and D all irradiate the patient again, so reflex ALARA picks C without judging the image.",
+    "suggestion": "Add competing no-exposure choices, e.g., keep the image but record the canal relationship as undeterminable because of the artifacts."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Which step is most appropriate?' with a painful swollen operculum could mean treating the pericoronitis.",
+    "suggestion": "Ask 'Which step regarding imaging is most appropriate?'"
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 3 is high for this item.",
+    "suggestion": "Tag as difficulty 2."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The closing sentence of the explanation about pulp tests adds nothing to the differential.",
+    "suggestion": "Delete it."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is hedged ('can guide') while the other reasons overclaim ('has been shown', 'confirms').",
+    "suggestion": "Hedge the distractors to the same degree."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Under the AAOMS review' does not say which document.",
+    "suggestion": "Write 'According to the AAOMS third molar white paper'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

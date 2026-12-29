@@ -1,0 +1,447 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0153",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D says 'several small ulcers on the lips'. Recurrent clustered sores on the lips also describe herpes labialis, while aphthae are on the inner (nonkeratinized) surface.",
+          "suggestion": "'Several small ulcers on the inside of the lips at a time'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0184",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem relies on a photograph, but the batch shows none and the box does not describe the gingiva.",
+          "suggestion": "Confirm the image is attached with alt text, and add a finding such as 'Gingiva red and peeling'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Only A names intact tissue, and D (a crust) is implausible, so the item is very easy.",
+          "suggestion": "Replace D with a plausible option such as 'Intact mucosa beside a sore, sent in formalin'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0114",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's suprabasilar split with rounded cells reveals the diagnosis asked in R03 and the pattern asked in R05, if a learner can return to earlier items in the set.",
+          "suggestion": "Keep this item last among the three diagnosis items and lock earlier answers, or move it out of the case set."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0164",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B and C are ruled out by the box line 'no epithelial atypia', and D (congenital epulis) by the patient's age, so A can be reached by elimination.",
+          "suggestion": "Replace D with a distractor that fits an adult, e.g., 'Reactive hyperplasia over a traumatic neuroma'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0159",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0180",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0147",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A is already answered by the box (solid on ultrasound).",
+          "suggestion": "Replace A with a question not settled by the findings, e.g., 'Does the mass take up stain or bleed on probing?'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0196",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0219",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint is a parent's words but does not say so.",
+          "suggestion": "'Mother says, \"He gets fevers and mouth sores almost every month.\"'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0209",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "'Front of mouth not yet examined' points to an anterior finding, and B is the only option naming the gums, so difficulty 3 is high.",
+          "suggestion": "Tag difficulty 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (formalin) and D (center of an erosion) are basic handling errors, which leaves A versus B.",
+          "suggestion": "Replace one with 'Treat as oral lichen planus and reassess in 3 months'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0215",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The item asks for a percentage from a single review; the clinically useful point (image the neck and check thyroid function before any removal) is only in the explanation.",
+          "suggestion": "Consider asking what must be done before the mass is removed."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0188",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0210",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Flares often return again' is redundant, and the chief complaint has no duration.",
+          "suggestion": "B: 'Flares often return after she stops the daily drug'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0204",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Regular lemon drops' beside 'sugar-free gum' makes the exception obvious without any knowledge of Sjogren disease.",
+          "suggestion": "D: 'Sucking on lemon drops to stimulate saliva' (keep the why line saying they bring sugar and acid), or tag difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0218",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C and the explanation do not say to re-examine the palate after he stops, to confirm that it resolves.",
+          "suggestion": "Add 'recheck the palate after cessation; biopsy if it persists'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0195",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0240",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Meal-time swelling with a negative film leading to ultrasound is a routine step; difficulty 3 looks high.",
+          "suggestion": "Tag difficulty 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0220",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The findings (BP 90/58, dizziness, weakness) carry a risk of adrenal crisis, and the explanation never says to send him to a physician promptly.",
+          "suggestion": "Add: 'Refer promptly for cortisol and electrolyte testing, and hold stressful dental treatment until evaluated.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The pituitary puts out excess ACTH and alpha-MSH' is a common simplification; in adults the excess ACTH itself is the main driver at melanocortin receptors.",
+          "suggestion": "'Excess ACTH and related peptides from the same precursor stimulate melanocytes.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0231",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'May near a nonsmoker's' is awkward and easy to misread, and the '(3 years)' after the quoted question is odd.",
+          "suggestion": "Use 'may approach a nonsmoker's risk' in all four options and drop the duration tag."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0229",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The burning, marbled blanching and 38 mm opening suggest early submucous fibrosis, but the explanation does not say he needs examination, follow-up or referral.",
+          "suggestion": "Add one sentence on monitoring the mouth opening and referring these changes."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0235",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0223",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box never gives the histology of the first excision, so calling a recurrent nodule an irritation fibroma rests on appearance alone.",
+          "suggestion": "Add 'Prior pathology: irritation fibroma', and say in the explanation that the new specimen is also sent for histology."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The fractured cusp is the only abnormal dental finding, which points straight to B.",
+          "suggestion": "Acceptable; optionally add an unrelated dental finding elsewhere in the mouth."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Light-curing and phosphoric acid etching are fairly easy to discard for a conventional glass ionomer.",
+    "suggestion": "Add a near miss such as 'finishing and polishing with water spray at the placement visit'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "'While avoiding tooth damage' plus two visible pairs (drag versus press, ball-ended versus sharp) lets common sense pick the gentlest combination with no dental knowledge.",
+    "suggestion": "Remove 'while avoiding tooth damage' and use options that differ by the information sought or by realistic technique, e.g. air-drying and ball-ended drag (key), sharp explorer catch, explorer 'stickiness', probe penetration depth."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'A clinic switches to precapsulated amalgam' is filler for a recall number.",
+    "suggestion": "Cut the first sentence."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The cavity is 'deep' but remaining dentin thickness is not given, and traditional teaching ties thermal bases to it; some students could defend B.",
+    "suggestion": "State that about 1.5 mm of sound dentin remains."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A's claim that amalgam insulates like composite and D's 'readily harm' are easy to discard.",
+    "suggestion": "Soften D to 'as repeated hot drinks can gradually injure the pulp'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Viscous flow and corrosion are weak mechanisms for ceramic wear.",
+    "suggestion": "Use 'by chemical softening in saliva' or 'by shedding crystals while the glass stays intact'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'By Cochrane (2017) evidence ... how may it compare' is awkward and asks for recall of one low-certainty review.",
+    "suggestion": "'Compared with conventional treatment using the same material, the evidence suggests ART in primary teeth ...'"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ }
+]

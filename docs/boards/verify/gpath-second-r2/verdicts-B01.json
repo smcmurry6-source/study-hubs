@@ -1,0 +1,119 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D (new collagen) has some support, since dense collagen also contributes to the pale look of a mature scar; C is still the best answer for the red-to-pale shift.",
+    "suggestion": "Keep C; let why D say collagen adds to the pallor but the loss of redness comes from vessel regression."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Which diagnosis best fits the tissue of origin?' is awkward, and two sarcoma options make the item very easy.",
+    "suggestion": "Use 'Which diagnosis best fits these biopsy findings?' and replace A with another epithelial option."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "'Which interpretation does the biopsy most strongly favor?' does not say what is being interpreted (diagnosis, invasion, grade or stage); it cannot be answered with the options covered.",
+    "suggestion": "Ask 'How is this tumor's degree of differentiation best described?'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Only D carries the nuanced 'even though the tumor has invaded' clause.",
+    "suggestion": "Make the options parallel, for example four plain grades or four grade-plus-reason pairs."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "'Node under N' is nearly self-evident from the letter, so A and B are weak.",
+    "suggestion": "Consider asking for the category of the liver deposit and the node in words rather than letter matching."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The patient box is not needed to answer.",
+    "suggestion": "Acceptable; or ask which mediator explains the current improvement."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "Keyed option D says 'His elevated blood glucose' but the patient is female. The error sits in the key and could make a student reject it.",
+    "suggestion": "Change to 'Her'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "D states elevated blood glucose as fact, but the box gives no glucose or HbA1c value; the explanation itself only says the symptoms 'suggest' it.",
+    "suggestion": "Write 'Poorly controlled blood glucose may slow repair of the wound' or add a same-day glucose or recent HbA1c value to the box."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option that speaks about the patient, and the stem's 'recent symptoms' points straight to it.",
+    "suggestion": "Make all four options parallel."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "'New capillaries' in the stem maps directly to angiogenesis; this is definition recall, not cognitive level 2 / difficulty 2. A repeats the concept keyed in R01.",
+    "suggestion": "Retag as level 1 / difficulty 1, or describe the sprouts histologically and ask what drives them."
+   }
+  ]
+ }
+]

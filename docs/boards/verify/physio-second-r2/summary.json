@@ -1,0 +1,185 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "physio",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-physio-0150",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint and tooth finding are filler, and 'X^D' notation may show as a literal caret on the page.",
+          "suggestion": "Render the alleles as superscripts."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0145",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "'Extensively metabolized by hepatocytes' does not mean high first-pass extraction; a completely absorbed, slowly extracted drug can be fully metabolized yet have high oral bioavailability, so 'very low' does not follow from the facts given.",
+          "suggestion": "State that the liver removes about 90% of the drug on its first pass."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A and C give IV bioavailability as 'very low', which is impossible by definition, so the item is in effect a two-way choice.",
+          "suggestion": "Keep IV at 100% in the alternatives or use percentages, e.g., 'Oral about 10%; IV 100%', 'Oral 100%; IV 100%', 'Oral about 90%; IV 100%', 'Oral about 10%; IV about 10%'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Properties of a 'drug under study' are listed as the patient's history and findings.",
+          "suggestion": "Drop the patient box and put the drug facts in the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0136",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Neither the explanation nor the why line for B says why the oblique orientation resists intrusion.",
+          "suggestion": "Add that the angled fibers are placed in tension when the tooth is pushed apically."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0139",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "With intact membranes and no proton leak, ATP synthase can run very briefly on the leftover gradient, which a careful student could use to argue for B.",
+          "suggestion": "Ask what happens 'after the existing proton gradient has been used'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Isolated mitochondria are listed as a patient's current findings.",
+          "suggestion": "Drop the patient box and put the experiment in the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0130",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only option unrelated to sugar or acid, so it can be picked without knowing salivary functions; C and D also say nearly the same thing.",
+          "suggestion": "Use a subtler key such as 'Supplying calcium and phosphate to enamel', with distractors 'bicarbonate buffering', 'phosphate buffering' and 'clearing residual sugar'; update the why lines and cited fact."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0144",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Very low circulating insulin' in the box points directly to B, and A is not a credible option.",
+          "suggestion": "Replace A with a plausible alternative such as 'Fewer insulin receptors reach the cell membrane'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0143",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0149",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient box and the 'two unaffected children' detail add reading load without affecting the answer.",
+          "suggestion": "Shorten to the two couples' genotypes."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0138",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

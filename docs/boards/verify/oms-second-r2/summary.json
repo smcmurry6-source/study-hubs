@@ -1,0 +1,765 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oms",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oms-0153",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Based on the reviews by Sarikov 2014 and Tank 2025' names two review authors no student is expected to know; the key does not depend on them.",
+          "suggestion": "Drop the attribution from the stem and keep it in the citations."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Naming two reviews in the stem (Sarikov 2014, Tank 2025) is unlike a board item and the answer does not depend on them.",
+          "suggestion": "Drop the lead-in: 'What is the best management now?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0159",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D adds 'though its name resembles Streptococcus', which teaches nothing.",
+          "suggestion": "Delete the clause."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0101",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Position B appears in two options (B, D) and class II in two (A, D), while C, III appears once each; D is found by picking the most repeated halves.",
+          "suggestion": "Use a balanced grid: A/I, A/II, B/I, B/II (replace 'Position C, class III' with 'Position A, class I')."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the longest and most detailed option and spells out why it is right.",
+          "suggestion": "Shorten D to 'A cone-beam CT of the tooth and canal'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "'Observation with no further review' is a strawman.",
+          "suggestion": "D: 'Observation with yearly radiographic review'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0104",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "A's 'refer if not resolving within some weeks' is undefined, and it is the one hedged option beside two exact deadlines (6 months, 48 hours); three options also share 'Test and record it now', so B drops out at sight.",
+          "suggestion": "A 'refer if it has not resolved by about 4 to 6 weeks' (matching the cited fact), and vary the openings or give B testing now with a different follow-up."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Review authors named in the stem.",
+          "suggestion": "Drop 'Following the reviews by Sarikov 2014 and Tank 2025'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'within some weeks' in the key is vague.",
+          "suggestion": "B: 'refer if not resolving by about 4 to 6 weeks'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A speaks of 'numbness after extraction', but the previous item had him undergo coronectomy.",
+          "suggestion": "Say 'after third molar surgery'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0157",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The box gives the brand name Fosamax; the other boxes use generic names only.",
+          "suggestion": "Use 'alendronate' alone."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0156",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0158",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Pure recall of a definition, tagged cognitive level 2.",
+          "suggestion": "Cognitive level 1."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is pure recall (the box plays no part in the answer) but is tagged cognitive level 2.",
+          "suggestion": "Tag level 1, or drop the patient box."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0152",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0163",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "The explanation and D's why line teach that agitation points to hypercarbia. ATLS teaching is the reverse: agitation suggests hypoxia and obtundation suggests hypercarbia. The MFX-2 claim misreads a compressed source sentence.",
+          "suggestion": "Change to 'agitation suggests hypoxia (obtundation suggests hypercarbia)' in the explanation, D's why line and the MFX-2 record."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "D 'Watching breathing rate and full sentences' is garbled, and 'Mistaking monitoring for delay leads here' is odd prose.",
+          "suggestion": "Write 'Monitoring breathing rate and ability to speak in sentences' and rewrite the why line plainly."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "D, 'Watching breathing rate and full sentences', reads awkwardly.",
+          "suggestion": "D: 'Monitoring respiratory rate and ability to speak in sentences'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0171",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A and D say 'congenital defect' without 'heart', and C's 'with native disease' is meaningless.",
+          "suggestion": "Write 'congenital heart defect' and 'Bicuspid aortic valve under routine cardiology follow-up'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No quoted line supports the keyed condition (residual defect at a prosthetic patch); the quotes cover valves and the 6-month rule.",
+          "suggestion": "Add the ADA list sentence for residual defects."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "No patient box.",
+          "suggestion": "Acceptable as a standalone item, or add a short box."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No verbatim quote under IE-2 or IE-3 covers residual defects at a patch, hemodialysis grafts or bicuspid aortic valve; only the record claims do.",
+          "suggestion": "Add the AHA 2021 quotes for these three points."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0165",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "With malocclusion, retromolar bruising, limited opening and a negative panoramic film, the explanation never says to refer to OMS or a hospital for CT. It implies plain films in a clinic without CT finish the workup.",
+          "suggestion": "State that he should be referred for CT and surgical evaluation, and that the second view is the next imaging step on site."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'A second plain radiograph taken at right angles' does not say to what, and names no view; a panoramic image is not a single projection.",
+          "suggestion": "Name it: 'Add a posteroanterior mandible view'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Wait one week' and periapical films are throwaway options.",
+          "suggestion": "Offer a lateral cephalogram or occlusal film instead."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0161",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Pus and a 38.5 C fever make B obvious, and osteomyelitis at day 3 is not a serious competitor.",
+          "suggestion": "Acceptable; difficulty could be 1."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D says infection 'of the socket', although the cheek swelling, node and fever show it has spread beyond the socket.",
+          "suggestion": "D: 'Postoperative infection of the extraction site'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Phase is '-' on a diagnosis item; other items in this batch are also untagged.",
+          "suggestion": "Set phase dx here and fill the other missing phases."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0167",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "'Under ADA guidance' attributes the keyed step to the ADA, but excision after nondiagnostic incisional biopsies comes from the AHNS review (BX-5). The cited ADA records cover only cytology, staining and light adjuncts.",
+          "suggestion": "Delete 'Under ADA guidance' from the stem."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and B are adjuncts and D repeats what has failed twice, so C follows easily.",
+          "suggestion": "Offer 'observe and re-examine in 3 months' in place of B."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The stem says 'Under ADA guidance', but the ADA records cited cover only cytology, staining and light adjuncts; the advice to excise after repeated nondiagnostic incisional biopsies comes from the AHNS 2026 review (BX-5).",
+          "suggestion": "Drop 'Under ADA guidance' and ask 'Given two nondiagnostic incisional biopsies, which step is most appropriate?'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Two incisional biopsies of a 6 mm papule without removing it is clinically odd.",
+          "suggestion": "Make the lesion somewhat larger (e.g. 9 mm) or use one nondiagnostic biopsy that disagrees with the clinical impression."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A repeats what already failed and B and D are non-diagnostic adjuncts, so C is easy.",
+          "suggestion": "Add a believable alternative such as observation with re-examination in 2 weeks."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0160",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "key",
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A 39.7 C, tachycardic, lethargic patient with an eye swelling shut, against 'next week', 'send him home' and '48 hours', can be answered by common sense.",
+          "suggestion": "Use competing urgent actions, for example incise and drain then start IV-equivalent oral antibiotics with next-day review, or same-day oral surgery clinic."
+        },
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "The picture suggests sepsis (fever, tachycardia, BP 102/68 in a hypertensive patient, lethargy), for which the explanation itself says to call emergency services. 'Send him to a hospital specialist' does not say so and could mean he drives himself while dizzy.",
+          "suggestion": "Make B 'Call 911 for emergency hospital transfer' and align the why line."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A UK guideline is named for a US board item.",
+          "suggestion": "Drop the guideline name and the 39.5 C framing from the stem."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, C and D all delay or downgrade care for a lethargic, febrile patient with an eye swelling shut, so B can be chosen without any dental knowledge.",
+          "suggestion": "Include a believable urgent rival, e.g. 'Extract tooth 11, drain, start antibiotics and recheck tomorrow'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The key, 'Send him to a hospital specialist immediately', leaves open that a dizzy, lethargic, possibly septic patient gets himself there; the explanation says emergency services.",
+          "suggestion": "B: 'Call emergency services for immediate hospital transfer'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem keys on UK guidance for a US board exam, and 'My cheek swelled shut' is odd wording.",
+          "suggestion": "Drop the FGDP/FDS lead-in (cite it in the explanation) and use 'My eye is swelling shut and I feel dizzy'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0166",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only option that is a sign of the fracture and not a finding about the tooth, so it stands out as the exception without knowing the extraction indications.",
+          "suggestion": "Make the exception a tooth finding, such as 'a sound, firm tooth that helps stabilize the segments' or 'an intact restored crown'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A combines two findings although the stem says 'by itself'.",
+          "suggestion": "Use 'Purulent drainage' only."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0164",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'Based on Pickrell's review' asks students to know an author's paper and suggests the answer depends on it.",
+          "suggestion": "Delete the phrase; ask 'Which additional fracture pattern is most likely?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0168",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The other three options are plainly damaging, so the item is very easy.",
+          "suggestion": "Acceptable at difficulty 1; a retraction suture tied tightly through the nodule would be a subtler distractor."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0162",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "citation",
+        "current",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'According to a Cochrane review and Ghosh 2022' asks students to know specific papers.",
+          "suggestion": "Ask 'Based on current evidence, which statement about the gel is accurate?'"
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The fatal hypersensitivity cases quoted from Ghosh followed socket irrigation, not the gel, and Cochrane says the gel does not appear to cause adverse effects. B and its why line present the deaths as a gel finding.",
+          "suggestion": "Word B as 'intra-socket chlorhexidine has rare severe allergy reports' and say in the why line that the fatal cases involved irrigation."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "0.2% chlorhexidine socket gel is not a US product.",
+          "suggestion": "Note this in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The cited fatal reactions followed socket irrigation, not the gel, and the cited Cochrane review says intrasocket gels do not appear to cause adverse effects; yet the key pins 'rare severe allergy' on the gel 'according to' both sources.",
+          "suggestion": "Make the harm claim about intra-alveolar chlorhexidine in general: stem 'which statement about putting chlorhexidine in the socket is accurate', and explain that the fatal cases were with irrigation and that Ghosh extends the caution to intra-alveolar use."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0183",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation never says that cross-sectional imaging is recommended for implant planning, so it reads as if planning from a panoramic film with a 4 mm margin is enough.",
+          "suggestion": "Add 'CBCT is preferred; refer for it when possible'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'No anterior loop' is stated in both the box and the stem, and D's why line ('without support') is unclear.",
+          "suggestion": "Drop the repeat; end D's why line at 'gives up usable anterior bone'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Planning posterior implants with CBCT 'unavailable' may suggest that proceeding on a panoramic alone is acceptable; cross-sectional imaging is the usual standard. The margin is also not said to be measured from the implant's distal surface.",
+          "suggestion": "'Before CBCT is obtained, what preliminary margin ... from the implant's distal surface ...?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0180",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and D are mirror images and A names a palatal design, so the choice narrows quickly.",
+          "suggestion": "Replace A with a lingual envelope option that differs in another way, such as a split-thickness flap."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0176",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'Based on Khandelwal 2017' asks students to know a particular paper; the size and timing rule is general teaching.",
+          "suggestion": "Ask 'How should this opening be managed?'"
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'Based on Khandelwal 2017' asks the student to reason from a named review, which no board item does and which is not needed: 6 mm exceeds every cutoff in the cited record.",
+          "suggestion": "'How should this opening be managed?'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation and why lines lean on the same named review.",
+          "suggestion": "Say 'commonly cited cutoffs of about 3 to 5 mm'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0173",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Ventral face' and 'dorsal face' of an elevator are one technical note's terms. Students learn the concave (working) and convex surfaces, so the four options are hard to parse.",
+          "suggestion": "Write 'concave face on the root, convex face against the socket wall' and the matching variants."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Surrounding bone septum absent' does not say which septum or which root of tooth 30 remains.",
+          "suggestion": "Write 'Retained distal root of tooth 30; interradicular septum lost'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0179",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is direct recall of one muscle attachment.",
+          "suggestion": "Tag cognitive level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0177",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A periapical radiograph is often the first chairside film for a lost root; it loses here only because plain imaging was already inconclusive and CBCT is the most advanced option.",
+          "suggestion": "Say in the findings that a periapical film was also inconclusive."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0181",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "'According to Avila-Ortiz' is a false attribution. Avila-Ortiz 2014 pools differences between grafted and ungrafted sockets; 'up to about half, more on the facial side' comes from the narrative review in EXO-12.",
+          "suggestion": "Delete the attribution: 'if it were left ungrafted, which change in ridge width could follow?'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Up to about a tenth' is implausible and facial-greater resorption is widely known.",
+          "suggestion": "Use 'about a quarter' as the smaller amount."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The stem says 'According to Avila-Ortiz', but that meta-analysis (PPS-12) reports millimeter differences with ridge preservation. 'Up to about half, more on the facial side' comes from the other record (EXO-12, a narrative review), so the attribution is false.",
+          "suggestion": "Delete the attribution: 'If it were left ungrafted, which change in ridge width could follow?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0174",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The findings spell out the answer ('releasing cut at the mesiobuccal line angle', 'bone removed mesially past that line angle'), and nothing in the box supports any other option, so it is reading comprehension.",
+          "suggestion": "Describe it indirectly, for example by a diagram or 'suture line lies over the unfilled buccal defect' replaced with the bone-removal extent in mm, and add details that make B plausible."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

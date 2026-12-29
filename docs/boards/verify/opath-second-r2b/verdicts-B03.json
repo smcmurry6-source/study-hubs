@@ -1,0 +1,79 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Meal-time swelling with a negative film leading to ultrasound is a routine step; difficulty 3 looks high.",
+    "suggestion": "Tag difficulty 2."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The findings (BP 90/58, dizziness, weakness) carry a risk of adrenal crisis, and the explanation never says to send him to a physician promptly.",
+    "suggestion": "Add: 'Refer promptly for cortisol and electrolyte testing, and hold stressful dental treatment until evaluated.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'The pituitary puts out excess ACTH and alpha-MSH' is a common simplification; in adults the excess ACTH itself is the main driver at melanocortin receptors.",
+    "suggestion": "'Excess ACTH and related peptides from the same precursor stimulate melanocytes.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'May near a nonsmoker's' is awkward and easy to misread, and the '(3 years)' after the quoted question is odd.",
+    "suggestion": "Use 'may approach a nonsmoker's risk' in all four options and drop the duration tag."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The burning, marbled blanching and 38 mm opening suggest early submucous fibrosis, but the explanation does not say he needs examination, follow-up or referral.",
+    "suggestion": "Add one sentence on monitoring the mouth opening and referring these changes."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box never gives the histology of the first excision, so calling a recurrent nodule an irritation fibroma rests on appearance alone.",
+    "suggestion": "Add 'Prior pathology: irritation fibroma', and say in the explanation that the new specimen is also sent for histology."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The fractured cusp is the only abnormal dental finding, which points straight to B.",
+    "suggestion": "Acceptable; optionally add an unrelated dental finding elsewhere in the mouth."
+   }
+  ]
+ }
+]

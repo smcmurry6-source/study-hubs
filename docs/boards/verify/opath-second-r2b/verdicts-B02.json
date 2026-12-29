@@ -1,0 +1,101 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The chief complaint is a parent's words but does not say so.",
+    "suggestion": "'Mother says, \"He gets fevers and mouth sores almost every month.\"'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "'Front of mouth not yet examined' points to an anterior finding, and B is the only option naming the gums, so difficulty 3 is high.",
+    "suggestion": "Tag difficulty 2."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C (formalin) and D (center of an erosion) are basic handling errors, which leaves A versus B.",
+    "suggestion": "Replace one with 'Treat as oral lichen planus and reassess in 3 months'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The item asks for a percentage from a single review; the clinically useful point (image the neck and check thyroid function before any removal) is only in the explanation.",
+    "suggestion": "Consider asking what must be done before the mass is removed."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Flares often return again' is redundant, and the chief complaint has no duration.",
+    "suggestion": "B: 'Flares often return after she stops the daily drug'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Regular lemon drops' beside 'sugar-free gum' makes the exception obvious without any knowledge of Sjogren disease.",
+    "suggestion": "D: 'Sucking on lemon drops to stimulate saliva' (keep the why line saying they bring sugar and acid), or tag difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "C and the explanation do not say to re-examine the palate after he stops, to confirm that it resolves.",
+    "suggestion": "Add 'recheck the palate after cessation; biopsy if it persists'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

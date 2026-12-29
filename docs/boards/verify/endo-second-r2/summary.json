@@ -1,0 +1,401 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0184",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (reapply the splint and retest) is a weak distractor: nothing in the box suggests mobility, so few students will defend it.",
+          "suggestion": "Replace with a more tempting choice, such as starting revitalization now."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Tests the same point as R01 (open-apex avulsion: watch, no root canal treatment), so seeing one answers the other.",
+          "suggestion": "Change the follow-up findings in one of them so that necrosis with infection is present and treatment is the answer."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0191",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only D includes follow-up reassessment, which marks it as the fuller plan beside A.",
+          "suggestion": "A: 'Non-selective removal to hard dentin, restoration, and follow-up'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0187",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The findings report pain on accessing deeper pulp without saying whether local anesthetic was given, and no periapical radiograph is reported for a percussion-tender tooth about to be accessed.",
+          "suggestion": "State the anesthesia status (e.g., access begun without anesthetic, or pain despite a block) and add the radiographic finding."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0180",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "D reads '250 mg for 4 days' with no frequency, unlike the other options.",
+          "suggestion": "Write 'then 250 mg once daily for 4 days'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Azithromycin and clindamycin are kept for reactions with those three severe features due to higher resistance and C. difficile risk' blurs why they are used (severe allergy) with why they are second choice.",
+          "suggestion": "'Azithromycin or clindamycin is used only after those reactions; they are less preferred because of resistance and C. difficile risk.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0189",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The lead-in 'With adjacent control teeth tested first' is not needed for the answer and reads awkwardly; EPT results for the control teeth are not reported.",
+          "suggestion": "Drop the clause, or report control-tooth cold and EPT results in Findings and ask 'Which conclusion fits tooth 8?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0179",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The stem says 'Under ADA guidance', but the keyed reason (no blood supply to carry an oral drug into the necrotic canal) is AAE 2017 guidance (EN-20). The cited ADA guideline record (AB-3) gives a recommendation, not this mechanism, so students would credit the ADA with a rationale the item does not show it states.",
+          "suggestion": "Change to 'Under AAE guidance' or drop the attribution: 'Which reason best explains why local treatment comes first?'"
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The stem asks for the reason 'Under ADA guidance', but the no-blood-supply reason comes from the AAE 2017 guidance (EN-20). The ADA guideline (AB-3) advises against adjunctive antibiotics on benefit and harm grounds, not this mechanism.",
+          "suggestion": "Change the lead-in to 'Which reason best explains why local treatment comes first?' or attribute it to AAE guidance."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0188",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0186",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B (biofilm surviving the original disinfection) is excluded mainly by the word 'new'; the box does not say an earlier film showed healthy or healed apical tissues.",
+          "suggestion": "Add 'radiograph 1 year after treatment showed normal apical tissues'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0190",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The keyed false statement (B) is the only one with an absolute word ('requires'), a test-wise cue.",
+          "suggestion": "Reword, e.g., 'Symptomatic apical periodontitis is diagnosed from a widened PDL space on the radiograph'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0181",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the longest option and the only one that names the airway, so it is easy to spot without weighing the plans.",
+          "suggestion": "Trim B or mention the airway in a distractor (e.g., C: office drainage after confirming the airway is patent)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the longest option and the only one that names the airway, which mirrors the dyspnea in the box.",
+          "suggestion": "A: 'Hospital admission for airway monitoring and IV antibiotics, delaying drainage until swelling localizes'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-62's conditions note says not to key airway wording from that source; airway support rests only on the AB-4 claim, whose printed quote does not mention it.",
+          "suggestion": "Add a quote that supports airway risk going to the emergency department."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0200",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0198",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Which statement accurately compares expected outcomes?' never says which outcomes, and the box invites a patient-specific comparison of two teeth that both have periapical lesions, for which the pooled all-case Ng figures (75% strict, 77% retreatment) are not this patient's expected outcomes.",
+          "suggestion": "'In the pooled figures from the Ng et al. reviews, how does success of nonsurgical retreatment compare with that of primary treatment?' and say in the explanation that a preoperative lesion lowers both."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B (half) and D (both above 95%) are extreme and A (a redo beating loose primary success) is counterintuitive, so C can be reached by common sense.",
+          "suggestion": "Use closer distractors, e.g. 'about 15 points below strict primary success'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Phase 'fu' although this is pre-treatment counseling (R04 is tagged plan).",
+          "suggestion": "phase plan."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0195",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Apex locator readings are taken with a file in the canal, not 'during access'.",
+          "suggestion": "'Apex locator readings jump erratically during canal negotiation'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The three distractors are easy to reject once 'apical resorption' is read; difficulty 2 is generous.",
+          "suggestion": "Difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0193",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'When counseling with Ng et al. outcome reviews' is awkward.",
+          "suggestion": "'When counseling him from the Ng et al. outcome reviews, which statement ... is accurate?'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R02 (same fact record) already shows that strict and loose success differ, which removes C.",
+          "suggestion": "Replace C with another prognostic claim."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0197",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0196",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The lead sentence about extrusion has no bearing on the question, and the memory cue joins extrusion technique and chlorhexidine as if one followed from the other.",
+          "suggestion": "Drop the lead sentence; cue: 'CHX kills bacteria but cannot dissolve tissue or remove the smear layer'."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The lead-in about sodium hypochlorite extrusion has no bearing on any option and may suggest that chlorhexidine is being weighed as a safer substitute. The explanation and memory cue then bolt extrusion prevention onto a chlorhexidine fact ('Prevent NaOCl extrusion with technique, CHX cannot dissolve tissue'), which teaches a link that does not exist.",
+          "suggestion": "Drop the first sentence of the stem. Memory cue: 'CHX kills bacteria but dissolves no tissue and leaves the smear layer; NaOCl dissolves tissue, EDTA removes the smear layer.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0199",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the one generic 'look further and discuss' option among three committed actions.",
+          "suggestion": "Make it as specific as the others, e.g. 'Assess for a cause of persistent infection and offer retreatment options'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0194",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only non-interventional option among three active treatments.",
+          "suggestion": "Optionally make one distractor another waiting plan, such as review at 1 year with no earlier follow-up."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

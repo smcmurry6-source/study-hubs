@@ -1,0 +1,68 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "After a negative plain radiograph, ultrasound is the only new, noninvasive test offered, so the item is easy for difficulty 3.",
+        "suggestion": "Lower difficulty to 2, or offer sialography as a distractor."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'98.6 F' lacks the degree sign.",
+        "suggestion": "Write '98.6 \u00b0F (37.0 \u00b0C)'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A says 'instead of tissue biopsy' and D says 'reassure and recheck at 6 months', both self-evidently wrong for a lesion that persists in a heavy smoker, so C can be picked without knowing the ADA adjunct advice.",
+        "suggestion": "Write A as 'Collect brush cytology and biopsy only if it is abnormal', and D as 'Re-examine in 2 weeks before deciding'-type wording that stays clearly wrong on the 5-week history."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation credits 'NIDCR and ADA guidance' with saying light-based adjuncts depend on operator skill; that line is from the AHNS review.",
+        "suggestion": "Attribute it to AHNS, or cite the ADA's conditional recommendation against light-based adjuncts."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Must be biopsied ... immediately' is stronger than the cited 'should be reevaluated and considered for biopsy'.",
+        "suggestion": "Say 'should be biopsied or referred now'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chief complaint ('His front tooth never came in') is a parent's voice, not the patient's words.",
+        "suggestion": "Write 'My front tooth never came in' or label it as the mother's statement."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Alcohol now adds little risk' is implausible, so B and C are throwaways.",
+        "suggestion": "Vary the alcohol claim more subtly, for example 'alcohol matters only while he also smokes'."
+      }
+    ]
+  }
+]

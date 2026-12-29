@@ -1,0 +1,31 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "A and B restate the two terms in the stem, so D is very easy to spot.", "suggestion": "Make one supported statement less literal, e.g. 'Suppressed bacteria may resume growth once the agent is gone'."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The why line for A separates verruca from papilloma on histology, but the item gives no histology; the clinical clue is what separates them.", "suggestion": "Add that a solitary soft palate growth with slender finger-like projections favors papilloma clinically."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "A, B and C are implausible (anaerobes using up oxygen, fluid or saliva stripping oxygen), and the key (D) is the only coherent option and the longest, so no content knowledge is needed.", "suggestion": "Use believable mechanisms, e.g. 'The plaque matrix chemically binds oxygen', 'Acid from sugar fermentation removes dissolved oxygen', 'Crevicular fluid carries no oxygen to the deposit'."},
+    {"check": "rationale", "severity": "low", "detail": "In plaque the oxygen is used up largely by facultative species (streptococci, Actinomyces) as well as strict aerobes.", "suggestion": "D: 'Aerobic and facultative species use up the local oxygen', with the explanation to match."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "The box says 'granular' deposits, the main clue separating immune complexes from anti-basement membrane antibody (linear), but the explanation and the why line for B never say so and give a weaker 'scattered deposits' argument.", "suggestion": "Explanation and why B: 'Granular deposits mean lodged immune complexes; antibody against basement membrane antigen gives a smooth linear pattern.'"}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B (30S) and C (50S) visibly conflict, which narrows the choice to those two.", "suggestion": "Replace C with an effect that names no subunit, e.g. 'Stalling elongation of the growing protein chain'."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "Nucleic acids pumping, water channels flushing and autoinducers breaking down the agent are implausible; B is the only sensible choice and can be picked without knowing biofilm structure.", "suggestion": "Use believable wrong ideas, e.g. 'Matrix growth factors make cells divide faster than the agent kills them', 'Quorum signals turn the enclosed cells into endospores', 'Water channels dilute the agent below any active level'."}
+  ]},
+  {"id": "R08", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "B restates the stem ('resists heat sterilization' for 'why standard sterilization cannot guarantee inactivation') and is the only option that echoes 'sterilization'.", "suggestion": "B: 'Its misfolded protein shape is unusually stable to heat and chemicals'."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "B's claim that only bacterial ribosomes bind tRNA is obviously false, and its why line does not say so.", "suggestion": "Add to why B that every ribosome binds transfer RNA."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "The finding of normal uptake with poor killing rules out C and D at once, leaving B as the only killing mechanism.", "suggestion": "Replace D with 'Deficient myeloperoxidase in neutrophil granules'."}
+  ]}
+]

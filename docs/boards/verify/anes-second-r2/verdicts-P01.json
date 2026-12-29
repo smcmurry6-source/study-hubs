@@ -1,0 +1,164 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the only option that stops the injection (C continues treatment; A and D add a drug while the injection apparently goes on), so a student with no knowledge of toxicity can pick it. B also bundles two actions.",
+    "suggestion": "State in the stem that the dentist stops the injection, then ask what to do next, e.g. give oxygen and support airway and ventilation vs. give an anticonvulsant vs. give IM epinephrine vs. start lipid emulsion or lay her down and observe without oxygen."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Secure her airway' in a conscious, talking patient can read as advanced airway placement.",
+    "suggestion": "Use 'support her airway and ventilation with oxygen'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D alone carries the sweeping qualifier 'throughout the whole visit', which marks it as the odd one out.",
+    "suggestion": "Shorten D to 'End-tidal CO2 monitoring'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem asks for his upper limit of lidocaine from this cartridge formulation; the epinephrine ceiling caps real use near 400 mg. The explanation covers this, and 'based on the label' keeps the key single.",
+    "suggestion": "Optionally say 'the label's lidocaine dose limit' so it is not read as the amount that can actually be injected."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Every option carries a 'since ...' justification, and B to D are refuted by their own reasons (D's 'more injections will not numb' and C's 'first-line block' are plainly false claims), leaving A as the only sensible choice.",
+    "suggestion": "Drop the 'since' clauses and use bare actions: add a 4% articaine buccal infiltration; repeat the inferior alveolar block with the same solution; continue access and reassure him; stop and prescribe an antibiotic before rescheduling."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'The visit ends before the pulp of tooth 30 is removed' can suggest to a case-set taker that the keyed step in the previous item was to stop and reschedule (its option D).",
+    "suggestion": "Open with 'Despite supplemental anesthesia, treatment is completed at a later visit' or similar neutral wording that does not point back to stopping."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The standalone ibuprofen item in this batch (R06) states this key in its stem.",
+    "suggestion": "Do not let both appear in one set, or change R06's premise."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem states that ibuprofen 1 hour beforehand aids local anesthesia, which is exactly the key of R05 (same fact, LA-72); a student who meets this item first gets R05 free.",
+    "suggestion": "Rewrite the premise so it does not name the premedication's anesthetic benefit, e.g. 'the dentist prescribes ibuprofen for his pain before treatment', or drop one of the two items."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Single-step recall of the NSAID mechanism; the scenario is not needed to answer. Cognitive level 2 and difficulty 2 overstate it; phase is blank.",
+    "suggestion": "Tag level 1, difficulty 1, and set a phase."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Phase is blank.",
+    "suggestion": "Tag as planning."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The explicit 'before any solution was injected' removes both allergy options at once, so difficulty 2 is generous.",
+    "suggestion": "Consider difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Which pattern of risk for an exaggerated blood pressure response should the dentist consider' is convoluted, and the framing makes B (no change for either) implausible.",
+    "suggestion": "'Because of her medication list, which vasoconstrictors can cause an exaggerated blood pressure response?' with options epinephrine only / levonordefrin only / both / neither."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue 'levonordefrin is no way around epinephrine' is hard to parse, and the explanation advises avoiding the epinephrine combination without saying the same for levonordefrin.",
+    "suggestion": "'With a tricyclic, switching to levonordefrin does not avoid the interaction; avoid levonordefrin, and limit epinephrine.'"
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "The stem asks 'Which root' (singular) but D names two roots, so D can be discarded on grammar; D also repeats B and C, so the options are not mutually exclusive.",
+    "suggestion": "Ask 'Which root or roots ...' and use parallel options (mesiobuccal only; distobuccal only; palatal only; all three), or turn the item around and ask which additional block covers the root the PSA block can miss."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Only D can explain a falsely clear aspiration: C says blood flows back 'too freely', which contradicts the premise, and A and B are not believable mechanisms.",
+    "suggestion": "Replace A to C with plausible but wrong mechanisms, e.g. high arterial pressure keeping blood out of the needle; the vasoconstrictor already constricting the vessel around the tip; a self-aspirating syringe that creates no negative pressure."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "'Wide-gauge needle' is confusing because a larger gauge number means a narrower needle.",
+    "suggestion": "If a needle option stays, write 'large-diameter (25-gauge) needle'."
+   }
+  ]
+ }
+]

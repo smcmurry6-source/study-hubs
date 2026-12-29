@@ -1,0 +1,132 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "'Increased fatty acid oxidation' (A, B) is rarely chosen, so the item is mostly a choice between C and D.",
+    "suggestion": "Use 'increased oxidative phosphorylation' or another nearer metabolic distractor."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The patient has documented pulmonary edema and arrives short of breath, yet nothing says this needs prompt medical attention before dental care.",
+    "suggestion": "Add one explanation sentence saying active breathlessness from pulmonary edema calls for medical evaluation before denture work."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "A (greater sensitivity) and D (more glucose uptake) would both lower glucose, and B contradicts the stated rise in secretion, so C is the only option that can be true. It can be answered by logic without knowing about insulin resistance.",
+    "suggestion": "Use plausible mechanisms that could raise glucose, for example autoimmune loss of beta cells, delayed insulin release after meals, or excess glucagon-only action, or remove the 'increased secretion' finding from the lead-in and test its interpretation."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The why line for C rejects distributive shock only because no allergic exposure or reaction is recorded. That teaches that distributive shock is allergic; sepsis is a common distributive cause, can follow gastrointestinal illness and can also have vigorous contraction.",
+    "suggestion": "C: 'Distributive shock dilates vessels, as in anaphylaxis or sepsis, but nothing records an allergic reaction, fever or infection, while large fluid losses are documented.' Optionally add 'no fever or source of infection' to the record."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "Option D says 'His elevated blood glucose' but the case patient is female. The error sits only on the keyed option.",
+    "suggestion": "'Elevated blood glucose may slow repair of the wound.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for C talks about 'focusing on the gingiva alone', but neither option C nor the box mentions gingival bleeding.",
+    "suggestion": "C: 'Nothing in the history points to poor vitamin C intake, while thirst and frequent urination point to high glucose.'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option that describes fluid in the tissue, which is close to restating 'swelling'.",
+    "suggestion": "Acceptable at this level."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "'New capillaries extend' is the definition of angiogenesis, so this is vocabulary recall, not cognitive level 2.",
+    "suggestion": "Tag cognitive level 1, difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation and the D why line say a prolonged INR from reduced functional clotting factors points to vitamin K antagonism or a vitamin K problem. Liver disease and disseminated intravascular coagulation also lower these factors and prolong INR.",
+    "suggestion": "'A prolonged INR reflects a clotting factor problem, as with warfarin, vitamin K deficiency or liver disease; vitamin C deficiency bleeds through weak collagen and does not prolong INR.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A and C restate the same point (poor repair), and D is the only coagulation test option.",
+    "suggestion": "Replace A with another scurvy feature, such as gingival swelling, if a source supports it."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Gingival bleeding in a patient with marrow suppression who takes aspirin is left without a next step.",
+    "suggestion": "Add one explanation sentence: check a recent blood count and speak with the oncologist before invasive care."
+   }
+  ]
+ }
+]

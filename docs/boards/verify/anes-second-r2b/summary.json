@@ -1,0 +1,70 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anes",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anes-0161",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says 'Limited opening after a recent mandibular injection', but the box reports only an extraction of tooth 18 a week ago and no injection. It also attributes the trismus to needle passage or hematoma when surgery or postoperative infection could explain it.",
+          "suggestion": "Write 'Limited opening after recent surgery at tooth 18, with no fever or dysphagia, makes a closed-mouth block useful', or add the injection to the box."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B and C both say bone contact is required, which anyone who knows the block is closed-mouth and needs no bony landmark can drop as a pair; only D competes with A.",
+          "suggestion": "Replace B with a plausible drawback, such as inability to anesthetize the lingual nerve."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0148",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is already given in the stem, and B and C are palatal soft tissue injections that cannot numb a premolar pulp, so D is the only option that could work and needs no knowledge of the absent-MSA rule.",
+          "suggestion": "Use pulpal distractors, for example repeat middle superior alveolar block, repeat posterior superior alveolar block, and supraperiosteal infiltration at tooth 3, against anterior superior alveolar (infraorbital) injection."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why lines for B and C do not say why they fail, and B opens with 'This is also a palatal injection' although no palatal option comes before it.",
+          "suggestion": "B: The nasopalatine injection numbs only anterior palatal soft tissue, not premolar pulps. C: The greater palatine injection numbs posterior palatal soft tissue, not pulps."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No printed quote supports the key point that the anterior superior alveolar injection numbs premolars when the MSA nerve is absent; it appears only in the LA-30 conditions note.",
+          "suggestion": "Add the source sentence as a quote in LA-30."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

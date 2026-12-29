@@ -1,0 +1,14 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The findings say she is still lightheaded and slow, so continuing oxygen (A or D) is intuitive and only the reason is really tested.",
+    "suggestion": "Acceptable for the level; no change needed."
+   }
+  ]
+ }
+]

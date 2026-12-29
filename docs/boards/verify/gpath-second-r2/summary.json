@@ -1,0 +1,544 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (new collagen) has some support, since dense collagen also contributes to the pale look of a mature scar; C is still the best answer for the red-to-pale shift.",
+          "suggestion": "Keep C; let why D say collagen adds to the pallor but the loss of redness comes from vessel regression."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which diagnosis best fits the tissue of origin?' is awkward, and two sarcoma options make the item very easy.",
+          "suggestion": "Use 'Which diagnosis best fits these biopsy findings?' and replace A with another epithelial option."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0110",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Which interpretation does the biopsy most strongly favor?' does not say what is being interpreted (diagnosis, invasion, grade or stage); it cannot be answered with the options covered.",
+          "suggestion": "Ask 'How is this tumor's degree of differentiation best described?'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only D carries the nuanced 'even though the tumor has invaded' clause.",
+          "suggestion": "Make the options parallel, for example four plain grades or four grade-plus-reason pairs."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0139",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "'Node under N' is nearly self-evident from the letter, so A and B are weak.",
+          "suggestion": "Consider asking for the category of the liver deposit and the node in words rather than letter matching."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient box is not needed to answer.",
+          "suggestion": "Acceptable; or ask which mediator explains the current improvement."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0101",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "ambiguity",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "Keyed option D says 'His elevated blood glucose' but the patient is female. The error sits in the key and could make a student reject it.",
+          "suggestion": "Change to 'Her'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D states elevated blood glucose as fact, but the box gives no glucose or HbA1c value; the explanation itself only says the symptoms 'suggest' it.",
+          "suggestion": "Write 'Poorly controlled blood glucose may slow repair of the wound' or add a same-day glucose or recent HbA1c value to the box."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option that speaks about the patient, and the stem's 'recent symptoms' points straight to it.",
+          "suggestion": "Make all four options parallel."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "Option D says 'His elevated blood glucose' but the case patient is female. The error sits only on the keyed option.",
+          "suggestion": "'Elevated blood glucose may slow repair of the wound.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C talks about 'focusing on the gingiva alone', but neither option C nor the box mentions gingival bleeding.",
+          "suggestion": "C: 'Nothing in the history points to poor vitamin C intake, while thirst and frequent urination point to high glucose.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "'New capillaries' in the stem maps directly to angiogenesis; this is definition recall, not cognitive level 2 / difficulty 2. A repeats the concept keyed in R01.",
+          "suggestion": "Retag as level 1 / difficulty 1, or describe the sprouts histologically and ask what drives them."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0136",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "All three distractors eliminate themselves: A and B would lower blood glucose (the opposite of the finding), and C is directly contradicted by the box's 'increased insulin secretion'. D is reachable by reading alone.",
+          "suggestion": "Give data instead of the conclusion (e.g. high fasting glucose with high C-peptide) and use distractors that are all consistent with high glucose at first glance, e.g. autoimmune beta-cell loss, insulin receptor/post-receptor resistance in muscle and liver, excess glucagon from alpha cells, reduced renal glucose reabsorption."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A (greater sensitivity) and D (more glucose uptake) would both lower glucose, and B contradicts the stated rise in secretion, so C is the only option that can be true. It can be answered by logic without knowing about insulin resistance.",
+          "suggestion": "Use plausible mechanisms that could raise glucose, for example autoimmune loss of beta cells, delayed insulin release after meals, or excess glucagon-only action, or remove the 'increased secretion' finding from the lead-in and test its interpretation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0150",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B 'Reduced filling room for the ventricles' is unnatural wording, and ventricular filling is also reduced in hypovolemia, so a student can reasonably read B as describing the same thing as D.",
+          "suggestion": "Write B as 'External compression limiting ventricular filling' (or 'Pericardial fluid restricting ventricular filling')."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A vigorous ventricle is also typical of early septic (distributive) shock, which can follow a gastrointestinal illness; the C why line rules out only anaphylaxis.",
+          "suggestion": "Add 'afebrile, flat neck veins, pressure restored with IV fluid' to the findings and mention sepsis in the C why line."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for C rejects distributive shock only because no allergic exposure or reaction is recorded. That teaches that distributive shock is allergic; sepsis is a common distributive cause, can follow gastrointestinal illness and can also have vigorous contraction.",
+          "suggestion": "C: 'Distributive shock dilates vessels, as in anaphylaxis or sepsis, but nothing records an allergic reaction, fever or infection, while large fluid losses are documented.' Optionally add 'no fever or source of infection' to the record."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0144",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The key restates the biopsy line almost word for word ('chronic inflammation ... around foreign particles'); C and D contradict that line and A contradicts the cultures, so no pathology knowledge is needed.",
+          "suggestion": "Report raw histology (macrophages, multinucleated giant cells, lymphocytes and new collagen around refractile material) and ask which process or stimulus it represents, with options that each fit part of the picture."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0123",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D is ruled out outright by 'normal plasmin activity', so it does no work.",
+          "suggestion": "Report a functional finding (clot forms normally, then breaks apart under stress) and leave plasmin to be inferred from a second value."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0147",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A, C and D describe processes that do not exist (antithrombin, thrombin or factor XIII 'digesting' fibrin), and A is also excluded by 'no anticoagulant medications'. Only B is a real mechanism of clot breakdown.",
+          "suggestion": "Use real alternatives that could explain delayed oozing: factor XIII deficiency, reduced platelet aggregation, deficient alpha-2 antiplasmin, or ask what normally activates plasminogen with real activators/inhibitors as options."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls the heparin option the most tempting wrong answer although the box says he takes no anticoagulant.",
+          "suggestion": "Rewrite that sentence after the distractors are replaced."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the longest option and the only one about number; the others all start with 'Reduced' or 'Impaired' and describe synthesis or per-platelet function.",
+          "suggestion": "Shorten C to 'Reduced number of circulating platelets'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Gingival bleeding in a patient with marrow suppression who takes aspirin is left without a next step.",
+          "suggestion": "Add one explanation sentence: check a recent blood count and speak with the oncologist before invasive care."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0145",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the most cautious, hedged option. The pulmonary tuberculosis example in the explanation and B why line is odd for a submandibular node.",
+          "suggestion": "Make A or B equally hedged and cite tuberculous lymphadenitis rather than pulmonary disease."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0142",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Free radicals can also injure endothelium and increase permeability (and nitric oxide, itself a radical, dilates vessels), so B is not cleanly false.",
+          "suggestion": "Replace 'Vessel dilation and leakage' with an effect clearly unrelated to radicals, e.g. 'Fibrin deposition'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0149",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The patient has documented pulmonary edema and arrives short of breath, yet nothing says this needs prompt medical attention before dental care.",
+          "suggestion": "Add one explanation sentence saying active breathlessness from pulmonary edema calls for medical evaluation before denture work."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0125",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The receiving hospital' appears in the stem although the box never says she is being transferred; only a 'transfer record' is mentioned.",
+          "suggestion": "Add 'Being transferred between hospitals today' to the history."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0153",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only laboratory/coagulation option among three collagen-and-healing features, so it stands out as the exception.",
+          "suggestion": "Use one more blood-related but consistent feature, such as petechiae from fragile vessels."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem says both 'EXCEPT one' and 'Which is the EXCEPTION?', and the loose-denture box plays no part.",
+          "suggestion": "Shorten to 'Each of the following is consistent with scurvy EXCEPT:'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation and the D why line say a prolonged INR from reduced functional clotting factors points to vitamin K antagonism or a vitamin K problem. Liver disease and disseminated intravascular coagulation also lower these factors and prolong INR.",
+          "suggestion": "'A prolonged INR reflects a clotting factor problem, as with warfarin, vitamin K deficiency or liver disease; vitamin C deficiency bleeds through weak collagen and does not prolong INR.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and C restate the same point (poor repair), and D is the only coagulation test option.",
+          "suggestion": "Replace A with another scurvy feature, such as gingival swelling, if a source supports it."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0152",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "tags",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Why A and why D teach that thiamine deficiency causes mouth-corner cracks. The B vitamin classically tied to angular cheilitis is riboflavin (also niacin, pyridoxine, B12, folate); thiamine deficiency is taught as beriberi or Wernicke disease. The cited textbook line appears to be an outlier.",
+          "suggestion": "Replace thiamine in A and D with riboflavin (with a supporting fact record), or remove the claim that thiamine causes the fissures and say only that it does not cause macrocytosis."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Matching macrocytosis to folate or B12 is direct recall; level 3 / difficulty 3 is overstated.",
+          "suggestion": "Retag as cognitive level 2, difficulty 1-2."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'thiamine deficiency is linked here to' reads like a note about the source.",
+          "suggestion": "Rewrite in plain clinical terms."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0151",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Current Findings' holds last year's emergency summary; nothing about today's visit is current.",
+          "suggestion": "Move the episode to history and give today's vital signs under findings."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "'Increased fatty acid oxidation' is weak, so only the shock type is really tested.",
+          "suggestion": "Use a more tempting metabolic distractor, such as 'increased aerobic glycolysis' or 'metabolic alkalosis'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "'Increased fatty acid oxidation' (A, B) is rarely chosen, so the item is mostly a choice between C and D.",
+          "suggestion": "Use 'increased oxidative phosphorylation' or another nearer metabolic distractor."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

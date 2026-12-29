@@ -1,0 +1,56 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Recognizing a prion and recalling its mechanism is level 2.",
+    "suggestion": "Tag as cognitive level 2."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Antibody on fixed matrix targets' is awkward.",
+    "suggestion": "Write 'antibody binding an antigen fixed in the basement membrane'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is the only cautious, non-absolute conclusion; B and C both say sterility holds and D is implausible.",
+    "suggestion": "Phrase A as flatly as B and C, e.g., 'They are no longer considered sterile', and replace D."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "'Prior environmental isolate showed a tangled mat of filaments with cross-walls' is listed as the patient's current finding, although it is not a finding about him; it reads as contrived and tells the student the lung form is the other one.",
+    "suggestion": "Remove it from the box. If the contrast is wanted, put it in the stem as general knowledge or drop it."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The history says the lung infection is past, but the stem asks what form the organism would take in 'his infected lung'.",
+    "suggestion": "Ask what form it took during his lung infection, or make the infection current."
+   }
+  ]
+ }
+]

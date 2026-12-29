@@ -1,0 +1,89 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The stem says 'According to the ADA', but the cited support for A (salivary hydrolysis of Bis-DMA) is the Fleisch review, not the ADA page.",
+    "suggestion": "'According to current evidence summarized for dentists' or confirm the ADA page states it."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The phase tag is '-' on this and the other items in the batch.",
+    "suggestion": "Set phases or confirm the blank is intended."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only option that never replaces the fillings; A, B and D all end in replacing all three.",
+    "suggestion": "Make one distractor a no-replacement error, e.g., 'Keep them but remove the amalgam surface layer and seal with resin'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box lists 1.5% nickel next to a stem asking for the caution threshold, which signals the answer is below 1.5% and removes C and D.",
+    "suggestion": "Drop the laboratory-sheet line or change the alloy content to a value that does not bracket the options (e.g., 14%)."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The stem calls 5 mg/kg 'the ADA figure for a probably toxic dose', but the cited record (NRT-15) takes it from a 2017 review and notes the term is Whitford's; no ADA source is given for it. The ADA record supports only the 5-11 mg per application.",
+    "suggestion": "'Using the commonly cited probably toxic dose of fluoride: ...'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "0.5 mL is above the usual unit dose for a 3-year-old with primary teeth (0.25 mL), so the case normalizes a large dose.",
+    "suggestion": "Note in the explanation that 0.25 mL is typical for the primary dentition, or use an older/larger child."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "C is a well-known fact, so difficulty 2 looks high.",
+    "suggestion": "Set difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ }
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The category depends entirely on the cause of the dilaceration, but the box never excludes trauma to the primary predecessor, the most commonly taught cause, which would point to A (disruption).",
+        "suggestion": "Add 'No history of trauma to the primary or permanent teeth' and state that the crowding was at the root's position during root formation."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The D why line implies that the mechanism-based scheme has only malformation, disruption and deformation. The standard dysmorphology scheme also includes dysplasia (abnormal tissue organization), so the line does not explain why D is wrong.",
+        "suggestion": "D why: 'Dysplasia is abnormal organization of cells into tissue (e.g., dentin dysplasia); this root has normal tissue that was bent by force.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Tooth 6 has a negative cold test and a periapical radiolucency with no caries, trauma or other cause given; dilaceration alone does not explain pulp necrosis.",
+        "suggestion": "Drop the necrosis findings (make the dilaceration an incidental CBCT finding) or give a cause for them."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The patient is 9, but the chief complaint is a parent speaking and is not attributed.",
+        "suggestion": "Write: Mother reports, \"Her baby teeth are starting to loosen...\""
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The patient box does no work (the stem asks about drugs 'in general') and is clinically incoherent: a vasodilator tablet is prescribed but no cardiac or other indication appears in the history, and the chief complaint is not a realistic patient question.",
+        "suggestion": "Give a coherent case (e.g. stable angina with sublingual nitroglycerin) and ask about that drug's route, or remove the box."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The molecular-weight half is answerable without content knowledge ('below' a size cutoff is obviously better for passive diffusion than 'above'), so B and D fall at once. The 800 Da figure is a single-review cutoff, not something a student needs.",
+        "suggestion": "Replace the size axis with a tested contrast, e.g. which property or epithelium explains the sublingual advantage, or use four sites/properties without a numeric cutoff."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Despite one root outline' signals the counter-intuitive answer, and difficulty 3 looks high.",
+        "suggestion": "Shorten C to 'Two separate canals' and A to 'One wide central canal'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  }
+]

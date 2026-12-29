@@ -1,0 +1,887 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oper",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oper-0110",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only non-round figure among 1, 3.5, 10 and 30%.",
+          "suggestion": "Use values such as 1.5, 3.5, 7.5 and 10%."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "One-step recall; the patient box is not used.",
+          "suggestion": "Tag as cognitive level 1."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B's 'only' and C's 'irreversible pulpitis' make D easy to pick.",
+          "suggestion": "B: 'It usually resolves once potassium nitrate gel is added'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0113",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'With bonding delayed for a time' is vague and reads like a placeholder.",
+          "suggestion": "'After whitening ends and a waiting period has passed'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Delayed for a time' is vague beside the specific timings in the other options.",
+          "suggestion": "Write 'after a waiting period of one to several weeks', or keep it and say why no exact number is given."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Recall of an application interval is tagged cognitive level 3.",
+          "suggestion": "Cognitive level 1."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Recall of an application interval tagged cognitive level 3 with difficulty 1.",
+          "suggestion": "Tag as cognitive level 1."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0107",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R05, shown just before, plans silver diamine fluoride for E, F, K and L and pointedly leaves out T, which weakens the main distractor C here.",
+          "suggestion": "Put the tooth T item before the SDF items in the case."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The box says 'pain that wakes him at night twice last week'.",
+          "suggestion": "'pain that woke him at night twice last week'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only non-committal 'assess first' option; B, C and D each treat or watch the tooth with no assessment. It can be chosen without knowing that night pain contraindicates silver diamine fluoride.",
+          "suggestion": "Make the options competing actions of the same kind, e.g., silver diamine fluoride now, interim therapeutic restoration now, indirect pulp treatment, and pulpotomy or extraction after radiographic assessment."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem of R10 plans silver diamine fluoride for E, F, K and L only, which tells the student in advance that tooth T is different and strikes B.",
+          "suggestion": "Remove the tooth list from R10 or mention T's separate handling nowhere before this item."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The next item's stem says the arrested teeth are 'dark and hard', which confirms this key for anyone who can go back.",
+          "suggestion": "Order this item after the follow-up item, or word that stem as 'appear arrested'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B contains the keyed action; excavating first is optional rather than wrong, so B loses only for adding a step.",
+          "suggestion": "Replace B with a clearly different action, e.g. 'Restore it with composite over the soft dentin'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A student fresh from R10 may think reapplication must wait 6 months, and the explanation does not address this.",
+          "suggestion": "Add that the twice-yearly schedule does not bar earlier reapplication to a lesion that has not arrested."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0141",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only hedged option ('could still be'); A, B and D each say 'likely'.",
+          "suggestion": "Use the same certainty wording in all four."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B is incoherent for a negative film (false positives say nothing about a surface that shows no radiolucency). D's conclusion can be true at low prevalence, so only its reason makes it wrong.",
+          "suggestion": "Replace B with a claim about specificity that fits a negative film, and keep the reason clause in D explicit."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The pooled figures cover all imaging methods, not bitewings alone.",
+          "suggestion": "Say 'imaging (mostly radiographs)' in the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0192",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The key and the 'exactly 1.0 mm' trap rest on one review's 'generally considered' cutoff, which the stem does not give. Students are also taught 0.5 mm and 2 mm, and someone using 2 mm would pick D.",
+          "suggestion": "State the cutoff's source in the stem, or move the 1.0 mm tooth clearly to one side and test a management decision instead of a count."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0123",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (interim zinc oxide-eugenol) is a throwaway.",
+          "suggestion": "Replace it with compomer."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0124",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Hybrid composite is the everyday choice for a Class III, so the item is easy without the guideline.",
+          "suggestion": "Acceptable; difficulty could be 1."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0125",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only glass ionomer among two composites and amalgam.",
+          "suggestion": "Offer compomer instead of macrofilled composite."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0126",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Some operative texts advise a longer etch for sclerotic dentin, so B has some support; D remains best.",
+          "suggestion": "Say in B's why line that a longer etch has weaker evidence than roughening."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0175",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Without a bonding agent' and D's 'no bond to the tooth' make A easy.",
+          "suggestion": "Acceptable at difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0167",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "The stem calls it a deep Class I preparation on tooth 3, but the case box gives tooth 3 a mesio-occlusal lesion and R03 keys it as Class II. The item sits inside the case set and contradicts it.",
+          "suggestion": "Make it a standalone item about 'a deep Class I preparation in a molar' (not tooth 3), placed outside the case set."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and B both use one increment, and C is the familiar 2 mm rule.",
+          "suggestion": "Vary A, for example bulk placement of a conventional composite with a doubled curing time."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0183",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Lighten these teeth more readily than metal-containing stains' compares teeth with stains, and only D speaks to the organic-versus-metal contrast.",
+          "suggestion": "Write 'Why does it remove this discoloration more readily than metal-containing stains?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0137",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and D are weak and the stem fixes the amount of sugar, so A follows easily.",
+          "suggestion": "Acceptable at difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0196",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A, B and D (scrub adhesive into cement, etch through it, silanate it) are not credible; any student knows to clean off temporary cement, so the teaching point (even eugenol-free residue lowers the bond) is never tested.",
+          "suggestion": "Make the competitor real: 'Leave it, since eugenol-free cement does not affect resin bonding', 'Remove it with the phosphoric acid etch alone', against 'Clean it off mechanically before bonding'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 overstates a single recall step.",
+          "suggestion": "Tag level 1 or 2 unless the options are strengthened."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0206",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "current",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The stem says 'the ADA figure for a probably toxic dose', but no cited ADA record gives one; the 5 mg/kg comes from a 2017 review (NRT-15), and that record notes 'probably toxic dose' is Whitford's term. The attribution is unsupported.",
+          "suggestion": "Drop 'ADA': 'Using the usual probably toxic dose of fluoride, ...', or cite an ADA page that states 5 mg/kg."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "0.5 mL is the upper end of the ADA range and twice the usual unit dose for a primary dentition (0.25 mL), so it models a large dose for a 3-year-old.",
+          "suggestion": "Use 0.25 mL (about 5.7 mg, about 8% of 70 mg) and rebuild the options, or say in the rationale that 0.25 mL is usual."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The stem calls 5 mg/kg 'the ADA figure for a probably toxic dose', but the cited record (NRT-15) takes it from a 2017 review and notes the term is Whitford's; no ADA source is given for it. The ADA record supports only the 5-11 mg per application.",
+          "suggestion": "'Using the commonly cited probably toxic dose of fluoride: ...'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "0.5 mL is above the usual unit dose for a 3-year-old with primary teeth (0.25 mL), so the case normalizes a large dose.",
+          "suggestion": "Note in the explanation that 0.25 mL is typical for the primary dentition, or use an older/larger child."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0200",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 3 is too high for direct recall of 'reparative dentin'; the clinical box is not needed.",
+          "suggestion": "Tag difficulty 1 or 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0204",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "B and C differ only in GRADE strength ('conditional' vs 'strong'), so a student who knows the paste should not replace fluoride can still miss it; recalling recommendation strength is trivia, not a clinical decision.",
+          "suggestion": "Ask what to do: 'Which reply is best?' with apply 5% NaF varnish or APF gel (key), CPP-ACP instead of fluoride, CPP-ACP alone at home, watch without treatment."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0193",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The stem credits 'ADA selective caries removal principles' with the rule that margins go to hard dentin while the pulpal wall stays firm. The cited ADA record (RST-2) only defines selective removal as to soft or firm dentin; the two-wall endpoint comes from a 2023 BDJ guide (RST-7, marked partial).",
+          "suggestion": "Delete 'ADA': 'Following current selective caries removal principles ...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0201",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "'While avoiding tooth damage' states the deciding criterion; a blunt tip dragged, not pushed, is then obvious without any dental knowledge.",
+          "suggestion": "Ask 'Which tactile technique is recommended for judging the activity of the root surface on tooth 28?' and leave damage to the rationale."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0197",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Given a manufacturer's reduction guidance' refers to guidance the student is never given, and it is not said whether 0.8 mm is the clearance after preparation or can still be increased (the patient is only asking for a crown).",
+          "suggestion": "Write: 'After preparation, tooth 31 has 0.8 mm of occlusal clearance and no more can be gained. Which ceramic crown is most appropriate?'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation cites 'a 2021 Dent J paper', which means nothing to a student.",
+          "suggestion": "Give the figure without naming the paper."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'0.8 mm occlusal clearance' does not say whether this is the most that can be obtained after preparation, and 'Given a manufacturer's reduction guidance' refers to guidance the stem never states.",
+          "suggestion": "Write 'only 0.8 mm of occlusal clearance can be achieved after preparation' and 'Based on manufacturers' minimum reduction guidance'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The stem invokes a manufacturer's guidance, but the lithium disilicate figure in the explanation and why A comes from a 2021 paper.",
+          "suggestion": "Say the lithium disilicate figure is from the literature."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0205",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0195",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0212",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option that never replaces the fillings; A, B and D all end in replacing all three.",
+          "suggestion": "Make one distractor a no-replacement error, e.g., 'Keep them but remove the amalgam surface layer and seal with resin'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0222",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The key holds only as a report of the 2017 review; it pooled restorations of any surface count, and ART does better on single-surface lesions like the one in this box.",
+          "suggestion": "Add one line in the explanation that single-surface ART results are better than the pooled figure."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is recall of one review's finding; level 3 / difficulty 3 is high.",
+          "suggestion": "Retag level 1 or 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0214",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box calls the cavity 'deep' but gives no remaining dentin thickness. Standard operative teaching still places a liner or base under amalgam when little dentin remains, so 'omit' rests on an unstated condition and may teach that depth does not matter.",
+          "suggestion": "State an adequate thickness, for example about 1.5 mm of sound dentin remaining, or call the cavity moderately deep, and say in the explanation that very deep cavities are still lined for other reasons."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The hedged 'unlikely to harm' contrasts with 'readily harm' and the false claim in C.",
+          "suggestion": "Tone A's wording so both options are equally measured."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0210",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'A clinic switches to precapsulated amalgam' has nothing to do with the question, and the item is pure number recall.",
+          "suggestion": "Drop the first sentence."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0218",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem says 'According to the ADA', but the cited support for A (salivary hydrolysis of Bis-DMA) is the Fleisch review, not the ADA page.",
+          "suggestion": "'According to current evidence summarized for dentists' or confirm the ADA page states it."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The phase tag is '-' on this and the other items in the batch.",
+          "suggestion": "Set phases or confirm the blank is intended."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0209",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0215",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box's '1.5% nickel' hints that the threshold sits just below it, which favors B.",
+          "suggestion": "Leave the alloy's nickel percentage out of the box."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A manufacturer labeling threshold is low-yield, and the stem has already decided on a nickel-free material, so the number changes nothing for this patient.",
+          "suggestion": "Consider asking which material to choose or how to confirm the allergy."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box lists 1.5% nickel next to a stem asking for the caution threshold, which signals the answer is below 1.5% and removes C and D.",
+          "suggestion": "Drop the laboratory-sheet line or change the alloy content to a value that does not bracket the options (e.g., 14%)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0213",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0219",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0211",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "One recalled number times eight; level 3 / difficulty 3 is high. The 60 kg weight is unused.",
+          "suggestion": "Retag level 2 and remove the weight."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0226",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The exception is a very widely known fact, so the item is easy.",
+          "suggestion": "A subtler false statement, such as one about sensitivity rising at lower concentrations, would test more."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "C is a well-known fact, so difficulty 2 looks high.",
+          "suggestion": "Set difficulty 1."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0225",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Eugenol-free temporary cement cleaned off' matters mainly for resin bonding and points toward D.",
+          "suggestion": "Drop that finding, or keep it and accept the cue."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Choosing resin cement for a thin etchable ceramic is standard recall-and-apply; difficulty 3 is high.",
+          "suggestion": "Retag difficulty 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

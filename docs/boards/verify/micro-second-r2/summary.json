@@ -1,0 +1,707 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "micro",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-micro-0101",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B contradicts the dentin radiolucency in the box, C cannot explain a difference and A predicts the opposite picture, so D (also the longest, with the only qualifier) can be reached by logic alone.",
+          "suggestion": "Use distractors that could explain a wide hidden lesion, such as 'Lateral spread confined to the enamel surface', 'Higher critical pH of enamel than of dentin' and 'Acid production beginning in the pulp'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Once it is exposed' suggests dentin demineralizes only after cavitation; acid reaches dentin through porous enamel first, and spread along the dentinoenamel junction also explains the picture.",
+          "suggestion": "Say 'once the lesion reaches dentin'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0161",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B and C are not units of sucrose although the stem asks for a unit 'from the sucrose', so they are dead options and the item is a coin flip between A and D. 'Dextran' (a glucan) also points to glucose.",
+          "suggestion": "Ask for enzyme-product pairs, for example glucosyltransferase makes glucan from glucose, against three plausible mispairings, or ask which dietary sugar is the substrate for extracellular glucan (sucrose, lactose, fructose, glucose)."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is direct recall.",
+          "suggestion": "Retag level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0164",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The standard term 'acquired pellicle' never appears.",
+          "suggestion": "Name the pellicle in the explanation and memory cue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0119",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Every distractor is refuted by the stem itself: C contradicts the opposite ratios, D contradicts the same pattern at three standardized visits, and B is not a mechanism. A can be picked with no microbiology.",
+          "suggestion": "Offer competing biological explanations, for example differences in saliva flow setting the ratio, faster shedding of enamel than of mucosa, or species X being a strict anaerobe favored on the exposed cheek, and keep differences in receptors and local conditions as the key."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0163",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A, C and D are not about producing anything, so B is easy to find.",
+          "suggestion": "Add a competing acid-related option, such as a higher proportion of non-fermenting species."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only B repeats the stem's 'soft plaque', and 'hardening' is the obvious opposite of soft.",
+          "suggestion": "Write B as 'Supplying the calcium phosphate that forms calculus'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation's second sentence about water loss does not help explain the key.",
+          "suggestion": "Say instead that calculus needs calcium and phosphate from saliva or crevicular fluid."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Memory T cells return and activate macrophages' is awkward wording.",
+          "suggestion": "'Memory T cells respond on re-exposure and activate macrophages'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Neutrophils following C5a are not the usual picture of delayed contact dermatitis, which the case describes; students may link the two. The stem also nearly defines chemotaxis.",
+          "suggestion": "Move the item to an infection vignette, or say it is a separate, secondary inflammation; retag level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'After switching alone' is hard to parse.",
+          "suggestion": "'If class switching is the only change, which region...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0156",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The key is the only option that concerns killing after uptake, so the item is easier than difficulty 3 suggests.",
+          "suggestion": "Add a second intracellular-killing option (e.g. failed phagosome-lysosome fusion or myeloperoxidase deficiency) and lower the difficulty."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0169",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0160",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The key only restates the premise ('the infectious protein itself resists heat sterilization' for why sterilization cannot inactivate it) and is the only option that echoes 'sterilization'.",
+          "suggestion": "Ask which property of the agent explains the resistance, e.g. key 'Infectivity resides in a misfolded protein shape that survives routine heat', with parallel options that also mention heat (spore coat resists heat, viral capsid resists heat, biofilm blocks heat)."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D ('The protein repairs itself after heating') is not a believable mechanism.",
+          "suggestion": "Replace it with a plausible misconception such as 'Its nucleic acid is unusually heat stable'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0140",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "tags",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Two distractors are dead on the wording alone: B (first acquisition) is ruled out by the stem's 'from carriage', and A (more bacterial competition) is the mirror opposite of the key.",
+          "suggestion": "Replace A and B with live causes of thrush the history can be checked against, e.g. reduced salivary flow, inhaled corticosteroid suppression of local immunity, denture-related mucosal trauma."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "A one-step antibiotic-then-thrush association does not merit cognitive level 3 and difficulty 3.",
+          "suggestion": "Lower to level 2, difficulty 1-2."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem's 'from carriage to symptomatic disease' rules out B (first acquisition), A is the reverse of D and works against the premise, and the box points straight at antibacterials, so D needs almost no knowledge.",
+          "suggestion": "Ask 'Which change best explains why symptoms appeared now?' and use live alternatives, e.g. reduced salivary flow, neutrophil suppression by the antibacterial, selection of drug-resistant Candida, loss of resident bacteria."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 3 overstates a one-step item.",
+          "suggestion": "Difficulty 1 or 2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0166",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A, B and D give matrix parts invented actions (pumping, breaking down, flushing), so C is the only believable option.",
+          "suggestion": "Use real tolerance mechanisms as distractors, e.g. slower growth of deep cells or shared resistance genes, and ask specifically about the matrix."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0131",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "current",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "The explanation and why lines say either drug impairs peptide bond formation. Board pharmacology teaches that macrolides such as azithromycin mainly block translocation/the exit tunnel; peptide bond inhibition is the clindamycin mechanism.",
+          "suggestion": "Change A to 'Blocking movement of the growing peptide or peptide bond formation at 50S' or state that clindamycin blocks peptide bond formation and azithromycin mainly blocks translocation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'NOT be expected from either drug' can be read as 'not from one of the two'.",
+          "suggestion": "Write 'Which effect is produced by NEITHER drug?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0165",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "None of the distractors is believable: anaerobes do not consume oxygen (C), and saliva or crevicular fluid 'stripping' oxygen (B, D) are invented, so A can be chosen without knowing the content.",
+          "suggestion": "Use plausible alternatives, e.g. crevicular fluid lowering the pH, saliva supplying fermentable sugar to obligate anaerobes, anaerobes switching to oxygen respiration, the matrix allowing aerobes to fix nitrogen; or ask which change in the community comes first."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0158",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A process that both disinfects an instrument and is bacteriostatic on residual bacteria is a contrived scenario.",
+          "suggestion": "Frame it as a product label claim for a surface disinfectant."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0168",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A repeat culture cannot show 'no growth' only hours after antibiotics start.",
+          "suggestion": "Write 'a repeat blood culture drawn at that time later shows no growth'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A blood culture cannot be read as 'no growth' within hours of antibiotic start.",
+          "suggestion": "'... his fever spikes; a blood culture drawn at that time later shows no growth.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box states gram-negative infection and only D names a gram-negative structure.",
+          "suggestion": "Consider adding a second gram-negative envelope component (e.g. O antigen or porin) as a distractor."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0154",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and B why line miss the decisive clue: antibody to a fixed basement membrane antigen deposits in a linear pattern, whereas immune complexes are granular.",
+          "suggestion": "Add the linear-versus-granular contrast to the B why line."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0175",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The direct product of reverse transcription on the RNA template is first an RNA-DNA hybrid; 'single-stranded DNA' is the usual teaching and no option offers the hybrid, so the key stands.",
+          "suggestion": "Ask which 'first DNA product' is made from the genome."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "A basic virology recall item tagged phase dx.",
+          "suggestion": "Leave phase blank or re-tag."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0187",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (active repair) and B (multiplying during an autoclave cycle) are implausible, so the item is easier than its difficulty 2 tag.",
+          "suggestion": "Use more believable reasons, e.g. 'Their thick chitin wall blocks steam' or 'Their waxy mycolic acid layer resists heat', or tag difficulty 1."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A (lipopolysaccharide outer membrane), B (active metabolism) and especially D (multiplying during the cycle) are not believable, so C is the only option a student can seriously pick.",
+          "suggestion": "Use plausible resistance mechanisms as distractors: a polysaccharide capsule that keeps out steam; a mycolic acid-rich wall; a thick peptidoglycan wall with teichoic acids."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0178",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box says the environmental isolate was a mat of septate filaments, then asks for the form in the lung. That rules out A and signals dimorphism. The finding is not a plausible patient finding, and the chipped tooth and complaint have nothing to do with the question.",
+          "suggestion": "Delete the environmental isolate line and either drop the patient box or make it relevant (e.g. a current pulmonary histoplasmosis workup, or an oral ulcer with a biopsy pending)."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "C 'Chains of pseudohyphae' is redundant, since a pseudohypha is itself a chain. The stem also asks about 'his infected lung' when the infection is past.",
+          "suggestion": "Write C as 'Pseudohyphae' and use a current infection or past tense."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0173",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Recording HIV infection from a biopsy, and reassurance with 'no further workup', are easy to discard.",
+          "suggestion": "Use e.g. 'Prescribe topical antifungal and recheck in 2 weeks' as one distractor."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Biopsy confirms Epstein-Barr virus consistent with oral hairy leukoplakia' is awkward.",
+          "suggestion": "'Biopsy shows Epstein-Barr virus in the lesion, confirming oral hairy leukoplakia.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0185",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem sets up the paradox ('elevated WBCs yet... heightened risk') and only C resolves it, in matching words ('despite the high total count'). C can be picked by wording alone.",
+          "suggestion": "Trim C to 'Too few normally functioning neutrophils' and remove 'elevated WBCs yet' from the stem (the box already reports the count), or give another option its own explanation of the high count."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem sets up the paradox 'elevated WBCs yet ... risk', and only B answers it, repeating 'high total count'.",
+          "suggestion": "Trim B to 'Too few normally functioning leukocytes' and remove 'yet' framing from the stem, or give distractors that also address the high count (e.g. excess leukocytes suppressing antibody production; excess leukocytes consuming complement)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A high WBC count in a patient on cytotoxic chemotherapy is possible but atypical and may puzzle students.",
+          "suggestion": "State that chemotherapy has just begun."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0171",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "70S versus 80S is basic recall, and A and D are implausible.",
+          "suggestion": "Tag difficulty 1."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Tetracycline selectivity also depends on active uptake by bacteria, which the explanation omits.",
+          "suggestion": "Add one sentence that bacteria also actively concentrate the drug."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0183",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0176",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'(including the 2020 hepatitis C update)' adds clutter that is only needed by the why line for D, and the explanation does not mention that a non-immune worker needs prompt postexposure prophylaxis.",
+          "suggestion": "Cut the parenthesis from the stem and add a sentence on HBIG plus vaccine."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'(including the 2020 hepatitis C update)' is irrelevant to the HBV percentages asked and reads as an editor's note.",
+          "suggestion": "Cut it: 'According to CDC guidance, ...'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Hepatitis A-positive blood is a weak option for a needlestick question.",
+          "suggestion": "Use 'HBsAg-negative, anti-HBs-positive blood' or HIV-positive blood."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0186",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0174",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Verruca vulgaris (HPV 2 and 4) can look like this clinically, and why A separates it only by histology, which the box does not give.",
+          "suggestion": "Add a biopsy line (sharp finger-like epithelial projections, no evident koilocytes or keratohyaline granules)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0188",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Identifying a prion from 'no DNA or RNA' and recalling that it refolds host protein is two-step recall, so cognitive level 3 is high.",
+          "suggestion": "Tag cognitive level 2."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "'Resists heat, chemicals, and radiation' and 'sponge-like holes' closely follow the OpenStax wording.",
+          "suggestion": "Reword, for example 'survives routine sterilization and leaves vacuoles in brain tissue'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

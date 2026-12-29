@@ -1,0 +1,120 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "A standard design-identification vignette is level 2, not level 3.",
+        "suggestion": "Set cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the only option that turns to the between-arm comparison, which general trial sense points to without knowing the Hawthorne review.",
+        "suggestion": "Let one distractor also judge by the gap between arms but give a wrong reason (e.g. the effect cancels exactly)."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A and C both say group data may not describe an individual, so the pair can be discarded together.",
+        "suggestion": "Replace C with an accurate point of a different kind, such as 'It is quick and can use existing data'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The patient box adds nothing to the calculation, and '(6 months)' is an odd duration for a question about a rinse's value.",
+        "suggestion": "Drop the box, or remove the duration and keep only what frames the question."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chief complaint 'Medicaid drops adults' does not sound like a patient and frames the policy issue for the student.",
+        "suggestion": "Use 'My tooth hurts with cold, and I heard Medicaid will not pay now that I am an adult.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the longest option.",
+        "suggestion": "Shorten to 'Yes; EPSDT applies until she turns 21'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the overlap of the two good features (central randomization in A and B, masked examiners in A and C), and posting the list at reception is an obvious strawman.",
+        "suggestion": "Make C a subtler concealment failure, e.g. an open numbered list held by the enrolling surgeon or unsealed envelopes."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B is refuted by the stem itself, which already compares users and nonusers.",
+        "suggestion": "Replace B with 'It cannot adjust for tobacco or alcohol use in the analysis'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Higher supplement use appears more common' is garbled.",
+        "suggestion": "Write 'Supplement use appears more common'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A, C and D all judge something about the review, while B alone judges the clinic's own results, so the exception stands out without knowing the five steps.",
+        "suggestion": "Word all four without 'review' or 'clinic', e.g. 'Judging risk of bias', 'Judging whether care outcomes improved after the change', 'Judging precision of the estimate', 'Judging size of the effect'."
+      }
+    ]
+  }
+]

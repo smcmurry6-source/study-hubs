@@ -1,0 +1,273 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Pure number recall tagged cognitive level 3; the patient box plays no part.",
+          "suggestion": "Tag level 1, and drop the box or make the try-in finding matter."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0209",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0198",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Epulis fissuratum is not a hard-palate finding, so the stem wording removes A.",
+          "suggestion": "Use another palatal finding, e.g. 'nicotine stomatitis' or 'torus palatinus'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0190",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Neither the box nor the stem says a removable partial denture is planned, so 'these mandibular bases' has no referent and the distal-extension design has to be inferred.",
+          "suggestion": "Add 'A mandibular bilateral distal-extension removable partial denture is planned; the framework has been made' and keep the first premolars stated as present."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Recall of the purpose of a technique tagged level 3.",
+          "suggestion": "Tag level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0204",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and C (cement 'crushed') are weak beside the two fulcrum options.",
+          "suggestion": "Use 'tensile failure from porcelain fracture of pontic 28' or 'tooth 27 intruding away from the retainer'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0189",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'penicillin rash' is run into the edentulous-history line.",
+          "suggestion": "Give the allergy its own line."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0203",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only hedged, favorable statement, so it is somewhat guessable.",
+          "suggestion": "Make one distractor similarly hedged, e.g. 'It is an observation, but shortfalls can be offset only by implants'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0195",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0207",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Consistently originate' generalizes one in vitro study; load position and equal connector size are not stated.",
+          "suggestion": "Add 'loaded midway between the pontics, with connectors of equal size'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option without a symptom or complication, so it is very easy.",
+          "suggestion": "Acceptable at difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0218",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The phase tag is '-' on this and the other items in the batch.",
+          "suggestion": "Set phases or confirm the blank is intended."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0212",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C and D are the same material with a different cure mode, so only A or B is a real choice.",
+          "suggestion": "Replace D with 'Polyethyl methacrylate, autopolymerized'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0214",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A projected '100%' 15-year survival is prominent in the explanation and may be remembered as fact.",
+          "suggestion": "Say 'the highest estimated survival' and drop the 100% figure."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0210",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The memory cue and why B say grooves cannot rescue a taper of 20 degrees or more, but the cited TPR-6 lists auxiliary features as indicated for preparations converging more than 20 degrees; the 'no gain' finding is a secondhand in vitro statement. As written it teaches an absolute that its own source contradicts, and makes B arguable.",
+          "suggestion": "Cue: 'Over-tapered prep: fix the taper first; grooves are only an adjunct when walls cannot be made more parallel.' Soften why B and the explanation to match."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option that addresses the single out-of-range number in the box.",
+          "suggestion": "Accept, or put a numeric change in a distractor too (e.g., 'Increase convergence to 30 degrees for seating')."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

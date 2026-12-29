@@ -1,0 +1,701 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pubh",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pubh-0105",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks whether Medicare will pay; A, B and D all say it will in some way and only C says it will not, so C stands out as the odd one.",
+          "suggestion": "Give two 'covered' and two 'not covered' options, for example 'Not covered until her Part B deductible is met' or 'Not covered because root surfaces are billed to Part D'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the only option that says Medicare does not pay; B, C and D all describe some route to payment.",
+          "suggestion": "Make one distractor another 'no', e.g. 'No, but only because she also has Medicaid'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0106",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C ('with no records shared by her providers') is contrived and easy to discard, and it repeats B's treatment wording.",
+          "suggestion": "Replace with a realistic limit, such as 'Extraction of tooth 30 only, never treatment that keeps the tooth'."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "C ('with no records shared by her providers') is a contrived option nobody would choose, and it nearly repeats D, pointing to the key.",
+          "suggestion": "Replace with 'Nothing, because the statutory exclusion applies to any treatment of teeth'; keep the coordination requirement in the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0107",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "B, 'an added benefit whose dental coverage each plan chooses to set', is muddled.",
+          "suggestion": "'Through an optional extra benefit that some plans choose to offer'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only permissive option; C and D impose a federal requirement or cap and B is not a Part C route.",
+          "suggestion": "Make one distractor permissive too, e.g. 'Through a rider her state Medicaid program adds to the plan'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the longest option and the only one that denies a federal or Medicare rule.",
+          "suggestion": "Shorten B to 'What her state chooses to offer adults' and vary the distractors."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B, C and D are easy to reject ('enough on its own', 'reserved for children'), so A follows by elimination.",
+          "suggestion": "Add a closer distractor, such as a single yearly varnish application."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A ('enough on its own') and B ('reserved for') are worded as absolutes and D is clearly pediatric, so C stands out.",
+          "suggestion": "Offer interval alternatives, e.g. 'one varnish application a year is sufficient'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "R05's explanation already says varnish is the only professional option under age 6, so the two items overlap if served close together.",
+          "suggestion": "Keep R05 away from this item, or cut that sentence from R05."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0173",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "tags",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C shares its first half with A and its 'swallow' with D, so the key can be assembled from the options.",
+          "suggestion": "Vary A, for example 'Let it dissolve, then rinse the mouth with water'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The phase tag is '-'.",
+          "suggestion": "Set it to prev."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and B share the same opening, and 'spit out' is easy to discard for a prescribed supplement, so test-wise students land on B.",
+          "suggestion": "Give C or D the 1 to 2 minutes too, e.g. 'Let it dissolve 1 to 2 minutes, then rinse with water'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation gives an NNT of 20 without saying that the trial's interval includes no effect, so the NNT is not established.",
+          "suggestion": "Add one sentence: because the risk ratio's interval includes 1, this NNT is only a point estimate."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0111",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, C and D all claim a significant result and only B says 'not statistically significant', so B stands out as the odd one.",
+          "suggestion": "Give one distractor the right verdict with a wrong reason, for example 'Its limits are unequal around 0.75, so the reduction is not significant'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0114",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The three distractors each let one component dominate; only B combines them.",
+          "suggestion": "Make one distractor combine two components and drop the third."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0144",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0127",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0156",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0180",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "A standard design-identification vignette is level 2, not level 3.",
+          "suggestion": "Set cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0187",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option that turns to the between-arm comparison, which general trial sense points to without knowing the Hawthorne review.",
+          "suggestion": "Let one distractor also judge by the gap between arms but give a wrong reason (e.g. the effect cancels exactly)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0182",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and C both say group data may not describe an individual, so the pair can be discarded together.",
+          "suggestion": "Replace C with an accurate point of a different kind, such as 'It is quick and can use existing data'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0176",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0184",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient box adds nothing to the calculation, and '(6 months)' is an odd duration for a question about a rinse's value.",
+          "suggestion": "Drop the box, or remove the duration and keep only what frames the question."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0175",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint 'Medicaid drops adults' does not sound like a patient and frames the policy issue for the student.",
+          "suggestion": "Use 'My tooth hurts with cold, and I heard Medicaid will not pay now that I am an adult.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the longest option.",
+          "suggestion": "Shorten to 'Yes; EPSDT applies until she turns 21'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the longest option.",
+          "suggestion": "Trim D to 'Yes; EPSDT dental benefits continue until age 21'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0183",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the overlap of the two good features (central randomization in A and B, masked examiners in A and C), and posting the list at reception is an obvious strawman.",
+          "suggestion": "Make C a subtler concealment failure, e.g. an open numbered list held by the enrolling surgeon or unsealed envelopes."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0181",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B is refuted by the stem itself, which already compares users and nonusers.",
+          "suggestion": "Replace B with 'It cannot adjust for tobacco or alcohol use in the analysis'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Higher supplement use appears more common' is garbled.",
+          "suggestion": "Write 'Supplement use appears more common'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0185",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0178",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, C and D all judge something about the review, while B alone judges the clinic's own results, so the exception stands out without knowing the five steps.",
+          "suggestion": "Word all four without 'review' or 'clinic', e.g. 'Judging risk of bias', 'Judging whether care outcomes improved after the change', 'Judging precision of the estimate', 'Judging size of the effect'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0197",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0209",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Directly or by benchmark' in A is clipped and hard to read.",
+          "suggestion": "Write 'directly or through a benchmark dental plan'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0199",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0204",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0188",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem is a double negative: 'would be unreliable evidence ... EXCEPT one'. Students can get it wrong from the wording while knowing the content.",
+          "suggestion": "Ask it directly: 'Which finding in the screened group is the most reliable evidence that screening saves lives?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0203",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The key rests on remembering that one Healthy People 2030 objective starts at age 45. The stem gives the age band of the CDC figure but withholds that of the objective, so this tests trivia (A against C) more than the reasoning about mismatched groups.",
+          "suggestion": "State that the objective covers adults 45 and older and ask why the comparison fails, with options such as different age groups, different survey years, self-report against examination, and dentate against all adults."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and C are implausible, leaving only the two age-pooling options; the item then turns on recalling one age cutoff.",
+          "suggestion": "Make A and C real comparison flaws, e.g. 'The objective uses self-reported tooth loss'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0198",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The stem opens with 'In Nahm's (2022) receiver operating characteristic (ROC) framework' and B asks for 'Nahm's range'. This is an internal source citation, ROC analysis is not Nahm's framework, and no student is expected to know the author.",
+          "suggestion": "Drop the name: 'Two diagnostic assays each have an area under the ROC curve of 0.84.' Make B 'Both assays show discrimination usually graded as good'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0208",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option that does not take a side, while A, C and D each push to an extreme or give a false reason.",
+          "suggestion": "Make one distractor even-handed too, for example 'Both are sound, so the true reduction is about the average of the two'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only balanced reading; the other three each draw a one-sided conclusion.",
+          "suggestion": "Add one balanced but wrong option, e.g. 'They conflict only because one measures permanent teeth'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0195",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The options compare 'two providers' with 'all 12 operatories', which are different units.",
+          "suggestion": "Use 'two operatories' and 'all 12 operatories'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

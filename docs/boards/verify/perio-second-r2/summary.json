@@ -1,0 +1,289 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "perio",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-perio-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and why A call 6 mm at tooth 14 his worst CAL, but the box only says 8 teeth have 5 mm or more and never says 14 is the worst. The stage is unaffected.",
+          "suggestion": "Say 'CAL of at least 6 mm (tooth 14)' or state the maximum in the box."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Steps 1 and 2' and 'step 3' are EFP terms, and the stem does not name the guideline.",
+          "suggestion": "Open with 'Under the EFP S3 guideline'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0108",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only option phrased about the patient ('His level of...'), which answers 'which is a general (patient-level) factor' on wording alone.",
+          "suggestion": "Write 'Level of plaque control', or phrase all four with 'His'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Listing plaque control as a general factor rests on a second-hand summary of Kwok and Caton.",
+          "suggestion": "Check the 2007 paper's factor table, or use smoking or diabetes as the keyed factor."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 with difficulty 1 for a single recall item.",
+          "suggestion": "Retag level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0190",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0188",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A's 'without regenerative materials' points the reader to D.",
+          "suggestion": "Write A as 'Open flap debridement'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0191",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "With the box saying the crown blocks access and the screw is reachable, A is very easy.",
+          "suggestion": "Acceptable at level 2; a distractor such as 'recontour it only at surgery' would compete more."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0187",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, C and D share one pattern (a finding supports images); only B is restrictive and differently built.",
+          "suggestion": "Make at least one distractor restrictive too, for example 'Periodontal images wait until attachment loss reaches 5 mm'."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The stem pins the 2012 guide. I believe the ADA and AAOMR have since issued newer patient-selection recommendations, which I could not check here.",
+          "suggestion": "Verify whether the 2012 guide is still the ADA's current one and, if not, cite the newer document."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0199",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls the tooth 6 pair the most tempting wrong answer; a pair using the 5 mm pocket distal to tooth 31 is at least as tempting.",
+          "suggestion": "Name both traps: tooth 6 (probing depth too shallow) and tooth 31 distal (third-molar extraction)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0197",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "B 'Consider no extraction until supportive periodontal care begins' is awkward.",
+          "suggestion": "Write 'Defer any extraction until supportive periodontal care'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0196",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0198",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (gum treatment replaces metformin) is absurd, which leaves C as the only reasonable 'No'.",
+          "suggestion": "Replace B with 'No, scale now but expect no change in her A1C'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (treatment replaces metformin) is implausible, and C is the only hedged option ('may help'), so the key is easy to pick.",
+          "suggestion": "Replace B with 'No, but only supragingival scaling until her A1C is below 7%'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0195",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The box writes 'mobility >=2' with a typed operator.",
+          "suggestion": "Write 'no mobility of degree 2 or more'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

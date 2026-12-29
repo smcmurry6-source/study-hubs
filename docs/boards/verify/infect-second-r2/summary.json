@@ -1,0 +1,428 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "infect",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-infect-0136",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option B ('Postpone only until the staff are fit-tested') is flagged by 'only' and is easy to discard.",
+          "suggestion": "Reword to 'Postpone until the staff are fit-tested for N95 respirators'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0124",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B combines the two elements most options share (flush as the utility directs; then disinfect), so it can be assembled by convergence.",
+          "suggestion": "Change A to 'Flush waterlines and faucets for 1 to 5 minutes, then resume patient care' so the options form a two-by-two set."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The shared box says no boil-water advisory is in effect (as of yesterday), while this stem has one canceled overnight and does not say it is a later or hypothetical event.",
+          "suggestion": "Open with 'Several months later, a boil-water advisory in the practice's city is canceled overnight...'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option D combines the two most repeated elements ('as the utility directs' and 'disinfect'), so it can be picked by convergence.",
+          "suggestion": "Vary C, e.g., 'Disinfect the dental waterlines, then resume care without further flushing'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0114",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only option in which the assistant never pays. A, B and D all charge her in some way, so fairness alone gives the answer without any knowledge of the standard, and the 'readily accessible' requirement is never tested.",
+          "suggestion": "Add a free but inaccessible distractor, e.g. 'The office supplies them free but orders a box only when she asks, about a week ahead', and another free one, e.g. 'The office supplies them free after she brings a new physician note each year'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0107",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The later R06 stem states '500 CFU/mL standard', which answers R04 if students can see or return between case items.",
+          "suggestion": "In R06 write 'CDC's limit for treatment water' instead of the number."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0109",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the longest and the only two-step option (treat, then verify), and the box's 'no chemical waterline treatment in use' points straight to it.",
+          "suggestion": "Give other options a verify step too, e.g. 'Extend the morning flush to 5 minutes, then retest'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "This case-set stem prints 'the 500 CFU/mL standard', which is exactly what R05 asks the student to know (keyed C: limit 500 CFU/mL), and it also implies both lines are over it. Anyone who sees this item before finalizing R05 gets R05 free.",
+          "suggestion": "Stem: 'Under CDC guidance, which change should the practice make so that its operatories' water meets the standard for routine treatment?'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D (monthly Legionella/Pseudomonas cultures) is testing only, so it cannot be a 'change' that lowers counts and is easy to eliminate.",
+          "suggestion": "Replace with another attempted remedy, e.g., 'Install new anti-retraction valves on every line'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0120",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C holds the majority value on every feature (mechanical every load, chemical every load, spore weekly) and is the only option hedged with 'at least' for the weekly test while A says 'weekly'.",
+          "suggestion": "Use parallel wording for the spore interval and vary the distractors so C is not the convergence point."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem is circular ('writes a schedule that meets the CDC minimum... Which schedule does that?').",
+          "suggestion": "'Which monitoring schedule meets the CDC minimum for a steam sterilizer that never processes implant loads?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0132",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The standard's trigger is a chemical hazard the employees have not been trained on, not merely a product they have not handled; the stem only says they never handled it.",
+          "suggestion": "Say 'a disinfectant with a chemical hazard the assistants have not been trained on'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem and option B speak of a new product the assistants have never handled, but the HazCom trigger is a new chemical hazard they have not been trained on; a new product with already-trained hazards would not require new training. The explanation and why line state it correctly.",
+          "suggestion": "Stem: 'starts using a surface disinfectant that carries a chemical hazard its assistants have not been trained on.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The blood is on her wrist, but key B only says to wash 'the hands'.",
+          "suggestion": "Write 'Wash the hands and wrist with soap and water' and drop 'before going any further', which flags the key."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0155",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0149",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option that says 'without a barrier', while D stresses an intact barrier, which narrows the choice.",
+          "suggestion": "Acceptable for the concept; optionally write B as 'Chairside computer keyboard with no cover'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is high for direct application of one rule.",
+          "suggestion": "Tag cognitive level 2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0140",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient box is used for a staff equipment question ('Patient: Female, 39 years old, dental hygienist' with a 'Chief Complaint'), so there is no patient and the demographics are filler that may confuse.",
+          "suggestion": "Turn the box into a short standalone scenario in the stem."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0144",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and B (treat a patient with active chickenpox today for a routine cleaning) are easy to reject on common sense, leaving only C against D.",
+          "suggestion": "Consider a more tempting choice, such as treating him at the end of the day with an N95 and Contact Precautions."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0137",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Flush plus notify the coordinator are the elements most repeated across options, so the key can be picked by convergence.",
+          "suggestion": "Vary one distractor, e.g., C: 'Wash around the eye with soap and water, then finish the appointment before reporting'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0147",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0145",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Dated 5 days ago' does not say the date marks first opening, and 'during one patient's visit' leaves it implicit that the visit has ended.",
+          "suggestion": "Write 'Opened and dated 5 days ago' and 'Used for one patient in operatory 2, who has now left'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Patient-box format for a staff question; there is no patient.",
+          "suggestion": "Put the scenario in the stem."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The patient box casts a dental office manager as the patient, uses her question about a vial as the chief complaint and fills history and findings with vial details. This breaks the Patient / Chief Complaint / History / Findings format and can confuse students about whose visit is being described.",
+          "suggestion": "Drop the box and use a stem: 'A multidose vial opened 5 days ago was kept in operatory 2 during one patient's visit; each dose was drawn with a new needle and syringe. Half remains and looks clear. Under CDC safe injection practices, how should it be handled?'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'No manufacturer date specified' is unclear.",
+          "suggestion": "'The manufacturer gives no special discard date after opening.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0151",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the only option that names municipal water, which a boil-water advisory obviously affects.",
+          "suggestion": "Phrase B as 'Running the dental unit on tap water passed through an inline bacterial filter' and mention a water source in another option."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option naming municipal water, which a test-wise student links to the boil-water advisory.",
+          "suggestion": "Write B as 'Supplying the dental unit through an inline filter' and keep the why line saying the filter is fed by the public system."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A's 'isolated water source' does not say what it is isolated from.",
+          "suggestion": "A: 'Using equipment whose water source is isolated from the city system'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0142",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The box casts a periodontist asking a protocol question as the 'Patient' with a 'Chief Complaint'.",
+          "suggestion": "Put the scenario in the stem instead of a patient box."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'Based on the reviews by Sarikov 2014 and Tank 2025' names two review authors no student is expected to know; the key does not depend on them.", "suggestion": "Drop the attribution from the stem and keep it in the citations."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Why D adds 'though its name resembles Streptococcus', which teaches nothing.", "suggestion": "Delete the clause."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "Position B appears in two options (B, D) and class II in two (A, D), while C, III appears once each; D is found by picking the most repeated halves.", "suggestion": "Use a balanced grid: A/I, A/II, B/I, B/II (replace 'Position C, class III' with 'Position A, class I')."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "D is the longest and most detailed option and spells out why it is right.", "suggestion": "Shorten D to 'A cone-beam CT of the tooth and canal'."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "A's 'refer if not resolving within some weeks' is undefined, and it is the one hedged option beside two exact deadlines (6 months, 48 hours); three options also share 'Test and record it now', so B drops out at sight.", "suggestion": "A 'refer if it has not resolved by about 4 to 6 weeks' (matching the cited fact), and vary the openings or give B testing now with a different follow-up."},
+    {"check": "style", "severity": "low", "detail": "Review authors named in the stem.", "suggestion": "Drop 'Following the reviews by Sarikov 2014 and Tank 2025'."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The box gives the brand name Fosamax; the other boxes use generic names only.", "suggestion": "Use 'alendronate' alone."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": []},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "Pure recall of a definition, tagged cognitive level 2.", "suggestion": "Cognitive level 1."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": []}
+]

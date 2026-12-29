@@ -1,0 +1,132 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The item leans on the glossary's word 'observation', and A is the natural hedged choice against the absolute-sounding B.",
+    "suggestion": "Ask what the law implies for treatment planning rather than what the glossary calls it."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The phase tag is '-' here and on every item in this batch.",
+    "suggestion": "Assign a phase or confirm that '-' is intentional."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A and D are both bis-acryl and differ only in curing mode, so they are likely to be eliminated together.",
+    "suggestion": "Replace D with another material family, e.g., autopolymerized polyethyl methacrylate."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D (titanium alloy) is dead on arrival for an alloy made of gold, palladium and 35% base metal.",
+    "suggestion": "No easy fourth class exists; keep it, or give percentages that make two classes more tempting."
+   },
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The cited ADA page marks the 2003 classification table as archived content; the stem does name the year.",
+    "suggestion": "No change required unless a newer standard is preferred."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "A phone order, an office manager's signature and a treatment plan with a photo are all obviously not a lab prescription, so A can be chosen without knowing any statute.",
+    "suggestion": "Offer plausible alternatives, e.g., a written prescription signed by a licensed hygienist, a dentist's unsigned electronic work order, or a signed prescription sent only after delivery; or test retention of copies."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Practice in Florida' is listed as patient history and no tooth number is given; a single state's statute is also marginal content for a national exam.",
+    "suggestion": "Name the state in the stem only and give the tooth number."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Movable vestibular mucosa' is captured by border molding, so calling it 'relieved' is loose.",
+    "suggestion": "Use 'flabby (hypermobile) ridge tissue' for B."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem does not say where the load is applied, and crack origin depends on it; 'consistently' also generalizes one in vitro study, since fractures can start at a retainer-pontic connector.",
+    "suggestion": "Write 'When a four-unit zirconia bridge is loaded at the middle of the span in vitro, where is bending stress highest and cracking expected to start?' and keep the same options."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The memory cue says grooves and boxes 'cannot rescue' an over-tapered preparation, but cited fact TPR-6 lists convergence over 20 degrees as an indication for auxiliary features, and classic teaching uses grooves to improve resistance form in tapered preparations.",
+    "suggestion": "Soften to: 'Correct excess taper first; grooves mainly help resistance and do not replace ideal convergence', and align the why line for A."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only option that addresses the one abnormal number and it states the ideal range.",
+    "suggestion": "Write C as 'Reduce the total occlusal convergence'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Epulis fissuratum (C) is a vestibular lesion, so the words 'hard-palate' in the stem rule it out.",
+    "suggestion": "Replace C with a palatal lesion such as 'Torus palatinus' or 'Nicotine stomatitis'."
+   }
+  ]
+ }
+]

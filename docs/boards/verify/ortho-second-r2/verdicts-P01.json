@@ -1,0 +1,24 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation names no causes (parotid or joint infection) and no simple chairside check, so it teaches little beyond 'refer'.", "suggestion": "Add that preauricular redness and warmth can mean parotid or joint infection, and that hydrochlorothiazide dryness can contribute to sialadenitis."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A and D share 'Yes: damage can be silent' while B and C are clearly wrong, leaving a two-way choice.", "suggestion": "Give one 'Not yet' option a more believable reason, e.g. a normal panoramic radiograph."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "C and D both say 'is enough to diagnose', which reads as overreach and can be struck out.", "suggestion": "Vary the wording, e.g. C: 'The brief shocks establish classic trigeminal neuralgia'."},
+    {"check": "rationale", "severity": "low", "detail": "No mention that sensory loss raises concern for secondary neuralgia or a lesion along the nerve (tumor, multiple sclerosis) needing imaging.", "suggestion": "Add one sentence on secondary causes and referral for MRI."}
+  ]},
+  {"id": "R04", "verdict": "reject", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "The stem asks which question clarifies 'distribution during a typical episode' and only D asks about spread during the ache (A says 'between episodes'; B is timing, C relief). It is answered by reading, with no dental knowledge.", "suggestion": "Replace with a new item that tests content, e.g. which palpation finding would make this myofascial pain with referral rather than local myalgia."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "'Masseter' is in three options and the box calls only that pain 'her usual ache', so C is easy.", "suggestion": "Phrase the finding as 'reproduces the pain that brought her in' and balance the options so masseter appears twice."}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "For hours of daily gum chewing with muscle ache, 'spend less time chewing' is self-evident and B, C and D are not believable, so no dental knowledge is needed.", "suggestion": "Use real misconceptions, e.g. 'Chew evenly on both sides to balance the muscles', 'Keep chewing as a strengthening exercise', 'Replace gum with a night guard worn while chewing is continued'."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B is the only sensory finding among three jaw-mechanics findings, and the item repeats the point of R03.", "suggestion": "Add a non-neural but plausible distractor such as 'ache that now spreads to the temple'."}
+  ]}
+]

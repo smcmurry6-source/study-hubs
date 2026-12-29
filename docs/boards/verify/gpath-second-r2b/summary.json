@@ -1,0 +1,212 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the longest and most specific option, and C and D are the only two about capillaries.",
+          "suggestion": "Shorten C to 'Regression of new capillaries'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0145",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the most cautious option ('cause is not established'), which test-wise students favor.",
+          "suggestion": "Optionally give one distractor a similar hedge."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which diagnosis best fits the tissue of origin?' reads awkwardly.",
+          "suggestion": "'Based on the tissue of origin, which diagnosis fits best?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem never says it is asking about differentiation; 'Which interpretation' is vague until the options are read.",
+          "suggestion": "'Which statement about tumor differentiation does the biopsy most strongly favor?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0139",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0142",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The A why line credits dilation and leakage only to mediators such as histamine, although nitric oxide is itself a free radical vasodilator and oxygen radicals can injure endothelium.",
+          "suggestion": "'Vessel dilation and leakage are the typical effects of mediators such as histamine; the hallmark harm of excess free radicals is cell injury.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0123",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box rules out every distractor (normal plasmin activity removes A, normal initial fibrin formation removes B and C) and 'poor stabilization of the fibrin mesh' is the definition of factor XIII's job, so the answer needs almost no reasoning.",
+          "suggestion": "Remove 'normal plasmin activity' from the findings (and its explanation sentence) so A has to be reasoned out, or describe the result less directly, for example 'fibrin strands form on time but the clot dissolves in a solubility test'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0144",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C largely restates the biopsy finding.",
+          "suggestion": "Acceptable at this level."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0152",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Folate or B12 for macrocytosis is basic recall; difficulty 3 and cognitive level 3 look high.",
+          "suggestion": "Tag difficulty 1 or 2, cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0147",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A, C and D name processes that do not exist (digestion of fibrin by factor XIII, antithrombin or thrombin), so only B is a real way to break down fibrin and the item tests no discrimination.",
+          "suggestion": "Use real processes, for example antithrombin inactivating factor Xa and thrombin, thrombin activating factors V and VIII, factor XIII cross-linking fibrin, and plasmin digesting fibrin after tissue plasminogen activator."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box already says the changes do not rub off or fade and that the tongue erosions are edged by fine white lines, so the item can be answered without reading the photograph (the image itself was not reviewed here).",
+    "suggestion": "Say 'white margins' for the tongue erosions so the lace pattern has to be read from the photograph."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem 'The corticosteroid gel worked' reveals the key to R04 if students can go back within the case.",
+    "suggestion": "Confirm no back-navigation, or write 'Her treatment worked' and use 'Stop treatment' and 'Continue treatment' in the options."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 2 is generous for a firm, unhealed ulcer in a smoker whose only options to wait are clearly weak.",
+    "suggestion": "Consider difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A ('will stay just as high, even if she stops') is easy to reject.",
+    "suggestion": "A: 'Stopping smoking now would not change her risk of another cancer for many years'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem names leukoplakia, which is the key to R14, if students can go back within the case.",
+    "suggestion": "Confirm no back-navigation, or write 'The working clinical name has been given. What does that name tell you...'."
+   }
+  ]
+ },
+ {
+  "id": "R16",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "A repeats 'now' and tests the same biopsy-or-refer point as R06.",
+    "suggestion": "A: 'Biopsy the patch, or refer him for biopsy'."
+   }
+  ]
+ },
+ {
+  "id": "R17",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R18",
+  "verdict": "pass",
+  "issues": []
+ }
+]

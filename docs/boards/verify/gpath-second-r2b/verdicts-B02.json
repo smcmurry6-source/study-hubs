@@ -1,0 +1,26 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Folate or B12 for macrocytosis is basic recall; difficulty 3 and cognitive level 3 look high.",
+    "suggestion": "Tag difficulty 1 or 2, cognitive level 2."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "A, C and D name processes that do not exist (digestion of fibrin by factor XIII, antithrombin or thrombin), so only B is a real way to break down fibrin and the item tests no discrimination.",
+    "suggestion": "Use real processes, for example antithrombin inactivating factor Xa and thrombin, thrombin activating factors V and VIII, factor XIII cross-linking fibrin, and plasmin digesting fibrin after tissue plasminogen activator."
+   }
+  ]
+ }
+]

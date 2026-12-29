@@ -1,0 +1,107 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B (waiting until growth ends to make sutural widening easier) is implausible on its face.",
+        "suggestion": "Replace with 'The shift will likely correct itself when the permanent teeth erupt'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Hydrochlorothiazide is listed, which invites a parotid source, but the explanation never mentions that salivary gland infection is a leading possibility for warm red preauricular swelling.",
+        "suggestion": "Add one sentence naming parotid sialadenitis (and joint infection) among the reasons for prompt medical evaluation."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem asks about distribution 'during a typical episode'. Only D and A ask about location, and A says 'between episodes', so reading alone gives D.",
+        "suggestion": "Ask what finding on further history or exam would change the myalgia subtype, or offer location questions that all refer to an episode (spread beyond the muscle, felt at a distant site, moves to the other side, felt inside the teeth)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Cutting down the hours of gum chewing is common sense, and the other three options all keep the habit going, so no TMD knowledge is needed.",
+        "suggestion": "Ask which initial plan is appropriate and use competing real measures (reduce gum chewing and soft diet; hard stabilization splint full time; occlusal adjustment; arthrocentesis), or merge into one self-care item."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B is the only hedged statement ('may still be needed'); A, C and D each promise a favorable prediction, so a test-wise student picks B without knowing Class III growth.",
+        "suggestion": "Make the distractors equally cautious, e.g. 'Surgery may be avoided if the molar relation becomes Class I this year', 'Surgery can be planned once the first phase ends at about age 12'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "D asks about 'bite changes', which is a legitimate facial pain history question (a new bite change points to joint disease), so it is partly defensible; the why line only argues that braces and bite do not cause TMD.",
+        "suggestion": "Change D to 'Did you wear braces as a teenager?'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C is the only option that asks about pain at all, while the stem asks to complete the pain history.",
+        "suggestion": "Make the distractors pain questions that are already answered or less useful, e.g. about which foods, what time of day, or how it felt as a child."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Recognizing that examination comes before treatment is level 2, not level 3.",
+        "suggestion": "Set cognitive level 2."
+      }
+    ]
+  }
+]

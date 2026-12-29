@@ -1,0 +1,64 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "A is open to challenge, since many states also emancipate a minor through marriage or military service without a court order. D is still clearly the worst statement.", "suggestion": "Add to the explanation that marriage or military service can also emancipate a minor in some states."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "C is the longest and most exacting phrase, and B's 'theoretical risk' is easy to discard.", "suggestion": "Reword B to 'A documented but remote risk of transmission reported in the literature'."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "D is the only option that brings in a physician, and C flags its own weakness with 'own judgment'.", "suggestion": "Give one distractor outside input too, for example 'Limit practice as a trusted colleague in the office advises'."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "'A second 15-day extension' can be read to mean the first extension was also 15 days.", "suggestion": "Write 'staff propose a further extension of 15 days'."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "Each distractor is plainly poor practice, so C follows from common sense. The difficulty 1 tag is honest.", "suggestion": "For a stronger item, use subtler faults, such as an entry identified only by the operatory number."}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {"check": "style", "severity": "low", "detail": "'LEAST likely to require' sounds like a matter of odds, but the rule is definite. Mailing an advertisement (A) is a use more than a disclosure.", "suggestion": "Ask 'Which of the following does NOT require her written authorization?' and say 'uses or disclosures'."}
+    ]
+  }
+]

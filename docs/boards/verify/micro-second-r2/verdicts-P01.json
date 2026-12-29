@@ -1,0 +1,122 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The direct product of reverse transcription on the RNA template is first an RNA-DNA hybrid; 'single-stranded DNA' is the usual teaching and no option offers the hybrid, so the key stands.",
+    "suggestion": "Ask which 'first DNA product' is made from the genome."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "A basic virology recall item tagged phase dx.",
+    "suggestion": "Leave phase blank or re-tag."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'(including the 2020 hepatitis C update)' is irrelevant to the HBV percentages asked and reads as an editor's note.",
+    "suggestion": "Cut it: 'According to CDC guidance, ...'."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Hepatitis A-positive blood is a weak option for a needlestick question.",
+    "suggestion": "Use 'HBsAg-negative, anti-HBs-positive blood' or HIV-positive blood."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Recording HIV infection from a biopsy, and reassurance with 'no further workup', are easy to discard.",
+    "suggestion": "Use e.g. 'Prescribe topical antifungal and recheck in 2 weeks' as one distractor."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Biopsy confirms Epstein-Barr virus consistent with oral hairy leukoplakia' is awkward.",
+    "suggestion": "'Biopsy shows Epstein-Barr virus in the lesion, confirming oral hairy leukoplakia.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem's 'from carriage to symptomatic disease' rules out B (first acquisition), A is the reverse of D and works against the premise, and the box points straight at antibacterials, so D needs almost no knowledge.",
+    "suggestion": "Ask 'Which change best explains why symptoms appeared now?' and use live alternatives, e.g. reduced salivary flow, neutrophil suppression by the antibacterial, selection of drug-resistant Candida, loss of resident bacteria."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 3 overstates a one-step item.",
+    "suggestion": "Difficulty 1 or 2."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem sets up the paradox 'elevated WBCs yet ... risk', and only B answers it, repeating 'high total count'.",
+    "suggestion": "Trim B to 'Too few normally functioning leukocytes' and remove 'yet' framing from the stem, or give distractors that also address the high count (e.g. excess leukocytes suppressing antibody production; excess leukocytes consuming complement)."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A high WBC count in a patient on cytotoxic chemotherapy is possible but atypical and may puzzle students.",
+    "suggestion": "State that chemotherapy has just begun."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A (lipopolysaccharide outer membrane), B (active metabolism) and especially D (multiplying during the cycle) are not believable, so C is the only option a student can seriously pick.",
+    "suggestion": "Use plausible resistance mechanisms as distractors: a polysaccharide capsule that keeps out steam; a mycolic acid-rich wall; a thick peptidoglycan wall with teichoic acids."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A blood culture cannot be read as 'no growth' within hours of antibiotic start.",
+    "suggestion": "'... his fever spikes; a blood culture drawn at that time later shows no growth.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box states gram-negative infection and only D names a gram-negative structure.",
+    "suggestion": "Consider adding a second gram-negative envelope component (e.g. O antigen or porin) as a distractor."
+   }
+  ]
+ }
+]

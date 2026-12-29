@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Identifying a prion from 'no DNA or RNA' and recalling that it refolds host protein is two-step recall, so cognitive level 3 is high.",
+        "suggestion": "Tag cognitive level 2."
+      },
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "'Resists heat, chemicals, and radiation' and 'sponge-like holes' closely follow the OpenStax wording.",
+        "suggestion": "Reword, for example 'survives routine sterilization and leaves vacuoles in brain tissue'."
+      }
+    ]
+  }
+]

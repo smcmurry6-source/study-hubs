@@ -1,0 +1,80 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem ('The corticosteroid gel worked') and options C and D ('the gel') state the keyed answer to R04 (topical corticosteroid gel). Anyone who sees this item before answering R04, or can go back, gets R04 free.",
+    "suggestion": "Stem: 'The treatment worked.' Options: 'Stop the medication; ...' and 'Continue the medication daily; ...'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem opens 'The working clinical name for this patch is leukoplakia', which is exactly the key of R06 in the same case set; a student who can see or return to R06 gets it free.",
+    "suggestion": "Ask without naming it: 'What does the working clinical name you chose for this patch tell you about its microscopic findings?' and name leukoplakia only in the rationale."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "All three distractors are rejected on general health knowledge, so the item barely discriminates.",
+    "suggestion": "Make one closer, e.g., 'Stop alcohol entirely and keep smoking until the biopsy result is known'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Suppose a biopsy finds no dysplasia or cancer' signals in R08 that tissue is taken.",
+    "suggestion": "Keep R10 after R08 with no back-navigation, or accept."
+   }
+  ]
+ }
+]

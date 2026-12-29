@@ -1,0 +1,247 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0188",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem asks about 'disclosures', but B (mailing an advertisement to patients) is a use of information rather than a disclosure.",
+          "suggestion": "Write 'which of the following uses or disclosures'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0211",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0195",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D says 'keep being monitored', while the cited opinion, as quoted and explained, has the dentist keep monitoring the condition under qualified advice.",
+          "suggestion": "Write 'and keep monitoring the condition'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0179",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'3.4 cm canine gap' is not the usual term.",
+          "suggestion": "Write 'intercanine distance 3.4 cm'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "DNA swabbing of a bite that is 2 days old is of doubtful yield, which a student might use to question D.",
+          "suggestion": "Make the injury recent, e.g., a few hours old."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation does not mention that suspected abuse must be reported.",
+          "suggestion": "Add one sentence on the reporting duty."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0205",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0178",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "That a 3-year-old cannot take part in a consent discussion is near common sense, and B is the longest option.",
+          "suggestion": "Trim B and offer another age-based but wrong rule as a distractor, e.g., assent applies only from school age by AAPD rule."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0203",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and D are visibly careless practices, so C stands out.",
+          "suggestion": "Use near-miss practices, e.g., initialing only entries made by the dentist."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0191",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'The visit ended without a complaint' is easily confused with the box's Chief Complaint.",
+          "suggestion": "Write 'No grievance or legal notice has been received'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0210",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0184",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Naming 'a sliding-scale model' in the stem all but states the key: B is the option that scales the understanding required to the procedure, and C directly contradicts 'sliding'.",
+          "suggestion": "Drop the model's name and ask 'How should the dentist weigh her agreement to each?'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Ridge augmentation is raised with no edentulous ridge or deficiency in the findings.",
+          "suggestion": "Add the edentulous area or choose another higher-risk elective procedure."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0217",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option about a health test and stands apart from three routine office lines.",
+          "suggestion": "Make one distractor also sound sensitive, e.g. a truthful line about staff vaccination or sterilizer monitoring."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A restates the general standard without saying why the line is not misleading.",
+          "suggestion": "Say it is accurate and needs no added context."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0216",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B ('may be liable as employer if present when the injury occurred') is literally true as written, since presence does not remove employer liability; it is false only if 'if' is read as 'only if'.",
+          "suggestion": "B: 'Employer liability requires that the owner was present at the injury'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Using FDI supervision terms' is odd for a U.S. exam, and the medical history and probing depths play no part.",
+          "suggestion": "State that under general supervision the dentist authorizes care but need not be present, and trim the box."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

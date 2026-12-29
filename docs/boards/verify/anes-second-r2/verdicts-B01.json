@@ -1,0 +1,39 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "C (500 mg) is the only round number among calculated values (262, 361, 574), so it looks like 'the cap' to a test-wise student.", "suggestion": "Optional: ask for the maximum number of full 1.7 mL cartridges, or add another round distractor such as 400 mg."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "Every option carries a 'since ...' justification that does the sorting for the student: A ('more injections will not numb') and D ('numb lip and tongue show that the pulp is numb too') are visibly false statements.", "suggestion": "Cut all the reasons and offer bare actions: A 'Stop and reschedule the treatment', B 'Repeat the inferior alveolar block with 4% articaine', C 'Add a buccal infiltration of 4% articaine', D 'Continue the access, since the block has taken effect' rewritten as 'Continue the access and finish quickly'."},
+    {"check": "rationale", "severity": "medium", "detail": "C's clause 'since it outperforms 2% lidocaine for this purpose' is not what the cited quote says. The quote compares articaine with lidocaine for the block AND buccal infiltration together, which would support B as much as C, and 'this purpose' is undefined.", "suggestion": "Drop the clause from the option. In the explanation and why-lines, argue that the lip and tongue signs show the block landed, so the next step is to supplement rather than repeat it (buccal articaine, then intraosseous or PDL)."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'The visit ends before the pulp of tooth 30 is removed' leaves a throbbing irreversible pulpitis without the expected pulpotomy or pulpectomy, with no reason given.", "suggestion": "Say why, for example 'The patient has to leave before the pulp can be removed'."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "C is the only option that stops the injection (A and D do not say so, B continues), and it is also the longest. Students can pick it without recognizing systemic toxicity.", "suggestion": "Begin every option with 'Stop the injection and ...': A '... give an anticonvulsant', B '... let her rest, then resume', C '... support her airway and give oxygen', D '... give intramuscular epinephrine'."},
+    {"check": "ambiguity", "severity": "low", "detail": "'Secure her airway' suggests an advanced airway in a patient who is awake and talking; calling for help is not mentioned.", "suggestion": "Use 'maintain her airway, give oxygen and call for help'."},
+    {"check": "rationale", "severity": "low", "detail": "Why D says epinephrine is 'not part of that response'; reduced-dose epinephrine is part of the response if toxicity progresses to cardiac arrest.", "suggestion": "Say 'epinephrine is not a first step here'."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem states that ibuprofen 1 hour beforehand is advised 'to aid local anesthesia', which is the answer to R03 (same concept, same fact record, near-identical lower-molar pulpitis scenario). Whichever item is seen first gives away or repeats the other.", "suggestion": "Remove 'to aid local anesthesia' and move the item to a clearly different scenario, or drop one of the two."},
+    {"check": "tags", "severity": "low", "detail": "The item asks only how an NSAID works, and B to D are obviously not ibuprofen actions: recall (level 1, difficulty 1), not level 2 / difficulty 2.", "suggestion": "Retag, or make it apply the mechanism to a choice between drugs."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B's 'throughout the whole visit' makes it sound like the most demanding rule and so the likely exception.", "suggestion": "Shorten B to 'End-tidal CO2 monitoring'."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B and D are both allergies and the single clause 'before any solution was injected' removes them together; C is also the longest option.", "suggestion": "Replace D with a non-allergy mechanism (e.g., hypoglycemia or an epinephrine reaction) and shorten C to 'A vasovagal response'."},
+    {"check": "tags", "severity": "low", "detail": "With the timing spelled out in the box, difficulty 2 and cognitive level 3 are generous.", "suggestion": "Difficulty 1."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation treats the two vasoconstrictors as equal and advises avoiding only epinephrine; common US teaching is to avoid levonordefrin altogether with a tricyclic.", "suggestion": "Add 'levonordefrin is best avoided with a tricyclic' to the explanation."},
+    {"check": "style", "severity": "low", "detail": "'Which pattern of risk for an exaggerated blood pressure response should the dentist consider' is awkward.", "suggestion": "'Given her medications, how is the risk of an exaggerated blood pressure response changed for each agent?'"}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The stem asks 'Which root', so the plural option B is ruled out by grammar.", "suggestion": "Replace B with a single root or ask 'Which root or roots'."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "D contradicts itself (blood flowing back 'too freely' cannot explain seeing no blood), and A and C are weak.", "suggestion": "Replace D with a coherent but wrong mechanism."},
+    {"check": "citation", "severity": "low", "detail": "The quoted text supports only that false-negative aspiration occurs, not the bevel or needle-gauge explanations; the why-line and memory cue claim that fine needles miss more often, which is debated.", "suggestion": "Keep the bevel explanation and drop the fine-needle claim from the memory cue, or cite a source that states it."}
+  ]}
+]
