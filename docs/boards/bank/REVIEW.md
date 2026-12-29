@@ -1,0 +1,123 @@
+# One batch from a gap to a checked question
+
+Use [ANY_AGENT](../ANY_AGENT.md) for tool differences and [T-21](../tasks/T-21.md) for unit work.
+Read the relevant sections of `BUILD_SPEC.md` (3.1, 4, 5 and 8) and the unit's open list in [NEXT](../NEXT.md).
+Use the current INBDE-only formats and Crown Harbor rules where old briefs refer to earlier plans.
+
+## Reserve the work
+
+1. Read the last handoff. Search the current branch, open PRs and `tools/question-ids/boards.txt` for collisions.
+   Keep retired IDs retired. Never assign a draft's ID to a different question. List the exact batch IDs in the report.
+2. Describe each decision before writing. Record the concept, prior examples, what new finding changes the choice,
+   primary CC and FK, level, section, sources, case or image, and the tempting error. Use secondary tags only when justified.
+   Reject a variant if the student can answer by remembering the previous wording. A later question in a case must
+   remain answerable after a miss and must not reveal the earlier key.
+3. Work in `src/boards/units/<unit>/` (`blueprint.json`, `notes.core.html`, `notes.deep.html`, `items.js`)
+   and [fact records](../../../src/boards/facts/README.md). Reuse verified facts. Check current primary sources for
+   new claims, dates and exceptions. Run `node tools/boards/check-quotes.mjs --fact <id>` for changed facts and the
+   full quote check for Part A. Trace a correction to every affected note, item and draft. Document blocked sources.
+   Keep unsupported items out of the build. Write original questions. Never copy prep material, recalled exam items or coursework.
+4. Use one best answer, 3–5 choices, a reason for every choice, a short cue and fact IDs.
+   Use EXCEPT, NOT or LEAST for negatives. Check each unit after changes for at most 20% level 1 and at least
+   20% level 3. Inspect near duplicates, answer giveaways and implausible distractors. Keep new items and cases
+   `checked: null` until the independent checks pass.
+
+## Independent checks
+
+Use the real unit slug, reserved IDs and a **new** output folder per round. This example expects the shell variables
+`unit`, `ids` (comma-separated) and `out` to be set. Use the shared-case instructions in NEXT for cross-unit sets.
+
+```sh
+node tools/boards/lint-items.mjs --unit "$unit"
+node tools/build-boards.js --unit "$unit"
+node tools/boards/check-items.mjs --prepare --unit "$unit" --ids "$ids" --passes 2 --out "$out"
+```
+
+- Regenerate stale prompts if an item, cited fact or case changed. Each fresh checker gets only its own
+  `prompt-*.md` and writes its own verdicts. Keep the evidence. Collect with
+  `node tools/boards/check-items.mjs --collect "$out"`. Inspect issues and factual disagreements before assigning
+  `checked`. A clean lint or an empty verdict folder cannot establish correctness.
+- Stage 4 needs a second independent pass on high-risk items. After fixes, stage 4b needs **two fresh passes on
+  every changed item**. The tool's `--passes 2` automatically repeats only high-risk IDs. Run an additional
+  `--passes 1` preparation and collection in a separate folder with fresh checkers for changed IDs missing their
+  second pass. Verify the actual verdict count per ID. After the allowed additional fix round, drop failures and
+  retire their IDs. Recheck affected siblings and the case as a whole.
+- If fresh checkers are unavailable, save the prompts and unchecked drafts, mark the report pending and leave
+  the precise collection step for the next session. A writer never signs off their own draft.
+- For accepted work record `checked` with date, reviewer and round as specified in ANY_AGENT. Check that the
+  expected items appear in the built bank, unresolved drafts are absent and case links work both ways.
+
+## Images and cases
+
+Use the [image record rules](../../../src/boards/images/README.md) and [T-22](../tasks/T-22.md).
+Real diagnostic films and photos require a directly verified permitted license, de-identification, neutral labels,
+useful alt text and credit. Never fabricate clinical images. Use the [diagram process](../../../vault/rules/diagram-review.md)
+for original diagrams. Keep a source, rights record and intended finding for every asset.
+
+**Interpretation test.** A fresh reviewer identifies the finding from the asset and explains how it changes the answer.
+Hide it and check whether the text alone gives the answer away. If so, keep it out of the interpretation count.
+Check legibility at phone size and zoom, left/right markers, tooth numbering, credit text and accessibility.
+A linked image may serve several items. Count the patient once. Run `node tools/ci/boards-images.test.js` and
+`node tools/boards/check-image-licenses.mjs` for the relevant IDs. Carry credits through to T-15.
+
+**Case assignments** (four decisions each, one coherent history, several disciplines). Use the available evidence to
+choose each patient. Substitute an equivalent decision and document the change when a suitable licensed asset is unavailable.
+
+| Case | Home | Evidence | Four decisions to plan |
+|---|---|---|---|
+| A | endo | Periapical film and test results | Clarify complaint, localize, interpret findings, select next care |
+| B | medcx | Medication record and clinical image | Reconcile conflicting histories, interpret lesion, assess risk, communicate referral |
+| C | pros | Radiograph and periodontal chart | Assess support, compare plans, sequence care, discuss maintenance |
+| D | perio | Chart and bone levels | Interpret pattern, assess modifiers, select treatment, reevaluate |
+| E | opath | Mucosal photo | Describe lesion, narrow differential, decide urgency, document follow-up |
+| F | peds | Developmental film | Assess development, identify risk, choose prevention, communicate with guardian |
+| G | oms | Panoramic film | Locate anatomy, assess difficulty, judge scope, plan follow-up |
+| H | oper | Bitewings and risk history | Judge image quality, interpret extent, weigh evidence, schedule reassessment |
+
+## Size check
+
+Run from the repo root. Use an empty scratch directory outside the hub for the second command.
+
+```sh
+node tools/build-boards.js --check
+node tools/build-boards.js --include-drafts --out ../boards-bank-size-preview
+```
+
+At `eacaec4` the checked build used 1,228,418 bytes. The local all-drafts measurement failed at 1,558,221,
+58,221 over the 1,500,000-byte content limit. The builder sums separately gzipped content files. Measure image and
+game transfers separately. Check the actual current limit and repeat after every batch. Never edit generated files
+or disable the size check to make a batch pass.
+
+## Integration
+
+- Run `node tools/ci/mock-exam.js` and `node tools/ci/mock-blocks.js`. Exercise repeated draws with recorded seeds
+  in a test harness. Verify 300/200, 150/100 and 75/50 standalone/case questions, timing, full cases in order,
+  unique IDs per paper and the existing two-question clinical mix tolerance. Report FK spread separately.
+  Compare repeats on consecutive papers with the available pool. Do not promise five fresh papers from 525 case items.
+- Run `node tools/ci/cases.js`, `node tools/ci/plan.test.js` and `node tools/ci/game-bank.test.js`.
+  Try a new item, a case and a retired ID with a saved game. Verify daily review, no early case feedback,
+  one recorded answer per choice, source links, resume, phone and desktop layouts and cache refresh.
+  Use fixtures and the repo's isolated tests. Keep the live database untouched.
+- For Sam's review, generate `node tools/boards/item-sheet.js <unit> --sample 10` per unit.
+  Include separate risk-based examples, disputed choices and complete visual cases. Keep clinical review status
+  distinct from automated checks. Do not claim equivalence to Bootcamp or predict passing from practice scores.
+
+## Finish a batch
+
+Rebuild with `node tools/build-boards.js` after source edits. Commit the generated changes alongside their sources.
+Run the checks below and the brief's extra checks. Run smoke once when Playwright and Chromium are available.
+Record warnings, failures and unavailable checks separately.
+
+```sh
+node tools/boards/lint-items.mjs
+node tools/build-boards.js --check
+node tools/ci/boards-plan.test.js
+node tools/ci/syntax.js
+node tools/ci/vault.js
+node tools/ci/smoke.js
+```
+
+Write back to [BUILD](BUILD.md), the batch report, [HISTORY](../HISTORY.md), [NEXT](../NEXT.md) and the
+[hub note](../../../vault/hubs/boards.md). Update the [vault task](../../../vault/tasks/2026-12-29-boards-bank.md)
+and relevant open lists, record Sam's decisions and leave unresolved work visible. Attach screenshots when students
+will see a difference. Follow the repo PR template and [Boards merge rules](../ANY_AGENT.md).

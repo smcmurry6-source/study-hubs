@@ -3,6 +3,13 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-29 · INBDE bank plan (QB-00)
+
+Sam requested a plan any agent can pick up like Crown Harbor. [The briefs](bank/BUILD.md) start with a repeatable
+count and a size check. The [baseline](bank/COVERAGE.md) separates 1,203 checked questions from the 547 drafts
+under review in #776. With every draft included the build exceeded the gzip budget by 58,221 bytes.
+Planning only. The bank, budget and launch conditions are unchanged.
+
 ### 2026-12-29 · The boat in the Canals is in the water
 
 Sam: "In the canals scene, the boat is half clipped through the walk way." The quay was drawn in front of the boat's
