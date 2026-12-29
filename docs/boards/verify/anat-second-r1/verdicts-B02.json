@@ -1,0 +1,85 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "rationale", "severity": "medium", "detail": "The explanation and why B rely on 'no nasal reflux' / 'absent nasal reflux', which is nowhere in the patient box.", "suggestion": "Add 'No nasal reflux' to the findings, or delete it from the explanation and why B."},
+      {"check": "ambiguity", "severity": "medium", "detail": "'Right pars nervosa resection' is not a meaningful operation (the pars nervosa is a compartment of the jugular foramen), and 'pars nervosa' alone can also mean the posterior pituitary.", "suggestion": "'Resection of a tumor from the right jugular foramen 1 month ago' (add 'pars nervosa' only if the compartment is meant to be a clue)."},
+      {"check": "style", "severity": "low", "detail": "'no sensation or gag bilaterally' can be read as bilateral loss of sensation.", "suggestion": "'Right pharyngeal touch: not felt; no gag on either side'."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "Double-barreled item joining two unrelated facts. The first is a low-yield percentage (share of septic CST that is odontogenic) that needs nothing from the box, with a distractor number borrowed from mediastinitis mortality.", "suggestion": "Drop the percentage. Ask about the venous route (valveless ophthalmic veins and pterygoid plexus) paired with the fissure, or the immediate next step."},
+      {"check": "rationale", "severity": "medium", "detail": "The box shows a septic, hypotensive patient with suspected cavernous sinus thrombosis, yet neither the explanation nor the why lines say this is an emergency needing immediate hospital transfer and IV antibiotics.", "suggestion": "Add one sentence on emergency referral, imaging and IV antibiotics with source control."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "Option C is the only one that names the carotid sinus, the one structure that could explain near-fainting, and it also lists tonsil and middle ear. A student can pick it without knowing which nerve supplies them.", "suggestion": "Use bare nerve names: 'Mandibular (V3)', 'Vagus (X)', 'Glossopharyngeal (IX)', 'Facial (VII)'; keep the territories for the why lines."},
+      {"check": "style", "severity": "low", "detail": "The stem says 'throat-and-ear pain' but the chief complaint reports only ear pain on swallowing.", "suggestion": "Add the throat to the chief complaint."},
+      {"check": "rationale", "severity": "low", "detail": "Nothing says near-syncope in a 52-year-old needs cardiac and medical evaluation.", "suggestion": "Add a short referral sentence to the explanation."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "current", "severity": "medium", "detail": "'Under CMAJ guidance' treats a journal practice summary as a guideline body. The guideline a US board candidate would use (AAO-HNSF Bell's palsy, 2013) advises oral steroids within 72 hours.", "suggestion": "Delete 'Under CMAJ guidance' from the stem (24 hours satisfies either window) and cite the 72-hour guideline in the explanation and cue."},
+      {"check": "rationale", "severity": "medium", "detail": "Why C says Lyme, sarcoidosis and Guillain-Barre testing applies to bilateral palsy rather than unilateral. Lyme disease often causes unilateral facial palsy, so this overstates the rule.", "suggestion": "'No routine testing for a typical presentation; test if bilateral, atypical, or with Lyme exposure in an endemic area.'"},
+      {"check": "ambiguity", "severity": "low", "detail": "A general dentist would usually arrange prompt medical care rather than simply start steroids.", "suggestion": "D: 'Protect the eye and arrange oral corticosteroids today'."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "rationale", "severity": "medium", "detail": "Why A says the sphenomandibular ligament restrains excessive condylar translation. The cited record's own condition says standard TMD texts give it no significant limiting effect and not to key it as a restraint.", "suggestion": "Why A: 'These are extracapsular accessory ligaments that do not attach to or hold the disc.'"},
+      {"check": "ambiguity", "severity": "medium", "detail": "The stem says 'this disc position' but no disc position has been named in the box or stem.", "suggestion": "'Which stretched structures permit the disc displacement behind these clicks, and ...?'"},
+      {"check": "giveaway", "severity": "medium", "detail": "'Disc' in the stem is echoed only by 'Discal ... retrodiscal' in C and D, and a 3-year painless click makes 'low risk' obvious, so C can be reached without real knowledge.", "suggestion": "Use four disc-related structures (for example, superior retrodiscal lamina or superior lateral pterygoid versus discal collaterals with inferior lamina)."},
+      {"check": "citation", "severity": "low", "detail": "No quoted text supports the 6.5% figure, and it refers to progression to displacement without reduction, not 'permanent closed locking' or '6.5% lock'.", "suggestion": "Add the supporting quote or drop the number; word it as progression to non-reducing displacement."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The stem asks which 'variation' causes the failure. Only the accessory foramen is a variation (the infraorbital plexus is normal anatomy), so A and D fall away on wording. The stem also presents an anatomic variation as the certain cause of an incomplete block, which has commoner technical causes.", "suggestion": "'Which anatomic feature could most plausibly let a branch escape this block?' and make the rival a feature that could also seem to cause failure (for example, contralateral or superior alveolar cross-supply)."},
+      {"check": "rationale", "severity": "low", "detail": "Why A places the plexus '22 mm below the foramen' right after naming foramen rotundum, and says V2 'merges' with CN VII.", "suggestion": "'about 22 mm below the infraorbital foramen, where V2 branches intertwine with buccal CN VII'."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "A is the only sensory finding among three motor ones, so the item is easy.", "suggestion": "Add a motor distractor that CN XII does not supply (for example, palatoglossus or palate weakness) in place of one of B-D, or tag difficulty 1."},
+      {"check": "style", "severity": "low", "detail": "The explanation calls residue 'the most tempting wrong choice' in a LEAST question, which is confusing.", "suggestion": "'the choice students most often mistake for the exception'."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {"check": "rationale", "severity": "high", "detail": "The explanation, why A and the memory cue teach a 'descending pharyngeal artery' in the pterygopalatine fossa and leave out the descending palatine artery, the main third-part vessel at risk in Le Fort I. Standard anatomy lists a pharyngeal branch and the descending palatine artery; the source wording appears to be an error.", "suggestion": "List PSA, infraorbital, artery of the pterygoid canal, pharyngeal branch, descending palatine (to greater and lesser palatine) and sphenopalatine. Cue: 'Ascending pharyngeal comes off the external carotid, not the maxillary.'"},
+      {"check": "key", "severity": "low", "detail": "The PSA often arises just before the artery enters the fossa, and the greater palatine arises from the descending palatine in the canal, so 'inside the pterygopalatine fossa' is loose. The key is unaffected.", "suggestion": "'arises from the third (pterygopalatine) segment of the maxillary artery or its branches'."}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "'Disruption of which limb and trigeminal brainstem nucleus' says the nucleus is damaged. A tennis-ball periorbital blow can injure V1 fibers, not the brainstem nucleus, which is only where they synapse.", "suggestion": "'Which limb is disrupted, and in which trigeminal nucleus do its fibers normally synapse?'"},
+      {"check": "ambiguity", "severity": "low", "detail": "A cornea that cannot feel a cotton wisp is an odd source of a 'gritty' feeling.", "suggestion": "Change the complaint to 'My left eye has been red and watery since I was struck' or similar."},
+      {"check": "tags", "severity": "low", "detail": "Difficulty 3 is high for the textbook corneal reflex pattern.", "suggestion": "Difficulty 2."}
+    ]
+  }
+]

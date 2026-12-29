@@ -1,0 +1,32 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem announces that the dentist lacks training, staff and oxygen, and the patient's own words ask for sedation, so referral follows by common sense. The ADA requirements the item means to test are handed to the student.",
+        "suggestion": "Test the requirements themselves (for example, the dentist is trained but has no second person: 'what must be in place before giving oral sedation today?'), or include tempting shortcuts such as 'Prescribe an oral sedative to take at home before he drives in' and 'Give oral sedation with the untrained front-desk staff observing'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Muscle relaxation' in the findings and option D can be read as a muscle relaxant drug.",
+        "suggestion": "Write 'progressive muscle relaxation exercises'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the only option named as a 'therapy'; the others are 'sessions', 'methods' and 'training'.",
+        "suggestion": "Use parallel names, for example 'Behavioral modeling therapy', 'Distraction therapy', 'Cognitive behavior therapy', 'Relaxation therapy'."
+      }
+    ]
+  }
+]

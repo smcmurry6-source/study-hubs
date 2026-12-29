@@ -1,0 +1,43 @@
+[
+ {"id": "R01", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "The stem's 'non-projecting surface' points straight to 'papilloma' (D), a name that already means a projecting growth, and 'squamous' echoes the tissue-of-origin idea in the stem.", "suggestion": "Ask which lesion 'typically has a rough, pebbly or papillary surface', or describe the lesions without the name cue."},
+  {"check": "ambiguity", "severity": "low", "detail": "'Smooth, non-projecting surface' in a set of exophytic growths reads oddly, since every exophytic lesion projects above the mucosa.", "suggestion": "Write 'a smooth surface without papillary projections'."}
+ ]},
+ {"id": "R02", "verdict": "pass", "issues": [
+  {"check": "ambiguity", "severity": "low", "detail": "Keyed option A is general and does not name the first thing to do for unexplained oral hairy leukoplakia, which is HIV testing and medical referral. 'No known HIV' does not say the patient has been tested.", "suggestion": "A: 'Refer for HIV testing and immune evaluation'."},
+  {"check": "distractor", "severity": "low", "detail": "C (HPV-16 oropharynx screening) is weak once the stem gives EBV. In the why line for B, 'Prolonged antifungals evaluate suspected chronic hyperplastic candidiasis' is garbled.", "suggestion": "B why line: 'A therapeutic antifungal course helps evaluate suspected chronic hyperplastic candidiasis; EBV-confirmed hairy leukoplakia will not clear with it.'"}
+ ]},
+ {"id": "R03", "verdict": "pass", "issues": [
+  {"check": "distractor", "severity": "low", "detail": "D is self-evidently wrong ('antifungals before advising smoking cessation'; no one delays cessation advice). A and B are a mirrored pair, so the choice is effectively between two options.", "suggestion": "D: 'Friction-related; stop cheek biting and recheck in 2 weeks'."},
+  {"check": "rationale", "severity": "low", "detail": "The C why line 'leukoedema must be excluded first and carries no cancer risk' is hard to follow.", "suggestion": "'Leukoplakia is diagnosed only after benign look-alikes such as leukoedema are excluded; leukoedema carries no cancer risk.'"}
+ ]},
+ {"id": "R04", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "high", "detail": "C is the only hedged statement ('can lack'). A ('mainly') and B ('consistently') are overstatements, and D is plainly HFMD and says nothing about PHGS. A stem in which a clinician flatly 'excludes' a diagnosis also invites 'Unsupported'. The key can be picked without any knowledge.", "suggestion": "Rewrite as a discrimination item, e.g. 'Which additional finding would most favor primary herpetic gingivostomatitis over herpangina?' Key: generalized marginal gingivitis with anterior mucosal ulcers. Distractors: tonsillar pillar ulcers, fever, submandibular lymphadenopathy."},
+  {"check": "style", "severity": "medium", "detail": "The stem and explanation depend on knowing a single study ('Based on the Huang 2020 inpatient series'), which is not testable board knowledge.", "suggestion": "Remove the study name from the stem and options. Keep it only as a citation."},
+  {"check": "rationale", "severity": "medium", "detail": "The vignette (posterior palate and pillar ulcers, normal gingiva, clear skin) is the textbook picture of herpangina, yet neither the explanation nor any why line says so. A student may conclude this child probably has PHGS, or that doubting PHGS here is wrong.", "suggestion": "State that herpangina is the most likely diagnosis for this picture, and that absent gingivitis lowers the likelihood of PHGS but does not exclude it without testing."}
+ ]},
+ {"id": "R05", "verdict": "fix", "issues": [
+  {"check": "ambiguity", "severity": "medium", "detail": "'Radionuclide imaging confirms lingual thyroid; neck bed not yet assessed' is implausible. Thyroid scintigraphy images the neck and is the usual way to show whether orthotopic tissue is present.", "suggestion": "Replace with 'Biopsy/clinical workup consistent with lingual thyroid; no thyroid scan yet', or delete the line."},
+  {"check": "style", "severity": "medium", "detail": "The patient box plays no part in the answer: this is a bare statistic recall attached to an unused vignette.", "suggestion": "Either drop the box, or keep it and ask 'Which evaluation is essential before any excision?' (imaging for orthotopic thyroid plus thyroid function), which tests why the 70-80% figure matters."},
+  {"check": "giveaway", "severity": "low", "detail": "D's range is 5 points wide while the others are 10.", "suggestion": "D: '85-95%'."}
+ ]},
+ {"id": "R06", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "high", "detail": "D is the only option that takes action. A, B and C all dismiss a persistent white plaque in a smoker, each with an obviously faulty reason ('harmless', 'discharge', 'full cure'). Answerable without knowing anything about candidal leukoplakia.", "suggestion": "Use plausible actions, e.g. 'Repeat the antifungal course and re-evaluate in 3 months', 'Stop smoking and re-evaluate in 6 months before any biopsy', 'Ablate the plaque with a laser'. Key: 'Biopsy the persistent plaque'."},
+  {"check": "style", "severity": "medium", "detail": "'According to Lu 2021 and NIDCR guidance' asks students to know a named review. The clinical decision does not need it.", "suggestion": "Ask 'What is the most appropriate next step?' and keep the sources in the citations."}
+ ]},
+ {"id": "R07", "verdict": "pass", "issues": [
+  {"check": "ambiguity", "severity": "low", "detail": "A biopsy of a mildly symptomatic tongue lesion in an 8-year-old, done before migration was noticed, is contrived.", "suggestion": "'If a raised yellowish border were examined microscopically, it would most resemble which condition?'"},
+  {"check": "rationale", "severity": "low", "detail": "The D why line restates the key without naming the shared features.", "suggestion": "Add parakeratosis, elongated rete ridges and intraepithelial neutrophil microabscesses (and add a fact that supports them)."},
+  {"check": "giveaway", "severity": "low", "detail": "Psoriasis is the only option that is primarily a skin disease, so it stands out.", "suggestion": "Consider a second dermatologic distractor, e.g. atopic dermatitis in place of pemphigus or pemphigoid."}
+ ]},
+ {"id": "R08", "verdict": "pass", "issues": [
+  {"check": "distractor", "severity": "low", "detail": "B (lichen planus) is ruled out by the word 'wipeable' in the stem and D by intact mucosa, leaving A as the only real competitor. Difficulty is nearer 1 than 2.", "suggestion": "B: 'Sloughing from a dentifrice or mouthrinse' or 'Caustic chemical burn'."},
+  {"check": "style", "severity": "low", "detail": "'Which finding best accounts for these wipeable white patches?' misuses 'finding': the options are materials and conditions.", "suggestion": "'Which of the following best explains these patches?'"}
+ ]},
+ {"id": "R09", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "B and D are the same maneuver with opposite results, which signals that one of them is the key.", "suggestion": "Replace B with another maneuver, e.g. 'Fine-needle aspiration; aspirate is clear mucus'."}
+ ]},
+ {"id": "R10", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "high", "detail": "B (daily antibiotics block a viral trigger), C (stopping an antiviral often triggers TEN) and D (one clear year gives lasting immunity) are all implausible. A is the only believable statement, so no knowledge of erythema multiforme is needed.", "suggestion": "Use believable alternatives, e.g. 'After 12 clear months, recurrence is unlikely once therapy stops', 'Topical acyclovir at the first lip tingle will prevent flares as well as daily oral therapy', 'Switch to short courses of oral antiviral started when target lesions appear'. Keep A as the key."}
+ ]}
+]

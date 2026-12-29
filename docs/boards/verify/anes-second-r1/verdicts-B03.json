@@ -1,0 +1,145 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The B why line says the anterior superior alveolar injection covers only canine to midline, while B01 R02 teaches that an anterior superior alveolar injection covers the premolar region when the MSA nerve is absent.",
+        "suggestion": "Say here 'a supraperiosteal injection at the canine' and distinguish it from the infraorbital (ASA) block."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A is the only hedged option ('should be considered') and nearly quotes the source; B, C and D are flat claims ('replaces', 'excludes', 'guarantee'), and C (excluding adults over 50) is filler.",
+        "suggestion": "Make all four parallel and actionable, for example 'Apply the standard minimum fasting times unchanged', 'Consider modifying the standard fasting times', 'Require an 8-hour fast from clear liquids', 'Allow a light meal up to 4 hours before sedation'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The history names a drug class ('weekly GLP-1 agonist') with no generic drug or indication.",
+        "suggestion": "Write 'semaglutide weekly for weight management'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Methylene blue is contraindicated in G6PD deficiency, and the box does not give G6PD status. The stem also leaves out activating EMS, which is the dentist's actual step.",
+        "suggestion": "Add 'no G6PD deficiency' to the history, say 'EMS has been called' in the stem, and mention the G6PD caution in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only option that stops treatment; B and D keep working and C sends him home.",
+        "suggestion": "Replace C with 'Stop care and discharge him once he answers to his name'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "C (3% mepivacaine plain) and D (4% prilocaine plain) are the same idea, an anesthetic without vasoconstrictor, so both drop out. Alum is obviously not an epinephrine agent, which leaves B without knowing anything about cocaine.",
+        "suggestion": "Test one distinct idea per option. Better still, ask for the best management of this painless chip: 'Defer elective treatment at least 24 hours after last use' versus 'Restore now with plain mepivacaine', 'Restore now with nitrous oxide sedation', 'Restore now with half the epinephrine dose'. The cited quotes support that key."
+      },
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The key rests on nitrous oxide being contraindicated after cocaine use, but the VC-7 quotes support only avoiding epinephrine-containing local anesthetic and waiting 24 hours. No quote mentions nitrous oxide, and 'because cocaine is sympathomimetic' is not a reason that explains a nitrous oxide contraindication.",
+        "suggestion": "Add a primary-source quote for nitrous oxide or remove it from the key."
+      },
+      {
+        "check": "key",
+        "severity": "medium",
+        "detail": "The explanation itself says elective care waits 24 hours, so for this painless incisal chip every treatment option should be postponed, including C and D, which the item treats as acceptable.",
+        "suggestion": "Make deferral the tested point, or give an urgent problem that must be treated today."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "LA-44 states the one-half cartridge limit for 15 to under 30 kg, but none of the quoted label lines shows it.",
+        "suggestion": "Add the label sentence that gives the 15 to 30 kg maximum."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The C why line says one cartridge 'exceeds the 15 to 30 kg weight limit' (it exceeds the dose limit, not a weight limit) and then adds an unrelated note about children under 4.",
+        "suggestion": "Write 'One cartridge is twice the labeled maximum for a child weighing 15 to 30 kg.'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Weight is given only in kg.",
+        "suggestion": "Add '(176 lb)'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B and D both let the dentist be absent, so they fall together.",
+        "suggestion": "Replace D with 'Moderate rules apply only if she stops responding to her name'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The B why line says coronoid notch palpation guides the conventional block and not the Akinosi technique. Standard descriptions of the Vazirani-Akinosi block also list the coronoid notch among its landmarks (it is used to retract the soft tissue), so this teaches something wrong.",
+        "suggestion": "Replace option B with 'Need for the mouth to open widely' or 'Required contact with the lingula', and rewrite the why line."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Trismus 5 days after an extraction could be infection, which would argue against passing a needle through the area; the box gives no swelling finding.",
+        "suggestion": "Add 'no swelling or signs of infection' to the findings."
+      }
+    ]
+  }
+]

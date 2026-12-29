@@ -1,0 +1,77 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "The patient box plays no part in answering; this is cytokine recall with a decorative case.", "suggestion": "Acceptable as is."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "Only A is plausible: B is A's reversed mirror, C (skeletal muscle pump pooling blood in pulmonary arteries) is nonsense, and D is excluded both by the box (normal liver function and albumin) and by the stem, which already names left ventricular pumping as the cause.", "suggestion": "Use plausible competing mechanisms, e.g. 'Right atrial backup raises systemic capillary pressure', 'Inflammation raises pulmonary capillary permeability', 'Impaired pulmonary lymphatic drainage retains fluid'."},
+      {"check": "ambiguity", "severity": "low", "detail": "The patient walks in breathless with documented pulmonary edema, and nothing says this is past or treated; students could infer dental care simply continues.", "suggestion": "Say the edema was documented at a recent admission and has been treated, or note that active decompensation needs medical referral."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "B is the only hedged, two-sided statement. A ('establishes tuberculosis without waiting') contradicts the stem itself, D ('already eliminated') is absolute, and C is off topic, so test-wise students pick B.", "suggestion": "Write plausible hedged distractors, e.g. 'Chronic infection is confirmed, but the organism is still unknown', 'Acute inflammation is resolving, so cultures are likely to be negative', 'A foreign body reaction is established because the node is firm'."},
+      {"check": "rationale", "severity": "low", "detail": "A firm node present for 2 months in a former smoker needs malignancy excluded; the explanation discusses only tuberculosis and infection.", "suggestion": "Add one clause that neoplasm must also be excluded."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "A brings in mast cells although the stem asks about a natural killer cell, so it is never chosen.", "suggestion": "Replace A with 'MHC class I on the target engages a receptor on the lymphocyte'."},
+      {"check": "ambiguity", "severity": "low", "detail": "'Through direct surface contact rather than granule secretion' implies granule killing needs no cell contact; NK degranulation also occurs at a contact synapse.", "suggestion": "Write 'through a surface death receptor rather than granule release'."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The history names excessive fibrinolysis and the stem asks about clot breakdown, but only B concerns breakdown; A, C and D all describe making clots or preventing new ones, and A is also excluded by 'no anticoagulant medications'.", "suggestion": "Offer fibrinolysis-related distractors, e.g. 'Plasminogen activator inhibitor blocks tissue plasminogen activator', 'Antiplasmin inactivates free plasmin', 'Plasmin cleaves prothrombin into thrombin', and remove 'excessive fibrinolysis' from the history (say 'documented bleeding disorder')."},
+      {"check": "style", "severity": "low", "detail": "'Heightened activation of which sequence' is awkward.", "suggestion": "Write 'Overactivity of which step best explains...'."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "Option C states that oxygen free radicals trigger apoptosis, which gives away part of the R10 key in this batch.", "suggestion": "Keep R06 and R10 apart or change option C."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "D (fibrinolysis) is implausible, and the key contrast, repair by fibrosis or scar, is not offered.", "suggestion": "Replace D with 'Fibrous repair'."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "The item is answerable by wording alone: A ('alone accounts'), B ('requires') and C ('rules out') are absolute, while only D is hedged ('can'). D is also the only option that echoes 'foreign particles' from the biopsy finding.", "suggestion": "Give all options the same hedging and let more than one mention the particles, e.g. A 'Residual bacteria likely sustain it despite negative cultures', B 'The particles are inert, so the reaction is normal late repair', C 'The nodule reflects resolving acute inflammation', D 'The particles are sustaining chronic inflammation without proven infection'."},
+      {"check": "rationale", "severity": "low", "detail": "The explanation says 'even when no microbes are present'; a negative culture does not prove that no microbes are present.", "suggestion": "Write 'even without demonstrable infection'."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {"check": "style", "severity": "low", "detail": "'Deficiency of the affected clotting factor' is stilted.", "suggestion": "Write 'the factor deficient in his condition normally helps activate which factor?'"}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "The box says 'unstable oxygen species' and only B offers 'antioxidants', so the word match answers it. A, C and D also name no destructive cellular outcome (fluid leakage, leukocyte migration, fibrin stabilization), although the stem asks for a destructive effect.", "suggestion": "Say 'unstable molecules carrying an unpaired electron' (drop 'oxygen') and make every option a harmful outcome with a plausible limiter, including two that use antioxidants with a wrong outcome and one with the right outcome and a wrong limiter."}
+    ]
+  }
+]

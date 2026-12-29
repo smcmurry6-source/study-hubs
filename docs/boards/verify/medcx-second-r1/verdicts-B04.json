@@ -1,0 +1,164 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "high",
+        "detail": "Option C ('A 4-year oral drug holiday is now recommended') and the explanation ('the 4-year oral drug holiday, which came from the older 2014 paper') garble the 2014 guidance. The 2014 paper never proposed a 4-year holiday. It used more than 4 years of oral bisphosphonate therapy (or less with steroids or antiangiogenics) as the trigger to consider a holiday of about 2 months. A student would learn a false rule, and as written C is implausible on its face. The why line for C says 'holiday trigger', which conflicts with the option and the explanation.",
+        "suggestion": "Change C to 'A 2-month holiday is required after 4 years of use'. Rewrite the explanation as 'the 2014 paper's 4-years-of-therapy trigger for considering a 2-month holiday is not a 2022 recommendation'. Change the memory cue to 'no 4-year trigger'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "B says 'Risk is below 0.05%' without saying which risk. The quoted figure is the overall MRONJ risk among patients treated for osteoporosis, not the risk after a tooth extraction, and this patient is facing an extraction of tooth 19. Counseling her with it as her surgical risk could understate it.",
+        "suggestion": "Reword B to 'Overall osteoporosis-dose risk is below 0.05%; holidays lack consensus' and make D parallel ('Overall risk matches cancer dosing, up to 5%')."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B is the only hedged option ('lack consensus'). A and C assert a firm rule.",
+        "suggestion": "Make at least one distractor similarly measured, for example 'Holidays are advised case by case by firm consensus'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D (ASA IV-E) is a weak distractor for a routine checkup, and having two 'IV' options points testwise students to class IV. ASA also writes the modifier without a hyphen (IVE).",
+        "suggestion": "Replace D with 'ASA V'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C and D are the same drug by two routes, so both can be discarded together without knowing the PCC contraindication. That leaves A against desmopressin, and the item's main teaching point is never tested.",
+        "suggestion": "Keep C (oral tranexamic acid) and replace D with a different, tempting adjunct such as 'Oral vitamin K started before the procedure' (factor IX is vitamin K dependent, but vitamin K does not correct hemophilia B). Update the why line, explanation and facts to match."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "Prothrombin complex concentrates are not the usual current surgical replacement for hemophilia B. Purified or recombinant factor IX is preferred, so the box can read as if PCCs are standard.",
+        "suggestion": "Add to History 'factor IX concentrate unavailable', and say in the explanation that factor IX concentrate is preferred when available."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The key gives acetaminophen to a patient with severe persistent asthma and the aspirin triad with no dose limit. Cross-reactions to acetaminophen are dose related (mainly at 1,000 mg and above), and the usual AERD advice is to keep single doses modest. 'Noting small cross-sensitivity' gives the clinician nothing to do about the risk.",
+        "suggestion": "Change D to 'Give acetaminophen, limiting each dose to 650 mg or less', and add the dose-related point to the explanation and why line D."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "D is the only option that is not an NSAID. A and B carry plainly false reasons, and C (giving aspirin to a patient who wheezed on aspirin) is absurd, so the answer needs almost no reasoning.",
+        "suggestion": "Replace C with a tempting non-aspirin choice such as 'Give celecoxib at full dose with no precautions' or 'Give full-dose acetaminophen 1,000 mg every 6 hours', and drop the 'since ...' justifications so the options are parallel."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why line B justifies avoiding ibuprofen mainly by reduced kidney blood flow. In a patient already on hemodialysis, the stronger reasons are bleeding (uremic platelet dysfunction, heparin, GI bleeding) and loss of any residual kidney function.",
+        "suggestion": "Add bleeding risk and residual kidney function to why line B."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Wears reading glasses' is filler that no reader would mistake for relevant history.",
+        "suggestion": "Delete it or replace it with a plausible distracting fact."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C is the only option with a dose, route and concentration. A and D announce their own flaw ('as initial rescue', 'given initially'), and B is an inhaler although the box says she cannot inhale. The key can be picked on form alone.",
+        "suggestion": "Make the options parallel and drop the 'initial' wording, for example 'Aminophylline 250 mg IV', 'Hydrocortisone 100 mg IM', 'Diphenhydramine 50 mg IM' (in place of fluticasone) and 'Epinephrine 0.3 mg IM'. Update the why lines to match."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The '1:1,000' ratio expression was removed from US injectable drug labeling in 2016.",
+        "suggestion": "Write '1 mg/mL' in the option, explanation and why line."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "C and D both say to stop daily fluticasone, which no dental student would take as candidiasis counseling. A is the mirror image of the key ('swallow' against 'without swallowing'). B is also the only option with two measures, so the item answers itself.",
+        "suggestion": "Replace C and D with plausible hygiene errors such as 'Brush your teeth just before each dose' and 'Use a daily antifungal rinse to prevent thrush', and give each option a similar two-part shape."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Rinse without swallowing' omits water and spitting.",
+        "suggestion": "Write 'Use a spacer, then rinse with water and spit'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A, B and C each carry absolute wording ('strictly', 'alone reliably', 'Routine ... required'), and D is the only hedged, 'individualized' option. A testwise student picks D without knowing anything about platelets or cirrhosis.",
+        "suggestion": "Rewrite all four as parallel plans, for example A 'Defer extraction until the count reaches 50,000/µL', B 'Transfuse to 50,000/µL, then extract without further workup', C 'Extract today, since he has never bled after dentistry', D 'Consult his physician, then plan local hemostasis'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The last explanation sentence is garbled: high von Willebrand factor is said to rebalance hemostasis, 'leaving balance unstable and requiring physician coordination'.",
+        "suggestion": "'High von Willebrand factor partly offsets the low platelet count, but the balance is unstable, so plan with his physician.'"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "He is already taking acetaminophen, and the key asks for an 'additional' option that is hydrocodone with acetaminophen. Nothing says the combination replaces his separate acetaminophen or caps the daily total, which invites duplicate acetaminophen dosing.",
+        "suggestion": "Ask 'Which analgesic change is most appropriate?' and write D as 'Short course of hydrocodone/acetaminophen in place of plain acetaminophen'. State in the why line that total daily acetaminophen must stay within the limit."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Injectable tramadol is not marketed in the US, so A is unrealistic. 'Routine' in C is vague and marks that option as wrong.",
+        "suggestion": "Change A to 'Intramuscular morphine given in the office' and C to 'Daily celecoxib until the pain resolves'."
+      }
+    ]
+  }
+]

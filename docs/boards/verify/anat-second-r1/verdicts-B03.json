@@ -1,0 +1,84 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The complaint is a dry inner cheek and only B refers to the cheek (saliva opposite the maxillary second molar), while D is ruled out by 'normal eye lubrication'. The item can be answered without identifying the otic ganglion.", "suggestion": "Make the complaint non-localizing ('My mouth feels drier on the right') and describe secretions by gland type or duct without the cheek clue."},
+      {"check": "rationale", "severity": "medium", "detail": "The findings and explanation place the otic ganglion 'anterior to medial pterygoid'. Standard anatomy places it medial to V3, lateral to tensor veli palatini/auditory tube and anterior to the middle meningeal artery, near the nerve to medial pterygoid; the source line looks garbled.", "suggestion": "Use 'below foramen ovale, medial to V3, lateral to the auditory tube, anterior to the middle meningeal artery'."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "'Embryonic outgrowths' is loose: the germs of the second premolar and second molar are initiated after birth.", "suggestion": "'Which dental lamina outgrowths give rise to...'."},
+      {"check": "distractor", "severity": "low", "detail": "A cervical loop (B) or apoptotic enamel knot (D) as the source of a tooth is easy to reject.", "suggestion": "Use rivals such as 'successional lamina for both' or 'primary dental lamina extension for both'."},
+      {"check": "style", "severity": "low", "detail": "The chief complaint is a parent's words but is not attributed.", "suggestion": "'Mother reports, ...'."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The stem asks for a pattern that 'contrasts' the body with the processes, so C and D (same ossification for both) fall away on wording alone.", "suggestion": "'How do the mandibular body and condyle form?' or make all four options contrasting patterns."},
+      {"check": "key", "severity": "medium", "detail": "Keying that the condylar, coronoid and angular processes all ossify endochondrally overstates human embryology: the condylar secondary cartilage is the clear case, the coronoid cartilage is small and transient, and an angular secondary cartilage is mainly described in rodents.", "suggestion": "Ask about the body versus the condylar process only."},
+      {"check": "style", "severity": "low", "detail": "The trauma vignette plays no part in an embryology question, and the stem is awkwardly phrased.", "suggestion": "Tie the stem to condylar growth after injury, or shorten the box."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "rationale", "severity": "medium", "detail": "For Ludwig's angina the key and explanation give a 'plan' of drainage alone; IV antibiotics and removal of the source (tooth 31) are never mentioned, and antibiotics appear only in the wrong option A.", "suggestion": "State in the stem that IV antibiotics are running and tooth 31 will be removed, or add both to the explanation and cue."},
+      {"check": "giveaway", "severity": "medium", "detail": "Convergence: 'extraoral transcervical drainage' (B, C) and 'behind the mylohyoid' (B, D) intersect at B, and A contradicts 'collections' in the stem.", "suggestion": "Make a 2x2 set (intraoral/extraoral by behind mylohyoid/beneath frenulum) and replace A with the fourth cell."},
+      {"check": "style", "severity": "low", "detail": "'Addresses the submandibular collections and interspace route' is unclear, and the memory cue attaches drainage approaches to communication routes.", "suggestion": "'...which drainage approach is needed, and how do these spaces communicate with the sublingual spaces?'; cue: 'Sublingual pus: drain intraorally; submandibular: through the neck; they connect behind mylohyoid.'"}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "key", "severity": "high", "detail": "The box says 'Symmetric zygomas and external ears', which does not exclude Treacher Collins: its zygomatic and ear anomalies are bilateral and symmetric, and it can cause micrognathia, glossoptosis and cleft palate. D stays defensible. The explanation wrongly treats 'symmetric' as normal.", "suggestion": "Change the finding to 'Normal zygomas and normally formed external ears; passed hearing screen'."},
+      {"check": "rationale", "severity": "low", "detail": "An infant with positional airway obstruction needs prompt airway management, which is not mentioned.", "suggestion": "Add one line on prone or side positioning and urgent craniofacial or airway referral."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "The box puts the nodule 'near the hyoid greater horn' and only A is a 'Parahyoid' node. The name alone gives the answer.", "suggestion": "Describe the site without the hyoid (for example, 'deep nodule lateral to the posterior hyoglossus') and name options by route only, or remove 'Parahyoid' from A."},
+      {"check": "style", "severity": "low", "detail": "A says a node is 'running' above the mylohyoid.", "suggestion": "'In-transit node on the route above the mylohyoid to level II'."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {"check": "style", "severity": "low", "detail": "The first stem sentence states the arch, so the box is decorative; the chief complaint is an unattributed parent's voice and a newborn cannot have 'weak chewing since birth'.", "suggestion": "'Mother reports, \"His left jaw has been small since birth and he chews weakly.\"'"}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "Convergence: A is the only option combining the repeated elements (superior cervical ganglion in A and D, beta-1 in A and B, cyclic AMP in A and C). D also pairs a sympathetic ganglion with a muscarinic receptor.", "suggestion": "Balance the elements, for example A SCG/beta-1/cAMP, B SCG/beta-1/IP3-calcium, C otic/M3/IP3-calcium, D otic/M3/cAMP."},
+      {"check": "rationale", "severity": "low", "detail": "Anxiety-related dry mouth also comes from central inhibition of parasympathetic output, which the explanation omits.", "suggestion": "Add one clause on reduced parasympathetic drive."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "'Fixed on swallowing' can be read as an adherent mass, and 'along right anterior sternocleidomastoid' omits 'border'.", "suggestion": "'along the anterior border of the right sternocleidomastoid; does not rise with swallowing'."}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "Convergence: every part of C is the repeated one (raphe in A and C, lateral parotid in B and C, true retropharyngeal space in C and D).", "suggestion": "Rebalance so each element appears twice, or ask about one feature only."},
+      {"check": "rationale", "severity": "medium", "detail": "Why D says D reverses two boundaries because the medial pterygoid lies anteriorly, not laterally. Many standard descriptions give the medial pterygoid as a lateral boundary of the parapharyngeal space, so students may be taught a disputed point as settled.", "suggestion": "Drop 'lateral: medial pterygoid' from D (use another structure) and say anterior = pterygomandibular raphe, lateral = medial pterygoid and deep parotid."},
+      {"check": "rationale", "severity": "low", "detail": "No mention that this spread is an airway emergency needing hospital care.", "suggestion": "Add one sentence."}
+    ]
+  }
+]
