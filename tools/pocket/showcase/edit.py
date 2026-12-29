@@ -2,10 +2,12 @@
 
 import pathlib, json
 from cut import shots
+import dialogue
 import sys, subprocess as sp, time, math
 from PIL import Image, ImageDraw
 
 base = pathlib.Path(sys.argv[1]).resolve()
+bands = dict(dialogue.panels(base)) if "--dialogue" in sys.argv else {}
 rush = base / "rush"
 out = base / "edit"
 out.mkdir(exist_ok=True)
@@ -57,6 +59,8 @@ Style: Title,Jersey 10,220,&H00B3EDFF,&H00FFFFFF,&H00301B37,&H00231230,0,0,0,0,1
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     files = []
+    overlays = []
+    use_rgb = any(shot[2] in bands for shot in group)
     for a, b, clip, text, label, title in group:
         pics = footage(clip)
         until = time.time() + 1800
@@ -75,7 +79,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 + "\n"
             )
 
-        if text:
+        overlays.extend((clip, f) for f in range(b - a))
+        if bands and clip == "@pack-map":
+            text = "At night, the lamp shrinks Timmy.\nChoose a path through the gums."
+        if bands and clip == "home115":
+            text = "Abe Linwood, the dentist who locked the door,\nrecognizes the smell of Maggie’s bakery."
+        if text and clip not in bands:
             sub += line(begin + 0.05, end - 0.05, "Text", text)
         if clip == "home510":
             sub += line(end - 3.55, end - 0.32, "Title", "Crown Harbor")
@@ -114,12 +123,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         "1",
         "-filter_threads",
         "1",
-        "-f",
-        "image2pipe",
-        "-framerate",
-        "12",
-        "-c:v",
-        "mjpeg",
+        *(["-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1920x1080", "-framerate", "12"] if use_rgb
+          else ["-f", "image2pipe", "-framerate", "12", "-c:v", "mjpeg"]),
         "-i",
         "-",
         "-vf",
@@ -139,8 +144,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         str(out / "tmp.mp4"),
     ]
     with sp.Popen(cmd, stdin=sp.PIPE) as proc:
-        for f in files:
-            proc.stdin.write(f.read_bytes())
+        for path, (clip, f) in zip(files, overlays):
+            if not use_rgb:
+                proc.stdin.write(path.read_bytes())
+                continue
+            with Image.open(path) as src:
+                pic = (dialogue.frame(src, clip, bands[clip], f) if clip in bands
+                       else src.resize((1920, 1080), Image.Resampling.BICUBIC))
+                proc.stdin.write(pic.tobytes())
     if proc.returncode:
         raise RuntimeError("encoder")
     (out / "tmp.mp4").rename(target)

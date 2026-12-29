@@ -50,3 +50,25 @@ ffmpeg -nostats -i "$work/Crown-Harbor.mp4" -vn -af 'silencedetect=n=-55dB:d=0.4
 
 Check the door handle, the hand, the five notes, the clock, the bakery bell and the last note in particular.
 The MP4 is the deliverable. Only the tools and shot list belong in version control.
+
+## Dialogue edition
+
+Use the capture steps above through sheet.py. In a fresh work directory, with SciPy and pyloudnorm available
+for the game’s voice model, replace the last three commands with the following.
+
+```bash
+python "$tool/dialogue.py" "$work"
+python "$tool/mix.py" "$work" "$MUSIC" --dialogue
+python "$tool/edit.py" "$work" --dialogue
+python "$tool/finish.py" "$work" "$work"
+```
+
+The same 25 chapters use 51 film panels rendered from the game’s text, font and CSS. The pictures move up to
+leave space for the panel. The game’s **Skip** and advance buttons are part of the picture. The story cards at
+the start of Maggie’s letter still explain the history a new viewer needs. The other changes are marked in the
+[shot list](shots.md). Keep the two edits in separate work directories because the encoder reuses finished chapters.
+
+The original cat, creature calls, Sweet’s first words, the reply in the dark and Linwood’s hum come from the
+game’s effects packs. For other lines, chatter.py uses the same voice function as the creatures to make short
+vowel sounds specific to each speaker. This added chatter is only in the movie. The score dips under voices,
+attacks and key sounds. Check the first two speakers, Mason, the coins, a fight, the letter and the clock.

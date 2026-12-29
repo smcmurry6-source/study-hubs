@@ -6,6 +6,10 @@ import sys, subprocess as sp, numpy as np, functools, hashlib
 
 root = pathlib.Path(sys.argv[1])
 music = pathlib.Path(sys.argv[2])
+talk = "--dialogue" in sys.argv
+if talk:
+    import dialogue, chatter
+    lines = dialogue.lines(root)
 sr = 32000
 samples = lambda t: round(sr * t)
 total = samples(shots[-1][1] / 12)
@@ -71,16 +75,40 @@ banks = {key: (bank, val) for bank, cues in library["cues"].items() for key, val
 counts = {}
 
 
-def cue(t, key):
+# Apply the game's music dips to the score alone, even for overlapping attacks.
+if talk:
+    score, master = master, np.zeros_like(master)
+    envelope = np.ones(total, dtype=np.float32)
+
+
+def dip(t, duration, level):
+    i = max(0, samples(t - .065))
+    j = min(total, samples(t + duration + .36))
+    curve = np.interp(np.arange(i, j) / sr - t, [-.065, .025, duration, duration + .36], [1, level, level, 1])
+    np.minimum(envelope[i:j], curve, out=envelope[i:j])
+
+
+def cue(t, key, step=0):
     if key not in banks:
         print("Missing", key)
         return
     bank, values = banks[key]
     j = counts.get(key, 0) % ((len(values) - 1) // 2)
-    counts[key] = j + 1
+    counts[key] = counts.get(key, 0) + 1
     start, length = values[1 + 2 * j : 3 + 2 * j]
     wave = read(bank)[samples(start) : samples(start + length)]
     strong = key in ("homehum", "ticked", "blinked", "shopbell")
+    if talk:
+        if key == "coin" and step:
+            rate = 2 ** ([0, 2, 4, 7, 9, 12, 14, 16, 19][step % 9] / 12)
+            wave = wave[(np.arange(0, len(wave), rate)).astype(int)]
+        special = strong or key in ("gapped", "hummed", "answered", "uphill", "sweet", "darkened", "readout")
+        big = special or key.endswith("roar") or key in ("crit", "beam", "slam", "friend", "cat", "pay", "built")
+        if big:
+            dip(t, len(wave) / sr, .23 if special else .46)
+        volume = -18.7 if big else -24 if key in ("step", "tap", "pick", "page", "coin") else -21
+        put(wave, t, min(db(volume) / rms(wave), .57 / np.max(np.abs(wave))), .002, .015)
+        return
     if strong:
         i = samples(t)
         n = min(len(wave), total - i)
@@ -90,7 +118,7 @@ def cue(t, key):
 
 
 events = {
-    k + str(i): [(e[0], e[1]) for e in beat.get("fx", [])]
+    k + str(i): beat.get("fx", [])
     for k, bs in json.loads((root / "rush/beats.json").read_text()).items()
     for i, beat in enumerate(bs)
 }
@@ -109,6 +137,21 @@ effects = {
     "@pack-camp": "kettle",
     "day1": "built",
 }
+if talk:
+    effects.update({"@boss-1-question": "card", "day2": "door", "day4": "kettle"})
+    cue(5.85, "tap")
+    cue(70.76, "right")
+    cue(73.15, "page")
+    cue(79.47, "light")
+    cue(101.92, "right")
+    cue(105.6, "card")
+    cue(112.95, "coin", 2)
+    cue(113.14, "coin", 4)
+    cue(113.33, "coin", 6)
+    cue(141.02, "hammer")
+    cue(145.55, "door")
+    cue(326.55, "page")
+    replies = 0
 for a, b, clip, *_ in shots:
     start = a / 12
     fx = events.get(clip, [])
@@ -123,11 +166,29 @@ for a, b, clip, *_ in shots:
                 fx += [[5.64, "drill"], [5.9, "crit"]]
             else:
                 fx += [[5.38, "beam"]]
-    for t, s in fx:
+    for t, s, *step in fx:
         if t is not None:
-            cue(start + t * (b - a) / 12 / length, s)
+            cue(start + t * (b - a) / 12 / length, s, *step)
+    if talk and clip in lines:
+        line = lines[clip]
+        who = line.get("who")
+        t = start + {"opening1": 1.0, "opening2": .7, "fair5": .72, "echo7": .78}.get(clip, .28)
+        if who in chatter.cast:
+            wave = chatter.reply(who, line["say"], a, sr)
+            dip(t, len(wave) / sr, .54)
+            put(wave, t, min(db(-21) / rms(wave), .52 / np.max(np.abs(wave))))
+            replies += 1
+        elif who in chatter.calls:
+            dip(t, .96, .5)
+            for j, name in enumerate(chatter.calls[who]):
+                cue(t + .21 * j, name)
+        elif who and who not in ("A cat", "The dark", "Somebody small"):
+            raise ValueError(who)
     if clip in effects:
         cue(start + 0.3, effects[clip])
+if talk:
+    print("Chatter", replies, len(counts), "distinct sounds")
+    master += score * envelope[:, None] * .89
 master[: samples(0.36)] *= np.linspace(0, 1, samples(0.36))[:, None]
 master[-samples(1.45) :] *= np.linspace(1, 0, samples(1.45))[:, None]
 print("Cues", sum(counts.values()), "peak", np.max(np.abs(master)), "rms", rms(master))
