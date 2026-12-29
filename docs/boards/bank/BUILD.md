@@ -63,9 +63,13 @@ their first check, and 33 never passed. No one has measured what a batch costs y
   ([report](../reviews/second-questions-2026-12-29.md)). At about 600 bytes a question, 2,500 needs about **2.0 MB**, before
   new notes and facts. Reproduce the [size measurements](REVIEW.md#size-check). Compare measured savings from removing
   redundant output and loading material on demand. Include first load, total offline bytes, cache updates, old saves, slow
-  phones and game use. Prefer changes that preserve existing formats. If a limit or loading policy needs to change, bring
+  phones and game use. Prefer changes that preserve existing formats.
+  **Make room without deleting anything important** (Sam, 2026-12-29). Store it smaller, load it later, or drop a copy
+  the build can remake. Questions, choices, explanations, whys, cues, notes, cases, images, facts, sources, credits and
+  question IDs all stay, and so does everyone's saved progress. If something looks safe to delete, list it with its
+  size and what would be lost, and ask Sam first. If a limit or loading policy needs to change, bring
   Sam the figures and tradeoffs.
-  *Done when* the agreed approach is tested, today's 1,717 fit, and a repeatable growth test reports the space left at
+  *Done when* a before-and-after comparison shows no content missing, the agreed approach is tested, today's 1,717 fit, and a repeatable growth test reports the space left at
   2,500. Keep the guard. Record any shared engine work in its own PR per [the hub note](../../../vault/hubs/boards.md).
 - [ ] **QB-03 · Finish the drafts.** #776 gave every draft a result. Publish the 39 that wait once QB-02 makes room.
   Fix each of the 32 that did not pass and check it again (two passes), or drop it with a reason and retire its ID. A

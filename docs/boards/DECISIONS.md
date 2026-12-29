@@ -165,4 +165,6 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
   - "Dont take questions out to reach the estimates unless they are not good questions or not needed/out of scope".
   - "Lets still plan things as if they wont change and we can adjust in the future. For now, lets just make the best possible
     questions that we can", about the outline changes the JCNDE has scheduled.
+  - On making room for more questions: "make sure you're not deleting anything super important". QB-02 shrinks or defers
+    loading, and asks before deleting content.
   - "Dont worry about any information of my past courses": the [topic map](bank/TOPICS.md) uses the exam's own documents.

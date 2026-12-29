@@ -25,6 +25,7 @@ exams and Crown Harbor.
 
 - Aim for about 2,500, with subject counts close to Bootcamp's. It doesn't have to be exact.
 - Nothing comes out to reach a number. Only a weak, unneeded or out-of-scope question does.
+- Making room (QB-02) must not delete anything important. Ask Sam before deleting any content.
 - Plan for today's exam outline and adjust later if it changes.
 - Use the official documents to choose the content. Don't use past course information.
 
