@@ -2,7 +2,7 @@
 type: task
 status: in-progress
 agent: Codex, Claude Code
-pr: https://github.com/smcmurry6-source/study-hubs/pull/779
+pr: https://github.com/smcmurry6-source/study-hubs/pull/783
 hub: boards
 created: 2026-12-29
 requested-by: Sam
@@ -50,7 +50,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-29. Sam asked Claude Code to review and revise the plan: Bootcamp's proportions at about 2,500, nothing good taken out,
   a topic map from the exam's own documents, a batch audit, images first and a checkpoint at 2,000. No question changed.
 
-- 2026-12-29. Claude Code did QB-02's room and growth test in PR_LINK ([report](../../docs/boards/bank/reports/QB-02.md)). Nothing was taken out and
+- 2026-12-29. Claude Code did QB-02's room and growth test in [#783](https://github.com/smcmurry6-source/study-hubs/pull/783) ([report](../../docs/boards/bank/reports/QB-02.md)). Nothing was taken out and
   the 39 fit. Left: Sam's answer on the size limit for 2,500.
 
 ## Outcome
