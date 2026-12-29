@@ -3,6 +3,13 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-29 · The boat in the Canals is in the water
+
+Sam: "In the canals scene, the boat is half clipped through the walk way." The quay was drawn in front of the boat's
+floor, in the Canals' ending film and in the Raft fight, and a mooring pole cut through a rafter. While there's a boat,
+`world/canals.js` now draws the rest of the place further back (`FAR`), so Timmy, the crew and the effects keep their depths.
+The showcase video was cut before this: shoot its Canals shots again if it's shared again.
+
 ### 2026-12-29 · Crown Harbor dialogue edition (DP-21b)
 
 Sam asked for the dialogue boxes and the sounds of talking and actions. The [second cut](../../tools/pocket/showcase/README.md#dialogue-edition)
