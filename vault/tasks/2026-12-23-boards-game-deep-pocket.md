@@ -235,10 +235,10 @@ at the first unticked brief, on `claude/boards-hub`.
 
 - 2026-12-27. DP-21 browser pass and [phone guide](../../docs/boards/verify/dp-21/README.md). The hosted fixture preview is the trial build. The separate Claude artifact update remains pending.
 - [x] Sam completed the playtest and reported “Looks good.” No issues reported.
-- [ ] Confirm friend coverage for the seven-day trial. Record dates, real screen-reader and iPhone results, issues and retests here. Fix findings before checking DP-21 or starting DP-21b.
+- [ ] Confirm friend coverage for the seven-day trial. Record dates, real screen-reader and iPhone results, issues and retests here. Fix findings before checking DP-21. Sam requested DP-21b during testing.
 
 - [x] 2026-12-27. Deep Pocket motion and clipping pass on synthetic saves. Fixed clinic paths and depth, camera drift, combat framing and timing.
-  [Pictures, regression tests and remaining phone checks](../../docs/boards/verify/dp-21/README.md#motion-and-clipping). Keep DP-21 and DP-21b open.
+  [Pictures, regression tests and remaining phone checks](../../docs/boards/verify/dp-21/README.md#motion-and-clipping). Keep DP-21 open.
 
 - [x] 2026-12-28. Stress test rotation and crowded fights on short browser screens. [Test steps](../../docs/boards/verify/dp-21/README.md#short-screen-stress-test). Physical devices remain in DP-21.
 - [ ] DP-21 phone week. Check opposing walkers at reception and on shared aisles, including when the clinic is full. Check for a blank frame after rotation and for achievement messages covering health bars.
@@ -249,3 +249,5 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Redraw clinic actions and panels for desktop and touch. Add clinic keys 1–4 and swipe through longer hands on narrow phones. Hardware follow-up remains in DP-21.
 
 - [x] Boards Home entrance, About, Ask Timmy, sound bank credits, privacy and event notes.
+
+- [ ] Replace the old title drawn at the end of the fifth film in `world/every-film.js` with Crown Harbor before launch. The private showcase handles it in the edit.
