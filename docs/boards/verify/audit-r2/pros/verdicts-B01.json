@@ -1,0 +1,100 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C and D are exact opposites, so a test-wise student can narrow to two options; A (the undercuts) is weak.",
+        "suggestion": "Consider options that name concrete sites (for example rests on anterior teeth versus on the terminal abutments versus distal to them)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D (two one-sided frameworks) is not plausible, and B and C are mirror images, so the item is effectively a two-way choice.",
+        "suggestion": "Replace D with a real connector such as a labial bar with its own short reason."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for D rests only on indirect retention; the main objection to unilateral frameworks in a Class I arch is the loss of cross-arch stabilization.",
+        "suggestion": "Mention cross-arch stabilization."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for A is circular: it says only that A is not the altered cast technique, not why a stock-tray alginate pickup is inadequate.",
+        "suggestion": "Say that a stock tray with alginate cannot be border molded or control tissue displacement, so it does not record the ridge in its supporting form."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Many nystatin suspensions and pastilles are high in sugar, and she has type 2 diabetes; the explanation does not mention the choice of vehicle.",
+        "suggestion": "Add that a nystatin cream or ointment on the denture-bearing surface (or a sugar-free form) avoids the sugar load."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only option that is an evaluation rather than a specific patch, and it mirrors the 'evaluate for replacement' phrasing of the ACP list, so it is easy to pick.",
+        "suggestion": "Phrase all four as actions of the same kind (for example 'Plan new complete dentures after the mucosa heals')."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "She has type 2 diabetes and takes metformin, both common causes of tingling feet; the explanation points only to zinc.",
+        "suggestion": "Add one sentence: diabetic neuropathy and metformin-related vitamin B12 deficiency are also possible, another reason for the physician visit."
+      }
+    ]
+  }
+]

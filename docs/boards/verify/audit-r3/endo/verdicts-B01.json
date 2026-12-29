@@ -1,0 +1,32 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A is the only option that gathers information. B, C and D all treat (antibiotic, occlusal adjustment, access opening) a tooth the stem has just called normal, so a test-wise student picks A without knowing anything about referred pain. No distractor competes with A.",
+        "suggestion": "Make the distractors plausible diagnostic or management choices that are still clearly second to A, for example B 'Take a cone-beam CT scan limited to tooth 3', C 'Refer for evaluation of trigeminal neuralgia' and D 'Recall in 2 weeks to see whether the pain localizes'. Rewrite the why lines to match."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Tests normally' does not say which tests or whether the radiograph is normal. 'Nearby, upper and lower' is loose wording and makes A the most detailed option.",
+        "suggestion": "Say 'tooth 3 responds normally to cold, percussion and palpation and has no radiographic changes', and word A as 'Test the other teeth on that side in both arches'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Why A says the referral can come from the opposing arch. That is clinically correct, but EN-48 and EN-23 do not say it (EN-23 covers adjacent and contralateral control teeth).",
+        "suggestion": "Cite a source for referral between arches, or keep the sourced wording to 'another tooth or orofacial structure'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Difficulty 2 is high for an item whose distractors can all be dismissed at once.",
+        "suggestion": "Keep difficulty 2 only if the distractors are strengthened. Otherwise tag it 1."
+      }
+    ]
+  }
+]

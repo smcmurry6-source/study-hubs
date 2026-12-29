@@ -1,0 +1,26 @@
+{
+  "kind": "unit",
+  "unit": "peds",
+  "itemsFile": "src/boards/units/peds/items.js",
+  "highRisk": [
+    "b-peds-0101",
+    "b-peds-0102",
+    "b-peds-0104",
+    "b-peds-0159"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 6,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 10,
+  "prepared": "2026-12-29"
+}

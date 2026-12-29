@@ -1,0 +1,120 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A and C are not credible and B is flagged by 'and take no other step', so common sense picks D.",
+    "suggestion": "Replace A with a more tempting choice, e.g. 'Arrange for him to be kept from patient care and take no other step'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Nothing says that patients must be protected right away (he is impaired while treating them), or that state law may also require a report to the dental board.",
+    "suggestion": "Add one sentence to the explanation: patient safety comes first, and state law may add its own reporting duty."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B ('at once') and C ('all work', 'bars') carry absolute wording; D is the only balanced option. A and B also do not read as something 'owed to her'.",
+    "suggestion": "Ask 'What must the dentist do in order to stop treating her?' and soften C to 'Finish the work on teeth 3 and 14 first, since the Code requires completing begun treatment'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for A says the Code speaks of 'copies or summaries' and that originals are not handed over; the quoted opinion 1.B.1 reads 'such dental records or copies or summaries of them', so it does not say that.",
+    "suggestion": "Say 'The Code does not require the originals (copies or summaries satisfy it), and the patient does not own the original record.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The explanation, the why line for A and the memory cue say a November 19, 2026 final rule cuts the period to 15 days and keeps the 30-day extension, but neither quoted passage shows '15 days' or the extension (the first is cut off at 'Reducing the amount of time that covered entities have to'). This reviewer cannot confirm the rule from its own knowledge.",
+    "suggestion": "Check the Federal Register text and add the full verbatim sentences for the 15-day period and the 30-day extension; if they cannot be quoted, remove the future-rule sentences."
+   },
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The key stops being current on July 19, 2027 (by the item's own account).",
+    "suggestion": "Put a dated to-do on the hub to rekey or retire the item before then."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only moderate option; A, B ('at all') and D are all extreme.",
+    "suggestion": "Soften B to 'Say you cannot comment on work you did not do, and leave her condition to the first dentist'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'A letter from her attorney' is not said to be a claim or notice letter, and 'a note ... dated before the letter' can be read as a note that already carries that date.",
+    "suggestion": "Write 'her attorney sends a letter giving notice of a claim, and the office manager suggests writing a note now and dating it before the letter'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "medium",
+    "detail": "Option B keys 'bruises ... of different ages', and the only evidence of age is color (purple vs yellow-green). The item's own explanation and cue say color cannot reliably date a bruise, so the keyed option asks students to do what the rationale says is unreliable; the real discriminator is bruising on both cheeks that one fall onto the mouth does not explain.",
+    "suggestion": "Change B to 'Bruising on both of his cheeks' and rewrite the why line and cue around bilateral soft-tissue bruising that does not fit one fall, mentioning color only to say it cannot date a bruise (consider dropping the colors from the box)."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Before he leaves the office' has an unclear 'he' (child or dentist) and implies a reporting deadline that the cited records do not give (ABU-3 says not to key timing).",
+    "suggestion": "Ask 'What is the dentist's responsibility regarding these findings?'"
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

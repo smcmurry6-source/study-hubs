@@ -1,0 +1,106 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C is absurd on its face (a 4-month-old 'tripped while walking'), so anyone can pick it with no knowledge of oral signs of abuse. The other histories also say they are benign ('that daycare staff saw', 'in a game').",
+    "suggestion": "Use a subtler mismatch, e.g. C: 'A 4-month-old with a torn labial frenum whose parent says he bumped it on his crib rail', and drop 'that daycare staff saw' from A."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem lists every disclosure element but one, so the item is solved by elimination.",
+    "suggestion": "Accept as a difficulty 1 item, or list the covered elements less systematically."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "A, B and D are strawmen (a relative's opinion, speaking English, agreeing with the dentist). The key is the only clinical-sounding option, so the four-abilities model is never really tested.",
+    "suggestion": "Use tempting distractors: 'Whether a court has ever declared her legally incompetent' and 'Her score on a brief cognitive screening test', keeping one of B or D."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Whether she can make this decision herself' follows sentences about the daughter, so 'she' is briefly ambiguous.",
+    "suggestion": "Write 'whether the patient can make this decision'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C ('release ending the dentist's duty to meet the standard of care') and D are obviously wrong.",
+    "suggestion": "Make C tempting, e.g. 'Have her sign a refusal form and then dismiss her from the practice'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "She has diabetes, swelling and a low-grade temperature, but nothing mentions telling her the warning signs that need urgent care or arranging follow-up.",
+    "suggestion": "Add one sentence on safety-netting and follow-up to the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Absolute words appear only in the distractors (A 'every chart', B 'never be destroyed', C 'any chart'), so the key is the only measured option. C's 5-year figure also makes no sense against a plan based on 6 years.",
+    "suggestion": "Rewrite without absolutes, e.g. A 'Proceed: HIPAA's 6-year rule sets the retention period for charts'; B 'Hold off: charts must be kept until each family authorizes destruction'; C 'Proceed once the charts have been scanned and the paper is shredded securely'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The key gives no deadline for patient notice, and its trailing 'within 60 days after the year ends' could be read as covering both actions.",
+    "suggestion": "Write 'Notify the patients within 60 days of discovery, and report to HHS within 60 days after the year ends'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

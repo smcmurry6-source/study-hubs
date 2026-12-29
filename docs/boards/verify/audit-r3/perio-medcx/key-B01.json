@@ -1,0 +1,23 @@
+{
+ "R01": {
+  "item": "b-perio-0120",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-perio-0121",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": true,
+  "changed": true
+ },
+ "R03": {
+  "item": "b-perio-0122",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": true,
+  "changed": true
+ }
+}

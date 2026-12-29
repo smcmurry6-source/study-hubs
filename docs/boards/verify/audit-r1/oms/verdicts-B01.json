@@ -1,0 +1,30 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A is the only tooth among three bone options, so it stands out as the odd one. This is partly inherent in the LEAST format and fits difficulty 1.", "suggestion": "Acceptable; optionally drop 'healthy' from A so it is less flagged."},
+    {"check": "distractor", "severity": "low", "detail": "C (distal wall of the empty distal socket) is a strained fulcrum for a mesial root, since the interradicular septum lies between them.", "suggestion": "C: 'The crest of the bone distal to the distal socket' or replace with another clearly usable bony contact near the mesial root."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "C (a brush samples below the epithelium and loses surface cells) is implausible on its face, and A carries the absolute 'at all', so both are easy to drop.", "suggestion": "C: 'It samples only surface keratin, so no nucleated cells reach the laboratory'; A: 'It yields too few cells for a pathologist to read'."},
+    {"check": "rationale", "severity": "low", "detail": "The why for A calls brush cytology a US adjunct without saying that the 2026 ADA living guideline recommends against cytology adjuncts except when biopsy is not possible or indicated (BX-2).", "suggestion": "Add: 'though the ADA now reserves it for cases where biopsy is not possible or indicated'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The box states twice over that the denture is not the cause (adjustment with no change, flange not touching), so A is very weak.", "suggestion": "Optional; keep the flange finding and shorten the history of the adjustment."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Only the key carries a favorable adjective ('sharp scalpel blade'), and the R02 explanation already names scalpel biopsy.", "suggestion": "B: 'Cutting the sample with a No. 15 scalpel blade'."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "D is the only whole-patient step among three jaw-only steps, and the only one that addresses the sore neck, so it is easy to spot.", "suggestion": "Set difficulty 1, or make one distractor systemic, such as 'A Glasgow Coma Scale score and history of the assault'."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The verbatim MFX-5 quote for the 'classical pattern' stops after 'body of the mandible on one side' and never names the opposite condyle. Only the record's claim summary does. The key is still clinically sound.", "suggestion": "Extend the quote to include the second fracture site, and confirm that it names the condyle (not 'angle or condyle')."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "'Where every kind of imaging is available' nudges students toward the most advanced study.", "suggestion": "'He is then sent to a hospital emergency department.'"},
+    {"check": "style", "severity": "low", "detail": "'In one cited comparison' and 'in one cited study' are authoring language that means little to a student.", "suggestion": "'in one study'."}
+  ]},
+  {"id": "R08", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "B and C are effectively the same answer (extract because the tooth is in the fracture line), differing only in timing, so a student can discard both as a pair and choose between A and D.", "suggestion": "Replace C with a different action, for example 'Keep it for now and extract it after the fracture heals, to prevent late infection'."},
+    {"check": "ambiguity", "severity": "medium", "detail": "'Keep it untreated' and the cue 'Leave it alone' suggest no further care. A tooth kept in a fracture line needs follow-up pulp testing and radiographs.", "suggestion": "D: 'Keep it and monitor it, as it may help stabilize the fracture'; add 'recheck pulp response and radiographs at follow-up' to the explanation and the cue."}
+  ]}
+]

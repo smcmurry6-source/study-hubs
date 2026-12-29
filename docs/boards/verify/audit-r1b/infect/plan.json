@@ -1,0 +1,25 @@
+{
+  "kind": "unit",
+  "unit": "infect",
+  "itemsFile": "src/boards/units/infect/items.js",
+  "highRisk": [
+    "b-infect-0101",
+    "b-infect-0102",
+    "b-infect-0103"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 3,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 10,
+  "prepared": "2026-12-29"
+}

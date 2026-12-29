@@ -1,0 +1,23 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The explanation says his ridges are Class I, but the box says only 'Ridges well healed'. The index grades the ridge by resorption, which is not given. It does not change the keyed class.", "suggestion": "Write 'Ridges well healed with minimal resorption'."},
+    {"check": "citation", "severity": "low", "detail": "The quotes shown do not include the Class III 'three sextants' sentence on which the key depends.", "suggestion": "Add that quote to the fact record PDX-3."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The stem clause 'so that the cusps contacting in maximal intercuspation are spared' states the principle behind the rule, so the item becomes simple recall of which cusps are supporting.", "suggestion": "End the stem at 'which cusps are reduced?'."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "style", "severity": "medium", "detail": "The item has only three options (A to C). A and C share the same flaw (both are condensation-type), which also points to B.", "suggestion": "Add D 'Reversible hydrocolloid (agar)', change the stem to 'Which impression material is best suited?', and add a why line (it gains or loses water, so it must be poured promptly). Avoid polyether as D unless the stem rules it out, since current polyethers stored dry can also be defended."},
+    {"check": "rationale", "severity": "medium", "detail": "Why C says polysulfide 'shrinks the most of the group'. The cited figures contradict this: condensation silicone is 0.38-0.6% against polysulfide 0.4-0.45% at 24 hours, and the fact record says the two shrink most together.", "suggestion": "'It releases water as it sets, is among those that shrink most, and is accurate only when poured promptly.'"},
+    {"check": "style", "severity": "low", "detail": "Why A ends 'so it too must be poured promptly', and 'too' has nothing to refer to.", "suggestion": "Delete 'too'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The stem clause 'bone removal there would not reach the adjacent teeth' echoes option D's wording and announces that the case for forced eruption has been removed. It is also clinically unusual wording for an ostectomy next to adjacent teeth.", "suggestion": "Say instead 'the needed ostectomy would not compromise the support or architecture of the adjacent teeth', which also covers the negative-architecture point that why B says does not apply."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "citation", "severity": "medium", "detail": "The stem, explanation and why lines credit the Nijmegen cohort with finding no evident gain in oral function. The quote supporting that comes from the Nassani review; the cohort quotes shown cover only cost and longevity. Why B's 'the cohort reported no such benefit' is also unsupported.", "suggestion": "Say 'According to the evidence on the shortened dental arch' and drop the attribution to the cohort for oral function in the stem, explanation and why lines."},
+    {"check": "giveaway", "severity": "medium", "detail": "A is the only option claiming no benefit; B, C and D each promise one. With 'no trouble chewing' in the box, A is the odd one out. All four also repeat 'at a higher total cost'. As written it tests study trivia rather than a clinical decision.", "suggestion": "Ask 'What is the best advice for him?' with: A 'Partial dentures are not needed now; keep and monitor the premolar arch', B 'Partial dentures now to improve chewing', C 'Partial dentures now to prevent temporomandibular disorders', D 'Partial dentures now to make the remaining teeth last longer'."},
+    {"check": "ambiguity", "severity": "low", "detail": "The box says all premolars are sound but only three opposing premolar pairs are in contact; with all premolars present one expects four.", "suggestion": "Say 'all four opposing premolar pairs in contact', or explain the missing contact, and match the explanation."},
+    {"check": "rationale", "severity": "low", "detail": "The memory cue's 'shorter life' is ambiguous (it could mean the patient's) and states as fact what the source says only 'appeared'.", "suggestion": "'...no evident function gain, and no longer-lasting teeth.'"}
+  ]}
+]

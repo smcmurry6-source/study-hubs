@@ -1,0 +1,61 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D ('Normal pulp') is very weak next to a darkened, tender, unresponsive tooth with a radiolucency and swelling.",
+        "suggestion": "Acceptable as is; optionally replace D with 'Reversible pulpitis'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D (extraction) is ruled out by the stem itself ('restorable, and she wants to keep it'), leaving in effect three options.",
+        "suggestion": "Replace D with a tooth-keeping error, e.g. 'Incision and drainage alone, with the canal treated after the swelling resolves'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue ('check access to definitive care') does not say what to do with the answer.",
+        "suggestion": "'Localized abscess, no systemic signs: antibiotic only if definitive care must wait, never as an add-on to it.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why line A says there is no reason to expect lost blood flow to the periodontal ligament near the apex, but that is where the abscess is, and pus limits drug delivery (as why line C itself says). D is still clearly least.",
+        "suggestion": "'The apical ligament is inflamed and pus limits delivery locally, but the surrounding tissue keeps its blood supply; the necrotic pulp has none.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A, B and C are all supporting tissues and D is the only tissue inside the tooth, so after R01 the item is very easy.",
+        "suggestion": "Tag difficulty 1."
+      }
+    ]
+  }
+]

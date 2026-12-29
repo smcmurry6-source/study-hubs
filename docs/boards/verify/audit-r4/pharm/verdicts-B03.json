@@ -1,0 +1,91 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "key",
+    "severity": "high",
+    "detail": "The case is a mandibular molar infection spreading into the submandibular region (a fascial space) with fever over 101 F and malaise after 2 days. Standard oral surgery teaching sends this to an oral and maxillofacial surgeon or hospital. Intraoral drainage with pulpectomy plus amoxicillin 500 mg is not adequate care for a submandibular space infection, and no referral option is offered. The item teaches that a general dentist manages it in the office.",
+    "suggestion": "Keep the swelling out of the deep spaces, e.g. 'localized buccal vestibular swelling' with fever, malaise and tender submandibular nodes, and delete 'spread beyond the vestibule' from the explanation and 'or spread' from the cue if it then no longer fits. Alternatively, keep the submandibular spread and key same-day referral to an oral and maxillofacial surgeon."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for B does not say the main reason it is wrong for him: he has no penicillin allergy.",
+    "suggestion": "Add 'he has no penicillin allergy' to the B line."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option carrying its own justification ('since drainage and pulpectomy are enough').",
+    "suggestion": "Shorten B to 'No antibiotic'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The only quote under AB-3 is the care-not-available recommendation; nothing quoted supports the recommendation against an adjunct antibiotic or the word 'strongly'.",
+    "suggestion": "Add the verbatim quote and confirm the strength of the recommendation."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Absolute justifications appear only in distractors ('as for any joint replacement' in A, 'for every joint replacement' in D), and the key is the only measured, shared-decision option, so test-wise students can pick it without the guideline.",
+    "suggestion": "Trim to parallel actions: A 'Give amoxicillin 2 g 1 hour before the extraction'; D 'Extract today with no antibiotic prophylaxis'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The word 'yourself' in D marks it as wrong.",
+    "suggestion": "Change D to 'Continue it, and double the dose for the first 3 days'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and why line never say what nortriptyline is (a tricyclic antidepressant used second line).",
+    "suggestion": "Add that nortriptyline is a second-line option."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Proceed' leaves out what a careful plan adds for him: informed consent about MRONJ, smoking as a risk factor, follow-up to mucosal healing, and possible timing 3 to 4 months after the last dose without delaying the next one.",
+    "suggestion": "Add one sentence on these to the explanation."
+   }
+  ]
+ }
+]

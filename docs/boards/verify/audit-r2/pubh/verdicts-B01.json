@@ -1,0 +1,19 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "An NNT of 20 is computed from a result whose confidence interval includes no effect, and neither the explanation nor the cue says the figure is therefore very uncertain.", "suggestion": "Add one sentence to the explanation: 20 is only the point estimate; because the interval for the effect includes no difference, the true benefit could be nil."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B is the only option that concludes 'not statistically significant'; A, C and D all claim significance, and C and D end identically, so B stands out.", "suggestion": "Make it two against two, e.g. change C to 'Its point estimate is below 1, so no conclusion about significance is possible without a P value' or to a wrong-reason 'not significant' option such as 'It includes 0.75, so the reduction is not statistically significant at the 0.05 level'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "A ends with the awkward phrase 'in the group assigned'.", "suggestion": "'It departs from intention-to-treat, which keeps every randomized adult in the assigned group'."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "style", "severity": "medium", "detail": "The restated question is ungrammatical and muddled: its population is plural ('in adults with dry mouth and recent caries') but the intervention is added to 'her fluoride toothpaste'. 'The dentist restates her question' also leaves 'her' unclear (the patient's or the dentist's question).", "suggestion": "'The dentist restates the patient's question: in adults with dry mouth and recent caries, does adding the new rinse to a fluoride toothpaste lead to fewer new cavities than the toothpaste by itself?' Change C to 'The fluoride toothpaste by itself' and align the explanation and why lines."},
+    {"check": "distractor", "severity": "low", "detail": "D (the placebo rinse) is not an element of the restated question at all, so the stem's wording eliminates it.", "suggestion": "Replace D with the P element, 'Adults with dry mouth and recent caries', and rewrite its why line and the explanation's 'most tempting' sentence."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "C is the only option that lists three elements; A, B and D each list two. A student can pick the most inclusive option without knowing the ADA definition (the explanation itself says each wrong option leaves one out).", "suggestion": "Give every option three elements, e.g. A 'Weigh the trial, her wish to try the rinse, and its price'; B 'Weigh the dentist's past cases, expert opinion, and her wishes'; C (key) 'Weigh the appraised evidence, clinical expertise, and her needs and wishes'; D 'Weigh the appraised evidence, clinical expertise, and her insurance coverage'. Update the why lines and the explanation."},
+    {"check": "key", "severity": "low", "detail": "C says 'Weigh the trial', but the ADA definition asks for systematic assessment of the relevant evidence, not one manufacturer-funded trial reported in a news story.", "suggestion": "Word the evidence leg as 'the appraised evidence' rather than 'the trial'."}
+  ]}
+]

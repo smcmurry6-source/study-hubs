@@ -1,0 +1,5 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "A is the only option worded as a bad habit ('Relying on ... alone to confirm it'), and it asks to confirm a tooth the stem has just said tests normally. The other three are plainly careful steps, so the EXCEPTION can be picked without knowing anything about referred pain.", "suggestion": "Turn it into a positive item ('Which is the most appropriate next step?') with a key such as 'Test the other teeth on that side in both arches' and plausible errors such as 'Take a CBCT scan of tooth 3', 'Open tooth 3 as a diagnostic access' and 'Selectively anesthetize tooth 3 and begin treatment if unsure'. If the EXCEPT format stays, word A neutrally, without 'relying' or 'alone'."}
+  ]}
+]

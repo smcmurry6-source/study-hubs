@@ -1,0 +1,11 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "A (inject an antiseptic into the puncture) and C (soak in bleach) are implausible, so the choice is in effect between B and D.", "suggestion": "Replace A with a more tempting error, e.g. 'Scrub the puncture with an alcohol-based hand rub'; keep the why line within what CDC says about antiseptics (allowed, not shown to lower risk, not a substitute for washing)."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The explanation says OSHA still has the employer test a consenting source for HBV and HIV, but neither cited record (BE-3, IM-2) covers OSHA, and BE-3 says HBsAg testing of the source is unnecessary for a documented responder.", "suggestion": "Cite the OSHA bloodborne pathogens source-testing provision (29 CFR 1910.1030(f)(3)) or drop the clause."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "C is the only HCV RNA option among three anti-HCV options.", "suggestion": "Balance two and two: replace B with 'HCV RNA test at 4 to 6 months' and give it a why line (too late; RNA is checked at 3 to 6 weeks)."}
+  ]}
+]

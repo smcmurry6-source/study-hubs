@@ -1,0 +1,109 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "D ('A higher INR, which should be checked before the extraction') does not answer the stem, which asks what fluconazole means for his cyclosporine. He also takes no warfarin. Any student can drop it, leaving a three-option item.",
+    "suggestion": "Replace D with a cyclosporine-related choice, e.g. 'Lower kidney toxicity, so creatinine checks can be spaced out' or 'Higher levels, so he should skip cyclosporine doses until the fluconazole is finished'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B and C are weak, so D is reachable from 'transplanted kidney + NSAID' alone.",
+    "suggestion": "Make C more tempting, e.g. 'No added concern if ibuprofen is limited to 3 days with good fluid intake'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "B does not say that 10 mg is the total for the day and replaces his usual 5 mg; it could be read as 10 mg on top of 5 mg. The guideline says to increase the total daily dose to 10 mg.",
+    "suggestion": "Reword B to 'Raise that day's prednisone to 10 mg total, taken 1 hour before the extraction'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The guideline is a joint European Society of Endocrinology and Endocrine Society guideline, but the stem names only the Endocrine Society.",
+    "suggestion": "Write 'the 2024 ESE/Endocrine Society guideline'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Fluconazole also raises alprazolam (a CYP3A substrate) levels, which strengthens the reason for caution but is not mentioned.",
+    "suggestion": "Add one sentence to the explanation: fluconazole can raise alprazolam levels too."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Three options are NSAIDs and only the key is not, so it stands out as the odd one.",
+    "suggestion": "Replace one NSAID with a non-NSAID distractor, e.g. 'Acetaminophen 1,000 mg'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation calls COX-2 safety a mistaken belief. The US label does contraindicate celecoxib here, but allergy specialists often find COX-2 inhibitors tolerated after a supervised first dose.",
+    "suggestion": "Add a clause saying that any celecoxib trial belongs to an allergist, not a routine dental prescription."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key combines the features that recur most across the options (nystatin, inhaler continued, rinse), so it can be found by overlap. D is implausible for patches that rub off.",
+    "suggestion": "Vary the options, e.g. replace D with 'Fluconazole, with the inhaler stopped for 2 weeks'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation credits only the inhaled steroid. Her recent amoxicillin and dry mouth also predispose to candidiasis, and nystatin suspension contains sugar in a dry-mouth patient with active caries.",
+    "suggestion": "Mention both added risk factors, and that she should watch for caries or use a sugar-free option where available."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why lines for C and D say those drugs are not among classes linked to dry mouth, but the cited source gives a non-exhaustive list ('include').",
+    "suggestion": "Say they are not typical causes of dry mouth."
+   }
+  ]
+ }
+]

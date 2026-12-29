@@ -1,0 +1,133 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Options A-C are about the beam electrons, while the electrons in D are the target atoms' own outer-shell electrons. A student may read D as the incident electrons dropping into vacancies.",
+    "suggestion": "D: 'Outer-shell electrons filling inner-shell vacancies in target atoms'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The item depends entirely on a periapical image (the explanation cites its lower edge and the crown inclinations), but neither the box nor the stem says one is shown. The image could not be checked.",
+    "suggestion": "Confirm the image is attached and displayed, and add 'on the periapical radiograph shown' to the stem."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The key turns on an apical radiolucency (it is what separates A from D), but neither the box's Current Findings nor this stem mentions one. It appears only in R02's stem and, presumably, an image.",
+    "suggestion": "Stem: 'Which working diagnosis best accounts for the findings, including the radiolucency at the mandibular central incisor apices?' or add the radiolucency to Current Findings (this does not give away R02)."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "With no pain and a radiolucency, B and D fall immediately and C is weak, so difficulty 3 is high.",
+    "suggestion": "Difficulty 2."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The box says neither central incisor responds to repeated cold or electric testing, yet the stem asks what result on 'repeat pulp testing' would favor periapical cemento-osseous dysplasia, and the key requires normal responses. This contradicts the case without saying it is hypothetical, and the item can be answered without the box.",
+    "suggestion": "Open with 'Suppose a different patient has a similar lower incisor radiolucency.' or 'Had both incisors instead responded normally,' and drop 'repeat': 'which combination of pulp test and follow-up imaging findings would most favor periapical cemento-osseous dysplasia?'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option that pairs diagnostic uncertainty with an effect on treatment, which mirrors the guideline wording.",
+    "suggestion": "Give one distractor a treatment consequence too, for example B: 'A baseline lesion volume is wanted to document the planned treatment.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why for A assumes that repositioning a periapical receptor will capture the lower border; for a large anterior mandibular lesion it may take an occlusal or panoramic view. 'In the referral scenario' in the explanation is also unclear.",
+    "suggestion": "A why: 'another periapical, occlusal or panoramic view would give the coverage at lower exposure.' Delete 'in the referral scenario'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Heat-tolerant' in the stem and only one heat-based option (autoclave) make the item very easy; it also sits in the case set without using the patient.",
+    "suggestion": "Acceptable at difficulty 1; optionally make one distractor another heat-based but inadequate step, or mark the item as standalone."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The item depends entirely on a bitewing image that neither the box nor the stem says is shown. The image could not be checked.",
+    "suggestion": "Confirm the image is attached and write 'on the bitewing shown'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The first sentence (a student citing the Cochrane early-caries imaging review to justify restoring) is contrived filler that does not affect the answer, and the review is about enamel lesions.",
+    "suggestion": "Stem: 'Before deciding to restore the radiolucent surface, which clinical assessment is most needed under the 2019 caries management consensus?' and trim the Cochrane sentences from the explanation."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only option that examines the lesion surface itself.",
+    "suggestion": "Optionally make a distractor lesion-focused, for example 'Check lesion color, lesion size and staining.'"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Angles the central ray too far mesially' can be read as aimed toward the mesial or coming from the mesial. The key holds either way.",
+    "suggestion": "Say 'the horizontal angulation is off toward the mesial'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

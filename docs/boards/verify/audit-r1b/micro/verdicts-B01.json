@@ -1,0 +1,55 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The prior diagnosis and 'no symptoms during the impression visit' are history but sit under Current Findings, and 'rubber component' does not say what touched the skin.",
+    "suggestion": "Move both sentences to History and name the item (for example, a rubber lip retractor)."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The box states the diagnosis (delayed allergic contact dermatitis), so the item only asks for the type IV mechanism; cognitive level 3 and difficulty 3 are high.",
+    "suggestion": "Retag as level 2, difficulty 2."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A C5a-guided neutrophil is not a feature of the type IV dermatitis in the box, and a student could infer that contact dermatitis is complement and neutrophil driven.",
+    "suggestion": "Set it apart from the case, for example 'near a bacterial infection in the skin', or release it as a stand-alone item."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "'Directs it toward higher concentrations' is the definition of chemotaxis, so this is direct recall.",
+    "suggestion": "Retag as level 1, difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'After switching alone' is awkward and can be misread.",
+    "suggestion": "Write 'Assuming only the antibody class changes, which region of the new IgE binds mast cells, and which epitope does it recognize?'"
+   }
+  ]
+ }
+]

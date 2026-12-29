@@ -1,0 +1,114 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A and B call C fibers 'myelinated' and A-delta fibers 'unmyelinated', a definitional contradiction, so both fall at once and the item works as a two-option choice.",
+        "suggestion": "Vary depth and pain role while keeping each fiber's myelination true, e.g. 'Deep A-delta and superficial C'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A, B and D each contain an implausible mechanism (rests of Malassez as pressure sensors, tubules blocking stress, C fibers sprouting into cementum), leaving C as the only credible statement.",
+        "suggestion": "Use nearer misses, e.g. 'pulpal A-delta fibers provide proprioception once inflamed'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Three primary canal orifices are located in the mesiobuccal, distobuccal, and palatal roots': orifices sit on the chamber floor, not in the roots.",
+        "suggestion": "'three canal orifices corresponding to the mesiobuccal, distobuccal and palatal roots are located'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Searching for a fourth separate distolingual root is a tempting cross-arch confusion because four-rooted maxillary first molars are exceedingly rare' reads as though rarity causes the confusion.",
+        "suggestion": "'... is a cross-arch confusion: four-rooted maxillary first molars are exceedingly rare, and radix entomolaris belongs to mandibular molars.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and cue credit deep dentin permeability to tubule diameter only; tubule density (number per mm2) also rises markedly toward the pulp and is a major part of the standard explanation.",
+        "suggestion": "Add 'and the tubules are more densely packed' to option C, the explanation and the memory cue."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Symmetric right nonworking-side mediotrusion' in the box is muddled (symmetric with what?) and adds nothing.",
+        "suggestion": "'Lateral excursions are full and painless on both sides'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Basal lamina composition plus hemidesmosome distribution is very fine histology for an INBDE item tagged difficulty 2.",
+        "suggestion": "Raise the difficulty rating."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A (parasympathetic fibers from the superior cervical ganglion) and C (sympathetic fibers in the chorda tympani) are anatomically impossible pairings, which makes the item very easy.",
+        "suggestion": "Use nearer misses, e.g. 'parasympathetic acetylcholine activating nicotinic receptors on acini'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Conveys sensory innervation from' is awkward; a nerve supplies innervation to a tissue or conveys sensation from it.",
+        "suggestion": "'conveys sensation from the posterior joint capsule and retrodiscal tissue'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

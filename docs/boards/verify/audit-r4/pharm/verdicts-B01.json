@@ -1,0 +1,96 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The quoted source text under IE-5 supports only the drug choices; nothing quoted supports the 30 to 60 minute single-dose timing that the item tests (the key is nonetheless correct).",
+    "suggestion": "Add a verbatim quote for the preprocedure timing to the fact record."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The key can be picked without pharmacology. The stem asks which precaution her propranolol calls for: D gives a pregnancy reason unrelated to propranolol, and B and C are not precautions at all. A is the only real precaution tied to the drug, and the only option without a flawed 'since/because' clause.",
+    "suggestion": "Make all four parallel, plausible precautions with no reason clauses, e.g. A. Limit the epinephrine dose and monitor blood pressure and pulse; B. Have her skip propranolol on the morning of treatment; C. Use mepivacaine with levonordefrin instead; D. Use lidocaine with 1:50,000 epinephrine and recheck her pulse only. Move the pregnancy point to the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A (drain without local anesthetic) is implausible, and D differs from the key only by an obviously unnecessary restriction, so the item is very easy.",
+    "suggestion": "Replace A with a more tempting choice such as 'Give an antibiotic now and treat the tooth in the second trimester of a later visit' or 'Open and medicate the tooth only, deferring extraction or root canal until after delivery'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The item tests management in pregnancy more than pharmacology; fk FK8 is a weak fit.",
+    "suggestion": "Consider a different or additional foundation knowledge tag."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Check her INR before treatment' is the only cautious action among the four, and is routine for any patient on warfarin, so test-wise students can reach it without knowing the fluconazole interaction.",
+    "suggestion": "Make the distractors equally cautious actions, e.g. 'Check her blood glucose before treatment' and 'Obtain an ECG before treatment'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "No option or explanation states a dosing interval or daily maximum for acetaminophen, although she is on warfarin and repeated dosing raises the INR over the 3 days.",
+    "suggestion": "Add the interval and daily maximum to the explanation."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The quote under RX-2 supports the NSAID first-line wording only, not the acetaminophen 1,000 mg alone plan when an NSAID is contraindicated.",
+    "suggestion": "Add the verbatim quote for the NSAID-contraindicated recommendation."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C repeats the box's '3 days' and states its own justification ('bridge to definitive treatment').",
+    "suggestion": "Shorten C to 'An antibiotic now, with definitive treatment in 3 days' and reword D to keep the two parallel."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ }
+]

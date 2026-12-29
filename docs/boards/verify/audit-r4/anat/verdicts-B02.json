@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Cervical and middle two-thirds' (stem, why B; 'coronal and middle two-thirds' in the explanation) is garbled; the meaning is the cervical and middle thirds.",
+        "suggestion": "Write 'the coronal two-thirds of the root' throughout."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says cementum and dentin are hard to tell apart on radiographs 'because cementum is avascular and slightly less mineralized'; avascularity has nothing to do with radiodensity.",
+        "suggestion": "'Because their mineral content is similar, the two are difficult to distinguish on radiographs.'"
+      }
+    ]
+  }
+]

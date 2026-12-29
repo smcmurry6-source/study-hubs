@@ -3795,7 +3795,7 @@
    "id": "EST-10",
    "status": "verified",
    "risk": "medium",
-   "claim": "Enamel microabrasion removes the outer defective enamel layer with an acid-abrasive paste (one technique: 6.6% hydrochloric acid with 20-160 µm silicon carbide particles). It improves white spot lesions and removes some extrinsic stains (it may precede bleaching), but it removes tooth substance, suits only superficial lesions, and in comparisons gave less masking than resin infiltration, with lesions tending to recur. Don't confuse it with air abrasion (kinetic cavity preparation with about 27 µm aluminum oxide particles), which some authors also call microabrasion.",
+   "claim": "Enamel microabrasion removes the outer defective enamel layer with an acid-abrasive paste (one technique: 6.6% hydrochloric acid with 20-160 µm silicon carbide particles). It improves white spot lesions and removes some extrinsic stains (it may precede bleaching), but it removes tooth substance, suits only superficial lesions, and in comparisons gave less masking than resin infiltration. In a split-mouth randomized trial (2019) the improvement after microabrasion still held at 12 months; a 2022 review's statement that microabraded lesions tend to recur cites that trial and is not borne out by it, so don't key relapse. Don't confuse it with air abrasion (kinetic cavity preparation with about 27 µm aluminum oxide particles), which some authors also call microabrasion.",
    "conditions": "Systematic review (Eur J Dent 2022), ADA Oral Health Topics, J Clin Med 2026 narrative review (which uses 'microabrasion' for air abrasion). The 'superficial lesions only' point is the reviews' 'remove superficial parts' plus tissue loss; deeper defects are better treated otherwise.",
    "data": {
     "microabrasion_HCl_pct": 6.6,
@@ -3831,6 +3831,16 @@
      "src": "pmc-mi-caries-2026",
      "loc": "Air abrasion",
      "quote": "Also known as microabrasion or kinetic cavity preparation, this pseudo-mechanical technique uses a high-velocity stream of purified aluminum oxide (Al 2 O 3 ) particles, approximately 27 µm in size, propelled under air pressure"
+    },
+    {
+     "src": "gu-wsl-rct-2019",
+     "loc": "Abstract",
+     "quote": "Resin infiltration and microabrasion improved the esthetic appearance of WSLs and showed sufficient durability for 12 months."
+    },
+    {
+     "src": "gu-wsl-rct-2019",
+     "loc": "Abstract",
+     "quote": "Resin infiltration showed a better esthetic improvement effect when compared with microabrasion at 12 months."
     }
    ],
    "see": [
@@ -3842,7 +3852,10 @@
     "peds"
    ],
    "topic": "enamel-microabrasion",
-   "recorded": "2026-12-12"
+   "recorded": "2026-12-12",
+   "errata": [
+    "2026-12-29: took 'lesions tending to recur' out of the claim; the trial the 2022 review cites found the improvement after microabrasion held for 12 months."
+   ]
   },
   {
    "id": "AMG-1",
