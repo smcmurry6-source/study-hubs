@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-29 · Question bank inventory (QB-01)
+
+Added a [read-only report and eight tests](bank/reports/QB-01.md). The checked build matches the planning
+counts, including 493 questions across 124 cases. The 547 drafts remain with #776. QB-02 has the size measurements.
+
 ### 2026-12-29 · INBDE bank plan (QB-00)
 
 Sam requested a plan any agent can pick up like Crown Harbor. [The briefs](bank/BUILD.md) start with a repeatable
