@@ -1,12 +1,13 @@
 # Crown Harbor phone week
 
-Check the title against the [phone](crown-harbor-390.png) and [desktop](crown-harbor-1366.png) captures. Both words should clear the controls.
+Check the title against the [phone](crown-harbor-390.png) and [desktop](crown-harbor-1366.png) captures. Check that the gold-crowned molar clears the controls. Watch the camera advance through all eight arenas and return to Gumwood. Check for a smooth dissolve without a dark frame or a jump. Start the game during a transition. Check that reduced motion starts paused. On a [return visit](crown-harbor-return.png), choose New game and then Keep this one to check that Continue comes back.
 
 Use the PR's Cloudflare Preview link with `/hubs/boards/#more/arcade/deep-pocket`. Look for the Preview badge. Use the same browser and the same link each day. Switching test accounts or adding a persona to the link clears browser storage. Use only made-up names. No class account is needed.
 
+- Hold a menu button, drag off it and release. The menu should stay put. Try a quick tap and keyboard activation. Check that the sparks disappear and that Reduce Motion skips them.
 - Play a day and time a night from choosing the path through pay. Pause during a fight, close and reopen, then check your answers, money and place.
 - Turn the phone sideways. Zoom out over the harbor and check the lighting and responsiveness. In **?**, choose **Simple graphics**, then reopen the game. Compare readability and speed. Try Reduce Motion and VoiceOver or TalkBack.
-- On iPhone, turn off silent mode, choose sound promptly and tap again. Try headphones and the phone speaker. Listen for missing, harsh or looping sounds, especially coins, bells and the train. See the [listening list](../dp-20/README.md#listen-on-headphones-and-a-phone).
+- On iPhone, turn off silent mode, tap New game and check that the film starts with sound. Mute, reload and check that the speaker stays off. Try headphones and the phone speaker. Listen for missing, harsh or looping sounds, especially coins, bells and the train. See the [listening list](../dp-20/README.md#listen-on-headphones-and-a-phone).
 - After loading, briefly disconnect and reconnect. No need to fill your phone. If saving fails, keep the tab open, free space and retry.
 
 Report phone, OS, browser, orientation, settings, screen, steps, expected and actual result, night duration and whether it happened twice. Include a cropped screenshot if useful. Tell Sam right away if the preview reports a blocked production request or progress disappears.

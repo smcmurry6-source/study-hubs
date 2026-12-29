@@ -2,7 +2,7 @@
    and the practice by day. Each one is drawn from the night as it is and only says what was tapped. */
 'use strict';
 const back = require('./back.js');
-const { esc, pic, count, apple } = require('./kit.js'), { DEF, say } = require('../data/instruments.js'), STAFF = require('../data/staff.js'), THINGS = require('../data/things.js'), CHARMS = require('../data/charms.js'), ROOMS = require('../data/rooms.js'), WORDS = require('../data/words.js');
+const { esc, pic, count } = require('./kit.js'), { DEF, say } = require('../data/instruments.js'), STAFF = require('../data/staff.js'), THINGS = require('../data/things.js'), CHARMS = require('../data/charms.js'), ROOMS = require('../data/rooms.js'), WORDS = require('../data/words.js');
 const TRADES = require('../data/encounters.js'), KITS = require('../data/kits.js'), MOODS = require('../data/moods.js'), GERM = require('../data/germs.js'), { scene } = require('../data/scenes.js'), nights = require('../rules/night.js'), NIGHT = require('../data/night-rooms.js');
 
 const def = c => DEF[c.id][c.up ? 1 : 0];
@@ -15,8 +15,6 @@ const foot = (...b) => `<div class="dp-foot">${b.join('')}</div>`, go = (id, t, 
 function gloss(texts) {
   const all = texts.join(' '), on = Object.keys(WORDS).filter(w => new RegExp(`\\b${w}\\b`).test(all)); return on.length ? `<div class="dp-gloss">${on.map(w => `<p><b>${w}</b> ${WORDS[w]}</p>`).join('')}</div>` : '';
 }
-/* the button that starts something. The first time, it also says whether with sound: it's a tap that lets a browser play any */
-const start = (id, t, ask) => ask ? go(id, 'Play with sound' + (apple ? `<small>Turn off silent mode on your ${apple}</small>` : '')) + plain('hush', 'Play quietly') : go(id, t);
 const health = n => `Timmy has ${n.hp} of ${n.max} health.`;
 /* a button that has to be tapped twice */
 const twice = (b, text, then) => { b.onclick = () => { if (b.dataset.sure) return then(); b.dataset.sure = 1; b.textContent = text; }; };
@@ -25,7 +23,7 @@ const each = (p, key, f) => p.querySelectorAll(`[data-${key}]`).forEach(b => { b
 /* ---------- tonight ---------- */
 /* t: tonight as main.js planned it; what its region says about itself is data/patients.js. places: where you can go, once there's more than one; onPlace(which). t.pair: Rosa's two, { name, face, mood }; onGo(which of them). pack: his kit, who comes along and how deep (ui/pack.js), once there's a choice
    t: tonight as main.js planned it. t.book: { says, more } from the Library, once it stands; more: there's something left to read */
-function tonight(page, save, t, { pack, onPlace, onTap, onGo, onBack, onRead, ask }) {
+function tonight(page, save, t, { pack, onPlace, onTap, onGo, onBack, onRead }) {
   let two = 0; const first = t.night === 1, mood = !t.pair && t.mood && MOODS[t.mood], helps = [...save.rooms.filter(r => NIGHT[r]).map(r => ROOMS[r].text[save.levels[r] - 1]), ...save.staff.map(id => `${STAFF[id].name}: ${STAFF[id].text}`)];
   const p = page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-h">The first night</h1>' + lead('A patient came in with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.')
     : `<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story || t.last ? t.what : `Patient ${save.level} needs you in ${t.where}.`} ${t.nights[t.story - 1] || t.again}`)}
@@ -39,17 +37,17 @@ function tonight(page, save, t, { pack, onPlace, onTap, onGo, onBack, onRead, as
     ${t.carry ? `<p class="dp-box"><b>${esc(CHARMS[t.carry].name)}</b> You kept it from last time. ${esc(CHARMS[t.carry].text)}</p>` : ''}
     ${t.book ? `<div class="dp-box dp-book"><p>${esc(t.book.says)}</p>${t.book.more ? plain('read', 'Go to the library') : ''}</div>` : ''}
     ${helps.length ? `<p class="dp-helps"><b>Your practice helps</b>${helps.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}</div>
-    ${foot(start('down', first ? 'Send Timmy down' : 'Go down', ask), plain('toPrac', first ? 'Look around first' : 'Back to the practice'))}`, 'Tonight');
-  if (pack) pack.wire(p, onTap); each(p, 'at', onPlace); each(p, 'pair', i => { two = +i; p.querySelectorAll('[data-pair]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pair === i)); }); page.$('down').onclick = () => { if (ask) ask(true); onGo(two); }; if (ask) page.$('hush').onclick = () => { ask(false); onGo(two); }; page.$('toPrac').onclick = onBack; if (page.$('read')) page.$('read').onclick = onRead;
+    ${foot(go('down', first ? 'Send Timmy down' : 'Go down'), plain('toPrac', first ? 'Look around first' : 'Back to the practice'))}`, 'Tonight');
+  if (pack) pack.wire(p, onTap); each(p, 'at', onPlace); each(p, 'pair', i => { two = +i; p.querySelectorAll('[data-pair]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pair === i)); }); page.$('down').onclick = () => { onGo(two); }; page.$('toPrac').onclick = onBack; if (page.$('read')) page.$('read').onclick = onRead;
 }
 /* a night was left in the middle */
-function resume(page, night, number, given, { onCarry, onEnd, onBack, ask }) {
+function resume(page, night, number, given, { onCarry, onEnd, onBack }) {
   const s = night.fight, on = s && s.foes.filter(f => !f.down).map(f => esc(f.name)), left = night.path.stops.length - 1 - night.at;
   const where = s ? `Turn ${s.turn} against ${on.length > 1 ? on.slice(0, -1).join(', ') + ' and ' + on.at(-1) : on[0]}.` : night.region === 'finale' ? 'Halfway, by a fire.' : night.at < 0 ? 'At the top of the path.' : left ? `${count(left, 'stop')} from the end of the path.` : 'At the end of the path.';
   page.sheet(`<div class="dp-body"><h2>Timmy is right where you left him</h2>${lead(`Night ${number}. ${where} He has ${s ? s.hp : night.hp} of ${s ? s.max : night.max} health.${given ? ` You’ve earned $${given} so far.` : ''}`)}</div>
-    ${foot(start('carry', 'Carry on', ask), plain('toPrac', 'Look around the practice'), plain('give', 'End this night'))}`, 'Welcome back');
+    ${foot(go('carry', 'Carry on'), plain('toPrac', 'Look around the practice'), plain('give', 'End this night'))}`, 'Welcome back');
   page.$('toPrac').onclick = onBack;
-  page.$('carry').onclick = () => { if (ask) ask(true); onCarry(); }; if (ask) page.$('hush').onclick = () => { ask(false); onCarry(); }; twice(page.$('give'), 'Tap again to end it. You keep what you’ve earned.', onEnd);
+  page.$('carry').onclick = () => { onCarry(); }; twice(page.$('give'), 'Tap again to end it. You keep what you’ve earned.', onEnd);
 }
 
 /* ---------- the way down ---------- */

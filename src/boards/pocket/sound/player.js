@@ -212,7 +212,7 @@ module.exports = function player({ on = true, music = 1, effects = 1, list } = {
   const hush = () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else if (wanted) ac.resume().catch(() => {}); };
   /* a browser only lets sound begin from a tap or a key, and a phone call can stop it: any tap puts it right */
   const TAPS = ['pointerup', 'touchend', 'click', 'keydown'];      // browsers don't agree on which of these counts
-  const wake = () => { if (wanted && (!ac || ac.state !== 'running')) start(); };
+  const wake = e => { if (e.target.closest?.('#dp-mute')) return; if (wanted && (!ac || ac.state !== 'running')) start(); };
   if (here) { document.addEventListener('visibilitychange', hush); for (const e of TAPS) document.addEventListener(e, wake, true); }
   return {
     here, start, play, duck, set,

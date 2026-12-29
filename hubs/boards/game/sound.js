@@ -175,7 +175,7 @@ setTimeout(() => { if (ac && !wanted) ac.suspend().catch(() => {}); }, 250);
 }
 const hush = () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else if (wanted) ac.resume().catch(() => {}); };
 const TAPS = ['pointerup', 'touchend', 'click', 'keydown'];
-const wake = () => { if (wanted && (!ac || ac.state !== 'running')) start(); };
+const wake = e => { if (e.target.closest?.('#dp-mute')) return; if (wanted && (!ac || ac.state !== 'running')) start(); };
 if (here) { document.addEventListener('visibilitychange', hush); for (const e of TAPS) document.addEventListener(e, wake, true); }
 return {
 here, start, play, duck, set,

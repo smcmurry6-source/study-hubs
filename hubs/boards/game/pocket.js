@@ -2832,7 +2832,7 @@ module.exports={soFar,some,create,ways,cable,go,settle,take,reroll,polish,trim,s
 def("ui/screens.js",function(module,require){
 'use strict';
 const back=require("ui/back.js");
-const {esc,pic,count,apple}=require("ui/kit.js"),{DEF,say}=require("data/instruments.js"),STAFF=require("data/staff.js"),THINGS=require("data/things.js"),CHARMS=require("data/charms.js"),ROOMS=require("data/rooms.js"),WORDS=require("data/words.js");
+const {esc,pic,count}=require("ui/kit.js"),{DEF,say}=require("data/instruments.js"),STAFF=require("data/staff.js"),THINGS=require("data/things.js"),CHARMS=require("data/charms.js"),ROOMS=require("data/rooms.js"),WORDS=require("data/words.js");
 const TRADES=require("data/encounters.js"),KITS=require("data/kits.js"),MOODS=require("data/moods.js"),GERM=require("data/germs.js"),{scene}=require("data/scenes.js"),nights=require("rules/night.js"),NIGHT=require("data/night-rooms.js");
 const def=c=>DEF[c.id][c.up ? 1 :0];
 const row=({at,art,name,text,side='',cls='',off=false,more=''})=>`<button type="button" class="dp-big ${cls}" ${at} ${off ? 'disabled' :''} ${more}><div class="dp-pic">${pic(art)}</div><div><b>${esc(name)}</b><span>${esc(text)}</span></div>${side}</button>`;
@@ -2842,11 +2842,10 @@ const foot=(...b)=>`<div class="dp-foot">${b.join('')}</div>`,go=(id,t,more='')=
 function gloss(texts) {
 const all=texts.join(' '),on=Object.keys(WORDS).filter(w=>new RegExp(`\\b${w}\\b`).test(all));return on.length ? `<div class="dp-gloss">${on.map(w=>`<p><b>${w}</b> ${WORDS[w]}</p>`).join('')}</div>` :'';
 }
-const start=(id,t,ask)=>ask ? go(id,'Play with sound' + (apple ? `<small>Turn off silent mode on your ${apple}</small>` :'')) + plain('hush','Play quietly') :go(id,t);
 const health=n=>`Timmy has ${n.hp} of ${n.max} health.`;
 const twice=(b,text,then)=>{b.onclick=()=>{if (b.dataset.sure) return then();b.dataset.sure=1;b.textContent=text;};};
 const each=(p,key,f)=>p.querySelectorAll(`[data-${key}]`).forEach(b=>{b.onclick=()=>f(b.dataset[key]);});
-function tonight(page,save,t,{pack,onPlace,onTap,onGo,onBack,onRead,ask}) {
+function tonight(page,save,t,{pack,onPlace,onTap,onGo,onBack,onRead}) {
 let two=0;const first=t.night === 1,mood=!t.pair && t.mood && MOODS[t.mood],helps=[...save.rooms.filter(r=>NIGHT[r]).map(r=>ROOMS[r].text[save.levels[r] - 1]),...save.staff.map(id=>`${STAFF[id].name}: ${STAFF[id].text}`)];
 const p=page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-h">The first night</h1>' + lead('A patient came in with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.')
 :`<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story || t.last ? t.what :`Patient ${save.level} needs you in ${t.where}.`} ${t.nights[t.story - 1] || t.again}`)}
@@ -2860,16 +2859,16 @@ ${pack ? pack.html :''}
 ${t.carry ? `<p class="dp-box"><b>${esc(CHARMS[t.carry].name)}</b> You kept it from last time. ${esc(CHARMS[t.carry].text)}</p>` :''}
 ${t.book ? `<div class="dp-box dp-book"><p>${esc(t.book.says)}</p>${t.book.more ? plain('read','Go to the library') :''}</div>` :''}
 ${helps.length ? `<p class="dp-helps"><b>Your practice helps</b>${helps.map(t=>`<span>${esc(t)}</span>`).join('')}</p>` :''}</div>
-${foot(start('down',first ? 'Send Timmy down' :'Go down',ask),plain('toPrac',first ? 'Look around first' :'Back to the practice'))}`,'Tonight');
-if (pack) pack.wire(p,onTap);each(p,'at',onPlace);each(p,'pair',i=>{two=+i;p.querySelectorAll('[data-pair]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pair === i));});page.$('down').onclick=()=>{if (ask) ask(true);onGo(two);};if (ask) page.$('hush').onclick=()=>{ask(false);onGo(two);};page.$('toPrac').onclick=onBack;if (page.$('read')) page.$('read').onclick=onRead;
+${foot(go('down',first ? 'Send Timmy down' :'Go down'),plain('toPrac',first ? 'Look around first' :'Back to the practice'))}`,'Tonight');
+if (pack) pack.wire(p,onTap);each(p,'at',onPlace);each(p,'pair',i=>{two=+i;p.querySelectorAll('[data-pair]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pair === i));});page.$('down').onclick=()=>{onGo(two);};page.$('toPrac').onclick=onBack;if (page.$('read')) page.$('read').onclick=onRead;
 }
-function resume(page,night,number,given,{onCarry,onEnd,onBack,ask}) {
+function resume(page,night,number,given,{onCarry,onEnd,onBack}) {
 const s=night.fight,on=s && s.foes.filter(f=>!f.down).map(f=>esc(f.name)),left=night.path.stops.length - 1 - night.at;
 const where=s ? `Turn ${s.turn} against ${on.length > 1 ? on.slice(0,-1).join(', ') + ' and ' + on.at(-1) :on[0]}.` :night.region === 'finale' ? 'Halfway, by a fire.' :night.at < 0 ? 'At the top of the path.' :left ? `${count(left,'stop')} from the end of the path.` :'At the end of the path.';
 page.sheet(`<div class="dp-body"><h2>Timmy is right where you left him</h2>${lead(`Night ${number}. ${where} He has ${s ? s.hp :night.hp} of ${s ? s.max :night.max} health.${given ? ` You’ve earned $${given} so far.` :''}`)}</div>
-${foot(start('carry','Carry on',ask),plain('toPrac','Look around the practice'),plain('give','End this night'))}`,'Welcome back');
+${foot(go('carry','Carry on'),plain('toPrac','Look around the practice'),plain('give','End this night'))}`,'Welcome back');
 page.$('toPrac').onclick=onBack;
-page.$('carry').onclick=()=>{if (ask) ask(true);onCarry();};if (ask) page.$('hush').onclick=()=>{ask(false);onCarry();};twice(page.$('give'),'Tap again to end it. You keep what you’ve earned.',onEnd);
+page.$('carry').onclick=()=>{onCarry();};twice(page.$('give'),'Tap again to end it. You keep what you’ve earned.',onEnd);
 }
 const STOPS={
 germ:['Germs','One, two or three of them. Clear them out and take an instrument.'],tough:['A tough germ','Harder than the others, but it drops a charm.'],camp:['Camp','Sleep to heal, or make an instrument better.'],
@@ -3662,7 +3661,7 @@ $('simple').onchange=()=>{
 try {localStorage.setItem(simpleKey,$('simple').checked ? '1' :'0');}
 catch (e) {$('simple').checked=!$('simple').checked;page.say('Could not save graphics preference.');}
 };
-const hears=()=>save.asked && save.sound;
+const hears=()=>save.sound;
 const outside=()=>W && W.sky ? {...heard(W.sky),color:tint(W.sky)} :{};
 let R='gumwood',picked=null;const TALE=()=>'story:' + R,FLOWERS=()=>'flowers:' + R,TURN=()=>'heard:' + R,who1=()=>PATIENTS[R],NAME=()=>(REGIONS.find(r=>r.id === R) || who1()).name,told=(k,when,r=R)=>`told:${r}:${k}:${when}`,far=r=>save.far('story:' + r);
 const places=()=>opened(far);let gone=false,fed=false,shy=false;
@@ -3885,12 +3884,12 @@ const looks=()=>JSON.stringify([save.tonight,save.money,save.level,save.levels,s
 function refresh() {if (closed || shown === looks()) return;({title:lobby,home:()=>home(true),place:()=>{shown=looks();W.showRooms(save.levels,floor(),true);things.again();},people:()=>chat.show(),waiting,rooms:()=>rooms(),decor:()=>decor(),board:()=>goals.show(),opening:()=>intro.again()}[phase] || (()=>{}))();}
 function lobby() {
 stand();W.wide(false);
-const ask=sound.here && !save.asked ? hear :null,onBack=()=>{if (phase !== 'title') return;sound.play('tap');home(true);};
+const onBack=()=>{if (phase !== 'title') return;sound.play('tap');home(true);};
 const was=tonight.unpack(save.tonight);if (!was && save.tonight) save.night(null);
-if (was) screens.resume(page,was.night,save.fights,was.given,{onCarry:()=>carry(was),onEnd:()=>{save.night(null);sync.soon();sound.play('tap');lobby();},onBack,ask});
+if (was) screens.resume(page,was.night,save.fights,was.given,{onCarry:()=>carry(was),onEnd:()=>{save.night(null);sync.soon();sound.play('tap');lobby();},onBack});
 else {
 const t=plan(),some=t.kits.length > 1 || t.pals.length || t.deep,P=more2(),pack=P && some ? P.packing.pack(W,t,lesson) :null;number=t.teach;t.lessons={mood:t.mood && (P || !some) ? lesson('mood') :''};if (!P && some) more().then(()=>page.lifted).then(()=>{if (!closed && phase === 'title') lobby();},()=>{});
-if (t.pair) t.pair.forEach(g=>{g.face=day.face(g.p)('calm');});screens.tonight(page,save,t,{pack,onPlace:id=>{if (phase !== 'title') return;sound.play('page');picked=id;lobby();page.$('at-' + id).focus();},onTap:()=>sound.play('pick'),onGo:i=>begin(t.pair ? {...t,mood:t.pair[i].mood} :t,pack ? pack.choice() :{}),onRead:()=>{if (phase !== 'title') return;sound.play('tap');library(lobby);},onBack,ask});
+if (t.pair) t.pair.forEach(g=>{g.face=day.face(g.p)('calm');});screens.tonight(page,save,t,{pack,onPlace:id=>{if (phase !== 'title') return;sound.play('page');picked=id;lobby();page.$('at-' + id).focus();},onTap:()=>sound.play('pick'),onGo:i=>begin(t.pair ? {...t,mood:t.pair[i].mood} :t,pack ? pack.choice() :{}),onRead:()=>{if (phase !== 'title') return;sound.play('tap');library(lobby);},onBack});
 }
 setPhase('title');
 }
@@ -4021,7 +4020,7 @@ shelfs();
 }
 const drawMute=()=>{const on=hears();$('mute').hidden=$('mix').hidden=!sound.here;$('mute').innerHTML=icon(on ? 'on' :'off');$('mute').setAttribute('aria-pressed',on);};drawMute();
 function hear(on) {save.setSound(on);sound.set(on);drawMute();}
-$('mute').onclick=()=>{const first=!save.asked;hear(!hears());if (first && phase === 'title') lobby();};
+$('mute').onclick=()=>hear(!hears());
 for (const k of ['music','effects']) {$(k).value=save.volume(k) * 100;$(k).oninput=()=>sound.volume(k,$(k).value / 100);$(k).onchange=()=>{save.setVolume(k,$(k).value / 100);sound.play('right',1);};}
 const dialog=id=>{$(id).showModal();$(id).scrollTop=0;};
 const DOING={off:'Sound is off. The speaker button at the top turns it on.',waiting:'The sound starts with your next tap.',held:'Your browser is holding the sound back. Tap anywhere to start it.',loading:'Getting the sound…',lost:'Some of the sound didn’t download. It keeps trying by itself.',

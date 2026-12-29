@@ -9,9 +9,7 @@ Built in **DP-10b** ([BUILD.md](BUILD.md)), once the practice, days and people i
 
 ## The title
 
-The whole screen, nothing of the hub showing. The practice from the street at dusk, in the season it really is: boarded windows, a sagging sign, the harbor
-behind, the main theme starting on its five notes. The name, then **New game**. Someone with a save sees *their own* practice as they left it,
-lit, with **Continue** first. "Play with sound" or "Play quietly" is asked here, before the cutscene, so the music is there for it.
+The camera tours all eight arenas behind the title, starting in Gumwood. A molar with a gold crown sits above the title. The camera moves automatically without a scene selector. Reduced motion and data saver start paused. New players see **New game** and returning players see **Continue** first. Sound defaults on at the first gesture. The speaker button remembers mute across visits.
 
 ## The cutscene
 
