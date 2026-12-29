@@ -1,0 +1,110 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "B ('Follow a consensus AAOMS drug holiday') is worded around the flaw that sinks it (no consensus exists), so it reads as contrived. A is also the only softly worded option ('Consider').",
+    "suggestion": "B: 'Hold zoledronate for 2 months, then extract'. A: 'Retain the roots and avoid extracting the tooth'."
+   },
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Neither the key nor the explanation says root retention needs endodontic treatment of the retained roots and follow-up. A broken molar left with untreated pulp invites infection, itself an MRONJ trigger.",
+    "suggestion": "'Treat endodontically and retain the roots' in A, or state it in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "'Tetracyclines are avoided for permanent tooth discoloration' is garbled. 'In each of the following patients' also suggests the patient's own teeth, which would make the pregnant woman (A) look like an exception.",
+    "suggestion": "'Because they may permanently discolor developing teeth, tetracyclines are generally avoided in each of the following patients EXCEPT one.'"
+   },
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The blanket age-8 rule follows the label. AAP and CDC now accept short-course doxycycline at any age (for example for rickettsial disease).",
+    "suggestion": "Add one sentence to the explanation noting the short-course doxycycline exception."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "B does not say when the doubled dose is taken.",
+    "suggestion": "'Double her usual oral hydrocortisone dose before the visit'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for C speaks of 'raising prednisone', but the option says 'switch to prednisone'. The more tempting wrong answer is A, not C.",
+    "suggestion": "Say C switches drugs and borrows the GIAI rule, and name A as the tempting error."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Dental hygienist-recommended home care' is meaningless filler, and atrial fibrillation with hypertension and diabetes but no anticoagulant is unrealistic.",
+    "suggestion": "Drop the filler and add an anticoagulant such as apixaban, or remove the atrial fibrillation."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The child wears an insulin pump, but nothing says to suspend or disconnect it during severe hypoglycemia.",
+    "suggestion": "Add 'suspend or disconnect the insulin pump' to the explanation."
+   },
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The 20 kg cutoff is specific to this product's label; other injectable glucagon labels use different weight or age cutoffs (all give 0.5 mg here).",
+    "suggestion": "Say cutoffs vary by product."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C is the only option that defers; A, B and D all treat an intoxicated, tachycardic patient today. Common sense picks C and the 24-hour window is never tested.",
+    "suggestion": "Make all options deferral intervals, e.g. at least 6, 12, 24 hours, or 7 days after last use."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The box says 'After surgeon consult, prophylaxis is elected', which points straight at B. The pharmacist (A) and primary care physician (C) are weak distractors.",
+    "suggestion": "Write 'After shared decision making, prophylaxis is elected', and replace A with a stronger option such as 'The treating dentist, using the cardiac prophylaxis regimen' (rewording D to match)."
+   }
+  ]
+ }
+]

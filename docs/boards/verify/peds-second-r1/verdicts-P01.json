@@ -1,0 +1,78 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "All four options print the 60-minute cutoff, so the one fact worth knowing from IADT 2020 is handed to the student. What is left is adding the two intervals the box labels as dry (35 + 30), with 'total' in the stem removing distractors A and B.", "suggestion": "Take the number out of the options and ask for PDL status, e.g. 'Likely nonviable: total dry time exceeds the limit', 'May be viable but compromised: milk stopped the dry time before the limit', 'Viable: milk storage restored the cells', 'Likely viable: tooth replanted as if immediately'."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "distractor", "severity": "medium", "detail": "B (a promise to brush more) and C (primary rather than permanent teeth) are filler no student would pick. With D as the only rival, the key stands out as the only option that restates the 'access' and 'informed' definition the whole box is built around.", "suggestion": "Use plausible rivals, e.g. 'No infection or swelling is present yet', 'The mother has not been offered a written treatment refusal to sign', 'No nonaccidental injuries accompany the caries'."},
+      {"check": "style", "severity": "low", "detail": "Option A 'Lack of prior alert and care access' is compressed and unidiomatic ('prior alert').", "suggestion": "'She had not been informed before and lacks ready access to care'."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "The stem asks what the ADA recommends 'today' and never says 'for this child'.", "suggestion": "'For this child, which professionally applied fluoride and minimum frequency does the ADA recommend?'"},
+      {"check": "giveaway", "severity": "low", "detail": "'Once yearly' (A, C) is weak for a child at elevated risk, so the item is close to a two-way choice between B and D.", "suggestion": "Use frequency rivals such as 'only when new lesions appear', or add a 0.09% rinse option."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "The options print each form's age range, so no knowledge is needed: a child who is 6 fits '0 to 6' and not 'over 6', and fits '6 and older' and not '0 to 5'. Only B contains age 6 twice.", "suggestion": "Remove the ranges from the options (e.g. 'ADA younger-child form; AAPD older-child form'), or better, replace the form-label trivia with a risk-level decision from the form (e.g. which added finding would make this child high risk on the ADA form)."},
+      {"check": "ambiguity", "severity": "low", "detail": "The answer turns on reading 'ages 0-6' and 'over 6' as split at the sixth birthday; many would read '0-6' as lasting until age 7 and 'over 6' as 7 and up. The key survives either reading, but the birthday setup is contrived and teaches an edge case the ADA does not spell out.", "suggestion": "Do not build the item on the birthday boundary."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "distractor", "severity": "medium", "detail": "C 'Rule out phone consent under AAPD policy' is not a next step and reads as a garbled negation of B; it is eliminated on wording alone. With A and D already excluded by the box (sole custody, no self-consent exception), B is obvious.", "suggestion": "Replace C with a tempting action, e.g. 'Chart the father's report that the mother approves and proceed' or 'Have the father sign after he texts the mother'."},
+      {"check": "giveaway", "severity": "low", "detail": "'Mother is reachable by phone' and 'without written proxy' point straight at the phone-consent option.", "suggestion": "Acceptable once the distractors are stronger."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {"check": "distractor", "severity": "medium", "detail": "The question is what the practice may do about the father's demand for records, but A and D are about delaying or conditioning the report and are plainly wrong, and C is flagged by 'absolute'. B is answerable without knowing the HIPAA exception.", "suggestion": "Make every option answer the records demand, e.g. 'Release them, since only a court order can limit a parent's access', 'Release them after removing the reporter's name, since HIPAA requires parental access', 'Refuse any parent access automatically once a report is filed'."},
+      {"check": "tags", "severity": "low", "detail": "Difficulty 3 is high for the item as written.", "suggestion": "Use 2 unless the distractors are strengthened."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "A is the only option that does not replant or preserve the tooth for replanting, and it repeats 'primary'.", "suggestion": "Optionally use a second non-replant option, e.g. 'Do not replant; place a fixed space maintainer today'."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {"check": "distractor", "severity": "medium", "detail": "B (calling black, hard tooth A a failure) is not a next step, and C (wait a full year on a soft lesion) is absurd. 'Full' and 'all' (D) also flag the wrong options, leaving A obvious.", "suggestion": "Use realistic actions, e.g. 'Apply 5% NaF varnish only and recheck J in 6 months', 'Refer J for pulpotomy before any more SDF', 'Excavate J to firm dentin, then reapply SDF'."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "B 'Limited data suggest less risk of major failure' names no comparator, so it cannot be judged true or false as written. 'Does NOT apply' does not say apply to what, and A's 'chosen before' can mean 'preferred to' or 'done first'.", "suggestion": "Stem: 'Which statement about this plan is NOT accurate?' B: 'Limited data suggest fewer major failures than with conventional fillings'. A: 'ADA 2023 prefers stepwise removal to crown sealing'."},
+      {"check": "giveaway", "severity": "low", "detail": "With 'Hall crown planned' in the box, A is the only option that involves removing caries, so it stands out as the odd one.", "suggestion": "Acceptable for a level 2 item; or drop 'Hall crown planned' and have the stem name the technique in one option only."}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {"check": "key", "severity": "medium", "detail": "D follows the IADT 2020 avulsion guideline, but the IADT 2020 fractures and luxations guideline (from reviewer knowledge; not in the cited record) splints an alveolar fracture with a passive, flexible splint for 4 weeks, which makes B defensible under 'IADT 2020 guidance'.", "suggestion": "Stem: 'Under the IADT 2020 avulsion guideline, ...'. In the why line for B, or in the explanation, note that the avulsion guideline specifies a more rigid splint when bone is fractured."}
+    ]
+  }
+]
