@@ -2288,7 +2288,7 @@
    "id": "HPA-8",
    "status": "partial",
    "risk": "medium",
-   "claim": "A provider with a direct treatment relationship must give the patient its Notice of Privacy Practices no later than the first service delivery (in an emergency, as soon as reasonably practicable afterward), must make a good-faith effort to obtain the patient's written acknowledgment of receipt, and, if it is not obtained, must document the effort and why. The notice must also be posted in a clear and prominent location at the office. Treatment cannot be refused because the patient will not sign the acknowledgment; the acknowledgment is not a consent or authorization.",
+   "claim": "A provider with a direct treatment relationship must give the patient its Notice of Privacy Practices no later than the first service delivery (in an emergency, as soon as reasonably practicable afterward), must make a good-faith effort to obtain the patient's written acknowledgment of receipt, and, if it is not obtained, must document the effort and why. The notice must also be posted in a clear and prominent location at the office. Treatment cannot be refused because the patient will not sign the acknowledgment; the acknowledgment is not a consent or authorization. The November 2026 final rule removes the written-acknowledgment requirement; compliance with that rule is required from July 19, 2027.",
    "conditions": "PARTIAL: everything but the last sentence is quoted; the last sentence is an inference. Federal law: the HIPAA Privacy Rule, 45 CFR Part 164 Subpart E (CFR edition of October 1, 2024). 45 CFR 164.520(c)(2) (October 1, 2024 edition, which carries the 2024 amendments). The last sentence is an inference from the rule requiring only a good-faith effort; HHS's guidance page that says it outright (hhs.gov) could not be read by the checker. Copies of notices and acknowledgments are kept as documentation (164.520(e), six years under 164.530(j)).",
    "cites": [
     {
@@ -2305,6 +2305,11 @@
      "src": "cfr-45-164-520",
      "loc": "45 CFR 164.520(c)(2)(iii)(B)",
      "quote": "Post the notice in a clear and prominent location where it is reasonable to expect individuals seeking service from the covered health care provider to be able to read the notice"
+    },
+    {
+     "src": "hipaa-final-rule-2026",
+     "loc": "I.B Summary of Major Provisions",
+     "quote": "Eliminating the requirement to obtain an individual's written acknowledgment"
     }
    ],
    "see": [
@@ -2315,7 +2320,10 @@
     "prof"
    ],
    "topic": "hipaa-npp",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-29: the November 2026 final rule drops the written acknowledgment."
+   ]
   },
   {
    "id": "HPA-9",
@@ -2437,8 +2445,8 @@
    "id": "HPA-12",
    "status": "verified",
    "risk": "high",
-   "claim": "Patients have a right to inspect and obtain a copy of their PHI in the designated record set (except psychotherapy notes and information compiled in reasonable anticipation of, or for use in, a civil, criminal or administrative proceeding). The covered entity must act on a request no later than 30 days after receiving it, and may take one extension of no more than 30 more days, only if it gives the patient a written statement of the reason and the expected date within the first 30 days. A request may be required to be in writing if patients are told so.",
-   "conditions": "Federal law: the HIPAA Privacy Rule, 45 CFR Part 164 Subpart E (CFR edition of October 1, 2024). 45 CFR 164.524(a)(1) and (b)(2) (October 1, 2024 edition). The 30 + 30 days are the federal ceiling; a state may require faster. A 2021 HHS proposal to shorten this to 15 days was not in effect in this edition: don't key 15. HIPAA's own text says nothing about unpaid bills; the ADA Code (REC-5) is the source for releasing records regardless of an unpaid balance.",
+   "claim": "Patients have a right to inspect and obtain a copy of their PHI in the designated record set (except psychotherapy notes and information compiled in reasonable anticipation of, or for use in, a civil, criminal or administrative proceeding). The covered entity must act on a request no later than 30 days after receiving it, and may take one extension of no more than 30 more days, only if it gives the patient a written statement of the reason and the expected date within the first 30 days. A request may be required to be in writing if patients are told so. A final rule published November 19, 2026 cuts the first period to 15 calendar days (the one 30-day extension stays); compliance is required from July 19, 2027.",
+   "conditions": "Federal law: the HIPAA Privacy Rule, 45 CFR Part 164 Subpart E (CFR edition of October 1, 2024). 45 CFR 164.524(a)(1) and (b)(2) (October 1, 2024 edition). The 30 + 30 days are the federal ceiling; a state may require faster. The 2021 HHS proposal was 15 days plus a 15-day extension; the 2026 final rule kept the 30-day extension. Until July 19, 2027 key 30 + 30, say in the explanation that 15 days is coming, and name the date or year in the stem.",
    "cites": [
     {
      "src": "cfr-45-164-524",
@@ -2469,6 +2477,16 @@
      "src": "cfr-45-164-524",
      "loc": "45 CFR 164.524(b)(2)(ii)(B)",
      "quote": "The covered entity may have only one such extension of time for action on a request for access."
+    },
+    {
+     "src": "hipaa-final-rule-2026",
+     "loc": "I.B Summary of Major Provisions",
+     "quote": "Reducing the amount of time that covered entities have to respond to an access request to no more than 15 calendar days after receipt of the request (reduced from the current 30 days), with the opportunity for an extension of no more than 30 calendar days (retaining the current 30-day extension)."
+    },
+    {
+     "src": "hipaa-final-rule-2026",
+     "loc": "Dates",
+     "quote": "Persons subject to this regulation must comply with the applicable requirements of this final rule by July 19, 2027."
     }
    ],
    "see": [
@@ -2481,14 +2499,15 @@
    "topic": "hipaa-right-of-access",
    "recorded": "2026-12-11",
    "errata": [
-    "2026-12-11: claim now names both exclusions from the right of access (psychotherapy notes and information compiled for legal proceedings); added quotes for the written-request rule (b)(1) and the extension's written-statement condition (b)(2)(ii)(A)."
+    "2026-12-11: claim now names both exclusions from the right of access (psychotherapy notes and information compiled for legal proceedings); added quotes for the written-request rule (b)(1) and the extension's written-statement condition (b)(2)(ii)(A).",
+    "2026-12-29: added the November 2026 final rule (15 days from July 19, 2027)."
    ]
   },
   {
    "id": "HPA-13",
    "status": "verified",
    "risk": "high",
-   "claim": "For copies of records, HIPAA allows only a reasonable, cost-based fee, limited to the labor of copying, supplies (paper, or portable media the patient asked for), postage if mailed, and preparing a summary the patient agreed to. Search and retrieval costs are not among the allowed items.",
+   "claim": "For copies of records, HIPAA allows only a reasonable, cost-based fee, limited to the labor of copying, supplies (paper, or portable media the patient asked for), postage if mailed, and preparing a summary the patient agreed to. Search and retrieval costs are not among the allowed items. The November 2026 final rule (compliance from July 19, 2027) also bars any fee for inspecting records in person or for getting electronic PHI through an internet-based method.",
    "conditions": "Federal law: the HIPAA Privacy Rule, 45 CFR Part 164 Subpart E (CFR edition of October 1, 2024). 45 CFR 164.524(c)(4) (October 1, 2024 edition). The quoted list is the whole permitted fee; the 'not search and retrieval' point is an inference from that closed list (HHS guidance states it, but hhs.gov could not be read by the checker). State law may cap fees lower. Don't key a dollar amount.",
    "cites": [
     {
@@ -2510,6 +2529,11 @@
      "src": "cfr-45-164-524",
      "loc": "45 CFR 164.524(c)(4)(iv)",
      "quote": "(iv) Preparing an explanation or summary of the protected health information, if agreed to by the individual"
+    },
+    {
+     "src": "hipaa-final-rule-2026",
+     "loc": "Amendatory text, 45 CFR 164.524(c)(4)(ii)(A)",
+     "quote": "An individual inspects the protected health information about the individual, as described at (a)(1) of this section."
     }
    ],
    "see": [
@@ -2521,7 +2545,8 @@
    "topic": "hipaa-right-of-access",
    "recorded": "2026-12-11",
    "errata": [
-    "2026-12-11: quoted all four permitted fee items (added supplies (ii) and summary (iv)); fixed the postage cite's loc to (c)(4)(iii)."
+    "2026-12-11: quoted all four permitted fee items (added supplies (ii) and summary (iv)); fixed the postage cite's loc to (c)(4)(iii).",
+    "2026-12-29: added the November 2026 final rule's no-fee cases."
    ]
   },
   {
@@ -5733,10 +5758,50 @@
    ]
   },
   {
+   "id": "RM-21",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Res ipsa loquitur is a tort-law principle that lets a plaintiff meet the burden of proof with what is in effect circumstantial evidence. It concerns how negligence is proved, not when a suit may be filed.",
+   "conditions": "General US tort law from a legal reference; states differ in how they apply it. The last sentence is an inference from the definition.",
+   "cites": [
+    {
+     "src": "lii-res-ipsa",
+     "loc": "Overview",
+     "quote": "Res ipsa loquitur is a principle in tort law that allows plaintiffs to meet their burden of proof with what is, in effect, circumstantial evidence"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "topic": "malpractice",
+   "recorded": "2026-12-29",
+   "errata": []
+  },
+  {
+   "id": "RM-22",
+   "status": "verified",
+   "risk": "low",
+   "claim": "A statute of repose is a law that bars claims after some action by the defendant, even if the plaintiff has not yet been injured.",
+   "conditions": "General US law from a legal reference; not every state has one for dental malpractice.",
+   "cites": [
+    {
+     "src": "lii-statute-of-repose",
+     "loc": "Definition",
+     "quote": "A statute of repose is any law that bars claims after some action by the defendant"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "topic": "malpractice",
+   "recorded": "2026-12-29",
+   "errata": []
+  },
+  {
    "id": "PM-1",
    "status": "verified",
    "risk": "medium",
-   "claim": "Supervision levels for allied dental personnel: direct supervision means the dentist is present throughout the procedure (and may evaluate the patient before, during and after it); indirect supervision means the dentist is on site and available during the procedure; general supervision means the dentist has authorized the procedure but need not be present. Which duties may be delegated, and at which level, is set by each state's dental practice act and board rules.",
+   "claim": "Supervision levels for allied dental personnel: direct supervision means the dentist is present throughout the procedure (and may evaluate the patient before, during and after it); indirect supervision means the dentist is on site and available during the procedure; general supervision means the dentist has authorized the procedure but need not be present. The 2025 statement also defines remote supervision (certain tasks without direct or indirect supervision, using video links, telehealth or similar) and public health supervision (community programs with general oversight from a dentist who need not be on site). Which duties may be delegated, and at which level, is set by each state's dental practice act and board rules.",
    "conditions": "FDI World Dental Federation policy statement (2025), an international professional body; U.S. state practice acts define these terms in their own words (e.g., under indirect supervision some states add that the dentist authorizes the procedure and examines the patient). Key only the core distinction (present in the room throughout vs in the office vs not present). Never key which duty a state allows at which level.",
    "stem_names": [
     "FDI"
@@ -5761,6 +5826,16 @@
      "src": "fdi-supervision-2025",
      "loc": "Scope",
      "quote": "Supervision must adhere to local, regional and national legislation and regulation."
+    },
+    {
+     "src": "fdi-supervision-2025",
+     "loc": "Definitions",
+     "quote": "Remote supervision: members of the dental team may perform certain tasks without direct or indirect supervision"
+    },
+    {
+     "src": "fdi-supervision-2025",
+     "loc": "Definitions",
+     "quote": "dental services provided by licensed health professionals in community programmes with general oversight from a dentist who is not required to be on-site"
     }
    ],
    "see": [
@@ -5770,7 +5845,10 @@
     "prof"
    ],
    "topic": "supervision",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-29: added the remote and public health supervision definitions, which the claim had left out."
+   ]
   },
   {
    "id": "PM-2",

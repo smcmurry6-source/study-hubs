@@ -2412,7 +2412,7 @@
    "status": "verified",
    "risk": "low",
    "claim": "Outcome measures differ: tooth survival is retention of the tooth with no further intervention whatever its disease status; clinical success is a functional tooth without signs of persistent disease; radiographic success by strict criteria is complete resolution of the preoperative periapical radiolucency, and by loose criteria either resolution or reduction of it.",
-   "conditions": "A review (BDJ 2025 series), Table 1.",
+   "conditions": "A review (BDJ 2025 series), Table 1. Definitions vary on whether further intervention counts against survival; don't key that part.",
    "cites": [
     {
      "src": "endo-outcomes-bdj-2025",

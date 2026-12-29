@@ -1,0 +1,63 @@
+{
+  "kind": "unit",
+  "unit": "pharm",
+  "itemsFile": "src/boards/units/pharm/items.js",
+  "highRisk": [
+    "b-pharm-0101",
+    "b-pharm-0102",
+    "b-pharm-0103",
+    "b-pharm-0104",
+    "b-pharm-0105",
+    "b-pharm-0106",
+    "b-pharm-0107",
+    "b-pharm-0108",
+    "b-pharm-0114",
+    "b-pharm-0115",
+    "b-pharm-0116",
+    "b-pharm-0118",
+    "b-pharm-0119",
+    "b-pharm-0120",
+    "b-pharm-0121",
+    "b-pharm-0122",
+    "b-pharm-0123",
+    "b-pharm-0125",
+    "b-pharm-0144",
+    "b-pharm-0145",
+    "b-pharm-0147"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 8,
+      "targets": null
+    },
+    {
+      "name": "B02",
+      "pass": 1,
+      "batch": "batch-B02.md",
+      "key": "key-B02.json",
+      "prompt": "prompt-B02.md",
+      "verdicts": "verdicts-B02.json",
+      "items": 8,
+      "targets": null
+    },
+    {
+      "name": "B03",
+      "pass": 1,
+      "batch": "batch-B03.md",
+      "key": "key-B03.json",
+      "prompt": "prompt-B03.md",
+      "verdicts": "verdicts-B03.json",
+      "items": 7,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 10,
+  "prepared": "2026-12-29"
+}

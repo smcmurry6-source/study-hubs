@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The box gives medial surface extension (20 mm toward the midline) and no depth of invasion, yet why C says 'a lesion reaching this deep', and the explanation, why D and the memory cue say 'deep toward the midline', right next to 'Depth of invasion is the strongest predictor'. A student may take medial extension to be the same thing as depth of invasion.",
+        "suggestion": "Replace 'reaching deep toward the midline' with 'extending well toward the midline', why C's 'reaching this deep' with 'extending this far medially', and the cue's 'Deep toward midline' with 'More than 5 mm in from the lateral border or near midline'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Which lymph nodes are at risk' does not say whether it wants the likeliest site (the right-sided nodes) or the full set at risk. B is still the best answer because D says 'right side only'.",
+        "suggestion": "Ask 'Which first-echelon nodes should all be considered at risk from this lesion?'"
+      }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "kind": "unit",
+  "unit": "anes",
+  "itemsFile": "src/boards/units/anes/items.js",
+  "highRisk": [
+    "b-anes-0137",
+    "b-anes-0111",
+    "b-anes-0138",
+    "b-anes-0121",
+    "b-anes-0130",
+    "b-anes-0132"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 9,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 10,
+  "prepared": "2026-12-29"
+}

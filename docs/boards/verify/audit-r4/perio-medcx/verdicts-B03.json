@@ -1,0 +1,115 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Why A says he has no stage IV factor, but the box says nothing about drifting, flaring, bite collapse, ridge defects, chewing function or the mobility of other teeth, with three first molars missing.",
+        "suggestion": "Add 'Bite stable; no drifting or flaring; no tooth with mobility of degree 2 or more' to the box."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A severe case in a diabetic smoker points to grade C by intuition, and D is not a believable option, so difficulty 3 is overstated.",
+        "suggestion": "Replace D with a combined near-miss such as 'Grade B with grade C risk factors noted' and tag difficulty 2."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The explanation and why B cite the 2017 ACC/AHA guideline as if current; the 2025 AHA/ACC high blood pressure guideline replaced it.",
+        "suggestion": "Say 'the older 2017 ACC/AHA figure' or drop the attribution and keep 'not the ADA dental threshold'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "Near-duplicate of R03: the same patient profile (58-year-old man, type 2 diabetes, A1C 8.1%, metformin, nonsurgical therapy) and the same question and answer. Doing either one gives away the other.",
+        "suggestion": "Drop R05, or retarget it, e.g. to how poor glucose control changes periodontitis risk, grade or the supportive care plan."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The key C is the only hedged, modest statement ('can lower'); A, B and D carry 'does not', 'only' and 'typically rises for months', so it can be picked without knowing the content.",
+        "suggestion": "Write parallel options without absolutes, e.g. effects on A1C: lowers modestly / no measurable change / lowers only if antibiotics are added / raises transiently."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why B and why D refer to 'the cited A1C reductions' and 'the cited evidence', which is item-writer language.",
+        "suggestion": "State the fact directly: 'Reviews in type 2 diabetes show A1C falling after scaling and root planing.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The box includes celiac disease but why A never says a granola bar may contain gluten, and why A says dental work should stop while the keyed option D does not say to stop.",
+        "suggestion": "Note the gluten risk in why A and start D with 'Stop treatment;'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A (wait until the appointment ends), B (a fourth tablet before calling) and D (double the next dose) are plainly unsafe to anyone, so C can be chosen with no knowledge of angina or nitroglycerin.",
+        "suggestion": "Use plausible distractors, e.g. 'Start oxygen and reassess in 10 minutes', 'Phone his cardiologist for instructions before doing anything else', 'Have a family member drive him to the emergency department'."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "Chest pain persisting after three nitroglycerin doses is managed as a possible heart attack, yet neither the key, the explanation nor the cue mentions chewed aspirin (the cited EM-10 raises aspirin), so the emergency teaching is incomplete.",
+        "suggestion": "Key 'Activate EMS and have him chew aspirin (162 to 325 mg) unless contraindicated', with a supporting fact record, or add that step to the explanation."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Under the nitroglycerin guidance' is awkward and unclear.",
+        "suggestion": "'What should the team do now?'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D alone echoes 'INR 2.6' from the box and pairs continuing with local measures, and C (switching to apixaban for a week) is not believable.",
+        "suggestion": "Make D 'Continue warfarin and use local hemostatic measures' and replace C with 'Postpone until the INR is below 2.0'."
+      }
+    ]
+  }
+]

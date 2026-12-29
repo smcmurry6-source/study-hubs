@@ -1,0 +1,133 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem asks for the 'lowest A1C' but every option is a range ('At least ...').",
+    "suggestion": "Use single values: 5.7%, 6.5%, 7.0%, 8.0%."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A diagnostic-threshold recall item opens an acute hypoglycemia case and uses nothing in the box.",
+    "suggestion": "Make it standalone, or move it after the emergency items and tie it to his record."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B (half a cup of orange juice) is a standard 15 g source. With stage G3b and no potassium value or restriction given, a student can argue it is acceptable; C remains best because glucose is the preferred agent.",
+    "suggestion": "Add 'serum potassium 5.3 mEq/L; on a potassium-restricted diet' to the box, and in the why line say orange juice is best avoided rather than implying harm."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The claim that kidney disease patients should avoid orange juice decides B versus C, but neither quote under DM-4 supports it.",
+    "suggestion": "Add the verbatim source sentence about orange juice and kidney disease."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'One tube of glucose gel' has no gram amount, and tube sizes vary. D is also the only option without a recheck.",
+    "suggestion": "Write 'One 15 g tube of glucose gel' and add a recheck to D."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Option D names '15 to 20 g of oral glucose gel', which points back to the keyed agent in R02 if students can revisit earlier case items.",
+    "suggestion": "Reword D to 'Give another serving of fast carbohydrate by mouth'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem says he 'can swallow again' and only the key echoes it ('now that he can swallow'), so matching words gives C.",
+    "suggestion": "Shorten C to 'Give him a source of carbohydrate by mouth'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The quotes under DM-5 do not include oral carbohydrate after a response to glucagon.",
+    "suggestion": "Add the glucagon label sentence about giving oral carbohydrate once the patient responds."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The Chief Complaint 'I need a small filling, and I take prednisone.' (2 weeks) reads as prednisone for 2 weeks, which contradicts '6 weeks' in History. Duration decides the key, and 2 weeks would reverse it.",
+    "suggestion": "Remove the prednisone clause from the complaint (for example 'I need a small filling.' (2 weeks)) and keep the 6 weeks in History."
+   },
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A is the only option with no specific, checkable claim ('dose and duration exceed the thresholds'). B, C and D each state an extreme or odd number, so A can be picked without knowing either threshold.",
+    "suggestion": "Give every option numbers, for example: A 'Yes; above 4-6 mg of prednisone for at least 3-4 weeks'; B 'Yes; any dose for at least 1 week'; C 'No; it takes 20 mg or more for at least 2 weeks'; D 'No; it takes above 4-6 mg for at least 3 months'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The case is a small filling under local anesthesia, but nothing says what being at risk means for this visit, so students may infer she needs a steroid supplement.",
+    "suggestion": "Add one cited sentence on management for minor dental treatment."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The options are out of logical order.",
+    "suggestion": "Order them: At risk, Stage 0, Stage 1, Stage 2."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box line 'No history of endocarditis' points to the category that the key adds.",
+    "suggestion": "Replace it with 'No other cardiac history' or remove it."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'An AHA risk group for dental antibiotic prophylaxis' is awkward.",
+    "suggestion": "'...would make antibiotic prophylaxis recommended for him under AHA guidance?'"
+   }
+  ]
+ }
+]

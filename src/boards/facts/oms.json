@@ -1657,7 +1657,7 @@
    ],
    "recorded": "2026-12-16",
    "id": "OAC-3",
-   "claim": "Size decides management: a small OAC (under about 2 mm, some reviews say under 3 mm) without sinus infection can heal spontaneously as the blood clot organizes; larger defects (over about 3-5 mm), or any with infection, need surgical closure, ideally promptly (within 24 hours) to prevent sinusitis and a chronic oroantral fistula.",
+   "claim": "Size decides management: a small OAC (under about 2 mm, some reviews say under 3 mm) without sinus infection can heal spontaneously as the blood clot organizes; larger defects (over about 3-5 mm) need surgical closure, ideally promptly (within 24 hours) to prevent sinusitis and a chronic oroantral fistula. When the sinus is already infected, the infection is eliminated first and closure follows.",
    "conditions": "Thresholds differ: Khandelwal 2017 says smaller than 2 mm may heal and spontaneous closure is at risk above 4 mm; Oliva 2024 says under 3 mm heals and surgery for over 3-5 mm. Key 'under 2 mm heals by itself; large needs closure'; don't key a single upper cutoff without naming the source. Oliva's sentence reads '>3–5 mm, in the presence of an infection' (ambiguous whether infection is required); Oliva gives 24-48 hours for timing, Khandelwal 24 hours.",
    "stem_names": [
     "Khandelwal 2017",
@@ -1688,6 +1688,16 @@
      "src": "oac-khandelwal-2017",
      "loc": "Introduction",
      "quote": "Also, management of oro-antral communication to promote closure should be done within 24 hours."
+    },
+    {
+     "src": "oac-khandelwal-2017",
+     "loc": "Surgical principles",
+     "quote": "the sinus must be free of any type of infection with adequate nasal drainage"
+    },
+    {
+     "src": "oac-khandelwal-2017",
+     "loc": "Surgical principles",
+     "quote": "Successful closure of the oro-antral fistula should be preceded by the complete elimination of any sinus pathology"
     }
    ],
    "see": [
@@ -1695,7 +1705,10 @@
     "OAC-4",
     "OAC-5"
    ],
-   "topic": "oroantral-communication-size"
+   "topic": "oroantral-communication-size",
+   "errata": [
+    "2026-12-29: the claim said an infected defect is closed promptly; the sinus infection is cleared before closure."
+   ]
   },
   {
    "status": "verified",
@@ -2955,7 +2968,7 @@
    "status": "verified",
    "risk": "medium",
    "claim": "A brush biopsy collects only superficial epithelial cells, so it lacks tissue architecture, which is needed to grade dysplasia and diagnose invasive carcinoma; punch and scalpel biopsies reach below the epithelium and can show invasion. In the US brush cytology is an adjunct: abnormal or indeterminate results are followed by a scalpel or punch biopsy.",
-   "conditions": "AHNS (American Head and Neck Society) 2026 review.",
+   "conditions": "AHNS (American Head and Neck Society) 2026 review. Some brush systems are designed to sample deeper cells; key the lost tissue architecture, not 'surface cells only'.",
    "cites": [
     {
      "src": "hn-ahns-biopsy-2026",
@@ -3746,8 +3759,8 @@
    "id": "MFX-1",
    "status": "verified",
    "risk": "high",
-   "claim": "Initial assessment of maxillofacial trauma follows the ATLS primary survey, ABCDE: Airway with cervical spine control, Breathing and ventilation, Circulation with hemorrhage control, Disability (neurologic status, e.g. Glasgow Coma Scale), Exposure/environment; life threats found are treated as they are found. Airway comes first; every trauma patient is treated as having a cervical spine injury until it is excluded, so the head and neck are not hyperextended, flexed or rotated (jaw thrust or chin lift). Fracture assessment (secondary survey) waits until life threats are managed.",
-   "conditions": "Textbook chapter (2021) summarizing ATLS; ATLS 10th edition calls the first step 'airway maintenance with restriction of cervical spine motion'. The chapter lists chin lift or jaw thrust; jaw thrust is generally preferred in suspected spine injury (not quoted).",
+   "claim": "Initial assessment of maxillofacial trauma follows the ATLS primary survey, xABCDE since ATLS 11: exsanguinating external hemorrhage is controlled first, then Airway with cervical spine control, Breathing and ventilation, Circulation with hemorrhage control, Disability (neurologic status, e.g. Glasgow Coma Scale), Exposure/environment; life threats found are treated as they are found. With no massive bleeding, the airway comes first; every trauma patient is treated as having a cervical spine injury until it is excluded, so the head and neck are not hyperextended, flexed or rotated (jaw thrust or chin lift). Fracture assessment (secondary survey) waits until life threats are managed.",
+   "conditions": "Textbook chapter (2021) summarizing ATLS; ATLS 10th edition calls the first step 'airway maintenance with restriction of cervical spine motion'. The chapter lists chin lift or jaw thrust; jaw thrust is generally preferred in suspected spine injury (not quoted). The textbook chapter and review cited describe ABCDE, the order before ATLS 11; key xABCDE (hemorrhage first) and don't key a launch date.",
    "cites": [
     {
      "src": "omfs-clin-48",
@@ -3768,6 +3781,11 @@
      "src": "panesar-mandible-2021",
      "loc": "Initial Assessment",
      "quote": "Life-threatening injuries, when present, need to be recognized and managed early before fracture assessment can begin."
+    },
+    {
+     "src": "acs-atls11",
+     "loc": "What's New in ATLS 11",
+     "quote": "The ATLS algorithm now follows xABCDE, emphasizing emergent hemorrhage control based on the latest evidence."
     }
    ],
    "see": [
@@ -3779,7 +3797,10 @@
     "medcx"
    ],
    "topic": "trauma-assessment",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": [
+    "2026-12-29: ATLS 11 moved control of exsanguinating external hemorrhage ahead of the airway (xABCDE); the claim had ABCDE with airway first."
+   ]
   },
   {
    "id": "MFX-2",

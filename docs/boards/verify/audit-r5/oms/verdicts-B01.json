@@ -1,0 +1,19 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'Following Khandelwal 2017' asks a student to recognize a review author. INBDE stems do not do this, and the under-2-mm rule does not depend on it.", "suggestion": "Delete the phrase from the stem and keep the source in the explanation."},
+    {"check": "ambiguity", "severity": "low", "detail": "'Such as no nose blowing and sneezing with the mouth open' can be read as forbidding open-mouth sneezing, which is the reverse of the advice.", "suggestion": "Write 'no nose blowing, and cough or sneeze with the mouth open'."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "'Position B' and 'class II' each appear twice, so the keyed pair can be found by convergence.", "suggestion": "Change option B to 'Position A, class III' so that A and B positions appear equally often."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "CBCT is the only three-dimensional choice and its option says 'in three planes', so it is easy to pick.", "suggestion": "Shorten C to 'A cone-beam CT of the tooth 17 region'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "D, 'Observation with no further review', is a throwaway that no student would choose.", "suggestion": "Use a plausible choice such as irrigation now with removal only if pericoronitis recurs."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "D is the only moderate, sensible plan. A (microsurgery at 1 week), B ('before any testing') and C ('no further testing or review') are extreme and use absolute wording, so D can be chosen without knowing anything about nerve injury timelines.", "suggestion": "Make the distractors realistic timing errors, for example: 'Reassure him, recheck at 6 months and refer if still numb'; 'Test now and recheck at 6 months before deciding on referral'; 'Test now and schedule microsurgical repair within 48 hours'."},
+    {"check": "style", "severity": "low", "detail": "'Following the reviews by Sarikov 2014 and Tank 2025' is author-year sourcing in a stem.", "suggestion": "Delete it and keep the sources in the explanation."}
+  ]}
+]

@@ -1,0 +1,22 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The item and explanation teach the label limits for ibuprofen at 26 weeks without saying that acetaminophen is the usual first-choice analgesic in pregnancy, so a student could take an NSAID to be a routine choice.", "suggestion": "Add to the explanation: 'Acetaminophen remains the usual first choice in pregnancy; if ibuprofen is used now, these limits apply.' Add a supporting fact record."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation says to avoid ibuprofen at 31 weeks but not what to offer instead, or that the new pain needs a dental assessment.", "suggestion": "Add: 'Offer acetaminophen if appropriate and see her to treat the tooth.'"},
+    {"check": "giveaway", "severity": "low", "detail": "B alone says 'Avoid it now', which signals the time-dependent answer.", "suggestion": "Use the same opening, 'Avoid it,' in A and B."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": []},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The item before already asks for the ADA plan and keys ibuprofen with acetaminophen instead of the opioid; this key, 'Ibuprofen plus acetaminophen, with no opioid', repeats it, and B is also the only option here that contains an NSAID. A student can answer from R04 without knowing the postoperative recommendation.", "suggestion": "Test what is new after extraction by giving every option ibuprofen: A 'Ibuprofen plus acetaminophen, with a 3-day hydrocodone prescription as backup'; B (key) 'Ibuprofen plus acetaminophen, with no opioid prescription'; C 'Ibuprofen plus acetaminophen, with a delayed opioid prescription to fill if needed'; D 'Ibuprofen plus hydrocodone/acetaminophen for 3 days'. Update the why lines."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation and why A call it a '3-day limit' and a course of '3 days or less', but the cited wording is that the shortest duration 'rarely exceeds 3 days'.", "suggestion": "Say 'a short course, rarely more than 3 days'."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": []},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'Which problem does the clarithromycin ... create' implies there is only one, but it also raises hydrocodone (noted in the explanation), and tamsulosin and clonazepam levels; tamsulosin 0.4 mg labeling advises against strong CYP3A4 inhibitors. Only C is right among the options.", "suggestion": "Ask 'Which of these problems...' and add tamsulosin and clonazepam to the explanation with a supporting record."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'His current opioid dose' sits after R04, which replaces the hydrocodone.", "suggestion": "'...what daily dose, in MME, was he prescribed at urgent care?'"}
+  ]}
+]

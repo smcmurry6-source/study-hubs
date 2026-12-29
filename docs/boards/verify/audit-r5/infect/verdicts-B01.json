@@ -1,0 +1,11 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The history line 'Physician has not yet documented that he is noninfectious' is repeated almost word for word in key A, and no other option uses it, so A can be picked by matching the wording.", "suggestion": "Cut that history line (smear positive, still coughing and 10 days of therapy already establish it), or reword A as 'Postpone it until he is confirmed to be no longer contagious' and change the box line to 'No follow-up sputum results yet'."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "'Warp in the autoclave, and its supplier sells other retractor models' announces the answer: B is the only option that uses the other models.", "suggestion": "Delete 'and its supplier sells other retractor models' and ask what CDC advises the practice to do. CDC's first step is still replacement, and high-level disinfection then competes properly."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "Latex allergy leading to nonlatex gloves is everyday knowledge. No student needs the OSHA standard to choose B over reassignment, liners under latex or more latex gloves.", "suggestion": "Make every option supply nonlatex gloves and test the duty itself. For example: stock them readily at no cost (key); supply them and deduct the price difference from her pay; reimburse her when she buys her own; supply them only for procedures with expected blood contact."}
+  ]}
+]

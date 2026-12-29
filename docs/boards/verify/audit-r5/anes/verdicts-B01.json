@@ -1,0 +1,15 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "'Before any solution was injected' in the box removes both allergy options (B and D) at once.", "suggestion": "Acceptable, since timing is the teaching point."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The stem's planned precautions (lowest dose, slow injection, BP and pulse monitoring) signal that risk is raised, which weakens option C.", "suggestion": "Delete the second stem sentence; the explanation already covers the precautions."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The stem asks 'Which root' (singular), but D names two roots, so D can be discarded on form alone.", "suggestion": "Replace D with a single-structure option, or ask 'Which root or roots' and keep options parallel."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The item only asks for the definition of a false negative (test negative, condition present) on a 2x2 grid, so B follows from general test vocabulary with no knowledge of local anesthesia.", "suggestion": "Test the clinical point instead. For example: 'Aspiration before her block shows no blood. Which conclusion is correct?' with options such as: intravascular placement is still possible (key, e.g., bevel against the vessel wall); the tip is confirmed outside a vessel; no further precaution such as slow injection is needed; the needle has not reached the target depth."}
+  ]}
+]

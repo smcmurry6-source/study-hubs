@@ -67,6 +67,9 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
 - **The game is Crown Harbor** (named 2026-12-28; it replaced Chairside, whose files came out in DP-01), and the hub launches with it. The plan and the build order:
   [docs/boards/game](../../docs/boards/game/README.md). Adding questions needs
   nothing extra for the game ([LEARNING.md](../../docs/boards/game/LEARNING.md)).
+- **The published questions were audited on 2026-12-29** (222 fixed; `docs/boards/reviews/audit-2026-12-29.md` on the
+  branch, with what is left for Sam). The 547 unpublished drafts are next
+  ([task](../tasks/2026-12-29-boards-check-drafts.md)).
 - **Any agent can work on it** (Sam, 2026-12-15, using ChatGPT: "Be sure the repo instructions for the boards hub are clear
   for it to use and contribute"; Codex shipped ortho's part A and Chairside before that). Much of `docs/boards/` was written
   for Claude Code. `docs/boards/ANY_AGENT.md` on the branch says what its Claude-specific steps mean for another agent. The

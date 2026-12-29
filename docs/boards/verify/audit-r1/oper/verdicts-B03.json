@@ -1,0 +1,38 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The trial behind the key studied postorthodontic white spot lesions, but the box never says she had braces; the retainer only hints at it, so developmental opacities are not excluded. The history also has no medical history, medications or allergies.",
+        "suggestion": "History: 'Fixed braces removed 2 years ago; wears a removable retainer; no medical conditions, medications or allergies'."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B and C predict relapse right after the box says both spots improved, and are weak, so the choice is mostly A versus D.",
+        "suggestion": "Optionally replace C with 'Both stay improved, with equal masking on the two teeth'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "key",
+        "severity": "high",
+        "detail": "The stem asks which sequence belongs to the 'adhesive strategy' with the longest track record. In this literature the strategies are etch-and-rinse and self-etch, so both A (two-step etch-and-rinse) and D (three-step etch-and-rinse) belong to that strategy: two defensible answers.",
+        "suggestion": "Stem: 'Which application sequence describes the adhesive system with the longest clinical track record?'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The ADH-5 claim says three-step etch-and-rinse has the longest track record, but none of the quotes printed under it says so; they only support lower retention for two-step systems.",
+        "suggestion": "Add the source sentence about the track record to the fact record."
+      }
+    ]
+  }
+]

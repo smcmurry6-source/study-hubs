@@ -1,0 +1,76 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C ('every visit') and D ('one long visit', 'all the equipment') are absolute, weak options, and B is the only one that reuses the familiar assistant from the box, so the item is closer to difficulty 1.",
+        "suggestion": "Make C and D more moderate, for example 'Keep his assistant and use the suction at full strength once he is seated' and 'Change to quieter equipment and proceed with the exam', or tag it difficulty 1."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "B is the only option that is damage from disease, so cognitive level 3 and difficulty 2 overstate the item.",
+        "suggestion": "Tag cognitive level 2, difficulty 1."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Given AAPD selection criteria, which regimen does the ADA prioritize' mixes two organizations. The stem also calls the cavities 'advanced', which the box never establishes (it does not say they reach dentin).",
+        "suggestion": "Say in the findings that both lesions are cavitated into dentin, and ask 'Which regimen does the ADA guideline prioritize for arresting these lesions?'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue covers case selection and says nothing about the point tested (38% silver diamine fluoride twice a year over weekly varnish).",
+        "suggestion": "'Cavitated and clear of the pulp: 38% SDF twice a year beats weekly varnish.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Six months is easy to confuse with the recall interval because it is the radiographic interval' is muddled.",
+        "suggestion": "'Six months is the tempting answer, but for high risk it is the radiograph interval, not the recall interval.'"
+      }
+    ]
+  }
+]

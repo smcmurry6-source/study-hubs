@@ -1,0 +1,89 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says the heavy contact 'does not tell us whether that cusp hurts'. The box already reports a cusp-by-cusp bite test that reproduces the pain on the mesiopalatal cusp, so the distobuccal cusp was in effect tested and did not reproduce it.",
+        "suggestion": "Reword: 'The heavy contact marks the distobuccal cusp, but loading that cusp did not reproduce her pain.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Option C is rejected only because of amalgam artifacts, which suggests CBCT would show the crack in an unrestored tooth. Incomplete cracks are usually too fine for CBCT to resolve even without metal.",
+        "suggestion": "Add to the explanation and to why C that a fine incomplete crack is usually below CBCT resolution, and that amalgam artifacts make this worse."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The options announce their own merits and flaws. B and C are labeled 'intracoronal', A is a crown deliberately spoiled by '6 months in a temporary restoration', and only the key D carries both 'cuspal-coverage' and 'without delay'. A student can pick D from the wording, and the only full-coverage distractor is a strawman.",
+        "suggestion": "Make the options parallel restoration names with no built-in verdicts or timing, for example: A. MOD bonded composite restoration; B. MOD amalgam over a glass ionomer base; C. Fiber post with an MOD composite restoration; D. Onlay covering all cusps. Keep the point about not delaying in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue 'Percussion pain without swelling = symptomatic apical periodontitis' is too broad: a high restoration, periodontal disease or maxillary sinusitis can also make a tooth tender to percussion.",
+        "suggestion": "'Percussion pain of pulpal origin, without swelling = symptomatic apical periodontitis, whether the pulp is vital or not.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A, C and D each draw a strong conclusion from the response, while the key B is the only one that states a limitation, which a test-wise student may pick on form alone.",
+        "suggestion": "Give one distractor a cautious-sounding but wrong form, for example 'Pulp nerve fibers respond, which cannot exclude that the pulp is necrotic'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option D (cancel the appointment if the pain settles) is implausible and unlikely to draw any answers.",
+        "suggestion": "Replace with a more tempting choice, for example 'Amoxicillin only because the tooth is tender to percussion; treat the pulp at the appointment'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  }
+]

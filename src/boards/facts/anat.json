@@ -1980,7 +1980,7 @@
    "risk": "low",
    "id": "JNT-5",
    "claim": "TMJ stability relies on primary and accessory ligaments: the capsular ligament binds the disc to the condylar process; the temporomandibular (lateral) ligament limits excessive mandibular movement and compressive loading; the accessory sphenomandibular ligament checks excessive condylar translation; and the stylomandibular ligament checks excessive mandibular protrusion. Microscopic human studies further show that lateral and medial collateral (discal) ligaments arise directly from the disc margins to anchor it onto the condylar articular surface.",
-   "conditions": "Microscopic immunofluorescence (collagen IV and elastin) supports intrinsic lateral and medial discal ligaments rather than pure capsular thickenings; malleomandibular and pterygomandibular ligaments are additional accessory ligaments.",
+   "conditions": "Microscopic immunofluorescence (collagen IV and elastin) supports intrinsic lateral and medial discal ligaments rather than pure capsular thickenings; malleomandibular and pterygomandibular ligaments are additional accessory ligaments. Standard TMD texts give the sphenomandibular ligament no significant limiting effect on jaw movement; don't key it as a restraint.",
    "cites": [
     {
      "src": "anat-tmj-somato-2024",
@@ -4587,8 +4587,8 @@
    "status": "verified",
    "risk": "medium",
    "id": "EDP-5",
-   "claim": "Dentinal tubules narrow markedly from the pulp outward, measuring 2.5–3.5 µm in diameter at the pulpal surface versus 0.6–1.5 µm peripherally at the dentinoenamel junction (amelodentinal junction). Within circumpulpal primary dentin, intertubular dentin forms up to 90% of the tissue (~30% mineral, mainly type I collagen), whereas hypermineralized peritubular (intratubular) dentin lining the tubules constitutes 10–20% and reaches ~95% mineral with no collagen. Peripherally, coronal mantle dentin forms first without tubules, and peripheral root dentin displays Tomes' granular layer with interglobular spaces.",
-   "conditions": "Wider tubule diameters near the pulp explain greater dentinal permeability and sensitivity in deep cavity preparations; proportion of peritubular vs. intertubular dentin varies regionally across dentin thickness.",
+   "claim": "Dentinal tubules narrow markedly from the pulp outward, measuring 2.5–3.5 µm in diameter at the pulpal surface versus 0.6–1.5 µm peripherally at the dentinoenamel junction (amelodentinal junction). Within circumpulpal primary dentin, intertubular dentin forms up to 90% of the tissue (~30% mineral, mainly type I collagen), whereas hypermineralized peritubular (intratubular) dentin lining the tubules constitutes 10–20% and reaches ~95% mineral with no collagen. Peripherally, coronal mantle dentin is the first layer formed, and peripheral root dentin displays Tomes' granular layer with interglobular spaces.",
+   "conditions": "Wider tubule diameters near the pulp explain greater dentinal permeability and sensitivity in deep cavity preparations; proportion of peritubular vs. intertubular dentin varies regionally across dentin thickness. The source says mantle dentin forms without tubules; it does have them (odontoblast processes reach the dentinoenamel junction), so never key that.",
    "cites": [
     {
      "src": "anat-enamel-dentin-2022",
@@ -4603,7 +4603,7 @@
     {
      "src": "anat-enamel-dentin-2022",
      "loc": "Section 1.4.2 Dentin",
-     "quote": "Mantle dentin is the first formed coronally, without tubules as the odontoblast process develops later. In the root, a Tomes granular layer with interglobular spaces, with or without the hyaline Hopewell–Smith layer, is deposited, and tubules are rare in any peripheral dentin"
+     "quote": "Mantle dentin is the first formed coronally"
     }
    ],
    "see": [
@@ -4618,7 +4618,10 @@
     "endo"
    ],
    "topic": "dentin-histology",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": [
+    "2026-12-29: removed 'without tubules' for coronal mantle dentin, which conflicts with standard histology."
+   ]
   },
   {
    "status": "verified",

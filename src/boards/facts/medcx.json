@@ -625,7 +625,7 @@
    "id": "DM-7",
    "status": "verified",
    "risk": "high",
-   "claim": "Diabetes and periodontitis are bidirectional: periodontitis is linked to higher A1C in type 2 diabetes, and scaling and root planing lowers A1C at 3 months, with more reduction at 6 months. Ask for the most recent A1C at the health history.",
+   "claim": "Diabetes and periodontitis are bidirectional: periodontitis is linked to higher A1C in type 2 diabetes, and periodontal treatment with scaling and root planing lowers A1C (about 0.4 percentage points at 3 to 4 months in a 2022 Cochrane review, with a reduction still seen at 6 months). Ask for the most recent A1C at the health history.",
    "cites": [
     {
      "src": "ada-diabetes",
@@ -636,6 +636,16 @@
      "src": "ada-diabetes",
      "loc": "Health history questions",
      "quote": "What was your most recent HbA1c (A1C) result?"
+    },
+    {
+     "src": "cochrane-perio-diabetes-2022",
+     "loc": "Abstract, main results",
+     "quote": "Similarly, after 6 months, we found an absolute reduction in HbA1c of 0.30%"
+    },
+    {
+     "src": "cochrane-perio-diabetes-2022",
+     "loc": "Abstract, main results",
+     "quote": "showed an absolute reduction in HbA1c of 0.43% (4.7 mmol/mol) 3 to 4 months after treatment of periodontitis"
     }
    ],
    "units": [
@@ -648,7 +658,11 @@
     "inbde",
     "adex"
    ],
-   "recorded": "2026-10-04"
+   "recorded": "2026-10-04",
+   "conditions": "Do not key whether the A1C drop is larger or smaller at 6 months than at 3 months: the ADA page says even more at 6 months, but the 2022 Cochrane pooled estimate was smaller at 6 months (0.30) than at 3 to 4 months (0.43).",
+   "errata": [
+    "2026-12-29: took 'more reduction at 6 months' out of the claim; the 2022 Cochrane review found a smaller pooled reduction at 6 months than at 3 to 4 months."
+   ]
   },
   {
    "id": "ASA-1",
@@ -7092,6 +7106,64 @@
     "adex"
    ],
    "recorded": "2026-10-13"
+  },
+  {
+   "id": "RES-17",
+   "status": "verified",
+   "risk": "high",
+   "claim": "In aspirin-sensitive asthma, cross-reactions to acetaminophen are dose-related: in a 1995 challenge study about one third (17 of 50) reacted to 1,000 to 1,500 mg, the reactions were generally mild, and the authors recommended avoiding doses of 1,000 mg or more in these patients.",
+   "conditions": "One challenge study of 50 patients (1995). Do not key a specific lower dose as sourced here; a dose below 1,000 mg is what the recommendation implies.",
+   "cites": [
+    {
+     "src": "settipane-apap-1995",
+     "loc": "Abstract, results",
+     "quote": "17 of 50 (34%) of aspirin-sensitive asthmatic patients reacted to acetaminophen in doses of 1000 to 1500 mg"
+    },
+    {
+     "src": "settipane-apap-1995",
+     "loc": "Abstract, conclusion",
+     "quote": "high doses of acetaminophen (1000 mg or greater) should be avoided in aspirin-sensitive asthmatic patients"
+    }
+   ],
+   "see": [
+    "RES-4",
+    "RES-5"
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "asthma-analgesics",
+   "recorded": "2026-12-29"
+  },
+  {
+   "id": "EM-12",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Patient guidance on angina: wait 5 minutes after the first nitroglycerin dose and call 911 right away if the symptoms are not better, are worse, or return. Some people are told by their provider to take 3 doses 5 minutes apart before calling.",
+   "conditions": "MedlinePlus patient instructions; the drug label (EM-2) words the limit as 3 tablets in 15 minutes.",
+   "cites": [
+    {
+     "src": "medlineplus-angina",
+     "loc": "When you have chest pain",
+     "quote": "If your symptoms are not better, are worse, or return after going away, call 911 or the local emergency number right away."
+    },
+    {
+     "src": "medlineplus-angina",
+     "loc": "When you have chest pain",
+     "quote": "Some people will be told to try 3 nitroglycerin doses 5 minutes apart before calling 911 or the local emergency number."
+    }
+   ],
+   "see": [
+    "EM-2",
+    "EM-10"
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "medical-emergencies",
+   "recorded": "2026-12-29"
   }
  ]
 }

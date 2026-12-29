@@ -1,0 +1,90 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The keyed plan and the whole rationale teach 'let it heal' with no sinus precautions. Even a small fresh oroantral communication is managed by protecting the clot: no nose blowing or straws, sneeze with the mouth open, and review. A student could learn that nothing needs to be done or said.",
+        "suggestion": "Reword B to 'No flap; protect the clot, give sinus precautions and review', and name the precautions in the explanation, why B and the memory cue."
+      },
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "The stem begins 'Following Khandelwal 2017'. Candidates cannot be expected to know a single review by its author, and board items do not cite one. A 1.5 mm defect is under both the 2 mm and 3 mm thresholds in the cited records, so the key does not depend on naming the source.",
+        "suggestion": "'What is the best management of the communication at the tooth 3 socket?' Keep the citation in the fact record only."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A, C and D are all 'test first, then decide on biopsy', so B is the odd one out, and the unusual box detail 'Lives near an oral surgeon' is echoed only in B ('referral to a surgeon').",
+        "suggestion": "Replace one adjunct with 'Recheck the lesion in 3 months', and move the access fact into plain history, for example 'willing to have any recommended procedure'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "'Immediate biopsy or referral' as the key step is wording from the ADA 2017 guideline record (BX-1), but the explanation presents it as part of the 2026 living guideline, whose records say biopsy remains the first choice or reference standard.",
+        "suggestion": "Attribute the 'immediate biopsy or referral' statement to the 2017 guideline, or say only that the 2026 living guideline keeps biopsy as the reference standard."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Position B' and 'class II' each appear twice and the key D is the only option combining the two repeated values, so it can be found by convergence.",
+        "suggestion": "Balance the set as a 2 x 2: A/I, A/II, B/I, B/II."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Key B carries its own definition ('remove the crown and leave the roots that touch the canal'), which restates the stem's roots-on-canal problem and solves it. No other option both removes something and spares those roots, so a student need not know what a coronectomy is or when it applies.",
+        "suggestion": "Name procedures without glosses, for example A. Operculectomy; B. Coronectomy; C. Surgical extraction with tooth sectioning; D. Surgical extraction with lingual flap retraction."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "The stem says 'Following the reviews by Sarikov 2014 and Tank 2025'. Candidates cannot know two narrative reviews by author, board items do not cite them, and the keyed step does not depend on any figure from them.",
+        "suggestion": "'What is the best next step?' with the citations kept in the fact records."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why C brings in a 48-hour repair window for root canal injuries, and the explanation says 'For numbness first reported after surgery, as his was'. Neither relates to any option and both may confuse.",
+        "suggestion": "Delete the root canal clause and say 'microsurgery is considered if there is no recovery by about 3 months'."
+      }
+    ]
+  }
+]

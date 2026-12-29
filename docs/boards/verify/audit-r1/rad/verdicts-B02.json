@@ -1,0 +1,5 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "high", "detail": "The explanation and the why for A say preoperative CBCT is justified only if lower-exposure views leave the canal course or surgical boundaries unclear. The cited ACP statement (IMP-4, following AAOMR 2012) recommends cross-sectional imaging, CBCT preferred, for preoperative implant site assessment in general, after the initial panoramic or periapical views. This teaches the opposite of the guidance the stem names.", "suggestion": "Explanation: '...The proposed molar implant raises a different question. After the initial panoramic or periapical views, the ACP (following AAOMR) recommends cross-sectional imaging, preferably CBCT, to assess an implant site before surgery.' A why: 'Appropriate. Cross-sectional imaging is recommended before implant surgery, and an indistinct canal course makes it all the more necessary.' Consider A: 'CBCT to map the canal and ridge width before molar implant surgery'."}
+  ]}
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Options A and B are plural and C and D singular.",
+    "suggestion": "Make all four the same number, and consider 'Periapical cemento-osseous dysplasia' as D if the others are made equally specific."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is the only option without an intervention, in a patient with no complaint.",
+    "suggestion": "Acceptable, since B to D are real errors. Optionally replace D with 'No treatment and no further radiographs' so that two options involve no intervention."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The small opaque spot in the box points toward B without needing the maturation sequence.",
+    "suggestion": "Acceptable as a radiographic clue; remove the spot from the box if the item should test recall of maturation."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The memory cue capitalizes 'BLAST', which does not by itself link to fusion with the root.",
+    "suggestion": "Use 'Cementoblastoma is bonded to the root; cemento-osseous dysplasia is not.'"
+   }
+  ]
+ }
+]

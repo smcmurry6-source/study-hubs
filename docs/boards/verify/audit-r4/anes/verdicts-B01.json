@@ -1,0 +1,107 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and why lines argue from 'the review' and name its author, which reads as source commentary and is wordy for students.",
+        "suggestion": "State the indications directly: cannot cooperate, unwilling, or dental-phobic."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Not yet offered behavioral methods' is the only option without a stated barrier, so general 'try conservative care first' reasoning finds it.",
+        "suggestion": "Accept as an easy item (difficulty 1) or give A a distracting feature such as needing a long procedure."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The cue and explanation treat the two vasoconstrictors alike and never say that many dental references advise avoiding levonordefrin with a tricyclic and, if one is needed, using limited epinephrine.",
+        "suggestion": "Add one sentence with that practical choice, supported by a fact record."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem is long and the question ('Which pattern of risk for an exaggerated blood pressure response...') is hard to parse.",
+        "suggestion": "'Because of her medications, which vasoconstrictors can raise her blood pressure more than usual?'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "The options are 'aspects', but the question is about pulpal anesthesia. A maxillary first molar's pulp is described by its mesiobuccal, distobuccal and palatal roots; 'distopalatal' and 'mesiopalatal' are cusps, not pulp territories, so C and D are not meaningful answers.",
+        "suggestion": "Ask which root's pulp may escape (mesiobuccal, distobuccal, palatal, plus a fourth such as a root of tooth 15), or ask which added injection covers what a PSA block can miss (key: MSA block or infiltration over the second premolar)."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is a definition of 'false negative' that does not use the case; level 2 and difficulty 2 are overstated.",
+        "suggestion": "Tag level 1, difficulty 1."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A says 'the same sites, by the same technique' without saying the same as what.",
+        "suggestion": "'It is injected at the same sites and by the same technique as the anesthetic'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks which nerve 'may be' carrying accessory fibers, and why B and why D say the lingual and auriculotemporal nerves have also been proposed as accessory routes. As worded, B and D also answer the question.",
+        "suggestion": "Ask 'Which nerve is MOST likely carrying accessory sensory fibers to that root?'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The cited facts do not support the statements that lingual or auriculotemporal fibers have been proposed as accessory routes.",
+        "suggestion": "Add a fact record or drop those clauses."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  }
+]

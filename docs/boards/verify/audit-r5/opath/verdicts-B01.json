@@ -1,0 +1,10 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "B (chronic hepatitis C) is struck out by the box's negative test, so it is a throwaway.", "suggestion": "Replace B with another cause of parotid enlargement and dryness that must be reasoned out, such as sialadenosis or sarcoidosis."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "Option B and the explanation's scoring sentence omit the focus score threshold. A biopsy with focal lymphocytic sialadenitis scores 3 only if the focus score is 1 or more per 4 mm2. The why line for B does state it.", "suggestion": "Write B as 'A labial gland biopsy with focal lymphocytic sialadenitis, focus score 2' and add the threshold to the explanation."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": []},
+  {"id": "R04", "verdict": "pass", "issues": []}
+]

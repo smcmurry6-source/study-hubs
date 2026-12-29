@@ -1441,13 +1441,13 @@
    "id": "LA-42",
    "status": "verified",
    "risk": "high",
-   "claim": "OraVerse (phentolamine mesylate, a non-specific alpha-adrenergic blocker) is labeled to reverse lip and tongue soft-tissue anesthesia and associated functional deficits after an intraoral submucosal injection of local anesthetic containing a vasoconstrictor.",
+   "claim": "OraVerse (phentolamine mesylate, a non-specific alpha-adrenergic blocker) is labeled, for adults and children 3 years and older, to reverse lip and tongue soft-tissue anesthesia and associated functional deficits after an intraoral submucosal injection of local anesthetic containing a vasoconstrictor.",
    "conditions": "The label indication is soft-tissue anesthesia; it does not claim reversal of pulpal or tooth anesthesia.",
    "cites": [
     {
      "src": "dm-oraverse",
      "loc": "1 Indications and Usage",
-     "quote": "OraVerse is indicated for reversal of the soft-tissue anesthesia, i.e., anesthesia of the lip and tongue, and the associated functional deficits resulting from an intraoral submucosal injection of a local anesthetic containing a vasoconstrictor"
+     "quote": "is indicated for adult and pediatric patients ages 3 years and older for the reversal of soft-tissue anesthesia"
     },
     {
      "src": "dm-oraverse",
@@ -1464,7 +1464,8 @@
     "anes"
    ],
    "topic": "reversal-of-soft-tissue-anesthesia",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-29: moved to the current (Septodont, 2018) label, which adds ages 3 years and older to the indication."
   },
   {
    "id": "LA-43",
@@ -1494,7 +1495,7 @@
    "id": "LA-44",
    "status": "verified",
    "risk": "high",
-   "claim": "OraVerse is not recommended below age 6 or below 15 kg (33 lb); for children weighing 15–30 kg, the labeled maximum is one-half cartridge (0.2 mg), and more than one cartridge has not been studied below age 12.",
+   "claim": "OraVerse safety and efficacy are not established under age 3, and use under age 3 or under 15 kg (33 lb) is not recommended; for children weighing 15 to under 30 kg the labeled maximum is one-half cartridge (0.2 mg), and more than one cartridge has not been studied below age 4.",
    "conditions": "This is label-specific pediatric evidence; it does not set a dose for other populations.",
    "stem_names": [
     "OraVerse"
@@ -1502,25 +1503,26 @@
    "cites": [
     {
      "src": "dm-oraverse",
-     "loc": "1 Indications and Usage",
-     "quote": "OraVerse is not recommended for use in children less than 6 years of age or weighing less than 15 kg (33 lbs)"
+     "loc": "8.4 Pediatric Use",
+     "quote": "The safety and efficacy of OraVerse has not been established in patients younger than 3 years."
     },
     {
      "src": "dm-oraverse",
      "loc": "2.2 Dosing in Special Populations",
-     "quote": "In pediatric patients weighing 15-30 kg, the maximum dose of OraVerse recommended is 1/2 cartridge (0.2 mg)"
+     "quote": "Use in pediatric patients under 3years of age or weighing less than15 kg (33 lbs) is not recommended."
     },
     {
      "src": "dm-oraverse",
      "loc": "2.2 Dosing in Special Populations",
-     "quote": "A dose of more than 1 cartridge [0.4 mg] of OraVerse has not been studied in children less than 12 years of age"
+     "quote": "A dose of more than 1 cartridge [0.4 mg] of OraVerse has not been studied in children less than 4 years of age."
     }
    ],
    "units": [
     "anes"
    ],
    "topic": "reversal-of-soft-tissue-anesthesia",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-29: the earlier claim (not under 6 years; more than 1 cartridge not studied under 12) came from the superseded 2008 Novalar label."
   },
   {
    "id": "LA-45",
@@ -1532,14 +1534,15 @@
     {
      "src": "dm-oraverse",
      "loc": "14 Clinical Studies",
-     "quote": "The efficacy of OraVerse on reversal of local anesthesia of the teeth, mandible and maxilla has not been assessed"
+     "quote": "OraVerse-induced reversal of local anesthetic effects on the teeth, mandible and maxilla has not been assessed."
     }
    ],
    "units": [
     "anes"
    ],
    "topic": "reversal-of-soft-tissue-anesthesia",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": "2026-12-29: quote moved to the current label."
   },
   {
    "id": "LA-46",

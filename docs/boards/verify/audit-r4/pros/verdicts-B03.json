@@ -1,0 +1,25 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "The stem opens 'Given a 2021 review's findings'. The student cannot know which review, and no board item is worded this way; the question stands on clinical grounds.",
+        "suggestion": "'Which fixed prosthesis is most appropriate to replace tooth 7?'"
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation and why C teach an 'estimated 15-year survival 100%' for cantilever resin-bonded prostheses. A 100% 15-year survival is an extrapolation from annual failure rates in one review and will be remembered as fact; the exact ranges quoted for A, B and D are equally source-bound.",
+        "suggestion": "Say the one-retainer cantilever design has shown survival at least as high as, or higher than, the other fixed designs, and drop the 100% figure (and preferably the other ranges)."
+      }
+    ]
+  }
+]

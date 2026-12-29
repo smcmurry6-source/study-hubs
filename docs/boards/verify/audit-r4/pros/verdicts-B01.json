@@ -1,0 +1,101 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Options C (speech tests) and D (tooth arrangement) plainly have nothing to do with tissue adaptation, so B is the only option that touches the tissue side; the item is very easy recall (nearer cognitive level 1 than 2).",
+        "suggestion": "Consider fit-adjacent distractors such as articulating paper on the occlusal surfaces or a fremitus check."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C (bone gain under a denture) is implausible and unlikely to draw anyone.",
+        "suggestion": "Replace with a more tempting option such as even bone loss along the whole ridge, or bone loss along the midpalatal area."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'His denture' and 'the teeth ... are sound' could be read as either prosthesis or natural teeth; he also wears a mandibular partial denture with an acrylic base.",
+        "suggestion": "Write 'his maxillary denture is loose' and 'its teeth, occlusion and acrylic base are sound'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "The stem asks which routine 'matches the ACP's recommendation, as the ADA summarizes it'. That is source attribution leaked from the fact record; it tests nothing clinical and no exam item is worded this way.",
+        "suggestion": "Reword: 'Which daily cleaning routine should you recommend for his new denture?' Keep the ACP/ADA attribution in the explanation."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Each distractor contains an obvious error that a lay person would spot (household bleach, hot water, powdered household cleaner, storing dry), and B is the only option that names a denture cleanser, so it can be answered without knowing the recommendation.",
+        "suggestion": "Use plausible near-misses, e.g. 'Brush it with toothpaste and a soft brush, then store it in water'; 'Soak it overnight in denture cleanser, without brushing'; 'Brush it with a nonabrasive denture cleanser while it is still in the mouth'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'A nonabrasive denture cleanser that works' in the explanation is awkward.",
+        "suggestion": "Say 'an effective, nonabrasive denture cleanser' (standard term)."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box describes 'broad, firm buccal shelves', which nudges toward A.",
+        "suggestion": "Report the buccal shelf and ridge crest neutrally, e.g. 'buccal shelves and retromolar pads well defined'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'The final maxillary impression is being border molded' is loose wording: the custom tray is border molded before the final impression is made.",
+        "suggestion": "'The custom tray for his final maxillary impression is being border molded.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  }
+]

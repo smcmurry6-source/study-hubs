@@ -1,0 +1,14 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "This is basic recall of the inferior alveolar and mental nerve path.", "suggestion": "Set difficulty 1."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": []},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem says conventional views leave the site unclear and 'Lower-exposure views cannot resolve them', which rules out A (panoramic) and B (periapicals) outright. The item narrows to CBCT versus medical CT.", "suggestion": "Keep the uncertainty in the stem, drop 'Lower-exposure views cannot resolve them', and make all four options cross-sectional studies: 'CBCT limited to the implant site' (key), 'CBCT of the whole skull with a large field of view', 'Medical CT of the mandible', 'MRI of the mandible'. Revise the why lines to match."}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem states that the periapical view is inconclusive and lower-exposure options cannot resolve the question, so A and B (periapical as the urgent next step) are excluded by the stem itself. C is plainly excessive for an uneventful visit, leaving D without any knowledge of the guidance.", "suggestion": "Delete 'A periapical view is inconclusive, and lower-exposure options cannot resolve implant proximity to the canal' and ask which imaging fits the uneventful visit and the urgent assessment of new lip numbness, respectively."}
+  ]}
+]

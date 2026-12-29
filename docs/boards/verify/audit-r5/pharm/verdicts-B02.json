@@ -1,0 +1,74 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key (D) is clearly the longest, most detailed option.",
+    "suggestion": "Trim D or lengthen the others, e.g. give C the same level of detail."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C opens 'No antibiotic is right for a localized abscess treated at once', which can be read as 'there is no suitable antibiotic'.",
+    "suggestion": "Say 'Skipping antibiotics is right only for a localized abscess treated at once'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem does not say the prophylaxis in question is for the knee; he also takes denosumab, though the surgeon options make the intent clear.",
+    "suggestion": "Say 'antibiotic prophylaxis to protect his knee replacement'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Nonopioids and inform the prescriber' is the safe-sounding choice for a patient with opioid use disorder, and 'yourself' flags C as wrong.",
+    "suggestion": "Drop 'yourself' from C, and consider a distractor such as 'Continue it and rely on its analgesic effect alone'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation does not say what nortriptyline is.",
+    "suggestion": "Add that nortriptyline is a tricyclic antidepressant used as a second-line option."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The earlier stems in the case set ('before his extraction', 'after the extraction') show the tooth is extracted, which weakens A and D.",
+    "suggestion": "Put this item first in the case set."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "C says 'his risk' without naming osteonecrosis of the jaw.",
+    "suggestion": "Say 'his risk of osteonecrosis at osteoporosis doses'."
+   }
+  ]
+ }
+]

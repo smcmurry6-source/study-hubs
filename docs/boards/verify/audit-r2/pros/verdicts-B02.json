@@ -1,0 +1,25 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A, B and C all open with 'Add partial dentures now' and D alone says none are needed, so D is picked by odd-one-out without knowing the shortened dental arch evidence.",
+        "suggestion": "Balance the options, for example two that treat and two that monitor, with parallel wording: A. Add free-end partial dentures to improve chewing; B. Replace the molars with implant crowns to protect the premolars; C. Monitor now, but add partial dentures within a year to protect the jaw joints; D. Monitor the arch and replace molars only if a problem develops."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box says all premolars are sound but only three opposing premolar pairs are in contact, which reads as contradictory (there are normally four pairs).",
+        "suggestion": "Say all four premolar pairs are in contact, or explain why one pair is not."
+      }
+    ]
+  }
+]

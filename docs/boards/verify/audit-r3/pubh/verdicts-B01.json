@@ -1,0 +1,48 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation gives a number needed to treat of 20 without saying that the difference it comes from is not statistically significant (risk ratio interval 0.49 to 1.15).",
+        "suggestion": "Add: 'Because the interval includes no effect, this estimate is very uncertain.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A, C and D all claim statistical significance, so B stands out as the only 'not significant' option. The explanation also never says that 'not significant' does not mean 'no effect'.",
+        "suggestion": "Replace A with 'It includes 1, so the trial shows the two rinses work equally well', and say in its why line that a non-significant result does not prove equivalence."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A, B and D each include 'the maker's claims' and C is the only option that does not. A student can pick C by dropping every option with marketing in it, without knowing the ADA definition or its three parts.",
+        "suggestion": "Remove the maker's claims and give each distractor a different plausible substitute for the missing part, for example A 'Weigh the trial, her wishes and what her insurance covers', B 'Weigh the dentist's expertise, her wishes and colleagues' advice', D 'Weigh the trial, the dentist's expertise and the monthly cost'. Rewrite the why lines and the 'most tempting wrong answer' sentence to match."
+      }
+    ]
+  }
+]

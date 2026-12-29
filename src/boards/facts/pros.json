@@ -1952,7 +1952,7 @@
    "status": "verified",
    "risk": "low",
    "claim": "Occlusal adjustment (occlusal reshaping, selective grinding) is any change to the occlusion that alters the form of the occlusal surfaces of teeth or restorations. Schuyler's BULL rule (Buccal of the Upper, Lingual of the Lower) applies to a normally related dentition. The supporting cusps that contact in MIP (the mandibular buccal and maxillary lingual cusps) are spared. Adjustment is made on the non-supporting cusps that don't contact in MIP: the maxillary buccal and mandibular lingual cusps.",
-   "conditions": "GPT-10. BULL applies to adjusting eccentric interferences on a normal (not crossbite) dentition. The evidence that occlusal adjustment treats or prevents TMD is weak: the Cochrane review was withdrawn in 2016 as out of date, so don't key it from that review; TMD records belong to another group.",
+   "conditions": "GPT-10. BULL applies to adjusting eccentric interferences on a normal (not crossbite) dentition. Key it for working-side interferences only: nonworking and protrusive interferences involve other surfaces. The evidence that occlusal adjustment treats or prevents TMD is weak: the Cochrane review was withdrawn in 2016 as out of date, so don't key it from that review; TMD records belong to another group.",
    "cites": [
     {
      "src": "gpt10-2023",
@@ -1973,7 +1973,10 @@
     "ortho"
    ],
    "topic": "occlusal-adjustment",
-   "recorded": "2026-12-13"
+   "recorded": "2026-12-13",
+   "errata": [
+    "2026-12-29: Audit: condition narrowed so BULL is keyed for working-side interferences only."
+   ]
   },
   {
    "id": "OCC-21",

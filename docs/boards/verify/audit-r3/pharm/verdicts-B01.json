@@ -1,0 +1,53 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "All four options open with 'Ibuprofen plus acetaminophen, with', so the shared words belong in the stem. The point also overlaps R01 closely (no opioid).",
+        "suggestion": "Ask 'Besides ibuprofen plus acetaminophen, what does the guideline advise about opioids?' and shorten the options."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Reserved for rare surgical extractions or toothaches' can be read as saying surgical extractions are rare, and 'the 3-day limit' hardens what the guideline words as 'rarely exceeds 3 days'.",
+        "suggestion": "'An opioid is for the uncommon case, after a surgical extraction or for toothache, in which first-line therapy fails, and the course rarely exceeds 3 days.' Change why C to match."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation names the hydrocodone interaction but not tamsulosin, whose US label says the 0.4 mg dose should not be combined with strong CYP3A4 inhibitors (hypotension). Clonazepam, a CYP3A substrate, is also affected. Both drugs are in the box.",
+        "suggestion": "Add one sentence: 'It can also raise tamsulosin (hypotension) and clonazepam levels.' Cite the tamsulosin label."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C says he takes clarithromycin 'by day', but the box has it twice daily.",
+        "suggestion": "'No interaction, if he spaces the simvastatin several hours from the clarithromycin'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  }
+]

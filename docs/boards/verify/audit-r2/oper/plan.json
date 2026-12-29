@@ -1,0 +1,38 @@
+{
+  "kind": "unit",
+  "unit": "oper",
+  "itemsFile": "src/boards/units/oper/items.js",
+  "highRisk": [
+    "b-oper-0106",
+    "b-oper-0107",
+    "b-oper-0108",
+    "b-oper-0109",
+    "b-oper-0119",
+    "b-oper-0135"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 9,
+      "targets": null
+    },
+    {
+      "name": "B02",
+      "pass": 1,
+      "batch": "batch-B02.md",
+      "key": "key-B02.json",
+      "prompt": "prompt-B02.md",
+      "verdicts": "verdicts-B02.json",
+      "items": 7,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 10,
+  "prepared": "2026-12-29"
+}

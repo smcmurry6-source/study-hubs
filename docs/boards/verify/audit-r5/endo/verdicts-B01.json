@@ -1,0 +1,21 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A and D both conclude that the source is dental, and C is the only hedged option, so a test-wise student can lean to C.", "suggestion": "Replace A with a different interpretation, such as 'It shows the pain is muscular in origin'."},
+    {"check": "style", "severity": "low", "detail": "'At the restoration visit, brushing was painless' is unclear about when she brushed.", "suggestion": "'After last month's restorative visit, brushing was painless for as long as her upper right teeth and lip stayed numb.'"}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The options form a treat/defer by investigate/do not grid, and 'defer and investigate' for a tooth with normal findings is easy to pick on caution alone.", "suggestion": "Make one distractor a more specific tempting plan, such as a diagnostic block of tooth 4 followed by root canal treatment if the pain stops."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The CBCT why line and explanation blame only amalgam artifacts, which suggests CBCT would show an incomplete crack in an unrestored tooth. It usually cannot, because of its limited resolution.", "suggestion": "Add that CBCT often cannot resolve incomplete crack lines even without metal."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "A split tooth usually runs mesiodistally, so an isolated palatal pocket is a less typical picture than a mesial or distal one (it also fits a subgingival palatal cusp fracture). A is still clearly the best option.", "suggestion": "Change A to 'A new isolated 8-mm distal probing depth'."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A, B and D all contain 'MOD' and are intracoronal, so the keyed C stands out as the only option without it.", "suggestion": "Write C as 'Bonded MOD ceramic onlay', or drop 'MOD' from all options."}
+  ]}
+]

@@ -1,0 +1,66 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "high",
+    "detail": "D is the only treatment among diagnostic steps, and it proposes a root canal on a tooth the stem says tests normally. Anyone can pick it without knowing anything about referred pain.",
+    "suggestion": "Make the exception a plausible diagnostic error, for example D 'Ruling out a lower tooth because referred pain does not cross between arches'. Keep A to C and update the why lines, explanation and memory cue to match."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The cited quote ('pain felt in one tooth may be referred') does not support referral from the opposing arch in the A why line.",
+    "suggestion": "Add a source quote covering referral between arches."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D (normal pulp) is a throwaway for a darkened, nonresponsive tooth with swelling.",
+    "suggestion": "Consider 'Reversible pulpitis' as a somewhat stronger option."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is excluded by the stem ('she wants to keep it'), and A and B openly defer treatment although the stem asks about this visit, so D stands out.",
+    "suggestion": "Make A or B an action at this visit, for example 'Canal debridement and a course of amoxicillin, without draining the swelling'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The first sentence of the D why line is about pus at the apex, not the marginal gingiva that D names.",
+    "suggestion": "Say only that the marginal gingiva is outside the swelling and keeps its blood supply."
+   }
+  ]
+ }
+]

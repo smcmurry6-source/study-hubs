@@ -1,0 +1,91 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Option D (patient skips immunosuppressant doses) is unsafe on its face, and B is the overlap of the repeated elements ('Higher' in B and D, 'transplant team should' in A and B), so a test-wise student can lean to B.",
+    "suggestion": "Replace D with a plausible clinician action, e.g. 'Higher cyclosporine levels, so the dentist should lower his dose'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Clearing ibuprofen with the transplant team is safe but soft: NSAIDs are generally avoided after kidney transplant, and the explanation never says what is usually used instead.",
+    "suggestion": "Add one sentence: NSAIDs are usually avoided with a transplanted kidney on a calcineurin inhibitor, and acetaminophen is the usual first choice."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The guideline's 10 mg is the total for the day; option B could be read as 10 mg on top of the usual 5 mg.",
+    "suggestion": "Word B as 'Prednisone raised to 10 mg for the day, taken 1 hour before the extraction'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'The other three are not CNS depressants' is true, but cyclosporine is itself a CYP3A inhibitor that can raise some opioid levels; also fluconazole can raise alprazolam levels, which is the more striking added risk here and is not mentioned.",
+    "suggestion": "Note in the explanation that fluconazole can also raise alprazolam levels, adding to the sedation risk."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation calls cephalexin 'the' AHA oral alternative; it is one of several (azithromycin, clarithromycin, doxycycline are also listed).",
+    "suggestion": "Say 'an AHA oral alternative'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key is the only option that lowers the epinephrine dose and adds monitoring, so it reads as the safe-sounding choice.",
+    "suggestion": "Make one distractor cautious but wrong, e.g. 'Plain local anesthetic only, since any epinephrine is contraindicated'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Option C (drain without local anesthetic) is implausible and is eliminated without any pregnancy knowledge.",
+    "suggestion": "Use a more tempting distractor, e.g. 'Temporize the tooth now and complete treatment in the postpartum period'."
+   }
+  ]
+ }
+]
