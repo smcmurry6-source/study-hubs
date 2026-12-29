@@ -28,13 +28,16 @@
   *December 29, 2026.* The normal build passed. Including all drafts measured 1,558,221 bytes against
   1,500,000. [PR #776](https://github.com/smcmurry6-source/study-hubs/pull/776) was checking the drafts.
   **Start with QB-01**, even if that PR is still open.
-- [ ] **QB-01 · Make the count repeatable.** Add a read-only Node report under `tools/boards/` and tests.
+- [x] **QB-01 · Make the count repeatable.** Add a read-only Node report under `tools/boards/` and tests.
   Read `src/boards/config.js`, unit sources and the checked build. Follow [the counting rules](COVERAGE.md).
   Show checked, pending and retired separately, cases, concepts by unit and globally, images, levels,
   all 56 CCs, primary and secondary coverage separately, FK totals and the 3 × 10 primary matrix.
   *Done when* the command, commit and output are in `reports/QB-01.md`. Test a shared case, an item image,
   a case image, a patient box alone, a duplicate ID, a missing case member and an unchecked item.
   Explain drift from the snapshot. Fail on double counting or mismatched checked IDs.
+  *December 29, 2026.* [QB-01 report and tests](reports/QB-01.md) match the snapshot across 19 units.
+  1,203 checked, 547 pending and 60 retired IDs. Next is QB-02. Check #776 first, then reproduce the
+  58,221-byte all-drafts overage and model growth to 2,500.
 - [ ] **QB-02 · Make room.** Check what #776 already solved. Reproduce the [size measurements](REVIEW.md#size-check).
   Model growth through 2,500 with notes and facts. Compare measured savings from removing redundant output
   and loading material on demand. Include first load, total offline bytes, cache updates, old saves, slow phones and game use.
