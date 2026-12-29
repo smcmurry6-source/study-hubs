@@ -1841,7 +1841,7 @@ const items = [
      ]
    },
    stem: 'Per the 2012 ADA/FDA guide, which statement about periodontal radiographs for him is correct?',
-   choices: ["Periodontal images are for disease beyond nonspecific gingivitis","Bleeding at over 20% of sites supports a full-mouth series of images","Gingivitis supports bitewing images at every periodontal recall visit","Gingival bleeding supports periapical images of the affected teeth"],
+   choices: ["Periodontal images are meant for disease beyond nonspecific gingivitis","Bleeding at over 20% of sites supports a full-mouth series of images","Gingivitis supports bitewing images at every periodontal recall visit","Gingival bleeding supports periapical images of the affected teeth"],
    answer: 0,
    fixed: false,
    ex: 'Under the 2012 ADA/FDA guide, periodontal radiographs are a clinical judgment aimed at areas where disease other than nonspecific gingivitis can be seen clinically. He has gingival inflammation without attachment loss, and caries indications are judged separately. The most tempting wrong answer is a bleeding percentage that triggers a full-mouth series, which the guide does not set.',

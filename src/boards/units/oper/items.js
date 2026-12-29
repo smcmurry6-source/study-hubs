@@ -2603,7 +2603,7 @@ const items = [
      ]
    },
    stem: 'Following FDA recommendations for higher-risk groups, what is the most appropriate management for these existing restorations?',
-   choices: ["Keep them in place and monitor at routine visits","Replace all three with composite in the second trimester","Keep them until after delivery, then replace all three","Replace all three now with glass ionomer under rubber dam"],
+   choices: ["Keep them in place and monitor them at her routine dental visits","Replace all three with composite in the second trimester","Keep them until after delivery, then replace all three","Replace all three now with glass ionomer under rubber dam"],
    answer: 0,
    fixed: false,
    ex: "Pregnancy places her in a group for which FDA strongly encourages non-amalgam materials for new fillings. For fillings already in place, FDA advises leaving intact, decay-free amalgams unless removal is medically necessary, because removal loses healthy tooth structure and briefly raises vapor exposure. The most tempting wrong answer waits for delivery and then replaces them, which still removes sound restorations without a reason.",

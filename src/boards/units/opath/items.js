@@ -2572,7 +2572,7 @@ const items = [
      ]
    },
    stem: 'Which counseling statement about discontinuing continuous antiviral therapy is most accurate?',
-   choices: ["Flares often return once the daily drug is stopped","A flare-free year makes later flares unlikely off the drug","Antiviral cream at each lip tingle works as well as tablets","Short courses begun when the rash appears work as well"],
+   choices: ["Flares often return again once she stops taking the daily drug","A flare-free year makes later flares unlikely off the drug","Antiviral cream at each lip tingle works as well as tablets","Short courses begun when the rash appears work as well"],
    answer: 0,
    fixed: false,
    ex: 'Continuous oral antiviral prophylaxis is first-line for recurrent erythema multiforme, especially when herpes simplex triggers it. It reduces recurrences while taken, but they are frequent once it is stopped, so she should stop knowing flares may resume. A flare-free year is the most tempting reason to expect lasting freedom, yet it does not show the tendency has gone.',
@@ -2942,7 +2942,7 @@ const items = [
    id: 'b-opath-0218',
    pbox: {"patient":"Male, 62 years old","cc":"\"My roof of mouth looks pale and bumpy.\" (unknown duration)","hx":["Smokes a pipe daily for 25 years","Hypertension; amlodipine 5 mg daily","No pain, bleeding, or drug allergies"],"findings":["BP 132/80 mm Hg; pulse 70/min","Hard palate: diffuse gray-white thickened mucosa with multiple papules","Each papule shows a small punctate red center","Remainder of oral mucosa intact; no ulcers or neck nodes"]},
    stem: 'Which statement best describes the malignant risk and management of this palatal finding?',
-   choices: ["Low risk; stop the pipe and examine the whole mouth","Low risk; reassure and review at the next routine recall","High risk; stop the pipe and biopsy the palate today","Moderate risk; stop the pipe and send a cytology brushing"],
+   choices: ["Low risk; stop the pipe and examine the whole of the mouth","Low risk; reassure and review at the next routine recall","High risk; stop the pipe and biopsy the palate today","Moderate risk; stop the pipe and send a cytology brushing"],
    answer: 0,
    ex: "Gray-white thickened palatal mucosa with red-centered papules in a pipe smoker is nicotine stomatitis, a response to heat and chemicals involving the minor salivary ducts. It reverses when smoking stops and is generally not linked to dysplasia or cancer, although reverse smoking does raise that risk. Because it marks heavy tobacco use, all other oral mucosa is examined carefully. A same-day biopsy is the most tempting overreaction.",
    why: ["Correct. Smoker's palate is reversible and generally not linked to cancer, but tobacco use calls for a full oral exam.","The palate change is low risk, but reassurance alone ignores the tobacco exposure and the rest of the mouth.","Pipe-related nicotine stomatitis is generally not associated with cancer, so urgent biopsy is not the first step.","This is not a moderate-risk lesion needing cytology; it is expected to reverse once the irritant is removed."],
@@ -3629,7 +3629,7 @@ const items = [
      ]
    },
    stem: 'Which best describes the nature of the lesion blocking tooth 8?',
-   choices: ["A hamartoma arising as a developmental anomaly","A reactive overgrowth caused by chronic inflammation","An epithelial neoplasm that infiltrates nearby bone","A mesenchymal neoplasm that grows fused to a root"],
+   choices: ["A hamartoma that arises as an error of normal development","A reactive overgrowth caused by chronic inflammation","An epithelial neoplasm that infiltrates nearby bone","A mesenchymal neoplasm that grows fused to a root"],
    answer: 0,
    fixed: false,
    ex: 'A cluster of tiny toothlike bodies blocking an incisor is typical of a compound odontoma. Odontomas are grouped with odontogenic tumors but are hamartomas, developmental anomalies made of enamel, dentin, cementum, and pulp. An infiltrating epithelial neoplasm is the tempting answer for those who hear the word tumor, but that describes ameloblastoma.',

@@ -1383,7 +1383,7 @@ const items = [
      ]
    },
    stem: 'Which immediate management plan is most appropriate?',
-   choices: ["Emergency hospital transfer for airway care, drainage, and IV antibiotics","Hospital referral for IV antibiotics, delaying drainage until swelling localizes","Office extraction of tooth 18 today, then oral amoxicillin/clavulanate at home","Office incision and drainage today, then oral clindamycin and review tomorrow"],
+   choices: ["Emergency hospital transfer for airway protection, surgical drainage, and IV antibiotics","Hospital referral for IV antibiotics, delaying drainage until swelling localizes","Office extraction of tooth 18 today, then oral amoxicillin/clavulanate at home","Office incision and drainage today, then oral clindamycin and review tomorrow"],
    answer: 0,
    fixed: false,
    ex: 'Trismus, dysphagia, and dyspnea together signal possible spread into deep fascial spaces, and airway risk sends the patient to the emergency department. Hospital care includes culture and sensitivity and IV antibiotics, while a severe spreading infection also needs prompt incision, drainage, and source removal. The tempting wrong answer is office drainage with oral antibiotics, which treats the tooth but keeps a high-risk patient at home.',
@@ -1659,7 +1659,7 @@ const items = [
      ]
    },
    stem: 'Which explanation best accounts for the pain despite the negative cold test?',
-   choices: ["C fibers tolerate pulpal hypoxia longer than A-delta fibers","Composite and dentin insulate intact A-delta fibers from cold","A-beta fibers take over pain signals once the pulp is injured","Periapical nerves, not pulpal fibers, produce the deeper pain"],
+   choices: ["Pulpal C fibers tolerate hypoxia longer than A-delta fibers do","Composite and dentin insulate intact A-delta fibers from cold","A-beta fibers take over pain signals once the pulp is injured","Periapical nerves, not pulpal fibers, produce the deeper pain"],
    answer: 0,
    fixed: false,
    ex: 'Cold testing depends on superficial, myelinated A-delta fibers and does not measure blood flow. These fibers have a high oxygen demand and fail early in a hypoxic pulp, while deeper unmyelinated C fibers survive and cause dull, aching pain during access. The tempting wrong answer is insulation by the composite, but intact A-delta fibers would give brief, sharp pain rather than this ache.',

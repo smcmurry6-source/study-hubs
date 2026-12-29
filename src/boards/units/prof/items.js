@@ -1502,7 +1502,7 @@ const items = [
      ]
    },
    stem: "The mother asks why the dentist sought her older son's agreement last month but only hers today. Under AAPD guidance, why?",
-   choices: ["A child this young is not yet able to take part in a consent discussion","Assent becomes a legal requirement at an age her daughter has not reached","At 14, her son's agreement counted as legal consent, unlike a young child's","Assent is sought for sedation or surgery, which today's visit does not involve"],
+   choices: ["A child this young is not yet able to take a meaningful part in a consent discussion","Assent becomes a legal requirement at an age her daughter has not reached","At 14, her son's agreement counted as legal consent, unlike a young child's","Assent is sought for sedation or surgery, which today's visit does not involve"],
    answer: 0,
    fixed: false,
    ex: "AAPD guidance holds that young children are not yet cognitively able to take part in consent discussions, whereas older children and adolescents can participate and give assent. A parent consents for both of her children. The most tempting wrong answer treats the 14-year-old's agreement as legal consent, but assent does not replace parental permission.",
@@ -1542,7 +1542,7 @@ const items = [
      ]
    },
    stem: 'The dentist suspects an adult human bite mark. Under AAPD guidance, each of the following steps is recommended EXCEPT one. Which is the EXCEPTION?',
-   choices: ["Photographing the mark with an ID tag and an ABFO No. 2 scale","Swabbing for DNA, then repeating the photographs over time","Angling the camera 45 degrees to the skin to reduce glare","Asking a forensic odontologist to analyze it, if available"],
+   choices: ["Photographing the mark with an ID tag and an ABFO No. 2 scale","Swabbing for DNA, then repeating the photographs over time","Angling the camera 45 degrees to the skin surface to reduce glare","Asking a forensic odontologist to analyze it, if available"],
    answer: 2,
    fixed: false,
    ex: 'AAPD/AAP guidance has a bite mark photographed with the camera directly over the mark and in its plane, so angling the camera is the step that is not recommended. An identification tag, a scale such as the ABFO No. 2, DNA swabbing, repeat photographs and analysis by a forensic odontologist all belong to the documentation. The most tempting wrong pick is repeating the photographs, yet images taken again over time are recommended.',
@@ -1631,7 +1631,7 @@ const items = [
      ]
    },
    stem: 'The next day, the father demands her chart, citing his role as personal representative under HIPAA. How may the practice respond?',
-   choices: ["Release the chart once the mother co-signs his request as representative","Release the chart with her statement and the note on the report removed","Withhold the chart only if a court order restricts his access to it","Decline to treat him as her representative, in her best interest"],
+   choices: ["Release the chart once the mother co-signs his request as representative","Release the chart with her statement and the note on the report removed","Withhold the chart only if a court order restricts his access to it","Decline to treat him as her personal representative, in her best interest"],
    answer: 3,
    fixed: false,
    ex: "HIPAA ordinarily treats a parent with authority over a minor's health care as the child's personal representative. The practice may refuse that role if it reasonably believes the child has been or may be abused by the parent and recognizing him is not in the child's best interest. The most tempting wrong answer waits for a court order, which this exception does not require.",
@@ -1840,7 +1840,7 @@ const items = [
      ]
    },
    stem: 'Fearing that staff could be infected, the dentist will fill the tooth only in a hospital. Under Title III of the Americans with Disabilities Act, as construed in Bragdon v. Abbott, what must support a direct-threat refusal?',
-   choices: ["A theoretical risk of transmission described in published reports","Objective scientific evidence that the risk posed is significant","The dentist's good-faith judgment, drawn from clinical experience","A policy statement on the risk from a dental professional association"],
+   choices: ["A theoretical risk of transmission described in published reports","Objective, scientific evidence showing that the risk posed is significant","The dentist's good-faith judgment, drawn from clinical experience","A policy statement on the risk from a dental professional association"],
    answer: 1,
    fixed: false,
    ex: "In Bragdon v. Abbott, the Supreme Court held that refusing care as a direct threat must rest on objective, scientific evidence of a significant risk available to the dentist and the profession. A professional association's policy was discounted because it did not come from a public health authority. The most tempting wrong answer is the dentist's experience-based judgment, but belief alone, however sincere, does not meet the test.",
@@ -2010,7 +2010,7 @@ const items = [
    type: 'mcq',
    pbox: {"patient":"Male, 11 years old","cc":"Mother: \"His lower filling broke yesterday.\" (1 day)","hx":["Mild asthma; albuterol inhaler as needed","No known drug allergies"],"findings":["BP 108/68 mm Hg; pulse 80 bpm","Composite placed on tooth 19; typed \"tooth 30\" in electronic record"]},
    stem: 'The visit ended without a complaint or legal notice. Under AAPD recordkeeping guidance, how should the charting error be corrected?',
-   choices: ["Add a separate entry that corrects the tooth number to 19","Strike through \"30\" in the original note and type \"19\" beside it","Tell the family at the next visit and amend the chart if they ask","Set a pop-up alert naming tooth 19 and leave the record as it is"],
+   choices: ["Add a separate, dated and signed entry correcting the tooth number to 19","Strike through \"30\" in the original note and type \"19\" beside it","Tell the family at the next visit and amend the chart if they ask","Set a pop-up alert naming tooth 19 and leave the record as it is"],
    answer: 0,
    fixed: false,
    ex: 'AAPD recordkeeping guidance corrects an electronic record by adding a separate clarifying or correcting entry. The most tempting wrong answer strikes through the number, which is the method for paper records. After a complaint, or once legal action is known to be pending, the record should not be altered at all.',
@@ -2180,7 +2180,7 @@ const items = [
    lec: 'prof',
    type: 'mcq',
    stem: "A 57-year-old dentist develops a progressive neurological condition causing fine hand tremor that might endanger patients or staff during surgery. Under the ADA Code, what is the dentist's ethical obligation regarding continued practice?",
-   choices: ["Limit surgery as far as the dentist's own judgment of the tremor suggests","Continue surgery with an experienced assistant and reassess each year","Suspend surgery until the state dental board grants a formal clearance","Limit practice as a qualified physician advises, and keep monitoring"],
+   choices: ["Limit surgery as far as the dentist's own judgment of the tremor suggests","Continue surgery with an experienced assistant and reassess each year","Suspend surgery until the state dental board grants a formal clearance","Limit practice as a qualified physician advises, and keep being monitored"],
    answer: 3,
    fixed: false,
    ex: 'Under Advisory Opinion 2.D.1, a dentist with a disease or impairment that might endanger patients or staff must take advice from a qualified physician or other authority, limit practice to safe areas, and keep monitoring the condition. The most tempting wrong answer relies on the dentist\'s own judgment, which leaves out the required consultation. The ADA Code binds ADA members and is separate from state licensing law.',
@@ -2661,7 +2661,7 @@ const items = [
      ]
    },
    stem: 'Under AAPD guidance on dental neglect, what should the dentist do first?',
-   choices: ["Explain the extent of decay, the care needed and how to get it","Report suspected dental neglect to child protective services now","Place fluoride varnish and revisit treatment at a 6-month recall","Hand her a pediatric referral and report if the visit is missed"],
+   choices: ["Explain the extent of the decay, the care needed and how to get it","Report suspected dental neglect to child protective services now","Place fluoride varnish and revisit treatment at a 6-month recall","Hand her a pediatric referral and report if the visit is missed"],
    answer: 0,
    fixed: false,
    ex: "AAPD guidance defines dental neglect as willful failure to seek and follow through with needed care despite adequate access. A parent is considered negligent only after being properly told the nature of the condition, the treatment needed and how to get it, and barriers such as transportation are separated from willfulness. The most tempting wrong answer is reporting now, which treats severe disease as proof of neglect.",

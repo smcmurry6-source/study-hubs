@@ -1898,7 +1898,7 @@ const items = [
      ]
    },
    stem: 'Which step before injecting the PVS would have best prevented the unset margin?',
-   choices: ["Rinsing the sulcus and margin thoroughly with water","Drying the sulcus with a gentle, continuous air stream","Waiting several more minutes after removing the cord","Coating the sulcus with a surfactant wetting solution"],
+   choices: ["Rinsing the sulcus and the finish line thoroughly with water","Drying the sulcus with a gentle, continuous air stream","Waiting several more minutes after removing the cord","Coating the sulcus with a surfactant wetting solution"],
    answer: 0,
    fixed: false,
    ex: 'Ferric sulfate can disrupt the setting of polyvinyl siloxane, so it is rinsed off with water before the impression, and because PVS is hydrophobic the area is then dried. Nitrile gloves were worn, so latex gloves do not explain the failure. The most tempting wrong answer is drying with air alone, which leaves the residue behind.',
@@ -1964,7 +1964,7 @@ const items = [
    type: 'mcq',
    pbox: {"patient":"Male, 54 years old","cc":"\"I need my back crown replaced.\" (3 weeks)","hx":["Hypercholesterolemia; atorvastatin 20 mg daily","Practice in Florida; maxillary left molar crown fractured"],"findings":["BP 124/78 mm Hg; tooth prepared for zirconia crown","Final impression ready for the laboratory"]},
    stem: 'Under Florida\'s dental laboratory statute, what must the dentist give the laboratory for the new crown?',
-   choices: ["A written prescription that the dentist has dated and signed","A signed treatment plan and shade photo sent with the impression","A dentist's phone order that the laboratory writes up and files","A prescription form completed and signed by the office manager"],
+   choices: ["A written prescription that the treating dentist has dated and signed","A signed treatment plan and shade photo sent with the impression","A dentist's phone order that the laboratory writes up and files","A prescription form completed and signed by the office manager"],
    answer: 0,
    fixed: true,
    ex: 'Laboratory prescription rules are set by state law; in Florida, a dentist using a laboratory for a prosthesis must give it a written prescription that the dentist has dated and signed. Florida also has the dentist keep a copy while the laboratory keeps the original. The most tempting wrong answer is a phone order written up by the laboratory, which is not the dentist\'s signed prescription.',

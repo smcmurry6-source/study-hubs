@@ -1557,7 +1557,7 @@ const items = [
      ]
    },
    stem: 'Compared with tooth 30, why is tooth S more vulnerable to rapid carious pulp involvement and to thermal injury during cavity preparation?',
-   choices: ["Thinner enamel and dentin over higher, more superficial pulp horns","A thin furcation floor carrying accessory canals to the adjacent bone","More mineralized peritubular dentin that conducts heat inward faster","An immature Raschkow's plexus that lowers the firing threshold of C fibers"],
+   choices: ["Thinner enamel and dentin over pulp horns that sit higher and nearer the surface","A thin furcation floor carrying accessory canals to the adjacent bone","More mineralized peritubular dentin that conducts heat inward faster","An immature Raschkow's plexus that lowers the firing threshold of C fibers"],
    answer: 0,
    fixed: false,
    ex: 'Primary teeth have less enamel and dentin over the pulp than permanent teeth, and their pulp horns reach closer to the surface, so caries arrives sooner and heat from cutting reaches the pulp more easily. The thin furcation floor is the most tempting wrong choice: it is a true primary molar feature, but it governs how pulpal inflammation spreads to the bone between the roots.',
@@ -2879,7 +2879,7 @@ const items = [
    type: 'mcq',
    pbox: {"patient":"Male, 52 years old","cc":"\"My upper left tooth aches after cold drinks.\" (1 week)","hx":["No previous root canal treatment","Hypertension on losartan; no allergies"],"findings":["Deep distal caries, tooth 12; lingering cold pain, mild percussion tenderness","Radiograph suggests single root outline; root canal planned"]},
    stem: 'Which canal anatomy should be expected when opening tooth 12?',
-   choices: ["One canal, matching the single root outline","Two canals despite one root outline","A C-shaped canal within the single root","A Tomes' root splitting toward two apices"],
+   choices: ["One canal, matching the single root outline","Two separate canals despite one root outline","A C-shaped canal within the single root","A Tomes' root splitting toward two apices"],
    answer: 1,
    fixed: false,
    ex: 'Tooth 12 is a maxillary first premolar, and about 87% of these teeth have two canals although nearly half have just one root, so a single root outline is no reason to stop after one canal. Across this tooth type, the commonest two-canal pattern is Vertucci Type IV. Expecting one canal to match the outline is the most tempting error, a habit closer to the maxillary second premolar, where about half have a single canal.',

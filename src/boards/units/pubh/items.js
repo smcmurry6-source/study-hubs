@@ -1453,7 +1453,7 @@ const items = [
      ]
    },
    stem: 'Under federal Medicaid rules, must the state cover a restoration for tooth 19 and dental maintenance?',
-   choices: ["Yes; EPSDT dental benefits apply until age 21","Yes; but only as emergency care for the painful tooth","No; EPSDT dental benefits stop when she turns 18","No; dental benefits for adults are the state's choice"],
+   choices: ["Yes; EPSDT dental benefits continue to apply until she turns 21","Yes; but only as emergency care for the painful tooth","No; EPSDT dental benefits stop when she turns 18","No; dental benefits for adults are the state's choice"],
    answer: 0,
    fixed: false,
    ex: 'States choose whether to offer dental benefits to adult Medicaid enrollees, but the mandatory EPSDT benefit covers enrollees under 21, so a 19-year-old still has it. EPSDT dental care must at least include relief of pain and infection, tooth restoration and maintenance, and cannot be limited to emergencies. The most tempting wrong answer ends EPSDT at 18, which confuses legal adulthood with the Medicaid cutoff.',

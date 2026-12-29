@@ -955,7 +955,7 @@ const items = [
      ]
    },
    stem: 'Which chairside approach is most appropriate at this visit?',
-   choices: ["Extract the lower primary canines to align incisors","Palpate for unerupted teeth and assess arch length","Place a lingual holding arch to preserve arch space","Focus screening on ectopic premolars and second molars"],
+   choices: ["Extract the lower primary canines to align incisors","Palpate for the unerupted teeth and assess the arch length","Place a lingual holding arch to preserve arch space","Focus screening on ectopic premolars and second molars"],
    answer: 1,
    fixed: false,
    ex: 'Erupting first molars and lower incisors with all primary canines and molars present mark the early mixed dentition, where mild incisor crowding is common. The check at this stage includes palpating for unerupted teeth and assessing arch length as the incisors erupt. Extracting the primary canines is the most tempting shortcut, but it gains alignment at the expense of arch length.',
@@ -1239,7 +1239,7 @@ const items = [
      ]
    },
    stem: 'Which recall management plan is most appropriate?',
-   choices: ["Remove it and follow tooth 28 without a maintainer","Recement the band and review the tissue in 3 months","Adjust or remake it and keep following tooth 28","Reinforce hygiene around it and review at next recall"],
+   choices: ["Remove it and follow tooth 28 without a maintainer","Recement the band and review the tissue in 3 months","Adjust or remake the appliance and keep following tooth 28","Reinforce hygiene around it and review at next recall"],
    answer: 2,
    fixed: false,
    ex: 'Soft tissue injury is a recognized complication of space maintainers, and growth can change the fit even when the cement seal is intact. The appliance should be adjusted or remade, with maintenance continued until tooth 28 reaches its correct position. Recementing is the most tempting wrong answer, but the seal has not failed.',
@@ -1455,7 +1455,7 @@ const items = [
    type: 'mcq',
    pbox: {"patient":"Male, 48 years old","cc":"“My left side near the ear hurts and feels puffy.” (3 weeks)","hx":["No recent dental procedures","Takes hydrochlorothiazide 25 mg daily","Mild discomfort when chewing"],"findings":["BP 130/80 mm Hg; temperature 37.1 °C","Left preauricular skin shows swelling, warmth, and redness","No caries, periodontal abscess, or periapical radiolucency"]},
    stem: 'Which initial action is most appropriate?',
-   choices: ["Refer him for medical evaluation of the swelling","Prescribe antibiotics and recall him in two weeks","Begin soft diet, warm compresses and jaw exercises","Obtain TMJ imaging before deciding on any referral"],
+   choices: ["Refer him promptly for medical evaluation of the swelling","Prescribe antibiotics and recall him in two weeks","Begin soft diet, warm compresses and jaw exercises","Obtain TMJ imaging before deciding on any referral"],
    answer: 0,
    fixed: false,
    ex: 'Swelling, warmth and redness are atypical for TMD and raise suspicion of another process. With persistent pain and no dental cause, the dentist should refer him for medical evaluation without assuming a particular diagnosis. Soft food and jaw exercises are the most tempting wrong answer because they are usual first steps for uncomplicated TMD.',
@@ -1549,7 +1549,7 @@ const items = [
      ]
    },
    stem: 'His mother asks what to expect from the crowding. Which counseling statement matches longitudinal observations?',
-   choices: ["It often lessens, though in some children it increases","It usually holds steady until the premolars have erupted","It usually eases if canine removal adds length to the arch","It is usually an unexpected finding at his stage of growth"],
+   choices: ["It often lessens with time, though in some children it increases","It usually holds steady until the premolars have erupted","It usually eases if canine removal adds length to the arch","It is usually an unexpected finding at his stage of growth"],
    answer: 0,
    fixed: false,
    ex: 'Incisor crowding is common in the early mixed dentition, and longitudinal observations found that lower incisor crowding often eased but sometimes increased, so no outcome can be promised for one child. The most tempting wrong answer relies on removing primary canines, which may help alignment but costs arch length.',

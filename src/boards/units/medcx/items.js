@@ -2708,7 +2708,7 @@ const items = [
      ]
    },
    stem: 'What is the most appropriate dental management plan for the crown on tooth 19?',
-   choices: ["Postpone the crown until this pain episode has resolved","Postpone the crown until her hydroxyurea has been stopped","Prepare the crown today in a short, low-stress morning visit","Prepare the crown today with nitrous oxide to lower stress"],
+   choices: ["Postpone the crown until this acute pain episode has fully resolved","Postpone the crown until her hydroxyurea has been stopped","Prepare the crown today in a short, low-stress morning visit","Prepare the crown today with nitrous oxide to lower stress"],
    answer: 0,
    fixed: false,
    ex: 'During a sickle cell crisis, dental treatment is limited to acute infection or trauma, so a painless defective crown waits until the crisis resolves. The most tempting wrong answer is a short, low-stress morning visit, which is the approach once her physician confirms that the disease is stable.',
