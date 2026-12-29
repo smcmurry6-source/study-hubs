@@ -1,0 +1,51 @@
+{
+ "R01": {
+  "item": "b-opath-0240",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": false,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-opath-0244",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": false,
+  "changed": true
+ },
+ "R03": {
+  "item": "b-opath-0238",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": false,
+  "changed": true
+ },
+ "R04": {
+  "item": "b-opath-0242",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": false,
+  "changed": true
+ },
+ "R05": {
+  "item": "b-opath-0241",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": false,
+  "changed": true
+ },
+ "R06": {
+  "item": "b-opath-0243",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": false,
+  "changed": true
+ },
+ "R07": {
+  "item": "b-opath-0239",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": false,
+  "changed": true
+ }
+}

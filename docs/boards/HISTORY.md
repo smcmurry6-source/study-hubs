@@ -7,6 +7,8 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 The live camera tours the eight arenas behind the title. It loads the next arena halfway through each pan and crossfades once the first new frame renders. A gold-crowned molar sits above the title and the arena tour runs without a selector. New game and Continue go straight into play with sound enabled by default. The speaker remembers a mute. Buttons darken while held and rebound on activation. Gold sparks mark primary actions. Reduced motion keeps only the pressed color. Check the [title captures](verify/dp-21/README.md) during phone week.
 
+**2026-12-28 · Opath second questions drafted (b-opath-0188 to b-opath-0244).** Drafted 57 text-only standalone second questions (no images) covering every singleton concept in `opath` (0 skipped), with `checked: null`: 3 at `cog` 1, 32 at `cog` 2, 22 at `cog` 3; 9 negatives (5 `except`, 4 `least`, 0 `not`; 15.8%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/opath-second-r1/`. Next free ID is `b-opath-0245`.
+
 ### 2026-12-28 · Deep Pocket follow-up
 
 Added reviewed study notes to all 60 instruments, private arcade bonuses on ordinary nights, 60 room details and four seasonal scenes after Door. Boards Home links directly to the game. About and Ask Timmy cover play, privacy and credits. [Checks and hosting](verify/dp-21/README.md#boards-home-and-hosting-december-28). The schema snapshot for v110 and v111 is in PR #768. Keep v112 pending until main serves the art. Phone week and listening remain open.
@@ -19,6 +21,10 @@ Added reviewed study notes to all 60 instruments, private arcade bonuses on ordi
 reserved both legs of room visits, and gave Simple graphics per-pixel clinic depth. Reframed large fights and
 reused the scrolling hand on short phones. [Screenshots and checks](verify/dp-21/README.md#motion-and-clipping).
 The real phone week remains open.
+
+**2026-12-27 · Prof second questions drafted (b-prof-0176 to b-prof-0217).** Drafted 42 standalone second questions covering every singleton concept in `prof` (0 skipped), with `checked: null`: 2 at `cog` 1, 24 at `cog` 2, 16 at `cog` 3; 6 negatives (3 `except`, 2 `not`, 1 `least`; 14.3%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/prof-second-r1/`. Next free ID is `b-prof-0218`.
+
+**2026-12-27 · Anat second questions drafted (b-anat-0162 to b-anat-0201).** Drafted 40 standalone second questions covering every singleton concept in `anat` (0 skipped), with `checked: null`: 3 at `cog` 1, 21 at `cog` 2, 16 at `cog` 3; 6 negatives (3 `except`, 2 `not`, 1 `least`; 15.0%). Lint (0 errors, 0 non-date warnings), build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/anat-second-r1/`. Next free ID is `b-anat-0202`.
 
 **2026-12-24 · Gpath second questions drafted (b-gpath-0140 to b-gpath-0153).** Wrote 14 standalone draft items (`checked: null`) covering every single-question concept in `gpath` (0 skipped; cog 1/9/4, two `except` negatives). Lint, build, syntax and vault checks pass with zero errors; stage 4 checker batches are prepared in `docs/boards/verify/gpath-second-r1/`.
 
