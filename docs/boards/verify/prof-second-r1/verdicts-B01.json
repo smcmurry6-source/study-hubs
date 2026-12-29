@@ -1,0 +1,164 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C (45-degree oblique) and D (straight above, parallel) are direct opposites, so in an EXCEPT item one of the two must be the answer; A and B drop out with no knowledge.",
+    "suggestion": "Replace D with a different recommended step, e.g. recording the intercanine distance or referring to a forensic odontologist if available."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'3.4 cm canine gap' is nonstandard.",
+    "suggestion": "'intercanine distance 3.4 cm'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The printed quotes support only the camera angle and the 3.0 cm threshold; none covers the ID tag, ABFO No. 2 scale, repeat photos or DNA swabbing used in A and B.",
+    "suggestion": "Add the source quote for tag, scale, repeat photos and swabbing, and check the stated order of swabbing and photographs against it."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Father: \"Won't fix baby teeth\" does not read as something the father would say as a chief complaint.",
+    "suggestion": "Father: \"I'm not paying to fix baby teeth.\""
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C ('primary teeth lack long-term significance') is a strawman.",
+    "suggestion": "Use e.g. 'Dismiss the family from the practice once the refusal is signed'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "A and B are the same action (release the whole chart to him because he is the parent), so both can be discarded as a pair; with C demanding a criminal conviction, D is left by elimination.",
+    "suggestion": "Replace A with a distinct response, e.g. 'Release it only if the mother co-signs the request' or 'Release the chart after removing the clinical photographs'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Hold records only after a court enters...' is unclear.",
+    "suggestion": "'Withhold records only once a court has convicted him'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C (a federal consent form for routine visits) is not credible, and B and D both just keep the intake sheet.",
+    "suggestion": "Replace C with e.g. 'Add a staff witness signature to the broad intake sheet'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Keyed D, 'Remote risks commonly recognized in simple dental procedures', garbles the rule (risks commonly understood to be remote), and can be read as 'commonly recognized risks'.",
+    "suggestion": "'Risks of this simple procedure that the profession understands to be remote'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A says 'Any known risk' of serious injury or death, which overlaps with D for a remote catastrophic risk of a simple procedure.",
+    "suggestion": "'A known, non-remote risk of serious bodily injury or death', or drop 'Any'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "With the custody decree in the box, only C draws authority from the mother in a documented way; this is difficulty 1.",
+    "suggestion": "Tag difficulty 1, or add telephone consent without a witness or chart note as a closer distractor."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only option built as a list of legal safeguards and the only one naming a qualified interpreter.",
+    "suggestion": "Give one distractor a parallel multi-part form, e.g. 'Request with him present, his agreement, documentation'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "C does not say the request is hers and omits that reliance must be appropriate.",
+    "suggestion": "'Her private request with a qualified interpreter and without him, his agreement, documentation'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'mandatory reporters submit suspicion and facts, not proven facts' is garbled.",
+    "suggestion": "'reporters give their suspicion and the facts behind it; they need not prove abuse'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "high",
+    "detail": "The findings state 'Grasps fluoride benefits; requests it' and 'Cannot weigh elective ridge-augmentation risks', and keyed D simply restates them. No knowledge of the sliding-scale model or of competence versus capacity is needed.",
+    "suggestion": "Replace the conclusions with neutral observations (what she says back after each explanation), or ask which principle explains accepting her consent for one and not the other."
+   },
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Every distractor uses an absolute or mandatory form ('every', 'guarantees', 'requires'); only D is hedged ('may ... yet').",
+    "suggestion": "Word the distractors as plausibly as the key, e.g. 'Her daughter should consent to both procedures'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "C (parental consent applies only after an older child refuses) and D (young children must leave the operatory) are not credible, and B is common sense for a 3-year-old, so the item is answerable without the AAPD content.",
+    "suggestion": "Use real misconceptions, e.g. 'Assent is legally required from age 7 but not before', 'The older child's assent is his legal consent for low-risk care', 'Assent is sought only for sedation or surgery'."
+   }
+  ]
+ }
+]

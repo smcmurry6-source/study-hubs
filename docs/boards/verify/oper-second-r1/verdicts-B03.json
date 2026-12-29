@@ -1,0 +1,36 @@
+[
+ {"id":"R01","verdict":"fix","issues":[
+  {"check":"distractor","severity":"medium","detail":"A and C are simply false statements that would not explain the question even if true, so D is the only option that answers 'why' besides the thin definition swap in B.","suggestion":"Offer rival mechanisms: 'Ceramics wear by plastic flow that work-hardens the surface', 'Hardness falls as ceramics are polished', 'Enamel is harder than every ceramic, so only the ceramic wears', and keep D."},
+  {"check":"rationale","severity":"low","detail":"'Will always wear opposing enamel faster, like metals do' implies that for metals higher hardness means faster enamel wear, which is muddled.","suggestion":"Start: 'A dentist assumes the hardest ceramic will wear opposing enamel the most. Why is hardness an unreliable predictor?'"}
+ ]},
+ {"id":"R02","verdict":"fix","issues":[
+  {"check":"giveaway","severity":"high","detail":"The findings state 'Prolonged air drying occurred', and C is the only option about drying. Matching 'air drying' to 'dehydration' needs no knowledge of glass ionomer.","suggestion":"Remove the drying finding and ask what would best have prevented the crazing ('Coat the surface with resin, varnish or petroleum jelly', with plausible finishing or light-curing distractors), or keep the drying history and ask which property of conventional GIC makes it vulnerable, with four water-related mechanisms."}
+ ]},
+ {"id":"R03","verdict":"fix","issues":[
+  {"check":"ambiguity","severity":"medium","detail":"The box describes a likely nickel-allergic patient who asks whether the crown is safe, but the item asks only about the alloy labeling rule. A student may infer that a caution statement is enough, and the item never teaches that a nickel-containing alloy should be avoided in this patient.","suggestion":"Ask 'What is the most appropriate next step?' with the key 'Use a nickel-free material', or at least state that in the explanation and put the labeling threshold in a stem without this patient."},
+  {"check":"rationale","severity":"low","detail":"Why B invokes the low-copper amalgam boundary, which is irrelevant. The explanation and memory cue carry trivia about the 1979 study and sex ratio.","suggestion":"Delete the amalgam comparison, the study year and '(females > males)'."}
+ ]},
+ {"id":"R04","verdict":"fix","issues":[
+  {"check":"key","severity":"medium","detail":"D is keyed as the best description of 'her exposure', but it counts only her fillings (she is a dentist with occupational exposure too) and judges vapor release against an oral methylmercury reference dose. AMG-10 says not to key that figure as a vapor limit, and the late caveat in the explanation does not undo the teaching.","suggestion":"Ask only 'Approximately how much mercury vapor do her 8 amalgam surfaces release per day?' with 0.2-0.4, 1.6-3.2, 8-16 and 16-32 µg, and mention the reference comparison and its limits in the explanation."},
+  {"check":"distractor","severity":"low","detail":"A is unrelated to the arithmetic and is easy to discard. The stem's parenthetical is convoluted.","suggestion":"Replace A with another numeric option."}
+ ]},
+ {"id":"R05","verdict":"pass","issues":[]},
+ {"id":"R06","verdict":"fix","issues":[
+  {"check":"giveaway","severity":"medium","detail":"11.8% is the only option that is not a round number (5.0, 6.0, 24.0), so a test-wise student picks the oddly precise figure.","suggestion":"Make all four equally precise, e.g. 3.2%, 6.4%, 11.8%, 23.6%, or ask for 'about 12%' among 3%, 6%, 12%, 24%."}
+ ]},
+ {"id":"R07","verdict":"pass","issues":[
+  {"check":"distractor","severity":"low","detail":"B says low-viscosity resins raise flow, which cannot explain stiffer handling. 'Assuming it is stronger' also hints that C is wrong.","suggestion":"Replace B with 'A higher degree of monomer cross-linking before curing' and drop 'assuming it is stronger'."},
+  {"check":"ambiguity","severity":"low","detail":"Some packable products do carry more filler, while the source says stiffness comes 'primarily' from distribution.","suggestion":"Ask 'What primarily accounts for its stiffer handling?'"}
+ ]},
+ {"id":"R08","verdict":"fix","issues":[
+  {"check":"key","severity":"high","detail":"D, the why lines and the memory cue teach that only prolonged extreme temperatures harm the pulp. As a general statement this is unsafe: brief frictional heat without coolant or high-output curing can raise pulp temperature enough to injure it. The source conclusion concerns thermal transfer through restorations in function.","suggestion":"D: 'Skip it; thermal changes in normal function are unlikely to injure the pulp'. Align the why lines and cue, and add that coolant is still essential during preparation."},
+  {"check":"citation","severity":"medium","detail":"The explanation says randomized trials show liners are not essential for routine deep preparations as support for skipping a thermal base under amalgam. PRP-7 concerns liners in deep caries management and did not test thermal insulation under amalgam.","suggestion":"Delete the trial sentence or state its actual scope."}
+ ]},
+ {"id":"R09","verdict":"fix","issues":[
+  {"check":"giveaway","severity":"high","detail":"A, B and D are each attributed to the ADA or Fleisch, while C is the only unattributed flat claim, loaded with 'Pure' and 'intentionally'. It can be picked without knowing the content.","suggestion":"Make all four bare claims of equal form, e.g. 'Salivary BPA rise after sealants is transient', 'Bis-DMA can be hydrolyzed to BPA', 'Rinsing or pumicing the surface reduces residual monomer', and the false one 'Bis-GMA is readily hydrolyzed to BPA by salivary esterases'."},
+  {"check":"style","severity":"medium","detail":"The stem and options test what a named author group and web page said, including overlapping time windows, which is not exam-relevant knowledge.","suggestion":"Drop 'Fleisch et al. (Pediatrics, 2010)' and source names from the stem and options."}
+ ]},
+ {"id":"R10","verdict":"fix","issues":[
+  {"check":"giveaway","severity":"medium","detail":"C is the only option that does not remove amalgam; A, B and D are all replacement variants, so C stands out as the odd one.","suggestion":"Add a second non-removal distractor, e.g. 'Leave them and order a blood mercury level' or 'Leave them until delivery, then replace all three', in place of A."}
+ ]}
+]
