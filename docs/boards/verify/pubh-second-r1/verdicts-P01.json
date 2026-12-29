@@ -1,0 +1,34 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "C is the only option that is not a comparison between two age groups.", "suggestion": "'Untreated decay is more common at ages 6-9 than at ages 20-34.' (false on the cited figures)."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "B, C and D make absolute claims ('only ... only', 'proved ... zero benefit', 'refute'), while A alone is hedged ('may narrow') and repeats the stem's 'smaller post-1975 effects'. The key is obvious without knowing either source.", "suggestion": "Use four measured interpretations, e.g. 'The 25% figure should be dropped as outdated', 'The reviews differ mainly because one studied adults', 'Low certainty means the benefit is likely absent', 'They rest on different evidence, and the added benefit may now be smaller'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'...fits that report EXCEPT one. Which is the EXCEPTION?' repeats itself, and the key turns on a minor statistic (20% vs 50%) from a 2016 report.", "suggestion": "'All of the following fit that report EXCEPT:'"}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'alongside PHS (2015) and CDC guidance ... legally required' is muddled, since guidance requires nothing.", "suggestion": "'Under current EPA drinking water rules, which action is required?'"}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "B repeats the stem's band ('not 65-74'), and it is the only option that could make OH-05 lower than the 65-74 rate (75+ only would be higher; a root decay measure or a mean count does not fit a tooth loss percentage). It can be reasoned out without knowing OH-05.", "suggestion": "Delete 'not 65-74' and use distractors that would also lower the figure, e.g. 'OH-05 tracks adults aged 20 to 64', 'OH-05 excludes current smokers', 'OH-05 counts only adults with a recent dental visit'."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation does not mention that the two figures also come from different survey years.", "suggestion": "Add one sentence."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "The stem calls it a 'chewable tablet' and asks how to 'maximize its topical effect', so D (chew or suck 1-2 minutes) follows from the wording alone; C (swallow whole) contradicts the stem.", "suggestion": "'According to the ADA, how should she take this fluoride tablet?' with 'Swallow it whole at bedtime', 'Dissolve it in a glass of water and sip through the day', 'Chew or suck it, then spit', 'Chew or suck it, then swallow'."},
+    {"check": "ambiguity", "severity": "low", "detail": "The box never says she is at high caries risk, the condition for prescribing a supplement.", "suggestion": "Add 'High caries risk'."}
+  ]},
+  {"id": "R08", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem asks what the state 'must provide' and D begins 'Required dental services', while A ('Optional ... no federal minimum') contradicts 'must'. D also names no services, so it teaches nothing.", "suggestion": "Make all four name services, e.g. D 'Preventive, restorative and emergency care, directly or by a benchmark plan', with equally specific wrong options; remove 'Required'."},
+    {"check": "style", "severity": "low", "detail": "The chief complaint is the parent speaking but is not labeled.", "suggestion": "Prefix 'Parent:'."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The quoted shortage formula shows only the 5,000 divisor; the 4,000 form used by the key appears only in the record's claim.", "suggestion": "Add the appendix B quote for high-need areas."},
+    {"check": "giveaway", "severity": "low", "detail": "'Only 14%' tells the student poverty is not the trigger.", "suggestion": "Delete 'Only'."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "D is weak and unlike the others.", "suggestion": "'No; EPSDT dental care ends at age 19'."}
+  ]}
+]
