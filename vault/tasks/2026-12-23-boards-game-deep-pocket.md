@@ -220,13 +220,13 @@ at the first unticked brief, on `claude/boards-hub`.
 - 2026-12-26: **DP-18e done**, and with it DP-18: the 70 friendship scenes, and the almanac's pages for people and letters (BUILD.md has the notes). Looked at by script at four sizes, not on a real phone. **Next: DP-19, Classmates.**
 
 - 2026-12-26: **DP-19 built.** Visits, gifts, the weekly path and the class boss use the v111 calls. Browser tests use made-up classmates. Sam says v111 is pending, despite the older entry here. No database work in DP-19.
-- [ ] Confirm v111 deployment status with Sam before launch. The private Claude play link still needs the DP-19 update.
+- [ ] Confirm v111 deployment status with Sam before launch. (The private Claude play link has DP-19 since 2026-12-29.)
 
 - 2026-12-26. **DP-19b built.** Sent both contact sheets and redrew the set to match the others. Tested the migration on a copy.
-  The first-night browser test puts the headlamp on from the pay sheet. The private Claude play link still needs the rewards update.
+  The first-night browser test puts the headlamp on from the pay sheet. The private Claude play link has the rewards since 2026-12-29.
 
 - 2026-12-27. **DP-20 built.** [Review, measurements and listening list](../../docs/boards/verify/dp-20/README.md).
-  Rechecked the corrected clinical lines independently. Keep the private Claude play link update pending through DP-20.
+  Rechecked the corrected clinical lines independently. The private Claude play link has DP-20 since 2026-12-29.
 - [x] Add sourced explanations to all 60 instrument cards. “In the clinic” opens in the bag and Almanac. The game-goals test checks the fact references.
 - [x] Independent review checked all 60 instrument notes against their cited records. Tightened six explanations and rounded the blue light wavelength.
 - [ ] DP-21 check the wide harbor view on real hardware and listen to the effects and music in the review.

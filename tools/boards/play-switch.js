@@ -40,7 +40,8 @@
       if (s) at.day = DAYS[s][+get('week')]; if (h) at.hour = h === 'morning' ? 9.5 : h === 'night' ? 22 : EVENING[s || real]; if (w) at.weather = SKY[w]; window.DP_WHEN = at;
     };
     setInterval(function () { if (!el.isConnected) document.body.appendChild(el);      /* the hub draws the page's body itself, after this */
-      el.hidden = !document.querySelector('.dp-game[data-phase=home]'); }, 250);
+      el.hidden = !document.querySelector('.dp-game[data-phase=home]');
+      var c = document.querySelector('#dp-class'), r = c && c.getBoundingClientRect(); el.style.top = r && r.width && r.left < 200 ? Math.round(r.bottom + 10) + 'px' : ''; }, 250);      /* under the classmates' button, not over it */
   }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
