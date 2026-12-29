@@ -1244,7 +1244,2080 @@ const items = [
     concept: "developmental-tooth-anomalies",
     sec: "anat-eruption-morph",
     checked: R2
-  }
+  },
+ {
+   id: 'b-anat-0162',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 34 years old',
+     cc: '"Food tastes flat on my front right tongue." (3 weeks)',
+     hx: [
+       'Right middle-ear surgery 4 weeks ago',
+       'Seasonal rhinitis; no drug allergies',
+       'Composite on tooth 19'
+     ],
+     findings: [
+       'BP 118/76 mmHg, pulse 68/min',
+       'Symmetric smile and eye closure',
+       'Normal posterior tongue taste'
+     ]
+   },
+   stem: 'Given selective injury to the nerve traversing the middle ear, which additional ipsilateral finding is expected?',
+   choices: [
+     'Absent anterior touch; reduced submandibular saliva',
+     'Intact anterior touch; reduced submandibular saliva',
+     'Intact anterior touch; reduced lacrimal tearing',
+     'Absent posterior touch; reduced parotid saliva'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Isolated flat taste on the front right tongue after right middle-ear surgery with preserved facial movement points to injury of the chorda tympani (CN VII) before it unites beneath the lateral pterygoid muscle with the mandibular lingual nerve. Because chorda tympani carries anterior two-thirds taste and preganglionic parasympathetic fibers to the submandibular ganglion—without general tactile fibers—tactile sensation stays intact while submandibular and sublingual watery salivation falls. Absent anterior touch with reduced submandibular saliva is the most tempting trap, yet that pattern requires a distal lingual nerve lesion occurring after the two nerves have already merged.',
+   why: [
+     'Reflects a lingual nerve injury distal to its junction with chorda tympani, where both CN V3 general tactile fibers and hitchhiking CN VII fibers are disrupted together rather than chorda tympani alone in the middle ear.',
+     'Correct. Within the middle ear, chorda tympani has not yet joined the lingual nerve, so selective injury spares anterior-tongue tactile sensation (CN V3) while disrupting parasympathetic drive via the submandibular ganglion to the submandibular and sublingual glands.',
+     'Confuses chorda tympani with the greater petrosal nerve, which exits CN VII earlier at the geniculate ganglion to synapse in the pterygopalatine ganglion and stimulate lacrimal gland tearing.',
+     'Confuses chorda tympani with the glossopharyngeal nerve (CN IX), which supplies both taste and general sensation to the posterior third of the tongue and relays parotid parasympathetic fibers through the otic ganglion.'
+   ],
+   cue: 'Middle-ear chorda tympani lesion = lost front 2/3 taste + dry submandibular/sublingual glands, with CN V3 touch spared.',
+   refs: [
+     'FAC-4',
+     'FAC-5',
+     'FAC-3',
+     'CNV-11',
+     'CNV-8',
+     'CNX-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC33',
+   fk: 'FK1',
+   cog: 3,
+   diff: 3,
+   concept: 'chorda-tympani-hitchhike',
+   sec: 'anat-cn-v-vii',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0163',
+   lec: 'anat',
+   type: 'mcq',
+   fmt: 'not',
+   pbox: {
+     patient: 'Female, 29 years old',
+     cc: '"My left jaw hurts and I can barely open wide." (4 days)',
+     hx: [
+       'Mild iron-deficiency anemia; oral iron',
+       'Unrestored caries on tooth 18',
+       'No drug allergies'
+     ],
+     findings: [
+       'Temp 38.5 °C, BP 124/76 mmHg, pulse 96/min',
+       'Maximal opening 16 mm; left ramus swelling',
+       'CT: fluid inside the left masticator space'
+     ]
+   },
+   stem: 'Which masticatory muscle lies inside this enclosed compartment yet does NOT contribute to its investing fascial boundary?',
+   choices: [
+     'Masseter',
+     'Temporalis',
+     'Lateral pterygoid',
+     'Medial pterygoid'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'When trismus blocks intraoral examination, CT maps odontogenic spread inside the masticator space, which accounts for 82% of deep neck infections in published CT series. The investing cervical fascia splits around the mandibular ramus: its medial leaflet runs inward behind the medial pterygoid muscle to reach the skull base near foramen ovale, whereas its lateral leaflet wraps across the masseter, zygomatic arch, and temporalis. Only the lateral pterygoid sits completely within this compartment without forming part of that encasing fascia; the medial pterygoid is a tempting distractor because it lies deeply inside the jaw, yet its deep aspect directly anchors the inner fascial leaf.',
+   why: [
+     'The masseter is directly covered by the outer leaf of the superficial layer of deep cervical fascia before that layer attaches to the zygomatic arch.',
+     'The temporalis is encased superiorly by the continuation of the outer investing fascial leaf ascending above the zygomatic arch toward the parietal skull.',
+     'Correct. Among the four muscles of mastication housed in the masticator space, the lateral pterygoid lies wholly inside the compartment without contributing to its investing fascial walls.',
+     'The medial pterygoid directly borders the inner leaf of the split investing fascia, which courses along its deep surface to reach the skull base medial to foramen ovale.'
+   ],
+   cue: 'Masticator SLDCF walls: medial leaf = medial pterygoid; lateral leaf = masseter + temporalis; lateral pterygoid floats free inside.',
+   refs: [
+     'MUS-7',
+     'FSP-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'masticator-space-contents',
+   sec: 'anat-mastication-tmj',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0164',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 58 years old',
+     cc: '"My jaw swelled, and now my chest hurts to breathe." (6 days)',
+     hx: [
+       'Type 2 diabetes; metformin',
+       'Severe caries on tooth 31; no drug allergies',
+       'Former smoker'
+     ],
+     findings: [
+       'Temp 39.1 °C, BP 96/62 mmHg, pulse 124/min',
+       'Right neck fullness and muffled voice',
+       'CT: fluid behind retropharyngeal plane into posterior mediastinum'
+     ]
+   },
+   stem: 'What definitive treatment is most commonly required for this life-threatening complication?',
+   choices: [
+     'Cervicotomy, thoracotomy, and systemic aerobic and anaerobic antibiotics',
+     'Cervicotomy alone with systemic aerobic and anaerobic antibiotics',
+     'Systemic aerobic and anaerobic antibiotic therapy with close observation',
+     'Intraoral extraction, drainage, and oral broad-spectrum antibiotic therapy'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Mandibular molar infection tracking posterior to the retropharyngeal plane into the posterior mediastinum indicates breach of the alar fascia into the danger space, producing descending necrotizing mediastinitis. Because this lethal complication carries a 25–40% mortality rate, most cases require combined surgical drainage through both cervicotomy and thoracotomy paired with systemic antibiotics covering both aerobic and anaerobic bacteria. Cervicotomy alone with systemic antibiotics is the most tempting wrong option, yet neck drainage cannot adequately access infection that has descended through the danger space into the posterior mediastinum.',
+   why: [
+     'Correct. Descending necrotizing mediastinitis tracking via the danger space usually originates from mandibular molars and requires both cervicotomy and thoracotomy plus systemic aerobic and anaerobic antibiotics in most cases.',
+     'Draining only the neck fails to evacuate infected fluid that has already tracked down the danger space past the T1–T6 limit of the true retropharyngeal space into the thorax.',
+     'Medical therapy without operative evacuation is inadequate for descending necrotizing mediastinitis, which carries 25–40% mortality and requires surgical drainage in most cases.',
+     'Local intraoral care and oral antibiotics cannot control deep cervical spread or posterior mediastinal invasion across the alar fascia into the danger space.'
+   ],
+   cue: 'Danger space descending necrotizing mediastinitis (25–40% mortality) = cervicotomy + thoracotomy + systemic aerobic/anaerobic antibiotics.',
+   refs: [
+     'FSP-4',
+     'FSP-5',
+     'ODI-13'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC19',
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'parapharyngeal-danger-spread',
+   sec: 'anat-fascial-spaces',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0165',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 42 years old',
+     cc: '"My lower left side tooth zings in cold air." (6 weeks)',
+     hx: [
+       'Gum recession from brushing',
+       'Hypothyroidism; levothyroxine',
+       'No allergies'
+     ],
+     findings: [
+       'BP 116/72 mmHg, pulse 70/min',
+       'Tooth 21: exposed dentin, no caries',
+       'Air blast: sharp pain; heat: mild ache'
+     ]
+   },
+   stem: 'Which mechanism best explains why air evaporation or cold triggers stronger pain than heat in this tooth?',
+   choices: [
+     'Inward dentinal fluid flow excites A-delta endings more strongly than outward flow',
+     'Rapid temperature change reaches the pulp directly to stimulate myelinated A-delta fibers',
+     'Outward dentinal fluid flow excites A-delta endings more strongly than inward flow',
+     'Hypermineralized peritubular dentin conducts heat directly to deeper unmyelinated C fibers'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Under the hydrodynamic theory of dentin sensitivity, evaporative air blasts, cooling, and osmotic sweets draw fluid outward through open dentinal tubules, producing mechanical forces that excite superficial A-delta fibers before temperature shifts reach the pulp. Across both human and animal experiments, outward fluid displacement stimulates A-delta afferents far more strongly and at lower threshold than heat-driven inward flow, explaining why blocking open tubules halts fluid movement and eases hypersensitivity. Inward fluid flow exciting A-delta endings more strongly is the most tempting error because it invokes the correct hydrodynamic framework and fiber type while reversing the directional sensitivity.',
+   why: [
+     'Reverses the hydrodynamic polarity: heat drives inward fluid displacement toward the pulp, which elicits a weaker response and requires a higher threshold than outward flow from cooling or evaporation.',
+     'Contradicts hydrodynamic timing: rapid fluid shifts and hard-tissue deformation stimulate intradental A-delta endings mechanically before measurable thermal change penetrates to the pulp or dentinoenamel junction.',
+     'Correct. Cooling and evaporative air blasts displace dentinal fluid outward toward the dentinoenamel junction, triggering superficial A-delta afferents more forcefully than inward flow from heating.',
+     'Peritubular dentin is hypermineralized and lacks collagen, but dentin sensitivity relies on tubular fluid shifts firing superficial A-delta fibers rather than solid heat conduction to deep central C fibers.'
+   ],
+   cue: 'Hydrodynamic rule: cold/air pulls dentinal fluid outward—exciting A-delta fibers harder than heat pushing fluid inward.',
+   refs: [
+     'EDP-10',
+     'EDP-8',
+     'EDP-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC19',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'dentin-tubule-permeability',
+   sec: 'anat-tooth-dev-hist',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0166',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 28 years old',
+     cc: '"My left jaw hurts when I chew." (3 weeks)',
+     hx: [
+       'Nighttime clenching; occasional ibuprofen',
+       'No ear infection or trauma',
+       'No drug allergies'
+     ],
+     findings: [
+       'BP 114/72 mmHg, pulse 68/min',
+       'Left TMJ click and tenderness',
+       'Normal otoscopy bilaterally'
+     ]
+   },
+   stem: 'Which distribution of sensory receptors accurately reflects the innervated tissues of this joint?',
+   choices: [
+     'Ruffini endings occupy the disc and send pain to the mesencephalic nucleus',
+     'Ruffini and Pacinian endings line the capsule; Golgi tendon organs occupy ligaments',
+     'Pacinian corpuscles line the ligaments; free endings innervate the central articular disc',
+     'Golgi tendon organs line the capsule and send pain to the principal nucleus'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Pain from TMJ disc displacement originates in surrounding innervated tissues rather than the central articular disc itself, because human cadaver evaluations found no nerve fibers inside the disc. Within the TMJ apparatus, Ruffini endings and Pacinian corpuscles reside in the joint capsule, Golgi tendon organs populate the associated ligaments, and A-delta and C-fiber free endings relay nociception to the spinal trigeminal nucleus. Placing Pacinian corpuscles in ligaments or free endings in the central disc is a tempting mix-up, yet it swaps capsule and ligament receptors and misattributes pain fibers to the uninnervated human disc.',
+   why: [
+     'Human cadaver studies identified no innervation within the articular disc itself, and the mesencephalic nucleus receives musculoskeletal proprioception rather than nociceptive pain signals.',
+     'Correct. Joint capsule tissues contain Ruffini endings and Pacinian corpuscles, while joint ligaments contain Golgi tendon organs; A-delta and C fibers carry nociception to the spinal trigeminal nucleus.',
+     'Reverses the receptor sites and misplaces pain fibers: Pacinian corpuscles inhabit the capsule rather than ligaments, and human cadaver evaluation detected no innervation inside the articular disc.',
+     'Places Golgi tendon organs in the capsule instead of ligaments and assigns pain to the principal sensory nucleus, which processes innocuous mechanical touch rather than nociception.'
+   ],
+   cue: 'TMJ receptors: capsule = Ruffini + Pacinian; ligaments = Golgi tendon organs; human disc = no innervation; pain -> spinal V.',
+   refs: [
+     'JNT-3',
+     'JNT-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC3',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'tmj-sensory-innervation',
+   sec: 'anat-mastication-tmj',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0167',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 63 years old',
+     cc: '"My left face suddenly feels odd." (2 days)',
+     hx: [
+       'Hypertension; lisinopril 10 mg daily',
+       'Type 2 diabetes',
+       'No drug allergies'
+     ],
+     findings: [
+       'BP 158/90 mmHg, pulse 78/min',
+       'Alert; normal speech and limb strength',
+       'MRI: focal lesion confined to left spinal trigeminal nucleus'
+     ]
+   },
+   stem: 'Which left-sided cranial nerve examination profile is most consistent with this lesion?',
+   choices: [
+     'Impaired light touch and corneal blink; preserved pain, heat, and proprioception',
+     'Impaired jaw proprioception and corneal blink; preserved pain, heat, and touch',
+     'Impaired pain, heat, and corneal blink; preserved light touch and proprioception',
+     'Impaired jaw closing and pain; preserved light touch, heat, and proprioception'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'The four trigeminal brainstem nuclei segregate sensory and motor duties cleanly: the spinal trigeminal nucleus processes pain, temperature, and chemical nociception as well as the V1 corneal afferent arc projecting through the reticular formation toward the facial motor neurons controlling orbicularis oculi. An isolated lesion there abolishes pain, thermal sensation, and the afferent blink reflex while leaving innocuous light touch (principal sensory nucleus), jaw proprioception (mesencephalic nucleus), and mastication (motor nucleus) intact. Impaired light touch with corneal blink loss is the most tempting trap because clinicians test the cornea with a cotton wisp, yet that afferent arc enters the spinal trigeminal nucleus rather than the principal sensory nucleus.',
+   why: [
+     'Confuses the principal sensory nucleus with the spinal trigeminal nucleus: innocuous light touch synapses in the principal nucleus, whereas corneal blink afferents and pain/temperature project to the spinal nucleus.',
+     'Confuses the mesencephalic trigeminal nucleus (MeV), the sole central site housing primary proprioceptive cell bodies for jaw muscles, with the spinal trigeminal nucleus handling pain, temperature, and the blink arc.',
+     'Correct. The spinal trigeminal nucleus mediates facial pain, thermal sensation, and the V1 afferent limb of the corneal blink reflex, sparing principal-nucleus light touch and MeV proprioception.',
+     'Incorrectly bundles efferent jaw closing from the trigeminal motor nucleus with pain loss while preserving temperature sensation, even though both pain and thermal input share the spinal trigeminal nucleus.'
+   ],
+   cue: 'Spinal V = pain + temp + corneal blink arc; principal V = light touch; MeV = primary jaw proprioception; motor V = chewing.',
+   refs: [
+     'CNV-1',
+     'JNT-4',
+     'CNV-13'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC3',
+   fk: 'FK1',
+   cog: 3,
+   diff: 3,
+   concept: 'trigeminal-proprioception-nuclei',
+   sec: 'anat-cn-v-vii',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0168',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 6 years old',
+     cc: 'Mother reports, "His lower right baby tooth aches with cold drinks." (3 weeks)',
+     hx: [
+       'No medications or allergies',
+       'Fluoridated water; plays soccer'
+     ],
+     findings: [
+       'BP 98/60 mmHg, pulse 88/min',
+       'Tooth S: occlusal caries, no parulis',
+       'Radiograph: no furcation radiolucency'
+     ]
+   },
+   stem: 'Why does tooth S face faster pulp involvement and thermal injury from occlusal caries than tooth 30?',
+   choices: [
+     'Shallower pulp horns sitting beneath thinner crown enamel and dentin',
+     'Wider interradicular furcation floor lined by hypermineralized peritubular dentin',
+     'Direct open continuity between occlusal pits and the underlying tooth bud',
+     "Immature Raschkow's plexus lowering the thermal threshold of pulpal C fibers"
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Compared with permanent teeth such as tooth 30, primary teeth like tooth S feature less enamel and dentin shielding their pulpal tissue along with shallower pulp horns. Because the pulp lies closer to the exterior crown surface, carious bacteria traverse the hard tissues more quickly and cavity preparations carry greater risk of thermal injury. A wider furcation floor lined by peritubular dentin fails on two counts: primary molar furcation floors are thin rather than wide, and peritubular dentin lines individual dentinal tubules rather than forming a furcal barrier.',
+   why: [
+     'Correct. Reduced coronal enamel and dentin thickness plus relatively superficial pulp horns place the primary pulp closer to the outer tooth surface, accelerating caries progression and thermal risk.',
+     'Contradicts primary molar anatomy and dentin histology: primary molar furcation floors are thin (not wide), and hypermineralized peritubular dentin forms collars lining tubules rather than coating a chamber floor.',
+     'Primary pulp chambers do not connect directly from occlusal pits to the permanent tooth bud; pathology reaches interradicular bone later via thin chamber floors and accessory canals after pulpal necrosis.',
+     "Reverses pulpal innervation physiology: an immature Raschkow's plexus raises electrical thresholds in immature permanent teeth, and C fibers have higher excitation thresholds than A-delta fibers rather than lower ones."
+   ],
+   cue: 'Primary vs permanent crown: thinner enamel/dentin + superficial pulp horns = faster caries entry and thermal injury.',
+   refs: [
+     'MRP-10',
+     'ERP-6',
+     'EDP-8',
+     'EDP-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC3',
+   fk: 'FK1',
+   cog: 1,
+   diff: 1,
+   concept: 'primary-molar-furcation-pulp',
+   sec: 'anat-eruption-morph',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0169',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 13 years old',
+     cc: '"My upper front tooth looks different on my radiograph." (routine visit)',
+     hx: [
+       'Hit tooth 8 bicycling 5 years ago',
+       'Tooth 8 erupted 6 years ago',
+       'No medications or allergies'
+     ],
+     findings: [
+       'BP 112/70 mmHg, pulse 72/min',
+       'Tooth 8: intact; negative EPT',
+       'Serial radiographs: tooth 8 stayed wide; tooth 9 closed'
+     ]
+   },
+   stem: 'Which interpretation best explains the findings on tooth 8?',
+   choices: [
+     'Normal maturation; HERS needs 6 to 8 years after eruption to close',
+     'Normal variant; absent stellate reticulum keeps the apical diaphragm wide open',
+     'Hypoxic C-fiber loss; intact A-delta fibers sustain normal future apex closure',
+     'Pulpal necrosis; arrested dentin formation stopped narrowing past closure'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: "Permanent teeth typically emerge at roughly two-thirds root length, and Hertwig's epithelial root sheath (HERS) completes apical convergence about 2 to 3 years post-eruption. Because tooth 8 erupted 6 years ago (and was traumatized 1 year after emergence), failure to narrow its pulp chamber and close its apex while contralateral tooth 9 matured normally signals pulpal necrosis—since cessation of ongoing dentin deposition is a radiographic marker of necrosis. Waiting for 6 to 8 years post-eruption is the most tempting mistake, as it drastically overestimates the normal 2 to 3 year HERS closure interval.",
+   why: [
+     'Overestimates the normal post-eruption closure window: HERS normally converges at the apex roughly 2 to 3 years after eruption, well before the 6 years elapsed for tooth 8.',
+     'Misinterprets normal root embryology: HERS always lacks stellate reticulum and stratum intermedium (preventing root enamel), yet it still induces radicular odontoblasts to form dentin and close the apex.',
+     'Reverses pulpal hypoxia tolerance and misstates nerve function: unmyelinated C fibers survive hypoxia longer than thick myelinated A-delta fibers, and nerves do not maintain normal apex closure after pulp death.',
+     'Correct. With 6 years elapsed post-eruption and trauma 1 year after eruption, halted secondary dentin deposition and absent narrowing relative to tooth 9 are radiographic signs of pulpal necrosis.'
+   ],
+   cue: 'HERS closes 2–3 years post-eruption; past that window, halted dentin narrowing vs the contralateral tooth = pulpal necrosis.',
+   refs: [
+     'ERP-6',
+     'EDP-6',
+     'TDV-8',
+     'EDP-9'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK1',
+   cog: 3,
+   diff: 3,
+   concept: 'hers-root-open-apex',
+   sec: 'anat-tooth-dev-hist',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0170',
+   lec: 'anat',
+   type: 'mcq',
+   fmt: 'except',
+   pbox: {
+     patient: 'Female, 48 years old',
+     cc: '"My right forehead is numb and my eye aches." (2 weeks)',
+     hx: [
+       'Controlled hypertension; amlodipine',
+       'No recent trauma or dental surgery',
+       'No drug allergies'
+     ],
+     findings: [
+       'BP 130/80 mmHg, pulse 74/min',
+       'Numb right forehead and upper eyelid; absent bilateral blink on right corneal touch',
+       'Intact cheek, upper lip, palate, chin, and bite force'
+     ]
+   },
+   stem: 'Each of the following structures also traverses the skull-base opening carrying the affected trigeminal division EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Abducens nerve (CN VI)',
+     'Maxillary nerve (CN V2)',
+     'Trochlear nerve (CN IV)',
+     'Superior ophthalmic vein'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Numbness of the forehead and upper eyelid with an absent bilateral blink upon right corneal touch—while sparing the cheek, upper lip, palate, chin, and mastication—isolates a lesion of the purely sensory ophthalmic division (CN V1). That division traverses the superior orbital fissure together with cranial nerves III, IV, and VI plus the superior ophthalmic vein. The maxillary nerve (CN V2) is a tempting trap because it runs alongside V1 in the lateral wall of the cavernous sinus, yet it exits the skull separately through foramen rotundum into the pterygopalatine fossa.',
+   why: [
+     'Although CN VI travels through the center of the cavernous sinus rather than along its dural lateral wall, it exits anteriorly through the superior orbital fissure with CN V1.',
+     'Correct. Despite sharing the lateral cavernous sinus wall with CN V1, the purely sensory maxillary division (CN V2) exits through foramen rotundum into the pterygopalatine fossa rather than the superior orbital fissure.',
+     'The trochlear nerve (CN IV) exits the middle cranial fossa through the superior orbital fissure together with CN V1, CN III, CN VI, and the superior ophthalmic vein.',
+     'The superior ophthalmic vein traverses the superior orbital fissure alongside CN V1 and cranial nerves III, IV, and VI.'
+   ],
+   cue: 'V1 + CN III, IV, VI + superior ophthalmic vein share the superior orbital fissure; V2 peels off through foramen rotundum.',
+   refs: [
+     'CNV-2',
+     'CNV-3',
+     'CNV-13'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC3',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'trigeminal-divisions-foramina',
+   sec: 'anat-cn-v-vii',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0171',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 61 years old',
+     cc: '"Sharp pain shoots along my right lower jaw." (2 years)',
+     hx: [
+       'Refractory right mandibular neuralgia',
+       'Controlled hypertension; losartan',
+       'No drug allergies'
+     ],
+     findings: [
+       'BP 126/78 mmHg, pulse 72/min',
+       'Planned percutaneous radiofrequency procedure at right foramen ovale',
+       'Electrode placed posterolaterally to spare masticatory motor fibers'
+     ]
+   },
+   stem: 'Which motor branch remains within the larger targeted division of CN V3?',
+   choices: [
+     'Buccal nerve',
+     'Masseteric nerve',
+     'Medial pterygoid nerve',
+     'Mylohyoid nerve'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Near foramen ovale, cross-sectional area measures 10.25 mm² for the sensory-predominant posterior V3 division versus 8.11 mm² for the anterior division, so radiofrequency needles are directed posterolaterally to preserve chewing strength. Even so, the posterior division carries one motor branch—the mylohyoid nerve—alongside its sensory lingual, inferior alveolar, and auriculotemporal nerves. The medial pterygoid nerve is a tempting distractor, yet it arises off the undivided main V3 trunk just beneath foramen ovale, proximal to where V3 divides roughly 1 cm lower.',
+   why: [
+     'The buccal nerve is the sole sensory branch of the anterior division (supplying cheek mucosa and skin), not a motor nerve; buccinator movement is supplied by CN VII.',
+     'The masseteric nerve arises from the smaller anterior motor-predominant division rather than the larger posterior division, reaching masseter through the mandibular notch.',
+     'The medial pterygoid nerve splits off the main CN V3 trunk just inferior to foramen ovale, proximal to the bifurcation into anterior and posterior divisions.',
+     'Correct. The posterior division carries the auriculotemporal, lingual, and inferior alveolar sensory nerves plus one motor branch, the mylohyoid nerve.'
+   ],
+   cue: 'V3 split ~1 cm below FO: trunk = medial pterygoid; anterior = motor except buccal (sensory); posterior = sensory except mylohyoid (motor).',
+   refs: [
+     'CNV-7',
+     'CNV-6',
+     'FAC-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC3',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'v3-motor-and-branching',
+   sec: 'anat-cn-v-vii',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0172',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 38 years old',
+     cc: '"I cut the right side of my upper lip and nose on a tree branch." (3 hours)',
+     hx: [
+       'No systemic conditions or drug allergies',
+       'Last tetanus booster 4 years ago'
+     ],
+     findings: [
+       'BP 122/76 mmHg; pulse 70 bpm',
+       '2 cm laceration lateral to right nasal ala',
+       'Right infraorbital block at the main foramen leaves upper-lip pain; forehead and mandible remain normal'
+     ]
+   },
+   stem: 'Which variation causes the incomplete block, and through which opening did the parent trigeminal division leave the cranium?',
+   choices: [
+     'Accessory infraorbital foramen; foramen rotundum',
+     'Accessory infraorbital foramen; superior orbital fissure',
+     'Infraorbital plexus intertwining; foramen rotundum',
+     'Infraorbital plexus intertwining; inferior orbital fissure'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'The infraorbital nerve (V2) innervates the lower eyelid, nasal side, and upper lip after exiting the skull base via foramen rotundum, crossing the pterygopalatine fossa and inferior orbital fissure, and emerging at the infraorbital foramen. Separate accessory infraorbital foramina located several millimeters away can transmit nerve branches missed by anesthetic deposited solely at the main opening, leaving patchy upper-lip sensation. Pairing an accessory infraorbital foramen with the superior orbital fissure is the most tempting distractor, yet that fissure transmits ophthalmic division (V1) fibers serving the unaffected forehead rather than V2.',
+   why: [
+     'Correct. Accessory infraorbital foramina let sensory twigs bypass a block placed at the main foramen, and V2 leaves the skull base via foramen rotundum.',
+     'Although an accessory infraorbital foramen explains persistent upper-lip sensation, the superior orbital fissure transmits V1 (forehead, cornea, upper eyelid) rather than V2.',
+     'Although V2 exits via foramen rotundum, the infraorbital plexus—located roughly 22 mm below the foramen where V2 merges with buccal CN VII fibers—creates a surgical and filler risk rather than a separate bone exit causing block failure.',
+     'Both parts fail: the infraorbital plexus reflects V2–CN VII intertwining rather than an accessory bony exit, and the inferior orbital fissure routes the infraorbital branch into the orbit instead of out of the cranium.'
+   ],
+   cue: 'Missed upper-lip patch after infraorbital block = accessory foramen; V2 exits the skull through foramen rotundum.',
+   refs: [
+     'CNV-2',
+     'CNV-3',
+     'CNV-4',
+     'CNV-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC33',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'maxillary-ian-block-anatomy',
+   sec: 'anat-cn-v-vii',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0173',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 32 years old',
+     cc: '"The left side of my face suddenly stopped moving yesterday morning." (24 hours)',
+     hx: [
+       'Occasional migraines; takes combined oral contraceptives',
+       'No trauma, ear drainage, or recent dental injections'
+     ],
+     findings: [
+       'Blood pressure 118/72 mmHg; pulse 76 bpm; afebrile',
+       'Left brow immobility, incomplete lid closure, and flattened nasolabial fold',
+       'Left dry eye, hyperacusis, altered taste, and ear ache; no vesicles',
+       'Limb strength and sensation are symmetric'
+     ]
+   },
+   stem: 'Under CMAJ guidance, which management step is most appropriate?',
+   choices: [
+     'Activate emergency stroke protocol for central palsy',
+     'Start oral corticosteroids with routine eye protection',
+     'Order Lyme, sarcoidosis, and Guillain-Barré testing',
+     'Defer corticosteroids until routine brain MRI clears'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Sudden unilateral upper- and lower-face weakness (immobile brow, incomplete lid closure, flattened nasolabial fold) paired with dry eye (greater petrosal nerve), hyperacusis (stapedius), altered anterior-tongue taste (chorda tympani), and periauricular pain without ear-canal vesicles—and normal limb strength—fits idiopathic Bell palsy rather than Ramsay Hunt syndrome or stroke. Diagnosis is clinical with no routine tests needed unless atypical, progressive, or unresolving; CMAJ recommends oral corticosteroids within 48 hours of onset (broader adult guidelines advise within 72 hours) plus routine eye protection (drops, ointment, patch, sunglasses) to prevent corneal abrasion, keratitis, or ulceration. Deferring steroids for a routine brain MRI is the closest distractor, yet unnecessary imaging delays early treatment during the recommended window.',
+   why: [
+     'A central upper motor neuron stroke spares forehead movement via bilateral cortical input and typically causes limb weakness, whereas complete left brow immobility with normal limbs indicates peripheral CN VII palsy.',
+     "Correct. With presentation at 24 hours—well inside CMAJ's 48-hour threshold—idiopathic Bell palsy warrants prompt oral corticosteroids plus routine eye protection to safeguard the cornea.",
+     'Testing for systemic causes such as sarcoidosis, Lyme disease, or Guillain-Barré syndrome applies to bilateral facial palsy rather than a typical unilateral presentation.',
+     'Bell palsy is diagnosed clinically without routine neuroimaging unless presentation is atypical, progressive, accompanied by new symptoms, or fails to recover; waiting for MRI unnecessarily delays early corticosteroid therapy.'
+   ],
+   cue: 'Unilateral brow-included palsy without vesicles (24 h) = clinical Bell palsy; CMAJ steroids <=48 h + corneal protection.',
+   refs: [
+     'FAC-2',
+     'FAC-6',
+     'FAC-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC3',
+   fk: 'FK6',
+   cog: 3,
+   diff: 2,
+   concept: 'umn-vs-lmn-facial-palsy',
+   sec: 'anat-cn-v-vii',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0174',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 41 years old',
+     cc: '"My left eye feels gritty after I was struck last week." (7 days)',
+     hx: [
+       'Blunt left periorbital injury from a tennis ball',
+       'Mild seasonal allergies; no medications'
+     ],
+     findings: [
+       'Blood pressure 120/76 mmHg; pulse 70 bpm',
+       'Normal visual acuity, full eye motility, and intact occlusion',
+       'Cotton wisp on left cornea produces no blink in either eye; right corneal touch produces brisk blinking bilaterally'
+     ]
+   },
+   stem: 'Disruption of which limb and trigeminal brainstem nucleus best explains this asymmetric reflex?',
+   choices: [
+     'Left facial nerve (efferent); trigeminal spinal nucleus',
+     'Left facial nerve (efferent); mesencephalic trigeminal nucleus',
+     'Left ophthalmic nerve (afferent); trigeminal spinal nucleus',
+     'Left ophthalmic nerve (afferent); mesencephalic trigeminal nucleus'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'In the corneal blink reflex, gentle corneal touch stimulates ophthalmic (V1) nasociliary sensory afferents that synapse in the trigeminal spinal nucleus, communicate across the reticular formation with the facial motor nucleus, and exit through CN VII motor efferents to contract orbicularis oculi bilaterally. Brisk bilateral blinking when touching the right cornea confirms that both left and right CN VII efferent limbs remain functional, whereas absent blinking on both sides after left corneal touch localizes the defect to the left V1 afferent limb. Choosing the left facial nerve with the trigeminal spinal nucleus is the most tempting error, but an isolated left CN VII efferent injury would still allow the right eye to blink when the left cornea is stimulated.',
+   why: [
+     'Although the blink arc relays through the trigeminal spinal nucleus, a left CN VII efferent defect would spare right-sided blinking during left corneal touch and fail to blink the left eye during right corneal touch.',
+     'Both elements are wrong: left CN VII successfully blinked the left eye upon right corneal touch, and the mesencephalic nucleus handles jaw proprioception rather than the corneal blink reflex.',
+     'Correct. Absent bilateral blinking from left corneal stimulation with intact blinking from right corneal touch localizes the break to the left V1 afferent limb, which normally synapses in the trigeminal spinal nucleus.',
+     'Although the left ophthalmic (V1) afferent limb is indeed impaired, the mesencephalic trigeminal nucleus processes musculoskeletal proprioceptive input rather than relaying the corneal blink reflex.'
+   ],
+   cue: 'Touch left, zero blink anywhere = left V1 afferent broken; arc runs V1 -> spinal V -> reticular formation -> VII.',
+   refs: [
+     'CNV-3',
+     'CNV-13',
+     'JNT-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC3',
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'trigeminal-anastomoses-tn-reflex',
+   sec: 'anat-cn-v-vii',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0175',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 54 years old',
+     cc: '"Food feels odd at the back right side of my throat." (3 weeks)',
+     hx: [
+       'Right pars nervosa resection 1 month ago',
+       'Hyperlipidemia; atorvastatin 20 mg daily'
+     ],
+     findings: [
+       'BP 128/80 mmHg; pulse 74 bpm',
+       'Right pharyngeal touch: no sensation or gag bilaterally',
+       'Left touch: intact sensation, bilateral palatal rise',
+       'Clear voice; midline tongue; symmetric shrug'
+     ]
+   },
+   stem: 'Which gag-reflex limb is disrupted, and what additional deficit most likely accompanies it?',
+   choices: [
+     'Right glossopharyngeal afferent; absent right posterior-tongue taste',
+     'Right vagal efferent; absent right posterior-tongue taste',
+     'Right glossopharyngeal afferent; weak right cricothyroid muscle',
+     'Right vagal efferent; weak right cricothyroid muscle'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'In the gag reflex, CN IX carries sensory afferent input from the posterior tongue and pharynx, while CN X executes the motor efferent contraction symmetrically. Here, absent sensation and zero bilateral gag from right pharyngeal touch—contrasted with normal bilateral palatal elevation from left pharyngeal touch, clear voice, and no nasal reflux—confirm intact vagal efferents and localize the injury to the right glossopharyngeal afferent limb near the pars nervosa, which also transmits taste from the right posterior third of the tongue. Selecting right glossopharyngeal afferent with weak cricothyroid contraction is a tempting distractor, yet cricothyroid motor supply travels via the external superior laryngeal branch of CN X rather than CN IX.',
+   why: [
+     'Correct. Absent bilateral gag and sensation on right stimulation despite normal bilateral elevation on left stimulation pinpoint a right CN IX afferent deficit, accompanied by lost taste on the right posterior third of the tongue.',
+     'Although posterior-tongue taste belongs to CN IX, bilateral palatal elevation during left pharyngeal stimulation plus clear voice and absent nasal reflux show that the right vagal efferent limb is intact.',
+     'Although the right glossopharyngeal afferent limb is impaired, the cricothyroid muscle is innervated by the external superior laryngeal nerve of CN X rather than CN IX.',
+     'Both halves fail: preserved bilateral elevation from left-sided testing rules out a right CN X efferent deficit, and cricothyroid weakness would indicate vagal rather than glossopharyngeal injury.'
+   ],
+   cue: 'Right touch -> no feel, no gag anywhere = CN IX afferent out (loses posterior-1/3 taste); left touch lifts both sides = CN X intact.',
+   refs: [
+     'CNX-1',
+     'CNX-3',
+     'CNX-4',
+     'CNX-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC3',
+   fk: 'FK1',
+   cog: 3,
+   diff: 3,
+   concept: 'vagus-motor-and-gag',
+   sec: 'anat-cn-ix-xii-taste',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0176',
+   lec: 'anat',
+   type: 'mcq',
+   fmt: 'least',
+   pbox: {
+     patient: 'Male, 62 years old',
+     cc: '"My tongue feels clumsy and my speech has grown slurred." (3 months)',
+     hx: [
+       'Hypertension treated with lisinopril 10 mg daily',
+       'Nonsmoker; no prior neck surgery or dental trauma'
+     ],
+     findings: [
+       'Blood pressure 130/80 mmHg; pulse 68 bpm',
+       'Brain MRI reveals a small schwannoma confined strictly to the right hypoglossal canal',
+       'Soft palate rises symmetrically; shoulder shrug is symmetric'
+     ]
+   },
+   stem: 'Which clinical finding is LEAST likely to result from this isolated right hypoglossal canal lesion?',
+   choices: [
+     'Right-sided tongue atrophy with fasciculations',
+     'Postswallow residue from weak propulsion',
+     'Dysarthria with rightward tongue deviation',
+     'Impaired right posterior-tongue taste'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'The hypoglossal nerve (CN XII) exits the skull alone through the hypoglossal canal as a purely somatic motor nerve to intrinsic and extrinsic tongue muscles (except palatoglossus). An isolated infranuclear mass such as a schwannoma inside the right hypoglossal canal produces rightward tongue deviation, ipsilateral atrophy and fasciculations, dysarthria, and impaired bolus propulsion causing postswallow oral residue. Postswallow residue is the most tempting wrong choice because students link swallowing purely to CN IX and X, yet poor lingual driving force from CN XII palsy leaves oral residue while posterior-tongue taste travels solely via CN IX through the jugular foramen.',
+   why: [
+     'Chronic unilateral infranuclear CN XII denervation characteristically produces ipsilateral muscle atrophy and lingual fasciculations.',
+     'Weak lingual pressure and poor bolus propulsion from hypoglossal palsy lead to premature posterior spill and postswallow oral residue.',
+     'Infranuclear right CN XII palsy causes dysarthria and protruded tongue deviation toward the lesioned right side.',
+     'Correct. Posterior-third tongue taste is conveyed by the glossopharyngeal nerve (CN IX) exiting via the jugular foramen, not by the purely motor CN XII inside the hypoglossal canal.'
+   ],
+   cue: 'Hypoglossal canal holds purely motor CN XII only—atrophy, fasciculations, deviation, and oral residue fit; taste belongs to VII/IX/X.',
+   refs: [
+     'CNX-1',
+     'CNX-7',
+     'CNX-8',
+     'CNX-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC3',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'hypoglossal-lmn-lesion',
+   sec: 'anat-cn-ix-xii-taste',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0177',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 52 years old',
+     cc: '"Stabbing pain shoots into my left ear when I swallow, with near-fainting." (4 months)',
+     hx: [
+       'Hypothyroidism; levothyroxine 50 mcg daily',
+       'No recent dental care or ear vesicles'
+     ],
+     findings: [
+       'BP 124/76 mmHg; pulse 72 bpm',
+       'Normal teeth, mucosa, sensation, and smile',
+       'Elongated left styloid process on panoramic radiograph'
+     ]
+   },
+   stem: 'Irritation of which cranial nerve pathway explains both the throat-and-ear pain and the near-syncopal episodes?',
+   choices: [
+     'Vagus nerve supplying the external ear, palate, and larynx',
+     'Mandibular nerve supplying lower teeth, chin, and anterior tongue',
+     'Glossopharyngeal nerve supplying tonsil, middle ear, and carotid sinus',
+     'Facial nerve supplying posterior concha, anterior tongue, and lacrimal gland'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Swallowing-provoked paroxysmal pain radiating to the ear, tonsil, or tongue base alongside an elongated styloid process and near-syncope typifies glossopharyngeal neuralgia secondary to Eagle syndrome. Irritation of CN IX activates both general sensory fibers (tonsil, pharynx, middle ear, eardrum) and visceral baroreceptor afferents from the carotid sinus, which can precipitate cough or syncope. The vagus nerve is the most tempting distractor because it also innervates part of the ear canal and larynx, yet swallowing-triggered ear-and-tonsil paroxysms coupled with carotid baroreceptor syncope specifically implicate CN IX.',
+   why: [
+     "Although CN X supplies external ear canal sensation (Arnold's nerve) and laryngeal motor fibers, swallowing-triggered tonsil/ear pain with baroreceptor-mediated syncope and an elongated styloid process characterizes CN IX irritation.",
+     'Mandibular V3 conveys lower dental, chin, and anterior-tongue general sensation and does not mediate tonsillar pain or carotid sinus syncope.',
+     'Correct. CN IX carries general sensation from the tonsil, pharynx, and middle ear plus visceral baroreceptor input from the carotid sinus; irritation by an elongated styloid process (Eagle syndrome) produces glossopharyngeal neuralgia and potential syncope.',
+     'Facial nerve fibers serve posterior concha sensation, anterior-tongue taste, and lacrimal secretomotor function rather than swallowing-triggered tonsillar pain or carotid sinus baroreceptor reflexes.'
+   ],
+   cue: 'Elongated styloid + swallow-triggered ear/throat shock + fainting = Eagle syndrome (CN IX + carotid sinus baroreceptors).',
+   refs: [
+     'CNV-8',
+     'CNX-1',
+     'CNX-3',
+     'CNX-5',
+     'FAC-1',
+     'FAC-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC3',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'jugular-foramen-syndromes',
+   sec: 'anat-cn-ix-xii-taste',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0178',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 29 years old',
+     cc: '"My jaw muscles feel tired after chewing crusty bread." (6 months)',
+     hx: [
+       'Nocturnal clenching reported by partner; no trauma',
+       'Takes occasional ibuprofen; no drug allergies'
+     ],
+     findings: [
+       'Blood pressure 114/72 mmHg; pulse 68 bpm',
+       'Maximum opening 46 mm without TMJ clicking or crepitus',
+       'Active left lateral excursion moves smoothly without occlusal interference'
+     ]
+   },
+   stem: 'Which combination of primary masticatory muscles contracts to produce active leftward mandibular excursion?',
+   choices: [
+     'Right temporalis, left medial pterygoid, and left lateral pterygoid',
+     'Left temporalis, left medial pterygoid, and right lateral pterygoid',
+     'Right temporalis, right medial pterygoid, and left lateral pterygoid',
+     'Left temporalis, right medial pterygoid, and right lateral pterygoid'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'During active lateral mandibular excursion, the temporalis pulls the mandible toward the same (ipsilateral) side, whereas both the medial pterygoid and lateral pterygoid deflect the mandible toward the opposite (contralateral) side. Consequently, gliding the chin smoothly to the left requires coordinated contraction of the left temporalis together with the right medial pterygoid and right lateral pterygoid. Combining left temporalis, left medial pterygoid, and right lateral pterygoid is the most tempting distractor because students misclassify the medial pterygoid as acting ipsilaterally alongside another jaw elevator.',
+   why: [
+     'This exact mirror combination produces rightward rather than leftward mandibular excursion because each muscle drives the jaw opposite the intended direction.',
+     'Although the left temporalis and right lateral pterygoid shift the chin left, the medial pterygoid acts contralaterally, so the left medial pterygoid would push the mandible right.',
+     'The right temporalis and left lateral pterygoid both push the jaw right rather than left; only the right medial pterygoid pulls toward the left.',
+     'Correct. Ipsilateral left temporalis contraction pairs with contralateral right medial pterygoid and right lateral pterygoid contraction to move the mandible to the left.'
+   ],
+   cue: 'Go LEFT = LEFT temporalis (same side) + RIGHT pterygoids (both medial and lateral pull opposite).',
+   refs: [
+     'MUS-1',
+     'MUS-2',
+     'MUS-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC33',
+   fk: 'FK1',
+   cog: 3,
+   diff: 2,
+   concept: 'mastication-muscle-actions',
+   sec: 'anat-mastication-tmj',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0179',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 26 years old',
+     cc: '"My right jaw clicks when I open wide, with no pain." (3 years)',
+     hx: [
+       'Presenting for routine dental prophylaxis',
+       'No history of jaw locking, trauma, or bruxism'
+     ],
+     findings: [
+       'Blood pressure 112/70 mmHg; pulse 66 bpm',
+       'Maximum unassisted opening 47 mm with straight midline path',
+       'Reproducible right TMJ opening and closing clicks; no crepitus or tenderness'
+     ]
+   },
+   stem: 'Which stretched structures underlie this disc position, and what is the typical long-term risk of permanent closed locking?',
+   choices: [
+     'Discal collateral ligaments and inferior retrodiscal lamina; low risk',
+     'Discal collateral ligaments and inferior retrodiscal lamina; high risk',
+     'Sphenomandibular and stylomandibular accessory ligaments; low risk',
+     'Sphenomandibular and stylomandibular accessory ligaments; high risk'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'Painless reciprocal opening and closing clicking with full 47 mm range of motion describes TMJ disc displacement with reduction (DDWR), seen in roughly 33% of asymptomatic adults and 41% of TMD clinical diagnoses. Elongation of the discal collateral ligaments (which anchor the disc directly onto the condyle) and the inferior retrodiscal lamina, accompanied by posterior-band thinning, permits anterior disc displacement that recaptures during opening. Expecting a high risk of permanent locking is the most tempting distractor, yet most DDWR cases stay stable without progressing to non-reducing displacement (only about 6.5% progressed in one cited longitudinal cohort).',
+   why: [
+     'Correct. Anterior disc displacement reflects elongated discal collateral ligaments, a lengthened inferior retrodiscal lamina, and posterior-band thinning, while most reducing clicks remain stable without locking.',
+     'Although discal collateral and inferior retrodiscal lamina elongation cause DDWR, progression to permanent non-reducing closed locking is uncommon rather than high risk (~6.5% in one cited cohort).',
+     'Although permanent locking risk is low, the sphenomandibular and stylomandibular accessory ligaments restrain excessive condylar translation and mandibular protrusion rather than securing the disc onto the condyle.',
+     'Both halves fail: those extracapsular accessory ligaments do not hold the articular disc onto the condyle, and most asymptomatic DDWR cases do not progress to closed locking.'
+   ],
+   cue: 'DDWR = stretched discal collaterals + inferior retrodiscal lamina; painless click usually stays stable (~6.5% lock).',
+   refs: [
+     'JNT-5',
+     'JNT-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC3',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'tmj-compartments-and-ligaments',
+   sec: 'anat-mastication-tmj',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0180',
+   lec: 'anat',
+   type: 'mcq',
+   fmt: 'except',
+   pbox: {
+     patient: 'Male, 42 years old',
+     cc: '"Heavy bleeding restarted from my right palate and nose." (6 hours)',
+     hx: [
+       'Le Fort I maxillary osteotomy 10 days ago',
+       'No bleeding disorder or anticoagulant therapy'
+     ],
+     findings: [
+       'Blood pressure 110/68 mmHg; pulse 98 bpm',
+       'Endoscopy reveals brisk right posterior nasal oozing',
+       'Angiography localizes hemorrhage to third-segment maxillary artery branches in the pterygopalatine fossa'
+     ]
+   },
+   stem: 'Each of the following arteries branches from the third segment of the maxillary artery inside the pterygopalatine fossa EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Posterior superior alveolar artery',
+     'Ascending pharyngeal artery',
+     'Greater palatine artery',
+     'Sphenopalatine artery'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: "A Le Fort I fracture or osteotomy crosses the lower pterygoid plates, endangering the maxillary artery's third segment within the pterygopalatine fossa and risking severe bleeding or pseudoaneurysm requiring embolization. That segment divides into the posterior superior alveolar, infraorbital, Vidian canal, descending pharyngeal, palatine (greater and lesser), and terminal sphenopalatine arteries. The ascending pharyngeal artery is a classic distractor because its name mimics the fossa's descending pharyngeal branch, yet it arises directly from the external carotid artery (and is notably implicated in post-UPPP bleeding).",
+   why: [
+     'The posterior superior alveolar artery arises from the third segment of the maxillary artery within the pterygopalatine fossa.',
+     'Correct. The ascending pharyngeal artery is a direct branch of the external carotid artery, unlike the descending pharyngeal artery that arises inside the pterygopalatine fossa.',
+     "The greater (and lesser) palatine arteries arise from the maxillary artery's third segment inside the pterygopalatine fossa.",
+     "The sphenopalatine artery is the terminal branch of the maxillary artery's third segment exiting through the sphenopalatine foramen."
+   ],
+   cue: 'PPF holds DESCENDING pharyngeal; ASCENDING pharyngeal branches straight off the external carotid.',
+   refs: [
+     'MFX-12',
+     'VAS-1',
+     'VAS-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC33',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'maxillary-artery-course-ppf',
+   sec: 'anat-vessels-lymph',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0181',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 51 years old',
+     cc: '"My right eye bulges and aches with a throbbing headache." (2 days)',
+     hx: [
+       'Recent nasal congestion and right maxillary sinus pressure',
+       'Untreated periapical abscess at tooth 2',
+       'Hypertension treated with amlodipine 5 mg daily'
+     ],
+     findings: [
+       'Temperature 39.1 °C; blood pressure 94/58 mmHg; pulse 116 bpm',
+       'Right proptosis, chemosis, periorbital edema, ophthalmoplegia',
+       'Reduced right forehead sensation'
+     ]
+   },
+   stem: 'What share of septic cavernous sinus thrombosis cases is odontogenic, and which skull opening transmits CN III, IV, VI, and V1 to the orbit?',
+   choices: [
+     'About 25%–40%; superior orbital fissure',
+     'About 25%–40%; inferior orbital fissure',
+     'Fewer than 10%; inferior orbital fissure',
+     'Fewer than 10%; superior orbital fissure'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Fever, hypotension, tachycardia, proptosis, chemosis, ophthalmoplegia, and forehead sensory loss indicate septic cavernous sinus thrombosis (CST). Severe odontogenic infections account for fewer than 10% of septic CST cases, whereas 25%–40% is the mortality rate quoted for descending necrotizing mediastinitis—the most tempting numerical distractor. Cranial nerves III, IV, VI, and V1 exit the cranium through the superior orbital fissure alongside the superior ophthalmic vein, unlike the infraorbital branch of V2 that reaches the orbit via the inferior orbital fissure.',
+   why: [
+     'Although CN III, IV, VI, and V1 traverse the superior orbital fissure, 25%–40% refers to mortality from descending necrotizing mediastinitis rather than the odontogenic share of septic CST.',
+     'Both halves fail: odontogenic sources cause fewer than 10% of septic CST cases, and the inferior orbital fissure transmits the infraorbital branch of V2 rather than CN III, IV, VI, and V1.',
+     'Although fewer than 10% of septic CST cases are odontogenic, the inferior orbital fissure conveys the infraorbital branch of V2 into the orbit rather than CN III, IV, VI, and V1.',
+     'Correct. Severe odontogenic infections represent under 10% of septic CST cases, and CN III, IV, VI, and V1 pass through the superior orbital fissure together with the superior ophthalmic vein.'
+   ],
+   cue: 'Odontogenic septic CST <10% (25–40% is mediastinitis mortality); III, IV, VI, V1 + ophthalmic vein use SUPERIOR orbital fissure.',
+   refs: [
+     'CNV-2',
+     'CNV-5',
+     'ODI-13',
+     'ODI-14'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK6',
+   cog: 2,
+   diff: 2,
+   concept: 'cavernous-sinus-venous-spread',
+   sec: 'anat-vessels-lymph',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0182',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 61 years old',
+     cc: '"A deep lump formed under my jaw." (6 weeks)',
+     hx: [
+       'Right oral tongue carcinoma resected 14 months ago',
+       'Standard neck dissection of levels I through III',
+       'Hypertension managed with amlodipine'
+     ],
+     findings: [
+       'Healed tongue scar without mucosal ulceration',
+       '1.1 cm deep nodule near the hyoid greater horn and hyoglossus muscle',
+       'No contralateral cervical lymphadenopathy'
+     ]
+   },
+   stem: 'Which nodal group and lymphatic route best explain this recurrence?',
+   choices: [
+     'Anterolateral lingual node passing through the mylohyoid to level I',
+     'Submental lymph node draining the lateral oral tongue margin',
+     'Parahyoid lingual node running above the mylohyoid to level II',
+     'Retropharyngeal node receiving direct drainage from the oral tongue'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Lingual lymph nodes are inconstant, in-transit nodes positioned along collecting vessels connecting oral tongue tissue to cervical levels I and II, so standard neck dissections frequently omit them and risk locoregional recurrence. A deep nodule near the hyoid greater horn and hyoglossus corresponds to a parahyoid lingual node along the posterior lateral pathway, which travels superior to the mylohyoid without piercing it straight toward level II (jugulodigastric node). Anterolateral (paraglandular) lingual nodes are the closest trap because they are also in-transit lingual nodes, yet they sit anteriorly beside the sublingual gland along the route piercing the mylohyoid to level I.',
+   why: [
+     'Choosing anterolateral lingual nodes recognizes in-transit recurrence risk, but these paraglandular nodes lie anteriorly near the sublingual gland along the pathway crossing through the mylohyoid to level I rather than posteriorly by the hyoglossus.',
+     'Submental nodes mainly collect lymph from the anterior tip, whereas lateral oral tongue lesions drain first to submandibular and jugulodigastric basins.',
+     'Correct. Parahyoid lingual lymph nodes lie near the hyoid greater horn on the posterior lateral pathway traveling above the mylohyoid toward the hyoglossus and level II, making them susceptible to being left behind in routine neck dissections.',
+     'Retropharyngeal lymph nodes lie suprahyoid ventral to the longus colli muscles and show only occasional involvement from posterior tongue base carcinoma rather than primary lateral oral tongue drainage.'
+   ],
+   cue: 'Lingual nodes (in-transit, often missed): anterolateral = sublingual gland, pierces mylohyoid to I; parahyoid = greater horn, above mylohyoid to II.',
+   refs: [
+     'LYM-6',
+     'LYM-4',
+     'LYM-5',
+     'FSP-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'tongue-lymphatic-drainage',
+   sec: 'anat-vessels-lymph',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0183',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 48 years old',
+     cc: '"My lower jaw and neck swelled fast." (3 days)',
+     hx: [
+       'Carious tooth 31',
+       'Type 2 diabetes on metformin',
+       'No medication allergies'
+     ],
+     findings: [
+       'Temperature 38.8 °C; firm bilateral submandibular swelling, raised floor',
+       'MRI: non-enhancing bilateral collections, low ADC'
+     ]
+   },
+   stem: 'After airway protection, which plan addresses the submandibular collections and interspace route?',
+   choices: [
+     'Extraoral transcervical drainage; spaces connect behind the mylohyoid',
+     'Intraoral mucosal drainage; spaces connect behind the mylohyoid',
+     'Extraoral transcervical drainage; spaces connect beneath the frenulum',
+     'Antibiotics without incision; low ADC reflects reversible cellulitis'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: "Bilateral submandibular and sublingual involvement from a mandibular molar with an elevated oral floor reflects Ludwig's angina, and non-enhancing MRI collections with low ADC signal drainable purulent abscesses rather than cellulitis. The mylohyoid separates the superior sublingual spaces from the inferior submandibular space, yet these compartments communicate freely behind the mylohyoid's posterior free edge (and through muscular defects); once pus occupies the submandibular compartment, drainage requires an extraoral transcervical incision through neck skin. Naming the frenulum is the closest trap because the two sublingual spaces do link beneath the lingual frenulum, whereas sublingual-to-submandibular communication occurs posteriorly around the mylohyoid.",
+   why: [
+     "Correct. Low ADC in non-enhancing collections points to drainable abscesses; submandibular collections require extraoral transcervical drainage, and they communicate freely with the sublingual spaces past the mylohyoid's free posterior margin.",
+     'Intraoral mucosal access is typically suited to sublingual collections situated above the mylohyoid, whereas inferior submandibular abscesses require extraoral transcervical drainage despite free communication behind the mylohyoid.',
+     'Although submandibular abscesses require extraoral transcervical drainage, the midline passage beneath the lingual frenulum links the left and right sublingual spaces to each other rather than joining sublingual to submandibular compartments.',
+     'Deferring incision misreads the diffusion MRI criterion, because restricted diffusion (low ADC) inside a non-enhancing fluid collection indicates a drainable purulent abscess rather than reversible cellulitis.'
+   ],
+   cue: 'Sublingual-sublingual = under frenulum (intraoral); sublingual-submandibular = behind mylohyoid (extraoral neck); low ADC = abscess!',
+   refs: [
+     'FSP-6',
+     'FSP-7',
+     'ODI-9'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC19',
+   fk: 'FK6',
+   cog: 3,
+   diff: 3,
+   concept: 'ludwig-angina-bilateral-spaces',
+   sec: 'anat-fascial-spaces',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0184',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 36 years old',
+     cc: '"Swallowing hurts and my neck feels stiff." (5 days)',
+     hx: [
+       'Untreated tooth 17 pericoronitis',
+       'Asthma on albuterol',
+       'No prior neck surgery'
+     ],
+     findings: [
+       'Temperature 38.5 °C; trismus, medial pharyngeal wall bulge',
+       'CT: parapharyngeal fluid extending behind buccopharyngeal fascia, halting at T4'
+     ]
+   },
+   stem: 'Which borders bound the parapharyngeal space anteriorly and laterally, and which midline space terminates at T4?',
+   choices: [
+     'Anterior: cervical vertebrae; lateral: parotid gland; midline: danger space',
+     'Anterior: pterygomandibular raphe; lateral: pharyngeal constrictors; midline: prevertebral space',
+     'Anterior: parotid gland; lateral: medial pterygoid; midline: true retropharyngeal space',
+     'Anterior: pterygomandibular raphe; lateral: parotid gland; midline: true retropharyngeal space'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Mandibular third molar infections can pass via the pterygomandibular space into the parapharyngeal (lateral pharyngeal) space and posteromedially into the retropharyngeal region. The parapharyngeal space faces the medial pterygoid and pterygomandibular raphe in front, the parotid gland laterally, and the vertebral column with paravertebral muscles behind. Fluid resting behind the buccopharyngeal fascia and halting near T4 occupies the true retropharyngeal space, where fusion of the visceral and alar fasciae obliterates the compartment (T1–T6, usually around T4), making the swapped parotid/medial pterygoid choice the closest trap because it identifies the right midline space while reversing anterior and lateral walls.',
+   why: [
+     'Cervical vertebrae and paravertebral muscles form the posterior—not anterior—wall of the parapharyngeal space, and the danger space continues past T4 through the posterior mediastinum to the diaphragm.',
+     'Pharyngeal constrictors invested by middle cervical fascia sit medial rather than lateral to the parapharyngeal space, and the prevertebral space extends uninterrupted from skull base to coccyx rather than halting at T4.',
+     'Although T4 termination identifies the true retropharyngeal space, this option reverses two parapharyngeal boundaries: the parotid gland lies laterally and the medial pterygoid (with pterygomandibular raphe) lies anteriorly.',
+     'Correct. The parapharyngeal space meets the pterygomandibular raphe and medial pterygoid anteriorly and the parotid gland laterally, while the true retropharyngeal space terminates where the alar and visceral fasciae fuse near T4.'
+   ],
+   cue: 'Parapharyngeal walls: anterior = raphe/medial pterygoid, posterior = spine, lateral = parotid; true RPS stops ~T4, danger hits diaphragm.',
+   refs: [
+     'FSP-3',
+     'FSP-4',
+     'FSP-5',
+     'FSP-1',
+     'ODI-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC19',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'parapharyngeal-fascia-compartments',
+   sec: 'anat-fascial-spaces',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0185',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 44 years old',
+     cc: '"My right cheek feels dry inside when eating." (2 months)',
+     hx: [
+       'Right skull-base schwannoma evaluated by neurosurgery',
+       'Chronic migraine treated with sumatriptan',
+       'No facial surgery or trauma'
+     ],
+     findings: [
+       'Symmetric forehead raising, eye closure, and smile',
+       'MRI: 9 mm mass below foramen ovale, medial to V3, anterior to medial pterygoid',
+       'Normal eye lubrication bilaterally'
+     ]
+   },
+   stem: 'Compression of the autonomic ganglion at this site most directly reduces which secretion?',
+   choices: [
+     'Predominantly mucous saliva entering via sublingual floor ducts',
+     'Serous saliva exiting opposite the maxillary second molar',
+     'Seromucous saliva exiting beside the lingual frenulum',
+     'Lacrimal tears and secretions from palatal mucosa'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: "A mass inferior to foramen ovale, just medial to V3, anterior to medial pterygoid, and lateral to the cartilaginous auditory tube compresses the otic ganglion. That ganglion relays preganglionic CN IX parasympathetic fibers (via Jacobson's tympanic and lesser petrosal nerves) onto postganglionic auriculotemporal fibers serving the parotid gland, which consists purely of serous acini draining across the masseter and buccinator through Stensen's duct opposite the maxillary second molar. Seromucous saliva at the lingual frenulum is the closest trap because it represents a major salivary gland, yet submandibular secretion depends on the submandibular ganglion via chorda tympani (CN VII) rather than the otic ganglion.",
+   why: [
+     "Predominantly mucous saliva entering through ducts of Rivinus and Bartholin's duct derives from the sublingual gland, whose parasympathetic relay runs via the chorda tympani (CN VII) and submandibular ganglion.",
+     "Correct. A lesion at these landmarks compresses the otic ganglion, impairing parasympathetic drive to the purely serous parotid gland and reducing watery flow from Stensen's duct opposite the maxillary second molar.",
+     "Mixed seromucous saliva draining through Wharton's duct opens beside the lingual frenulum via the sublingual caruncle and originates from the submandibular gland, supplied by the submandibular ganglion medial to that gland.",
+     'Lacrimal and palatal gland secretomotor fibers synapse in the pterygopalatine ganglion inside the pterygopalatine fossa (not below foramen ovale), consistent with preserved bilateral eye lubrication.'
+   ],
+   cue: 'Otic ganglion (below foramen ovale, medial to V3) -> parotid -> purely serous saliva opposite maxillary 2nd molar.',
+   refs: [
+     'CNX-2',
+     'SAL-1',
+     'SAL-3',
+     'SAL-4',
+     'SAL-5',
+     'FAC-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK1',
+   cog: 3,
+   diff: 3,
+   concept: 'parotid-anatomy-and-otic-frey',
+   sec: 'anat-salivary',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0186',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 38 years old',
+     cc: '"My mouth suddenly feels thick and sticky." (15 minutes)',
+     hx: [
+       'Awaiting surgical removal of impacted tooth 17',
+       'Severe dental anxiety with no daily medications',
+       'No history of radiation therapy'
+     ],
+     findings: [
+       'Heart rate 108/min; blood pressure 138/86 mmHg',
+       'Small amount of thick, viscous saliva pooling orally',
+       'No salivary gland swelling or tenderness'
+     ]
+   },
+   stem: 'Which autonomic ganglion, receptor, and intracellular messenger primarily drive this protein-rich salivary secretion?',
+   choices: [
+     'Submandibular ganglion; M3 receptor; cyclic AMP',
+     'Superior cervical ganglion; M1 receptor; IP3 and calcium',
+     'Otic ganglion; beta-1 receptor; IP3 and calcium',
+     'Superior cervical ganglion; beta-1 receptor; cyclic AMP'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Acute anxiety triggers sympathetic output from cell bodies in the superior cervical ganglion, whose postganglionic axons travel along blood vessels branching from the external carotid plexus to release norepinephrine onto beta-1 adrenergic receptors. Beta-1 activation raises intracellular cyclic AMP to yield smaller volumes of protein-rich saliva, while contractile myoepithelial cells assist expulsion through intercalated, striated, and main excretory ducts. Pairing the superior cervical ganglion with M1 receptors and IP3/calcium is the closest trap because it names the correct sympathetic ganglion, yet M1 (alongside M3) receptors and IP3/calcium mediate parasympathetic watery secretion rather than sympathetic protein-rich output.',
+   why: [
+     'The submandibular ganglion relays CN VII parasympathetic fibers to M3 (and M1) muscarinic receptors coupled to IP3/calcium signaling for watery high-volume flow rather than cyclic AMP.',
+     'Although postganglionic sympathetic fibers originate in the superior cervical ganglion, M1 muscarinic receptors and IP3/calcium signaling belong to parasympathetic control of the submandibular gland rather than sympathetic secretion.',
+     'The otic ganglion relays CN IX parasympathetic fibers to parotid M3 receptors via IP3/calcium rather than sympathetic beta-1 adrenergic stimulation.',
+     'Correct. Sympathetic neurons in the superior cervical ganglion course via the external carotid plexus to release norepinephrine onto beta-1 receptors, activating cyclic AMP signaling for protein-rich saliva.'
+   ],
+   cue: 'Sympathetic = SCG -> external carotid plexus -> NE -> beta-1 -> cAMP -> thick protein-rich saliva.',
+   refs: [
+     'SAL-5',
+     'SAL-6',
+     'CNX-2'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC3',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'salivary-glands-autonomic-histology',
+   sec: 'anat-salivary',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0187',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 9 years old',
+     cc: '"Her chin shifts left when she opens wide." (1 year)',
+     hx: [
+       'Left jaw trauma at age 3',
+       'No systemic arthritis or medications',
+       'Normal deciduous tooth exfoliation'
+     ],
+     findings: [
+       'Leftward mandibular deviation on maximum opening',
+       'Panoramic radiograph: shortened left condylar neck and ramus',
+       'Normal mandibular body height bilaterally'
+     ]
+   },
+   stem: 'Which embryonic ossification pattern contrasts the mandibular body with the condylar, coronoid, and angular processes?',
+   choices: [
+     "Body replaces Meckel's cartilage endochondrally; all three processes ossify intramembranously",
+     'Body ossifies intramembranously; all three processes ossify endochondrally',
+     "Body and all three processes ossify endochondrally from Meckel's cartilage",
+     'Body and all three processes ossify intramembranously without any cartilage'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: "Although cranial neural crest cells form nearly all craniofacial bones, the mandible uses two different ossification mechanisms. Its body (dentary bone) differentiates directly into osteoblasts by intramembranous ossification while the intermediate segment of Meckel's cartilage serves only as a temporary template and degenerates; by contrast, the mandibular symphysis and secondary cartilage sites at the condylar, coronoid, and angular processes ossify endochondrally. Assuming Meckel's cartilage converts endochondrally into the mandibular body is the closest trap because it confuses a transient cartilaginous scaffold with a long-bone growth model.",
+   why: [
+     "Meckel's cartilage degenerates in its middle segment rather than converting into the mandibular body, and the condylar, coronoid, and angular processes form via endochondral rather than intramembranous ossification.",
+     'Correct. First-arch cranial neural crest cells produce the mandibular body by intramembranous ossification without a cartilage intermediate, whereas secondary cartilages at the condylar, coronoid, and angular processes undergo endochondral ossification.',
+     "Neither the mandibular body nor the condylar, coronoid, and angular processes arise by direct endochondral replacement of Meckel's cartilage; the body ossifies intramembranously and those processes develop from secondary cartilages.",
+     'Only the mandibular body (along with the maxilla, zygomatic, and squamous temporal bones) ossifies intramembranously, whereas the symphysis and condylar, coronoid, and angular processes undergo endochondral ossification.'
+   ],
+   cue: "Mandible = body intramembranous (Meckel's resorbs as scaffold); symphysis + condylar, coronoid, angular = endochondral!",
+   refs: [
+     'EMB-3',
+     'EMB-1'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'neural-crest-vs-non-crest-origins',
+   sec: 'anat-embryo-clefts',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0188',
+   lec: 'anat',
+   type: 'mcq',
+   fmt: 'not',
+   pbox: {
+     patient: 'Boy, 5 years old',
+     cc: '"His left jaw is smaller and chewing is weak." (since birth)',
+     hx: [
+       'Evaluated in craniofacial clinic for congenital asymmetry',
+       'Uncomplicated full-term delivery',
+       'No daily medications or drug allergies'
+     ],
+     findings: [
+       'Left mandibular hypoplasia with mild weakness during clenching',
+       'CBCT shows unilateral malleus malformation',
+       'Symmetric forehead movement and smile bilaterally'
+     ]
+   },
+   stem: 'These clinical findings localize to the first pharyngeal arch. Which muscle does NOT derive from this arch?',
+   choices: [
+     'Mylohyoid muscle',
+     'Tensor tympani muscle',
+     'Stylopharyngeus muscle',
+     'Tensor veli palatini muscle'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'The first pharyngeal (mandibular) arch, innervated by CN V3, gives rise to both tensor muscles (tympani and veli palatini), the anterior digastric belly, mylohyoid, and the four masticatory muscles, alongside skeletal elements such as the malleus and incus (symmetric facial movement confirms the second-arch CN VII muscles are spared). Stylopharyngeus is the exception because it arises from the third pharyngeal (carotid) arch and receives CN IX rather than CN V3. Tensor veli palatini is the closest trap because students often assign all palatal muscles to CN X, yet tensor veli palatini derives from the first arch and is supplied by CN V3.',
+   why: [
+     "The mylohyoid muscle arises from the first pharyngeal arch and is innervated by CN V3, matching the arch involved in this boy's clinical findings.",
+     'Tensor tympani originates from the first pharyngeal arch (CN V3), accompanying the first-arch malleus rather than the second-arch stapedius (CN VII).',
+     'Correct. Stylopharyngeus develops from the third pharyngeal arch (innervated by CN IX) alongside the greater horn and lower portion of the hyoid bone, not from the first arch.',
+     'Tensor veli palatini is a first-pharyngeal-arch derivative innervated by CN V3, unlike the third-arch stylopharyngeus.'
+   ],
+   cue: '1st arch (CN V3) = mastication, mylohyoid, ant. digastric, both tensors (tympani, veli palatini); stylopharyngeus = 3rd (CN IX).',
+   refs: [
+     'EMB-2',
+     'EMB-5',
+     'EMB-4'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK1',
+   cog: 1,
+   diff: 2,
+   concept: 'pharyngeal-arches-derivatives',
+   sec: 'anat-embryo-clefts',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0189',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male infant, 2 weeks old',
+     cc: '"His breathing gets noisy when lying flat." (2 weeks)',
+     hx: [
+       'Full-term birth with normal newborn screening',
+       'Normal serum calcium and no cardiac murmur',
+       'Difficulty sealing around bottle nipple'
+     ],
+     findings: [
+       'Severe micrognathia with glossoptosis',
+       'Isolated cleft palate',
+       'Symmetric zygomas and external ears; no lower lip pits'
+     ]
+   },
+   stem: "Which condition and underlying mechanism best account for this infant's cleft palate?",
+   choices: [
+     'Pierre Robin sequence; high tongue blocks palatal shelf closure',
+     'Treacher Collins syndrome; TCOF1 defect impairs neural crest survival',
+     'Van der Woude syndrome; dominant IRF6 loss-of-function variant',
+     'Hemifacial microsomia; disturbed first- and second-arch blood flow'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: 'The triad of micrognathia, glossoptosis, and airway obstruction accompanied by an isolated cleft palate defines Pierre Robin sequence, a pathogenetic cascade in which the hypoplastic mandible prevents normal tongue descent and keeps it superiorly between the palatal shelves to mechanically disrupt palatal closure. Normal serum calcium and absence of a cardiac murmur argue against 22q11.2 deletion involving third- and fourth-pouch thymus/parathyroid anomalies. Treacher Collins syndrome is the closest trap because it also produces mandibular hypoplasia and severe clefting, yet symmetric zygomas and normal external ears exclude its characteristic bilateral malar hypoplasia and ear malformations.',
+   why: [
+     'Correct. Pierre Robin sequence comprises micrognathia, glossoptosis, and breathing difficulty; the small mandible prevents the tongue from descending, mechanically blocking palatal shelf closure and producing an isolated cleft palate.',
+     'Treacher Collins syndrome (TCOF1 mutation impairing cranial neural crest initiation, proliferation, and survival) features zygomatic hypoplasia and external/middle ear anomalies with hearing impairment, which are absent here.',
+     'Van der Woude syndrome (the most common monogenic cleft syndrome) arises from dominant IRF6 loss-of-function changes and is classically distinguished by lower lip pits or fistulae rather than micrognathia and glossoptosis.',
+     'Hemifacial microsomia (with Goldenhar as its extended spectrum) produces unilateral or asymmetric hypoplasia of the jaws, ears, and CN V/VII—often linked to disturbed craniofacial blood flow—rather than symmetric facial structures.'
+   ],
+   cue: 'Pierre Robin = micrognathia -> glossoptosis/airway issues -> tongue trapped high -> mechanical cleft palate!',
+   refs: [
+     'EMB-11',
+     'EMB-10',
+     'EMB-6'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK4',
+   cog: 3,
+   diff: 2,
+   concept: 'pharyngeal-pouches-and-syndromes',
+   sec: 'anat-embryo-clefts',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0190',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Girl, 11 years old',
+     cc: '"Fluid leaks from my neck." (1 year)',
+     hx: [
+       'Worse during viral colds',
+       'No hearing loss or preauricular pits',
+       'Normal childhood growth'
+     ],
+     findings: [
+       '2.5 cm nontender mass along right anterior sternocleidomastoid',
+       'Pinpoint skin opening; fixed on swallowing',
+       'No midline mass'
+     ]
+   },
+   stem: 'Which corridor carries a complete fistula from this lesion internally?',
+   choices: [
+     'Lateral to parotid and CN VII to external auditory canal',
+     'Between internal and external carotids, deep to CN VII, to oropharynx',
+     'Between internal and external carotids, superficial to CN VII, to piriform sinus',
+     'Through anterior midline past hyoid bone to tongue foramen cecum'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'A lateral neck mass along the anterior sternocleidomastoid border with a draining skin tract that stays fixed during swallowing typifies a second branchial cleft anomaly (67%–93% of branchial lesions), while normal hearing and absent preauricular pits argue against branchio-oto-renal syndrome (EYA1 mutation). Its complete fistula ascends between the internal and external carotid arteries, passes deep to CN VII and superficial to CN IX and CN XII, and opens internally into the oropharynx. Naming the piriform sinus is the closest trap because it confuses the carotid corridor with rare third/fourth branchial sinus tracts, which typically present in the lower left neck.',
+   why: [
+     'First branchial cleft anomalies (<10% of cases) span the external auditory canal, parotid gland, and submandibular triangle—with type I tracts running lateral (superior) and type II medial (inferior) to CN VII—rather than the anterior sternocleidomastoid border.',
+     'Correct. A second branchial cleft fistula travels between the internal and external carotid arteries, deep to CN VII and superficial to CN IX and CN XII, terminating internally at the oropharynx.',
+     'Although this choice names the intercarotid path, second branchial cleft fistulas pass deep (not superficial) to CN VII to reach the oropharynx; piriform sinus openings characterize rare, predominantly left-sided lower-neck third/fourth branchial anomalies.',
+     'A midline tract extending past the hyoid bone to the foramen cecum describes a persistent thyroglossal duct cyst, which elevates during swallowing and tongue protrusion rather than presenting laterally along the sternocleidomastoid.'
+   ],
+   cue: '2nd branchial = anterior SCM -> between ICA/ECA, deep to VII, superficial to IX & XII -> oropharynx (3rd/4th -> piriform sinus).',
+   refs: [
+     'EMB-13',
+     'EMB-12'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'congenital-neck-cysts',
+   sec: 'anat-embryo-clefts',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0191',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Boy, 8 years old',
+     cc: '"Two adult teeth look missing on his radiograph." (3 months)',
+     hx: [
+       'Normal primary dentition history',
+       'No extractions or jaw trauma',
+       'Balanced diet; no daily medications'
+     ],
+     findings: [
+       'Primary mandibular second molars present without mobility',
+       'Panoramic radiograph: absent teeth 20 and 31',
+       'Normal root development on teeth 19 and 30'
+     ]
+   },
+   stem: 'Which embryonic outgrowths give rise to teeth 20 and 31, respectively?',
+   choices: [
+     'Posterior primary dental lamina; secondary successional lamina',
+     'Apoptotic primary enamel knot; posterior primary dental lamina',
+     'Proliferative cervical loop; secondary successional lamina',
+     'Secondary successional lamina; posterior primary dental lamina'
+   ],
+   answer: 3,
+   fixed: false,
+   ex: 'Tooth 20 (mandibular left second premolar) is a succedaneous permanent tooth replacing a primary predecessor, whereas tooth 31 (mandibular right second molar) is a non-succedaneous permanent molar lacking any deciduous precursor. Permanent successors (incisors, canines, and premolars) bud from secondary successional laminae branching off the primary germs, while permanent molars bud backward off the primary dental lamina itself, yielding 32 permanent germs altogether. Reversing those two lamina outgrowths is the closest trap because it recognizes both sources of the permanent dentition yet swaps succedaneous premolars with non-succedaneous molars.',
+   why: [
+     'This choice reverses the two permanent-tooth origins: posterior extensions of the primary dental lamina form non-succedaneous permanent molars (like tooth 31), not succedaneous premolars (like tooth 20).',
+     'The primary enamel knot acts temporarily as a growth-arrested (p21-positive) signaling center for cusp morphology and undergoes late-cap programmed cell death rather than initiating tooth germs.',
+     'The cervical loop marks the proliferative junction of inner and outer enamel epithelia driving future root formation, and permanent molars do not sprout from secondary successional laminae.',
+     'Correct. Succedaneous tooth 20 arises from a secondary successional lamina off its primary molar germ, while non-succedaneous permanent molar 31 develops directly along a posterior extension of the primary dental lamina.'
+   ],
+   cue: 'Successional lamina = succedaneous (incisors, canines, premolars); posterior primary dental lamina = permanent molars (no baby precursor)!',
+   refs: [
+     'TDV-2',
+     'TDV-4',
+     'TDV-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'odontogenesis-stages-and-primordia',
+   sec: 'anat-tooth-dev-hist',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0192',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 14 years old',
+     cc: '"My dentist said my wisdom teeth are still forming." (1 week)',
+     hx: [
+       'Mild asthma; albuterol as needed',
+       'No prior extractions or trauma'
+     ],
+     findings: [
+       'Panoramic radiograph: teeth 17 and 32 in early crown apposition, incomplete roots',
+       'Teeth through second molars erupted in Class I occlusion'
+     ]
+   },
+   stem: 'At the future cusp tips of teeth 17 and 32, which reciprocal step directly triggers inner enamel epithelium to become secretory ameloblasts?',
+   choices: [
+     'Primary enamel knot apoptosis at cap stage',
+     'Cervical loop elongation into root diaphragm',
+     'Initial mineralized dentin secretion by odontoblasts',
+     'Enamel organ collapse into reduced enamel epithelium'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: "During the late bell and apposition stages, dentinogenesis always precedes amelogenesis in both time and space: polarized inner enamel epithelial preameloblasts cease dividing and induce peripheral dental papilla cells to differentiate into odontoblasts, which deposit predentin and initial mineralized coronal dentin. That newly mineralized dentin provides the prerequisite inductive signal prompting preameloblasts to elongate into secretory ameloblasts bearing Tomes' processes and deposit enamel directly at the dentinoenamel junction. The closest trap is primary enamel knot apoptosis, which likewise involves enamel organ signaling yet concludes earlier crown cusp patterning by the late cap stage rather than triggering ameloblast secretion.",
+   why: [
+     'Primary enamel knot apoptosis occurs by the late cap stage to end cusp patterning after morphogen secretion, well before reciprocal dentin-to-ameloblast induction during late bell apposition.',
+     "Apical elongation of the cervical loop forms Hertwig's epithelial root sheath and the epithelial diaphragm only after crown morphogenesis completes, guiding root development rather than crown amelogenesis.",
+     'Correct. Odontoblasts induced by preameloblasts must first deposit predentin and initial mineralized dentin; that dentin layer then triggers preameloblasts to become polarized secretory ameloblasts.',
+     'Enamel organ collapse into reduced enamel epithelium occurs only after crown enamel deposition finishes, not prior to secretory ameloblast differentiation.'
+   ],
+   cue: "Reciprocal induction: polarized IEE induces odontoblasts -> dentin forms FIRST -> dentin triggers secretory ameloblasts (Tomes' processes).",
+   refs: [
+     'TDV-4',
+     'TDV-5',
+     'TDV-6',
+     'TDV-8',
+     'TDV-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'reciprocal-induction-and-hers-erm',
+   sec: 'anat-tooth-dev-hist',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0193',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 10 years old',
+     cc: '"My new adult teeth came in yellow-brown and feel rough." (6 months)',
+     hx: [
+       'Loss-of-function variants in SLC24A4 (NCKX4) on genetic testing',
+       'Mild seasonal allergies; no excessive childhood fluoride exposure'
+     ],
+     findings: [
+       'Erupted permanent incisors and first molars have normal initial crown thickness with severely hypomineralized, protein-retentive enamel',
+       'Bitewing radiographs show no caries; mild marginal gingival erythema'
+     ]
+   },
+   stem: 'Which ameloblast process is directly impaired to produce the hypomineralized enamel seen on these teeth?',
+   choices: [
+     'Active calcium export during ruffle-ended acidic cycles',
+     'Degraded peptide clearance during smooth-ended neutral cycles',
+     "Amelogenin nanosphere secretion via apical Tomes' processes",
+     'Early matrix proteolysis by MMP20 during ribbon elongation'
+   ],
+   answer: 0,
+   fixed: false,
+   ex: "During enamel maturation, shortened ameloblasts retract their Tomes' processes and cycle between ruffle-ended phases (acidic pH ~6.0–6.2) and smooth-ended phases (near-neutral pH ~7.0–7.2). Ruffle-ended ameloblasts actively export calcium ions via the NCKX4 transporter encoded by SLC24A4 to drive mineral accretion; loss-of-function variants disrupt this transport and yield normal-thickness yet protein-retentive, severely hypomineralized enamel. The closest trap is degraded peptide clearance during smooth-ended neutral cycles, which likewise occurs during maturation yet reflects KLK4-dependent matrix removal and neutralization rather than calcium export via NCKX4.",
+   why: [
+     'Correct. Ruffle-ended maturation ameloblasts drive active apical calcium export via NCKX4 (SLC24A4) during mildly acidic cycles (~pH 6.0–6.2); impairing it causes protein-retentive, severely hypomineralized enamel.',
+     'Smooth-ended ameloblasts operate near neutral pH (~7.0–7.2) to neutralize acid, remove water, and clear KLK4-degraded peptides, rather than performing NCKX4-mediated calcium export.',
+     "Amelogenin (~90% of organic matrix) is secreted from tall (~70 µm) secretory-stage ameloblasts with Tomes' processes to establish enamel thickness, which appears initially normal here.",
+     'MMP20 carries out early regulated proteolysis during the secretory stage to permit crystallite elongation, whereas SLC24A4 (NCKX4) acts during maturation-stage calcium transport.'
+   ],
+   cue: 'Ruffle-ended (acidic ~6.0-6.2) = NCKX4/SLC24A4 Ca2+ export; Smooth-ended (neutral ~7.0-7.2) = KLK4 peptide clearance.',
+   refs: [
+     'EDP-2',
+     'TDV-11'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC3',
+   fk: 'FK1',
+   cog: 3,
+   diff: 2,
+   concept: 'enamel-amelogenesis-structure',
+   sec: 'anat-tooth-dev-hist',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0194',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 36 years old',
+     cc: '"Part of my upper back filling chipped off." (2 weeks)',
+     hx: [
+       'Hypertension on lisinopril; no drug allergies',
+       'Brief cold sensitivity; no spontaneous pain'
+     ],
+     findings: [
+       'Fractured mesio-occlusal composite on tooth 14 exposes deep vital dentin',
+       'Normal cold response, no percussion tenderness, intact lamina dura',
+       'Etch-and-rinse adhesive replacement planned'
+     ]
+   },
+   stem: "Which demineralized substrate forms the hybrid layer, and how do tubule diameters change near tooth 14's deep pulpal floor versus the DEJ?",
+   choices: [
+     'Peritubular dentin; tubules narrow toward the pulp',
+     'Peritubular dentin; tubules widen toward the pulp',
+     'Intertubular collagen; tubules narrow toward the pulp',
+     'Intertubular collagen; tubules widen toward the pulp'
+   ],
+   answer: 3,
+   fixed: true,
+   ex: 'The adhesive hybrid layer forms when resin monomer infiltrates and polymerizes around exposed type I collagen fibrils of demineralized dentin, providing micromechanical retention; poorly resin-infiltrated collagen remains vulnerable to matrix metalloproteinase degradation. Intertubular dentin supplies that scaffold (up to 90% of circumpulpal dentin, ~30% mineral, mainly type I collagen), whereas hypermineralized peritubular dentin (~95% mineral) contains no collagen. Across dentin thickness, tubules widen markedly from 0.6–1.5 µm at the DEJ to 2.5–3.5 µm at the pulpal surface, explaining greater permeability near the pulp. Pairing peritubular dentin with wider pulpal tubules is the most tempting distractor because peritubular dentin borders the tubules directly, yet it lacks collagen.',
+   why: [
+     'Hypermineralized peritubular dentin (~95% mineral) lacks collagen for hybrid-layer resin infiltration, and dentinal tubules widen rather than narrow toward the pulp (2.5–3.5 µm pulpally vs 0.6–1.5 µm at the DEJ).',
+     'Although dentinal tubules widen markedly toward the pulp, peritubular (intratubular) dentin contains no collagen and cannot supply the demineralized collagen scaffold of the hybrid layer.',
+     'Although intertubular type I collagen forms the demineralized scaffold infiltrated by resin monomer, tubules are wider at the pulpal face (2.5–3.5 µm) than peripherally at the DEJ (0.6–1.5 µm).',
+     'Correct. Acid etching exposes type I collagen in intertubular dentin for resin monomer infiltration into the hybrid layer, and tubules widen from 0.6–1.5 µm at the DEJ to 2.5–3.5 µm near the pulp.'
+   ],
+   cue: 'Hybrid layer = intertubular type I collagen (peritubular = ~95% mineral, zero collagen); tubules widen pulpward (0.6-1.5 -> 2.5-3.5 µm).',
+   refs: [
+     'ADH-4',
+     'EDP-4',
+     'EDP-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK1',
+   cog: 3,
+   diff: 2,
+   concept: 'dentin-types-and-hybrid-layer',
+   sec: 'anat-tooth-dev-hist',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0195',
+   lec: 'anat',
+   type: 'mcq',
+   fmt: 'except',
+   pbox: {
+     patient: 'Male, 51 years old',
+     cc: '"My gums bleed slightly when I floss my lower left back teeth." (1 month)',
+     hx: [
+       'Hypothyroidism managed with levothyroxine',
+       'Non-smoker on routine 6-month recall'
+     ],
+     findings: [
+       'Localized mild plaque and interdental bleeding around teeth 19 and 20',
+       'Probing depths 2–3 mm; intact crestal bone on bitewing radiographs',
+       'Oral gingival epithelium appears firm and stippled'
+     ]
+   },
+   stem: 'Each of the following accurately describes the healthy junctional epithelium sealing teeth 19 and 20 EXCEPT one. Which is the EXCEPTION?',
+   choices: [
+     'Rapid turnover offsets wide intercellular spaces',
+     'Layers thicken from coronal to apical margins',
+     'Non-keratinized cells run parallel to enamel',
+     'Formation includes reduced enamel and oral cells'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'The healthy junctional epithelium is a non-keratinized, incompletely differentiated stratified squamous epithelium whose flattened keratinocytes lie parallel to enamel and taper downward from 15–30 cell layers coronally to just 1–3 layers apically. Its wide intercellular spaces permit bacterial entry, so innate defenses—rapid cellular turnover, emigrating neutrophils, and outward gingival crevicular fluid flow—protect the seal. Saying layers thicken from coronal to apical margins reverses the true anatomy. Reduced enamel and oral cell contribution is the most tempting distractor because clinicians sometimes assume purely oral origin, yet apically migrating oral basal cells join reduced enamel epithelium cells to establish the junctional epithelium.',
+   why: [
+     'Wide intercellular spaces inside the junctional epithelium facilitate bacterial entry and are offset by rapid cellular turnover, migrating neutrophils, and outward gingival crevicular fluid flow.',
+     'Correct. The junctional epithelium tapers apically, narrowing from 15–30 cell layers coronally down to 1–3 layers apically, rather than thickening toward the apical margin.',
+     'Unlike keratinized oral gingival epithelium, the junctional epithelium consists of flattened, non-keratinized keratinocytes oriented parallel to the tooth surface (enamel in health).',
+     'Following tooth emergence, reduced enamel epithelium cells together with apically migrating oral basal epithelial cells establish the junctional epithelium, normally ending at the cementoenamel junction.'
+   ],
+   cue: 'JE tapers 15-30 (coronal) -> 1-3 (apical); non-keratinized, parallel to enamel, REE + oral basal cells, PMNs/GCF/turnover offset wide gaps.',
+   refs: [
+     'PDL-2',
+     'PDL-3',
+     'TDV-10'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC5',
+   fk: 'FK1',
+   cog: 2,
+   diff: 1,
+   concept: 'junctional-epithelium-attachment',
+   sec: 'anat-perio-mucosa',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0196',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 67 years old',
+     cc: '"My lower denture feels loose whenever I talk or eat." (1 year)',
+     hx: [
+       'Completely edentulous for 14 years',
+       'Hyperlipidemia managed with pravastatin; no tobacco use'
+     ],
+     findings: [
+       'Severely resorbed lower ridge height with reduced denture-bearing area; upper ridge shows milder height loss',
+       'Panoramic radiograph shows intact inferior border and mandibular canal',
+       'Implant-assisted overdenture options are under discussion'
+     ]
+   },
+   stem: 'Which jawbone component is primarily lost after tooth extractions, and which arch typically undergoes greater ongoing residual ridge resorption?',
+   choices: [
+     'Alveolar process; mandibular arch',
+     'Alveolar process; maxillary arch',
+     'Basal jawbone; mandibular arch',
+     'Basal jawbone; maxillary arch'
+   ],
+   answer: 0,
+   fixed: true,
+   ex: "The alveolar process is tooth-dependent bone—comprising outer cortical plates, intervening marrow-filled trabecular bone, and socket-lining bundle bone (the cribriform plate, seen radiographically as lamina dura), pierced by Volkmann's canals supplying vessels and containing mineralized Sharpey's fiber insertions—so it resorbs once teeth are extracted. By contrast, underlying basal jawbone persists to preserve skeletal contour and house muscle attachments and neurovascular canals; dental implants greatly reduce ongoing bone loss. Classic 25-year data (Tallgren, cited as a rule of thumb though rates vary widely) show ongoing post-extraction bone loss affecting the mandible roughly four times more than the maxilla. The sharpest trap is pairing alveolar process with the maxillary arch, mistakenly assuming softer maxillary bone loses more vertical ridge height.",
+   why: [
+     'Correct. Tooth-dependent alveolar bone resorbs following extractions while basal bone remains around the mandibular canal, and ongoing residual ridge resorption typically affects the mandible more than the maxilla (rule of thumb ~4×).',
+     'Although tooth-dependent alveolar bone is the component lost after extraction, ongoing residual ridge resorption typically affects the mandibular arch roughly four times more than the maxillary arch.',
+     'Although ongoing residual ridge resorption typically affects the mandible more severely, basal jawbone persists after alveolar bone resorbs to retain jaw structure and house the mandibular canal.',
+     'Basal jawbone forms prior to tooth development and persists despite tooth loss, and ongoing residual ridge resorption typically exceeds maxillary loss in the mandible.'
+   ],
+   cue: 'Alveolar bone is tooth-dependent (resorbs post-extraction) vs basal bone (persists with canal); mandible loses ~4x maxilla (implants slow loss).',
+   refs: [
+     'PDL-11',
+     'CDN-25'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC3',
+   fk: 'FK1',
+   cog: 1,
+   diff: 1,
+   concept: 'cementum-and-alveolar-bone',
+   sec: 'anat-perio-mucosa',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0197',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 58 years old',
+     cc: '"My new dissolving tablet seems to act slowly." (2 weeks)',
+     hx: [
+       'Prescribed a vasodilator formulated for oral transmucosal delivery',
+       'Asks about switching to a 1,200 Da peptide spray',
+       'Hypothyroidism on levothyroxine; no drug allergies'
+     ],
+     findings: [
+       'Moist, intact sublingual, buccal, and palatal mucosa without ulceration',
+       'Currently places the tablet inside her buccal cheek pouch',
+       '2 mm probing depths around teeth 6 and 7'
+     ]
+   },
+   stem: 'Which placement site and molecular-weight range maximize passive transmucosal drug uptake while bypassing hepatic first-pass metabolism?',
+   choices: [
+     'Buccal mucosa; below 800 Da',
+     'Buccal mucosa; above 800 Da',
+     'Sublingual mucosa; below 800 Da',
+     'Sublingual mucosa; above 800 Da'
+   ],
+   answer: 2,
+   fixed: true,
+   ex: 'Oral mucosa (~500–800 µm thick) is 4- to 4,000-fold more permeable than skin and enables systemic drug absorption via passive diffusion while bypassing hepatic first-pass metabolism. Across oral sites, thin non-keratinized sublingual mucosa is the most permeable, followed by buccal mucosa, with keratinized palatal mucosa lowest. Because permeability relates inversely to molecular weight—compounds exceeding 800 Da penetrate poorly—a 1,200 Da peptide faces restricted uptake. Choosing buccal mucosa below 800 Da is the most tempting distractor because buccal mucosa is non-keratinized and commonly used, yet it ranks second behind thinner sublingual mucosa.',
+   why: [
+     'Although compounds below 800 Da cross oral epithelium readily via passive diffusion, buccal mucosa ranks second in permeability behind the thinner, non-keratinized sublingual mucosa.',
+     'Buccal mucosa is less permeable than sublingual mucosa, and compounds above 800 Da (such as a 1,200 Da peptide) show limited transmucosal penetration.',
+     'Correct. Thin, non-keratinized sublingual mucosa provides the highest oral mucosal permeability (ahead of buccal and palatal mucosa), and passive diffusion is favored below 800 Da.',
+     'Although sublingual mucosa is the most permeable intraoral site, transmucosal penetration falls sharply for molecules exceeding 800 Da, limiting uptake of a 1,200 Da peptide.'
+   ],
+   cue: 'Transmucosal permeability: Sublingual > Buccal > Palatal (bypasses first-pass liver); passive diffusion drops above 800 Da.',
+   refs: [
+     'MUC-2',
+     'MUC-3',
+     'MUC-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC3',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'oral-mucosa-types-and-permeability',
+   sec: 'anat-perio-mucosa',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0198',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Female, 9 years old',
+     cc: '"Her back baby teeth are loose—which adult teeth come in next?" (2 months)',
+     hx: [
+       'Full-term birth; no chronic conditions or medications',
+       'Mild eczema managed with topical emollient cream'
+     ],
+     findings: [
+       'All permanent first molars and all eight permanent incisors are erupted',
+       'Primary canines and primary molars remain in all four quadrants',
+       'Panoramic radiograph shows normal succedaneous tooth buds without crowding'
+     ]
+   },
+   stem: 'In this stage of mixed dentition, which permanent tooth most typically emerges next in the mandibular arch versus the maxillary arch?',
+   choices: [
+     'Mandible: canine; maxilla: first premolar',
+     'Mandible: canine; maxilla: canine',
+     'Mandible: first premolar; maxilla: first premolar',
+     'Mandible: first premolar; maxilla: canine'
+   ],
+   answer: 0,
+   fixed: true,
+   ex: 'Typical permanent eruption order diverges between arches inside the canine–premolar segment: in the mandible, the canine normally emerges ahead of both premolars (central/first molar, lateral, canine, first premolar, second premolar, second molar), whereas in the maxilla, the first premolar usually precedes the canine (first molar, central, lateral, first premolar, canine, second premolar, second molar), with upper canine and second premolar windows often overlapping. Girls also erupt most permanent teeth earlier than boys, though exact canine–premolar order varies across sexes and populations. Selecting canine in both arches is the closest trap, since students often generalize the mandibular sequence upward.',
+   why: [
+     'Correct. Typically, the mandibular permanent canine emerges before both mandibular premolars, whereas the maxillary first premolar emerges ahead of the maxillary canine.',
+     'Although the mandibular canine typically emerges before the mandibular premolars, the maxillary first premolar usually precedes the maxillary canine rather than following it.',
+     'Although the maxillary first premolar typically precedes the maxillary canine, the mandibular canine generally emerges ahead of both mandibular premolars.',
+     "This reverses both arches' typical sequences; sex and population variants exist (e.g., boys in some cohorts), yet the usual pattern is mandibular canine and maxillary first premolar first."
+   ],
+   cue: 'Permanent C/PM segment: Mandible = 3-4-5 (canine first); Maxilla = 4-3-5 (first premolar first; 3 & 5 often overlap).',
+   refs: [
+     'ERP-4',
+     'ERP-5'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC19',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'eruption-follicle-and-sequence',
+   sec: 'anat-eruption-morph',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0199',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 10 years old',
+     cc: '"My lower left back adult tooth stopped coming up with the rest." (8 months)',
+     hx: [
+       'Parents recall tooth 19 broke through the gums at age 6',
+       'Healthy child; no dental trauma, medications, or extractions'
+     ],
+     findings: [
+       'Tooth 19 sits 2 mm below the occlusal plane without adjacent crowding',
+       'Tooth 30 is in normal functional occlusion',
+       'Periapical radiograph shows no obvious loss of interradicular periodontal ligament space'
+     ]
+   },
+   stem: 'Which retention classification and underlying process most accurately account for tooth 19 despite the unremarkable radiograph?',
+   choices: [
+     'Primary retention; occult interradicular ankylosis',
+     'Primary retention; impaired follicular bone resorption',
+     'Secondary retention; impaired follicular bone resorption',
+     'Secondary retention; occult interradicular ankylosis'
+   ],
+   answer: 3,
+   fixed: true,
+   ex: "Permanent molar eruption arrest occurring after gingival emergence is classified as secondary retention, distinguishing it from primary retention, which halts eruption before gingival emergence due to space issues or failure of the dental follicle to initiate overlying bone resorption (mediated experimentally by CSF-1 downregulating OPG). Secondarily retained permanent molars commonly involve histologically confirmed interradicular ankylosis—reported in Raghoebar et al.'s 26-molar histologic study, though not a universal clinical rate—whose small ankylotic bridges may go undetected on standard radiographs. Secondary retention with impaired follicular bone resorption is the most tempting distractor because both involve arrested eruption, yet follicular resorption failure explains pre-emergent primary retention.",
+   why: [
+     'Interradicular ankylosis characterizes secondary retention after emergence; primary retention denotes eruption arrest before gingival emergence, unlike tooth 19 which emerged at age 6.',
+     'Primary retention arrests molars before gingival emergence from crowding or failure of the dental follicle to initiate overlying bone resorption, neither of which matches tooth 19.',
+     'Although tooth 19 exhibits secondary retention (arrest after emergence), failure of the dental follicle to initiate overlying bone resorption causes pre-emergent primary retention.',
+     'Correct. Arrest after gingival emergence defines secondary retention, which commonly involves interradicular ankylosis that may not be radiographically visible.'
+   ],
+   cue: 'Primary retention = BEFORE emergence (space / follicle bone resorption); Secondary = AFTER emergence (interradicular ankylosis, may hide on radiograph).',
+   refs: [
+     'ERP-1',
+     'ERP-7'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC19',
+   fk: 'FK1',
+   cog: 3,
+   diff: 2,
+   concept: 'eruption-anomalies-natal-ectopic',
+   sec: 'anat-eruption-morph',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0200',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 52 years old',
+     cc: '"My upper left tooth aches after cold drinks." (1 week)',
+     hx: [
+       'Prior root canal on tooth 5 found two canals',
+       'Hypertension on losartan; no allergies'
+     ],
+     findings: [
+       'Deep distal caries, tooth 12; lingering cold pain, mild percussion tenderness',
+       'Radiograph suggests single root outline; root canal planned'
+     ]
+   },
+   stem: 'Which canal expectation most accurately guides endodontic access and negotiation on tooth 12?',
+   choices: [
+     'Expect one Vertucci Type I canal inside one root',
+     'Expect two Vertucci Type IV canals inside one root',
+     "Expect a Tomes' root dividing toward two apices",
+     'Expect a C-shaped canal matching the opposite side'
+   ],
+   answer: 1,
+   fixed: false,
+   ex: 'Pooled CBCT meta-analysis of maxillary first premolars shows that while 46.7% are single-rooted (versus 51.9% two-rooted and 1.4% three-rooted), 87.2% contain two distinct root canals—predominantly Vertucci Type IV—and bilateral canal-number symmetry is roughly 80%. Thus, a single-root radiographic silhouette on tooth 12 does not exclude two canals, especially after tooth 5 had two canals. Expecting one Vertucci Type I canal is the most tempting distractor because clinicians equate one root outline with one canal, overlooking that males even show more double-rooted premolars and that Type I predominates in other premolars, not maxillary first premolars.',
+   why: [
+     'Vertucci Type I predominates in maxillary second and mandibular premolars, whereas 87.2% of maxillary first premolars harbor two canals (mostly Vertucci Type IV) despite 46.7% appearing single-rooted.',
+     'Correct. Maxillary first premolars have two distinct canals in ~87.2% of cases (mostly Vertucci Type IV) with ~80% bilateral canal-number symmetry, even when only one root outline is visible.',
+     "A Tomes' root—a single root appearing to split toward two roots—occurs uniquely in mandibular premolars, not in maxillary first premolars such as tooth 12.",
+     'Occasional C-shaped canals are documented in mandibular premolars (~0.7% in first, ~0.2% in second), whereas bilateral symmetry with two-canal tooth 5 predicts two distinct canals.'
+   ],
+   cue: "Max PM1: 46.7% 1 root, yet 87.2% 2 canals (Vertucci IV) + ~80% bilateral symmetry. Tomes' root = mandibular premolars only.",
+   refs: [
+     'MRP-2',
+     'MRP-3'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC33',
+   fk: 'FK1',
+   cog: 3,
+   diff: 3,
+   concept: 'premolar-canal-morphology',
+   sec: 'anat-eruption-morph',
+   added: '2026-12-27',
+   checked: null
+ },
+ {
+   id: 'b-anat-0201',
+   lec: 'anat',
+   type: 'mcq',
+   pbox: {
+     patient: 'Male, 24 years old',
+     cc: '"My upper right front tooth hurts when I bite." (1 week)',
+     hx: [
+       'Severe anterior crowding before orthodontics at age 13',
+       'No family history of enamel or dentin disorders'
+     ],
+     findings: [
+       'Tooth 6 tender to percussion; negative cold test',
+       'CBCT: sharp apical root curvature (dilaceration) and periapical radiolucency',
+       'Normal crown size and enamel thickness throughout'
+     ]
+   },
+   stem: 'In developmental anomaly classification, which morphogenetic mechanism best accounts for the dilacerated root of tooth 6?',
+   choices: [
+     'Malformation from an intrinsic developmental defect',
+     'Disruption altering a previously normal process',
+     'Deformation from abnormal mechanical forces',
+     'Hypodontia from failed tooth-germ initiation'
+   ],
+   answer: 2,
+   fixed: false,
+   ex: 'Developmental tooth anomalies are categorized by underlying mechanism into malformations, disruptions, and deformations. A deformation alters normal morphogenesis through abnormal mechanical forces acting on a normal developmental process—classically exemplified by space constriction around a developing root producing root dilaceration, as seen on crowded tooth 6. Disruption altering a previously normal process is the most tempting distractor because clinicians intuitively think local crowding disrupts root growth, yet disruption describes an alteration of a previously normal developmental process itself rather than mechanical force molding curvature.',
+   why: [
+     'A malformation arises from an intrinsically abnormal developmental process itself, whereas space-related dilaceration stems from external mechanical force acting on normal tooth development.',
+     'A disruption alters a previously normal developmental process directly, rather than reshaping normal morphogenesis via sustained mechanical force such as space constriction.',
+     'Correct. A deformation is a morphogenetic abnormality caused by abnormal mechanical forces acting on normal development, exemplified by space constriction producing root dilaceration.',
+     'Hypodontia reflects congenital absence of a tooth from failure of timely tooth-germ initiation during the early prenatal window; tooth 6 is fully present here.'
+   ],
+   cue: 'Malformation = intrinsic defect; Disruption = altered normal process; Deformation = abnormal mechanical force (space constriction -> dilaceration).',
+   refs: [
+     'MRP-12',
+     'TDV-11'
+   ],
+   ov: {
+     inbde: 'DoD2018/CG2026'
+   },
+   cc: 'CC19',
+   fk: 'FK1',
+   cog: 2,
+   diff: 2,
+   concept: 'developmental-tooth-anomalies',
+   sec: 'anat-eruption-morph',
+   added: '2026-12-27',
+   checked: null
+ },
 ];
 
 const cases = [
