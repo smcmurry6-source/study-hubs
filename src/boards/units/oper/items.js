@@ -2566,7 +2566,7 @@ const items = [
      ]
    },
    stem: 'Based on the estimates the ADA cites, about how much mercury vapor do her 8 amalgam-filled surfaces release each day?',
-   choices: ["0.2–0.4 µg","1.6–3.2 µg","16–32 µg","160–320 µg"],
+   choices: ["0.2–0.4 µg per day","1.6–3.2 µg per day","16–32 µg per day","160–320 µg per day"],
    answer: 1,
    fixed: true,
    ex: 'Studies cited by the ADA put mercury vapor release at roughly 0.2 to 0.4 µg per amalgam-filled surface per day, so eight surfaces release about 1.6 to 3.2 µg. The EPA reference dose that the ADA sets beside such figures is a methylmercury value, not a vapor exposure limit. The most tempting wrong answer gives the per-surface figure without multiplying by eight.',

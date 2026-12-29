@@ -16,7 +16,7 @@ const exam = core.mock.exam, area = q => exam.mix.findIndex(g => +q.cc.slice(2) 
 async function build(){
   const { buildFrom } = await import('../hub-next/build.mjs');
   const go = change => { const c = structuredClone(core); change(c.mock.exam); buildFrom('boards', { 'core.json': c, 'questions.json': structuredClone(questions), 'notes.json': { full: {} }, 'study.json': { hints: [], cram: [] } }); };
-  for (const [change, why] of [[e => { e.sizes[0].sections[0].n = 900; }, /full needs 1100 standalone/], [e => { e.sizes[0].sections[3].kind = 'x'; }, /without a kind/],
+  for (const [change, why] of [[e => { e.sizes[0].sections[0].n = 9000; }, /full needs 9200 standalone/], [e => { e.sizes[0].sections[3].kind = 'x'; }, /without a kind/],
     [e => { e.mix[0].share = .5; }, /add up to 1/], [e => { e.sizes[1].sections = []; }, /its sections/], [e => { e.sizes[1].id = "full"; }, /one id/]]) assert.throws(() => go(change), why);
 }
 async function open(browser, width, sections){
