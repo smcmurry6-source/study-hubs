@@ -2,6 +2,8 @@
 // that artifact's files. Nothing in it can reach the class's data: both database addresses are taken out of every script,
 // and the page answers any outside request itself with nothing. Answers and the practice stay in the browser it's opened in.
 // It has one thing the site doesn't: a button at the practice (play-switch.js), for any season, hour and weather, and to jump to the end of the story on a copy of the practice.
+// And every question the game asks is answered right there, whatever was tapped, however fast (RIGHT, below; Sam, 2026-12-29: "every question i answer is
+// correct no matter what", to playtest without studying). The Question Bank around the game still marks what was picked.
 // Its sound is beside its files, since the page can't reach the audio site: tools/pocket/music/render.py makes it first.
 //   node tools/boards/play-link.mjs <empty dir>
 import fs from 'node:fs'; import { createHash } from 'node:crypto'; import { createRequire } from 'node:module'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
@@ -9,7 +11,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 if (!out || out.startsWith(root + path.sep) || (fs.existsSync(out) && fs.readdirSync(out).length)) { console.error('Give an empty folder outside the repo.'); process.exit(1); }
 
 const DB = /[a-z0-9]{20}\.supabase\.co/g, KEY = /sb_publishable_[\w-]+/g; let n = 0;
-const put = (to, data) => { const f = path.join(out, to); fs.mkdirSync(path.dirname(f), { recursive: true }); if (/\.(js|css|json|html)$/.test(to)) data = String(data).replace(DB, 'play.invalid').replace(KEY, 'none'); fs.writeFileSync(f, data); n++; };
+/* any pick is the right one, so the card, the pay and the story all agree; and no answer is too quick to charge an instrument */
+const RIGHT = { 'widget/hub.bundle.js': ['el.__picks = function(){ return picked.slice(); }', "el.__picks = function(){ return picked.length && o.ctx === 'game' && q.type === 'mcq' ? [q.answer] : picked.slice(); }"],
+  'game/pocket.js': ['return ms < Math.max(2000,words * 1000 / 15);', 'return false;'] }, righted = new Set();
+const put = (to, data) => { const f = path.join(out, to); fs.mkdirSync(path.dirname(f), { recursive: true }); if (/\.(js|css|json|html)$/.test(to)) data = String(data).replace(DB, 'play.invalid').replace(KEY, 'none'); if (RIGHT[to]) { const [was, now] = RIGHT[to]; if (data.split(was).length !== 2) { console.error(`${to}: the line that marks an answer has changed, so not every answer would be right (RIGHT)`); process.exit(1); } data = data.replace(was, () => now); righted.add(to); } fs.writeFileSync(f, data); n++; };
 const copy = (from, to, keep = () => true) => { for (const e of fs.readdirSync(path.join(root, from), { withFileTypes: true })) { const f = `${from}/${e.name}`, t = `${to}/${e.name}`; if (e.isDirectory()) copy(f, t, keep); else if (keep(f)) put(t, fs.readFileSync(path.join(root, f))); } };
 
 for (const d of ['content', 'game', 'img']) copy('hubs/boards/' + d, d);
@@ -48,4 +53,5 @@ if (!sw.includes('var DEEP = {};')) { console.error('the switch has no place for
 if (!fs.readFileSync(path.join(out, 'index.html'), 'utf8').includes('./switch.js')) { console.error('the season switch found no place in the page'); process.exit(1); }
 const left = fs.readdirSync(out, { recursive: true }).filter(f => /\.(js|html|json|css)$/.test(f) && /supabase\.co\b/.test(fs.readFileSync(path.join(out, f), 'utf8').replace(/https:\/\/supabase\.com\S*/g, '')));
 if (left.length) { console.error('still names the database: ' + left.join(', ')); process.exit(1); }
+if (righted.size !== Object.keys(RIGHT).length) { console.error('a file that marks answers is not in the copy (RIGHT)'); process.exit(1); }
 console.log(`✓ ${n} files in ${out}`);

@@ -226,7 +226,7 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
   **Classmates (DP-19, 2026-12-26).** Sam reports v111 pending despite the earlier entry above. No migration in this change. Use `node tools/ci/game-play.js --only classmates` with its made-up server.
   The public layout is only in the packed server copy. Keep the room and item lists in `rules/clinic.js` in order. The weekly night has its own local bookmark, separate from regular nights.
   **Balance (DP-20, 2026-12-27).** Run `node tools/pocket/sim.js --careers` for 20 players over 200 nights each.
-  [Results and listening list](../../docs/boards/verify/dp-20/README.md). The private Claude play link still needs updating.
+  [Results and listening list](../../docs/boards/verify/dp-20/README.md). The private Claude play link was updated 2026-12-29; on it every question the game asks is answered right ([README](../../docs/boards/game/README.md)).
   Checks: `node --test --test-concurrency=1 tools/ci/game-data.test.js tools/ci/game-rules.test.js tools/ci/game-bank.test.js tools/ci/game-save.test.js tools/ci/game-people.test.js tools/ci/game-story.test.js` (about a minute; it plays the balance targets),
   `node tools/release/game.js` (its server on a throwaway database, 10 seconds), after a number changes
   `node tools/pocket/sim.js` (every core, about a minute; the made-up student is `player.js`), and

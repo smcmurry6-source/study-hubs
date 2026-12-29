@@ -19,6 +19,7 @@ changes" in the change log (grep `DEPLOY_NOTES*.md`, the monthly archives includ
 
 | Date | Decision | Applies to | Source |
 |---|---|---|---|
+| 2026-12-29 | On Sam's private Crown Harbor play link every question the game asks counts as right, whatever is tapped, so Sam can playtest it; the hub itself is unchanged | Boards | [game README](../docs/boards/game/README.md) |
 | 2026-12-29 | After the audit of the published boards questions, check the 547 unpublished drafts and add the ones that pass to the hub ("yes, check the drafts after this PR") | Boards | Sam in chat; [the task](tasks/2026-12-29-boards-check-drafts.md) |
 | 2026-12-28 | Desktop is the primary way to play Deep Pocket. Prioritize computer screenshots and controls and design phone controls for touch, portrait and landscape. | Boards | Sam in chat |
 | 2026-12-26 | **Codex takes over building Deep Pocket from DP-19 on** ("I'm going to let Codex take over from here"), one brief a session. How any agent makes art that matches is in `docs/boards/ANY_AGENT.md`, section 6 ("Yes", when asked whether to add it) | boards | Sam, in a Claude Code session |
