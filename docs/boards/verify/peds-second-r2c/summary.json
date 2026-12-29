@@ -1,0 +1,182 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "peds",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-peds-0121",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "high",
+          "detail": "Keyed option C says 'Verify who may authorize her care under state law', but the patient is a 15-year-old male ('his aunt brought him'). 'Her' reads as the aunt's care, so the key is wrong as written.",
+          "suggestion": "Change to 'Verify who may authorize his care under state law'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited AAPD quotes give proxy authorization or a parent's telephone consent as the remedies; none mentions checking state law, which appears only in the record's conditions. A student may look for 'call a parent', which is not offered.",
+          "suggestion": "Consider keying 'Obtain a parent's consent by telephone with a witness', or add a quote supporting the state-law wording."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and C are plainly dismissive and D is ruled out by the stem's 'qualifies for no self-consent exception', so B stands alone.",
+          "suggestion": "Use a tempting distractor such as 'Explain the plan to him after the adult has decided'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0123",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option that picks up the box's unusual history item (the deficiency), and 'despite normal nasal breathing' is awkward wording.",
+          "suggestion": "Make C another history-based reason (for example, 'Avoid it because he is under 16') and write 'He breathes normally through his nose'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0124",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'When discussing sugar exposure on the ADA and AAPD caries risk forms' is garbled, unneeded and pulls toward B (the frequency question on the forms).",
+          "suggestion": "Open with 'While discussing his sports drinks, which opening best elicits his own motivation to change?'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only key A repeats the box's 'cutting back'.",
+          "suggestion": "Word A as 'What might be good for you about making a change?'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and C are flat predictions ('predict', 'confirms', 'indicates a need') while the key is the cautious one.",
+          "suggestion": "Give all four options the same level of certainty."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box does not say whether tooth 30 has erupted, which drives both the drift risk and the appliance used in R08.",
+          "suggestion": "Add 'Tooth 30 is fully erupted' to the findings."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0110",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and B are weak for any student who knows that a pulpotomy removes some pulp.",
+          "suggestion": "Replace A with 'The chamber pulp alone'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0112",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says the dentist placed a space maintainer 'to preserve the space left by tooth T', which gives away R05 (space remains at risk; B and C rejected) in the same case set.",
+          "suggestion": "Write 'A banded appliance on the lower right is checked at recall' and place this item away from R05, or lock earlier answers in the set."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B is the only option describing a defect of the appliance; A and C are normal development.",
+          "suggestion": "Use stronger distractors such as gingival redness around the band or slight food packing at the loop."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

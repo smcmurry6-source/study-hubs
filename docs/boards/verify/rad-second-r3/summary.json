@@ -1,0 +1,382 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem states that a recent periapical image is on file, so B follows at once; difficulty 3 is overstated.",
+          "suggestion": "Tag difficulty 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Neither the explanation nor the cue names the tube-shift (SLOB) rule that students are likely to know this by.",
+          "suggestion": "Add 'tube-shift (same lingual, opposite buccal) rule' to the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "With no pain anywhere and a radiolucency present, B and C fall away quickly; difficulty 3 is generous.",
+          "suggestion": "Tag difficulty 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0161",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the longest option and the only one that combines uncertainty, prior lower-exposure views and an effect on treatment.",
+          "suggestion": "Give one distractor a comparable clause, e.g. B 'The source is established, but a baseline lesion volume would help track healing'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Heat-tolerant' in the stem points to the only heat method among the options.",
+          "suggestion": "Write 'reusable intraoral receptor holder that the manufacturer says can be autoclaved' only if recall of process level is not the goal; otherwise drop 'heat-tolerant' and name a metal holder."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Heat-tolerant' in the stem points to D, the only option that uses heat.",
+          "suggestion": "Acceptable for a difficulty 1 recall item."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'The reusable... holder' reads as if a holder was mentioned earlier, but this item stands alone.",
+          "suggestion": "Write 'a reusable, heat-tolerant intraoral receptor holder'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0179",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only balanced reply; B, C and D each make a confident claim.",
+          "suggestion": "Add a hedged but wrong reply, e.g. 'Small doses may add risk, so a share of this cancer is likely from your films'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0122",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Under the 2026 ADA update to the historical 2012 ADA/FDA guide' is convoluted and the answer does not turn on either document.",
+          "suggestion": "Write 'Under current ADA imaging recommendations, what should the dentist do first...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0123",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box finding 'Interdental attachment measurements are available' is planted and points to A.",
+          "suggestion": "Replace it with actual values, e.g. 'Greatest interdental attachment loss 6 mm; greatest bone loss 30%', and ask which finding sets initial stage."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0124",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The opening sentence about the 2012 guide is filler that plays no part in the question.",
+          "suggestion": "Delete it and start at 'At tooth 19...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0126",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0167",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only cautious statement and carries the safety qualifier 'alone'; B is its blunt opposite, and C and D call an overlapped contact caries-free, which no student would accept. It can be answered without knowing anything about bitewings or caries prevalence.",
+          "suggestion": "Make distractors equally measured, e.g. B 'Tooth 3 can be restored, since a bitewing shadow is reliable at proximal sites'; C 'Teeth 13 and 14 can be recalled routinely, since their visible surfaces are sound'; D 'Tooth 3 can be dismissed, since faint shadows are artifacts where caries is rare'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation gives false positives as the only reason not to restore; a true faint enamel lesion would also be managed without a filling.",
+          "suggestion": "Add: 'Even if real, a noncavitated enamel lesion is managed nonrestoratively.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0142",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0172",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "C ('judge the canal only on an artifact-free one') requires another exposure just as A does, so the two options mean nearly the same thing and fall together; its wording is also unclear.",
+          "suggestion": "Replace C with a distinct plan, e.g. 'Keep this image and add a periapical view of tooth 17 to confirm the canal relation'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The box states that everything needed is traceable and both artifacts are distant; difficulty 3 is overstated.",
+          "suggestion": "Tag difficulty 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0136",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Every child' marks A as the outlier and the other three are plainly good practice.",
+          "suggestion": "Write 'Use one preset view series based on the child's age'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, B and D are self-evidently careful practice, and only C is a blanket rule ('same preset... every child'), so the key can be picked by common sense with no radiology knowledge. Difficulty 2 is overstated.",
+          "suggestion": "Make the key a plausible-sounding shortcut, such as taking the views the office protocol lists for the child's age before examining the child, or ask which views a described child needs."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0185",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "No examination findings (occlusion, tenderness, mobility) are given, and no option offers an immediate clinical examination; D ties it to a week's delay.",
+          "suggestion": "Add one finding, e.g. 'Tender over the symphysis; bite feels changed', to make the case for CT unambiguous."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0181",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B restates ALARA almost word for word and A is its obvious overstatement.",
+          "suggestion": "Reword B as 'Lower the settings stepwise and keep the lowest that still shows the needed detail', and make A a plausible rule such as using the manufacturer's maximum-contrast preset."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

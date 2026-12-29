@@ -1,0 +1,14 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue speaks of 'irreversible fixes', but the tempting wrong choice is a soft splint, which is reversible.",
+    "suggestion": "Write 'A painless click needs watching, not a splint or blame on the bite.'"
+   }
+  ]
+ }
+]

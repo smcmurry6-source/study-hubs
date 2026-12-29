@@ -1,0 +1,24 @@
+[
+{"id": "R01", "verdict": "pass", "issues": [
+ {"check": "style", "severity": "low", "detail": "The stem asks students to answer 'based on a Cochrane review and Ghosh 2022', and students cannot be expected to know an author by name.", "suggestion": "Drop the source names from the stem and keep them in the explanation."}
+]},
+{"id": "R02", "verdict": "pass", "issues": []},
+{"id": "R03", "verdict": "pass", "issues": []},
+{"id": "R04", "verdict": "pass", "issues": []},
+{"id": "R05", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "'Further imaging confirms' shows that more imaging was right in R04, for a student who looks ahead in the case set.", "suggestion": "Open with 'His roots are found to lie in direct contact with the canal.'"}
+]},
+{"id": "R06", "verdict": "pass", "issues": [
+ {"check": "style", "severity": "low", "detail": "'Based on the reviews by Sarikov 2014 and Tank 2025' is not something a candidate can use. The explanation's 'For numbness first reported after surgery, as his was' is also awkward.", "suggestion": "Ask only 'What is the best next step?' and simplify that sentence."}
+]},
+{"id": "R07", "verdict": "pass", "issues": []},
+{"id": "R08", "verdict": "pass", "issues": [
+ {"check": "style", "severity": "low", "detail": "D, 'Watching breathing rate and full sentences', is ungrammatical and unclear.", "suggestion": "Write 'Monitoring breathing rate and ability to speak in sentences.'"}
+]},
+{"id": "R09", "verdict": "pass", "issues": [
+ {"check": "distractor", "severity": "low", "detail": "The exception (a large amalgam restoration) is the only finding with no pathology, so it can be picked on common sense without testing the rule that a healthy tooth in the line is kept.", "suggestion": "Use a tempting non-indication, such as 'An erupted, firm, healthy third molar in an angle fracture line.'"}
+]},
+{"id": "R10", "verdict": "pass", "issues": [
+ {"check": "citation", "severity": "low", "detail": "The stem says 'Under SDCEP guidance' (a UK document that gives 999), but the option says 911, and the 39.5 C threshold and eye-closure criteria in the explanation come from the FGDP/FDS RCS list.", "suggestion": "Drop 'Under SDCEP guidance' from the stem."}
+]}
+]

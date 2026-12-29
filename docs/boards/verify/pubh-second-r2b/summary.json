@@ -1,0 +1,412 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pubh",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pubh-0176",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation gives a number needed to treat of 20 without noting that the confidence interval in the box includes no effect, so the figure is very uncertain.",
+          "suggestion": "Add one sentence saying so."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's 'than the toothpaste by itself' points straight to A once a student knows C means comparison.",
+          "suggestion": "Reword the restated question so the comparator is not introduced by 'than', e.g. 'compared with or without' phrasing that needs the roles to be worked out."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0114",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only option that combines all three inputs; A, C and D each let one dominate, so the balanced choice can be picked without knowing the ADA definition.",
+          "suggestion": "Give distractors that also sound balanced but leave one component out or add a wrong one, e.g. 'Combine the trial with her wishes and what her insurance covers' or 'Combine the trial with the dentist's expertise and apply it as written'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0144",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0127",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option built as 'significant, but'; B, C and D all follow a 'verdict, because' pattern.",
+          "suggestion": "A: 'Unimportant to her, because 0.04 surfaces is too small despite significance'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0156",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "For a rare disease the odds ratio approximates the relative risk, so C's 'gives the relative risk' is closer to true than intended, though B is still the better reason.",
+          "suggestion": "C: 'because it measures the incidence of the cancer for each habit'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0182",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B and C both turn on group data not describing individuals, so the two overlap.",
+          "suggestion": "Make C a different accurate point, for example 'It is often used to generate hypotheses for later studies'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "With only 24 patients, a debonding difference of 8 percentage points with a CI as narrow as -5 to 21 is not realistic (crown debonding in about 12 patients per arm would give a much wider interval).",
+          "suggestion": "Report a larger difference and wider interval, for example 17 points (95% CI -12 to 46; P = 0.24)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0184",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0180",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0187",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'A flat 20%' can be read as a relative 20% cut, which would shrink the 4-point gap to 3.2; the explanation and why line A assume 20 percentage points are subtracted.",
+          "suggestion": "Write 'subtracting 20 percentage points from each arm'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0178",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option about the clinic's own performance, so it stands out from three statements about the review itself.",
+          "suggestion": "Use a closer exception, for example 'Judging how the patient's preferences affect the choice' (Apply) alongside tighter parallel wording."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0185",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The pooled interval is wider than that of the heaviest study, which is plausible only under a random-effects model, and the stem does not name the model.",
+          "suggestion": "Say 'a random-effects meta-analysis'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0183",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B combines the two elements that recur across options (central randomization in B and C, masked examiners in A and B), so it can be picked by convergence.",
+          "suggestion": "Vary the flawed options, for example use 'sealed but unnumbered envelopes held by the surgeon' in one."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0188",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The stem stacks two negatives ('would be unreliable evidence ... EXCEPT one'), so students must untangle wording to reach a simple idea and can miss it while knowing the content.",
+          "suggestion": "'Which finding in the screened group would be the most reliable evidence that screening saves lives?' and adjust the why lines and tags to match."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (more slow-growing tumors detected) does not sound like a benefit, so few would choose it.",
+          "suggestion": "Replace with 'A greater total number of cancers detected than in usual care'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0181",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Higher supplement use appears more common' is muddled.",
+          "suggestion": "'Supplement use appears more common among adults who have the cancer'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0195",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0198",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C and D are trivially true of any AUC of 0.84, so B stands out.",
+          "suggestion": "Replace C with a subtler supported claim, e.g., 'Neither assay is shown to be superior overall by these values'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0204",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0199",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (accept a positive screen as the diagnosis) is obviously wrong.",
+          "suggestion": "Replace with 'Screen all adults at longer intervals', which is a plausible cost-saving alternative."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0197",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box never names the condition or test, and the dry-mouth history plays no part in the answer.",
+          "suggestion": "Name the screened condition or trim the box to what is needed."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

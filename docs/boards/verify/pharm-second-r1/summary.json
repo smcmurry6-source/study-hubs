@@ -1,0 +1,243 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0183",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B ('Follow a consensus AAOMS drug holiday') is worded around the flaw that sinks it (no consensus exists), so it reads as contrived. A is also the only softly worded option ('Consider').",
+          "suggestion": "B: 'Hold zoledronate for 2 months, then extract'. A: 'Retain the roots and avoid extracting the tooth'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Neither the key nor the explanation says root retention needs endodontic treatment of the retained roots and follow-up. A broken molar left with untreated pulp invites infection, itself an MRONJ trigger.",
+          "suggestion": "'Treat endodontically and retain the roots' in A, or state it in the explanation."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A's 'consensus AAOMS drug holiday' is an unnatural phrase built to be false.",
+          "suggestion": "'Hold zoledronate for 2 months, then extract the tooth'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only hedged option ('Consider') and echoes the source table's wording.",
+          "suggestion": "'Treat the root canals and retain the root at bone level'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0187",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "current",
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Tetracyclines are avoided for permanent tooth discoloration' is garbled. 'In each of the following patients' also suggests the patient's own teeth, which would make the pregnant woman (A) look like an exception.",
+          "suggestion": "'Because they may permanently discolor developing teeth, tetracyclines are generally avoided in each of the following patients EXCEPT one.'"
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The blanket age-8 rule follows the label. AAP and CDC now accept short-course doxycycline at any age (for example for rickettsial disease).",
+          "suggestion": "Add one sentence to the explanation noting the short-course doxycycline exception."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'Tetracyclines are avoided for permanent tooth discoloration' is garbled; it reads as if the drugs are avoided as a treatment for discoloration. For A, the teeth at risk are the fetus's, not the patient's.",
+          "suggestion": "'Because of the risk of permanent tooth discoloration, a tetracycline should be avoided, unless benefits outweigh risks in a severe infection, in each of the following EXCEPT one.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The exception is simply the oldest option (12-year-old 'adolescent'), so the student need not know that the window ends at age 8.",
+          "suggestion": "Change D to 'A 9-year-old child' so the cutoff is what decides it."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "From reviewer knowledge, CDC and AAP now accept short courses of doxycycline at any age; the item states the label's class warning without saying so.",
+          "suggestion": "Add a sentence to the explanation noting the short-course doxycycline exception."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0181",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B does not say when the doubled dose is taken.",
+          "suggestion": "'Double her usual oral hydrocortisone dose before the visit'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C speaks of 'raising prednisone', but the option says 'switch to prednisone'. The more tempting wrong answer is A, not C.",
+          "suggestion": "Say C switches drugs and borrows the GIAI rule, and name A as the tempting error."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Nothing tells the student to confirm the stress dose with her endocrinologist or prescriber, or that guidance varies.",
+          "suggestion": "Add a short sentence to the explanation saying the plan is coordinated with her physician."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0185",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Dental hygienist-recommended home care' is meaningless filler, and atrial fibrillation with hypertension and diabetes but no anticoagulant is unrealistic.",
+          "suggestion": "Drop the filler and add an anticoagulant such as apixaban, or remove the atrial fibrillation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0184",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "current",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The child wears an insulin pump, but nothing says to suspend or disconnect it during severe hypoglycemia.",
+          "suggestion": "Add 'suspend or disconnect the insulin pump' to the explanation."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The 20 kg cutoff is specific to this product's label; other injectable glucagon labels use different weight or age cutoffs (all give 0.5 mg here).",
+          "suggestion": "Say cutoffs vary by product."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box puts her on an insulin pump, but neither the explanation nor the why lines say to suspend or disconnect it during severe hypoglycemia.",
+          "suggestion": "Add one sentence to the explanation: suspend or disconnect the pump while treating (and add a source for it)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0186",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only option that defers; A, B and D all treat an intoxicated, tachycardic patient today. Common sense picks C and the 24-hour window is never tested.",
+          "suggestion": "Make all options deferral intervals, e.g. at least 6, 12, 24 hours, or 7 days after last use."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation and memory cue give methamphetamine's mechanism as 'monoamine reuptake block'. From reviewer pharmacology knowledge, amphetamines act mainly by releasing monoamines (reversing the transporters); reuptake block is the classic cocaine mechanism, so the cue teaches the contrast backward even though the cited ADA page mentions reuptake.",
+          "suggestion": "'Increases release and blocks reuptake of dopamine, norepinephrine and serotonin', and cue 'monoamine release'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only option that defers; B and D use epinephrine right after stimulant use and C's 2-hour wait is token. Choosing the cautious option answers it without knowing the 24-hour interval or the duration.",
+          "suggestion": "Include rival deferrals and a safer-sounding 'today' plan, e.g. 'Proceed today with 3% mepivacaine without vasoconstrictor', 'Proceed once 12 hours have passed since last use', 'Proceed when BP and pulse normalize'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0182",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box says 'After surgeon consult, prophylaxis is elected', which points straight at B. The pharmacist (A) and primary care physician (C) are weak distractors.",
+          "suggestion": "Write 'After shared decision making, prophylaxis is elected', and replace A with a stronger option such as 'The treating dentist, using the cardiac prophylaxis regimen' (rewording D to match)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box says 'After surgeon consult, prophylaxis is elected' for a prosthetic joint, so the surgeon is pointed to before the student reads the options.",
+          "suggestion": "'After shared decision making, prophylaxis is elected', without naming who was consulted."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

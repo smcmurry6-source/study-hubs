@@ -1,0 +1,20 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The complaint says the bumps have blocked a denture for 3 years, but the lower teeth came out only 6 months ago.",
+    "suggestion": "Change the duration to '(6 months)', or 'bumps for 3 years'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The A why line gives only 'the usual design' and no reason.",
+    "suggestion": "A: 'An incision over the torus puts thin mucosa and the suture line over the bony defect, where it tears or breaks down.' (verify against a source)"
+   }
+  ]
+ }
+]

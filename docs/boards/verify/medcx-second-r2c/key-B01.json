@@ -1,0 +1,16 @@
+{
+ "R01": {
+  "item": "b-medcx-0124",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-medcx-0125",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": true,
+  "changed": true
+ }
+}

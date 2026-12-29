@@ -1,0 +1,100 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Stem phrase 'under sublingual nitroglycerin guidance' is unnatural and reads like an authoring note.",
+    "suggestion": "'What is the most appropriate immediate action?'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation gives the warfarin cutoff as INR 3.0 or less, but the memory cue says 3.5 or less; nothing on the card explains the two numbers.",
+    "suggestion": "Add to the explanation that the American Academy of Oral Medicine finds uncomplicated extraction safe up to 3.5, or make the cue use one stated threshold."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D is self-contradictory (continue warfarin but wait for INR below 2.5); A also is the only option saying 'hemostatic' and 'today'.",
+    "suggestion": "Change D to a dose reduction until INR is below 2.0, and word the local-measures phrase the same in all options."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "All options already say 'Continue clopidogrel', so only local hemostasis is tested, and the most thorough option is the key.",
+    "suggestion": "Vary the clopidogrel decision in one or two distractors (e.g., hold 5 days with full local measures)."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Explanation does not give the mechanism (tranexamic acid blocks plasminogen/plasmin lysine binding to fibrin), and the cited fact only names it an antifibrinolytic.",
+    "suggestion": "Add one sentence on the mechanism."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Replies mix third person (A, B) and second person (C, D), and only B lacks 'probably/likely'.",
+    "suggestion": "Write all four as speech to the patient with similar hedging."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "C says 'overrides that guidance' with no antecedent; the only guide mentioned before it is the ADA guide in the stem, so the option reads as overriding the ADA guide.",
+    "suggestion": "'Defer the crown, as a repeat over 160/100 overrides her physician's written limit'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

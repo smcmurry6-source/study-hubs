@@ -1,0 +1,40 @@
+[
+ {"id": "R01", "verdict": "fix", "issues": [
+  {"check": "distractor", "severity": "medium", "detail": "C ('Proceed while checking BP every 10-15 minutes') is also defensible: it proceeds, as the guide allows, and adds monitoring that no guidance forbids for a patient at 164/92. A careful clinician can argue it is better than A.", "suggestion": "Replace C with a clearly wrong plan, e.g. \"Give emergency care only and defer the crown preparation\"."},
+  {"check": "giveaway", "severity": "medium", "detail": "The box says the physician letter 'clears elective care at BP <=170/98', and A repeats that, so comparing two pairs of numbers answers the item without knowing the ADA guide.", "suggestion": "Word the finding neutrally (\"Physician's written guidance on file: BP limit 170/98\") and make the distractors argue with it, e.g. \"Postpone, because a confirmed reading over 160/100 overrides the letter\"."}
+ ]},
+ {"id": "R02", "verdict": "fix", "issues": [
+  {"check": "current", "severity": "high", "detail": "The keyed plan teaches adding a bleeding time as preoperative screening. Bleeding time is obsolete: it predicts surgical bleeding poorly and has been largely abandoned by US laboratories. The cited narrative review does not make it current practice.", "suggestion": "Drop bleeding time from B, the explanation and the why lines, e.g. \"Tuesday; consult the nephrologist and obtain a current CBC\"."},
+  {"check": "giveaway", "severity": "high", "detail": "Each distractor has an obviously careless clause ('no added tests', 'defer tests until after the socket heals', 'without nephrologist review'), and B is the only option that consults. The day-after-dialysis rule is never needed.", "suggestion": "Give every option the same nephrologist consult and vary only the timing: Monday afternoon after dialysis; Tuesday; Wednesday before dialysis; Sunday."}
+ ]},
+ {"id": "R03", "verdict": "fix", "issues": [
+  {"check": "rationale", "severity": "medium", "detail": "The explanation says 'nitrous oxide and ibuprofen are avoided (ductus arteriosus closure)', which teaches that nitrous oxide closes the ductus. Only the NSAID carries that reason.", "suggestion": "\"Nitrous oxide exposure is avoided in pregnancy, ibuprofen is avoided from about 30 weeks (premature ductus arteriosus closure), and doxycycline can stain fetal teeth.\""},
+  {"check": "ambiguity", "severity": "medium", "detail": "B ends 'ask her obstetrician' without saying what to ask. It can read as needing permission before emergency care, or as an unfinished option.", "suggestion": "B: \"Extract today with lidocaine and epinephrine; confirm the pain reliever with her obstetrician\"."}
+ ]},
+ {"id": "R04", "verdict": "pass", "issues": [
+  {"check": "distractor", "severity": "low", "detail": "C and D are weak (resume care, or wait without treating), so the item is mostly A vs B.", "suggestion": "Optionally replace D with \"Give a protein snack and recheck in 15 minutes\"."}
+ ]},
+ {"id": "R05", "verdict": "pass", "issues": [
+  {"check": "ambiguity", "severity": "low", "detail": "A is something done only if a later seizure starts, yet the stem asks about actions 'while he is actively seizing'.", "suggestion": "Drop 'while he is actively seizing' and keep 'during the seizure' inside B."},
+  {"check": "rationale", "severity": "low", "detail": "Nothing tells the student to check breathing once the jerking stops and start CPR if it has not returned.", "suggestion": "Add that sentence to the explanation."},
+  {"check": "style", "severity": "low", "detail": "The chief complaint is a bystander's words, not the patient's, and 'The tempting wrong choice is questioning the side-lying position' is awkward.", "suggestion": "Label the speaker (staff member) and write \"D may tempt, but side-lying keeps the airway clear.\""}
+ ]},
+ {"id": "R06", "verdict": "fix", "issues": [
+  {"check": "key", "severity": "high", "detail": "D is defensible, and clinically better than C. With the last dose on March 1, the next dose is due September 1, so nothing needs holding after a June 1 extraction. C's 'restart July 13-27' would give denosumab early. D's September 1 is the ordinary scheduled date, yet its why line says it risks rebound bone loss and fractures.", "suggestion": "Ask only for the extraction window (e.g. April 1-15; June 1 to July 1 (key); August 15-31; only after a 12-month holiday), and explain that the September 1 dose is then given on schedule."},
+  {"check": "rationale", "severity": "medium", "detail": "'Earliest date allowed' overstates AAOMS 2022: the panel reached no consensus on drug holidays and describes 3-4 months only as when surgery can be done if timing is planned. It does not forbid earlier extraction.", "suggestion": "Say \"timed as AAOMS 2022 describes for denosumab in osteoporosis\" and note that there is no consensus."}
+ ]},
+ {"id": "R07", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "A ('replace pressure and sutures') and C ('rinse alone') are plainly unsafe, and D is the obvious 'add it to usual care' choice, so no knowledge of SDCEP or INR limits is needed.", "suggestion": "Keep standard local measures in every option and vary the decision, e.g. hold warfarin 2 days; halve the dose; postpone until INR is under 2.0; continue warfarin (key). Or make the rinse-instead-of-sutures option conditional and plausible (\"when INR is under 3.0\")."}
+ ]},
+ {"id": "R08", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "'Defer elective care until counts recover' is the intuitive choice for any child on chemotherapy, even without knowing the ANC cutoff.", "suggestion": "Optionally include a tempting deferral with the wrong reason, e.g. \"Defer because platelets are below 100,000/mm3\"."},
+  {"check": "style", "severity": "low", "detail": "The chief complaint ('Here for her routine cleaning') is not in the patient's words.", "suggestion": "\"I'm here to get my teeth cleaned.\""}
+ ]},
+ {"id": "R09", "verdict": "fix", "issues": [
+  {"check": "key", "severity": "high", "detail": "All four options put the IV in the left arm, which has a 3-week-old maturing fistula. The key teaches that this is acceptable with dialysis-team approval. The safe answer, to keep that arm untouched and use another site, is not offered, and faint right arm veins do not rule them out.", "suggestion": "Key \"Use a right hand or arm vein, with ultrasound guidance if needed; spare the left arm\", with distractors: left upper arm above the fistula; the chest dialysis catheter; the left hand because dialysis runs through the catheter."},
+  {"check": "giveaway", "severity": "medium", "detail": "D is the only option with a safeguard from the clinical team, so it is chosen by caution alone.", "suggestion": "Resolved by the rewritten options above."}
+ ]},
+ {"id": "R10", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "Only the distractors use absolutes ('only', 'proven cause', 'no effect'), while the key is the one hedged statement, so test technique picks A.", "suggestion": "Use equally measured wording, e.g. \"Gum disease probably caused it through inflammation\", \"Smoking and diet likely explain the whole connection\", \"Diabetes worsens gum disease, while treating gums leaves blood sugar unchanged\"."}
+ ]}
+]

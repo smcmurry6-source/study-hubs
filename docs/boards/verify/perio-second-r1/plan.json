@@ -1,7 +1,7 @@
 {
   "kind": "unit",
   "unit": "perio",
-  "itemsFile": "docs/boards/verify/perio-growth.cjs",
+  "itemsFile": "src/boards/units/perio/items.js + src/boards/units/medcx/items.js (one case spans both)",
   "highRisk": [
     "b-perio-0198"
   ],
@@ -41,5 +41,5 @@
   ],
   "passes": 2,
   "batchSize": 10,
-  "prepared": "2026-12-26"
+  "prepared": "2026-12-29"
 }

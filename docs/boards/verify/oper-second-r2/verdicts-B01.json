@@ -1,0 +1,21 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B's 'only' and C's 'irreversible pulpitis' make D easy to pick.", "suggestion": "B: 'It usually resolves once potassium nitrate gel is added'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'With bonding delayed for a time' is vague and reads like a placeholder.", "suggestion": "'After whitening ends and a waiting period has passed'."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "Recall of an application interval is tagged cognitive level 3.", "suggestion": "Cognitive level 1."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "R05, shown just before, plans silver diamine fluoride for E, F, K and L and pointedly leaves out T, which weakens the main distractor C here.", "suggestion": "Put the tooth T item before the SDF items in the case."},
+    {"check": "style", "severity": "low", "detail": "The box says 'pain that wakes him at night twice last week'.", "suggestion": "'pain that woke him at night twice last week'."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": []},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "B contains the keyed action; excavating first is optional rather than wrong, so B loses only for adding a step.", "suggestion": "Replace B with a clearly different action, e.g. 'Restore it with composite over the soft dentin'."}
+  ]}
+]

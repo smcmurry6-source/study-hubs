@@ -145,31 +145,33 @@ D. Sulindac avoids the kidney decline seen with naproxen
 - BP 128/82; pulse 76
 - Scaling and root planing done today
 
-**Stem:** When discussing follow-up after scaling and root planing, which A1C pattern should be expected?
+**Stem:** Which is the best answer to her question about what to expect on her A1C after scaling and root planing?
 
-A. Lower at 3 months; rebounds to baseline by 6 months
-B. Unchanged at 3 months; lower only at 6 months
-C. Lower at 3 months; greater drop by 6 months
-D. Higher at 3 months; lower than baseline by 6 months
+A. A drop of about 0.4 points, seen within 2 weeks
+B. A drop of about 2 points, seen by 3 to 4 months
+C. A drop of about 0.4 points, seen by 3 to 4 months
+D. A drop of about 2 points, seen within 2 weeks
 
 **Keyed answer:** C
 
-**Explanation:** Diabetes and periodontitis influence each other in type 2 diabetes: periodontal therapy reduces A1C within 3 months, followed by an even larger decrease by 6 months. Since A1C reflects roughly 3 months of average glucose, a 3-month test can already capture improvement. The tempting wrong answer postpones any measurable decrease until 6 months, overlooking the earlier 3-month improvement.
+**Explanation:** Scaling and root planing modestly lowers A1C in type 2 diabetes: a 2022 Cochrane review pooled a drop of about 0.4 percentage points at 3 to 4 months, with a reduction still seen at 6 months. A1C reflects about 3 months of average glucose, so a test 2 weeks after treatment would mostly show her glucose from before it. The tempting wrong answer promises a 2-point drop, which overstates what periodontal treatment adds to her medical care.
 
 **Why each option:**
-- A: Rather than rebounding, the decrease becomes larger by 6 months after therapy.
-- B: Evidence shows a significant A1C drop is already seen at 3 months, not delayed until 6 months.
-- C: Correct. Nonsurgical periodontal therapy decreases A1C at 3 months, with further reduction at 6 months.
-- D: Nonsurgical periodontal therapy reduces A1C instead of raising it at 3 months.
+- A: A1C reflects about 3 months of average glucose, so 2 weeks is too soon to show the change.
+- B: The pooled drop is about 0.4 points, far smaller than 2.
+- C: Correct. A 2022 Cochrane review found about a 0.4-point drop at 3 to 4 months, with a reduction still seen at 6 months.
+- D: Both the size and the timing are wrong: the drop is modest and takes months to show in A1C.
 
-**Memory cue:** SRP in type 2 diabetes: A1C drops at 3 months, drops further at 6.
+**Memory cue:** SRP in type 2 diabetes: A1C about 0.4 points lower by 3 to 4 months.
 
 **Tags:** cc CC9; fk FK5; cognitive level 1; difficulty 1; phase -
 
 **Cited facts:**
-- DM-7 [verified]: Diabetes and periodontitis are bidirectional: periodontitis is linked to higher A1C in type 2 diabetes, and scaling and root planing lowers A1C at 3 months, with more reduction at 6 months. Ask for the most recent A1C at the health history.
+- DM-7 [verified]: Diabetes and periodontitis are bidirectional: periodontitis is linked to higher A1C in type 2 diabetes, and periodontal treatment with scaling and root planing lowers A1C (about 0.4 percentage points at 3 to 4 months in a 2022 Cochrane review, with a reduction still seen at 6 months). Ask for the most recent A1C at the health history. (Conditions: Do not key whether the A1C drop is larger or smaller at 6 months than at 3 months: the ADA page says even more at 6 months, but the 2022 Cochrane pooled estimate was smaller at 6 months (0.30) than at 3 to 4 months (0.43).)
   - Diabetes (Oral Health Topics) (Periodontal disease): "periodontal treatment (i.e., scaling and root planing) significantly reduces HbA1c levels at 3 months, with even more reduction after 6 months"
   - Diabetes (Oral Health Topics) (Health history questions): "What was your most recent HbA1c (A1C) result?"
+  - Treatment of periodontitis for glycaemic control in people with diabetes mellitus (Abstract, main results): "Similarly, after 6 months, we found an absolute reduction in HbA1c of 0.30%"
+  - Treatment of periodontitis for glycaemic control in people with diabetes mellitus (Abstract, main results): "showed an absolute reduction in HbA1c of 0.43% (4.7 mmol/mol) 3 to 4 months after treatment of periodontitis"
 - DM-2 [verified]: A1C reflects average glucose over the past ~3 months; many people with diabetes aim for an A1C below 7%, but the goal is individualized (a higher goal may be safer with a history of severe hypoglycemia, limited life expectancy, etc.).
   - The A1C Test & Diabetes (What A1C goal should I have?): "some people with diabetes can reduce the risk of diabetes complications by keeping A1C levels below 7 percent"
   - The A1C Test & Diabetes (What A1C goal should I have?): "an A1C level that is safe for one person may not be safe for another"

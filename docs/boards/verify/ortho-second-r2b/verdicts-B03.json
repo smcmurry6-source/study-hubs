@@ -1,0 +1,32 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation ends by saying the cone-beam statement is true 'so it is not the exception', which does not help explain the key.",
+    "suggestion": "Replace with why MRI or CBCT would be needed to rule out degeneration."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The stem says 'AAPD guidance', but all three cited records (TMD-1, TMD-2, TMD-13) come from a general public TMD page, not the AAPD document.",
+    "suggestion": "Ask which statement 'best reflects current evidence', or cite AAPD text that supports the counseling."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "In the two-by-two options, the most cautious pairing is the key.",
+    "suggestion": "Vary a distractor, e.g. 'Her bite is not a proven cause; obtain an MRI to check the disc'."
+   }
+  ]
+ }
+]

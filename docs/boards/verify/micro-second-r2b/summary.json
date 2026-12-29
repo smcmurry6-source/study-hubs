@@ -1,0 +1,463 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "micro",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-micro-0101",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Only D can explain a larger lesion in dentin than in enamel: B contradicts the box, and A and C would not produce that difference. It can be solved by logic alone.",
+          "suggestion": "Offer competing real mechanisms, e.g. lateral spread along the dentinoenamel junction with faster demineralization of dentin (key); enamel remineralizing only at the surface; reactionary dentin formation; pulpal inflammation resorbing dentin."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0161",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Galactose and mannose are not parts of sucrose, so the choice is really glucose versus fructose.",
+          "suggestion": "Use products or enzymes as alternatives, e.g. 'the fructose unit, which is built into dextran'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0164",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The three distractors are not coatings on enamel, so D stands out.",
+          "suggestion": "Add a near miss such as 'deposition of bacterial glucan on the enamel'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0119",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "No microbiology is needed: C is contradicted by the stem's data, D by the same pattern at three standardized visits, and B makes no sense for a ratio, leaving A.",
+          "suggestion": "Ask for the specific local factor, e.g. why Y colonizes enamel: a non-shedding surface with pellicle receptors (key) versus epithelial shedding favoring Y, higher salivary IgA on enamel only, or a lower oxygen level on an exposed smooth surface."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0163",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option that involves making acid, so it is very easy once 'dissolve enamel' is read as acid.",
+          "suggestion": "Add an acid-related distractor, e.g. greater breakdown of salivary urea by each cell."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation's second sentence (water retention 'even before any mineral accumulates') does not help explain why B is the exception.",
+          "suggestion": "Say that calcium and phosphate must precipitate in the plaque for it to become calculus."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box already states a documented delayed allergic contact dermatitis to the material, so the item is recall of the type IV mechanism.",
+          "suggestion": "Replace that finding with patch-test timing or omit 'delayed'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "'Directs it toward higher concentrations' is the definition of chemotaxis, so difficulty 2 is generous.",
+          "suggestion": "Tag difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'After switching alone' reads awkwardly.",
+          "suggestion": "'As a result of class switching alone, ...'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0158",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and B restate the two terms in the stem, so D is very easy to spot.",
+          "suggestion": "Make one supported statement less literal, e.g. 'Suppressed bacteria may resume growth once the agent is gone'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0174",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A separates verruca from papilloma on histology, but the item gives no histology; the clinical clue is what separates them.",
+          "suggestion": "Add that a solitary soft palate growth with slender finger-like projections favors papilloma clinically."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0165",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A, B and C are implausible (anaerobes using up oxygen, fluid or saliva stripping oxygen), and the key (D) is the only coherent option and the longest, so no content knowledge is needed.",
+          "suggestion": "Use believable mechanisms, e.g. 'The plaque matrix chemically binds oxygen', 'Acid from sugar fermentation removes dissolved oxygen', 'Crevicular fluid carries no oxygen to the deposit'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "In plaque the oxygen is used up largely by facultative species (streptococci, Actinomyces) as well as strict aerobes.",
+          "suggestion": "D: 'Aerobic and facultative species use up the local oxygen', with the explanation to match."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0154",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The box says 'granular' deposits, the main clue separating immune complexes from anti-basement membrane antibody (linear), but the explanation and the why line for B never say so and give a weaker 'scattered deposits' argument.",
+          "suggestion": "Explanation and why B: 'Granular deposits mean lodged immune complexes; antibody against basement membrane antigen gives a smooth linear pattern.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0169",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B (30S) and C (50S) visibly conflict, which narrows the choice to those two.",
+          "suggestion": "Replace C with an effect that names no subunit, e.g. 'Stalling elongation of the growing protein chain'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0166",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Nucleic acids pumping, water channels flushing and autoinducers breaking down the agent are implausible; B is the only sensible choice and can be picked without knowing biofilm structure.",
+          "suggestion": "Use believable wrong ideas, e.g. 'Matrix growth factors make cells divide faster than the agent kills them', 'Quorum signals turn the enclosed cells into endospores', 'Water channels dilute the agent below any active level'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0160",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B restates the stem ('resists heat sterilization' for 'why standard sterilization cannot guarantee inactivation') and is the only option that echoes 'sterilization'.",
+          "suggestion": "B: 'Its misfolded protein shape is unusually stable to heat and chemicals'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0171",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B's claim that only bacterial ribosomes bind tRNA is obviously false, and its why line does not say so.",
+          "suggestion": "Add to why B that every ribosome binds transfer RNA."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0156",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The finding of normal uptake with poor killing rules out C and D at once, leaving B as the only killing mechanism.",
+          "suggestion": "Replace D with 'Deficient myeloperoxidase in neutrophil granules'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0188",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Recognizing a prion and recalling its mechanism is level 2.",
+          "suggestion": "Tag as cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0183",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Antibody on fixed matrix targets' is awkward.",
+          "suggestion": "Write 'antibody binding an antigen fixed in the basement membrane'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0186",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only cautious, non-absolute conclusion; B and C both say sterility holds and D is implausible.",
+          "suggestion": "Phrase A as flatly as B and C, e.g., 'They are no longer considered sterile', and replace D."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0178",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'Prior environmental isolate showed a tangled mat of filaments with cross-walls' is listed as the patient's current finding, although it is not a finding about him; it reads as contrived and tells the student the lung form is the other one.",
+          "suggestion": "Remove it from the box. If the contrast is wanted, put it in the stem as general knowledge or drop it."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The history says the lung infection is past, but the stem asks what form the organism would take in 'his infected lung'.",
+          "suggestion": "Ask what form it took during his lung infection, or make the infection current."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+{"id": "R01", "verdict": "pass", "issues": []},
+{"id": "R02", "verdict": "pass", "issues": []},
+{"id": "R03", "verdict": "fix", "issues": [
+ {"check": "giveaway", "severity": "medium", "detail": "The stem lists silver diamine fluoride for teeth E, F, K and L and leaves out tooth T. In the next item (R04) this signals that T gets something else, so its two silver diamine fluoride options (B and D) can be discarded.", "suggestion": "Do not list teeth: 'The dentist plans 38% silver diamine fluoride for some of his cavitated lesions. How often...'"}
+]},
+{"id": "R04", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "A ('Assess the pulp status first, then select the treatment') is a generic assess-first option beside three specific treatments.", "suggestion": "Name the assessment, or make one distractor an assessment step with a specific flaw."}
+]},
+{"id": "R05", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "R06's stem ('teeth E and F are dark and hard') gives away this answer to a student who looks ahead in the case set.", "suggestion": "Accept it, or reword R06 to say E and F are arrested."}
+]},
+{"id": "R06", "verdict": "pass", "issues": [
+ {"check": "distractor", "severity": "low", "detail": "B is not clearly wrong, because the guide calls excavation unnecessary, not contraindicated, and it may be done before reapplying.", "suggestion": "Write 'Excavate all soft dentin to hard dentin, then place a restoration next year' or another clearly incorrect plan."}
+]},
+{"id": "R07", "verdict": "pass", "issues": [
+ {"check": "tags", "severity": "low", "detail": "Cleaning provisional cement off before bonding is basic recall, so cognitive level 3 and difficulty 2 overstate it.", "suggestion": "Tag cognitive level 1 or 2 and difficulty 1."}
+]},
+{"id": "R08", "verdict": "pass", "issues": [
+ {"check": "citation", "severity": "low", "detail": "The stem cites ADA principles, but the point that decides the key (hard dentin at the periphery) comes from the BDJ guide on the ESE and ICCC consensus, not from the ADA definitions cited.", "suggestion": "Write 'Following current consensus principles of selective caries removal'."}
+]},
+{"id": "R09", "verdict": "pass", "issues": [
+ {"check": "ambiguity", "severity": "low", "detail": "'Given a manufacturer's reduction guidance' implies guidance is supplied, but none is.", "suggestion": "Write 'Based on manufacturers' minimum reduction guidance, which ceramic crown...'"}
+]},
+{"id": "R10", "verdict": "pass", "issues": []}
+]

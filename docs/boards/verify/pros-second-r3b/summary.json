@@ -1,0 +1,124 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0210",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B rests on a second-hand in vitro remark, while the other cited record says auxiliary features are indicated beyond 20 degrees; students may take away that grooves never help a tapered preparation. 'Preparations that tapered' is also garbled.",
+          "suggestion": "Say grooves are a secondary aid when taper cannot be corrected, and write 'preparations tapered 20 degrees or more'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0190",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and D (resin strength, processing shrinkage) are plainly unrelated to remaking part of a cast, leaving C easy to pick.",
+          "suggestion": "Use impression-related rivals, e.g. 'It records the ridge at rest to increase retention from the border seal'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0207",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0135",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (paste on the polished surface) is absurd and A and D are occlusal checks, so C follows from the stem's wording.",
+          "suggestion": "Replace B with 'Disclosing wax on the denture borders' or a similar live method."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which is used to check' is awkward.",
+          "suggestion": "'What should be used to check how the base ... adapts?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0136",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0137",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0138",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option with no evident fault and carries the most qualifiers ('nonabrasive', 'outside the mouth'), so it is very easy.",
+          "suggestion": "Acceptable at difficulty 1; otherwise make C or D closer, e.g. 'Brush it daily with a nonabrasive cleanser; soak it weekly'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

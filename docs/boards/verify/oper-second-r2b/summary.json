@@ -1,0 +1,380 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oper",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oper-0175",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B ('with no bond to the tooth') contradicts a stem that asks how the material adheres, so it can be struck at once.",
+          "suggestion": "Replace B with a bonded mechanism, e.g., a hybrid layer of resin infiltrating collagen."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0196",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only option that removes the leftover layer; A, C and D all act on or through it, so 'clean off the old temporary cement' can be chosen without any dental knowledge.",
+          "suggestion": "Make every option a way of handling the residue that a student could believe, e.g., leave it because the cement is eugenol-free, rinse with water spray only, clean with pumice slurry until no film remains, or rely on phosphoric acid etching to remove it."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "A one-step recall tagged cognitive level 3, difficulty 2.",
+          "suggestion": "Tag as level 2, difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0192",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The count turns on a tooth at exactly 1.0 mm (B if the cutoff is '1 mm or less', A if 'less than 1 mm'), and textbooks also quote 0.5 and 2 mm thresholds; the stem names no source, and estimates cannot reliably separate 1.0 from 1.1 mm.",
+          "suggestion": "State the threshold wording or source, or use values clearly on each side (e.g., 0.7 and 0.8 mm versus 1.7 mm or more), or ask which single tooth is at critical risk."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0141",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The pooled 0.47/0.88 figures cover imaging methods together (radiographs and some CBCT), not bitewings alone.",
+          "suggestion": "Say 'imaging, mostly radiographs' in the explanation."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option worded with 'could'; the others say 'likely'. 'A lesion ... about half of them' also disagrees in number.",
+          "suggestion": "Word all four with the same degree of certainty and write 'about half of enamel lesions are missed'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'This seal' has no antecedent in the stem.",
+          "suggestion": "Write 'this cap aims to ...'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Reparative dentin is described as atubular without qualification (it ranges from atubular to irregularly tubular), and why B places that detail beside the AAE glossary as if the glossary said it.",
+          "suggestion": "Write 'irregular, often atubular' and separate it from the glossary statement."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0137",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C is contradicted by the stem, which describes a single coffee whose timing alone changes.",
+          "suggestion": "Replace C with a plausible mechanism, e.g., sipping lowers salivary buffering capacity."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0193",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The stem credits 'current ADA selective caries removal principles', but the cited ADA definitions only say removal stops at soft or firm dentin; the hard-margin rule comes from the BDJ 2023 guide and consensus statements. Read literally against the ADA wording, B could be defended.",
+          "suggestion": "Write 'Following current consensus principles of selective caries removal' and attribute the hard periphery to that consensus in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0183",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A, B and C describe other treatments or nothing peroxide does, so D is the only option involving a chemical reaction of the stain.",
+          "suggestion": "Offer competing peroxide mechanisms, e.g., dissolves the organic pellicle, chelates metal ions, or demineralizes enamel to release stain."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Lighten these teeth more readily than metal-containing stains' compares teeth with stains.",
+          "suggestion": "Write 'Why does it remove this color more readily than metal-containing stains?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0195",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Hard' dentin in the box points to 'hypermineralized' and rules out A's demineralized zone.",
+          "suggestion": "Replace A with a feature compatible with hard dentin, e.g., an acid-resistant cementum layer."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0167",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and D both rest on a single increment and C uses 'any' and 'every', leaving A as the familiar answer.",
+          "suggestion": "Offer other real stress-control ideas as distractors, e.g., a high-irradiance short cure of each layer or placing each increment against opposing walls."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0225",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0219",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Light-curing and phosphoric acid etching are fairly easy to discard for a conventional glass ionomer.",
+          "suggestion": "Add a near miss such as 'finishing and polishing with water spray at the placement visit'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0201",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "'While avoiding tooth damage' plus two visible pairs (drag versus press, ball-ended versus sharp) lets common sense pick the gentlest combination with no dental knowledge.",
+          "suggestion": "Remove 'while avoiding tooth damage' and use options that differ by the information sought or by realistic technique, e.g. air-drying and ball-ended drag (key), sharp explorer catch, explorer 'stickiness', probe penetration depth."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0210",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'A clinic switches to precapsulated amalgam' is filler for a recall number.",
+          "suggestion": "Cut the first sentence."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0200",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0214",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The cavity is 'deep' but remaining dentin thickness is not given, and traditional teaching ties thermal bases to it; some students could defend B.",
+          "suggestion": "State that about 1.5 mm of sound dentin remains."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A's claim that amalgam insulates like composite and D's 'readily harm' are easy to discard.",
+          "suggestion": "Soften D to 'as repeated hot drinks can gradually injure the pulp'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0213",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Viscous flow and corrosion are weak mechanisms for ceramic wear.",
+          "suggestion": "Use 'by chemical softening in saliva' or 'by shedding crystals while the glass stays intact'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0222",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'By Cochrane (2017) evidence ... how may it compare' is awkward and asks for recall of one low-certainty review.",
+          "suggestion": "'Compared with conventional treatment using the same material, the evidence suggests ART in primary teeth ...'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0209",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

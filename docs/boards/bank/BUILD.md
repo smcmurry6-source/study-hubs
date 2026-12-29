@@ -38,7 +38,8 @@
   *December 29, 2026.* [QB-01 report and tests](reports/QB-01.md) match the snapshot across 19 units.
   1,203 checked, 547 pending and 60 retired IDs. Next is QB-02. Check #776 first, then reproduce the
   58,221-byte all-drafts overage and model growth to 2,500.
-- [ ] **QB-02 · Make room.** Check what #776 already solved. Reproduce the [size measurements](REVIEW.md#size-check).
+- [ ] **QB-02 · Make room.** #776 did not make room: 39 checked questions wait for it ([report](../reviews/second-questions-2026-12-29.md)),
+  and the build is 1,495,674 of 1,500,000 bytes. Check what #776 already solved. Reproduce the [size measurements](REVIEW.md#size-check).
   Model growth through 2,500 with notes and facts. Compare measured savings from removing redundant output
   and loading material on demand. Include first load, total offline bytes, cache updates, old saves, slow phones and game use.
   Prefer changes that preserve existing formats. If a limit or loading policy needs to change, bring Sam the figures and tradeoffs.
@@ -46,6 +47,7 @@
   reports remaining space. Keep the guard. Record any shared engine work in its own PR per [the hub note](../../../vault/hubs/boards.md).
 - [ ] **QB-03 · Reconcile the 547 drafts.** [The existing task](https://github.com/smcmurry6-source/study-hubs/pull/776)
   owns verification. Read the [December audit](../reviews/audit-2026-12-29.md) and its follow-ups.
+  #776 landed: each draft's result is in the [report](../reviews/second-questions-2026-12-29.md).
   Compare the original draft IDs to current checked, rejected, retired and unresolved IDs after that work lands.
   Resume only uncovered IDs if work was handed off. Reviews can proceed while QB-02 is open. Publication must fit the budget.
   *Done when* each original ID has a final disposition and evidence, any missing second question is assigned,

@@ -1,0 +1,1083 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oper",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oper-0193",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The stem says 'Under ADA selective removal terms', but the ADA definition (RST-2) only says removal continues until soft or firm dentin and says nothing about margins. Read strictly by ADA terms, both walls are already firm, so A (restore now) is defensible. The hard-margin/peripheral-seal rule that makes D correct comes from the ICCC/ESE guidance summarized in RST-7.",
+          "suggestion": "Reword the stem to 'Following current selective caries removal principles for a moderately deep lesion, what is the best next step?' and keep ADA only for the B and C why lines."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0199",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option that ties intake to a meal and the only single exposure, so it is very easy for difficulty 2.",
+          "suggestion": "Lower difficulty to 1, or make one distractor a single non-meal exposure such as 'Drink both together midafternoon' and adjust the stem to test the meal effect."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0195",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asserts that phosphoric acid etching was used and failed, but the box never says which adhesive strategy was used. It only says no surface roughening. Loss at 14 months can also come from flexure or contamination, so the stem's premise is unsupported.",
+          "suggestion": "Add 'bonded with an etch-and-rinse adhesive' to the history and ask 'Which feature of this dentin most likely limited the effect of phosphoric acid etching?'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B refers to cutting-debris smear plugs although the box says the surface was not roughened, and it carries the absolute word 'completely', so it is easy to discard.",
+          "suggestion": "Reword B to 'A thick salivary pellicle that acid cannot remove' or 'Residual smear plugs block the etchant'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0191",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Student-facing text uses authoring jargon: 'the sourced 1-to-3-week recovery window' (explanation) and 'the sourced deferral' (why B).",
+          "suggestion": "Delete 'sourced' or say 'the recommended'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A 'Same day (no delay)' contradicts the stem's 'be deferred', so it is not a live option.",
+          "suggestion": "Replace A with '24 hours'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'How long after the final session should the restoration be deferred?' is slightly garbled.",
+          "suggestion": "'For how long after the final bleaching session should the acid-etch composite restoration be delayed?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0197",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "current",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The stem tells students to use '2021 Dent J paper reduction values' and 'manufacturer recommendations'. No examinee can know a particular journal paper; this is authoring scaffolding, repeated in the explanation and why C.",
+          "suggestion": "Stem: 'Tooth 31 allows only 0.8 mm of occlusal reduction. Which ceramic crown is most appropriate?' Remove the journal name from the explanation and why lines."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "1.5 to 2 mm is presented for monolithic lithium disilicate, while current manufacturer minimums for that material are about 1.0 mm. The key still holds at 0.8 mm.",
+          "suggestion": "Say that lithium disilicate needs at least about 1 mm (traditionally 1.5 to 2 mm), which exceeds 0.8 mm, after adding a supporting fact."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem mentions 'manufacturer recommendations for posterior zirconia', pointing to zirconia; with 'strong crown' and clenching, monolithic zirconia is then obvious.",
+          "suggestion": "'Which ceramic crown is most appropriate for tooth 31?' or ask for the minimum occlusal clearance needed."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'2021 Dent J paper reduction values' names a journal paper no student can know.",
+          "suggestion": "Remove the attribution from the stem; keep sources in the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0190",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient box is not needed to answer; the item is pure recall of the ADA form. The chief complaint mentions only lower teeth while the findings include tooth 5.",
+          "suggestion": "Change the complaint to 'My teeth feel rough near the gums', or drop the box."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The complaint is about lower teeth, but the findings include tooth 5 (maxillary).",
+          "suggestion": "Use teeth 21 and 28."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Why-line D ends 'so it cannot be the NOT answer', which is test-taking talk.",
+          "suggestion": "'Listed as high risk on the over-6 form.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0196",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A, B and C all keep 'the layer' of cement, and D is the only option that removes it. A (hydrofluoric acid on dentin) and C (keeping residue for sedation) are absurd. The item can be answered with no knowledge of eugenol or bonding.",
+          "suggestion": "Make all four options plausible preparation steps, e.g. 'Clean the dentin with pumice slurry, then rinse' (key), 'Rinse with water spray and air-dry only', 'Apply the adhesive and scrub it through the film', 'Wipe the dentin with a dry cotton pellet only'. Support the pumice wording with a fact."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Findings say 'Provisional removed cleanly' and then that a layer of cement remains on dentin, which contradicts itself.",
+          "suggestion": "Write 'Provisional crown removed intact; a thin film of eugenol-free cement remains on dentin'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0194",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "Why D states mantle dentin is a layer 'lacking tubules'. This is false, since mantle dentin contains tubules, and the cited record EDP-5 explicitly says never to key that claim.",
+          "suggestion": "Why D: 'Mantle dentin is the first-formed outer layer of coronal primary dentin, laid down during tooth development, not in response to pulp capping.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'This seal' has no antecedent in the stem, and difficulty 3 is high for a definitional recall item.",
+          "suggestion": "'...this procedure aims to maintain vitality and promote formation of which dentin?' and set difficulty 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0198",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls the keyed statement 'the most tempting error', which is muddled in an EXCEPT item where the student is meant to choose it.",
+          "suggestion": "End with 'D is the exception; it is easy to accept because lactobacilli are classically labeled cariogenic.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0192",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The keyed tooth 18 has the smallest remaining dentin thickness of the four. A student who knows only that thinner dentin is riskier picks it without knowing the 1 mm threshold.",
+          "suggestion": "Ask for the threshold itself, or list five teeth (e.g. 0.6, 0.9, 1.4, 1.8, 2.2 mm) and ask how many are at or below the critical thickness, with options 1, 2, 3, 4."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says 'radiographic estimates' but the box mentions no radiograph, and radiographs cannot reliably resolve remaining dentin to 0.1 mm.",
+          "suggestion": "Say 'estimated remaining dentin thickness' and use rounder values."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0203",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem says 'CDC guidance for managing tooth 14', but the guidance is about the patient, not the tooth. The explanation phrase 'As a background consideration' is authoring jargon.",
+          "suggestion": "Say 'CDC guidance for treating this latex-allergic patient' and 'CDC also notes'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option that never mentions latex, which makes it stand out.",
+          "suggestion": "D: 'Booking him last in the day, after latex-glove use in the operatory'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "A latex-safety item is tagged like a restorative item (CC30).",
+          "suggestion": "Check the content tag and use the infection control or patient safety code."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0209",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "high",
+          "detail": "Findings read 'Remaining dentin thickness 0.8 mm with pinpoint vital exposure'. An exposed pulp has no remaining dentin over it, so the box contradicts itself.",
+          "suggestion": "Write 'During excavation a pinpoint exposure occurs; bleeding stops with pressure' and drop the thickness value."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem 'Unlike ADA 2023 guidance for deep caries without pulp therapy, which step is preferred' is unintelligible, since 'Unlike' compares nothing.",
+          "suggestion": "'The pulp of tooth 30 is exposed during excavation. Which step is most appropriate?'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only option that caps an exposure with a pulp-capping material. A omits the cap, C ignores the exposure and D is a liner 'alone'.",
+          "suggestion": "Use competing actions such as 'Cap with a calcium silicate cement and seal' (key), 'Perform pulpectomy', 'Cap with zinc oxide-eugenol', 'Place a resin adhesive directly on the pulp'."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Calcium hydroxide is listed as equal to MTA and Biodentine, while current AAE vital pulp therapy guidance favors calcium silicate cements.",
+          "suggestion": "Key a calcium silicate cement and note that calcium hydroxide is the older alternative, with a supporting fact."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem 'Unlike ADA 2023 guidance for deep caries without pulp therapy, which step...' makes no sense, and the box gives 'remaining dentin thickness 0.8 mm with pinpoint vital exposure', which contradicts itself (no dentin remains at an exposure).",
+          "suggestion": "Box: 'Pinpoint vital exposure during caries removal; bleeding stops with light pressure'. Stem: 'What is the most appropriate management of the exposure?'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only option that caps the pulp and is the longest, listing three materials.",
+          "suggestion": "Make all four pulp caps of one material each: MTA (key), dentin bonding agent, resin-modified glass ionomer, zinc oxide-eugenol."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Calcium hydroxide is listed as equal to calcium silicate cements; current vital pulp therapy guidance favors MTA or Biodentine.",
+          "suggestion": "Key a calcium silicate cement and mention calcium hydroxide as the older alternative."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0205",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "current",
+        "rationale",
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "A and its why line present a 1 to 4 minute APF gel application as the ADA recommendation. As far as I know, the ADA 2013 guideline specifies 4 minutes; the '1 to 4 minutes' quote in NRT-7 describes general practice on the topic page.",
+          "suggestion": "A: '1.23% APF gel applied for 4 minutes'; correct the why line and explanation to match."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The memory cue 'ages 6+ qualify for varnish, 1.23% APF gel, or 0.5% F' implies varnish needs age 6 or older. Varnish is recommended at all ages and is the only option under 6.",
+          "suggestion": "'Prophy paste alone is not prevention. Varnish: any age. APF gel and 5,000 ppm Rx gel: 6 and older.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option without a fluoride concentration and is a familiar throwaway.",
+          "suggestion": "Name it 'Fluoride-containing prophylaxis paste (1.23% fluoride) at recall' only if a fact supports the figure; otherwise leave it."
+        },
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "Option C, its why-line and the explanation present APF gel for '1 to 4 minutes' as the ADA recommendation. The ADA 2013 topical fluoride recommendation specifies 4 minutes; '1 to 4' is only the general practice line in the cited record, so C can be argued to be unsupported.",
+          "suggestion": "C: '1.23% APF gel applied for 4 minutes'; correct the why-line and explanation."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Chief complaint 'Here for his regular cleaning' is not in the patient's or parent's words.",
+          "suggestion": "'Mother: \"He's here for his cleaning.\"'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0201",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says root-lesion tactile exam checks 'enamel roughness', and why D speaks of damaging 'weakened enamel and dentin'. An exposed root surface has no enamel.",
+          "suggestion": "Use 'surface roughness and softening of cementum or dentin' and 'weakened root surface'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks for a tactile approach, yet A skips tactile exam. C and D are both sharp-explorer penetration. That leaves B as the only gentle, blunt option, so common sense answers it.",
+          "suggestion": "Make distractors closer, e.g. 'Dragging a sharp explorer firmly across the surface', 'Pressing a ball-ended probe firmly into the surface', 'Checking for explorer catch and tug-back'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0207",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The word 'expanded' in the stem points to the added class, VI.",
+          "suggestion": "'In G.V. Black's classification, which class describes the lesion?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0200",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A is garbled ('cutoff rests below 0.05 mL/min'). B gives no verdict on hyposalivation and overlaps D's risk clause, so D can be picked by combining B and D. Only C is a working distractor.",
+          "suggestion": "Use four parallel options: 'Normal; both rates exceed cutoffs', 'Normal; stimulated rate exceeds 0.7 mL/min', 'Hyposalivation; stimulated rate is below cutoff', 'Hyposalivation; unstimulated rate meets cutoff' (key)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0206",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "current",
+        "tags",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "A planned 0.5 mL dose for a 3-year-old is at the top of the ADA range; common unit dosing for primary dentition is 0.25 mL.",
+          "suggestion": "Say the child 'swallowed an entire 0.5 mL unit' rather than 'planned dose', or note that primary dentition usually gets 0.25 mL."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "One-step arithmetic is rated difficulty 3.",
+          "suggestion": "Set difficulty 2."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box supplies the 11 mg and the stem supplies 5 mg/kg, so this is plain arithmetic that needs no dental knowledge.",
+          "suggestion": "Remove '(about 11 mg fluoride ion)' and the 5 mg/kg figure, so the student must know the probably toxic dose and that 0.5 mL of 2.26% varnish holds about 11 mg."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "0.5 mL is the usual permanent-dentition dose; 0.25 mL is usual for a 3-year-old.",
+          "suggestion": "Say 'if the whole 0.5 mL unit were swallowed' and note that 0.25 mL is usual for primary teeth."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0204",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A ('Conditional suggestion ahead of APF gel') and D ('Conditional suggestion once frank cavitation develops') never say what is being suggested and read as nonsense. Together with the implausible safety claim in C, B is the only coherent position.",
+          "suggestion": "Parallel options: 'Use it in place of fluoride varnish', 'Do not use it if fluoride, sealant or infiltration is accessible' (key), 'Never use it because of safety concerns', 'Use it as first choice, with fluoride only if it fails'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The finding 'Fluoride, sealants, and infiltration all accessible' is there only to match the condition in B.",
+          "suggestion": "Remove that finding and keep the condition inside the key."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box line 'Fluoride, sealants, and infiltration all accessible' echoes only D ('against if alternatives exist'), and the other options are weak (safety ban; wait for cavitation).",
+          "suggestion": "Delete that box line and end D at 'Conditionally suggests against it', with parallel options such as 'Conditionally suggests it with varnish' and 'Strongly recommends it as first line'; keep the accessibility condition in the explanation."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Conditional suggestion against if alternatives exist' and its siblings are awkward fragments.",
+          "suggestion": "Write each as a short sentence."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0208",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (undercut walls) is barely plausible for either preparation.",
+          "suggestion": "Replace with 'Wider occlusal isthmus than a Class II box'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The Cochrane figures pool imaging methods, including CBCT, and are not bitewing-specific, although the stem asks about bitewing results.",
+          "suggestion": "Ask for 'false-positive imaging results'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The item has no patient box.",
+          "suggestion": "Keep as a deliberate standalone or add a short screening context box."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0213",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A and C are simply false statements that would not explain the question even if true, so D is the only option that answers 'why' besides the thin definition swap in B.",
+          "suggestion": "Offer rival mechanisms: 'Ceramics wear by plastic flow that work-hardens the surface', 'Hardness falls as ceramics are polished', 'Enamel is harder than every ceramic, so only the ceramic wears', and keep D."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Will always wear opposing enamel faster, like metals do' implies that for metals higher hardness means faster enamel wear, which is muddled.",
+          "suggestion": "Start: 'A dentist assumes the hardest ceramic will wear opposing enamel the most. Why is hardness an unreliable predictor?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0219",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The findings state 'Prolonged air drying occurred', and C is the only option about drying. Matching 'air drying' to 'dehydration' needs no knowledge of glass ionomer.",
+          "suggestion": "Remove the drying finding and ask what would best have prevented the crazing ('Coat the surface with resin, varnish or petroleum jelly', with plausible finishing or light-curing distractors), or keep the drying history and ask which property of conventional GIC makes it vulnerable, with four water-related mechanisms."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0215",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "key"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box describes a likely nickel-allergic patient who asks whether the crown is safe, but the item asks only about the alloy labeling rule. A student may infer that a caution statement is enough, and the item never teaches that a nickel-containing alloy should be avoided in this patient.",
+          "suggestion": "Ask 'What is the most appropriate next step?' with the key 'Use a nickel-free material', or at least state that in the explanation and put the labeling threshold in a stem without this patient."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B invokes the low-copper amalgam boundary, which is irrelevant. The explanation and memory cue carry trivia about the 1979 study and sex ratio.",
+          "suggestion": "Delete the amalgam comparison, the study year and '(females > males)'."
+        },
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "A patient with a likely nickel allergy asks if her nickel-alloy crown is safe, and the item answers with a manufacturer labeling rule. Neither options nor explanation says not to place this alloy, which is the safety point a dentist must know.",
+          "suggestion": "Ask 'What is the most appropriate action?' and key 'Select a nickel-free material' against 'Cement it, since nickel is biocompatible', 'Cement it and watch the gingiva' and 'Premedicate with an antihistamine'. Mention the >1% labeling threshold in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Why-line D says '5% approximates the low-copper amalgam boundary', which has nothing to do with nickel thresholds and is not supported by the cited record.",
+          "suggestion": "Delete it."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0211",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "distractor",
+        "current",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "D is keyed as the best description of 'her exposure', but it counts only her fillings (she is a dentist with occupational exposure too) and judges vapor release against an oral methylmercury reference dose. AMG-10 says not to key that figure as a vapor limit, and the late caveat in the explanation does not undo the teaching.",
+          "suggestion": "Ask only 'Approximately how much mercury vapor do her 8 amalgam surfaces release per day?' with 0.2-0.4, 1.6-3.2, 8-16 and 16-32 µg, and mention the reference comparison and its limits in the explanation."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A is unrelated to the arithmetic and is easy to discard. The stem's parenthetical is convoluted.",
+          "suggestion": "Replace A with another numeric option."
+        },
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "The item has students judge inhaled elemental mercury vapor against the EPA oral methylmercury reference dose, which is not a valid comparison (vapor has its own inhalation limits). The explanation concedes this, yet the keyed statement teaches it.",
+          "suggestion": "Ask only 'About how much mercury vapor do her 8 amalgam surfaces release per day?' with 0.2-0.4, 1.6-3.2 (key), 16-32 and 160-320 ug, and drop the reference-dose comparison."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Which statement best describes her exposure?' includes her occupational exposure as a dentist, but the key counts only her own fillings.",
+          "suggestion": "Ask specifically about release from her 8 restored surfaces, and remove 'Using the ADA summary (...)'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0217",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0210",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "11.8% is the only option that is not a round number (5.0, 6.0, 24.0), so a test-wise student picks the oddly precise figure.",
+          "suggestion": "Make all four equally precise, e.g. 3.2%, 6.4%, 11.8%, 23.6%, or ask for 'about 12%' among 3%, 6%, 12%, 24%."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0216",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B says low-viscosity resins raise flow, which cannot explain stiffer handling. 'Assuming it is stronger' also hints that C is wrong.",
+          "suggestion": "Replace B with 'A higher degree of monomer cross-linking before curing' and drop 'assuming it is stronger'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Some packable products do carry more filler, while the source says stiffness comes 'primarily' from distribution.",
+          "suggestion": "Ask 'What primarily accounts for its stiffer handling?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0214",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "D, the why lines and the memory cue teach that only prolonged extreme temperatures harm the pulp. As a general statement this is unsafe: brief frictional heat without coolant or high-output curing can raise pulp temperature enough to injure it. The source conclusion concerns thermal transfer through restorations in function.",
+          "suggestion": "D: 'Skip it; thermal changes in normal function are unlikely to injure the pulp'. Align the why lines and cue, and add that coolant is still essential during preparation."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The explanation says randomized trials show liners are not essential for routine deep preparations as support for skipping a thermal base under amalgam. PRP-7 concerns liners in deep caries management and did not test thermal insulation under amalgam.",
+          "suggestion": "Delete the trial sentence or state its actual scope."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0218",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A, B and D are each attributed to the ADA or Fleisch, while C is the only unattributed flat claim, loaded with 'Pure' and 'intentionally'. It can be picked without knowing the content.",
+          "suggestion": "Make all four bare claims of equal form, e.g. 'Salivary BPA rise after sealants is transient', 'Bis-DMA can be hydrolyzed to BPA', 'Rinsing or pumicing the surface reduces residual monomer', and the false one 'Bis-GMA is readily hydrolyzed to BPA by salivary esterases'."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The stem and options test what a named author group and web page said, including overlapping time windows, which is not exam-relevant knowledge.",
+          "suggestion": "Drop 'Fleisch et al. (Pediatrics, 2010)' and source names from the stem and options."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A, B and D each carry a source attribution ('cited by the ADA', 'The ADA reports', 'Fleisch et al. advise'); only C does not, and C is the key. 'Pure BPA is intentionally added' is also visibly loaded. The item can be answered without knowing the content.",
+          "suggestion": "Remove all attributions from the options and word C like the others, e.g. 'BPA is a direct ingredient of most dental composites'."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The stem cites 'Fleisch et al. (Pediatrics, 2010)', and A 'found baseline levels in 2-4 weeks' does not read as 'levels returned to baseline'.",
+          "suggestion": "Stem: 'Which statement about BPA and dental resins is NOT accurate?' A: 'BPA levels return to baseline by 2-4 weeks after placement.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0212",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only option that does not remove amalgam; A, B and D are all replacement variants, so C stands out as the odd one.",
+          "suggestion": "Add a second non-removal distractor, e.g. 'Leave them and order a blood mercury level' or 'Leave them until delivery, then replace all three', in place of A."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option that does not remove fillings.",
+          "suggestion": "Replace B with 'Leave them now and replace all three after delivery'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0227",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (after 6 months) is not a live option.",
+          "suggestion": "Replace with 'Restore with acid-etch composite in 8 to 12 weeks'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (today) and D (6 months) are easy to drop.",
+          "suggestion": "Consider 'in 24 hours' in place of 6 months."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0225",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The reasons in A, B and D are false on their face ('bonds chemically and spares the pulp', 'no expansion'), and C alone names the restoration material from the box ('glass ceramic'). C can be picked without weighing the cements.",
+          "suggestion": "Offer four bare cement names (resin cement, resin-modified glass ionomer, zinc polycarboxylate, zinc phosphate), ask which is best for this crown, and keep the reasons in the why lines."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A only disputes retention and does not say why polycarboxylate is wrong for a thin glass ceramic despite the sensitivity history.",
+          "suggestion": "Add that it cannot bond to or support an etched glass ceramic."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 3 is high for choosing resin cement for a thin glass ceramic.",
+          "suggestion": "Set difficulty 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0222",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks how ART compares with conventional treatment 'using the same material', but the options also choose different materials, and A and D are not comparisons with conventional treatment at all.",
+          "suggestion": "State in the stem that high-viscosity GIC is used, and make all four options outcomes versus conventional treatment, e.g. 'More pain, fewer failures', 'Possibly less pain, more failures' (key), 'Same pain, fewer failures', 'More pain, more failures'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only hedged, balanced option ('may hurt less but fail more often'), against flat claims such as 'strong evidence of equal survival' and the self-contradictory A.",
+          "suggestion": "Use the same hedging and two-part form in all four options."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0220",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (lowers pH) and D (halts) are weak.",
+          "suggestion": "Use 'Release increases but local pH is unchanged' and 'Release decreases as the cement buffers the acid'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'How does this restoration's fluoride behavior respond' is awkward.",
+          "suggestion": "'How does this restoration respond with respect to fluoride release and local pH?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0224",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B and D describe other material classes, and C is a degradation process, so none competes strongly for 'resistance to crack propagation'.",
+          "suggestion": "Consider 'Crack deflection by elongated lithium disilicate crystals' in place of D, with a supporting fact."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0223",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0226",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "The memory cue says peroxide 'bleaches enamel only'. This is false: it oxidizes chromophores in both enamel and dentin, as EST-2 and the ADA quote state.",
+          "suggestion": "'Peroxide lightens natural enamel and dentin, never restorations; carbamide peroxide yields about one-third hydrogen peroxide; pulp reached in about 15 minutes.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The false statement is the best-known bleaching fact, so the item is very easy.",
+          "suggestion": "Make the exception subtler, e.g. 'Carbamide peroxide releases its full weight as hydrogen peroxide', and keep the restoration statement as a true option."
+        },
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "Memory cue says peroxide 'bleaches enamel only'. This is false: it oxidizes chromogens in enamel and dentin, as option D's why-line and the cited record state. 'Peroxide = 1/3 of CP' is also garbled.",
+          "suggestion": "'Carbamide peroxide releases about one-third as hydrogen peroxide; it reaches the pulp within 15 min; it whitens enamel and dentin, never restorations.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'...accurate EXCEPT one. Which is the EXCEPTION?' repeats itself.",
+          "suggestion": "'According to the ADA, all of the following about peroxide bleaching are accurate EXCEPT:'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0221",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D says glass ionomer gains strength through water sorption. The source says this of GIC in contrast to resinous materials, and resin-modified GIC absorbs water and expands.",
+          "suggestion": "Why D: 'The change appeared early in an uncoated cement, which points to water loss during maturation, not late uptake.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box gives no drying history, so dehydration is inferred from crazing alone.",
+          "suggestion": "Add a finding such as 'patient is a mouth breather'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

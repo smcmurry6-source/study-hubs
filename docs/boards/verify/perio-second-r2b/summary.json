@@ -1,0 +1,263 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "perio",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-perio-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box states 'poor self-performed oral hygiene' outright and C is the only option that puts hygiene first.",
+          "suggestion": "Report the hygiene as data only, for example a high plaque score at the implant, without the label."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0107",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "C is the only finding with both a pocket over 4 mm and bleeding, and it is plainly the worst of the four, so it can be picked without knowing the endpoint. A (4 mm, no bleeding), B (recession) and D (8% shallow bleeding) never test the boundary.",
+          "suggestion": "Change A to 'A 5 mm pocket at tooth 30 that does not bleed' and update its why line and the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D begins with 'His', the only option worded as a property of the patient, which points to the general factor.",
+          "suggestion": "D: 'The level of plaque control'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0190",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0188",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A's 'without regenerative materials' points the reader to the one regenerative option.",
+          "suggestion": "A: 'Open flap debridement and closure'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The memory cue carries the guideline's internal recommendation number (R3.11).",
+          "suggestion": "Drop '(EFP S3 R3.11)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0191",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The box says the crown blocks access and the screw is accessible, so C and D, which keep the crown as it is, are weak and A follows from common sense.",
+          "suggestion": "Drop 'screw accessible' from the box, or make one distractor another way of altering access, and tag difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0187",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only option that argues against imaging him; A, C and D each say a finding 'supports' images. A healthy 26-year-old with recent bitewings and no attachment loss makes the restrictive option the obvious pick.",
+          "suggestion": "Make the options parallel, with at least one other no-imaging option that has a wrong reason, for example 'Periodontal images are deferred until a fixed 24-month recall interval has passed'."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The stem tests the 2012 ADA/FDA guide without saying that ADA issued newer radiograph selection recommendations in 2026.",
+          "suggestion": "Call it the historical 2012 guide, or ask under the current ADA recommendations if they are sourced."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0196",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0199",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "D alone begins with 'They', so the options are not parallel.",
+          "suggestion": "D: 'Most teeth later lost are correctly flagged in advance'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0197",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C and D extract a firm molar, so extracting the hopeless tooth and keeping the other is easy to guess; only B tests the timing rule.",
+          "suggestion": "For example, D: 'Keep tooth 15 until step 3 and schedule tooth 30 for root resection now'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Starting every option with 'Consider' makes B ('Consider no extraction until...') awkward.",
+          "suggestion": "Move 'consider' into the stem and begin options with the action."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0195",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The box writes 'mobility >=2'.",
+          "suggestion": "Use 'mobility of degree 2 or more'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

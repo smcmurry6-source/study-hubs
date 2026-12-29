@@ -1,0 +1,94 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0135",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (paste on the polished surface) is weak and, paired with C, narrows the choice to the two paste options.",
+          "suggestion": "Replace B with 'Disclosing wax on the polished flanges' or 'A trial seating checked by phonetics'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which is used to check' lacks a noun.",
+          "suggestion": "'Which method checks how the base...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0136",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (bone gain under a denture) is implausible.",
+          "suggestion": "Use 'Even bone loss across the whole arch'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0137",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "At 4 months some clinicians still use an interim soft liner and place the definitive reline at about 6 months or later.",
+          "suggestion": "Say 'Eight months later' so a definitive reline is clearly timed."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0138",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D announce their own faults ('with no need to brush it', 'while it is still in the mouth').",
+          "suggestion": "C: 'Soak it in denture cleanser overnight and rinse it'; D: 'Brush it with a household cleanser, then soak it'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+[
+ {"id": "R01", "verdict": "fix", "issues": [
+  {"check": "distractor", "severity": "medium", "detail": "C (remove a stable, healthy-probing implant) and D (weekly debridement 'indefinitely') are strawmen. With a box showing full resolution, the item is nearly answerable by common sense.", "suggestion": "Use near misses, e.g. 'Repeat nonsurgical therapy with a local antimicrobial' and 'Return to routine annual recall without peri-implant care'."},
+  {"check": "rationale", "severity": "low", "detail": "'Surgery is recommended only if...' overstates R8.5, which says surgery is recommended when endpoints are not achieved.", "suggestion": "Drop 'only'."},
+  {"check": "style", "severity": "low", "detail": "The memory cue shows ASCII '<=' and '->' to students.", "suggestion": "Use the proper less-than-or-equal and arrow characters or words."}
+ ]},
+ {"id": "R02", "verdict": "fix", "issues": [
+  {"check": "rationale", "severity": "medium", "detail": "The explanation says the tempting wrong answer 'pairs the sulcus with the junctional epithelium', but no option pairs those. D pairs sulcular epithelium with gingival connective tissue.", "suggestion": "Say the tempting error is D, which puts sulcular epithelium in place of junctional epithelium; or rewrite D to 'Gingival sulcus and junctional epithelium'."},
+  {"check": "distractor", "severity": "low", "detail": "C is implausible and repeats D's sulcular epithelium under another name.", "suggestion": "C: 'Junctional epithelium and periodontal ligament'."}
+ ]},
+ {"id": "R03", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "D ('without addressing hygiene') and C ('strictly... below 5%') are obviously wrong, and the box stresses heavy plaque. A is evident without knowing the guideline.", "suggestion": "Use plausible options, e.g. 'Perform access flap surgery and start hygiene instruction the same week', 'Add systemic antibiotics and reevaluate', 'Start supportive care every 3 months and defer further treatment'."},
+  {"check": "citation", "severity": "medium", "detail": "The stem says 'Per the 2023 EFP guidelines', but the only support for the hygiene prerequisite is the stage I-III periodontitis S3 guideline, which is not the 2023 peri-implant document.", "suggestion": "Say 'Per EFP S3 guidance' or cite the matching 2023 peri-implant statement."}
+ ]},
+ {"id": "R04", "verdict": "fix", "issues": [
+  {"check": "distractor", "severity": "medium", "detail": "A is not a treatment and contradicts the box (plaque control already adequate). B extracts a vital, restorable, nonmobile molar, and D is observation 'alone'. C wins without knowing the furcation recommendation.", "suggestion": "Use real alternatives: 'Repeat subgingival instrumentation only', 'Open flap debridement without regenerative material', 'Resective surgery with tunnel preparation'."}
+ ]},
+ {"id": "R05", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "Every excluded tooth is labeled with its cause, while 22 and 27 are unlabeled and already grouped on one line. A can be picked from the box layout alone.", "suggestion": "List 22 and 27 on separate lines and add an unlabeled non-qualifying tooth (facial CAL 3 mm with PD 2 mm) as a distractor."},
+  {"check": "ambiguity", "severity": "low", "detail": "'No interdental CAL' is followed by CAL on the distal of tooth 31, and CAL values for 22 and 27 lack 'mm'.", "suggestion": "'No other interproximal CAL'; 'CAL 4 mm'."},
+  {"check": "style", "severity": "low", "detail": "D's why line is garbled: 'Both sites are excluded non-periodontal causes'.", "suggestion": "'Both sites have non-periodontal causes and are excluded'."}
+ ]},
+ {"id": "R06", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "B is the longest and only hedged statement; A ('solely'), C ('requires') and D ('required yearly for all') carry absolute wording.", "suggestion": "Make all options similarly measured, e.g. 'Bleeding over 20% supports a full-mouth series', 'Gingivitis supports bitewings at each recall'."},
+  {"check": "ambiguity", "severity": "medium", "detail": "'What applies to ordering radiographs... today?' is hard to parse, and A ('need bitewings solely to screen gums') is also unclear.", "suggestion": "'Per the 2012 ADA/FDA guide, which statement about periodontal radiographs for this patient is correct?'"},
+  {"check": "current", "severity": "low", "detail": "The stem presents the 2012 guide as applying 'today'. Newer ADA/AAOMR patient selection recommendations may have been published (not verified here).", "suggestion": "Check before release and drop 'today'; update the anchor if the 2012 guide is superseded."}
+ ]},
+ {"id": "R07", "verdict": "pass", "issues": [
+  {"check": "style", "severity": "low", "detail": "'Commonly calculated estimate of clinical attachment loss' is wordy.", "suggestion": "'What is the clinical attachment loss at the midfacial of tooth 19?'"}
+ ]},
+ {"id": "R08", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "The key carries its own justification ('since it is feasible') and the box says the crown blocks access. B, C ('only') and D are implausible, so common sense gives A.", "suggestion": "A: 'Remove or modify the crown to gain access'. Distractors: 'Keep the crown and add a local antimicrobial', 'Keep the crown and use submarginal air polishing', 'Remake the crown only after reevaluation'."}
+ ]},
+ {"id": "R09", "verdict": "fix", "issues": [
+  {"check": "ambiguity", "severity": "medium", "detail": "'(no CAL)' reads as 'no clinical attachment loss', which contradicts periodontitis. The intended meaning is that CAL cannot be measured.", "suggestion": "'Subgingival restorations hide posterior CEJs; CAL cannot be measured'."},
+  {"check": "ambiguity", "severity": "low", "detail": "The complaint of back teeth sore on chewing invites the stage IV factor of masticatory dysfunction.", "suggestion": "Use a neutral complaint, such as bleeding gums."}
+ ]},
+ {"id": "R10", "verdict": "pass", "issues": []}
+]

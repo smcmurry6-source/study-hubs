@@ -1,0 +1,101 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C restates the definition ('despite ready access') and every distractor carries an obvious excuse; cognitive level 3 is generous.",
+    "suggestion": "Drop 'despite ready access' from C and state access in the stem, which already says she knows how to obtain care."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "'Using the ADA and AAPD view of sugar exposure' has nothing to do with drawing out motivation, and it pushes students toward C (frequency), which is exactly the ADA/AAPD view of sugar exposure.",
+    "suggestion": "'He is unsure about cutting back on sports drinks. Which question best draws out his own motivation to change?'"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says the articaine age of 4 is easy to confuse with the benzocaine cutoff, but the cutoff is 2 and the false option says 6.",
+    "suggestion": "Delete that sentence or reword it around the 2 vs 6 confusion."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The patient box plays no part in answering.",
+    "suggestion": "Make it a standalone question or ask what applies to her."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A (apical third only) and D (entire pulp) are implausible after a 'full coronal pulpotomy'.",
+    "suggestion": "Use the pulp horns or the chamber pulp alone as a distractor."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": []
+ }
+]

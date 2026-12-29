@@ -1,0 +1,77 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "A and D are the same action (give the father the whole chart) with different reasons, so both can be struck, and C (wait for a criminal conviction, worded 'Hold records only after') is implausible. B is left without knowing the HIPAA exception.", "suggestion": "Give four different actions, e.g. 'Release the chart but remove the abuse report notes', 'Withhold the chart only if a court order bars his access', 'Release the chart after the mother also signs an authorization'."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "C (primary teeth lack long-term significance) is filler no dental student would choose.", "suggestion": "'Give an antibiotic, record the refusal and recheck in 3 months'."},
+      {"check": "style", "severity": "low", "detail": "The chief complaint 'Won't fix baby teeth' reads as a chart note about the refusal, not the father's reason for the visit.", "suggestion": "Father: 'His tooth keeps him up, but it is only a baby tooth.'"}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {"check": "style", "severity": "low", "detail": "'Latest date allowed to act' has no object.", "suggestion": "'latest date by which the office must act on the request'."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "A (delay telling him), C (the Code 'compels' testing) and D (tell him only if positive) are each plainly unethical or overstated, and B combines the two halves the others share. It can be answered without knowing Code 2.E.", "suggestion": "Use closer rivals, e.g. 'Tell him now; refer him once the assistant's results are back', 'Tell and test him in the office now; encourage the assistant to cooperate', 'Tell and refer him now; do not involve the assistant without her written consent'."},
+      {"check": "ambiguity", "severity": "low", "detail": "'At post-op' can mean right after today's surgery, which is close to immediate; the box also never says tooth 32 is being extracted.", "suggestion": "'at his 1-week follow-up', and add 'Extraction of tooth 32 in progress'."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {"check": "rationale", "severity": "medium", "detail": "D and its why line tie the association policy that Bragdon discounted to 'favoring hospital referrals'. From reviewer knowledge of the opinion, the 1991 dental association policy was evidence that in-office treatment was safe, so a student could learn the opposite of what that policy said.", "suggestion": "D: 'A dental association's policy statement, taken as decisive'. Why line: the Court gave such a policy no special weight because the association is not a public health authority."},
+      {"check": "giveaway", "severity": "medium", "detail": "A is the only option that mentions evidence; B, C and D are belief or opinion, and 'sincere' is planted in the stem to mark B. The standard can be picked by common sense.", "suggestion": "Use rivals that also sound evidence-based, e.g. 'Any theoretical risk documented in the literature', 'A risk judged by the treating dentist's clinical experience', 'Proof that transmission has already occurred in a dental office'."},
+      {"check": "style", "severity": "low", "detail": "The last sentence of the explanation ('found that patient's HIV limited reproduction without deciding per se disability') is garbled and off the point.", "suggestion": "Cut it or split it into two plain sentences."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "B (written notice to caregivers first) is weak, and its why line cites an 'adult-reporting notification concept' that the item never explains.", "suggestion": "'Immunity applies only if the child's physician agrees before the report'."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "In a 'NOT accurate' item, C is the only absolute statement ('every U.S. state') while A, B and D are hedged or safe, so it can be chosen without any knowledge of minor-consent law.", "suggestion": "Make the false statement read like the others, e.g. 'Emancipation usually takes effect without any court involvement' or 'Mature minor status is generally decided by the parent', and reword B so it does not give that away."},
+      {"check": "style", "severity": "low", "detail": "'Any age threshold for minor consent varies across states' is awkward.", "suggestion": "'Age thresholds for minor consent differ between states'."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "D is the only option that gives a reason drawn from the box ('since she is compliant'), and C is filler.", "suggestion": "Give every option a reason, e.g. 'Obtain it, since a mouth prop is a restrictive device'."},
+      {"check": "style", "severity": "low", "detail": "'Skip stabilization consent' sounds like cutting a corner.", "suggestion": "'No stabilization consent is needed'."}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "D is the only option with a qualified interpreter and stacks every safeguard (private, interpreter, agreement, documentation), so it is obvious without knowing 92.201(e).", "suggestion": "Make the rivals near misses, e.g. 'Request made with a qualified interpreter and the husband both present, then documented', 'Private request with him absent but no interpreter, then documented', 'Interpreter present, husband agrees in writing, no private request'."},
+      {"check": "style", "severity": "medium", "detail": "The options are compressed to the point of being hard to parse ('verifying key clinical terms accurately', 'stated aloud beside him at check-in preferring his translation help').", "suggestion": "Write each as a short plain clause: 'She asks at check-in, with him beside her, for him to interpret'."}
+    ]
+  }
+]

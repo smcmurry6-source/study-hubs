@@ -1,0 +1,97 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B claims that display changes can restore an unexposed corner, which few students would choose.",
+    "suggestion": "Replace with 'Keep this image and increase the exposure time next time to fill the corner'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Lies wholly inside the cavity' prejudges a cystic cavity, and 'cavity' can read as caries.",
+    "suggestion": "'lies wholly inside the lucency'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A and C both mean 'no risk', so they fall together, and B is the only balanced reply. No distractor overstates the risk, which is the likelier worry and misconception.",
+    "suggestion": "Replace C with 'Any dose adds risk, so your bitewings probably contributed to this'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "B tells a patient with cancer that the films are assumed to add risk without saying how small it is.",
+    "suggestion": "B: 'We assume even small doses add a very small risk, but cannot say yours caused this'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'stop there' and 'skip CT' mark B and C as the incautious choices.",
+    "suggestion": "Word them as plain actions, e.g., 'Repeat the panoramic view upright and base the decision on it'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Slumping and shifting during the scan is listed as patient history.",
+    "suggestion": "Move it to Current Findings and add a brief clinical exam finding."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is easy: most students know the socket wall resorbs after extraction.",
+    "suggestion": "Accept at difficulty 1 or 2."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The last sentence of the explanation, on normal apical tissues and percussion, does not bear on the question.",
+    "suggestion": "Delete it."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D restates ALARA almost word for word, so it can be picked without knowing about PSP latitude.",
+    "suggestion": "'Lower the settings step by step toward the previous ones, checking that images stay diagnostic'."
+   }
+  ]
+ }
+]

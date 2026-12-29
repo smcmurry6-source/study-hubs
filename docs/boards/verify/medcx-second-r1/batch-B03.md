@@ -438,31 +438,33 @@ D. Use left arm only with dialysis-team approval
 - Last A1C: 8.2% (4 months ago)
 - Scaling and root planing completed 3 months ago
 
-**Stem:** Which ADA summary statement describes his 6-month A1C outlook and disease relationship?
+**Stem:** He asks, "Did my gum disease give me diabetes?" Which reply is most accurate?
 
-A. A1C drops more by 6 months; causality stays unproven
-B. High A1C occurs apart from shared tobacco risk factors
-C. Gum disease directly causes diabetes; SRP replaces metformin
-D. A1C gains peak at 3 months, reversing by 6 months
+A. The two are linked both ways, but direct cause is not proven
+B. They are tied only by shared habits, such as smoking and diet
+C. They are linked both ways, and gum disease is a proven cause
+D. Diabetes affects the gums, but no effect the other way is seen
 
 **Keyed answer:** A
 
-**Explanation:** ADA summaries report that nonsurgical periodontal therapy drops A1C by 3 months, with larger declines after 6 months. They also emphasize shared contributors like tobacco use and diet, cautioning that direct causation has not been demonstrated. The tempting wrong answer claims the A1C drop peaks at 3 months and rebounds, conflicting with the 6-month evidence.
+**Explanation:** Diabetes and periodontitis are linked in both directions, and scaling and root planing lowers A1C. They also share risk factors, such as smoking and poor diet, and direct causation has not been shown, so he should not be told that his gums caused his diabetes. The tempting wrong answer keeps the two-way link and adds a proof of cause that the evidence does not give.
 
 **Why each option:**
-- A: Correct. Larger A1C reductions appear after 6 months post-SRP, yet direct causation remains unestablished.
-- B: Periodontal disease and systemic conditions share several contributors, such as tobacco use and suboptimal diet, rather than acting independently.
-- C: Direct causation has not been shown, and periodontal treatment complements rather than replaces prescribed diabetes medication.
-- D: Evidence documents larger A1C declines after 6 months than at 3 months, not a rebound by 6 months.
+- A: Correct. Periodontitis and diabetes are associated in both directions, they share risk factors, and direct causation has not been shown.
+- B: Smoking and diet are shared risk factors, but the link is more than that: periodontitis is tied to higher A1C, and treating it lowers A1C.
+- C: Right about the two-way link, but direct causation has not been shown.
+- D: Periodontitis is linked to higher A1C, and treating it lowers A1C, so the link runs both ways.
 
-**Memory cue:** Lower A1C at 3 months, more at 6—still linked, not proven causal.
+**Memory cue:** Gums and diabetes: linked both ways, shared risks, cause not proven.
 
 **Tags:** cc CC9 (+CC22); fk FK5 (+FK6); cognitive level 2; difficulty 2; phase -
 
 **Cited facts:**
-- DM-7 [verified]: Diabetes and periodontitis are bidirectional: periodontitis is linked to higher A1C in type 2 diabetes, and scaling and root planing lowers A1C at 3 months, with more reduction at 6 months. Ask for the most recent A1C at the health history.
+- DM-7 [verified]: Diabetes and periodontitis are bidirectional: periodontitis is linked to higher A1C in type 2 diabetes, and periodontal treatment with scaling and root planing lowers A1C (about 0.4 percentage points at 3 to 4 months in a 2022 Cochrane review, with a reduction still seen at 6 months). Ask for the most recent A1C at the health history. (Conditions: Do not key whether the A1C drop is larger or smaller at 6 months than at 3 months: the ADA page says even more at 6 months, but the 2022 Cochrane pooled estimate was smaller at 6 months (0.30) than at 3 to 4 months (0.43).)
   - Diabetes (Oral Health Topics) (Periodontal disease): "periodontal treatment (i.e., scaling and root planing) significantly reduces HbA1c levels at 3 months, with even more reduction after 6 months"
   - Diabetes (Oral Health Topics) (Health history questions): "What was your most recent HbA1c (A1C) result?"
+  - Treatment of periodontitis for glycaemic control in people with diabetes mellitus (Abstract, main results): "Similarly, after 6 months, we found an absolute reduction in HbA1c of 0.30%"
+  - Treatment of periodontitis for glycaemic control in people with diabetes mellitus (Abstract, main results): "showed an absolute reduction in HbA1c of 0.43% (4.7 mmol/mol) 3 to 4 months after treatment of periodontitis"
 - PSY-2 [verified]: Periodontitis is associated with systemic conditions, especially cardiovascular disease and diabetes, but direct causality has not been shown; the diseases share risk factors such as smoking and poor diet.
   - Oral-Systemic Health (Oral Health Topics) (Key Points): "of systemic diseases have been associated with oral health, particularly cardiovascular diseases and diabetes"
   - Oral-Systemic Health (Oral Health Topics) (Key Points): "finding direct causality remains elusive. Periodontal and systemic diseases share many common risk factors, including smoking and poor diet."

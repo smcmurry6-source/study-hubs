@@ -1,0 +1,51 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "A repeats the request the stem already frames as suspect, B is narrowed by 'only', and C claims a flat exemption. D is the only lawful-sounding action, so no ADA knowledge is needed.", "suggestion": "Use near misses, e.g. 'Communicate by written notes, since the office picks the aid', 'Provide an interpreter and add the fee to her visit', 'Let her husband interpret once the office records her consent'."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "key", "severity": "high", "detail": "D states as the 'usual framework' that a minor's limitation period starts only at adulthood. The cited record is one example and says not to claim what most states do; from reviewer knowledge, many states limit minority tolling for health care claims (for a 10-year-old the period can run or expire well before 18). A student could tell a patient a time-barred claim is still open.", "suggestion": "Ask only what the source supports: 'Which fact about this patient may delay the start of the limitation period under some state laws?' with the key 'Being a minor when treated', and say plainly that the rule and ages vary by state."},
+      {"check": "distractor", "severity": "medium", "detail": "B is not a time at all and C (a parent complaining aloud) is nonsense, so only A competes, and 'minor plaintiff' in the stem points to D.", "suggestion": "Replace with real triggers or factors, e.g. 'The date of the last visit to that dentist', 'The date the records are first requested', 'The discovery rule'."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "The stem says the report has already been made, so A ('before reporting') and B ('before notifying any agency') are impossible; between C and D, not telling the suspected abuser is common sense.", "suggestion": "Make all four answer whether and whom to notify, e.g. 'Tell the son within 60 days, since he is the proxy', 'Tell the son once adult protective services finishes', 'Tell no one, since HIPAA forbids notice in abuse cases', key 'May withhold notice from the son if it is not in the patient's best interest'."},
+      {"check": "style", "severity": "medium", "detail": "'Under HIPAA, what about telling the son?' is not a clear question, and 'Skip informing' is casual and drops the best-interest condition.", "suggestion": "'Under HIPAA, must the dentist inform the son that the report was made?'"}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "A ('no right') and B ('only if malpractice is proven') are absolute claims that sound false, and D answers the very choice the stem poses (waiving the balance).", "suggestion": "Use balanced statements, e.g. 'A waived balance must be reported if it follows a written complaint', 'An insurer's settlement is reported only after a licensing board reviews fault', 'A practitioner may dispute a report only through the state board'."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {"check": "style", "severity": "low", "detail": "'Schedule II orders' and 'emergency oral order' can be confused with DEA order forms; D also does not say the written prescription goes to the dispensing pharmacist.", "suggestion": "Say 'prescriptions', and in D 'Delivering the written prescription to the pharmacist 5 days after an emergency oral one'."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {"check": "distractor", "severity": "medium", "detail": "C (sign a refusal before hearing any options) and D (recall after she buys transportation) are absurd, leaving a two-way choice between A and B that the stem's 'she thought baby teeth did not need fillings' settles.", "suggestion": "Use believable first steps, e.g. 'Apply fluoride varnish and recheck in 6 months before discussing treatment', 'Ask her to sign an informed refusal for the fillings she doubts', 'Call child protective services for advice and open a file'."}
+    ]
+  }
+]

@@ -1,0 +1,645 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "micro",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-micro-0168",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "tags",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem (gram-negative, no surviving bacteria) removes the other options by itself. A is 'secreted by living cells', C is the wall of a gram-positive cell, and D is not a toxin or a component that could cause fever. Only B fits, and D is not a believable distractor.",
+          "suggestion": "Drop 'by living cells' from A and replace D with a believable component, for example 'Capsular polysaccharide shed from the cell surface'. Keep all options in the same 'component from structure' shape."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Blood cultures cannot show 'no surviving bacteria'; they show no growth. Endotoxin also leaves the blood quickly, so fever that goes on after clearance has other common causes (ongoing source, host cytokine response, drugs).",
+          "suggestion": "Reword to 'Within hours of starting antibiotics his fever spikes, although a repeat blood culture shows no growth. Which bacterial component most likely triggered this?'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is a one-step recall item tagged cognitive level 3.",
+          "suggestion": "Tag level 2."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says no bacteria survive, yet B says 'secreted by living cells' and C says 'during active binary fission', so both rule themselves out; D's 'lysed' echoes the stem.",
+          "suggestion": "Name components only: lipid A, teichoic acid, O-antigen side chain (or peptidoglycan), an A-B exotoxin."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C says peptide bridges 'cross-link alternating sugars'; they link NAM units on neighboring glycan chains.",
+          "suggestion": "'Peptide bridges link NAM units on neighboring chains.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The oral findings and blood pressure history play no part in the question.",
+          "suggestion": "Trim the box or ask it as a plain stem."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0174",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem calls the lesion benign and asks how it differs from HPV-16. D is the only 'low-risk' option. B calls its types 'malignant', C names HPV-16 (no difference at all), and A describes a different kind of virus. D can be picked without knowing that 6 and 11 are the types.",
+          "suggestion": "Ask 'Which HPV types are most typically associated with this lesion?' with parallel options 'HPV 6 and 11', 'HPV 13 and 32', 'HPV 16 and 18' and 'HPV 2 and 4'. Do not say 'benign' next to any risk labels."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0170",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient box (bleeding gums, coffee, pocket depths) has nothing to do with a question about how tetracyclines work.",
+          "suggestion": "Drop the box or tie it to the question, for example doxycycline being started now."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Macrolides act mainly by blocking the exit tunnel and translocation on 50S, so calling peptide bond formation their mechanism is simplified.",
+          "suggestion": "In why line D write 'Blocking steps on the 50S subunit (peptide bond formation or elongation) describes lincosamides and macrolides'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0166",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A (cells turning into endospores, which is not even a feature of the matrix) and D (mineral replaces the 'entire' gel) are absurd, so B wins by elimination.",
+          "suggestion": "Use believable alternatives, for example 'Water channels wash the agent out before it reaches cells', 'Matrix DNA pumps the agent out of each cell' and 'Matrix buffering raises every cell's growth rate'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Limits direct agent contact' is awkward.",
+          "suggestion": "'The extracellular gel limits how well the agent reaches the cells'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0172",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and B are a mirrored pair (nonimmune contact against immune contact), which points a testwise student to one of them.",
+          "suggestion": "Replace A with an unrelated true statement, for example 'The eruption usually stays on one side of the midline'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Postherpetic neuralgia is a tempting distractor to doubt' is garbled.",
+          "suggestion": "'D may seem doubtful, but damaged sensory nerves can keep signaling pain after the lesions resolve.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0165",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only option that could produce a low-oxygen site. D would add oxygen (the opposite of the stem), and B and C do not bear on oxygen. The item needs no knowledge beyond the word 'anaerobic'.",
+          "suggestion": "Make every distractor an oxygen-related mechanism, for example 'Anaerobes consume oxygen faster than aerobes can', 'Crevicular fluid chemically removes all oxygen before bacteria arrive' and 'Aerobes die because saliva no longer supplies sucrose'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The chewing option is the most tempting distractor to misread' is awkward, and D is not tempting.",
+          "suggestion": "Rewrite once the distractors are replaced."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0171",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem itself rules out B ('Human cells and bacterial cells both synthesize proteins using cytoplasmic ribosomes'). C and D are nonsense (translation needing peptidoglycan, ribosomes with LPS membranes). A is the only possible answer without any knowledge.",
+          "suggestion": "Replace B, C and D with believable alternatives, for example 'Human cells inactivate tetracyclines with beta-lactamase', 'Human translation does not require transfer RNA to bind the ribosome' and 'Human cytoplasmic ribosomes are 70S but lack a small subunit'. Better still, make all four compare ribosome sizes or subunits."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0169",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D contradicts the stem ('Both build peptidoglycan walls') and A gives a bacterium 80S ribosomes, so two options drop out with no reasoning about vancomycin.",
+          "suggestion": "Replace A with 'Periplasmic beta-lactamase destroys vancomycin' and D with 'Its thin peptidoglycan has no peptide ends'. Both are tempting and wrong."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0173",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "C contradicts the stem, which says biopsy confirms Epstein-Barr virus. B hinges on 'exclusively'. D is the one cautious, hedged statement. The key can be picked on wording alone.",
+          "suggestion": "Ask 'Which action is most appropriate?' with options 'Recommend HIV testing and medical evaluation' (key), 'Record a diagnosis of HIV infection', 'Excise it because malignant change is likely' and 'Treat as candidiasis and recheck in 2 weeks'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "For a man with confirmed oral hairy leukoplakia and no known immunodeficiency, the main teaching point for a dentist is referral for HIV testing and medical workup. The explanation only says to evaluate 'for underlying causes' and the memory cue says the lesion cannot prove HIV, with no word about testing.",
+          "suggestion": "State in the explanation and memory cue that the finding calls for HIV testing and medical evaluation, although it does not diagnose HIV by itself."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Common sense gets C: no single oral lesion diagnoses HIV. A contradicts the stem (biopsy already showed Epstein-Barr virus) and D is the only absolute ('exclusively') and contradicts the box.",
+          "suggestion": "Ask for the next step: refer for HIV testing and immune evaluation (key); reassure with no follow-up; prescribe topical antifungal and review; excise as a premalignant lesion."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation never says plainly that this patient should be offered or referred for HIV testing.",
+          "suggestion": "Add that sentence."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0167",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C is the only bacterial adhesion step, which a student can guess from 'surface protein'.",
+          "suggestion": "Replace B with another adhesion-type option such as 'Glucan-mediated binding between streptococcal cells'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line A says bacteria 'use glucose to assemble dextran'. Glucosyltransferases build glucans from sucrose, not from free dietary glucose. 'Organic lactic acid' in D is redundant.",
+          "suggestion": "Say 'glucosyltransferases polymerize the glucose unit of sucrose into glucans' and write D as 'Fermentation of fructose to lactic acid'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0178",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box says the filaments have cross-walls, which removes A and B. The options also converge: 'septate mycelium' and 'budding yeast' are the repeated halves, and only D combines them. The one real decision left is C against D.",
+          "suggestion": "Ask only for the tissue form, 'Which form is expected in his lung tissue?', with 'Budding yeast' (key), 'Septate hyphae', 'Pseudohyphae' and 'Spherules filled with endospores'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chipped tooth has no link to the question, and a patient record holding an 'environmental isolate' is contrived. Level 3 is high for recall.",
+          "suggestion": "Drop the box or tie it to the past lung infection, and tag level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0184",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls C 'the main distractor' although C is the key of this NOT question.",
+          "suggestion": "Say 'C is easy to confuse with the others because both reactions cause local tissue inflammation'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0180",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'C5b recruiting C6 through C9 can seem unfamiliar' reads as filler.",
+          "suggestion": "Delete that sentence."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0176",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The quoted HBV risks apply to a susceptible (unvaccinated, nonimmune) person. The stem gives a dental hygienist with no vaccination or anti-HBs status. Most dental personnel are immune, so their real risk is near zero, and the item can teach that a vaccinated hygienist faces 1% to 6% hepatitis risk.",
+          "suggestion": "Write 'a dental hygienist who has never been vaccinated against hepatitis B', and add to the explanation that vaccination with a documented response protects against this risk."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The quoted risk ranges apply to a person who is not immune to hepatitis B. The stem never says so, and most dental hygienists are vaccinated, so the item implies these risks apply to any exposed worker.",
+          "suggestion": "Add 'She has no immunity to hepatitis B' to the stem and one line in the explanation that vaccine responders are protected."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Hepatitis A blood is a weak option, and mentioning the hepatitis C update in the stem is unrelated to the keyed hepatitis B figures.",
+          "suggestion": "Replace D with 'HIV-positive blood' and drop the parenthesis from the stem."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is recall of published percentages, not cognitive level 3.",
+          "suggestion": "Cognitive level 1."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0182",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which intact class' is awkward, the placenta question is unrelated to this patient, and the explanation's 'making IgM the main distractor despite its normal level' is unclear. Level 3 is high for two recall facts.",
+          "suggestion": "Write 'and which antibody class, normal in her, crosses the placenta?', simplify the last sentence of the explanation and tag level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0175",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "'Integrated dsDNA' appears in three options and 'complementary ssDNA' in two; only D joins the repeated halves. A ('integrated ssRNA' into host DNA) is also absurd. Option matching points to D.",
+          "suggestion": "Balance the options two by two: 'ssDNA; dsDNA' (key), 'ssDNA; ssRNA', 'dsRNA; dsDNA' and 'dsRNA; ssRNA'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Convergence cue: 'integrated dsDNA' appears in three options and 'complementary ssDNA' in two, so their overlap (B) can be guessed. The stem's 'provirus' also points to DNA and disposes of A.",
+          "suggestion": "Use a balanced 2x2: ssDNA/dsDNA, ssDNA/ssRNA, dsDNA/dsDNA, dsDNA/ssRNA."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0181",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0179",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem asks two questions at once and is long for what it tests.",
+          "suggestion": "Optionally shorten the staining description to 'organism 1 is gram-positive; organism 2 stains pink'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0183",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The biopsy finding omits the pattern. IgG with complement along the basement membrane can also be granular immune-complex deposition (the lupus band, type III), so C is defensible. The deciding word is 'linear', and the method (direct immunofluorescence) is not named.",
+          "suggestion": "Write 'Direct immunofluorescence: smooth linear IgG and C3 along the basement membrane', and in why line C contrast this with granular deposits."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A's 'fixed matrix targets' maps directly onto 'bound along the basement membrane'.",
+          "suggestion": "Write A as 'Type II involving antibody against a tissue antigen'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0177",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "HDV RNA can replicate inside a cell without HBV; HBV is needed for the envelope that lets it spread. Experimental work (2019) also showed that other viral envelopes, including HCV's, can package HDV, so 'HCV cannot fulfill that helper requirement' is stated more absolutely than it should be.",
+          "suggestion": "In the explanation write 'In patients, HDV depends on HBV surface antigen to form new infectious particles; HCV is not a recognized helper'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Circular negative-sense ssRNA' is the only genome offered twice, which points to B or C.",
+          "suggestion": "Use two genomes, each in two options."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0188",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem says the agent has no DNA or RNA. A (dividing cells) and C (reverse transcriptase) need nucleic acid, and D (driving cell division) does not even answer how new particles are made. B is the only protein-based choice, so no knowledge of prions is needed.",
+          "suggestion": "Replace A, C and D with protein-centered mechanisms, for example 'Mutating the host prion gene so new protein is made misfolded', 'Cleaving normal host protein into infectious fragments' and 'Raising transcription of the host prion gene until protein clumps'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is direct recall tagged cognitive level 3.",
+          "suggestion": "Tag level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0186",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A (antiseptic 'restores' sterility) is absurd and even concedes that sterility was lost, D turns on 'only', and C is the one cautious statement and spells out its own reason ('after losing aseptic handling').",
+          "suggestion": "Use believable claims of similar tone, for example 'The forceps stay sterile until they touch blood or saliva', 'The forceps stay sterile because the surface was disinfected first' (in place of B or A) and 'The forceps are now high-level disinfected, which equals sterile'. Shorten C to 'Their sterility can no longer be assured'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0187",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only option that mentions resistance, the one quality a sterilizer test would need. A contradicts the stem (preferred over fungal spores because they match them), and B and C describe activity that a dormant spore cannot show.",
+          "suggestion": "Give each distractor a believable testing reason, for example 'They die more easily than other microbes, confirming the minimum temperature', 'They are the most common pathogens on dental instruments' and 'They multiply during the cycle, which magnifies any failure'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "'Confusing the process with germination reverses dormancy' is garbled and says that a confusion reverses dormancy. Neither the key ('preserve bacterial genomes') nor the explanation states the actual logic: if highly resistant spores are killed, less resistant organisms are expected to be killed too.",
+          "suggestion": "Make D 'They are highly resistant to moist heat, so killing them is a demanding test'. Replace the last sentence of the explanation with that logic, and change the memory cue to 'Kill the toughest spores to show the cycle works'."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A is the only option that mentions heat resistance, which is plainly why a sterilization test uses a spore; B, C and D are false statements about spores that few would pick.",
+          "suggestion": "Give every option a resistance-based reason, e.g. 'resistant because they are metabolically active', 'resistant because of an outer membrane with lipopolysaccharide', 'resistant because they multiply during the cycle', 'resistant because they are dehydrated, dormant and protected by a cortex and coat' (key)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Confusing the process with germination reverses dormancy' is garbled. Steam autoclaves are tested with Geobacillus stearothermophilus; Bacillus atrophaeus is for dry heat and ethylene oxide.",
+          "suggestion": "'Germination is the reverse process...'; name Geobacillus for the autoclave."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0185",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "current",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "high",
+          "detail": "Chronic myelogenous leukemia is now treated with tyrosine kinase inhibitors such as imatinib, not routine cytotoxic chemotherapy. In chronic phase the high white count is largely functioning granulocytes and opportunistic Candida is not a typical hazard. The item teaches an outdated treatment and a misleading link.",
+          "suggestion": "Change the history to 'Acute myeloid leukemia, receiving induction chemotherapy' and the findings to 'High total WBC, mostly blasts; low absolute neutrophil count'. Update the explanation, why lines and facts (the current CML record will not support this)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only acquired defect. A, C and D are inherited disorders, and C (X-linked agammaglobulinemia) does not fit a 58-year-old woman, so B follows from the box without knowing the mechanism.",
+          "suggestion": "Use acquired or leukemia-plausible alternatives, for example 'Loss of antibody-producing plasma cells', 'Excess neutrophil killing that depletes normal oral flora' and 'Depletion of complement proteins'."
+        },
+        {
+          "check": "current",
+          "severity": "high",
+          "detail": "Chronic myelogenous leukemia is treated with tyrosine kinase inhibitors, not routine cytotoxic chemotherapy, and in chronic phase its neutrophils largely work and serious infection is uncommon. Calling them 'nonfunctional' cells that crowd out healthy ones is wrong teaching, even though the cited textbook says it.",
+          "suggestion": "Change to acute myeloid leukemia on induction chemotherapy with a high white count made mostly of blasts; rewrite the explanation and why D to match."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A, B and C are inherited primary defects that obviously do not fit a 58-year-old with leukemia on chemotherapy; D is the only acquired, generic option and restates the stem.",
+          "suggestion": "Use defects an acquired state could plausibly cause, e.g. too few functional neutrophils (key), low antibody production, loss of CD4 T cells, complement consumption."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

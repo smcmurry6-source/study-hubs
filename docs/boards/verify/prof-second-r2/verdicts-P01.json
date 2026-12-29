@@ -1,0 +1,120 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'What is the latest date allowed to act?' is garbled.",
+    "suggestion": "'By what latest date must the office act on the request?'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box never says tooth 32 was extracted, yet blood enters its socket.",
+    "suggestion": "Add 'During extraction of tooth 32'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The D why line is a fragment with no subject ('Mistakes some Spanish for qualification').",
+    "suggestion": "'Speaking some Spanish does not make her qualified; ...'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "She has diabetes, a tender tooth and local swelling; the explanation does not say to tell her which warning signs need urgent care if she still declines.",
+    "suggestion": "Add one sentence: explain that spreading swelling, fever or trouble swallowing or breathing need emergency care, and offer a follow-up visit."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "Option C and the why lines refer to 'her', but no mother or other caregiver appears in the box or stem; the only person described is a boy.",
+    "suggestion": "Name the caregiver in the box, for example 'Mother reports, \"His front teeth are brown.\"', and keep 'her', or use 'the parent' in C and the why lines."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The chief complaint has no closing period and is not attributed to anyone.",
+    "suggestion": "Attribute it to the parent and punctuate."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "D and the memory cue compress the exception, which needs both a reasonable belief that the representative is responsible and a judgment that telling him is not in the patient's best interest; the cue drops the second part.",
+    "suggestion": "Cue: '... or the proxy is the suspected abuser and telling him is not in the patient's interest.'"
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": []
+ }
+]

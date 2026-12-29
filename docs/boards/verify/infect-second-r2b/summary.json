@@ -1,0 +1,113 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "infect",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-infect-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (wait until the session ends) and C (glove over blood) are implausible; only D competes with the key.",
+          "suggestion": "Replace C with a tempting action such as wiping the spot with an alcohol wipe and then using hand rub."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The blood is on the wrist, but A speaks of washing 'the hands'.",
+          "suggestion": "Write 'Wash the hands and wrists with soap and water'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (switch brands, then high-level disinfect the new one) is illogical and easily struck.",
+          "suggestion": "Replace with a plausible error such as liquid chemical sterilant immersion for all retractors while keeping them, or plastic barriers over the reused retractors."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0147",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Matching a delayed, patch-positive glove rash to accelerators is close to single-step application; level 3 is high.",
+          "suggestion": "Tag as cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0144",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The patient is already in the office, and the rationale says nothing about immediate source control.",
+          "suggestion": "Add that he should be masked and leave promptly, and that chickenpox is usually infectious until all lesions crust."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0114",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only option in which she pays nothing; A, B and D all make her pay. 'At no cost to her' gives it away, and the accessibility half of the rule is never tested.",
+          "suggestion": "Make two or more distractors free to her but not readily accessible or not adequate, e.g., 'Orders a free box each time she asks, arriving within a week' and 'Stocks them free at the practice's other location for her to collect'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

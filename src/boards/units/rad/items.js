@@ -1,5 +1,9 @@
 // Oral radiology and imaging (U6).
 const BASE = { lec: 'rad', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-20' };
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/rad-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/rad-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/rad-second-r3)', round: 3 };
 const R1 = { on: '2026-12-20', by: 'verify', round: 1 };
 const R2 = { on: '2026-12-20', by: 'verify', round: 2 };
 const R3 = { on: '2026-12-20', by: 'verify', round: 3 };
@@ -129,7 +133,7 @@ const items = [
     case: "c-rad-0002",
     phase: "dx",
     stem: "Which set of pulp test results and follow-up imaging, if found instead, would most favor periapical cemento-osseous dysplasia?",
-    choices: ["Normal responses and internal opacities with a lucent rim", "Normal responses and a dense mass fused to one root", "Absent responses and a single lucency with a sclerotic rim", "Absent responses and diffuse sclerosis around the apices"],
+    choices: ["Normal responses and mixed internal opacities with a lucent rim", "Normal responses and a dense mass fused to one root", "Absent responses and a single lucency with a sclerotic rim", "Absent responses and diffuse sclerosis around the apices"],
     answer: 0,
     ex: "Periapical cemento-osseous dysplasia often occurs near vital mandibular incisors. An initially dark area can develop mineralized foci while a lucent rim persists. A cementoblastoma can also have a lucent rim, but its dense mass fuses to the root.",
     why: ["Correct. Normal responses support vitality, and internal mineralization within a lucent rim fits the evolution of dysplasia.", "Root fusion favors cementoblastoma. Periapical cemento-osseous dysplasia remains separate from the root.", "A single lucency with a dense border suggests a radicular cyst if further evaluation supports pulp necrosis.", "Diffuse apical sclerosis favors condensing osteitis in the setting of low-grade inflammation."],
@@ -168,10 +172,10 @@ const items = [
     case: "c-rad-0002",
     phase: "prev",
     stem: "Under CDC guidance, how should the dental team process the reusable, heat-tolerant intraoral receptor holder between patients?",
-    choices: ["Clean it and apply a surface disinfectant.", "Clean it and sterilize it in an autoclave.", "Clean it and use high-level disinfection.", "Clean it and fit a new protective barrier."],
+    choices: ["Clean it and soak it in a liquid sterilant.","Clean it and sterilize it in an autoclave.","Clean it and use high-level disinfection.","Clean it and fit a new protective barrier."],
     answer: 1,
     ex: "The holder contacts oral tissues and tolerates heat, so it needs cleaning followed by heat sterilization. High-level disinfection is an option for certain digital sensors under the manufacturer's instructions. The holder has its own processing requirements.",
-    why: ["Surface disinfection leaves out the sterilization step required for a heat-tolerant intraoral holder.", "Correct. An autoclave uses steam to heat sterilize the cleaned holder between patients.", "The high-level disinfection option for compatible digital sensors does not replace heat sterilization of the holder.", "Replacing a barrier after cleaning still leaves the reusable holder unsterilized."],
+    why: ["A chemical soak is not the heat sterilization that CDC guidance calls for with a heat-tolerant holder.","Correct. Autoclaving heat sterilizes the cleaned holder, which is what a heat-tolerant holder needs between patients.","The high-level disinfection option for compatible digital sensors does not replace heat sterilization of the holder.","Replacing a barrier after cleaning still leaves the reusable holder unsterilized."],
     cue: "Identify the component first. The holder and the sensor have separate instructions.",
     refs: ["RXS-11", "RXS-12"],
     cc: "CC10",
@@ -205,13 +209,13 @@ const items = [
     id: "b-rad-0111",
     case: "c-rad-0003",
     phase: "plan",
-    stem: "The dentist needs to evaluate the upper incisor apices and has a recent periapical image on file. Which plan best follows the American Dental Association’s ALARA guidance?",
-    choices: ["Repeat the panoramic view to clear the entire upper arch.", "Accept the panoramic view based on the visible incisor crowns.", "Obtain a new periapical view to document the area today.", "Review both views for adequate detail at the root tips."],
+    stem: "A dark band crosses the upper incisor apices on the panoramic image, and a recent periapical image of these teeth is on file. Which plan for evaluating the apices best follows the American Dental Association’s ALARA guidance?",
+    choices: ["Adjust the contrast of the panoramic image and read the apices there.","Take a new periapical view and compare it with the recent one on file.","Review the panoramic view, then order a limited CBCT of the incisors.","Check both existing images for enough detail at the incisor apices."],
     answer: 3,
-    ex: "The band crosses the area of interest and may hide apical detail. The recent periapical image may supply that detail. Repeating the entire panoramic view would add exposure before the dentist knows whether more information is needed.",
-    why: ["Improving the whole arch offers little benefit if the available images already answer the local question.", "The crowns lie below the band. Their visibility tells little about how clearly the root tips appear.", "A same-day image adds exposure. The dentist should first check whether the recent image answers the question.", "Correct. Another exposure requires a clinical benefit, such as resolving a question that remains after reviewing both images."],
+    ex: "The band crosses the area of interest and may hide apical detail that the recent periapical image can supply. ALARA calls for each exposure to be justified, so the existing images are checked first. The most tempting wrong choice takes a new periapical view before knowing whether one is needed.",
+    why: ["Changing contrast alters the display but cannot be counted on to bring back detail the band hides, and a periapical image is still unchecked.","A new exposure adds dose before the dentist knows whether the recent image already answers the question.","CBCT is considered only when methods with less exposure cannot answer, and the recent periapical image has not been checked.","Correct. Existing images are reviewed first, and another exposure needs a clinical benefit, such as a question that stays open after both are checked."],
     cue: "Check the target anatomy on each available view before ordering another exposure.",
-    refs: ["RXQ-25", "RXQ-31", "RXS-3", "RXS-10", "RXI-4"],
+    refs: ["RXQ-25","RXQ-31","RXQ-9","RXS-3","RXS-5","RXS-7","RXS-10","RXI-4"],
     cc: "CC7",
     fk: "FK3",
     cog: 3,
@@ -224,11 +228,11 @@ const items = [
     id: "b-rad-0165",
     case: "c-rad-0003",
     phase: "dx",
-    stem: "Two available periapical images taken at different horizontal tube angles show a supernumerary tooth and the same adjacent incisors. Which method should the dentist use with this pair to determine whether the extra tooth lies labial or palatal to the incisors?",
-    choices: ["Parallax analysis", "Paralleling technique", "Root length comparison", "Root axis comparison"],
+    stem: "Two available periapical images taken at different horizontal tube angles show a supernumerary tooth and the same adjacent incisors. Which method should the dentist use to determine whether the extra tooth lies labial or palatal to the incisors?",
+    choices: ["Parallax analysis","Paralleling technique","Right-angle technique","Cone-beam CT imaging"],
     answer: 0,
-    ex: "The two views show the extra tooth and the same reference teeth from different angles. The dentist can apply the parallax rule to this pair to localize the extra tooth. The paralleling technique describes how to position the receptor and direct the beam during exposure.",
-    why: ["Correct. The parallax rule uses the two projections of the same region to localize the supernumerary tooth.", "Paralleling places the receptor parallel to the tooth’s long axis to reduce distortion. It describes how to acquire a view.", "Comparing projected root lengths assesses differences in apparent size. Those lengths alone leave the labial or palatal position unresolved.", "Comparing root axes describes how the teeth tilt on the images. Tilt alone cannot establish which tooth lies closer to the palate."],
+    ex: "The two views show the extra tooth and the same reference teeth from different angles, so the parallax rule can localize it without another exposure. CBCT is another way to localize a supernumerary tooth and is the most tempting wrong answer, but it should not be routine when lower-exposure images can answer the question.",
+    why: ["Correct. The parallax rule uses the two projections of the same region to localize the supernumerary tooth.","Paralleling places the receptor parallel to the tooth’s long axis to reduce distortion. It describes how to acquire a view.","That method needs two views taken at right angles to each other, and this pair differs only in horizontal tube angle.","CBCT adds exposure and is considered only when methods with less exposure cannot answer, and the existing pair can."],
     cue: "Use parallax to localize a tooth on two views taken from different angles.",
     refs: ["OSC-4", "RXQ-11", "RXS-7"],
     cc: "CC6",
@@ -283,7 +287,7 @@ const items = [
     case: "c-rad-0004",
     phase: "dx",
     stem: "A round radiolucency projects near the adjacent premolar apex on the panoramic view. Cold response and periodontal ligament space width match normal control teeth. Percussion and palpation are painless. The lamina dura remains continuous around the apex. Which interpretation best fits?",
-    choices: ["Superimposed mental foramen", "Apical granuloma of the premolar", "Symptomatic apical periodontitis", "Anterior loop of the mental nerve"],
+    choices: ["Mental foramen superimposed on the apex", "Apical granuloma of the premolar", "Symptomatic apical periodontitis", "Anterior loop of the mental nerve"],
     answer: 0,
     ex: "The mental foramen can appear as a round shadow near the lower premolar apices, although its position varies. The normal cold response, painless apical tests and preserved socket outline favor superimposition. The shadow alone gives too little evidence to diagnose an apical granuloma.",
     why: ["Correct. A round mental foramen can project over a premolar apex with normal surrounding tissues.", "A round shadow can suggest an apical lesion, but the normal clinical findings and preserved socket outline weigh against it. Its shape cannot establish a tissue diagnosis.", "The tooth tolerates percussion and palpation without pain, and the ligament space matches healthy controls. These findings favor normal apical tissues.", "A round opening gives little information about the nerve course. Panoramic views can both miss and falsely suggest an anterior loop."],
@@ -302,7 +306,7 @@ const items = [
     case: "c-rad-0004",
     phase: "plan",
     stem: "Before surgery, the examination and conventional views leave the ridge boundaries and canal position unclear. Under the ACP position statement summarizing AAOMR guidance, which study is preferred for site assessment?",
-    choices: ["A calibrated panoramic radiograph","An MRI scan of the mandible","A medical CT scan of the mandible","A CBCT scan of the implant site"],
+    choices: ["A calibrated panoramic radiograph","An MRI scan of the mandible","A medical CT scan of the mandible","A CBCT scan of the planned implant site"],
     answer: 3,
     ex: "The surgeon needs cross sections to assess the available bone and locate the canal. The ACP recommends cross-sectional imaging for implant site assessment after the initial exam and prefers CBCT. Medical CT can provide cross sections but generally entails a higher radiation dose.",
     why: ["Calibration helps with scale, but the panoramic projection still leaves the canal position uncertain.","MRI is not the study the statement recommends for assessing an implant site; it prefers CBCT.","Medical CT provides the necessary sections at a generally higher dose than dental CBCT for this task.","Correct. Site-specific CBCT provides the cross sections needed to define the ridge and canal before surgery."],
@@ -421,10 +425,10 @@ const items = [
     case: "c-rad-0006",
     phase: "plan",
     stem: "Under the 2026 ADA update to the historical 2012 ADA/FDA guide, what should the dentist do first when considering additional imaging of tooth 19?",
-    choices: ["Obtain a periapical view because of the deep distal pocket.", "Repeat the bitewing to establish a baseline at the new office.", "Defer further imaging because the referring office took a recent view.", "Compare bone support on the referral view with the probing findings."],
+    choices: ["Obtain a periapical view of tooth 19 because of its deep distal pocket.","Compare the bone support on the referral view with the referring office's notes.","Defer further imaging because the referring office took a recent view.","Compare the bone support on the referral view with today's probing findings."],
     answer: 3,
     ex: "The deep pocket and furcation findings identify areas to check on the existing bitewing. A periapical view could help if the dentist still needs to assess root length or the extent of bone loss. Ordering it based on pocket depth alone skips the review of available images.",
-    why: ["A deep pocket warrants assessment, but the bitewing may already show the bone support in question.", "The referral image can serve as a baseline if it shows the relevant structures clearly.", "A recent image may still omit part of the root needed to assess support.", "Correct. Reviewing the bitewing alongside the examination identifies which questions, if any, remain open."],
+    why: ["A deep pocket warrants assessment, but the bitewing may already show the bone support in question.","Earlier notes may not reflect the tissues today; the imaging decision rests on the current examination.","A recent image may still omit part of the root needed to assess support.","Correct. Reviewing the bitewing alongside today's examination identifies which questions, if any, remain open."],
     cue: "What does the existing image show at the sites of concern?",
     refs: ["RXS-1", "RXS-2", "RXS-5", "RAD-1"],
     cc: "CC10",
@@ -441,10 +445,10 @@ const items = [
     case: "c-rad-0006",
     phase: "dx",
     stem: "The periodontal records include radiographic bone levels. Under the AAP staging system, which measure should the dentist use first to assess periodontitis severity?",
-    choices: ["Greatest interdental clinical attachment loss", "Greatest percentage of radiographic bone loss", "Maximum probing depth at a posterior tooth", "Highest class of molar furcation involvement"],
+    choices: ["Greatest clinical attachment loss at any interdental site","Greatest percentage of radiographic bone loss","Maximum probing depth at a posterior tooth","Mean clinical attachment loss at all interdental sites"],
     answer: 0,
     ex: "The chart provides interdental attachment measurements, so start with the site of greatest clinical attachment loss. Radiographic bone loss serves as the initial measure when attachment data are unavailable. Tooth loss from periodontitis and treatment complexity can raise the stage.",
-    why: ["Correct. The greatest interdental attachment loss sets the initial severity when measurements are available.", "Bone loss can guide initial staging when the record lacks clinical attachment measurements. Those measurements are available here.", "Deep pockets can increase treatment complexity, which the dentist considers after assessing initial severity.", "Class II or III furcation involvement can raise the stage through complexity once initial severity is established."],
+    why: ["Correct. The greatest interdental attachment loss sets the initial severity when measurements are available.","Bone loss can guide initial staging when the record lacks clinical attachment measurements. Those measurements are available here.","Deep pockets can increase treatment complexity, which the dentist considers after assessing initial severity.","Averaging the sites dilutes the worst one; initial severity is taken from the site of greatest interdental loss."],
     cue: "Start at the site with the greatest interdental attachment loss.",
     refs: ["PS-3", "PS-4", "PS-5"],
     cc: "CC6",
@@ -500,10 +504,10 @@ const items = [
     case: "c-rad-0006",
     phase: "prev",
     stem: "An uncovered x-ray control switch has visible blood on it. After cleaning the switch, which product should the assistant use under CDC guidance?",
-    choices: ["An EPA-registered tuberculocidal hospital disinfectant", "An EPA-registered low-level hospital disinfectant with HIV and HBV claims", "An FDA-cleared high-level disinfectant for heat-sensitive instruments", "An FDA-cleared liquid chemical sterilant for reusable dental instruments"],
+    choices: ["An EPA-registered tuberculocidal hospital disinfectant","An EPA-registered low-level hospital disinfectant with HIV and HBV claims","An FDA-cleared high-level disinfectant solution","A wipe saturated with plain 70% isopropyl alcohol"],
     answer: 0,
     ex: "The control switch is a clinical contact surface. Visible blood calls for cleaning followed by intermediate-level disinfection with an EPA-registered hospital product. A low-level product with HIV and HBV claims falls short even after cleaning removes the blood.",
-    why: ["Correct. A tuberculocidal claim identifies an intermediate-level product suitable for the blood-contaminated switch.", "HIV and HBV claims meet the low-level criterion. Visible blood raises the required level to intermediate.", "High-level disinfectants are for instrument processing. CDC guidance excludes their use on environmental surfaces.", "A liquid chemical sterilant belongs in instrument processing. The CDC excludes these agents from environmental surface care."],
+    why: ["Correct. A tuberculocidal claim identifies an intermediate-level product suitable for the blood-contaminated switch.","HIV and HBV claims meet the low-level criterion. Visible blood raises the required level to intermediate.","High-level disinfectants are not used on any environmental surface, including a control switch.","Nothing identifies plain alcohol as an EPA-registered hospital disinfectant with a tuberculocidal claim, which visible blood requires."],
     cue: "Visible blood on a switch calls for a tuberculocidal claim.",
     refs: ["ES-1", "ES-2", "RXS-14", "RXS-15"],
     cc: "CC10",
@@ -632,7 +636,7 @@ const items = [
     phase: "prev",
     fmt: "not",
     stem: "Two cell cultures receive equal small x-ray doses. One divides rapidly and the other divides slowly. Which conclusion is NOT supported by radiation biology and the linear model of cancer risk?",
-    choices: ["The model assumes a dose threshold for excess cancer risk.", "The rapidly dividing cells tend to be more sensitive to injury.", "Cells with impaired DNA repair may undergo programmed death.", "The model draws on estimates of cancer risk at higher doses."],
+    choices: ["The model assumes a threshold dose below which cancer risk does not rise.", "The rapidly dividing cells tend to be more sensitive to injury.", "Cells with impaired DNA repair may undergo programmed death.", "The model draws on estimates of cancer risk at higher doses."],
     answer: 0,
     ex: "The linear model extrapolates from higher doses and assumes some excess cancer risk even at very small nonzero doses. A threshold would introduce a range of positive doses with zero excess risk. Rapidly dividing cells are especially sensitive to injury, but sensitivity alone leaves their eventual fate uncertain.",
     why: ["Correct. The linear model assumes that excess risk begins as soon as dose rises above zero.", "Even at equal doses, cells that divide rapidly tend to be more sensitive to DNA injury.", "When DNA repair fails, programmed death is one possible outcome. Other cells may stop dividing permanently.", "The linear model estimates risk at low doses by extending the relationship observed at higher doses."],
@@ -804,10 +808,10 @@ const items = [
     id: "b-rad-0142",
     phase: "dx",
     stem: "A bitewing shows even coverage of both arches and crowns of expected height. Adjacent premolar surfaces overlap despite well-aligned teeth. Which setup error best explains the overlap?",
-    choices: ["Incorrect horizontal beam angulation", "Excessive vertical beam angulation", "Insufficient vertical beam angulation", "Superior displacement of the receptor"],
+    choices: ["Incorrect horizontal angulation of the beam","Excessive vertical beam angulation","Insufficient vertical beam angulation","Excessive distal placement of the receptor"],
     answer: 0,
-    ex: "The contacts overlap while the crowns retain their expected height. Check the horizontal beam angle first. Excessive vertical angulation would tend to shorten the crowns.",
-    why: ["Correct. The beam can project adjacent surfaces onto each other when its horizontal direction misses the contact spaces.", "Too steep a vertical angle tends to shorten the image, yet crown height looks appropriate.", "Too shallow a vertical angle tends to lengthen the image, yet crown height looks appropriate.", "A receptor placed too high would favor the upper arch. Both arches have similar coverage."],
+    ex: "The contacts overlap while the crowns keep their expected height, so check the horizontal beam angle first. The most tempting wrong answer blames a receptor placed too far back, but overlap points to the direction of the beam, and a vertical error would change crown length instead.",
+    why: ["Correct. The beam can project adjacent surfaces onto each other when its horizontal direction misses the contact spaces.","Too steep a vertical angle tends to shorten the image, yet crown height looks appropriate.","Too shallow a vertical angle tends to lengthen the image, yet crown height looks appropriate.","Overlapped contacts point to the horizontal direction of the beam, not to how far back the receptor sits."],
     cue: "Check horizontal aim for overlap and vertical aim for length.",
     refs: ["RXQ-14", "RXQ-16", "RXQ-18"],
     cc: "CC6",
@@ -860,7 +864,7 @@ const items = [
     phase: "dx",
     img: "img-rad-0005",
     stem: "Trace the biting surfaces from the posterior teeth through the incisors on this panoramic radiograph. Which positioning adjustment would best correct the shape of that curve?",
-    choices: ["Raise the chin toward the alignment guide", "Lower the chin toward the chest", "Realign the head to correct rotation", "Tilt the head to lift one side of the arch"],
+    choices: ["Raise the chin to the level of the alignment guide", "Lower the chin toward the chest", "Realign the head to correct rotation", "Tilt the head to lift one side of the arch"],
     answer: 0,
     ex: "The biting surfaces dip steeply at the incisors, forming a deep V. This pattern suggests forward head tilt with the chin too low. Lowering the chin further could exaggerate the curve.",
     why: ["Correct. Raising the chin toward the guide corrects the forward tilt associated with this steep curve.", "Lowering the chin could help flattening from a chin held too high. The curve here is already deep.", "Correcting rotation addresses unequal apparent sizes across the midline. The key feature here is the depth of the curve.", "Both posterior segments rise above the incisors. Lifting one side would leave the central dip in place."],
@@ -1095,7 +1099,7 @@ const items = [
     phase: "dx",
     fmt: "least",
     stem: "A radiology report lists cementoblastoma first in the differential for a radiopaque mass near a molar apex. Which additional finding would give that interpretation the LEAST support?",
-    choices: ["Direct fusion of the mass to the root", "A thin radiolucent halo around the mass", "A sharp boundary with the adjacent bone", "A cluster of tiny toothlike units"],
+    choices: ["Direct fusion of the mass to the root", "A thin radiolucent halo around the mass", "A sharp boundary with the adjacent bone", "A cluster of many tiny toothlike structures"],
     answer: 3,
     ex: "A cluster of small toothlike structures favors a compound odontoma. A radiolucent halo may suggest a separate lesion at first glance, but a cementoblastoma can have a peripheral halo while remaining fused to the root.",
     why: ["Fusion to the root is a strong clue to cementoblastoma and helps distinguish it from reactive bone sclerosis.", "A peripheral halo is typical of cementoblastoma. It outlines the outside of the lesion and can coexist with root fusion.", "A sharply outlined sclerotic mass at the apex fits cementoblastoma. Diffuse apical sclerosis would favor condensing osteitis.", "Correct. Multiple miniature teeth favor a compound odontoma, even though its more typical site is the anterior maxilla."],
@@ -1184,21 +1188,11 @@ const items = [
      ]
    },
    stem: 'Which conclusion about the posterior bitewing findings is best supported?',
-   choices: [
-     'The overlapped contact between teeth 13 and 14 reliably excludes proximal caries.',
-     'The clear bitewing view outperforms visual examination for buccal enamel lesions.',
-     'The faint mesial shadow on tooth 3 carries false-positive overtreatment risk.',
-     'The bitewing gives stronger diagnostic value for occlusal than proximal caries.'
-   ],
-   answer: 2,
+   choices: ["Tooth 3 should be filled, as bitewings are suited to proximal caries","Tooth 3 should not be filled on the strength of this faint shadow alone","Teeth 13 and 14 may be taken as caries-free, as caries is uncommon here","Teeth 13 and 14 are likely caries-free, as their facial surfaces look sound"],
+   answer: 1,
    fixed: false,
-   ex: 'In a low-prevalence group, making operative decisions from faint bitewing shadows increases the chance of overtreating false positives. The most tempting mistake is trusting the overlapped contact between teeth 13 and 14 to rule out decay, but horizontal beam error and superimposed sound enamel can mask lesions completely. Neither image replaces visual examination on clean, dried buccal or lingual surfaces, and bitewings work better for proximal than occlusal caries.',
-   why: [
-     'Assuming an overlapped contact is sound misses how superimposition can hide caries. Proximal overlap suggests a horizontal beam angulation error and leaves that contact nondiagnostic.',
-     'Treating radiographs as primary for facial surfaces ignores their anatomic limits. Visual examination after cleaning and drying is the first choice for accessible buccal and lingual surfaces.',
-     'Correct. When caries prevalence is low, treating lesions based solely on bitewing findings creates a recognized risk of overtreatment from false positives, so clinical context matters.',
-     'Reversing the strength of intraoral imaging misreads its utility. Bitewing radiography provides greater diagnostic value for posterior proximal surfaces than for occlusal surfaces.'
-   ],
+   ex: 'In a low-prevalence group, operative decisions from faint bitewing shadows raise the chance of treating false positives. Overlap at teeth 13 and 14 can hide lesions and suggests a horizontal angulation error, and sound facial surfaces say little about the contact. The most tempting wrong answer trusts the shadow because bitewings suit proximal surfaces, ignoring that their findings can still be false positives.',
+   why: ["Bitewings suit proximal surfaces, but their findings can still be false positives, especially where caries is uncommon.","Correct. In a low-prevalence group, treating on a faint bitewing finding risks overtreating a false positive, so it needs clinical context.","Low community prevalence does not clear a particular contact, and overlap there can partly or completely hide a lesion.","Visual exam covers the buccal and lingual surfaces; their appearance does not clear contacting surfaces that cannot be seen directly."],
    cue: 'Low prevalence plus a faint shadow: watch for false positives, and never clear an overlapped contact.',
    refs: [
      'CDX-3',
@@ -1222,21 +1216,7 @@ const items = [
    id: 'b-rad-0168',
    lec: 'rad',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 18 years old',
-     cc: '"My checkup showed a dark spot." (1 week)',
-     hx: [
-       'No jaw trauma or swelling',
-       'Mild seasonal eczema'
-     ],
-     findings: [
-       'Blood pressure 112/70 mm Hg',
-       'Teeth 18 to 21 respond normally to cold',
-       'All teeth erupted; no expansion or tenderness',
-       'Well-defined unilocular lucency with intact lamina dura',
-       'Upper border scallops without displacing or resorbing roots'
-     ]
-   },
+   pbox: {"patient":"Female, 18 years old","cc":"\"My checkup showed a dark spot.\" (1 week)","hx":["No jaw trauma or swelling","Mild seasonal eczema"],"findings":["Blood pressure 112/70 mm Hg","Teeth 18 to 21 respond normally to cold","All teeth erupted; no expansion or tenderness","Well-defined unilocular lucency in left posterior mandible below teeth 18 to 21; lamina dura intact","Upper border scallops up between the roots without displacing or resorbing them"]},
    stem: 'Which lesion belongs highest on the radiographic differential for this finding?',
    choices: [
      'Ameloblastoma',
@@ -1273,7 +1253,7 @@ const items = [
    sec: 'rad-reading',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0169',
@@ -1281,22 +1261,12 @@ const items = [
    type: 'mcq',
    fmt: 'except',
    stem: 'Under ACP guidance summarizing the historical 2012 AAOMR recommendations, each of the following implant situations supports considering CBCT EXCEPT one. Which is the EXCEPTION?',
-   choices: [
-     'Preoperative site assessment when initial views leave bone boundaries unclear',
-     'Routine postoperative follow-up of a stable, asymptomatic dental implant',
-     'Postoperative evaluation of new neurosensory impairment at the implant site',
-     'Postoperative evaluation of acute rhinosinusitis or new implant mobility'
-   ],
+   choices: ["Preoperative assessment of the bone at a planned implant site","Routine follow-up of a stable implant that is causing no symptoms","New neurosensory impairment appearing after implant placement","Sinusitis or new mobility appearing after implant placement"],
    answer: 1,
    fixed: false,
-   ex: 'Routine postoperative implant monitoring relies on conventional periapical or panoramic radiographs, not cone-beam CT. Under the ACP position statement summarizing the historical 2012 AAOMR recommendations, postoperative CBCT is reserved for symptomatic patients with complications, while preoperative cross-sectional imaging helps when lower-exposure views leave bone boundaries uncertain. Preoperative planning is the most tempting distraction, yet it is supported once conventional views fail to answer the clinical question.',
-   why: [
-     'This follows guidance and is not the exception. Preoperative cross-sectional CBCT is recommended for implant site assessment when initial views leave anatomy or bone boundaries uncertain.',
-     'Correct. Routine postoperative assessment of a stable, asymptomatic implant calls for periapical or panoramic images, reserving CBCT strictly for symptomatic complications.',
-     'This complication justifies cross-sectional imaging and is not the exception. New postoperative neurosensory impairment is specifically listed among indications for CBCT evaluation.',
-     'This symptomatic scenario supports CBCT and is not the exception. Acute rhinosinusitis and implant mobility are both recognized postoperative complications warranting CBCT.'
-   ],
-   cue: 'Implant CBCT: fine for unclear preoperative sites and symptomatic complications, never for routine asymptomatic follow-up.',
+   ex: 'Under the ACP statement summarizing the 2012 AAOMR guidance, routine postoperative follow-up uses periapical or panoramic radiographs, while CBCT after placement is kept for symptoms or complications. For preoperative site assessment, cross-sectional imaging is recommended, with CBCT preferred for its lower dose. The most tempting wrong pick is preoperative assessment, for those who recall only that CBCT is not for routine initial exams.',
+   why: ["Not the exception: the ACP statement recommends cross-sectional imaging, with CBCT preferred over medical CT, for preoperative implant site assessment.","Correct. Routine postoperative follow-up uses periapical or panoramic radiographs; CBCT after placement is for symptoms or complications.","Not the exception: neurosensory change after placement is a listed reason for postoperative CBCT.","Not the exception: sinusitis and implant mobility are listed complications that support CBCT after placement."],
+   cue: 'Implant CBCT: preoperative site assessment and postoperative complications, not routine follow-up.',
    refs: [
      'IMP-4',
      'RXS-16',
@@ -1313,7 +1283,7 @@ const items = [
    sec: 'rad-cbct',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0170',
@@ -1368,7 +1338,7 @@ const items = [
    sec: 'rad-safety',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-rad-0171',
@@ -1423,54 +1393,21 @@ const items = [
    sec: 'rad-pano',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-rad-0172',
    lec: 'rad',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 21 years old',
-     cc: '"My lower back tooth hurts." (5 days)',
-     hx: [
-       'Mild eczema',
-       'No prior mandibular trauma',
-       'No previous images on file'
-     ],
-     findings: [
-       'Blood pressure 116/72 mm Hg',
-       'Partially erupted tooth 17, swollen operculum',
-       'Faint ghost from single earring overlaps maxillary region',
-       'Tooth 17 roots and canal borders clearly visible',
-       'Mild digital noise in upper corner'
-     ]
-   },
-   stem: 'Under ADA ALARA guidance, which step is most appropriate?',
-   choices: [
-     'Accept the view for tooth 17 without repeating the exposure.',
-     'Discard the view because any ghost makes it nondiagnostic.',
-     'Repeat with higher exposure to reduce the faint digital noise.',
-     'Repeat with a thyroid collar placed and the earring removed.'
-   ],
-   answer: 0,
+   pbox: {"patient":"Male, 21 years old","cc":"\"My lower back tooth hurts.\" (5 days)","hx":["Mild eczema","No prior mandibular trauma","No previous images on file"],"findings":["Blood pressure 116/72 mm Hg","Partially erupted tooth 17, swollen operculum","Panoramic radiograph just exposed to assess tooth 17","Tooth 17 crown, apices, and canal borders traceable; roots clear of the canal","Faint, blurred earring ghost over the right maxilla","Grainy digital noise in one upper corner"]},
+   stem: 'Which step is most appropriate?',
+   choices: ["Keep this image and add a CBCT scan of tooth 17 and the canal","Keep this image and use it as it is to assess tooth 17 and the canal","Retake it without the earring to clear the ghost from the maxilla","Keep this image but judge the canal only on an artifact-free one"],
+   answer: 1,
    fixed: false,
-   ex: 'ALARA requires justifying every exposure against its clinical benefit, and panoramic positioning or jewelry errors do not automatically require a retake when the target region remains clear. Here tooth 17 and the mandibular canal borders are readable despite a distant earring ghost, so accepting the study avoids unnecessary radiation. The most tempting mistake is repeating with a thyroid collar and earring removed, but the ADA dropped thyroid collars during dental radiography because shields can block the beam and cause extra exposures.',
-   why: [
-     'Correct. Because the earring ghost and corner noise spare the diagnostic task at tooth 17, retaining the study avoids unnecessary radiation under ALARA; future preparation should remove jewelry.',
-     'Treating any ghost as automatically nondiagnostic ignores task-based utility. A single earring can project a faint opposite-side ghost without impairing interpretation of distant anatomy.',
-     'Raising dose solely to smooth out faint digital noise exemplifies exposure creep. That adds unjustified radiation without improving visualization of tooth 17.',
-     'Placing a thyroid collar reflects outdated advice. Current ADA guidance stopped recommending thyroid collars in dental radiography because collars or aprons can obstruct the beam and prompt repeat exposures; applicable regulations still apply.'
-   ],
-   cue: 'Judge the target anatomy before retaking, skip exposure creep, and remember collars can block the beam.',
-   refs: [
-     'RXQ-31',
-     'RXQ-27',
-     'RXQ-29',
-     'RXS-3',
-     'RXS-6',
-     'RXS-9',
-     'RXS-10'
-   ],
+   ex: 'ALARA asks that every exposure be justified, and an imperfect panoramic image need not be repeated when the target can still be assessed. Here tooth 17 and the canal are readable despite a distant earring ghost and a noisy corner. The most tempting mistake is retaking to get a clean image without the earring, which adds exposure for no diagnostic gain; removing jewelry belongs in preparation next time.',
+   why: ["CBCT adds exposure and is considered only when lower-exposure methods cannot answer the question, which is not shown here.","Correct. The tooth, its roots and the canal can be assessed, so the ghost and noise do not impair the task and no added exposure is justified.","A single earring can cast a faint opposite-side ghost; because it spares tooth 17, repeating adds radiation without benefit.","The canal borders are already traceable and both artifacts lie away from tooth 17, so there is no reason to wait for another image."],
+   cue: 'Judge the target before retaking; a distant ghost or noisy corner alone earns no extra exposure.',
+   refs: ["RXQ-31","RXQ-27","RXQ-29","RXS-3","RXS-7","RXS-9","RXS-10"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -1537,7 +1474,7 @@ const items = [
    sec: 'rad-intraoral',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-rad-0174',
@@ -1590,7 +1527,7 @@ const items = [
    sec: 'rad-landmarks',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-rad-0175',
@@ -1612,22 +1549,12 @@ const items = [
      ]
    },
    stem: 'Under the 2025 periodontal imaging review and ADA safety advice, which decision is best supported?',
-   choices: [
-     'Order CBCT now as the standard scan for periodontitis staging.',
-     'Consider CBCT case by case if results would alter treatment.',
-     'Exclude a furcation defect because the bitewing looks minimal.',
-     'Assume 2D views underestimate bone loss across all stages.'
-   ],
+   choices: ["Order a limited CBCT now to confirm the Class II before any further care","Defer CBCT until a treatment decision would depend on its added detail","Record a lower furcation class because the bitewing change is faint","Order CBCT now to establish the stage of her periodontitis"],
    answer: 1,
    fixed: false,
-   ex: 'The 2025 Journal of Clinical Periodontology review found standard 2D radiographs adequate for periodontitis overall while showing CBCT is highly sensitive and specific for furcations, yet advised deciding CBCT case by case after weighing risks, benefits, and cost. That aligns with ADA advice to use CBCT only when lower-exposure imaging cannot answer the clinical question. The most tempting mistake is ruling out the probed defect from the minimal bitewing, because 2D images tend to underestimate furcation defects.',
-   why: [
-     'Ordering CBCT routinely overuses higher-exposure imaging. Standard 2D radiographs remain adequate for general periodontitis evaluation, and CBCT is not routine staging imaging.',
-     'Correct. Although CBCT accurately classifies furcations, both the 2025 review and ADA guidance restrict it to selected cases where the added information changes management.',
-     'Dismissing the clinical Class II furcation relies too heavily on a bitewing. Agreement between clinical probing and 2D radiographs varies widely, with a tendency to underestimate furcation involvement.',
-     'Generalizing underestimation to every stage overstates the evidence. The 2025 review describes errors in both directions: underestimation of initial bone loss and overestimation of severe bone loss.'
-   ],
-   cue: 'Furcation CBCT is case-by-case, not routine staging—and 2D error goes both ways by severity.',
+   ex: 'Standard 2D radiographs are adequate for periodontitis overall. CBCT detects and classifies furcations well, but it is chosen case by case after weighing risk, benefit and cost, and when lower-exposure methods cannot answer the question. The most tempting wrong answer orders CBCT now just to confirm the probed Class II; the faint bitewing does not disprove that defect, since 2D radiographs tend to underestimate furcations.',
+   why: ["CBCT can classify furcations accurately, but confirming a finding before any decision depends on it does not justify the added exposure.","Correct. CBCT is decided case by case; with no furcation surgery planned, probing and 2D radiographs guide care until extra detail would change it.","Two-dimensional radiographs tend to underestimate furcation involvement, so a faint change does not lower a probed Class II.","Standard 2D radiographs are adequate for periodontitis overall, and CBCT is not routine imaging for staging."],
+   cue: 'Furcation CBCT is case by case: order it when the answer would change care.',
    refs: [
      'RAD-2',
      'RXS-7'
@@ -1643,7 +1570,7 @@ const items = [
    sec: 'rad-reading',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0176',
@@ -1663,23 +1590,13 @@ const items = [
        'No root darkening or white-line loss'
      ]
    },
-   stem: 'Under the AAOMS review, which statement best guides counseling and cone-beam CT planning?',
-   choices: [
-     'Routine preoperative CBCT is proven to lower injury rates.',
-     'Canal narrowing carries a positive predictive value over 90%.',
-     'CBCT maps the canal in three planes to plan the approach.',
-     'A single canal sign warrants no added surgical caution.'
-   ],
+   stem: 'Under the AAOMS review, which plan for tooth 32 is best supported?',
+   choices: ["Extract the tooth now, as a single canal sign adds little injury risk","Plan a coronectomy now, as canal narrowing confirms root-nerve contact","Obtain CBCT, as views in three planes can guide the choice of approach","Obtain CBCT, as routine scanning has been shown to lower nerve injury"],
    answer: 2,
    fixed: false,
-   ex: 'When a panoramic warning sign like canal narrowing suggests close root proximity, CBCT displays the canal in vertical, coronal, and axial planes to help choose removal, coronectomy, or monitoring. The most tempting mistake is telling the patient that routine preoperative CBCT lowers nerve injury rates, yet the AAOMS review found no substantive evidence proving that outcome. Canal narrowing alone carries risk alongside horizontal impaction and age over 30, while predictive values over 90% describe negative scans without high-risk signs.',
-   why: [
-     'Claiming routine CBCT lowers injury overstates the evidence. The AAOMS review reported insufficient substantive proof that obtaining CT or CBCT routinely decreases inferior alveolar nerve injury.',
-     'Assigning over 90% positive predictive value reverses the statistic. High-risk panoramic signs have a poor positive predictive value of 30% to 70%; values above 90% reflect negative predictive value when no high-risk sign appears.',
-     'Correct. Three-plane localization of the canal relative to tooth 32 informs whether to perform extraction, coronectomy, or monitoring when panoramic narrowing raises concern.',
-     'Requiring multiple signs overlooks both the narrowing sign and clinical factors. Canal narrowing alone prompts CBCT consideration, and horizontal impaction plus age over about 24 add nerve-injury risk.'
-   ],
-   cue: 'Three planes plan the approach; AAOMS does not promise fewer injuries, and >90% is the NPV of a clean scan.',
+   ex: 'Narrowing of the canal on a panoramic radiograph suggests close root proximity, so CBCT is used to show the canal in three planes and plan removal, coronectomy or monitoring. Horizontal impaction and age over about 24 add risk here. The most tempting mistake is justifying CBCT as proven to reduce nerve injury, yet the AAOMS review found no substantive evidence that routine scanning does so.',
+   why: ["One sign still matters: narrowing suggests a close relationship, and horizontal impaction and age over about 24 add nerve injury risk.","A high-risk panoramic sign has a poor positive predictive value of 30% to 70%, so it does not confirm contact.","Correct. With canal narrowing on the panoramic radiograph, CBCT shows the canal in three planes to help choose removal, coronectomy or monitoring.","The AAOMS review found no substantive evidence that routine preoperative CT or CBCT lowers nerve injury, although CBCT can help plan this case."],
+   cue: 'A panoramic warning sign calls for CBCT to plan the approach, without promising fewer injuries.',
    refs: [
      'TMX-10',
      'TMX-9',
@@ -1696,7 +1613,7 @@ const items = [
    sec: 'rad-cbct',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0177',
@@ -1737,7 +1654,7 @@ const items = [
    sec: 'rad-physics',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-rad-0178',
@@ -1752,7 +1669,7 @@ const items = [
    ],
    answer: 0,
    fixed: true,
-   ex: "When composition, thickness, and the incident beam are held constant, denser material transmits fewer x-ray photons, so fewer photons exit Slab A. In photoelectric absorption, an electron takes the incident photon's energy and escapes when energy is sufficient, while the incident photon itself is absorbed. Scattering at reduced energy describes Compton scattering, making the second option the main trap.",
+   ex: "When composition, thickness, and the incident beam are held constant, denser material transmits fewer x-ray photons, so fewer photons exit Slab A. In photoelectric absorption, an electron takes the incident photon's energy and escapes when energy is sufficient, while the incident photon itself is absorbed. Scattering at reduced energy describes Compton scattering, so confusing the two interactions is the main trap.",
    why: [
      'Correct. Higher density reduces photon transmission across matched paths, and photoelectric absorption consumes the photon while ejecting an electron.',
      'Reduced transmission through Slab A is right, but a scattered photon leaving with lower energy describes Compton scattering rather than photoelectric absorption.',
@@ -1776,47 +1693,21 @@ const items = [
    sec: 'rad-physics',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0179',
    lec: 'rad',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 48 years old',
-     cc: '"Could my bitewings from three years ago explain this cancer?" (1 week)',
-     hx: [
-       'Newly diagnosed head-and-neck cancer; hypertension controlled with lisinopril 10 mg daily',
-       'Occasional dental visits'
-     ],
-     findings: [
-       'No acute odontogenic infection; restorative needs pending oncology clearance'
-     ]
-   },
-   stem: 'During counseling on radiation biology and cancer risk, which response best reflects the linear model and current evidence?',
-   choices: [
-     'The model shows those prior bitewings directly caused this malignancy.',
-     'Low dental exposures fall safely beneath a zero-risk dose threshold.',
-     'Low doses carry assumed risk, without proving exam causality.',
-     'Ionizing x-rays injure dividing cells while sparing cellular DNA repair.'
-   ],
+   pbox: {"patient":"Male, 48 years old","cc":"\"Could my past bitewings explain this cancer?\" (1 week)","hx":["Newly diagnosed head-and-neck cancer; hypertension controlled with lisinopril 10 mg daily","Occasional dental visits"],"findings":["No acute odontogenic infection; restorative needs pending oncology clearance"]},
+   stem: 'Which reply best reflects the linear model of radiation cancer risk?',
+   choices: ["Your bitewing doses were below the level at which cancer can be started","The risk model can tell us how likely it is that your radiographs caused this","We assume small doses add some risk, but cannot say yours caused this","Every dose adds some risk, so your bitewings likely played a part in this"],
    answer: 2,
    fixed: false,
-   ex: "Extrapolating from higher doses, the linear hypothesis assumes some cancer risk exists at any nonzero dose, yet it serves only as a model assumption and cannot attribute an individual cancer to a specific dental exam. Claiming a zero-risk dose threshold is the most tempting error because it contradicts the linear model's assumption near zero. Justifying every radiographic exam against clinical benefit under ALARA remains prudent.",
-   why: [
-     "The linear hypothesis cannot assign causality for an individual patient's malignancy to a particular examination.",
-     'Assuming a zero-risk threshold contradicts the linear model, which assigns some excess risk even to very small nonzero doses.',
-     'Correct. The linear model assumes risk persists at low nonzero doses, yet it cannot quantify individual risk or blame a specific exam.',
-     'Ionizing radiation can damage DNA and impair repair; affected cells may enter senescence, undergo programmed death, or divide without regulation.'
-   ],
+   ex: "The linear model extrapolates from high doses and assumes some cancer risk even at very small nonzero doses, yet that model assumption cannot attribute an individual's cancer to a specific dental exam. The most tempting wrong reply claims a safe threshold, which contradicts the assumption. Justifying each exposure against its benefit remains sound practice.",
+   why: ["This asserts a safe threshold, but the linear model assumes some cancer risk even at very small nonzero doses.","The model cannot attribute an individual's cancer to a particular examination or give the chance that one caused it.","Correct. The linear model assumes some risk at any nonzero dose, but that assumption cannot attribute this cancer to a particular examination.","This overstates the model: assuming some risk at low doses does not show that any examination contributed to one person's cancer."],
    cue: 'Linear model assumes low-dose risk, never proves individual blame.',
-   refs: [
-     'RXP-8',
-     'RXP-9',
-     'RXP-10',
-     'RXP-13',
-     'RXS-3'
-   ],
+   refs: ["RXP-8","RXP-13","RXS-3"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -1831,7 +1722,7 @@ const items = [
    sec: 'rad-physics',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-rad-0180',
@@ -1870,7 +1761,7 @@ const items = [
    sec: 'rad-receptors',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-rad-0181',
@@ -1887,23 +1778,13 @@ const items = [
        'After raising exposure settings, processed PSP bitewings show familiar brightness and less noise'
      ]
    },
-   stem: 'Which corrective action best addresses the underlying imaging issue?',
-   choices: [
-     'Lower monitor brightness after scanning to reduce delivered patient dose.',
-     'Continue raising exposure settings until visible digital noise disappears.',
-     'Use contrast adjustments to restore anatomy absent from captured data.',
-     'Audit machine settings rather than brightness to curb noise-driven doses.'
-   ],
+   stem: 'Which action is most appropriate?',
+   choices: ["Keep the new settings, as the images now show the usual brightness","Cut exposure to the lowest setting at which any image still appears","Adjust future settings according to how bright each image looks","Return to the lowest exposure that still gives diagnostic images"],
    answer: 3,
    fixed: false,
-   ex: 'Broad PSP dynamic range and post-exposure processing let images look similarly bright across different exposure levels, hiding rising doses known as exposure creep when operators boost exposure to reduce noise. The team must audit acquisition settings instead of trusting monitor brightness and keep necessary exposures as low as reasonably achievable. Lowering monitor brightness afterward is a tempting mistake because display edits alter only appearance, never the dose already delivered.',
-   why: [
-     'Post-exposure display edits modify only how captured data appear on screen and cannot lower radiation already delivered to the patient.',
-     'Increasing exposure simply to suppress visible noise drives exposure creep and conflicts with ALARA minimization.',
-     'Contrast adjustment manipulates captured gray tones only; it cannot recreate missing anatomy or recover severe exposure errors reliably.',
-     'Correct. Checking acquisition settings directly exposes noise-driven exposure creep that uniform processed brightness can conceal.'
-   ],
-   cue: 'Audit the dial, not the screen, to stop exposure creep.',
+   ex: 'PSP latitude and digital processing can make images look alike across exposure levels, so raising settings to reduce noise can add dose unnoticed, known as exposure creep. ALARA calls for exposure as low as reasonably achievable for the diagnostic need. The most tempting wrong answer keeps the new settings because the images look normal, although brightness does not reveal the dose.',
+   why: ["Processing can keep brightness familiar across exposure levels, so normal-looking images do not show that the dose is appropriate.","Exposure is kept low for a diagnostic purpose, and an image that merely appears may not answer the clinical question.","Brightness can be changed after exposure, so screen appearance is a poor guide to the exposure used.","Correct. Raising settings to quiet noise is exposure creep, so the office should go back to the least exposure that still answers the clinical question."],
+   cue: 'Normal brightness can hide a higher dose: keep exposure as low as still diagnostic.',
    refs: [
      'RXQ-4',
      'RXQ-9',
@@ -1921,39 +1802,19 @@ const items = [
    sec: 'rad-receptors',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-rad-0182',
    lec: 'rad',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 34 years old',
-     cc: '"Time for my checkup." (recall)',
-     hx: [
-       'Takes loratadine 10 mg seasonally',
-       'Posterior bitewings ordered'
-     ],
-     findings: [
-       'One PSP bitewing shows tooth 30 contacts clearly, a centered occlusal plane, and a sharp unexposed radiopaque corner clear of all teeth'
-     ]
-   },
-   stem: 'What is the most appropriate next step for this single bitewing?',
-   choices: [
-     'Accept the image; the area of interest remains intact.',
-     'Retake immediately because any sharp corner defect renders it nondiagnostic.',
-     'Adjust brightness and contrast controls to recover the missing corner.',
-     'Retake with the receptor shifted vertically to center the arches.'
-   ],
+   pbox: {"patient":"Female, 34 years old","cc":"\"Time for my checkup.\" (recall)","hx":["Takes loratadine 10 mg seasonally","Posterior bitewings ordered"],"findings":["One PSP bitewing shows tooth 30 contacts clearly and a centered occlusal plane","A sharp-edged white area fills a small lower corner, well below the bone crest"]},
+   stem: 'What is the most appropriate response to this single bitewing?',
+   choices: ["Keep this image and recheck beam alignment before the next exposure","Retake this image after realigning the beam with the receptor","Keep this image and adjust brightness and contrast to restore the corner","Retake this image after moving the receptor lower in the mouth"],
    answer: 0,
    fixed: false,
-   ex: 'A small cone cut from beam-receptor misalignment can spare the region of interest; because contacts around tooth 30 are clear and the centered occlusal plane confirms balanced arch capture, accepting the image avoids unnecessary exposure under ALARA. Retaking solely for an isolated cosmetic corner defect is the most tempting error. If the same corner defect recurs across consecutive plates, scanner edge masking should also be investigated.',
-   why: [
-     'Correct. A minimal corner defect sparing diagnostic anatomy does not justify extra radiation exposure under ALARA.',
-     'A small cone cut does not make a bitewing nondiagnostic when it spares the region of interest, so automatic retaking adds unnecessary exposure.',
-     'Brightness and contrast tools manipulate only captured image data and cannot recover an unexposed corner.',
-     'A centered occlusal plane indicates upper and lower teeth are already captured evenly, so vertical receptor height needs no correction.'
-   ],
+   ex: 'A sharp-edged unexposed corner points to misalignment between beam and receptor, and a small cone cut can spare the area of interest. With the contacts readable and the occlusal plane centered, keeping the image follows ALARA, while alignment can be corrected for later exposures. The most tempting mistake is retaking after realigning, which removes a harmless defect at the cost of more radiation.',
+   why: ["Correct. A small cone cut that spares the area of interest justifies no added exposure, and checking alignment helps prevent another.","Realigning is the right fix for a cone cut, but repeating an image whose area of interest is intact adds exposure without benefit.","Brightness and contrast act on captured data; an unexposed corner holds no anatomy to restore.","The occlusal plane is already centered, so the receptor needs no vertical shift, and the image need not be repeated."],
    cue: 'Spare the target and spare the retake.',
    refs: [
      'RXQ-15',
@@ -1976,49 +1837,21 @@ const items = [
    sec: 'rad-intraoral',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0183',
    lec: 'rad',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 22 years old',
-     cc: '"I want to check crowding in my front teeth." (1 month)',
-     hx: [
-       'No systemic illnesses; occasional acetaminophen',
-       'Panoramic image ordered for orthodontic screening'
-     ],
-     findings: [
-       'Incisors appear symmetrically blurred, shortened, and narrowed',
-       'Left and right rami and condyles appear equal in size'
-     ]
-   },
+   pbox: {"patient":"Female, 22 years old","cc":"\"I want to check crowding in my front teeth.\" (1 month)","hx":["No systemic illnesses; occasional acetaminophen","Panoramic image ordered for orthodontic screening"],"findings":["Incisors appear symmetrically blurred and narrowed","Left and right rami and condyles appear equal in size"]},
    stem: 'If repeating the panoramic image for anterior clarity, which repositioning step is indicated?',
-   choices: [
-     'Shift the head farther forward toward the chin support.',
-     'Shift the head farther back into the focal trough.',
-     "Rotate the head slightly toward the patient's left side.",
-     'Lower the chin steeply to deepen the occlusal curve.'
-   ],
+   choices: ["Move the head farther forward on the bite block","Move the head farther back on the bite block","Tilt the chin farther down toward the chest","Tilt the chin farther up toward the ceiling"],
    answer: 1,
    fixed: false,
-   ex: 'Symmetrically narrowed, shortened, and blurred anterior teeth occur when the head sits too far forward, in front of the curved focal trough; moving the head back restores anterior clarity for the orthodontic task. Not every imperfect panoramic image requires repeating, so retaking hinges on whether the distortion impairs the diagnostic question. Shifting farther forward is the main trap because it reflects confusing forward and backward focal-trough errors.',
-   why: [
-     'Placing the head farther forward exaggerates positioning anterior to the focal trough, making the front teeth even narrower, shorter, and blurrier.',
-     'Correct. Narrowed, shortened, blurred incisors result from sitting too far forward, so moving back repositions them into the focal trough.',
-     'Equal ramus and condyle dimensions show no rotation error; turning the head introduces side-to-side size asymmetry.',
-     'Lowering the chin tips the head forward, exaggerating the occlusal curve and blurring lower incisor apices rather than fixing horizontal narrowing.'
-   ],
-   cue: 'Narrowed front teeth sit too far forward—step back into the trough.',
-   refs: [
-     'RXQ-19',
-     'RXQ-20',
-     'RXQ-21',
-     'RXQ-23',
-     'RXQ-24',
-     'RXQ-31'
-   ],
+   ex: 'Narrow, blurry anterior teeth suggest the head was too far forward relative to the arch-shaped focal trough, so it should move back. Not every imperfect panoramic image needs repeating, so a retake depends on whether the blur impairs the diagnostic question. Moving farther forward is the main trap, mixing this up with the broad, blurry teeth of a head placed too far back.',
+   why: ["Moving farther forward takes the teeth even farther in front of the focal trough, worsening the narrowing and blur.","Correct. Narrow, blurry anterior teeth suggest the head sat too far forward, so moving it back brings the incisors into the focal trough.","Chin-down positioning can exaggerate the occlusal curve and blur lower incisor apices; it does not correct a forward position.","Raising the chin changes head tilt rather than front-to-back position, which is what narrowed incisors point to."],
+   cue: 'Narrow front teeth mean too far forward: move back into the trough.',
+   refs: ["RXQ-19","RXQ-20","RXQ-21","RXQ-23","RXQ-31"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -2030,7 +1863,7 @@ const items = [
    sec: 'rad-pano',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0184',
@@ -2082,7 +1915,7 @@ const items = [
    sec: 'rad-pano',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-rad-0185',
@@ -2099,29 +1932,14 @@ const items = [
        'Panoramic view shows a shadow over the mandibular symphysis, regional blur, and an inferior mandibular border step defect'
      ]
    },
-   stem: 'Which clinical interpretation and next step are most appropriate?',
-   choices: [
-     'Dismiss the step defect as motion artifact and discharge the patient.',
-     'Recognize possible artifacts, yet arrange CT to rule out mandible fracture.',
-     'Attribute the vertical band to air above a lowered tongue and observe.',
-     'Rely on the panoramic image alone to exclude all posterior mandible fractures.'
-   ],
+   stem: 'Which next step is most appropriate?',
+   choices: ["Repeat the panoramic view with the patient standing upright","Obtain a computed tomography scan of the mandible","Obtain a plain radiograph at right angles to the panoramic view","Reexamine the jaw and repeat the imaging in one week"],
    answer: 1,
    fixed: false,
-   ex: 'Slumping can cast a ghost shadow over the mandibular symphysis (prevented by an erect back and extended neck), while motion or poor posture can blur anatomy and create an inferior-border step defect. Even so, a step defect cannot exclude an actual injury after trauma, so CT—the first-choice imaging test for facial trauma and mandible fractures—is warranted. Dismissing the defect as pure artifact is the most dangerous tempting choice.',
-   why: [
-     'Motion or posture can mimic a step defect, yet an actual fracture must never be excluded on that assumption after trauma.',
-     'Correct. Slumping and motion explain possible artifacts, while CT (first-choice for mandible trauma) evaluates the suspected fracture.',
-     'Air above a lowered tongue produces a radiolucent band across maxillary apices rather than a symphysis shadow, and observation ignores potential trauma.',
-     'Panoramic views can miss posterior mandible fractures and show displacement in only one plane; in one cited study comparison, helical CT reached 100% sensitivity versus 86% for panoramic imaging.'
-   ],
-   cue: 'Slump explains the shadow, never rules out a trauma step.',
-   refs: [
-     'RXQ-26',
-     'RXQ-30',
-     'RXQ-25',
-     'MFX-9'
-   ],
+   ex: 'Slumping can cast a shadow over the symphysis, and motion or poor posture can blur anatomy and mimic a step in the lower border. After trauma, the artifact explanation cannot exclude a real fracture, so CT, the first-choice imaging for mandible fractures, is warranted. The most tempting wrong answer repeats the panoramic view, which still has limits for finding fractures.',
+   why: ["Better posture may remove an artifact, but a panoramic view can miss posterior mandible fractures and shows displacement in only one plane.","Correct. Slumping and motion may explain the shadow, blur and step, but they cannot exclude a fracture, and CT is the imaging of choice.","A view at right angles helps when plain radiographs must be relied on, but CT is the preferred study after mandibular trauma.","Waiting leaves a possible fracture unassessed after trauma; a finding that could be artifact still needs evaluation now."],
+   cue: 'Artifact can explain a step, but after trauma it cannot rule out a fracture: get CT.',
+   refs: ["RXQ-26","RXQ-30","MFX-9"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -2136,24 +1954,14 @@ const items = [
    sec: 'rad-pano',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-rad-0186',
    lec: 'rad',
    type: 'mcq',
    fmt: 'except',
-   pbox: {
-     patient: 'Male, 40 years old',
-     cc: '"My lower right tooth feels fine." (annual checkup)',
-     hx: [
-       'No systemic conditions; baseline testing normal',
-       'Tooth 19 extraction planned'
-     ],
-     findings: [
-       'Periapical view of tooth 29 shows intact lamina dura, uniform ligament space, and no percussion pain'
-     ]
-   },
+   pbox: {"patient":"Male, 40 years old","cc":"\"My lower right tooth feels fine.\" (annual checkup)","hx":["No systemic conditions; baseline testing normal","Tooth 29 extraction planned for orthodontic reasons"],"findings":["Periapical view of tooth 29 shows intact lamina dura, uniform ligament space, and no percussion pain"]},
    stem: 'Each of the following statements about the tissue forming the lamina dura on tooth 29 is accurate EXCEPT one. Which is the EXCEPTION?',
    choices: [
      "It is perforated by Volkmann's canals supplying periodontal ligament vessels.",
@@ -2186,42 +1994,19 @@ const items = [
    sec: 'rad-landmarks',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0187',
    lec: 'rad',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 38 years old',
-     cc: '"Food keeps catching between my upper left back teeth." (3 weeks)',
-     hx: [
-       'Seasonal allergic rhinitis',
-       'No prior jaw surgery'
-     ],
-     findings: [
-       'Blood pressure 122/78 mm Hg',
-       'No facial asymmetry or palpable mandibular swelling',
-       'CBCT (right posterior mandible and ramus): well-defined corticated scalloped lucency extending anteroposteriorly with minimal buccolingual expansion',
-       'Impacted tooth 32 lies wholly inside the cavity, crown and roots included'
-     ]
-   },
+   pbox: {"patient":"Male, 38 years old","cc":"\"Food keeps catching behind my lower right back teeth.\" (3 weeks)","hx":["Seasonal allergic rhinitis","No prior jaw surgery"],"findings":["Blood pressure 122/78 mm Hg","No facial asymmetry or palpable mandibular swelling","Panoramic image to assess tooth 32 showed a lucency; CBCT obtained to define its extent","CBCT (right posterior body and ramus): well-defined corticated scalloped lucency extending anteroposteriorly with minimal buccolingual expansion","Impacted tooth 32 lies wholly inside the cavity, crown and roots included"]},
    stem: 'Which entity should lead the radiographic differential?',
-   choices: [
-     'Ameloblastoma',
-     'Dentigerous cyst',
-     'Odontogenic keratocyst',
-     'Central giant cell granuloma'
-   ],
+   choices: ["Ameloblastoma","Dentigerous cyst","Odontogenic keratocyst","Central giant cell granuloma"],
    answer: 2,
    fixed: false,
-   ex: 'Anteroposterior extension through the posterior mandibular body and ramus with minimal buccolingual expansion, scalloped corticated margins, and complete enclosure of an impacted third molar favor odontogenic keratocyst. Ameloblastoma is the most tempting alternative because it shares the posterior mandible location and scalloped multilocular pattern, yet it typically produces marked buccolingual expansion and cortical thinning or breach. Biopsy is required to confirm histology, as imaging patterns alone cannot exclude overlapping jaw lesions.',
-   why: [
-     'Posterior mandible and ramus involvement with scalloped borders can resemble ameloblastoma, but ameloblastoma typically causes pronounced buccolingual expansion rather than anteroposterior spread with minimal lateral change.',
-     'An impacted mandibular third molar commonly brings dentigerous cyst to mind, yet that lesion attaches at the cementoenamel junction and encloses only the crown while the roots remain outside.',
-     'Correct. Lengthwise posterior mandibular growth with minimal buccolingual expansion, scalloped corticated margins, and enclosure of both crown and roots of an unerupted tooth point most strongly to odontogenic keratocyst.',
-     'A multilocular mandibular radiolucency can suggest central giant cell granuloma, but it classically favors young women in the anterior jaws, tends to cross the midline, and causes bony expansion rather than enveloping a posterior molar lengthwise.'
-   ],
+   ex: 'Anteroposterior extension through the posterior mandibular body and ramus with minimal buccolingual expansion, scalloped corticated margins, and enclosure of the whole impacted third molar favor odontogenic keratocyst. Ameloblastoma is the most tempting alternative because it also favors the posterior mandible, yet it typically produces marked buccolingual expansion and cortical thinning or breach. Biopsy is required to confirm histology.',
+   why: ["The posterior mandible is a common ameloblastoma site, but it typically causes marked buccolingual expansion rather than lengthwise spread with little lateral change.","An impacted mandibular third molar commonly brings dentigerous cyst to mind, yet that lesion attaches at the cementoenamel junction and encloses the crown while the roots stay outside.","Correct. Lengthwise posterior mandibular growth with minimal buccolingual expansion, scalloped corticated margins and enclosure of the whole unerupted tooth point most strongly to odontogenic keratocyst.","A scalloped mandibular radiolucency can suggest central giant cell granuloma, but it classically favors young women in the anterior jaws, tends to cross the midline and expands bone."],
    cue: 'Lengthwise jaw growth around an entire impacted tooth points to OKC; wide buccolingual expansion points to ameloblastoma.',
    refs: [
      'RXD-5',
@@ -2243,7 +2028,7 @@ const items = [
    sec: 'rad-lesions',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-rad-0188',
@@ -2301,7 +2086,7 @@ const items = [
    sec: 'rad-lesions',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-rad-0189',
@@ -2344,7 +2129,7 @@ const items = [
    sec: 'rad-safety',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
 ];
 

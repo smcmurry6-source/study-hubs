@@ -1,0 +1,8 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Retreatment (about 77%) is close to primary treatment only by strict criteria; by loose criteria it is lower (77% vs 85%). The explanation's line that the figures do not support lower retreatment success overstates this.", "suggestion": "Say 'like for like by strict criteria the two are close; by loose criteria primary treatment does better (about 85%).'"},
+    {"check": "ambiguity", "severity": "low", "detail": "The item asks for one review group's pooled figures; the patient box plays no part, which makes this narrow recall.", "suggestion": "Tag as cognitive level 1 or recast around counseling the patient on primary treatment versus retreatment."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": []}
+]

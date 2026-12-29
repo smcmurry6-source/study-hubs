@@ -1,0 +1,79 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The stem says 'suspected jaw malignancy', yet B (condensing osteitis) and C (cementoblastoma) are benign, and B's 'carious root apex' contradicts the intact teeth in the box. Only A and D are real choices, and myeloma is unlikely at 34.", "suggestion": "Use four findings that could each suggest a malignancy, such as a floating-teeth lytic lesion or a moth-eaten destructive radiolucency."},
+      {"check": "ambiguity", "severity": "medium", "detail": "The box does not single out osteosarcoma as the leading diagnosis. After radiation, pain, swelling, paresthesia and ulceration also fit a second primary carcinoma or osteoradionecrosis. 'Ulceration over intact teeth' also makes no anatomic sense.", "suggestion": "Add a finding that points to sarcoma (for example a bone-forming lesion) or name osteosarcoma in the stem. Write 'gingival ulceration adjacent to teeth 18 and 19'."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "key", "severity": "high", "detail": "The stem asks for 'the recommended' regimen without naming a source. The IDSA 2016 candidiasis guideline gives fluconazole 100 to 200 mg daily for 7 to 14 days, so D (at least 7 days) is defensible. Only the FDA label supports 'at least 14 days'.", "suggestion": "Say 'According to FDA labeling' and replace D with a regimen that no guideline supports, or key 7 to 14 days per IDSA and rework the options."},
+      {"check": "giveaway", "severity": "medium", "detail": "A combines the most repeated value in every part (200 mg load in A, C, D; 100 mg daily in A, D; 14 days in A, B, C), so it can be picked by pattern.", "suggestion": "Balance each component across the options."},
+      {"check": "current", "severity": "low", "detail": "For mild thrush from an inhaled corticosteroid, topical therapy is usually first line, and rinsing after inhaler use is not mentioned.", "suggestion": "Add both points to the explanation."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {"check": "rationale", "severity": "low", "detail": "'Malignancy risk increases inversely with gland size' is garbled.", "suggestion": "'The smaller the gland, the more likely a tumor is malignant.'"}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {"check": "style", "severity": "low", "detail": "'In the WHO 2022 summary' adds nothing and is not exam style.", "suggestion": "'Mutations in which gene most commonly drive this lesion?'"}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "style", "severity": "medium", "detail": "'According to a Medicine 2016 review' asks students to recall a figure by journal and year, which is not exam style. The patient box plays no part.", "suggestion": "'About what percentage of patients with Sjogren disease develop non-Hodgkin lymphoma?'"},
+      {"check": "rationale", "severity": "medium", "detail": "The explanation says 20% 'overstates the population lymphoma risk fourfold'. It overstates the risk in Sjogren patients (about 5%) fourfold, not the population risk.", "suggestion": "'...because it overstates the risk in Sjogren disease about fourfold.'"},
+      {"check": "style", "severity": "low", "detail": "The stem says 'Sjogren syndrome' and the box says 'Sjogren disease'.", "suggestion": "Use one term."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {"check": "current", "severity": "low", "detail": "The 3% to 7% yearly figure is an older estimate that the NCI summary still carries. Some newer cohorts report lower rates.", "suggestion": "Keep 'Based on National Cancer Institute estimates' and note this in the explanation."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {"check": "current", "severity": "medium", "detail": "A presents sugar-free soda as protective for a patient with dry mouth and active cervical caries. Diet sodas are acidic and erosive, more so with low saliva, so a good student could choose A as the exception. The NIDCR wording is not a reason to teach it unqualified.", "suggestion": "Change A to 'Selecting sugar-free gum and candy' and add a caution about acidic drinks."},
+      {"check": "giveaway", "severity": "medium", "detail": "B ('once yearly') is the only option that reduces care for a high-risk patient, so it is obvious without any knowledge of Sjogren disease.", "suggestion": "Make the exception a plausible error, such as 'Using an alcohol-containing mouthrinse to freshen the mouth' or 'Sucking lemon drops to stimulate saliva' (verify against a source)."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "'Teeth 13 to 15 sound and vital' removes A at once.", "suggestion": "Optionally replace A with a plausible alternative such as 'Observe and remeasure in 3 months'."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "B, 'Biopsy with a course of antibiotics', is not a definitive treatment and is weak filler.", "suggestion": "'Apicoectomy of the mass, keeping the tooth without follow-up' or 'Enucleation leaving the root in place'."}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {"check": "style", "severity": "medium", "detail": "The item asks for an exact pooled figure from 'the Front Oncol 2021 meta-analysis', which is journal trivia. The patient box and his wish for smaller surgery are never used.", "suggestion": "Ask which counseling statement is best, keyed to 'Conservative surgery carries a clearly higher recurrence than resection', or at least drop the journal name."},
+      {"check": "rationale", "severity": "low", "detail": "The explanation frames the choice as preference and never says resection with margins is usual for conventional intraosseous ameloblastoma.", "suggestion": "Add one sentence."}
+    ]
+  }
+]

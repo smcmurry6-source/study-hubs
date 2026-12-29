@@ -1,0 +1,907 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pubh",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pubh-0176",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only hedged and two-sided option ('may underestimate ..., yet avoids bias'). A, C and D are flat one-directional claims (exaggerates, removes, turns), so a test-wise student can pick B without knowing intention-to-treat.",
+          "suggestion": "Give every option the same shape, e.g. 'It dilutes the measured effect but keeps the randomized groups comparable' / 'It inflates the measured effect but keeps the groups comparable' / 'It preserves the measured effect but loses group comparability' / 'It inflates the measured effect and loses group comparability'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem describes stopping and crossover, not loss to follow-up, yet B credits the analysis with avoiding bias from 'non-random loss'. The stem also says 'Which outcome of analyzing...', where 'outcome' can be read as the trial's caries outcome.",
+          "suggestion": "Say 'avoids bias from selectively excluding non-adherers' and ask 'If all participants are analyzed in their assigned groups, what is expected?'"
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "B's two clauses closely track the CONSORT sentences quoted in DSN-13.",
+          "suggestion": "Reword in plain terms."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0182",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A and D say the same thing (grouped averages instead of individual data), and both restate the stem ('average', 'no individual-level data'). B is also the only statement that praises the design. The item is at best a two-way choice.",
+          "suggestion": "Replace A or D with a different true property, e.g. 'Its group-level association may not hold for individual residents', and make the false statement less conspicuous than a claim that confounding is well controlled."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "C ('ranks low in evidence hierarchies') is supported only by DSN-9's CEBM level 2c. In that same CEBM therapy table, 2c sits above case-control studies (level 3) and case series (level 4), so a student who knows the table could call C inaccurate too.",
+          "suggestion": "Replace C with 'It cannot show that the residents with more fluoride exposure are the ones with less decay', and drop the hierarchy claim from the explanation and memory cue or cite a source that supports it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0178",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A, C and D are all 'Checking ... the review('s effect estimate)'. B is the only option about something else ('actual care against the best literature'), so it can be picked as the odd one out with no knowledge of the five steps. The stem's list of the steps also points to 'Assess'.",
+          "suggestion": "Make all four parallel and do not name 'the review' in only three, e.g. 'Judging whether the included trials are biased', 'Judging how large the pooled effect is', 'Judging how wide the confidence interval is', 'Judging whether sealant retention in the clinic matches the trials'. Remove the parenthetical list of steps from the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0174",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0180",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Each distractor carries a reason that is false on its face (a cross-sectional study 'tracks' over 25 years; an uncommon exposure is studied by 'enrolling diseased workers'; a prospective cohort 'avoids follow-up losses'). Only C's reason is true, so the item can be solved by checking the clauses rather than by choosing a design for the scenario.",
+          "suggestion": "Use bare design names (cross-sectional, case-control, retrospective cohort, prospective cohort), or give all four reasons that are true of their design but fit this scenario poorly."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "C's phrase 'tracks past history to outcome' is awkward.",
+          "suggestion": "'follows existing records from exposure to outcome'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0173",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem calls it a 'chewable tablet' and asks how to maximize its 'topical effect on erupted teeth'. D is the only option that says 'Chew' and the only one giving prolonged contact with the teeth, so it can be answered without knowing the ADA direction.",
+          "suggestion": "Say only 'tablet', ask how she should take it for the most benefit to her teeth, and make the options closer, e.g. 'Chew it and swallow at once' / 'Swallow it whole with water' / 'Chew or suck it 1 to 2 minutes, then spit' / 'Chew or suck it 1 to 2 minutes, then swallow'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box never states that she is at high caries risk, yet she is prescribed a 1.0 mg fluoride supplement. The cited FLU-11 limits supplements to high-risk children, and it records the 2025 FDA position against unapproved ingestible products in older children not at high risk.",
+          "suggestion": "Add 'High caries risk' to the history."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem calls it a 'chewable tablet' and asks how to 'maximize its topical effect', so D (chew or suck 1-2 minutes) follows from the wording alone; C (swallow whole) contradicts the stem.",
+          "suggestion": "'According to the ADA, how should she take this fluoride tablet?' with 'Swallow it whole at bedtime', 'Dissolve it in a glass of water and sip through the day', 'Chew or suck it, then spit', 'Chew or suck it, then swallow'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box never says she is at high caries risk, the condition for prescribing a supplement.",
+          "suggestion": "Add 'High caries risk'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0179",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0177",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "'Setting' is the S in PICOTS (as used by AHRQ), so C has some support, although S in PICOS is conventionally study design.",
+          "suggestion": "Consider replacing C with 'Statistical power' or 'Search strategy'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0181",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The stem asks for a limitation of a cross-sectional study, but B ('enrolls equal numbers ... to look backward') is not a limitation at all; it describes case-control sampling, as A describes incidence counting. A and B are discarded on form, and case-control studies do not require equal numbers anyway.",
+          "suggestion": "Use real-sounding limitations, e.g. 'It cannot measure how common the cancer is', 'It cannot include adults who have had the cancer for years', 'It cannot compare disease frequency between users and non-users'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "D reads 'separate risk factors for getting cancer from surviving longer', which is not parallel. The stem's 'Higher supplement use appears more common' is muddled, and 'living with the cancer' hints at survival.",
+          "suggestion": "D: 'It cannot separate factors for getting cancer from factors for surviving it'. Stem: 'Supplement use is more common among adults with the cancer than among those without it.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0175",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem is a yes/no 'must the state cover' question, yet C is the only 'Yes'. It also echoes 'must' with 'mandatory'. A and B do not answer in the same form.",
+          "suggestion": "Use two 'Yes' and two 'No' options, e.g. 'Yes; EPSDT applies until age 21' / 'Yes; but only care that relieves pain' / 'No; EPSDT dental care ends at age 18' / 'No; the state drops dental care at 19'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint 'Medicaid drops adults' does not sound like a patient's words and nudges the reader toward the age question.",
+          "suggestion": "'My tooth hurts with cold, and I heard Medicaid won't pay now that I'm grown.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D is weak and unlike the others.",
+          "suggestion": "'No; EPSDT dental care ends at age 19'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0186",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B's reason clause ('smoking changes coffee's apparent effect size') is literally true of these data, since adjustment moves 2.0 to 1.1; only the label is wrong.",
+          "suggestion": "B: 'Effect modification, because coffee's effect differs by smoking status'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem states the textbook definition of a confounder, which also rules out C outright.",
+          "suggestion": "Optionally give the smoking facts as data (share of smokers by coffee use and periodontitis rate by smoking)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0192",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The stem asks which critique is best, but B ('proves equivalence') and D ('76% chance the cement works') are not critiques, and A contradicts itself (a type I error by failing to reject). C is the only option that reads as a coherent criticism.",
+          "suggestion": "Make all four criticisms of the conclusion, e.g. 'P above 0.05 shows the authors made a type I error' / 'The authors should have concluded the new cement is superior, since the difference was 8 points' / 'With so few patients a real difference could easily have been missed' / 'P = 0.24 means a 24% chance the cements differ, so they are not identical'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0188",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "B is the only option reporting fewer deaths, and it names a randomized trial. A ('without any change in death age') and D ('never causing harm') announce that they show no benefit. The item can be answered without knowing lead-time bias, length bias or overdiagnosis.",
+          "suggestion": "Ask which finding BEST shows that screening saves lives, with neutral options: 'Longer 5-year survival in screen-detected patients' / 'A shift to earlier stage at diagnosis' / 'More cancers found in the screened group' / 'Lower oral cancer mortality in the group assigned to screening'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem describes a county community program, yet B refers to a randomized-trial arm the program would not have.",
+          "suggestion": "Ask about evidence the county might cite from published studies."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0184",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "high",
+          "detail": "The trial data are impossible. 4.0% of 1,000 versus 3.0% of 1,000 (40 vs 30 cases) gives P of about 0.22, not 0.02. The stem and explanation teach that this difference is statistically significant, which it is not.",
+          "suggestion": "Use 3,700 adults per group (148 vs 111 cases, P about 0.02), or remove the P value from the stem and explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "D's why line ('misplaces a decimal ... treating 0.01 as 0.0025 or misreading the 25% relative change') is incoherent; 0.0025 is not a decimal slip.",
+          "suggestion": "'400 divides 1 by ARR times RRR (0.01 x 0.25), applying the relative reduction a second time', or replace D with 33 (1/0.03, the treated-group risk)."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient box plays no part in the calculation; a recession complaint and 'no active root caries' are padding.",
+          "suggestion": "Drop the box, or tie the question to whether to advise this patient."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0190",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0183",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only option with randomization or masked examiners. B, C and D are obviously poor (skip concealment, assign by arrival day, let patients choose), so the concealment-versus-blinding distinction is never tested.",
+          "suggestion": "Offer near misses, e.g. 'Use central randomization and have the operating surgeons score pockets' / 'Post the random list at reception and use masked examiners' / 'Alternate assignments and use masked examiners' / 'Use central randomization and have masked examiners score pockets'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Unaware examiners' does not say unaware of what.",
+          "suggestion": "'examiners masked to treatment assignment'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0189",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0187",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A does not answer the reviewer's proposal, and subtracting an arbitrary 'flat 20%' is visibly unsound. D is the only option that simply rejects it, so common sense is enough.",
+          "suggestion": "Offer four positions on how to handle the effect, e.g. 'Subtract it from the program arm only' / 'Subtract it from both arms as a known size' / 'Assume monthly checks cause no such effect' / 'Make no fixed correction; compare arms observed alike'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation misses the main point: both arms are checked alike, and subtracting the same amount from both leaves the between-arm difference (4 points) unchanged. The concurrent control, not a deduction, is what handles shared participation effects.",
+          "suggestion": "Add this to the explanation and to D's why line."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Subtracting a flat 20%' could mean 20 percentage points or 20% of each result.",
+          "suggestion": "Say '20 percentage points'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0191",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0185",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only option without a 'because' clause and the only one stating two separate findings, so it stands out by form. B also clashes visibly with the stem's 'largest square'.",
+          "suggestion": "Use a 2x2 set: 'Significant; heterogeneity is low' / 'Significant; heterogeneity is high' / 'Not significant; heterogeneity is low' / 'Not significant; heterogeneity is high'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A pooled interval wider than the heaviest study's interval is expected only under a random-effects model, which the stem does not state.",
+          "suggestion": "Add 'random-effects'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0196",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0202",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The 65+ figure in C is for dentate adults only, which C does not say (the explanation does).",
+          "suggestion": "C: '... lower at ages 65+ with teeth than at ages 20-34'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C is the only option that is not a comparison between two age groups.",
+          "suggestion": "'Untreated decay is more common at ages 6-9 than at ages 20-34.' (false on the cited figures)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0198",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D (AUC summarizes performance globally across all cutoffs) states the very reason A is unsupported (a value at one cutoff), so reading D points straight to A.",
+          "suggestion": "Replace D with a true statement that does not mention cutoffs, e.g. 'Neither value by itself gives the predictive values in a clinic' or 'Neither assay discriminates perfectly'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Naming 'Nahm's (2022) framework' is not something students would know. 'Chance, located at 0.5 on the diagonal' is garbled, and the explanation brings in a 0.85 boundary that appears nowhere.",
+          "suggestion": "B: 'Both assays discriminate better than chance'. Drop the 0.85 sentence, and the author name if C is reworded."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0200",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0193",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0199",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says screening 'everyone' yields few cases at high cost, and B says screen high-risk adults 'instead of everyone'. C and D are absurd, so common sense answers it without Wilson and Jungner.",
+          "suggestion": "Use plausible cost-saving changes, e.g. 'Screen all adults every 3 years instead of yearly' / 'Screen all adults with a cheaper, much less accurate test' / 'Screen all adults and drop the confirmatory diagnosis' / 'Screen adults in high-risk groups'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 overstates a recall-level choice.",
+          "suggestion": "Level 2, unless the distractors are strengthened."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0197",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A and C both repeat the colleague's error in other words (a positive result shows disease), so both fall at once. D is the only option that brings in a different measure.",
+          "suggestion": "Offer distinct answers, e.g. 'It is 68%, the specificity' / 'It is 4%, the false negative rate' / 'It is 96%, the sensitivity' / 'It cannot be found without the prevalence, to give the predictive value'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Neither the explanation nor the why lines say that the positive predictive value depends on prevalence, which is why the chance cannot be read from sensitivity and specificity alone.",
+          "suggestion": "Add: 'PPV depends on prevalence as well as sensitivity and specificity, so this patient's probability cannot be worked out from the box.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The condition and test are never named, and the dry mouth, hypertension and BP play no part.",
+          "suggestion": "Name the condition and trim the box."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0195",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only small, short test. A and B are not testing approaches at all (permanent adoption, targets set afterwards), and D is obviously large, so the item needs no knowledge of PDSA.",
+          "suggestion": "Use near misses, e.g. 'Two providers for 6 months, then review' / 'All 12 operatories for 1 week, then review' / 'Two providers for 1 week, then set the goal from the results' / 'Set a goal, have two providers try it for 1 week, then review'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0211",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'80% plan coinsurance' clashes with the ADA wording in FIN-10, where coinsurance is the patient's share.",
+          "suggestion": "'Plan pays 80% after the deductible'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0209",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The chief complaint 'My new state plan covers my kids, right?' is attributed to a 10-year-old patient, who has no kids. It is a parent's question with no 'Parent:' label.",
+          "suggestion": "Parent: \"Does our new state plan cover her teeth?\""
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Two newly erupted permanent first molars' is clinically wrong at age 10; first molars erupt at about age 6.",
+          "suggestion": "'Two unsealed, sound permanent first molars with deep grooves', or make the patient 6."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks what the state 'must provide'. A ('Optional') contradicts that, B and C are limited by 'only', and D ('Required dental services') just echoes the question.",
+          "suggestion": "State the content and keep options parallel, e.g. 'Full EPSDT dental benefits' / 'Preventive and emergency care, with fillings optional' / 'Preventive, restorative and emergency care, or a benchmark plan' / 'Whatever the state gives adults in Medicaid'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "B's 'as in Medicaid only' is garbled.",
+          "suggestion": "'Full EPSDT benefits, as in Medicaid'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks what the state 'must provide' and D begins 'Required dental services', while A ('Optional ... no federal minimum') contradicts 'must'. D also names no services, so it teaches nothing.",
+          "suggestion": "Make all four name services, e.g. D 'Preventive, restorative and emergency care, directly or by a benchmark plan', with equally specific wrong options; remove 'Required'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint is the parent speaking but is not labeled.",
+          "suggestion": "Prefix 'Parent:'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0204",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A loose tooth with furcation involvement and two deep sextants calls for a comprehensive exam on clinical grounds alone, and C and D are implausible as next steps. The IHS threshold is barely tested.",
+          "suggestion": "Use real competing steps, e.g. 'Comprehensive exam of the lower right sextant only' / 'Scaling and root planing of the two code 3 sextants' / 'Prophylaxis and rescreening in 1 year' / 'Full-mouth comprehensive periodontal exam'. Consider a neutral chief complaint."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The item mixes PSR with IHS CPI rules. The 'fewer than two teeth = X' rule in C's why line and the memory cue comes from the cited CPI guide; as conventionally taught, ADA/AAP PSR uses X for an edentulous sextant, so a sextant holding only tooth 19 would be scored.",
+          "suggestion": "Frame the item as IHS CPI (drop 'PSR' and describe the asterisk separately), or remove the single-tooth sextant."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0206",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'alongside PHS (2015) and CDC guidance ... legally required' is muddled, since guidance requires nothing.",
+          "suggestion": "'Under current EPA drinking water rules, which action is required?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0203",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem never says what OH-05 measures, so the item turns on memorizing a Healthy People objective number, not on judging whether two figures are comparable.",
+          "suggestion": "Write 'the Healthy People 2030 objective on adults who have lost all their teeth (baseline 9.1%)' and make the flaw to be found the age range."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B and C can be ruled out from the stem: a 75-and-older figure would be higher than the 65-74 rate, not lower, and a mean tooth count would not be a percentage.",
+          "suggestion": "Use flaws that fit the numbers, e.g. 'The objective includes adults from age 45' / 'The objective counts only dentate adults' / 'The objective counts loss of any one tooth' / 'The newer report excludes adults who smoke'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B repeats the stem's band ('not 65-74'), and it is the only option that could make OH-05 lower than the 65-74 rate (75+ only would be higher; a root decay measure or a mean count does not fit a tooth loss percentage). It can be reasoned out without knowing OH-05.",
+          "suggestion": "Delete 'not 65-74' and use distractors that would also lower the figure, e.g. 'OH-05 tracks adults aged 20 to 64', 'OH-05 excludes current smokers', 'OH-05 counts only adults with a recent dental visit'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation does not mention that the two figures also come from different survey years.",
+          "suggestion": "Add one sentence."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0208",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A ('Cochrane tracks only adults') and C ('zero benefit') contradict the stem, which reports smaller effects in primary teeth. B is also the only hedged, even-handed option beside 'only', 'proved', 'zero' and 'refute'. It can be answered without knowing either source.",
+          "suggestion": "Use measured near misses, e.g. 'The newer review replaces CDC's estimate, so benefit is now unproven' / 'They rest on different evidence; fluoride toothpaste may narrow the gain' / 'CDC's figure is stronger because it comes from randomized trials' / 'They agree, since low certainty means the effect is the same size'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "B, C and D make absolute claims ('only ... only', 'proved ... zero benefit', 'refute'), while A alone is hedged ('may narrow') and repeats the stem's 'smaller post-1975 effects'. The key is obvious without knowing either source.",
+          "suggestion": "Use four measured interpretations, e.g. 'The 25% figure should be dropped as outdated', 'The reviews differ mainly because one studied adults', 'Low certainty means the benefit is likely absent', 'They rest on different evidence, and the added benefit may now be smaller'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0207",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The 2011-2014 sealant figures are presented to lawmakers although CDC's 2024 report has newer survey data. The stem does name the source and years.",
+          "suggestion": "Make clear the question is about what the 2016 report says, not today's prevalence."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'...fits that report EXCEPT one. Which is the EXCEPTION?' repeats itself, and the key turns on a minor statistic (20% vs 50%) from a 2016 report.",
+          "suggestion": "'All of the following fit that report EXCEPT:'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0210",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The quoted regulation text shows only the population/5,000 formula; the /4,000 shortage formula rests on the record's summary claim.",
+          "suggestion": "Add the Part I.D high-need formula quote to ACD-2."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The quoted shortage formula shows only the 5,000 divisor; the 4,000 form used by the key appears only in the record's claim.",
+          "suggestion": "Add the appendix B quote for high-need areas."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Only 14%' tells the student poverty is not the trigger.",
+          "suggestion": "Delete 'Only'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0205",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

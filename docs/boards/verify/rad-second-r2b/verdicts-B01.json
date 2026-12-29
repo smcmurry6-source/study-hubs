@@ -1,0 +1,133 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The two-culture scenario bears only on A, so it is decoration for a question about the linear model.",
+    "suggestion": "Drop the cultures and ask which statement is NOT part of the linear model or radiation biology."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The three true options are hedged ('tend to', 'draws on', 'may') and B alone states a threshold flatly.",
+    "suggestion": "Match the hedging across options."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option that assesses before ordering or deferring, and the stem asks what to do 'first'.",
+    "suggestion": "Make one distractor another assessment step, such as 'Repeat probing before looking at any image'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The box says 'Interdental attachment measurements are available' and D is the only option that says 'interdental' or 'attachment', so it can be matched without knowing the staging rule.",
+    "suggestion": "Change the box line to 'Full-mouth periodontal charting is available' and word D as 'Greatest clinical attachment loss between adjacent teeth'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'AAP staging system' should name the 2017 AAP/EFP classification.",
+    "suggestion": "'Under the 2017 AAP/EFP classification'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The first sentence about the historical 2012 guide plays no part in the question and may mislead students into thinking the guide is being tested.",
+    "suggestion": "Delete the first sentence."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "B (high-level disinfectant) and C (liquid chemical sterilant) name the same kind of instrument-processing agent, so both are discarded together and the item becomes A against D.",
+    "suggestion": "Replace C with a distinct surface choice, such as '70% isopropyl alcohol without an EPA hospital disinfectant registration'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Neither the box nor an earlier stem says a panoramic radiograph was taken, and cited record RXI-4 refers to 'this image'; if a picture was meant to show, it is not referenced.",
+    "suggestion": "Add 'Panoramic radiograph: broad dark band across the maxillary root tips' to the box, or attach the image reference."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem never mentions the panoramic image or the dark band, and the box does not either, so the question of adequacy depends on remembering the previous item.",
+    "suggestion": "Stem: 'A dark band on her panoramic image crosses the upper incisor apices, and a recent periapical image of these teeth is on file. Which plan ...?'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C is the only option that reviews existing images before acting; A (judging apices from crowns), B and D are easy to reject.",
+    "suggestion": "Offer other review-first or justified-exposure choices, such as 'Order limited CBCT after reviewing the panoramic view alone'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "With two horizontal angulations in the stem, only D is a localization method: A is an exposure technique and B and C are not named methods.",
+    "suggestion": "Keep the stem and ask for the interpretation, for example 'The extra tooth shifts in the same direction as the tube; where does it lie?' with palatal, labial, at the same depth, and cannot be determined from horizontal shift."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The stem names the ADA's 2024 safety recommendations, but none of the cited records gives that year.",
+    "suggestion": "Cite the 2024 ADA radiation safety recommendations in the record or drop the year."
+   }
+  ]
+ }
+]

@@ -1,0 +1,120 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The patient box is decorative: the stem is answered from masticator space anatomy alone; no finding in the box is needed.",
+    "suggestion": "Acceptable, or tie the stem to the CT finding (for example, which muscle within the fluid-filled space is not wrapped by either fascial leaf)."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A muscle does not itself 'contribute to' a fascial boundary; the intent is which muscle is not covered by either leaf of the split fascia.",
+    "suggestion": "Reword to 'is NOT covered by either leaf of its investing fascia'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B (recapture that limits opening silently), C and D are fairly easy to dismiss; A is the only option that tracks the change over time.",
+    "suggestion": "Consider a disc adherence (anchored disc) or muscle-guarding option as a harder distractor, worded so the 2-year clicking history still excludes it."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The item is standalone recall and uses nothing from the shared patient box.",
+    "suggestion": "Link the stem to the patient (for example, position sense from her clenching jaw-closing muscles) or move it out of the case set."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C names a 'numb chin' neuropathy although the pain is in the cheek and upper lip and sensation is intact, so it is rejected from its title alone; B is also weak.",
+    "suggestion": "Replace C with a closer midface mimic, such as trigeminal neuralgia secondary to a demyelinating plaque or persistent idiopathic facial pain."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B and D are clearly false and C describes the first molar although the stem asks about tooth 32, so A is easy to pick.",
+    "suggestion": "Make C or D about the third molar region, for example the nerve lying deep to an intact lingual cortex well below the crest."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D (C-shaped fused root) does not answer where an additional orifice lies when CBCT already shows separate roots, so it is weak.",
+    "suggestion": "Replace D with 'Distobuccal to the primary distal canal orifice'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line and explanation include the lateral nasal prominence in lip fusion; the classic unilateral cleft lip defect is maxillary with medial nasal prominence, and maxillary with lateral nasal failure is usually taught as an oblique facial cleft.",
+    "suggestion": "Drop '(and lateral)' from the explanation and why D."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the only option that begins with 'Normal' and describes physiology; A, C and D are all disease or developmental failure. With the stem stating tooth 19 is intact, a student can pick B without knowing anything about root closure or pulp nerve maturation.",
+    "suggestion": "Drop 'Normal' and give at least one other benign-sounding distractor, for example 'Open apex before root completion, with reparative dentin insulating mature A-delta fibers' or 'Completed root formation with physiologic apical resorption and age-related loss of A-delta fibers'."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A (no stellate reticulum preventing dentin and innervation) is implausible on its face.",
+    "suggestion": "Replace with a plausible developmental alternative."
+   }
+  ]
+ }
+]

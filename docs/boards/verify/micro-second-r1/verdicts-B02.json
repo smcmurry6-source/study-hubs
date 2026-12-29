@@ -1,0 +1,133 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The box says the filaments have cross-walls, which removes A and B. The options also converge: 'septate mycelium' and 'budding yeast' are the repeated halves, and only D combines them. The one real decision left is C against D.",
+        "suggestion": "Ask only for the tissue form, 'Which form is expected in his lung tissue?', with 'Budding yeast' (key), 'Septate hyphae', 'Pseudohyphae' and 'Spherules filled with endospores'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chipped tooth has no link to the question, and a patient record holding an 'environmental isolate' is contrived. Level 3 is high for recall.",
+        "suggestion": "Drop the box or tie it to the past lung infection, and tag level 2."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation calls C 'the main distractor' although C is the key of this NOT question.",
+        "suggestion": "Say 'C is easy to confuse with the others because both reactions cause local tissue inflammation'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'C5b recruiting C6 through C9 can seem unfamiliar' reads as filler.",
+        "suggestion": "Delete that sentence."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The quoted HBV risks apply to a susceptible (unvaccinated, nonimmune) person. The stem gives a dental hygienist with no vaccination or anti-HBs status. Most dental personnel are immune, so their real risk is near zero, and the item can teach that a vaccinated hygienist faces 1% to 6% hepatitis risk.",
+        "suggestion": "Write 'a dental hygienist who has never been vaccinated against hepatitis B', and add to the explanation that vaccination with a documented response protects against this risk."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Which intact class' is awkward, the placenta question is unrelated to this patient, and the explanation's 'making IgM the main distractor despite its normal level' is unclear. Level 3 is high for two recall facts.",
+        "suggestion": "Write 'and which antibody class, normal in her, crosses the placenta?', simplify the last sentence of the explanation and tag level 2."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "'Integrated dsDNA' appears in three options and 'complementary ssDNA' in two; only D joins the repeated halves. A ('integrated ssRNA' into host DNA) is also absurd. Option matching points to D.",
+        "suggestion": "Balance the options two by two: 'ssDNA; dsDNA' (key), 'ssDNA; ssRNA', 'dsRNA; dsDNA' and 'dsRNA; ssRNA'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem asks two questions at once and is long for what it tests.",
+        "suggestion": "Optionally shorten the staining description to 'organism 1 is gram-positive; organism 2 stains pink'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The biopsy finding omits the pattern. IgG with complement along the basement membrane can also be granular immune-complex deposition (the lupus band, type III), so C is defensible. The deciding word is 'linear', and the method (direct immunofluorescence) is not named.",
+        "suggestion": "Write 'Direct immunofluorescence: smooth linear IgG and C3 along the basement membrane', and in why line C contrast this with granular deposits."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A's 'fixed matrix targets' maps directly onto 'bound along the basement membrane'.",
+        "suggestion": "Write A as 'Type II involving antibody against a tissue antigen'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "HDV RNA can replicate inside a cell without HBV; HBV is needed for the envelope that lets it spread. Experimental work (2019) also showed that other viral envelopes, including HCV's, can package HDV, so 'HCV cannot fulfill that helper requirement' is stated more absolutely than it should be.",
+        "suggestion": "In the explanation write 'In patients, HDV depends on HBV surface antigen to form new infectious particles; HCV is not a recognized helper'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Circular negative-sense ssRNA' is the only genome offered twice, which points to B or C.",
+        "suggestion": "Use two genomes, each in two options."
+      }
+    ]
+  }
+]

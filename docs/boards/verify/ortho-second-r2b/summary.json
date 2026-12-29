@@ -1,0 +1,419 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "ortho",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-ortho-0151",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says orthodontic records already 'confirm narrow maxilla', while the stem then recommends an orthodontic assessment.",
+          "suggestion": "Say the examination shows a narrow maxilla."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Remove the appliance without retention' is not believable, so D follows from the arithmetic.",
+          "suggestion": "Use 'Regain 2 mm by extracting the primary canine' or 'Reduce the mesial of tooth 19' as a distractor."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The cemented maintainer' was never introduced in the case set, and the source lists several checks without ranking them.",
+          "suggestion": "Open with 'A cemented lingual arch is later placed' and ask which checks the recall should include."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0150",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is a routine exam step set against interventions or a later-stage focus, so it is easy.",
+          "suggestion": "Make one distractor another plausible early assessment, e.g. 'take a lateral cephalogram to assess incisor crowding'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0149",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Lateral incisors and first molars have usually erupted by late mixed dentition, so B can be reached from eruption timing alone.",
+          "suggestion": "Use third molars or mandibular canines versus maxillary canines in the distractors."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0103",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B and C ask the dentist to wait until signs appear that have no bearing on a functional shift and are not believable, leaving essentially A versus D, where D repeats the textbook phrase.",
+          "suggestion": "Use credible plans, e.g. 'Reassure and re-evaluate after the premolars erupt' and 'Selectively grind the primary canines now and defer referral until the permanent dentition'."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The case set jumps to 'several years later' in the previous item (R08) and then returns to the initial visit, which is confusing and suggests nothing was done.",
+          "suggestion": "Place this item before the follow-up item."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Single-fact recall; difficulty 2 is generous.",
+          "suggestion": "Tag difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0164",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only balanced, hedged statement, and D ('usually an unexpected finding') does not even answer what to expect, so A can be chosen without the content.",
+          "suggestion": "Give rivals the same hedged form, e.g. 'It often increases during the mixed dentition, though in some children it lessens'; replace D."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'lessens with time' has no time limit, although lower incisor crowding often increases again in late adolescence.",
+          "suggestion": "Say 'during the mixed dentition'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0175",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0167",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B and D both wait until seven and the night guard is not believable; the broad 'Manage or refer him now' is easy to pick.",
+          "suggestion": "D: 'Refer him now but only for observation until the permanent molars erupt'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0159",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B ('may still be needed') is a safe hedge that is true of any treatment, while A, C and D all make confident forecasts; it can be picked without knowing Class III growth.",
+          "suggestion": "Put a reason in each option and hedge them alike, e.g. 'Surgery is usually avoidable if her upper jaw is protracted before age 10' versus 'Surgery may still be needed because Class III growth often continues late and is hard to predict'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0170",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A colleague cannot 'see' lamina dura removal at a ligament site in a braces case discussion.",
+          "suggestion": "Say the colleague reviews a histologic section showing frontal resorption at one compressed site."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0156",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "With a loop digging into the mucosa, 'adjust or remake' is close to common sense; only B tests whether the space still needs holding.",
+          "suggestion": "C: 'Remove the loop and recement the band alone until tooth 28 erupts'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0169",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The key 'Investigate the position of tooth 11 further' is vague and the only information-gathering option, so it is the obvious safe pick and names no actual next step.",
+          "suggestion": "C: 'Localize tooth 11 with three-dimensional imaging and refer for orthodontic evaluation', with an equally specific distractor such as 'Extract tooth 10'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation omits interceptive extraction of primary canine H, the usual early step for an impacting canine at this age.",
+          "suggestion": "Mention it as what typically follows localization."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0172",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "C, 'Poorly controlled inflammation can contribute to root resorption', reads as plaque-related gum inflammation; orthodontic root resorption is tied to force and susceptibility, so a strong student could call C the exception.",
+          "suggestion": "C: 'Some shortening of the roots is a recognized risk of tooth movement'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "D's 'after a few months of alignment' is muddled.",
+          "suggestion": "D: 'Retainer wear can usually stop a few months after the braces come off'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0160",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A asks about 'braces or bite changes'; a new bite change is a real warning sign worth asking about in jaw pain, which makes A defensible, and why A does not address it.",
+          "suggestion": "A: 'Did you wear braces as a teenager?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0177",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation ends by saying the cone-beam statement is true 'so it is not the exception', which does not help explain the key.",
+          "suggestion": "Replace with why MRI or CBCT would be needed to rule out degeneration."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0176",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The stem says 'AAPD guidance', but all three cited records (TMD-1, TMD-2, TMD-13) come from a general public TMD page, not the AAPD document.",
+          "suggestion": "Ask which statement 'best reflects current evidence', or cite AAPD text that supports the counseling."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "In the two-by-two options, the most cautious pairing is the key.",
+          "suggestion": "Vary a distractor, e.g. 'Her bite is not a proven cause; obtain an MRI to check the disc'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

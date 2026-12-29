@@ -1,0 +1,20 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C and D share the overclaim 'are enough to diagnose', which a test-wise student discards together.",
+    "suggestion": "Reword one, e.g., 'The brief one-sided shocks establish classic trigeminal neuralgia' and 'The temporalis tenderness supports myalgia as the cause'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation does not say that new chin numbness in a 63-year-old is a warning sign that needs prompt medical work-up, including for malignancy, or what 'another pathology' could mean.",
+    "suggestion": "Add one sentence on the numb-chin warning sign and prompt referral."
+   }
+  ]
+ }
+]

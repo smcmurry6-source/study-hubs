@@ -1,0 +1,43 @@
+[
+ {"id":"R01","verdict":"pass","issues":[
+  {"check":"style","severity":"low","detail":"The stem says 'CDC guidance for managing tooth 14', but the guidance is about the patient, not the tooth. The explanation phrase 'As a background consideration' is authoring jargon.","suggestion":"Say 'CDC guidance for treating this latex-allergic patient' and 'CDC also notes'."},
+  {"check":"giveaway","severity":"low","detail":"D is the only option that never mentions latex, which makes it stand out.","suggestion":"D: 'Booking him last in the day, after latex-glove use in the operatory'."},
+  {"check":"tags","severity":"low","detail":"A latex-safety item is tagged like a restorative item (CC30).","suggestion":"Check the content tag and use the infection control or patient safety code."}
+ ]},
+ {"id":"R02","verdict":"fix","issues":[
+  {"check":"ambiguity","severity":"high","detail":"Findings read 'Remaining dentin thickness 0.8 mm with pinpoint vital exposure'. An exposed pulp has no remaining dentin over it, so the box contradicts itself.","suggestion":"Write 'During excavation a pinpoint exposure occurs; bleeding stops with pressure' and drop the thickness value."},
+  {"check":"ambiguity","severity":"medium","detail":"The stem 'Unlike ADA 2023 guidance for deep caries without pulp therapy, which step is preferred' is unintelligible, since 'Unlike' compares nothing.","suggestion":"'The pulp of tooth 30 is exposed during excavation. Which step is most appropriate?'"},
+  {"check":"giveaway","severity":"medium","detail":"B is the only option that caps an exposure with a pulp-capping material. A omits the cap, C ignores the exposure and D is a liner 'alone'.","suggestion":"Use competing actions such as 'Cap with a calcium silicate cement and seal' (key), 'Perform pulpectomy', 'Cap with zinc oxide-eugenol', 'Place a resin adhesive directly on the pulp'."},
+  {"check":"current","severity":"low","detail":"Calcium hydroxide is listed as equal to MTA and Biodentine, while current AAE vital pulp therapy guidance favors calcium silicate cements.","suggestion":"Key a calcium silicate cement and note that calcium hydroxide is the older alternative, with a supporting fact."}
+ ]},
+ {"id":"R03","verdict":"fix","issues":[
+  {"check":"current","severity":"medium","detail":"A and its why line present a 1 to 4 minute APF gel application as the ADA recommendation. As far as I know, the ADA 2013 guideline specifies 4 minutes; the '1 to 4 minutes' quote in NRT-7 describes general practice on the topic page.","suggestion":"A: '1.23% APF gel applied for 4 minutes'; correct the why line and explanation to match."},
+  {"check":"rationale","severity":"medium","detail":"The memory cue 'ages 6+ qualify for varnish, 1.23% APF gel, or 0.5% F' implies varnish needs age 6 or older. Varnish is recommended at all ages and is the only option under 6.","suggestion":"'Prophy paste alone is not prevention. Varnish: any age. APF gel and 5,000 ppm Rx gel: 6 and older.'"},
+  {"check":"giveaway","severity":"low","detail":"D is the only option without a fluoride concentration and is a familiar throwaway.","suggestion":"Name it 'Fluoride-containing prophylaxis paste (1.23% fluoride) at recall' only if a fact supports the figure; otherwise leave it."}
+ ]},
+ {"id":"R04","verdict":"fix","issues":[
+  {"check":"rationale","severity":"medium","detail":"The explanation says root-lesion tactile exam checks 'enamel roughness', and why D speaks of damaging 'weakened enamel and dentin'. An exposed root surface has no enamel.","suggestion":"Use 'surface roughness and softening of cementum or dentin' and 'weakened root surface'."},
+  {"check":"giveaway","severity":"medium","detail":"The stem asks for a tactile approach, yet A skips tactile exam. C and D are both sharp-explorer penetration. That leaves B as the only gentle, blunt option, so common sense answers it.","suggestion":"Make distractors closer, e.g. 'Dragging a sharp explorer firmly across the surface', 'Pressing a ball-ended probe firmly into the surface', 'Checking for explorer catch and tug-back'."}
+ ]},
+ {"id":"R05","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"The word 'expanded' in the stem points to the added class, VI.","suggestion":"'In G.V. Black's classification, which class describes the lesion?'"}
+ ]},
+ {"id":"R06","verdict":"fix","issues":[
+  {"check":"distractor","severity":"medium","detail":"A is garbled ('cutoff rests below 0.05 mL/min'). B gives no verdict on hyposalivation and overlaps D's risk clause, so D can be picked by combining B and D. Only C is a working distractor.","suggestion":"Use four parallel options: 'Normal; both rates exceed cutoffs', 'Normal; stimulated rate exceeds 0.7 mL/min', 'Hyposalivation; stimulated rate is below cutoff', 'Hyposalivation; unstimulated rate meets cutoff' (key)."}
+ ]},
+ {"id":"R07","verdict":"pass","issues":[
+  {"check":"current","severity":"low","detail":"A planned 0.5 mL dose for a 3-year-old is at the top of the ADA range; common unit dosing for primary dentition is 0.25 mL.","suggestion":"Say the child 'swallowed an entire 0.5 mL unit' rather than 'planned dose', or note that primary dentition usually gets 0.25 mL."},
+  {"check":"tags","severity":"low","detail":"One-step arithmetic is rated difficulty 3.","suggestion":"Set difficulty 2."}
+ ]},
+ {"id":"R08","verdict":"fix","issues":[
+  {"check":"distractor","severity":"medium","detail":"A ('Conditional suggestion ahead of APF gel') and D ('Conditional suggestion once frank cavitation develops') never say what is being suggested and read as nonsense. Together with the implausible safety claim in C, B is the only coherent position.","suggestion":"Parallel options: 'Use it in place of fluoride varnish', 'Do not use it if fluoride, sealant or infiltration is accessible' (key), 'Never use it because of safety concerns', 'Use it as first choice, with fluoride only if it fails'."},
+  {"check":"giveaway","severity":"low","detail":"The finding 'Fluoride, sealants, and infiltration all accessible' is there only to match the condition in B.","suggestion":"Remove that finding and keep the condition inside the key."}
+ ]},
+ {"id":"R09","verdict":"pass","issues":[
+  {"check":"distractor","severity":"low","detail":"D (undercut walls) is barely plausible for either preparation.","suggestion":"Replace with 'Wider occlusal isthmus than a Class II box'."}
+ ]},
+ {"id":"R10","verdict":"pass","issues":[
+  {"check":"citation","severity":"low","detail":"The Cochrane figures pool imaging methods, including CBCT, and are not bitewing-specific, although the stem asks about bitewing results.","suggestion":"Ask for 'false-positive imaging results'."},
+  {"check":"style","severity":"low","detail":"The item has no patient box.","suggestion":"Keep as a deliberate standalone or add a short screening context box."}
+ ]}
+]

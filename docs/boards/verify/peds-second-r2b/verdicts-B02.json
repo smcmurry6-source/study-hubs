@@ -1,0 +1,49 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "The item has only three options; the format requires one best answer among four.",
+    "suggestion": "Add 'Class I only; a flush plane reliably becomes Class I' as a fourth option (the common oversimplification)."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Two of the three choices are pairs with Class III, which a flush plane is not linked to, so they are easy to discard.",
+    "suggestion": "Make one distractor a single predicted outcome, e.g. 'Class II should be expected'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A lateral cephalogram is not a believable way to assess one trapped molar.",
+    "suggestion": "Replace with 'No image now; re-examine in 1 year'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'No primary teeth remain' removes both mixed stages and age 11 removes adult, so it is very easy.",
+    "suggestion": "Acceptable as a recall item; tag difficulty 1."
+   }
+  ]
+ }
+]

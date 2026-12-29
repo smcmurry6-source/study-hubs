@@ -1,0 +1,314 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box already describes the tongue erosions as edged by fine white lines, so the diagnosis can be reached without reading the photograph.",
+          "suggestion": "Describe the erosions without the lines in the box, e.g. 'two shallow, tender erosions; see photograph for the cheek'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0110",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's 'He will accept any test ... an oral surgeon practices in the same building' points to the biopsy option, and R09 ('Suppose a biopsy finds...') confirms it for a student who looks ahead.",
+          "suggestion": "Trim the stem sentence to the access facts needed, and lock item order."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (switch to smokeless tobacco) and B are answerable by common sense, so the item is very easy; 'chance of trouble' is vague.",
+          "suggestion": "Ask 'to lower the risk that the patch becomes cancer' and offer a closer choice such as 'Stop all alcohol but keep smoking'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Quitting smoking can be chosen with no knowledge of leukoplakia; A and D are weak.",
+          "suggestion": "Acceptable as a difficulty 1 counseling item."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem ('Suppose a biopsy finds...') confirms that tissue was taken, which supports the key of the earlier next-step item if students can go back.",
+          "suggestion": "Open with 'Suppose tissue from the patch shows no dysplasia or cancer' only if the set locks earlier answers; otherwise leave as is."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the longest option and the only one with a qualifying clause.",
+          "suggestion": "Shorten to 'New speckled red areas within the white patch'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0135",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0136",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0137",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (valacyclovir, an antiviral) is easy to discard once the case is read as a fungal infection, so the item works as a three-way choice.",
+          "suggestion": "Use clotrimazole troches, another azole that is often thought of as purely topical."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0138",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The last sentence of the explanation ('any plaque that stayed would have needed its diagnosis settled again') is convoluted, and nothing says this former heavy smoker still needs follow-up.",
+          "suggestion": "Write: 'Had any plaque remained, it would need rebiopsy; he should still be kept under review.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Complete clearing after antifungal treatment makes C follow almost directly; difficulty 3 is generous.",
+          "suggestion": "Tag difficulty 2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0205",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem cites 'a 2016 report (Medicine 2016)', which means nothing to a candidate and reads as redundant.",
+          "suggestion": "Ask 'About what percentage of patients with Sjogren disease develop B-cell non-Hodgkin lymphoma?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why lines for A, C and D say 'the risk' is ten or four times different when they mean the percentage, which muddles it with the 7- to 19-fold relative risk.",
+          "suggestion": "Say 'the share of patients' instead of 'the risk'."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The stem cites 'a 2016 report (Medicine 2016)'. Students cannot know what one journal article reported, board items do not cite sources in stems, and 'Medicine 2016' reads oddly.",
+          "suggestion": "Ask 'About what percentage of patients with Sjogren disease develop B-cell non-Hodgkin lymphoma?' and keep the source in the cited facts."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0232",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0209",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0200",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Follow-up can stop after 2 clear years' in A and B is implausible for any tumor known to recur, and D is the natural cautious guess.",
+          "suggestion": "Vary the second clause with a more believable alternative, such as 'follow-up can stop after 5 clear years'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'He asks how ... compare with resection in a meta-analysis' is not something a patient asks, and 'It recurs' has no clear referent.",
+          "suggestion": "'How does recurrence after enucleation and curettage compare with resection?' with options starting 'Recurrence is...'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

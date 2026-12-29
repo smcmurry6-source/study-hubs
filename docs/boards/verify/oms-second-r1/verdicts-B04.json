@@ -1,0 +1,19 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "Against the colleague's 2 mm plan, A is the only option that increases the margin (B cuts it, C keeps it, D removes it). 'Panoramic views are unreliable' also reads as the sensible reason. It can be answered without knowing the 4 mm figure or anything about the anterior loop.", "suggestion": "Offer at least two more cautious alternatives and strip the reasons from all options, for example 'Obtain CBCT to trace the anterior loop before final positioning' (key) against fixed-margin choices."},
+      {"check": "current", "severity": "medium", "detail": "Current practice is to map the anterior loop with CBCT and set the margin from it. The keyed blanket 4 mm from a 2010 review on panoramic-based planning is not the best step today, and neither the options nor the explanation mentions CBCT.", "suggestion": "Key CBCT, or state in the stem that CBCT is unavailable and mention CBCT in the explanation."},
+      {"check": "style", "severity": "medium", "detail": "'Per the Juodzbalys 2010 review' is not exam style. Options carry their own justifications and study statistics ('1–2 mm from canal had 0% injury').", "suggestion": "Remove the author from the stem and make the options short and parallel."},
+      {"check": "rationale", "severity": "low", "detail": "The explanation and the why line for B carry fact-record language ('across few pooled studies', 'one other source cited') and citation name-dropping that confuses students.", "suggestion": "Shorten to the horizontal margin in front of the foramen versus the vertical margin above the canal."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {"check": "rationale", "severity": "low", "detail": "The explanation does not say that a white-eyed trapdoor fracture needs urgent referral for repair, the most important point for a dentist and one the cited fact supports.", "suggestion": "Add one sentence on emergency referral."}
+    ]
+  }
+]

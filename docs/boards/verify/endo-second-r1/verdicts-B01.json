@@ -1,0 +1,113 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "key",
+        "severity": "high",
+        "detail": "With dyspnea, dysphagia and 16 mm opening, the immediate priorities are emergency transfer, airway assessment and surgical drainage with removal of the source. The keyed option, explanation and memory cue offer only admission for IV antibiotics with cultures, which teaches an incomplete and potentially unsafe plan for a threatened airway. A general dentist also does not admit the patient.",
+        "suggestion": "Key 'Emergency hospital transfer for airway assessment, IV antibiotics, and surgical drainage', and say in the explanation and memory cue that the airway comes first. Add a source for airway and drainage (AB-4 already says airway risk goes to the ED; ODI-3 covers prompt incision and drainage)."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the only hospital option; the other three are oral outpatient regimens.",
+        "suggestion": "Make one distractor hospital-related but wrong, for example 'Routine oral surgery referral within 48 hours with oral antibiotics'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B (laser Doppler flowmetry checks C-fiber conduction) does not explain the pain and no such test is in the case; C and D are mirror images.",
+        "suggestion": "Replace B with 'Periodontal ligament fibers respond to cold only after the pulp dies' or another real attempt at an explanation."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The only quote under EN-86 (marked partial) is 'missed canals', which is not one of the options; no quote shows poor obturation, coronal leakage or incomplete treatment.",
+        "suggestion": "Add the full AAE summary sentence that names all four causes."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A ('Drainage works only to speed absorption of oral penicillins') is implausible and carries an absolute.",
+        "suggestion": "Replace with 'Antibiotics are inactivated by the acidic pus before they can be absorbed' or 'Drainage is needed only to obtain a culture first'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The key is called a 'regimen' but gives no dosing interval or daily maximum for acetaminophen.",
+        "suggestion": "Write 'Acetaminophen 1,000 mg every 8 hours, not over 3,000 mg a day', or ask for the 'analgesic choice' and put the daily limit in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The box states 'crown never placed' and 'fractured temporary with open marginal gaps', and the distractors (no metal post, normal remodeling, patient age) are all weak, so B is picked without endodontic reasoning.",
+        "suggestion": "Use real causes that the box rules out or makes less likely, for example 'Vertical root fracture', 'Persistent true radicular cyst', 'Overextended filling material causing a foreign body reaction'. Avoid 'missed canal', which would compete in a maxillary first molar."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "Tooth 31 is the mandibular RIGHT second molar, but the findings report tender LEFT submandibular nodes. The sides contradict each other.",
+        "suggestion": "Change to 'Tender right submandibular nodes', or change the tooth to 18."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says azithromycin and clindamycin are kept for severe reaction histories 'due to higher resistance and C. difficile risk'. Those drawbacks are why they are not preferred; they are used after severe reactions because cephalexin is avoided then.",
+        "suggestion": "Say 'They replace cephalexin only after those severe reactions, and they carry drawbacks: resistance with azithromycin and C. difficile risk with clindamycin.'"
+      }
+    ]
+  }
+]

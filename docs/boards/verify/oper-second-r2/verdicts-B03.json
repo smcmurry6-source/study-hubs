@@ -1,0 +1,119 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "A, B and D (scrub adhesive into cement, etch through it, silanate it) are not credible; any student knows to clean off temporary cement, so the teaching point (even eugenol-free residue lowers the bond) is never tested.",
+    "suggestion": "Make the competitor real: 'Leave it, since eugenol-free cement does not affect resin bonding', 'Remove it with the phosphoric acid etch alone', against 'Clean it off mechanically before bonding'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Cognitive level 3 overstates a single recall step.",
+    "suggestion": "Tag level 1 or 2 unless the options are strengthened."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The stem says 'the ADA figure for a probably toxic dose', but no cited ADA record gives one; the 5 mg/kg comes from a 2017 review (NRT-15), and that record notes 'probably toxic dose' is Whitford's term. The attribution is unsupported.",
+    "suggestion": "Drop 'ADA': 'Using the usual probably toxic dose of fluoride, ...', or cite an ADA page that states 5 mg/kg."
+   },
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "0.5 mL is the upper end of the ADA range and twice the usual unit dose for a primary dentition (0.25 mL), so it models a large dose for a 3-year-old.",
+    "suggestion": "Use 0.25 mL (about 5.7 mg, about 8% of 70 mg) and rebuild the options, or say in the rationale that 0.25 mL is usual."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 3 is too high for direct recall of 'reparative dentin'; the clinical box is not needed.",
+    "suggestion": "Tag difficulty 1 or 2."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "B and C differ only in GRADE strength ('conditional' vs 'strong'), so a student who knows the paste should not replace fluoride can still miss it; recalling recommendation strength is trivia, not a clinical decision.",
+    "suggestion": "Ask what to do: 'Which reply is best?' with apply 5% NaF varnish or APF gel (key), CPP-ACP instead of fluoride, CPP-ACP alone at home, watch without treatment."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The stem credits 'ADA selective caries removal principles' with the rule that margins go to hard dentin while the pulpal wall stays firm. The cited ADA record (RST-2) only defines selective removal as to soft or firm dentin; the two-wall endpoint comes from a 2023 BDJ guide (RST-7, marked partial).",
+    "suggestion": "Delete 'ADA': 'Following current selective caries removal principles ...'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "'While avoiding tooth damage' states the deciding criterion; a blunt tip dragged, not pushed, is then obvious without any dental knowledge.",
+    "suggestion": "Ask 'Which tactile technique is recommended for judging the activity of the root surface on tooth 28?' and leave damage to the rationale."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "'Given a manufacturer's reduction guidance' refers to guidance the student is never given, and it is not said whether 0.8 mm is the clearance after preparation or can still be increased (the patient is only asking for a crown).",
+    "suggestion": "Write: 'After preparation, tooth 31 has 0.8 mm of occlusal clearance and no more can be gained. Which ceramic crown is most appropriate?'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The explanation cites 'a 2021 Dent J paper', which means nothing to a student.",
+    "suggestion": "Give the figure without naming the paper."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

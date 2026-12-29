@@ -5,6 +5,10 @@
 // traces to the fact ids in `refs`. All 72 drafted items passed (none dropped): 65 in stage 4, six more after one fix
 // round and four after a second (docs/boards/verify/pubh-r2, pubh-r3).
 const ADDED = '2026-12-11';
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/pubh-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pubh-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pubh-second-r3)', round: 3 };
 const CHECKED_ON = '2026-12-12';
 const R1x1 = { on: CHECKED_ON, by: 'claude checker x1, stage 4 (verify/pubh-r1; not high-risk)', round: 1 };
 const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/pubh-r1)', round: 1 };
@@ -23,7 +27,7 @@ const items = [
     phase: "prev",
     checked: R3,
     stem: "His mother asks whether fluoride helps only if he swallows it while his teeth are still forming. Which statement best describes how fluoride mainly prevents caries?",
-    choices: ["Mainly before eruption, by being built into the enamel as it forms","Mainly by raising salivary flow, so that plaque acids clear faster","Mainly after eruption, by curbing mineral loss at the enamel surface","Mainly by killing plaque bacteria outright, so plaque cannot build up"],
+    choices: ["Mainly before eruption, by being built into the enamel as it forms","Mainly by raising salivary flow, so that plaque acids clear faster","Mainly after eruption, by curbing mineral loss at the surface of the enamel","Mainly by killing plaque bacteria outright, so plaque cannot build up"],
     answer: 2,
     ex: "Fluoride's caries benefit comes mainly after the teeth erupt, and it acts mainly topically, in adults as much as in children: at the enamel surface it slows acid dissolution of mineral, helps lost mineral return as acid-resistant fluorapatite, and dampens the activity of plaque bacteria. Fluoridated water works the same way, bathing erupted teeth with low-level fluoride through the day, so swallowing it while the teeth form is not what matters most. The tempting wrong answer is built-in enamel fluoride before eruption, the older systemic explanation the evidence replaced.",
     why: ["Incorporation into forming enamel is the older systemic explanation; fluoride prevents caries mainly after eruption, acting topically.","Fluoride's recognized actions are less demineralization, more remineralization and less bacterial activity in plaque; raising salivary flow is not one of them.","Correct. Fluoride works mainly after eruption and topically, slowing mineral loss, aiding remineralization as fluorapatite and dampening plaque bacteria.","Fluoride dampens the activity of plaque bacteria rather than wiping them out, and its main benefit is on demineralization and remineralization of enamel."],
@@ -100,7 +104,7 @@ const items = [
     phase: "prev",
     checked: R1x2,
     stem: "Which statement describes whether Original Medicare (Parts A and B) will pay to restore the root caries on teeth 22, 27 and 28?",
-    choices: ["Part B pays for them as outpatient care after the deductible","They fall under Medicare's statutory dental exclusion","Part A pays the dentist's fee if she has them done in a hospital","They become covered once she has been enrolled for a full year"],
+    choices: ["Part B pays for them as outpatient care after the deductible","They fall under Medicare's statutory dental exclusion","Part A pays the dentist's fee if she has them done in a hospital","Neither part pays until she has been enrolled for a full year"],
     answer: 1,
     ex: "Restoring root caries is a routine filling, and the Social Security Act bars Parts A and B from paying for the filling, removal or replacement of teeth, so in most cases fillings, cleanings, extractions and dentures go unpaid. The tempting wrong answer is the hospital route: Part A's inpatient exception pays for the hospital stay when her medical condition or the procedure's severity requires admission, never the dentist's fee for the fillings.",
     why: ["Treating fillings as ordinary outpatient medical care misses the statute: routine fillings are excluded from Parts A and B alike.","Correct. By statute Parts A and B do not pay for filling, removing or replacing teeth, so routine restorations are not covered.","The inpatient exception lets Part A pay the hospital for the stay when admission is medically required; it does not pay the dentist for the routine procedure.","The exclusion is written into the statute and has no waiting period that lifts it; time enrolled does not change what Parts A and B pay for."],
@@ -119,10 +123,10 @@ const items = [
     phase: "prev",
     checked: R2,
     stem: "Two weeks later, her cardiologist schedules an aortic valve replacement and asks that the infection in tooth 30 be eliminated first. What may Original Medicare cover?",
-    choices: ["Only the hospital stay, if she must be admitted to have tooth 30 treated","Her full dental treatment plan, including a new lower partial denture","Tooth 30's infection treatment, with no records shared by her providers","The exam and treatment to clear tooth 30's infection before surgery"],
+    choices: ["Only the hospital stay, if she must be admitted to have tooth 30 treated","Her full dental treatment plan, including a new lower partial denture","Nothing, because the statutory exclusion covers any treatment of teeth","The oral exam and treatment needed to clear tooth 30's infection before surgery"],
     answer: 3,
     ex: "CMS lets Parts A and B pay for dental care that the success of a covered medical service depends on, and its examples include the exam and treatment that clear an oral infection before cardiac valve replacement. Payment needs documented exchange of information between her cardiologist and dentist, and these are Part B-covered dental services, which carry Part B's 20% coinsurance after the deductible. The tempting wrong answer is the hospital stay alone: that inpatient exception pays the hospital, but CMS's valve-replacement example covers the dental exam and treatment themselves.",
-    why: ["The inpatient exception pays the hospital for an admission; CMS's valve-replacement example goes further and covers the dental exam and treatment that clear the infection.","Only the care that clears the infection is tied to the valve surgery; dentures and preparing the mouth for them stay outside Medicare's dental coverage.","Coordination is a condition of payment: without documented exchange of information between her medical and dental providers, Medicare will not pay for the linked dental services.","Correct. CMS lists the exam and treatment to eliminate an oral infection before cardiac valve replacement as dental services Parts A and B can cover, provided her providers document their coordination."],
+    why: ["The inpatient exception pays the hospital for an admission; CMS's valve-replacement example goes further and covers the dental exam and treatment that clear the infection.","Only the care that clears the infection is tied to the valve surgery; dentures and preparing the mouth for them stay outside Medicare's dental coverage.","The exclusion has an exception for dental services that the success of covered medical care depends on, such as this one before valve replacement.","Correct. CMS lists the exam and treatment to eliminate an oral infection before cardiac valve replacement as dental services Parts A and B can cover, provided her providers document their coordination."],
     cue: "Valve replacement, transplant, chemo, dialysis: the exam and treatment that clear the mouth's infection are covered if the medical and dental teams document coordination; Part B's 20% coinsurance applies.",
     refs: ["FIN-6","FIN-5"],
     cc: "CC40",
@@ -138,7 +142,7 @@ const items = [
     phase: "prev",
     checked: R3,
     stem: "She asks whether a Medicare Advantage (Part C) plan could pay for routine dental care such as fillings. Under CMS policy, how would that coverage arise?",
-    choices: ["Through a dental package that CMS requires each plan to include","Through an added benefit whose dental coverage each plan sets","Through the Part A exception for a dental hospital stay","Through a preventive benefit CMS caps at cleanings and exams"],
+    choices: ["Through a dental package that CMS requires each plan to include","Through an added benefit whose dental coverage each plan chooses to set","Through the Part A exception for a dental hospital stay","Through a preventive benefit CMS caps at cleanings and exams"],
     answer: 1,
     ex: "CMS says that under Part C some Medicare Advantage plans may cover routine and other dental care as an extra benefit, so whether she gets fillings covered, and how much, depends on the plan she picks. The tempting wrong answer is a CMS-required dental package: there is no federal package, and a plan may add no dental benefit at all. Part A's dental exception pays for a needed hospital stay, not for the dental work itself.",
     why: ["CMS describes dental coverage in Medicare Advantage as something some plans may add, varying by plan, not a package every plan must carry.","Correct. Under Part C, some Medicare Advantage plans add routine and other dental services as an extra benefit, and what is covered differs by plan.","Part A's exception pays the inpatient hospital services when a patient's condition or the procedure requires admission, not routine dental work such as fillings.","CMS sets no such cap: the plans that add dental benefits may cover routine and other dental services, fillings included."],
@@ -157,7 +161,7 @@ const items = [
     phase: "prev",
     checked: R1x2,
     stem: "She also asks what dental care her state Medicaid enrollment will provide. Which answer is accurate?",
-    choices: ["A federal minimum of exams, cleanings and fillings in every state","Emergency extractions, the federal floor for adult enrollees","Whatever adult benefits her state chooses, with no federal minimum","Adult dental benefits set by Medicare, since she is in both programs"],
+    choices: ["A federal minimum of exams, cleanings and fillings in every state","Emergency extractions, the federal floor for adult enrollees","Whatever adult dental benefits her state chooses, with no federal minimum","Adult dental benefits set by Medicare, since she is in both programs"],
     answer: 2,
     ex: "Medicaid dental coverage for adults is optional: each state decides what, if any, dental benefits its adult enrollees get, and federal law sets no minimum. So the answer depends on her state. The tempting wrong answer is an emergency-only floor, which some states may offer but which no federal rule requires.",
     why: ["Federal law sets no minimum adult dental benefit, so exams, cleanings and fillings are covered only where a state chooses to cover them.","Emergency-only care is one level a state might pick, but it is not a federal floor: there are no minimum requirements for adults.","Correct. States have flexibility over adult Medicaid dental benefits and federal law sets no minimum, so her coverage depends on her state.","Medicare does not set Medicaid's dental benefit; for someone in both programs, routine dental coverage through Medicaid is the state's decision."],
@@ -216,10 +220,10 @@ const items = [
     phase: "plan",
     checked: R1x1,
     stem: "What does the trial's reported 95% confidence interval for the risk ratio show?",
-    choices: ["It lies entirely above 0, so the reduction is statistically significant at the 0.05 level","It includes 1, so the reduction is not statistically significant at the 0.05 level","Its point estimate of 0.75 makes the reduction statistically significant at the 0.05 level","Its upper limit above 1 shows that the rinse significantly raises the risk of new lesions"],
+    choices: ["It lies entirely above 0, so the reduction is statistically significant at the 0.05 level","It includes 1, so the reduction is not statistically significant at the 0.05 level","Its point estimate of 0.75 makes the reduction statistically significant at the 0.05 level","It is wider than 0.5, so the reduction is not statistically significant at the 0.05 level"],
     answer: 1,
     ex: "For a ratio such as a risk ratio, the no-effect value is 1, and the interval of 0.49 to 1.15 contains it, so the result is not statistically significant at alpha 0.05. The most tempting wrong answer reads the interval against 0, which is the no-effect value only for a difference, not for a ratio.",
-    why: ["Zero is the no-effect value for a difference; for a ratio it is 1, and this interval (0.49 to 1.15) contains 1.","Correct. The no-effect value for a risk ratio is 1; an interval from 0.49 to 1.15 includes it, so the reduction is not statistically significant at the 0.05 level.","A point estimate below 1 suggests a lower risk, but significance depends on whether the interval contains 1, and this one does.","The interval runs from 0.49 to 1.15 and contains 1, so it shows neither a significant increase nor a significant decrease in risk."],
+    why: ["Zero is the no-effect value for a difference; for a ratio it is 1, and this interval (0.49 to 1.15) contains 1.","Correct. The no-effect value for a risk ratio is 1; an interval from 0.49 to 1.15 includes it, so the reduction is not statistically significant at the 0.05 level.","A point estimate below 1 suggests a lower risk, but significance depends on whether the interval contains 1, and this one does.","Width reflects how precise the estimate is; significance depends on whether the interval contains the no-effect value of 1."],
     cue: "No-effect value: 1 for a ratio, 0 for a difference. Interval contains it = not significant at 0.05.",
     refs: ["STA-8","STA-7","MEA-10"],
     cc: "CC41",
@@ -273,10 +277,10 @@ const items = [
     phase: "plan",
     checked: R1x1,
     stem: "Which approach to her decision best fits the ADA's definition of evidence-based dentistry?",
-    choices: ["Weigh the trial's result, her needs and wishes and her insurance coverage","Weigh the dentist's expertise, her needs and wishes and peers' advice","Weigh the trial, the dentist's expertise and her needs and wishes","Weigh the trial's result, the dentist's expertise and office routine"],
+    choices: ["Appraise the trial and combine it with her wishes and her insurance coverage","Appraise the trial and combine it with expertise, then apply it as written","Appraise the trial and combine it with expertise and her needs and wishes","Start from the trial, using expertise and her wishes only to fill gaps"],
     answer: 2,
-    ex: "The ADA defines evidence-based dentistry as integrating systematic assessments of clinically relevant evidence with the dentist's clinical expertise and with the patient's own needs and preferences. Each wrong option swaps one of the three for something that is not part of the definition. The most tempting wrong answer keeps the trial and the dentist's expertise but never asks what this patient needs or prefers.",
-    why: ["This leaves out the dentist's clinical expertise; insurance coverage is not one of the three parts of the definition.","This leaves out the best available evidence; a colleague's advice is not a systematic assessment of it.","Correct. The ADA definition integrates the best available evidence with the dentist's expertise and with what the patient needs and prefers.","This leaves out her own needs and preferences, which office routine cannot stand in for."],
+    ex: "The ADA defines evidence-based dentistry as the judicious integration of systematic assessments of clinically relevant evidence with the dentist's clinical expertise and the patient's treatment needs and preferences. None of the three stands in for the others. The most tempting wrong answer joins the trial to expertise and applies it as written, which drops her needs and preferences.",
+    why: ["Insurance coverage is not one of the three parts, and this choice leaves out the dentist's clinical expertise.","Applying the result as written leaves out her needs and preferences, which are one of the three parts of the definition.","Correct. The ADA definition integrates an assessment of the relevant evidence with the dentist's expertise and the patient's needs and preferences.","The evidence does not outrank the other two; the ADA calls for integrating it with clinical expertise and the patient's needs and preferences."],
     cue: "EBD = three legs: best evidence + clinical expertise + patient needs and preferences (ADA). Any one alone is not EBD.",
     refs: ["EBD-1","EBD-2"],
     cc: "CC43",
@@ -406,7 +410,7 @@ const items = [
     phase: "prof",
     checked: R1x1,
     stem: "Investigators want to know whether any of several past habits (smokeless tobacco, betel quid, alcohol-containing mouthwash) is linked to a rare oral cancer that develops over decades. Which approach best fits this question?",
-    choices: ["A case-control study, because subjects are selected by whether they have the cancer","A prospective cohort study, because each habit is recorded before any cancer appears","A cohort study, because it can examine many outcomes of a single exposure together","A case-control study, because it gives the relative risk of the cancer for each habit"],
+    choices: ["A case-control study, because subjects are selected by whether they already have the cancer","A prospective cohort study, because each habit is recorded before any cancer appears","A cohort study, because it can examine many outcomes of a single exposure together","A case-control study, because it gives the relative risk of the cancer for each habit"],
     answer: 0,
     ex: "The outcome is rare and slow to develop, and several exposures are being tested against one outcome, so selecting subjects by outcome makes a case-control study the efficient choice. The tempting wrong answer is a prospective cohort: recording exposure first does give the right time order, but following people forward until enough of them develop a rare, long-latency cancer is slow and inefficient.",
     why: ["Correct. Selecting subjects by outcome suits a rare disease with a long latency, and a case-control study can test several exposures for one outcome.","Recording exposure before the outcome is a real strength of a cohort, but for a rare cancer that takes decades to appear, following people forward is slow and inefficient.","Studying several outcomes of one exposure is a cohort's strength and suits a rare exposure; this question is the reverse, several exposures and one rare outcome.","Right design, wrong reason: the investigator sets the number of controls in a case-control study, so it cannot give risks or a relative risk; the odds ratio is its measure."],
@@ -824,7 +828,7 @@ const items = [
     phase: "prof",
     checked: R3,
     stem: "A state Medicaid program's score on the Dental Quality Alliance (DQA) Utilization of Services measure for enrolled children rose from 41% to 48% over 2 years. Which conclusion does that change support?",
-    choices: ["A larger share of enrolled children received high-quality care","A smaller share of enrolled children developed new caries","A larger share of enrolled children received preventive services","A larger share of enrolled children received any dental service"],
+    choices: ["A larger share of enrolled children received high-quality care","A smaller share of enrolled children developed new caries","A larger share of enrolled children received preventive services","A larger share of enrolled children received at least one dental service"],
     answer: 3,
     ex: "The DQA classes Utilization of Services as a use-of-services measure: the percentage of enrolled children under 21 with at least one dental service of any kind in the year. A rise means a larger share of them got in the door (a share, not a head count). It does not grade that care, which rules out the tempting answer that care improved in quality. New caries would take an outcome measure, and preventive services are counted by a separate DQA measure, Preventive Services for Children.",
     why: ["Utilization tallies who used services; it is a use-of-services measure, not a quality grade, so it cannot show the care was better.","New caries is a change in health status, an outcome in Donabedian's terms; this measure counts only who received a service.","This measure's numerator is any dental service, preventive or not, so its rise cannot show that more children got preventive care in particular.","Correct. The measure is the percentage of enrolled children under 21 with at least one dental service in the year, so a rise means a larger share used care."],
@@ -1049,7 +1053,7 @@ const items = [
     phase: "prof",
     checked: R1x1,
     stem: "Two counties of similar size have recorded the same number of new oral cancer diagnoses each year for a decade, yet a one-day survey finds about twice as many residents living with oral cancer in County B as in County A. Which explanation fits these figures best?",
-    choices: ["People with the cancer in County B survive longer without being cured","People with the cancer in County B die of it sooner after diagnosis","People with the cancer in County B are cured sooner after diagnosis","County B's survey counted only the cases diagnosed during the past year"],
+    choices: ["People with the cancer in County B live longer with it without being cured","People with the cancer in County B die of it sooner after diagnosis","People with the cancer in County B are cured sooner after diagnosis","County B's survey counted only the cases diagnosed during the past year"],
     answer: 0,
     ex: "With the same incidence in both counties, a higher prevalence in County B points to the other thing prevalence depends on: how long a case lasts. Longer survival without cure keeps more people counted as living with the disease on any given day. The most tempting wrong answers reverse the logic: dying sooner or being cured sooner shortens duration and would lower County B's prevalence, not raise it.",
     why: ["Correct. Prevalence reflects both incidence and duration; with equal incidence, longer survival without cure raises it.","A rapidly fatal course shortens how long each case is counted, which lowers prevalence.","Rapid recovery also shortens duration, which lowers prevalence rather than raising it.","Counting only that year's diagnoses would measure new cases, which are equal in the two counties; prevalence counts new and existing cases alike."],
@@ -1364,33 +1368,13 @@ const items = [
    id: 'b-pubh-0173',
    lec: 'pubh',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 7 years old',
-     cc: '"Should she swallow these fluoride tablets whole?" (1 week)',
-     hx: [
-       'Weight 23 kg; no medical conditions; no drug allergies',
-       'Well water 0.1 ppm fluoride; prescribed 1.0 mg fluoride ion tablet daily'
-     ],
-     findings: [
-       'Two restored primary molars intact; mild plaque on teeth 3 and 14'
-     ]
-   },
-   stem: 'According to the ADA, how should this child take the chewable tablet to maximize its topical effect on erupted teeth?',
-   choices: [
-     'Swallow it whole with water right after dinner',
-     'Chew or suck it 1 to 2 minutes, then swallow',
-     'Dissolve it in water and drink it right away',
-     'Hold it briefly in the mouth, then spit it out'
-   ],
+   pbox: {"patient":"Female, 7 years old","cc":"Parent: \"How should she take these fluoride tablets?\" (1 week)","hx":["Weight 23 kg; no medical conditions; no drug allergies","High caries risk","Well water 0.1 ppm fluoride; prescribed 1.0 mg fluoride ion tablet daily"],"findings":["Two restored primary molars intact; mild plaque on teeth 3 and 14"]},
+   stem: 'According to the ADA, how should she take the prescribed tablet?',
+   choices: ["Swallow it whole with a glass of water after the evening meal","Chew or suck it for 1 to 2 minutes, then swallow it","Chew or suck it for 1 to 2 minutes, then spit it out","Chew it and swallow at once with a little water"],
    answer: 1,
    fixed: false,
-   ex: "Although the ADA classifies ingested fluoride supplements as systemic delivery, fluoride's caries protection occurs mainly after eruption through topical action at the tooth surface. Chewing or sucking a tablet for 1 to 2 minutes before swallowing keeps fluoride bathing erupted enamel so it slows demineralization, aids calcium fluorapatite formation, and dampens plaque bacteria. The most tempting wrong answer is swallowing it whole with water, which bypasses prolonged surface contact and reflects the outdated pre-eruptive model.",
-   why: [
-     'Swallowing the tablet whole skips direct surface contact; fluoride protects erupted teeth mainly through post-eruptive topical action.',
-     'Correct. The ADA intends tablets and lozenges to be chewed or sucked for 1 to 2 minutes before swallowing to maximize topical benefit.',
-     'Dissolving the tablet and drinking it quickly limits the 1 to 2 minutes of direct enamel bathing before swallowing.',
-     'The ADA directs patients to chew or suck the tablet for 1 to 2 minutes and then swallow it, not spit it out.'
-   ],
+   ex: "Supplements are classed as systemic delivery, yet fluoride prevents caries mainly after eruption through topical action at the tooth surface. Chewing or sucking the tablet for 1 to 2 minutes before swallowing maximizes that effect. The most tempting wrong answer keeps the 1 to 2 minutes but spits the tablet out, although it is meant to be ingested.",
+   why: ["Swallowing the tablet whole skips contact with enamel, yet fluoride protects teeth mainly through topical action after eruption.","Correct. Chewing or sucking for 1 to 2 minutes maximizes the topical effect before this ingested supplement goes down.","The contact time is right, but this is an ingested supplement, which the ADA classes as systemic delivery, so it is not spat out.","Swallowing right after chewing cuts short the 1 to 2 minutes of contact that maximizes the topical effect."],
    cue: 'Chew or suck NaF tablets 1 to 2 minutes before swallowing so topical fluoride bathes erupted enamel.',
    refs: [
      'FLU-5',
@@ -1406,7 +1390,7 @@ const items = [
    concept: 'fluoride-mechanism',
    sec: 'pubh-fluoride',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0174',
@@ -1455,7 +1439,7 @@ const items = [
    concept: 'fluoride-supplement-schedule',
    sec: 'pubh-fluoride',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0175',
@@ -1473,21 +1457,11 @@ const items = [
      ]
    },
    stem: 'Under federal Medicaid rules, must the state cover a restoration for tooth 19 and dental maintenance?',
-   choices: [
-     'Yes; mandatory EPSDT benefits apply under age 21',
-     'No; optional adult dental starts at age 18',
-     'Only emergency care; fillings stay optional after 18',
-     'Only after a physician finds it during a physical'
-   ],
+   choices: ["Yes; EPSDT dental benefits continue to apply until she turns 21","Yes; but only as emergency care for the painful tooth","No; EPSDT dental benefits stop when she turns 18","No; dental benefits for adults are the state's choice"],
    answer: 0,
    fixed: false,
-   ex: 'States choose whether to offer dental benefits to adult Medicaid enrollees, with no federal minimum for adults. However, mandatory Early and Periodic Screening, Diagnostic and Treatment (EPSDT) dental coverage applies to all Medicaid enrollees under age 21—not under 18—and cannot be limited to emergency services; it must at least cover pain and infection relief, tooth restoration, and dental maintenance. The most tempting wrong answer is age 18, which confuses legal adulthood with the Medicaid EPSDT age cutoff.',
-   why: [
-     'Correct. Federal Medicaid rules require EPSDT dental benefits for enrollees under age 21, covering pain and infection relief, restorations, and maintenance.',
-     'Optional state-chosen adult dental coverage begins at age 21, not age 18; a 19-year-old still qualifies for mandatory EPSDT dental care.',
-     'EPSDT dental services may not be restricted to emergencies only; restorations and maintenance are required minimum components.',
-     "An oral screening during a medical exam cannot replace a dentist's exam, and every EPSDT enrollee must be referred on the state's separate dental schedule."
-   ],
+   ex: 'States choose whether to offer dental benefits to adult Medicaid enrollees, but the mandatory EPSDT benefit covers enrollees under 21, so a 19-year-old still has it. EPSDT dental care must at least include relief of pain and infection, tooth restoration and maintenance, and cannot be limited to emergencies. The most tempting wrong answer ends EPSDT at 18, which confuses legal adulthood with the Medicaid cutoff.',
+   why: ["Correct. EPSDT covers Medicaid enrollees under 21, and its dental services must at least include pain and infection relief, restoration and maintenance.","EPSDT dental services may not be limited to emergency care; restoration and maintenance are required for her at 19.","The EPSDT cutoff is under 21, not under 18, so a 19-year-old enrollee is still covered.","Adult dental coverage is optional for states, but at 19 she still falls under the mandatory EPSDT benefit for those under 21."],
    cue: 'Medicaid adult dental is optional, but mandatory EPSDT runs until age 21 (not 18).',
    refs: [
      'FIN-3',
@@ -1504,28 +1478,18 @@ const items = [
    concept: 'medicaid-adult-dental',
    sec: 'pubh-access',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0176',
    lec: 'pubh',
    type: 'mcq',
-   stem: 'A randomized trial tests a prescription remineralizing paste against placebo for preventing root caries. During follow-up, 25% of paste users stop applying it and several placebo users switch to an active paste. Which outcome of analyzing all participants by original assignment is expected?',
-   choices: [
-     "It exaggerates the paste's potential benefit by retaining non-adherent paste users",
-     "It may underestimate the paste's potential benefit, yet avoids bias from non-random loss",
-     'It removes the effect of non-adherence so a secondary per-protocol check is unnecessary',
-     'It turns the trial into a per-protocol analysis because crossover occurred after allocation'
-   ],
+   stem: 'A randomized trial tests a prescription remineralizing paste against placebo for preventing root caries. During follow-up, 25% of paste users stop applying it and several placebo users switch to an active paste. Which describes an analysis of all participants in their originally assigned groups?',
+   choices: ["It may overstate the paste's benefit but keeps the randomized groups comparable","It may understate the paste's benefit but keeps the randomized groups comparable","It may overstate the paste's benefit and makes the randomized groups less comparable","It may understate the paste's benefit and makes the randomized groups less comparable"],
    answer: 1,
    fixed: false,
-   ex: "Analyzing every randomized participant in the originally assigned group is intention-to-treat (ITT), which preserves the original random allocation and prevents bias caused by selective participant dropout. When some participants stop therapy or cross over, ITT may underestimate the treatment's potential benefit, so investigators may add a per-protocol analysis as a secondary check. The most tempting wrong answer is that ITT removes the impact of non-adherence, which confuses keeping randomization intact with measuring full protocol adherence.",
-   why: [
-     "Non-adherence and crossover can dilute group differences and cause ITT to underestimate, not exaggerate, the treatment's potential benefit.",
-     'Correct. Non-compliance can make ITT underestimate potential benefit, yet ITT stays preferred as primary because it avoids bias from non-random loss.',
-     'ITT does not undo non-adherence; a secondary per-protocol analysis is sometimes added precisely because non-adherence can understate potential benefit.',
-     'Retaining every participant in the originally assigned arm defines ITT; per-protocol keeps only those who followed the assigned protocol.'
-   ],
+   ex: "Analyzing every randomized participant in the originally assigned group is intention-to-treat. It preserves the benefit of randomization and avoids bias from non-random loss, but non-adherence and crossover can make it underestimate the paste's potential benefit, so a per-protocol analysis may be added as a secondary check. The most tempting wrong answer gets the understatement right but claims the groups become less comparable.",
+   why: ["Analyzing people as assigned does keep the groups comparable, but non-adherence can make this analysis underestimate, not overstate, the potential benefit.","Correct. Analyzing by assignment preserves randomization and avoids bias from non-random loss, though non-adherence can make it underestimate the potential benefit.","Neither part holds: non-adherence can lead this analysis to underestimate benefit, and analyzing by assignment preserves what randomization achieved.","The possible understatement is right, but keeping every participant in the assigned group preserves the benefit of randomization."],
    cue: 'ITT keeps randomization intact against biased loss, though non-adherence can understate the potential effect.',
    refs: [
      'DSN-13'
@@ -1540,7 +1504,7 @@ const items = [
    concept: 'intention-to-treat',
    sec: 'pubh-designs',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0177',
@@ -1576,29 +1540,19 @@ const items = [
    concept: 'pico-question',
    sec: 'pubh-ebd',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0178',
    lec: 'pubh',
    type: 'mcq',
    fmt: 'except',
-   stem: 'During a journal club reviewing a systematic review on dental sealants, a dentist completes the Appraise step of the five-step evidence-based practice cycle (Ask, Acquire, Appraise, Apply, Assess). Each of the following belongs to the Appraise step EXCEPT one. Which is the EXCEPTION?',
-   choices: [
-     'Checking actual care against the best literature',
-     'Checking validity and bias risk of the review',
-     "Checking the size of the review's effect estimate",
-     "Checking the precision of the review's effect estimate"
-   ],
+   stem: 'During a journal club reviewing a systematic review on dental sealants, a dentist works through the Appraise step of evidence-based practice. Each of the following belongs to that step EXCEPT one. Which is the EXCEPTION?',
+   choices: ["Judging the change in caries rates in one's own patients","Judging the risk of bias within the trials that were pooled","Judging the size of the effect on caries in the trials","Judging the precision of the pooled estimate of effect"],
    answer: 0,
    fixed: false,
-   ex: 'In the five-step evidence-based practice cycle, Appraise examines the evidence itself for validity (risk of bias), magnitude of effect, and precision. Comparing actual clinic practice against best evidence-based practice is the final step, Assess. The most tempting wrong answer is checking the precision of the estimate, which belongs squarely inside Appraise alongside validity and effect size.',
-   why: [
-     'Correct. Comparing actual practice against best evidence is the Assess step (step 5), not the Appraise step (step 3).',
-     'Validity, including risk of bias, is one of the three core elements checked during Appraise.',
-     'Magnitude (size) of the treatment effect is directly evaluated during the Appraise step.',
-     'Precision of the effect estimate is one of the three core elements evaluated during Appraise.'
-   ],
+   ex: 'Appraise examines the evidence itself for validity (risk of bias), size of effect and precision. Checking results in one\'s own patients belongs to the final step, Assess. The most tempting wrong pick is judging precision, which sits squarely within Appraise.',
+   why: ["Correct. Checking what happened in your own patients is the Assess step, which follows Apply and is not part of Appraise.","This is appraisal: validity, including risk of bias, is judged in the Appraise step.","This is appraisal: the size of the effect is judged in the Appraise step.","This is appraisal: precision of the estimate is judged along with validity and effect size."],
    cue: 'Appraise checks the paper (validity, effect size, precision); Assess checks YOUR practice against the evidence.',
    refs: [
      'EBD-2'
@@ -1613,7 +1567,7 @@ const items = [
    concept: 'ebd-definition',
    sec: 'pubh-ebd',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-pubh-0179',
@@ -1652,28 +1606,18 @@ const items = [
    concept: 'likelihood-ratio',
    sec: 'pubh-tests',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0180',
    lec: 'pubh',
    type: 'mcq',
    stem: 'Occupational records identify a defined group of dental laboratory technicians exposed 25 years ago to an uncommon chemical binder, plus unexposed coworkers from the same era. Complete health records already exist to examine links between the binder and mucosal lesions, salivary gland tumors, and kidney disease. Which design best fits this study?',
-   choices: [
-     'A case-control study, because an uncommon exposure is best studied by enrolling diseased workers',
-     'A prospective cohort study, because it avoids follow-up losses while waiting for future outcomes',
-     'A retrospective cohort study, because it enrolls by exposure and tracks past history to outcome',
-     'A cross-sectional study, because it tracks disease rates among exposed workers over 25 years'
-   ],
+   choices: ["Case-control study","Prospective cohort study","Retrospective cohort study","Cross-sectional study"],
    answer: 2,
    fixed: false,
-   ex: 'A cohort study fits best because participants are selected by a rare exposure and multiple outcomes can be evaluated together. Since both the exposure and the outcomes already occurred and complete records exist, a retrospective (historical) cohort compares exposed and unexposed disease rates without waiting decades. The most tempting wrong answer is a prospective cohort, which takes years for delayed diseases to appear and risks participant attrition over time.',
-   why: [
-     'Case-control studies suit rare outcomes with multiple exposures; selecting by disease status is inefficient for a rare exposure and multiple outcomes.',
-     'Right broad family, wrong timing and claim: prospective cohorts follow forward, are slow for long-latency outcomes, and remain vulnerable to loss to follow-up.',
-     'Correct. A retrospective cohort enrolls by the rare exposure, tracks several outcomes using past records, and compares exposed versus unexposed rates.',
-     'A cross-sectional study captures exposure and disease simultaneously at one time point, not incidence over 25 years.'
-   ],
+   ex: 'A cohort design groups people by exposure, which suits an uncommon exposure and lets several outcomes be studied together. Because both the exposure and the outcomes have already occurred and records exist, this is a retrospective (historical) cohort. The most tempting wrong answer is a prospective cohort, which would enroll now and wait for outcomes.',
+   why: ["Case-control studies select people by disease status and suit rare outcomes; here workers are grouped by an uncommon exposure and several outcomes matter.","A prospective cohort enrolls at the start and follows people forward, which is slow for late disease; here the exposure and records are already in the past.","Correct. Workers are grouped by a past, uncommon exposure, and existing records allow disease rates to be compared between exposed and unexposed for several outcomes.","A cross-sectional study measures exposure and disease at the same time and estimates prevalence, not disease rates in the years after exposure."],
    cue: 'Rare exposure + past records + multiple outcomes = retrospective (historical) cohort.',
    refs: [
      'DSN-7',
@@ -1690,28 +1634,18 @@ const items = [
    concept: 'rare-disease-vs-rare-exposure',
    sec: 'pubh-designs',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0181',
    lec: 'pubh',
    type: 'mcq',
-   stem: 'A one-time national oral health survey records current oral squamous cell carcinoma status and current dietary supplement use at the same visit. Higher supplement use appears more common among adults living with the cancer than among adults without it. Even aside from uncertain time order, which limitation of a cross-sectional study prevents concluding that the supplement increases cancer risk?',
-   choices: [
-     'It cannot estimate how common supplement use is across the population',
-     'It leaves out pre-existing cancer cases and counts only newly found ones',
-     'It enrolls equal numbers of diseased and healthy adults to look backward',
-     'It cannot separate risk factors for getting cancer from surviving longer'
-   ],
+   stem: 'A one-time national oral health survey records current oral squamous cell carcinoma status and current dietary supplement use at the same visit. Higher supplement use appears more common among adults who have the cancer than among those who do not. Even aside from uncertain time order, which limitation of a cross-sectional study prevents concluding that the supplement increases cancer risk?',
+   choices: ["It cannot measure how common the cancer is in the surveyed population","It cannot count adults who were first diagnosed with the cancer years ago","It cannot compare how often users and nonusers currently have the cancer","It cannot separate effects on getting the cancer from effects on survival"],
    answer: 3,
    fixed: false,
-   ex: 'A cross-sectional survey captures existing cases (prevalence) at one visit, so it mixes newly developed disease with longer survival. Even apart from unknown time order, it usually cannot separate risk factors for developing the disease (incidence) from factors linked to surviving with it. The most tempting wrong answer is that it cannot estimate how common supplement use is, when describing prevalence of behaviors is actually a main strength of cross-sectional surveys.',
-   why: [
-     'Describing how common a behavior or chronic condition is in a population is an appropriate descriptive use of a cross-sectional survey.',
-     'Counting only newly found cases describes incidence; a cross-sectional prevalence survey includes both new and pre-existing cases.',
-     'Selecting participants by disease status and looking backward describes a case-control study, not a cross-sectional survey.',
-     'Correct. Cross-sectional surveys measure existing cases at one point and usually cannot disentangle incidence risk factors from survival factors.'
-   ],
+   ex: 'A cross-sectional survey counts existing cases at one visit. Besides leaving time order unknown, it cannot separate risk factors for getting a disease from risk factors for surviving with it, so a link could reflect longer survival. The most tempting wrong answer is that it cannot compare users with nonusers, yet it can compare prevalence between them.',
+   why: ["A cross-sectional study estimates prevalence, so it can measure how common the cancer is at the time of the survey.","Prevalence counts all cases present at the time, new and pre-existing, so adults diagnosed years ago who still have it are counted.","Exposure and disease are measured in the same sample, so prevalence can be compared between users and nonusers, though incidence cannot.","Correct. Existing cases mix developing the disease with surviving with it, and the study cannot separate the risk factors for each."],
    cue: "Snapshot surveys count survivors too—can't separate getting the disease from living longer with it.",
    refs: [
      'DSN-5',
@@ -1727,7 +1661,7 @@ const items = [
    concept: 'cross-sectional-limits',
    sec: 'pubh-designs',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0182',
@@ -1735,25 +1669,13 @@ const items = [
    type: 'mcq',
    fmt: 'not',
    stem: 'A public health team compares average annual fluoride concentration with mean DMFT scores across 40 U.S. counties, with no individual-level data collected. Which of the following is NOT an accurate statement about this ecological study?',
-   choices: [
-     'It analyzes population-level averages rather than individual records',
-     'It relies on grouped exposure estimates instead of personal doses',
-     'It controls confounding well because averages cancel differences',
-     'It ranks low in evidence hierarchies for evaluating interventions'
-   ],
-   answer: 2,
+   choices: ["It can show whether county mean DMFT varies with county fluoride level","Its county-level association may not hold for individual residents","A county's mean fluoride value may misstate a resident's own dose","Its use of county means tends to even out unknown confounders"],
+   answer: 3,
    fixed: false,
-   ex: 'Ecological studies analyze grouped population data and rely on grouped exposure doses, leaving poor control over confounding across counties and placing them low in therapeutic evidence hierarchies. Claiming that county averages cancel differences and control confounding well reverses this key limitation. The most tempting wrong answer is that it ranks low in evidence hierarchies, which is accurate for grouped outcomes research.',
-   why: [
-     'Ecological studies examine population-level data such as county averages rather than observations on individual people.',
-     'Using grouped doses instead of individual exposure measurements is a recognized limitation of ecological analyses.',
-     'Correct. Ecological studies have poor control of confounding; averaging across counties does not cancel out confounding differences.',
-     'Because they use grouped data and poorly control confounding, ecological studies rank low in evidence hierarchies.'
-   ],
-   cue: 'Ecological = grouped data, grouped doses, poor confounding control, low hierarchy rank.',
-   refs: [
-     'DSN-9'
-   ],
+   ex: 'An ecological study analyzes population-level data, so a county pattern cannot be assumed to describe any one resident, and each person\'s own exposure stays unknown. Using county means does nothing to balance unknown confounders; only randomization in a large enough study does that. The most tempting wrong pick is that the association may not hold for individuals, which is accurate and reflects the risk of the ecological fallacy.',
+   why: ["Accurate: an ecological study compares group data, so it can describe how county mean DMFT varies with county fluoride level.","Accurate: carrying a group-level result over to individuals risks the ecological fallacy, so the county pattern may not hold for residents.","Accurate: each resident is represented by a grouped exposure value, a recognized limitation because personal intake is not measured.","Correct. This is not accurate: averaging does not even out confounders, and only randomization in a large enough study balances unknown ones."],
+   cue: 'Ecological = grouped data: group links may not fit individuals, and averaging balances no confounders.',
+   refs: ["DSN-9","BIA-9"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -1764,28 +1686,18 @@ const items = [
    concept: 'ecological-study',
    sec: 'pubh-designs',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0183',
    lec: 'pubh',
    type: 'mcq',
    stem: 'A clinical center designs a randomized trial comparing periodontal flap surgery with nonsurgical scaling and root planing for 6-mm pockets. Because patients and surgeons will know which procedure was performed, an investigator proposes skipping both allocation concealment and blinding. Which design choice best limits bias?',
-   choices: [
-     'Assign treatments by clinic arrival day to keep both groups equal',
-     'Let patients select their treatment arm and adjust statistically for measured traits',
-     'Use central randomization with separate unaware examiners scoring pockets',
-     'Skip concealment and restrict enrollment to patients of one age and sex'
-   ],
+   choices: ["Randomize centrally and have the operating surgeons score the pockets","Post the random list at reception and have masked examiners score pockets","Randomize centrally and have masked examiners score the pockets","Alternate the assignments and have the operating surgeons score the pockets"],
    answer: 2,
    fixed: false,
-   ex: 'Allocation concealment protects the sequence before enrollment and can always be done, even when surgical and nonsurgical care cannot be masked afterward; central randomization stops enrolling staff from steering assignments. Separate examiners unaware of treatment assignment still prevent observer bias when measuring probing depths. The tempting wrong answer replaces randomization with patient choice and statistical adjustment, which drops the balance of unknown confounders and invites selection bias.',
-   why: [
-     'Alternating or arrival-day assignment is predictable, violating the need for an unpredictable sequence and letting selection bias enter at enrollment.',
-     'Letting patients choose removes randomization, allowing selection bias, and statistical analysis can adjust only for known, measured confounders, never unknown ones.',
-     'Correct. Central randomization conceals upcoming assignments to prevent selection bias, and masked outcome examiners limit observer and ascertainment bias after allocation.',
-     'Skipping concealment leaves even a random list vulnerable to subversion, and restriction controls only the specified known confounders rather than selection bias or unknown factors.'
-   ],
+   ex: 'Allocation concealment hides the next assignment until enrollment and can always be done, even when surgical and nonsurgical care cannot be masked; central randomization is one method. Examiners who do not know the assignment can still limit observer bias in pocket scores. The most tempting wrong answer randomizes centrally but lets the operating surgeons score, leaving outcome measurement open to bias.',
+   why: ["Central randomization conceals the assignment, but surgeons who know the procedure could bias the pocket scores; unaware examiners are needed.","Masked examiners help, but a posted list lets enrolling staff see the next assignment and steer who enrolls, inviting selection bias.","Correct. Central randomization conceals upcoming assignments to prevent selection bias, and unaware examiners limit observer bias even though surgery cannot be masked.","Alternation is predictable, so it is neither random nor concealed, and surgeons scoring their own cases invite observer bias."],
    cue: "Surgery can't blind patients or surgeons, but it can still conceal allocation and mask outcome examiners.",
    refs: [
      'DSN-11',
@@ -1803,7 +1715,7 @@ const items = [
    concept: 'randomization-and-concealment',
    sec: 'pubh-designs',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0184',
@@ -1822,22 +1734,12 @@ const items = [
        'No active root caries'
      ]
    },
-   stem: 'A 2-year trial reports the rinse cut root caries by 25% in relative terms (P = 0.02): 4.0% of 1,000 controls and 3.0% of 1,000 treated adults developed root caries. Over 2 years, how many patients must use the rinse to prevent one case?',
-   choices: [
-     '4',
-     '25',
-     '100',
-     '400'
-   ],
+   stem: 'A 2-year trial reports the rinse cut root caries by 25% in relative terms (P = 0.02): 4.0% of 3,700 controls and 3.0% of 3,700 treated adults developed root caries. Over 2 years, how many patients must use the rinse to prevent one case?',
+   choices: ["4","25","100","1,000"],
    answer: 2,
    fixed: true,
    ex: 'Although P = 0.02 and a 25% relative risk reduction sound impressive, clinical value depends on absolute risk reduction (ARR). Here ARR = 4.0% minus 3.0% = 1.0 percentage point (0.01), so the number needed to treat (NNT) = 1 / 0.01 = 100 patients over 2 years. The tempting wrong answer is 4, which takes the reciprocal of the relative risk reduction (1 / 0.25) instead of the ARR.',
-   why: [
-     'This wrongly divides 1 by the relative risk reduction (0.25) rather than the absolute risk reduction (0.01), vastly overstating clinical impact.',
-     'This takes the reciprocal of the control group risk (1 / 0.04) instead of the difference between control and treated risks.',
-     'Correct. ARR is 0.04 minus 0.03 = 0.01, so NNT = 1 / 0.01 = 100 patients treated for 2 years to prevent one additional case.',
-     'This misplaces a decimal when converting percent to proportion, treating 0.01 as 0.0025 or misreading the 25% relative change.'
-   ],
+   why: ["This divides 1 by the relative risk reduction (0.25) instead of the absolute risk reduction, greatly overstating the benefit.","This takes the reciprocal of the control group's risk (1 / 0.04) rather than of the difference between the groups.","Correct. ARR is 0.04 minus 0.03 = 0.01, so NNT = 1 / 0.01 = 100 people using the rinse for 2 years to prevent one case.","This is a decimal slip: an absolute risk reduction of 1 percentage point is 0.01, not 0.001."],
    cue: 'Relative cuts flatter small wins: compute ARR (control minus treated), then NNT = 1 / ARR.',
    refs: [
      'STA-13',
@@ -1854,28 +1756,18 @@ const items = [
    concept: 'statistical-vs-clinical-significance',
    sec: 'pubh-ebd',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0185',
    lec: 'pubh',
    type: 'mcq',
    stem: 'A Cochrane forest plot pools four trials comparing plaque scores between two toothbrushes as a mean difference (new minus control). Study B has the largest square (-0.20; 95% CI -0.45 to 0.05). The diamond sits at -0.30 (95% CI -0.70 to 0.10), with I² = 82%. Which interpretation is best?',
-   choices: [
-     "Pooled effect is significant because the diamond's interval excludes 1",
-     'Trials agree closely because I² = 82% reflects mostly random chance',
-     'Study B holds least weight because its estimate is near zero',
-     'Pooled result is not significant, and heterogeneity is high'
-   ],
+   choices: ["The pooled result is significant, and heterogeneity is minimal","The pooled result is significant, and heterogeneity is marked","The pooled result is not significant, and heterogeneity is minimal","The pooled result is not significant, and heterogeneity is marked"],
    answer: 3,
    fixed: false,
-   ex: "For a mean difference, the line of no effect is 0 rather than 1, and the diamond's 95% CI (-0.70 to 0.10) includes 0, so the pooled result is not statistically significant at P < 0.05. Meanwhile, I² = 82% means most variability in effect estimates reflects heterogeneity beyond chance, falling in Cochrane's substantial-to-considerable range. The tempting wrong answer treats 1 as the null value, which applies to ratios such as risk ratios or odds ratios rather than differences.",
-   why: [
-     'The null value of 1 applies to ratio measures (risk ratio or odds ratio); for a mean difference, no effect is 0, which this CI includes.',
-     "I² measures variability due to heterogeneity rather than chance; under Cochrane's guide, 82% sits in the substantial-to-considerable bands, not low variation.",
-     "A square's area represents study weight (precision); because Study B has the largest square, it carries the most weight regardless of its effect size.",
-     'Correct. The pooled 95% CI crosses 0 (not significant for a difference), and I² = 82% indicates substantial-to-considerable heterogeneity beyond chance.'
-   ],
+   ex: "For a mean difference the line of no effect is 0, and the diamond's 95% CI (-0.70 to 0.10) includes it, so the pooled result is not significant at P < 0.05. I² = 82% is the share of variability due to heterogeneity rather than chance, in Cochrane's substantial-to-considerable range. The tempting wrong answer calls the result significant because the interval excludes 1, the null for ratios rather than differences.",
+   why: ["Neither part holds: the interval crosses 0, the null for a mean difference, and an I² of 82% signals far more than minimal heterogeneity.","The heterogeneity call is right, but significance fails: the null for a mean difference is 0, not 1, and -0.70 to 0.10 includes it.","The significance call is right, but I² = 82% means most of the variability reflects heterogeneity rather than chance.","Correct. The pooled 95% CI includes 0, and I² = 82% sits in Cochrane's substantial-to-considerable range."],
    cue: 'Difference null = 0; ratio null = 1. High I² means real between-study variation, not chance.',
    refs: [
      'LOE-6',
@@ -1892,7 +1784,7 @@ const items = [
    concept: 'forest-plot-reading',
    sec: 'pubh-ebd',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0186',
@@ -1931,29 +1823,19 @@ const items = [
    concept: 'effect-modification',
    sec: 'pubh-bias',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0187',
    lec: 'pubh',
    type: 'mcq',
-   stem: 'A 6-month trial of a behavioral brushing program uses monthly plaque checks and finds plaque drops 28% in the control arm and 32% in the program arm. A reviewer suggests subtracting a flat 20% from both arms to remove the Hawthorne effect. Which response best reflects systematic review evidence?',
-   choices: [
-     'Apply the deduction because plaque-trial reviews verify its typical size',
-     'Use blinded examiners so participants stop noticing ongoing observation',
-     'Apply the deduction only to controls using their usual brushing',
-     'Omit any deduction because its true magnitude remains uncertain'
-   ],
+   stem: 'A 6-month trial of a behavioral brushing program checks plaque monthly in both arms and finds plaque drops 28% in the control arm and 32% in the program arm. A reviewer suggests subtracting a flat 20% from both arms to remove the Hawthorne effect. Which response best reflects systematic review evidence?',
+   choices: ["Deduct 20% from the program arm, since that arm drew more attention","Deduct 20% from both arms, since reviews have established that size","Deduct nothing, since an objective plaque score resists this effect","Deduct no set amount, and judge the program by the gap between arms"],
    answer: 3,
    fixed: false,
-   ex: "A 2014 systematic review confirmed that awareness of being studied can change investigated behaviors, including oral plaque outcomes, yet reviewers found weak certainty regarding its triggers, pathways, or typical size. Subtracting an arbitrary 20% assumes a precision that the evidence does not support. The tempting wrong answer relies on blinded examiners, which prevent observer bias rather than changing participants' own awareness of being monitored.",
-   why: [
-     'The 2014 systematic review found no dependable standard magnitude for the Hawthorne effect across studies, so a preset 20% deduction is unsupported.',
-     'Blinding examiners limits observer bias during scoring, but participants still know they are enrolled and monitored, so behavior change can persist.',
-     'Research participation can affect anyone who knows they are being studied, not solely the control group, so singling out controls lacks support.',
-     'Correct. Although Hawthorne effects do occur, review evidence shows their conditions, mechanisms, and magnitudes are uncertain, ruling out any fixed subtraction.'
-   ],
-   cue: 'Hawthorne effect is real, but its size is unpredictable; never plug in a fixed percent.',
+   ex: "The Hawthorne effect, a change in behavior because people know they are observed, is real, but a 2014 systematic review found its size and conditions uncertain, so a flat 20% cannot be justified. Both arms are checked alike, and removing the same amount from each would leave their 4-point difference unchanged. The most tempting wrong answer deducts the figure from both arms as if reviews had established it.",
+   why: ["Awareness of being studied can affect anyone observed, and both arms are checked monthly, so deducting from one arm is unsupported.","The 2014 systematic review found that such effects exist but left their size uncertain, so there is no established figure to deduct.","Plaque outcomes are among those studied for this effect, and awareness can change brushing behavior, so it cannot be assumed absent.","Correct. The effect's size is uncertain, and removing one amount from both arms would leave their 4-point gap unchanged anyway."],
+   cue: 'Hawthorne effect is real but of uncertain size; compare the arms and plug in no fixed percent.',
    refs: [
      'BIA-11',
      'BIA-7'
@@ -1968,29 +1850,19 @@ const items = [
    concept: 'hawthorne-effect',
    sec: 'pubh-bias',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0188',
    lec: 'pubh',
    type: 'mcq',
    fmt: 'except',
-   stem: 'A county reviews data from a community oral cancer screening program. Each of the following represents a screening bias or limitation rather than reliable proof of saving lives EXCEPT one. Which is the EXCEPTION?',
-   choices: [
-     'Fewer oral cancer deaths in a screened randomized-trial arm',
-     'Longer survival from diagnosis without any change in death age',
-     'More slow-growing tumors found before any clinical symptoms appear',
-     'Detection of silent cancers never causing harm during life'
-   ],
+   stem: 'A county reviews results from a randomized trial comparing community oral cancer screening with usual care. Each of the following findings in the screened group can arise from screening biases alone EXCEPT one. Which is the EXCEPTION?',
+   choices: ["Fewer deaths from oral cancer over the follow-up period","Longer average survival measured from the date of diagnosis","A greater number of slow-growing tumors being detected","A larger share of cancers diagnosed at an early stage"],
    answer: 0,
    fixed: false,
-   ex: 'Lead-time bias, length bias, and overdiagnosis all make screening metrics look better without proving lives are saved. The only reliable evidence that cancer screening reduces mortality is a randomized trial showing fewer cancer deaths in the screened group compared with usual care. The tempting option to misclassify is longer survival from diagnosis, which sounds like benefit but reflects lead-time bias when age at death stays the same.',
-   why: [
-     'Correct. This is the exception: a randomized trial showing fewer disease-specific deaths in the screened arm is the reliable test of screening benefit.',
-     'Earlier diagnosis without shifting the time of death lengthens measured survival via lead-time bias rather than changing the disease course.',
-     'Preferentially catching slower-growing, less aggressive cancers that remain asymptomatic longer produces length bias, inflating apparent survival.',
-     'Identifying slow-growing cancers that would never cause harm or require treatment during life is overdiagnosis, the extreme form of length bias.'
-   ],
+   ex: 'Lead-time bias, length bias and overdiagnosis can improve survival, stage and case counts without saving anyone. The reliable evidence is fewer deaths from the disease in the screened group of a randomized trial. The most tempting wrong pick is longer survival from diagnosis, which sounds like benefit but can arise from the earlier starting point alone.',
+   why: ["Correct. Fewer disease-specific deaths in the screened group of a randomized trial is the reliable test that screening saves lives.","Earlier detection starts the survival clock sooner, so survival can lengthen even if death comes at the same time (lead-time bias).","Screening preferentially catches slow-growing disease (length bias), and some of it would never have caused harm (overdiagnosis).","A shift to earlier stage cannot show benefit by itself, because finding disease earlier need not change when a person dies."],
    cue: 'Survival time lies (lead time, length, overdiagnosis); randomized-trial deaths tell the truth.',
    refs: [
      'BIA-12'
@@ -2005,7 +1877,7 @@ const items = [
    concept: 'lead-time-bias',
    sec: 'pubh-bias',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-pubh-0189',
@@ -2043,7 +1915,7 @@ const items = [
    concept: 'causation-criteria',
    sec: 'pubh-bias',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0190',
@@ -2081,7 +1953,7 @@ const items = [
    concept: 'data-scales',
    sec: 'pubh-stats',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0191',
@@ -2119,28 +1991,18 @@ const items = [
    concept: 'skewed-central-tendency',
    sec: 'pubh-stats',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0192',
    lec: 'pubh',
    type: 'mcq',
    stem: 'A pilot trial of 24 patients compares crown debonding rates for a new resin cement versus a standard cement and finds a difference of 8 percentage points (95% CI -5 to 21; P = 0.24; alpha = 0.05). The authors conclude that both cements perform identically. Which critique is best?',
-   choices: [
-     'Authors committed a type I error by failing to reject H0',
-     'The trial shows a 76% chance that the new cement works',
-     "Contrasting P = 0.24 with larger trials' P values proves equivalence",
-     'The small sample risks a type II error, missing real differences'
-   ],
+   choices: ["The cements likely differ, since the observed gap was 8 percentage points","A P value above 0.05 suggests that the authors made a type I error","A P value of 0.24 suggests a 24% chance the cements are identical","A trial this small may well have missed a real difference between them"],
    answer: 3,
    fixed: false,
-   ex: 'A nonsignificant P value (0.24 > 0.05) and a wide 95% CI crossing 0 (-5 to 21 percentage points) do not show that two cements perform identically; they show the observed data could arise by chance and remain compatible with a meaningful difference. With only 24 patients, low statistical power creates a serious risk of type II error—failing to reject a false null. The tempting wrong answer labels this a type I error, which instead occurs when a true null is rejected.',
-   why: [
-     'A type I error (alpha, false positive) means rejecting a null hypothesis that is actually true; failing to reject a false null is a type II error.',
-     'Because P values presuppose a true null hypothesis, 1 minus P never represents the chance that the new cement outperforms standard care.',
-     'Comparing P values across trials of different sample sizes is inappropriate, and nonsignificant results never establish equivalence.',
-     'Correct. With only 24 participants and a wide CI crossing 0, nonsignificance cannot prove no effect and risks a false-negative type II error.'
-   ],
+   ex: 'A nonsignificant P of 0.24 and an interval from -5 to 21 percentage points do not show that the cements perform identically; the data fit both no difference and a meaningful one. A trial this small has limited power, so a real difference could easily be missed (type II error). The most tempting wrong answer reads 0.24 as the chance the cements are identical, which a P value does not measure.',
+   why: ["An observed gap is only an estimate; the interval of -5 to 21 includes 0, so the data do not establish that the cements differ.","A type I error means rejecting a true null hypothesis; the authors did not reject it, so the concern here is a type II error.","The P value assumes the null is true and gives the chance of data at least this extreme; it is not the chance the cements are identical.","Correct. With 24 patients the interval is wide, and failing to reject the null may be a type II error, not proof of identical performance."],
    cue: 'P > 0.05 is not proof of equal effect; small trials risk missing real differences (type II error).',
    refs: [
      'STA-10',
@@ -2159,7 +2021,7 @@ const items = [
    concept: 'p-value-meaning',
    sec: 'pubh-stats',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0193',
@@ -2196,7 +2058,7 @@ const items = [
    concept: 'choosing-a-test',
    sec: 'pubh-stats',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0194',
@@ -2232,28 +2094,18 @@ const items = [
    concept: 'dental-quality-measures',
    sec: 'pubh-quality',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0195',
    lec: 'pubh',
    type: 'mcq',
    stem: 'A dental clinic wants to add a short teach-back checklist for home-care instructions across its 12 operatories. Following Plan-Do-Study-Act (PDSA) principles, which testing approach best fits a first cycle?',
-   choices: [
-     'Test it with two providers for 1 week and review results',
-     'Deploy it in all 12 operatories for a full 6-month trial',
-     'Set measurable targets only after permanent clinic adoption',
-     'Adopt it clinic-wide after one staff briefing without data'
-   ],
+   choices: ["Set a goal, have two providers try it for 1 week, then study the results","Have two providers try it for 6 months, then set a goal from the results","Have all 12 operatories try it for 1 week, then set a goal from the results","Set a goal, have all 12 operatories try it for 6 months, then study the results"],
    answer: 0,
    fixed: false,
-   ex: 'PDSA cycles test a change on a small scale and stay as brief as possible so the team learns quickly whether it works before repeating the cycle or spreading it practice-wide. Testing with two providers for 1 week and reviewing the results fits that design. The most tempting wrong answer is deploying across all 12 operatories for 6 months, which skips small-scale learning and makes fixing flaws slow and costly.',
-   why: [
-     'Correct. A first PDSA cycle should be short and small—just a few clinicians—so the team can evaluate results quickly before deciding to adapt, adopt, abandon, or spread.',
-     "Rolling out to every operatory for 6 months violates PDSA's focus on brief, small-scale trials before spreading a change across the whole practice.",
-     'The Plan step defines the expected measurable result up front so Study can compare actual performance against the goal; waiting until after adoption breaks that loop.',
-     'PDSA requires carrying out the change, observing results, and studying them against the goal before adopting or spreading it clinic-wide.'
-   ],
+   ex: 'PDSA tests a change on a small scale: the team plans the change and the measurable result it expects, tries it with a few clinicians for a short time, studies the results and then acts. Two providers for 1 week with a goal set in advance fits. The most tempting wrong answer is the clinic-wide, 6-month trial with a goal, which is measurable but neither small nor brief.',
+   why: ["Correct. Planning a measurable result, testing briefly with a few clinicians and then studying the outcome is a small first PDSA cycle.","Six months is long for a first test, and the measurable result belongs in the Plan step, before the change is tried.","Trying it everywhere skips small-scale testing, and a goal set afterward leaves nothing planned to compare against.","The goal is set in advance, but a 6-month, clinic-wide rollout is not the short, small cycle PDSA calls for."],
    cue: 'First PDSA cycle: keep it small, brief, and measurable—spread only after it works.',
    refs: [
      'QI-2'
@@ -2268,7 +2120,7 @@ const items = [
    concept: 'pdsa-cycle',
    sec: 'pubh-quality',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0196',
@@ -2304,7 +2156,7 @@ const items = [
    concept: 'quality-aims-iom',
    sec: 'pubh-quality',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0197',
@@ -2324,22 +2176,12 @@ const items = [
      ]
    },
    stem: 'A colleague concludes the positive result gives a 96% chance of the condition. Which response is most accurate?',
-   choices: [
-     'Sensitivity equals disease probability after a positive screening result',
-     'A highly sensitive test rules disease in when positive',
-     'High sensitivity yields few false positives in screening groups',
-     'Positive predictive value estimates disease chance after a positive test'
-   ],
+   choices: ["Agree, since 96% of people who have the condition test positive","Agree, since a test with 96% sensitivity rules the condition in when positive","Disagree, since that chance equals the test's 68% specificity","Disagree, since that chance also depends on how common the condition is"],
    answer: 3,
    fixed: false,
-   ex: 'Equating 96% sensitivity with a 96% probability of disease after a positive result is confusion of the inverse: sensitivity describes how often truly diseased people test positive, not the chance a positive person has disease. Positive predictive value (PPV) estimates disease probability given a positive result, and with 68% specificity (a 32% false-positive rate) positive results can include many false positives. The most tempting wrong answer is that a highly sensitive test rules disease in when positive, reversing SnNout (high sensitivity, negative rules out).',
-   why: [
-     'This commits confusion of the inverse by reversing the conditional probability; sensitivity measures positive tests among diseased people, not disease among positive results.',
-     'High sensitivity supports ruling a condition out when the result is negative (SnNout); ruling in with a positive result relies on high specificity (SpPin).',
-     'False positives depend on specificity, not sensitivity; at 68% specificity, 32% of disease-free people test positive (1 - specificity).',
-     'Correct. For an individual patient with a positive screening result, PPV is the metric that estimates the probability that disease is truly present.'
-   ],
-   cue: 'Sensitivity ≠ chance you have it. Positive result asks for PPV; SnNout needs a negative.',
+   ex: 'Sensitivity describes how often people with the condition test positive; reading it as the chance that a positive patient has the condition is confusion of the inverse. That chance is the positive predictive value, which depends on prevalence, so it cannot be read from the box, and with 68% specificity false positives can be common. The most tempting wrong answer agrees because 96% of diseased people test positive, which is true but answers the reverse question.',
+   why: ["This states sensitivity correctly, but it is the chance of a positive test given disease, not of disease given a positive test.","This reverses the mnemonic: a sensitive test helps rule out when negative (SnNout); ruling in relies on a highly specific test that is positive.","Specificity is the share of disease-free people who test negative; it is not the chance that a positive patient has the condition.","Correct. The chance after a positive result is the positive predictive value, which depends on prevalence as well as on the test."],
+   cue: 'Sensitivity is not the chance you have it; that is PPV, which depends on prevalence.',
    refs: [
      'SCR-6',
      'SCR-7',
@@ -2356,29 +2198,19 @@ const items = [
    concept: 'snnout-sppin',
    sec: 'pubh-tests',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0198',
    lec: 'pubh',
    type: 'mcq',
    fmt: 'not',
-   stem: "In Nahm's (2022) receiver operating characteristic (ROC) framework, two diagnostic assays for periodontitis each have an area under the curve (AUC) of 0.84. Which statement is NOT supported by that finding?",
-   choices: [
-     'Both assays outperform chance, located at 0.5 on the diagonal',
-     'Both assays share identical sensitivity at a given cutoff',
-     'Both assays fall in the good range of 0.8 to under 0.9',
-     'Both AUCs summarize performance globally across all cutoffs'
-   ],
+   stem: "Two diagnostic assays for periodontitis each have an area under the receiver operating characteristic (ROC) curve of 0.84. In Nahm's account of ROC curves, which statement is NOT supported by that finding?",
+   choices: ["Both assays discriminate better than chance would","Both assays have the same sensitivity at a given cutoff","Both assays have equal global discrimination across cutoffs","Both assays fall short of perfect discrimination"],
    answer: 1,
    fixed: false,
-   ex: "AUC is a global summary across all possible cutoffs, so it says nothing about sensitivity or specificity at an individual cutoff; two assays with the same AUC can still differ sharply, with one more sensitive and the other more specific. Under Nahm's grading scale, 0.84 falls in the good range (0.8 to under 0.9), and both outperform the 0.5 diagonal. The most tempting wrong pick is the good-range statement if someone forgets whether Nahm sets that lower boundary at 0.8 or 0.85.",
-   why: [
-     'True: a nondiscriminating test sits on the 45-degree diagonal with AUC 0.5, so 0.84 indicates clear discrimination above chance.',
-     'Correct. AUC does not describe sensitivity or specificity at any particular cutoff; two tests with identical AUCs can trade off higher sensitivity for lower specificity.',
-     "True: Nahm's (2022) grading table defines 0.8 ≤ AUC < 0.9 as good discrimination (with ≥ 0.8 generally acceptable).",
-     'True: an ROC curve plots sensitivity against 1 - specificity across every cutoff, and AUC summarizes that overall discriminating power.'
-   ],
+   ex: "AUC summarizes discrimination across all cutoffs, so equal AUCs do not mean equal sensitivity or specificity at any one cutoff; one assay may be more sensitive and the other more specific. An AUC of 0.84 is above the 0.5 of chance and below the 1.0 of a perfect test. The most tempting wrong pick is equal global discrimination, which is exactly what equal AUCs do show.",
+   why: ["Supported: an AUC of 0.5 marks no discrimination, so 0.84 indicates performance above chance.","Correct. This is not supported: AUC says nothing about sensitivity at a particular cutoff, and tests with similar AUCs can differ.","Supported: the AUC is a global measure of discriminating power, and both assays have the same value.","Supported: a perfect test has an AUC of 1.0, which 0.84 does not reach."],
    cue: 'Same AUC = same global score, NOT same sensitivity and specificity at a cutoff.',
    refs: [
      'SCR-10',
@@ -2401,22 +2233,12 @@ const items = [
    lec: 'pubh',
    type: 'mcq',
    stem: "A county considers routine universal screening of all adults at dental checkups using a rapid test for an asymptomatic oral condition. The condition is important, has a detectable early stage, and has accepted treatment, but screening everyone yields very few cases at high total cost relative to overall care spending. Using WHO's Wilson and Jungner screening framework (1968), which change best addresses this shortfall?",
-   choices: [
-     'Target selected high-risk adults instead of everyone',
-     'Treat a positive screening result as the final diagnosis',
-     'Run the universal campaign once rather than continuously',
-     'Offer the test only after advanced symptoms appear'
-   ],
+   choices: ["Screen high-risk adults as a continuing part of checkups","Screen high-risk adults once, in a single county campaign","Screen all adults with a cheaper but less accurate test","Screen all adults and accept a positive result as the diagnosis"],
    answer: 0,
    fixed: false,
-   ex: "Wilson and Jungner's ninth principle holds that case-finding expenses—diagnosis and treatment included—must stay proportionate to overall medical spending. Shifting from universal testing to selective screening of high-risk groups directly addresses low yield and excessive cost while keeping early detection intact. The most tempting wrong answer is running the campaign once, which might cut short-term expense yet violates the tenth principle that case-finding must be a continuing process.",
-   why: [
-     'Correct. Selective screening focuses rapid testing on high-risk groups, responding to the economic-balance principle when universal screening has very low yield relative to cost.',
-     'Screening sorts apparently well people who probably have disease from those who do not; it is not diagnostic, so positive or suspicious results require referral for diagnosis.',
-     "A single campaign violates Wilson and Jungner's tenth principle, which requires ongoing case-finding instead of a single standalone effort.",
-     "Waiting for advanced symptoms defeats screening's purpose of identifying unrecognized disease in apparently well people during a latent or early symptomatic stage (principle 4)."
-   ],
-   cue: 'Low yield + high cost? Narrow to high-risk (selective screening)—never drop referral or continuity.',
+   ex: "Wilson and Jungner's ninth principle asks that the cost of case-finding, including diagnosis and treatment, be economically balanced against medical care spending as a whole. Selective screening of high-risk groups addresses low yield and high cost while screening continues. The most tempting wrong answer targets the same groups but screens them once, against the principle that case-finding is a continuing process.",
+   why: ["Correct. Selective screening of high-risk groups improves the balance of case-finding cost against spending, and keeping it ongoing respects continuity.","Targeting helps the cost balance, but case-finding is meant to be a continuing process, not a once-and-for-all project.","A suitable test is itself one of the principles, and this change still screens the low-yield majority.","Screening only sorts probable from improbable disease; a positive result needs referral for diagnosis."],
+   cue: 'Low yield and high cost? Target high-risk groups, keep screening going, and still diagnose positives.',
    refs: [
      'SCR-13',
      'SCR-14'
@@ -2431,7 +2253,7 @@ const items = [
    concept: 'screening-criteria',
    sec: 'pubh-tests',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0200',
@@ -2469,7 +2291,7 @@ const items = [
    concept: 'measure-for-design',
    sec: 'pubh-measures',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0201',
@@ -2506,7 +2328,7 @@ const items = [
    concept: 'age-adjustment',
    sec: 'pubh-measures',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0202',
@@ -2547,29 +2369,19 @@ const items = [
    concept: 'untreated-decay-disparities',
    sec: 'pubh-oral-epi',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0203',
    lec: 'pubh',
    type: 'mcq',
-   stem: "An epidemiologist notes that Healthy People 2030 Objective OH-05 (NHANES 2013–2016 baseline: 9.1%) is lower than the 65–74 age-group edentulism rate in CDC's 2024 surveillance report (NHANES, 2017–March 2020) and concludes tooth loss jumped sharply. Which flaw invalidates that conclusion?",
-   choices: [
-     'OH-05 tracks adults aged 45 and older, not 65–74',
-     'OH-05 measures untreated root decay, not tooth loss',
-     'OH-05 counts only adults aged 75 years and older',
-     'OH-05 reports mean teeth lost, not full edentulism'
-   ],
+   stem: "A dentist notes that the Healthy People 2030 baseline for complete tooth loss in adults aged 45 and older (9.1%, NHANES 2013-2016) is below the rate for ages 65-74 in CDC's 2024 surveillance report (NHANES 2017-March 2020) and concludes that tooth loss jumped. Which flaw invalidates that conclusion?",
+   choices: ["The figures describe groups of different ages","The figures come from different survey years","The figures mix self-report with examination data","The figures mix dentate adults with all adults"],
    answer: 0,
    fixed: false,
-   ex: 'Healthy People 2030 Objective OH-05 combines all adults aged 45 years and older, whereas the CDC 2024 report breaks edentulism into narrower bands. Because younger middle-aged adults have far less edentulism (5.9% at 50–64 and 1.2% at 35–49 in NHANES 2017–March 2020), pooling from age 45 pulls OH-05 below the 65–74 rate of 11.4%. The tempting wrong choice is untreated root decay, which confuses OH-05 with Objective OH-04.',
-   why: [
-     'Correct. OH-05 pools adults 45 and older, mixing lower-prevalence middle-aged groups with older adults, so it cannot be compared directly to the 65–74 band.',
-     'This confuses OH-05 with OH-04, which tracks untreated root surface decay in adults aged 75 and older (baseline 21.4% in 2015–2016).',
-     'This also mixes up OH-05 with OH-04; OH-05 starts at age 45 rather than age 75, which lowers rather than raises the reported percentage.',
-     'OH-05 reports the percentage who lost all natural teeth, not a tooth count; mean permanent teeth remaining is a separate measure in the CDC report.'
-   ],
-   cue: 'Compare like age bands: HP2030 OH-05 = 45+, whereas CDC 2024 splits 35–49, 50–64, 65–74, 75+.',
+   ex: 'This objective (OH-05) covers adults aged 45 and older, while the CDC report splits them into narrower bands, with less edentulism at 50-64 (5.9%) than at 65-74 (11.4%). Including younger adults lowers the pooled figure, so the two numbers cannot show a jump; the 45-and-older figure for 2017-2020 is 8.9%. The most tempting wrong answer blames the different survey years, but comparing periods is how change is tracked.',
+   why: ["Correct. The objective pools everyone 45 and older, including ages with less edentulism, so it cannot be set against the 65-74 rate.","A change over time is measured across survey periods, so differing years do not by themselves break the comparison.","Both figures are NHANES estimates, and nothing given shows a change from examination to self-report.","Complete tooth loss is reported among all adults, not only dentate ones, so the denominators do not explain the gap."],
+   cue: 'Compare like age bands: HP2030 OH-05 is adults 45+; the CDC report splits 35-49, 50-64, 65-74 and 75+.',
    refs: [
      'OEP-7',
      'OEP-17'
@@ -2584,44 +2396,20 @@ const items = [
    concept: 'edentulism-by-age',
    sec: 'pubh-oral-epi',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-pubh-0204',
    lec: 'pubh',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 52 years old',
-     cc: '"A back tooth feels loose when chewing." (3 months)',
-     hx: [
-       'Hypertension; lisinopril 10 mg daily',
-       'Former smoker',
-       'Penicillin: rash'
-     ],
-     findings: [
-       'BP 124/78 mm Hg',
-       'UR: 2; UA: 1; UL: 3 (4.5 mm)',
-       'LL: X (tooth 19 only); LA: 2',
-       'LR: 3* (5 mm, tooth 30 furcation)'
-     ]
-   },
-   stem: 'Using PSR codes and the Indian Health Service (IHS) standard, which next step is indicated?',
-   choices: [
-     'Defer a full exam because no sextant reached code 4',
-     'Rescore the lower left sextant as code 0 first',
-     'Ignore the asterisk because mobility is not scored',
-     'Complete a comprehensive periodontal examination'
-   ],
+   pbox: {"patient":"Male, 52 years old","cc":"\"I'm overdue for a cleaning.\" (2 years)","hx":["Hypertension; lisinopril 10 mg daily","Former smoker","Penicillin: rash"],"findings":["BP 124/78 mm Hg","PSR upper: UR 2; UA 1; UL 3","PSR lower: LL 2; LA 1; LR 3*","Deepest sites: upper left 4.5 mm, lower right 5 mm"]},
+   stem: 'By the Indian Health Service (IHS) standard, which next step do these PSR scores indicate?',
+   choices: ["Comprehensive periodontal examination of the lower right sextant","Scaling and root planing of the two sextants scored 3","Prophylaxis and repeat screening in 1 year","Full-mouth comprehensive periodontal examination"],
    answer: 3,
    fixed: false,
-   ex: 'Under the IHS standard, a full periodontal examination is recommended when at least two sextants score code 3 or at least one sextant scores code 4. Here both the upper left (4.5 mm) and lower right (5 mm) sextants score code 3, so a comprehensive exam is warranted even without a code 4. The tempting wrong answer is waiting for a code 4, which overlooks the two-sextants-of-3 trigger.',
-   why: [
-     'Waiting for a code 4 misses half of the IHS threshold: two or more sextants with code 3 also warrant a full periodontal exam.',
-     'A sextant with fewer than two teeth (only tooth 19 remains) is properly coded X, not 0; code 0 means healthy sites with no pocket over 3.5 mm.',
-     'Unlike the basic CPI codes alone, PSR adds an asterisk specifically to flag findings such as tooth mobility and furcation involvement.',
-     'Correct. Two sextants scored code 3 (UL and LR), meeting the IHS threshold for a comprehensive periodontal examination.'
-   ],
-   cue: 'CPI/PSR full exam trigger (IHS): 2 sextants of 3 OR 1 sextant of 4; X = <2 teeth; * = furcation/mobility.',
+   ex: 'PSR screens each sextant, and the IHS standard calls for a full periodontal examination when at least two sextants score 3 or at least one scores 4. The upper left and lower right both score 3, so a full examination is due even without a code 4. The most tempting wrong answer examines just the lower right sextant because of its asterisk, which overlooks the second code 3.',
+   why: ["The asterisk flags a finding such as mobility or furcation, but two code 3 sextants call for a full examination, not one sextant.","PSR is a screening; treating from its codes without a comprehensive examination skips the fuller assessment it calls for.","A cleaning and later rescreening ignores that two code 3 sextants already meet the trigger for a full examination.","Correct. Two sextants score 3 (upper left and lower right), which meets the IHS threshold for a full periodontal examination."],
+   cue: 'IHS full exam trigger: two sextants of 3 or one of 4; PSR adds * for findings such as mobility or furcation.',
    refs: [
      'IDX-8',
      'IDX-9'
@@ -2636,7 +2424,7 @@ const items = [
    concept: 'cpi-psr-codes',
    sec: 'pubh-indices',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pubh-0205',
@@ -2686,7 +2474,7 @@ const items = [
    concept: 'plaque-and-gingival-indices',
    sec: 'pubh-indices',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0206',
@@ -2724,7 +2512,7 @@ const items = [
    concept: 'fluoridation-levels',
    sec: 'pubh-fluoride',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0207',
@@ -2762,29 +2550,19 @@ const items = [
    concept: 'school-sealant-programs',
    sec: 'pubh-fluoride',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0208',
    lec: 'pubh',
    type: 'mcq',
-   stem: "At a city council hearing on water fluoridation, one speaker cites CDC's ~25% cavity-reduction estimate while another cites the Cochrane 2024 review showing smaller, low-certainty post-1975 effects in primary teeth. How should the council interpret both summaries?",
-   choices: [
-     'They draw on different evidence; toothpaste may narrow gains',
-     "Cochrane's randomized trials refute CDC's observational data",
-     "CDC counts only children's teeth; Cochrane tracks only adults",
-     'Cochrane proved fluoridation yields zero benefit after 1975'
-   ],
+   stem: "At a city council hearing on water fluoridation, one speaker cites CDC's ~25% cavity-reduction estimate while another cites the Cochrane 2024 review showing smaller, low-certainty effects in primary teeth in post-1975 studies. How should the council interpret both summaries?",
+   choices: ["They rest on different evidence, and toothpaste may narrow the gain","The newer review likely supersedes CDC's figure, which can be retired","The review is probably firmer, since it rests on randomized trials","The review's low certainty means fluoridation now probably adds nothing"],
    answer: 0,
    fixed: false,
-   ex: "CDC's ~25% estimate and Cochrane's 2024 update come from different evidence sets rather than one directly refuting the other. Cochrane noted that benefits after 1975 may be smaller than before fluoride toothpaste became widespread, and processed foods and drinks can also diffuse fluoride across town lines (the halo effect). The tempting wrong answer claims Cochrane used randomized trials, but all 157 included studies were non-randomized.",
-   why: [
-     'Correct. The two summaries rely on different bodies of evidence, and Cochrane notes smaller post-1975 gains may reflect widespread fluoride toothpaste use.',
-     "Every one of the 157 studies in Cochrane's 2024 review used a non-randomized design, so it cannot be contrasted as randomized trials overturning CDC.",
-     "CDC's ~25% estimate covers both children and adults, while Cochrane's post-1975 findings focused on children's primary and permanent teeth.",
-     "Cochrane's primary-tooth estimate (about a quarter of a dmft) included both benefit and no benefit, and permanent-tooth findings were very uncertain—not proof of zero effect."
-   ],
-   cue: 'CDC (~25%) vs Cochrane 2024 (all 157 non-randomized): different evidence sets; post-1975 toothpaste narrows gains.',
+   ex: "CDC's figure of about 25% and the 2024 Cochrane update come from different evidence sets, so one does not refute the other. In studies after 1975, when fluoride toothpaste was widespread, the benefit may be smaller, with low certainty and an estimate that includes no benefit. The most tempting wrong answer treats the newer review as randomized evidence, although all 157 of its studies were non-randomized.",
+   why: ["Correct. The two come from different evidence sets, and benefits may be smaller since fluoride toothpaste became widespread.","The summaries come from different evidence sets, so the newer review does not simply replace or refute CDC's estimate.","All 157 studies in the 2024 review were non-randomized, so randomized trials cannot make it firmer.","Low certainty, with an estimate that includes no benefit, is not a finding that fluoridation adds nothing."],
+   cue: 'CDC (~25%) and Cochrane 2024 (non-randomized studies) differ in evidence; toothpaste may narrow gains.',
    refs: [
      'FLU-6',
      'FLU-7'
@@ -2799,7 +2577,7 @@ const items = [
    concept: 'fluoridation-effect-size',
    sec: 'pubh-fluoride',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    lec: 'pubh',
@@ -2808,36 +2586,14 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-27',
-   checked: null,
+   checked: SECOND2,
    id: 'b-pubh-0209',
-   pbox: {
-     patient: 'Female, 10 years old',
-     cc: '"My new state plan covers my kids, right?" (routine recall)',
-     hx: [
-       'Enrolled in a separate CHIP plan (not Medicaid-expansion CHIP)',
-       'Mild seasonal allergies; no medications',
-       'Parent works part time; household above Medicaid threshold'
-     ],
-     findings: [
-       'Mixed dentition; no cavitated caries',
-       'Two newly erupted permanent first molars need sealants'
-     ]
-   },
+   pbox: {"patient":"Female, 10 years old","cc":"Parent: \"Does our new state plan cover her teeth?\" (routine recall)","hx":["Enrolled in a separate CHIP plan (not Medicaid-expansion CHIP)","Mild seasonal allergies; no medications","Parent works part time; household above Medicaid threshold"],"findings":["Mixed dentition; no cavitated caries","Sound, unsealed permanent first molars with deep grooves"]},
    stem: 'Under federal law, what dental coverage must her state provide in this separate CHIP program?',
-   choices: [
-     'Required dental services or a benchmark plan',
-     'Mandatory EPSDT benefits as in Medicaid only',
-     'Emergency extractions and pain control only',
-     'Optional benefits with no federal minimum'
-   ],
+   choices: ["Preventive, restorative and emergency care, directly or by benchmark","Full EPSDT dental care, as for a child enrolled in the state's Medicaid","Preventive and emergency care, with restorations at the state's option","The same dental benefits the state provides to its Medicaid adults"],
    answer: 0,
-   ex: 'Under CHIPRA, every CHIP plan must include dental coverage. States operating a Medicaid-expansion CHIP must provide the full EPSDT benefit, whereas a separate CHIP must cover preventive, restorative, and emergency dental services either directly or through a benchmark dental package equal to the most popular federal employee dependent plan, state employee dependent plan, or commercial dental plan in the state. The most tempting wrong answer is mandatory EPSDT benefits, which applies to Medicaid enrollees under 21 and Medicaid-expansion CHIP rather than a separate CHIP.',
-   why: [
-     'Correct. A separate CHIP must cover preventive, restorative, and emergency dental care directly or through an approved benchmark package.',
-     'Full EPSDT benefits are required for Medicaid enrollees under 21 and Medicaid-expansion CHIP, not for a separate CHIP.',
-     'Federal law requires preventive, restorative, and emergency services in CHIP, not emergency-only care.',
-     "No federal minimum describes optional adult Medicaid dental benefits, not children's CHIP coverage."
-   ],
+   ex: 'Every CHIP program must include dental coverage. A Medicaid-expansion CHIP gives the full EPSDT benefit, while a separate CHIP must cover preventive, restorative and emergency care, directly or through a benchmark dental package. The most tempting wrong answer is full EPSDT care, which applies to Medicaid and Medicaid-expansion CHIP rather than a separate CHIP.',
+   why: ["Correct. A separate CHIP must cover preventive, restorative and emergency dental care, either directly or through a benchmark dental package.","Full EPSDT benefits come with Medicaid and Medicaid-expansion CHIP; she is in a separate CHIP.","Restorative care is not optional in a separate CHIP; its dental coverage has to restore teeth to health and function.","Adult Medicaid dental benefits are the state's choice and do not define what CHIP must cover for a child."],
    cue: 'Medicaid-expansion CHIP = EPSDT; separate CHIP = preventive/restorative/emergency or benchmark plan.',
    refs: [
      'FIN-4',
@@ -2886,7 +2642,7 @@ const items = [
    concept: 'dental-hpsa',
    sec: 'pubh-access',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pubh-0211',
@@ -2938,7 +2694,7 @@ const items = [
    concept: 'dental-plan-types',
    sec: 'pubh-access',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
 ];
 

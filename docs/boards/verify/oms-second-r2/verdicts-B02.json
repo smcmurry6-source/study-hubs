@@ -1,0 +1,188 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "high",
+        "detail": "The explanation and D's why line teach that agitation points to hypercarbia. ATLS teaching is the reverse: agitation suggests hypoxia and obtundation suggests hypercarbia. The MFX-2 claim misreads a compressed source sentence.",
+        "suggestion": "Change to 'agitation suggests hypoxia (obtundation suggests hypercarbia)' in the explanation, D's why line and the MFX-2 record."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "D 'Watching breathing rate and full sentences' is garbled, and 'Mistaking monitoring for delay leads here' is odd prose.",
+        "suggestion": "Write 'Monitoring breathing rate and ability to speak in sentences' and rewrite the why line plainly."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A and D say 'congenital defect' without 'heart', and C's 'with native disease' is meaningless.",
+        "suggestion": "Write 'congenital heart defect' and 'Bicuspid aortic valve under routine cardiology follow-up'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "No quoted line supports the keyed condition (residual defect at a prosthetic patch); the quotes cover valves and the 6-month rule.",
+        "suggestion": "Add the ADA list sentence for residual defects."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "No patient box.",
+        "suggestion": "Acceptable as a standalone item, or add a short box."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "With malocclusion, retromolar bruising, limited opening and a negative panoramic film, the explanation never says to refer to OMS or a hospital for CT. It implies plain films in a clinic without CT finish the workup.",
+        "suggestion": "State that he should be referred for CT and surgical evaluation, and that the second view is the next imaging step on site."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "'A second plain radiograph taken at right angles' does not say to what, and names no view; a panoramic image is not a single projection.",
+        "suggestion": "Name it: 'Add a posteroanterior mandible view'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Wait one week' and periapical films are throwaway options.",
+        "suggestion": "Offer a lateral cephalogram or occlusal film instead."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Pus and a 38.5 C fever make B obvious, and osteomyelitis at day 3 is not a serious competitor.",
+        "suggestion": "Acceptable; difficulty could be 1."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "'Under ADA guidance' attributes the keyed step to the ADA, but excision after nondiagnostic incisional biopsies comes from the AHNS review (BX-5). The cited ADA records cover only cytology, staining and light adjuncts.",
+        "suggestion": "Delete 'Under ADA guidance' from the stem."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and B are adjuncts and D repeats what has failed twice, so C follows easily.",
+        "suggestion": "Offer 'observe and re-examine in 3 months' in place of B."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A 39.7 C, tachycardic, lethargic patient with an eye swelling shut, against 'next week', 'send him home' and '48 hours', can be answered by common sense.",
+        "suggestion": "Use competing urgent actions, for example incise and drain then start IV-equivalent oral antibiotics with next-day review, or same-day oral surgery clinic."
+      },
+      {
+        "check": "key",
+        "severity": "medium",
+        "detail": "The picture suggests sepsis (fever, tachycardia, BP 102/68 in a hypertensive patient, lethargy), for which the explanation itself says to call emergency services. 'Send him to a hospital specialist' does not say so and could mean he drives himself while dizzy.",
+        "suggestion": "Make B 'Call 911 for emergency hospital transfer' and align the why line."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A UK guideline is named for a US board item.",
+        "suggestion": "Drop the guideline name and the 39.5 C framing from the stem."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "D is the only option that is a sign of the fracture and not a finding about the tooth, so it stands out as the exception without knowing the extraction indications.",
+        "suggestion": "Make the exception a tooth finding, such as 'a sound, firm tooth that helps stabilize the segments' or 'an intact restored crown'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A combines two findings although the stem says 'by itself'.",
+        "suggestion": "Use 'Purulent drainage' only."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "'Based on Pickrell's review' asks students to know an author's paper and suggests the answer depends on it.",
+        "suggestion": "Delete the phrase; ask 'Which additional fracture pattern is most likely?'"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The other three options are plainly damaging, so the item is very easy.",
+        "suggestion": "Acceptable at difficulty 1; a retraction suture tied tightly through the nodule would be a subtler distractor."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "'According to a Cochrane review and Ghosh 2022' asks students to know specific papers.",
+        "suggestion": "Ask 'Based on current evidence, which statement about the gel is accurate?'"
+      },
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The fatal hypersensitivity cases quoted from Ghosh followed socket irrigation, not the gel, and Cochrane says the gel does not appear to cause adverse effects. B and its why line present the deaths as a gel finding.",
+        "suggestion": "Word B as 'intra-socket chlorhexidine has rare severe allergy reports' and say in the why line that the fatal cases involved irrigation."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "0.2% chlorhexidine socket gel is not a US product.",
+        "suggestion": "Note this in the explanation."
+      }
+    ]
+  }
+]

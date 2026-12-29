@@ -1,0 +1,181 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "micro",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-micro-0178",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is direct recall of dimorphism; cognitive level 3 is generous.",
+          "suggestion": "Tag level 1 or 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0131",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A (50S) and B (30S) are opposing targets, so the exception must be one of them, and C and D say nearly the same thing (protein synthesis at the ribosome is slowed). The item collapses to a two-way choice.",
+          "suggestion": "Make it a positive question ('Which action would NOT ... ' replaced by 'Which target do the two drugs share?' with 30S, 50S, cell wall, DNA gyrase), or replace C and D with two distinct 50S effects such as blocking peptide elongation and bacteriostatic action."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'NOT be expected from either drug' can be read as 'not expected from one of the two'.",
+          "suggestion": "Write 'Which effect would NEITHER drug be expected to have?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0161",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation and why D say sucrose is first cleaved to free glucose, which then goes into dextran. Extracellular glucosyltransferase acts on sucrose itself, moving its glucosyl unit straight onto the growing glucan and releasing fructose; free glucose is not the substrate. This is why sucrose matters.",
+          "suggestion": "Say 'glucosyltransferase splits sucrose and adds its glucose unit directly to dextran, releasing fructose', and change why D to match."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0164",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D refers to residual plaque although the stem says the enamel is freshly cleaned, so it rules itself out.",
+          "suggestion": "Use 'Mineralization of the tooth surface by salivary calcium'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0160",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Is itself able to withstand heat' is awkward and longer than it needs to be.",
+          "suggestion": "'Its misfolded protein shape resists heat'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0154",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0166",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (cells turned into endospores) and C (cells outgrowing the killing) are weak, and D simply restates what the matrix is.",
+          "suggestion": "Offer a closer rival such as 'A negatively charged matrix that pumps the agent out of cells'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is a general restatement of the observation ('each surface favors a different species'), while the distractors commit to specific mechanisms.",
+          "suggestion": "Name a concrete surface property in the key, such as receptors and shedding, with parallel specific distractors."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

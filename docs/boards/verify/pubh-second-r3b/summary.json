@@ -1,0 +1,171 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pubh",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pubh-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation quotes a number needed to treat of 20 without saying that the trial's interval (0.49 to 1.15) includes no effect, so the figure is very uncertain.",
+          "suggestion": "Add one sentence: because the difference is not statistically significant, the true benefit could be nil, and 20 is only a point estimate."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (wider than 0.5) states an invented rule and is easy to discard.",
+          "suggestion": "Use a more plausible misreading, such as 'It lies mostly below 1, so the reduction is significant at the 0.05 level'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's 'than the toothpaste by itself' nearly states the answer to anyone who knows C means comparison.",
+          "suggestion": "Acceptable as a difficulty 1 item."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0114",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option holding all three elements and can be reached by combining A and C. Cognitive level 3 overstates a definition item.",
+          "suggestion": "Let one distractor also name all three elements but rank one above the others, and retag as level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0178",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option about the dentist's own patients; A, C and D all concern the trials or the pooled estimate.",
+          "suggestion": "Word one correct appraisal step around applicability of the trial patients so that 'patients' is not unique to the key."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0198",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'In Nahm's account of ROC curves' names a source author no candidate would know and suggests the answer depends on one writer's view.",
+          "suggestion": "Delete the phrase: 'Which statement is NOT supported by that finding?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0188",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0127",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the longest option and the only one built as 'X, but Y' with a two-part distinction; A, B and C are all 'claim, because reason', so the key stands out by form.",
+          "suggestion": "Make all four parallel, e.g. write D as 'Unimportant clinically, because 0.04 surfaces is a very small gain' or give the distractors the same 'significant, and...' shape."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem never says the 0.04-surface reduction is compared with the standard paste.",
+          "suggestion": "Add 'compared with the standard paste'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

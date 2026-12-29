@@ -1,0 +1,5 @@
+[
+{"id": "R01", "verdict": "pass", "issues": [
+ {"check": "current", "severity": "low", "detail": "The explanation gives the label's class warning only. Current AAP and CDC advice accepts short courses of doxycycline at any age when it is indicated (for example, rickettsial disease), so students should not read the age 8 limit as absolute for doxycycline.", "suggestion": "Add one sentence: 'Short courses of doxycycline are an accepted exception when it is the drug of choice.'"}
+]}
+]

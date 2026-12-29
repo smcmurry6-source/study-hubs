@@ -3,6 +3,13 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-29 · The second questions checked and published (#776)
+
+Sam: "yes, check the drafts after this PR", then "yes, rewrite the ten and fix the answer lengths too". 475 of the 547
+drafted second questions are published (1,678 in the hub), 39 that passed wait for room under the size guard, 32 did
+not pass and one was removed. Answer lengths no longer give the answer away. The [report](reviews/second-questions-2026-12-29.md)
+has the lists and what is left for Sam.
+
 ### 2026-12-29 · Question bank inventory (QB-01)
 
 Added a [read-only report and eight tests](bank/reports/QB-01.md). The checked build matches the planning
@@ -35,7 +42,7 @@ published questions were read against their facts and 222 changed: wrong or outd
 answers and choices guessable without the material. None was added, removed or renumbered. The changed questions went to
 fresh checkers in five rounds. The [report](reviews/audit-2026-12-29.md) lists what was fixed and what is left for Sam
 (ten questions still guessable, and the answer-length and answer-position patterns). The 547 unpublished drafts are next
-([task](../../vault/tasks/2026-12-29-boards-check-drafts.md)).
+([task](../../vault/tasks/done/2026-12-29-boards-check-drafts.md)).
 
 ### 2026-12-29 · Crown Harbor dialogue edition (DP-21b)
 

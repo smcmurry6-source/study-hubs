@@ -1,0 +1,340 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "physio",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-physio-0141",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint (loose partial denture) and 'no dental infections' play no part in the reasoning; the box is largely decorative.",
+          "suggestion": "Optionally tie the complaint to the bone change or trim the unused finding."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0147",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The clearance formula is listed under Current Findings, so the calculation is handed over (90/1); it also is not a finding. B and D fall to the division alone, and 110 mL/min in D has no computational path.",
+          "suggestion": "Remove the formula from the box; replace D with an option that keeps 90 mL/min, e.g. '90 mL/min, indicating filtration with no tubular transport'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "An excretion rate of 90 mg/min (about 130 g/day) is physiologically implausible for a study marker.",
+          "suggestion": "Use plasma 0.01 mg/mL and excretion 0.9 mg/min (same clearance)."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 3 and level 3 are generous for a one-step division and comparison with GFR.",
+          "suggestion": "Tag difficulty 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0143",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The stem says insulin 'promotes each hepatic process EXCEPT one', but the options are actions of their own ('Stimulating glycolysis', 'Inhibiting enzymes that break down glycogen'), so it reads as 'insulin promotes stimulating / promotes inhibiting'. Option B is not a process insulin promotes as worded.",
+          "suggestion": "Reword the stem to 'Insulin has each of these effects in the liver EXCEPT one', or make the options nouns: glycolysis; inhibition of glycogen breakdown; glucose synthesis from alanine; glycogen synthesis."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The tempting wrong answer confuses inhibiting glycogen breakdown with stimulating amino acid conversion' does not describe any identifiable error.",
+          "suggestion": "Delete it or say: students may pick B because it is an inhibitory effect, but it is still an insulin effect."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0139",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks about BOTH electron flow and ATP synthase; only keyed A addresses both. B covers only electron flow, C proton pumping and ATP synthase, D only ATP synthase, so the key can be picked by form.",
+          "suggestion": "Make all four parallel: electron flow stops/continues crossed with ATP synthesis stops/continues."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B ('accelerates to compensate without oxygen') and C ('normal output' with no oxygen) are not credible.",
+          "suggestion": "Use a plausible misconception, e.g. 'Electron flow stops but NADH and FADH2 keep ATP synthase turning'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Level 3 overstates a direct recall of the terminal electron acceptor.",
+          "suggestion": "Tag level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0145",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A carries the only absolute word ('never') and, like B, is contradicted outright by the box ('very little active drug enters systemic blood after oral dosing'); C (IV drug crossing the liver before reaching systemic blood) is self-evidently false. D is left without much knowledge.",
+          "suggestion": "Make each option compare both routes, e.g. key: oral low because of first pass, IV 100%; oral low because of poor intestinal absorption, IV 100%; both 100% because absorption is complete; both lowered by first pass."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem asks for a statement that compares IV and oral dosing, but no option actually compares the two.",
+          "suggestion": "Fixed by the parallel rewrite above."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0138",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem says the head is already 'detached', so C (breaks the myosin-actin attachment) and D (pulls the actin filament) are logically impossible, and B (refills an ATP storage pool) is not something done to a myosin head. Only A can be true, with no knowledge needed.",
+          "suggestion": "Drop 'detached' ('What is the immediate effect of ATP hydrolysis on the myosin head?') and use head-level distractors: releases the head from actin; drives the power stroke; exposes myosin-binding sites on actin."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'During sustained chewing in a skeletal muscle cell' is garbled.",
+          "suggestion": "'In a masseter muscle fiber during sustained chewing, ...'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0144",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A is about beta cells and contradicts 'very low circulating insulin'; D is about urine and blood, not why muscle and fat fail to take up glucose; C ('facilitated diffusion flips to pump') is self-contradictory. B is the only responsive option.",
+          "suggestion": "Use muscle/fat mechanisms that compete: the glucose gradient across the membrane reverses; cells stop responding to insulin despite high levels; sodium-glucose cotransport in the membrane stops."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0142",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C is ruled out by 'Elevated PTH' in the box, and D describes a non-process (PTH binds receptors, not channels); the D why line does not point this out.",
+          "suggestion": "Replace D with 'Bone resorption stimulated by PTH' or similar, or reword its why to say PTH acts through receptors that insert calcium channels."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0146",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "A one-step mass balance with all terms given is difficulty 1 rather than 2.",
+          "suggestion": "Tag difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0140",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A is internally contradictory (unchanged vessels 'matching' flow to air entry) and D calls the segment 'blocked' although the box says narrowed; the stem phrase 'preserve exchange efficiency' points toward C.",
+          "suggestion": "Make A 'They stay unchanged, so perfusion continues as before' and use 'narrowed' in D."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Localized narrowing' does not say that it is an airway that is narrowed.",
+          "suggestion": "'Localized airway narrowing ...'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0151",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (collagen transseptal fibers carrying pain impulses from tooth 31) and D (Sharpey's fibers turning into pain receptors) are obviously false, leaving only B against C.",
+          "suggestion": "Use plausible neural options, e.g. central sensitization of the trigeminal nucleus, or recruitment of additional pulpal C fibers."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0149",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box describes a 29-year-old woman and then 'Couple 1' and 'Couple 2' with no stated link to her; whose family history it is and whether she belongs to a couple is unclear. The couples are not her history, and her findings (broken composite) play no part.",
+          "suggestion": "Drop the patient box and put the two crosses in the stem, or tie them to her (e.g. her brother and his partner, her cousin and his partner)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0150",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for keyed D is garbled: 'and his Y chromosome to 0% transmission of X^D to sons.'",
+          "suggestion": "'An affected father passes X^D to 100% of daughters; sons receive his Y chromosome, so 0% receive X^D.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0148",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint of bleeding gums pulls toward vitamin K and plays no part in the answer; findings describe essentially healthy gingiva.",
+          "suggestion": "Use a neutral complaint."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "One-step recall of the fat-soluble vitamins is level 1, not level 2.",
+          "suggestion": "Tag cognitive level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

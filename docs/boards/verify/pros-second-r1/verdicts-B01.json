@@ -1,0 +1,79 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "Three options describe a complication and only A is 'asymptomatic' and 'routine'. General radiation-safety common sense picks A for 'CBCT is NOT recommended' without knowing the ACP or AAOMR guidance.", "suggestion": "Test the positive recommendation instead, for example 'Which image is recommended for routine follow-up of an asymptomatic implant?' with periapical radiograph (key), limited-field CBCT, multidetector CT, and MRI."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "The stem asks about 'this syndrome' but no syndrome has been named or mentioned in the box or stem, so the reference has nothing to point to.", "suggestion": "Write 'Her findings fit a classic syndrome. Which hard-palate mucosal finding also belongs to it?'"},
+      {"check": "giveaway", "severity": "low", "detail": "'Hyperplastic tuberosities' in the box echoes 'hyperplasia' in the key only, and A (epulis fissuratum, a flange lesion) is not a hard-palate finding.", "suggestion": "Replace A with another palatal finding, such as nicotine stomatitis or a palatal torus."},
+      {"check": "rationale", "severity": "low", "detail": "The explanation says this arrangement 'produces' combination syndrome; not every such patient develops it.", "suggestion": "Write 'is the setting for'."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "reject",
+    "issues": [
+      {"check": "key", "severity": "high", "detail": "The key treats a passing figure from one in vitro paper (cement 'may' add 20-60 µm) as the predictable post-cementation range for self-adhesive resin cement. Added gap depends on cement, seating force, die relief and method, and can be under 20 µm, so A (90-100 µm) is defensible.", "suggestion": "Drop the item. If the concept is wanted, write a new one on the commonly cited limit of acceptable marginal gap (about 120 µm) or on what an open margin risks."},
+      {"check": "ambiguity", "severity": "high", "detail": "The stem never gives the 20-60 µm increment, and 'Using literature citing McLean's 120 µm limit' points to no identifiable source. The item cannot be reasoned out; it needs recall of an obscure number. A uniform 90 µm gap measured at a chairside try-in is also not realistic.", "suggestion": "Do not require recall of a single study's increment."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "Every distractor carries an absolute ('eliminates the need', 'replaces the entire master cast', 'solely tooth-borne') and B is the only moderate statement, so test-wise elimination answers it.", "suggestion": "Use plausible rationales, for example: 'It records the abutment teeth and rests more accurately'; 'It records the ridge to increase the vertical dimension'; 'It improves fit of the framework to the guide planes'."},
+      {"check": "current", "severity": "low", "detail": "'Is recommended' overstates a technique whose clinical benefit over a good conventional impression is debated.", "suggestion": "Write 'why would an altered cast be made'."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {"check": "style", "severity": "medium", "detail": "The box reads 'Osteoarthritis; cetirizine 10 mg daily', which presents an antihistamine as the osteoarthritis drug, and no allergic condition is listed.", "suggestion": "Write 'Seasonal allergies; cetirizine 10 mg daily' on its own line, or give an osteoarthritis drug such as acetaminophen."},
+      {"check": "style", "severity": "low", "detail": "'(2 months)' after 'Ready for my denture try-in' has no meaning.", "suggestion": "Drop the duration."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "All three distractors are plainly harmful or senseless (leave the sulcus wet, switch to powdered latex, place ZOE cement before impressing). Rinsing is the only reasonable step, so the item is answered without knowing that ferric sulfate inhibits PVS.", "suggestion": "Use real alternatives: 'Air-drying the sulcus without rinsing'; 'Waiting 10 minutes after cord removal'; 'Applying a surfactant over the astringent residue'."},
+      {"check": "ambiguity", "severity": "low", "detail": "C omits that the sulcus must be dried after rinsing, which the explanation requires.", "suggestion": "'Rinsing the sulcus thoroughly, then drying it'."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {"check": "current", "severity": "medium", "detail": "The answer rests on two unnamed studies. Other meta-analyses have found that a history of periodontitis also raises implant failure, so B is defensible on current evidence, and the cue 'not proven loss' teaches too firm a negative.", "suggestion": "Ask 'Which part of her history is most strongly associated with implant failure?' and say that periodontitis mainly raises peri-implantitis risk, with some analyses also showing more implant loss."},
+      {"check": "style", "severity": "medium", "detail": "'Based on the 2013 meta-analysis and 2016 systematic review' names no authors or topic, so a student cannot know which works are meant.", "suggestion": "Remove the study references from the stem and keep them in the explanation."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "reject",
+    "issues": [
+      {"check": "tags", "severity": "medium", "detail": "The item tests one state's retention period and which party keeps the original under a numbered Florida statute. A national board does not test this, and students elsewhere could carry the 4-year rule into states where it differs. Changing it to a national principle would replace what is tested.", "suggestion": "Drop it, and if wanted write a new item on the general principle that the dentist must give the laboratory a signed written prescription and that retention rules are set by each state."},
+      {"check": "style", "severity": "low", "detail": "'Practice in Florida' sits in the patient's history, and 'for 2/4 years' in the options can read as applying to the laboratory only.", "suggestion": "Put the state in the stem and write 'both for 4 years'."}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "The item asks for recall of percentages to one decimal place from reviews named by author and year. This is not clinical knowledge and cannot be reasoned out.", "suggestion": "Use rounded, well-separated choices (for example about 98% and 94% against clearly wrong pairs) with no author names, or ask what she should be told: both exceed 90% at 5 years, and survival does not mean free of complications."},
+      {"check": "rationale", "severity": "low", "detail": "The explanation calls the two survivals broadly equivalent while the item drills their exact difference; the 94.4% is also specific to metal-ceramic FDPs, which the stem does not say.", "suggestion": "Say 'metal-ceramic' for the FDP and explain that the gap is small."}
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+[
+{"id": "R01", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "The two operative-note distances (release 3 mm, bone removal 5 mm mesial) let the key be read off by comparing numbers, and 'bone' in D echoes the second note.", "suggestion": "Show the finding less directly, for example a note that the release margin lies unsupported over the buccal bone window."}
+]}
+]

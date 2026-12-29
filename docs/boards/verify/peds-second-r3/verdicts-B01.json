@@ -1,0 +1,22 @@
+[
+{"id": "R01", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "B pairs the two textbook warning signs (changing account, older healing injuries) while the other options pair plainly innocent facts, so common sense answers it.", "suggestion": "Make one distractor pair a warning sign with an innocent fact, such as the changing account and the location of the cut."}
+]},
+{"id": "R02", "verdict": "pass", "issues": [
+ {"check": "tags", "severity": "low", "detail": "Direct recall of the reporting threshold; cognitive level 2 is generous.", "suggestion": "Tag cognitive level 1."}
+]},
+{"id": "R03", "verdict": "pass", "issues": [
+ {"check": "rationale", "severity": "low", "detail": "The explanation can leave the impression that findings may not be shared with the pediatrician without consent, although HIPAA separately permits disclosure for treatment.", "suggestion": "Add: 'Sharing with the pediatrician may be allowed for treatment, but that is a different provision.'"}
+]},
+{"id": "R04", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "D ('refuses treatment ... despite ready access') nearly restates the definition of dental neglect.", "suggestion": "Show the refusal through events, such as repeatedly not bringing the child although rides were arranged and confirmed."}
+]},
+{"id": "R05", "verdict": "pass", "issues": [
+ {"check": "style", "severity": "low", "detail": "These options end with periods, unlike the options in the other items.", "suggestion": "Remove the periods."}
+]},
+{"id": "R06", "verdict": "pass", "issues": []},
+{"id": "R07", "verdict": "pass", "issues": []},
+{"id": "R08", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "Saying that a banded appliance is on the lower right confirms for R05 that the space was still at risk, for a student who looks ahead.", "suggestion": "Accept it, since the item comes last, or keep the set in this order."}
+]}
+]

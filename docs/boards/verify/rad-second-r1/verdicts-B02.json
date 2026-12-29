@@ -1,0 +1,187 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem asks for the 'trade-off' and B is the only option made of two drawbacks; A is two advantages and D pairs a drawback with a benefit.",
+    "suggestion": "Ask 'which description best fits PSP systems?' or make two options pair different drawbacks."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'single-use nonreusable' in C is redundant.",
+    "suggestion": "'single-use plates'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The box says 'Tooth 19 extraction planned' but the findings, the stem and option B's extraction scenario are about tooth 29. Tooth 19 is on the other side, the patient's words say 'lower right', and nothing else refers to 19. It reads as a tooth-number error.",
+    "suggestion": "Change the history to 'Tooth 29 extraction planned for orthodontic reasons', or delete the line and word B as 'if this tooth were extracted'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation ends with an unrelated sentence on normal apical tissues and tenderness, and mentions palpation, which the box does not report.",
+    "suggestion": "Delete that sentence."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Each distractor is ruled out by the wording itself: A is absolute ('any'), C asks software to recover an unexposed area, and D contradicts the stated centered occlusal plane. B restates 'clear of all teeth'. No knowledge of cone cuts is needed.",
+    "suggestion": "Use competing fixes, e.g. 'Retake after realigning the position-indicating device', 'Accept it but crop and relabel it as a cone-beam artifact' or 'Replace the plate as permanently damaged'; make the student judge whether the clipped area matters (e.g. 'corner clips only the crown of the opposing third molar area, not a site under evaluation')."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Cognitive level 3 overstates a one-step recognition item.",
+    "suggestion": "Retag as level 2."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation says 'making the second option the main trap'. A positional reference is wrong once options are shuffled or relettered.",
+    "suggestion": "Say 'making the choice that pairs fewer photons with scattering at reduced energy the main trap', or 'confusing it with Compton scattering is the main trap'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only sweeping quantitative claim ('Most interactions ... full energy transfer') among three standard textbook sentences.",
+    "suggestion": "Optional: 'A typical emitted photon carries 80 keV from full energy transfer'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C is the only option that names the goal ('back into the focal trough'). D is self-evidently wrong ('deepen the occlusal curve') and A is excluded by the stated symmetry, so C can be picked without knowing which direction corrects narrowed incisors.",
+    "suggestion": "Make B and C parallel: 'Move the head farther forward in the bite groove' and 'Move the head farther back in the bite groove'; change D to 'Raise the chin until the occlusal plane is flat'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'shortened' can be read as vertical foreshortening; the point is horizontal narrowing and blur. The stem opening 'If repeating' is awkward.",
+    "suggestion": "'Incisors appear blurred and horizontally narrowed'; 'Which repositioning step is indicated for a repeat image?'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "high",
+    "detail": "A ('continue raising ... until noise disappears'), B ('restore anatomy absent from captured data') and C (monitor brightness reduces delivered dose) are absurd on their face, so D is the only possible action without knowing anything about exposure creep or PSP latitude.",
+    "suggestion": "Use realistic distractors, e.g. 'Keep the higher settings because the images now match the usual brightness', 'Set exposure from monitor brightness at each visit', 'Lower settings only for children and keep the new adult setting', with the key 'Return to the lowest exposure that gives diagnostic images, checked against the technique chart and exposure indicator'."
+   },
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "The key 'Audit machine settings rather than brightness to curb noise-driven doses' is garbled, names no corrective change and echoes the stem's 'brightness'.",
+    "suggestion": "Use the reworded key above."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'the underlying imaging issue' is vague, and the box never says the higher settings stayed in routine use.",
+    "suggestion": "State 'the higher settings are now used for all adults'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "B refers to 'the vertical band', but the findings describe only 'a shadow over the mandibular symphysis'; no vertical band is mentioned.",
+    "suggestion": "Write 'a vertical shadow over the mandibular symphysis' in Findings, or change B to 'Attribute the shadow to air above a lowered tongue'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "D is the only safe, two-sided option; A ('exclude all'), B ('observe') and C ('discharge') are plainly unsafe after trauma, so no imaging knowledge is needed.",
+    "suggestion": "Offer competing next steps, e.g. 'Repeat the panoramic with erect posture and stop if the step disappears', 'Add an occlusal radiograph only', 'Obtain CT', 'Review in one week if occlusion is normal'."
+   },
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation says 'a step defect cannot exclude an actual injury', which is garbled; the point is that the artifact explanation cannot exclude a fracture.",
+    "suggestion": "'Even so, attributing the step to artifact cannot exclude a real fracture after trauma'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Slumping and shifting during the scan is listed as patient history, and no clinical signs (occlusion, tenderness, paresthesia, opening) are given.",
+    "suggestion": "Move it to Findings as a technique note and add brief exam findings."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "D is the only hedged, sensible statement; B ('directly caused'), A ('safely ... zero-risk') and C ('sparing cellular DNA repair', which is not a counseling response) are easy to reject.",
+    "suggestion": "Make all four patient-facing replies of similar tone, e.g. a threshold reassurance, a 'dose is too low for the model to apply' reply, a 'the risk estimate shows how likely your bitewings caused it' reply, and the key."
+   },
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "'Low doses carry assumed risk, without proving exam causality' is cryptic and not something a dentist would say to this patient.",
+    "suggestion": "'We assume even small doses add a very small risk, but that cannot show your bitewings caused this cancer.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Current evidence' is asked for, but latency is not mentioned: a solid tumor about three years after bitewings is very unlikely to be radiation-induced, which is the most useful counseling point. The sources are an introductory physics text.",
+    "suggestion": "Drop 'and current evidence' or add a sourced latency sentence to the explanation."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'restorative needs pending oncology clearance' may suggest delaying dental care before head-and-neck radiotherapy.",
+    "suggestion": "'dental treatment planning being coordinated with oncology before therapy'."
+   }
+  ]
+ }
+]

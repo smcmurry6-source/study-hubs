@@ -1,0 +1,27 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Convergence cue: 'integrated dsDNA' appears in three options and 'complementary ssDNA' in two, so their overlap (B) can be guessed. The stem's 'provirus' also points to DNA and disposes of A.", "suggestion": "Use a balanced 2x2: ssDNA/dsDNA, ssDNA/ssRNA, dsDNA/dsDNA, dsDNA/ssRNA."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "The quoted risk ranges apply to a person who is not immune to hepatitis B. The stem never says so, and most dental hygienists are vaccinated, so the item implies these risks apply to any exposed worker.", "suggestion": "Add 'She has no immunity to hepatitis B' to the stem and one line in the explanation that vaccine responders are protected."},
+    {"check": "distractor", "severity": "low", "detail": "Hepatitis A blood is a weak option, and mentioning the hepatitis C update in the stem is unrelated to the keyed hepatitis B figures.", "suggestion": "Replace D with 'HIV-positive blood' and drop the parenthesis from the stem."},
+    {"check": "tags", "severity": "low", "detail": "This is recall of published percentages, not cognitive level 3.", "suggestion": "Cognitive level 1."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem says no bacteria survive, yet B says 'secreted by living cells' and C says 'during active binary fission', so both rule themselves out; D's 'lysed' echoes the stem.", "suggestion": "Name components only: lipid A, teichoic acid, O-antigen side chain (or peptidoglycan), an A-B exotoxin."},
+    {"check": "rationale", "severity": "low", "detail": "Why C says peptide bridges 'cross-link alternating sugars'; they link NAM units on neighboring glycan chains.", "suggestion": "'Peptide bridges link NAM units on neighboring chains.'"},
+    {"check": "style", "severity": "low", "detail": "The oral findings and blood pressure history play no part in the question.", "suggestion": "Trim the box or ask it as a plain stem."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "current", "severity": "high", "detail": "Chronic myelogenous leukemia is treated with tyrosine kinase inhibitors, not routine cytotoxic chemotherapy, and in chronic phase its neutrophils largely work and serious infection is uncommon. Calling them 'nonfunctional' cells that crowd out healthy ones is wrong teaching, even though the cited textbook says it.", "suggestion": "Change to acute myeloid leukemia on induction chemotherapy with a high white count made mostly of blasts; rewrite the explanation and why D to match."},
+    {"check": "giveaway", "severity": "high", "detail": "A, B and C are inherited primary defects that obviously do not fit a 58-year-old with leukemia on chemotherapy; D is the only acquired, generic option and restates the stem.", "suggestion": "Use defects an acquired state could plausibly cause, e.g. too few functional neutrophils (key), low antibody production, loss of CD4 T cells, complement consumption."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "A is the only option that mentions heat resistance, which is plainly why a sterilization test uses a spore; B, C and D are false statements about spores that few would pick.", "suggestion": "Give every option a resistance-based reason, e.g. 'resistant because they are metabolically active', 'resistant because of an outer membrane with lipopolysaccharide', 'resistant because they multiply during the cycle', 'resistant because they are dehydrated, dormant and protected by a cortex and coat' (key)."},
+    {"check": "rationale", "severity": "low", "detail": "'Confusing the process with germination reverses dormancy' is garbled. Steam autoclaves are tested with Geobacillus stearothermophilus; Bacillus atrophaeus is for dry heat and ethylene oxide.", "suggestion": "'Germination is the reverse process...'; name Geobacillus for the autoclave."}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "Common sense gets C: no single oral lesion diagnoses HIV. A contradicts the stem (biopsy already showed Epstein-Barr virus) and D is the only absolute ('exclusively') and contradicts the box.", "suggestion": "Ask for the next step: refer for HIV testing and immune evaluation (key); reassure with no follow-up; prescribe topical antifungal and review; excise as a premalignant lesion."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation never says plainly that this patient should be offered or referred for HIV testing.", "suggestion": "Add that sentence."}
+  ]}
+]

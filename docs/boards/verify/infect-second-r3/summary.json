@@ -1,0 +1,121 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "infect",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-infect-0145",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0114",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only arrangement that is plainly convenient and free, so common sense answers the item without knowing the OSHA wording.",
+          "suggestion": "Make one distractor closer, such as gloves stocked in the operatory with the employee charged the price difference, and tag difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0107",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The stem already says the standard is the one for routine, nonsurgical treatment water, so D ('it covers surgical irrigant only') contradicts the stem and can be struck without knowing anything.",
+          "suggestion": "Replace D with a live error, e.g. 'Only the handpiece is subject to it; syringe water is exempt' or 'Both meet it; the limit is 5,000 CFU/mL'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R04's stem asks how to make the operatories' water meet the standard, which tells a student who looks ahead that the current results fail it (rules out B and D here).",
+          "suggestion": "Reword R04 as 'which change should the practice make in response to these results'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box's 'Patient' is the dentist, and 'Thursday: surgical extraction of tooth 17' sits in his own history, so it can be read as his own tooth.",
+          "suggestion": "Write 'Scheduled in the practice Thursday: a patient's surgical extraction of tooth 17'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the only option that is sterile in both solution and delivery device, and B and D are plainly non-sterile, so it is nearly a two-option item.",
+          "suggestion": "Optionally make one distractor sterile saline delivered through the unit's handpiece line."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem ('so that its operatories' water meets the standard') shows the water currently fails, which narrows R03 for a student who looks ahead in the case set.",
+          "suggestion": "Word the stem as 'Which change should the practice make to its waterline care?'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the longest option and the only one that includes checking the result ('then retest the water').",
+          "suggestion": "Trim to 'Treat the lines with a germicide per its maker's protocol' or add a follow-up clause to another option."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

@@ -104,33 +104,21 @@ const items = [
 
   { ...BASE, id: 'b-perio-0107', case: 'c-perio-0002', phase: 'plan', checked: R3,
     stem: 'Three months after steps 1 and 2, he returns for reevaluation. Which finding calls for step 3 to be considered?',
-    choices: ['A 4 mm pocket at tooth 30 that does not bleed',
-      'A 5 mm pocket at tooth 21 that bleeds on probing',
-      'Bleeding at 8% of sites, all of them 3 mm or shallower',
-      'New 2 mm recession at tooth 24 after instrumentation'],
+    choices: ["A 5 mm pocket at tooth 30 that does not bleed","A 5 mm pocket at tooth 21 that bleeds on probing","Bleeding at 8% of sites, all of them 3 mm or shallower","Bleeding at 40% of sites, all of them 4 mm or shallower"],
     answer: 1,
-    ex: 'At reevaluation after steps 1 and 2, the endpoints of therapy are no pocket deeper than 4 mm that bleeds and no pocket of 6 mm or more; when they are missed, step 3 is considered, and when they are met, the patient moves to supportive care. These endpoints come from the EFP S3 guideline for stages I to III; the 2022 stage IV guideline uses the same steps and endpoints for the periodontal part of care, so they apply at every stage. A 5 mm pocket that bleeds misses the endpoint. The tempting wrong answer is the 4 mm pocket, which meets the endpoint because it does not bleed.',
-    why: ['A 4 mm pocket without bleeding meets the endpoint; supportive care follows.',
-      'Correct. A pocket over 4 mm that bleeds on probing misses the endpoint of therapy, so step 3 is considered.',
-      'The endpoints concern pockets over 4 mm that bleed or pockets of 6 mm or more; bleeding at shallow sites is not one of them.',
-      'Recession is not an endpoint criterion; the endpoints concern residual pocket depth and bleeding.'],
+    ex: 'At reevaluation after steps 1 and 2, the endpoints of therapy are no pocket deeper than 4 mm that bleeds and no pocket of 6 mm or more; when they are missed, step 3 is considered, and when they are met, the patient moves to supportive care. These endpoints come from the EFP S3 guideline for stages I to III; the 2022 stage IV guideline uses the same steps and endpoints for the periodontal part of care, so they apply at every stage. A 5 mm pocket that bleeds misses the endpoint. The tempting wrong answer is the 5 mm pocket that does not bleed, which still meets it.',
+    why: ["A 5 mm pocket that does not bleed is neither over 4 mm with bleeding nor 6 mm deep, so the endpoint is met.","Correct. A pocket over 4 mm that bleeds on probing misses the endpoint of therapy, so step 3 is considered.","The endpoints concern pockets over 4 mm that bleed or pockets of 6 mm or more; bleeding at shallow sites is not one of them.","Widespread bleeding shows inflammation remains, but with no pocket deeper than 4 mm the endpoints are still met."],
     cue: 'Endpoint: no pocket over 4 mm that bleeds, none 6 mm or more. Miss it, consider step 3, at any stage.',
     refs: ['PT-3', 'PT-12'], cc: 'CC22', cc2: ['CC36'], fk: 'FK7', fk2: ['FK6'], cog: 3, diff: 2,
     concept: 'therapy-sequence-and-reevaluation', sec: 'perio-therapy', hy: HY.reeval },
 
   { ...BASE, id: 'b-perio-0108', case: 'c-perio-0002', phase: 'dx', checked: R3,
-    stem: 'Which of his findings does Kwok and Caton\'s prognosis system weigh as a general factor, rather than a local one, in the prognosis of tooth 14?',
-    choices: ['A root concavity that holds plaque',
-      'Mobility of degree 1',
-      'Plaque on 55% of tooth surfaces',
-      'A 3 mm vertical bone defect'],
+    stem: 'In Kwok and Caton\'s system, which of these is a general factor rather than a local one when judging tooth 14?',
+    choices: ["Plaque-retentive root concavity","Parafunctional habit","Level of plaque control","Trauma from occlusion"],
     answer: 2,
-    ex: 'Kwok and Caton add general (patient-level) factors, such as compliance, plaque accumulation, smoking and diabetes, to local ones, such as probing depth, attachment loss, plaque-retentive anatomy, trauma from occlusion and mobility. Plaque on 55% of his tooth surfaces reflects his plaque control, a general factor that bears on every tooth; the root concavity, the mobility and the vertical defect belong to tooth 14 itself. The tempting wrong answer is the root concavity, which holds plaque but is part of the tooth\'s own anatomy.',
-    why: ['A root concavity that holds plaque is plaque-retentive anatomy of the tooth, a local factor.',
-      'Mobility is a local (tooth-level) factor, and it predicts tooth loss.',
-      'Correct. Plaque accumulation reflects his plaque control, a general factor in Kwok and Caton\'s system, as are smoking and diabetes.',
-      'Attachment and bone loss at the tooth are local factors that predict tooth loss.'],
-    cue: 'Kwok and Caton: local = the tooth (depth, attachment, anatomy, occlusal trauma, mobility); general = the person (plaque control, compliance, smoking, diabetes).',
+    ex: 'Kwok and Caton add general (patient-level) factors, such as compliance, plaque control, smoking and diabetes, to local ones, such as probing depth, attachment loss, plaque-retentive anatomy, trauma from occlusion, habits and mobility. His plaque control bears on every tooth, so it is general; a root concavity, a habit that loads teeth and occlusal trauma are weighed as local factors. The tempting wrong answer is the habit, which sounds like something about the patient, but the system lists habits with the local factors.',
+    why: ["A concavity that retains plaque is anatomy of the tooth, a local factor.","A habit belongs to the person, but Kwok and Caton list habits among the local factors that load the teeth.","Correct. Plaque control is a general factor in Kwok and Caton's system, as are compliance, smoking and diabetes.","Trauma from occlusion acts on particular teeth and is a local factor."],
+    cue: 'Kwok and Caton: local = depth, attachment, anatomy, occlusal trauma, habits, mobility; general = compliance, plaque control, smoking, diabetes.',
     refs: ['PR-1', 'PR-3', 'PR-4'], cc: 'CC22', cc2: ['CC37'], fk: 'FK6', cog: 3, diff: 1,
     concept: 'tooth-and-patient-prognosis-factors', sec: 'perio-prognosis', hy: HY.prognosis },
 
@@ -1846,22 +1834,12 @@ const items = [
        'Probing depths 2-3 mm; no attachment loss or mobility'
      ]
    },
-   stem: 'Per the 2012 ADA/FDA guide, what applies to ordering radiographs for periodontal evaluation today?',
-   choices: [
-     'Nonspecific gingivitis alone does not warrant periodontal images',
-     'Bleeding above 20% requires a full-mouth series',
-     'Recall patients need bitewings solely to screen gums',
-     'Bitewings are required yearly for all gingivitis cases'
-   ],
+   stem: 'Per the 2012 ADA/FDA guide, which statement about periodontal radiographs for him is correct?',
+   choices: ["Periodontal images are meant for disease beyond nonspecific gingivitis","Bleeding at over 20% of sites supports a full-mouth series of images","Periodontal images are deferred until a 24-month recall interval has passed","Gingival bleeding supports periapical images of the affected teeth"],
    answer: 0,
    fixed: false,
-   ex: 'Under the 2012 ADA/FDA radiograph selection guide, periodontal images depend on clinical judgment at sites with clinical signs of periodontitis beyond nonspecific gingivitis, with no fixed recall interval. This patient has gingivitis without attachment loss or caries indications. The tempting wrong answer is requiring a full-mouth series based on bleeding above 20%, a threshold the guide does not use.',
-   why: [
-     'Correct. The ADA/FDA guide excludes nonspecific gingivitis as a sole reason for periodontal radiographs, though other indications such as caries are judged separately.',
-     'The guide does not set a bleeding-percentage cutoff requiring a full-mouth series.',
-     'Recall radiographs are based on clinical judgment, not routine screening solely for nonspecific gingivitis.',
-     'The guide sets no fixed yearly interval for periodontal radiographs.'
-   ],
+   ex: 'Under the 2012 ADA/FDA guide, periodontal radiographs are a clinical judgment aimed at areas where disease other than nonspecific gingivitis can be seen clinically. He has gingival inflammation without attachment loss, and caries indications are judged separately. The most tempting wrong answer is a bleeding percentage that triggers a full-mouth series, which the guide does not set.',
+   why: ["Correct. Periodontal images are aimed at areas with clinically identified disease other than nonspecific gingivitis, which is all he has.","The guide sets no bleeding percentage that calls for a full-mouth series; need and type follow clinical judgment.","The guide names no set recall schedule for periodontal images, so no 24-month wait applies.","Bleeding from nonspecific gingivitis does not by itself justify periapical images of the involved teeth."],
    cue: "ADA/FDA guide: nonspecific gingivitis alone doesn't trigger periodontal radiographs, and there's no fixed interval.",
    refs: [
      'RAD-1'
@@ -1898,21 +1876,11 @@ const items = [
      ]
    },
    stem: 'Per the EFP S3 guideline, which treatment is recommended for tooth 19?',
-   choices: [
-     'Extract tooth 19 because of the furcation defect',
-     'Monitor the 6 mm pocket during supportive care alone',
-     'Perform periodontal regenerative surgery at tooth 19',
-     'Wait until a plaque cutoff under 10% is reached'
-   ],
+   choices: ["Repeat subgingival instrumentation without surgery","Open flap debridement without regenerative materials","Periodontal regenerative surgery of the furcation defect","Tunnel preparation to open the furcation for cleaning"],
    answer: 2,
    fixed: false,
-   ex: 'Under the EFP S3 guideline (R3.10), molars with Class II or III furcations and residual pockets should receive periodontal therapy, and furcation involvement is no reason for extraction. Specifically for mandibular molars with Class II furcations and residual pockets (R3.11), periodontal regenerative surgery is recommended. The tempting wrong answer is waiting for a plaque score under 10%, because the EFP hygiene prerequisite sets no fixed numeric plaque cutoff.',
-   why: [
-     'Furcation involvement is no reason for extraction; treated furcation molars survive reasonably well.',
-     'A residual 6 mm pocket with Class II furcation involvement calls for active periodontal therapy, not observation alone.',
-     'Correct. The EFP S3 guideline recommends periodontal regenerative surgery for mandibular molars with residual pockets and Class II furcation involvement.',
-     'Adequate self-performed hygiene is required before surgery, but the guideline sets no fixed numeric plaque-score cutoff.'
-   ],
+   ex: 'The EFP S3 guideline says furcation-involved molars (Class II or III) with residual pockets should be treated, and for Class II lesions in the mandible it recommends periodontal regenerative surgery. Plaque control is adequate, so surgery can be considered. The most tempting wrong answer is open flap debridement without regenerative materials.',
+   why: ["The recommendation for this defect is regenerative surgery, not another round of instrumentation.","Flap access without regeneration does not match the recommendation, which names regenerative surgery for this defect.","Correct. A lower molar with a Class II furcation and a remaining pocket is where the guideline recommends regenerative surgery.","A tunnel preparation is not what the guideline recommends for this defect; it names regenerative surgery."],
    cue: 'Mandibular molar + Class II furcation + residual pocket = regenerative surgery (EFP S3 R3.11).',
    refs: [
      'PR-6',
@@ -1976,37 +1944,14 @@ const items = [
    id: 'b-perio-0190',
    lec: 'perio',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 61 years old',
-     cc: '"My implant feels comfortable now." (8 weeks post-therapy)',
-     hx: [
-       'Implant crown at site 30 placed 5 years ago',
-       'Peri-implantitis treated nonsurgically 8 weeks ago (was 6 mm, 3 BOP sites)',
-       'Adequate oral hygiene; no drug allergies; nonsmoker'
-     ],
-     findings: [
-       'Implant 30: acceptable crown, no mobility',
-       'Probing depth 4 mm maximum; 0 sites bleeding on gentle probing',
-       'No suppuration; bone level stable versus prior radiograph'
-     ]
-   },
+   pbox: {"patient":"Male, 61 years old","cc":"\"My implant feels comfortable now.\" (8 weeks post-therapy)","hx":["Implant crown at site 30 placed 5 years ago","Peri-implantitis treated nonsurgically 8 weeks ago (was 6 mm, 3 BOP sites)","Adequate oral hygiene; no drug allergies; nonsmoker"],"findings":["Implant 30: acceptable crown, no mobility","Probing depth 5 mm maximum; 1 point bleeds on gentle probing","No suppuration; bone level stable versus prior radiograph"]},
    stem: 'Per the 2023 EFP guideline, what is the next step for implant 30?',
-   choices: [
-     'Perform access flap surgery for past bone loss',
-     'Transition to supportive peri-implant care',
-     'Remove the implant to stop further remodeling',
-     'Repeat weekly submarginal debridement indefinitely'
-   ],
+   choices: ["Proceed to access flap surgery at the implant","Move on to a program of supportive peri-implant care","Repeat the nonsurgical therapy and reevaluate again","Return to a routine annual dental recall"],
    answer: 1,
    fixed: false,
-   ex: 'Under the 2023 EFP S3 guideline, peri-implantitis care starts nonsurgically and is reevaluated before choosing surgery or supportive peri-implant care (SPIC). Surgery is recommended only if probing depth exceeds 5 mm or more than one site bleeds on probing. At 4 mm with zero bleeding sites, implant 30 meets both endpoints and moves to SPIC. The tempting wrong answer is access flap surgery because of historical bone loss.',
-   why: [
-     'Both nonsurgical endpoints (PD 5 mm or less, 1 or fewer bleeding sites) are met, so prior bone loss alone does not warrant surgery.',
-     'Correct. Following reevaluation with met nonsurgical endpoints, the EFP sequence progresses to supportive peri-implant care.',
-     'The implant is acceptable and clinically stable after initial therapy; removal is unwarranted.',
-     'Because endpoints are achieved, care moves to supportive peri-implant care rather than repeated active debridement.'
-   ],
-   cue: 'Nonsurgical peri-implantitis reevaluation: PD <=5 mm and <=1 BOP site -> supportive peri-implant care.',
+   ex: 'Under the 2023 EFP S3 guideline, surgery is recommended when the nonsurgical endpoints are not reached: a depth no greater than 5 mm and bleeding at no more than one point. Implant 30 meets both, so it moves to supportive peri-implant care. The most tempting wrong answer is flap surgery, chosen because a 5 mm pocket still bleeds.',
+   why: ["Surgery is recommended when the nonsurgical endpoints are missed, and 5 mm with one bleeding point meets them.","Correct. Depth of 5 mm or less with no more than one bleeding point meets the endpoints, so supportive care follows.","The endpoints are met at reevaluation, so another round of active therapy is not the next step.","Treated peri-implantitis moves into supportive peri-implant care, which ordinary annual recall does not replace."],
+   cue: 'Peri-implantitis reevaluation: PD 5 mm or less and 1 bleeding point or none means supportive care.',
    refs: [
      'PI-3',
      'PI-8',
@@ -2047,22 +1992,12 @@ const items = [
      ]
    },
    stem: 'Per the 2023 EFP guideline, how should the crown be managed during nonsurgical therapy?',
-   choices: [
-     'Keep the crown intact and clean only above the margin',
-     'Remove or modify the crown for access, since it is feasible',
-     'Remove the implant fixture rather than retrieving the crown',
-     'Postpone crown modification until after access flap surgery'
-   ],
+   choices: ["Keep the crown and add a local antimicrobial","Remove or modify the crown as part of this step","Keep the crown and use submarginal air polishing","Remake the crown after the nonsurgical reevaluation"],
    answer: 1,
    fixed: false,
-   ex: 'During the nonsurgical step for peri-implantitis, the 2023 EFP S3 guideline recommends prosthesis cleaning, removal, or modification—including controlling biofilm-retentive factors—whenever needed and feasible, along with supra- and submarginal instrumentation. Because this crown blocks cleaning and is screw-retained and retrievable, removing or modifying it is appropriate. The tempting wrong answer is leaving it untouched, which misses the exception when access is obstructed.',
-   why: [
-     'Cleaning only above the margin leaves submarginal biofilm untreated and ignores the obstructive crown contour.',
-     'Correct. Because the overcontoured crown blocks access and is retrievable, prosthesis removal or modification is indicated during nonsurgical therapy.',
-     'First-line care aims to retain an acceptable implant; removing the fixture skips nonsurgical therapy.',
-     'Biofilm-retentive prosthesis factors are addressed during the nonsurgical step, before deciding on surgery.'
-   ],
-   cue: 'Implant crown blocks access and is retrievable -> remove or modify it during nonsurgical therapy (EFP R7.2).',
+   ex: 'The 2023 EFP S3 nonsurgical step for peri-implantitis includes cleaning, removing or modifying the prosthesis whenever needed and feasible, along with instrumentation above and below the margin. This screw-retained crown blocks access and can be retrieved, so it should be removed or modified now. The most tempting wrong answer keeps the crown and tries to work around it.',
+   why: ["An antimicrobial does not change the contour that keeps the brush and instruments from reaching the implant.","Correct. This step includes removing or modifying a prosthesis when needed and feasible, and the screw-retained crown blocks access.","Air polishing under the margin still leaves the overcontoured crown blocking brushing and instrument access.","Prosthesis problems are handled during the nonsurgical step rather than put off until after reevaluation."],
+   cue: 'Crown blocks access and can come off: remove or modify it in the nonsurgical step.',
    refs: [
      'PI-3',
      'PI-8',
@@ -2102,23 +2037,13 @@ const items = [
        'No crown mobility; prior 2 mm bone loss unchanged'
      ]
    },
-   stem: 'Per the 2023 EFP guidelines, what is the most appropriate next step for implant 3?',
-   choices: [
-     'Proceed immediately to surgical therapy for the 6 mm pocket',
-     'Establish adequate oral hygiene before performing surgery',
-     'Delay surgery strictly until plaque drops below 5%',
-     'Move to supportive care without addressing hygiene'
-   ],
+   stem: 'Per EFP S3 guidance, what is the most appropriate next step for implant 3?',
+   choices: ["Perform flap surgery now and start hygiene instruction that week","Improve oral hygiene and then reevaluate before considering surgery","Add systemic antibiotics to debridement, then reevaluate","Start 3-month supportive care and drop further active treatment"],
    answer: 1,
    fixed: false,
-   ex: 'Although implant 3 fails the nonsurgical endpoints (PD over 5 mm and more than 1 bleeding site), the EFP S3 guideline recommends not performing periodontal or implant surgery in patients who do not achieve and maintain adequate self-performed oral hygiene. The tempting wrong answer is proceeding straight to surgery because the pocket is 6 mm, skipping the hygiene prerequisite.',
-   why: [
-     'Unmet endpoints indicate a need for surgery only when adequate self-performed oral hygiene is achieved and maintained.',
-     'Correct. EFP S3 recommends withholding periodontal and implant surgery until adequate self-performed hygiene is achieved and maintained.',
-     'The guideline sets no fixed numeric plaque-score cutoff such as 5%.',
-     'Active peri-implantitis remains unresolved; supportive care without correcting hygiene skips necessary disease control.'
-   ],
-   cue: 'Unmet peri-implant endpoint + poor hygiene = fix hygiene BEFORE surgery (no fixed plaque % cutoff).',
+   ex: 'Implant 3 misses the nonsurgical endpoints (depth no greater than 5 mm and bleeding at no more than one point), which would point toward surgery. However, EFP S3 guidance withholds periodontal and implant surgery from patients who do not achieve and maintain adequate self-performed oral hygiene. The most tempting wrong answer operates now while hygiene instruction is only starting.',
+   why: ["The missed endpoints point toward surgery, but adequate hygiene has to be achieved and maintained first, not merely started.","Correct. Surgery is not performed until adequate self-performed oral hygiene is achieved and maintained, so hygiene comes first.","Antibiotics do not satisfy the hygiene prerequisite, which is what stands in the way of the surgical step.","A 6 mm depth with bleeding at 3 sites is unresolved disease, so further treatment should not be closed off."],
+   cue: 'Missed peri-implant endpoints plus poor hygiene: fix hygiene before surgery.',
    refs: [
      'PI-3',
      'PI-10',
@@ -2194,37 +2119,13 @@ const items = [
    id: 'b-perio-0194',
    lec: 'perio',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 41 years old',
-     cc: '"Lower front teeth feel sensitive." (3 months)',
-     hx: [
-       'Impacted tooth 32 extracted (2024)',
-       'No medications; no allergies; nonsmoker'
-     ],
-     findings: [
-       'No interdental CAL',
-       'Tooth 31 distal: CAL 4 mm near extraction',
-       'Tooth 8 labial: 7 mm CAL, vertical root fracture',
-       'Tooth 11 facial: 3 mm recession, 1 mm PD (trauma)',
-       'Teeth 22 (CAL 4, PD 4 mm) and 27 (CAL 3, PD 4 mm), facial'
-     ]
-   },
-   stem: 'Which pair satisfies the 2017 periodontitis case definition?',
-   choices: [
-     'Tooth 31 distal CAL and tooth 11 facial CAL',
-     'Tooth 8 labial CAL and tooth 31 distal CAL',
-     'Tooth 22 facial CAL and tooth 27 facial CAL',
-     'Tooth 11 facial CAL and tooth 22 facial CAL'
-   ],
+   pbox: {"patient":"Female, 41 years old","cc":"\"Lower front teeth feel sensitive.\" (3 months)","hx":["Impacted tooth 32 extracted (2024)","No medications; no allergies; nonsmoker"],"findings":["No interdental CAL","Tooth 6 facial: CAL 3 mm, PD 2 mm","Tooth 8 labial: CAL 7 mm, vertical root fracture","Tooth 11 facial: 3 mm recession, PD 1 mm, toothbrush trauma","Tooth 22 facial: CAL 4 mm, PD 4 mm","Tooth 27 facial: CAL 3 mm, PD 4 mm","Tooth 31 distal: CAL 4 mm, PD 5 mm"]},
+   stem: 'Which pair of sites satisfies the 2017 periodontitis case definition?',
+   choices: ["Tooth 6 facial and tooth 22 facial","Tooth 27 facial and tooth 31 distal","Tooth 22 facial and tooth 27 facial","Tooth 6 facial and tooth 31 distal"],
    answer: 2,
    fixed: false,
-   ex: 'A patient qualifies as a periodontitis case either by interdental CAL at 2 or more non-adjacent teeth OR by buccal/oral CAL of 3 mm or more with pocketing over 3 mm at 2 or more teeth, excluding non-periodontal causes. Teeth 22 and 27 meet the buccal/oral rule (CAL 4 mm and 3 mm, both with 4 mm pockets). The tempting wrong answer pairs tooth 11 with tooth 22, but tooth 11 reflects traumatic recession with only a 1 mm pocket.',
-   why: [
-     'Both sites are excluded: tooth 31 sits next to a third-molar extraction, and tooth 11 has traumatic recession with a 1 mm pocket.',
-     'Both sites are excluded non-periodontal causes: vertical root fracture at tooth 8 and third-molar extraction at tooth 31.',
-     'Correct. Both teeth show buccal CAL of 3 mm or more with pocketing greater than 3 mm (4 mm) without non-periodontal causes.',
-     'Tooth 11 has traumatic recession and only a 1 mm pocket, so it does not meet the pocketing threshold over 3 mm.'
-   ],
+   ex: 'With no interdental CAL, a case needs buccal or oral attachment loss of at least 3 mm, plus pocketing over 3 mm, at two or more teeth, not explained by a non-periodontal cause. Teeth 22 and 27 qualify. The most tempting wrong answer uses tooth 6, whose attachment loss is large enough but whose 2 mm probing depth is not.',
+   why: ["Tooth 6 has 3 mm of CAL but only a 2 mm probing depth, so this pair supplies just one qualifying tooth.","The tooth 31 loss does not count, because loss distal to a second molar after third-molar extraction is non-periodontal.","Correct. Each facial site has CAL of at least 3 mm with pocketing over 3 mm and no non-periodontal explanation.","Tooth 6 lacks pocketing over 3 mm, and the tooth 31 loss is attributable to the third-molar extraction."],
    cue: 'No interdental CAL? Check buccal/oral CAL >=3 mm WITH PD >3 mm at >=2 teeth, excluding non-periodontal causes.',
    refs: [
      'PS-2'
@@ -2246,20 +2147,7 @@ const items = [
    id: 'b-perio-0195',
    lec: 'perio',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 56 years old',
-     cc: '"My back teeth feel sore when chewing." (2 months)',
-     hx: [
-       'All 4 third molars removed as a teenager',
-       '2 molars lost to periodontitis',
-       'No medications; no drug allergies; nonsmoker'
-     ],
-     findings: [
-       '26 teeth remaining; no bite collapse or mobility >=2',
-       'Subgingival restorations hide posterior CEJs (no CAL)',
-       'Worst site: radiographic bone loss into the middle third; max PD 6 mm'
-     ]
-   },
+   pbox: {"patient":"Male, 56 years old","cc":"\"My back teeth feel sore when chewing.\" (2 months)","hx":["All 4 third molars removed as a teenager","2 molars lost to periodontitis","No medications; no drug allergies; nonsmoker"],"findings":["26 teeth remaining; no bite collapse or mobility >=2","Subgingival restorations hide the CEJs, so CAL cannot be measured","Worst site: radiographic bone loss into the middle third; max PD 6 mm"]},
    stem: 'Which periodontitis stage matches his findings?',
    choices: [
      'Stage I',
@@ -2300,21 +2188,11 @@ const items = [
    lec: 'perio',
    type: 'mcq',
    stem: 'Which two tissues form the structure renamed in 2017 from biologic width?',
-   choices: [
-     'Junctional epithelium and supracrestal connective tissue',
-     'Sulcular epithelium and gingival connective tissue',
-     'Alveolar bone crest and periodontal ligament fibers',
-     'Gingival sulcus epithelium and alveolar mucosa'
-   ],
+   choices: ["Junctional epithelium and supracrestal connective tissue","Sulcular epithelium and supracrestal connective tissue","Junctional epithelium and principal periodontal ligament fibers","Sulcular epithelium and principal periodontal ligament fibers"],
    answer: 0,
    fixed: false,
-   ex: 'The 2017 periodontal classification renamed biologic width as supracrestal tissue attachment, consisting of the junctional epithelium and the supracrestal connective tissue. Margin placement into the connective-tissue part is linked to inflammation and loss of supporting tissue. The tempting wrong answer pairs the sulcus with the junctional epithelium, adding the sulcus space that lies coronal to the attachment.',
-   why: [
-     'Correct. Supracrestal tissue attachment comprises the junctional epithelium plus supracrestal connective tissue.',
-     'Sulcular epithelium lines the sulcus and is not part of the renamed attachment.',
-     'Alveolar bone crest and periodontal ligament fibers lie outside the supracrestal tissue attachment.',
-     'Alveolar mucosa and gingival sulcus epithelium are not the two tissues defining supracrestal tissue attachment.'
-   ],
+   ex: 'The 2017 classification renamed biologic width as supracrestal tissue attachment, made of junctional epithelium and supracrestal connective tissue. Margins placed into its connective-tissue part are associated with inflammation and loss of support. The most tempting wrong answer swaps in the sulcular epithelium, which lines the sulcus and is not part of the attachment.',
+   why: ["Correct. Supracrestal tissue attachment is the junctional epithelium plus the supracrestal connective tissue.","The connective tissue is right, but the epithelial part is the junctional epithelium rather than the sulcular epithelium.","The epithelial part is right, but the connective part is the supracrestal connective tissue, not the periodontal ligament.","Neither part matches: the attachment is junctional epithelium and supracrestal connective tissue."],
    cue: 'Supracrestal tissue attachment = junctional epithelium + supracrestal connective tissue.',
    refs: [
      'PS-11'
@@ -2336,35 +2214,13 @@ const items = [
    id: 'b-perio-0197',
    lec: 'perio',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 64 years old',
-     cc: '"Two back teeth bother me on opposite sides." (1 month)',
-     hx: [
-       'Stage III periodontitis; currently in Step 2 therapy',
-       'Hyperlipidemia; atorvastatin 10 mg daily',
-       'No known drug allergies; nonsmoker'
-     ],
-     findings: [
-       'Tooth 30: vital, restorable, Class II furcation, 6 mm pocket, mobility 0',
-       'Tooth 15: nonrestorable, severe bone loss, judged hopeless'
-     ]
-   },
-   stem: 'Per the EFP S3 guideline, which extraction approach applies to teeth 15 and 30?',
-   choices: [
-     'Consider extracting tooth 15 only, retaining tooth 30',
-     'Extract both teeth early before completing nonsurgical therapy',
-     'Extract tooth 30 for its furcation and retain tooth 15',
-     'Defer extracting tooth 15 until supportive care begins'
-   ],
+   pbox: {"patient":"Female, 64 years old","cc":"\"Two back teeth bother me on opposite sides.\" (1 month)","hx":["Stage III periodontitis; currently in Step 2 therapy","Hyperlipidemia; atorvastatin 10 mg daily","No known drug allergies; nonsmoker"],"findings":["Tooth 30: occlusal amalgam, Class II furcation, 6 mm pocket, mobility 0","Tooth 15: severe bone loss; prognosis recorded as hopeless"]},
+   stem: 'Per the EFP S3 guideline, which plan is appropriate for teeth 15 and 30 during the current step?',
+   choices: ["Consider extracting tooth 15 now and keeping tooth 30","Consider extracting teeth 15 and 30 now to simplify later therapy","Consider extracting tooth 30 now and reassessing tooth 15 later","Consider no extraction until supportive periodontal care begins"],
    answer: 0,
    fixed: false,
-   ex: 'Under the EFP S3 guideline, extraction may be considered at any step of therapy for teeth judged hopeless (tooth 15). By contrast, furcation involvement is no reason for extraction, and treated furcation molars survive reasonably well (tooth 30). The tempting wrong answer extracts both teeth early, ignoring the distinction between hopeless and questionable/furcation-involved teeth.',
-   why: [
-     'Correct. EFP S3 permits extraction of hopeless teeth at any step while stating that furcation involvement alone is no reason to extract.',
-     'Early extraction of a vital, restorable furcation-involved molar is discouraged; only hopeless teeth are considered for extraction.',
-     "This reverses the guideline: hopeless tooth 15 qualifies for extraction, whereas tooth 30's furcation is not a reason to extract.",
-     'EFP S3 allows extraction of hopeless teeth at any step of therapy rather than requiring delay until supportive care.'
-   ],
+   ex: 'The EFP S3 guideline allows extraction to be considered at any step for teeth with a hopeless prognosis, so tooth 15 can be addressed during step 2. Molars with Class II furcation involvement and residual pockets should be treated, and the furcation is no reason to extract tooth 30. The most tempting wrong answer removes both teeth to simplify care.',
+   why: ["Correct. A hopeless tooth may be considered for extraction at any step, while furcation involvement is no reason to remove tooth 30.","The Class II furcation on tooth 30 is not a reason to extract it; that molar should receive periodontal therapy.","This removes the furcation molar, which should be treated, and postpones the tooth recorded as hopeless.","Extraction of a hopeless tooth is not tied to supportive care; it may be considered at any step."],
    cue: 'EFP S3: hopeless tooth may be extracted at any step; furcation involvement is no reason to extract.',
    refs: [
      'PR-5',
@@ -2404,23 +2260,13 @@ const items = [
        'Generalized supragingival and subgingival calculus'
      ]
    },
-   stem: 'Per ADA guidance, how is scaling and root planing expected to affect her A1C?',
-   choices: [
-     'No change, because the link is strictly one-way',
-     'A temporary rise in A1C lasting roughly 6 months',
-     'Normalization of A1C replacing diabetes medications',
-     'Lower A1C at 3 months, with further drop at 6 months'
-   ],
+   stem: 'She asks whether her gum treatment should wait until her diabetes is better controlled. Which answer is best?',
+   choices: ["Yes, wait until her A1C is below 7% before any scaling","Yes, wait until her next A1C shows that it has fallen","No, and treating her gums can then replace her metformin","No, and treating her gums now may help to lower her A1C"],
    answer: 3,
    fixed: false,
-   ex: 'Diabetes and periodontitis have a bidirectional relationship: periodontitis is linked to higher A1C in type 2 diabetes, and scaling and root planing lowers A1C at 3 months, with even greater reduction at 6 months. The tempting wrong answer claims no change because periodontal disease only results from diabetes rather than also worsening glycemic control.',
-   why: [
-     'The relationship is bidirectional, so treating periodontitis helps lower A1C rather than leaving it unchanged.',
-     'Scaling and root planing reduces A1C rather than raising it.',
-     'Periodontal therapy lowers A1C as an adjunct to medical care; it does not cure diabetes or replace medications.',
-     'Correct. ADA guidance notes scaling and root planing lowers A1C at 3 months, with even more reduction by 6 months.'
-   ],
-   cue: 'SRP and type 2 diabetes: A1C drops at 3 months, and drops even more at 6 months.',
+   ex: 'Diabetes and periodontitis affect each other: periodontitis is linked to higher A1C, and scaling and root planing lowers it, by about 0.4 percentage points at 3 to 4 months. Nonsurgical treatment is therefore part of the answer to her poor control, not something to put off until control improves. The tempting wrong answer waits for an A1C under 7%, a common care goal, which would delay a treatment that can help her get closer to it.',
+   why: ["Treatment itself helps lower A1C, so waiting for the goal first gets the order backward.","Waiting for A1C to fall on its own withholds a treatment that helps lower it.","Periodontal treatment adds to diabetes care; it does not replace her medication.","Correct. Scaling and root planing lowers A1C in type 2 diabetes, about 0.4 points at 3 to 4 months, so it can go ahead now."],
+   cue: 'At an A1C of 8.4%, treat the gums now; treatment helps lower it.',
    refs: [
      'DM-7'
    ],
@@ -2442,23 +2288,13 @@ const items = [
    lec: 'perio',
    type: 'mcq',
    fmt: 'not',
-   stem: 'Which statement about periodontal prognosis systems is NOT supported by the cited studies?',
-   choices: [
-     'They predict kept teeth better than lost teeth',
-     'Specificity and negative predictive value are good',
-     'Questionable ratings fail more often than hopeless ones',
-     'Sensitivity and positive predictive value are high'
-   ],
+   stem: 'Which statement about periodontal tooth prognosis ratings is NOT accurate?',
+   choices: ["Worst-category teeth are lost far more often than best-category ones","Loss predictions fail more often for questionable than hopeless teeth","A forecast that a tooth will be kept is seldom wrong","They correctly flag most teeth that will later be lost"],
    answer: 3,
    fixed: false,
-   ex: 'Prognosis systems are better at identifying teeth that will be retained than predicting teeth that will be lost. Across supportive-care cohorts, specificity and negative predictive value were good while sensitivity and positive predictive value were low. Older studies also showed higher false-loss prediction rates for questionable teeth (37%-74%) than hopeless teeth (19.6%-38%). The tempting wrong answer confuses good specificity/NPV with high sensitivity/PPV.',
-   why: [
-     'Supported: predictions that a tooth would survive failed only 0.46% to 2% of the time.',
-     'Supported: the 5-year UK supportive-care cohort found good specificity and negative predictive value.',
-     'Supported: loss predictions failed 37%-74% of the time for questionable teeth versus 19.6%-38% for hopeless teeth.',
-     'Correct. Sensitivity and positive predictive value were low across all tested systems, not high.'
-   ],
-   cue: 'Perio prognosis stats: good Spec/NPV (kept teeth), LOW Sens/PPV (lost teeth).',
+   ex: 'Prognosis systems are better at picking out teeth that will stay than teeth that will be lost. In a 5-year supportive care cohort, specificity and negative predictive value were good while sensitivity and positive predictive value were low. The much higher loss rate in the worst category can tempt you to think the ratings catch most lost teeth, but they do not.',
+   why: ["Accurate: in supportive care, worst-category teeth were lost many times as often as best-category teeth.","Accurate: older studies found loss wrongly predicted more often for questionable teeth than for hopeless ones.","Accurate: forecasts that a tooth would survive failed in only about 2% of cases or fewer.","Correct. Sensitivity for tooth loss is low; these ratings are much better at identifying teeth that will stay."],
+   cue: 'Periodontal prognosis: good at \'kept\', poor at \'lost\' (low sensitivity).',
    refs: [
      'PR-2'
    ],

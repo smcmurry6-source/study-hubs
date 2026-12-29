@@ -1,0 +1,50 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Keyed C is the only hedged statement ('should be considered'). A, B and D make flat claims (a fixed fast 'replaces' the table, the table 'excludes' adults over 50, minimums 'guarantee' an empty stomach), so C can be picked by wording alone.",
+        "suggestion": "Ask for an action with even wording, e.g. A: 'Proceed, since 2-hour and 6-hour minimums are met'. B: 'Require an 8-hour fast from clear liquids'. C: 'Assess GI symptoms and dose phase, and modify fasting if needed'. D: 'Proceed under standard rules because she takes it weekly'."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The rationale never says what a modification looks like. The 2024 multisociety GLP-1 guidance turns on GI symptoms and dose escalation (e.g. 24-hour liquid diet for higher-risk patients), and the box gives neither.",
+        "suggestion": "Add GI symptom and dose-phase findings to the box and one sentence on this to the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem says the dentist has no sedation training, no additional BLS-trained staff and no positive-pressure oxygen, then asks what to do. Referral is evident without knowing any ADA requirement, and B is ruled out by the stem itself.",
+        "suggestion": "Make the student find the gap: the dentist has training and a BLS-trained assistant but the positive-pressure oxygen system is out of service (options: proceed with pulse oximetry, proceed with nasal cannula oxygen, defer sedation until positive-pressure oxygen is available, halve the dose), or ask which items ADA requires before minimal sedation."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "'Two visits halted despite muscle relaxation' can be read as a muscle-relaxant drug rather than progressive muscle relaxation. Option D has the same wording.",
+        "suggestion": "'despite progressive muscle relaxation exercises'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A and C say nearly the same thing (the dentist need not be present), so both can be dropped together.",
+        "suggestion": "Replace C with 'Moderate rules apply only if she stops responding to her name'."
+      }
+    ]
+  }
+]

@@ -1,0 +1,137 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Stress dry mouth is mainly central inhibition of parasympathetic output; the item teaches only the sympathetic drive as the cause of the thick saliva.",
+    "suggestion": "Add one sentence that reduced parasympathetic outflow also cuts the watery component."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A and B pair a ganglion with the wrong division's receptor, so they are self-inconsistent and weak.",
+    "suggestion": "Acceptable as a 2 x 2; optionally use alpha-1 as a third receptor."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem cites 'throat-and-ear pain', but the box reports only ear pain on swallowing.",
+    "suggestion": "Put throat pain in the chief complaint."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'with near-fainting' does not read as the patient's own words.",
+    "suggestion": "Use 'and I almost pass out'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C says V3 does not mediate these symptoms but omits that V3 (auriculotemporal) also reaches the ear, which is why a student might pick it.",
+    "suggestion": "Say that V3 ear sensation does not cover the tonsil or carotid sinus."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The mylohyoid nerve is usually given off by the inferior alveolar nerve, so it is a branch of a branch of the posterior division; the explanation lists it 'alongside' the inferior alveolar nerve.",
+    "suggestion": "Say 'the mylohyoid nerve, given off by the inferior alveolar nerve'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation speaks of anterior and posterior divisions at the foramen ovale, then says V3 divides about 1 cm lower.",
+    "suggestion": "Note that the two fiber bundles are already separable at the foramen, before the trunk visibly splits."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The item sits in the TMJ case set but uses nothing from the patient.",
+    "suggestion": "Tie the stem to her jaw position sense or make it a standalone item."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A is a motor nucleus and cannot hold sensory cell bodies, so it is easily struck.",
+    "suggestion": "Replace with 'Trigeminal (semilunar) ganglion' and adjust the stem's opening clause, or keep as is."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The chief complaint says the left eye 'feels gritty', but the findings show the left cornea is anesthetic; an insensate cornea does not produce grittiness. The complaint also suggests a dry or exposed eye and pushes students toward CN VII.",
+    "suggestion": "Change the complaint to something consistent with corneal anesthesia, e.g., 'My left eye looks red, but it does not hurt'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A tennis-ball blow causing isolated loss of corneal (nasociliary) sensation is an unlikely mechanism.",
+    "suggestion": "Use a more plausible V1 lesion, or add reduced sensation on the left forehead."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Lets fibers escape this block' points readily to an accessory foramen.",
+    "suggestion": "Ask which anatomic feature best explains the incomplete anesthesia."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The memory cue uses the undefined abbreviation SLDCF.",
+    "suggestion": "Write 'superficial layer of deep cervical fascia'."
+   }
+  ]
+ }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {"check": "rationale", "severity": "low", "detail": "Key B says pulpal nerves transmit nociception 'without any form of proprioception'. The absolute wording is stronger than needed (intradental mechanosensitive fibers are described) and stands out in the keyed option.", "suggestion": "Reword B to '...whereas pulpal nerves are mainly nociceptive and lack the proprioceptors needed for localization'."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {"check": "rationale", "severity": "low", "detail": "The explanation and cue credit the higher permeability of deep dentin to tubule diameter only. Tubule density (number per mm2) also rises markedly toward the pulp and is an equal part of the standard explanation.", "suggestion": "Add to the explanation and memory cue that tubules are both wider and more numerous per unit area near the pulp."},
+      {"check": "rationale", "severity": "low", "detail": "Why B and the explanation call reparative dentin simply tubule-free; it is usually described as atubular or with sparse, irregular tubules.", "suggestion": "Say 'has few, irregular or no tubules'."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "A is the only option with stone-promoting chemistry (alkaline, high in calcium and phosphate). B (thin serous), C (acidic, systemic calcium disorder) and D (acidic, low mineral content) each rule themselves out without any knowledge of duct anatomy or gland composition.", "suggestion": "Cross the features so more than one option is mineral-rich or alkaline, e.g. B 'A long, horizontal duct draining alkaline, serous saliva high in calcium and phosphate'; C 'A short, downward-sloping duct draining alkaline, mucinous saliva high in calcium and phosphate'; D 'A long, upward-sloping duct draining acidic, serous saliva low in mucin'. Update the why lines to match."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {"check": "key", "severity": "medium", "detail": "Key C (also the explanation and memory cue) says that after looping beneath the duct the lingual nerve 'ascends medially onto the hyoglossus muscle'. In standard descriptions the nerve lies on hyoglossus above the duct posteriorly, crosses lateral then inferior to it near the anterior border of hyoglossus, and ascends medial to it on genioglossus into the tongue. The lateral-then-beneath relation is right; the final muscle is not.", "suggestion": "Change C to 'Passes lateral to the duct, loops beneath it, and ascends medial to it into the tongue'; end B the same way, and correct the explanation, why C and the memory cue (genioglossus if a muscle is named)."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {"check": "tags", "severity": "low", "detail": "This is direct recall that the chorda tympani joins the lingual nerve; cognitive level 3 and difficulty 3 look overstated.", "suggestion": "Retag as cognitive level 2, difficulty 2."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "R07 has just established a lingual nerve injury, and this stem says taste and touch are preserved. B and D both route sensation through the injured lingual nerve, so they are eliminated by logic alone. The intended trap (circumvallate papillae lie anterior to the sulcus, so is general sensation V3?) is never tested, and only CN X versus CN IX remains.", "suggestion": "Remove the preserved-after-injury framing and make the item independent of R07, e.g. ask which innervation supplies the circumvallate papillae during a baseline or screening exam before any nerve injury, or move it before the injury items."},
+      {"check": "rationale", "severity": "low", "detail": "Why C assigns the foliate papillae wholly to CN IX; the anterior foliate papillae also receive chorda tympani fibers.", "suggestion": "Drop 'the lateral foliate papillae' or say 'most foliate papillae'."}
+    ]
+  }
+]

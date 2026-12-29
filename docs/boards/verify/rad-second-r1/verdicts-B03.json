@@ -1,0 +1,50 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem is long, and in C 'doff' is jargon and 're-cover' is easily read as 'recover'.",
+    "suggestion": "'if unsoiled, remove gloves, perform hand hygiene, and place a new barrier'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only noninvasive option in an asymptomatic patient, so it can be chosen without recognizing florid cemento-osseous dysplasia.",
+    "suggestion": "Optional: replace D with a second low-intervention choice, e.g. 'Start prophylactic antibiotics and reassess', or ask for the diagnosis and management together."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Periodic observation with routine follow-up' is redundant.",
+    "suggestion": "'Periodic clinical and radiographic follow-up'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The box never says the lesion is multilocular, yet the explanation says ameloblastoma shares 'the ... scalloped multilocular pattern' and why-A begins 'A multilocular mandibular radiolucency'.",
+    "suggestion": "Add 'multilocular' to the CBCT line, or remove 'multilocular' from the explanation and why-A."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The complaint is food catching between upper LEFT teeth, but the findings jump to a CBCT of the RIGHT posterior mandible and ramus with no reason for that scan. The case reads as incoherent and suggests CBCT without an indication.",
+    "suggestion": "Add 'Screening panoramic image showed a lucency around tooth 32; CBCT obtained to define its extent', or change the complaint to one that leads to that image."
+   }
+  ]
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A is eliminated by the stem (a BLS-certified assistant is already present), and C's 'pulse oximetry as backup' is muddled because a monitor cannot back up an oxygen supply, so the item is close to a B-versus-D choice.",
+    "suggestion": "C: 'Sedate today, relying on continuous pulse oximetry to detect any desaturation'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Oral sedation is first mentioned in the question itself, and the box gives no weight, height, BMI or escort home, which ADA preparation expects.",
+    "suggestion": "Add 'Oral minimal sedation is planned', the BMI, and 'his wife will drive him home'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why B says a cannula 'can supplement breathing'; it supplements oxygen for a patient who is already breathing and cannot ventilate anyone.",
+    "suggestion": "'A cannula adds oxygen for a patient who is breathing but cannot deliver positive-pressure ventilation.'"
+   }
+  ]
+ }
+]

@@ -1,5 +1,9 @@
 // Microbiology and immunology (U3).
 const BASE = { lec: 'micro', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-18' };
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/micro-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/micro-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/micro-second-r3)', round: 3 };
 const R1 = { on: '2026-12-18', by: 'verify', round: 1 };
 const R2 = { on: '2026-12-18', by: 'verify', round: 2 };
 const R3 = { on: '2026-12-18', by: 'verify', round: 3 };
@@ -12,11 +16,11 @@ const items = [
     id: "b-micro-0101",
     case: "c-micro-0001",
     phase: "dx",
-    stem: "Which pattern of acid damage best explains the difference between the visible defect and the bitewing finding on tooth 30?",
-    choices: ["Faster mineral loss in exposed dentin", "Faster mineral loss in overlying enamel", "Similar rates of mineral loss in both tissues", "Mineral loss confined to occlusal enamel"],
+    stem: "What best explains the difference between the visible defect and the bitewing finding on tooth 30?",
+    choices: ["Faster acid attack on dentin once exposed","Resorption of dentin by cells from an inflamed pulp","A higher critical pH for enamel than for dentin","Reactionary dentin forming beneath the enamel defect"],
     answer: 0,
-    ex: "The small opening in enamel overlies a larger area of decay in dentin. Acid reaches the enamel first, but that does not mean enamel loses mineral faster. Once exposed, dentin breaks down more rapidly, allowing extensive decay beneath the small opening.",
-    why: ["Correct. Acid attacks exposed dentin more rapidly, so decay can spread beneath a small opening.", "Enamel encounters acid first, but exposed dentin loses mineral more quickly.", "Both tissues are susceptible to acid, but dentin breaks down faster once exposed.", "Judging depth by the opening alone overlooks the radiolucency in dentin."],
+    ex: "A small opening in enamel can overlie a larger area of decay because organic acids attack dentin faster once it is exposed. The most tempting wrong answer is a higher critical pH for enamel, which would put enamel, not dentin, at greater risk.",
+    why: ["Correct. Organic acids attack exposed dentin faster than enamel, so decay can widen beneath a small opening.","The findings fit caries, in which organic acids from bacteria remove mineral; cells from the pulp are not needed to explain it.","This would make enamel the more vulnerable tissue, the reverse of how exposed dentin behaves in an acid attack.","Newly formed dentin adds tissue beneath a lesion, so it does not account for a larger area of mineral loss."],
     cue: "A small opening can hide a much larger dentin lesion.",
     refs: ["OMI-3", "OMI-4"],
     cc: "CC4",
@@ -288,7 +292,7 @@ const items = [
     case: "c-micro-0005",
     phase: "dx",
     stem: "Which mechanism best explains the rash that began the day after the impression?",
-    choices: ["Memory T cells activate macrophages", "Mast cells recruit eosinophils", "Helper T cells stimulate IgE production", "Mast cells synthesize prostaglandins"],
+    choices: ["Memory T cells return and activate macrophages", "Mast cells recruit eosinophils", "Helper T cells stimulate IgE production", "Mast cells synthesize prostaglandins"],
     answer: 0,
     ex: "The rash appeared at the contact site a day after an uneventful visit. The prior diagnosis of allergic contact dermatitis to the same material supports a type IV response in which memory T cells can activate macrophages. Mast cells can recruit eosinophils in the late phase of a type I reaction, but there was no apparent early reaction to the impression.",
     why: ["Correct. On repeat contact, memory helper T cells can release signals that activate macrophages and cause local tissue injury.", "Redness can occur in the late phase of type I allergy. The prior diagnosis and lack of immediate symptoms favor a delayed T cell response here.", "Helper T cells can promote IgE production during type I sensitization. The documented contact dermatitis involves T cells acting at the exposed site.", "Mast cells can make prostaglandins during an immediate allergic response. The history instead points to recurrent type IV dermatitis."],
@@ -308,7 +312,7 @@ const items = [
     case: "c-micro-0005",
     phase: "dx",
     stem: "Which event directly triggered rapid histamine release during the earlier episode of penicillin hives?",
-    choices: ["IgE bound to receptors on mast cells", "Allergen cross-linked mast cell IgE", "Helper T cells released interleukin 4", "Mast cells produced leukotrienes"],
+    choices: ["IgE bound to receptors on mast cells", "Allergen cross-linked IgE bound to mast cells", "Helper T cells released interleukin 4", "Mast cells produced leukotrienes"],
     answer: 1,
     ex: "The immediate penicillin hives were IgE-mediated. IgE binding to mast cell receptors primed the cells during sensitization. On reexposure, the allergen cross-linked adjacent IgE molecules on the cell surface, triggering release of stored histamine.",
     why: ["IgE can attach to mast cells during sensitization without causing symptoms. The rapid release of histamine follows cross-linking of the bound IgE.", "Correct. Linking IgE molecules on a primed mast cell can trigger granule release within minutes.", "Interleukin 4 promotes IgE production during sensitization. The hives followed activation of cells already primed with IgE.", "Mast cells also make leukotrienes when activated. They release stored histamine in response to IgE cross-linking."],
@@ -366,10 +370,10 @@ const items = [
     id: "b-micro-0119",
     phase: "dx",
     stem: "At three visits, standardized samples show the same pattern. Species X outnumbers species Y four to one on the cheek. On adjacent molar enamel, Y outnumbers X four to one. Which explanation best fits these findings despite shared saliva?",
-    choices: ["Local conditions favor a different species at each site", "Salivary mixing maintains a common species ratio across sites", "Random sampling accounts for the difference between sites", "Total bacterial counts alone determine the ratio at each site"],
+    choices: ["Conditions at each surface favor a different species","Each leading species releases signals that suppress the other","The first species to arrive on each surface keeps its lead","Chewing sorts the species, leaving one on cheek and one on teeth"],
     answer: 0,
-    ex: "Species X consistently outnumbers Y on the cheek, while Y outnumbers X on enamel. Each surface can support a distinct community. Salivary mixing can move bacteria between sites, but a common ratio would not explain the reversal.",
-    why: ["Correct. The consistent reversal suggests that the cheek favors species X and enamel favors species Y.", "Chewing mixes bacteria into saliva, but the opposite ratios show that mixing has not equalized these communities.", "Chance variation is less likely because the same pattern recurs in standardized samples across three visits.", "A larger community can contain more cells of both species without changing their ratio. Total counts alone cannot explain the reversal."],
+    ex: "Species X leads on the cheek and species Y leads on molar enamel at every visit, although both surfaces share saliva. Teeth and cheeks harbor distinct communities, so conditions at each surface are the best explanation. The most tempting wrong answer is order of arrival, which does not say why cheek and enamel differ.",
+    why: ["Correct. Teeth and cheeks carry distinct communities, so the consistent reversal suggests each surface suits a different species.","Signals can shape a community, but this does not say why a different species comes to lead on each of the two surfaces.","Order of arrival does not explain why the two kinds of surface, bathed by the same saliva, would end up with opposite leaders.","Chewing mixes microbes into saliva and helps clear them; it does not sort species onto particular surfaces."],
     cue: "Shared saliva can bathe distinct habitats.",
     refs: ["OBF-1", "OBF-2", "OBF-4"],
     cc: "CC4",
@@ -404,7 +408,7 @@ const items = [
     phase: "dx",
     fmt: "not",
     stem: "Soft plaque contains a hydrated gel with channels around bacterial clusters. Which process can the gel and its channels NOT accomplish on their own?",
-    choices: ["Hardening plaque into calculus", "Moving waste away from cell clusters", "Limiting water loss around bacteria", "Reducing exposure to white blood cells"],
+    choices: ["Hardening the soft plaque deposit into calculus", "Moving waste away from cell clusters", "Limiting water loss around bacteria", "Reducing exposure to white blood cells"],
     answer: 0,
     ex: "Hardening plaque into calculus requires mineral deposition. The matrix can limit water loss by retaining moisture around bacteria even before any mineral accumulates.",
     why: ["Correct. The matrix can provide a framework, but plaque becomes calculus only when it calcifies.", "Channels carry waste out as well as nutrients in.", "The gel holds water around the bacteria and helps prevent drying.", "A matrix can partially shield the cells it surrounds from immune cells."],
@@ -463,7 +467,7 @@ const items = [
       hx: ["Fixed orthodontic appliances for one year", "Frequently snacks on raisins"],
       findings: ["Plaque near the brackets on teeth 8 and 9 contains similar numbers of bacteria", "Enamel mineral loss has progressed faster on tooth 8."] },
     stem: "Which difference in the plaque on tooth 8 could most directly increase production of the substances that dissolve enamel?",
-    choices: ["Greater sugar fermentation per cell", "Greater matrix secretion per cell", "Stronger bacterial attachment to enamel", "Greater water retention in the matrix"],
+    choices: ["Greater fermentation of dietary sugar by each cell", "Greater matrix secretion per cell", "Stronger bacterial attachment to enamel", "Greater water retention in the matrix"],
     answer: 0,
     ex: "Even with similar bacterial counts, the cells on tooth 8 could ferment more dietary sugar and produce more organic acids. These acids dissolve enamel mineral. Greater matrix secretion can help cells stay in place but does not establish greater acid production.",
     why: ["Correct. Fermentation can yield lactic acid, so greater activity per cell could increase mineral loss even with similar cell counts.", "Secreted polymers help form the scaffold around bacteria. Making more scaffold need not increase the amount of acid each cell produces.", "Stronger attachment could help bacteria remain on the tooth. The deposits have comparable cell counts, and attachment strength does not measure acid output.", "The gel helps keep cells hydrated. Retaining more water does not explain how bacteria generate more enamel-dissolving acid."],
@@ -615,10 +619,10 @@ const items = [
       hx: ["Prior dental infections treated on separate occasions with azithromycin and clindamycin", "Uses a manual toothbrush"],
       findings: ["Plaque along the gingival margins"] },
     stem: "Which effect would NOT be expected from either drug in susceptible bacteria?",
-    choices: ["Binding to the 50S ribosomal subunit", "Slowing the production of proteins", "Disrupting the formation of peptide bonds", "Blocking transfer RNA binding at 30S"],
+    choices: ["Binding to the 50S ribosomal subunit","Slowing the production of proteins","Impairing the function of the bacterial 70S ribosome","Blocking transfer RNA binding at the 30S subunit"],
     answer: 3,
-    ex: "Azithromycin and clindamycin both act at the 50S subunit. Interference with peptide bond formation is a possible effect of either drug. Blocking transfer RNA binding at the small subunit is characteristic of doxycycline.",
-    why: ["Both drugs bind the larger of the two bacterial ribosomal subunits, the 50S subunit.", "The bacterial ribosome builds proteins. Both drugs can slow that process.", "Peptide bond formation may be impaired by either drug through its action on the 50S subunit.", "Correct. Doxycycline acts at the 30S subunit to impede transfer RNA binding. Both drugs in the history target 50S."],
+    ex: "Azithromycin and clindamycin both bind the 50S subunit of the bacterial 70S ribosome and can slow protein production. Blocking transfer RNA binding at the 30S subunit is how tetracyclines such as doxycycline act. The most tempting wrong pick is impaired 70S function, which binding the 50S part can produce.",
+    why: ["Both drugs bind the larger of the two bacterial ribosomal subunits, the 50S subunit.","The bacterial ribosome builds proteins. Both drugs can slow that process.","Expected: the 50S subunit is part of the bacterial 70S ribosome, so either drug can impair that ribosome's work.","Correct. Doxycycline acts at the 30S subunit to impede transfer RNA binding. Both drugs in the history target 50S."],
     cue: "Doxycycline stops amino acid delivery at 30S.",
     refs: ["BCT-11", "BCT-12", "BCT-13"],
     cc: "CC18",
@@ -802,11 +806,11 @@ const items = [
       cc: "\"My tongue has felt sore for four days.\"",
       hx: ["No chronic illnesses", "Recently finished a course of antibacterial drugs", "Oral Candida documented at a study visit six months ago when the mouth was healthy"],
       findings: ["New white pseudomembranes on the tongue", "Mild bleeding beneath one patch"] },
-    stem: "Which change best explains the progression from carriage to symptomatic disease?",
-    choices: ["Acquisition of Candida for the first time", "Progressive depletion of CD4 T cells", "Loss of bacteria that limit yeast growth", "Increased bacterial competition with yeast"],
+    stem: "Which change best explains why symptoms appeared now?",
+    choices: ["Suppression of neutrophils by the antibacterial drug","Selection of a drug-resistant strain of Candida","Loss of resident bacteria that limit yeast growth","Progressive depletion of her CD4 T cells"],
     answer: 2,
-    ex: "The earlier finding shows that Candida was present without causing disease. The recent drugs may have reduced bacterial competition, allowing the yeast to multiply and cause thrush. CD4 T cell loss can also favor thrush, but the history provides no evidence of that change.",
-    why: ["The earlier record documents Candida before symptoms began, ruling out first acquisition as the recent change.", "Impaired immunity can predispose to thrush. The oral findings alone cannot establish CD4 cell loss, and the timing points to antibacterial exposure.", "Correct. Removing bacteria that normally restrain Candida can allow overgrowth and explain the new pseudomembranes.", "Greater competition from resident bacteria would tend to restrain Candida, making overgrowth less likely."],
+    ex: "The earlier finding shows that Candida was already present without causing disease. Antibacterial drugs can remove bacteria that restrain it, so the yeast multiplies and causes thrush. The most tempting wrong answer is CD4 T cell depletion, which can favor thrush but has no support in this history.",
+    why: ["Nothing in her history shows a fall in neutrophils. The antibacterial course matters because it can remove competing bacteria.","The drug's relevant effect here is on the bacteria that compete with the yeast, not selection of a tougher Candida strain.","Correct. Removing bacteria that normally restrain Candida can allow overgrowth and explain the new pseudomembranes.","Immune deficiency can predispose to thrush, but nothing shows CD4 cell loss, and the timing points to the antibacterial course."],
     cue: "A resident yeast can overgrow when competing bacteria disappear.",
     refs: ["MYC-1", "MYC-2", "MYC-3", "MYC-4", "VRL-9"],
     cc: "CC4",
@@ -1081,10 +1085,10 @@ const items = [
       hx: ["Recent episode of joint pain and kidney inflammation after a course of medication", "Uses a night guard"],
       findings: ["Medical records describe granular deposits of IgG and complement in glomeruli and small vessel walls", "Chipped restoration on tooth 3"] },
     stem: "Which initial interaction best explains the distribution of injury?",
-    choices: ["IgG bound a basement membrane antigen.", "IgG recognized a red cell surface antigen.", "IgG bound soluble antigen in circulation.", "IgG recognized a vessel wall cell antigen."],
+    choices: ["IgG bound a basement membrane antigen.", "IgG recognized a red cell surface antigen.", "IgG bound a soluble antigen in the circulation.", "IgG recognized a vessel wall cell antigen."],
     answer: 2,
-    ex: "Joint symptoms and deposits in both kidneys and vessels suggest serum sickness. IgG likely bound soluble antigen in blood, forming complexes that later lodged in tissues and activated complement. Direct binding to a basement membrane can also activate complement, but a fixed target is less consistent with this pattern of scattered deposits.",
-    why: ["A basement membrane can be a target of type II injury. Binding at that fixed site less readily explains widespread deposits with joint symptoms.", "An antibody targeting red blood cells can cause hemolysis. It would target those cells rather than account for deposits in kidneys and vessels.", "Correct. Complexes that form in blood can settle in several tissues, accounting for the distribution of IgG and complement.", "Direct binding to vessel wall cells could explain vascular injury. The joint symptoms and deposits across several sites favor circulating complexes."],
+    ex: "Joint symptoms after a medication, with granular deposits in kidneys and vessels, suggest serum sickness. IgG likely bound soluble antigen in blood, forming complexes that later lodged in tissues and activated complement. The most tempting wrong answer is a basement membrane antigen, but that antibody binds its fixed target in place, whereas these deposits point to lodged complexes.",
+    why: ["A basement membrane is a fixed type II target, where antibody binds in place. Granular deposits at several sites point instead to complexes that lodged there.","An antibody targeting red blood cells can cause hemolysis. It would target those cells rather than account for deposits in kidneys and vessels.","Correct. Complexes that form in blood can settle in several tissues, accounting for the distribution of IgG and complement.","Direct binding to vessel wall cells could explain vascular injury. The joint symptoms and deposits across several sites favor circulating complexes."],
     cue: "Ask where the antibody first met its antigen.",
     refs: ["HYS-6", "HYS-7", "HYS-8", "HYS-9"],
     cc: "CC4",
@@ -1126,7 +1130,7 @@ const items = [
       hx: ["Recurrent bacterial infections with granulomas", "Sealants placed last year"],
       findings: ["Neutrophils take up bacteria normally but kill few of the organisms they ingest", "Caries on tooth 30"] },
     stem: "Which defect best explains the combination of persistent infection and granuloma formation?",
-    choices: ["Reduced superoxide production", "Arrested maturation of B cells", "Impaired bacterial engulfment", "Defective neutrophil chemotaxis"],
+    choices: ["Reduced production of superoxide radicals", "Arrested maturation of B cells", "Impaired bacterial engulfment", "Defective neutrophil chemotaxis"],
     answer: 0,
     ex: "The bacteria enter neutrophils but survive there. An impaired respiratory burst would reduce superoxide generation, allowing infection to persist and granulomas to form. Defective chemotaxis would limit how many neutrophils reach the infection without explaining poor killing after uptake.",
     why: ["Correct. Superoxide helps phagocytes kill ingested bacteria. A defect in its production can lead to persistent infection and granulomas.", "Blocked B-cell maturation can cause recurrent infections by limiting antibodies. It does not explain poor killing within neutrophils after normal uptake.", "Impaired engulfment would interfere with entry into the neutrophil. Here the bacteria enter readily.", "Chemotaxis guides neutrophils toward infection. The defect here appears after the neutrophils have already encountered and ingested bacteria."],
@@ -1167,7 +1171,7 @@ const items = [
     phase: "prev",
     fmt: "not",
     stem: "A report states that a process disinfects a dental instrument and has a bacteriostatic effect on residual bacteria. Which conclusion is NOT supported by these claims?",
-    choices: ["Most microbes are inactivated.", "Bacterial growth is suppressed.", "Some endospores may remain viable.", "The instrument is sterile."],
+    choices: ["Most microbes are inactivated.", "Bacterial growth is suppressed.", "Some endospores may remain viable.", "The instrument can be considered sterile."],
     answer: 3,
     ex: "Disinfection can leave viable endospores, and growth arrest alone does not prove bacterial death. Suppression of bacterial growth follows from the bacteriostatic claim. Sterility requires elimination of vegetative cells, viruses and endospores.",
     why: ["This follows from disinfection, which inactivates most microbes on an object.", "Growth suppression is precisely the effect described by the term bacteriostatic.", "Viable spores remain possible because even killing vegetative bacteria can leave spores intact.", "Correct. Neither claim establishes that the process eliminated viruses and bacterial spores along with vegetative cells."],
@@ -1203,10 +1207,10 @@ const items = [
     id: "b-micro-0160",
     phase: "prev",
     stem: "A dental team reviewing Creutzfeldt-Jakob disease asks why standard sterilization cannot guarantee inactivation of the infectious agent. Which feature best explains this limitation?",
-    choices: ["A spore coat protects the bacterial genome.", "A viral coat shields the infectious RNA.", "The infectious protein resists heat.", "The protein repairs itself after heating."],
+    choices: ["Its spore coat and cortex keep heat from its genome","Its protein capsid keeps heat away from an RNA genome","Its misfolded protein shape is itself able to withstand heat","Its proteins rebuild their shape after heating"],
     answer: 2,
-    ex: "The infectious agent is a prion, a misfolded protein that resists heat and several other stresses. Self-repair after heating confuses resistance with propagation, in which a prion changes the shape of another protein.",
-    why: ["A spore coat surrounds a bacterial survival form. The agent responsible for this disease is a protein without a bacterial genome.", "The infectious agent lacks RNA. Prions spread their abnormal shape by inducing a host protein to misfold.", "Correct. The misfolded protein can resist ordinary sterilization and induce other copies of the protein to misfold.", "A prion can induce a host protein to misfold. That process changes another molecule and does not explain survival through self-repair."],
+    ex: "The agent of this disease is a prion, a misfolded protein without DNA or RNA that resists heat, chemicals and radiation. The most tempting wrong answer is rebuilding after heat, which confuses resistance with propagation: a prion converts normal host protein to its abnormal shape.",
+    why: ["A spore coat and cortex belong to bacterial endospores. The agent of this disease is a protein with no bacterial genome.","The agent has no RNA and no viral coat; it spreads by making a host protein take on its abnormal shape.","Correct. A prion is a misfolded protein that resists heat and other stresses, so ordinary sterilization cannot guarantee its inactivation.","Prions resist heat rather than repair themselves afterward; their spread depends on changing the shape of a host protein."],
     cue: "A prion propagates a protein shape.",
     refs: ["SPO-8", "SPO-9", "SPO-10", "SPO-4", "SPO-5"],
     cc: "CC51",
@@ -1233,29 +1237,13 @@ const items = [
      ]
    },
    stem: 'Despite airflow through the open mouth, anaerobic bacteria expand inside the thickened deposit. Which factor best explains this shift?',
-   choices: [
-     'Salivary clearance pushes anaerobes deep into the crevice',
-     'Crevicular fluid lacks phagocytes and protective antibodies',
-     'Aerobes deplete local oxygen inside the blocked crevice',
-     'Chewing traps fresh oxygen beneath the outer biofilm'
-   ],
-   answer: 2,
+   choices: ["The thick matrix chemically binds oxygen as it diffuses in","Aerobes living alongside them use up the local oxygen","Acid from sugar fermentation removes the dissolved oxygen","Water channels drain oxygen from the deposit into saliva"],
+   answer: 1,
    fixed: false,
-   ex: 'As heavy plaque blocks the gingival crevice, conditions shift toward anaerobiosis because aerobic members of the mixed biofilm consume available oxygen locally. That allows anaerobes such as Porphyromonas to grow alongside Streptococcus and Actinomyces. The chewing option is the most tempting distractor to misread, but chewing mixes organisms into saliva to help clear them rather than packing oxygen underneath plaque.',
-   why: [
-     'Chewing and saliva help suspend microbes so swallowing or spitting clears them; they do not drive anaerobes into the sulcus.',
-     'Gingival crevicular fluid actually contains both immunoglobulins and phagocytic cells, so absent defenses do not explain this shift.',
-     'Correct. Crevicular obstruction limits exchange while aerobes consume oxygen in the mixed biofilm, creating anaerobic niches.',
-     'Trapping oxygen beneath the biofilm would discourage strict anaerobes, and chewing promotes salivary clearance instead.'
-   ],
-   cue: 'Blocked crevice plus hungry aerobes leaves anaerobes room to grow.',
-   refs: [
-     'OBF-1',
-     'OBF-2',
-     'OBF-4',
-     'OBF-9',
-     'OMI-5'
-   ],
+   ex: 'As plaque obstructs the gingival crevice, conditions turn anaerobic: aerobes in the mixed biofilm can use up local oxygen, and that niche lets anaerobes such as Porphyromonas expand. The most tempting wrong answer is acid from fermentation, which can damage tooth mineral but does not explain the loss of oxygen.',
+   why: ["The matrix is a hydrated gel that limits drying and can shield cells; oxygen use by aerobes is what creates this niche.","Correct. Obstruction favors anaerobic conditions, and aerobes in the mixed biofilm can deplete local oxygen, making room for anaerobes.","Fermentation yields organic acids that can attack tooth mineral; it does not account for the loss of oxygen.","Water channels move nutrients, gases and waste through a biofilm; they are not what leaves its interior short of oxygen."],
+   cue: 'Blocked crevice plus oxygen-using aerobes leaves room for anaerobes.',
+   refs: ["OBF-1","OBF-2","OBF-4","OBF-8","OBF-9","OMI-3","OMI-5"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -1267,38 +1255,20 @@ const items = [
    sec: 'micro-biofilm',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-micro-0166',
    lec: 'micro',
    type: 'mcq',
    stem: 'Free-floating bacteria die rapidly when exposed to a chemical disinfectant, whereas identical bacteria inside a mature surface biofilm survive longer under the same exposure. Which feature of the biofilm matrix primarily accounts for this difference?',
-   choices: [
-     'The extracellular gel limits direct agent contact',
-     'Calcified mineral deposits replace the entire organic gel',
-     'Water channels enzymatically inactivate chemical agents on entry',
-     'Quorum signals convert attached cells into dormant endospores'
-   ],
+   choices: ["A hydrated gel that limits the agent's contact with cells","Water channels that dilute the agent to a harmless level","Signals that turn the enclosed cells into dormant endospores","Stored nutrients that let cells multiply faster than they die"],
    answer: 0,
    fixed: false,
-   ex: 'Sessile bacteria embedded in extracellular polymeric substances are harder to reach than planktonic cells because the hydrated matrix physically restricts contact between a disinfectant and the microbes. Mineral hardening describes calculus rather than an intrinsic trait of every mature biofilm gel. Water channels are a tempting choice because they cross the matrix, yet they transport nutrients, gases, and waste rather than degrading chemical agents.',
-   why: [
-     'Correct. The polysaccharide-rich gel surrounds cell clusters and restricts disinfectant contact, though protection is only relative.',
-     'Heavy plaque can calcify into calculus, but an uncalcified biofilm matrix still consists of a hydrated organic gel.',
-     'Open channels allow circulation of nutrients, gases, and wastes throughout the matrix; they do not enzymatically destroy disinfectants.',
-     'Autoinducers trigger density-dependent gene changes during quorum sensing, whereas dormant endospores form only in specific genera like Bacillus and Clostridium.'
-   ],
-   cue: 'EPS shields sessile cells by limiting direct contact.',
-   refs: [
-     'OBF-6',
-     'OBF-7',
-     'OBF-8',
-     'OBF-10',
-     'OBF-12',
-     'SPO-4',
-     'SPO-7'
-   ],
+   ex: 'Cells in a mature biofilm sit within extracellular polymeric substances, a hydrated, polysaccharide-rich gel that can limit a disinfectant\'s contact with them; the protection is relative. The most tempting wrong answer is water channels diluting the agent, but those channels carry nutrients, gases and waste.',
+   why: ["Correct. The hydrated, polysaccharide-rich matrix surrounds cell clusters and can limit contact between a disinfectant and the cells.","Water channels carry nutrients, gases and waste; they are not a system for diluting a disinfectant.","Quorum signals change gene expression, but endospores form only in certain bacteria and are not what the matrix provides.","Survival here comes from limited contact with the agent, not from cells outgrowing the killing."],
+   cue: 'The EPS gel shields sessile cells by limiting contact with the agent.',
+   refs: ["OBF-7","OBF-8","OBF-10","SPO-4","SPO-7"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -1310,7 +1280,7 @@ const items = [
    sec: 'micro-biofilm',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-micro-0167',
@@ -1350,7 +1320,7 @@ const items = [
    sec: 'micro-pathogens',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0168',
@@ -1368,23 +1338,13 @@ const items = [
        'Temperature 101.6 °F'
      ]
    },
-   stem: 'Follow-up blood cultures show no surviving bacteria, yet fever and generalized inflammation persist. Which bacterial component most directly explains this ongoing response?',
-   choices: [
-     'Glycine-blocking exotoxin secreted by living cells',
-     'Lipid A released from lysed outer membranes',
-     'Teichoic acid released from thick cell walls',
-     'Peptide bridges lost during active binary fission'
-   ],
+   stem: 'Hours after antibiotics are started, his fever spikes, although a repeat blood culture shows no growth. Which bacterial component most likely triggered this?',
+   choices: ["Teichoic acid of the cell wall","Lipid A of membrane lipopolysaccharide","Peptide bridges of peptidoglycan","Protein exotoxin from the cells"],
    answer: 1,
    fixed: false,
-   ex: 'Gram-negative outer membranes contain lipopolysaccharide (endotoxin), which can be shed during binary fission or when dying bacteria break apart. Its lipid A moiety triggers fever and generalized inflammation even after viable cells are cleared in this confirmed infection. Teichoic acid is tempting because it is another wall component, but it belongs to typical gram-positive envelopes rather than gram-negative outer membranes.',
-   why: [
-     'Exotoxins such as the glycine-blocking tetanus neurotoxin are proteins released by living pathogens and cause specific host effects rather than generalized fever after gram-negative lysis.',
-     'Correct. Disintegrating gram-negative outer membranes release endotoxin whose toxic lipid A portion drives inflammation and fever.',
-     'Embedded teichoic acids characterize thick gram-positive peptidoglycan walls, not the outer membrane of gram-negative pathogens.',
-     'Peptide bridges cross-link alternating sugars to provide tensile wall strength rather than acting as a fever-inducing toxin.'
-   ],
-   cue: 'Dead gram-negative shells still shed fever-triggering lipid A.',
+   ex: 'Gram-negative outer membranes carry lipopolysaccharide, or endotoxin, which is released during division or when dead cells break apart. Its lipid A portion promotes fever and inflammation. Teichoic acid is a tempting wall component, but it belongs to typical gram-positive cells.',
+   why: ["Teichoic acids are found with the thick wall of gram-positive bacteria, not in the gram-negative organism here.","Correct. Lipid A, the toxic part of endotoxin, is released as gram-negative cells break apart and promotes fever and inflammation.","Peptide bridges cross-link sugar chains to strengthen the wall; they are not the endotoxin.","Protein exotoxins act on particular host cells, whereas endotoxin tends to cause a general inflammatory response."],
+   cue: 'Gram-negative cells breaking apart shed lipid A: fever and inflammation.',
    refs: [
      'BCT-1',
      'BCT-2',
@@ -1404,29 +1364,19 @@ const items = [
    sec: 'micro-bacteria',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0169',
    lec: 'micro',
    type: 'mcq',
    stem: 'In susceptibility testing, vancomycin weakens a bacterium that stains purple on Gram stain but has no effect on one that stains pink. Both build peptidoglycan walls. Which feature of the pink-staining organism best explains this result?',
-   choices: [
-     'Outer membrane blocks access to wall precursors',
-     'Chitin replaces peptidoglycan inside the cell wall',
-     'Thick teichoic acids hide the peptide ends',
-     'Cytoplasmic 80S ribosomes resist drug target binding'
-   ],
+   choices: ["Its outer membrane keeps the drug from reaching wall precursors","Its thinner peptidoglycan lacks the peptide ends that the drug binds","Its teichoic acids cover the peptide ends that the drug binds","Its lipopolysaccharide binds the drug in place of wall precursors"],
    answer: 0,
    fixed: false,
-   ex: 'A pink appearance after safranin counterstaining indicates a typical gram-negative organism with thin peptidoglycan beneath an outer membrane. Large vancomycin molecules cannot penetrate that outer membrane to bind peptide ends on wall precursors. Thick teichoic acids are the most tempting distractor because they relate to wall architecture, but they are a feature of purple-staining gram-positive bacteria that lack an outer membrane.',
-   why: [
-     'Correct. The typical gram-negative outer membrane prevents large vancomycin molecules from reaching peptidoglycan precursor peptide ends.',
-     'Chitin belongs to fungal cell walls, whereas the stem notes both tested bacteria synthesize peptidoglycan.',
-     'Thick peptidoglycan containing teichoic acids retains crystal violet and characterizes purple gram-positive cells, not pink gram-negative ones.',
-     'Animal cells possess cytoplasmic 80S ribosomes; bacteria use 70S ribosomes, and vancomycin targets wall precursors anyway.'
-   ],
-   cue: 'Pink means outer membrane, keeping bulky vancomycin out.',
+   ex: 'A pink result marks a typical gram-negative organism, with thin peptidoglycan beneath an outer membrane that keeps vancomycin from the peptide ends on wall precursors. Teichoic acids are the most tempting distractor because they are part of wall structure, but they are a feature of purple-staining gram-positive cells.',
+   why: ["Correct. The typical gram-negative outer membrane blocks vancomycin from reaching the peptide ends on wall precursors.","A thin wall still has precursors with peptide ends; the drug is simply kept from reaching them.","Teichoic acids are associated with gram-positive walls, not with a pink-staining gram-negative organism.","The drug's target is on wall precursors; lipopolysaccharide is the endotoxin of the outer membrane."],
+   cue: 'Pink means an outer membrane, which keeps vancomycin out.',
    refs: [
      'BCT-1',
      'BCT-2',
@@ -1446,7 +1396,7 @@ const items = [
    sec: 'micro-bacteria',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0170',
@@ -1498,29 +1448,19 @@ const items = [
    sec: 'micro-bacteria',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0171',
    lec: 'micro',
    type: 'mcq',
    stem: 'Human cells and bacterial cells both synthesize proteins using cytoplasmic ribosomes, yet drugs such as doxycycline still target bacterial translation selectively. Which difference best explains this selectivity?',
-   choices: [
-     'Bacterial translation relies on peptidoglycan absent from humans',
-     'Bacterial 70S and animal 80S ribosomes differ structurally',
-     'Human cells perform translation without using cytoplasmic ribosomes',
-     'Human ribosomes lack the outer membrane containing LPS'
-   ],
-   answer: 1,
+   choices: ["Bacterial ribosomes are 70S, structurally unlike animal 80S ones","Bacterial ribosomes are 80S, structurally unlike animal 70S ones","Both have 70S ribosomes, but just the bacterial ones bind transfer RNA","Both have 80S ribosomes, but just the bacterial ones contain a 30S subunit"],
+   answer: 0,
    fixed: false,
-   ex: 'Selective toxicity for protein-synthesis inhibitors relies on structural differences between bacterial 70S cytoplasmic ribosomes (30S and 50S subunits) and animal 80S cytoplasmic ribosomes. Because both cell types translate proteins, complete absence of the pathway is not required, though selectivity does not guarantee drug safety. The peptidoglycan option is tempting because humans lack that structure, yet peptidoglycan accounts for selectivity of cell-wall drugs rather than doxycycline.',
-   why: [
-     'Humans do lack peptidoglycan, which explains cell-wall inhibitor selectivity, but peptidoglycan does not participate in ribosomal translation.',
-     'Correct. Structural differences between prokaryotic 70S ribosomes and animal cytoplasmic 80S ribosomes allow selective inhibition.',
-     'Animal cells clearly rely on cytoplasmic 80S ribosomes to synthesize proteins, contradicting the claim that they lack them.',
-     'Lipopolysaccharide resides in gram-negative bacterial outer membranes, not around bacterial or human ribosomes.'
-   ],
-   cue: 'Same job, different shape: 70S versus 80S.',
+   ex: 'Doxycycline binds the bacterial 30S subunit and keeps transfer RNA from binding, and its selectivity rests on structural differences between bacterial 70S ribosomes and animal cytoplasmic 80S ribosomes. Both cell types make protein, so the pathway itself need not be absent. The most tempting error is reversing the two sizes.',
+   why: ["Correct. Structural differences between bacterial 70S and animal cytoplasmic 80S ribosomes allow selective inhibition.","The sizes are reversed: bacteria have 70S ribosomes, and animal cytoplasmic ribosomes are 80S.","Animal cytoplasmic ribosomes are 80S, not 70S, so the two do not share a ribosome type.","Bacterial ribosomes are 70S, built from 30S and 50S subunits, not 80S."],
+   cue: 'Same job, different shape: bacteria 70S, animal cytoplasm 80S.',
    refs: [
      'BCT-3',
      'BCT-8',
@@ -1538,7 +1478,7 @@ const items = [
    sec: 'micro-bacteria',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0172',
@@ -1590,7 +1530,7 @@ const items = [
    sec: 'micro-viruses',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0173',
@@ -1608,30 +1548,14 @@ const items = [
        'No palatal nodules'
      ]
    },
-   stem: 'Biopsy confirms Epstein-Barr virus consistent with oral hairy leukoplakia. Which conclusion is best supported?',
-   choices: [
-     'This plaque occurs exclusively in people with AIDS',
-     'The causative virus resides mainly in CD4 T cells',
-     'This finding alone cannot establish an HIV diagnosis',
-     'Human herpesvirus 8 typically causes this tongue plaque'
-   ],
-   answer: 2,
+   stem: 'Biopsy confirms Epstein-Barr virus consistent with oral hairy leukoplakia. Which next step is most appropriate?',
+   choices: ["Refer him for HIV testing and a search for an immune cause","Reassure him that the plaques call for no further workup","Record HIV infection in his chart based on the biopsy result","Excise the plaques because they are likely premalignant"],
+   answer: 0,
    fixed: false,
-   ex: 'Although oral hairy leukoplakia occurs in some people with AIDS and indicates progression in known HIV infection, the oral lesion alone never establishes HIV status. It can also appear in other immunodeficiencies and rarely in immunocompetent individuals, who still warrant evaluation for underlying causes. Linking the virus to CD4 T cells is the most tempting error because HIV depletes them, whereas Epstein-Barr virus mainly persists in B lymphocytes.',
-   why: [
-     'Besides AIDS, oral hairy leukoplakia can occur in other immune deficiencies and, rarely, in immunocompetent people.',
-     'HIV persistently infects CD4 T cells, whereas Epstein-Barr virus primarily persists and remains latent in B lymphocytes.',
-     'Correct. Oral hairy leukoplakia is associated with AIDS in some patients, but this single oral finding cannot establish HIV status.',
-     'Human herpesvirus 8 is strongly linked to Kaposi sarcoma, typically red-purple lesions on the posterior hard palate, gingiva, or dorsal tongue.'
-   ],
-   cue: 'EBV hides in B cells, and hairy leukoplakia alone cannot prove HIV.',
-   refs: [
-     'VRL-5',
-     'VRL-6',
-     'VRL-9',
-     'WRL-6',
-     'PGL-10'
-   ],
+   ex: 'This Epstein-Barr virus lesion mainly affects immunosuppressed people, so a man with no known immunodeficiency should be referred for HIV testing and medical evaluation. The lesion alone does not establish HIV status. The most tempting wrong answer excises it as premalignant, but it has no established malignant potential.',
+   why: ["Correct. This lesion points to possible immunosuppression, including HIV, so a man with no known cause needs one looked for.","Even in a person who seems healthy, this finding calls for a search for an underlying cause.","Other immune defects can cause the lesion too, and healthy people occasionally have it, so it does not establish HIV infection.","This lesion is not known to turn malignant and generally requires no treatment."],
+   cue: 'Hairy leukoplakia: test for HIV and look for a cause; the lesion alone is not a diagnosis.',
+   refs: ["VRL-6","WRL-6"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -1643,7 +1567,7 @@ const items = [
    sec: 'micro-viruses',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0174',
@@ -1661,30 +1585,14 @@ const items = [
        'Normal tonsillar pillars'
      ]
    },
-   stem: 'The clinical appearance suggests a benign squamous papilloma. How does its typical viral association differ from HPV-16 oropharyngeal carcinoma?',
-   choices: [
-     'It is caused by an enveloped RNA virus',
-     'It is attributed to low-risk HPV 6 or 11',
-     'It is linked to malignant HPV 13 or 32',
-     'It stems from HPV-16 tumor-suppressor loss'
-   ],
+   stem: 'Which HPV types are most typically associated with the palatal lesion?',
+   choices: ["HPV 2 and 4","HPV 6 and 11","HPV 13 and 32","HPV 16 and 18"],
    answer: 1,
-   fixed: false,
-   ex: 'Oral squamous papilloma is a benign epithelial neoplasm attributed to low-risk HPV types 6 and 11, though viral DNA is not detected in every case and causality for all lesions remains unsettled. By contrast, oncogenic HPV-16 can cause oropharyngeal cancer through E6 and E7 inactivation of tumor suppressors. Naming HPV 13 or 32 is the most tempting distractor because those types also cause benign oral lesions, yet they are linked to focal epithelial hyperplasia with no reported malignant transformation.',
-   why: [
-     'Human papillomavirus is a small, non-enveloped virus containing a circular double-stranded DNA genome, not an enveloped RNA virus.',
-     'Correct. Benign oral squamous papilloma is attributed to low-risk HPV 6 and 11, though DNA is not detectable in every lesion.',
-     'HPV 13 and 32 are low-risk, non-oncogenic types linked to benign focal epithelial hyperplasia with no described malignant transformation.',
-     'Oncogenic HPV-16 uses E6 and E7 to disable tumor suppressors and promote uncontrolled division in cancer, not benign squamous papilloma.'
-   ],
-   cue: 'Low-risk 6/11 for papilloma; oncogenic 16 for E6/E7 cancer.',
-   refs: [
-     'VRL-7',
-     'VRL-8',
-     'STM-6',
-     'STM-7',
-     'STM-8'
-   ],
+   fixed: true,
+   ex: 'A solitary, painless growth with finger-like projections fits oral squamous papilloma, linked to the low-risk types HPV 6 and 11, although viral DNA is not found in every lesion. HPV 13 and 32 are the most tempting distractor because they also cause benign oral lesions, but those are the multiple papules of focal epithelial hyperplasia.',
+   why: ["HPV 2 and 4 are types linked to verruca vulgaris, which differs from papilloma on histology.","Correct. A solitary lesion with finger-like projections fits squamous papilloma, which is linked to HPV 6 and 11, both low-risk types.","HPV 13 and 32 cause focal epithelial hyperplasia, which shows multiple soft papules or nodules.","This pairing includes HPV 16, a cancer-causing type linked to oropharyngeal carcinoma, not the typical papilloma type."],
+   cue: 'Papilloma 6/11; verruca 2/4; focal hyperplasia 13/32; oropharyngeal cancer 16.',
+   refs: ["VRL-7","STM-6","STM-7","STM-8"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -1696,29 +1604,19 @@ const items = [
    sec: 'micro-viruses',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0175',
    lec: 'micro',
    type: 'mcq',
    stem: 'After HIV enters a CD4 T cell, the virus establishes a provirus in the host chromosome. Which nucleic acid molecule is synthesized directly from the viral +ssRNA genome, and which form integrates into host DNA?',
-   choices: [
-     'Double-stranded DNA; integrated dsDNA',
-     'Complementary ssDNA; integrated dsDNA',
-     'Complementary ssDNA; integrated ssRNA',
-     'Double-stranded RNA; integrated dsDNA'
-   ],
+   choices: ["Double-stranded RNA; double-stranded DNA","Single-stranded DNA; double-stranded DNA","Double-stranded RNA; single-stranded DNA","Single-stranded DNA; single-stranded DNA"],
    answer: 1,
    fixed: false,
-   ex: 'HIV carries reverse transcriptase, which reads the +ssRNA genome to build a complementary ssDNA (cDNA) copy. That ssDNA is then converted into dsDNA before integrating into a host chromosome as a provirus. Choosing double-stranded DNA directly skips the obligate cDNA intermediate.',
-   why: [
-     'Reverse transcriptase does not jump directly from +ssRNA to dsDNA; it first builds a complementary ssDNA copy before dsDNA is made.',
-     'Correct. HIV reverse transcriptase produces complementary ssDNA from the +ssRNA genome, and the resulting dsDNA integrates as a provirus.',
-     'Complementary ssDNA is the first product, but single-stranded RNA does not integrate into the host chromosome; dsDNA does.',
-     'HIV reverse transcriptase copies the +ssRNA template into complementary ssDNA rather than forming double-stranded RNA before dsDNA integration.'
-   ],
-   cue: 'HIV path: +ssRNA to cDNA (ssDNA), then dsDNA, then provirus.',
+   ex: 'HIV reverse transcriptase reads the +ssRNA genome to build a complementary single-stranded DNA copy. That DNA becomes double-stranded and can then integrate into a host chromosome as a provirus. The most tempting wrong answer keeps the DNA single-stranded at integration.',
+   why: ["Reverse transcriptase copies the viral RNA into DNA, not into double-stranded RNA.","Correct. Reverse transcriptase makes a complementary DNA strand from viral RNA, and the DNA becomes double-stranded before integrating.","Both parts miss: the first copy is DNA, and the form that integrates is double-stranded.","The first product is right, but the DNA becomes double-stranded before it integrates as a provirus."],
+   cue: 'Viral +ssRNA to ssDNA, then dsDNA, then provirus.',
    refs: [
      'VRL-9',
      'VRL-10'
@@ -1734,13 +1632,13 @@ const items = [
    sec: 'micro-viruses',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0176',
    lec: 'micro',
    type: 'mcq',
-   stem: 'During instrument cleanup, a dental hygienist punctures skin through a glove with a blood-contaminated scaler. According to CDC guidance (including the 2020 hepatitis C update), which infected source profile carries a 1% to 6% risk of clinical hepatitis and a 23% to 37% risk of serologic infection?',
+   stem: 'During instrument cleanup, a dental hygienist with no immunity to hepatitis B punctures her skin through a glove with a blood-contaminated scaler. According to CDC guidance (including the 2020 hepatitis C update), which infected source profile carries a 1% to 6% risk of clinical hepatitis and a 23% to 37% risk of serologic infection?',
    choices: [
      'Hepatitis A virus-positive blood',
      'Hepatitis C virus-positive blood',
@@ -1772,7 +1670,7 @@ const items = [
    sec: 'micro-viruses',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0177',
@@ -1823,41 +1721,20 @@ const items = [
    sec: 'micro-viruses',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0178',
    lec: 'micro',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 36 years old',
-     cc: '"My back tooth feels rough." (1 week)',
-     hx: [
-       'Past lung infection with Histoplasma capsulatum',
-       'Seasonal allergic rhinitis'
-     ],
-     findings: [
-       'Chipped enamel on tooth 18',
-       'Prior environmental isolate showed a tangled mat of filaments with cross-walls'
-     ]
-   },
-   stem: 'Which terms correctly describe the environmental network of filaments and the growth form expected inside human tissue for Histoplasma capsulatum?',
-   choices: [
-     'Pseudohyphal chain; multicellular mold',
-     'Mycelium of nonseptate hyphae; budding yeast',
-     'Mycelium of septate hyphae; multicellular mold',
-     'Mycelium of septate hyphae; budding yeast'
-   ],
-   answer: 3,
+   pbox: {"patient":"Male, 36 years old","cc":"\"My back tooth feels rough.\" (1 week)","hx":["Lung infection with Histoplasma capsulatum, now under treatment","Seasonal allergic rhinitis"],"findings":["Chipped enamel on tooth 18","No oral ulcers or swelling"]},
+   stem: 'Which growth form would Histoplasma capsulatum be expected to take in his infected lung?',
+   choices: ["Single-celled budding yeast","Septate mold filaments","Chains of pseudohyphae","Endospore-filled spherules"],
+   answer: 0,
    fixed: false,
-   ex: 'A tangled network of mold filaments is a mycelium, and internal walls separating hyphal cells identify septate hyphae. Because Histoplasma capsulatum is dimorphic, it forms filamentous mold in the environment but converts to budding yeast during human infection. Choosing multicellular mold for the tissue form misses that dimorphic shift.',
-   why: [
-     'A pseudohypha is a chain of attached yeast buds, and Histoplasma shifts from mold to yeast inside human tissue.',
-     'The dimorphic tissue form is correct, but hyphae containing cross-walls are septate rather than nonseptate.',
-     'The environmental mycelium and septate hyphae fit, yet Histoplasma appears as a budding yeast rather than mold during human infection.',
-     'Correct. A mat of partitioned filaments is a mycelium of septate hyphae, and Histoplasma occurs as budding yeast in tissue.'
-   ],
-   cue: 'Histoplasma: mold outside (mycelium), yeast inside (budding); cross-walls = septate.',
+   ex: 'Histoplasma capsulatum grows as a filamentous mold in the environment and as a budding yeast in human infection. The most tempting wrong answer is septate mold filaments, which describes its form outside the body rather than in the infected lung.',
+   why: ["Correct. Histoplasma is a mold in the environment and a budding yeast in human infection.","Septate filaments describe its environmental mold form, not the form in human infection.","A pseudohypha is a chain of attached buds; the tissue form of Histoplasma is described as budding yeast.","Spherules are not the tissue form of Histoplasma, which occurs as budding yeast."],
+   cue: 'Histoplasma: mold in the environment, budding yeast in the body.',
    refs: [
      'MYC-6',
      'MYC-7',
@@ -1874,7 +1751,7 @@ const items = [
    sec: 'micro-fungi',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-micro-0179',
@@ -1916,7 +1793,7 @@ const items = [
    sec: 'micro-innate',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0180',
@@ -1955,7 +1832,7 @@ const items = [
    sec: 'micro-innate',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0181',
@@ -1994,7 +1871,7 @@ const items = [
    sec: 'micro-adaptive',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0182',
@@ -2046,24 +1923,13 @@ const items = [
    sec: 'micro-adaptive',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0183',
    lec: 'micro',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 62 years old',
-     cc: '"My gums feel raw and sore." (3 weeks)',
-     hx: [
-       'Hypertension; takes amlodipine 5 mg daily',
-       'No history of transfusion'
-     ],
-     findings: [
-       'Redness of attached gingiva',
-       'Biopsy: IgG bound along the basement membrane with complement'
-     ]
-   },
+   pbox: {"patient":"Female, 62 years old","cc":"\"My gums feel raw and sore.\" (3 weeks)","hx":["Hypertension; takes amlodipine 5 mg daily","No history of transfusion"],"findings":["Redness of attached gingiva","Biopsy, direct immunofluorescence: smooth linear IgG and C3 along the basement membrane"]},
    stem: 'Which hypersensitivity class and immune mechanism best explain the biopsy finding?',
    choices: [
      'Type I involving cross-linked IgE on mast cells',
@@ -2073,13 +1939,8 @@ const items = [
    ],
    answer: 2,
    fixed: false,
-   ex: 'Type II (cytotoxic) hypersensitivity occurs when IgG or IgM binds directly to fixed antigens on cell surfaces or the matrix of a basement membrane, often activating complement. Type III is the closest distractor because it also involves IgG and complement, yet those complexes form first with soluble antigens before lodging in tissues.',
-   why: [
-     'Type I is an immediate reaction mediated by allergen cross-linking IgE on mast cells, not IgG binding a basement membrane.',
-     'Type III also recruits complement via IgG, but it forms complexes with soluble antigens rather than targeting fixed basement-membrane matrix.',
-     'Correct. IgG or IgM recognizing fixed cell-surface or basement-membrane matrix antigens defines type II hypersensitivity.',
-     'Type IV is regulated by T cells—such as CD8 cytotoxic T cells releasing granzymes—rather than antibody and complement binding.'
-   ],
+   ex: 'Smooth, linear IgG and complement along the basement membrane indicate antibody bound directly to an antigen fixed in that matrix, which is type II hypersensitivity. Type III is the closest distractor because it also involves IgG and complement, yet its complexes form with soluble antigens before lodging in tissue.',
+   why: ["Type I is an immediate reaction driven by allergen cross-linking IgE on mast cells, not IgG on a basement membrane.","Type III also uses IgG and complement, but its complexes form with soluble antigens and then deposit, unlike direct binding to the membrane.","Correct. A smooth linear pattern fits antibody bound to an antigen fixed in the basement membrane matrix, which is type II.","Type IV depends on T cells, such as CD8 cells releasing granzymes, rather than antibody and complement."],
    cue: 'Fixed target (cell or basement membrane) = type II; soluble complex = type III.',
    refs: [
      'HYS-3',
@@ -2098,7 +1959,7 @@ const items = [
    sec: 'micro-hypersensitivity',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0184',
@@ -2149,53 +2010,21 @@ const items = [
    sec: 'micro-hypersensitivity',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-micro-0185',
    lec: 'micro',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 58 years old',
-     cc: '"My tongue feels sore." (10 days)',
-     hx: [
-       'Chronic myelogenous leukemia',
-       'Receiving cytotoxic chemotherapy',
-       'Controlled hypertension'
-     ],
-     findings: [
-       'High WBC count per physician',
-       'White patches on dorsal tongue',
-       'Intact crown on tooth 30'
-     ]
-   },
-   stem: 'The physician notes elevated WBCs yet warns of heightened risk for opportunistic Candida infection. Which defense defect best explains this susceptibility?',
-   choices: [
-     'Selective deficiency of secretory IgA',
-     'Impaired superoxide production in phagocytes',
-     'Reduced pool of effective leukocytes',
-     'Pre-B-cell arrest limiting antibody output'
-   ],
-   answer: 2,
+   pbox: {"patient":"Female, 58 years old","cc":"\"My tongue feels sore.\" (10 days)","hx":["Leukemia diagnosed recently","Receiving cytotoxic chemotherapy","Controlled hypertension"],"findings":["High WBC count per physician","White patches on dorsal tongue","Intact crown on tooth 30"]},
+   stem: 'Her physician warns of a raised risk of opportunistic Candida infection. Which defense defect best explains this risk?',
+   choices: ["Too few white cells that function normally","Loss of CD4 T cells as seen with HIV","Poor antibody output with intact cellular immunity","Complement used up by the excess white cells"],
+   answer: 0,
    fixed: false,
-   ex: 'Chronic myelogenous leukemia produces excessive abnormal white cells that crowd out healthy ones, and cytotoxic chemotherapy reduces the remaining functional population. That secondary immunodeficiency raises risk for opportunistic infections such as Candida, which can cause white patches on the tongue. Phagosomal superoxide failure occurs in chronic granulomatous disease, an inherited defect causing persistent bacterial infections and granulomas rather than a leukemia-associated excess of abnormal leukocytes.',
-   why: [
-     'Selective IgA deficiency leaves IgG and IgM normal and primarily predisposes to lung and gastrointestinal infections. It does not account for an excess of abnormal white blood cells during chemotherapy.',
-     'Impaired superoxide generation reflects chronic granulomatous disease, an inherited NADPH oxidase defect in phagolysosomes. It causes persistent bacterial infections with granulomas rather than an acquired leukocyte-crowding state from leukemia and chemotherapy.',
-     'Correct. In chronic myelogenous leukemia, nonfunctional malignant white cells crowd out healthy ones, and cytotoxic chemotherapy further reduces effective leukocytes. This secondary immunodeficiency increases susceptibility to opportunistic organisms such as Candida.',
-     'Pre-B-cell arrest stems from Bruton tyrosine kinase deficiency in X-linked agammaglobulinemia. Cellular immunity stays intact while antibody loss causes recurrent extracellular bacterial infections, which does not explain elevated leukemic white cells.'
-   ],
-   cue: 'Count alone does not guarantee functional leukocytes.',
-   refs: [
-     'IDF-1',
-     'IDF-2',
-     'IDF-3',
-     'IDF-4',
-     'IDF-7',
-     'IDF-10',
-     'IDF-11',
-     'MYC-3'
-   ],
+   ex: 'Leukemia can produce many abnormal white cells while leaving too few effective ones, and cytotoxic chemotherapy can shrink the working population further. This acquired defect lets opportunists such as Candida cause infection despite a high count. The most tempting wrong answer is CD4 T cell loss, the pattern of HIV infection.',
+   why: ["Correct. In leukemia, many white cells can be abnormal, leaving too few effective ones, and cytotoxic chemotherapy can reduce them further.","CD4 T cell depletion is how HIV infection leads to opportunistic infection, and nothing in her history points to HIV.","An antibody shortfall typically brings repeated bacterial infections; the expected problem here is too few effective leukocytes.","Nothing points to complement being used up; the problem expected with leukemia and chemotherapy is too few effective leukocytes."],
+   cue: 'A high white count is not a working white count.',
+   refs: ["IDF-1","IDF-3","IDF-7","IDF-10","IDF-11","MYC-3","VRL-9"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -2207,29 +2036,19 @@ const items = [
    sec: 'micro-deficiency',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-micro-0186',
    lec: 'micro',
    type: 'mcq',
    stem: 'Surgical forceps complete an effective moist-heat autoclave cycle, then are unwrapped onto a bracket table disinfected with a tuberculocidal product. Which conclusion about the forceps is most accurate?',
-   choices: [
-     'Sterility is no longer assured after losing aseptic handling.',
-     'Sterility failed only if tissue remnants blocked contact.',
-     'Sterility remains intact because the product is tuberculocidal.',
-     'Sterility is restored by applying a tissue-safe antiseptic.'
-   ],
+   choices: ["Their sterility can no longer be assured.","Their sterility holds until they touch blood or saliva.","Their sterility holds, as the table was disinfected.","They have become high-level disinfected instruments."],
    answer: 0,
    fixed: false,
-   ex: 'An effective moist-heat autoclave cycle eliminates vegetative cells, viruses, and endospores, so the forceps exit sterile. Placing them unwrapped onto a disinfected table breaks aseptic technique and prevents assurance of sterility. Even a tuberculocidal product is only an intermediate-level disinfectant, which leaves surfaces nonsterile and does not reliably eliminate bacterial endospores.',
-   why: [
-     'Correct. Clinical sterilization eliminates vegetative cells, viruses, and endospores, but aseptic technique is required afterward to prevent contamination. Placing unwrapped forceps on a disinfected surface breaks that protection.',
-     'Body fluids, tissue remnants, and biofilms can block disinfectant contact, and cleaning must precede disinfection. However, sterility can also be lost after an autoclave cycle through contact with a nonsterile surface.',
-     'A tuberculocidal label indicates an intermediate-level disinfectant, not sterilization or high-level disinfection. Disinfection inactivates most microbes on a clinical surface but does not reliably eliminate bacterial endospores.',
-     'Antiseptics are antimicrobial chemicals formulated for living skin or tissues. Applying an antiseptic to surgical forceps does not achieve sterilization or eliminate all vegetative cells, viruses, and endospores.'
-   ],
-   cue: 'Effective sterilization ends if aseptic handling is broken afterward.',
+   ex: 'An effective moist-heat autoclave cycle leaves the forceps sterile, but aseptic handling is needed to keep them that way. A table treated with a tuberculocidal, intermediate-level disinfectant is not sterile, so sterility can no longer be assured once the unwrapped forceps touch it. The most tempting wrong answer trusts the disinfected table to preserve sterility.',
+   why: ["Correct. Keeping sterile items free of contamination takes aseptic technique, which unwrapped placement on a disinfected table breaks.","Contamination can come from nonsterile surfaces too, so blood or saliva contact is not required.","A disinfected table is not sterile, since disinfection does not reliably eliminate bacterial endospores.","A tuberculocidal product is intermediate-level, and cleaning the table does not assign a disinfection level to the forceps."],
+   cue: 'Sterility lasts only with aseptic handling; disinfected is not sterile.',
    refs: [
      'SPO-1',
      'SPO-2',
@@ -2248,29 +2067,19 @@ const items = [
    sec: 'micro-sterility',
    phase: 'prev',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-micro-0187',
    lec: 'micro',
    type: 'mcq',
-   stem: 'Following CDC guidance, a dental office uses biological indicators containing Bacillus or Geobacillus endospores to monitor its autoclave. Why are these structures preferred over vegetative cells or fungal spores for testing sterilization?',
-   choices: [
-     'They act as reproductive spores matching those of fungi.',
-     'They stay metabolically active so heat halts their growth.',
-     'They undergo germination while building a protective cortex.',
-     'They preserve bacterial genomes in heat-resistant dormancy.'
-   ],
+   stem: 'According to CDC, which feature makes these structures preferred over vegetative cells or fungal spores for testing sterilization?',
+   choices: ["A polysaccharide capsule that keeps steam out","A mycolic acid-rich wall that repels moist heat","A thick peptidoglycan wall with teichoic acids","A dehydrated core inside a cortex and a protein coat"],
    answer: 3,
    fixed: false,
-   ex: 'Biological indicators use resistant Bacillus or Geobacillus endospores because destroying them tests sterilization killing directly, alongside an unprocessed same-lot control expected to grow. Endospores are dehydrated, dormant bacterial survival forms with a cortex and protein coat that withstand extreme temperatures and some chemicals. Confusing the process with germination reverses dormancy, since germination returns an endospore to the active vegetative state.',
-   why: [
-     'Bacterial endospores are survival structures formed by genera such as Bacillus and Clostridium. They are distinct from the reproductive spores produced by fungi.',
-     'Vegetative cells carry out active growth and metabolism. Endospores are dehydrated and metabolically inactive, which contributes to their resistance to heat and chemicals.',
-     'A cortex and protein coat are built around the developing core during sporulation, not germination. Germination marks the transition back into an active vegetative cell capable of dividing.',
-     'Correct. Dormant endospores protect the bacterial genome with a cortex and protein coat, resisting extreme temperatures and certain chemicals. Using them as biological indicators tests autoclave killing directly.'
-   ],
-   cue: 'Sporulation builds resistance; germination returns to active growth.',
+   ex: 'Biological indicators use Bacillus or Geobacillus endospores because these dehydrated, inactive forms with a cortex and protein coat are highly resistant, so killing them shows directly that the cycle kills. The most tempting wrong answer is a thick peptidoglycan wall, which does not explain what sets a spore apart from a growing cell.',
+   why: ["Endospore resistance is tied to dehydration, a cortex and a protein coat, not to a capsule.","Sporulation gives these bacteria a cortex and protein coat around a dry core; a mycolic acid wall is not the source of resistance.","That kind of wall belongs to a growing cell; the endospore's resistance rests on its dry, dormant core, cortex and coat.","Correct. Endospores are dehydrated, inactive forms with a cortex and protein coat that resist heat, so killing them directly tests the cycle."],
+   cue: 'Kill the toughest spores to show the cycle works.',
    refs: [
      'SM-2',
      'SPO-4',
@@ -2295,32 +2104,13 @@ const items = [
    lec: 'micro',
    type: 'mcq',
    stem: 'An infectious agent linked to sponge-like holes in brain tissue contains neither DNA nor RNA and resists heat, chemicals, and radiation. By which mechanism does this agent produce additional disease-causing particles in a host?',
-   choices: [
-     'Using reverse transcriptase to make proviral DNA',
-     'Converting normal host protein into an abnormal shape',
-     'Germinating from a dormant cortex into dividing cells',
-     'Disabling host tumor suppressors to drive cell division'
-   ],
+   choices: ["Mutating the host gene so that new protein is made misfolded","Inducing normal host protein to take on its abnormal shape","Cutting normal host protein into new infectious fragments","Raising host gene transcription until the protein clumps"],
    answer: 1,
    fixed: false,
-   ex: 'The findings describe a prion, an acellular misfolded protein linked to sponge-like neural lesions in Creutzfeldt-Jakob disease that resists heat, chemicals, and radiation. With no DNA or RNA, it expands by inducing normal endogenous prion protein to adopt the abnormal shape and accumulate in plaques. Choosing reverse transcriptase mistakes this nucleic-acid-free agent for a virus such as HIV, which synthesizes proviral DNA from single-stranded RNA.',
-   why: [
-     'Reverse transcriptase is used by viruses such as HIV to copy single-stranded RNA into DNA that can become double-stranded and integrate as a provirus. Prions are acellular proteins containing neither DNA nor RNA.',
-     'Correct. A prion induces normal endogenous prion protein to misfold into the abnormal disease-causing shape. Accumulating misfolded protein can form plaques and cause sponge-like brain tissue damage.',
-     'Germination returns a bacterial endospore with a cortex and protein coat back into an active vegetative cell. Endospores preserve a bacterial genome, whereas prions lack cells and nucleic acid.',
-     'Oncogenic HPV types carry circular double-stranded DNA and make E6 and E7 proteins that disable tumor suppressors to drive uncontrolled cell division. They do not match a nucleic-acid-free agent causing sponge-like neural lesions.'
-   ],
-   cue: 'Prions carry no genome and convert normal host protein to the misfolded form.',
-   refs: [
-     'SPO-8',
-     'SPO-9',
-     'SPO-10',
-     'SPO-4',
-     'SPO-5',
-     'VRL-7',
-     'VRL-8',
-     'VRL-10'
-   ],
+   ex: 'The description fits a prion, an infectious misfolded protein without DNA or RNA that resists heat, chemicals and radiation. It makes more of itself by causing the host\'s own prion protein to refold into the abnormal form, and the buildup can leave sponge-like damage. The most tempting wrong answer puts the change in the host gene rather than in the protein\'s shape.',
+   why: ["A prion does not work by changing the host gene; it changes the shape of the protein the host already makes.","Correct. A prion makes the host's own prion protein refold into the abnormal form, and the misfolded protein can accumulate.","The change is one of shape, not of cutting host protein into fragments.","The mechanism is refolding of host protein, not increased transcription of its gene."],
+   cue: 'Prions carry no genome; they refold normal host protein.',
+   refs: ["SPO-8","SPO-9","SPO-10"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -2332,7 +2122,7 @@ const items = [
    sec: 'micro-sterility',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
 ];
 

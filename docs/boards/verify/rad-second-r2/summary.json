@@ -1,0 +1,797 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box never says a panoramic radiograph was taken, and no image appears in the item text; the stem's description alone carries the question.",
+          "suggestion": "Add 'Panoramic radiograph (shown)' to Current Findings and confirm the image ships with the set."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0111",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "With a recent image on file and ALARA named, B is the only sensible no-new-exposure choice: A judges apices from crowns and C and D add exposure for no stated reason.",
+          "suggestion": "Use harder options, e.g. 'Report the apices as normal from the panoramic view', 'Check the recent periapical for apical detail first', 'Take a new periapical since the panoramic is flawed', 'Take a limited CBCT of the anterior maxilla'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0165",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "'Root length comparison' and 'Root axis comparison' are not localization methods and paralleling is an acquisition technique, so D is the only real choice.",
+          "suggestion": "Test the rule instead: the extra tooth shifts in the same (or opposite) direction as the tube; where does it lie (palatal, labial, in line with the roots, cannot be told)?"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "R02 mentions one recent periapical image on file, while R03 has two.",
+          "suggestion": "Say a second angled periapical was then obtained."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Knowing that a rectangular collimator limits field size is recall.",
+          "suggestion": "Set cognitive level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0105",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Neither the box nor the stem says a radiograph was taken or is shown, yet the stem refers to 'the radiolucency'; without the image the item cannot be answered except by guessing from 'My front teeth have moved'.",
+          "suggestion": "Add 'Periapical radiograph of the lower incisors (shown): apical radiolucency' to Current Findings without describing root position, and confirm the image ships with the item."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0106",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The apical radiolucency that separates D from B (normal apical tissues) is not stated in the box or this stem; it appears only in R05's stem and the explanation. Without it, B fits nonresponsive, painless teeth.",
+          "suggestion": "State the apical radiolucency in the box or in this stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0161",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option that pairs persisting uncertainty with an effect on treatment, the familiar CBCT justification formula.",
+          "suggestion": "Give a distractor similar wording, e.g. 'The source is clear but the lesion is large, which may affect follow-up'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Heat-tolerant' in the stem echoes 'heat sterilize' in the key, which is also the longest option.",
+          "suggestion": "Shorten D to 'Clean it and heat sterilize it'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Heat-tolerant' in the stem is echoed only by B ('heat sterilize').",
+          "suggestion": "Add a second heat option, e.g., 'Heat sterilize it without cleaning it first'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "This standalone item is listed under the 33-year-old case box.",
+          "suggestion": "Make sure it is not published as part of that case set."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0133",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The two-cell-culture scenario plays no part in why B is unsupported.",
+          "suggestion": "Shorten to 'Which statement is NOT supported by radiation biology and the linear model?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0122",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "For a 'do first' stem, D is the longest option and the only one that reviews existing information before deciding; A to C each jump to a decision.",
+          "suggestion": "Make one distractor a review step too, e.g. 'Compare the referral view with the findings recorded before his earlier periodontal treatment', and even the lengths."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0123",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box says 'Interdental attachment measurements are available' and only the key, D, repeats 'interdental' and 'attachment', so the box points straight to the answer.",
+          "suggestion": "Box: 'Full periodontal charting is available'; D: 'Greatest interdental clinical attachment loss'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0124",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The opening sentence about the 2012 ADA/FDA guide is irrelevant to the question.",
+          "suggestion": "Delete it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0126",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B and C say in their own wording that they are for instruments, so both are ruled out for a switch at once, and they are near duplicates; only A and D remain.",
+          "suggestion": "Drop the instrument clauses, or replace C with 'An alcohol wipe without a tuberculocidal claim'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0114",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Basic nerve anatomy is tagged difficulty 2.",
+          "suggestion": "Difficulty 1."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Very easy: B and D end in a motor branch and only A and C reach the chin, so difficulty 2 is high.",
+          "suggestion": "Tag difficulty 1."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0115",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A is ruled out at once by the painless findings.",
+          "suggestion": "Replace A with 'Early periapical cemento-osseous dysplasia', which also has vital pulp."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0116",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Straight recall of the preferred implant-site study is tagged cognitive level 3, difficulty 3.",
+          "suggestion": "Cognitive level 1, difficulty 1."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B alone names 'the planned implant site'; the other options say 'of the mandible' or name no site.",
+          "suggestion": "'A CBCT scan of the mandible'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option that echoes 'site' from the stem ('planned implant site' against 'the mandible'), and D is already ruled out by the stem.",
+          "suggestion": "Word A to C in parallel ('... of the planned site')."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "CBCT for implant site assessment is basic recall; difficulty 3 overstates it.",
+          "suggestion": "Difficulty 1 or 2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0166",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0157",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and C are radiographic features of a single mass, while D is plainly an odontoma, so the item is easy for difficulty 2.",
+          "suggestion": "Acceptable, or retag as difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0176",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Two options begin 'Obtain CBCT', and the distractor reasons use stronger claims ('confirms', 'has been shown') than keyed B ('can guide').",
+          "suggestion": "Give one non-CBCT distractor a measured reason."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'The AAOMS review' does not say which document is meant.",
+          "suggestion": "Write 'AAOMS white paper on third molar data'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0168",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The box rules out dentigerous cyst (all teeth erupted) and radicular cyst (normal cold responses), leaving only ameloblastoma to compete.",
+          "suggestion": "Consider odontogenic keratocyst in place of dentigerous cyst."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0142",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Keyed B is the only horizontal error; A, C and D are all vertical. The stem also dismisses the vertical ones ('even coverage', 'expected height'), so B can be picked as the odd one out.",
+          "suggestion": "Add a second horizontal option, e.g. replace A with 'Receptor placed too far distally', and another with 'Beam centered too far anteriorly'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0172",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The box states that tooth 17 and the canal are fully traceable, so level 3 and difficulty 3 overrate the item.",
+          "suggestion": "Retag as difficulty 2."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which step is most appropriate?' does not say imaging step, although he has pain and a swollen operculum.",
+          "suggestion": "Ask 'Which imaging step...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0136",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D ('keep the adult exposure time' for a child) is wrong on common sense, and A is its direct mirror image, so the item can be answered without any radiology knowledge.",
+          "suggestion": "Use a less obvious exception, e.g. 'Take the same preset series at every recall, since the field is smaller', and drop the adult-versus-child wording."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A ('keep the adult exposure time' for a child) is plainly wrong without any radiology knowledge, and it is the direct opposite of D, so the pair points to the answer.",
+          "suggestion": "Make every option sound reasonable, e.g., LEAST: 'Use the same preset view series for every child of that age'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "This standalone pediatric item is listed under the 57-year-old implant case box.",
+          "suggestion": "Make sure it is not published as part of that case set."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0169",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option with no problem and no planned surgery, so it is easy to spot as the exception.",
+          "suggestion": "Acceptable."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "'Historical 2012' implies the guidance was replaced but names no successor.",
+          "suggestion": "Drop 'historical', or name the current statement if there is one."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0167",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'(2 years)' after a routine checkup complaint is meaningless, and 'low-caries-prevalence community' reads as a planted cue.",
+          "suggestion": "Drop the duration and describe the history naturally, e.g. low caries risk."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0175",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'No furcation surgery currently planned' plus the only conditional option (A) makes the key easy to find.",
+          "suggestion": "Make one distractor conditional too."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Interdental attachment levels recorded' gives no values, and naming the '2025 periodontal imaging review' in the stem adds nothing a student can know.",
+          "suggestion": "Give the values or drop the line; ask under ALARA and ADA advice."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0145",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem depends on 'this panoramic radiograph', but the batch carries no image, filename or description, so the key could not be checked and the item is unanswerable if the figure is not attached.",
+          "suggestion": "Confirm that the RXI-5 figure is attached, shows a symmetric exaggerated V-shaped curve, and has alt text that does not give away the chin position."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue 'Follow the curve to its lowest point at the incisors' teaches no correction.",
+          "suggestion": "Write 'Deep V or exaggerated smile: chin too low, raise it; flat or frown: chin too high'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0187",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The CBCT findings repeat the textbook keratocyst description almost word for word.",
+          "suggestion": "Give an anteroposterior length and a buccolingual width and let the student read the pattern."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0185",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, B and D each carry a self-defeating clause (skip CT, stop there, review in a week) and A names CT as what is skipped, so C is the only plain choice.",
+          "suggestion": "Make the distractors plain actions of the same form, for example 'Obtain an open-mouth Towne view', 'Repeat the panoramic image with the patient upright', 'Splint the lower anterior teeth and reassess'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box has no clinical findings (tenderness, occlusion, palpable step), which would normally be checked before imaging is chosen.",
+          "suggestion": "Add one line of examination findings, such as tenderness at the symphysis."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0181",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only option that lowers exposure, so it can be picked from 'less dose is better' without knowing about PSP latitude or exposure creep.",
+          "suggestion": "Add a distractor that also lowers dose but wrongly, for example 'Lower exposure until images again look as noisy as before, whatever their diagnostic value'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0178",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Fewer' and 'More photons exit Slab A' leave the comparison unstated.",
+          "suggestion": "Write 'Fewer photons exit Slab A than Slab B'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0183",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0182",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box mentions only tooth 30's contacts, so it does not show that the rest of the area of interest is intact.",
+          "suggestion": "Say all posterior contacts and crests on the image are clear."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0186",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Extraction planned' in the box points attention to C, the only option about extraction, and the box is otherwise not needed.",
+          "suggestion": "Drop the extraction line or the patient box."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The last sentence of the explanation, on apical diagnosis and percussion, is off the question.",
+          "suggestion": "Cut it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0179",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "With bitewings only three years earlier, latency makes a link to a solid cancer very implausible; no reply says so, and the keyed reply may leave the patient thinking they could be the cause.",
+          "suggestion": "Remove the three-year interval (for example 'my past bitewings') or move it to many years earlier, and mention latency in the explanation."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Linear models are used in some compensation settings to estimate probability of causation, so D is not wholly false in principle.",
+          "suggestion": "Write D as 'The risk model can show whether your radiographs caused this'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

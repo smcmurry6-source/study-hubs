@@ -1,0 +1,6 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The box also gives a thin Schneiderian membrane, which in practice can argue for a lateral window with direct view; the stem asks only what favors the transcrestal route, and the thick-wall factor rests on one review.", "suggestion": "Acceptable; consider 'Which finding in the box favors a transcrestal alternative'."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": []}
+]

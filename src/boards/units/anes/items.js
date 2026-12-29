@@ -2,6 +2,10 @@
 // Keys follow the FDA labels on DailyMed, the ADA's 2025 sedation guideline, the AAPD's local anesthesia
 // and nitrous oxide best practices (named in the stem) and the cited reviews; every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-10';
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/anes-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/anes-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/anes-second-r3)', round: 3 };
 const CHECKED_ON = '2026-12-10';
 const R1x1 = { on: CHECKED_ON, by: 'claude checker x1, stage 4 (verify/anes-r1; not high-risk)', round: 1 };
 const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/anes-r1)', round: 1 };
@@ -36,16 +40,10 @@ const items = [
 
   { ...BASE, id: 'b-anes-0101', case: 'c-anes-0001', phase: 'tx', checked: R3,
     stem: 'Ten minutes after an inferior alveolar nerve block with 2% lidocaine with epinephrine 1:100,000, his lower lip and tongue are numb, but he feels sharp pain as access to tooth 30 begins. What is the best next step?',
-    choices: ['Continue the access, since his numb lip and tongue show that the pulp is numb too',
-      'Stop and reschedule, since more injections will not numb a tooth this painful',
-      'Add a 4% articaine buccal infiltration, since it outperforms 2% lidocaine for this',
-      'Repeat the block with 4% articaine, since that is the first-line block in acute pain'],
+    choices: ["Wait ten more minutes, then resume the access","Prescribe an antibiotic and reschedule the treatment","Give a buccal infiltration of 4% articaine","Repeat the inferior alveolar block with 4% articaine"],
     answer: 2,
-    ex: 'His lip and tongue are numb, yet the sharp pain at access shows the pulp is not anesthetized; anesthesia is often harder to achieve in a tooth in acute pain. With the lidocaine block given, the 2025 review\'s first line for the lower arch adds a 4% articaine buccal infiltration, since 4% articaine for the block and buccal infiltration has been shown more effective than 2% lidocaine; supplemental intraosseous or intraligamentary injections follow if pain remains. The tempting wrong answer is repeating the block with articaine, which the review lists only as a second-line consideration.',
-    why: ['Soft-tissue numbness does not prove pulpal anesthesia (supplemental injections numb the pulp with little soft-tissue effect, which shows the two differ), and his sharp pain at access shows the pulp is not numb.',
-      'Added injections do help here: the review lists a 4% articaine buccal infiltration and intraosseous or intraligamentary injections for a patient in acute pain, and intraosseous injections had superior success rates in large studies.',
-      'Correct. 4% articaine for the block and buccal infiltration has been shown more effective than 2% lidocaine; with the lidocaine block given, the review\'s first line for the lower arch adds a 4% articaine buccal infiltration, with supplemental injections next if pain remains.',
-      'The review lists an articaine block only as a second-line consideration; its first line keeps the lidocaine block and adds a 4% articaine buccal infiltration.'],
+    ex: 'His lip and tongue are numb, yet sharp pain at access shows the pulp is not, and anesthesia is harder to achieve in a tooth in acute pain. With the lidocaine block already given, the 2025 review\'s first line for the lower arch adds a 4% articaine buccal infiltration, and intraosseous or intraligamentary injections follow if pain remains. The most tempting wrong answer is repeating the block with articaine, which the review lists only as a second-line consideration.',
+    why: ["His lip and tongue are already numb, so the block has reached soft tissue; the review answers a painful pulp with added anesthetic, not more waiting.","An antibiotic does not numb the pulp, and delay is not required: the review lists added injections for a tooth in acute pain.","Correct. With the lidocaine block given, the review's first line for a lower tooth adds a 4% articaine buccal infiltration, then further supplements if needed.","The review lists an articaine block only as a second-line consideration; its first line keeps the lidocaine block and adds a 4% articaine buccal infiltration."],
     cue: 'Numb lip, painful pulp: add a 4% articaine buccal infiltration, then supplemental injections (intraosseous, intraligamentary).',
     refs: ['LA-71', 'LA-35', 'LA-36'], cc: 'CC19', fk: 'FK1', fk2: ['FK8'], cog: 3, diff: 2,
     concept: 'supplemental-anesthesia-hot-tooth', sec: 'anes-techniques', hy: 'Anesthesia is harder in acute pulpitis; the 2025 review adds a 4% articaine buccal infiltration to the block first, then supplemental (intraosseous, intraligamentary) injections.' },
@@ -186,7 +184,7 @@ const items = [
     stem: "What most likely caused her symptoms at the 1998 visit?",
     choices: [
       "An allergy to the local anesthetic",
-      "A vasovagal response to stress",
+      "A vasovagal response brought on by stress",
       "Anxiety-induced hyperventilation",
       "An allergy to a cartridge additive"],
     answer: 1,
@@ -239,20 +237,12 @@ const items = [
     id: "b-anes-0138", checked: { on: '2026-12-22', by: 'verify', round: 3 },
     case: "c-anes-0003",
     phase: "tx",
-    stem: "The dentist aspirates before injecting for her nerve block. Which combination of needle tip position and cartridge findings represents a false negative?",
-    choices: [
-      "Tip outside a vessel, blood visible",
-      "Tip inside a vessel, blood visible",
-      "Tip outside a vessel, no blood visible",
-      "Tip inside a vessel, no blood visible"],
+    stem: "The dentist aspirates before injecting for her nerve block and sees no blood, although the needle tip is inside a vessel. Which most plausibly explains this?",
+    choices: ["The vasoconstrictor narrowing the vessel around the tip","Rapid arterial flow sweeping blood past the needle tip","Blood clotting in the needle before it reaches the cartridge","The bevel resting against the wall of the vessel"],
     answer: 3,
-    ex: "Blood in the cartridge suggests that the needle tip is in a vessel. A false negative occurs when aspiration misses that position and no blood appears. An equally clear cartridge with the tip outside a vessel would be a true negative.",
-    why: [
-      "Visible blood makes the result positive. With the tip outside a vessel, that would be a false positive.",
-      "The blood correctly signals a tip in a vessel, making this a true positive.",
-      "No blood appears, but the tip really is outside a vessel. The negative result is accurate.",
-      "Correct. The tip is in a vessel even though aspiration draws no visible blood into the cartridge."],
-    cue: "A negative aspiration can miss a vessel.",
+    ex: "A clear aspiration does not prove that the tip is outside a vessel. With the bevel against the vessel wall, drawing back can pull the wall over the opening so that no blood enters, and the result is falsely negative. The tempting wrong answer blames the vasoconstrictor, but little or no solution has been deposited when the dentist aspirates.",
+    why: ["Little or no solution has been deposited when the dentist aspirates, so the vasoconstrictor has not acted to keep blood out.","With an open tip inside the stream, drawing back should draw blood in; the known trap is a wall covering the opening.","The recognized reasons for a false negative are a bevel against the wall or a small-gauge needle, not clotting.","Correct. With the bevel against the vessel wall, drawing back can close the opening, so no blood appears although the tip is inside."],
+    cue: "A negative aspiration can miss a vessel: bevel on the wall, or a fine needle.",
     refs: ["LA-37"],
     cc: "CC19",
     fk: "FK1",
@@ -528,17 +518,11 @@ const items = [
     pbox: { patient: 'Female, 71 years old', cc: '"My gums bleed when I brush." (2 months)',
       hx: ['Osteoarthritis', 'Acetaminophen as needed', 'Codeine intolerance (nausea)', 'Retired; does not smoke'],
       findings: ['Weight 44 kg (97 lb); BP 128/78, pulse 74 at the start', 'Root planing of three quadrants; the sixth cartridge of 4% articaine with epinephrine 1:100,000 is being given', 'She turns talkative and restless, hears ringing, feels tingling around her mouth; her hands twitch'] },
-    stem: 'What is the first step in managing her reaction?',
-    choices: ['Reassure her and finish the root planing',
-      'Stop injecting and secure her airway and ventilation',
-      'Give an anticonvulsant to control the twitching',
-      'Give intramuscular epinephrine from the emergency kit'],
+    stem: 'The dentist stops the injection. What should be done next?',
+    choices: ["Let her rest, then resume when she settles","Protect her airway and support her ventilation","Give an anticonvulsant to stop the twitching","Give intramuscular epinephrine from the kit"],
     answer: 1,
-    ex: 'Five cartridges of 4% articaine are already 340 mg, above her label maximum of 7 mg/kg (about 308 mg at 44 kg). Talkativeness, restlessness, ringing in the ears, tingling around the mouth and twitching are the excitation phase of systemic toxicity, which can progress to a seizure and then depression. Management begins by stopping the anesthetic and securing airway and ventilation; the tempting wrong answer is an anticonvulsant, which is for seizures that persist despite ventilation.',
-    why: ['Restlessness and talkativeness can pass for nerves, but with ringing ears, perioral tingling and twitching after an overdose they are early toxicity signs; the first step is to stop the drug.',
-      'Correct. Toxicity is managed by stopping the anesthetic and securing airway and ventilation first.',
-      'An anticonvulsant is for seizures that persist despite ventilation; airway and ventilation come first.',
-      'Her signs match the early CNS signs of anesthetic toxicity; epinephrine is not part of that response, which starts with stopping the drug and the airway.'],
+    ex: 'Five cartridges of 4% articaine are already 340 mg, above her label maximum of 7 mg/kg (about 308 mg at 44 kg). Talkativeness, restlessness, ringing in the ears, perioral tingling and twitching are the excitation phase of systemic toxicity, which can progress to a seizure and then depression. After stopping the drug, protect the airway and ventilation; the most tempting wrong answer, an anticonvulsant, is reserved for seizures that persist despite ventilation.',
+    why: ["Her signs are the excitation phase of toxicity, which can progress to a seizure and then depression; resuming the anesthetic would add to the overdose.","Correct. After the anesthetic is stopped, toxicity management puts airway and ventilation first.","An anticonvulsant is for seizures that persist despite ventilation; airway and ventilation come first.","Her signs fit anesthetic toxicity; epinephrine is not among its first steps, which are stopping the drug, airway and ventilation."],
     cue: 'Anesthetic toxicity: excitation, then depression. Stop the drug, then airway and ventilation.',
     refs: ['LA-7', 'LA-8', 'LA-1'], cc: 'CC27', fk: 'FK8', cog: 3, diff: 2,
     concept: 'systemic-toxicity-recognition-and-response', sec: 'anes-complications', hy: 'Toxicity is excitation then depression; stop the drug and secure airway and ventilation first.' },
@@ -599,7 +583,7 @@ const items = [
 
   { ...BASE, id: 'b-anes-0132', phase: 'tx', fmt: 'except', checked: R1x2,
     stem: 'A healthy adult takes one dose of an oral sedative, within the FDA maximum recommended dose for unmonitored home use, before a restoration. Each of the following is an ADA requirement for this minimal sedation EXCEPT one. Which is the EXCEPTION?',
-    choices: ['End-tidal CO2 monitoring throughout the visit',
+    choices: ['End-tidal CO2 monitoring throughout the whole visit',
       'Continual assessment of the level of sedation',
       'Another BLS-trained person besides the dentist',
       'Positive-pressure oxygen immediately available'],
@@ -719,7 +703,7 @@ const items = [
    concept: 'supplemental-anesthesia-hot-tooth',
    sec: 'anes-techniques',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0140',
@@ -742,30 +726,14 @@ const items = [
        'No swelling or sinus tract'
      ]
    },
-   stem: "Root canal therapy on tooth 31 is booked in 2 days, and the dentist advises oral ibuprofen 1 hour beforehand to aid local anesthesia. Which additional benefit comes from this premedication's mechanism?",
-   choices: [
-     'Blocks sodium channels to stop nerve conduction',
-     'Constricts local vessels to slow drug absorption',
-     'Lowers prostaglandin synthesis to reduce inflammation',
-     'Acidifies tissue to raise the uncharged fraction'
-   ],
-   answer: 2,
+   stem: "Root canal therapy on tooth 31 is booked in 2 days, and the dentist advises him to take ibuprofen before the visit. Which action of the drug can help after treatment?",
+   choices: ["Lowers prostaglandin synthesis to reduce inflammation","Lowers leukotriene synthesis to reduce sensitization","Blocks histamine receptors to reduce inflammation","Activates central opioid receptors to reduce sensitization"],
+   answer: 0,
    fixed: false,
-   ex: 'In symptomatic irreversible pulpitis, taking an NSAID such as ibuprofen before treatment improves local anesthetic success when it is safe for the patient. Beyond that effect, a 2025 review notes that NSAIDs suppress prostaglandin synthesis, which can decrease postoperative inflammation and sensitization. The most tempting wrong answer is blocking sodium channels, which describes how the local anesthetic itself stops nerve conduction rather than how ibuprofen works. Acidifying tissue actually reverses local-anesthetic chemistry by shifting more drug into the ionized form that crosses nerve membranes poorly.',
-   why: [
-     'Binding sodium channels to halt depolarization is the shared mechanism of local anesthetic molecules, not of a preemptive NSAID.',
-     'Slowing systemic absorption through local vasoconstriction describes a vasoconstrictor such as epinephrine or levonordefrin, not ibuprofen.',
-     'Correct. Besides raising local anesthetic success in symptomatic irreversible pulpitis, preemptive NSAIDs curb prostaglandin synthesis, helping lessen postoperative inflammation and sensitization.',
-     'Acidic tissue lowers pH and favors the water-soluble, ionized anesthetic form—reducing nerve penetration—which is neither beneficial nor how ibuprofen acts.'
-   ],
-   cue: 'Preemptive NSAID in pulpitis: better block success plus fewer prostaglandins for less postoperative inflammation.',
-   refs: [
-     'LA-72',
-     'LA-13',
-     'VC-9',
-     'LA-16',
-     'LA-17'
-   ],
+   ex: 'In symptomatic irreversible pulpitis, an NSAID taken before treatment can improve local anesthetic success when it is safe for the patient. Because it also lowers prostaglandin synthesis, postoperative inflammation and sensitization may be reduced. The most tempting wrong answer is lower leukotriene synthesis, which is not the pathway behind this benefit.',
+   why: ["Correct. Ibuprofen cuts prostaglandin production, so inflammation and sensitization after treatment can be lower.","The effect described for a preoperative NSAID is on prostaglandins, not leukotrienes.","This describes an antihistamine; the NSAID benefit comes from lower prostaglandin production.","This describes an opioid; ibuprofen's benefit here comes from lower prostaglandin production."],
+   cue: 'Preop NSAID in pulpitis: better anesthesia, fewer prostaglandins afterward.',
+   refs: ["LA-72"],
    cc: 'CC15',
    fk: 'FK8',
    fk2: [
@@ -776,7 +744,7 @@ const items = [
    concept: 'preemptive-nsaid-in-pulpitis',
    sec: 'anes-anxiety-pain',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-anes-0141',
@@ -787,22 +755,12 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    stem: 'Before planning nitrous oxide/oxygen for restorations in an anxious 16-year-old female, the dentist reviews her medical history. According to the AAPD, each of the following is a possible contraindication to nitrous oxide/oxygen EXCEPT one. Which is the EXCEPTION?',
-   choices: [
-     'Mild, well-controlled asthma',
-     'First trimester of pregnancy',
-     'Current bleomycin sulfate therapy',
-     'Sinusitis inhibiting nasal breathing'
-   ],
+   choices: ["Asthma","Sinusitis","Bleomycin therapy","First-trimester pregnancy"],
    answer: 0,
    fixed: false,
-   ex: 'The AAPD notes that nitrous oxide/oxygen avoids irritating the trachea or bronchi; by easing anxiety, it may also lower the chance of an asthma attack, so mild, well-controlled asthma is not a contraindication. The most tempting wrong answer is sinusitis inhibiting nasal breathing, which students may view as minor, yet the AAPD explicitly includes sinusitis and other conditions blocking nasal airflow among possible contraindications. First-trimester pregnancy and bleomycin sulfate therapy are both listed as possible contraindications as well.',
-   why: [
-     'Correct. Asthma is not a contraindication under AAPD guidance because nitrous oxide/oxygen avoids airway irritation and eases stress that could trigger an attack.',
-     'The AAPD includes the first trimester of pregnancy among possible contraindications and advises consulting the prenatal medical provider before using nitrous oxide at any stage of pregnancy.',
-     'Active treatment with bleomycin sulfate appears on the AAPD list of possible contraindications to nitrous oxide/oxygen inhalation.',
-     'Current sinusitis and other conditions that obstruct nasal breathing are listed by the AAPD as possible contraindications to nitrous oxide/oxygen.'
-   ],
-   cue: 'AAPD nitrous screen: first trimester, bleomycin, and blocked nose caution against gas; well-controlled asthma does not.',
+   ex: 'The AAPD states that nitrous oxide/oxygen is not contraindicated in asthma, since it does not irritate the airway and, by easing stress, may lower the risk of an attack. First-trimester pregnancy, bleomycin treatment, and sinusitis are all listed as possible contraindications. The most tempting wrong answer is sinusitis, which seems minor but interferes with nasal breathing.',
+   why: ["Correct. The AAPD does not treat asthma as a contraindication; the gas does not irritate the airway, and lowering stress can help prevent an attack.","Sinusitis is on the AAPD list because it can hinder breathing through the nose.","Bleomycin treatment appears on the AAPD list of possible contraindications.","The first trimester is on the AAPD list, and the prenatal provider should be consulted before any use in pregnancy."],
+   cue: 'Asthma is acceptable for nitrous; blocked nose, bleomycin, and first trimester are cautions.',
    refs: [
      'LA-53',
      'RES-11',
@@ -815,7 +773,7 @@ const items = [
    concept: 'nitrous-contraindication-screen',
    sec: 'anes-nitrous-sedation',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anes-0142',
@@ -838,23 +796,13 @@ const items = [
        'Normal brief cold response; no swelling'
      ]
    },
-   stem: 'Nitrous oxide/oxygen is titrated to 35% for restoring tooth 14, and the child appears relaxed after 3 minutes. According to the AAPD, what should the dentist do before beginning cavity preparation?',
-   choices: [
-     'Begin preparing tooth 14 right away',
-     'Raise nitrous oxide past 50% first',
-     'Wait 20 minutes for peak gas onset',
-     'Give local anesthesia first'
-   ],
-   answer: 3,
+   stem: 'Nitrous oxide/oxygen is titrated to 35% for restoring tooth 14, and the child appears relaxed after 3 minutes. Under AAPD guidance, what is the most appropriate next step?',
+   choices: ["Give local anesthetic, then prepare tooth 14","Raise nitrous oxide to 50%, then prepare tooth 14","Wait 5 minutes longer, then prepare tooth 14","Check for numbness with an explorer, then prepare tooth 14"],
+   answer: 0,
    fixed: false,
-   ex: 'Nitrous oxide/oxygen at 30% to 40% typically achieves anxiolysis and analgesia, but the AAPD reports that pulpal sensitivity remains unaffected. Because tooth 14 has dentin caries and a normal cold response, a local anesthetic injection is still needed before preparation. The most tempting wrong answer is raising the gas above 50%, yet the AAPD warns against routinely exceeding 50% and lists weak potency as a limitation. Waiting 20 minutes misunderstands the rapid 2-to-3-minute onset.',
-   why: [
-     'A relaxed appearance reflects anxiolysis rather than pulpal anesthesia; AAPD guidance reports that nitrous oxide leaves pulpal sensitivity unchanged.',
-     'The AAPD advises not routinely exceeding 50% nitrous oxide, notes that 30% to 40% usually suffices for anxiolysis, and lists weak potency as a drawback.',
-     'According to the AAPD, nitrous oxide has a rapid onset of 2 to 3 minutes, so 3 minutes has already reached typical onset.',
-     'Correct. Because nitrous oxide does not eliminate pulpal sensitivity, local anesthesia must be delivered before preparing a vital tooth with caries into dentin.'
-   ],
-   cue: 'AAPD: relaxed at 35% nitrous still needs local anesthesia—onset is 2–3 minutes, not routinely above 50%.',
+   ex: 'Nitrous oxide/oxygen at 30% to 40% usually gives analgesia and anxiolysis, but the AAPD reports that it leaves pulpal sensitivity unaffected. A vital tooth with caries into dentin therefore still needs local anesthetic before preparation. The most tempting wrong answer is raising the concentration, which is no substitute for local anesthesia.',
+   why: ["Correct. Nitrous oxide eases anxiety and pressure pain, but the pulp can still feel, so a responsive tooth with dentin caries needs local anesthetic.","A stronger mixture does not replace local anesthetic; 30% to 40% already gives the usual analgesia and anxiolysis.","Onset takes about 2 to 3 minutes, and further waiting does not produce pulpal anesthesia.","A mild response to the explorer can mislead, because nitrous oxide dulls pressure pain while pulpal sensitivity is unaffected."],
+   cue: 'Relaxed on nitrous is not numb: still give local anesthetic.',
    refs: [
      'LA-56',
      'LA-51',
@@ -867,7 +815,7 @@ const items = [
    concept: 'nitrous-is-not-local-anesthesia',
    sec: 'anes-nitrous-sedation',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anes-0143',
@@ -889,23 +837,13 @@ const items = [
        'Teeth 19, 30: dentin caries; normal cold test'
      ]
    },
-   stem: 'Oral midazolam and 2% lidocaine (34 mg/1.7 mL) are planned. Per the AAPD, which maximum-dose and documentation plan is appropriate?',
-   choices: [
-     'Keep at 110 mg; time-log midazolam only',
-     'Lower below 110 mg; no fixed % cut',
-     'Cut to 77 mg; fixed 30% sedation rule',
-     'Set at 175 mg after care; table value'
-   ],
-   answer: 1,
+   stem: 'Oral midazolam and 2% lidocaine (34 mg/1.7 mL) are planned. Per the AAPD, which approach to the lidocaine maximum is appropriate?',
+   choices: ["Start at 110 mg, then set a lower limit","Start at 175 mg, then set a lower limit","Keep 110 mg as the limit, with no reduction","Keep 175 mg as the limit, with no reduction"],
+   answer: 0,
    fixed: false,
-   ex: 'Using the AAPD pediatric lidocaine limit of 4.4 mg/kg (2 mg/lb), the unadjusted ceiling for a 25 kg (55 lb) child is 110 mg. Because midazolam depresses the CNS and local anesthetics can deepen sedation, the AAPD advises reducing that total below 110 mg before treatment without specifying a fixed percentage formula, and logging every drug dose by time. The most tempting wrong answer is cutting to 77 mg via a 30% rule, which misapplies the AAPD infant-under-6-months amide reduction to sedation.',
-   why: [
-     'The 110 mg starting figure is correct (25 kg × 4.4 mg/kg), but with a CNS depressant the limit must drop below 110 mg, and doses of all agents—not only midazolam—belong on a time-based record.',
-     'Correct. Preoperative weight gives an initial ceiling of 25 kg × 4.4 mg/kg = 110 mg (55 lb × 2 mg/lb = 110 mg), which must be reduced below 110 mg with midazolam; the AAPD provides no fixed percentage cut for sedation.',
-     'Subtracting 30% (33 mg) gives 77 mg, but the AAPD specifies that 30% amide reduction for infants younger than 6 months, not as a fixed formula for CNS-depressant sedation.',
-     'The 7 mg/kg rate (25 kg × 7 mg/kg = 175 mg) is the manufacturer label maximum noted by the AAPD, not the 4.4 mg/kg table value, and calculations must be done preoperatively rather than after care.'
-   ],
-   cue: 'AAPD lidocaine + sedative: calculate 4.4 mg/kg preop, drop it (no fixed %), time-log every agent.',
+   ex: 'For a 25 kg child, the AAPD lidocaine limit of 4.4 mg/kg gives 110 mg before any adjustment. Because a local anesthetic given with a sedative may enhance sedation, the AAPD advises lowering that figure, with no set formula, and recording every drug by time. The most tempting wrong answer keeps 110 mg and ignores the added CNS depressant.',
+   why: ["Correct. 25 kg at 4.4 mg/kg gives 110 mg, and the AAPD advises a lower figure when a CNS depressant is added.","Lowering is right, but 175 mg comes from the 7 mg/kg label maximum, not the AAPD's 4.4 mg/kg.","110 mg is the unadjusted AAPD figure for 25 kg; with midazolam the planned maximum should be lower.","This starts from the label's 7 mg/kg and also ignores the added sedative."],
+   cue: 'Sedative plus lidocaine: start from 4.4 mg/kg, go lower, time-log every drug.',
    refs: [
      'LA-5',
      'LA-25'
@@ -917,7 +855,7 @@ const items = [
    concept: 'dose-planning-with-sedation',
    sec: 'anes-max-doses',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-anes-0144',
@@ -970,7 +908,7 @@ const items = [
    concept: 'post-nitrous-oxygen',
    sec: 'anes-nitrous-sedation',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0145',
@@ -994,22 +932,12 @@ const items = [
      ]
    },
    stem: 'After bilateral mandibular blocks for extracting teeth 19 and 30, the dentist considers 0.5% bupivacaine with epinephrine 1:200,000 for longer pain control. Per the AAPD, which decision is appropriate?',
-   choices: [
-     'Use bupivacaine; age 13 clears the 12-year rule',
-     'Use bupivacaine; bilateral blocks lower injury risk',
-     'Avoid bupivacaine; prolonged numbness risks injury',
-     'Avoid bupivacaine; adults gain no lasting benefit'
-   ],
+   choices: ["Use it; at 13 he is past the 12-year age limit","Use it; warning his parents offsets the biting risk","Avoid it; prolonged numbness invites self-injury","Avoid it; it is not advised for anyone under 16"],
    answer: 2,
    fixed: false,
-   ex: "Although bupivacaine is not recommended below age 12, passing age 12 does not make it appropriate here. The AAPD states that bupivacaine's extended soft-tissue effect raises the risk of self-inflicted soft-tissue trauma, making it contraindicated in children and intellectually disabled patients; bilateral mandibular blocks may also elevate that biting risk compared with a unilateral block. The most tempting wrong answer is using bupivacaine solely because age 13 exceeds the 12-year cutoff, overlooking his intellectual disability.",
-   why: [
-     'Being 13 clears the under-12 age caution, but the AAPD still contraindicates bupivacaine for intellectually disabled patients because of increased self-inflicted soft-tissue injury risk.',
-     'The direction is reversed: AAPD guidance notes that bilateral mandibular blocks may increase—not reduce—lip- and cheek-biting risk compared with a unilateral block or ipsilateral maxillary infiltration.',
-     'Correct. Prolonged soft-tissue anesthesia heightens self-injury risk, so the AAPD contraindicates bupivacaine in children and patients with intellectual disability.',
-     "AAPD guidance recognizes that bupivacaine's prolonged soft-tissue duration may be useful for postoperative pain control in adults; the concern here is injury risk in this population."
-   ],
-   cue: 'AAPD bupivacaine: age ≥12 still does not override intellectual disability—prolonged soft-tissue numbness risks biting injury.',
+   ex: "At 13 he is past the age below which bupivacaine is not recommended, but he has an intellectual disability. The AAPD contraindicates it in that group because its long soft-tissue effect raises the risk of self-inflicted injury, and bilateral mandibular blocks may add to that risk. The most tempting wrong answer is using it because he is over 12.",
+   why: ["Passing age 12 removes only the age caution; the AAPD still contraindicates bupivacaine with intellectual disability.","Caregivers should be warned about biting after any block, but a warning does not lift the contraindication.","Correct. Long soft-tissue anesthesia raises the risk of biting injury, so the AAPD contraindicates bupivacaine for intellectually disabled patients.","The AAPD age line is 12, so at 13 his age is not the reason to avoid it."],
+   cue: 'Bupivacaine: being 12 or older does not override intellectual disability (biting risk).',
    refs: [
      'LA-24',
      'LA-73',
@@ -1022,7 +950,7 @@ const items = [
    concept: 'soft-tissue-self-injury',
    sec: 'anes-complications',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anes-0146',
@@ -1064,7 +992,7 @@ const items = [
    concept: 'paresthesia-definition-and-warning',
    sec: 'anes-complications',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0147',
@@ -1087,29 +1015,14 @@ const items = [
        'No pain or swelling; elective crown planned'
      ]
    },
-   stem: 'Before injecting local anesthetic for this elective crown preparation, what is the best next step?',
-   choices: [
-     'Inject 2% lidocaine; methylparaben caused that reaction',
-     'Inject 4% articaine with epinephrine, avoiding sulfites',
-     'Apply topical benzocaine; esters rarely cause allergy',
-     'Refer to an allergist for formal testing'
-   ],
-   answer: 3,
+   stem: 'What is the best next step before her elective crown preparation?',
+   choices: ["Refer to an allergist for testing before any injection","Inject plain 3% mepivacaine and monitor her closely","Give an oral antihistamine, then inject 2% lidocaine","Record an allergy to all amides and plan general anesthesia"],
+   answer: 0,
    fixed: false,
-   ex: 'Confirmed allergies to amide anesthetics are remarkably uncommon, yet hives and wheezing shortly after an epinephrine-containing injection in an elective case warrant formal evaluation before re-exposure. A 2021 review advises referring a suspected local-anesthetic allergy to an allergist or immunologist for intradermal testing and, if needed, a provocation challenge. The most tempting wrong answer is switching to 4% articaine with epinephrine, yet cartridges containing epinephrine still include sodium metabisulfite antioxidant.',
-   why: [
-     'North American manufacturers removed methylparaben from dental cartridges by 1984, so it would not explain a 2021 US dental cartridge reaction.',
-     'Dental local-anesthetic cartridges containing epinephrine still contain a bisulfite or metabisulfite antioxidant, so switching to 4% articaine with epinephrine does not eliminate sulfites.',
-     'Ester agents such as benzocaine are among the more allergenic dental-office agents, and topical anesthetics numb only 2 to 3 mm of surface tissue rather than providing pulpal anesthesia for crown preparation.',
-     'Correct. Rare is not impossible, and hives plus wheezing warrant referral to an allergist or immunologist for intradermal testing (and provocation challenge if needed) before elective re-exposure.'
-   ],
-   cue: 'Suspected LA allergy (hives, wheezing): refer for allergy testing; no methylparaben in US since 1984, epi cartridges carry sulfite.',
-   refs: [
-     'LA-65',
-     'LA-10',
-     'LA-66',
-     'LA-20'
-   ],
+   ex: 'True allergy to an amide anesthetic is exceedingly rare, but hives with wheezing soon after an injection cannot be dismissed. Because the crown is elective, she should see an allergist or immunologist, whose testing can rule out allergy before re-exposure. The most tempting wrong answer is plain mepivacaine, which avoids sulfite but assumes the cause without testing.',
+   why: ["Correct. Hives and wheezing make allergy possible, so intradermal testing, and a challenge if needed, should come before elective re-exposure.","Plain mepivacaine avoids sulfite, but the cause of the reaction is untested and the crown is elective.","This re-exposes her to the suspected product before anyone knows what caused the reaction.","True amide allergy is exceedingly rare and testable, so labeling the whole class without testing is premature."],
+   cue: 'Suspected anesthetic allergy and elective care: test first.',
+   refs: ["LA-65","LA-10"],
    cc: 'CC27',
    fk: 'FK8',
    cog: 3,
@@ -1117,7 +1030,7 @@ const items = [
    concept: 'allergy-versus-psychogenic-reaction',
    sec: 'anes-complications',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anes-0148',
@@ -1139,28 +1052,14 @@ const items = [
        'Teeth 3, 4: cracked amalgams; normal cold test'
      ]
    },
-   stem: 'After a posterior superior alveolar block and a properly placed middle superior alveolar block, tooth 4 and the mesiobuccal aspect of tooth 3 remain sensitive. What best explains this?',
-   choices: [
-     'The middle superior alveolar nerve may be absent',
-     'The middle superior alveolar block never covers tooth 4',
-     'The posterior superior alveolar block numbs premolars',
-     'The infraorbital block numbs first molar pulps'
-   ],
+   stem: 'A well-placed middle superior alveolar injection leaves tooth 4 sensitive, and the nerve it targets is presumed absent. Which injection should be given next?',
+   choices: ["Anterior superior alveolar injection","Posterior superior alveolar injection","Repeat middle superior alveolar injection","Buccal infiltration over the apex of tooth 3"],
    answer: 0,
    fixed: false,
-   ex: "A PSA block numbs maxillary molars apart from tooth 3's mesiobuccal root, leaving tooth 4 and that mesiobuccal area unanesthetized. When an accurately placed middle superior alveolar block fails to cover that gap, the likely explanation is that the MSA nerve is absent, as seen in many patients; an anterior superior alveolar injection then covers the premolar region. The most tempting wrong answer is assuming the MSA block never covers tooth 4, when that block actually covers both premolars when the nerve is present.",
-   why: [
-     'Correct. The middle superior alveolar nerve is absent in many patients, explaining persistent sensitivity after a well-placed block; an anterior superior alveolar injection then anesthetizes the premolar region.',
-     "When the MSA nerve is present, an MSA block covers both premolars (including tooth 4) along with the first molar's mesiobuccal area.",
-     "A PSA block reaches maxillary molars other than the first molar's mesiobuccal region and does not cover premolars.",
-     'The described infraorbital block territory covers facial skin and vestibular mucosa without guaranteeing pulpal anesthesia of any maxillary tooth.'
-   ],
-   cue: 'PSA skips tooth 3 MB; if a good MSA fails too, the MSA nerve may be absent (use ASA for premolars).',
-   refs: [
-     'LA-29',
-     'LA-30',
-     'LA-32'
-   ],
+   ex: "A middle superior alveolar injection normally covers both premolars, but the nerve it targets is absent in many patients. The anterior superior alveolar injection then numbs the premolar region. The most tempting wrong answer is the posterior superior alveolar injection, which serves the molars.",
+   why: ["Correct. When the middle superior alveolar nerve is absent, the anterior superior alveolar injection numbs the premolar region.","The posterior superior alveolar injection serves maxillary molars, so it would not be expected to numb tooth 4.","Repeating an injection aimed at a nerve that is presumed absent is unlikely to numb the tooth.","Solution placed over the first molar's apex is not aimed at the premolar that is still sensitive."],
+   cue: 'No middle superior alveolar nerve? Cover the premolars with an anterior superior alveolar injection.',
+   refs: ["LA-29","LA-30"],
    cc: 'CC19',
    fk: 'FK1',
    cog: 2,
@@ -1168,7 +1067,7 @@ const items = [
    concept: 'psa-msa-first-molar',
    sec: 'anes-techniques',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-anes-0149',
@@ -1189,23 +1088,13 @@ const items = [
        'Plan: inferior alveolar block, 2% lidocaine with epinephrine'
      ]
    },
-   stem: 'During aspiration before injecting, no blood enters the cartridge. Which factor best explains this finding while the needle tip stays inside a vessel?',
-   choices: [
-     'A needle bevel pressed against the vessel wall',
-     'A large-gauge needle blocking blood entry',
-     'A vasoconstrictor closing the targeted vessel lumen',
-     'A topical gel sealing the deep vessel opening'
-   ],
+   stem: 'Before the inferior alveolar block, the dentist aspirates through a 27-gauge long needle and sees no blood in the cartridge. Which statement is most accurate?',
+   choices: ["A vessel is still possible; blood can fail to be drawn back","A vessel is ruled out; the cartridge shows no trace of blood","A vessel is ruled out; a long needle aspirates reliably","A vessel is still possible; epinephrine delays the backflow"],
    answer: 0,
    fixed: false,
-   ex: 'A negative aspiration does not rule out intravascular placement because false negatives happen when the bevel rests against the vessel wall or a small-gauge needle is used. The tempting wrong answer is the vasoconstrictor closing the lumen; vasoconstrictors slow drug absorption into the bloodstream over time rather than blocking blood reflux during aspiration. Topical anesthetics act only on surface tissues 2 to 3 mm deep and do not reach deep nerve-block vessels.',
-   why: [
-     'Correct. Pressing the bevel against the vessel wall can prevent blood from entering the cartridge, causing a false-negative aspiration.',
-     'False negatives are linked to small-gauge needles, not large-gauge ones.',
-     'Vasoconstrictors slow systemic anesthetic absorption rather than sealing a vessel lumen to block aspiration.',
-     'Topical anesthetics work only on surface tissue up to 2 to 3 mm deep, not at deep block vessels.'
-   ],
-   cue: 'False-negative aspiration: bevel on the vessel wall or small-gauge needle.',
+   ex: 'A negative aspiration does not exclude an intravascular tip; a bevel resting against the vessel wall, for instance, can keep blood from appearing. The most tempting wrong answer is that a clear cartridge rules out a vessel.',
+   why: ["Correct. An aspiration can be falsely negative, for example when the bevel rests against the vessel wall.","Seeing no blood does not rule out an intravascular tip, because false negatives occur.","A negative aspiration is not proof with any needle; the tip can still lie in a vessel.","A vessel is indeed possible, but the reason is wrong: a vasoconstrictor slows absorption into the blood rather than holding blood out of the needle."],
+   cue: 'No blood is not proof: a negative aspiration can be false.',
    refs: [
      'LA-37',
      'VC-9',
@@ -1257,7 +1146,7 @@ const items = [
    concept: 'sodium-channel-block',
    sec: 'anes-mechanism',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0151',
@@ -1310,7 +1199,7 @@ const items = [
    concept: 'infected-tissue-and-ionization',
    sec: 'anes-mechanism',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0152',
@@ -1364,7 +1253,7 @@ const items = [
    concept: 'onset-and-duration-factors',
    sec: 'anes-mechanism',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0153',
@@ -1417,7 +1306,7 @@ const items = [
    concept: 'amide-ester-classes',
    sec: 'anes-amides-esters',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0154',
@@ -1439,22 +1328,12 @@ const items = [
      ]
    },
    stem: 'Articaine 4% with epinephrine 1:100,000 is considered for tooth 3. Given his liver status, which statement about articaine clearance is most accurate?',
-   choices: [
-     'Liver P450 clears most, doubling half-life in cirrhosis',
-     'Severe liver disease needs caution despite blood clearance',
-     'Plasma esterases clear all, removing any liver caution',
-     'Plasma enzymes form an active metabolite raising toxicity'
-   ],
-   answer: 1,
+   choices: ["Mainly in blood; severe liver disease still calls for caution","Mainly in blood; severe liver disease calls for no caution","Mainly in liver; severe liver disease may double its half-life","Mainly in liver; severe liver disease forbids its use"],
+   answer: 0,
    fixed: false,
-   ex: 'Plasma carboxyesterase converts most articaine to inactive articainic acid, while hepatic P450 processes roughly 5% to 10% of the dose, and Septocaine labeling still recommends caution with severe hepatic disease. The tempting wrong answer claims plasma esterases remove any liver caution, overstating the clearance exception. Relying on liver P450 for most clearance and a doubled half-life confuses articaine with lidocaine, whose label warns that half-life may double or more in liver dysfunction.',
-   why: [
-     'Hepatic P450 processes roughly 5% to 10% of the dose; a prolonged half-life of two-fold or more applies to lidocaine, not articaine.',
-     'Correct. Articaine is cleared mostly in blood, yet Septocaine labeling recommends caution with severe hepatic disease.',
-     'Plasma carboxyesterase clears most—not all—articaine, and product labeling still recommends caution with severe hepatic disease.',
-     "Articaine's primary metabolite, articainic acid, is inactive rather than active."
-   ],
-   cue: 'Articaine: mostly blood clearance to inactive articainic acid; still use caution in severe liver disease.',
+   ex: 'Plasma carboxyesterase converts most articaine to inactive articainic acid, with only about 5% to 10% handled by liver P450. Even so, product labeling advises caution in severe liver disease. The most tempting wrong answer pairs blood clearance with no need for caution.',
+   why: ["Correct. Plasma carboxyesterase clears most of the drug in blood, yet its label still advises caution in severe liver disease.","Blood clearance is right, but the Septocaine label still advises caution with severe hepatic disease.","Articaine is cleared mostly in blood; a half-life that can double or more is described for lidocaine.","Liver P450 handles only about 5% to 10% of the dose, and the label advises caution rather than barring use."],
+   cue: 'Articaine: cleared mostly in blood, but still be careful in severe liver disease.',
    refs: [
      'LA-64',
      'LA-15',
@@ -1470,7 +1349,7 @@ const items = [
    concept: 'articaine-plasma-metabolism',
    sec: 'anes-amides-esters',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anes-0155',
@@ -1521,7 +1400,7 @@ const items = [
    concept: 'ester-topical-sensitivity',
    sec: 'anes-amides-esters',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0156',
@@ -1575,7 +1454,7 @@ const items = [
    concept: 'epinephrine-solution-acidity',
    sec: 'anes-vasoconstrictors',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0157',
@@ -1627,7 +1506,7 @@ const items = [
    concept: 'pediatric-aapd-max-dose',
    sec: 'anes-max-doses',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0158',
@@ -1648,23 +1527,13 @@ const items = [
        'Tooth 13: mesio-occlusal caries into dentin; normal cold response'
      ]
    },
-   stem: 'According to the AAPD and product labeling, each of the following statements about her reported reaction is accurate EXCEPT one. Which is the EXCEPTION?',
-   choices: [
-     'Epinephrine cartridges carry a metabisulfite preservative',
-     'Bisulfite sensitivity can mimic local-anesthetic allergy',
-     'Plain 4% prilocaine contains no vasoconstrictor',
-     'Dilute epinephrine cartridges omit the preservative'
-   ],
+   stem: 'Under AAPD guidance, each of the following statements about her reported reaction and her anesthetic options is accurate EXCEPT one. Which is the EXCEPTION?',
+   choices: ["A cartridge preservative can cause reactions that mimic drug allergy","Sulfite-sensitive people can have asthma attacks from some cartridges","Sulfite sensitivity is a different problem from allergy to the drug","Articaine with epinephrine suits a patient with sulfite sensitivity"],
    answer: 3,
    fixed: false,
-   ex: 'Dental anesthetic cartridges containing epinephrine include a bisulfite or metabisulfite antioxidant preservative regardless of epinephrine dilution, so weaker epinephrine solutions do not avoid it. Reported local-anesthetic allergies often reflect sensitivity to this preservative rather than the anesthetic molecule itself, and the AAPD indicates a plain solution without a vasoconstrictor. The tempting wrong answer is plain 4% prilocaine, which some overlook because 3% mepivacaine is more familiar, yet both lack a vasoconstrictor.',
-   why: [
-     'True: epinephrine-containing dental cartridges include a bisulfite or metabisulfite preservative.',
-     'True: patients may report an anesthetic allergy when they actually reacted to the metabisulfite preservative.',
-     'True: like plain 3% mepivacaine, plain 4% prilocaine contains no vasoconstrictor.',
-     'Correct. Cartridges with epinephrine still contain the metabisulfite antioxidant even at lower epinephrine concentrations, making this statement false.'
-   ],
-   cue: 'Reported LA allergy + asthma: suspect metabisulfite; even dilute epi still has it.',
+   ex: 'Dental cartridges with epinephrine contain a bisulfite or metabisulfite antioxidant, which can provoke allergy-like symptoms, including asthma, in sulfite-sensitive people. Articaine with epinephrine carries that antioxidant too, so the AAPD indicates a solution without a vasoconstrictor. The most tempting wrong pick is the statement separating sulfite sensitivity from drug allergy, which is true.',
+   why: ["True: the metabisulfite antioxidant can cause allergic-type reactions that patients may blame on the anesthetic.","True: the bisulfite antioxidant in epinephrine-containing cartridges can set off asthma in sensitive people.","True: reacting to the preservative is not the same as being allergic to the anesthetic molecule itself.","Correct. This is false: cartridges with epinephrine carry a sulfite antioxidant, including those that hold articaine."],
+   cue: 'Sulfite concern: epinephrine cartridges are out; use a plain solution.',
    refs: [
      'VC-11',
      'LA-10'
@@ -1685,43 +1554,15 @@ const items = [
    id: 'b-anes-0159',
    lec: 'anes',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 33 years old',
-     cc: '"I chipped a front tooth." (1 hour)',
-     hx: [
-       'No medical conditions; takes no medications',
-       'No known drug allergies',
-       'Snorted cocaine about 2 hours ago',
-       'Drinks 2 cups of coffee daily'
-     ],
-     findings: [
-       'BP 148/92, pulse 106, respirations 18',
-       'Tooth 8: minor incisal chip, no pain',
-       'Probing depths 2-3 mm'
-     ]
-   },
-   stem: 'The dentist avoids epinephrine-containing local anesthetic and epinephrine retraction cord. Which additional option may also be contraindicated right after his cocaine use?',
-   choices: [
-     'Plain 3% mepivacaine local anesthetic',
-     'Plain 4% prilocaine local anesthetic',
-     'Alum hemostatic retraction agent',
-     'Nitrous oxide inhalation sedation'
-   ],
-   answer: 3,
+   pbox: {"patient":"Male, 33 years old","cc":"\"I broke a front tooth and it really hurts.\" (1 hour)","hx":["No medical conditions; takes no medications","No known drug allergies","Snorted cocaine about 2 hours ago","Drinks 2 cups of coffee daily"],"findings":["BP 148/92, pulse 106, respirations 18","Tooth 8: crown fracture with exposed pulp; painful","Probing depths 2-3 mm"]},
+   stem: 'The painful fracture cannot wait, and the dentist avoids epinephrine-containing anesthetic and retraction cord. Which other option may also be contraindicated right after his cocaine use?',
+   choices: ["Nitrous oxide inhalation sedation","Plain 3% mepivacaine injection","Oral ibuprofen for pain control","Oral amoxicillin as antibiotic cover"],
+   answer: 0,
    fixed: false,
-   ex: 'Cocaine is a sympathomimetic stimulant, and right after its use epinephrine-containing local anesthetic, epinephrine retraction cord, and nitrous oxide may all be contraindicated; elective treatment also typically waits 24 hours after the last use. The tempting wrong answer is the alum hemostatic retraction agent, chosen by grouping all retraction agents with epinephrine cord, but alum lacks epinephrine and is recommended as a safer substitute with fewer systemic effects.',
-   why: [
-     'Plain 3% mepivacaine has no vasoconstrictor and is not among the three agents specifically cautioned against after recent cocaine use, though elective care still waits 24 hours.',
-     'Plain 4% prilocaine has no vasoconstrictor and is not among the three agents specifically cautioned against after recent cocaine use, though elective care still waits 24 hours.',
-     'Choosing alum treats every retraction agent like epinephrine cord; alum is a safer substitute for epinephrine retraction cord with fewer systemic effects.',
-     'Correct. Because cocaine is sympathomimetic, nitrous oxide may be contraindicated right after use, alongside epinephrine-containing local anesthetic and epinephrine retraction cord.'
-   ],
-   cue: 'Just used cocaine? Skip epi LA, epi cord, and nitrous oxide; wait 24 hours for elective care.',
-   refs: [
-     'VC-7',
-     'LA-10',
-     'IMR-11'
-   ],
+   ex: 'Right after cocaine use, epinephrine-containing local anesthetic and retraction cord may be contraindicated, and so may nitrous oxide. Elective care can usually wait until 24 hours after use, but a painful fracture still needs treatment today. The most tempting wrong answer is plain 3% mepivacaine, which contains no vasoconstrictor.',
+   why: ["Correct. Nitrous oxide is listed with epinephrine-containing products as possibly contraindicated right after cocaine use.","Plain mepivacaine has no vasoconstrictor and is not among the items flagged after cocaine use.","Ibuprofen is not among the items flagged after recent cocaine use.","Amoxicillin is not among the items flagged after recent cocaine use."],
+   cue: 'Just used cocaine: no epinephrine, and be wary of nitrous oxide.',
+   refs: ["VC-7","LA-10"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -1771,43 +1612,19 @@ const items = [
    concept: 'ianb-failure-accessory-innervation',
    sec: 'anes-techniques',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0161',
    lec: 'anes',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 29 years old',
-     cc: '"My jaw will barely open." (5 days)',
-     hx: [
-       'Seasonal allergies; cetirizine as needed',
-       'Tooth 18 extracted 1 week ago',
-       'No known drug allergies',
-       'Non-smoker'
-     ],
-     findings: [
-       'Opening 16 mm; no fever or dysphagia',
-       'BP 118/74, pulse 72',
-       'Tooth 19: deep caries, lingering cold pain'
-     ]
-   },
+   pbox: {"patient":"Female, 29 years old","cc":"\"My jaw will barely open.\" (5 days)","hx":["Seasonal allergies; cetirizine as needed","Tooth 18 extracted 1 week ago under an inferior alveolar block","No known drug allergies","Non-smoker"],"findings":["Opening 16 mm; no fever or dysphagia","No facial swelling, redness, or purulence","BP 118/74, pulse 72","Tooth 19: deep caries, lingering cold pain"]},
    stem: 'An Akinosi closed-mouth block is selected for tooth 19. Which disadvantage is associated with this technique?',
-   choices: [
-     'Uncertain location of the needle tip',
-     'Required contact at the condylar neck',
-     'Reliance on coronoid notch palpation',
-     'Slower onset than a conventional block'
-   ],
+   choices: ["Uncertain needle-tip location","Required contact at the condylar neck","Required contact with the lingula","More frequent positive aspiration"],
    answer: 0,
    fixed: false,
-   ex: 'Limited opening after a recent mandibular injection fits trismus from muscle passage or hematoma, making the closed-mouth Akinosi block useful here. Because the needle enters the pterygomandibular space without hitting bone, its noted disadvantage is uncertainty over where the needle tip sits. The tempting wrong answer is slower onset than a conventional block, which is a drawback associated with the Gow-Gates block rather than the Akinosi technique.',
-   why: [
-     'Correct. The Akinosi technique avoids bony contact, which creates uncertainty about the exact needle-tip location.',
-     'Bony contact at the anterolateral condylar neck characterizes the Gow-Gates block, not the Akinosi closed-mouth approach.',
-     'Palpating the coronoid notch and pterygomandibular raphe guides the conventional inferior alveolar nerve block, not the Akinosi technique.',
-     'Potentially slower onset than a conventional inferior alveolar block is a reported caveat for the Gow-Gates block, not the defining drawback of Akinosi.'
-   ],
+   ex: 'Limited opening after a recent mandibular injection, with no signs of infection, fits trismus from muscle passage or hematoma, making the closed-mouth Akinosi block useful here. Because the needle enters the pterygomandibular space without hitting bone, its noted disadvantage is uncertainty over where the needle tip sits. The most tempting wrong answer is required contact at the condylar neck, which describes the target of the Gow-Gates block.',
+   why: ["Correct. The Akinosi technique avoids bony contact, which creates uncertainty about the exact needle-tip location.","The condylar neck is the target of the Gow-Gates block; the Akinosi needle does not contact bone.","The Akinosi needle enters the pterygomandibular space without touching bone, so no bony landmark such as the lingula is contacted.","The drawback noted for this technique is the unseen position of the needle tip, not a higher rate of positive aspiration."],
    cue: 'Akinosi skips bone to stay closed-mouth, leaving needle-tip location uncertain.',
    refs: [
      'LA-34',
@@ -1825,7 +1642,7 @@ const items = [
    concept: 'limited-opening-mandibular-block',
    sec: 'anes-techniques',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-anes-0162',
@@ -1878,7 +1695,7 @@ const items = [
    concept: 'palatal-approach-anterior-blocks',
    sec: 'anes-techniques',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0163',
@@ -1933,28 +1750,14 @@ const items = [
    concept: 'systemic-toxicity-recognition-and-response',
    sec: 'anes-complications',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0164',
    lec: 'anes',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 62 years old',
-     cc: '"I feel short of breath." (20 minutes)',
-     hx: [
-       'Hyperlipidemia; atorvastatin 20 mg daily',
-       'Osteoarthritis; knee replacement (4 years ago)',
-       'No known drug allergies',
-       'Non-smoker'
-     ],
-     findings: [
-       'Weight 60 kg (132 lb); pulse 116, BP 118/72',
-       'Four cartridges 4% prilocaine plain (2 hours ago)',
-       'Gray-blue skin, headache, fatigue, dark blood'
-     ]
-   },
-   stem: 'Prilocaine and other oxidizing agents are stopped and oxygen with hydration is started, but severe symptoms persist. Per the prilocaine FDA label, what intravenous methylene blue dose is indicated over 5 minutes?',
+   pbox: {"patient":"Male, 62 years old","cc":"\"I feel short of breath.\" (20 minutes)","hx":["Hyperlipidemia; atorvastatin 20 mg daily","Osteoarthritis; knee replacement (4 years ago)","No known G6PD deficiency; takes no serotonergic drugs","No known drug allergies","Non-smoker"],"findings":["Weight 60 kg (132 lb); pulse 116, BP 118/72","Four cartridges 4% prilocaine plain (2 hours ago)","Gray-blue skin, headache, fatigue, dark blood"]},
+   stem: 'EMS has been called, prilocaine and other oxidizing agents are stopped, and oxygen with hydration is started, but severe symptoms persist. Per the prilocaine FDA label, what intravenous methylene blue dose is indicated over 5 minutes?',
    choices: [
      '6 to 12 mg',
      '30 to 60 mg',
@@ -1985,7 +1788,7 @@ const items = [
    concept: 'methemoglobinemia-risk-and-signs',
    sec: 'anes-complications',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-anes-0165',
@@ -2038,7 +1841,7 @@ const items = [
    concept: 'oraverse-reversal-limits',
    sec: 'anes-complications',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0166',
@@ -2093,7 +1896,7 @@ const items = [
    concept: 'sedation-level-drift',
    sec: 'anes-nitrous-sedation',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0167',
@@ -2146,44 +1949,20 @@ const items = [
    concept: 'minimal-sedation-monitoring',
    sec: 'anes-nitrous-sedation',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0168',
    lec: 'anes',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 52 years old',
-     cc: '"I want this molar out while sedated." (2 months)',
-     hx: [
-       'No other conditions; weekly GLP-1 agonist',
-       'No known drug allergies',
-       'Editor; non-smoker',
-       'Elective extraction of tooth 30'
-     ],
-     findings: [
-       'BP 126/82, pulse 76; BMI 31',
-       'Dry toast 7 hours ago; water 3 hours ago',
-       'Planned: adult moderate sedation'
-     ]
-   },
-   stem: 'Under the ADA moderate sedation guideline and ASA fasting recommendations, which statement best guides fasting before her sedation?',
-   choices: [
-     'Modified fasting times should be considered',
-     'Standard minimums guarantee an empty stomach',
-     'A fixed 8-hour fast replaces the table rules',
-     'The fasting table excludes adults over age 50'
-   ],
+   pbox: {"patient":"Female, 52 years old","cc":"\"I want this molar out while sedated.\" (2 months)","hx":["No other conditions; weekly GLP-1 agonist","Nausea and early fullness since a recent dose increase","No known drug allergies","Editor; non-smoker","Elective extraction of tooth 30"],"findings":["BP 126/82, pulse 76; BMI 31","Dry toast 7 hours ago; water 3 hours ago","Planned: adult moderate sedation"]},
+   stem: 'Under the ADA moderate sedation guideline and ASA fasting recommendations, what is the best approach before her sedation?',
+   choices: ["Delay the start and reassess her aspiration risk","Start the sedation as planned with monitoring","Wait 1 more hour, then start the planned sedation","Give an oral antacid, then start the planned sedation"],
    answer: 0,
    fixed: false,
-   ex: 'Although she has passed the standard ASA minimums (2 hours for clear liquids, 6 hours for a light meal), GLP-1 agonists delay gastric emptying. For conditions or medicines that delay gastric emptying, the ASA table reproduced in the ADA guideline calls for considering modifications to the standard fasting periods rather than prescribing one fixed longer fast. The tempting wrong answer is assuming standard minimums guarantee an empty stomach, which the table explicitly disclaims even for healthy patients.',
-   why: [
-     'Correct. With medications that delay gastric emptying such as GLP-1 agonists, the ASA recommendations advise considering modifications to the minimum fasting periods.',
-     'Even when standard minimums are met, the ASA fasting table does not guarantee an empty stomach—and delayed gastric emptying warrants considering modifications.',
-     'Eight hours or more may be needed for fried or fatty food or meat, not as a fixed universal rule replacing the table for GLP-1 agonists.',
-     'The ASA minimum fasting periods apply to all ages for healthy patients undergoing elective procedures, not just adults under 50.'
-   ],
-   cue: "GLP-1 agonist: standard 2 h / 6 h isn't guaranteed empty—consider modified fasting times.",
+   ex: 'She has met the usual ASA minimums of 2 hours for clear liquids and 6 hours for a light meal, but meeting them does not guarantee an empty stomach. A GLP-1 agonist delays gastric emptying, so changes to the usual times should be considered, and her nausea and fullness add to the concern. The most tempting wrong answer is starting as planned because both minimums are met.',
+   why: ["Correct. A GLP-1 agonist delays gastric emptying, so the usual fasting times should be reconsidered and her risk reassessed before sedation.","Meeting the 2-hour and 6-hour minimums does not guarantee an empty stomach, especially with a drug that slows emptying, and monitoring does not remove that risk.","The 8-hour figure applies to fried or fatty food or meat; dry toast is a light meal, and reaching 8 hours would not settle the concern from her drug.","An antacid is not a substitute for reconsidering fasting when a drug delays gastric emptying."],
+   cue: "GLP-1 agonist: meeting 2 h and 6 h is not enough; rethink fasting.",
    refs: [
      'LA-80',
      'LA-48'
@@ -2250,44 +2029,20 @@ const items = [
    concept: 'anxiety-assessment-and-behavioral-plan',
    sec: 'anes-anxiety-pain',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-anes-0170',
    lec: 'anes',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 51 years old',
-     cc: '"My lower molar hurts, and I need sedation." (3 months)',
-     hx: [
-       'Controlled hypertension; lisinopril 10 mg daily',
-       'Dental phobia; no visits for 12 years',
-       'No known drug allergies; accountant'
-     ],
-     findings: [
-       'BP 126/78, pulse 88, RR 16',
-       'Tooth 30 requires surgical extraction',
-       'Six carious lesions in four quadrants',
-       'Two visits halted despite muscle relaxation'
-     ]
-   },
-   stem: 'The dentist lacks sedation training, additional BLS-trained staff, and positive-pressure oxygen. Under ADA minimal-sedation guidance, what is the best next step?',
-   choices: [
-     'Refer to a qualified sedation provider',
-     'Provide minimal oral sedation here today',
-     'Extract tooth 30 with local anesthesia',
-     'Delay care to retry muscle relaxation'
-   ],
+   pbox: {"patient":"Male, 51 years old","cc":"\"My lower molar hurts, and I need sedation.\" (3 months)","hx":["Controlled hypertension; lisinopril 10 mg daily","Dental phobia; no visits for 12 years","No known drug allergies; accountant"],"findings":["BP 126/78, pulse 88, RR 16","Tooth 30 requires surgical extraction","Six carious lesions in four quadrants","Two visits halted despite progressive muscle relaxation exercises"]},
+   stem: 'The dentist is trained in minimal sedation, and a BLS-certified assistant will stay in the room. The only oxygen on hand is a portable tank with a nasal cannula. Under ADA guidance, what is the best plan for the oral sedation?',
+   choices: ["Defer sedation until positive-pressure oxygen is ready","Defer sedation until a second dentist can be present","Sedate today, keeping the nasal cannula as oxygen backup","Sedate today, keeping continuous pulse oximetry as backup"],
    answer: 0,
    fixed: false,
-   ex: 'A dental-phobic adult who could not finish two visits despite relaxation and needs extensive care (surgical extraction of tooth 30 and six carious lesions) meets indications for pharmacologic anxiety control, and for medically stable ASA II hypertension, ADA evaluation centers on reviewing current medical history and medication use (whereas ASA III–IV patients may need specialist consultation). However, the dentist must weigh training, equipment, and monitoring before choosing sedation, and ADA minimal-sedation rules require an additional BLS-trained person plus immediately available positive-pressure oxygen. Referring to a qualified sedation provider is therefore the best next step. The tempting wrong answer is providing minimal oral sedation here today, which addresses his anxiety but violates those training, staffing, and equipment requirements.',
-   why: [
-     'Correct. Dental phobia, failed relaxation visits, and extensive needs support pharmacologic anxiety control, and referring directs him to a provider meeting training, staffing, and equipment standards.',
-     'Tempting because he meets anxiety-control indications, yet ADA minimal oral sedation still demands provider training, an additional BLS-trained person, and immediately available positive-pressure oxygen.',
-     'He has dental phobia, halted two visits despite relaxation, and extensive needs, so local anesthesia alone misses the indications for pharmacologic anxiety control.',
-     'Delaying care solely to repeat relaxation overlooks two failed visits, dental phobia, and extensive needs, all of which support pharmacologic anxiety control.'
-   ],
-   cue: 'Indicated for sedation? Verify training, BLS backup, and positive-pressure oxygen.',
+   ex: 'Dental phobia with failed attempts at relaxation supports pharmacologic anxiety control, and the dentist\'s training and the BLS-certified assistant are in place. ADA minimal sedation also requires positive-pressure oxygen to be immediately available, which the cannula setup does not provide, so sedation should wait. The most tempting wrong answer is proceeding with the cannula as backup.',
+   why: ["Correct. A positive-pressure oxygen delivery system has to be at hand for minimal sedation, and a tank with only a cannula is not one.","The required extra person needs BLS training, not a dental degree, and the assistant already meets this.","A cannula can supplement breathing but cannot serve as the required positive-pressure system.","A pulse oximeter monitors saturation but delivers no oxygen, so the equipment requirement stays unmet."],
+   cue: 'Minimal sedation needs an extra BLS person and positive-pressure oxygen, or it waits.',
    refs: [
      'LA-85',
      'LA-63',
@@ -2304,7 +2059,7 @@ const items = [
    concept: 'when-to-choose-pharmacologic-anxiety-control',
    sec: 'anes-anxiety-pain',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
 ];
 

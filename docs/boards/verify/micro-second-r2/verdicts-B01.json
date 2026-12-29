@@ -1,0 +1,133 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B contradicts the dentin radiolucency in the box, C cannot explain a difference and A predicts the opposite picture, so D (also the longest, with the only qualifier) can be reached by logic alone.",
+    "suggestion": "Use distractors that could explain a wide hidden lesion, such as 'Lateral spread confined to the enamel surface', 'Higher critical pH of enamel than of dentin' and 'Acid production beginning in the pulp'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Once it is exposed' suggests dentin demineralizes only after cavitation; acid reaches dentin through porous enamel first, and spread along the dentinoenamel junction also explains the picture.",
+    "suggestion": "Say 'once the lesion reaches dentin'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "B and C are not units of sucrose although the stem asks for a unit 'from the sucrose', so they are dead options and the item is a coin flip between A and D. 'Dextran' (a glucan) also points to glucose.",
+    "suggestion": "Ask for enzyme-product pairs, for example glucosyltransferase makes glucan from glucose, against three plausible mispairings, or ask which dietary sugar is the substrate for extracellular glucan (sucrose, lactose, fructose, glucose)."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "This is direct recall.",
+    "suggestion": "Retag level 1."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The standard term 'acquired pellicle' never appears.",
+    "suggestion": "Name the pellicle in the explanation and memory cue."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "high",
+    "detail": "Every distractor is refuted by the stem itself: C contradicts the opposite ratios, D contradicts the same pattern at three standardized visits, and B is not a mechanism. A can be picked with no microbiology.",
+    "suggestion": "Offer competing biological explanations, for example differences in saliva flow setting the ratio, faster shedding of enamel than of mucosa, or species X being a strict anaerobe favored on the exposed cheek, and keep differences in receptors and local conditions as the key."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A, C and D are not about producing anything, so B is easy to find.",
+    "suggestion": "Add a competing acid-related option, such as a higher proportion of non-fermenting species."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Only B repeats the stem's 'soft plaque', and 'hardening' is the obvious opposite of soft.",
+    "suggestion": "Write B as 'Supplying the calcium phosphate that forms calculus'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation's second sentence about water loss does not help explain the key.",
+    "suggestion": "Say instead that calculus needs calcium and phosphate from saliva or crevicular fluid."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Memory T cells return and activate macrophages' is awkward wording.",
+    "suggestion": "'Memory T cells respond on re-exposure and activate macrophages'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Neutrophils following C5a are not the usual picture of delayed contact dermatitis, which the case describes; students may link the two. The stem also nearly defines chemotaxis.",
+    "suggestion": "Move the item to an infection vignette, or say it is a separate, secondary inflammation; retag level 1."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'After switching alone' is hard to parse.",
+    "suggestion": "'If class switching is the only change, which region...'."
+   }
+  ]
+ }
+]

@@ -1,0 +1,388 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0143",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The patient box plays no part in answering; this is cytokine recall with a decorative case.",
+          "suggestion": "Acceptable as is."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0149",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Only A is plausible: B is A's reversed mirror, C (skeletal muscle pump pooling blood in pulmonary arteries) is nonsense, and D is excluded both by the box (normal liver function and albumin) and by the stem, which already names left ventricular pumping as the cause.",
+          "suggestion": "Use plausible competing mechanisms, e.g. 'Right atrial backup raises systemic capillary pressure', 'Inflammation raises pulmonary capillary permeability', 'Impaired pulmonary lymphatic drainage retains fluid'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The patient walks in breathless with documented pulmonary edema, and nothing says this is past or treated; students could infer dental care simply continues.",
+          "suggestion": "Say the edema was documented at a recent admission and has been treated, or note that active decompensation needs medical referral."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem asks how poor LEFT ventricular pumping caused the edema, and only A names a left-sided mechanism. B is nonsense (lower pressure drawing fluid out) and the mirror of A, C is unrelated and incoherent, and D is excluded outright by 'normal liver function' and normal albumin. No content knowledge is needed.",
+          "suggestion": "Use mechanisms that could plausibly follow ventricular failure, e.g. 'Lung capillary permeability rises from inflammatory injury', 'Pulmonary lymphatics fail from low systemic arterial pressure', 'Renal water retention lowers plasma oncotic pressure enough to flood alveoli', and do not say 'Left-sided' in the key ('Blood backing up raises pulmonary capillary hydrostatic pressure')."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The patient is short of breath today with documented pulmonary edema, and nothing signals that this needs prompt medical assessment before dental care.",
+          "suggestion": "Make the edema a past, treated episode, or note urgent referral in the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0145",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only hedged, two-sided statement. A ('establishes tuberculosis without waiting') contradicts the stem itself, D ('already eliminated') is absolute, and C is off topic, so test-wise students pick B.",
+          "suggestion": "Write plausible hedged distractors, e.g. 'Chronic infection is confirmed, but the organism is still unknown', 'Acute inflammation is resolving, so cultures are likely to be negative', 'A foreign body reaction is established because the node is firm'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A firm node present for 2 months in a former smoker needs malignancy excluded; the explanation discusses only tuberculosis and infection.",
+          "suggestion": "Add one clause that neoplasm must also be excluded."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0141",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A brings in mast cells although the stem asks about a natural killer cell, so it is never chosen.",
+          "suggestion": "Replace A with 'MHC class I on the target engages a receptor on the lymphocyte'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Through direct surface contact rather than granule secretion' implies granule killing needs no cell contact; NK degranulation also occurs at a contact synapse.",
+          "suggestion": "Write 'through a surface death receptor rather than granule release'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0147",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The history names excessive fibrinolysis and the stem asks about clot breakdown, but only B concerns breakdown; A, C and D all describe making clots or preventing new ones, and A is also excluded by 'no anticoagulant medications'.",
+          "suggestion": "Offer fibrinolysis-related distractors, e.g. 'Plasminogen activator inhibitor blocks tissue plasminogen activator', 'Antiplasmin inactivates free plasmin', 'Plasmin cleaves prothrombin into thrombin', and remove 'excessive fibrinolysis' from the history (say 'documented bleeding disorder')."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Heightened activation of which sequence' is awkward.",
+          "suggestion": "Write 'Overactivity of which step best explains...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0140",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option C states that oxygen free radicals trigger apoptosis, which gives away part of the R10 key in this batch.",
+          "suggestion": "Keep R06 and R10 apart or change option C."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0146",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (fibrinolysis) is implausible, and the key contrast, repair by fibrosis or scar, is not offered.",
+          "suggestion": "Replace D with 'Fibrous repair'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0144",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The item is answerable by wording alone: A ('alone accounts'), B ('requires') and C ('rules out') are absolute, while only D is hedged ('can'). D is also the only option that echoes 'foreign particles' from the biopsy finding.",
+          "suggestion": "Give all options the same hedging and let more than one mention the particles, e.g. A 'Residual bacteria likely sustain it despite negative cultures', B 'The particles are inert, so the reaction is normal late repair', C 'The nodule reflects resolving acute inflammation', D 'The particles are sustaining chronic inflammation without proven infection'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 'even when no microbes are present'; a negative culture does not prove that no microbes are present.",
+          "suggestion": "Write 'even without demonstrable infection'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0148",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Deficiency of the affected clotting factor' is stilted.",
+          "suggestion": "Write 'the factor deficient in his condition normally helps activate which factor?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0142",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The box says 'unstable oxygen species' and only B offers 'antioxidants', so the word match answers it. A, C and D also name no destructive cellular outcome (fluid leakage, leukocyte migration, fibrin stabilization), although the stem asks for a destructive effect.",
+          "suggestion": "Say 'unstable molecules carrying an unpaired electron' (drop 'oxygen') and make every option a harmful outcome with a plausible limiter, including two that use antioxidants with a wrong outcome and one with the right outcome and a wrong limiter."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0153",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A and D repeat the box findings almost word for word (slow healing, bleeding on gentle contact), so they cannot be the exception in a patient with confirmed scurvy, and B is contradicted by the box's normal INR. The item can be answered without knowing what vitamin C does.",
+          "suggestion": "Remove the INR line and use options that do not restate the findings, e.g. 'Defective hydroxylation of proline in collagen', 'Fragile capillaries with perifollicular hemorrhage', 'Loosening of teeth from weak periodontal ligament fibers', versus 'Deficient vitamin K-dependent clotting factors'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "B and C simply restate the box findings (gingival bleeding on gentle contact; slow healing of the mucosal abrasion) in a patient with confirmed scurvy, so they cannot be the exception. 'INR within the reference range' also rules out A directly. The key falls out of the box.",
+          "suggestion": "Remove the INR line, and use scurvy features not already listed, e.g. 'Perifollicular skin hemorrhages', 'Loosening of teeth from weakened periodontal fibers', 'Impaired hydroxylation of collagen', with A worded 'Prolonged PT from low factor VII'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A mucosal injury still unhealed after a month needs follow-up to exclude other disease, which the item never mentions.",
+          "suggestion": "Shorten to 'healed slowly' with resolution on follow-up, or add a sentence on re-evaluating lesions persisting beyond 2 weeks."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0151",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the overlap of the repeated parts ('distributive' in A and C; 'hypoxia and anaerobic metabolism' in B, C and D), and A contradicts the word shock itself, so form alone points to C.",
+          "suggestion": "Use a balanced 2x2 grid, e.g. distributive or cardiogenic crossed with 'anaerobic metabolism and lactate accumulation' or 'increased aerobic ATP production'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A dental item with prior latex anaphylaxis before a cleaning never mentions latex-free care.",
+          "suggestion": "Add one sentence that the cleaning must be done in a latex-free setting with emergency drugs available."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Three of four options say 'hypoxia and anaerobic metabolism', and the one that differs (B, shock with preserved aerobic oxygen delivery) is self-contradictory. The metabolic half of the question is answered by convergence, and the history already says 'anaphylactic shock'.",
+          "suggestion": "Use a balanced 2 x 2 set (distributive or obstructive, each with a plausible metabolic pair such as 'increased anaerobic glycolysis with lactate' or 'increased fatty acid oxidation with ketones'), and describe the episode in the box without naming the shock."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0152",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only cautious statement; A ('confirms... rules out') and C ('alone establishes') overclaim, and B pairs macrocytosis with iron deficiency.",
+          "suggestion": "Write equally measured options, e.g. A 'Vitamin B12 deficiency is more likely than folate because the lips are involved', C 'Folate deficiency is more likely because the mouth lesions are not specific'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Angular cheilitis is a classic sign of riboflavin deficiency, but why C answers that option only with 'riboflavin or niacin deficiency can cause tongue inflammation', and the item's facts list angular cheilitis only with iron, thiamine and B12. Students may learn that riboflavin does not cause it.",
+          "suggestion": "Say that riboflavin deficiency (and iron, folate, B12) can cause angular cheilitis, so the sign alone cannot name the nutrient."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "No mention that angular cheilitis in a partial denture wearer is often candidal or staphylococcal, or that folate alone can mask B12 deficiency.",
+          "suggestion": "Add one short sentence on each."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0150",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The history says shock followed 'severe prolonged vomiting and diarrhea' and only D speaks of 'severe fluid loss', while the findings rule out each distractor one by one. It is a word match.",
+          "suggestion": "Shorten D to 'Reduced circulating blood volume', and move the vomiting and diarrhea into the hospital record as one finding among several without repeating 'severe'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C relies on no rash and clear lungs; anaphylaxis can occur without either, so the stronger point is that there was no exposure or trigger.",
+          "suggestion": "Add 'no allergen exposure was recorded' to the box and the why line."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A ('vasodilation from immune mediators') also describes septic shock, which can follow gastrointestinal illness with a vigorous heart and clear lungs; its why line argues only against anaphylaxis. No fever or infection status is given.",
+          "suggestion": "Add 'afebrile, no evidence of infection' to the record, or word A as anaphylaxis."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The history states shock after severe vomiting and diarrhea, so the item is closer to level 2 and difficulty 1 than level 3.",
+          "suggestion": "Retag, or move the trigger out of the history into less direct findings."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

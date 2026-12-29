@@ -1,0 +1,44 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "high",
+    "detail": "The stem asks about 'these structures' but nothing before it says what they are (no box, no lead sentence), so the question as written is incomplete; a student can only guess from the options that endospores are meant.",
+    "suggestion": "Name them: 'Sterilizer biological indicators use Geobacillus or Bacillus endospores. Which structural feature best explains their high resistance?'"
+   },
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "'According to CDC, which feature makes these structures preferred over vegetative cells or fungal spores' is not supported: the CDC records give monitoring frequency and resistant species, not a structural comparison with fungal spores.",
+    "suggestion": "Drop 'According to CDC' and the comparison with fungal spores, or add a quote that states it."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Too few white cells that function normally' can be read two ways, and the usual mechanism (neutropenia) is not named.",
+    "suggestion": "Write 'Too few normally functioning neutrophils' or 'Shortage of normally functioning leukocytes'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Single-step recall of a dimorphic fungus; cognitive level 3 is overstated.",
+    "suggestion": "Tag cognitive level 1 or 2."
+   }
+  ]
+ }
+]

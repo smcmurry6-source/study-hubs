@@ -1,0 +1,25 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The 81% dysplasia figure comes from lips that were already selected for biopsy in one series, so it overstates the rate in all clinical actinic cheilitis.", "suggestion": "Say 'in one series of biopsied cases'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": []},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "'Stop the pipe' is in three options and 'Low risk' in two, so B is where the repeated halves meet.", "suggestion": "Add cessation advice to D as well and vary only the follow-up."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'Referred physician plans thyroidectomy' is unclear.", "suggestion": "'The physician she was referred to plans a thyroidectomy'."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "The item asks only for a percentage, so the patient box plays no part; the clinical point (assess the neck before any removal) is not tested.", "suggestion": "Consider asking for the step needed before excision instead."},
+    {"check": "giveaway", "severity": "low", "detail": "A (20-30%) is the complement of C (70-80%), which points to that pair.", "suggestion": "Replace A with a range that is not a complement, e.g. 5-10%."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The only abnormal tooth finding in the box is the broken cusp, and the key names it, so common sense is enough.", "suggestion": "Optionally add a second oral finding, or ask for 'the cause to correct' with the cusp as one of several local factors."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": []},
+  {"id": "R09", "verdict": "pass", "issues": []},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "'Cyclic' in B echoes the clockwork recurrence in the box.", "suggestion": "Acceptable as it is the condition's real name; no change needed."}
+  ]}
+]

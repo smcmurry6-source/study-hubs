@@ -2,6 +2,10 @@
 // 2026-12-15), drafted by helper agents from the fact records and checked by fresh checker agents
 // (docs/boards/verify/pros-r1 on). Every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-15';
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/pros-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pros-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pros-second-r3)', round: 3 };
 const CHECKED_ON = "2026-12-15";
 const R1x1 = {"on":"2026-12-15","by":"claude checker x1, stage 4 (verify/pros-r1; not high-risk)","round":1};
 const R1x2 = {"on":"2026-12-15","by":"claude checker x2, stage 4 (verify/pros-r1)","round":1};
@@ -711,11 +715,11 @@ const items = [
     phase: "tx",
     checked: R1x1,
     stem: "At delivery, right after the extractions, which is used to check how the base of his new maxillary denture adapts to the tissues?",
-    choices: ["A remount of the denture on an articulator","Speaking tests of his phonetics with the denture","Pressure-indicating paste on the intaglio surface","Review of the tooth arrangement for esthetics"],
+    choices: ["Articulating paper on the occlusal surfaces","Pressure-indicating paste on the polished surface","Pressure-indicating paste on the intaglio surface","A remount of the denture on an articulator"],
     answer: 2,
     fixed: false,
-    ex: "Fit of the base against the tissues is a question about the intaglio, and pressure-indicating paste applied there shows where the seated base presses on or stands away from the mucosa. The most tempting wrong answer is a remount, but it relates the dentures to an articulator to analyze and equilibrate the occlusion, not the fit of the base. Speech and appearance do not show where the base touches the tissues.",
-    why: ["A remount relates the dentures to an articulator for occlusal analysis and equilibration, not for the base’s tissue fit.","Speech tests reflect how tooth position and base contour affect sounds; they do not show where the base touches the mucosa.","Correct. Pressure-indicating paste on the intaglio shows, once the denture is seated, how the base adapts to the tissues.","Reviewing the tooth arrangement addresses appearance; it does not show how the base adapts to the tissues."],
+    ex: "Fit of the base against the tissues is a question about the intaglio, and pressure-indicating paste applied there shows where the seated base presses on or stands away from the mucosa. The most tempting wrong answer is a remount, but it relates the dentures to an articulator to analyze and equilibrate the occlusion. Articulating paper also checks the occlusion, and the polished surface is not the part that rests on the ridge.",
+    why: ["Articulating paper marks tooth contacts, so it checks the occlusion, not how the base sits on the tissues.","The polished surface faces the lips, cheeks and tongue; it does not rest on the ridge the base must fit.","Correct. Pressure-indicating paste on the intaglio shows, once the denture is seated, how the base adapts to the tissues.","A remount relates the dentures to an articulator for occlusal analysis and equilibration, not for the base's tissue fit."],
     cue: "Fit of the base = paste on the inside (PIP); bite = remount.",
     refs: ["CDN-17"],
     cc: "CC31",
@@ -730,12 +734,12 @@ const items = [
     case: "c-pros-0008",
     phase: "prev",
     checked: R1x1,
-    stem: "With his maxillary denture now opposing natural mandibular anterior teeth and his mandibular partial denture, which change in his maxillary ridge is he most at risk for?",
-    choices: ["Bone loss concentrated in the tuberosity regions","Bone loss concentrated in the anterior part of the ridge","Bone gain along the anterior ridge under the denture","Little change, as the maxilla resorbs slower than the mandible"],
-    answer: 1,
+    stem: "Years after his extraction sites heal, his maxillary denture still opposes natural mandibular anterior teeth and a mandibular partial denture. Which pattern of maxillary change is he most at risk for?",
+    choices: ["Anterior bone loss with enlargement of the tuberosities","Anterior bone loss with atrophy of the tuberosities","Anterior bone preservation with enlargement of the tuberosities","Anterior bone preservation with atrophy of the tuberosities"],
+    answer: 0,
     fixed: false,
-    ex: "An edentulous maxilla working against natural lower front teeth plus a bilateral distal-extension partial denture is the setting of the combination syndrome, whose maxillary changes include loss of bone from the anterior portion of the ridge. The most tempting wrong answer is the tuberosities, but in this pattern they become hyperplastic rather than losing bone. The usual rule that the maxilla resorbs about four times more slowly than the mandible does not protect him, because this arrangement of prostheses adds its own anterior bone loss.",
-    why: ["Expecting posterior loss misreads the pattern: with this combination of prostheses the tuberosities tend to enlarge (hyperplasia), and the bone loss is anterior.","Correct. When opposed by natural mandibular anterior teeth and a distal-extension partial denture, the anterior portion of the edentulous maxillary ridge loses bone.","Bone does not build up under the denture; this combination is linked with loss of bone from the anterior maxillary ridge.","The mandible resorbing about four times faster than the maxilla is a general rule of thumb; this combination of prostheses is described with anterior maxillary bone loss."],
+    ex: "An edentulous maxilla working against natural lower front teeth and a two-sided distal-extension partial denture is the setting of the combination syndrome: bone is lost from the front of the maxillary ridge while the tuberosities become hyperplastic. The most tempting wrong answer pairs the anterior loss with shrinking tuberosities.",
+    why: ["Correct. Opposed by natural lower anterior teeth and a distal-extension partial denture, the maxilla tends to lose anterior bone as the tuberosities enlarge.","The anterior loss fits, but in this pattern the tuberosities tend to become hyperplastic rather than atrophy.","The tuberosity change fits, but the front of the maxillary ridge is where bone is lost in this pattern.","Both parts are reversed: the anterior ridge loses bone and the tuberosities tend to enlarge."],
     cue: "Edentulous maxilla vs. natural lower front teeth + lower distal-extension RPD = combination syndrome (Kelly): the front of the maxilla melts, the tuberosities grow.",
     refs: ["RPD-25","CDN-25"],
     cc: "CC29",
@@ -1690,19 +1694,7 @@ const items = [
    id: 'b-pros-0189',
    lec: 'pros',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 71 years old',
-     cc: '"Ready for my denture try-in." (2 months)',
-     hx: [
-       'Osteoarthritis; cetirizine 10 mg daily',
-       'Maxillary arch edentulous 15 years; penicillin rash'
-     ],
-     findings: [
-       'BP 126/78 mm Hg; distinct incisive papilla',
-       'Maxillary central edges 9 mm anterior to papilla center',
-       'Intercanine line 6 mm anterior to papilla center'
-     ]
-   },
+   pbox: {"patient":"Female, 71 years old","cc":"\"Ready for my denture try-in.\" (2 months)","hx":["Seasonal allergies; cetirizine 10 mg daily","Maxillary arch edentulous 15 years; penicillin rash"],"findings":["BP 126/78 mm Hg; distinct incisive papilla","Maxillary central edges 9 mm anterior to papilla center","Intercanine line 6 mm anterior to papilla center"]},
    stem: 'Which laboratory adjustment best corrects the anterior tooth positions?',
    choices: [
      'Move central edges within 1 mm of papilla center',
@@ -1733,41 +1725,20 @@ const items = [
    concept: 'anterior-tooth-position',
    sec: 'pros-complete',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0190',
    lec: 'pros',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 65 years old',
-     cc: '"I need back teeth on the bottom." (1 year)',
-     hx: [
-       'Hypertension; lisinopril 10 mg daily',
-       'Mandibular second premolars and molars missing'
-     ],
-     findings: [
-       'BP 128/82 mm Hg; remaining lower teeth firm',
-       'Healed, well-rounded posterior mandibular ridges'
-     ]
-   },
+   pbox: {"patient":"Male, 65 years old","cc":"\"I need back teeth on the bottom.\" (1 year)","hx":["Hypertension; lisinopril 10 mg daily","Mandibular second premolars and molars missing"],"findings":["BP 128/82 mm Hg; remaining lower teeth firm","Healed, well-rounded posterior mandibular ridges","Planned: bilateral distal-extension partial denture; framework made"]},
    stem: 'Which statement best explains why an altered cast is recommended before processing these mandibular bases?',
-   choices: [
-     'It improves base fit and force sharing with the ridge',
-     'It eliminates the need for distal abutment occlusal rests',
-     'It replaces the entire master cast after base processing',
-     'It converts mixed support into solely tooth-borne loading'
-   ],
+   choices: ["It improves how the bases fit the ridge and distribute force","It reduces how much the resin bases shrink in processing","It increases how firmly the bases grip the ridge undercuts","It raises the strength of the resin in the finished bases"],
    answer: 0,
    fixed: false,
-   ex: 'This arch is a bilateral distal-extension (Kennedy Class I) design with mixed tooth-tissue support, where the periodontal ligament and ridge mucosa compress differently under load. Making an altered cast after framework fabrication improves base adaptation so functional forces are distributed more favorably between the abutment teeth and the edentulous ridges. The most tempting wrong answer is converting mixed support into solely tooth-borne loading, which confuses improving mucosal sharing with eliminating mucosal support—something only a bounded tooth-supported base achieves.',
-   why: [
-     'Correct. Distal-extension bases share load between teeth and residual ridges, and revising the ridge portion of the cast improves base adaptation and force distribution.',
-     'Occlusal rests remain essential on the terminal abutments because they direct support and help establish the fulcrum line around which the extension base tends to rotate.',
-     'This misstates both scope and timing: only the edentulous ridge portion of the master cast is replaced, and that step occurs before processing the denture base.',
-     'Expecting purely tooth-borne loading confuses a distal-extension design with a bounded tooth-supported base; mixed support from teeth and mucosa persists even on a corrected cast.'
-   ],
-   cue: 'Distal-extension RPD: altered cast improves base adaptation to balance mixed tooth-ridge loads, not eliminate tissue support.',
+   ex: 'The altered cast technique records the edentulous ridges with trays attached to the finished framework, then replaces that part of the master cast before the bases are processed. For distal-extension bases this improves base adaptation and force distribution. The most tempting wrong answer is a firmer grip on ridge undercuts, but the aim is how the base sits on and loads the ridge.',
+   why: ["Correct. For distal-extension bases, the technique improves base adaptation and force distribution.","The step replaces the ridge portion of the master cast; it does not change how the resin behaves during processing.","The aim is base adaptation and force distribution on the ridge, not added retention from undercuts.","The altered cast changes the ridge portion of the master cast, not the properties of the resin."],
+   cue: 'Altered cast: re-record the ridge on the framework for better distal-extension base fit and force sharing.',
    refs: [
      'RPD-21',
      'RPD-3',
@@ -1783,7 +1754,7 @@ const items = [
    concept: 'altered-cast',
    sec: 'pros-rpd',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-pros-0191',
@@ -1801,23 +1772,13 @@ const items = [
        'Adjacent teeth carry small occlusal amalgams'
      ]
    },
-   stem: 'Based on Pjetursson (2015, 2018) and Sailer (2018) systematic reviews, which 5-year survival pair correctly matches a metal-ceramic implant crown and multi-unit tooth-supported FDP?',
-   choices: [
-     '94.4% implant crown; 98.3% tooth-supported FDP',
-     '94.7% implant crown; 98.7% tooth-supported FDP',
-     '98.3% implant crown; 94.4% tooth-supported FDP',
-     '88.7% implant crown; 94.7% tooth-supported FDP'
-   ],
-   answer: 2,
+   stem: 'Based on the systematic review by Pjetursson and Sailer, what should she be told about 5-year survival of an implant crown compared with a tooth-supported bridge?',
+   choices: ["It is similar or higher for the implant crown, though problems can still occur","It is similar or higher for the implant crown, and surviving means problem-free","It is clearly higher for the bridge, though problems can still occur","It is clearly higher for the bridge, and surviving means problem-free"],
+   answer: 0,
    fixed: false,
-   ex: 'Systematic reviews cited by Bischof (2024) report 5-year survival of 98.3% for metal-ceramic implant-supported single crowns (Pjetursson 2018; Sailer 2018) and 94.4% for multiple-unit tooth-supported FDPs (Pjetursson 2015). Note that survival reflects prostheses still in place rather than complication-free service, and the overview considers implant and tooth-supported survival broadly equivalent. The most tempting wrong answer swaps the two figures (94.4% and 98.3%), reversing the prosthesis types.',
-   why: [
-     'This swaps the two estimates: 94.4% belongs to multiple-unit tooth-supported FDPs (Pjetursson 2015), whereas 98.3% belongs to metal-ceramic implant single crowns (2018 reviews).',
-     'This mismatches other categories: 94.7% is the 5-year rate for tooth-supported metal-ceramic single crowns (Sailer 2015), and 98.7% is for implant-supported FDPs (2018 reviews).',
-     'Correct. Systematic reviews report 98.3% 5-year survival for metal-ceramic implant single crowns (2018) and 94.4% for multiple-unit tooth-supported FDPs (2015).',
-     'This mixes timeframes and restoration types: 88.7% comes from an earlier 10-year single-cohort report of tooth-supported crowns (Schmidlin 2010), and 94.7% is a 5-year tooth-supported crown figure.'
-   ],
-   cue: '5-yr reviews: MC implant crown 98.3% (2018), tooth-supported multi-unit FDP 94.4% (2015); survival means still present, not problem-free.',
+   ex: 'Systematic reviews report 5-year survival of 98.3% for metal-ceramic implant single crowns and 94.4% for multiple-unit tooth-supported FDPs. Survival means the prosthesis is still in place, not that it has been free of complications. The most tempting wrong answer reads survival as problem-free service.',
+   why: ["Correct. Five-year survival is at least as high for implant crowns, and a surviving restoration may still have had complications.","The comparison is right, but survival counts restorations still in place, not ones free of problems.","The reviews do not show the tooth-supported bridge clearly outperforming the implant crown.","Both parts are wrong: the bridge does not clearly do better, and survival is not freedom from complications."],
+   cue: 'Five years: implant crown at least matches a tooth-supported bridge; survival is not complication-free.',
    refs: [
      'PDX-16'
    ],
@@ -1838,23 +1799,13 @@ const items = [
    lec: 'pros',
    type: 'mcq',
    fmt: 'not',
-   stem: 'Under ACP guidance summarizing AAOMR recommendations, postoperative CBCT is NOT recommended for which patient?',
-   choices: [
-     'An asymptomatic patient at a routine follow-up visit',
-     'A patient with paresthesia after mandibular placement',
-     'A patient with acute rhinosinusitis after maxillary placement',
-     'A patient with mobility of a healing molar implant'
-   ],
+   stem: 'Under ACP guidance summarizing AAOMR recommendations, which is NOT an indication for CBCT after implant placement?',
+   choices: ["Checking a healed implant's position before the crown is made","Evaluating lip numbness that persists after mandibular placement","Evaluating sinusitis that develops after maxillary placement","Evaluating an implant that feels mobile at a healing visit"],
    answer: 0,
    fixed: false,
-   ex: 'Under the ACP position statement summarizing AAOMR guidance, postoperative CBCT is reserved for symptomatic patients or specific complications, consistent with ALARA radiation-dose principles. An asymptomatic patient attending a routine follow-up visit does not meet that threshold. The most tempting wrong answer may be implant mobility, because clinicians sometimes check it clinically first, yet the ACP recommendations specifically list mobility alongside neurosensory impairment and acute rhinosinusitis as postoperative complications warranting CBCT.',
-   why: [
-     'Correct. The ACP statement recommends CBCT for postoperative care only when the patient is symptomatic, so routine asymptomatic follow-up is not an indication.',
-     'Neurosensory impairment after implant placement is explicitly listed by the ACP recommendations as a postoperative complication for which CBCT is indicated.',
-     'Acute rhinosinusitis following implant placement is explicitly named in the ACP recommendations as a complication warranting postoperative CBCT evaluation.',
-     'Implant mobility is explicitly cited in the ACP recommendations as a postoperative complication that justifies CBCT assessment.'
-   ],
-   cue: 'Post-op CBCT = symptoms or complications only (paresthesia, acute rhinosinusitis, mobility); keep ALARA.',
+   ex: 'The ACP statement uses periapical or panoramic radiographs for routine follow-up and keeps CBCT after placement for symptoms or complications, in line with ALARA. Checking a healed implant before restoration, with no problem reported, does not meet that threshold. The most tempting wrong pick is the mobile implant, which can be detected by hand but is still a listed reason for CBCT.',
+   why: ["Correct. With no symptom or complication, follow-up uses periapical or panoramic radiographs, not CBCT.","A neurosensory change after placement is a listed reason for CBCT.","Sinusitis after placement is a listed reason for CBCT.","Implant mobility is a listed reason for CBCT."],
+   cue: 'Post-op CBCT: symptoms or complications (neurosensory change, sinusitis, mobility), not routine checks.',
    refs: [
      'IMP-4'
    ],
@@ -1868,46 +1819,21 @@ const items = [
    concept: 'implant-site-imaging',
    sec: 'pros-implants',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0193',
    lec: 'pros',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 68 years old',
-     cc: '"I want an implant for my missing tooth." (6 months)',
-     hx: [
-       'Never smoked; oral cancer radiotherapy 3 years ago',
-       'Type 2 diabetes (metformin); osteoporosis (calcium, vitamin D)',
-       'Prior periodontitis on 4-month recall'
-     ],
-     findings: [
-       'BP 132/80 mm Hg; healed left molar site',
-       'Probing depths 2-3 mm; no bleeding or mobility'
-     ]
-   },
-   stem: 'Based on the 2013 meta-analysis and 2016 systematic review, which history factor significantly raises dental implant failure risk?',
-   choices: [
-     'History of type 2 diabetes',
-     'History of osteoporosis',
-     'History of periodontitis',
-     'History of radiotherapy'
-   ],
+   pbox: {"patient":"Female, 68 years old","cc":"\"I want an implant for my missing tooth.\" (6 months)","hx":["Never smoked; oral cancer radiotherapy 3 years ago","Type 2 diabetes (metformin); osteoporosis (calcium, vitamin D)","Hypertension; amlodipine 5 mg daily"],"findings":["BP 132/80 mm Hg; healed left molar site","Probing depths 2-3 mm; no bleeding or mobility"]},
+   stem: 'Which part of her history is linked in a meta-analysis to a significantly higher risk of implant failure?',
+   choices: ["History of type 2 diabetes","History of osteoporosis","History of hypertension","History of radiotherapy"],
    answer: 3,
    fixed: false,
-   ex: 'In the 2013 meta-analysis, radiotherapy showed a statistically significant direct association with dental implant failure (RR 2.28 across 16 studies), alongside smoking (RR 1.92), though the analysis did not rank factors against each other. Neither diabetes (RR 0.90) nor osteoporosis (RR 1.09) reached statistical significance, and authors called for more study of both. The most tempting wrong answer is periodontitis, because a 2016 systematic review linked it to significantly more peri-implantitis—yet not to a statistically significant rise in implant loss.',
-   why: [
-     'Assuming diabetes proves higher failure risk outruns the pooled evidence: the 2013 meta-analysis (5 studies) found no significant effect (RR 0.90) and called for further study.',
-     'Low bone density sounds hazardous, yet in the 2013 meta-analysis (4 studies) osteoporosis showed a direct but statistically nonsignificant effect (RR 1.09) needing more research.',
-     'This confuses peri-implantitis with implant loss: the 2016 systematic review of prospective studies found significantly higher peri-implantitis risk, but no significant rise in implant loss.',
-     'Correct. The 2013 meta-analysis found a statistically significant direct association between radiotherapy and dental implant failure (RR 2.28; 95% CI, 1.49-3.51).'
-   ],
-   cue: 'Meta-analysis implant failure: smoking & radiotherapy significant; diabetes & osteoporosis nonsignificant; prior periodontitis = peri-implantitis risk, not proven loss.',
-   refs: [
-     'IMP-17',
-     'IMP-18'
-   ],
+   ex: 'Pooled data link radiotherapy to a significantly higher risk of implant failure (RR 2.28 in a 2013 meta-analysis); smoking is also significant, but she never smoked. The same analysis found no significant effect of diabetes or osteoporosis and called for more study of both. The most tempting wrong answer is diabetes, a common clinical concern that was not significant in these data.',
+   why: ["A 2013 meta-analysis found no significant effect of diabetes on implant failure (RR 0.90) and called for more study.","Osteoporosis did not significantly affect implant failure in that meta-analysis (RR 1.09).","Treated hypertension is not among the factors these pooled analyses linked to failure.","Correct. A 2013 meta-analysis found a significant association between radiotherapy and implant failure (RR 2.28)."],
+   cue: 'Pooled data: smoking and radiotherapy raise implant failure; diabetes and osteoporosis were not significant.',
+   refs: ["IMP-17"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -1918,41 +1844,20 @@ const items = [
    concept: 'implant-failure-risk-factors',
    sec: 'pros-implants',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0194',
    lec: 'pros',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 42 years old',
-     cc: '"I am here to get my crown placed." (2 weeks)',
-     hx: [
-       'Seasonal allergies; no daily medications',
-       'Root canal on maxillary right first molar last month'
-     ],
-     findings: [
-       'BP 118/74 mm Hg; molar asymptomatic',
-       'Dry try-in: uniform 90 µm marginal gap'
-     ]
-   },
-   stem: "Using literature citing McLean's 120 µm limit, what post-cementation marginal gap range can self-adhesive resin cement produce for this crown?",
-   choices: [
-     '90-100 µm',
-     '100-120 µm',
-     '110-150 µm',
-     '140-180 µm'
-   ],
+   pbox: {"patient":"Female, 42 years old","cc":"\"I am here to get my crown placed.\" (2 weeks)","hx":["Seasonal allergies; no daily medications","Root canal on maxillary right first molar last month"],"findings":["BP 118/74 mm Hg; molar asymptomatic","Dry try-in: margins checked on all surfaces"]},
+   stem: "By McLean and von Fraunhofer's widely cited criterion, what is the upper limit of a clinically acceptable crown marginal gap?",
+   choices: ["25 µm","50 µm","120 µm","200 µm"],
    answer: 2,
    fixed: true,
-   ex: "Literature summarizing McLean and von Fraunhofer's 120 µm limit reports that adhesive resin, self-adhesive resin, or glass ionomer cement can widen a crown's marginal gap by another 20-60 µm. Starting from a 90 µm dry try-in gap, adding 20 µm yields 110 µm and adding 60 µm yields 150 µm, meaning the seated margin can surpass the 120 µm clinical limit and risk cement breakdown, microleakage, and recurrent caries. The most tempting wrong answer is 100-120 µm, which quotes the commonly accepted range instead of adding the cement-induced increase to 90 µm.",
-   why: [
-     'This underestimates the seating effect of luting cement: reports indicate self-adhesive resin cement can widen the gap by 20-60 µm, not merely 0-10 µm.',
-     'Picking the cited acceptable clinical range (100-120 µm) skips the calculation: adding 20-60 µm to a 90 µm dry gap produces 110-150 µm, extending past 120 µm.',
-     "Correct. Adding the reported 20-60 µm cement increase to the 90 µm dry try-in gap yields 110-150 µm, so the upper end exceeds McLean's 120 µm limit.",
-     'This overstates the increase; adding 50-90 µm exceeds the reported 20-60 µm widening attributed to resin and glass ionomer luting cements.'
-   ],
-   cue: "Cement can add 20-60 µm to a dry gap: 90 + (20 to 60) = 110-150 µm, risking fit past McLean's 120 µm.",
+   ex: "McLean and von Fraunhofer's 120 µm is still widely cited as the upper limit of clinically acceptable marginal fit for a crown, although there is no consensus on an ideal gap. Larger discrepancies risk cement dissolution, microleakage, plaque retention and recurrent caries. The most tempting wrong answer is a stricter figure such as 50 µm, which is not their criterion.",
+   why: ["This is far stricter than McLean and von Fraunhofer's widely cited figure.","Stricter thresholds have been proposed, but this is not McLean and von Fraunhofer's limit.","Correct. A 120 µm gap is still widely cited as the upper limit of clinically acceptable fit.","This exceeds the limit; larger discrepancies risk cement dissolution, microleakage and recurrent caries."],
+   cue: "Crown margin: McLean and von Fraunhofer's widely cited upper limit is 120 µm.",
    refs: [
      'LAB-9'
    ],
@@ -1966,7 +1871,7 @@ const items = [
    concept: 'crown-marginal-fit',
    sec: 'pros-lab',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0195',
@@ -1986,21 +1891,11 @@ const items = [
      ]
    },
    stem: 'Which step before injecting the PVS would have best prevented the unset margin?',
-   choices: [
-     'Switching from nitrile gloves to powdered latex gloves',
-     'Rinsing the retracted sulcus thoroughly with water',
-     'Leaving the sulcus wet because PVS is hydrophilic',
-     'Placing zinc oxide-eugenol cement before the impression'
-   ],
-   answer: 1,
+   choices: ["Rinsing the sulcus and the finish line thoroughly with water","Drying the sulcus with a gentle, continuous air stream","Waiting several more minutes after removing the cord","Coating the sulcus with a surfactant wetting solution"],
+   answer: 0,
    fixed: false,
-   ex: 'Although nitrile gloves were used here, ferric sulfate disrupts the setting reaction of polyvinyl siloxane (PVS), so residual astringent must be rinsed thoroughly with water before impression-making. One 2011 study found no inhibition under its specific clinical-like conditions, yet review guidance advises thorough rinsing of hemostatic agents before PVS. The most tempting wrong answer is leaving the sulcus wet, which confuses PVS with polyether: PVS is inherently hydrophobic, so rinsing must be followed by drying before injection.',
-   why: [
-     "Latex introduces a different inhibitor: sulfur-containing diethyldithiocarbamate from latex gloves or rubber dam can poison PVS's metal catalyst and block polymerization.",
-     'Correct. Ferric sulfate disrupts PVS setting, and review guidance directs rinsing hemostatic agents thoroughly with water before injecting PVS (then drying the sulcus).',
-     'This confuses elastomers: polyether is inherently hydrophilic, whereas PVS is inherently hydrophobic and moisture can spoil impression accuracy.',
-     'Zinc oxide-eugenol temporary cement is itself a contaminant reported to inhibit PVS polymerization, so placing it beforehand would worsen incomplete setting.'
-   ],
+   ex: 'Ferric sulfate can disrupt the setting of polyvinyl siloxane, so it is rinsed off with water before the impression, and because PVS is hydrophobic the area is then dried. Nitrile gloves were worn, so latex gloves do not explain the failure. The most tempting wrong answer is drying with air alone, which leaves the residue behind.',
+   why: ["Correct. Ferric sulfate disrupts PVS setting, so it is washed off before the impression and the area is then dried.","Air dries the area but does not wash away the ferric sulfate residue that can inhibit the set.","Waiting does not remove the ferric sulfate residue that disrupts the set.","A surfactant addresses wetting; it does not remove the astringent that disrupts the set."],
    cue: 'PVS foes: latex (sulfur poisons catalyst), ZOE cement, and unrinsed ferric sulfate or aluminum chloride; rinse well, then dry.',
    refs: [
      'IMR-10',
@@ -2017,7 +1912,7 @@ const items = [
    concept: 'gingival-displacement',
    sec: 'pros-fixed-clinical',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0196',
@@ -2054,41 +1949,20 @@ const items = [
    concept: 'shade-selection',
    sec: 'pros-lab',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0197',
    lec: 'pros',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 54 years old',
-     cc: '"I need my back crown replaced." (3 weeks)',
-     hx: [
-       'Hypercholesterolemia; atorvastatin 20 mg daily',
-       'Practice in Florida; maxillary left molar crown fractured'
-     ],
-     findings: [
-       'BP 124/78 mm Hg; tooth prepared for zirconia crown',
-       'Signed, dated work authorization sent to lab'
-     ]
-   },
-   stem: 'Under Florida statute (s. 466.021), how must the prescribing dentist and dental laboratory retain this written prescription?',
-   choices: [
-     'Dentist keeps original; lab keeps copy for 2 years',
-     'Dentist keeps copy; lab keeps original for 2 years',
-     'Dentist keeps copy; lab keeps original for 4 years',
-     'Dentist keeps original; lab keeps copy for 4 years'
-   ],
+   pbox: {"patient":"Male, 54 years old","cc":"\"I need my back crown replaced.\" (3 weeks)","hx":["Hypercholesterolemia; atorvastatin 20 mg daily","Practice in Florida; maxillary left molar crown fractured"],"findings":["BP 124/78 mm Hg; tooth prepared for zirconia crown","Final impression ready for the laboratory"]},
+   stem: 'Under Florida\'s dental laboratory statute, how must the written prescription for the new crown be kept?',
+   choices: ["The dentist keeps the original and the laboratory keeps a copy","The dentist keeps the original and the patient receives a copy","The laboratory keeps the original and the dentist keeps a copy","The laboratory keeps the original and the patient receives a copy"],
    answer: 2,
    fixed: true,
-   ex: 'Dental laboratory prescription rules are set by state law and differ across states. Under Florida statute (s. 466.021), the prescribing dentist keeps a copy of the signed, dated written prescription in the office file for 4 years from the issue date, while the dental laboratory retains the original for 4 years. The most tempting wrong answer reverses the documents—assuming the dentist holds the original—yet the statute assigns the original to the laboratory.',
-   why: [
-     'Both document assignment and duration are wrong: Florida requires a 4-year retention period, with the laboratory holding the original and the dentist keeping a copy.',
-     'This gets the holders right but halves the required period; Florida s. 466.021 requires retention for 4 years from the issue date, not 2 years.',
-     'Correct. Under Florida s. 466.021, the dentist retains a copy and the dental laboratory retains the original prescription, each for 4 years after issue.',
-     'This reverses the required holders: although 4 years is right, the dentist keeps a copy and the dental laboratory must retain the original.'
-   ],
-   cue: 'Florida lab Rx (s. 466.021): dated & signed; dentist = copy, lab = original, BOTH 4 years.',
+   ex: 'In Florida, a dentist using a dental laboratory gives it a written prescription that the dentist has dated and signed; the dentist keeps a copy, and the laboratory keeps the original for 4 years. The most tempting wrong answer has the dentist keeping the original.',
+   why: ["This reverses the arrangement: the laboratory holds the original and the dentist holds a copy.","The statute has the laboratory keep the original and the dentist keep a copy; it does not send a copy to the patient.","Correct. Florida has the dentist keep a copy while the laboratory keeps the original for 4 years.","The laboratory does keep the original, but the copy the statute names stays with the dentist, not the patient."],
+   cue: 'Florida lab order: the lab keeps the signed original, the dentist keeps a copy.',
    refs: [
      'LAB-3'
    ],
@@ -2108,19 +1982,8 @@ const items = [
    id: 'b-pros-0198',
    lec: 'pros',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 69 years old',
-     cc: '"My upper denture feels loose in front." (1 year)',
-     hx: [
-       'Hypothyroidism; levothyroxine 50 µg daily',
-       'Maxillary complete denture; natural lower anteriors and bilateral distal-extension RPD (9 years)'
-     ],
-     findings: [
-       'BP 126/80 mm Hg; soft anterior maxillary ridge',
-       'Hyperplastic tuberosities; posterior mandibular ridge loss'
-     ]
-   },
-   stem: 'Which hard-palate mucosal finding also classically belongs to this syndrome?',
+   pbox: {"patient":"Female, 69 years old","cc":"\"My upper denture feels loose in front.\" (1 year)","hx":["Hypothyroidism; levothyroxine 50 µg daily","Maxillary complete denture; natural lower anteriors and bilateral distal-extension RPD (9 years)"],"findings":["BP 126/80 mm Hg; soft anterior maxillary ridge","Enlarged, fibrous tuberosities; posterior mandibular ridge loss"]},
+   stem: 'Her findings fit a classic syndrome. Which hard-palate mucosal finding also belongs to it?',
    choices: [
      'Epulis fissuratum from chronic irritation',
      'Papillary hyperplasia of the palatal mucosa',
@@ -2152,7 +2015,7 @@ const items = [
    concept: 'combination-syndrome',
    sec: 'pros-rpd',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0199',
@@ -2203,7 +2066,7 @@ const items = [
    concept: 'denture-care',
    sec: 'pros-complete',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0200',
@@ -2241,7 +2104,7 @@ const items = [
    concept: 'pdi-partial-edentulism',
    sec: 'pros-planning',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0201',
@@ -2292,7 +2155,7 @@ const items = [
    concept: 'pdi-complete-edentulism',
    sec: 'pros-planning',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0202',
@@ -2342,7 +2205,7 @@ const items = [
    concept: 'abutment-crown-root-ratio',
    sec: 'pros-planning',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0203',
@@ -2361,23 +2224,13 @@ const items = [
        "Proposed cross-arch FPD falls short of Ante's law"
      ]
    },
-   stem: "Which statement best reflects GPT-10 and long-term cross-arch FPD evidence regarding Ante's law?",
-   choices: [
-     'Plan is contraindicated until abutment roots match missing teeth',
-     'Initial attachment loss ensures ongoing breakdown despite recall',
-     'Removable options substitute opposing-arch area for lost roots',
-     'Long-term success remains possible with proper maintenance'
-   ],
-   answer: 3,
+   stem: "Which statement best reflects GPT-10 and long-term evidence about Ante's law for the proposed bridge?",
+   choices: ["It is an observation, and maintained reduced-support bridges can succeed","It is a biologic threshold, and reduced-support bridges tend to fail","It compares crown-root ratios, and a 1:1 ratio is enough to satisfy it","It counts support area, so denture-base area can offset the shortfall"],
+   answer: 0,
    fixed: false,
-   ex: "GPT-10 characterizes Ante's law as an observation rather than a strict biologic cutoff, and long-term follow-up (Yi et al., 1995; mean 15 years) showed minimal further periodontal loss on cross-arch FPDs with reduced support when treatment and maintenance were adequate. The most tempting wrong answer is treating the plan as contraindicated, which turns a traditional rule of thumb into an unproven absolute limit. Teeth with one-third to half of their attachment lost can still be retained when carefully selected.",
-   why: [
-     "Treating Ante's law as an absolute contraindication overstates it; GPT-10 calls it an observation, and reduced-support cross-arch FPDs have succeeded over an average 15-year follow-up.",
-     'Long-term evidence found that initial supporting-tissue amount and FPD design did not significantly influence subsequent longitudinal periodontal changes when care and maintenance were adequate.',
-     "For removable prostheses, Ante's law adds denture-base mucosal area—not opposing-arch root area—to the abutments' pericemental area.",
-     'Correct. With proper periodontal therapy, prosthetic execution, and ongoing maintenance, teeth with advanced attachment loss can support successful long-term cross-arch FPDs.'
-   ],
-   cue: "Ante's law = observation, not absolute limit; reduced-support FPDs can last ~15 yr with maintenance; RPD adds base mucosal area.",
+   ex: "Ante's law says abutment root surface area should equal or exceed that of the teeth replaced, but GPT-10 calls it an observation. Cross-arch FPDs on periodontally reduced teeth can succeed for 15 years on average when treatment and maintenance are adequate. The most tempting wrong answer treats the law as a biologic threshold that predicts failure.",
+   why: ["Correct. GPT-10 calls it an observation, and reduced-support cross-arch FPDs can succeed long term with adequate care.","It is not a proven biologic limit; the initial amount of support did not significantly influence later periodontal change.","The law compares root surface areas of abutments and replaced teeth, not crown-root ratios.","Adding denture-base mucosal area belongs to the removable-prosthesis form of the law, not to a fixed bridge."],
+   cue: "Ante's law is an observation, not a proven limit; maintained reduced-support cross-arch FPDs can last.",
    refs: [
      'PDX-12',
      'PDX-11'
@@ -2392,42 +2245,20 @@ const items = [
    concept: 'antes-law',
    sec: 'pros-planning',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0204',
    lec: 'pros',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 52 years old',
-     cc: '"My lower right bridge feels loose." (2 weeks)',
-     hx: [
-       'Asthma; albuterol as needed',
-       'Rigid 5-unit FPD, 18 months old'
-     ],
-     findings: [
-       'Abutments 27, 29, 31; pontics 28, 30',
-       'Tooth 27 loose, shorter crown; 29, 31 firm',
-       'No caries, root fracture, or connector fracture'
-     ]
-   },
-   stem: "In biomechanical models of pier-abutment bridges, what explains tooth 27's loose retainer?",
-   choices: [
-     'Tooth 29 served as a support, debonding the weaker end retainer',
-     'Tooth 31 tipped mesially as a support, loosening the center retainer',
-     'Tooth 27 served as a support, fracturing the rigid distal connector',
-     'Limited motion in rigid connectors unloaded the pier abutment'
-   ],
+   pbox: {"patient":"Male, 52 years old","cc":"\"My lower right bridge feels loose.\" (2 weeks)","hx":["Asthma; albuterol as needed","Rigid 5-unit FPD, 18 months old"],"findings":["Abutments 27, 29, 31; pontics 28, 30","Retainer on 27 debonded, short preparation; others secure","No caries, root fracture, or connector fracture"]},
+   stem: "In biomechanical models of pier-abutment bridges, what explains the debonded retainer on tooth 27?",
+   choices: ["Tooth 29 acted as a fulcrum, unseating the less retentive end retainer","Tooth 31 acted as a fulcrum, unseating the less retentive end retainer","Flexure of pontic 28 crushed the cement under the less retentive retainer","Greater movement of tooth 27 crushed its own cement layer in compression"],
    answer: 0,
    fixed: false,
-   ex: 'Tooth 29 sits between two edentulous spaces and serves as a pier (intermediate) abutment. In biomechanical modeling of rigid five-unit bridges, occlusal loading turns the intermediate tooth into a fulcrum-like support, debonding whichever terminal retainer holds less tightly—here tooth 27, with the shorter crown. The most tempting wrong answer blames tooth 31 as the support, yet it is a terminal abutment and the intermediate retainer on tooth 29 remains firm.',
-   why: [
-     'Correct. Modeling shows occlusal loads turning the pier abutment (tooth 29) into a support, which can debond the less retentive terminal retainer (tooth 27).',
-     'Tooth 31 is a terminal abutment, not the pier, and the examination shows tooth 29 remains firmly seated rather than loose.',
-     'Tooth 27 is a terminal abutment rather than the central pier, and radiographs exclude any connector fracture.',
-     'Only nonrigid connectors permit limited movement between independent FPD members; rigid connectors do not.'
-   ],
-   cue: 'Rigid pier bridge: center pier acts as a support, weakest end retainer debonds; nonrigid connector breaks the rigid link.',
+   ex: 'Tooth 29 has an edentulous space on each side, which makes it a pier abutment. With rigid connectors, modeling shows occlusal loads can turn the pier into a fulcrum and debond the less retentive terminal retainer, here on tooth 27. The most tempting wrong answer names tooth 31, but it is a terminal abutment.',
+   why: ["Correct. In the model, the pier abutment acts as a fulcrum and the less retentive terminal retainer can debond.","Tooth 31 is a terminal abutment; the fulcrum in this model is the intermediate abutment.","The model explains the failure by the pier acting as a fulcrum, not by pontic flexure crushing cement.","The model centers on the pier's fulcrum action, not on an end tooth crushing its own cement."],
+   cue: 'Rigid pier bridge: the middle abutment acts as a fulcrum and the weaker end retainer debonds.',
    refs: [
      'PDX-13'
    ],
@@ -2441,13 +2272,13 @@ const items = [
    concept: 'pier-abutment-nonrigid-connector',
    sec: 'pros-planning',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0205',
    lec: 'pros',
    type: 'mcq',
-   stem: "A dental laboratory proposes a casting alloy containing 20% gold, 45% palladium, and 35% other non-noble metals for a full crown. Under the ADA's 2003 alloy classification, how is this alloy categorized?",
+   stem: "A dental laboratory proposes a casting alloy containing 20% gold, 45% palladium, and 35% base metals for a full crown. Under the ADA's 2003 alloy classification, how is this alloy categorized?",
    choices: [
      'High noble alloy',
      'Predominantly base alloy',
@@ -2457,12 +2288,7 @@ const items = [
    answer: 2,
    fixed: false,
    ex: 'Palladium is a platinum-group metal and counts toward noble content alongside gold, giving 20% + 45% = 65% noble metal. The most tempting wrong answer is high noble alloy, because 65% meets the 60% noble threshold, yet high noble also requires at least 40% gold and this alloy has only 20%. With 65% noble metal (at least 25%) and under 40% gold, it is classified as a noble alloy.',
-   why: [
-     'High noble alloys need both at least 60% noble metal and at least 40% gold; although total noble content is 65%, gold is only 20%.',
-     'Predominantly base alloys contain under 25% noble metal; forgetting palladium counts as noble leaves only 20% gold and leads to this error.',
-     'Correct. Gold (20%) plus palladium (45%) equals 65% noble metal (at least 25%), while gold alone is under 40%, placing the alloy in the noble class.',
-     'Titanium alloys must contain at least 85% titanium; even if the entire 35% non-noble fraction were titanium, it would fall far short.'
-   ],
+   why: ["High noble alloys need both at least 60% noble metal and at least 40% gold; although total noble content is 65%, gold is only 20%.","Predominantly base alloys contain under 25% noble metal; forgetting palladium counts as noble leaves only 20% gold and leads to this error.","Correct. Gold (20%) plus palladium (45%) equals 65% noble metal (at least 25%), while gold alone is under 40%, placing the alloy in the noble class.","Titanium alloys must contain at least 85% titanium; even if the entire 35% base-metal fraction were titanium, it would fall far short."],
    cue: 'ADA 2003: High noble = >=60% noble AND >=40% Au; Noble = >=25% noble; Base = <25%; Ti = >=85% Ti.',
    refs: [
      'ALY-1'
@@ -2477,7 +2303,7 @@ const items = [
    concept: 'casting-alloy-classification',
    sec: 'pros-lab',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0206',
@@ -2513,26 +2339,18 @@ const items = [
    concept: 'metal-ceramic-bond',
    sec: 'pros-lab',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0207',
    lec: 'pros',
    type: 'mcq',
-   stem: 'In laboratory loading of a four-unit posterior zirconia bridge replacing teeth 19 and 20 with abutments on teeth 18 and 21, where do cracks consistently originate?',
-   choices: [
-     'Connector between teeth 18 and 19',
-     'Connector between teeth 19 and 20',
-     'Connector between teeth 20 and 21'
-   ],
+   stem: 'A four-unit zirconia bridge replacing teeth 19 and 20, on abutment teeth 18 and 21, is loaded at mid-span in a laboratory test. Where is cracking most likely to start?',
+   choices: ["Connector between teeth 18 and 19","Connector between teeth 19 and 20","Connector between teeth 20 and 21","Gingival margin of the retainer on tooth 18"],
    answer: 1,
    fixed: true,
-   ex: 'In four-unit zirconia bridge testing, cracks reliably started in the central connector linking both pontics (teeth 19 and 20), because that region carried the greatest bending stress under load. The tempting wrong answer is a terminal connector, such as between teeth 18 and 19 or teeth 20 and 21, where a pontic meets a rigid abutment, yet bending stress peaked between the unsupported pontics instead.',
-   why: [
-     'The distal terminal connector joins abutment tooth 18 to pontic 19 and did not bear the highest bending stress seen between the two pontics.',
-     'Correct. Failures in four-unit zirconia bridges consistently initiated in the central connector linking both pontics, where bending stress peaked.',
-     'The mesial terminal connector joins pontic 20 to abutment tooth 21 rather than linking the two unsupported pontics where cracks initiated.'
-   ],
+   ex: 'When zirconia bridges with four units were tested, failure began in the central connector, the one joining pontics 19 and 20, where bending stress was highest. The tempting wrong answer is a terminal connector, such as between teeth 18 and 19, where a pontic meets an abutment.',
+   why: ["This terminal connector joins abutment 18 to pontic 19 and did not carry the highest bending stress.","Correct. Failures in four-unit zirconia bridges started in the middle connector between the two pontics, where bending stress peaked.","This terminal connector joins pontic 20 to abutment 21 rather than linking the two pontics.","Failures started where bending stress was highest, between the pontics, not at a retainer margin."],
    cue: '4-unit zirconia bridge: bending stress peaks in the central connector linking both pontics.',
    refs: [
      'FXP-7'
@@ -2547,7 +2365,7 @@ const items = [
    concept: 'fpd-connector-design',
    sec: 'pros-lab',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-pros-0208',
@@ -2596,7 +2414,7 @@ const items = [
    concept: 'selective-grinding-bull',
    sec: 'pros-occlusion',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0209',
@@ -2604,22 +2422,12 @@ const items = [
    type: 'mcq',
    fmt: 'not',
    stem: 'A clinician uses the selective-pressure impression philosophy when making final impressions for maxillary and mandibular complete dentures. To optimize support, which anatomical region is NOT relieved?',
-   choices: [
-     'Anterior maxillary rugae',
-     'Midline palatal raphe',
-     'Mandibular buccal shelf',
-     'Mandibular ridge crest'
-   ],
+   choices: ["Movable vestibular mucosa","Midline palatal raphe","Mandibular buccal shelf","Mandibular ridge crest"],
    answer: 2,
    fixed: false,
-   ex: 'Support is provided by the stress-bearing regions that carry functional occlusal load toward the tissues, and under the selective-pressure philosophy the mandibular buccal shelf is loaded because dense cortical bone resists resorption. The rugae, midline palatal raphe, and crest of the mandibular ridge tolerate load poorly and are relieved. The tempting wrong answer is the mandibular ridge crest, which seems central to carrying a lower denture yet is relieved rather than loaded under selective pressure.',
-   why: [
-     'The anterior maxillary rugae tolerate pressure poorly and are specifically relieved under selective pressure.',
-     'The midline palatal raphe overlies poorly yielding tissue and is relieved to reduce localized pressure.',
-     "Correct. Because dense cortical bone supports the mandibular buccal shelf, it serves as the mandible's primary stress-bearing area and is loaded rather than relieved.",
-     'Although it sits beneath the teeth, the crest of the mandibular ridge tolerates load poorly and is relieved under the selective-pressure philosophy.'
-   ],
-   cue: 'Selective pressure loads dense bone (buccal shelf, posterolateral palate); it relieves rugae, midline raphe, mandibular crest, and movable mucosa.',
+   ex: 'Under the selective-pressure philosophy, the mandibular buccal shelf is loaded because its dense cortical bone resists resorption. The midline palatal raphe, the crest of the mandibular ridge and movable tissue tolerate load poorly and are relieved. The most tempting wrong answer is the ridge crest, which seems central to carrying a lower denture yet is relieved.',
+   why: ["Movable tissue tolerates load poorly and is relieved.","The midline palatal raphe tolerates load poorly and is relieved to reduce local pressure.","Correct. Its dense cortical bone makes it the mandible's primary stress-bearing area, so it is loaded.","Although it sits beneath the teeth, the mandibular ridge crest tolerates load poorly and is relieved."],
+   cue: 'Selective pressure loads buccal shelf and posterolateral palate; it relieves midline raphe, lower crest and movable tissue.',
    refs: [
      'CDN-1',
      'CDN-2',
@@ -2635,7 +2443,7 @@ const items = [
    concept: 'retention-stability-support',
    sec: 'pros-complete',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0210',
@@ -2654,23 +2462,13 @@ const items = [
        'Total occlusal convergence: 24 degrees; no axial undercuts'
      ]
    },
-   stem: 'Which chairside modification best improves retention for tooth 19?',
-   choices: [
-     'Upright axial walls to 10-20 degrees',
-     'Add mesial and distal setting grooves',
-     'Place two proximal axial boxes',
-     'Perform surgical crown lengthening'
-   ],
+   stem: 'Which modification best improves retention of the tooth 19 preparation?',
+   choices: ["Reduce total occlusal convergence to 10-20 degrees","Add mesial and distal grooves to the axial walls","Extend the finish line below the gingival crest","Widen the finish line to a broader shoulder all around"],
    answer: 0,
    fixed: false,
-   ex: 'Tooth 19 already exceeds the 4 mm minimum molar height and has a height-to-diameter ratio of 0.50 (above 0.40), so its retention deficit comes from the 24-degree convergence exceeding the recommended 10-20 degree range. Uprighting the axial walls into that range directly restores retention. The tempting wrong answers are adding setting grooves or proximal boxes, yet experimental studies found no statistically significant gain in retention when grooves or boxes were added at 20 degrees or more of convergence.',
-   why: [
-     'Correct. Because height (5.0 mm) and ratio (0.50) are already adequate, reducing convergence from 24 degrees into the 10-20 degree range is the definitive correction.',
-     'Auxiliary grooves are sometimes cited for compromised preparations, but testing showed no statistically significant retention gain when grooves were added at 20 degrees or more of convergence.',
-     'Like grooves, proximal boxes do not rescue an over-tapered preparation with 20 degrees or more of convergence in retention testing.',
-     'Surgical crown lengthening addresses inadequate height, missing ferrule, or biologic-width violation; here margins are supragingival and height is already 5.0 mm.'
-   ],
-   cue: 'Grooves and boxes cannot rescue an over-tapered crown prep (20 degrees or more): upright the walls first.',
+   ex: 'Tooth 19 meets the 4 mm molar height minimum and has a height-to-diameter ratio of 0.50, above 0.4, but its 24 degrees of convergence exceeds the recommended 10-20 degrees. Bringing the walls into that range addresses the actual deficit. The most tempting wrong answer adds grooves: they are listed for over-tapered preparations, but at 20 degrees or more they gave no significant retention gain.',
+   why: ["Correct. Height (5.0 mm) and height-to-diameter ratio (0.50) are adequate, so the 24-degree convergence is the fault to fix.","Grooves are listed as aids past 20 degrees, but added to preparations that tapered they gave no significant retention gain, so correct the taper itself.","Height is already adequate, so moving the margin subgingivally does not address the excess taper.","A different finish line design leaves the axial wall convergence, which is the deficit, unchanged."],
+   cue: 'Over-tapered molar prep: correct the taper to 10-20 degrees first; added grooves did not significantly improve retention.',
    refs: [
      'TPR-6',
      'TPR-7',
@@ -2735,7 +2533,7 @@ const items = [
    concept: 'finish-line-design',
    sec: 'pros-fixed-prep',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0212',
@@ -2754,22 +2552,12 @@ const items = [
      ]
    },
    stem: 'Which provisional material is most appropriate for the planned four-unit, two-month prosthesis?',
-   choices: [
-     'Autopolymerized bis-acryl resin',
-     'Autopolymerized PEMA resin',
-     'Heat-polymerized acrylic resin',
-     'Autopolymerized PMMA resin'
-   ],
-   answer: 2,
+   choices: ["Autopolymerized bis-acryl composite resin","Dual-polymerized bis-acryl composite resin","Autopolymerized polymethyl methacrylate","Heat-polymerized polymethyl methacrylate"],
+   answer: 3,
    fixed: false,
-   ex: 'Eight weeks exceeds the 30-day threshold used to define long-term provisionalization (Yannikakis, as cited in a 2023 study), where heat-polymerized acrylic resin is preferred because it is denser, stronger, more wear- and color-stable, and more fracture-resistant than autopolymerized acrylic. The tempting wrong choice is bis-acryl composite, which scores higher in flexural strength and hardness than methacrylates in meta-analysis yet is brittle and too fracture-prone for long-span bridges. PEMA is weaker than PMMA, and autopolymerized PMMA lacks the durability of heat-polymerized acrylic over two months.',
-   why: [
-     'Despite higher flexural strength and hardness than methacrylates in vitro, bis-acryl composite is stiff, brittle, and susceptible to fracture in long-span bridges.',
-     'PEMA generates less heat and shrinkage than PMMA, but it is weaker and less wear-resistant than PMMA, making it poorly suited to a two-month posterior bridge.',
-     'Correct. Heat-polymerized acrylic resin is denser, stronger, more wear- and color-stable, and more fracture-resistant than autopolymerized resins for long-term provisionals of 30 days or more.',
-     'Although stronger in flexure than PEMA, autopolymerized PMMA is less dense, less wear- and color-stable, and less fracture-resistant than heat-polymerized acrylic over 8 weeks.'
-   ],
-   cue: 'Long-term (30+ days) or long-span provisional: heat-polymerized acrylic beats auto-cured PMMA, weaker PEMA, and brittle bis-acryl.',
+   ex: 'Eight weeks of service goes past the roughly 30-day mark used to define a long-term provisional, where heat-polymerized acrylic is advised because it is denser, stronger and more stable than autopolymerized resin. The most tempting wrong answer is bis-acryl composite, whose higher flexural strength and hardness come with brittleness that matters across a four-unit span.',
+   why: ["Bis-acryl tests higher in flexural strength and hardness than methacrylates but is brittle and fracture-prone in long spans.","A second curing mode leaves it a bis-acryl composite, which is stiff and brittle across a long span.","PMMA is a strong methacrylate, but the autopolymerized form is less dense, strong and stable than the heat-processed one.","Correct. Heat-polymerized acrylic is denser, stronger and more stable, and is advised for provisionals of about 30 days or more."],
+   cue: 'Long-term, long-span provisional: heat-processed acrylic over auto-cured acrylic or brittle bis-acryl.',
    refs: [
      'PRV-2',
      'PRV-3'
@@ -2784,7 +2572,7 @@ const items = [
    concept: 'provisional-materials',
    sec: 'pros-fixed-clinical',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0213',
@@ -2833,7 +2621,7 @@ const items = [
    concept: 'pontic-design',
    sec: 'pros-fixed-clinical',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0214',
@@ -2852,7 +2640,7 @@ const items = [
        'Normal overjet and overbite'
      ]
    },
-   stem: 'Compared with a two-retainer resin-bonded FDP, how does a one-retainer cantilever resin-bonded FDP compare in abutment tilting force and estimated 15-year survival in a 2021 review?',
+   stem: 'How does a one-retainer cantilever resin-bonded FDP compare with a two-retainer design in abutment tilting force and estimated 15-year survival, per a 2021 review?',
    choices: [
      'Lower tilting force; lower 15-year survival',
      'Lower tilting force; higher 15-year survival',
@@ -2861,14 +2649,9 @@ const items = [
    ],
    answer: 3,
    fixed: true,
-   ex: 'A pontic supported on only one end transfers higher tilting forces to its abutment than a pontic held between two retainers. Even so, the 2021 review of heterogeneous studies estimated 100% 15-year survival for one-retainer cantilever resin-bonded FDPs versus 57.4-70.0% for two-retainer resin-bonded FDPs (derived from annual failure rates) and recommended the cantilever design for missing maxillary lateral and mandibular incisors. The tempting wrong answer pairs higher tilting force with lower survival, assuming the biomechanical stress worsens clinical longevity.',
-   why: [
-     'Both halves are reversed: a cantilevered pontic increases tilting force on its abutment, and the 2021 review estimated higher survival than for two-retainer designs.',
-     'Survival is right, yet biomechanics are reversed: supporting a pontic on one end concentrates higher tilting force on the single abutment.',
-     "Assuming tilting force reduces survival misses the 2021 review's finding, which estimated 100% 15-year survival for cantilever RBFDPs versus 57.4-70.0% for two-retainer designs.",
-     'Correct. Cantilever pontics transfer higher tilting forces to the abutment, yet the 2021 review still reported the best estimated 15-year survival (100%) and recommends them for missing mandibular incisors.'
-   ],
-   cue: 'Cantilever RBFDP: higher tilting force on one tooth, yet best estimated 15-year survival in the 2021 review (lateral & lower incisors).',
+   ex: 'A pontic supported on one end transfers higher tilting force to its abutment than a pontic held between two retainers. Even so, a 2021 review of heterogeneous studies found the one-retainer design did best, with 100% estimated 15-year survival projected from annual failure rates, while two-retainer designs performed like full-coverage three-unit FDPs. That figure is a projection, not proof that none fail. The most tempting wrong answer assumes more force must mean lower survival.',
+   why: ["Both halves are reversed: a cantilevered pontic adds tilting force, and the review found the one-retainer design did better.","Survival is right, but a pontic supported on one end transfers higher tilting force to its abutment.","Tilting force is right, but the review still estimated higher 15-year survival for the one-retainer design.","Correct. The cantilever transfers more tilting force, yet the review's estimates favored the one-retainer design."],
+   cue: 'Cantilever RBFDP: more tilting force, yet better estimated survival (lateral and lower incisors).',
    refs: [
      'FXP-10',
      'FXP-8'
@@ -2883,7 +2666,7 @@ const items = [
    concept: 'resin-bonded-cantilever',
    sec: 'pros-fixed-clinical',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pros-0215',
@@ -2920,7 +2703,7 @@ const items = [
    concept: 'surveying-and-guide-planes',
    sec: 'pros-rpd',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0216',
@@ -2956,7 +2739,7 @@ const items = [
    concept: 'osseointegration-success-criteria',
    sec: 'pros-implants',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0217',
@@ -3006,7 +2789,7 @@ const items = [
    concept: 'implant-placement-timing',
    sec: 'pros-implants',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pros-0218',
@@ -3026,22 +2809,12 @@ const items = [
      ]
    },
    stem: 'By the Academy of Osseointegration categories, 5 mm falls in the lateral-window group. Which factor favors a transcrestal alternative, and what is its main limitation?',
-   choices: [
-     'Thick lateral wall; blind visibility',
-     'Thick lateral wall; more invasive',
-     'Thin sinus membrane; blind visibility',
-     'Thin sinus membrane; more invasive'
-   ],
+   choices: ["Thick lateral wall; no direct view of the membrane","Thick lateral wall; implant placement is delayed","Thin sinus membrane; no direct view of the membrane","Thin sinus membrane; implant placement is delayed"],
    answer: 0,
-   fixed: true,
-   ex: 'While the Academy of Osseointegration assigns 4-6 mm residual height to a lateral window, later work extended transcrestal elevation to that range, and a lateral wall thicker than 2 mm hampers lateral access (vision, bleeding, and perforation risk), favoring a transcrestal approach. The trade-off is that transcrestal elevation is less invasive yet blind, lacking direct view of the Schneiderian membrane. The tempting wrong answer pairs a thin membrane with blind visibility, but a thin membrane raises perforation risk overall rather than favoring a blind route over direct lateral access.',
-   why: [
-     'Correct. A lateral wall thicker than 2 mm (here 3.0 mm) makes lateral window access harder and favors transcrestal elevation, whose main drawback is being a blind technique.',
-     'The thick lateral wall favors switching approaches, yet the transcrestal (osteotome) technique is less invasive than a lateral window, not more invasive.',
-     'Thinner Schneiderian membranes tear more frequently during sinus lifts, which does not make switching to a blind elevation preferable on its own.',
-     'Both halves fail: a thick lateral wall (over 2 mm) drives the transcrestal alternative, and transcrestal elevation is less invasive than lateral access.'
-   ],
-   cue: 'Lateral wall over 2 mm -> consider transcrestal (less invasive, but blind); thin membrane = higher tear risk.',
+   fixed: false,
+   ex: 'Although 5 mm of residual bone falls in the lateral-window category, later work extended transcrestal elevation to that range, and a lateral wall thicker than 2 mm hampers a lateral window. Transcrestal elevation is less invasive but blind, without a direct view of the Schneiderian membrane. The most tempting wrong answer cites the thin membrane, which raises perforation risk rather than favoring a blind approach.',
+   why: ["Correct. A lateral wall over 2 mm hampers lateral access, and the transcrestal approach is blind.","The wall is the right factor, but the osteotome technique can include simultaneous implant placement; its drawback is being blind.","The drawback is right, but a thin membrane tears more often and is not the reason to work without direct view.","A thin membrane raises perforation risk, and delayed placement is not the defining drawback of the transcrestal route."],
+   cue: 'Lateral wall over 2 mm: consider transcrestal (less invasive but blind); thin membrane: higher tear risk.',
    refs: [
      'IMP-12',
      'IMP-13'
@@ -3056,7 +2829,7 @@ const items = [
    concept: 'sinus-augmentation',
    sec: 'pros-implants',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
 ];
 

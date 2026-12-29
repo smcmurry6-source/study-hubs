@@ -1,0 +1,62 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "C, 'Too few white cells that function normally', can be read as too few white cells which themselves function normally.",
+    "suggestion": "Write 'Too few normally functioning white cells'."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B (complement used up by excess white cells) is not a real mechanism and is easy to discard.",
+    "suggestion": "Use a live one such as 'Failure to form membrane attack complexes'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "This is mechanism recall; cognitive level 3 is generous.",
+    "suggestion": "Tag level 2."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "'According to CDC' is a misattribution: the CDC text cited says only that spore tests use known highly resistant Geobacillus or Bacillus species. The dehydrated core, cortex and protein coat, and any comparison with fungal spores, come from the microbiology textbook, not CDC.",
+    "suggestion": "Drop 'According to CDC' and ask which feature makes these structures suited to testing sterilization."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'These structures' has no antecedent in the stem; it works only if a labeled image of endospores ships with the item.",
+    "suggestion": "Confirm the image is attached, or name the test organisms in the stem."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A to C all describe features of growing cells while the stem already contrasts the structures with vegetative cells, so D is the only spore description.",
+    "suggestion": "Offer spore-like distractors, e.g. 'A thick chitin wall' or 'Active repair enzymes that replace damaged proteins during heating'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The history names the antibacterial course, so this is a straightforward item; difficulty 3 is too high.",
+    "suggestion": "Tag difficulty 1 or 2."
+   }
+  ]
+ }
+]

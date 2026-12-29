@@ -1,0 +1,81 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "The box pre-answers B with 'Tooth 18 occlusal only; 30 right side', and states the contact with tooth 19 outright.", "suggestion": "Describe where each restoration sits without flagging why it matters."},
+      {"check": "rationale", "severity": "low", "detail": "Nothing says what to do if the red area persists after replacement.", "suggestion": "Add that a lesion persisting after 1 to 2 months needs re-evaluation and possibly another biopsy."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {"check": "rationale", "severity": "low", "detail": "The explanation says applying the 5 mm cutoff for small tumors would upstage this lesion to T3, but that cutoff separates T1 from T2.", "suggestion": "Delete the 5 mm clause."},
+      {"check": "style", "severity": "low", "detail": "'3.2 cm wide' is not staging language.", "suggestion": "'3.2 cm in greatest dimension'."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "A student could argue for B because skin is uninvolved in oral-only disease, so a skin Nikolsky test would often be negative. B and C also differ by only one word.", "suggestion": "Ask 'Which positive finding would be LEAST useful'."},
+      {"check": "rationale", "severity": "low", "detail": "The cue 'gingival Nikolsky flips a coin' overstates the source, which says it is often positive in both.", "suggestion": "'Gingival Nikolsky can be positive in either.'"}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "key", "severity": "high", "detail": "C versus D depends on tongue ranking above floor of mouth. Standard teaching lists floor of mouth as a highest-risk site, and the cited confidence intervals overlap (tongue 8.09 to 18.07, floor of mouth 2.81 to 8.34). The sex and site figures also come from separate subgroup analyses. D is defensible.", "suggestion": "Replace floor of mouth with a clearly lower-risk site such as buccal mucosa, or test non-homogeneous versus homogeneous or dysplasia instead, and revise the explanation and cue."},
+      {"check": "style", "severity": "medium", "detail": "The stem asks students to answer according to one named 2025 meta-analysis, which is not exam style.", "suggestion": "Remove the author and keep the citation in the explanation."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The stem asks for 'which target antigen' (singular), which points away from the two-antigen options A and C. D is clearly a pemphigoid target, so B follows from grammar.", "suggestion": "'Which antigen profile do the autoantibodies recognize?'"},
+      {"check": "tags", "severity": "low", "detail": "Pemphigus foliaceus usually spares the mouth, so dental relevance is limited.", "suggestion": "Consider asking the pemphigus vulgaris target, or note oral sparing in the explanation."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "A (stop the whole mixture and follow up) is the only sensible advice. B (keep chewing), C (a drug instead of stopping) and D (drop only the lime) can be dismissed without knowing that areca nut is carcinogenic. A is also the only option with follow-up.", "suggestion": "Make all options plausible, for example 'Stop chewing; no follow-up needed because there is no dysplasia', 'Have the plaque excised; the habit can continue', 'Keep tobacco out and recheck yearly'."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "B, C and D each close the case on a flawed premise, and B and C say the same thing (pemphigoid excluded). D contradicts the subepithelial split. A is the only option that keeps investigating, so no knowledge of DIF sensitivity is needed.", "suggestion": "Use plausible next steps, such as 'Repeat DIF from the center of the gingival erosion', 'Send a formalin-fixed sample for DIF' and 'Order serology alone and accept a negative result'."},
+      {"check": "ambiguity", "severity": "low", "detail": "'Rule out' in C can be read as 'investigate for'.", "suggestion": "Say 'Exclude' or rewrite the option."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "B and C are a matched 'shaped rete ridges' pair, which narrows the choice to two.", "suggestion": "Optionally use a dysplasia feature that does not mirror another option, such as 'Loss of basal cell polarity'."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {"check": "key", "severity": "high", "detail": "Standard teaching is that a small lateral tongue carcinoma drains mainly to the same side, and an 8 mm medial extension is far from the midline. C is therefore highly defensible. A rests on a single imaging review's 5 mm guide, and C's nodes are certainly at risk. Depth of invasion, which the same source calls the strongest predictor, is not given.", "suggestion": "Key the ipsilateral submandibular and jugulodigastric nodes for a clearly lateral lesion, or move the lesion to or across the midline to test bilateral drainage."},
+      {"check": "ambiguity", "severity": "medium", "detail": "'Extending 8 mm medially' does not say from where. The explanation assumes from the lateral border.", "suggestion": "'...extending 8 mm medial to the lateral border'."},
+      {"check": "giveaway", "severity": "low", "detail": "Absolute or ordering words ('exclusively', 'only', 'first') appear only in distractors.", "suggestion": "Make the options parallel."}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {"check": "current", "severity": "low", "detail": "Later criteria (AAOMP 2016) accept multifocal symmetric desquamative gingivitis differently, so the 2003 rule should not read as the only current standard.", "suggestion": "Add a short note in the explanation after checking the source."},
+      {"check": "ambiguity", "severity": "low", "detail": "The box says the cheeks are normal and B describes cheek striae, which may read as contradictory.", "suggestion": "'Which finding, if present, would be needed...'"}
+    ]
+  }
+]

@@ -1,0 +1,574 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0184",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem names a 'sliding-scale' model and only B slides the requirement with the treatment (D says 'same'), so the term itself gives the answer.",
+          "suggestion": "Delete 'Under a sliding-scale model of capacity' and ask 'How should the dentist weigh her agreement to each?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Choosing a free qualified interpreter over a child, a receptionist or a paid one is recall-level, not level 3.",
+          "suggestion": "Set cognitive level 2, difficulty 1."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The D why line is a fragment with no subject ('Mistakes some Spanish for qualification').",
+          "suggestion": "'Speaking some Spanish does not make her qualified; ...'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0174",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem says that only one question is left to complete disclosure, but its list of what was explained omits the reasonable alternatives and their risks and benefits (and R06 says she declines 'every alternative'). Students are taught disclosure can be complete without them.",
+          "suggestion": "Add 'the other options, with their risks and benefits' to what the dentist has already explained."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Later stems in the set say 'through the interpreter', which narrows R02's answer.",
+          "suggestion": "Acceptable if the set is locked after each answer; otherwise drop the phrase in R03."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B ('without going over the risks of waiting') and C (dismissal the same day) are strawmen, so A is evident without knowing informed-refusal rules.",
+          "suggestion": "Make B 'Have her sign a refusal form and give her the written extraction information' and C 'Offer to see her again only if the swelling worsens'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "With a diabetic patient and a swollen, infected tooth, the explanation does not mention warning signs, emergency precautions or follow-up.",
+          "suggestion": "Add one sentence on return precautions and a recall date."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0181",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0179",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0182",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the overlap of the features shared among options (request made alone, qualified interpreter, agreement, charting), which a test-wise student can use.",
+          "suggestion": "Give one distractor both 'out of the room' and 'qualified interpreter present' but omit the husband's agreement."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0178",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the longest option and the only one that gives a developmental rather than a legal or procedural reason.",
+          "suggestion": "Shorten D to 'She is too young to take a real part in the discussion'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0189",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0205",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0191",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0187",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box never says tooth 32 was extracted, yet blood enters its socket.",
+          "suggestion": "Add 'During extraction of tooth 32'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0200",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A is open to challenge, since many states also emancipate a minor through marriage or military service without a court order. D is still clearly the worst statement.",
+          "suggestion": "Add to the explanation that marriage or military service can also emancipate a minor in some states."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0186",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the longest and most exacting phrase, and B's 'theoretical risk' is easy to discard.",
+          "suggestion": "Reword B to 'A documented but remote risk of transmission reported in the literature'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0195",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option that brings in a physician, and C flags its own weakness with 'own judgment'.",
+          "suggestion": "Give one distractor outside input too, for example 'Limit practice as a trusted colleague in the office advises'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0190",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'A second 15-day extension' can be read to mean the first extension was also 15 days.",
+          "suggestion": "Write 'staff propose a further extension of 15 days'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'What is the latest date allowed to act?' is garbled.",
+          "suggestion": "'By what latest date must the office act on the request?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0203",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Each distractor is plainly poor practice, so C follows from common sense. The difficulty 1 tag is honest.",
+          "suggestion": "For a stronger item, use subtler faults, such as an entry identified only by the operatory number."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0188",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'LEAST likely to require' sounds like a matter of odds, but the rule is definite. Mailing an advertisement (A) is a use more than a disclosure.",
+          "suggestion": "Ask 'Which of the following does NOT require her written authorization?' and say 'uses or disclosures'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0210",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0217",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A to C are everyday advertising lines and D alone announces an HIV test result, so D is picked for being strange, without knowing Advisory Opinion 5.F.5.",
+          "suggestion": "Give at least one distractor a similarly sensitive but permitted health or safety claim, stated with its needed context."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0213",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C's 'Federal malpractice law' is implausible and contrasts with the key's 'under state law'.",
+          "suggestion": "C: 'It starts on the date of treatment regardless of the patient's age'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C is dismissed by anyone who knows malpractice is state law, and federally employed dentists (Federal Tort Claims Act) are an unstated exception to the national framing.",
+          "suggestion": "Say 'a private dentist' in the stem."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0208",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue says notice is skipped if the proxy is the suspected abuser; HIPAA also requires that telling him not be in the patient's best interest.",
+          "suggestion": "'...or the proxy is the suspected abuser and telling him would not serve the patient.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D and the memory cue compress the exception, which needs both a reasonable belief that the representative is responsible and a judgment that telling him is not in the patient's best interest; the cue drops the second part.",
+          "suggestion": "Cue: '... or the proxy is the suspected abuser and telling him is not in the patient's interest.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0215",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "B reads awkwardly: 'if state law allows, later ones with earliest-fill dates'.",
+          "suggestion": "'Where state law allows, issuing three 28-day Schedule II prescriptions with earliest-fill dates on the later two'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0207",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Option D says 'Hand her a pediatric referral', and the why lines say 'her' and 'she', but neither the box nor the stem mentions a mother or any woman; the quoted chief complaint has no speaker.",
+          "suggestion": "Box: 'Mother says, \"His front teeth are brown.\"' and name her in the stem."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Option C and the why lines refer to 'her', but no mother or other caregiver appears in the box or stem; the only person described is a boy.",
+          "suggestion": "Name the caregiver in the box, for example 'Mother reports, \"His front teeth are brown.\"', and keep 'her', or use 'the parent' in C and the why lines."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint has no closing period and is not attributed to anyone.",
+          "suggestion": "Attribute it to the parent and punctuate."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0214",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In C, 'paying him to settle his malpractice claim' can be read as the patient or the dentist.",
+          "suggestion": "'His dentist's insurer paying the patient to settle a malpractice claim'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient box (bruxism, asthma, penicillin allergy, high occlusion) plays no part in the question.",
+          "suggestion": "Trim the box or use a plain stem."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0211",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0216",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The stem says the owner was off site and general supervision is permitted, so C ('if present when the injury occurred') and D ('being off site breaches general supervision') are ruled out by the stem alone.",
+          "suggestion": "C: 'The owner is liable only if he personally took part in the negligent act'. D: 'Authorizing the visit in advance removes the owner's liability as employer'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0209",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (patient pays for her own interpreter) is weak, so the item is easy.",
+          "suggestion": "Replace C with 'Have a staff member who knows some basic signs interpret the history'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

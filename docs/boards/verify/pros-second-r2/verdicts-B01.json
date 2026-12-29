@@ -1,0 +1,158 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem asks about processing the 'mandibular bases', and keyed C is the only option that mentions the bases or the ridge. A, B and D concern vertical dimension, guide planes and abutment teeth, so C can be picked without knowing what an altered cast is.",
+        "suggestion": "Make the distractors about the bases too, e.g. 'It reduces polymerization shrinkage of the bases', 'It increases how much the bases grip ridge undercuts', 'It lets the bases record the ridge at complete rest under no functional form'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Pure recall of one figure is tagged cognitive level 3.",
+        "suggestion": "Retag as level 1."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The patient box plays no part in the answer.",
+        "suggestion": "Acceptable, or link the stem to the try-in."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "PIP appears in two options, and 'adapts to the tissues' then points plainly to the intaglio.",
+        "suggestion": "Replace B with another medium on the intaglio's opposite use, such as articulating paper on the intaglio."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Which is used to check' is incomplete.",
+        "suggestion": "Write 'which method checks'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "His anterior teeth, with advanced bone loss, are being extracted today while the posterior ridge healed years ago, so anterior bone loss (D) is the expected answer from ordinary post-extraction resorption alone. B (bone gain) is a throwaway. The item can be answered without knowing combination syndrome.",
+        "suggestion": "Ask for the accompanying change instead, e.g. key 'Enlargement of the tuberosities' against atrophy of the tuberosities, intrusion of the mandibular anterior teeth and a fourth plausible change."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Clinical remount (C) is weak for a question about refitting to the ridge.",
+        "suggestion": "Acceptable."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Keyed B is the most complete option (soak and brush, nonabrasive, outside the mouth), and A is implausible.",
+        "suggestion": "Give one distractor a comparable qualifier, e.g. 'Soak and brush it with a diluted bleach cleanser, outside the mouth'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "He wears both a maxillary complete denture and a mandibular partial denture, so 'his denture' is unclear.",
+        "suggestion": "Write 'his dentures'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The item sits in the case set of a patient who has no implant and no implant in his plan (immediate maxillary denture, mandibular partial denture). 'After implant placement' has no referent in the box, which reads as a wrong or missing patient.",
+        "suggestion": "Give it its own box with a placed implant, or move it out of the case set."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A, B and D all begin 'Evaluating' and name a symptom; C alone is worded differently and has none.",
+        "suggestion": "Make C parallel: 'Evaluating the position of a healed implant before the crown is made'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The hedged 'at least as well' sits against the stronger 'clearly better', and 'survival means problem-free' is an easy elimination.",
+        "suggestion": "Use parallel comparisons such as 'The bridge lasts longer' and 'The implant crown lasts at least as long'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for B implies hypertension was tested and found unrelated; the cited meta-analyses did not report on it.",
+        "suggestion": "Say the cited analyses did not examine hypertension."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Linked in a meta-analysis to a significantly higher risk' is clumsy and loose.",
+        "suggestion": "Ask 'Which part of her history most clearly raises the risk of implant failure?'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is implausible, and knowing only the central incisor distance rules out B and C.",
+        "suggestion": "Make A 'Keep the setup; both distances are acceptable'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The penicillin rash shares a history line with edentulism, and 'intercanine line' is not defined in the box.",
+        "suggestion": "Separate the lines and write 'line joining the canine tips'."
+      }
+    ]
+  }
+]

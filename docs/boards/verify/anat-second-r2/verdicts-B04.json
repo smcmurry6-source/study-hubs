@@ -1,0 +1,66 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "A and B are the only paired options (both lingual nodes), which points a test-wise student to them, and C and D are easy to drop.", "suggestion": "Make C or D a level I or II nodal option with its own route."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "The box supplies one pertinent negative to knock out each distractor (symmetric face, normal zygomas and ears, no lip pits), plus calcium and murmur data that match no option.", "suggestion": "Drop the calcium and murmur line and fold the negatives into a neutral head and neck examination."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "The stem requires a branch of the third segment 'inside the pterygopalatine fossa'. B, posterior superior alveolar, is often described as arising just before the artery enters the fossa. C, greater palatine, is not a direct branch in the fossa: it comes from the descending palatine within the palatine canal. Both can be argued as exceptions.", "suggestion": "Ask 'Each of the following arises from or derives from the third (pterygopalatine) part of the maxillary artery EXCEPT one', or delete 'inside the pterygopalatine fossa' and change C to 'Descending palatine artery'. Update why C."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {"check": "rationale", "severity": "low", "detail": "The explanation presents the anxiety dry mouth as simply sympathetic drive. The reduced volume is mainly from central inhibition of parasympathetic outflow; sympathetic activity accounts for the protein content.", "suggestion": "Add one sentence saying that the low volume reflects suppressed parasympathetic output."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {"check": "style", "severity": "low", "detail": "The last explanation sentence joins two unrelated ideas ('it shares the retrodiscal name; most reducing clicks stay stable').", "suggestion": "Make 'Most reducing clicks stay stable.' its own sentence."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "A and B share one ganglion and one nerve supply, so a test-wise student can discard both because they could not be separately correct.", "suggestion": "Replace B with a secretion that has a different supply, such as sweat over the forehead."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {"check": "style", "severity": "low", "detail": "The patient box plays no part in the answer; the question is pure embryology recall.", "suggestion": "Tie the stem to the box, e.g. ask how the injured part (condyle) and the spared part (body) each ossify."}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

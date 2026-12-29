@@ -50,11 +50,11 @@ const items = [
     id: "b-ortho-0103",
     case: "c-ortho-0001",
     phase: "plan",
-    stem: "Based on how she closes at the initial visit, which referral plan is best?",
-    choices: ["Wait until the crossbite appears on both sides", "Refer now for a fixed unilateral discrepancy", "Wait until the midlines differ at first contact", "Refer now for a functional mandibular shift"],
+    stem: "Going back to the initial visit, which referral plan best fits how she closes?",
+    choices: ["Recheck after the premolars erupt, then refer if needed","Refer now to treat a one-sided skeletal crossbite","Monitor yearly and refer once her face looks asymmetric","Refer now to correct a functional mandibular shift"],
     answer: 3,
-    ex: "The midlines start together and separate as the jaw slides into crossbite. The final bite looks unilateral, but the initial cusp contacts on both sides argue against assuming a fixed one-sided problem. The AAPD favors early correction of the functional shift to improve function and limit mandibular asymmetry.",
-    why: ["A slide can hide bilateral involvement in the final bite. The shift itself warrants prompt attention.", "The timing fits, but a fixed unilateral diagnosis overlooks the bilateral cusp contacts and change in midline during closure.", "The initial alignment helps identify the slide. Waiting for a discrepancy at first contact would delay correction of the existing shift.", "Correct. The lower midline changes as she closes into crossbite, supporting prompt referral to address a functional shift."],
+    ex: "The midlines start together and separate as the jaw slides into crossbite, and the initial cusp contacts on both sides show that the one-sided final bite can be misleading. The AAPD favors early correction of the functional shift to improve function and limit mandibular asymmetry. The most tempting wrong answer treats it as a fixed one-sided skeletal crossbite.",
+    why: ["Waiting for the premolars delays care although the shift into crossbite is already present.","The timing fits, but calling it a one-sided skeletal problem overlooks the bilateral cusp contacts and midline change on closure.","Early correction aims to limit mandibular asymmetry, so waiting for the face to look uneven is too late a trigger.","Correct. The lower midline changes as she closes into crossbite, supporting prompt referral to address a functional shift."],
     cue: "A midline change during closure can explain a one-sided crossbite.",
     refs: ["OSC-9", "OSC-10"],
     cc: "CC34",
@@ -186,12 +186,12 @@ const items = [
     id: "b-ortho-0110",
     case: "c-ortho-0003",
     phase: "tx",
-    stem: "Which appliance is classified as a fixed, bilateral space maintainer?",
-    choices: ["Band and loop","Hawley-type appliance","Lingual holding arch","Crown and loop"],
-    answer: 2,
-    ex: "A lower lingual holding arch is fixed and spans both sides of the mandibular arch. A band-and-loop maintainer is also fixed, but it serves one side.",
-    why: ["A band and loop is fixed but unilateral.", "A Hawley-type maintainer belongs to the removable group.", "Correct. A lower lingual holding arch is a fixed bilateral design.", "A crown and loop is a fixed design confined to one side."],
-    cue: "Classify the appliance by how it attaches and how many sides it spans.",
+    stem: "As a space maintainer, how is a Nance appliance classified?",
+    choices: ["Fixed and unilateral","Fixed and bilateral","Removable and unilateral","Removable and bilateral"],
+    answer: 1,
+    ex: "A Nance appliance is grouped with the lower lingual holding arch and the transpalatal arch as a fixed bilateral space maintainer. Hawley designs and partial dentures are removable. The most tempting wrong answer is fixed and unilateral, which describes the loop designs and the distal shoe.",
+    why: ["This fits the band-and-loop family and the distal shoe, which serve one side; a Nance spans both.","Correct. A Nance is a fixed design that spans both sides, like the lower lingual holding arch.","A Nance is fixed rather than removable, and it is not limited to one side.","Hawley designs and partial dentures are the removable group; a Nance stays fixed in place."],
+    cue: "Nance, lingual arch and transpalatal arch: fixed, two-sided.",
     refs: ["OSP-4"],
     cc: "CC34",
     fk: "FK1",
@@ -341,12 +341,12 @@ const items = [
     id: "b-ortho-0118",
     case: "c-ortho-0005",
     phase: "tx",
-    stem: "Which change to her gum habit is recommended as an initial self-care measure?",
-    choices: ["Chew only on the right side", "Choose a softer chewing gum", "Switch to a sugar-free gum", "Spend less time chewing gum"],
-    answer: 3,
-    ex: "She spends hours each day chewing gum. Cutting back is a reversible way to address that habit. A softer gum may seem appealing, but switching textures can leave the hours of chewing unchanged.",
-    why: ["Moving the gum away from the sore side still allows hours of daily chewing.", "Choosing a softer gum changes its texture but still permits prolonged chewing.", "Changing the sweetener leaves the prolonged chewing habit in place.", "Correct. Shortening the time she chews gum directly reduces the habit she reports."],
-    cue: "For a prolonged habit, focus on time spent doing it.",
+    stem: "Which initial plan is most appropriate for her cheek ache?",
+    choices: ["Reduce her gum chewing and switch to softer foods","Reshape her teeth so the bite contacts are even","Strengthen her jaw with daily resistance exercises","Chew her gum on the right side to rest the left"],
+    answer: 0,
+    ex: "Initial care for uncomplicated jaw muscle discomfort is conservative and reversible, and soft food with less gum chewing addresses her long daily habit. Permanent changes to the bite are avoided as a first step. The most tempting wrong answer reshapes her teeth, treating the bite as the problem.",
+    why: ["Correct. Less gum chewing and soft food are reversible initial measures that fit her habit.","Reshaping teeth permanently changes the bite, which is avoided as initial therapy.","Early exercise is meant to be gentle; strengthening against resistance is not a listed initial measure.","Chewing on one side keeps the hours of gum chewing, so the habit is not reduced."],
+    cue: "Start reversible: soft food, less gum, no permanent bite changes.",
     refs: ["TMD-11", "TMD-12"],
     cc: "CC35",
     fk: "FK1",
@@ -955,21 +955,11 @@ const items = [
      ]
    },
    stem: 'Which chairside approach is most appropriate at this visit?',
-   choices: [
-     'Defer arch-length checks until second molars erupt',
-     'Palpate for unerupted teeth and assess arch length',
-     'Extract primary canines to preserve total arch length',
-     'Place a space maintainer to relieve the crowding'
-   ],
+   choices: ["Extract the lower primary canines to align incisors","Palpate for the unerupted teeth and assess the arch length","Place a lingual holding arch to preserve arch space","Focus screening on ectopic premolars and second molars"],
    answer: 1,
    fixed: false,
-   ex: 'The mix of erupting permanent first molars and incisors alongside retained primary canines and molars places him in early mixed dentition, where mild incisor crowding is common. Appropriate screening at this stage includes palpating for unerupted teeth and checking arch length during incisor eruption. Extracting mandibular primary canines is the most tempting shortcut, yet it sacrifices arch length rather than preserving it.',
-   why: [
-     'Waiting until second molars erupt skips incisor-stage space analysis and confuses early mixed-dentition checks with late mixed-dentition priorities.',
-     'Correct. Early mixed-dentition exams include palpating for unerupted teeth and evaluating arch length as incisors erupt.',
-     'Removing mandibular primary canines may give incisors more alignment room, but it causes arch-length loss rather than preserving it.',
-     'A space maintainer holds existing tooth positions after premature loss and does not align crowded incisors.'
-   ],
+   ex: 'Erupting first molars and lower incisors with all primary canines and molars present mark the early mixed dentition, where mild incisor crowding is common. The check at this stage includes palpating for unerupted teeth and assessing arch length as the incisors erupt. Extracting the primary canines is the most tempting shortcut, but it gains alignment at the expense of arch length.',
+   why: ["Taking out the lower primary canines may help the incisors line up, but arch length is lost.","Correct. The early mixed-dentition exam includes palpating for unerupted teeth and checking arch length as incisors erupt.","A holding appliance is considered after premature tooth loss, and no tooth has been lost early here.","Ectopic premolars and second molars get special attention later in the mixed dentition, not at its start."],
    cue: 'Early mixed dentition: palpate unerupted teeth and check arch length as incisors arrive.',
    refs: [
      'DEV-1',
@@ -1009,22 +999,12 @@ const items = [
      ]
    },
    stem: 'After recommending orthodontic assessment for possible palatal expansion, which counseling point is most accurate?',
-   choices: [
-     'Waiting until jaw growth finishes improves sutural widening',
-     'Widening during growth can ease crowding in narrow arches',
-     'Correcting a functional shift primarily serves to prevent TMD',
-     'Unilateral crossbite with shift confirms one-sided narrowing'
-   ],
-   answer: 1,
+   choices: ["Early correction may improve function and jaw symmetry","Early correction may lower his later risk of TMD","Waiting for growth to end may ease widening at the suture","The one-sided crossbite likely means one-sided narrowing"],
+   answer: 0,
    fixed: false,
-   ex: 'Palatal expansion separates the two halves of the palate along the midline suture as bone fills in, so it is ideally performed while growth continues and can help reduce crowding in an abnormally narrow maxilla. The unilateral crossbite with a functional shift is the classic trap, because it typically reflects bilateral constriction rather than a single-sided defect. Early correction may improve function and reduce mandibular asymmetry, but it should not be promised to prevent temporomandibular disorders.',
-   why: [
-     'Palatal expanders are ideally used while the child is still growing, when the midline suture separates readily.',
-     'Correct. Widening an abnormally narrow upper arch during growth separates the palatal halves and can reduce crowding.',
-     'Research does not support blaming malocclusion for TMDs, and early shift correction is not promised to prevent TMD.',
-     'A unilateral posterior crossbite with a compensatory midline slide usually masks bilateral maxillary constriction with a functional shift.'
-   ],
-   cue: 'Expand while growing; a shifting unilateral crossbite usually hides bilateral narrowing.',
+   ex: 'His midline shifts into a left crossbite on closing, which indicates a functional shift, and such a one-sided crossbite can hide narrowing on both sides. Early posterior correction may improve function and reduce mandibular asymmetry, and expansion suits a child who is still growing. The most tempting wrong answer offers protection from TMD, which should not be promised.',
+   why: ["Correct. With a functional shift, early posterior correction may improve function and reduce mandibular asymmetry.","Research does not support blaming malocclusion for TMD, so prevention of TMD should not be promised.","Expansion separates the palatal halves at the midline suture in a growing child, so waiting is no advantage.","A unilateral posterior crossbite with a midline shift can conceal narrowing on both sides."],
+   cue: 'Shifting crossbite: early correction for function and symmetry; promise nothing about TMD.',
    refs: [
      'OAP-4',
      'OSC-9',
@@ -1259,21 +1239,11 @@ const items = [
      ]
    },
    stem: 'Which recall management plan is most appropriate?',
-   choices: [
-     'Remove the maintainer permanently without planning replacement',
-     'Leave the appliance unchanged because the cement seal holds',
-     'Adjust or replace the appliance and keep following tooth 28',
-     'Recement the same appliance unchanged with fresh cement'
-   ],
+   choices: ["Remove it and follow tooth 28 without a maintainer","Recement the band and review the tissue in 3 months","Adjust or remake the appliance and keep following tooth 28","Reinforce hygiene around it and review at next recall"],
    answer: 2,
    fixed: false,
-   ex: 'Soft tissue impingement is a recognized complication of space maintainers, and continued growth or dentition changes can require adjusting or remaking an appliance even when its cement seal remains intact. Because tooth 28 has not yet erupted into its correct position, space maintenance should still continue until eruption finishes. Recementing the identical appliance is the main distractor, as fresh cement addresses leakage rather than altered fit.',
-   why: [
-     'Tooth 28 remains unerupted beneath bone, so space maintenance should continue until it erupts into proper position.',
-     'An intact band seal does not excuse soft tissue impingement, which requires corrective adjustment or replacement.',
-     'Correct. Growth changes warrant adjusting or replacing an impinging appliance while continuing to monitor tooth 28.',
-     'Fresh cement treats a failed band seal, whereas this band is secure and the wire fit is injuring mucosa.'
-   ],
+   ex: 'Soft tissue injury is a recognized complication of space maintainers, and growth can change the fit even when the cement seal is intact. The appliance should be adjusted or remade, with maintenance continued until tooth 28 reaches its correct position. Recementing is the most tempting wrong answer, but the seal has not failed.',
+   why: ["Tooth 28 is still unerupted beneath bone, so maintenance should continue until it reaches its correct position.","Recementing addresses a failed seal; this band is secure, and the problem is the wire pressing into tissue.","Correct. Growth and eruption can change the fit, so the appliance is adjusted or remade while tooth 28 is followed.","Hygiene helps with plaque but leaves the loop indenting the mucosa."],
    cue: 'Impinged tissue plus unerupted successor: adjust or replace, do not quit early.',
    refs: [
      'OSP-5',
@@ -1414,22 +1384,12 @@ const items = [
      ]
    },
    stem: 'Her parents ask if early treatment prevents jaw surgery. Which counseling statement is most accurate?',
-   choices: [
-     'Early care can lessen severity, though surgery may still be needed',
-     'Class III growth finishes early, halting future jaw change',
-     'Baseline tracings reliably predict who avoids jaw surgery',
-     'An incline plane corrects skeletal Class III without comprehensive care'
-   ],
+   choices: ["Surgery may still be needed, since growth is hard to forecast","Surgery will likely be needed, since early care rarely helps","Surgery is usually avoidable if her overjet turns positive now","Surgery risk can usually be read from her baseline tracing"],
    answer: 0,
    fixed: false,
-   ex: 'Bilateral distal upper molar cusps, negative overjet without a functional shift, and cephalometric mandibular prognathism with maxillary retrognathism confirm skeletal Class III. Interceptive care can reduce severity and might eliminate future orthognathic surgery, yet surgery cannot be ruled out because Class III jaw growth often lasts longer and behaves unpredictably. Relying on a baseline tracing is a tempting mistake because no reliable predictors of favorable growth response exist.',
-   why: [
-     'Correct. Interceptive care can minimize Class III malocclusion, but unpredictable ongoing growth prevents guaranteeing surgery avoidance.',
-     'Class III jaw growth often continues longer and follows a less predictable course, so early care does not end future skeletal change.',
-     'No reliable predictors of a favorable response to growth modification have been identified from baseline records.',
-     'Incline planes address simple dental anterior crossbites with Class I molars, whereas skeletal Class III warrants comprehensive care.'
-   ],
-   cue: 'Class III grows longer and unpredictably—early care helps, but never promises no surgery.',
+   ex: 'Her molar relationship, negative overjet without a shift and cephalogram point to a skeletal Class III pattern. In Class III, jaw growth can run on longer and is difficult to forecast, so care started now cannot guarantee that she will avoid surgery. The most tempting wrong answer treats early correction of the overjet as settling the outcome.',
+   why: ["Correct. Class III growth may run longer and is hard to predict, so early care cannot guarantee that surgery is avoided.","Unpredictable growth means surgery cannot be called likely either, and nothing here shows early care is futile.","Turning the overjet positive now does not settle the outcome, because Class III growth may continue for longer.","Class III growth is hard to predict, so a baseline tracing cannot reliably sort out who will need surgery."],
+   cue: 'Class III growth may run long and is hard to predict: never promise no surgery.',
    refs: [
      'FGR-8',
      'MAL-3',
@@ -1468,26 +1428,14 @@ const items = [
        'Exam and radiographs exclude dental cause'
      ]
    },
-   stem: 'Which pain-history domain remains unassessed before considering a temporomandibular disorder?',
-   choices: [
-     'Spread of pain beyond the cheek',
-     'Timing of typical painful episodes',
-     'Presence of headaches or back pain',
-     'Factors that aggravate or relieve pain'
-   ],
-   answer: 2,
+   stem: 'Which further question would best complete his pain history?',
+   choices: ["“Do you also get headaches or backaches?”","“Did braces ever make your jaw ache?”","“Does anyone in your family have aching jaws?”","“Which foods tend to set off your cheek ache?”"],
+   answer: 0,
    fixed: false,
-   ex: 'A pain history covers location, timing, modifying factors, spread, and other pain conditions before other causes are excluded and a TMD is diagnosed. This history already documents location, afternoon timing, lack of spread, and chewing triggers relieved by rest, leaving comorbid pain conditions unassessed. Spread of pain is the most tempting omission to pick if the note stating it stays localized is overlooked.',
-   why: [
-     'The history already states that the ache remains localized to the cheek without spreading.',
-     'The chief complaint already documents daily afternoon episodes lasting six weeks.',
-     'Correct. Screening for separate pain problems—headaches or back pain, for example—remains missing from the record.',
-     'The history already identifies tough foods as an aggravating factor and rest as relieving.'
-   ],
+   ex: 'A facial pain history covers site, timing, modifying factors, spread and any other pain conditions. His record already covers site, timing, triggers, relief and spread, so other pains are the gap. The most tempting wrong answer returns to foods, a point the record has already addressed.',
+   why: ["Correct. A facial pain history also asks about other pain conditions, which nothing in the record covers.","Braces are not a core pain-history item, and research does not support blaming them for TMD.","Family history is not among the core items: site, timing, what changes the pain, spread and other pain conditions.","The record already shows that tough foods worsen the ache, so this adds little to what changes it."],
    cue: 'Check all five pain-history items: site, time, triggers, spread, and other pains.',
-   refs: [
-     'OFP-7'
-   ],
+   refs: ["OFP-7","TMD-2"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -1505,36 +1453,13 @@ const items = [
    id: 'b-ortho-0161',
    lec: 'ortho',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 48 years old',
-     cc: '“My left side near the ear hurts and feels puffy.” (3 weeks)',
-     hx: [
-       'No recent dental procedures',
-       'Takes hydrochlorothiazide 25 mg daily',
-       'Mild discomfort when chewing'
-     ],
-     findings: [
-       'BP 130/80 mm Hg',
-       'Left preauricular skin shows swelling, warmth, and redness',
-       'No caries, periodontal abscess, or periapical radiolucency'
-     ]
-   },
+   pbox: {"patient":"Male, 48 years old","cc":"“My left side near the ear hurts and feels puffy.” (3 weeks)","hx":["No recent dental procedures","Takes hydrochlorothiazide 25 mg daily","Mild discomfort when chewing"],"findings":["BP 130/80 mm Hg; temperature 37.1 °C","Left preauricular skin shows swelling, warmth, and redness","No caries, periodontal abscess, or periapical radiolucency"]},
    stem: 'Which initial action is most appropriate?',
-   choices: [
-     'Prescribe a soft diet and gentle jaw exercises',
-     'Refer for medical evaluation of other pathology',
-     'Fabricate an occlusal splint for night wear',
-     'Reassure and monitor for spontaneous improvement'
-   ],
-   answer: 1,
+   choices: ["Refer him promptly for medical evaluation of the swelling","Prescribe antibiotics and recall him in two weeks","Begin soft diet, warm compresses and jaw exercises","Obtain TMJ imaging before deciding on any referral"],
+   answer: 0,
    fixed: false,
-   ex: 'Swelling, warmth, and redness are atypical for TMD and raise suspicion for another pathologic process rather than uncomplicated jaw discomfort. With persistent pain and no dental cause found, medical evaluation is warranted to investigate other conditions without assuming a specific diagnosis. Starting soft foods and gentle exercises is tempting because it is standard initial TMD care, yet it leaves non-TMD signs uninvestigated.',
-   why: [
-     'Soft food and gentle jaw exercises are initial measures for uncomplicated TMD after evaluation, not when atypical inflammatory signs appear.',
-     'Correct. Persistent facial pain without a dental cause alongside swelling, warmth, and redness warrants medical evaluation to investigate non-TMD pathology.',
-     'Splints have limited evidence even for TMD pain and fail to address atypical findings suspicious for other disease.',
-     'Waiting for spontaneous resolution applies to uncomplicated TMD rather than presentations showing swelling, warmth, and redness.'
-   ],
+   ex: 'Swelling, warmth and redness are atypical for TMD and raise suspicion of another process. With persistent pain and no dental cause, the dentist should refer him for medical evaluation without assuming a particular diagnosis. Soft food and jaw exercises are the most tempting wrong answer because they are usual first steps for uncomplicated TMD.',
+   why: ["Correct. Swelling, heat and redness are atypical for TMD, and persistent facial pain without a dental cause warrants medical evaluation.","No dental source or diagnosis is established, so antibiotics would treat an assumption while the cause goes unexamined.","These are initial measures for uncomplicated TMD after evaluation; swelling, heat and redness make this presentation atypical.","Imaging first assumes the joint is the source and delays medical assessment of signs that suggest other pathology."],
    cue: 'Swelling, warmth, or redness points outside typical TMD and calls for medical workup.',
    refs: [
      'OFP-3',
@@ -1556,45 +1481,7 @@ const items = [
    added: '2026-12-26',
    checked: null
  },
- {
-   id: 'b-ortho-0162',
-   lec: 'ortho',
-   type: 'mcq',
-   stem: 'In the Yi et al. cohort of untreated children, serial lateral cephalograms were superimposed on the maxilla itself rather than on the cranial base. Which finding describes the anterior maxillary dentoalveolar concavity under that alignment?',
-   choices: [
-     'Point A moved anteriorly and inferiorly reflecting maxillary displacement',
-     'Point A showed variable sagittal change without maxillary displacement',
-     'Point B moved anteriorly and inferiorly reflecting mandibular displacement',
-     'Point B showed variable sagittal change without mandibular displacement'
-   ],
-   answer: 1,
-   fixed: true,
-   ex: 'The anterior maxillary dentoalveolar concavity is point A. In the Yi et al. cohort, superimposing on the cranial base showed point A moving down and forward on average because that view includes both maxillary displacement and local remodeling. Holding the maxilla fixed removes maxillary displacement, leaving local sagittal movement that varied across subjects. Point A moving forward and down is the tempting trap because it confuses the cranial-base frame with the maxillary frame.',
-   why: [
-     'Downward and forward movement occurred relative to the cranial base, which includes maxillary displacement rather than isolating local change within the maxilla.',
-     'Correct. Point A lies on the anterior maxilla, and superimposing on the maxilla excludes maxillary displacement while revealing variable sagittal change in the Yi et al. cohort.',
-     'Point B lies on the mandible, and downward-forward movement reflecting displacement occurred under cranial-base alignment rather than maxillary alignment.',
-     'Variable sagittal change on a self-superimposed jaw applies to point B only when aligning on the mandible, not on the maxilla.'
-   ],
-   cue: 'Point A sits on the maxilla; aligning on the maxilla strips out displacement.',
-   refs: [
-     'FGR-4',
-     'FGR-5'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC34',
-   fk: 'FK1',
-   cog: 3,
-   diff: 3,
-   concept: 'growth-reference-frame',
-   sec: 'ortho-growth',
-   phase: 'dx',
-   added: '2026-12-26',
-   checked: null
- },
- {
+  {
    id: 'b-ortho-0163',
    lec: 'ortho',
    type: 'mcq',
@@ -1661,23 +1548,13 @@ const items = [
        'Both lower primary canines intact and nonmobile'
      ]
    },
-   stem: 'Which counseling statement accurately reflects longitudinal evidence for lower incisor crowding?',
-   choices: [
-     'It often lessens over time, though some cases increase',
-     'It steadily resolves over time without cases getting worse',
-     'Primary canine removal lengthens the arch while aligning incisors',
-     'It is uncommon during the early mixed dentition period'
-   ],
+   stem: 'His mother asks what to expect from the crowding. Which counseling statement matches longitudinal observations?',
+   choices: ["It often lessens with time, though in some children it increases","It often holds steady with time, though in some children it eases","It often worsens with time, though in some children it holds steady","It often clears fully as the jaws grow, though in some it remains"],
    answer: 0,
    fixed: false,
-   ex: 'Lower incisor crowding is common during the early mixed dentition. Longitudinal observations found that crowding tended to ease over time, although several children experienced greater crowding instead, so an individual outcome cannot be guaranteed. Believing that removing primary canines lengthens the arch is tempting because incisors may align better afterward, yet that alignment comes at the expense of arch length.',
-   why: [
-     'Correct. Longitudinal findings show mandibular incisor crowding frequently decreased over time, while some patients developed increased crowding.',
-     'This overstates the trend by ignoring longitudinal observations in which crowding worsened in some patients.',
-     'Removing mandibular primary canines may let incisors straighten, but it results in a loss of arch length rather than a gain.',
-     'Incisor crowding occurs frequently in the early mixed dentition rather than being rare.'
-   ],
-   cue: 'Early lower crowding is common, often eases, can worsen, and canine removal shortens arch length.',
+   ex: 'Incisor crowding is common in the early mixed dentition. Longitudinal observations found that lower incisor crowding often eased but sometimes increased, so no outcome can be promised for one child. The most tempting wrong answer expects it to clear fully with growth, which overstates how far it eases.',
+   why: ["Correct. Longitudinal observations found that lower incisor crowding often eased but sometimes increased.","Easing was the frequent course in those observations, not an occasional exception to a steady state.","This overstates worsening: crowding often eased and only sometimes increased.","The observations do not show full clearing as the usual course, and some cases increased."],
+   cue: 'Early lower crowding often eases but can increase, so promise neither.',
    refs: [
      'DEV-5',
      'DEV-6'
@@ -1699,35 +1576,13 @@ const items = [
    id: 'b-ortho-0165',
    lec: 'ortho',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 7 years old',
-     cc: '“Her front gap stayed after she quit her thumb.” (6 months)',
-     hx: [
-       'Stopped nighttime thumb sucking 6 months ago',
-       'No trauma; uses fluoride toothpaste'
-     ],
-     findings: [
-       'Anterior open bite and posterior crossbite',
-       'No midline shift on closure',
-       'Normal resting tongue posture with brief swallowing contact'
-     ]
-   },
+   pbox: {"patient":"Female, 7 years old","cc":"“Her front teeth don't meet when she bites.” (parent, 6 months)","hx":["Nightly thumb sucking since infancy; stopped 6 months ago","No trauma; uses fluoride toothpaste"],"findings":["Anterior open bite and posterior crossbite","No midline shift on closure","Normal resting tongue posture with brief swallowing contact"]},
    stem: 'Which statement best explains these findings?',
-   choices: [
-     'Posterior crossbite has no association with sucking habits',
-     'Brief heavy swallowing pressure outweighed the resting posture',
-     'Persistent changes prove the sucking habit still continues',
-     'Bite changes linked to sucking can persist after stopping'
-   ],
-   answer: 3,
+   choices: ["The past habit can still explain both the open bite and crossbite","The past habit can explain the open bite but not the crossbite","Tongue contact on swallowing better explains both findings","The habit stopped too long ago to explain either finding"],
+   answer: 0,
    fixed: false,
-   ex: 'Prolonged thumb or pacifier sucking is associated with both anterior open bite and posterior crossbite, and those changes have been reported to persist after the habit stops. Normal resting tongue posture limits the duration of tongue force, so brief contact during swallowing is not clinically significant for tooth position. Assuming persistent bite changes prove ongoing thumb sucking is tempting, yet lasting occlusal changes occur even after cessation.',
-   why: [
-     'Long-term digit or pacifier sucking is associated with posterior crossbite as well as anterior open bite.',
-     'Force duration outweighs magnitude for tooth position, and brief swallow contact lacks clinical significance when resting tongue posture is normal.',
-     'Because habit-linked occlusal changes can remain after cessation, a persistent open bite or crossbite does not prove the habit continues.',
-     'Correct. Both anterior open bite and posterior crossbite are linked to prolonged sucking, and such changes can persist beyond cessation.'
-   ],
+   ex: 'Prolonged thumb sucking is linked to both anterior open bite and posterior crossbite, and these changes have been reported to persist after the habit stops. Brief tongue contact during swallowing matters less than sustained resting pressure, and her resting posture is normal. The most tempting wrong answer credits the habit with the open bite but not the crossbite.',
+   why: ["Correct. Prolonged sucking is linked to both anterior open bite and posterior crossbite, and such changes can persist after stopping.","Prolonged sucking is linked to posterior crossbite as well as to anterior open bite.","Brief contact during swallowing has less influence than sustained resting pressure, and her resting tongue posture is normal.","Persistence after the habit stops has been reported, so stopping does not rule it out."],
    cue: 'Open bite and posterior crossbite can outlast the habit; duration beats brief force.',
    refs: [
      'DEV-7',
@@ -1803,21 +1658,11 @@ const items = [
      ]
    },
    stem: 'How should the dentist apply the American Association of Orthodontists (AAO) age-seven guidance?',
-   choices: [
-     'Wait until age seven before referring the child',
-     'Delay evaluation until all permanent teeth erupt',
-     'Manage or refer now rather than waiting',
-     'Wait to begin active braces at age seven'
-   ],
-   answer: 2,
+   choices: ["Delay his referral until he has turned seven","Manage or refer him now for the shift in his bite","Start widening the right side of his upper arch","Reassure, since primary-tooth shifts tend to self-correct"],
+   answer: 1,
    fixed: false,
-   ex: 'The AAO recommends a first orthodontic evaluation by age seven as a screening target, not a minimum age or a deadline to start braces. A compensatory midline shift into posterior crossbite indicates a functional shift, which the AAPD favors correcting promptly to improve function and reduce mandibular asymmetry. Waiting until age seven before referring is the most tempting error because it treats a screening ceiling as a mandatory waiting period.',
-   why: [
-     'The AAO target means by age seven, never that clinicians must wait until age seven when an abnormality is present.',
-     'Waiting for full permanent eruption delays correction of a functional shift and misses the AAO screening target.',
-     'Correct. Dentists should manage or refer abnormalities according to complexity and scope, and AAPD favors early correction of functional shifts.',
-     'The AAO visit by age seven is an assessment rather than a required start date for active braces.'
-   ],
+   ex: 'The AAO\'s visit by age seven is a screening target, not a minimum age or a treatment deadline. His midline shift into a right crossbite indicates a functional shift, which the AAPD favors correcting promptly, so the dentist should manage or refer him now. The most tempting wrong answer reads the target as a reason to wait.',
+   why: ["By age seven is a screening target, not a minimum age; a problem present now need not wait for a birthday.","Correct. Abnormalities are managed or referred by complexity and scope, and AAPD supports correcting a functional shift without delay.","A one-sided crossbite can conceal involvement of both sides, so treating the right side alone is premature.","AAPD guidance supports correcting a functional shift early rather than waiting for it to resolve."],
    cue: 'AAO says by seven, not wait until seven; functional shifts call for prompt attention.',
    refs: [
      'OSC-1',
@@ -1907,23 +1752,13 @@ const items = [
        'Panoramic radiograph shows tooth 11 angled mesially and overlapping the root of tooth 10'
      ]
    },
-   stem: 'Which conclusion is best supported by these clinical and panoramic findings?',
-   choices: [
-     'Root resorption of tooth 10 is already confirmed',
-     'Tooth 11 is following a normal eruption pathway',
-     'Possible canine impaction warrants investigation',
-     'Root damage to tooth 10 is reliably ruled out'
-   ],
-   answer: 2,
+   stem: 'What is the most appropriate next step for tooth 11?',
+   choices: ["Obtain further imaging to localize tooth 11","Expose tooth 11 surgically and begin traction","Repeat the panoramic radiograph in one year","Start treatment for root resorption on tooth 10"],
+   answer: 0,
    fixed: false,
-   ex: 'Asymmetric canine eruption, a nonpalpable canine bulge in late mixed dentition, abnormal angulation, and panoramic overlap of the lateral incisor root all point toward possible impaction of tooth 11 and warrant investigation. Panoramic overlap alone cannot prove whether root damage has occurred, making confirmed root resorption the most tempting overstatement. Neither can this view rule out root injury or reassure that tooth 11 is erupting normally.',
-   why: [
-     'Panoramic overlap of tooth 10 raises concern for possible impaction, but overlap alone does not confirm root resorption or damage.',
-     'Asymmetric eruption, missing canine bulge, abnormal inclination, and lateral root overlap contradict a typical eruption path.',
-     'Correct. These clinical and panoramic signs justify investigating possible impaction of tooth 11 while recognizing developmental stage and panoramic limits.',
-     'Because panoramic overlap cannot determine root status definitively, it cannot exclude damage to tooth 10 either.'
-   ],
-   cue: 'Missing bulge plus pano overlap means suspect impaction, never proven root damage.',
+   ex: 'A nonpalpable canine bulge in late mixed dentition, asymmetric eruption, mesial angulation and overlap of the lateral root all point to possible impaction of tooth 11, which should be investigated now. Panoramic overlap alone does not prove damage to tooth 10. The most tempting wrong answer repeats the panoramic radiograph in a year, which only delays that assessment.',
+   why: ["Correct. A missing bulge, asymmetric eruption, mesial angulation and overlap of the lateral root call for investigating possible impaction now.","Impaction has not been established or localized, so surgery and traction are premature.","Waiting a year delays the assessment although several warning signs are already present.","Overlap on a panoramic image does not prove root damage, so resorption cannot be treated as present."],
+   cue: 'Missing bulge plus pano overlap: investigate; overlap alone does not prove root damage.',
    refs: [
      'OSC-8'
    ],
@@ -1944,22 +1779,12 @@ const items = [
    id: 'b-ortho-0170',
    lec: 'ortho',
    type: 'mcq',
-   stem: 'During a case discussion of fixed braces, a colleague sees direct lamina dura removal at a perfused, compressed periodontal ligament site and concludes that clinical forces produce purely frontal resorption. Which evaluation of that conclusion is most accurate?',
-   choices: [
-     'Accurate, because frontal resorption recruits osteoclasts rapidly from adjacent marrow',
-     'Inaccurate, because focal vessel occlusion leads to combined resorption routes',
-     'Accurate, because light loading prevents local vascular occlusion in practice',
-     'Inaccurate, because direct socket-wall removal occurs after vascular occlusion'
-   ],
+   stem: 'During a case discussion of fixed braces, a colleague sees direct lamina dura removal at a compressed periodontal ligament site and concludes that clinical forces produce purely frontal resorption. Which evaluation of that conclusion is most accurate?',
+   choices: ["Accurate, because frontal resorption recruits osteoclasts rapidly from adjacent marrow","Inaccurate, because focal vessel occlusion still adds undermining resorption","Accurate, because light loading prevents local vascular occlusion in practice","Inaccurate, because compressed sites resorb mainly by undermining from the start"],
    answer: 1,
    fixed: false,
-   ex: 'Direct socket-wall resorption occurs where reduced perfusion persists, but clinically applied orthodontic loading rarely avoids vessel occlusion completely. Areas of local vascular interruption still undergo hyalinization and delayed marrow-side undermining resorption, so tooth movement combines both mechanisms. The most tempting wrong option claims light loading prevents occlusion in practice, overlooking that focal compression still interrupts flow somewhere along the socket.',
-   why: [
-     'Rapid frontal resorption relies on osteoclasts recruited locally or via blood flow, whereas adjacent marrow supplies delayed undermining resorption.',
-     'Correct. Clinical tooth movement almost never avoids vessel occlusion entirely, so frontal and undermining resorption typically occur together.',
-     'Lighter loading permits continued perfusion in many zones, yet focal vascular occlusion and some hyalinization still arise clinically.',
-     'Socket-wall frontal resorption occurs while circulation continues; vascular occlusion causes cell death and delays removal from the marrow side.'
-   ],
+   ex: 'Direct socket-wall removal shows that frontal resorption is happening at that site, but it says nothing about the rest of the ligament. Where vessels are occluded, hyalinization follows and marrow-derived osteoclasts arrive after a delay to undermine the bone, and clinical movement commonly involves both routes. The most tempting wrong answer claims light loading prevents any such occlusion.',
+   why: ["Frontal resorption draws on osteoclasts recruited locally or through the circulation; marrow-side recruitment belongs to delayed undermining.","Correct. Clinical movement commonly involves both routes, since areas of occluded vessels undergo hyalinization and undermining resorption.","Lighter loading keeps more of the ligament perfused, but clinical movement still commonly involves undermining resorption too.","Undermining resorption follows vessel occlusion after a delay; where perfusion continues, removal occurs at the socket surface."],
    cue: 'Real braces mix both routes because focal vessel cutoff is hard to avoid.',
    refs: [
      'OTM-5',
@@ -2036,21 +1861,11 @@ const items = [
    type: 'mcq',
    fmt: 'except',
    stem: 'Each of the following statements reflects accurate patient counseling for active fixed orthodontic care and post-treatment retention EXCEPT one. Which is the EXCEPTION?',
-   choices: [
-     'A retainer resists drift toward original tooth positions after debonding',
-     'Daily interdental cleaning under fixed brackets helps limit tooth decay',
-     'A single uniform retainer duration applies across completed cases',
-     'Poorly controlled inflammation during movement can contribute to root resorption'
-   ],
+   choices: ["A retainer helps resist drift toward the old tooth positions","Daily cleaning between teeth under braces helps limit decay","Retainer wear can usually stop after a few months of alignment","Root resorption is a possible complication of tooth movement"],
    answer: 2,
    fixed: false,
-   ex: 'No universal retainer timeline applies to every orthodontic patient; the orthodontist provides individualized wear instructions to help resist relapse. Daily interdental cleaning under brackets with fluoride toothpaste helps limit decay, and poorly regulated inflammation during active movement can contribute to root resorption. Choosing root resorption wrongly treats a known complication of active movement as inaccurate counseling.',
-   why: [
-     'After braces are removed, a retainer helps stop aligned teeth from drifting back toward their starting positions.',
-     'Cleaning between teeth and beneath braces daily, alongside fluoride toothpaste and reduced sugars, lowers decay risk.',
-     "Correct. There is no universal retention schedule; patients must follow their orthodontist's specific duration instructions.",
-     'Dysregulated inflammation during active orthodontic movement can cause tissue damage, including root resorption.'
-   ],
+   ex: 'A retainer resists relapse after active treatment, and how long to wear it follows the orthodontist\'s instructions rather than a universal schedule, so saying it can usually stop after a few months is wrong. Daily cleaning helps limit decay, and root resorption is a possible complication of tooth movement. The root resorption statement is the most tempting wrong pick because it sounds alarming, yet it is accurate.',
+   why: ["Accurate: after active treatment a retainer resists relapse toward the earlier positions.","Accurate: daily interdental cleaning with fluoride toothpaste, plus limiting sugars, lowers decay risk.","Correct. This is not accurate: there is no universal schedule, and wear follows the orthodontist's instructions.","Accurate: roots can be resorbed during tooth movement, and poorly regulated inflammation can contribute."],
    cue: 'Clean under wires, watch inflammation, and follow individualized retainer orders.',
    refs: [
      'OAP-2',
@@ -2178,20 +1993,8 @@ const items = [
    id: 'b-ortho-0175',
    lec: 'ortho',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 36 years old',
-     cc: '"My right jaw stopped clicking, and now I cannot open wide." (3 weeks)',
-     hx: [
-       'Prior right opening click',
-       'Takes levothyroxine daily',
-       'No recent facial trauma'
-     ],
-     findings: [
-       'Restricted jaw opening with intermittent closed locking',
-       'Open- and closed-mouth MRI ordered to assess disc'
-     ]
-   },
-   stem: 'Which right-side MRI finding best aligns with the disappeared click and new closed locking?',
+   pbox: {"patient":"Female, 36 years old","cc":"\"My right jaw stopped clicking, and now I cannot open wide.\" (3 weeks)","hx":["Prior right opening click","Takes levothyroxine daily","No recent facial trauma"],"findings":["Opening limited to 30 mm, persistently since the click stopped","Open- and closed-mouth MRI ordered to assess disc"]},
+   stem: 'Which right-side MRI finding best fits the lost click and persistent limited opening?',
    choices: [
      'Disc displaced anteriorly in both closed and open views',
      'Disc displaced anteriorly closed, returning between eminence and condyle',
@@ -2200,7 +2003,7 @@ const items = [
    ],
    answer: 0,
    fixed: false,
-   ex: 'Although most cases of disc displacement with reduction remain stable and noise alone cannot stage a joint, loss of clicking combined with closed locking and restricted opening points to non-reducing displacement. Open- and closed-mouth MRI evaluates disc position directly and would show the disc remaining anterior on opening. Choosing recapture describes reducing displacement, which typically maintains range of motion.',
+   ex: 'Loss of a previous click together with a persistent limit on opening points to displacement without reduction, in which the disc stays anterior even when the mouth opens. Open- and closed-mouth MRI shows disc position directly. Recapture is the most tempting wrong answer, but it describes reducing displacement, which produces clicks without restricting range of motion.',
    why: [
      'Correct. An anteriorly displaced disc that fails to recapture on opening corresponds to non-reducing displacement with lost clicking and locking.',
      'Recapture between the eminence and condyle characterizes reducing displacement, which produces clicks without restricting opening.',
@@ -2245,29 +2048,14 @@ const items = [
        'No bite change or crepitation'
      ]
    },
-   stem: 'Which counseling statement best reflects AAPD guidance and current evidence?',
-   choices: [
-     'Malocclusion caused the click; use braces to eliminate it',
-     'Occlusal adjustment prevents this click from becoming painful',
-     'Research does not blame malocclusion; observe without treatment',
-     'A permanent bite-changing splint will silence the joint'
-   ],
-   answer: 2,
+   stem: 'Which counseling statement best reflects current evidence?',
+   choices: ["Her bite is not a proven cause, and observation is enough","Her bite is not a proven cause, but a soft splint is advised","Her bite is a likely cause, but observation is enough for now","Her bite is a likely cause, and jaw therapy should remove it"],
+   answer: 0,
    fixed: false,
-   ex: 'An isolated, painless joint click with full function needs no treatment, and research does not support blaming malocclusion or braces for TMD. Under AAPD guidance, irreversible measures such as occlusal adjustment or orthodontics should be avoided for pediatric TMD complaints. Recommending occlusal adjustment is tempting to prevent future pain, yet conservative observation avoids unproven permanent bite changes.',
-   why: [
-     'Research does not support malocclusion as the cause, and AAPD advises against orthodontics to treat pediatric TMD signs.',
-     'Occlusal adjustment is an irreversible therapy with limited effectiveness and is not indicated for an isolated painless click.',
-     'Correct. Current evidence does not blame a bad bite, and a stable painless click requires no treatment.',
-     'Guidelines advise avoiding appliances designed to permanently alter the bite, especially when no disorder requires therapy.'
-   ],
+   ex: 'An isolated, stable, painless click with full function needs no treatment, and current research gives no reason to blame her bite or braces for TMD. Pain, stiffness, locking or reduced motion would be reasons to reassess. The most tempting wrong answer adds a soft splint as a precaution, which treats a joint that shows no disorder.',
+   why: ["Correct. Research does not support blaming malocclusion, and an isolated painless click with full motion needs no treatment.","A splint is not needed for an isolated painless click, and splints have limited evidence even for TMD pain.","Observing is reasonable, but research does not support blaming her bite.","Research does not support blaming her bite, and a stable painless click needs no therapy."],
    cue: 'Painless click needs observation, not blame on the bite or irreversible fixes.',
-   refs: [
-     'TMD-1',
-     'TMD-2',
-     'TMD-11',
-     'TMD-14'
-   ],
+   refs: ["TMD-1","TMD-2","TMD-13"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -2300,21 +2088,11 @@ const items = [
      ]
    },
    stem: 'Under AAPD guidance, which statement about TMJ imaging for her presentation is NOT accurate?',
-   choices: [
-     'Joint imaging is recommended because crepitation and joint pain are present',
-     'A normal panoramic radiograph rules out degenerative changes in the condyle',
-     'Cone-beam CT exposes her to more radiation than panoramic radiography',
-     'Open- and closed-mouth MRI views evaluate disc position and contour'
-   ],
+   choices: ["Joint imaging is recommended because crepitation and joint pain are present","A panoramic radiograph is usually enough to detect early condylar change","Cone-beam CT exposes her to more radiation than panoramic radiography","Open- and closed-mouth MRI views evaluate disc position and contour"],
    answer: 1,
    fixed: false,
-   ex: 'AAPD recommends TMJ imaging when pain localizes to the joint or crepitation is detected clinically. Panoramic radiography shows only gross hard-tissue changes and lacks sensitivity to rule out degenerative disease or show soft tissues. Cone-beam CT detects bony abnormalities at higher radiation than panoramic imaging, making it a true comparison rather than the inaccurate statement.',
-   why: [
-     'Clinical crepitation and pain appearing to originate from the TMJ both meet AAPD indications for joint imaging.',
-     'Correct. Panoramic imaging detects only gross osseous defects and cannot exclude degenerative TMJ changes or image soft tissues.',
-     'Cone-beam CT detects subtle bony defects with high sensitivity while exposing the patient to more radiation than panoramic imaging.',
-     'MRI protocols including both open and closed mouth views visualize soft tissues, specifically disc contour and position.'
-   ],
+   ex: 'AAPD recommends TMJ imaging when a joint source of pain is likely or crepitation is present. A panoramic radiograph shows gross bony change but cannot exclude degeneration or show soft tissues, so it is not enough to detect early condylar change. The cone-beam statement is a true comparison, so it is not the exception.',
+   why: ["Accurate: clinical crepitation and a likely joint source of pain are both AAPD indications for imaging.","Correct. This is not accurate: panoramic imaging shows only gross bony change and cannot exclude degeneration.","Accurate: cone-beam CT picks up bony defects well but gives a higher radiation dose than panoramic radiography.","Accurate: MRI taken with the mouth open and closed shows where the disc sits and its shape."],
    cue: 'Panoramic views show big bone defects but cannot clear the joint.',
    refs: [
      'TMD-3',
@@ -2352,22 +2130,12 @@ const items = [
        'Prior panoramic radiograph unremarkable'
      ]
    },
-   stem: 'Which recommendation best aligns with AAPD guidance for monitoring his TMJs?',
-   choices: [
-     'Do not rely on absent pain; consider contrast-enhanced MRI',
-     'Defer further TMJ imaging until pain or locking first develops',
-     'Order cone-beam CT alone to assess active joint inflammation',
-     'Accept the clear panoramic radiograph as excluding condylar degeneration'
-   ],
+   stem: 'Which reply to the parent\'s question best reflects AAPD guidance?',
+   choices: ["“Yes: damage can be silent, and contrast MRI can reveal it.”","“Yes: damage can be silent, and a panoramic radiograph can rule it out.”","“Not yet: joint damage hurts early, so imaging can await pain.”","“Not yet: full, painless opening shows the joints are spared.”"],
    answer: 0,
    fixed: false,
-   ex: 'In juvenile idiopathic arthritis, the majority of affected children show TMJ degeneration regardless of pain, so symptom-free function does not reassure against involvement. Although AAPD sets no universal screening interval, it identifies contrast-enhanced MRI as the reference study for active inflammation and hard-tissue degeneration. Ordering cone-beam CT is tempting for bony detail, yet it cannot identify active inflammation.',
-   why: [
-     'Correct. Silent degeneration occurs frequently in juvenile idiopathic arthritis, and contrast-enhanced MRI is the AAPD reference study for active inflammation.',
-     'Waiting for pain or locking misses silent TMJ involvement, which occurs in most children with juvenile idiopathic arthritis.',
-     'Cone-beam CT shows bony abnormalities at higher radiation than panoramic radiography, not active joint inflammation.',
-     'Panoramic views reveal only gross bony changes and cannot rule out early degenerative TMJ disease or soft-tissue inflammation.'
-   ],
+   ex: 'Juvenile idiopathic arthritis can damage the TMJs without causing pain, so a comfortable, full opening is not reassurance. For AAPD, MRI with contrast is the reference study for TMJ involvement, including active inflammation. The most tempting wrong answer relies on a panoramic radiograph, which cannot exclude degeneration.',
+   why: ["Correct. In juvenile idiopathic arthritis joint degeneration can occur without pain, and contrast-enhanced MRI is the reference study.","The first part is true, but panoramic imaging shows only gross bony change and cannot exclude degeneration.","Degeneration can occur without pain in juvenile idiopathic arthritis, so waiting for symptoms can miss it.","A full, painless opening does not exclude involvement, because joint damage in this condition can be silent."],
    cue: 'In JIA, quiet joints can still be inflamed; contrast MRI shows activity.',
    refs: [
      'TMD-3',
@@ -2406,22 +2174,12 @@ const items = [
        'No dental cause found'
      ]
    },
-   stem: 'Which interpretation best guides evaluation of these findings?',
-   choices: [
-     'Palpation tenderness alone establishes myalgia under adult DC/TMD',
-     'Absence of a clear trigger excludes trigeminal neuralgia',
-     'Unilateral shock-like attacks confirm a trigeminal neuralgia diagnosis',
-     'Sensory loss is atypical for TMD; investigate further'
-   ],
+   stem: 'Which interpretation of these findings is most accurate?',
+   choices: ["The temporalis tenderness is enough to diagnose myalgia","The absent trigger points away from trigeminal neuralgia","The brief shocks are enough to diagnose trigeminal neuralgia","The chin sensory loss points toward another underlying pathology"],
    answer: 3,
    fixed: false,
-   ex: 'A sensory deficit is atypical for TMD and raises suspicion for other pathology requiring further medical evaluation, particularly with frequent facial pain after dental causes are excluded. The unfamiliar temporalis ache unchanged by chewing fails adult DC/TMD pain criteria. Claiming no trigger rules out trigeminal neuralgia fails because attacks can occur without any obvious trigger.',
-   why: [
-     "Adult DC/TMD myalgia requires pain altered by jaw activity plus reproduction of the patient's familiar pain complaint, not an unfamiliar ache.",
-     'While touch, chewing, toothbrushing, or wind can trigger trigeminal neuralgia, some attacks happen without any identifiable trigger.',
-     'Unilateral brief shocks place trigeminal neuralgia on the differential, but typical attack pattern alone cannot prove the diagnosis.',
-     'Correct. Reduced sensation is not a typical TMD feature and warrants investigating other underlying pathology alongside frequent facial pain.'
-   ],
+   ex: 'Reduced light-touch sensation is a sensory deficit that raises suspicion of other pathology and, with frequent facial pain and no dental cause, warrants medical evaluation. The temporalis ache does not meet adult DC/TMD criteria, and a missing trigger does not exclude neuralgia. The most tempting wrong answer stops at the shock-like pattern.',
+   why: ["The ache is unfamiliar and unchanged by chewing, so it does not meet adult DC/TMD pain criteria.","Some trigeminal neuralgia attacks have no obvious trigger.","Brief one-sided shocks make neuralgia worth considering, but the pattern does not settle it, especially with sensory loss.","Correct. A sensory deficit raises suspicion of other pathology, so it needs investigation along with the frequent facial pain."],
    cue: 'Sensory loss flags non-TMD pathology; no trigger never rules out neuralgia.',
    refs: [
      'OFP-3',

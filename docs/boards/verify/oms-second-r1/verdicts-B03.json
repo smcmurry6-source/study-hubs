@@ -1,0 +1,79 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "C is the only urgent, out-of-office option, so it stands out once any red flag is noticed.", "suggestion": "Optionally make one distractor urgent but insufficient, such as 'Start oral antibiotics and recheck in 24 hours'."},
+      {"check": "style", "severity": "low", "detail": "The memory cue 'send to the hospital door' is awkward.", "suggestion": "'...raised floor of mouth: hospital now.'"}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "style", "severity": "medium", "detail": "The item is trivia about one subgroup analysis in a named meta-analysis. The tooth 7 vignette plays no part, and nothing a dentist would decide is tested.", "suggestion": "Ask a clinical point from the same facts, for example 'Which statement about ridge preservation at tooth 7 is accurate?' keyed to 'It limits but does not prevent ridge loss'."},
+      {"check": "giveaway", "severity": "medium", "detail": "The stem asks for a 'dimension', so C (density) and B (palatal cortex thickness) are barely candidates. This leaves width versus height, and D is the longest and most specific option.", "suggestion": "Use four parallel, plausible options."},
+      {"check": "current", "severity": "low", "detail": "Without context, students may conclude that flap elevation is recommended for ridge preservation. It is an across-study subgroup association with tradeoffs for keratinized tissue.", "suggestion": "Say so in the explanation."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The stem asks for a diagnostic step, but A (blow firmly) and C (wait 2 weeks) are not diagnostic steps and B is plainly unsafe. With an 'inconclusive' panoramic radiograph in the box, D can be chosen without content knowledge.", "suggestion": "Use competing imaging choices, such as 'Repeat the panoramic radiograph', 'Obtain a periapical radiograph only' and 'Obtain a maxillary occlusal radiograph'."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "key", "severity": "high", "detail": "Standard exam teaching is never to use an adjacent tooth that will stay as an elevator fulcrum. The item teaches that doing so with light force is the answer. Its only source is a one-author technical note saying 'generally discouraged', and the premise that it 'cannot be avoided' is artificial, because a general dentist can raise a flap, remove bone or make a purchase point. That better choice is not offered.", "suggestion": "Ask for the next step when the root has no bony dorsal contact, keyed to 'Raise a flap and remove bone to create a purchase point', with 'Use tooth 29 as the fulcrum' as a distractor."},
+      {"check": "giveaway", "severity": "medium", "detail": "D is the only gentle option; B ('firm'), C ('heavy rapid') and A are plainly harmful.", "suggestion": "Use plausible surgical alternatives as options."},
+      {"check": "style", "severity": "low", "detail": "'Dorsal contact point' is one author's terminology that students are unlikely to know.", "suggestion": "Use 'fulcrum'."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The stem says the pus is 'away from the oral vestibule', which removes D outright. 'Lateral cortex' removes A and B, and 'buccinator' cues 'buccal'.", "suggestion": "Describe only the anatomy: 'pus from a mandibular first molar perforates the buccal cortex inferior to the buccinator attachment'."},
+      {"check": "ambiguity", "severity": "medium", "detail": "'Past the attachment of the buccinator' gives no direction.", "suggestion": "Say 'inferior to the buccinator attachment'."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {"check": "rationale", "severity": "low", "detail": "Three widely divergent roots are a common reason to plan surgical sectioning. The item frames simple forceps extraction without saying so.", "suggestion": "Add a sentence to the explanation on when to section instead."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "D is the only neurotmesis option and the stem states continuity, so it is eliminated at once. Some texts also map Sunderland III to IV differently onto Seddon's classes.", "suggestion": "Optionally list grades only, without the Seddon labels, and ask for the grade."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {"check": "style", "severity": "medium", "detail": "'Under Khandelwal 2017' asks students to answer by a named review they cannot be expected to know. This is not exam style, and the answer (close a 6 mm communication promptly) does not depend on it.", "suggestion": "Delete the phrase: 'How should this opening be managed?' Keep the author in the explanation."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "The box says augmentation is planned and the stem asks how excised bone can 'support the planned care'. B, C and D are implausible (cancer testing, reimplanting against fracture, storing it for other people), so A needs no content knowledge.", "suggestion": "Rewrite to test a real decision, such as the lingual flap design for these tori (crestal incision, no vertical releases, which the cited PPS-2 supports)."}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "The box states the error ('Vertical cut crossed osteotomy window') and rules out the other options ('Gentle closure', '4 mm bites', no paresthesia). The stem asks for a 'flap-design' error, although C and D are suturing errors. B can be picked by reading alone.", "suggestion": "Describe the incision position through a radiograph or operative note without naming the overlap, drop the ruling-out findings, and use four flap-design errors as options."},
+      {"check": "rationale", "severity": "medium", "detail": "The why line for D treats 4 mm bites as proof that sutures were properly spaced. Bite size (distance from the wound edge) is not the spacing between sutures, and the cited quote is about bite size.", "suggestion": "Replace D or correct the why line."}
+    ]
+  }
+]

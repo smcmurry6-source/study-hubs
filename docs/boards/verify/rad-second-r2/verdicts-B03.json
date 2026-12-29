@@ -1,0 +1,152 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A, B and C are radiographic features of a single mass, while D is plainly an odontoma, so the item is easy for difficulty 2.",
+        "suggestion": "Acceptable, or retag as difficulty 1."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Two options begin 'Obtain CBCT', and the distractor reasons use stronger claims ('confirms', 'has been shown') than keyed B ('can guide').",
+        "suggestion": "Give one non-CBCT distractor a measured reason."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'The AAOMS review' does not say which document is meant.",
+        "suggestion": "Write 'AAOMS white paper on third molar data'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "The box rules out dentigerous cyst (all teeth erupted) and radicular cyst (normal cold responses), leaving only ameloblastoma to compete.",
+        "suggestion": "Consider odontogenic keratocyst in place of dentigerous cyst."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Keyed B is the only horizontal error; A, C and D are all vertical. The stem also dismisses the vertical ones ('even coverage', 'expected height'), so B can be picked as the odd one out.",
+        "suggestion": "Add a second horizontal option, e.g. replace A with 'Receptor placed too far distally', and another with 'Beam centered too far anteriorly'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The box states that tooth 17 and the canal are fully traceable, so level 3 and difficulty 3 overrate the item.",
+        "suggestion": "Retag as difficulty 2."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Which step is most appropriate?' does not say imaging step, although he has pain and a swollen operculum.",
+        "suggestion": "Ask 'Which imaging step...'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "D ('keep the adult exposure time' for a child) is wrong on common sense, and A is its direct mirror image, so the item can be answered without any radiology knowledge.",
+        "suggestion": "Use a less obvious exception, e.g. 'Take the same preset series at every recall, since the field is smaller', and drop the adult-versus-child wording."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only option with no problem and no planned surgery, so it is easy to spot as the exception.",
+        "suggestion": "Acceptable."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "'Historical 2012' implies the guidance was replaced but names no successor.",
+        "suggestion": "Drop 'historical', or name the current statement if there is one."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'(2 years)' after a routine checkup complaint is meaningless, and 'low-caries-prevalence community' reads as a planted cue.",
+        "suggestion": "Drop the duration and describe the history naturally, e.g. low caries risk."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'No furcation surgery currently planned' plus the only conditional option (A) makes the key easy to find.",
+        "suggestion": "Make one distractor conditional too."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Interdental attachment levels recorded' gives no values, and naming the '2025 periodontal imaging review' in the stem adds nothing a student can know.",
+        "suggestion": "Give the values or drop the line; ask under ALARA and ADA advice."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem depends on 'this panoramic radiograph', but the batch carries no image, filename or description, so the key could not be checked and the item is unanswerable if the figure is not attached.",
+        "suggestion": "Confirm that the RXI-5 figure is attached, shows a symmetric exaggerated V-shaped curve, and has alt text that does not give away the chin position."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue 'Follow the curve to its lowest point at the incisors' teaches no correction.",
+        "suggestion": "Write 'Deep V or exaggerated smile: chin too low, raise it; flat or frown: chin too high'."
+      }
+    ]
+  }
+]

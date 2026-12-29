@@ -1,0 +1,127 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "All three distractors eliminate themselves: A and B would lower blood glucose (the opposite of the finding), and C is directly contradicted by the box's 'increased insulin secretion'. D is reachable by reading alone.",
+        "suggestion": "Give data instead of the conclusion (e.g. high fasting glucose with high C-peptide) and use distractors that are all consistent with high glucose at first glance, e.g. autoimmune beta-cell loss, insulin receptor/post-receptor resistance in muscle and liver, excess glucagon from alpha cells, reduced renal glucose reabsorption."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "B 'Reduced filling room for the ventricles' is unnatural wording, and ventricular filling is also reduced in hypovolemia, so a student can reasonably read B as describing the same thing as D.",
+        "suggestion": "Write B as 'External compression limiting ventricular filling' (or 'Pericardial fluid restricting ventricular filling')."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A vigorous ventricle is also typical of early septic (distributive) shock, which can follow a gastrointestinal illness; the C why line rules out only anaphylaxis.",
+        "suggestion": "Add 'afebrile, flat neck veins, pressure restored with IV fluid' to the findings and mention sepsis in the C why line."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The key restates the biopsy line almost word for word ('chronic inflammation ... around foreign particles'); C and D contradict that line and A contradicts the cultures, so no pathology knowledge is needed.",
+        "suggestion": "Report raw histology (macrophages, multinucleated giant cells, lymphocytes and new collagen around refractile material) and ask which process or stimulus it represents, with options that each fit part of the picture."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D is ruled out outright by 'normal plasmin activity', so it does no work.",
+        "suggestion": "Report a functional finding (clot forms normally, then breaks apart under stress) and leave plasmin to be inferred from a second value."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "A, C and D describe processes that do not exist (antithrombin, thrombin or factor XIII 'digesting' fibrin), and A is also excluded by 'no anticoagulant medications'. Only B is a real mechanism of clot breakdown.",
+        "suggestion": "Use real alternatives that could explain delayed oozing: factor XIII deficiency, reduced platelet aggregation, deficient alpha-2 antiplasmin, or ask what normally activates plasminogen with real activators/inhibitors as options."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation calls the heparin option the most tempting wrong answer although the box says he takes no anticoagulant.",
+        "suggestion": "Rewrite that sentence after the distractors are replaced."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the longest option and the only one about number; the others all start with 'Reduced' or 'Impaired' and describe synthesis or per-platelet function.",
+        "suggestion": "Shorten C to 'Reduced number of circulating platelets'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the most cautious, hedged option. The pulmonary tuberculosis example in the explanation and B why line is odd for a submandibular node.",
+        "suggestion": "Make A or B equally hedged and cite tuberculous lymphadenitis rather than pulmonary disease."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Free radicals can also injure endothelium and increase permeability (and nitric oxide, itself a radical, dilates vessels), so B is not cleanly false.",
+        "suggestion": "Replace 'Vessel dilation and leakage' with an effect clearly unrelated to radicals, e.g. 'Fibrin deposition'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'The receiving hospital' appears in the stem although the box never says she is being transferred; only a 'transfer record' is mentioned.",
+        "suggestion": "Add 'Being transferred between hospitals today' to the history."
+      }
+    ]
+  }
+]

@@ -1,0 +1,138 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'A drop of about 0.4 points' should be percentage points, and the figure is a pooled average rather than a promise for one patient.",
+    "suggestion": "Write 'about 0.4 percentage points' in the options and add 'on average' in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Blood pressure is run into the tooth 30 line in the findings.",
+    "suggestion": "Give BP its own line."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "medium",
+    "detail": "A and why A speak of 'that day's dose' and 'the daily dose', but dabigatran for nonvalvular atrial fibrillation is taken twice daily, so the wording teaches once-daily dosing and leaves unclear which dose is delayed.",
+    "suggestion": "A: 'Delaying the morning dose until after the surgery'; why A: 'Delaying the dose due before the procedure is a physician-guided option (dabigatran is taken twice daily).'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "No kidney function is given, although dabigatran is cleared by the kidneys and this sets how long a pause would be.",
+    "suggestion": "Add 'creatinine clearance normal'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "This is possible acute coronary syndrome with no listed allergy, yet the explanation and cue never mention chewed aspirin, stopping the procedure or monitoring.",
+    "suggestion": "Add 'stop treatment, have him chew 162 to 325 mg aspirin if no contraindication, and monitor' to the explanation."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Under sublingual nitroglycerin guidance' is awkward and points the student to the drug issue.",
+    "suggestion": "Stem: 'What is the most appropriate immediate action?'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A and D give reasons few students would accept, so the choice is mainly B versus C, and C says 'your' while B says 'the transplanted kidney'.",
+    "suggestion": "Make all four options speak to the patient the same way, e.g. B: '...harm to your transplanted kidney'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "A duration of '1 day' after the chief complaint question is unclear.",
+    "suggestion": "Drop it or move it to the tooth fracture."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A (waiting until hydroxyurea is stopped) is implausible, and with 'active pain crisis' stated, the key is largely common sense.",
+    "suggestion": "Replace A with a same-day option such as 'Prepare the crown today after hydration and with supplemental oxygen'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 2 is high for this item.",
+    "suggestion": "Tag difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "B and the explanation say direct cause has not been shown for the two-way link as a whole. Diabetes (hyperglycemia) is an established causal risk factor for periodontitis and a grade modifier in the 2017 classification; the unproven direction is gum disease causing diabetes, which is what he asked.",
+    "suggestion": "B: 'They affect each other, but gum disease has not been shown to cause diabetes'; scope the explanation, why B and memory cue the same way and say that diabetes does raise periodontitis risk."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation, why A and the memory cue say care goes ahead if the pressure 'falls' or 'comes down' without saying below 160/100. Her pressure did fall (168/94 to 164/92), so a student can learn that any drop is enough.",
+    "suggestion": "Say 'comes down below 160/100, or is within the physician's written limit' in the explanation and cue, and 'a fall to under 160/100' in why A."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Here for my crown prep (3 weeks)' has a duration that means nothing.",
+    "suggestion": "Remove '(3 weeks)'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

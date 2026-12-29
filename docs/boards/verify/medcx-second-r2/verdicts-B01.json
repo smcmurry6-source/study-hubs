@@ -1,0 +1,29 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'Which additional finding is essential' but the key is an exclusion, not a finding.", "suggestion": "'Which additional requirement must be met before diagnosing osteoradionecrosis?'"}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The memory cue ('Count from the preceding dose, which changes at 11 a.m.') only makes sense for this case and teaches nothing portable.", "suggestion": "'DOAC with higher bleeding risk (with the physician): treat as long after the last dose as the day allows.'"}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "key", "severity": "medium", "detail": "She takes an anticoagulant plus a P2Y12 inhibitor, yet the keyed plan (D) is pressure alone; packing and suturing are the expected local measures here, and they appear only in the distractors that change the drugs.", "suggestion": "Key 'Continue clopidogrel; pack the socket with a hemostatic agent and suture', and update the explanation and why-lines."},
+    {"check": "giveaway", "severity": "medium", "detail": "The box says the cardiologist has not advised stopping either drug, which removes A and B, and C says 'alone', so D is left without any knowledge of hemostasis.", "suggestion": "Make all four options continue clopidogrel and differ in the hemostatic plan (e.g., pressure only, pack and suture, delay until clopidogrel course ends, ask the patient to skip one dose), or drop the cardiologist line from the box."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "A coronary stent with 'myocardial infarction' as the only cardiac option, beside two implausible ischemias (C, D), is recall-level and easy.", "suggestion": "Difficulty 1, or replace C and D with closer options such as in-stent restenosis or unstable angina from progression."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation cites an upper limit of INR 3.0 (ADA) while the memory cue says 3.5 or less, with no account of the difference.", "suggestion": "Add to the explanation that oral medicine guidance accepts uncomplicated extraction up to 3.5."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The box lists 'No history of endocarditis' and the stem asks for an 'added finding' that qualifies; A simply reverses that line.", "suggestion": "Delete 'No history of endocarditis' from the box (keep 'retired accountant' and other neutral history)."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'Prophylactic hyperbaric oxygen is the NOT option' is garbled.", "suggestion": "'Prophylactic hyperbaric oxygen is the one item that is not standard care'."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": []},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A carries its own justification ('with no added isolation measures needed').", "suggestion": "Shorten A to 'Standard precautions'."}
+  ]}
+]

@@ -1,0 +1,159 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oms",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oms-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue says 'A at the occlusal plane'; class A is at or above the plane, as the explanation and why D say.",
+          "suggestion": "Write 'A at or above the occlusal plane'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R03's stem opens with 'Further imaging confirms his roots lie in direct contact with the canal', which tells a student looking ahead that A is wrong here.",
+          "suggestion": "Open R03 with 'His roots are found to lie in direct contact with the canal' and do not mention further imaging, or lock item order."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D, 'Observation with no further review', is a straw option no one would choose.",
+          "suggestion": "Use 'Observation with scheduled clinical and radiographic review'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0104",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The stem asks what to do 'Based on the reviews by Sarikov 2014 and Tank 2025'. Students cannot be expected to know individual review articles by author, and board items do not cite them.",
+          "suggestion": "Delete the attribution and ask for the best next step; keep the sources in the cited facts."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'For numbness first reported after surgery, as his was' is hard to follow.",
+          "suggestion": "Say 'Without a known nerve transection at surgery, microsurgery is weighed if there is no recovery by about 3 months'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0166",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A crown restoration has nothing to do with a fracture line, while A to C are plainly problems, so D can be picked with no knowledge of fracture management.",
+          "suggestion": "Make the exception a tempting finding, e.g. 'A healthy, firm tooth whose root crosses the fracture line'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "C packs two indications ('drainage with periapical radiolucency') into an item about findings that each suffice by themselves.",
+          "suggestion": "Use one finding."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0174",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Tooth 19 root removed' and '3 mm mesial to the root' do not say which of the two roots; a release mesial to the mesial root also runs toward the premolar region that why C treats as remote.",
+          "suggestion": "Write 'mesial root of tooth 19'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0173",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "Neither the patient box nor the stem mentions a radiograph or a radiolucency, yet the item asks how the roots sit relative to 'the radiolucency'. Unless an image is attached and labeled, it cannot be answered. No image was available to this review.", "suggestion": "Add 'Periapical radiograph of the lower incisors: see image' to Current Findings and begin the stem 'On the periapical radiograph...'."},
+    {"check": "giveaway", "severity": "low", "detail": "'My front teeth have moved' plus a lesion between roots lets a student guess 'diverge' without reading the image.", "suggestion": "Acceptable if the image is shown; otherwise make the complaint less directional."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "The stem refers to 'the findings at the mandibular central incisor apices', but the box gives only pulp and tenderness tests; the apical radiolucency that separates D from C is never stated.", "suggestion": "Name the radiograph in the box (for example 'see image' or 'radiolucency at the apices of the lower central incisors')."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": []},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "For a large lesion that is moving teeth, many clinicians would also take cone-beam CT to map its extent before surgery, so A has some pull; 'first periapical view' is what rules it out.", "suggestion": "Say in the A why line that surgical planning for a large lesion is a separate indication not described here."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem says 'heat-tolerant' and only key D mentions heat (and it is the longest option), so it can be answered by word matching.", "suggestion": "Drop 'heat-tolerant' from the stem, say the holder's instructions allow any of the four methods, and shorten D to 'Clean it and then heat sterilize it'."}
+  ]}
+]

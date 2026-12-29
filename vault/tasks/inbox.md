@@ -491,13 +491,18 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [ ] **Boards: update the HIPAA access time by 2027-07-19** (from the 2026-12-29 audit): a rule published November 19,
   2026 cuts the 30 days to 15 (the one 30-day extension stays) and drops the written acknowledgment of the privacy
   notice. Rekey `b-prof-0120` and go over fact `HPA-12`/`HPA-8`, the professionalism notes and its questions.
-- [ ] **Boards: the longest choice is almost never the answer and the shortest often is** (2026-12-29 audit,
-  `docs/boards/reviews/audit-2026-12-29.md` on `claude/boards-hub`): picking the shortest scores 29% against 25% by
-  chance (general pathology 50%), and fixed-order questions key B or C far more than A or D. Sam's call whether to
-  rewrite choices for it.
+- [x] **Boards: the longest choice is almost never the answer and the shortest often is** (2026-12-29 audit): choices
+  rewritten; picking the shortest or longest is now near chance (#776)
+- [ ] **Boards: fixed-order questions key B or C far more than A or D** (2026-12-29 audit,
+  `docs/boards/reviews/audit-2026-12-29.md` on `claude/boards-hub`). Sam's call whether to reorder choices.
 - [ ] **Boards: two audit leftovers** (2026-12-29): confirm 3M's 14-day pour time for polyether from its own guide
   (its site refused the fetch; fact `IMR-3` says one study advises 24 hours), and rerun
   `node tools/boards/check-quotes.mjs --fact MFX-1` (one source returned HTTP 503).
-- [ ] **Boards: ten audited questions are still guessable, Sam's call** (2026-12-29): `b-infect-0136`, `0115`, `0114`,
-  `b-perio-0108`, `b-oms-0104`, `b-prof-0113`, `0174`, `b-pros-0135`, `b-pubh-0114`, `b-anes-0138`. The keys are right;
-  why each gives itself away is in `docs/boards/reviews/audit-2026-12-29.md` on `claude/boards-hub`.
+- [x] **Boards: the ten audited questions that were still guessable are rewritten** (2026-12-29, Sam: "yes, rewrite the ten
+  and fix the answer lengths too") (#776). Nine stayed rewritten; `b-oms-0104` went back (next lines).
+- [ ] **Boards: 39 checked second questions wait for room** (orthodontics 26, periodontics 13; 2026-12-29): publish them
+  after QB-02. Ids in `docs/boards/reviews/second-questions-2026-12-29.md` on `claude/boards-hub`.
+- [ ] **Boards: 32 second questions did not pass the check** (2026-12-29): fix and check again, or drop (same report).
+- [ ] **Boards: eleven published questions are still guessable or awkwardly worded** (2026-12-29 final check; the keys
+  are right): `b-oms-0104`, `b-anat-0119`, `b-micro-0161`, `b-ortho-0111`, `b-ortho-0116`, `b-peds-0124`,
+  `b-pubh-0127`, `b-rad-0136`, `b-anes-0112`, `b-infect-0107`, `b-oper-0106` (same report).

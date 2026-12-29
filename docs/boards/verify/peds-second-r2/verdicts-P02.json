@@ -1,0 +1,94 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation does not say what the dentist does next: inform her now, help with rides, and reassess if she still does not follow through.",
+    "suggestion": "Add one sentence with those steps."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Vitality testing planned' on primary tooth E is unrealistic, since sensibility tests are of little value in primary teeth, and it plays no part in the question.",
+    "suggestion": "Replace with 'radiograph planned'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box does not say which teeth received silver diamine fluoride 6 weeks ago, yet B and the why lines assume tooth J did.",
+    "suggestion": "'38% silver diamine fluoride applied to teeth A and J 6 weeks ago'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B (flexible splint for 8 weeks) matches no schedule and is easy to drop.",
+    "suggestion": "Use 'passive flexible splint for about 4 weeks'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The father asks about teething gel, but the explanation never tells him plainly not to use benzocaine gel or what to use instead.",
+    "suggestion": "Add: 'Advise against anesthetic teething gels; suggest a chilled teething ring or gentle gum massage.' (verify against a source)"
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The demand includes the abuse report, whose confidentiality is also set by state law, which the explanation does not mention.",
+    "suggestion": "Add a short note that state law usually protects reports and the reporter's identity."
+   }
+  ]
+ }
+]

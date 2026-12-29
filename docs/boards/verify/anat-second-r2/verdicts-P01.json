@@ -1,0 +1,182 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B and D pair 'myelinated' with C fibers and 'unmyelinated' with A-delta fibers, so anyone who knows C fibers are unmyelinated removes two options at once; the item is in practice a two-way choice.",
+    "suggestion": "Optionally write distractors that keep the histology right but vary the mechanism (e.g., hydrodynamic vs direct thermal conduction, or depth of each population)."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B and C are implausible (C fibers sprouting proprioceptive terminals into cementum; tubules blocking mechanical stress), so the key stands out.",
+    "suggestion": "Make at least one of B or C a believable error, e.g., attributing localization to pulpal A-delta fibers being recruited by deeper inflammation."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "This is direct recall or single-step application; cognitive level 3 is high.",
+    "suggestion": "Tag as cognitive level 2."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "D says the second canal 'displays Vertucci Type II or Type IV configurations'; Vertucci type describes the whole canal system of the root, not one canal.",
+    "suggestion": "Reword to 'A second canal in the mesiobuccal root, often in a Vertucci Type II or Type IV arrangement'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "MB2 is recall; cognitive level 3 is high.",
+    "suggestion": "Tag as cognitive level 2."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and why B call reparative dentin flatly atubular. It is usually described as irregular, with sparse or absent tubules.",
+    "suggestion": "Say reparative dentin is irregular and has few or no tubules."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Only tubule diameter is given; tubule density also rises toward the pulp and contributes to permeability.",
+    "suggestion": "Add one clause on the higher tubule number per unit area near the pulp."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why A does not say what failure of maxillary-mandibular union produces.",
+    "suggestion": "Add that it causes a lateral facial cleft (macrostomia)."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C (calcific narrowing of apical canals) and D (pulp cavity continuous with the crown of tooth 20) are weak.",
+    "suggestion": "Replace D with a more plausible primary-molar feature, e.g., flared, divergent roots around the premolar bud."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C is the only option that describes normal development; A, B and D are all pathologic or developmental defects in a tooth the box calls intact and caries-free. It can be picked without knowing anything about Hertwig's sheath or Raschkow's plexus.",
+    "suggestion": "Make at least two distractors also read as normal or benign with a wrong mechanism, e.g., 'Normal immature apex, but secondary dentin has narrowed the chamber and insulates the pulp from the current' and 'Normal physiologic apical resorption after eruption, with unmyelinated C fibers not yet present'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "With the current distractors, difficulty 3 is overstated.",
+    "suggestion": "Recheck difficulty after rewriting."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "D is the only option with mineral-rich, stone-favoring saliva; A is acidic and tied to systemic disease, B says 'low mineral content', C is thin serous saliva. A student who knows only that stones are calcium salts picks D without knowing submandibular anatomy.",
+    "suggestion": "Spread the features across options so each appears at least twice, e.g., 'long upward duct, acidic serous saliva rich in calcium', 'short downward duct, alkaline mucinous saliva rich in calcium', 'long horizontal duct, alkaline viscous saliva rich in phosphate', and the key."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The negative panoramic radiograph is explained only by radiolucency. Anterior floor-of-mouth stones are also commonly hidden by superimposition on a panoramic view.",
+    "suggestion": "Add that a mandibular occlusal radiograph or ultrasound is the better test."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C gives the parotid share as about 6%, one case report's figure; commonly quoted ranges are wider (about 5% to 20%).",
+    "suggestion": "Say 'a much smaller share' or give a range."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Why D says the nerve 'enters the oral floor from the lateral molar lingual plate', which is hard to parse.",
+    "suggestion": "Say 'from beside the lingual cortex in the molar region'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box puts the stone anteriorly, while the nerve-duct crossing is usually in the molar region, so nerve risk (and the injury in the next item) is less realistic.",
+    "suggestion": "Place the palpable stone in the posterior floor of the mouth."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Recall of a nerve course; cognitive level 3 is high.",
+    "suggestion": "Tag as cognitive level 2."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Single-step recall of the chorda tympani; level 3 and difficulty 3 are high.",
+    "suggestion": "Tag as level 2, difficulty 2."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The previous item states the lingual nerve was injured and this stem says tactile sensation is preserved, so A and C (both CN V3) can be struck by logic, leaving CN IX vs CN X.",
+    "suggestion": "Optionally drop 'and tactile sensation' or ask about innervation without stressing preservation."
+   }
+  ]
+ }
+]

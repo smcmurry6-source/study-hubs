@@ -1,0 +1,89 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A and B are both sarcomas, so the box phrase 'arising from the stratified surface lining' removes them together.",
+    "suggestion": "Replace one sarcoma option with another epithelial or lymphoid malignancy (e.g., lymphoma)."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The next item's stem names 'carcinoma in situ', which hints that the tumor is a carcinoma if a student looks ahead in the set.",
+    "suggestion": "Optional: word R02 as 'invasive disease from in situ disease'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A cites 'mixed findings', but the box gives no mixed differentiation findings, so it is weak.",
+    "suggestion": "Reword A to 'Moderately differentiated cells given the keratin formation' or similar."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Cognitive level 3 is high for matching 'closely resemble mature cells' to well differentiated.",
+    "suggestion": "Retag as cognitive level 2."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Gravel injury plus 'small dark fragments' makes the key easy; cognitive level 3 is generous.",
+    "suggestion": "Retag as cognitive level 2 or make the fragments less explicit (e.g., 'small birefringent or dark particles')."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Naming folate and B12 as causes of macrocytosis is recall or simple application; cognitive level 3 and difficulty 3 are overstated.",
+    "suggestion": "Retag as cognitive level 2, difficulty 1-2."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Normal fibrinogen conversion and normal factor XIII stabilization' is not how a hematology report reads.",
+    "suggestion": "Use 'fibrin formation and factor XIII activity are normal'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ }
+]

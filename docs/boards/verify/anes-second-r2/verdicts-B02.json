@@ -1,0 +1,188 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'After bilateral mandibular blocks for extracting teeth 19 and 30, the dentist considers bupivacaine' can be read as an extra injection on top of completed blocks. The answer does not change.",
+        "suggestion": "Write: 'For the bilateral mandibular blocks to extract teeth 19 and 30, the dentist considers 0.5% bupivacaine ... for longer pain control.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chief complaint ('when he chews') is a parent's voice, not the patient's words.",
+        "suggestion": "Use the patient's words, or mark it as 'per mother'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "No quoted line under the item supports the age-12 threshold (it appears only in the record text and conditions; the quoted footnote is the under-4 one).",
+        "suggestion": "Add the AAPD footnote quote for bupivacaine under 12."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The key rests on nitrous oxide being possibly contraindicated after cocaine, but none of the three VC-7 quotes mentions nitrous oxide (only epinephrine anesthetic, a 24-hour delay and methamphetamine duration).",
+        "suggestion": "Add a verbatim source line naming nitrous oxide for recent stimulant use, or rekey the item to something the quotes support (for example, deferring elective care 24 hours)."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A is the only systemic sedative. B, C and D are all local or topical, epinephrine-free products (alum and plain mepivacaine are the textbook substitutes), so A can be picked as the odd one out.",
+        "suggestion": "Use distractors that are comparably systemic or plausibly risky, such as an oral analgesic or antibiotic alongside nitrous oxide."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "'Cocaine is a sympathomimetic, so ... nitrous oxide may all be contraindicated' does not follow: the mechanism explains epinephrine, not nitrous oxide. The A why line gives no reason at all ('is also flagged').",
+        "suggestion": "State the sourced reason for avoiding nitrous oxide in an acutely intoxicated patient."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Which other option' has no list of options to refer back to, and calling alum cord the most tempting wrong answer is implausible.",
+        "suggestion": "Write 'Which of the following may also be contraindicated' and name plain mepivacaine as the likelier trap."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem says the posterior and middle superior alveolar injections were given, so the only untried 'superior alveolar' is the anterior one. A repeats a molar injection and C and D are palatal, so the item can be answered from the names.",
+        "suggestion": "Restructure, for example give only the failed MSA injection and use distractors that are plausible for premolar pulps (inferior or posterior choices with a reason), or ask which nerve most likely supplies tooth 4 and why."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The why lines for C and D are circular ('not the substitute used'). They never say that greater palatine and nasopalatine injections anesthetize palatal soft tissue and give no pulpal anesthesia.",
+        "suggestion": "State that: greater palatine covers posterior palatal soft tissue, nasopalatine covers anterior palatal soft tissue, and neither gives reliable pulpal anesthesia of tooth 4."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The claim that the anterior superior alveolar injection covers premolars when the MSA nerve is absent appears only in the conditions note, not in a quoted line.",
+        "suggestion": "Add the verbatim sentence to LA-30."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A ('check for numbness with an explorer') makes little sense when no local anesthetic has been given, and C is weak, so the item is very easy.",
+        "suggestion": "Replace A with something like 'Prepare tooth 14 and give local anesthetic only if she reports pain'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "In the 2 x 2 design, 'forbids its use' and 'calls for no caution' are absolute statements that are easy to discard, so only the site of metabolism is really tested.",
+        "suggestion": "Replace D with a more plausible claim, such as 'Mainly in blood; severe liver disease calls for halving the dose'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "There is no patient box; the 16-year-old's details play no part in the answer.",
+        "suggestion": "Acceptable as a standalone item; otherwise add a short box."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "high",
+        "detail": "The stem has an inferior alveolar block given with a 30-gauge needle and treats this as routine. Standard teaching is a 25- or 27-gauge long needle; 30-gauge needles should not be used for this block because of deflection and breakage.",
+        "suggestion": "Change to a 27-gauge long needle and rekey C to 'A vessel is still possible; the bevel may rest on its wall', adjusting B, the explanation and the cue to match."
+      },
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The keyed reason (narrow needles can mislead) has no verbatim quote; LA-37 is marked partial and the quotes only say false negatives happen. The effect of gauge on aspiration is also disputed.",
+        "suggestion": "Key the bevel-against-the-wall reason, or add a direct quote for gauge."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Before the inferior alveolar block, the dentist aspirates' is out of sequence: aspiration is done with the needle at the target, before depositing.",
+        "suggestion": "Write 'With the needle at the target for the inferior alveolar block, the dentist aspirates before depositing.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and B say a vessel is 'ruled out', an absolute that is easy to discard, and D is a weak reason.",
+        "suggestion": "Make at least one 'negative result is reassuring' distractor less absolute."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the only option that neither injects nor labels the whole drug class, so test-wise students will lean to it.",
+        "suggestion": "Optionally replace A with a more plausible choice, such as switching to 4% articaine with epinephrine."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The item calls plain prilocaine reasonable on suspicion alone, while another item in this batch (R08) rejects plain mepivacaine before allergy testing. The explanation here does not mention evaluation for a reaction with chest tightness.",
+        "suggestion": "Add a sentence that an allergy evaluation is still advisable if true allergy cannot be excluded, and say how this case differs (history points to sulfite)."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the only option containing epinephrine, matching the reaction history.",
+        "suggestion": "Acceptable for an EXCEPT item; could drop 'with epinephrine' and name only the product type."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Time-log midazolam only' is plainly wrong, so C and D are throwaways and the item is effectively two-option. The cartridge content (34 mg/1.7 mL) is never used.",
+        "suggestion": "Vary the dose axis instead (for example 110 mg, below 110 mg, 175 mg) or ask for the cartridge ceiling."
+      }
+    ]
+  }
+]

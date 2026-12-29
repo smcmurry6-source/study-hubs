@@ -6,6 +6,10 @@
 // items, three failed stage 4b after their one more round and were dropped, their ids retired: b-prof-0104, 0110 and
 // 0150 (docs/boards/verify/prof-r3).
 const ADDED = '2026-12-11';
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/prof-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/prof-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/prof-second-r3)', round: 3 };
 const CHECKED_ON = '2026-12-11';
 const R1x1 = { on: CHECKED_ON, by: 'claude checker x1, stage 4 (verify/prof-r1; not high-risk)', round: 1 };
 const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/prof-r1)', round: 1 };
@@ -226,20 +230,12 @@ const items = [
     id: "b-prof-0174", checked: { on: '2026-12-22', by: 'verify', round: 2 },
     case: "c-prof-0003",
     phase: "plan",
-    stem: "The dentist explains the diagnosis, what removing tooth 30 involves and how it could help her. They also discuss the risks and benefits of each reasonable alternative, including no treatment. Which question must the dentist still address to complete the clinical disclosure?",
-    choices: [
-      "What could go wrong if you remove it?",
-      "How long have you been performing extractions?",
-      "What could I gain by having the tooth removed?",
-      "What other options do I have for the tooth?"],
+    stem: "Through the interpreter, the dentist has explained the diagnosis, what removing tooth 30 involves and how it should help, the other options with their risks and benefits, and what to expect if she leaves it. To complete the disclosure, which question must the dentist still answer?",
+    choices: ["What could go wrong for me if you take this tooth out?","What will this cost me, and will Medicaid pay for it?","How many teeth like this one have you taken out before?","Can my daughter hear all this before I make up my mind?"],
     answer: 0,
-    ex: "The dentist has described the extraction and its expected benefit but has yet to explain what could go wrong during or after removal. Her reluctance may suggest revisiting the other options, but the dentist has already covered what she could gain or lose with each alternative.",
-    why: [
-      "Correct. She needs to hear about possible harms from extraction itself, even after hearing about the risks of the alternatives.",
-      "She may reasonably ask about the dentist's experience, but the required clinical disclosure does not include years spent performing extractions.",
-      "This asks about the expected benefit, which the dentist covered by explaining how extraction could help her.",
-      "Her reluctance makes other options especially relevant, but the dentist has already discussed each reasonable alternative."],
-    cue: "Check risks and benefits separately for each option, including the recommended one.",
+    ex: "Disclosure covers the diagnosis, what the proposed treatment is and what it is for, its risks and benefits, and the reasonable alternatives, with the risks and benefits of each, including no treatment. The dentist has covered the extraction's purpose and benefit, the other options and what happens without care, but not what could go wrong with removal. The tempting wrong answer is the cost, which she may well need to know but which is not one of these clinical elements.",
+    why: ["Correct. Disclosure covers the risks of the proposed treatment, which have not yet been explained.","Cost matters to her and is worth discussing, but it is not among the elements of the clinical disclosure.","How often the dentist has done the procedure is not among the required elements of disclosure.","Involving her daughter is her choice; it is not something the dentist has to disclose."],
+    cue: "Disclosure: diagnosis, nature and purpose, risks and benefits, alternatives, and each one's risks and benefits, no treatment included.",
     refs: ["ICR-2"],
     cc: "CC13",
     fk: "FK9",
@@ -299,15 +295,11 @@ const items = [
     case: "c-prof-0003",
     phase: "prof",
     checked: { on: '2026-12-22', by: 'verify', round: 2 },
-    stem: "The dentist finds that she can make this decision herself. After a full discussion through the interpreter, she still declines the extraction and every alternative. What should the dentist do next?",
-    choices: [
-      "Ask her daughter to consent to the extraction by telephone",
-      "Extract the tooth anyway, because the abscess threatens her health",
-      "Review the consequences of declining care and document her refusal",
-      "Have her sign a release ending the dentist's duty to meet the standard of care"],
+    stem: "The dentist finds that she can make this decision herself. She hears the options through the interpreter and says she does not want the extraction or any alternative. What should the dentist do next?",
+    choices: ["Have her sign a refusal form and then end the visit","Prescribe an antibiotic for now and raise extraction again at recall","Explain what declining care may lead to, then document her refusal","Arrange a second opinion before noting that she has declined"],
     answer: 2,
-    ex: "When a patient declines the proposed and alternative treatments, the dentist must explain the consequences of not accepting treatment and should document the refusal, ideally with a signed informed refusal form kept in the record. The tempting answer is a signed release, but an informed refusal does not release the dentist from the standard of care. A competent adult may refuse recommended care, so neither her daughter's consent nor treating over her refusal is an option.",
-    why: ["Swaps in a surrogate; she can decide for herself, and a competent adult's refusal is hers to make, not her daughter's.","Overrides her choice; a competent adult may refuse recommended care, so treatment goes ahead only with her consent.","Correct. The dentist must explain the consequences of not accepting treatment and should document the refusal, ideally on a signed refusal form.","Overstates the form; a signed informed refusal does not release the dentist from providing the standard of care."],
+    ex: "Refusing the proposed care and its alternatives should still be an informed choice, so the dentist spells out what going without treatment may mean and records the refusal, ideally with a signed form in the chart. The most tempting wrong answer collects the signature and ends the visit, which leaves her refusal uninformed. A signed refusal also does not release the dentist from the standard of care.",
+    why: ["A signature alone does not show that she was told what refusing may lead to; that explanation comes first.","This puts the matter off without explaining the consequences of refusing or documenting her choice.","Correct. She should hear what going without treatment may bring, and the refusal should be recorded, ideally on a signed form.","A second opinion can be suggested in some cases, but it does not replace explaining the consequences and recording her refusal."],
     cue: "Informed refusal: explain what happens without treatment, then document (a signed refusal form is best). It never waives the standard of care.",
     refs: ["ICR-10"],
     cc: "CC13",
@@ -1458,7 +1450,7 @@ const items = [
    concept: 'third-party-adult-authority',
    sec: 'prof-capacity',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0177',
@@ -1495,7 +1487,7 @@ const items = [
    concept: 'blanket-consent-form',
    sec: 'prof-consent',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0178',
@@ -1514,22 +1506,12 @@ const items = [
      ]
    },
    stem: "The mother asks why the dentist sought her older son's agreement last month but only hers today. Under AAPD guidance, why?",
-   choices: [
-     'Young children lack cognitive ability to join informed consent discussions',
-     'Older youths give legally binding assent replacing parental permission for care',
-     'Young children must leave the operatory while discussing dental treatment risks',
-     'Parental consent applies only after an older child refuses to participate'
-   ],
+   choices: ["A child this young is not yet able to take a meaningful part in a consent discussion","Assent becomes a legal requirement at an age her daughter has not reached","At 14, her son's agreement counted as legal consent, unlike a young child's","Assent is sought for sedation or surgery, which today's visit does not involve"],
    answer: 0,
    fixed: false,
-   ex: "Under AAPD guidance, young children are not yet cognitively able to participate in formal consent talks, whereas older children and adolescents can join in and give assent whenever possible. The most tempting wrong answer is treating an older child's assent as a substitute for parental permission, but minors cannot legally consent and the parent always makes the final decision to accept or refuse care.",
-   why: [
-     'Correct. AAPD notes young children lack cognitive maturity for consent talks, while older youths can offer assent.',
-     'Overstates assent; even when older children participate, parents provide legal consent and make the final decision.',
-     'Imposes an unnecessary rule; AAPD does not instruct removing young children from the room during consent talks.',
-     "Reverses parental authority; the parent holds authority to consent or refuse regardless of the child's assent."
-   ],
-   cue: 'Young children lack capacity for consent talks; older youths can assent, but parents consent.',
+   ex: "AAPD guidance holds that young children are not yet cognitively able to take part in consent discussions, whereas older children and adolescents can participate and give assent. A parent consents for both of her children. The most tempting wrong answer treats the 14-year-old's agreement as legal consent, but assent does not replace parental permission.",
+   why: ["Correct. Young children lack the cognitive ability for consent talks, while older children and adolescents can join and assent.","The reason is the child's cognitive ability, not a legal age; assent is sought whenever a child can participate.","His agreement was assent; minors cannot legally give informed consent, so a parent consented for him as well.","Assent is sought whenever possible and is not reserved for particular procedures."],
+   cue: 'Young child: not yet able to assent; older child: assent; parent: consent.',
    refs: [
      'ICR-19',
      'ICR-17'
@@ -1544,7 +1526,7 @@ const items = [
    concept: 'minor-assent',
    sec: 'prof-capacity',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0179',
@@ -1564,22 +1546,12 @@ const items = [
      ]
    },
    stem: 'The dentist suspects an adult human bite mark. Under AAPD guidance, each of the following steps is recommended EXCEPT one. Which is the EXCEPTION?',
-   choices: [
-     'Including an ID tag and a scale such as ABFO No. 2',
-     'Repeating photos over time, ideally after swabbing for DNA',
-     'Shooting at a 45-degree oblique angle to curb flash glare',
-     'Holding the camera straight above, parallel to the bite plane'
-   ],
+   choices: ["Photographing the mark with an ID tag and an ABFO No. 2 scale","Swabbing for DNA, then repeating the photographs over time","Angling the camera 45 degrees to the skin surface to reduce glare","Asking a forensic odontologist to analyze it, if available"],
    answer: 2,
    fixed: false,
-   ex: 'AAPD guidance requires shooting bite-mark photos straight above and parallel to the surface of the bite to prevent distortion. Shooting at a 45-degree oblique angle is the most tempting wrong step because it reduces flash glare in routine intraoral photos, yet it distorts bite-mark geometry and measurements. Documentation also includes an identification tag, a measurement scale like the ABFO No. 2, DNA swabbing ideally beforehand, and repeat photos over time.',
-   why: [
-     'A recommended step; AAPD recommends including an ID label alongside a reference scale like the ABFO No. 2.',
-     'A recommended step; repeat photographs over time, ideally after swabbing for DNA, help preserve evolving forensic evidence.',
-     'Correct. Taking the photo obliquely distorts the mark; the lens must sit directly over and parallel to its plane.',
-     'A recommended step; keeping the lens directly above and parallel to the bite avoids photographic distortion.'
-   ],
-   cue: 'Document bite marks straight on in the same plane, with tag, scale, DNA swab, and repeats.',
+   ex: 'AAPD/AAP guidance has a bite mark photographed with the camera directly over the mark and in its plane, so angling the camera is the step that is not recommended. An identification tag, a scale such as the ABFO No. 2, DNA swabbing, repeat photographs and analysis by a forensic odontologist all belong to the documentation. The most tempting wrong pick is repeating the photographs, yet images taken again over time are recommended.',
+   why: ["A recommended step; the photograph should include an identification tag and a measurement scale.","A recommended step; pictures are repeated over time, ideally after the mark has been swabbed for DNA.","Correct. An angled view is not advised; the camera belongs directly over the bite and in its plane.","A recommended step; a forensic odontologist analyzes the bite mark when one is available."],
+   cue: 'Bite photos: camera straight over the mark, ID tag and scale, repeat over time; swab for DNA.',
    refs: [
      'ABU-6'
    ],
@@ -1593,7 +1565,7 @@ const items = [
    concept: 'bite-mark-assessment',
    sec: 'prof-abuse',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0180',
@@ -1643,7 +1615,7 @@ const items = [
    concept: 'report-on-suspicion',
    sec: 'prof-abuse',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0181',
@@ -1663,22 +1635,12 @@ const items = [
      ]
    },
    stem: 'The next day, the father demands her chart, citing his role as personal representative under HIPAA. How may the practice respond?',
-   choices: [
-     'Release the full chart because a married parent remains personal representative',
-     'Provide full access because HIPAA bars denying records to legal guardians',
-     'Hold records only after a court enters a criminal abuse conviction',
-     'Decline personal-representative status to protect her best interest'
-   ],
+   choices: ["Release the chart once the mother co-signs his request as representative","Release the chart with her statement and the note on the report removed","Withhold the chart only if a court order restricts his access to it","Decline to treat him as her personal representative, in her best interest"],
    answer: 3,
    fixed: false,
-   ex: "Normally, HIPAA treats a parent with legal decision-making authority as a minor's personal representative and permits child abuse reports without authorization. However, the Privacy Rule lets the practice refuse to treat someone as a personal representative when it reasonably suspects that person abused or neglected the child and granting that role would harm the child's best interest. The most tempting wrong answer relies on married custody status, ignoring this explicit exception.",
-   why: [
-     'States the default rule while overlooking the exception allowing refusal when abuse is reasonably suspected and access harms the child.',
-     'Incorrectly calls parental access absolute; HIPAA explicitly allows declining personal-representative status in suspected abuse.',
-     'Sets the bar far too high; HIPAA requires reasonable belief of abuse and best-interest judgment, not a conviction.',
-     'Correct. With reasonable belief of abuse, HIPAA permits declining personal-representative status to safeguard her best interest.'
-   ],
-   cue: 'HIPAA lets providers deny personal-representative status if abuse is reasonably suspected and denial protects the child.',
+   ex: "HIPAA ordinarily treats a parent with authority over a minor's health care as the child's personal representative. The practice may refuse that role if it reasonably believes the child has been or may be abused by the parent and recognizing him is not in the child's best interest. The most tempting wrong answer waits for a court order, which this exception does not require.",
+   why: ["A parent's standing under HIPAA does not come from the other parent's signature, and a co-signature does nothing about the suspected abuse.","Trimming the record still treats him as her representative, a role the practice may refuse when it reasonably suspects he abused her.","No court order is needed; a reasonable belief of abuse and a best-interest judgment are enough.","Correct. When the practice reasonably believes he abused her, HIPAA permits refusing him that status if granting it would not serve her."],
+   cue: 'Suspected abusive parent: HIPAA lets the practice refuse him as representative; no court order needed.',
    refs: [
      'HPA-22',
      'HPA-10'
@@ -1693,7 +1655,7 @@ const items = [
    concept: 'abuse-report-hipaa',
    sec: 'prof-privacy',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0182',
@@ -1712,22 +1674,12 @@ const items = [
        'Husband: bilingual, untrained'
      ]
    },
-   stem: 'Under Section 1557, what arrangement permits her adult husband to interpret today?',
-   choices: [
-     'Private request with him absent, qualified interpreter present, his agreement, documentation',
-     'Verbal request stated aloud beside him at check-in preferring his translation help',
-     'Signed statement from her husband certifying fluency in both English and Vietnamese',
-     'Chairside monitoring by an untrained bilingual receptionist verifying key clinical terms accurately'
-   ],
+   stem: 'If relying on him is otherwise appropriate, which sequence lets her adult husband interpret today under Section 1557?',
+   choices: ["She asks with him out of the room and a qualified interpreter in it; he agrees; both are charted","She asks with him out of the room; he signs a privacy pledge; her request is charted","She asks with him beside her; he agrees in writing; her request and his consent are charted","She asks with him beside her; a qualified interpreter listens in and checks his accuracy"],
    answer: 0,
    fixed: false,
-   ex: 'Because this office accepts Medicaid, Section 1557 applies. In a non-emergency visit, relying on a companion lacking interpreter qualification is allowed only when the patient makes a private request with the companion out of the room and a qualified interpreter attending, the companion consents, both steps are recorded in the chart, and using the companion is appropriate. The most tempting wrong answer is accepting her preference stated beside him, which compromises independent choice.',
-   why: [
-     'Correct. Section 1557 requires a private request, adult absent, qualified interpreter present, agreement, documentation, and appropriate reliance.',
-     'Allows coercion risk; consent to an accompanying adult cannot be requested with that adult present or without a qualified interpreter.',
-     "No self-attestation replaces qualification; fluency alone does not meet Section 1557's accompanying-adult exception.",
-     'Staff who are not qualified interpreters, qualified translators, or qualified bilingual staff cannot serve as interpreters for limited-English patients.'
-   ],
+   ex: 'Section 1557 applies because the office takes Medicaid. Outside an emergency, an unqualified accompanying adult may interpret when the patient asks in private, with a qualified interpreter present and the adult absent, the adult agrees, and both are documented. The most tempting wrong answer adds written consent to a request made with him beside her, which still is not private.',
+   why: ["Correct. This meets the private request, interpreter, agreement and documentation conditions.","No qualified interpreter is present when she asks, and his pledge is not an agreement to interpret.","A request made with him beside her is not private, so written consent and charting do not cure it.","Having an interpreter monitor him does not replace a request made in private, his agreement and documentation."],
    cue: 'Accompanying adult under 1557: private request, interpreter present, adult absent, agreement, documented, appropriate.',
    refs: [
      'COM-13',
@@ -1743,7 +1695,7 @@ const items = [
    concept: 'qualified-interpreter',
    sec: 'prof-communication',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0183',
@@ -1794,43 +1746,20 @@ const items = [
    concept: 'disclosure-elements',
    sec: 'prof-consent',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0184',
    lec: 'prof',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 79 years old',
-     cc: '"I want my teeth cleaned." (1 month)',
-     hx: [
-       "Early Alzheimer's; no court guardian",
-       'Hypertension; losartan 50 mg; codeine allergy',
-       'Assisted living; daughter pays bills'
-     ],
-     findings: [
-       'BP 134/78; teeth 21–28 mild plaque',
-       'Grasps fluoride benefits; requests it',
-       'Cannot weigh elective ridge-augmentation risks'
-     ]
-   },
-   stem: 'Which statement best characterizes her ability to consent under the sliding-scale model of decision-making capacity?',
-   choices: [
-     'Having no court guardian guarantees full clinical capacity for both procedures',
-     'Confusion about surgical risks removes her capacity for every dental treatment',
-     'She may consent to fluoride yet lack capacity for ridge augmentation',
-     "Early Alzheimer's disease requires a court to evaluate her clinical capacity"
-   ],
-   answer: 2,
+   pbox: {"patient":"Female, 79 years old","cc":"\"I want my teeth cleaned.\" (1 month)","hx":["Early Alzheimer's; no court guardian","Hypertension; losartan 50 mg; codeine allergy","Assisted living; daughter pays bills"],"findings":["BP 134/78; teeth 21–28 mild plaque","Alert, conversant, follows simple requests","Fluoride varnish and ridge augmentation discussed"]},
+   stem: 'She agrees to both fluoride varnish and an elective ridge augmentation. How should the dentist weigh her agreement to each?',
+   choices: ["Expect more understanding for the augmentation than for the varnish","Accept the varnish, and pass the augmentation decision to her daughter","Accept both, since no court has declared her to be legally incompetent","Expect the same understanding for both, as each is dental treatment"],
+   answer: 0,
    fixed: false,
-   ex: 'Clinical decision-making capacity is judged by the clinician, is specific to each decision, and operates on a sliding scale: low-risk, clearly beneficial care requires less capacity than high-risk treatment with uncertain benefit. Capacity also differs from legal competence decided by a court, so a legally competent adult can still lack capacity for a complex surgery. The most tempting wrong answer treats the absence of a court guardian as proof of capacity for every intervention.',
-   why: [
-     'Conflates legal competence with clinical capacity; legal competence never guarantees decision-specific capacity for complex procedures.',
-     'Ignores decision specificity; impaired understanding of complex surgery does not erase capacity for simple preventive care.',
-     'Correct. Under the sliding-scale model, low-risk beneficial fluoride demands less capacity than high-risk uncertain surgery.',
-     'Confuses competence with capacity; courts decide legal competence, whereas clinicians assess decision-specific capacity.'
-   ],
-   cue: 'Competence is legal (court); capacity is clinical, decision-specific, and scales with risk.',
+   ex: 'Capacity is judged by the clinician for each decision, on a sliding scale: a low-risk, clearly beneficial treatment needs less than a high-risk one with uncertain benefit. Her agreement to elective surgery therefore needs more scrutiny than her agreement to varnish. The most tempting wrong answer hands the surgical decision to her daughter without first judging her capacity for it.',
+   why: ["Correct. A higher-risk treatment with less certain benefit calls for more capacity than a low-risk, clearly beneficial one.","A surgical choice does not pass to her daughter by default; her capacity for that decision has to be judged, and she stays involved.","Competence is a legal status set by a court; a legally competent adult may still lack capacity for a particular decision.","Capacity is specific to each decision, and the level needed changes with the decision's risk and likely benefit."],
+   cue: 'Capacity is judged decision by decision: more risk and less certain benefit demand more of it.',
    refs: [
      'ICR-14',
      'ICR-13'
@@ -1845,7 +1774,7 @@ const items = [
    concept: 'capacity-four-abilities',
    sec: 'prof-capacity',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-prof-0185',
@@ -1896,7 +1825,7 @@ const items = [
    concept: 'informed-refusal',
    sec: 'prof-consent',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0186',
@@ -1914,22 +1843,12 @@ const items = [
        'Occlusal caries, tooth 19; normal pulp testing'
      ]
    },
-   stem: 'Citing sincere fear of infecting staff, the dentist restricts her filling to a hospital. Under Title III of the Americans with Disabilities Act, as construed in Bragdon v. Abbott, what must support a direct-threat refusal?',
-   choices: [
-     "The dentist's sincere, good-faith belief in an infection risk",
-     'Objective, scientific evidence of a significant risk',
-     "A professional dental association's policy favoring hospital referrals",
-     'Written consensus from the dental staff declining in-office treatment'
-   ],
+   stem: 'Fearing that staff could be infected, the dentist will fill the tooth only in a hospital. Under Title III of the Americans with Disabilities Act, as construed in Bragdon v. Abbott, what must support a direct-threat refusal?',
+   choices: ["A theoretical risk of transmission described in published reports","Objective, scientific evidence showing that the risk posed is significant","The dentist's good-faith judgment, drawn from clinical experience","A policy statement on the risk from a dental professional association"],
    answer: 1,
    fixed: false,
-   ex: "In Bragdon v. Abbott, the Supreme Court held that refusing care as a direct threat under Title III of the Americans with Disabilities Act must rest on objective, scientific evidence of significant risk available to the dentist and profession, not on a good-faith belief. The tempting wrong answer is the dentist's sincere belief, but good faith alone cannot establish a direct threat; the Court vacated and remanded so the lower court could weigh the scientific record rather than finding the dentist liable itself. Note that the Court also treated HIV as a physical impairment from infection and found that patient's HIV limited reproduction without deciding per se disability, while discounting a 1991 professional dental association policy as not coming from a public health authority.",
-   why: [
-     'Good-faith belief is insufficient under Bragdon v. Abbott; a direct-threat claim requires objective, scientific evidence rather than personal conviction.',
-     'Correct. Under Title III of the Americans with Disabilities Act as construed in Bragdon v. Abbott, a direct-threat refusal must rest on objective, scientific evidence of significant risk available to the profession.',
-     'Bragdon discounted a professional dental association policy because it came from a professional body rather than a public health authority; separately, referring solely for HIV is unethical.',
-     "Staff consensus without scientific risk data does not meet Title III's direct-threat test, and the American Dental Association Code calls for treatment decisions on the same basis as other patients."
-   ],
+   ex: "In Bragdon v. Abbott, the Supreme Court held that refusing care as a direct threat must rest on objective, scientific evidence of a significant risk available to the dentist and the profession. A professional association's policy was discounted because it did not come from a public health authority. The most tempting wrong answer is the dentist's experience-based judgment, but belief alone, however sincere, does not meet the test.",
+   why: ["A theoretical risk is not enough; the risk must be significant and shown by objective evidence.","Correct. The refusal must rest on such evidence of significant risk, as available to the dentist and the profession.","A good-faith belief, even a professional's, does not establish a direct threat.","The Court discounted a 1991 dental association policy as coming from a professional body, not a public health authority."],
    cue: 'Bragdon direct threat: objective science, not good-faith belief or association policy.',
    refs: [
      'RM-14',
@@ -1945,7 +1864,7 @@ const items = [
    concept: 'hiv-patient-treatment',
    sec: 'prof-ethics',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0187',
@@ -1964,22 +1883,12 @@ const items = [
      ]
    },
    stem: "Under the ADA Code, how should the dentist manage the patient's exposure and the assistant's role as source?",
-   choices: [
-     'Tell and refer him now; encourage the assistant to cooperate',
-     'Tell and refer him now; compel assistant testing under the Code',
-     'Test the assistant first; tell and refer him only if positive',
-     'Tell him at post-op; encourage the assistant to cooperate'
-   ],
+   choices: ["Tell and refer him now, and encourage the assistant to cooperate","Tell him now, and refer him after the assistant's test results return","Tell him now, run his baseline tests here, and urge her to cooperate","Tell and refer him now, and leave it to the assistant to volunteer"],
    answer: 0,
    fixed: false,
-   ex: "Under Code 2.E, whenever a patient may have been exposed to blood or potentially infectious material in the office, the dentist must immediately inform the patient of the need for postexposure evaluation and refer the patient right away to a qualified practitioner, regardless of bloodborne status. Because a staff member rather than the dentist is the source, Code 2.E directs the dentist to urge cooperation from that employee during the patient's evaluation. The tempting wrong answer is compelling assistant testing under the Code, but only when the dentist is the source does Code 2.E require sharing status and submitting to testing; staff consent and employee exposures fall separately under OSHA's Bloodborne Pathogens standard and state law.",
-   why: [
-     'Correct. Code 2.E requires immediate notice and referral for the exposed patient, and when a staff member is the source, encouraging that person to cooperate.',
-     'Telling and referring right away is required, but Code 2.E does not compel a staff member to test; employee testing consent is governed by law, not this professional code.',
-     'Delays patient notice and conditions it on test results; Code 2.E applies regardless of bloodborne pathogen status.',
-     "Encouraging cooperation is correct, but waiting until the post-op visit breaks Code 2.E's duty to inform and refer immediately."
-   ],
-   cue: 'Patient exposed to staff blood: tell now, refer now, encourage staff cooperation.',
+   ex: "Code 2.E requires the dentist to tell an exposed patient at once and refer the patient immediately to a qualified practitioner for postexposure services, whatever anyone's bloodborne pathogen status. When a staff member is the source, the dentist should encourage that person to cooperate. The most tempting wrong answer delays referral until source results return, which breaks the requirement to act immediately.",
+   why: ["Correct. Notice and referral are immediate, and a staff member who is the source is encouraged to cooperate.","Referral has to be immediate and does not wait for the source's results.","The Code calls for immediate referral to a qualified practitioner for postexposure services, which this skips.","Waiting for her to offer falls short of the Code's direction to encourage the source to cooperate."],
+   cue: 'Patient exposed to staff blood: tell now, refer now, encourage the staff member to cooperate.',
    refs: [
      'ETH-16'
    ],
@@ -1993,7 +1902,7 @@ const items = [
    concept: 'patient-exposure-duty',
    sec: 'prof-ethics',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0188',
@@ -2001,21 +1910,11 @@ const items = [
    type: 'mcq',
    fmt: 'least',
    stem: 'A patient asks why some record releases require her signature while others do not. Under HIPAA, which of the following disclosures is LEAST likely to require her valid written authorization?',
-   choices: [
-     'Sending visit dates to her employer to complete a leave form',
-     'Mailing a third-party paid cosmetic-whitening advertisement to patients',
-     'Sharing psychotherapy notes stored in her integrated health record',
-     'Sending bitewings to a periodontist for referral treatment'
-   ],
+   choices: ["Sending visit dates to her employer to complete a leave form","Mailing a third-party paid cosmetic-whitening advertisement to patients","Sharing psychotherapy notes kept separate from her medical record","Sending bitewings to a periodontist for referral treatment"],
    answer: 3,
    fixed: false,
-   ex: "Under HIPAA, a practice may disclose protected health information without written authorization for its own billing, operations, or care—and to another provider for that provider's treatment activities, such as sending bitewings to a periodontist on referral. The other three uses fall outside treatment, payment, and operations and require valid written authorization. The tempting wrong answer is the employer leave form, which sounds routine to patients, yet employment documentation is not treatment, payment, or operations and still needs written authorization.",
-   why: [
-     'Employment leave forms are not treatment, payment, or operations, so HIPAA requires a valid written authorization before disclosure.',
-     'Non-face-to-face marketing (not a nominal promotional gift or current-drug refill reminder) requires valid written authorization under HIPAA, and must note if a third party pays.',
-     'HIPAA explicitly requires a valid written authorization to disclose psychotherapy notes outside narrow exceptions.',
-     "Correct. Sharing radiographs with another provider for treatment activities is permitted without written authorization under HIPAA's treatment rule."
-   ],
+   ex: "HIPAA lets a practice send protected health information to another provider for that provider's treatment, such as bitewings to a periodontist on referral, without written authorization. Employer forms and third-party-paid marketing fall outside treatment, payment and operations, and psychotherapy notes carry their own authorization requirement. The most tempting wrong answer is the employer leave form, which sounds routine but still needs authorization.",
+   why: ["An employer's leave form is not treatment, payment or operations, so a valid written authorization is required.","Marketing of this kind requires a valid written authorization, which must also say that a third party pays.","HIPAA requires a valid written authorization to disclose psychotherapy notes.","Correct. Disclosure to another provider for that provider's treatment is permitted without written authorization."],
    cue: 'Specialist referral is treatment (no auth); leave forms, paid ads, and psychotherapy notes need auth.',
    refs: [
      'HPA-4',
@@ -2031,7 +1930,7 @@ const items = [
    concept: 'employer-request-authorization',
    sec: 'prof-privacy',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0189',
@@ -2047,7 +1946,7 @@ const items = [
    ],
    answer: 2,
    fixed: false,
-   ex: "HIPAA's right-of-access fee rule limits a practice to a reasonable, cost-based fee drawn from a closed list: copying labor, supplies for paper (or requested portable media), postage if mailed, and preparing an agreed-upon summary or explanation. Search and retrieval time is not on that permitted list, so charging for it violates federal HIPAA rules. The tempting wrong answer is copying labor, which sounds like general staff time, yet labor strictly for copying is permitted whereas searching and retrieving the chart is not. Separately, HIPAA's text does not address unpaid bills; the obligation to release copies regardless of an unpaid balance stems from the American Dental Association Code, not federal HIPAA.",
+   ex: "HIPAA's right-of-access fee rule limits a practice to a reasonable, cost-based fee drawn from a closed list: copying labor, supplies for paper (or requested portable media), postage if mailed, and preparing an agreed-upon summary or explanation. Search and retrieval time is not on that permitted list, so charging for it violates federal HIPAA rules. The tempting wrong answer is copying labor, which sounds like general staff time, yet labor strictly for copying is permitted whereas searching and retrieving the chart is not. Her unpaid balance is no reason to refuse the copies: non-payment is not among HIPAA's grounds for denying access.",
    why: [
      "Copying labor for requested paper or electronic records is explicitly allowed in HIPAA's reasonable, cost-based fee.",
      "Paper supplies used to create requested paper copies are explicitly allowed under HIPAA's fee rule.",
@@ -2069,13 +1968,13 @@ const items = [
    concept: 'records-copy-unpaid-balance',
    sec: 'prof-records',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0190',
    lec: 'prof',
    type: 'mcq',
-   stem: "On April 1, an office receives a patient's written request for a copy of her dental record. On April 28, it sends her a written reason for delay and an expected completion date. On May 25, staff propose a second 15-day extension. Under federal HIPAA, what is the latest date allowed to act?",
+   stem: "On April 1, 2026, an office receives a patient's written request for a copy of her dental record. On April 28, it sends her a written reason for delay and an expected completion date. On May 25, staff propose a second 15-day extension. Under federal HIPAA, what is the latest date allowed to act?",
    choices: [
      'May 1',
      'May 31',
@@ -2084,7 +1983,7 @@ const items = [
    ],
    answer: 1,
    fixed: true,
-   ex: 'Under federal HIPAA, a practice must act on a right-of-access request within 30 days—here, May 1 (April has 30 days, so April 1 plus 30 days is May 1). Because the office sent a timely written reason and expected date on April 28 (day 27), it validly invoked the single allowed extension of up to 30 more days, setting a final deadline of May 31. The tempting wrong answer is June 15, which wrongly adds the proposed second 15-day extension; HIPAA permits only one extension on an access request. State laws may require a shorter turnaround.',
+   ex: 'Under federal HIPAA, a practice must act on a right-of-access request within 30 days—here, May 1 (April has 30 days, so April 1 plus 30 days is May 1). Because the office sent a timely written reason and expected date on April 28 (day 27), it validly invoked the single allowed extension of up to 30 more days, setting a final deadline of May 31. The tempting wrong answer is June 15, which wrongly adds the proposed second 15-day extension; HIPAA permits only one extension on an access request. State laws may require a shorter turnaround. A 2026 final rule cuts the first period to 15 days, with compliance required from July 19, 2027.',
    why: [
      'Uses only the initial 30-day deadline and ignores the valid April 28 written extension sent within those first 30 days.',
      'Correct. April 1 plus 30 days is May 1, and one timely written 30-day extension pushes the federal ceiling to May 31, with no second extension allowed.',
@@ -2107,45 +2006,21 @@ const items = [
    concept: 'access-request-deadline',
    sec: 'prof-privacy',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0191',
    lec: 'prof',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 51 years old',
-     cc: '"My lower filling broke yesterday." (1 day)',
-     hx: [
-       'Controlled type 2 diabetes; metformin 500 mg daily',
-       'No known drug allergies; nonsmoker'
-     ],
-     findings: [
-       'BP 124/78 mm Hg; pulse 70 bpm',
-       'Composite placed on tooth 19; typed "tooth 30" in electronic record'
-     ]
-   },
-   stem: 'The visit ended without a patient complaint or legal notice. Under AAPD recordkeeping guidance, how should this error be corrected?',
-   choices: [
-     'Add a separate clarifying entry in the record',
-     'Edit the original note to replace tooth 30 with 19',
-     'Delete the signed entry and enter a clean replacement note',
-     'Secure the record unchanged and omit any correcting entry'
-   ],
+   pbox: {"patient":"Male, 11 years old","cc":"Mother: \"His lower filling broke yesterday.\" (1 day)","hx":["Mild asthma; albuterol inhaler as needed","No known drug allergies"],"findings":["BP 108/68 mm Hg; pulse 80 bpm","Composite placed on tooth 19; typed \"tooth 30\" in electronic record"]},
+   stem: 'The visit ended without a complaint or legal notice. Under AAPD recordkeeping guidance, how should the charting error be corrected?',
+   choices: ["Add a separate, dated and signed entry correcting the tooth number to 19","Strike through \"30\" in the original note and type \"19\" beside it","Tell the family at the next visit and amend the chart if they ask","Set a pop-up alert naming tooth 19 and leave the record as it is"],
    answer: 0,
    fixed: false,
-   ex: 'AAPD recordkeeping guidance advises correcting an electronic dental record by adding a separate clarifying or correcting entry rather than altering or removing the original note; this is professional guidance rather than a statute, though it reflects the standard medicolegal approach. The tempting wrong answer is securing the record without adding any entry, which applies only after a patient complaint, notice letter, or pending legal action. Because no dispute or claim exists here, the inaccuracy should be openly corrected with a separate entry.',
-   why: [
-     'Correct. With no complaint or pending legal action, AAPD guidance directs clinicians to correct electronic records using a separate clarifying or correcting entry.',
-     'Overwriting the original note alters the existing record rather than preserving an audit trail through a separate correcting entry.',
-     'Removing the signed entry obscures the chart history instead of documenting the correction separately.',
-     'Freezing the chart with zero additions is reserved for after a complaint, notice letter, or pending legal action—not routine pre-claim charting errors.'
-   ],
-   cue: 'Electronic error before any claim: separate clarifying entry. After a claim: lock and touch nothing.',
-   refs: [
-     'REC-3',
-     'RM-9'
-   ],
+   ex: 'AAPD recordkeeping guidance corrects an electronic record by adding a separate clarifying or correcting entry. The most tempting wrong answer strikes through the number, which is the method for paper records. After a complaint, or once legal action is known to be pending, the record should not be altered at all.',
+   why: ["Correct. In an electronic record, the error is fixed with a separate clarifying or correcting entry.","A single line through the error is the paper-record method; an electronic record takes a separate entry.","Waiting to be asked leaves a known error in a record that must be accurate.","An alert does not correct the dental record itself, which needs a clarifying or correcting entry."],
+   cue: 'Paper: one line, initials, date. Electronic: separate correcting entry. After a claim: do not alter.',
+   refs: ["REC-3","REC-1","RM-9"],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
@@ -2156,7 +2031,7 @@ const items = [
    concept: 'secure-chart-after-claim',
    sec: 'prof-risk',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0192',
@@ -2205,7 +2080,7 @@ const items = [
    concept: 'patient-selection-discrimination',
    sec: 'prof-ethics',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0193',
@@ -2253,7 +2128,7 @@ const items = [
    concept: 'emergency-care-arrangements',
    sec: 'prof-ethics',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0194',
@@ -2302,29 +2177,19 @@ const items = [
    concept: 'referral-and-return',
    sec: 'prof-referral',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0195',
    lec: 'prof',
    type: 'mcq',
    stem: "A 57-year-old dentist develops a progressive neurological condition causing fine hand tremor that might endanger patients or staff during surgery. Under the ADA Code, what is the dentist's ethical obligation regarding continued practice?",
-   choices: [
-     'Stop practicing dentistry completely and permanently close the clinic',
-     'Continue unrestricted practice until a patient is actually harmed',
-     'Inform every scheduled patient of the specific medical diagnosis',
-     'Limit practice using qualified medical advice to safe areas'
-   ],
+   choices: ["Limit surgery as far as the dentist's own judgment of the tremor suggests","Continue surgery with an experienced assistant and reassess each year","Suspend surgery until the state dental board grants a formal clearance","Limit practice as a qualified physician advises, and keep being monitored"],
    answer: 3,
    fixed: false,
-   ex: 'Under Advisory Opinion 2.D.1 of the ADA Code, a dentist who develops a disease or impairment that might endanger patients or staff must consult a qualified physician or other authority and limit practice to areas that do not pose a risk, monitoring the condition and adding restrictions as needed. The tempting wrong answer is stopping practice completely, but the Code does not require abandoning all dental practice or telling every patient the diagnosis—it calls for tailoring activities safely on qualified advice. Remember that the ADA Code governs membership conduct (censure, suspension, or expulsion) and is separate from state licensing-board law.',
-   why: [
-     'Overstates Advisory Opinion 2.D.1; the Code does not require stopping practice altogether, only limiting activities to areas that do not endanger patients or staff.',
-     'Waiting for patient harm violates the ethical duty to limit endangering activities once advised by a qualified physician or other authority.',
-     'Advisory Opinion 2.D.1 does not require disclosing the personal medical diagnosis to every scheduled patient.',
-     'Correct. Advisory Opinion 2.D.1 directs the dentist to consult a qualified physician or other authority, restrict practice to safe areas, and monitor the condition.'
-   ],
-   cue: 'Code 2.D.1 self-impairment: consult qualified physician, limit to safe areas, monitor—not automatic retirement.',
+   ex: 'Under Advisory Opinion 2.D.1, a dentist with a disease or impairment that might endanger patients or staff must take advice from a qualified physician or other authority, limit practice to safe areas, and keep monitoring the condition. The most tempting wrong answer relies on the dentist\'s own judgment, which leaves out the required consultation. The ADA Code binds ADA members and is separate from state licensing law.',
+   why: ["The opinion calls for consultation and advice from a qualified physician or other authority, not self-assessment alone.","This skips both the qualified advice and the limits on risky areas that the opinion calls for.","The ADA Code is a professional code, not a board rule; it sets no state clearance step and does not require stopping altogether.","Correct. With qualified advice, the dentist limits practice to areas that do not endanger patients or staff and keeps watching the condition."],
+   cue: 'Impaired dentist: get qualified advice, limit practice to safe areas, keep monitoring.',
    refs: [
      'ETH-15',
      'ETH-2'
@@ -2339,7 +2204,7 @@ const items = [
    concept: 'impaired-colleague',
    sec: 'prof-referral',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0196',
@@ -2376,7 +2241,7 @@ const items = [
    concept: 'consent-is-a-process',
    sec: 'prof-consent',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0197',
@@ -2428,7 +2293,7 @@ const items = [
    concept: 'consent-scope-change',
    sec: 'prof-consent',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0198',
@@ -2477,7 +2342,7 @@ const items = [
    concept: 'emergency-exception',
    sec: 'prof-consent',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0199',
@@ -2528,7 +2393,7 @@ const items = [
    concept: 'surrogate-substituted-judgment',
    sec: 'prof-capacity',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0200',
@@ -2536,22 +2401,12 @@ const items = [
    type: 'mcq',
    fmt: 'not',
    stem: 'Regarding minor consent to dental care in the United States, which statement is NOT accurate?',
-   choices: [
-     'Emancipated minors assume responsibility for their own health care',
-     'Mature minor consent statutes exist in every U.S. state',
-     'Granting emancipation usually involves a court order',
-     'Any age threshold for minor consent varies across states'
-   ],
+   choices: ["Emancipated minors generally assume responsibility for their own care","Mature minor status is typically granted by a parent's written waiver","Emancipation of a minor usually requires an order from a court","Age limits for a minor's own consent tend to differ between states"],
    answer: 1,
    fixed: false,
-   ex: "Laws governing minors' capacity to consent vary from state to state, and none of the self-consent categories is present in every state's statutes. Mature minor rules apply only in some states to minors meeting statutory capacity criteria, making the claim that every state enacts them inaccurate. The tempting wrong pick is that emancipation usually involves a court order, which accurately reflects the general pattern even though exact criteria differ by state.",
-   why: [
-     "Accurate under AAPD guidance; emancipated minors consent independently without a parent's approval and oversee their own care.",
-     'Correct. Mature minor exceptions exist only in some states, and no minor self-consent category appears in every state.',
-     'Accurate general rule; although criteria vary by state, emancipation typically requires a court order.',
-     'Accurate legal principle; no single age of consent is national because minor-consent laws differ by state.'
-   ],
-   cue: 'Minor self-consent rules (emancipated, mature, age) are all state-by-state; none is in every state.',
+   ex: "Some states let mature minors consent when they meet statutory criteria of capacity, so a parent's waiver is not what creates that status. Emancipation usually requires a court order, and emancipated minors take responsibility for their own care. These categories and any age of consent vary by state. The most tempting wrong pick is the court-order statement, which is accurate as a general rule.",
+   why: ["Accurate; emancipated minors need no parental permission and take responsibility for their own care.","Correct. Where a state recognizes it, a mature minor qualifies by meeting statutory criteria of capacity, not by parental waiver.","Accurate; emancipation usually requires a court order, although criteria depend on the state.","Accurate; any age of consent for minors varies from state to state."],
+   cue: 'Emancipated: usually by court order. Mature minor: state statute and capacity criteria. All vary by state.',
    refs: [
      'ICR-20'
    ],
@@ -2565,7 +2420,7 @@ const items = [
    concept: 'emancipated-minor',
    sec: 'prof-capacity',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0201',
@@ -2614,7 +2469,7 @@ const items = [
    concept: 'behavior-guidance-consent',
    sec: 'prof-capacity',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0202',
@@ -2651,29 +2506,19 @@ const items = [
    concept: 'record-correction',
    sec: 'prof-records',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0203',
    lec: 'prof',
    type: 'mcq',
    stem: "Under AAPD recordkeeping guidance, which practice properly maintains a patient's dental chart?",
-   choices: [
-     "Adding the author's initials or name to each entry",
-     "Combining siblings' visits in one shared family chart",
-     "Writing subjective impressions of a parent's demeanor",
-     'Omitting acknowledgment of the privacy notice receipt'
-   ],
+   choices: ["Entering the initials of whoever writes each progress note","Keeping one shared health history for siblings seen together","Filing normal radiographs without a written interpretation","Storing signed consent forms in the office's billing files"],
    answer: 0,
    fixed: false,
-   ex: "AAPD specifies that every chart entry should identify the person making the note with their initials or name, keeping the record authentic and linked to its author. The tempting wrong answer is combining siblings' visits in one family chart, which violates AAPD's rule that each patient must have an individual dental record. Charts must also stay objective and retain the patient's privacy-notice receipt acknowledgment.",
-   why: [
-     "Correct. AAPD says every entry needs its author's name or initials.",
-     'Violates the individual-record rule; AAPD specifies that every patient should have a separate dental record.',
-     'Conflicts with objectivity; AAPD states the dental record must remain accurate, legible, and objective rather than opinionated.',
-     'Drops a core item; AAPD lists the Notice of Privacy Practices acknowledgment as part of the record.'
-   ],
-   cue: 'One patient, one objective chart; every note names or initials its author.',
+   ex: "AAPD recordkeeping guidance asks that every entry carry the initials or name of the person making it, in an individual record for each patient. Radiographs are recorded with their interpretation, and consent is part of the record. The most tempting wrong answer is the shared sibling history, which breaks the individual-record rule.",
+   why: ["Correct. Each entry should carry the initials or name of the person making it.","Each patient needs an individual record, so siblings should not share one history.","Radiographs belong in the record together with their interpretation.","Consent is a core component of the dental record, so it belongs in the patient's chart."],
+   cue: 'One patient, one record; every entry names its author; every image has an interpretation.',
    refs: [
      'REC-1'
    ],
@@ -2687,7 +2532,7 @@ const items = [
    concept: 'record-components',
    sec: 'prof-records',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0204',
@@ -2724,29 +2569,19 @@ const items = [
    concept: 'record-retention',
    sec: 'prof-records',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0205',
    lec: 'prof',
    type: 'mcq',
    stem: 'A dental practice hires an outside IT company to store and back up electronic patient charts containing protected health information. Under HIPAA, what must be in place before any charts are transferred?',
-   choices: [
-     'Written authorization signed by each active patient',
-     'Verbal pledge to safeguard the uploaded chart files',
-     'Written vendor contract signed after initial upload',
-     'Written contract setting allowed uses of the data'
-   ],
+   choices: ["Written authorization from each active patient for off-site storage","Written service agreement fixing the vendor's fees and system uptime","Written confidentiality pledges signed by the vendor's technicians","Written contract limiting how the vendor may use and disclose the data"],
    answer: 3,
    fixed: false,
-   ex: "An outside IT vendor storing electronic charts maintains protected health information on the practice's behalf, making it a business associate under HIPAA. Prior to transmitting data, the practice needs written assurances inside a business associate contract defining allowable and required uses and blocking impermissible ones. The tempting wrong answer is written authorization from every patient, which HIPAA does not require for routine health care operations such as data backup.",
-   why: [
-     'Confuses a vendor contract with patient authorization; HIPAA lets practices handle health care operations without individual written authorizations.',
-     'Relies on an informal promise; HIPAA requires satisfactory assurance documented in a written business associate contract.',
-     'Misses the timing requirement; the written business associate contract must be executed before transferring protected health information.',
-     'Correct. A business associate needs a written contract beforehand establishing permitted and required uses and disclosures.'
-   ],
-   cue: 'Outside vendor with PHI = written BAA BEFORE sharing, not patient forms or afterthoughts.',
+   ex: "An outside company that stores electronic charts maintains protected health information on the practice's behalf, which makes it a business associate. Before sharing the data, the practice needs a written business associate contract that sets the permitted uses and disclosures. The most tempting wrong answer collects patient authorizations, which does not replace that contract.",
+   why: ["Patient signatures are not what HIPAA asks for when a vendor works on the practice's behalf, and they do not replace the contract.","Price and uptime terms give no assurance that the vendor will safeguard patient information or limit its use.","Pledges from individual technicians do not replace a written business associate contract with the company.","Correct. The company is a business associate, so a written contract setting its permitted uses comes before any data is shared."],
+   cue: 'Outside vendor holding PHI: business associate contract first; patient forms and service terms do not replace it.',
    refs: [
      'HPA-2',
      'HPA-4'
@@ -2761,7 +2596,7 @@ const items = [
    concept: 'business-associate',
    sec: 'prof-privacy',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0206',
@@ -2810,41 +2645,19 @@ const items = [
    concept: 'family-involvement',
    sec: 'prof-privacy',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0207',
    lec: 'prof',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 4 years old',
-     cc: '"His front teeth are brown" (6 months)',
-     hx: [
-       'First dental visit',
-       'Lives 2 hours away; no car',
-       'No known drug allergies'
-     ],
-     findings: [
-       'Rampant decay, maxillary primary incisors',
-       'Mild gingivitis; no swelling'
-     ]
-   },
-   stem: 'The mother says she thought baby teeth did not need fillings. Under AAPD guidance on dental neglect, what should the dentist do first?',
-   choices: [
-     'Explain the decay, needed care, and how to access treatment',
-     'Report suspected dental neglect based on the extensive decay',
-     'Reschedule for routine recall once she buys reliable transit',
-     'Have her sign a refusal form before giving care options'
-   ],
+   pbox: {"patient":"Male, 4 years old","cc":"\"His front teeth are brown\" (mother, 6 months)","hx":["First dental visit","Lives 2 hours away; no car","No known drug allergies"],"findings":["Rampant decay, maxillary primary incisors","Mild gingivitis; no swelling"]},
+   stem: 'Under AAPD guidance on dental neglect, what should the dentist do first?',
+   choices: ["Explain the extent of the decay, the care needed and how to get it","Report suspected dental neglect to child protective services now","Place fluoride varnish and revisit treatment at a 6-month recall","Hand her a pediatric referral and report if the visit is missed"],
    answer: 0,
    fixed: false,
-   ex: "Under AAPD guidance, dental neglect involves willful failure despite adequate access, and a parent is considered negligent only after being properly told the condition's nature and extent, the specific treatment needed, and how to obtain it. Lack of knowledge and transportation barriers must be separated from willful failure, and severe early childhood caries alone is not neglect. The tempting wrong answer is reporting immediately for extensive decay, which confuses disease severity with informed, willful inaction. AAPD guidance is professional policy, and statutory definitions of neglect vary by state.",
-   why: [
-     'Correct. Before considering neglect, the dentist must inform the caregiver about the decay, required care, and access options.',
-     'Extensive caries alone does not meet the AAPD definition without prior counseling, access, and willful failure.',
-     'Postponing counseling leaves the parent uninformed and fails to help her address the transportation barrier.',
-     'Refusal cannot come before the parent has been informed about the condition, needed treatment, and care options.'
-   ],
+   ex: "AAPD guidance defines dental neglect as willful failure to seek and follow through with needed care despite adequate access. A parent is considered negligent only after being properly told the nature of the condition, the treatment needed and how to get it, and barriers such as transportation are separated from willfulness. The most tempting wrong answer is reporting now, which treats severe disease as proof of neglect.",
+   why: ["Correct. A parent is considered negligent only after being told about the condition, the treatment needed and how to obtain it.","Extensive decay alone is not neglect; willful failure cannot be judged before she is informed and access is considered.","This leaves her uninformed about how extensive the decay is, what care is needed and how to obtain it.","A referral with a threat of report skips the explanation and ignores barriers such as having no car."],
    cue: 'Rampant decay alone is not neglect: educate on extent, care, and access before labeling failure willful.',
    refs: [
      'ABU-7',
@@ -2860,7 +2673,7 @@ const items = [
    concept: 'dental-neglect-definition',
    sec: 'prof-abuse',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-prof-0208',
@@ -2879,22 +2692,12 @@ const items = [
        'Shifting explanations from the son'
      ]
    },
-   stem: 'State law mandates reporting suspected elder abuse. The dentist suspects the son of neglect and abuse and reports to adult protective services. Under HIPAA, what about telling the son?',
-   choices: [
-     "Obtain the son's signed authorization before reporting",
-     'Inform the son promptly because he is the legal proxy',
-     'Prove the abuse occurred before notifying any agency',
-     'Skip informing the son when he may be the abuser'
-   ],
+   stem: 'State law requires reporting suspected elder abuse. The dentist suspects the son and reports to adult protective services. Under HIPAA, which statement about telling the son is accurate?',
+   choices: ["He must be told promptly, as he is the patient's legal representative","Telling him may wait until adult protective services closes its case","Telling him is barred, as HIPAA keeps abuse reports from all relatives","Telling him may be omitted if it is not in the patient's best interest"],
    answer: 3,
    fixed: false,
-   ex: "When disclosing adult abuse or neglect to an authorized government agency under HIPAA, a provider generally must promptly inform the patient (or personal representative), except when doing so risks serious harm or when the personal representative is reasonably believed responsible for the abuse or neglect and notice would not be in the patient's best interest. Here the dentist suspects the son, who is the proxy, of neglect (missed essential care and hygiene) and abuse, so notice may be withheld. The tempting wrong answer is promptly informing the son because of his proxy status, which overlooks that exception. Mandatory reporting itself is governed by state law, and NIA notes reporters need not prove abuse.",
-   why: [
-     'HIPAA permits disclosure to an authorized agency without authorization when state law requires reporting.',
-     'Although HIPAA normally calls for prompt notice, an exception covers a proxy reasonably suspected of the abuse.',
-     'Reporters do not need to prove abuse before reporting; investigators determine what occurred.',
-     'Correct. HIPAA allows withholding notice when the personal representative is suspected of abuse and notice harms best interest.'
-   ],
+   ex: "After reporting abuse of an adult, a provider normally must tell the patient or personal representative promptly. Notice to a representative may be withheld if the provider reasonably believes that person is responsible for the abuse or neglect and telling him would not serve the patient's best interest. The most tempting wrong answer tells the son because he is the proxy, which overlooks this exception.",
+   why: ["Prompt notice is the usual rule, but an exception covers a representative reasonably believed responsible for the abuse.","HIPAA does not tie notice to the end of an agency investigation; when notice is due, it is due promptly.","HIPAA sets no blanket ban on telling relatives; the exception turns on suspected responsibility and the patient's interests.","Correct. A representative reasonably believed responsible need not be told when telling him would not serve the patient."],
    cue: 'Adult abuse report: normally tell the patient, EXCEPT if it risks harm or the proxy is the suspected abuser.',
    refs: [
      'HPA-11',
@@ -2912,7 +2715,7 @@ const items = [
    concept: 'elder-abuse-reporting',
    sec: 'prof-abuse',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0209',
@@ -2931,23 +2734,13 @@ const items = [
        'BP 120/76 mmHg'
      ]
    },
-   stem: "When scheduling her new-patient medical history, a private dental office asks her to bring her husband to interpret. Under the Americans with Disabilities Act, what is the office's obligation?",
-   choices: [
-     'Provide a qualified sign language interpreter for the visit',
-     'Require her husband to attend as her accompanying interpreter',
-     'Skip providing an aid because private offices are exempt',
-     'Limit interpreter access only to emergencies or surgery'
-   ],
+   stem: "She books a new-patient visit that includes a full medical history. Under the Americans with Disabilities Act, how should the private dental office handle communication?",
+   choices: ["Arrange a sign language interpreter for the history visit","Rely on written notes and forms for the history in place of signing","Have her husband interpret, as a relative familiar with her signing","Have her book an interpreter herself and send in the receipt"],
    answer: 0,
    fixed: false,
-   ex: "Under Title III of the Americans with Disabilities Act, a private health care office serving the public is a place of public accommodation and must provide auxiliary aids for effective communication. For a patient who uses sign language, an interpreter is generally needed when taking a medical history, and the office cannot require the patient to bring someone to interpret. The tempting wrong answer is requiring her husband, but an accompanying adult may interpret only under narrow circumstances such as the patient's own request—never because the office demands it.",
-   why: [
-     "Correct. An interpreter is generally required for a sign-language user's medical history, and the office must provide it.",
-     'Covered entities may never require a patient to bring an accompanying adult or family member to interpret.',
-     'Private health care offices serving the public fall under Title III as places of public accommodation.',
-     'Interpreter access is not limited to emergencies; taking a routine medical history generally calls for one.'
-   ],
-   cue: 'Americans with Disabilities Act Title III: office provides the aid; never force the patient to bring an interpreter.',
+   ex: "A private dental office serving the public falls under Title III of the Americans with Disabilities Act and must provide auxiliary aids for effective communication. A sign-language user's medical history generally calls for an interpreter, and the office cannot require her to bring one. The most tempting wrong answer uses her husband, who may interpret at her own request but not at the office's direction.",
+   why: ["Correct. A sign-language user's medical history generally calls for an interpreter, and the office provides it.","Written notes fall short here, since an interpreter is generally needed for a signer's medical history.","The office may not make her bring someone to interpret; an accompanying adult may do so at her own request.","This shifts the office's duty onto her, and the office cannot require her to bring an interpreter."],
+   cue: 'Title III: the office supplies the aid that fits her; a relative interprets at her request, not the office\'s.',
    refs: [
      'COM-14',
      'RM-13'
@@ -2962,41 +2755,19 @@ const items = [
    concept: 'deaf-patient-interpreter',
    sec: 'prof-communication',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0210',
    lec: 'prof',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 82 years old',
-     cc: '"My bridge feels rough" (3 weeks)',
-     hx: [
-       'Mild hearing loss; lip-reads',
-       'Atrial fibrillation; apixaban',
-       'Lives independently; drives himself'
-     ],
-     findings: [
-       'Chipped porcelain, tooth 19',
-       'Mild plaque along gingival margins'
-     ]
-   },
+   pbox: {"patient":"Male, 82 years old","cc":"\"My bridge feels rough\" (3 weeks)","hx":["Mild hearing loss","Atrial fibrillation; apixaban","Lives independently; drives himself"],"findings":["Chipped porcelain, tooth 19","Mild plaque along gingival margins"]},
    stem: 'During the consultation, he struggles to hear while the dentist types facing the monitor. According to NIA guidance, which adjustment best improves communication?',
-   choices: [
-     'Raise voice volume sharply while finishing the chart notes',
-     'Keep speaking from behind the chair using simpler words',
-     'Face him at eye level and speak in a normal tone',
-     'Call him by a warm nickname and cut off long answers'
-   ],
-   answer: 2,
+   choices: ["Face him at eye level and speak in a normal tone","Face him at eye level and speak in a raised voice","Lean close to one ear and speak in a normal tone","Lean close to one ear and speak in a raised voice"],
+   answer: 0,
    fixed: false,
-   ex: 'For patients with hearing loss, NIA advises speaking clearly in a normal tone and facing the person directly at eye level so they can read lips and catch visual clues. NIA also advises not talking while typing or with your back turned, avoiding familiar terms like "dear," and letting patients finish without interruption. The tempting wrong answer is raising voice volume sharply, which distorts speech sounds and can sound angry while leaving the dentist facing away. This guidance is recommended practice, not law.',
-   why: [
-     'Shouting distorts speech sounds and can seem angry; typing while talking also blocks visual cues.',
-     'Speaking from behind the chair prevents face-to-face contact, lip-reading, and visual cues.',
-     'Correct. Eye-level face-to-face contact supports lip-reading, and a normal tone keeps speech clear.',
-     'NIA recommends formal address by default and warns that interrupting reduces what patients reveal.'
-   ],
+   ex: 'NIA advises speaking clearly in a normal tone and facing a person with hearing loss directly at eye level so they can lip-read or pick up visual cues. It also advises against talking while typing. The most tempting wrong answer raises the voice, which distorts speech sounds and can seem angry.',
+   why: ["Correct. Facing him at eye level supports lip-reading and visual cues, and a normal tone keeps speech clear.","A raised voice distorts speech sounds and can seem angry, even when he can see the speaker's face.","The tone is right, but speaking into one ear takes away the face-to-face view needed for visual cues.","This loses the face-to-face view and adds a raised voice, which distorts speech sounds."],
    cue: 'Older adult hearing loss: normal tone, eye level, face to face—never shout or talk while typing.',
    refs: [
      'COM-16',
@@ -3012,7 +2783,7 @@ const items = [
    concept: 'older-patient-communication',
    sec: 'prof-communication',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0211',
@@ -3031,23 +2802,13 @@ const items = [
        'Moderate subgingival calculus'
      ]
    },
-   stem: "Using the 5 R's for an unmotivated smoker, the dentist asks what might get in the way of quitting, such as work stress or coworkers who smoke. Which component is this?",
-   choices: [
-     'Relevance',
-     'Roadblocks',
-     'Rewards',
-     'Repetition'
-   ],
-   answer: 1,
+   stem: "The dentist asks, \"With your bleeding gums in mind, why might quitting matter to you?\" Which of the 5 R's does this question address?",
+   choices: ["Relevance","Risks","Rewards","Roadblocks"],
+   answer: 0,
    fixed: false,
-   ex: "In the 5 R's for tobacco users not ready to quit, Roadblocks focuses on barriers to quitting, such as stress or social triggers. The tempting wrong answer is Relevance, which explores why stopping matters personally to the patient. Rewards highlights benefits of quitting, Risks covers negative consequences of tobacco use, and Repetition means repeating the intervention at every visit with an unmotivated patient.",
-   why: [
-     'Relevance asks why quitting would matter personally, not what obstacles stand in the way.',
-     'Correct. Stress and coworkers who smoke are barriers to quitting, which defines Roadblocks.',
-     'Rewards addresses positive benefits of stopping, whereas the prompt asks about obstacles.',
-     'Repetition means delivering the motivational message again at future visits with unmotivated patients.'
-   ],
-   cue: "5 R's: Relevance (why me), Risks (harms), Rewards (benefits), Roadblocks (barriers), Repetition (each visit).",
+   ex: "In the 5 R's for tobacco users who are not ready to quit, Relevance draws out why quitting matters to the person. Tying the question to his own gums makes it personal. The most tempting wrong answer is Risks, which covers the harms of continuing to use tobacco.",
+   why: ["Correct. The question asks him to say why quitting matters to him personally.","Risks covers the negative consequences of tobacco use; this question asks for his own reason to quit, though it mentions his gums.","Rewards addresses the benefits of stopping rather than why quitting matters to him in particular.","Roadblocks addresses barriers to quitting, such as stress or coworkers who smoke."],
+   cue: "5 R's: Relevance (why it matters to you), Risks (harms), Rewards (benefits), Roadblocks (barriers), Repetition.",
    refs: [
      'BEH-11'
    ],
@@ -3061,7 +2822,7 @@ const items = [
    concept: 'tobacco-5as-5rs',
    sec: 'prof-behavior',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0212',
@@ -3100,29 +2861,19 @@ const items = [
    concept: 'res-ipsa-loquitur',
    sec: 'prof-risk',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-prof-0213',
    lec: 'prof',
    type: 'mcq',
-   stem: 'A patient treated at age 10 had an extraction injury recognized that same day, and years later asks whether the claim is time-barred. Under the usual framework for a minor plaintiff, when does the state statute of limitations begin?',
-   choices: [
-     'Once the patient becomes an adult',
-     'On the original date of treatment',
-     'When a parent first complains aloud',
-     'Only if hidden damage appears later'
-   ],
+   stem: 'A patient treated at age 10 had an extraction injury that was recognized that day. Years later, the patient asks about suing. Which statement about the limitation period is accurate?',
+   choices: ["Minority at the time of treatment may delay its start under state law","The discovery rule may delay its start until the patient is an adult","Federal malpractice law may start it running on the date of treatment","A parent's complaint to the office may set the period running early"],
    answer: 0,
    fixed: false,
-   ex: 'Malpractice limitation periods are determined individually by each state; while the clock generally begins on the treatment date, an exception for minors delays starting the clock until adulthood. The tempting wrong answer is the original date of treatment, which is the general rule for adults rather than minors. The discovery rule addresses injuries whose basis could not be discovered in time, which does not fit an injury recognized the same day, and exact age and year limits depend on state law.',
-   why: [
-     'Correct. Under the minority exception, the limitation clock does not begin until the patient reaches adulthood.',
-     'Date of treatment is the general starting point for adults, but minority delays it.',
-     "A parent's verbal complaint does not trigger the start of a minor's limitation period.",
-     'Waiting for hidden damage reflects the discovery rule, which is unnecessary for an injury recognized immediately.'
-   ],
-   cue: 'State clock: usually starts at treatment; minors wait until adulthood; hidden errors wait for discovery.',
+   ex: 'Each state sets its own malpractice limitation period, which generally runs from the date of treatment. A patient\'s minority can delay its start, but the ages and lengths depend on state law, so no national rule shows whether the claim is time-barred. The most tempting wrong answer is the discovery rule, which concerns injuries that could not be discovered in time.',
+   why: ["Correct. Each state sets its limitation period, and a patient's minority can delay the start.","The discovery rule concerns harm that could not be discovered in time; this injury was recognized that day.","Dental malpractice is a state tort claim, and the limitation period is set by each state.","The period generally runs from the date of treatment, not from a complaint made to the office."],
+   cue: 'The state sets the clock; it generally starts at treatment; minority or a hidden injury can delay it.',
    refs: [
      'RM-6',
      'RM-1'
@@ -3137,7 +2888,7 @@ const items = [
    concept: 'statute-of-limitations-discovery',
    sec: 'prof-risk',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0214',
@@ -3156,23 +2907,13 @@ const items = [
        'No fracture or periapical radiolucency'
      ]
    },
-   stem: 'The patient threatens a malpractice suit. His dentist weighs waiving the unpaid balance versus letting the insurer settle a claim. Under federal NPDB rules, which statement is accurate?',
-   choices: [
-     'An insurer reports a settlement only if malpractice is proven',
-     'An insurer has 90 days to submit a required settlement report',
-     'Waiving an outstanding debt is not a reportable payment',
-     'A dentist has no right to dispute an inaccurate report'
-   ],
-   answer: 2,
+   stem: 'He threatens a malpractice suit. Under federal NPDB rules, which of these events would require a report about the dentist?',
+   choices: ["The insurer paying him to settle his malpractice claim","The dentist waiving the crown's unpaid balance as a goodwill gesture","The patient filing a malpractice suit that is still awaiting trial","The patient sending the office a formal written complaint about care"],
+   answer: 0,
    fixed: false,
-   ex: 'Under 45 CFR part 60, waiving an outstanding debt is not treated as a payment and therefore does not require an NPDB report. By contrast, an insurer that pays a malpractice settlement must report it to both the NPDB and the appropriate state licensing board(s) within 30 days, and a settlement payment creates no presumption that malpractice occurred. The tempting wrong answer is that insurers report only when malpractice is proven, which confuses reporting with liability. Reported practitioners also receive a copy and may dispute report accuracy.',
-   why: [
-     'Insurers must report malpractice settlement payments even without proof of malpractice, and payment creates no presumption of malpractice.',
-     'The federal submission deadline for reportable malpractice payments and board actions is 30 days, not 90 days.',
-     'Correct. Federal NPDB regulations exclude waiving an unpaid balance from reportable malpractice payments.',
-     'Practitioners routinely receive a copy of any filed report and have the right to dispute its accuracy.'
-   ],
-   cue: 'NPDB: debt waiver is NOT a payment; insurer settlements report within 30 days with no presumption of fault.',
+   ex: 'An entity that makes a malpractice payment for a practitioner, in settlement or satisfaction of a claim or judgment, must report it to the NPDB and the state licensing board within 30 days. A reported payment does not presume that malpractice occurred. The most tempting wrong answer is the waived balance, which looks like compensation but is not counted as a payment.',
+   why: ["Correct. An insurer that makes a settlement payment for a practitioner must report it within 30 days.","Waiving an outstanding debt is not treated as a payment, so it need not be reported.","A malpractice report is triggered by a payment, and a pending lawsuit has produced none.","A complaint alone involves neither a malpractice payment nor a licensing action."],
+   cue: 'NPDB: a settlement payment is reported within 30 days; a waived balance is not a payment.',
    refs: [
      'RM-10',
      'RM-11',
@@ -3188,7 +2929,7 @@ const items = [
    concept: 'npdb-queries',
    sec: 'prof-risk',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0215',
@@ -3196,22 +2937,12 @@ const items = [
    type: 'mcq',
    fmt: 'except',
    stem: 'Each of the following complies with federal DEA rules for controlled substances EXCEPT one. Which is the EXCEPTION?',
-   choices: [
-     'Keeping required office controlled-substance inventories at least 2 years for inspection',
-     'Filling refill four on July 12 for a Schedule III order issued January 5',
-     'Delivering a written Schedule II order 5 days after an emergency oral order',
-     'Issuing three 28-day Schedule II orders if allowed, later ones carrying earliest-fill dates'
-   ],
+   choices: ["Keeping required office controlled-substance inventories at least 2 years for inspection","Filling the fourth refill on July 12 of a Schedule III prescription issued January 5","Delivering a written Schedule II prescription 5 days after an emergency oral prescription","Issuing three 28-day Schedule II prescriptions if state law allows, later ones with earliest-fill dates"],
    answer: 1,
    fixed: false,
-   ex: 'Schedule III and IV prescriptions have two separate federal limits: no more than five refills and no filling or refilling more than six months after the issue date. Six months after January 5 is July 5, so filling refill four on July 12 is seven days late even though fewer than five refills were used. The tempting wrong answer is the three 28-day Schedule II orders, which total 84 days—within the 90-day federal maximum when state law allows and the later orders list earliest-fill dates. Two years is the federal minimum retention for required controlled-substance records (states may require longer), and emergency oral Schedule II orders allow 7 days for written follow-up.',
-   why: [
-     'Complies: required controlled-substance inventories and records must be kept at least 2 years for DEA inspection and copying.',
-     'Correct. Six months after January 5 is July 5; refilling on July 12 violates the 6-month limit despite being refill four.',
-     'Complies: after an emergency oral Schedule II order limited to the emergency period, a written order is due within 7 days.',
-     'Complies: three 28-day orders total 84 days (under the 90-day cap) when permitted by state law with earliest-fill dates on later orders.'
-   ],
-   cue: 'Schedule III/IV: 5 refills OR 6 months from issue—whichever comes first. Schedule II split: up to 90 days. Records: 2 years.',
+   ex: 'Schedule III and IV prescriptions have two federal limits: no more than five refills and no refill more than six months after the issue date. Six months after January 5 is July 5, so the July 12 refill is too late. The most tempting wrong answer is the three 28-day Schedule II prescriptions, which total 84 days and fall within the 90-day maximum where state law allows.',
+   why: ["Complies: required controlled-substance inventories and records are kept at least 2 years for DEA inspection.","Correct. Six months after January 5 is July 5, so a July 12 refill breaks the time limit even though it is only the fourth.","Complies: after an emergency oral Schedule II prescription, the written one is due within 7 days.","Complies: the three supplies total 84 days, under the 90-day limit, with earliest-fill dates on the later ones."],
+   cue: 'Schedule III/IV: 5 refills and 6 months, whichever ends first. Schedule II series: up to 90 days.',
    refs: [
      'RM-17',
      'RM-18',
@@ -3228,7 +2959,7 @@ const items = [
    concept: 'dea-prescription-rules',
    sec: 'prof-risk',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-prof-0216',
@@ -3246,23 +2977,13 @@ const items = [
        'Probing depths 2–3 mm'
      ]
    },
-   stem: 'The state permits this preventive service under general supervision. The hygienist negligently caused the laceration while acting within her job duties. Under FDI World Dental Federation policy and respondeat superior, which statement describes the dentist-owner?',
-   choices: [
-     'Retains care responsibility and can face vicarious liability',
-     'Retains care responsibility but cannot face vicarious liability',
-     'Transfers care responsibility but can face vicarious liability',
-     'Transfers care responsibility and cannot face vicarious liability'
-   ],
+   stem: 'The state permits this preventive service under general supervision. Using FDI supervision terms, if the hygienist was negligent, which statement about the off-site dentist-owner is accurate?',
+   choices: ["The owner may be liable as employer for negligence in assigned work","General supervision shifts responsibility for the visit to the hygienist","The owner is not liable unless personally involved in the negligent act","Employer liability requires proof that the owner trained staff carelessly"],
    answer: 0,
-   fixed: true,
-   ex: "Under FDI policy (an international professional statement, not a law), general supervision lets the dentist authorize care without being present, yet clinical responsibility stays with the dentist at every supervision level. Separately, under the tort doctrine of respondeat superior, an employer or supervising dentist can be held vicariously liable for an employee's negligent act committed within the scope of employment. The most tempting wrong answer accepts that care responsibility remains while denying vicarious liability because the dentist was absent, but physical absence does not block respondeat superior when the injury happens during assigned work. Each state's dental practice act decides which tasks are delegable and under which level of supervision.",
-   why: [
-     'Correct. FDI policy keeps responsibility for patient care with the dentist under general supervision, and respondeat superior allows vicarious liability for negligence during job duties.',
-     'Wrongly treats physical absence as a shield from vicarious liability; respondeat superior depends on whether the negligent act occurred within employment duties, not room presence.',
-     'Assumes valid delegation shifts clinical responsibility to the hygienist, contradicting FDI policy that the supervising dentist keeps responsibility for care under every level.',
-     'Mistakes general supervision rules for a liability waiver; neither FDI policy nor respondeat superior transfers care responsibility or bars employer liability here.'
-   ],
-   cue: 'Delegation moves the task, never responsibility; scope-of-employment negligence can still reach the employer.',
+   fixed: false,
+   ex: "Under general supervision, as FDI policy defines it, the dentist authorizes care without needing to be present, and delegating it does not transfer responsibility for the patient. Respondeat superior also lets an employer be held liable for an employee's negligence within the scope of employment. The most tempting wrong answer moves responsibility to the hygienist because the dentist was away.",
+   why: ["Correct. An employer can be held liable for an employee's negligence within the scope of employment.","The dentist stays responsible for care at every supervision level, even after handing off a task.","Vicarious liability does not require the employer to take part; it follows work done within the job.","Respondeat superior turns on a negligent act within the job, not on proof that the employer trained badly."],
+   cue: 'Delegation moves the task, not the responsibility; job-scope negligence can reach the employer.',
    refs: [
      'PM-1',
      'PM-2',
@@ -3284,22 +3005,12 @@ const items = [
    id: 'b-prof-0217',
    lec: 'prof',
    type: 'mcq',
-   stem: 'An ADA-member dentist pays a local magazine a flat monthly fee for promotional ads; every statement is factually true. Under the ADA Code of Professional Conduct, which proposed advertisement violates the Code?',
-   choices: [
-     'Mailing practice announcements directly to local residents',
-     'Listing exam fees despite a stricter component society code',
-     'Posting a negative HIV test result without further context',
-     'Running repeated ads announcing newly added evening hours'
-   ],
-   answer: 2,
+   stem: 'Under the ADA Code, which truthful line in a member dentist\'s magazine advertisement could make the ad misleading?',
+   choices: ["\"Our dentist's negative HIV test cannot rule out HIV infection today.\"","\"Our dentist recently had a negative result on an HIV test.\"","\"Our dentist has served families in this town for 15 years.\"","\"Our new-patient examination fee is $60, payable at the visit.\""],
+   answer: 1,
    fixed: false,
-   ex: "Paying a flat fee for advertising does not violate the ADA Code's ban on split fees, so the ethical test here is whether an ad is materially false or misleading. Under Advisory Opinion 5.F.5, promoting a negative HIV test without explaining what that test means scientifically misleads by omission unless a clear disclaimer notes the result cannot guarantee current HIV-free status. The most tempting wrong answer is listing exam fees against a stricter component society code, but the ADA Code makes false or misleading content the sole ethical standard and notes that differently worded local codes conflict with it. Remember that the ADA Code binds only ADA members and is not a law; state dental boards regulate advertising separately.",
-   why: [
-     'Permitted: the ADA Code allows dentists to advertise or solicit patients in any communication medium as long as the message is not false or misleading.',
-     'Permitted under the ADA Code: false or misleading content is the sole ethical standard, so a stricter component society code conflicts with the ADA Code.',
-     'Correct. Omitting what a negative HIV test means scientifically creates a misleading omission unless a disclaimer clarifies it cannot guarantee current HIV-free status.',
-     "Permitted: truthful announcements of evening hours meet the sole standard, and paying a flat magazine fee avoids the Code's prohibition on split fees."
-   ],
+   ex: "Under the ADA Code, any dentist may advertise, and an ad is unethical when it is false or misleading in a material respect. A negative HIV test advertised without its scientific significance misleads by omission, so the ad needs to say that the result does not guarantee the dentist is free of HIV now. The most tempting wrong answer is the other HIV line, which already states that limit.",
+   why: ["This gives the result together with its limit, which supplies the context that keeps it from misleading.","Correct. Advertising a negative HIV result with no word on what it can and cannot show is a misleading omission.","A truthful statement of years in practice is permitted, and nothing about it misleads.","Listing a fee is permitted when accurate, even if a local society code is worded to discourage it."],
    cue: 'True facts still mislead without context; HIV-negative ads need a non-guarantee disclaimer.',
    refs: [
      'ETH-27',
@@ -3316,7 +3027,7 @@ const items = [
    concept: 'fee-splitting-advertising',
    sec: 'prof-practice',
    added: '2026-12-27',
-   checked: null
+   checked: SECOND3
  },
 ];
 

@@ -1,0 +1,16 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "high", "detail": "Keyed option B reads 'His elevated blood glucose may slow repair of the wound', but the patient box says Female, 54. The wrong pronoun is in the key itself; students will think it is a trick or that the option refers to someone else.", "suggestion": "Rewrite B without the pronoun, e.g. 'Poorly controlled blood glucose may slow repair of the wound.'"},
+    {"check": "rationale", "severity": "medium", "detail": "B states 'elevated blood glucose' as established fact, but no glucose or HbA1c value is in the box; the explanation itself says the symptoms only 'suggest' it.", "suggestion": "Word B as possible hyperglycemia: 'Possible hyperglycemia may delay repair of the wound.'"},
+    {"check": "rationale", "severity": "low", "detail": "The why line for D ('Focusing on the gingiva alone...') does not say why vitamin C deficiency is unsupported; nothing in the box mentions diet or gingival bleeding.", "suggestion": "Say that no diet history or bleeding finding points to vitamin C deficiency, while thirst and urination point to high glucose."},
+    {"check": "giveaway", "severity": "low", "detail": "A and C use the flat verb 'suggests' for conclusions that are plainly overstated, while the key is hedged with 'may'.", "suggestion": "Hedge A and C in the same way ('may mean...')."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Key D (fluid leaking into the tissue) nearly restates swelling, and it is the longest option tied with A.", "suggestion": "Shorten D to 'Greater vascular permeability to plasma' or similar, keeping the four options parallel."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": []},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "Capillary sprouting is a histologic observation and cannot be seen 'at follow-up' in a clinic; no biopsy is mentioned.", "suggestion": "Open with 'A histologic section of healing tissue shows new capillaries...'."},
+    {"check": "tags", "severity": "low", "detail": "The stem nearly defines angiogenesis ('new capillaries extend... sprouts'), so difficulty 2 is generous.", "suggestion": "Tag difficulty 1, or drop 'new' and describe the sprouting more indirectly."}
+  ]}
+]

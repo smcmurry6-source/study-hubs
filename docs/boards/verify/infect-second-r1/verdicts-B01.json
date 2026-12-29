@@ -1,0 +1,70 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The box says 'empty-chamber spore test 1', and D is the only option that repeats 'empty-chamber'. The label '1' also signals that more tests follow, so B and C (full loads) and A drop out with little knowledge of the three-cycle rule.", "suggestion": "Drop the '1', and use same-condition distractors such as 'Three more consecutive negative empty-chamber spore tests' and 'One more negative empty-chamber spore test'."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "C ('flushed each morning to sterilize water') is barely coherent, and D is contradicted by the 60 CFU/mL reading, leaving mostly A against B.", "suggestion": "Replace C with 'Anti-retraction valves cannot be used during surgery' or 'Chemical germicide residue makes the water nonsterile only at counts above 500 CFU/mL'."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "D says 'no further testing' and the box gives no HIV or HBV source results; a student could read it as ending the whole exposure work-up.", "suggestion": "Write 'No prophylaxis and no further hepatitis C testing' and note that the source still needs HIV testing."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "rationale", "severity": "medium", "detail": "Why A says Contact Precautions is 'the wrong tier'. Contact and Airborne Precautions are both in the same tier (Transmission-Based). CDC's isolation guidance also calls for Contact as well as Airborne Precautions for chickenpox, which the explanation omits.", "suggestion": "Rewrite why A as 'Contact Precautions alone miss airborne spread; chickenpox needs Airborne plus Contact Precautions', and add Contact to the explanation."},
+      {"check": "giveaway", "severity": "medium", "detail": "B is the only option that does not proceed with an elective cleaning on a patient with active chickenpox, so common sense answers it.", "suggestion": "Offer several deferral or handling variants, e.g. 'Reschedule once the fever resolves', 'Reschedule 24 hours after starting an antiviral', 'Reschedule after all lesions have crusted', 'Proceed at the end of the day with a surgical mask'."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "B (soap in the eye), C (bleach in the eye) and D (wait until the visit ends) are implausible or plainly dangerous, so the item is answered by common sense.", "suggestion": "Use plausible alternatives, e.g. 'Instill an antiseptic ophthalmic solution', 'Draw baseline blood before any rinsing', 'Apply an antibiotic ointment and cover the eye', or ask about the whole first sequence."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "D (stop testing once bottles hold distilled water) is weak, and C carries its own false premise in 'a fixed CDC interval'.", "suggestion": "Replace D with 'Retest only if a patient develops an infection'."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "Dental implants are supplied sterile and are not normally sterilized chairside, so option C is an unrealistic scenario.", "suggestion": "Use 'an implantable bone fixation screw'."},
+      {"check": "rationale", "severity": "low", "detail": "The memory cue's 'never store criticals' drops the word 'unwrapped'.", "suggestion": "Write 'never store critical items unwrapped'."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "The key is the longest and most complete option, and C (recall only that day's packs) is weak.", "suggestion": "Shorten B to 'Retrieve them and reprocess or quarantine' and replace C with 'Recall only implantable items'."}
+    ]
+  }
+]

@@ -1,0 +1,205 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Key A can be assembled by convergence: 'clean first' appears in A and C, 'intermediate-level' in A and B. D is weak because the stem asks which step reprocesses the sensor and already supplies the fresh barrier, so 'barrier alone' is not a reprocessing step.",
+    "suggestion": "Replace D with a plausible reprocessing error, e.g. 'Clean the sensor and immerse it in a high-level disinfectant' or 'Wipe with alcohol only'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Findings line 'Manual rules out heat sterilization and high-level disinfection' is unclear ('manual' can read as a manual method).",
+    "suggestion": "Write 'Manufacturer's instructions prohibit heat sterilization and high-level disinfection of this sensor'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "high",
+    "detail": "B is answerable from knowing only that CBCT is three-dimensional. It is the one neutral, self-evidently true statement, while A ('proven'), C ('no added surgical caution') and D (a specific number) read as overclaims. No AAOMS-specific knowledge or patient data is needed.",
+    "suggestion": "Ask for a decision for this patient with parallel options, e.g. A 'Obtain CBCT to define the canal relationship before choosing the approach'; B 'Proceed on the panoramic view because only one canal sign is present'; C 'Schedule coronectomy on the panoramic view alone'; D 'Obtain CBCT and tell her it has been shown to lower nerve injury rates'."
+   },
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation says 'predictive values over 90% describe negative scans without high-risk signs' and the memory cue says '>90% is the NPV of a clean scan'. In an item about CBCT, 'scan' teaches that the NPV belongs to CBCT. The fact (TMX-10) says it is the NPV of a panoramic radiograph with no high-risk sign.",
+    "suggestion": "Say 'negative predictive value over 90% applies to a panoramic radiograph with no high-risk sign' and 'NPV of a clean panoramic film'."
+   },
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Internal inconsistency on age: the explanation says horizontal impaction and 'age over 30' add risk, while why-C says 'age over about 24'. NVI-3 gives over about 24 as the injury risk factor; over 30 relates to permanent dysfunction.",
+    "suggestion": "Use 'age over about 24' in the explanation, or state that over 30 relates to permanent dysfunction."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Tagged cognitive level 3, but the key is recall of what CBCT shows and the patient box is not needed. 'The AAOMS review' is also not identified.",
+    "suggestion": "Retag or rewrite as above; name it the AAOMS white paper on third molar data."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "Neither the box nor the stem says what image was taken. 'Panoramic' never appears, although ghost images and task-based acceptance depend on it; 'the view' has no referent.",
+    "suggestion": "Add to Findings: 'Panoramic radiograph taken to evaluate tooth 17'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the only option that adds no radiation (A discards and implies a retake; C and D repeat), and the stem says 'Under ADA ALARA guidance'. A student can pick B from the meaning of ALARA alone.",
+    "suggestion": "Drop 'Under ADA ALARA guidance' and add a competing no-retake or extra-imaging choice, e.g. replace A with 'Keep the panoramic view and add a routine CBCT of tooth 17'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 3 is high for this item.",
+    "suggestion": "Set difficulty 2."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The location of the lucency is never stated (no mandible, side or teeth), and 'scallops' does not say between roots. The explanation and memory cue rely on 'posterior mandible' and 'between roots', which the student has to guess from which teeth were cold-tested.",
+    "suggestion": "Write 'Well-defined unilocular lucency in the left posterior mandible below teeth 18 to 21, lamina dura intact' and 'Upper border scallops up between the roots without displacing or resorbing them'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Student-facing explanation uses item-writing jargon ('tempting ... distractor').",
+    "suggestion": "Say 'Ameloblastoma is tempting because it also favors the posterior mandible'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem says 'recommended margin' with no source. The 4 mm figure is one 2010 review; published margins vary and many students learn 5 mm. No other option competes, but the figure reads as a standard.",
+    "suggestion": "Begin 'According to a widely cited anatomic review...' or add 'no single consensus figure exists' to the explanation."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Panoramic views reliably exclude an anterior loop' (A, C) is easy to reject, so the item is effectively 2 mm versus 4 mm.",
+    "suggestion": "Soften to 'a panoramic view without a visible loop is sufficient to clear it'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Stem wording 'Which recommended margin ... and panoramic caution best guide' is awkward.",
+    "suggestion": "'Which pairing of anterior safety margin and panoramic limitation should guide planning?'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B, C and D are each the reverse of a first-week radiology fact ('occlusal over proximal', overlap 'reliably excludes', radiograph 'outperforms' visual exam for buccal lesions). A is the only hedged, plausible statement, so the low-prevalence point is never really tested.",
+    "suggestion": "Make the options management choices for the tooth 3 shadow, e.g. 'Monitor with risk-based follow-up because a false positive is plausible', 'Restore now because radiographs understate depth', 'Open the contact surgically to confirm', 'Record tooth 3 as sound and discontinue bitewings'; keep them equally specific."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'carries false-positive overtreatment risk' is compressed and hard to parse.",
+    "suggestion": "'may be a false positive, so treating it on the bitewing alone risks overtreatment'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B and C have no connection to a parallax shift, so the item is in practice internal versus external resorption.",
+    "suggestion": "Acceptable; optionally replace B with a superimposed artifact or cervical burnout style alternative that also could move on an angled view."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The closing clause about advanced cervical defects perforating the canal is not relevant to this mid-root defect.",
+    "suggestion": "Delete the clause."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "high",
+    "detail": "D is the only conditional, hedged option ('Consider ... case by case if results would alter treatment'). A ('across all stages'), B ('Exclude') and C ('now as the standard scan') are absolute, so test-wise students get it without knowing the review.",
+    "suggestion": "Write four concrete plans for this patient at equal specificity, e.g. 'Defer CBCT while no furcation surgery is planned and manage on probing plus 2D films'; 'Order limited CBCT now to confirm the probed Class II before nonsurgical care'; 'Downgrade the furcation because the bitewing change is faint'; 'Order CBCT to assign the periodontitis stage'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box says no furcation surgery is planned, yet the key is a general principle that never states the decision for this patient (no CBCT now).",
+    "suggestion": "State the patient-level decision in the key."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem leans on 'the 2025 periodontal imaging review', which students cannot be expected to identify; A is a belief, not a decision.",
+    "suggestion": "Drop the source from the stem and keep it in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation, why-B and the memory cue teach that preoperative CBCT is supported only when initial views leave boundaries unclear. The cited ACP recommendation (IMP-4) recommends cross-sectional imaging, CBCT preferred, for preoperative implant site assessment generally; 'unclear only' narrows it.",
+    "suggestion": "Change B to 'Preoperative cross-sectional assessment of a planned implant site' and align the explanation, why-B and cue; if keeping the narrower scenario, say the ACP recommendation is broader."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is the only routine, stable, asymptomatic situation among three problem situations, so it stands out from ALARA alone.",
+    "suggestion": "Make one non-exception option sound routine, e.g. the general preoperative site assessment."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'ACP guidance summarizing the historical 2012 AAOMR recommendations' is convoluted and tells students the guidance may be outdated.",
+    "suggestion": "'According to the American College of Prosthodontists position statement on implant imaging'."
+   }
+  ]
+ }
+]

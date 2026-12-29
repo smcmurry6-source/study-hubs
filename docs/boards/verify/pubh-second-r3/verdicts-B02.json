@@ -1,0 +1,55 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is the only option built as 'X, but Y'; B, C and D each give a 'because' that sounds like a known error.",
+    "suggestion": "Make the options parallel, e.g. 'Not worth it, because the benefit is too small despite significance'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Both age bands are spelled out in the stem, so the mismatch can be spotted with no knowledge of the objective.",
+    "suggestion": "Refer to 'the Healthy People 2030 tooth-loss baseline' and give the age band only in the answer and explanation, if knowing it is the point."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "'In Nahm's account of ROC curves' names an author students will not know and suggests something author-specific is being tested; the answer does not depend on it, and the item keys none of the author's grade labels.",
+    "suggestion": "Delete the phrase: 'Which statement is NOT supported by that finding?'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A, C and D all speak of the trials or pooled estimate; only B speaks of the dentist's own patients, so it stands out.",
+    "suggestion": "Make one true appraisal option mention applicability-neutral wording about patients, e.g. 'Judging whether trial patients were analyzed in their assigned groups'."
+   }
+  ]
+ }
+]

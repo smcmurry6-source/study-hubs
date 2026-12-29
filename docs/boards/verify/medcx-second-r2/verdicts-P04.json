@@ -1,0 +1,38 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Overall MRONJ risk' is the population figure; with an extraction planned, her counseling should also say dentoalveolar surgery raises the risk.",
+    "suggestion": "Add one sentence to the explanation."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says antiresorptives for osteoporosis carry under 0.05% risk, but the cited fact gives denosumab 0.3% after 10 years.",
+    "suggestion": "Say 'oral bisphosphonates for osteoporosis'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "D is the only measured option and the only one involving the physician; A ('contraindicates'), B ('as a routine step') and C ('as usual') each carry wording that marks them wrong. It can be picked with no knowledge of cirrhosis or platelet thresholds.",
+    "suggestion": "Give the physician step and local measures to more than one option and let them differ on substance, e.g., 'Consult, correct the INR below 1.5, then extract', 'Consult, transfuse to 50,000/\u00b5L whatever the physician's assessment, then extract', 'Consult, then defer until the count exceeds 50,000/\u00b5L', and the key."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Decompensated cirrhosis with 42,000 platelets and INR 1.8 raises the question of treatment setting, which no option or rationale addresses.",
+    "suggestion": "Mention in the explanation that a hospital or specialist setting may be chosen with the physician."
+   }
+  ]
+ }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The chief complaint is about teething gel and B is the only option that mentions teething gel, so the box points straight at the key. The rest of the stem (bupivacaine, articaine, amide dosing) has nothing to do with this child.", "suggestion": "Either drop the patient box and ask the EXCEPT question on its own, or keep the box and ask what to tell the father, with four different pieces of teething advice."},
+      {"check": "rationale", "severity": "low", "detail": "The explanation never gives the father a safe alternative, and calling the articaine age 'easy to confuse with the benzocaine cutoff' of 2 does not make sense.", "suggestion": "Add that a chilled (not frozen) teething ring or gentle gum rubbing is preferred, and delete the last sentence."}
+    ]
+  }
+]

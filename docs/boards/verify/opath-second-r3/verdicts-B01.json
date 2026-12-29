@@ -1,0 +1,79 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box already describes the tongue erosions as edged by fine white lines, so the diagnosis can be reached without reading the photograph.",
+    "suggestion": "Describe the erosions without the lines in the box, e.g. 'two shallow, tender erosions; see photograph for the cheek'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A (switch to smokeless tobacco) and B are answerable by common sense, so the item is very easy; 'chance of trouble' is vague.",
+    "suggestion": "Ask 'to lower the risk that the patch becomes cancer' and offer a closer choice such as 'Stop all alcohol but keep smoking'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem ('Suppose a biopsy finds...') confirms that tissue was taken, which supports the key of the earlier next-step item if students can go back.",
+    "suggestion": "Open with 'Suppose tissue from the patch shows no dysplasia or cancer' only if the set locks earlier answers; otherwise leave as is."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the longest option and the only one with a qualifying clause.",
+    "suggestion": "Shorten to 'New speckled red areas within the white patch'."
+   }
+  ]
+ }
+]

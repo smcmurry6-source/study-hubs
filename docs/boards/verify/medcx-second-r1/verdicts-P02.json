@@ -1,0 +1,44 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "high", "detail": "Laterality contradiction: the chief complaint is 'lower left jaw', but the findings concern teeth 29 and 30, which are mandibular RIGHT. As written the radiographic changes are on the opposite side from the pain, which undercuts the stage 0 reasoning.", "suggestion": "Change the chief complaint to 'My lower right jaw has a dull ache radiating to my ear' (or move the findings to teeth 19 and 20)."},
+    {"check": "ambiguity", "severity": "medium", "detail": "'Persistent socket at tooth 29' appears with no history of an extraction or its date. An unfilled socket is only abnormal after enough healing time.", "suggestion": "Add to History: 'Tooth 29 extracted 5 months ago'."},
+    {"check": "distractor", "severity": "low", "detail": "The first Findings line ('No exposed bone; no fistula') rules out C and D at once, so the item is mostly A vs B.", "suggestion": "Acceptable for a staging item; no change required."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The key (B) is the only option that does not give nitroglycerin; A, C and D all administer it, so the odd one out is the answer. C (swallow a sublingual tablet with water) is implausible and draws no one.", "suggestion": "Replace C with a second option that also withholds nitroglycerin but is wrong, e.g. 'Withhold nitroglycerin, have him rest, and reassess in 15 minutes'."},
+    {"check": "style", "severity": "low", "detail": "'Under sublingual nitroglycerin guidance' is awkward and primes the student to think about the label's contraindications.", "suggestion": "'Which immediate office action is most appropriate?'"},
+    {"check": "rationale", "severity": "low", "detail": "Explanation omits chewed aspirin, which belongs in the office response to suspected acute coronary syndrome when not contraindicated; students may infer that calling 911 is the whole response.", "suggestion": "Add one sentence: also give chewed aspirin 162-325 mg if there is no contraindication."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "high", "detail": "D (extract June 1; restart September 1-October 1) is clinically defensible: September 1 is exactly her scheduled 6-month dose, with extraction in the 3-4 month window and more than 6-8 weeks of healing. The D why line says this risks rebound bone loss and vertebral fractures, which is wrong: nothing is interrupted when the dose is given on schedule. The key C instead has the next dose given only about 4.5-5 months after March 1, earlier than the labeled 6-month interval, and the item never says so.", "suggestion": "State 'next dose due September 1' and rebuild the options so the key keeps that dose on schedule after at least 6-8 weeks of healing (extract June 1-July 1). Make the late-restart distractor clearly late, e.g. restart December 1, about 9 months after the last dose."},
+    {"check": "rationale", "severity": "medium", "detail": "'AAOMS 2022 advises' overstates the source: the working group reached no consensus on drug holidays, and the 3-4 month / 6-8 week timing applies only if denosumab timing is modified (cited fact MR-5: 'if held').", "suggestion": "Say in the stem that the physician and dentist chose to time surgery around the dose, and in the explanation that holidays remain controversial."},
+    {"check": "style", "severity": "low", "detail": "Brand name and registered mark 'Prolia®' in the box.", "suggestion": "'denosumab 60 mg every 6 months'."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The key is the one extreme option (7 days) against three brief timing adjustments, so it can be picked with no knowledge of DOAC management.", "suggestion": "Replace C with a plausible unsupported strategy, e.g. 'Bridging with enoxaparin while dabigatran is paused', and cite a source for it; or make this a positive 'most appropriate' item with four realistic plans."},
+    {"check": "ambiguity", "severity": "low", "detail": "No renal function is given for a 72-year-old on dabigatran, which is renally cleared and affects how long any pause should be.", "suggestion": "Add a creatinine clearance value to Findings."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "D (sublingual nitroglycerin to lower systolic pressure) is weak and unlikely to attract anyone.", "suggestion": "Replace with a more tempting option, e.g. 'Give local anesthetic without epinephrine and begin pulpectomy'."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'Tooth 31 socket' implies an extraction that the History never mentions.", "suggestion": "Add 'Tooth 31 extracted 4 months ago'."},
+    {"check": "giveaway", "severity": "low", "detail": "B is the only option that adds a stage, making it slightly more specific than the rest; staging is also outside the 'case definition' the stem names.", "suggestion": "Stem: 'Under AAOMS 2022 criteria, which conclusion...', or give another option a stage."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "The stem asks for an oxygen target, but C (withhold oxygen) and D (fixed 40% FiO2 cap) are not targets and are easy to discard, leaving a two-option item (A vs B).", "suggestion": "Make all four options saturation targets, e.g. 85-88%, 88-92%, 92-96%, 94-98%."},
+    {"check": "style", "severity": "medium", "detail": "Adjusting the target in an emergency department after an arterial blood gas is inpatient respiratory medicine that a general dentist does not do; low relevance for the INBDE as framed.", "suggestion": "Reframe in the dental office: COPD patient with prior hypercapnic failure needing NIV becomes dyspneic; which SpO2 target should the dentist titrate to under BTS guidance?"}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The threshold wording varies ('70 mg/dL or less' in the explanation, 'below 70' in why D, 'at or below 70' in why B), and the memory cue says 15 g where the key says 15-20 g.", "suggestion": "Use one wording: repeat 15-20 g until glucose is above 70 mg/dL."},
+    {"check": "style", "severity": "low", "detail": "'(2 weeks)' after 'Here to cement my crown' is a meaningless duration.", "suggestion": "Delete it or write '(scheduled visit)'."}
+  ]},
+  {"id": "R09", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "All three distractors are absolute ('only', 'no effect', 'proven cause') and the key is the single hedged statement. A and D also share 'linked both ways', steering students to that pair and then to the hedged one.", "suggestion": "Write distractors without absolutes, e.g. 'Your gum infection likely led to it, since treating gums lowers A1C' and 'Diabetes can worsen gum disease, but gum care won't change your blood sugar'."},
+    {"check": "ambiguity", "severity": "low", "detail": "'Direct cause is not proven' can be read as covering diabetes causing periodontitis too, although diabetes is an established risk factor for periodontitis (a 2017 grade modifier).", "suggestion": "Key: 'Each can affect the other, but it isn't proven that gum disease causes diabetes'."}
+  ]},
+  {"id": "R10", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "A is the only option that simply states added kidney harm. B presupposes A (it says naproxen causes decline), so it cannot be the single answer, and C and D claim protection that is easy to reject. Knowing only that NSAIDs can hurt kidneys is enough.", "suggestion": "Use four parallel, non-nested claims, e.g. naproxen adds to renal decline (key); naproxen doubles cyclosporine levels; diclofenac levels are halved by cyclosporine; sulindac is renal-sparing with cyclosporine."},
+    {"check": "style", "severity": "medium", "detail": "The patient box plays no part: the stem is a bare drug-interaction fact, and neither the stem nor the explanation answers the patient's question about taking an anti-inflammatory after extraction.", "suggestion": "Ask what to tell this patient and why (avoid NSAIDs with cyclosporine, especially when dehydrated; agree an alternative with the transplant team), or at least add that advice to the explanation."}
+  ]}
+]

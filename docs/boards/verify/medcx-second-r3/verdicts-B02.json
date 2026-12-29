@@ -1,0 +1,9 @@
+[
+{"id": "R01", "verdict": "pass", "issues": [
+ {"check": "ambiguity", "severity": "low", "detail": "'Overall MRONJ risk' in the options does not say for whom; overall across all indications would include cancer dosing.", "suggestion": "Write 'Her overall MRONJ risk is ...' or 'With osteoporosis therapy, overall risk is ...'."}
+]},
+{"id": "R02", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "C is rejected mainly by the single word 'routinely', which students can spot as the flawed qualifier.", "suggestion": "Keep the word but explain in the why line that a transfusion may still be chosen case by case with the physician."},
+ {"check": "ambiguity", "severity": "low", "detail": "The key sends a patient with decompensated cirrhosis and 42,000 platelets to extraction without saying where. The cited study found dental extraction bleeding high in this group.", "suggestion": "Add to the explanation that a hospital or oral surgery setting is prudent."}
+]}
+]

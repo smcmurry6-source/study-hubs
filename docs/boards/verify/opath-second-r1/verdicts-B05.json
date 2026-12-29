@@ -1,0 +1,35 @@
+[
+ {"id": "R01", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "high", "detail": "D is the only hedged, two-part statement ('may near ... alcohol adds risk'). A, B and C are flat extremes ('equals ... within 3 years', 'cancels', 'permanently unchanged regardless'). A test-wise student gets it with no knowledge of risk decline.", "suggestion": "Make all four parallel and hedged, varying only the facts, e.g. 'May approach a nonsmoker's after about 3 / 5 / 10 or more years; alcohol remains an independent risk', plus one such as 'Falls after quitting but never approaches a nonsmoker's'."},
+  {"check": "style", "severity": "low", "detail": "'May near nonsmokers' is ungrammatical: it compares a risk with people.", "suggestion": "'Risk may approach that of a nonsmoker after 10 or more years.'"}
+ ]},
+ {"id": "R02", "verdict": "pass", "issues": [
+  {"check": "distractor", "severity": "low", "detail": "B and C are cancelled by planted negatives (no electric-shock pain; no swelling or pus), so A is the only real competitor. Idiopathic osteosclerosis also usually sits in the tooth-bearing alveolar process, not the angle.", "suggestion": "Swap B or C for a closer choice, e.g. 'Test tooth vitality again and recheck in 3 months', and place the opacity in the posterior body."}
+ ]},
+ {"id": "R03", "verdict": "pass", "issues": [
+  {"check": "rationale", "severity": "low", "detail": "A nonkeratinized, non-palisaded lining does not by itself 'confirm' a dentigerous cyst (other odontogenic cysts share it). The diagnosis needs the radiographic or surgical attachment at the CEJ.", "suggestion": "Ask 'Which histologic feature is expected for a dentigerous cyst?' and say 'consistent with' in the explanation."}
+ ]},
+ {"id": "R04", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "high", "detail": "A, B and C each call some version of the habit safe or harmless. D is the only option that tells him to stop, so ordinary health-counseling sense answers it.", "suggestion": "Give every option a stop-or-change message that differs in the fact, e.g. 'Areca nut is carcinogenic even without tobacco; stop all areca use' (key), 'Risk comes mainly from the slaked lime; stop adding lime', 'The fibrosis is possible without tobacco, but cancer is not', 'Fibrosis reverses fully once chewing stops, so cancer risk ends'."}
+ ]},
+ {"id": "R05", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "The stem names the diagnosis and frames a worried mother, so the one reassuring description (D) is the natural pick. A and C sound frightening and B needs an erupted tooth when tooth 8 is unerupted. 'Toothlike' echoes 'dental tissues'.", "suggestion": "Do not name the lesion. Ask 'Which is the most appropriate management?' or 'Which best describes this lesion?' with benign alternatives (complex odontoma, supernumerary teeth, adenomatoid odontogenic tumor)."}
+ ]},
+ {"id": "R06", "verdict": "pass", "issues": [
+  {"check": "rationale", "severity": "low", "detail": "The memory cue says PVL 'turns malignant on the gingiva first', which implies order in time; the fact is about frequency.", "suggestion": "'PVL turns malignant most often on the gingiva.'"}
+ ]},
+ {"id": "R07", "verdict": "pass", "issues": [
+  {"check": "style", "severity": "low", "detail": "The vignette is not needed: the stem names Gorlin syndrome and can be answered alone.", "suggestion": "Ask which syndrome finding is LEAST expected without naming Gorlin in the stem, or drop the box."}
+ ]},
+ {"id": "R08", "verdict": "fix", "issues": [
+  {"check": "ambiguity", "severity": "medium", "detail": "Tooth 22 is the mandibular LEFT canine, but the lesion is on the RIGHT ventral tongue. The smoothed sharp tooth cannot explain it, and the history contradicts the findings.", "suggestion": "Change to tooth 27."},
+  {"check": "giveaway", "severity": "low", "detail": "B and D are very weak next to a firm white patch in a heavy smoker.", "suggestion": "D: 'Smooth adjacent teeth again and recheck in 3 months'."}
+ ]},
+ {"id": "R09", "verdict": "pass", "issues": [
+  {"check": "style", "severity": "low", "detail": "The chief complaint of an 8-year-old is in a parent's voice but not attributed.", "suggestion": "Add '(mother)'."}
+ ]},
+ {"id": "R10", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "A's 'without sampling lip tissue' announces that sampling is the point and hands over D. B (valacyclovir for 2 years of scaling) is not believable, and C carries its own faulty reason.", "suggestion": "Use clean, plausible actions: 'Start topical fluorouracil', 'Prescribe SPF lip balm and recheck in 6 months', 'Refer for vermilionectomy', 'Biopsy the lip' (key)."},
+  {"check": "rationale", "severity": "low", "detail": "'Most clinically diagnosed actinic cheilitis already harbors dysplasia' generalizes from one biopsy-service series, which selects the worse-looking lips.", "suggestion": "'In one biopsy series, most ...' in the why line and memory cue."}
+ ]}
+]

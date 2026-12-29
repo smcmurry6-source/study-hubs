@@ -1,0 +1,19 @@
+[
+{"id": "R01", "verdict": "pass", "issues": []},
+{"id": "R02", "verdict": "pass", "issues": []},
+{"id": "R03", "verdict": "pass", "issues": [
+ {"check": "distractor", "severity": "low", "detail": "D (valacyclovir, an antiviral) is easy to discard once the case is read as a fungal infection, so the item works as a three-way choice.", "suggestion": "Use clotrimazole troches, another azole that is often thought of as purely topical."}
+]},
+{"id": "R04", "verdict": "pass", "issues": [
+ {"check": "rationale", "severity": "low", "detail": "The last sentence of the explanation ('any plaque that stayed would have needed its diagnosis settled again') is convoluted, and nothing says this former heavy smoker still needs follow-up.", "suggestion": "Write: 'Had any plaque remained, it would need rebiopsy; he should still be kept under review.'"}
+]},
+{"id": "R05", "verdict": "pass", "issues": [
+ {"check": "style", "severity": "low", "detail": "The stem cites 'a 2016 report (Medicine 2016)', which means nothing to a candidate and reads as redundant.", "suggestion": "Ask 'About what percentage of patients with Sjogren disease develop B-cell non-Hodgkin lymphoma?'"},
+ {"check": "rationale", "severity": "low", "detail": "The why lines for A, C and D say 'the risk' is ten or four times different when they mean the percentage, which muddles it with the 7- to 19-fold relative risk.", "suggestion": "Say 'the share of patients' instead of 'the risk'."}
+]},
+{"id": "R06", "verdict": "pass", "issues": []},
+{"id": "R07", "verdict": "pass", "issues": []},
+{"id": "R08", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "'Follow-up can stop after 2 clear years' in A and B is implausible for any tumor known to recur, and D is the natural cautious guess.", "suggestion": "Vary the second clause with a more believable alternative, such as 'follow-up can stop after 5 clear years'."}
+]}
+]

@@ -1,0 +1,9 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "B (gum treatment replacing metformin) is very unlikely to tempt anyone, which leaves C as the only reasonable 'No' answer, and C is also the only hedged one ('may help').", "suggestion": "Replace B with a more tempting wrong 'No', e.g. 'No, but only scale above the gumline until her A1C is under 7%' or 'No, but systemic antibiotics must be added because her A1C is over 8%'."}
+    ]
+  }
+]

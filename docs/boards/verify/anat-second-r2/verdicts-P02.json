@@ -1,0 +1,206 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option C says glossopharyngeal neuralgia arises from 'styloid or vascular irritation near the tonsil'. Vascular compression of CN IX is at the root entry zone beside the brainstem, not near the tonsil.",
+    "suggestion": "Reword C: 'Glossopharyngeal neuralgia from vascular or elongated-styloid irritation of CN IX'."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B (a mental-nerve, V3 numbness syndrome) and C are eliminated by location alone, so the real choice is A vs D.",
+    "suggestion": "Optionally replace B with 'Secondary trigeminal neuralgia from a demyelinating plaque' only if the box is edited to keep A clearly the best; otherwise leave."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The explanation and why D present open thoracotomy as the usual chest approach without mentioning video-assisted thoracoscopic drainage, which is now widely used.",
+    "suggestion": "Say 'transthoracic drainage (thoracotomy or video-assisted thoracoscopy)' in the explanation; keep option A."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The CT finding does not give the mediastinal level. Disease confined above the carina can be drained through the neck alone, so the need for thoracotomy is clearest below it.",
+    "suggestion": "Write 'CT: fluid tracking behind the pharynx into the posterior mediastinum below the carina'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The patient has a muffled voice and neck fullness, but the explanation never says the airway is secured first and the patient transferred as an emergency.",
+    "suggestion": "Add one sentence on airway protection and emergency hospital care before surgery."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Under adult guidelines' is unnatural in a stem about a 32-year-old and reads as an editing leftover.",
+    "suggestion": "Stem: 'Which management step is most appropriate now?'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B carries its own refutation ('for central palsy') and A's 'routine brain MRI' signals that it is unnecessary.",
+    "suggestion": "Use 'Activate the emergency stroke protocol' and 'Defer corticosteroids until brain MRI is completed'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A general dentist would also arrange same-day medical evaluation, which the explanation does not mention.",
+    "suggestion": "Add that a dentist seeing this arranges prompt medical evaluation so steroids start within the window."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "A 13-year-old is unlikely to say 'My upper front tooth looks different on my radiograph', and the line is not a real patient complaint.",
+    "suggestion": "Chief Complaint: 'I'm just here for my checkup.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "No EPT result is given for tooth 9 as a control.",
+    "suggestion": "Add 'Tooth 9: responds to EPT'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 3 looks high for an item where the trauma history, nonresponse and arrested development all point the same way.",
+    "suggestion": "Consider difficulty 2."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Only B addresses both caries progression and cutting heat; C and D are implausible, and B is the longest option.",
+    "suggestion": "Shorten B to 'Less enamel and dentin over relatively high pulp horns'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The patient box is not needed to answer this recall item, and 'plays soccer' is filler.",
+    "suggestion": "Trim the box or drop the filler."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A and C are mirror images, which tells a test-wise student the key is one of the two.",
+    "suggestion": "Acceptable; optionally replace C with a different mechanism, such as heat-gated channels on odontoblasts being the only pain trigger."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says outward flow stimulates A-delta afferents 'far more strongly'; the cited human thresholds differ less than twofold and the source says only 'stronger'.",
+    "suggestion": "Change 'far more strongly' to 'more strongly'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "The distractors barely compete. A concerns the first molar although the stem is about tooth 32, C (nerve piercing the mylohyoid) and D (nerve in a bony canal in the lingual plate) are far-fetched. B is the only sensible choice and is also the longest, so it can be picked with little anatomy knowledge.",
+    "suggestion": "Use same-region distractors of equal length, e.g. A: 'It runs lateral to the ramus near the external oblique ridge, under the buccal flap'; C: 'It lies deep to the mylohyoid, well below the third molar root apices'; D: 'It is separated from the lingual plate by the medial pterygoid at the socket level'. Shorten B to 'It can lie against the lingual plate at or above the alveolar crest'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Blood pressure and pulse are listed under history instead of current findings.",
+    "suggestion": "Move them to Current Findings."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Right pharyngeal touch: no sensation or gag bilaterally' can be read as sensation lost on both sides.",
+    "suggestion": "Write 'Touching the right pharynx: not felt, and neither side of the palate moves'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "An isolated CN IX deficit with CN X and XI spared is unusual after jugular foramen surgery; the box supports it, but students may expect vagal signs.",
+    "suggestion": "No change required; optionally note in the explanation that CN X and XI happened to be spared here."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "key",
+    "severity": "medium",
+    "detail": "The stem and why D say all the listed maxillary branches arise inside the pterygopalatine fossa. The posterior superior alveolar artery commonly arises just before the maxillary artery enters the fossa (infratemporal surface of the maxilla), so a well-read student could challenge D as a second exception.",
+    "suggestion": "Stem: 'Each of the following is a branch, direct or indirect, of the third (pterygopalatine) part of the maxillary artery EXCEPT one.' In why D, say it arises at or just before entry into the fossa."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The Le Fort patient box is not needed to answer this recall item, and 'brisk ... oozing' is contradictory.",
+    "suggestion": "Write 'brisk right posterior nasal bleeding', or drop the box."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "This is pure recall, not cognitive level 2.",
+    "suggestion": "Tag cognitive level 1."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The box says CBCT shows an extra root alongside the usual mesial and distal roots. That alone rules out A (a single fused C-shaped root) and B (a canal inside the mesial root), leaving a two-way choice without knowing the content.",
+    "suggestion": "Replace A and B with positions that fit a separate third root, e.g. 'Distobuccal to the primary distal canal' and 'Mesiolingual to the primary mesiolingual canal', and update their why lines."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'To prevent persistent canal infection during access preparation and instrumentation' is muddled wording.",
+    "suggestion": "Stem: 'During access for tooth 30, where should the clinician look for the additional canal orifice?'"
+   }
+  ]
+ }
+]

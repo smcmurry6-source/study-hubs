@@ -1,0 +1,1159 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0179",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C (45-degree oblique) and D (straight above, parallel) are direct opposites, so in an EXCEPT item one of the two must be the answer; A and B drop out with no knowledge.",
+          "suggestion": "Replace D with a different recommended step, e.g. recording the intercanine distance or referring to a forensic odontologist if available."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'3.4 cm canine gap' is nonstandard.",
+          "suggestion": "'intercanine distance 3.4 cm'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The printed quotes support only the camera angle and the 3.0 cm threshold; none covers the ID tag, ABFO No. 2 scale, repeat photos or DNA swabbing used in A and B.",
+          "suggestion": "Add the source quote for tag, scale, repeat photos and swabbing, and check the stated order of swabbing and photographs against it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0185",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Father: \"Won't fix baby teeth\" does not read as something the father would say as a chief complaint.",
+          "suggestion": "Father: \"I'm not paying to fix baby teeth.\""
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C ('primary teeth lack long-term significance') is a strawman.",
+          "suggestion": "Use e.g. 'Dismiss the family from the practice once the refusal is signed'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (primary teeth lack long-term significance) is filler no dental student would choose.",
+          "suggestion": "'Give an antibiotic, record the refusal and recheck in 3 months'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint 'Won't fix baby teeth' reads as a chart note about the refusal, not the father's reason for the visit.",
+          "suggestion": "Father: 'His tooth keeps him up, but it is only a baby tooth.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0181",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A and B are the same action (release the whole chart to him because he is the parent), so both can be discarded as a pair; with C demanding a criminal conviction, D is left by elimination.",
+          "suggestion": "Replace A with a distinct response, e.g. 'Release it only if the mother co-signs the request' or 'Release the chart after removing the clinical photographs'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Hold records only after a court enters...' is unclear.",
+          "suggestion": "'Withhold records only once a court has convicted him'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A and D are the same action (give the father the whole chart) with different reasons, so both can be struck, and C (wait for a criminal conviction, worded 'Hold records only after') is implausible. B is left without knowing the HIPAA exception.",
+          "suggestion": "Give four different actions, e.g. 'Release the chart but remove the abuse report notes', 'Withhold the chart only if a court order bars his access', 'Release the chart after the mother also signs an authorization'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0177",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (a federal consent form for routine visits) is not credible, and B and D both just keep the intake sheet.",
+          "suggestion": "Replace C with e.g. 'Add a staff witness signature to the broad intake sheet'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0183",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Keyed D, 'Remote risks commonly recognized in simple dental procedures', garbles the rule (risks commonly understood to be remote), and can be read as 'commonly recognized risks'.",
+          "suggestion": "'Risks of this simple procedure that the profession understands to be remote'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A says 'Any known risk' of serious injury or death, which overlaps with D for a remote catastrophic risk of a simple procedure.",
+          "suggestion": "'A known, non-remote risk of serious bodily injury or death', or drop 'Any'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0176",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "With the custody decree in the box, only C draws authority from the mother in a documented way; this is difficulty 1.",
+          "suggestion": "Tag difficulty 1, or add telephone consent without a witness or chart note as a closer distractor."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0182",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option built as a list of legal safeguards and the only one naming a qualified interpreter.",
+          "suggestion": "Give one distractor a parallel multi-part form, e.g. 'Request with him present, his agreement, documentation'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "C does not say the request is hers and omits that reliance must be appropriate.",
+          "suggestion": "'Her private request with a qualified interpreter and without him, his agreement, documentation'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only option with a qualified interpreter and stacks every safeguard (private, interpreter, agreement, documentation), so it is obvious without knowing 92.201(e).",
+          "suggestion": "Make the rivals near misses, e.g. 'Request made with a qualified interpreter and the husband both present, then documented', 'Private request with him absent but no interpreter, then documented', 'Interpreter present, husband agrees in writing, no private request'."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The options are compressed to the point of being hard to parse ('verifying key clinical terms accurately', 'stated aloud beside him at check-in preferring his translation help').",
+          "suggestion": "Write each as a short plain clause: 'She asks at check-in, with him beside her, for him to interpret'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0180",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'mandatory reporters submit suspicion and facts, not proven facts' is garbled.",
+          "suggestion": "'reporters give their suspicion and the facts behind it; they need not prove abuse'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (written notice to caregivers first) is weak, and its why line cites an 'adult-reporting notification concept' that the item never explains.",
+          "suggestion": "'Immunity applies only if the child's physician agrees before the report'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0184",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The findings state 'Grasps fluoride benefits; requests it' and 'Cannot weigh elective ridge-augmentation risks', and keyed D simply restates them. No knowledge of the sliding-scale model or of competence versus capacity is needed.",
+          "suggestion": "Replace the conclusions with neutral observations (what she says back after each explanation), or ask which principle explains accepting her consent for one and not the other."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Every distractor uses an absolute or mandatory form ('every', 'guarantees', 'requires'); only D is hedged ('may ... yet').",
+          "suggestion": "Word the distractors as plausibly as the key, e.g. 'Her daughter should consent to both procedures'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0178",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "C (parental consent applies only after an older child refuses) and D (young children must leave the operatory) are not credible, and B is common sense for a 3-year-old, so the item is answerable without the AAPD content.",
+          "suggestion": "Use real misconceptions, e.g. 'Assent is legally required from age 7 but not before', 'The older child's assent is his legal consent for low-risk care', 'Assent is sought only for sedation or surgery'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0189",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0195",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Every distractor is an extreme ('completely and permanently', 'every ... specific diagnosis', 'unrestricted ... until a patient is actually harmed'); C is the only measured option and can be picked without knowing the Code.",
+          "suggestion": "Use near misses, e.g. 'Limit practice according to the dentist's own judgment of the tremor', 'Keep operating with an assistant present and reassess yearly', 'Suspend all surgery until the state board clears him'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Limit practice using qualified medical advice to safe areas' is hard to parse.",
+          "suggestion": "'On a qualified physician's advice, limit practice to activities that do not endanger others'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0191",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem applies AAPD (pediatric dentistry) recordkeeping guidance to a healthy-enough 51-year-old, outside that guidance's population; a general dentist would not look to AAPD for an adult chart.",
+          "suggestion": "Make the patient a child, or cite a source that covers adults and drop 'AAPD'."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A and C are the same act (overwriting the original entry), and D (leave a known wrong tooth number uncorrected) is not credible, so B is the only live option.",
+          "suggestion": "Replace C with e.g. 'Draw on the paper method: strike through the text in the software and retype over it', or 'Correct it verbally at the next visit and note it then only if asked'; keep one overwrite option."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'zero additions' and 'lock and touch nothing' after a claim overstate the source, which bars altering the record.",
+          "suggestion": "'do not alter the record; ask the liability carrier before adding anything'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0187",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Tell and refer him now' (B, D) and 'encourage the assistant to cooperate' (A, B) each recur, so B can be found by overlap.",
+          "suggestion": "Cross two variables evenly: now or at post-op, encourage or compel."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A (delay telling him), C (the Code 'compels' testing) and D (tell him only if positive) are each plainly unethical or overstated, and B combines the two halves the others share. It can be answered without knowing Code 2.E.",
+          "suggestion": "Use closer rivals, e.g. 'Tell him now; refer him once the assistant's results are back', 'Tell and test him in the office now; encourage the assistant to cooperate', 'Tell and refer him now; do not involve the assistant without her written consent'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'At post-op' can mean right after today's surgery, which is close to immediate; the box also never says tooth 32 is being extracted.",
+          "suggestion": "'at his 1-week follow-up', and add 'Extraction of tooth 32 in progress'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0193",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box never says he is not a patient of this office, 'dentist leaving for flight' does not say which dentist, and a tooth number and swelling are listed as findings from a phone call.",
+          "suggestion": "'Not a patient of this office; calls as the dentist is about to leave for a flight; reports swelling by a lower right molar'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0186",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "tags",
+        "rationale",
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'sincere fear of infecting staff' reads as fear that the dentist would infect them.",
+          "suggestion": "'fear that staff could be infected'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Picking objective scientific evidence over belief, association policy or staff vote is not difficulty 3.",
+          "suggestion": "Tag difficulty 2."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "D and its why line tie the association policy that Bragdon discounted to 'favoring hospital referrals'. From reviewer knowledge of the opinion, the 1991 dental association policy was evidence that in-office treatment was safe, so a student could learn the opposite of what that policy said.",
+          "suggestion": "D: 'A dental association's policy statement, taken as decisive'. Why line: the Court gave such a policy no special weight because the association is not a public health authority."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only option that mentions evidence; B, C and D are belief or opinion, and 'sincere' is planted in the stem to mark B. The standard can be picked by common sense.",
+          "suggestion": "Use rivals that also sound evidence-based, e.g. 'Any theoretical risk documented in the literature', 'A risk judged by the treating dentist's clinical experience', 'Proof that transmission has already occurred in a dental office'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The last sentence of the explanation ('found that patient's HIV limited reproduction without deciding per se disability') is garbled and off the point.",
+          "suggestion": "Cut it or split it into two plain sentences."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Receptionist reports mild dog allergies' under the patient's findings can be read as the patient's allergy; a '(1 year)' duration on a checkup complaint is odd.",
+          "suggestion": "'The receptionist is mildly allergic to dogs'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0190",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Latest date allowed to act' has no object.",
+          "suggestion": "'latest date by which the office must act on the request'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A ('whichever dentist has the next open recall') is not credible.",
+          "suggestion": "Use e.g. 'Either dentist, at the surgeon's discretion'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0188",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "D says 'psychotherapy notes stored in her integrated health record'. HIPAA (45 CFR 164.501) defines psychotherapy notes as notes separated from the rest of the medical record; notes integrated into the record are ordinary PHI and can be shared for treatment without authorization, so D is defensible and the teaching is wrong.",
+          "suggestion": "'Releasing a psychotherapist's session notes kept separate from her medical record'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A is a use of information for marketing rather than a disclosure, and 'LEAST likely' is vague for a yes-or-no rule.",
+          "suggestion": "'Under HIPAA, which of these does NOT require her written authorization?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0199",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B ('the option the guardian would choose for himself') is transparently wrong, and A names 'average seniors', which signals the error.",
+          "suggestion": "'Substituted judgment based on the guardian's estimate of what he would want'; 'Extraction by default because he cannot cooperate'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0205",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B ('contract signed after initial upload') is ruled out by the stem's own 'before any charts are transferred', and D (verbal pledge) is not credible, leaving only A against C.",
+          "suggestion": "Use credible near misses, e.g. 'The vendor's signed general service agreement with a price and uptime clause', 'Each vendor employee listed as a member of the practice workforce', 'A written notice to patients naming the vendor'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0201",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (consent only if the parent exits) has no believable rationale.",
+          "suggestion": "'Rely on the restorative consent only after adding the prop to the stabilization record'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Skip stabilization consent' sounds like evading a requirement.",
+          "suggestion": "'No protective stabilization consent is needed because she is compliant'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option that gives a reason drawn from the box ('since she is compliant'), and C is filler.",
+          "suggestion": "Give every option a reason, e.g. 'Obtain it, since a mouth prop is a restrictive device'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Skip stabilization consent' sounds like cutting a corner.",
+          "suggestion": "'No stabilization consent is needed'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0197",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Legal outcome' is loose for a type of claim.",
+          "suggestion": "'... exposes the dentist to which legal claim?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0203",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Three options describe plainly bad charting (subjective opinions, 'omitting' a required item, one chart for siblings) and only C is a positive practice, so no AAPD knowledge is needed.",
+          "suggestion": "Make all four sound like routine good practice, e.g. 'Sign all of a day's entries with the supervising dentist's initials', 'Keep one family chart with a separate tab per child', 'File radiographs without a written interpretation when findings are normal'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0196",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A is the only measured statement; C (federal law) and D (form replaces discussion) are easy to discard.",
+          "suggestion": "'It is unnecessary once the discussion is charted' would be a closer distractor."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A dentist cannot 'spot an omitted probing note', and D refers to striking errors although the problem is an omission.",
+          "suggestion": "'notices that a probing finding was never entered'; D: 'Print the note, handwrite the finding, and initial it'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0200",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Keyed D is the only option with an absolute ('every U.S. state') while A and B are hedged ('varies', 'usually'), so a NOT question is answerable from wording alone.",
+          "suggestion": "Remove the absolute, e.g. 'Mature minor rules come from federal law', or hedge and vary all four options equally."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "In a 'NOT accurate' item, C is the only absolute statement ('every U.S. state') while A, B and D are hedged or safe, so it can be chosen without any knowledge of minor-consent law.",
+          "suggestion": "Make the false statement read like the others, e.g. 'Emancipation usually takes effect without any court involvement' or 'Mature minor status is generally decided by the parent', and reword B so it does not give that away."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Any age threshold for minor consent varies across states' is awkward.",
+          "suggestion": "'Age thresholds for minor consent differ between states'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0204",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (seven years) has no likely reasoning path.",
+          "suggestion": "Use March 1, 2032 (ten years after last in effect) or a date based on the 2019 creation plus seven years."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0198",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (find a surrogate to approve care already finished, for an alert patient) is not credible, and 'before starting' in the stem already counts against B.",
+          "suggestion": "Replace D with e.g. 'Obtain consent from him only if the repair needs sedation'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "After being unresponsive from a crash, being alert and oriented does not by itself establish decision-making capacity.",
+          "suggestion": "Add 'and has decision-making capacity' to the findings."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0209",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "style",
+        "tags",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The key is the only helpful, lawful-sounding option. C ('Skip providing an aid because private offices are exempt') and D ('Limit interpreter access only to emergencies or surgery') are strawmen, and B restates the office's action with 'Require'. A student can pick A without knowing Title III.",
+          "suggestion": "Use real misconceptions, for example: 'Use written notes for the whole history in place of an interpreter'; 'Provide an interpreter and add the fee to her bill'; 'Let her husband interpret because he is an adult family member'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'(2 months)' after 'Need a new dentist' is meaningless, and 'When scheduling her new-patient medical history' is awkward.",
+          "suggestion": "Drop the duration and write 'When scheduling her new-patient visit'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 2 is high for this item.",
+          "suggestion": "Tag difficulty 1 unless the distractors are strengthened."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A repeats the request the stem already frames as suspect, B is narrowed by 'only', and C claims a flat exemption. D is the only lawful-sounding action, so no ADA knowledge is needed.",
+          "suggestion": "Use near misses, e.g. 'Communicate by written notes, since the office picks the aid', 'Provide an interpreter and add the fee to her visit', 'Let her husband interpret once the office records her consent'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0215",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B, C and D call prescriptions 'orders'. In DEA usage a Schedule II 'order' points to the DEA Form 222 order form used to obtain stock, so 'Delivering a written Schedule II order 5 days after an emergency oral order' can be read as a different rule.",
+          "suggestion": "Say 'prescription' in all three: 'written Schedule II prescription ... after an emergency oral prescription', 'three 28-day Schedule II prescriptions', 'a Schedule III prescription issued January 5'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C's 'if allowed' does not say by whom.",
+          "suggestion": "Write 'where state law permits'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The RM-19 quote for the five-refill limit is cut to 'IV authorized to be refilled may be refilled more than five times', which reads as the opposite of the rule.",
+          "suggestion": "Quote the whole sentence, starting 'No prescription for a controlled substance listed in Schedule III or IV authorized to be refilled ...'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Schedule II orders' and 'emergency oral order' can be confused with DEA order forms; D also does not say the written prescription goes to the dispensing pharmacist.",
+          "suggestion": "Say 'prescriptions', and in D 'Delivering the written prescription to the pharmacist 5 days after an emergency oral one'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0211",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem asks 'what might get in the way of quitting' and the key is 'Roadblocks'. The plain meaning of the word answers the item without any knowledge of the 5 R's.",
+          "suggestion": "Test something that needs the framework. For example, ask which question the dentist would use to address 'Relevance' or 'Rewards', with four patient-facing questions that avoid the R words and their synonyms, or ask which approach (5 R's) fits a smoker who is not ready to quit against plausible alternatives."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0207",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A ('sign a refusal form before giving care options') and C ('routine recall once she buys reliable transit') are not choices anyone would make, so this is in effect a two-option item (B against D).",
+          "suggestion": "Use plausible alternatives, for example: 'Apply silver diamine fluoride and recall in 6 months without further discussion'; 'Hand her a pediatric referral and report if the visit is missed'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Rampant decay' is an older term for this presentation.",
+          "suggestion": "Use 'severe decay' or 'severe early childhood caries'."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "C (sign a refusal before hearing any options) and D (recall after she buys transportation) are absurd, leaving a two-way choice between A and B that the stem's 'she thought baby teeth did not need fillings' settles.",
+          "suggestion": "Use believable first steps, e.g. 'Apply fluoride varnish and recheck in 6 months before discussing treatment', 'Ask her to sign an informed refusal for the fillings she doubts', 'Call child protective services for advice and open a file'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0213",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "There is no dependable 'usual framework' under which a minor's dental malpractice clock starts at adulthood. Many states run a special period for minors from the date of the act; in California and Virginia, for example, a 10-year-old's claim generally runs from the act, which makes D defensible. The cited RM-6 says its age-18 rule is one state's example and must not be keyed as what most states do. The memory cue 'minors wait until adulthood' teaches it as universal.",
+          "suggestion": "Test the concept without a national rule, for example: 'Which doctrine may extend the time this patient has to file?' Key: 'Tolling of the period during minority'; distractors: discovery rule, res ipsa loquitur, continuing treatment rule. Change the explanation and cue to 'some states delay or lengthen the period for minors'."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A ('When a parent first complains aloud') is a strawman and B ('Only if hidden damage appears later') does not answer 'when does it begin' in a parallel way.",
+          "suggestion": "Use real limitation triggers such as date of discovery or end of treatment."
+        },
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "D states as the 'usual framework' that a minor's limitation period starts only at adulthood. The cited record is one example and says not to claim what most states do; from reviewer knowledge, many states limit minority tolling for health care claims (for a 10-year-old the period can run or expire well before 18). A student could tell a patient a time-barred claim is still open.",
+          "suggestion": "Ask only what the source supports: 'Which fact about this patient may delay the start of the limitation period under some state laws?' with the key 'Being a minor when treated', and say plainly that the rule and ages vary by state."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B is not a time at all and C (a parent complaining aloud) is nonsense, so only A competes, and 'minor plaintiff' in the stem points to D.",
+          "suggestion": "Replace with real triggers or factors, e.g. 'The date of the last visit to that dentist', 'The date the records are first requested', 'The discovery rule'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0206",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says she is 'unable to converse' but not that she is still in recovery under monitoring; a reader may wonder whether she is being discharged in that state.",
+          "suggestion": "Add 'still in the recovery area' to the findings."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0212",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (a federal statute) and C ('bad outcome alone') are weak; only A really competes with the key.",
+          "suggestion": "Consider 'The patient's own testimony about what usual care is' or 'The treating dentist's informed consent form'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is straight recall with the discriminating cue ('not obvious') stated in the stem.",
+          "suggestion": "Tag difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0210",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only respectful, sensible option. A (nickname and cutting him off), C (shouting while charting) and D (speaking from behind the chair) can all be rejected on common sense.",
+          "suggestion": "Use near-misses, for example: 'Face him and speak loudly with exaggerated lip movements'; 'Speak in a raised voice close to one ear'; 'Hand him written notes and stop speaking'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0214",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem puts 'waiving the unpaid balance' up front and D is the only option about waiving, so the stem echo points to the key. C ('no right to dispute') is also a strawman.",
+          "suggestion": "Recast as 'Which is reportable to the NPDB?' with: the insurer's settlement payment to the patient (key); the dentist waiving the unpaid balance; a filed lawsuit with no payment; a written complaint to the office."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem frames waiving the balance against an insurer settlement with no mention of notifying the liability carrier first.",
+          "suggestion": "If the scenario is kept, state that the insurer has been notified."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A ('no right') and B ('only if malpractice is proven') are absolute claims that sound false, and D answers the very choice the stem poses (waiving the balance).",
+          "suggestion": "Use balanced statements, e.g. 'A waived balance must be reported if it follows a written complaint', 'An insurer's settlement is reported only after a licensing board reviews fault', 'A practitioner may dispute a report only through the state board'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0208",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says the dentist already reports to adult protective services, yet B ('before reporting') and D ('before notifying any agency') describe conditions before a report. Both fall on logic alone, leaving A against C.",
+          "suggestion": "Make all four options about notifying after the report, for example: tell the son promptly as proxy; get the son's permission before telling anyone he was reported; notify the son in writing within 30 days; withhold notice from the son (key)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C drops the second condition of the exception (notice would not be in the patient's best interest) and says 'may be the abuser' where the rule requires a reasonable belief.",
+          "suggestion": "Write 'Withhold notice if telling him is not in the patient's best interest' with the suspicion stated in the stem."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Under HIPAA, what about telling the son?' is too casual to define what is being asked.",
+          "suggestion": "'Under HIPAA, how should the dentist handle notifying the son?'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem says the report has already been made, so A ('before reporting') and B ('before notifying any agency') are impossible; between C and D, not telling the suspected abuser is common sense.",
+          "suggestion": "Make all four answer whether and whom to notify, e.g. 'Tell the son within 60 days, since he is the proxy', 'Tell the son once adult protective services finishes', 'Tell no one, since HIPAA forbids notice in abuse cases', key 'May withhold notice from the son if it is not in the patient's best interest'."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'Under HIPAA, what about telling the son?' is not a clear question, and 'Skip informing' is casual and drops the best-interest condition.",
+          "suggestion": "'Under HIPAA, must the dentist inform the son that the report was made?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0217",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem says every statement is factually true, so only an omission can violate the Code, and B is the only option that names one ('without further context'). A, C and D carry no red flag at all, so the item can be answered without knowing AO 5.F.5.",
+          "suggestion": "Delete 'without further context' and soften the stem: 'which advertisement content could violate the Code?' Key: 'A statement that the dentist recently tested negative for HIV'. Make all four options pieces of ad content of similar weight."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B says 'Posting a negative HIV test result' without saying whose. It can be read as publishing a patient's result, which is a privacy breach and not the advertising rule being tested.",
+          "suggestion": "Say that it is the dentist's own HIV-negative result, used as an advertising claim."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The stem is about magazine ads and asks which 'proposed advertisement' violates the Code, but A is a direct mailing and C ('Listing exam fees despite a stricter component society code') describes a situation rather than an advertisement. The flat-fee detail is not tested by any option.",
+          "suggestion": "Make every option content for the magazine ad, move the component-society restriction into wording such as 'Exam fees, which the local component society says should not be listed', and drop the flat-fee clause."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0216",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "current",
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "The stem frames a U.S. liability question under FDI World Dental Federation policy, an international statement with no legal force in the United States and an unlikely INBDE basis. Supervision here is defined by the state practice act, which the stem already mentions.",
+          "suggestion": "Ask 'Under general supervision and the doctrine of respondeat superior, which statement describes the dentist-owner?' and keep FDI in the explanation only, if at all."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem supplies 'negligently' and 'within her job duties', which is the definition of respondeat superior, and the 2x2 options pit a hedged 'can face' against an absolute 'cannot face'. The intuitive 'keeps responsibility, can be liable' is reached without content knowledge.",
+          "suggestion": "Make the student apply the doctrines, for example ask why the owner can be liable although off site, with options: respondeat superior (key), res ipsa loquitur, direct negligence for lack of physical presence, shared fault of the patient."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem never says the hygienist is the dentist-owner's employee, on which vicarious liability depends.",
+          "suggestion": "Write 'the hygienist, an employee of the dentist-owner'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

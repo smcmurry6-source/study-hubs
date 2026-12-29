@@ -9,9 +9,9 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built. The second questions are already drafted. [PR #776](https://github.com/smcmurry6-source/study-hubs/pull/776)
-tracks their review. Check its status before using any old unit prompts. The [coverage table](bank/COVERAGE.md)
-separates checked questions from projections. The original launch checklist still applies.
+The 19 original units are built. Most second questions are published ([report](reviews/second-questions-2026-12-29.md)):
+39 wait for room (QB-02) and 32 did not pass. The [bank plan](bank/BUILD.md) separates checked questions from
+projections. The original launch checklist still applies.
 
 **Next is QB-02.** Run `node tools/boards/bank-report.mjs` for current counts. Compare with the
 [QB-01 report](bank/reports/QB-01.md), check #776 for changes to the budget or output, then repeat both

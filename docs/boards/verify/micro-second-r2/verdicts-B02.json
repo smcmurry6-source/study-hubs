@@ -1,0 +1,133 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "The key is the only option that concerns killing after uptake, so the item is easier than difficulty 3 suggests.",
+        "suggestion": "Add a second intracellular-killing option (e.g. failed phagosome-lysosome fusion or myeloperoxidase deficiency) and lower the difficulty."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The key only restates the premise ('the infectious protein itself resists heat sterilization' for why sterilization cannot inactivate it) and is the only option that echoes 'sterilization'.",
+        "suggestion": "Ask which property of the agent explains the resistance, e.g. key 'Infectivity resides in a misfolded protein shape that survives routine heat', with parallel options that also mention heat (spore coat resists heat, viral capsid resists heat, biofilm blocks heat)."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D ('The protein repairs itself after heating') is not a believable mechanism.",
+        "suggestion": "Replace it with a plausible misconception such as 'Its nucleic acid is unusually heat stable'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Two distractors are dead on the wording alone: B (first acquisition) is ruled out by the stem's 'from carriage', and A (more bacterial competition) is the mirror opposite of the key.",
+        "suggestion": "Replace A and B with live causes of thrush the history can be checked against, e.g. reduced salivary flow, inhaled corticosteroid suppression of local immunity, denture-related mucosal trauma."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "A one-step antibiotic-then-thrush association does not merit cognitive level 3 and difficulty 3.",
+        "suggestion": "Lower to level 2, difficulty 1-2."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A, B and D give matrix parts invented actions (pumping, breaking down, flushing), so C is the only believable option.",
+        "suggestion": "Use real tolerance mechanisms as distractors, e.g. slower growth of deep cells or shared resistance genes, and ask specifically about the matrix."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "medium",
+        "detail": "The explanation and why lines say either drug impairs peptide bond formation. Board pharmacology teaches that macrolides such as azithromycin mainly block translocation/the exit tunnel; peptide bond inhibition is the clindamycin mechanism.",
+        "suggestion": "Change A to 'Blocking movement of the growing peptide or peptide bond formation at 50S' or state that clindamycin blocks peptide bond formation and azithromycin mainly blocks translocation."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'NOT be expected from either drug' can be read as 'not from one of the two'.",
+        "suggestion": "Write 'Which effect is produced by NEITHER drug?'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "None of the distractors is believable: anaerobes do not consume oxygen (C), and saliva or crevicular fluid 'stripping' oxygen (B, D) are invented, so A can be chosen without knowing the content.",
+        "suggestion": "Use plausible alternatives, e.g. crevicular fluid lowering the pH, saliva supplying fermentable sugar to obligate anaerobes, anaerobes switching to oxygen respiration, the matrix allowing aerobes to fix nitrogen; or ask which change in the community comes first."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A process that both disinfects an instrument and is bacteriostatic on residual bacteria is a contrived scenario.",
+        "suggestion": "Frame it as a product label claim for a surface disinfectant."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A repeat culture cannot show 'no growth' only hours after antibiotics start.",
+        "suggestion": "Write 'a repeat blood culture drawn at that time later shows no growth'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and B why line miss the decisive clue: antibody to a fixed basement membrane antigen deposits in a linear pattern, whereas immune complexes are granular.",
+        "suggestion": "Add the linear-versus-granular contrast to the B why line."
+      }
+    ]
+  }
+]

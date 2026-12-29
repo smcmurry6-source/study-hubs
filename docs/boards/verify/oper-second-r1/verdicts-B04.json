@@ -1,0 +1,30 @@
+[
+ {"id":"R01","verdict":"pass","issues":[
+  {"check":"distractor","severity":"low","detail":"D (after 6 months) is not a live option.","suggestion":"Replace with 'Restore with acid-etch composite in 8 to 12 weeks'."}
+ ]},
+ {"id":"R02","verdict":"fix","issues":[
+  {"check":"giveaway","severity":"medium","detail":"The reasons in A, B and D are false on their face ('bonds chemically and spares the pulp', 'no expansion'), and C alone names the restoration material from the box ('glass ceramic'). C can be picked without weighing the cements.","suggestion":"Offer four bare cement names (resin cement, resin-modified glass ionomer, zinc polycarboxylate, zinc phosphate), ask which is best for this crown, and keep the reasons in the why lines."},
+  {"check":"rationale","severity":"low","detail":"Why A only disputes retention and does not say why polycarboxylate is wrong for a thin glass ceramic despite the sensitivity history.","suggestion":"Add that it cannot bond to or support an etched glass ceramic."},
+  {"check":"tags","severity":"low","detail":"Difficulty 3 is high for choosing resin cement for a thin glass ceramic.","suggestion":"Set difficulty 2."}
+ ]},
+ {"id":"R03","verdict":"fix","issues":[
+  {"check":"ambiguity","severity":"medium","detail":"The stem asks how ART compares with conventional treatment 'using the same material', but the options also choose different materials, and A and D are not comparisons with conventional treatment at all.","suggestion":"State in the stem that high-viscosity GIC is used, and make all four options outcomes versus conventional treatment, e.g. 'More pain, fewer failures', 'Possibly less pain, more failures' (key), 'Same pain, fewer failures', 'More pain, more failures'."},
+  {"check":"giveaway","severity":"medium","detail":"B is the only hedged, balanced option ('may hurt less but fail more often'), against flat claims such as 'strong evidence of equal survival' and the self-contradictory A.","suggestion":"Use the same hedging and two-part form in all four options."}
+ ]},
+ {"id":"R04","verdict":"pass","issues":[
+  {"check":"distractor","severity":"low","detail":"A (lowers pH) and D (halts) are weak.","suggestion":"Use 'Release increases but local pH is unchanged' and 'Release decreases as the cement buffers the acid'."},
+  {"check":"style","severity":"low","detail":"'How does this restoration's fluoride behavior respond' is awkward.","suggestion":"'How does this restoration respond with respect to fluoride release and local pH?'"}
+ ]},
+ {"id":"R05","verdict":"pass","issues":[
+  {"check":"distractor","severity":"low","detail":"B and D describe other material classes, and C is a degradation process, so none competes strongly for 'resistance to crack propagation'.","suggestion":"Consider 'Crack deflection by elongated lithium disilicate crystals' in place of D, with a supporting fact."}
+ ]},
+ {"id":"R06","verdict":"pass","issues":[]},
+ {"id":"R07","verdict":"fix","issues":[
+  {"check":"rationale","severity":"high","detail":"The memory cue says peroxide 'bleaches enamel only'. This is false: it oxidizes chromophores in both enamel and dentin, as EST-2 and the ADA quote state.","suggestion":"'Peroxide lightens natural enamel and dentin, never restorations; carbamide peroxide yields about one-third hydrogen peroxide; pulp reached in about 15 minutes.'"},
+  {"check":"giveaway","severity":"low","detail":"The false statement is the best-known bleaching fact, so the item is very easy.","suggestion":"Make the exception subtler, e.g. 'Carbamide peroxide releases its full weight as hydrogen peroxide', and keep the restoration statement as a true option."}
+ ]},
+ {"id":"R08","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"Why D says glass ionomer gains strength through water sorption. The source says this of GIC in contrast to resinous materials, and resin-modified GIC absorbs water and expands.","suggestion":"Why D: 'The change appeared early in an uncoated cement, which points to water loss during maturation, not late uptake.'"},
+  {"check":"ambiguity","severity":"low","detail":"The box gives no drying history, so dehydration is inferred from crazing alone.","suggestion":"Add a finding such as 'patient is a mouth breather'."}
+ ]}
+]

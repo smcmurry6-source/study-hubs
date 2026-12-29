@@ -5,6 +5,10 @@
 'use strict';
 
 const OV = { inbde: 'DoD2018/CG2026' }, ADDED = '2026-12-05';
+// The second question for each concept, checked before joining the hub.
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/pharm-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pharm-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pharm-second-r3)', round: 3 };
 const base = { lec: 'pharm', type: 'mcq', ov: OV, fk: 'FK8', added: ADDED, checked: null };
 const HY = {
   cyp3a: 'CYP3A inhibitors can raise the levels of several medicines used in dentistry and medical care.',
@@ -1694,43 +1698,19 @@ const items = [
    sec: 'pharm-drugs-change-care',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pharm-0182',
    lec: 'pharm',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 66 years old',
-     cc: '"My lower molar hurts when I bite." (2 weeks)',
-     hx: [
-       'Left hip replacement (2020); deep infection and revision (2021)',
-       'Hyperlipidemia; atorvastatin 20 mg daily',
-       'Mild osteoarthritis; no drug allergies; nonsmoker'
-     ],
-     findings: [
-       'BP 130/78, pulse 68',
-       'Tooth 19: extraction with mucosal incision planned',
-       'No valve disease or prior endocarditis',
-       'After surgeon consult, prophylaxis is elected'
-     ]
-   },
-   stem: 'Per the ADA Chairside Guide, who should select the regimen and prescribe when reasonable?',
-   choices: [
-     'The orthopedic surgeon',
-     'The treating dentist',
-     'The primary care physician',
-     'The dispensing pharmacist'
-   ],
+   pbox: {"patient":"Female, 66 years old","cc":"\"My lower molar hurts when I bite.\" (2 weeks)","hx":["Left hip replacement (2020); deep infection and revision (2021)","Hyperlipidemia; atorvastatin 20 mg daily","Mild osteoarthritis; no drug allergies; nonsmoker"],"findings":["BP 130/78, pulse 68","Tooth 19: extraction with mucosal incision planned","No valve disease or prior endocarditis","After shared decision making, prophylaxis is elected"]},
+   stem: 'Per ADA guidance, who should choose the regimen and, when reasonable, prescribe it?',
+   choices: ["The orthopedic surgeon","The treating dentist","The primary care physician","The infectious disease specialist"],
    answer: 0,
    fixed: false,
-   ex: 'Routine prophylaxis is not recommended for prosthetic joints in general, and any decision for patients with prior joint-replacement complications comes from shared decision making among the patient, dentist, and orthopedic surgeon. When prophylaxis is deemed needed, the ADA Chairside Guide states that the orthopedic surgeon should recommend the regimen and, when reasonable, write the prescription. The tempting wrong answer is the treating dentist, who often prescribes cardiac prophylaxis but should defer prosthetic joint regimens to the orthopedic surgeon.',
-   why: [
-     'Correct. Per the ADA Chairside Guide, when prophylaxis is considered appropriate after prior joint complications, the orthopedic surgeon recommends the regimen and writes the prescription when reasonable.',
-     'The dentist coordinates the shared decision with the patient and surgeon, rather than independently setting and prescribing a prosthetic joint regimen.',
-     'The ADA Chairside Guide assigns regimen selection and prescribing to the orthopedic surgeon, not the primary care physician.',
-     'Selecting and prescribing the prophylactic regimen falls to the orthopedic surgeon, not the dispensing pharmacist.'
-   ],
+   ex: 'Routine prophylaxis is not recommended for prosthetic joints, but after prior joint complications it may be considered through shared decision making. If it is needed, the regimen should come from the orthopedic surgeon, who also prescribes it when reasonable. The most tempting wrong answer is the treating dentist, who shares in the decision but is not assigned the regimen.',
+   why: ["Correct. When prophylaxis is judged necessary after joint complications, the orthopedic surgeon recommends the regimen and writes it when reasonable.","The dentist takes part in the decision, but the regimen and prescription are assigned to the orthopedic surgeon.","The primary care physician is not the clinician named for this regimen; the orthopedic surgeon is.","A past joint infection does not shift this task to an infectious disease specialist; the orthopedic surgeon is named."],
    cue: 'Joint-replacement exception: shared decision first; if prophylaxis is chosen, the orthopedic surgeon recommends and writes it.',
    refs: [
      'PJ-1',
@@ -1751,43 +1731,20 @@ const items = [
    sec: 'pharm-prophylaxis',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pharm-0183',
    lec: 'pharm',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 64 years old',
-     cc: '"This back tooth broke off." (1 week)',
-     hx: [
-       'Metastatic breast cancer; monthly IV zoledronate (3 years)',
-       'Type 2 diabetes; metformin 500 mg twice daily',
-       'Ondansetron PRN; no drug allergies; nonsmoker'
-     ],
-     findings: [
-       'BP 126/78, pulse 78',
-       'Tooth 30: nonrestorable, flush with gingiva',
-       'No swelling, purulence, sinus tract, or exposed bone'
-     ]
-   },
+   pbox: {"patient":"Female, 64 years old","cc":"\"This back tooth broke off.\" (1 week)","hx":["Metastatic breast cancer; monthly IV zoledronate (3 years)","Type 2 diabetes; metformin 500 mg twice daily","Root canal treatment on tooth 30 five years ago","Ondansetron PRN; no drug allergies; nonsmoker"],"findings":["BP 126/78, pulse 78","Tooth 30: nonrestorable, broken flush with gingiva","Radiograph: existing root fillings; no periapical lesion","No swelling, purulence, sinus tract, or exposed bone"]},
    stem: 'Per AAOMS 2022 guidance, which plan best manages tooth 30 during her therapy?',
-   choices: [
-     'Extract now, since MRONJ risk stays under 0.05%',
-     'Order a serum CTX test before deciding on extraction',
-     'Follow a consensus AAOMS drug holiday before extracting',
-     'Consider root retention instead of extracting the tooth'
-   ],
+   choices: ["Extract tooth 30 now with antibiotics and primary closure","Hold zoledronate for 2 months, then extract tooth 30","Order a serum CTX test and extract if it is reassuring","Retain the roots instead of extracting tooth 30"],
    answer: 3,
    fixed: false,
-   ex: 'Medication-related osteonecrosis of the jaw carries far higher risk during malignancy-dose antiresorptive therapy (under 5%) than osteoporosis-dose therapy (under 0.05%). During cancer-dose therapy, AAOMS 2022 guidance advises avoiding dentoalveolar surgery when possible and considering root retention techniques instead of extracting a nonrestorable tooth without acute infection. The tempting wrong answer is following a consensus drug holiday, but the 2022 working group could not reach consensus on recommending drug holidays.',
-   why: [
-     'Risk under 0.05% describes osteoporosis-dose therapy, whereas cancer-dose antiresorptive therapy carries a much higher risk (under 5%).',
-     'Bone turnover markers such as serum CTX are not validated for deciding whether to perform dentoalveolar surgery.',
-     'The 2022 AAOMS working group could not reach consensus on recommending drug holidays, so no consensus holiday protocol exists.',
-     'Correct. During cancer-dose antiresorptive therapy, avoiding dentoalveolar surgery when possible and considering root retention instead of extraction is recommended.'
-   ],
-   cue: 'Cancer-dose antiresorptive (<5% risk): avoid surgery if possible, consider root retention, implants contraindicated, no CTX or consensus holiday.',
+   ex: 'Monthly IV zoledronate for metastatic cancer carries a much higher MRONJ risk (under 5%) than osteoporosis dosing (under 0.05%). AAOMS 2022 guidance advises avoiding dentoalveolar surgery if possible and considering root retention instead of extraction. The most tempting wrong answer is a drug holiday, on which the working group could not reach consensus.',
+   why: ["Antibiotics and primary closure are risk reducers for surgery, but during cancer-dose therapy surgery is avoided if possible.","The 2022 working group reached no consensus on drug holidays, and keeping the roots avoids surgery altogether.","CTX and other bone turnover markers are not validated for deciding on dentoalveolar surgery.","Correct. During cancer-dose antiresorptive therapy, AAOMS advises avoiding dentoalveolar surgery if possible and considering root retention."],
+   cue: 'Cancer-dose antiresorptive: avoid extraction if possible and think root retention.',
    refs: [
      'MR-3',
      'MR-5',
@@ -1807,7 +1764,7 @@ const items = [
    sec: 'pharm-drugs-change-care',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pharm-0184',
@@ -1862,7 +1819,7 @@ const items = [
    sec: 'pharm-drugs-change-care',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pharm-0185',
@@ -1920,7 +1877,7 @@ const items = [
    sec: 'pharm-oral-effects',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-pharm-0186',
@@ -1940,23 +1897,13 @@ const items = [
        'No swelling, fever, or acute abscess'
      ]
    },
-   stem: "Given methamphetamine's sympathomimetic effects and duration, which plan fits elective care today?",
-   choices: [
-     'Proceed now using lidocaine with 1:100,000 epinephrine',
-     'Prepare crowns today using epinephrine-impregnated retraction cord',
-     'Defer elective care until at least 24 hours after last use',
-     'Wait 2 hours for the drug to wear off, then restore today'
-   ],
+   stem: "What is the usual minimum wait after his last methamphetamine use before elective dental care?",
+   choices: ["At least 8 hours after the last use","At least 12 hours after the last use","At least 24 hours after the last use","At least 72 hours after the last use"],
    answer: 2,
-   fixed: false,
-   ex: "Methamphetamine blocks reuptake of dopamine, norepinephrine, and serotonin, producing sympathomimetic effects, and presents orally with rampant caries, bruxism, and temporomandibular disorders. Its average duration of action is 8-12 hours, and elective dental treatment with stimulants is deferred until at least 24 hours after the last drug use while avoiding local anesthetics or retraction cord containing epinephrine. The tempting wrong answer is waiting 2 hours, which leaves him 8 hours after use—still within methamphetamine's active window and well short of 24 hours.",
-   why: [
-     'Epinephrine-containing local anesthetic should be avoided after recent stimulant use because of additive sympathomimetic effects.',
-     'Epinephrine-impregnated retraction cord also delivers a sympathomimetic vasoconstrictor and should be avoided after recent stimulant use.',
-     'Correct. Elective treatment should wait at least 24 hours after the last stimulant use; methamphetamine remains active for an average of 8-12 hours.',
-     "Waiting 2 hours places care 8 hours after use, which is still inside methamphetamine's 8-12 hour duration and short of the 24-hour deferral window."
-   ],
-   cue: 'Methamphetamine: monoamine reuptake block, acts 8-12 h; avoid epi LA and cord; defer elective care >=24 h after last use.',
+   fixed: true,
+   ex: "Methamphetamine is a sympathomimetic that acts for about 8-12 hours, and the usual wait before elective care is 24 hours after the last stimulant use. Epinephrine in local anesthetic or retraction cord may be contraindicated right after use. The most tempting wrong answer is 12 hours, which matches the drug's duration rather than the recommended wait.",
+   why: ["This is only the low end of the drug's 8-12 hour duration and falls well short of the usual 24-hour wait.","The drug can act for about 12 hours, but the usual wait before elective care is longer than that.","Correct. A 24-hour wait after the last stimulant use is the usual interval before elective care.","Three days is longer than needed; the usual minimum is 24 hours."],
+   cue: 'Recent stimulant use: elective care usually waits 24 hours.',
    refs: [
      'SU-1',
      'VC-7'
@@ -1975,29 +1922,19 @@ const items = [
    sec: 'pharm-substance-tobacco',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-pharm-0187',
    lec: 'pharm',
    type: 'mcq',
    fmt: 'except',
-   stem: 'Unless benefits outweigh risks in a severe infection, tetracyclines are avoided for permanent tooth discoloration in each of the following patients EXCEPT one. Which is the EXCEPTION?',
-   choices: [
-     'A woman at 28 weeks of gestation',
-     'A 10-month-old infant',
-     'A 7-year-old child',
-     'A 12-year-old adolescent'
-   ],
+   stem: 'To prevent permanent tooth discoloration, a tetracycline is generally avoided in each of the following EXCEPT one. Which is the EXCEPTION?',
+   choices: ["A woman at 28 weeks of gestation","A 10-month-old infant","A 5-year-old child","A 12-year-old child"],
    answer: 3,
    fixed: true,
-   ex: 'Tetracyclines taken during tooth development can cause permanent yellow-gray-brown tooth discoloration. That risk window spans the last half of pregnancy, infancy, and childhood through age 8, so these drugs are avoided in those groups unless benefits outweigh risks in a severe infection. The tempting wrong answer is a 7-year-old child, who still falls within childhood through age 8.',
-   why: [
-     'Twenty-eight weeks of gestation falls in the last half of pregnancy, inside the tooth-development staining window.',
-     'Infancy is inside the tetracycline tooth-development staining window.',
-     'A 7-year-old child is still 8 years old or younger, so tooth-staining precautions still apply.',
-     'Correct. A 12-year-old is older than age 8 and past the stated tetracycline tooth-discoloration window.'
-   ],
+   ex: 'Tetracyclines taken during tooth development, from the last half of pregnancy to age 8, can leave a lasting yellow-gray-brown discoloration, so they are avoided then unless benefits outweigh risks in a severe infection. A 12-year-old is past that window. The most tempting wrong answer is the pregnant woman, since the teeth at risk are the child\'s rather than her own.',
+   why: ["At 28 weeks she is in the last half of pregnancy, when the child's developing teeth can be permanently stained.","Infancy falls within the period of tooth development that is at risk.","A 5-year-old is well inside the window, which runs through childhood to age 8.","Correct. A 12-year-old is past age 8, where the stated window for tooth discoloration ends."],
    cue: 'Tetracycline staining window: last half of pregnancy through age 8.',
    refs: [
      'PG-7'
@@ -2013,7 +1950,7 @@ const items = [
    sec: 'pharm-pregnancy',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
 ];
 

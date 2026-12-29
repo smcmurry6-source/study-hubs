@@ -1,0 +1,44 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "medcx",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0200",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and D are exact mirror images, which signals that one of the two is the key.",
+          "suggestion": "Replace B with a different error, e.g., 'Electrosurgery units interfere less than ultrasonic scalers'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint 'routine deep cleaning' is contradictory in dental usage (deep cleaning means scaling and root planing).",
+          "suggestion": "'I am here for my regular cleaning.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The phase tag is '-'.",
+          "suggestion": "Set a phase (e.g., prev or tx) or confirm that the blank is intended."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

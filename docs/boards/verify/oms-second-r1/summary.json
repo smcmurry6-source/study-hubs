@@ -1,0 +1,1094 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oms",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oms-0155",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D repeats the box almost word for word (firm biting, moist gauze, 20 minutes), and A and C are weak distractors.",
+          "suggestion": "Shorten D to 'Repeat the same pressure once more', and replace C with a tempting step such as 'Bite on a dry tea bag for 2 hours'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The rule the key turns on (repeat once if not on antithrombotics, otherwise seek emergency care) appears only in the record's conditions note; none of the three quotes states it.",
+          "suggestion": "Add the SDCEP sentence about repeating the pressure to the record."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0161",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box says there is no retained root on the radiograph, which removes C outright. D (normal healing) cannot survive pus and fever. Only A and B are live.",
+          "suggestion": "Replace C with 'Acute osteomyelitis of the mandible' and D with 'Expected day-3 inflammatory swelling', with matching why lines."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The box rules A out in so many words ('no retained root on radiograph') and C is absurd with fever and pus, leaving only B versus D, with 'pus draining' settling it.",
+          "suggestion": "Drop the radiograph line and use closer alternatives, e.g. subperiosteal abscess is too similar, so prefer 'acute pericoronitis of tooth 31' or 'osteomyelitis of the mandible', plus alveolar osteitis."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 2 is generous for a pus-and-fever recognition item.",
+          "suggestion": "Difficulty 1."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0157",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Implant 19 moves inside loose bone' reads as the implant moving within its socket, which means lost integration and contradicts the key. 'Threads flush to bone' is unclear. The finding that defines en bloc failure is that implant and bone move together.",
+          "suggestion": "Write 'Implant 19 and the surrounding bone move together as one block; bone remains tight against the threads'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The implant is 8 years old, so A (early failure) is removed by the box. D is a weak dismissal. The choice is mostly B against C.",
+          "suggestion": "Replace A with a late alternative such as 'Fracture of an implant still fused to healthy bone' or 'Osteoradionecrosis around a late implant'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The history uses a brand name with a registered mark, 'alendronate (Fosamax®)'.",
+          "suggestion": "Write 'alendronate 70 mg weekly'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Implant 19 moves inside loose bone; threads flush to bone' reads as the implant moving within the bone, which means lost osseointegration, and contradicts why A ('stays tightly attached inside a detached necrotic block').",
+          "suggestion": "'Implant 19 and the surrounding bone move together as one block; radiograph shows intact bone-implant contact within a sequestrum.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C and D are weak (an 8-year-old implant is not an early failure), and B is the only option that accounts for the loose, exposed bone.",
+          "suggestion": "Use competing MRONJ-type descriptions, e.g. 'Late loss of osseointegration with the surrounding bone staying vital', 'Early MRONJ triggered by implant surgery'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Brand name and registered mark 'Fosamax®'.",
+          "suggestion": "Use 'alendronate' only."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0153",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "giveaway",
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "At 3 months with persisting hypoesthesia, B says only to monitor and never mentions specialist evaluation. The item's own cited review says to refer for specialist neurosensory evaluation when altered sensation lasts beyond 4 to 6 weeks. A general dentist could learn to follow a nerve injury alone.",
+          "suggestion": "State in History that an oral surgeon evaluated her at 6 weeks and is following her, or change B to 'Continue specialist follow-up with periodic neurosensory testing'. Say in the explanation that a persisting deficit should have been referred."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "'Much better now', 'steadily improving and well tolerated' and 'improved since baseline' announce the answer. A and D are both surgery and drop out together, and C (end follow-up) is absurd.",
+          "suggestion": "Show improvement through two dated test results instead of saying it, and replace A with a nonsurgical choice such as 'Start a 3-week corticosteroid course now'."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The stem asks 'According to Tank 2025 and Sarikov 2014'. No board item cites review authors, and students cannot be expected to know them.",
+          "suggestion": "Ask simply 'What is the best management now?' and keep the sources in the references."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box states the source's own exclusion criteria ('steadily improving and well tolerated'), D is the only conservative option that keeps follow-up, and A and C are both surgery.",
+          "suggestion": "Show improvement through serial test values instead of the words 'improving and well tolerated'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The cited fact says altered sensation beyond about 4-6 weeks warrants specialist evaluation. At 3 months the item teaches monitoring and never mentions referral, so a general dentist may think none is needed.",
+          "suggestion": "Key 'Continue neurosensory monitoring with an oral surgeon's evaluation' and say so in the explanation."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Author-year sources in the stem ('Tank 2025 and Sarikov 2014') are not board style and mean nothing to students.",
+          "suggestion": "'What is the best management now?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0159",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'According to the 2022 Biology review' turns the item into recall of one review's table (the record says the list is partly one institution's experience). Students cannot know the source, and 'Biology' reads like a textbook subject.",
+          "suggestion": "Ask 'Each of the following genera is commonly predominant in severe odontogenic infections EXCEPT one. Which is the EXCEPTION?' and support it with the microbiology of odontogenic infections."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why lines for A, C and D are the same sentence, and the explanation does not say why Staphylococcus is unusual here.",
+          "suggestion": "Explain that these infections are mainly oral streptococci and anaerobes, and that staphylococci are not a usual part of that mix. Give each anaerobe a distinct note."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0152",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Ramus space fits entire crown' can be read as the crown fitting inside the ramus, which is class III. The options also do not say which part of tooth 32 is below the line.",
+          "suggestion": "Write A as 'Highest point below the cervical line; whole crown fits in front of the ramus', and word B, C and D the same way."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "'Below cervical line' appears in A and C and 'fits entire crown' in A and D. The key is the only option joining the two repeated halves.",
+          "suggestion": "Balance the set two by two, for example C-I (key), C-III, A-I and A-III."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0158",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, B and D are all 'sub-' spaces in the floor of the mouth and C is the only name of another form, so the odd one out shows from the words.",
+          "suggestion": "Make the exception 'Submasseteric space' and update the why line, explanation and memory cue."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation calls the correct answer 'the most tempting wrong choice to overlook', which contradicts the key and is unreadable. It also calls the five spaces a 'triad'.",
+          "suggestion": "Write 'It can be confused with them because mandibular molar infections also spread there, but it is not part of the classic definition'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Three options are 'sub-' floor-of-mouth spaces and the key is the only one that is not, so the odd word out is the answer. The patient box plays no part.",
+          "suggestion": "Ask something that needs the anatomy, e.g. which space infection from tooth 31 would enter next on the way to the airway and mediastinum, or include a distractor such as 'lateral pharyngeal' alongside non-'sub' wording."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation calls the keyed answer 'the most tempting wrong choice to overlook', which is garbled and contradicts the key.",
+          "suggestion": "'The pterygomandibular space is easy to include by mistake because mandibular third molar infections can spread into it, but it is not part of the definition.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0156",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The complaint asks for teeth to be 'cleared' and the history says a delay is approved; D is the only option that extracts before therapy. The other three all postpone or avoid removal.",
+          "suggestion": "Change the complaint to 'My oncologist sent me before I start a bone medicine', and use 'Extract tooth 31 and start zoledronic acid the same day' and 'Remove the crown, keep the roots, then start zoledronic acid' as distractors."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The chief complaint says the oncologist wants the teeth cleared before the drug and history says a delay is approved; B is the only option that does anything before therapy starts. No MRONJ knowledge is needed.",
+          "suggestion": "Make all options pre-therapy, e.g. extract and start zoledronic acid the same day; root canal and crown before therapy; extract and delay until mucosal healing (key); rinses and observe before starting. Reword the complaint to 'My oncologist sent me before my bone medicine'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0160",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "Fever of 39.7 °C, pulse 116, BP 102/68 in a man with hypertension, lethargy and a closing eye point to possible sepsis. 'Refer urgently to a hospital specialist' can read as booking an appointment. The cited SDCEP text says to call emergency services for sepsis.",
+          "suggestion": "Change A to 'Send him to a hospital emergency department now', and use both sources in the explanation."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option that leaves the office.",
+          "suggestion": "Change D to 'Book the next routine oral surgery consultation'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only option that refers; B, C and D all keep him in office care, so the dramatic box answers itself.",
+          "suggestion": "Include a wrong-urgency referral, e.g. 'Start oral antibiotics and refer to an oral surgeon for next week'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "With fever 39.7 °C, pulse 116, low-for-him blood pressure and lethargy this may be sepsis; the explanation does not say he needs immediate transfer and should not drive himself.",
+          "suggestion": "Add 'same-day emergency transfer, by ambulance if sepsis is suspected'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0154",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (clarithromycin 1,200 mg) is above the 500 mg adult dose, so it is easy to discard.",
+          "suggestion": "Use 'Clarithromycin 500 mg' or 'Doxycycline 100 mg', and drop one azithromycin option in favor of a different weight-based error."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (clarithromycin 1,200 mg) is far above the adult dose and easy to discard.",
+          "suggestion": "Replace with a tempting option such as 'Doxycycline 100 mg' (wrong for a 24 kg child, who needs 2.2 mg/kg)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0165",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem calls the panoramic view 'negative', but the box says only that it 'shows no clear displacement'. A film without displacement can still show a fracture line, so the two statements do not match.",
+          "suggestion": "Change the finding to 'Panoramic radiograph shows no definite fracture line'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem cites 'limitations cited by Pickrell 2017' (not exam style, and students cannot know the paper) and asks for a 'radiographic step'. This tells students the panoramic is inadequate and removes A, which is not a radiographic step. B and C are weak, so D can be picked with little content knowledge.",
+          "suggestion": "Use 'CT is not available. Which imaging step is most appropriate next?' Replace A with a plausible imaging choice such as 'Obtain periapical radiographs of the left molars'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No printed verbatim quote supports the keyed point (one-plane display, add a view at right angles). Only the claim summary states it.",
+          "suggestion": "Attach the source sentence to MFX-9."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "With malocclusion, trismus and retromolar bruising, the explanation should say that referral for CT and surgical evaluation follows if suspicion persists.",
+          "suggestion": "Add one sentence, and name the usual second view (PA mandible)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0171",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "style",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The stem asks which 'cardiac history' warrants prophylaxis, but B (hemodialysis arteriovenous graft) is not a cardiac history, so it can be discarded from the wording alone.",
+          "suggestion": "Change to 'which history warrants', or replace B with a cardiac-type history such as 'Coronary artery stent placed 3 months ago'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "C, 'Bicuspid aortic valve with native disease on routine cardiology care', is awkward and redundant.",
+          "suggestion": "'Bicuspid aortic valve with mild regurgitation'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The printed quotes do not include the keyed criterion (residual defect at or next to a prosthetic patch or device) or the graft and bicuspid valve exclusions. Only the claim summaries state them.",
+          "suggestion": "Add those verbatim sentences to IE-2 and IE-3."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The stem asks for a 'cardiac history', but D (hemodialysis arteriovenous graft) is not cardiac and can be dropped on sight.",
+          "suggestion": "Replace D with 'Coronary artery stent placed 3 months ago'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "C 'with native disease on routine cardiology care' is awkward.",
+          "suggestion": "'Bicuspid aortic valve followed yearly by cardiology'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No verbatim quote under IE-2 carries the key (residual defect at a prosthetic patch), and none under IE-3 names hemodialysis grafts or bicuspid valve; only the record claims do.",
+          "suggestion": "Add the supporting quotes to the fact records."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0167",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "rationale",
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "B (excise the entire lesion) is unsafe for the lesion described: a firm, red and white plaque present 5 months in a former smoker is suspicious for carcinoma. The item's own fact BX-5 says excisional biopsy should be avoided when malignancy is a concern, to keep the borders for definitive resection. Lesion size is not given either. The best step for a general dentist (referral for repeat, deeper or multiple incisional biopsies of the red and firm areas) is not offered.",
+          "suggestion": "Either key 'Refer for repeat incisional biopsies from the red and firm areas', or make the lesion small (size stated), soft, not indurated and low in suspicion before keying excision."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The stem presents the step as following from the ADA 2026 living guideline, but the cited ADA records cover only adjuncts (cytology, vital staining, light-based). The excision advice comes from the AHNS review.",
+          "suggestion": "Remove 'the ADA 2026 living guideline' from the stem."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D (reassurance) and C (stain plus 6-month wait) are weak, and the stem's 'two discordant' biopsies signals that more tissue is needed. B is the only option that gets it.",
+          "suggestion": "Offer at least one other tissue-sampling option, such as 'Repeat punch biopsy of the white area only'."
+        },
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "A firm red-and-white plaque persisting 5 months in a former smoker is suspicious for carcinoma, and the cited record says excisional biopsy should be avoided when malignancy is a concern. No lesion size is given, and the key teaches a general dentist to remove the whole lesion. Safe care is referral to an oral surgeon or oral pathologist for further biopsy.",
+          "suggestion": "Key 'Refer to an oral and maxillofacial surgeon for repeat or excisional biopsy', with a lesion size in the box; or remove 'firm' and 'red areas', give a small size and keep excision."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The two biopsies are not discordant with each other (both showed hyperkeratosis); they disagree with the clinical picture. The stem and memory cue say 'discordant incisional biopsies'.",
+          "suggestion": "'Given two benign biopsies that do not fit the clinical appearance...'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only option that obtains proper tissue.",
+          "suggestion": "Add a tempting tissue option such as 'Third incisional punch from the same white area'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0163",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "current",
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "The why line for D says tracheotomy may be required if the airway cannot otherwise be secured. Under ATLS the emergency surgical airway is cricothyroidotomy, and tracheostomy is not the primary survey fallback. The rationale also never names the preferred route (orotracheal intubation with cervical spine restriction).",
+          "suggestion": "'Use orotracheal intubation with in-line stabilization; if that fails, a surgical airway (cricothyroidotomy).'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A, 'Watching breathing rate and full sentences', reads oddly.",
+          "suggestion": "'Monitoring respiratory rate and ability to speak in sentences'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only invasive procedure among three basic measures.",
+          "suggestion": "Make one distractor another maneuver, e.g. 'Performing a jaw thrust with the neck held neutral'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0169",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's 'elective extraction' rules out D (IV-E) without any knowledge of the patient's conditions.",
+          "suggestion": "Say 'before the planned extraction', and write the option as 'ASA IV E'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The ASA-3 quote stops before ESRD on regularly scheduled dialysis and stroke more than 3 months ago, the two criteria the explanation relies on.",
+          "suggestion": "Extend the quote."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0162",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "style",
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "The keyed option A, 'Chlorhexidine rinse yields lower NNT than routine care', has no meaning: routine care has no NNT, since NNT describes a treatment against a control. The intended point (the NNT is lower in high-risk third molar surgery than after routine extraction) is not what A says, so no option is accurate as written.",
+          "suggestion": "A: 'The number needed to treat with chlorhexidine is lower for this surgery than for routine extraction'."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The stem tests two named reviews ('Cochrane 2022 and Ghosh 2022') and unrelated true/false statements. The patient's question (gel instead of rinse) is answered only by a distractor.",
+          "suggestion": "Drop the author names and ask 'Which counseling statement is most accurate?' with all options about prevention for this surgery."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B uses the absolute 'no fatal allergy risk', and D is an obviously false epidemiology statement.",
+          "suggestion": "Replace with plausible claims, for example about preoperative antibiotics for a healthy patient."
+        },
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "The keyed statement, 'Chlorhexidine rinse yields lower NNT than routine care', is meaningless: NNT compares a treatment with its control, so routine care has no NNT of its own. No option is a true statement as written.",
+          "suggestion": "D: 'Chlorhexidine's number needed to treat is lower after impacted mandibular third molar surgery than after routine extraction'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The patient asks about gel versus rinse, but the key does not answer that; only the wrong option B does.",
+          "suggestion": "Make the key the gel answer: 'Gel has not been shown to work better than rinse, and intra-socket use carries a rare risk of severe allergy'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A ('no fatal allergy risk') is an absolute claim and C (over 30% after routine extraction) is plainly false.",
+          "suggestion": "Write plausible claims about efficacy and safety in all four."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0168",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only gentle option ('loosely', 'nearby'). The others sound plainly damaging ('into the lesion center', 'tightly', 'toothed'), and A and C are mirror opposites, so it can be answered without biopsy knowledge.",
+          "suggestion": "Use plausible wrong steps such as 'Using a laser for a bloodless field' or 'Holding the nodule with fine tissue forceps', and drop the loose/tight pairing."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Nearby' in A and 'on the surface' in C do not say where the suture goes.",
+          "suggestion": "'Placing a deep, loosely tied traction suture beside the specimen'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0166",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only option that is not a finding about the tooth or its effect on reduction. It is a nerve sign of the fracture itself, so it stands out as the exception.",
+          "suggestion": "Make the exception a tooth finding that does not require removal, such as 'No response to pulp sensibility testing on the day of injury' (check against a source)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'On the same side' has no referent.",
+          "suggestion": "'Ipsilateral to the fracture' if D is kept."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0170",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option that treats today; B, C and D all delay care, so urgency alone points to A.",
+          "suggestion": "Make one distractor another treat-now plan, such as 'Proceed now without further BP checks'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option that treats today (B, C and D all delay or hand off), and the stem says 'for tooth 30 today'.",
+          "suggestion": "Replace B with a second treat-today option, e.g. 'Proceed now with no further BP checks'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0164",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem's 'pediatric site frequency in Pickrell 2017' points straight to the condyle, and B is where the two option pairs meet (bilateral in A and B, condylar in B and D). A named review in the stem is also not exam style.",
+          "suggestion": "Ask 'Which additional fracture pattern is most likely?' with no source or frequency cue, and replace D or C so 'bilateral' plus 'condyle' is not the obvious overlap."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem states 'symphyseal injury', interpreting the box for the student.",
+          "suggestion": "Leave the step between teeth 24 and 25 to be interpreted."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0175",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only urgent, out-of-office option, so it stands out once any red flag is noticed.",
+          "suggestion": "Optionally make one distractor urgent but insufficient, such as 'Start oral antibiotics and recheck in 24 hours'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The memory cue 'send to the hospital door' is awkward.",
+          "suggestion": "'...raised floor of mouth: hospital now.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option that leaves the office, so the item is easy once the raised floor of mouth is noticed.",
+          "suggestion": "Optionally replace A or C with a second referral-type option, e.g. 'Refer to an oral surgeon for a visit next week'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Memory cue 'send to the hospital door' is awkward.",
+          "suggestion": "'Fever, trismus, hard swallow, raised floor: airway risk, go to the hospital now.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0181",
+      "highRisk": true,
+      "verdict": "reject",
+      "flags": [
+        "style",
+        "giveaway",
+        "current",
+        "ambiguity",
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The item is trivia about one subgroup analysis in a named meta-analysis. The tooth 7 vignette plays no part, and nothing a dentist would decide is tested.",
+          "suggestion": "Ask a clinical point from the same facts, for example 'Which statement about ridge preservation at tooth 7 is accurate?' keyed to 'It limits but does not prevent ridge loss'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks for a 'dimension', so C (density) and B (palatal cortex thickness) are barely candidates. This leaves width versus height, and D is the longest and most specific option.",
+          "suggestion": "Use four parallel, plausible options."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Without context, students may conclude that flap elevation is recommended for ridge preservation. It is an across-study subgroup association with tradeoffs for keratinized tissue.",
+          "suggestion": "Say so in the explanation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The item tests recall of a secondary subgroup finding of one 2014 meta-analysis (Avila-Ortiz). It changes no clinical decision and is not general-dentist board knowledge; the record itself notes a later Cochrane review rated ARP technique evidence as very low certainty. Changing the wording cannot save the tested point.",
+          "suggestion": "Replace with an item from the same record on what grafting achieves: compared with extraction alone it limits, but does not prevent, loss of ridge width and height."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The stem asks 'which dimension', but B (density of radiographic fill) is not a dimension and C (palatal cortex thickness) is not an outcome anyone would pick, so the item is effectively A (height) versus D (width).",
+          "suggestion": "In the replacement, make all four options the same kind of outcome."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Memory cue says 'height, not width'; the source says 'particularly' height, which does not show no width benefit.",
+          "suggestion": "Say 'subgroup benefit was mainly in height'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0177",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks for a diagnostic step, but A (blow firmly) and C (wait 2 weeks) are not diagnostic steps and B is plainly unsafe. With an 'inconclusive' panoramic radiograph in the box, D can be chosen without content knowledge.",
+          "suggestion": "Use competing imaging choices, such as 'Repeat the panoramic radiograph', 'Obtain a periapical radiograph only' and 'Obtain a maxillary occlusal radiograph'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0173",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "Standard exam teaching is never to use an adjacent tooth that will stay as an elevator fulcrum. The item teaches that doing so with light force is the answer. Its only source is a one-author technical note saying 'generally discouraged', and the premise that it 'cannot be avoided' is artificial, because a general dentist can raise a flap, remove bone or make a purchase point. That better choice is not offered.",
+          "suggestion": "Ask for the next step when the root has no bony dorsal contact, keyed to 'Raise a flap and remove bone to create a purchase point', with 'Use tooth 29 as the fulcrum' as a distractor."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only gentle option; B ('firm'), C ('heavy rapid') and A are plainly harmful.",
+          "suggestion": "Use plausible surgical alternatives as options."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Dorsal contact point' is one author's terminology that students are unlikely to know.",
+          "suggestion": "Use 'fulcrum'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0179",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says the pus is 'away from the oral vestibule', which removes D outright. 'Lateral cortex' removes A and B, and 'buccinator' cues 'buccal'.",
+          "suggestion": "Describe only the anatomy: 'pus from a mandibular first molar perforates the buccal cortex inferior to the buccinator attachment'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Past the attachment of the buccinator' gives no direction.",
+          "suggestion": "Say 'inferior to the buccinator attachment'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0172",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Three widely divergent roots are a common reason to plan surgical sectioning. The item frames simple forceps extraction without saying so.",
+          "suggestion": "Add a sentence to the explanation on when to section instead."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0178",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D is the only neurotmesis option and the stem states continuity, so it is eliminated at once. Some texts also map Sunderland III to IV differently onto Seddon's classes.",
+          "suggestion": "Optionally list grades only, without the Seddon labels, and ask for the grade."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0176",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'Under Khandelwal 2017' asks students to answer by a named review they cannot be expected to know. This is not exam style, and the answer (close a 6 mm communication promptly) does not depend on it.",
+          "suggestion": "Delete the phrase: 'How should this opening be managed?' Keep the author in the explanation."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The stem opens 'Under Khandelwal 2017', an author-year attribution to one review. No board item or clinician works this way, and it is not needed: 6 mm exceeds every cutoff in the cited record (4 mm, and 3-5 mm), so the key does not depend on the source.",
+          "suggestion": "Stem: 'What is the most appropriate management of this opening?' Keep the source and the differing cutoffs in the explanation only."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Explanation and why-lines A and D also lean on 'Khandelwal 2017's 4 mm threshold' as if it were a named standard.",
+          "suggestion": "Say 'openings larger than about 4-5 mm are unlikely to close spontaneously'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0180",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The box says augmentation is planned and the stem asks how excised bone can 'support the planned care'. B, C and D are implausible (cancer testing, reimplanting against fracture, storing it for other people), so A needs no content knowledge.",
+          "suggestion": "Rewrite to test a real decision, such as the lingual flap design for these tori (crestal incision, no vertical releases, which the cited PPS-2 supports)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0174",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The box states the error ('Vertical cut crossed osteotomy window') and rules out the other options ('Gentle closure', '4 mm bites', no paresthesia). The stem asks for a 'flap-design' error, although C and D are suturing errors. B can be picked by reading alone.",
+          "suggestion": "Describe the incision position through a radiograph or operative note without naming the overlap, drop the ruling-out findings, and use four flap-design errors as options."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for D treats 4 mm bites as proof that sutures were properly spaced. Bite size (distance from the wound edge) is not the spacing between sutures, and the cited quote is about bite size.",
+          "suggestion": "Replace D or correct the why line."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0183",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "current",
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Against the colleague's 2 mm plan, A is the only option that increases the margin (B cuts it, C keeps it, D removes it). 'Panoramic views are unreliable' also reads as the sensible reason. It can be answered without knowing the 4 mm figure or anything about the anterior loop.",
+          "suggestion": "Offer at least two more cautious alternatives and strip the reasons from all options, for example 'Obtain CBCT to trace the anterior loop before final positioning' (key) against fixed-margin choices."
+        },
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "Current practice is to map the anterior loop with CBCT and set the margin from it. The keyed blanket 4 mm from a 2010 review on panoramic-based planning is not the best step today, and neither the options nor the explanation mentions CBCT.",
+          "suggestion": "Key CBCT, or state in the stem that CBCT is unavailable and mention CBCT in the explanation."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'Per the Juodzbalys 2010 review' is not exam style. Options carry their own justifications and study statistics ('1–2 mm from canal had 0% injury').",
+          "suggestion": "Remove the author from the stem and make the options short and parallel."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and the why line for B carry fact-record language ('across few pooled studies', 'one other source cited') and citation name-dropping that confuses students.",
+          "suggestion": "Shorten to the horizontal margin in front of the foramen versus the vertical margin above the canal."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only option that increases the safety margin (A, C and D keep or shrink it), so the most cautious choice wins without knowing the 4 mm figure. The stem also asks 'which change', which removes C ('Keep at 2 mm'). The built-in justifications add to it: 'panoramic views are unreliable' reads as the obviously sound reason.",
+          "suggestion": "Use parallel options with no justifications and two that move farther from or nearer to the foramen in plausible steps; ask 'which plan is best'. Include at least one wrong option that also sounds cautious, e.g. 'Keep 2 mm and rely on a repeat panoramic film'."
+        },
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "A general dentist today would get CBCT to measure the anterior loop before setting implant positions (AAOMR recommends cross-sectional imaging for implant sites). The item teaches that an unreliable panoramic film is handled by a fixed 4 mm offset, never mentions CBCT in the options, explanation or cue, and relies on 'Per the Juodzbalys 2010 review' to force the answer.",
+          "suggestion": "Either key 'Obtain CBCT to locate the anterior loop before finalizing positions', or state in the stem that CBCT is unavailable and add to the explanation that CBCT is the usual way to assess the loop. Drop the author-year from the stem."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The last sentence of the explanation is ungrammatical ('because the ... rate at 1-2 mm measured distance from ...'), and why-line D says another source cited 1 mm anterior to the foramen, which tells the student D is supported.",
+          "suggestion": "'Choosing 1 mm also fails: the 0% figure at 1-2 mm describes distance from the mandibular canal, not from the front of the mental foramen.' Delete the other-source remark."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0182",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation does not say that a white-eyed trapdoor fracture needs urgent referral for repair, the most important point for a dentist and one the cited fact supports.",
+          "suggestion": "Add one sentence on emergency referral."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Potential autonomic heart-rate change' is stilted, and 'aligned floor' on CT is not usual radiology wording.",
+          "suggestion": "Stem: 'Which gaze limitation and heart-rate change would you most expect?' Box: 'orbital floor appears nearly undisplaced; inferior rectus seen below it in the maxillary sinus'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

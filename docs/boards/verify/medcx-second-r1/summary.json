@@ -1,0 +1,1379 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "medcx",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0194",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "distractor",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box says she uses an insulin pump, but never says it was suspended or disconnected, and no option addresses it. For an unresponsive patient with severe hypoglycemia, stopping the insulin infusion is an immediate safety step, so the item teaches redosing while insulin may still be running.",
+          "suggestion": "Add \"Insulin pump suspended\" to Current Findings, or remove the pump from the history."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C names a '1 mg intranasal' dose that is not a marketed nasal presentation, so it is weak.",
+          "suggestion": "C: \"Give 1 mg of glucagon intravenously\" or another plausible wrong step."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The repeat dose after 15 minutes is stated in the DM-5 claim, but no verbatim quote shown supports it.",
+          "suggestion": "Add the Baqsimi label sentence about an additional 3 mg dose from a new device."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box says she wears an insulin pump, but never says it was suspended or disconnected, and no option, why line or explanation mentions it. A pump still delivering insulin during severe unresponsive hypoglycemia is a safety step students should not be taught to overlook.",
+          "suggestion": "Add 'insulin pump suspended' to the findings and a sentence in the explanation to stop or disconnect the pump, or remove the pump from the history."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0200",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "All three distractors are self-evidently unsafe: A uses electrosurgery (not even debridement) near a pacemaker, B holds a powered cord over the chest, and C says precautions are 'unnecessary'. D is the only sensible choice without any knowledge of scaler types.",
+          "suggestion": "Use plausible alternatives, e.g. \"Favor a magnetostrictive over a piezoelectric scaler\", \"Place a magnet over the generator while scaling\", \"Give antibiotic prophylaxis before powered scaling\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0196",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only nonsurgical procedure among three plainly invasive ones, so the item is easy.",
+          "suggestion": "Optionally replace one surgical option with a less obviously invasive one that still qualifies, such as periodontal probing."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The exemption for placing orthodontic brackets is in the IE-4 claim, but the only quote shown is the positive 'recommended for all dental procedures that involve...' sentence.",
+          "suggestion": "Add the verbatim exemption list to IE-4."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No verbatim quote shows that placing orthodontic brackets is exempt, which the key depends on; only IE-4's claim line lists it.",
+          "suggestion": "Add the ADA page's list of procedures not needing prophylaxis as a quote."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0192",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation does not say that in a patient without symptoms one abnormal result must be confirmed before diabetes is diagnosed.",
+          "suggestion": "Add one sentence on confirmatory testing."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0198",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only option that defers, and it repeats 'crisis' from the chief complaint. A, C and D all proceed with an elective crown during a pain crisis, so common sense answers it.",
+          "suggestion": "Offer competing deferrals or conditions, e.g. \"Delay until the crisis resolves\", \"Proceed today once her physician is notified\", \"Proceed today with nitrous oxide to limit stress\", \"Delay until hydroxyurea is stopped\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Nothing says an active pain crisis also warrants contacting her physician or sending her for medical care.",
+          "suggestion": "Add one sentence on medical referral to the explanation."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only option that waits and the only one that echoes 'crisis' from the box and complaint; B (general anesthesia for a crown) is implausible. The key is evident without knowing sickle cell dental care.",
+          "suggestion": "Add a second deferral with a wrong trigger, e.g. replace B with 'Delay the crown until hydroxyurea is stopped', and word C without 'crisis' ('Reschedule after her pain episode ends')."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "She reports 2 days of crisis pain, but nothing says her physician knows or that she should seek medical care.",
+          "suggestion": "Add to the explanation that the dentist should confirm she is in contact with her physician."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0191",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's 'routine' extraction visit rules out C (IIIE) by itself. The class also describes the patient, not the visit.",
+          "suggestion": "\"Which ASA class best describes this patient at today's extraction visit?\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0197",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The item assumes an antibiotic is indicated after drainage, resting only on a temperature of 37.9 °C.",
+          "suggestion": "State 'an antibiotic is indicated for systemic involvement' in the stem, or add malaise and lymphadenopathy to the findings."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0195",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The 2025 AHA/ACC high blood pressure guideline replaced the 2017 document. The categories are unchanged, so the key holds.",
+          "suggestion": "Say \"2025 AHA/ACC (unchanged from 2017) categories\" or add a note in the explanation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem calls 126/84 a 'confirmed reading', but the findings show a single reading with no repeat or second visit.",
+          "suggestion": "Write 'average of 2 readings on 2 visits: 126/84 mm Hg' in the findings."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The 2025 AHA/ACC guideline has replaced the 2017 document; the four categories are unchanged.",
+          "suggestion": "Optionally add 'unchanged in the 2025 AHA/ACC guideline' to the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0199",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only two-symptom option and is plainly non-neurologic, so the item is very easy (difficulty 1).",
+          "suggestion": "Use a single symptom in B, e.g. \"Sudden shakiness with sweating\", or give every option a pair."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Loss of walking balance' and 'trouble with clear vision' are awkward.",
+          "suggestion": "\"Sudden loss of balance\" and \"Sudden trouble seeing\"."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Shakiness and strong hunger' is so plainly metabolic that the exception is easy to spot; A's 'trouble with clear vision' is also awkward.",
+          "suggestion": "Optional: use a subtler exception and write 'Sudden trouble seeing'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0193",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem repeats itself ('weight-based range ... falls within the recommended pediatric range'), and 375 mcg may be remembered as the dose to give, though the practical labeled choice under 20 kg is the fixed 0.5 mg.",
+          "suggestion": "'Which weight-based dose of injectable glucagon fits the label for her?' and end the explanation by noting that 0.5 mg is the usual practical dose."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0204",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "high",
+          "detail": "The sides contradict each other. The chief complaint is pain in the lower LEFT jaw, but the findings are at teeth 29 and 30, which are mandibular RIGHT teeth. A student could judge the radiographic findings unrelated to the pain.",
+          "suggestion": "Change the complaint to \"My lower right jaw...\", or use teeth 19 and 20."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The radiograph shows a 'persistent socket at tooth 29', but no extraction or its date is in the history. A socket is only abnormal if the extraction was long enough ago.",
+          "suggestion": "Add to the history, e.g. \"Tooth 29 (mandibular right second premolar) extracted 6 months ago\", with the tooth number adjusted to the chosen side."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "high",
+          "detail": "Laterality contradiction: the chief complaint is 'lower left jaw', but the findings concern teeth 29 and 30, which are mandibular RIGHT. As written the radiographic changes are on the opposite side from the pain, which undercuts the stage 0 reasoning.",
+          "suggestion": "Change the chief complaint to 'My lower right jaw has a dull ache radiating to my ear' (or move the findings to teeth 19 and 20)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Persistent socket at tooth 29' appears with no history of an extraction or its date. An unfilled socket is only abnormal after enough healing time.",
+          "suggestion": "Add to History: 'Tooth 29 extracted 5 months ago'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The first Findings line ('No exposed bone; no fistula') rules out C and D at once, so the item is mostly A vs B.",
+          "suggestion": "Acceptable for a staging item; no change required."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0210",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, B and C are small timing changes and D is a week-long hold. The extreme option can be picked without knowing anything specific about DOACs.",
+          "suggestion": "Make the unsupported choice a knowledge-based one, e.g. \"Checking the INR that morning to confirm it is safe to extract\" or \"Bridging with enoxaparin during the pause\"."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Dabigatran is mostly cleared by the kidneys, so the length of any pause depends on kidney function, which is not given for this 72-year-old.",
+          "suggestion": "Add \"Creatinine clearance normal\" to the box."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The key is the one extreme option (7 days) against three brief timing adjustments, so it can be picked with no knowledge of DOAC management.",
+          "suggestion": "Replace C with a plausible unsupported strategy, e.g. 'Bridging with enoxaparin while dabigatran is paused', and cite a source for it; or make this a positive 'most appropriate' item with four realistic plans."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "No renal function is given for a 72-year-old on dabigatran, which is renally cleared and affects how long any pause should be.",
+          "suggestion": "Add a creatinine clearance value to Findings."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0206",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The patient asks whether he can take an anti-inflammatory, yet the explanation and memory cue never say to avoid NSAIDs. 'Calling for close serum creatinine monitoring' can be read as permission to prescribe one to a dehydrated kidney transplant recipient on cyclosporine.",
+          "suggestion": "State that an NSAID should be avoided here, and that a non-NSAID analgesic such as acetaminophen should be chosen and confirmed with the transplant team."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A only restates that NSAIDs harm the kidneys. B and D claim effects that reduce risk or exposure, and C contradicts the well-known hypertensive effect of cyclosporine, so general NSAID knowledge is enough.",
+          "suggestion": "Ask for the best advice to this patient, with plausible analgesic choices (acetaminophen; ibuprofen for 3 days; sulindac as kidney sparing; naproxen with extra fluids)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only option that simply states added kidney harm. B presupposes A (it says naproxen causes decline), so it cannot be the single answer, and C and D claim protection that is easy to reject. Knowing only that NSAIDs can hurt kidneys is enough.",
+          "suggestion": "Use four parallel, non-nested claims, e.g. naproxen adds to renal decline (key); naproxen doubles cyclosporine levels; diclofenac levels are halved by cyclosporine; sulindac is renal-sparing with cyclosporine."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The patient box plays no part: the stem is a bare drug-interaction fact, and neither the stem nor the explanation answers the patient's question about taking an anti-inflammatory after extraction.",
+          "suggestion": "Ask what to tell this patient and why (avoid NSAIDs with cyclosporine, especially when dehydrated; agree an alternative with the transplant team), or at least add that advice to the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0202",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'A drop of about 0.4 points' could be clearer for an A1C change.",
+          "suggestion": "Say \"about 0.4 percentage points\" and \"on average\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The 0.4 figure is a pooled average, not a promise for one patient, and 'points' means percentage points.",
+          "suggestion": "Word A as 'On average, about 0.4 percentage points by 3 to 4 months' and keep the other options parallel."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0208",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option that adds a stage instead of a reason or a condition, so it stands out in form.",
+          "suggestion": "B: \"Meets MRONJ criteria; 11 weeks and a probing fistula suffice\", and move the stage to the explanation, or give every option a stage or reason in parallel form."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A 'tooth 31 socket' is cited, but no extraction appears in the history.",
+          "suggestion": "Add when tooth 31 was extracted."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Tooth 31 socket' implies an extraction that the History never mentions.",
+          "suggestion": "Add 'Tooth 31 extracted 4 months ago'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option that adds a stage, making it slightly more specific than the rest; staging is also outside the 'case definition' the stem names.",
+          "suggestion": "Stem: 'Under AAOMS 2022 criteria, which conclusion...', or give another option a stage."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0201",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A's '(≥0.50 IU/mL)' seems to attach to tranexamic acid and is formatted unlike B and D, which makes the key stand out.",
+          "suggestion": "A: \"Factor concentrate plus tranexamic acid, targeting ≥0.50 IU/mL\"."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A and C say 'targeting ≥0.50 IU/mL' while the key uses '(≥0.50 IU/mL)'.",
+          "suggestion": "Use the same phrasing in A, C and D."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0207",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only option that calls 911 right away (A and B never call, C delays). 'Call 911' for new, different chest tightness with sweating gives the answer without knowing that tadalafil contraindicates nitroglycerin.",
+          "suggestion": "Put 'call 911' in every option and vary the drug step, e.g. give 0.4 mg nitroglycerin; give 0.3 mg nitroglycerin; give up to three doses; withhold nitroglycerin and have him chew aspirin (key)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says nothing about chewed aspirin, a key immediate step for suspected acute coronary syndrome in a patient with no allergy.",
+          "suggestion": "Add one sentence on chewable aspirin and on stopping the procedure."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The key (B) is the only option that does not give nitroglycerin; A, C and D all administer it, so the odd one out is the answer. C (swallow a sublingual tablet with water) is implausible and draws no one.",
+          "suggestion": "Replace C with a second option that also withholds nitroglycerin but is wrong, e.g. 'Withhold nitroglycerin, have him rest, and reassess in 15 minutes'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Under sublingual nitroglycerin guidance' is awkward and primes the student to think about the label's contraindications.",
+          "suggestion": "'Which immediate office action is most appropriate?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Explanation omits chewed aspirin, which belongs in the office response to suspected acute coronary syndrome when not contraindicated; students may infer that calling 911 is the whole response.",
+          "suggestion": "Add one sentence: also give chewed aspirin 162-325 mg if there is no contraindication."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0205",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says 'during cancer therapy' in general, but water irrigators are excluded here because he is pancytopenic.",
+          "suggestion": "\"Each of the following is appropriate for him EXCEPT one.\""
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option with a mechanical force device among three plainly gentle measures.",
+          "suggestion": "Optionally use a less obvious exception, such as daily hydrogen peroxide rinses."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0209",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and B are easy to reject, leaving C vs D.",
+          "suggestion": "Optionally replace B with \"Defer all care and recheck BP in 2 weeks\"."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (sublingual nitroglycerin to lower systolic pressure) is weak and unlikely to attract anyone.",
+          "suggestion": "Replace with a more tempting option, e.g. 'Give local anesthetic without epinephrine and begin pulpectomy'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0203",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The decision is made in an emergency department from a blood gas result under a British guideline. That is outside what a general dentist does or what a US dental board candidate would be expected to apply.",
+          "suggestion": "Move the decision to the dental chair: a patient with COPD and prior noninvasive ventilation becomes short of breath, and the question asks for the saturation target while EMS is on the way (88-92%)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C and D are throwaway options. B's 'Maintain' and the current SpO2 of 90%, already inside 88-92%, point to the key.",
+          "suggestion": "Use four distinct saturation targets (e.g. 80-85%, 88-92%, 94-98%, 100%) without 'Maintain' or 'Raise'."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The stem asks for an oxygen target, but C (withhold oxygen) and D (fixed 40% FiO2 cap) are not targets and are easy to discard, leaving a two-option item (A vs B).",
+          "suggestion": "Make all four options saturation targets, e.g. 85-88%, 88-92%, 92-96%, 94-98%."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "Adjusting the target in an emergency department after an arterial blood gas is inpatient respiratory medicine that a general dentist does not do; low relevance for the INBDE as framed.",
+          "suggestion": "Reframe in the dental office: COPD patient with prior hypercapnic failure needing NIV becomes dyspneic; which SpO2 target should the dentist titrate to under BTS guidance?"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0214",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "C ('Proceed while checking BP every 10-15 minutes') is also defensible: it proceeds, as the guide allows, and adds monitoring that no guidance forbids for a patient at 164/92. A careful clinician can argue it is better than A.",
+          "suggestion": "Replace C with a clearly wrong plan, e.g. \"Give emergency care only and defer the crown preparation\"."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box says the physician letter 'clears elective care at BP <=170/98', and A repeats that, so comparing two pairs of numbers answers the item without knowing the ADA guide.",
+          "suggestion": "Word the finding neutrally (\"Physician's written guidance on file: BP limit 170/98\") and make the distractors argue with it, e.g. \"Postpone, because a confirmed reading over 160/100 overrides the letter\"."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A (proceed while checking BP every 10-15 minutes) also proceeds within the written limit and adds monitoring, which is reasonable care for a reading of 164/92; a student can defend it as equal or better than C.",
+          "suggestion": "Replace A with a clearly wrong option, e.g. 'Proceed only if a third reading is below 160/100'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C repeats the box's physician letter and is the only option that uses it.",
+          "suggestion": "Have a distractor cite the letter too, e.g. 'Postpone; a physician letter cannot override 160/100'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0220",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "current",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "high",
+          "detail": "The keyed plan teaches adding a bleeding time as preoperative screening. Bleeding time is obsolete: it predicts surgical bleeding poorly and has been largely abandoned by US laboratories. The cited narrative review does not make it current practice.",
+          "suggestion": "Drop bleeding time from B, the explanation and the why lines, e.g. \"Tuesday; consult the nephrologist and obtain a current CBC\"."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Each distractor has an obviously careless clause ('no added tests', 'defer tests until after the socket heals', 'without nephrologist review'), and B is the only option that consults. The day-after-dialysis rule is never needed.",
+          "suggestion": "Give every option the same nephrologist consult and vary only the timing: Monday afternoon after dialysis; Tuesday; Wednesday before dialysis; Sunday."
+        },
+        {
+          "check": "current",
+          "severity": "high",
+          "detail": "The keyed plan and the explanation teach 'bleeding-time screening' before surgery. Bleeding time is obsolete: it does not predict surgical bleeding and many laboratories no longer offer it. The cited narrative review does not make it current practice.",
+          "suggestion": "Key 'Tuesday; consult the nephrologist and plan local hemostatic measures' (or 'review a recent CBC') and remove bleeding time from the explanation, why line and option."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Monday, Wednesday and Friday are all dialysis days, so B is the only off-dialysis option and the preoperative-plan half of each option never has to be read. D also says 'without nephrologist review'.",
+          "suggestion": "Include at least two non-dialysis-day options that differ in the plan (e.g. Tuesday with platelet transfusion; Saturday vs Tuesday), or ask only about the plan."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0216",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says 'nitrous oxide and ibuprofen are avoided (ductus arteriosus closure)', which teaches that nitrous oxide closes the ductus. Only the NSAID carries that reason.",
+          "suggestion": "\"Nitrous oxide exposure is avoided in pregnancy, ibuprofen is avoided from about 30 weeks (premature ductus arteriosus closure), and doxycycline can stain fetal teeth.\""
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B ends 'ask her obstetrician' without saying what to ask. It can read as needing permission before emergency care, or as an unfinished option.",
+          "suggestion": "B: \"Extract today with lidocaine and epinephrine; confirm the pain reliever with her obstetrician\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "'Nitrous oxide and ibuprofen are avoided (ductus arteriosus closure)' attributes the nitrous oxide caution to ductal closure, which is wrong.",
+          "suggestion": "'Avoid nitrous oxide (ADA advice) and ibuprofen (premature ductus arteriosus closure from about 30 weeks).'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B ends 'ask her obstetrician' with no object; it can be read as asking permission before extracting, and does not say the question is about pain relievers.",
+          "suggestion": "'Extract today with lidocaine and epinephrine; confirm the pain reliever with her obstetrician'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation never says that acetaminophen is the usual first choice for pain in pregnancy.",
+          "suggestion": "Add one sentence, with the obstetrician consult."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0212",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C and D are weak (resume care, or wait without treating), so the item is mostly A vs B.",
+          "suggestion": "Optionally replace D with \"Give a protein snack and recheck in 15 minutes\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The threshold wording varies ('70 mg/dL or less' in the explanation, 'below 70' in why D, 'at or below 70' in why B), and the memory cue says 15 g where the key says 15-20 g.",
+          "suggestion": "Use one wording: repeat 15-20 g until glucose is above 70 mg/dL."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'(2 weeks)' after 'Here to cement my crown' is a meaningless duration.",
+          "suggestion": "Delete it or write '(scheduled visit)'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0218",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A is something done only if a later seizure starts, yet the stem asks about actions 'while he is actively seizing'.",
+          "suggestion": "Drop 'while he is actively seizing' and keep 'during the seizure' inside B."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Nothing tells the student to check breathing once the jerking stops and start CPR if it has not returned.",
+          "suggestion": "Add that sentence to the explanation."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint is a bystander's words, not the patient's, and 'The tempting wrong choice is questioning the side-lying position' is awkward.",
+          "suggestion": "Label the speaker (staff member) and write \"D may tempt, but side-lying keeps the airway clear.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The tempting wrong choice is questioning the side-lying position' is garbled: it does not name an answer choice.",
+          "suggestion": "'The side-lying position (A) may seem risky, but it keeps the airway clear.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box says staff already started timing, which confirms D as correct practice.",
+          "suggestion": "Remove 'staff started timing the event'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0211",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "rationale",
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "D is defensible, and clinically better than C. With the last dose on March 1, the next dose is due September 1, so nothing needs holding after a June 1 extraction. C's 'restart July 13-27' would give denosumab early. D's September 1 is the ordinary scheduled date, yet its why line says it risks rebound bone loss and fractures.",
+          "suggestion": "Ask only for the extraction window (e.g. April 1-15; June 1 to July 1 (key); August 15-31; only after a 12-month holiday), and explain that the September 1 dose is then given on schedule."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "'Earliest date allowed' overstates AAOMS 2022: the panel reached no consensus on drug holidays and describes 3-4 months only as when surgery can be done if timing is planned. It does not forbid earlier extraction.",
+          "suggestion": "Say \"timed as AAOMS 2022 describes for denosumab in osteoporosis\" and note that there is no consensus."
+        },
+        {
+          "check": "distractor",
+          "severity": "high",
+          "detail": "D (extract June 1; restart September 1-October 1) is clinically defensible: September 1 is exactly her scheduled 6-month dose, with extraction in the 3-4 month window and more than 6-8 weeks of healing. The D why line says this risks rebound bone loss and vertebral fractures, which is wrong: nothing is interrupted when the dose is given on schedule. The key C instead has the next dose given only about 4.5-5 months after March 1, earlier than the labeled 6-month interval, and the item never says so.",
+          "suggestion": "State 'next dose due September 1' and rebuild the options so the key keeps that dose on schedule after at least 6-8 weeks of healing (extract June 1-July 1). Make the late-restart distractor clearly late, e.g. restart December 1, about 9 months after the last dose."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "'AAOMS 2022 advises' overstates the source: the working group reached no consensus on drug holidays, and the 3-4 month / 6-8 week timing applies only if denosumab timing is modified (cited fact MR-5: 'if held').",
+          "suggestion": "Say in the stem that the physician and dentist chose to time surgery around the dose, and in the explanation that holidays remain controversial."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Brand name and registered mark 'Prolia®' in the box.",
+          "suggestion": "'denosumab 60 mg every 6 months'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0217",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A ('replace pressure and sutures') and C ('rinse alone') are plainly unsafe, and D is the obvious 'add it to usual care' choice, so no knowledge of SDCEP or INR limits is needed.",
+          "suggestion": "Keep standard local measures in every option and vary the decision, e.g. hold warfarin 2 days; halve the dose; postpone until INR is under 2.0; continue warfarin (key). Or make the rinse-instead-of-sutures option conditional and plausible (\"when INR is under 3.0\")."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Answerable by common sense: no student thinks a rinse replaces pressure and sutures, and D is the only option that neither drops warfarin care nor drops local measures. The box even frames the question ('Asks if tranexamic acid rinse replaces gauze and sutures').",
+          "suggestion": "Delete that Findings line and make the distractors realistic plans, e.g. 'Hold warfarin 2 days and use local measures plus the rinse', 'Continue warfarin; use the rinse and sutures but no hemostatic packing', 'Halve the warfarin dose and use local measures'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 2 is generous for this wording.",
+          "suggestion": "Retag as 1 unless the options are strengthened."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0215",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Defer elective care until counts recover' is the intuitive choice for any child on chemotherapy, even without knowing the ANC cutoff.",
+          "suggestion": "Optionally include a tempting deferral with the wrong reason, e.g. \"Defer because platelets are below 100,000/mm3\"."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint ('Here for her routine cleaning') is not in the patient's words.",
+          "suggestion": "\"I'm here to get my teeth cleaned.\""
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only option that does not do the cleaning today or schedule it; A, C and D all go ahead, so the odd one out is the key.",
+          "suggestion": "Make at least one distractor a wrong deferral, e.g. replace C with 'Defer all dental care until chemotherapy is finished' or 'Defer the cleaning but place the sealants today'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls A the tempting wrong answer, but D (platelets above 60,000) is the more likely trap.",
+          "suggestion": "Name D as the tempting choice."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0219",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "All four options put the IV in the left arm, which has a 3-week-old maturing fistula. The key teaches that this is acceptable with dialysis-team approval. The safe answer, to keep that arm untouched and use another site, is not offered, and faint right arm veins do not rule them out.",
+          "suggestion": "Key \"Use a right hand or arm vein, with ultrasound guidance if needed; spare the left arm\", with distractors: left upper arm above the fistula; the chest dialysis catheter; the left hand because dialysis runs through the catheter."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only option with a safeguard from the clinical team, so it is chosen by caution alone.",
+          "suggestion": "Resolved by the rewritten options above."
+        },
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "All four options use the left (maturing fistula) arm. The best decision for a dentist is to keep the IV off that arm and use the right arm or hand (or change the sedation plan); that is not offered. The key leads students to think a 3-week-old fistula arm is a working option pending approval, which a dialysis team would very rarely give.",
+          "suggestion": "Key: 'Keep the IV and cuff off the left arm; look for a right hand or arm site or change the sedation plan'. Keep 'left arm because dialysis uses the catheter' and 'left upper arm above the fistula' as distractors."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only option with a clinical safeguard; D (patient signs consent) is absurd.",
+          "suggestion": "Replace D with a plausible alternative such as 'Use a left hand vein distal to the fistula'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0213",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Only the distractors use absolutes ('only', 'proven cause', 'no effect'), while the key is the one hedged statement, so test technique picks A.",
+          "suggestion": "Use equally measured wording, e.g. \"Gum disease probably caused it through inflammation\", \"Smoking and diet likely explain the whole connection\", \"Diabetes worsens gum disease, while treating gums leaves blood sugar unchanged\"."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "All three distractors are absolute ('only', 'no effect', 'proven cause') and the key is the single hedged statement. A and D also share 'linked both ways', steering students to that pair and then to the hedged one.",
+          "suggestion": "Write distractors without absolutes, e.g. 'Your gum infection likely led to it, since treating gums lowers A1C' and 'Diabetes can worsen gum disease, but gum care won't change your blood sugar'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Direct cause is not proven' can be read as covering diabetes causing periodontitis too, although diabetes is an established risk factor for periodontitis (a 2017 grade modifier).",
+          "suggestion": "Key: 'Each can affect the other, but it isn't proven that gum disease causes diabetes'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0229",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "Option C ('A 4-year oral drug holiday is now recommended') and the explanation ('the 4-year oral drug holiday, which came from the older 2014 paper') garble the 2014 guidance. The 2014 paper never proposed a 4-year holiday. It used more than 4 years of oral bisphosphonate therapy (or less with steroids or antiangiogenics) as the trigger to consider a holiday of about 2 months. A student would learn a false rule, and as written C is implausible on its face. The why line for C says 'holiday trigger', which conflicts with the option and the explanation.",
+          "suggestion": "Change C to 'A 2-month holiday is required after 4 years of use'. Rewrite the explanation as 'the 2014 paper's 4-years-of-therapy trigger for considering a 2-month holiday is not a 2022 recommendation'. Change the memory cue to 'no 4-year trigger'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B says 'Risk is below 0.05%' without saying which risk. The quoted figure is the overall MRONJ risk among patients treated for osteoporosis, not the risk after a tooth extraction, and this patient is facing an extraction of tooth 19. Counseling her with it as her surgical risk could understate it.",
+          "suggestion": "Reword B to 'Overall osteoporosis-dose risk is below 0.05%; holidays lack consensus' and make D parallel ('Overall risk matches cancer dosing, up to 5%')."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only hedged option ('lack consensus'). A and C assert a firm rule.",
+          "suggestion": "Make at least one distractor similarly measured, for example 'Holidays are advised case by case by firm consensus'."
+        },
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "The item teaches a '4-year oral drug holiday' from 2014. No such holiday existed: the 2014 AAOMS paper suggested a 2-month holiday for patients on oral bisphosphonates for more than 4 years (or with certain risk factors). Option B, the explanation and why B garble this.",
+          "suggestion": "B: 'A 2-month holiday is now required after 4 years of use'. Explanation: '4 years of use was the 2014 trigger for considering a 2-month holiday; the 2022 paper does not carry it forward as a recommendation.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only two-part statement and the only cautious one ('lack consensus').",
+          "suggestion": "Give every option a risk figure plus a holiday claim in the same pattern."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0227",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (ASA IV-E) is a weak distractor for a routine checkup, and having two 'IV' options points testwise students to class IV. ASA also writes the modifier without a hyphen (IVE).",
+          "suggestion": "Replace D with 'ASA V'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0222",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C and D are the same drug by two routes, so both can be discarded together without knowing the PCC contraindication. That leaves A against desmopressin, and the item's main teaching point is never tested.",
+          "suggestion": "Keep C (oral tranexamic acid) and replace D with a different, tempting adjunct such as 'Oral vitamin K started before the procedure' (factor IX is vitamin K dependent, but vitamin K does not correct hemophilia B). Update the why line, explanation and facts to match."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Prothrombin complex concentrates are not the usual current surgical replacement for hemophilia B. Purified or recombinant factor IX is preferred, so the box can read as if PCCs are standard.",
+          "suggestion": "Add to History 'factor IX concentrate unavailable', and say in the explanation that factor IX concentrate is preferred when available."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "B and C are both tranexamic acid, so test-wise students discard the pair; A is the well-known non-factor-IX drug; D (local hemostatic agents) is right in any hemophilia extraction. The PCC contraindication the item means to test is never needed.",
+          "suggestion": "Ask which adjunct should be AVOIDED (key: oral tranexamic acid; distractors: fibrin sealant, oxidized cellulose, sutures), or keep only one tranexamic acid option."
+        },
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "Hemophilia B without inhibitors is now treated with factor IX concentrates; prothrombin complex concentrate for planned surgery is not usual US practice, and the box presents it as routine.",
+          "suggestion": "Add to History why PCC is being used (e.g. 'factor IX concentrate unavailable') and say in the explanation that factor IX concentrate is preferred."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0224",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The key gives acetaminophen to a patient with severe persistent asthma and the aspirin triad with no dose limit. Cross-reactions to acetaminophen are dose related (mainly at 1,000 mg and above), and the usual AERD advice is to keep single doses modest. 'Noting small cross-sensitivity' gives the clinician nothing to do about the risk.",
+          "suggestion": "Change D to 'Give acetaminophen, limiting each dose to 650 mg or less', and add the dose-related point to the explanation and why line D."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only option that is not an NSAID. A and B carry plainly false reasons, and C (giving aspirin to a patient who wheezed on aspirin) is absurd, so the answer needs almost no reasoning.",
+          "suggestion": "Replace C with a tempting non-aspirin choice such as 'Give celecoxib at full dose with no precautions' or 'Give full-dose acetaminophen 1,000 mg every 6 hours', and drop the 'since ...' justifications so the options are parallel."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A (naproxen because polyps lower risk) and B (give aspirin with extra albuterol) are absurd, and D is the only option that is not an NSAID. Only C tests anything.",
+          "suggestion": "Replace A and B with tempting plans, e.g. 'Give one ibuprofen test dose in the office and observe for 30 minutes' and 'Avoid all analgesics, including acetaminophen, and prescribe an opioid'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "No acetaminophen dose limit is given; cross-reactions in aspirin-exacerbated respiratory disease are dose related, mostly at about 1,000 mg.",
+          "suggestion": "Say in the explanation to use no more than 650 mg per dose."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0221",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line B justifies avoiding ibuprofen mainly by reduced kidney blood flow. In a patient already on hemodialysis, the stronger reasons are bleeding (uremic platelet dysfunction, heparin, GI bleeding) and loss of any residual kidney function.",
+          "suggestion": "Add bleeding risk and residual kidney function to why line B."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Wears reading glasses' is filler that no reader would mistake for relevant history.",
+          "suggestion": "Delete it or replace it with a plausible distracting fact."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D argues nephrotoxicity, which matters little in kidney failure on dialysis beyond residual function; bleeding (platelet dysfunction, GI bleeding) is the stronger reason to avoid routine ibuprofen here.",
+          "suggestion": "Add bleeding risk and residual kidney function to why D."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Hypertension taking lisinopril daily' is ungrammatical and 'Wears reading glasses' is filler.",
+          "suggestion": "'Hypertension; lisinopril daily'; drop the glasses line."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0226",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "current",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only option with a dose, route and concentration. A and D announce their own flaw ('as initial rescue', 'given initially'), and B is an inhaler although the box says she cannot inhale. The key can be picked on form alone.",
+          "suggestion": "Make the options parallel and drop the 'initial' wording, for example 'Aminophylline 250 mg IV', 'Hydrocortisone 100 mg IM', 'Diphenhydramine 50 mg IM' (in place of fluticasone) and 'Epinephrine 0.3 mg IM'. Update the why lines to match."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The '1:1,000' ratio expression was removed from US injectable drug labeling in 2016.",
+          "suggestion": "Write '1 mg/mL' in the option, explanation and why line."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is an inhaled drug for a patient the box says cannot inhale, so it eliminates itself, and A ('given initially') and D ('as initial rescue') carry qualifiers that mark them as the wrong ones. Epinephrine is left with little competition.",
+          "suggestion": "Use parallel, unqualified options: epinephrine 0.3 mg IM (key), methylprednisolone IM, diphenhydramine 50 mg IM, epinephrine 1:10,000 IV push."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C says epinephrine bridges 'until EMS delivers oxygen', but the box says oxygen is already running. The memory cue ('Cannot use the inhaler? Give adult epinephrine') drops the severity condition and the spacer step.",
+          "suggestion": "Cue: 'Severe attack and cannot inhale even with a spacer: adult epinephrine 0.3 mg IM.' Remove 'oxygen' from why C."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0225",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "C and D both say to stop daily fluticasone, which no dental student would take as candidiasis counseling. A is the mirror image of the key ('swallow' against 'without swallowing'). B is also the only option with two measures, so the item answers itself.",
+          "suggestion": "Replace C and D with plausible hygiene errors such as 'Brush your teeth just before each dose' and 'Use a daily antifungal rinse to prevent thrush', and give each option a similar two-part shape."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Rinse without swallowing' omits water and spitting.",
+          "suggestion": "Write 'Use a spacer, then rinse with water and spit'."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B and C tell her to stop daily controller therapy, which nobody would offer as counseling, and D is the mirror image of the key's 'rinse without swallowing'. The key is evident without knowing much.",
+          "suggestion": "Use plausible counseling distractors, e.g. 'Brush right before each puff', 'Use a daily nystatin rinse as prevention', 'Use a spacer, so no rinsing is needed'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Rinse without swallowing' reads better as 'rinse with water and spit'.",
+          "suggestion": "A: 'Use a spacer, then rinse with water and spit'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0228",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A, B and C each carry absolute wording ('strictly', 'alone reliably', 'Routine ... required'), and D is the only hedged, 'individualized' option. A testwise student picks D without knowing anything about platelets or cirrhosis.",
+          "suggestion": "Rewrite all four as parallel plans, for example A 'Defer extraction until the count reaches 50,000/µL', B 'Transfuse to 50,000/µL, then extract without further workup', C 'Extract today, since he has never bled after dentistry', D 'Consult his physician, then plan local hemostasis'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The last explanation sentence is garbled: high von Willebrand factor is said to rebalance hemostasis, 'leaving balance unstable and requiring physician coordination'.",
+          "suggestion": "'High von Willebrand factor partly offsets the low platelet count, but the balance is unstable, so plan with his physician.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "All three distractors are absolute ('strictly contraindicate', 'Routine ... is required', 'alone reliably predicts') and C is the only hedged, common-sense statement. It can be answered with no knowledge of cirrhosis or platelets.",
+          "suggestion": "Ask for a concrete plan with specific, plausible options, e.g. transfuse to 100,000/µL first; give vitamin K until INR is below 1.4 then extract; defer extraction until platelets exceed 50,000/µL; confer with the hepatologist and extract with local hemostatic measures (key)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Helps rebalance primary hemostasis in cirrhosis, leaving balance unstable' is garbled.",
+          "suggestion": "'High von Willebrand factor partly offsets the low platelet count, but the balance is unstable.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0223",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "He is already taking acetaminophen, and the key asks for an 'additional' option that is hydrocodone with acetaminophen. Nothing says the combination replaces his separate acetaminophen or caps the daily total, which invites duplicate acetaminophen dosing.",
+          "suggestion": "Ask 'Which analgesic change is most appropriate?' and write D as 'Short course of hydrocodone/acetaminophen in place of plain acetaminophen'. State in the why line that total daily acetaminophen must stay within the limit."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Injectable tramadol is not marketed in the US, so A is unrealistic. 'Routine' in C is vague and marks that option as wrong.",
+          "suggestion": "Change A to 'Intramuscular morphine given in the office' and C to 'Daily celecoxib until the pain resolves'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks for an 'additional' analgesic for a patient already taking acetaminophen, and the key is hydrocodone WITH acetaminophen. Taken literally this stacks two acetaminophen products, a common route to overdose; nothing mentions the daily maximum.",
+          "suggestion": "Key 'Short course of hydrocodone-acetaminophen in place of plain acetaminophen' and add to the explanation that total daily acetaminophen must be counted."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Intramuscular tramadol is not available in the US, and 'Scheduled' and 'Routine' against 'Short-course' hint at the key.",
+          "suggestion": "Use parallel wording; replace C with 'Short course of oral ketorolac'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem and box place the infection in the posterior mediastinum, and D is the only option with any chest procedure. A adds 'alone' and B and C are under-treatment throwaways, so 'chest disease needs chest surgery' or 'pick the most complete option' answers it without dental or fascial-space knowledge.",
+        "suggestion": "Make at least two options address the thorax, e.g. replace B with 'Thoracotomy and systemic antibiotics without cervical drainage' and C with 'Cervicotomy, chest tube placement, and systemic antibiotics'. Remove 'alone' from A or balance it across options."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks why tooth S faces 'thermal injury from occlusal caries'. Caries does not cause thermal injury; the cited fact concerns caries progression and, separately, thermal injury (e.g. heat during preparation).",
+        "suggestion": "Stem: 'Compared with tooth 30, why does caries in tooth S reach the pulp sooner, and why is the pulp at greater risk from heat during cavity preparation?'"
+      },
+      {
+        "check": "key",
+        "severity": "medium",
+        "detail": "Option A and the explanation say 'shallower pulp horns'. This reads as short or small pulp horns, the opposite of the teaching point that primary molar pulp horns are high and close to the surface.",
+        "suggestion": "A: 'Higher, more superficial pulp horns beneath thinner enamel and dentin'. Change 'shallower' in the explanation too."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B (open continuity from occlusal pits to the tooth bud) is implausible, leaving an easy item. The why line for D treats 'wide' and 'thin' as opposites, but width and thickness are different dimensions.",
+        "suggestion": "Replace B with a plausible trait, e.g. 'Larger-diameter dentinal tubules with greatly thicker coronal dentin' or 'Higher mineral content that speeds acid dissolution of dentin'. In why D say the floor is thin and that peritubular dentin lines tubules."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only sensory finding among three motor findings, so it stands out as the exception.",
+        "suggestion": "Optionally replace one motor distractor with a sensory-sounding but CN XII-related consequence, e.g. 'Trouble clearing food from the right buccal vestibule with the tongue'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation and why C rely on 'no nasal reflux' / 'absent nasal reflux', but the box never reports anything about nasal reflux.",
+        "suggestion": "Add 'No nasal regurgitation' to the findings, or delete those phrases from the explanation and why C."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "'Right pars nervosa resection' is not a meaningful procedure: the pars nervosa is a compartment of the jugular foramen (the term also names part of the posterior pituitary), so one does not resect it.",
+        "suggestion": "History: 'Removal of a small tumor from the anterior part of the right jugular foramen 1 month ago'. This also stops the box from naming the compartment that identifies CN IX."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Right pharyngeal touch: no sensation or gag bilaterally' can be read as loss of sensation on both sides.",
+        "suggestion": "'Touching right pharynx: not felt; no gag on either side. Touching left pharynx: felt; both sides of palate rise.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "medium",
+        "detail": "The stem cites 'CMAJ guidance' and the cue teaches 'steroids <=48 h'. CMAJ is a journal and the cited text is a brief practice summary, not a guideline. The US AAO-HNSF Bell palsy guideline, which INBDE students should learn, uses a 72-hour window. A student will likely memorize the wrong cutoff.",
+        "suggestion": "Drop 'Under CMAJ guidance' (key A is correct at 24 h under any guideline). Teach 'oral corticosteroids within 72 hours plus eye protection' in the explanation, why A and cue, with an AAO-HNSF citation."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why D says testing for Lyme disease applies to bilateral palsy rather than unilateral. Lyme disease commonly causes unilateral facial palsy, and the box does not exclude tick exposure or rash.",
+        "suggestion": "Add 'no tick exposure or rash; not in a Lyme-endemic area' to the history and reword why D to 'routine testing is not indicated without atypical features or exposure'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The keyed option 'arrested dentin formation stopped narrowing past closure' is garbled and has no clear meaning. The finding 'tooth 8 stayed wide; tooth 9 closed' does not say whether canal, apex, or both.",
+        "suggestion": "Finding: 'Serial radiographs: tooth 8 canal still wide with open apex; tooth 9 apex closed, canal narrowed.' B: 'Pulp necrosis; dentin deposition stopped, arresting root maturation'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A, C and D all predict or describe normal development, which the box (trauma, negative EPT, contralateral tooth closed) plainly refutes. B is the only pathologic interpretation that fits, so a level 3 / difficulty 3 tag is not earned.",
+        "suggestion": "Use competing pathologic interpretations, e.g. 'Vital pulp with pulp canal obliteration', 'External inflammatory resorption of a mature apex', 'Vital immature pulp; negative EPT explains all, recheck only'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'The nerve traversing the middle ear' is not unique (the tympanic branch of CN IX also crosses it), although the anterior taste loss in the box settles it.",
+        "suggestion": "'Given selective injury to the nerve responsible for this taste loss within the middle ear, ...'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The greater palatine artery is a branch of the descending palatine artery, not a direct third-part branch arising in the fossa as why C states. The posterior superior alveolar artery often arises just before the fossa. The key is unaffected.",
+        "suggestion": "Change C to 'Descending palatine artery' and why C to match. Stem: 'from the third (pterygopalatine) segment' without 'inside the fossa'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item is pure recall; the box is not needed to answer it, so cognitive level 2 is generous.",
+        "suggestion": "Tag cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "Half of the question is a percentage from one review (share of septic cavernous sinus thrombosis that is odontogenic), paired with an unrelated foramen fact. It is trivia that does not use the vignette, and the 25%-40% alternative is a number borrowed from mediastinitis mortality.",
+        "suggestion": "Test one clinically usable point tied to the box, e.g. 'By which venous route could the tooth 2 infection reach the cavernous sinus?' (valveless pterygoid plexus via emissary or ophthalmic veins), or which opening carries the affected nerves from the sinus to the orbit."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "The stem asks why cold or air hurts more than heat. B offers no difference between cold and heat, and C describes heat conduction that would predict worse heat pain. Only the mirror pair A and D answers the question, so it is effectively a two-option item.",
+        "suggestion": "Give B and C their own account of the asymmetry, e.g. B: 'Cold crosses dentin faster than heat and directly chills A-delta endings'; C: 'Cold recruits superficial C fibers, which have lower thresholds than A-delta fibers'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why A says fluid moves outward 'toward the dentinoenamel junction', but dentin exposed by recession is on the root, which has no dentinoenamel junction.",
+        "suggestion": "'outward toward the exposed dentin surface'."
+      }
+    ]
+  }
+]

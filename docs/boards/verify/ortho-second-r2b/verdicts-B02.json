@@ -1,0 +1,31 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "A is the only balanced, hedged statement, and D ('usually an unexpected finding') does not even answer what to expect, so A can be chosen without the content.", "suggestion": "Give rivals the same hedged form, e.g. 'It often increases during the mixed dentition, though in some children it lessens'; replace D."},
+    {"check": "ambiguity", "severity": "low", "detail": "'lessens with time' has no time limit, although lower incisor crowding often increases again in late adolescence.", "suggestion": "Say 'during the mixed dentition'."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "B and D both wait until seven and the night guard is not believable; the broad 'Manage or refer him now' is easy to pick.", "suggestion": "D: 'Refer him now but only for observation until the permanent molars erupt'."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "B ('may still be needed') is a safe hedge that is true of any treatment, while A, C and D all make confident forecasts; it can be picked without knowing Class III growth.", "suggestion": "Put a reason in each option and hedge them alike, e.g. 'Surgery is usually avoidable if her upper jaw is protracted before age 10' versus 'Surgery may still be needed because Class III growth often continues late and is hard to predict'."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "A colleague cannot 'see' lamina dura removal at a ligament site in a braces case discussion.", "suggestion": "Say the colleague reviews a histologic section showing frontal resorption at one compressed site."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "With a loop digging into the mucosa, 'adjust or remake' is close to common sense; only B tests whether the space still needs holding.", "suggestion": "C: 'Remove the loop and recement the band alone until tooth 28 erupts'."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The key 'Investigate the position of tooth 11 further' is vague and the only information-gathering option, so it is the obvious safe pick and names no actual next step.", "suggestion": "C: 'Localize tooth 11 with three-dimensional imaging and refer for orthodontic evaluation', with an equally specific distractor such as 'Extract tooth 10'."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation omits interceptive extraction of primary canine H, the usual early step for an impacting canine at this age.", "suggestion": "Mention it as what typically follows localization."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": []},
+  {"id": "R09", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "C, 'Poorly controlled inflammation can contribute to root resorption', reads as plaque-related gum inflammation; orthodontic root resorption is tied to force and susceptibility, so a strong student could call C the exception.", "suggestion": "C: 'Some shortening of the roots is a recognized risk of tooth movement'."},
+    {"check": "style", "severity": "low", "detail": "D's 'after a few months of alignment' is muddled.", "suggestion": "D: 'Retainer wear can usually stop a few months after the braces come off'."}
+  ]},
+  {"id": "R10", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "A asks about 'braces or bite changes'; a new bite change is a real warning sign worth asking about in jaw pain, which makes A defensible, and why A does not address it.", "suggestion": "A: 'Did you wear braces as a teenager?'"}
+  ]}
+]

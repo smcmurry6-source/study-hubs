@@ -1,0 +1,34 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "A and D repeat the box findings almost word for word (slow healing, bleeding on gentle contact), so they cannot be the exception in a patient with confirmed scurvy, and B is contradicted by the box's normal INR. The item can be answered without knowing what vitamin C does.", "suggestion": "Remove the INR line and use options that do not restate the findings, e.g. 'Defective hydroxylation of proline in collagen', 'Fragile capillaries with perifollicular hemorrhage', 'Loosening of teeth from weak periodontal ligament fibers', versus 'Deficient vitamin K-dependent clotting factors'."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "C is the overlap of the repeated parts ('distributive' in A and C; 'hypoxia and anaerobic metabolism' in B, C and D), and A contradicts the word shock itself, so form alone points to C.", "suggestion": "Use a balanced 2x2 grid, e.g. distributive or cardiogenic crossed with 'anaerobic metabolism and lactate accumulation' or 'increased aerobic ATP production'."},
+      {"check": "rationale", "severity": "low", "detail": "A dental item with prior latex anaphylaxis before a cleaning never mentions latex-free care.", "suggestion": "Add one sentence that the cleaning must be done in a latex-free setting with emergency drugs available."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "D is the only cautious statement; A ('confirms... rules out') and C ('alone establishes') overclaim, and B pairs macrocytosis with iron deficiency.", "suggestion": "Write equally measured options, e.g. A 'Vitamin B12 deficiency is more likely than folate because the lips are involved', C 'Folate deficiency is more likely because the mouth lesions are not specific'."},
+      {"check": "rationale", "severity": "medium", "detail": "Angular cheilitis is a classic sign of riboflavin deficiency, but why C answers that option only with 'riboflavin or niacin deficiency can cause tongue inflammation', and the item's facts list angular cheilitis only with iron, thiamine and B12. Students may learn that riboflavin does not cause it.", "suggestion": "Say that riboflavin deficiency (and iron, folate, B12) can cause angular cheilitis, so the sign alone cannot name the nutrient."},
+      {"check": "rationale", "severity": "low", "detail": "No mention that angular cheilitis in a partial denture wearer is often candidal or staphylococcal, or that folate alone can mask B12 deficiency.", "suggestion": "Add one short sentence on each."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The history says shock followed 'severe prolonged vomiting and diarrhea' and only D speaks of 'severe fluid loss', while the findings rule out each distractor one by one. It is a word match.", "suggestion": "Shorten D to 'Reduced circulating blood volume', and move the vomiting and diarrhea into the hospital record as one finding among several without repeating 'severe'."},
+      {"check": "rationale", "severity": "low", "detail": "Why C relies on no rash and clear lungs; anaphylaxis can occur without either, so the stronger point is that there was no exposure or trigger.", "suggestion": "Add 'no allergen exposure was recorded' to the box and the why line."}
+    ]
+  }
+]

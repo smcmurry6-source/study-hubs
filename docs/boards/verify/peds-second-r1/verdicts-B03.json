@@ -1,0 +1,35 @@
+[
+ {"id": "R01", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "A and C carry the absolute 'Will reliably' while B and D are hedged with 'May'. Test-wise students drop A and C at once, leaving B against an implausible D.", "suggestion": "Use parallel wording: 'Class I is expected', 'Class II is expected', 'Class III is expected', 'Either Class I or half-cusp Class II may result'."}
+ ]},
+ {"id": "R02", "verdict": "fix", "issues": [
+  {"check": "distractor", "severity": "medium", "detail": "A and C give 'provide postoperative analgesia' as the reason for giving 100% oxygen. No student believes oxygen gives analgesia, so the reason half answers itself.", "suggestion": "Use plausible wrong reasons, e.g. 'reverse respiratory depression' or 'prevent postoperative nausea'."},
+  {"check": "rationale", "severity": "medium", "detail": "A child still less responsive 6 minutes after nitrous oxide alone is unexpected, since recovery takes 2 to 3 minutes. The item teaches only to keep giving oxygen, with no airway, breathing, vital sign or pulse oximetry check and no search for another cause.", "suggestion": "Add to B or the explanation: keep 100% oxygen, monitor airway, breathing and SpO2, and look for other causes."}
+ ]},
+ {"id": "R03", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "B and D ('remove today because six months elapsed') are absurd, so the item collapses to unilateral vs bilateral for an appliance the box already describes on one side only.", "suggestion": "Use plausible endpoints, e.g. 'keep until tooth 19 is fully erupted' or 'remove when tooth M exfoliates' against 'keep until tooth 21 erupts'."}
+ ]},
+ {"id": "R04", "verdict": "fix", "issues": [
+  {"check": "ambiguity", "severity": "medium", "detail": "'Conventional high-viscosity glass ionomer placement' does not say what differs from ART, which also places that material. The first stem sentence about ITR adds nothing to the question.", "suggestion": "'Per the 2017 Cochrane review, how does ART compare with conventional (rotary) preparation restored with the same glass ionomer in primary teeth?' Drop the first sentence."},
+  {"check": "rationale", "severity": "medium", "detail": "The explanation says ITR and ART 'both rely on hand excavation'. The cited fact says only that techniques are similar, and AAPD's ITR description allows hand or rotary instruments.", "suggestion": "'Both place fluoride-releasing glass ionomer with similar techniques but different goals.'"}
+ ]},
+ {"id": "R05", "verdict": "pass", "issues": [
+  {"check": "style", "severity": "low", "detail": "'Soft-tissue anesthesia lasts longer' has no comparator and is not phrased as something to tell a caregiver.", "suggestion": "'Lip numbness outlasts tooth numbness' and 'Tooth numbness outlasts lip numbness'."}
+ ]},
+ {"id": "R06", "verdict": "pass", "issues": []},
+ {"id": "R07", "verdict": "pass", "issues": [
+  {"check": "citation", "severity": "low", "detail": "The bar on relying on a minor to interpret (45 CFR 92.201(e)) is the best support for rejecting B, but neither cited fact includes it.", "suggestion": "Cite 92.201(e) and state in the B why line that a minor may be used only as a temporary measure in an imminent emergency."},
+  {"check": "distractor", "severity": "low", "detail": "A ('collect a scheduling fee') is a strawman, especially since the box raises the fee question.", "suggestion": "A: 'Offer an interpreter and bill the family for the service at cost'."},
+  {"check": "ambiguity", "severity": "low", "detail": "The girl's 'son' is confusing wording, and 'vitality testing planned' is irrelevant and of little reliability in a primary incisor.", "suggestion": "'Accompanied by her mother and bilingual 15-year-old brother'; drop the vitality testing phrase."}
+ ]},
+ {"id": "R08", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "B is the only option that obtains diagnostic information beyond looking. A, C and D are 'visual alone' or 'wait', so no knowledge of ectopic eruption is needed.", "suggestion": "Offer competing images, e.g. 'mandibular occlusal radiograph', 'lateral cephalogram', 'limited CBCT scan', 'panoramic radiograph'."}
+ ]},
+ {"id": "R09", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "high", "detail": "In a NOT item, A is the only sweeping claim ('bars all local anesthetics') and is self-evidently false, while B, C and D are precise. It can be answered by test-wiseness alone.", "suggestion": "Use a believable false limit, e.g. 'AAPD permits bupivacaine from age 6 years' or 'FDA's benzocaine warning covers children under 6 years'."},
+  {"check": "ambiguity", "severity": "medium", "detail": "The father asks about teething, yet the item stresses that the benzocaine warning is not a ban on other anesthetics and never says that viscous lidocaine must not be used for teething (FDA 2014 boxed warning) or what to use instead. This can leave an unsafe impression.", "suggestion": "Add to the explanation: no topical anesthetic for teething, including viscous lidocaine; use a chilled teething ring or gum massage. Adjust the memory cue to match."}
+ ]},
+ {"id": "R10", "verdict": "fix", "issues": [
+  {"check": "distractor", "severity": "medium", "detail": "A (predentate) and B (primary dentition) are impossible for an 11-year-old with no primary teeth, leaving a two-option item.", "suggestion": "Replace them with near misses such as 'Early mixed dentition' and 'Early adult dentition'."}
+ ]}
+]

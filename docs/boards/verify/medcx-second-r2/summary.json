@@ -1,0 +1,987 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "medcx",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0186",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which additional finding is essential' but the key is an exclusion, not a finding.",
+          "suggestion": "'Which additional requirement must be met before diagnosing osteoradionecrosis?'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem asks for an 'additional finding' but the key is an exclusion, the only option phrased that way.",
+          "suggestion": "'...what else must be established before diagnosing osteoradionecrosis?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0189",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue ('Count from the preceding dose, which changes at 11 a.m.') only makes sense for this case and teaches nothing portable.",
+          "suggestion": "'DOAC with higher bleeding risk (with the physician): treat as long after the last dose as the day allows.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The memory cue 'Count from the preceding dose, which changes at 11 a.m.' is hard to follow.",
+          "suggestion": "'Count hours from the last dose taken before the appointment; the later within that interval, the better.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0114",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "She takes an anticoagulant plus a P2Y12 inhibitor, yet the keyed plan (D) is pressure alone; packing and suturing are the expected local measures here, and they appear only in the distractors that change the drugs.",
+          "suggestion": "Key 'Continue clopidogrel; pack the socket with a hemostatic agent and suture', and update the explanation and why-lines."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box says the cardiologist has not advised stopping either drug, which removes A and B, and C says 'alone', so D is left without any knowledge of hemostasis.",
+          "suggestion": "Make all four options continue clopidogrel and differ in the hemostatic plan (e.g., pressure only, pack and suture, delay until clopidogrel course ends, ask the patient to skip one dose), or drop the cardiologist line from the box."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box says the cardiologist has not advised stopping either medicine, which removes A and C outright; D is then discarded by 'alone', so B follows without knowing the antiplatelet guidance.",
+          "suggestion": "Replace that history line with 'Cardiologist has not been contacted' and drop 'alone' from D."
+        },
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "For a patient on apixaban plus clopidogrel, the key and explanation teach pressure alone as the bleeding control. Dual antithrombotic therapy calls for added local measures (hemostatic packing and sutures), which the cited AC-5 record lists.",
+          "suggestion": "B: 'Continue clopidogrel; pack and suture the socket and apply pressure'. Lengthen A and C to match and update the why line and explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0190",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "A coronary stent with 'myocardial infarction' as the only cardiac option, beside two implausible ischemias (C, D), is recall-level and easy.",
+          "suggestion": "Difficulty 1, or replace C and D with closer options such as in-stent restenosis or unstable angina from progression."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (mesenteric ischemia) and D (limb ischemia) are implausible for a coronary stent, so the item is very easy.",
+          "suggestion": "Consider 'Deep vein thrombosis' or 'Transient ischemic attack' as distractors."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0164",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A-C all describe boosting clot formation and only D describes limiting something, so D stands out.",
+          "suggestion": "Make one distractor inhibitory, e.g., 'By inhibiting antithrombin activity'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0139",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation cites an upper limit of INR 3.0 (ADA) while the memory cue says 3.5 or less, with no account of the difference.",
+          "suggestion": "Add to the explanation that oral medicine guidance accepts uncomplicated extraction up to 3.5."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only option that leaves warfarin unchanged (A holds it, B halves it, C switches it) and the only one with local hemostasis, so it can be picked without knowing any INR threshold.",
+          "suggestion": "Add competing 'continue' options, e.g., 'Continue warfarin but postpone until the INR is below 2.0' and 'Continue warfarin and give vitamin K before the extraction'; drop the INR value from D."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation gives a 3.0 ceiling while the memory cue gives 3.5, with no explanation of the difference.",
+          "suggestion": "In the explanation add that uncomplicated extraction is considered safe up to an INR of 3.5 (American Academy of Oral Medicine)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0133",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box lists 'No history of endocarditis' and the stem asks for an 'added finding' that qualifies; A simply reverses that line.",
+          "suggestion": "Delete 'No history of endocarditis' from the box (keep 'retired accountant' and other neutral history)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The box says 'No history of endocarditis' and the keyed option is 'A prior episode of treated infective endocarditis'. The box names the answer, and no other option is echoed there, so students can pick B without knowing the AHA list.",
+          "suggestion": "Delete 'No history of endocarditis' from the box (or replace it with 'No history of valve disease or heart surgery')."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'retired accountant' is filler in the history.",
+          "suggestion": "Remove it."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0154",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Prophylactic hyperbaric oxygen is the NOT option' is garbled.",
+          "suggestion": "'Prophylactic hyperbaric oxygen is the one item that is not standard care'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem asks which 'part of his plan' is not recommended, which reads oddly because a non-recommended step should not be in the plan.",
+          "suggestion": "'...which proposed step is NOT recommended as standard care?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0124",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A carries its own justification ('with no added isolation measures needed').",
+          "suggestion": "Shorten A to 'Standard precautions'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0202",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Points' of A1C should read 'percentage points', and the options state the average drop as if it were promised to this patient.",
+          "suggestion": "Write 'an average drop of about 0.4 percentage points by 3 to 4 months'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A 2-point drop and a 2-week reading are both easy to discard from general knowledge of A1C.",
+          "suggestion": "Use a closer magnitude or timing, for example 1 point or 6 weeks."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'A drop of about 0.4 points' should be percentage points, and the figure is a pooled average rather than a promise for one patient.",
+          "suggestion": "Write 'about 0.4 percentage points' in the options and add 'on average' in the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0211",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Today's date is not given, so the student has to assume it is before June 1 (the tooth cracked 2 days ago).",
+          "suggestion": "Add 'Today is March 20' to the findings."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0204",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The radiographic line lists the Stage 0 criteria almost word for word from the staging table.",
+          "suggestion": "Describe the images in less textbook terms, such as 'dense trabecular bone around tooth 30; socket 29 still unfilled'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Blood pressure is run into the tooth 30 line in the findings.",
+          "suggestion": "Give BP its own line."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0198",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (wait until hydroxyurea is stopped) is implausible, and elective care during any active pain crisis is easy to reject, so the item is very easy.",
+          "suggestion": "Replace D with something like 'Prepare today after oral hydration and an analgesic' and lower difficulty to 1."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Neither the explanation nor the why lines say to direct a patient in an active crisis to her physician or hematologist.",
+          "suggestion": "Add one sentence on contacting her physician for the crisis."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (waiting until hydroxyurea is stopped) is implausible, and with 'active pain crisis' stated, the key is largely common sense.",
+          "suggestion": "Replace A with a same-day option such as 'Prepare the crown today after hydration and with supplemental oxygen'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 2 is high for this item.",
+          "suggestion": "Tag difficulty 1."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0207",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "This is possible acute coronary syndrome, yet the explanation, why lines and cue never mention chewable aspirin (no allergy listed), stopping the procedure or monitoring. Students would learn 'call 911, no nitroglycerin' as the whole response.",
+          "suggestion": "Add to the explanation: stop treatment, call 911, have him chew 162-325 mg aspirin if not contraindicated, monitor vitals, give oxygen if hypoxemic and keep the AED ready."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Most appropriate under sublingual nitroglycerin guidance' is awkward and unclear.",
+          "suggestion": "Write 'Which immediate action regarding nitroglycerin and help is most appropriate?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "This is possible acute coronary syndrome with no listed allergy, yet the explanation and cue never mention chewed aspirin, stopping the procedure or monitoring.",
+          "suggestion": "Add 'stop treatment, have him chew 162 to 325 mg aspirin if no contraindication, and monitor' to the explanation."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Under sublingual nitroglycerin guidance' is awkward and points the student to the drug issue.",
+          "suggestion": "Stem: 'What is the most appropriate immediate action?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0194",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "distractor",
+        "style",
+        "tags",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The keyed repeat of 3 mg intranasal glucagon after 15 minutes has no verbatim quote; the Baqsimi quote gives only the first dose.",
+          "suggestion": "Add the Baqsimi 2.2 sentence on a second dose from a new device."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (1 mg intranasal) is not a real intranasal dose.",
+          "suggestion": "Acceptable, or replace it with 'Give a sip of juice'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem does not say that a second nasal device is available.",
+          "suggestion": "Add 'a second device is available' to the findings."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The phase tag is '-'.",
+          "suggestion": "Set a phase (e.g., tx) or confirm that the blank is intended."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation does not say the second intranasal dose comes from a new device (each delivers one dose).",
+          "suggestion": "Add 'using a new device'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0206",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "In a dehydrated transplant patient on cyclosporine, 'Best avoided' is obvious, leaving C against a weak D.",
+          "suggestion": "Make one 'avoid' option more tempting, such as avoiding it because cyclosporine doubles all NSAID levels."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and D give reasons few students would accept, so the choice is mainly B versus C, and C says 'your' while B says 'the transplanted kidney'.",
+          "suggestion": "Make all four options speak to the patient the same way, e.g. B: '...harm to your transplanted kidney'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A duration of '1 day' after the chief complaint question is unclear.",
+          "suggestion": "Drop it or move it to the tooth fracture."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0203",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C only says the range is 'not the BTS target', and A's does not say that 85-88% risks undertreating hypoxemia.",
+          "suggestion": "Explain A as too low (ongoing hypoxemia) and C as above the range that limits carbon dioxide retention."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0210",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Dabigatran is taken twice daily, so 'delaying that day's dose' (B, and 'the daily dose' in its why line) is inaccurate and unclear about which dose.",
+          "suggestion": "Write 'Delaying the morning dose until after the surgery' and match the why line and explanation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "No kidney function is given, although the dabigatran interruption interval depends on creatinine clearance.",
+          "suggestion": "Add a normal creatinine clearance to the findings, and note the dependence in C's why line."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "INR for a DOAC is a very familiar error, so D is picked at once.",
+          "suggestion": "Acceptable for a LEAST item; difficulty could be 1."
+        },
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "A and why A speak of 'that day's dose' and 'the daily dose', but dabigatran for nonvalvular atrial fibrillation is taken twice daily, so the wording teaches once-daily dosing and leaves unclear which dose is delayed.",
+          "suggestion": "A: 'Delaying the morning dose until after the surgery'; why A: 'Delaying the dose due before the procedure is a physician-guided option (dabigatran is taken twice daily).'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "No kidney function is given, although dabigatran is cleared by the kidneys and this sets how long a pause would be.",
+          "suggestion": "Add 'creatinine clearance normal'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0200",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and C are mirror images and B and D are absolute, so the choice narrows to two at a glance.",
+          "suggestion": "Replace A with a different plausible claim, such as that hand instruments are required."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0216",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Periapical radiograph needed prior to extraction' is a plan, not a finding; it presupposes extraction and weakens A (postpone the extraction).",
+          "suggestion": "Replace with the radiographic finding itself, or delete the line."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, C and D share the same pain-relief clause, so B stands out as the odd one.",
+          "suggestion": "Vary the analgesic clause across options."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0224",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In aspirin-exacerbated respiratory disease, higher acetaminophen doses are more likely to provoke a reaction; neither the option nor the rationale mentions limiting the dose.",
+          "suggestion": "Add to why A that the lowest effective dose is used (commonly no more than 650 mg at a time in this group)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Severe persistent asthma' managed with only inhaled fluticasone and as-needed albuterol is unrealistic.",
+          "suggestion": "List a high-dose inhaled corticosteroid with a long-acting beta agonist."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Acetaminophen cross-reaction in aspirin-exacerbated respiratory disease is dose-related (mainly at 1,000 mg or more), and no dose limit is given.",
+          "suggestion": "Add to the explanation that each dose is kept at a modest level, such as 650 mg or less."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0219",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0214",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Her written guidance' reads as if the patient wrote it.",
+          "suggestion": "In B and D write 'the physician's written limit'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation, why A and the memory cue say care goes ahead if the pressure 'falls' or 'comes down' without saying below 160/100. Her pressure did fall (168/94 to 164/92), so a student can learn that any drop is enough.",
+          "suggestion": "Say 'comes down below 160/100, or is within the physician's written limit' in the explanation and cue, and 'a fall to under 160/100' in why A."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Here for my crown prep (3 weeks)' has a duration that means nothing.",
+          "suggestion": "Remove '(3 weeks)'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0222",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The weight (70 kg) is never used and suggests a dose calculation.",
+          "suggestion": "Delete '(70 kg)'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Local hemostatics (B) are appropriate in any extraction, so B can be chosen without knowing the tranexamic acid and prothrombin complex concentrate contraindication.",
+          "suggestion": "Offer a second local or topical choice that is wrong here, or ask which usual adjunct must be withheld."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0213",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "B and the explanation say direct cause has not been shown for the two-way link as a whole. Diabetes (hyperglycemia) is an established causal risk factor for periodontitis and a grade modifier in the 2017 classification; the unproven direction is gum disease causing diabetes, which is what he asked.",
+          "suggestion": "B: 'They affect each other, but gum disease has not been shown to cause diabetes'; scope the explanation, why B and memory cue the same way and say that diabetes does raise periodontitis risk."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0220",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Expecting extra bleeding' overstates it; platelet dysfunction raises risk.",
+          "suggestion": "Write 'preparing for prolonged bleeding'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0217",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0223",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D: injectable tramadol is not marketed in the United States, so the option is implausible there.",
+          "suggestion": "Use another intramuscular analgesic, such as 'an intramuscular ketorolac injection given in the office'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The rationale does not mention that opioid dosing needs caution with an eGFR of 48.",
+          "suggestion": "Add 'at the lowest effective dose given his kidney function' to why A."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Hypertension taking lisinopril daily' is ungrammatical.",
+          "suggestion": "Write 'Hypertension; lisinopril daily'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D names an intramuscular tramadol injection, which is not a marketed US product.",
+          "suggestion": "Use an opioid that does have an intramuscular form, e.g., 'intramuscular morphine given in the office'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0215",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint is not in the patient's (or parent's) words ('Here for her routine cleaning'), and '(6 months)' has no clear meaning.",
+          "suggestion": "Write \"I'm here to get my teeth cleaned.\" and drop the duration or say 'last cleaning 6 months ago'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The '(6 months)' after a routine-cleaning complaint has no clear meaning.",
+          "suggestion": "Say 'last cleaning 6 months ago' in the history."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0229",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "tags",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The options are built from paired halves: 'under 0.05%' appears in B and C and 'holidays lack consensus' in A and C, so C is found by picking the two repeated halves.",
+          "suggestion": "Give four distinct statements, or balance the pairs fully (e.g., make D 'about 5%; holidays are due after 4 years' and add a second 'under 0.05%' item only with a matching repeat of the other half)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Overall MRONJ risk' does not say for whom; under 0.05% is the figure for osteoporosis dosing only.",
+          "suggestion": "'Her MRONJ risk is ...'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Phase tag is '-' although the item is pre-extraction counseling.",
+          "suggestion": "phase plan."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Overall MRONJ risk' is the population figure; with an extraction planned, her counseling should also say dentoalveolar surgery raises the risk.",
+          "suggestion": "Add one sentence to the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says antiresorptives for osteoporosis carry under 0.05% risk, but the cited fact gives denosumab 0.3% after 10 years.",
+          "suggestion": "Say 'oral bisphosphonates for osteoporosis'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0226",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 3 is generous for choosing epinephrine over a steroid, aminophylline and an antihistamine.",
+          "suggestion": "Difficulty 2."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Sudden dyspnea during crown preparation also raises aspiration; the box does not say the wheeze is diffuse and bilateral.",
+          "suggestion": "Add 'diffuse bilateral expiratory wheeze' to the findings."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0228",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only hedged option with a physician consult; A ('as a routine step'), B ('contraindicates it') and D ('as usual') are all flat rules, so 'consult and individualize' wins without knowing anything about cirrhosis or platelets.",
+          "suggestion": "Put the physician in every option, e.g. A 'With his physician, transfuse to 50,000/µL, then extract'; B 'With his physician, defer until the count exceeds 50,000/µL'; C 'With his physician, extract without transfusion, using local hemostatics'; D 'With his physician, correct the INR with vitamin K, then extract'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only measured option and the only one involving the physician; A ('contraindicates'), B ('as a routine step') and C ('as usual') each carry wording that marks them wrong. It can be picked with no knowledge of cirrhosis or platelet thresholds.",
+          "suggestion": "Give the physician step and local measures to more than one option and let them differ on substance, e.g., 'Consult, correct the INR below 1.5, then extract', 'Consult, transfuse to 50,000/µL whatever the physician's assessment, then extract', 'Consult, then defer until the count exceeds 50,000/µL', and the key."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Decompensated cirrhosis with 42,000 platelets and INR 1.8 raises the question of treatment setting, which no option or rationale addresses.",
+          "suggestion": "Mention in the explanation that a hospital or specialist setting may be chosen with the physician."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0225",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and D both begin 'Use a spacer', and D's 'rinsing unneeded' is easy to reject, which points to A.",
+          "suggestion": "Replace D with a different mechanism, e.g. 'Switch to a breath-activated inhaler and skip the rinse'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint duration '(6 months)' for a routine cleaning is unclear.",
+          "suggestion": "'(last cleaning 6 months ago)' in the history."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (spacer makes rinsing unneeded) and C (rinse before, then no water) are weak, so A is nearly self-evident.",
+          "suggestion": "Use more believable errors, e.g., 'rinse and swallow after each puff' or 'brush before each dose'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

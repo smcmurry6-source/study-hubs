@@ -1,0 +1,62 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is the only laboratory/coagulation option among three collagen-and-healing features, so it stands out as the exception.",
+    "suggestion": "Use one more blood-related but consistent feature, such as petechiae from fragile vessels."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem says both 'EXCEPT one' and 'Which is the EXCEPTION?', and the loose-denture box plays no part.",
+    "suggestion": "Shorten to 'Each of the following is consistent with scurvy EXCEPT:'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Why A and why D teach that thiamine deficiency causes mouth-corner cracks. The B vitamin classically tied to angular cheilitis is riboflavin (also niacin, pyridoxine, B12, folate); thiamine deficiency is taught as beriberi or Wernicke disease. The cited textbook line appears to be an outlier.",
+    "suggestion": "Replace thiamine in A and D with riboflavin (with a supporting fact record), or remove the claim that thiamine causes the fissures and say only that it does not cause macrocytosis."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Matching macrocytosis to folate or B12 is direct recall; level 3 / difficulty 3 is overstated.",
+    "suggestion": "Retag as cognitive level 2, difficulty 1-2."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'thiamine deficiency is linked here to' reads like a note about the source.",
+    "suggestion": "Rewrite in plain clinical terms."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Current Findings' holds last year's emergency summary; nothing about today's visit is current.",
+    "suggestion": "Move the episode to history and give today's vital signs under findings."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "'Increased fatty acid oxidation' is weak, so only the shock type is really tested.",
+    "suggestion": "Use a more tempting metabolic distractor, such as 'increased aerobic glycolysis' or 'metabolic alkalosis'."
+   }
+  ]
+ }
+]

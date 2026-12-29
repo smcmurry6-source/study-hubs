@@ -1,0 +1,1332 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anat",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anat-0165",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only A and C address the cold-versus-heat asymmetry the stem asks about, and they are mirror images, so B and D drop out and the item becomes a two-way choice.",
+          "suggestion": "Rewrite B or D so it also offers an explanation for why cold/air beats heat (for example, evaporation lowering the pain threshold of C fibers more than heat does)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C (and for B) refers to the dentinoenamel junction, but this is dentin exposed by gum recession, where flow is toward the exposed surface, not toward a DEJ.",
+          "suggestion": "Say 'outward, toward the exposed dentin surface' and drop the DEJ wording."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The stem asks why cold or air hurts more than heat. B offers no difference between cold and heat, and C describes heat conduction that would predict worse heat pain. Only the mirror pair A and D answers the question, so it is effectively a two-option item.",
+          "suggestion": "Give B and C their own account of the asymmetry, e.g. B: 'Cold crosses dentin faster than heat and directly chills A-delta endings'; C: 'Cold recruits superficial C fibers, which have lower thresholds than A-delta fibers'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A says fluid moves outward 'toward the dentinoenamel junction', but dentin exposed by recession is on the root, which has no dentinoenamel junction.",
+          "suggestion": "'outward toward the exposed dentin surface'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0171",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The findings say the electrode is placed to spare masticatory motor fibers. A and D/B can then be dropped without knowing the V3 divisions: B and D supply muscles of mastication, A (buccal nerve of V3) is sensory, leaving C as the only non-masticatory motor branch.",
+          "suggestion": "Replace the last finding with 'Electrode aimed at the posterior division of CN V3' (or delete 'to spare masticatory motor fibers') and ask which motor nerve arises from that division."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which motor branch remains within the larger targeted division' is awkward; 'remains within' has no referent, and the mylohyoid nerve actually leaves via the inferior alveolar nerve.",
+          "suggestion": "'Which motor nerve is derived from the posterior division of CN V3?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0167",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D separates pain from temperature loss, which makes it easy to discard.",
+          "suggestion": "Make D something like 'Impaired jaw closing, pain, and heat; preserved light touch and proprioception'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 and difficulty 3 are high for a direct nucleus-to-modality recall with the nucleus named in the box.",
+          "suggestion": "Level 2, difficulty 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0163",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says the masticator space 'accounts for 82% of deep neck infections in published CT series'. The cited record is a single CT series of odontogenic inflammation in which the space was involved in 82% of the study group (spaces overlap); it is not the share of all deep neck infections.",
+          "suggestion": "'was involved in 82% of patients in one CT series of odontogenic infections', or delete the figure."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The medial leaf is described as running 'behind' the medial pterygoid; the source says deep (medial) to it. The memory cue uses the unexplained abbreviation SLDCF.",
+          "suggestion": "Use 'along the deep (medial) surface of the medial pterygoid' and spell out 'superficial layer of deep cervical fascia'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0169",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "ambiguity",
+        "rationale",
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The keyed option B, 'arrested dentin formation stopped narrowing past closure', is garbled and does not say what happened.",
+          "suggestion": "B: 'Pulpal necrosis; dentin deposition stopped, so canal narrowing and apex closure arrested'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Tooth 8 stayed wide; tooth 9 closed' does not say what stayed wide or what closed (canal, chamber, apex).",
+          "suggestion": "'Tooth 8: canal and apex remain wide open; tooth 9: canal narrowed and apex closed'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The box gives a negative EPT in a tooth with an open apex, but neither the explanation nor the why lines say EPT is unreliable there (the cited ERP-6 record says it is). Students may learn that a negative EPT confirms necrosis in an immature tooth.",
+          "suggestion": "Add one sentence: EPT is unreliable with an open apex, so the diagnosis rests on arrested development compared with tooth 9, together with the trauma history."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "With trauma, negative EPT and asymmetry, the two 'normal' options and the self-contradictory A are very weak, so difficulty 3 / level 3 is overstated.",
+          "suggestion": "Offer a plausible rival (for example, vital pulp with transient post-traumatic nonresponse and expected closure) or lower difficulty to 2."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint is not believable as a 13-year-old's own words.",
+          "suggestion": "'The dentist said my front tooth looks different on the X-ray.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The keyed option 'arrested dentin formation stopped narrowing past closure' is garbled and has no clear meaning. The finding 'tooth 8 stayed wide; tooth 9 closed' does not say whether canal, apex, or both.",
+          "suggestion": "Finding: 'Serial radiographs: tooth 8 canal still wide with open apex; tooth 9 apex closed, canal narrowed.' B: 'Pulp necrosis; dentin deposition stopped, arresting root maturation'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, C and D all predict or describe normal development, which the box (trauma, negative EPT, contralateral tooth closed) plainly refutes. B is the only pathologic interpretation that fits, so a level 3 / difficulty 3 tag is not earned.",
+          "suggestion": "Use competing pathologic interpretations, e.g. 'Vital pulp with pulp canal obliteration', 'External inflammatory resorption of a mature apex', 'Vital immature pulp; negative EPT explains all, recheck only'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0162",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Convergence cue: 'intact anterior touch' (A, C) and 'reduced submandibular saliva' (B, C) both point to C.",
+          "suggestion": "Balance the pairs, for example change A to 'Absent anterior touch; reduced lacrimal tearing' or D to 'Intact anterior touch; reduced parotid saliva' together with another change so no element repeats more than once more than the others."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The nerve traversing the middle ear' is not unique (the tympanic branch of CN IX also crosses it), although the anterior taste loss in the box settles it.",
+          "suggestion": "'Given selective injury to the nerve responsible for this taste loss within the middle ear, ...'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0168",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "distractor",
+        "key"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks why tooth S faces 'thermal injury from occlusal caries'. Caries does not cause thermal injury; the cited record refers to susceptibility to caries progression and to thermal injury (for example during preparation) separately.",
+          "suggestion": "'Why is tooth S more vulnerable than tooth 30 to rapid carious pulp involvement and to thermal injury during cavity preparation?'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Keyed option C says 'Shallower pulp horns', which can be read as smaller or less extended pulp horns, the opposite of the intended point that primary pulp horns are high and close to the surface.",
+          "suggestion": "C: 'Higher, more superficial pulp horns beneath thinner enamel and dentin'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation and why A rebut a 'wider' furcation floor by saying it is 'thin rather than wide'. Thickness is not the opposite of width, and primary molars in fact have flared roots with a broad interradicular area.",
+          "suggestion": "Say the primary furcation floor is thin and has accessory canals, which affects spread to bone after pulp involvement, not how fast occlusal caries reaches the pulp; drop 'not wide'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and B are implausible on their face, so C is obvious. Why B ('Primary pulp chambers do not connect directly from occlusal pits to the permanent tooth bud') is garbled.",
+          "suggestion": "Use believable rivals such as 'wider dentinal tubules than permanent dentin' or 'larger enamel thickness with smaller pulp', and reword why B."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks why tooth S faces 'thermal injury from occlusal caries'. Caries does not cause thermal injury; the cited fact concerns caries progression and, separately, thermal injury (e.g. heat during preparation).",
+          "suggestion": "Stem: 'Compared with tooth 30, why does caries in tooth S reach the pulp sooner, and why is the pulp at greater risk from heat during cavity preparation?'"
+        },
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "Option A and the explanation say 'shallower pulp horns'. This reads as short or small pulp horns, the opposite of the teaching point that primary molar pulp horns are high and close to the surface.",
+          "suggestion": "A: 'Higher, more superficial pulp horns beneath thinner enamel and dentin'. Change 'shallower' in the explanation too."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (open continuity from occlusal pits to the tooth bud) is implausible, leaving an easy item. The why line for D treats 'wide' and 'thin' as opposites, but width and thickness are different dimensions.",
+          "suggestion": "Replace B with a plausible trait, e.g. 'Larger-diameter dentinal tubules with greatly thicker coronal dentin' or 'Higher mineral content that speeds acid dissolution of dentin'. In why D say the floor is thin and that peritubular dentin lines tubules."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0166",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and C have mechanoreceptors (Golgi tendon organs, Ruffini endings) 'send pain', which can be rejected on general physiology; options are also not parallel.",
+          "suggestion": "Make all four options the same form (capsule receptor / ligament receptor) and swap receptor sites only."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Receptors do not 'line' a capsule, and the stem 'accurately reflects the innervated tissues' is wordy.",
+          "suggestion": "Use 'lie in the capsule' and ask 'Which correctly describes the sensory receptors of this joint?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0170",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0164",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "giveaway",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "A, B, D and the memory cue say 'aerobic and anaerobic antibiotics' (or 'aerobic/anaerobic antibiotics'). Antibiotics are not aerobic or anaerobic; the source says coverage for aerobic and anaerobic bacteria.",
+          "suggestion": "'antibiotics covering aerobes and anaerobes', or state antibiotic coverage once in the stem and vary only the drainage in the options."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The CT puts fluid in the chest and B is the only option that drains the chest, so difficulty 3 / level 3 is overstated.",
+          "suggestion": "Add a thoracic rival (for example, 'thoracotomy alone with antibiotics' or 'CT-guided needle aspiration of the mediastinum') or lower difficulty."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Extent within the mediastinum decides whether transcervical drainage alone is enough; 'into posterior mediastinum' does not give the level. Thoracoscopy is also a common modern route.",
+          "suggestion": "Add 'below the carina' to the CT finding and mention that thoracoscopic drainage may replace open thoracotomy."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The patient is septic with a muffled voice, but the explanation never says to secure the airway and send to hospital as an emergency before definitive drainage.",
+          "suggestion": "Add one sentence on immediate airway protection, sepsis resuscitation and emergency transfer."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem and box place the infection in the posterior mediastinum, and D is the only option with any chest procedure. A adds 'alone' and B and C are under-treatment throwaways, so 'chest disease needs chest surgery' or 'pick the most complete option' answers it without dental or fascial-space knowledge.",
+          "suggestion": "Make at least two options address the thorax, e.g. replace B with 'Thoracotomy and systemic antibiotics without cervical drainage' and C with 'Cervicotomy, chest tube placement, and systemic antibiotics'. Remove 'alone' from A or balance it across options."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0175",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation and why B rely on 'no nasal reflux' / 'absent nasal reflux', which is nowhere in the patient box.",
+          "suggestion": "Add 'No nasal reflux' to the findings, or delete it from the explanation and why B."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Right pars nervosa resection' is not a meaningful operation (the pars nervosa is a compartment of the jugular foramen), and 'pars nervosa' alone can also mean the posterior pituitary.",
+          "suggestion": "'Resection of a tumor from the right jugular foramen 1 month ago' (add 'pars nervosa' only if the compartment is meant to be a clue)."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'no sensation or gag bilaterally' can be read as bilateral loss of sensation.",
+          "suggestion": "'Right pharyngeal touch: not felt; no gag on either side'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation and why C rely on 'no nasal reflux' / 'absent nasal reflux', but the box never reports anything about nasal reflux.",
+          "suggestion": "Add 'No nasal regurgitation' to the findings, or delete those phrases from the explanation and why C."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Right pars nervosa resection' is not a meaningful procedure: the pars nervosa is a compartment of the jugular foramen (the term also names part of the posterior pituitary), so one does not resect it.",
+          "suggestion": "History: 'Removal of a small tumor from the anterior part of the right jugular foramen 1 month ago'. This also stops the box from naming the compartment that identifies CN IX."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Right pharyngeal touch: no sensation or gag bilaterally' can be read as loss of sensation on both sides.",
+          "suggestion": "'Touching right pharynx: not felt; no gag on either side. Touching left pharynx: felt; both sides of palate rise.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0181",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Double-barreled item joining two unrelated facts. The first is a low-yield percentage (share of septic CST that is odontogenic) that needs nothing from the box, with a distractor number borrowed from mediastinitis mortality.",
+          "suggestion": "Drop the percentage. Ask about the venous route (valveless ophthalmic veins and pterygoid plexus) paired with the fissure, or the immediate next step."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The box shows a septic, hypotensive patient with suspected cavernous sinus thrombosis, yet neither the explanation nor the why lines say this is an emergency needing immediate hospital transfer and IV antibiotics.",
+          "suggestion": "Add one sentence on emergency referral, imaging and IV antibiotics with source control."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "Half of the question is a percentage from one review (share of septic cavernous sinus thrombosis that is odontogenic), paired with an unrelated foramen fact. It is trivia that does not use the vignette, and the 25%-40% alternative is a number borrowed from mediastinitis mortality.",
+          "suggestion": "Test one clinically usable point tied to the box, e.g. 'By which venous route could the tooth 2 infection reach the cavernous sinus?' (valveless pterygoid plexus via emissary or ophthalmic veins), or which opening carries the affected nerves from the sinus to the orbit."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0177",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Option C is the only one that names the carotid sinus, the one structure that could explain near-fainting, and it also lists tonsil and middle ear. A student can pick it without knowing which nerve supplies them.",
+          "suggestion": "Use bare nerve names: 'Mandibular (V3)', 'Vagus (X)', 'Glossopharyngeal (IX)', 'Facial (VII)'; keep the territories for the why lines."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem says 'throat-and-ear pain' but the chief complaint reports only ear pain on swallowing.",
+          "suggestion": "Add the throat to the chief complaint."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Nothing says near-syncope in a 52-year-old needs cardiac and medical evaluation.",
+          "suggestion": "Add a short referral sentence to the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0173",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "current",
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "'Under CMAJ guidance' treats a journal practice summary as a guideline body. The guideline a US board candidate would use (AAO-HNSF Bell's palsy, 2013) advises oral steroids within 72 hours.",
+          "suggestion": "Delete 'Under CMAJ guidance' from the stem (24 hours satisfies either window) and cite the 72-hour guideline in the explanation and cue."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Why C says Lyme, sarcoidosis and Guillain-Barre testing applies to bilateral palsy rather than unilateral. Lyme disease often causes unilateral facial palsy, so this overstates the rule.",
+          "suggestion": "'No routine testing for a typical presentation; test if bilateral, atypical, or with Lyme exposure in an endemic area.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A general dentist would usually arrange prompt medical care rather than simply start steroids.",
+          "suggestion": "D: 'Protect the eye and arrange oral corticosteroids today'."
+        },
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "The stem cites 'CMAJ guidance' and the cue teaches 'steroids <=48 h'. CMAJ is a journal and the cited text is a brief practice summary, not a guideline. The US AAO-HNSF Bell palsy guideline, which INBDE students should learn, uses a 72-hour window. A student will likely memorize the wrong cutoff.",
+          "suggestion": "Drop 'Under CMAJ guidance' (key A is correct at 24 h under any guideline). Teach 'oral corticosteroids within 72 hours plus eye protection' in the explanation, why A and cue, with an AAO-HNSF citation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D says testing for Lyme disease applies to bilateral palsy rather than unilateral. Lyme disease commonly causes unilateral facial palsy, and the box does not exclude tick exposure or rash.",
+          "suggestion": "Add 'no tick exposure or rash; not in a Lyme-endemic area' to the history and reword why D to 'routine testing is not indicated without atypical features or exposure'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0179",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Why A says the sphenomandibular ligament restrains excessive condylar translation. The cited record's own condition says standard TMD texts give it no significant limiting effect and not to key it as a restraint.",
+          "suggestion": "Why A: 'These are extracapsular accessory ligaments that do not attach to or hold the disc.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem says 'this disc position' but no disc position has been named in the box or stem.",
+          "suggestion": "'Which stretched structures permit the disc displacement behind these clicks, and ...?'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "'Disc' in the stem is echoed only by 'Discal ... retrodiscal' in C and D, and a 3-year painless click makes 'low risk' obvious, so C can be reached without real knowledge.",
+          "suggestion": "Use four disc-related structures (for example, superior retrodiscal lamina or superior lateral pterygoid versus discal collaterals with inferior lamina)."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No quoted text supports the 6.5% figure, and it refers to progression to displacement without reduction, not 'permanent closed locking' or '6.5% lock'.",
+          "suggestion": "Add the supporting quote or drop the number; word it as progression to non-reducing displacement."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0172",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks which 'variation' causes the failure. Only the accessory foramen is a variation (the infraorbital plexus is normal anatomy), so A and D fall away on wording. The stem also presents an anatomic variation as the certain cause of an incomplete block, which has commoner technical causes.",
+          "suggestion": "'Which anatomic feature could most plausibly let a branch escape this block?' and make the rival a feature that could also seem to cause failure (for example, contralateral or superior alveolar cross-supply)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A places the plexus '22 mm below the foramen' right after naming foramen rotundum, and says V2 'merges' with CN VII.",
+          "suggestion": "'about 22 mm below the infraorbital foramen, where V2 branches intertwine with buccal CN VII'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0178",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0176",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only sensory finding among three motor ones, so the item is easy.",
+          "suggestion": "Add a motor distractor that CN XII does not supply (for example, palatoglossus or palate weakness) in place of one of B-D, or tag difficulty 1."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation calls residue 'the most tempting wrong choice' in a LEAST question, which is confusing.",
+          "suggestion": "'the choice students most often mistake for the exception'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only sensory finding among three motor findings, so it stands out as the exception.",
+          "suggestion": "Optionally replace one motor distractor with a sensory-sounding but CN XII-related consequence, e.g. 'Trouble clearing food from the right buccal vestibule with the tongue'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0180",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "key",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "The explanation, why A and the memory cue teach a 'descending pharyngeal artery' in the pterygopalatine fossa and leave out the descending palatine artery, the main third-part vessel at risk in Le Fort I. Standard anatomy lists a pharyngeal branch and the descending palatine artery; the source wording appears to be an error.",
+          "suggestion": "List PSA, infraorbital, artery of the pterygoid canal, pharyngeal branch, descending palatine (to greater and lesser palatine) and sphenopalatine. Cue: 'Ascending pharyngeal comes off the external carotid, not the maxillary.'"
+        },
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "The PSA often arises just before the artery enters the fossa, and the greater palatine arises from the descending palatine in the canal, so 'inside the pterygopalatine fossa' is loose. The key is unaffected.",
+          "suggestion": "'arises from the third (pterygopalatine) segment of the maxillary artery or its branches'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The greater palatine artery is a branch of the descending palatine artery, not a direct third-part branch arising in the fossa as why C states. The posterior superior alveolar artery often arises just before the fossa. The key is unaffected.",
+          "suggestion": "Change C to 'Descending palatine artery' and why C to match. Stem: 'from the third (pterygopalatine) segment' without 'inside the fossa'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item is pure recall; the box is not needed to answer it, so cognitive level 2 is generous.",
+          "suggestion": "Tag cognitive level 1."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0174",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Disruption of which limb and trigeminal brainstem nucleus' says the nucleus is damaged. A tennis-ball periorbital blow can injure V1 fibers, not the brainstem nucleus, which is only where they synapse.",
+          "suggestion": "'Which limb is disrupted, and in which trigeminal nucleus do its fibers normally synapse?'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A cornea that cannot feel a cotton wisp is an odd source of a 'gritty' feeling.",
+          "suggestion": "Change the complaint to 'My left eye has been red and watery since I was struck' or similar."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 3 is high for the textbook corneal reflex pattern.",
+          "suggestion": "Difficulty 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0185",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The complaint is a dry inner cheek and only B refers to the cheek (saliva opposite the maxillary second molar), while D is ruled out by 'normal eye lubrication'. The item can be answered without identifying the otic ganglion.",
+          "suggestion": "Make the complaint non-localizing ('My mouth feels drier on the right') and describe secretions by gland type or duct without the cheek clue."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The findings and explanation place the otic ganglion 'anterior to medial pterygoid'. Standard anatomy places it medial to V3, lateral to tensor veli palatini/auditory tube and anterior to the middle meningeal artery, near the nerve to medial pterygoid; the source line looks garbled.",
+          "suggestion": "Use 'below foramen ovale, medial to V3, lateral to the auditory tube, anterior to the middle meningeal artery'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The chief complaint is a dry inner right cheek, and D is the only option whose saliva exits into the cheek (opposite the maxillary second molar). A student can pick D without localizing the otic ganglion.",
+          "suggestion": "Neutral complaint such as 'My mouth feels drier on the right when I eat', and name glands or secretions in the options without duct locations (parotid, submandibular, sublingual, lacrimal)."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The landmark 'anterior to medial pterygoid' is not the standard description of the otic ganglion (usual landmarks: below foramen ovale, medial to V3, in front of the middle meningeal artery, lateral to tensor veli palatini and the auditory tube).",
+          "suggestion": "Use 'anterior to the middle meningeal artery' or drop the third landmark."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0191",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Embryonic outgrowths' is loose: the germs of the second premolar and second molar are initiated after birth.",
+          "suggestion": "'Which dental lamina outgrowths give rise to...'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A cervical loop (B) or apoptotic enamel knot (D) as the source of a tooth is easy to reject.",
+          "suggestion": "Use rivals such as 'successional lamina for both' or 'primary dental lamina extension for both'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint is a parent's words but is not attributed.",
+          "suggestion": "'Mother reports, ...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0187",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "key",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks for a pattern that 'contrasts' the body with the processes, so C and D (same ossification for both) fall away on wording alone.",
+          "suggestion": "'How do the mandibular body and condyle form?' or make all four options contrasting patterns."
+        },
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "Keying that the condylar, coronoid and angular processes all ossify endochondrally overstates human embryology: the condylar secondary cartilage is the clear case, the coronoid cartilage is small and transient, and an angular secondary cartilage is mainly described in rodents.",
+          "suggestion": "Ask about the body versus the condylar process only."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The trauma vignette plays no part in an embryology question, and the stem is awkwardly phrased.",
+          "suggestion": "Tie the stem to condylar growth after injury, or shorten the box."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0183",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "For Ludwig's angina the key and explanation give a 'plan' of drainage alone; IV antibiotics and removal of the source (tooth 31) are never mentioned, and antibiotics appear only in the wrong option A.",
+          "suggestion": "State in the stem that IV antibiotics are running and tooth 31 will be removed, or add both to the explanation and cue."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Convergence: 'extraoral transcervical drainage' (B, C) and 'behind the mylohyoid' (B, D) intersect at B, and A contradicts 'collections' in the stem.",
+          "suggestion": "Make a 2x2 set (intraoral/extraoral by behind mylohyoid/beneath frenulum) and replace A with the fourth cell."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Addresses the submandibular collections and interspace route' is unclear, and the memory cue attaches drainage approaches to communication routes.",
+          "suggestion": "'...which drainage approach is needed, and how do these spaces communicate with the sublingual spaces?'; cue: 'Sublingual pus: drain intraorally; submandibular: through the neck; they connect behind mylohyoid.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "'Extraoral transcervical drainage' is shared by A and D and 'behind the mylohyoid' by C and D, while B is a throwaway, so D is found by overlap.",
+          "suggestion": "Complete the 2x2: replace B with 'Intraoral mucosal drainage; spaces connect beneath the frenulum'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The options never say which 'spaces connect', and 'non-enhancing collections' omits the rim enhancement students associate with abscess.",
+          "suggestion": "Options: 'sublingual and submandibular spaces connect ...'. Finding: 'rim-enhancing collections with non-enhancing centers, low ADC'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0189",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "The box says 'Symmetric zygomas and external ears', which does not exclude Treacher Collins: its zygomatic and ear anomalies are bilateral and symmetric, and it can cause micrognathia, glossoptosis and cleft palate. D stays defensible. The explanation wrongly treats 'symmetric' as normal.",
+          "suggestion": "Change the finding to 'Normal zygomas and normally formed external ears; passed hearing screen'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "An infant with positional airway obstruction needs prompt airway management, which is not mentioned.",
+          "suggestion": "Add one line on prone or side positioning and urgent craniofacial or airway referral."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box states the full Robin triad and then gives a pertinent negative that removes each distractor (zygomas and ears, lip pits), so the level 3 tag is generous.",
+          "suggestion": "Drop one or two of the negatives, or tag cognitive level 2."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation discusses 22q11.2 deletion, which is not an option, and normal calcium with no murmur does not exclude it.",
+          "suggestion": "Delete that sentence."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0182",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The box puts the nodule 'near the hyoid greater horn' and only A is a 'Parahyoid' node. The name alone gives the answer.",
+          "suggestion": "Describe the site without the hyoid (for example, 'deep nodule lateral to the posterior hyoglossus') and name options by route only, or remove 'Parahyoid' from A."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A says a node is 'running' above the mylohyoid.",
+          "suggestion": "'In-transit node on the route above the mylohyoid to level II'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The box places the nodule 'near the hyoid greater horn', and only keyed option A says 'Parahyoid'. Matching the word answers the item without any knowledge of lingual nodes; the other options sit nowhere near the hyoid.",
+          "suggestion": "Describe the site without 'hyoid' (e.g. 'deep to the posterior floor of mouth on the lateral surface of hyoglossus, above mylohyoid') and drop 'Parahyoid' from the option ('Lingual node on the route above mylohyoid to level II'), or ask why a level I-III dissection could miss it."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option wording has a node 'running' or 'passing through' the mylohyoid; it is the lymphatic route that does so.",
+          "suggestion": "'... lingual node on a route that passes ...'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0188",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The first stem sentence states the arch, so the box is decorative; the chief complaint is an unattributed parent's voice and a newborn cannot have 'weak chewing since birth'.",
+          "suggestion": "'Mother reports, \"His left jaw has been small since birth and he chews weakly.\"'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0186",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Convergence: A is the only option combining the repeated elements (superior cervical ganglion in A and D, beta-1 in A and B, cyclic AMP in A and C). D also pairs a sympathetic ganglion with a muscarinic receptor.",
+          "suggestion": "Balance the elements, for example A SCG/beta-1/cAMP, B SCG/beta-1/IP3-calcium, C otic/M3/IP3-calcium, D otic/M3/cAMP."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Anxiety-related dry mouth also comes from central inhibition of parasympathetic output, which the explanation omits.",
+          "suggestion": "Add one clause on reduced parasympathetic drive."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0190",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Fixed on swallowing' can be read as an adherent mass, and 'along right anterior sternocleidomastoid' omits 'border'.",
+          "suggestion": "'along the anterior border of the right sternocleidomastoid; does not rise with swallowing'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Fixed on swallowing' is unclear, and a complete branchial fistula opening can tug inward on swallowing.",
+          "suggestion": "'Mass does not rise with swallowing or tongue protrusion'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and D share the intercarotid corridor and CN VII wording, while A and C are easy to discard for a lateral neck mass.",
+          "suggestion": "Make A or C also run between the carotids with a different endpoint."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0184",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "key"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Convergence: every part of C is the repeated one (raphe in A and C, lateral parotid in B and C, true retropharyngeal space in C and D).",
+          "suggestion": "Rebalance so each element appears twice, or ask about one feature only."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Why D says D reverses two boundaries because the medial pterygoid lies anteriorly, not laterally. Many standard descriptions give the medial pterygoid as a lateral boundary of the parapharyngeal space, so students may be taught a disputed point as settled.",
+          "suggestion": "Drop 'lateral: medial pterygoid' from D (use another structure) and say anterior = pterygomandibular raphe, lateral = medial pterygoid and deep parotid."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "No mention that this spread is an airway emergency needing hospital care.",
+          "suggestion": "Add one sentence."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "In every slot the key holds the only value that appears twice (raphe in A and D, lateral parotid in C and D, true retropharyngeal in B and D), so D can be assembled by counting. The box also states that the fluid halts at T4 behind the buccopharyngeal fascia.",
+          "suggestion": "Ask one thing only, or use a balanced 2x2 (two anterior/lateral pairs crossed with two midline spaces)."
+        },
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "Why B, the explanation and the cue teach that medial pterygoid is anterior and that listing it laterally 'reverses' the walls. Many standard texts list medial pterygoid and the mandibular ramus as part of the lateral wall of the parapharyngeal space, with the parotid.",
+          "suggestion": "Do not offer 'lateral: medial pterygoid' as wrong. In the why and cue, say anterior = pterygomandibular raphe, lateral = medial pterygoid/mandibular ramus and deep parotid."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0195",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem calls the junctional epithelium around teeth 19 and 20 'healthy', but the box gives plaque and interdental bleeding there, which is gingival inflammation.",
+          "suggestion": "Make teeth 19 and 20 healthy (no bleeding, routine recall), or ask about 'healthy junctional epithelium' without tying it to the inflamed teeth."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "D, 'Formation includes reduced enamel and oral cells', is garbled: it reads as less enamel plus oral cells, so a student may pick it as the false statement.",
+          "suggestion": "D: 'Arises from reduced enamel and oral epithelia'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks about the 'healthy junctional epithelium sealing teeth 19 and 20', but the box gives plaque and interdental bleeding around those very teeth, which is gingival inflammation, not health.",
+          "suggestion": "Make the findings healthy (no plaque-related bleeding, probing 2-3 mm) and change the chief complaint, or ask about 'junctional epithelium in periodontal health' without tying it to the bleeding teeth."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option B 'reduced enamel and oral cells' is cryptic.",
+          "suggestion": "'Forms from reduced enamel and oral epithelial cells'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0201",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Each option carries its own definition and the box gives severe crowding, so B ('abnormal mechanical forces') is a simple match without knowing what malformation, disruption or deformation mean. C (hypodontia in a tooth that is present) is no rival.",
+          "suggestion": "Use bare terms: A Malformation, B Deformation, C Disruption, D Dysplasia."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Trauma to a primary predecessor is a common cause of dilaceration and would point to disruption; the box does not rule it out.",
+          "suggestion": "Add 'No dental trauma in early childhood'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The tooth tests nonvital with a periapical lesion and no cause is given or discussed.",
+          "suggestion": "Drop the pulp and periapical findings, or add a sentence that the tooth needs endodontic evaluation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0197",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The patient asks about a prescribed vasodilator and the key implies moving it under the tongue, but the box does not say whether the product is made for buccal or sublingual use. Changing the site of a vasodilator can change how fast it acts, and nothing tells the student to follow the label or ask the prescriber.",
+          "suggestion": "Make it a pure design question (which site and size favor uptake for a new drug), or add a sentence that placement must follow the product label and prescriber."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "No condition in the history explains a vasodilator, and the probing depths are irrelevant.",
+          "suggestion": "Add the indication or remove the drug story."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0193",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Protein-retentive' enamel is a laboratory property, not something seen on clinical examination, and B is the only calcium option beside a gene named NCKX4.",
+          "suggestion": "Remove 'protein-retentive' from the findings and consider a second calcium-handling distractor (for example, calcium export during the secretory stage)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0199",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation's aside naming Raghoebar's 26-molar study is clumsy and of no use to a student.",
+          "suggestion": "'often involves small areas of interradicular ankylosis that radiographs miss'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation carries author-facing detail ('Raghoebar et al.'s 26-molar histologic study, though not a universal clinical rate') and a CSF-1/OPG parenthesis that reads as if it mediates primary retention.",
+          "suggestion": "Delete both; say 'secondary retention is commonly linked to small areas of interradicular ankylosis'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A crown in early apposition has no roots yet, so 'incomplete roots' misleads; 'mineralized dentin secretion' is also loose, since odontoblasts secrete predentin that then mineralizes.",
+          "suggestion": "Finding: 'crowns forming, no roots yet'; C: 'Deposition of the first dentin by odontoblasts'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0198",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "The chief complaint says her back baby teeth (primary molars) are loose. Loose primary molars mean premolars are about to erupt, which makes C ('first premolar' in both arches) defensible and contradicts the keyed mandibular canine.",
+          "suggestion": "Change to 'Her baby teeth are starting to loosen; which adult teeth come next?' and do not say which ones are loose."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The complaint is a parent's voice without attribution.",
+          "suggestion": "'Mother asks, ...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0196",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The findings already say the lower ridge is severely resorbed and the upper much less, which answers the second half of the stem. Only 'alveolar versus basal' is left, which is very easy.",
+          "suggestion": "Remove the arch comparison from the findings and complaint (for example, 'My dentures feel loose'; 'both ridges resorbed')."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D says resorption 'typically exceeds maxillary loss in the mandible', which is garbled.",
+          "suggestion": "'mandibular resorption typically exceeds maxillary resorption'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0200",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "key",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The history says tooth 5 had two canals and D is the only option with two canals, so copying the other side gives the answer.",
+          "suggestion": "Add a second two-canal rival (for example, two canals joining before the apex) or remove the tooth 5 history."
+        },
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "Vertucci Type IV names the whole 2-2 configuration of a root, so 'two Vertucci Type IV canals' is wrong usage. The cited prevalence also pools one- and two-rooted teeth and does not show Type IV predominates within single-rooted premolars.",
+          "suggestion": "D: 'Search for two canals despite the single root outline'; mention the configuration only in the explanation, as the commonest across all maxillary first premolars."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No quoted passage supports the 80% bilateral symmetry figure.",
+          "suggestion": "Add the quote or drop the number."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only C and D say 'collagen' while A and B say 'dentin', which cues the hybrid-layer half.",
+          "suggestion": "Use 'Peritubular dentin' and 'Intertubular dentin'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is high for two recall facts.",
+          "suggestion": "Level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

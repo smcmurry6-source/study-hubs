@@ -1,0 +1,97 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A (submandibular) and C (sublingual) share one pathway (CN VII, submandibular ganglion), so a test-wise student can drop both as a pair and choose between B and D.",
+    "suggestion": "Optionally replace C with another distractor, such as lacrimal fluid from the lacrimal gland."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Drainage route plus the free posterior border of the mylohyoid is standard recall; difficulty 3 looks high.",
+    "suggestion": "Retag as difficulty 2."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "MRI as the imaging study in a febrile patient with a raised floor of mouth is unusual (contrast CT is the usual first study).",
+    "suggestion": "Change to contrast CT: bilateral rim-enhancing submandibular collections, and drop the ADC sentence from the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for D only says the nerves use the superior orbital fissure; it does not say why the optic canal is wrong.",
+    "suggestion": "D: The optic canal carries CN II and the ophthalmic artery, not CN III, IV, VI, or V1."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B (foramen rotundum) does not open into the orbit, so the stem's 'enter the orbit' removes it at once.",
+    "suggestion": "Acceptable as is, or reword the stem to 'Through which opening do ... leave the middle cranial fossa?'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue chain 'micrognathia -> glossoptosis/airway issues -> tongue trapped high -> mechanical cleft palate' puts airway trouble ahead of the high tongue, as if it caused it.",
+    "suggestion": "'Small jaw -> tongue sits high and back -> palatal shelves cannot close (cleft palate); the tongue falling back also blocks the airway.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box gives the full triad plus a pertinent negative for every distractor (symmetric face, normal zygomas and ears, passed hearing screen, no lip pits).",
+    "suggestion": "Trim one or two negatives, for example remove the hearing screen line."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The patient box does not bear on the answer; this is recall of junctional epithelium histology.",
+    "suggestion": "Acceptable; optionally tie the stem to a probing finding."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A and B are anatomically far from a nodule beside the hyoglossus, so the item is in practice a choice between C and D.",
+    "suggestion": "Optionally replace B with a level I submandibular node on the marginal lymphatic pathway, noting it was already dissected."
+   }
+  ]
+ }
+]

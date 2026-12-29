@@ -1,0 +1,826 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "peds",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-peds-0117",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0118",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Minimum level of evidence' points to the only low threshold offered (D).",
+          "suggestion": "Ask 'When must the dentist report?' with scenario-based options."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0119",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A (dental society ethics committee), C (private support group) and D (school counselors) are not credible recipients of an official report; 'child protection' in B echoes the stem's 'child abuse reporting', so no HIPAA knowledge is needed.",
+          "suggestion": "Use tempting recipients under the reporting provision, such as 'the child's pediatrician', 'the school nurse' and 'the state dental board', or test a harder point (no parental authorization needed; only relevant findings are shared)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Child protection intake team' echoes the stem's 'child abuse reporting', and the distractors are clearly not government authorities, so this is very easy.",
+          "suggestion": "Use 'the state's social services report line' and set difficulty 1."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0120",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "It tests the same point as R10 with nearly the same key ('refuses... despite access'), and only B shows refusal without effort.",
+          "suggestion": "Consider dropping one of R10/R15 or retargeting this item at the report-or-follow-up decision."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The options end with periods, unlike the other items, and D is the only one that does not overclaim.",
+          "suggestion": "Remove the periods and make one distractor similarly measured, e.g., 'Space is likely to stay stable until tooth 29 nears eruption'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0110",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A says less bone over tooth 29 'calls for closer assessment of the eruption path', but decreasing bone cover is expected as the premolar erupts.",
+          "suggestion": "Say it is the expected sign of eruption and means the maintainer's remaining time should be tracked."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem tells the student that space maintenance was chosen, which hints at the key of R05.",
+          "suggestion": "Keep R08 after R05 without back-navigation, or open with 'Suppose a banded space maintainer is placed'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0126",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only remark that names no behavior and is also the longest, so it stands out at once.",
+          "suggestion": "Shorten C to 'Great job with those pictures!' and match the lengths."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0162",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0121",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "high",
+          "detail": "The keyed option D reads 'Verify who may authorize her care' but the patient is male, so the keyed answer appears to be about someone else.",
+          "suggestion": "'Verify who may authorize his care under state law'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "He lives with his parents, and the AAPD steps in the cited record are a parent's written proxy or telephone consent; D only checks who holds authority, obtains no permission, and is the one hedged option.",
+          "suggestion": "Key 'Reach a parent by telephone and document their informed consent, with a witness', and keep the state-law point in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and C are easy to reject, so D needs little knowledge of assent.",
+          "suggestion": "Make one distractor closer, e.g. 'Explain the plan to him and proceed once an adult consents'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The stem rules out D ('no self-consent exception'), and A is implausible, so the item is very easy.",
+          "suggestion": "Replace A with 'Ask for his agreement only after the adults have decided and treat any refusal as binding'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0123",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only option that mentions the deficiency, which is the first line of the box, so the key can be matched without knowing that B12 deficiency contraindicates nitrous oxide.",
+          "suggestion": "Put the deficiency in a second option, e.g., D: 'Use it after giving a B12 supplement today' or A: 'Use it at a low concentration because of the deficiency'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0124",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'When discussing sugar exposure on the ADA and AAPD caries risk forms' is garbled and irrelevant to motivation, and pointing at the forms makes the frequency question C (what the forms record) look like the intended opening.",
+          "suggestion": "'He is unsure about cutting back on sports drinks. Which question best draws out his own motivation to change?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0143",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0134",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C and D both describe direct capping, so they can be rejected as a pair.",
+          "suggestion": "Replace D with another target, e.g. 'The pulp stumps left after coronal pulp removal'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0151",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D restates the definition (informed, help available, still refuses) and the box spells out each part.",
+          "suggestion": "Acceptable for difficulty 1; retag or trim the box's wording."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D says 'counseling', which the box never mentions.",
+          "suggestion": "'Refusal of accessible care despite understanding the need'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B-D are plainly not willful failure, so the key is easy to spot.",
+          "suggestion": "Add a closer distractor such as 'Severe caries in several teeth that he had been told about once'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0168",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and D concern swelling, abuse or paperwork, so C is the only option about what she knew or could do.",
+          "suggestion": "Make one distractor another access-or-knowledge claim that is insufficient alone, such as 'She has no car'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation does not say what the dentist does next: inform her now, help with rides, and reassess if she still does not follow through.",
+          "suggestion": "Add one sentence with those steps."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0175",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (plain water at bedtime) is a throwaway.",
+          "suggestion": "Replace it with 'He drinks juice between meals', which the form rates as moderate."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0170",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Keyed C says to review the consent elements and chart them but never says the mother agrees, so as written it does not obtain authorization. Only wrong option A mentions her approval.",
+          "suggestion": "Write C as 'Cover each consent element with the mother by phone, obtain her consent and chart both', and align the cue."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A symptomatic deep lesion is called an 'elective restoration'.",
+          "suggestion": "Write 'restoration planned'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0165",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The option labels name the rule, so a student can pick 'Total dry time' without adding the intervals.",
+          "suggestion": "Show only the minutes (30, 35, 65, 85)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0172",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Listing what she likes about smoking (B) is a decisional balance that current MI teaching treats with caution.",
+          "suggestion": "Reword B to ask what concerns her about smoking."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0163",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'(6 months)' after a routine checkup complaint is meaningless, and the item tests one contraindication line.",
+          "suggestion": "Drop the duration."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0171",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box states that the mother has sole legal custody, so only the reason in A versus D is left to judge.",
+          "suggestion": "Describe the decree in words ('the divorce decree gives the mother sole legal authority over health decisions')."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0169",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option that pairs suspected abuse with best interest without an obviously wrong rule.",
+          "suggestion": "Acceptable."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The demand includes the abuse report, whose confidentiality is also set by state law, which the explanation does not mention.",
+          "suggestion": "Add a short note that state law usually protects reports and the reporter's identity."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0173",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B repeats the box's 'wide open', making it easy at difficulty 1.",
+          "suggestion": "Acceptable."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The new sentence is a rewording of the student's remark, not a 'reply'.",
+          "suggestion": "Ask 'Which rewording...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0166",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (flexible splint for 8 weeks) matches no schedule and is easy to drop.",
+          "suggestion": "Use 'passive flexible splint for about 4 weeks'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0182",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The item tests recall of one 2017 review and the fearful-child box is not used; 'gentler but less durable' is also guessable.",
+          "suggestion": "Ask how ART compares in the evidence without naming the year, or ask for the plan for this child."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0188",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The 'ends with the tooth numbness' halves are easy to reject, so only the one-side or both-sides choice is really tested.",
+          "suggestion": "Offer a tempting alternative in the second half of two options."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0184",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "Only three options (A-C); the required format is a single best answer among four, and three options raise the guess rate.",
+          "suggestion": "Add a fourth option, e.g., 'D. Class I is certain to develop' (the common belief that a flush plane guarantees Class I), with its own why line."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0179",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box does not say which teeth received silver diamine fluoride 6 weeks ago, yet B and the why lines assume tooth J did.",
+          "suggestion": "'38% silver diamine fluoride applied to teeth A and J 6 weeks ago'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0186",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Tooth M usually exfoliates near or before the time tooth 21 erupts, so this appliance itself may need to be replaced before the successor is in place.",
+          "suggestion": "Ask 'how long should space be maintained' or add a sentence to the explanation about replacing the appliance if tooth M is lost."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0178",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A ('ends the practice's further duty') and D ('Dismiss the family ... now') are transparently wrong.",
+          "suggestion": "Soften A to 'Have him sign a refusal form and close the problem in the chart'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says the father declined 'after hearing options', yet the why line for C assumes he has not heard the consequences.",
+          "suggestion": "Write 'declines ... after hearing the alternatives, but before their risks are discussed'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0185",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Once sensors are ruled out, panoramic is the obvious extraoral choice even without knowing about ectopic eruption.",
+          "suggestion": "Consider an extraoral bitewing or lateral oblique as a distractor."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0183",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0187",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Qualified interpreter' appears only in the key and is the stock phrase.",
+          "suggestion": "Make one distractor 'a Spanish-speaking staff member without interpreter training'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Vitality testing planned' on primary tooth E is unrealistic, since sensibility tests are of little value in primary teeth, and it plays no part in the question.",
+          "suggestion": "Replace with 'radiograph planned'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0180",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Under ADA 2023 guidance' frames all four statements, but the facts in B (fewer major failures) and D (no anesthesia or preparation) come from AAPD and an umbrella review.",
+          "suggestion": "Drop 'Under ADA 2023 guidance' from the stem; A and C already name ADA 2023."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0190",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The findings say she is still lightheaded and slow, so continuing oxygen (A or D) is intuitive and only the reason is really tested.",
+          "suggestion": "Acceptable for the level; no change needed."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0189",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The chief complaint is about teething gel and B is the only option that mentions teething gel, so the box points straight at the key. The rest of the stem (bupivacaine, articaine, amide dosing) has nothing to do with this child.",
+          "suggestion": "Either drop the patient box and ask the EXCEPT question on its own, or keep the box and ask what to tell the father, with four different pieces of teething advice."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation never gives the father a safe alternative, and calling the articaine age 'easy to confuse with the benzocaine cutoff' of 2 does not make sense.",
+          "suggestion": "Add that a chilled (not frozen) teething ring or gentle gum rubbing is preferred, and delete the last sentence."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The father asks about teething gel, but the explanation never tells him plainly not to use benzocaine gel or what to use instead.",
+          "suggestion": "Add: 'Advise against anesthetic teething gels; suggest a chilled teething ring or gentle gum massage.' (verify against a source)"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

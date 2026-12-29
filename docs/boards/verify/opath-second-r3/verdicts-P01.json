@@ -1,0 +1,138 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Later items in the set (R03 antifungal options, R04 'Hyperplastic form of candidiasis') tell a student who looks ahead that the palate is candidiasis.",
+    "suggestion": "Lock item order, or word R04's C as 'A hyperplastic form of the same infection'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Complete clearing after antifungal treatment makes C follow almost directly; difficulty 3 is generous.",
+    "suggestion": "Tag difficulty 2."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only option that commits to no finding; A, B and D each state a rule, which invites a test-wise pick.",
+    "suggestion": "Make one distractor equally non-committal but wrong, e.g. 'No finding is implied, except that invasion is excluded'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem's 'He will accept any test ... an oral surgeon practices in the same building' points to the biopsy option, and R09 ('Suppose a biopsy finds...') confirms it for a student who looks ahead.",
+    "suggestion": "Trim the stem sentence to the access facts needed, and lock item order."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Quitting smoking can be chosen with no knowledge of leukoplakia; A and D are weak.",
+    "suggestion": "Acceptable as a difficulty 1 counseling item."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'He asks how ... compare with resection in a meta-analysis' is not something a patient asks, and 'It recurs' has no clear referent.",
+    "suggestion": "'How does recurrence after enucleation and curettage compare with resection?' with options starting 'Recurrence is...'."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "The stem cites 'a 2016 report (Medicine 2016)'. Students cannot know what one journal article reported, board items do not cite sources in stems, and 'Medicine 2016' reads oddly.",
+    "suggestion": "Ask 'About what percentage of patients with Sjogren disease develop B-cell non-Hodgkin lymphoma?' and keep the source in the cited facts."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Naming a contact reaction to amalgam in this stem hints that the cheek changes are lichen-like, helping R12 if viewed first.",
+    "suggestion": "Lock item order."
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R16",
+  "verdict": "pass",
+  "issues": []
+ }
+]

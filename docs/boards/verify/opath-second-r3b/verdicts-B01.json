@@ -1,0 +1,16 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "Gingivitis as the sign of primary herpes is a classic fact; difficulty 3 overstates the item.", "suggestion": "Retag as difficulty 1 or 2."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Each distractor is removed by its own box line (stretch test, nothing rubbing, negative smear and nystatin trial), leaving leukoplakia by inspection; the photograph is hardly needed.", "suggestion": "Fold one or two exclusions into a single finding or leave one for the student to infer."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": []},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A, B and C all put off tissue while D acts 'now', so D is easy to pick.", "suggestion": "Remove one 'now' from D and make one distractor an immediate but wrong action."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The key is the longest option because of the added 'but with the same outline as before'; the stem's 'Suppose a biopsy...' also signals that R04's answer was biopsy.", "suggestion": "Shorten C to 'New speckled red areas within the same outline'."}
+  ]}
+]

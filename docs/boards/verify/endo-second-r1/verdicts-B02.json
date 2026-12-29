@@ -1,0 +1,86 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "Findings say a bitewing radiograph shows 'normal apical tissues'. A bitewing does not image the apices, so the fact used to exclude apical disease cannot come from this film.", "suggestion": "Write 'Bitewing: defective amalgam margin with moderate caries well short of the pulp' and add 'Periapical radiograph: normal apical tissues'."},
+      {"check": "rationale", "severity": "medium", "detail": "The explanation contrasts reversible pulpitis with ASYMPTOMATIC irreversible pulpitis. That category has no symptoms by definition, so it is not the differential for a tooth with cold pain. The relevant contrast is symptomatic irreversible pulpitis (lingering thermal pain, often spontaneous pain).", "suggestion": "Change to 'reversible pulpitis rather than symptomatic irreversible pulpitis, because the cold pain fades in seconds and there is no spontaneous or lingering pain.'"},
+      {"check": "rationale", "severity": "low", "detail": "Why D calls the lesion 'active' caries; the box gives no activity finding.", "suggestion": "Delete 'active'."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The patient is asymptomatic and B is the only option that does not demand immediate surgery or extraction (A, C, D). C ('Same risk as mid-root perforation; operate immediately') and D (extract and implant) are implausible, so the item can be answered without knowing the bypass rule.", "suggestion": "Use parallel prognosis/plan pairs, e.g. A 'Less predictable outcome; refer now for apical surgery', C 'No negative effect; retreat now to retrieve the fragment', D 'Less predictable outcome; monitor at shorter recalls'."},
+      {"check": "ambiguity", "severity": "low", "detail": "The stem asks for the immediate plan, but the box does not say whether the tooth has a definitive coronal restoration, which would normally be the next step before recall.", "suggestion": "Add 'definitive coronal restoration placed' to the findings."},
+      {"check": "rationale", "severity": "low", "detail": "'Even when a baseline apical radiolucency is present' could be read as saying the lesion itself does not lower the odds. The cited record only says the bypassed fragment adds no penalty.", "suggestion": "Add 'the fragment adds no further penalty, although the preexisting lesion still affects prognosis'."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "A and B are exact reversals of each other, which signals that one of the pair is the key, and C ('Larger preoperative lesions improve expected success rates') is absurd. Guessing between A and B is very easy.", "suggestion": "Replace A with a non-mirror false statement such as 'Nonsurgical retreatment succeeds far less often than half the time', and replace C with 'Loose and strict radiographic criteria give the same primary success rate'."},
+      {"check": "ambiguity", "severity": "low", "detail": "Nothing in the patient box is needed to answer; it is a pure recall item with a decorative case.", "suggestion": "Tie the stem to the case (e.g. ask what to tell him given the 6 mm lesion) or drop the box."},
+      {"check": "rationale", "severity": "low", "detail": "The cue 'Survival beats loose beats strict' overstates the first step: pooled survival at 2-3 years (86%) and loose success (85%) come from different reviews and are not comparable. The cited record says to key only the success-versus-survival contrast.", "suggestion": "Use 'Survival is higher than strict success; a big lesion lowers the odds, age and sex do not.'"}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "A is the only hedged option; B ('confirmed'), C ('replaces') and D ('proves') are all absolute. C and D are also general statements about tests, not conclusions about tooth 8 as the stem asks, so A is the only option that fits.", "suggestion": "Make all four conclusions about tooth 8, e.g. C 'Pulp is healthy; no further follow-up is needed', D 'Pulpal blood supply is lost; schedule revitalization'."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The key is the only option that echoes 'resorption' from the findings and the only one that carries its own justification. B ('solely... without verifying') and D ('advance past the apex') are self-evidently wrong.", "suggestion": "Make the options parallel and unjustified, e.g. A 'Stop at the radiographic apex on a film', B 'Accept the most frequent apex locator reading', C 'Set length with a working length radiograph', D 'Use tactile detection of the apical constriction'."},
+      {"check": "ambiguity", "severity": "low", "detail": "Apex locator readings are taken after access, with a file in the canal, not 'during access'.", "suggestion": "Write 'Apex locator readings jump erratically during length determination'."},
+      {"check": "citation", "severity": "low", "detail": "No verbatim quote supports the step 'resorption may remove the constriction, so use a radiograph'; it appears only in the record's conditions note.", "suggestion": "Attach a source quote for resorption or open apex and working length determination."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "Keyed option A, 'Root-surface injury driven by an infected necrotic pulp', says the pulp drives the injury. The injury came from the trauma; the infected necrotic pulp sustains the resorption that follows it. The key as worded teaches a muddled mechanism.", "suggestion": "Reword A to 'Root-surface damage with resorption sustained by an infected necrotic pulp'."},
+      {"check": "ambiguity", "severity": "low", "detail": "The stem calls the defect 'progressing', but the box has no earlier image showing progression.", "suggestion": "Delete 'progressing' or add a prior radiograph finding."},
+      {"check": "distractor", "severity": "low", "detail": "D (transient apical resorption) is ruled out by the words 'mid-root' alone.", "suggestion": "Replace with 'Replacement of root dentin by bone after ankylosis'."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "B ('Extract tooth 9 instead of maintaining a replanted tooth') is implausible and wordy, and its why line argues about primary teeth, which the option never raises.", "suggestion": "Replace B with 'Start a revitalization procedure at splint removal' and write a matching why line."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "Electric pulp testing is not meaningful through a full crown, so reporting 'no cold or EPT response' on a crowned tooth is unrealistic.", "suggestion": "Write 'no response to cold'."},
+      {"check": "ambiguity", "severity": "low", "detail": "A root-filled, crowned tooth with biting pain calls for probing depths to screen for root fracture; none are given.", "suggestion": "Add 'probing depths 2-3 mm'."},
+      {"check": "giveaway", "severity": "low", "detail": "C combines the two most repeated option parts ('previously treated' in C and D, 'symptomatic apical periodontitis' in B and C).", "suggestion": "Use a 2x2 design or give A one of the repeated parts."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "C is answerable from the other options: A states that chlorhexidine neither dissolves tissue nor removes the smear layer, which directly contradicts C ('Chlorhexidine alone replaces both sodium hypochlorite and EDTA safely'), and B reinforces it. 'Alone', 'both' and 'safely' also make C stand out as the false statement.", "suggestion": "Replace A with a true statement that does not decide C (e.g. 'Mixing chlorhexidine with sodium hypochlorite forms a precipitate') and make the false statement a subtler one on another point (e.g. 'EDTA dissolves residual pulp tissue while removing the smear layer'), rewording B to match."},
+      {"check": "rationale", "severity": "low", "detail": "The explanation lists rubber dam among measures against extrusion toxicity; a rubber dam protects the mouth from leakage but does not prevent apical extrusion.", "suggestion": "Limit the extrusion measures to loose side-vented needle, short of working length, constant motion and gentle pressure."}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "In this EXCEPT item the key is the only absolute statement ('rules out'); B, C and D are hedged or definitional ('can', 'may'). Test-wise students pick A without content knowledge.", "suggestion": "Reword A without the absolute, e.g. 'Symptomatic apical periodontitis is diagnosed only after PDL widening appears', or 'A normal-width PDL space indicates normal apical tissues despite percussion pain', and give another option equally firm wording."},
+      {"check": "giveaway", "severity": "low", "detail": "R08 in this batch teaches the same point (normal-width PDL with symptomatic apical periodontitis).", "suggestion": "Vary the tested point or keep the two items apart in a session."}
+    ]
+  }
+]

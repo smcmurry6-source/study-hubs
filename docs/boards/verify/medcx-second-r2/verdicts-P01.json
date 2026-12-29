@@ -1,0 +1,157 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "D is the only option that leaves warfarin unchanged (A holds it, B halves it, C switches it) and the only one with local hemostasis, so it can be picked without knowing any INR threshold.",
+    "suggestion": "Add competing 'continue' options, e.g., 'Continue warfarin but postpone until the INR is below 2.0' and 'Continue warfarin and give vitamin K before the extraction'; drop the INR value from D."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation gives a 3.0 ceiling while the memory cue gives 3.5, with no explanation of the difference.",
+    "suggestion": "In the explanation add that uncomplicated extraction is considered safe up to an INR of 3.5 (American Academy of Oral Medicine)."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem asks which 'part of his plan' is not recommended, which reads oddly because a non-recommended step should not be in the plan.",
+    "suggestion": "'...which proposed step is NOT recommended as standard care?'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "high",
+    "detail": "The box says 'No history of endocarditis' and the keyed option is 'A prior episode of treated infective endocarditis'. The box names the answer, and no other option is echoed there, so students can pick B without knowing the AHA list.",
+    "suggestion": "Delete 'No history of endocarditis' from the box (or replace it with 'No history of valve disease or heart surgery')."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'retired accountant' is filler in the history.",
+    "suggestion": "Remove it."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The memory cue 'Count from the preceding dose, which changes at 11 a.m.' is hard to follow.",
+    "suggestion": "'Count hours from the last dose taken before the appointment; the later within that interval, the better.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The box says the cardiologist has not advised stopping either medicine, which removes A and C outright; D is then discarded by 'alone', so B follows without knowing the antiplatelet guidance.",
+    "suggestion": "Replace that history line with 'Cardiologist has not been contacted' and drop 'alone' from D."
+   },
+   {
+    "check": "key",
+    "severity": "medium",
+    "detail": "For a patient on apixaban plus clopidogrel, the key and explanation teach pressure alone as the bleeding control. Dual antithrombotic therapy calls for added local measures (hemostatic packing and sutures), which the cited AC-5 record lists.",
+    "suggestion": "B: 'Continue clopidogrel; pack and suture the socket and apply pressure'. Lengthen A and C to match and update the why line and explanation."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C (mesenteric ischemia) and D (limb ischemia) are implausible for a coronary stent, so the item is very easy.",
+    "suggestion": "Consider 'Deep vein thrombosis' or 'Transient ischemic attack' as distractors."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A-C all describe boosting clot formation and only D describes limiting something, so D stands out.",
+    "suggestion": "Make one distractor inhibitory, e.g., 'By inhibiting antithrombin activity'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem asks for an 'additional finding' but the key is an exclusion, the only option phrased that way.",
+    "suggestion": "'...what else must be established before diagnosing osteoradionecrosis?'"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The phase tag is '-'.",
+    "suggestion": "Set a phase (e.g., tx) or confirm that the blank is intended."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation does not say the second intranasal dose comes from a new device (each delivers one dose).",
+    "suggestion": "Add 'using a new device'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B's extra clause 'with no added isolation measures needed' contrasts with three options that add restrictions.",
+    "suggestion": "Shorten B to 'Standard precautions, as for every patient'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Infection control of a viral hepatitis is tagged FK5; FK7 (microorganisms) fits better.",
+    "suggestion": "Retag if the bank's mapping agrees."
+   }
+  ]
+ }
+]

@@ -1,0 +1,33 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "Neither the box nor the stem ever says that a panoramic radiograph was taken; 'the view', 'Repeat' and 'Discard' have no referent, and the student must infer the technique from the earring ghost.", "suggestion": "Add to Findings: 'Panoramic radiograph just exposed to assess tooth 17'."},
+      {"check": "giveaway", "severity": "medium", "detail": "D is the only option that does not redo or discard the image and the only one naming tooth 17, and the box states the roots and canal borders are clearly visible. B's 'any' also flags it.", "suggestion": "Add a second no-repeat option that is wrong, e.g. 'Accept it, but order CBCT of tooth 17 now to replace the ghosted area', and report the findings less conclusively (describe what is seen on each structure)."},
+      {"check": "tags", "severity": "low", "detail": "Difficulty 3 is high for a basic retake decision.", "suggestion": "Use difficulty 2."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {"check": "style", "severity": "low", "detail": "The stem ('Which recommended margin ahead of the mental foramen and panoramic caution best guide implant planning?') is hard to parse and names no source for a margin that varies between authors.", "suggestion": "'Which pairing of safety distance anterior to the mental foramen and limit of panoramic imaging should guide the plan?'"},
+      {"check": "rationale", "severity": "low", "detail": "The explanation never says what to use instead of the panoramic view.", "suggestion": "Add that CBCT is used to assess the loop before placing an implant near the foramen."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "Option C and the stem state outright the answer to R04 (clean, then tuberculocidal disinfectant for a sensor that cannot take heat or high-level disinfection).", "suggestion": "Keep R03 and R04 out of the same set, or change one of them to test a different step."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "A (disinfect before cleaning) and B (skip both) are weak, so the item is close to a choice between C and D.", "suggestion": "Replace B with 'Clean the sensor and immerse it in a high-level disinfectant'."}
+    ]
+  }
+]

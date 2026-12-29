@@ -1,0 +1,24 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "'Which statement accurately compares expected outcomes?' never says which outcomes, and the box invites a patient-specific comparison of two teeth that both have periapical lesions, for which the pooled all-case Ng figures (75% strict, 77% retreatment) are not this patient's expected outcomes.", "suggestion": "'In the pooled figures from the Ng et al. reviews, how does success of nonsurgical retreatment compare with that of primary treatment?' and say in the explanation that a preoperative lesion lowers both."},
+    {"check": "giveaway", "severity": "low", "detail": "B (half) and D (both above 95%) are extreme and A (a redo beating loose primary success) is counterintuitive, so C can be reached by common sense.", "suggestion": "Use closer distractors, e.g. 'about 15 points below strict primary success'."},
+    {"check": "tags", "severity": "low", "detail": "Phase 'fu' although this is pre-treatment counseling (R04 is tagged plan).", "suggestion": "phase plan."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "Apex locator readings are taken with a file in the canal, not 'during access'.", "suggestion": "'Apex locator readings jump erratically during canal negotiation'."},
+    {"check": "tags", "severity": "low", "detail": "The three distractors are easy to reject once 'apical resorption' is read; difficulty 2 is generous.", "suggestion": "Difficulty 1."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'When counseling with Ng et al. outcome reviews' is awkward.", "suggestion": "'When counseling him from the Ng et al. outcome reviews, which statement ... is accurate?'"},
+    {"check": "giveaway", "severity": "low", "detail": "R02 (same fact record) already shows that strict and loose success differ, which removes C.", "suggestion": "Replace C with another prognostic claim."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The lead sentence about extrusion has no bearing on the question, and the memory cue joins extrusion technique and chlorhexidine as if one followed from the other.", "suggestion": "Drop the lead sentence; cue: 'CHX kills bacteria but cannot dissolve tissue or remove the smear layer'."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "C is the one generic 'look further and discuss' option among three committed actions.", "suggestion": "Make it as specific as the others, e.g. 'Assess for a cause of persistent infection and offer retreatment options'."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": []}
+]
