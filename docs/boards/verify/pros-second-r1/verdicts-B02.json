@@ -1,0 +1,74 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "Naming the 'BULL rule' with a buccal-to-buccal interference lets the acronym (Buccal of the Upper) supply the answer.", "suggestion": "Consider asking which cusp to adjust while preserving MIP support, without naming BULL."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "Only A fits the box. B says the center retainer loosened (29 is firm), C says a connector fractured (the box excludes it) and D says rigid connectors allow limited motion. The item is answered by matching the findings, without pier-abutment theory.", "suggestion": "Make every option consistent with the findings, for example: 'Tooth 29 acted as a fulcrum, putting tension on the least retentive end retainer' (key); 'Tooth 31 acted as the fulcrum, lifting the retainer on 27'; 'Pontic flexure compressed the retainer on 27 until the cement failed'; 'The canine intruded more than the premolar, breaking the cement by compression'."},
+      {"check": "copy", "severity": "medium", "detail": "'Served as a support' is lifted from the source and carries no meaning, since every abutment is a support. The concept is that the pier acts as a fulcrum.", "suggestion": "Use 'acted as a fulcrum' in the options, explanation and cue."},
+      {"check": "ambiguity", "severity": "medium", "detail": "The box says 'Tooth 27 loose' and '29, 31 firm', which reads as tooth mobility, not a debonded retainer.", "suggestion": "Write 'Retainer on tooth 27 debonded; retainers on 29 and 31 secure'."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "B is the only option with a limiting qualifier ('without changing'), which hints that it is the milder criterion.", "suggestion": "Optional: phrase it as 're-establishing the entire occlusal scheme at the existing vertical dimension'."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "B and C (the same stress type in both bonded layers) are weak; A is the only real competitor.", "suggestion": "Optional."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {"check": "tags", "severity": "low", "detail": "This is basic recall; A stands out easily.", "suggestion": "Tag cognitive level 1, difficulty 1."},
+      {"check": "style", "severity": "low", "detail": "'(routine recall)' is used where a duration belongs, and 'Which reported habit' refers to a report the case never gives.", "suggestion": "Ask 'Which habit, if she described it, ...' and drop the parenthesis."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "'35% other non-noble metals' says that gold and palladium are themselves non-noble, the very point being tested.", "suggestion": "Write '35% base metals' (or '35% copper and indium')."},
+      {"check": "distractor", "severity": "low", "detail": "B (titanium alloy) is dead because the stem mentions no titanium.", "suggestion": "Replace with another plausible label or a two-part option about the gold threshold."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "The key is the only hedged, moderate statement ('remains possible with proper maintenance'); B ('contraindicated until') and C ('ensures ongoing breakdown') are absolutes and A is garbled. It can be answered with no knowledge of Ante's law or GPT-10.", "suggestion": "Write four statements of equal tone, for example: 'It is a guideline; maintained reduced-support cross-arch FPDs can succeed' (key); 'It applies to implant but not tooth abutments'; 'It compares root lengths, so surface area is irrelevant'; 'It predicts success well when the crown-root ratio is 1:1'."},
+      {"check": "style", "severity": "medium", "detail": "The options are telegraphic and lack subjects ('Plan is contraindicated', 'Long-term success remains possible'), and A ('substitute opposing-arch area for lost roots') is unclear.", "suggestion": "Write complete, parallel statements."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {"check": "style", "severity": "medium", "detail": "The item has only three options; four are required.", "suggestion": "Add a fourth plausible site, such as 'Occlusal surface of the pontic on tooth 19' or 'Gingival margin of the retainer on tooth 18'."},
+      {"check": "giveaway", "severity": "low", "detail": "With three connectors listed, the middle one is the natural guess.", "suggestion": "Mixing in non-connector sites reduces this."}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]
