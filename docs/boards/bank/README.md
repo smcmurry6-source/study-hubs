@@ -26,6 +26,8 @@ exams and Crown Harbor.
 - Aim for about 2,500, with subject counts close to Bootcamp's. It doesn't have to be exact.
 - Nothing comes out to reach a number. Only a weak, unneeded or out-of-scope question does.
 - Making room (QB-02) must not delete anything important. Ask Sam before deleting any content.
+- **One launch, once all the questions are ready:** the whole bank, about 2,500, through QB-26, along with the game and the rest of
+  the [launch plan](../../../vault/tasks/2026-12-05-boards-audit.md). No early launch with questions added in waves.
 - Plan for today's exam outline and adjust later if it changes.
 - Use the official documents to choose the content. Don't use past course information.
 
@@ -33,9 +35,6 @@ exams and Crown Harbor.
 
 These are recommendations until Sam decides. Work doesn't wait for them.
 
-- **When to launch.** Recommended: launch with the questions that have passed once the game and the rest of the
-  [launch plan](../../../vault/tasks/2026-12-05-boards-audit.md) are ready, and add the rest in waves. Students get it
-  sooner, and their answers show which questions need work. This plan adds no launch condition either way.
 - **A dentist or faculty reader** for the 14 pilot questions (QB-07), then a sample of finished units (QB-26).
 - **A bigger download limit,** if QB-02 finds no other way to fit 2,500.
 

@@ -34,6 +34,8 @@ Sam, on the audit (`vault/tasks/2026-12-05-boards-audit.md` on `main`, which kee
 them): **"merge, launch all at once. yes to all other recomendations"**, then **"launch all 19 at once with chairside"**
 (`DECISIONS.md`, 2026-12-05). So:
 
+- **Since 2026-12-29 the launch waits for the whole bank, about 2,500** (Sam: "I want to launch once like all the questions are ready";
+  [the plan](bank/README.md)). The sizes below are the earlier ones.
 - The hub goes live **once**, when **all 19 units** have their notes and checked questions and cases (`BUILD_SPEC.md` 3.1's
   sizes, about 1,200) and **the game** (Crown Harbor now) works on T-12's daily plan, with T-14's exam blocks. Not one unit at a time.
   The estimate is counted in 5-hour usage windows since 2026-12-09 (`BUILD_SPEC.md` 8.3).

@@ -176,8 +176,8 @@ decisions, IDs and remaining gaps, and the count meets the goal or has a quality
   *Done when* the review packet distinguishes automated results, reviewer findings and outstanding human checks,
   unresolved items have owners, and the [launch task](../../../vault/tasks/2026-12-05-boards-audit.md)
   has the accurate student-facing count. Preserve the existing release decision.
-- [ ] **QB-27 · After launch, and yearly.** Whenever the hub launches ([Sam's call](README.md#sams-calls)), this can start: it doesn't wait
-  for 2,500. At the first useful aggregate sample, use [question health](../../../vault/reference/question-health.md)
+- [ ] **QB-27 · After launch, and yearly.** The hub launches once, after QB-26 (Sam, 2026-12-29). The yearly check runs before then
+  too. After launch, at the first useful aggregate sample, use [question health](../../../vault/reference/question-health.md)
   and Sam's feedback to review ambiguous questions, missed concepts and repeated cases. At the yearly check,
   reread the JCNDE's updates page and annual report for a new outline, and recheck time-sensitive facts and image rights.
   *Done when* the first review has a dated summary, Sam's decisions, retest results for fixes and a next review date

@@ -260,6 +260,8 @@ handover page.
    - [ ] Before launch, apply the pending arcade migration, check the new game id on a test session and verify the live answer keys.
    - [x] Keep the mixed-shift confidence check for protocols. A uniformly high-accuracy player can tie always-Sure.
    - ~~Measure the Chairside exit gate after four study weeks outside exam eves.~~ Dropped 2026-12-23: Deep Pocket replaced it.
+   - [ ] The question bank through QB-26, about 2,500 ([the bank task](2026-12-29-boards-bank.md)). Sam, 2026-12-29: "I want to launch once
+     like all the questions are ready".
 9. [ ] Sam's spot check: 10 random items a unit, from the review sheets (#94).
 10. [ ] T-15, trimmed: the art (emblem, masthead, medals, tint; shown to Sam), `hubs.js` (`"exams": []` and the note),
     `sw.js` (with `facts.json`), `widget/ranks.js`'s names and medal, `review/`, `tools/publish-recap.js`, the budgets, Ask

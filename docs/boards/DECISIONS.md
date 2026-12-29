@@ -167,4 +167,6 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
     questions that we can", about the outline changes the JCNDE has scheduled.
   - On making room for more questions: "make sure you're not deleting anything super important". QB-02 shrinks or defers
     loading, and asks before deleting content.
+  - The launch: "I want to launch once like all the questions are ready". One launch with the whole bank (about 2,500) and the
+    game, with no early launch and no waves. This replaces the 1,200-question launch size of 2026-12-05.
   - "Dont worry about any information of my past courses": the [topic map](bank/TOPICS.md) uses the exam's own documents.

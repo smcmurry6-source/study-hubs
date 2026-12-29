@@ -38,8 +38,9 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [ ] QB-15–18. Clinical dentistry.
 - [ ] QB-25–26. Repeated exams, study and game checks, clinical review packet and launch handoff.
 - [ ] QB-27. First aggregate review and dated follow-up.
-- [ ] Sam's calls, in [the plan](../../docs/boards/bank/README.md): when to launch, a dentist or faculty reader, and a
-  bigger download limit if QB-02 needs one.
+- [ ] Sam's calls, in [the plan](../../docs/boards/bank/README.md): a dentist or faculty reader, and a bigger download
+  limit if QB-02 needs one.
+- [ ] On `main`, the dashboard's Coming soon tab (`hubs.js`, `soon`) says about 1,200 questions. Update it to match the 2,500 goal.
 
 ## Log
 
