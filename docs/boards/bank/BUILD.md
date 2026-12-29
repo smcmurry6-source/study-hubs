@@ -5,10 +5,10 @@
 1. Use the [starter prompt](README.md) and [Boards instructions](../ANY_AGENT.md). Fetch `claude/boards-hub`.
    Look for an open PR, a handoff here and a [vault task](../../../vault/tasks/2026-12-29-boards-bank.md).
    Resume your own open batch. Leave another session's work alone. Start a fresh branch from the Boards tip for new work.
-2. Take the first unticked brief whose inputs are ready. QB-01 can proceed during #776. If a decision, review or PR
-   is pending, record the dependency and continue independent work. Respect [one Boards session at a time](../NEXT.md).
-3. One session and PR per **batch**. For large briefs work one unit at a time. Start with its fact and blueprint pass,
-   then take about ten items or one complete case per writing batch. Follow [REVIEW](REVIEW.md).
+2. Take the first unticked brief **in the order below** whose inputs are ready. The numbers are names, not the order. If a
+   decision, review or PR is pending, record the dependency and continue independent work. Respect [one Boards session at a time](../NEXT.md).
+3. One session and PR per **batch**. For large briefs work one unit at a time. Start with its rows on the
+   [topic map](TOPICS.md) and its fact pass, then take about ten items or one complete case per writing batch. Follow [REVIEW](REVIEW.md).
    Track batches in `reports/QB-NN.md`. Give each a stable suffix such as `QB-08-01`. Leave the parent open
    until every batch is accounted for. Never count a draft as checked.
 4. Run the [checks and write-back](REVIEW.md#finish-a-batch). Tick completed work here in the same PR.
@@ -22,7 +22,28 @@
 |---|---|---|---|---|---|
 | Example QB-08-01 | commit and link | pharm, IDs from registry | counts of each | verdict path and build bytes | next unfilled decision |
 
-## Part 1 · Establish the numbers and protect existing work
+## The order
+
+*Revised December 29, 2026.* Sam set the direction: about 2,500 questions, close to Bootcamp's proportions, nothing good
+taken out, today's outline, and the best questions we can write.
+
+| Step | Briefs | Passed questions after it |
+|---|---|---:|
+| 1. Make room, finish the drafts | QB-02, QB-03 | 1,717 |
+| 2. Choose the content | QB-04, QB-05, QB-06 | 1,717 |
+| 3. Pilot | QB-07 | about 1,731 |
+| 4. Images and cases | QB-19, QB-20, QB-23, QB-24 | about 1,870 |
+| 5. The practice, patients and drugs | QB-12, QB-13, QB-14, QB-08, QB-09 | about 2,070 |
+| 6. **Checkpoint at 2,000** | QB-28 | |
+| 7. Foundations, then clinical dentistry | QB-10, QB-11, QB-21, QB-22, QB-15, QB-16, QB-17, QB-18 | 2,500 |
+| 8. Test the whole bank | QB-25, QB-26 | |
+| 9. Each year, and after launch | QB-27 | |
+
+**What it takes.** 783 new questions is about 80 writing batches. Expect rework: of the 547 second questions, 219 passed
+their first check, and 33 never passed. No one has measured what a batch costs yet, so QB-07 does, and the report turns that into
+5-hour usage windows for the rest before step 4 starts.
+
+## Part 1 · Make room and finish what is drafted
 
 - [x] **QB-00 · Plan and baseline.** [Comparison and allocations](COVERAGE.md) at `eacaec4`.
   *December 29, 2026.* The normal build passed. Including all drafts measured 1,558,221 bytes against
@@ -38,112 +59,122 @@
   *December 29, 2026.* [QB-01 report and tests](reports/QB-01.md) match the snapshot across 19 units.
   1,203 checked, 547 pending and 60 retired IDs. Next is QB-02. Check #776 first, then reproduce the
   58,221-byte all-drafts overage and model growth to 2,500.
-- [ ] **QB-02 · Make room.** #776 did not make room: 39 checked questions wait for it ([report](../reviews/second-questions-2026-12-29.md)),
-  and the build is 1,495,674 of 1,500,000 bytes. Check what #776 already solved. Reproduce the [size measurements](REVIEW.md#size-check).
-  Model growth through 2,500 with notes and facts. Compare measured savings from removing redundant output
-  and loading material on demand. Include first load, total offline bytes, cache updates, old saves, slow phones and game use.
-  Prefer changes that preserve existing formats. If a limit or loading policy needs to change, bring Sam the figures and tradeoffs.
-  *Done when* the agreed approach is tested, checked and all-draft builds fit, and a repeatable growth test
-  reports remaining space. Keep the guard. Record any shared engine work in its own PR per [the hub note](../../../vault/hubs/boards.md).
-- [ ] **QB-03 · Reconcile the 547 drafts.** [The existing task](https://github.com/smcmurry6-source/study-hubs/pull/776)
-  owns verification. Read the [December audit](../reviews/audit-2026-12-29.md) and its follow-ups.
-  #776 landed: each draft's result is in the [report](../reviews/second-questions-2026-12-29.md).
-  Compare the original draft IDs to current checked, rejected, retired and unresolved IDs after that work lands.
-  Resume only uncovered IDs if work was handed off. Reviews can proceed while QB-02 is open. Publication must fit the budget.
-  *Done when* each original ID has a final disposition and evidence, any missing second question is assigned,
-  the checked build passes and the report gives actual remaining counts per unit. Count distinct concepts across units.
-  The 547 unit-level singles covered 543 global singles plus two concepts shared across two units each.
+- [ ] **QB-02 · Make room.** The build is 1,495,674 of 1,500,000 bytes, and 39 questions that passed wait for room
+  ([report](../reviews/second-questions-2026-12-29.md)). At about 600 bytes a question, 2,500 needs about **2.0 MB**, before
+  new notes and facts. Reproduce the [size measurements](REVIEW.md#size-check). Compare measured savings from removing
+  redundant output and loading material on demand. Include first load, total offline bytes, cache updates, old saves, slow
+  phones and game use. Prefer changes that preserve existing formats. If a limit or loading policy needs to change, bring
+  Sam the figures and tradeoffs.
+  *Done when* the agreed approach is tested, today's 1,717 fit, and a repeatable growth test reports the space left at
+  2,500. Keep the guard. Record any shared engine work in its own PR per [the hub note](../../../vault/hubs/boards.md).
+- [ ] **QB-03 · Finish the drafts.** #776 gave every draft a result. Publish the 39 that wait once QB-02 makes room.
+  Fix each of the 32 that did not pass and check it again (two passes), or drop it with a reason and retire its ID. A
+  repaired one counts toward its unit's new questions.
+  *Done when* no original draft is unresolved and the report gives the passed count per unit.
 
 ## Part 2 · Decide what each new question should teach
 
-- [ ] **QB-04 · Audit the blueprint.** Use QB-01 and [the alignment table](COVERAGE.md#exam-alignment).
-  Start on the current build, then refresh after QB-03. Check each task against actual decisions and both notes levels.
-  Crosswalk prevention, developmental disorders, dental anatomy, occlusion, TMD and practice management across units.
-  *Done when* every CC has evidence IDs or a named gap, the five untagged tasks have owners, all FK cells are measured
-  and each proposed batch has a unit, a decision, a primary CC/FK, a format and a reason. Rebalance the proposed
-  allocations here if needed. Record where the practice pool differs from the exam and why.
-- [ ] **QB-05 · Check answer cues and source issues.** Reconcile the [audit's open findings](../reviews/audit-2026-12-29.md#left-to-check)
-  with #776. Include the ten guessable items, the three late edits, dated guidance, blocked sources and changed facts.
-  Compare key length, shortest and longest choice success and fixed positions by unit, option count and ties.
-  *Done when* each finding has a disposition, evidence and owner for any dated recheck. Show Sam unresolved judgment
-  calls from the audit. Pilot approved rewrites, recheck both key and distractors, and compare before and after.
-  Preserve meaningful order and avoid padding answers for statistics.
+- [ ] **QB-04 · Build the topic map.** Follow [TOPICS](TOPICS.md). Read the passed questions and place each on a decision.
+  Then add the decisions the sources name and we lack. Cover all 41 foundation subtopics, all 56 clinical tasks and the 59
+  ADA topics, whose status column needs refreshing. Look across units for prevention, developmental disease, occlusion, TMD
+  and practice management before calling anything missing.
+  *Done when* `src/boards/topics.json` exists with a test (known units, CCs, FK subtopics, fact and question IDs; no
+  passed question left off), every subtopic and CC has evidence or a named gap, each unit has a ranked list long enough
+  for its [additions](COVERAGE.md#by-unit), and Sam has seen the top 30 decisions. Correct the splits in COVERAGE if
+  the map shows they can't be met with good questions.
+- [ ] **QB-05 · Close the audit's leftovers.** The ten guessable questions and the answer lengths are done (#776). Left:
+  the eleven published questions that are still guessable or awkward, the audit's
+  [left to check](../reviews/audit-2026-12-29.md#left-to-check) list, and fixed-order questions that key B or C far more than A or D.
+  Reorder choices only where the order means nothing, and only once Sam agrees (it's on the inbox).
+  *Done when* each has a fix or an owner. Add a report line per unit for how often the shortest, longest and each fixed
+  position is right, so new batches are watched for the same patterns.
 - [ ] **QB-06 · Inventory images.** Follow [image review](REVIEW.md#images-and-cases). Inspect the seven cases and ten
-  standalones and source the missing visual decisions. Reserve a modality, license, unit, case or item and reviewer for each.
-  *Done when* the inventory separates linked from interpretation-dependent items, assigns the shortfall to QB-07–24
+  standalones, then source licensed images for the visual decisions on the topic map. Reserve a modality, license, unit,
+  case or item and reviewer for each. Stop at enough for the pilot and the first radiology batches; keep sourcing alongside step 4.
+  *Done when* the inventory separates linked from interpretation-dependent items, assigns the shortfall
   and records rejected or blocked assets and safe replacements.
-- [ ] **QB-07 · Pilot the workflow.** After QB-02–06, take one batch from QB-08 and case A from QB-23.
-  Test the same material in study, a timed block and Crown Harbor. Ask a fresh reviewer to solve it blind.
-  *Done when* the full review trail, working phone and desktop views, build cost and any process fixes are recorded.
-  Credit the results to their parent rows once. Use the observed cost to size subsequent batches.
+- [ ] **QB-07 · Pilot.** One batch of ten from QB-19 (images) and case A from QB-23, taken through the whole of
+  [REVIEW](REVIEW.md), the batch audit included. Test them in study, a timed block and Crown Harbor.
+  **Ask Sam for a dentist or faculty member to read these 14** before the big batches copy their habits. If no one is
+  available, say so and carry on.
+  *Done when* the review trail, phone and desktop views, bytes per question and usage per batch are recorded, the time for
+  the rest is worked out from them, and process fixes are in REVIEW. Credit the results to their parent rows once.
 
-## Part 3 · Expand the standalones
+## Part 3 · Images and cases first
 
-Use [the unit table](COVERAGE.md#standalone-assignments) and the revised QB-04 map. Each number below is provisional
-net growth if all drafts pass. **Each row is done when** its batches pass [REVIEW](REVIEW.md), the subject report
-lists actual new decisions, IDs and remaining gaps, and the checked count meets the revised goal or has a documented
-quality-based exception. Recount after each group. Reassign time to uncovered decisions before writing variants.
+**Every writing brief below:** take the highest-ranked open decisions on the [topic map](TOPICS.md), and meet the unit's
+[goal and P&P share](COVERAGE.md#by-unit). It is done when its batches pass [REVIEW](REVIEW.md), the report lists the
+decisions, IDs and remaining gaps, and the count meets the goal or has a quality reason. Recount after each unit.
 
-### Medicine, drugs and the practice
+- [ ] **QB-19 · Radiology (+59).** At least 25 that need the image: normal anatomy, landmarks, artifacts, image quality,
+  caries, bone and lesions, then the next imaging decision. Include laser caries detection (3.3) and quality checks (CC55).
+- [ ] **QB-20 · Oral pathology (+66).** At least 15 that need the photo or film. Lead with inherited and developmental disease (4.1,
+  4.2) and immune disease (5.1), then differentials, surveillance and referral (CC42).
+- [ ] **QB-23 · Eight linked cases (+32 questions including the pilot).** Use the [case list](REVIEW.md#images-and-cases).
+  One patient per batch, each built around an image. Track A–H with case IDs, evidence and counts in the report.
+  *Done when* each linked set passes intact and contributes once to the checked case total.
+- [ ] **QB-24 · Improve existing visual practice.** Add images to existing text cases where reading one is the real task, until the
+  [image goals](COVERAGE.md#cases-and-images) are met. The ten visual standalones outside rad and opath come from
+  Part 4. Recheck altered cases as complete sets.
+  *Done when* the inventory shows the measured totals, interpretation tests, license records and screenshots.
+  Explain any shortfall and assign follow-up. No credit for decorative pictures.
 
-- [ ] **QB-08 · Pharmacology (+90).** Build outward from the pilot. Compare systemic drug classes, interactions,
-  adverse effects, antibiotic stewardship and medication histories. Check overlap with anesthesia and medcx.
-- [ ] **QB-09 · Anesthesia and pain (+27).** Test technique selection, dose reasoning, risk assessment and complications.
+## Part 4 · The rest of the subjects
+
+### The practice, patients and drugs
+
+- [ ] **QB-12 · Complex patients (+11).** Medical emergencies (CC16): recognize, act, and what changes the next step. Read the six
+  questions that touch CC16 by a second tag first. Chief concern and conflicting history (CC2, CC11) come from cases A and B.
+- [ ] **QB-13 · Professionalism (+54).** Consent, capacity, communication, supervision (CC49), records, quality (CC55),
+  referral, self-assessment (CC50) and ergonomics (2.5). Distinguish national standards from local requirements.
+- [ ] **QB-14 · Infection control (+8).** Disaster planning (CC48), equipment failures, exposure management.
+  Verify the source date and scope of each rule.
+- [ ] **QB-08 · Pharmacology (+97).** Systemic drug classes, interactions, adverse effects, stewardship, medication
+  histories, and judging drug claims and approvals (8.2, CC41). Check overlap with anesthesia and medcx.
+- [ ] **QB-09 · Anesthesia and pain (+29).** Technique, dose, risk, complications and emergencies.
   Independently recompute every numeric answer and check units, assumptions and rounding.
-- [ ] **QB-10 · General pathology (+90).** Map systemic disease mechanisms, inherited and developmental conditions,
-  repair and lab interpretation. Count existing FK6 coverage outside gpath before choosing topics.
-- [ ] **QB-11 · Microbiology and immunity (+30).** Emphasize host defense, transmission, prevention and interpretation
-  of clinical findings. Separate immune mechanisms from office infection control.
-- [ ] **QB-12 · Complex patients (+25).** Reconcile patient, clinician and chart histories, chief concerns, referral,
-  medical emergencies and treatment timing. Cover CC2 and CC11 explicitly.
-- [ ] **QB-13 · Professionalism (+60).** Use consent, capacity, communication, supervision, records, quality improvement,
-  referral and self-assessment (CC50). Distinguish national standards from local requirements.
-- [ ] **QB-14 · Infection control (+20).** Include catastrophe planning (CC48), equipment failures, exposure management
-  and practice audits. Verify the source date and scope of each rule.
+
+- [ ] **QB-28 · Checkpoint at 2,000.** When the passed count crosses 2,000, stop and look before writing on. This checks
+  quality. It isn't a place to end: the goal stays about 2,500.
+  *Done when* the report gives the batch audits' error rate and its trend, answer patterns, component and FK shares, image totals,
+  build size and measured usage, and Sam has read 20 new questions. If errors aren't falling, fix the process first.
+
+### Foundations and evidence
+
+- [ ] **QB-10 · General pathology (+121).** Genetic and developmental disease, host defense, cancer biology (1.6) and
+  blood chemistry (2.1). The bank already has more plain pathology than the exam, so check FK6 coverage in other units first.
+- [ ] **QB-11 · Microbiology and immunity (+15).** Vaccines (5.3), normal flora (7.3), resistance and transmission.
+  Separate immune mechanisms from office infection control.
+- [ ] **QB-21 · Anatomy (+31) and physiology (+20).** Tooth morphology, occlusion, embryology, cranial nerves; blood gases, acid-base,
+  fluids and pressure change (2.2). Separate the two units.
+- [ ] **QB-22 · Research (+3).** Health informatics (10.4). Other research decisions (FK10) are written in clinical units,
+  where the evidence is about a treatment. Verify all calculations.
 
 ### Clinical dentistry
 
-- [ ] **QB-15 · Endodontics (+80).** Vary conflicting test results, imaging, pain localization, sequencing, trauma,
-  prognosis and retreatment decisions. Include visual evidence and uncertainty about restorability.
-- [ ] **QB-16 · Prosthodontics (+65).** Cover comprehensive planning (CC12), fixed and removable design,
-  implant maintenance, occlusion, material selection, failures and patient preferences.
-- [ ] **QB-17 · Operative and prevention (+30).** Distinguish caries risk, prevention, repair and replacement,
-  isolation and material failure. Include preventive decisions shared with pediatrics and public health.
-- [ ] **QB-18 · Smaller gaps (+20).** Separate batches for surgery (+10, imaging and referral), perio (+5, charting),
-  pediatrics (+3, development and prevention) and ortho (+2, growth, occlusion or TMD).
-  Check for repeated concepts across pediatric and orthodontic questions.
+- [ ] **QB-15 · Endodontics (+94).** Vary conflicting test results, imaging, pain localization, sequencing, trauma,
+  prognosis, retreatment and referral. Include visual evidence and uncertainty about restorability.
+- [ ] **QB-16 · Prosthodontics (+76).** Comprehensive planning (CC12), fixed and removable design, implant maintenance, occlusion,
+  materials, lab communication (CC56), failures and patient preferences.
+- [ ] **QB-17 · Operative and prevention (+44).** Caries risk, prevention (CC52), erosion and wear (2.3), repair or
+  replacement, isolation, lasers (3.3) and material failure. Share prevention with pediatrics and public health.
+- [ ] **QB-18 · Smaller gaps (+23).** Separate batches for surgery (+13), ortho (+5, TMD or growth), perio (+3, charting)
+  and pediatrics (+2, development and prevention). Check for repeated concepts across units.
 
-### Images, foundations and evidence
+## Part 5 · Test, hand off, keep it current
 
-- [ ] **QB-19 · Radiology (+65).** Include image quality, normal anatomy, landmarks, artifacts, pathology and
-  next imaging decisions. Aim for 25 new image-dependent standalones across modalities.
-- [ ] **QB-20 · Oral pathology (+55).** Include clinical photos and films, lesion descriptions, differential diagnoses,
-  surveillance and referral. Aim for 15 new visual standalones. Check for repeated answer cues.
-- [ ] **QB-21 · Anatomy (+30) and physiology (+24).** Map dental morphology, cranial nerves, embryology,
-  developmental risk, acid-base reasoning, systems and relevant physics or chemistry. Separate the two units.
-- [ ] **QB-22 · Research (+7).** Interpret graphs, bias, screening performance and applicability.
-  Place additional FK10 decisions in other subjects where interpreting evidence is central. Verify all calculations.
-
-## Part 4 · Cases, testing and follow-up
-
-- [ ] **QB-23 · Eight linked cases (+32 questions including the pilot).** Use the [case list](REVIEW.md#images-and-cases).
-  One patient per batch. Track A–H with case IDs, evidence and counts in the report.
-  *Done when* each linked set passes intact and contributes once to the checked case total.
-- [ ] **QB-24 · Improve existing visual practice.** Close the [image gaps](COVERAGE.md#case-and-image-targets).
-  Include the ten visual standalones outside rad and opath from Part 3. Recheck altered cases as complete sets.
-  *Done when* the inventory shows the measured totals, interpretation tests, license records and screenshots.
-  Explain any shortfall and assign follow-up. No credit for decorative pictures.
 - [ ] **QB-25 · Test the whole experience.** Run [integration checks](REVIEW.md#integration). Draw repeated Full,
   Mini and Micro exams, including a heavily practiced account made from fixtures.
   *Done when* a report gives section counts, primary mix, FK spread, image exposure, repeated cases across forms,
   and results for device, study, review and game paths. Fix failures and rerun the affected checks.
 - [ ] **QB-26 · Independent assessment and handoff.** Recount, reconcile the remaining blueprint differences,
-  seek independent clinical feedback through Sam and prepare the existing ten-per-unit spot check.
+  seek independent clinical feedback through Sam on the finished units and prepare the existing ten-per-unit spot check.
   *Done when* the review packet distinguishes automated results, reviewer findings and outstanding human checks,
   unresolved items have owners, and the [launch task](../../../vault/tasks/2026-12-05-boards-audit.md)
   has the accurate student-facing count. Preserve the existing release decision.
-- [ ] **QB-27 · After launch.** At the first useful aggregate sample, use [question health](../../../vault/reference/question-health.md)
-  and Sam's feedback to review ambiguous questions, missed concepts and repeated cases. Revisit the official specifications,
-  time-sensitive facts and image rights at the yearly check.
+- [ ] **QB-27 · After launch, and yearly.** Whenever the hub launches ([Sam's call](README.md#sams-calls)), this can start: it doesn't wait
+  for 2,500. At the first useful aggregate sample, use [question health](../../../vault/reference/question-health.md)
+  and Sam's feedback to review ambiguous questions, missed concepts and repeated cases. At the yearly check,
+  reread the JCNDE's updates page and annual report for a new outline, and recheck time-sensitive facts and image rights.
   *Done when* the first review has a dated summary, Sam's decisions, retest results for fixes and a next review date
   in the vault. Record insufficient evidence honestly. Keep individual learner data out of the repo.

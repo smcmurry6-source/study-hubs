@@ -1,7 +1,7 @@
 ---
 type: task
 status: in-progress
-agent: Codex
+agent: Codex, Claude Code
 pr: https://github.com/smcmurry6-source/study-hubs/pull/779
 hub: boards
 created: 2026-12-29
@@ -29,20 +29,25 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] QB-00. The plan, counts, work order, review process and resume prompt are in the repo.
 - [x] QB-01. [Reproducible inventory](../../docs/boards/bank/reports/QB-01.md) and tests.
 - [ ] QB-02. Tested size solution and growth estimate through 2,500 questions.
-- [ ] QB-03. Dispositions for all original drafts.
-- [ ] QB-04–07. Blueprint and answer-pattern review, source and image inventory, verified pilot.
-- [ ] QB-08–14. Medicine, drugs, complex patients and professional practice.
-- [ ] QB-15–18. Endodontics, prosthodontics, operative and the smaller clinical gaps.
-- [ ] QB-19–22. Radiology, oral pathology, anatomy, physiology and research.
-- [ ] QB-23–24. Linked cases, visual interpretation and license checks.
+- [ ] QB-03. The 39 waiting questions published and the 32 that did not pass resolved.
+- [ ] QB-04–07. Topic map, audit leftovers, image inventory, verified pilot with its cost measured.
+- [ ] QB-19, QB-20, QB-23, QB-24. Images and cases.
+- [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs.
+- [ ] QB-28. The quality checkpoint at 2,000.
+- [ ] QB-10, QB-11, QB-21, QB-22. Foundations and evidence.
+- [ ] QB-15–18. Clinical dentistry.
 - [ ] QB-25–26. Repeated exams, study and game checks, clinical review packet and launch handoff.
 - [ ] QB-27. First aggregate review and dated follow-up.
+- [ ] Sam's calls, in [the plan](../../docs/boards/bank/README.md): when to launch, a dentist or faculty reader, and a
+  bigger download limit if QB-02 needs one.
 
 ## Log
 
 - 2026-12-29. Codex added the plan and measured both builds. Follow BUILD for the next available batch.
 - 2026-12-29. Codex completed QB-01 in [#779](https://github.com/smcmurry6-source/study-hubs/pull/779). The checked inventory agrees with the snapshot.
   QB-02 starts with #776 and the all-drafts size failure.
+- 2026-12-29. Sam asked Claude Code to review and revise the plan: Bootcamp's proportions at about 2,500, nothing good taken out,
+  a topic map from the exam's own documents, a batch audit, images first and a checkpoint at 2,000. No question changed.
 
 ## Outcome
 

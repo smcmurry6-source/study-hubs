@@ -14,7 +14,8 @@ PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on t
 
 **Question bank expansion (QB).** Read [the plan](../../docs/boards/bank/README.md) and take the next available
 [brief](../../docs/boards/bank/BUILD.md) on `claude/boards-hub`. [The task](../tasks/2026-12-29-boards-bank.md)
-tracks the work separately from launch and the original draft review. Run `node tools/boards/bank-report.mjs`
+tracks the work separately from launch and the original draft review. Unit goals follow Bootcamp's proportions at about 2,500
+(floors, never a reason to cut), and the [topic map](../../docs/boards/bank/TOPICS.md) chooses what each question tests. Run `node tools/boards/bank-report.mjs`
 for checked, pending and retired counts and blueprint coverage. See [QB-01](../../docs/boards/bank/reports/QB-01.md)
 for the first run and the size issue for QB-02.
 

@@ -8,7 +8,7 @@ Use the current INBDE-only formats and Crown Harbor rules where old briefs refer
 
 1. Read the last handoff. Search the current branch, open PRs and `tools/question-ids/boards.txt` for collisions.
    Keep retired IDs retired. Never assign a draft's ID to a different question. List the exact batch IDs in the report.
-2. Describe each decision before writing. Record the concept, prior examples, what new finding changes the choice,
+2. Take the decision from the [topic map](TOPICS.md) and describe it before writing. Record its row, the concept, prior examples, what new finding changes the choice,
    primary CC and FK, level, section, sources, case or image, and the tempting error. Use secondary tags only when justified.
    Reject a variant if the student can answer by remembering the previous wording. A later question in a case must
    remain answerable after a miss and must not reveal the earlier key.
@@ -46,6 +46,19 @@ node tools/boards/check-items.mjs --prepare --unit "$unit" --ids "$ids" --passes
   the precise collection step for the next session. A writer never signs off their own draft.
 - For accepted work record `checked` with date, reviewer and round as specified in ANY_AGENT. Check that the
   expected items appear in the built bank, unresolved drafts are absent and case links work both ways.
+
+## The batch audit
+
+The two checks above aren't enough by themselves. On December 29, 2026 a full reread of 1,203 questions that had
+passed them found problems in 199 (17%), 24 of them serious ([audit](../reviews/audit-2026-12-29.md)). So every batch gets
+one more read after it passes and before it is published:
+
+- A fresh reviewer who saw no earlier verdict reads each question the way the audit did: stem, choices, explanation,
+  every why, cue, case and tags, against the cited facts. For an image item, give the reviewer the image.
+- Ask first: **could a student answer this without knowing the material?** That was the most common flaw.
+- Fix every finding or record why not. A changed question gets two fresh passes again.
+- If more than one question in ten has a medium or high finding, or any key is wrong, audit the whole batch again after the fixes.
+- Record findings per ten questions in the batch report. QB-28 reads the trend.
 
 ## Images and cases
 

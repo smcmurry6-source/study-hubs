@@ -1,8 +1,8 @@
 # INBDE question bank expansion
 
-Start on `claude/boards-hub`. The working goal is **about 2,500 checked questions** across the 19 units.
-Give students more ways to practice the same decision, more images to interpret and more practice running a safe dental office.
-Keep one bank for study, exams and Crown Harbor.
+Start on `claude/boards-hub`. The goal is **about 2,500 checked questions** across the 19 units: the best ones we can write, close
+to Bootcamp's proportions by subject, each testing a decision the exam's own documents call for. Keep one bank for study,
+exams and Crown Harbor.
 
 ## Start a session
 
@@ -13,21 +13,33 @@ Keep one bank for study, exams and Crown Harbor.
 
 | Job | Open |
 |---|---|
-| Pick up work, find dependencies, record a handoff | [BUILD.md](BUILD.md) |
-| Recount questions, choose units and check exam coverage | [COVERAGE.md](COVERAGE.md) |
+| Pick up work, see the order, record a handoff | [BUILD.md](BUILD.md) |
+| Choose what a new question tests | [TOPICS.md](TOPICS.md) |
+| See how many each unit needs, and the exam's targets | [COVERAGE.md](COVERAGE.md) |
 | Write or check a batch, handle sources, images and cases | [REVIEW.md](REVIEW.md) |
-| See the original audit and the draft review already underway | [Audit](../reviews/audit-2026-12-29.md) and [PR #776](https://github.com/smcmurry6-source/study-hubs/pull/776) |
+| See what was audited and checked | [Audit](../reviews/audit-2026-12-29.md) and [second questions](../reviews/second-questions-2026-12-29.md) |
 | See how the game consumes new questions | [Crown Harbor learning rules](../game/LEARNING.md) |
 | See the project on the to-do list | [Bank task](../../../vault/tasks/2026-12-29-boards-bank.md) |
 
+## What Sam decided (December 29, 2026)
+
+- Aim for about 2,500, with subject counts close to Bootcamp's. It doesn't have to be exact.
+- Nothing comes out to reach a number. Only a weak, unneeded or out-of-scope question does.
+- Plan for today's exam outline and adjust later if it changes.
+- Use the official documents to choose the content. Don't use past course information.
+
+## Sam's calls
+
+These are recommendations until Sam decides. Work doesn't wait for them.
+
+- **When to launch.** Recommended: launch with the questions that have passed once the game and the rest of the
+  [launch plan](../../../vault/tasks/2026-12-05-boards-audit.md) are ready, and add the rest in waves. Students get it
+  sooner, and their answers show which questions need work. This plan adds no launch condition either way.
+- **A dentist or faculty reader** for the 14 pilot questions (QB-07), then a sample of finished units (QB-26).
+- **A bigger download limit,** if QB-02 finds no other way to fit 2,500.
+
 ## What counts as progress
 
-At the planning snapshot, 1,203 questions were in the build. The 547 drafts already in the sources would bring it to
-1,750 if all pass. Review them once. At that point the suggested expansion is 718 standalones and 32 questions
-across eight cases. Recalculate after review. An item with a wrong key, an ambiguous image or no defensible source
-stays out even when a row would otherwise come up short.
-
-Sam asked for a plan like Crown Harbor's on December 29, 2026. The allocations, image goals and order below are working
-recommendations. The [existing launch plan](../../../vault/tasks/2026-12-05-boards-audit.md) still governs release.
-This plan adds no new launch condition, spending, change to download limits or automatic session scheduling.
-The dated baseline stays here for comparison. Record current progress in BUILD and link the reports there.
+A question counts once it has passed every check in [REVIEW](REVIEW.md), the batch audit included. A draft never counts. An
+item with a wrong key, an ambiguous image or no defensible source stays out, even when a row comes up short. Record
+progress in BUILD and link the reports there.

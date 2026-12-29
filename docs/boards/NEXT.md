@@ -13,7 +13,8 @@ The 19 original units are built. Most second questions are published ([report](r
 39 wait for room (QB-02) and 32 did not pass. The [bank plan](bank/BUILD.md) separates checked questions from
 projections. The original launch checklist still applies.
 
-**Next is QB-02.** Run `node tools/boards/bank-report.mjs` for current counts. Compare with the
+**Next is QB-02.** The plan was revised on 2026-12-29: follow [its order](bank/BUILD.md#the-order), and choose content from the
+[topic map](bank/TOPICS.md). Run `node tools/boards/bank-report.mjs` for current counts. Compare with the
 [QB-01 report](bank/reports/QB-01.md), check #776 for changes to the budget or output, then repeat both
 [size measurements](bank/REVIEW.md#size-check) before modeling 2,500 questions. Keep the size guard.
 
