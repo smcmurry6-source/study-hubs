@@ -1,0 +1,68 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The reason given for not filling is false-positive risk; it omits that a faint enamel-only shadow is managed without restoration even when real.",
+    "suggestion": "Add that enamel-limited lesions are treated nonoperatively."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B and C reach the same conclusion and fall together, and D is extreme, so difficulty 3 is overstated.",
+    "suggestion": "Replace C with a distinct conclusion about tooth 3 (e.g., retake at a different vertical angle)."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The B why says the linear model cannot give the chance an exposure caused a cancer; probability-of-causation estimates do use such models.",
+    "suggestion": "Say the model is not meant for attributing one person's cancer to a dental examination."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "No clinical findings (occlusion, tenderness, mobility) are given, and 'slumped during the scan' is a technique note filed as patient history.",
+    "suggestion": "Add brief exam findings and move the positioning note into Current Findings."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Return to' implies the earlier noisier images were diagnostic, which the box never says.",
+    "suggestion": "'Use the lowest exposure that still gives diagnostic images'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D is muddled and amounts to a second retake option like A.",
+    "suggestion": "Use a clear distinct action, such as taking a periapical of tooth 17."
+   }
+  ]
+ }
+]

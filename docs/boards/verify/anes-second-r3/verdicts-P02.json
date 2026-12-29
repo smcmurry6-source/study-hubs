@@ -1,0 +1,62 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "high",
+    "detail": "Key C (nitrous oxide may be contraindicated just after cocaine) is not supported by any quoted text. All three VC-7 quotes concern epinephrine, waiting 24 h and methamphetamine duration; none mentions nitrous oxide. It is also not a well-established contraindication that a student would meet in current sedation guidance or drug labeling, so the whole item rests on an unquoted claim.",
+    "suggestion": "Add a verbatim primary-source quote that names nitrous oxide with recent cocaine use. If none exists, re-key to a supported point (for example, plain 3% mepivacaine as the acceptable anesthetic today, or elective care waiting 24 hours)."
+   },
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "A (ibuprofen) and B (amoxicillin) are non-sedative, non-pressor oral drugs that almost no student would link to acute cocaine use, leaving a two-way choice between C and D. B is also not indicated at all for a fresh traumatic pulp exposure, and its why line does not say so.",
+    "suggestion": "Replace A and B with options that are plausibly affected, such as 'Topical benzocaine gel', 'Plain 4% prilocaine injection' or a non-epinephrine retraction method."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D says plain mepivacaine is not flagged, but cocaine is itself a local anesthetic and sympathomimetic, so students should not read this as needing no dose care or monitoring.",
+    "suggestion": "Add that the dose should be kept low, with aspiration and vital-sign monitoring."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A, B and D all end in starting the planned sedation; C is the only option that stops to reassess. With a GLP-1 agonist and new nausea in the box, the cautious odd-one-out can be picked without knowing that meeting the 2 h and 6 h minimums is insufficient.",
+    "suggestion": "Make at least one distractor also hold or postpone for a wrong reason, e.g. 'Delay 2 more hours to double the clear-liquid fast, then start' plus 'Postpone until she completes an 8-hour food fast, then start'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Delay the start' reads as a short same-day wait; for an elective case with active GI symptoms during dose escalation the decision is whether to postpone.",
+    "suggestion": "Word C as 'Hold the sedation and reassess her aspiration risk' or 'Postpone and reassess her aspiration risk'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A, B and D are three cautionary restatements of 'the sulfite preservative causes its own reactions' (B and D nearly say the same thing). C is the only option that names a drug and calls something suitable, so it stands out as the exception. The stem also promises statements about her anesthetic options, but only C is about one.",
+    "suggestion": "Replace B or D with a true statement about an option, e.g. 'Plain 3% mepivacaine contains no vasoconstrictor' or 'Plain 4% prilocaine is an option without a sulfite-protected vasoconstrictor', so C is not the only drug-choice claim."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The quotes under LA-10 show only that sodium metabisulfite is an ingredient and that one product is sulfite free; none states that it can trigger asthma attacks (the claim behind B), although this is standard label wording.",
+    "suggestion": "Add the label's sulfite warning quote."
+   }
+  ]
+ }
+]

@@ -1,0 +1,27 @@
+[
+{"id": "R01", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "C (500 mg) is the only round number beside three computed figures, so it stands out as the fixed cap.", "suggestion": "Optionally add another round distractor, such as 300 mg in place of A."}
+]},
+{"id": "R02", "verdict": "pass", "issues": [
+ {"check": "rationale", "severity": "low", "detail": "The explanation and all four why lines lean on 'the review' and its first and second lines, which students never see.", "suggestion": "State the clinical reason directly: the block has taken in soft tissue, so supplement it rather than repeat it or wait."}
+]},
+{"id": "R03", "verdict": "pass", "issues": [
+ {"check": "ambiguity", "severity": "low", "detail": "The stem sends a patient with throbbing irreversible pulpitis home with no emergency pulp treatment and no reason given, which looks like acceptable care.", "suggestion": "Give a reason, such as the patient having to leave, or say that emergency pulp treatment could not be done."}
+]},
+{"id": "R04", "verdict": "pass", "issues": [
+ {"check": "ambiguity", "severity": "low", "detail": "She is awake and talking, so 'support her ventilation' alone reads as premature. Oxygen, monitoring and calling for help are not mentioned in the key or explanation.", "suggestion": "Word C as 'Maintain her airway, give oxygen, and assist breathing as needed' and mention calling EMS in the explanation."}
+]},
+{"id": "R05", "verdict": "pass", "issues": []},
+{"id": "R06", "verdict": "pass", "issues": [
+ {"check": "tags", "severity": "low", "detail": "This is direct recall of the NSAID mechanism; cognitive level 2 is generous.", "suggestion": "Tag cognitive level 1."},
+ {"check": "giveaway", "severity": "low", "detail": "The stem states that ibuprofen is advised before a pulpitis visit, which answers R03 if a student sees this item first.", "suggestion": "Keep the two items out of the same set, or use a different NSAID scenario here."}
+]},
+{"id": "R07", "verdict": "pass", "issues": []},
+{"id": "R08", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "The stem already presupposes an exaggerated response and lists precautions, so 'unchanged, unchanged' is weak and the most cautious option (C) is the natural guess.", "suggestion": "Ask which vasoconstrictor interactions her medication list raises, without listing the precautions in the stem."}
+]},
+{"id": "R09", "verdict": "fix", "issues": [
+ {"check": "giveaway", "severity": "medium", "detail": "The stem asks 'Which root' (singular), but option B names two roots, so it can be discarded on grammar alone.", "suggestion": "Change the stem to 'Which root or roots of tooth 14...' and word A, C and D as 'The ... root only'."}
+]},
+{"id": "R10", "verdict": "pass", "issues": []}
+]

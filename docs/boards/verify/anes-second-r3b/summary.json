@@ -1,0 +1,63 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anes",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anes-0161",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B and C are both 'Required contact with...' and fall together once a student knows the technique has no bony contact.",
+          "suggestion": "Replace one with a different drawback, e.g. 'Higher risk of facial nerve paralysis than the other blocks' only if sourced, or 'Cannot be done with limited opening'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "With 16 mm of opening, treating tooth 19 is hardly feasible even with a successful block.",
+          "suggestion": "Say treatment is planned once anesthesia allows the mouth to open, or raise the opening figure."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0148",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The quoted text supports only that the middle superior alveolar nerve is often absent; the statement that the anterior superior alveolar injection then covers the premolars appears in the record's note but has no verbatim quote.",
+          "suggestion": "Add the source sentence to LA-30's quotes."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (repeat the middle superior alveolar injection) is ruled out by the stem itself, which says that nerve is presumed absent.",
+          "suggestion": "Replace C with a plausible alternative such as a palatal injection."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

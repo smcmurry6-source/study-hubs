@@ -1,0 +1,94 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A (endospores) and C (cells outgrowing the killing) are very weak, and the item reduces biofilm tolerance to limited contact alone.",
+    "suggestion": "Consider a closer choice such as 'A polysaccharide wall around each cell that the agent cannot cross', and note in the explanation that slow-growing cells also add tolerance."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "C and D say nearly the same thing, so both can be discarded together, and 'NOT be expected from either drug' is slightly awkward.",
+    "suggestion": "Write 'Which action belongs to NEITHER drug?' and replace D with a distinct true 50S effect, e.g. interference with peptide bond formation."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation and the B and D why lines say sucrose is first split into two free sugars and the freed glucose is then built into dextran. Glucosyltransferase instead cleaves sucrose and moves the glucose unit straight onto the growing glucan (the sucrose bond supplies the energy); free glucose is not the substrate. This is why sucrose is specifically tied to plaque glucans.",
+    "suggestion": "Reword: 'An extracellular glucosyltransferase breaks the sucrose bond and adds its glucose unit directly to dextran, releasing fructose.' D why: 'The molecule must be split; only its glucose unit enters the polymer.' Cite a source for the enzyme step."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The coating is never named; students need the term.",
+    "suggestion": "Call it the acquired pellicle in the explanation or memory cue."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The key discriminator between C and A (granular versus linear deposits) is not stated.",
+    "suggestion": "Add that antibody to a basement membrane antigen gives a linear pattern, while lodged complexes give a granular one."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Antibiotic-associated thrush is basic; difficulty 3 is overstated.",
+    "suggestion": "Tag difficulty 1 or 2."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

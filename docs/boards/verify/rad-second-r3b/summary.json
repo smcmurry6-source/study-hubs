@@ -1,0 +1,274 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0142",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0122",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Under the 2026 ADA update to the historical 2012 ADA/FDA guide' is convoluted.",
+          "suggestion": "'Under the ADA's 2026 imaging recommendations'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0123",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The AAP staging system' is not dated or fully named.",
+          "suggestion": "'Under the 2017 AAP/EFP classification'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0124",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The opening sentence about the 'historical 2012 ADA/FDA guide' plays no part in the question and cites a superseded document in a set whose R02 uses the 2026 update.",
+          "suggestion": "Delete the first sentence."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B opens by saying the probe could overestimate while the bitewing understates, which reads as support for B.",
+          "suggestion": "Say that probing is the direct measure and nothing suggests it overstates here."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0126",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "C is the only option that uses both images already on file without adding dose, so difficulty 3 is too high.",
+          "suggestion": "Tag difficulty 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "R08 mentions one recent periapical on file and R09 has two at different angles, with no word of a new exposure.",
+          "suggestion": "Say in R09 that a second, earlier periapical at a different angle was also found."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The quoted text does not show the '2024' recommendations that the stem names.",
+          "suggestion": "Add the 2024 source line or drop the year."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0167",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The reason given for not filling is false-positive risk; it omits that a faint enamel-only shadow is managed without restoration even when real.",
+          "suggestion": "Add that enamel-limited lesions are treated nonoperatively."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and C reach the same conclusion and fall together, and D is extreme, so difficulty 3 is overstated.",
+          "suggestion": "Replace C with a distinct conclusion about tooth 3 (e.g., retake at a different vertical angle)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0179",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The B why says the linear model cannot give the chance an exposure caused a cancer; probability-of-causation estimates do use such models.",
+          "suggestion": "Say the model is not meant for attributing one person's cancer to a dental examination."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0185",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "No clinical findings (occlusion, tenderness, mobility) are given, and 'slumped during the scan' is a technique note filed as patient history.",
+          "suggestion": "Add brief exam findings and move the positioning note into Current Findings."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0181",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Return to' implies the earlier noisier images were diagnostic, which the box never says.",
+          "suggestion": "'Use the lowest exposure that still gives diagnostic images'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0172",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D is muddled and amounts to a second retake option like A.",
+          "suggestion": "Use a clear distinct action, such as taking a periapical of tooth 17."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The two-by-two pairing lets a student settle it by knowing only that the bite is not blamed and that a painless click is left alone, both familiar slogans; this is acceptable for difficulty 2.",
+    "suggestion": "No change required."
+   }
+  ]
+ }
+]

@@ -1,0 +1,14 @@
+[
+{"id": "R01", "verdict": "pass", "issues": [
+ {"check": "ambiguity", "severity": "low", "detail": "The box says 'generalized' redness with bleeding at 28% of sites, but in the 2017 classification 10-30% bleeding sites is localized gingivitis.", "suggestion": "Raise the figure to 35% or drop 'Generalized'."}
+]},
+{"id": "R02", "verdict": "pass", "issues": [
+ {"check": "rationale", "severity": "low", "detail": "The explanation calls 6 mm at tooth 14 his worst interdental CAL, but the box never says no other tooth is worse.", "suggestion": "Add 'greatest interdental CAL 6 mm' to the box, or say 'CAL of 6 mm at tooth 14'."}
+]},
+{"id": "R03", "verdict": "pass", "issues": []},
+{"id": "R04", "verdict": "pass", "issues": []},
+{"id": "R05", "verdict": "pass", "issues": [
+ {"check": "tags", "severity": "low", "detail": "This is recall of a system's factor list, so cognitive level 3 overstates it.", "suggestion": "Tag cognitive level 1 or 2."}
+]},
+{"id": "R06", "verdict": "pass", "issues": []}
+]

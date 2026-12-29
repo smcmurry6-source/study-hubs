@@ -1,0 +1,235 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oms",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oms-0162",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem asks students to answer 'based on a Cochrane review and Ghosh 2022', and students cannot be expected to know an author by name.",
+          "suggestion": "Drop the source names from the stem and keep them in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The item asks about chlorhexidine gel, but the two fatal reactions in Ghosh were with direct socket irrigation, and the Cochrane review cited in the same stem found no adverse effects from the gel. The explanation and why D do not say this, so students learn that the gel itself caused deaths.",
+          "suggestion": "Say 'chlorhexidine in the socket (the reported deaths followed irrigation) carries a rare anaphylaxis risk; trials of the gel recorded no adverse events', and word D as 'a rare severe allergy risk applies to in-socket chlorhexidine'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Based on a Cochrane review and Ghosh 2022' asks students to know a scoping review by author and year.",
+          "suggestion": "'According to current systematic review evidence...'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0173",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Further imaging confirms' shows that more imaging was right in R04, for a student who looks ahead in the case set.",
+          "suggestion": "Open with 'His roots are found to lie in direct contact with the canal.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Based on the reviews by Sarikov 2014 and Tank 2025' is not something a candidate can use. The explanation's 'For numbness first reported after surgery, as his was' is also awkward.",
+          "suggestion": "Ask only 'What is the best next step?' and simplify that sentence."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Based on the reviews by Sarikov 2014 and Tank 2025' cites authors a student cannot be expected to know.",
+          "suggestion": "Drop the attribution from the stem."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'For numbness first reported after surgery, as his was' is unclear, and why D speaks of 'extraction' although the case just chose coronectomy.",
+          "suggestion": "Delete the clause and write 'after third molar surgery'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0163",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "D, 'Watching breathing rate and full sentences', is ungrammatical and unclear.",
+          "suggestion": "Write 'Monitoring breathing rate and ability to speak in sentences.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "B, 'Watching breathing rate and full sentences', is not grammatical.",
+          "suggestion": "'Watching respiratory rate and ability to speak in full sentences'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0166",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The exception (a large amalgam restoration) is the only finding with no pathology, so it can be picked on common sense without testing the rule that a healthy tooth in the line is kept.",
+          "suggestion": "Use a tempting non-indication, such as 'An erupted, firm, healthy third molar in an angle fracture line.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0160",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem says 'Under SDCEP guidance' (a UK document that gives 999), but the option says 911, and the 39.5 C threshold and eye-closure criteria in the explanation come from the FGDP/FDS RCS list.",
+          "suggestion": "Drop 'Under SDCEP guidance' from the stem."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem frames a US item 'Under SDCEP guidance' (Scotland), while the 39.5 C threshold in the explanation is from the FGDP/RCS list; the answer needs neither.",
+          "suggestion": "Delete 'Under SDCEP guidance'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "With lethargy, 39.7 C and an eye closing, the other three options are easy to reject; difficulty 2 is generous.",
+          "suggestion": "Retag as difficulty 1."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0174",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The two operative-note distances (release 3 mm, bone removal 5 mm mesial) let the key be read off by comparing numbers, and 'bone' in D echoes the second note.",
+          "suggestion": "Show the finding less directly, for example a note that the release margin lies unsupported over the buccal bone window."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

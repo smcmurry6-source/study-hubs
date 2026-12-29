@@ -1,0 +1,113 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is the only balanced reply; B, C and D each make a confident claim.",
+    "suggestion": "Add a hedged but wrong reply, e.g. 'Small doses may add risk, so a share of this cancer is likely from your films'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Under the 2026 ADA update to the historical 2012 ADA/FDA guide' is convoluted and the answer does not turn on either document.",
+    "suggestion": "Write 'Under current ADA imaging recommendations, what should the dentist do first...'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box finding 'Interdental attachment measurements are available' is planted and points to A.",
+    "suggestion": "Replace it with actual values, e.g. 'Greatest interdental attachment loss 6 mm; greatest bone loss 30%', and ask which finding sets initial stage."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The opening sentence about the 2012 guide is filler that plays no part in the question.",
+    "suggestion": "Delete it and start at 'At tooth 19...'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A is the only cautious statement and carries the safety qualifier 'alone'; B is its blunt opposite, and C and D call an overlapped contact caries-free, which no student would accept. It can be answered without knowing anything about bitewings or caries prevalence.",
+    "suggestion": "Make distractors equally measured, e.g. B 'Tooth 3 can be restored, since a bitewing shadow is reliable at proximal sites'; C 'Teeth 13 and 14 can be recalled routinely, since their visible surfaces are sound'; D 'Tooth 3 can be dismissed, since faint shadows are artifacts where caries is rare'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation gives false positives as the only reason not to restore; a true faint enamel lesion would also be managed without a filling.",
+    "suggestion": "Add: 'Even if real, a noncavitated enamel lesion is managed nonrestoratively.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "C ('judge the canal only on an artifact-free one') requires another exposure just as A does, so the two options mean nearly the same thing and fall together; its wording is also unclear.",
+    "suggestion": "Replace C with a distinct plan, e.g. 'Keep this image and add a periapical view of tooth 17 to confirm the canal relation'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The box states that everything needed is traceable and both artifacts are distant; difficulty 3 is overstated.",
+    "suggestion": "Tag difficulty 2."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Every child' marks A as the outlier and the other three are plainly good practice.",
+    "suggestion": "Write 'Use one preset view series based on the child's age'."
+   }
+  ]
+ }
+]

@@ -1,0 +1,25 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "Key A is the only hedged option ('It can lie'), while B, C and D all assert a routine course ('usually', 'usually', 'typically'). A test-wise student can pick A without knowing the anatomy.", "suggestion": "Use the same qualifier in all four options, e.g. 'It often lies against the lingual plate near the alveolar crest' beside the 'usually/typically' options, or start all four with 'It may'."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The stem ties the question to retrieving a nodule palpated anteriorly, but the nerve crosses the duct in the posterior floor of the mouth, so anterior dissection would not usually meet the loop.", "suggestion": "Say 'if the dissection has to be carried posteriorly along the duct' or drop the retrieval framing."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "This is single-step recall of the chorda tympani route and does not need the case; cognitive level 3 and difficulty 3 overstate it.", "suggestion": "Retag as cognitive level 2, difficulty 1 or 2."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Why B (and CNX-10) credits CN IX with all of the lateral foliate papillae; the anterior foliate papillae also receive chorda tympani taste fibers.", "suggestion": "Say 'the posterior foliate papillae' or drop the foliate mention from the why line."},
+    {"check": "style", "severity": "low", "detail": "'Which cranial nerve pattern supplies' is awkward wording.", "suggestion": "'Which innervation pattern applies to the V-shaped row...?'"}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'To prevent persistent canal infection during access preparation and instrumentation' reads as if the infection occurs during access.", "suggestion": "'During access preparation of tooth 30, where should the clinician look for the additional canal orifice?'"}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Why B says the greater palatine comes from the third part 'by way of its palatine branches', which is circular.", "suggestion": "'...by way of the descending palatine artery.'"}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": []},
+  {"id": "R09", "verdict": "pass", "issues": []},
+  {"id": "R10", "verdict": "pass", "issues": []}
+]

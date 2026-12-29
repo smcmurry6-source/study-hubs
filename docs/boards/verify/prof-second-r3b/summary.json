@@ -1,0 +1,143 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0217",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and C are a matched HIV pair, so the answer is visibly one of those two.",
+          "suggestion": "Replace C with a different qualified claim (e.g., a fee with its conditions)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0184",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0216",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only hedged option ('may be'); B, C and D are flat rules.",
+          "suggestion": "Hedge one distractor too, or state the flat rule in A's place with its condition."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box never says the hygienist is the owner's employee, which respondeat superior requires; the FDI terms add nothing to a liability question.",
+          "suggestion": "Say 'his employed hygienist' and drop 'Using FDI supervision terms'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is high for choosing the free qualified interpreter.",
+          "suggestion": "Retag as level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0174",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Whether she can make this decision herself' follows a sentence whose subject is the daughter.",
+          "suggestion": "'What determines whether the patient can make this decision herself?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The R05 stem already says the dentist explained what to expect if she leaves the tooth, which makes B look more defensible.",
+          "suggestion": "Word A as 'Confirm she understands what declining may lead to, then document her refusal'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

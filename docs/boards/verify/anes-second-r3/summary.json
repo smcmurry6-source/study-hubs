@@ -1,0 +1,457 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anes",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anes-0102",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C (500 mg) is the only round number beside three computed figures, so it stands out as the fixed cap.",
+          "suggestion": "Optionally add another round distractor, such as 300 mg in place of A."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and all four why lines lean on 'the review' and its first and second lines, which students never see.",
+          "suggestion": "State the clinical reason directly: the block has taken in soft tissue, so supplement it rather than repeat it or wait."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem sends a patient with throbbing irreversible pulpitis home with no emergency pulp treatment and no reason given, which looks like acceptable care.",
+          "suggestion": "Give a reason, such as the patient having to leave, or say that emergency pulp treatment could not be done."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R02's explanation states that a preoperative NSAID improves anesthetic success, which answers this item if seen first.",
+          "suggestion": "Keep only one of the two items on this fact in the same set of questions."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0128",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "She is awake and talking, so 'support her ventilation' alone reads as premature. Oxygen, monitoring and calling for help are not mentioned in the key or explanation.",
+          "suggestion": "Word C as 'Maintain her airway, give oxygen, and assist breathing as needed' and mention calling EMS in the explanation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "She is awake and talkative, so 'support her ventilation' is odd wording, and neither option B nor the explanation mentions oxygen or calling emergency services for an articaine overdose.",
+          "suggestion": "B: 'Give oxygen and protect her airway and breathing'; add 'call EMS early' to the explanation."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D are weak, and an airway-first habit reaches B without recognizing anesthetic toxicity.",
+          "suggestion": "Make D a more plausible step, e.g. treating it as hyperventilation or anxiety."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0143",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Start at 110 mg' can be read as the first dose to inject rather than the starting figure for the ceiling.",
+          "suggestion": "'Calculate 110 mg as the ceiling, then lower it' and parallel wording in D."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The quotes under LA-5 show the mepivacaine and bupivacaine rows but not the lidocaine 4.4 mg/kg row that the key rests on.",
+          "suggestion": "Add the lidocaine table row quote to LA-5."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0140",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is direct recall of the NSAID mechanism; cognitive level 2 is generous.",
+          "suggestion": "Tag cognitive level 1."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem states that ibuprofen is advised before a pulpitis visit, which answers R03 if a student sees this item first.",
+          "suggestion": "Keep the two items out of the same set, or use a different NSAID scenario here."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is basic NSAID mechanism recall; cognitive level 2 and difficulty 2 overstate it, and R05 tests the same preoperative ibuprofen fact.",
+          "suggestion": "Retag as level 1, difficulty 1, or replace one of the two items."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which action of the drug can help after treatment?' is vague.",
+          "suggestion": "'Which action of this preoperative dose may also reduce pain after treatment?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0137",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Before any solution was injected' removes C and D together, leaving a weak hyperventilation distractor; difficulty 2 is generous.",
+          "suggestion": "Retag as difficulty 1 or add a distractor that the timing does not exclude, such as hypoglycemia or latex reaction."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem already presupposes an exaggerated response and lists precautions, so 'unchanged, unchanged' is weak and the most cautious option (C) is the natural guess.",
+          "suggestion": "Ask which vasoconstrictor interactions her medication list raises, without listing the precautions in the stem."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem already says the dentist will use the lowest dose slowly and watch blood pressure, which argues against 'unchanged for both'.",
+          "suggestion": "Cut the sentence about slow injection and monitoring from the stem."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which pattern of risk for an exaggerated blood pressure response should the dentist consider' is convoluted.",
+          "suggestion": "'With her medications, how is the blood pressure response to each vasoconstrictor expected to change?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0112",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks 'Which root' (singular), but option B names two roots, so it can be discarded on grammar alone.",
+          "suggestion": "Change the stem to 'Which root or roots of tooth 14...' and word A, C and D as 'The ... root only'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0138",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Overlaps R07 (false-negative aspiration); this stem states outright that the tip can be in a vessel despite a clear cartridge.",
+          "suggestion": "Keep this item and drop or repurpose R07."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0168",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only option that does not go on to start sedation today; A, C and D all end with starting it. A student can pick the lone cautious option without knowing that GLP-1 agonists change fasting advice.",
+          "suggestion": "Make a second option a plausible delay, e.g. D 'Delay 2 hours, give an antiemetic, then start the planned sedation', or A 'Delay until 8 hours after the toast, then sedate as planned'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'No other conditions' does not say what the GLP-1 agonist is for.",
+          "suggestion": "Write 'Obesity; weekly semaglutide' (or the intended indication)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, B and D all end in starting the planned sedation; C is the only option that stops to reassess. With a GLP-1 agonist and new nausea in the box, the cautious odd-one-out can be picked without knowing that meeting the 2 h and 6 h minimums is insufficient.",
+          "suggestion": "Make at least one distractor also hold or postpone for a wrong reason, e.g. 'Delay 2 more hours to double the clear-liquid fast, then start' plus 'Postpone until she completes an 8-hour food fast, then start'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Delay the start' reads as a short same-day wait; for an elective case with active GI symptoms during dose escalation the decision is whether to postpone.",
+          "suggestion": "Word C as 'Hold the sedation and reassess her aspiration risk' or 'Postpone and reassess her aspiration risk'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0148",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (infiltration over tooth 3) aims at the wrong tooth and is eliminated at once; the stem's 'nerve it targets is presumed absent' also disposes of C.",
+          "suggestion": "Replace A with a more tempting choice, e.g. 'Greater palatine injection'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "An injection placed over the second premolar would normally still wet the dental plexus, so the premise of a clean failure from an absent nerve reads as artificial.",
+          "suggestion": "Say 'tooth 4 remains sensitive despite a well-placed injection; absence of the middle superior alveolar nerve is suspected'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0159",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The key (nitrous oxide may be contraindicated after cocaine) has no supporting quote: the two quotes cover only avoiding epinephrine local anesthetic and waiting 24 hours. It is also not a widely taught contraindication, unlike epinephrine anesthetic and cord.",
+          "suggestion": "Add a verbatim quote from a source that names nitrous oxide; if none can be found, re-key the item (e.g. to defer elective care 24 hours, or to choosing the plain anesthetic)."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Amoxicillin and ibuprofen are unrelated to the sympathomimetic problem and are easy to discard.",
+          "suggestion": "Use options tied to the interaction, e.g. 'Topical benzocaine' or 'Rubber dam isolation'."
+        },
+        {
+          "check": "citation",
+          "severity": "high",
+          "detail": "Key C (nitrous oxide may be contraindicated just after cocaine) is not supported by any quoted text. All three VC-7 quotes concern epinephrine, waiting 24 h and methamphetamine duration; none mentions nitrous oxide. It is also not a well-established contraindication that a student would meet in current sedation guidance or drug labeling, so the whole item rests on an unquoted claim.",
+          "suggestion": "Add a verbatim primary-source quote that names nitrous oxide with recent cocaine use. If none exists, re-key to a supported point (for example, plain 3% mepivacaine as the acceptable anesthetic today, or elective care waiting 24 hours)."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A (ibuprofen) and B (amoxicillin) are non-sedative, non-pressor oral drugs that almost no student would link to acute cocaine use, leaving a two-way choice between C and D. B is also not indicated at all for a fresh traumatic pulp exposure, and its why line does not say so.",
+          "suggestion": "Replace A and B with options that are plausibly affected, such as 'Topical benzocaine gel', 'Plain 4% prilocaine injection' or a non-epinephrine retraction method."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D says plain mepivacaine is not flagged, but cocaine is itself a local anesthetic and sympathomimetic, so students should not read this as needing no dose care or monitoring.",
+          "suggestion": "Add that the dose should be kept low, with aspiration and vital-sign monitoring."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0158",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and D are all cautionary statements that support one another; C is the only one that reassures, so it stands out.",
+          "suggestion": "Add a true reassuring statement, e.g. 'A plain mepivacaine solution avoids the sulfite preservative', in place of B."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, B and D are three cautionary restatements of 'the sulfite preservative causes its own reactions' (B and D nearly say the same thing). C is the only option that names a drug and calls something suitable, so it stands out as the exception. The stem also promises statements about her anesthetic options, but only C is about one.",
+          "suggestion": "Replace B or D with a true statement about an option, e.g. 'Plain 3% mepivacaine contains no vasoconstrictor' or 'Plain 4% prilocaine is an option without a sulfite-protected vasoconstrictor', so C is not the only drug-choice claim."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The quotes under LA-10 show only that sodium metabisulfite is an ingredient and that one product is sulfite free; none states that it can trigger asthma attacks (the claim behind B), although this is standard label wording.",
+          "suggestion": "Add the label's sulfite warning quote."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0161",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0149",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Before the inferior alveolar block, the dentist aspirates' is muddled: aspiration happens with the needle in place, before the solution is deposited.",
+          "suggestion": "Write 'Before depositing solution for an inferior alveolar block, the dentist aspirates...'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The two wrong 'ruled out' options are absolute statements.",
+          "suggestion": "Soften A to 'A vessel is unlikely enough to inject quickly; a long needle aspirates reliably'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B and C assert 'A vessel is ruled out' (absolute claims), and D is close to a tautology ('still possible; blood can fail to be drawn back'). A test-wise student can answer without knowing why aspirations are falsely negative. R11 tests the same fact and its stem states the answer to this item outright.",
+          "suggestion": "Drop this item in favor of R11, or rewrite it around a different point with options that are parallel and non-absolute."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

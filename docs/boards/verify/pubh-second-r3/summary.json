@@ -1,0 +1,305 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pubh",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pubh-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation gives a number needed to treat of 20 without saying that the result is not statistically significant, so the figure can read as an established benefit.",
+          "suggestion": "Add one sentence: 'Because the confidence interval includes no effect, this estimate is very uncertain.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The restated question ends 'than the toothpaste by itself', and D repeats those words.",
+          "suggestion": "Accept it at difficulty 1, or ask which element of the restated question is the P."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0114",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option that plainly holds all three parts of the definition with no restriction.",
+          "suggestion": "Accept it, or word C closer, such as 'combine it with expertise and her stated wishes, leaving her treatment needs aside'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is recall of a definition, so cognitive level 3 overstates it.",
+          "suggestion": "Tag cognitive level 1 or 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R03's option D names 'the statutory exclusion', which hands this item's key to a student who looks ahead.",
+          "suggestion": "Word R03 D as 'Nothing, because Medicare never pays for treatment of teeth'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option that repeats the stem's 'infection' and 'before'.",
+          "suggestion": "Word C as 'Her full treatment plan, so that all oral infection risk is removed before surgery'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation and memory cue say she carries Part B's 20% coinsurance, but the box says she also has Medicaid, which often pays Medicare cost sharing for people in both programs.",
+          "suggestion": "Add that Medicaid may pick up the coinsurance for a dual enrollee."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B repeats the stem's 'tooth 30', 'infection' and 'first/before surgery'.",
+          "suggestion": "Word B generically: 'Dental exam and treatment to clear oral infection before the procedure'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0107",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "C ('an added benefit whose dental coverage each plan chooses to set') is awkward.",
+          "suggestion": "Write 'Through an added dental benefit that some plans choose to offer'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'An added benefit whose dental coverage each plan chooses to set' is awkward.",
+          "suggestion": "'An extra benefit that individual plans may choose to offer'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A ('reserved for children') and D ('enough on its own') are easy to discard as absolute statements.",
+          "suggestion": "Replace one with a closer error, such as 'A single varnish application each year is enough for sustained benefit'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B, C and D are each plainly wrong ('reserved for children', tablets at 66, paste 'enough on its own'), so A is easy.",
+          "suggestion": "Use an interval rival such as 'Varnish applied once a year is enough at elevated risk'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0127",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option built as 'X, but Y'; B, C and D each give a 'because' that sounds like a known error.",
+          "suggestion": "Make the options parallel, e.g. 'Not worth it, because the benefit is too small despite significance'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0188",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0203",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Both age bands are spelled out in the stem, so the mismatch can be spotted with no knowledge of the objective.",
+          "suggestion": "Refer to 'the Healthy People 2030 tooth-loss baseline' and give the age band only in the answer and explanation, if knowing it is the point."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Both age ranges are spelled out in the stem, so B can be seen by reading alone; D is the only real rival.",
+          "suggestion": "Acceptable as a critical-appraisal item; name each group less side by side if it should be harder."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0198",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'In Nahm's account of ROC curves' names an author students will not know and suggests something author-specific is being tested; the answer does not depend on it, and the item keys none of the author's grade labels.",
+          "suggestion": "Delete the phrase: 'Which statement is NOT supported by that finding?'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0178",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, C and D all speak of the trials or pooled estimate; only B speaks of the dentist's own patients, so it stands out.",
+          "suggestion": "Make one true appraisal option mention applicability-neutral wording about patients, e.g. 'Judging whether trial patients were analyzed in their assigned groups'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

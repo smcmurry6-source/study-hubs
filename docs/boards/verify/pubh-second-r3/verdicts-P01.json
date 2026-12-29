@@ -1,0 +1,73 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Both age ranges are spelled out in the stem, so B can be seen by reading alone; D is the only real rival.",
+    "suggestion": "Acceptable as a critical-appraisal item; name each group less side by side if it should be harder."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "R03's option D names 'the statutory exclusion', which hands this item's key to a student who looks ahead.",
+    "suggestion": "Word R03 D as 'Nothing, because Medicare never pays for treatment of teeth'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation and memory cue say she carries Part B's 20% coinsurance, but the box says she also has Medicaid, which often pays Medicare cost sharing for people in both programs.",
+    "suggestion": "Add that Medicaid may pick up the coinsurance for a dual enrollee."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B repeats the stem's 'tooth 30', 'infection' and 'first/before surgery'.",
+    "suggestion": "Word B generically: 'Dental exam and treatment to clear oral infection before the procedure'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'An added benefit whose dental coverage each plan chooses to set' is awkward.",
+    "suggestion": "'An extra benefit that individual plans may choose to offer'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B, C and D are each plainly wrong ('reserved for children', tablets at 66, paste 'enough on its own'), so A is easy.",
+    "suggestion": "Use an interval rival such as 'Varnish applied once a year is enough at elevated risk'."
+   }
+  ]
+ }
+]

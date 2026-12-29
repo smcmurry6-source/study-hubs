@@ -1,0 +1,357 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "ortho",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-ortho-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (regain, then remove the appliance without retention) is a throwaway, and with 6 mm against 8 mm the keyed plan is obvious; difficulty 2 is generous.",
+          "suggestion": "Replace C with a plausible alternative such as disking the adjacent primary tooth, or retag as difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A Nance is a maxillary appliance, but the case concerns a lower left space, so the item sits oddly in this set.",
+          "suggestion": "Ask about the lower lingual holding arch or band and loop, or move the item out of the case."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0111",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "No maintainer has been placed or described in the case or stem, yet the key depends on it being a cemented banded appliance ('band seal'); for a removable appliance C does not apply.",
+          "suggestion": "Open the stem with 'A cemented band-and-loop (or banded lingual arch) has been placed' and name its type."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls cement failure and an obstructed path 'the main risks', but the cited text lists complications without ranking them.",
+          "suggestion": "Say these are the two checks the AAPD singles out for periodic review."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0149",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "First molars have long since erupted by late mixed dentition, so C and D can be discarded without knowing the AAPD list.",
+          "suggestion": "Use another late-erupting tooth, such as third molars, in place of first molars."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The item jumps back to the initial visit after R06 moved years ahead, and R08 (palatal expansion) signals that a referral was made.",
+          "suggestion": "Place R07 before R05 or R06."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The expansion claim rests on a patient-education web article.",
+          "suggestion": "Cite a textbook or peer-reviewed source on rapid maxillary expansion."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0160",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation and memory cue ('Check all five pain-history items') present a patient-web-page list as a complete pain history. Onset, quality and intensity are also standard items, and none is in the record.",
+          "suggestion": "Say other pain conditions are the best remaining question among these four, and drop the claim that there are only five items."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0172",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "C, 'can usually stop after a few months of alignment', is muddled.",
+          "suggestion": "'Retainer wear can usually stop a few months after the braces come off.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0116",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "C (does the ache get in the way of your day) is defensible as core: pain-related interference is part of standard pain assessment and of DC/TMD Axis II. Why C teaches that it is not core.",
+          "suggestion": "Replace C with a clearly non-core question (e.g., family history of jaw surgery or favorite sleep position), and remove the claim that daily impact is not core."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R01's explanation lists the same five history items, including spread, so seeing R01 first answers this.",
+          "suggestion": "Keep only one of the two pain-history items."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C says strengthening is not a listed initial measure, but the cited source lists 'exercises to gently stretch and strengthen the jaw muscles'.",
+          "suggestion": "Say that gentle exercises are listed, but loading against resistance would add to an overuse pattern."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0167",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The AAO age-seven advice is cited to a patient-education web article rather than to the AAO itself.",
+          "suggestion": "Cite the AAO's own page."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0164",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "No time frame is given. Long-term studies of untreated patients show lower incisor crowding tending to increase through adolescence and adulthood, so B is defensible as written, and counseling a mother that it often lessens 'with time' can mislead.",
+          "suggestion": "Ask what often happens 'over the next few years of the mixed dentition', and note in the explanation that late lower incisor crowding commonly increases."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0169",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A concerns tooth 10 although the stem asks about tooth 11, so it is easy to discard.",
+          "suggestion": "Replace A with a step aimed at tooth 11, such as observing until tooth H exfoliates."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0159",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Key B is the only cautiously hedged statement ('may still be needed'); A, C and D assert 'likely', 'usually' and 'usually', so B can be picked by test-taking habit.",
+          "suggestion": "Give all four the same strength of wording, e.g. each beginning 'Surgery may...'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 3 overstates the item.",
+          "suggestion": "Retag as difficulty 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0176",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The two-by-two pairing lets a student settle it by knowing only that the bite is not blamed and that a painless click is left alone, both familiar slogans; this is acceptable for difficulty 2.",
+          "suggestion": "No change required."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

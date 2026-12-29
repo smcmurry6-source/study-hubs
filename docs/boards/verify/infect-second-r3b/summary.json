@@ -1,0 +1,37 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "infect",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-infect-0114",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option that is both free and on hand, so common sense gets close to the key; C and D break accessibility very obviously.",
+          "suggestion": "Make D or C subtler (e.g., gloves kept free in a locked supply room opened by the manager on request)."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 2 is slightly high for this item.",
+          "suggestion": "Consider difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

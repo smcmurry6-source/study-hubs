@@ -1,0 +1,30 @@
+[
+{"id": "R01", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "C is the only plainly proper arrangement, and the later stems ('Through the interpreter') confirm that an interpreter was used.", "suggestion": "Accept it, or make one distractor closer, such as 'A qualified interpreter the practice provides, billed to her at cost'."},
+ {"check": "style", "severity": "low", "detail": "The box records the chief complaint as translated by her 12-year-old grandson, which models the practice this item teaches against.", "suggestion": "Write '(in Spanish, through a qualified interpreter)' or just '(in Spanish)'."}
+]},
+{"id": "R02", "verdict": "pass", "issues": []},
+{"id": "R03", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "C is evident from common sense once A ('word for word') and B (a yes/no question) are read.", "suggestion": "Replace D with a closer option, such as asking her to say which points she would like repeated."}
+]},
+{"id": "R04", "verdict": "pass", "issues": [
+ {"check": "ambiguity", "severity": "low", "detail": "The sentence before the question has the daughter as its subject, so 'whether she can make this decision herself' can briefly read as the daughter.", "suggestion": "Write 'whether the patient can make this decision herself'."},
+ {"check": "rationale", "severity": "low", "detail": "The explanation argues that needing an interpreter is not incapacity, but no option raises that.", "suggestion": "Cut that sentence or move it to a memory note."}
+]},
+{"id": "R05", "verdict": "pass", "issues": [
+ {"check": "distractor", "severity": "low", "detail": "R02's stem already says the dentist explained what to expect if she leaves the tooth, so a student could argue that B (sign the form and end the visit) is now enough.", "suggestion": "Strengthen A to 'Make sure she understands what declining may lead to and which warning signs need urgent care, then document her refusal'."}
+]},
+{"id": "R06", "verdict": "pass", "issues": []},
+{"id": "R07", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "B and D are the only HIV lines, and D carries a caveat, so B can be picked without knowing the advisory opinion.", "suggestion": "Make A or C a second line that could look misleading, such as an accurate statement about a specific service or credential."}
+]},
+{"id": "R08", "verdict": "fix", "issues": [
+ {"check": "giveaway", "severity": "medium", "detail": "C is the only hedged option ('may be liable'). A ('not liable unless'), B ('requires proof') and D ('shifts responsibility') are categorical, so test-wise students can pick C without knowing the doctrine.", "suggestion": "Make all four parallel, for example 'The owner may be liable only if personally involved in the act', 'The owner may be liable only if staff were trained carelessly', 'The owner may be liable as employer for negligence in assigned work', 'The owner cannot be liable for a visit under general supervision'."},
+ {"check": "ambiguity", "severity": "low", "detail": "Employer liability depends on the hygienist being the owner's employee, which the box and stem never state.", "suggestion": "Write 'Visit by the practice's employed hygienist, authorized while the dentist-owner was off site'."},
+ {"check": "style", "severity": "low", "detail": "'Using FDI supervision terms' attaches an international policy's wording to a question that turns on tort law.", "suggestion": "Drop the phrase and define the setting as general supervision."}
+]},
+{"id": "R09", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "That elective surgery needs more understanding than varnish is answerable by common sense.", "suggestion": "Accept it at difficulty 1, or make B and C closer to the key."},
+ {"check": "ambiguity", "severity": "low", "detail": "Ridge augmentation is discussed, but the findings describe no edentulous site or ridge defect.", "suggestion": "Add the site, such as 'resorbed edentulous ridge at tooth 30'."}
+]}
+]

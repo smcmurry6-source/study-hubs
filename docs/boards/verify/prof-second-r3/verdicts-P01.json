@@ -1,0 +1,15 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "D is the only option that is both qualified and free, and C ('she must arrange and pay') is implausible; cognitive level 3 and difficulty 2 overstate the item. R03 and R04 ('Through the interpreter') also signal the answer.", "suggestion": "Make C a near miss, such as a qualified interpreter billed to the patient's plan, and retag as difficulty 1."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": []},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The options mix viewpoints ('your explanation', 'I have just explained') with a stem written about 'the dentist'.", "suggestion": "Phrase all four options in the third person or all as the dentist's own words."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "R03 already says the dentist explained what to expect if she leaves the tooth, so why A ('a signature alone does not show she was told') sits oddly with the case.", "suggestion": "Word B as 'Make sure she understands what declining may lead to, then document her refusal' and adjust why A."},
+    {"check": "rationale", "severity": "low", "detail": "A diabetic patient with a swollen, infected tooth is declining care, but the explanation gives no warning signs or follow-up.", "suggestion": "Add one sentence: tell her which signs need emergency care and arrange follow-up."}
+  ]}
+]

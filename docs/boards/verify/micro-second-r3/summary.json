@@ -1,0 +1,277 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "micro",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-micro-0166",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (endospores) and C (cells outgrowing the killing) are very weak, and the item reduces biofilm tolerance to limited contact alone.",
+          "suggestion": "Consider a closer choice such as 'A polysaccharide wall around each cell that the agent cannot cross', and note in the explanation that slow-growing cells also add tolerance."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0160",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "C and D say nearly the same thing, so both can be discarded together, and 'NOT be expected from either drug' is slightly awkward.",
+          "suggestion": "Write 'Which action belongs to NEITHER drug?' and replace D with a distinct true 50S effect, e.g. interference with peptide bond formation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0161",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation and the B and D why lines say sucrose is first split into two free sugars and the freed glucose is then built into dextran. Glucosyltransferase instead cleaves sucrose and moves the glucose unit straight onto the growing glucan (the sucrose bond supplies the energy); free glucose is not the substrate. This is why sucrose is specifically tied to plaque glucans.",
+          "suggestion": "Reword: 'An extracellular glucosyltransferase breaks the sucrose bond and adds its glucose unit directly to dextran, releasing fructose.' D why: 'The molecule must be split; only its glucose unit enters the polymer.' Cite a source for the enzyme step."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0164",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The coating is never named; students need the term.",
+          "suggestion": "Call it the acquired pellicle in the explanation or memory cue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0154",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The key discriminator between C and A (granular versus linear deposits) is not stated.",
+          "suggestion": "Add that antibody to a basement membrane antigen gives a linear pattern, while lodged complexes give a granular one."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0140",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Antibiotic-associated thrush is basic; difficulty 3 is overstated.",
+          "suggestion": "Tag difficulty 1 or 2."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The history names the antibacterial course, so this is a straightforward item; difficulty 3 is too high.",
+          "suggestion": "Tag difficulty 1 or 2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0187",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "high",
+          "detail": "The stem asks about 'these structures' but nothing before it says what they are (no box, no lead sentence), so the question as written is incomplete; a student can only guess from the options that endospores are meant.",
+          "suggestion": "Name them: 'Sterilizer biological indicators use Geobacillus or Bacillus endospores. Which structural feature best explains their high resistance?'"
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "'According to CDC, which feature makes these structures preferred over vegetative cells or fungal spores' is not supported: the CDC records give monitoring frequency and resistant species, not a structural comparison with fungal spores.",
+          "suggestion": "Drop 'According to CDC' and the comparison with fungal spores, or add a quote that states it."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "'According to CDC' is a misattribution: the CDC text cited says only that spore tests use known highly resistant Geobacillus or Bacillus species. The dehydrated core, cortex and protein coat, and any comparison with fungal spores, come from the microbiology textbook, not CDC.",
+          "suggestion": "Drop 'According to CDC' and ask which feature makes these structures suited to testing sterilization."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'These structures' has no antecedent in the stem; it works only if a labeled image of endospores ships with the item.",
+          "suggestion": "Confirm the image is attached, or name the test organisms in the stem."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A to C all describe features of growing cells while the stem already contrasts the structures with vegetative cells, so D is the only spore description.",
+          "suggestion": "Offer spore-like distractors, e.g. 'A thick chitin wall' or 'Active repair enzymes that replace damaged proteins during heating'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0185",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Too few white cells that function normally' can be read two ways, and the usual mechanism (neutropenia) is not named.",
+          "suggestion": "Write 'Too few normally functioning neutrophils' or 'Shortage of normally functioning leukocytes'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C, 'Too few white cells that function normally', can be read as too few white cells which themselves function normally.",
+          "suggestion": "Write 'Too few normally functioning white cells'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (complement used up by excess white cells) is not a real mechanism and is easy to discard.",
+          "suggestion": "Use a live one such as 'Failure to form membrane attack complexes'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is mechanism recall; cognitive level 3 is generous.",
+          "suggestion": "Tag level 2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0178",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Single-step recall of a dimorphic fungus; cognitive level 3 is overstated.",
+          "suggestion": "Tag cognitive level 1 or 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

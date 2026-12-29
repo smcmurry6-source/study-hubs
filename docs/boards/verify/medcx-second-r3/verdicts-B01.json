@@ -1,0 +1,23 @@
+[
+{"id": "R01", "verdict": "pass", "issues": [
+ {"check": "rationale", "severity": "low", "detail": "The explanation cites 3.0 or less while the memory cue gives 3.5 or less, and nothing links the two numbers.", "suggestion": "Add to the explanation that uncomplicated extraction is considered safe up to an INR of 3.5."}
+]},
+{"id": "R02", "verdict": "pass", "issues": []},
+{"id": "R03", "verdict": "pass", "issues": [
+ {"check": "style", "severity": "low", "detail": "The memory cue ('Count from the preceding dose, which changes at 11 a.m.') is hard to understand and does not carry to other cases.", "suggestion": "Use 'Schedule as long as possible after the last dose.'"}
+]},
+{"id": "R04", "verdict": "fix", "issues": [
+ {"check": "giveaway", "severity": "medium", "detail": "All four options continue clopidogrel, so the drug decision named in the stem is given away. The key is also simply the option with the most hemostatic steps, so it can be picked without knowing anything about antiplatelet management.", "suggestion": "Cross the two decisions, for example: stop clopidogrel 5 days before and suture and pack; continue it and pack, suture and press; stop it and use pressure only; continue it and use pressure only."}
+]},
+{"id": "R05", "verdict": "pass", "issues": []},
+{"id": "R06", "verdict": "pass", "issues": []},
+{"id": "R07", "verdict": "pass", "issues": []},
+{"id": "R08", "verdict": "pass", "issues": [
+ {"check": "ambiguity", "severity": "low", "detail": "'Under sublingual nitroglycerin guidance' is awkward and unclear wording.", "suggestion": "Ask 'What is the most appropriate immediate action regarding nitroglycerin and emergency services?'"},
+ {"check": "rationale", "severity": "low", "detail": "The explanation says these steps are only part of the response but never mentions chewable aspirin for suspected acute coronary syndrome, a key step for this patient with no drug allergies.", "suggestion": "Add one sentence: have him chew aspirin, give oxygen if hypoxemic, and monitor until help arrives."}
+]},
+{"id": "R09", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "D is the only balanced, two-way reply beside three one-sided ones, which test-wise students may spot.", "suggestion": "Make one distractor two-way too, such as 'Each affects the other, so your gum disease very likely caused it.'"}
+]},
+{"id": "R10", "verdict": "pass", "issues": []}
+]

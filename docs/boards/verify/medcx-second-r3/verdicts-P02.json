@@ -1,0 +1,44 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Overall MRONJ risk' does not say for whom; B is right only for osteoporosis dosing, and it is a background figure, not her risk after the planned extraction.",
+    "suggestion": "Write 'Her background MRONJ risk on osteoporosis dosing is under 0.05%'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says risk with antiresorptives for osteoporosis is under 0.05%, but the cited MR-3 record gives 0.3% for denosumab at 10 years.",
+    "suggestion": "Say 'with bisphosphonates for osteoporosis'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "B commits to extraction whatever the physician says, in decompensated cirrhosis with platelets 42,000/\u00b5L and INR 1.8. D is wrong mainly through the word 'routinely'; the cited consensus sets 50,000/\u00b5L for high-risk procedures and could not agree where dental extraction falls, so a student can reasonably defend D.",
+    "suggestion": "Make B conditional on the consult ('agree a plan with his physician, then extract with local hemostatic measures') and give the deciding fact in the stem or explanation: the physician finds no reason for blood products, or explain plainly why extraction does not get an automatic 50,000/\u00b5L target."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Routinely' in D marks it as the option to strike, and A answers the INR although the stem asks about the platelet count.",
+    "suggestion": "Drop 'given his platelet count of 42,000/\u00b5L' from the stem so A competes, and avoid resting D on one adverb."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Nothing tells students that bleeding risk is still substantial (the cited study's highest procedure-related bleeding was after extractions) or that referral or a hospital setting may be wise.",
+    "suggestion": "Add a sentence on atraumatic technique, follow-up and referral when risk is high."
+   }
+  ]
+ }
+]

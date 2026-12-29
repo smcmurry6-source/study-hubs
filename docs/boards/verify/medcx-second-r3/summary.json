@@ -1,0 +1,303 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "medcx",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0139",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation cites 3.0 or less while the memory cue gives 3.5 or less, and nothing links the two numbers.",
+          "suggestion": "Add to the explanation that uncomplicated extraction is considered safe up to an INR of 3.5."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation gives the warfarin cutoff as INR 3.0 or less, but the memory cue says 3.5 or less; nothing on the card explains the two numbers.",
+          "suggestion": "Add to the explanation that the American Academy of Oral Medicine finds uncomplicated extraction safe up to 3.5, or make the cue use one stated threshold."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D is self-contradictory (continue warfarin but wait for INR below 2.5); A also is the only option saying 'hemostatic' and 'today'.",
+          "suggestion": "Change D to a dose reduction until INR is below 2.0, and word the local-measures phrase the same in all options."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0214",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "C says 'overrides that guidance' with no antecedent; the only guide mentioned before it is the ADA guide in the stem, so the option reads as overriding the ADA guide.",
+          "suggestion": "'Defer the crown, as a repeat over 160/100 overrides her physician's written limit'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0189",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The memory cue ('Count from the preceding dose, which changes at 11 a.m.') is hard to understand and does not carry to other cases.",
+          "suggestion": "Use 'Schedule as long as possible after the last dose.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0114",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "All four options continue clopidogrel, so the drug decision named in the stem is given away. The key is also simply the option with the most hemostatic steps, so it can be picked without knowing anything about antiplatelet management.",
+          "suggestion": "Cross the two decisions, for example: stop clopidogrel 5 days before and suture and pack; continue it and pack, suture and press; stop it and use pressure only; continue it and use pressure only."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "All options already say 'Continue clopidogrel', so only local hemostasis is tested, and the most thorough option is the key.",
+          "suggestion": "Vary the clopidogrel decision in one or two distractors (e.g., hold 5 days with full local measures)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0190",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0164",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Explanation does not give the mechanism (tranexamic acid blocks plasminogen/plasmin lysine binding to fibrin), and the cited fact only names it an antifibrinolytic.",
+          "suggestion": "Add one sentence on the mechanism."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0210",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0207",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Under sublingual nitroglycerin guidance' is awkward and unclear wording.",
+          "suggestion": "Ask 'What is the most appropriate immediate action regarding nitroglycerin and emergency services?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says these steps are only part of the response but never mentions chewable aspirin for suspected acute coronary syndrome, a key step for this patient with no drug allergies.",
+          "suggestion": "Add one sentence: have him chew aspirin, give oxygen if hypoxemic, and monitor until help arrives."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Stem phrase 'under sublingual nitroglycerin guidance' is unnatural and reads like an authoring note.",
+          "suggestion": "'What is the most appropriate immediate action?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0213",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only balanced, two-way reply beside three one-sided ones, which test-wise students may spot.",
+          "suggestion": "Make one distractor two-way too, such as 'Each affects the other, so your gum disease very likely caused it.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Replies mix third person (A, B) and second person (C, D), and only B lacks 'probably/likely'.",
+          "suggestion": "Write all four as speech to the patient with similar hedging."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0133",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0229",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Overall MRONJ risk' in the options does not say for whom; overall across all indications would include cancer dosing.",
+          "suggestion": "Write 'Her overall MRONJ risk is ...' or 'With osteoporosis therapy, overall risk is ...'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Overall MRONJ risk' does not say for whom; B is right only for osteoporosis dosing, and it is a background figure, not her risk after the planned extraction.",
+          "suggestion": "Write 'Her background MRONJ risk on osteoporosis dosing is under 0.05%'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says risk with antiresorptives for osteoporosis is under 0.05%, but the cited MR-3 record gives 0.3% for denosumab at 10 years.",
+          "suggestion": "Say 'with bisphosphonates for osteoporosis'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0228",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is rejected mainly by the single word 'routinely', which students can spot as the flawed qualifier.",
+          "suggestion": "Keep the word but explain in the why line that a transfusion may still be chosen case by case with the physician."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The key sends a patient with decompensated cirrhosis and 42,000 platelets to extraction without saying where. The cited study found dental extraction bleeding high in this group.",
+          "suggestion": "Add to the explanation that a hospital or oral surgery setting is prudent."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B commits to extraction whatever the physician says, in decompensated cirrhosis with platelets 42,000/µL and INR 1.8. D is wrong mainly through the word 'routinely'; the cited consensus sets 50,000/µL for high-risk procedures and could not agree where dental extraction falls, so a student can reasonably defend D.",
+          "suggestion": "Make B conditional on the consult ('agree a plan with his physician, then extract with local hemostatic measures') and give the deciding fact in the stem or explanation: the physician finds no reason for blood products, or explain plainly why extraction does not get an automatic 50,000/µL target."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Routinely' in D marks it as the option to strike, and A answers the INR although the stem asks about the platelet count.",
+          "suggestion": "Drop 'given his platelet count of 42,000/µL' from the stem so A competes, and avoid resting D on one adverb."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Nothing tells students that bleeding risk is still substantial (the cited study's highest procedure-related bleeding was after extractions) or that referral or a hospital setting may be wise.",
+          "suggestion": "Add a sentence on atraumatic technique, follow-up and referral when risk is high."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[
+{"id": "R01", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "'Based on current thermal-transfer evidence' signals that the older practice of placing a base has changed, nudging students to 'Omit'.", "suggestion": "Drop 'current': 'Which decision about an insulating base is best supported?'"}
+]},
+{"id": "R02", "verdict": "fix", "issues": [
+ {"check": "citation", "severity": "medium", "detail": "The stem calls 5 mg/kg 'the ADA figure', but no cited ADA source gives a probably toxic dose. The only support is a 2017 review in the Iranian Journal of Basic Medical Sciences, and the ADA record covers only varnish concentrations and volumes.", "suggestion": "Write 'Using the usual probably toxic dose of fluoride' (or state 5 mg/kg in the explanation only), or add an ADA source that states it."}
+]},
+{"id": "R03", "verdict": "pass", "issues": [
+ {"check": "giveaway", "severity": "low", "detail": "B is the only plan with a specific recall frequency.", "suggestion": "Give A or D a frequency too, such as 'Watch the spot every 6 months without treating it'."}
+]}
+]

@@ -1,0 +1,121 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "perio",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-perio-0187",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The key rests on the 2012 ADA/FDA guide. I believe the ADA and AAOMR published newer patient-selection recommendations (JADA, about January 2026); I could not check this here.",
+          "suggestion": "Verify; if so, cite the newer recommendations or say the 2012 guide has been succeeded."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Generalized gingival redness' with bleeding at 28% of sites reads as generalized gingivitis, but by the 2017 thresholds 10-30% bleeding is localized.",
+          "suggestion": "Drop 'generalized' or raise the bleeding figure above 30%."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Steps' and these endpoints are EFP S3 terms, but the stem does not name the guideline.",
+          "suggestion": "Open with 'Under the EFP S3 guideline'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Placing 'plaque control' among Kwok and Caton's general factors rests on a secondary paper's paraphrase ('plaque accumulation'), not the 2007 article.",
+          "suggestion": "Check the original list, or key compliance or smoking."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is recall of a list, so cognitive level 3 is generous.",
+          "suggestion": "Tag level 1 or 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C and the memory cue count every tooth with attachment loss; the usual reading of the 2017 system counts teeth at the stage-defining severity. The key is the same either way (47%).",
+          "suggestion": "Lead with the 8 of 17 teeth with CAL of 5 mm or more."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

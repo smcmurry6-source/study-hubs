@@ -1,0 +1,55 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "The stem already says the standard is the one for routine, nonsurgical treatment water, so D ('it covers surgical irrigant only') contradicts the stem and can be struck without knowing anything.",
+    "suggestion": "Replace D with a live error, e.g. 'Only the handpiece is subject to it; syringe water is exempt' or 'Both meet it; the limit is 5,000 CFU/mL'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "R04's stem asks how to make the operatories' water meet the standard, which tells a student who looks ahead that the current results fail it (rules out B and D here).",
+    "suggestion": "Reword R04 as 'which change should the practice make in response to these results'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box's 'Patient' is the dentist, and 'Thursday: surgical extraction of tooth 17' sits in his own history, so it can be read as his own tooth.",
+    "suggestion": "Write 'Scheduled in the practice Thursday: a patient's surgical extraction of tooth 17'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key is the only option that is sterile in both solution and delivery device, and B and D are plainly non-sterile, so it is nearly a two-option item.",
+    "suggestion": "Optionally make one distractor sterile saline delivered through the unit's handpiece line."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key is the longest option and the only one that includes checking the result ('then retest the water').",
+    "suggestion": "Trim to 'Treat the lines with a germicide per its maker's protocol' or add a follow-up clause to another option."
+   }
+  ]
+ }
+]

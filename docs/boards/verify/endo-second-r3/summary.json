@@ -1,0 +1,79 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0199",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option that assesses first and keeps the choices open, while A, B and D each commit to one action, so test-wise students can spot it.",
+          "suggestion": "Make one distractor a plausible assessment or referral step with a specific flaw, in place of the amoxicillin option."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0196",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0198",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The item tests recall of figures attributed to a named review series. The patient box, including both teeth and the patient's question, plays no part in the answer.",
+          "suggestion": "Make it a standalone question, or ask what the dentist should tell her about retreatment compared with primary treatment."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0195",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Apex locator readings jump erratically during access' is odd, since readings are taken with a file in the canal after access.",
+          "suggestion": "Write 'Apex locator readings jump erratically with a file in the canal.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

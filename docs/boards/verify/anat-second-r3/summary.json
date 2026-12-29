@@ -1,0 +1,305 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anat",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anat-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0102",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B can be reached by convergence: 'lateral' opens B, C and D, 'loops beneath' is shared with A, and 'ascends medially' with D, so B is the option that collects the most shared parts.",
+          "suggestion": "Balance the parts, e.g. make C 'Passes medial to the duct, crosses above it, and ascends lateral to it'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem ties the question to retrieving a nodule palpated anteriorly, but the nerve crosses the duct in the posterior floor of the mouth, so anterior dissection would not usually meet the loop.",
+          "suggestion": "Say 'if the dissection has to be carried posteriorly along the duct' or drop the retrieval framing."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Single-step recall (chorda tympani joins the lingual nerve); cognitive level 3 and difficulty 3 are overstated.",
+          "suggestion": "Tag cognitive level 2, difficulty 2."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D runs two things together: vagal 'taste afferents' are said to carry pharyngeal and laryngeal visceral sensation. Why C omits that the greater petrosal nerve also carries palatal taste.",
+          "suggestion": "D: 'CN X carries taste from the epiglottis; it does not send fibers with the lingual nerve.' C: 'it carries lacrimal, nasal and palatal secretomotor fibers and palatal taste, not tongue taste.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is single-step recall of the chorda tympani route and does not need the case; cognitive level 3 and difficulty 3 overstate it.",
+          "suggestion": "Retag as cognitive level 2, difficulty 1 or 2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D assigns the foliate papillae wholly to CN IX; their anterior folds are also supplied by the chorda tympani.",
+          "suggestion": "Drop 'the lateral foliate papillae' or say 'most of the foliate papillae'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item stands alone (nothing in it uses the salivary-stone box), yet it carries phase 'fu'.",
+          "suggestion": "Set phase to '-' if it is meant to be standalone."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B (and CNX-10) credits CN IX with all of the lateral foliate papillae; the anterior foliate papillae also receive chorda tympani taste fibers.",
+          "suggestion": "Say 'the posterior foliate papillae' or drop the foliate mention from the why line."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which cranial nerve pattern supplies' is awkward wording.",
+          "suggestion": "'Which innervation pattern applies to the V-shaped row...?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0119",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The key is the only hedged option ('It can lie...'), while A, B and D assert 'typically' or 'usually'. A test-wise student can pick C without knowing the anatomy.",
+          "suggestion": "Make the options parallel with no frequency words, e.g. A 'Its passage through the mylohyoid at the third molar apices', B 'Its course in a bony canal within the lingual plate', C 'Its contact with the lingual plate, at times at crest level', D 'Its crossing of the retromolar pad under the distal incision' (and keep the stem asking which best explains the risk)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Key A is the only hedged option ('It can lie'), while B, C and D all assert a routine course ('usually', 'usually', 'typically'). A test-wise student can pick A without knowing the anatomy.",
+          "suggestion": "Use the same qualifier in all four options, e.g. 'It often lies against the lingual plate near the alveolar crest' beside the 'usually/typically' options, or start all four with 'It may'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0174",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Trigeminal spinal nucleus' is not the usual name.",
+          "suggestion": "Use 'spinal trigeminal nucleus' in options, explanation and why lines."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "JNT-4 (TMJ sensory endings) is only marginally relevant to the corneal reflex.",
+          "suggestion": "Remove it if nothing else depends on it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0156",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'To prevent persistent canal infection during access preparation and instrumentation' reads as if the infection occurs during access.",
+          "suggestion": "'During access preparation of tooth 30, where should the clinician look for the additional canal orifice?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0116",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0117",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0118",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box gives tooth 6 a negative cold test, percussion tenderness and a periapical radiolucency but no cause of pulp necrosis (no caries or restoration status, trauma excluded). The clinical picture is unexplained and irrelevant to the question.",
+          "suggestion": "Make the dilaceration an incidental CBCT finding on a vital tooth, or add the cause of the pulp disease."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C never says what a dysplasia is; it only restates that the answer is deformation.",
+          "suggestion": "Add that dysplasia is abnormal organization of cells within a tissue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0197",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "A migraine tablet 'prescribed for absorption through the mouth lining' does not match common orally disintegrating migraine tablets, which are largely swallowed and absorbed from the gut. The patient's question about whether it will work is also never answered by the item.",
+          "suggestion": "Use an unnamed 'sublingual tablet' for another indication, or say only that a tablet designed for mouth-lining absorption was prescribed without tying it to migraine."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is direct recall of the permeability ranking; cognitive level 2 is generous.",
+          "suggestion": "Tag cognitive level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0180",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C ('by way of its palatine branches') is muddled; the greater palatine comes from the third part via the descending palatine artery.",
+          "suggestion": "Write: 'The greater palatine, like the lesser, is a branch of the descending palatine artery from the third part.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B says the greater palatine comes from the third part 'by way of its palatine branches', which is circular.",
+          "suggestion": "'...by way of the descending palatine artery.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}
