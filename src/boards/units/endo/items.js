@@ -2028,11 +2028,11 @@ const items = [
      ]
    },
    stem: 'Which working length approach is most appropriate for tooth 8?',
-   choices: ["Verify the length with a working length radiograph","Prepare to the apex seen on a periapical radiograph","Record the most frequent electronic apex locator reading","Find the apical constriction by tactile sensation"],
+   choices: ["Set the length from a radiograph taken with a file in the canal","Set the length from the average of several apex locator readings","Set the length where a file is felt to bind at the constriction","Set the length from the locator reading closest to the radiograph estimate"],
    answer: 0,
    fixed: false,
-   ex: "An electronic apex locator usually finds the apical constriction better than a radiograph, but open apices and apical resorption can remove that constriction. With erratic readings at a resorbed apex, a working length radiograph is used, aiming to end short of the anatomical apex. The tempting wrong answer is taking the commonest locator reading, which trusts the device when its readings are not consistent.",
-   why: ["Correct. Resorption can remove the apical constriction and make locator readings unreliable, so a radiograph is used to set the length.","Preparation is meant to end about 0.5 to 1.0 mm short of the anatomical apex, not at the apex seen on the radiograph.","Erratic readings are not a consistent result, so choosing one of them does not establish the working length.","With apical resorption the constriction may be lost, leaving no dependable landmark to feel."],
+   ex: "An electronic apex locator usually finds the apical constriction better than a radiograph, but open apices and apical resorption can remove that constriction. With erratic readings at a resorbed apex, a working length radiograph is used, aiming to end short of the anatomical apex. The tempting wrong answer is working from the locator readings anyway, which trusts the device when its readings are not consistent.",
+   why: ["Correct. Resorption can remove the apical constriction and make locator readings unreliable, so a radiograph is used to set the length.","Readings that jump erratically are not a consistent result, so averaging them does not establish a length.","With apical resorption the constriction may be lost, leaving no dependable landmark to feel.","Picking the reading that fits an earlier estimate does not verify where the instrument actually lies in the canal."],
    cue: 'Open apex or resorption can erase the constriction -> verify working length with a radiograph.',
    refs: [
      'EN-72',
@@ -2056,13 +2056,13 @@ const items = [
    lec: 'endo',
    type: 'mcq',
    fmt: 'not',
-   stem: 'A clinician is concerned about sodium hypochlorite extrusion. Which statement about endodontic irrigants is NOT accurate?',
+   stem: 'Which statement about endodontic irrigants is NOT accurate?',
    choices: ["EDTA chelates calcium and removes the smear layer from canal walls","Higher hypochlorite concentration increases dissolution and toxicity","Chlorhexidine dissolves necrotic tissue about as well as hypochlorite","Mixing hypochlorite with chlorhexidine produces a brown precipitate"],
    answer: 2,
    fixed: false,
-   ex: 'Chlorhexidine kills bacteria but has no tissue-dissolving action and leaves the smear layer, making it no substitute for sodium hypochlorite. Extrusion risk is lowered instead by delivery technique, such as a loose needle short of working length and gentle pressure. The tempting wrong answer is the concentration statement, which is true because concentration raises both dissolution and toxicity.',
+   ex: 'Chlorhexidine kills bacteria but has no tissue-dissolving action and leaves the smear layer, making it no substitute for sodium hypochlorite. Sodium hypochlorite dissolves organic tissue, and EDTA removes the smear layer. The tempting wrong answer is the concentration statement, which is true because concentration raises both dissolution and toxicity.',
    why: ["True statement. EDTA is a calcium chelator that removes inorganic debris and the smear layer.","True statement. Concentration, like temperature, volume, and time, raises both tissue dissolution and toxicity.","Correct. This is not accurate: chlorhexidine is antimicrobial, yet it has no tissue-dissolving action and leaves the smear layer.","True statement. The two form a brown precipitate, so water is rinsed between them."],
-   cue: 'Prevent NaOCl extrusion with technique—CHX cannot dissolve tissue or clear the smear layer.',
+   cue: 'CHX kills bacteria but dissolves no tissue and leaves the smear layer.',
    refs: [
      'EN-74',
      'EN-77',
@@ -2147,12 +2147,12 @@ const items = [
        'Tooth 30: intact crown; probing 2-3 mm'
      ]
    },
-   stem: 'Based on systematic reviews by Ng et al., which statement accurately compares expected outcomes?',
-   choices: ["Retreatment success is about half of strict primary success","Retreatment success is close to strict primary success","Retreatment success is higher than loose primary success","Retreatment and strict primary success both exceed 95%"],
+   stem: 'In the pooled figures from the systematic reviews by Ng et al., how does success of nonsurgical retreatment compare with that of primary root canal treatment?',
+   choices: ["Retreatment success is well below strict primary success","Retreatment success is close to strict primary success","Retreatment success is well above strict primary success","Retreatment success matches loose primary success"],
    answer: 1,
    fixed: false,
-   ex: 'In the Ng et al. reviews, primary root canal treatment succeeds in about 75% of cases under strict criteria, rising to about 85% under loose ones, and nonsurgical retreatment in about 77%. Retreatment therefore sits close to the strict primary figure. The tempting wrong answer is that retreatment does only about half as well, which these figures do not support.',
-   why: ["Quoted retreatment success is about 77%, roughly level with the 75% strict primary figure rather than half of it.","Correct. Ng et al. put nonsurgical retreatment at about 77% and primary treatment at about 75% by strict criteria.","Loose primary success is about 85%, which is higher than the retreatment figure of about 77%.","Neither comes near 95%; the quoted figures are about 75% for strict primary success and 77% for retreatment."],
+   ex: 'In the Ng et al. reviews, primary root canal treatment succeeds in about 75% of cases under strict criteria, rising to about 85% under loose ones, and nonsurgical retreatment in about 77%. These pooled figures are not a prediction for either tooth, but they put retreatment close to the strict primary figure. The tempting wrong answer is that retreatment does well below primary treatment, which these figures do not support.',
+   why: ["Quoted retreatment success is about 77%, roughly level with the 75% strict primary figure, not well below it.","Correct. Ng et al. put nonsurgical retreatment at about 77% and primary treatment at about 75% by strict criteria.","At about 77% against 75%, retreatment is not well above the strict primary figure.","Loose primary success is about 85%, which is higher than the retreatment figure of about 77%."],
    cue: 'Strict (~75%) and retreatment (~77%) sit close; loose (~85%) and survival sit higher.',
    refs: [
      'EN-109',
@@ -2191,11 +2191,11 @@ const items = [
      ]
    },
    stem: 'What is the most appropriate next step?',
-   choices: ["Investigate the cause and discuss treatment options","Schedule extraction of tooth 18 and plan a replacement","Repeat the periapical radiograph after one more year","Release the patient from further endodontic recalls"],
+   choices: ["Assess the cause with imaging, then weigh retreatment or surgery","Plan apical surgery now so that the existing crown stays intact","Prescribe amoxicillin, then take a new radiograph in six months","Repeat the periapical radiograph in a year and compare the size"],
    answer: 0,
    fixed: false,
    ex: "A lesion that has grown from 4 mm to 6 mm four years after treatment points to post-treatment disease, even without pain. The dentist finds the cause through clinical assessment and imaging, then discusses retreatment, surgery, specialist referral, or extraction with the patient. The tempting wrong answer is another year of watching, which fits uncertain healing rather than a growing lesion.",
-   why: ["Correct. An enlarged lesion suggests persistent disease, so find the cause clinically and with imaging, then weigh the options with the patient.","Persistent disease does not by itself require extraction; the cause is found and the options are weighed first.","Watching longer suits uncertain healing, not a lesion that has grown four years after treatment.","Absence of pain does not show healing, so an enlarged radiolucency should not be discharged."],
+   why: ["Correct. An enlarged lesion suggests persistent disease, so the cause is found clinically and with imaging before the options are weighed with him.","Surgery is one option, but the cause is assessed first; keeping the crown is not reason enough to skip that step.","An antibiotic does not find or remove the cause, and waiting six months delays that assessment.","Another year of watching suits uncertain healing, not a lesion that has grown four years after treatment."],
    cue: 'Shrinking lesion: watch longer; growing lesion: find the cause and review options.',
    refs: [
      'EN-112',

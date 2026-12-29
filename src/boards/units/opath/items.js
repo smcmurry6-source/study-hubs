@@ -26,10 +26,10 @@ const items = [
     id: "b-opath-0102",
     case: "c-opath-0001",
     phase: "dx",
-    stem: "The working clinical name for this patch is leukoplakia. What does the name tell you about its microscopic findings?",
+    stem: "What does the working clinical name for this patch tell you about its microscopic findings?",
     choices: ["No set microscopic finding is implied; even early invasive cancer is possible","Dysplasia is possible; early invasion would have made the patch firm","Some dysplasia is expected; its grade and any invasion are still unknown","Extra keratin is expected; dysplasia would have made the patch partly red"],
     answer: 0,
-    ex: "The clinical name is given by look and by ruling out other known conditions, so it has no set microscopic meaning. The tissue may show nothing more than extra keratin, some grade of dysplasia, or a carcinoma that has just begun to invade. Reading the name as a synonym for dysplasia is the most tempting error, but simple hyperkeratosis gives the same look and also resists wiping.",
+    ex: "Leukoplakia is a clinical name given by look and by ruling out other known conditions, so it has no set microscopic meaning. The tissue may show nothing more than extra keratin, some grade of dysplasia, or a carcinoma that has just begun to invade. Reading the name as a synonym for dysplasia is the most tempting error, but simple hyperkeratosis gives the same look and also resists wiping.",
     why: ["Correct. The name describes only what the eye sees. Under the microscope such a patch can be anything from simple hyperkeratosis to a carcinoma that has just begun to invade.","Early invasive cancer can look like a subtle, flat patch. Firmness is a warning sign, but its absence does not rule out invasion.","The name is often read as a synonym for dysplasia, but it is not one. The patch may be extra keratin alone, which also stays put when rubbed.","An evenly white patch can still hold dysplasia. Red areas raise the concern, but their absence does not rule dysplasia out."],
     cue: "The name tells you what the eye sees, not what the microscope will show.",
     refs: ["OPM-3","OPM-12","OCA-5"],
@@ -174,11 +174,11 @@ const items = [
     id: "b-opath-0110",
     case: "c-opath-0002",
     phase: "fu",
-    stem: "The corticosteroid gel worked. Four months later nothing is sore, and the white lines in both cheeks are the only change left. What is the best plan now?",
-    choices: ["Stop the gel; examine her mouth every year","Continue the gel daily; examine her mouth every year","Continue the gel daily; see her again only if soreness returns","Stop the gel; see her again only if soreness returns"],
+    stem: "The treatment worked. Four months later nothing is sore, and the white lines in both cheeks are the only change left. What is the best plan now?",
+    choices: ["Stop the medicine; examine her mouth every year","Continue the medicine daily; examine her mouth every year","Continue the medicine daily; see her again only if soreness returns","Stop the medicine; see her again only if soreness returns"],
     answer: 0,
-    ex: "White lines that cause no symptoms need no treatment, so the gel can stop. Lichen planus still carries a low risk of squamous cell carcinoma, and that risk lasts for years, so the mouth is examined every year. Sores, erosions and plaques carry more risk and may need a biopsy, so she should return sooner if one appears. Discharge is tempting because she feels well, but being free of soreness does not remove the risk.",
-    why: ["Correct. Symptom-free lines need no drug, and a yearly look can catch an early cancer.","The yearly look is right, but the gel is for painful lesions. Using it for life with no symptoms adds side effects without a benefit.","The gel has no job once nothing is sore, and an early cancer may not hurt, so waiting for soreness is not safe.","Stopping the gel is right, but lichen planus is a potentially malignant disorder. An early cancer may not hurt, so follow-up goes on."],
+    ex: "White lines that cause no symptoms need no treatment, so the medicine can stop. Lichen planus still carries a low risk of squamous cell carcinoma, and that risk lasts for years, so the mouth is examined every year. Sores, erosions and plaques carry more risk and may need a biopsy, so she should return sooner if one appears. Discharge is tempting because she feels well, but being free of soreness does not remove the risk.",
+    why: ["Correct. Symptom-free lines need no drug, and a yearly look can catch an early cancer.","The yearly look is right, but the medicine is for painful lesions. Using it for life with no symptoms adds side effects without a benefit.","The medicine has no job once nothing is sore, and an early cancer may not hurt, so waiting for soreness is not safe.","Stopping the medicine is right, but lichen planus is a potentially malignant disorder. An early cancer may not hurt, so follow-up goes on."],
     cue: "Quiet lace: no drugs, but look every year.",
     refs: ["WRL-14","OBR-5"],
     cc: "CC23",
@@ -695,7 +695,7 @@ const items = [
     case: "c-opath-0009",
     phase: "fu",
     stem: "Three weeks after treatment, his palate is clear. A nodular white-and-red plaque just inside the left corner of his mouth, missed at the first visit, has been there for months and stays in place when wiped. No sharp tooth or biting habit is found. A biopsy shows the same organism in the surface layer and no dysplasia. After a second, longer course of treatment, the plaque disappears completely. What was the plaque most likely to have been?",
-    choices: ["A leukoplakia with the organism growing on it","A frictional keratosis that healed by itself","An early dysplasia that the first sample missed","A chronic, adherent form of the same fungal infection"],
+    choices: ["Leukoplakia colonized by the organism","Frictional keratosis from hidden rubbing","Dysplasia that the biopsy sample missed","Hyperplastic form of candidiasis"],
     answer: 3,
     ex: "The hyperplastic form of candidiasis makes a plaque that does not wipe off, unlike the patches that were on his palate. The organism in the biopsy does not settle the cause alone, because it could have grown on a lesion that was already there. Leukoplakia is the tempting answer for that reason, but treatment may only turn such a lesion evenly white. Complete clearing points to the infection itself; any plaque that stayed would have needed its diagnosis settled again.",
     why: ["The organism can settle on a leukoplakia, but clearing it would be expected to leave a white plaque behind.","This needs a source of rubbing and resolves once that source is removed; none was found, and nothing but the treatment changed.","Dysplasia is a change in the epithelial cells, which treatment against the organism would not be expected to clear.","Correct. This form does not wipe off, and it is confirmed by the organism in the tissue plus complete clearing after treatment."],
@@ -2148,11 +2148,11 @@ const items = [
      ]
    },
    stem: 'He asks how enucleation and curettage compare with resection in a meta-analysis. Which answer is most accurate?',
-   choices: ["It recurs considerably more often, so he would need follow-up for many years","It recurs as often as after resection, because the tumor is benign","It recurs more often, but follow-up can end once the bone has filled in","It recurs no more often, as long as the cavity is thoroughly curetted"],
+   choices: ["It recurs considerably more often, so he should be followed for many years","It recurs considerably more often, but follow-up can stop after 2 clear years","It recurs about as often, but he should still be followed for many years","It recurs about as often, so follow-up can stop after 2 clear years"],
    answer: 0,
    fixed: false,
    ex: 'In a 2021 Front Oncol meta-analysis of 942 intraosseous ameloblastomas, recurrence was 30% after enucleation, curettage, or marsupialization and 12% after aggressive treatment, mainly resection. He can weigh the smaller surgery, but he should know it recurs more often and needs long follow-up. Expecting equal results because the tumor is benign is the most tempting error.',
-   why: ["Correct. Pooled recurrence was 30% after conservative surgery versus 12% after mainly resection, and long follow-up is needed.","A benign label does not mean equal results; conservative surgery was followed by recurrence far more often.","Recurrence is higher, but bone healing does not end the need for long follow-up.","Curettage was part of the conservative group, which recurred more often than the resection group."],
+   why: ["Correct. Pooled recurrence was 30% after conservative surgery versus 12% after mainly resection, and long follow-up is needed.","Recurrence is higher, but 2 years without recurrence does not end the need for long follow-up.","Long follow-up is right, but conservative surgery was followed by recurrence far more often.","A benign tumor does not mean equal results or short follow-up; recurrence was far higher after conservative surgery."],
    cue: 'Ameloblastoma: the smaller surgery recurs more, so follow for a long time.',
    refs: [
      'OTU-3'
@@ -2351,7 +2351,7 @@ const items = [
        'No palpable cervical lymph nodes'
      ]
    },
-   stem: 'According to a 2016 report (Medicine 2016), about what percentage of patients with Sjogren disease develop non-Hodgkin lymphoma?',
+   stem: 'According to a 2016 report (Medicine 2016), about what percentage of patients with Sjogren disease develop B-cell non-Hodgkin lymphoma?',
    choices: [
      'About 0.5%',
      'About 5%',
@@ -2360,9 +2360,9 @@ const items = [
    ],
    answer: 1,
    fixed: true,
-   ex: 'About 5% of people with Sjogren disease develop B-cell non-Hodgkin lymphoma, mostly as MALT lymphoma of the salivary glands. That is 7 to 19 times the general population risk, the highest among systemic autoimmune diseases. About 20% is the most tempting wrong choice, but it is roughly four times the risk in Sjogren disease.',
+   ex: 'About 5% of patients with Sjogren disease develop B-cell non-Hodgkin lymphoma, mostly MALT lymphoma of the salivary glands. Their risk has been estimated at 7 to 19 times that of the general population, the highest among systemic autoimmune diseases. About 20% is the most tempting wrong choice, but it is roughly four times the actual share of patients.',
    why: ["Too low; the risk is about ten times higher than this.","Correct. About 5% develop B-cell non-Hodgkin lymphoma, mostly MALT lymphoma of the salivary glands.","Too high; this is about four times the risk in Sjogren disease.","Too high; this is about ten times the risk in Sjogren disease."],
-   cue: 'Sjogren and lymphoma: about 5%, which is 7 to 19 times the usual risk.',
+   cue: 'Sjogren and lymphoma: about 5% of patients; risk 7 to 19 times that of the general population.',
    refs: [
      'SGL-6'
    ],
@@ -2530,8 +2530,8 @@ const items = [
    },
    added: '2026-12-28',
    checked: null,
-   pbox: {"patient":"Male, 3 years old","cc":"\"He has fever and won't drink.\" (3 days)","hx":["Healthy; vaccines up to date","No drug allergies"],"findings":["Temperature 38.8 °C; tender submandibular nodes","Small ulcers on soft palate and tonsillar pillars","Front of mouth not yet examined; child resisting","Hands, feet, and trunk clear"]},
-   stem: 'Which finding on closer examination would most favor primary herpes simplex infection over herpangina?',
+   pbox: {"patient":"Male, 3 years old","cc":"\"He has fever and won't drink.\" (3 days)","hx":["Healthy; vaccines up to date","No drug allergies"],"findings":["Temperature 38.8 °C; tender submandibular nodes","Small ulcers on soft palate and tonsillar pillars","Examination limited; child resisting","Hands, feet, and trunk clear"]},
+   stem: 'Which additional finding would most favor primary herpes simplex infection over herpangina?',
    choices: ["Swollen, bleeding gums and ulcers on the front of the tongue","More small ulcers spreading over the uvula and both tonsils","Larger and more tender lymph nodes under both sides of the jaw","Dry, cracked lips with a thick white coating on the tongue"],
    answer: 0,
    fixed: false,
@@ -3470,21 +3470,11 @@ const items = [
    type: 'mcq',
    pbox: {"patient":"Female, 61 years old","cc":"\"This white spot under my tongue hasn't healed.\" (5 weeks)","hx":["Smokes 1 pack daily for 35 years","Hypertension, takes amlodipine","Sharp tooth 27 smoothed 4 weeks ago"],"findings":["Flat, non-wipeable 1 cm white patch, right ventral tongue","Mildly firm border; no neck nodes","Negative autofluorescence scan last visit"]},
    stem: 'According to the ADA, what is the best next step?',
-   choices: [
-     'Perform a biopsy or refer for specialist biopsy',
-     'Reassure and recheck at her next 6-month recall',
-     'Order a salivary adjunct test to determine referral',
-     'Collect brush cytology cells instead of tissue biopsy'
-   ],
+   choices: ["Perform a biopsy or refer for specialist biopsy","Re-examine in 2 weeks and biopsy if it is still there","Order a salivary adjunct test to decide on referral","Collect brush cytology and biopsy if it reads abnormal"],
    answer: 0,
    fixed: false,
-   ex: 'A white lesion persisting beyond 2 weeks—especially in a heavy smoker with a firm border—must be biopsied or referred for biopsy immediately. Per NIDCR and ADA guidance, light-based adjuncts such as autofluorescence depend on operator skill and cannot clear a suspicious lesion when negative. Collecting brush cytology is the most tempting wrong answer because it feels less invasive, but it lacks tissue architecture and is conditionally recommended against when a biopsy can be performed.',
-   why: [
-     'Correct. Biopsy remains the reference standard for definitive diagnosis, and a negative autofluorescence result never clears a persistent suspicious mucosal lesion.',
-     'Relying on a negative light-based adjunct risks a missed malignancy and delayed care; a lesion lasting past 2 weeks warrants biopsy evaluation.',
-     'The 2026 ADA living guideline summary states that salivary adjunct tests belong only in research settings, not routine triage for biopsy or referral.',
-     'The 2026 ADA living guideline advises against brush cytology when a biopsy is possible; it collects cells without the tissue architecture needed to grade dysplasia or invasion.'
-   ],
+   ex: 'A white patch that has lasted 5 weeks in a heavy smoker, with a firm border, is suspicious, and the ADA advises biopsy or referral for biopsy when such a lesion is recognized. The ADA also recommends against light-based adjuncts, and a negative autofluorescence reading does not clear a suspicious lesion. Brush cytology is the most tempting wrong answer because it feels less invasive, but it lacks tissue architecture and is conditionally recommended against when a biopsy can be performed.',
+   why: ["Correct. Biopsy remains the reference standard for definitive diagnosis, and a negative autofluorescence result does not clear a persistent suspicious mucosal lesion.","The patch has already lasted 5 weeks and is suspicious, so it is biopsied when recognized; waiting longer only delays the diagnosis.","The 2026 ADA living guideline summary states that salivary adjunct tests belong only in research settings, not routine triage for biopsy or referral.","The 2026 ADA living guideline advises against brush cytology when a biopsy is possible; it collects cells without the tissue architecture needed to grade dysplasia or invasion."],
    cue: 'Negative light never clears a lingering lesion: biopsy stays the gold standard.',
    refs: [
      'OCA-17',

@@ -175,7 +175,7 @@ const items = [
     case: "c-infect-0003",
     phase: "tx",
     checked: R1x2,
-    stem: "Under CDC guidance, which change should the practice make so that its operatories' water reaches the 500 CFU/mL standard?",
+    stem: "Under CDC guidance, which change should the practice make so that its operatories' water meets the standard for routine treatment?",
     choices: ["Extend each line's start-of-day flush from 2 to 5 minutes","Refill the reservoir bottles with distilled water every morning","Use a waterline germicide by its maker's protocol, then retest the water","Culture each line monthly for Legionella and Pseudomonas"],
     answer: 2,
     ex: "The source water is already clean (under 10 CFU/mL at the faucet), so the high counts come from biofilm inside the lines, and only a chemical germicide removes or inactivates it. CDC leaves the method and the testing schedule to the maker of the unit or the treatment product, and a retest shows whether the regimen worked. The tempting wrong answer is a longer morning flush, but flushing at the start of the day does not touch the biofilm or reliably bring water under 500 CFU/mL.",
@@ -269,11 +269,11 @@ const items = [
     phase: "prof",
     checked: R1x1,
     stem: "A dental assistant has a confirmed latex allergy. Under OSHA's Bloodborne Pathogens standard, which arrangement for nonlatex gloves meets her employer's duty?",
-    choices: ["She buys them herself and is reimbursed each quarter","The office keeps them stocked within reach at no cost to her","The office stocks them and deducts their extra cost from her pay","The office buys her a first box and she buys the rest"],
+    choices: ["The office orders them free each time she asks, arriving within a week","The office keeps them stocked within reach at no cost to her","The office stocks them free at its other site for her to collect","She buys them herself and is repaid each quarter"],
     answer: 1,
-    ex: "OSHA's standard is a federal regulation: the employer must provide protective equipment at no cost, and hypoallergenic, powderless or similar alternatives must be readily accessible to an employee allergic to the usual gloves. The tempting wrong answer is quarterly reimbursement, which seems fair but still has her pay out of pocket and does not put the gloves within reach.",
-    why: ["Reimbursement makes her pay first; the employer must provide the gloves at no cost and keep them readily accessible.","Correct. OSHA requires alternatives such as nonlatex gloves to be readily accessible, at no cost, for an employee allergic to the usual ones.","A deduction is a cost to the employee, which the standard does not allow for required protective equipment.","A single box shifts the cost to her; the employer provides and replaces protective equipment at no cost."],
-    cue: "OSHA: the employer provides, cleans and replaces PPE, allergy alternatives included, free.",
+    ex: "OSHA's standard is a federal regulation: the employer must provide protective equipment at no cost, and hypoallergenic, powderless or similar alternatives must be readily accessible to an employee allergic to the usual gloves. The tempting wrong answer is a free supply ordered on request, which costs her nothing but leaves the gloves out of reach when she needs them.",
+    why: ["Free is not enough: gloves that take a week to arrive are not readily accessible to her.","Correct. OSHA requires alternatives such as nonlatex gloves to be readily accessible, at no cost, for an employee allergic to the usual ones.","Gloves held at another site are free but not readily accessible where she works.","Repayment makes her pay first; the employer must provide the gloves at no cost and keep them readily accessible."],
+    cue: "OSHA: PPE, allergy alternatives included, is free to the employee and readily accessible.",
     refs: ["PPE-5","PPE-1"],
     cc: "CC47",
     fk: "FK7",
@@ -1051,20 +1051,7 @@ const items = [
    id: 'b-infect-0145',
    lec: 'infect',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 38 years old, dental office manager',
-     cc: '"Can we return this opened multidose vial to the medication room?" (just now)',
-     hx: [
-       'Dated 5 days ago; no manufacturer date specified',
-       "Kept inside operatory 2 during one patient's visit",
-       'Each dose used a fresh needle, syringe, and alcohol wipe'
-     ],
-     findings: [
-       'Half the vial remains; clear, no debris',
-       'Next patient in 10 minutes'
-     ]
-   },
-   stem: 'Under CDC safe injection practices, how should this vial be handled?',
+   stem: 'A multidose vial opened 5 days ago, with no maker\'s discard date, was taken into operatory 2 for one patient. Each dose was drawn with a new needle and syringe, and half remains and looks clear. Under CDC safe injection practices, how should it be handled?',
    choices: ["Discard it now, before the next patient","Discard it on day 28, wherever it has been kept","Return it to central storage for the remaining 23 days","Keep it in operatory 2 for today's other patients"],
    answer: 0,
    fixed: false,

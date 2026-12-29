@@ -154,11 +154,11 @@ const items = [
     phase: "plan",
     checked: R1x2,
     stem: "By the AAPD's criteria, what is the most appropriate next step for tooth T?",
-    choices: ["Assess its pulp status before choosing treatment","Apply silver diamine fluoride and recheck it in a month","Place an interim glass ionomer and review in 6 months","Monitor it and recheck at the next recall visit"],
+    choices: ["Assess the pulp status first, then select the treatment","Confirm the lesion is cavitated, then apply silver diamine fluoride","Remove the soft dentin first, then apply silver diamine fluoride","Place an interim glass ionomer, then reassess the pain at recall"],
     answer: 0,
     fixed: false,
     ex: "Tooth T's pain wakes him at night without any trigger, which is a sign of pulpal involvement. The AAPD places silver diamine fluoride only on cavitated lesions with no such signs or symptoms, so tooth T needs its pulp assessed before treatment is chosen. The tempting wrong answer is silver diamine fluoride like his other teeth, which would treat the surface and miss the pulp.",
-    why: ["Correct. Night pain with no trigger is a sign of pulpal involvement, so the pulp is assessed before any treatment is chosen.","Silver diamine fluoride is for cavitated lesions with no signs or symptoms of pulpal involvement, and this tooth has spontaneous pain.","Covering the lesion leaves the pulp unassessed while the tooth is already causing spontaneous pain.","Spontaneous night pain already points to trouble in the pulp, so watching and waiting delays care."],
+    why: ["Correct. Night pain with no trigger is a sign of pulpal involvement, so the pulp is assessed before any treatment is chosen.","Cavitation alone does not qualify a lesion: silver diamine fluoride also requires no signs or symptoms of pulpal involvement.","Excavating first is not required for silver diamine fluoride and does not address the spontaneous pain that points to the pulp.","Covering the lesion and waiting leaves the pulp unassessed while the tooth is already causing spontaneous pain."],
     cue: "Spontaneous night pain: check the pulp first. SDF is for cavitated lesions with a quiet pulp.",
     refs: ["NRT-12","NRT-13","NRT-14"],
     cc: "CC21",
@@ -1358,7 +1358,7 @@ const items = [
     id: "b-oper-0167",
     phase: "tx",
     checked: R1x1,
-    stem: "Which technique is broadly recommended to lower polymerization shrinkage stress when a deep Class I preparation on tooth 3 is restored with conventional composite?",
+    stem: "Which technique is broadly recommended to lower polymerization shrinkage stress when a deep Class I preparation in a molar is restored with conventional composite?",
     choices: ["Fill it with one increment so fewer layers can separate","Build it up in increments of about 2 mm, light-curing each one","Cure the one increment at the light's top irradiance","Leave out any liner so the composite bonds to every wall"],
     answer: 1,
     fixed: false,
@@ -1811,14 +1811,14 @@ const items = [
    id: 'b-oper-0192',
    lec: 'oper',
    type: 'mcq',
-   pbox: {"patient":"Female, 36 years old","cc":"\"I want my back teeth checked before starting a new job.\" (2 weeks)","hx":["Seasonal allergies; cetirizine as needed","No drug allergies; drinks sparkling water daily"],"findings":["BP 114/72 mm Hg; pulse 70/min","Five unrestored occlusal dentin lesions with brief cold response and normal periapices","Estimated remaining dentin thickness: tooth 2 (2.2 mm), tooth 3 (1.4 mm), tooth 15 (1.7 mm), tooth 18 (1.0 mm), tooth 31 (0.7 mm)"]},
+   pbox: {"patient":"Female, 36 years old","cc":"\"I want my back teeth checked before starting a new job.\" (2 weeks)","hx":["Seasonal allergies; cetirizine as needed","No drug allergies; drinks sparkling water daily"],"findings":["BP 114/72 mm Hg; pulse 70/min","Five unrestored occlusal dentin lesions with brief cold response and normal periapices","Estimated remaining dentin thickness: tooth 2 (2.2 mm), tooth 3 (1.7 mm), tooth 15 (2.4 mm), tooth 18 (0.8 mm), tooth 31 (0.7 mm)"]},
    stem: 'Based on the estimates, how many of the five teeth have reached the remaining dentin thickness generally considered critical for pulpal inflammation and exposure risk?',
    choices: ["1","2","3","4"],
    answer: 1,
    fixed: true,
-   ex: 'Clinicians generally treat 1 mm or less of remaining dentin as critical because it is strongly associated with pulpitis and exposure risk. Tooth 31 (0.7 mm) and tooth 18 (1.0 mm) meet that cutoff, while the teeth at 1.4, 1.7 and 2.2 mm do not. The most tempting wrong count is one, which leaves out the tooth sitting exactly at 1.0 mm.',
-   why: ["Counting one tooth treats the cutoff as below 1 mm and leaves out tooth 18 at exactly 1.0 mm.","Correct. Tooth 31 (0.7 mm) and tooth 18 (1.0 mm) are at or below the 1 mm generally considered critical.","Counting three adds tooth 3 at 1.4 mm, which is above the 1 mm cutoff.","Counting four also takes in the 1.4 and 1.7 mm teeth, which assumes a cutoff near 2 mm."],
-   cue: 'Critical remaining dentin thickness: 1 mm or less, so 1.0 mm counts.',
+   ex: 'Clinicians generally treat 1 mm or less of remaining dentin as critical because it is strongly associated with pulpitis and exposure risk. Tooth 31 (0.7 mm) and tooth 18 (0.8 mm) fall in that range, while the teeth at 1.7, 2.2 and 2.4 mm do not. The most tempting wrong count is three, which stretches the cutoff to take in the tooth at 1.7 mm.',
+   why: ["Counting one tooth leaves out tooth 18, whose 0.8 mm is also within 1 mm.","Correct. Tooth 31 (0.7 mm) and tooth 18 (0.8 mm) are within the 1 mm or less generally considered critical.","Counting three adds tooth 3 at 1.7 mm, well above 1 mm.","Counting four adds teeth 3 and 2, at 1.7 and 2.2 mm, both well above 1 mm."],
+   cue: 'Critical remaining dentin thickness is generally 1 mm or less.',
    refs: [
      'PRP-6'
    ],
@@ -1851,7 +1851,7 @@ const items = [
        'Excavation check: both pulpal wall and mesial gingival margin are slightly tacky without deforming'
      ]
    },
-   stem: 'Following current ADA selective caries removal principles for a moderately deep lesion, what is the best next step?',
+   stem: 'Following current ADA principles of selective caries removal for a moderately deep lesion, what is the best next step?',
    choices: [
      'Restore now over both tacky walls',
      'Excavate the pulpal wall until hard',
@@ -1860,7 +1860,7 @@ const items = [
    ],
    answer: 3,
    fixed: false,
-   ex: 'Slightly tacky dentin that resists deformation under pressure describes firm (leathery) dentin. For a moderately deep lesion treated with selective removal, firm dentin may remain on the pulpal wall, whereas cavity margins and peripheral dentin must be excavated to sound, hard dentin to create a peripheral seal zone. The most tempting wrong answer is restoring immediately over both walls, which mistakes the pulpal-wall endpoint for an acceptable marginal endpoint.',
+   ex: 'Slightly tacky dentin that resists deformation under pressure describes firm (leathery) dentin. Consensus guidance for a moderately deep lesion lets firm dentin remain on the pulpal wall but takes the cavity margins and peripheral dentin to sound, hard dentin, creating a peripheral seal zone. The most tempting wrong answer is restoring immediately over both walls, which mistakes the pulpal-wall endpoint for an acceptable marginal endpoint.',
    why: [
      'This assumes firm dentin works everywhere; cavity margins and peripheral dentin require sound, hard dentin to form the peripheral seal zone before restoring.',
      'Under ADA definitions, excavating the pulpal wall to hard dentin represents non-selective (complete) removal, which is regarded as overtreatment and raises pulp exposure risk.',
@@ -1968,11 +1968,11 @@ const items = [
    type: 'mcq',
    pbox: {"patient":"Male, 52 years old","cc":"\"I'm back to get my permanent molar crown bonded.\" (2 weeks)","hx":["Hyperlipidemia; atorvastatin 20 mg daily","Tooth 19 prepared 2 weeks ago; eugenol-free provisional placed","No drug allergies; nonsmoker"],"findings":["BP 124/76 mm Hg; pulse 70/min","Provisional crown removed intact; a thin layer of eugenol-free cement remains on dentin","Gingiva healthy; ceramic crown seats with closed margins"]},
    stem: "Before tooth 19's ceramic crown is cemented with resin, how should the layer on the dentin be handled?",
-   choices: ["Scrub the adhesive firmly into the layer","Etch through the layer with phosphoric acid","Clean the layer completely off the dentin","Coat the layer with silane before bonding"],
+   choices: ["Leave it in place, since eugenol-free cement spares the bond","Rinse it with air-water spray and then apply the adhesive","Clean it off the preparation until no residue remains","Dissolve it away with the phosphoric acid etching step"],
    answer: 2,
    fixed: false,
-   ex: "Eugenol-free provisional cement avoids the polymerization block that eugenol causes, but its residue can still lower the bond of resin cement to dentin. The preparation is therefore cleaned before any bonding step. The most tempting wrong answer is scrubbing adhesive into the layer, which bonds over the contamination instead of removing it.",
-   why: ["Adhesive worked into the residue still bonds to a contaminated surface, and even eugenol-free residue can lower the bond.","Etching is not a substitute for cleaning: the provisional cement has to be removed from the preparation before adhesive cementation.","Correct. Even eugenol-free provisional cement residue can lower the resin bond, so the preparation is cleaned before cementation.","Silane is applied to glass ceramic after hydrofluoric acid etching, not to cement residue on dentin."],
+   ex: "Eugenol-free provisional cement avoids the polymerization block that eugenol causes, but its residue can still lower the bond of resin cement to dentin. The preparation is therefore cleaned before any bonding step. The most tempting wrong answer leaves the layer in place because the cement is eugenol-free.",
+   why: ["Eugenol-free cement avoids the polymerization block that eugenol causes, but its residue can still lower the bond of resin cement.","Rinsing does not ensure the cement is cleaned off, and even eugenol-free residue can lower the bond.","Correct. Even eugenol-free provisional cement residue can lower the resin bond, so the preparation is cleaned before cementation.","Etching is a bonding step and not a substitute for cleaning the provisional cement off the preparation."],
    cue: 'Eugenol-free spares the polymerization, not the cleanup: remove all temporary cement.',
    refs: [
      'IND-16',
@@ -1994,8 +1994,8 @@ const items = [
    id: 'b-oper-0197',
    lec: 'oper',
    type: 'mcq',
-   pbox: {"patient":"Female, 56 years old","cc":"\"I need a crown on my last bottom tooth.\" (3 weeks)","hx":["Mild nocturnal clenching; inconsistent nightguard wear","Osteopenia; vitamin D daily; no drug allergies"],"findings":["BP 120/76 mm Hg; pulse 72/min","Tooth 31: short clinical crown with 0.8 mm occlusal clearance","Tooth 31 vital; posterior wear facets present"]},
-   stem: 'Given a manufacturer\'s reduction guidance, which ceramic crown is most appropriate for tooth 31?',
+   pbox: {"patient":"Female, 56 years old","cc":"\"I need a crown on my last bottom tooth.\" (3 weeks)","hx":["Mild nocturnal clenching; inconsistent nightguard wear","Osteopenia; vitamin D daily; no drug allergies"],"findings":["BP 120/76 mm Hg; pulse 72/min","Tooth 31: preparation completed on a short clinical crown; 0.8 mm occlusal clearance","Tooth 31 vital; posterior wear facets present"]},
+   stem: 'After preparation, tooth 31 has 0.8 mm of occlusal clearance, and no more can be gained. Given a manufacturer\'s reduction guidance, which ceramic crown is most appropriate?',
    choices: [
      'Monolithic zirconia crown',
      'Layered zirconia crown',
@@ -2185,12 +2185,12 @@ const items = [
        'Tooth 29: intact occlusal composite'
      ]
    },
-   stem: 'Which tactile approach best assesses the root surface on tooth 28 while avoiding tooth damage?',
-   choices: ["Dragging a ball-ended probe gently across the root","Pressing a ball-ended probe gently into the root","Dragging a sharp explorer gently across the root","Pressing a sharp explorer gently to seek a catch"],
+   stem: 'Which tactile technique is recommended for examining the exposed root surface on tooth 28?',
+   choices: ["Dragging a ball-ended probe across it to feel its texture","Drawing a sharp explorer across it to feel for a sticky catch","Dabbing a ball-ended probe into it to feel for soft spots","Stroking it with a sharp curette to feel for softened dentin"],
    answer: 0,
    fixed: false,
-   ex: 'On an exposed root, tactile examination is an adjunct for judging surface roughness and dentin hardness, done by gently dragging a ball-ended explorer or periodontal probe across the surface rather than pushing into it. The most tempting wrong answer keeps the gentle drag but uses a sharp explorer, which current guidance cautions against.',
-   why: ["Correct. A rounded probe dragged gently across the surface gives information on roughness and hardness without penetrating it.","The instrument is suitable, but pushing into the surface instead of dragging across it risks damaging softened dentin.","The motion is suitable, but a sharp tip is cautioned against; a rounded instrument is preferred.","Current systems do not accept a sticky explorer as a sign of caries, and pushing the tip in can damage the surface."],
+   ex: 'On an exposed root, tactile examination is an adjunct for judging surface roughness and dentin hardness, done by gently dragging a ball-ended explorer or periodontal probe across the surface rather than pushing into it. The most tempting wrong answer keeps the drawing motion but uses a sharp explorer, which current guidance cautions against.',
+   why: ["Correct. A rounded tip dragged gently across the surface gives information on roughness and hardness without penetrating it.","A sharp tip is cautioned against, and a sticky catch is not a valid caries criterion in current systems.","The instrument is suitable, but poking it into the surface instead of dragging across it risks damaging softened dentin.","A sharp cutting edge risks damaging softened dentin; a rounded explorer or periodontal probe is preferred."],
    cue: 'Root tactile exam: ball-ended probe, gentle drag across — never poke or penetrate.',
    refs: ["CDX-2"],
    ov: {
@@ -2299,13 +2299,13 @@ const items = [
    lec: 'oper',
    type: 'mcq',
    pbox: {"patient":"Female, 9 years old","cc":"\"There's a chalky spot on her front tooth.\" (2 months)","hx":["No medical conditions or drug allergies","Brushes twice daily with regular toothpaste","Plays youth soccer"],"findings":["BP 104/66 mm Hg","Tooth 8: noncavitated facial white spot"]},
-   stem: 'Her parent asks for 10% CPP-ACP paste instead of office fluoride. What is the ADA 2018 guideline position on this paste for the lesion on tooth 8?',
-   choices: ["A conditional suggestion not to use it","A conditional suggestion to use it alone","A strong recommendation not to use it","A strong recommendation to use it first"],
+   stem: 'Her parent asks for 10% CPP-ACP paste instead of office fluoride. Under the ADA 2018 guideline, which plan is best for the lesion on tooth 8?',
+   choices: ["Apply 5% sodium fluoride varnish every 3 to 6 months","Use the 10% CPP-ACP paste at home in place of varnish","Infiltrate the spot with a low-viscosity resin alone","Watch the spot at routine recalls without treating it"],
    answer: 0,
    fixed: false,
-   ex: 'For noncavitated coronal lesions, the ADA 2018 panel conditionally suggests, with low certainty, not using 10% CPP-ACP paste if other fluoride treatments, sealants or resin infiltration are accessible. For a facial lesion like the one on tooth 8, it suggests APF gel (1.23%) or a varnish with 5% sodium fluoride, applied every 3 to 6 months. The most tempting wrong answer calls it a strong recommendation against, which overstates the strength.',
-   why: ["Correct. The panel conditionally suggests not using it on noncavitated coronal lesions when fluoride, sealants or resin infiltration are accessible.","The direction is reversed: the guideline suggests against the paste when other options are accessible.","The direction is right but the strength is overstated; the suggestion is conditional with low certainty.","The paste is not a recommended first-line treatment; APF gel or 5% sodium fluoride varnish is suggested for facial lesions."],
-   cue: "ADA 2018 CPP-ACP: conditional, low-certainty 'no' when fluoride, sealants, or infiltration are reachable.",
+   ex: 'For noncavitated facial lesions like the one on tooth 8, the ADA 2018 panel suggests APF gel (1.23%) or a 5% sodium fluoride varnish every 3 to 6 months. It conditionally suggests not using 10% CPP-ACP paste when other fluoride treatments, sealants or resin infiltration are accessible. The most tempting wrong answer honors the parent\'s request and swaps the paste for fluoride.',
+   why: ["Correct. For noncavitated facial lesions the panel suggests 5% sodium fluoride varnish or 1.23% APF gel every 3 to 6 months.","The panel suggests not using the paste when fluoride treatments are accessible, so it does not replace office fluoride.","Resin infiltration is among the options listed for approximal lesions; for facial surfaces the panel suggests fluoride varnish or gel.","A noncavitated facial lesion has a suggested treatment, so watching alone passes up fluoride that is available."],
+   cue: "Facial white spot: fluoride varnish or APF gel every 3-6 months, not CPP-ACP in its place.",
    refs: [
      'NRT-6',
      'NRT-4'
@@ -2369,7 +2369,7 @@ const items = [
    lec: 'oper',
    type: 'mcq',
    pbox: {"patient":"Male, 3 years old","cc":"Mother: \"Will varnish poison him if he swallows it?\" (today)","hx":["No medical conditions or drug allergies","Attends preschool three days weekly","Spits toothpaste inconsistently"],"findings":["Weight 14 kg; active and cooperative","Elevated caries risk","Planned dose: 0.5 mL of 2.26% fluoride varnish"]},
-   stem: 'Using the ADA figure for a probably toxic dose: if the child swallowed all of the planned varnish, about what percentage of his probably toxic fluoride dose would he receive?',
+   stem: 'Using the ADA figure for a probably toxic dose of fluoride: if the child swallowed all of the planned varnish, about what percentage of that dose for his weight would he receive?',
    choices: ["5%","16%","32%","79%"],
    answer: 1,
    fixed: true,
@@ -2657,20 +2657,7 @@ const items = [
    id: 'b-oper-0214',
    lec: 'oper',
    type: 'mcq',
-   pbox: {
-     patient: 'Male, 42 years old',
-     cc: '"A corner broke off my lower back tooth." (1 week)',
-     hx: [
-       'Hypertension on lisinopril 10 mg daily',
-       'Drinks hot tea daily',
-       'No lingering pain'
-     ],
-     findings: [
-       'Tooth 30 has a deep Class II cavity for amalgam',
-       'No pulp exposure; normal cold response',
-       'No periapical radiolucency on radiograph'
-     ]
-   },
+   pbox: {"patient":"Male, 42 years old","cc":"\"A corner broke off my lower back tooth.\" (1 week)","hx":["Hypertension on lisinopril 10 mg daily","Drinks hot tea daily","No lingering pain"],"findings":["Tooth 30 has a moderately deep Class II cavity for amalgam","About 1.5 mm of sound dentin remains over the pulp","No pulp exposure; normal cold response","No periapical radiolucency on radiograph"]},
    stem: 'Based on current thermal-transfer evidence, which decision about a base under the amalgam on tooth 30, used solely for insulation, is best supported?',
    choices: ["Place it, as metals conduct heat far better than ceramics","Place it, as hot drinks through metal readily harm the pulp","Omit it, as amalgam insulates the pulp as composite does","Omit it, as everyday hot drinks are unlikely to harm the pulp"],
    answer: 3,

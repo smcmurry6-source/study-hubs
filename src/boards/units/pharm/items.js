@@ -1926,11 +1926,11 @@ const items = [
    type: 'mcq',
    fmt: 'except',
    stem: 'To prevent permanent tooth discoloration, a tetracycline is generally avoided in each of the following EXCEPT one. Which is the EXCEPTION?',
-   choices: ["A woman at 28 weeks of gestation","A 10-month-old infant","An 8-year-old child","A 9-year-old child"],
+   choices: ["A woman at 28 weeks of gestation","A 10-month-old infant","A 5-year-old child","A 12-year-old child"],
    answer: 3,
    fixed: true,
-   ex: 'Tetracyclines taken during tooth development, from the last half of pregnancy to age 8, can leave a lasting yellow-gray-brown discoloration, so they are avoided then unless benefits outweigh risks in a severe infection. The most tempting wrong answer is the 8-year-old, who is still inside the window.',
-   why: ["At 28 weeks she is in the last half of pregnancy, when the child's developing teeth can be permanently stained.","Infancy falls within the period of tooth development that is at risk.","An 8-year-old is still inside the window, which runs through childhood to age 8.","Correct. A 9-year-old is past age 8, where the stated window for tooth discoloration ends."],
+   ex: 'Tetracyclines taken during tooth development, from the last half of pregnancy to age 8, can leave a lasting yellow-gray-brown discoloration, so they are avoided then unless benefits outweigh risks in a severe infection. A 12-year-old is past that window. The most tempting wrong answer is the pregnant woman, since the teeth at risk are the child\'s rather than her own.',
+   why: ["At 28 weeks she is in the last half of pregnancy, when the child's developing teeth can be permanently stained.","Infancy falls within the period of tooth development that is at risk.","A 5-year-old is well inside the window, which runs through childhood to age 8.","Correct. A 12-year-old is past age 8, where the stated window for tooth discoloration ends."],
    cue: 'Tetracycline staining window: last half of pregnancy through age 8.',
    refs: [
      'PG-7'
