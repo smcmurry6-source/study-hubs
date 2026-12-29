@@ -32,6 +32,8 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-29 (Boards branch only)** — Added a [read-only question bank report](docs/boards/bank/reports/QB-01.md) that checks IDs and counts cases, concepts, images and exam coverage. No student-facing change.
+- **2026-12-29 (Boards branch only)** — Added the [question bank expansion plan](docs/boards/bank/README.md) and ordered briefs. No student-facing changes.
 - **2026-12-28 (Boards branch only, Deep Pocket)** — New pixel art, clinic shortcuts 1–4 and separate layouts for desktop and touch. Swipe through longer hands on narrow phones.
 - **2026-12-28 (Boards branch only, Deep Pocket)** — Wider desktop questions, keyboard hints, a centered starter practice and car targets below the train. Extended the Red Line on ultrawide monitors and softened background lights in five regions.
 - **2026-12-28 (Boards branch only, Deep Pocket)** — Walkers step aside in shared aisles. Hub notifications move below the health bars during fights.

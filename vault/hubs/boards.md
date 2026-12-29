@@ -12,6 +12,12 @@ and a game built around the questions (Crown Harbor). It is being built on its o
 PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on the live site yet. Orthodontics, occlusion and TMD
 (T-21 Part B, 2026-12-15) has 48 checked questions, 19 across five cases. Question 0102 is retired. The screening decision in the first case now uses 0149. See the unit’s blueprint and the [session decision](../decisions.md).
 
+**Question bank expansion (QB).** Read [the plan](../../docs/boards/bank/README.md) and take the next available
+[brief](../../docs/boards/bank/BUILD.md) on `claude/boards-hub`. [The task](../tasks/2026-12-29-boards-bank.md)
+tracks the work separately from launch and the original draft review. Run `node tools/boards/bank-report.mjs`
+for checked, pending and retired counts and blueprint coverage. See [QB-01](../../docs/boards/bank/reports/QB-01.md)
+for the first run and the size issue for QB-02.
+
 [Crown Harbor showcase](../../tools/pocket/showcase/README.md) (DP-21b). The movie goes directly to Sam. It contains the whole ending. Keep the movie off the site.
 
 Crown Harbor (DP-21). Review desktop pictures first at 1366 × 768, 1920 × 1080 and 2560 × 1080. See the [desktop checks](../../docs/boards/verify/dp-21/README.md#desktop-layout). Check the four clinic shortcuts on desktop and the swiping hand on short and tall phones. Sam finished playtesting and reported no issues. The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks hardware and accessibility checks.

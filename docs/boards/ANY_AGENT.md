@@ -7,6 +7,9 @@ This page says how any agent does the same work, to the same standard. **If you 
 `NEXT.md` and before your brief.** Where this page and another boards doc disagree on *who* does a step or *with what
 tool*, this page wins. On *what* the step requires, the other doc wins.
 
+For question bank expansion, follow the [QB plan](bank/README.md) and [ordered briefs](bank/BUILD.md)
+after the required reading below. The checklist and its handoffs work across agent tools.
+
 ## 1. Read, in this order
 
 1. `AGENTS.md` at the repo root, then `vault/home.md`.

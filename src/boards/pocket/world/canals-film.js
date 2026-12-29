@@ -22,11 +22,11 @@ module.exports = ({ said, look, person, tim, BED, word, ROSA, SEA }) => {
     ],
     sets(k) {
       const { w, E, put, light, shade, X, Y, ease, now, stars, falling, sky, lamp, NIGHT, WARM, MOON } = k, inside = (folk, cat) => w.practice(0, { folk, cat }), flick = i => 1 + (k.still ? 0 : .07 * Math.sin(w.time * 9 + i * 7) * Math.sin(w.time * 5.3 + i * 3)), bob = p => k.still ? 0 : Math.round(Math.sin(w.time * 1.2 + p) * 1.3);
-      const city = late => { const at = w.land('canals'); w.crew = null; at.reset(); at.well(3); at.film(null, true); at.draw({ X, Y, dt: k.still ? 0 : 1 / 60, heal: 0, fl: flick }); const env = at.env({ ...NIGHT, ray: [0, 0, 0, 0] }, 1, false); return late ? { ...env, amb: [env.amb[0] * (1 - late * .5), ...env.amb.slice(1)], moon: [...env.moon.slice(0, 3), env.moon[3] * (1 - late * .5)], vig: .5 } : env; };
+      const city = (late, boat) => { const at = w.land('canals'); w.crew = null; at.reset(); at.well(3); at.film(null, true, boat); at.draw({ X, Y, dt: k.still ? 0 : 1 / 60, heal: 0, fl: flick }); const env = at.env({ ...NIGHT, ray: [0, 0, 0, 0] }, 1, false); return late ? { ...env, amb: [env.amb[0] * (1 - late * .5), ...env.amb.slice(1)], moon: [...env.moon.slice(0, 3), env.moon[3] * (1 - late * .5)], vig: .5 } : env; };
       return {
         /* the Raft's own boat, and all five of them in it */
         quay(t, i) {
-          const env = city(0), off = i === 3 ? ease(2.4, 4.6, t, 'in') * 54 : 0, x = 84 + off, up = bob(0), f = k.still ? 0 : Math.floor(w.time * 3) % 4; put('crewb', f, x, -12 + up, 2, { free: true });
+          const env = city(0, true), off = i === 3 ? ease(2.4, 4.6, t, 'in') * 54 : 0, x = 84 + off, up = bob(0), f = k.still ? 0 : Math.floor(w.time * 3) % 4; put('crewb', f, x, -12 + up, 2, { free: true });
           for (const [id, dx, p] of CREW) { const L = looks.of(id), says = (i === 1 || i === 3 && t < 2.4) && id === 'lodger' && !k.still; put(L.small, k.still ? 0 : Math.floor(w.time * (says ? 6 : 2.2) + p) % 4, x + dx, 1 + up + (says ? Math.abs(Math.sin(t * 7)) * 2 : 0), 74 + p, { map: L.map }); }
           put('crew', f, x, -12 + up, 92, { free: true }); light(x + 34, 66 + up, 60, 120, .5 * flick(3), C.warm, .12);
           const wave = i === 3 && t > 2.6; k.timmy(wave ? 'timC' : 'timA', wave ? 13 + (k.still ? 1 : Math.floor(t * 7) % 4) : k.still ? 0 : Math.floor(t * 5) % 3, -62, 0, 84); light(-46, 46, 96, 110, .3, [1.25, 1.1, .85], .04);

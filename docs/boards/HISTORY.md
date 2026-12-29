@@ -3,6 +3,31 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-29 · Question bank inventory (QB-01)
+
+Added a [read-only report and eight tests](bank/reports/QB-01.md). The checked build matches the planning
+counts, including 493 questions across 124 cases. The 547 drafts remain with #776. QB-02 has the size measurements.
+
+### 2026-12-29 · INBDE bank plan (QB-00)
+
+Sam requested a plan any agent can pick up like Crown Harbor. [The briefs](bank/BUILD.md) start with a repeatable
+count and a size check. The [baseline](bank/COVERAGE.md) separates 1,203 checked questions from the 547 drafts
+under review in #776. With every draft included the build exceeded the gzip budget by 58,221 bytes.
+Planning only. The bank, budget and launch conditions are unchanged.
+
+### 2026-12-29 · The boat in the Canals is in the water
+
+Sam: "In the canals scene, the boat is half clipped through the walk way." The quay was drawn in front of the boat's
+floor, in the Canals' ending film and in the Raft fight, and a mooring pole cut through a rafter. While there's a boat,
+the rest of the place is now drawn further back (`world/afloat.js`), so Timmy, the crew and the effects keep their depths.
+
+Then: "look for other similar issues that need to be fixed." Looked at every region's visitors, quiet picture, boss and
+ending, and the opening, finale, rides, camp and last night, on a laptop. Two more:
+- Gumwood's Red Complex fight: the raft was buried in the bank. `world/gumwood.js` uses `afloat.js` too.
+- Bridgeworks' quiet picture (the tea room): a cable car, its cable and a bollard passed in front. It has its own depth now.
+
+The showcase video was cut before this: shoot its Canals and Red Complex shots again if it's shared again.
+
 ### 2026-12-29 · Audit of the published questions
 
 Sam: "Audit all boards hub questions, answer options, and explanations for quality and correctness". All 1,203
